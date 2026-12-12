@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797053946;
-	b=ZEJv+bQXNVor9r59sHdGOrX0QYrgM9wZ9TjeXHhWK6QLAdx3l9iisNn/lYjXgCHzCAR6
-	 tUA2X53lDzMqwZ8lB2KiZa74I847kZZz4XVwl5rNI9YnDO62kCwBLfptvQR1XWJh5mpvK
-	 /sr6OBOOQsWUQeFs6cEPs497LHhb4b7pel9n7AC+8AdaxI+xBEREuf21vi89nUf+gEUq5
-	 SIygOO+nnmAizxcJAOEuq65I2dlevqW4Ilf7yYCQx3wz8omoPZJBS5HpelXzifpkkvxqM
-	 fNvXtQAu8xkEtSRB0D0IEmPksyQonc902vh+oRdr9fLZwMxLewMPgfNolsjMPivBEmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053946;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
-	b=OtMZZ8hTJOiNIDO59E0/iE+iYgw92ZP5VZNl/D4Nqv3Vwx9rBic5d+87qLhwabBfZ6wU
-	 MkCDcZbfqtfL8hBPt4Kv0b+tz0LKxmwLAyjJO/+Jsq9tjaK19K2yVewTEkUagjVzO7upB
-	 LrByeePabSTIJt431Zq4bF/kKKdyjR7gYfm+NRAvgoNHP0cZKxVsvq/SkTMVpqLqeZGKF
-	 +q6c0jDm8qRu8D8Cr/qHs/heVFJ5GoWH7ZNaPcCWJrT6vfA6SlkBFPlFnef1xWPjIh9w2
-	 wS2B4P7vGmS18uNat0Z7ROSWtawLZUTgN1yO7tvoK4oZYAjebEXTkdiJZwKFmmdcauw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtLlm5cP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4A8606A31A;
-	Sat, 12 Dec 2026 05:39:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtLlm5cP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797053945;
-	b=dJ4CMKR40t9VFS41DzqPZqWt1H/xJC36gKsSr6QT0HeWT1cB78lhMcUMCTkma9AosmLA
-	 4d+L+3r8xyk+WXxhvUnVsjFgTfzWnJUbI/6lm/DzVZsaR5o66skfexo9FmFTA4BC5Jkm9
-	 ZsqrPgeiSzwQBpanUZxekwaWClxM7njwjytS2OyxCwZ1YGyo0KvqMBSstxJ5F3DyIsoPz
-	 l1F8r9s4EeZtf/NHbP3TGvSOVHQcV8KEQ8rwlAXy1jldZ4dhZ/Nk8T1DzCZjW72PL3M5p
-	 v5uOL2vby4wx7yWHPYaSxterhtVYaG5hYALJPLQQOgDpH0rqKPsIR8sv3w+PHsIJd8Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797053945;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
-	b=jJio0gjyDdPfVujMm7fFBQ0TgZb86fBkm56+mxwNpFIfOop1yuMSlC1PdEfFHkMTePMp
-	 QZZuRrtzGiE98tak+PAi4aWXOOOJ8xrtjMapdbbrfcDQyO7GtrAyJAxjrG2qOECl1owWE
-	 QNRyI1Onjsw/XxB7FKy6Hwnidq+cBj50LG6/Y4yjaJ4OfkExg9P/ilaJOJXKNWTW4z4QA
-	 Gi1i2FSRs47SKUMTboR0ulmW0w0i+hZ6mflEVmwBFfXTFsgpcwkBgNUsXx4YFDzKwDY9W
-	 WfjGJ83uCHcxwjfu8wn7Cf6GeGaJSMy85KC5jKrCCT7TctEg2d/FueYOVGsCsUlLo3Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797055057;
+	b=ZPU5ml2qsppzGr5PQMEfpgmcGePKSUL/bqQZNPCmQ6wUM85Or096cQKzv+bwocznzbWf
+	 HqsygA4fwj+zuvoz4vavMgwsqJx5S1EWJczSo/sbLg1sRRx5UNgHxRSpwpmTaHQAR4Js1
+	 2g8zioyjLpbkNkqSNeZzMjIdO7RaXn0BbGD6suYyV++Ti+yGybuNs9M2XyHEcaX0VRy1u
+	 ChUKgr3qGUexLEg09+puFvGR2wldfoID6QuYbRWJerPgcz1RBZAmMIckYIoAMdQNoWh3Z
+	 26Y9tRlHxOXEHfcmJUr6WyUrozX9LHvCVEe2HjW7jGXlCcphdmH13rUnQDW0DiKjs/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055057;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=t6Du18jihvsmZt69pvJIKzJ0N9x+NyNb2CAPYUdTPDQ=;
+	b=hVE1QFfMcMTfH2nmTOKKzlU1ywXW8mGr8s+eDo+giLwNGRSo1x7V2+Hxbhj2QgFM3GbM
+	 +YzpLtsQSLElVABTkrDC4AM1AR9Mofv5bKXpe1KXueL3y2KBn9+WrN6jtNFQflSFo12a2
+	 r7OCG46QaI4LWXqrNFESv1/WylVbj9m5XN3+Qc6JDivE8e9EF1rdHPnQKiEqgUY/SaF/R
+	 VA4Y2w76zLia++qLFlVFKs1bMp2nsDIMdGwhbyX8Th+0ByMaG1XF558fmwJ3g7y4DwMb7
+	 x4Of0822UvMhSwijUvrbqPSzaCNhGxgsxxA31eweDDHIj62tkc7EXw8ztbEEmlSW1zA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aHxLW8VH;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 453DB1F00936;
-	Sat, 12 Dec 2026 05:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797053945;
-	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gtLlm5cPv77ZOEavyz+daevwCb+q0PFjLDHId550GLZ35DBY9qMWxLFbHdXK3eDzG
-	 Y7WebgoLoIKm5tmgbNUP7Pmvxx0L7ZZGNZkXRzJcW1+J/vueOoCDyvnbDA4/sRcsRF
-	 roPN3wp6WbaX6/O690e9fS0cXsbK7aqGIS4IPPiidcj/KcyteYAXFzHIFni0QgEp0E
-	 k1HPHJYUL0LA0KpS+wPgQet6WWzKKzHIibSe61W7uuSEPuqC4c4S2PSc3fQZbmxf/E
-	 XCTIdDWIjzEIX8EYhGgMhe9eWLERGIOksIVlE++zQMsGLW4S/5sHx0vt2iyUWarkdG
-	 nQqQIg8WMcxMg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C8BEE52C70;
-	Sat, 12 Dec 2026 05:39:04 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 05:15:05 +0000
-Subject: [PATCH 6.12.y] neighbour: Enforce min/max to
- NDTPA_INTERVAL_PROBE_TIME_MS.
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67823606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 05:57:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67823606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aHxLW8VH
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so2213454a91.2
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 21:57:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797055057; x=1797659857; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=t6Du18jihvsmZt69pvJIKzJ0N9x+NyNb2CAPYUdTPDQ=;
+        b=aHxLW8VHVtJQfvc4aTNcxafDgsGMGWoDWWazUlUAhXly0owJ0o7YiDkDHPOUbvsyql
+         ErKRh/n87aXb0VW8ntWCLU9uZQnqDrQxozcqFTJTGMQdcpDEPhUvL9WS582z1/oX4AlU
+         ckDgDtQfuM4EsHgHJEibkvLz67hYZ+vv3XW7X8ssa5SMQuydkdxKxBNErsN/nAfYvBLC
+         dLCU0Mi6cyCM0lBZXTYoqV+gAxjzd1WebdNLdG2QpGWPjWQsL3T1W7jULkCqd+zEefRY
+         4TdhHECaCc4roWSwyfbJ1d6khdrzZZY3vGvRFbknr1EBQj3CYTV716RcKM4nqqjw1ZMA
+         MiIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797055057; x=1797659857;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t6Du18jihvsmZt69pvJIKzJ0N9x+NyNb2CAPYUdTPDQ=;
+        b=tz9FgFBOPTXa6byNjiufaOUHcTemWJ3zrteCSIaFnqtmuvDhAiXKnHrh6JtUajRitC
+         oKJ5KJsdAzO8mybhshUgLJOYtR0EzzG+NP33kIEUMHB5vcQ2e+tY88PHNOCfrfOGkfdn
+         mYz2hlkvTvEHc3/VsGwF6P5pl70p09xThCM2hA9TkHrCm/Iw1rRIB4TXWZRt8XjN65+X
+         3CF7pTB4/3C7BVMz3TDMv9QjapIzdCkEXWjUFsd4r415deO0it6hQ4PNH/ll4qaOqbp4
+         8Qf9W0UG0i+UCvNVvVxsPvZaKCPVzY65wSP4itxoAi3ZXpwusJaC3ZRXx8hRwVKNSX9p
+         BEBw==
+X-Forwarded-Encrypted: i=1; AL+hErFnI68YQmCfG86vuSuLknLpSEiTbbz/aAPidTjRPbNMwColEsRyAJYxUPqQbatG918UmRXypRw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuRKvGarQTpHBAS0s1w4uEpucRlJC3TQYhGo83j1iy/JRIb0pU
+	IggTfcQiuutFyYV8X6/n99UFoUw+eXoiHIsIeddtnQaxFVI5M/bUevd+38BIc8ACBrGwsL5eMeh
+	5TQSZTQ==
+X-Received: from pjvb7.prod.google.com ([2002:a17:90a:d887:b0:3b0:f7d8:3b91])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4e86:b0:3ac:ffb8:183b
+ with SMTP id 98e67ed59e1d1-3b8ba808914mr3911637a91.51.1797055056536; Fri, 11
+ Dec 2026 21:57:36 -0800 (PST)
+Date: Sat, 12 Dec 2026 14:57:35 +0900
+In-Reply-To: <179693700103.3148.6731362652962504022@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,162 +79,242 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-neigh-612-v1-1-c49e601093b6@certik.com>
-X-B4-Tracking: v=1; b=H4sIAFjYHGsC/z2N2wrCMBBEf6Xss1vNIiH1V6QPuazNiqSSVFFK/
- 91EwbeZw2FmhcJZuMCpWyHzU4rMqRa168BHmyZGCbUDHUgrUoSJZYpYM5pBG63MEI6kofr3zBd
- 5fbfOoHtF/RvGHy8Pd2W/tKFmOlsYXbbJx4YKp7DM8w0b3/8PYNs+It9/Yp8AAAA=
-X-Change-ID: 20261212-neigh-612-89686189d426
-To: stable@vger.kernel.org
-Cc: Kuniyuki Iwashima <kuniyu@google.com>, Jakub Kicinski <kuba@kernel.org>, 
- netdev@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052504; l=5022;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=djEknda7fIyiR8aI4Dh+xXnhIoIK6nxDiwTJW5hxxxA=;
- b=g251M9iXs6Za72WubbFX79apqt5hVxQQndtS0ulqCEhfYXDRIwcUYnYij0uBiAKAEkqv6ZKqQ
- U4BBV0X+PfkBqO+pm3VzPOqSFZVvsM9k/VwpJw3xcc7Tz1VfpjjpK4R
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-
+Mime-Version: 1.0
+References: <20261209030745.2198852-9-kuniyu@google.com> <179693700103.3148.6731362652962504022@kernel.org>
+Message-ID: <axzgVO6knqtcx-jN@google.com>
+Subject: Re: [PATCH v3 net-next 08/10] tcp: Introduce Generic PLB.
 From: Kuniyuki Iwashima <kuniyu@google.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-commit 6d79b223ec44ada58ad37db42f539b60985a7722 upstream.
+On Thu, 10 Dec 2026 21:10:01 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] Generic PLB (on by default, tcp_plb_loss_rehash_prob=3D128)
+>   measures delivery-rate regression against tp->plb_max_rate.
+> - [Low] The new tcp_plb_loss_rehash_prob entry in
+>   Documentation/networking/ip-sysctl.rst uses "rehash" for both PLB and=
+=E2=80=A6
+>=20
+> --
+>=20
+> tcp: Introduce Generic PLB.
+>=20
+> This commit adds Generic PLB, a PLB mode that works with any congestion
+> control. It rehashes a flow based on loss recoveries and on how far the
+> delivery rate has dropped below the flow's peak rate. It adds the per-net=
+ns
+> sysctl tcp_plb_loss_rehash_prob, enabled by default at 128.
+>=20
+> Link: https://gist.github.com/q2ven/c04b56477dea4d1a58f5eadc4b07f9e0
+>=20
+> > diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/net=
+working/ip-sysctl.rst
+> > index 17e0d1ea08d8c..acac6ddf2a632 100644
+> > --- a/Documentation/networking/ip-sysctl.rst
+> > +++ b/Documentation/networking/ip-sysctl.rst
+>=20
+> [ ... ]
+>=20
+> > @@ -1437,6 +1437,33 @@ tcp_plb_cong_thresh - INTEGER
+> > =20
+> >  	Default: 128
+> > =20
+> > +tcp_plb_loss_rehash_prob - INTEGER
+> > +	Base probability for Generic PLB repathing, mapped from [0, 1]
+> > +	to [0, 255].  Setting this to 0 disables Generic PLB.
+> > +
+> > +	Unlike tcp_plb_enabled which relies on ECN signals, Generic PLB
+> > +	is congestion-control-agnostic and evaluates repathing on every
+> > +	5th loss recovery (Fast Recovery or TLP loss recovery), reset
+> > +	upon PLB or RTO rehash.
+> > +
+> > +	The repath probability scales quadratically with delivery rate
+> > +	regression relative to the flow's peak delivery rate (matching
+> > +	the base probability at a 50% rate drop), bounded below by an
+> > +	exploratory floor (1/2 of the base probability for the first
+> > +	two rehashes and 1/8 thereafter).  Larger values make repathing
+> > +	more aggressive.
+>=20
+> [Severity: Low]
+>=20
+> Which rehashes count toward "the first two rehashes" here?
+>=20
+> This entry also says the counter is reset "upon PLB or RTO rehash", so it
+> calls RTO events rehashes too. However, tcp_plb_check_rehash_loss() picks
+> the floor from tp->plb_rehash alone:
+>=20
+>     if (tp->plb_rehash < 2)
+>         floor =3D base_prob >> 1;
+>=20
+> tp->plb_rehash is only incremented in tcp_plb_rehash(). RTO rehashes are
+> counted in tp->timeout_rehash by tcp_write_timeout(), so they never lower
+> the floor.
+>=20
+> tcp_get_info() also reports both counters as one value, and TCP_NLA_REHAS=
+H
+> does the same:
+>=20
+>     info->tcpi_rehash =3D tp->plb_rehash + tp->timeout_rehash;
+>=20
+> A user watching tcpi_rehash would expect the floor to drop after any two
+> rehashes. Could the text say "the first two PLB rehashes" instead?
 
-NDTPA_INTERVAL_PROBE_TIME_MS sets .type and .min but misses
-.validation_type, so no validation is applied:
-
-  # ynl --family rt-neigh --do setneightbl \
-  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 0}}'
-
-  # ynl --family rt-neigh --dump getneightbl --output-json | \
-  jq '.[] | select(.name == "arp_cache" and has("config"))
-          | .parms["interval-probe-time-ms"]'
-  0
-
-Moreover, nla_get_msecs() uses msecs_to_jiffies(), and u64 is
-silently cast to u32, so a larger value can bypass the min check:
-
-  e.g. 4294967296 == 0x100000000
-
-  # ynl --family rt-neigh --do setneightbl \
-  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 4294967296}}'
-
-  # ynl --family rt-neigh --dump getneightbl --output-json | \
-  jq '.[] | select(.name == "arp_cache" and has("config"))
-          | .parms["interval-probe-time-ms"]'
-  0
-
-msecs_to_jiffies() returns MAX_JIFFY_OFFSET if the value is
-larger than INT_MAX.  Also, INT_MAX ms overflows int NEIGH_VAR()
-when HZ > 1000 (Alpha, MIPS), and passing a negative integer to
-queue_delayed_work(unsigned long delay) causes sign extension,
-which wraps around the expiry time to the past, resulting in it
-being handled as 0 delay in the timer wheel.
-
-Let's use NLA_POLICY_FULL_RANGE() and limit the max to 1 day.
-
-The same max check is applied to sysctl as well.
-
-Note that this controls the probe interval for NTF_MANAGED
-entries, so the max of 1 day is unlikely to break any
-deployments.
-
-Fixes: 211da42eaa45 ("net, neigh: introduce interval_probe_time_ms for periodic probe")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260909233143.2401847-3-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.12.y: omit absent rt-neigh YAML schema ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.12.y has no Documentation/netlink/specs/rt-neigh.yaml, so that hunk
-is left out; the code changes are upstream's.
-
-Tested on v6.12.121: allmodconfig W=1 build of net/core/neighbour.o,
-base vs patched, no new warnings. Under QEMU/KVM, setting
-interval_probe_time_ms to 86400001 is accepted on the base kernel and
-rejected with this patch; 1 and 86400000 are accepted on both.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- Documentation/networking/ip-sysctl.rst |  2 +-
- net/core/neighbour.c                   | 17 +++++++++++++----
- 2 files changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index bc41d23a3376a..0b0c771e95cdb 100644
---- a/Documentation/networking/ip-sysctl.rst
-+++ b/Documentation/networking/ip-sysctl.rst
-@@ -221,7 +221,7 @@ neigh/default/unres_qlen - INTEGER
- 
- neigh/default/interval_probe_time_ms - INTEGER
- 	The probe interval for neighbor entries with NTF_MANAGED flag,
--	the min value is 1.
-+	the min value is 1, and the max value is 86400000 (1 day).
- 
- 	Default: 5000
- 
-diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index 172974574f18f..d04266d30c378 100644
---- a/net/core/neighbour.c
-+++ b/net/core/neighbour.c
-@@ -2304,6 +2304,13 @@ static const struct nla_policy nl_neightbl_policy[NDTA_MAX+1] = {
- 	[NDTA_PARMS]		= { .type = NLA_NESTED },
- };
- 
-+#define NTBL_PARM_MS_MAX	(24 * 60 * 60 * MSEC_PER_SEC)
-+
-+static const struct netlink_range_validation nl_ntbl_parm_ms_range = {
-+	.min = 1,
-+	.max = NTBL_PARM_MS_MAX,
-+};
-+
- static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
- 	[NDTPA_IFINDEX]			= { .type = NLA_U32 },
- 	[NDTPA_QUEUE_LEN]		= { .type = NLA_U32 },
-@@ -2320,7 +2327,8 @@ static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
- 	[NDTPA_ANYCAST_DELAY]		= { .type = NLA_U64 },
- 	[NDTPA_PROXY_DELAY]		= { .type = NLA_U64 },
- 	[NDTPA_LOCKTIME]		= { .type = NLA_U64 },
--	[NDTPA_INTERVAL_PROBE_TIME_MS]	= { .type = NLA_U64, .min = 1 },
-+	[NDTPA_INTERVAL_PROBE_TIME_MS]	= NLA_POLICY_FULL_RANGE(NLA_U64,
-+								&nl_ntbl_parm_ms_range),
- };
- 
- static int neightbl_set(struct sk_buff *skb, struct nlmsghdr *nlh,
-@@ -3631,12 +3639,13 @@ static int neigh_proc_dointvec_ms_jiffies_positive(const struct ctl_table *ctl,
- 						   void *buffer, size_t *lenp, loff_t *ppos)
- {
- 	struct ctl_table tmp = *ctl;
--	int ret;
-+	int ret, min, max;
- 
--	int min = msecs_to_jiffies(1);
-+	min = msecs_to_jiffies(1);
-+	max = msecs_to_jiffies(NTBL_PARM_MS_MAX);
- 
- 	tmp.extra1 = &min;
--	tmp.extra2 = NULL;
-+	tmp.extra2 = &max;
- 
- 	ret = proc_dointvec_ms_jiffies_minmax(&tmp, write, buffer, lenp, ppos);
- 	neigh_proc_update(ctl, write);
-
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261212-neigh-612-89686189d426
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+I can follow up or update this if v4 is needed for another reason.
 
 
+>=20
+> [ ... ]
+>=20
+> > diff --git a/net/ipv4/tcp_plb.c b/net/ipv4/tcp_plb.c
+> > index 59e4fe3bfaf14..27301fa1e07a6 100644
+> > --- a/net/ipv4/tcp_plb.c
+> > +++ b/net/ipv4/tcp_plb.c
+>=20
+> [ ... ]
+>=20
+> > @@ -96,6 +98,68 @@ void tcp_plb_check_rehash_ecn(struct sock *sk)
+> >  }
+> >  EXPORT_SYMBOL_GPL(tcp_plb_check_rehash_ecn);
+> > =20
+> > +void tcp_plb_check_rehash_loss(struct sock *sk)
+> > +{
+>=20
+> [ ... ]
+>=20
+> > +	/* self-normalise MSS-per-usec rate, using the highest
+> > +	 * observed rate.  More regression, more rehash.
+> > +	 */
+> > +	rate_prob =3D 0;
+> > +	cur_rate =3D (u64)tp->rate_delivered << 20;
+> > +	max_rate =3D tp->plb_max_rate * tp->rate_interval_us;
+> > +	if (max_rate > cur_rate) {
+> > +		u64 deficit;
+> > +
+> > +		deficit =3D mul_u64_u64_div_u64(max_rate - cur_rate,
+> > +					      1 << 8, max_rate);
+> > +		rate_prob =3D (4 * base_prob * deficit * deficit) >> 16;
+> > +		rate_prob =3D min_t(u32, rate_prob, 255);
+> > +
+> > +		/* Don't decay plb_max_rate if the regression is
+> > +		 * under 15% (38/256).
+> > +		 */
+> > +		if (deficit < 38)
+> > +			tp->plb_stale_hops =3D 0;
+> > +		else
+> > +			degraded =3D true;
+> > +	} else {
+> > +		tp->plb_stale_hops =3D 0;
+> > +	}
+> > +
+> > +	if (tp->plb_rehash < 2)
+> > +		floor =3D base_prob >> 1;
+> > +	else
+> > +		floor =3D base_prob >> 3;
+> > +
+> > +	prob =3D max(rate_prob, floor);
+> > +	if (get_random_u32_below(255) >=3D prob)
+> > +		return;
+> > +
+> > +	if (!tcp_plb_rehash(sk))
+> > +		return;
+> > +
+> > +	if (degraded) {
+> > +		if (tp->plb_stale_hops < 2)
+> > +			tp->plb_stale_hops++;
+> > +		else
+> > +			tp->plb_max_rate -=3D tp->plb_max_rate >> 3;
+> > +	}
+> > +}
+>=20
+> [Severity: Medium]
+>=20
+> If a flow's rate drops because of competition and not because of a bad
+> path, can it end up rehashing at every evaluation?
+>=20
+> tcp_rate_gen() only ever raises plb_max_rate:
+>=20
+>     tp->plb_max_rate +=3D (new_rate - tp->plb_max_rate) >> 3;
+>=20
+> The only decrease is the 7/8 decay above. It needs a successful
+> tcp_plb_rehash(), deficit >=3D 38, and plb_stale_hops already at 2. Nothi=
+ng
+> based on time or rounds ages the peak.
+>=20
+> Two ordinary cases can push cur_rate / plb_max_rate below about 0.29:
+>=20
+>   - more flows join a shared bottleneck, e.g. incast onto one receiver
+>     downlink, where every ECMP path shares that bottleneck
+>   - an earlier overestimated sample inflated the peak
+
+Overestimation from transient bursts is already damped by the
+1/8 upward EWMA in tcp_rate_gen().
+
+
+>=20
+> Below that ratio, deficit is about 181 or more, and with the default
+> base_prob of 128:
+>=20
+>     rate_prob =3D (4 * base_prob * deficit * deficit) >> 16;
+>=20
+> saturates at 255. get_random_u32_below(255) only returns values in
+> [0, 254], so every 5th loss recovery rehashes for certain. Each one
+> changes txhash and, on IPv6, calls __sk_dst_reset().
+>=20
+> Take a flow at 1/10 of its solo peak. It needs 2 certain rehashes to brin=
+g
+> plb_stale_hops to 2, then about 8 more decays before rate_prob leaves
+> saturation. After that it keeps rehashing at a falling rate. None of this
+> helps, because every path shares the same bottleneck.
+>=20
+> The commit message mentions the "all paths share lower bandwidth" case.
+> None of the benchmarks cover a shared bottleneck or a drop to fair share,
+> though. Has the cost of these forced rehashes been measured?
+
+On a shared bottleneck, the sender cannot tell whether all paths
+are congested without trying alternative paths first.
+
+Evaluation only runs once per 5 loss recoveries, so those ~10 rehashes
+are spread across 50 loss recoveries, and a flow already suffering
+that many losses sees negligible overhead from changing txhash and
+doing a route lookup once every 5 recoveries.
+
+Then plb_stale_hops decays plb_max_rate down to the new fair share
+so rehashing settles on its own.
+
+In the unpaced benchmarks in the commit message (scenario c), all
+paths are saturated and continuously dropping packets, and aggregate
+goodput shows no regression compared to PLB off.
+
+
+>=20
+> Separately, the field comment in include/linux/tcp.h says:
+>=20
+>     u64	plb_max_rate;	/* PLB est. recent max rate
+>=20
+> The code applies no recency window, and the comment in this function says
+> "highest observed rate". Should the field comment be fixed, or should the
+> peak be aged over time?
+
+Time-based aging is intentionally avoided because it would forget
+the good-path peak during app-limited/idle periods or while a flow
+is on a degraded path in asymmetric ECMP, weakening evacuation.
+
+"recent" in the comment refers to plb_stale_hops decaying the peak
+toward current capacity, though I can clarify the comment if v4
+is needed.
