@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111446;
-	b=L3XMXEtUVyMTGa0vzqikvW66NylEjhajTWHFq4UFS/8nZvn6aO6JP5t0lVE2sXKcBD/f
-	 4+W30aaZ8yXtmatTEX+cdGBi5QdjaRj4jU+tfxS0JP/rSFzvZM44cUK16SjtGPFZ3ycdh
-	 8Xa5RuH1qCND+PSDzFa06Kya7UJOGuhV0A0I3aw8uS7+ZQQXPcYOfxB1lLYUgorLHifiJ
-	 dIfXMOyEm2NYvvHfm/pSPTpTKo7SNt97RhwfUJtryAZ+AQjhZs5RpKeYvWRcAfdUsAE1S
-	 Lq999Nf41E6WgF+GJ7ONr3OZvlDuXtnZqQNiUA3byJfQpDA5dtr2i0I+DTqzg1Izz9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111446;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VpH4NVIxH//T99WQdqjVb5EF9n6RZ6eAfBLEP7AM1FI=;
-	b=4+k4JHIJd7Q+h8ehBreUC5UsH83lL+BToiAO+kaBihnMI5eRhr/Wl7vV0aYzfwl7nZkd
-	 RYnQz56GZkaGRJ9Z+iqabE2sA96h3aB6no7sabJ+ooGyE1DfiOH9M9f8pXxetDVxhSijE
-	 +fXgARDFX//tbY8Ja9POWOy+5dpOik/TieCow0JR1DFOXEuwk15mpNtixKa+Q7CTlJDUM
-	 kCje9U+pD5M/5dwf0ZyWtL97kVsoiQXQ+PvUaDg/uaogTk23rtfy/0GbQq+s/DyW5Z2ni
-	 ZftJdPcya6xKsYI7J7LXjCQc/ocAZhDp+K476wboPxH2s4cJZmzxfJBL/DY7vG763yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q+0hbaFs;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797111505;
+	b=ZURZi25uQJp40RtISlOquujL1kNN56EXXCseln9ktGHz0xoedoBdI49kL+Na3LtKf/aB
+	 8AbuKnc57wbK7LhPeOVAHN5rpO30/u6WMiKJmNZPYy7W70egESMxmNoz0/yB1zfTANbN4
+	 otFLeR0B6fuHXG8IQeIoZMyNuUvWtT9spMP6JM55Rv6M3hwmLYRnPCWlVVpPdXnO48ho/
+	 ELJ6iP2rt2qb9Na85b3A/AtvkyVH5VkqSOumMWnha8miiBKtWsKKtJGtVGrL1s7iYaCRe
+	 Eu3JLuB55U+97ifjKFjQ6jmjxGVnHFvr5FemFekB8jkaMiscCmQgUCtB+NGruT8iPvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797111505;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ndjxfNydM2Cr3l7sk7aqp6jccKV/USHK34Q1GhJJdcw=;
+	b=TgIKD0I8O9PRIlcTUur6mPqUvkgBsXJ1+Ika+55YEdzOnrBmcYoDW8oZSdWzLLJPNBUQ
+	 hm5RcvOdRyH7EdkflXrrEZBGWdwfthyTVQSCVf4ymXXiMBtwUMUepjC5zgj6RJY/aSu2Q
+	 WSUVkhwFwf+AE4tK4q+fricgEpmMRKaoXDNt5yVGM5D0TFSijhe/ADzJK6Y3jgxJ85IzJ
+	 iPC/dMCYmgkZ59/+Ivwmp8MydY8aGMnQb7flj6uVPu0GJiJPYnbo1/IHc+UM2T1qXe1k7
+	 YgleYtr3hZlO/3lQ5gyEg4VJq2tOU9giDBQSBKnsHDO8DxyLYo9tcTxALJptc74uVgw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXiuKRMs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB3A606A335;
+	Sat, 12 Dec 2026 21:38:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXiuKRMs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797111505;
+	b=CDqCBlNIuYM6n6rru3zOWtl/8i62i+VuTlcRJBx3BcifX3ecupWM3I/95F666QQ6lo2N
+	 uemC+/8djcv0lWS7+Z/cP8J1Vsuu4SMiH7G6S9JoGcg4i2cwjWPKJrtHGD7wyAQBiRaVU
+	 2hkx9WRQy4gPuq84jzlJFwwOPh8ZCJ3DH471Qvz0WlQ3waRq8nweVbhKWFTbCEUAFrOOv
+	 sJVf5U/bryvyziMd6Faob/1eER+mX/d08cb6Bq9WZNdu5RkP8Dra3a0M+KIN9enHOsHtx
+	 RGeUZCjaA9kVN36jti3twY3BsLGCVsVKQV+iavJwZTg/nd1ODicTc9fdSAskmNqxB4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797111505;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ndjxfNydM2Cr3l7sk7aqp6jccKV/USHK34Q1GhJJdcw=;
+	b=NOYBlINAnzWVw+8+M8xyIdi/glnqByer61IP7g3QvkX2A2AspKTKDRCL2IkbafGuj/Hl
+	 Vtm9kZUtgAchU5sv4KBXYYI+xFGwQPEykPxBZEkVfB9PQA6owV/wZls1Xt8zXyJjHrnA7
+	 3KRsSNUU6+W7/qtW3EUUFt6r60ftd2DNOnihf1yQOSv9vyJW5wgT9l/mvBDoubtgJ7sBq
+	 +/eVfGtJpQ5wR8/7nK4RGAMjwEclJFAkdw5KE+T3/IDc1PHoVTNzVOgrGGa0xUYUVg0/I
+	 k3Uonyvkj7KAGKBJZZ2WRd3ZVmQgenMw8wQKc4sPC2yJYu5g3TLv6+MCRstBYTUlodQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205D7606A31D;
-	Sat, 12 Dec 2026 21:37:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205D7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q+0hbaFs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797111443; x=1797370643;
-	bh=VpH4NVIxH//T99WQdqjVb5EF9n6RZ6eAfBLEP7AM1FI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q+0hbaFs8PxphdOMsW80e85jXPTQ7wQ/zqEHRJzNkm8PRq7CNMXbPdwlMKE9Vqkuk
-	 ycaEhHvQunt5TlfF2tFY3pIrxe8cqrqguYNlKvIYzRxaterISWeufzptUpUa1SK/Pw
-	 REz/z96TeNoHuuCrJE/G6fAjfgY9kgCdJK8SJIyVVlbNDmUTjGNanKnJUXSNqV2Mah
-	 oZbTmdfHWedLo9pQF2+CVR3lfB0DhYRThmH3+mV1y2AJm1NlHbDvjc6DkpSvVPKUfe
-	 9mVzNL4Gbr4QYpqc4YjfgtD9Ybt57+Ru+eoAL9jYogy2Iv/Dhh4ntgH3FRalkTqmI5
-	 /XdIHZX4bUdwQ==
-Date: Sat, 12 Dec 2026 21:37:18 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: "D . Wythe" <alibuda@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>, Sidraya Jayagond <sidraya@linux.ibm.com>, Willem de Bruijn <willemb@google.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>, Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>, netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>, Wen Gu <guwen@linux.alibaba.com>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v4 8/8] net/smc: switch the cursors of a connection in SMC_APPCLOSEWAIT1
-Message-ID: <20261212213711.1299071-1-hexlabsecurity@proton.me>
-In-Reply-To: <179681901510.3148.16651955600453127755@kernel.org>
-References: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me> <179681901510.3148.16651955600453127755@kernel.org>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: 13b7e36dc22d22bb9ebb42d4b77c736924d23422
+	by smtp.kernel.org (Postfix) with ESMTPS id C3A261F01564;
+	Sat, 12 Dec 2026 21:38:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797111505;
+	bh=ndjxfNydM2Cr3l7sk7aqp6jccKV/USHK34Q1GhJJdcw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mXiuKRMsH1RSD2wQ85U5e0FN4P577QwfbOYFCaI5JPk5wQ5CaN6PRG+ExdFLf8lsM
+	 hQnOGOI4CeQS58RszUslQ3KFUfWFUnwgSiad1m25Jfp1m2aguWoj2+pJKOuIEcEhR3
+	 cVUAS3oB03dMLlQaGpfYbZERYsw78ZhNaMBeaO6xO7/gw1qnJa9vqjdDQPL8+H7zqC
+	 wBWns2oMOfo1DNwED0WfgsJgp5CNjnokr5YO6IE8cDI5J3D2o6FTONjceRzGxM7+9h
+	 pRo9+aTMj5jsivrfBeogtFQW812RSB8KuKTTktCdmT6ViY+2N2CSkZD0kMiclt5F51
+	 yVHYZ48KwJnSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 50EAA530CA;
+	Sat, 12 Dec 2026 21:38:24 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 21:38:19 +0000
+Subject: [PATCH RFC net-next v4 2/8] net: dsa: add a tagger for MediaTek
+ DMA descriptor metadata
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,103 +83,247 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-mt7620-dsa-rfc-draft-20261208-v4-2-a2e0513944e9@gmail.com>
+References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
+In-Reply-To: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+ SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, 
+ "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797111502; l=6632;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=09iibcC+qo1BeRzGfPvVAcIlEZhIqueRLyIkmmsJYks=;
+ b=i2eIXUWNE5kvYF24pnLOn8OAMyZjV+qvks1fKHAS2E80+uVTLwiMRqeRI9V/+6G7g0FJ4kSxM
+ ECcge4VxPQyD47YCmAlyQ1bdRWR5RwonKUaFztuwLx8NESs2fG1GWQT
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, 09 Dec 2026 12:23:35 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [High] The fix is incomplete.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Yes. 8/8 leaves the other closing states as they are on net, and only
-the cover says so, under "Not fixed here". The commit message should say
-it too.
+The MT7620 frame engine does not carry the switch port in the frame.
+The destination port map is written to the TX DMA descriptor and the
+source port is reported in the RX descriptor.
 
-They are not safe on the fast path. I ran both outcomes you name over
-SMC-R (rxe), with the server's last 8192 bytes and its shutdown(SHUT_WR)
-flushed on the failing link. They are the same on net and with v4. In
-SMC_PEERCLOSEWAIT1, SMC_PEERCLOSEWAIT2 and SMC_APPCLOSEWAIT2 the client
-gets the bytes before the flushed ones and then times out without EOF.
-In SMC_PEERCLOSEWAIT1, when the server then sends one more CDC on the
-new link (a consumer cursor update), the client reads 8192 bytes that
-its RMB held, as stream data, and then EOF. I did not run
-SMC_APPFINCLOSEWAIT and SMC_PEERFINCLOSEWAIT; those two are by
-inspection. I have not run any of the five states on the slow path.
+Represent this as a tag protocol without an in-band header and without
+frame size overhead. On transmit the tagger attaches a per-port
+METADATA_HW_PORT_MUX destination, which the conduit driver translates
+into the descriptor field. On receive the conduit attaches the same
+kind of metadata and the DSA core dispatches on it before the tagger
+is consulted, so the tagger's receive hook only sees frames that
+arrived without metadata and drops them.
 
-> - [High] Taking SMC_APPCLOSEWAIT1 off the fast-path list sends half-
->   closed connections down the slow path of smc_switch_conns().
+Only the user port number crosses this interface. The DSA receive path
+resolves it on switch 0. Another conduit can translate different DMA
+descriptors to the same metadata if it uses the same port numbering and
+needs no additional tag information.
 
-The window where a close() frees the connection while the switch waits
-for a slot is real, and 8/8 makes it wider.
+The per-port destinations are allocated when the tagger is connected
+to a switch and released when it is disconnected. Each transmitted skb
+holds a reference, because netpoll can keep an skb beyond the RCU
+section it was tagged in.
 
-The delisted lgr: yes, I ran it. A test pause in smc_switch_conns(),
-before smc_cdc_get_free_slot(), stands in for the slot wait. When the
-pause starts, a test hook calls smc_lgr_terminate_sched() and holds
-terminate_work back. The hook stands in for a DELETE_LINK with
-DEL_LINK_ALL from the peer. I ran it on the server's lgr. By inspection
-the real message would wait for llc_conf_mutex there; the path that does
-not take it is the client's, smc_llc_process_cli_delete_link(), as you
-say. I did not run the client.
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ MAINTAINERS           |  1 +
+ include/net/dsa.h     |  2 ++
+ net/dsa/Kconfig       | 11 ++++++
+ net/dsa/Makefile      |  1 +
+ net/dsa/tag_mtk_oob.c | 96 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 111 insertions(+)
 
-With v4, a close() on the server in SMC_APPCLOSEWAIT1 then returns while
-the switch is still paused. smc_conn_free() runs before
-smc_switch_link_and_count(). The switch then leaves conn_cnt at -1 on
-the old link and one too high on the new link. Right after the switch
-the old link has one reference, while the run without the delisting has
-two. The new link has two references and no connection on it. So yes:
-from_lnk is put a second time, and the hold on to_lnk is never dropped.
-I saw no refcount underflow splat. The device removal that fails the old
-link then gives 11 warnings (in smc_ib_remove_dev(), rxe_pool_cleanup(),
-rdma_restrack_clean() and gid_table_release_one()).
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 1ac12680208d..29df6178c644 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17246,6 +17246,7 @@ F:	drivers/net/dsa/mt7530-mdio.c
+ F:	drivers/net/dsa/mt7530-mmio.c
+ F:	drivers/net/dsa/mt7530.*
+ F:	net/dsa/tag_mtk.c
++F:	net/dsa/tag_mtk_oob.c
+ 
+ MEDIATEK T7XX 5G WWAN MODEM DRIVER
+ M:	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index a81fe7ae4d18..f24dd2eed2d1 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -64,6 +64,7 @@ struct tc_action;
+ #define DSA_TAG_PROTO_KS8995_VALUE		36
+ #define DSA_TAG_PROTO_LAN9645X_VALUE		37
+ #define DSA_TAG_PROTO_RZT2H_ETHSW_VALUE		38
++#define DSA_TAG_PROTO_MTK_OOB_VALUE		39
+ 
+ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
+@@ -105,6 +106,7 @@ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
+ 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
+ 	DSA_TAG_PROTO_RZT2H_ETHSW	= DSA_TAG_PROTO_RZT2H_ETHSW_VALUE,
++	DSA_TAG_PROTO_MTK_OOB		= DSA_TAG_PROTO_MTK_OOB_VALUE,
+ };
+ 
+ struct dsa_switch;
+diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
+index 3c18314aee95..41a87ceb876c 100644
+--- a/net/dsa/Kconfig
++++ b/net/dsa/Kconfig
+@@ -185,6 +185,17 @@ config NET_DSA_TAG_QCA
+ 	  Say Y or M if you want to enable support for tagging frames for
+ 	  the Qualcomm Atheros QCA8K switches.
+ 
++config NET_DSA_TAG_MTK_OOB
++	tristate "Tag driver for MediaTek descriptor metadata"
++	help
++	  Say Y or M if you want to enable support for MediaTek switches
++	  whose frame engine selects the destination port in the transmit
++	  descriptor and reports the source port in the receive descriptor.
++
++	  The Ethernet conduit driver must exchange DSA hardware-port
++	  metadata with the DMA descriptors in both directions. The metadata
++	  identifies a user port on switch 0 and carries no switch index.
++
+ config NET_DSA_TAG_RTL4_A
+ 	tristate "Tag driver for Realtek 4 byte protocol A tags"
+ 	help
+diff --git a/net/dsa/Makefile b/net/dsa/Makefile
+index 3cd53124448d..2ffd41adc937 100644
+--- a/net/dsa/Makefile
++++ b/net/dsa/Makefile
+@@ -31,6 +31,7 @@ obj-$(CONFIG_NET_DSA_TAG_LAN9303) += tag_lan9303.o
+ obj-$(CONFIG_NET_DSA_TAG_LAN9645X) += tag_lan9645x.o
+ obj-$(CONFIG_NET_DSA_TAG_MT7628) += tag_mt7628.o
+ obj-$(CONFIG_NET_DSA_TAG_MTK) += tag_mtk.o
++obj-$(CONFIG_NET_DSA_TAG_MTK_OOB) += tag_mtk_oob.o
+ obj-$(CONFIG_NET_DSA_TAG_MXL_862XX) += tag_mxl862xx.o
+ obj-$(CONFIG_NET_DSA_TAG_MXL_GSW1XX) += tag_mxl-gsw1xx.o
+ obj-$(CONFIG_NET_DSA_TAG_NETC) += tag_netc.o
+diff --git a/net/dsa/tag_mtk_oob.c b/net/dsa/tag_mtk_oob.c
+new file mode 100644
+index 000000000000..93d8f3ad3a01
+--- /dev/null
++++ b/net/dsa/tag_mtk_oob.c
+@@ -0,0 +1,96 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* MediaTek DMA descriptor metadata DSA tag support */
++
++#include <net/dst_metadata.h>
++
++#include "tag.h"
++
++#define MTK_OOB_NAME	"mtk-oob"
++
++struct mtk_oob_tagger_data {
++	unsigned int num_ports;
++	struct metadata_dst *meta[];
++};
++
++static struct sk_buff *mtk_oob_xmit(struct sk_buff *skb,
++				    struct net_device *dev)
++{
++	struct dsa_port *dp = dsa_user_to_port(dev);
++	struct mtk_oob_tagger_data *data = dp->ds->tagger_data;
++
++	skb_dst_drop(skb);
++	/* Take a reference: netpoll may hold the skb beyond the RCU section. */
++	dst_hold(&data->meta[dp->index]->dst);
++	skb_dst_set(skb, &data->meta[dp->index]->dst);
++
++	return skb;
++}
++
++static struct sk_buff *mtk_oob_rcv(struct sk_buff *skb,
++				   struct net_device *dev)
++{
++	dev_err_ratelimited(&dev->dev,
++			    "RX frame arrived without hardware-port metadata\n");
++	kfree_skb(skb);
++	return NULL;
++}
++
++static int mtk_oob_connect(struct dsa_switch *ds)
++{
++	struct mtk_oob_tagger_data *data;
++	struct metadata_dst *md_dst;
++	int port;
++
++	data = kzalloc(struct_size(data, meta, ds->num_ports), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	data->num_ports = ds->num_ports;
++	for (port = 0; port < ds->num_ports; port++) {
++		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
++					    GFP_KERNEL);
++		if (!md_dst)
++			goto err_free;
++
++		md_dst->u.port_info.port_id = port;
++		data->meta[port] = md_dst;
++	}
++
++	ds->tagger_data = data;
++
++	return 0;
++
++err_free:
++	while (port--)
++		dst_release(&data->meta[port]->dst);
++	kfree(data);
++
++	return -ENOMEM;
++}
++
++static void mtk_oob_disconnect(struct dsa_switch *ds)
++{
++	struct mtk_oob_tagger_data *data = ds->tagger_data;
++	int port;
++
++	for (port = 0; port < data->num_ports; port++)
++		dst_release(&data->meta[port]->dst);
++
++	kfree(data);
++	ds->tagger_data = NULL;
++}
++
++static const struct dsa_device_ops mtk_oob_ops = {
++	.name		= MTK_OOB_NAME,
++	.proto		= DSA_TAG_PROTO_MTK_OOB,
++	.connect	= mtk_oob_connect,
++	.disconnect	= mtk_oob_disconnect,
++	.xmit		= mtk_oob_xmit,
++	.rcv		= mtk_oob_rcv,
++};
++
++MODULE_DESCRIPTION("MediaTek DMA descriptor metadata DSA tag driver");
++MODULE_LICENSE("GPL");
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_MTK_OOB, MTK_OOB_NAME);
++
++module_dsa_tag_driver(mtk_oob_ops);
 
-Without the delisting, the close() waits for the switch. The counts are
-right and there is no warning.
+-- 
+2.53.0
 
-On net the connection in SMC_APPCLOSEWAIT1 takes the fast path and never
-waits for a slot. But a connection in SMC_ACTIVE has the same window on
-net. I ran that with the same pause and hook, and a test knob that gives
-the server the peer's close inside the pause. A local close() comes
-after the peer's close, still inside the pause. Net and v4 both end with
-the same counts, references and warnings as above. IOW, 8/8 does not add
-the window. With 8/8 a local close() alone reaches it, while an
-established connection on net also needs the peer's close to come inside
-the wait.
-
-Then I removed the RDMA device of the new link, on net after the
-SMC_ACTIVE run and with v4 after the SMC_APPCLOSEWAIT1 run. The removal
-does not return: after 60 s the rdma link del command still waits in
-smc_smcr_terminate_all(), called from smc_ib_remove_dev(), as you
-expect. In both runs, about 30 s after the links came up, a timer
-expires with a NULL function (the WARN_ON_ONCE in __run_timers()). I
-have not found which timer it is.
-
-In a separate v4 run of the SMC_APPCLOSEWAIT1 case, without removing the
-new link's device, rmmod smc fails with "in use" although every SMC
-socket is closed. The timer warning shows there too. I did not run rmmod
-on net.
-
-With v4, if the lgr is delisted but the close() comes after the switch,
-the removal returns and rmmod works. I watched that removal, and the one
-without the delisting, for 60 s after the links came up. Neither gave a
-warning.
-
-The sndbuf: yes, that happens too, and I ran it. It needs a vmalloc
-sndbuf, so net.smc.smcr_buf_type must be 1 or 2. That is not the
-default, and I ran it with 1. The sndbuf descriptor must also have
-is_reg_err. An add-link that failed earlier sets it, and I set it with a
-test knob. With v4 the close() then frees the descriptor inside the
-pause. KASAN reports a slab-use-after-free in the switch: a read of size
-4 in smc_switch_cursor() (inlined in smc_switch_conns()). Without
-is_reg_err there is no report. On net the connection takes the fast path
-and there is no report either. By inspection nothing is written through
-conn->sndbuf_desc. Also by inspection, 4/8 makes this wider: with 4/8
-the switch reads conn->sndbuf_desc->len every time, while net reads it
-only in the catch-up.
-
-So this sentence in the commit message is too broad: "While the link
-group is listed, a close() that meanwhile frees the connection waits in
-smcr_buf_unuse()." It is true for the RMB, the link count and the link
-hold. It is not true for the sndbuf, and nothing makes the close() wait
-when the lgr is delisted.
-
-Thanks,
-Bryam
 
