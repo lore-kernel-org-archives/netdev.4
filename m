@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797067950;
-	b=S9EvnNj0aBnX7Y61FJFi1LOXH34Ft8dqA9vEHEhrKUN0v0w6MVQ9bF8E+hVvm9xCOGh+
-	 Lvl9iizP8oU83mDEPOLa1GejPGr9HqbXwyUIJ2AdVRgxmq7KTzCPbd/6yyjs9ySvojiTf
-	 PeN2mbQ7NE6nOnYHrVETot96w47Wpj6UbvgOKiiW5noqtJG5td21ohzrf37wMCcXxwrz8
-	 JOwxbm/2t09/5EsuxBvvP28Po66RUeSnzopgUumxmTDhWvmIFAR7c0G42vZZP6jlNkBvk
-	 /wRzmpZ/YBs0EyxDTgbrZHvrFwyoUohzi7+yiYbwA8dUsx8hUD6yhJBwfOlWuCytsaA==
+	t=1797067951;
+	b=seuH9hYghXpTTLSLtR+tMdsrK9+rhMRRdlvi24iUqxdQLM8E1VLYz1yLp97tQbtnLJi+
+	 IHDt9fsF705i+klJk6xebaYCuZRJ75hLGtYECeEW5IA7F71ECNEKkKq5aTmUW+IXM83cF
+	 anXhQFgVO55IdI9sLC1k9y0SThsVHFtu1/DWXhvAOCRMNRxU0+OyI1Jo9f+plloPOXIEE
+	 X5e2IWFoq1FI6xzDdIHeE0inmFMqG9gNA5dO6E6bhU/oZbLHYpsaoNjuJOsguik5IV1x3
+	 zgjxiAsOxeY7m+vXdYcn4OBFp5oDO9N//6e/ZwqY7OQhDCKK80jEsIU9lusABEVU75g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067951;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mBmLvorTJtcWBG8vymKyojIrz6XohWpGB0Z6zkE3D8U=;
-	b=BHvjMg95rN2aaTpvW+fBmuwfDQgXSt0zu4370OuazCcL8JAOusOTY1t4SC/852VtO2H7
-	 Rvs+c3V2JxlOQ0N1UAIz7A9z71eRNQFvnwwQRbQ+MkCuvVKBndu1s3j4Wkk5L2dda8Ohg
-	 1PIxltyhB03f/ViFSF61yvEM6jWjKAAwA/xnSYC5c3iRC71/eZzSvQgSLO7siY1NUORoP
-	 qX5gK9l3KyloVc/bStUZM7aGOkfKXnI8T7AJrRawipbKN/FP8tHvGFas03TjV24OcRLg8
-	 75TEfUjSnY3qxowbDQHEsvEno6LdQRF9vWMexKQIKUj5iYaQ9gsRmfWUDWVtPRvRCaA==
+	bh=CPkNLeGI3fRIdeCA0Oj7n84UbAoYOYqhufKrHZKSeiU=;
+	b=NMnLwENSrF0o+1RZqYJd+eBY5f+fRY9gtYvu54oEiLtS0NQq/UM+h9++Rqj9Kp40zrQX
+	 pHueFav3NvrdlMDFE9Ga+CTgyc6JeHMfr3KqIfxIWBLM5nF8nqPpeLbI/ytpG99IBq82C
+	 U9BsIuVuO+RO33GO5ZXPVFwLGpFoBul/EGdloDEJZxSbyhIljY4B07ms4uJpx+aMYBr48
+	 Jgqd2CbbfKn3XKgPsBjvTAIzMhaTtI5flQCfE6Tmy3GSavgHZCilAXk8TxdnooO/Kvs/N
+	 mE+4QOl1zYzCExpB+0aE61sKmxcfRfBmMYoJH5O9PyhEpTBB7ORVJOYhN5Dmlge+waA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIawMqP1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGtFMcfM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAD4606A32C;
-	Sat, 12 Dec 2026 09:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BC5606A690;
+	Sat, 12 Dec 2026 09:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIawMqP1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGtFMcfM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797067950;
-	b=tIZgvgMdTP6/8OIFIsGbFuF123WRZ/IdQXUenzgM4juXhP12vb9y4LAUzIbixKas6++j
-	 Kaf8dHqITTc0CqInq5XDyqWD8OYFmUU/1/tJkTuhMdY6qjhUAyWjHd4G8ay3OiHBCb94W
-	 ALIUMe1qK0HrGR7ARdVf8HugyNrILLHm4MyJ5aK72jKH8ll/hPFheSOAL+h9ZcKbauSeB
-	 O+n8lV/Qv2MQIWlMh35nA2bX4xxm0p+TARaWI423enO/toG4SBD6PXzff0ISxVf5M9MTW
-	 zO8TQuTFw6Fj7GfAdsoA4u8ysdplRXpMe+Gm8Bd2DMrjanqXNto8cUMr9cHDeLIGKmA==
+	t=1797067951;
+	b=lHqOIQK+/zAHUQnrmuF7xsJVVNZbVpereawb7W9Lval46I0L7cv437NDZbh3bwEoGvVO
+	 LUXSJ9YofsVHeTuzeFIxLszxa9NnojnkuKUH8rJLAvoAwHTcWjw6UzbEKWa9wCgvsXESe
+	 ToIWFuDX4bdsjHJciS1fK3tmlRlLwXoXWSbDWL6wXaWtuqlre2EJYRtTMuIjhgk/pOqb1
+	 RjAiHzatMC/M0/XJUFbK3+0zyA70nbkOuQ71AUhlblgwqMtxOtEslsDnDPIZOZ1YFqTQ8
+	 2DVDbKA6hGZc/S+FTby1GRhJ/zdaBKnwVuC55tWwTx5F5Cn4PqfE1uQqc6tUtLTiDZg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797067950;
+	c=relaxed/relaxed; t=1797067951;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mBmLvorTJtcWBG8vymKyojIrz6XohWpGB0Z6zkE3D8U=;
-	b=vIUroImB9LzcNK68FUEnpK+I7gW0L5i33SEX54M8EX4PvwZPMRJCNN8kpMDQx+H2MhTZ
-	 aI8PwSOZBsSMtDszI7Z5m49RizBhmK5vkvPbqHQyryKaDa7/Vb3+ATZkygplg0hFQBZmU
-	 oYZFs1nQLbjmqgOhqZ8QkqHZ+QWluROjufxktvZmL9am1d60/5B+2B3KjUkyYNEPXP1F6
-	 cMUicluICtNPLQXYOfwTh5rpuZXBEDxUeihqXOssX22/ffgOhSEtwzANYMKCU4w28FYtC
-	 2D2ZHWRz8WRxeO+Lli8I4QYaMABt7Ve3GdAWq+aK/GddRt/7MocSekgWjrJhHPAkxcw==
+	bh=CPkNLeGI3fRIdeCA0Oj7n84UbAoYOYqhufKrHZKSeiU=;
+	b=MWGxsYcxwjg+2DsiW96BRARMfEyIdGiN4iNVIyY/b/wV6u6Q9ygrsOJNhEv4eu0jgxec
+	 Oc9sTNogbbKrFDMnJ/GBx0rUbips0Rs5WfSXgF1sqOrpPM2ZzTFYQxsi1AMswLsBE6Toi
+	 44BOdswW8ti63RS4CWNfCJjmnFMa8FaK7qVmPCwcvTWTtBRwGKY9wfVlLqbDUViGy1apS
+	 CCAIcF9LQ4pc1FnaoYAEBZOEaBXdyUB8cD0xHgFipb9n88Zlw8kaYIbLb/04e+rowl4fe
+	 1juwfdm6E+HfWVnLy2fB/TYK+/lChzl9nmpn6du67jGq2y8eAB4iFKCQKyHWlsZsVPw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7B6CB1F01562;
-	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 17F831F0156A;
+	Sat, 12 Dec 2026 09:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067950;
-	bh=mBmLvorTJtcWBG8vymKyojIrz6XohWpGB0Z6zkE3D8U=;
+	s=k20260515; t=1797067951;
+	bh=CPkNLeGI3fRIdeCA0Oj7n84UbAoYOYqhufKrHZKSeiU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HIawMqP1MqTHk04O3RLysZZIAbIXwbF5oVkMG3g3u3sPVR2zN+J+NWUrgY6+hbG+T
-	 sCp0G5L4a/RALvrceK6z+iuAvnM+gOhzZOYy1AVbLu3hux3J/6kSxXLKU1crpDPYty
-	 Et1vIbCbkYLCD0nb39NWqR0HU5JdSD7gaDTDBKguZtJclmL6Uuc04/nME+ktKWsI1+
-	 MwwfLtBUQMRxukSCZppRBnimNCw1cVXsdqroUWGkE8oQuVhyTnhxhma5kdI6CEHMr0
-	 V26+uUI46LAgxApd2ECm8Dg0DVt47sTUcD9oevB4YZ0+zs9x+o1XjUlJTFpSViy8Cu
-	 MX1CMOeIsQerg==
+	b=bGtFMcfM57ZyEJnKBWpt8ilGG89fwJU2ppzeHGD8YfwTtdM9TdB+Qm7xI4FEoDMX8
+	 2wFH8zPN+BTcSvVaISrdg7Bbh2Zbti7eeQ+3zJO7DZ65kuw0QCO8eXT0aSgY6b9WqF
+	 IZgQDVTWW6Qv6Zdclgb70DB42A0f2cY3Z3EEjWs7jKuRjgNvdyh0wCUbGWwWS7W9yy
+	 4bGbQ+BcgUDvGlnnf06TZObpOKF7ZVQ4+mn7f9DP9Yy6G0RUaw5KdPZKjRtg9wYzho
+	 lPlo1OaDabhbpJ6MGO+SITFdqplwbz33d2uLi+ERNMACWvzDzwIF0TS7maSHRZGZyr
+	 xTN1RdwksCqwg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0470552D85;
+	by lkml.kernel.org (Postfix) with ESMTP id 974B952D93;
 	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:32:26 +0100
-Subject: [PATCH net 1/4] net: mctp: pin bound socket with
- refcount_inc_not_zero() in lookup
+Date: Sat, 12 Dec 2026 10:32:29 +0100
+Subject: [PATCH net 4/4] net: mctp: test: add KUnit test for failed
+ mctp_register_netdev() rollback
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-net-mctp-core-v1-1-3c9878fbb4fd@microsoft.com>
+Message-Id: <20261212-net-mctp-core-v1-4-3c9878fbb4fd@microsoft.com>
 References: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
 In-Reply-To: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
 To: Jeremy Kerr <jk@codeconstruct.com.au>, 
@@ -93,13 +93,13 @@ To: Jeremy Kerr <jk@codeconstruct.com.au>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
+ Felix Marti <felixmarti@microsoft.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067948; l=3496;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067948; l=2789;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=J8KNr3NX/umnzr9hhfg8iKuL644Hf3Kua+EOR+ov6oo=;
- b=/surAix/ZEeR8sPcnnmQREIbnaPeyuj3fAqw6wc2Iw/5xqhtU+lVwj2zYeRbUt7wj7ql4eT93
- qq9IrL1YgS+CVn6G+QTaVpJZJVhrX91osJOFrWx+Y/qyvg5+83aW30D
+ bh=3ZN+fgSQTl1Vd+BvXGm01EZSTZn2FA2oq7SQJsZS+qg=;
+ b=T37gVKeg66+Wtgc3gG7FAiMZYtP0f2rpxgTXktQ2OnXhNagC1i2YS3rcsi/gmiCMkNNtXs5Ko
+ SEfpA7A/JfjCN9+jOQXFEpjETfFvcus2P9wn3Uyt5a0xixMmS+m70Fs
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
@@ -110,96 +110,85 @@ Content-Transfer-Encoding: 7bit
 
 From: Felix Marti <felixmarti@microsoft.com>
 
-mctp_bind() sets SOCK_RCU_FREE so mctp_lookup_bind() can traverse
-net->mctp.binds[] under rcu_read_lock(). When a bound socket closes, an
-RCU reader in mctp_lookup_bind_details() can load sk from
-net->mctp.binds[] just before mctp_sk_unhash() removes it and observe
-sk->sk_refcnt == 0 after sk_common_release() drops the final socket
-reference prior to RCU grace-period destruction.
+Add mctp_test_register_netdev_duplicate_name to verify that when
+mctp_register_netdev() fails with -EEXIST on a colliding interface name
+before NETDEV_REGISTER notifiers run, dev->mctp_ptr is cleared and the
+netdev reference acquired by mctp_add_dev() is released back to its
+post-alloc_netdev() baseline.
 
-mctp_lookup_bind_details() currently returns a matching mctp_sock
-without checking or incrementing sk->sk_refcnt. A single-packet message
-can then queue onto a dying socket instead of falling back to a wider
-live bind, while a multi-fragment SOM message passes the zero-refcount
-socket to mctp_key_alloc() -> sock_hold() (and subsequently
-mctp_key_unref() when mctp_key_add() rejects SOCK_DEAD), triggering
-refcount_t addition-on-zero and underflow warnings (and panicking under
-panic_on_warn).
+Drafted with assistance from GitHub Copilot (Claude Opus 5.5) and
+verified on net/main under ARCH=um (CONFIG_KASAN=y) and ARCH=arm
+(CONFIG_PROVE_LOCKING=y), with revert-falsifiability verified under
+ARCH=um (CONFIG_KASAN=y).
 
-Acquire a reference on the matched socket via refcount_inc_not_zero()
-inside mctp_lookup_bind_details() (continuing the widening-scope lookup
-if sk_refcnt is already zero), and release that reference in
-mctp_dst_input() once sock_queue_rcv_skb() or mctp_key_alloc() has
-completed.
-
-Discovered by an AI code review agent and drafted with assistance from
-GitHub Copilot (Claude Opus 5.5) while auditing OpenBMC MCTP socket
-teardown; the live RCU unhash race window was not triggered directly,
-and the fix was validated on net/main with the in-tree KUnit test in the
-next commit, which forces sk_refcnt to 0 on hashed sockets (all net/mctp
-KUnit tests passing under ARCH=um CONFIG_KASAN=y and ARCH=arm
-CONFIG_PROVE_LOCKING=y; reverting this fix under ARCH=um triggers the
-refcount_t addition-on-zero and underflow warnings).
-
-Fixes: 833ef3b91de6 ("mctp: Populate socket implementation")
-Fixes: 52024cd6ec71 ("net: mctp: Set SOCK_RCU_FREE")
-Cc: stable@vger.kernel.org
 Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- net/mctp/route.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ net/mctp/test/route-test.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-diff --git a/net/mctp/route.c b/net/mctp/route.c
-index 96fd75ea791b..1a3c8f6fa488 100644
---- a/net/mctp/route.c
-+++ b/net/mctp/route.c
-@@ -72,12 +72,16 @@ static struct mctp_sock *mctp_lookup_bind_details(struct net *net,
- 		if (!mctp_address_matches(msk->bind_local_addr, dest))
- 			continue;
- 
-+		if (!refcount_inc_not_zero(&sk->sk_refcnt))
-+			continue;
-+
- 		return msk;
- 	}
- 
- 	return NULL;
+diff --git a/net/mctp/test/route-test.c b/net/mctp/test/route-test.c
+index c81726d8afa1..b215613bf5a8 100644
+--- a/net/mctp/test/route-test.c
++++ b/net/mctp/test/route-test.c
+@@ -1828,6 +1828,50 @@ static void mctp_test_route_output_extaddr_no_eids(struct kunit *test)
+ 	mctp_test_destroy_dev(dev);
  }
  
-+/* Returns a socket with an incremented refcount; caller must sock_put(). */
- static struct mctp_sock *mctp_lookup_bind(struct net *net, struct sk_buff *skb)
- {
- 	struct mctp_sock *msk;
-@@ -436,6 +440,7 @@ static int mctp_dst_input(struct mctp_dst *dst, struct sk_buff *skb)
- 	struct mctp_sk_key *key, *any_key = NULL;
- 	struct net *net = dev_net(skb->dev);
- 	struct mctp_sock *msk;
-+	bool msk_held = false;
- 	struct mctp_hdr *mh;
- 	unsigned int netid;
- 	unsigned long f;
-@@ -503,8 +508,11 @@ static int mctp_dst_input(struct mctp_dst *dst, struct sk_buff *skb)
- 			}
- 		}
++static netdev_tx_t mctp_test_dup_start_xmit(struct sk_buff *skb,
++					    struct net_device *ndev)
++{
++	kfree_skb(skb);
++	return NETDEV_TX_OK;
++}
++
++static const struct net_device_ops mctp_test_dup_netdev_ops = {
++	.ndo_start_xmit = mctp_test_dup_start_xmit,
++};
++
++static void mctp_test_dup_setup(struct net_device *ndev)
++{
++	ndev->type = ARPHRD_MCTP;
++	ndev->mtu = MCTP_DEV_TEST_MTU;
++	ndev->netdev_ops = &mctp_test_dup_netdev_ops;
++}
++
++static void mctp_test_register_netdev_duplicate_name(struct kunit *test)
++{
++	struct mctp_test_dev *existing;
++	struct net_device *dup;
++	int init_refs, rc;
++
++	existing = mctp_test_create_dev();
++	KUNIT_ASSERT_NOT_NULL(test, existing);
++
++	dup = alloc_netdev(0, existing->ndev->name, NET_NAME_PREDICTABLE,
++			   mctp_test_dup_setup);
++	if (!dup) {
++		mctp_test_destroy_dev(existing);
++		KUNIT_FAIL_AND_ABORT(test, "alloc_netdev failed");
++	}
++
++	init_refs = netdev_refcnt_read(dup);
++	rc = mctp_register_netdev(dup, NULL, MCTP_PHYS_BINDING_SMBUS);
++	KUNIT_EXPECT_EQ(test, rc, -EEXIST);
++	KUNIT_EXPECT_NULL(test, rcu_access_pointer(dup->mctp_ptr));
++	KUNIT_EXPECT_EQ(test, netdev_refcnt_read(dup), init_refs);
++
++	free_netdev(dup);
++	mctp_test_destroy_dev(existing);
++}
++
+ static struct kunit_case mctp_test_cases[] = {
+ 	KUNIT_CASE_PARAM(mctp_test_fragment, mctp_frag_gen_params),
+ 	KUNIT_CASE_PARAM(mctp_test_rx_input, mctp_rx_input_gen_params),
+@@ -1855,6 +1899,7 @@ static struct kunit_case mctp_test_cases[] = {
+ 	KUNIT_CASE(mctp_test_route_output_direct_no_eids),
+ 	KUNIT_CASE(mctp_test_route_output_gw_no_eids),
+ 	KUNIT_CASE(mctp_test_route_output_extaddr_no_eids),
++	KUNIT_CASE(mctp_test_register_netdev_duplicate_name),
+ 	{}
+ };
  
--		if (!key && !msk && (tag & MCTP_HDR_FLAG_TO))
-+		if (!key && !msk && (tag & MCTP_HDR_FLAG_TO)) {
- 			msk = mctp_lookup_bind(net, skb);
-+			if (msk)
-+				msk_held = true;
-+		}
- 
- 		if (!msk) {
- 			rc = -ENOENT;
-@@ -623,6 +631,8 @@ static int mctp_dst_input(struct mctp_dst *dst, struct sk_buff *skb)
- 	}
- 	if (any_key)
- 		mctp_key_unref(any_key);
-+	if (msk_held)
-+		sock_put(&msk->sk);
- out:
- 	kfree_skb(skb);
- 	return rc;
 
 -- 
 Git-157)
