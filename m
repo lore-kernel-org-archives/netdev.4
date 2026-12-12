@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797067960;
-	b=jkV7VnqVUCFZKTaxKF2uqA25erGx2OLed2mniLlzmcgFeZ2OM5XF65jMTHqEYtiAIHES
-	 GRgX6biJU+98Zo+jQTGT59z3FoVrzFsFtPSAkJnisZmtMAhdjTjkXrZmmhbOyDvdf9nTr
-	 r4KS7R0iLbiwsVPATJkhMjrkXNceszdNRaIkfSdu2X5DORVLyBNZgOV0HqDdNCn9FVeIr
-	 XRkDfO+NQzEG/Yf8q0SSn3s1SV8LmsLSzyCet0RsyyMz0DIWd1BLd6sIw3IIHyr8exITm
-	 k59wn0S5roNrWiLClbtxjS1vlzp2hfrL7hiL0OxaRb9V5SARrGLz0ucGB3CTQ07FkdQ==
+	t=1797067951;
+	b=RKrrfpPstSgAZXdA6LKcopcTXO7ZnISKPDsFMe3Un/fwapvqco95tfd0KeutA2SifBfe
+	 HmRTREBk3+QJPZSpaP8s23hVGfOG0OI6PtbA96W3rgY/ITyIHtAHrbST44c4bWWuHnRSf
+	 Ind3JwSwSeU9dkcAf+ZBvg9Yc1mcWA/Yg6q29M9/fnOQp72mlKESchs9xrBi+oDkfoxFX
+	 QGrkPjY1gqg8ot1WpNTs+zNPN8uOuUuYZfFFFn7dw/qGVev5mVMVHZIrnujCnkCANKM/8
+	 q6Dj1Qh8xh8OByfoyDajU9K8RwQV14vW8sXSxEQ2+zsDQ8B5AIqVnCQEldvuLjItoKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067951;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IczqhT/ngYzulqw+NtG7pfX1MzAhuXzIEp/QuDf63gc=;
-	b=5SaETGpOADh0qRcmcgIpAC6blemjAWRKP6XZpi+5YeD1JUmjS+x+hig6ONfg0AGXr5J5
-	 g9Lxedq4VES6O3UGOsrhdqXHnbNg+O2FIMWhAlTiOVP3mualDLyqpJ6MlpVR9x53iGC5G
-	 krOprw26D1YufDIu8hPcoORvQepezvDr5EbpeicHOxDOcv0F0i6XknC25W6ulRzM7BxLt
-	 EaK93aiB4tEHiV9rkfv3n+F5niHwPLHE6puT1fnI46G2O4vm/Y/mTr2u26LtN/3HGCK2X
-	 KpE3TJ4OgRR8AdFHrqQ/AhRECT9OxVl+0LW4Z/RR2pWhJF0vvBKR9/B+TTWytk22Smg==
+	bh=RjM/zEb/F3pvTaG7HNHMZwVnSm7Mhtvc/OQt21nSej0=;
+	b=BDzklBemmiexzwJETmLSVjSOfWZ3EFg131XviZ7GmlDh9o8pnr72BD3p09i35JPZ2VLo
+	 jVu4al1lRybx3OSzdHPp5Armj4ldSKh6QhgHOqbmyx9CZUyFAbIPxN2MlrulORLe0HWZl
+	 ePlU+d/EOdqk+4jDtf+vsV37AcDmjZjKgA6LJbmNyalr7i403xZL9apfXIa6TDhz8+bnK
+	 Yrtquv4CYnrPtBGobPiaXHgzFkoQdEGp3IV+ZYmOjt9OhVbawgLiQw6xA5HH9iKtfedHt
+	 qDOUZNjy2jArezrB+F9/urkHAOPMNtfs+V16sf2a5LM9YNutL1akYgUMSlgJw7xfOyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/pDK4ZG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5kHikom;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5CD606A338;
-	Sat, 12 Dec 2026 09:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450D8606A68F;
+	Sat, 12 Dec 2026 09:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/pDK4ZG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5kHikom
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797067960;
-	b=fbEx6U+ogWRkF4PvvDdvGYTRFRSI/p/x/GhNlcOpoWDUoX8jXJ9hQ/42BsxeG2iNOqb+
-	 RUjM9oX/+awmrzLhibvCTq/LfeZWEh4TC9AgaWoql4gGVrT13mJzX+v5ZBXmeWa5Wehzx
-	 Vx5CrNhB6mE2GY1u+nd+xeJtPOuFd6cjdljilcem9iQh4eaaMC3DvGi1K1ToAZdRoPXD8
-	 3n/ydpKjpTtrf3oLtABYy+IVlkzoaVc3KIP915aKBwZDiUjUhFkbmkTDhw6lcorRSNer2
-	 F0XBp8xdJMh7HW+TqDgQigsudi2AZQHFVZfr9i0ve6pT/nwdd7+WyTep7nQ0lwm52iw==
+	t=1797067951;
+	b=VriwLeQpgCzjiRYuAHy60tcvW3yudvUFimD83GcpD46r5rlOCuvRAPfthw+uKk44ufoG
+	 dWTO022Wy4c1108f8Z+fS0vFgIEVbXXOZdguaJljATS5Ds/9u4d1oLKdslamzXErZgs5b
+	 nw0zgu3nCOnj0zC6XbZp8R9po3lYOatBh1QWqLhz4Ek1yMstWkQr0Qbq12APwn8VvovmM
+	 eQnmHwV95v1r5CpSY75XXNjgQ77vvc4zER3ZSfQAyZzCl1/cFc2xWeuL921U7TObovS+G
+	 XBpTaLde9poIG6w7Je8zcPnftUeZDIF3ZesSYSc2KOYnd290ol6cOlzjMtME3hJ71Hw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797067960;
+	c=relaxed/relaxed; t=1797067951;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IczqhT/ngYzulqw+NtG7pfX1MzAhuXzIEp/QuDf63gc=;
-	b=iP/TleTbVYh4AJu1NU1H89ZmIAJsBBkQ4EYbDsYxdjKQLCw0JHbAny61064R1ZFt+guL
-	 3K+hNIX98DdpYvflVZ5eixduAs6HZ63g1gnNGVSthY477g6LWjlauGgcYN3x1Xtxtvui3
-	 GVxVf82cozui+vIZXiQLBsHS1eCskltLC746tCru4xbmZ9PasN0tYAYZsl4klm3Svetgq
-	 ZAazeaNHKQcx2ez+Z7y34/qwNPQB4OZL3rLfJ9HWMhDIY81FbZYhRqt+CpWzL303YJ6XW
-	 ysoRN9TPSokryPBeSxefG0v1w9+N2XpFpUKfSVhqZzyf1iXojl52nuF9PeFYoG9LgmQ==
+	bh=RjM/zEb/F3pvTaG7HNHMZwVnSm7Mhtvc/OQt21nSej0=;
+	b=O0Jl9ECwKU3PhC2nJP2LmvbZ8BNW3Scr+6G9N7Paiur8zESkQdkWVt3xCsyHQTQlpiIh
+	 OEnqB81CW/z4r4RbLmJI0b5fM71KM4kz7nWoPWa4+NKcttHYCjJn4iy5vzZPnvy/cmT0S
+	 3SnaejkQB4YQVAdxeSJxz5NX63rVb/SOxHYiCbALIko9LM5GpV9NMUm9pmEdV396lgv7R
+	 6CcQzbk+0GzehV7yNBVMTFyW3s9zLvk2zGwaHT8jMTgrVBwHiieb/dPMRlj1u5ENXwZ2I
+	 zot0swQEAeawmU0aCKFDVNh2oDhZ3X9U/Fh4496fFqv4ywkybzAK0h7/ddygBJTjq8w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A84B1F01564;
-	Sat, 12 Dec 2026 09:32:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DD3F31F01566;
+	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067960;
-	bh=IczqhT/ngYzulqw+NtG7pfX1MzAhuXzIEp/QuDf63gc=;
+	s=k20260515; t=1797067951;
+	bh=RjM/zEb/F3pvTaG7HNHMZwVnSm7Mhtvc/OQt21nSej0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n/pDK4ZGK6B8+29a7KUyNwIJuokxkXWRzpKKW1EFkEfW1YzZsk1o4pNoQUT1VDosQ
-	 PULbucgrlcPwMk7ki8J3BKGnTnbaye1Fp6HjHn4eADT3pb4DbmWpJBUSe9CItUF9eF
-	 eez46Y81aHsTY6zH67V4oRm85TdL1LNCAZE7a21QePUnjRTFhJY6DWQ336KuzBLStG
-	 e4I1XV6bTK4Zqpd9cFMYVYMZrbSfD8KxWpHC9CmNSEcWC9X3IQ2D5CQE/gToYvYbyK
-	 cxnARNOSJBKu91ZDHVYxuRDAHzkTFPSZVrSJFHkYzOEADqfHX2Dk8HEwitGRHKBGKs
-	 I152olE2drC2w==
+	b=j5kHikomxVRt9IDAg+FatMNOmmwADXt/pKqVu1WWh/RIp5wlyrA26tgTy6IW79aBp
+	 KndBYlORCEAijVjKEL+jWYxCvBPY2+i+QbXF/jF8ea0FLwfUWWh9bON7ssR6sNcHHZ
+	 oJsv9C/RfjOp2aZauxmftZdJtnU+M7tpnprMHaKuaRPz2X1xNwXvV6Jy/1c4knNnKm
+	 j5CUMH3M3ZIUMefRJx0Ib6m42ZJN6W3KviLkLaf9iW4Ml3GFgAtxnH87nfxdABJ7am
+	 FLj78FGtmhWtXN25C+HeRgi1xKD5NmFL6mhl46d3lDxPlfIDCfec24wdXNJDQ3qcE9
+	 J+rQ3FTE2lxqw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 81A7D52DA2;
-	Sat, 12 Dec 2026 09:32:38 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6756B52D8F;
+	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:32:38 +0100
-Subject: [PATCH net 4/4] net: mctp: i3c: clean up bus resources when netdev
- register fails
+Date: Sat, 12 Dec 2026 10:32:28 +0100
+Subject: [PATCH net 3/4] net: mctp: clean up mctp_dev when
+ register_netdevice() fails
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,25 +84,22 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-net-mctp-i3c-v1-4-f91e4d7962de@microsoft.com>
-References: <20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com>
-In-Reply-To: <20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com>
+Message-Id: <20261212-net-mctp-core-v1-3-3c9878fbb4fd@microsoft.com>
+References: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
+In-Reply-To: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
 To: Jeremy Kerr <jk@codeconstruct.com.au>, 
  Matt Johnston <matt@codeconstruct.com.au>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Frank Li <Frank.Li@nxp.com>, Leo Yang <leo.yang.sy0@gmail.com>, 
- linux-i3c@lists.infradead.org, Felix Marti <felixmarti@microsoft.com>, 
- Simon Horman <horms@kernel.org>, stable@vger.kernel.org
+ Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067957; l=2548;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067948; l=1978;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=QAdSgFO/9YY7ZkmVevDLTp8wfrUHaPuaUwmemHm3EzM=;
- b=mF7SRBQf5fi4eNLS8ZMv8isXcx5c/rjo6lx2LrJtMWlKOvS35f2cPE3BI/4DMUzGS9MIwQziM
- gGXHagl3wB9D22O5QW5/l8lERCNeYve9mTpUoODWlL04GQ3gDAhjfYI
+ bh=kCgjT6wmq4Jmsl8zquaBiaFOEDh+5pQXvIbk4ysrrUY=;
+ b=1vYOhS0MBpyHnRnmQQyChmwfG5+Y2rdmSCjhPRd2z7vAnKjGW0WOyfaohOLkhOxLtrYfYKL/K
+ VV6Z76VOq3CBSUTtSbd3trFIfxkubXJgs7Vk20bqV2PYTKnFUD7QNsX
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
@@ -113,71 +110,57 @@ Content-Transfer-Encoding: 7bit
 
 From: Felix Marti <felixmarti@microsoft.com>
 
-In mctp_i3c_bus_add(), if mctp_register_netdev() fails before
-register_netdevice() reaches ndo_uninit (for example in mctp_add_dev()
-or when register_netdevice() fails an early name collision check with
--EEXIST), jumping directly to err_free_netdev frees ndev while
-mbus->tx_thread is still running and mbus->list remains linked on the
-global busdevs list.
+mctp_register_netdevice() calls mctp_add_dev(dev), allocating struct
+mctp_dev, taking a netdev reference via dev_hold(dev), and publishing
+dev->mctp_ptr before calling register_netdevice(dev). If
+register_netdevice(dev) fails before NETDEV_REGISTER notifiers run (for
+example with -EEXIST in dev_get_valid_name()), NETDEV_UNREGISTER is
+never dispatched, leaking struct mctp_dev and leaving dev->mctp_ptr and
+its extra netdev reference behind when the caller frees dev.
 
-Make mctp_i3c_bus_free() idempotent (mbus->tx_thread is already cleared
-after kthread_stop(), clear mbus->tx_skb, and use list_del_init() on
-mbus->list) so err_free_uninit can safely clean up whether or not
-ndo_uninit already ran.
+Call the idempotent mctp_unregister(dev) helper whenever
+register_netdevice(dev) returns an error.
 
 Discovered by an AI code review agent and drafted with assistance from
-GitHub Copilot (Claude Opus 5.5). Compile-tested (W=1) and tested
-against net/mctp KUnit tests (CONFIG_MCTP_TEST=y) on net/main, and
-reproduced on an unpatched baseline and verified on an integration
-kernel under 2-SMP qemu-system-arm (-M ast2600-evb,
-CONFIG_PROVE_LOCKING=y; no physical I3C hardware attached) using a
-loadable mock i3c_master_controller module that pre-registers a dummy
-netdev named mctpi3c0 before i3c_master_register() and then calls
-i3c_master_unregister() (panicking in mctp_i3c_notifier_call() ->
-free_netdev() on the unpatched baseline).
+GitHub Copilot (Claude Opus 5.5) while testing mctp_register_netdev()
+failure handling. Validated on net/main with the in-tree KUnit test in
+the next commit (all net/mctp KUnit tests passing under ARCH=um
+CONFIG_KASAN=y and ARCH=arm CONFIG_PROVE_LOCKING=y; reverting this fix
+under ARCH=um leaves dev->mctp_ptr non-NULL and netdev_refcnt_read(dev)
+at 2 instead of its initial 1).
 
-Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
+Fixes: 67737c457281 ("mctp: Pass flow data & flow release events to drivers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- drivers/net/mctp/mctp-i3c.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ net/mctp/device.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-index fe4100e4cf09..1beb018fa069 100644
---- a/drivers/net/mctp/mctp-i3c.c
-+++ b/drivers/net/mctp/mctp-i3c.c
-@@ -505,7 +505,8 @@ __must_hold(&busdevs_lock)
- 	mutex_unlock(&mbus->devs_lock);
+diff --git a/net/mctp/device.c b/net/mctp/device.c
+index 9f76ff092559..27067c490a56 100644
+--- a/net/mctp/device.c
++++ b/net/mctp/device.c
+@@ -480,6 +480,7 @@ static int mctp_register_netdevice(struct net_device *dev,
+ 				   enum mctp_phys_binding binding)
+ {
+ 	struct mctp_dev *mdev;
++	int rc;
  
- 	kfree_skb(mbus->tx_skb);
--	list_del(&mbus->list);
-+	mbus->tx_skb = NULL;
-+	list_del_init(&mbus->list);
+ 	mdev = mctp_add_dev(dev);
+ 	if (IS_ERR(mdev))
+@@ -488,7 +489,11 @@ static int mctp_register_netdevice(struct net_device *dev,
+ 	mdev->ops = ops;
+ 	mdev->binding = binding;
+ 
+-	return register_netdevice(dev);
++	rc = register_netdevice(dev);
++	if (rc)
++		mctp_unregister(dev);
++
++	return rc;
  }
  
- static void mctp_i3c_ndo_uninit(struct net_device *ndev)
-@@ -638,17 +639,15 @@ __must_hold(&busdevs_lock)
- 	rc = mctp_register_netdev(ndev, NULL, MCTP_PHYS_BINDING_I3C);
- 	if (rc < 0) {
- 		dev_warn(&ndev->dev, "netdev register failed: %d\n", rc);
--		goto err_free_netdev;
-+		goto err_free_uninit;
- 	}
- 	return mbus;
- 
- err_free_uninit:
--	/* uninit will not get called if a netdev has not been registered,
--	 * so we perform the same mbus cleanup manually.
-+	/* uninit may not have run if registration failed early;
-+	 * mctp_i3c_bus_free() is idempotent.
- 	 */
- 	mctp_i3c_bus_free(mbus);
--
--err_free_netdev:
- 	free_netdev(ndev);
- 
- err:
+ int mctp_register_netdev(struct net_device *dev,
 
 -- 
 Git-157)
