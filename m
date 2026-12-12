@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083662;
-	b=UhTT4eUPTUKFJrPTaRcTKR4tV82n7Ccm+vgeFUM00UCEpnzypvkmudDNsaoZZCIAlaO3
-	 u0UTH8KqIL6VHpXaZqfok34SSqPLhLvFlGfX6VIQ9AjzO2jS6ZXvJ4KTqfyik37rXEqHw
-	 FbnqVB4+9f9R6fifu9NLYH4yxN3fpXS+LkE2aZHBGxUToIkKmynI/WSGyiNEbitfT8C8b
-	 NQ3vCkInS3gVWVNjZBYfi13sPwN6yaTEtiJlv2fehtlrFkHFh1m4S7OkhQAtkBarztC9X
-	 cVLRKw1OlVC5Sja+6zWmq1JkTu2rP5H3vj9BP6O3wrLrg5sTyfhtS4aCVgc7LARziJw==
+	t=1797084406;
+	b=ZtdQ9HzH6oW5WKNE5zZezhiVaOWwhbrPiSuJPEVjwhu2Z4clwB0d+B7cRuAhcuBjUNTJ
+	 sSQfhjCw5vTqlj7SiW9q3h50PEYV6B2pkBKolQ2Gz8dQjl7aCE+XUF0fPUfr6vtDWPXUo
+	 MxBIzoFDSrlYkUU4TE1aFkD3NoojuWkv+JRK/00rkf2MxgUCMyB4qflecb6Qysy9PQv9N
+	 S+OqvE2U3wnKcy81a0E5GfK3YSssx1ABitOJXBh0IP0/i1Hswi8YpdE2SCEmO8cI39Qd1
+	 L2pAt3f6ZpBDr1NqMn+tPFx4aO72AlG3qMyGw5LifJoXmLUK8xQx7BW2Y7t8cf+IH3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083662;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iNDpb826/qf40TvtUQhPL0vwM+9Zht9SZx3PQdFbDWQ=;
-	b=vxn6YBE6EgNceQqxnD+Ks+0wDjQ+wQ8btodIcEKAFdii+qWUBPJAzkqAiPfp+AIhNl+l
-	 bquTEUDlCalQbfqu1q+G604Fp8+HnDSJnok90bYyIhdKtFpZCqp+aj4TcuOHZfpWV6wCg
-	 5rqbZmvX/nMphRdRj5Agi8/S1kT3Dt7es88gw7DZGC9DWg3c0k/WhlLQ4yiA2+kvhMu9e
-	 hlNM/aLk645fzVVlFAKDRmjavxvVw5PMdaq+mUqBCNgU5mTfk1AT2Uij9c4k6ovzFoUOx
-	 bzF5KhfJLiNDc08BwgZUCSDLYrMiK8iCMOz8wR9geab2/IZZuKFNfMdEcU8n8Y3B2Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084406;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=S1i+ZguvPWaXwbzreBkesmvhknxzQ3PJrpVIPl1HtLU=;
+	b=Xfz9yNm1RKZGep7Y7+E0W9rZnd1BPY5/xJ0ZNk/BiZx/GMk6Wxwm2G3cmOdNOhFE07Gx
+	 p4B1NtmJUrpce1rIwqVXKaEJDD6CNOj3CXs1nbvsl3oP2ecHsPk5n3Vcx6XoEg+uOtoR/
+	 smvpvUi8Z4Sj1R7+kEoVtzuxyaNh9grXOUZfNiSD/AuBuPvKsmxqdTQbrZRknbIat4dk5
+	 7vaGPBBfPYb7siEmgiczYJKAXfLqd73oqEl8uv4TN1cD/Kxq0HOF1W1htq6ZSWFl62xMD
+	 TxsofqZPfekR4mOh9XHevx0dAKxcYjlmuGIaJV+XVHU5/rBA6JZ6wYjvFGCQOar3w+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9sSxPWt;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=kGS45VlC;
+	arc=none smtp.remote-ip=220.197.31.9
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7052606A335
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 13:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7052606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33762606A31A;
+	Sat, 12 Dec 2026 14:06:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33762606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9sSxPWt
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso19159935e9.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 05:54:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797083660; x=1797688460; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iNDpb826/qf40TvtUQhPL0vwM+9Zht9SZx3PQdFbDWQ=;
-        b=U9sSxPWtsXZO/2zisjP2VcokPdlLjsIrfPOqFCVYF2qa1gZU97+Z0ad2bHRLFRc3l2
-         efNMgAH7X9hpaPQJyGaGEmFweQC5G4tfFFgl/qlMttmw/SL4PfIoNDj+53V1w0R5zLoi
-         zRZNEHur6403pzjBC8mI3waLgqK8WthwpOl2DeYYEsPdo1Y94xOXf4ATneaCohxYObcG
-         686dun1rSs6ayX8qBbe9ZfLcHldIe/ro/Ryp4neBISVZkxGy5vF7G30+IPjdyZAyqe5N
-         89pz/1u7Ga43D920Pd+5t0mAoBnqcakXsbrJ8z014JJrI3IhiR0QIk2peCmDbs9JqWpE
-         uwKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797083660; x=1797688460;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iNDpb826/qf40TvtUQhPL0vwM+9Zht9SZx3PQdFbDWQ=;
-        b=0cbKAr/kSj/8D5mjQqsVjg21UytcttOSiKiR1xNlKH09yhhKYyZsoNeHtBmtSa8rtj
-         soxSqjs1bEFN91zIUAS+omgdRefGlmBYVKJUMBCXb3nJ+eik4vKq2UubDFAf1OGfLXaC
-         rD0ahXMrVzcNRHZuaIqD+CCEuUZkva5yPJDhEmvOwVNKQaaNk070rcaLLuZwJEDqK2Yh
-         trGXYAAHSiUveYihWYmcsqYkDDyHLwxz+xZU4uO/70ZcIih0PqRepW0lKoy8JK53sDsO
-         oi4YmX3ADadei77plZc9/HXH/OLcddJbO7Rlk53IljJaUpfoxhbtRdjNMLcnt9LSBefK
-         jLUw==
-X-Gm-Message-State: APuU4Z+Dh6bL3UH/uiP096oFNEhRnuS0YaBDk/HYVdqqHlYKKbYqusoM
-	8oLINtbxJbL+rg4Jz2eEpO84rO141Xz3N737WxWd5vDy7VxwcNfujbnj3L5o1Ltw
-X-Gm-Gg: AZFdTZdjxG/FkHW7lsiURMuJmOm+2E6y2rLWisDHsZn5abDIjMQquuWcQVo0g/tJ3Uu
-	6vYewWSl5sT2m28auG/3jdv9iUXjhhZQnXg8Y0nyqjkvAbY3PHj208iOgaLNzUNLDKYcXWzhY58
-	bpFsG95tZYDlwylZJuAB1hKe8RN8duCjaCx7ppADcy2HuSePdAjXTTkmUtY3B9LztzIfBtbostM
-	LnFOV3RCndSqZckO814y4c4IkToP3HwHO3CAu0fgrvNMRpThPciiO/jpA/MJpE52ok7oAR2nebu
-	c3JnISDUoezqfK025aO9rkdGNihzqre1VlcjWbiNHIShHjaRfl2cfBdP5KD6rWfkxkFEoiQoX+e
-	DWufWtFWacw/whxR5VpMF4qRh6xVpsGZiaUYRQ9hfKHAYC8aAxo1KfbWZrlv+bsly4qr5f4TJMY
-	0BgbiYBLb8Ewf4+k86yGj1SHocAOtw0ESV2kREMUGq8zB4eWfhH/qVxqrjx1stULgMsice12Ro3
-	jQIn75cV+UAgHgX8sqFHzhSJvZKYE5DMMbrd7DuTN8Rkr48tE3/XM7zRqH8PyKAnKqvoIeeXSKh
-	+zxDT8LG+vARD42uDcuCM1bOR5w+CXQ9flaa
-X-Received: by 2002:a05:600c:1c08:b0:4bb:69b2:d3df with SMTP id 5b1f17b1804b1-4bc3689f5c5mr27324325e9.25.1797083659959;
-        Sat, 12 Dec 2026 05:54:19 -0800 (PST)
-Received: from ubuntu.home ([2a02:a03f:a75e:9a00:55a6:84c7:14c1:2068])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm100643295e9.11.2026.12.12.05.54.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 05:54:19 -0800 (PST)
-From: Justin Iurman <justin.iurman@gmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	andrea.mayer@uniroma2.it,
-	justin.iurman@gmail.com,
-	liuhangbin@kylinos.cn
-Subject: [PATCH net v2 2/2] seg6: drop the packet if no outer source address is available
-Date: Sat, 12 Dec 2026 14:53:54 +0100
-Message-Id: <20261212135354.6310-3-justin.iurman@gmail.com>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=kGS45VlC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=S1
+	i+ZguvPWaXwbzreBkesmvhknxzQ3PJrpVIPl1HtLU=; b=kGS45VlCNXjIKiaTzp
+	bVoIG70oDj3hyskZXsl9D0SAk9QlGQP0/yLIASkoUK5Wq/NC4Nc0jotlh9s03Dj8
+	l/XM/iz6N9UPDdAwKM7RgmMqF+kO2zVSfZUCEu7DgeLf9qz91HZRAiTjlTHNA1Mi
+	j46MwqAhlaylj1y/wpVghOMWU=
+Received: from pbo.. (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PykvCgDnL8W7VB1rnpzgFA--.53344S2;
+	Sat, 12 Dec 2026 22:05:48 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net: usb: sr9800: reject endpoints with maxpacket <= 1 to avoid divide-by-zero
+Date: Sat, 12 Dec 2026 22:05:47 +0800
+Message-Id: <20261212140547.1554861-1-pointerliu@126.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212135354.6310-1-justin.iurman@gmail.com>
-References: <20261212135354.6310-1-justin.iurman@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,130 +64,63 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PykvCgDnL8W7VB1rnpzgFA--.53344S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur15trWDGF13KrykKF4xtFb_yoW8Aw4rpF
+	Z3CFZYyr4UAryxW3yFqw48u34Yva18GryYkFyfZ34IvF13Ar1Fk3WFga43KFy2krZ3Ka47
+	twsrtr1Uu398W3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UM5l8UUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlhxm7WsdVLyE+gAA3h
 
-When no tunnel source is configured, set_tun_src() ignores the return
-value of ipv6_dev_get_saddr(). On failure, the source address of the
-freshly pushed outer header is never written, so the packet is sent
-with whatever stale bytes were in the skb headroom.
+sr9800 requires the bulk OUT endpoint maximum packet size to be at least
+2 bytes because sr_tx_fixup() computes padding modulo (dev->maxpacket - 1).
 
-Select the source address before skb_cow_head() and skb_push(), and
-return the error before touching the skb. The lwtunnel and seg6local
-callers then drop the packet. The BPF callers (bpf_lwt_push_encap() with
-BPF_LWT_ENCAP_SEG6, and bpf_lwt_seg6_action() with End.B6.Encaps) do
-not drop it but return the error to the program, which is why the skb
-must be left untouched on failure.
+Currently, usbnet_probe() only rejects bulk endpoints with maxpacket == 0,
+and sr9800_bind() performs no lower-bound check on the bulk OUT endpoint
+packet size. A malformed or emulated USB device advertising
+wMaxPacketSize == 1 passes probe and triggers a divide-by-zero error
+(#DE) in sr_tx_fixup() on the first transmitted frame.
 
-As a result, a local sender now gets -EADDRNOTAVAIL from sendmsg() in
-that case, where the send used to succeed.
+Reject bulk OUT endpoints with usb_maxpacket() <= 1 with -ENODEV in
+sr9800_bind(), and add a defensive guard in sr_tx_fixup().
 
-Fixes: 6c8702c60b88 ("ipv6: sr: add support for SRH encapsulation and injection with lwtunnels")
-Signed-off-by: Justin Iurman <justin.iurman@gmail.com>
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified in QEMU on mainline v7.4-rc6.
+
+Fixes: 19a38d8e0aa3 ("USB2NET : SR9800 : One chip USB2.0 USB2NET SR9800 Device Driver Support")
+Cc: stable@vger.kernel.org
+Zizhen Liu <pointerliu@126.com>
 ---
- net/ipv6/seg6_iptunnel.c | 31 ++++++++++++++++++++++---------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ drivers/net/usb/sr9800.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
-index 3bc47c5614ff..b00e99c8457a 100644
---- a/net/ipv6/seg6_iptunnel.c
-+++ b/net/ipv6/seg6_iptunnel.c
-@@ -107,12 +107,13 @@ static int nla_put_srh(struct sk_buff *skb, int attrtype,
- 	return 0;
- }
+diff --git a/drivers/net/usb/sr9800.c b/drivers/net/usb/sr9800.c
+index 6fd33a5b2279..86ae38adc0ea 100644
+--- a/drivers/net/usb/sr9800.c
++++ b/drivers/net/usb/sr9800.c
+@@ -117,6 +117,11 @@ static struct sk_buff *sr_tx_fixup(struct usbnet *dev, struct sk_buff *skb,
+ 	int padlen;
+ 	void *ptr;
  
--static void set_tun_src(struct net *net, struct net_device *dev,
--			struct in6_addr *daddr, struct in6_addr *saddr,
--			struct in6_addr *route_tunsrc)
-+static int set_tun_src(struct net *net, struct net_device *dev,
-+		       struct in6_addr *daddr, struct in6_addr *saddr,
-+		       struct in6_addr *route_tunsrc)
- {
- 	struct seg6_pernet_data *sdata = seg6_pernet(net);
- 	struct in6_addr *tun_src;
-+	int err = 0;
- 
- 	/* Priority order to select tunnel source address:
- 	 *  1. per route source address (if configured)
-@@ -128,12 +129,14 @@ static void set_tun_src(struct net *net, struct net_device *dev,
- 		if (!ipv6_addr_any(tun_src)) {
- 			memcpy(saddr, tun_src, sizeof(struct in6_addr));
- 		} else {
--			ipv6_dev_get_saddr(net, dev, daddr,
--					   IPV6_PREFER_SRC_PUBLIC, saddr);
-+			err = ipv6_dev_get_saddr(net, dev, daddr,
-+						 IPV6_PREFER_SRC_PUBLIC, saddr);
- 		}
- 
- 		rcu_read_unlock();
- 	}
++	if (unlikely(dev->maxpacket <= 1)) {
++		dev_kfree_skb_any(skb);
++		return NULL;
++	}
 +
-+	return err;
- }
+ 	padlen = ((skb->len + 4) % (dev->maxpacket - 1)) ? 0 : 4;
  
- /* Compute flowlabel for outer IPv6 header */
-@@ -164,8 +167,14 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
- 	struct ipv6hdr *hdr, *inner_hdr;
- 	struct ipv6_sr_hdr *isrh;
- 	int hdrlen, tot_len, err;
-+	struct in6_addr saddr;
- 	__be32 flowlabel;
- 
-+	err = set_tun_src(net, dev, &osrh->segments[osrh->first_segment],
-+			  &saddr, route_tunsrc);
-+	if (unlikely(err))
-+		return err;
-+
- 	hdrlen = (osrh->hdrlen + 1) << 3;
- 	tot_len = hdrlen + sizeof(*hdr);
- 
-@@ -213,7 +222,7 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
- 	isrh->nexthdr = proto;
- 
- 	hdr->daddr = isrh->segments[isrh->first_segment];
--	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
-+	hdr->saddr = saddr;
- 
- #ifdef CONFIG_IPV6_SEG6_HMAC
- 	if (sr_has_hmac(isrh)) {
-@@ -251,12 +260,18 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
- 	int hdrlen = ipv6_optlen(osrh);
- 	int red_tlv_offset, tlv_offset;
- 	struct ipv6_sr_hdr *isrh;
-+	struct in6_addr saddr;
- 	bool skip_srh = false;
- 	__be32 flowlabel;
- 	int tot_len, err;
- 	int red_hdrlen;
- 	int tlvs_len;
- 
-+	err = set_tun_src(net, dev, &osrh->segments[first_seg], &saddr,
-+			  route_tunsrc);
-+	if (unlikely(err))
-+		return err;
-+
- 	if (first_seg > 0) {
- 		red_hdrlen = hdrlen - sizeof(struct in6_addr);
- 	} else {
-@@ -300,11 +315,10 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
- 	 * always comes in the pushed IPv6 header.
- 	 */
- 	hdr->daddr = osrh->segments[first_seg];
-+	hdr->saddr = saddr;
- 
- 	if (skip_srh) {
- 		hdr->nexthdr = proto;
--
--		set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
+ 	if ((!skb_cloned(skb)) && ((headroom + tailroom) >= (4 + padlen))) {
+@@ -718,6 +723,11 @@ static int sr9800_bind(struct usbnet *dev, struct usb_interface *intf)
+ 	if (ret)
  		goto out;
- 	}
  
-@@ -340,7 +354,6 @@ static int seg6_do_srh_encap_red(struct sk_buff *skb,
- 
- srcaddr:
- 	isrh->nexthdr = proto;
--	set_tun_src(net, dev, &hdr->daddr, &hdr->saddr, route_tunsrc);
- 
- #ifdef CONFIG_IPV6_SEG6_HMAC
- 	if (unlikely(!skip_srh && sr_has_hmac(isrh))) {
++	if (usb_maxpacket(dev->udev, dev->out) <= 1) {
++		ret = -ENODEV;
++		goto out;
++	}
++
+ 	/* LED Setting Rule :
+ 	 * AABB:CCDD
+ 	 * AA : MFA0(LED0)
 -- 
-2.34.1
+2.43.0
 
