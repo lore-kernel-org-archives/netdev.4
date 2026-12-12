@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065505;
-	b=ZqzasRrS2gR35TmF2qL3n+EctXN0RDzcKemhJErJV2rzw9UKHiEyRGqMolLVrIFv82Re
-	 XJTOtLUqJQSeSEmRb7z7Fi3t+VxGo5vWD4G/WXEqpUWeKsmZW3o7mptEzXViJSARUeJ/B
-	 skX3MzZ8ThiQOYWAWxtiDmmP+/KM83i2iaB1ycKka6Pvr0e/HhVzoF7qRgMsW3lisxhw4
-	 7l3oR3ncnyPS8jBTN/xCFNxVN93gXvYPfYWnIvq5FgV709kv16EoRQ/1YfrzoyoJe+nzY
-	 wxr6/8n0ziGllwx2FN8ir25v3r1YY3t5I/76g/o0PfM1NkMRbG0S559fmF1mJTlLigQ==
+	t=1797065601;
+	b=ALZYi+91OuIlfnBA78G/XxMRm+f+ODbiajrNnGnvR5q2WapL0m3L3frKBL6wZWB2UENX
+	 s+iEVrneQU3JSxKxVhhpaWhL5xtIGo6zJh8i467rKwHmic4k+Wm0xTB5S2W68OtSAHb6K
+	 TuQUyQW8qwlL/T1si07hOgI3khdrajn7fCKv5T+Q+fCXWgLCm/SR3fPuQm49Bi3IA8757
+	 ZnbmGetyKxNizP7vHtidMDrxfyO3xcnn8IGtrjXJ7cNjQooDgyOHWgGtM4OfB+6DF53pp
+	 9uEC+YuiXpMLbQc6m5S4AqV2nxZi8LcIEW6Tz/37lSOo2qSlmeJh1AYfN9qJLoU+bvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065505;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CTLcl6GqrWOfqcy4PKUC22BUfWQauklcZYFtil5CjW4=;
-	b=ekIEDSQd3OTQ+02mMNKaCGpoTzpKb5dNIFD6mobnV/vUvu6wPVD5P5gpshu1UN9iH3MX
-	 NWiPG2NAF5grs6M1synLuNmQ9MtMa0ugJ4D35Lo2wiF5QcSe+jRJZLS84vio9sSpw2Qo8
-	 IkK+Vzu/dSI/07q2h3MKCNAAPHrampf065DaOs0lAnjtu9it8GgCil3Se3O/CKD+DFGbA
-	 Z4FR+89zMNnB7xM9qPZ1hExxGD9BkpZ8+HjPtemUruuncgncncDk9N09zT0RiEOPg/uB6
-	 vFrTgcTgDB/xkSIhte+jtbcWO6kMQh/FaSKnWYa+zMPi3BTe+eoxv2ykpuj8GHDDYng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065601;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BVB1cEF4xbhR0GYYiByOxzUCLPWYpmgprvzI0DCvddM=;
+	b=Z9LP5SQiwFqWLzJuugOA+oY7znXjluzZdcFF8yxQ5bRaltvciIaeHNt4N6hYCDdnShUs
+	 wluLsIiQHv2wGz6aQthgYdeqX+UVBfG6gQjpuN2Gg/C3I3RG3XFQ9abUyklEMOWALaXH2
+	 aspzk33niD1dbKF3AKjd541o4TcZ3ISy5FrSMKNJ2JjqXisDE275xsaNWLq/zGYRqu0Nd
+	 TxUPJwYVLp8ANnoLujU9naKxWptJY9uAPRDGhaDQkuN6nubK72dtJQJh7KBYxIaPDPvUf
+	 16v8Faq7UBPgAMNx7MaOKOVfbG0iBUH0UpeaicN8O4/YdO4u3sSSVpyGTPQvKlH2L9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="mm/QxpUK";
-	arc=none smtp.remote-ip=91.218.175.174
-Received: from mta0.migadu.com (out-174.mta0.migadu.com [91.218.175.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxFNxuj9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2E2606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 08:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2E2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1ED606A31D;
+	Sat, 12 Dec 2026 08:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mm/QxpUK
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=WGpn3iNQIVdIWG9499nN1p1lmrQHEnuTff5y3WDGINM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797065501; v=1; x=1797670301;
- b=mm/QxpUKWQI8sUrYi8QBjnFgTLtroOaxMgWyUQQmBxkoUU3VwieeIMeZwXxcUShUW67clzaa
- fXGI5zxNl4uUg4WxjSFvnq1A7j/HgqO4PtG0BzHOy1M51yC1TZ92p/qd/XLSnM8MBJlqM2fg6qD
- aGBm+VjQgND6vSOKRIQojxPY=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 12402102cbf486ae;
-	Sat, 12 Dec 2026 08:51:41 +0000
-X-Mizu-Trace-ID: 12402102cbf486ae
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: netdev@vger.kernel.org,
-	willemb@google.com
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	bpf@vger.kernel.org
-Subject: [PATCH net-next] netkit: Add software tx timestamping
-Date: Sat, 12 Dec 2026 16:51:32 +0800
-Message-ID: <20261212085133.146378-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxFNxuj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DD71F01562;
+	Sat, 12 Dec 2026 08:53:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797065600;
+	bh=BVB1cEF4xbhR0GYYiByOxzUCLPWYpmgprvzI0DCvddM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=oxFNxuj9m3pVuj3ha8SkzO7sEfLxdL6XxsE+A7Id1dKAvW9a3mbbfDrVahds703WR
+	 4T8YaGi/WpmOIRQDuyNhsztgzdoVzppS9TfoP/pWwKHaX+fREKm+szXBopepVB/UE5
+	 8S1U7OqOAf2hYIP1ZcB3Q1NIymmjo3aHlf1iM49avQpYtmglPi7WhWNVdyHd90qVEo
+	 OWpUpaqSBY5EUJSHWxi3FrtGQVM8b2cBOJnQU4Jjp+Rg4PYGcZgcsyGDa11HwOfbKp
+	 C371YDQqhob40AlLyqQpK69uG4f07fecEYnkfmZaP89dT5jUBdpwXJeloXGO2Thqag
+	 7QXAs4Zhcj4ig==
+Subject: Re: [PATCH net-next v11 01/12] r8152: fix
+ RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+From: netdev-bot+sashiko@kernel.org
+To: hsu.chih.kai@realtek.com
+Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
+ nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+ edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ mail@birger-koblitz.de
+Date: Sat, 12 Dec 2026 08:53:19 +0000
+Message-ID: <179706559962.3148.8393300437054361508@kernel.org>
+In-Reply-To: <20261208072343.2411-2-nic_swsd@realtek.com>
+References: <20261208072343.2411-2-nic_swsd@realtek.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,48 +64,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
-a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
-SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
-no other driver xmit is on that path. Same for the SND callback of BPF
-tx timestamping. Traffic redirected to a NIC still gets one from the
-NIC driver, since skb->sk survives the redirect.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
-the BPF program runs, and report the capability via ethtool. Traffic
-redirected to a NIC now gets two reports, one per device, same as veth
-with a tc redirect.
+Low priority / nit picks for your consideration:
 
-Doing it only for NETKIT_PASS was considered too, to get one report per
-packet, but a redirect with BPF_F_INGRESS would still get none then.
+- [Low] This patch carries three Fixes: tags (195aae321c82 from 2021,
+  fd3c7d080df5 and ad2a55b63b41 from 2026), so it will be picked for…
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- drivers/net/netkit.c | 2 ++
- 1 file changed, 2 insertions(+)
+--
 
-diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-index 82e608e733d9..f076ab63c82c 100644
---- a/drivers/net/netkit.c
-+++ b/drivers/net/netkit.c
-@@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
- 		     !pskb_may_pull(skb, ETH_HLEN) ||
- 		     skb_orphan_frags(skb, GFP_ATOMIC)))
- 		goto drop;
-+	skb_tx_timestamp(skb);
- 	netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
- 			    nk->scrub);
- 	eth_skb_pkt_type(skb, peer);
-@@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
- 
- static const struct ethtool_ops netkit_ethtool_ops = {
- 	.get_drvinfo		= netkit_get_drvinfo,
-+	.get_ts_info		= ethtool_op_get_ts_info,
- };
- 
- static int netkit_queue_create(struct net_device *dev,
+r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+
+This commit changes the register settings in the shared rtl8156_up() and
+rtl8156_down() paths for the RTL8156, RTL8156B, RTL8157 and RTL8159 chips.
+It removes or changes the version gates on PLA_RCR1 BIT(3),
+USB_SPEED_OPTION and PLA_MCU_SPDWN_EN, and adds Clear_SDR setup. It also
+sets ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry, and uses different
+OOB RMS/MTPS values for RTL8157/RTL8159.
+
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index 4815235e8e730..d00cc911ae135 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+> @@ -6820,8 +6820,7 @@ static void rtl8156_up(struct r8152 *tp)
+>  
+>  	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_OOB_CTRL, NOW_IS_OOB);
+>  
+> -	if (tp->version >= RTL_VER_16)
+> -		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR1, BIT(3));
+> +	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR1, BIT(3));
+>  
+>  	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_SFF_STS_7, MCU_BORW_EN);
+>  
+
+[ ... ]
+
+> @@ -6860,6 +6860,23 @@ static void rtl8156_up(struct r8152 *tp)
+>  	if (tp->version < RTL_VER_16)
+>  		r8153_u2p3en(tp, true);
+>  
+> +	switch (tp->version) {
+> +	case RTL_VER_13:
+> +	case RTL_VER_15:
+> +		/* Enable Clear_SDR */
+> +		ocp_word_set_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(15));
+> +		break;
+> +	case RTL_VER_16:
+> +	case RTL_VER_17:
+> +		/* Enable Clear_SDR */
+> +		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xd378, BIT(7));
+> +		/* Clear SDR bit */
+> +		ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(15));
+> +		break;
+> +	default:
+> +		break;
+> +	}
+
+[Severity: Low]
+This isn't a bug, but could this patch be split up by chip generation?
+
+The commit carries these tags, so it will be picked up for stable:
+
+    Fixes: 195aae321c82 ("r8152: support new chips")
+    Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
+    Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
+
+The RTL8156/RTL8156B parts don't look like they can apply to trees older
+than fd3c7d080df5. At fd3c7d080df5^:
+
+  - RTL_VER_16 does not exist.
+  - rtl8156_up() already clears USB_SPEED_OPTION RG_PWRDN_EN |
+    ALL_SPEED_OFF unconditionally.
+  - rtl8156_up() has no PLA_RCR1 BIT(3) clear at all.
+
+Both gates edited here, "tp->version >= RTL_VER_16" for PLA_RCR1 and
+"tp->version < RTL_VER_16" for USB_SPEED_OPTION, came in with
+fd3c7d080df5.
+
+The new switch statements in rtl8156_up() and rtl8156_down() use
+case RTL_VER_16 and case RTL_VER_17 labels, so they would not compile on
+those older trees.
+
+That means the changes that matter to existing RTL8156/RTL8156B adapters
+would need a manual backport:
+
+  - the PLA_RCR1 BIT(3) clear
+  - the 0xd3ca BIT(15) Clear_SDR on RTL_VER_13/15
+  - ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry in rtl8156_down()
+
+The commit message also only says:
+
+    Several settings the datasheet requires for these chips were either
+    missing or gated on the wrong version range
+
+What goes wrong without each setting? For example, does WoL/OOB wake fail,
+is the link lost after ifdown/ifup, or is it a power state problem? Without
+that, it's hard for backporters to judge whether the 195aae321c82 Fixes tag
+is worth a backport.
+
+This entry also reads more like a cleanup than a fix:
+
+    - PLA_MCU_SPDWN_EN is not used by RTL8157/RTL8159, so stop managing
+      it on up/down for them.
+
+Would it work to have one RTL8156/RTL8156B patch with Fixes: 195aae321c82
+and a separate RTL8157/RTL8159 patch with their own Fixes tags, each
+stating the failure users would see?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208072343.2411-1-nic_swsd%40realtek.com
