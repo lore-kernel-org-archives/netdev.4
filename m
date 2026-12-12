@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070260;
-	b=g682haJXGNeAdiCZzDmXqT2jEBbp3vxAiM9DnkXNS4BsrnYtvnS+MABL7YUrX6MnpT3Z
-	 bfDCX5M0zAkR/9l183uV3LD9Em5YIkXcSPnpzcGPpRNyEPjqoPkzO1y9MdolwjNvCRoJw
-	 HMwqPg+oV0ylWJyTXKO7ypOEnSkk4bSCYN0vk9YdKWxuULpKpqHV2tM3YiG/FC/8YUjX6
-	 TG1/aXy9vxHsKaPJQZuVD1L090M5kvjHSxScHBjyf8DYx9HMKrN+np+AdSq/CfRYgiDb3
-	 U1V2UCnPzEb0wR5qQNoyqtFLjNyp0KG5/3YM7i7VQix896+ZR4rr+28KoZKNelaDfGw==
+	t=1797070262;
+	b=nFcxQzwhl7EebPsxbdyrxvKgXRqZKlR/5KV4KK/qSjgiYVLNE9AMqJCBIrIdOc6dK9F8
+	 CWvoqS1YxjYO63yF+a4Fpf065cFzmHbJZUqAIhzwPN26DCZ8EKsj33yhTsGu9Bviq0huF
+	 GpDIvmorwBzaEUR0bZ32OLGfT6n3aXqmfwM/TRf33c0Yxh1kcAiMqqfFr6hGJCYjvqUwS
+	 0EFOoHTZKRHIyA+0RiuPom+hcKVEv6dlZqBZF7gX+16gPKueszrau8+kHNBq6NhOw8SRQ
+	 BQjtdAvB3U0N0fPgegO8+7M801zKG/8lqdllEM5uX/had2m9k5g2wYbNl5y2TqW2HPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070262;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MMZo3nuRq1fNHuJksLQJwxEmDaAgLmjYoo7tCQUCoPg=;
-	b=awdjbq42ZPJw60UELyVAR9SEr/S3uvTfPGs6d86sdPVZmCUa5PEF0Tk9CW1lCmLAF7aO
-	 xbzEZCn+w9XvAkEfZb16bDUS2Jfwhisy/XJI4NFb0xVciK2c+EMi2mI75bHAy7sw1Nmls
-	 0tj2hrwlHpecY9J3htgu/IVq/UFn/fo6MYbzKag2wvvNdVhlu7QvTrrFBYmO83NbvC7a9
-	 DPabzNx7i61WmlhhWxtIAuO/IakFEmyDoAUyA+s0VYy1y7chny1vyWIA0KxIgjL63aps8
-	 RiC8FJ0eKROR3w2gSJVsYDbnevSGOB9Hl673li3rtN5+8Qsy3dwmFUGy6htigCSLJBQ==
+	bh=h+CBCkTfV7c+fIDISNupmDUJytUXkbtNvDlrKmWfsgw=;
+	b=ZFucHmS2Hwuxy8cstApn6wu0BS0K1yRa00GFiWhGBUT4MJykjhGVAeyJ3WuVXMw7t7eN
+	 pE6TvarUEeOP2uJJa+OMsKW3K53vPj2JgGmh6AH88WSbpLQbzeGsFyDQcYVX7nnrobP+T
+	 5DoanqDvCWKoaoE3/u4Sz7tb4xkxSTAc/pjK4b9gR/AuHY+hZkCcsQ33u9A9dG277qyol
+	 SOPGUm14GbL+3cGUVQdJV4aAYXgxzyGIe7YoFs0peGwK4mpOlAvNYkYDYPLm3+DcODp+P
+	 ZEX3wsoNTafJpS2xdCK+Sx+FSZtAIen+ABcqknYFrNe0vQ+JF/Q7KHGRTsjy5/cMLng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaMmQaCn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOvjLrhB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963B4606A31A;
-	Sat, 12 Dec 2026 10:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06749606A32F;
+	Sat, 12 Dec 2026 10:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaMmQaCn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8131F00936;
-	Sat, 12 Dec 2026 10:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOvjLrhB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18601F00936;
+	Sat, 12 Dec 2026 10:11:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797070260;
-	bh=MMZo3nuRq1fNHuJksLQJwxEmDaAgLmjYoo7tCQUCoPg=;
+	s=k20260515; t=1797070261;
+	bh=h+CBCkTfV7c+fIDISNupmDUJytUXkbtNvDlrKmWfsgw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kaMmQaCno3DothrEe9H2XCdX+g/LBeT+QgIK9owImQFP3SYZtw6sn/wLrZ2Fbsxqv
-	 eSFvo8N/8VHsvWykT61hYRmHaQf3OPRegwNCo2AUWJ4MikH8wHIi6Mo6mWtgQOlCy+
-	 b7S8bUxM7jWSpUsizwzebEz6W02Bwfbejbl9PL+OW6qduvtaTgSxiSUcsh3/5lSkbL
-	 mxsoF4/ASPIeAlzkLEXmsZ8K+2UmbdAluYAp8Br+dAyUAwMo4ghmhpL+RzKPzlkIDg
-	 of6pIWudfDaoJSKerBlx0mmLfHFyaqN0s1X2PsKq7BP++jOnHn4pK+SVW9Mv5qOefX
-	 9hzYWL+QyifDg==
-Subject: Re: [PATCH net-next v7 1/4] net: ethtool: tsconfig: allow selecting a
- provider
+	b=SOvjLrhB2wwnGWETMf9wGfKhC7/2TsoN8nK4cEh+ib0gBaETxy2GIvFdQLQiqSYwT
+	 vE87r5QcOzLO8Ri26dEn1pYPOv8MRlopzLGO0lUqT9fS4n3svmoImSsxchPgWSy83E
+	 xFi3vsp1HKmOJVQtWw6wyRCublaKvd8bs0fxGWcajKfXSt5IDP/o4R0tokNXxdnxgo
+	 MjZHBwhvoBiEfe83fZuYKoVNXjFvx2jNgleBpmnJA2widSQ++xwv4G7N0EWEHO0Co8
+	 YjI6iCj6ZYblnutTHsPsKW7tfNfsE/kxjUFxpJ954x+zKIEyIlINu30JxXPc81Zjeq
+	 gDS//z6AGYqqw==
+Subject:
+ Re: [PATCH net-next v7 2/4] r8169: hold MDIO bus lock while loading firmware
 From: netdev-bot+sashiko@kernel.org
 To: javen_xu@realsil.com.cn
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 12 Dec 2026 10:10:58 +0000
-Message-ID: <179707025875.3148.7534191208381283419@kernel.org>
-In-Reply-To: <20261208092343.778-2-javen_xu@realsil.com.cn>
-References: <20261208092343.778-2-javen_xu@realsil.com.cn>
-X-sashiko-severity: Medium
+Date: Sat, 12 Dec 2026 10:11:00 +0000
+Message-ID: <179707026037.3148.5121320282291445197@kernel.org>
+In-Reply-To: <20261208092343.778-3-javen_xu@realsil.com.cn>
+References: <20261208092343.778-3-javen_xu@realsil.com.cn>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,206 +65,121 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] After this patch, a PHY timestamper on a MAC that cannot
-  timestamp works only through a dev->hwprov selection made over ethtool…
-- [Medium] ethnl_set_tsconfig() decides has_hwts from whether the
-  ndo_hwtstamp_set pointer exists, not from whether the MAC can actually…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  widens who can reach it.
+- [Low] This patch fixes a race that already exists in the tree and that
+  an unprivileged user can trigger, but it is not marked as a fix: there…
+- [Low] The commit message justifies the lock only by saying
+  'rtl_fw_write_firmware() accesses PHY registers directly'.
 
 --
 
-net: ethtool: tsconfig: allow selecting a provider
+r8169: hold MDIO bus lock while loading firmware
 
-This patch relaxes the check in ethnl_set_tsconfig(). A hwtstamp provider
-can now be selected through ETHTOOL_MSG_TSCONFIG_SET even when the device
-has no active time stamping source, and the "disable current time
-stamping" step is skipped in that case. The commit message also states
-that new PHY drivers should rely on dev->hwprov rather than
-default_timestamp.
+This commit takes the MDIO bus lock around rtl_fw_write_firmware() in
+r8169_apply_firmware(), so other phylib users (hwmon) cannot interleave
+their accesses with the firmware sequence. The lock is released only after
+tp->ocp_base has been restored to OCP_STD_PHY_BASE.
 
-> diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
-> index 2db0e7ba8b9f5..9c983666a1b02 100644
-> --- a/net/ethtool/tsconfig.c
-> +++ b/net/ethtool/tsconfig.c
-> @@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
->  	struct hwtstamp_provider *hwprov = NULL;
->  	struct net_device *dev = req_base->dev;
->  	struct nlattr **tb = info->attrs;
-> +	bool has_hwts;
->  	int ret;
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..1dc98e9d85d33 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+> @@ -2686,9 +2686,14 @@ void r8169_apply_firmware(struct rtl8169_private *tp)
 >  
->  	if (!netif_device_present(dev))
->  		return -ENODEV;
->  
-> -	if (!dev->netdev_ops->ndo_hwtstamp_set &&
-> -	    !phy_is_default_hwtstamp(dev->phydev) &&
-> -	    !netdev_ops_lock_dereference(dev->hwprov, dev))
-> +	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
-> +		   phy_is_default_hwtstamp(dev->phydev) ||
-> +		   netdev_ops_lock_dereference(dev->hwprov, dev);
-> +	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
->  		return -EOPNOTSUPP;
+>  	/* TODO: release firmware if rtl_fw_write_firmware signals failure. */
+>  	if (tp->rtl_fw) {
+> +		/* Keep phylib users (hwmon) off the bus meanwhile. */
 
-[Severity: Medium]
+[Severity: Low]
 
-After this change, a PHY timestamper behind a MAC without timestamping
-only works through a dev->hwprov selection made over ethtool netlink.
-Does that selection survive an interface down/up?
+This comment names hwmon as the other phylib user. Is this a race that
+already exists in the tree? If so, should the patch carry a Fixes: tag?
 
-The commit message says new PHY drivers should rely on dev->hwprov rather
-than default_timestamp. The RTL8127a driver later in this series does
-that: rtl8127a_ptp_probe() sets phydev->mii_ts but never sets
-default_timestamp.
+Commit 33700ca45b7d ("net: phy: realtek: add hwmon support for temp sensor
+on RTL822x") registers a world-readable (0444) temp1_input/temp1_max hwmon
+device on the RTL822x PHYs integrated with r8169. Reading it goes through
+this path:
 
-r8169 connects the PHY in rtl_open() and disconnects it on close:
+rtl822x_hwmon_read()
+  phy_read_mmd(phydev, MDIO_MMD_VEND2, RTL822X_VND2_TSRR)
+    r8169_mdio_read_reg_c45()
+      r8168_phy_ocp_read()
 
-rtl8169_close()
-  phylink_disconnect_phy()
-    phy_disconnect()
-      phy_detach()
-        phy_detach_internal()
+That path uses the shared GPHY_OCP register. Only the MDIO bus lock
+serializes it.
 
-phy_detach_internal() then drops the selection:
+Before this patch, r8169_apply_firmware()->rtl_fw_write_firmware() drove
+the same GPHY_OCP register through rtl_writephy()/rtl_readphy() and
+tp->ocp_base without taking that lock. rtl8125b_hw_phy_config(),
+rtl8125d_hw_phy_config(), rtl8126a_hw_phy_config(),
+rtl8127a_1_hw_phy_config() and others reach it through rtl8169_init_phy()
+on ifup, resume and reset.
 
-	if (hwprov && hwprov->phydev == phydev) {
-		rcu_assign_pointer(dev->hwprov, NULL);
-		kfree_rcu(hwprov, rcu_head);
+An unprivileged sysfs temperature read during firmware loading could then
+interleave OCP transactions with the PHY patch sequence. That could
+corrupt the PHY firmware patch or return a bogus temperature reading.
+
+This patch sits in the middle of a net-next PTP series. Would it make
+sense to add "Fixes: 33700ca45b7d" and route the patch to net separately?
+That way stable kernels that carry 33700ca45b7d would get the fix.
+
+> +		if (tp->phydev)
+> +			phy_lock_mdio_bus(tp->phydev);
+>  		rtl_fw_write_firmware(tp, tp->rtl_fw);
+>  		/* At least one firmware doesn't reset tp->ocp_base. */
+>  		tp->ocp_base = OCP_STD_PHY_BASE;
+> +		if (tp->phydev)
+> +			phy_unlock_mdio_bus(tp->phydev);
+
+[Severity: Low]
+
+This isn't a bug, but is the commit message complete? It says:
+
+  rtl_fw_write_firmware() accesses PHY registers directly, bypassing
+  phylib.
+
+rtl_hw_start_8117() also calls r8169_apply_firmware():
+
+drivers/net/ethernet/realtek/r8169_main.c:rtl_hw_start_8117() {
+    ...
+	/* firmware is for MAC only */
+	r8169_apply_firmware(tp);
+}
+
+On that path the firmware goes through mac_mcu_write()/mac_mcu_read() and
+does not touch PHY registers. The PHY MDIO bus lock is still taken
+whenever tp->phydev is set.
+
+On that path, the lock seems to be protecting the shared tp->ocp_base.
+mac_mcu_write() rewrites it:
+
+drivers/net/ethernet/realtek/r8169_main.c:mac_mcu_write() {
+	if (reg == 0x1f) {
+		tp->ocp_base = value << 4;
+		return;
 	}
+    ...
+}
 
-When the interface comes back up:
+The phylib c22 accessors r8168g_mdio_read()/r8168g_mdio_write() use it
+for every PHY access:
 
-- dev_set_hwtstamp_phylib() computes phy_ts = false, because
-  phy_is_default_hwtstamp() fails. It then returns -EOPNOTSUPP, because
-  r8169 has no ndo_hwtstamp_set.
-- __ethtool_get_ts_info() falls back to the MAC get_ts_info and reports
-  no PHC.
-- skb_clone_tx_timestamp() and skb_defer_rx_timestamp() return early.
+	return r8168_phy_ocp_read(tp, tp->ocp_base + reg * 2);
 
-Tools that only use SIOCSHWTSTAMP and ETHTOOL_GET_TS_INFO, such as ptp4l,
-cannot find or enable the PHY timestamper on their own. The selection
-also can't be made in advance while the interface is down, because the
-PHY is not attached or in the link topology at that point.
+The "Restore tp->ocp_base before releasing the bus lock" reason appears
+only in the v4 changelog below the "---" line, so it won't be kept in git
+history.
 
-The clearing in phy_detach_internal() predates this patch. Is it intended
-that the PHY timestamp source is silently lost on every down/up?
+Could the commit message mention the shared tp->ocp_base state? It could
+also say that the lock now covers the RTL8117 MAC hw_start path, not only
+PHY configuration.
 
-If so, should this be documented somewhere, for example in the
-default_timestamp kernel-doc in phy.h, the phy_is_default_hwtstamp()
-comment, or Documentation/networking?
-
-[Severity: High]
-
-This is a pre-existing issue and was not introduced by this patch, but
-the relaxed check here makes it reachable on more devices.
-
-hwprov->phydev is a raw pointer, and no reference is held on the PHY. The
-only place that clears dev->hwprov when its PHY goes away is
-phy_detach_internal().
-
-phy_sfp_connect_phy() adds an SFP-module PHY behind a PHY-driven SFP cage
-to dev->link_topo via phy_link_topo_add_phy(). That PHY is never attached
-to the netdev with phy_attach_direct().
-
-ethtool_phy_get_ts_info_by_phc() walks dev->link_topo->phys, so
-tsconfig_set_hwprov_from_desc() can store that module PHY in
-hwprov->phydev.
-
-When the module is unplugged:
-
-sfp_sm_phy_detach()
-  sfp_remove_phy()
-    phy_sfp_disconnect_phy()
-      phy_link_topo_del_phy()
-      phy_set_upstream_port(phy, NULL)
-  phy_device_remove()
-  phy_device_free()
-
-phy_sfp_disconnect_phy() never checks dev->hwprov. Can
-dev->hwprov->phydev then be left pointing at the freed phy_device?
-
-These paths would dereference it afterwards:
-
-- skb_defer_rx_timestamp() and skb_clone_tx_timestamp() on the RX/TX
-  path, through phydev->mii_ts
-- dev_get_hwtstamp_phylib() and dev_set_hwtstamp_phylib()
-
-Before this patch, the same path was reachable only when the MAC had
-ndo_hwtstamp_set. With this patch it is also reachable on MACs with no
-timestamping source at all.
-
->  
->  	if (tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER]) {
-> @@ -411,9 +413,12 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
->  		/* Disable current time stamping if we try to enable
->  		 * another one
->  		 */
-> -		ret = dev_set_hwtstamp_phylib(dev, &zero_config, info->extack);
-> -		if (ret < 0)
-> -			goto err_free_hwprov;
-> +		if (has_hwts) {
-> +			ret = dev_set_hwtstamp_phylib(dev, &zero_config,
-> +						      info->extack);
-> +			if (ret < 0)
-> +				goto err_free_hwprov;
-> +		}
-
-[Severity: Medium]
-
-has_hwts depends on whether the ndo_hwtstamp_set pointer exists, not on
-whether the MAC can actually timestamp. Will provider selection still
-fail on MACs whose driver has the ndo but whose hardware has no
-timestamping?
-
-For example, tg3_hwtstamp_set() does:
-
-	if (!tg3_flag(tp, PTP_CAPABLE))
-		return -EOPNOTSUPP;
-
-stmmac_hwtstamp_set() also rejects every config before validating it,
-including the all-zero config:
-
-	if (!priv->plat->clk_ptp_rate ||
-	    !(priv->dma_cap.time_stamp || priv->adv_ts)) {
-		NL_SET_ERR_MSG_MOD(extack, "No support for HW time stamping");
-		...
-		return -EOPNOTSUPP;
-
-Take such a device with a PHY timestamper that is not default_timestamp.
-Examples are a DT mii_timestamper set up by
-fwnode_mdiobus_register_phy(), or a new PHY driver that follows this
-commit's guidance. Here has_hwts is true.
-
-dev_set_hwtstamp_phylib() with zero_config then sees hwprov == NULL and a
-non-default PHY, so it takes the NETDEV path. ndo_hwtstamp_set() returns
--EOPNOTSUPP, the code jumps to err_free_hwprov, and the PHY provider is
-never installed.
-
-This behaves the same as before the patch, so nothing regresses. Still,
-the commit message says:
-
-  This patch makes it possible to select a PHY time stamper on a MAC
-  without time stamping support.
-
-Could -EOPNOTSUPP from the zeroing call be treated as "nothing to
-disable"? That would cover both the missing-ndo case and this one.
-
->  
->  		/* Change the selected hwtstamp source */
->  		__hwprov = rcu_replace_pointer(dev->hwprov, hwprov,
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208092343.778-1-javen_xu%40realsil.com.cn
