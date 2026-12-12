@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070263;
-	b=LNcZ3iR4ToN62K3TJHqRqZcg3mThJPNaESTDaA1EamQPL4TNnT9myF2m84tO209mHsBk
-	 Nnta3DZYKKuo2Px/ldgIkbqRsSlRtm5s7WD++6T664sEKYZWWKA/3b6U1jO/jFccaP4+v
-	 amMfNFdA8GTjHQMHYVwnT5o0ZDP0+uPL4tRCJpaIbI92yCK7WuK283u3VWyWQsMvr3kJ9
-	 fFbKN/3iOezIKAXy+xduMXhmkSblkdgEgXkjwf+0WPN65aeIWV7lFNu+9MrKyTmbwcDVC
-	 kU3CPzH2llVxsp65mtrrC62J/PlCZscyG0RYnd/0ZZtCjwsSmug+YQ0g1Px0DpkxmHA==
+	t=1797070526;
+	b=s+5Rlu7DLfGWTOefT0QwT4gDWbimpJH36wXI8EANrZ2Sc/GQlQ9sa9mc1Rh1woQ9dpyy
+	 c8eYD8IOn0BvmqLaai5U4Aqx/QRzDnLUfCLDuJsb1//8T7KM3chLK3dlQEH8jLtBpd1bt
+	 B+uZkaWpTyX/sYhHBnkOz67P+gC4aqrfeXxquKJ92MAtK2+MPL/O1iAiwzg6LWLdTZaCj
+	 oG6wxktdmtkhOOL1IKCgET+B7qmcQinU5T6mnS0LxnfiuX9l5C1Jc1JSyXi5paiUKmBuc
+	 pjvHu92M2iPYSenfFC9eVqb2kZ+B/pIPgPsfHj7AlXOiP6LxCUmtS0SrMhq8/ecu0fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070263;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FpIwTprV0JJeYefMICm7EZqGUt+s16RXggpu917BIOw=;
-	b=m3pTD87BPhzI1G1hZsLa7pQogUV9Gyp9qBS50emQeHs2KEWvIWI2ZAj3sf+cagVyY46K
-	 XjmZJC1dkUpgM+q/11q3QaIzHB68A/6wqvnIwdIF7JBf5c95goq1DWdm+JZ6UI74GFuPl
-	 Kj9Evp3xWZbfp58AxyYeu2nB6+jC0DighRytARfsSanA5hbextnqLEMbkqFlYCbJDfx40
-	 sPsarQDiPMEih5I5giy+obcL9YES79x2veJpRBuB+o6QZ04GmrhRDqP1oxdY/oKa4y1bP
-	 2GzPap7l0MEw1tbgNzUC5iHypaWx5zmybqkTu4RoI4e/G4ouLRopk2Q/Z34rcOwIRTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rYcdouVp58cu0vw3zcH/Lu/LGua6uklMzCbGUA975f0=;
+	b=mU8ZRDd+NDGA3X2+itLe2jEFAkdwoJ8wBYbPztye4+AyWAlK3d/SQu4mREBoJ9qDwehM
+	 YR/y8G+5tCAa5CYiItI/wGT6CrPT5jAEYS3gZeyOdVJS+gEiXvQ6w1BafRS525Yg1ICQF
+	 H+8//27N82X+jX/y4VS3WfpkO6SvTevtRSqqy0vQIqx1tX5+bBySY43lXqwumLsT0eVJb
+	 y135Bss2A2s2Vdtf9ih0dCGs/KE07eVOBFe8/YqvGXznEAD+Cdtb1M7/B9oPSHbu3at19
+	 icSzuJG6n68ni0ZP0TMR1cZ83PYK5IunpLmCwD2d0OXZzonRNHHUuVP2ipyZgdSrzMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmMZU+5k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOjzmZfo;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A39F606A33B;
-	Sat, 12 Dec 2026 10:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0506B606A33E
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0506B606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmMZU+5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 506641F01562;
-	Sat, 12 Dec 2026 10:11:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797070263;
-	bh=FpIwTprV0JJeYefMICm7EZqGUt+s16RXggpu917BIOw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HmMZU+5keOEZCt2JIU5PALw1Mq44noFcGO97WeNupbNHS/ENN+c5JSm+XbsYcnWbl
-	 HcuRGJmvBIoaJGb5bznnC0OmHSKP/R1nuvwXpcO30OHg+sagoce20aydqZFpr6DXPd
-	 FcckW8Yl3sswJ9B2pEOhR7j0rhmiMBFK0d+d5MyLrwfW/Z0VnBmQUvODYKrO4iiISp
-	 AksYe/rgV5y8Ibltm8hNktOMSi7PysbLg+89JMS22OtnGJYoExbiz8BQw8LsLmeLii
-	 e3itkDkBF0TbaSu0Ij1mIUUZgrNLi4gefOqr44sxJ7tTrcRx13Agmc1t4CoxNXiBbO
-	 bVc8mTP0VADBw==
-Subject: Re: [PATCH net-next v7 3/4] net: phy: realtek: add PTP clock support
- for RTL8127a
-From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 12 Dec 2026 10:11:01 +0000
-Message-ID: <179707026182.3148.5525022979049958295@kernel.org>
-In-Reply-To: <20261208092343.778-4-javen_xu@realsil.com.cn>
-References: <20261208092343.778-4-javen_xu@realsil.com.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOjzmZfo
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b61b418e97so2418940c88.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 02:15:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797070525; x=1797675325; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rYcdouVp58cu0vw3zcH/Lu/LGua6uklMzCbGUA975f0=;
+        b=zOjzmZfoMEGEPPf+6PTw1PZCyYwYc13yNcuhk3cDCSpJZtegOck7qiENZoQPPNjHmp
+         c8hNNugUf47WWwqXNC87+9/KjhqLH2B8rqzZ3kYhA9+L53WvD6jhxx7trB4uBFAHMRPt
+         20gMQ/THQb8qtpeoAe+AXdJO1WDtSj46gZNq9sdw2lUVtnTJrTdNr0X6ecssh9mJkoGA
+         FHfUgjhcfReUJVU9KlNxgnLBq4scaSwEuib5QLzIMH37cnDcqChtaYPfS+WQRnYCri6Z
+         GSuiVvyQDpX8tCaw4gcd+9GMPO3dLGx2tdr7KSuNOk4F/g/+XnRAhxcKuk9Z9PTME+Cy
+         xEDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797070525; x=1797675325;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rYcdouVp58cu0vw3zcH/Lu/LGua6uklMzCbGUA975f0=;
+        b=QC2HJl+l6x5KKmdnzB3ocwzO0gxP8wPnCtG920Zc2h/XiYAvHYvb6Qt1KoP6RK2ss8
+         oKWrLxekDh+0J50VCCFu3gdhlObPeo0A8X9GVKkZfYFANOIV68rnj6FXOTM5u4R7Idcr
+         ou98PSe8M6Po8KP6Ihhnubsezt82Ho9TGnswpmFrPsNdvsFEomS1VXU5DwdFKM2C/zuN
+         3aRBeIA6vBYqot3zxd6TdMR9kdq05DJjsdc5BISQB519Zt/indhVE8SwYP2d0qpUJBx1
+         TIgcBJM5h8ruuZ72w0OfO/nAtQN74e2UzOHP8lQDCLpbmFO+eTHNGZr9sQDC5QTMU6j2
+         jgaQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1WhuSIBFYhqrLJfCi7uNCLjvclY/UUNG72VZurJon8+w2M2xuG9AMfZS7zU1gHA5fBq3uGXw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4JylJrj1lMXMgKS590a7NYFNmJtKXv2W8Ly9PvzXBMrf/jrI1
+	KhIJhvk1GtYNCJ7sJQLu1u8Mwf4n1zX3p+2DsciAinC0Oiui/jA1odRQ
+X-Gm-Gg: AZFdTZfXntukknjQRWjmJCRRvz3IdHn2EUhPSXQ54/n7LU/emRChTUXTsxMLYGl0pT3
+	fq8P1U7PekyfmlDsp5XDGYJ6txBH6d4ubSlt8bi3gLrUai/JFbw4bAsfkQNDrN8CQlumr+2HXcP
+	Sye9H87oPFYD4jyOGuVUVPOv8tKUMf7C5weJfeIvvYHeWxmHFV5kWrkcYIWxtbBIUtlKewDcetk
+	BMKuUfgkeH3kAfsOYHh72KaKrBR/FYMfdRcXXrSPn1/UEPWzQTcNSh5nSeG1IIFoun/r6g5l8oh
+	8qZUm/rSQpcP1ZxZv7MObmeFzMe8cMUy+jZ+JgOQflFzus+7yW4p9l7D9uCcrpfKUPChNJPt5FS
+	D/3H1WcYgA6JXw2vcxS6vrvxBKA57s5ketkEDlzaye9wPQB4rgvduXwe2JsVQiZhbFBkJpgJyja
+	4AfzOOanvalVz2ol941KbMSn0DZ9JEYdz7cdbR4NCvp9VhiKJCgyNtCiX3aBF/LMjMYVYHycJ37
+	adqi+zbvt99oPBZGx6rQaiwdOZF6WAjjHAge6gRGNXladypBNax5Yo7Xc/s/ZqZlrUGhoxYvaED
+	DUpaPGA8DEELr1tVxRDQVw/OyKqWXI9YrTaAdWaH
+X-Received: by 2002:a05:701a:cc51:10b0:1b6:18db:1664 with SMTP id a92af1059eb24-1b62532c2dfmr278839c88.27.1797070524983;
+        Sat, 12 Dec 2026 02:15:24 -0800 (PST)
+Received: from shan-YTG-XXX.. ([23.151.104.236])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622160283sm4887948c88.14.2026.12.12.02.15.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 02:15:24 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	M Chetan Kumar <m.chetan.kumar@intel.com>,
+	netdev@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
+Date: Sat, 12 Dec 2026 18:15:11 +0800
+Message-ID: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,210 +106,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Five hrtimer callbacks post work to the IOSM task queue:
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+  ipc_imem_startup_timer_cb()
+  ipc_imem_td_update_timer_cb()
+  ipc_imem_fast_update_timer_cb()
+  ipc_imem_td_alloc_timer_cb()
+  ipc_imem_adb_timer_cb()
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+hrtimer callbacks run in hardirq context on PREEMPT_RT.  They call
+ipc_task_queue_send_task() with wait=false, which reaches
+ipc_task_queue_add_task() and takes q_lock with
+spin_lock_irqsave().  q_lock is a plain spinlock_t, which is a sleeping
+lock on PREEMPT_RT.
 
-- [Medium] Every PHC operation (rtl8127a_ptp_settime,
-  rtl8127a_ptp_adjfine, rtl8127a_ptp_adjtime, rtl8127a_ptp_gettimex64)…
-- [Medium] rtl8127a_ptp_probe() runs rtl8127a_ptp_hwtstamp_disable()
-  without checking that the MAC is powered.
-- [Low] The commit message lists what probe does to the hardware: SyncE
-  and the timestamp interrupts are disabled, PTP_CTL_EN is cleared and…
-- [Low] rtl8127a_ptp_hwtstamp_disable() sets RTL8127A_PHY_RST (bit 15 of
-  VEND2 0xa640) with rtl8127a_ptp_modify() and returns at once.
+Use a raw spinlock.  The critical section only updates the queue index
+and element and is short.  The hrtimer callers use asynchronous posts,
+so none of the reported paths waits for completion inside the timer
+callback.  Existing synchronous callers remain in sleepable contexts.
 
---
+Fixes: 3b575260cb86 ("net: iosm: bottom half")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+ drivers/net/wwan/iosm/iosm_ipc_task_queue.c | 6 +++---
+ drivers/net/wwan/iosm/iosm_ipc_task_queue.h | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-net: phy: realtek: add PTP clock support for RTL8127a
-
-This patch registers a PTP hardware clock for the PTP block in the
-internal PHY of RTL8127A (RTL8261C). The clock can be read, set, stepped
-and frequency adjusted through vendor MMD registers. At probe the PTP
-block is put into a disabled state, and PHC operations return -EBUSY
-instead of resuming the MAC when it is runtime suspended.
-
-> diff --git a/drivers/net/phy/realtek/realtek_ptp.c b/drivers/net/phy/realtek/realtek_ptp.c
-> new file mode 100644
-> index 0000000000000..49e3f0ed8417e
-> --- /dev/null
-> +++ b/drivers/net/phy/realtek/realtek_ptp.c
-> @@ -0,0 +1,388 @@
-
-[ ... ]
-
-> +static int rtl8127a_ptp_hwtstamp_disable(struct rtl8127a_ptp *ptp)
-> +{
-> +	int ret;
-> +
-> +	mutex_lock(&ptp->lock);
-> +
-
-[ ... ]
-
-> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
-> +				  RTL8127A_PHY_RST);
-
-[Severity: Low]
-
-The commit message describes the probe-time initialization as:
-
-  At probe, the PTP block is initialized to a clean
-  state: SyncE and the timestamp interrupts are disabled, PTP_CTL_EN is
-  cleared. The frequency adjustment is cleared, and setting the time is
-  left to userspace.
-
-However, rtl8127a_ptp_hwtstamp_disable() also ends by setting
-RTL8127A_PHY_RST (bit 15 of VEND2 0xa640) with a read-modify-write. This
-runs from rtl8127a_ptp_probe(), and again from rtl8127a_ptp_remove() when
-the MAC is active.
-
-Could the commit message, or a comment here, say what this reset affects
-and why the PTP setup needs it?
-
-Later in the series, the same write is also the last step of
-__rtl8127a_ptp_hwtstamp_enable() in "net: phy: realtek: add hardware
-timestamping for RTL8127a". So it runs on every hwtstamp enable and
-disable, not only at probe.
-
-[Severity: Low]
-
-Does this need to wait for the reset to complete? The bit is set and the
-function returns right away. In rtl8127a_ptp_probe() the next step is
-rtl8127a_ptp_adjfine(). That function writes the CFG_TIME rate registers
-and issues a CLK_CFG EXEC, which has only a 1 ms completion poll.
-
-If bit 15 starts a reset that is still running, could the rate writes be
-lost or overwritten by reset defaults? Then the frequency adjustment would
-not actually be cleared. Could the EXEC poll also time out with
--ETIMEDOUT and leave PTP disabled?
-
-Other PHY reset helpers such as genphy_soft_reset() and
-genphy_c45_pma_soft_reset() poll for the reset bit to clear before they
-touch the PHY again.
-
-Also, rtl8127a_ptp_modify() always writes the whole register back. Would
-any other command bits in 0xa640 that read back as 1 be issued again
-here?
-
-The tree doesn't document how this bit behaves in hardware, so this may
-be harmless if it doesn't affect the PTP block.
-
-[ ... ]
-
-> +static int rtl8127a_ptp_pm_get(struct rtl8127a_ptp *ptp)
-> +{
-> +	/* Without CONFIG_PM the MAC is always powered */
-> +	if (!IS_ENABLED(CONFIG_PM))
-> +		return 0;
-> +
-> +	if (pm_runtime_get_if_active(ptp->phydev->mdio.bus->parent) > 0)
-> +		return 0;
-> +
-> +	return -EBUSY;
-> +}
-> +
-> +static void rtl8127a_ptp_pm_put(struct rtl8127a_ptp *ptp)
-> +{
-> +	pm_runtime_put_noidle(ptp->phydev->mdio.bus->parent);
-> +}
-
-[Severity: Medium]
-
-Can a short-lived PHC reference stop r8169 from ever runtime suspending?
-
-r8169 only tries to runtime suspend from one-shot triggers. On link loss,
-rtl_mac_link_down() calls pm_runtime_idle() once. rtl8169_runtime_idle()
-then arms a single deferred suspend:
-
-drivers/net/ethernet/realtek/r8169_main.c:rtl8169_runtime_idle() {
-    ...
-	if (!netif_running(tp->dev) || !netif_carrier_ok(tp->dev))
-		pm_schedule_suspend(device, 10000);
-    ...
-}
-
-The idle call or the 10 s suspend timer may run while one of these
-functions holds the reference from pm_runtime_get_if_active():
-
-  rtl8127a_ptp_settime()
-  rtl8127a_ptp_adjfine()
-  rtl8127a_ptp_adjtime()
-  rtl8127a_ptp_gettimex64()
-
-In that case rpm_check_suspend_allowed() sees usage_count != 0 and the
-attempt fails with -EAGAIN.
-
-pm_runtime_put_noidle() only drops the counter and never re-runs the idle
-check, so nothing retries the suspend:
-
-CPU1 (phc2sys/ptp4l)                CPU2
-rtl8127a_ptp_gettimex64()
-  rtl8127a_ptp_pm_get()
-    pm_runtime_get_if_active()
-                                    rtl_mac_link_down()
-                                      pm_runtime_idle()
-                                        -> -EAGAIN, no suspend scheduled
-  ...
-  rtl8127a_ptp_pm_put()
-    pm_runtime_put_noidle()
-      -> no idle check
-
-Would the MAC then stay in D0 with no link until the next link change or
-open/close? The commit message says the PHC should not affect the MAC's
-power state, and this seems to work against that.
-
-[ ... ]
-
-> +int rtl8127a_ptp_probe(struct phy_device *phydev)
-> +{
-
-[ ... ]
-
-> +	ret = rtl8127a_ptp_hwtstamp_disable(ptp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = rtl8127a_ptp_adjfine(&ptp->info, 0);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-
-rtl8127a_ptp_hwtstamp_disable() runs here without the MAC power check
-that the PHC ops use. Only the following rtl8127a_ptp_adjfine() calls
-rtl8127a_ptp_pm_get().
-
-What happens if the PHY driver binds while the r8169 PCI function is
-runtime suspended in D3hot?
-
-That can happen when the interface is down with runtime PM allowed, and
-the realtek module is reloaded or the PHY is rebound through sysfs. The
-driver core only resumes dev->parent. Here that is the mii_bus device,
-which has runtime PM disabled, so the PCI device stays suspended.
-
-In that state r8168_phy_ocp_read() returns 0xffff.
-rtl8127a_ptp_modify() treats that as a valid value and writes it back,
-and the device drops the write. The SYNCE_CTL, INER, PTP_CTL and PHY_RST
-updates then "succeed" without reaching the hardware.
-
-rtl8127a_ptp_adjfine() then returns -EBUSY. rtl_internal_nbaset_probe()
-only prints "PTP support disabled: -16", and the PHC is never registered
-for this binding, even after the interface comes up and the MAC resumes.
-
-Should the whole init sequence have the same MAC power precondition, for
-example by resuming the MAC around it? Or should it be deferred until the
-MAC is active?
-
-[ ... ]
-
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+index 069075481825..70f12252160c 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+@@ -92,7 +92,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
+ 	/* tasklet send may be called from both interrupt or thread
+ 	 * context, therefore protect queue operation by spinlock
+ 	 */
+-	spin_lock_irqsave(&ipc_task->q_lock, flags);
++	raw_spin_lock_irqsave(&ipc_task->q_lock, flags);
+ 
+ 	pos = ipc_task->q_wpos;
+ 	nextpos = (pos + 1) % IPC_THREAD_QUEUE_SIZE;
+@@ -121,7 +121,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
+ 		result = 0;
+ 	}
+ 
+-	spin_unlock_irqrestore(&ipc_task->q_lock, flags);
++	raw_spin_unlock_irqrestore(&ipc_task->q_lock, flags);
+ 
+ 	if (result == 0) {
+ 		tasklet_schedule(ipc_tasklet);
+@@ -180,7 +180,7 @@ int ipc_task_init(struct ipc_task *ipc_task)
+ 	/* Initialize the spinlock needed to protect the message queue of the
+ 	 * ipc_task
+ 	 */
+-	spin_lock_init(&ipc_queue->q_lock);
++	raw_spin_lock_init(&ipc_queue->q_lock);
+ 
+ 	tasklet_init(ipc_task->ipc_tasklet, ipc_task_queue_handler,
+ 		     (unsigned long)ipc_queue);
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.h b/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
+index df6e9cd925a9..2413773575a0 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
++++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
+@@ -44,7 +44,7 @@ struct ipc_task_queue_args {
+  * @q_wpos:     First free element of the input queue.
+  */
+ struct ipc_task_queue {
+-	spinlock_t q_lock; /* for atomic operation on queue */
++	raw_spinlock_t q_lock; /* for atomic operation on queue */
+ 	struct ipc_task_queue_args args[IPC_THREAD_QUEUE_SIZE];
+ 	unsigned int q_rpos;
+ 	unsigned int q_wpos;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208092343.778-1-javen_xu%40realsil.com.cn
+2.43.0
+
