@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072923;
-	b=Utt+r6njQCxxSCfNDYgyrCrNbZxbkng3HM67TEAmVsoNYn/6+dIS8jWRvEWyIhdCb3uo
-	 ul7EQhNUMDMp1c12t+oKn1Yhn14q5rC3JD87w7B3LOml/rhtp0Ok8pcRV4anfbK4QrgJP
-	 fdPZ6S/NlqtICFLes6GX9V6JIWc9cjcn+Q0GZ0YrFuu8SesSCe6QNo5v0/Wcqip7K7j4T
-	 TeTzEBp0cPUENGDNcvnOsg//blClmfX62J0YEE90E3EkjuklIwa0giOOSAOtccMzgPydM
-	 XWPGD+S4d8pQEe5cGR7XWPVRUnVM2EC0zuUvnSscbxeaA8t2eK+UcbrJKcCj+DrSB9w==
+	t=1797073505;
+	b=CTBDTB+HFp9oHpmpkTDAyD8G7RYbXf+X2eVZ3L2Yrr02HvBS3D6J5HSl02rUefVzINLw
+	 pZy5v0eMruiZfY6QRWQ276EusSTWaUa95mBPh+1UCyAZywD4P9iCFTf2IAOks0a6fa9+F
+	 V6HnB+V0eKdRxvhwDfQX3Bj76NBh9MjVvMG3YSxYnOxLP3WuZldWL45sK9X5TmIFnxPvK
+	 bYZ4EhxG7w5lp8bNjxV6S/adCrAkHC/dM+LHTfYsIrSs78y77vDAU2yn2cdiANmL/FFKn
+	 NMscm6JaKwuLUi8bbMq/mAUgXf1yD9QZhtfteKsf/Yf1Gb7oUR8EMd7OoPE+wP53aKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072923;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=VrfY5kcy824P+TueuJ/BSkWm9ShNHISgfZuYcwvsIqI=;
-	b=CiEZ9JCW/BXrkQRRD3ykb+rJCFciUNa3FwZJhii1Vjk85uHqz9toeuF6uNlQ/6fkReUO
-	 eyg6U1Zw1Ty323Zp0OsUfz3QpQ725CeiE/U+Ho2TwBf+0EEzV/M77Oylu4zLvXKYdfkqc
-	 GVSnsXuC7lVAg4SEQPE2gCyZqlbM/e09b0vEJ2NInZsUecAzelsquVhTyAj2WftnAykxP
-	 BbqoKO0x0DxAuehtOsIVWJQAfYukcHkEpZeC07XGbxgfcNx3gym0jQFBCFDtdHaauHBJD
-	 elFE3YpKRTpiXSFxAfEcKBCuIrSjveJCUS4N7O0FfUlYMg5V77nGMe1k4FSzo7NtfJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797073505;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=emO+QmzvcBKJW+GeWwoWGCnw/8BwHtNJSQ0nwpJEDKI=;
+	b=AJU18HzSfv8ZglcW7jnGmgtUHqdgs9cLPfzu/YSI9hgdsrOkwf25WnaZKZDHKUbcIH1L
+	 nUx0u3rBiTXyt1tBfR00C+7FzXWQBBF15zNIA7UELuPa5tIi9ulJZXNndqJdNk63MsSnD
+	 w+me0/IBWOdY11kXTCpgo/OyE4Qf7DFzcYsojXDTmvB8BcO0ssUG22eyo22ss7sRxypD9
+	 Aiu7BPj9M2hjLwM2R7YqW7R0Ahmu0fNupLQ1w68UxTV3iFamCRGnM53BGQDzjyp9ySZUm
+	 FuBR350xXZBth3bap0IL2VmVsghOuupJFns/Yd64qZu8L052StHgfc9aFG3Tx9XdevA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PE1GzehY;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fr+7pwIw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357F8606A334;
-	Sat, 12 Dec 2026 10:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357F8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DFD606A31D;
+	Sat, 12 Dec 2026 11:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PE1GzehY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Vr
-	fY5kcy824P+TueuJ/BSkWm9ShNHISgfZuYcwvsIqI=; b=PE1GzehYWra3EOQixy
-	dH895ujYjpOl/UnNwvmoMmsK86THMQYtTcY6x63nkRzvY3zuMD0lpG+sCfOTx/tu
-	NFfKewkMqC3g6Bu3qY3Cx+hT3KW/+83ZDo/msq5Z37GkEfEZIDfHfUP6/q+PbD64
-	o0BXOu/Fu+w0NIL4hio+mBrus=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXPyPrJx1rYtHBNw--.61394S2;
-	Sat, 12 Dec 2026 18:54:36 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: phy: microchip_rds_ptp: remove matched rx_ts entry under rx_ts_lock
-Date: Sat, 12 Dec 2026 18:54:33 +0800
-Message-ID: <20261212105433.82915-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fr+7pwIw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9EF51F00936;
+	Sat, 12 Dec 2026 11:05:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797073504;
+	bh=emO+QmzvcBKJW+GeWwoWGCnw/8BwHtNJSQ0nwpJEDKI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fr+7pwIwXhgAm1K2tE60w8eu84/A/zeHs8MzuG8PlnJLUo4xmlgBom8LPrRcFPsiT
+	 3ApEgzMSp0+NinppBW/QpSpAUU2vLdbscZUXxobcZk7/SWcz4zE4oIMP1nWfI/L77f
+	 ZGg+OLvhkNpLeDzP+7nWUr7wxXAToeGKdV223AralAicHFaR4ag5PbxtnB7PqheGCz
+	 2qMeKAc42koXWpnaAskLPfda6hQd1BX1DseqcXeXPDsSCoTVaEitiTeS/mYMoeUybk
+	 z6JNWHtvKMhSuh9QNdTfYtQKQ/4Y8YyVc/pB9EQ9jhwErE5IPOP2IerTTZgV3LGI4H
+	 W4l/Gw5zLXCcQ==
+Subject: Re: [PATCH] net: ethernet: ravb: Stop TX queues synchronously before
+ freeing the rings
+From: netdev-bot+sashiko@kernel.org
+To: claudiu.beznea@kernel.org
+Cc: niklas.soderlund@ragnatech.se, paul@pbarker.dev, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ sergei.shtylyov@cogentembedded.com, mitsuhiro.kimura.kc@renesas.com,
+ claudiu.beznea@tuxon.dev, netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ claudiu.beznea.uj@bp.renesas.com, stable@vger.kernel.org
+Date: Sat, 12 Dec 2026 11:05:03 +0000
+Message-ID: <179707350332.3148.1459034174078311211@kernel.org>
+In-Reply-To: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
+References: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,59 +66,244 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXPyPrJx1rYtHBNw--.61394S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww1ktr1rKrW8AF4kKF4xXrb_yoW8AFyDpF
-	W5Ary2yr1kXr1kZan7C3W0gwn8Zw12qF1agFWjk3sIkr15JF1DX3Wvyay0v398GrZ5J3Zr
-	Xr4qvFn3Zan5uF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jJqXdUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3AwnumsdJ+wY6QAA3B
 
-mchp_rds_ptp_match_rx_skb() finds a matching entry in clock->rx_ts_list
-under clock->rx_ts_lock, releases the lock, and only then calls
-list_del() and kfree() on rx_ts_var. Concurrent callers of
-mchp_rds_ptp_match_rx_skb(), mchp_rds_ptp_match_rx_ts(), or
-mchp_rds_ptp_hwtstamp_set() can corrupt rx_ts_list or double-free the
-same entry.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Call list_del() while still holding clock->rx_ts_lock and move
-netif_rx() outside the spinlock, matching lan8814_match_rx_skb() in
-micrel.c.
+Critical: 0 · High: 2 · Medium: 2 · Low: 0
 
-LLM assistance was used for code review.
-Runtime testing was not performed due to lack of the required hardware.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: fa51199c5f34 ("net: phy: microchip_rds_ptp : Add rds ptp library for Microchip phys")
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
- drivers/net/phy/microchip_rds_ptp.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+- [High] The fix is incomplete: two other paths in the same driver can
+  still hit the NULL dereference this commit fixes.
+- [High] In ravb_close(), the new netif_tx_disable() at line 2389 runs
+  after the PTP TX-timestamp list (priv->ts_skb_list) has been torn down…
+- [Medium] On the suspend path, the TX-timeout work can be queued after
+  ravb_close() has cancelled it.
+- [Medium] The new synchronous TX stop at line 2389 comes after
+  ravb_stop_dma() (line 2370).
 
-diff --git a/drivers/net/phy/microchip_rds_ptp.c b/drivers/net/phy/microchip_rds_ptp.c
-index e1bd879c4..44c742f9a 100644
---- a/drivers/net/phy/microchip_rds_ptp.c
-+++ b/drivers/net/phy/microchip_rds_ptp.c
-@@ -435,8 +435,7 @@ static void mchp_rds_ptp_match_rx_skb(struct mchp_rds_ptp_clock *clock,
- 
- 		shhwtstamps = skb_hwtstamps(skb);
- 		shhwtstamps->hwtstamp = ktime_set(rx_ts->seconds, rx_ts->nsec);
--		netif_rx(skb);
--
-+		list_del(&rx_ts->list);
- 		rx_ts_var = rx_ts;
- 
- 		break;
-@@ -444,7 +443,7 @@ static void mchp_rds_ptp_match_rx_skb(struct mchp_rds_ptp_clock *clock,
- 	spin_unlock_irqrestore(&clock->rx_ts_lock, flags);
- 
- 	if (rx_ts_var) {
--		list_del(&rx_ts_var->list);
-+		netif_rx(skb);
- 		kfree(rx_ts_var);
- 	} else {
- 		skb_queue_tail(&clock->rx_queue, skb);
+--
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+net: ethernet: ravb: Stop TX queues synchronously before freeing the rings
+
+This commit adds netif_tx_disable() to ravb_close(), after NAPI is
+disabled and before ravb_ring_free(). The goal is that a ravb_poll()
+which wakes a TX queue during suspend can no longer let ravb_start_xmit()
+run against freed TX rings.
+
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8b..89ee2baf145c6 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -2386,6 +2386,8 @@ static int ravb_close(struct net_device *ndev)
+>  		napi_disable(&priv->napi[RAVB_NC]);
+>  	napi_disable(&priv->napi[RAVB_BE]);
+>  
+> +	netif_tx_disable(ndev);
+> +
+
+[Severity: High]
+Does netif_tx_disable() come early enough to protect priv->ts_skb_list?
+
+Earlier in ravb_close(), before napi_disable(), the PTP timestamp list is
+torn down without priv->lock:
+
+ravb_close() {
+	netif_tx_stop_all_queues(ndev);
+	...
+	if (info->ptp) {
+		list_for_each_entry_safe(ts_skb, ts_skb2, &priv->ts_skb_list, list) {
+			list_del(&ts_skb->list);
+			kfree_skb(ts_skb->skb);
+			kfree(ts_skb);
+		}
+	}
+
+	cancel_work_sync(&priv->work);
+	...
+	napi_disable(&priv->napi[RAVB_BE]);
+
+	netif_tx_disable(ndev);
+	...
+}
+
+The window described in the commit message is still open at that point.
+ravb_poll() for RAVB_NC can call netif_wake_subqueue(ndev, q), and
+ravb_select_queue() sends every SKBTX_HW_TSTAMP skb (e.g. from ptp4l) to
+RAVB_NC.
+
+ravb_start_xmit() then adds to the same list while holding only
+priv->lock:
+
+	ts_skb->skb = skb_get(skb);
+	ts_skb->tag = priv->ts_skb_tag++;
+	priv->ts_skb_tag &= 0x3ff;
+	list_add_tail(&ts_skb->list, &priv->ts_skb_list);
+
+If this runs at the same time as the walk in ravb_close(), can
+list_add_tail() link to, and write into, a ts_skb that is being
+list_del()'d and kfree()'d? If it runs after the walk, the new entry
+would outlive ravb_close().
+
+Would it make sense to do the napi_disable() + netif_tx_disable() quiesce
+before the ts_skb_list cleanup, rather than just before ravb_ring_free()?
+
+[Severity: Medium]
+There is a related ordering question about ravb_stop_dma(), which is
+also called before this point:
+
+ravb_close() {
+	...
+	if (ravb_stop_dma(ndev) < 0)
+		netdev_err(ndev,
+			   "device will be stopped after h/w processes are done.\n");
+	...
+}
+
+ravb_stop_dma() checks once that TX is idle (TCCR, then CSR.TPO). It
+then disables E-MAC RX/TX, requests CCC.DTSR and switches to CONFIG
+mode.
+
+If ravb_poll() has woken the queue again, ravb_start_xmit() can still
+write a descriptor and ring the doorbell after that check:
+
+	dma_wmb();
+	ravb_modify(ndev, TCCR, TCCR_TSRQ0 << q, TCCR_TSRQ0 << q);
+
+If the DTS or CONFIG wait then times out, ravb_close() only prints a
+message. It then goes on to ravb_tx_free(..., false) and
+dma_free_coherent() of tx_ring[q]. Could the DMAC still be reading, or
+writing back, those descriptors at that point?
+
+Whether the DMAC actually touches the freed memory depends on how the
+hardware handles DTSR and the CONFIG transition, so this may not be
+reachable in practice. Moving napi_disable() + netif_tx_disable() before
+ravb_stop_dma() appears to close it either way.
+
+[Severity: Medium]
+The commit message says:
+
+    The TX timeout work cannot restart the queues in this window, as it
+    requires rtnl_lock(), which is held by all callers of ravb_close().
+
+Does this hold for work that is queued after cancel_work_sync() has
+returned?
+
+ravb_suspend() uses netif_device_detach() rather than dev_close(), so
+the dev_watchdog() timer is neither stopped nor waited for. A
+dev_watchdog() that passed its netif_device_present() check just before
+the detach can still call ravb_tx_timeout() -> schedule_work(&priv->work)
+under tx_global_lock. That requires a TX queue that has been stalled for
+longer than watchdog_timeo.
+
+Suppose that call lands after this sequence in ravb_close():
+
+	cancel_work_sync(&priv->work);
+	...
+	netif_tx_disable(ndev);
+
+netif_tx_disable() only waits for tx_global_lock to be released. The
+work that was queued is still pending.
+
+After ravb_suspend() calls rtnl_unlock(), ravb_tx_timeout_work() gets
+rtnl_trylock(). It does not check netif_running() or
+netif_device_present():
+
+ravb_tx_timeout_work() {
+	...
+	netif_tx_stop_all_queues(ndev);
+
+	/* Wait for DMA stopping */
+	if (ravb_stop_dma(ndev)) {
+		...
+		ravb_rcv_snd_enable(ndev);
+		goto out;
+	}
+
+	ravb_ring_free(ndev, RAVB_BE);
+	...
+out:
+	netif_tx_start_all_queues(ndev);
+	...
+}
+
+If ravb_stop_dma() succeeds, would the second ravb_ring_free()
+dereference the NULL priv->rx_buffers[q]? Would it also call
+page_pool_destroy() again on the stale priv->rx_pool[q]?
+
+If ravb_stop_dma() fails, netif_tx_start_all_queues() reopens the queues
+while priv->tx_skb[q] is NULL. Wouldn't the next transmit then crash in
+ravb_start_xmit(), as in the reported trace?
+
+This needs an existing TX stall plus a long watchdog critical section
+(for example slow console output from netdev_crit()), so it is likely
+rare.
+
+>  	/* Free all the skb's in the RX queue and the DMA buffers. */
+>  	ravb_ring_free(ndev, RAVB_BE);
+>  	if (info->nc_queues)
+
+[Severity: High]
+Two other paths in this driver free the rings the same way while the
+qdisc is active, and stop the TX queues only asynchronously. Can they hit
+the same NULL dereference of priv->tx_skb[q]?
+
+The first is ravb_set_ringparam() (ethtool -G on a running interface):
+
+	if (netif_running(ndev)) {
+		netif_device_detach(ndev);
+
+		/* Wait for DMA stopping */
+		error = ravb_stop_dma(ndev);
+		...
+		synchronize_irq(ndev->irq);
+
+		/* Free all the skb's in the RX queue and the DMA buffers. */
+		ravb_ring_free(ndev, RAVB_BE);
+		if (info->nc_queues)
+			ravb_ring_free(ndev, RAVB_NC);
+	}
+
+The second is ravb_tx_timeout_work():
+
+	netif_tx_stop_all_queues(ndev);
+
+	/* Wait for DMA stopping */
+	if (ravb_stop_dma(ndev)) {
+		...
+	}
+
+	ravb_ring_free(ndev, RAVB_BE);
+	if (info->nc_queues)
+		ravb_ring_free(ndev, RAVB_NC);
+
+Neither calls napi_disable() or netif_tx_disable(), so ravb_poll() can
+still run and do:
+
+	ravb_tx_free(ndev, q, true);
+	netif_wake_subqueue(ndev, q);
+
+That reopens the queue. A packet sent before ravb_dmac_init() reallocates
+the rings would then reach this in ravb_start_xmit() with
+priv->tx_skb[q] == NULL:
+
+	priv->tx_skb[q][entry / num_tx_desc] = skb;
+
+NAPI is still enabled in both paths. Can a running ravb_poll() also call
+ravb_rx() or ravb_tx_free() on rings that ravb_ring_free() is freeing
+without priv->lock?
+
+In ravb_set_ringparam(), synchronize_irq(ndev->irq) only waits for the
+hard IRQ handler, not for a scheduled NAPI poll. On multi_irqs SoCs it
+does not cover the per-queue IRQs at all.
+
+The subject is "Stop TX queues synchronously before freeing the rings".
+Should these two sites get the same treatment?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208105319.3734439-1-claudiu.beznea%40kernel.org
