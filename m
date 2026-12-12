@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797111507;
-	b=wMOV2/k9xCPRlTYFgAlMy1uMwz7YAcbaXUfhLsp8lK+aKBQlN6bbC2C/64Dd9j24mJiE
-	 f2DiGbojpgLWCMlBsccbnRXkLMGtpFtXXk9IgOdxUyNRZZqwV4NE4XPlTQege9kMrazQz
-	 tvdtvZ/ghSnYOZEnvvGx6w9UprsSZwZ3KZvmxyx7OM2ANB2Pu1AmG9T8TihPwGbEuRJhd
-	 Na4BZczP+nDEA6ZsCD9Z2V+c6AQVlkR8HcWci/nB7xLh4QgeQLO4rU/+r87ALhCWaTNuw
-	 Ill0+DT5Nx/Px6/uhMkdc64IKZ0qZzVABACER4nHV8oo51w5jQr7jn67Tzw+n15D/Ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111507;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BWcttV8nt/3t/c/PdrNw5l4NP5svsiqUaAzDhF9lGxc=;
-	b=Y3A4KWb2CQnTBsfeh1bILcVPNNl0oqbzql2Rnv/buS3HgtY7L+dRGgALP9mSqi5VlLeL
-	 6VkdtqUQBditBm1GYnnO7IuzlWSlbTl88wDo5QljHP2XM83NHX+nRgsNYanwZ/OlM8m8K
-	 gqJBQ7vB+FVTx4b/FUllBFuf+b+nAd4G9Tj0PCez0dBGqjnYfFSzcBrWbOnWgZ9gEqRgL
-	 z0vTp6vHvNY101DMPDr89iVQFdN+CnC9F03e3Orq/xzReP74L0sYC+eWpxO36IBy28t3u
-	 sA3PkkZsXWtQSEHJKzX4xtIB7npIhq+JO1g/LiifMPSQNybaSeqqalBegniWArWjhmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkbcOLLS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89BB606A6B6;
-	Sat, 12 Dec 2026 21:38:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkbcOLLS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797111507;
-	b=d8RIkc8J4wkIdX9I6cQLdh9ORCP1I7Y6fMn/vJH1c5r6UJ2g9yklwPiURJJm2WuT1P0+
-	 2AmHH5ZDaWikbqFEekYW43mvVgha38M5DmMViHaPNPC6KWdx2SNRj2oLK4aGaHa6R0TzY
-	 d/aKfeZOdf8uDg475ezi9Kzx1Mb0b9c3RTWM8KjKO85GAQ8mZXkzJGNAWi9ihcU+kBuIs
-	 M/PxxGU25aCcRjJhni1J4/OsttxHlfjeyLy1QbfmS2AdSL87mD84Ivq2DW69pkG2dR9jI
-	 hdzaIRwrdqoM4PrD832QPqE2CAnW5mbw7OzEbHezGZkkrX7Rhob7cwPGU/vUSvUIo2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797111507;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BWcttV8nt/3t/c/PdrNw5l4NP5svsiqUaAzDhF9lGxc=;
-	b=c4ACeXEfaWAAjNFL7VhaFft2veN/WZrQfetlQsr3M2c2rQR9J/RtyZmfQMBoog+uRcsS
-	 jLyGTlR5TtC233LOQyo7b75X9NPOiOwcrUQn5jm92/8lSMchIBg4GwRQYISCRP2PdKHRI
-	 bJsjwb/DFvUIa+KNZpH7Y4YBpMQBZC7C7ph4uayEmzIDPnj2cZWCEwwLE5z/S6Mok9G97
-	 R2X87fMoSAMXYCkhuJ1Dvpv+7kFdPFIBvft1DrhYiiZSyqQSaBlwcZgt8v/o6WmnEnMPJ
-	 cnPXz3b62hD1zLSKuLoirPLbgkc8lW2P5bGl3jb93G81TvNHmrfQbl1jori2Zr98m+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797111571;
+	b=ut2u+RL1af8jyc2q8GqFs+lo0mwGVrLcT74OWyJP3Z4aYB/jRrhCvhvz6Ga/2Bm7Xc5D
+	 sDTMd72gRywriWiuKOgqifxe+PSTwScvOqxn4BynISN0fWk6jTCLqzHL6ruS918Rk0OBI
+	 GVCVBtJpixoQm/4Gl7krV0yEgyZLDViFVQri9V2PMy3wuGC3CZ/tquwnZK4u5R+q/UvSu
+	 Gj4XKYSPYyAwFoRN3k+cdeoPNqyNMq8WqFgXN2ao2cSQUfmL8KWIbX9D2mC8RTVhhpfXT
+	 4G1VH59JHnqSQNFBE0iS9TkY/XcyhVp8PzANsjm8PXsk7ob9geLfDxQdfHGwgKJi0dQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797111571;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
+	b=OjPv7QNm8eopfqkXHVYJ/gBt/FFEz1DZJHLl+io7JCsYNQFQ24XGhF+h2OMAfuRpHGVO
+	 UsmIC4E9pTodVFNH1B7UoNuKUVdLFejzRXGYz96WEoaMppXMu4/FPCgY9+EeNwp6eTMg1
+	 AIvoiQG9KlLHkpu0JR3ti/tf/PzyijgK2fBbjc6fuLPGOgePB8PMI9HIYKaevx3EAwC/i
+	 q88DLDwiKNlBVtUu7P7vpf4FDAV2wFEzwIYbS2qNKCvZNkAxo3iYx/+1sX9Kaw7v2p6GA
+	 5UBq/n1/F7EaMvYIH7P5Lwq69sEIe901xkNeq1HnHSd1K1w/SnfdpRXk43gW92WBROw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=lyLtyAsC;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 159DC1F01562;
-	Sat, 12 Dec 2026 21:38:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797111507;
-	bh=BWcttV8nt/3t/c/PdrNw5l4NP5svsiqUaAzDhF9lGxc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IkbcOLLSV9R/dJN5R/u8NH9TQNxjvqFLFbEzw/Z3EEj1c0qWxN/BndMALnvdcdnng
-	 j7DLv5MTD6DqlfmCetu9OVilc/2k64CxSv8uVS5tcmXdVHenvTfB3fyJ94qwO77Ad7
-	 h+MjFPsxzqQgNNRFGfBn5EWmLquHNmNSFtYcMkhmVuio1UJhSSAhsPzkQoeDWzsz0X
-	 O4cIi3RMM2ap7wA00YTuRUpPCcNyeJV+CHg2eqTaNiZnvr7hEPUSvzZ2HZcYA6lbtY
-	 9rPe3m/mKt2Gx2OwRmAHboMPvy88yzbE1IIyaBHNpBRFHTgIi396QFOjPJmq78sK8W
-	 U8T48VVGpYkcg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 57B5A530DD;
-	Sat, 12 Dec 2026 21:38:25 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 21:38:24 +0000
-Subject: [PATCH RFC net-next v4 7/8] net: dsa: mt7530: separate counter
- layouts through statistics operations
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F22606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 21:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F22606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=lyLtyAsC
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1312907f8f.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 13:39:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797111569; x=1797716369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
+        b=lyLtyAsCUb2Z4+ys0mRObmDh813stl6NnmWf7e3dN8FzMaBghzsLHLHGDTDC7AA+FY
+         UnZTSqG/d5GhtJZwWNfpGH/T6oZwtOq2daZvIVJjtIkiSwRc2jDv+WIWXvTw/2rJ/lVc
+         gnzzk/+0hJJ4aEFituVYSypGsgbKj4QzbM/Zcy9+kVFJfEO2eOZf1V99Ft+gquLYvS4V
+         LwM2UnKKQPF7opnzAdptF3lQJTVBCjGrPPjo3ljxPe1bLHKN5wbk6wixB15EjA3PgTQf
+         xDkKvuXYliG3QnmLnUBSRnZk9D9f0ZjaGd2UqyCy1MLI9hH/mct6JtpPDkg4WB7zWh2+
+         ByIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797111569; x=1797716369;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
+        b=updBbqbrK8c+M8Di/7L6Zw7J0N6HK9wWEy3BsqHUPjS6hRXDjaM87qAsSYlIfqYDLr
+         3oEYVNfTFcVyVklpgJ1To7Q9js4Sr6lyZtNwwXIZ3p7MpM1/mB8kPYv9qmlDV4Rzm+ts
+         2WALIxKZO0fymGYPlLhX+/rCkwj0H+WLRBzjkcVY0PG5nWyHHgtKQ2CHTLUssGjo/hr7
+         fhCqoonIYL7wzPWuL4DgJlO5R5dE4C3Satcvtv6pBJC0GcME/l3DrM8GLn7Ej1TqegW9
+         uS8eR23zxb85Y4YR47KCvI4YPgLjp34+sd4QJQt/i24pyWffKMnz4faXzFW+fxXvtn90
+         wwwA==
+X-Forwarded-Encrypted: i=1; AL+hErGsxV5ZNiZvgnarQAMWH8n1/YgPKS5HrA7XwK+BsyOj0tq3nlL4x6BWW8/bH+5gnlsh1z4YwQE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUH1Oyrp8BWk8wK6TN2nVRobIn6J52vUIEJnySkIVJMrusggAW
+	Z7h908Yn9KlaE1/1Jbp/7ljtGROJwWrcQjGI/ho7K6nNVF40554Sm93vYGuiYEXbVEo=
+X-Gm-Gg: AZFdTZc2HnS6sB5hNwP3vyb5Xq6zbzNHHKRIAUW84aepupr6jnZoei7eq7kZPfveWGo
+	7G2VSA5sVBdX6LZ8P3+cHMmSKkGKbeA2EeHfcW3l0WU+J468CCuRhZQZYqYTV7ti7wbPT+nxeKA
+	9f05RCrQVnLU94lTr/JcLYWUDfzWzTBpVOWOeDh6baZALSCnscU65CF+E5Eov0CuVD7iSY7ECx1
+	mjrclKPV8p26z4RybxHilh+d1U5CQLi/t1bc685e34CDeqo9RGLfjhtELLORJZopxjv+FSVn1O/
+	fdgKSEfKWFv8oHoocJaWH8mR0AqgkNfhuw6MdZjbe8Ic8pcBkw1ws6Ju+plQs1aYNgcR3waklSj
+	NiSGHilHQ7F2hzh545JhIxmkiIewPyFLnaOPnXYOfpmlPHvqlHaTCAadfY1eE1ycc6d2R1Cun1Z
+	KD+R5alUj2ZopNtQ1PM9J0KMfeEVxZ+3tQFtI2XTWc8jJze5obTgoFndJDtOy50u0CcD7xT644b
+	zmLky964SmM8frN2/B9cxX8Ggm6I1RnV58MKOksFIzPsAoPn0VyjkQnuxK6TUqdZFLhiqZFiB1U
+	JkOMjoAx1GllBhf2haV2KTSX89fYQMXNXgYIV+Ky5utuDyf7MsVE2+KnWns=
+X-Received: by 2002:a05:6000:1a8f:b0:4d4:1345:611c with SMTP id ffacd0b85a97d-4e555142dffmr3376892f8f.2.1797111569191;
+        Sat, 12 Dec 2026 13:39:29 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61b3ff5f4sm819396f8f.13.2026.12.12.13.39.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 13:39:28 -0800 (PST)
+Message-ID: <f6bf778d-0dc4-47c9-95c9-0d0ef48fcf33@blackwall.org>
+Date: Sat, 12 Dec 2026 23:39:27 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,304 +91,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-mt7620-dsa-rfc-draft-20261208-v4-7-a2e0513944e9@gmail.com>
-References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
-In-Reply-To: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
- SkyLake Huang <SkyLake.Huang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, 
- "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
- Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797111502; l=9523;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=9K/Ul742YBLaQj0nS4qZSBUWRBiT2UZfddgWH2qZ4vc=;
- b=g7DtVWwCyOLPTAicdG1bZLktB3Zja70HTjqg5maNcyioqR4M++E9efrXtYXyW05RJ9uAKseFG
- CWQvJwgaqHcBAdStWmNcWyL34JbtcVcr0jc/uO1smmOBx8NY2dQP0pJ
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 02/15] net: track XDP activity through the
+ installed program
+Content-Language: en-US, bg
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+References: <20261211123044.4037985-1-razor@blackwall.org>
+ <20261211123044.4037985-3-razor@blackwall.org>
+ <DNI7Q9JEWZ0N.2N99E4SQKRC0C@gmail.com>
+ <d531f323-f2b3-4f7a-8fc8-579b433bb745@blackwall.org>
+ <ae4fe65c-5c7f-4165-934a-93243ed16d7b@blackwall.org>
+ <DNIXKCSQJXEM.289WHLVGSEZWD@gmail.com>
+ <37fb0dbb-a3f3-48d5-94fe-3359ab88acbf@blackwall.org>
+ <DNJ2JIZMMP5E.1HS37R8WKPWRD@gmail.com>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <DNJ2JIZMMP5E.1HS37R8WKPWRD@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On 12/12/2026 23:23, Alexei Starovoitov wrote:
+> Well, can you just move them to a different spot, so they don't overlap?
 
-The statistics callbacks assume the MT7530 MIB layout and a one second
-polling interval. Collect them in a set of operations referenced from
-the chip data, and dispatch the DSA callbacks and the polling worker
-through it. All existing switches use the current implementation.
+duh sorry, I was definitely wrong earlier and on second look the conflict is actually avoidable.
+I had only looked at moving the new code around and missed that keeping  dev_xdp_install
+itself untouched is enough. In v2 it stays where it is - static and with its signature
+unchanged and only gains an early return after the device checks when it is called without a driver
+callback. The set now merges with net-next without conflicts and v2 will have it.
 
-No functional change intended.
+I'll rebase, re-test and send it out tomorrow.
 
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/dsa/mt7530.c | 123 ++++++++++++++++++++++++++++++++++++++++++-----
- drivers/net/dsa/mt7530.h |   2 +
- 2 files changed, 113 insertions(+), 12 deletions(-)
+Sorry for the noise, somehow I missed that it could be resolved earlier.
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index c175e00326f3..4fab10e89f0f 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -26,9 +26,27 @@
- 
- #include "mt7530.h"
- 
--#define MT7530_STATS_POLL_INTERVAL	(1 * HZ)
-+#define MT7530_STATS_POLL_INTERVAL_MS	1000
- #define MT7530_STATS_RATE_LIMIT		(HZ / 10)
- 
-+struct mt7530_stats_ops {
-+	void (*get_strings)(struct dsa_switch *ds, int port, u32 stringset,
-+			    u8 *data);
-+	void (*get_ethtool_stats)(struct dsa_switch *ds, int port, u64 *data);
-+	int (*get_sset_count)(struct dsa_switch *ds, int port, int sset);
-+	void (*get_stats64)(struct dsa_switch *ds, int port,
-+			    struct rtnl_link_stats64 *stats);
-+	void (*get_eth_mac_stats)(struct dsa_switch *ds, int port,
-+				  struct ethtool_eth_mac_stats *stats);
-+	void (*get_eth_ctrl_stats)(struct dsa_switch *ds, int port,
-+				   struct ethtool_eth_ctrl_stats *stats);
-+	void (*get_rmon_stats)(struct dsa_switch *ds, int port,
-+			       struct ethtool_rmon_stats *stats,
-+			       const struct ethtool_rmon_hist_range **ranges);
-+	void (*update)(struct mt7530_priv *priv);
-+	unsigned int poll_interval_ms;
-+};
-+
- static struct mt753x_pcs *pcs_to_mt753x_pcs(struct phylink_pcs *pcs)
- {
- 	return container_of(pcs, struct mt753x_pcs, pcs);
-@@ -918,10 +936,11 @@ static void mt7530_stats_poll(struct work_struct *work)
- {
- 	struct mt7530_priv *priv = container_of(work, struct mt7530_priv,
- 						stats_work.work);
-+	const struct mt7530_stats_ops *ops = priv->info->stats_ops;
- 
--	mt7530_stats_refresh(priv);
-+	ops->update(priv);
- 	schedule_delayed_work(&priv->stats_work,
--			      MT7530_STATS_POLL_INTERVAL);
-+			      msecs_to_jiffies(ops->poll_interval_ms));
- }
- 
- static void mt7530_get_stats64(struct dsa_switch *ds, int port,
-@@ -956,6 +975,78 @@ static void mt7530_get_eth_ctrl_stats(struct dsa_switch *ds, int port,
- 			       &ctrl_stats->MACControlFramesReceived);
- }
- 
-+static const struct mt7530_stats_ops mt7530_stats_ops = {
-+	.get_strings = mt7530_get_strings,
-+	.get_ethtool_stats = mt7530_get_ethtool_stats,
-+	.get_sset_count = mt7530_get_sset_count,
-+	.get_stats64 = mt7530_get_stats64,
-+	.get_eth_mac_stats = mt7530_get_eth_mac_stats,
-+	.get_eth_ctrl_stats = mt7530_get_eth_ctrl_stats,
-+	.get_rmon_stats = mt7530_get_rmon_stats,
-+	.update = mt7530_stats_refresh,
-+	.poll_interval_ms = MT7530_STATS_POLL_INTERVAL_MS,
-+};
-+
-+static void mt753x_get_strings(struct dsa_switch *ds, int port,
-+			       u32 stringset, u8 *data)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	priv->info->stats_ops->get_strings(ds, port, stringset, data);
-+}
-+
-+static void mt753x_get_ethtool_stats(struct dsa_switch *ds, int port,
-+				     u64 *data)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	priv->info->stats_ops->get_ethtool_stats(ds, port, data);
-+}
-+
-+static int mt753x_get_sset_count(struct dsa_switch *ds, int port,
-+				 int sset)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	return priv->info->stats_ops->get_sset_count(ds, port, sset);
-+}
-+
-+static void mt753x_get_stats64(struct dsa_switch *ds, int port,
-+			       struct rtnl_link_stats64 *stats)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	priv->info->stats_ops->get_stats64(ds, port, stats);
-+}
-+
-+static void mt753x_get_eth_mac_stats(struct dsa_switch *ds, int port,
-+				     struct ethtool_eth_mac_stats *stats)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	if (priv->info->stats_ops->get_eth_mac_stats)
-+		priv->info->stats_ops->get_eth_mac_stats(ds, port, stats);
-+}
-+
-+static void mt753x_get_eth_ctrl_stats(struct dsa_switch *ds, int port,
-+				      struct ethtool_eth_ctrl_stats *stats)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	if (priv->info->stats_ops->get_eth_ctrl_stats)
-+		priv->info->stats_ops->get_eth_ctrl_stats(ds, port, stats);
-+}
-+
-+static void mt753x_get_rmon_stats(struct dsa_switch *ds, int port,
-+				  struct ethtool_rmon_stats *stats,
-+				  const struct ethtool_rmon_hist_range **ranges)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	if (priv->info->stats_ops->get_rmon_stats)
-+		priv->info->stats_ops->get_rmon_stats(ds, port, stats, ranges);
-+}
-+
- static int
- mt7530_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
- {
-@@ -3209,6 +3300,7 @@ static int
- mt753x_setup(struct dsa_switch *ds)
- {
- 	struct mt7530_priv *priv = ds->priv;
-+	const struct mt7530_stats_ops *ops = priv->info->stats_ops;
- 	int ret = priv->info->sw_setup(ds);
- 	int i;
- 
-@@ -3233,9 +3325,9 @@ mt753x_setup(struct dsa_switch *ds)
- 		mt7530_free_mdio_irq(priv);
- 
- 	if (!ret && priv->bus) {
--		mt7530_stats_refresh(priv);
-+		ops->update(priv);
- 		schedule_delayed_work(&priv->stats_work,
--				      MT7530_STATS_POLL_INTERVAL);
-+				      msecs_to_jiffies(ops->poll_interval_ms));
- 	}
- 
- 	return ret;
-@@ -3420,13 +3512,13 @@ static const struct dsa_switch_ops mt7530_switch_ops = {
- 	.teardown		= mt753x_teardown,
- 	.preferred_default_local_cpu_port = mt753x_preferred_default_local_cpu_port,
- 	.port_change_conduit	= mt753x_port_change_conduit,
--	.get_strings		= mt7530_get_strings,
--	.get_ethtool_stats	= mt7530_get_ethtool_stats,
--	.get_sset_count		= mt7530_get_sset_count,
--	.get_eth_mac_stats	= mt7530_get_eth_mac_stats,
--	.get_rmon_stats		= mt7530_get_rmon_stats,
--	.get_eth_ctrl_stats	= mt7530_get_eth_ctrl_stats,
--	.get_stats64		= mt7530_get_stats64,
-+	.get_strings		= mt753x_get_strings,
-+	.get_ethtool_stats	= mt753x_get_ethtool_stats,
-+	.get_sset_count		= mt753x_get_sset_count,
-+	.get_eth_mac_stats	= mt753x_get_eth_mac_stats,
-+	.get_rmon_stats		= mt753x_get_rmon_stats,
-+	.get_eth_ctrl_stats	= mt753x_get_eth_ctrl_stats,
-+	.get_stats64		= mt753x_get_stats64,
- 	.set_ageing_time	= mt7530_set_ageing_time,
- 	.port_enable		= mt7530_port_enable,
- 	.port_disable		= mt7530_port_disable,
-@@ -3470,6 +3562,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7621] = {
- 		.id = ID_MT7621,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3491,6 +3584,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7530] = {
- 		.id = ID_MT7530,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3512,6 +3606,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7531] = {
- 		.id = ID_MT7531,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3534,6 +3629,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_MT7988] = {
- 		.id = ID_MT7988,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3555,6 +3651,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_EN7581] = {
- 		.id = ID_EN7581,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3576,6 +3673,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_AN7583] = {
- 		.id = ID_AN7583,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.lpi_capabilities = MAC_100FD | MAC_1000FD,
-@@ -3597,6 +3695,7 @@ const struct mt753x_info mt753x_table[] = {
- 	[ID_EN7528] = {
- 		.id = ID_EN7528,
- 		.setup_tc = mt7530_setup_tc,
-+		.stats_ops = &mt7530_stats_ops,
- 		.setup_mdio = mt7530_setup_mdio,
- 		.phylink_mac_ops = &mt753x_phylink_mac_ops,
- 		.phy_iac = MT7531_PHY_IAC,
-diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
-index 2c7fe588ebb6..d3329ee60134 100644
---- a/drivers/net/dsa/mt7530.h
-+++ b/drivers/net/dsa/mt7530.h
-@@ -862,6 +862,7 @@ struct mt753x_pcs {
-  * @lpi_capabilities:	Speeds with supported transmit LPI
-  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
-  * @setup_tc:		Optional hardware traffic control operations
-+ * @stats_ops:		Counter layout, readout and polling operations
-  * @setup_mdio:		Register the internal MDIO bus and its interrupt source
-  * @sw_setup:		Holding the handler to a device initialization
-  * @phy_read_c22:	Holding the way reading PHY port using C22
-@@ -882,6 +883,7 @@ struct mt753x_info {
- 	u8 tag_len;
- 	u8 cpu_vlan_egress;
- 
-+	const struct mt7530_stats_ops *stats_ops;
- 	const struct phylink_mac_ops *phylink_mac_ops;
- 	unsigned long lpi_capabilities;
- 	const struct phylink_pcs_ops *pcs_ops;
-
--- 
-2.53.0
-
+Thanks,
+  Nik
 
