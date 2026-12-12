@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797044677;
-	b=1+4ONuNTzgySPC9CN0Bl6losD/+lbG9sk/0vDuDWKJdSqThYIejyOi3XgHdKkREKUTLw
-	 yJ3zN4kH4k/JQZxLHObrRet2WOcjxr8K5haW0rbjwGtKGNm4TGCkOTcMzPmlEmcuGCFB1
-	 BqDsObtexwzPYUuDhaYyvHbBIfCHRgz0ffl9O15a4+fDHypjJ+D5+UYQ3gk8ri5WU7CBa
-	 XaM8EuKdQO4YX+ak5bYPaYg7PBdzjLgKN9Q5LCxnAJ1Usb7hxx0IXBCxoOvh6RcBf/p0A
-	 AH6YGnBEHuQDHcLXPaVxkxAbgI05SNh0pD6Vs5CB1zTY2/2borcL9CQ8qUnOAYYDv4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797044677;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=Fy2OizypT6xRhiPfeVy41r6VhSX7ZAAFsoMi9REJH5I=;
-	b=is/23o7l3UEj74TTUGLwXP9VNKNBVYYY+04XqupjOpwfzdvbSI3uTbp0XYuoAkJM5+Cx
-	 nA8GHiwtLTKwVt5el7kbZ/85yGsl4IjL+rgscUx4o+5h4upA2ojAMK2jKEhXtKcfiLD9Q
-	 w/czff/FNq/7iUUoQ7jDYZlDoTS4d2/xNxUWijWAIsaq8An6Anu6/+LtAVskbMEJ1/oZW
-	 BQ7phMV38+g+wzx428W0WUV0S9DtelBxOSbPdg44TCn6lmsAc/M0aH60pEtPEPMcAfMGL
-	 mfbIhGUM3ikB6TNUh65qOrjQfI1VvYUi4P5d/69vOKDmSIuDVP8N0JWQC4gu3zOq+xQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=OV4bR93F;
-	arc=none smtp.remote-ip=117.135.210.8
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797045830;
+	b=zR2UAf7C3fTXdhyu8XwKycggkUwY7QCBHHFLt23YJBYtTDVEohIBHtkF6B8sBNA/rKkV
+	 zvSRyiaw5CJ4k9FL92D0X45E++gehhsjOV2PcLzNxHYcQedv5+WCozE21gs0tbIxW4bV6
+	 4A3zJDoEJCNtlBPOOuXaQHxCP8UEV9NA4dfB5N53SHilo/H4HZnNvGlCALy8HSnID1NMM
+	 XdoLfQge9JZJTR3FVeCsIkHy2pvqssZLq74PNI5MK0y1zm344NL/myZiSFQL8YhuI+ZnY
+	 S/gpkYEbi4/VDvqz4qrUIqYhyXw7boGZDafkMBvQrc/Gar4RipCOfR8Ai5o3artcmmA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797045830;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
+	b=jaJIsKx7X4g/zr7T917baMpfYc1HUIpWgzgxZdLEZ9DvO/Y3tLV9MkLpCCl+I9iZHGeQ
+	 PImB43cA+oCd+jlaYXevb4Pv0iyrnoBXMqMmSY1O/SllHIxPD74MyPF5GT0RqadYv/N/Q
+	 mrwS9VT9Fwaq+uGwDbnpFCX2fqZrnp5GKXK/VHnQ7RMpBeStHxcBhqwGTOSQAhoOycSsW
+	 5ESEJEO0jQmdDVPS6NnUvgrUi5v9pn0whLJtZZsVjtTd90kTtUxskzukE3aJ+ZW7476KS
+	 5ORZahtAVZStfaFytGOqK7+VnQKjKHQwU+9PtJjAZpkn7EJcO11Oc01qC3e/ESZpVlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPPyH3wT;
+	arc=fail smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A37606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 03:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A37606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4253A606A327
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 03:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4253A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=OV4bR93F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Fy
-	2OizypT6xRhiPfeVy41r6VhSX7ZAAFsoMi9REJH5I=; b=OV4bR93F9YDebLrv8S
-	qA92Y1/SM0RMtHtIsx8SMabZM85QdfcBqNdXatoaYOkFrZH0d723Gk4kZLGNir0d
-	Xk/909QnEL01uZlli/0T3Vh/9aJxNvVVkxSp5usDOTB9U7kkBatmKew97wq5ZlAd
-	RlA5y9Tgp/A7rmMePIo5ns3mM=
-Received: from pbo.. (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCkvCgAXH_l+uRxrvnOsFA--.1137S2;
-	Sat, 12 Dec 2026 11:03:27 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Xin Xie <xiexinet@gmail.com>,
-	Felix Maurer <fmaurer@redhat.com>,
-	Murali Karicheri <m-karicheri2@ti.com>,
-	netdev@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH net] hsr: unshare skb linear head before modifying path_id in hsr_create_tagged_frame()
-Date: Sat, 12 Dec 2026 11:03:24 +0800
-Message-Id: <20261212030324.892292-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPPyH3wT
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b51871c5c4so9623647b3.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:23:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797045829; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sRdDTVYgsWQ37FYN8msLGc4kyBC4If5oEYP1HtgiS51BJbLZYRPWOxN8/5xCtOOUbW
+         0DHoKIbj48JKsFCCmHjFjtGAROj/2fzwB50NezVrKtxJeEc+2UhuIBEC9bkZbXH2BehJ
+         Vf///HAVkvwxgJI/yt3hiZxy+vZe6zLOIRs2HSYzNp8QTD9w7t1GIlyoa//8nvjA3EoQ
+         ks7P5MQUrsg3/kiakCl7pMAaiUnJ4VZoFB06IvzqNck+rwrUBUNg3nD3N2j6wD+MlL2k
+         Bw12piD5QnALjIiSjqNc+B6RAVfK3VrbfyzQyhO8HTL3U0oxcR85uFL8p4j4GGR+cNEg
+         zQBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
+        fh=rXm8eUoRrOxcNQ/QKo4QmlxpljrMknkAJJtBMLxpYuk=;
+        b=ZM4ACUFftVqBD892eu3ohfwHnL2Vvlti5h+0K4gmdPPwyOAVlHX1vnImGOUgWWFUme
+         gG3e6Mk3D+G5WCYFhtA3Oo0vKHIsOOWSCIuJdNFg4ViF+CpvV7cT1ahX1jVwgWdcuvre
+         yRgXFlkjizsl7zL/jeHiKCrdUDFQ/XGD6mLfPE2MSjth3lOxDS4kaNJL1mW8oo3kP8T+
+         m0j8CLP/WAd8Sri9kf6b6zTriezlrohTIwEoEjZKDkmrtZ1jyLXaIVrKtcQ5wQIPqHnl
+         PNEfVWuzhuu+JDRmsNwq44GB8hj4CpeYoiEMyH5ybteakIgGn/xvI+1r8T5QYiSYgU5k
+         zyPw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797045829; x=1797650629; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
+        b=rPPyH3wTc6bjCFjKGOB3PhwT9OxLRZ07d7x25DwO3Q87lkxWg6ZU02W8GpICvIfCIf
+         7GppT/cwZtiDLU+DqSEtPpX5poULbajzclfLu81YN3zTqYgi9kA+7Bgw5by9MyLKAqAw
+         0UjPEge5JgRTYNIQg/WIDmiF7foiczG2f0rOvXZA94bVT1gpFZGX4morJDWPE/sS8QPU
+         eFYplh7Zh+FoeSfhqBGn9iwOZJ5GIbporV1L+ZlG5ipwglaNnf0yBvnmj4y94wiZ06Z6
+         EM144SWRsi1+RyKnNCpNAjkgrqxTQBeuUWqmNyO7OzUR8ijpqdvaGz3FdOycXmjQSdjY
+         kXvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797045829; x=1797650629;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
+        b=gMahkoSM7Tq40tt5rXOnRbI1lng8XvKcrVX8nu/zKjDeIIH6KnCCIl8YtSCwaaBzPh
+         wF7N5fpJmwhe0BuIV8amhFgYY9kCesmM/sKh2TVkaUjFlXQKBElFIVOopTb+PXu4qWrS
+         C4PAx8r4I+c4rKc4fuliRLkcQecGqB9MjM0x1Uva003nbSlbFf6lyUf7JTMRgsO1NIaF
+         Lj6GrIKrL2j/DLfCnIPQfvk30s4EBdx9UNK9m0UMKhdCt5gHmPF7himfcvXH0xP4r0e/
+         r9InqHtIdqJ8Su00le2/JEyXufYBxoNLLsPGsPCL/QdB2mhhYOf6zlMrzoiXqDYhZGK6
+         Rrlw==
+X-Forwarded-Encrypted: i=1; AL+hErFdaBlBeJNOA9S7wjrMKnjnaf6wFc4E4oTU+o8P+fETgyTJpS9dz1SLSS76DdlJatgqO0qtMmk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOqReChomuQm7bTmefysRNuu+OC+/sc5wv3Y/BP2lBn+d5pSUv
+	MbFlbFLzaVPW/oH1d9F47uc4jr9+uYFipiJB/1NJfhhPfsHxpl3DMSISplo3O4g2+0WFuBT6djk
+	GmOZOB/D3H3YgAXZ9Pw0Vja/GW1Zo3Cc=
+X-Gm-Gg: AZFdTZcgF49LbRmdIpbWv0zY/vQVc/07HIswAH8wWOcR/kH5/UOcrMxvXhxZGFd4eDr
+	F0CoJD/WDH/agS/9ehjTjrAYlawWfF5rwnL7NxXwJ4Nayl1+iuhqKPZx9zcHaPfhcv5FUiYrJgx
+	I8WdMa+4+sCHATiz9ZVE+vS93UEjSBCGUpQu2uyeyTkUhu/+huCpKKnQycC31WJ3AZrkR8vO3kn
+	Q2elxDcqIZyALJkdJGsWHJF/UZWFzhYLZDlciTqjQt+KakglnUrKjWTmB0fWtVpHrTEy6R5IXXo
+	KG0zCpZr9ANlIf0F1ablNvYJVl921SDeuFOkuVcYo2yU2p2q60K+LnAa131v7auYmNSlHqX+Lh4
+	IBV9hTNvldDI9CEa1/XaSwnzMbKA0qiBbM2KDhsQSVayzyeVRrpUOb56dWeVMywDOWg9l2+mSHJ
+	C2gnYCVSED+VP5uh4HbI5jufQ=
+X-Received: by 2002:a05:690c:6989:b0:8b7:5eb5:9f72 with SMTP id
+ 00721157ae682-8b76fd1c732mr4442627b3.22.1797045829208; Fri, 11 Dec 2026
+ 19:23:49 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,65 +104,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCkvCgAXH_l+uRxrvnOsFA--.1137S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFy5Ar1fAw1rCF1UAr43Jrb_yoW8ZF45pa
-	1rKF1kAF4kJw1rCrZxZw48uF98tFn7G3W5KrZrA3yFyF13JFW0yFyfG3W5ZF48CrW7Xrya
-	qF1Fvr48tan5WFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEAR63UUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlh9v9mscuX-5VAAA3M
+References: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com> <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
+In-Reply-To: <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
+From: JonathanBT <thamrinjonathan@gmail.com>
+Date: Sat, 12 Dec 2026 10:23:38 +0700
+X-Gm-Features: Aa3M54rffMuHiAcIGCVFomJfvbeoY1wEh_bB-4cmbFXmjrcz-t_JLQRCHFumAQw
+Message-ID: <CANdk078iLKjd6tbmRhiv1omuoPRWTWqCRuaPmjQRXLsnuMnpRA@mail.gmail.com>
+Subject: =?UTF-8?Q?Re=3A_=5BPATCH_net=5D_vsock=2Fvirtio=3A_account_TX_skbs_to_the?=
+	=?UTF-8?Q?_sender=E2=80=99s_memcg?=
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-When forwarding an already HSR-tagged frame (frame->skb_hsr),
-hsr_create_tagged_frame() should update path_id on a private writable
-header copy rather than mutating the shared linear buffer of
-frame->skb_hsr in place.
+Hi Bobby,
 
-Currently, hsr_create_tagged_frame() calls hsr_set_path_id() directly on
-frame->skb_hsr before calling skb_clone(). Because frame->skb_hsr shares
-its skb->head buffer with clones already queued to AF_PACKET taps (or
-forwarded to another port), mutating path_id in place overwrites the HSR
-tag header seen by sibling clones.
+Thanks for looking into this. vhost_vsock_alloc_skb() has the same
+problem, and I've confirmed the queued skbs aren't charged to any memcg
+on that path either.
 
-Clone frame->skb_hsr first and call skb_cow_head(skb, 0) before updating
-path_id via hsr_set_path_id().
+It turned out to be a small change. Allocating with GFP_KERNEL_ACCOUNT
+charges them to the vhost device owner's memcg (normally the VMM),
+since the allocation runs in the vhost worker. Charging the receiving
+socket's memcg instead would be the bigger change, so I'd leave that as
+future work.
 
-Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-developed for academic research, and verified in QEMU on mainline v7.4-rc6.
+I'll send a v2 as a two-patch series with the vhost change as 2/2.
 
-Fixes: 451d8123f897 ("net: prp: add packet handling support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
----
- net/hsr/hsr_forward.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Thanks,
+Jonathan
 
-diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-index 44f6d9c83180..7e5a0fa68576 100644
---- a/net/hsr/hsr_forward.c
-+++ b/net/hsr/hsr_forward.c
-@@ -336,12 +336,19 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_frame_info *frame,
- 	int movelen;
- 
- 	if (frame->skb_hsr) {
--		struct hsr_ethhdr *hsr_ethhdr =
--			(struct hsr_ethhdr *)skb_mac_header(frame->skb_hsr);
-+		struct hsr_ethhdr *hsr_ethhdr;
- 
-+		skb = skb_clone(frame->skb_hsr, GFP_ATOMIC);
-+		if (!skb)
-+			return NULL;
-+		if (skb_cow_head(skb, 0)) {
-+			kfree_skb(skb);
-+			return NULL;
-+		}
-+		hsr_ethhdr = (struct hsr_ethhdr *)skb_mac_header(skb);
- 		/* set the lane id properly */
- 		hsr_set_path_id(frame, hsr_ethhdr, port);
--		return skb_clone(frame->skb_hsr, GFP_ATOMIC);
-+		return skb;
- 	} else if (port->dev->features & NETIF_F_HW_HSR_TAG_INS) {
- 		return skb_clone(frame->skb_std, GFP_ATOMIC);
- 	}
--- 
-2.43.0
 
+On Sat, 12 Dec 2026 at 07:04, Bobby Eshleman <bobbyeshleman@meta.com> wrote:
+>
+> On Fri, Dec 11, 2026 at 04:58:24PM +0700, Jonathan Bastari Thamrin via B4 Relay wrote:
+> > From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+> >
+> > virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
+> > the memory is not accounted to any memory cgroup. A socket's receive
+> > buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
+> > SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
+> > keep sending until the buffer is full. If the receiver never reads, the
+> > queued skbs stay in kernel memory which the sender's cgroup never sees,
+> > so an unprivileged task can hold far more memory than its memory.max
+> > allows.
+> >
+> > Allocate using GFP_KERNEL_ACCOUNT instead, so the memory is accounted to
+> > the sending task's cgroup and limited by it, as AF_UNIX and pipe buffers
+> > already do. This fix doesn't add a cap so a task without a memcg limit
+> > could still queue up to the buffer size per direction.
+> >
+> > This issue was found with the help of Claude Code and confirmed with a
+> > reproducer.
+> >
+> > Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+> > ---
+> > This was found with the help of Claude Code while reviewing the vsock
+> > buffer size and credit handling, and confirmed with a reproducer on
+> > v6.12.121 (KASAN build). The code is unchanged in current net.
+> >
+> > Testing on net (7da4f133091d) and v6.12.121 with this patch:
+> > - the reproducer is now stopped by the memcg OOM killer at memory.max,
+> >   and memory.current follows the queued data
+> > - tools/testing/vsock/vsock_test over loopback: 44/44 on net (test 33
+> >   only prints a G2H transport notice) and 26/26 on v6.12.121, where all
+> >   26 also pass without the patch
+> > - checkpatch.pl --strict and a W=1 build are clean
+> >
+> > A reproducer is available. I am sending it to the vsock maintainers
+> > privately.
+> >
+> > Not covered: skbs allocated by the vhost worker for guest to host
+> > traffic, which take a different path.
+> >
+> > An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
+> > SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
+> > could break users who raise vsock buffers for throughput, so I went
+> > with accounting, but I can switch if you prefer the cap.
+> > ---
+> >  net/vmw_vsock/virtio_transport_common.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > index 1e762a480df49..ab90046a038c7 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+> > @@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
+> >       if (!zcopy)
+> >               skb_len += payload_len;
+> >
+> > -     skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
+> > +     skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
+> >       if (!skb)
+> >               return NULL;
+> >
+> >
+> > ---
+> > base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+> > change-id: 20261211-vsock-l2-c062f141cc3e
+> >
+> > Best regards,
+> > --
+> > Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+>
+> Makes sense to me... but I wonder if it is totally complete.
+>
+> If I understand correctly, this changes at least any skbs outgoing from
+> the socket to be charged to the socket user's memcg. It looks like
+> received skbs are not though (e.g., vhost_vsock_alloc_skb())?
+>
+> If that opens a can of worms, maybe it can be future work. This patch
+> looks like a reasonable stop gap to the loopback issue.
+>
+> Best,
+> Bobby
