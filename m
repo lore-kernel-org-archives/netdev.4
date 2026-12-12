@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089852;
-	b=QnvE3tlpa2jY0ebl0cThGOu6uOcaFj85DuRZdQ6gydimeh1eMe9BdnAx7Uri9q3AkuEN
-	 722X92CHgSFgdxQ2CLDU2AZ0Mt8cqT8xdlPfQiZNhH9L6cvLHaVFvgMYMqEPPCNaJZ9MD
-	 50qPSmFkli7k6aY/1x8EIcYEeF9VyO4gxK15dGYOA3UEvAfvMPsh9ZPo6sRYb90E6pukT
-	 U4XwAP1l9JIyxa+oavaI0YYxnNUiaOjq9LY5vJl59yf0Agpf/15Fb01iENUm4vocDX2dC
-	 pdRyAL8fsVArvXCsmixwrmuNE6XYSLoZ45I/wZbZJ54vbWony08w4CAHD27iKkgIuKA==
+	t=1797089857;
+	b=aWhrtBo0jXmKUG7dUx5+TwzIDEhXo29rBNjeY9/Kk3/x3t34+IlmsC1rETUiyfu0kCFK
+	 v+Z1IbIxnNbfNRbu/O6Kg31ZyzNAP/xJTXuXOviknrB8+puqOHHIjs8aVCqE6pPMCNut9
+	 SLVLp5iRrx1DPuRDIerKSzSFWZSvME6hiKbmhErSBM7CL9I7VrvfkiOvrfA0mIQMJkI+u
+	 xKDJflMdx4GB4Yd4V973HOjLIJc93CyWSvHdpk3pODJqOAJRO5AckDkJvAyjs7NQLHUcH
+	 jQW0oVUx0g3ukhK2hmUc2p5GjQU7deYKCY1oQbZWNLg3B1MwYBduzhSns+SBB158gBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089857;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DLssP7BsUvousVK9n8JFBORbe83z6zTVUFNiKh8YxuI=;
-	b=E9X+MXJXlhNIxc8R5s22Eixr4bmiiekkPfA12Nf7RzJgnx7lyZuDPfBeE0aGcZ6fLAED
-	 9g9eJhitcn9nqmR4EUdAqTVsShNBDvt2NU0sjZDy/jp67r0yIPVelzQ94cfQAGh/g7LUP
-	 E4s+lEspyXpLLG3Mny17g+CDbTEv31wQ8raDmpbqajavuN95pfkIBE9OszDhc4pSthjqy
-	 ADPLtGtfYpD7FDOl/dtGhOLE2CSh9HABVjI4/Q8ST4kRWYXCklr3j9J02aJRvFhCn6sHU
-	 qfoV0mZKzPv19vVwED+boxHmTHDKtZdS1KRyPw0nfAqyUl8lOdBzvYnR6SUhE9X+F0g==
+	bh=znO/R9DgbMvELJTmr8SrzTQlS3Og2ou95880HZAQKFk=;
+	b=mkrTig10/IfRWyzW+h5c4aZbymIAeIqVyB8ZfGNn2A32UBOiKxjpyuoAXosll1+jCCWf
+	 OZM2vrDA8CbQPkbyj7zUWcbcIs7ATFShuMF05fh4X3uLFtTBdJCNJ1dSqsUH+COFjNhGR
+	 eG7A+oaHYi8ZHZ6WLzsNZH6fKvSBgJbOlyGT9Ql7AkPmQcD8iKZRx2WJXKONwezYWDkza
+	 b+ixtWNz2jKbC1UYYyxYNFVjVmNO+TLoeowQPNHwSteW/lnn0dWiK8EUbVGbuUvGTMKSE
+	 GyL+Y4Jk5f1d5wDmAT4eH3PwlramyEfRKi+gJtUrG4EeatNi8XqLFy7VKg1wrG3JrTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Jz390u/X";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tw4oOdMD;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9BB6606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9BB6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A261606A331
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A261606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jz390u/X
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-15ea896ddc8so2634918c88.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 07:37:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tw4oOdMD
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38747f42472so2948329eec.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 07:37:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797089851; x=1797694651; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797089856; x=1797694656; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DLssP7BsUvousVK9n8JFBORbe83z6zTVUFNiKh8YxuI=;
-        b=Jz390u/XvElSHz77vBlrQIs4i3RhGRN9JzizqFJzGmfwzMXPouvhP0nJ0f2pOhmvnV
-         dncohTw4NQSvqUTrqNna5mIlJdxQAJIGrKdDe6NHMsbLxckGPT3PJ0yIRsWjC8pr8FQ5
-         KqGSa1SDUsMZUhIZxo5Agv51Hm589eUs8GD/3o/RWxNqNjBM1Ot0tX5KPjt41bn3ZTix
-         xk9eW4E83j0DYBwr5gSo3wA8dsqQ1/RLeQyhTaE54sfuo6Qnw/vEWfqoXO4Qd7GoKh4y
-         rJm5MLflt6D9ZadSz9SMjBl5X1q5IDNbF88NKHyId9TFY2JrNr3Zq9AMWKIIuJaTEWtG
-         MFUQ==
+        bh=znO/R9DgbMvELJTmr8SrzTQlS3Og2ou95880HZAQKFk=;
+        b=tw4oOdMD8ytokPAaT//cWzu3yMOYYNNHMbtBeupenfiu3sykvY8T9FhlMY9wTR0XCk
+         4N98eVWjdQaXyI2w8kGwNyH7FW56xqQ7AxBEGVDBFeZ/nETKyY57t32LiXUMeILW8q2N
+         pIQzdY/lNvcZBiy2W7yN/1cg72s69k1IsxUR6MnRF6nKD0uAp3CJD4XLTQnLP5dgucyH
+         hf6NNszuCR5UnLnQSam+vAnBs5EUwG/UKYzKQwFTKR7Ft20UDpYpejP+paf2yYN+JKV1
+         LyuKUOWHDQB6lXwWkolCzeMlFs5xWLIPQkqyD3RZQFQbKhj98tbe7l43zlQu+bQP48K2
+         jZew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797089851; x=1797694651;
+        d=1e100.net; s=20260707; t=1797089856; x=1797694656;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DLssP7BsUvousVK9n8JFBORbe83z6zTVUFNiKh8YxuI=;
-        b=zrQGKTxHv2ZJlKKFKH1tmcwnQEJghJ0KPoZ8+JnImy3YhU8a6n5P8jD3NejMncj9L5
-         G5dZUhCa5IUmK635h4YnAqpT/h/svz65aNPWfBRbAPi1lLk+55tlKgfVdt4T8nq8QNJT
-         BJ9x/TniiA+5OaeGnesTCugZdI89WO7EjWvzpRoyDoBW+PT7OyLCGSTDPMJbnRrXT0Mi
-         vfrVrG3sZBvo/qW5wt4YVPlO92+WoBGQNXR0vBNEDBgdrlCtpH2c2OJ0aNszIXYWKCRY
-         aK2BPTI8TQB5vzQlg0MsNraN8+LhdolvG4CgiHENcqLf+KmHk9k2EAwVA+3RUTvsvKg5
-         fRNg==
-X-Forwarded-Encrypted: i=1; AL+hErFJQGQVKlngQOrETFYQEiJO7LtcEdEW3k+ipa2BgcVGHIJLc6Ig1JBGIrxmteAI9qhLPtOtov0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPfYWdrlQbovb/Bt6utRMFW16vsyQXzWcLrr1512w4Q7UIY9Ma
-	b5DKiN4UGB/e7IO3leuPERUDr+1HL28DjN2op99dEuAxTPNxFSm15s01
-X-Gm-Gg: AZFdTZetCK1xV+1UVEsZguGvDrWQTV8UIOabTaLq51Sn11+hYChKR4cvcpCrmrW+H4g
-	Oy14Ya0KezAtwmHDTSMokF4cSEqAaeoJ58lk89FltZ4bmM5RvvylgrsaraNxzFN2RwyXDXC1DLB
-	UDbRHBLOvWM9TvHIqiZGEM75GN5zBfO7caAT2el2RrhMHvk6yjC1uBL4Ssup8oKHoEPNG7ya/nS
-	IU0k1FnYsPqe1Q3uFRX3bv1BVMVMEeuWEdrQ7HqlYgCr5P0aXcYCshyA4arcVMMBTXG3zAVVf7x
-	XkVmaFo+L5O095lR2MmPenNKFJ5NQCXsYvjZZL/urgZDo2maVVuj2EQTdNIKda5coVeFi/a8iob
-	aJj4gxo+ThmfX/25D8yZ9QO1PMyktgzK/K8XJz0tV9Ahm1hlNR0lpl3+KIUOIM/XkFdzDPgim7I
-	Y4SM9onOyqTVICcHSlfaqMe8AJBHB154+yQ8J0xj6awDKQz3QuTmROw7rV6mtcw+S3LgxI1wS0g
-	UJG6y6IKAi+EuXy4z6HzG9EkH9dmnHkjDIpgTSR5b3N5zW3KdcgwmRr7sGyBvbz7dzP4ZAiz8A9
-	NGHrYHJTyaE/MBct0Rydev/vMLzyCAETh/omVd6D2iw3P9U+gjMWMugTvHXWXkW7U1edJx/YPP8
-	fWTSOYlzrwgbj
-X-Received: by 2002:a05:7300:4350:b0:389:cb97:4b9b with SMTP id 5a478bee46e88-389fc807428mr1391868eec.5.1797089850967;
-        Sat, 12 Dec 2026 07:37:30 -0800 (PST)
+        bh=znO/R9DgbMvELJTmr8SrzTQlS3Og2ou95880HZAQKFk=;
+        b=bRgw/+8u1vmr0XdNTZtWeQSH81rAKhmRvgdogsDtRwmdfA5pgjE7lfyecTX+eCrmuD
+         NfBTuImUokJQLCcv0ZSJqNSui+n5tBKJRyz07leDQ2E6ioDhn+E7+0oZsExDBVOuLRXj
+         NkrWu0qdXvi50EHfSPtjeXFNJt65byPTVIV2RXy8X8JwMTjOnqCJsMUDdjGq5StpwRwD
+         Rlita5rbaGEbPPknmYpGYoS4erGCLQsLk8E5w0AyGeI+luhVoq7l7ppANioN5zzKqZuC
+         6futqeQMwD6HiFP8XHNPzpuWnTvLCS9DpP+D+UmLHCiUD/iSBkpu1PZkM8GPbWoaiveG
+         dfCA==
+X-Forwarded-Encrypted: i=1; AL+hErGhXNztiA5q62+rgydLwl+oKowwyapV3KcgJRt8eq5D+fLVhDEO64FNeKJ1GvnkVoud2OAKt0s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1JknXWMXqATVfrA9Pl38YJuqZQjORQ+k5urTi8EQ09kblnk9F
+	XfaFEI6slk6mC8U9Lg/JZeTnayXzs95BtST+jdM2MM2G99EpE1bOj955
+X-Gm-Gg: AZFdTZfmDACap/e137lmXsFrtDG7ay0eXOAv01XQxb+zfVrVl5ozlKWGoPNQSOc7rJQ
+	i1ZKsVqMODuawvws6qrWasyhRKx0iwBU7r1OWWYsUisiB9JlUG4duqVRPlONLUHLvZ0u1dfGl3A
+	8JOZ9jyiIEx/JNslp4V4XbvPtyVAlJErAyomXKqz+duz6zUbYnzbcnvkSu00aI5KxAQmdOF7naE
+	7UDMirSKpQ7G8fhbKE4AtpEpvXidkr/GCo1XoqULgNvrC3R3/QO6iDMBapA6D8bNc2NpgnJpfdv
+	tVSFqoRtBKlGszIB9p+bG+Kl62v13I4kEEssgdx0fwnwuaZ9orG6jLTZPYPIy6xyx66i7Cxa8FY
+	CKuLnh7u57+iqL5DXZN+0vslNUFAVqxczx4NxknpxRMctMsC5sLJs5pv9gE5IPw4hi8NarxCWxZ
+	J3pePOgjHX6bPz03qox6AZ9sXAMtNSV6FoDZdlQIyKHdXXUWYylS6Y2soj6PelssM1LaJtfK/h5
+	2qlYgMPyMFn0ynlTr/XToATQuYuYbNA/QJF9seGE7BW6VnBCzk/OjjSQNHWwI9PEFM21icQHljJ
+	qBpT0DLmn3xeJU2iWUeUvAK/kkUyKx5eEODWLcbhLERaIrUNUxVOQkbS4f28G+zLoyA=
+X-Received: by 2002:a05:7300:4305:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-389fc92e725mr1158741eec.6.1797089856431;
+        Sat, 12 Dec 2026 07:37:36 -0800 (PST)
 Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm9497461eec.3.2026.12.12.07.37.25
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm9497461eec.3.2026.12.12.07.37.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:37:30 -0800 (PST)
+        Sat, 12 Dec 2026 07:37:36 -0800 (PST)
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -113,9 +112,9 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Mathieu Xhonneux <m.xhonneux@gmail.com>,
 	netdev@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH net v2 2/5] geneve: restore inner protocol after GRO-hint decapsulation
-Date: Sun, 13 Dec 2026 00:37:09 +0900
-Message-ID: <24cee3924d3b97573cdd5b22c30c2f4a4e3ea615.1797024885.git.kyuwoncho18@gmail.com>
+Subject: [PATCH net v2 3/5] ip_tunnel: clear encapsulation metadata on decapsulation
+Date: Sun, 13 Dec 2026 00:37:10 +0900
+Message-ID: <7d69a355a6cc249d5a91c3bedcc068fa8162e332.1797024885.git.kyuwoncho18@gmail.com>
 In-Reply-To: <cover.1797024885.git.kyuwoncho18@gmail.com>
 References: <cover.1797024885.git.kyuwoncho18@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -129,36 +128,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-geneve_post_decap_hint() marks the skb as encapsulated again because a
-GRO hint describes another UDP tunnel below the removed Geneve header.
-It restores the nested transport header and GSO type, but relies on the
-inner protocol from GRO surviving iptunnel_pull_header().
+iptunnel_handle_offloads() records inner headers when a packet is
+encapsulated.  For a non-GSO skb without CHECKSUM_PARTIAL, it then clears
+skb->encapsulation so that another encapsulation replaces that record.
 
-Decapsulation now invalidates that protocol together with the outer
-encapsulation state.  Restore it from the validated hinted ethertype
-before marking the remaining tunnel metadata valid.  The inner header
-offsets still describe the packet aggregated by GRO and remain unchanged.
+After nested IPIP packets are decapsulated, iptunnel_pull_offloads()
+clears skb->encapsulation but leaves the most recent inner protocol and
+header record active.  The recorded inner_network_header can then precede
+skb->data.  If MPLS is pushed, skb_mpls_push() retains the stale offset,
+and OVS fragmentation uses the negative network offset as an unsigned
+copy length.
 
-Fixes: fd0dd796576e ("geneve: use GRO hint option in the RX path")
+Use skb_clear_encap() when removing tunnel offload state.  This clears the
+inner protocol marker and the other encapsulation metadata together.  A
+later encapsulation or MPLS push will record current inner headers.
+
+Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
+Closes: https://lore.kernel.org/netdev/179638227378.3146.17732161383387547386@kernel.org/
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 ---
- drivers/net/geneve.c | 1 +
- 1 file changed, 1 insertion(+)
+ include/net/ip_tunnels.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
-index 0ab729f055ea..d638da6d0529 100644
---- a/drivers/net/geneve.c
-+++ b/drivers/net/geneve.c
-@@ -628,6 +628,7 @@ static int geneve_post_decap_hint(const struct sock *sk, struct sk_buff *skb,
- 	 * After stripping the outer encap, the packet still carries a
- 	 * tunnel encapsulation: the nested one.
- 	 */
-+	skb_set_inner_protocol(skb, p);
- 	skb->encapsulation = 1;
+diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
+index 5cccf4c0e691..90f4c9ca1cc1 100644
+--- a/include/net/ip_tunnels.h
++++ b/include/net/ip_tunnels.h
+@@ -669,7 +669,7 @@ static inline int iptunnel_pull_offloads(struct sk_buff *skb)
+ 					       NETIF_F_GSO_SHIFT);
+ 	}
  
- 	/* GSO expect a valid transpor header, move it to the current one. */
+-	skb->encapsulation = 0;
++	skb_clear_encap(skb);
+ 	return 0;
+ }
+ 
 -- 
 2.43.0
 
