@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070526;
-	b=s+5Rlu7DLfGWTOefT0QwT4gDWbimpJH36wXI8EANrZ2Sc/GQlQ9sa9mc1Rh1woQ9dpyy
-	 c8eYD8IOn0BvmqLaai5U4Aqx/QRzDnLUfCLDuJsb1//8T7KM3chLK3dlQEH8jLtBpd1bt
-	 B+uZkaWpTyX/sYhHBnkOz67P+gC4aqrfeXxquKJ92MAtK2+MPL/O1iAiwzg6LWLdTZaCj
-	 oG6wxktdmtkhOOL1IKCgET+B7qmcQinU5T6mnS0LxnfiuX9l5C1Jc1JSyXi5paiUKmBuc
-	 pjvHu92M2iPYSenfFC9eVqb2kZ+B/pIPgPsfHj7AlXOiP6LxCUmtS0SrMhq8/ecu0fw==
+	t=1797070542;
+	b=PkBM4m5L31sEgq43MSyk+m8SbEyLaU3i25FDp3qXsOjm+x1NjlXGcYx2I+hju2PIpbou
+	 QJKYTw8Ee+GcBewahz5zven7VbvR0DzmOYed545bDVV0ZneE0bEKcf+y2+hinDMO+lpdh
+	 lAaMXdMHATtusaCBAFhIjiGYGzksUx53gXkHtS7wHQSEYZIZVJsV9+ND6cmfvAf6wBKor
+	 EE0VuGje+n9ExwWR3rylowf24aoqEf5Z5sfVb3IHX4Al1cxgdeyTEM96/PW4qUzoVxsKL
+	 fSHXSGsNfGyeim84RhnrdUwiZnaXzXmmkgsIDeYBT0VdqUSabD5RfKdFpQxBtojHeYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rYcdouVp58cu0vw3zcH/Lu/LGua6uklMzCbGUA975f0=;
-	b=mU8ZRDd+NDGA3X2+itLe2jEFAkdwoJ8wBYbPztye4+AyWAlK3d/SQu4mREBoJ9qDwehM
-	 YR/y8G+5tCAa5CYiItI/wGT6CrPT5jAEYS3gZeyOdVJS+gEiXvQ6w1BafRS525Yg1ICQF
-	 H+8//27N82X+jX/y4VS3WfpkO6SvTevtRSqqy0vQIqx1tX5+bBySY43lXqwumLsT0eVJb
-	 y135Bss2A2s2Vdtf9ih0dCGs/KE07eVOBFe8/YqvGXznEAD+Cdtb1M7/B9oPSHbu3at19
-	 icSzuJG6n68ni0ZP0TMR1cZ83PYK5IunpLmCwD2d0OXZzonRNHHUuVP2ipyZgdSrzMQ==
+	bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
+	b=ylPRNsHERKvXdyc5GaYJDDGNepJ66JLtutlJjI2RcJVcEZC3pofOUKhAfCnNEjeX0ohP
+	 2rOe/j1mfjGapco+7UlXQppylzow3elso3WXn7vbX+lclFAGdx3w5lPXAtdRHyFio6M/5
+	 r5DjYgr5+iDSJK8JC1RCrrmHffOduE1Pmu3JkJL+d4gEBbg317WIxR+RcnUaHnpBqcAEb
+	 aPF3bWt0OqVXjHl0IF3Gj9k8zvur+m5dKqTkalQG8pVZib6LDNsLpgqLm5H50mVd4t74x
+	 zDu1mM4QhPMhBdGpnR+hPK+L+Z3rGgeXv65w9WqIu/kOqEMfB2KkhhzmEtJ+AeMV0Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOjzmZfo;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=fUNbEos1;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0506B606A33E
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0506B606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B71606A325
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B71606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOjzmZfo
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b61b418e97so2418940c88.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 02:15:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=fUNbEos1
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so15127025e9.2
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 02:15:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797070525; x=1797675325; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rYcdouVp58cu0vw3zcH/Lu/LGua6uklMzCbGUA975f0=;
-        b=zOjzmZfoMEGEPPf+6PTw1PZCyYwYc13yNcuhk3cDCSpJZtegOck7qiENZoQPPNjHmp
-         c8hNNugUf47WWwqXNC87+9/KjhqLH2B8rqzZ3kYhA9+L53WvD6jhxx7trB4uBFAHMRPt
-         20gMQ/THQb8qtpeoAe+AXdJO1WDtSj46gZNq9sdw2lUVtnTJrTdNr0X6ecssh9mJkoGA
-         FHfUgjhcfReUJVU9KlNxgnLBq4scaSwEuib5QLzIMH37cnDcqChtaYPfS+WQRnYCri6Z
-         GSuiVvyQDpX8tCaw4gcd+9GMPO3dLGx2tdr7KSuNOk4F/g/+XnRAhxcKuk9Z9PTME+Cy
-         xEDw==
+        d=blackwall.org; s=google; t=1797070541; x=1797675341; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
+        b=fUNbEos1qsQte2jN03f0TpkFBWTl++eTEb2IJBYXdDwDkXfnPvGvgADpJ2yfWT/DLA
+         u10mHEiaaVT9kRRrY0DTu3KSfWniWn+zKwIZvAnS7/BBq7JWx5biOzQdUFHqhjmZQ3S5
+         BVm001Bbdh8pu401CRdMi7YWzeKpYRgBNSQlQMLCpYAdLAlx7MQFUocnbhQdBXYU7GMy
+         U60RXWRukoNfyfRAi5v9ZFir8c9urZ9OLCv2vGn8W2Lt/V/AO90B8dXinTCkKejH7lmR
+         XNN8I8a+VABqBDZ1rrQA1httQl443MW3w0o+Wt5ugmNACvvvyNDsz1Cca3tP2wS3101Y
+         1v8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070525; x=1797675325;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797070541; x=1797675341;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rYcdouVp58cu0vw3zcH/Lu/LGua6uklMzCbGUA975f0=;
-        b=QC2HJl+l6x5KKmdnzB3ocwzO0gxP8wPnCtG920Zc2h/XiYAvHYvb6Qt1KoP6RK2ss8
-         oKWrLxekDh+0J50VCCFu3gdhlObPeo0A8X9GVKkZfYFANOIV68rnj6FXOTM5u4R7Idcr
-         ou98PSe8M6Po8KP6Ihhnubsezt82Ho9TGnswpmFrPsNdvsFEomS1VXU5DwdFKM2C/zuN
-         3aRBeIA6vBYqot3zxd6TdMR9kdq05DJjsdc5BISQB519Zt/indhVE8SwYP2d0qpUJBx1
-         TIgcBJM5h8ruuZ72w0OfO/nAtQN74e2UzOHP8lQDCLpbmFO+eTHNGZr9sQDC5QTMU6j2
-         jgaQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1WhuSIBFYhqrLJfCi7uNCLjvclY/UUNG72VZurJon8+w2M2xuG9AMfZS7zU1gHA5fBq3uGXw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4JylJrj1lMXMgKS590a7NYFNmJtKXv2W8Ly9PvzXBMrf/jrI1
-	KhIJhvk1GtYNCJ7sJQLu1u8Mwf4n1zX3p+2DsciAinC0Oiui/jA1odRQ
-X-Gm-Gg: AZFdTZfXntukknjQRWjmJCRRvz3IdHn2EUhPSXQ54/n7LU/emRChTUXTsxMLYGl0pT3
-	fq8P1U7PekyfmlDsp5XDGYJ6txBH6d4ubSlt8bi3gLrUai/JFbw4bAsfkQNDrN8CQlumr+2HXcP
-	Sye9H87oPFYD4jyOGuVUVPOv8tKUMf7C5weJfeIvvYHeWxmHFV5kWrkcYIWxtbBIUtlKewDcetk
-	BMKuUfgkeH3kAfsOYHh72KaKrBR/FYMfdRcXXrSPn1/UEPWzQTcNSh5nSeG1IIFoun/r6g5l8oh
-	8qZUm/rSQpcP1ZxZv7MObmeFzMe8cMUy+jZ+JgOQflFzus+7yW4p9l7D9uCcrpfKUPChNJPt5FS
-	D/3H1WcYgA6JXw2vcxS6vrvxBKA57s5ketkEDlzaye9wPQB4rgvduXwe2JsVQiZhbFBkJpgJyja
-	4AfzOOanvalVz2ol941KbMSn0DZ9JEYdz7cdbR4NCvp9VhiKJCgyNtCiX3aBF/LMjMYVYHycJ37
-	adqi+zbvt99oPBZGx6rQaiwdOZF6WAjjHAge6gRGNXladypBNax5Yo7Xc/s/ZqZlrUGhoxYvaED
-	DUpaPGA8DEELr1tVxRDQVw/OyKqWXI9YrTaAdWaH
-X-Received: by 2002:a05:701a:cc51:10b0:1b6:18db:1664 with SMTP id a92af1059eb24-1b62532c2dfmr278839c88.27.1797070524983;
-        Sat, 12 Dec 2026 02:15:24 -0800 (PST)
-Received: from shan-YTG-XXX.. ([23.151.104.236])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622160283sm4887948c88.14.2026.12.12.02.15.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:15:24 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	M Chetan Kumar <m.chetan.kumar@intel.com>,
-	netdev@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
-Date: Sat, 12 Dec 2026 18:15:11 +0800
-Message-ID: <20261212101511.82121-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
+        b=tjmt1Wg1nfQ90RU+LNTzfH3PJ7iMvCU64hO5ddMqdnYG0ii7JD0rJd4JBvjw7zCboH
+         yuiKcV+wb+Zy1Yp8dFwvYD3y7QunLyD2l/guPZrsGAcwAF95Eqij13Ac1BDZQuH0vXY/
+         8BKncwag7nA+AEUo6s7wfn+m6s3DkREcVf4qAfNB4/rPjQ2/IH3Qq+unq3bauZZeU+0e
+         wAsxv49tfHtWKKQHNdjGtVPFun78GLXxGZKj8NzqzTsjsYfsbP5gkOzLMP7nEpuRnso8
+         Rw8plMxYGzay4ZxZNjFhI64O3HbAXTgiRVchF4WSgLWcLQcOwBaP6vqfx+NzjuhAkKLX
+         0ZFw==
+X-Forwarded-Encrypted: i=1; AL+hErEfuyuS1i1JvizAUcT5M84haNzuKm0R0OIrYVGoa3AANF61eejBSFFfa+mih3D43h6QqaVyFrM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9tcZiNO65LjLxzAmd0usB19pnEJvLXoJ1zRN1PsmBSV85NqxUA
+	hK1Jhapc7ZIOtUO0TVwPKJ+2nlgXbON4UJ6WtuVZIoy3VmNxdiM06vOqzaD7/eQd2Rx9Yyc+npZ
+	vkbcatNY=
+X-Gm-Gg: AZFdTZcfq96eY9dXJCURNyeaVQPuj1Sa3UIja/RNFeTBbFOhDXeDDEA7xFNby4LG/dA
+	vBU5lnqm7dMZfLgYy84pTGxCOSfjx/B7XQFrT1QFojtsDwUOyQxfoUDh87kZnB3kJ69ldEKS3b3
+	qHvteGYF9e/DUVl6nYExbRarVHSqedfqpPEnUuh3MTL3b3w4n+UdlcoJtfybo84n0ChCc0tyUL3
+	MJTjUo9wE2DZ2DDZSUZpVs7puiNZFz/l+Z4VA1D8HpKonYJgwLK9fAIDeOAeUljOpxBq0utEYNS
+	Nkr6itsYri7xPzKommVnhDvyYHQvv9Xzx8HvWMYquc7+/Cs29h5eG9ZMADj/GoFSvKgWjFXlvHi
+	f7l6mPG+0xoBMsM4bhjInlS4x+t9mZwOI0ZY8c5vQtYasLmIAGd6R9XS74QjleWu5rMB55Uv766
+	835mZJs/TlB4m/fPuj3b/fYb7GtZkh/Hg3y75eXbHjuFMOhklVBRndJMh4wI8T9AXrdqu6zqOut
+	Ap7vhKCG4LOB6gUx1SS/KuyUUDp4A6BD4UvNf4dj2hpBKq/jvTZSuSV0+QXM8IASpSozumAi6+T
+	ccW0PGIMDU5+gjf9/NzEF2sla5wrGVMrh7dVLymYB1uHPAvmhve04etpNHA=
+X-Received: by 2002:a05:600c:310f:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bc368b27afmr11343625e9.31.1797070540606;
+        Sat, 12 Dec 2026 02:15:40 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm11643939f8f.22.2026.12.12.02.15.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 02:15:40 -0800 (PST)
+Message-ID: <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
+Date: Sat, 12 Dec 2026 12:15:39 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,78 +92,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] netkit: Add software tx timestamping
+Content-Language: en-US, bg
+To: Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
+ willemb@google.com
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ bpf@vger.kernel.org
+References: <20261212085133.146378-1-jiayuan.chen@linux.dev>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261212085133.146378-1-jiayuan.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Five hrtimer callbacks post work to the IOSM task queue:
+On 12/12/2026 10:51, Jiayuan Chen wrote:
+> veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
+> a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
+> SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
+> no other driver xmit is on that path. Same for the SND callback of BPF
+> tx timestamping. Traffic redirected to a NIC still gets one from the
+> NIC driver, since skb->sk survives the redirect.
+> 
+> Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
+> the BPF program runs, and report the capability via ethtool. Traffic
+> redirected to a NIC now gets two reports, one per device, same as veth
+> with a tc redirect.
+> 
+> Doing it only for NETKIT_PASS was considered too, to get one report per
+> packet, but a redirect with BPF_F_INGRESS would still get none then.
+> 
+> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> ---
+>   drivers/net/netkit.c | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+> index 82e608e733d9..f076ab63c82c 100644
+> --- a/drivers/net/netkit.c
+> +++ b/drivers/net/netkit.c
+> @@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
+>   		     !pskb_may_pull(skb, ETH_HLEN) ||
+>   		     skb_orphan_frags(skb, GFP_ATOMIC)))
+>   		goto drop;
+> +	skb_tx_timestamp(skb);
+>   	netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
+>   			    nk->scrub);
+>   	eth_skb_pkt_type(skb, peer);
+> @@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
+>   
+>   static const struct ethtool_ops netkit_ethtool_ops = {
+>   	.get_drvinfo		= netkit_get_drvinfo,
+> +	.get_ts_info		= ethtool_op_get_ts_info,
+>   };
+>   
+>   static int netkit_queue_create(struct net_device *dev,
 
-  ipc_imem_startup_timer_cb()
-  ipc_imem_td_update_timer_cb()
-  ipc_imem_fast_update_timer_cb()
-  ipc_imem_td_alloc_timer_cb()
-  ipc_imem_adb_timer_cb()
+Do you have a concrete workload in mind with this or actual need for it?
+Note that skb_tx_timestamp() is not free, especially if CONFIG_NETWORK_PHY_TIMESTAMPING=y.
+But let's first establish for what purpose do you need it and also why measuring via ebpf
+wouldn't work for it.
 
-hrtimer callbacks run in hardirq context on PREEMPT_RT.  They call
-ipc_task_queue_send_task() with wait=false, which reaches
-ipc_task_queue_add_task() and takes q_lock with
-spin_lock_irqsave().  q_lock is a plain spinlock_t, which is a sleeping
-lock on PREEMPT_RT.
 
-Use a raw spinlock.  The critical section only updates the queue index
-and element and is short.  The hrtimer callers use asynchronous posts,
-so none of the reported paths waits for completion inside the timer
-callback.  Existing synchronous callers remain in sleepable contexts.
-
-Fixes: 3b575260cb86 ("net: iosm: bottom half")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/net/wwan/iosm/iosm_ipc_task_queue.c | 6 +++---
- drivers/net/wwan/iosm/iosm_ipc_task_queue.h | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-index 069075481825..70f12252160c 100644
---- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-+++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-@@ -92,7 +92,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
- 	/* tasklet send may be called from both interrupt or thread
- 	 * context, therefore protect queue operation by spinlock
- 	 */
--	spin_lock_irqsave(&ipc_task->q_lock, flags);
-+	raw_spin_lock_irqsave(&ipc_task->q_lock, flags);
- 
- 	pos = ipc_task->q_wpos;
- 	nextpos = (pos + 1) % IPC_THREAD_QUEUE_SIZE;
-@@ -121,7 +121,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
- 		result = 0;
- 	}
- 
--	spin_unlock_irqrestore(&ipc_task->q_lock, flags);
-+	raw_spin_unlock_irqrestore(&ipc_task->q_lock, flags);
- 
- 	if (result == 0) {
- 		tasklet_schedule(ipc_tasklet);
-@@ -180,7 +180,7 @@ int ipc_task_init(struct ipc_task *ipc_task)
- 	/* Initialize the spinlock needed to protect the message queue of the
- 	 * ipc_task
- 	 */
--	spin_lock_init(&ipc_queue->q_lock);
-+	raw_spin_lock_init(&ipc_queue->q_lock);
- 
- 	tasklet_init(ipc_task->ipc_tasklet, ipc_task_queue_handler,
- 		     (unsigned long)ipc_queue);
-diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.h b/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
-index df6e9cd925a9..2413773575a0 100644
---- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
-+++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.h
-@@ -44,7 +44,7 @@ struct ipc_task_queue_args {
-  * @q_wpos:     First free element of the input queue.
-  */
- struct ipc_task_queue {
--	spinlock_t q_lock; /* for atomic operation on queue */
-+	raw_spinlock_t q_lock; /* for atomic operation on queue */
- 	struct ipc_task_queue_args args[IPC_THREAD_QUEUE_SIZE];
- 	unsigned int q_rpos;
- 	unsigned int q_wpos;
--- 
-2.43.0
 
