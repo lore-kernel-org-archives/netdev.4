@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037306;
-	b=ZtBgXZ/G7EMOz/dwPgHShmPNUStBnDTGSI7hmy4phtmN0eOtqfWR83Y4H4ZV8h2QzsN+
-	 8tvESIjayzc4jlTnxSkY/iHTs+xkO7LNkdDc2VIlWN+uY4ILlS1cpZ1pXRKbDFOD4zf/L
-	 7R+KB/lpfQBRbRb+IP02yhSOCJD4Wx3dS+GKgaLpC7SgKEfIQBF+stWcFq6aJxQpYW4tg
-	 C1AKjos7P+Kmnv9k4S1EPGjeebtWFg/GFQXrdCWH56RP7DhQ1OFqDO6UZSRvH2x8+UKur
-	 GMLjwCBIj6H1YBOhXN9k0IcwxW/BlEwDSLr3TpTz1M9sIr0NZxGF2f80oBnBJ0+0JRA==
+	t=1797037309;
+	b=LzljXGUppri3+0LjTApN9jxFp+ehdrZhW95NIkYhTGzUoRxlcqfhd1LUVZO19dbg09Os
+	 s2z8lJjLK2Ut7FQp5OuaZw4UX/Q7YzT3YgndbEjtTTG/ChOkaBeVFBl/HGmedFWLWWGhn
+	 PovlNoiDi66U7P+97QBVlSEJv6j3b5VtCaf6MwtGD5uowOHutaeAGyRhQxfXxnUIt2QXv
+	 ELrW3M8qBrca4RZw/2JZmdKAm52MogjGUnUiq70dFgvcIWa1XbIMuJFM+SHo1KUVG5Crt
+	 RpuK15Igbi+UvWlVKRaB7goem3gms8G6i23jXTNpd18ZOr+p1+yXAbBRNz3BEtq/v2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037306;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Nh5bbNh2sCgOgKWq9VlYjETHUoFSwKIpQIcIsprUE5w=;
-	b=GGFXF1ov4TaTFqgl/n4QFcFtIfrb/450eClTOXBm1F6RQojXMjbGHyV/86j+UY3PxUZA
-	 VooASirMS4jHaesdCx2hUr7sv5djgd230oWMXeI30TL76ObWYBsb2gu8aXVR/M+RLr5ix
-	 HJ/uVN06z6lvMGJeOloeUF+pHw5joeaD5g3H6wisP29UJ4oODOQ7NROv+Xbbb0Oc17eYJ
-	 kW5+xN3e9EpSblQmsjtJsBbNOyMCvKuUebZPTJ+p33uv/CfX5QHaycKvdyUwHLXy2UrAo
-	 NYSYtPVp5hXNhvEbzWz7I2xBsxcOS2PAA4hZyR1DWKxaMK433yJ9A3BLhm8F47ifMkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037309;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SfLrDyGvlkuNMJ8eGdSKgfXbAwOgTCV8N3z+2uLfDhs=;
+	b=zRGxg4FY2PfgIjrFWlQjtNr25SvIuyGhY+EDzXc0RxKsYUss1LYMFtnUOyjZfPBu4NrX
+	 Ir/I7OO/dxelTEBLH9+uwUOtWuyTHfuD1wkDPp8dZrCeot8CqdB8UD0lMNatsBt+arQUs
+	 ik4k04sOodUGBOkzEANt2o88UtDgSA7dvf+utkJcgUJxuRFc1Jq9idGY2jVfWO7Y00wX2
+	 uvYspTA3hW/2bQoZ1I6M1gz+cAnjRjc8gQ8CJZLDiin0eeh9EZLnWHWRAJZb0l319Tvri
+	 bI3BJEwnWs/kmihS8W90lLrU3uY++P4Sqtgo9qD+bz0RwcDlE2Vl90Q5xjQFnQDUwDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0RzshLu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQiOnzhe;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F31606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:01:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F33606A325
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F33606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0RzshLu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E3D1F01562;
-	Sat, 12 Dec 2026 01:01:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797037306;
-	bh=Nh5bbNh2sCgOgKWq9VlYjETHUoFSwKIpQIcIsprUE5w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L0RzshLu3xGNpu9q+8dqDuW9pVvMsm5N3p/kwE2cQvc19JE4kCJdhaVkAKehG7heP
-	 Wg9yicxhR5hXOmxvezeTTgbg7qaa99WpmSiGjs9iMDHc4RFzDuSd0dgA3U5rjGPY8U
-	 mirNN8jejjq0gHGv+vse+Ni841C/iWKq9hAeMYM61vk19QweOCNK2tNmwumjqMWAO1
-	 lFKalHBoC7UhvF6qTVwDI3izcWejFhaOR6XM3Pnou5rkUjKNnqejmeNkpQAASggn5K
-	 LD5F0Y/gcCMx3EcULjICwNxXwFqtHJSCdx9B4GbJAis7bndQEOgAiwni9j8C+I5zeT
-	 vsW4UXIjREgXQ==
-Subject: Re: [PATCH] net: dsa: mt7530: scope FDB add/del to the requested port
-From: netdev-bot+sashiko@kernel.org
-To: shironeko.kernel@tesaguri.club
-Cc: netdev@vger.kernel.org, chester.a.unal@arinc9.com, daniel@makrotopia.org,
- kuba@kernel.org
-Date: Sat, 12 Dec 2026 01:01:45 +0000
-Message-ID: <179703730532.3148.11531477664313636665@kernel.org>
-In-Reply-To: <20261208184356.579705-1-shironeko.kernel@tesaguri.club>
-References: <20261208184356.579705-1-shironeko.kernel@tesaguri.club>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQiOnzhe
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so3502713eec.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:01:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797037308; x=1797642108; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SfLrDyGvlkuNMJ8eGdSKgfXbAwOgTCV8N3z+2uLfDhs=;
+        b=VQiOnzheu5PiA5thw6wQJ2Jl0sgP0HgEQ4AUoFs3e/3ghxCUG5swBoQgepeKNU6vVT
+         Kd0Z2utqW7Wf7bRurndJLpu36OcDGkgExfHMXIEtcbpwUt5zXPNRJj+piCG9WmXxX7pb
+         eSEunPRKo2N0BRv+bAEdQyM96z6FgxpFt/FvfJvJwJO++dr255BLCbpjYdvlSzIsWG6D
+         HzkV+s9wiGqBqDehcQrB9sLSu8W8h7WbheflOqtP4HHrcQWs955uWUpWnAPcARGrzfNW
+         MZhHvI+ruqTkorkwTEojLIuO0UI3c80fQjJSoc7a5X84nU2vuUrcsXCmpzXhf9r2Or6z
+         Zwtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797037308; x=1797642108;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SfLrDyGvlkuNMJ8eGdSKgfXbAwOgTCV8N3z+2uLfDhs=;
+        b=Nl6gZ2BYRf8Y5plckfLT1kvLM/EhUtJyU72Gc9d/Pw3omwRnH6XUHfgUxUdMuqifa/
+         1woc00X7GU9ALxKMejc74Az6qjBo2cK7Df8sBqQMbV+pto/c8s2G2kUcXwy0gwempjtD
+         c7NWyUCifuZ1dkE6ofcG+MKNpiVGY97Xe0lbkXQVc7xYgkDr8/oYjlCDuBNnAX0BXcnE
+         wbKZrMvAl0sOHkzXLe/XvREhZL9KouusRQXDb+tKwfteogKnhes86eWx+YawB0u2sfVs
+         Y2/+H2osmlmcI5zArmWfFyGwsHg1+85NmcxtVEXX5myTiIxkVEP90S9SckbfHRj9KLsv
+         fJfg==
+X-Forwarded-Encrypted: i=1; AL+hErGhAAFykezeQV36zompTtcWLV3tvrjpqGEbMHzNv6OvQeOCBIs2TuCpJcKut5hIj0XZ7gEUMO0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7lTfbIsuKg0zLFurS0RWxb1IQQ0P6WZYFAZHnL6oXqbj1esdP
+	q9M0clPWEz9hqx+a6dF9t2dZcUrv0pMus7/mWKPU/pLrHSoox93IOath
+X-Gm-Gg: AZFdTZcrsNRHteJ/jhX6B1AlUCF52M7yxA4cyr6Fi944HV1Xp+sGnvJXqqjG4XhWHvX
+	rTg4bL4VKb6HVb57PraonYh2nukcHFRUbm8WZlkgLGmmiIrQHK5Q9IESnqBgdlOi5Icuc9yZiOr
+	hjsW75/EsJJQ5cJlW+x1krJrkN3Yb5UqVM3uCedMe2AOXjbkjUqxti/F5F5rRjySWJsXunOmafm
+	CK7mQgRPpRAQF4hy7pMHH58863XYApQnNOr3F2C711q6It/ATpZY7SNQ5flYbS9le++GnGWOMLN
+	LIHDzSIwCInxvkIlteJvBveZr7epATP3XoA8IQoRJqWca14KcruDBGZO1t785k+DBm6LqqKQjes
+	WXnXGtBa7Gcvp7bGYNr61TTkP4FM2Pe40crMeEV19b8mN6Ttva/gu99qAxZ2IR6tyFu2Ok/ZRGL
+	5ob1GCSw2CRmycozw+biIDypGoiWOhUMHHS65HCInQGUQVlsLrtIfhSCZ4kMkN3Ce4CSmC9PM37
+	EIEIcHO/CF042sBGSNQ/9aE9F3KOPLVUORUebdl6oih2sJNCPwqym911g+Fw7mVfHQXPGW/kZb0
+	9CsTqv/ctsK0oKTqHalpZOTTEOKQjRKNgeWUWy3cZpCtKfhvSEFndgB5cfimUbCztoSoPtvndkC
+	/xroENn7A+hLq4RfcY9p18ws=
+X-Received: by 2002:a05:7300:1491:b0:387:6eb0:fc90 with SMTP id 5a478bee46e88-389e35ee953mr4141204eec.16.1797037308069;
+        Fri, 11 Dec 2026 17:01:48 -0800 (PST)
+Received: from samniyama.tailbcd61.ts.net ([76.20.4.3])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758ec66sm940398eec.8.2026.12.11.17.01.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 17:01:47 -0800 (PST)
+From: Koral Ilgun <koralilgun@gmail.com>
+To: Jiri Pirko <jiri@resnulli.us>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	bridge@lists.linux.dev,
+	netdev@vger.kernel.org,
+	Koral Ilgun <koral.ilgun@adtran.com>
+Subject: [PATCH net v5 0/4] net: bridge: switchdev: fix the hwdom state of a port that stops the offload
+Date: Fri, 11 Dec 2026 17:01:38 -0800
+Message-ID: <20261212010142.3570196-1-koralilgun@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,400 +110,160 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 · Medium: 2 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The commit message describes a trigger and an ordering that the
-  code in this tree does not produce.
-- [High] mt7530_port_fdb_add() now merges any CPU-port bit it finds in
-  the stored ARL map into a new static user-port entry…
-- [Medium] mt7530_port_fdb_del() now does a read-modify-write on whatever
-  ARL entry matches mac+vid+FID_BRIDGED.
-- [Medium] The commit message says that "a failed read can neither
-  replace a port map it could not see nor report a deletion that did not…
-- [Low] The patch is presented as a fix for a user-visible forwarding
-  failure, but it has no Fixes: tag.
-- [Low] net: dsa: mt7530: mt7530_cpu_port_mask() duplicates
-  dsa_cpu_ports()
-
---
-
-net: dsa: mt7530: scope FDB add/del to the requested port
-
-This commit changes mt7530_port_fdb_add() and mt7530_port_fdb_del() to
-read the existing ARL entry's port map first. The add merges any stored
-CPU-port bits into the new entry. The del clears only the requested
-port's bit and erases the entry only when no port is left.
-
-> When such a station roams to a user port,
-> the DSA core programs the user-port entry and then, from the release
-> work queued behind it, deletes the CPU-port entry it still believes it
-> holds.
-
-[Severity: High]
-Does the code produce this ordering? For a move driven by learning,
-__fdb_update() sends the delete for the old dst before it moves the dst:
-
-net/bridge/br_fdb.c:__fdb_update() {
-    ...
-			br_switchdev_fdb_notify(br, fdb, RTM_DELNEIGH);
-			br_fdb_dst_write(fdb, dst);
-    ...
-}
-
-So the host (CPU port) delete is queued on the DSA workqueue before any
-add.
-
-The RTM_NEWNEIGH for the user port that follows is dynamically learned.
-dsa_user_fdb_event() filters it out:
-
-net/dsa/user.c:dsa_user_fdb_event() {
-    ...
-	if (switchdev_fdb_is_dynamically_learned(fdb_info)) {
-		if (dsa_port_offloads_bridge_port(dp, orig_dev))
-			return 0;
-    ...
-}
-
-As a result, mt7530_port_fdb_add() is never called for the user port on
-this path.
-
-mt7530_setup() also sets SA_DIS on the CPU port, so dynamic entries
-learned by the hardware never carry a CPU bit. On the dynamic roam path
-the new fdb_add(cpu) still writes exactly BIT(cpu), and the new
-fdb_del(cpu) still erases a CPU-only static entry. Both behave the same
-as the old code.
-
-The new merge and clear logic only changes behaviour in two cases:
-
-  - a static (added_by_user) user-port entry shares the
-    mac + vid + FID_BRIDGED key
-  - a second CPU port shares that key
-
-The commit message describes neither case.
-
-The "stale CPU-only static entry" symptom also looks reachable on the
-dynamic path, with or without this patch:
-
-  1. A stale wifi frame re-learns the address on the wifi port.
-  2. The host add writes BIT(cpu) as a static entry.
-  3. Later unicast from the station is forwarded by the hardware and
-     never reaches the CPU.
-
-Could the actual trigger be identified, or the premise re-checked?
-
-> Signed-off-by: Shironeko <shironeko.kernel@tesaguri.club>
-
-[Severity: Low]
-This isn't a bug, but since this is presented as a fix for a forwarding
-failure, should it carry a Fixes: tag? Host and user FDB entries only
-conflict in one ARL entry once assisted learning on the CPU port is
-enabled. That was added by:
-
-Fixes: 0b69c54c74bc ("net: dsa: mt7530: enable assisted learning on CPU port")
-
-> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-> index d5a199293f78a..a6d946ecc7c2b 100644
-> --- a/drivers/net/dsa/mt7530.c
-> +++ b/drivers/net/dsa/mt7530.c
-> @@ -1723,18 +1723,69 @@ mt7530_port_bridge_leave(struct dsa_switch *ds, int port,
->  	mutex_unlock(&priv->reg_mutex);
->  }
->  
-> +static int
-> +mt7530_fdb_read_map(struct mt7530_priv *priv, u16 vid, const u8 *addr,
-> +		    u8 *port_mask)
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	mt7530_fdb_write(priv, vid, 0, addr, 0, STATIC_EMP);
-> +	ret = mt7530_fdb_cmd(priv, MT7530_FDB_READ, NULL);
-
-[Severity: Medium]
-The commit message says "a failed read can neither replace a port map it
-could not see nor report a deletion that did not happen". Does the step
-that programs the search key here still ignore errors?
-
-mt7530_fdb_write() returns void and discards the result of each
-regmap_write():
-
-drivers/net/dsa/mt7530.c:mt7530_fdb_write() {
-    ...
-	for (i = 0; i < 3; i++)
-		regmap_write(priv->regmap, MT7530_ATA1 + (i * 4), reg[i]);
-}
-
-On switches attached over MDIO, mt7530_regmap_write() passes bus->write
-errors up. One example is -ETIMEDOUT from the MediaTek MDIO controller.
-
-Suppose a key write fails transiently but the ATC write and busy poll
-that follow succeed. MT7530_FDB_READ then searches whatever key the
-previous ARL operation left in ATA1/ATA2, and mt7530_fdb_read_map()
-returns 0 with another entry's port map.
-
-The two ops would then do the wrong thing:
-
-  - mt7530_port_fdb_del() writes (addr, vid) as STATIC_ENT using the
-    unrelated map minus BIT(port), and returns success.
-  - mt7530_port_fdb_add() merges in the unrelated entry's CPU bits.
-
-The ignored errors in mt7530_fdb_write() are older than this patch, but
-the new read path relies on them. Could mt7530_fdb_write() return an
-error, and could the helper and both ops stop when it fails?
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_read(priv->regmap, MT7530_ATRD, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*port_mask = FIELD_GET(PORT_MAP_MASK, val);
-> +
-> +	return 0;
-> +}
-
-[ ... ]
-
->  static int
->  mt7530_port_fdb_add(struct dsa_switch *ds, int port,
->  		    const unsigned char *addr, u16 vid,
->  		    struct dsa_db db)
->  {
-
-[ ... ]
-
-> +	ret = mt7530_fdb_read_map(priv, vid, addr, &stored);
-> +	if (ret == -EINVAL)
-> +		ret = 0;	/* no entry yet */
-> +	else if (ret)
-> +		goto out;
-> +
-> +	port_mask |= stored & mt7530_cpu_port_mask(ds);
->  	mt7530_fdb_write(priv, vid, port_mask, addr, -1, STATIC_ENT);
->  	ret = mt7530_fdb_cmd(priv, MT7530_FDB_WRITE, NULL);
-
-[Severity: High]
-Can this merge leave a CPU-only static entry that never goes away?
-Merging the stored CPU bit is only safe if a matching fdb_del(cpu)
-always follows. A replace started by the user doesn't seem to send one.
-
-fdb_add_entry()->fdb_update_dst() in net/bridge/br_fdb.c writes the new
-dst and sends only RTM_NEWNEIGH. It sends no RTM_DELNEIGH for the old
-foreign dst. DSA therefore keeps its refcounted host entry in
-cpu_dp->fdbs and never calls fdb_del(cpu).
-
-Consider this sequence:
-
-  X learned on wlan0
-    -> ARL holds BIT(cpu) STATIC_ENT, DSA host refcount is 1
-
-  bridge fdb replace X dev lan2 master static
-    -> mt7530_port_fdb_add(lan2) reads BIT(cpu),
-       writes BIT(lan2) | BIT(cpu)
-
-  bridge fdb del X dev lan2 master
-    -> mt7530_port_fdb_del(lan2) clears BIT(lan2),
-       writes BIT(cpu) as STATIC_ENT
-
-The result is a CPU-only static ARL entry that never ages out. Hardware
-SA learning can't override it, and fast age only flushes non-static
-entries.
-
-Nothing else rewrites it either. dsa_user_fdb_event() filters out
-software learning of X on a user port. Later host adds for X only bump
-the leaked refcount:
-
-net/dsa/switch.c:dsa_port_do_fdb_add() {
-    ...
-	a = dsa_mac_addr_find(&dp->fdbs, addr, vid, db);
-	if (a) {
-		refcount_inc(&a->refcount);
-    ...
-}
-
-Adding and then deleting another static entry for X doesn't recover it,
-because the CPU bit is merged back in each time.
-
-Unicast to X from user ports is then trapped to the CPU. tag_mtk sets
-offload_fwd_mark there, so the bridge won't send it back out to a port in
-the same hwdom.
-
-Before this patch, fdb_add(lan2) wrote only BIT(lan2) and fdb_del(lan2)
-erased the slot, so the hardware relearned X. Doesn't this make the
-"stale CPU-only static entry" failure from the commit message permanent?
-
-[ ... ]
-
-> @@ -1746,12 +1797,31 @@ mt7530_port_fdb_del(struct dsa_switch *ds, int port,
->  		    struct dsa_db db)
->  {
-
-[ ... ]
-
-> +	ret = mt7530_fdb_read_map(priv, vid, addr, &port_mask);
-> +	if (ret == -EINVAL) {
-> +		ret = 0;	/* nothing to delete */
-> +		goto out;
-> +	} else if (ret) {
-> +		goto out;
-> +	}
-> +
-> +	port_mask &= ~BIT(port);
-> +	mt7530_fdb_write(priv, vid, port_mask, addr, -1,
-> +			 port_mask ? STATIC_ENT : STATIC_EMP);
->  	ret = mt7530_fdb_cmd(priv, MT7530_FDB_WRITE, NULL);
-
-[Severity: Medium]
-Should this check that the entry it read is static and actually has
-BIT(port) set?
-
-mt7530_fdb_read_map() returns only PORT_MAP_MASK and drops
-ENT_STATUS_MASK. mt7530_fdb_read() uses that field to tell static
-entries apart:
-
-	fdb->noarp = FIELD_GET(ENT_STATUS_MASK, reg[2]) == STATIC_ENT;
-
-FDB_READ also matches dynamic entries learned by the hardware.
-
-Suppose del(port) runs while the slot holds a dynamic entry learned on
-user port N. The mask keeps BIT(N), and the entry is written back as
-STATIC_ENT with infinite aging.
-
-No DSA FDB object owns that entry. fdb_del(N) is never called for it,
-fast age skips it, and hardware learning can't override it. Traffic to
-that MAC stays pinned to port N after the station moves.
-
-There are a couple of ways del can find a dynamic entry in the slot.
-
-User-port fdb ops are not refcounted in dsa_port_do_fdb_add() and
-dsa_port_do_fdb_del(). Suppose "bridge fdb add X dev lan2 master static"
-fails in the driver. The new add can now fail on its read step, for
-example with an MDIO -ETIMEDOUT. The bridge keeps the entry anyway.
-Later the hardware learns X on another port, and "bridge fdb del" still
-calls del(lan2).
-
-mt7530 doesn't set fdb_isolation and uses FID_BRIDGED for every bridge,
-so two VLAN-unaware bridges share the key for a MAC:
-
-  1. A host add from one bridge drops the other bridge's user bit.
-  2. A host del erases the slot.
-  3. The hardware relearns the MAC as a dynamic entry. This can come
-     from a spoofed source MAC on a bridged user port.
-  4. The other bridge's static delete then pins it.
-
-The old code always wrote STATIC_EMP on delete, so at worst a dynamic
-entry was erased and relearned. Could the write be skipped unless the
-entry is STATIC_ENT and BIT(port) was set?
-
-[ ... ]
-
-> @@ -1723,18 +1723,69 @@ mt7530_port_bridge_leave(struct dsa_switch *ds, int port,
->  	mutex_unlock(&priv->reg_mutex);
->  }
->  
-> +static int
-> +mt7530_fdb_read_map(struct mt7530_priv *priv, u16 vid, const u8 *addr,
-> +		    u8 *port_mask)
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	mt7530_fdb_write(priv, vid, 0, addr, 0, STATIC_EMP);
-> +	ret = mt7530_fdb_cmd(priv, MT7530_FDB_READ, NULL);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_read(priv->regmap, MT7530_ATRD, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*port_mask = FIELD_GET(PORT_MAP_MASK, val);
-> +
-> +	return 0;
-> +}
-> +
-> +static u8
-> +mt7530_cpu_port_mask(struct dsa_switch *ds)
-> +{
-> +	struct dsa_port *cpu_dp;
-> +	u8 mask = 0;
-> +
-> +	dsa_switch_for_each_cpu_port(cpu_dp, ds)
-> +		mask |= BIT(cpu_dp->index);
-> +
-> +	return mask;
-> +}
-> +
->  static int
->  mt7530_port_fdb_add(struct dsa_switch *ds, int port,
->  		    const unsigned char *addr, u16 vid,
->  		    struct dsa_db db)
->  {
->  	struct mt7530_priv *priv = ds->priv;
-> +	u8 port_mask = BIT(port), stored = 0;
->  	int ret;
-> -	u8 port_mask = BIT(port);
->  
->  	mutex_lock(&priv->reg_mutex);
-> +
-> +	/*
-> +	 * A host FDB entry (a MAC learned on a foreign bridge port, e.g. a
-> +	 * wifi netdev, programmed on the CPU port) and a user FDB entry of
-> +	 * the same address share one ARL entry, so add the port to the
-> +	 * stored map instead of replacing it. Only CPU-port bits are shared
-> +	 * destinations; a user-port bit is a unicast destination and is
-> +	 * dropped, so a move cannot leave traffic at the previous port.
-> +	 */
-> +	ret = mt7530_fdb_read_map(priv, vid, addr, &stored);
-> +	if (ret == -EINVAL)
-> +		ret = 0;	/* no entry yet */
-> +	else if (ret)
-> +		goto out;
-> +
-> +	port_mask |= stored & mt7530_cpu_port_mask(ds);
->  	mt7530_fdb_write(priv, vid, port_mask, addr, -1, STATIC_ENT);
->  	ret = mt7530_fdb_cmd(priv, MT7530_FDB_WRITE, NULL);
-> +
-> +out:
->  	mutex_unlock(&priv->reg_mutex);
->  
->  	return ret;
-
-[Severity: Low]
-This isn't a bug, but is mt7530_cpu_port_mask() needed? It looks
-identical to the existing dsa_cpu_ports() helper in
-include/net/dsa.h:
-
-static inline u32 dsa_cpu_ports(struct dsa_switch *ds)
-{
-	struct dsa_port *cpu_dp;
-	u32 mask = 0;
-
-	dsa_switch_for_each_cpu_port(cpu_dp, ds)
-		mask |= BIT(cpu_dp->index);
-
-	return mask;
-}
-
-That helper sits next to dsa_user_ports(), which mt7530.c already
-uses. The only difference is that dsa_cpu_ports() returns u32
-instead of u8. That doesn't matter in mt7530_port_fdb_add(), because
-stored is a u8 and the result is masked into the u8 port_mask anyway.
-
-Could the private helper be dropped and the merge written as
-port_mask |= stored & dsa_cpu_ports(ds), so the driver doesn't carry
-its own copy of DSA core code?
-
+Content-Transfer-Encoding: 8bit
+
+From: Koral Ilgun <koral.ilgun@adtran.com>
+
+When the last offload of a bridge port stops while the port stays in the
+bridge, the bridge keeps the hwdom of the port. Patch 4 clears it, as v1
+to v3 did. Patch 3 keeps offload_count at 0 after -EBUSY, a case that
+patch 4 makes reachable for a port that stays in the bridge. Patches 1
+and 2 make rocker fail a bridge join, and ocelot a LAG bridge join,
+whose offload fails, so the count patch does not make the WARN_ON() in
+nbp_switchdev_del() reachable on them. A read of the other callers of
+switchdev_bridge_port_offload() found that, for a port that br_add_if()
+adds, each one passes the error on, or names a device that is not a
+bridge port (prestera for a LAG, icssg for each port). Where DSA drops
+an error, it does not unoffload later.
+
+Patch 2 keeps the end of the ocelot LAG loop after the first port on
+success, so only the first port of a LAG joins a bridge, as on net/main.
+It makes ocelot_netdevice_pre_lag_leave() unoffload the LAG only for a
+port that joined the bridge, so that the count matches. Without that,
+the second port that leaves the LAG hits the WARN_ON() in
+nbp_switchdev_del(), and with patch 4 the LAG can lose its hwdom while
+its first port still forwards. v4 made the loop go over all ports. The
+Sashiko review of v4 showed that such a loop also needs a skip of the
+lowers that are not ocelot ports, an undo of the joined ports after a
+failed join, and a leave of all ports when one port fails to leave.
+These changes and other faults in the ocelot LAG notifiers, for example
+a LAG that leaves the bridge is not unoffloaded, go to net as a separate
+ocelot series after this one, because they need patch 2.
+
+For rocker, a flag in struct ofdpa_port that skips the unoffload after
+a failed offload would be smaller. But the port would then stay in the
+bridge without a hwdom, as on net/main. A failed join matches DSA and
+mlxsw. Only a bridge master gets the error back, because
+ofdpa_port_ovs_changed() sets bridge_dev before the calls that can fail
+and has no clean undo.
+
+Daniel Machon reported that the fault reproduces on lan969x and that
+v1 clears it, while he prepares a LAG series for sparx5/lan969x:
+https://lore.kernel.org/netdev/20261202123828.3dcba7xv7hah56yz@DEN-DL-M70577.microsemi.net/
+
+lan966x never unoffloads a LAG bridge port, because
+lan966x_port_prechangeupper() unoffloads the lower port. That fix also
+goes to net as a separate series.
+
+Test: net/main 8a1263432522 plus a local change with empty LAG ops in
+dsa_loop, x86_64 in QEMU (TCG), dsa_loop with tag protocol none, and a
+QEMU rocker device with one port, cabled to a virtio NIC. A local knob
+made nbp_switchdev_hwdom_set() return -EBUSY as with all hwdoms busy,
+and a local trace printed offload_count and the hwdom. The tests ran on
+net/main, on patch 3 alone, on patch 4 alone, and after each patch of
+the series: the rocker test and a test with a frame that the knob marks
+in three boots for each kernel, the other dsa_loop tests in one boot;
+each commit message gives its results. These tests ran on v4. v5 changes
+only the code of the ocelot patch, and the test kernels do not build
+ocelot. The ocelot patch is only compile-tested; no ocelot hardware was
+available. W=1 builds of net/bridge/, drivers/net/ethernet/rocker/ and
+drivers/net/ethernet/mscc/ with allmodconfig, allyesconfig and an
+x86_64_defconfig-based config show no warnings on net/main and after
+each patch, and neither does sparse (C=2) on the four changed files with
+the x86_64_defconfig-based config.
+
+Not tested: ocelot hardware, so also the ocelot patch; a frame that
+a switch marked with offload_fwd_mark, so also the LAG leave window and
+the dsa_port_change_conduit() window; a port with TX forwarding offload
+(mv88e6xxx, tag_8021q); a real -EBUSY (the knob replaces a full
+busy_hwdoms); a failure of the first ofdpa_port_vlan_del() or of
+ofdpa_port_vlan_add() in the rocker join; rocker with OVS; an offload
+from a second switch; dsa_port_change_conduit(); mlxsw and the other
+drivers that call switchdev_bridge_port_unoffload(); team; bridge VLAN
+filtering; the error path of br_switchdev_port_offload(); an unoffload
+while frames go through the bridge; the kernel selftests; lockdep,
+KASAN and KCSAN.
+
+Stable: patches 1 and 2 apply to v5.15 and later (patch --fuzz=0 on the
+release tags). The error part of patch 2 fixes a commit from v5.12, so
+v5.12 to v5.14 need a backport of that part. Patches 3 and 4 do not
+apply before v7.2. Both have context from f76ae12b6ba3 ("net: bridge:
+use atomic ops to read/change p->flags (III)"), so older trees need a
+backport that adapts that context.
+
+Claude Code (Anthropic) drafted this cover letter under my direction,
+and I reviewed it.
+
+v5:
+- patch 1: states what the deferred ageing time does to the ageing time
+  of the switch, and that the undo can give the port another internal
+  VLAN ID, as each leave does (Sashiko, Medium, on v4 1/4)
+- patch 2: keeps the end of the loop after the first port, passes the
+  error on, and unoffloads a LAG only for a port that joined the
+  bridge; new subject; the loop over all ports moves to the ocelot
+  series (Sashiko, High and Medium, on v4 2/4)
+- patch 4: names the dpaa2-switch LAG leave window (Sashiko, Low, on
+  v4 4/4)
+- not taken: Sashiko's Medium point on v4 4/4, to keep the hwdom while
+  the driver still marks frames; as on v3, the window lasts for one
+  RTNL operation; patch 4 now also names the rejoin interval of
+  dsa_port_change_conduit()
+- base unchanged (net/main 8a1263432522); the series also applies to
+  the current net/main, 035e85510185
+v4: https://lore.kernel.org/netdev/20261210010815.1596371-1-koralilgun@gmail.com/
+
+v4:
+- patch 1: names the count patch by its content, because patch 2 is new
+- new patch 2: ocelot passes the error of a LAG bridge join on, and
+  joins each port of the LAG (Sashiko, Medium, on v3 2/3)
+- patch 3: names rocker and ocelot, and states the read of the other
+  callers (Sashiko, Medium, on v3 2/3)
+- patch 4: names ocelot and dpaa2-switch; corrects the receive side of
+  the LAG leave window for bonding (Sashiko, on v3 3/3); says why a
+  src_hwdom of 0 is not taken as "not forwarded in hardware"
+- not named in patch 4: lan966x (Sashiko, Low, on v3 3/3), because its
+  unoffload does not reach the LAG; separate fix
+- rebased on net/main 8a1263432522
+v3: https://lore.kernel.org/netdev/20261205024943.3657727-1-koralilgun@gmail.com/
+
+v3:
+- new patch 1: rocker fails the bridge join when the offload fails,
+  undoes its join state, and ignores an STP state while the port is not
+  bridged (Sashiko, Medium, on v2 1/2)
+- patch 2: the rocker paragraph names patch 1
+- not taken: Sashiko's Low point on v2 2/2, not to match a src_hwdom of
+  0 in nbp_switchdev_allowed_egress(). adin1110, icssm, qtnfmac and
+  icssg mark frames from ports without a hwdom, and the match of hwdom 0
+  stops their duplicates.
+- new test: the rocker join with the knob
+- rebased on net/main e9d78fc6741a
+v2: https://lore.kernel.org/netdev/20261203002451.517879-1-koralilgun@gmail.com/
+
+v2:
+- new patch 1: count an offload only after its hwdom is set
+- patch 2: describe the receive side of the LAG leave window and the
+  window in dsa_port_change_conduit(); read the hwdom once with
+  READ_ONCE() in nbp_switchdev_frame_mark() and
+  nbp_switchdev_allowed_egress(); name the mlxsw cases; add the tests
+  of the self match and of frames through the bridge
+- rebased on net/main c1c39137dcc3
+v1: https://lore.kernel.org/netdev/20261124011639.990261-1-koralilgun@gmail.com/
+
+Koral Ilgun (4):
+  rocker: fail the bridge join when the offload fails
+  net: mscc: ocelot: fix the offload count of a bridged LAG
+  net: bridge: switchdev: count an offload only after its hwdom is set
+  net: bridge: switchdev: clear the hwdom of a port that stops the
+    offload
+
+ drivers/net/ethernet/mscc/ocelot_net.c     |  7 ++-
+ drivers/net/ethernet/rocker/rocker_main.c  |  8 ++-
+ drivers/net/ethernet/rocker/rocker_ofdpa.c | 24 +++++++-
+ net/bridge/br_switchdev.c                  | 70 +++++++++++++++-------
+ 4 files changed, 83 insertions(+), 26 deletions(-)
+
+
+base-commit: 8a1263432522e04e3e56b2af6925cae8ab271566
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208184356.579705-1-shironeko.kernel%40tesaguri.club
+2.43.0
+
