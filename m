@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797088299;
-	b=4qMagsgof5IU6eDPfJxow0mybETPGEoE5jys0RMF318o4NV6YYu45cF+gSjKMS1Vv7hD
-	 4T2graAuxRD9MvgK28BmI/ZShK5b/+HLZcqQFnSugPdQl05uYFjocDyRyxoc32prW8Qgm
-	 oOXp8m9tMcmt/8oy7QFAAOf6LbYyEEySUBenJOkpj5uizL4WS3lO4E0sp6gVfBpJsowvM
-	 0664+Nv3kTjHwsPq+UcNNdixCRcoOwRlw/HffxobzmNsdQD7f8ODOBei4W96cv6lO2pfY
-	 CABGwnz5UMSzAFyN+tK/tksPBwT051QSG7PwTkEVVwGKjTUNavuu4TOb7nNyQfb6oaA==
+	t=1797088300;
+	b=XF0ho+eoDJJgvOxrUdFnOlosKnNjgKOjbPLNKHvM8IrqIezhJJHypCzT0rUm4JNGq/jJ
+	 9MztKtbKjw2Suq7Vp5VJ0Wrw07nU+2vwsy9H2cqYQLroQ1RInmsx+sdNLq1nsGVjcZ8C+
+	 tOT6a8el+WkmtMJQ61DbFtq+6xZwNRMq6fdb+4Yw71LfcxwL4sXq7WkBHbH1JwSbugi0R
+	 X3VjT1WOM9dGGpGY+4nX2oLzlk008mu9vMhZXJkiHEI8Vu7dGKQf66Yq8k8eSvupO9LCo
+	 hlCR7rmvd3NI0b3toAyOckAalNEMhjkiQQCoP1T6XZwP8WlENi7XQ5N1ud4HqJkMZbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797088299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088300;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=qqpiuyMhpQ7z8ObsCyh3UhVDoyuCEfjd2iX+9/3OCjI=;
-	b=NnVIi0/patDFx3NzVC+q/u5h3CKDn1Sw7X7cRumPPi2RJZ9aHSfKcjXHEJZPPMxp7ZeZ
-	 Zf3yMylINgq2JkzH+r0tzmZ/OsdGF3cjLjTg/21bu25wTGN+BmNpcrJhAdfkOUjH2/4BS
-	 EUYg4ym33wz4ZKD+7AklFVd9IY/EsJu7ezdOmNKp0yMG9lfb25MIFfsJ85ih8m9FGZQUX
-	 cErz3kUz8j2n3KmjHJbZKHuYL80otvx746j1kve672/mEAbGPwH88gEwpkld8Io84OE1o
-	 VQd6WL+EIzSUnoirhrqFvzhc/ys05PVb94+HVZX2ohgVoW+pDfItbuNMqRQw3QFoIIg==
+	bh=uL9S1NSlTH3RkjjKIwU8YXJSBGCtGy0Q+oCWIe42ohY=;
+	b=qmX0nv0/A2ONxhr9+L9a6fdvSLiAohkKpRHShxL90/16hKQEh1PnB2gWCeXVzIOgls0u
+	 HAU75ROAfmNjNczBcMReHDYC6SvvNTgPRVf6yV8JrenNJ6z4HCFxm5KInTDXfcU+mk2tP
+	 YH56RBjLiw46JmmMBTxKol+Qop9oUTO9BMQLeF1Pi5pkVF32h2Czuvx53ZNfaYPHUP95G
+	 W/uJJlrlhXpmgTdkleqiFveWEwBJKJKefT+CqLiqVZs0gsBhj7iRT/5nTlcr+EneINgFs
+	 gQ1kQSlaG+UZmAZ67SrhwlmW/rjVCyYTGrdsfjYZBz5M3BBpD7mUzZc8+3lEP/lxFug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn5ArB3N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDyDquoh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27797606A32C
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB7F606A32D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:11:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn5ArB3N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1DE1F01565;
-	Sat, 12 Dec 2026 15:11:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDyDquoh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 942AB1F00936;
+	Sat, 12 Dec 2026 15:11:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797088299;
-	bh=qqpiuyMhpQ7z8ObsCyh3UhVDoyuCEfjd2iX+9/3OCjI=;
+	s=k20260515; t=1797088300;
+	bh=uL9S1NSlTH3RkjjKIwU8YXJSBGCtGy0Q+oCWIe42ohY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tn5ArB3NyLygCR+yw/jBvFZa7Z+1uADsFf4yTrN7qjSZsN2EvDUI8kQ50xuoHDjYB
-	 tcpQ2FLK8oZDLaSGiY14MYDzEQO61w5LTh0G6gbtnFexIpAioDnlXtbtb0f65NmBQL
-	 l2LBrjsghq5UcYdRSJdsNRmD7g8HCsaVGtZT+DrMJIyXv5W+o8iomzNaFc4He0Xkvw
-	 vwkkSFypEekodbpeBAEKH6fjxNnvFCqqrKVxR/exmd7v++IOFHYIXCkGDcTvW6GFeE
-	 jbvwyqEL5XKex1dLw3nJHg+60w1EVUdSzlJg/XiZ74JSdULpAh4R5kGiK5pLapXotg
-	 p9lZFAN89w+4Q==
-Subject:
- Re: [PATCH net-next v2 07/11] selftests: xsk: send packets with Tx metadata
+	b=dDyDquohSSuxS6z8ZqpMZSQsDfLZ3o9Yz5AgKF4s8fVBKZ4XoFzRrTo3wxCk4O4dy
+	 75yX1e7OmT1MWeiXXrno+6+Vr7lkSeiR6+22gFsiOTP1Rfm5CxnEcGLA5A1Rf5D42O
+	 rX8UnsB7r/uotCKOu149uZB2gWE9vu2fNreZ2ajV3V9GuCElCBrFWzZr3TBjmyPLD+
+	 isMB6emeeVDzclQ4ip1Z5e5icevtn6VHA6SnCYp36UonZg0Gl5mFHL4xLoPnlZgjpz
+	 8OCczhmlpkbg6FLaGKIv2/kumPalPuS3boHezFjUdYGbVmg6oKhb40Vr4/KuOAAulc
+	 FeJdJGVdnwBvQ==
+Subject: Re: [PATCH net-next v2 10/11] selftests: xsk: add USO cases
 From: netdev-bot+sashiko@kernel.org
 To: magnus.karlsson@intel.com
 Cc: netdev@vger.kernel.org, magnus.karlsson@gmail.com,
@@ -50,10 +49,10 @@ Cc: netdev@vger.kernel.org, magnus.karlsson@gmail.com,
  bjorn@kernel.org, kerneljasonxing@gmail.com, intel-wired-lan@lists.osuosl.org,
  anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
  jacob.e.keller@intel.com
-Date: Sat, 12 Dec 2026 15:11:37 +0000
-Message-ID: <179708829768.3148.8257331737274849251@kernel.org>
-In-Reply-To: <20261208120959.1194255-8-magnus.karlsson@intel.com>
-References: <20261208120959.1194255-8-magnus.karlsson@intel.com>
+Date: Sat, 12 Dec 2026 15:11:39 +0000
+Message-ID: <179708829913.3148.17465925997201066680@kernel.org>
+In-Reply-To: <20261208120959.1194255-11-magnus.karlsson@intel.com>
+References: <20261208120959.1194255-11-magnus.karlsson@intel.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,124 +77,145 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] selftests: xsk: __send_pkts() calls tx_meta() without
-  generated headers
-- [Low] In __send_pkts()
-  (tools/testing/selftests/net/lib/xsk/test_xsk.c), the new block…
+- [Medium] In zero-copy mode, `_setup_uso()` in
+  tools/testing/selftests/drivers/net/xsk.py decides whether to run the…
+- [Low] selftests: xsk: _setup_uso() checks capabilities after
+  _setup_nic() mutations
 
 --
 
-selftests: xsk: send packets with Tx metadata
+selftests: xsk: add USO cases
 
-This adds tx_metadata_len to struct xsk_umem_info so the UMEM is created
-with room for Tx metadata in front of each descriptor. It also adds a
-tx_meta callback to struct pkt_stream. __send_pkts() uses the callback to
-fill the metadata of each valid packet and to set XDP_TX_METADATA on the
-first descriptor.
+This commit adds the USO and USO_MULTI_BUFF cases to the xsk selftests.
+They send USO requests with Tx metadata and check the segments that arrive
+at the receiver. xsk.py skips these cases when NETIF has
+tx-udp-segmentation off or, in zero-copy mode, does not report tx-uso-zc.
+It also turns UDP GRO off on the remote interface.
 
-> diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-> index b1b6a248e333f..75eb4ee929ce2 100644
-> --- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
-> +++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
+> diff --git a/tools/testing/selftests/drivers/net/xsk.py b/tools/testing/selftests/drivers/net/xsk.py
+> index c24d30f77f433..3e0c78182ccd2 100755
+> --- a/tools/testing/selftests/drivers/net/xsk.py
+> +++ b/tools/testing/selftests/drivers/net/xsk.py
 
 [ ... ]
 
-> @@ -1464,6 +1469,14 @@ static int __send_pkts(struct ifobject *ifobject, struct xsk_socket_info *xsk,
->  			if (pkt->valid)
->  				pkt_generate(xsk, umem, tx_desc->addr, tx_desc->len, total_len,
->  					     pkt->pkt_nb, bytes_written);
-> +			if (!bytes_written && pkt->valid && pkt_stream->tx_meta) {
-> +				void *data = xsk_umem__get_data(umem->buffer, tx_desc->addr);
-> +				struct xsk_tx_metadata *meta = data - umem->tx_metadata_len;
-> +
-> +				memset(meta, 0, umem->tx_metadata_len);
-> +				pkt_stream->tx_meta(meta, data, pkt, total_len);
-
-[Severity: Medium]
-Does tx_meta() always see generated headers here?
-
-The comment on tx_meta_func_t says data is the first frag with the
-generated headers. However, pkt_generate() returns early for short
-descriptors, before gen_pkt_hdr() runs:
-
-    if (len < MIN_PKT_SIZE)
-        return;
-
-    if (!bytes_written) {
-        gen_pkt_hdr(xsk, data, pkt_nb, total_len);
-        ...
-    } else {
-        bytes_written -= PKT_HDR_SIZE;
-    }
-
-If the first descriptor of a packet is shorter than MIN_PKT_SIZE,
-gen_pkt_hdr() is never called, but __send_pkts() still calls
-pkt_stream->tx_meta() on that frame. The Ethernet, IP and UDP headers
-it sees are then zero, or stale from an earlier use of the frame.
-
-Later in the series, USO_INV_SPLIT_HEADER in uso_inv_init() hits this.
-It keeps the packet valid, sets tx_meta to uso_inv_tx_meta and uses
-desc_len[0] = hdr_len - 1, which is 41 bytes for IPv4 and 61 for IPv6.
-Both are below MIN_PKT_SIZE and PKT_HDR_SIZE, so uso_tx_meta() writes
-udp->check into a frame without headers, one byte past tx_desc->len.
-
-The second fragment goes wrong too. It takes the else branch with
-bytes_written = hdr_len - 1, so bytes_written -= PKT_HDR_SIZE wraps
-the u32. The payload is then generated from a bogus offset, and the
-missing header byte is never written.
-
-Today the kernel rejects this case through the split-header length
-checks in xsk_skb_metadata() and xsk_tx_uso_parse(), so the test
-passes. Now suppose that check regressed and the kernel pulled the
-last header byte from the second fragment. The packet would still be
-dropped because its IP and UDP headers are all zero, and
-tx_invalid_descs would be bumped anyway. The negative test would then
-pass for the wrong reason, and nothing later in the series fixes it.
-
-Should pkt_generate() spread the headers over the fragments when the
-first descriptor is shorter than PKT_HDR_SIZE, as they would appear on
-the wire? Or, if this case is not meant to carry real headers, should
-the comment on tx_meta_func_t say that the headers may be missing?
+> @@ -281,6 +294,23 @@ def _setup_nic(cfg, case, udp_port, ctrl_port):
+>      return queue, _max_skb_frags() + 1
+>  
+>  
+> +def _setup_uso(cfg, case):
+> +    """Skip a USO case that the DUT cannot run, and turn UDP GRO off on the
+> +    remote interface until the case ends."""
+> +    feat = ethtool(f"-k {cfg.ifname}", json=True)[0]
+> +    if not feat.get("tx-udp-segmentation", {}).get("active"):
+> +        raise KsftSkipEx(f"tx-udp-segmentation is off on {cfg.ifname}")
+> +    if case.mode == "zc":
+> +        dev = cfg.netnl.dev_get({"ifindex": cfg.ifindex})
+> +        if "tx-uso-zc" not in dev.get("xsk-features", []):
+> +            raise KsftSkipEx(f"{cfg.ifname} does not report tx-uso-zc")
 
 [Severity: Low]
-This isn't a bug, but would a sanity check on the headroom here be
-worthwhile?
+Could the capability checks in _setup_uso() run before _setup_nic()?
 
-In __send_pkts(), meta is computed as data - umem->tx_metadata_len and
-written through memset() and tx_meta(). Nothing checks that tx_desc->addr
-has that much room inside its own chunk.
+Right now _test() calls _setup_uso() only after _setup_nic() has:
 
-The TX address comes from pkt_get_addr():
+- turned ntuple-filters on for both cfg.ifname and cfg.remote_ifname
+- taken the queue out of RSS with ethtool -X
+- installed the steering rules through _steer()
+- deferred _restore_rss() and the rest of the teardown
 
-    return pkt->offset + umem_alloc_buffer(umem);
+Only then does _setup_uso() check tx-udp-segmentation and tx-uso-zc
+in xsk-features, and raise KsftSkipEx.
 
-umem_alloc_buffer() hands out frame-aligned addresses starting at 0:
+Those checks are read-only and do not depend on anything _setup_nic()
+sets up. The xsk-features lookup also repeats the cfg.netnl.dev_get()
+call that _setup_nic() already makes.
 
-    addr = umem->next_buffer;
-    umem->next_buffer += umem->frame_size;
+As far as I can see, only ice sets tmo_supports_uso. On most zero-copy
+capable NICs, every zc USO case therefore goes through the full NIC
+setup and teardown just to be skipped. On a NIC with
+tx-udp-segmentation off, all of the USO cases do.
 
-Suppose a stream sets tx_meta but leaves pkt->offset below
-tx_metadata_len, for example at the default of 0. For the frame at
-address 0, the memset() would then write before the start of the UMEM
-mapping. For any other frame, it would write into the tail of the
-previous frame.
+The comment in _setup_nic() notes that turning ntuple-filters on or
+off can reset the NIC. That could mean a link bounce on both hosts for
+each skipped case.
 
-Right now the requirement is only stated in the comment on
-struct pkt_stream::tx_meta.
+Nothing fails because of this. Would it make sense to split
+_setup_uso() so that the skip checks run before _setup_nic(), the way
+_reserve_hugepages() does for the UNALIGNED cases? UDP GRO would then
+be turned off on the remote interface only once the case is known to
+run. The gso_max_segs check that the later "add a case of invalid USO
+requests" commit adds to _setup_uso() could then also go before the
+NIC setup.
 
-This can't happen with this patch alone, since no stream sets tx_meta
-yet. Later in the series, pkt_stream_uso() is the only code that sets
-tx_meta. It sets tx_pkt->offset = USO_META_LEN and
-umem->tx_metadata_len = USO_META_LEN, so it meets the requirement.
+[Severity: Medium]
+Is tx-uso-zc enough to show that the zero-copy USO cases can run on the
+queue under test?
 
-Should future stream builders get a check here, for example
-pkt->offset >= umem->tx_metadata_len?
+tx-uso-zc only reports what the driver can do. netdev-genl sets
+NETDEV_XSK_FLAGS_TX_USO_ZC whenever xsk_tx_metadata_ops->tmo_supports_uso
+is set, and ice sets that unconditionally in ice_xsk_setup_metadata().
 
-> +				tx_desc->options |= XDP_TX_METADATA;
-> +			}
->  			bytes_written += tx_desc->len;
+ice can still turn USO off for a given queue in ice_xsk_cfg_uso_slots():
 
-[ ... ]
+drivers/net/ethernet/intel/ice/ice_xsk.c:ice_xsk_cfg_uso_slots() {
+    ...
+	if (!pool || !pool->tx_uso_supported ||
+	    ring->vsi->num_xdp_txq < num_possible_cpus() ||
+	    !ice_xsk_uso_ring_fits(ring->vsi, ring->count, pool)) {
+		ice_xsk_free_uso_slots(ring);
+		return 0;
+	}
+    ...
+}
+
+This happens in three cases:
+
+- the XDP Tx rings are shared (fewer XDP Tx rings than possible CPUs)
+- the Tx ring is too small
+- the header pages cannot be allocated when a ring with a bound socket is
+  reconfigured
+
+When xdp_ring->xsk_uso_pages is left NULL, ice_xmit_zc() skips the
+metadata path:
+
+drivers/net/ethernet/intel/ice/ice_xsk.c:ice_xmit_zc() {
+    ...
+	if (xdp_ring->xsk_uso_pages &&
+	    ice_xsk_needs_metadata_path(xsk_pool, descs, nb_pkts)) {
+		pkts = ice_xmit_zc_metadata(xdp_ring, xsk_pool, nb_pkts,
+					    &total_bytes);
+	} else {
+    ...
+}
+
+Each request then goes out through ice_fill_tx_hw_ring() as a single
+unsegmented frame, with no checksum offload.
+Documentation/networking/xsk-tx-metadata.rst describes this behaviour. It
+also says that such a request is not counted in tx_invalid_descs.
+
+In that setup, validate_tx_no_invalid_descs() in test_xsk.c still passes.
+Its comment says tx_invalid_descs is the only sign of a bad request:
+
+/* The kernel drops an invalid USO request and counts it in
+ * tx_invalid_descs, which then is the only sign of it on the TX endpoint.
+ */
+
+The RX stream expects one entry per 1400 byte segment. Wouldn't the
+zero-copy USO and USO_MULTI_BUFF cases then fail with an RX timeout or a
+mismatch instead of being skipped? Nothing in the output would point to
+the queue configuration as the cause.
+
+This also seems to remain true at the end of the series. The later commit
+"selftests: xsk: add a case of invalid USO requests" only adds a
+gso_max_segs check for USO_INV_REQUESTS to _setup_uso().
+
+Could _setup_uso() skip the case when the driver cannot use USO on the
+queue? Two possible signals are fewer XDP Tx rings than possible CPUs, or
+the driver's "USO requests on queue %u are ignored" warning.
+
+If not, could the docstring and the validate_tx_no_invalid_descs() comment
+at least document these conditions?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208120959.1194255-1-magnus.karlsson%40intel.com
