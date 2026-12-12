@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067896;
-	b=P+sRN8NNcfe2CVqVwwCJvzqpfQcZiMEI3QsP+SAUjeVU4eEbg818OrrBXpKgcjXE6ByF
-	 fIsRym4x+s4K/Ljl16D1ER06P9jdt2u3455BXercCf0BV56yj8QxknPjGNldO23MTaxIq
-	 UVqU5U8tFg6ntojMP0KtcjrtiELWHV1jW+Kmlt1rXj5SRUZcAYwqXslX6UHwTrIGS083C
-	 9vngozfy8c0+ia+532WOQ90dLl8a2tPgmZ24yI3q23sw0b9ZPqDTvb9ktJOb0MGbP9xNd
-	 X9KFPWufPHdGPY7pTwjVNPmagv96+Dm9iCJEuKgLLDOdnai2CLOo8068e3huaibPlGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067896;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=FqQlE0EOU/iqFsATKE0kpbOFQ5sSC4gOqxzlld1vP2w=;
-	b=V+AeM+4tQqd0/EcOLJDH4Etp2GNRoLDaS7PJPNwDwhHuqB4aj172xXHCYcts+DNpT7HQ
-	 wgWd01CJolujk3SkZ325C/bx025pzgR88i2jx9mO260Q64b9XJjOIFsY5xIruI40b7T/C
-	 gLlZr6j5g7u/Ppp9ban9MnkvKcd3d804uJhvrssotSe9OxGPFyZeYE6QfFAQO7b6TVjYS
-	 YNJDMkTW/U7kwcIQK458wGAM2NPk485s6CjxsbClvpfllIvhbh2PVM15y5s/+ZoDOISo3
-	 y3Dixk7N0SAAqJduh0wHIDPcpYkI3bPRvgcZt+1QQi6iurhf9BOZB0tKX2SYVDKu4iA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SZ54PNhh;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797067950;
+	b=tTfHJuV0PoAX1ZhRG9YFL3RWojuh0Q9BmZukU4RpPu7ePqFjmYIqMIXTZO+zowt1mXbd
+	 JjLSFiCPrKDhwG0JBb8RXIFLWKJz0E2jBsBGfekBR7ilfLPmrx6Oy+CjYekavDNrAAxSn
+	 iVvaFqIu1YxuTw5eitbfaOyutgomRsvxu8lya3/iOP/yIGsNtr6XBQ+REo4U1pUGpFWdE
+	 LkC4gJNSQ684XIKUU2sSFb29M0GKBYZYxiaekeuyFhAS9ScNBY/4PofRV1UZ+EKl1sEZu
+	 tVZD6aHUwE49rKXBAh+54a5q+mBD2sJaaG8jFSjcvYAHdFhcTTIJUqhTnDHz1sG/8bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067950;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/fEkNyb74ljphY9MISgDV8WwJfBblTO3k6uAv1MJFWE=;
+	b=2aeElJ1JxTmwZWf0aRBV6KYlqkiodq7SZAsvmWx898X+mSNEIE2654Bq3dD+0eXxmBn2
+	 l2YXH83FYZC6jaIc+s9s86xkCBac7K1F1ct2cXuYfQUSJrh6opr29NQdrDaNPJLXNmaXE
+	 LPfNJjvuJv1dVLRWCBPq19XVtxBrefBTfeBIoj3N5ZGQxRhVzF4TiZ4RZMQo+fh4dlycN
+	 adQ1r07xtmNbKF3Ntow8sJ5HKG7EUy/pZF7vmMDWE5c4nTHgSPETPGPxqcvXxZJLl8Yat
+	 wzv7Ai9RVjqVLiN4LOW3I2rvXkemiKeuG8SWdDrVKirZyHkqDtdV4a/HCvApMI7fmEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjsMwnKD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F07606A31D;
+	Sat, 12 Dec 2026 09:32:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjsMwnKD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797067949;
+	b=eXR7n2geBOuWBarLVLu3Vn7spwKgzWmnPCiBHwbYrB7zYENVMgXzuTI61Y8W4tv6ZdEz
+	 GFVXdb3BEsq2SFmwG5Z4u6sDON0kuleFkVaKs8bheFH5uAQwd6wr7UC+EVmvQsx8eBu+t
+	 g4aLjWSJTIgp+YMPZBsCGM4NDoUt2y3Euf8bxkTpyIA0wXqDIZqKiS5+oiSYut1dazahU
+	 echuGWQkr74IklKyPRmFfqus1Y/JTiWYFGEiMdY4TNxqt5Xn7t1EfYErbyVsGeL+EBGBg
+	 caa6ZQ9oVpGcmMKXl8A/GizxzpvxnMj/ZBv1oJFNF168KcAtN6xzJoH5ixBnQjIAewQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797067949;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/fEkNyb74ljphY9MISgDV8WwJfBblTO3k6uAv1MJFWE=;
+	b=gtN3vcts6xyH7mq/8wZ7mQXYS807NQdkqZZiORNuJmbS8ttmaIVS99xe3nphw34JMHdM
+	 YG1GzOrzqWeji4WmwAxx6YvFxqkThKMzEA8+VRmz9b0gU3hxNNWX/i5+cDCk6pg1DLHJS
+	 KWahPF2Zr6asSlsYA3pzBQMX8wFNxRhSGXtOs6INf45pJcQ+mTGaBAFeqtsR/xaVNJ3y7
+	 tNQMhAW+kTfAmru0nXZeLNULbegHBIHj8A4HEorLDuGXPf2lQ/dQGHhD9UBf85KWz6qJX
+	 CRyJGU3xM+4aTd7mTOZm5QRzMEAt+fHaTaphTenelGicZSzPATbGYLCetVzffmRnirQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AF6606A32C;
-	Sat, 12 Dec 2026 09:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AF6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SZ54PNhh
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad99d96;
-	Sat, 12 Dec 2026 17:31:30 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-omap@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: davinci_emac: unregister the netdev before DMA teardown
-Date: Sat, 12 Dec 2026 17:31:29 +0800
-Message-Id: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 486161F00936;
+	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797067949;
+	bh=/fEkNyb74ljphY9MISgDV8WwJfBblTO3k6uAv1MJFWE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FjsMwnKD9WqNAOzKa6UtU/2iQbpeWBLXHYcQK5vJbxmhNQ7fecwsd8zvwKmV6c2ia
+	 2FkrxOp069Efm92Ji/8KfozYMnppqBRta82fvFIgEomFiUkeGhJCCdA8wODNqaxscC
+	 lPnEOwGwzOnPyC73Ax2NTbW5EKL0y4Wpvhl+w3t1OuVMCjPA/E5oi0KxWuMhREmi3w
+	 dNqBj4TRDzM0lAEu3cRIODlnATRd6ww/2sfLirxjL6jGFViDNa8RPcso6p767DsR9x
+	 KEZi7eExUhr3ssf8o+YBNBQJiuZUHIDlkVFrDdCuxsScmTAaeo3Thylz7wbpS5uhwF
+	 GcXRiNB2hApSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C4B1852D73;
+	Sat, 12 Dec 2026 09:32:28 +0000 (UTC)
+From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
+Subject: [PATCH net 0/4] net: mctp: fix bound-socket lookup race and netdev
+ register rollback
+Date: Sat, 12 Dec 2026 10:32:25 +0100
+Message-Id: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,97 +84,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26997e04503a1kunm9f0d0f2b111344
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEtCVklNHx9MSkgZGEJCH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=SZ54PNhh39aQKfIIKntGcpKQqRUE5KCq3vymhQ5Pa+ho5u4aH3PRNOz/Sfs80KiXPAh6cu1nuw8QpTGyGi3WEmLWoRdJsImw4J3dXP3Qkcrf6w4yRVrva5jjTuUSSs2GbgOY+2LgzmAZxNfT9OnCnd62NI4dCPEB39z1H6jfKQ8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=FqQlE0EOU/iqFsATKE0kpbOFQ5sSC4gOqxzlld1vP2w=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QqCQBBFf0XucwPOgGv1K9GDrpON0Cq7awTiv
+ 7vV47ncczYkjaYJ12pD1Lclm0MBPlXwzy6MSjYUhtTiWFgoaKaXzwv5OSrJxZ25bTrH/YDiLFE
+ f9vn1bihX3P9jWvtJff6WsO8Ht9InKXYAAAA=
+X-Change-ID: 20261212-net-mctp-core-2968175a61bd
+To: Jeremy Kerr <jk@codeconstruct.com.au>, 
+ Matt Johnston <matt@codeconstruct.com.au>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067948; l=2447;
+ i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
+ bh=0Kln+cOFmKtOSiVRSrQVIQj+vE7OBbgZVFziWJ9vhug=;
+ b=z2GGYZNJqJE9CBAOvEbeQ/CuZ/tZPFIRYiWNTweop8wInhtk/K+ccLxBMOAvZazVkT+wjWV4V
+ VU07ai5YcyZAZ+c7Sa2j66XPQxheknUnsFr6bFgMk9/i3mrTfmg3q1/
+X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
+ pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
+X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
+ auth_id=1850
+X-Original-From: Felix Marti <felixmarti@microsoft.com>
+Reply-To: felixmarti@microsoft.com
 
-davinci_emac_remove() destroys priv->txchan and priv->rxchan, destroys the
-CPDMA controller, and only then calls unregister_netdev().  The net device
-is still registered and up while its DMA channels are gone, so a packet
-transmitted in that window reaches emac_dev_xmit() (ndo_start_xmit) and
-cpdma_chan_submit(priv->txchan) takes the lock of a freed struct
-cpdma_chan.  priv->txchan is not cleared and cpdma_chan_destroy() frees the
-channel immediately with devm_kfree(), so the access is a use-after-free.
+This series fixes two lifetime bugs in the core AF_MCTP stack and adds
+KUnit regression tests for both:
 
-The driver is only usable on DaVinci/OMAP3 ARM platforms
-(CONFIG_COMPILE_TEST builds it elsewhere but does not run it), and the
-window requires a transmit to overlap an unbind, so ordinary testing does
-not hit it.  Found by a static analysis of device removal ordering in
-network drivers and validated by reproducing the use-after-free in QEMU on
-7.4-rc6 with the unmodified driver.  The kernel is not modified: the driver
-is bound to a fake platform device created by a loadable module, and the
-remove path is held open after cpdma_ctlr_destroy() from the test
-environment so that the network stack can transmit inside that window.
+1. mctp_lookup_bind_details() returns a SOCK_RCU_FREE socket under
+   rcu_read_lock() without checking or pinning sk_refcnt, allowing
+   single-packet delivery onto a dying socket or triggering refcount_t
+   addition-on-zero and underflow warnings in mctp_key_alloc() /
+   mctp_key_unref(). Pin the matched socket with refcount_inc_not_zero()
+   and release it in mctp_dst_input().
+2. Add KUnit coverage (mctp_test_bind_lookup_dying_sk) exercising
+   single-packet and multi-fragment delivery against zero-refcount bound
+   sockets with and without wildcard fallbacks.
+3. mctp_register_netdevice() leaks struct mctp_dev (and its netdev
+   reference) when register_netdevice() fails before NETDEV_REGISTER
+   notifiers run (such as -EEXIST in dev_get_valid_name()). Unwind via
+   mctp_unregister(dev).
+4. Add KUnit coverage (mctp_test_register_netdev_duplicate_name)
+   verifying dev->mctp_ptr and netdev_refcnt_read(dev) on -EEXIST.
 
-Call unregister_netdev() before the DMA channels and the controller are
-destroyed.  unregister_netdev() closes the device synchronously:
-dev_deactivate_many() stops the qdisc and synchronizes with outstanding
-transmits, ndo_stop() stops the queues and frees the IRQs, and IFF_UP is
-cleared before it returns.  After that no path can reach ndo_start_xmit()
-and the channels can be destroyed.  The change only moves one statement,
-adds no locking, and remove() runs in process context.
+Tooling disclosure (Documentation/process/generated-content.rst):
+GitHub Copilot (Claude Opus 5.5) was prompted to audit OpenBMC MCTP
+socket and netdev teardown paths for concurrency/lifetime bugs, draft
+fixes and KUnit regression tests, and perform iterative cold code
+reviews; all changes were reviewed and validated by the author.
 
-Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+Validation on net/main:
+- Compile-tested (GCC W=1 per-commit bisect and Clang W=1).
+- KUnit mctp* suite: all tests passing under ARCH=um (CONFIG_KASAN=y)
+  and ARCH=arm (CONFIG_PROVE_LOCKING=y), with revert-falsifiability
+  verified for patches 1 and 3 under ARCH=um (CONFIG_KASAN=y).
+
+Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
-Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
-fake davinci_emac platform device that supplies an MMIO window, a fixed
-clock, one fake IRQ and a zero-descriptor CPDMA pool; the driver source and
-the module under test were not changed, only the test environment was.  The
-remove() path was held open after cpdma_ctlr_destroy() by a kretprobe in
-the test environment only, and one packet was queued through
-dev_queue_xmit() from another CPU inside that window.  Without this patch
-the KASAN report below appears in 3 of 3 boots.  With the patch the same
-run completes with no report in 2 of 2 boots: the netdev is already down
-when the window opens (flags 0x1002) and dev_queue_xmit() returns
-NET_XMIT_DROP without entering emac_dev_xmit().  A reproducer is available
-privately on request.
+Felix Marti (4):
+      net: mctp: pin bound socket with refcount_inc_not_zero() in lookup
+      net: mctp: test: add KUnit test for dying bound socket lookup
+      net: mctp: clean up mctp_dev when register_netdevice() fails
+      net: mctp: test: add KUnit test for failed mctp_register_netdev() rollback
 
-Frames marked [test_env] in the reports below are from the test helper
-module that models the missing hardware; they are not part of the driver
-under test.
+ net/mctp/device.c          |   7 +-
+ net/mctp/route.c           |  12 +++-
+ net/mctp/test/route-test.c | 157 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 174 insertions(+), 2 deletions(-)
+---
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+change-id: 20261212-net-mctp-core-2968175a61bd
 
-[    9.051143] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-[    9.051161] Read of size 1 at addr ffff88800a6d6c90 by task repro/83
-[...]
-[    9.051430]  cpdma_chan_submit+0x97/0x120 [ti_cpsw_common]
-[    9.051563]  emac_dev_xmit+0xde/0x2f0 [davinci_emac]
-[    9.051587]  dev_hard_start_xmit+0xd0/0x3a0
-[    9.051607]  sch_direct_xmit+0x199/0x490
-[    9.051706]  __dev_queue_xmit+0xabc/0x1ce0
-[    9.051944]  trigger_fn+0x327/0x350 [test_env]
-[    9.052538]  cpdma_chan_destroy+0xa6/0x100 [ti_cpsw_common]
-[    9.052566]  davinci_emac_remove+0x61/0xe0 [davinci_emac]
+Best regards,
+--  
+Felix Marti <felixmarti@microsoft.com>
 
- drivers/net/ethernet/ti/davinci_emac.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-diff --git a/drivers/net/ethernet/ti/davinci_emac.c b/drivers/net/ethernet/ti/davinci_emac.c
---- a/drivers/net/ethernet/ti/davinci_emac.c
-+++ b/drivers/net/ethernet/ti/davinci_emac.c
-@@ -1997,13 +1997,13 @@
- 
- 	dev_notice(&ndev->dev, "DaVinci EMAC: davinci_emac_remove()\n");
- 
-+	unregister_netdev(ndev);
-+
- 	if (priv->txchan)
- 		cpdma_chan_destroy(priv->txchan);
- 	if (priv->rxchan)
- 		cpdma_chan_destroy(priv->rxchan);
- 	cpdma_ctlr_destroy(priv->dma);
--
--	unregister_netdev(ndev);
- 	of_node_put(priv->phy_node);
- 	pm_runtime_disable(&pdev->dev);
- 	if (of_phy_is_fixed_link(np))
--- 
-2.43.0
+
