@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037905;
-	b=35pTNf7RY6tKiHYHld89UVsQm1stSY4Q3u0VydQdHw/7/VuS0g0WcedD1W7bpvZcJLEO
-	 KmDXAyUNO2qNXx1jCqOC8utOuZqPxq/8HTYijvbiCv/oVwhyHK9YUEDuLD4Vn9LxJZX41
-	 +UMJawbL6FOdtryZK2CW3MOQ2vAgaFk7TZHYg/SDSw3tvoXAIFYUkhUEpmFv7QkRgjsDb
-	 Be10/yL+D2wqHPtMdzuR7+8bPQyEjAr9x51KY7p/AYGCVHQdcPj+dEZsRL/whsbgpnglK
-	 1Q8rvxMrUpHriCZ+s9YzfzDFIy3GOSSRNwQmobv3dApl7Fg7+eKO3BWbIJ/Rdj/Cfhw==
+	t=1797037906;
+	b=pTUpVxC4NPQDyo3MdH2IG7F8LaztVVSGu3OU3vaf2nOYWYemVhntpNDNZpZkPp0zeDSQ
+	 5XwUC434lyb1QknUnmMaeUJHavH9aJsXeGxIwC538y2x1arg8m+lcCMpt3UykTEg0+nWz
+	 yw6fqpfnUVIsLkz/WAe5YsRIPxdwX7EbGOZfU/VsRYFt6VQJRDJVXPgV3CkqRN6HjSZ0N
+	 GxTnJ3mGGXTNJihaJ1u4eSyDj+YWz+C5xDA2M7QNcqYqahVb5lKrlqLs4gqbqg9R9JrO7
+	 L0UFDdAZ8nPkjtXTEZ6OoaeFC9yzhhL6Nx5+nVVYGbtG8q7+N1rYRBTdNEKuflFZRXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=HWHCtwjmIiERVsJVKjxFifi6JQyKGF67P896CQI9aRo=;
-	b=1X4AGU2AyP1GOYne4wqbyMdLHC5I4O+ihQQoczH/J8cbdNw0J02cMUMMwOddV0E4suJn
-	 yM5Pv3KrZmTUJ6CP7Jl9Wi7msjirPBjNUbSkRWeg+bNjn0GDykcNuOuREW6O+2g7t1dEl
-	 mJsQmP1NLGBu78jJaroYk9JFjkKcijW4BIcRecV6HWxckjeIYl4NDAvZpjBlWKgwvTZIE
-	 Y9Es3ujjRozlkZbuJ58Sh5c1rpE5oj9fKIe3eYBSwBogafhlfzHwaZK+/JcMQIPWUl6yh
-	 T+nZ68/cNKNMER66anBNYYImtpV0pB05nDqxii2ip4tap+idR6IDm/FvPzHOeJ7I69A==
+	bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
+	b=P3y+cwfltl7nVcV6/3/Qw7XRTDvB6/USj1ercHnxkFcYPit2CAWlvwTfTx20sXTRuTmW
+	 8MmnThZPbrr1QGugyDQ+UieZb7xrCAeUJjqLvQgdwyVJqJCTPTPvd1uX47JyWqYxVN974
+	 ML6/tWJxoq2f/AWH5xxlDDtwxwCvmqVgGr6Cu9up+AmiBWvH5qfiCS3cReicTZ/QtjmWB
+	 DPJTtl+vXbM+kvHb3sFjJiRUe4EeFpAzKH2s8El4L/jeKz+07Ogh1Pdc9aqT8cxcKmRbx
+	 Kgf5dQ8sCdv7DF5jbJtw4fhRhNhA+NUp9QBfT+bZi7sUV9GH2MD4Mv6yg31RRzKGc7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CJuf66Aq;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ix3JIrUA;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD67606A686
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD67606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6642E606A692
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6642E606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CJuf66Aq
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f5844cb60so132496185a.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ix3JIrUA
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92135a58c91so35885196d6.1
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797037904; x=1797642704; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797037905; x=1797642705; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HWHCtwjmIiERVsJVKjxFifi6JQyKGF67P896CQI9aRo=;
-        b=CJuf66AqOtppezxKbl7LjA9Sl+FMBC/8VIPPRMTAmnhxnhb2yNIMdLV6tNqoVswOXa
-         RMiF7vdlOfVZ+SHQTkNZBQNYELeDBs1qcJNTMXAyyvZK9sLKR6jZ2xmB9rpQ37hg8Gqp
-         O7jT5nI/k9gOEYteXPg4Yq5YSLVZu8UW+830eQ+5yoElZgoxOv4rVYV1FkzQ8fYqSa3/
-         4kae96wvdx6Z4Y4oaAVecch16jbFoZtGJra30Fox5NtwcwnRP4m2LDyNfBViYAsBVoLT
-         n89vjQO4T8fzz1FYN241atUnMRXiAjT7o5pBHJMx3+iUb5pfafJrUhot2olKDNUzmcDi
-         9DpA==
+        bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
+        b=Ix3JIrUAH6uyph1rJwIiklgBrzBga2JWWyDpTduND6ruHTV0R7SdL7/KrsCN/TGnCO
+         Bg2KtxVBQ+nZhqliphcn3drkuncLTz4dN+lWsEbNIzTQ+0RnLY92qTQ1bIm2qBrSOpe2
+         Zf9BPNm3C3npsdImRrJmJ5hg+BsOzXjimSaBHbLDi655w8LMEknYYBEqZQky5kKMRqD3
+         vpRPmNAjHaZHhpC451hMY8T5aaeKjq1eb0yNbFnl17TTWsbKP0eGzQEw7ecl9jr7AqIq
+         158Drpsjb15DU8uxmTSfPAGdpG/rCcfDBkrlkyZtXn45HPBrX25KjKG3ZsvpKu6aJZd1
+         mdtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037904; x=1797642704;
+        d=1e100.net; s=20260707; t=1797037905; x=1797642705;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HWHCtwjmIiERVsJVKjxFifi6JQyKGF67P896CQI9aRo=;
-        b=KHF9FQmD5/PBBYCEenmf/FU0palCAw/dCcmwMx436n18BjdQ/o84F0KEALC1DqIfUA
-         rbhjD0HYaHb8MIzGHpFNRblXv4EqvBjWLbHepuK/Z0gY5rZBB/OjfoVCLtSNOx/VcZ94
-         Sj9PI8+IqjEqWD7Jca7uxcLor1jow+J9iGD5WSOQ6NKMsqdI9jo5uzkw8Cr9AOvqktHT
-         r079mV0odQSeFRIknGJCV2xXoX6yDUHfNGuEzsH82S3W9ewPt+cx0MeySLXInhZ2VRF3
-         7pkDbWD67O0Wc+ijmVw7YxzL9GKatxfWATWWobexG7+11jDT7lJEChfE9ljFaKABBRnZ
-         6jhQ==
-X-Gm-Message-State: APuU4Z/Fy9Jgff1gdD8neULFccLAxbATCQyn5ezSteVoX0q3k8SWPM9r
-	beuN9dsZ8uaErHb25vNwxKc5ZE5cQEHCCN1WC42gXLCIQe2k/PZDtV8lD8P6ZZdrW8ubRvKtVeX
-	sfjrhUk+z6o6M2e8jhKD0qejt8TzZoMdz0NKpqBvO0ZuF3WqaeXVVQTNf1AG7fihDC34AvtFO+3
-	BIpzpnXFxDsfAN5NW4AHBHK5G0HacAeVUaE2U7L3k1vtMbXNe17MzBHH9YdhVImzk=
-X-Received: from qkch4-n2.prod.google.com ([2002:a05:620a:a884:20b0:94a:91f:7324])
+        bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
+        b=0PtuDzyCe/5jLM4eKjtXi+jOmxLyokghqr2IGj2UayXz61L8gr8qK5Tp10bRPX7TPV
+         2kgXmaTfrMyM4GZ8++6EIubbQ/9H4pcjcUFwGrNPBDNKNY9GbJ/5XTp11Hc1oHJdR0OP
+         0gFKgbU3WUvSubyCJbWu7aTx+mQK6p1fzGt3VG2CS3nWd/zd4Mfvt5PvjtSSJyi7dPiW
+         0Cs4WofTgXtl5lh3m/jmVzquhIc9youk4RMPz6uB6owdSocO0VWxPEwHPiLvSwFd5uc1
+         Y0ixK+b6eXLIvN49sFhZvYEOO8Xb77bCxo6RSpfU2dVroYP18rtGI5thdDkd3XgiYp1u
+         3vWg==
+X-Gm-Message-State: AB4q+uHSg6XGKOUVJ8xz/6jqKliI7lubN6nAd79IuPDzFjQh++U67Enk
+	I46bSRiieTtWjQUO267nzf3q7puID5e2siigTnN6UeNqnqr6Yu7yek4JoPLalvB2MSjFMcdO//K
+	9KPYWwTQ8aZv+yF+i9rqV9aNOXWllMleKNEv2Pr/G2VPKTz4MdxuNNJU1eEaiOW7x0oNJhS9Jdu
+	2EF8bfyzU36RbP8s+qVGNty4IXLeDRnNEv91kb3J51WOypZmnIgw3zxSbKncQulvc=
+X-Received: from qvbg14-n1.prod.google.com ([2002:a05:6214:83ce:10b0:91f:8f6:9128])
  (user=namangulati job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:394b:b0:945:e177:895b with SMTP id af79cd13be357-94af876573fmr149180885a.7.1797037904206;
- Fri, 11 Dec 2026 17:11:44 -0800 (PST)
-Date: Sat, 12 Dec 2026 01:08:05 +0000
+ 2002:a05:6214:20c1:b0:921:7e96:51a9 with SMTP id 6a1803df08f44-923f5ebab28mr6883866d6.52.1797037905043;
+ Fri, 11 Dec 2026 17:11:45 -0800 (PST)
+Date: Sat, 12 Dec 2026 01:08:06 +0000
 In-Reply-To: <20261212010810.3436586-1-namangulati@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -80,9 +80,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261212010810.3436586-1-namangulati@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212010810.3436586-4-namangulati@google.com>
-Subject: [RFC net-next 3/8] net: page_pool: allow memory providers to fall
- back to regular pages
+Message-ID: <20261212010810.3436586-5-namangulati@google.com>
+Subject: [RFC net-next 4/8] mm: add split_page_compound()
 From: Naman Gulati <namangulati@google.com>
 To: netdev@vger.kernel.org
 Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
@@ -97,75 +96,128 @@ Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>,
 	Luigi Rizzo <lrizzo@google.com>, Naman Gulati <namangulati@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-A memory provider that hands out ordinary pages may need to fall back to
-page_pool's own pages when it cannot allocate from its own backing memory.
+From: Luigi Rizzo <lrizzo@google.com>
 
-Expose __page_pool_alloc_netmems_slow() inside net/core via
-page_pool_priv.h so a provider can call page_pool's slow path directly.
-On release, when mp_ops->release_netmem() returns true for a page,
-page_pool_return_netmem() now also runs __page_pool_release_netmem_dma()
-so a fallback page mapped by page_pool is unmapped and untracked before
-being put.
+split_page() turns a non-compound high-order page into independent
+order-0 pages. There is no counterpart that splits such a page into
+smaller compound pages, which a caller needs when it allocates one large,
+naturally aligned block and hands it out in pieces that get_page(),
+put_page() and friends must treat as independent compound pages.
 
+Add split_page_compound(), which splits an order-@old_order page into
+1 << (@old_order - @new_order) compound pages of order @new_order, or
+into order-0 pages when @new_order is 0. All pieces are returned frozen,
+with a zero refcount, so that the caller can keep them in a pool and
+publish each piece with page_ref_unfreeze() when it hands it out.
+Memcg-charged pages are rejected, and a page that someone else holds a
+reference to fails with -EBUSY.
+
+The page_pool memory provider added later in this series uses it to cut
+a 2 MiB block, which is DMA-mapped once, into compound pages of the
+order that a page pool asks for.
+
+Signed-off-by: Luigi Rizzo <lrizzo@google.com>
 Signed-off-by: Naman Gulati <namangulati@google.com>
 ---
- include/net/page_pool/memory_provider.h | 3 +++
- net/core/page_pool_priv.h               | 2 ++
- net/core/page_pool.c                    | 7 ++++---
- 3 files changed, 9 insertions(+), 3 deletions(-)
+ include/linux/mm.h |  2 ++
+ mm/page_alloc.c    | 71 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+)
 
-diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
-index c56c397dadcba..96244bb766022 100644
---- a/include/net/page_pool/memory_provider.h
-+++ b/include/net/page_pool/memory_provider.h
-@@ -19,6 +19,9 @@ struct sk_buff;
-  * Per-provider custom logic must be delegated to memory_provider_ops rather
-  * than handled directly in page_pool core code.
-  *
-+ * If @release_netmem returns true for a page, page_pool releases the page as
-+ * one of its own: it unmaps it if it mapped it, and puts it.
-+ *
-  * @scrub is for a provider that maps memory for the pool's device and has no
-  * other point at which to unmap it before the device goes away. page_pool
-  * calls it once when the pool is destroyed, after emptying the alloc cache,
-diff --git a/net/core/page_pool_priv.h b/net/core/page_pool_priv.h
-index 430b97cd88dad..38b3c91ed84c1 100644
---- a/net/core/page_pool_priv.h
-+++ b/net/core/page_pool_priv.h
-@@ -32,6 +32,8 @@ void page_pool_set_pp_info(struct page_pool *pool, netmem_ref netmem);
- void page_pool_clear_pp_info(netmem_ref netmem);
- int page_pool_check_memory_provider(struct net_device *dev,
- 				    struct netdev_rx_queue *rxq);
-+/* For memory providers that fall back to page_pool's own pages */
-+netmem_ref __page_pool_alloc_netmems_slow(struct page_pool *pool, gfp_t gfp);
- #else
- static inline void page_pool_set_pp_info(struct page_pool *pool,
- 					 netmem_ref netmem)
-diff --git a/net/core/page_pool.c b/net/core/page_pool.c
-index a3bdf1ded3f00..54a22c72e4df4 100644
---- a/net/core/page_pool.c
-+++ b/net/core/page_pool.c
-@@ -608,8 +608,8 @@ static struct page *__page_pool_alloc_page_order(struct page_pool *pool,
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 040cff64381bf..eef6543c03810 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -2129,6 +2129,8 @@ static inline struct folio *virt_to_folio(const void *x)
+ void __folio_put(struct folio *folio);
+ 
+ void split_page(struct page *page, unsigned int order);
++int split_page_compound(struct page *page, unsigned int old_order,
++			unsigned int new_order);
+ void folio_copy(struct folio *dst, struct folio *src);
+ int folio_mc_copy(struct folio *dst, struct folio *src);
+ 
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c913c..c7cc8501d604e 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -3138,6 +3138,77 @@ void split_page(struct page *page, unsigned int order)
  }
+ EXPORT_SYMBOL_GPL(split_page);
  
- /* slow path */
--static noinline netmem_ref __page_pool_alloc_netmems_slow(struct page_pool *pool,
--							  gfp_t gfp)
-+noinline netmem_ref __page_pool_alloc_netmems_slow(struct page_pool *pool,
-+						   gfp_t gfp)
++/**
++ * split_page_compound() - split a page into compound pages of a lower order
++ * @page: the page to split
++ * @old_order: the current order of @page
++ * @new_order: the order of the resulting pages
++ *
++ * Unlike split_page(), which produces order-0 pages, this produces
++ * 1 << (@old_order - @new_order) compound pages, each with its own head.
++ * @page must not be compound, and the caller must hold the only reference to
++ * it: the block is frozen while the new heads are built.
++ *
++ * All pieces (including @page at index 0) are returned frozen, with a zero
++ * refcount. Publish each piece with page_ref_unfreeze(piece, 1) before
++ * handing it out: its release store orders the compound layout built here
++ * against anyone who then observes the refcount. A relaxed set_page_count()
++ * would not, and on a weakly ordered machine a PFN walker could see a live
++ * refcount on a head whose layout is not visible yet.
++ *
++ * Memcg-charged pages are rejected: the accounting helpers assume a split
++ * produces order-0 pages and would mis-attribute the new compound heads.
++ *
++ * Return: 0 on success, -EINVAL if @page cannot be split or if @new_order is
++ * larger than @old_order, -EBUSY if anyone but the caller holds a reference
++ * to it.
++ */
++int split_page_compound(struct page *page, unsigned int old_order,
++			unsigned int new_order)
++{
++	unsigned int i, step = 1U << new_order, nr = 1U << old_order;
++
++	if (WARN_ON_ONCE(PageCompound(page) || !page_count(page)))
++		return -EINVAL;
++
++	if (WARN_ON_ONCE(new_order > old_order))
++		return -EINVAL;
++
++	if (WARN_ON_ONCE(folio_memcg_charged(page_folio(page))))
++		return -EINVAL;
++
++	/*
++	 * Shape the new compound pages while the block is frozen, which is
++	 * the order __alloc_pages_noprof() itself uses: prep_new_page()
++	 * builds the page with a zero refcount and the set_page_refcounted()
++	 * that follows is what makes it visible.
++	 *
++	 * Freezing stops a speculative PFN walker from resolving a compound
++	 * page that is only half built: get_page_unless_zero() fails for as
++	 * long as the layout below is being written.
++	 *
++	 * A failed freeze means that someone, in practice only the hwpoison
++	 * code, holds a speculative reference. That is not a bug, so return
++	 * -EBUSY without a warning and let the caller fall back.
++	 */
++	if (!page_ref_freeze(page, 1))
++		return -EBUSY;
++
++	if (new_order < old_order) {
++		split_page_owner(page, old_order, new_order);
++		pgalloc_tag_split(page_folio(page), old_order, new_order);
++	}
++
++	/* Subpages of a non-compound block are already order-0 pages. */
++	if (!new_order)
++		return 0;
++
++	for (i = 0; i < nr; i += step)
++		prep_compound_page(page + i, new_order);
++
++	return 0;
++}
++
+ int __isolate_free_page(struct page *page, unsigned int order)
  {
- 	const int bulk = PP_ALLOC_CACHE_REFILL;
- 	unsigned int pp_order = pool->p.order;
-@@ -771,7 +771,8 @@ static void page_pool_return_netmem(struct page_pool *pool, netmem_ref netmem)
- 	put = true;
- 	if (static_branch_unlikely(&page_pool_mem_providers) && pool->mp_ops)
- 		put = pool->mp_ops->release_netmem(pool, netmem);
--	else
-+	/* Also a page a provider hands back: unmap it if page_pool mapped it */
-+	if (put)
- 		__page_pool_release_netmem_dma(pool, netmem);
- 
- 	/* This may be the last page returned, releasing the pool, so
+ 	struct zone *zone = page_zone(page);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
