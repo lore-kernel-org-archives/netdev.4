@@ -1,96 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079775;
-	b=GbPlutdczZzUfrG/+rePT541Jfu56tfmvfzQowrzKxkSyyR306//h0qoZp6CaDtK/b7K
-	 WpPQ7H5kxZjb/AN4Zml140BnuY5ecMRKuw+HcjNms2bhmNm7DkZihYk6dN/8MxjFiRp7j
-	 A87ubWZs5O9onznGm3oenuEX4/6SSLXfV0/6ZJH8YqlELQgmHv87Kxbc65TkgKCqrzuh0
-	 eybtiDMc7/dzYDQyaqSbnMMHkJ4u0e04sjU9bvOYj+c/h9E/67+eyhgTclOIkmWF9uOVn
-	 tFZp2E5pkVH3C0o0Q2mjmZW/0w52DTI6SKvE4pTkTE5mPMEO76Ev/Xe04Ro9X8ym5+w==
+	t=1797079911;
+	b=m1MqTGzn7kZojaW8CbErU6SV1yRt7zA77dqZG4U7EWUKgwtYobQJOAnJMKSN6qDg4snj
+	 bJqjHXYxr1AWnp0cZ31ln2tRSwAcSyer1wwoUYp0xjawIItadcaljXdUq97bRuTxIuQDZ
+	 6ahrmsAugLXLZ9kuJ/6GayLNMEmKrRmb9owp5muON+JUtwXPBhK9faaZXP3ll1xQFZD4m
+	 mGn3AgKZH3vjddG7UhsnsyRrHy18jUBK+QeHEvmCaLGSXIKdx2PizXctbCfelLNWRYWLb
+	 LfW4QUAP8aWRr0Kedur883cnHu8ruvPG9o9PhqVq2s8kNbxZJ0Bc5YvvkyiSpfbKdzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079775;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7I4PhptZfklTsQzzfyQzkWv1WDArl/+gs3cLPBuFVSU=;
-	b=Udg212gfi/p9Eftc9om+kTGcTCba/aYjdhaPm0X86wjoQCet7knWdBLLeQgELrq9IKBm
-	 GJyC6OB4OwqRyTfNPh0aicUjfpQ3Tur5j9/9BGfS9HXEzl+VZqje1eIE2s0ic9UULza2U
-	 /Z9v17U6f6JyVWzQg4p0I9W/U8QYkHZI/oiHQzTj10gP8QLj8O1WsWb5QX35UqOeKzQYH
-	 z4+4U6X1IJ3qJMmQ4c6qaeYO2OdgLYe4ttv7xII7dnIyWxiEcy1FJVnwjmie+Q3Jh7ANL
-	 JVjehbGnZQaSsQOZuEJVJyuV3K4ItDESqjx/M1GmZKshe9gXE/org8bgE0xEzo0KZTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079911;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=W4cI/hFTvK36dvcuA92ibWj58/l77mKfqSuHGL2KgkA=;
+	b=xL6kKSFbo+q+C6CseDTZJPXpI8EaBT0rjBzbtZNIIWflYYZgn14/lij5zxPXROsinDvs
+	 4dwCsrrePWE1TZcTkhsS6lrSMOn15tuZA/h3Vo320AFM+E1duApOHTqbZiZsEMuKdpCCb
+	 va5rDPHbtycAMAGGRLVsgxCF/GhxfHLz3fHE0ALojmhGJP8ObFfDmHKYgNBUyZCIeLk8c
+	 Q070nGMCmCJHeOoAcNRr8xKO6zE+qUi28vZFLKSbJz9qymLPQkFRVFI8SRBulbz6prDIL
+	 nX7MnAM0Qip44b/n5yiR5MyNZrtCjDDWrsYrgJyTy73oTZqfEbTilAR99qh4LhGMEyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RV69PXR;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=nCcBLtRT;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB59D606A68D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 12:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB59D606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2FD606A31D;
+	Sat, 12 Dec 2026 12:51:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A2FD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RV69PXR
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55ee895fc8so51101766b.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 04:49:34 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=nCcBLtRT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797079773; x=1797684573; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7I4PhptZfklTsQzzfyQzkWv1WDArl/+gs3cLPBuFVSU=;
-        b=0RV69PXRKIMzUBU0FMQoDyME4oSoFuFEPCKlfHnVxm4ktqbYis09kBS6lebUlUIDqm
-         yKTLZxW8Q9gCv8gLKYiy+/IMfybCrNOa7mt+7+puNCa91XaWzhy9rVKRWHQD9NvKqIVl
-         ieDIw+d8t4pSI1zRbN4v17VFAEQPxgdAj80fVvF7q/WPc+OKgmJG5KixSNcksLlSoVji
-         9wU6mAbkZdVC8X6JX+LSRtVoLlqLGgXHHZhw8kbRES1acRvYpnaNZDTsfkVOAB+D+twy
-         HvngKaw+pKNfAxzkfv3LsXBW+/lCH0Fcuh2MHwj66T5e6VGem15h4RlpA4ZWu9WdyOt6
-         gfeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797079773; x=1797684573;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7I4PhptZfklTsQzzfyQzkWv1WDArl/+gs3cLPBuFVSU=;
-        b=IgmogTk3xb7BnOhljuScoPerEvJxNuKMx0o3WiZOrFEB5kSbk3EnKud1ZqkQUtnsZI
-         ABOKZDlGBXaLC4+dI3mF3VmwvHxWOk/6T9GwVc6/aQGstQXLe6jnutJT/2Ie8bg6Tuy8
-         2H2K7xIelRu97XBSOGb8a/C6z5SXOe6Iz8lCa3fUSp+jhx1fSP1DwFmQvwzgbbIKS3AG
-         CkagFQykCN2OGhCTtKdAqdspcHRDhgrUwBujBDGw8XOUeDNzE3kMEUqNjWDbbKn9BtHH
-         EQ8hYkCDCGY2DxFW8qf3sjLqKE3Rw1gb9MvV+HV3qvZM1BldVvQdBMkJS5bjwRKAtRK4
-         eKzg==
-X-Gm-Message-State: AB4q+uE7WLru3MleR/TMSP9PDgUsHwRejdr9qxJAeQStTjJ1K8Tcgj1g
-	gJEs88EY2pnm2tZ8A/LFLqqtixPcAfV3kCscos5cDC+sRCM1pPaBQ+gG
-X-Gm-Gg: AZFdTZeBVvhzZw+yTzJybNktU1mY1j43GfLC+7tWDKxcVQOvxl9YeLwmRG4AuXdjY2s
-	NDtNFzOU+ONaFR2XkMYbVFZJ/t54qdPndZxyt/+G5Ov0Okj3lw5LUsgXjK4jP4V3SKdA1Fvj1IZ
-	7oOfZBH8Me2J2M0zWfUcQGfwDa+NZsuFnZF+vNSSqb533Ttj7At16b9DJUi3FnD5o8GvsiXntzB
-	TM8HEzRJlJ5h72OpPl6RBetHUJBDdLkEszKxluiBmalBCa6RZPrRIyntvnfYboNy5YEX6FZGEoI
-	GovMb9XQAMcYOu6JlQ5WXqGtuStQ9aziKCYNEpmGdgi2MN9Af8QJ1/sWPTNfd08Z4vRyDEw6XFR
-	x2jCh59qz1JXDJH63ZAmP0DB94weyop4wew5xQNnh/jssCyp2azi28cmZeKY52elxZ8lGqymeVo
-	rHGJeANV0MH3NVvCeJvMg7puOZcarf8jAl6YUiEo4oNv8ocItmwMRO19+lYu/vGTYYT6HjO6fB0
-	3X381wglCACatBILS2j1t/NWrFPbW2VHVDCXnoZnrzko+X4d6Nm3KBjogQGM6z0EtwguJq/NP38
-	M0M9zcaD5/oZh369yPBUZOgt5l0=
-X-Received: by 2002:a17:907:3d92:b0:c55:9f2c:c345 with SMTP id a640c23a62f3a-c55f384aaa2mr56917066b.19.1797079773036;
-        Sat, 12 Dec 2026 04:49:33 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950064sm194601366b.27.2026.12.12.04.49.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:49:32 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: netdev@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	devicetree@vger.kernel.org,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH net-next v3 2/2] net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
-Date: Sat, 12 Dec 2026 13:49:30 +0100
-Message-ID: <20261212124931.1492703-1-wafgo01@gmail.com>
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=W4cI/hFTvK36dvcuA92ibWj58/l77mKfqSuHGL2KgkA=;
+  b=nCcBLtRTZmzMLccA/zBDv3I+mV9WVH3+OxeLC7iuh9FztHl8kM1aCD2p
+   tEO1FQI0096QxHgiA4gdlOIh9Y2unlrY7xgYezD+eb9WiHw9M7E53H80o
+   sbY7XGnAYaCn11xwTpFrc6mdf2QjOoxhkERiL0fhQLSOOVKBo1KB9UwSN
+   I=;
+X-CSE-ConnectionGUID: /2Hl5wniQfS85OrI87Trgg==
+X-CSE-MsgGUID: LF7EXeX8QuehPXx3doqJWQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=yifei.sun@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,96,1794870000"; 
+   d="scan'208";a="310185427"
+Received: from 193.186.140.88.rev.sfr.net (HELO macbook.tail650e82.ts.net) ([88.140.186.193])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:51:40 +0100
+From: Yifei Sun <yifei.sun@inria.fr>
+To: netdev@vger.kernel.org
+Cc: Yifei Sun <yifei.sun@inria.fr>,
+	idosch@nvidia.com,
+	dsahern@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next v3] selftests: net: test IPv4 and IPv6 nexthop fallback
+Date: Sat, 12 Dec 2026 13:51:27 +0100
+Message-ID: <20261212125127.43075-1-yifei.sun@inria.fr>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-260479@kernel.org>
-References: <20261209080642.24787-1-wafgo01@gmail.com> <20261209080642.24787-3-wafgo01@gmail.com> <sashiko-outbox-260479@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,22 +74,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I took all 7 points for v4:
+Check that a lookup bound to dummy0 selects the preferred route, while
+one bound to dummy1 falls back to another route in the same trie leaf.
+Cover both a shorter prefix and a higher metric for the same prefix.
+Run the same checks with legacy nexthops and for IPv6.
 
-- sysport_dma_stop() returns -ETIMEDOUT. If the DMA does not stop, open
-  and stop do not free the rings and leak them. hw_init() and probe
-  return the error.
-- RX: if no new buffer can be allocated, the old buffer is posted again
-  with sysport_rx_post(), so the descriptor status is cleared.
-- RDMA_PINDEX is read with readl(), dma_rmb() is gone.
-- sysport_umac_reset() masks CMD_SW_RESET and reads UMAC_CMD back before
-  the delay. The TOPCTRL flush is read back too.
-- sysport_stop() calls netif_tx_disable() after napi_disable() of the TX
-  NAPI, and probe stops the queue before register_netdev().
-- The stats use u64_stats_t.
-- Kconfig help names the SYSTEMPORT driver.
+Signed-off-by: Yifei Sun <yifei.sun@inria.fr>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+---
+v3: Rebased onto net-next and fixed subject wording.
+v2: https://lore.kernel.org/netdev/20261126162538.2509994-2-yifei.sun@inria.fr/
+v1: https://lore.kernel.org/netdev/20261121182031.36626-2-yifei.sun@inria.fr/
 
-Wadim
+ tools/testing/selftests/net/fib_tests.sh | 92 ++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+
+diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
+index e211ea5a945e..84d7b5cd15ea 100755
+--- a/tools/testing/selftests/net/fib_tests.sh
++++ b/tools/testing/selftests/net/fib_tests.sh
+@@ -14,6 +14,8 @@ TESTS="unregister down carrier nexthop suppress ipv6_notify ipv4_notify \
+        ipv4_mpath_list ipv6_mpath_list ipv4_mpath_balance ipv6_mpath_balance \
+        ipv4_mpath_balance_preferred ipv4_mpath_oif ipv4_mpath_oif_nh \
+        ipv4_mpath_oif_vrf ipv6_mpath_oif ipv6_mpath_oif_nh ipv6_mpath_oif_vrf \
++       ipv4_oif_fallback ipv4_oif_fallback_nh ipv6_oif_fallback \
++       ipv6_oif_fallback_nh \
+        ipv6_saddr_vrf fib6_ra_to_static fib6_temp_addr_renewal"
+ 
+ VERBOSE=0
+@@ -3228,6 +3230,92 @@ ipv6_mpath_oif_vrf_test()
+ 	cleanup
+ }
+ 
++check_oif_fallback()
++{
++	local dst=$1 dev=$2 prefix=$3 metric=$4
++	local out
++
++	out=$($IP -o route get fibmatch "$dst" oif "$dev") || return 1
++	[[ $out == "$prefix "* && " $out " == *" metric $metric "* ]]
++}
++
++oif_fallback_test_common()
++{
++	local family=$1 mode=$2
++	local addr gw1 gw2 dst longer shorter
++	local -a nh1 nh2
++
++	echo
++	echo "IPv$family output interface fallback ($mode nexthops)"
++
++	if [ "$family" = 4 ]; then
++		addr=192.0.2.1/24
++		gw1=198.51.100.2
++		gw2=192.0.2.2
++		dst=203.0.113.1
++		longer=203.0.113.0/25
++		shorter=203.0.113.0/24
++	else
++		addr=2001:db8:2::1/64
++		gw1=2001:db8:1::2
++		gw2=2001:db8:2::2
++		dst=2001:db8:10::1
++		longer=2001:db8:10::/64
++		shorter=2001:db8:10::/48
++	fi
++
++	setup
++	set -e
++	$IP link add dummy1 up type dummy
++	$IP address add "$addr" dev dummy1
++
++	nh1=(via "$gw1" dev dummy0)
++	nh2=(via "$gw2" dev dummy1)
++	if [ "$mode" = object ]; then
++		$IP nexthop add id 1 "${nh1[@]}"
++		$IP nexthop add id 2 "${nh2[@]}"
++		nh1=(nhid 1)
++		nh2=(nhid 2)
++	fi
++
++	$IP route add "$longer" "${nh1[@]}" metric 100
++	$IP route add "$shorter" "${nh2[@]}" metric 100
++	set +e
++
++	check_oif_fallback "$dst" dummy0 "$longer" 100
++	log_test $? 0 "Lookup on the preferred route's device"
++	check_oif_fallback "$dst" dummy1 "$shorter" 100
++	log_test $? 0 "Fallback to the shorter prefix"
++
++	set -e
++	$IP route add "$longer" "${nh2[@]}" metric 200
++	set +e
++	check_oif_fallback "$dst" dummy1 "$longer" 200
++	log_test $? 0 "Fallback to the higher metric for the same prefix"
++
++	cleanup
++}
++
++ipv4_oif_fallback_test()
++{
++	oif_fallback_test_common 4 legacy
++}
++
++ipv4_oif_fallback_nh_test()
++{
++	oif_fallback_test_common 4 object
++}
++
++ipv6_oif_fallback_test()
++{
++	oif_fallback_test_common 6 legacy
++}
++
++ipv6_oif_fallback_nh_test()
++{
++	oif_fallback_test_common 6 object
++}
++
+ ipv6_saddr_vrf_check()
+ {
+ 	local saddr="$1"
+@@ -3364,6 +3452,10 @@ do
+ 	ipv6_mpath_oif)			ipv6_mpath_oif_test;;
+ 	ipv6_mpath_oif_nh)		ipv6_mpath_oif_nh_test;;
+ 	ipv6_mpath_oif_vrf)		ipv6_mpath_oif_vrf_test;;
++	ipv4_oif_fallback)		ipv4_oif_fallback_test;;
++	ipv4_oif_fallback_nh)		ipv4_oif_fallback_nh_test;;
++	ipv6_oif_fallback)		ipv6_oif_fallback_test;;
++	ipv6_oif_fallback_nh)		ipv6_oif_fallback_nh_test;;
+ 	ipv6_saddr_vrf)			ipv6_saddr_vrf_test;;
+ 	fib6_ra_to_static)		fib6_ra_to_static;;
+ 	fib6_temp_addr_renewal)		fib6_temp_addr_renewal;;
+
+base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
+-- 
+2.56.1
+
