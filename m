@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797101064;
-	b=dU9WLzUUdQh1Vi/wEvGuCtHzfeZqx8axW6v+rEXcpcONSDuJ1E0E/9pKrxn+yOIDabWF
-	 Nz/ZblRTGsWvx63h2fXhV4anudfM3Uk1PPGhRj40/fsBbQswen/WiqNeT8qYW2aJE1Gzg
-	 BJN1gCFjbZajFu8JbSaRIOuhiVDLqt28FBl2z628wIP40z3C271nVXtXSCLbH2NBc8pqk
-	 LWclRqIaaANnRxQceDN6vXqAHRNrDBWxnSXROkB+e1oN1WhwEnv6C/2e4yM7sjO3lehxY
-	 YnLweGcwKk/H+APYMi4+IrfKSnnJQfpCbuMiypiGHXkpNJ8kAy9dfAQmCrhcsHXLhvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797101064;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Ri4Duzdp/sFdDJLNb3n2su39v6mu3Vr5vSnXF2hr/WQ=;
-	b=pNZBPwhP+RsMG5zWKHh/ZPsfChec6vitH6PLDbdKN2Z65ZbHZHpJg4aIxY1lOUNy94l7
-	 QL3dMRftxm7gjqYRJj3VvvUxfOctZtP7Gx8nBgBt6MZn8wmfIP3RxNnrLrKeKazyaewqX
-	 pxUf6jKlVy5xIIqtunBBbl47fNHG3yNJBFC6SfcJefrrfcTKwRUlk7/BSRxJu/M359PI7
-	 8z73+1xcwOKP5a0vGHF2pybq2K18WkA+35uUwiisgFPUnOlbNfw54ZkV+wcJ72kxAbR6H
-	 8SaRQqf2e0+p/Mcks3FgyUND9mUtQD1GA6CrkXLrOyz0p01GsmZWFmkABFMDVeceChw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aejJJUtS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797102478;
+	b=mo40hW3grRrfHxu1l9Mv9cwqA4BYpR9R/04ZTMXnVUbGW8J3DNz+XprsabrIzn59/JlJ
+	 7xX82QKE4uh/yB07o8Tjsc0pynGERLFhK4XYA24eeUUn7I0i/rlEkJ4YNPl1fmkO1EfFW
+	 dr7XCgaNGlDZ7IStp8r0u1cbAbgn6R45IKgaKQOVrUUSlgMmb3gRR2Xb2cRWYKdnp4aQo
+	 jeAOBpsocB5FwVh3v/jq3EJCKMn9UMSVIKYMeaez6ME12GAM/WXpSOCRmBGRBR0+X+uoa
+	 ynZtsBLugXrC6ro/ufYAuoYTsXdwPeYjUCgX1kUucZJIOMFu6c22krIxC7JzLojDlaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797102478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
+	b=SAULYuQGVVE/dT7/b7zNL3UAbmXuIIopE3XVS52kw5la2JlUGooZWK2Ojp2fT9vl30jN
+	 j2MfD6MZVR6400REPBHi/o129ohLtoAngj9TRE/JmO21bwihSMBoE3yQ6xTAmDqOSnxOX
+	 EhTMavTiMK/ABshqzjE3UfKqF3Sw1gWv5dlCoRbq4ZKESaxQhsxG5z1HBM+0ya+DeU/Ie
+	 XAcFSti3ZkC9KelFJivt70YH0Eq26iO8einE4+bV9YN0XJdxgzCVn6by9PyGq2yWYzdnt
+	 99Mj3XmhLwI1xMS6oL6RhsOEALl00B+3HT+PlSlpqOJBUPZH2LGu5tTCbXT5LNz/sQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utp4wBaA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0D7606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2458606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 19:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2458606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aejJJUtS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB1F1F00936;
-	Sat, 12 Dec 2026 18:44:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797101064;
-	bh=Ri4Duzdp/sFdDJLNb3n2su39v6mu3Vr5vSnXF2hr/WQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=aejJJUtSbaIL2zmwG4S3zuza5GUv8NGGPCWjyKhRaOrutk6apcyLggGSMBhYRjQrd
-	 BP8I09j6Hq7z6xb3dVEq02w21UcPPYyKm4vMwqtVcZZGy1+cGFAGpIxRBvnYkO5IT1
-	 FpuUOKTxCIeSnsy+VQJ+boZ1Pk+So/ahRzZc6IDaTxc5aKOK2CReNoYwlnEl7U4tZP
-	 j+HzPwGMXeqf3wE1HKJr1ChttFhZN+EtxqrSm0EQASAybMDK2k/ZwkvOQZ4yE8RzUH
-	 CW0OdCq20Sb/m7isHHIfwS7yb3pI7xoxWYhCDMSeG2X3iPsLuQ60phat3oNEn+x9ri
-	 FRvifWUxn0txg==
-Message-ID: <656e1a7a-8a44-443b-a851-a4acf96a5bad@kernel.org>
-Date: Sat, 12 Dec 2026 11:44:23 -0700
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utp4wBaA
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so2424588d50.2
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 11:07:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797102477; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f1oJ3EWqShFVtI5djXgQV0gpXyY9w3gaJbL9jMGuCAubWdSPOyiTLW6AwHA4hXIiNm
+         NakQS1gzAOgdEiosh6LG/E7Kd6TzwgUkK6EbCZxm3PGWZ/VL+KbJmZTbLY2aIFLYnj6O
+         WWnHm6ML8CrH2+nPexwBbSD2War1z3TBqiYU1wOOQHSjclDN+LC5KDfd4Vcj3hp5/tsd
+         kGrIb3uXYxyGbfgnuEp9hY6IHYMvwtB0VJNyBz+fVCwfM/uwPqhDX6/Wk460DusYgTAj
+         o6wkxFRa9FM4mAOVV0RSrRx9Mk6tUuOtA87Dlnkrqp5f9CRDAR9bGfaXELOpaZB/7Tje
+         lXkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
+        fh=+FeMkRgY2CxpF/DtahIvavEcug5y/xtEIVr5a2bgpvQ=;
+        b=rPe71wxYw4DiAQzvYQieJ7V2q1hbJyTBpVTM1tAq/a0rUQ/8cpT+j7VWKbBQuvoXLb
+         y5sjzxt28sEyK1VHL4Y2PEfiIlacvKezO6gLPdbUYO5CJny585ef7xizfebjr0aECpYa
+         hUXTOWMriJT9it7yrjr+fL5C0Kz7Ap4bfZl4PaLTG9X5rOrBPRkSquWdtDfFyv5byex1
+         aq+MFpiX5PUl9QR7vCuthUXeR7iYl0YqPzGKgBUWvrxgLI4xPfI/5u6zZkePqZ04Gpzz
+         kE4V56OKvLYFhB4miiTdp/9IvVJS69aRGS/jUJfqq2kE10tdmU5P4QmUeQOqz8KxWZCv
+         qKmQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797102477; x=1797707277; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
+        b=utp4wBaAxmbodkvFKm9WAKPSKycBqj9qCZD31r/0XwDJ51CKU9JD5x8W/ujBiL4yd1
+         CJWe8UED+zME2ARDiYp+/2nMfy7AVvpR5dzKfyB/hZfLtU9YP5jMd+rrun26gfZESL9q
+         rb83iz+5VCwjWdCFyUloc7KoCz3drZMwiixofW2cJMWBWpZ0z7U9noQqqkNDVtWp81q9
+         rbVEPHIuwzUyH01jlJ813cnh/EeK+YfBRCNnizJ89uqMagUeH+rWv6R7Ey0EGQCSzY4U
+         2Qa37HwemAKSFGySnyCVdfZaE4iitT9gxqrLhpSwmwPdE4Ozlocv+3RJz3PLJ1z2FutE
+         axig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797102477; x=1797707277;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TeNqCXIHVdGFOlt4Kf5SuIghtv9QNWeJQA0ydjElWv8=;
+        b=Ds3/R9f5V/r7zm0XzKtN6FBRE7H2s/1UtGhoZvZe8Y9IqLVPrl/IHfKv0jghN82iVd
+         x0FfIzJo5qmN/O/lqwMl1Gv1YCd0fPXslO6/aRWAsb2/QF7Lf2lR3cR8xzxlMkxpLAiY
+         Tyx/+HSaEP2uKrdbCtIOgJyMsyoJCUfDvh/BHxF12T64nN4kAeZDGuzNNEhg56LmcNeU
+         FImDtBiOgDVkXPqporilzFx37De6Csl6CMuJlB7+W4fMEHOTQnH0q8KCVjchuKD/pUJa
+         GiIme0L8eaq7OnjMnlzkI6kuyzMKAfPiWuJrfwb0jeUqIkUkl6ela7CVEyS28btKFhOv
+         /FOA==
+X-Forwarded-Encrypted: i=1; AL+hErGZ0jojYX8tRER78QV+BwAfHtt54esdZITUi/TQHdtnvcXahsnYH1jyrMxE1QWx593HqE+QAwE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwOBWOuz+qIo+7FX+EqgNxhTkWyAdT/13Mfz21zipZpp1js0Eh
+	AbrfGF/+Kv40pyqiXAq5bWgrsauMs0Xun7qZct9WBR0zWBt79ZQwt7siqqPrkIdKDwdbxzL7MCl
+	Cc85PzY2Cad2GiZrKIwnQ5zVPv4pAtDI=
+X-Gm-Gg: AZFdTZd68ixnoabnqXNg4BweZSWLHfZP4wT4QWVockqNEIadyEuY6IUXUWwBVTv5Dae
+	tPoFjZWvs6W9W85UDzPk0Mid0UApQE603SFY3/zpgdo3bIT6iRZLzsDFIMcX8yfdAi5ZNpXPKml
+	I9/XY1C6Do8RYWmg72zwh1LP3qdA7GHTOaPN8ZX0Q8oZWDxIJlQoDZEsvPNL5UosyQ3Nr3QZkOU
+	tKyHss5C+1efOZfl01c2Q8BGt1WM4gWFK3RQ4Hyweq9+0dru9PPClPaIgdwQzqxeBq2c5PeE2qq
+	NsUPx9OdbU5f9ZezvoDCXl25fGLnVTkcwxVxDW99DaLKHCRd9mv9GZoM/zDDJLM1VOyWtyssf75
+	TE2ZCLShUW9TapT5/spSTcs8SzivdinWXTHVoEMULjIr3xk8FVkYebHv8X1m8Cdry4g55IGql2w
+	==
+X-Received: by 2002:a05:690e:1306:b0:67d:ba39:f922 with SMTP id
+ 956f58d0204a3-68067ea9a14mr426031d50.105.1797102476928; Sat, 12 Dec 2026
+ 11:07:56 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,39 +104,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iproute2-next v2 1/1] ipmaddr: read link-layer multicast
- addresses via netlink
-Content-Language: en-US
-To: Yuyang Huang <yuyanghuang@google.com>
-Cc: netdev@vger.kernel.org
-References: <20261201030417.49274-1-yuyanghuang@google.com>
- <20261201030417.49274-2-yuyanghuang@google.com>
-From: David Ahern <dsahern@kernel.org>
-In-Reply-To: <20261201030417.49274-2-yuyanghuang@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <c445d2af-893b-4249-ae28-765837afb33f@yahoo.com> <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
+In-Reply-To: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
+From: Gustavo Foletto Mora <gusfmora@gmail.com>
+Date: Sat, 12 Dec 2026 16:07:45 -0300
+X-Gm-Features: Aa3M54oVdQ83Pf7RU5McfLgcnxTKRabhnWaHGaHN3aE5WbqIkoCp3AAarkLdNS0
+Message-ID: <CAK+kzgxo+JOek+W7RAyprDLQBCe-z4tOcBLqi+zN+xJi53f0Qg@mail.gmail.com>
+Subject: Re: [PATCH net-next v23 07/15] net: dsa: realtek: rtl8365mb: add VLAN
+ 4k/IVL for family D
+To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, 
+	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com, 
+	linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	alvin.sipraga@analog.com, kuncy7@gmail.com, fabianotassotti@gmail.com, 
+	gabonpivovich@gmail.com, contact@c127.dev, o.rempel@pengutronix.de
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/30/26 9:04 PM, Yuyang Huang wrote:
-> "ip maddr show" gets the IPv4 and IPv6 entries from RTM_GETMULTICAST
-> dumps but still parses /proc/net/dev_mcast for the link-layer ones.
-> The kernel now also dumps the device multicast list (dev->mc) for
-> RTM_GETMULTICAST requests with ifa_family AF_PACKET, so use it for
-> those too.
-> 
-> The dump carries every column of /proc/net/dev_mcast: IFA_MULTICAST is
-> the address, IFA_MC_USERS the reference count and IFA_F_GLOBAL in
-> IFA_FLAGS the "static" column, set for entries added explicitly, e.g.
-> by "ip maddr add". The output does not change.
-> 
-> Older kernels reject the AF_PACKET dump with EOPNOTSUPP, in which case
-> /proc/net/dev_mcast is parsed as before.
-> 
-> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
-> ---
->  ip/ipmaddr.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
+On Sat, 12 Dec 2026 at 12:31, Mieczyslaw Nalewaj <namiltd@yahoo.com> wrote:
+> The hardware structure of 4K VLAN table entries has changed between
+> silicon families. [...]
 
+Tested on a TP-Link EX511 v2 (RTL8367S-VB, CPU port 6 over SGMII at 1G
+to an IPQ5018), with v23 applied to OpenWrt's 6.18.44, loopback cables
+between user ports and hosts in network namespaces on the board. All 68
+tests passed.
 
-applied to iproute2-next
+With VLAN filtering on, hosts are learned with their VID (IVL); with it
+off, with VID 0 (SVL). Live vlan_filtering toggles in both directions
+took 30-50 ms, and the LUT read back right after each toggle had no row
+left under the old key. A VLAN emptied while filtering was learned
+without a VID once filtering was off. The error paths were not
+exercised.
+
+Full results:
+https://github.com/gusfm/ex511-hwtest/blob/177154d89735290a69ec615484020fe3bb603f98/results/v23/results.md
+
+Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
