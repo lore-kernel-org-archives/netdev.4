@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097356;
-	b=jAeJhcIUgA3bccIyVYO+63eD4ndPBLBW5fkXM9leBC3x3x8Se2ZIYLL7G+yMyEgRzzut
-	 Cf3iK2rik+iuSA3XhZT06LGtBOfuPRTql5agQQQ8pg+yhQSBkek9zEyyVK4W8PupNkIFu
-	 wUFLw2y+edZbsInSnh9HpbA9vhQV99ACtSmHKtBZSAlUKus83oXaarK59ZrGsJMbEBoc0
-	 GvgWsYvdfUzoB/fX3dnckedxTir0fulbLgCzTAuQd6bWXuwPdEqDOW6lzvfipGp/8YTrn
-	 eZKUW/g4Hh6fR+ykXi9NHul/f6od7fFb85wDPySytTK5xIDcpXFZ5QtV9V8l5ZzzNyQ==
+	t=1797097361;
+	b=Q7DYDGiAznv5blDZf7SnTJv6TZBpfCgmTngEt32Z06UtwnlceqezTV4opKdXM15eVjUd
+	 P+GzXImw+7l6OwcyGSfFIdSeQxJ1dhauCTGQyCMtRez00dpnMEwaoazGq5wZXo8oPzjvj
+	 0yJQctsXdUa9qswtx53UjSZBUSMBBvjUZNK16cwsQGUkf1iRvWFmQ+Iwur5g30Z3ztRnd
+	 1dOzx/2va06TXB/pE+e2lesPt8jFsqbcHPrU7hny3WwnUS49rlkgsXxbVGFxBnpJPVLaB
+	 28i61xXJUrwVT876BDC6DnkaMp4IFeQZ/rqzulQsLU6cbPqsy+4e0VL6FgaffS/g9Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097361;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wk6BIKR717jeumkuVamqMPOp5ukRx4Oei4zxjeL6vaA=;
-	b=eyPwNizbpVTnMxmCqiP54wumdWpHOMgT/CQ1VGeGJZ7pte8uFQWpWgFubRTQ26RrTMLU
-	 DoGnUoaIs5wOq0IJ1UV1jxagBM0Fp1Wwfh+yePVEYndbOKK6ASQ/05Nfb0DBxG51UDb84
-	 TSJOp3GrAONgJgi36IVhP6KJIesNRG9FrD6VevKcPwiM/AVrkCFKrbnnQhg2e0wR09rbz
-	 RLbUZELFcc6veISU9ViE5uYuZ9k1YuyE2HhfLyRgcpXxJmoP4nkr8NkYw5o5Xtqjs1QyR
-	 a2VCeFdMyxDbOEKer/4UM9EuH1d8UThehkXSiuN/+vVr7jPEGqXfU4MBFt98ZMc8csQ==
+	bh=bN0qlouLcrIjU4kWUBzm/kOFIDTC10XMUx+kcJjMCQs=;
+	b=LJaku6kjhQdun2MKPKP9vWnKKBLjQBhytVHRhgOcWTDtcyTo1oKX9Km1SZ9zSmJHGHJ0
+	 rb0QrNlLdlar2SnYQqI+JCiF2KRDkj2YOe5ErClGATIfJxWq7SM7UvB0QYT/+AMjquHac
+	 owWZzlgNKBeg99Lbk/CRHGls7ukvHTMtUl3ktq8Ls89na/fG4rxuJn6n0M6aLAb6iELts
+	 qv9d9BMzhpJMwji0sJyRIi6pTQbK6xZKEfQ5YD3XJtUFjWtl5cfMBMv0KWA4yQ3KTD7jC
+	 VomPA/4OAeernBDno5OcgvxFktEM048n102BNMUk+M0raLsg8i2/cgFraNL8TBM/4pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hpJ/668K";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbAlfr1r;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF10606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF10606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA93F606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA93F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hpJ/668K
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f01f296937so16746895ad.3
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 09:42:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbAlfr1r
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f47b6d9f93so14018465ad.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 09:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097355; x=1797702155; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797097360; x=1797702160; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wk6BIKR717jeumkuVamqMPOp5ukRx4Oei4zxjeL6vaA=;
-        b=hpJ/668KPQfSpGgQr1l0+Qt2UwNI+0Edt7a44+bljiJcVnZimIwThYqrRFY5t9vpIe
-         +0CTQRdBPBOSbtvLL3asl2KT5fqFhFTzgWIf9xJ0+nmZE53UELdR5L/e18fqczQ000pL
-         z4+3+c4T4qH+NxS67dldjYfo3NLEctgAswIGhvrEovvXZeSp2b4IWepvn+lI+glkicMv
-         dIc7BcOBZUq5XuOB5TbNMU8YrrFQt8Mt7Nad0mmBmEsUPAqw/dRqN+hb2mUok20T4aBO
-         klIr0qZxzsGrpthqxvggYs9IMCCYsDgAn2aMpEBt1Nt5PmVXDSaE02vuGBdZYVTMcEO8
-         HlSQ==
+        bh=bN0qlouLcrIjU4kWUBzm/kOFIDTC10XMUx+kcJjMCQs=;
+        b=AbAlfr1rKM8ed93bB8xlLblXdRbLaI8sQX8pmdrG8Ct2YJe3TscwB7joBnwy9vQcoM
+         5pnJLM8B8n/l/UhUStM0wEdDkGKX/3qVyb2GDSrCOAk8sm/Xg0y9Ldv74QCmLBfcEomh
+         m/uBjnMoshalTuoHo39Bm4fAQbaLB5/yVgP4b1pyR+ehJNQqeRKDPpqrxzPtf927r84t
+         ZR2ifKHFCjdIuMBxhx1q61tH1flPKVJPWKI/ZQQOAuCWPAfTp/MSukzgxqMS0RLPDG5c
+         EaWSZYdcoMT+Cal0BcuK4jZtuyPIUKwojy87bCPwCP/AI3njgKG4aA2CwJzFhEoDO4Wa
+         FwvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097355; x=1797702155;
+        d=1e100.net; s=20260707; t=1797097360; x=1797702160;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wk6BIKR717jeumkuVamqMPOp5ukRx4Oei4zxjeL6vaA=;
-        b=gqyJBO+z2v1EooncAXDWqBS40JWtf74Axx4NHBAP/8kYV+Sw5bz58HLOWOaysoq/rE
-         FwkJwZ07BblixhKe9uonmO2nqpZPbWrPv8wGD4EJ67sbSVYLHRBjBsnV50vIvBCn3k7+
-         o90FT4AGH382zLqdZ9yzubp2tfH3L0WLe/xfoR5DGZ1BUprD5obKOOxNY5V1eNaSD2Is
-         DdCcmC5/725tI+Ui8lW1pCKVr01N8xFXx0dacpPuaSN+KKoNfrlWp0y7xxQuIZoz7bcV
-         Dtrw2N6n9mCFpHjpJLfz+NMXOkqN11x/3N2/YlQI0QCCrhqS63NREE/5PE3Ey8zFT2uv
-         iXyA==
-X-Forwarded-Encrypted: i=1; AL+hErFJzis5fJrfQbUT1fv5jbui+u6aJS2F3dDmWkzdFPQMVCyq84IxElvVArfEn9Y+VhFuYqBBfT0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbQTBMnsNXceS+V6nrmLSJukMI8u2FB4qhSp3eKDSwmTHqSQL1
-	v0XpIrY3C1V7yj1GLiQv56JjH4Ecp/2RKyaN+G0iRZjtXD6OwjZQ8NY+NKai4pFP
-X-Gm-Gg: AZFdTZfOeLSsS5JH24C2wsjfF2JrrqPqCoLl1X1pypsxvGPL+AitiQs/POzKziL0Tj/
-	QSqBsN+FHG2062xlXgVbNQUIcp72LN7zlAQ1kV4k329ZOPArnvS14OSw3nEsnifDvTd6cJwZiBA
-	AKd/9d9++UPcMGkUk/9KcCL2rQIphGXVZNNa8F3JaeIZnIaM+merlls8YSd7z63uaUAWuQp67tx
-	IJzAx4RCqA0yIGSNpw31IV3s1qxk1nUE18Bw7N9Veo0Bh5jsZICRtDF+VdwipkxK8pFU+CT0M3z
-	rrL2qw9xiffQzGTp5OZxN7Rne1OtvJ3zGhR463kHDUmD2VKCNdfucBxsGaeuXUo7fEK/JjYg3lu
-	z2XkcGXgEFtxwqMd503H7+bEeniguey7ugOQMdrcE/RZ3poawjJrWiGfe3o6TBJOxPZ3HnwVYbr
-	2+lMHB02OFToSDy0E5qWseNQ+ImvfQU1CE9bIgv3svN0w6tZS75kQtt673Df1QlywmVjlF75EhJ
-	LBcYZLKyMHbQo8xsSWURgZpD3E6hPee/qgpJVEY3Owm32tAwwb0DBdni0rpGwbia+5hfb6d7Ew8
-	1uSMvp2Fdx4a7oNnGzb3CjdHuUIn6EPqC4Ntk/8eGJcejdhgp+f/ixxAVKFA66GfMTQtFi3xLA9
-	2lnY4r8Q2m4fYhAW55go+aiXe5YO/Vi64qDz9OMubfGKA9LammAVg6qk+8Q/6dw==
-X-Received: by 2002:a17:902:f606:b0:2ef:effd:4606 with SMTP id d9443c01a7336-2f49f38afcamr20502565ad.2.1797097354947;
-        Sat, 12 Dec 2026 09:42:34 -0800 (PST)
+        bh=bN0qlouLcrIjU4kWUBzm/kOFIDTC10XMUx+kcJjMCQs=;
+        b=xWKLZTN8hKoRr3zEtfkRio5vA6fN8ggW+a9XsBnvVeIGkXorZfLemQi1KpHR5eIKOR
+         r81zJXzohcNMPzNSkDMcDEenegefSvxCnf6Ukk8gZzJpHyLeXWXajH8VxacSXA7PL8fK
+         vfkxBXApV6httT0H5jpZSnisSwZjhjk098O6xj3C1asp47Mlv676+gVZ/8w5w8HbgJAv
+         ITDOLJn/a3II76twhUJe/6GM/065dFSBfw6ofxEs9N7cBEvz1tHqB6fKc7APSJOO7+Ba
+         bpsZQ++XixrBfneSnAuXn0dqGvw9boJmGIgaofCRiUe+evDttqTAmUpNsFCU+wL7E144
+         wdSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFSbdQVm8tUa2aIxHcfRcuPUAlXKB5+/sYfyvVlm9uZ+ve4F87uzBvS5mkI6dpe3jyD34ftzrA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzlWA7uirhW8pBXuVOnGSw67WPF30+22vBKxhim/yu2PlaVe7N
+	JhhVh3XnAblG3alFJyvgBCIxf/Pz1aZoyQTVoEoKNp0M6oTSmswab7mT
+X-Gm-Gg: AZFdTZeEtvcr8arnLPfWTVH/FtW3JWhlbxrA6G0Pu7dPzhxBdZyHg8AN1PEgokI/sXV
+	ePDbRHXEt1KTBd+siHyhAWpjnU/DZ/0MZ+h+s3BrvJdRJ79mFmTD0qoaa99T07Cp8ZCGOn/MQ0P
+	+NbQVH8JreHc/yjZkl+sGwbD/QBt8leS6JAz1HPMsjgTyvrgzvuC2X5oDW+5K2Zfy30HsSGIQXc
+	m2NAzZ31FA/mSolXSp8lzGG5BUorXg9UzmijrYzD/pyLaYt35y0qjj1xruhhzXlQm2/ikAQqk+K
+	aS3nVa9SBx0F+nKaljJ+/+lqHgtlVQgzFui9/8r6WddsT//81lSF+bflPEOuA9vNsJgI2m5xiaV
+	BVce/gW9dbfA6jqX9rxE0qwhkZCa49+4ztyDuZj/3dtUrqJnE9cXOdQa3DHnqowNZoNm09KmeoS
+	l33vc2TygZmXIzJ9fzS/hstjyw64tD7h5Dw58wT1xUOfBbeBikXO/ZeO3Ftx/C00a6DyOJW5JK0
+	6KYQh+q9PDCwKu17zdidCNYfS7rAFc5rxbD4tppzn+MVwykOV4W5ReTkzxRJWmJO0VQN+vtOqMV
+	92xGMMaEoYy5q1Khlpm9fGDkqcSJYjwaV6QYJpCG9RjOwciXfhBeaKNzD/8yllHD+LBVCLDlZ2L
+	iUItM6IJOzYTYxkLXCz/PxvIg5mltQp+veL5TZBh9sJdeWZDZdecGP+B5UXrbmw==
+X-Received: by 2002:a17:903:94c:b0:2ef:df75:337b with SMTP id d9443c01a7336-2f4a9770f4cmr10854425ad.48.1797097360235;
+        Sat, 12 Dec 2026 09:42:40 -0800 (PST)
 Received: from localhost.localdomain ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b7044fsm6224725ad.43.2026.12.12.09.42.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b7044fsm6224725ad.43.2026.12.12.09.42.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:42:34 -0800 (PST)
+        Sat, 12 Dec 2026 09:42:39 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: dhowells@redhat.com,
 	marc.dionne@auristor.com
@@ -90,9 +90,9 @@ Cc: davem@davemloft.net,
 	willemb@google.com,
 	netdev@vger.kernel.org,
 	linux-afs@lists.infradead.org
-Subject: [PATCH net RESEND 3/4] rxrpc: Fix leak of conn ref if a CHALLENGE is queued for an aborted conn
-Date: Sun, 13 Dec 2026 00:41:29 +0700
-Message-ID: <20261212174130.138-4-ihopenre@gmail.com>
+Subject: [PATCH net RESEND 4/4] rxrpc: Fix release of the ID of a client conn displaced from its bundle
+Date: Sun, 13 Dec 2026 00:41:30 +0700
+Message-ID: <20261212174130.138-5-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.3
 In-Reply-To: <20261212174130.138-1-ihopenre@gmail.com>
 References: <20261212174130.138-1-ihopenre@gmail.com>
@@ -107,57 +107,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rxrpc_post_challenge() takes a ref on the connection for the CHALLENGE
-packet that it queues and rxrpc_process_event() drops that ref after
-responding.  However, if the connection has been aborted by the time the
-work item runs, rxrpc_process_event() returns early without dropping the
-ref and the connection is never freed.
+rxrpc_unbundle_conn() releases a client connection's ID when the idle
+connection is discarded, but only if the connection still occupies its
+slot in the bundle.  If the connection could not be reused (for example
+because it was aborted) and rxrpc_add_conn_to_bundle() gave its slot to a
+new connection, the ID is only released when the last ref on the old
+connection is put.
 
-For a connection without security this always happens:
-none_validate_challenge() aborts the connection and the packet is then
-queued anyway, so a peer can leak a client connection by sending a single
-CHALLENGE packet.  The leaked connection keeps its ID, so if the bundle
-subsequently replaces it with a new connection, destroying the local
-endpoint hits:
+That ref may be held by a completed call that has not been cleaned up
+yet, so when the last socket using the local endpoint is closed,
+rxrpc_destroy_local() can find the ID still allocated:
 
-  rxrpc: AF_RXRPC: Leaked client conn ffff888002ce3800 {1}
+  rxrpc: AF_RXRPC: Leaked client conn ffff8880038c4000 {1}
   kernel BUG at net/rxrpc/conn_client.c:64!
   RIP: rxrpc_purge_client_connections
   Call Trace:
    rxrpc_destroy_local
    rxrpc_io_thread
 
-Fix this by dropping the ref in the aborted case too.
+Fix this by releasing the ID in rxrpc_unbundle_conn() for a displaced
+connection too.
 
 The bug was found and this fix was written and tested with the help of an
 AI coding assistant (Claude).
 
-Fixes: 5800b1cf3fd8 ("rxrpc: Allow CHALLENGEs to the passed to the app for a RESPONSE")
+Fixes: f06cb2918936 ("rxrpc: Make the set of connection IDs per local endpoint")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
- net/rxrpc/conn_event.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ net/rxrpc/conn_client.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
-index ba7dcf120bd6..2533227d8cfe 100644
---- a/net/rxrpc/conn_event.c
-+++ b/net/rxrpc/conn_event.c
-@@ -272,8 +272,14 @@ static int rxrpc_process_event(struct rxrpc_connection *conn,
- 	bool secured = false;
- 	int ret;
- 
--	if (conn->state == RXRPC_CONN_ABORTED)
-+	if (conn->state == RXRPC_CONN_ABORTED) {
-+		if (sp->hdr.type == RXRPC_PACKET_TYPE_CHALLENGE) {
-+			/* Drop the ref obtained by rxrpc_post_challenge(). */
-+			sp->chall.conn = NULL;
-+			rxrpc_put_connection(conn, rxrpc_conn_put_challenge_input);
-+		}
- 		return -ECONNABORTED;
-+	}
- 
- 	_enter("{%d},{%u,%%%u},", conn->debug_id, sp->hdr.type, sp->hdr.serial);
+diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
+index 48519f0de185..afdc148058ec 100644
+--- a/net/rxrpc/conn_client.c
++++ b/net/rxrpc/conn_client.c
+@@ -692,6 +692,13 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
+ 		rxrpc_put_client_connection_id(bundle->local, conn);
+ 		rxrpc_deactivate_bundle(bundle);
+ 		rxrpc_put_connection(conn, rxrpc_conn_put_unbundle);
++	} else {
++		/* The conn was displaced from the bundle by
++		 * rxrpc_add_conn_to_bundle(), but still has its ID.  Release
++		 * that now rather than when the last ref is put as a dead call
++		 * may hold a ref beyond the destruction of the local endpoint.
++		 */
++		rxrpc_put_client_connection_id(bundle->local, conn);
+ 	}
+ }
  
 -- 
 2.53.0
