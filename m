@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797117476;
-	b=Sd/7eTwpv7FhXrJmfmV3N23+iWYXNkjOOQ92r0qD7LDzYEcq9GAGp1bjpms6Y6GKR+kj
-	 3J7WqItIWnMkRyU9miYuLLif6TBBMVu/5qlXkkoJW7gQdnfWlZvp+scut/A+bl3Ub93tI
-	 agWFjg2OrUGSYPzoJfeS81WihvH0XNQHdTc4m2QqgzcSA/aqBRuM6aDMnh9jbGFlfLFUE
-	 181rWUUpc2ZjZwF2dhc26UJDKJsXBAp9CRIlozqyfwHgdZQcsdWe9wL6TJVcdkq8KoICn
-	 fDMHZa43HCoSesWJjb6Dvo2yC2lGtgcrgvmYELG+UOzuxcxK4iuFb1/nqiNRn/ApvRA==
+	t=1797117568;
+	b=UYZRgY3bnOMIE4A6ry22bAdHofs+uDPyS2qJm3FB92C8J3iLqhMrOOMMQoKbvby7ESHl
+	 wdhCI1FVGyLh+EeCBa0K+P2qRxnEAbSZthpSu8KsJVsHO4f8U9xmRECm0OFWTWpPhfMhZ
+	 5m3q9C+khoxqJJfaAz9E3hfm44i2vUcKd3vKG+NtLAItTIIvo1dGFWLzp460rc94yrJX1
+	 lANGYm65YGQBhyC0Qi9XecKAxHalJCK2F/w4bYglkp3bT/1AaN0iauuelxIfizCWC2Cb1
+	 ZSAk55oR0AH7wlIFQI5bO6p62wwmHfMs7K0yA0zoIANUmIhPnyCTUjnt6iu0XAhGCqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=05oi8PXlRC5K83uz2+q0p6rRj5CwWuMmG8Pw2OHlxY4=;
-	b=OtJwFjk5EuRkOCVFEJ2Bp8iRDnH3hvMwmLxUpA0NSPmr1LpeZ/IGD37kDCLOGxd4fWP7
-	 0trHTNPcdwiOB7f/hngai5HAHfD/SG3pK1+misWw0Qbl3kex47Yftn6SXogIdtnUNigHT
-	 92V81V8mPSZr+RCPAEWn5smKUL3cfX8GjnfSnjOmwRP/fKdeXLndpKiB9Zg49eqKdeUgv
-	 Fonz5yk8qw6SpqBmkXFzrMoRyiETs8dqc+rMfPF0bsK2BFKZWCy5BlX2oVqsrGUBPoQ5w
-	 QdZFM0MjqueWEi/p/Qo1v3C+IJn1nZg9FMGDTXr7mlyMw6bO9ObdvvRTgibrt3k9bhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117568;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wCsOmBS+jNlegXil0b15BSsgIx32T9cNBSVALQ73K0g=;
+	b=rwfmmtI9XIUfM65rRIFc+ZhPkRB4rcFyNag7PrTJvkw6ffsDZ3o18bEJQtwFpet5/fT2
+	 6II1F85COF/AL05TIgP2l1UQUu6Q1ImDzTB610EKnIVcqEBlRK5kzzYP1Bbi+OeD13P5A
+	 loIwO0n/7+Bvvuz8bKru5GCHnBkL1HuaRbkuM7943D8kNvX3kbWYi7Nlv652ulW+zMjNc
+	 ErsP60awQAhbtIsJDjw9EdHiJcd2RRw4I8Gfq1xR/ZoCK4b5M+BQVDV6V1D1rSqiEdG5x
+	 kRg8WxFHJHjPKLsdrR8ZYapwPJ+moC2/o1lGE5i1ghS75Coq34RZXYvNJUZmSgds5Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y9LN5yYi;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EW1WfXLC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF05D606A682
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 23:17:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF05D606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2E4606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 23:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y9LN5yYi
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso970649a91.3
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:17:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797117475; x=1797722275; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=05oi8PXlRC5K83uz2+q0p6rRj5CwWuMmG8Pw2OHlxY4=;
-        b=y9LN5yYi7v95ucparqoQ63LKTh6cnz8tw6d/xoCMkyyrtCDhQR349YSQhHmWlUe8OC
-         j5WwykkoQiH/VAoylawm+w+43B9k54VbYIYluOpcxg0ASopE9gEE8f0org6D9X5Phf7g
-         6ZSf0qU1Kq4ZJX2qBpSG4dJxojrGh9mjpdEdC9jCd4O3tEnJAkUjWLJaRBu7vb3cjKzC
-         Xn9S45ZPV9GlZOONSAfP+QEcjLDTxZ6M66z7jDVji9we+QN9aWYRDCS5VZ465sv5Dh8N
-         48ByaB+x+ai7J3Nt8RphKU3s12tOgRflMEmw55laM5bPiCxFtLGTwYZc2epoRq6LQWf3
-         MIHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797117475; x=1797722275;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=05oi8PXlRC5K83uz2+q0p6rRj5CwWuMmG8Pw2OHlxY4=;
-        b=NbykReYWaqTZy1DuV/irWOaU6ukPh+PrMvUZFYAM89CvCksFFJVfYc/DK/Hs/rFgQs
-         DnJ84rKeGmOEC9M7JaKsG78HH2Jq5elG1PCmJSkH2SiD+p8hU2QjJ+WNmbbIHMTQA1+A
-         4mW8Kawy12zRMSCfoWmlNTsrKKuhkRenVdmq0dMim0kxi+OojxkBirx8BmTn74Hq/gxe
-         8MDoNb6x7AbQQJJarYl0Y6hhvYcLkABwxbmbTjNLVMF0DPeUPKRqw0o0IVKH7zh3wanz
-         XMHR2+omKT7PmctrQ3jCuPOm67hcV4ivxiKZqetOGXdu5VEBl57pSpqjLnxzFeArJEbp
-         XC5w==
-X-Gm-Message-State: AB4q+uEjiqH6SqGcH/yzMhpuc2zpgI1lhd30pZpYzy+gjUpxDqVL+m9T
-	yyWnCuJtT1auTV2+38BU6/Z8C16bNXs0hWG6BC+/6Zw+muasRP3BWyyBnvIlxQ==
-X-Gm-Gg: AZFdTZeA+8UoqFLrQ1i8+tjssDL3pkUQn77ETot+ffrQ6yM9EM3grwIkoWfW2Y9TcDu
-	R/HBj/7zDJ8AznOc6V3lcVW3jhkPmx5Tu9nMVNwQ8z91n6HhuFiLyk+iG1rQKcnv3h+araMmdd4
-	DGdalV10ZByYuYbYfPvidF0hthcW5GLgv5eMw5ufJ+RWrJoE4DybbcCFuKVBvPt/678KOpeJnEI
-	vIwYf4pguGGtdTJ1alpADPc7pEV9a1NSkYERFtFtPOhN5bTsxpmsCmpwvnd91Tcr4T0e6jK4r88
-	u52OEbTRTluGs81PBinWUf1CZxX30fMVQ/alvzN/UqZ3fKckq8sPrX1VMvSsugsj0VoWCh7hjYI
-	/Dboxru4tZkX9DcbTaHt1XTCkI6T4skzHtm04+QdEWmIE420Lfh373FC99tQk1DTn4ebwm8y86T
-	41VUdrsgqD/LqnAMVSbSKzFJedLbgVtjR4dXD0lQ7vLuZle5Mk4pvlNu6oROiNtcLOp+WLSW+S1
-	lRFNjO7w8qjixBC2GKAT4t4lfHHoNkNfsDZPyWGiD1GvJFRdtH8RNtQpAiJwli9m06TUPJ1Jcbj
-	3K9JR4plaGbKJ4BWJsoyxMzZKsV2k4BVkZfyx2B7ZkM8Dnyzii7rMrkG
-X-Received: by 2002:a17:90b:39ad:b0:3b3:b0f4:1bf7 with SMTP id 98e67ed59e1d1-3b8e9fc08c7mr1311079a91.23.1797117474669;
-        Sat, 12 Dec 2026 15:17:54 -0800 (PST)
-Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm9833385a91.0.2026.12.12.15.17.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 15:17:54 -0800 (PST)
-From: David Yang <mmyangfl@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v9 2/2] net: dsa: motorcomm: Add limited ACL flow statistics support
-Date: Sun, 13 Dec 2026 07:17:38 +0800
-Message-ID: <20261212231742.1908001-3-mmyangfl@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212231742.1908001-1-mmyangfl@gmail.com>
-References: <20261212231742.1908001-1-mmyangfl@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EW1WfXLC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 408071F01562;
+	Sat, 12 Dec 2026 23:19:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797117567;
+	bh=wCsOmBS+jNlegXil0b15BSsgIx32T9cNBSVALQ73K0g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EW1WfXLC2nelc1Rj1eGV0XlxW6OJuYv0rjHfMVvw4wGrb+A/nCheqPO7WXCGlzDq9
+	 iLGtyG8d1sKsVcZd6B3AbMNcm/T/wFYfERAOVjXJ9Pdvb8oogZqYvaXuXbFoZXkcpL
+	 EkzhWzdWFKnpFrEg/tm/4Q0RiRkBfxycNRpAJ9BFYYAAfmUJyyY5/sn7LjoaQ0XnC3
+	 a3bGqrWcCuHGqA5/g651XlnQFGzffnpQxfX25/Er/+TMFhuWnafP8CQoZGC+OSOtKc
+	 UKeSGHBsCPVcgDvsOkepPGG/mTHrLIZuNsNr2VHXklxzDmJxbEFw8XpKs1Bw2oEymB
+	 VYDd6Yska999w==
+Subject: Re: [PATCH net] net: hix5hd2_gmac: fix memory corruption across
+ interface reopen
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, shenjian15@huawei.com, shaojijie@huawei.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, p.zabel@pengutronix.de,
+ zhangfei.gao@linaro.org
+Date: Sat, 12 Dec 2026 23:19:26 +0000
+Message-ID: <179711756674.3136.15977178684292446857@kernel.org>
+In-Reply-To: <20261211230158.1551784-1-mmyangfl@gmail.com>
+References: <20261211230158.1551784-1-mmyangfl@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,370 +64,276 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The hardware supports flow statistics, which can be used to implement
-.cls_flower_stats(). However, the number of flow counters is limited,
-and a hardware counter only counts the frames forwarded by the rule.
-Assign a counter when feasible; reject skip_sw rules whose stats
-configuration cannot be satisfied; non-skip_sw rules are never refused
-nor assigned a counter.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-Byte and packet modes are supported, but there is no suitable core API.
-Packet mode is selected here, while the byte mode is kept in case a new
-API makes it useful later.
+Critical: 0 · High: 1 · Medium: 3 · Low: 2
 
-Signed-off-by: David Yang <mmyangfl@gmail.com>
----
- drivers/net/dsa/motorcomm/chip.c |   1 +
- drivers/net/dsa/motorcomm/chip.h |   4 +
- drivers/net/dsa/motorcomm/tc.c   | 171 ++++++++++++++++++++++++++++++-
- drivers/net/dsa/motorcomm/tc.h   |  17 ++-
- 4 files changed, 189 insertions(+), 4 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index 82f364986aeb..9d5a50e95f7b 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -2643,6 +2643,7 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
- 	.port_policer_add	= yt921x_dsa_port_policer_add,
- 	.port_setup_tc		= yt921x_dsa_port_setup_tc,
- 	/* acl */
-+	.cls_flower_stats	= yt921x_dsa_cls_flower_stats,
- 	.cls_flower_del		= yt921x_dsa_cls_flower_del,
- 	.cls_flower_add		= yt921x_dsa_cls_flower_add,
- 	/* hsr */
-diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
-index fc315f1d8f87..6a8a7db7a234 100644
---- a/drivers/net/dsa/motorcomm/chip.h
-+++ b/drivers/net/dsa/motorcomm/chip.h
-@@ -424,6 +424,8 @@ enum yt921x_fdb_entry_status {
- /* Custom meters only, not including dedicated port meters (11) */
- #define YT921X_METER_NUM	64
- 
-+#define YT921X_FLOWSTAT_NUM	64
-+
- #define YT921X_LAG_NUM		2
- #define YT921X_LAG_PORT_NUM	4
- 
-@@ -527,6 +529,8 @@ struct yt921x_priv {
- 	u16 eee_ports_mask;
- 
- 	DECLARE_BITMAP(meters_map, YT921X_METER_NUM);
-+	DECLARE_BITMAP(flowstats_map, YT921X_FLOWSTAT_NUM);
-+	u64 flowstats_last[YT921X_FLOWSTAT_NUM];
- 
- 	u8 acl_masks[YT921X_ACL_BLK_NUM];
- 	struct yt921x_acl_blk *acl_blks[YT921X_ACL_BLK_NUM];
-diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-index d3c24679d86a..86d3cef4a862 100644
---- a/drivers/net/dsa/motorcomm/tc.c
-+++ b/drivers/net/dsa/motorcomm/tc.c
-@@ -565,6 +565,11 @@ struct yt921x_acl_rule_ext {
- 	struct yt921x_acl_rule r;
- 
- 	struct yt921x_marker marker;
-+
-+	/* acquire a counter if possible */
-+	bool stat_applicable:1;
-+	/* HW stats were requested */
-+	bool stat_required:1;
- };
- 
- static int
-@@ -1040,6 +1045,45 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 	unsigned int i;
- 	int res;
- 
-+	ruleext->stat_applicable = false;
-+	ruleext->stat_required = false;
-+	if (!flow_action_has_entries(flow_action)) {
-+	} else if (cls->common.skip_sw) {
-+		u8 hw_stats;
-+
-+		if (!flow_action_mixed_hw_stats_check(flow_action, extack))
-+			return -EOPNOTSUPP;
-+
-+		hw_stats = flow_action_first_entry_get(flow_action)->hw_stats;
-+		if (hw_stats & FLOW_ACTION_HW_STATS_DISABLED) {
-+		} else if (hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) {
-+			ruleext->stat_applicable = true;
-+			ruleext->stat_required = hw_stats !=
-+						 FLOW_ACTION_HW_STATS_ANY;
-+		} else {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Unsupported action HW stats type");
-+			return -EOPNOTSUPP;
-+		}
-+	} else {
-+		/* Do not reject a non-skip_sw rule for hw_stats: we cannot stop
-+		 * software from installing, even by returning an error code;
-+		 * such traffic would never have a chance of reaching CPU if not
-+		 * captured in hardware.
-+		 *
-+		 * Do not assign a counter for it either: software counts frames
-+		 * for such rule; a hardware counter would double-count them.
-+		 * Even all frames are redirected within hardware, they may
-+		 * become trapped on rule refreshing.
-+		 */
-+		flow_action_for_each(i, act, flow_action)
-+			if (!(act->hw_stats & FLOW_ACTION_HW_STATS_DISABLED) &&
-+			    act->hw_stats != FLOW_ACTION_HW_STATS_ANY) {
-+				ruleext->stat_required = true;
-+				break;
-+			}
-+	}
-+
- 	memset(action, 0, 3 * sizeof(*action));
- 	flow_action_for_each(i, act, flow_action) {
- 		/* The flow action entry carries no mirred control, so there
-@@ -1059,6 +1103,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			terminal = true;
- 			break;
- 		case FLOW_ACTION_DROP:
-+			/* FLOWSTAT counts only forwarded frames */
-+			ruleext->stat_applicable = false;
-+
- 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
- 				     YT921X_ACL_ACTc_FWD_REDIR;
- 			terminal = true;
-@@ -1117,6 +1164,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			if (res)
- 				return res;
- 
-+			/* The meter may drop frames that exceed the limit */
-+			ruleext->stat_applicable = false;
-+
- 			action[0] |= YT921X_ACL_ACTa_METER_EN;
- 			break;
- 		}
-@@ -1143,6 +1193,13 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			break;
- 	}
- 
-+	if (!ruleext->stat_applicable && ruleext->stat_required &&
-+	    cls->common.skip_sw) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "HW stats not available for rules that may drop frames");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	ruleext->r.sw_assisted = !cls->common.skip_sw;
- 	return 0;
- }
-@@ -1208,6 +1265,8 @@ yt921x_acl_rule_ext_parse_flow(struct yt921x_acl_rule_ext *ruleext, int port,
- 	yt921x_acl_rule_set_ports(&ruleext->r, ord, BIT(port));
- 	ruleext->r.tag = cls->cookie;
- 	ruleext->r.type = TC_SETUP_CLSFLOWER;
-+	/* Use packet mode, like sja1105 does */
-+	ruleext->r.stat_pkt_mode = true;
- 	return 0;
- }
- 
-@@ -1291,6 +1350,36 @@ yt921x_acl_reserve(struct yt921x_priv *priv, unsigned int entscnt,
- 	return UINT_MAX;
- }
- 
-+static int
-+yt921x_acl_stat(struct yt921x_priv *priv, enum tc_setup_type type,
-+		unsigned long tag, u16 ports_mask, struct flow_stats *stats)
-+{
-+	struct yt921x_acl_rule *aclrule;
-+	unsigned int statid;
-+	u64 diff;
-+	u64 stat;
-+	int res;
-+
-+	aclrule = yt921x_acl_find(priv, type, tag, ports_mask, NULL);
-+	if (!aclrule)
-+		return -ENOENT;
-+
-+	if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
-+		return -EOPNOTSUPP;
-+
-+	statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M, aclrule->action[0]);
-+	res = yt921x_counter_read(priv, YT921X_FLOWSTATn_STAT(statid), &stat);
-+	if (res)
-+		return res;
-+
-+	diff = stat - priv->flowstats_last[statid];
-+	priv->flowstats_last[statid] = stat;
-+	flow_stats_update(stats, aclrule->stat_pkt_mode ? 0 : diff,
-+			  !aclrule->stat_pkt_mode ? 0 : diff, 0,
-+			  diff ? jiffies : 0, FLOW_ACTION_HW_STATS_IMMEDIATE);
-+	return 0;
-+}
-+
- static int
- yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
- {
-@@ -1422,9 +1511,14 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
- 	}
- 
- 	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
--		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
--				    aclrule->action[0]),
--			  priv->meters_map);
-+		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
-+				      aclrule->action[0]),
-+			    priv->meters_map);
-+	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN &&
-+	    !yt921x_acl_find(priv, type, tag, 0, NULL))
-+		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
-+				      aclrule->action[0]),
-+			    priv->flowstats_map);
- 	priv->acl_masks[blkid] &= ~aclrule->mask;
- 	kvfree(aclrule);
- 	if (!priv->acl_masks[blkid]) {
-@@ -1444,6 +1538,7 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	struct yt921x_acl_blk *aclblk;
- 	bool use_trap = false;
- 	unsigned int meterid;
-+	unsigned int statid;
- 	unsigned int binid;
- 	unsigned int blkid;
- 	unsigned int entid;
-@@ -1476,6 +1571,48 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 		}
- 	}
- 
-+	aclrule = yt921x_acl_find(priv, ruleext->r.type, ruleext->r.tag, 0,
-+				  NULL);
-+	if (aclrule) {
-+		/* Reuse the counter for a shared ingress block that spans
-+		 * several ports
-+		 */
-+		if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
-+			statid = YT921X_FLOWSTAT_NUM;
-+		else
-+			statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
-+					   aclrule->action[0]);
-+	} else if (!ruleext->stat_applicable) {
-+		statid = YT921X_FLOWSTAT_NUM;
-+	} else {
-+		statid = find_first_zero_bit(priv->flowstats_map,
-+					     YT921X_FLOWSTAT_NUM);
-+		if (statid < YT921X_FLOWSTAT_NUM) {
-+			u32 zeros[2] = {};
-+
-+			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
-+			       YT921X_FLOWSTAT_CTRL_EN;
-+			if (ruleext->r.stat_pkt_mode)
-+				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
-+			res = yt921x_reg_write(priv,
-+					       YT921X_FLOWSTATn_CTRL(statid),
-+					       ctrl);
-+			if (res)
-+				return res;
-+
-+			res = yt921x_reg64_write(priv,
-+						 YT921X_FLOWSTATn_STAT(statid),
-+						 zeros);
-+			if (res)
-+				return res;
-+			priv->flowstats_last[statid] = 0;
-+		} else if (ruleext->stat_required && !ruleext->r.sw_assisted) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "No free flow counter for the requested HW stats");
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+
- 	/* Prepare acl block ctrlblk */
- 	blkid = entid / YT921X_ACL_ENT_PER_BLK;
- 	binid = entid % YT921X_ACL_ENT_PER_BLK;
-@@ -1516,6 +1653,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 		aclrule->action[0] |= YT921X_ACL_ACTa_METER_ID(meterid);
- 	else
- 		aclrule->action[0] &= ~YT921X_ACL_ACTa_METER_EN;
-+	if (statid < YT921X_FLOWSTAT_NUM)
-+		aclrule->action[0] |= YT921X_ACL_ACTa_FLOWSTAT_EN |
-+				      YT921X_ACL_ACTa_FLOWSTAT_ID(statid);
- 
- 	/* Activate ACL if needed */
- 	ctrl = 0;
-@@ -1545,7 +1685,17 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 
- 	if (meterid < YT921X_METER_NUM)
- 		set_bit(meterid, priv->meters_map);
-+	if (statid < YT921X_FLOWSTAT_NUM)
-+		__set_bit(statid, priv->flowstats_map);
- 	priv->acl_masks[blkid] |= aclrule->mask;
-+
-+	/* Warn only after the last fallible step, so a rule rejected earlier
-+	 * does not come with an unrelated warning message.
-+	 */
-+	if (aclrule->sw_assisted && ruleext->stat_required)
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "HW stats not available for non-skip_sw rules");
-+
- 	return 0;
- 
- err:
-@@ -1557,6 +1707,21 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	return res;
- }
- 
-+int
-+yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
-+			    struct flow_cls_offload *cls, bool ingress)
-+{
-+	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	int res;
-+
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_acl_stat(priv, TC_SETUP_CLSFLOWER, cls->cookie,
-+			      BIT(port), &cls->stats);
-+	mutex_unlock(&priv->reg_lock);
-+
-+	return res;
-+}
-+
- int
- yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
- 			  struct flow_cls_offload *cls, bool ingress)
-diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
-index cc53f148d690..2d8024f8693b 100644
---- a/drivers/net/dsa/motorcomm/tc.h
-+++ b/drivers/net/dsa/motorcomm/tc.h
-@@ -299,6 +299,16 @@ enum yt921x_udf_type {
- #define  YT921X_METER_CTRLa_EIR_M		GENMASK(17, 0)
- #define   YT921X_METER_CTRLa_EIR(x)			FIELD_PREP(YT921X_METER_CTRLa_EIR_M, (x))
- #define YT921X_METERn_STAT(x)		(0x221000 + 8 * (x))
-+#define YT921X_FLOWSTATn_STAT(x)	(0x221400 + 8 * (x))
-+#define YT921X_FLOWSTATn_CTRL(x)	(0x221c00 + 4 * (x))
-+#define  YT921X_FLOWSTAT_CTRL_EN		BIT(3)
-+#define  YT921X_FLOWSTAT_CTRL_PKT_MODE		BIT(2)	/* 0: byte mode */
-+#define  YT921X_FLOWSTAT_CTRL_TYPE_M		GENMASK(1, 0)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE(x)			FIELD_PREP(YT921X_FLOWSTAT_CTRL_TYPE_M, (x))
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_FLOW		YT921X_FLOWSTAT_CTRL_TYPE(0)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_CPU_CODE		YT921X_FLOWSTAT_CTRL_TYPE(1)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_DROP_CODE		YT921X_FLOWSTAT_CTRL_TYPE(2)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_PORT		YT921X_FLOWSTAT_CTRL_TYPE(3)
- 
- #define YT921X_MIRROR			0x300300
- #define  YT921X_MIRROR_IGR_PORTS_M		GENMASK(26, 16)
-@@ -349,7 +359,9 @@ struct yt921x_acl_rule {
- 	enum tc_setup_type type;
- 
- 	u32 action[3];
--	bool sw_assisted;
-+
-+	bool sw_assisted:1;
-+	bool stat_pkt_mode:1;
- 
- 	u8 mask;
- 	struct yt921x_acl_entry entries[YT921X_ACL_ENT_PER_BLK];
-@@ -368,6 +380,9 @@ int
- yt921x_dsa_port_setup_tc(struct dsa_switch *ds, int port,
- 			 enum tc_setup_type type, void *type_data);
- int
-+yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
-+			    struct flow_cls_offload *cls, bool ingress);
-+int
- yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
- 			  struct flow_cls_offload *cls, bool ingress);
- int
+- [High] On timeout, hix5hd2_wait_tx_drain()
+  (drivers/net/ethernet/hisilicon/hix5hd2_gmac.c:298-313) only calls…
+- [Medium] The new hix5hd2_mac_core_reset() call in hix5hd2_net_open()
+  returns the MAC-block registers in priv->base to their defaults:…
+- [Medium] hix5hd2_wait_tx_drain() says it ensures 'no pending DMA
+  transactions', but it only compares TX_BQ_RD_ADDR (descriptors the…
+- [Medium] net: hix5hd2_gmac: hix5hd2_net_close() stops TX queue before
+  napi_disable()
+- [Low] net: hix5hd2_gmac: commit message cites ndo_set_mac_address()
+  instead of helper
+- [Low] net: hix5hd2_gmac: hix5hd2_wait_tx_drain() skips final check on
+  timeout
+
+--
+
+net: hix5hd2_gmac: fix memory corruption across interface reopen
+
+This patch resets the MAC core at open time so that descriptors left over
+from the previous session are discarded. It also writes the station address
+back after the reset. On close, it stops the queue first, waits for the TX
+engine to drain and sleeps 30ms for RX before freeing the DMA rings.
+
+> diff --git a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> index 12a5657653f85..3489548d0e870 100644
+> --- a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> +++ b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+
+[ ... ]
+
+> +/* Ensure no pending DMA transactions before resetting, otherwise the
+> + * interconnect bus will immediately take the whole system down.
+> + */
+> +static void hix5hd2_wait_tx_drain(struct hix5hd2_priv *priv)
+> +{
+> +	unsigned long end = jiffies + msecs_to_jiffies(100);
+> +	u32 done, fetched;
+> +
+> +	do {
+> +		fetched = readl_relaxed(priv->base + TX_BQ_RD_ADDR);
+> +		done = readl_relaxed(priv->base + TX_RQ_WR_ADDR);
+> +		if (done == fetched)
+> +			return;
+
+[Severity: Medium]
+Is comparing only TX_BQ_RD_ADDR with TX_RQ_WR_ADDR enough to show that no
+TX DMA is pending?
+
+The producer pointer is never read here. hix5hd2_net_xmit() advances it:
+
+    pos = dma_ring_incr(pos, TX_DESC_NUM);
+    writel_relaxed(dma_byte(pos), priv->base + TX_BQ_WR_ADDR);
+
+Descriptor fetching is also still enabled while this loop runs.
+DESC_WR_RD_ENA is only cleared afterwards, in hix5hd2_port_disable():
+
+    hix5hd2_wait_tx_drain(priv);
+    hix5hd2_port_disable(priv);
+
+Suppose descriptors have been posted but not yet fetched when ndo_stop
+runs. Could the loop return when fetched happens to equal done between two
+frames?
+
+The engine could then fetch the next descriptor and start reading its
+buffer before port_disable takes effect. That would happen just before
+hix5hd2_free_dma_desc_rings() unmaps and frees that skb.
+
+For those never-completed entries, hix5hd2_free_dma_desc_rings() also takes
+buff_addr from priv->tx_rq.desc[i]:
+
+    desc = priv->tx_rq.desc + i;
+    addr = le32_to_cpu(desc->buff_addr);
+    dma_unmap_single(priv->dev, addr, skb->len, DMA_TO_DEVICE);
+
+hix5hd2_net_xmit() writes the real address into tx_bq.desc, so the hardware
+has not filled that tx_rq slot in this session. Does the unmap then use a
+stale or zero DMA handle?
+
+Would it work to disable fetching first, and then wait until done, fetched
+and the posted pointer are all equal?
+
+> +		usleep_range(50, 100);
+> +	} while (time_before(jiffies, end));
+> +
+> +	dev_err(priv->dev, "TX drain timeout, fetched=%#x done=%#x\n",
+> +		fetched, done);
+> +}
+
+[Severity: Low]
+Can this report a timeout even though the drain actually finished?
+
+Suppose the TX engine completes during the last usleep_range(), or the
+task is preempted past end while sleeping. Then time_before(jiffies,
+end) fails and the loop exits without reading TX_BQ_RD_ADDR and
+TX_RQ_WR_ADDR again.
+
+dev_err() then prints "TX drain timeout" with stale fetched and done
+values, although the pointers may already match.
+
+Would read_poll_timeout() work here? It does one final read after the
+timeout expires. Re-checking the two pointers once after the loop,
+before reporting the failure, would also avoid the false timeout.
+
+[Severity: High]
+What happens after this timeout? The function returns void, so
+hix5hd2_net_close() can't tell that the drain failed, and it keeps going:
+
+hix5hd2_net_close()
+    hix5hd2_wait_tx_drain()          <- times out
+    hix5hd2_port_disable()
+    msleep(30)
+    hix5hd2_free_dma_desc_rings()    <- unmaps and frees the TX skbs
+    clk_disable_unprepare() x2
+
+The commit message says "Drain the buffers before freeing to avoid possible
+use-after-free". Doesn't that use-after-free stay reachable whenever the
+drain times out?
+
+The drain is most likely to time out on the watchdog recovery path. That
+path runs only after TX has stalled, and it does close and open back to
+back:
+
+hix5hd2_tx_timeout_task()
+    dev_close(priv->netdev);
+    dev_open(priv->netdev, NULL);
+        hix5hd2_net_open()
+            clk_prepare_enable()
+            hix5hd2_mac_core_reset()
+
+Nothing checks that the earlier drain succeeded before the reset. On boards
+whose DT provides a mac_core reset, such as the in-tree hi3798cv200, the
+reset at open is new in this patch.
+
+The comment above this function says a reset with DMA still pending takes
+the whole system down. Could a TX stall that used to be recoverable now
+cause that?
+
+Should the timeout be returned to the caller and handled there? One option
+is to use the STOP_CMD/FLUSH_CMD bits the driver already defines. Another
+is to skip the free and the reset when the drain fails.
+
+A minor point: the loop doesn't read the pointers again after its last
+usleep_range(). It can therefore report a timeout even if the drain
+finished during that last sleep.
+
+[ ... ]
+
+> @@ -843,6 +872,8 @@ static int hix5hd2_net_open(struct net_device *dev)
+>  		return ret;
+>  	}
+>  
+> +	hix5hd2_mac_core_reset(priv);
+> +
+
+[Severity: Medium]
+Does this reset leave priv->speed and priv->duplex out of sync with the
+hardware?
+
+PORT_MODE, MODE_CHANGE_EN and MAC_DUPLEX_HALF_CTRL are in the same register
+block as STATION_ADDR, so the reset should clear them as well.
+hix5hd2_config_port() is the only function that writes them.
+hix5hd2_adjust_link() only calls it when the cached values differ:
+
+    if ((priv->speed != phy->speed) || (priv->duplex != phy->duplex)) {
+        hix5hd2_config_port(dev, phy->speed, phy->duplex);
+
+Take a forced link: autoneg off, speed 100, duplex full.
+genphy_read_status_fixed() reports the forced values whether the link is up
+or down.
+
+So after ifdown/ifup, or after the tx-timeout dev_close() and dev_open(),
+would adjust_link always see a match with the old cache and never
+reprogram the port?
+
+The MAC would then run at its reset-default speed and duplex while the PHY
+runs at the forced speed. The same applies whenever the PHY keeps its link
+across close at the same speed. Whether traffic actually breaks depends on
+the reset defaults of these registers.
+
+Before this patch, open did no reset on hi3798cv200, so these registers
+kept their programmed values. On hix5hd2, clk_ether_prepare() in the clock
+driver already pulses the core reset bits.
+
+Would it help to set priv->speed = SPEED_UNKNOWN and priv->duplex =
+DUPLEX_UNKNOWN after the reset? Reprogramming the port explicitly would
+also work.
+
+Separately, the commit message says:
+
+    The reset also clears the station address registers, so call
+    ndo_set_mac_address() to write them back.
+
+The code calls hix5hd2_hw_set_mac_addr() directly, though. Could the
+commit message be updated to match?
+
+>  	phy = of_phy_connect(dev, priv->phy_node,
+>  			     &hix5hd2_adjust_link, 0, priv->phy_mode);
+
+[ ... ]
+
+> @@ -853,6 +884,7 @@ static int hix5hd2_net_open(struct net_device *dev)
+>  
+>  	phy_start(phy);
+>  	hix5hd2_hw_init(priv);
+> +	hix5hd2_hw_set_mac_addr(dev);
+>  	hix5hd2_rx_refill(priv);
+>  
+>  	netdev_reset_queue(dev);
+
+[Severity: Medium]
+Does moving netif_stop_queue() ahead of the drain let the queue be
+woken again during close?
+
+IRQs and NAPI are still live while hix5hd2_wait_tx_drain() sleeps.
+When a TX completion arrives, hix5hd2_poll() runs
+hix5hd2_xmit_reclaim(), which does:
+
+    if (unlikely(netif_queue_stopped(priv->netdev)) && pkts_compl)
+        netif_wake_queue(priv->netdev);
+
+That clears __QUEUE_STATE_DRV_XOFF. Nothing later in
+hix5hd2_net_close() sets it again, and the core close/open paths don't
+either. The queue therefore stays awake for the rest of close and into
+the next hix5hd2_net_open(), until netif_start_queue().
+
+The qdisc is deactivated by then, but __dev_direct_xmit() (AF_PACKET
+with PACKET_QDISC_BYPASS, AF_XDP copy mode) only checks
+netif_running(), netif_carrier_ok() and
+netif_xmit_frozen_or_drv_stopped(). A sender already past those
+checks could call hix5hd2_net_xmit() while
+hix5hd2_free_dma_desc_rings() runs, or after the clocks are disabled.
+
+On reopen, __LINK_STATE_START is set before ndo_open. phy_start() can
+also raise the carrier from the PHY state machine while
+hix5hd2_net_open() is still in hix5hd2_hw_init() and
+hix5hd2_rx_refill().
+
+A direct xmit landing in that window calls netdev_sent_queue() before
+netdev_reset_queue() zeroes the BQL state. When that frame completes,
+wouldn't dql_completed() hit this check?
+
+    BUG_ON(count > num_queued - dql->num_completed);
+
+Before this patch netif_stop_queue() ran after napi_disable(), so the
+bit stayed set across close and the following open. Could
+netif_tx_disable() (or a second netif_stop_queue()) be added after
+napi_disable(), keeping the early stop for the drain?
+
+[Severity: Low]
+The commit message says the station address registers are restored by
+calling ndo_set_mac_address(), but hix5hd2_net_open() calls the
+internal helper hix5hd2_hw_set_mac_addr() directly.
+
+The ndo_set_mac_address hook is hix5hd2_net_set_mac_address(). It takes
+a struct sockaddr and goes through eth_mac_addr() before it touches the
+hardware, so it is a different path from what the code does here.
+
+Could the commit message be reworded to name hix5hd2_hw_set_mac_addr()
+instead?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211230158.1551784-1-mmyangfl%40gmail.com
