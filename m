@@ -1,84 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118399;
-	b=KTuD6O7krcSJE8INhnF6DkMFAs6o2W1eE9Mp20qgsLvL7SbP1376LAEKJDEXihNo0zBM
-	 HHJCR981PeP+eEumQ5VUXTAAi0QpFv6epwO4+4cojt+sgzqtJH+ZWixfMCSxY7Sq3bMj3
-	 xEJL7MfIxRd6xKFSEgaOufAi7ZP16NSpOWJqLJgxSUUw7ltNPQb+Bv+2ynoR8dHeRuX9b
-	 lP/Ovj9e6tyoY6f4fkjvwc1My7XiYDpSTlueHbCa8q/UKdl57x2Mp0EA0sHTcTSb2RUxF
-	 89EcF+0Ar+Gbop8aUvVUwUz1Wb9Ykl1Wp8kKxd7iGth6qeD2D8AJJkJ62F0Qv4moc5Q==
+	t=1797119188;
+	b=cFQ9Q0wDYSJhs9VxSxyZxfluzlTOQdrKaNzOssKoSdHONlArEactNtNq/qo3vmDRG1ds
+	 VK2eebzeQNdgJOyqbuBPQSLqhSG44E0WcDbzTKSuzlBbnlEgkhtUtcOPwuThMK4geg9W6
+	 S+dXP9ukY9Dq61S1lsLBerXmCPG3e7OptV7cwOmd4d58Y+SddvPEANskzmz9F5n4Foe7b
+	 gIEm1mDmmmswUSigzv25cw6tHvAzO6gOTJU/NuCoI4WJrlJuogKJCXIY20x6B26OkYmwI
+	 Oj5UJz8pvPVWIgV5xH880lEj4mS27tjCvK/D2ZntplKnULIz3k0yocdexDvR5op27CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
-	b=taaMTe5iWy2gUunXphziOJZegYUbPxnmC0YcbvefaMHRZHuEIbAkBclOEllGaMKmCiYV
-	 9CztAyLGhkjgsoT1iGFxh0CxEv/zy8UxuD3NUbLdlUmMRdR9giC63IDglPuRPESybv3r1
-	 A04/jDx9lSvqmfbj7WD8ShhFCHGzr8WOgobooPzcm6zf7538athC086aDFUS3WSnlX9F6
-	 UP9lwlCtxcfSFZ7H7dKSfg63KJrDXdg4DG6CR685ju7oUA68j99p/fwLuhlQmMTPOglQt
-	 /pPoo5gDEEiDwhK4D3QesAstZyolcnmheUMO388P6YoPeYwn0Y/JxwO/08wsyq3g38Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797119188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=HwEnt7JRWrYb7ippZ17yp5AHrmNtPOiI1jjraowDBRo=;
+	b=YJFn4Di/DPXhTKau7dh24kjIDhIvLm11QPzWGrulJ731xrTLzBAI33rk55FKc6oje3qO
+	 uPIW/s23kHWWZvv3To9GRJ/aU/ehGXjXicS1MeNTWJUScy5toAA+5KiZKTr1HkPcaRCgg
+	 tcpRLqPMhzT+L45HMUwV+bUkQh2/zxVKNfAZ4R0A+71ELH6ydzNm43OAO+LpiFI/Vs9Xs
+	 ZqEt2fOYCXXLlzr4iaX1k7HptvnG/gAfMCG1p4CxfyBReXiA3sLS2I4anBSaVHYGqS2VI
+	 xc9TjSP2d4CxQ4h23ing51HI9TpL2reA1+KntlCA5bAQy6w+7UoVchIEQpmaZ2OYFnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kD9RAVAN;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D6A79606A31A;
-	Sat, 12 Dec 2026 23:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C88606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 23:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C88606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A36E71F00936;
-	Sat, 12 Dec 2026 23:33:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118399;
-	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HGcboMgsQO8n2pl6fVejK9EvgKFg0AjikVVccXXk1EMKyfU4weAYDzaURisKnYXm/
-	 ghGff09K6ZtzNhAi8/l8FPQszXZYpAvlXJPnabaXPm9iLUyqYjSV9wfsNJxYTu1G6c
-	 P0aDgm8HpOPu0e/CWItwCMA7nyic7wYUrfWM7XqxSzboB/+I5RX/7bqfkjBmw0LJpR
-	 +JKV0dVJ76pVet6sLfkWMxKu69jICJ0SO/jRsGPpzpdbkIfWEiu6UfB+opbOyA1SNf
-	 QML41J7MgJnOfyPdcmCloLMTmcrydeceQSzeWU5auxCUx2XHi3NwCROHLGGaWLRhe+
-	 CnFBEsnzqMGig==
-Date: Sun, 13 Dec 2026 01:30:35 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ax3ZG8D_fQjmP_ui@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kD9RAVAN
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5f27b91so2323811c88.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:46:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797119187; x=1797723987; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HwEnt7JRWrYb7ippZ17yp5AHrmNtPOiI1jjraowDBRo=;
+        b=kD9RAVANL4xlnvN5r1umFif8v63Zpt+2PKDGwu+0BE7TlOI+TRCNgdd1x/0Ht9HNf2
+         xbexVtwP3kdJKmSnv8b3zcAV2ndI+s7B1TzCsSIuEMjoGcUqUQOZXPJeHV35Oa5Fwuzw
+         Pzt4Rg9Z1d6SdLu5iT9HheL2yKdOijUw/S161cunpEC52+fuBjiq1vfkJKs2tmAdOOJo
+         3EePV/fLCopyTQ3n6C3mtisGDWIr5hz7R4lEhZrfayH3tLw35AMcBO9cDhO0/Nxhizq8
+         8GGFNdQt1Nbt4Phn0OH5Azh0/1Z8MUba0dhTEXkdEqS1act7C/xRbdXjpxdwLT7EG/mf
+         vDCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797119187; x=1797723987;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HwEnt7JRWrYb7ippZ17yp5AHrmNtPOiI1jjraowDBRo=;
+        b=KVPtkxFKTbMlmvL07Nf03+MC1U+XsfArBmqzo2K2Y0cZts4T31Ua2dBKrQ4P8tfkCp
+         7K/zMrQgU2GQwUwijUfZSq2sUmntfGZaORmp6aOCw7UqXHbaTEjsLZK6s+Fk3hKBChBP
+         1mkXzX3UaFtEmJ4U59cswE6/HrWYNC1CexYePHI/dqewfvUZQp7+xgk2LSTpmYJ9kQwZ
+         IDgPmV7SSGPVriylGSTU6LVt2HihqgcLQepapwAIS9F//H6ZKA1bXGgwvYVDsJ3CqoOR
+         x/s1kbYIw+53pWiUvVorDtDVYQIQC1I/sVPO0DQAXOdYBp9BKRsY2uXdrlzEwWJdUFJD
+         7XsA==
+X-Forwarded-Encrypted: i=1; AL+hErFbUpfhUZLaHr96lIlvD5269BlRuVcO5ucFkpLvAszWGxZoDWBj+B91pQBZyE/+/vb0nNH2+RU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PzAZkpbEplI46zskElX+hc19kAdfcaCydD/aploCMM5n2LafI
+	BzyA2T9n7e33QSVy2hMJWUEgF95DBVjef+GOaasw0aI6j3z0tJYtU3o10IliMZUl9kIggyvG2bt
+	qx8JgWxHowZLPfTlq13o830UpndC42g==
+X-Received: from dlgt33-n1.prod.google.com ([2002:a05:701a:cbe1:10b0:1b5:df10:111c])
+ (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701a:cc19:10b0:192:74cf:1db2 with SMTP id a92af1059eb24-1b62519072amr1321697c88.11.1797119186306;
+ Sat, 12 Dec 2026 15:46:26 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:45:16 +0000
+In-Reply-To: <axmLc_vtDOeFzthQ@lizhi-Precision-Tower-5810>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,31 +78,56 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
+Mime-Version: 1.0
+References: <20261208002704.2542659-1-samagazaryan@google.com>
+ <20261208002704.2542659-3-samagazaryan@google.com> <axmLc_vtDOeFzthQ@lizhi-Precision-Tower-5810>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261212234516.3099924-1-samagazaryan@google.com>
+Subject: Re: [PATCH v6 2/4] i3c: add i3cdev module to expose i3c dev in /dev
+From: Sam Agazaryan <samagazaryan@google.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Sam Agazaryan <samagazaryan@google.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
+	Vitor Soares <vitor.soares@toradex.com>, Frank Li <Frank.Li@nxp.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>, 
+	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Jorge Marques <jorge.marques@analog.com>, 
+	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> When an LKM unregisters a key type, the garbage collector makes multiple
-> passes over the serial tree for collecting live keys of that type, changes
-> their type to key_type_dead and destroy the payloads.
-> 
-> Let  keys and keyring restrictions pin the module that provides their key
-> type until the garbage collector releases them. This removes the need for
-> key_type_dead and its multi-pass teardown. The user-visible change is that
-> rmmod fails while keys or restrictions still pin to the module.
-> 
-> Subsystems caching their keys need to release them before module unload.
-> For keys that can outlive their users, move the key type into a disjoint
-> LKM so that the keys do not pin the client module. Reviews of the
-> individual subsystem changes would be particularly helpful.
+On Wed, Dec 09, 2026 at 05:10:11PM +0000, Frank Li wrote:
+> On Tue, Dec 08, 2026 at 12:27:02AM +0000, Sam Agazaryan wrote:
+> > +	/* Allocate the kernel transfers and their buffer pointers together */
+> > +	struct i3c_xfer *k_xfers __free(kfree) =
+> > +		kcalloc(nxfers, sizeof(*k_xfers) + sizeof(*bufs), GFP_KERNEL);
+>
+> Can use new struct, which embeded i3c_xfer, if need a addition pointer.
+> And why need additional pointer, can you direct use k_xfers.data?
 
-I went through Sashiko issues and they are mostly. I'll update this
-probably couple of weeks from now.
+You're right, it isn't needed. v7 keeps each buffer only in
+k_xfers[i].data and frees it from there, so the extra array and the
+combined allocation go away.
 
-No need for separate review better to fix those issues first. It's
-important this is now rebased and they are visible (and totally
-fixable).
+> > -enum i3c_xfer_mode {
 
-Br, Jarkko
+[...]
+
+> Use prepare patch to do such movement
+
+Will do. In v7, a separate patch before this one moves enum
+i3c_xfer_mode to the UAPI header.
+
+Thanks,
+Sam
