@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034675;
-	b=2mkCXCjUvFIeBu77QHdOsnwmmc1RGW49+AalDNXc1ZifhNa+tb7WSxl51MyFdi0Vpgo0
-	 gv4ixfmMO3/aNLxv8i7szeNioMROpEHIadCSLqioyQUVyg81sqYR3Gc0C6IUSSepfOshL
-	 WNdb0LNlLNHxDWbJflhLrus1dEILzfVviPR760+mInOJAOMBWw7CKljKOK56pNLOD4hNH
-	 1shEfYVP/IfRrS2U72UyLvMvLzAm+Hik4YXqB0ZUqbFAIrv6sMQfaGxeMp44SiCjnVOo4
-	 tvPVRDWACjZRi3tbcP3ZH+Qhy2hbT+so/XUVoNFynekjj6LvCBgi6deEXV8yX9q9ipg==
+	t=1797034685;
+	b=fk2sXpx5ygG8VHYxs/QrGfOlBnrhZ2lvZf1DwFBTBro7nLkDVyPBYrNAKmPXbr7nKEZp
+	 rFQSXu7O492nF3rdsOOuP10l8SWLnEe/AQiO/Nefk9tGm0/Xb798e789WRMjH5EzIgDaB
+	 7KLxjRDmq7LWUJNYntBir4g1boWCnj7IeFK0iZm604FsgQdzP68C/hUOKhO08liiY33Ks
+	 ESSPPp8eWmdwLPtJI55TsL97AYclfXb5QJ8NCLuvvt1VZ2Nap23HRuQyjz78x+v9lZJ8c
+	 ARsAPFkDLeAbdKdilDgTmxCEpyDnJL7xnmqtlt2LCCZ3nGo6m0y3SvpkdOKhxflZmmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034675;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=xAKNFSq+wBGJ4oDKsfHk5xEeUN2iJWF5I579q4dCYEw=;
-	b=LVcabgAaJKadcrWqlQ1/s17+1W8CfWf/uknLcqFEeCGP+czmFcrnG68PnQNcorhXM5/7
-	 chpI7KYvetaWs5wtkQvEp+nC5Tq32UO/wwRgyHw2ISGJsl/84N179L90o0V6r8QQK0MR/
-	 utXrERLYrbF4KmtXT4w4kysjIS4WsM6HV24E2M/RC4ASu5HyoPtkykjdFz8teY4sgamCI
-	 U8vLYPxuCA48kHvdXTJxu2cdvsxsXMM7/3YvYzQv1NnBlYAN0pEMbE6KW0Krx7iLa84Fl
-	 c+/1CSEzjRvXOb7p2waDwf9pbDYUJivdMn+U7+RlECSE/2tUhBWhLUeVEEoBsOYAt0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034685;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=8+NibVqtwBnYoNGgk2Q7nb6X4jdKvKkn3b2MKYWHbF8=;
+	b=Cqt/XDP9ktLjsJvk2w4wOfLWTvInuzAKTxGX/lU/a0FvJtqcNqTuZL9wpE9iV+sQg5HO
+	 v0O5dG8V1VWtKRfXL9ku34kEvuhqIOedby3rCqnDv/drTWMNUsxaJuh/z1Co26sheJ0LJ
+	 J/n4OKk4o/mcjVhHz0n+YQ2ypnb2rA5fYciaqWrn3EKXTXlbdEXFqR7KZf/hO4SvBnH/A
+	 imFDXLjvag+wRdl6eIJqmm5P5qCaDA5y903XJmwJ2YKcR55HbSVdd8+E+jfiWnnlIj+Re
+	 e2+7bkbOShDOJHyZfwCQ5Z+d4RBWamsIpYTNw42gF3XoJt7FvzIdTZZrdC/55ykn/Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BhbE1c26;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Oa4lm7u6;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96396606A31A;
-	Sat, 12 Dec 2026 00:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96396606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA4B606A33E
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 00:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CA4B606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BhbE1c26
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC03slM004590;
-	Fri, 11 Dec 2026 16:17:31 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=xAKNFSq+wBG
-	J4oDKsfHk5xEeUN2iJWF5I579q4dCYEw=; b=BhbE1c26Up32Ox5fyPP4PrZMcMr
-	1UloH+MP849JQTnb7uHSOV9E/O0Rj+12zMcgq62Xp/b8Nq6YxoE8t/CP2ij5uuM+
-	5RLu7chIUkeeGlrPPnRBCEIZc+QG40XcVVJanQgei0bFyOkFRGxBMk+URSQ4JPrN
-	edUYxFMtzYeRy4XWoDw5OY/V9Ow+eGAxOyZlG2Hor9ulg7j+tuUS7ZbseCIGvI12
-	v8M3fTVyuC5ZtMpezcjHUqCdyekjZUGx5yu23F0IcKRB3GJiLSv69e3v7t0n44KF
-	5ur4cBea5r1ML0CZBhd1n6ZVIPLrzzWoY4T1B+gkKgDVwJ75T3GlN09OlyQ==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfytbjmv9-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Fri, 11 Dec 2026 16:17:30 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Sat, 12 Dec
- 2026 00:17:30 +0000
-Date: Fri, 11 Dec 2026 16:17:28 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
-        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
-        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
-        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
-        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
-        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
-        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
-        <willemb@google.com>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
-        <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <axySmOKxNlcgpXeD@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
- <179623843543.3146.15809986398511576502@kernel.org>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Oa4lm7u6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=8+NibVqtwBnYoNGgk2Q7nb6X4jdKvKkn3b2MKYWHbF8=; b=Oa4lm7u6cRH4Kn4ik375rAb+3O
+	bzIHJDWtNtL8+r9YDS6/dbvFLnJuPa6ggL9toraohIrL0YvAWobpCvjQLVx09Op0AJ7k3h3BxRovW
+	hCBNHneS+YkKlD/bfEUHZsesjg74z4XKFO3PwbSuYaPuRru6sJGcZ4PIagXBKz997tUg=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcAoJ-004hWf-4p; Sat, 12 Dec 2026 01:17:59 +0100
+Date: Sat, 12 Dec 2026 01:17:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Mohsin Bashir <mohsin.bashr@gmail.com>
+Cc: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>,
+	netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	Filip Jensen <dev-Felipe.Jensen@duagon.com>
+Subject: Re: [RFC net-next v2 1/1] net: ethernet: add MEN Z87 driver
+Message-ID: <3d8ea784-c362-4f32-9b2d-1299b673bf80@lunn.ch>
+References: <20261210135423.51961-1-dev-josejavier.rodriguez@duagon.com>
+ <20261210135423.51961-2-dev-josejavier.rodriguez@duagon.com>
+ <b278120b-98b0-49dc-8a50-c2f2e0f13621@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,85 +65,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179623843543.3146.15809986398511576502@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX3WqjStOrdNAM
- Rr82jJMiPn9mbPs3yYfbvGGl3SuoJ4z6dI1XfC61itgeR/Q8Th2YcRUCT7tZpTs27vutIN5dYb6
- kaaN77kB/mAsOKODuuIkmO5Yre/ezyYo3FE64wm0XRIPvjCmcx5TpPKdkMGWZr3l238s6l3A/Ji
- fRtc7kp78rmH7t49Q2PxHASATuoghkEJOHGWvk2IvgHiI9ggnYspfqjFJ0ssvLvXcUowFUFVJnn
- f8gBOU3gio4rHP9MZJseWBZn9I//eMQM+4J59QPylDm7xVL711xtDfd5jeCUWtoRrdH0wH1W3yQ
- T+vuZC3Jo7nnvEqjRZMcV7MwydvY3P9eCOAMVEjxsJfmZDdY+2S6LuKvvfCdIYKB9nC1ud2Bab7
- PVIPRRMSrbX/m1mcGygQxsqJsiVXQ3n5TV2Uox3phdwrIgnRRg82OZNH6Q0xzMYZeJfvEeQl/5b
- 7jKI7V9N+CYi7HSjlEg==
-X-Proofpoint-GUID: waPygWcLnodsPAT2ZRjRKmh3kHDjeK_3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX5SINTlpjEPCC
- mkygYyZIgSGRbHzdY28nsHyuJS7jwP0WxbYCdF1EyBofWRXyUGW+5U0Ei/BM5H/j/8AFG13ZeZf
- WHqTleisJwR4p+dWaC2bgQKCPJHlf/A=
-X-Proofpoint-ORIG-GUID: waPygWcLnodsPAT2ZRjRKmh3kHDjeK_3
-X-Authority-Analysis: v=2.4 cv=O4esLx9W c=1 sm=1 tr=0 ts=6b1c929a cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=VwQbUJbxAAAA:8
- a=SENv1gbSpHLHGuO4b7cA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-11_01,2025-10-01_01
+In-Reply-To: <b278120b-98b0-49dc-8a50-c2f2e0f13621@gmail.com>
 
-On Wed, Dec 02, 2026 at 07:07:15PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Can the assign sweep land after this insert but before the thread in
-> vsock_connect() wakes up?
-> [ ... ]
-> virtio_vsock_reset_sock() already writes TCP_CLOSE the same way, but
-> only when the device itself resets. Here a netlink command on a live
-> device can hit exactly the handshake window that
-> vsock_maybe_set_connected() was added to close.
+On Thu, Dec 10, 2026 at 06:04:43PM -0800, Mohsin Bashir wrote:
+> 
+> 
+> On 12/10/26 5:54 AM, Jose Javier Rodriguez Barbarin wrote:
+> > Add support for 16Z087 Ethernet core on MCB devices.
+> > 
+> > The MAC is based on the OpenCores design and connects to the PHY
+> > over MII. It supports 10/100 Mbps operation and half/full duplex
+> > with link management handled by phylink.
+> > 
+> > Reviewed-by: Filip Jensen <dev-Felipe.Jensen@duagon.com>
+> > Signed-off-by: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>
+> > ---
+> >   MAINTAINERS                                   |    9 +
+> >   drivers/net/ethernet/Kconfig                  |    1 +
+> >   drivers/net/ethernet/Makefile                 |    1 +
+> >   drivers/net/ethernet/men/Kconfig              |   34 +
+> >   drivers/net/ethernet/men/Makefile             |    6 +
+> >   drivers/net/ethernet/men/z87/Makefile         |    8 +
+> >   .../net/ethernet/men/z87/men_z87_ethtool.c    |   63 +
+> >   drivers/net/ethernet/men/z87/men_z87_hw.h     |  217 +++
+> >   drivers/net/ethernet/men/z87/men_z87_i2c.c    |  233 ++++
+> >   drivers/net/ethernet/men/z87/men_z87_i2c.h    |   17 +
+> >   drivers/net/ethernet/men/z87/men_z87_main.c   | 1229 +++++++++++++++++
+> >   drivers/net/ethernet/men/z87/men_z87_main.h   |  118 ++
+> >   drivers/net/ethernet/men/z87/men_z87_phy.c    |  229 +++
+> >   drivers/net/ethernet/men/z87/men_z87_phy.h    |   17 +
+> >   drivers/net/ethernet/men/z87/men_z87_regs.h   |   94 ++
 
-This window isn't new. virtio_vsock_reset_sock() does the same on device
-removal and transport reset (TCP_CLOSE and ECONNRESET without lock_sock(),
-vsk left in the connected table), so a connect() woken after it ends up in
-the same state today. The bug is in how those reset paths interact with
-connect(), not in the assign, so I'd rather fix them together in their own
-patch.
+> Can we please split it up in multiple patches? It is hard to review as a
+> single file and keep track of what is going on.
 
-> [Severity: Medium]
-> Can this tap packets into a namespace other than the one whose socket
-> produced them?
-> [ ... ]
+Hi Mohsin
 
-The tap sticks with the device, so if already queued pkts land on the
-device after it moves into another namespace, I think that is a
-tolerable delay in enforcing the new namespace boundary.
+Please always trim the quoted text to just the needed context.
 
-> [Severity: Medium]
-> With this set, VSOCK_CMD_DEV_NETNS_SET can move a live device.
-> vsock_g2h_reset_unreachable_sk() then marks connected guest sockets
-> TCP_CLOSE with ECONNRESET. Is the host ever told that those connections
-> are gone?
-> [ ... ]
-> Should the sweep send an OP_RST to the device for each socket it resets?
+I pages down maybe ten times and found no comments. Is this the only
+comment or where there others?
 
-No. The peer will find out on its next send, just like in the case of
-device or transport removal.
-
-> [Severity: Medium]
-> Documentation/admin-guide/sysctl/net.rst says:
->
->   "A connection still being set up when the device moves is refused with
->   a reset once the peer answers it."
->
-> Does that hold in the common case?
-> [ ... ]
-> Should the sweep also reset SYN_SENT sockets in unreachable namespaces?
-> Otherwise, should the documentation describe the timeout behaviour?
-
-Yeah the doc is wrong here. I'll change it to say connect() fails with
-ETIMEDOUT.
-
-In case I forgot in the other thread...
-
-pw-bot: cr
-
-Best,
-Bobby
+   Andrew
