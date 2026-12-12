@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073505;
-	b=CTBDTB+HFp9oHpmpkTDAyD8G7RYbXf+X2eVZ3L2Yrr02HvBS3D6J5HSl02rUefVzINLw
-	 pZy5v0eMruiZfY6QRWQ276EusSTWaUa95mBPh+1UCyAZywD4P9iCFTf2IAOks0a6fa9+F
-	 V6HnB+V0eKdRxvhwDfQX3Bj76NBh9MjVvMG3YSxYnOxLP3WuZldWL45sK9X5TmIFnxPvK
-	 bYZ4EhxG7w5lp8bNjxV6S/adCrAkHC/dM+LHTfYsIrSs78y77vDAU2yn2cdiANmL/FFKn
-	 NMscm6JaKwuLUi8bbMq/mAUgXf1yD9QZhtfteKsf/Yf1Gb7oUR8EMd7OoPE+wP53aKw==
+	t=1797073895;
+	b=OBIgik9UWFzNG1pbls1SBbAR654DL7MCFjsMKJLwUbwREx0qTpa8SVpqi+tbRZh50iPs
+	 cMGrBNuFDafCMxiedw+3RJNtU9LHf8sSZtsy8zPWs1lRO4Omv+kJbNXKSe3fasaM9YEVo
+	 1MoOiAyDO7mS26AakboUNYKvWaDPKLaIqcqI5/WcGdy8Xx/nyDH8ttyySd0drE2fuCjM9
+	 3YtPBfCGfhQrC73PS/5Tsd/byU+6++QWTtygNQi51RylqL7SFrh7WX6D0rX1TY5Uic8bj
+	 KlUMyQzHHe4m+7WzY610hSWvbvFh+yjAqbb9ys5X1Dc+I4rBJB7eJ2J2krXKRPB6wKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073505;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=emO+QmzvcBKJW+GeWwoWGCnw/8BwHtNJSQ0nwpJEDKI=;
-	b=AJU18HzSfv8ZglcW7jnGmgtUHqdgs9cLPfzu/YSI9hgdsrOkwf25WnaZKZDHKUbcIH1L
-	 nUx0u3rBiTXyt1tBfR00C+7FzXWQBBF15zNIA7UELuPa5tIi9ulJZXNndqJdNk63MsSnD
-	 w+me0/IBWOdY11kXTCpgo/OyE4Qf7DFzcYsojXDTmvB8BcO0ssUG22eyo22ss7sRxypD9
-	 Aiu7BPj9M2hjLwM2R7YqW7R0Ahmu0fNupLQ1w68UxTV3iFamCRGnM53BGQDzjyp9ySZUm
-	 FuBR350xXZBth3bap0IL2VmVsghOuupJFns/Yd64qZu8L052StHgfc9aFG3Tx9XdevA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797073895;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=tKa6KLCRl5MUI8OoZe9bwL961yg7I8aLY/O/kmTWuVg=;
+	b=YWil4FQb+kCmSOoPoSFeNrOnNpanm3vIH6GYv+3alF5Bvw8g9uc7StjBYMK9nxPdKL8Q
+	 SIeAL1MncgulFmpsXHXf7ZNDdcuU3R1BS1af497PB7UTp52GQvUug3px1g7uX8PoEfCDk
+	 qkpvGtC4/0IZ8y0YP+y8yjklJTeB/iT0ujI9YXlAgoQHOSwCaH8ZyQ1Nl7huaMDARtl4l
+	 nP3wWjAeDZU6ACBSm2JMy+z2+ljK9OiUtX2MkX0m7UlkEqi1dYDjfNVm5OHpWWfRmdO3d
+	 2PaPnhaT2ejb2nIvanoFH3bbe3RaS/wxXK1Bpw+K/BipoW9moQ+wvgAwPUzFDSvUWkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fr+7pwIw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s7fJ2hHJ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DFD606A31D;
-	Sat, 12 Dec 2026 11:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C4FF606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 11:11:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C4FF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fr+7pwIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9EF51F00936;
-	Sat, 12 Dec 2026 11:05:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797073504;
-	bh=emO+QmzvcBKJW+GeWwoWGCnw/8BwHtNJSQ0nwpJEDKI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fr+7pwIwXhgAm1K2tE60w8eu84/A/zeHs8MzuG8PlnJLUo4xmlgBom8LPrRcFPsiT
-	 3ApEgzMSp0+NinppBW/QpSpAUU2vLdbscZUXxobcZk7/SWcz4zE4oIMP1nWfI/L77f
-	 ZGg+OLvhkNpLeDzP+7nWUr7wxXAToeGKdV223AralAicHFaR4ag5PbxtnB7PqheGCz
-	 2qMeKAc42koXWpnaAskLPfda6hQd1BX1DseqcXeXPDsSCoTVaEitiTeS/mYMoeUybk
-	 z6JNWHtvKMhSuh9QNdTfYtQKQ/4Y8YyVc/pB9EQ9jhwErE5IPOP2IerTTZgV3LGI4H
-	 W4l/Gw5zLXCcQ==
-Subject: Re: [PATCH] net: ethernet: ravb: Stop TX queues synchronously before
- freeing the rings
-From: netdev-bot+sashiko@kernel.org
-To: claudiu.beznea@kernel.org
-Cc: niklas.soderlund@ragnatech.se, paul@pbarker.dev, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- sergei.shtylyov@cogentembedded.com, mitsuhiro.kimura.kc@renesas.com,
- claudiu.beznea@tuxon.dev, netdev@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
- claudiu.beznea.uj@bp.renesas.com, stable@vger.kernel.org
-Date: Sat, 12 Dec 2026 11:05:03 +0000
-Message-ID: <179707350332.3148.1459034174078311211@kernel.org>
-In-Reply-To: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
-References: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s7fJ2hHJ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C6E544E4198A;
+	Sat, 12 Dec 2026 11:11:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 77AED60439;
+	Sat, 12 Dec 2026 11:11:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6483711ED1466;
+	Sat, 12 Dec 2026 12:11:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797073884; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=tKa6KLCRl5MUI8OoZe9bwL961yg7I8aLY/O/kmTWuVg=;
+	b=s7fJ2hHJBXD6fe7dEt3VT8HtAslmolz8LMkxq7LMr5pJGCHpSOho5mdy4SSc+HxAuW7PMz
+	BKpsLqQoDu6gPbPZ4mY1TLP07UXS6wSNvecBOk2RP8DmF4U+/pelemk+Ymge2tQ32xIt7i
+	2XH1Le2bUOzdI6ZsPPj8NsSRPM1nTqb1IULPxxGzetLAJsLjkANQnUSoOB6bx5QvF7QWr7
+	It2CU5EAcJw0eyOhBFwN+X08LzmYCHM7GyRfl6DlrdrU6SOCZTF3uRmz7ysnh0QcwJ/KNl
+	YaK8XoZizGIhTVIFQQJ6mjmejsFM849sqicmeHSY52h1tJJRB0wgSKh/r63nYw==
+Message-ID: <c82dcc13-2501-45af-906e-054deb39bc92@bootlin.com>
+Date: Sat, 12 Dec 2026 12:11:15 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,244 +62,195 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ stable@vger.kernel.org
+References: <20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 2 · Low: 0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/11/26 13:31, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the DMA stops before
+> kexec hands its memory to the next kernel. The Rockchip glue driver has
+> no .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Put the shutdown logic in a helper in the platform code, so that the
+> other platform glue drivers can adopt it as they get tested.
+> 
+> Don't rely on userspace taking the interface down first: "kexec -e" from
+> kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
+> the reboot syscall itself since systemd v261, as do initramfs loaders.
+> On an RK3576 board with the link up and LAN traffic flowing, the next
+> kernel then fails to unpack its initramfs ("ZSTD-compressed data is
+> corrupt") or oopses later, with frames sent after the handover found in
+> its memory.
+> 
+> Leave an interface armed for Wake-on-LAN, by the MAC or by the PHY,
+> alone on power-off, as closing it detaches the PHY and asserts its
+> reset, while a running DMA is harmless once the power is cut. Check for
+> it under RTNL, as ethtool can still change it while devices shut down.
+> 
+> Drop a pending adapter reset, as its dev_open() would runtime-resume the
+> device after shutdown.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
+> Testing: on an RK3576 board. To make the problem visible, kexec with
+> --no-ifdown while another host sends frames to an unused unicast address
+> and the old kernel's interface is in promiscuous mode, then scan the new
+> kernel's RAM through /proc/kcore for frames sent after the old kernel
+> printed "Bye!". Without the fix, the next kernel failed to unpack its
+> initramfs, hung before mounting the root filesystem or oopsed, and the
+> scan found such frames in pages the old receive ring had posted. With
+> it, 3 of 3 kexecs booted with no such frames.
+> 
+> The Wake-on-LAN exception on power-off is there because dev_close()
+> ends in phy_detach(), which asserts the PHY reset: a board waking from
+> power-off through its PHY would lose that, while a running DMA does no
+> harm once the power is cut.
+> 
+> The other platform glue drivers will follow through net-next, once this
+> reaches it.
+> ---
+> Changes in v3:
+> - Use the helper in dwmac-rk only, leaving the other glue drivers to a
+>   follow-up through net-next (Maxime)
+> - Point Fixes: back at the dwmac-rk driver
+> - Leave an interface alone on power-off when its PHY handles
+>   Wake-on-LAN too, and check for that under RTNL (Sashiko)
+> - Drop a pending adapter reset on shutdown (Sashiko)
+> - Mention "systemctl kexec" in the commit message, as systemd issues the
+>   reboot syscall itself since v261
+> - Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
+> 
+> Changes in v2:
+> - Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
+>   it in every platform glue driver, calling it from the dwmac-sun8i
+>   shutdown callback too (Maxime)
 
-- [High] The fix is incomplete: two other paths in the same driver can
-  still hit the NULL dereference this commit fixes.
-- [High] In ravb_close(), the new netif_tx_disable() at line 2389 runs
-  after the PTP TX-timestamp list (priv->ts_skb_list) has been torn down…
-- [Medium] On the suspend path, the TX-timeout work can be queued after
-  ravb_close() has cancelled it.
-- [Medium] The new synchronous TX stop at line 2389 comes after
-  ravb_stop_dma() (line 2370).
+Thanks :)
 
---
-
-net: ethernet: ravb: Stop TX queues synchronously before freeing the rings
-
-This commit adds netif_tx_disable() to ravb_close(), after NAPI is
-disabled and before ravb_ring_free(). The goal is that a ravb_poll()
-which wakes a TX queue during suspend can no longer let ravb_start_xmit()
-run against freed TX rings.
-
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8b..89ee2baf145c6 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -2386,6 +2386,8 @@ static int ravb_close(struct net_device *ndev)
->  		napi_disable(&priv->napi[RAVB_NC]);
->  	napi_disable(&priv->napi[RAVB_BE]);
+> - Leave an interface armed for Wake-on-LAN alone on power-off
+> - Point Fixes: at the original driver, which every platform glue
+>   inherits the problem from
+> - Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 30 ++++++++++++++++++++++
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
+>  3 files changed, 32 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index 01fec12aa16a..1bb4833964b1 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> @@ -1813,6 +1813,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
 >  
-> +	netif_tx_disable(ndev);
+>  static struct platform_driver rk_gmac_dwmac_driver = {
+>  	.probe  = rk_gmac_probe,
+> +	.shutdown = stmmac_pltfr_shutdown,
+>  	.driver = {
+>  		.name           = "rk_gmac-dwmac",
+>  		.pm		= &stmmac_simple_pm_ops,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> index fc5c62b77588..8a997331898a 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/of_net.h>
+>  #include <linux/of_mdio.h>
+>  #include <linux/phy.h>
+> +#include <linux/rtnetlink.h>
+>  
+>  #include "stmmac.h"
+>  #include "stmmac_platform.h"
+> @@ -913,6 +914,35 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
+>  }
+>  EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
+>  
+> +/**
+> + * stmmac_pltfr_shutdown
+> + * @pdev: pointer to the platform device
+> + * Description: Closes a running interface, so that the DMA stops before
+> + * kexec hands its buffers to the next kernel. Leaves an interface armed for
+> + * Wake-on-LAN alone on power-off.
+> + */
+> +void stmmac_pltfr_shutdown(struct platform_device *pdev)
+> +{
+> +	struct net_device *ndev = platform_get_drvdata(pdev);
+> +	struct stmmac_priv *priv = netdev_priv(ndev);
 > +
+> +	rtnl_lock();
+> +	if (system_state == SYSTEM_POWER_OFF &&
+> +	    (ndev->ethtool->wol_enabled || device_may_wakeup(&pdev->dev))) {
 
-[Severity: High]
-Does netif_tx_disable() come early enough to protect priv->ts_skb_list?
+I don't see other drivers looking at ndev->ethtool->wol_enabled for this.
 
-Earlier in ravb_close(), before napi_disable(), the PTP timestamp list is
-torn down without priv->lock:
 
-ravb_close() {
-	netif_tx_stop_all_queues(ndev);
-	...
-	if (info->ptp) {
-		list_for_each_entry_safe(ts_skb, ts_skb2, &priv->ts_skb_list, list) {
-			list_del(&ts_skb->list);
-			kfree_skb(ts_skb->skb);
-			kfree(ts_skb);
-		}
-	}
+> +		rtnl_unlock();
+> +		return;
+> +	}
+> +
+> +	netif_device_detach(ndev);
+> +	if (netif_running(ndev))
+> +		dev_close(ndev);
+> +	clear_bit(STMMAC_RESET_REQUESTED, &priv->state);
+> +	rtnl_unlock();
+> +
+> +	cancel_work_sync(&priv->service_task);
+> +}
+> +EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
 
-	cancel_work_sync(&priv->work);
-	...
-	napi_disable(&priv->napi[RAVB_BE]);
+I'm sorry if this is frustrating, sashiko saying things on one side, and me on the
+other, but the LLM bots have a tendency of raising so many points that the original
+intent is lost.
 
-	netif_tx_disable(ndev);
-	...
-}
+I think we need to go simpler, your issue is that you have corruptions as DMA is kept
+runnig during shutdown->kexec.
 
-The window described in the commit message is still open at that point.
-ravb_poll() for RAVB_NC can call netif_wake_subqueue(ndev, q), and
-ravb_select_queue() sends every SKBTX_HW_TSTAMP skb (e.g. from ptp4l) to
-RAVB_NC.
+Maybe something like this would work, and wouldn't have the nasty effects of dealing
+with the WoL and PHY handling aspects ?
 
-ravb_start_xmit() then adds to the same list while holding only
-priv->lock:
++void stmmac_shutdown(struct device *dev)
++{
++       struct net_device *ndev = dev_get_drvdata(dev);
++       struct stmmac_priv *priv = netdev_priv(ndev);
++
++       rtnl_lock();
++       netif_device_detach(ndev);
++
++       if (netif_running(ndev)) {
++               mutex_lock(&priv->lock);
++               stmmac_disable_all_queues(priv);
++               stmmac_stop_all_dma(priv);
++               stmmac_mac_set(priv, priv->ioaddr, false);
++               mutex_unlock(&priv->lock);
++       }
++
++       rtnl_unlock();
++}
++EXPORT_SYMBOL_GPL(stmmac_shutdown);
 
-	ts_skb->skb = skb_get(skb);
-	ts_skb->tag = priv->ts_skb_tag++;
-	priv->ts_skb_tag &= 0x3ff;
-	list_add_tail(&ts_skb->list, &priv->ts_skb_list);
+I haven't tested though :( Can you give this a try ?
 
-If this runs at the same time as the walk in ravb_close(), can
-list_add_tail() link to, and write into, a ts_skb that is being
-list_del()'d and kfree()'d? If it runs after the walk, the new entry
-would outlive ravb_close().
+Maxime
 
-Would it make sense to do the napi_disable() + netif_tx_disable() quiesce
-before the ts_skb_list cleanup, rather than just before ravb_ring_free()?
-
-[Severity: Medium]
-There is a related ordering question about ravb_stop_dma(), which is
-also called before this point:
-
-ravb_close() {
-	...
-	if (ravb_stop_dma(ndev) < 0)
-		netdev_err(ndev,
-			   "device will be stopped after h/w processes are done.\n");
-	...
-}
-
-ravb_stop_dma() checks once that TX is idle (TCCR, then CSR.TPO). It
-then disables E-MAC RX/TX, requests CCC.DTSR and switches to CONFIG
-mode.
-
-If ravb_poll() has woken the queue again, ravb_start_xmit() can still
-write a descriptor and ring the doorbell after that check:
-
-	dma_wmb();
-	ravb_modify(ndev, TCCR, TCCR_TSRQ0 << q, TCCR_TSRQ0 << q);
-
-If the DTS or CONFIG wait then times out, ravb_close() only prints a
-message. It then goes on to ravb_tx_free(..., false) and
-dma_free_coherent() of tx_ring[q]. Could the DMAC still be reading, or
-writing back, those descriptors at that point?
-
-Whether the DMAC actually touches the freed memory depends on how the
-hardware handles DTSR and the CONFIG transition, so this may not be
-reachable in practice. Moving napi_disable() + netif_tx_disable() before
-ravb_stop_dma() appears to close it either way.
-
-[Severity: Medium]
-The commit message says:
-
-    The TX timeout work cannot restart the queues in this window, as it
-    requires rtnl_lock(), which is held by all callers of ravb_close().
-
-Does this hold for work that is queued after cancel_work_sync() has
-returned?
-
-ravb_suspend() uses netif_device_detach() rather than dev_close(), so
-the dev_watchdog() timer is neither stopped nor waited for. A
-dev_watchdog() that passed its netif_device_present() check just before
-the detach can still call ravb_tx_timeout() -> schedule_work(&priv->work)
-under tx_global_lock. That requires a TX queue that has been stalled for
-longer than watchdog_timeo.
-
-Suppose that call lands after this sequence in ravb_close():
-
-	cancel_work_sync(&priv->work);
-	...
-	netif_tx_disable(ndev);
-
-netif_tx_disable() only waits for tx_global_lock to be released. The
-work that was queued is still pending.
-
-After ravb_suspend() calls rtnl_unlock(), ravb_tx_timeout_work() gets
-rtnl_trylock(). It does not check netif_running() or
-netif_device_present():
-
-ravb_tx_timeout_work() {
-	...
-	netif_tx_stop_all_queues(ndev);
-
-	/* Wait for DMA stopping */
-	if (ravb_stop_dma(ndev)) {
-		...
-		ravb_rcv_snd_enable(ndev);
-		goto out;
-	}
-
-	ravb_ring_free(ndev, RAVB_BE);
-	...
-out:
-	netif_tx_start_all_queues(ndev);
-	...
-}
-
-If ravb_stop_dma() succeeds, would the second ravb_ring_free()
-dereference the NULL priv->rx_buffers[q]? Would it also call
-page_pool_destroy() again on the stale priv->rx_pool[q]?
-
-If ravb_stop_dma() fails, netif_tx_start_all_queues() reopens the queues
-while priv->tx_skb[q] is NULL. Wouldn't the next transmit then crash in
-ravb_start_xmit(), as in the reported trace?
-
-This needs an existing TX stall plus a long watchdog critical section
-(for example slow console output from netdev_crit()), so it is likely
-rare.
-
->  	/* Free all the skb's in the RX queue and the DMA buffers. */
->  	ravb_ring_free(ndev, RAVB_BE);
->  	if (info->nc_queues)
-
-[Severity: High]
-Two other paths in this driver free the rings the same way while the
-qdisc is active, and stop the TX queues only asynchronously. Can they hit
-the same NULL dereference of priv->tx_skb[q]?
-
-The first is ravb_set_ringparam() (ethtool -G on a running interface):
-
-	if (netif_running(ndev)) {
-		netif_device_detach(ndev);
-
-		/* Wait for DMA stopping */
-		error = ravb_stop_dma(ndev);
-		...
-		synchronize_irq(ndev->irq);
-
-		/* Free all the skb's in the RX queue and the DMA buffers. */
-		ravb_ring_free(ndev, RAVB_BE);
-		if (info->nc_queues)
-			ravb_ring_free(ndev, RAVB_NC);
-	}
-
-The second is ravb_tx_timeout_work():
-
-	netif_tx_stop_all_queues(ndev);
-
-	/* Wait for DMA stopping */
-	if (ravb_stop_dma(ndev)) {
-		...
-	}
-
-	ravb_ring_free(ndev, RAVB_BE);
-	if (info->nc_queues)
-		ravb_ring_free(ndev, RAVB_NC);
-
-Neither calls napi_disable() or netif_tx_disable(), so ravb_poll() can
-still run and do:
-
-	ravb_tx_free(ndev, q, true);
-	netif_wake_subqueue(ndev, q);
-
-That reopens the queue. A packet sent before ravb_dmac_init() reallocates
-the rings would then reach this in ravb_start_xmit() with
-priv->tx_skb[q] == NULL:
-
-	priv->tx_skb[q][entry / num_tx_desc] = skb;
-
-NAPI is still enabled in both paths. Can a running ravb_poll() also call
-ravb_rx() or ravb_tx_free() on rings that ravb_ring_free() is freeing
-without priv->lock?
-
-In ravb_set_ringparam(), synchronize_irq(ndev->irq) only waits for the
-hard IRQ handler, not for a scheduled NAPI poll. On multi_irqs SoCs it
-does not cover the per-queue IRQs at all.
-
-The subject is "Stop TX queues synchronously before freeing the rings".
-Should these two sites get the same treatment?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208105319.3734439-1-claudiu.beznea%40kernel.org
