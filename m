@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112087;
-	b=rSOBBKwV/+rm1NX1HIjCQWCVIZB1gEqt118z3Jk6y8aq4lU4xmRaghVUHGxLxIhsBG3Y
-	 qNEsUDZ9XUoxBlnGeCkwAiolciGw7J9z3GDMSQHYajV832tUWMmFFlBxWA+CrpLJFf9vV
-	 RUZ58YKgg/05ky63GWxMe4s/PEhHKQeCRf3KaTEXdHeis2GdvKDfoa//ckV1TUjME9WFC
-	 ttK8RZhcUBTPkJIN9oZ0pPVL6hP42ewFTYe8jW4nP7KbsTaV1AUG0KVP5KULlFJTAsY3x
-	 dEcoU1/+nOwM9DIUND9n32Kw/43zZ0F+knoQcCc5RZk6DDFlWjwJCLK7D7effG9R8Gg==
+	t=1797112088;
+	b=etSUcujDQteoxp3yqlFPRvg7u+guF/B9tFbsYORzSBn1xAHUO+naucqPVatLO156+y+q
+	 ujjgUy+Kf0fxEAr4a2p4UmG1Be6WYfozZ+LB/vJRinDCSKIyhW+6wcQVS5MAHshlBM1Ay
+	 kp3eGXxnWU+8Cv2rt00fYMkudafFXmUe0Ja88l6XHUs5vgmVVmpheBLeZr+cYAWyP+9ge
+	 VCz6GbJX/sQvEXAK05Ftoj9f/eeTXuV+4JVxhVosofYw/fAvsKVQRMU1sXr7dWNzx8m+W
+	 jvIVvd3emjHw9i6ek9xN73trG9PN1EvkYYQxL6NIi2AvZ4rfjw5Yg4wh3FgwihZGnGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112088;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=j37dJ19x/GRHxdrYWgbX3VQnK7PBh7xemJWnp+zwGIA=;
-	b=kUgxobe7juTRNQeFIsMWscJPzlV/WKl92VKXAcB2abAjS5CCAX8AbC149F3bYYwHMpar
-	 r4O2yv+xKGTNm99LV37FF7R3unRbxDJLn/IeqZUln23tUzkdhtj9n1RuWnK2Z/RG7lVR2
-	 pa6rsSyOju0GxhFH4nazZuO0sfuidohOHp1MVX1db/vSpLT2NgceyYnRCYmYSmhx/MyxO
-	 gq0F8s+9Fp8SdgHnSBSvE9IkBCHTBx4YdlQUQWL01Ca8s81ZHsTRnyY/yW1XiXsAHHLWr
-	 J2m+r8awLyn4JcqoVgnY4vvjZJCoqLIhBoUYko/1RG2GC4Uo3gXBo6TaJZr3hXVGHVg==
+	bh=IrozYI719mcTUmaeuEfeamcXkAHNrzo03ODkYQsIXhE=;
+	b=NyUBQxwgtvWc3LUW6RbUfpEKCzprOJqa/MpyK/aXTXVF9ZoMjJucK7JTapadMBm6RAe2
+	 PuBaCp2ckKkwbjeCuoROBoq6C9v9+IlxzIhc423Oe0TMsmvPs+q1r3P1lMPVN5JMQz43H
+	 aVcol9IYM9K8k8ZvxPTT+g86JRMKZ1L/GtV9IhhiOF6J6IUFJ4AW5lcqMcXgxsV4ncuLG
+	 nm6plGbJx9iKYrljgtWOm4U+Zzjms1DYmIpLrNRK7dcCQM16oGI329ct2jmcVsqHsb4C2
+	 k06Aq/sSlR+0ITneZxEMA87mmAtWm0rBlh4pYoauWBWck2awGKVEaEHmKOfpdQz567A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGEHmltD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geLCH3PB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D983606A327
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 21:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70252606A329
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 21:48:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGEHmltD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7981F01565;
-	Sat, 12 Dec 2026 21:48:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geLCH3PB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963411F01564;
+	Sat, 12 Dec 2026 21:48:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797112087;
-	bh=j37dJ19x/GRHxdrYWgbX3VQnK7PBh7xemJWnp+zwGIA=;
+	s=k20260515; t=1797112088;
+	bh=IrozYI719mcTUmaeuEfeamcXkAHNrzo03ODkYQsIXhE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EGEHmltDrQiABqbjZF04NEjs8OqaSXUnQIJDPaPh2G41dTOOIFJeZE907QBYa10Pp
-	 apg4jpq+pS2Inwn5HBzuk86G8ySoyvDd6ThR/PG53ERJ+SJXi7hrJnGKN+4S9Ss6bO
-	 1pcQ3Fzmc5LdUGMhZgXkl8e6j1NzwLBNvGs4wBaHX62eqjEf91DU4Oeioqo2HUQ4Ko
-	 hfmpkcq+oVEQYlexkalo9ZSXGIfyJqBMAiqlTXt0jOiUldAx38oLiBETQ0d6AETg4x
-	 nRQ0gT/RMcI0zoX/PzVtyw7HWKrDuN7MbRz/4+2ssUoGOPH7GiMRG1+oL2S0sEXZcn
-	 QWQmVU35HB46A==
-Subject: Re: [PATCH net-next v7 5/6] net: dsa: motorcomm: Treat the whole LAG
- as a hairpin unit
+	b=geLCH3PBP3NbJMmVRFVtS30dBTETPuW5PuraTOV9lIP9UsDQbbULvYk71csTiqa1M
+	 4r3Ouw+yF7faKECHdLfFOQNfDWhA/RlJKqKuog2HNLoFlY6QBvDKp6TxOBEAtU2+1K
+	 VH6hMtyzEEOfOPjmliPEUuqckzkKwlUERuen0Pqgk0WgmbMDpyqUBLvpClWgBrGhzI
+	 qaX0JkudKI6VGAuedzGg8r6htMFK8D/XMz9JHhCRF8VcSOFVtnDAn+MQPJ7maV+d57
+	 0rW3pSoJ0oBjpfmwC0xt6j5PNJFGYkpnmrbMq9yehMOpFshAY3Iw5tvpKR4HKYK9Z0
+	 aaXG5mlBOxiqg==
+Subject: Re: [PATCH net-next v7 6/6] net: dsa: motorcomm: Reject bridge
+ changes that break redirect rules
 From: netdev-bot+sashiko@kernel.org
 To: mmyangfl@gmail.com
 Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Sat, 12 Dec 2026 21:48:06 +0000
-Message-ID: <179711208613.3136.7704404659260623932@kernel.org>
-In-Reply-To: <20261211213729.1433287-6-mmyangfl@gmail.com>
-References: <20261211213729.1433287-6-mmyangfl@gmail.com>
-X-sashiko-severity: Medium
+Date: Sat, 12 Dec 2026 21:48:07 +0000
+Message-ID: <179711208716.3136.8346519334136135613@kernel.org>
+In-Reply-To: <20261211213729.1433287-7-mmyangfl@gmail.com>
+References: <20261211213729.1433287-7-mmyangfl@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,10 +63,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 2 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,179 +74,250 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In yt921x_isolation_calc_bridge(), hairpin overrides port
-  isolation, but the software bridge gives isolation priority.
-- [Medium] net: dsa: motorcomm: hairpin else branch overrides BR_ISOLATED
-  on LAGs
-- [Low] The Fixes: tag blames 186623f4aa72 ("net: dsa: yt921x: Add
-  support for Motorcomm YT921x"), but that commit never offloaded a LAG.
-- [Low] This patch carries a Fixes: tag but only changes
-  yt921x_isolation_calc_bridge() and its hairpin_mask local.
+- [High] The fix leaves bridge leave unguarded, and bridge leave also
+  breaks hardware redirect rules.
+- [High] Default redirect rules (installed without skip_sw) get no
+  protection from this patch.
+- [Medium] The new checks in yt921x_dsa_port_pre_bridge_flags() do not
+  match how yt921x_isolation_calc_bridge() actually builds the isolation…
 
 --
 
-net: dsa: motorcomm: Treat the whole LAG as a hairpin unit
+net: dsa: motorcomm: Reject bridge changes that break redirect rules
 
-This patch changes yt921x_isolation_calc_bridge() so the hairpin decision
-covers every local member of a LAG instead of just the ingress port. With
-hairpin off, all LAG peers are blocked. With hairpin on, all of them are
-unblocked.
-
-> The bridge port of a LAG member is the whole LAG, so with hairpin off a
-> frame must not loop back through any member of the group.
->
-> Fixes: 186623f4aa72 ("net: dsa: yt921x: Add support for Motorcomm YT921x")
-
-[Severity: Low]
-Is this the right commit for the Fixes: tag?
-
-At 186623f4aa72 the driver had no .port_lag_join or .port_lag_leave, so
-dsa_switch_lag_join() returned -EOPNOTSUPP:
-
-net/dsa/switch.c:dsa_switch_lag_join() {
-	if (info->dp->ds == ds && ds->ops->port_lag_join)
-		return ds->ops->port_lag_join(...);
-	...
-	return -EOPNOTSUPP;
-}
-
-dsa_port_lag_join() then calls dsa_port_lag_destroy(). That leaves dp->lag
-NULL, and the members run as a software LAG. In that setup the hardware
-never forwards between LAG members as one group, so the loop back case
-described here can't happen.
-
-The hardware LAG grouping (ds->num_lag_ids, yt921x_dsa_port_lag_join())
-arrived in:
-
-0b42aeb46873 ("net: dsa: yt921x: Add LAG offloading support")
-
-Should the tag point at that commit instead? As written, stable tooling
-would queue this for trees that have the driver but not LAG offload, and
-there the patch does nothing.
+This adds per-port, per-destination counters for offloaded redirect
+rules. The counters are used to reject bridge joins and bridge flag
+changes (disabling hairpin, enabling isolation) that would make port
+isolation block an already installed redirect.
 
 > diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index ed4dd55ef74c6..c92051c2717f4 100644
+> index c92051c2717f4..4e5ce7a947bde 100644
 > --- a/drivers/net/dsa/motorcomm/chip.c
 > +++ b/drivers/net/dsa/motorcomm/chip.c
-> @@ -1351,21 +1351,29 @@ yt921x_isolation_calc_bridge(struct yt921x_priv *priv, u16 ports_mask,
+> @@ -1541,9 +1541,55 @@ yt921x_dsa_port_pre_bridge_flags(struct dsa_switch *ds, int port,
+>  				 struct switchdev_brport_flags flags,
+>  				 struct netlink_ext_ack *extack)
+>  {
 
-[Severity: Low]
-This patch has a Fixes: tag, but yt921x_isolation_calc_bridge() and its
-hairpin_mask local don't exist at the base of this series. They come from
-the earlier patch "net: dsa: motorcomm: Derive port isolation masks on the
-fly", which has no Fixes: tag.
+[ ... ]
 
-Before that refactor, yt921x_bridge() computed the per-port mask from the
-cached pp->hairpin:
+> +	if ((flags.mask & BR_HAIRPIN_MODE) && !(flags.val & BR_HAIRPIN_MODE) &&
+> +	    pp->acl_dst_cnts[port]) {
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "Cannot disable hairpin mode while there are hairpin redirect rules");
+> +		return -EINVAL;
+> +	}
 
-		if (!pp->hairpin)
-			ctrl |= BIT(port);
-		else
-			ctrl &= ~BIT(port);
+[Severity: Medium]
+Does this check cover ports in an offloaded LAG? In
+yt921x_isolation_calc_bridge(), the hairpin flag controls the whole
+lag_mask, not just BIT(port):
 
-Can this fix be backported on its own? It looks like it would need the
-refactor as well, or a rewrite against the pp->hairpin code. Should the
-commit message mention that dependency?
+	/* to isolated ports when isolated */
+	if (isolated_mask & BIT(port))
+		ctrl |= isolated_mask;
+	/* to itself (or LAG members) when non-hairpin */
+	if (!(hairpin_mask & BIT(port)))
+		ctrl |= lag_mask;
+	else
+		ctrl &= ~lag_mask;
 
->  
->  	/* Block from non-cpu bridge ports ... */
->  	dsa_switch_for_each_user_port(dp, ds) {
-> +		struct dsa_port *other_dp;
->  		int port = dp->index;
-> +		u32 lag_mask;
->  
->  		if (!(ports_mask & BIT(port)))
->  			continue;
->  
-> +		lag_mask = BIT(port);
-> +		if (dp->lag)
-> +			dsa_lag_foreach_port(other_dp, ds->dst, dp->lag)
-> +				if (other_dp->ds == ds)
-> +					lag_mask |= BIT(other_dp->index);
+Consider this setup:
+
+  - Ports A and B are both members of bond0.
+  - bond0 is a bridge port with hairpin on.
+  - A skip_sw redirect from A to B is installed, so acl_dst_cnts[B] on
+    port A is non-zero.
+
+Running "bridge link set dev bond0 hairpin off" calls
+yt921x_dsa_port_pre_bridge_flags() once for A and once for B. Each call
+checks only pp->acl_dst_cnts[port] (A->A, then B->B), so the change is
+accepted.
+
+yt921x_bridge_flags()->yt921x_isolation_refresh() then writes lag_mask,
+including BIT(B), into PORTn_ISOLATION of A.
+
+Wouldn't the hardware redirect from A to B then be silently dropped?
+
+The BR_ISOLATED branch below has the opposite problem:
+
+	if (other_brport != brport &&
+	    !br_port_flag_is_set(other_brport, BR_ISOLATED))
+		continue;
+
+This treats a peer in the same LAG as always blocked. With hairpin on,
+calc_bridge clears lag_mask after OR-ing in isolated_mask, so the LAG
+peer stays reachable.
+
+Would this reject a valid BR_ISOLATED change with -EINVAL?
+
+yt921x_dsa_port_bridge_join() checks against the mask computed by
+yt921x_isolation_calc_port(). Could pre_bridge_flags check the whole
+lag_mask, or derive its result from the calc_bridge logic, so that the
+two vetoes agree?
+
 > +
->  		/* to non-bridge ports */
->  		ctrl = ~ports_mask;
->  		/* to isolated ports when isolated */
->  		if (isolated_mask & BIT(port))
->  			ctrl |= isolated_mask;
-> -		/* to itself when non-hairpin */
-> +		/* to itself (or LAG members) when non-hairpin */
->  		if (!(hairpin_mask & BIT(port)))
-> -			ctrl |= BIT(port);
-> +			ctrl |= lag_mask;
->  		else
-> -			ctrl &= ~BIT(port);
-> +			ctrl &= ~lag_mask;
+> +	dp = dsa_to_port(ds, port);
+> +	bdev = dsa_port_bridge_dev_get(dp);
+> +	if (!bdev)
+> +		return 0;
+> +	brport = dsa_port_to_bridge_port(dp);
+> +	ports_mask = dsa_bridge_ports(ds, bdev);
+> +
+> +	if ((flags.mask & BR_ISOLATED) && (flags.val & BR_ISOLATED)) {
+> +		struct dsa_port *other_dp;
+> +
+> +		dsa_switch_for_each_user_port(other_dp, ds) {
+> +			struct net_device *other_brport;
+> +			int i = other_dp->index;
+> +
+> +			if (i == port || !(ports_mask & BIT(i)))
+> +				continue;
+> +			if (!pp->acl_dst_cnts[i] &&
+> +			    !priv->ports[i].acl_dst_cnts[port])
+> +				continue;
+> +
+> +			other_brport = dsa_port_to_bridge_port(other_dp);
+> +			if (other_brport != brport &&
+> +			    !br_port_flag_is_set(other_brport, BR_ISOLATED))
+> +				continue;
+> +
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Cannot isolate port while there are redirect rules");
+> +			return -EINVAL;
+> +		}
+> +	}
 
-[Severity: Medium]
-With hairpin on, can this else branch ever do anything useful now?
+[ ... ]
 
-ctrl starts out as ~ports_mask, so every bridged port, including all
-bridged LAG members, already has its block bit clear. The only bits
-that ctrl &= ~lag_mask can actually clear are bits that were set by
-ctrl |= isolated_mask, or bits set by ~ports_mask itself.
+> @@ -1591,13 +1637,41 @@ yt921x_dsa_port_bridge_join(struct dsa_switch *ds, int port,
 
-The first case lets hairpin override BR_ISOLATED for the whole LAG.
-Every member resolves to the bond through dsa_port_to_bridge_port(),
-so isolated_mask and hairpin_mask both contain all members. The
-software bridge gives isolation precedence: should_deliver() still
-requires !br_skb_isolated(p, skb) when BR_HAIRPIN_MODE is set, so a
-frame from an isolated bond is never sent back into it. The isolation
-mask written for member A would now allow A->B in hardware.
+[ ... ]
 
-The second case happens because lag_mask is not limited to ports_mask.
-The loop picks up every same-switch port with dp->lag set, whether or
-not that port is currently in this bridge. A member can be outside
-ports_mask while bond members leave the bridge one at a time. It can
-also happen if dsa_port_change_conduit() calls dsa_port_bridge_leave()
-and the rejoin fails while dp->lag stays set. In either case the
-hairpin branch clears the ~ports_mask block for that port, and the
-switch can forward from the bridge into a port that is not bridged.
-
-Could the else branch simply be dropped, since ~ports_mask already
-allows forwarding to bridged LAG peers? If this hardware needs the
-self bit cleared explicitly, could the clearing at least be limited to
-lag_mask & ports_mask and skipped when the port is isolated?
-
-[Severity: Medium]
-Does this let hairpin override port isolation for the other LAG members?
-
-For an isolated bridge port, ctrl |= isolated_mask first blocks every
-isolated port. If BR_HAIRPIN_MODE is also set, ctrl &= ~lag_mask then
-clears those bits again. That now applies to every local LAG member, not
-just the ingress port.
-
-dsa_port_to_bridge_port() returns dp->lag->dev for all members, so they
-all share the bond's BR_ISOLATED and BR_HAIRPIN_MODE flags. That means
-isolated_mask and hairpin_mask both contain every member.
-
-In the software bridge, isolation wins over hairpin:
-
-net/bridge/br_forward.c:should_deliver() {
-	return (test_bit(BR_HAIRPIN_MODE_BIT, &p->flags) || skb->dev != p->dev) &&
-		... &&
-		!br_skb_isolated(p, skb);
-}
-
-net/bridge/br_private.h:br_skb_isolated() {
-	return BR_INPUT_SKB_CB(skb)->src_port_isolated &&
-	       (to->flags & BR_ISOLATED);
-}
-
-So with "bridge link set dev bondX isolated on hairpin on", the software
-bridge drops frames that would loop back into the bond.
-
-Before this patch, isolated_mask still blocked LAG peer B for ingress
-member A. After it, ctrl &= ~lag_mask unblocks B, so the hardware forwards
-A->B where the software bridge would drop the frame.
-
-The single-port self-bit override was already there, but this patch
-extends it to the whole LAG. Should the hairpin clearing be skipped when
-the port is isolated?
-
+> +	isolation_mask = yt921x_isolation_calc_port(priv, port);
+> +	for_each_set_bit(o, &lag_mask, YT921X_PORT_NUM) {
+> +		for (unsigned int i = 0; i < YT921X_PORT_NUM; i++) {
+> +			if (!priv->ports[o].acl_dst_cnts[i] ||
+> +			    !(isolation_mask & BIT(i)))
+> +				continue;
+> +
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Cannot join the bridge while there are redirect rules");
+> +			res = -EINVAL;
+> +			goto end;
+> +		}
+> +	}
+> +
+>  	res = yt921x_bridge_join(priv, port);
+> +
+> +end:
+>  	mutex_unlock(&priv->reg_lock);
 >  
->  		isolation_masks[port] = ctrl;
+>  	return res;
+
+[Severity: High]
+Join and flag changes are now vetoed, but what about bridge leave?
+Leaving also rewrites the isolation masks, through
+yt921x_dsa_port_bridge_leave()->yt921x_bridge_leave():
+
+static int yt921x_bridge_leave(struct yt921x_priv *priv, int port)
+{
+	...
+	res = yt921x_userport_standalone(priv, port);
+	...
+	res = yt921x_isolate(priv, port);
+	...
+}
+
+yt921x_userport_standalone() writes ~(cpu_ports | BIT(port)) to the
+leaving port's own PORTn_ISOLATION. This blocks the leaving port's
+redirects to its former bridge peers.
+
+yt921x_isolate() sets BIT(port) in PORTn_ISOLATION of every other user
+port. Any remaining member X with a skip_sw redirect to the leaving port
+(priv->ports[X].acl_dst_cnts[port] != 0) is blocked as well.
+
+For example, X and P are in br0, and a skip_sw rule on X redirects to P.
+Then "ip link set dev P nomaster" or "ip link del br0" is run.
+
+Wouldn't matching frames then be silently dropped in hardware, while
+acl_dst_cnts still counts the rule as active?
+
+yt921x_acl_rule_ext_parse_flow_action() refuses exactly this state at
+add time ("Redirect target isolated, or not in the same bridge").
+
+.port_bridge_leave returns void and cannot veto. Does this path need the
+affected rules re-evaluated (for example, switched to TRAP) instead?
+
+The commit message also doesn't mention that bridge leave is not
+covered.
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+> index 597a986026d53..b4c531ea96641 100644
+> --- a/drivers/net/dsa/motorcomm/tc.c
+> +++ b/drivers/net/dsa/motorcomm/tc.c
+
+[ ... ]
+
+> @@ -1560,9 +1571,18 @@ yt921x_acl_add(struct yt921x_priv *priv,
 >  	}
+>  
+>  	/* Bookkeeping */
+> -	m = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, ruleext->r.entries[0].key[1]);
+> -	for_each_set_bit(o, &m, YT921X_PORT_NUM)
+> -		priv->ports[o].acl_cnt++;
+> +	dsts = FIELD_GET(YT921X_ACL_ACTc_FWD_REDIR_DPORTS_M,
+> +			 aclrule->action[2]);
+> +	for_each_set_bit(o, &srcs, YT921X_PORT_NUM) {
+> +		struct yt921x_port *pp = &priv->ports[o];
+> +		unsigned int i;
+> +
+> +		pp->acl_cnt++;
+> +
+> +		if (!aclrule->sw_assisted)
+> +			for_each_set_bit(i, &dsts, YT921X_PORT_NUM)
+> +				pp->acl_dst_cnts[i]++;
+> +	}
+
+[Severity: High]
+Are default (non-skip_sw) redirect rules left unprotected here?
+yt921x_acl_rule_ext_parse_flow_action() sets sw_assisted like this:
+
+	ruleext->r.sw_assisted = !cls->common.skip_sw;
+
+Take a non-skip_sw redirect whose target is reachable at install time.
+sw_assisting stays false, and yt921x_acl_commit() programs a real
+hardware REDIR with DPORTS set. Because sw_assisted is true, no
+acl_dst_cnts are recorded for the rule, here or in yt921x_acl_del().
+
+sw_assisting is computed only when the rule is added.
+yt921x_acl_commit() is called only from yt921x_acl_add() and
+yt921x_acl_del(), and yt921x_isolation_refresh() never revisits ACL
+rules.
+
+So suppose X and Y are bridged and this rule is installed:
+
+  tc filter add dev X ingress flower ... action mirred egress redirect dev Y
+
+After that, "bridge link set dev Y isolated on" (with X already
+isolated) or turning hairpin off is accepted by
+yt921x_dsa_port_pre_bridge_flags(), because the counters are zero.
+
+yt921x_bridge_flags()->yt921x_isolation_refresh() then blocks Y for X.
+The driver's own comment says "Port isolation takes after REDIR
+judgment".
+
+Wouldn't the frames then be dropped in hardware without reaching the
+CPU, so the software copy of the rule never runs?
+
+This would also no longer match the documented meaning of sw_assisting
+("installed as trapped as some conditions are not met").
+
+Should isolation changes also re-evaluate sw_assisting/TRAP for these
+rules? The commit message doesn't mention that non-skip_sw rules are
+still exposed.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211213729.1433287-1-mmyangfl%40gmail.com
