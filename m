@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797117470;
-	b=HsGV8+3pGCDGd8AGSP2b8TlzU/h+q3Pqsd0zqNLUvnRVE5D+3LAw4eFlcy9A690V/IjQ
-	 3sOaUHvGQ/vc3jOnjhOwmGS4FtxXiYa5CsKrApAMu/EAqeLpuR3FNPiNU2YeCBZOt4o6w
-	 m85xxCBOdl0UiVmOS7MZDwklDzQDHpG6M9ztI+wrM41Wa7702hiQ3AevzMf6T0wRBGuIt
-	 eXHpaQQZ2r0llPr/ZIYO79Rh1lrZ6+72ZEgIP95acqSiLq+WgjxVLvJ0Rl9ZcWpRx80wt
-	 L5Bxpw9ve7Uv9zch3F8TpT3nSdnuZtHlZQmr2QcNWA+wirnMlYve3HfiSfF6PR2hd5w==
+	t=1797117472;
+	b=fHS/EilmwR+NX0pcK608sMF5YVu/xu1abYMZRgntLMPThcT0N94FTJAco2miDNb5sAF2
+	 YRtu/eJTSUARVgYcFSt804HoG85aJtE5M9J4nGwANHZ1lDcpArA7fDCwU+C/HBsCKr7w+
+	 kdQznznMoMcJB/2wd44g87to773wTsnlalt5RIZ9MtNgRys4mc2RQBt4Zry8PgCRi3/Bm
+	 4LMpiY61JFzlB+14T7B3S30cgZt6eybNw3JvNSah80tvV7cNwdBZhconNIY3s5IBMvx3Q
+	 +L4FBEGI/i26V078S+mxPfiX5X89I7w07r8H6EtSjWbH0QMp2h6LSOAO9YutFJWgh5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117472;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Zs0ANDgit/zpV6ez3RKSSYWWgwehb7dbuwgU7GcAigw=;
-	b=PrcfJARvxbVV3YBeR6Yq4PAUdgFrf9bsl+FD6nr/zxPZ7QCPxeJNQqF3ocoMQfONmWuq
-	 BlD58jvo0KXMHL+mHzGgSfXbH9Q4oonx7dcV7q8w1SAesHxrlvcdpULkSq3Bc4G2JKRqq
-	 utKqusQftX18sgvPUUo6kOt03G/MnCwFe7SCMifYnf1iL6U20/X7Teho7Yjtw4UmvmTNe
-	 RP4/uV3ov2TeE5dCoNf4uOgn6EgS1YDqL7qQPGso6Z5mJn3zodypUchoKmVGV6wyj7wzE
-	 ssTwl8XEer0LSv2mpGhanp+xUaTbBx5r57ArM/297VGixzPMsvkid6zXEMRLJreWQrw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TWdJnbudVFEXvdzCOE/PtMc0MH/jIVIj6o1FU7vKtZE=;
+	b=aENsLZ9O0KOmFxrM5v/pmf/Cpd+AqJMbQy0rF3OsOrDzlkj+qMU57ZmHaWMBM+Mdz773
+	 Zd0QHQi5BUo2HMfln1SChlVYcR3ySHs0nxhXx5sP77aw5uV0JatYG5pd51JsEOMLbYgGg
+	 0YbBsA3Y3f6FjS7VhnzGeOjAMoUsA3SYtnt+kkRGTXVB7Vv2wkFyJI+aaQwJJ16jl5dFD
+	 6bs+AzyAvVcnErLeg6C1gTxyz/E782Pi7NppNYA7FLeBWxjeQEzqoqR9Ur9F2Lbj9IR/F
+	 RHYNAteMvOQai0pNzLmOXssgBuARWHvu0NXdF/RzpN9Mwtew5U6IoUTjd/QDti48aqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClL9e10w;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGduDGxA;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE88A606A32C
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 23:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE88A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5E4606A32C
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 23:17:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5E4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClL9e10w
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so1349648a91.3
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:17:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGduDGxA
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so209258b3a.3
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:17:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797117469; x=1797722269; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zs0ANDgit/zpV6ez3RKSSYWWgwehb7dbuwgU7GcAigw=;
-        b=ClL9e10wLvegnodkutifXlsV5l22ncdEvLodZ0vctCUVryrkKIv6KDsoYQ3gUbuFdv
-         ejD0ONxCFachXu8kEUfhxBxts8TGjxBaRORkWUC3MF/eULc48BxrecYCqKjEwp1/oDvI
-         VokwBEaXE7j9iG4UqlX0oGhovNFxUnVggClSmI8yOEWEq/cJRda99ZHcCZz7sKVLtO8+
-         gWSaLGCSOcduo4vkF+SNlUdZj0IOGCUxO3RI4nic6i+SX1RKjy7ZQ3sEYVshKeConqym
-         4tC3z/UwijHWiP21WYBJf0db5Ce4Wp6plJLN6ReGTk+iChrCm5duY5UwcWV2VO/s4U7t
-         woyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797117469; x=1797722269;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797117472; x=1797722272; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zs0ANDgit/zpV6ez3RKSSYWWgwehb7dbuwgU7GcAigw=;
-        b=RsquXwKGqPDKhkgbeVrCj+oRdc5KXoyzYLq/hnyFBm/WSOZ6XPDG3uD42CfJqpDsNZ
-         iFk0GzYR5mBO/rdLmMTIIDraPqLNaQdACHQRfuBUbChfUJN67m/JOVmSOlQB3mY2EtuM
-         UwWA6z/E3LP1sPCzHOUXe/PtPQJP5j1brzlFuYjnRpVezm28GLso3gWI4h5AeWokY5oM
-         iJlqS5SDfPamA6a2ggIZdczBd6CR4qrQiafV9GwKATxfeczXllm5LA9V3j09VqecO2on
-         H2xXuXwjq/WVHF7q3ZnfclkDIH369ReiTZ7AbYnWTvhyTLoqOgakgxdXmMUJFahHJwIO
-         jAHQ==
-X-Gm-Message-State: AB4q+uHERcSgBtm1g5eGuChoQtBOOQifpqMM6AIFYVCA0FVZYdvpBxxl
-	SuCFi7eRR7KVvsXECPQnd8ljn5egIDimrbuwLIIVgYOD0scjqiW9OEKBNMAa3w==
-X-Gm-Gg: AZFdTZfZ6qywB/LR7tfGwA8MWaXXdBibxoChpyc6n62sH/wbQbesGpr8dp5C1al81YZ
-	dnyfVYFHtyfQ84ZK0wom0OEWzzHc1UlnQvu8v8UKN8l3FmWXsPb0st3FW8/xd1WmxMOFCchFYFR
-	Yvov6mHz3BqdS9uDk00TFOBr5PbeUwdLVi1xfTqGlyJ6ozDSo2eHthp3bPqknumOE3OuL0jucmU
-	BO60xoiyesaA9hFNzwKaqzxDi5ScdlMPOKVHeo5ta76xZImPkJ/N38e7Jvgfol4QKLGYaLJEKdx
-	LGycnjqRD/a9uxS8VFQ4OVFEHie19O2hVjm/Lkef3nWTTQclCqYOedgTetiZs9xPOm2XaL9R6sC
-	Ofy155z3SWXe40bkYKlcmc7h6NOayWh2XWj4hdld8ziA4LHbLi+E08i/lYIeNGkF1AdKhiCS8Bp
-	ob+X1lz0I3EqU/ykrBburBlmkBK4tz1bX7yK7s971XUzCirLRzlDY8Y3w8XjN30YIvSseJaWN+e
-	vM16hM/BCldajY90a4xRWtv2qAK/JTmh+y8Z9uXBNnFqadQaOU9jYtGK3BXA/GD4v4WgL6Fs5p5
-	z7oK98sYsU1zyErM7I4PXyCYn+uQJks4JmMlrmenZYlHgvZ6hc8zeNVe
-X-Received: by 2002:a17:90a:c884:b0:3b3:adea:4b04 with SMTP id 98e67ed59e1d1-3b8e9ff56b3mr1377666a91.36.1797117468974;
-        Sat, 12 Dec 2026 15:17:48 -0800 (PST)
+        bh=TWdJnbudVFEXvdzCOE/PtMc0MH/jIVIj6o1FU7vKtZE=;
+        b=RGduDGxAgwDnJh4+o9GKbONpfKZyxphI7dI2V4ZsT0epptuiRvIiw0qZrI1VmeFdWg
+         bCyIx5RNSms96ccEAgo0SK/2drMCUGUVhMjXQmEHM9pFFSlJ99IUMxsZZoPieBbAArwT
+         Xyts6sVLuLqmCdu1Z3uyZs6wzMXr792mmapM9ffa7YWf/fyXwiDIzMjS9lGpOTh0aw6u
+         XGgHHOORIvjo8YqrFNXAwWZNyEqTH/pEAzXD7+eF44s+eGQQNbomwgC/CiTNS8/tnE8h
+         x0BD1MdnjzoYMpvOu2/cKEex76F5Y4TFLT/oh870oOufRlaDjOrFYaRHJqbk050cymNI
+         YldA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797117472; x=1797722272;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TWdJnbudVFEXvdzCOE/PtMc0MH/jIVIj6o1FU7vKtZE=;
+        b=YBJZE9t5F5Lzq5v+EPIuL8taT5s24LlTnnF93y/OmQp1RJ90MuR2k5yZSVfiQbwG7s
+         5rHrK5gcb8XpQAyzTJJcxwVZ2FlKznRU7YyKYoB4ej4vu6dFTOpLDNxBtvemuFO0K/NF
+         OWQEi4knWuWivWRNNKBaWWZFOzt+/5GdxO5j0K30tNjgUksPwWWfjj9ziQx090D4oeCt
+         0gy7+guUUegj9qEMDzQixwRuO2dROijL48GFQQQx14B+Yeend2fCN6yQB3x0OOgik3pL
+         BSm3llEvMf6vpVJ2Q2nVEO4dd+N7SVRyl8NtKjSE9LSVJzBW5PT9n/KMIBe8orzgix6t
+         vGRg==
+X-Gm-Message-State: AB4q+uGFRgbpsDw8TN+LeY58xowe60Jgyl/kkkeTx+ZI3BhLEtcM6EC8
+	eFglxc+39vMuykLgy+za4lA9qhuN4raRO1SWJtg3HxBuBmi7MrV/nMk8Ae7ybA==
+X-Gm-Gg: AZFdTZcoobeqlKTtsyGg39tT3PwY82yXtVFyMR91UqBCG+2oCAQvxLL67WJ9u+XXtcC
+	dOe39X1spSHWj51IlMwKQ8hMw3f6LecTDpjdbEfdhqnrUW8h1PG9e5XhK1WlYRsPXSywsJiEuTE
+	LtEsLqLvHKAOGAln9DmxCXSKg9n0e3GZ36QBI/Qo7n44yHuQDz8aLYB3T/RY5AEHO0xBXdnrhrt
+	Tlxq0z7uiOse74raOWmjUqbh+ddzS7WHv/ocSbUKe89wA5Dk+f4B58FvlC3SeDI1bGVf84siiwM
+	p1W454EkUI0XNQ5ScWvGhr6yaVaG0o/H0G9On7y3vIUVU8aKuJ2uZd73jV0OGQsW7BxhmruOE5I
+	E3s90/+R7ZUrxpvhKsIr9Z/9PztwrYk6VRB04QPVrqQA2ZjSuGQX59eoGxiVangGWyQ4wBD2X34
+	IMbjk3VxhvwuZYPNGobFfsme4w+KL2S6XdZgNc2sqgImYUvooWKgCm3IHOCbUB5rJVl7ttbucrQ
+	vJdFGfDtz7gkBFgJXcYMc35rGwrhnhB03pCo5H+6dUjS3GcqJl99P1mgVh4ilILvGZmDZqzNR7O
+	iETI5op7iVzJBw2VVH8Guv+bK0P9xXStw2VCJ+yPa84BGqHEFjxyZifSCqqejWSBpvc9X0fYkKI
+	CIA==
+X-Received: by 2002:a17:90b:448e:b0:3b4:fd89:5f57 with SMTP id 98e67ed59e1d1-3b8e9fecf56mr1382867a91.35.1797117471660;
+        Sat, 12 Dec 2026 15:17:51 -0800 (PST)
 Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm9833385a91.0.2026.12.12.15.17.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm9833385a91.0.2026.12.12.15.17.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 15:17:48 -0800 (PST)
+        Sat, 12 Dec 2026 15:17:51 -0800 (PST)
 From: David Yang <mmyangfl@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Yang <mmyangfl@gmail.com>,
@@ -84,10 +87,12 @@ Cc: David Yang <mmyangfl@gmail.com>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v9 0/2] net: dsa: motorcomm: Add limited ACL flow statistics support
-Date: Sun, 13 Dec 2026 07:17:36 +0800
-Message-ID: <20261212231742.1908001-1-mmyangfl@gmail.com>
+Subject: [PATCH net-next v9 1/2] net: dsa: motorcomm: Refactor yt921x_acl_find
+Date: Sun, 13 Dec 2026 07:17:37 +0800
+Message-ID: <20261212231742.1908001-2-mmyangfl@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212231742.1908001-1-mmyangfl@gmail.com>
+References: <20261212231742.1908001-1-mmyangfl@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,44 +104,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series uses the yt921x hardware flow counters to implement
-.cls_flower_stats(). A counter in packet mode is assigned to skip_sw rules
-that cannot drop frames. skip_sw rules whose stats request cannot be met
-are rejected, and non-skip_sw rules never get a counter.
+Improve the function for future use. No functional changes on existing
+code.
 
-v9:
- - fix use-after-free in yt921x_acl_del()
-v8: https://lore.kernel.org/r/20261211202402.1381466-1-mmyangfl@gmail.com
- - reuse counter for shared TC blocks
-v7: https://lore.kernel.org/r/20261208190947.629582-1-mmyangfl@gmail.com
- - do not assign counter for non-skip_sw rules at all
- - rewording
-v6: https://lore.kernel.org/r/20261205053825.3798821-1-mmyangfl@gmail.com
- - fix extack message for double counting case
-v5: https://lore.kernel.org/r/20261203175220.3567678-1-mmyangfl@gmail.com
- - warn unsatisfiable stats for non-skip_sw rules via extack
- - emit warnings only after every fallible step
-v4: https://lore.kernel.org/r/20261202140644.3402265-1-mmyangfl@gmail.com
- - do not accept DELAYED stats and do not assign counter when DISABLED
-v3: https://lore.kernel.org/r/20261130164502.1863422-1-mmyangfl@gmail.com
- - reword commit message
- - fix configuration checks
-v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
- - do not assign counter for police rules
- - reject explicit delay request
- - update lastused only when the counter changes
-v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+---
+ drivers/net/dsa/motorcomm/tc.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-David Yang (2):
-  net: dsa: motorcomm: Refactor yt921x_acl_find
-  net: dsa: motorcomm: Add limited ACL flow statistics support
-
- drivers/net/dsa/motorcomm/chip.c |   1 +
- drivers/net/dsa/motorcomm/chip.h |   4 +
- drivers/net/dsa/motorcomm/tc.c   | 202 ++++++++++++++++++++++++++++---
- drivers/net/dsa/motorcomm/tc.h   |  17 ++-
- 4 files changed, 209 insertions(+), 15 deletions(-)
-
+diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+index e3f057ed580f..d3c24679d86a 100644
+--- a/drivers/net/dsa/motorcomm/tc.c
++++ b/drivers/net/dsa/motorcomm/tc.c
+@@ -1224,9 +1224,9 @@ static u16 yt921x_acl_activated_ports(const struct yt921x_priv *priv)
+ 	return mask;
+ }
+ 
+-static unsigned int
++static struct yt921x_acl_rule *
+ yt921x_acl_find(const struct yt921x_priv *priv, enum tc_setup_type type,
+-		unsigned long tag, u16 ports_mask)
++		unsigned long tag, u16 ports_mask, unsigned int *entidp)
+ {
+ 	for (unsigned int blkid = 0; blkid < YT921X_ACL_BLK_NUM; blkid++) {
+ 		const struct yt921x_acl_blk *aclblk = priv->acl_blks[blkid];
+@@ -1234,16 +1234,26 @@ yt921x_acl_find(const struct yt921x_priv *priv, enum tc_setup_type type,
+ 		if (!aclblk)
+ 			continue;
+ 
+-		for (unsigned int i = 0; i < YT921X_ACL_ENT_PER_BLK; i++)
+-			if (aclblk->rules[i] && aclblk->rules[i]->tag == tag &&
+-			    aclblk->rules[i]->type == type &&
++		for (unsigned int i = 0; i < YT921X_ACL_ENT_PER_BLK; i++) {
++			struct yt921x_acl_rule *aclrule = aclblk->rules[i];
++
++			if (!aclrule)
++				continue;
++			if (aclrule->tag != tag || aclrule->type != type)
++				continue;
++			if (ports_mask &&
+ 			    FIELD_GET(YT921X_ACL_KEYb_SPORTS_M,
+-				      aclblk->rules[i]->entries[0].key[1]) ==
++				      aclrule->entries[0].key[1]) !=
+ 			    ports_mask)
+-				return YT921X_ACL_ENT_PER_BLK * blkid + i;
++				continue;
++
++			if (entidp)
++				*entidp = YT921X_ACL_ENT_PER_BLK * blkid + i;
++			return aclrule;
++		}
+ 	}
+ 
+-	return UINT_MAX;
++	return NULL;
+ }
+ 
+ static unsigned int
+@@ -1381,14 +1391,13 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
+ 	int res;
+ 	int ret;
+ 
+-	entid = yt921x_acl_find(priv, type, tag, ports_mask);
+-	if (entid == UINT_MAX)
++	aclrule = yt921x_acl_find(priv, type, tag, ports_mask, &entid);
++	if (!aclrule)
+ 		return -ENOENT;
+ 
+ 	blkid = entid / YT921X_ACL_ENT_PER_BLK;
+ 	binid = entid % YT921X_ACL_ENT_PER_BLK;
+ 	aclblk = priv->acl_blks[blkid];
+-	aclrule = aclblk->rules[binid];
+ 
+ 	aclblk->rules[binid] = NULL;
+ 	ret = yt921x_acl_commit(priv, entid, aclrule->mask);
 -- 
 2.53.0
 
