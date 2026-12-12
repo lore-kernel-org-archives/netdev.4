@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037906;
-	b=pTUpVxC4NPQDyo3MdH2IG7F8LaztVVSGu3OU3vaf2nOYWYemVhntpNDNZpZkPp0zeDSQ
-	 5XwUC434lyb1QknUnmMaeUJHavH9aJsXeGxIwC538y2x1arg8m+lcCMpt3UykTEg0+nWz
-	 yw6fqpfnUVIsLkz/WAe5YsRIPxdwX7EbGOZfU/VsRYFt6VQJRDJVXPgV3CkqRN6HjSZ0N
-	 GxTnJ3mGGXTNJihaJ1u4eSyDj+YWz+C5xDA2M7QNcqYqahVb5lKrlqLs4gqbqg9R9JrO7
-	 L0UFDdAZ8nPkjtXTEZ6OoaeFC9yzhhL6Nx5+nVVYGbtG8q7+N1rYRBTdNEKuflFZRXg==
+	t=1797037908;
+	b=CeaDpZih9mJtk5FO2X2HWB4BFbuU+IqELQbi6RNTFk+3cS3XRsy+c327GjL37WEy7WDs
+	 wm5B0oxwkLuYWDmVZrhV3olPcZt+hKR+QLSmeIlnRGxMjjrcNELRAHwGGNgMXPyIhrZN4
+	 NjkxS5ptydlPQm1hpeki99kJIie0vDwjf01PXd9fi/aVV0Lqe2ehf6zrAFXA9CCElbd9S
+	 Dh26C2d7ZQsNE3dh8ySqruX5nIvTFPLUYoz4A9oiz9I9u3fQfAKpH2B+wNP/Zw9eUPI7P
+	 o4BCQ+Iajas9V8i+pmxzgMG4vcxJjRzSoq8YhquTxcXjX8fCIAamQ+lCQ7HGbU7mzBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037908;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
-	b=P3y+cwfltl7nVcV6/3/Qw7XRTDvB6/USj1ercHnxkFcYPit2CAWlvwTfTx20sXTRuTmW
-	 8MmnThZPbrr1QGugyDQ+UieZb7xrCAeUJjqLvQgdwyVJqJCTPTPvd1uX47JyWqYxVN974
-	 ML6/tWJxoq2f/AWH5xxlDDtwxwCvmqVgGr6Cu9up+AmiBWvH5qfiCS3cReicTZ/QtjmWB
-	 DPJTtl+vXbM+kvHb3sFjJiRUe4EeFpAzKH2s8El4L/jeKz+07Ogh1Pdc9aqT8cxcKmRbx
-	 Kgf5dQ8sCdv7DF5jbJtw4fhRhNhA+NUp9QBfT+bZi7sUV9GH2MD4Mv6yg31RRzKGc7g==
+	bh=CdWwdCBd739tihQvv5+CnH9cIw51Os4maeK3rE0m1Xw=;
+	b=jyyng38JX4ixIcADbKOavzKG+cgqco72XA11h/Ubvn6hjQJ3OEszNXT0xPRV7zBzbxCB
+	 ovw2g7nNBMc5ZzNgsSL83ZlAAolEdKqC5Q3VN1hW152Zq8C3WCjnxf+mqPfvhIi0gkpRN
+	 rSX21g93URe/uQfUgrpxQgWC8jlRQdFTsOQH+/kq+lOUbqtzh0DJ8gAd1z/AQDzVj867c
+	 iPzqU4eCw7zIUbJQpm/ZRfzI8wkJrqUhgqPkeJeuNM7TTi7uwKfDvX86yUBr+O/RVFi8H
+	 9eUByaIjANwNiWJWRZ7WpDwiQecc+dANNRoIWSfrEq/OwQYKZHlcK+shHUbi4c2lTVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ix3JIrUA;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fH3lgls3;
+	arc=none smtp.remote-ip=209.85.128.200
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6642E606A692
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6642E606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BEF606A69C
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67BEF606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ix3JIrUA
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92135a58c91so35885196d6.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fH3lgls3
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b3b74c495dso23289617b3.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797037905; x=1797642705; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797037906; x=1797642706; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
-        b=Ix3JIrUAH6uyph1rJwIiklgBrzBga2JWWyDpTduND6ruHTV0R7SdL7/KrsCN/TGnCO
-         Bg2KtxVBQ+nZhqliphcn3drkuncLTz4dN+lWsEbNIzTQ+0RnLY92qTQ1bIm2qBrSOpe2
-         Zf9BPNm3C3npsdImRrJmJ5hg+BsOzXjimSaBHbLDi655w8LMEknYYBEqZQky5kKMRqD3
-         vpRPmNAjHaZHhpC451hMY8T5aaeKjq1eb0yNbFnl17TTWsbKP0eGzQEw7ecl9jr7AqIq
-         158Drpsjb15DU8uxmTSfPAGdpG/rCcfDBkrlkyZtXn45HPBrX25KjKG3ZsvpKu6aJZd1
-         mdtw==
+        bh=CdWwdCBd739tihQvv5+CnH9cIw51Os4maeK3rE0m1Xw=;
+        b=fH3lgls39hPHcA0ZicNVULKoxpvbKceruSzsR/yrf6wfXKlXy2f4mv/qegblFj/dfi
+         lVw/rXmg7L0WiG9hsL7fWMeIZR8e5GqQHpkVdFqrNQ8Vxfm6JgahyJDBVyFM/rAAwAlJ
+         KM8Nw0EOS/keAMk2N9DpvZhbA+tOqkgQRUAlTo7rh6qjL5kv1cawlpUN6Lxs3nR6b8Xr
+         4a9/icGLCHJVPMsxyCUEPmHFP5jLs031acfsr+pOTRnYIH2h0mw8sekk8MlPxDIotPQQ
+         rLS9ly5LbKABwSHqeCsTbSonNWYf2zo//3f0/LqCDMEw7agApq5WlM0dw3dWVBs3I4Ec
+         EaVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037905; x=1797642705;
+        d=1e100.net; s=20260707; t=1797037906; x=1797642706;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
-        b=0PtuDzyCe/5jLM4eKjtXi+jOmxLyokghqr2IGj2UayXz61L8gr8qK5Tp10bRPX7TPV
-         2kgXmaTfrMyM4GZ8++6EIubbQ/9H4pcjcUFwGrNPBDNKNY9GbJ/5XTp11Hc1oHJdR0OP
-         0gFKgbU3WUvSubyCJbWu7aTx+mQK6p1fzGt3VG2CS3nWd/zd4Mfvt5PvjtSSJyi7dPiW
-         0Cs4WofTgXtl5lh3m/jmVzquhIc9youk4RMPz6uB6owdSocO0VWxPEwHPiLvSwFd5uc1
-         Y0ixK+b6eXLIvN49sFhZvYEOO8Xb77bCxo6RSpfU2dVroYP18rtGI5thdDkd3XgiYp1u
-         3vWg==
-X-Gm-Message-State: AB4q+uHSg6XGKOUVJ8xz/6jqKliI7lubN6nAd79IuPDzFjQh++U67Enk
-	I46bSRiieTtWjQUO267nzf3q7puID5e2siigTnN6UeNqnqr6Yu7yek4JoPLalvB2MSjFMcdO//K
-	9KPYWwTQ8aZv+yF+i9rqV9aNOXWllMleKNEv2Pr/G2VPKTz4MdxuNNJU1eEaiOW7x0oNJhS9Jdu
-	2EF8bfyzU36RbP8s+qVGNty4IXLeDRnNEv91kb3J51WOypZmnIgw3zxSbKncQulvc=
-X-Received: from qvbg14-n1.prod.google.com ([2002:a05:6214:83ce:10b0:91f:8f6:9128])
+        bh=CdWwdCBd739tihQvv5+CnH9cIw51Os4maeK3rE0m1Xw=;
+        b=cgxqDz30PjFW/gw6/aFuljR8R+/e/egzuXGySJUvveiUn8PUnvIkPqEGvx62BBF3Zm
+         vF0GTEh6Ox4g4iG1aj35i8Ji71jQwHoJhN0SwfBWJwIyX8B2p8wr5HiRGHhnO2/3bnyT
+         ZcFJlPSZGj9VcHSRUb+Z/+y3fIirb4OXS5z+kJhKtorXNLneTRqQ1lktxHmNflM+xtTv
+         P3Sw74bMjFJu18UuEeC+QZy1Wp9CI31dgnelU6omTlgcsSgqe1uzJ/DJhZu1iLDzPN57
+         qjXZbR6G7QzeF3yxkFX7Vz/KHHrN6Mv7sv9my5D1DGSJFcMOdtGTOFP8SkvzVbUvzCIt
+         XKpg==
+X-Gm-Message-State: AB4q+uHQJMPFevyZ6eujM/gfc7GKwvfouOH8CGFf8f2p1bkMqiDNYGw7
+	VA4oKJyxfO3T6JzRmq+/4sZlkn8d9Oz76EL9Ltzu9/d+JM80MsTdO18rqqtAxQUVUMqKH7dYG4J
+	pF0IQ22u7YBYCw1oVr7+nlLC2ZplxO+7wLPm3EHA9EP98T6lHTXovcawGMQgiY+dC5xbMnVMbMF
+	CyY1j4ZfYCODpUllqMaB3rUSI6ZEGU+n9IVdE4h72ku/3Tb4qZExKay2S/tLafSMc=
+X-Received: from ywbnh11.prod.google.com ([2002:a05:690c:5c0b:b0:8b4:d8f1:cc68])
  (user=namangulati job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:20c1:b0:921:7e96:51a9 with SMTP id 6a1803df08f44-923f5ebab28mr6883866d6.52.1797037905043;
+ 2002:a05:690c:dc8:b0:8b3:a12:2 with SMTP id 00721157ae682-8b75ea91c99mr17265037b3.32.1797037905887;
  Fri, 11 Dec 2026 17:11:45 -0800 (PST)
-Date: Sat, 12 Dec 2026 01:08:06 +0000
+Date: Sat, 12 Dec 2026 01:08:07 +0000
 In-Reply-To: <20261212010810.3436586-1-namangulati@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -80,8 +80,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261212010810.3436586-1-namangulati@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212010810.3436586-5-namangulati@google.com>
-Subject: [RFC net-next 4/8] mm: add split_page_compound()
+Message-ID: <20261212010810.3436586-6-namangulati@google.com>
+Subject: [RFC net-next 5/8] net: netdev_dma: Add the netdev_dma page-pool
+ hugepage memory provider
 From: Naman Gulati <namangulati@google.com>
 To: netdev@vger.kernel.org
 Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
@@ -96,128 +97,712 @@ Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>,
 	Luigi Rizzo <lrizzo@google.com>, Naman Gulati <namangulati@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-From: Luigi Rizzo <lrizzo@google.com>
+netdev_dma is an allocator of premapped chunks for page pools to build
+on. A chunk is a naturally aligned 2 MiB block: it is allocated whole,
+mapped for one device, and then split into pages of the pool's order
+that are handed out and released one by one. The DMA address of each
+page is the address of the block plus its offset, and is stored in
+page->dma_addr as page_pool does. An IOMMU can map such a block with a
+single entry.
 
-split_page() turns a non-compound high-order page into independent
-order-0 pages. There is no counterpart that splits such a page into
-smaller compound pages, which a caller needs when it allocates one large,
-naturally aligned block and hands it out in pieces that get_page(),
-put_page() and friends must treat as independent compound pages.
+Each page pool that uses the provider has its own set of chunks:
 
-Add split_page_compound(), which splits an order-@old_order page into
-1 << (@old_order - @new_order) compound pages of order @new_order, or
-into order-0 pages when @new_order is 0. All pieces are returned frozen,
-with a zero refcount, so that the caller can keep them in a pool and
-publish each piece with page_ref_unfreeze() when it hands it out.
-Memcg-charged pages are rejected, and a page that someone else holds a
-reference to fails with -EBUSY.
+- netdev_dma_get_pages() hands out free pages, using up one chunk before
+  the next, and creates a chunk when there are none. It never sleeps, if
+  chunk creation fails, it falls back to the standard page-pool slowpath
+  allocator to allocate and map single pages.
+- netdev_dma_release_netmem() takes a page back and clears its page_pool
+  fields. A page that still has other references becomes an orphan: the
+  set keeps its own reference, so that the device cannot write to the page
+  after it was freed and reused, and the page stays unused until its chunk
+  is freed.
+- A chunk none of whose pages is handed out is unmapped and freed at once,
+  unless it is the only chunk with free pages. Order-0 pages go back with
+  __free_contig_range(), which returns contiguous runs to the page
+  allocator, and compound pages with put_page().
+- netdev_dma_scrub() unmaps every chunk for good, for when the device goes
+  away while pages are still handed out. Those chunks are freed when their
+  last page comes back. It does not sleep.
 
-The page_pool memory provider added later in this series uses it to cut
-a 2 MiB block, which is DMA-mapped once, into compound pages of the
-order that a page pool asks for.
+Releases find the chunk of a page by its block number in an xarray. All
+changes to a set happen under its spinlock, which is taken with BHs
+disabled, as releases come from softirq and from process context.
 
-Signed-off-by: Luigi Rizzo <lrizzo@google.com>
+The provider is off by default and switched on with the new sysctl
+net.core.netdev_dma_provider. The value is read when a page pool is
+created: writing it affects pools created afterwards, and existing pools
+keep what they have. Drivers need no change.
+
+When the switch is on, page_pool_init() attaches the provider to a pool
+if its queue has no provider bound. Devices whose mappings of 2 MiB would
+bounce (dma_max_mapping_size()), for example because they cannot reach
+all memory, are left alone.
+
+Each pool has its own set of chunks. When the pool's caches are empty, the
+provider takes up to PP_ALLOC_CACHE_REFILL free chunk pages, sets them up
+as page_pool's slow path does and syncs them for the device if the pool
+asks for it.
+
 Signed-off-by: Naman Gulati <namangulati@google.com>
 ---
- include/linux/mm.h |  2 ++
- mm/page_alloc.c    | 71 ++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 73 insertions(+)
+ Documentation/admin-guide/sysctl/net.rst |  27 ++
+ net/core/dev.h                           |   1 +
+ net/core/netdev_dma.h                    |   9 +
+ net/core/netdev_dma.c                    | 506 +++++++++++++++++++++++
+ net/core/page_pool.c                     |  12 +-
+ net/core/sysctl_net_core.c               |  11 +
+ net/core/Makefile                        |   2 +-
+ 7 files changed, 564 insertions(+), 4 deletions(-)
+ create mode 100644 net/core/netdev_dma.h
+ create mode 100644 net/core/netdev_dma.c
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 040cff64381bf..eef6543c03810 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -2129,6 +2129,8 @@ static inline struct folio *virt_to_folio(const void *x)
- void __folio_put(struct folio *folio);
+diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
+index fe43e85959583..8ab318c2bab2b 100644
+--- a/Documentation/admin-guide/sysctl/net.rst
++++ b/Documentation/admin-guide/sysctl/net.rst
+@@ -474,6 +474,33 @@ historical importance.
  
- void split_page(struct page *page, unsigned int order);
-+int split_page_compound(struct page *page, unsigned int old_order,
-+			unsigned int new_order);
- void folio_copy(struct folio *dst, struct folio *src);
- int folio_mc_copy(struct folio *dst, struct folio *src);
+ Default: 0
  
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2fef4092c913c..c7cc8501d604e 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -3138,6 +3138,77 @@ void split_page(struct page *page, unsigned int order)
- }
- EXPORT_SYMBOL_GPL(split_page);
++netdev_dma_provider
++-------------------
++
++If set to 1, receive page pools take their pages from 2 MiB blocks, each
++mapped for the device once, instead of mapping and unmapping every page.
++Behind an IOMMU this takes far fewer IOMMU mappings and IOTLB entries; in any
++case the pages of a pool come from fewer, physically contiguous allocations.
++In exchange, memory goes back to the system only a whole block at a time, once
++none of its pages is in use, so a pool can keep close to the most memory it
++ever used until it is destroyed. And the device can reach every page of a
++block while the block is mapped, including pages that left the pool while
++still in use elsewhere, for example by zero copy receive or splice, which are
++unmapped at once otherwise. A pool falls back to single pages when no free
++2 MiB block is available.
++
++Only pools that map pages smaller than 2 MiB for receive only are affected,
++and not those of queues with a memory provider bound by user space, such as
++devmem or io_uring zero copy receive.
++
++The value is read when a page pool is created. Changing it affects pools
++created afterwards, for example when an interface is brought up or its rings
++or queues are reconfigured; existing pools keep what they have.
++
++Present only in kernels built with CONFIG_PAGE_POOL.
++
++Default: 0 (off)
++
+ 2. /proc/sys/net/unix - Parameters for Unix domain sockets
+ ----------------------------------------------------------
  
-+/**
-+ * split_page_compound() - split a page into compound pages of a lower order
-+ * @page: the page to split
-+ * @old_order: the current order of @page
-+ * @new_order: the order of the resulting pages
+diff --git a/net/core/dev.h b/net/core/dev.h
+index 4e9e8cd156977..3e4cb4fbeca95 100644
+--- a/net/core/dev.h
++++ b/net/core/dev.h
+@@ -95,6 +95,7 @@ extern int		netdev_unregister_timeout_secs;
+ extern int		weight_p;
+ extern int		dev_weight_rx_bias;
+ extern int		dev_weight_tx_bias;
++extern int		sysctl_netdev_dma_provider;
+ extern u8		netdev_rss_key[NETDEV_RSS_KEY_LEN] __read_mostly;
+ extern bool		netdev_rss_key_initialized;
+ 
+diff --git a/net/core/netdev_dma.h b/net/core/netdev_dma.h
+new file mode 100644
+index 0000000000000..724513244b703
+--- /dev/null
++++ b/net/core/netdev_dma.h
+@@ -0,0 +1,9 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __NET_CORE_NETDEV_DMA_H
++#define __NET_CORE_NETDEV_DMA_H
++
++struct page_pool;
++
++void netdev_dma_attach(struct page_pool *pool);
++
++#endif /* __NET_CORE_NETDEV_DMA_H */
+diff --git a/net/core/netdev_dma.c b/net/core/netdev_dma.c
+new file mode 100644
+index 0000000000000..28ea6b8b3a9d8
+--- /dev/null
++++ b/net/core/netdev_dma.c
+@@ -0,0 +1,506 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Page pool memory provider backed by premapped 2 MiB chunks.
 + *
-+ * Unlike split_page(), which produces order-0 pages, this produces
-+ * 1 << (@old_order - @new_order) compound pages, each with its own head.
-+ * @page must not be compound, and the caller must hold the only reference to
-+ * it: the block is frozen while the new heads are built.
++ * Each chunk is a 2 MiB block, aligned to 2 MiB, mapped for one device with a
++ * single dma_map_page_attrs() and split into pages of the pool's order. Page i
++ * of a chunk is at the chunk's DMA address plus i times the size of a page.
 + *
-+ * All pieces (including @page at index 0) are returned frozen, with a zero
-+ * refcount. Publish each piece with page_ref_unfreeze(piece, 1) before
-+ * handing it out: its release store orders the compound layout built here
-+ * against anyone who then observes the refcount. A relaxed set_page_count()
-+ * would not, and on a weakly ordered machine a PFN walker could see a live
-+ * refcount on a head whose layout is not visible yet.
++ * A page is free (held by the provider alone), issued (handed out to the
++ * page_pool with page->dma_addr set), or an orphan (returned by the page_pool
++ * while external references remain). The provider keeps its own reference on
++ * an orphan so the device never writes to a page that was freed and reused.
++ * An orphan is not handed out again, and is freed with its chunk.
 + *
-+ * Memcg-charged pages are rejected: the accounting helpers assume a split
-+ * produces order-0 pages and would mis-attribute the new compound heads.
++ * A chunk none of whose pages is issued is unused and is unmapped and freed
++ * immediately, unless it is the only chunk with free pages.
 + *
-+ * Return: 0 on success, -EINVAL if @page cannot be split or if @new_order is
-+ * larger than @old_order, -EBUSY if anyone but the caller holds a reference
-+ * to it.
++ * When net.core.netdev_dma_provider is set, page_pool attaches this provider
++ * to pools that map pages smaller than 2 MiB for receive only, for a netdev,
++ * unless their queue has a provider already. Each pool has its own chunks.
++ * When no chunk page can be had, the pool gets single pages from page_pool's
++ * own slow path, which maps, tracks and unmaps them as usual.
 + */
-+int split_page_compound(struct page *page, unsigned int old_order,
-+			unsigned int new_order)
++
++#include <linux/bitmap.h>
++#include <linux/bits.h>
++#include <linux/build_bug.h>
++#include <linux/dma-mapping.h>
++#include <linux/gfp.h>
++#include <linux/list.h>
++#include <linux/mm.h>
++#include <linux/nodemask.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++#include <linux/topology.h>
++#include <linux/xarray.h>
++#include <net/net_debug.h>
++#include <net/page_pool/memory_provider.h>
++#include <trace/events/page_pool.h>
++
++#include "dev.h"
++#include "netdev_dma.h"
++#include "page_pool_priv.h"
++
++#define NETDEV_DMA_CHUNK_SIZE	SZ_2M
++#define NETDEV_DMA_CHUNK_ORDER	(21 - PAGE_SHIFT)
++#define NETDEV_DMA_CHUNK_PAGES	BIT(NETDEV_DMA_CHUNK_ORDER)
++
++#define NETDEV_DMA_ATTRS	(DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING)
++
++int sysctl_netdev_dma_provider __read_mostly;
++
++struct netdev_dma_chunk {
++	struct page		*base;		/* first page of the block */
++	dma_addr_t		dma;		/* valid while mapped */
++	unsigned int		order;		/* of its pages */
++	bool			mapped;		/* false only after scrub */
++	unsigned int		nr_free;	/* pages ready to hand out */
++	unsigned int		nr_orphans;	/* released with other refs */
++	struct list_head	list;		/* priv->partial, or to free */
++	DECLARE_BITMAP(free, NETDEV_DMA_CHUNK_PAGES);
++};
++
++/* Per-page_pool state stored in pool->mp_priv */
++struct netdev_dma_priv {
++	spinlock_t		lock;		/* priv and its chunks */
++	struct list_head	partial;	/* mapped, with free pages */
++	struct xarray		chunks;		/* by pfn >> chunk order */
++	bool			dead;		/* unmapped for good by scrub */
++};
++
++static unsigned long netdev_dma_chunk_key(const struct page *page)
 +{
-+	unsigned int i, step = 1U << new_order, nr = 1U << old_order;
++	return page_to_pfn(page) >> NETDEV_DMA_CHUNK_ORDER;
++}
 +
-+	if (WARN_ON_ONCE(PageCompound(page) || !page_count(page)))
-+		return -EINVAL;
++/* Number of pages in @chunk */
++static unsigned int netdev_dma_chunk_pages(const struct netdev_dma_chunk *chunk)
++{
++	return NETDEV_DMA_CHUNK_PAGES >> chunk->order;
++}
 +
-+	if (WARN_ON_ONCE(new_order > old_order))
-+		return -EINVAL;
++static unsigned int netdev_dma_page_idx(const struct netdev_dma_chunk *chunk,
++					const struct page *page)
++{
++	return (page_to_pfn(page) & (NETDEV_DMA_CHUNK_PAGES - 1)) >>
++	       chunk->order;
++}
 +
-+	if (WARN_ON_ONCE(folio_memcg_charged(page_folio(page))))
-+		return -EINVAL;
++static struct page *netdev_dma_chunk_page(const struct netdev_dma_chunk *chunk,
++					  unsigned int idx)
++{
++	return chunk->base + (idx << chunk->order);
++}
 +
-+	/*
-+	 * Shape the new compound pages while the block is frozen, which is
-+	 * the order __alloc_pages_noprof() itself uses: prep_new_page()
-+	 * builds the page with a zero refcount and the set_page_refcounted()
-+	 * that follows is what makes it visible.
-+	 *
-+	 * Freezing stops a speculative PFN walker from resolving a compound
-+	 * page that is only half built: get_page_unless_zero() fails for as
-+	 * long as the layout below is being written.
-+	 *
-+	 * A failed freeze means that someone, in practice only the hwpoison
-+	 * code, holds a speculative reference. That is not a bug, so return
-+	 * -EBUSY without a warning and let the caller fall back.
-+	 */
-+	if (!page_ref_freeze(page, 1))
-+		return -EBUSY;
++/* The pool's node, or the local one if it has none or no memory */
++static int netdev_dma_pool_nid(const struct page_pool *pool)
++{
++	int nid = pool->p.nid;
 +
-+	if (new_order < old_order) {
-+		split_page_owner(page, old_order, new_order);
-+		pgalloc_tag_split(page_folio(page), old_order, new_order);
++	if (nid == NUMA_NO_NODE || !node_state(nid, N_MEMORY))
++		nid = numa_mem_id();
++	return nid;
++}
++
++static bool netdev_dma_chunk_unused(const struct netdev_dma_chunk *chunk)
++{
++	return (chunk->nr_free + chunk->nr_orphans) ==
++	       netdev_dma_chunk_pages(chunk);
++}
++
++/*
++ * The page allocator leaves free list pointers where page_pool keeps its
++ * signature and pool, which would also read as the pfmemalloc flag.
++ */
++static void netdev_dma_init_page(struct page *page)
++{
++	netmem_ref netmem = page_to_netmem(page);
++
++	page->pp_magic = 0;
++	netmem_set_pp(netmem, NULL);
++	netmem_set_dma_addr(netmem, 0);
++}
++
++/* Allocate and map a block on @nid without reclaim or compaction */
++static struct netdev_dma_chunk *
++netdev_dma_create_chunk(struct page_pool *pool, int nid, gfp_t gfp)
++{
++	gfp_t block_gfp = (gfp & (__GFP_DMA | __GFP_DMA32)) | __GFP_THISNODE |
++			  __GFP_NORETRY | __GFP_NOWARN | __GFP_NOMEMALLOC;
++	struct netdev_dma_chunk *chunk;
++	struct page *base;
++	dma_addr_t dma;
++	unsigned int i;
++
++	base = alloc_pages_node(nid, block_gfp, NETDEV_DMA_CHUNK_ORDER);
++	if (!base)
++		return NULL;
++	chunk = kzalloc_node(sizeof(*chunk), GFP_NOWAIT | __GFP_NOWARN, nid);
++	if (!chunk)
++		goto free_block;
++	dma = dma_map_page_attrs(pool->p.dev, base, 0, NETDEV_DMA_CHUNK_SIZE,
++				 pool->p.dma_dir, NETDEV_DMA_ATTRS);
++	if (dma_mapping_error(pool->p.dev, dma))
++		goto free_chunk;
++
++	chunk->base = base;
++	chunk->order = pool->p.order;
++	if (!chunk->order)
++		split_page(base, NETDEV_DMA_CHUNK_ORDER);
++	else if (split_page_compound(base, NETDEV_DMA_CHUNK_ORDER,
++				     chunk->order))
++		goto unmap;	/* someone holds a speculative reference */
++	for (i = 0; i < netdev_dma_chunk_pages(chunk); i++) {
++		struct page *page = netdev_dma_chunk_page(chunk, i);
++
++		netdev_dma_init_page(page);
++		/* split_page_compound() returns its pages frozen */
++		if (chunk->order)
++			page_ref_unfreeze(page, 1);
 +	}
++	chunk->dma = dma;
++	chunk->mapped = true;
++	chunk->nr_free = netdev_dma_chunk_pages(chunk);
++	bitmap_fill(chunk->free, netdev_dma_chunk_pages(chunk));
++	INIT_LIST_HEAD(&chunk->list);
++	return chunk;
 +
-+	/* Subpages of a non-compound block are already order-0 pages. */
-+	if (!new_order)
++unmap:
++	dma_unmap_page_attrs(pool->p.dev, dma, NETDEV_DMA_CHUNK_SIZE,
++			     pool->p.dma_dir, NETDEV_DMA_ATTRS);
++free_chunk:
++	kfree(chunk);
++free_block:
++	__free_pages(base, NETDEV_DMA_CHUNK_ORDER);
++	return NULL;
++}
++
++/* Under the lock only, so that netdev_dma_scrub() cannot miss an unmap */
++static void netdev_dma_unmap_chunk(struct page_pool *pool,
++				   struct netdev_dma_chunk *chunk)
++{
++	struct netdev_dma_priv *priv = pool->mp_priv;
++
++	lockdep_assert_held(&priv->lock);
++	if (!chunk->mapped)
++		return;
++	chunk->mapped = false;
++	dma_unmap_page_attrs(pool->p.dev, chunk->dma, NETDEV_DMA_CHUNK_SIZE,
++			     pool->p.dma_dir, NETDEV_DMA_ATTRS);
++}
++
++/*
++ * Take @chunk out of @pool, unmapped, onto @dead, to be freed once the lock is
++ * dropped. It leaves the xarray before its pages can be freed and reused.
++ */
++static void netdev_dma_retire_chunk(struct page_pool *pool,
++				    struct netdev_dma_chunk *chunk,
++				    struct list_head *dead)
++{
++	struct netdev_dma_priv *priv = pool->mp_priv;
++
++	lockdep_assert_held(&priv->lock);
++	list_move(&chunk->list, dead);
++	netdev_dma_unmap_chunk(pool, chunk);
++	xa_erase(&priv->chunks, netdev_dma_chunk_key(chunk->base));
++}
++
++/*
++ * Drop the provider's reference to each page of unmapped chunks, and free them.
++ * Order-0 pages without other references go back to the page allocator in
++ * runs; compound pages, which __free_contig_range() does not take, one by one.
++ */
++static void netdev_dma_free_chunk(struct list_head *dead)
++{
++	struct netdev_dma_chunk *chunk, *tmp;
++	unsigned int i;
++
++	list_for_each_entry_safe(chunk, tmp, dead, list) {
++		if (!chunk->order)
++			__free_contig_range(page_to_pfn(chunk->base),
++					    NETDEV_DMA_CHUNK_PAGES);
++		else
++			for (i = 0; i < netdev_dma_chunk_pages(chunk); i++)
++				put_page(netdev_dma_chunk_page(chunk, i));
++		kfree(chunk);
++	}
++	INIT_LIST_HEAD(dead);
++}
++
++static void netdev_dma_put_free_page(struct netdev_dma_priv *priv,
++				     struct netdev_dma_chunk *chunk,
++				     unsigned int idx)
++{
++	lockdep_assert_held(&priv->lock);
++	__set_bit(idx, chunk->free);
++	chunk->nr_free++;
++	if (!chunk->mapped)
++		return;
++	if (list_empty(&chunk->list))
++		list_add(&chunk->list, &priv->partial);
++}
++
++/* Take up to @nr free pages, using up the first chunk on @partial first */
++static unsigned int netdev_dma_pop_free_pages(struct netdev_dma_priv *priv,
++					      struct page **pages,
++					      unsigned int nr)
++{
++	struct netdev_dma_chunk *chunk;
++	unsigned int n = 0, idx;
++	struct page *page;
++	dma_addr_t dma;
++
++	lockdep_assert_held(&priv->lock);
++	while (n < nr && !list_empty(&priv->partial)) {
++		chunk = list_first_entry(&priv->partial,
++					 struct netdev_dma_chunk, list);
++		do {
++			idx = find_first_bit(chunk->free,
++					     netdev_dma_chunk_pages(chunk));
++			__clear_bit(idx, chunk->free);
++			page = netdev_dma_chunk_page(chunk, idx);
++			dma = chunk->dma +
++			      ((dma_addr_t)idx << (PAGE_SHIFT + chunk->order));
++			page_pool_set_dma_addr_netmem(page_to_netmem(page),
++						      dma);
++			pages[n++] = page;
++		} while (--chunk->nr_free && n < nr);
++		if (!chunk->nr_free)
++			list_del_init(&chunk->list);
++	}
++	return n;
++}
++
++/*
++ * No free page is left: create a chunk on @nid and take up to @nr pages from
++ * it. Only __GFP_DMA and __GFP_DMA32 of @gfp are used for the chunk.
++ */
++static noinline unsigned int netdev_dma_add_chunk(struct page_pool *pool,
++						  int nid, gfp_t gfp,
++						  struct page **pages,
++						  unsigned int nr)
++{
++	struct netdev_dma_priv *priv = pool->mp_priv;
++	struct netdev_dma_chunk *chunk;
++	unsigned int n = 0;
++	LIST_HEAD(dead);
++
++	chunk = netdev_dma_create_chunk(pool, nid, gfp);
++	if (!chunk)
 +		return 0;
 +
-+	for (i = 0; i < nr; i += step)
-+		prep_compound_page(page + i, new_order);
++	spin_lock_bh(&priv->lock);
++	if (priv->dead ||
++	    xa_insert(&priv->chunks, netdev_dma_chunk_key(chunk->base), chunk,
++		      GFP_NOWAIT | __GFP_NOWARN)) {
++		netdev_dma_unmap_chunk(pool, chunk);
++		list_add(&chunk->list, &dead);
++	} else {
++		list_add(&chunk->list, &priv->partial);
++		n = netdev_dma_pop_free_pages(priv, pages, nr);
++	}
++	spin_unlock_bh(&priv->lock);
++	netdev_dma_free_chunk(&dead);
++	return n;
++}
 +
++/*
++ * Get up to @nr free pages, with page->dma_addr set. A chunk is created on
++ * @nid only when there is no free page.
++ */
++static unsigned int netdev_dma_get_pages(struct page_pool *pool, int nid,
++					 gfp_t gfp, struct page **pages,
++					 unsigned int nr)
++{
++	struct netdev_dma_priv *priv = pool->mp_priv;
++	unsigned int n;
++
++	spin_lock_bh(&priv->lock);
++	n = netdev_dma_pop_free_pages(priv, pages, nr);
++	spin_unlock_bh(&priv->lock);
++	if (likely(n))
++		return n;
++
++	return netdev_dma_add_chunk(pool, nid, gfp, pages, nr);
++}
++
++static netmem_ref netdev_dma_alloc_netmems(struct page_pool *pool, gfp_t gfp)
++{
++	/* The alloc cache is empty: fill it in place, as the slow path does */
++	struct page **pages = (struct page **)pool->alloc.cache;
++	unsigned int n, i;
++
++	n = netdev_dma_get_pages(pool, netdev_dma_pool_nid(pool), gfp, pages,
++				 PP_ALLOC_CACHE_REFILL);
++	if (!n)
++		return __page_pool_alloc_netmems_slow(pool, gfp);
++
++	for (i = 0; i < n; i++) {
++		netmem_ref netmem = page_to_netmem(pages[i]);
++
++		page_pool_set_pp_info(pool, netmem);
++		if (pool->dma_sync && dma_dev_need_sync(pool->p.dev))
++			dma_sync_single_range_for_device(pool->p.dev,
++							 page_pool_get_dma_addr_netmem(netmem),
++							 pool->p.offset,
++							 pool->p.max_len,
++							 pool->p.dma_dir);
++		pool->pages_state_hold_cnt++;
++		trace_page_pool_state_hold(pool, netmem,
++					   pool->pages_state_hold_cnt);
++	}
++	pool->alloc.count = n;
++	return pool->alloc.cache[--pool->alloc.count];
++}
++
++/*
++ * Take a chunk page back and clear its page_pool fields. Returns true for a
++ * page from page_pool's slow path, which page_pool then unmaps and frees.
++ */
++static bool netdev_dma_release_netmem(struct page_pool *pool, netmem_ref netmem)
++{
++	struct netdev_dma_priv *priv = pool->mp_priv;
++	struct page *page = netmem_to_page(netmem);
++	struct netdev_dma_chunk *chunk;
++	unsigned int idx;
++	LIST_HEAD(dead);
++
++	/*
++	 * An issued page keeps its chunk alive, and any other page is not
++	 * found, as a chunk leaves the xarray before its pages are freed.
++	 */
++	chunk = xa_load(&priv->chunks, netdev_dma_chunk_key(page));
++	if (!chunk)
++		return true;
++	idx = netdev_dma_page_idx(chunk, page);
++
++	/* Before the page is free: an alloc may hand it out right away */
++	page_pool_clear_pp_info(netmem);
++	page_pool_set_dma_addr_netmem(netmem, 0);
++
++	spin_lock_bh(&priv->lock);
++	/* Released twice? */
++	DEBUG_NET_WARN_ON_ONCE(test_bit(idx, chunk->free));
++	if (page_ref_count(page) == 1)
++		netdev_dma_put_free_page(priv, chunk, idx);
++	else
++		chunk->nr_orphans++;
++	/*
++	 * Keep an unused chunk if it is the only one with free pages. Else,
++	 * when a ring drains between bursts, the chunk would be unmapped and
++	 * freed, and the next alloc would allocate and map a new one.
++	 */
++	if (netdev_dma_chunk_unused(chunk) &&
++	    (priv->dead || chunk->nr_orphans ||
++	     !list_is_singular(&priv->partial)))
++		netdev_dma_retire_chunk(pool, chunk, &dead);
++	spin_unlock_bh(&priv->lock);
++	netdev_dma_free_chunk(&dead);
++	return false;
++}
++
++/* Allocate and set up the pool's own state. May sleep. */
++static int netdev_dma_init(struct page_pool *pool)
++{
++	int nid = netdev_dma_pool_nid(pool);
++	struct netdev_dma_priv *priv;
++
++	priv = kzalloc_node(sizeof(*priv), GFP_KERNEL, nid);
++	if (!priv)
++		return -ENOMEM;
++
++	spin_lock_init(&priv->lock);
++	INIT_LIST_HEAD(&priv->partial);
++	xa_init(&priv->chunks);
++
++	pool->mp_priv = priv;
++	pool->readable = true;
 +	return 0;
 +}
 +
- int __isolate_free_page(struct page *page, unsigned int order)
- {
- 	struct zone *zone = page_zone(page);
++/*
++ * The pool is being destroyed: unmap every chunk for good, before the device
++ * goes. Chunks with pages still issued are freed when their last page comes
++ * back.
++ */
++static void netdev_dma_scrub(struct page_pool *pool)
++{
++	struct netdev_dma_priv *priv = pool->mp_priv;
++	struct netdev_dma_chunk *chunk;
++	unsigned long key = 0;
++	LIST_HEAD(dead);
++
++	spin_lock_bh(&priv->lock);
++	priv->dead = true;
++	/* Look each chunk up under the lock: a release may free it meanwhile */
++	while ((chunk = xa_find(&priv->chunks, &key, ULONG_MAX, XA_PRESENT))) {
++		if (netdev_dma_chunk_unused(chunk)) {
++			netdev_dma_retire_chunk(pool, chunk, &dead);
++		} else {
++			netdev_dma_unmap_chunk(pool, chunk);
++			list_del_init(&chunk->list);
++		}
++		spin_unlock_bh(&priv->lock);
++		netdev_dma_free_chunk(&dead);
++		key++;
++		spin_lock_bh(&priv->lock);
++	}
++	spin_unlock_bh(&priv->lock);
++}
++
++/* None of the pool's pages is issued any more */
++static void netdev_dma_destroy(struct page_pool *pool)
++{
++	struct netdev_dma_priv *priv = pool->mp_priv;
++
++	WARN_ON_ONCE(!xa_empty(&priv->chunks));
++	xa_destroy(&priv->chunks);
++	kfree(priv);
++	pool->mp_priv = NULL;
++}
++
++static int netdev_dma_nl_fill(void *mp_priv, struct sk_buff *rsp,
++			      struct netdev_rx_queue *rxq)
++{
++	return 0;
++}
++
++static const struct memory_provider_ops netdev_dma_ops = {
++	.alloc_netmems	= netdev_dma_alloc_netmems,
++	.release_netmem	= netdev_dma_release_netmem,
++	.init		= netdev_dma_init,
++	.destroy	= netdev_dma_destroy,
++	.scrub		= netdev_dma_scrub,
++	.nl_fill	= netdev_dma_nl_fill,
++};
++
++static bool netdev_dma_pool_eligible(const struct page_pool *pool)
++{
++	struct device *dev = pool->p.dev;
++
++	BUILD_BUG_ON(PAGE_SHIFT > 21);
++
++	/* page->dma_addr may be too small for a chunk page's DMA address */
++	if (NETMEM_32BIT_ARCH_WITH_64BIT_DMA)
++		return false;
++	/* Not for control queues, XDP_TX pools or pages as large as a chunk */
++	if (!pool->dma_map || pool->p.order >= NETDEV_DMA_CHUNK_ORDER ||
++	    pool->p.dma_dir != DMA_FROM_DEVICE || !pool->slow.netdev ||
++	    get_order(NETDEV_DMA_CHUNK_SIZE) > MAX_PAGE_ORDER)
++		return false;
++	/* Larger mappings would bounce, e.g. if not all RAM is reachable */
++	return dma_max_mapping_size(dev) >= NETDEV_DMA_CHUNK_SIZE;
++}
++
++/*
++ * Called by page_pool_init() for a pool without a provider. Leaves the pool
++ * alone if net.core.netdev_dma_provider is off or the pool is not eligible.
++ */
++void netdev_dma_attach(struct page_pool *pool)
++{
++	if (READ_ONCE(sysctl_netdev_dma_provider) &&
++	    netdev_dma_pool_eligible(pool))
++		pool->mp_ops = &netdev_dma_ops;
++}
+diff --git a/net/core/page_pool.c b/net/core/page_pool.c
+index 54a22c72e4df4..41259eb738a63 100644
+--- a/net/core/page_pool.c
++++ b/net/core/page_pool.c
+@@ -29,6 +29,7 @@
+ 
+ #include "dev.h"
+ #include "mp_dmabuf_devmem.h"
++#include "netdev_dma.h"
+ #include "netmem_priv.h"
+ #include "page_pool_priv.h"
+ 
+@@ -278,14 +279,19 @@ static int page_pool_init(struct page_pool *pool,
+ 					   pool->slow.queue_idx);
+ 		pool->mp_priv = rxq->mp_params.mp_priv;
+ 		pool->mp_ops = rxq->mp_params.mp_ops;
+-	}
+ 
+-	if (pool->mp_ops) {
+-		if (!pool->dma_map || !pool->dma_sync) {
++		/* Providers on rxq->mp_params need page_pool to map and sync */
++		if (pool->mp_ops && (!pool->dma_map || !pool->dma_sync)) {
+ 			err = -EOPNOTSUPP;
+ 			goto free_ptr_ring;
+ 		}
++	}
+ 
++	/* A provider bound to the queue wins over premapped chunks */
++	if (!pool->mp_ops)
++		netdev_dma_attach(pool);
++
++	if (pool->mp_ops) {
+ 		if (WARN_ON(!is_kernel_rodata((unsigned long)pool->mp_ops))) {
+ 			err = -EFAULT;
+ 			goto free_ptr_ring;
+diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
+index 375af3bc208aa..8b4bf4077e41f 100644
+--- a/net/core/sysctl_net_core.c
++++ b/net/core/sysctl_net_core.c
+@@ -670,6 +670,17 @@ static struct ctl_table net_core_table[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= proc_do_static_key,
+ 	},
++#if IS_ENABLED(CONFIG_PAGE_POOL)
++	{
++		.procname	= "netdev_dma_provider",
++		.data		= &sysctl_netdev_dma_provider,
++		.maxlen		= sizeof(int),
++		.mode		= 0644,
++		.proc_handler	= proc_dointvec_minmax,
++		.extra1		= SYSCTL_ZERO,
++		.extra2		= SYSCTL_ONE,
++	},
++#endif
+ 	{
+ 		.procname	= "gro_normal_batch",
+ 		.data		= &net_hotdata.gro_normal_batch,
+diff --git a/net/core/Makefile b/net/core/Makefile
+index c20e520358b8e..5d510aa496841 100644
+--- a/net/core/Makefile
++++ b/net/core/Makefile
+@@ -22,7 +22,7 @@ obj-y += hotdata.o
+ obj-y += netdev_config.o
+ obj-y += netdev_rx_queue.o
+ obj-y += netdev_queues.o
+-obj-$(CONFIG_PAGE_POOL) += page_pool.o page_pool_user.o
++obj-$(CONFIG_PAGE_POOL) += page_pool.o page_pool_user.o netdev_dma.o
+ obj-$(CONFIG_PROC_FS) += net-procfs.o
+ obj-$(CONFIG_NET_PKTGEN) += pktgen.o
+ obj-$(CONFIG_NETPOLL) += netpoll.o
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
