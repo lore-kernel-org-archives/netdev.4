@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084670;
-	b=PPmute63lK36ifejjsVXVwCAIU9eYhW8JJNYI5jayNpjj+0tZqbYd4eBo2Tas9eY92yh
-	 nPTJuPzwtLbnTj2D6zG2MoreGUEDll7zRUVLJje+kf9NPH7vcF/O0AMQC11CIW4HNOG8h
-	 uzssoM14UvSqGIi+blSesBVk9pPZNEUew9O24mesOBe1ZIc+r5PwAYJtDot6gaqsPslvb
-	 ypVR34UeJiU4Dt9fDW0rOAJM3n3E5iHKJaP+FtnEkaaaQ6rdBizDhv1WraUo6r6zXWnHe
-	 Jx9C4DGz4EZE+tvOoZzfnZrXgTv3OjXQ2f8BIX1of1CnnmuNAuph6drv7lEhZZVmkhw==
+	t=1797084671;
+	b=p4Abg6zNGEm3F9E7zdNMrG3u+XHP05Ou2GUsHFU7+4o9XTBmU/a8U1CAUTTaqiCl+5LW
+	 C5k+IkNZTBtomWC94DBvtcyL9OsxSHA+/gCC5uSWbyvA+2sher9XT7RfslEEGH+7730tB
+	 IibW+Jcb7IZIUCCO9/6C68duXFs95CkkqtHO8pCGLdUPgzxv53AjcKGXpyhgPpUm1nMRc
+	 3ZY37oBOtBxv5znZMM92Qwlej/dCSEu+DZjqjrdTYtjWlSfiaminL9Z25jnuymg+lJHJk
+	 23nOXRRezOnkEyGeHiTtpy+P2ziN3oNfijeAED9GE10aHBy2IiKajBtHp42tijyEYYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084671;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=O0c+hw6K1tJJjHhEX2Itr7bAsFVFhdty3/MFYGuK2MM=;
-	b=SP+fmsSVWJPe4j++MUPElG/22Rkei2UXP2M7n42gQft4txl6N9OUSRXSDe+gzTyYtQ88
-	 jef7yiXnHWsNY/S5azVuSY4YblB3sGKhkPEBHJF8mu385K/JRv5L6sSu2fntKyLN8WtJW
-	 UhcxH+d5XBvKS0DWtGR6XnGfYHy9tIGmiIH3kwvTqEDN8xkEhWYfudNCRd/dhJChG6lGd
-	 cbmoec3cjKnEivFt6MEQh1f9FBuqAE9Delj3tbJbadHIWOqTm2bPFciL6I1ioegwasbP8
-	 aLXmFwq7dOkLVyrrWdXewY62XeU4/rHhX6W0rL7g8Gl/EbpIJu+NPApGZwUWmSNL0EQ==
+	bh=cpzs6Zei+x7c2BBNZXSoUlPXGj2QX8KGzw4sf1e1Bxs=;
+	b=3ogvpz0s2mWQzHPgD+W/+iighocO7k46qUKlhA6ufWjaswI0S1SdzVIgQrIbPUXLAVCr
+	 9ZrENUtgAe9eVXv2OLhzFadVCspuNlAoaOB2nIq+7nhsWKfRgB9Z202Kyqn+AwQUkQuAk
+	 jZs0MqD2slmScC87sn423kefsyt20YyLncNGfgf93ZUtivY8pX5OAkaqHwwMmK5d+WuQ3
+	 megaXSb2dy/544IID5pa0KP8fZ4oSvP4iefBiFQ8YdLLKxyQDhhwAK2gzTHcCz4yxriF4
+	 a5q487sPSJ4MPa+9w0Bw0+jhkaQVCMgTPEjV/Po08XZ2DEksFGrmgT5Runh4s+hVUxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsIHNbAJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmwsYjuX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42297606A68A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 14:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D8D606A32F
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 14:11:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LsIHNbAJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49D3F1F00936;
-	Sat, 12 Dec 2026 14:11:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmwsYjuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854141F01562;
+	Sat, 12 Dec 2026 14:11:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797084669;
-	bh=O0c+hw6K1tJJjHhEX2Itr7bAsFVFhdty3/MFYGuK2MM=;
+	s=k20260515; t=1797084671;
+	bh=cpzs6Zei+x7c2BBNZXSoUlPXGj2QX8KGzw4sf1e1Bxs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LsIHNbAJyBcoYulyUbE0EnvRMh27XoKp6TwpidZK7+OqA6IraWVpCAPeLs5tvjZx4
-	 eKn9vNh3hl43TS+OadhyzA2UR19azZEAzVkhhC7JOwCFdg2OwQy5ySob5BaIwasZjz
-	 orsUraXMqUqKEz1nKv9PXbHXRcnmMGPg7CXUur/k2cUL8NkpT2ANJSbY6MrZ+E6bSx
-	 1uJjk1K5oskMYQO8idBmkk9dZTwRvGvHgxsZTdg2EwINDJF6k2RP1joIdAM5Ai6iwf
-	 JsuigU1s9uOXooW7KE3EDfgQLqvJHwwXqNYL5i4C1xCn6pdsdWNrCKomxV0lYDG/j7
-	 g0N8s8TUtHaCA==
-Subject: Re: [PATCH v3 06/11] net/xsc: add CQ and QP helpers
+	b=mmwsYjuXdOgRj/HYO1LqR2EyXYZ+hDYL1NxD4f0WImvSm/W6/YHfuSKkPLHaSF0P6
+	 nVyGQIK6dTjuTW6Mwpl1cRKha5u6VpU3QmuMmIleUE+QhMHUOUexdTY4eEesQtykvW
+	 +HGrZRNXaW/FAIVN+FqEOPB9MedpvqRjroUsct9+zVdaE+IqBBswyPPdTh+pk4QaQh
+	 Pt6bQqvWVvYJvd5/381unyiSlzbkZE4S3uCEr33qKuHuY2sagc6nszAaZEH2slyk0A
+	 53pF2Em+RzS0cx4M2DyunVdpbYuGNIhK2ETVqgJ6S0BTor3bl6MxwDBOX+Ohh49yCl
+	 UOO9aYvCF/Wpw==
+Subject: Re: [PATCH v3 07/11] net/xsc: add the ethernet netdev
 From: netdev-bot+sashiko@kernel.org
 To: tianx@yunsilicon.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  kuba@kernel.org, pabeni@redhat.com, leon@kernel.org,
  huangjunxian6@hisilicon.com, weihg@yunsilicon.com, netdev@vger.kernel.org,
  kerneljasonxing@gmail.com
-Date: Sat, 12 Dec 2026 14:11:08 +0000
-Message-ID: <179708466880.3148.2538225042832408187@kernel.org>
-In-Reply-To: <20261208120509.692010-7-tianx@yunsilicon.com>
-References: <20261208120509.692010-7-tianx@yunsilicon.com>
+Date: Sat, 12 Dec 2026 14:11:10 +0000
+Message-ID: <179708467010.3148.4944497909376408836@kernel.org>
+In-Reply-To: <20261208120512.692010-8-tianx@yunsilicon.com>
+References: <20261208120512.692010-8-tianx@yunsilicon.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 5
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,358 +75,522 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] xsc_core_eth_destroy_qp()
-  (drivers/net/ethernet/yunsilicon/xsc/pci/qp.c) returns as soon as the…
-- [Medium] In xsc_core_eth_create_cq() (cq.c), radix_tree_insert() runs
-  with GFP_ATOMIC and no radix_tree_preload, so it can fail with -ENOMEM.
-- [Low] In xsc_eq_int() (drivers/net/ethernet/yunsilicon/xsc/pci/eq.c),
-  XSC_EVENT_TYPE_INTERNAL_ERROR (0x08) shares its case label with…
-- [Low] The code disagrees on how wide CQ and QP numbers are.
-- [Low] xsc_core_eth_destroy_cq() calls radix_tree_delete() before
-  checking that the removed entry is the CQ being destroyed (tmp != xcq).
-- [Low] The hardirq EQE dispatch helpers log NULL callbacks with plain
-  pci_err() and no rate limit: "cq->comp is NULL" in…
-- [Low] net/xsc: undocumented asymmetric CQ/QP APIs, raw atomic_t, and
-  irqsave lock
+- [Medium] xsc_set_port_admin_status() in
+  drivers/net/ethernet/yunsilicon/xsc/net/main.c returns void.
+- [Medium] net/xsc: leak of timed-out cmd entry and DMA mailboxes on slot
+  reuse
+- [Low] Baseline decision: not a valid finding at the end of the series.
+- [Low] xsc_eth_get_mac() in
+  drivers/net/ethernet/yunsilicon/xsc/net/main.c replaces every failure…
+- [Low] net/xsc: missing trailing newline in xsc_eth_l2_addr_init()
+  warning
 
 --
 
-net/xsc: add CQ and QP helpers
+net/xsc: add the ethernet netdev
 
-This commit adds lifecycle helpers for firmware-allocated CQ and QP
-objects. The objects are tracked in per-device radix trees keyed by
-CQN/QPN, and xsc_eq_int() now dispatches completion and error EQEs to
-the registered CQ and QP callbacks.
+This patch adds an auxiliary device to the xsc PCI core, plus an xsc_eth
+auxiliary driver that registers the ethernet netdev. Probe reads the MAC
+address from firmware and programs the hardware MTU. Open and close set the
+port admin status, and ndo_start_xmit is a stub that drops frames.
 
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/cq.c b/drivers/net/ethernet/yunsilicon/xsc/pci/cq.c
-> new file mode 100644
-> index 0000000000000..39e1967a365db
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/cq.c
-> @@ -0,0 +1,130 @@
+> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
+> index 8d2eda622d5f3..56e8c946519f7 100644
+> --- a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
+> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
 
 [ ... ]
 
-> +static int xsc_create_cq(struct xsc_core_device *xdev, u32 *p_cqn,
-> +			 struct xsc_create_cq_mbox_in *in, int insize)
-> +{
-> +	struct xsc_create_cq_mbox_out out;
-> +	int ret;
+> @@ -59,6 +74,23 @@ struct xsc_buf {
+>  	unsigned long		size;
+>  };
+>  
+> +struct xsc_frag_buf {
+> +	struct xsc_buf_list	*frags;
+> +	unsigned long		npages;
+> +	unsigned long		size;
+> +	u8			page_shift;
+> +};
 > +
-> +	memset(&out, 0, sizeof(out));
-> +	in->hdr.opcode = cpu_to_be16(XSC_CMD_OP_CREATE_CQ);
-> +	ret = xsc_cmd_exec(xdev, in, insize, &out, sizeof(out));
-> +	if (ret) {
-> +		pci_err(xdev->pdev, "failed to create cq, err=%d out.status=%u\n",
-> +			ret, out.hdr.status);
-> +		return ret;
-> +	}
-> +
-> +	*p_cqn = be32_to_cpu(out.cqn) & 0xffffff;
+> +struct xsc_frag_buf_ctrl {
+> +	struct xsc_buf_list	*frags;
+> +	u32			sz_m1;
+> +	u16			frag_sz_m1;
+> +	u16			strides_offset;
+> +	u8			log_sz;
+> +	u8			log_stride;
+> +	u8			log_frag_strides;
+> +};
 
 [Severity: Low]
-How wide are CQ and QP numbers meant to be? xsc_create_cq() keeps 24 bits
-of the CQN returned by firmware, and xsc_core_eth_create_qp() does the same
-for the QPN. Those values become the radix tree keys.
+This isn't a bug, but nothing in this patch uses struct xsc_frag_buf or
+struct xsc_frag_buf_ctrl. The same is true of:
 
-The EQE only carries a 15 bit queue id:
+  - the sq_size and rq_size fields of struct xsc_eth_params
+  - the opened field in struct xsc_adapter, which xsc_eth_open() and
+    xsc_eth_close() write but nothing reads
+  - the <linux/irq.h> include in net/main.c
 
-#define XSC_EQE_QUEUE_ID_MASK	GENMASK(14, 0)
+All of these get users later in the series: xsc_eth_build_queue_param(),
+xsc_eth_link_event_handler(), xsc_eth_open_channel() and the wq/cq buffer
+code. So this is only about how the patches are split.
 
-xsc_eq_int() uses that 15 bit value as the lookup key for
-xsc_cq_completion(), xsc_eq_cq_event() and xsc_qp_event(). The mailboxes
-also carry these ids as __be16 (cqn_send/cqn_recv in xsc_create_qp_request,
-qpn in xsc_modify_raw_qp_request). Nothing checks that the returned id fits
-in 15 bits.
-
-Suppose firmware returns a CQN or QPN of 0x8000 or above. Its events would
-then either be dropped as "bogus CQ/QP", so NAPI never runs for that queue,
-or be delivered to a different object that shares the low 15 bits.
-
-Later in the series the eth driver also truncates the CQN into a 16 bit
-mailbox field with cpu_to_be16(psq->cq.xcq.cqn). The CQE QP id field is
-also 15 bits (GENMASK(22, 8)), so the hardware may never hand out larger
-ids. Even so, could the masking be made consistent, or could ids that
-don't fit be rejected at create time?
+Would it be cleaner to add each one in the patch that first uses it?
 
 [ ... ]
 
-> +int xsc_core_eth_create_cq(struct xsc_core_device *xdev,
-> +			   struct xsc_core_cq *xcq,
-> +			   struct xsc_create_cq_mbox_in *in,
-> +			   int insize)
+> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/main.c b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
+> new file mode 100644
+> index 0000000000000..e9033f35d25d4
+> --- /dev/null
+> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
+> @@ -0,0 +1,270 @@
+
+[ ... ]
+
+> +static void xsc_set_port_admin_status(struct xsc_adapter *adapter,
+> +				      enum xsc_port_status status)
 > +{
-
-[ ... ]
-
-> +	spin_lock_irq(&table->lock);
-> +	ret = radix_tree_insert(&table->tree, xcq->cqn, xcq);
-> +	spin_unlock_irq(&table->lock);
-> +	if (ret)
-> +		goto err_insert_cq;
-> +	return 0;
+> +	struct xsc_event_set_port_admin_status_mbox_out out;
+> +	struct xsc_event_set_port_admin_status_mbox_in in = {};
+> +	int err;
 > +
-> +err_insert_cq:
-> +	err = xsc_destroy_cq(xdev, cqn);
+> +	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_SET_PORT_ADMIN_STATUS);
+> +	in.status = cpu_to_be16(status);
+> +
+> +	err = xsc_cmd_exec(adapter->xdev, &in, sizeof(in), &out, sizeof(out));
 > +	if (err)
-> +		pci_err(xdev->pdev, "failed to destroy cqn=%u, err=%d\n",
-> +			xcq->cqn, err);
-> +	return ret;
+> +		netdev_err(adapter->netdev,
+> +			   "failed to set port admin status %s, err=%d\n",
+> +			   status == XSC_PORT_UP ? "up" : "down", err);
+> +}
+> +
+> +static int xsc_eth_open(struct net_device *netdev)
+> +{
+> +	struct xsc_adapter *adapter = netdev_priv(netdev);
+> +
+> +	adapter->opened = true;
+> +
+> +	xsc_set_port_admin_status(adapter, XSC_PORT_UP);
+> +
+> +	return 0;
+> +}
+> +
+> +static int xsc_eth_close(struct net_device *netdev)
+> +{
+> +	struct xsc_adapter *adapter = netdev_priv(netdev);
+> +
+> +	adapter->opened = false;
+> +
+> +	netif_carrier_off(adapter->netdev);
+> +
+> +	xsc_set_port_admin_status(adapter, XSC_PORT_DOWN);
+> +
+> +	return 0;
 > +}
 
 [Severity: Medium]
-radix_tree_insert() runs here with GFP_ATOMIC and no radix_tree_preload(),
-so it can fail with -ENOMEM. If the rollback DESTROY_CQ also fails, that
-error is only logged and the insert error is returned.
+Can the new callers added here hit a race in the command queue that
+leaks a timed-out entry?
 
-How can the caller tell that firmware still holds a CQ programmed with the
-PAS of its ring? At the end of the series the path is:
+This patch adds xsc_cmd_exec() users in xsc_eth_probe(), and in
+xsc_eth_open() and xsc_eth_close() through xsc_set_port_admin_status().
+Those can now run concurrently with xsc_event_work() on the same command
+queue. The issue itself is in cmd.c, but this is the patch where
+independent contexts start issuing commands in parallel.
 
-xsc_eth_open_cq()
-  xsc_eth_set_cq()
-    xsc_core_eth_create_cq()
-      radix_tree_insert() fails
-      xsc_destroy_cq() fails
-  err_free_cq:
-    xsc_eth_free_cq()
-      xsc_eth_wq_destroy()
+_xsc_cmd_exec() checks cmd->cmd_status against XSC_CMD_STATUS_TIMEDOUT
+once, without a lock, and xsc_cmd_invoke() never looks at it again:
 
-This frees the CQ buffer while the firmware CQ may still point at it.
+CPU1                                CPU2
+_xsc_cmd_exec()                     _xsc_cmd_exec()
+  cmd_status is NORMAL                cmd_status is NORMAL
+  xsc_cmd_invoke()
+    xsc_alloc_ent() returns idx
+    cmd->ent_arr[idx] = ent1
+    wait_for_completion_timeout() fails
+    cmd_status = TIMEDOUT
+    return -ETIMEDOUT
 
-The same question applies to -ETIMEDOUT from xsc_cmd_exec() in
-xsc_create_cq() and xsc_core_eth_create_qp(). The command may already
-have reached firmware, but the timeout is returned as an ordinary failure
-and the caller frees the ring.
+xsc_cmd_comp_handler() for idx
+  xsc_free_ent(cmd, idx)
+  up(&cmd->sem)
+                                      xsc_cmd_invoke()
+                                        xsc_alloc_ent() returns idx
+                                        cmd->ent_arr[idx] = ent2
 
-Elsewhere the driver handles this by leaking the ring:
-xsc_create_map_eq() does so on -ETIMEDOUT and on rollback failure, as do
-xsc_destroy_unmap_eq() and, later in the series, xsc_eth_close_cq().
-Should these helpers report this condition so the caller can do the same?
+On timeout, xsc_cmd_invoke() intentionally leaves ent1 and its in/out
+mailboxes owned only by cmd->ent_arr[idx], so xsc_cmd_cleanup() can free
+them at teardown. When the late response arrives, xsc_cmd_comp_handler()
+calls xsc_free_ent() and up(&cmd->sem) for that slot even though
+ent_arr[idx] still points at ent1. CPU2 then gets the recycled idx from
+xsc_alloc_ent() and overwrites cmd->ent_arr[idx] without checking it, so
+the only reference to ent1, ent1->in and ent1->out is gone.
 
-It isn't clear whether the device actually writes to an orphaned CQ with
-no attached QP.
+Those structures are leaked, and any dma_pool blocks attached to the
+mailboxes stay allocated, so dma_pool_destroy() in xsc_cmd_cleanup()
+will complain about busy blocks when the device is removed.
 
-> +
-> +int xsc_core_eth_destroy_cq(struct xsc_core_device *xdev,
-> +			    struct xsc_core_cq *xcq)
-> +{
-> +	struct xsc_cq_table *table = &xdev->cq_table;
-> +	struct xsc_core_cq *tmp;
-> +	int err;
-> +
-> +	spin_lock_irq(&table->lock);
-> +	tmp = radix_tree_delete(&table->tree, xcq->cqn);
-> +	spin_unlock_irq(&table->lock);
-> +	if (!tmp) {
-> +		err = -ENOENT;
-> +		goto err_delete_cq;
-> +	}
-> +
-> +	if (tmp != xcq) {
-> +		err = -EINVAL;
-> +		goto err_delete_cq;
-> +	}
-
-[Severity: Low]
-This isn't a bug with the callers in this series as far as I can tell,
-but the identity check runs after radix_tree_delete(). If tmp != xcq, a
-different live CQ has already been unlinked and is never re-inserted. The
-function then returns without DESTROY_CQ, synchronize_rcu() or the
-refcount drain.
-
-xsc_core_destroy_resource_common() in qp.c has no tmp == qp check at all.
-It drops the caller's qp reference even if the removed entry was a
-different object.
-
-A mismatch needs destroy to follow a create that failed with -EEXIST, or
-firmware to hand out a duplicate live id. Neither happens with the eth
-driver at the end of the series. Would it make sense to do
-radix_tree_lookup(), compare, and only then delete?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c b/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c
-> index 720523996b968..236e9d2276a3d 100644
-> --- a/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c
-
-[ ... ]
-
-> @@ -52,8 +54,63 @@ static void eq_update_ci(struct xsc_eq *eq, int arm)
->  	xsc_update_eq_ci(eq->dev, eq->eqn, eq->cons_index, arm);
->  }
->  
-> +static void xsc_cq_completion(struct xsc_core_device *xdev, u32 cqn)
-> +{
-
-[ ... ]
-
-> +	if (!cq->comp)
-> +		pci_err(xdev->pdev, "cq->comp is NULL\n");
-> +	else
-> +		cq->comp(cq);
-
-[Severity: Low]
-This isn't a bug, but this pci_err() runs in hardirq context with no rate
-limit. The "bogus CQ" message just above uses dev_err_ratelimited().
-
-The same pattern appears in xsc_eq_cq_event() ("cq->event is NULL") and in
-xsc_qp_event() ("qp->event is NULL").
-
-The eth driver later in the series always sets these callbacks before
-publishing the objects, so these branches shouldn't be reachable today.
-Could they use dev_err_ratelimited() for consistency?
-
-[ ... ]
-
-> @@ -63,6 +120,32 @@ static int xsc_eq_int(struct xsc_eq *eq)
->  		 * checked the ownership bit.
->  		 */
->  		dma_rmb();
-> +		switch (eqe->type) {
-> +		case XSC_EVENT_TYPE_COMP:
-> +		case XSC_EVENT_TYPE_INTERNAL_ERROR:
-> +			queue_id = FIELD_GET(XSC_EQE_QUEUE_ID_MASK,
-> +					     le16_to_cpu(eqe->queue_id_data));
-> +			cqn = queue_id;
-> +			xsc_cq_completion(xdev, cqn);
-> +			break;
-
-[Severity: Low]
-Is XSC_EVENT_TYPE_INTERNAL_ERROR meant to be handled as an ordinary
-completion here?
-
-xsc_cq_completion() only calls cq->comp(). For the eth driver later in the
-series that is xsc_eth_comp(), which just calls napi_schedule().
-
-enum xsc_event lists INTERNAL_ERROR with the other error types, and struct
-xsc_core_cq has a separate event(cq, enum xsc_event) callback. Even so, an
-internal error never reaches cq->event() or qp->event() and is never
-logged. If the queue id in such an EQE isn't a CQN, this either schedules
-NAPI on an unrelated CQ or prints the "bogus CQ" message.
-
-If this is a hardware convention, could a comment or the commit message
-say so? If not, should these events go through xsc_eq_cq_event(), or at
-least be logged?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/qp.c b/drivers/net/ethernet/yunsilicon/xsc/pci/qp.c
-> new file mode 100644
-> index 0000000000000..b0027b13f7b6a
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/qp.c
-> @@ -0,0 +1,181 @@
-
-[ ... ]
-
-> +int xsc_core_eth_modify_qp_status(struct xsc_core_device *xdev,
-> +				  u32 qpn, u16 opcode)
-> +{
-> +	struct xsc_modify_qp_mbox_out out = {};
-> +	struct xsc_modify_qp_mbox_in in = {};
-> +	int ret;
-> +
-> +	in.hdr.opcode = cpu_to_be16(opcode);
-> +	in.qpn = cpu_to_be32(qpn);
-> +	in.no_need_wait = 1;
-
-[Severity: Low]
-This isn't a bug with the callers later in the series, but the new
-exported CQ/QP API has a few rough edges.
-
-The two object types are shaped quite differently.
-xsc_core_eth_create_cq() and xsc_core_eth_destroy_cq() bundle the
-firmware CREATE_CQ/DESTROY_CQ command with cq_table registration and
-the RCU/refcount drain, and take the object before (in, insize).
-
-For QPs the firmware commands are separate functions
-(xsc_core_eth_create_qp() and xsc_core_eth_destroy_qp()). Table
-registration and the drain live in xsc_core_create_resource_common()
-and xsc_core_destroy_resource_common(). The output qpn also comes after
-(in, insize). Is there a reason the two can't follow the same pattern?
-
-None of the eight new exports document their contract, unlike
-xsc_irq_event_register() and xsc_irq_event_unregister() right below
-them. A caller has to know three things:
-
-- xcq->comp, xcq->event, qp->qpn and qp->event must be set before the
-  object is inserted, because an EQE can look it up immediately.
-- The destroy helpers sleep in synchronize_rcu() and
-  wait_for_completion().
-- Destroy must finish before the embedding object is freed.
-
-Could kernel-doc or a comment in xsc_core.h spell that out?
-
-xsc_core_destroy_resource_common() takes table->lock with
-spin_lock_irqsave(), but then sleeps unconditionally in
-wait_for_completion(&qp->free). So it can only be called from process
-context with interrupts enabled. The irqsave variant suggests it is
-safe from atomic context. xsc_core_create_resource_common() and
-xsc_core_eth_destroy_cq() both use spin_lock_irq(). Should this one use
-spin_lock_irq() as well?
-
-struct xsc_core_qp and struct xsc_core_cq use a plain atomic_t
-refcount with atomic_set(), atomic_inc() and atomic_dec_and_test().
-Would refcount_t work here instead? It saturates and warns on underflow
-or on an increment from zero. That would catch an unbalanced destroy or
-an event handler that takes a reference after the drain has started.
-
-[ ... ]
-
-> +int xsc_core_eth_destroy_qp(struct xsc_core_device *xdev, u32 qpn)
-> +{
-> +	struct xsc_destroy_qp_mbox_out out;
-> +	struct xsc_destroy_qp_mbox_in in;
-> +	int err;
-> +
-> +	err = xsc_core_eth_modify_qp_status(xdev, qpn, XSC_CMD_OP_2RST_QP);
-> +	if (err) {
-> +		pci_err(xdev->pdev, "failed to set sq%u status=rst, err=%d\n",
-> +			qpn, err);
-> +		return err;
-> +	}
+Should xsc_cmd_comp_handler() keep the slot reserved (or free the entry
+itself) when it sees a response for an entry the timeout path gave up
+on? Or should the cmd_status check and the slot allocation be done under
+the same lock, so nothing new is submitted once a timeout is recorded?
 
 [Severity: Medium]
-What happens to the firmware QP if the 2RST transition fails transiently?
+Should xsc_eth_open() be told when the port admin command fails?
 
-xsc_cmd_status_to_err() maps the QP flush statuses to retryable codes:
+xsc_set_port_admin_status() returns void. If xsc_cmd_exec() fails for
+XSC_CMD_OP_SET_PORT_ADMIN_STATUS, the error is only logged. This covers a
+firmware status mapped through xsc_cmd_status_to_err() (-EOPNOTSUPP,
+-EINVAL, -EBUSY, ...) and also a command timeout (-ETIMEDOUT).
 
-	case XSC_CMD_STAT_QP_FLUSH_BUSY:
-		return -EBUSY;
-	case XSC_CMD_STAT_QP_FLUSH_PENDING:
-		return -EAGAIN;
+xsc_eth_open() then leaves adapter->opened set to true and returns 0. The
+stack marks the interface up and "ip link set up" reports success, but the
+hardware port is still administratively down. Nothing re-sends the
+command or reads the state back, so the two stay out of sync until the
+next successful close/open.
 
-xsc_core_eth_modify_qp_status() also sets no_need_wait = 1, so firmware
-may report that a flush is still in progress rather than wait for it.
+The reverse case happens in xsc_eth_close(). If XSC_PORT_DOWN fails, the
+netdev goes down but the physical port stays admin-up, and the link
+partner still sees link.
 
-In that case this function returns without sending XSC_CMD_OP_DESTROY_QP,
-and nothing retries. Doesn't that leave the QP allocated in firmware in
-its previous state? Later in the series that is RTS, after
-xsc_eth_modify_qps_channel().
+Since ndo_open is allowed to fail, could the helper return err and
+xsc_eth_open() return it with opened left false?
 
-At the end of the series the path is:
+The final xsc_eth_open() later in the series still calls the void helper
+this way and returns 0.
 
-ndo_stop
-  xsc_eth_sw_deinit()
-    xsc_eth_close_channel()
-      xsc_eth_close_qp_rq()/xsc_eth_close_qp_sq()
-        xsc_core_eth_destroy_qp()
+[ ... ]
 
-The caller has already removed the QP from the dispatch tree with
-xsc_core_destroy_resource_common(), so its events are lost too.
+> +static int xsc_eth_get_mac(struct xsc_core_device *xdev, u8 *mac)
+> +{
+> +	struct xsc_query_eth_mac_mbox_out *out;
+> +	struct xsc_query_eth_mac_mbox_in in;
+> +	int err;
+> +
+> +	out = kzalloc_obj(*out, GFP_KERNEL);
+> +	if (!out)
+> +		return -ENOMEM;
+> +
+> +	memset(&in, 0, sizeof(in));
+> +	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_QUERY_ETH_MAC);
+> +
+> +	err = xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
+> +	if (err || out->hdr.status) {
+> +		netdev_warn(xsc_dev_to_netdev(xdev),
+> +			    "get mac failed! err=%d, out.status=%u\n",
+> +			    err, out->hdr.status);
+> +		err = -ENOEXEC;
+> +		goto exit;
+> +	}
 
-The eth callers check the error and leak the WQ buffer, page_pool and
-in-flight skbs. I didn't find a path where the device DMAs into freed
-memory.
+[Severity: Low]
+Is there a reason to overwrite the error from xsc_cmd_exec() with
+-ENOEXEC?
 
-xsc_core_eth_destroy_cq() has a similar ordering problem. The CQ is
-removed from the tree and its references drained before DESTROY_CQ is
-known to have succeeded, so firmware and driver state diverge if that
-command fails.
+xsc_cmd_exec() already returns a non-zero errno for every non-OK firmware
+status:
 
-Should the 2RST step retry on -EAGAIN/-EBUSY, or should DESTROY_QP still
-be attempted?
+drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c:xsc_cmd_exec() {
+    ...
+	err = _xsc_cmd_exec(xdev, in, in_size, out, out_size);
+	if (err == -EREMOTEIO)
+		err = xsc_cmd_status_to_err((struct xsc_outbox_hdr *)out);
+
+	return err;
+}
+
+That makes the out->hdr.status test redundant. Replacing err also hides
+the real cause, such as -ETIMEDOUT or -EOPNOTSUPP. As a result, the "get
+mac failed %d, generate random mac..." warning in xsc_eth_l2_addr_init()
+always prints -8.
+
+xsc_eth_set_hw_mtu() passes the real err through. Could this function do
+the same?
+
+[ ... ]
+
+> @@ -0,0 +1,270 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
+> + * All rights reserved.
+> + */
+> +
+> +#include <linux/netdevice.h>
+> +#include <linux/etherdevice.h>
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/irq.h>
+> +
+> +#include "common/xsc_core.h"
+> +#include "common/xsc_cmd.h"
+> +#include "xsc_eth_common.h"
+> +#include "xsc_eth.h"
+> +
+> +static void xsc_eth_build_nic_params(struct xsc_adapter *adapter)
+> +{
+> +	struct xsc_eth_params *params = &adapter->nic_param;
+> +
+> +	params->mtu = ETH_DATA_LEN;
+> +}
+> +
+> +static void xsc_eth_netdev_init(struct xsc_adapter *adapter)
+> +{
+> +	netif_carrier_off(adapter->netdev);
+> +}
+> +
+> +static void xsc_set_port_admin_status(struct xsc_adapter *adapter,
+> +				      enum xsc_port_status status)
+> +{
+> +	struct xsc_event_set_port_admin_status_mbox_out out;
+> +	struct xsc_event_set_port_admin_status_mbox_in in = {};
+> +	int err;
+> +
+> +	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_SET_PORT_ADMIN_STATUS);
+> +	in.status = cpu_to_be16(status);
+> +
+> +	err = xsc_cmd_exec(adapter->xdev, &in, sizeof(in), &out, sizeof(out));
+> +	if (err)
+> +		netdev_err(adapter->netdev,
+> +			   "failed to set port admin status %s, err=%d\n",
+> +			   status == XSC_PORT_UP ? "up" : "down", err);
+> +}
+> +
+> +static int xsc_eth_open(struct net_device *netdev)
+> +{
+> +	struct xsc_adapter *adapter = netdev_priv(netdev);
+> +
+> +	adapter->opened = true;
+> +
+> +	xsc_set_port_admin_status(adapter, XSC_PORT_UP);
+> +
+> +	return 0;
+> +}
+> +
+> +static int xsc_eth_close(struct net_device *netdev)
+> +{
+> +	struct xsc_adapter *adapter = netdev_priv(netdev);
+> +
+> +	adapter->opened = false;
+> +
+> +	netif_carrier_off(adapter->netdev);
+> +
+> +	xsc_set_port_admin_status(adapter, XSC_PORT_DOWN);
+> +
+> +	return 0;
+> +}
+> +
+> +static int xsc_eth_set_hw_mtu(struct xsc_core_device *xdev,
+> +			      u16 mtu, u16 rx_buf_sz)
+> +{
+> +	struct xsc_set_mtu_mbox_out out;
+> +	struct xsc_set_mtu_mbox_in in;
+> +	int err;
+> +
+> +	memset(&in, 0, sizeof(struct xsc_set_mtu_mbox_in));
+> +	memset(&out, 0, sizeof(struct xsc_set_mtu_mbox_out));
+> +
+> +	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_SET_MTU);
+> +	in.mtu = cpu_to_be16(mtu);
+> +	in.rx_buf_sz_min = cpu_to_be16(rx_buf_sz);
+> +	in.mac_port = xdev->mac_port;
+> +
+> +	err = xsc_cmd_exec(xdev, &in, sizeof(struct xsc_set_mtu_mbox_in), &out,
+> +			   sizeof(struct xsc_set_mtu_mbox_out));
+> +	if (err) {
+> +		netdev_err(xsc_dev_to_netdev(xdev),
+> +			   "failed to set hw_mtu=%u rx_buf_sz=%u, err=%d, status=%d\n",
+> +			   mtu, rx_buf_sz, err, out.hdr.status);
+> +		return err;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static netdev_tx_t xsc_eth_xmit_stub(struct sk_buff *skb,
+> +				     struct net_device *netdev)
+> +{
+> +	dev_kfree_skb(skb);
+> +	return NETDEV_TX_OK;
+> +}
+> +
+> +static const struct net_device_ops xsc_netdev_ops = {
+> +	.ndo_open		= xsc_eth_open,
+> +	.ndo_stop		= xsc_eth_close,
+> +	.ndo_start_xmit		= xsc_eth_xmit_stub,
+> +};
+> +
+> +static void xsc_eth_build_nic_netdev(struct xsc_adapter *adapter)
+> +{
+> +	struct net_device *netdev = adapter->netdev;
+> +
+> +	netdev->netdev_ops = &xsc_netdev_ops;
+> +
+> +	netdev->min_mtu = ETH_DATA_LEN;
+> +	netdev->max_mtu = ETH_DATA_LEN;
+> +	netdev->mtu = ETH_DATA_LEN;
+> +}
+> +
+> +static int xsc_eth_nic_init(struct xsc_adapter *adapter)
+> +{
+> +	xsc_eth_build_nic_params(adapter);
+> +	xsc_eth_netdev_init(adapter);
+> +	xsc_eth_build_nic_netdev(adapter);
+> +
+> +	return 0;
+> +}
+> +
+> +static int xsc_eth_get_mac(struct xsc_core_device *xdev, u8 *mac)
+> +{
+> +	struct xsc_query_eth_mac_mbox_out *out;
+> +	struct xsc_query_eth_mac_mbox_in in;
+> +	int err;
+> +
+> +	out = kzalloc_obj(*out, GFP_KERNEL);
+> +	if (!out)
+> +		return -ENOMEM;
+> +
+> +	memset(&in, 0, sizeof(in));
+> +	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_QUERY_ETH_MAC);
+> +
+> +	err = xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
+> +	if (err || out->hdr.status) {
+> +		netdev_warn(xsc_dev_to_netdev(xdev),
+> +			    "get mac failed! err=%d, out.status=%u\n",
+> +			    err, out->hdr.status);
+> +		err = -ENOEXEC;
+> +		goto exit;
+> +	}
+> +
+> +	ether_addr_copy(mac, out->mac);
+> +	netdev_dbg(xsc_dev_to_netdev(xdev),
+> +		   "get mac %02x:%02x:%02x:%02x:%02x:%02x\n",
+> +		   mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+> +
+> +exit:
+> +	kfree(out);
+> +	return err;
+> +}
+> +
+> +static void xsc_eth_l2_addr_init(struct xsc_adapter *adapter)
+> +{
+> +	struct net_device *netdev = adapter->netdev;
+> +	u8 mac[ETH_ALEN] __aligned(2) = {0};
+> +	int ret = 0;
+> +
+> +	ret = xsc_eth_get_mac(adapter->xdev, mac);
+> +	if (ret) {
+> +		netdev_warn(netdev, "get mac failed %d, generate random mac...",
+> +			    ret);
+> +		eth_random_addr(mac);
+> +		netdev->addr_assign_type = NET_ADDR_RANDOM;
+> +	} else if (!is_valid_ether_addr(mac)) {
+> +		netdev_warn(netdev, "invalid mac %pM from firmware, generate random mac...\n",
+> +			    mac);
+> +		eth_random_addr(mac);
+> +		netdev->addr_assign_type = NET_ADDR_RANDOM;
+> +	} else {
+> +		netdev->addr_assign_type = NET_ADDR_PERM;
+> +	}
+> +	eth_hw_addr_set(netdev, mac);
+> +}
+> +
+> +static int xsc_eth_nic_enable(struct xsc_adapter *adapter)
+> +{
+> +	struct xsc_core_device *xdev = adapter->xdev;
+> +
+> +	xsc_eth_l2_addr_init(adapter);
+> +
+> +	return xsc_eth_set_hw_mtu(xdev, XSC_SW2HW_MTU(adapter->nic_param.mtu),
+> +				  XSC_SW2HW_RX_PKT_LEN(adapter->nic_param.mtu));
+> +}
+> +
+> +static int xsc_eth_probe(struct auxiliary_device *adev,
+> +			 const struct auxiliary_device_id *adev_id)
+> +{
+> +	struct xsc_adev *xsc_adev = container_of(adev, struct xsc_adev, adev);
+> +	struct xsc_core_device *xdev = xsc_adev->xdev;
+> +	struct xsc_adapter *adapter;
+> +	struct net_device *netdev;
+> +	int err;
+> +
+> +	netdev = alloc_etherdev(sizeof(struct xsc_adapter));
+> +	if (!netdev)
+> +		return -ENOMEM;
+> +
+> +	netdev->dev.parent = &xdev->pdev->dev;
+> +	adapter = netdev_priv(netdev);
+> +	adapter->netdev = netdev;
+> +	adapter->pdev = xdev->pdev;
+> +	adapter->dev = &adapter->pdev->dev;
+> +	adapter->xdev = xdev;
+> +	xdev->eth_priv = adapter;
+> +
+> +	err = xsc_eth_nic_init(adapter);
+> +	if (err) {
+> +		netdev_err(netdev, "xsc_eth_nic_init failed, err=%d\n", err);
+> +		goto err_free_netdev;
+> +	}
+> +
+> +	err = xsc_eth_nic_enable(adapter);
+> +	if (err) {
+> +		netdev_err(netdev, "xsc_eth_nic_enable failed, err=%d\n", err);
+> +		goto err_free_netdev;
+> +	}
+> +
+> +	err = register_netdev(netdev);
+> +	if (err) {
+> +		netdev_err(netdev, "register_netdev failed, err=%d\n", err);
+> +		goto err_free_netdev;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_free_netdev:
+> +	xdev->eth_priv = NULL;
+> +	free_netdev(netdev);
+> +
+> +	return err;
+> +}
+> +
+> +static void xsc_eth_remove(struct auxiliary_device *adev)
+> +{
+> +	struct xsc_adev *xsc_adev = container_of(adev, struct xsc_adev, adev);
+> +	struct xsc_core_device *xdev = xsc_adev->xdev;
+> +	struct xsc_adapter *adapter = xdev->eth_priv;
+> +
+> +	unregister_netdev(adapter->netdev);
+> +
+> +	free_netdev(adapter->netdev);
+> +
+> +	xdev->eth_priv = NULL;
+> +}
+> +
+> +static const struct auxiliary_device_id xsc_eth_id_table[] = {
+> +	{ .name = XSC_PCI_DRV_NAME "." XSC_ETH_ADEV_NAME },
+> +	{},
+> +};
+> +MODULE_DEVICE_TABLE(auxiliary, xsc_eth_id_table);
+> +
+> +static struct auxiliary_driver xsc_eth_driver = {
+> +	.name = "eth",
+> +	.probe = xsc_eth_probe,
+> +	.remove = xsc_eth_remove,
+> +	.id_table = xsc_eth_id_table,
+> +};
+> +module_auxiliary_driver(xsc_eth_driver);
+> +
+> +MODULE_LICENSE("GPL");
+> +MODULE_DESCRIPTION("Yunsilicon XSC ethernet driver");
+
+[Severity: Low]
+This isn't a bug, but the warning on the xsc_eth_get_mac() failure path
+is missing its trailing newline, unlike the invalid MAC warning in the
+else-if branch right below it. Without the newline the printk record is
+left open, so a later continuation print can get appended to the same
+line in the log.
+
+This is unchanged at the end of the series as well. Could the newline be
+added here?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208120454.692010-1-tianx%40yunsilicon.com
