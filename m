@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084585;
-	b=gqs7zF8rwiU4HBhzvgZ6ougIAkQil2IRD3akoYt0yQx18566EoOWiP8wy/EgpDypiyYO
-	 9ac6HpyTfDfIto1+jYxjEEAPqphHU71pyL/y0CejZJTP5EjFNf7BqAC09h/tIDcSgSjnc
-	 BWcbMqJHgdMgiSu9RWx5yUSxKZnsPbrHyYBpSFtWWMX6IUJXiHzXcMO/DmQcyQGC9FO19
-	 +bBceF5jdrP9s/EfrKM0NhDn4qqowsiCCPxI0WoJ/O5EQ8rPOpaVDwfCsMO+55IbsFGUC
-	 PLzZhMqqF0Bg+qr958Vr5sjh3BbCA0Py/fPcS3/fnWKPuWSomyhMTscc1qyXT1SgSxg==
+	t=1797084664;
+	b=owo+SbcqhZKb2ZiKFLgSsgfh4J7b8iz7StfXBikvn9PLPxHY9hoaJf9+DTBMwB6p4HKU
+	 sYsoFFu4u3ClDMxw091sNq6ex96+1MNlok/BOBUfuRRbBosCbTdmRXrz1aGaNaRjWwYMe
+	 DIhANIvPmKejlbhXqEClaaEtO5eCjmzMgn5DOIk4qN8Z/H/2X8lWSP9odYTo2tDtxh2p/
+	 u9g+9+RzTprDTPv3RyOqApdOCWThkFPouxCCdHwjkze1dwmxCX2VhXeyQwZNIJcoo2A8F
+	 7EAHy9lfcvIKl7L5BY3ws9VvPm1Qie92r6pXck/LfGyrzLxFRc3vxznyzN3MTYfSAUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084585;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CP00CMuUcf33zxOV9qK3PZQ71se+VjjIXQ4aB0dEesY=;
-	b=WUQL7Gf5gPlEtaXkq/H0EcQG4tnj+MrzqH9eJAoCKP9wOL8WTm6jsV0Z6M5m8Zy4ySGw
-	 W7EvnJH9TNTEFQBen+/fsL8ChHkl2WwDkqikmUJuSp1BYx+1OWWFcYTJu4wF+YWSZNiH+
-	 ON+awt7dBOaIOZVRi7CBvjbh8XJxks0bbPVc/99rgSv/59rmBZRhlnArfAu2mQe9++ZsD
-	 g4lvxBm6mKlGUsFWJ+o+0zIDKHLSrELPxndN4Di758IDOqc6oLoz1rJ6Qi3uxuEKTUKoD
-	 N78WOSq6k2WmIF+tcq8rTpM0EFzIh4//LicrALkXMuhx6tcglwxXAvh8XfVphPYHkvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084664;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KcdspzbCfLx93COSAqfU5OQp5be/o2g6W9vEK70hl40=;
+	b=R1Reqmz7KL+wEGT5z0k9QBtesV0hEaDTRd3EYGpo7ppsGrUNhLJHMep975RsihoSP+u4
+	 wxsPLP5oP67ki0FY7yTlTaHTFQG4pyL+8gL/yDV2qGYvsd9499BChHcSCiA1b/9dczIUe
+	 NwtLK7rODCvZACMyEUgk8buZQG3V4zzomAmdJZHvYIFmb1dt23iGaSUmOGHH4HTSaY/su
+	 6gjVv+h6doZSIj5jLc6nEuySzeLCoiqTjrLwXYv6bKdZh1Rts7wigcQboZ8mELXU2y/WN
+	 xVuSnwTUCTTw3Z6SzGJgerOQLRV4YZc0t51IekS+b/lApNwoGY/uhpXEZbiKkSLFwxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="xKaTi/cu";
-	arc=none smtp.remote-ip=91.218.175.147
-Received: from mta0.migadu.com (out-147.mta0.migadu.com [91.218.175.147])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXC4ClJU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606A5606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 14:09:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606A5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FED606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 14:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xKaTi/cu
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MgoXU9rBVLxZqGNsyEvfpQSYRamwCUWv/bASwFWR15Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797084582; v=1; x=1797689382;
- b=xKaTi/cueQXSKnR0EOnTEb2vnAXJT4fi+Tu+mRmOyx3se0AyqEczp0qCawCOvPMgG1s6mGNc
- XqmCTOFTxBuVY0S0mUeyz3grZ4CryTCUKvXa6kUJDP3of+2h0zwFksvx0H5AVOEquYF0mjgr9dM
- 1RDVoluewD59UC6cFFAyRyIU=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 05c1d642e55fc484;
-	Sat, 12 Dec 2026 14:09:42 +0000
-X-Mizu-Trace-ID: 05c1d642e55fc484
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e868153-3313-4117-914a-02cf0a7cb102@linux.dev>
-Date: Sat, 12 Dec 2026 22:09:24 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXC4ClJU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D980F1F01562;
+	Sat, 12 Dec 2026 14:11:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797084663;
+	bh=KcdspzbCfLx93COSAqfU5OQp5be/o2g6W9vEK70hl40=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TXC4ClJUYtbpoO4tmkkvSIz+GGaezFAT7Bw96s3G2W8kyScDKfx0j6y9Zp2HCdTC3
+	 5LP27WZzD0H1TJLSMauFlh5r6JBffv7pBSptz3U+7jECw94NvifVTJlCwEawXg/jX+
+	 uh1i0ixXVdFH7A2/g9XFnu6EgeYGk84eTfAJyKwTzpTaZDSBuxahzV0HAO7ZvJtudq
+	 aIIFwDp9I1JvM2Vdd/huiVmdXsG0sjbFS9Ehh/F4H4w4NmVZOi4AgCq7B0A8058ItT
+	 UphxsS4fnePIxc+zowj67HqVeSdLAK/juV9THsi3FEjEv2OKOVyXY0cmza8w29/Fsy
+	 6nY0XQ3fULwdQ==
+Subject:
+ Re: [PATCH v3 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver skeleton
+From: netdev-bot+sashiko@kernel.org
+To: tianx@yunsilicon.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, leon@kernel.org,
+ huangjunxian6@hisilicon.com, weihg@yunsilicon.com, netdev@vger.kernel.org,
+ kerneljasonxing@gmail.com
+Date: Sat, 12 Dec 2026 14:11:02 +0000
+Message-ID: <179708466236.3148.12238239895784396353@kernel.org>
+In-Reply-To: <20261208120454.692010-2-tianx@yunsilicon.com>
+References: <20261208120454.692010-2-tianx@yunsilicon.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,107 +64,135 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] netkit: Add software tx timestamping
-To: Nikolay Aleksandrov <razor@blackwall.org>, netdev@vger.kernel.org,
- willemb@google.com
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- bpf@vger.kernel.org
-References: <20261212085133.146378-1-jiayuan.chen@linux.dev>
- <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On 12/12/26 6:15 PM, Nikolay Aleksandrov wrote:
-> On 12/12/2026 10:51, Jiayuan Chen wrote:
->> veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
->> a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
->> SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
->> no other driver xmit is on that path. Same for the SND callback of BPF
->> tx timestamping. Traffic redirected to a NIC still gets one from the
->> NIC driver, since skb->sk survives the redirect.
->>
->> Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
->> the BPF program runs, and report the capability via ethtool. Traffic
->> redirected to a NIC now gets two reports, one per device, same as veth
->> with a tc redirect.
->>
->> Doing it only for NETKIT_PASS was considered too, to get one report per
->> packet, but a redirect with BPF_F_INGRESS would still get none then.
->>
->> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
->> ---
->>   drivers/net/netkit.c | 2 ++
->>   1 file changed, 2 insertions(+)
->>
->> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
->> index 82e608e733d9..f076ab63c82c 100644
->> --- a/drivers/net/netkit.c
->> +++ b/drivers/net/netkit.c
->> @@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
->>                !pskb_may_pull(skb, ETH_HLEN) ||
->>                skb_orphan_frags(skb, GFP_ATOMIC)))
->>           goto drop;
->> +    skb_tx_timestamp(skb);
->>       netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
->>                   nk->scrub);
->>       eth_skb_pkt_type(skb, peer);
->> @@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
->>     static const struct ethtool_ops netkit_ethtool_ops = {
->>       .get_drvinfo        = netkit_get_drvinfo,
->> +    .get_ts_info        = ethtool_op_get_ts_info,
->>   };
->>     static int netkit_queue_create(struct net_device *dev,
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Hi Nikolay,
+- [Medium] xsc_pci_init() in
+  drivers/net/ethernet/yunsilicon/xsc/pci/main.c turns on PCI bus…
 
-Thanks you for your comment.
+--
 
+net/xsc: add Yunsilicon XSC ethernet PCI driver skeleton
 
-> Do you have a concrete workload in mind with this or actual need for it?
+This commit adds a skeleton PCI driver for Yunsilicon XSC ethernet
+devices. At probe it enables the PCI function, requests and maps BAR 0,
+enables bus mastering and sets a 64-bit DMA mask. At remove it tears
+that state back down.
 
-The need is BPF tx timestamping (SK_BPF_CB_TX_TIMESTAMPING), not apps
-calling setsockopt() themselves. It is turned on from the host to debug
-tx latency of a pod's socket, no change to the app. Its SND callback is
-called from skb_tx_timestamp(), so for pod to pod traffic over netkit we
-get SCHED and ACK but never SND. With veth we get all three.
+> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+> new file mode 100644
+> index 0000000000000..5686fe595c035
+> --- /dev/null
+> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+> @@ -0,0 +1,146 @@
 
+[ ... ]
 
-> Note that skb_tx_timestamp() is not free, especially if CONFIG_NETWORK_PHY_TIMESTAMPING=y.
-> But let's first establish for what purpose do you need it and also why measuring via ebpf
-> wouldn't work for it.
+> +static int xsc_pci_init(struct xsc_core_device *xdev)
+> +{
 
-A fentry/kprobe on netkit_xmit() only sees the skb. The timestamping callbacks
-come with the socket and the tskey, so SCHED/SND/ACK of the same
-sendmsg() can be matched by (cookie, tskey). Doing that from the skb
-means going back from the TCP seq and dealing with GSO and retransmits.
-A fentry also runs for every packet of every netkit device, while the
-timestamp is only taken for skbs that were flagged. And the same sockops
-prog already works on veth and NICs, netkit is the only one that would
-need its own hook.
+[ ... ]
 
-Regarding the cost:
-With timestamping off there should be no difference: netkit has no
-hwprov and no phydev, so skb_clone_tx_timestamp() returns right away,
-then one test of tx_flags. netkit_xmit() grows by 10 instructions.
+> +	err = pci_request_region(pdev, bar_num, KBUILD_MODNAME);
+> +	if (err) {
+> +		pci_err(pdev, "failed to request %s pci_region=%d: err=%d\n",
+> +			KBUILD_MODNAME, bar_num, err);
+> +		goto err_disable;
+> +	}
+> +
+> +	pci_set_master(pdev);
 
-I measured it anyway, CONFIG_NETWORK_PHY_TIMESTAMPING=y, pod to pod over
-netkit with a BPF redirect, TCP_RR 1 byte, 16 runs of 5s each,
-mean +- stddev in trans/s:
+[Severity: Medium]
+Is it safe to turn on bus mastering in xsc_pci_init() before the function
+has been reset or its DMA ring registers have been reprogrammed? Nothing in
+this patch does DMA, but the device can bus-master as soon as
+pci_request_region() returns.
 
-unpatched            17383 +- 601
-patched, tstamp off  17272 +- 566
-patched, tstamp on   15252 +- 609
+The device keeps ring base addresses and producer/consumer indices in BAR
+registers. xsc_reg.h defines them as CMDQM_HOST_REQ_BUF_BASE_{H,L},
+CMDQM_HOST_RSP_BUF_BASE_{H,L}, CMDQM_HOST_RSP_PID and CMDQM_HOST_RSP_CID.
+Later patches in the series show that this state survives an unbind and
+reload, or a kexec:
 
-Off is within noise. On is SO_TIMESTAMPING tx software with the two
-reports per packet read from the error queue.
+  - xsc_cmd_init() reads the existing PID/CID back from hardware.
 
+  - xsc_cmd_handle_rsp_before_reload() handles a response PID that is
+    already ahead of the CID at load time:
 
+	rsp_pid = xsc_get_cmdq_rsp_pid(xdev) & XSC_CMDQ_INDEX_MASK;
+	rsp_cid = xsc_get_cmdq_rsp_cid(xdev) & XSC_CMDQ_INDEX_MASK;
+	if (rsp_pid == rsp_cid)
+		return;
+
+  - A comment in xsc_cmd_cleanup() says firmware can still DMA a late
+    response for a timed-out command.
+
+At the end of the series, xsc_pci_init() still runs in this order:
+
+  pci_set_master()
+  pci_save_state()
+  xsc_cmd_init()                 <- reprograms the cmdq ring addresses
+  xsc_cmd_version_check()
+  xsc_cmd_query_hca_cap()
+  xsc_reset_function_resource()  <- firmware function reset
+
+The driver also has no .shutdown callback. On kexec,
+pci_device_shutdown() only clears Bus Master Enable and leaves the old
+ring addresses programmed.
+
+Suppose the device holds or retries a pending DMA write, such as a late
+cmdq response or EQ/CQ/RX traffic from the previous instance. Could that
+write reach the old physical addresses once the new probe sets bus
+mastering again? The new kernel may already have reused that memory. The
+source can't show whether this hardware actually holds or retries a
+blocked write.
+
+Would it help to move pci_set_master() after the rings are reprogrammed
+and the function is reset? Another option would be a .shutdown handler
+that quiesces the device.
+
+Separately, the commit message says probe will:
+
+  "enable the device, reserve and map its BAR, and set the 64-bit DMA
+  mask"
+
+It doesn't mention that probe also enables bus mastering. It also calls
+pci_save_state(), which can fail probe, and xsc_set_dma_caps() caps the
+DMA segment size at SZ_2G. Should the commit message mention these as
+well?
+
+> +
+> +	err = xsc_set_dma_caps(pdev);
+> +	if (err) {
+> +		pci_err(pdev, "failed to set DMA capabilities mask: err=%d\n",
+> +			err);
+> +		goto err_release_region;
+> +	}
+> +
+> +	bar_base = pci_ioremap_bar(pdev, bar_num);
+> +	if (!bar_base) {
+> +		pci_err(pdev, "failed to ioremap %s bar%d\n", KBUILD_MODNAME,
+> +			bar_num);
+> +		err = -ENOMEM;
+> +		goto err_release_region;
+> +	}
+> +
+> +	err = pci_save_state(pdev);
+> +	if (err) {
+> +		pci_err(pdev, "pci_save_state failed: err=%d\n", err);
+> +		goto err_io_unmap;
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208120454.692010-1-tianx%40yunsilicon.com
