@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099582;
-	b=W0o/vUDDkvEGPAAuhI/PDIlLztwjKQ9gAnpbARwWev43m87k6mMWJLFXw3CmFUdYf8NQ
-	 pjyVlZcHOLat+17QQPOKxJo42jAfqcrkKeaNqhgGDtyLsOaiM8sp0Tf3x5KmYWup5ObHJ
-	 oDNZTDjubPC1aL208AQKD49yfT7Wm9UIVZKzcfG89ODHbSN9NjOg16kKMWu7O3chSh+/p
-	 Wx3leTY15mm3bDNJngIb7ANrEFTZLam2RMz/lYirhdlAWqRxB1GxjAs+awwXyIWU+aMew
-	 U68xfL4V4xwZxu62AVJvCAB9FC12ONHRioSE7DvDNYpLeVu4eaCIOABe23oK6xKgnaA==
+	t=1797100175;
+	b=UnA6EsV/pT67OzfVd1D1CpuN4Up58PvGo/iVXSBcurj84bfgf3bbCL/NboY7cGgLpM0i
+	 IIswTCzxIci2J6MHAR+Z/ZxgPHAGYogSQKk5E6O3anNxo8UxZeZUFjRw8zgNDeeG/0we0
+	 DB/yY+kOwwYO6ik/3+qFm37GfbOdG3Wc6olzkIN2rVkA6P2JvfebY+8OaLVCC/9WMRERX
+	 22LHeDKVjDq5ej346fRMQhme8YTUtd0ue8JSAy5TB/9Uy8DeazKn1l5jvhoRwlh6z3j/g
+	 HvoCJWMyjrBLFc6w0/QmtnLgI1nvIjW5WB0SPUqhJcx8Vy+6VdZCr5w/OXCz5pahuIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099582;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6LwtjLwOLOdOeLrosCFp/Spbp8NCHIihpbIgizTV2e0=;
-	b=LWS0YewFw9m6GmN/BfiT8DYbauRadvm72xjCqQccPIL960GEgd2AJCz77s//9hlTK6co
-	 qkYYnBx68lO+8DcN9W6gcBy14hmxKpr736gH0quHcePLFTQAc9domO+2CAzcYJ36ifUry
-	 50hlYvDqIOP3D6kprmVBeQvej51TrEkAg6U/GCzYnwZJkVY6JrABPRSWpaomGC1reUXrF
-	 XzisxhO4VjxzgghnEN39vExLUgij0Jf6vCyYfxYkkCudrios3kmNjLpOLcrKZCNj6EQUb
-	 oGoaBuFZWlkR11N9d5Bocnj2VzoZu5G0dsWT/k+BEYaKTpbD5blO/4sEdYg853MagCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100175;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9m+je+lvEdXTMi8z1+V+QeJ/JUFsTUtr21EcXQ3UY/M=;
+	b=Z/ArUpARXTJa+dM1GAi2CaNsZ/bMnpNfQgVOakWcKnyPU09xiJILD6+hjM8PN7dQ7MEg
+	 sAi5tsIdGJdmwwCWWEqPGMctDyPW9cZAK7x4xdoZOm9CoMJWG3wxtfc4BZDmzoLfw99Yy
+	 JqYLn7mxlaNKgYEoRkbxUjWZ0qzUHtsmxS2Q60ocDsLn20kmMJKlcFSTIMdYtbWcdv/CS
+	 wyTrmCYzZyqKXBoBkIpyWPYpw+8YlrZkow0jRM55jAhNTMfmjWzi1usJJRMbchI/Kcse5
+	 0bsgfgJnGPkPt+V/SidNpixkItpjvp+3Azmi5n+EP0oJhQuJqy67MyxvggwttocaF4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MWXSyYTT;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=g4WBgn4N;
+	arc=none smtp.remote-ip=185.70.43.96
+Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA3B606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:19:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA3B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193FB606A681;
+	Sat, 12 Dec 2026 18:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 193FB606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MWXSyYTT
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f020d0169eso9761435ad.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:19:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797099582; x=1797704382; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6LwtjLwOLOdOeLrosCFp/Spbp8NCHIihpbIgizTV2e0=;
-        b=MWXSyYTTKxQu64xdy0hbvCevgQfnoS8cUq0sO3im8szm4oU9ijQ+bJaW1rhAo1L6In
-         GsJM4bcxfhPk5YOFG7W2gDeljG8tOmzL35MzLh/RzuK4Cqg0txu6B9y1cOPDCLW1Ss4h
-         7W97+eWVVVWoLEzhVSBGKHNxTkhc0D3lOB9ocUQnFN8FtMnL40Bvu2yBxmLC4ZHj9KWf
-         hZNSjR2XfKIW0x0lbwYej1xoSQtCSd/tOBzEQyBoTm+j9xQ/QDubFvCBptM8tsGuxd3w
-         htVqKGFCNFa6gxKRpt5OzbDz/M+pE9bmz8zxMWx8FKGGGdUZoN/KIhHGzRH5g7i9RulT
-         BFTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099582; x=1797704382;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6LwtjLwOLOdOeLrosCFp/Spbp8NCHIihpbIgizTV2e0=;
-        b=bewwinV7ECVnyuq0yqkH0jCRTtTl2/S7gtd+WLfon88nPbzfyaplGpwEh3yRA+hHPD
-         usjX2KmsDLolkTBnFyaz58RCBe3B/DT2HRpeHNQJ5ncePac7UT7eE9sNDoMatIPc1zTs
-         M2coemCNZFKx47V9409kvUllJHH1cFK1NY8ICuvGw0ulGKRQ/307YABmui3xmrGCiiFA
-         z6OVpXK0iX7F/brvMIxMbSWmI1ef6+faqyIzjfPUDnxa75goyEXDZlvLdEkkMaSzei4B
-         WlyMflOs4ijBwoJR5KtlX84gORIieavoslLaIdtYBOJZCqXXpSRzmqLhy2zXOdlhdogm
-         OHDw==
-X-Forwarded-Encrypted: i=1; AL+hErG1doVVKfZyzbQlZ9pOSK1EOoMAzPKN9t9FE2omxkreasuraujRPXiyWDU0svP3pFO5VgrpxeE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrKzJ+N4OhOcNe9KBQHwZE2N34maFcbMqUcdt1XTQ4HwuuanIE
-	9fjY9/61B8U3QbLqtGOScy3hKclJGi8o610NOLvrVYMSkXVyjqNz1+Q5
-X-Gm-Gg: AZFdTZdwULtZeGI+QKvgNHIgl/0B1Ydnrq//dvlaan5to+tzO9YYfrFX8gaH7gG0LgH
-	6t5XRyhEZgVSFgsd294tGcA+/uXQGYsqnRG1vnw3hu2LgYLBElh+BiBxepWwCg7e+AbmA2CizKA
-	KRGgm0J8j0lMfZhFg1yiZBFR0tdZpjwNRXHz8g3s2s9/HT5K1fKl4q/rrxDKBBYJUru4/IPEzFu
-	w6hUhKar9rK4seuS9hFHt7yVZkZ/q2nH+Zta0zXyyVKwd6V5U5r/ghTMzqcaQT5+OcY1CTC9sWf
-	CpQtqgKO6ydeEEZLMeWWODe0K2eGQ9F6SJXMktLiu/eOHXWeOZ+EzKzvVOxjOl8q3XE4HzWrrry
-	bTJxYPhP4u3blgOIHwqSr0NcOFMQo2z2IJQEyAmj79DhKdFjKb+KjM8CBbspO/X0QDZmvMVIHjt
-	vu+a2DZMgv2260DGzXAxIMR8mUgxcTgnAb5Q+T7/w2AMhNsDNRVo69iFsy3Rq1Hw0hx32uX9SoT
-	2xj3efq9mzQjif/nFoVKEQLKoUfy1hLKlkm4RAokp4RAitN58vj0vyx7BceA0L08lu9MBiBK+qS
-	0T4onTeBIMX9vTXQR1iMLuNGt8x7nT4G43C83/3LdtubW17cSpUVI/HdKw6ue8ZhLP642JYFYuY
-	BuTTQuXXzmGSPeiSt7CJfPcLPcSpln+dJm8U7qIJrTBQCRpg+otQGaho=
-X-Received: by 2002:a17:902:dace:b0:2e9:5714:6087 with SMTP id d9443c01a7336-2f4a91f1e82mr13474055ad.5.1797099581832;
-        Sat, 12 Dec 2026 10:19:41 -0800 (PST)
-Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307863fsm6490155ad.18.2026.12.12.10.19.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:19:40 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: stable@vger.kernel.org
-Cc: davem@davemloft.net,
-	dsahern@kernel.org,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	Damiano Melotti <melotti@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Lee Seong Hyeon <ihopenre@gmail.com>
-Subject: [PATCH 6.18.y] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
-Date: Sun, 13 Dec 2026 01:19:23 +0700
-Message-ID: <20261212181923.59445-1-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=g4WBgn4N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797100172; x=1797359372;
+	bh=9m+je+lvEdXTMi8z1+V+QeJ/JUFsTUtr21EcXQ3UY/M=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=g4WBgn4NDyUBkgidrrFacYq+C/oAY78JRm+YHHACnY1YoGZ7Y1gvpaU6hRhDqlkOW
+	 w2otLtFJTN5leuOVQgXg72KnCQ7Kr/G6GKq+P2TmZPvyIk80Z3OfJURgyrlZZYZ1IO
+	 S1HEj6HPSppWzCWuQ2OxHmXPTP1MkfeL7Tupi04Iorr5skE9IlZFE4K/OwUoZ/HI9a
+	 oDfSx7iLlwQCIh4w4km+GFxYio9EHG3/gkjiHG5tpk2Llcn+A6t8wG5f+Dccub4cJZ
+	 SDWppM/OOMTMxjaEBiGIlF0ksvyXB3VBDwWcUY5WNOe77VZm261Btz6IBa5AthTWkD
+	 HkvXmmQtDf56g==
+Date: Sat, 12 Dec 2026 18:29:27 +0000
+To: netdev-bot+sinfo@kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, furina.see.fun@gmail.com
+Subject: Re: [PATCH net] net/smc: reject CLC ACCEPT with version greater than SMC_V2
+Message-ID: <shtvWeOElt60y0zmCte2LeRot6amisHnBx6uW_0XkZee5MDo0zkJdSx4FPD9u43-a2ffDI2dmsVudMBcoZWW30roHByhW9RxL0z085tk5Wk=@a7snv.com>
+In-Reply-To: <179709950272.3307.1518948944190340555@kernel.org>
+References: <20261212181528.2778191-1-arsenova@a7snv.com> <179709950272.3307.1518948944190340555@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: aeb3ccd242c731de5ffe881f83ef16877609f304
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,56 +64,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Eric Dumazet <edumazet@google.com>
+On Sunday, December 13th, 2026 at 2:18 AM, netdev-bot+sinfo@kernel.org <net=
+dev-bot+sinfo@kernel.org> wrote:
 
-commit 7aaa8f5e45a92678256c1e17f1fa2c2f45c61dd1 upstream.
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+>
 
-ip6_forward_proxy_check() calls pskb_may_pull() which might re-allocate
-skb->head.
+Thanks for the pointer. The missing information:
 
-Reload ipv6_hdr() after the pskb_may_pull() call to avoid using
-the freed memory.
+Discovery: found by an AI code review agent while reviewing the SMC CLC
+handshake code. It flagged that smc_connect_check_aclc() accepts any ACCEPT
+with hdr.version >=3D SMC_V2, while smc_connect_ism() only runs the V2 setu=
+p
+block when hdr.version =3D=3D SMC_V2. That leaves ini->ism_selected at its
+default value 0, so on clients with only V2 ISM devices ini->ism_dev[0] is
+NULL when smc_conn_create() takes the lgr lock.
 
-Fixes: e21e0b5f19ac ("[IPV6] NDISC: Handle NDP messages to proxied addresses.")
-Reported-by: Damiano Melotti <melotti@google.com>
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260505130056.2927197-1-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
----
+Validation: reproduced without modifying the kernel, in a QEMU (virtme-ng)
+guest with CONFIG_SMC=3Dy, CONFIG_DIBS_LO=3Dy and CONFIG_TUN=3Dy. A userspa=
+ce TUN
+peer answers the AF_SMC client's 192-byte CLC PROPOSAL with a 78-byte SMC-D
+ACCEPT carrying hdr.version =3D 3, typev1 =3D SMC_TYPE_D, typev2 =3D 0 and
+d1.chid =3D 0. The unpatched kernel panics in _raw_spin_lock_bh(), reached =
+from
+smc_conn_create() -> smc_lgr_create(), dereferencing NULL at 0x60
+(the lgr_lock offset in that build).
 
-Notes:
-    Build-tested only: make W=1 net/ipv6/ip6_output.o (x86_64 defconfig + MAC80211/IPV6=y), no warnings. Not runtime tested; no reproducer was run.
+Testing: same reproducer on the patched kernel. The client sends a 44-byte =
+V2
+CLC DECLINE (peer_diagnosis 0x030c0000, SMC_CLC_DECL_VERSMISMAT), falls bac=
+k
+to TCP and transfers data with no Oops or warnings. A W=3D1 build of net/sm=
+c/
+is warning-free. checkpatch.pl --strict reports only one pre-existing gap i=
+n
+its own signature tag list: it does not know "Assisted-by:" yet, so it emit=
+s
+"Non-standard signature" plus an address-format complaint for the
+"Assisted-by: DeepSeek:deepseek-v4.1-flash-1017" tag this patch carries.
+There are no SMC selftests under tools/testing/selftests/net/, so none were
+run.
 
- net/ipv6/ip6_output.c | 3 +++
- 1 file changed, 3 insertions(+)
+I will fold this into the commit message the next time a repost is needed
+for other reasons.
 
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 9abbf9129e1..35577f5ddc7 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -463,6 +463,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
- 		default:
- 			break;
- 		}
-+		hdr = ipv6_hdr(skb);
- 	}
- 
- 	/*
-@@ -577,6 +578,8 @@ int ip6_forward(struct sk_buff *skb)
- 	if (READ_ONCE(net->ipv6.devconf_all->proxy_ndp) &&
- 	    pneigh_lookup(&nd_tbl, net, &hdr->daddr, skb->dev)) {
- 		int proxied = ip6_forward_proxy_check(skb);
-+
-+		hdr = ipv6_hdr(skb);
- 		if (proxied > 0) {
- 			/* It's tempting to decrease the hop limit
- 			 * here by 1, as we do at the end of the
--- 
-2.53.0
-
+Thanks,
+Yun Wang
