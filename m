@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099548;
-	b=K9R0xwLGcPG59lzUGYTMYmFe1rQv92z2T0qDkcOaM8jFuSWBP0IKhm5wZqTWAXTwlsMS
-	 /Sp9mZY8VkqfRMY2XkqjN9JVHbCMqOPpVNSavH14AX5dZScXWEDrLXs0LteO/YU5iiWUa
-	 tDsIs2r8p0XV6z1dSDXrqAh3H12gNTb9zSnvPioswVSFndmYlL9vVSEXjBC1ODO3Wrxql
-	 LqVxXRE4pzJk0Jc40fp837iZKLZenxGCLEjzFfm/bcfCXUHPcj6eBfB5VjM8Li9MB8coE
-	 2CdTV1j75u5H4eAFdHAtKqyewZvu5rzgRvP4vIS8rUfREE+iy09hzfOGYXNg5Pz4Zng==
+	t=1797099564;
+	b=yWR6unxSpfNTIciYweHLKqxtSLNm5gKgNjSpgwPKcUFSrfOIJDVPYNMFV5qO32DsZl/M
+	 mTVnPaDXzVkglZ00qJRS4wzpeXvmUJWmQO4CdI24eatT7oBQZNNBfugTPAAcCC4jrdVP1
+	 niXDT84ztPPiRDyvP0lwm4sWxHlocQWL1OFb+vVMBK8ppll1Yk3yhNNd9FAhNEZIahDT9
+	 tvb2o5SE2TIeZWkbN2vfqrNiyoq+tEvXDQW8uGtpG2vIiGMLMJF6kSor0n58I2tOeOzcC
+	 Cqm1Tu3H1Nvm7Kg+PiKat3sEV133EnjHu4AJEcIvmr697DQvETHGX7EKnnl5LWxatMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099564;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QLpFvAEsrKIZwuPh19ebZMtZTAztcrRu8g8PaQm+3rY=;
-	b=YXaXH2sZ5n3qlQ/sO+8kW4VY8mo5Eb5EbvmnxbKh2Vqso8GKSSdloTwF1RQhXd4S0Sg2
-	 TPDtcqcGdMUL6gMann7PYr0rcB/0FnkxKqnsxBKA1iYctEo4XOyNDqA/9p8ec+CaUFFXO
-	 gNERwctRWD5Cj9Q3aRAzcdqq/s2Mr7TB3C7VOvkxf9t2wKD/exPDIAISQBLb7IjluUWiJ
-	 7O06JDyW6JFhKLsxgsirRV69kHZnD+dHo5rsLhpd0vN/61S7Tdvz7BqXQrmBMnHP8ryyo
-	 bbvg5fszrtSLS93u+Qy0Wy70tY00q7TEH6P0OI86r82ARFTi9fDcXSFRHQ0WUsNI/vQ==
+	bh=YJbO1gM5A57d6Wx/IHuY3f3giENLTSMiP9wMPRKOlqI=;
+	b=iepzv2UudapFMHNhXdLufd3v3FZNIRRjHGdb7ofuJe5hBQxWFqO4AcvCvvnRGj2Z9NW0
+	 lZS7hMWG/qyI7BypMNOf6LjgSe1CELzmriueMg/+gHRYazSXFtpRogxrwyTZWmXvzmnZ6
+	 7/QEj53Zht5lP3BJz16g9JpJpqGdtd38xH5G54atb/Lz93mUhny9IX7jvk+n+GCSZqYc7
+	 1m+RRIswGpw26EE93tW69R/r4mfSUDe1UYxJvsnwGyWYrwOjHeFwQOG1mHys9K07telaE
+	 ddm/I8uc3O0AG9zwhoWougnyScbBa3888Jbo+elfsaMAnOPpYA+4kkQdJy5+YunQT+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uaO+fjWT;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PS2NwdD9;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66CA606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D66CA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BB9606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3BB9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uaO+fjWT
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8dfe501002eso1256681b3a.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:19:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PS2NwdD9
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04bea9a93so18279315ad.3
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:19:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797099547; x=1797704347; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797099563; x=1797704363; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QLpFvAEsrKIZwuPh19ebZMtZTAztcrRu8g8PaQm+3rY=;
-        b=uaO+fjWTxXMRbVaj65hasSUfvziiFqEJPtu7J+u5Tca4CFBFqbikJI3vbHSprVaO/F
-         p5+ew75MBI+ny53z1BtavK0PyQgO+xDieUXsCKb+wp8+Q82F7p+t/Z/Xd4wWVyv0M4YV
-         1haedOmCjHm7gs05wxUimMAaNVkZ6iFFN2eu6kiy91XuWi6O/I9uotkNSvu1qsxTmF0S
-         7NaiuZCh94+io4ZQ/vn8CjcyeSH0gI9J/mRH/VI4Ygir1gQLzx4vgWgtZ9bR0DAi51V2
-         SaPTsOaMdsdzo2HgYMpakga8SM/GH5X4kTo/v6BdZovEAhQLHMARc8mqXq64GvzijSGJ
-         EHvw==
+        bh=YJbO1gM5A57d6Wx/IHuY3f3giENLTSMiP9wMPRKOlqI=;
+        b=PS2NwdD9umOZrQdn6Z0I9Pgtax0UunrhqxhimO458Sq5yCxETcgn+eZWvH7O/EJHas
+         5JZxZZXceY04V/awlzXknFB1LdMFh6FdTn0IVT/xnEoraeGXHzEBUX19+0VaaoHBGz2H
+         p4M3MU1+FaPVMzUSP2Y7jM0jXMe/hzwGEBRdSkG+Xgh6dQXaZvdb7iVS2AUDsfGt0hkR
+         jYe6eG9Mf4IsKTMnXNojeLTw8PdKj8x/6jgQXiWH3Bc0yiRYBwiAh7DGDJhX/Z0DFime
+         6kmXQEZCD0cbTBnBmDTO4KwL6dZ3vyzbera/sv0iuD5xRrVqwfd0K7xiOJgPKtFMrt7w
+         AfMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099547; x=1797704347;
+        d=1e100.net; s=20260707; t=1797099563; x=1797704363;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QLpFvAEsrKIZwuPh19ebZMtZTAztcrRu8g8PaQm+3rY=;
-        b=HoL2Uc/nCENGSHg4GUUq0hQAo9NPyvTOtpIQF45XLpH7BIwD8Q7F3qF7IXvotDqG/O
-         p/PYvSm20/vLHcrVY/tIv/B+PgyUfmO73S05+AZd0MCtGs9fXMaEKrNR66oQiH8KtcRJ
-         vfYT3Cq5Vo/05Ua9NSjUbRtnplGab5VrjAo7Wa1OTgv4mm6aJ4yjmiVhk3HqgycGGttM
-         Prame/2FTKJin0iyO6M1MkvHgDslLiepKlo3atMRpapIuEs+erpBmPb43FdClx16OAah
-         3rCvFPEUyKhUkm8eetxmIqdcbR49cuRSXnObY9wFrvxw3/DhYZhgep6oo/qw5aSyEtFK
-         m2Jg==
-X-Forwarded-Encrypted: i=1; AL+hErG8lvlnZXrs3ECYdK0J5lWfNb3nBOTYi3KwCmb87g6CfDdThkeBWsRfnIYgVuU1QktHnzKvOG4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfHTFKOd5Hx4JRX0eSXjE0uylboRaCEqdlBzdewAi76Iy5OdNl
-	SjWiYXAWKeAUTCLJ/zTR8wtE8uFUcMOzgPq7T5iWkqwEpFRgdafUOVZW
-X-Gm-Gg: AZFdTZcb4QOUFtemYITxzwZfZG5sc58RkTjdrauYcU0TkGgXx0jNH8cd5FNNl+FBKw3
-	8KY2U3rG48duYMb8b4PlPqwU0qgSMMAVK6nnoGwqv2RmWGo/aYYD32dO6mVCQRcC8tKwqAfObCY
-	3x1Z58ghHbjT6xHL3jo9OqpfRaHiIqrZunZnqWLd3pvNCG5bS/wWdUyC4grMAK02Lk10rVzWxt6
-	uEqnUVXH0K88bhuZIXKZXr/5cG8nFcXTaLJz6/p6W479wrHgRHeKykEiVTqPfPCcZUwo5y1y3u0
-	9+3cOw3STu9JKL50t4YZv378N+F+1/1Ugcsjsta/T5JBfguCUX89RDRrcPOF5TibEwdvrEpqfMj
-	bNZOL/ZDI0M5M6cS0ErAcnkE30LERpUqxaqWB15+UZcD2YOIZIzDHa8asdsFfNdY41e8bcM2thC
-	4PxVMGe6DEcEwx0qaPDOAbg3qBnTsxkjXNao9ZGN1eALQBpI21CIBS+rPJPU+uXcox+dIoJOVGj
-	R0+Py0l3usEGOIcMesI7ftjTbfnBeYjgSVav+qsDkznPBVnSN7gfmoz9mjdAmQh06bgDbtrm1xi
-	HkBUYirhrXWx901UkAJdLS6+mMIe8G2fD4KY/9TXxoeb8m7FIR7P2bDONuG6v1MvgFYXmLzDo4P
-	7VpWP1CsikOtBg6Z5+CD74hDByoLwmB7FVvPKhUVCC0hszrYj1VCSw58=
-X-Received: by 2002:a17:90a:dfc5:b0:3b0:ab34:afc8 with SMTP id 98e67ed59e1d1-3b8e05bf17fmr1743164a91.20.1797099547074;
-        Sat, 12 Dec 2026 10:19:07 -0800 (PST)
+        bh=YJbO1gM5A57d6Wx/IHuY3f3giENLTSMiP9wMPRKOlqI=;
+        b=RwkUwhz5+GaC/fwydtsa2see5IzAnXK9J6y+Prpnsh7/khxPGjdPLzxrGET4t4AQ7l
+         3s1cRDbY8FoQQIrkp6UxZiNabFmXHuS409FhTOeVz3EGzPsjvkeBD+pNgbUpNmUGPwXb
+         s6arI8Rav4QITsOnla0oy0YYV/sUPausqyL528uG9V4Cx3yzvFu0zwbrzjeUEdEky6X9
+         K8uvD+xCKWWYR627Unp4pXuRvBK5UXn6PFv/Ak5NecDUlFbH6rQ43To8JoCXcXu+YnxV
+         PYPa9j/0J+3MoT7Ba3fJvaZgm2qjHwXgOzR4POFjn4ESuAcK3QpA6R2TY8V52fYF8r1N
+         W/6w==
+X-Forwarded-Encrypted: i=1; AL+hErGRDe78wa7wzWxfGPx0I6IeX3tW4AFNY9zOhMx714Ze4q0wriT68wkei0EeCI3fINy4XeKo3RQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlxvCP9d5uV7JvGlb811fjN/oA7+0Biiv7vtzdkOFsFrrskbja
+	0M6/lkrNoO1tbagBjRzMshOcLdk6gCpYbnqeF2QMIaDxiajZs/Wdr2tUWb7w/T/3
+X-Gm-Gg: AZFdTZdODnj39Q4KNGHxAxSEq6093bjRwL3I3B5uAjDuftk8sXCoEi6E6meVPQOvGGU
+	8jYXhcAhG8dwSKnAdGXxFJPNePrf67Xk0MBMKu1mA99GuehRMmGWPKIAuRu+73tnPu93jmv+RvL
+	QaPlVIMXfWcX0sdMidDibP6rvFgB7eeGpI241xg12FJUBUI/VzcaNH+ErhstuHoXN402HZrBd3D
+	bBZDYl/n27W0Nys96FvyeCD3/x8nYCrZ2AynRVBiVcqf/lWqOcRWZdt03ieaCXX6GUyE1q07xZt
+	e7hK6hfEF0XWzhvp9CxGE9TTiOHX8ttJkStNIkLhM4gW6Wok0ZMjLemQwIzFRd1yx9jzglCKfK2
+	jfA33jgHi+zSmBtkQa43B4RXK59OabhW2dvwhLa8fwtfInE0o3irpDWE4oZJJ6v7BJgXWPAyzgK
+	6HHXt1HCeUtZ8n42bkqGG/BNh5mhYa9C+E5UZQJ9dvZRPPA8vH/mEXGx2oz27/rWaDF4T4mimhG
+	aQYmgNjA76tTpO3HEFgDVYSMFzWx5YHiR1rVvL/kziKDJPYW43nEdnIr/SV4wle/xojur3auS8D
+	wQVzJ3Evm9UMgqBsOzVgwCWaz+Xilma/pvorKLlkZB5cFvrhaW1JL8MfVBjeDBQ6iA+rt3LTlqU
+	mmKh6HG2aU4JmNJPfCwmJZGxr7OH4yAmmBF/mmftTpkTI5xjBYdYv5OOrmeqa17jeL7KDQjJm/p
+	eo
+X-Received: by 2002:a17:903:2443:b0:2e9:cb4:b345 with SMTP id d9443c01a7336-2f4a978bc88mr12208045ad.55.1797099562953;
+        Sat, 12 Dec 2026 10:19:22 -0800 (PST)
 Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm9310960a91.15.2026.12.12.10.19.01
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d61401sm6758415ad.3.2026.12.12.10.19.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:19:05 -0800 (PST)
+        Sat, 12 Dec 2026 10:19:21 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: stable@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -90,9 +91,9 @@ Cc: davem@davemloft.net,
 	Damiano Melotti <melotti@google.com>,
 	Ido Schimmel <idosch@nvidia.com>,
 	Lee Seong Hyeon <ihopenre@gmail.com>
-Subject: [PATCH 6.6.y] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
-Date: Sun, 13 Dec 2026 01:18:55 +0700
-Message-ID: <20261212181855.59396-1-ihopenre@gmail.com>
+Subject: [PATCH 6.12.y] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
+Date: Sun, 13 Dec 2026 01:19:07 +0700
+Message-ID: <20261212181907.59414-1-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -133,10 +134,10 @@ Notes:
  1 file changed, 3 insertions(+)
 
 diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index f00a4058030..ff8662fddea 100644
+index 65a5f7c2952..5c7a5a2b99c 100644
 --- a/net/ipv6/ip6_output.c
 +++ b/net/ipv6/ip6_output.c
-@@ -457,6 +457,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
+@@ -463,6 +463,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
  		default:
  			break;
  		}
@@ -144,8 +145,8 @@ index f00a4058030..ff8662fddea 100644
  	}
  
  	/*
-@@ -573,6 +574,8 @@ int ip6_forward(struct sk_buff *skb)
- 	if (net->ipv6.devconf_all->proxy_ndp &&
+@@ -576,6 +577,8 @@ int ip6_forward(struct sk_buff *skb)
+ 	if (READ_ONCE(net->ipv6.devconf_all->proxy_ndp) &&
  	    pneigh_lookup(&nd_tbl, net, &hdr->daddr, skb->dev, 0)) {
  		int proxied = ip6_forward_proxy_check(skb);
 +
