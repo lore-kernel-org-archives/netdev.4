@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107926;
-	b=Kcm03iId8sNkt7oktN2ECC5Bcnxz45lV+mvUI4nOYNS6+IMd7OXfA/YCFCJkOjD/zwpy
-	 GwO3ljgC1lEq3wE1SVdYUBkwvdATxEYLUlRCsp6gcGpgSYvCi4E63N9n5Bjh9zoHIneXP
-	 SV0i0BnRkQ7XADaJt0hqXvOgnpPtZYWBAkdCqzTEHFuRx1Va2K3a6taDw5vArQH0xGMC6
-	 LwBL9bFGluemRnrszD8o4C9hVPEYlDDBj86lLTvC55foBZc11rZfrmzrcwjSC0oWrAuht
-	 2uSqFTXjf96YzP1W88cuhr/JET9+HH19YUrP8L8ObcLYuVITZ1jvZmD6Z9E4NksebbQ==
+	t=1797107927;
+	b=U66QMJwFnHNLh3y3vdzb+mUGDGUP97Mrfmwroq7P+/qARw/vQxNgg22vfplLdJLx6pbE
+	 ZPoe+Gth5YZsAUI0nZ14lXfQTp2dsvIu8K42Hm47X3mD0pKOPHf/1JubqauJgUVI/405c
+	 kzyzJ/bW80toXzqRj1mTGi1WEOKzrbQexzfcAzqthmzj55wM745WnMasM+wEiM2logxL4
+	 3tbiIL+lrf73CP3l4BywvNZZB3vhiE+XDj+4MdmgrgtBQhtf41NgHG7SqND4DPXdrrcbu
+	 fyO/4hEw7D1hJoP9X/ibu8VXZoqCEnMBoSa5r6/pF9YwGPihAXdUiAlJ9TtDXsUEKHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797107927;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bNFk7NO/hJpSCHXxM26BFZFDw7dXmdjabNkCuxIlhmg=;
-	b=OXHDJ8vmg68tPk7o/eVXaOy4lX8ctiN80S7mYEwRwfYtyvMEFfTeMr1OEJXmL+tdffwM
-	 /JGX3/U4ebsYdNyBU52WLYibYfq4kZgY173FwcknGtLWnCDX507FKS7Z/y/Is4OlRjvSJ
-	 0ZqrWWJymSxTqk2mK1CxbkheWJcR5EyjGX/2Wfm2kpqQLyy3uGMNMJaUlvPeNLJS0zbmT
-	 2i44yqWkfzjfyQGEgKihLoA5yw+dufcMl/+kFRB44hMRDNhmTYifq100jztomziAYC0eO
-	 FoX2CUjEWWaFHwEnlUcNOykV/Qf6nFVncJOgeWdcUW36gooc+y4zMJ6aQiUsOAR7jrw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=j8ObExO+9ElPG9de8aIOzrhnpdsgVVkzOKl7r8rNI/Q=;
+	b=mryka6CSCihbeBOHPLD9SQy93u9wCraosVVqFHut5ypn0UnPWeHJztGS/zxO6YRGDl5B
+	 mkP4UAM/j3XqYSqZPLB5iuGQCpZCeMxO47abu3xi0ULLaNofuaGWj8UfE3VT/9Wvrl9n8
+	 E16rXxrIkD5cEZ/3Eu6fw/t7jns5Gr/h68cLAtLZXM1gyqkO40uDGRJgkt0Ezk9F6jatu
+	 DmrpYNkCXmY6LwHwDAIPk3etBAxQdZxHHzxpOl16omIL0drKcuM4jsgeekQH1r1GptCIw
+	 B3Dcs1YI3hN8BAVYn6bFJbC3b1o1JZUUhByDeJAEiLw/7QujfqwZQlDTKzkBtZIB6Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b="WDvzfx//";
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=UV4xOzSH;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E310606A327;
-	Sat, 12 Dec 2026 20:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E310606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CE9606A31D;
+	Sat, 12 Dec 2026 20:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CE9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=WDvzfx//
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=UV4xOzSH
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 39B54E830C2;
-	Sat, 12 Dec 2026 21:38:35 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id 0B701E830E6;
+	Sat, 12 Dec 2026 21:38:36 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1797107915;
+	s=mail; t=1797107916;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=bNFk7NO/hJpSCHXxM26BFZFDw7dXmdjabNkCuxIlhmg=;
-	b=WDvzfx//+AEEqcZGU+KELtPvFkB2MqKomwfSiLsZcrMV0OkxtTfyL/rEanytgVqxfbQmfx
-	gfzf6JtgeJYTCt5eZiUkqpTz4yBrcLiHjpJglpi3RUHmhnqJcGzoy+jmUAHxxe3RZeE0bW
-	f3/oQOfgzoWXX31xVzk8F6m0P+572YvH4famcS9CZMytZvfXLIriCMb0H9IQRr7sJKfMhS
-	38aVrRgHcxZyXdbj+uboKKZtL8ZCWPD3ScpFbeoc22L3CxbFOAFVRe8B86HUGULGopX5bD
-	zeTWNMY35tinI5P5H4l+lsOVBlYbFpaa4idyWW3MZ2FAIPnyDsadfphpF3u9Qg==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j8ObExO+9ElPG9de8aIOzrhnpdsgVVkzOKl7r8rNI/Q=;
+	b=UV4xOzSHZCeRy7jnPLFgXPPxlRaS25Er/STFV4ebc0j2R4lcpFoSMXAH3PaMeKJMoCTtiq
+	J1v1/b7VMRxrsIed9K0bRJ0RiHJu8eaasU67chwou8ML6B+v7rUtXD9w4BXx6NA7Z9+FW/
+	y4ZS62W8Z4T1qbjfvSUqYqvqqM8eEYAQ7VihdUGTUros9ooEwh+8nR+K8NLWrFJ42Pnlz4
+	1M8eB3HNxEWtxkYmHJ82E2IrWAM7gkBWzHT7FD6EBRZoAnc9blOTxmG7LKr3dyHU2aWYCD
+	qIx0aOl1+6ggzjKc1msIoBnGqM22j+Bu1MOUicvyulv62yx3Rv4VCS0y5j+QzA==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id Gohxex4r353e; Sat, 12 Dec 2026 21:38:35 +0100 (CET)
+ id m9MgIz8wDdRb; Sat, 12 Dec 2026 21:38:36 +0100 (CET)
 Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Sat, 12 Dec 2026 21:38:34 +0100 (CET)
+	Sat, 12 Dec 2026 21:38:35 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: Kory Maincent <kory.maincent@bootlin.com>,
 	Oleksij Rempel <o.rempel@pengutronix.de>
@@ -64,10 +65,12 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Paolo Abeni <pabeni@redhat.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net 0/4] net: pse-pd: pd692x0: firmware update fixes
-Date: Sat, 12 Dec 2026 21:38:09 +0100
-Message-ID: <20261212203813.2704048-1-github@szelinsky.de>
+Subject: [PATCH net 1/4] net: pse-pd: pd692x0: check the firmware state in get_pw_limit
+Date: Sat, 12 Dec 2026 21:38:10 +0100
+Message-ID: <20261212203813.2704048-2-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212203813.2704048-1-github@szelinsky.de>
+References: <20261212203813.2704048-1-github@szelinsky.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,39 +82,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During a pd692x0 firmware update, a driver op can still send a command
-to the controller and break the update. This can happen in three ways:
+All other PI ops that talk to the controller first check fw_state.
+pd692x0_pi_get_pw_limit() does not. So reading the PI regulator's
+current limit in sysfs during a firmware update sends a command to the
+controller, and the update can fail.
 
-- pd692x0_pi_get_pw_limit() does not check the firmware state at all.
-- When a PHY gets a PI, the PSE core reads the PI's admin state without
-  the PSE lock.
-- The other ops check the state under the lock, but fw_prepare()
-  changes it without the lock, so an op that checked just before still
-  sends its command.
+Add the same check as in the other ops. The check alone still races
+with the start of an update. The commit
+"net: pse-pd: pd692x0: set the firmware state under the PSE lock"
+fixes that.
 
-Patches 1 to 3 close these. Patch 4 fixes a failed prepare that leaves
-the driver in the "update in progress" state until an update succeeds
-or the driver is probed again.
+Fixes: a87e699c9d33 ("net: pse-pd: pd692x0: Enhance with new current limit and voltage read callbacks")
+Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+---
+ drivers/net/pse-pd/pd692x0.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-The PSE LED series reads the power status every second. Its AI review
-found the third one:
-https://lore.kernel.org/r/179677684920.3148.12008346487296489577@kernel.org
-
-Build tested. Patch 2 also ran in QEMU with lockdep and KASAN, with a
-fake PSE controller and test consumers that request its PIs: no new
-lockdep report, no KASAN. I do not have pd692x0 hardware. Kory, can
-you test it?
-
-Carlo Szelinsky (4):
-  net: pse-pd: pd692x0: check the firmware state in get_pw_limit
-  net: pse-pd: hold the PSE lock when a PHY gets a PI
-  net: pse-pd: pd692x0: set the firmware state under the PSE lock
-  net: pse-pd: pd692x0: restore the firmware state when prepare fails
-
- drivers/net/pse-pd/pd692x0.c  | 20 ++++++++++++++++----
- drivers/net/pse-pd/pse_core.c |  5 ++++-
- 2 files changed, 20 insertions(+), 5 deletions(-)
-
+diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
+index 7958f5741463..102fad32e4a1 100644
+--- a/drivers/net/pse-pd/pd692x0.c
++++ b/drivers/net/pse-pd/pd692x0.c
+@@ -1337,6 +1337,10 @@ static int pd692x0_pi_get_pw_limit(struct pse_controller_dev *pcdev,
+ 	struct pd692x0_msg msg, buf = {0};
+ 	int ret;
+ 
++	ret = pd692x0_fw_unavailable(priv);
++	if (ret)
++		return ret;
++
+ 	msg = pd692x0_msg_template_list[PD692X0_MSG_GET_PORT_PARAM];
+ 	msg.sub[2] = id;
+ 	ret = pd692x0_sendrecv_msg(priv, &msg, &buf);
 -- 
 2.43.0
 
