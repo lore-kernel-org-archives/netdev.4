@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797049140;
-	b=iMY1sDkB6KzU8lsTqNKUltQl9HniGY+VfJe6OnBsnjDF4Z4grH66dQ1i41TBy/7TP2L/
-	 MiUh0uDTaKUNGMqqH1bUEB1b0liaMOtwQYzeYUi/qGA+kT4I4onxmHAcmBJikEh4TaoR+
-	 QrKeK0/XjPgsLaaBrylUFE8FxB2qEHjE6Nh66MGRJgDUYrTPnRxkOWq3JXdaETuuCF4i+
-	 I+/8aBtUj82Ef3YtPbw+CpY6Ya430N3KmQCO9v/ztDopASmwTA3yoLOT7RGQXNOq2+XRV
-	 YmDzWJAomk7VVw4dtpXzFne/WYAI3+ifo2jD+jEWie5SfiO5gvGhzX4Dg7kn1mBgTxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049140;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0BSxeWR6kvl/qiI0eQgc9uSSgu01MtUKE1HXV4DnWSo=;
-	b=vGzSRIxuYxnWS4Fc1OkAHi1e5Mpwo7mBwxLZ63VlWWTBglL0cTx12su+9dKVCzOnulab
-	 qryL+mVlU5cqMmiOqx4emDtlG+ROnuljv6SSf7THEZfrK0L/nm2z+E1l040x8f15QeQFp
-	 uhzfrFm1Xo9Dbz1E9/JK+rpGmFrt4rkQfcCkoiDwXzMa64ZGNszd2Epm51JAS76PS2eyQ
-	 V8+F2Zi/CrFO5zt3SpCUvKARoX+LjhSILQH9PkRdy53jvDclnAPivqs8nDudcebi0guGt
-	 kE7HgvQXg0dQu2QIwuA8XgzfDCuh5LkkczIpSiG1yJJVeP3n0pLL5SkqYFS5bPCMGAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5ztLDoB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65456606A682
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 04:19:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797049624;
+	b=thAp1hbVREBpU84XUNYf6IWcy8664L7MuC/qwRdNbRnr8QDIW29ck2SFrKUjVa/z4JsX
+	 Akd5pfxmzDQaYisM3VguDvM39aM27TtcjoSiqCSIA6670Kh9pWxQwozH8dnLhYoNddUS1
+	 xVCFTp1efUNf5bs/qUATfFRV37W2aLUFPKqzJaCSgg6Nbr2YCFov+IzVJ3UcAfpW+z3zR
+	 iyg9z0tuzmRuLfLhtoHgYV3Ij7nZaWkVzninw2Qg5dwWlSLOachzpJtTHHeja0Ao7LauC
+	 TxD4VItXwEKzMOf8ub8IleYlHVmbDNa8pIelKskxct1XCPF4UFr1dHcSpLwa/tzkjPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049624;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=xv92+WSFWMYk+VZcF6PqEH1VbLNTrOh3zi2xcEjsgY8=;
+	b=xH1JuBsLBA5Cz7TN+KGqaFnZRyeFBP0007gibdszIdxRUOkEPdlrkdrPoR7uYrv256KG
+	 5Lb3VMKRA61UuX9Wcjqq5On8me9euMASKUX9xSO78RdEdlpSs41LL825E/U22qAGpTBOw
+	 DVShNy1j5UlEAyMw2Yf+qi7v/x7gFw70jVto4ARnp6deKvXjzkePwwBk6RNQ2loqIn3V4
+	 DrCJsICaHJ6dIHHSWEI2oo28F0VwEWANhqDlkoLYAgfrSINaGVH4Yd5EUF8HtSAwoAdeD
+	 tjqTbjuWvQjnPZSWxhr6+H5JIfbMtn90kKTN9ajja4qBcHwXaXzCjp0lcQFJEZOhjRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=N2pdMbm5;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 4FAFE606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 04:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FAFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5ztLDoB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797049139;
-	b=EskAW/1Rfy3xQIpfxUTh5q+QlsbZXxJ1hbMkh5o3n1zbEifXwcsUK0qSdv/V21C0QnZg
-	 S1+Cha5MD0c4avd5baEScHvTlGE15rUASsYcB02HHpHqFyIyecFGRbB0NH8hSbvU8M6PW
-	 LkV+FF/aZHexz8XDCceKXlmvQyCoviRxP+O+HEhR4CM6triYR0ufm5yASZv9GlBqYKj31
-	 CJpViI2DlAkBs8sRoGLLAUgwKqF8g74Nc/yrhydDL64cOxpkAkUm7strA0+QG4+arMSVk
-	 CjnHZnDz7E8GZ3W0hW27jYv+tgfensNXPZpFzDSfJaH+ghw08sYbvTZEZp5Kvjl8dPg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797049139;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0BSxeWR6kvl/qiI0eQgc9uSSgu01MtUKE1HXV4DnWSo=;
-	b=iZ4uukLGXEY0sGEblbcy3F3s6b2LW/AqAicJ+6tGbEMEKbpXMPxVpaqt4nfU3ySIkFwO
-	 ZsPV5gxSn6ur3bjtGPYBRDK+/dQ5+HeqxrKuNGZjJFZScZ3ZWjeB4lQ1lj2plYqmvHQwB
-	 RITjDO3jJFQMZeNgPIsssPUQKluMuDcsyqgjOZtGc6wxFB3yo/WPU6v/m1Y97vUlEeRlW
-	 CeVrjgmjllw4H0a5LiERoJLaWdwJnOvWgX3XKQhgA6TRAoqrKpv7zLEHTveJy5RUkv5ND
-	 GEkC5OlHZWB9Dt83ea96Q3m6f0o5wxiFZyDJV+Il/F0nIz9i4ifZVjuS1/VCR4kLJxA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 371121F01565;
-	Sat, 12 Dec 2026 04:18:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797049139;
-	bh=0BSxeWR6kvl/qiI0eQgc9uSSgu01MtUKE1HXV4DnWSo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=f5ztLDoBeNvAi2IneAPuPvLLT9uymbew8KtdGhk6eW1PWIN/xAbv5rKHXbDxcxQSf
-	 EJAtAAbRMgmUTnFlTQ9mzeoeJgmyfQv6orhoTM8Z5whVgCoBMnZAeTzRqnMidvucmC
-	 C0n4gjtoPm4s/5sRs1ZncUv8N2vqbMCgvlOCU5lowpueOyUx7JWfzJg28a7FaEfa8U
-	 tFV1WiP/oXIuZXCLKhUrOIjEzIRfznz0cXsi9TZ5del65YEzv1w5e/mflBT2MwouRa
-	 xyur+upOkZ0WuziOWfT9jO2N5UAjQSJSAfaLkjZL6+swkBdJEwFulVX/rjKPndjnPY
-	 KG5fvkmZcEKjg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9041B52C65;
-	Sat, 12 Dec 2026 04:18:58 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 11:18:58 +0700
-Subject: [PATCH net] net: pktgen: fix overflow of pps and IMIX bps in
- show_results()
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=N2pdMbm5
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.47
+From: lirongqing <lirongqing@baidu.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
+ . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Anirudh
+ Venkataramanan <anirudh.venkataramanan@intel.com>, Bruce Allan
+	<bruce.w.allan@intel.com>, <intel-wired-lan@lists.osuosl.org>,
+	<netdev@vger.kernel.org>
+CC: Li RongQing <lirongqing@baidu.com>
+Subject: [PATCH net] ice: Reject short IEEE App TLV before the length subtraction
+Date: Sat, 12 Dec 2026 12:26:40 +0800
+Message-ID: <20261212042640.1706-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,122 +54,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADHLHGsC/yWMwQqDMBAFf0Xe2UB3iRb7K+Kh6sZulVQSLYL47
- 8b2OAMzO6IElYhHtiPIV6N+fALKM3Svpx/EaJ8YfOOSmNiM7TqYiSpL5m5dYXtyXHGJFMxBnG6
- /WQ0vC5q/jGv7lm65NjiOE6L+SdBzAAAA
-X-Change-ID: 20261212-kbug-l1941-74f54d1f2926
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Stephen Hemminger <stephen@networkplumber.org>, 
- Nick Richardson <richardsonnick@google.com>, netdev@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797049137; l=3350;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=YveqjRBlNa3FswEh80VjRnskflhIEsTOJxWIAc8J114=;
- b=/Ud1+2C6Hp/wFOHLI8T99nXKCi5xAuidedgU2EX1XHg02Ope+WJrSCNVlHHxF7zahI2TUDE2T
- SEuciFvXr+xBLdEYSzw5CKusjWI9A9CN71Xb4REsgoS4SjOnMzGw5jO
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-ClientProxiedBy: bjhj-exc2.internal.baidu.com (172.31.3.12) To
+ bjkjy-exc3.internal.baidu.com (172.31.50.47)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1797049619;
+	bh=xv92+WSFWMYk+VZcF6PqEH1VbLNTrOh3zi2xcEjsgY8=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=N2pdMbm580hyMuuRVUx4d3PcK37c9HFPPVT2J4qTLf15PeNAujnQAiMGAr0c/EC+D
+	 54N2HdwWDRM8hkc0YhDEtyltGyZ3SB7uitDAGxNzmIJyrU1zkzkVG5wf4CAexthUzI
+	 N5pl5ikNuwSXZfUvW7t8MFOhnvkUBiU7CA1t3XDkFBIkw9Puz1KjbgxOcbsNICIc/7
+	 9OapUhSHgBWFj8YOpLorKsOGHb0CriSBG1Kfl0L7nWwpnY1jbTawzg5vnIe0SFhkUg
+	 2LTOaDP3Sq5bU5F2taLlzRUCjpGFk5vobLbRVKSX7yaR4ItQQzKysKLe4kK1lOkVFw
+	 pXmf3dxAIM9Sw==
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-show_results() multiplies by NSEC_PER_SEC in 64 bits before dividing by
-the elapsed time. The IMIX bps product wraps after about 2.3 GB, so
-nearly every IMIX run prints a wrong Mb/sec and bps. The pps product
-wraps after about 1.8e10 packets.
+ice_parse_ieee_app_tlv() subtracts the OUI subtype and reserved byte
+from the u16 TLV length without checking it first. A malformed APP TLV
+shorter than 5 bytes underflows len to almost 65535, and the parse loop
+then reads buf[offset + 2] far beyond the LLDP MIB buffer.
 
-Use mul_u64_u64_div_u64() for both. Also clear the IMIX packet counts
-with the other counters at start. They were never cleared, so the IMIX
-bps included bytes from earlier runs. On x86-64, mul_u64_u64_div_u64()
-raises a divide error when the quotient does not fit in 64 bits. Counts
-left from earlier runs divided by a short elapsed time could hit that.
-With the counts cleared, the quotient is bounded by the real rate of
-the run.
+Return with no apps parsed when the TLV is too short.  Found by code
+inspection and only compile-tested.
 
-Confirmed and tested in an x86_64 KVM guest with pktgen on a dummy
-device, by comparing the printed rates with the packet count,
-imix_size_counts and elapsed time that pktgen prints. Before the
-patch, an IMIX run of 20000000 packets, 6986297640 bytes in 12.97 s,
-printed 42Mb/sec instead of about 4309. A count 0 run stopped after
-20018514599 packets in 2040.6 s printed 770261pps instead of
-about 9810275. With the patch, the same runs print matching rates and
-imix_size_counts resets to zero at each start.
-
-Found by a static analysis tool.
-
-Fixes: fd29cf726210 ("pktgen: convert to use ktime_t")
-Fixes: 769afb3fda06 ("pktgen: Add output for imix results")
-Cc: Stephen Hemminger <stephen@networkplumber.org>
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Fixes: 0ebd3ff13cca ("ice: Add code for DCB initialization part 2/4")
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
 ---
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+ drivers/net/ethernet/intel/ice/ice_dcb.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): net/core/pktgen.o; no
-  new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- net/core/pktgen.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/net/core/pktgen.c b/net/core/pktgen.c
-index d63eeadddfcc..58ed2b149045 100644
---- a/net/core/pktgen.c
-+++ b/net/core/pktgen.c
-@@ -3194,11 +3194,15 @@ static struct sk_buff *fill_packet(struct net_device *odev,
- 
- static void pktgen_clear_counters(struct pktgen_dev *pkt_dev)
- {
-+	int i;
+diff --git a/drivers/net/ethernet/intel/ice/ice_dcb.c b/drivers/net/ethernet/intel/ice/ice_dcb.c
+index abea84f..e13527b 100644
+--- a/drivers/net/ethernet/intel/ice/ice_dcb.c
++++ b/drivers/net/ethernet/intel/ice/ice_dcb.c
+@@ -292,6 +292,11 @@ ice_parse_ieee_app_tlv(struct ice_lldp_org_tlv *tlv,
+ 	/* Removing sizeof(ouisubtype) and reserved byte from len.
+ 	 * Remaining len div 3 is number of APP TLVs.
+ 	 */
++	if (len < sizeof(tlv->ouisubtype) + 1) {
++		dcbcfg->numapps = 0;
++		return;
++	}
 +
- 	pkt_dev->seq_num = 1;
- 	pkt_dev->idle_acc = 0;
- 	pkt_dev->sofar = 0;
- 	pkt_dev->tx_bytes = 0;
- 	pkt_dev->errors = 0;
-+	for (i = 0; i < MAX_IMIX_ENTRIES; i++)
-+		pkt_dev->imix_entries[i].count_so_far = 0;
- }
+ 	len -= (sizeof(tlv->ouisubtype) + 1);
  
- /* Set up structure for sending pkts, clear counters */
-@@ -3354,8 +3358,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
- 		     (unsigned long long)pkt_dev->sofar,
- 		     pkt_dev->cur_pkt_size, nr_frags);
- 
--	pps = div64_u64(pkt_dev->sofar * NSEC_PER_SEC,
--			ktime_to_ns(elapsed));
-+	pps = mul_u64_u64_div_u64(pkt_dev->sofar, NSEC_PER_SEC,
-+				  ktime_to_ns(elapsed));
- 
- 	if (pkt_dev->n_imix_entries > 0) {
- 		int i;
-@@ -3366,7 +3370,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
- 			entry = &pkt_dev->imix_entries[i];
- 			bps += entry->size * entry->count_so_far;
- 		}
--		bps = div64_u64(bps * 8 * NSEC_PER_SEC, ktime_to_ns(elapsed));
-+		bps = mul_u64_u64_div_u64(bps * 8, NSEC_PER_SEC,
-+					  ktime_to_ns(elapsed));
- 	} else {
- 		bps = pps * 8 * pkt_dev->cur_pkt_size;
- 	}
-
----
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
-change-id: 20261212-kbug-l1941-74f54d1f2926
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+ 	/* Move offset to App Priority Table */
+-- 
+2.9.4
 
