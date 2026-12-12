@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108086;
-	b=XN/Jw8ekVTgz1uoN4zvoMLAR2eq1Qx8UsjKOcC/R4UmMXQ+42+1mn+Ixw1LMaBO76Rwe
-	 038M4NfbWoC5VVSsFUqcL8lTVVFF7sSaoc9JEctZVpEswQvzCqu5iBDzmFkoBVO6xlcvA
-	 gu3feH0ZhL4aLGJQPrDxSud5+p3BzC4H0CBfMwm7GdB3rY8QaLiHP1cFOENxw4/YB3htx
-	 UMoYekAL4MPOG9DCVNvk8MpbSW36Iz+h0CrDS9ScGh14LC6mqMX4ukACh5t4BtBZyOIG4
-	 JDKdYyPnoQs5Yq7ZRyIkqdNHBDS2GzvkWebVtwouO/pduBqOXcCHk3ANtA79ci+CT4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nKuZX2hrqlAOS5wozEc5vzd5XeRn9kA09o/fn2f6Pbc=;
-	b=ACmhomTfu9En8gUyxVBEXv8wFLD0jpEHIpkq1ujffuNrk7U4zw9s4jYrWl6YhjtIrj0h
-	 6ssyrhLRjBbf4+064/GYsjgCgvz9TdfZM0SpVfETT+QNhSZIysV6WqyOm3mADP1nU2iZ8
-	 w80ZV0Nx/laISVakBFAjLLr+N42NoDmmngBHkLVSNfBppbMUlP7jLyRGYb6/dblheth08
-	 m98GthiIY6r6vf8Li5jQOa32J3gCkfTI3mVcbt01vxKQWOdj0cIeaSx4lVIR09nLXM78N
-	 PDwfDx/HAp0vWVCoCajhsIHdH0n5rT/UY5SinKHdVx1Y9Bo6tWAxeYJAvAidx4O5MIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=TQswbNrl;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797108109;
+	b=ZbWYKIodjsiq73vwI2TVpG9Xqupz0C2/EnsKFr/qdNcrE4qou9KOJVm7vckU4/b3gIse
+	 lxetJxiSv9kT+XigUQovzvCX/0arYikigr/Op0/BHmwZcBqkNnhzXweUnE42i0UE8v6jT
+	 YLNzEH3ydKvlAwQgS85JWhurynFnNeO/m/PB7+V8pG9r6tWKTg/2NokyLQfDxJt3gA8ip
+	 AwbGz59EuCRvaSAboP7WdN8QBFps14qxSKq2B1J7jlT36LALEbTfel2pqWG+Y3ohzALt9
+	 0X1XGl5Y8jhx5e01hM2BwjU4hKUEmw293aApv1DkbqC6yoDCjuL9EfKOYv1KWHOXHKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108109;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+	b=NhdZKCNxp/ztUYWD2GXz6u8VN+uJXBkNADG8XMhVO7RKesuWBLG1eHGdUchRp0tnvhe3
+	 DHBERswXF+RnL0WqXs9gHJh6DI0lThgT/xHHkmQCN6HyYD1v+9cs/0Porst5MVuCCpF8/
+	 BF9y9Rj+L+VaTmRv0xerA8cHyMgcGfHKGQb1NRHEO2NTKhLE3oMuQe67BVU11K6M+/8NR
+	 ps8+L/xlVMRIRzBIZNIdmaog2K7+Cr1FUlCpxMv4WoDR7EKekVBAwEJmxyw1mAFTb5jl+
+	 9nnUiEZuvLVSXwmJ08htL5o8LQtjsyFYkeYu2SPu2wc2pQQXVrxg7QShpPWXHuo7Lzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8PRA2Zk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAFC606A31A;
-	Sat, 12 Dec 2026 20:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAFC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F91606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F91606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=TQswbNrl
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 14BA0E830C2;
-	Sat, 12 Dec 2026 21:41:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1797108083;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=nKuZX2hrqlAOS5wozEc5vzd5XeRn9kA09o/fn2f6Pbc=;
-	b=TQswbNrlpKOJ8ryAOXFIeE2wK3grEMbGHBHxltfq98ZKT7b+8SLOjvtb0Tj4IX4wDEPnEt
-	fpHn2ujicOs4eXdYOhlUBd4e/ZN6KbOMNGnUgVPI8vCmoKt+d6xtVh69KJQQnqm6nLWxMr
-	hggJRoo2AXmKYKw+aWd6LbC+PudL+uxhhliBkSnM6bYDzo405zvhlcT6yDqK4OvQLy2/F9
-	8Nn/ErQwhL5DNG2wPr3iEENeGeoVUgBTpmy4qDI8Thgodz940QzpwOGNKUKzIe1nVxcJiK
-	9WU+hViUV4D9yGh9vuR3tugSVZFtanQi9b6wBX5TajET/Imr30p1ZEVs40jQvQ==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id FS3T4cGKc-tj; Sat, 12 Dec 2026 21:41:23 +0100 (CET)
-Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Sat, 12 Dec 2026 21:41:22 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: Kory Maincent <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next] net: pse-pd: pd692x0: log a firmware problem only once
-Date: Sat, 12 Dec 2026 21:41:17 +0100
-Message-ID: <20261212204117.2705444-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8PRA2Zk
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55e785b41fso190860066b.2
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 12:41:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797108108; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RsETSzbbMudw5R315NInQ3eQEbYfn0m4v/p5LlP4pnaY7tsZGJ6jufUSaNiHVL0Hg5
+         ivumFHAtEGTmrI37TjdU222GyarAN7ondaaAjzkN4eZ1u19upvlk3xDzZ572m96h8pNG
+         k9SFh9kMbAVtOzH9Ien3Uki2dXbIt0Hg+Gv9d11obsUzhorKKhNZZkD2xuOLFAOwuJEj
+         lDYhdSJEbPDNf/82OUAPPqWEXt9rO12To38JW/1vtBcT+cx3i0R6lBnlY1L55+H3XMG1
+         LNudJND/yPJKpOL0g+K8FY2wMLCtPrWpfr8NLejlywbHIRtMXXJm42aMxRsHWfoNxZlG
+         7hyg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+        fh=Di0PkrWFqNRygqs6Yy/qJvSx8pg1boq0Hkjm2f3KUmI=;
+        b=NAUH24SVhoDZcR1R3I/ErkDi8j30d0wa6S4g2fd7dP4OX0Hy6xzvPV+StmP1w9tBC0
+         OcIoxIGbnxe6quvf1qcb9IKCfY4kWTsL99Aru6QV5zfQL4Y7yUfH4LPmyq/Ptjwevvtr
+         ca9BVUuxPUnG9q3zb/WCvVaRL7jROlrcSYGTenZuy/0coDGxuPowir0RcaN++IWz2Y6a
+         oIjN8KMtdwv5wOAbuKCdVZm2oQIjDorpNYY3VQ9gBhoPL8h+a8o9qhW1w2Nz2cXqgKQR
+         NqbI9jO3TC84AdqGXyUk+6LlyARi3zFVS4JcENYK9Y3nSpWRJMtXWH4oy33QkUfmHgTk
+         SIpQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797108108; x=1797712908; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+        b=E8PRA2ZkvuQUrnsI/qbvocXvWP/0oVebl44cFkNW4QEiBHdEN6oJUbcovmo45cRP6O
+         4B/fiCf1U4fTH/eS01jWO9e0f7Qn0ztj3k5U63qDy03Q5miYqSyoPgwje2Sg7VcP97WK
+         UJ/EyUAxifiZz3cjiUggwD/84UZN2ETuqsCzWv6Kequ7xKPtYYPi9l9YucGtBw4KGM1c
+         8lpeGV64njb+kH222y9zWp0+yYPre8R7YGMN5T4cOX5q7Njs4tgcQFKsKG0I+T9m6nv1
+         pbMMQ2fHzMiV11hWtJpvSkyb7zaNnixuctiCs/PBu62rvfey9ndxqlJzm5ptU4I6pzpQ
+         fwsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797108108; x=1797712908;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+        b=y+OvTI0uYAsPbYdVcXkB9h/gMPPQK2aWuO0HoTzIJmNwLbCKZCNGeEE1R326tTFDou
+         1w/lpfhepIjlQSMe9Arh/q1G/gbZn6tDyzF9JxkBpUJWRRWvxz4Cs4uqT2fIcqesypAo
+         HeMf9OFGaw6oucI1IsCo6lvEbBz/z9DarMOlP+fKkHj3MlNs3IyIkBzCg1X3mxI13NGa
+         frrcI7ZVy7tqQQliL16RgbvN+D0gvmC/AEH2/bPr91ytQjd6KiYvkGKoma0n7YU/hGjK
+         nmv/aoPwnPZQ4rbJqb2D5GJjktufre9CYr1uHYgFRHnnNNH+bGdBJznpt29jRDT1l7xc
+         3lfg==
+X-Forwarded-Encrypted: i=1; AL+hErFSxB5RikrjiFGvSTgYCahNvKsfJangylMLtEsQWHCnbJLAJrhQTXBI1Yg+5odws1YXZiSJRDU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJwegPn2B4jo2VbB5Bf3uPwtUEuqB/CBpTj9gO4NByoQysFTQZ
+	XI3Tj1IQv2L4ZweWUDPCkfK3OsZE0h3B8h3hs5Y6pY/OM9QFWzZIxOFLo9ySePZPENt6rucyjap
+	cllssJa2wnUbkJQz23crEd7tZCtUxZv8=
+X-Gm-Gg: AZFdTZe6JXSzfp6hWujMyTox5UYUUedDxXfspJQdFswnWqoIZucpqzShO0g3QLbIlbw
+	2fyEvznkeWow9IvAs+SvNddW1zOjECY70Z9GIZazl4Y9s8jsxLDMYsP9CS0yvpbs574ls7fksgL
+	QsOufAxPgGhPl7k+z/CdVKPEVpuC1pdOC29zSck3P1wyBDr/nwcu2qzVYe61wXdXT8+NTczFhVt
+	EvfC6bAKZpBrHU0i+DrZsZdRWJZOn5aW/bIGNuO5fjyjq3v/MKqTmECS+rTSJ92+lr7rasN1Kqd
+	quXjx7J3FO6cyeTmS4zJu9zCJ33FRlg2dSMANYbYTCZoWCgwazKtY1AX5kL8owc/oApjuyBKdZ6
+	EwCe5KA6q4VQTAH22HmUOfqcXJ5n22EpjnjFGNHIOTOzfCKJ6r8d9Jk8p/4gd7Ban1N9JiIwZO4
+	gY3Ytnbvet+gM+Y+AvEJ6DkNEldn/2Ii7ZOI1T9q1claTFhc7edC27vdaL7LD8BTfAX5Wy6UApy
+	E94S4eTHwKat1WPgzonS12J2QywCz59DVWGuzW6
+X-Received: by 2002:a17:906:7307:b0:c55:53cc:a873 with SMTP id
+ a640c23a62f3a-c55edd724efmr181139066b.38.1797108107724; Sat, 12 Dec 2026
+ 12:41:47 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,96 +105,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261208103007.26866-1-dennylin0707@gmail.com>
+In-Reply-To: <20261208103007.26866-1-dennylin0707@gmail.com>
+From: Dmitry Safonov <0x7f454c46@gmail.com>
+Date: Sat, 12 Dec 2026 20:41:36 +0000
+X-Gm-Features: Aa3M54q6y-iCLGSQR5oB6eJjcAlBvlVXG0pLYYSV8uomleCsVv0vloUkPaESz_Q
+Message-ID: <CAJwJo6au-1+qW2fwCvApSU3Qz8mu3p3ZpOYd1D58WOouTvNayA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2] selftests: net: tcp_ao: test listen socket
+ RST to a v4-mapped peer
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	davem@davemloft.net, willemb@google.com, horms@kernel.org, shuah@kernel.org, 
+	dsahern@kernel.org, rastislav.szabo@isovalent.com, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-With an old or broken firmware, or during an update, most driver ops
-log an error on each call. A tool that reads the PSE status in a loop
-fills the log with the same line.
+On Tue, 8 Dec 2026 at 10:30, Hungyu Lin <dennylin0707@gmail.com> wrote:
+>
+> Test that a dual-stack listen socket replies with a signed RST to an
+> IPv4 segment from a peer whose key was added with a v4-mapped address.
+>
+> Commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4 segments
+> on IPv6 listeners") fixed the key lookup for this RST, and a selftest
+> was suggested in its review [1].
+>
+> The server kills the accepted socket without sending a FIN or a RST, so
+> the data that the client sends next reaches the listen socket, which
+> replies with a RST. That RST is signed without the ISNs of the
+> connection and the client drops it as a bad segment, so the test checks
+> the OutRsts counter on the server, and on the client the bad segment
+> counters of the socket and a tcp_ao_mismatch event. The case runs after
+> the netstat checks, as those expect no bad segments. In the _ipv4 build
+> the listen socket is an AF_INET6 one bound to :: and the key is added
+> for the v4-mapped address of the client.
+>
+> Let __test_listen_socket() take the family from the address, and let
+> test_cmp_getsockopt_setsockopt() compare a v4-mapped key address with
+> the AF_INET address that getsockopt() returns for it.
+>
+> Without the fix, rst_ipv4 fails:
+>
+>   not ok 15 listen RST: Counter ao.netns_ao_bad was expected to increase 0 => 0
+>   not ok 16 listen RST: OutRsts counter did not increase: 3 <= 3
+>   not ok 17 Some trace events were expected, but didn't occur
+>
+> Link: https://lore.kernel.org/all/CAL4WiiovxhEi8G4W9F7faF9COPTaUcjo_1VF2ObJpbUB0i1ibw@mail.gmail.com/ [1]
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 
-Log the message only when the error changes. The caller still gets
-the error code. A failed update does not always log a line, so clear
-the logged error when an update starts. The next op then logs the
-state again.
+Thanks for adding the test!
+Acked-by: Dmitry Safonov <0x7f454c46@gmail.com>
 
-Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
----
-Build tested only. I do not have pd692x0 hardware. Kory, can you test
-it? The AI review of the PSE LED series found this flood:
-https://lore.kernel.org/r/179677684920.3148.12008346487296489577@kernel.org
-
-The stuck PREPARE state and the race at the start of an update are
-fixed by my pd692x0 series for net:
-https://lore.kernel.org/r/20261212203813.2704048-1-github@szelinsky.de
-
- drivers/net/pse-pd/pd692x0.c | 32 ++++++++++++++++++++++++++------
- 1 file changed, 26 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
-index 665c1aaea981..2619bb38a5c1 100644
---- a/drivers/net/pse-pd/pd692x0.c
-+++ b/drivers/net/pse-pd/pd692x0.c
-@@ -100,6 +100,7 @@ struct pd692x0_priv {
- 	struct device_node *np;
- 
- 	enum pd692x0_fw_state fw_state;
-+	int fw_logged_err;
- 	struct fw_upload *fwl;
- 	bool cancel_request;
- 
-@@ -398,21 +399,36 @@ static struct pd692x0_priv *to_pd692x0_priv(struct pse_controller_dev *pcdev)
- 
- static int pd692x0_fw_unavailable(struct pd692x0_priv *priv)
- {
-+	int ret;
-+
- 	switch (priv->fw_state) {
- 	case PD692X0_FW_OK:
--		return 0;
-+		ret = 0;
-+		break;
- 	case PD692X0_FW_PREPARE:
- 	case PD692X0_FW_WRITE:
- 	case PD692X0_FW_COMPLETE:
--		dev_err(&priv->client->dev, "Firmware update in progress!\n");
--		return -EBUSY;
-+		ret = -EBUSY;
-+		break;
- 	case PD692X0_FW_BROKEN:
- 	case PD692X0_FW_NEED_UPDATE:
- 	default:
--		dev_err(&priv->client->dev,
--			"Firmware issue. Please update it!\n");
--		return -EOPNOTSUPP;
-+		ret = -EOPNOTSUPP;
-+		break;
- 	}
-+
-+	/* The ops call this often, so log only when the error changes */
-+	if (ret != priv->fw_logged_err) {
-+		if (ret == -EBUSY)
-+			dev_err(&priv->client->dev,
-+				"Firmware update in progress!\n");
-+		else if (ret)
-+			dev_err(&priv->client->dev,
-+				"Firmware issue. Please update it!\n");
-+		priv->fw_logged_err = ret;
-+	}
-+
-+	return ret;
- }
- 
- static int pd692x0_pi_enable(struct pse_controller_dev *pcdev, int id)
-@@ -1565,6 +1581,10 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
- 	enum pd692x0_fw_state last_fw_state;
- 	int ret;
- 
-+	/* An update can fail without a log line, so let the next op log
-+	 * the state again.
-+	 */
-+	priv->fw_logged_err = 0;
- 	priv->cancel_request = false;
- 	last_fw_state = priv->fw_state;
- 
--- 
-2.43.0
-
+Thanks,
+             Dmitry
