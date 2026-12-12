@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797067994;
-	b=qoG7sqEx9po9rst7eiJAnCoDE2Oj8aPswIKtNXV8rfbwAn5srFVMPdxHP9q+pA/N21fN
-	 060/QBZYiwyQezmFw7jLh0C50bFH55yMekZmTiWhVs+re23uJoEfWjArKUkUUMO5r7s1v
-	 g7Tv2jagaa3pp0C0riBfIpbcl7HphsRY8M47gMbMevjqZ7YSb+AXVlzrrgtu6GwyfarNk
-	 cerCioynrHqS6I0dz/mJQSqInTGMXVMdeUTs89gTF4eSG+UYKl3x61prd4hetmPurcOmB
-	 sdPrdh+Pv4xQ+xpZ0MJdWaG+gAi7ZA/u6mupnAdPGIRlBJd/VPi/u08PxxnqABb77jQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067994;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4QCNjpHrBV4h+EWtli5GP4tT0JxPhoV3tSJJ5v88qSU=;
-	b=0HAx+3qnjlHCgqNfjxZxzGoYdD9OzajZiPOY5BLNO2ugFdTlhBI2QpA8qr2mwruuFIXr
-	 bPh6fTzHj6gYUt7c1l33qbuDFb1sl95byyz3hNFm8rDqROi/43b1qjMzD068sFjMs2rE2
-	 vluWDKD6dfAQ81KKhBG3GCAzKD3lzH42yCO5Qhw+czs6Ek0X4VYjAoZsyI/SYgi/tPuIy
-	 gVmEBV1NqrpEJa1t/wq3fCCbcebFmdmlHIBg4d5Khk6xZQ5Xpf/8+ypr77m/1QeVyZvMX
-	 s2JswqLRc5eRXLQAi7qI1FuJtKwbIFa31cjznez3Urgk0sfP0SyeSdt5atB7SY0Kqmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcRzQOEr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA10606A33F;
-	Sat, 12 Dec 2026 09:33:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcRzQOEr
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797067994;
-	b=f1bc3jIg9OzD33AuBmd5+hLsQ+GSLgi0OS5Tpk5Rz9UyRVZh0poVWehevej1eHyD6qug
-	 lzTOZ/8xhs9dRY87LyXzaErhYNMHrJ2J+8vsiiRRFesqaIUMyCVOx/2x4X8q9ANx3HOw/
-	 arO03/kbftfzcelnNZ+4A0EEJwmTQTJa2yGzpiyjVjiZsBryeuWM4JMHd0OCD1HtbPx/D
-	 yUEh33VhmZZjI8qWFSst9QokZ+nzVq9AtIAN8fduG668RuYcyhHnwiZQ/cxLUb/duCPxq
-	 nxFcuBmehhk0aHsAfjz5kJBrwNwBnUESsImQqrBT3HRFP4vI1Qs9ZcwTEw5njMOOhvA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797067994;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4QCNjpHrBV4h+EWtli5GP4tT0JxPhoV3tSJJ5v88qSU=;
-	b=U1Y/5j9lTDw0Zi5y0RaJtjt3g5Vp6A6hxfP+Ur1E87FEdy7LUZO0EqM8/AtUGFqJeR1d
-	 mEz7mce5WWOlXwaqd0pz9x2Rw9XsNsMz9vyBHihjUXQtFc2Gwxu3aEpgrW49ho4bK/SzG
-	 VbuLcVCkrAsSzb8XI4Z4tOEKViPFJfghLjHEx8of8aUXyVMWCv4DQ2E+JtwEDrALWhgmO
-	 Rk2J2ClrE+KPNQqMGI82hahEoF3ZkDoQmvn/OeLE00k8PLZNEECjCbUWCrHn9HAU17Ud9
-	 PlLp6ap3eTrOWNwe38iX9uJrfZV6Vjll7Aa4DLJ7DJcJBLCMAgQC4k1Zcuj2Ad4lkjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797068474;
+	b=X69cvy3Yki3PlMke8K95Fj7fNtEm7aT2oIkE6TdtwBvEY85L97QqdFKkpoS/gCEiEAYb
+	 /qIUQJ8lMIXy2Cw9GOkGDUKOJhR/5QE/VRrWGW+1PcimI+r1DpIac7Le9dDdJ6Tul0HrF
+	 PVwB4RdULE+vFiQsYh3YBnwPUsCppEKML+lJ8YxeHmlwkt77ocxNsmLyHj5P2oxbXDGIc
+	 H2/rKD5km2sbeznt+Zd3HhnA7dnesc7vfMhzf8QG+LGBsWWtH7jJblEnkdnTgjs5O+qN/
+	 WE5EOg0AAv4rQgrldLtbZVHmGhJ0BsksnadHfOGLnv4XNCWPBACJH3mzVx+uwz1gxgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068474;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=o/RwcPteLPeZBmIpXRAnm/mYQGUEBb6oBxHJfahyuqQ=;
+	b=EmhFXaa2TuMc+9b7VnhQ2NrfMrKkk1yGo2K1e9vBir+7+6tueNMXTJYxQW8iQroWjH1F
+	 /v37q4xZjoThWAhu8Az7TXY1I/EoueaHx8ld7ccrU8fcDofSVVCRHEn9CNTiWbYgPfpCn
+	 G2NtkLauP491wtlLUgaxZ7sCIYG1YlWdyjoxVU4jSdMHkLG8+e+0CPEj5gfRyFRFj0SQX
+	 B4mSaOLsKly22hkIQvJd9CI2Cs0wMzNmzCatT8hrIUpcqJ0cphmdJBpfzQ8PE1hKlV+Tk
+	 LfQtGXs5fjo9aMEtVDyrkCqmxIbCR6gbmnHm3Td5ShSnS17QsJR3Bd9Uzuyke6GwroA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WVpzwIRb;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E2CBB1F01565;
-	Sat, 12 Dec 2026 09:33:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067994;
-	bh=4QCNjpHrBV4h+EWtli5GP4tT0JxPhoV3tSJJ5v88qSU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FcRzQOEre4xZi/H6vrmTCetg67JzhuW5thairOhQqxs1Rerb0qPjgkRTCxNxfCsDQ
-	 hRgHBpxgMO8nP7ywlTNHTi93BVOS0d/LC81hLgOD/nQTFCkIH/MDlvtmhuk01JS67q
-	 tUMB5t3YxbUq7QE8fSxtPCTJBUxwCmxMy99ZXxjxf21TMwsKBpP6t3V/Eb8lidJVZD
-	 +khmWGSNTBq0M2FKcP1Y6h2w0zxrZ9Mi0oItYi3T6hWDd7goq9lwVSWb6K5IpstdMw
-	 NroiuevdPkUKMH3iP+TbRamQQKRHn3JzUyCRy+8HZnIatpQ6xBEAVquj6KBcPVIaAP
-	 VKEt6n3ZaVN1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F0FC52DAE;
-	Sat, 12 Dec 2026 09:33:13 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:33:12 +0100
-Subject: [PATCH net 3/3] net: mctp: i2c: make mctp_i2c_midev_free()
- idempotent on register error
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC4D606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 09:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC4D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WVpzwIRb
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so13784905e9.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:41:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797068472; x=1797673272; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o/RwcPteLPeZBmIpXRAnm/mYQGUEBb6oBxHJfahyuqQ=;
+        b=WVpzwIRbfHz6yV3QpW86ASYSSjIvfK+29KGZtk1ERl8XTxNAPCePekztPgUlbuAi++
+         sHPg+uUK23UbddRIHbsFoaJR9nZeiBPtxtYsZCq15EGJW+7la1mI0uzW4pbess0iw6wy
+         vIjEptR2z+tP1oN62oS3KHM0lTdTCu6Z+mQg3wV+DpJGkn6KMf4VZ9jR9zJrOAvpul3N
+         JX0x/uW1QIixATDuUJjcD8POpWHl8uonLuxsVIx4CR94JpNRYaANJyj0cXimPln9UqgF
+         CMPMABZb0/shK+WSTv0XYCmDv7Qxxnr5vYbTuWGDNQigJ5vuBo4WSH5rwJ6e00zz292B
+         Z4mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797068472; x=1797673272;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o/RwcPteLPeZBmIpXRAnm/mYQGUEBb6oBxHJfahyuqQ=;
+        b=ixWDZT0d9h70TeVU9ZUaliFm98KUSMwG+dmn+KoPwu+XusFe4IRsv8aYV5fsdH95Mp
+         QeigOK8ItuTVRo2SctXPGiLh+T4FLXAfaUtwuaCudpSN/Fp769qqT0oR3EnUlXocpYee
+         SldGaNRQZfSqwnsdyAhC50VnbSwl8S9RrBgHXjgEosacUgKkKxX/jMR4D5a4ZvhdkwJ/
+         YDQv+JHKyKD+14fFKvOrOtH7ZWGbk5x16ZcLR41K67W7OapXbyB4JVA9+nR03+zyDwyK
+         Lzdoyn8OyC7HbPjCzcINHWmKqgjzzMlboZO522LTLiEPWMlXNh8UpkNoIB6KAs5s/JYW
+         Dlkg==
+X-Forwarded-Encrypted: i=1; AL+hErHku3cJuZ4OZbijD2L7nHb9OCigCEiqpMwA9WsTtAPGTNOXTfOQV0Yo47wbJ+a0Kf0G5shCxNE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8a//z8RNoujMdgxOx4nwR0paMQhO56cKWYdDqidOev4viFkdpC
+	LvTlCaJ7dlXKxh1r54vvOHaE9ERHNQN2WE/WqmCuIs20PE0HD2L0Ew9srmbDHnufDPY=
+X-Gm-Gg: AZFdTZd7V4xAAhLUZC3vjqDls2rYG1goLx4MOlZA/nfgBXRX9CXamOeWiCJBKDsD9v1
+	Ju7Z/mdgJ+gxfRqfmD7Kh9ZIQraddJPCdK0cxV2XEEoe16qvrpD7Yk+XBnvgz62zieuWNioz5dn
+	C4VFMajF+FDhO1FF5/LPs5RoUbKQ8SsMLxzgclMdCc1VvYP3EfuebgHoqUnsrTquMiY6tIgksKU
+	6PVLJKZPJkc33vY8+rI+ZWkG4asqgyj16zC0a4MQ9D3pnst+8QYUvmL9113VE1H/hJRGoKhQIEK
+	+8MhmD9bxffIhhUNJyCmyp2CThGAO0FJz/pnbXCU3R0GUB754ZY8zpQPcusAXZHYjAJLR4EAX8t
+	XKdcq93wPCmB53xa0rY1q/yngwsH+pueTaiOJLUAbYD4riK7uum+U7iS200N/OSUwMs4WXuqJJL
+	CiSwht6qGg4Zcd49KoKNUL+CQihaAgWmw4fNkzl8tN/XRvhf3ZHalyUHnHylItkFx4U7pJCQZZj
+	CHoLeRKEm+W1SlFHfaGEJ1FvCuDccIKpfc1T6C8W736xzYP27CyxsEORDRNFV2EUw8x+lNs3ecb
+	3mAw/qjGOYZje7K+ylospNmQizERhJsocqyf52N6xMn+SV9FVyMDcSrkPVi01N5ozCUFdr8VMnz
+	eBHsL
+X-Received: by 2002:a05:600d:82d3:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc3686ef7dmr13397165e9.5.1797068471526;
+        Sat, 12 Dec 2026 01:41:11 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm160527615e9.8.2026.12.12.01.41.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 01:41:10 -0800 (PST)
+Message-ID: <d030c052-62d2-44fb-ae84-f54dd792cd83@blackwall.org>
+Date: Sat, 12 Dec 2026 11:41:09 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,116 +92,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-net-mctp-i2c-v1-3-2519d7c1b93d@microsoft.com>
-References: <20261212-net-mctp-i2c-v1-0-2519d7c1b93d@microsoft.com>
-In-Reply-To: <20261212-net-mctp-i2c-v1-0-2519d7c1b93d@microsoft.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Felix Marti <felixmarti@microsoft.com>, Simon Horman <horms@kernel.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067992; l=3106;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=u50RXP9BWcj+8PFZa46GXg4Atezgby6NVzQFEkYTYLk=;
- b=qYCdsUrHBoCfa5lBcM6OprIKquVafp/OPVlosjrZRWTI9bhraPToUpiwlP0QN7xYjvtV3pel4
- gwOr1Xj4fjbCvmp9Gr7Dc9Ndl+i5az8HKjbqdb4mCu3J9y6q2Oe/Ba9
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] bpf, xdp: multi-program XDP attachment
+Content-Language: en-US, bg
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+References: <20261211123044.4037985-1-razor@blackwall.org>
+ <DNI7XRXJC8DD.1YDP0NO26JNQQ@gmail.com>
+ <792a37f9-147c-4215-8b47-5b4480140304@blackwall.org>
+ <DNIEB6OZF3BR.10FIRPB11BCP2@gmail.com>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <DNIEB6OZF3BR.10FIRPB11BCP2@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Felix Marti <felixmarti@microsoft.com>
+On 12/12/2026 04:24, Alexei Starovoitov wrote:
+> On Fri, Dec 11, 2026 at 02:58 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+>>     loop, members in dispatcher   9.0  13.4  22.1  31.1
+>>     v1 image                     10.8  14.3  21.8  29.6
+>>     image w/o redirect clear      9.0  10.9  15.2  19.0
+> 
+> Thanks for benchmarking it.
+> That's more or less what I expected.
+> 
+>> chain is freed when removing the wrapper fails. If you'd still rather
+>> start without the image, I can drop patches 4,5 and the snapshots and
+>> bring it back together with tcx/netkit.
+> 
+> Though it's faster I would start without the image,
+> only to avoid churn when it's adopted to run tcx/netkit later.
+> Then in one go one patch set will add image to xdp/tcx/netkit.
+> Does it make sense?
+> 
 
-In mctp_i2c_add_netdev(), if mctp_register_netdev() fails after
-register_netdevice() has reached rollback ndo_uninit,
-mctp_i2c_ndo_uninit() calls mctp_i2c_midev_free(midev) once and the
-error path in mctp_i2c_add_netdev() then calls
-mctp_i2c_midev_free(midev) a second time, corrupting
-list_del(&midev->list) and double-putting midev->adapter and
-mcli->client.
+Yeah, of course. Let's focus on the core change, we can always do
+the optimizations later. It is pretty self-contained anyway.
+I'll prepare v2 without the image patches.
 
-Use list_del_init(&midev->list) and clear midev->adapter and
-midev->client after dropping their device references so
-mctp_i2c_midev_free() is safe whether ndo_uninit has already run or
-registration failed earlier.
-
-Discovered by an AI code review agent and drafted with assistance from
-GitHub Copilot (Claude Opus 5.5); the post-ndo_init register_netdevice()
-failure path was not triggered directly, and the patch was
-compile-tested (W=1) and tested against net/mctp KUnit tests
-(CONFIG_MCTP_TEST=y) on net/main and regression-tested on an integration
-kernel across mctp-i2c register/unregister cycles under 2-SMP
-qemu-system-arm (-M ast2600-evb, CONFIG_PROVE_LOCKING=y; no physical
-MCTP-over-I2C endpoint hardware attached).
-
-Fixes: f5b8abf9fc3d ("mctp i2c: MCTP I2C binding driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
----
- drivers/net/mctp/mctp-i2c.c | 32 +++++++++++++++++++++-----------
- 1 file changed, 21 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
-index cb92562ff673..54952eeb2fc2 100644
---- a/drivers/net/mctp/mctp-i2c.c
-+++ b/drivers/net/mctp/mctp-i2c.c
-@@ -812,16 +812,20 @@ static void mctp_i2c_midev_free(struct mctp_i2c_dev *midev)
- 	WARN_ON_ONCE(midev->i2c_lock_count);
- 	spin_unlock_irqrestore(&midev->lock, flags);
- 
--	/* Remove the netdev from the parent i2c client. */
--	spin_lock_irqsave(&mcli->sel_lock, flags);
--	list_del(&midev->list);
--	if (mcli->sel == midev) {
--		struct mctp_i2c_dev *first;
--
--		first = list_first_entry_or_null(&mcli->devs, struct mctp_i2c_dev, list);
--		__mctp_i2c_device_select(mcli, first);
-+	if (mcli) {
-+		/* Remove the netdev from the parent i2c client. */
-+		spin_lock_irqsave(&mcli->sel_lock, flags);
-+		list_del_init(&midev->list);
-+		if (mcli->sel == midev) {
-+			struct mctp_i2c_dev *first;
-+
-+			first = list_first_entry_or_null(&mcli->devs,
-+							 struct mctp_i2c_dev,
-+							 list);
-+			__mctp_i2c_device_select(mcli, first);
-+		}
-+		spin_unlock_irqrestore(&mcli->sel_lock, flags);
- 	}
--	spin_unlock_irqrestore(&mcli->sel_lock, flags);
- 
- 	__skb_queue_head_init(&purge_q);
- 	spin_lock_irqsave(&midev->tx_queue.lock, flags);
-@@ -832,8 +836,14 @@ static void mctp_i2c_midev_free(struct mctp_i2c_dev *midev)
- 	spin_unlock_irqrestore(&midev->tx_queue.lock, flags);
- 
- 	__skb_queue_purge(&purge_q);
--	put_device(&midev->adapter->dev);
--	put_device(&mcli->client->dev);
-+	if (midev->adapter) {
-+		put_device(&midev->adapter->dev);
-+		midev->adapter = NULL;
-+	}
-+	if (mcli) {
-+		put_device(&mcli->client->dev);
-+		midev->client = NULL;
-+	}
- }
- 
- /* Stops, unregisters, and frees midev */
-
--- 
-Git-157)
-
+Thanks,
+  Nik
 
