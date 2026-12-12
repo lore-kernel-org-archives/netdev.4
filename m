@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797090927;
-	b=eBC6JQzfdWktdsH2GbFwLuV9aurTW0Y79SkJUwZYG7+ZsRCPvrm8Zg2GUZlNDS1efUpi
-	 6Sz9ZuN+Dag9I3kc2rk2juM0cvSi6OoTTzY+CawR0/STy5utDhCBqh0vvLd4yA9UW1R4Y
-	 o5IOTfbGvbY3Ol7jExqSvqZfFKn/U2sWalmJwtwFvOH8YBki30kIOK6o6tqUWwv84uO8e
-	 WOt6pJlSFjHKGl9yhChRgpTV+4ylEb/L/gqKM8c5GUi+JdUE2a2ZnyO/2/BL4sZyfYsGI
-	 DgVVfE3wo+dBrq7kt0DXANlE8NvVvJi2liRvLLXZ+qemhNGf5ofnRUw1dns3gKBDd6A==
+	b=i6OY8tXuE70aDQ+9nxIedi9+7YaH8Oeh21192jYghR0q+bniJqrbEZDRJcRUlyp5KAfF
+	 zn3/RP3deeguKz7mlVevr/kqDAJhSwixzIUgGUuggXXILeX8KrOcw/iIrW1Ug16fBVO0h
+	 0YX9EL3nyhJrtKoDMLLVh3p1LSvx7zMjxmny8AiT/YFpwM4149pWe/qyAh4N6MoWwnYuL
+	 ILRyz9/Bp2x8ZwRpA+14ky8pujTIo88XfzZgue76POCOSKptniPWPxn3q78ts90EsBPLK
+	 d+7b/MQSecrF5JBUcv6pnQJ0L7z58uOAetn5dzgQgh5xurwXh6YtTLm4K0w/gzohSSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797090927;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jq+fTxs6QFQKamLQe52V2C2zuDPdJtAkdWfFm8+WgO8=;
-	b=PSuA5u6XmdRq/CBsXfWkYqn6o+dP/X2E22GRDdqH+VIPZ+/925kwjWWsKU5H5kP3c1QS
-	 Nm8HZKOhwVnQdyUJJKYzZoTXNOntbUE3bu7v5ZzzFz+D0SiWFapZAZomshH7iTHEk4IA7
-	 sltjB0cdPFPsOk10EeuyTtdeF9SN36oxmMzF4GCCAyEmR9Av0QJGhf4aSKdsbzZFSS3OH
-	 J3Chv4Vdxg2fwY+SjqxET/hBNPPwVTwiQZWGDpQflPmMoCuLyxxI4qBjARN8uRlOuE7RC
-	 tQY1TfBn5h5tQ8JCIVSBPtVR0bfIrRn7MqtQcn/azJbwl6jD7OaXaThXzB7R8EW0tkw==
+	bh=aOOtC2kiZNJdRTk34auplKZ/e+Pd4NIWitp59pciRuo=;
+	b=NxAUiY+soUA1l9PC8zeY+jC/58lK6phOTaMmBqTmyRHjXqa0HLGTNwX5oDkSBVR6rtRY
+	 tgCf7WVsRrcz3/NozJ3b2kj48ML6Sn5SYnX+dI5Uhn5hO8CAHIu30q+2JQWWflZ1B3DZG
+	 OMKt+UFJ0M6UJm2DMswDAM8Ku/YzA7MiFBhbFMuNgl+Hw3ZxvMcRFh9tIhOP63LMkwK++
+	 8iP0UVQoIUXZdEgNQ44NStqu4S4ZndKjOtRX0L71n1K8WL0yubRPD6ULuekpn7QoZklQJ
+	 oRxA2rCrqnK5eW52mJus+E3aSR4bTqP3TViz2DLsbypklmXqQqKEDcoQQx8bm9+LdHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IoUVWhXp;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rEtB1j+9;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63E5606A329
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A63E5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C82606A33E
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 15:55:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C82606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IoUVWhXp
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c52640e8b95so382689666b.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 07:55:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rEtB1j+9
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c526cd606f0so282121166b.3
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 07:55:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797090925; x=1797695725; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797090926; x=1797695726; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jq+fTxs6QFQKamLQe52V2C2zuDPdJtAkdWfFm8+WgO8=;
-        b=IoUVWhXpYO+8qJ+hXIsEGhOaPce/h9yCjwTyrEUkStpn0omqcZBi4llXsmoYAo5p4q
-         ckdpNaTnO+7XlOV2KBVfFvnFpUr7TganWvsqS+gM95G3seKApH2rhemNxyVNkX7NiEuS
-         TqvlIoRllZSejyHgAX7bdQfdd7O5Kv60loN7peAg96XO1k8ft0XOiB2/TU6KXApCM+8g
-         ifapoMkjAAFCD4BRIF5JzQCgmNH9Xn0WWKtNrGYe1KN5SejXPsJ9uH5I6LC7ZI6ElFI6
-         7+G/JIRWK26H28RB0vw8gc9CTVqdKzuoBas6PEqGdp+9YL2VhWIk/j3EHLUfOsO6w1iO
-         l3yA==
+        bh=aOOtC2kiZNJdRTk34auplKZ/e+Pd4NIWitp59pciRuo=;
+        b=rEtB1j+9Ysho9X2sQGYoIkT0MST9qBxcoq7r2HdGa+lt5oAHes4dsGhmKBYjokxsdo
+         /awXDKuprfBLNNPaynvr2dYSLmwQ61CZSOJHac96/oItAVSfL7kuorJmjVVdnjl79ItA
+         0i7ccuJG6IHapbKiucjmvjmq1tTXdcYnTMF2xtbuO5YOlEOwnkfTYyN0M35MplR6K0vH
+         Mz5X7e9kr3TnZ0qC9N9NeUjgXvKf4aiefCkPyiD0e5dKyihDjh6lUQFJcJ6Oyy9SAK5u
+         7qnW1D7vAgnHcokJK0dB2ZxoQG47bvfJ/adS3P3/Cfi51l8DWO2h87ziJhpo3x5utB10
+         olcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797090925; x=1797695725;
+        d=1e100.net; s=20260707; t=1797090926; x=1797695726;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jq+fTxs6QFQKamLQe52V2C2zuDPdJtAkdWfFm8+WgO8=;
-        b=q8VFMIsTtP5rrrEeSMBij/jQopX9ne5jYNQbrxZah6mWhokX+qanZaVzw0Rebc1xqp
-         Dx/1U1YK9gMmYEZQGZwAOroXXYtsr2marCJpiPAviFc9PbHMWgY5mpR5uZuIsNFDdseA
-         VaVC1GkF515aRnTWbFJTLjlfKKhtvMRxGBGWIY6xsw/+9OjJL+zBwhTuivPEvRXvwhKv
-         b7X5s6pvb7DAiOP6ITGCsuN7JyAlJdXrrsJnRr5eaviKS+5jA8eUguQd26lP+ebysduM
-         Jrcm1HbxEnqp37bRj/QCTwLCkJJ/i/EsViaD8O6ffkpOnOjFKNT2jO8WX9doYCJMPC15
-         9REg==
-X-Forwarded-Encrypted: i=1; AL+hErH6mhVtSxrEATWmuQB6urIEgkhDnYnAPDPvQjsgbhqLIw2NWDV/69LhYP+Tk402K9tFW7fb/8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERfbkdq6bMI0LthzTANsPft4nVlzkOBKsdhY4zo18fZnn7soEA
-	9zjGrkqkPpsnIVTawuXXR7h8XRvp1qKO1XkmtopdWnTz3B8WEgJbA5Two/lyDGAADg==
-X-Gm-Gg: AZFdTZcc3hNWdFql4B9vMiQ58c3Nl+3KZWNMmNw/tw2mnjCSR99Pnpmh2WpF8RDMZuZ
-	JZEf2QE8F2Xqd9gwYukRutZ84yBNXmdykT0erew0vrN0082QEoI6fqBC835U0gTzmPPQhZAIYMe
-	x36ceIffitq9aRkO46HlElNH6QMNOTQTZqLoPxQgsrE2QTNlpeOorM8btEjrcAaeyE6NjjwX9+p
-	ZkG5nCXDuZZvVmtIkFIKyADTVb1o78Fllh/T14ALfN1iLrFkvmbg+h0bITaZVI07aEVIbWeE4lM
-	U0eXf5wj7DA/rHqP7okPRweb0pyU5C2G38WsoPvlpXhRmVtm2B+btdPQ/YfxaK+SEl/VSTzahCT
-	Z/EJsaPfQDUZE/+Ggdi38qFU0BNBtq916d41AIG0mlUors5lvECitC9+PGyvGYKF79y90MltyHq
-	RImp4EaXLouhHLoLB4rB6sbyfXCb1PPpX0FgRsFOsax5yZ50DBtZdT1sbNXRfdbvn5uc7ujvyOa
-	JEDFvAo46YlIBY8N5f2GvxImP9tXz7rCNFcVhSyaR8GTGQ0EwAFcm1bdhw3NGU71gfiPN4GqzL7
-	qYPH0ipOMUEBV1zYGkfbnVsRZ1F4SPV4AX6xw34UNHdPbj0ZrEq36Ax65dkgfoBGKsXubQiaUIU
-	dXFe1VKyBEcJ1kzEBU0O7ss7qEbPIwS79EuvBcgdwuHKcFFVoYdxDth8Voa8KqOFn/7TgeoDBe1
-	EA4VuJJaxE3Fj8x8ENOcknzRG8j8VGKr+dedWs6sdfdcu9cdiB9XtJPzrT1pjQbofLs7ayasNov
-	9BrS+HmmKVe7ILtAU65WNskgy+HldkazlZ+YkNWKYq5pQasOfwe6pmJjeGEB9yj7sDeTNJRjXeb
-	vbNk7IlNuF4=
-X-Received: by 2002:a17:907:2d0d:b0:c55:4ffb:cd9c with SMTP id a640c23a62f3a-c55f39a42ccmr84375866b.29.1797090925012;
+        bh=aOOtC2kiZNJdRTk34auplKZ/e+Pd4NIWitp59pciRuo=;
+        b=kzVPlBS+ru+63s6y2wkE2+M0yMLSCZffmy88ZsoAxReaHqNxvzJ3WwxqmQ/fNtPr3z
+         y1Ksji/s0wLao/iw/TYdCmNdlH1/YMppQiWshWvzuCTUxC/EOXENQERdihilpJVE2D04
+         kgpc6lG8C2aaIQuSZ/X6tGAap45s/ntGRqLxJNDYnxk8knlHfmQGs+XIe5Q202a6sDmG
+         FohqQKQuxyHzjd92Fl0JnqDPHwsxodt9b1Nmf/qU4nNaNMYM9eN/E4i6HcOvYdZMvgsy
+         IXmzLf0Il8osM3p8ESSbHgBbGw5Xka0eMuh9L0Jp9/rKWuS3RbYw/4hqMOwx96B7pQPY
+         0Rcw==
+X-Forwarded-Encrypted: i=1; AL+hErHpHJLiESz5NDOkuZgOuurJu3jdMDmO9b8374qOmrLqBZTxncKvcGNXOr5o2tGU7XWrwNmDzDk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFDKMDV5apocogDIRF9aB1iS7VSmLBjIiEMpHMtvS1iRDkmlXa
+	RARUYAh1bLR3z8P1idpWDauTVUGtJsIuZWeUuBllZkICL0qLnFgiTLGeJh3lW31TXw==
+X-Gm-Gg: AZFdTZfVIMpSdDhmTAaLKlkzL8ntVuv6xsEdsulxJ1W3V3kNGJz2ZcPID5CDZ0p9afI
+	TipK1hFwm6xYHNtJSZlemFzUekWnkzqiYSGB4vzuNpjOl5UzR18DRKscEwvfh4Jt0Cws47bUlYx
+	b7MbL0cpvd2+21axjnjXz99tdGAovn/i92ORs/bn0xg3Ud+cRy7pSzvrjwOqAiHmd75/jI8F1/l
+	vDgkImhsGTzETWSrdocUt3UgJHzPMnlZn7GLpCgQExa5NBswWehaaOkIy5bPRo0MZYPXtB7IKrS
+	BiVy+ju6TOKQ4/f9DZ7X8z1d0GqFxXWVpX2n1airAHsHuTXEwli9FdjkbA7n6QCHh7EaQcZYANw
+	SiP80xs4pq/qCy2SDpcCdDXNMMvKuoF/VQmC50rwcsHBm6J9HDX/wfy2rgAyQei3Kv3Mbnl7/Nz
+	EHoxGy2wqSeHLNuaQx55kUo7wvfNSzNF3Utz+TwI+2xBNk0cTud/bubExi+2bQmzNLoVi3AAshf
+	0aokkb4Cx+LsnjCcVfdEOrTxpXDuHZo5jrC1OO0hV/pGR5ozfpWmfjqyU41oTMuMOI0MhGuAeza
+	qbSfssfeZv9QbBVxf9FdXYxjGSX569zwMCi+caTOc0tub1xqIPTfTEeKM1lDQEIsX3SPcjpkAye
+	9Ipy1DG3HrfWV/bPuF2dbSpGq1xavSiERJxDc804B9PPF3rjC8BHoHlfmglmIZQo9kVIDb984wF
+	pjU3jRYTca1jmgHavHfhukYEp/Bi9zQW3qDE11/hhSPod/TZu2zNPZoQoeDzOTe+3XgCZB4biJj
+	GKeGobs2NDks1Utx4DCKlndBWZEkesyTOohPww5zCLiva9zh330V5Twa7jluhtpmWQEL0alYAYa
+	0xW9gGUGTt4=
+X-Received: by 2002:a17:907:1611:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c55f39af0fdmr81010766b.42.1797090925781;
         Sat, 12 Dec 2026 07:55:25 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc93f2sm200308866b.81.2026.12.12.07.55.24
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc93f2sm200308866b.81.2026.12.12.07.55.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:55:24 -0800 (PST)
+        Sat, 12 Dec 2026 07:55:25 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -95,9 +95,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Pawel Dembicki <paweldembicki@gmail.com>,
 	Joris Vaisvila <joey@tinyisr.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 1/2] net: dsa: tag_8021q: undo a partial VLAN add on the ports of a switch
-Date: Sat, 12 Dec 2026 16:55:22 +0100
-Message-ID: <20261212155523.2509590-2-julius@bairaktaris.de>
+Subject: [PATCH net-next v3 2/2] net: dsa: tag_8021q: clear the context when dsa_tag_8021q_register() fails
+Date: Sat, 12 Dec 2026 16:55:23 +0100
+Message-ID: <20261212155523.2509590-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212155523.2509590-1-julius@bairaktaris.de>
 References: <20261212155523.2509590-1-julius@bairaktaris.de>
@@ -112,137 +112,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dsa_switch_tag_8021q_vlan_add() walks the ports of a switch, adds the
-VLAN to the target user port and to every CPU and DSA port, and returns
-on the first error without undoing the ports already done. The caller
-treats the notification as failed and does not delete the VLAN, so a
-user port can keep a tag_8021q VLAN as its PVID without its CPU and DSA
-port entries, and an earlier CPU or DSA port keeps an entry and a
-reference nobody drops.
+dsa_tag_8021q_register() points ds->tag_8021q_ctx at the new context
+before it sets the ports up, and on a failure frees the context but
+leaves the pointer. dsa_switch_tag_8021q_vlan_add() and
+dsa_switch_tag_8021q_vlan_del() read a non-NULL ds->tag_8021q_ctx as
+"this switch uses tag_8021q", so a later tag_8021q VLAN notification
+walks the freed ctx->vlans and can add an entry to it.
 
-This happens when the second step fails after the first succeeded: a
-user port numbered below the CPU port, or a second CPU or DSA port.
-dsa_tag_8021q_register(), dsa_tag_8021q_bridge_join() and
-dsa_tag_8021q_bridge_leave() all add VLANs this way. On felix the
-standalone VLAN of a user port is a set of VCAP rules, which stay
-installed after felix falls back to its NPI tagger.
+felix keeps running after such a failure: when the change to
+ocelot-8021q fails, it stays on its NPI tagger. A bridge join or leave
+on an sja1105 or vsc73xx port in another tree then broadcasts a
+tag_8021q VLAN, which reaches the freed context through felix's CPU
+port.
 
-Add the VLAN to the CPU and DSA ports first and to the user port last,
-and on an error delete it from the CPU and DSA ports already done. The
-user port then gets the VLAN only once its CPU and DSA ports carry it,
-and a failure on a CPU or DSA port leaves the user port's VLANs and PVID
-as they were. Deleting the VLAN from the user port instead would not
-bring back its previous PVID on sja1105 and vsc73xx. Deletion now goes
-in the reverse order, user port first.
+The failure also leaves the ports set up before the failing one with
+their standalone VLAN on the user port, the CPU port and the conduit's
+RX filter. This also happens when sja1105, vsc73xx or mt7628 fail to
+set up tag_8021q at probe.
+
+Tear down the ports that were set up when one fails, and clear
+ds->tag_8021q_ctx before freeing the context. The failing port itself
+leaves nothing behind on this switch, since
+dsa_switch_tag_8021q_vlan_add() undoes its partial work. Free what is
+still in ctx->vlans: entries the rollback could not delete, because a
+deletion failed on this switch or the notification stopped at an earlier
+one.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v3:
-- Add the VLAN to the CPU and DSA ports first and to the user port
-  last, so that a failure no longer deletes it from the user port,
-  whose earlier PVID sja1105 and vsc73xx do not restore (Sashiko).
-  Deletion in the reverse order.
-- net-next instead of net, without the Fixes tag; rebased on
+- Message: the failing port leaves nothing behind on its own switch.
+- net-next instead of net, without the Fixes tags; rebased on
   82560a7ce5dd.
-v2: new. Sashiko's review and Willem de Bruijn's review of v1 found
-that the partial add of the failing port is not undone.
+v2:
+- The failing port's own partial add is undone by patch 1. The purge
+  in err_free stays for entries the rollback could not delete, and
+  its comment says so (Sashiko, Willem de Bruijn).
+- Name mt7628 among the drivers that set up tag_8021q at probe
+  (Sashiko).
 
 Reproduced in QEMU (x86_64, KASAN) with dsa_loop given the tag_8021q
-ops and a CPU-port tag_8021q_vlan_add() that fails once (test-only),
-on net-next 82560a7ce5dd with the series, 3 runs each: a failed
-tag_8021q register and a failed bridge join leave no VLAN added
-without a delete, and the failed join does not touch lan1, whose PVID
-stays its standalone VLAN 3072. On net without the series the join
-leaves VLAN 3088 as the PVID of lan1; with v2 that VLAN is deleted
-again and lan1 has no PVID left (one run each).
+ops, a change_tag_protocol that registers tag_8021q, a teardown that
+unregisters it while ds->tag_8021q_ctx is set, and a
+tag_8021q_vlan_add() that fails for port 2 (test-only): on net
+6902a2bb708 without the series, writing vsc73xx-8021q to dsa/tagging
+oopses with a KASAN general protection fault in
+dsa_switch_tag_8021q_vlan_del() before the write returns; on net-next
+82560a7ce5dd with the series the write fails with -EIO and the
+following rmmod is clean (3 runs).
 
- net/dsa/tag_8021q.c | 52 +++++++++++++++++++++++++++++----------------
- 1 file changed, 34 insertions(+), 18 deletions(-)
+ net/dsa/tag_8021q.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
-index f91646e60246..3db36dd73951 100644
+index 3db36dd73951..277ac34ba7d9 100644
 --- a/net/dsa/tag_8021q.c
 +++ b/net/dsa/tag_8021q.c
-@@ -207,13 +207,6 @@ static int dsa_port_do_tag_8021q_vlan_del(struct dsa_port *dp, u16 vid)
- 	return 0;
- }
- 
--static bool
--dsa_port_tag_8021q_vlan_match(struct dsa_port *dp,
--			      struct dsa_notifier_tag_8021q_vlan_info *info)
--{
--	return dsa_port_is_dsa(dp) || dsa_port_is_cpu(dp) || dp == info->dp;
--}
--
- int dsa_switch_tag_8021q_vlan_add(struct dsa_switch *ds,
- 				  struct dsa_notifier_tag_8021q_vlan_info *info)
- {
-@@ -228,22 +221,36 @@ int dsa_switch_tag_8021q_vlan_add(struct dsa_switch *ds,
- 	if (!ds->ops->tag_8021q_vlan_add || !ds->tag_8021q_ctx)
- 		return 0;
- 
-+	/* The CPU and DSA ports first and the user port last: the user port
-+	 * takes the VLAN as its PVID only once the path to the CPU carries
-+	 * it, so a failure never has to take the VLAN away from it again.
-+	 */
- 	dsa_switch_for_each_port(dp, ds) {
--		if (dsa_port_tag_8021q_vlan_match(dp, info)) {
--			u16 flags = 0;
--
--			if (dsa_port_is_user(dp))
--				flags |= BRIDGE_VLAN_INFO_UNTAGGED |
--					 BRIDGE_VLAN_INFO_PVID;
--
--			err = dsa_port_do_tag_8021q_vlan_add(dp, info->vid,
--							     flags);
-+		if (dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp)) {
-+			err = dsa_port_do_tag_8021q_vlan_add(dp, info->vid, 0);
- 			if (err)
--				return err;
-+				goto rollback;
+@@ -414,11 +414,17 @@ static int dsa_tag_8021q_setup(struct dsa_switch *ds)
+ 			dev_err(ds->dev,
+ 				"Failed to setup VLAN tagging for port %d: %pe\n",
+ 				port, ERR_PTR(err));
+-			return err;
++			goto rollback;
  		}
  	}
  
-+	if (info->dp->ds == ds) {
-+		struct dsa_port *user_dp = dsa_to_port(ds, info->dp->index);
-+
-+		err = dsa_port_do_tag_8021q_vlan_add(user_dp, info->vid,
-+						     BRIDGE_VLAN_INFO_UNTAGGED |
-+						     BRIDGE_VLAN_INFO_PVID);
-+		if (err)
-+			goto rollback;
-+	}
-+
  	return 0;
 +
 +rollback:
-+	dsa_switch_for_each_port_continue_reverse(dp, ds)
-+		if (dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))
-+			dsa_port_do_tag_8021q_vlan_del(dp, info->vid);
++	while (port-- > 0)
++		dsa_tag_8021q_port_teardown(ds, port);
 +
 +	return err;
  }
  
- int dsa_switch_tag_8021q_vlan_del(struct dsa_switch *ds,
-@@ -255,8 +262,17 @@ int dsa_switch_tag_8021q_vlan_del(struct dsa_switch *ds,
- 	if (!ds->ops->tag_8021q_vlan_del || !ds->tag_8021q_ctx)
- 		return 0;
+ static void dsa_tag_8021q_teardown(struct dsa_switch *ds)
+@@ -433,6 +439,7 @@ static void dsa_tag_8021q_teardown(struct dsa_switch *ds)
  
-+	/* The reverse order of dsa_switch_tag_8021q_vlan_add() */
-+	if (info->dp->ds == ds) {
-+		struct dsa_port *user_dp = dsa_to_port(ds, info->dp->index);
-+
-+		err = dsa_port_do_tag_8021q_vlan_del(user_dp, info->vid);
-+		if (err)
-+			return err;
+ int dsa_tag_8021q_register(struct dsa_switch *ds, __be16 proto)
+ {
++	struct dsa_tag_8021q_vlan *v, *n;
+ 	struct dsa_8021q_context *ctx;
+ 	int err;
+ 
+@@ -454,6 +461,13 @@ int dsa_tag_8021q_register(struct dsa_switch *ds, __be16 proto)
+ 	return 0;
+ 
+ err_free:
++	/* Entries the rollback could not delete */
++	list_for_each_entry_safe(v, n, &ctx->vlans, list) {
++		list_del(&v->list);
++		kfree(v);
 +	}
 +
- 	dsa_switch_for_each_port(dp, ds) {
--		if (dsa_port_tag_8021q_vlan_match(dp, info)) {
-+		if (dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp)) {
- 			err = dsa_port_do_tag_8021q_vlan_del(dp, info->vid);
- 			if (err)
- 				return err;
++	ds->tag_8021q_ctx = NULL;
+ 	kfree(ctx);
+ 	return err;
+ }
 -- 
 2.53.0
 
