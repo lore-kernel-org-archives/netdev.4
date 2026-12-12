@@ -1,88 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070542;
-	b=PkBM4m5L31sEgq43MSyk+m8SbEyLaU3i25FDp3qXsOjm+x1NjlXGcYx2I+hju2PIpbou
-	 QJKYTw8Ee+GcBewahz5zven7VbvR0DzmOYed545bDVV0ZneE0bEKcf+y2+hinDMO+lpdh
-	 lAaMXdMHATtusaCBAFhIjiGYGzksUx53gXkHtS7wHQSEYZIZVJsV9+ND6cmfvAf6wBKor
-	 EE0VuGje+n9ExwWR3rylowf24aoqEf5Z5sfVb3IHX4Al1cxgdeyTEM96/PW4qUzoVxsKL
-	 fSHXSGsNfGyeim84RhnrdUwiZnaXzXmmkgsIDeYBT0VdqUSabD5RfKdFpQxBtojHeYg==
+	t=1797070607;
+	b=sEGUI+f6Ic0ditToIio63ICQxdYmZSYsF26ZtTDNCLQvO9KlaumCz028qtrQDIGhpkMQ
+	 wB5XmQUR4cdFSaANp2977dmIc4DarLGvxh1ooeR6rr28DtIhrYG7aQaJeZjjaZ5+SpW5C
+	 qpUMDPohj5L5VS+TEgCO7lVDcObVF++yiu/XYc9fpx+0Hxm7PPjCgfxoJDen/gDJO3gyb
+	 AE8SSMfYkmPWUiTDFn/lOBTYCoATrKHXo5YHh/BFDT87e8qHU30UwTYC3TCroOp7oXoha
+	 fcU179hj4yiwECtxfZ/Yd2HZNXgjG/nq4JftuSD3A6yqK+UjoloN9wmA4F4qQfpZoUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
-	b=ylPRNsHERKvXdyc5GaYJDDGNepJ66JLtutlJjI2RcJVcEZC3pofOUKhAfCnNEjeX0ohP
-	 2rOe/j1mfjGapco+7UlXQppylzow3elso3WXn7vbX+lclFAGdx3w5lPXAtdRHyFio6M/5
-	 r5DjYgr5+iDSJK8JC1RCrrmHffOduE1Pmu3JkJL+d4gEBbg317WIxR+RcnUaHnpBqcAEb
-	 aPF3bWt0OqVXjHl0IF3Gj9k8zvur+m5dKqTkalQG8pVZib6LDNsLpgqLm5H50mVd4t74x
-	 zDu1mM4QhPMhBdGpnR+hPK+L+Z3rGgeXv65w9WqIu/kOqEMfB2KkhhzmEtJ+AeMV0Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070607;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=vnS2a44s0FohqWAdtenEvKUjhtY2KbRltsxhwRW5I6Y=;
+	b=U8PtpMdbKivbipd0OIJq22FaV+arDoAR57Fsf+RVrxzT7gxrrnD0izu5TmC+z/WphL7T
+	 wJ/Sdf+u4pm0AAHcAaRB3wFbO1ojF+XZk4GtcPjPOrQEBVe7COmkP/QKXP6iYQ/WS7614
+	 C+O8OlDJ+ySCOtjS1kZeHvuio67It3NHlZPn6zvE2Yx0VExUgXXTX70i9/ptVNglL2CfL
+	 /07BqlR9ShI+sqHZ0Rv8IMr3jkndgb/tb8QZBiPqg3h5w83hEIBnNzg+WGW50FLbIBWG7
+	 sBbta4bQ3BGeg+yvveGxrCGLeW58v6NF4ORYDI6fEWjuadNCYwBYgU3NlA+U7irkQdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=fUNbEos1;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=BU0QofIT;
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B71606A325
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B71606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B498606A31D;
+	Sat, 12 Dec 2026 10:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B498606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=fUNbEos1
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so15127025e9.2
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 02:15:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797070541; x=1797675341; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
-        b=fUNbEos1qsQte2jN03f0TpkFBWTl++eTEb2IJBYXdDwDkXfnPvGvgADpJ2yfWT/DLA
-         u10mHEiaaVT9kRRrY0DTu3KSfWniWn+zKwIZvAnS7/BBq7JWx5biOzQdUFHqhjmZQ3S5
-         BVm001Bbdh8pu401CRdMi7YWzeKpYRgBNSQlQMLCpYAdLAlx7MQFUocnbhQdBXYU7GMy
-         U60RXWRukoNfyfRAi5v9ZFir8c9urZ9OLCv2vGn8W2Lt/V/AO90B8dXinTCkKejH7lmR
-         XNN8I8a+VABqBDZ1rrQA1httQl443MW3w0o+Wt5ugmNACvvvyNDsz1Cca3tP2wS3101Y
-         1v8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070541; x=1797675341;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
-        b=tjmt1Wg1nfQ90RU+LNTzfH3PJ7iMvCU64hO5ddMqdnYG0ii7JD0rJd4JBvjw7zCboH
-         yuiKcV+wb+Zy1Yp8dFwvYD3y7QunLyD2l/guPZrsGAcwAF95Eqij13Ac1BDZQuH0vXY/
-         8BKncwag7nA+AEUo6s7wfn+m6s3DkREcVf4qAfNB4/rPjQ2/IH3Qq+unq3bauZZeU+0e
-         wAsxv49tfHtWKKQHNdjGtVPFun78GLXxGZKj8NzqzTsjsYfsbP5gkOzLMP7nEpuRnso8
-         Rw8plMxYGzay4ZxZNjFhI64O3HbAXTgiRVchF4WSgLWcLQcOwBaP6vqfx+NzjuhAkKLX
-         0ZFw==
-X-Forwarded-Encrypted: i=1; AL+hErEfuyuS1i1JvizAUcT5M84haNzuKm0R0OIrYVGoa3AANF61eejBSFFfa+mih3D43h6QqaVyFrM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tcZiNO65LjLxzAmd0usB19pnEJvLXoJ1zRN1PsmBSV85NqxUA
-	hK1Jhapc7ZIOtUO0TVwPKJ+2nlgXbON4UJ6WtuVZIoy3VmNxdiM06vOqzaD7/eQd2Rx9Yyc+npZ
-	vkbcatNY=
-X-Gm-Gg: AZFdTZcfq96eY9dXJCURNyeaVQPuj1Sa3UIja/RNFeTBbFOhDXeDDEA7xFNby4LG/dA
-	vBU5lnqm7dMZfLgYy84pTGxCOSfjx/B7XQFrT1QFojtsDwUOyQxfoUDh87kZnB3kJ69ldEKS3b3
-	qHvteGYF9e/DUVl6nYExbRarVHSqedfqpPEnUuh3MTL3b3w4n+UdlcoJtfybo84n0ChCc0tyUL3
-	MJTjUo9wE2DZ2DDZSUZpVs7puiNZFz/l+Z4VA1D8HpKonYJgwLK9fAIDeOAeUljOpxBq0utEYNS
-	Nkr6itsYri7xPzKommVnhDvyYHQvv9Xzx8HvWMYquc7+/Cs29h5eG9ZMADj/GoFSvKgWjFXlvHi
-	f7l6mPG+0xoBMsM4bhjInlS4x+t9mZwOI0ZY8c5vQtYasLmIAGd6R9XS74QjleWu5rMB55Uv766
-	835mZJs/TlB4m/fPuj3b/fYb7GtZkh/Hg3y75eXbHjuFMOhklVBRndJMh4wI8T9AXrdqu6zqOut
-	Ap7vhKCG4LOB6gUx1SS/KuyUUDp4A6BD4UvNf4dj2hpBKq/jvTZSuSV0+QXM8IASpSozumAi6+T
-	ccW0PGIMDU5+gjf9/NzEF2sla5wrGVMrh7dVLymYB1uHPAvmhve04etpNHA=
-X-Received: by 2002:a05:600c:310f:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bc368b27afmr11343625e9.31.1797070540606;
-        Sat, 12 Dec 2026 02:15:40 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm11643939f8f.22.2026.12.12.02.15.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 02:15:40 -0800 (PST)
-Message-ID: <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
-Date: Sat, 12 Dec 2026 12:15:39 +0200
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=BU0QofIT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=vn
+	S2a44s0FohqWAdtenEvKUjhtY2KbRltsxhwRW5I6Y=; b=BU0QofITCFiPe/S0Hm
+	JEL1a5QaQ7F05WzMUyj+rXlh85iL7rVwu7TtT+c3F8yWdieofI7kij8R3cELr7dv
+	YUVMfvcnAPiJpLeQxxOKxT62hWY1AhUhEBbNdzsfjF5U+erkMwi78fRuyrtvdGjb
+	LPpLRwIMUDAPvnytJ7LNBtw28=
+Received: from pbo.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PikvCgD33_faHh1rBfwJFQ--.17169S2;
+	Sat, 12 Dec 2026 18:15:55 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Jianbo Liu <jianbol@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH net] bonding: wait for an RCU grace period before freeing slave SA state
+Date: Sat, 12 Dec 2026 18:15:52 +0800
+Message-Id: <20261212101552.1371904-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,68 +66,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] netkit: Add software tx timestamping
-Content-Language: en-US, bg
-To: Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
- willemb@google.com
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- bpf@vger.kernel.org
-References: <20261212085133.146378-1-jiayuan.chen@linux.dev>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261212085133.146378-1-jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PikvCgD33_faHh1rBfwJFQ--.17169S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuryUuF1DWrW3Kr1fCw17Jrb_yoW5CFy5pF
+	4DCFyrGryDJw1xWw43WF4xuF98uw13Xay7uFZ8Ja4fuws8Zr9YvFnxWFyUZw15AFWUJr1a
+	qws8W390k3yDGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEAR63UUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlxzgaGsdHtzMDQAA32
 
-On 12/12/2026 10:51, Jiayuan Chen wrote:
-> veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
-> a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
-> SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
-> no other driver xmit is on that path. Same for the SND callback of BPF
-> tx timestamping. Traffic redirected to a NIC still gets one from the
-> NIC driver, since skb->sk survives the redirect.
-> 
-> Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
-> the BPF program runs, and report the capability via ethtool. Traffic
-> redirected to a NIC now gets two reports, one per device, same as veth
-> with a tc redirect.
-> 
-> Doing it only for NETKIT_PASS was considered too, to get one report per
-> packet, but a redirect with BPF_F_INGRESS would still get none then.
-> 
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
->   drivers/net/netkit.c | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-> index 82e608e733d9..f076ab63c82c 100644
-> --- a/drivers/net/netkit.c
-> +++ b/drivers/net/netkit.c
-> @@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
->   		     !pskb_may_pull(skb, ETH_HLEN) ||
->   		     skb_orphan_frags(skb, GFP_ATOMIC)))
->   		goto drop;
-> +	skb_tx_timestamp(skb);
->   	netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
->   			    nk->scrub);
->   	eth_skb_pkt_type(skb, peer);
-> @@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
->   
->   static const struct ethtool_ops netkit_ethtool_ops = {
->   	.get_drvinfo		= netkit_get_drvinfo,
-> +	.get_ts_info		= ethtool_op_get_ts_info,
->   };
->   
->   static int netkit_queue_create(struct net_device *dev,
+When failing over from an active slave, bond_ipsec_del_sa_all() should wait
+for an RCU grace period between unlinking offloaded SAs via
+xdo_dev_state_delete() and freeing the driver's SA state via
+xdo_dev_state_free().
 
-Do you have a concrete workload in mind with this or actual need for it?
-Note that skb_tx_timestamp() is not free, especially if CONFIG_NETWORK_PHY_TIMESTAMPING=y.
-But let's first establish for what purpose do you need it and also why measuring via ebpf
-wouldn't work for it.
+Currently, bond_ipsec_del_sa_all() calls xdo_dev_state_delete() and then
+immediately invokes xdo_dev_state_free() for each offloaded SA. Because
+xdo_dev_state_delete() only unlinks the driver's SA state from its lookup
+table while concurrent RX readers still look it up under rcu_read_lock()
+(for example mlx5 in ipsec->sadb), freeing the driver state without an
+intervening RCU grace period causes a slab use-after-free. The core xfrm
+device flush path fixed the same ordering in commit d4a171f1bcd6 ("xfrm:
+Wait for an RCU grace period before freeing device state").
 
+Move deleted SAs onto a temporary list in the first pass, call
+synchronize_rcu() once if any deleted SA requires xdo_dev_state_free(), and
+then restore the entries to bond->ipsec_list and free their driver state.
 
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified in QEMU on mainline v7.4-rc6.
+
+Fixes: ec13009472f4 ("bonding: implement xdo_dev_state_free and call it after deletion")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
+---
+ drivers/net/bonding/bond_main.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 042d7c75548f..9fe8d04d6825 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -598,7 +598,9 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 	struct net_device *bond_dev = bond->dev;
+ 	struct net_device *real_dev;
+ 	struct bond_ipsec *ipsec;
++	struct bond_ipsec *tmp;
+ 	struct slave *slave;
++	LIST_HEAD(pending);
+ 
+ 	slave = rtnl_dereference(bond->curr_active_slave);
+ 	real_dev = slave ? slave->dev : NULL;
+@@ -606,7 +608,7 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 		return;
+ 
+ 	mutex_lock(&bond->ipsec_lock);
+-	list_for_each_entry(ipsec, &bond->ipsec_list, list) {
++	list_for_each_entry_safe(ipsec, tmp, &bond->ipsec_list, list) {
+ 		if (!ipsec->xs->xso.real_dev)
+ 			continue;
+ 
+@@ -627,6 +629,18 @@ static void bond_ipsec_del_sa_all(struct bonding *bond)
+ 								    ipsec->xs);
+ 		spin_unlock_bh(&ipsec->xs->lock);
+ 
++		list_move(&ipsec->list, &pending);
++	}
++
++	/* xdo_dev_state_free() releases the driver's SA state, which is only
++	 * unlinked from the driver's lookup structures above.  Wait for the
++	 * readers that can still hold a pointer to it.
++	 */
++	if (!list_empty(&pending) && real_dev->xfrmdev_ops->xdo_dev_state_free)
++		synchronize_rcu();
++
++	list_for_each_entry_safe(ipsec, tmp, &pending, list) {
++		list_move(&ipsec->list, &bond->ipsec_list);
+ 		if (real_dev->xfrmdev_ops->xdo_dev_state_free)
+ 			real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev,
+ 								  ipsec->xs);
+-- 
+2.43.0
 
