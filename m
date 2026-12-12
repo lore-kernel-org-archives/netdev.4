@@ -1,60 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065612;
-	b=v0r994xeuRqz+seAQZ65mUursb5DWV2eOzNkryzk+fxOMBCMHyT6c/3wCWWTt7gAM0uO
-	 2WJx8zLyvM8+b0Dq1Z+Pf0ih+jM3R8abJkiqZIaU3G8pRs4ShqSjondzh1C6+/AbGL5m+
-	 pLrGd6lHFvZyNFlMpCWaV1pfVC0vtwoo3kL61Njgmh7TiU3XbdkqwaP2WOzAqGs3VB+18
-	 JaqP1QXkZST3Sg0g/1nLUC3ZCiGKAy5nGFVSpzQDiLBr+ZOELJY8y9ySdFoW+Bvc7b5Xm
-	 Td62NoyDJXmXRmuFRJU67aheZxeMZdZJaS95bskj4FYUTJ3BQg++fca+1/NLCD5Wyzw==
+	t=1797065755;
+	b=x+SAvN2tsIwsQIRs8Zkrl3OzesG1BBjh+xa0xoQxg4Wtpxn5MdhRYeZoNFz/9qlB9GnM
+	 ALv5QP5CzrftPGyJ1teyQ7VERYkk1xzljEnoAG9K40kOUrqhaDMbEF1vfiMG6Q+cHZQq2
+	 vagsHhnRW1H7nS4EkjgLeWmRfy8lKQBl+BWM3u7KgtR+e5WY92kBAdHhrDkgRSWI2Ys6i
+	 NWjy/Y/7Hfj9p9+lXY2+hFu9hWb9/6Ocbh2S0e5JDagnO18m2NzRr8O5pni4qtvX7KU3u
+	 EGEt09nLbMfLl0KOyiJs0IT57BokHMong3hwCg6olbcMxzMdhdIeER4upDfgiFRbvgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065612;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ULn0PJ6U28veoS4fR4gcmtzNGxp0KA3vjldcvjW51uo=;
-	b=PdSCxUfqSucSQy6nRNNKeKLGC+xNm87MUtzGO2qvD76N/G5+1stlab7b3a7cpMehZ6Jp
-	 oiyh8T7b1g/yb09CO3T0M6h4SuNTIhDhPiEiNyz0bg+JwNfxGTBJh41xKVGbOxEq6O/aH
-	 sI8C1ykEMxMGplx65DmnTE34SQ41ODWn7jD5+b8ciJX/3XpbVYSEocNq4fWHEPBfG+J7R
-	 +mqeaKjehll7HI+z0Z/9I9MCD+cLZ/jhpWcZaCN/+NcqCQ/80IBhV4I7yksHCXrctzVBC
-	 1GCIdk7zH4X/ln1uy3IXC7UQglWzmCICtIz02rbZzlSzAqrKQGaFsiXRxdw1WbkWocQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065755;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=DcUC7LS67hiKvo+6RL4RBHxikJIVpAsrcjslTbeVock=;
+	b=ZwlEa/35gsZQc0qPsdzKdNRGX9ZgvngAT2tzQPdia2o/03kDQGB9/KqRvGGXF030dEL5
+	 Llkc9/dlVgoVJVEJFjrNu/bRgOyCbWMEdGf/PAt0n4hu8Zk459oIcy8p61Uwrv0tmCV3o
+	 owgrTwUQfUKzL8GsORBI7ibDnhRMYnZI7DgfHEGbo36olS3wVfiGEVsBi4tqoctTGxZ39
+	 r5WLCSsNm6MD77Bz5evyd4fWiERpom/CcmhUhqWi9qReptK6YdisRCvQa/w9dliB2qdH8
+	 A+5kvJAHzpdb1Zp9xHjb20ijPkHjo5qx9sSLBFhd2OvqxjX0TbBgUoZBhaF57C+Qn5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSZYOA7V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=GuCZTZWo;
+	arc=none smtp.remote-ip=209.85.219.100
+Received: from mail-qv1-f100.google.com (mail-qv1-f100.google.com [209.85.219.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A78760A3807;
-	Sat, 12 Dec 2026 08:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C21E7606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 08:55:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C21E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSZYOA7V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859B01F01564;
-	Sat, 12 Dec 2026 08:53:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797065612;
-	bh=ULn0PJ6U28veoS4fR4gcmtzNGxp0KA3vjldcvjW51uo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PSZYOA7Vf2pkOnpTU4g/zdk2Xo/QuXNNGdlQjg+KM++QpDRjvaEpMlDIdImZEun9E
-	 wvNVnJLB7671jFXhiO9p36CtYmYcY5P5BzejZPLUBo7NodkZXton193n3EXsO5TsUM
-	 q8C+UnmIwPCckdHwa3Qt/wPJKTZX6XH+vbWsnkoxjmz8zEJec/6c3m2/rLilzksBWG
-	 V2lV20X+dgCZJIFvBT9l8KLUggOqJRfEGKfLmB6974MJEOSvP8R36FPg6b+I1PkqTS
-	 o+mL9Wv3X+roTBPEieomLhBRDCu9ErgOvjXqbJPbOXM6BPQv/dxZrn3D+QKAUvLurA
-	 iJckxs2TMO5tA==
-Subject: Re: [PATCH net-next v11 12/12] r8152: enable UPS for RTL8157 and
- RTL8159 QFN68
-From: netdev-bot+sashiko@kernel.org
-To: hsu.chih.kai@realtek.com
-Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
- nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
- edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
- mail@birger-koblitz.de
-Date: Sat, 12 Dec 2026 08:53:31 +0000
-Message-ID: <179706561103.3148.7511741310555430209@kernel.org>
-In-Reply-To: <20261208072343.2411-13-nic_swsd@realtek.com>
-References: <20261208072343.2411-13-nic_swsd@realtek.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=GuCZTZWo
+Received: by mail-qv1-f100.google.com with SMTP id 6a1803df08f44-9213922de73so31609176d6.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 00:55:54 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797065754; x=1797670554;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:dkim-signature:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DcUC7LS67hiKvo+6RL4RBHxikJIVpAsrcjslTbeVock=;
+        b=fh3CwKybsV0xkLKmxS+Idt7Fm3w3lDMihCLen4idMTeGVgdre9+DSU1c2EpcRBgUj4
+         1PU4qBItgCTN8GwuUDXEW+fTtc8X5vmWSymu4u4Pi0sa537rdRJWdYrbqgQgz0M7DUcp
+         AjGhNxF+RdHogZtnYQdtW25iwCwNS2d9ckgYA5VIUbrDMzgMYhqfh8OZkl6bz1tCDwC1
+         K4bkEPrjGLaDh3leZPjcBCbjCTW4Oc2tib0VBcdjzDz3NKVmyREq88z4iT+Z/C7JpqxY
+         ypjPKsuHPDV5tdYQeAtM0UuPFwsVZuQJVTzXaeL1kdeTlqG/CMBSct0iGNaq8fsDkgwe
+         42iA==
+X-Gm-Message-State: APuU4Z9ijl7vZ7gbeK4LoTbWu7RiHrh4i74j7Bze4g4Q/weZO1jhEwMM
+	e92p+gHICy0BbTOQNrTazNqFb32ArTGvOVaPEwiYW3Av3cxill8W4kwSxgj2ocfr4QNazubx1nc
+	nWaLFBd4DaroIk8YoKIMD9PTkj8gSIIjWOdAeUWIsR4+FeMAYnKGiMCRT9W9VO/T9BPJXtJvOyx
+	n2M3K3IjrMfMB8VYDDx6YGrdbynvc2bahuOoc05r/WuFH8vBNKDLsTDXpDHqArLaZ64EATZ6SI1
+	JlKzvPEhA==
+X-Gm-Gg: AZFdTZdisI5PjJweC8p6d97/8Zx5SOeNkOSNKNNpGi0NeyNfd3UCIIvsLYyV8fbNsLL
+	Rh7xXSCQi/+qxkGQQ8tm1VYeYMmnf0yGlgyOFJwigNxiu5j2OBZmWPeHgwl37P5zOdJgkSJtI9o
+	SdQfZzm8gviaQ1ZNVwt2Rhu3xm+GwRgsoGGmT2KjyT4JvrnRTaePo2F40YDGp/xaG/eRGSkaGa+
+	Bmqh4rt8Gcc9hlk50Khr9KIiJA49HFLj4NOLFzyWiLK8e7ku4xJfdL9ViEvnPcOg9FFp5TPD8RP
+	YzukvVKOBlCJYEPiasyQL6DedL+g35ff86wow2HaFdQgkSWceQ05wm1v1c3PezPAfsIA67n+jW7
+	gbqY4J8L9L188H81JKxYG4NqVsdi1+rPXU8XkoC8qwkCJcGvQ9QdIFzkpzg==
+X-Received: by 2002:a05:620a:1a0c:b0:949:f895:1845 with SMTP id af79cd13be357-94afdf4e21emr132811585a.74.1797065753672;
+        Sat, 12 Dec 2026 00:55:53 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 6a1803df08f44-923e3d223ccsm308346d6.3.2026.12.12.00.55.53
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 12 Dec 2026 00:55:53 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so2910997eec.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 00:55:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797065752; x=1797670552; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DcUC7LS67hiKvo+6RL4RBHxikJIVpAsrcjslTbeVock=;
+        b=GuCZTZWokm9M9Si0rvzbY5h7okZrMTTi9Ukq8vjFFdEYl8P3agFbm5nj+cg/JywXY1
+         QO0jVQDzBulaBfPTJyOfc8wq+hLoZ/i32jl+fmtnXg+cJk2NBjJ7LZfviokvUpV7+rvy
+         gQjN00URvYX+ilZmSCmkl0F4MvpS6WuQRi1Mw=
+X-Received: by 2002:a05:7300:b584:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389f6341b3bmr1375847eec.16.1797065752344;
+        Sat, 12 Dec 2026 00:55:52 -0800 (PST)
+X-Received: by 2002:a05:7300:b584:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389f6341b3bmr1375817eec.16.1797065751700;
+        Sat, 12 Dec 2026 00:55:51 -0800 (PST)
+Received: from H5-S1 ([192.19.203.250])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm5557193eec.26.2026.12.12.00.55.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:55:51 -0800 (PST)
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bhargava.marreddy@broadcom.com,
+	rahul-rg.gupta@broadcom.com,
+	vsrama-krishna.nemani@broadcom.com,
+	rajashekar.hudumula@broadcom.com,
+	dharmender.garg@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: [PATCH net-next 0/5] bnge: restructuring and enhancements
+Date: Sat, 12 Dec 2026 14:25:32 +0530
+Message-ID: <20261212085541.500764-1-vikas.gupta@broadcom.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,298 +117,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+Patches 1-2 change the resource reservation policy so that resources
+are reserved only at probe time not during open call thus the driver
+no longer reserves resources during ethtool operations
+(for example, ethtool -L), so these paths never request resources
+from firmware and cannot be starved mid-operation.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 2
+Patches 3-5 split open_core/close_core to handle OOM gracefully.
+open_core no longer fails on OOM — if a required allocation fails,
+the driver keeps running with the existing configuration.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks,
+Vikas
 
-- [Medium] The power-cut recovery in r8157_ups_en(tp, false) only runs
-  from runtime resume.
-- [Medium] On runtime resume of RTL_VER_16/RTL_VER_17_QFN68, if the
-  backup-restore poll in r8157_ups_en(tp, false) times out (20 ms) after…
-- [Medium] In the resume branch of rtl8157_runtime_enable(false),
-  r8153_queue_wake(tp, false) and rtl_runtime_suspend_enable(tp, false)…
-- [Medium] After a UPS power cut, r8157_ups_en(tp, false) polls only
-  USB_GPHY_CTRL.BACKUP_RESTRORE and then clears the USB version and…
-- [Low] r8157_ups_en() clears the USB firmware version through a fixed
-  register, `ocp_write_byte(tp, MCU_TYPE_USB, USB_FW_USB_VER /* 0xcfd7…
-- [Low] r8152: r8157_ups_en() duplicates BACKUP_RESTRORE poll helper
+Vikas Gupta (5):
+  bnge: rename bnge_napi to bnge_nq_info and bnapi to bnq
+  bnge: remove resource reservation from open
+  bnge: keep NQs across open and close
+  bnge: split bnge_open_core() into phases
+  bnge: add ethtool set_channels/get_channels support
 
---
-
-r8152: enable UPS for RTL8157 and RTL8159 QFN68
-
-This commit adds r8157_ups_en() and calls it from rtl8157_runtime_enable()
-so RTL8157 and RTL8159 QFN68 use UPS on runtime suspend and resume. It
-extends r8156_ups_flags() with per-speed EEE flags and the 5G/10G speed
-encodings. It also clears the USB firmware version register after a power
-cut so the USB patch gets reapplied.
-
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index 510f1947450a2..e36d22b70afbe 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-
-[ ... ]
-
-> @@ -4496,6 +4534,58 @@ static void r8156_ups_en(struct r8152 *tp, bool enable)
->  	}
->  }
->  
-> +static void r8157_ups_en(struct r8152 *tp, bool enable)
-> +{
-> +	u32 ocp_data;
-> +	int ret;
-> +
-> +	if (enable) {
-
-[ ... ]
-
-> +	} else {
-> +		ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT,
-> +				  UPS_EN | USP_PREWAKE);
-> +
-> +		ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_MISC_2,
-> +				  UPS_FORCE_PWR_DOWN);
-> +
-> +		ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
-> +		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-> +			return;
-> +
-> +		if (ocp_data & PCUT_STATUS) {
-> +			ret = read_poll_timeout(ocp_read_word, ocp_data,
-> +						test_bit(RTL8152_INACCESSIBLE,
-> +							 &tp->flags) ||
-> +						(ocp_data & BACKUP_RESTRORE),
-> +						200, 20000, false, tp,
-> +						MCU_TYPE_USB, USB_GPHY_CTRL);
-
-[Severity: Low]
-This open-codes the sequence that r8159_wait_backup_restore() already
-implements. Both read USB_MISC_0 and check PCUT_STATUS, then poll
-USB_GPHY_CTRL for BACKUP_RESTRORE every 200 us for up to 20 ms.
-
-The two copies have already drifted apart. This one uses
-read_poll_timeout() and stops early once RTL8152_INACCESSIBLE is set,
-then returns quietly. r8159_wait_backup_restore() uses
-poll_timeout_us() and never looks at RTL8152_INACCESSIBLE. As a
-result, r8157_init() can report "init failed, backup-restore timed
-out" in a case where r8157_ups_en() would just return silently.
-Which behaviour is the intended one?
-
-Could both r8157_init() and r8157_ups_en() use a single helper?
-r8157_ups_en() needs to know whether a power cut happened at all,
-because it only reapplies the firmware and PHY settings in that case.
-Today r8159_wait_backup_restore() returns 0 both when there was no
-power cut and when the restore finished. A shared helper would need
-to tell those two cases apart. It could return a positive value for
-"restored", or the PCUT_STATUS check could move into the callers.
-The RTL8152_INACCESSIBLE handling would then live in one place, and
-the two paths would stop diverging.
-
-[Severity: Medium]
-After a UPS power cut, this only waits for BACKUP_RESTRORE in
-USB_GPHY_CTRL. It then goes on to reapply the firmware and the PHY
-settings. Should it also call wait_autoload_done() here?
-
-The existing recovery in r8153b_ups_en() waits for autoload as soon as it
-sees PCUT_STATUS:
-
-drivers/net/usb/r8152.c:r8153b_ups_en() {
-    ...
-		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
-			if (wait_autoload_done(tp))
-				return;
-
-			tp->rtl_ops.hw_phy_cfg(tp);
-    ...
-}
-
-r8153c_ups_en() does the same. r8157_init() also calls
-wait_autoload_done() before r8159_wait_backup_restore(). By contrast,
-r8157_hw_phy_cfg() and r8159_hw_phy_cfg() only call
-r8156b_wait_loading_flash(), which checks GPHY_PATCH_DONE and not
-AUTOLOAD_DONE.
-
-r8156_ups_en() also skips this wait. However, r8156_ups_en() is only ever
-called with enable == false, so its recovery path has not been exercised
-after a real UPS power cut.
-
-The commit message says the power cut also clears the PLA patch and
-version. If autoload is still running when rtl8152_apply_firmware() and
-the PHY setup run, could the chip's own autoload overwrite what the driver
-just programmed?
-
-> +			if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-> +				return;
-> +
-> +			if (ret) {
-> +				rtl_set_inaccessible(tp);
-> +				dev_err(&tp->intf->dev,
-> +					"backup-restore timed out\n");
-> +				return;
-> +			}
-
-[Severity: Medium]
-If this poll times out during runtime resume, the device is marked
-inaccessible and the function returns without reconfiguring the PHY. Is
-there anything that recovers the interface after that?
-
-The call chain is:
-
-rtl8152_resume()
-  rtl8152_runtime_resume()
-    tp->rtl_ops.autosuspend_en(tp, false)
-      rtl8157_runtime_enable(tp, false)
-        r8157_ups_en(tp, false)
-          rtl_set_inaccessible(tp)
-
-rtl8152_runtime_resume() still returns 0, and rtl8152_resume() skips its
-reset for runtime resume:
-
-	if (!runtime_resume && test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-		usb_reset_device(tp->udev);
-
-Once RTL8152_INACCESSIBLE is set, the register accessors return early. That
-means the usb_queue_reset_device() path for register access failures is
-never reached either.
-
-The commit message acknowledges this ("During runtime resume the interface
-then stays unusable until a replug or an unrelated reset") and leaves the
-recovery to a follow-up series. Before this patch UPS was never enabled on
-these chips, so this dead end in runtime resume did not exist.
-
-Could the recovery land together with enabling UPS, instead of in a
-follow-up?
-
-> +
-> +			/* clear USB fw_ver_reg */
-> +			ocp_write_byte(tp, MCU_TYPE_USB, USB_FW_USB_VER, 0);
-
-[Severity: Low]
-This clears a fixed register (0xcfd7). However, rtl8152_fw_mac_apply()
-decides whether to skip the USB block by reading whatever register the
-firmware file names in fw_ver_reg:
-
-	fw_ver_reg = __le16_to_cpu(mac->fw_ver_reg);
-	if (fw_ver_reg && ocp_read_byte(tp, MCU_TYPE_USB, fw_ver_reg) >= mac->fw_ver_data) {
-
-For RTL_VER_16/17, rtl8152_is_fw_mac_ok() checks fw_reg, bp_ba_addr,
-bp_en_addr, bp_start and bp_num, but not fw_ver_reg. Nothing ties
-USB_FW_USB_VER to the register that is actually compared.
-
-If rtl_nic/rtl8157-1.fw or rtl_nic/rtl8159-1.fw keeps the USB version
-somewhere else, would the lost USB patch still be skipped, with 0 written
-to an unrelated USB MCU register?
-
-Could this clear use the fw_ver_reg from the parsed USB block instead? Or
-could rtl8152_is_fw_mac_ok() require fw_ver_reg == USB_FW_USB_VER for
-these chips?
-
-> +
-> +			tp->rtl_ops.hw_phy_cfg(tp);
-> +
-> +			rtl8152_set_speed(tp, tp->autoneg, tp->speed,
-> +					  tp->duplex, tp->advertising);
-> +		}
-> +	}
-> +}
-
-[ ... ]
-
-> @@ -4654,9 +4744,28 @@ static void rtl8157_runtime_enable(struct r8152 *tp, bool enable)
-
-[ ... ]
-
->  	} else {
->  		r8153_queue_wake(tp, false);
->  		rtl_runtime_suspend_enable(tp, false);
-> +
-> +		switch (tp->version) {
-> +		case RTL_VER_16:
-> +		case RTL_VER_17_QFN68:
-> +			r8157_ups_en(tp, false);
-> +			break;
-> +		default:
-> +			break;
-> +		}
-> +
-
-[Severity: Medium]
-In this resume branch, r8153_queue_wake() and rtl_runtime_suspend_enable()
-write several PLA registers: PLA_INDICATE_FALG, PLA_SUSPEND_FLAG,
-PLA_EXTRA_STATUS, PLA_CRWECR, PLA_CONFIG34 and the WoL registers. Only
-after that does r8157_ups_en(tp, false) clear UPS_EN, detect the power cut
-and wait for BACKUP_RESTRORE.
-
-Is this order intended? The other UPS capable chips disable UPS first:
-
-drivers/net/usb/r8152.c:rtl8153b_runtime_enable() {
-    ...
-	} else {
-		r8153b_ups_en(tp, false);
-		r8153_queue_wake(tp, false);
-		rtl_runtime_suspend_enable(tp, false);
-    ...
-}
-
-rtl8153c_runtime_enable() uses the same order.
-
-Suppose the restore after a power cut brings back the PLA state from
-before suspend. Could the suspend-time values (UPCOMING_RUNTIME_D3,
-LINK_OFF_WAKE_EN, WAKE_ANY) then override the resume settings? Could the
-user's saved_wolopts be lost?
-
-[ ... ]
-
-> @@ -9143,7 +9252,7 @@ static void r8157_init(struct r8152 *tp)
->  	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
->  
->  	r8157_power_cut_en(tp, false);
-> -	r8156_ups_en(tp, false);
-> +	r8157_ups_en(tp, false);
-
-[Severity: Medium]
-r8157_power_cut_en(tp, false) clears PCUT_STATUS just before this call:
-
-drivers/net/usb/r8152.c:r8157_power_cut_en() {
-    ...
-	} else {
-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_POWER_CUT, PWR_EN);
-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_MISC_0, PCUT_STATUS);
-    ...
-}
-
-So the "if (ocp_data & PCUT_STATUS)" branch in r8157_ups_en() can never
-run from r8157_init(). Does replacing r8156_ups_en() with r8157_ups_en()
-here change anything?
-
-UPS power cuts can now happen during runtime suspend on RTL_VER_16 and
-RTL_VER_17_QFN68. What happens if the USB core takes the reset_resume path
-after one?
-
-rtl8152_reset_resume()
-  r8157_init()             <- PCUT_STATUS cleared, USB_FW_USB_VER untouched
-  hw_phy_work
-    r8157_hw_phy_cfg() / r8159_hw_phy_cfg()
-      rtl8152_apply_firmware()
-        rtl8152_fw_mac_apply()  <- USB version looks current, block skipped
-
-Neither hw_phy_cfg variant clears USB_FW_USB_VER, and both clear
-PCUT_STATUS themselves. Would the USB MCU patch stay unapplied while the
-version register says it is installed? That is the failure the commit
-message describes.
-
-r8157_init() also calls r8159_wait_backup_restore() only for
-RTL_VER_17_QFN68 and RTL_VER_17_QFN100. On this path, does RTL_VER_16 skip
-the backup-restore wait that the commit message says RTL8157 now needs?
+ drivers/net/ethernet/broadcom/bnge/bnge.h     |   22 +-
+ .../net/ethernet/broadcom/bnge/bnge_auxr.c    |   21 +-
+ .../net/ethernet/broadcom/bnge/bnge_auxr.h    |    2 +-
+ .../net/ethernet/broadcom/bnge/bnge_core.c    |   46 +-
+ .../net/ethernet/broadcom/bnge/bnge_ethtool.c |   66 +-
+ .../ethernet/broadcom/bnge/bnge_hwrm_lib.c    |   47 +-
+ .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 1539 +++++++++--------
+ .../net/ethernet/broadcom/bnge/bnge_netdev.h  |   83 +-
+ .../net/ethernet/broadcom/bnge/bnge_resc.c    |  971 +++++------
+ .../net/ethernet/broadcom/bnge/bnge_resc.h    |   50 +-
+ .../net/ethernet/broadcom/bnge/bnge_rmem.c    |   46 +-
+ .../net/ethernet/broadcom/bnge/bnge_rmem.h    |    3 +-
+ .../net/ethernet/broadcom/bnge/bnge_txrx.c    |  128 +-
+ .../net/ethernet/broadcom/bnge/bnge_txrx.h    |    8 +-
+ .../net/ethernet/broadcom/bnge/bnge_vnic.c    |   54 +-
+ .../net/ethernet/broadcom/bnge/bnge_vnic.h    |    1 -
+ 16 files changed, 1655 insertions(+), 1432 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208072343.2411-1-nic_swsd%40realtek.com
+2.52.0
+
