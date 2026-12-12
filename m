@@ -1,86 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080734;
-	b=I10jla0mEt8ftxHnRbEE6r6frhYGFvnbTyH/xtM8ozXl/hWjWTKFw7iTwAu02Y0N5nmT
-	 d9IIXkf5/tL+bzoIyZ51l5NgFgO7lqrOGzyPAIqAuwYu5thIBrTsrh//DKxoEN6ExGfV9
-	 rWR2lKjY6N2OSyZoVYt50gNJbrbwUmlEGcxugak/rV3ziVl4mV8SIR9/cDz9oQYgkloZV
-	 6aHzw4tnNrbM9eAvqGV2oQ0GwZMkV0o6fJjIBeloq/a72gWFa2u2H+1CjIgKZEkyrzrHS
-	 w05u/3LluqAephfSiAbl68CziWZNlKtD8MX2T/9S6fc2bOuMEj/NI6OT0v9g83ck6IA==
+	t=1797081626;
+	b=yEfa6pZsbntPMMsyIPcB1c2bK5p64CsKgwhm5oTfF4GHQURAQOiOcCO2abn+mEzhyJvj
+	 RybobPemTd56izy8SE6hZ4kLrj3o10r3/aonmZfop68hRm9RYm8Q6Dkkd+hdjJg6LcC9e
+	 UH79yx1WJyDrp9kpS3nPNpJc2d9rVbWjtLTVibwbu5OfOpf5LvwVFmjdT1NumHL8A++DE
+	 0GO7dRl0jSIgslhrCwOMQJ41pqJde4s5CkbmTbDO5stBoKI+xhuEJ8LqrT9cnWYn6rO+V
+	 cIi49V1wy9rzgRTTAVAkjoOhdAOpAT1mKwa5ATJz//ADcAdD9gIe+w93qtWjl+egxWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:From:
-	 To:Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HyU4rC6W9FnF2aTO/R49Thd22fOong0S1eVI7AX/poo=;
-	b=hW0NJ2/AB/vQXsUKdG6XuLDSE0uEyt0mscofXk6yTBLBCqODbJlaUvRdunC5VbP5Gp97
-	 m9aajc2YQRtmoxPAd0jJokNvLg2EDg8wzP73m4P0ogkC9H7lKny05Hzz76vt0s0SmtOem
-	 awfTRjLx/8rYteSOzb+AiDlxqwoAwJ6evUg8P0Km5eooQgfwvYdj7rCFLdIFPLw6quSQH
-	 bc5oP4ajZ4eRRQskRr0hVmfVm1anY6+NWJOOqjI285CwHQhG6iGuaegsjZGZoRXVv1YMO
-	 XJ19Wna1onIYOQStOW4mPhcM9DKe4MIfNFaChgt+6KSFxtoGaYBeJfAKntL+dU2AnlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797081626;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Sn9EF2GCd2/li2C5oryGE58DwUwtzBu/mvB/SrU6YFU=;
+	b=JT+W7kT9gNpfc+kkW/w1fhxKSmThOpz5NVh4BJZjf54luykttVwZvVcy0stS/w27DQUD
+	 M9XcfKsGAkZMjQnEqja88NQfjY6qDpAM4vXoBnyMgaNZZkPUSwuZaXOh+teDCWP4DZS+J
+	 jnAuVKsSAnxJhzs8sWIcKNuuMnXj5YzbbMpBAQrg+mD7PTjb+SZiiSgS9SGy76nRX2tkk
+	 RLbrKA7jQbAMBt6rt42IREJCkdw3L7Yd5b3Ao1qFoCZoAWa5ea5IccnFerOKapzt/pl3/
+	 m4t50IqB/gdpNPM5XTIyOLSuV7+r932Kwf/HpJUcCS9AGfkI+YVeE3puvfdOeaL/m6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=cTlp0+h2;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XW0nG/QH";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F66E606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 13:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F66E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1523A606A31D;
+	Sat, 12 Dec 2026 13:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=cTlp0+h2
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso14239555e9.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 05:05:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797080727; x=1797685527; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
-         :from:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HyU4rC6W9FnF2aTO/R49Thd22fOong0S1eVI7AX/poo=;
-        b=cTlp0+h2jx3u2oS245SbCfGgTWqluABVVkGFlhQUlMtUWR8fL8wPTm1knX/OZdqzKy
-         eIYLkUugv7PQsmCETWlE90lpkwJnHgrZqUCwC/wvFQRwjt8LMDn9sM81+wfWZkXmhV0S
-         qZlv+NJNKiRb6+waT0GFTbskA0hfLk+cpTrWw2soruWta/5MHUjygrQy6NKbztyDbzKj
-         A3qcbQY4tF1CAduDD01lBWszh7XV8u0T0L4inHf3vlywfWn9pRNeKpNXmFl0dWplL2sL
-         x9PAzsHiX99bc6wG1GccF629bfaLOsWHAYbFV7R/teibbpc1zfYcNighzKQb5xNYqIjb
-         xiWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797080727; x=1797685527;
-        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
-         :from:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HyU4rC6W9FnF2aTO/R49Thd22fOong0S1eVI7AX/poo=;
-        b=g2fG7crtFCbDc7KbkWs24PUeD6Prq8MYNCcdAkGJJ5qLQSx/3y3IWW8x+taV1glp6H
-         V5UWlBC+V/BCd9XGvylIpNByrYLxT7Wk23innNR2CZH6RwWQjm8cW2lGmWGHTPbzVsEu
-         5ENJw8m3XjtmkA+qUyyPqSvsnOiT7i/h4O5alEgSpApnys85IJpSHw4GLm7UUUDWFPJ9
-         eIaZT4ntFht9Z7yMNJ+0IOccnz720pZF0xIve/+jY4d0KYNNuGp9oeYoNM1P+jzg+/RD
-         HViec9DvRq3RyS/92L8VJvAZV9Bj6QYInOvBaI5ei1SOpMsMOsZBuqCG3EAuUE9AMdWJ
-         lYbg==
-X-Forwarded-Encrypted: i=1; AL+hErGhdutUm0MvXqY+yzDL7ltXGX4AWfMV7vYDJacCLUUkvd5eNvH/W3iyig3HRDjB6wR4tYUUCPI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Kx3QB+9q9ywdHchBiloYZq9ePhOKpU6n1BRnGwpf+hjU5psP9
-	/LFXYfbDi01W1OTJHk9dsMpv9ocwCSacwq1X+kljbsG5oN2lYaYGUUBnH1dbdKNcoSc=
-X-Gm-Gg: AZFdTZecIWDuX/VadOa1g/euT1FmS16nHsOsDhsT/FYUIW6FlK9biz5LkSRg0MPZ3Qt
-	vG9ivDv8fR95cxQ+XNmce626/gsR3vrllOWcT24XaZi2232vCWmPmKcHIuaXwQfTbsEsWlE5Vl9
-	edPn7ocLYQVSuhb2oYTmra67eYcWWZ16t73OFyBgmo6+Pc/2ijDzXBf+oFldeArrEf0lot5E/+9
-	IUbOVZC1XdGbyQnRzDhFggJ4YmSkkibSDNp6oXaZXb2FCaChnGYRHZORN/C9PpfT4f8zSuYqD0T
-	S55PqLtI/UIOyf24g9cJeNQA/o1PeGvGkQnFx0iijFvsEOEakpOtqaMyWxzSKs9nCXMhnWIXlP5
-	GQCoxE7ayJ6lvNHzSJqtnfSXmULP52ELI04f5B2ojRGGNWPM+apKHoWULKnqyiJNOay/FYDZA5x
-	G3mWR8qTzXx2Y1QMcokP/iTU3+F6dKJOZ/onCN1Jx1VqrIfCbT0UgMbmuZ0VMOSxaOZRWIdhEFk
-	+tXKq5PnEGRSGxbP7nwepDzzDK/Dl9y3fyNEewWcnnOWYx59EzSX2K6BwqXF6XU6XTy+vEMdeyo
-	rme3/Pk6SdKTEodTAct3TpsU08AHHQwAAS1E3xHBZm2ZFqhJCmhxtf81dJMV
-X-Received: by 2002:a05:600c:4f83:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bc368d900amr17798425e9.28.1797080726694;
-        Sat, 12 Dec 2026 05:05:26 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d8dacsm111119315e9.15.2026.12.12.05.05.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 05:05:26 -0800 (PST)
-Message-ID: <ae4fe65c-5c7f-4165-934a-93243ed16d7b@blackwall.org>
-Date: Sat, 12 Dec 2026 15:05:25 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XW0nG/QH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8918D1F01564;
+	Sat, 12 Dec 2026 13:20:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797081625;
+	bh=Sn9EF2GCd2/li2C5oryGE58DwUwtzBu/mvB/SrU6YFU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XW0nG/QH3AjPKvlx6illfw4dGA9kOp1JnBUjsIPOA8kWP0s+ZSF4vbcqW1XVJyS8z
+	 Z/Vbs/Tou3j1qOcNsMy7zP6kJGnb059QPIzgz4HyDpEsVc+B2CebQ8a2AagtAYbTRg
+	 bkf8vHR+jFROU5dkTiUxPE3xjMWdsDg4Wr8CmxNl+JVPSwWxiE4CjQU/me7JzPZNML
+	 utiN674fydcCtVS9d7Kxo/8ZFVh9bNyoCAQ85xWUQZnhTS7MMcjXUm+m8ASZg9FLwz
+	 WU5tIx1UUQt2Y3K1sjikv/oOSWcmMQFziKn/koJUViywqn/jm2j5jUk4QCAAQRRKrO
+	 DhIQ2Lc0P+91Q==
+Subject:
+ Re: [PATCH net] hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
+From: netdev-bot+sashiko@kernel.org
+To: pointerliu@126.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 12 Dec 2026 13:20:24 +0000
+Message-ID: <179708162402.3148.11220909681408291923@kernel.org>
+In-Reply-To: <20261208130836.3872274-1-pointerliu@126.com>
+References: <20261208130836.3872274-1-pointerliu@126.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,63 +64,196 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 02/15] net: track XDP activity through the
- installed program
-Content-Language: en-US, bg
-From: Nikolay Aleksandrov <razor@blackwall.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-References: <20261211123044.4037985-1-razor@blackwall.org>
- <20261211123044.4037985-3-razor@blackwall.org>
- <DNI7Q9JEWZ0N.2N99E4SQKRC0C@gmail.com>
- <d531f323-f2b3-4f7a-8fc8-579b433bb745@blackwall.org>
-In-Reply-To: <d531f323-f2b3-4f7a-8fc8-579b433bb745@blackwall.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 12/12/2026 00:00, Nikolay Aleksandrov wrote:
-> On 11/12/2026 23:14, Alexei Starovoitov wrote:
->> On Fri, Dec 11, 2026 at 04:30 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->>> A later patch installs a wrapper program in the driver or in
->>> dev->xdp_prog, while the legacy program stays in dev->xdp_state. Use
->>
->> This conflicts with Jakub's
->> commit f564749b3b26 ("net: record XDP programs propagated to lower devices")
->> in net-next. There netif_xdp_propagate() does this for a bond slave:
->>
->>    dev_xdp_set_prog(dev, XDP_MODE_DRV, bpf->prog);
->>
->> So the wrapper of the bond becomes the legacy prog of the slave.
->> The query in patch 10 will report it with prog ID 0.
->>
->> Also dev_xdp_attach() in net-next refuses generic XDP on non-Ethernet
->> devices.
-> 
-> Thanks, both are in net-next but not yet in bpf next which this is
-> based on. I'll rebase on top of them. The lower will register the
-> shared wrapper entry in the dispatcher and won't report a propagated
-> wrapper as a legacy prog and the eth check moves into dev_xdp_validate
-> so multi links get it too.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-I resolved 2 out of the 3 conflicts, but there is one that just needs net-next.
-The series conflicts textually with Jakub's XDP propagate changes in net-next
-(63e4bfec2cd7, 390095fe5405, f564749b3b26), 1 hunk in net/core/dev.c.
-bpf-next will only see those commits after 7.5-rc1. I can rebase after rc1, or
-the conflict can be resolved at merge time (to resolve: take net-next's side
-and replace the static dev_xdp_install signature after dev_xdp_prog_id with
-the 2 line int dev_xdp_validate signature from this set).
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-I cannot simply retarget the set to net-next because it uses bpf_mprog_defer_sync
-(32b66b94c86f) which is only in bpf-next, to avoid a synchronize_rcu() under rtnl
-on every chain change. Dropping it would mean either that synchronize_rcu or
-open coding the same deferral in xdp.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Cheers,
-  Nik
+- [High] The patch does not close the duplicate-completion use-after-free
+  that its commit message describes.
+- [Medium] The patch does not make an "early" completion safe, which the
+  commit message lists as a trigger.
 
+--
+
+hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
+
+This patch changes netvsc_dma_map() to build the dma_range array in a
+local variable. On dma_mapping_error() it unwinds the entries that were
+already mapped, and it only publishes packet->dma_range once every entry
+is mapped. It also changes netvsc_dma_unmap() to claim and clear
+packet->dma_range with xchg(), so that a duplicate or early RNDIS
+completion will not unmap and free the array twice.
+
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..f90845472cd0d 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -1007,20 +1007,22 @@ static void netvsc_copy_to_send_buf(struct netvsc_device *net_device,
+>  void netvsc_dma_unmap(struct hv_device *hv_dev,
+>  		      struct hv_netvsc_packet *packet)
+>  {
+> +	struct hv_dma_range *dma_range;
+>  	int i;
+>  
+>  	if (!hv_is_isolation_supported())
+>  		return;
+>  
+> -	if (!packet->dma_range)
+> +	dma_range = xchg(&packet->dma_range, NULL);
+> +	if (!dma_range)
+>  		return;
+
+[Severity: High]
+Does this close the duplicate completion use-after-free that the commit
+message describes? The xchg() protects the dma_range pointer. It only
+does so while the struct rndis_request that embeds the hv_netvsc_packet
+is still allocated.
+
+rndis_filter_receive_response() looks up the request under
+dev->request_lock. It then drops the lock without unlinking or claiming
+the request:
+
+drivers/net/hyperv/rndis_filter.c:rndis_filter_receive_response() {
+    ...
+	spin_lock_irqsave(&dev->request_lock, flags);
+	list_for_each_entry(request, &dev->req_list, list_ent) {
+		...
+		if (request->request_msg.msg.init_req.req_id == *req_id) {
+			found = true;
+			break;
+		}
+	}
+	spin_unlock_irqrestore(&dev->request_lock, flags);
+
+	if (found) {
+		...
+			memcpy(&request->response_msg, resp, ...);
+		...
+		netvsc_dma_unmap(((struct net_device_context *)
+			netdev_priv(ndev))->device_ctx, &request->pkt);
+		complete(&request->wait_event);
+    ...
+}
+
+After the first completion, the waiter wakes up and calls
+put_rndis_request(), which does list_del() and then kfree(req). Examples
+of such waiters are __rndis_filter_set_packet_filter() and
+rndis_filter_query_device().
+
+If the host sends two responses with the same req_id, can the following
+happen?
+
+NAPI (CPU0)                          waiter (CPU1)
+rndis_filter_receive_response()
+  complete(&request->wait_event)
+                                     wait_for_completion() returns
+rndis_filter_receive_response()
+  finds request under request_lock
+  spin_unlock_irqrestore()
+                                     put_rndis_request()
+                                       list_del(&req->list_ent)
+                                       kfree(req)
+  memcpy(&request->response_msg, ...)
+  netvsc_dma_unmap(..., &request->pkt)
+    xchg(&packet->dma_range, NULL)
+  complete(&request->wait_event)
+
+If so, the memcpy() writes host data into the freed object, and the
+xchg() both reads and writes freed memory. If the slab object has been
+reused, the xchg() could return a garbage pointer that is then passed to
+dma_unmap_single() and kfree(). The last complete() would also run on a
+freed completion.
+
+The commit message names the root cause: rndis_filter_receive_response()
+does not unlink the request. That code is unchanged by this patch.
+
+Could the request be claimed inside the request_lock critical section
+instead, for example with list_del_init() or a completed flag checked
+under the lock? A duplicate response would then never find it, and the
+xchg() would no longer be needed.
+
+[ ... ]
+
+> @@ -1065,18 +1067,25 @@ static int netvsc_dma_map(struct hv_device *hv_dev,
+>  		dma = dma_map_single(&hv_dev->device, src, len,
+>  				     DMA_TO_DEVICE);
+>  		if (dma_mapping_error(&hv_dev->device, dma)) {
+> -			kfree(packet->dma_range);
+> +			while (--i >= 0)
+> +				dma_unmap_single(&hv_dev->device,
+> +						 dma_range[i].dma,
+> +						 dma_range[i].mapping_size,
+> +						 DMA_TO_DEVICE);
+> +			kfree(dma_range);
+>  			return -ENOMEM;
+>  		}
+>  
+>  		/* pb[].offset and pb[].len are not changed during dma mapping
+>  		 * and so not reassign.
+>  		 */
+> -		packet->dma_range[i].dma = dma;
+> -		packet->dma_range[i].mapping_size = len;
+> +		dma_range[i].dma = dma;
+> +		dma_range[i].mapping_size = len;
+>  		pb[i].pfn = dma >> HV_HYP_PAGE_SHIFT;
+>  	}
+>  
+> +	packet->dma_range = dma_range;
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Is an early completion safe with this ordering? For RNDIS control
+requests, get_rndis_request() adds the request to dev->req_list before
+rndis_filter_send_request()->netvsc_send()->netvsc_send_pkt() maps it.
+The NAPI response path can therefore find the request at any point
+while it is being mapped.
+
+netvsc_send_pkt() clears the field with a plain store:
+
+	packet->dma_range = NULL;
+	if (packet->page_buf_cnt) {
+		...
+		ret = netvsc_dma_map(ndev_ctx->device_ctx, packet, pb);
+		...
+		ret = vmbus_sendpacket_mpb_desc(out_channel, ...);
+
+netvsc_dma_map() now publishes the array with another plain store at
+the end. Meanwhile netvsc_dma_unmap() uses xchg() from NAPI on another
+CPU.
+
+Suppose a response for the predictable req_id arrives before the
+publish. The xchg() returns NULL, the unmap is skipped, and complete()
+is called. The sender then publishes dma_range and wait_for_completion()
+returns immediately. put_rndis_request() then frees the request while
+pkt.dma_range is still set.
+
+netvsc_send_tx_complete() only calls netvsc_dma_unmap() when skb is
+non-NULL, so nothing else unmaps control packets. Does this leak the
+SWIOTLB slots and the hv_dma_range array?
+
+Now suppose the response arrives after the publish but before
+vmbus_sendpacket_mpb_desc(). NAPI unmaps and releases the bounce-buffer
+slots, and the sender then gives the host PFNs for slots that are
+already freed. Can another mapping reuse those slots at that point?
+
+Separately, one side accesses the field with xchg() and the other side
+uses plain stores, with no WRITE_ONCE() or smp_store_release(). Would
+KCSAN report this? Is anything stopping the compiler from reordering the
+dma_range[i] stores past the publish?
+
+Would it help to keep the request unreachable by the response path until
+it has been mapped and sent? Serializing the publish against the lookup
+under request_lock should also close this window.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208130836.3872274-1-pointerliu%40126.com
