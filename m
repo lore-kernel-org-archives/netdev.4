@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078935;
-	b=3y+Z7VxR3Nv4Gizih0Jg/Kwx0ubwJSmyQs5wbrBgPjgJEAcC1ZEJM+BRQg11NG3zcfvE
-	 aUn21GJ/TDAayENAgv9qSnguQCYlJLKXTgmvoNCVt1Vf22mmWKqh2UsudVpZTnDz6FYqK
-	 Au6FxlvOhw/wtTXY0xuDdrt/ov7wZoY2PSoZnTIFw4zqUwh19STwDv+ylxBBPDlSy1rQJ
-	 WEYfXZ/jA+DhvfoU/Qv5HtBuF8gsyXg112Gwr7+4jfluU1r9Klb7WWf3u23tJwCn63c/0
-	 oYUZ/wWZEYd5R9P0tGFnWPA2+Dlf/faeaEz42waMg1QOS4Qpmm/tED5gthKTFFhkExA==
+	t=1797078995;
+	b=LZvEJ/FC/EqYeGo4vsZ0GfDEuh94IzR36COAoDf2z9p1oJ9Qymb22lV23vPXWzeB4tDg
+	 Vre3PJrsmVGBEJA7CRZlr3CEpbqiA0/PZ9Ta9YLuLn2/4B03hUrCNrN99hm3U6iLqIOvi
+	 eKklRIIVjyFYflJPmXdfv7donMp+p0+jzR+SS7e2GY08F+QrkDk2rYGDPt8opKbuwXvaz
+	 P1c060uM/jxqRKcwiuu4zW7H6TWB0gbD/8G97vkK9AcunK2WPJY9fFGk4LDljJJ+anmJ9
+	 TTGItBRXLSH5dkD7071xFC+LIVdpE9b/WOLZlU4hzRPphD76i28HOT3KNRf8wFKH76A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=j1HWdfFXDKcrXmCXveMOvO1TBiWBmYU90+Ij7QueLWg=;
-	b=DcUuyl2TQl86DaCqB6i8yI9NzCd4M+sBkXfjg6mggyBNOQudkmNHH+8bw7LbtA/i301u
-	 t9+SHm5JLHVsUAMTmKBk1+1LyzNG8Xpe3AlCXcmF9MqNQkSQTG1NEYb7YvgIS+ly845Xt
-	 aDeNWJ4i7Ugs5nuPEZzGjwT9eRdunkltcmiWQPHuBmZl5yVtLO3bkjDaJmnTUTVsgP43E
-	 ypUZL8BiEtXtEbag4atYdCWrd0tBubknjq7jv20Nmw+ZeeSbJOhRWL/pp/b4jYlTqIex7
-	 1Pqm2y/pzq+EZJcxfFHL7x5qoeJ14kt+RFZoGfLQ/WbAK8YCbgdK+PjLsfO84S4jw/A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
+	 Date:Message-ID;
+	bh=ecqy7fKguHd/xck9dGyo4w7TY2Ah2DoY1/nU8+hL42w=;
+	b=FyxLlwUS2ZdSGN+b2QoCVmaWQtI198u0PTQBw5SQJ04qOVSAfm/6vYRpDqRdkOz6+zlw
+	 Uc/aEVCOE5p4d4QO1r5PYgpLJOd3+6FcJYs54Z0to2HbzKktr8cVaA2iVEeQIpbIw+SZW
+	 qCxIobMn74vAJu/SCAV+89idFpt4mWMsC7g9gLZfRmF4QqIp7X3pNk0sef6bZ22R87VvT
+	 d/7zacm+lBKVUBHEJmjT5X3iwPtgibufF+L0tQOIbuPMTVfyL8EHNhKsTe6usbyiLUOG8
+	 ryF1cHVFxhLpYl11yzJqzgIZBifDL1hqDZyd2yT2X5aFAFH5CiHT5bC69AWvIbQLjxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iyaLigCz;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ai9ljB/d";
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17161606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 12:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17161606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EE3606A325
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 12:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EE3606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iyaLigCz
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso941974a91.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 04:35:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ai9ljB/d
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso797180b3a.3
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 04:36:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797078934; x=1797683734; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797078994; x=1797683794; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j1HWdfFXDKcrXmCXveMOvO1TBiWBmYU90+Ij7QueLWg=;
-        b=iyaLigCzaO1yWcMRkVUfHwgSnOaGr3PiQGS9Pj/5R4ifl3bAZIKyEr/aEALd+GH1wV
-         p+uR7ika7Zii9PC7i69Xbw61V7eaMNO/VSQQrYD2FOhLA8eWpT+/mNCCU+pvanAuRUXw
-         rA+VASHDVDJBYFkP/jWvhGZi4EYtggAIfJnb5Cz7m5lplFW4JNvyOYOA5zY/tusl5BJs
-         yjxv+nnllLhDjX9KurJ8sQGZ2BIT3uZYVK6Q87LadlpLej4yUVIwekuu+JXXzKVv9rjK
-         LiVsQAQ3X1uuwG3f3twI5jMlok3k+lcvi+7gnR6QDh5GPvAiM+95gA4eMUbz/4Qrs2Pz
-         6vMA==
+        bh=ecqy7fKguHd/xck9dGyo4w7TY2Ah2DoY1/nU8+hL42w=;
+        b=ai9ljB/d6KchK2aKcXanftwM4D7roNvqKSExiKdiJRw4xBEtqagp2xyLWgg+6Zf2Pa
+         uqmjoyyARwaox0MUg1GwMvQMGyyMI6S3Zsxx/S0pi7lwsVMHwu/ZjFseYgKNFZ5KFZ8r
+         pLMXs8eBEGobdcKws6Go7bIADvXixXqNO8HBrXCmNvQVW2/+9bfZf+glUWsLw2AWVxpC
+         fZ2a90YgILfVbtCv/PAYZdQee+BTjU/RUDtKtKodLa9hmYdAtzIuIJTt0xjKd321Jcoi
+         qweBkslZrs12Qpw2OJ+aS265TCm4XmHl7JPshixBzVJAOuolmVX89ZGNHYD+mrebER9W
+         +7dA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797078934; x=1797683734;
+        d=1e100.net; s=20260707; t=1797078994; x=1797683794;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j1HWdfFXDKcrXmCXveMOvO1TBiWBmYU90+Ij7QueLWg=;
-        b=IKgDc88nvrapvi0sSAvjF6Rrj1iV9okRgLoo7L5L+T8Lz+i79GboQyTWJ8ET7Z/wxH
-         kXG0Xk2HOgwx4UymJXq2UffvIcH5DPMS9jqYv8qXdMd1/KCPt7VzjwFzt540wBzlbFG0
-         Uo5mNoPh75sxxU1msemDJrV6EUAcQ2AeTKNF/3CyPcy+bWnm5BDGseoCcTUArNOjx7oF
-         2FOcTDJKohldjb3iBTC0lUC2V8pbZdTTH2qQbo4L+1ixSnlm8Hw3fdEaAxJTvFnkLXY2
-         nPIBvR0ySmOboPe6k9vhKjmNN6YdZ48HBUuVgGS4VEnNa54QE2L0CWgB8rZPaIrUX0de
-         z8JA==
-X-Forwarded-Encrypted: i=1; AL+hErH4AGvu+T6bzk2axSnd+5P/2lKs7gS3qpbrdkh/KDgbarQRNarCZvb5AFPmlu9ON0eKcNBvqN0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKynmporC4Cfs8+Ev7nvqrO94HLbUPz7LFyKGC9BXdqgs/Zkt+
-	UZ+G9Jj9xLg5ZlIuxBxfEh8epDhdG5J0+6pvwF3k1dBzcKMbdhWcLH8b
-X-Gm-Gg: AZFdTZfwNS7a8tVc6mnDz8utplMD3O+iacsqog08WcQIi/909xd5mgWyo+l7w/e1HCW
-	QsR+tsSjJDCy+Mw3DDrLsXcB7OTD2xW32DRv0bagsBSw9g1Q0F5azkrOmrDdGnHsFEBm+cs2GO2
-	K8Jn5hjpUkWsooIIFWOp7Di++qHc1ywQMj3tsDCQyU2SP/+29D7XuUHCq2qvb0Y2ZOWG065wQOi
-	wPpB0SXnQqoabELB9A6S9Wy9IaKEZghckqt4GrgZ8sfjk5VyBzR23f8a3ZkdKAi0eOOJS3RP9CD
-	Tn9Dsn1NqGYzC+LnYjwcLpLPmvBHNqo529NLhTnuBqwBF23GQvz/Iv1BwmRB76rEFFQdxTIFCkD
-	Q0Qu67vrLFFpACYXbc2rcUjiHV+lrdu7xzjC3h5OtF3kV73BxFdEekngf9+CqBnh7NSCL5iSiCA
-	ohh7ZoQaLi83CmZGMQsenDjHR9/pfRN/R7x12hU1AtwH/6fdRm4PowE1XKTCCk6V9VJTjOg/gcX
-	BeqoBd2Z306R1TFvYG/1nNwnBeuNzjPFgkHwQo3NwoDMwJhxz24/LX2QkWdALlZFQrFlGhidg3g
-	Zu//q6hbbPseHaRVWbYPf/vMUjFCuamhLU7IeVTSfkmi5+fbWMXZQbin2yyqwbc=
-X-Received: by 2002:a17:90b:37c3:b0:3ac:b2e6:3181 with SMTP id 98e67ed59e1d1-3b8ea02ca6emr548445a91.37.1797078934397;
-        Sat, 12 Dec 2026 04:35:34 -0800 (PST)
+        bh=ecqy7fKguHd/xck9dGyo4w7TY2Ah2DoY1/nU8+hL42w=;
+        b=wPCGF88/S3oc5nbN93DwG+FZGHBvcOMRzcZZiKSs6lGkfXQE0dSRAmYh1fs0FLcmD3
+         3q1yAcifmwClg4PGGBMHUMWM7GUP8cNmrnSJ+pGly4PQcWLpjSbk/wJWgLOCDThk6ilM
+         +Ho/E9XdONDvMcNmI0aHIT/k2Mom/Theu6GBQ9UIo4FSO6vflg0iG9TLytXMVKFPRTcc
+         6KqTSLibRbgvHb79Gn4Y8ROFwSojyXohblIPeBCGtYqSDcPPDuOEjTzvrt/lsbwLRTuU
+         Oamn4yDzwHMDJtcqr3BL0xuENSINn+VAKXxbzMGiZ3UvgSnNPUZzxVZETSAUNuF73Vc7
+         /Tfw==
+X-Gm-Message-State: AB4q+uFTjV8hrKuROoXlloVsHmoe4zKwS/1Q/cf2gUKxEha6RYzg+OpB
+	e5+O3l5Zrw8j5mjxG8Xqp7bVtsNs2xx6qI98NwzPU4I3mkFC9FTos4wFoY9royFm
+X-Gm-Gg: AZFdTZdx594MYKxeKvYzEIX+lQN5ZEzSQo3dw29E6KeEXbITY+/t9AeLtLX93gJODbA
+	WB8Y3onSqslI8oDW48gSoHM9PSebZe75e7gWoZRZA7NIhBkKTb9lAzFSWYlipje6KeHP/PqMVyF
+	xQY6IEDiFOc0DDGKUgtvUUw28SBncrNLXxHBBkKQU6q1rpkefYaj6IIy4y82jpNnhCGxLeG2EI/
+	iSkf5fnLuCEJFTkU3bp+s81Z2IBWNznjwXRIaGyvCYo5RL2VK49wM85oYwqS2fKBCVRALT9g/ie
+	paWLO2boJrU9fESk5w6+dZmxCYIQTmfyrjI4j5hnWDIABKmo/bwLQ0dktmDoZ1VB435XAnDXrd8
+	9S18vdwQUjXkL1D8a/rWPRcEtHzLWa72qTbxHMI2iFC6XaBTDaNAkcVu6LBC/jpaehbLaUgBkQJ
+	Wf674BlpllHmrWVJbisUmb3/ceOlwcFhTYVMN9xc1Dk021F5kXtXYBAV/WDYmrfNkVWZbfA2HTB
+	opjLUxPywaNfILZvHvatjhO8kBh7qVxRg8nSWZFv+bvmmM4PaYcvQhOflrYX7ZSK3byYS+4M+1Z
+	vmyOPNs1bTsDCdEj82meh7j1qwSemsdJc6t0ddu8
+X-Received: by 2002:a17:90b:3c0a:b0:3b8:adaf:db02 with SMTP id 98e67ed59e1d1-3b8e04025c0mr1033442a91.6.1797078994032;
+        Sat, 12 Dec 2026 04:36:34 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc43a4b3sm4716242a91.4.2026.12.12.04.35.31
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc431b44sm4793484a91.4.2026.12.12.04.36.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:35:34 -0800 (PST)
-Subject: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
+        Sat, 12 Dec 2026 04:36:33 -0800 (PST)
+Subject: [PATCH net] net: dsa: qca8k: hide multicast addresses from "bridge
+ fdb show"
 From: Alex Guo <alexguo1023@gmail.com>
-To: Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 12 Dec 2026 12:35:28 +0000
-Message-ID: <179707892888.2591688.1855358136182186576@gmail.com>
+To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 12 Dec 2026 12:36:28 +0000
+Message-ID: <179707898833.2592380.187092426537116975@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,40 +93,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 
-The NETC switch keeps FDB and MDB entries in the same hardware FDB
-table: netc_port_mdb_add() simply calls netc_port_fdb_add().
-netc_port_fdb_dump() walks the table for the port and reports every
-entry it finds to the DSA dump callback, so groups added with "bridge
-mdb add" (or by snooping) show up in "bridge fdb show" as static FDB
-entries of the port.
+qca8k_port_mdb_add() loads multicast groups into the same ATU table that
+holds the unicast FDB entries, with the port set in the entry's port
+mask. qca8k_port_fdb_dump() walks the ATU with a NEXT search filtered
+only by port and reports every entry it finds through the FDB dump
+callback, without looking at the address type.
 
-Skip multicast addresses in the dump, as done for sja1105 and in commit
-d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
-The skipped entries still count against the loop limit.
+As a result, every MDB group on a qca8k user port, added with "bridge
+mdb add" or by IGMP/MLD snooping, shows up in "bridge fdb show" as a
+static FDB entry of that port. Running "bridge fdb del" on such an
+address goes to qca8k_port_fdb_del() and can remove the MDB entry from
+the hardware.
 
-Fixes: 46d6407692c8 ("net: dsa: netc: add FDB, STP, MTU, port setup and host flooding support")
+Skip multicast addresses in the FDB dump, as the b53 and mv88e6xxx
+drivers do and as done for sja1105 in
+commit 02c652f54650 ("net: dsa: sja1105: hide all multicast addresses from
+"bridge fdb show"").
+
+Fixes: ba8f870dfa63 ("net: dsa: qca8k: add support for mdb_add/del")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
 
     Evidence that the bug can trigger:
-    - "bridge fdb show" -> dsa_user_fdb_dump() net/dsa/user.c:560 ->
-      .port_fdb_dump (drivers/net/dsa/netc/netc_main.c:2412) ->
-      netc_port_fdb_dump() :1642 -> ntmp_fdbt_search_port_entry() :1665 ->
-      cb() :1676 for every hit, with no address class check.
-    - "bridge mdb add" -> .port_mdb_add netc_port_mdb_add() :1693-1697 ->
-      netc_port_fdb_add() -> netc_port_set_fdb_entry() stores the group in the
-      same table with port bitmap BIT(port) (:644, :693-694).
-    - The search matches the port bitmap (drivers/net/ethernet/freescale/enetc/
-      ntmp.c:790-792), so a group with this port as member is returned and
-      reported. Normal user (CAP_NET_ADMIN) action, wrong output.
-    - The check is written as "if (!multicast) { cb(); }" instead of
-      "continue" so the loop guard counter (++cnt) still runs for every entry.
+      bridge fdb show -> dsa_user_fdb_dump() (net/dsa/user.c:560)
+      -> dsa_port_fdb_dump() (:573) -> .port_fdb_dump
+      (drivers/net/dsa/qca/qca8k-8xxx.c:2054) -> qca8k_port_fdb_dump()
+      (drivers/net/dsa/qca/qca8k-common.c:839) -> cb() for every entry (:853).
+      MDB entries come from qca8k_port_mdb_add() (:862-875) ->
+      qca8k_fdb_search_and_insert() (:246-277), which ORs BIT(port) into the
+      port mask of an ATU entry; qca8k_fdb_next() (:200-211) only filters by
+      port, so those entries are returned. The DSA core does not filter
+      multicast addresses either.
+      Trigger: any MDB entry on a qca8k user port (bridge mdb add, or
+      multicast snooping), then "bridge fdb show". Wrong output; "bridge fdb
+      del" on the shown address can remove the MDB entry.
+    
+      The added include of <linux/etherdevice.h> provides
+      is_multicast_ether_addr(); the file did not include it directly.
     
     Similar fixes:
-    - 02c652f54650 net: dsa: sja1105: hide all multicast addresses from "bridge
-      fdb show" - the seed; same shared FDB/MDB table, same fix.
-    - d42bce414d1c net: dsa: b53: skip multicast entries for fdb_dump() - same
-      fix with is_multicast_ether_addr() before the callback.
+      02c652f54650 net: dsa: sja1105: hide all multicast addresses from "bridge fdb show"
+        - same bug in another DSA driver with a shared FDB/MDB table; fixed by
+          skipping multicast addresses in .port_fdb_dump.
+      b53_fdb_copy() (drivers/net/dsa/b53/b53_common.c:2236) and
+      mv88e6xxx_port_db_dump_fid() (drivers/net/dsa/mv88e6xxx/chip.c:2939)
+      skip non-unicast addresses the same way.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -134,31 +145,33 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/net/dsa/netc/netc_main.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/net/dsa/qca/qca8k-common.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/net/dsa/netc/netc_main.c b/drivers/net/dsa/netc/netc_main.c
-index 1225ff8153d4..6097a6ec2193 100644
---- a/drivers/net/dsa/netc/netc_main.c
-+++ b/drivers/net/dsa/netc/netc_main.c
-@@ -1673,9 +1673,14 @@ static int netc_port_fdb_dump(struct dsa_switch *ds, int port,
- 		if (vid >= NETC_VLAN_UNAWARE_PVID(ds->max_num_bridges))
- 			vid = 0;
+diff --git a/drivers/net/dsa/qca/qca8k-common.c b/drivers/net/dsa/qca/qca8k-common.c
+index ab978cc8367f..26367699ec42 100644
+--- a/drivers/net/dsa/qca/qca8k-common.c
++++ b/drivers/net/dsa/qca/qca8k-common.c
+@@ -6,6 +6,7 @@
+  * Copyright (c) 2016 John Crispin <john@phrozen.org>
+  */
  
--		err = cb(keye->mac_addr, vid, is_static, data);
--		if (err)
--			break;
-+		/* The FDB table is shared by FDB and MDB entries, but
-+		 * "bridge fdb show" only wants to see unicast addresses.
++#include <linux/etherdevice.h>
+ #include <linux/netdevice.h>
+ #include <net/dsa.h>
+ #include <linux/if_bridge.h>
+@@ -849,6 +850,11 @@ int qca8k_port_fdb_dump(struct dsa_switch *ds, int port,
+ 	while (cnt-- && !qca8k_fdb_next(priv, &_fdb, port)) {
+ 		if (!_fdb.aging)
+ 			break;
++		/* The ATU is shared by FDB and MDB entries, "bridge fdb show"
++		 * only wants to see unicast addresses
 +		 */
-+		if (!is_multicast_ether_addr(keye->mac_addr)) {
-+			err = cb(keye->mac_addr, vid, is_static, data);
-+			if (err)
-+				break;
-+		}
- 
- 		/* To prevent hardware malfunctions from causing an
- 		 * infinite loop.
++		if (is_multicast_ether_addr(_fdb.mac))
++			continue;
+ 		is_static = (_fdb.aging == QCA8K_ATU_STATUS_STATIC);
+ 		ret = cb(_fdb.mac, _fdb.vid, is_static, data);
+ 		if (ret)
 -- 
 2.43.0
 
