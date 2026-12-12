@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099181;
-	b=NVKothNPr2UXUCe3mP2xkLcYe/stCF2RLB8Pws39DDLQQwcGrtM0+II6o/4rfzu4tgaQ
-	 uc0Y9gj6dyKMsGYgJRotkW4sGb/wW61BwTd8P/nWVZrD2BIWFyPV4JQxzvsNK2a/5STd4
-	 hk25AFGko1mSECzFczI7LmhiyADSwTN0gt3pDQI2XWJ3UogDZrN4o5JXOz2wxno/+N8Pm
-	 agouE885lFi8JhZLHKW2G3p37NiVrSiAIvAdDWvd1sYw6bjNP9bAX1T6B7AAMlkWWvlwH
-	 vvtNx/lc0l5vGR2AIZPig49o/XIm9yX0OmYQbqlnIy3C+ivJHtwSRQgINR57jD8tfeQ==
+	t=1797099182;
+	b=rToV1f20QOmEwpfRgjVBWOjrKnCmXzob8D/bpCQuswHAPnWEZSGjPI+n3CwSpYLKE1ys
+	 UrynfC8fL4uut4mE6oT3IofLzJw8oKnlB0fbKcvEGbGmNuOmrF+GOCJ0ynYhC/sQC/Qz9
+	 8PIWcoQQz1KxK+ptSKq2XmQ3QhglWgMkIkR9lg/JrIDMzrtv86dnX+LK8SAjdmr1H6V/M
+	 9QgodH09BmIUhZ/TQ6eLrokj0TfgOiVSg5GrOYQMXQQMsc5PHmCiSIUc9P/sMb6DONiWy
+	 vzxRKGV6MYlOhJORxtwlUtsPhEocSXNV5qF8eSNzDmNJ+QOh4CyPPR7F8h/01glpK5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ND2ao/LZIbcSwLzFJ67k2lUVWV81h2ZORt/ZhRiTerI=;
-	b=v1cp+O45bHVmDGMiHQsCtoqEeMgq9qAK8ZW7tR8WGFfMls52DeStUA8kV2SLDD55k6hK
-	 LcXF2ym17EKT7ZGxmuOobxj9NpYpbYAEv0tYVNJLVy4lTm5vwh6NB1Y+gQ2BH0xpVjKsB
-	 A1WL7msCB8hb7sKUOGqYf4VT3p02p5W/mehEsHYNPgxFEOzEs08ALJ7ASBU3JZRGZRXh6
-	 hqcMMyPhiIcHRTzbc3nXBhi3VCet448zlbBLaEb3O1joUWCwiVIDE0tLNEAEJIssnrHTW
-	 Lp2NPXkoeL3r5kKEDlvfH0qdL5fZSuVxwA3ggRNHr0BqsiA2Wu/bfgy2fDTK55cX+Yg==
+	bh=ncxAqTSbGni9085EIbytMEJ4d+BgBlxrPBZlsDOAlrQ=;
+	b=PxjUdWUKsIXlzZgvmGRtiyb7J7X6wy19aQwMw+GBOA/Lf8ZsPk4CkbCYrcUTeYREz59y
+	 PJKLUbPeZZykJcS310PJgpTDlGDf7Hut2tpkZCg/qMDbqFn+ZyKNhiTB3272BeMqirwh7
+	 nV2F13ffqblx2mSsXTXmwigciqxjI46Nwv0DM/hLPKsnkLExeZnObtesSsDd9wwWLddCn
+	 19XRrrKlHkwEykfIxpogO90q2kDjB4BUG1F+GciPyXejibYUDE3LZC/k6yD0gFqUHX0wO
+	 kEE6Fb4AffVWW5OSrUmFU8Zl22v9Ub0Oh6Kzq1ApUurHhnp1bbL7ph01X6bkQlO5SyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m51AFd/x";
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tobZPEkY;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AA9606A32E
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01AA9606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFD1606A329
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BFD1606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m51AFd/x
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso15596745e9.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:13:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tobZPEkY
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492690dd5daso1455773f8f.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 10:13:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797099179; x=1797703979; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797099181; x=1797703981; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ND2ao/LZIbcSwLzFJ67k2lUVWV81h2ZORt/ZhRiTerI=;
-        b=m51AFd/xSIPJJjH9A3RPFasw6WPUWnOw7L0IC/RfK+Io0pb7kdgGVIg5rzX4Pf3tA6
-         GDYtFr+3RildRWERNCINqZL2Rm/H5DDXTatrmxykPH7yM1/JGRcoK2xIaV2Iadbt3pPt
-         a+8vndq/uHOEHDIxfW95hCbCgLYiN7CEEsKy/oGtkPWPixny0eos4RE97LswbeWq/VWF
-         4JRCvKqHSkthWThvY1beGlHIydPM8LXrRq8TD+TaAVPkZJWKDJuZVCB63re8T7FzO3sh
-         4NgvesBxoZL6+/i4Sc380lH6iNS9xnuy8d8NGrsYu63v6pdlWK/bYjWI+j84YiB1RP6y
-         g+ew==
+        bh=ncxAqTSbGni9085EIbytMEJ4d+BgBlxrPBZlsDOAlrQ=;
+        b=tobZPEkYUjjTjISg75okPOKD+XxtdNrSiLmPXB7dWpgMscZu6pPAGUHZwr8r0uyAdO
+         7PIPuWJRpP4M3ZwccZIT5EW0dn/mbjJiJ5qugtO3ZvC7KN1svn5NR9CByHhK7edcETL6
+         KXztLY3riU3zDLxcCCfNMKnFOHH5pURcqmEUEDUe+AzH1mPuzYiv33J4L3nz1SCYYLqi
+         RlOJ4mdLPK2NQNdTXqDsjggyrb+/0Jc76Rge4v8vEAlSG7kS77bgefEuGCHJ65tHsyaD
+         jntKy+PS+cnIc6BLtGO1u5ps79U8iVjGDEn0C9EOYbleqHYZZVumN8eFCxa/G6cK4JV4
+         Pe/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099179; x=1797703979;
+        d=1e100.net; s=20260707; t=1797099181; x=1797703981;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ND2ao/LZIbcSwLzFJ67k2lUVWV81h2ZORt/ZhRiTerI=;
-        b=Zan9rGvhLjeGtJY0i+Z/x6dNHfyjgtg1TmbAgIu0nXJ1SDiEJha213203OoeseXHFe
-         x74LimUv+CgagspnYiKS5wndgd7eSDVhTKhdBEF5ws/VEIwiFk85ylIBX6KjUwBPoNAp
-         GCc2Wrf75xdemA55SeLWelj2Yy59ydKEwWYmVx4veQJEiqGxwBvqJhRnJgJDxaO45Lh9
-         pFGBCGY9DGX8DoGwFXVJkjxPaWzqoy0DHw3qPL/AXh4QuhU7JJmu4wulKqg1IpUP0mTC
-         aROHiViorFQO4tUrWeTbhIXU0WuqTC5a4QfQ8Xn6jFxqQhv8ta8ZZVlq29yNeW2/yJAX
-         hm3A==
-X-Forwarded-Encrypted: i=1; AL+hErE+0ifHDL2nK7qcdVkaXusnmG+rMMBHgNbxi+XLm11Krk9HX8upTytPbC4t+R90cogfzImDRMk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LoagRhzJC5VWZ4ZA6tImwOapEoP9JCKBaeTG0EBp4pTttZpPk
-	0aQWTg8hI+o/rLNh4UxDSPma9WxeOtsResTauXVfONZJs9WBZsXIOhPA
-X-Gm-Gg: AZFdTZdTQav484P0vR++VBSl50HfT1NmjLdlR2gWHKErD54Mm5fU/ltltUNgFUT9yLn
-	hdWs2w0J0OKe4434Le57y7evHcFELX2gZcF7yY2Q75HxnP4/ovMa5MpFqNoefoSwwhgWhavA0u+
-	QWjwUm8k/dTOXZ8nF7qdpO4ZTywdWKla8vllUcWCl/qyfk05pXAMT61KayfnMzeQzxeTNjZPoSX
-	bjTsD5dOlOrLDjC+HuyT+kQbxkLbeTFT6BCu8B66ss52hn9cPsTI6tclF5bM0ZOlosvb1e5oDeN
-	zADb9G8QCxYpPfKumGDg33lSwi8YhasRX0ETgsVB1ctp10Qhxu3b7Aa30gS4KwTR9qCV9usQxfF
-	/k8QFNx7Vu+VQhq41KsRwIbZqVpLGNgqd0lUeApx+W+iUyO535yTaknartXOPi0nRcRlSNaFyL0
-	u8VwIzGY/O+uscgmwbgUDcOdj6YaZzZ2iq/RLNeFt6VwYFqtVmoevsTrAZ39jKOuTCwlqZ+Q/UH
-	nzA/ziKPiggLlpiHPze2wq3n29BAYy2SQPk2zJeNpsVtWYjI988kpXC7aF0nRHFnVZPncNjflXk
-	IE+ti5rbrK+Nk8oG8hR3x6aIyGCMH2/nbMzH+IiqqzyC4akK4gufchJsK8EEu6PGj4kv7es962X
-	biNIu9xlK+972POi+w3AriHZKrQcly3OM6/ginRjhPtQ4bj+zp6ND3dg=
-X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id 5b1f17b1804b1-4bc88d50af8mr651445e9.17.1797099179148;
-        Sat, 12 Dec 2026 10:12:59 -0800 (PST)
+        bh=ncxAqTSbGni9085EIbytMEJ4d+BgBlxrPBZlsDOAlrQ=;
+        b=UNvcuBOCfQhBzk7Omu5bmnes9bGa9w5kaSdvnDQkRwaK8lt2hhvGs7+lFafNFyvVV8
+         U+KcwskPYaKSus9IqxGDShUtVpIgrUNeXiCH2wWqCIQPA9LBM6TP7ls7qkSPexajv5oW
+         t1LPO5i3MNxLO7IClPomGpRWefwqOnvJfAbCXz3lqb6xiR88g8cH0lSa4kzBfh8ZYh++
+         HRxXryoFGQcTlcT3i28f9aOGB5wH0E1+/RcaZt+ZgbV0VK8irOVrlYU1Fv+Px3m//4aT
+         hOWbRIXXq8PGn6J/czQxz4kzYXdnzMfU98emTFmeRRQ1RoWdRg7vXxNFWWo3PbUJDsMb
+         1f4w==
+X-Forwarded-Encrypted: i=1; AL+hErGVL0iBEMyuodDnuCXzn+nheyiThU6VRt/t0Hvekp+Ae/BJ3ofGSOV7vW3Q2gSew+7zsnNrWno=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKxoQQ/2o24BRLbtVI9RZbaR+/LhbA1IpNEVNCxBivGFYklyZl
+	WIz/KTQy30wHPT4HcVv3DyQ0JAXwbhbtOh0+5rrO8REy+o0cm1a12urS
+X-Gm-Gg: AZFdTZdH2ux3BpGi0DgPJo84Mo1CZmYm5wFCv3FVPPDxqJuSk8eOUbBrSvo/tw/Ulqs
+	JF5vQBGr13JrhmVvP8N+KCWg6mqMOd85mSf+8TlrYqag/YMded1cPXiPq4HPrqpXF18gANRVPdZ
+	q2dAfaiXVfe0yJ/j2M+EaH+aXfv92e4X9ZL5byRvAm9S+qIhaGf0cuE4CMlYUdDWTFGrOFzS5P9
+	lCcsoyBT5RBrwC7Ltuyb8ubJYdQXKaBiqroT7zdJjXF6eFQPvmQYbyTgBRgJcZXyr3tataCMGkD
+	F0fEYRdv8WE0bj8lDKJRSHSXZLYl9JxfZbyHpujHAaiiHkJlH4cnZLwN1J+xeNn+xSIeQ30ypfe
+	nhzduGfQyo2lscxjLnaXPvEmF9TGOWEo+lu3LUz859vPCEGyhW43tOJnmKP8rvZNGiHlV4xv/Iy
+	TWStby3uk/4TsdQkbL3CBCxzmz/S+X3Ab3OLkWb6g6XsadsYWzU+L3D4s6RmOR33V+DXUfXlj00
+	64cvsqEcIZY5PAphiRxfXypf0vqj8H41I4U9FVR0zpr9pXkn82wMmPBKf+mQZgoLOS0Gspytvsi
+	MFwHrEWH53Am11y0aCeRl0Zt7Xi1cfo15Fx58+rwY/NFW742QfFLJRqwhu3npzaQHg4gvD1Ubo2
+	ogOY+8xT7PW4AF4Na++aO2fnyEggL96dekg==
+X-Received: by 2002:a05:6000:2c0a:b0:48e:3bc4:a367 with SMTP id ffacd0b85a97d-4e558ccabefmr2351768f8f.33.1797099180822;
+        Sat, 12 Dec 2026 10:13:00 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm13921394f8f.22.2026.12.12.10.12.58
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm13921394f8f.22.2026.12.12.10.12.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:12:58 -0800 (PST)
+        Sat, 12 Dec 2026 10:13:00 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Russell King <linux@armlinux.org.uk>,
 	Andrew Lunn <andrew@lunn.ch>,
@@ -90,11 +90,10 @@ To: Russell King <linux@armlinux.org.uk>,
 	Vladimir Oltean <vladimir.oltean@nxp.com>,
 	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
 	netdev@vger.kernel.org
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: [PATCH net 1/2] net: phylink: prevent PCS polling from restarting during stop
-Date: Sat, 12 Dec 2026 19:12:38 +0100
-Message-ID: <20261212181250.1371335-2-ansuelsmth@gmail.com>
+Cc: Christian Marangi <ansuelsmth@gmail.com>
+Subject: [PATCH net 2/2] net: phylink: honor the disable state during link replay
+Date: Sat, 12 Dec 2026 19:12:39 +0100
+Message-ID: <20261212181250.1371335-3-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261212181250.1371335-1-ansuelsmth@gmail.com>
 References: <20261212181250.1371335-1-ansuelsmth@gmail.com>
@@ -109,52 +108,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Link replay can leave force_major_config set when another disable bit
-prevents resolve from being queued.
+When another disable bit remains set, phylink_replay_link_end() can
+leave force_major_config pending without scheduling resolve. Work
+already queued can consume the flag while resolution is disabled, or
+the flag can survive MAC WoL resume and trigger a second configuration.
 
-If phylink_stop() runs before resolve consumes the force_major_config
-flag, a resolve pass during stop can re-arm link_poll for a polling PCS
-after the timer has been deleted. The timer can then outlive the phylink
-instance.
+Use the same disable-state check for link resolution and forced
+configuration. Keep replay pending while the SFP link is disabled so
+the resolve queued by SFP link-up can apply it.
 
-Clear the pending force flag under state_mutex to synchronize with any
-major configuration already in progress. Delete link_poll after
-disabling resolve so the worker cannot re-arm it after deletion and
-flush resolve again to complete any work queued by a timer callback racing
-with resolve disablement.
+Clear pending replay on MAC WoL suspend and skip new requests while
+suspended, since resume already reconfigures the MAC and PCS.
 
 Fixes: 96969b132bf1 ("net: phylink: introduce helpers for replaying link callbacks")
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- drivers/net/phy/phylink.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/phy/phylink.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index e885da1c2831..de47facca843 100644
+index de47facca843..27afaeafc61b 100644
 --- a/drivers/net/phy/phylink.c
 +++ b/drivers/net/phy/phylink.c
-@@ -2703,13 +2703,19 @@ void phylink_stop(struct phylink *pl)
- 		sfp_upstream_stop(pl->sfp_bus);
- 	if (pl->phydev)
- 		phy_stop(pl->phydev);
--	timer_delete_sync(&pl->link_poll);
- 	if (pl->link_irq) {
- 		free_irq(pl->link_irq, pl);
- 		pl->link_irq = 0;
- 	}
+@@ -1624,6 +1624,7 @@ static void phylink_resolve(struct work_struct *w)
+ 	bool retrigger = false;
+ 	struct phy_device *phy;
+ 	bool cur_link_state;
++	bool disabled;
  
-+	/* Synchronize with any major config already in progress */
-+	mutex_lock(&pl->state_mutex);
-+	pl->force_major_config = false;
-+	mutex_unlock(&pl->state_mutex);
+ 	mutex_lock(&pl->phydev_mutex);
+ 	phy = pl->phydev;
+@@ -1632,7 +1633,8 @@ static void phylink_resolve(struct work_struct *w)
+ 	mutex_lock(&pl->state_mutex);
+ 	cur_link_state = phylink_link_is_up(pl);
+ 
+-	if (pl->phylink_disable_state) {
++	disabled = pl->phylink_disable_state;
++	if (disabled) {
+ 		pl->link_failed = false;
+ 		link_state = pl->link_config;
+ 		link_state.link = false;
+@@ -1701,7 +1703,7 @@ static void phylink_resolve(struct work_struct *w)
+ 		phylink_apply_manual_flow(pl, &link_state);
+ 
+ 	if ((mac_config && link_state.interface != pl->link_config.interface) ||
+-	    pl->force_major_config) {
++	    (!disabled && pl->force_major_config)) {
+ 		/* The interface has changed or a forced major configuration
+ 		 * was requested, so force the link down and then reconfigure.
+ 		 */
+@@ -2829,6 +2831,9 @@ void phylink_suspend(struct phylink *pl, bool mac_wol)
+ 		/* Stop the resolver bringing the link up */
+ 		__set_bit(PHYLINK_DISABLE_MAC_WOL, &pl->phylink_disable_state);
+ 
++		/* Resume reapplies the MAC and PCS configuration. */
++		pl->force_major_config = false;
 +
- 	phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_STOPPED);
-+	timer_delete_sync(&pl->link_poll);
-+	flush_work(&pl->resolve);
+ 		pl->suspend_link_up = phylink_link_is_up(pl);
+ 		if (pl->suspend_link_up) {
+ 			/* Disable the carrier, to prevent transmit timeouts,
+@@ -4629,6 +4634,8 @@ EXPORT_SYMBOL_GPL(phylink_replay_link_begin);
+  * Both the own driver's mac_config() and mac_link_up() methods, as well as the
+  * pcs_config() and pcs_link_up() method of the split PCS (if any), are called.
+  *
++ * Replay is deferred while the SFP link is disabled.
++ *
+  * This is similar to phylink_start(), except it does not alter the state of
+  * the phylib PHY.
+  *
+@@ -4644,8 +4651,13 @@ void phylink_replay_link_end(struct phylink *pl)
+ 		 "phylink_replay_link_end() called without a prior phylink_replay_link_begin()\n"))
+ 		return;
  
- 	pl->pcs_state = PCS_STATE_DOWN;
- 
+-	pl->force_major_config = true;
++	mutex_lock(&pl->state_mutex);
++	if (!test_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state) &&
++	    !test_bit(PHYLINK_DISABLE_MAC_WOL, &pl->phylink_disable_state))
++		pl->force_major_config = true;
++
+ 	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_REPLAY);
++	mutex_unlock(&pl->state_mutex);
+ 	flush_work(&pl->resolve);
+ }
+ EXPORT_SYMBOL_GPL(phylink_replay_link_end);
 -- 
 2.55.0
 
