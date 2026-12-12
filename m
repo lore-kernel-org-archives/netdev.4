@@ -1,107 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097249;
-	b=cEhIkJvaAVR3jR6FIyxrFDmfieE/LbMJ7a+DvJsIGkWHsB/Iaux2bKOLbFQpus7gVXuv
-	 bkyY1Sx8lR6hSQXog2iSiYDFjSqCwKGKANXz7MZjeilmejK0PEzbm/rJPYpkpZcycMVZy
-	 7dtKGE97wZx8uX8QlLqQUK63a3iqJ/W2QMCxnELek16z08hT4tCzMkb7D+ME/fKnC6mhZ
-	 0M+A9sMjk4w9zt79PKzcUWFFjVOMGN6bRPeUTBeg4z8EOBISvEdv/Ac3Jwaj5J8J5bapO
-	 gqI4oHkYFTyJqwncKx66Qd7vKpAI+9Gb8DrH5oLTzUXauS+d5jU+dkghLCBb6NfBdrg==
+	t=1797097274;
+	b=2ZtpR2Sx7c4f56TlEAisomYrOAfT2GHMU1Izcj+4abPTnsx3BacaifSjhvbBZOhX89sa
+	 FHKU0rLO92gL8L5SxejYbgHXiWXecMJYPvjkezuqKNK6zB27E5vIudeH8aOgBjzX9jnSY
+	 SvZTiX3PuvYa0pYZsmg7ZoZwdXQINFAYuSlCvhM7ME0zBEHqRV32pBRMjbEYYNmV4ZJqZ
+	 HrVB0P5f0bXTzbqxHhHJufuyHrKObFDYKVdOxHw9xVMeOJcaD6I8KD69ZQiIP1wXBGSqz
+	 2u+cMmnA/JJtn6TSlmxi48xxqbvhEibeAKLmZC6RWXG738qKexudZSQDu/pJ4IEw0Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3mgBr3gVjjo1FnCVmBfARS3kFmY4zIN7zuee16nI9yE=;
-	b=csmCUKPItEs8JQ0DNfrZPRfKWi/oBM+njRtML/MXwfWHBUwn9FME7WOcVtvdg57HOIlq
-	 yfw0tT2rhYOUiwiCTY8aIx6l0lpT5WjuqdFKNhm39d6OnaO3gO2tosVK8c3VQ6whmjktY
-	 DW0rORhE+r7KGb/SrrtH7OPlVpaig+ZOLfNyoLrDnk4UA9MlLX6LQyz8cN44+3NJu/rnr
-	 AXKfmuaFYXAs5J9tCC2Ib/qYXXWoK5H0+L7+KiP1JnR7dnDkD5Dh/JdYsU7KTx/Z/64iZ
-	 q/8wFczrqrkCzNygrCGjhXY17Pk07pdLVbkTBk/AHuko/D3xIGgbPmfnV7po3j3wtbQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H1Bx46mUYWwj7fYqheSs9hTOYAfDg0XH8oa9A98yrGw=;
+	b=gsaOhOHejI3naRcw+oSuFppnf9mPWKLy8ywJHLOExGv8Cb1RfSaAJD455lnZp3xw3vlW
+	 3QbqOxTFKXJgJy9GvLnscOmSo0ASUE/HecIeKR8bQ1XLZ+o3FpwcXIl6IBH/TbiWR8Rnn
+	 dcWTwOKSvWf7vlaYXkdERPOT1zOQGwFhurFbtHdex0qED0Y/cSM/iOH2KCxbdfQ+caEye
+	 BUMjh1FvDZUmFDpCgNv0CwOoY7PwdxikzV8NrrkJBzP7bl30el4hHIWpJdPT8pEQWgEWv
+	 fUdkyNSl5tN4TCmux1GtmFrciZ9cZEv1LSxmtHP68HXFKTlJDAX2VOzLLn/9vox4N+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SiKHhXT8;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LtbM8/a/";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71468606A327
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71468606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AC4606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04AC4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SiKHhXT8
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so1262640a91.3
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 09:40:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtbM8/a/
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f402a5e13bso15590335ad.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 09:41:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097249; x=1797702049; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3mgBr3gVjjo1FnCVmBfARS3kFmY4zIN7zuee16nI9yE=;
-        b=SiKHhXT84UO5I1lCAQmPW4NOOx5VbiQvgQ5/YxrcPCM44vqrOT34ZmdcLnyprXkU9M
-         IyNzT3+toqX1d8k5EDGByDIL5PKX1j5BFY7QpBTSSJ5OEtSJcIFFDfmdg8ye64TX3PLv
-         eXlHYvPMLMQnWWwiIkWXdNj6JPfGJPhwz0y7N2lqO/Vw1E3pjfXk2WpwMXFyTQpOzN/T
-         W2v9KvAD/FTHim6sGucTXIzLRRUaShGESP322HmDWPz+NhqM2cuCQecEOaoUkX56db80
-         8inbC6StrIZXqEZ4BLCsrNJXYza0vKjKNQLB4z1xh+U28kSmOfodRCiQtDRUNulhOkYL
-         CR0g==
+        d=gmail.com; s=20260707; t=1797097273; x=1797702073; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H1Bx46mUYWwj7fYqheSs9hTOYAfDg0XH8oa9A98yrGw=;
+        b=LtbM8/a/ipitTFJyhEm8mCCjM2ucH4VnjavR9srT/sONKh54FU6fFmN/mjFBaVoxHl
+         0Ak0tzt7HWeoM/9E/tArYs05l1uCCgs/RqvRcCnMVu+mEW+fjsNVZeWIcQ+CUxrPyftM
+         vL3V2OwaggMmkvoVAp2uPUG2vJ9O2tVVEBG92gPhHHAqzJ6gy85zcQO+gM22KyNDOSW3
+         adCyzpMwV+mrQyppDc8S3CVrsfzHHspf1KYbF2CXZNXUvXybDeVpgn1S8MOtjS7+SfEy
+         oJJgV7zrmydd0viSGzOaxefJtKpOdixsxWCHlLS4w52b7ZntzRnBuhD/vmRht0nMEqjd
+         yTSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097249; x=1797702049;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3mgBr3gVjjo1FnCVmBfARS3kFmY4zIN7zuee16nI9yE=;
-        b=M6TS6CfSiAao1wdJlOC7N8LMc8Y9AddcEO0VA1LJnFU0TIWPi9M4DZ7gGhAtzVYfoi
-         apjXkgB/gUxJxRCh9X8d4zS7o4p7iKzeAzTCrFYyRgunjxHSlNdQGbGV9h++oLoqaXqK
-         VFt+TssQkbYp92tJmS//+CH6o8+GYv4G3+nN0fMxemw7y5TnEn/QhdHZQbGwPKY7hcvK
-         ZdrPKHg4CMg/thcZLrEezVj8+mIiNYmJ/GI1pA/8c/YsUeCKuQvP+QAQz4bFAnlV03jI
-         w2dnK+n+OVkKC8cJbaBjjCALBLF2WUa5TRTeyG+sQ7fgb+nz6ZFMZDud4yw8WRlHdJfW
-         iGhw==
-X-Forwarded-Encrypted: i=1; AL+hErGDi/eWPROAci76FwUTYyJhvnfPMpFPREUNAjCTLQ6zXftfQLFocQebabFyMeQAn9ZwAnGmFg0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgWsOSY3gLmm3E071K6wKm36CHfcs7oqFCuA4Hdz/5Pcep6/d/
-	mYMKzhOWxHIy1T2LOI/IO0KSaYultKFiwBEAz4UKoyG3XBkFao1NPU0/
-X-Gm-Gg: AZFdTZeerBGy1D1YQRiqbMeRp2vkfQOBp9vnofipOoM1EF0jRwVq6pemFSrw1FBbQ7o
-	ZE+lZzZ82IvVkJHggRiZoNwMf6NFn3eCHiTex8knCBB3DTIAFRrvsoRZCSDpGKSMwg6Xo5+Tcyb
-	TD5Da7PgbDAaoQdO13NL4Aurfpd56zzPxRhYCqSCh2xKizj8SD9wjfWaSIu9JoM/qA7/avLioJo
-	xYBYfUfb96ketPw4zvuPgeRgFApoKSviba01Vm83LODNIGZHYYr6nesfzBUY4QWaY2cdO36QeDT
-	3CrF0oGCQQeOt/7m/PwjqKmv80fAcIzaQcEXIkpux8SUQWU7CjN4dcxgHRu4lfEnIQ17JBRRD1E
-	3pwNOedIg8X4te4TE+trVmEfRdVmFEO3sKQiJlS/Ax7383muXA3XY04Wa+hNmorwOqAzZWLHyXy
-	NTtW6WYF1TP27I5p/IgcDoLOxHXQD3T0R8y95mxSxW18luMnUFCYSjPfSycyRbM/ZnINAmwnX6a
-	B6b/J6vLizjtTJa/QrnyIAZHsYhif2Tt5XNZevVsGt1lwEnRxxoViAp43P0Kq6q0I3FwOaVNdx4
-	xf9WyeQZFNDFzTQ1ep7DW51kQpCeON2th8vT3QZOa3ktOsNqPaQqPYh2LqMoXgLaP5SvwznTASv
-	X2z7OyayInVa8HFQU1a0Epk5UWzuPzRiBHbZuZB/GJwy5bHVo/UYN5IqcvMQuOg==
-X-Received: by 2002:a17:90b:5544:b0:3b5:35eb:5ea7 with SMTP id 98e67ed59e1d1-3b8e9ff56bemr1062569a91.33.1797097248727;
-        Sat, 12 Dec 2026 09:40:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797097273; x=1797702073;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H1Bx46mUYWwj7fYqheSs9hTOYAfDg0XH8oa9A98yrGw=;
+        b=1zbasQwih4dQC7udnH3fJ6Uj/1ZhQnPnJfN01Pg4lD8XSl5BSqBardOYJOWovtC3dz
+         ehNSLrFl6Cobhlg0ZVqRg7ioX5gcZemH4RLnpiwjWDLdmzNOD5K8iNSslOImZrJGOMqS
+         k18IWpbZQrMlK2MfN7gbuSUtIRRdIh/IyqmlBosjb/sDXzP7eNuQiCEhGyJuVxkXXY16
+         PJRQlZ5REMoMg2iBIXhsaFcpFyebgOGWmZgTFly/urLbj4xDlWWKlhan0554QvyXSVIT
+         4TGqaAA83VhLBIylQwojkxA87yUEF+KGNZvfvI1OT/dbNbrUSXp0Icz4UslTaRJs2Ls2
+         zSiQ==
+X-Forwarded-Encrypted: i=1; AL+hErEU//cfni1elkSbr7KtGHODltd7TbqMfquJrWx2pPQKJhX15gpeKv+E5RJ3l12Qg66bz9E98FE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZsuDuuh6+0yPw5MqQ0bGNzMcD25OUXEfYrQp7xZDInCE3e1uG
+	S6rT8kwl146cnOMZLW4RzJvtoBF2xrsD9fO6X1plYZV3B7yjn/JLQDdOPnvlStLk
+X-Gm-Gg: AZFdTZe4m3O1NiqBR8QCVRRJnOLbBD+22/hGKUf0DxIsAVU4pfd6BZ3HzY0StWcaiMM
+	kjHBoBs1JRHTmjM8RUS3FeplRulZBH9iswTp3fc/K/ifftmfjplIxcTNaZQ8LXhgrBq7uX0O6aa
+	grdQIjQjlYWwGk/K04By70qkNIqWCaRqAkjJpPCATmSA9xQ0puWKTY+fcFR5v6zILg7LxTfGOR9
+	kiOlxcnDRUn8vYsTN64H5sJx3TEjj6WZOTkH2MJ408gB9SycezjKJKcfIQIP4lIKOxHNdqzgZD9
+	/8LD1DcCPqvmM+gFwnU3q27wwnk8eKCFfDULU0a0SOO36XuDGRjNtUKLp4k6EdreJN1GlgYkIUa
+	BV9Q0no/UVDIgZo5KCBZbCjVWkyAluvcTJn8nr3C2PAtihJ1/ZCYAQsw0N8l1ioKpyeVcklujc0
+	fv7uUxxD/g6X4jxoa6XmYON655zGT++qCzmoS8Hm6+qb2csNLQxN+OLY6yb0y8KnRLKc5yt3LDz
+	H1LTcspwO8pYAYwQnh2Mqi4eAv/G+2PRXghBGMyzQkVXyNod+c4TaGdRvZzuPJ/NKQK53BXGG1U
+	rSuEU38kNS0IjLygeEe8PTqa0LlN910sCSa02tCNU+zeDq7ACQUB64SJcyyAzhg/rnVfabTMKWh
+	D9IRFSR1J29jgz8DYjl6Nk04jS3oZZvgfr/b0UfXrDJPLCGv8Uc8RvAJsYMZTdg==
+X-Received: by 2002:a17:903:18a:b0:2ed:118e:7fa3 with SMTP id d9443c01a7336-2f4a92d7b88mr11732685ad.39.1797097273171;
+        Sat, 12 Dec 2026 09:41:13 -0800 (PST)
 Received: from localhost.localdomain ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm4495211a91.2.2026.12.12.09.40.42
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9586bsm6094015ad.56.2026.12.12.09.41.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:40:48 -0800 (PST)
+        Sat, 12 Dec 2026 09:41:12 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: alibuda@linux.alibaba.com,
-	dust.li@linux.alibaba.com,
-	sidraya@linux.ibm.com,
-	mjambigi@linux.ibm.com
-Cc: tonylu@linux.alibaba.com,
-	guwen@linux.alibaba.com,
-	wenjia@linux.ibm.com,
-	davem@davemloft.net,
+To: dhowells@redhat.com,
+	marc.dionne@auristor.com
+Cc: davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	horms@kernel.org,
 	willemb@google.com,
 	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org
-Subject: [PATCH net RESEND 1/1] net/smc: check the peer DMB before using it as sndbuf
-Date: Sun, 13 Dec 2026 00:40:13 +0700
-Message-ID: <20261212174013.106-2-ihopenre@gmail.com>
+	linux-afs@lists.infradead.org
+Subject: [PATCH net RESEND 0/1] rxrpc/afs: use-after-free in afs_rx_new_call() via the cache manager port
+Date: Sun, 13 Dec 2026 00:40:49 +0700
+Message-ID: <20261212174051.127-1-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.3
-In-Reply-To: <20261212174013.106-1-ihopenre@gmail.com>
-References: <20261212174013.106-1-ihopenre@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,80 +104,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With a DIBS device that supports nocopy (loopback-ism), smcd_buf_attach()
-looks up the DMB named by the token in the peer's CLC accept or confirm
-and uses it as sndbuf. sndbuf_desc->len is taken from that DMB, while
-peer_rmbe_size is derived from the dmbe_size field of the same CLC
-message. Nothing checks that the two agree, or that the token names a
-buffer of the peer.
+Resending to netdev. The first posting on Nov 24 went to the rxrpc
+maintainers and security@kernel.org only and got no reply; the bug was
+found with an AI coding assistant, so it is public anyway. The patch is
+unchanged, rebased onto net 035e85510185 where it applies cleanly, and
+retested there.
 
-CLC messages travel over TCP, so the sender does not have to be on the
-local host. A TCP peer that has seen one CLC proposal of the host (it
-carries the loopback-ism GID and the UEIDs) can replay it to an AF_SMC
-listener, and send the accept it gets back as confirm with dmbe_size
-set to 0. The token then names the server connection's own RMB: the
-connection talks to itself, with a sndbuf of 65504 bytes and a
-peer_rmbe_size of 16352. The producer cursor wraps at peer_rmbe_size
-but is accounted against rmb_desc->len on receive, so bytes_to_rcv and
-sndbuf_space grow beyond the buffer, and once the application uses the
-socket, recvmsg() and sendmsg() run past the end of the DMB:
+Affected: v6.15 (40e8b52fe8c8 "afs: Use the per-peer app data provided by
+rxrpc") up to net 035e85510185. Reproduced on v7.3, mainline
+20eef29b7c84 and net 035e85510185; the lower bound is from reading the
+history.
 
-  BUG: KASAN: use-after-free in _copy_to_iter+0x180/0x1410
-  Read of size 79152 at addr ffff888003940020 by task init/96
-  Call Trace:
-   _copy_to_iter
-   smc_rx_recvmsg
-   smc_recvmsg
-   sock_recvmsg
-   __sys_recvfrom
+A new service call on an already aborted connection is completed, and kafs
+notified, before ->notify_new_call() has run. kafs frees its afs_call from
+an unbound workqueue and afs_rx_new_call() then uses it. Details and the
+KASAN report are in the commit message.
 
-  BUG: KASAN: use-after-free in _copy_from_iter+0x16c/0x1250
-  Write of size 144656 at addr ffff888003940020 by task init/96
-  Call Trace:
-   _copy_from_iter
-   smc_tx_sendmsg
-   smc_sendmsg
+Conditions: kafs built in or loaded (the cache manager socket on UDP port
+7001 is opened when kafs initialises; no mount and no keys are needed),
+SMP. The sender needs to reach UDP port 7001: three packets per attempt
+(DATA, connection ABORT, DATA on another channel), no credentials, no
+reply needed. With KASAN on 2 CPUs it hits on the first attempt and the
+I/O thread for port 7001 then dies with a general protection fault.
 
-Refuse the peer DMB if its length is not the one announced in the CLC
-message, or if it is the connection's own RMB. A regular peer registers
-its DMB with exactly the size it announces, see __smc_buf_create(), so
-it is not affected. The callers already handle a failing
-smcd_buf_attach().
+Reproducer: C source using a plain UDP socket. Available on request.
 
-This issue was found and the fix was drafted with the help of an AI
-coding assistant (Claude Code, model claude-mythos-5-2).
+Tested in QEMU with KASAN on 20eef29b7c84 and again on net
+035e85510185. Unpatched: KASAN report on the
+first attempt, and CB.Probe is no longer answered afterwards. Patched:
+3000 attempts without a report; CB.Probe and CB.TellMeAboutYourself are
+answered before and after those rounds; 75 seconds of randomised packets
+at port 7001 gave no report. W=1 is clean for the touched object;
+checkpatch --strict is clean.
 
-Fixes: ae2be35cbed2 ("net/smc: {at|de}tach sndbuf to peer DMB if supported")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
----
- net/smc/smc_core.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Not tested: kernels without KASAN (so the effect of the two stores into
+the freed object is not known), an afs mount with real fileserver
+callbacks, non-x86, versions older than v7.3.
 
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c142..67a6a95593e1 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -2640,6 +2640,19 @@ int smcd_buf_attach(struct smc_sock *smc)
- 	if (rc)
- 		goto free;
- 
-+	/* The token comes from the peer's CLC message. The DMB it names is
-+	 * about to be used as sndbuf with the DMB's real length, while
-+	 * peer_rmbe_size was derived from the dmbe_size of the same message.
-+	 * Both must describe the same buffer, and it can't be our own RMB.
-+	 */
-+	if (buf_desc->token == conn->rmb_desc->token ||
-+	    buf_desc->len !=
-+	    conn->peer_rmbe_size + sizeof(struct smcd_cdc_msg)) {
-+		smc_ism_detach_dmb(smcd, peer_token);
-+		rc = -EINVAL;
-+		goto free;
-+	}
-+
- 	smc->sk.sk_sndbuf = buf_desc->len;
- 	buf_desc->cpu_addr =
- 		(u8 *)buf_desc->cpu_addr + sizeof(struct smcd_cdc_msg);
+Threat model: an unauthenticated remote peer causes a kernel
+use-after-free and the loss of the kafs callback service, so I read it as
+a vulnerability. It only concerns machines with kafs loaded and port 7001
+reachable, and has only been shown under KASAN.
+
+The fix was drafted with an AI coding assistant; this is stated in the
+commit message.
+
+Lee Seong Hyeon (1):
+  rxrpc: Fix use-after-free in afs when a call arrives on an aborted
+    conn
+
+ net/rxrpc/call_accept.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
 -- 
 2.53.0
 
