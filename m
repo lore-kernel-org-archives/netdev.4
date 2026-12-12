@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797045830;
-	b=zR2UAf7C3fTXdhyu8XwKycggkUwY7QCBHHFLt23YJBYtTDVEohIBHtkF6B8sBNA/rKkV
-	 zvSRyiaw5CJ4k9FL92D0X45E++gehhsjOV2PcLzNxHYcQedv5+WCozE21gs0tbIxW4bV6
-	 4A3zJDoEJCNtlBPOOuXaQHxCP8UEV9NA4dfB5N53SHilo/H4HZnNvGlCALy8HSnID1NMM
-	 XdoLfQge9JZJTR3FVeCsIkHy2pvqssZLq74PNI5MK0y1zm344NL/myZiSFQL8YhuI+ZnY
-	 S/gpkYEbi4/VDvqz4qrUIqYhyXw7boGZDafkMBvQrc/Gar4RipCOfR8Ai5o3artcmmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-	b=jaJIsKx7X4g/zr7T917baMpfYc1HUIpWgzgxZdLEZ9DvO/Y3tLV9MkLpCCl+I9iZHGeQ
-	 PImB43cA+oCd+jlaYXevb4Pv0iyrnoBXMqMmSY1O/SllHIxPD74MyPF5GT0RqadYv/N/Q
-	 mrwS9VT9Fwaq+uGwDbnpFCX2fqZrnp5GKXK/VHnQ7RMpBeStHxcBhqwGTOSQAhoOycSsW
-	 5ESEJEO0jQmdDVPS6NnUvgrUi5v9pn0whLJtZZsVjtTd90kTtUxskzukE3aJ+ZW7476KS
-	 5ORZahtAVZStfaFytGOqK7+VnQKjKHQwU+9PtJjAZpkn7EJcO11Oc01qC3e/ESZpVlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPPyH3wT;
-	arc=fail smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797046919;
+	b=f5lJl9u2UPprvm71A2PGPFs0A22qqW90OP5fo/5z5mHGEm/3Oqz7QV/8AbaV6nRFpCoG
+	 DJnS5k0VvspDkMm2KCCLyMJqpFAJGVfYyr7NMUFjh3xuWk50HzlCgelUkutphplicUEip
+	 OYxDRhblInp89UiJ5LrShbXXqPNfiLuV5X0icbUPbkfK0fjTidq2laa4Hu/ol0qOVmtGd
+	 CucYZkjr09eWMoh59d3P2rBxDVIqgDQR4ojvKHINk4GVbg97JsbHzlQjgrB4Wd6ah6xhk
+	 YZ6GkGVRzwSxF9/OjTEE6trHSFxVFGu8uLxK62JheAbQxUe9OIERiZyEbEyQw512lLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046919;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=a9pcPFLuhNtzOQmo9C01J3Oifq2tu6D7CnHass4mrKw=;
+	b=HsblBDWBXC2OAQaTg+n4KGJ0smqzP+PNx0oOK3lKOoJz0Jpd2+3C1mvrZgYGVM8wZw15
+	 +6jpk481xE/M1aDNuHNeM61IeG6h7x/xgztk4hAjwrdJ0gCqrPN52lQxof7YHlsPJDInS
+	 B24glW/Unj03o4V7h74KMh1ULnXeGWI3zpAA7DHtX0VxX6laJyihKCjfFyutFuUZdG5et
+	 p0Zc5MjiMz9XF71dPbgMZ0QHKXhAWtxrhAK0PIZ+NGWorQOocHS4WBGbkV4MWCOif88GV
+	 p6+LVLmgGbcNF+oILBTIZpj1jeSMxCnfhxbMxbk3L2nyW4muaNlG4FKBzcU2CHxzr2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XH9zOuG3;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4253A606A327
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 03:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4253A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B2E606A31A;
+	Sat, 12 Dec 2026 03:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B2E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPPyH3wT
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b51871c5c4so9623647b3.1
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 19:23:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797045829; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sRdDTVYgsWQ37FYN8msLGc4kyBC4If5oEYP1HtgiS51BJbLZYRPWOxN8/5xCtOOUbW
-         0DHoKIbj48JKsFCCmHjFjtGAROj/2fzwB50NezVrKtxJeEc+2UhuIBEC9bkZbXH2BehJ
-         Vf///HAVkvwxgJI/yt3hiZxy+vZe6zLOIRs2HSYzNp8QTD9w7t1GIlyoa//8nvjA3EoQ
-         ks7P5MQUrsg3/kiakCl7pMAaiUnJ4VZoFB06IvzqNck+rwrUBUNg3nD3N2j6wD+MlL2k
-         Bw12piD5QnALjIiSjqNc+B6RAVfK3VrbfyzQyhO8HTL3U0oxcR85uFL8p4j4GGR+cNEg
-         zQBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-        fh=rXm8eUoRrOxcNQ/QKo4QmlxpljrMknkAJJtBMLxpYuk=;
-        b=ZM4ACUFftVqBD892eu3ohfwHnL2Vvlti5h+0K4gmdPPwyOAVlHX1vnImGOUgWWFUme
-         gG3e6Mk3D+G5WCYFhtA3Oo0vKHIsOOWSCIuJdNFg4ViF+CpvV7cT1ahX1jVwgWdcuvre
-         yRgXFlkjizsl7zL/jeHiKCrdUDFQ/XGD6mLfPE2MSjth3lOxDS4kaNJL1mW8oo3kP8T+
-         m0j8CLP/WAd8Sri9kf6b6zTriezlrohTIwEoEjZKDkmrtZ1jyLXaIVrKtcQ5wQIPqHnl
-         PNEfVWuzhuu+JDRmsNwq44GB8hj4CpeYoiEMyH5ybteakIgGn/xvI+1r8T5QYiSYgU5k
-         zyPw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797045829; x=1797650629; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-        b=rPPyH3wTc6bjCFjKGOB3PhwT9OxLRZ07d7x25DwO3Q87lkxWg6ZU02W8GpICvIfCIf
-         7GppT/cwZtiDLU+DqSEtPpX5poULbajzclfLu81YN3zTqYgi9kA+7Bgw5by9MyLKAqAw
-         0UjPEge5JgRTYNIQg/WIDmiF7foiczG2f0rOvXZA94bVT1gpFZGX4morJDWPE/sS8QPU
-         eFYplh7Zh+FoeSfhqBGn9iwOZJ5GIbporV1L+ZlG5ipwglaNnf0yBvnmj4y94wiZ06Z6
-         EM144SWRsi1+RyKnNCpNAjkgrqxTQBeuUWqmNyO7OzUR8ijpqdvaGz3FdOycXmjQSdjY
-         kXvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797045829; x=1797650629;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-        b=gMahkoSM7Tq40tt5rXOnRbI1lng8XvKcrVX8nu/zKjDeIIH6KnCCIl8YtSCwaaBzPh
-         wF7N5fpJmwhe0BuIV8amhFgYY9kCesmM/sKh2TVkaUjFlXQKBElFIVOopTb+PXu4qWrS
-         C4PAx8r4I+c4rKc4fuliRLkcQecGqB9MjM0x1Uva003nbSlbFf6lyUf7JTMRgsO1NIaF
-         Lj6GrIKrL2j/DLfCnIPQfvk30s4EBdx9UNK9m0UMKhdCt5gHmPF7himfcvXH0xP4r0e/
-         r9InqHtIdqJ8Su00le2/JEyXufYBxoNLLsPGsPCL/QdB2mhhYOf6zlMrzoiXqDYhZGK6
-         Rrlw==
-X-Forwarded-Encrypted: i=1; AL+hErFdaBlBeJNOA9S7wjrMKnjnaf6wFc4E4oTU+o8P+fETgyTJpS9dz1SLSS76DdlJatgqO0qtMmk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOqReChomuQm7bTmefysRNuu+OC+/sc5wv3Y/BP2lBn+d5pSUv
-	MbFlbFLzaVPW/oH1d9F47uc4jr9+uYFipiJB/1NJfhhPfsHxpl3DMSISplo3O4g2+0WFuBT6djk
-	GmOZOB/D3H3YgAXZ9Pw0Vja/GW1Zo3Cc=
-X-Gm-Gg: AZFdTZcgF49LbRmdIpbWv0zY/vQVc/07HIswAH8wWOcR/kH5/UOcrMxvXhxZGFd4eDr
-	F0CoJD/WDH/agS/9ehjTjrAYlawWfF5rwnL7NxXwJ4Nayl1+iuhqKPZx9zcHaPfhcv5FUiYrJgx
-	I8WdMa+4+sCHATiz9ZVE+vS93UEjSBCGUpQu2uyeyTkUhu/+huCpKKnQycC31WJ3AZrkR8vO3kn
-	Q2elxDcqIZyALJkdJGsWHJF/UZWFzhYLZDlciTqjQt+KakglnUrKjWTmB0fWtVpHrTEy6R5IXXo
-	KG0zCpZr9ANlIf0F1ablNvYJVl921SDeuFOkuVcYo2yU2p2q60K+LnAa131v7auYmNSlHqX+Lh4
-	IBV9hTNvldDI9CEa1/XaSwnzMbKA0qiBbM2KDhsQSVayzyeVRrpUOb56dWeVMywDOWg9l2+mSHJ
-	C2gnYCVSED+VP5uh4HbI5jufQ=
-X-Received: by 2002:a05:690c:6989:b0:8b7:5eb5:9f72 with SMTP id
- 00721157ae682-8b76fd1c732mr4442627b3.22.1797045829208; Fri, 11 Dec 2026
- 19:23:49 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XH9zOuG3
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9612e0;
+	Sat, 12 Dec 2026 11:41:52 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-parisc@vger.kernel.org,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: tulip: fix NULL deref on early open during probe
+Date: Sat, 12 Dec 2026 11:41:41 +0800
+Message-ID: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,124 +59,143 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com> <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
-In-Reply-To: <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
-From: JonathanBT <thamrinjonathan@gmail.com>
-Date: Sat, 12 Dec 2026 10:23:38 +0700
-X-Gm-Features: Aa3M54rffMuHiAcIGCVFomJfvbeoY1wEh_bB-4cmbFXmjrcz-t_JLQRCHFumAQw
-Message-ID: <CANdk078iLKjd6tbmRhiv1omuoPRWTWqCRuaPmjQRXLsnuMnpRA@mail.gmail.com>
-Subject: =?UTF-8?Q?Re=3A_=5BPATCH_net=5D_vsock=2Fvirtio=3A_account_TX_skbs_to_the?=
-	=?UTF-8?Q?_sender=E2=80=99s_memcg?=
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26857c6ab03a1kunm9cae97731003cc
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGk4eVkxJSUkZTB0YTEwfQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=XH9zOuG3YF0C8StWmDasNIWNuxiF1+YckQDW52qTEiS/j46yRGEYMZb71OIav1EEvujOZg8rpiTvvBtq9mbGfum7g3A2e2VG8qG2wyXo9dsCSjLOT5KPkUKBgE+og+RSd4TacHESFIXmJIpRapWDwPEbOuA+QmL+MAR1XYttcWs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=a9pcPFLuhNtzOQmo9C01J3Oifq2tu6D7CnHass4mrKw=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Bobby,
+tulip_init_one() registers the net device before it has stored itself in
+the PCI device, and before it has selected the link-change handler:
 
-Thanks for looking into this. vhost_vsock_alloc_skb() has the same
-problem, and I've confirmed the queued skbs aren't charged to any memcg
-on that path either.
+	i = register_netdev(dev);		/* :1693 */
+	if (i)
+		return i;
 
-It turned out to be a small change. Allocating with GFP_KERNEL_ACCOUNT
-charges them to the vhost device owner's memcg (normally the VMM),
-since the allocation runs in the vhost worker. Charging the receiving
-socket's memcg instead would be the bigger change, so I'd leave that as
-future work.
+	pci_set_drvdata(pdev, dev);		/* :1697 */
+	...
+		tp->link_change = ...;		/* :1710-1715 */
 
-I'll send a v2 as a two-patch series with the vhost change as 2/2.
+register_netdev() takes RTNL, calls register_netdevice(), which adds the
+device to dev_base_head (net/core/dev.c:11789), and drops RTNL again
+before returning (dev.c:11883).  The probe path itself holds no RTNL, so
+from the moment register_netdev() returns the device is visible to user
+space while the two lines above have not run yet.  Bringing it up needs
+CAP_NET_ADMIN; the probe itself runs when the module is loaded or the
+device is bound.
 
-Thanks,
-Jonathan
+Opening it goes through SIOCSIFFLAGS -> devinet_ioctl()
+(net/ipv4/devinet.c:1199 in the v7.3 test kernel) -> dev_change_flags()
+-> netif_change_flags() -> __dev_change_flags() -> __dev_open() ->
+ndo_open, which is tulip_open().  tulip_open() calls tulip_up()
+(tulip_core.c:514) without any state check, and tulip_up() calls
 
+	tulip_set_wolopts(tp->pdev, 0);		/* :300 */
 
-On Sat, 12 Dec 2026 at 07:04, Bobby Eshleman <bobbyeshleman@meta.com> wrote:
->
-> On Fri, Dec 11, 2026 at 04:58:24PM +0700, Jonathan Bastari Thamrin via B4 Relay wrote:
-> > From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-> >
-> > virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
-> > the memory is not accounted to any memory cgroup. A socket's receive
-> > buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
-> > SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
-> > keep sending until the buffer is full. If the receiver never reads, the
-> > queued skbs stay in kernel memory which the sender's cgroup never sees,
-> > so an unprivileged task can hold far more memory than its memory.max
-> > allows.
-> >
-> > Allocate using GFP_KERNEL_ACCOUNT instead, so the memory is accounted to
-> > the sending task's cgroup and limited by it, as AF_UNIX and pipe buffers
-> > already do. This fix doesn't add a cap so a task without a memcg limit
-> > could still queue up to the buffer size per direction.
-> >
-> > This issue was found with the help of Claude Code and confirmed with a
-> > reproducer.
-> >
-> > Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-> > ---
-> > This was found with the help of Claude Code while reviewing the vsock
-> > buffer size and credit handling, and confirmed with a reproducer on
-> > v6.12.121 (KASAN build). The code is unchanged in current net.
-> >
-> > Testing on net (7da4f133091d) and v6.12.121 with this patch:
-> > - the reproducer is now stopped by the memcg OOM killer at memory.max,
-> >   and memory.current follows the queued data
-> > - tools/testing/vsock/vsock_test over loopback: 44/44 on net (test 33
-> >   only prints a G2H transport notice) and 26/26 on v6.12.121, where all
-> >   26 also pass without the patch
-> > - checkpatch.pl --strict and a W=1 build are clean
-> >
-> > A reproducer is available. I am sending it to the vsock maintainers
-> > privately.
-> >
-> > Not covered: skbs allocated by the vhost worker for guest to host
-> > traffic, which take a different path.
-> >
-> > An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
-> > SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
-> > could break users who raise vsock buffers for throughput, so I went
-> > with accounting, but I can switch if you prefer the cap.
-> > ---
-> >  net/vmw_vsock/virtio_transport_common.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> > index 1e762a480df49..ab90046a038c7 100644
-> > --- a/net/vmw_vsock/virtio_transport_common.c
-> > +++ b/net/vmw_vsock/virtio_transport_common.c
-> > @@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
-> >       if (!zcopy)
-> >               skb_len += payload_len;
-> >
-> > -     skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-> > +     skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
-> >       if (!skb)
-> >               return NULL;
-> >
-> >
-> > ---
-> > base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
-> > change-id: 20261211-vsock-l2-c062f141cc3e
-> >
-> > Best regards,
-> > --
-> > Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
->
-> Makes sense to me... but I wonder if it is totally complete.
->
-> If I understand correctly, this changes at least any skbs outgoing from
-> the socket to be charged to the socket user's memcg. It looks like
-> received skbs are not though (e.g., vhost_vsock_alloc_skb())?
->
-> If that opens a can of worms, maybe it can be future work. This patch
-> looks like a reasonable stop gap to the loopback issue.
->
-> Best,
-> Bobby
+unconditionally.  tulip_set_wolopts() starts with
+dev = pci_get_drvdata(pdev) (:1776), which returns NULL in this window,
+so netdev_priv(dev) evaluates to NULL + offsetof(struct net_device, priv)
+and the following read of tp->flags (:1780) dereferences the resulting
+address.  The thread that opened the interface faults and is killed by
+the Oops:
+
+ BUG: KASAN: user-memory-access in tulip_set_wolopts+0x2d/0xb0 [tulip]
+ Read of size 4 at addr 00000000000018b8 by task busybox/209
+ Call Trace:
+  <TASK>
+  tulip_set_wolopts+0x2d/0xb0 [tulip]
+  tulip_up+0x106/0x1040 [tulip]
+  tulip_open+0x489/0x4f0 [tulip]
+  __dev_open+0x231/0x460
+  __dev_change_flags+0x2e9/0x390
+  netif_change_flags+0x5e/0xc0
+  dev_change_flags+0x64/0x110
+  devinet_ioctl+0x959/0xbe0
+  __x64_sys_ioctl+0xc6/0x110
+  </TASK>
+ BUG: unable to handle page fault for address: 00000000000018ba
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x18b8 is offsetof(struct net_device, priv) (0xdc0 in this build) plus
+offsetof(struct tulip_private, flags) (0xaf8); 0x18ba is the third byte
+of that int, which is what the generated testb reads.
+
+Store the driver data and pick the link-change handler before
+register_netdev() instead, so everything the open path touches is in
+place before the device becomes visible.  Both depend only on pdev, dev,
+tp->chip_id and tp->flags, all of which are set earlier in the probe.
+The failure path keeps its behaviour: pci_set_drvdata() cannot fail, the
+link-change selection is a plain assignment, and a failing
+register_netdev() still returns before the device is usable.
+
+Found by a static analysis of probe() ordering in network drivers.
+
+Fixes: db6f30078dcb ("tulip: implement wake-on-lan support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/net/ethernet/dec/tulip/tulip_core.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, on the
+guest's tulip PCI device (QEMU -device tulip, 1011:0019), with the
+tulip module built out of tree from unmodified v7.3 sources.  The window
+is a few instructions wide there; a kretprobe held register_netdev() for
+3 s so that a second CPU could open eth0 inside it, which gave the
+report above in four complete runs out of five (the remaining run was
+cut short after the Oops).  With this patch applied the same setup gave
+no report in 2/2 runs and the interface came up.  The diff is clean
+under checkpatch --strict, and tulip_init_one() is unchanged on master
+b3b75d4f18c4, where this patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/net/ethernet/dec/tulip/tulip_core.c b/drivers/net/ethernet/dec/tulip/tulip_core.c
+index a7200eb66594..8d2dc22850a5 100644
+--- a/drivers/net/ethernet/dec/tulip/tulip_core.c
++++ b/drivers/net/ethernet/dec/tulip/tulip_core.c
+@@ -1690,12 +1690,19 @@ static int tulip_init_one(
+ #endif
+ 	dev->ethtool_ops = &ops;
+ 
++	pci_set_drvdata(pdev, dev);
++
++	if (tp->chip_id == PNIC2)
++		tp->link_change = pnic2_lnk_change;
++	else if (tp->flags & HAS_NWAY)
++		tp->link_change = t21142_lnk_change;
++	else if (tp->flags & HAS_PNICNWAY)
++		tp->link_change = pnic_lnk_change;
++
+ 	i = register_netdev(dev);
+ 	if (i)
+ 		return i;
+ 
+-	pci_set_drvdata(pdev, dev);
+-
+ 	dev_info(&dev->dev,
+ #ifdef CONFIG_TULIP_MMIO
+ 		 "%s rev %d at MMIO %#llx,%s %pM, IRQ %d\n",
+@@ -1707,13 +1714,6 @@ static int tulip_init_one(
+ 		 eeprom_missing ? " EEPROM not present," : "",
+ 		 dev->dev_addr, irq);
+ 
+-        if (tp->chip_id == PNIC2)
+-		tp->link_change = pnic2_lnk_change;
+-	else if (tp->flags & HAS_NWAY)
+-		tp->link_change = t21142_lnk_change;
+-	else if (tp->flags & HAS_PNICNWAY)
+-		tp->link_change = pnic_lnk_change;
+-
+ 	/* Reset the xcvr interface and turn on heartbeat. */
+ 	switch (chip_idx) {
+ 	case DC21140:
+-- 
+2.43.0
+
