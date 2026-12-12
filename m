@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111136;
-	b=UcZhOpq/wnf4mD3+lXNOnPiAskoyFPR5gYPrT4AJDbti5oURX/c6f0SywzWxvo+Sp9i1
-	 mZQooXFDHPIHtCqIHZahZjr0eW4hxqLzsFtIFkXATcfMF0C90BYR6Ya0r7osfIMrY5G3S
-	 h6/4Y0SPId6iaKI3Zcn82N9NJOxKfTZl/oHp320BW1rfmbKmIPjV1Wt80f5iUDsQ1l4+c
-	 9JUL/5q0a6ayMAzsqMrUj1Su73VxjKuaEaTleKGV0w5MDSn9GGLdBy+uuqvNYD6GJrft8
-	 /fuvncQXG5DBgfFHqShs5lM4bJSrQHISehXNhEN+1Edl2nfC9sZuGiIW8FC2E1pC9Zg==
+	t=1797111434;
+	b=fc7W12XODFWWlOU+7IcwgLScW+UH+Pg7RXa7MGVB/A/xfckMXsLZnHQz3EGMwvhjlRDe
+	 i+CVHHCXGnsGnpJj9HG0npq/aPGbHPDwAvRpFQxIp1HiIxFmiqi0NHpak2we3CgrSup0J
+	 IiBk23W0ldeKEXpWIoHkRRPXI4Tz+x4WM1c7MojsJZUI8C+TRp28WRXpgw41ddbhQg3Kq
+	 qtmr8RL+unv8o1wv8S7GtBLRqQ8DBkI2xwXqQfiwI0My+AsGcxiw2ZWe8LYn3QlCAcH1R
+	 BULCaQoUApNCjTHpuvePMF+GsKAyVhu9DLoqRXbyG4xqDtqSSNF8FQmKD7ynZj6Wi4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111136;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Rd4NDh8wjbJ3zplFEYI7ystxYcBJENTxoAvi1WphQDA=;
-	b=yjVbzSRHv+NffduDepfwTbUjsfQAId9yLzq+hnxRpQ6lOYIKqnSDy8JIo5mSXN10ixxe
-	 aK587/Z37MEPwG8rqXAun2WqJTapP7bkobjzFTbYC5oMHWM5CETnnH9OlWBUocddHlISw
-	 BLDVMlx5Lm3b3wsEMzgMs4yWHZHi91ghcgs5SafpiWkusRHZEPJdIuWOFbpQMXxepctR4
-	 hbr+ocOabDdFniSCvlkMw4sOHeTJDbatnsbKAkNPzgq58nDeeoW3NpGo3BF+abeTI7tjS
-	 IdZuZaugCR94PP4qEiItdd1rFP1Rwy+GrIDALtqxYbya5LteTuAtqq4uxVvruEcNitQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797111434;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6KwxlLGo2zLc0ZObCcyCqiugL2gnWId877/BLLn04Yk=;
+	b=jmX6dwhps3nkPzW5hYiHDjNw/Pn/ny1juexKAoKJgQgla997yrCEvVgcwwBXJWraQI06
+	 OsN+i16LNJyg4rMIP3f/LB9vuuOAXHfoyDBpM/h1ew2toDca4YVmkAssijTe5K1A6SyHL
+	 dbd8Tclfr7l+0N8e0XQ6yMWCU0yU2FA4cNOtZpP7zYWgEzF5Q1Da0KGVIce3e0cSuF6PQ
+	 K1zyf/wCbxNt/X2J9Wd+4S3P4uMsBtCKu1h9MZp4Avp8w+Y8VJ6wWdjPg1IPYIXpmiarQ
+	 ePiZDQ8x9bp+Oftpnc0uILwfzaf2zWSga6F1XL6NUnIcuvHEXsm012Y3DZd1OFyKqIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3UWHHrb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VaYhX8P8;
+	arc=none smtp.remote-ip=79.135.106.29
+Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC44606A68D;
-	Sat, 12 Dec 2026 21:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113C9606A325
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 21:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113C9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3UWHHrb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 173CD1F00936;
-	Sat, 12 Dec 2026 21:32:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797111136;
-	bh=Rd4NDh8wjbJ3zplFEYI7ystxYcBJENTxoAvi1WphQDA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i3UWHHrbBdJhzwAjlR0JVSDCVMB2S5mkmJ+u35RPkdeZ5AakVzytG27DcufzY9gQ7
-	 p5GinxBf8ZRl/t/INDusiRzwAhqAHnLVYoSjy/fvz9+UojLati/QMoYUWm0Abaed33
-	 7wl/vGRAQTI9/Yekz9Si0P3djCV5w83G25kO9pqO9yg5wo+vsM7KFTWKCY6Ofi0mIj
-	 OAaavpcICvzEhJUrksugmuHkcBoc8lbeDw4iePalXTzySOPTZqr3rCu3xmilwHfDnh
-	 cywc4lfqpW8nmJ/Kk1nUuwqasvkLZWSUt4u1HJLBIemtTxbnbzGaYzczk2pFi9CYm9
-	 i9X/IjKNnBIcQ==
-Subject: Re: [PATCH net-next v8 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-From: netdev-bot+sashiko@kernel.org
-To: simon.schippers@tu-dortmund.de
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org
-Date: Sat, 12 Dec 2026 21:32:14 +0000
-Message-ID: <179711113464.3136.18392065760909847114@kernel.org>
-In-Reply-To: <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
-References: <20261208190531.72492-5-simon.schippers@tu-dortmund.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VaYhX8P8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797111429; x=1797370629;
+	bh=6KwxlLGo2zLc0ZObCcyCqiugL2gnWId877/BLLn04Yk=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=VaYhX8P8j3k851TX2cGkw/B2XDWvqYd5LuhPT5oyYUplaFSHu65VAr7eAJ0UicJsx
+	 HLp/jKLkjO89FsZi9zhbf5OOE4OwaZmK5o0hdGmEKTP9GzDUfEsHr3JgUpVxAsw3eR
+	 04Ellmx4b96LGraqY9jwXhEfAtZXcMfRXjRsOmpjLTrw70OQ3B/nnycFhyK23qQCpV
+	 KBhLNlnkvfZIHuLqbG+h1V6BK3mi4oDjYsVuTRYtYzXYuY1z7N6NheHkhp9M3wFuYh
+	 D8NITt5qPihPg3JemcsZfWTYjNWWa19CQRLeNGMLvuUDawI1Msn+cFbUIFmIbn6fZi
+	 8Ku660s/DzpIg==
+Date: Sat, 12 Dec 2026 21:37:03 +0000
+To: netdev-bot+sashiko@kernel.org
+From: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: "D . Wythe" <alibuda@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>, Sidraya Jayagond <sidraya@linux.ibm.com>, Willem de Bruijn <willemb@google.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>, Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>, netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>, Wen Gu <guwen@linux.alibaba.com>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v4 7/8] net/smc: skip the urgent byte when it is the next unread byte
+Message-ID: <20261212213658.1298993-1-hexlabsecurity@proton.me>
+In-Reply-To: <179681901312.3148.15429016259643239910@kernel.org>
+References: <20261206-b4-disp-7aa83bc6-v4-7-90de285008a0@proton.me> <179681901312.3148.15429016259643239910@kernel.org>
+Feedback-ID: 199661219:user:proton
+X-Pm-Message-ID: 8f12a6639cc6888b1b29b169b17ae9f67d679b3b
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,118 +64,66 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Wed, 09 Dec 2026 12:23:33 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [High] The fix can still be bypassed by a race, and the result is the
+>   same sender stall the commit says it removes.
 
-Low priority / nit picks for your consideration:
+Yes. I ran your steps over SMC-R (rxe), on net and with v4, and the
+result is the same on both. After the CDC with no new data, urg_state is
+SMC_URG_NOTYET. recv(MSG_OOB) returns -EINVAL, a normal recv() does not
+skip the byte, and a later send() from the peer times out with
+urg_tx_pend still set. Without the second send(MSG_OOB) none of this
+happens. I ran it with the urgent byte as the only unread byte, not with
+regular data in front of it.
 
-- [Low] The BQL sysfs ABI describes byte_queue_limits/limit, limit_min,
-  limit_max and inflight as byte counts.
+So it is not new with 7/8. smc_cdc_msg_recv_action() writes
+SMC_URG_NOTYET without looking at the old state. smc_tx_sendmsg() sets
+urg_data_pending before it waits on urg_tx_pend, and urg_data_pending
+stays set when the second send(MSG_OOB) returns -EAGAIN.
 
---
+7/8 covers an urgent byte whose urg_state is still SMC_URG_VALID when
+recv(MSG_OOB) runs. If a CDC has already overwritten urg_state, that is
+a separate bug, and this series does not fix it.
 
-veth: implement Byte Queue Limits (BQL) for latency reduction
+FWIW, recording the skip at the overwrite is not enough on its own. I
+ran a test build that sets urg_rx_skip_pend there, and the sender stalls
+the same way. With no data to read, smc_rx_recvmsg_data_available()
+skips the byte only for SMC_URG_VALID.
 
-This commit adds BQL to veth so that the qdisc gets backpressure before
-the 256-entry ptr_ring fills up. Each skb is charged one unit (a packet,
-not bytes) under the ring producer_lock in veth_xdp_rx(). It is completed
-through netdev_tx_completed_queue_batched() in veth_xdp_rcv() with a
-100 us coalescing window, and drained charges are reported back at
-teardown in veth_napi_del_range().
+> - [Medium] net/smc: smc_rx_recv_urg() sets urg_rx_skip_pend on MSG_PEEK;
+>   never cleared
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 911da9893e82d..393ab37c864d8 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
+Yes, and your sequence is new with 7/8. I ran it: with v4, recv(MSG_OOB
+| MSG_PEEK) sets urg_rx_skip_pend, and it is still set once the reader
+is past the mark. On net it stays clear through the same steps. There it
+needs len > 0 and regular data in front of the urgent byte.
 
-[ ... ]
+> Should the flag only be set when MSG_PEEK is not given, like the
+> urg_state update right below it? And should smc_rx_update_consumer()
+> also clear it once cons reaches or passes urg_curs, in both the inline
+> and non-inline paths?
 
-> @@ -315,15 +347,28 @@ static void __veth_xdp_flush(struct veth_rq *rq)
->  	}
->  }
->
-> -static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-> +static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb, bool do_bql,
-> +		       struct netdev_queue *txq)
->  {
->  	struct ptr_ring *ring = &rq->xdp_ring;
->  	int ret = NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
->
->  	spin_lock(&ring->producer_lock);
-> -	if (__ptr_ring_produce(ring, skb))
-> -		ret = NETDEV_TX_BUSY; /* signal qdisc layer */
-> -	else if (__ptr_ring_check_produce(ring) == -ENOSPC)
-> +	if (__ptr_ring_check_produce(ring)) {
-> +		spin_unlock(&ring->producer_lock);
-> +		return NETDEV_TX_BUSY; /* signal qdisc layer */
-> +	}
-> +
-> +	if (do_bql)
-> +		netdev_tx_sent_queue(txq, 1); /* one unit per packet */
+Yes to both. urg_rx_skip_pend is only needed once urg_state has left
+SMC_URG_VALID, so MSG_PEEK has no use for it. And once the reader is at
+or past the mark there is nothing left to skip, with or without
+SO_OOBINLINE. While it stays set, smc_rx_update_consumer() takes the
+slock on every call, as you say.
 
-[Severity: Low]
-Should the BQL sysfs ABI documentation be updated along with this
-change?
+Two notes from the same runs. urg_rx_skip_pend is not stuck for good:
+the next urgent byte that is skipped without SO_OOBINLINE clears it. And
+net has a stale urg_rx_skip_pend after an SO_OOBINLINE switch too. There
+it takes one regular byte in front of the urgent byte, and no MSG_PEEK.
+I have not checked the non-Linux peer case or the 65536-wrap case.
 
-With dev->bql = true in veth_setup(), every veth now exposes
-byte_queue_limits, and the values in it count packets. That comes from
-these calls:
+> Should that comment be updated to match the new comment here?
 
-  veth_xdp_rx():         netdev_tx_sent_queue(txq, 1)
-  veth_xdp_rcv():        netdev_tx_completed_queue_batched(peer_txq, 1, 1)
-  veth_napi_del_range(): netdev_tx_completed_queue_batched(txq, n_bql, n_bql)
+Yes, the comment in smc.h is stale.
 
-Documentation/ABI/testing/sysfs-class-net-queues still describes these
-files in bytes:
+Thanks,
+Bryam
 
-  inflight:   "Indicates the number of bytes (objects) in flight on this
-               network device transmit queue."
-  limit:      "Indicates the current limit of bytes allowed to be queued"
-  limit_max:  "Indicates the absolute maximum limit of bytes allowed to be
-               queued"
-  limit_min:  "Indicates the absolute minimum limit of bytes allowed to be
-               queued"
+pw-bot: cr
 
-The kernel-doc in include/linux/netdevice.h also still describes the
-argument as bytes:
-
-  netdev_tx_sent_queue():
-   *	@bytes: number of bytes queued to the device queue
-  netdev_tx_completed_queue_batched():
-   *	@bytes: number of bytes dequeued from the device queue
-
-The packet unit is only recorded in the commit message. Nothing in
-veth.c or the ABI file points to it.
-
-An admin who follows the ABI text and writes, for example, 3000 to
-limit_min on a veth gets a floor of 3000 packets. That is well above the
-256-entry ring, so BQL would never throttle. Tools that read inflight as
-bytes would be off by about the packet size.
-
-Could the ABI entries, or a comment near these calls, mention that veth
-counts packets here?
-
-> +
-> +	/* __ptr_ring_produce() cannot fail here, as the slot was checked
-> +	 * above under the lock. Its smp_wmb() orders the BQL charge ahead of
-> +	 * the entry, so the peer NAPI cannot see the skb without its charge.
-> +	 * Pairs with the smp_rmb() in __dql_completed_batched().
-> +	 */
-
-[ ... ]
-
-> @@ -1762,6 +1826,7 @@ static void veth_setup(struct net_device *dev)
->  	dev->priv_flags |= IFF_PHONY_HEADROOM;
->  	dev->priv_flags |= IFF_DISABLE_NETPOLL;
->  	dev->lltx = true;
-> +	dev->bql = true;
->
->  	dev->netdev_ops = &veth_netdev_ops;
->  	dev->xdp_metadata_ops = &veth_xdp_metadata_ops;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208190531.72492-1-simon.schippers%40tu-dortmund.de
