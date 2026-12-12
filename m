@@ -1,95 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065932;
-	b=bbYnQstf0S4oroDbhGHq3McP+2nXWSAoH+NWqykp324Bd2r7J34+EtGgk1O+eR0Dg4S/
-	 W8CaHte7PVEkkxYW+y/4QjHVYOTd7klPkAjpocxbr2S35FmK0WSewo1/6Td7cqvtTRMwK
-	 pibWuJnPdjsY8thrAmNoDG5MxMQOCPGVN8McDqFP70q4GQNKA9Xzr3ZUN71S9FBWiJ/ou
-	 KnAJ4nYO8CB+IrNyt1HpFbn4rdqSBmtI24lLdivXWXetIeuvQ0PKFFOu3ItW5N7EYdKd1
-	 GGyWpN0BwQ7EkQNanplNGZztBt8Q850WrIm8IgLkHse3mgO0wE9NUmHxTCq9mtCOdqQ==
+	t=1797067659;
+	b=l6Lo+mteQEihFKPZrqlRiSGWpZUV5JuEH4XKr1u9oVIu9Ib7uE04ZmOkUDC7R5XINCk6
+	 IpLfvR1t1u8vNrq6f4dITzUHhkQbBgqzKcDF27Bno/vQnHb2t22GwXugV3cQOvhBqLKVp
+	 pVDlROExXjD7IFeHnZinRkZE1j9DEmVEyV1aRQz/fa1iXgmIKZLY0kSz9sqfUcKzNecct
+	 Gc7sFXSyHddy69+QQZgMwntRg81JeBUlzsrlcQUi6QVPKPY4B7R+mupWrp/BdzVbpeaaV
+	 8FfNuQUUfnmXyRqN3jzdJAixUifONJVZ0PvQ/p3XbFAcNwbuFFcNiSSpMDFPg6iMCbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065932;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=lXTShx9t2kMvsAC0jdqhFTREViC1MIzNClkXopmEFok=;
-	b=lpZuOIWTQqIZlgunlKrnFZ4Jvra6x1SBpq+8HKxKWNiUu+733DehIQq85BN2xTif8fFJ
-	 R2NOMPMFwIJlj1OzH+f/MqwQioReGPDhKxOCDZ+3vXUeZB6E57YVawvIn1lcAS6T9Inqy
-	 dW8ahs8tPurTW48Y/JXVGN0EmExNlHGjSIolsqaFdE2kcXourL6FQRkDasaty5WfxiT9O
-	 qO/gZiHxmHAMa0KrzPdV29NxCT0a2pKc9ufXQ49teT3OZeNZB/i78K13pCjsy4jyJlOgm
-	 c/n04FmQCYQSiqyzz3TimrlYmmmRqP/GlC5BTddM39aTMXCw6CLl1iWRiv3d3/dvrMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067659;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rCQ68ZhvTZhM1h59BTmkbp+liXoxA8h9L6aHnZ4hncA=;
+	b=a3s+YOcWCoZK4dxASzA1yOBCBVORDSLr7N964R+PVjM8C/vu0R61thOgV1HbEJF1iTIW
+	 1mYoxYneJPch13Q8dub524WWmYbotAb/LWshyG2jPPGi0kWO0AM6oPL5tA51DaxFVDHjP
+	 reBWDXbzKf8kgTJ7Tl4nVrpjRG+RbRt4lxqTc7p/dqXdIiEqj2mNKLPkdiuUm/YF1rwx/
+	 E+h5Z0C5VTx5amYO5MqFwhiBIMkglxwIWNXvzPgxKvHNpPcan0jlTtNCz/GuTcyEiUqPA
+	 q0oWGLQTvk+KZo2Vt6WDgBKdgA5SDfKe1kZdJD+9jPDE4mdobLta2f9+zsqR/+BzEQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=CuOpZXt5;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Z+zfz2y7;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Ro006tng;
+	arc=none smtp.remote-ip=125.209.209.74
+Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5F3606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 08:58:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E5F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D436606A329
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 09:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D436606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=CuOpZXt5
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so3956413c88.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 00:58:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797065931; x=1797670731; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lXTShx9t2kMvsAC0jdqhFTREViC1MIzNClkXopmEFok=;
-        b=CuOpZXt5y4QHhWQwr8cADU49cT8dSUzrrTZpcf3GH6EC5xv9O2a99jK9T8ys5lA3xJ
-         7rAuAbQ4HQWc/V/XZnefgkaE7XVI0SOuxcWKXM09NkfNvbT21mBYLKZVrO1/2cVSwNkr
-         myJ4kUqRVtpnpEphNOIZX5rffPX9wrgaoInJDpry4FQn3uBkGfAlDvOIVlmKnjn6HR85
-         LlhU/EJcWSg4uJtYQlxEyzrqRdduSZNEaINpQxM6CP4x5qhdRlcOVqvVxJGHBc+QgQ8u
-         3lvX0X7TPIgIYAwmLIb4MPzbaY4yIlTR3MPRc556k46Xkmb/upmQxHCd4iuYBlY8ZkWZ
-         JzeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797065931; x=1797670731;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lXTShx9t2kMvsAC0jdqhFTREViC1MIzNClkXopmEFok=;
-        b=M+ROSs6irHs+ghuEkiBvO/7a9rj9X0FdpKieYRA1u6ay5AfottjyjcInPODnKo+X1X
-         PW1fWxNL9WCPZxjEKlYDP8Uo6J3/g1CWgyWGvwoIzwgk9piQIN7EkWwv1h3bBe84/eY4
-         rEbJQC2G8Yux2CSjySIurP7cTnWVIeRX751ILJ33hwpsMXDqTdnjgCRHDfSJzJJlpGcA
-         tYapeAMPVjNNDAc3sUGPxMONvDLSANywUAtkfHv8qTo2SWFzoEgXD4E+a0o0uwFWC+sF
-         JBOTt+xX03dt/FJHVW8s9ZWPd5fj65DVicc4OlX9tQnm7RbY4viCK8zBcFABdd5JVgqZ
-         6NUQ==
-X-Gm-Message-State: AB4q+uED4RcquNDzeVGJzGONdBk182bSrHGBbnZAQeozeisCYqx3U9vN
-	nEqsL9ZX4xzPaGC0cTffKjhz9Zcpaeo31d7XvmIlGKWIzGyQPWX+nCGO9mXFbX8iurVKND9/TOD
-	fI6Eh3Hxn5hW7HA==
-X-Gm-Gg: AZFdTZej8NSNbbMQV9hJtIx04osB3/M053UXA8kLCKgVjW+cCClCOeToKBNUFPRvUbM
-	WmEuCxuNp8+rX+a3l4Xn6bnuJTJyASa5+mq7nVQG2+rytPJg08F48KR6WSDT/KHuabzM+qW0kw5
-	nrVTfIbaqHALmPaQcsY9c0CONmk3xaCnHRKscL2+Pf6bnTsdmARHEoeiY8gVOAwvoihLpDJZD6Q
-	P/wbTxuWeF6cV1ucb9i5DKkdyhx5fDmLotNeMFzwcEd2wDEYlNJAQTGzqrLtvhv6N34/CoxEA4t
-	G30IBgJKaaCXhwIV+A3hC06wcUVubIoSQrLU8gfFttsjXFaiQ28ox9fhN7eAssIYK9763sRKNzZ
-	mvoyTr032kHcFxDvcsEWJtZnqQ8jDcq1UElJkFbPY0mFenhnW8toglsnutqAyfhktOJLbcyZ306
-	60gPfaJoph5hIznr5W75kZtlan41x0x5FD0uG2TYyxgproKJ1ng9jzAQO7OHcLvq0/qCDXgEcUp
-	XBYvSnjWzTO9hxEaiVyfZ5jbmak4N3mgqZLZWaREnm0lVv4GB1zMKtNmZUiMUIJcWcigT/9bw4B
-	KivX0dtb36Lc7DFViYwMlUsEyo0FQNZU5lBFNQMVVDI/yasnOmCg5IJx0JWP6Tx7ZHDBCt/9AYW
-	3sUyf6CP0aPLFtQSWKa/VlTgoAEs0MnD+xK22uYzCzPS7yxpzhOP3xzbZjXQXCl5/hepDI9twnE
-	L2W0KbReByWCivGtVRoM0=
-X-Received: by 2002:a05:7300:2215:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-389fc803c93mr413640eec.3.1797065931041;
-        Sat, 12 Dec 2026 00:58:51 -0800 (PST)
-Received: from gx81.tail3ecf1.ts.net ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770bd70sm4751240eec.24.2026.12.12.00.58.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:58:50 -0800 (PST)
-From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: [PATCH net-next] net: validate interface names before requesting modules in dev_load()
-Date: Sat, 12 Dec 2026 17:58:47 +0900
-Message-ID: <179706591595.3321089.17649596030946817700.dev-load@ikotaslabs.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Z+zfz2y7;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Ro006tng
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797067656;
+	bh=SeacoeewpomNSNEY7d5deOBEwzdjSfxMf42uNrvnsLQ=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Z+zfz2y7CV7gwat28ydP2akPbKg7tiUC+ylaxrY7doK7pN2M4dw35qk7glPDvvGWu
+	 IzuNwz92uLw6wCXEPstm6d52hgUG1KrweW2hCViGYNPj7jto9CbhiLA3BjRK9saDjQ
+	 IqvCWKANBl/+rE79UGPigoWeqUpA9iT4nkPtN8MoZqA0ZUlwMBvCLLKoJr67qO3qxH
+	 1Jz+CIo+GFWJUQv5ojVZFq4cWEO7WdiGF4hnX8P+3MNtiK0/c2f2rxqEK6gQ7Q2v31
+	 6yUKghO+ebFuQnkMO7d9vwGC6JHLtv7XNBVhBjuPN2qCqCtNflWIafzP3FHhx38J0e
+	 np1q1kZydkY2w==
+Received: from kr1-hmac-real-8 ([10.174.201.129])
+  by cvsmtppost106.wmail.worksmobile.com with ESMTP id c3VV2EuUQNWqJbMUhUP4pg
+  for <netdev@vger.kernel.org>;
+  Sat, 12 Dec 2026 09:27:36 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797067656; bh=SeacoeewpomNSNEY7d5deOBEwzdjSfxMf42uNrvnsLQ=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Ro006tngRvcDlbOLQUkUYzGQsAmmeOvIBK6Yj0aLtfMKj0RaLR0ZUYVkg09ZHHDJ8
+	 +0kxuUmvjWeHDAkIZ5lDhuey7LD0eLq+q0T9XT3ZyWb/DfWftpN3hanBfTC+VOBI5/
+	 8DfXrpn1vm47QoM7zRD4JVR72eXf8zpODjdf1AU1nSw2qEXFpDp9KSIR6qmf5IIUQV
+	 ZnoRLzrJUo1TVJ0CCjWyOP2w0S5yg/gw/bZIO5ImTco4zdhITUzhkk6p4vWfHcIELT
+	 l2XXt8nDkDyD00gIBfeS50YNdFubbd8X6xGLor43u4XnbOVk+4KLxmOb7/YBS7x+CK
+	 hkfzq3Pq7ufzg==
+X-Session-ID: Jdtq-kjZQLiEGYqtMnytGg
+X-Works-Send-Opt: wdnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAudjAuraAvqKAU/FokYjHmm
+X-Works-Smtp-Source: sqbqKAblFqJZ+Hm9FxU9+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id Jdtq-kjZQLiEGYqtMnytGg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 12 Dec 2026 09:27:35 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	David Howells <dhowells@redhat.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Cheng Yongkang <teel4res@gmail.com>,
+	netdev@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH net] net/packet: reject MSG_SPLICE_PAGES in tpacket_snd()
+Date: Sat, 12 Dec 2026 18:27:35 +0900
+Message-ID: <179703552431.3535708.10498891985402384778@skku.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,35 +98,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A lookup miss in dev_load() can trigger a module request using the
-interface name. The fallback passes the name through unchanged, and
-modprobe now accepts paths as well as module names. A path cannot be
-a valid interface name.
+With a TX ring, packet_sendmsg() hands the message to tpacket_snd(),
+which sends the frames queued in the ring instead of msg->msg_iter and
+returns the number of ring bytes it sent. That can be more than
+msg_data_left(msg).
 
-Use dev_valid_name() after a lookup miss to skip both requests for
-invalid names. Leave the alias lookup and fallback order unchanged
-for valid names.
+splice() to such a socket goes through splice_to_socket(), which passes
+pipe pages to sock_sendmsg() with MSG_SPLICE_PAGES and then releases
+pipe buffers for as many bytes as sendmsg() reports. Splicing one byte
+to a socket with two 64-byte frames queued in its ring returns 128, and
+the loop releases an empty pipe buffer past the one it handed over:
 
-OpenAI Codex assisted with the change, commit message and tests.
-A standalone test with a stub module loader checked lookup hits and
-misses, capability combinations and alias lookup results.
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:splice_to_socket (fs/splice.c:827)
+  Call Trace:
+   do_splice (fs/splice.c:863 fs/splice.c:1304)
+   __do_splice (fs/splice.c:1386)
+   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
 
-Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+MSG_SPLICE_PAGES is in MSG_INTERNAL_SENDMSG_FLAGS, so only in-kernel
+callers such as splice_to_socket() can set it, and the ring path never
+uses the pages they pass. Reject it with -EOPNOTSUPP. The non-ring
+packet_snd() path is unchanged.
 
+Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- net/core/dev_ioctl.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This follows Willem's review of the vfs patch that clamps the
+sendmsg() result in splice_to_socket():
 
-diff --git a/net/core/dev_ioctl.c b/net/core/dev_ioctl.c
-index f6029f60c1dc..e604215077fd 100644
---- a/net/core/dev_ioctl.c
-+++ b/net/core/dev_ioctl.c
-@@ -663,7 +663,7 @@ void dev_load(struct net *net, const cha
- 	dev = dev_get_by_name_rcu(net, name);
- 	rcu_read_unlock();
+  https://lore.kernel.org/all/179607207060.562302.2730435649142138817@skku.edu/
+  https://lore.kernel.org/all/willemb.ef87710a3fc0@google.com/
+
+That clamp stays as defense in depth. Replacing it with a WARN_ONCE()
+in splice_to_socket(), as iter_file_splice_write() has, is left for
+after both patches have landed.
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype. It reproduces as any user, in its
+own user and network namespace: a one-byte splice() from a pipe to a
+packet socket with frames queued in its TX ring. With the patch the
+splice fails with EOPNOTSUPP and nothing crashes; write() to such a
+socket still sends the ring, a splice to a packet socket without a ring
+still goes through packet_snd(), and psock_tpacket passes. The
+reproducer is available on request.
+
+Tested on net 035e85510185 (with KASAN, without the vfs clamp); the
+patch is against net.
+
+ net/packet/af_packet.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index c93a7ff7bd89..77b2a7700c13 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2799,6 +2799,9 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+ 	int hard_header_len, hlen, tlen, copylen = 0;
+ 	long timeo;
  
--	no_module = !dev;
-+	no_module = !dev && dev_valid_name(name);
- 	if (no_module && capable(CAP_NET_ADMIN))
- 		no_module = request_module("netdev-%s", name);
- 	if (no_module && capable(CAP_SYS_MODULE))
++	if (msg->msg_flags & MSG_SPLICE_PAGES)
++		return -EOPNOTSUPP;
++
+ 	mutex_lock(&po->pg_vec_lock);
+ 
+ 	/* packet_sendmsg() check on tx_ring.pg_vec was lockless,
