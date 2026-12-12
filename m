@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076449;
-	b=JP1kqoGXRjv9bwPeAMPFSHkws+tnPEp0lOiN75gHXjN5SdJTl5heEMgZ9oB+SW1LI0Jm
-	 Gcy09aoRmTr97zmOUqGqxHckFRRwBsiubcRg2Z/TFAxY2aiw8dxoXoCEjgT91V9XgUIrd
-	 2mdVlbenqnH+K7bj9bLvc0FA1kDRUTHKOfKXNB2nVlTVH9EKGYhhdzJvslbHQfSk1uDVX
-	 8MPJfCFZH8uHIkkjlvKaUJWSeEQM5hjGbninel9vGCZUDoXcQVjwnEY9uou0oszg8t+Ph
-	 m7WvgMq94xZbwxJ1KczmBORCNX9Da1aOBHbWlUAW+2oH63PnTfzj15iecMLFv/GCQ/A==
+	t=1797078030;
+	b=DFpmwEbMknWrGw2yi9JvRY3Z9YON7Nf0LV9P+XncTJOK4VWXz48V6kiBxWvbYFBd4Cjp
+	 AYlLSBB9o9r+vUkXqIv/w8oE/sND/BeTA2gGbaX1FHBIuddqrOyzgSW7YireVUgQYLOww
+	 yc0cKKP2A+YlwEXe0HcSaM7yhaKCe3AdD7gI/KNgWTx+lduGFa5oiQ/1kmv3tTdiE0JB2
+	 SwhLWHFMGJbeKDbh+4BoM3XhKzsL0teKIxVX3v5oIYj7UbPDUdOzlp9Yk0exXi4YHixi8
+	 jILUZzqq1HqFYohnE0YP3z97EEcwf0r43A7wY8zxwagj9iuPKZxkuAaTdbZYSIFaqSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078030;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZfDiqOmV8hukDPDU1R4zxYMJE724ed0sgRsLqUJWS3Q=;
-	b=ERO/4PlZ+T1MrqULaMGbg15mUiqIoehuspaHl1Q26nkchddaNstyTXqp4Qjkzm2VRK9/
-	 7BvY3+G9kMJipvJ3ZGXMMjLUG38+sYy+0w/Ch1dXVKhfwkxlAUUt4HdIhEbwn+ED4q8/H
-	 jLtKpkiqkZFBZP0Iq0ZdLkBcS9jBStmRe77ESjgkM3Qzym9EST2marcPUQMbqGtq0IuyC
-	 uIos5/OAeH6EZVFUqKLjWAz7PF1j6kwjvxszDU8QuTkXhpXoVlKjj5d/6b0hQT4rfLva6
-	 tLnzJeiIr6lwTA1rgRkMVLIPVuQnH2ktZk0YX7S2c9fYL5/+2ACaHnyraUjufaCQStg==
+	bh=AsMcL9Jz/RcaIm1u19S0vQNwIgl7QI5hhr6fJZ8Yz6E=;
+	b=Vci1hrFIKHHQlbp0jHhdASaT6BDTQHksGAEEGGmr9MGW416nujJp1ISe8JtfwdeRY2tP
+	 i3DlYuMmjOCOb44pWIU1Fae5gyWf4wOWH9DhxNPz46upSs82xYLRzxZXUyV4ZrenJaDAY
+	 KgV3dPQWA2sxUOI74/+jgVoQcfj3GcmCMHmund2oRF0H+sCVkWb1jE4+Ra6fhhBVYq6mz
+	 XNTsF7HLbg4Y/bQ/jh+ex8H+YWKVJiZTtN/6UJt0puoGpbU34qDUPcHKrq5XOh0IxKETp
+	 dbuepD7jiec4OT84HC4WVkJbjK9U1Gz8NgITFv0SzrPZ2a3S63GmcaF+yASWjQBMjBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foxmail.com;
 	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=gpezwopO;
-	arc=none smtp.remote-ip=203.205.221.233
-Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=uT1Ujcno;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CF9606A31A
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 11:54:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CF9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB663606A31A;
+	Sat, 12 Dec 2026 12:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB663606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=gpezwopO
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=uT1Ujcno
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797076443;
-	bh=ZfDiqOmV8hukDPDU1R4zxYMJE724ed0sgRsLqUJWS3Q=;
+	s=s201512; t=1797078025;
+	bh=AsMcL9Jz/RcaIm1u19S0vQNwIgl7QI5hhr6fJZ8Yz6E=;
 	h=From:To:Cc:Subject:Date;
-	b=gpezwopOaQJOz3pxc10cqhrjsMCLH5wDUuw3vAqQjDAWTacb+6EJsVuMHLS7JeP/B
-	 i6C07IyFCYcwo6LSYfpMSZbQARQHf9s0HWtsRMo0lbWnBVpPYaivKbL0PODboQ7gEf
-	 1e2+lr1oCSC61EaSMNav9JyqHDznimmbszAZ8FDU=
+	b=uT1UjcnoAGcbvHO2/nSf+XFlcvFI21GLrxbdIHdxvUUoIDP2QfnOv+T5JfOlyEruk
+	 JxuQwdJzJ/NQaXC5jEdh/j1j/r80ZgMISR/xKMff2O8FE8szHTuoVAI28jovW0aSql
+	 sSOXMJURqC/z5bYP87igrCXoZ1C/FYDS9pILW+Jg=
 Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id D8087C31; Sat, 12 Dec 2026 19:54:00 +0800
-X-QQ-mid: xmsmtpt1797076440tgobrpl2q
-Message-ID: <tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807@qq.com>
-X-QQ-XMAILINFO: NtJ3KPVhtqcif0IVpTeMQyDx6I0VRC4fOXMGEZ3Z0jeCJ8jneavATvbPhabQ1Q
-	 LmHbo9MCd2EPUYRmTy+ey+5SYgRQOeMXLxe/00tq9sr93TGztBmWZG0V/VsBB1GOYSkweyy78iaw
-	 l5MtgQGRnDGqdT+yj70RZSgkC/0Vjfg3pnUB8hUQ0DDeAcgNtCusx7HR9hf5hqZWMofvWRz8cFuh
-	 CgAOEJTjnhQ9e1VcUHO83xwYDY0WgH1J2LJPbcaIgYF9GjwEcuJoF/XOe9Saax7haN7sxJ008vlk
-	 XJTgmPYB40mqhtGDhbm0lR6BM6EITFJ+xtkG2I9Ymkz/M1iZBUb1qlCbaldwH7Aa5UzYewYN6JjF
-	 SPwebPUnWgfLiMWddtabbWvOBcPYQJSXQVe+KIZ7omgXGMFn+cixwWCsVvJRjTDdJrRIYF/IxZF8
-	 LpsRwv4ebiEVqOtNmkfWjZF1Gur3cuWNGgvPykAavSorQtGYsyVekmIJmpoKodZEqFjkTz78LlO9
-	 uTXlDVZq7e4G3fvMOcX65J3FWaXFP0oS6HUIWehsFHLtZJ6RY0uTJEME+C3XYq4USdycIH0/qTjZ
-	 G1Qu+PldmE+b99yUo8A2FwGKGogxmJWjr/CP0xvXL1si3lHxo2J84k12R/c5SAxRHoOw2Ow/+iJe
-	 j2OLlgMicsqIYQObJLjAFvsbljhJqFu4JPcCBQ8MXH81MyPUwOKRrg8te+kGcweRe7AExSdflsC7
-	 UmKM7N5dQci5Vl30ODxZt+TM6BMOf4gFY8dR3lGs1q17Tc6esiObcpCvo7S8ZYTtZ6Oo+Xu3gtHH
-	 Rt1h/AY5bZwBCSZkNbJe3cTu5Vmo+IAuToz/3RViSVT3Fj00+wQIBc/LA6as9ffpYt7ETUYK4wxy
-	 TROORG+0uVB7qRO9jd+gRbMT6GwtzAwj8SuXkOkMGlT0RhpNHfFsnKySXlBpF1DAiySeg2WU/9PP
-	 uri2mdkr4GJeopNOotrTe/9leG9JAG1nZ5fmS2ekUD5zysokDU8artxnIiEkGzMsRMRrpAyR44+v
-	 4vtPHUv2nBy+63NmyLvmZaQNqgYbz9N3G3b29HT1J+lgGtR95V7J9/m6duuNF+vrYhHUFiV5FuFC
-	 AvT5OgDA1VpzS7IvJvdmyjvzBocuE1+CooVXcy
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 5160125F; Sat, 12 Dec 2026 20:20:22 +0800
+X-QQ-mid: xmsmtpt1797078022t743ow4k2
+Message-ID: <tencent_18F034C5E1FCA843BE81B5E944881A60AF0A@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+AtsQttOscndNumzoWFwxbkMTFeEa5bDxlh6BnIDUK20DhgEzop
+	 g/XGL9HxIMVkfHWWSPJDekxjhYRizwGADeBJYwLmIp440OiG1ddWLlLZQf95I9yxPrAWQaKPa2IE
+	 j7ox/0wdfrD3/ua62iLAzleaAI1fWuKaUiv2ZnSCgLL9wdnBZmaN3RFVMaggPkq24tL+uILYHErw
+	 dPKHjxiUOK9UaBLe8mve140baF4mbWzOkAtqYURDZwrMxCwQOHEBHBa2H8qnczzgFgTLq0kd5g+U
+	 m8xfwdIE+qtSgbRiXFPp2VIqpaN9Agws3/3S4PdDaErSGwd55HTb+L4Wk+p1VwNkLSmFzECYDhYm
+	 FuqIwEvrBHJFee+O3EvRNaLpbvLmoaijtdaydb6Qa4ltyiocauC27rKg87c0mr4v96DNN3Cytx8+
+	 9R0vYz644uBseMQ1DFzbKY1XPmHXguwaZ6uH/bKcdJZY8A9Iv0sXyJIRbcTiNHgMqxBCkDuFjwcE
+	 mGn76TOi6mcjHeApPHJ68p2ifRSJXXzmhke+J964cWcKSZ3+xgRPOvc7xlgvIFkY6OQDkgUYd2vA
+	 8BFl5VEBCHfVUDcZ2UkQY02WP3uT3SqNjer8a/MTWiOiLPgoI5TFAfLGoewbJpM/plD93vRaUdxM
+	 l5K/DZi5bMi4o4eVlFfDtek2J6ua5YSvAyV439uC3UAuxjBihK+Zt3QzhDQp1ogk/1Y9Dimhmapv
+	 4mq97SzNR1AthHtWoXGzPKzoGKPetM9SLflYOTG8c4mS4FFbzed8skg9UfpuI223ZlUVdnNpmzj7
+	 lgG65yWl+cQQrWoO478lwuSxa/gl9UlktIZyIvlQYxg0bxCVw+orR/J9sLM6GckgbJfcjEnIRph4
+	 3UT293pXp/afPwdhaxKNdj06xCIGHoTevU838q+OOn0/fYKSbRRoNj5F6P0ltwNrmhnA+1jqJ5hS
+	 /iZDBCKvnjOK9Fe1U9GdftjjOyF3MhKAAPONKMIHStRrRyBEGeALuD55FNR6n/AZTu3oI672jg17
+	 jf4Y7mdY0xbEAZj6n09amU1JUigmO9TAZHPXpUsxMzzQJA7v9fUJGkp0sSDx0Yz2DTIxb3H8FsEA
+	 xM4zeA7//nDY+TQc1T/Hye36Mj7TZ0yfwwwbBe
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
+To: Sukhdeep Singh <sukhdeeps@marvell.com>,
 	netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org,
 	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Lingfei Cheng <chenglingfei@foxmail.com>
-Subject: [PATCH net] net: ns83820: drain RX tasklet and refill work on remove
-Date: Sat, 12 Dec 2026 11:53:57 +0000
-X-OQ-MSGID: <20261212115357.2092842-1-chenglingfei@foxmail.com>
+Subject: [PATCH net] net: atlantic: unregister hwmon before freeing netdev
+Date: Sat, 12 Dec 2026 12:20:14 +0000
+X-OQ-MSGID: <20261212122014.2149903-1-chenglingfei@foxmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -85,62 +88,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ns83820_remove_one() unmaps MMIO and frees the netdev without draining
-rx_tasklet and tq_refill. A pending tasklet can access the unmapped device,
-and refill work can access freed private state.
+aq_pci_remove() frees aq_hw and the netdev containing aq_nic. However,
+devres unregisters the hwmon device only after aq_pci_remove() returns.
+A concurrent read of a temperature attribute in sysfs can therefore
+access freed memory.
 
-Kill the RX tasklet before cancelling refill work so the tasklet cannot
-enqueue new work after cancellation.
+Static analysis identified this lifetime mismatch. The QEMU test on
+Linux 7.4-rc6 (292ac9b693fa) used a hardware stub and a kretprobe that
+delayed devres cleanup by three seconds. KASAN reported the same
+use-after-free in all three runs with the unmodified Atlantic driver.
 
-Found by static analysis and validated with KASAN on Linux 7.4-rc6
-under QEMU using an emulated e1000 as a substitute device. A helper
-altered PCI/RX state and manually queued refill work with a delayed
-callback. The UAF occurred in three unpatched runs and was absent
-in the patched run with the same helper.
+  BUG: KASAN: slab-use-after-free in aq_hw_read_reg+0x31/0x180 [atlantic]
+  Read of size 8 at addr ffff88801125a018 by task cat/102
+  Call Trace:
+   [...]
+   aq_hw_read_reg+0x31/0x180 [atlantic]
+   hw_atl2_mif_shared_buf_read+0x6b/0xc0 [atlantic]
+   hw_atl2_shared_buffer_read_block+0xd3/0x280 [atlantic]
+   aq_a2_fw_get_mac_temp+0x8d/0x100 [atlantic]
+   aq_hwmon_read+0x14e/0x280 [atlantic]
+   hwmon_attr_show+0x15b/0x380 [hwmon]
+   dev_attr_show+0x4d/0xc0
+   sysfs_kf_seq_show+0x159/0x280
+   [...]
 
-BUG: KASAN: slab-use-after-free in queue_refill+0x23/0x1c0 [ns83820]
-Read of size 8 at addr ffff8880111a90d0 by task kworker/1:1/40
-Call Trace:
- __asan_load8+0x94/0x100
- queue_refill+0x23/0x1c0 [ns83820]
- delayed_refill+0x70/0xc0 [ns83820_trigger]
- process_one_work+0xbd6/0x1040
- worker_thread+0x3da/0x800
- kthread+0x297/0x300
-Allocated by task 83 on cpu 0:
- alloc_netdev_mqs+0x11a/0xec0
- ns83820_init_one+0xf1/0xdc0 [ns83820]
-Freed by task 12 on cpu 0:
- kfree+0x165/0x700
- netdev_release+0x67/0x80
- device_release+0x8b/0x180
+  Freed by task 100 on cpu 0 at 41.533615s:
+   [...]
+   kfree+0x165/0x700
+   aq_pci_remove+0x11a/0x180 [atlantic]
+   pci_device_remove+0x8b/0x180
+   [...]
 
+Register the hwmon device without devres and explicitly unregister it
+in aq_pci_remove() before unmapping the registers and freeing aq_hw
+and the netdev.
+
+With the fix applied, opening temp2_input in the same QEMU test
+returned ENOENT and KASAN reported no errors.
+
+Fixes: 4c0131539fc0 ("net: aquantia: implement hwmon api for chip temperature")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
- drivers/net/ethernet/natsemi/ns83820.c |    2 ++
- 1 file changed, 2 insertions(+)
-
-Test baseline: 292ac9b693fa (Linux 7.4-rc6).
-
-Validation covered synthetic refill-work teardown only. The RX tasklet
-path, natural timing and physical DP83820 hardware were not tested.
-
+The patched module builds with CONFIG_HWMON=y, m and n.
 A reproducer is available privately.
 
-diff --git a/drivers/net/ethernet/natsemi/ns83820.c b/drivers/net/ethernet/natsemi/ns83820.c
---- a/drivers/net/ethernet/natsemi/ns83820.c
-+++ b/drivers/net/ethernet/natsemi/ns83820.c
-@@ -2209,6 +2209,8 @@
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.h    |    1 +
+ .../net/ethernet/aquantia/atlantic/aq_drvinfo.h    |    1 +
+ .../net/ethernet/aquantia/atlantic/aq_drvinfo.c    |   24 +++++++++++++-------
+ .../net/ethernet/aquantia/atlantic/aq_pci_func.c   |    1 +
+ 4 files changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.h b/drivers/net/ethernet/aquantia/atlantic/aq_nic.h
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.h
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.h
+@@ -151,6 +151,7 @@
+ 	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
  
- 	unregister_netdev(ndev);
- 	free_irq(dev->pci_dev->irq, ndev);
-+	tasklet_kill(&dev->rx_tasklet);
-+	cancel_work_sync(&dev->tq_refill);
- 	iounmap(dev->base);
- 	dma_free_coherent(&dev->pci_dev->dev, 4 * DESC_SIZE * NR_TX_DESC,
- 			  dev->tx_descs, dev->tx_phy_descs);
--- 
-2.43.0
+ 	struct pci_dev *pdev;
++	struct device *hwmon_dev;
+ 	unsigned int msix_entry_mask;
+ 	u32 irqvecs;
+ 	/* mutex to serialize FW interface access operations */
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.h b/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.h
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.h
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.h
+@@ -13,5 +13,6 @@
+ struct net_device;
+ 
+ int aq_drvinfo_init(struct net_device *ndev);
++void aq_drvinfo_free(struct net_device *ndev);
+ 
+ #endif /* AQ_DRVINFO_H */
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.c b/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.c
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_drvinfo.c
+@@ -131,18 +131,24 @@
+ 	struct device *hwmon_dev;
+-	int err = 0;
+ 
+-	hwmon_dev = devm_hwmon_device_register_with_info(dev,
+-							 ndev->name,
+-							 aq_nic,
+-							 &aq_hwmon_chip_info,
+-							 NULL);
+-
++	hwmon_dev = hwmon_device_register_with_info(dev, ndev->name, aq_nic,
++						    &aq_hwmon_chip_info, NULL);
+ 	if (IS_ERR(hwmon_dev))
+-		err = PTR_ERR(hwmon_dev);
++		return PTR_ERR(hwmon_dev);
++	aq_nic->hwmon_dev = hwmon_dev;
+ 
+-	return err;
++	return 0;
+ }
+ 
++void aq_drvinfo_free(struct net_device *ndev)
++{
++	struct aq_nic_s *aq_nic = netdev_priv(ndev);
++
++	if (aq_nic->hwmon_dev)
++		hwmon_device_unregister(aq_nic->hwmon_dev);
++	aq_nic->hwmon_dev = NULL;
++}
++
+ #else
+ int aq_drvinfo_init(struct net_device *ndev) { return 0; }
++void aq_drvinfo_free(struct net_device *ndev) {}
+ #endif
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
+@@ -351,6 +351,7 @@
+ #endif
+ 		aq_nic_free_vectors(self);
+ 		aq_pci_free_irq_vectors(self);
++		aq_drvinfo_free(self->ndev);
+ 		iounmap(self->aq_hw->mmio);
+ 		kfree(self->aq_hw->priv);
+ 		kfree(self->aq_hw);
 
