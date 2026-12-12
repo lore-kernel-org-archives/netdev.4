@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097195;
-	b=GHiIT4JkMSCgn91hRDmJTjFWCMlu10GmPgXnBGPbKddC7XOASemThRejCAZ7K27EMY+I
-	 Esa7AhZ7RXiFRB9yj5KzKyeljO+u+mf6NsLC4sY6e1DB6rlET3dpxvIunOcRn4yZHHEAX
-	 baRJHdbFiraukqz5IwCnBvF7bKpN30ZwAyzBhF+dctopP2dBcXqlw3AflHrSiOPYTILZT
-	 ewRukR9RfIXKm3TiImySXUaMSBllGXpxYbMo+tFGw7dXboC791XaQsLoklLl2WEQpdXq1
-	 u2IG64h/PEm65N+fwM3jmnfZAjePFOeoLl0LefF3Lfq0RceBENkbdEVuEw/a1Ck/48g==
+	t=1797097243;
+	b=o7FVxnoGGiyfDZoEx7U5fvdYNjnBwvH7Ea5c8iSPPcx7vR/ZB4Eoq77rRyh2wo14prba
+	 jpJ3FsHZXaiEVQYqMOENj8npKOO0IxULxPcUBLlwehiYdAExT8Imnp/EiJBaSxpINZLty
+	 GBpi95IGfxGD4lzF3ffsh7M5eq3eOkLa/rCDAS/DGWTYuiOTfpx97ek6LQJj9MY9AuPUO
+	 vtYCqlq+uwzSEWU20ngo/MZLMVKh0SbdZmdHS1zN9YtHakW0G2AyfA+7klGwh9zm0taYF
+	 AjL6uQTDcMju1OrrkIXPs2TEc+7isDGicqqKabHHOj+qdopxw5zEBdxepXOaI5m4DpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097195;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WhrEvHqOzBLZRULJjISlMuiOX5C+j3Mdl4e9Z7ZDX7M=;
-	b=qmv0q5bC1KrtDkFIBHpVsL5+91es9s1Fr0fwv8LEXwDATIgopKhG74aP0HKWZ/2PY9lD
-	 LQU8hHfoGkrCQSVoI3o3gyO510NhOcFhmlaYyTXIQQ4imksoWvo6qT3PSodmlv1+/zcw7
-	 8gmr7Y5DNDNFTR5kjdD4dyncijXjzvnW0Ym8U+CttbrWkEiGSRi+vZ4yH5MNoj/EZPJX2
-	 +zGwAtgi7Q/w0KXBWbRJWeX8gTo87fvP4xxMx0qeMp6Nj7ktH9d5/y7k7+r33l7BbA5Vp
-	 PCsyZBdiTFqfPoqPr6G/YTSOkndyZe48YXjfUpbh17Rbm5QupOgcTWUXxEdHURUCxEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RgwLZK51p2MpOw4RN0yW1k+yGisiEE0pJs8BYTKI77c=;
+	b=cX0VdlS6ce68a1kQ+EnSyN4W7vqc6EjoGWH8FhvL2EwbdbFCrrOpl4s8qjaYjQhjQEfM
+	 TnuJ+VN74EmMHF3467T//ohMlJ9UdOamAeXUKLxBArsjCLv7olowY+E9UoubM4QdNPP+J
+	 oeLnitkcWQgWnY9QkTRmkoCe+CzcvPpGyQBgbyJwTJHSX64hshHx6pF/xrcZhbvrrSdnw
+	 uvyP2EJY/ZZQ2PWjSJlzDcq2kgWlj9vfVKRe5Prx/+AX4mYYso1qOgC4po9x/aMz+C0TM
+	 lf9MLabUfRId2E3RteV7+W99sxEiPmgH3O+iSxC0YYFwAQ+KjTyToTh1k14rMSVI2uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkOYGK7N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXruI0tC;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F46B606A325
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B38606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:40:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B38606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkOYGK7N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052B61F01565;
-	Sat, 12 Dec 2026 17:39:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797097194;
-	bh=WhrEvHqOzBLZRULJjISlMuiOX5C+j3Mdl4e9Z7ZDX7M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MkOYGK7NR8+8bFs1nm9yGoW9CZRY5w0LEr/YJzgnoMfNLFDJzMohtAuER0TKCKJwK
-	 ly1836m65V38pU2oggKnLaVVrP1U4X2NX9Mpvd5b2cBeA1e03KLT329TeVUIeFuk91
-	 hb5QZUz2lVwWzurUoQQvzNVqXe63w7eADHBS7h+ZqVzUA46CQ1WyFmbUXrTbBAADIz
-	 L9kzvYqAMd6KQYOVQVmW29mgNqs+eUIJTZhqNELh1E0Tljs2JO08avfTPaLrJEFjAw
-	 t3ZqKx04j2tyW9W5nf1qFhRMlX0r7gLEPuIiDEORsnw42h3u82KPvTKmorpe2YtJcP
-	 0Dx4zSlGBmwBA==
-Subject: Re: [PATCH net-next] openvswitch: give the CT limit exit helpers
- their real pointer type
-From: netdev-bot+sashiko@kernel.org
-To: xuyuqiabc@gmail.com
-Cc: netdev@vger.kernel.org, dev@openvswitch.org, aconole@redhat.com,
- echaudro@redhat.com, i.maximets@ovn.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- vega@nebusec.ai, weir@nebusec.ai, xuyq21@lenovo.com
-Date: Sat, 12 Dec 2026 17:39:53 +0000
-Message-ID: <179709719353.3148.14967153745102435017@kernel.org>
-In-Reply-To: <20261208223639.82501-1-xuyuqiabc@gmail.com>
-References: <20261208223639.82501-1-xuyuqiabc@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXruI0tC
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8d1aec63541so1157144b3a.3
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 09:40:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797097242; x=1797702042; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RgwLZK51p2MpOw4RN0yW1k+yGisiEE0pJs8BYTKI77c=;
+        b=dXruI0tCboA2+UIqhHyoxjFBnzL2DEn6yz458lgvfoNWANBJssp6KSOqpcz+4EGBWR
+         NtioZWPT+tzWn5bVM86hVaLVLks2Qvdl5/5wMLsKDkzhHSvNj8bXwpHDlOuPmY61pv55
+         mYkdyHH5q5krX3eV2P+o9LzCw8qIoJKzfSyS0CmmkSJra/fiaeN8fNS/iAa7gFrtFs5M
+         VgO3p5VwC8ncnmJYv3FSGdEb4IJn8X9oPd+NTIsKVbOiBXG9sn4Kp/Z8r3mBaXLh+57R
+         RCUNNs2S7jF7AaEetpf153ih9hFOCelUuL3Xuwl623OzkJOPY7c4Ws96BfcX4+TCruxy
+         gI/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797097242; x=1797702042;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RgwLZK51p2MpOw4RN0yW1k+yGisiEE0pJs8BYTKI77c=;
+        b=Sc5F5RzVcR+/5PuD9LcogfRqlQSxaArB4wBfHr3mUkrMhWecBbqYxxxjksBvARa3J7
+         POBYST6vJqUiQmYRgVfK8E4s3AkSIfcP9Lt56iir50DIGolXPA3RfAO+38CEy7Eu/Vrj
+         yQyhJNDyNCnjvaw8SAb8RBM2j1rvUPy2Ojh6Lzmf0L6jOcokWkjdlJflX1CE5zMb02ME
+         RyKbNIkQubnlYelT722IuLppewVyGGb4t8pm7XYRUfpokDE4m625JEfyXYYVgD8Ue7y2
+         uHLu6FwV5dILwGOWDumkOSrjuXylUNllLaNhVTS4U/JFGv0SbaLn8PcS6XWcJXrIZmHc
+         olOg==
+X-Forwarded-Encrypted: i=1; AL+hErG18mRcCDDX+ccZzpWhDQHRdrhoMWdPAjRiGTuZtRONQkfhmgdfo7FIif+1JvcSUBKbV05L9SY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpEp5NV5APJmSo/Lk750nQpOiFuEeYfM5O1yLIO2j+lE+dlL5y
+	3B83dcj6yiG2INpFsuM2gIO3YDOc6fe3PaC3qL0vKmWXfTIhPfcDrpzY
+X-Gm-Gg: AZFdTZfsQYDaLcRE9M9x1YOMRkRKFscSsTXq1vqu7SQmpDGJG0Z4sq72CxRnFGeWHJL
+	y4RbZ7EVqX7YloiqwTgsx19X0bBsqV8KKCkeVwc3z3rSBcIhUipJD5EZxWu5HJvuIYhVj/412/+
+	7nRV5+FHS09EWIcucWPHiMycXXeuJ1haCT8/BJ1aksBV2xmC/qpTR8MWiMkgvJUF5TSulrc+g2Z
+	gUS2OJC1bNRS27jXyEqvOHoY/OxQXr5rYLqNlDbvb7xB7x8pLf7urQI9j4Fw13tVbFLJBmJm/hj
+	wNW8jevKqT5h8BFrgP7s3ky5m2NLHndyCUCPON4/itNp2HbWyWmYR+H1rBiHtqqzg/Di/Utto7r
+	ox6uhrTH22tZEbUze+ZjlNel1UXarTVJDAVsawh5BG4k0G829xejbiEpo+4OOv4zoZNwNm+uoAY
+	8JRDsC/RuU/zjFHmdytMuvQ4rAS99rN0us18FaM1oGNgJsj5bXSmynsIFylPFjyt/CzhZ3x8fik
+	zFvtcsRWJQzjlo+u1Ighm4NZX8ArEEv4Sb/Ge5RiN2GrBAiSmLPLj+LovncKJUj7cgVo/nA4hvw
+	+mOVy5Io6W00wTzfuixb2hpLHW7L1y6qnfQaZWbdNQXSLS+UiUl/1cHzpWolRp538ZlmT9lUEDy
+	abIx0NBUW1eC086nX2mAn6lOU2h7z5nZSjsfY6anZBKBav7WKaZTRjxz0Rw709A==
+X-Received: by 2002:a17:90b:5844:b0:3b8:6fa6:99af with SMTP id 98e67ed59e1d1-3b8e9fecd6dmr1179218a91.45.1797097241754;
+        Sat, 12 Dec 2026 09:40:41 -0800 (PST)
+Received: from localhost.localdomain ([42.119.84.11])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3cf6f5sm4495211a91.2.2026.12.12.09.40.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 09:40:41 -0800 (PST)
+From: Lee Seong Hyeon <ihopenre@gmail.com>
+To: alibuda@linux.alibaba.com,
+	dust.li@linux.alibaba.com,
+	sidraya@linux.ibm.com,
+	mjambigi@linux.ibm.com
+Cc: tonylu@linux.alibaba.com,
+	guwen@linux.alibaba.com,
+	wenjia@linux.ibm.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	willemb@google.com,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: [PATCH net RESEND 0/1] net/smc: out-of-bounds read and write on the SMC-D loopback RMB
+Date: Sun, 13 Dec 2026 00:40:12 +0700
+Message-ID: <20261212174013.106-1-ihopenre@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,101 +108,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Resending to netdev. The first posting on Nov 24 went to the SMC
+maintainers and security@kernel.org only and got no reply; the bug was
+found with an AI coding assistant, so it is public anyway. The patch is
+unchanged, rebased onto net 035e85510185 where it applies cleanly, and
+retested there.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Related but separate: Bryam Vargas' "net/smc: do not reuse the DMB of a
+nocopy device" (Nov 28) changes how a nocopy DMB is released, this patch
+checks the DMB that the peer names at attach time; they touch different
+functions.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Affected: v6.10 (ae2be35cbed2 "net/smc: {at|de}tach sndbuf to peer DMB if
+supported") up to net 035e85510185. Reproduced on v7.3, mainline
+20eef29b7c84 and net 035e85510185; older versions were not run.
 
-- [Medium] The commit message names a cause for the sparse warning that
-  the diff never touches.
+With loopback-ism a TCP peer can replay a CLC proposal of the host to an
+AF_SMC listener and send the accept it gets back as confirm with a smaller
+dmbe_size. The connection is attached to its own RMB with a wrong peer
+buffer size, and later sendmsg()/recvmsg() on it copy past the end of the
+64K DMB. Details and the KASAN reports are in the commit message.
 
---
+Conditions: CONFIG_SMC, CONFIG_DIBS_LO, at least one UEID configured by
+the administrator and a listening AF_SMC socket. The peer needs TCP access
+to the listener and one CLC proposal sent by the target (it carries the
+loopback-ism GID and the UEIDs in clear text); in the reproducer the
+target makes one outbound AF_SMC connect to the peer. No credentials.
+The out-of-bounds copies happen in the application's own send and receive
+calls and depend on their sizes. The data written is what the application
+sends; the peer does not choose it and gets nothing back. A server that
+sends a banner and then echoes with a 1 MiB buffer got stale RMB contents
+but did not go out of bounds.
 
-openvswitch: give the CT limit exit helpers their real pointer type
+Reproducer: C source, runs as init in QEMU. Available on request.
 
-This commit changes ovs_ct_limit_exit_start() to return
-struct ovs_ct_limit_info * instead of void *. It also changes
-ovs_ct_limit_exit_finish() to take that type directly. The goal is to
-silence a sparse warning about rcu_replace_pointer() that the kernel test
-robot reported.
+Tested in QEMU with KASAN on 20eef29b7c84 and again on net
+035e85510185. Unpatched: out-of-bounds read
+and write reports in smc_rx_recvmsg() and smc_tx_sendmsg(). Patched: the
+listener never returns the connection from accept() and there is no
+report. A legitimate SMC-D loopback connection (two AF_SMC sockets, mode
+SMC-D confirmed through smc_diag) echoes 8 MiB in chunks of 1 to 200000
+bytes without a mismatch on both kernels. No new W=1 warnings; checkpatch
+--strict is clean.
 
-Closes: https://lore.kernel.org/oe-kbuild-all/20261206192628.ueMIjtzc-lkp@intel.com/
+Not tested: real ISM devices (s390), SMC-R, the client side (a malicious
+server answering a connect).
 
-> diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-> index d3326edcabf76..17a957d170b1c 100644
-> --- a/net/openvswitch/conntrack.c
-> +++ b/net/openvswitch/conntrack.c
-> @@ -1631,7 +1631,8 @@ static int ovs_ct_limit_init(struct net *net, struct ovs_net *ovs_net)
->  	return 0;
->  }
->  
-> -static void *ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
-> +static struct ovs_ct_limit_info *
-> +ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
->  {
->  	return rcu_replace_pointer(ovs_net->ct_limit_info, NULL,
->  				   lockdep_ovsl_is_held());
+The cursors received from the peer are still accounted without bounds in
+smc_cdc_msg_recv_action(). I have a second patch that validates them; it
+also stops the reproducer on its own, but it changes the SMC-R and ISM
+receive paths and I could only run it over loopback-ism. I can send it if
+you want it.
 
-[Severity: Medium]
-Does this change actually reach the construct the commit message blames?
-The message says:
+Threat model: an unprivileged network peer makes the kernel read and write
+outside a buffer, so I read it as a vulnerability. Its reach is limited by
+the conditions above.
 
-    sparse reports that conversion as an incompatible initializer
-    because the macro types its temporary from the replacement argument.
+The fix was drafted with an AI coding assistant; this is stated in the
+commit message.
 
-That temporary is declared in rcu_replace_pointer() in
-include/linux/rcupdate.h:
+Lee Seong Hyeon (1):
+  net/smc: check the peer DMB before using it as sndbuf
 
-    typeof(ptr) __tmp = rcu_dereference_protected((rcu_ptr), (c));
+ net/smc/smc_core.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-The rcu_replace_pointer(ovs_net->ct_limit_info, NULL, ...) call in
-ovs_ct_limit_exit_start() is the same before and after the patch. The
-replacement argument is still a bare NULL, so __tmp is still declared as
-typeof(NULL). The struct ovs_ct_limit_info * to void * initializer is
-generated exactly as before.
 
-The patch changes only the enclosing function's return type and the
-parameter type of ovs_ct_limit_exit_finish(). Neither one changes how the
-initializer inside the macro's statement expression is type-checked. The
-only change that would retype __tmp is casting the NULL argument, and the
-message rules that out.
-
-Several other in-tree callers also pass a bare NULL and assign the result
-to typed pointers, for example in net/hsr/hsr_framereg.c,
-net/batman-adv/gateway_client.c, net/ipv4/tcp_output.c, net/ipv4/tcp.c
-and net/mac802154/scan.c. That makes the macro-temporary explanation look
-unlikely to be the real cause.
-
-If the warning really came from the void * return or parameter
-conversions, could the commit message be updated to describe that? If
-the initializer diagnosis is correct, is the sparse warning still present
-with this patch applied?
-
-Could the actual sparse output from the LKP report be quoted in the
-commit message, with confirmation that it goes away after this patch?
-That would show whether the Fixes: and Closes: tags are satisfied.
-
-> @@ -1641,9 +1642,9 @@ static void *ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
->   * RCU grace period must elapse before this function runs.  The pernet core
->   * guarantees the grace period between the .pre_exit and .exit callbacks.
->   */
-> -static void ovs_ct_limit_exit_finish(struct net *net, void *data)
-> +static void ovs_ct_limit_exit_finish(struct net *net,
-> +				     const struct ovs_ct_limit_info *info)
->  {
-> -	const struct ovs_ct_limit_info *info = data;
->  	int i;
->  
->  	if (!info)
-
-[ ... ]
-
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208223639.82501-1-xuyuqiabc%40gmail.com
+2.53.0
+
