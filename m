@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037706;
-	b=f5FNgzWTDLN29J1Q7kcM+6izu9QI84FbJrb2JJN8GP/X2gjhcmbLGvU0r2Gfr45v+Dht
-	 7b+KxjJEiCi2p/4aZLS8qNrEcsAchsznU0+wWuPFKFRgmuHrPG1p//4EVf61hFIcvg7M5
-	 rauB7AdNxdWODnAHgjdYKWimCu0M7D/btErP3gNihal/eIdAPSXyYRliIBOHNeP+R2aQo
-	 bA7qC80G6Af3FYL/3KEbm6TYzjd103tK3Va/Q9PdOxbTQ17i7ndD8Bz5/KJi5c7T2v/N7
-	 fTgt5+M0VBRmsfjMucNkPx7RRxIajxTajZYi3zXVlyos440RwvQDjp0Sxg01dThUiXw==
+	t=1797037903;
+	b=nlVsV61OSBmzgt6Rov7oGOOp/ayVVsu4IXbdpNs51rrPU44jIqGaNCG1LW/fGE4y5veP
+	 dHq2aOZoVC8j6H4HjHJUIxYDMG35aCU1kERvxCeAKyYutnK0YFJI/lG2oD5Wqn4IYekFt
+	 ASCPVful2pwF+5Hcudvj1prAsao0uB3fLPkjNAVczmcAluZ9e3wiAOrf63icqwqZ9vCG1
+	 qDljJRez6rVIZtpCn7uaOWE5RfNQdl330mon/RtJzZU+THTEBSF8yrXvCqM5OJmO0dQXT
+	 R507gyZHKY9HFHzF1blW9UcbEG2GC2QPdvNa3cnSh9m12ztuUu4iYShpicdj/CIXvMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037706;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c4zJVnZrocPcbz/XC+pOFe/8Ax6bJ9/CFiaV4B0KfNI=;
-	b=TrPVKmMvuZbxygk18TaXnJtsZKg6et0Yig3EfXvKXXmJC4IO12VDCggy6evMdoSQJg1n
-	 5Rhez+3Wmlm2+tLZGTiTb3LyBSwUgMI9m+OXd7VvY0T7+3MlWROj4TThlNNvvECyqsDw0
-	 Q5jyF2guB/fqTVrHmlWHSkUd1/ABHv97f30a83q1G5kli5c1J0iI95MnH/BZRMPA5jb7K
-	 qz9eeXTHuGHJvtRxqgnzmZl/3RAZszUDI77hpDqmnbXTVmUKvqS7rmU/CnTZSuOWdrVto
-	 tvya86lP0WidL1YjrIsXmYvDWyvldf1uVNlybW1goYRfpqqu2Yaq/aLeLVBnLZWdGDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037903;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=POzWaiaCUYPN0sl+2rHcZXIk75TzmYmFwFOramdD9/A=;
+	b=fCqDhhgSP7+0xJ1PSeVgN2ZZRVAumSL3nESVeK0fD+u/Po/iq8Hf0Nfr1fhH7b+hiwWD
+	 TxAtpmz5YFCL+G0GyZbqeyI69H5nHb7cdQnfMhLasSZ5UZ295ft8qLiJOv7cbwn9s4lD/
+	 URjp58z0kGnhOiOqrSKucx20OC417WdOe0PRwQdT6wNfeAQMn9FR1c8fQ2mfEId3IWcQ8
+	 HkvCS5AM0LeHhC1T9FrIPnBR22jAf4lAA/Pe5jbaN5+Jyl9tX1KT4s75qx/BvemmSehkq
+	 ffvkSiFxJ0Qf8xE0s9Fhr9TVUa9M1Bm4v8BOMzU+ErOcnvDIdNajNj3bR1E4swiYubw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLWBGBoV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iCHoXjGD;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F1A606A31A;
-	Sat, 12 Dec 2026 01:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA53D606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA53D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--namangulati.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLWBGBoV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9021C1F01562;
-	Sat, 12 Dec 2026 01:08:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797037705;
-	bh=c4zJVnZrocPcbz/XC+pOFe/8Ax6bJ9/CFiaV4B0KfNI=;
-	h=From:To:Cc:Subject:Date;
-	b=PLWBGBoVhmuQkSIuNE/b5b1biK/O7hOhIsF0DO2WePgST+iatWxZcJxenPyIl5fp+
-	 WDIvM21IvgaxQre9IA59Xtc4h+66wBehrt6uiT5tgs7g0IJ3xoK7UWgN5/UMrbw5q8
-	 7/aCIpi5xTVlaualPhFBS6JmeVJZE/euWbJz2EHZJbHoakxa/poCyotHY7EyTBFCM4
-	 eOuCOtdMSi0BgI4v4RG5u1jJVGwn0Ac4HXukbi/N9uKB+Ymw72qHY4OkfVllFMwZ80
-	 rXfFkiztGvK0bIFfhlkvGOx1NnJMXtLKIopWeQNWheo1IjL8ZYfqVd48XNQDyvpFWN
-	 zbXvrtKqYGIBA==
-From: Hamza Mahfooz <hamza@kernel.org>
-To: netdev@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Hamza Mahfooz <hamza@kernel.org>,
-	stable@vger.kernel.org,
-	Sashiko <netdev-bot+sashiko@kernel.org>
-Subject: [PATCH net v2] net: mana: use software GSO for skbs that the hardware can't segment
-Date: Fri, 11 Dec 2026 20:08:07 -0500
-Message-ID: <20261212010807.1539551-1-hamza@kernel.org>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iCHoXjGD
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-923d6121736so32444746d6.3
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 17:11:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797037902; x=1797642702; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=POzWaiaCUYPN0sl+2rHcZXIk75TzmYmFwFOramdD9/A=;
+        b=iCHoXjGDPaS+BpPh1ACD1cv2lla9DIBtyBhmzeM9LGAlrs96zF+QV2xcDZfsZN/Izw
+         qaR9AfOpaItuIZCAiw8XUYCh5PHr//7InpNsTo81axbMyVnTlxHvFwKYgBdIKXFdxwIb
+         ToC4b1dX1PbEwo1itL0FSsyNe5NqqMAlZdLkXV+sSZbNwCRsx+kD994SJ2+e5rf9MC3/
+         QyKksoYNAL9HmztxXkiJ220SkyF22whqMICHQ8iUttmGlyavqAr04nc1nriZZrti2ukW
+         yFbBTxZscyXpwDIaljjV5E4r86FOKP4W+HLlMyeEm/UXq+hHYJF+lVZy3/sOF2kuOncU
+         3Gbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797037902; x=1797642702;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=POzWaiaCUYPN0sl+2rHcZXIk75TzmYmFwFOramdD9/A=;
+        b=dDBLCD8qfRerWLce0xjQ0RSRLyvWHooTLqvA9LaH6E86V+IoUIdTuvVnxGkN6yFVw1
+         h/kwfpogwHqz+xdUuvjdp+Uue8U8tWJyhcB96LzlNAkln3QKhHdy86znN1pOzuBALVTy
+         fI0mu2Ss0WDiLzypooTS/3pcTv27+Kf0ajqBGoEyQrW7RWKc2DhKZumiAbcESap1uIbU
+         Q1pgJHrtEjBbz4ud//Z2/O/E3m6ql0C36fTPePUT7e8Asl0AXVFXUmsSwLcs6BSVXyjJ
+         4ay6o1yKK3p0YHW3JOumtvq2Abyt1FZW/xU3LP86jz+bznSTBL4q/4SWRPOwQVGz5O+x
+         ak3g==
+X-Gm-Message-State: AB4q+uG3Hu3aqtpPAydfsFq8UNfxpnJWgkqYkxhIs7g4Zsgp3KpzXPLE
+	xMvCBJqct25mXp5eeHw/Ar7bbgXwPuKyqVwfl1zbSoRgC0S8dlkapE6kcB9jeBhQkN25AFaIwmV
+	JLIwbYBxFPOM6PCNeYupceURemmRW0GypkLEAoYyEDQ9ssdP4rrJ3Z8fRpbF1r7qcAGZRQMPmeD
+	L9FJPdOhR8DGDEUDs5NP8PRQcIW5VEMw7Ca3CIOWMOMdnIXbnlZA3Uqm0HRVgd8as=
+X-Received: from qvwt4.prod.google.com ([2002:a05:6214:1544:b0:91c:7696:d255])
+ (user=namangulati job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6214:202b:b0:923:d02e:4ba9 with SMTP id 6a1803df08f44-923f5ec0e2emr7256036d6.56.1797037901468;
+ Fri, 11 Dec 2026 17:11:41 -0800 (PST)
+Date: Sat, 12 Dec 2026 01:08:02 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,153 +75,136 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261212010810.3436586-1-namangulati@google.com>
+Subject: [RFC net-next 0/8] net: page_pool: premapped 2 MiB chunks for RX
+From: Naman Gulati <namangulati@google.com>
+To: netdev@vger.kernel.org
+Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Mina Almasry <almasrymina@google.com>, Willem de Bruijn <willemb@google.com>, 
+	Luigi Rizzo <lrizzo@google.com>, Naman Gulati <namangulati@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-__mana_start_xmit() hands every GSO skb to the hardware, but there are
-two kinds of GSO skb that it can't offload correctly:
+This series adds a new memory provider (netdev_dma) that page-pool uses
+to obtain RX buffers backed by 2MiB chunks of memory managed &
+dma-mapped by the netdev_dma provider. This builds on the feedback in
+the DMA_PISA RFC [1] and Jakub's 2023 huge-page page_pool RFC [2].
 
-- An skb with a gso_size larger than the hardware's maximum payload
-  size. The hardware treats a WQE with an MSS of 0, or greater than
-  its 9K jumbo frame limit, as malformed and stops the SQ. The MSS
-  field is also only 14 bits wide, so a gso_size of 16384 is sent as
-  an MSS of 0.
+Motivation: Enabling IOMMU isolation of devices severely degrades
+networking performance as inline dma_map/unmap calls and IOTLB thrashing
+from churning individual IOTLB entries for large amounts of 4K pages in
+a burst of traffic add significant latency to the TX/RX path.
+Additionally, dynamically dma-mapping and unmapping memory in VMs with
+virtio-iommu dramatically amplifies the cost as each map/unmap becomes a
+vmexit.
 
-- An skb that isn't IPv4 or IPv6 (according to skb->protocol), i.e. one
-  with an in-band VLAN tag or with an 802.1ad tag, which
-  validate_xmit_vlan() pushes into the packet because the driver only
-  offloads 802.1Q tag insertion. The xmit path treats anything that
-  isn't IPv4 as IPv6, so for an IPv4 packet it zeroes the IP ID and
-  computes the pseudo-header checksum from the wrong bytes, and in
-  either case it tells the hardware that the packet is neither IPv4
-  nor IPv6. The hardware drops the packet and reports
-  CQE_TX_INVALID_OOB.
+We plan on eliminating this IOMMU overhead over multiple patch series.
+This first one aims to lay the foundation with the netdev_dma memory
+provider that uses 2MiB dma-mapped chunks to reduce IOTLB thrashing from
+the RX datapath. Subsequent series will build on top of this to extend
+this provider and page-pool to the TX path. A rough sketch of the full
+implementation can be found at [3].
 
-Clear the GSO features for these skbs in mana_features_check(), so
-that the stack segments them in software. The MTU never exceeds the
-hardware limit, so it works as the gso_size limit, and skbs from the
-local stack never have a gso_size above it. Since validate_xmit_vlan()
-runs after ndo_features_check(), do the same for any skb with a tag
-that the device can't insert.
+In this series the netdev_dma provider attaches to page_pools and owns a
+per-pool list of 2MiB huge-pages to allocate page-pool pages from. The
+provider splits the huge-pages into pages of the pool's order and tracks
+their lifecycle as they are vended out to pools and the protocol stack.
 
-For skbs that aren't IPv4 or IPv6, also clear the checksum offload
-features, since __mana_start_xmit() can't offload their checksums
-either, and falls back to skb_checksum_help().
+Series layout:
+- Patches 1-3: page_pool hooks (readable providers, scrub callback on
+  destroy, slow-path fallback)
+- Patch 4: add split_page_compound() in mm/ for higher-order pools
+- Patches 5-7: netdev_dma provider and sysctl, orphan page reclaim,
+  and NUMA node tracking
+- Patch 8: documentation
 
-mana_features_check() is only built when MAX_SKB_FRAGS is large enough
-for an skb to exceed the SGE limit, so build it unconditionally. Also
-make it call vlan_features_check(), since netif_skb_features() only
-calls dflt_features_check() for drivers without ndo_features_check().
+Benchmarking:
 
-Advertise this change to the PF with the new driver capability flag
-GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION.
+Neper tcp-stream with 32 threads, 200 flows on a large ARM64 system with
+SMMUv3 and 2x200G IDPF NICs with iommu in either identity or DMA-FQ
+mode.
 
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
-Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
-Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
-Fixes: b803d1fded40 ("net: mana: Add support for vlan tagging")
-Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
----
-v2:
- - Also clear the checksum offload features for skbs that aren't IPv4 or
-   IPv6. (Sashiko)
- - Treat any skb with a tag that the device can't insert as neither IPv4
-   nor IPv6, instead of relying on skb->vlan_proto. (Sashiko)
+Throughput (Gbps) / busy cores:
 
-I was able to reproduce the issue on a Standard_E372is_v7 VM (VF
-attached) where symptoms range from stopping the SQ to dropping packets.
----
- drivers/net/ethernet/microsoft/mana/mana_en.c | 27 +++++++++++++++----
- include/net/mana/gdma.h                       |  8 +++++-
- 2 files changed, 29 insertions(+), 6 deletions(-)
+                    identity      4K            2M
+  RX, 1 NIC         190 / 5.4     190 / 5.6     190 / 5.4
+  RX, 2 NICs        389 / 13.0    370 / 16.0    388 / 12.4
+  bidir, 2 NICs     752 / 25.9    467 / 19.2    584 / 21.7
 
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a8..4c61b89b258ad 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -597,11 +597,11 @@ netdev_tx_t mana_start_xmit(struct sk_buff *skb, struct net_device *ndev)
- 	return __mana_start_xmit(skb, ndev, false);
- }
- 
--#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
- static netdev_features_t mana_features_check(struct sk_buff *skb,
- 					     struct net_device *ndev,
- 					     netdev_features_t features)
- {
-+#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
- 	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
- 		/* Exceeds HW SGE limit.
- 		 * GSO case:
-@@ -612,10 +612,29 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
- 		 */
- 		features &= ~NETIF_F_GSO_MASK;
- 	}
--	return features;
--}
- #endif
- 
-+	/* The HW stops the SQ if the MSS is larger than its maximum payload
-+	 * size. The MTU never exceeds that.
-+	 */
-+	if (skb_is_gso(skb) &&
-+	    skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
-+		features &= ~NETIF_F_GSO_MASK;
-+
-+	/* __mana_start_xmit() can only offload checksums and segmentation
-+	 * for IPv4 and IPv6 skbs. That rules out an skb with a tag that the
-+	 * device can't insert, which validate_xmit_vlan() pushes into the
-+	 * packet after this.
-+	 */
-+	if ((skb_vlan_tag_present(skb) &&
-+	     !vlan_hw_offload_capable(features, skb->vlan_proto)) ||
-+	    (skb->protocol != htons(ETH_P_IP) &&
-+	     skb->protocol != htons(ETH_P_IPV6)))
-+		features &= ~(NETIF_F_CSUM_MASK | NETIF_F_GSO_MASK);
-+
-+	return vlan_features_check(skb, features);
-+}
-+
- static void mana_get_stats64(struct net_device *ndev,
- 			     struct rtnl_link_stats64 *st)
- {
-@@ -1063,9 +1082,7 @@ static const struct net_device_ops mana_devops = {
- 	.ndo_open		= mana_open,
- 	.ndo_stop		= mana_close,
- 	.ndo_select_queue	= mana_select_queue,
--#if (MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES)
- 	.ndo_features_check	= mana_features_check,
--#endif
- 	.ndo_start_xmit		= mana_start_xmit,
- 	.ndo_validate_addr	= eth_validate_addr,
- 	.ndo_get_stats64	= mana_get_stats64,
-diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
-index 6191ddddc27f9..665401ee7e1e5 100644
---- a/include/net/mana/gdma.h
-+++ b/include/net/mana/gdma.h
-@@ -779,6 +779,11 @@ enum {
- /* Enforce min 1 usec, 1 frames for Interrupt Moderation */
- #define GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE BIT_ULL(33)
- 
-+/* Driver never posts an LSO WQE with an MSS of 0 or above the MTU, or for a
-+ * packet that isn't IPv4/IPv6; it segments those skbs in software instead.
-+ */
-+#define GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION BIT_ULL(36)
-+
- /* Capabilities in the PCI-only group below rely on dynamic MSI-X allocation
-  * and on the servicing and reset paths reached through
-  * mana_schedule_serv_work(). Transports that provide neither leave
-@@ -805,7 +810,8 @@ enum {
- 	 GDMA_DRV_CAP_FLAG_1_DYN_INTERRUPT_MODERATION | \
- 	 GDMA_DRV_CAP_FLAG_1_NON_CONTIGUOUS_BUFFERS | \
- 	 GDMA_DRV_CAP_FLAG_1_THROTTLED_EVENT_QUEUE | \
--	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE)
-+	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE | \
-+	 GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION)
- 
- #define GDMA_DRV_CAP_FLAGS2 0
- 
+IOTLB lookups / misses per second in the same runs:
+
+                    4K                2M
+  RX, 1 NIC         10.0M / 6.0M      7.8M / 0.45M
+  RX, 2 NICs        24.6M / 14.0M     24.1M / 0.95M
+  bidir, 2 NICs     23.8M / 16.3M     32.6M / 7.8M
+
+Enabling the netdev_dma provider shows clear gains on the RX path,
+drastically reducing IOTLB misses and bridging performance between iommu
+in identity and DMA-FQ mode. Bidirectional throughput suffers because of
+unmitigated costs in the TX path. Using the iommu in strict mode does
+not show significant improvements with this RX series alone, as each TCP
+ack triggers a synchronous IOTLB flush from dma_unmap.
+
+Out of scope from this series:
+1. TX path: As mentioned above the TX path suffers significantly when
+   the IOMMU is enabled. A future series will plug page-pool and the
+   netdev_dma memory provider into the TX page-frag allocation to make
+   TX draw from a pool of dma-mapped buffers similar to RX. See
+   prototype at [3].
+2. Metrics: The memory allocated by the provider should be reported
+   somewhere either via its own stats family or page-pool's existing
+   stats -- will address in a future series.
+3. Smarter buffer management: The current implementation uses a very
+   simple scheme to allocate and free chunks in the netdev_dma provider.
+   However we may want to make this a bit more intelligent by responding
+   to memory pressure on the host or trying to avoid internal
+   fragmentation within the chunks. This requires some more discussion
+   and is left out of scope to keep this series simple.
+
+[1] https://lore.kernel.org/linux-iommu/20261003212241.3432303-1-lrizzo@google.com/
+[2] https://lore.kernel.org/netdev/20230707183935.997267-1-kuba@kernel.org/
+[3] https://github.com/NamanGulati/linux/tree/netdev_dma_pool
+
+Luigi Rizzo (1):
+  mm: add split_page_compound()
+
+Naman Gulati (7):
+  net: page_pool: support readable memory providers
+  net: page_pool: add scrub callback for memory providers
+  net: page_pool: allow memory providers to fall back to regular pages
+  net: netdev_dma: Add the netdev_dma page-pool hugepage memory provider
+  net: netdev_dma: reclaim orphaned pages
+  net: netdev_dma: follow the page pool to another NUMA node
+  docs: net: document the netdev_dma page_pool memory provider
+
+ Documentation/admin-guide/sysctl/net.rst |  27 +
+ Documentation/networking/page_pool.rst   |  30 ++
+ include/linux/mm.h                       |   2 +
+ include/net/page_pool/helpers.h          |  10 +-
+ include/net/page_pool/memory_provider.h  |  11 +
+ include/net/page_pool/types.h            |   1 +
+ net/core/dev.h                           |   1 +
+ net/core/netdev_dma.h                    |   9 +
+ net/core/page_pool_priv.h                |   2 +
+ mm/page_alloc.c                          |  71 +++
+ net/core/netdev_dma.c                    | 610 +++++++++++++++++++++++
+ net/core/page_pool.c                     |  33 +-
+ net/core/sysctl_net_core.c               |  11 +
+ net/core/Makefile                        |   2 +-
+ 14 files changed, 806 insertions(+), 14 deletions(-)
+ create mode 100644 net/core/netdev_dma.h
+ create mode 100644 net/core/netdev_dma.c
+
+
+base-commit: 57f165ff2f30491bc3511d24a52ca516751a268b
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
