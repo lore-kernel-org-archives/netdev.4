@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092456;
-	b=sroY7Rg0NDfmiK6A7YG5Cd4xI92/rUlDHnKwbVvUByAdCoJkKyrenSoXLydbdkS8xxmp
-	 yRrvMxRIfe3nXmlYmJOYdIdG+zvDqIP0/I7NCxsFoH68SHuoCShAvp0wa4mzeG7YdZBSh
-	 9rjaaudo7PMgV/wG+B9pG/MuO5+HQeCN019r2hIFsH0FucKx6/13mk6hj9gIVEOevQjKx
-	 YycHgAG+t7y3X1yg3eFPD6LezzNI8hCo0Q5ASMoprSy1cI/VGLQ2ZBQtRG6LsVxmQBUO8
-	 2kYR85fJ0UVQRL2RsGkUhxrPPq5ahDZOx+uMIxibhWBgOzJw+/EISNOq6WyesInVLow==
+	t=1797092518;
+	b=p4VqYJ4mGWFu5bNU+4XpyFjNwyiUKM9ujjXTbpzIoPGJ7J0VjRWQIPBVb7AFavN2/K6z
+	 MMcNHUck1T2wwzHrfNY9J5J2jkRHori/bHtvda2kuaOLox7A/bcIwFfMn014GUWZZ7GRy
+	 yDyIXG7q92R58tOBnDFkJSgbFHKO8Jw1FJzY5041xHJfpEvYsTj84GOlYp8PVuvJLr6H1
+	 INgtjOb3mJEltoy54FSmPPpiJFejTDZToQhlNYcOTyVC8QMquaSu9zMee0HhE8ZnOy9cr
+	 OWgPsXN2fW8mAsQDb5ewwdnGyZ2g+8ULktg1MrtE4Q81DTBPmtfpquxzCCYCsdEb3zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092456;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=uYg4dKsTvHZjpm/jSrlWP49GrSCzlwB1PD+MDZOgQW0=;
-	b=x6KHcaTiuQSfJQjpxoJ8btjQmckz1wSsRatqPloMZbzdsM1S9aB4LrJToMqhP39Y5cSv
-	 jZOKAcpJ4Oj/MU3UFxvBxSCxOSxD7NcVS3vPFFyCxpsYK0Y885LhKCxwHECmp8cPU3AWD
-	 J6b8hT7jpwl/KkJRGWQRnKiQ7UXG4OfO3qCwBXH7S8SF3m5PzJ/VAGaeM8XKDD3eALN28
-	 6wyRlWeN0qonrqEADe/qIkPSehbNKWJsOce02ahc7hKtWX5E4JWdPxc+zcLn9hn0joYFe
-	 w0ziADLAvqMqflr/urmDYmrsJ5zPIj34ZCTgARUWhNhfsGvFGgE5WAFBaeOOS/6Hltw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797092518;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=+pL3DFJNYiiGwpjcocpHzWuVJJX17NYvZRO8HKuobGE=;
+	b=HI/s4zNYziQ70XmM7Bh/+W/XaJJk1uiYZ0Yr5sT9DZFtBfJ7OWXHAbC9LMb+uct45DHC
+	 UIplo+2WCZ1RJ9/jJfsI8Lu7CcPobBayQhBaQlfTH966XSbeEwhA8Y2AmiMkqEVbmDJ5Q
+	 2z9bW09vUP3Vkdqmq7hEtKEJBmXcENiAQ0EbJb6wszgdCyODSsL8I/TiMPkqHwf+jnSyR
+	 GrdiaNZztUgIw9RZzChGq9aOp47eaBTANbdPQesrQsWLfMrVqdtQqdUt9u0sxmqLRnQx7
+	 xPPQN99RJ/JYn3UNpM6DS7gqEOoOP9G/LZsjt5GlZxmEhMKcw7DZOUwResKk9i39z8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6py7RgB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AE9606A31D;
-	Sat, 12 Dec 2026 16:20:55 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PaHPSbh8;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 237FD606A31A;
+	Sat, 12 Dec 2026 16:21:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 237FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6py7RgB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5F01F00936;
-	Sat, 12 Dec 2026 16:20:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797092455;
-	bh=uYg4dKsTvHZjpm/jSrlWP49GrSCzlwB1PD+MDZOgQW0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z6py7RgBITTIELeZF5Q1RCPNt/yn4AoCIAKjUuzPEIlISpEFGWnV0BloBdkNqXyNg
-	 MQpHkVGTcv2Cp1Z2kNiZ04jkLzwqv7ZalqXxJrZv4xT2FJxhFlRFG+a7TpL3VoZkaK
-	 6v5TypuFCl3QeCqCqXh8V2ADBr0bsnMFDjD4dkSflCYMc4bJgrvp14D2cGG3MaQNaZ
-	 CeEhv3kWRVkkCIvyZVkkMoamhl06H5ZK3hIKY9cN4fR/MH8CuNCLWcSy+sC+82MO4w
-	 HrZ1ybDM7htHrzPRVHYQavZsLSXEivKcuG6+nAbXL9OsIB5hiszIVf3jjDpZ1yPXT0
-	 k5UlZ4SUlGx9w==
-Subject:
- Re: [PATCH net] net: ethernet: sunplus: set mac->comm before register_netdev
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 12 Dec 2026 16:20:54 +0000
-Message-ID: <179709245477.3148.6764702257175766674@kernel.org>
-In-Reply-To: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
-References: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PaHPSbh8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=+pL3D
+	FJNYiiGwpjcocpHzWuVJJX17NYvZRO8HKuobGE=; b=PaHPSbh85JbnRxsVfzMDL
+	76VVUfXxG+K5SkQWbIi/auaO1Dvhw/bt/MSaDQ4jidMY7lp2Z4s33U5/AXgxHyoD
+	7m0fwRjOjQpts1j9EE1ll2kAl4q/1HCo44DLy4kIMvcKbCuisbOKIa+Wnw1wtcuS
+	5fgbqgI633AUCeww2DQUhM=
+Received: from jbt.. (unknown [59.66.219.171])
+	by web1 (Coremail) with SMTP id yAQGZQAnnj6KdB1rz+tuAw--.5675S2;
+	Sun, 13 Dec 2026 00:21:35 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: [PATCH net] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+Date: Sun, 13 Dec 2026 00:21:29 +0800
+Message-ID: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,222 +64,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQAnnj6KdB1rz+tuAw--.5675S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxWr17uF1kuw13Kw4rAFy8uFg_yoW5Aw13pa
+	yYqayFvws3XrWUKan7Jw48CFy3Zan7t3yUWF48t34Fvr1fJr1UuF17KrW3KFnrAr48Wa4Y
+	9r4jv398C3WDA37anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	0_Gr1UM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY
+	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7V
+	C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0
+	x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
+	WUtVW8ZwCY02Avz4vE14v_JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8
+	JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
+	AFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4
+	A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU
+	0xZFpf9x0JUeyIUUUUUU=
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQATDGsceZqxFgACsv
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+In sunqe, the hardware TX descriptor ring has TX_RING_MAXSIZE (256)
+entries indexed modulo 256 via NEXT_TX(), while only TX_RING_SIZE (16)
+TX packet buffers (tx_buf[]) are allocated and indexed via
+entry & (TX_RING_SIZE - 1). In TX_BUFFS_AVAIL(), the wrapped branch
+(tx_old > tx_new) computes tx_old - tx_new - 1, which assumes
+TX_RING_MAXSIZE == TX_RING_SIZE and overestimates free buffers by 240.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Once tx_new wraps past 255 with tx_old > tx_new (e.g., tx_old = 250,
+tx_new = 9 with 15 descriptors in flight), TX_BUFFS_AVAIL() returns
+240 instead of 0. qe_start_xmit() fails to stop the queue and unmask
+TX interrupts; subsequent packets alias entry & 15 and
+skb_copy_from_linear_data() races with QEC DMA on live tx_buf[] slots
+(TXD_OWN set), silently corrupting in-flight frames and potentially
+leaking later packet payload onto the wire under an earlier frame's
+destination (e.g., entry 10 overwrites tx_buf[10] while qe_txd[250]
+is still in flight). The queue is not stopped until 255 descriptors
+are in flight; reclaiming even one descriptor then causes
+qec_interrupt() to wake the still-full queue and qe_tx_timeout() to
+skip the qe_init() reset on a TX hang.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fix the wrapped branch to subtract TX_RING_MAXSIZE and add
+(TX_RING_SIZE - 1), keeping signed arithmetic and preserving
+in_flight < TX_RING_SIZE across wraparound.
 
-- [High] The fix is incomplete.
-- [Medium] net: sunplus: register_netdev() precedes comm->ndev[], MAC,
-  and RX mode setup
-- [Low] The commit message credits the patch with removing an error-path
-  bug that never existed.
+Found by a formal verification tool under development and confirmed by
+code inspection. Validated against unmodified sunqe.c/sunqe.h via an
+out-of-tree ARCH=um KUnit test with minimal SBus register shims
+reproducing the wraparound overwrite, premature queue wakeup, and
+skipped timeout reset. Built sunqe.o with W=1 for ARCH=sparc and
+ARCH=sparc64 (CONFIG_SUNQE=m) using GCC 13.3 without warnings; no
+physical SPARC SBus hardware is available for runtime testing.
 
---
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+---
+Checked sibling drivers in drivers/net/ethernet/sun/ (sunbmac, sunhme,
+sungem, cassini): all wrap TX descriptor indices modulo their TX
+buffer/skb ring size, so none have this mismatch.
 
-net: ethernet: sunplus: set mac->comm before register_netdev
+AI tools assisted in writing the local KUnit reproducer and
+polishing the English commit message; I verified the bug, the
+fix, and all test builds myself.
 
-This patch moves register_netdev() out of spl2sw_init_netdev() and into
-the per-port loop of spl2sw_probe(). The call now happens after mac->comm
-and the other per-port fields are stored, so that ndo_open can no longer
-run with mac->comm still NULL. comm->ndev[i] is now assigned only after
-registration succeeds.
+ drivers/net/ethernet/sun/sunqe.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> Move the register_netdev() call out of spl2sw_init_netdev() into
-> spl2sw_probe(), after mac->comm and the other mac fields are stored, so
-> that an open() after registration always finds the per-port data in
-> place.  The port enters comm->ndev[] only after it is registered, so a
-> register_netdev() failure unwinds through out_unregister_dev with
-> comm->ndev[i] unset for this port: the loop skips it, and the old code's
-> unregister_netdev() on a device that was never registered goes away with
-> it.
-
-[Severity: Low]
-Is the last part of this paragraph accurate? In the old code, a
-register_netdev() failure inside spl2sw_init_netdev() returned before the
-caller stored the device:
-
-spl2sw_init_netdev() {
-	...
-	ret = register_netdev(ndev);
-	if (ret) {
-		...
-		*r_ndev = NULL;
-		return ret;
-	}
-	...
-}
-
-spl2sw_probe() {
-	...
-	ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
-	if (ret)
-		goto out_unregister_dev;
-
-	ndev->irq = irq;
-	comm->ndev[i] = ndev;
-	...
-}
-
-So comm->ndev[i] was never set for a port whose registration failed, and
-the out_unregister_dev loop already skipped that port. The old code does
-not seem to have ever called unregister_netdev() on an unregistered
-device.
-
-Could this sentence be dropped or corrected, so it doesn't read as a
-second fix carried by this stable-tagged commit?
-
-> diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-> index 9ccaf928ed660..b820cc9e53a63 100644
-> --- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
-> +++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-
-[ ... ]
-
-> @@ -463,6 +452,14 @@ static int spl2sw_probe(struct platform_device *pdev)
->  		mac->to_vlan = 0x1 << i;	/* vlan group: i     */
->  		mac->vlan_id = i;		/* vlan group: i     */
->  
-> +		ret = register_netdev(ndev);
-> +		if (ret) {
-> +			dev_err(&pdev->dev, "Failed to register net device \"%s\"!\n",
-> +				ndev->name);
-> +			goto out_unregister_dev;
-> +		}
-> +		comm->ndev[i] = ndev;
-> +
-
-[Severity: Medium]
-Moving comm->ndev[i] = ndev after register_netdev() opens a new
-window. In it the netdev is registered and mac->comm is valid, but
-the port is not yet in comm->ndev[].
-
-Now that spl2sw_ethernet_open() gets past the mac->comm dereference,
-can the port come up in that window and then have its traffic
-ignored? spl2sw_rx_poll(), spl2sw_tx_poll(),
-spl2sw_ethernet_interrupt() and spl2sw_ethernet_tx_timeout() all look
-the port up through comm->ndev[] and skip it while the slot is NULL.
-RX packets for this port would then be dropped, and a stopped TX
-queue might never be woken.
-
-The two hardware setup calls that still follow register_netdev() in
-the loop have a similar problem.
-
-spl2sw_mac_addr_add() programs the shared switch address table
-through L2SW_W_MAC_15_0, L2SW_W_MAC_47_16 and L2SW_WT_MAC_AD0. It then
-polls for MAC_W_MAC_DONE, without RTNL or any other lock held. Once
-the device is registered, spl2sw_ethernet_set_mac_address() can run
-concurrently on this port, or on port 0 while port 1 is still being
-probed. It updates mac->mac_addr and runs spl2sw_mac_addr_del() and
-spl2sw_mac_addr_add() on the same registers. Couldn't the two
-sequences interleave and program a wrong address table entry?
-
-spl2sw_mac_rx_mode_set() reads ndev->flags and checks
-netdev_mc_empty(ndev) without netif_addr_lock_bh(). It also does a
-read-modify-write of L2SW_CPU_CNTL. spl2sw_mac_hw_start(), reached
-from ndo_open, does its own read-modify-write of L2SW_CPU_CNTL to
-clear MAC_DIS_SOC0_CPU and set MAC_EN_CRC_SOC0. ndo_set_rx_mode can
-run concurrently as well. If the probe-side write lands last with a
-stale value, could it set MAC_DIS_SOC0_CPU again and leave CPU port 0
-disabled on an interface that is already up?
-
-None of comm->ndev[i], spl2sw_mac_addr_add() or
-spl2sw_mac_rx_mode_set() seems to need a registered netdev. Would it
-be possible to do all three before register_netdev()? The ports that
-were actually registered could then be tracked separately for the
-out_unregister_dev unwind. This would also follow naturally if
-registration became the last step of probe.
-
-[Severity: High]
-Is the device still visible before spl2sw_ethernet_open() has everything
-it needs?
-
-register_netdev() is still inside the per-port loop. ndev->phydev is only
-attached later by spl2sw_phy_connect(), and the NAPI contexts are set up
-only after that:
-
-spl2sw_probe() {
-	for (i = 0; i < MAX_NETDEV_NUM; i++) {
-		...
-		ret = register_netdev(ndev);
-		...
-		ret = spl2sw_mac_addr_add(mac);
-		...
-		spl2sw_mac_rx_mode_set(mac);
-	}
-	...
-	ret = spl2sw_phy_connect(comm);
-	...
-	netif_napi_add(ndev, &comm->rx_napi, spl2sw_rx_poll);
-	napi_enable(&comm->rx_napi);
-	netif_napi_add_tx(ndev, &comm->tx_napi, spl2sw_tx_poll);
-	napi_enable(&comm->tx_napi);
-	return 0;
-	...
-}
-
-With two ports, this window covers the whole probe of port 1 while
-port 0 is already registered.
-
-An open() in this window goes into spl2sw_ethernet_open(). That function
-unmasks the interrupts and then calls phy_start() while phydev is still
-NULL:
-
-spl2sw_ethernet_open() {
-	...
-	mask &= ~(MAC_INT_TX | MAC_INT_RX);
-	writel(mask, comm->l2sw_reg_base + L2SW_SW_INT_MASK_0);
-
-	phy_start(ndev->phydev);
-	...
-}
-
-phy_start() starts with mutex_lock(&phydev->lock) and has no NULL check.
-Can this oops the same way as the trace in the commit message?
-
-The IRQ is already requested and the open has just unmasked it. Could
-spl2sw_ethernet_interrupt() then call napi_schedule(&comm->rx_napi) or
-napi_schedule(&comm->tx_napi) on a zeroed napi_struct?
-
-With state == 0, napi_schedule_prep() succeeds and net_rx_action() would
-call a NULL ->poll. If probe then reaches netif_napi_add() while that
-NAPI is still queued, it would reinitialize a live list node.
-
-Probe can also fail after such an early open, for example when
-spl2sw_phy_connect() fails, or when register_netdev() or
-spl2sw_mac_addr_add() fails for a later port. In that case
-out_unregister_dev calls unregister_netdev(), which runs
-spl2sw_ethernet_stop():
-
-spl2sw_ethernet_stop() {
-	...
-	phy_stop(ndev->phydev);
-	...
-}
-
-Is phy_stop() called with a NULL phydev there as well?
-
-The commit message says "an open() after registration always finds the
-per-port data in place". That doesn't seem to hold for ndev->phydev or
-for the NAPI contexts. The negative control in the test notes only
-opened the interface while mac->comm was NULL, so it would not have
-exercised this window.
-
-Would it work better to set up all ports, connect the PHYs and add and
-enable NAPI first, and only then call register_netdev() as the last step
-of probe? Neither of_phy_connect() nor netif_napi_add() appears to need
-a registered netdev.
-
->  		/* Set MAC address */
->  		ret = spl2sw_mac_addr_add(mac);
->  		if (ret)
-
+diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
+index 300631e8ac..6e7e9dc5aa 100644
+--- a/drivers/net/ethernet/sun/sunqe.h
++++ b/drivers/net/ethernet/sun/sunqe.h
+@@ -299,7 +299,7 @@ struct qe_txd {
+ #define TX_BUFFS_AVAIL(qp)                                    \
+         (((qp)->tx_old <= (qp)->tx_new) ?                     \
+ 	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
+-			    (qp)->tx_old - (qp)->tx_new - 1)
++	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
+ 
+ struct qe_init_block {
+ 	struct qe_rxd qe_rxd[RX_RING_MAXSIZE];
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7%40stu.pku.edu.cn
+2.43.0
+
