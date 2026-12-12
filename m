@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042247;
-	b=abLc/OxA1IT5+Jkj0W4dokb5+oTITBYHNnBL/XnSA2jQpT/gFSgYH45HsAKx/a0JVFMi
-	 0h9LCDS5EBrG2nkJvpMKXLWtk6++RKbZrGIyE0X3iRiuU0+WkwlGDKXG3fIc60a44Aws8
-	 pzqJYj1t7OIbrmIZvNEotzFiw9c05xOd+HwMGZtRnah1QpBeBngBc8Dp12o5vFsv04bRN
-	 JF6n3BEXuTK69LzUVMAaNEUmfFsJidblzPgeOHcpdoy/dD6z6lrNPtUAnG76cqQ76uaj9
-	 Jj5P5QvGQeBX7Zl2gOQesHC/CAJU3a/Nm8Pj0kpM6tY0PYMZyQaYFt7SrWNYjwc7+rw==
+	t=1797042484;
+	b=Zv+Cx4guQ/D9k9+vTw2tEiK/QJg8HRfL05bV6Z/ZhZ20+bYGmMZwdw/IXTqWtD28Zvu3
+	 IDnCBDziFKljGAZGUW8WSCa9Kp1za63Ks1SjGR5opdDt+sMlslMxO43+yh50Sw6D3fwS7
+	 HTrOMFD3pq6QyWrxu7n/g7iYpP6XewitvaoUxTnLKIUyZY5G3Wjq0tpmp3opj1cDzRn9K
+	 ygAq/hqqRdZCWgBrb10pD9ANsiPhIqIz/NUCWVoglzmcqZY1EqlCZyFQnBTO7ok4Uvanu
+	 5/h+bSsBYyZCCqumtBrIQPNORllL5zXvxi+QeAn2DpfUxb3a3J+uEPIOs43gcQ8D01A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797042484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=SRpvkFJMUOGs1I5Uc1YqeDRvrc1HdQrcm7bOvXBJ9sc=;
-	b=Jlloujkt6hDGgC7zqtf6cOCbBKf8My/Zyo2yhrRPvtE8u1X15qZhzvndCjJGNN5ltEpu
-	 VkB+Q3QfgNQJL7Jc4omvaMbQVxDgUdybQPT3A0I7arl90N5Pe1jLEdNZquZjduWxuaslo
-	 0Vnd9ahgi1UpgbSqgilr9CLtB9grluDa9itCuWqV9IAhFt7wG/+cZYy6Q/tDVwbCIAn1k
-	 fpVYGuYkvszA/0wvF5OWdp62oLOEeOa9j4CzKsY5F1hXoM4jcBPXZ72Uqn/9bHHNcI1MS
-	 RSBo0IjlX7vYVTIJcBsx/PhsxxpPrdq327t7ci83fFKy6laFoSEj8CUfB9mshmoCR/Q==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=1BOpYBccPCMc5r6r+8DupUPdhpNrmMP3dWIIp4JVQ6M=;
+	b=nFguixHsEpuICA4t22BSPDDta2939DzbdXv/bpxa/dji1FY4yeiiR3Lxj7A7kwFhA3k0
+	 /WM/Ww9C6O1baqDorVRJpJgOjzHGP/15P+q2NFXOs4WhvPPJ4TbfgTTWZknknQROoei5x
+	 TVLPVNlfPerkvEbsLM9NugIaQFgJWl88JFH5V4uXf5/boDfsyyPlceTK4zhI9runhovy7
+	 GEf22Q0GVfo3ffS20qxH5d5TkAWBIVKQpX/D0aFn1yC5/gnC2NjqjRMg4Mkw+LxagXI+M
+	 nlw5v1SWRiBZZez67YkdaeleTVLiMZn0JlU1su04Rz1hJ7iVLLrSul6ZFJ054UtemKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p01MHbi3;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tykr4MBm;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCEE606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 02:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBCEE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E4F606A31A
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 02:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E4F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmoroni.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p01MHbi3
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so956714a91.0
-        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 18:24:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tykr4MBm
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a75bc3ba8so277929685a.0
+        for <netdev@vger.kernel.org>; Fri, 11 Dec 2026 18:28:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797042246; x=1797647046; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SRpvkFJMUOGs1I5Uc1YqeDRvrc1HdQrcm7bOvXBJ9sc=;
-        b=p01MHbi3Cx1JSDP2eEJtHKCZRo6T/zPGca6rIw10h9KtJ0fRUAWKQHxZFvT6wxNEn7
-         muGwnQaxrCjKJ1n1QgHw7J7TOTrEnYtR95IxPejnIu86W3xcVT7QNO7WVF3z7+MeUWZU
-         9Q8faZcvwn9+gocgvcJugFpfOGksKKgkpQSYSnXSkUIsMcgES9zW6NPsr+qv40XrjPe5
-         SPHy7dYJpBIpITGHcazVkrePXpsbMBJjjNts1tKoKbgRvoMx7Mdc4p3+5tCeAI/QNac8
-         3+PJ3gNDPALw0x49qNtdBTlEKw/8BEBOvefl+5WNoxGXGpXp3cXXwlHNr3v58uxnNLEr
-         EwZg==
+        d=google.com; s=20260707; t=1797042482; x=1797647282; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1BOpYBccPCMc5r6r+8DupUPdhpNrmMP3dWIIp4JVQ6M=;
+        b=Tykr4MBmppitGC1bWCD1sgMdqnkNhEnNFd7nU8CiVqKzKvOndxyVQftgOftDxtfc56
+         uph0niTN5iDynbl3rnDt1IMENP4ZI9YM9VjUIC9WOYDsXCHIa3bdCdZsC+4VThsI3b+E
+         RSd3yCDT5P/7J5x/no3qXIRj779b5lf4krOrZVY1R9m7nYr+JOozFFHahA3s5mYjGb/h
+         P88pSsd2AyAYCJnBoOPheQPouIZHDtUE28EGM2L2K2D10rDbcJq8BbmurEY+MUuur9ue
+         jK1BzAYi3D9ub6zeAenz/UeAGZev621HmouOgHjQ8aJvBV34rHHv/frWHjNStiSDpPSA
+         tX1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797042246; x=1797647046;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1797042482; x=1797647282;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SRpvkFJMUOGs1I5Uc1YqeDRvrc1HdQrcm7bOvXBJ9sc=;
-        b=1S7FPySefnLCqiBVrxCBbD9wdEbVWkD27CSURlrwFO0kklMllptiXMI3hhPq2kvsW7
-         0w55VfPsMf0b2CuJqD0LDXpDg/73np5/j+ziDbTudCFQYGODeFPJAGuivpATro0ahtFy
-         EKS8Ato2Kf5ssyo/prLE4YiAOsQogzCZwpYcxNEUdfR9AU6UuttXpjRXx0bGZWjzYcao
-         X9h0h6yPZa8gYO1bdC3uipsTvqlqLKAy+itschc/3lsFcG7dEsMmcViTuXsli6Ed8EO0
-         HRg11933QDn10UdNfNZFj/ioD8FF57miY6Pct3ZwZ99jOGJTJ0SXpqaoV0pz+F+LPc/w
-         mmMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKhBZnVV8gtNMCBJeziXHifii7zM01cRyxqLe2MmCfsir7R3TWVYOw7UWPiOPq/yM1Q5I7v7U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEybeifJ3qxTGqG13zfc/2cHg33P+C9M8T0FJ2uu/Gp/rXn5ncf
-	GSCVwlxNMfw+6dfpX0/uW4aQi03lcPeat4H+7Hvf9lugSLVEiZYEqJbz
-X-Gm-Gg: AZFdTZcwqZUUwQLyCp14X9aIKNTsHZAfU2rtdurw/wuTUVuWcUgRzULpsEsip3d0bQH
-	rz837R0ks0QYZIo1Wc3rWuGd+laAkYorL97Da6RXqipOWTadIpr9+vYmWNYvhQpCeTyPKQryguS
-	mNMYIWM7yYjsehZc/E4SXcwxUa/WAp4TDTqsKsri367P7bUsfuwGShROYVgGq+PM4HST+mtOtB+
-	uEYDD0HA46jCSfxKVN8mZ9RpZdgm2wYhEsS5w1IU4wyC81TNY6nDWIy1dQX8kL9Y9y74u90gCIB
-	wEvXIH/Dx5YEgNss5RikwZ9Mvgib3t+FlAwEBZhlLF8kRthIhJAZS1i1dtKR3GBxwrSTpdZF94y
-	adVmIEzGuuQMxOcc83WmISrlTUhyEJWZmEQtMAEA3IpTF60LSusQ4kMOWqWurjm6iPQWudSnmP8
-	7tPZhJ7URgC2/iaJ73jcP+DaZcsrRDS3gn2yVy9UoK9sMYpUv1CiFh1pM7XA6fbqqcJsiwADrIg
-	zb3rvGJT9KEOTpGsMQvPZU9jVh9jfyQW/t239dZryVlOpljQlNVuMWXUO6rHrdZWz3lwuCac1aa
-	AYlGUDaAEQth4nMYuUAtgF6fjXjvwMCBqRLEArF6EPgbXxsKNXaVLNwTczIQzKdcyjUkewoyher
-	R9dRUMBm6NC+cd1L5jM928+UaFBjv6KH68A==
-X-Received: by 2002:a17:90b:1fd0:b0:3b8:7384:e2c9 with SMTP id 98e67ed59e1d1-3b8e071eb0cmr437974a91.54.1797042246178;
-        Fri, 11 Dec 2026 18:24:06 -0800 (PST)
-Received: from localhost ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3f2333sm3861361a91.3.2026.12.11.18.24.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 18:24:05 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 02:24:05 +0000
-Message-Id: <DNIEB6OZF3BR.10FIRPB11BCP2@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
- Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Mykola Lysenko" <mykolal@meta.com>, "Willem de Bruijn"
- <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- <netdev@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 00/15] bpf, xdp: multi-program XDP attachment
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Nikolay Aleksandrov" <razor@blackwall.org>, <bpf@vger.kernel.org>
-In-Reply-To: <792a37f9-147c-4215-8b47-5b4480140304@blackwall.org>
-References: <20261211123044.4037985-1-razor@blackwall.org> <DNI7XRXJC8DD.1YDP0NO26JNQQ@gmail.com> <792a37f9-147c-4215-8b47-5b4480140304@blackwall.org>
-Content-Transfer-Encoding: 8bit
+        bh=1BOpYBccPCMc5r6r+8DupUPdhpNrmMP3dWIIp4JVQ6M=;
+        b=sx61YuFaWgdjNdIbYN+hzp9bZgY3pozI5ARo/KzaUcdLpRUVhHGkWJs7C9OKlNvyT1
+         P2bk9IsIk26qgWW4cqUj66LxRfgnuZVlgBQQjb7WoWqhPm0hyKd8a4JLsvrZCfq5iQ3q
+         +3o0IFpZy/JMTydLQTRdRxrX40XkXts5uc/FwEj8h4OLThPFLhTSI4I0XVfLCMe9MBI0
+         I+35zN8SGyv7edbauPoP+XXoFMIVkSGUvh5ZjPC1dkiTe9ev91hdGJ89+95j9+/8M/b6
+         i99NoKoPeuad0YCCYBAIOaaXdmpBRMZVQL0LLlDKVXXbrK+wfdqB8GvNZmbSiLw7pOWC
+         wVww==
+X-Gm-Message-State: APuU4Z90g87zvX+NDoUC2O4KGEGcQjXqW1y22KKKs9CXWzSjHCsn9SBj
+	2JnQgR1BJDOTVSYADlI5aqiY9hOSlUNA0CQA8gq5bBjpZdd6jObP24dr0U3riwTptuyDhesBFE5
+	jzfOzpaqw2g==
+X-Received: from qkbdc26-n1.prod.google.com ([2002:a05:620a:541a:10b0:945:c1cc:1391])
+ (user=jmoroni job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:45a7:b0:949:a139:2f2a
+ with SMTP id af79cd13be357-94ae6aa7655mr666467585a.9.1797042481811; Fri, 11
+ Dec 2026 18:28:01 -0800 (PST)
+Date: Sat, 12 Dec 2026 02:27:52 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,22 +74,97 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261212022755.747945-1-jmoroni@google.com>
+Subject: [PATCH iwl-net v2 0/3] idpf, RDMA/irdma: Wait for device reset before
+ releasing memory
+From: Jacob Moroni <jmoroni@google.com>
+To: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com, 
+	przemyslaw.kitszel@intel.com
+Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, jgg@ziepe.ca, leon@kernel.org, 
+	tatyana.e.nikolova@intel.com, emil.s.tantilov@intel.com, jay.bhat@intel.com, 
+	joshua.a.hay@intel.com, madhu.chittim@intel.com, brianvv@google.com, 
+	Jacob Moroni <jmoroni@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 11, 2026 at 02:58 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->    loop, members in dispatcher   9.0  13.4  22.1  31.1
->    v1 image                     10.8  14.3  21.8  29.6
->    image w/o redirect clear      9.0  10.9  15.2  19.0
+When irdma requests a function reset (for example, after a CQP
+timeout), idpf removes the RDMA aux devices before it triggers the
+HW reset. irdma rejects all CQP commands once a reset is pending,
+so the destroy calls made during device removal either fail, which
+leaks pinned pages, or free memory that the hardware may still be
+using.
 
-Thanks for benchmarking it.
-That's more or less what I expected.
+Patch 1 changes idpf to trigger the reset and wait for it to
+complete before the core is deinitialized, and adds an AFTER_RESET
+event to notify irdma once the hardware has been reset. It also
+adds a WARN_REMOVE event that is sent during remove/shutdown so
+that irdma does not wait for an event that can never come.
 
-> chain is freed when removing the wrapper fails. If you'd still rather
-> start without the image, I can drop patches 4,5 and the snapshots and
-> bring it back together with tcx/netkit.
+Patches 2 and 3 use the events in irdma:
+ - Patch 2 waits for AFTER_RESET when a destroy command fails
+   because of a reset so that memory is only released after the
+   hardware has stopped.
+ - Patch 3 does the same when a dma-buf revoke fails.
 
-Though it's faster I would start without the image,
-only to avoid churn when it's adopted to run tcx/netkit later.
-Then in one go one patch set will add image to xdp/tcx/netkit.
-Does it make sense?
+Patches 2 and 3 depend on the events added in patch 1, so I think it
+makes sense for the whole series to go through iwl-net, but please
+let me know if another approach is preferred.
+
+The wait only applies to idpf. ice and i40e do not send the events
+and are unchanged by this series. They will be addressed
+separately.
+
+The series relies on "idpf: wait for the reset completed state in
+idpf_check_reset_complete()", which is in dev-queue. Without it,
+idpf_check_reset_complete() can return while the function still
+reads as active, and AFTER_RESET would be sent before the reset has
+taken effect.
+
+These issues were hit in production when an unrelated device error
+caused a CQP timeout, which then caused irdma to request a reset,
+resulting in the IB device being deregistered while in use. This
+resulted in the IB core warnings being triggered. After digging
+into it (manually), the potential DMA-after-unpin scenario was
+proven with a focused test (all on GEN3 HW).
+
+Tested on an idpf VF (GEN3 HW) with resets requested through a
+debug hook that simulates a CQP timeout, with the whole series
+applied. The details are in each patch.
+
+Changes in v2:
+ - idpf sends WARN_REMOVE from idpf_remove() and idpf_shutdown(),
+   and irdma stops waiting when it arrives. This removes a 30 second
+   stall during idpf removal (Sashiko).
+ - ig3rdma_core_remove() only cancels the wait if idpf has not
+   started a reset. If irdma is unbound or unloaded during a reset,
+   the removal now waits for the timeout instead of releasing memory
+   while the hardware may still be running (Sashiko).
+ - Rebased onto the current dev-queue.
+
+v1: https://lore.kernel.org/r/20261209030522.1257086-1-jmoroni@google.com
+
+Jacob Moroni (3):
+  idpf: reset the device before removing the RDMA aux devices
+  RDMA/irdma: Wait for reset completion before releasing memory
+  RDMA/irdma: Wait for the reset when a dma-buf revoke fails
+
+ drivers/infiniband/hw/irdma/hw.c            |  2 +
+ drivers/infiniband/hw/irdma/ig3rdma_if.c    | 20 ++++++
+ drivers/infiniband/hw/irdma/main.h          |  7 ++
+ drivers/infiniband/hw/irdma/utils.c         | 73 ++++++++++++++++++++-
+ drivers/infiniband/hw/irdma/verbs.c         |  1 +
+ drivers/net/ethernet/intel/idpf/idpf.h      |  3 +-
+ drivers/net/ethernet/intel/idpf/idpf_idc.c  |  5 +-
+ drivers/net/ethernet/intel/idpf/idpf_lib.c  | 22 +++++--
+ drivers/net/ethernet/intel/idpf/idpf_main.c |  8 +++
+ include/linux/net/intel/iidc_rdma.h         |  2 +
+ 10 files changed, 131 insertions(+), 12 deletions(-)
+
+
+base-commit: 33ec2d72c8af38fc24c550d1bb5ed05f701dfe4f
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
