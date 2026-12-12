@@ -1,98 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797080407;
-	b=jCo1HYsT6Rk2ic1gELeD9SM0SlBYTsI7ouY9nf16FPjIkH3Ev5TSAzRnYbstt9/dX/qY
-	 tTImN+Sk60iURPCX2UuDRw2X72y65u1wmg7IKr4lKtnyUNLdRsOIFaf6+wZGmIvipSXqE
-	 mwxNeKGqsizAUUFvRO8laUymiYuXCp5x0184U1iE4H6nzgFhUkgrOjQo0wux+IWXMgQlB
-	 8TfSv37ZFsKeQk08xETwW+UQah8b810OwFEBQw6YZbAeeBb2wDPx921AxECmSL68FOxhi
-	 ndFJU5sLziLtCStQUUiV18KtVRss1NlBVlhjiCyGAJF5NFXkgnUtBqZAv8OVgezH9iQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080407;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797080734;
+	b=I10jla0mEt8ftxHnRbEE6r6frhYGFvnbTyH/xtM8ozXl/hWjWTKFw7iTwAu02Y0N5nmT
+	 d9IIXkf5/tL+bzoIyZ51l5NgFgO7lqrOGzyPAIqAuwYu5thIBrTsrh//DKxoEN6ExGfV9
+	 rWR2lKjY6N2OSyZoVYt50gNJbrbwUmlEGcxugak/rV3ziVl4mV8SIR9/cDz9oQYgkloZV
+	 6aHzw4tnNrbM9eAvqGV2oQ0GwZMkV0o6fJjIBeloq/a72gWFa2u2H+1CjIgKZEkyrzrHS
+	 w05u/3LluqAephfSiAbl68CziWZNlKtD8MX2T/9S6fc2bOuMEj/NI6OT0v9g83ck6IA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=p/zVz4dgmkIUFFXeEgWB1sA5YuZHOXbLv4mVi81iDuc=;
-	b=kamqvfp95yHHFBhNIeVeJVmAjfLF4jjp3009K6flf48YriV4qrvT5jf6gjDVYdLN3keO
-	 wI/+Dvr67lVPQt+bsh7ipQH6L9EX2b1Sy6IgYMHdiRY3GZhad4yzaqNzsybTAA6yt0NBp
-	 OHRmuJJiVH2KHFMcElAzXYNAXBxWAGINaW8ZcVewV/csQtSkfErzX1i3A73rCIKMaU0Zz
-	 GWpYjzJTSc22aAL6YZnjccRhDnaLJpoKFIev0gQXNfBDClRYrM/xO0UCXEdkIJBckenK6
-	 wcv4i/7AWdaNECNenzY6BGynmWfgb6eSlhbrHVAESh0CpM0G3TFQlMl7ZKMB0FhCXVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=co3dP+5M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:From:
+	 To:Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HyU4rC6W9FnF2aTO/R49Thd22fOong0S1eVI7AX/poo=;
+	b=hW0NJ2/AB/vQXsUKdG6XuLDSE0uEyt0mscofXk6yTBLBCqODbJlaUvRdunC5VbP5Gp97
+	 m9aajc2YQRtmoxPAd0jJokNvLg2EDg8wzP73m4P0ogkC9H7lKny05Hzz76vt0s0SmtOem
+	 awfTRjLx/8rYteSOzb+AiDlxqwoAwJ6evUg8P0Km5eooQgfwvYdj7rCFLdIFPLw6quSQH
+	 bc5oP4ajZ4eRRQskRr0hVmfVm1anY6+NWJOOqjI285CwHQhG6iGuaegsjZGZoRXVv1YMO
+	 XJ19Wna1onIYOQStOW4mPhcM9DKe4MIfNFaChgt+6KSFxtoGaYBeJfAKntL+dU2AnlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=cTlp0+h2;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C775606A32E
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 13:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C775606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F66E606A31D
+	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 13:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F66E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=co3dP+5M
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso1013019a91.3
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 05:00:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797080406; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZHwyjxeA1RLzjrvKepY8SnIxksGV5eNI3Zfyy9eUZSrUp8FEProJ/J6jb/qo1LY1A0
-         ExG8lXNXGj9N24xvQteQaxZNoxci7jFbwisfyjSn31EAYB3LdWvMpVMR16WCfUB0B/uj
-         YTzQeiZ8K9OnnT6EdJVE8CvpXcI5oiu5uXSrjBHHOEBAInUfSammGFnQ4yxaR7cRYdIN
-         ejjRxiWJQhcrU+rAo8Tq8IXdbVPgX2o5Cs2+OdZcnOl0WQRjDILWmpd3WjPQ1YDRfWUY
-         vui4J2bFy5tBL5zWnzzXCGe84EcKnupW1ET9A4H6UkipppRy9kMD9NTeaG34NLzOdheo
-         eQ8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=p/zVz4dgmkIUFFXeEgWB1sA5YuZHOXbLv4mVi81iDuc=;
-        fh=xSXfmwE5hXJT+ti7PXaSgb366FJOpd1mnxmcHbMXHRo=;
-        b=kXa78rVCVwVSANnvB6PnyxRhpIFVF21QZhRCbGUs6fWTHOaL+kUQ7zM57GgJ62z1Jh
-         OLa6cytZq2T6d6UJFrhxrHX90DCOFDZSXQinNB4Y+rcB4I+OXOvjHEkVoyaPXP0CLTuM
-         cncEvBj91FOZmXVAmSJmpATTz1eAcNV+qRia6O2SvZXQYVJh/tVCU40yzNuzp7vrGbcN
-         rHEtA5D4ojsL94npOv2/uY3qAFD9MH8f61NhxNdHSimjCPGR1i6oYwrjXQxZiVoM/YIw
-         mAAY5aTazHbjxdu4+iKHvSYs7sOkCBaJu3tZNjMynef5gi/5fD29pWm01dQLebxPxo6N
-         gC/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=cTlp0+h2
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso14239555e9.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 05:05:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797080406; x=1797685206; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p/zVz4dgmkIUFFXeEgWB1sA5YuZHOXbLv4mVi81iDuc=;
-        b=co3dP+5Mv+cJS2V9IlxTc0TG+j1dkLlRJqgCoKY525ktNYABcSDBEUX+yqJwE4+HgP
-         hTLOjAF5Kqb79xVoYEzTdLmqK8vBVhTH89D4OCPmzk3ioTJvcVtgG5ggpkM9pRoerMi8
-         dNMeZ/lA//gx7blfVzNhVCAcNlW3dAPXBzNS4=
+        d=blackwall.org; s=google; t=1797080727; x=1797685527; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
+         :from:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HyU4rC6W9FnF2aTO/R49Thd22fOong0S1eVI7AX/poo=;
+        b=cTlp0+h2jx3u2oS245SbCfGgTWqluABVVkGFlhQUlMtUWR8fL8wPTm1knX/OZdqzKy
+         eIYLkUugv7PQsmCETWlE90lpkwJnHgrZqUCwC/wvFQRwjt8LMDn9sM81+wfWZkXmhV0S
+         qZlv+NJNKiRb6+waT0GFTbskA0hfLk+cpTrWw2soruWta/5MHUjygrQy6NKbztyDbzKj
+         A3qcbQY4tF1CAduDD01lBWszh7XV8u0T0L4inHf3vlywfWn9pRNeKpNXmFl0dWplL2sL
+         x9PAzsHiX99bc6wG1GccF629bfaLOsWHAYbFV7R/teibbpc1zfYcNighzKQb5xNYqIjb
+         xiWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797080406; x=1797685206;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p/zVz4dgmkIUFFXeEgWB1sA5YuZHOXbLv4mVi81iDuc=;
-        b=S7+hoEP518yeNzevaiCPdF7+dGzKVnbpAkVuPYT2qBf1PF7EtXRjN6VgQSW6b64MMu
-         CuD7FFZSaLoT4RioNsmriR4EBwzZt/2Gk91TO20KUlUZ7dHdVvJdPyK8ov/vyESQKWbX
-         M8O7lhKyPD5A+uWgMT5cOLZXYDSoJd1E9/6uUKL8EtBhJA0TJYzRFuaStbP+oU1pPw8g
-         R1SqK/cCBFTBeHwMkm2919gRKpd0fBaldslBYnk4M2Q/mqBvDW0SfF+UYA+4BZihwO81
-         Sd0x5Y3PLv5oAis1IIu/IKNq8jL5PJ13kpIA0uWcY982zEt9P8lA0CJQDh6pdLMrE01r
-         d9cA==
-X-Gm-Message-State: AB4q+uG/N3w6l60+ENMQn2kXNUv63CB2h6HUfJL+w7ynZQxpnunlSP0A
-	E/jnr6eAlrLeBUiD7Z7T4fpbvR0/DSoKHmpkyIUUuRSAswuAvr/6T/lJXZJ3HWxQzxuiCBPDJB5
-	eHHnSWBM8ogwW2EQVtbTUELWp3aZDTTf6dFFNasc5
-X-Gm-Gg: AZFdTZdWO9CIu1HOPl7XpA+ESS+DuwyuKiKSpP/89YCTO38NV/GnvzR2eWpfyj7ygPS
-	a8PVlNX0bQjVboEwZOKBHtXlvgpV0qwNk2YbqVb1WyDPI7XPKO2fBX2g4aGXEwMbTq7HvqilzUI
-	o5JSNiWw37/4Vgbb6bWNILHjPlLun6d15KoiCCJivQjKegYWgx4n0RLPBB2Nns9KSxWd2X+jZKI
-	nR+WnCw/GG917q7aTxtehp5d/jKmf1D6UjhpRJ/UepxNtwrzSxkfi5yTidW3laH9gvByXS9+kFJ
-	ybvXG77Pf4X8XPy4U6KSD9yZ+AfbaExuPIQHOlIhMUns39CXRocp4bNyj9VRqRobKkOj0drU0AS
-	/4vLJ6vKG57lSEV51vzn38Qofx/xXlurB9Xb801gG5YHdkTz+1KEPMdygFZE5tG0LJbMN//zlVK
-	CK5A9JK4g+G2s0VXCLdOyvfZYVZdrsh5r1j7axkC0CmY+QQAhIw8tI9ttDKXTbc/VoAFKK+9hq9
-	Byr+3A=
-X-Received: by 2002:a17:90b:2d4b:b0:3b0:b35e:b373 with SMTP id
- 98e67ed59e1d1-3b8e042890cmr1262208a91.4.1797080405895; Sat, 12 Dec 2026
- 05:00:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797080727; x=1797685527;
+        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
+         :from:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HyU4rC6W9FnF2aTO/R49Thd22fOong0S1eVI7AX/poo=;
+        b=g2fG7crtFCbDc7KbkWs24PUeD6Prq8MYNCcdAkGJJ5qLQSx/3y3IWW8x+taV1glp6H
+         V5UWlBC+V/BCd9XGvylIpNByrYLxT7Wk23innNR2CZH6RwWQjm8cW2lGmWGHTPbzVsEu
+         5ENJw8m3XjtmkA+qUyyPqSvsnOiT7i/h4O5alEgSpApnys85IJpSHw4GLm7UUUDWFPJ9
+         eIaZT4ntFht9Z7yMNJ+0IOccnz720pZF0xIve/+jY4d0KYNNuGp9oeYoNM1P+jzg+/RD
+         HViec9DvRq3RyS/92L8VJvAZV9Bj6QYInOvBaI5ei1SOpMsMOsZBuqCG3EAuUE9AMdWJ
+         lYbg==
+X-Forwarded-Encrypted: i=1; AL+hErGhdutUm0MvXqY+yzDL7ltXGX4AWfMV7vYDJacCLUUkvd5eNvH/W3iyig3HRDjB6wR4tYUUCPI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Kx3QB+9q9ywdHchBiloYZq9ePhOKpU6n1BRnGwpf+hjU5psP9
+	/LFXYfbDi01W1OTJHk9dsMpv9ocwCSacwq1X+kljbsG5oN2lYaYGUUBnH1dbdKNcoSc=
+X-Gm-Gg: AZFdTZecIWDuX/VadOa1g/euT1FmS16nHsOsDhsT/FYUIW6FlK9biz5LkSRg0MPZ3Qt
+	vG9ivDv8fR95cxQ+XNmce626/gsR3vrllOWcT24XaZi2232vCWmPmKcHIuaXwQfTbsEsWlE5Vl9
+	edPn7ocLYQVSuhb2oYTmra67eYcWWZ16t73OFyBgmo6+Pc/2ijDzXBf+oFldeArrEf0lot5E/+9
+	IUbOVZC1XdGbyQnRzDhFggJ4YmSkkibSDNp6oXaZXb2FCaChnGYRHZORN/C9PpfT4f8zSuYqD0T
+	S55PqLtI/UIOyf24g9cJeNQA/o1PeGvGkQnFx0iijFvsEOEakpOtqaMyWxzSKs9nCXMhnWIXlP5
+	GQCoxE7ayJ6lvNHzSJqtnfSXmULP52ELI04f5B2ojRGGNWPM+apKHoWULKnqyiJNOay/FYDZA5x
+	G3mWR8qTzXx2Y1QMcokP/iTU3+F6dKJOZ/onCN1Jx1VqrIfCbT0UgMbmuZ0VMOSxaOZRWIdhEFk
+	+tXKq5PnEGRSGxbP7nwepDzzDK/Dl9y3fyNEewWcnnOWYx59EzSX2K6BwqXF6XU6XTy+vEMdeyo
+	rme3/Pk6SdKTEodTAct3TpsU08AHHQwAAS1E3xHBZm2ZFqhJCmhxtf81dJMV
+X-Received: by 2002:a05:600c:4f83:b0:4bb:6c71:b269 with SMTP id 5b1f17b1804b1-4bc368d900amr17798425e9.28.1797080726694;
+        Sat, 12 Dec 2026 05:05:26 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d8dacsm111119315e9.15.2026.12.12.05.05.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 05:05:26 -0800 (PST)
+Message-ID: <ae4fe65c-5c7f-4165-934a-93243ed16d7b@blackwall.org>
+Date: Sat, 12 Dec 2026 15:05:25 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,77 +90,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <QDISC-BA27.v17.r0.20261210000809@mojatatu.com>
- <QDISC-BA27.v17.r0.20261210000809-4@mojatatu.com> <87mrqds57o.fsf@toke.dk>
- <CAM0EoMm==_rOm5paOknxj-XRU9uHXrAs090wpDW_GiUGCwiyXA@mail.gmail.com>
- <87ik10syma.fsf@toke.dk> <CAM0EoMnhXay8tPUVuBvqw9p+xq3X6D-DWD9Nn_5z=ud6yUwxsg@mail.gmail.com>
-In-Reply-To: <CAM0EoMnhXay8tPUVuBvqw9p+xq3X6D-DWD9Nn_5z=ud6yUwxsg@mail.gmail.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Sat, 12 Dec 2026 07:59:54 -0500
-X-Gm-Features: Aa3M54rI5gu21OdEd5eZ1V4jESWAjoswano7zWnBAzkWzWD2eQWfkOdDy4UCYnw
-Message-ID: <CAM0EoMnZC7mywUhSy0f9hNqm-EeJ+Nwxy-=Ko7LzwQ-BWQw=9A@mail.gmail.com>
-Subject: Re: [PATCH net-next v17 4/4] net/sched: cake: resolve the flow only
- after the split is admitted
-To: =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@toke.dk>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>, 
-	Stephen Hemminger <stephen@networkplumber.org>, 
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>, cake@lists.bufferbloat.net, 
-	Victor Nogueira <victor@mojatatu.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 02/15] net: track XDP activity through the
+ installed program
+Content-Language: en-US, bg
+From: Nikolay Aleksandrov <razor@blackwall.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+References: <20261211123044.4037985-1-razor@blackwall.org>
+ <20261211123044.4037985-3-razor@blackwall.org>
+ <DNI7Q9JEWZ0N.2N99E4SQKRC0C@gmail.com>
+ <d531f323-f2b3-4f7a-8fc8-579b433bb745@blackwall.org>
+In-Reply-To: <d531f323-f2b3-4f7a-8fc8-579b433bb745@blackwall.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 6:25=E2=80=AFPM Jamal Hadi Salim <jhs@mojatatu.com>=
- wrote:
->
-> On Thu, Dec 10, 2026 at 2:51=E2=80=AFPM Toke H=C3=B8iland-J=C3=B8rgensen =
-<toke@toke.dk> wrote:
-> >
-[..]
-> > >> > +             reserve =3D 2 * max_t(u64, slen, len);
-> > >>
-> > >> Why the 2* ?
-> > >
-> > > is for a "duplicating parent" -  ex: netem clones and reinjects the
-> > > skb before the original slen is charged, so the ancestors can have tw=
-o
-> > > copies of the split queued at once and the check needs room for both.
-> >
-> > Erm, but the clone get enqueued on its own and will be subject to the
-> > same check, no? So why can't we just check for the one copy here, and b=
-y
-> > the time the second one comes around, that same check will trip and the
-> > clone will be dropped, no? With this it sounds like you're trying to
-> > preserve some kind of "clones always travels together" kind of
-> > semantics? Or am I missing something else here?
->
-> I think you may be right since the path is serialized by the qdisc
-> lock. Note, this was not something any of the sashikos made me do -
-> just my own paranoia around v15, and they havent complained so far.
-> "travelling together" was not a good choice of words because my target
-> was atomicity because the room check reads then books, so two parallel
-> entries can both read the same value and both pass. But.. that doesnt
-> seem possible considering the qdisc lock.
-> I will run some experiments but wont do pw-bot: cr yet, let me wait
-> for the sashikos to see what else they find (this is 30+ files of
-> changes so there's a lot of corner cases they seem to find)
-> If they dont find anything and my experiments do agree with you I will
-> still send v18.
+On 12/12/2026 00:00, Nikolay Aleksandrov wrote:
+> On 11/12/2026 23:14, Alexei Starovoitov wrote:
+>> On Fri, Dec 11, 2026 at 04:30 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+>>> A later patch installs a wrapper program in the driver or in
+>>> dev->xdp_prog, while the legacy program stays in dev->xdp_state. Use
+>>
+>> This conflicts with Jakub's
+>> commit f564749b3b26 ("net: record XDP programs propagated to lower devices")
+>> in net-next. There netif_xdp_propagate() does this for a bond slave:
+>>
+>>    dev_xdp_set_prog(dev, XDP_MODE_DRV, bpf->prog);
+>>
+>> So the wrapper of the bond becomes the legacy prog of the slave.
+>> The query in patch 10 will report it with prog ID 0.
+>>
+>> Also dev_xdp_attach() in net-next refuses generic XDP on non-Ethernet
+>> devices.
+> 
+> Thanks, both are in net-next but not yet in bpf next which this is
+> based on. I'll rebase on top of them. The lower will register the
+> shared wrapper entry in the dispatcher and won't report a propagated
+> wrapper as a legacy prog and the eth check moves into dev_xdp_validate
+> so multi links get it too.
 
-Theory proven with traces. And one of the sashiko's complained about
-the offload path (didnt complain about what you caught). I was dealing
-with generic offload in a way, but I was afraid one of these pedantic
-babies would catch up and start making claims on some obscure offload
-path and the google one just did. Hopefully it doesnt lead to another
-5 revisions. Note: I am not complaining because the issues found are
-real which i would never have thought about of "fixing" pre-AI. I am
-complaining that the workload has gone up about 10x (although by far
-this is a very complex fix)
-so:
+I resolved 2 out of the 3 conflicts, but there is one that just needs net-next.
+The series conflicts textually with Jakub's XDP propagate changes in net-next
+(63e4bfec2cd7, 390095fe5405, f564749b3b26), 1 hunk in net/core/dev.c.
+bpf-next will only see those commits after 7.5-rc1. I can rebase after rc1, or
+the conflict can be resolved at merge time (to resolve: take net-next's side
+and replace the static dev_xdp_install signature after dev_xdp_prog_id with
+the 2 line int dev_xdp_validate signature from this set).
 
-pw-bot: cr
+I cannot simply retarget the set to net-next because it uses bpf_mprog_defer_sync
+(32b66b94c86f) which is only in bpf-next, to avoid a synchronize_rcu() under rtnl
+on every chain change. Dropping it would mean either that synchronize_rcu or
+open coding the same deferral in xdp.
 
-cheers,
-jamal
+Cheers,
+  Nik
+
