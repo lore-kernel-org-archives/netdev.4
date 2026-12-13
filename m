@@ -1,62 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173951;
-	b=qPPiy6Ln1tWhzdW0s0HCaknk9flrBYmKhFCJPntWNJ8QIXJOVFW6pYL2j/OmrL6qeal3
-	 zix0vKdhcCn605hEKaLUpOnf9WBrrO9C1b3gnRVS3+otRkGZHfHMs66+fZJQSB7CirNrX
-	 wbWaqQl+HppHzxkuYq1xLee8a9Mi07gv58ex9ZFIIFjXiYVQ+6p8kARmkYm6krgnrHrlW
-	 SUyFWAERF9iDdBrg9KClr5tFJeCPVvZNL6DnUY4pEYJMbE+A6eGG6CJfnLdhzE3sfMxHq
-	 NI723s1ZpyYQpNsj1gJt3F9s6NaeFOo1N6t0ipQuVuKfRJY4LlgxAPjkqz7+UD0zJ8w==
+	t=1797174094;
+	b=FTtRRncxHkyvXNiBHSLbycPd3/sEspQubY57/j5E+C+LP+7yFt8k+b8Kbsp5hSHRNzVc
+	 /mwZeCwBhIQX9EVUAnxmlasTd0RpES0tpQ6TxIM1ST1ttE8NHXMg3rQnzv+hBqMHaPn72
+	 rGCtX1P4NzbkHZMxo/T6b7RAZMcoRmu5s9zk7NGeSDMBRnnlZNPc/j2CnLEpG4fuToGEZ
+	 lEceYy+r3zwDNmneszjvCRAHVZe89NvHWPcqHsxwdvqt33HehLEj53wQn5xqWUU5Jqs5S
+	 mcf5lZdieO2i7k7JpJ4jNkbz1fASLB3PSIUNF311JMwGABtuIyvagWa8NAL0wmiscKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173951;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cqB769WhR5jfjqFzKq1d6vSifyrx+3gpgTuaQvgliMQ=;
-	b=wz1J4HrO5+P075d30QCzWOOY+VPzI3wsPR/GV/tlm5tP8fNaeujqzQMp2bL8WFVbTiNy
-	 kpQAsLGDQaz6TKSBItM0QPKHYiZYtUUJxFvq5T6FX5XTg9uaZZs/sawWTtCyTfbu4Lqml
-	 nUeCtCjfLHR9mNU2g8G4HWyaIDSTIuQ3NiaXH9/yhdXGxbEroTsiUwtStKIZS1HLFV3Rp
-	 mosmVYyC/WlbDN2ePWLRJldIq2H1YD6uGL2cqXd3AXbMruvW/eu5goRb8SL4vtUQW5vG5
-	 onwEeG9noBC76AaxuErNBFvK4PtVj3Z6aHn+TaVYv8Jeea0hIEvxlZikq2XRnmCWl8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=/S8I1dZ97uQUnMiOu37EX+YtPSEcl1C68m3/PDTN88A=;
+	b=t00a8Q+09PiWPynfje8JW2ZA+W9ZJeDctz/E0XI606ZuvNLvhyiH83oNxDzYLMs73Tjn
+	 OkLfrfTjhVNGltGMZuBQKHZTwbGzXSeKVOSgteR6gCEGkYZ6yRjws06ZSPOI5iapDaltG
+	 7+bOggt6YX1VGFdboQ8pT8JRJfoXt8gtsw3GGNehDUzRA7JN2Br5+TmJQbalqyp+titA6
+	 6Mln9dKGicuW9SSwI8tWQo4fDcOLCyV46RgbM0yd6P7bpLDWgkY49YkBAPgPogjqRL3Yn
+	 YREpB4KOFq6GRqsS8iquzpRlUeQmYW87aRJe3nFyFk2k5vqQ8pfZ+N6kvomKajh8gew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyjQ3d7f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LneLkVJ1;
+	arc=none smtp.remote-ip=209.85.221.199
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E104F606A31D;
-	Sun, 13 Dec 2026 14:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED33606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED33606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyjQ3d7f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92EEA1F00936;
-	Sun, 13 Dec 2026 14:59:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797173950;
-	bh=cqB769WhR5jfjqFzKq1d6vSifyrx+3gpgTuaQvgliMQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SyjQ3d7frB3oEBlZUxbeNsdv8VK690QoFg18iJguhFIPv0p3gfNirdaEX2mbGYj0Z
-	 /WQ/np+Us6EWD4Lep/Bht9KI3MLUnKeEPtU15KQozXTYiDGr0ot+dMP7ynZl7i44P9
-	 YcVhX4lRc/sw0CEuBuANXvJLjSHwP99chW2NH7m7uvjgO2wjO7yII+AC3wd3sV0Sc8
-	 B9qg4IpxiI+cHMkzuQk98ZZxb6cDSsZoDcm4EjpRwGChcuGrcV152wOWAZijPZ8n2x
-	 nxziwyKGLx8X76FC5vpfijfcZZshpXtAztf9+WNBaK+v0v+1iKWAv3mySzdNDbsAaP
-	 xpmlkg/Tm0hCg==
-Subject:
- Re: [PATCH net-next v10 2/3] net: mdio: Add Cortina CS7542 bus controller
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, Markus.Elfring@web.de, willemb@google.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 14:59:09 +0000
-Message-ID: <179717394912.3136.14724983774892054825@kernel.org>
-In-Reply-To: <20261212-b4-cs7542-mdio-v10-2-acff498e6b00@gmail.com>
-References: <20261212-b4-cs7542-mdio-v10-2-acff498e6b00@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LneLkVJ1
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f03d5f2a49so2172501e0c.2
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 07:01:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797174093; x=1797778893; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/S8I1dZ97uQUnMiOu37EX+YtPSEcl1C68m3/PDTN88A=;
+        b=LneLkVJ1htDvYPRfQw7BzKdyAVLv32LD6Z/0qfWuXtJF9Y9xv6xjYm64CUsPq2b7F/
+         6bsMlHPzmyYthVotN9aSdx7lRwVoHGekMd6oJi2GELVC8fti1opMjwju0Ls1OD5sClwh
+         Mhqp42LEm/UGxrfk9fYR/t2MxXAXw9KiNO506dU0NLndpddweP714pE2WjRTTQxIEXpy
+         a7/+JTT1wgUUf+Wst81MB4VJ+vnnMALgu7G1j3gf5anN1iy7KarP+Gmvs6+oErZFib9g
+         fsahMqRg+pmrxUVwez8qodcCSYQEshNx/PVh38CK9TkTRZE1kt22fKoWzFYM+xhJbYXR
+         EbJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797174093; x=1797778893;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/S8I1dZ97uQUnMiOu37EX+YtPSEcl1C68m3/PDTN88A=;
+        b=Yk/zt+cwiUm6Bc/ezB3EsSUdzJ5jwKvVfKI3WKjBAg4HZMaFX33PvjSKyw59gutmvD
+         MPQM0ZraNHj0ADho2Z0LpoliixY53cqqe9A48P/4K6RIMFFMFnSElHZsHIepu5Z8UFhQ
+         2NJV8TpbrCp7fmesdA4K8raPZhb+mxXcQCu/XjTXlAOGaZhalyM+sXMqc1v3zqfEJodV
+         I7RwpbLrwqhaKj1LxiEcFw/fLqFEywujTWBDbT9cih+USNeP2YXMI5BFgziXTqy4LHOk
+         rCRAVCNX91uzwifqJ1cltmCGhGnhP2k6AwXVabVnC/vWX+z9OjAX/PtRf01gA36F9bIB
+         RPRw==
+X-Forwarded-Encrypted: i=1; AL+hErE8yxaejYxVXOs/MZmmTjvqTg6ZsTPzINvx0osl0ju1UNRHRvFJmz/munmVZ/M2LH5iFe124DE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpY8hi/fJdDvD/aXj/xNqnI2amx0tM6+EHsAgdsMADJooQpKcV
+	M71CBdlbf2KrcLOdnU4tzPFA+jcMZetsV/CvnBEulrIc3PpGdhUe7ytv3e0Yt3jA+qZ8rPEsctA
+	SSuf9jVB2dw==
+X-Received: from qvct2.prod.google.com ([2002:a05:6214:21a2:b0:923:f5a0:6758])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6122:3a06:b0:5f0:424d:6a72
+ with SMTP id 71dfb90a1353d-5f17eac2adamr2430080e0c.21.1797174092205; Sun, 13
+ Dec 2026 07:01:32 -0800 (PST)
+Date: Sun, 13 Dec 2026 10:01:31 -0500
+In-Reply-To: <CAMr8Ngq__+=c9+HPY-juA0fNro4n7Ng3qjOavtT0D2+_hm9mZw@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,185 +77,69 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <CAMr8Ngr05M4bD_PbgLRYBNAkS2VAK8uYv7J3VBXj+BEdyS99fw@mail.gmail.com>
+ <willemb.76fe6f67aae4@google.com> <CAMr8Ngq__+=c9+HPY-juA0fNro4n7Ng3qjOavtT0D2+_hm9mZw@mail.gmail.com>
+Message-ID: <willemb.239756264b590@google.com>
+Subject: Re: [PATCH] net/sched: em_meta: reject out-of-range INT shift values
+From: Willem de Bruijn <willemb@google.com>
+To: azaalijani06@gmail.com, Willem de Bruijn <willemb@google.com>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, netdev@vger.kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+azaalijani06@ wrote:
+> Hi Willem,
+> 
+> Thanks for the review.
+> 
+> On the identity question: yealux is the name I use consistently,
+> including on GitHub, and I intend to keep using the same name and
+> email address for future contributions. Would that qualify as a known
+> identity for the Signed-off-by, or is a more traditional name
+> required?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+I believe that qualifies.
+ 
+> On `git send-email`: I did try it first, but I could not complete
+> Gmail SMTP authentication, as creating an App Password requires a
+> 2-Step Verification step I do not currently have access to. The
+> original was therefore sent as single-part plain text with the patch
+> unwrapped. I can resend the same patch as `[PATCH net v2]` in plain
+> text so CI runs. Would that be acceptable, or is `git send-email`
+> itself required?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+git send-email is not required, as long as patches arrive in good order.
 
-- [Medium] The driver rejects MDIO transfers while marked suspended, and
-  the error it returns puts the PHY into PHY_ERROR.
-- [Low] cs75xx_mdio_xfer() does nothing to recover the engine after a
-  timeout.
-- [Low] The MDIO_CS75XX Kconfig help says the driver supports access
-  "retaining the prescaler configured by platform firmware".
-- [Low] MDIO_CS75XX depends only on OF_MDIO && HAS_IOMEM, but
-  cs75xx_mdio_probe() cannot succeed without a clock framework.
+> Thanks
+> 
+> On Sat, 12 Dec 2026 23:08:39 -0500, Willem de Bruijn <willemb@google.com> wrote:
+> > yealux wrote:
+> > > The meta ematch stores the shift values from the userspace-supplied
+> > > header without any validation. When a packet is classified,
+> > > meta_int_apply_extras() shifts an unsigned long by that value, so a
+> > > shift of 64 or more is undefined behaviour and triggers a UBSAN
+> > > shift-out-of-bounds splat.
+> > >
+> > > Reject such configurations in em_meta_change(): if either value is
+> > > of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
+> > > the invalid filter is never created. Reproduced with the syzbot C
+> > > reproducer: UBSAN splat before this change, clean run after.
+> > >
+> > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> > > Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: yealux <azaalijani06@gmail.com>
+> >
+> > Do you have a more traditional known identity, per
+> >
+> > https://docs.kernel.org/process/submitting-patches.html#sign-your-work-the-developer-s-certificate-of-origin
+> >
+> > Also, please resend using git send-email (to avoid line wrapping) with an
+> > explicit [PATCH net] or [PATCH net-next] tag so CI runs.
+> >
+> > pw-bot: cr
+> >
 
---
 
-net: mdio: Add Cortina CS7542 bus controller
-
-This adds a Clause 22 MDIO bus driver for the Cortina CS7542 controller.
-The bus is clocked from APB, and the MDC divider comes from
-clock-frequency or from firmware. Firmware must leave the controller in
-manual mode, and each transaction uses one bounded poll. System sleep is
-serialized with the MDIO bus lock, and transfers are rejected while the
-device is suspended.
-
-> diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-> index 6f272fae4bb55..3fd35d6be760c 100644
-> --- a/drivers/net/mdio/Kconfig
-> +++ b/drivers/net/mdio/Kconfig
-> @@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
->  config MDIO_CAVIUM
->  	tristate
->  
-> +config MDIO_CS75XX
-> +	tristate "Cortina Systems CS7542 MDIO controller"
-> +	depends on OF_MDIO && HAS_IOMEM
-
-[Severity: Low]
-Should this also depend on a clock framework, such as HAVE_CLK or
-COMMON_CLK?
-
-With CONFIG_HAVE_CLK=n, the stubs in include/linux/clk.h make
-devm_clk_get_enabled() return NULL. NULL passes the IS_ERR() check in
-cs75xx_mdio_probe(), and clk_get_rate() always returns 0:
-
-	priv->apb_rate = clk_get_rate(clk);
-	if (!priv->apb_rate ||
-	    cs75xx_mdio_frame_us(priv, U16_MAX + 1U) > UINT_MAX / 2)
-		return dev_err_probe(dev, -EINVAL, "invalid APB clock rate\n");
-
-So the driver can be built in that configuration, but every probe fails
-with -EINVAL and a misleading "invalid APB clock rate" message.
-
-> +	help
-> +	  Support Clause 22 PHY register access through the CS7542 MDIO
-> +	  controller, retaining the prescaler configured by platform firmware.
-
-[Severity: Low]
-Is this help text accurate? cs75xx_mdio_probe() keeps the firmware
-prescaler in only one of three cases:
-
-	if (device_property_present(dev, "clock-frequency")) {
-		...
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
-	} else if (!divider) {
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate,
-					     2 * CS75XX_MDIO_DEFAULT_HZ);
-	}
-
-If "clock-frequency" is present, the firmware divider is replaced. If
-firmware left the divider at 0, a divider for the 2.5 MHz default is
-computed instead. In both cases cs75xx_mdio_configure() writes the new
-value to PER_MDIO_CFG at probe and again on every resume.
-
-The commit message mentions the clock-frequency override, but it does not
-mention the 2.5 MHz fallback for a zero divider.
-
-> +	  Transactions use bounded polling.
-
-[ ... ]
-
-> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
-> new file mode 100644
-> index 0000000000000..61b88c7c6726d
-> --- /dev/null
-> +++ b/drivers/net/mdio/mdio-cs75xx.c
-
-[ ... ]
-
-> +static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
-> +{
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +	int ret;
-> +
-> +	if (priv->suspended)
-> +		return -EHOSTDOWN;
-
-[Severity: Medium]
-Can this push a polled PHY on this bus into PHY_ERROR across system sleep?
-
-cs75xx_mdio_suspend() only sets priv->suspended = true. The hardware stays
-clocked and usable. From then until cs75xx_mdio_resume() runs, every
-transfer returns -EHOSTDOWN.
-
-A PHY state machine can still be running in that window. When the PHY
-has mac_managed_pm set, mdio_bus_phy_suspend() returns before calling
-phy_stop_machine():
-
-	if (phydev->mac_managed_pm)
-		return 0;
-
-The same applies to phylink_suspend() with mac_wol=true. That path only
-sets PHYLINK_DISABLE_MAC_WOL and turns the carrier off, without stopping
-the PHY. stmmac with PMT WoL is one example.
-
-The poll work runs on system_power_efficient_wq, which is not freezable.
-It can run after this device's suspend callback. On resume it can also
-run before dpm_resume() reaches this device. After a sleep longer than
-the 1s poll interval, the timer has already expired and fires right away.
-
-_phy_state_machine() tolerates only -ENODEV:
-
-	if (err == -ENODEV)
-		return state_work;
-
-	if (err < 0)
-		phy_error_precise(phydev, func, err);
-
-phy_error_precise() calls WARN(1, ...) and sets phydev->state to
-PHY_ERROR. phy_is_started() is then false, so the poll is not re-queued.
-On the MAC-WoL path, phylink_resume() does not restart the PHY either.
-
-Would this cause a WARN splat, or a panic with panic_on_warn? Would it
-also leave the link down after resume until the interface is brought down
-and up again?
-
-No other driver in drivers/net/mdio/ gates access this way. Returning
--ENODEV instead would not fix it either, because on -ENODEV
-_phy_state_machine() returns before re-queuing the poll.
-
-> +
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	writel(addr, priv->base + PER_MDIO_ADDR);
-> +	if (!(addr & MDIO_ADDR_READ))
-> +		writel(data, priv->base + PER_MDIO_WRDATA);
-> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-> +
-> +	ret = cs75xx_mdio_wait(priv);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-What state is the engine left in after a timeout here?
-
-When cs75xx_mdio_wait() returns -ETIMEDOUT, the engine is not aborted or
-reset, and DONE is not acknowledged. The next call clears DONE, rewrites
-PER_MDIO_ADDR and PER_MDIO_WRDATA, and sets MDIO_CTRL_START. It does not
-check first that the abandoned frame has finished.
-
-cs75xx_mdio_wait() polls only MDIO_CTRL_DONE. If the stalled frame
-completes after the new call's DONE-clear write, the poll sees DONE
-straight away. Could the next read then return the old frame's
-PER_MDIO_RDDATA as its own result?
-
-The controller may sample ADDR and WRDATA live rather than latching them
-at START. In that case, could rewriting them mid-frame also put a mixed
-frame on the wire, for example a write to the wrong PHY register?
-
-The commit message notes that the engine can stall. How the hardware
-behaves when a timed-out frame completes late is not documented, so this
-has not been verified.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-b4-cs7542-mdio-v10-0-acff498e6b00%40gmail.com
