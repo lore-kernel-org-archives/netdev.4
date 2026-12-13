@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.186.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179037;
-	b=5aONRoFJ+s946mpKC/rIFqGJB32arQTCoFdxzckHhMOUd9d+gogAXs9rgsGeu4O6OxUp
-	 HezvFCHypVKOz0sXXpS5aWNxQ24JoJlY2Sd/mGVxjUWJaYJCs3Ou+TjWR4Mdhptv1sv7L
-	 W5DPAQyo5+njEHuhWRrqqrx4Xnin+x8OB06uUe4U2eAS7tWdNjWss90U8++0u315lVPq5
-	 xcpkZEwNjEmNMIOjrz13ACoXJQuu8GW67x5OkCjA4bZ4nvB5EROpPp14mSD8u+gKJINLL
-	 BpdcDtoYUyCD7qK8nUUw6U/h9C+UEUos4crAJCAH0poYiEY2iHDdGEO7ypCJZeob1AA==
+	t=1797179222;
+	b=daxeALEbtwK/miCPbcshyah/yh4dqkqsPNMj1SBVONpnu8/Y6dOGofLG4icWZtn9iPYc
+	 04i4qJUyqcuImbYpXgTENSfJRdMS3I6H5IAg/A3Y8iqLKyL2wiaVYpVsBmCXVEVyOvrL6
+	 oem1pvxGqSMsi/gzl0vfrCK8LEgrwFU13IFksBT7Twvl2dGGPUX/mih1AonLDiR/JaMEt
+	 +9bqESRB51m6loNcaP4HxUWLBh0Web6egy/zS2JWoNY/FQwOnhBOhCiNVAqvOsYTBPLhq
+	 AEBq1+PLVNF0wQMyTutNL0FMBHd6qDpUBSaGFlvWx8a+faFB6joNQA+09Acspp3kiuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179037;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=Av4CthsPE1E89Cs+D2pTPm6bpuIEXdDh0x4p7k+MkU0=;
-	b=2Ez4VKfwGIVbPqIb+ZVv+iOM3Uv+Wla2KgdySYUwEb2P17Z1fqdYjUBqZvo72Tlj9jLl
-	 8z8YAEZKMpCePPr1BMOjPTQ8+Up6MCFBhOTw8fFtdcFKPel4kmHmlEhCTckSqc/GnZ+FY
-	 2lB8r8zWo+FXnHSoaThJ8mzEfCcTECmVo35zOF3eUgYAoKdG4ZKikr2LcgspYtmQblLjD
-	 h1DfcjGK3so+zYViISOsb3T58ZFXfjQt8Y7//JFaNPEibU0TsBTlfrMn3mF2dSwx+ucOT
-	 MO03dSkZ2Qe63rhsQFHqMuLAxuy6R4DpmI/JvwDqFozSF2n9NH8KIvxtgauOSjz6BSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179222;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=M4taM23H0bvg3CPJ36bflpDBtXf+LKrfymWwW+xYaLc=;
+	b=X6nHA576xXgUfyBymwWCVJ7KmXCJSlvq7rL6X+Sm2zukJtTZXQ+W7/6m21tMFTFGVx8n
+	 g7OnaEsL7+F8bGdOXZxxx/i7/J59RJNa/Rjm9KO3NEgbMZVaDAZrGJ/iPQWgidJrEe5CP
+	 GzvOejMwJ7pwTyWecLO2Rb2n5jEH1EwliQyRYhwQcQ6Hj7+EoCaj4QLmNK3y+BMYke06U
+	 SSI3VxWZXL4Jrs3YsRs1+BilakVuC3N9msz9OwtTorD5syOKf27RS3VwTBfVpiYSeDSLs
+	 +KM5xt1KGNVJuh3s6mS5PY3rVEvOYbrIOM0fvhOjmc2EZrQy/AiAkgHyXbRRc+kDxSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="O/5o7KUN";
-	arc=none smtp.remote-ip=66.163.186.147
-Received: from sonic302-21.consmr.mail.ne1.yahoo.com (sonic302-21.consmr.mail.ne1.yahoo.com [66.163.186.147])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5NcAf4V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D192606A329
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 16:23:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D192606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 681A1606A327;
+	Sun, 13 Dec 2026 16:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=O/5o7KUN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797179035; bh=Av4CthsPE1E89Cs+D2pTPm6bpuIEXdDh0x4p7k+MkU0=;
- h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=O/5o7KUNptojL/md0Glw7/FXJGt4kRSH0LqlrkFohpyQ4uWOA/zt8dPhARS6TUn9Vi8+Uyl7GBX
- 5HE4M2XXVtBAqJ/gWrEKWcrbUdDFiBTaHWuS5opkFCxqkuDElc8Rirbf3GZEGCvi56rBz8+E5HDZI
- sKuc0zBrcyEtsXoyrw7AOekAtRfOnNX+HuZMRc4tVTQs+y2Xkm9dwj1JQ1IWIrUwlebIjaM6ni4a5
- jmDDvQUuepzkXrl9JL3QLhOE5Mk2mrhXIV3h1qmmfGq1fzp56v9/x84RS9VnA+dml6nnHEa4Ka6R9
- Yu3LNfuy3P6+xapTtDReJA7i5Wzy9m0N5v2g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797179035; bh=gCTPLV8a7tFvkSaH6Y/M7FHqIsRatMA1It9CBJQpwkN=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=pFJg42nv6l5XbzqRjvB5RgoLlW4
- I823UM2Hpa1s27FHJXUsG9yzxUikwWw3k6Seus/RwfOnBPT33gqEYAiHz0bTdGX8DL0rCBKFi2afZ
- Iv7eT9MxDUhpjfraOTe56gRoNFfhQNCFYB5JKTy4SMo11RdNP8d3ABr+ZKTKC1uTmfn13Px4lFIGa
- 6S3hzoOcnRuYRpXRUbD7fCC3oEWTxKmvNdH4+S52vgaNZWl4PXwxX2X5R/PDyG9xMXpomMD06B80d
- STRcIT7ML1WKDdhUeLc21MfTY9zwAq/7tZ5Y89dn1jivCP6gJzPtLhyUN6dXaRLruHSYdSuRBw1qw
- rPCNIrA==
-X-YMail-OSG: mAN5BLAVM1kSl2kBs3ClKAMQF3dph7DqN6teCx._V6mJGkmdq5uOViVdmuJ54v1
- udB9wYvFFk.3heK1K2jy2Nf5XPgdslebJHCh9zP5FVpA9CWOlmn.LRsxWAVCJpD2RGipOjULNh7x
- Cirk8eAj3mgQ5VRMwqUFJj8Y9xE9BECYKaqg3DcGUXRNztNqLckbMuQSqs1hby.lJ3n3j1JrsxCl
- Y9MNQNR015WxcoeWWO1hFJz8RRKzXb_o8xbTjLE9R5xX6pdLMFj1hH6HsTb5LOxLeTpiLLWd9a47
- GE9mSWc2cCWUksS0kBuZPI6FxdzbQBZsFNPx5Gnpq1bgmw2Z0IvshKtiY9Ywa3n1Imo97MVs4nxY
- 1p_f4EIP7t9oyAvXlqQyNROzpLlWCYWciAJ3QjywPj0zAB9_U24pEhEB6EcfQCorGAT5ZHTtutvB
- KGvkJ8.x9dqNaVYjhxDzLNIvM7DlMhxOJeZIHmlJnhNrFIsH4q9wEdVjxjqexc2d7OBCtADVNBAS
- EHtTnNqK3bYCHb.AQCA8fiR1lY9A2f.k3e4giJ23ccdtQKdjbPUJUjpfqqQaDQDTn0ndFvr3a2vW
- Yzz80SkAczkcFvrGkMw0AKszFGc4egevHIFz7xrSjKsQZpFmaRKplO3vgHxcu.7N.lqVOtjWpfFh
- 5ax0EcdNRGv_gm5yllkjICRmSltuOpGXr0N_mr9MJxeVuI0qbozIRRE4pIHN52f3BZW3hR3g9mRR
- rOa_yfl4RSmcSCBqbjupcJiyYTjZRRLR6hAw91w8_7t0V.fuVNmRriD2lxpxqWPaF5cnr9TuVcz8
- OYu1vBW50k.dACjjz_m52nynArdkuTDEMuFMXKnPuMbCOFwZd3HYfTj0EoKqDi.mYz758fOkFo33
- XbvFhhI_AGLpw8vXXA5E6X93DlypSFspwmBuQnBKbhNnr9X6Wb7ipQqZD5P7dwfJDMDPLeW_9fqw
- tSw1jeVkMBgljaM46mbvnr_D4HRuCD9U6ZdVks5xjByfS5cAG5Y26rV5Sh11ml4R0lpBFVvdBU71
- 0HK0bAV6A2auSGAtP_tcnAs0gZA4XtKoMhNfEPpBDFjp_bLuf7XT5rfCpELy.YQN0XntZkvHMnIU
- 9ID.nTDa5TJrNmDc9LY8biGTAu7rLj9Nz7VABPi4nIhOvUM_TBHzlD7wtaK_QETEqq5WS_9T8TK9
- eBbTgSAAg4kg_hBle7fLov52zd9py56h4b8GSFWGiYPGhjENULkOUlhJzLfDVq2nLgkRpMCBehD1
- 0ZHq1z7TwMYR6LGx77Ddsm4AsxjDMvhyAExUQ2g8zcyNmjHcmt74hCoXdcNWHAxLgA_mRiUHRV5o
- OpkVBJACiUHGLy_GCJbydbYU4v9Y8lKbTlGBiV5zSNzixrok.RreBV.9eYB2WgRbPDuEemPA8YBp
- 9OSrhlhRGQX1Rj53sePRQWSUiH_hwoSZNrn9vbb2ELXVW6fs8Q6MLZ38vLrv4Zf_HvMHgU.D.MTp
- F8RfFVOiiI5BO5.juiDFmcUDRDiZHUZBMeTuctq5Jqo.NNibg229mqAHjS3skuIgbxDmYQK6FMyE
- k8Cc4jo.xlkgEI0VOY6i3Ijt.1iy0HU7udA61YP16vr5OngA7KsXhIR_zEplyCNsJmx8v4s9CmA4
- 1FfV8wdyS7zc7OE4m6SZipn85IOK.hDthdobhnfO6yb0AbUq1_WaL563SiaeBJw.rDyTLUYNa8nK
- AVFvuAxAMg1pq.fuidFLn2fWHbo6qu0Cyc5YPyc9gi_45f6vRD8Pr0ltkoTVohWK_8zHjlniJ.Qd
- 9BHyoIksB27qtW3ENpNYk7a0iNB8lzkzGjQ.Ih19y_.bIqCAPFD6YoKKb8a0XDodbim5x2JN76jr
- QWWUrqQYKBpYLMmBQGUSHA_dV43IZ52UWt_1GoIknQqdXHfidFc4cIPqfUMneI8xpBt3UN2_h5xm
- c7gFlwxpnGvvqNAEYKoCfIinLxgyIHRMytYP7QSBYjj5RKk6aj61vfLbT7O8dbNHVLpkFUPMugJ4
- UVJwX.VLg6MLZABkV8IUVvdcsEOQbXmzmk43iyPHklQs88lTD7TRJV6AFZvtU2jGLEepJUeE9XuE
- Uy0XPuqPl.ZuaY_msAn3pydJTgmsgRGbkZFlNKaxrWlisil7EwzfqLgUzhGudMKZhlUpKBB3U_Fw
- cM2pSG4BOZbUtDXOue7uAtNR829U4e8A6B4n9JxufD5.n19cH.ZcVyQsBVwalBbdAoAoxl2m2miO
- 0dwapAV1cxWUdzvj6CDrcThUZRWfSMaOvnqpVmcj3eMOjwbw3u8V88YWxoxTMA5Irj6E.DxX2Teq
- lhBZLcFvCjeiNMDxBWFvWdHUrcOY6vbsAhLjiQXrxA3WfrkOHcaLQ
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 3aa19ec4-a3c0-459d-af0d-33f6c758d7be
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic302.consmr.mail.ne1.yahoo.com with HTTP; Sun, 13 Dec 2026 16:23:55 +0000
-Received: by hermes--production-ir2-7c4859dc89-55s69 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 3906a41762a8087b71ee3c3c9f732ea4;
-          Sun, 13 Dec 2026 16:23:51 +0000 (UTC)
-Message-ID: <e498ae80-9519-4409-b011-8810b870bb21@yahoo.com>
-Date: Sun, 13 Dec 2026 17:23:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5NcAf4V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FACB1F00936;
+	Sun, 13 Dec 2026 16:27:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797179222;
+	bh=M4taM23H0bvg3CPJ36bflpDBtXf+LKrfymWwW+xYaLc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L5NcAf4VUNwhaDvRH2CKZ0LrcM8y2nZKHSMoAVpZhE9lS53OBlACVv3ysCZa0msYu
+	 +ZNXwg9+RzAPAdABEsz5s8OPwqTPF7snz7Nm/EvAzQuKPuZdVs6K/3I1r1RMohiqOW
+	 GXeJBPUO3aWz/RxGTAedLRTVKxVMuXBjRt3NvalTrPYwvfaxkyGSY0rQXKyAZz5zex
+	 QNBUcRX+06zeahgbwePLmv9TTRPy9ABD0wydfZ0C0eWzUPQebS2D7nNeasdgMVqDoV
+	 9BdKpOhXXVQMkGGz8itcOZ2Pz9GqUQUfYH8A6hB6zOvSlguLWE4XdLFX1gAo2IEA7Z
+	 vlGXs8cefVM4g==
+Subject: Re: [PATCH net v2 2/5] geneve: restore inner protocol after GRO-hint
+ decapsulation
+From: netdev-bot+sashiko@kernel.org
+To: kyuwoncho18@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com, ecree@solarflare.com,
+ ecree.xilinx@gmail.com, julius@bairaktaris.de, andrew+netdev@lunn.ch,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me,
+ david.lebrun@uclouvain.be, alex.aring@gmail.com, nhudson@akamai.com,
+ m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
+Date: Sun, 13 Dec 2026 16:26:59 +0000
+Message-ID: <179717921980.3136.9828052222336027994@kernel.org>
+In-Reply-To: <24cee3924d3b97573cdd5b22c30c2f4a4e3ea615.1797024885.git.kyuwoncho18@gmail.com>
+References: <24cee3924d3b97573cdd5b22c30c2f4a4e3ea615.1797024885.git.kyuwoncho18@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,271 +70,112 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v25 08/15] net: dsa: realtek: rtl8365mb: refactor
- PVID handling
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-Content-Language: pl
-In-Reply-To: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-The PVID helpers (rtl8365mb_vlan_port_get_pvid(),
-rtl8365mb_vlan_pvid_port_set() and rtl8365mb_vlan_pvid_port_clear())
-work on a VLAN MC table index, which only family C has. Family D stores
-a raw VID in a per-port register, so it needs its own implementation, and
-also needs its PVID registers cleared at setup.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Move the helpers behind struct rtl8365mb_family_info, as already done
-for the VLAN 4k accessors: the existing code becomes the family C
-implementation (rtl8365mb_c_vlan_port_get_pvid() and the like), and
-the three functions above only call it through the vlan_port_get_pvid,
-vlan_pvid_port_set and vlan_pvid_port_clear pointers in the family
-info. Also add a vlan_port_reset_pvid hook, implemented as a no-op on
-family C (rtl8365mb_c_vlan_port_reset_pvid()) so existing setup
-behavior is preserved. The callers are not changed. The following patch
-adds the family D implementation without any is_d() check in the shared
-code.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-No functional change.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The family C functions are not static because they are referenced from
-the family C info in rtl8365mb_main.c.
+- [Medium] In geneve_post_decap_hint() (drivers/net/geneve.c:631), the
+  new skb_set_inner_protocol(skb, p) assumes the inner header offsets…
 
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
----
- drivers/net/dsa/realtek/rtl8365mb.h      |   8 ++
- drivers/net/dsa/realtek/rtl8365mb_main.c |   4 +
- drivers/net/dsa/realtek/rtl8365mb_vlan.c | 101 +++++++++++++++++++++--
- drivers/net/dsa/realtek/rtl8365mb_vlan.h |   6 ++
- 4 files changed, 111 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index be0f49e..c59e657 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -9,6 +9,8 @@ enum rtl8365mb_family {
- 	RTL8365MB_FAMILY_D,
- };
- 
-+struct dsa_switch;
-+struct netlink_ext_ack;
- struct rtl8365mb_jam_tbl_entry;
- struct rtl8365mb_vlan4k;
- 
-@@ -23,6 +25,12 @@ struct rtl8365mb_family_info {
- 			    struct rtl8365mb_vlan4k *vlan4k);
- 	int (*vlan_4k_write)(struct realtek_priv *priv,
- 			     const struct rtl8365mb_vlan4k *vlan4k);
-+	int (*vlan_port_get_pvid)(struct realtek_priv *priv, int port,
-+				  u16 *pvid);
-+	int (*vlan_port_reset_pvid)(struct realtek_priv *priv, int port);
-+	int (*vlan_pvid_port_set)(struct dsa_switch *ds, int port, u16 vid,
-+				  struct netlink_ext_ack *extack);
-+	int (*vlan_pvid_port_clear)(struct dsa_switch *ds, int port, u16 vid);
- };
- 
- const struct rtl8365mb_family_info *
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 9a0e6d9..a15aa17 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -768,6 +768,10 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
- 	.vlan_4k_read = rtl8365mb_c_vlan_4k_read,
- 	.vlan_4k_write = rtl8365mb_c_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_c_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_c_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_c_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_c_vlan_pvid_port_clear,
- };
- 
- /**
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-index e2b97f1..9eb58f8 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-@@ -925,7 +925,7 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
- }
- 
- /*
-- * rtl8365mb_vlan_port_get_pvid - Retrieve the port PVID
-+ * rtl8365mb_c_vlan_port_get_pvid - Retrieve the port PVID (family C)
-  * @priv: realtek switch private structure
-  * @port: port index
-  * @pvid: pointer to store the retrieved VLAN ID
-@@ -935,7 +935,8 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
-  * Context: Can sleep. Takes and releases &priv->map_lock.
-  * Return: 0 on success or a negative error code on failure.
-  */
--int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
-+int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
-+				   u16 *pvid)
- {
- 	struct rtl8365mb_vlanmc vlanmc;
- 	u8 vlanmc_idx;
-@@ -949,6 +950,43 @@ int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
- 	return 0;
- }
- 
-+/*
-+ * rtl8365mb_c_vlan_port_reset_pvid() - Put a port's PVID in its neutral state
-+ * (family C)
-+ * @priv: realtek_priv pointer
-+ * @port: the port number
-+ *
-+ * Family C is left as it was before family D support: its PVID registers are
-+ * not touched at setup, to preserve existing driver behavior.
-+ *
-+ * Return: 0.
-+ */
-+int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port)
-+{
-+	return 0;
-+}
-+
-+/*
-+ * rtl8365mb_vlan_port_get_pvid() - Retrieve the port PVID
-+ * @priv: realtek switch private structure
-+ * @port: port index
-+ * @pvid: pointer to store the retrieved VLAN ID
-+ *
-+ * Returns the port PVID if defined or 0 if not, as implemented by the chip
-+ * family.
-+ *
-+ * Context: Can sleep. Takes and releases &priv->map_lock.
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
-+{
-+	const struct rtl8365mb_family_info *fi;
-+
-+	fi = rtl8365mb_get_family_info(priv);
-+
-+	return fi->vlan_port_get_pvid(priv, port, pvid);
-+}
-+
- /*
-  * rtl8365mb_vlan_port_get_framefilter() - Get the ingress frame filtering mode
-  * for a port
-@@ -1011,8 +1049,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
- }
- 
- /*
-- * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID and associated
-- * VLANMC entry
-+ * rtl8365mb_c_vlan_pvid_port_set() - Configure a port's PVID and associated
-+ * VLANMC entry (family C)
-  * @ds: dsa switch instance
-  * @port: port index
-  * @vid: target VID
-@@ -1026,8 +1064,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
-  * Takes and releases &priv->map_lock.
-  * Return: 0 on success, or a negative error code on failure.
-  */
--int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
--				 struct netlink_ext_ack *extack)
-+int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				   struct netlink_ext_ack *extack)
- {
- 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
- 	struct realtek_priv *priv = ds->priv;
-@@ -1119,7 +1157,32 @@ undo_vlan_mc_port_set:
- }
- 
- /*
-- * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID
-+ * @ds: dsa switch instance
-+ * @port: port index
-+ * @vid: target VID
-+ * @extack: netlink extended ACK for error reporting
-+ *
-+ * Configures the PVID as implemented by the chip family.
-+ *
-+ * Context: Can sleep. Must be called with &priv->vlan_lock held.
-+ * Takes and releases &priv->map_lock.
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				 struct netlink_ext_ack *extack)
-+{
-+	const struct rtl8365mb_family_info *fi;
-+	struct realtek_priv *priv = ds->priv;
-+
-+	fi = rtl8365mb_get_family_info(priv);
-+
-+	return fi->vlan_pvid_port_set(ds, port, vid, extack);
-+}
-+
-+/*
-+ * rtl8365mb_c_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * (family C)
-  * @ds: dsa switch instance
-  * @port: port index
-  * @vid:  VLAN VID for PVID
-@@ -1131,7 +1194,7 @@ undo_vlan_mc_port_set:
-  * Takes and releases &priv->map_lock.
-  * Return: 0 on success, or a negative error code on failure.
-  */
--int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
-+int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
- {
- 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
- 	struct realtek_priv *priv = ds->priv;
-@@ -1204,3 +1267,25 @@ undo_set_framefilter:
- 
- 	return ret;
- }
-+
-+/*
-+ * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
-+ * @ds: dsa switch instance
-+ * @port: port index
-+ * @vid:  VLAN VID for PVID
-+ *
-+ * Removes the PVID as implemented by the chip family.
-+ *
-+ * Context: Can sleep. Must be called with &priv->vlan_lock held.
-+ * Takes and releases &priv->map_lock.
-+ * Return: 0 on success, or a negative error code on failure.
-+ */
-+int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
-+{
-+	const struct rtl8365mb_family_info *fi;
-+	struct realtek_priv *priv = ds->priv;
-+
-+	fi = rtl8365mb_get_family_info(priv);
-+
-+	return fi->vlan_pvid_port_clear(ds, port, vid);
-+}
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.h b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-index 625d4c1..62ee59c 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-@@ -28,6 +28,12 @@ int rtl8365mb_d_vlan_4k_read(struct realtek_priv *priv, u16 vid,
- 			     struct rtl8365mb_vlan4k *vlan4k);
- int rtl8365mb_d_vlan_4k_write(struct realtek_priv *priv,
- 			      const struct rtl8365mb_vlan4k *vlan4k);
-+int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
-+				   u16 *pvid);
-+int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
-+int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
-+				   struct netlink_ext_ack *extack);
-+int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
- 
- int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port,
- 				 u16 *pvid);
 --
-2.53.0
 
+geneve: restore inner protocol after GRO-hint decapsulation
+
+This commit makes geneve_post_decap_hint() restore skb->inner_protocol
+from the ethertype carried in the GRO hint option. Decapsulation now
+invalidates the inner protocol along with the outer encapsulation state.
+The inner header offsets are left unchanged, on the assumption that they
+still describe the packet that GRO aggregated.
+
+Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
+
+> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+> index 0ab729f055ea0..d638da6d0529e 100644
+> --- a/drivers/net/geneve.c
+> +++ b/drivers/net/geneve.c
+> @@ -628,6 +628,7 @@ static int geneve_post_decap_hint(const struct sock *sk, struct sk_buff *skb,
+>  	 * After stripping the outer encap, the packet still carries a
+>  	 * tunnel encapsulation: the nested one.
+>  	 */
+> +	skb_set_inner_protocol(skb, p);
+>  	skb->encapsulation = 1;
+
+[Severity: Medium]
+
+Does this assumption also hold for SKB_GSO_DODGY skbs? The commit message
+says:
+
+  "The inner header offsets still describe the packet aggregated by GRO
+  and remain unchanged."
+
+However, geneve_post_decap_hint() also accepts DODGY skbs from tun, tap or
+vhost:
+
+	if (unlikely(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY &&
+		     !geneve_opt_gro_hint_validate(skb->data, gro_hint)))
+		return -EINVAL;
+
+For those skbs, virtio_net_hdr_tnl_to_skb() sets the inner offsets. It
+sets an L3 inner protocol and points inner_mac_header at the innermost IP
+header:
+
+	skb_set_inner_protocol(skb, inner_isv6 ? htons(ETH_P_IPV6) :
+						 htons(ETH_P_IP));
+	...
+	skb->inner_network_header = inner_nh + skb_headroom(skb);
+	skb->inner_mac_header = inner_nh + skb_headroom(skb);
+
+Consider a guest that runs VXLAN inside Geneve with the GRO hint. It
+builds the hint from skb->inner_protocol, and VXLAN TX set that to
+ETH_P_TEB. So inner_proto_id is 0, and geneve_opt_gro_hint_off() returns
+p = ETH_P_TEB:
+
+	*type = proto_id_map[id];
+
+After the added line, the skb has inner_protocol == ETH_P_TEB, but
+inner_mac_header points at an IP header, not an Ethernet header.
+
+Suppose this nested-tunnel GSO skb is then forwarded and segmented in
+software:
+
+skb_udp_tunnel_segment()
+  protocol = skb->inner_protocol;    /* ETH_P_TEB */
+  __skb_udp_tunnel_segment()
+    mac_len = skb_inner_network_offset() == 0
+    skb_mac_gso_segment()
+      skb_network_protocol()
+        eth = (struct ethhdr *)skb->data;   /* really the IP header */
+        type = eth->h_proto;
+
+For IPv4, h_proto would be the first two bytes of the source address.
+
+Wouldn't segmentation then usually fail with -EPROTONOSUPPORT and drop the
+packet, or pick the wrong GSO handler?
+
+The same misreading could happen with hardware offload. Some drivers'
+features_check reads inner_eth_hdr(skb)->h_proto when inner_protocol is
+ETH_P_TEB.
+
+Before this patch, the ETH_P_IP or ETH_P_IPV6 value set by the source
+survived iptunnel_pull_header() on this path, and segmentation worked.
+Later in the series, iptunnel_pull_offloads() clears inner_protocol
+through skb_clear_encap(). That leaves this line as the only thing that
+sets the value on the hint path.
+
+A mismatched hint gives the same problem on the L3 side, for example an
+inner_proto_id that selects IPv4 when the inner packet is TCPV6.
+
+For DODGY skbs, should the hinted ethertype be checked against the skb's
+existing inner offsets? Or should it only be applied when GRO built the
+skb?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797024885.git.kyuwoncho18%40gmail.com
