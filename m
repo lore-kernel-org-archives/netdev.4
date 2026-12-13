@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150944;
-	b=VjYfaOCddJCWK7l9zUETqEzSy1tf2qIuapmNsWUUBvP74NM2oyNSdWq9FRoZjFf6PvTd
-	 wHnwmRPK5mAjuSCkwqBt53ZUnKb01S5B/wniA3rmQ/oaCiZpdP8D9Qq+44r7kxTVkcmAP
-	 puZp4rYrtmxgADxkEIdNDpJ8UkT/DCIYoWgYxFr5McChTRp1uFW0JPVVq/CwPa60OIGKa
-	 +X4CBC1ydaB5rt9+H8wp7j4+pVnmy19HRI3oj3O3jspwto9dxYyrY7++fMpbbLcXNUXSC
-	 VdK3ZGCGcddFmc1rp/72aRXjQnzBiNzDXWsAfQJ0Jfp+xJJPGL39ErjZeck+I2gJlIQ==
+	t=1797152438;
+	b=03ea3QPINZuWdhqEEQVwWw8VXPh6Fa+6cszL+ov2esoHo78bFF70hDXsptU3R32/2Oi4
+	 ytzRVZ9GiBjuGbQCpoe8tO3uoikzyK2/hi6aUN+6v/RmFnsPTaRkIr82JwIoyihoEF3SS
+	 Lvt+n44O/yAjrYuljvG4b/F4spjuFjwTu1qI0gVpdnxpMTrIL9r5URDieweyJ4EnOurWi
+	 yi5EsA55iLeyF2Pb7PdRdnkQ7LcNbNaL2pxKhKu49psbFUvPTM9sbZZLEpebBFsyQERaO
+	 DQNIk/Q0IBEK8ZMWfejJVkV9OOAWORISowdjKUX2c9fmSEG10JiWpyXuxA5FlYjOrbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152438;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=U7UTOBT+biA0CrcvOtXV3Si8SRVlCO5X+4RfuqWeJjs=;
-	b=lXhdJlCgr2XkzL1CFiFGIwO2SHtSajkGceeOvNhNeBFp7tSaTCkBQzptN0bRmSaIKRns
-	 U+9uHpGqWvCLgIZAjY7Z2paXKg2bRTIyroeMzWORWahzI+Zr17ZBhmSlphWuXUo3Xx+l/
-	 6crFEPiBTgZcQrdUYO2uS19rhVg0m8ixfkkifOEHTIJdYYhBTqzl9OG1EtRajKq3KMGi4
-	 oXnldn+aFfFy4eE0KG8+HU/v8PipbyM07jVGs7hYxJp362RTAPi4y7SmtYqY876RSttTB
-	 n6DmH33QoxgHsCnwdXQDxddIYbKhM2FTBLKV1UYGrIVz1+jBeedb6je5vAmf7G58KHg==
+	bh=fwV5QOt1IcWvcMWkZAl0jgPNzQfumeUqZNlni94xdSo=;
+	b=tUp/ksnBrzM7I8vUqTcf3yujrwEmkkI7+kDRyEnMEgnj7pvT6Wg5bUU4oG/EYQtYUg+D
+	 3myQtpEYeXUwtsfbrGGiyxuc2Xic+4MZ2JHrxeB89vEd4rRKVLOu2XeCZI31AWavHZWaA
+	 IzJcKTU4aYa73Iv7QipfRMfVPjt5hUBlV30Abk7HsQJ/7nXKXYCHIJx0qAGUoymbQ8pzu
+	 fslcGZzk+qu82czNn/nsjB1yno2icKJa3ACeybAyJ4JIMqyx4bkh8GFZFHDS+TSgAj1iD
+	 SI8lM+33DCeDLeEFoJVg7akYT1+P5Rwrrqb1LvsHPNxBgrPndYpfBnvrYCL0fHdZjKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="akZ08p/D";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcTcSrUy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA73606E418
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 08:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39EC6606A327
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 09:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akZ08p/D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70F3D1F00936;
-	Sun, 13 Dec 2026 08:35:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcTcSrUy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5380C1F00936;
+	Sun, 13 Dec 2026 09:00:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150943;
-	bh=U7UTOBT+biA0CrcvOtXV3Si8SRVlCO5X+4RfuqWeJjs=;
+	s=k20260515; t=1797152437;
+	bh=fwV5QOt1IcWvcMWkZAl0jgPNzQfumeUqZNlni94xdSo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=akZ08p/D0YUKG05IDTACASIGSA91Rq5T9EHMYA5vE7XkV/l1V8u0U7ZcXbnqgIBND
-	 QzeelLaylg4vIPEEaDXmciV/pj/jhMcdKFp1elHkUrz0iHe6r7sjXomDclJqMzCFJr
-	 VwwTKhWVoOfmc93jG7r5FrwIuhEQ03hg1AZBOI+WMtC98clAm5NPrcVdRJg4wauZuW
-	 hknOw3WXaLg3pVxGVQkkC/YUEqsTlvPfu6jWUqZzPuAKQWL39dIkKPMl0kUENt5IIN
-	 KUBSVmexZxBz68fvydtAGT3e0teicoLQzxGPh89Dh6o37g3nzybUc124L2gfE17SrH
-	 PgYyAKQWPas6g==
-Subject: Re: [PATCH net] vrf: unshare skb head before pushing Ethernet header
- in vrf_finish_direct()
+	b=CcTcSrUyNb6Sz9pzvu8P3Pw+pNDmNGASc8PtUUs31nR/+mdUtaqCn30JbLlq8K9Mk
+	 Fw3FohM0fbgyBdaAdiq7rOWeh5kFg57gPlejMaEamS77nMj1dBISX9/PM/cEdECgRT
+	 /MtOmNJkypw/jpG0r8qiSsTSjsHn5d28G+6bzHAyIrSd7U8QlrOu2E+NvRsEPj6voL
+	 gx8kmYpmpOWn92Ux6RFjVinit/5bINjYiVOXAoghMs5qvRCG2FHp8RXACsrTz9ViaD
+	 /4v6qEkVmUE9oL8TbdMsNsILN3QVZ9P6eHk2Z9guf5XRZXLeXsUqbByYJk8835+KFD
+	 gR2Ty5mrN7o7A==
+Subject: Re: [PATCH net-next] net: validate interface names before requesting
+ modules in dev_load()
 From: netdev-bot+sashiko@kernel.org
-To: pointerliu@126.com
-Cc: dsahern@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
-Date: Sun, 13 Dec 2026 08:35:42 +0000
-Message-ID: <179715094294.3136.4859210818340624752@kernel.org>
-In-Reply-To: <20261212083208.1279467-1-pointerliu@126.com>
-References: <20261212083208.1279467-1-pointerliu@126.com>
+To: ryosuke@ikotaslabs.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Date: Sun, 13 Dec 2026 09:00:36 +0000
+Message-ID: <179715243683.3136.10765515966135469420@kernel.org>
+In-Reply-To: <179706591595.3321089.17649596030946817700.dev-load@ikotaslabs.com>
+References: <179706591595.3321089.17649596030946817700.dev-load@ikotaslabs.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +63,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,79 +74,106 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message does not show how the bug it fixes can be
-  triggered, and the two examples it gives do not work.
+- [Medium] The fix only closes part of the problem it targets.
+- [Low] dev_load()'s kernel-doc (net/core/dev_ioctl.c) says: "If a
+  network interface is not present and the process has suitable…
 
 --
 
-vrf: unshare skb head before pushing Ethernet header in vrf_finish_direct()
+net: validate interface names before requesting modules in dev_load()
 
-This patch changes the check in vrf_finish_direct() from skb_headroom()
-to skb_cow_head(skb, ETH_HLEN). The skb head is then private and has
-enough headroom before the synthetic Ethernet header is pushed for
-dev_queue_xmit_nit(). The patch is tagged Fixes: and Cc: stable.
+This patch makes dev_load() call dev_valid_name() after a lookup miss.
+Names that fail the check no longer trigger either request_module()
+call. For valid names, the alias lookup and the fallback order stay the
+same.
 
-> Currently, vrf_finish_direct() checks only skb_headroom(skb) >= ETH_HLEN
-> before calling skb_push(skb, ETH_HLEN) and writing the 14-byte Ethernet
-> header in place. If the skb was cloned prior to vrf_finish_direct() (for
-> example by a netfilter or BPF egress hook), writing into the headroom
-> corrupts the shared linear buffer of sibling clones, and valid packets
-> with less than ETH_HLEN headroom are silently omitted from VRF packet
-> captures.
+> diff --git a/net/core/dev_ioctl.c b/net/core/dev_ioctl.c
+> index f6029f60c1dc9..e604215077fdc 100644
+> --- a/net/core/dev_ioctl.c
+> +++ b/net/core/dev_ioctl.c
+> @@ -663,7 +663,7 @@ void dev_load(struct net *net, const char *name)
+>  	dev = dev_get_by_name_rcu(net, name);
+>  	rcu_read_unlock();
+>  
+> -	no_module = !dev;
+> +	no_module = !dev && dev_valid_name(name);
 
 [Severity: Medium]
-Can either of these examples deliver a header-cloned skb to
-vrf_finish_direct()?
+Does this fully close the path case described in the commit message? The
+commit message says:
 
-vrf_finish_direct() is only reached through l3mdev_ip_out() or
-l3mdev_ip6_out(). Those are called from __ip_local_out(), ip6_xmit(),
-__ip6_local_out() and rawv6_send_hdrinc():
+  "A path cannot be a valid interface name."
 
-__ip_local_out()
-    l3mdev_ip_out()
-        vrf_ip_out()
-            vrf_ip_out_direct()
-                vrf_output_direct()
-                    vrf_finish_direct()
+dev_valid_name() only rejects these names:
 
-The cgroup BPF egress hook runs later, in ip_finish_output():
+- empty names
+- names of IFNAMSIZ characters or more
+- "." and ".."
+- names containing '/', ':' or whitespace
 
-net/ipv4/ip_output.c:ip_finish_output() {
+net/core/dev.c:dev_valid_name() {
     ...
-	ret = BPF_CGROUP_RUN_PROG_INET_EGRESS(sk, skb);
+	if (!strcmp(name, ".") || !strcmp(name, ".."))
+		return false;
+
+	while (*name) {
+		if (*name == '/' || *name == ':' || isspace(*name))
+			return false;
     ...
 }
 
-So it can't clone the skb before vrf_finish_direct() runs. tc/tcx egress
-on the VRF device only runs from __dev_queue_xmit(), and the direct path
-never calls that for the VRF device.
+A relative file name with a kmod extension, such as "x.ko", "a.ko.xz",
+"a.ko.gz" or "a.ko.zst", still passes. Both request_module() calls in
+dev_load() would still be made with it:
 
-On the netfilter side, the targets that duplicate packets (TEE and nft
-dup) go through nf_dup_ipv4() and nf_dup_ipv6(). Both of them do:
+	request_module("%s", name);         -> modprobe -q -- x.ko
+	request_module("netdev-%s", name);  -> modprobe -q -- netdev-x.ko
 
-	skb = pskb_copy(skb, GFP_ATOMIC);
+call_modprobe() in kernel/module/kmod.c passes the string unchanged:
 
-The copy gets its own linear head, and the original is not marked as
-header-cloned.
+	argv[0] = modprobe_path;
+	argv[1] = "-q";
+	argv[2] = "--";
+	argv[3] = module_name;
 
-__skb_header_release() marks TCP transmit clones as nohdr. That means
-skb_header_cloned() returns false for them and skb_cow_head() does
-nothing.
+My understanding of kmod is that modprobe treats an argument as a file
+path when stat() succeeds on it, it is a regular file, and the name ends
+in a kmod extension. It does not need a '/'. I could not confirm this
+part from the kernel tree.
 
-The second claim is about packets with less than ETH_HLEN of headroom.
-Locally generated packets reserve at least LL_RESERVED_SPACE(dev), which
-is at least HH_DATA_MOD (16) bytes. Tunnels call skb_cow_head() with
-needed_headroom before they push outer headers.
+If that is right, the name is resolved against the helper's working
+directory. call_usermodehelper_exec_async() in kernel/umh.c does not
+chdir before kernel_execve(), so the directory is inherited and is
+normally '/'.
 
-Which path gives vrf_finish_direct() an skb with less than ETH_HLEN of
-headroom?
+If /x.ko or /netdev-x.ko exists, would modprobe load it as a file
+instead of resolving the name as a module or alias?
 
-The code change looks harmless. It matches the existing skb_cow_head()
-call in vrf_prepare_mac_header(). However, the patch carries Fixes: and
-Cc: stable, and says the bug was "verified in QEMU on mainline v7.4-rc6".
+Userspace can reach this through dev_ioctl() with ifr_name, for example
+SIOCGIFINDEX, SIOCGIFFLAGS or SIOCGIFHWADDR. devinet_ioctl(),
+wext_ioctl_dispatch() and ieee802154_dev_ioctl() also call dev_load().
 
-Could the commit message name the path that was actually reproduced, or
-describe the change as defensive hardening instead?
+The caller needs CAP_NET_ADMIN or CAP_SYS_MODULE, and a matching regular
+file has to exist. So the realistic case is a privileged daemon that
+passes an interface name chosen by someone else.
+
+Should dev_load() also reject names that end in a kmod module extension?
+Or should it stop passing the bare, unprefixed name to modprobe?
+
+[Severity: Low]
+This isn't a bug, but the kernel-doc above dev_load() still says:
+
+ *	If a network interface is not present and the process has suitable
+ *	privileges this function loads the module. If module loading is not
+ *	available in this kernel then it becomes a nop.
+
+After this change, a privileged caller with a missing interface also
+gets no module request when dev_valid_name() fails. Could the kernel-doc
+mention this condition and the reason for it?
+
+>  	if (no_module && capable(CAP_NET_ADMIN))
+>  		no_module = request_module("netdev-%s", name);
+>  	if (no_module && capable(CAP_SYS_MODULE))
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212083208.1279467-1-pointerliu%40126.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179706591595.3321089.17649596030946817700.dev-load%40ikotaslabs.com
