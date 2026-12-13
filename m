@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157509;
-	b=ulSHFymidSdr6UT/TBfKkrdKydnbf+Z48zeHotBHOnnYYD8/x6cmWKMEsYU4g3lKAemQ
-	 Ps42LtKCZRlH6Q8W8xCNoFyQrdQiZaV/e5fdLrBd6rYVqDz3IojibqpAgd51JNFWCzZGK
-	 lVoIXOkuEgjc3h9BTM6nlr3C87lOsrmhkbVXcl3gIC1bKpVkwITCDaMc04/QphUUCzq8S
-	 7gW2qEaQDpt9XTBLOWRVZxwuU8HuwM4fO6Zs/FlIDY8qGiwCP6NlM1RATr3GoxGvlIG6A
-	 qF0GHEFWHYTEihrLZdQ78F+2OFCFpdAfZMAleQQKv7jKAIeXYvNEurNEzCZHCEjiKWQ==
+	t=1797157514;
+	b=NWzSTDLNbehjYGrJdlpkb4Qap2VOpMEw4Snj4ODsdAn540EDK5AX6Wi999w/9faSixwx
+	 JO0Uot3GWedn2hwkjBezXt4ouzP/ps2c+wjIdqhzc2c4g3boq0fjtu2iUeOttfVoaOJ4i
+	 156A5BLJCiFe1sCm9HGJTrfxCc2HNWMJy5+lXW0DOdCnKiSOt1hZw2m0U1ZE8ejsc3KNp
+	 sVdeY/dJnlhauFf0uEqzsqTd5Mj79PsyIbnYSy3vRtSFj9aPH4lweZY+MxNVo8NHOB/Qr
+	 tBJNRum5ZxSWh14OxrJZ07ol8s0MnLyrnhk54smvZVnyGOc5WulZ/5AJjL/GQT+R/8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157514;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XbZoeHZocDpOMax5x2HgfdQdSryRPRq8nDyyMmkizXc=;
-	b=PzTxGHu78PsP64Iu8aOx2N+k9DVsyGG8IcFLi0CRuSl/8YmGO2dE/u0qpEiA2dtofysO
-	 7y7XWyCW/oCIW88O24+ft7fxjy16DKPHrOBkM0BygZpujKCXtPT653CO0RlUsjNerzLtl
-	 Ygph5yN3Fn+xt25S6wu0h4ZLr72Y/jVFHLJaI7QsyWvPXfSC6RRdU+JwNLlJ8gFZK34W9
-	 UCNnOaM8bpVxQ+0EhhZYY7wNdD7n6HtCJpxe2H5mVPvRPXvxJU2aQUFnwhSk4GijhXA+/
-	 kyJ4s4n6GeVRdwLVnW4HlM9lteg3xQpqwph6jrT+TkGK5ayKHX0P9QVxcgR7X9qrXHA==
+	bh=CQETpcwv6NO1Exa0DsmqeC/LysGlq2NMV73ttHuz3+A=;
+	b=ypiqW+ZrQxkjVo/iKE2sP9nETyhEGSiU2cF2Cek3+wrPRMrbdpT0ggulwQRkQYkmyQwF
+	 ZMS9TmmBsvjExfHJn+3Q3i57Q3hPeJJyqc/94SxFLGWmyBMxWlvsMZbo1fGdQ+od+neoR
+	 Nny79+doKh0VRpN7PysFRbNWn6oMc9sHkF56RzlSxUflDrxedeNs+NcYLcBOi4YDNguar
+	 r0GGhz45C1sjeXQs7ZO4OxA7jJRu+FaWTq2tZIFgDbriET2cKkHNor9C+bhHsNzqK4q6J
+	 SwUewEkufIjt9cjrBveoSoUzevyBqvJxbmUs5987xzHCLHd4O+8AtT018pFWep3kbLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqKwOOIs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzN5UE1I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60982606A31D;
-	Sun, 13 Dec 2026 10:25:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBF8606A327;
+	Sun, 13 Dec 2026 10:25:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqKwOOIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D9521F00936;
-	Sun, 13 Dec 2026 10:25:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzN5UE1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A74101F00936;
+	Sun, 13 Dec 2026 10:25:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797157509;
-	bh=XbZoeHZocDpOMax5x2HgfdQdSryRPRq8nDyyMmkizXc=;
+	s=k20260515; t=1797157514;
+	bh=CQETpcwv6NO1Exa0DsmqeC/LysGlq2NMV73ttHuz3+A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HqKwOOIsAjRzD+V/RYSFP5RyaJAe98ldqGOo0RZe3Qgwv0Blw/a8lZQNicG9Ll4Fw
-	 7RYMbtpSIiM3bIO8nWpAZwwsguwBRIyxypTld5ZNKHLgyU+q75j2l5xvAxk9WxQxkJ
-	 ggfdthGIOKs7/w1YfRux38x6HE9RpxVtcP3z089BfNk+S0JOx0cLOZytC75q8bKPLu
-	 q4zPKwXOJIDDkkZQo26GbsqPw3BMlwekvMi1K5+mBgz9FwNkPr/DFz48Pg5MgJe7gz
-	 YVbsV8U+XwEXJrGkMQVdKS3aq3MXUm6hTmLmlHO/Ac6ZvdyMYBJtI4HhJ/42jsxnxf
-	 Fb+pgJeg2YKHQ==
-Subject: Re: [PATCH net v2] octeontx2-af: mcs: validate ctrlpktrule index,
- type, and ownership
+	b=dzN5UE1I/UQroiXLEUBCe/8JAezDNfmdiaWm+W67dDPpfb3kZ8DS04+PXLuXCZDf7
+	 wYWkYcnEeTFpwNWBKg4HhYH5eWaEw5XKAT8cmYHu8nTKVJd4hGuO1H9RTFoZ62n2FQ
+	 uoicLksP7i9kAcmDABUj+lDlk5Nvu8yo27dPQUJfW4CtrzlBhzWBOFvMWeO9QjQsLz
+	 qTD/XF2m/oNDwAJXxnQGCJJDjFYcw6QEMCf0UuHT2dq3Udo/0UUKVfcYecoaKQtjbv
+	 NEjQswYx/ZD6dC0b7UGBYDQTYx9iZylei3M6v5Buf1KkBKz0LK69n8KATXc8O2zMOf
+	 c2l2OTPUYGA4w==
+Subject: Re: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
 From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
- sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+To: shanshanzhang711@gmail.com
+Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
+ johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 10:25:07 +0000
-Message-ID: <179715750780.3136.4916792940106043374@kernel.org>
-In-Reply-To: <20261209100339.2310082-1-zihengw03@163.com>
-References: <20261209100339.2310082-1-zihengw03@163.com>
-X-sashiko-severity: High
+ m.chetan.kumar@intel.com, netdev@vger.kernel.org, bigeasy@linutronix.de,
+ clrkwllms@kernel.org, rostedt@goodmis.org, linux-rt-devel@lists.linux.dev,
+ baijiaju1990@gmail.com
+Date: Sun, 13 Dec 2026 10:25:13 +0000
+Message-ID: <179715751324.3136.15271730474186708804@kernel.org>
+In-Reply-To: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+References: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,158 +77,161 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The ownership and per-type range checks this patch adds to
-  mcs_ctrlpktrule_write() do not stop one function from overwriting…
+- [Medium] The patch rests on a false premise.
+- [Low] After the patch, q_lock is a raw_spinlock_t taken with
+  raw_spin_lock_irqsave().
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is the same
-  bug the patch fixes in mcs_free_ctrlpktrule(), sitting in the general…
+- [High] This problem wasn't introduced by this patch, but teardown never
+  cancels adb_timer, even though its callback ipc_imem_adb_timer_cb() is…
 
 --
 
-octeontx2-af: mcs: validate ctrlpktrule index, type, and ownership
+net: wwan: iosm: Use raw spinlock for task queue
 
-This patch hardens the MCS control packet rule mailbox handlers. It
-snapshots request fields with READ_ONCE(), rejects unknown rule types and
-limits allocations to the per-type slot range. It also adds bounds and
-ownership checks to the free and write paths, and the write path now
-takes rvu->rsrc_lock.
+This patch changes q_lock in struct ipc_task_queue from spinlock_t to
+raw_spinlock_t. The reason given is that five IOSM hrtimer callbacks run
+in hardirq context on PREEMPT_RT and post work through
+ipc_task_queue_add_task(), which takes q_lock.
 
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-> index 6784c0a6be547..c0086fc5a955b 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
+> hrtimer callbacks run in hardirq context on PREEMPT_RT.  They call
+> ipc_task_queue_send_task() with wait=false, which reaches
+> ipc_task_queue_add_task() and takes q_lock with
+> spin_lock_irqsave().  q_lock is a plain spinlock_t, which is a sleeping
+> lock on PREEMPT_RT.
 
 [ ... ]
 
-> @@ -601,97 +606,133 @@ int mcs_free_ctrlpktrule(struct mcs *mcs, struct mcs_free_ctrl_pkt_rule_req *req
->  		return 0;
->  	}
->  
-> -	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, req->rule_idx, pcifunc);
-> +	if (rule_idx >= map->ctrlpktrule.max)
-> +		return -EINVAL;
-> +
-> +	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, rule_idx, pcifunc);
-> +	if (rc)
-> +		return rc;
-> +
->  	dis = mcs_reg_read(mcs, reg);
-> -	dis &= ~BIT_ULL(req->rule_idx);
-> +	dis &= ~BIT_ULL(rule_idx);
->  	mcs_reg_write(mcs, reg, dis);
->  
-> -	return rc;
-> +	return 0;
->  }
+> Fixes: 3b575260cb86 ("net: iosm: bottom half")
 
-[Severity: High]
-This isn't a bug introduced by this patch, but the pattern fixed here
-still exists in rvu_mbox_handler_mcs_free_resources() in mcs_rvu_if.c:
+[Severity: Medium]
+Is this accurate for these timers? ipc_imem_init() sets up all five of
+them with plain HRTIMER_MODE_REL:
 
-drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c:rvu_mbox_handler_mcs_free_resources() {
+drivers/net/wwan/iosm/iosm_ipc_imem.c:ipc_imem_init() {
     ...
-	case MCS_RSRC_TYPE_FLOWID:
-		rc = mcs_free_rsrc(&map->flow_ids, map->flowid2pf_map, req->rsrc_id, pcifunc);
-		mcs_ena_dis_flowid_entry(mcs, req->rsrc_id, req->dir, false);
-		break;
-	case MCS_RSRC_TYPE_SECY:
-		rc =  mcs_free_rsrc(&map->secy, map->secy2pf_map, req->rsrc_id, pcifunc);
-		mcs_clear_secy_plcy(mcs, req->rsrc_id, req->dir);
-		break;
+	hrtimer_setup(&ipc_imem->startup_timer, ipc_imem_startup_timer_cb, CLOCK_MONOTONIC,
+		      HRTIMER_MODE_REL);
+    ...
+	hrtimer_setup(&ipc_imem->adb_timer, ipc_imem_adb_timer_cb, CLOCK_MONOTONIC,
+		      HRTIMER_MODE_REL);
     ...
 }
 
-req->rsrc_id is a u8 taken from the mailbox. mcs_free_rsrc() uses it to
-index pf_map[rsrc_id] without a bounds check. flowid2pf_map, secy2pf_map
-and sc2pf_map have 128 entries on CN10K-B and 64 on CNF10K-B.
+On PREEMPT_RT, __hrtimer_setup() moves every timer that lacks
+HRTIMER_MODE_HARD to soft interrupt expiry:
 
-Can an rsrc_id above the table size read past the end of the *2pf_map
-array? If the out-of-bounds u16 happens to equal pcifunc, mcs_free_rsrc()
-would also clear a bit past the end of the bitmap and store zero to
-pf_map[rsrc_id].
+kernel/time/hrtimer.c:__hrtimer_setup() {
+    ...
+	 * On PREEMPT_RT enabled kernels hrtimers which are not explicitly
+	 * marked for hard interrupt expiry mode are moved into soft
+	 * interrupt context for latency reasons and because the callbacks
+	 * can invoke functions which might sleep on RT, e.g. spin_lock().
+	 */
+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !(mode & HRTIMER_MODE_HARD))
+		softtimer = true;
+    ...
+}
 
-rc is never checked, so the hardware teardown runs even when
-mcs_free_rsrc() returns -EINVAL. Could a PF or VF pass another function's
-rsrc_id and disable its TCAM flow entry, clear its SecY policy, or
-disable its RX SC CAM entry?
+So on RT these callbacks run in softirq context, where taking a
+spinlock_t is allowed.
 
-The other write handlers in the same file have no bounds or ownership
-checks either. rvu_mbox_handler_mcs_flowid_entry_write() still has:
+The other asynchronous poster, ipc_msi_interrupt(), is registered as a
+threaded handler in ipc_acquire_irq():
 
-	/* TODO validate the flowid */
-	mcs_flowid_entry_write(mcs, req->data, req->mask,
-			       req->flow_id, req->dir);
+		rc = request_threaded_irq(pdev->irq + i, NULL,
+					  ipc_msi_interrupt, IRQF_ONESHOT,
+					  KBUILD_MODNAME, ipc_pcie);
 
-The same goes for the mcs_flowid_ena_entry, mcs_sa_plcy_write,
-mcs_secy_plcy_write, mcs_rx_sc_cam_write and mcs_tx_sc_sa_map_write
-handlers. The last one writes mcs->tx_sa_active[req->sc_id] with an
-unchecked index.
+Does any caller of ipc_task_queue_add_task() actually run in hardirq
+context on RT? If none does, the conversion doesn't fix anything. The
+Fixes: tag would then send an unneeded lock type change to stable.
 
-Since this patch is tagged for stable as MCS mailbox hardening, should
-these paths be covered too?
+Should this patch be dropped, or resent with a different justification
+and without the Fixes: tag?
+
+> diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> index 069075481825e..70f12252160c1 100644
+> --- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> +++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+> @@ -92,7 +92,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
+>  	/* tasklet send may be called from both interrupt or thread
+>  	 * context, therefore protect queue operation by spinlock
+>  	 */
+> -	spin_lock_irqsave(&ipc_task->q_lock, flags);
+> +	raw_spin_lock_irqsave(&ipc_task->q_lock, flags);
+
+[Severity: Low]
+This isn't a bug, but the comment in ipc_task_queue_handler() still
+names the spinlock_t API:
+
+		/* Set invalid queue element. Technically
+		 * spin_lock_irqsave is not required here as
+
+Should it be updated to match the raw_spinlock_t conversion?
+
+>  
+>  	pos = ipc_task->q_wpos;
+>  	nextpos = (pos + 1) % IPC_THREAD_QUEUE_SIZE;
+> @@ -121,7 +121,7 @@ ipc_task_queue_add_task(struct iosm_imem *ipc_imem,
+>  		result = 0;
+>  	}
+>  
+> -	spin_unlock_irqrestore(&ipc_task->q_lock, flags);
+> +	raw_spin_unlock_irqrestore(&ipc_task->q_lock, flags);
+>  
+>  	if (result == 0) {
+>  		tasklet_schedule(ipc_tasklet);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch.
+ipc_imem_adb_timer_cb() is one of the callers listed in the commit
+message, though: is adb_timer ever cancelled on teardown?
+
+ipc_imem_cleanup() cancels only four of the five timers:
+
+drivers/net/wwan/iosm/iosm_ipc_imem.c:ipc_imem_cleanup() {
+    ...
+	hrtimer_cancel(&ipc_imem->td_alloc_timer);
+	hrtimer_cancel(&ipc_imem->tdupdate_timer);
+	hrtimer_cancel(&ipc_imem->fast_update_timer);
+	hrtimer_cancel(&ipc_imem->startup_timer);
+    ...
+	if (test_and_clear_bit(FULLY_FUNCTIONAL, &ipc_imem->flag)) {
+		ipc_mux_deinit(ipc_imem->mux);
+    ...
+	ipc_task_deinit(ipc_imem->ipc_task);
+
+	kfree(ipc_imem->ipc_task);
+    ...
+}
+
+With MUX_AGGREGATION, ipc_mux_tq_ul_trigger_encode() arms adb_timer
+from the tasklet with a 500 us timeout during UL traffic. Queued tasks
+can also re-arm it until tasklet_kill() runs in ipc_task_deinit().
+
+The only other cancel of adb_timer is the ipc_imem_hrtimer_stop() call
+on the flow control command path in ipc_mux_dl_cmds_decode_process().
+
+Suppose adb_timer fires after ipc_pcie_remove()->ipc_imem_cleanup() has
+started freeing things. Could it hit any of these?
+
+  ipc_imem_tq_adb_timer_cb()->ipc_mux_ul_adb_finish(ipc_imem->mux) on
+  the mux freed by ipc_mux_deinit(), since ipc_imem->mux is never
+  cleared.
+
+  ipc_imem_adb_timer_cb()->ipc_task_queue_send_task()->
+  ipc_task_queue_add_task() taking q_lock in the freed ipc_imem->ipc_task,
+  then calling tasklet_schedule() on the freed tasklet.
+
+  An hrtimer that is still linked in the per-CPU timer queue but lives
+  inside the ipc_imem freed by ipc_pcie_deinit().
+
+Would it help to add hrtimer_cancel(&ipc_imem->adb_timer) to
+ipc_imem_cleanup(), after traffic is stopped and before the mux and
+task queue are freed?
 
 [ ... ]
 
->  	case MCS_CTRL_PKT_RULE_TYPE_RANGE:
-> -		if (!(req->data0 & BIT_ULL(40)) || !(req->data1 & BIT_ULL(40)))
-> +		if (rule_idx < MCS_CTRLPKT_DA_RANGE_RULE_OFFSET ||
-> +		    rule_idx >= MCS_CTRLPKT_DA_RANGE_RULE_OFFSET +
-> +				MCS_CTRLPKT_DA_RANGE_RULE_MAX)
-> +			return -EINVAL;
-> +		if (!(data0 & BIT_ULL(40)) || !(data1 & BIT_ULL(40)))
->  			return -EINVAL;
->  
-> -		idx = req->rule_idx - MCS_CTRLPKT_DA_RANGE_RULE_OFFSET;
-> -		if (req->dir == MCS_RX) {
-> +		idx = rule_idx - MCS_CTRLPKT_DA_RANGE_RULE_OFFSET;
-> +		if (dir == MCS_RX) {
->  			reg = MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(idx);
-> -			mcs_reg_write(mcs, reg, req->data0 & GENMASK_ULL(47, 0));
-> +			mcs_reg_write(mcs, reg, data0 & GENMASK_ULL(47, 0));
->  			reg = MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MAXX(idx);
-> -			mcs_reg_write(mcs, reg, req->data1 & GENMASK_ULL(47, 0));
-> +			mcs_reg_write(mcs, reg, data1 & GENMASK_ULL(47, 0));
-
-[Severity: High]
-Do the new ownership and range checks stop one function from writing
-another rule's registers here? In mcs_reg.h the DA_RANGE macros step 8
-bytes per rule, but the MAX base is only 8 bytes after the MIN base:
-
-#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(a) ({	\
-	...
-	offset = 0x4040ull;				\
-	...
-	offset += (a) * 0x8ull;				\
-
-#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MAXX(a) ({	\
-	...
-	offset = 0x4048ull;				\
-	...
-	offset += (a) * 0x8ull;				\
-
-This makes DA_RANGE_MINX(1) the same address as DA_RANGE_MAXX(0).
-
-The COMBO macros (MIN 0x4080, MAX 0x4088, ET 0x4090) overlap in the same
-way:
-
-  COMBO_MINX(1) == COMBO_MAXX(0)
-  COMBO_MINX(2) == COMBO_ETX(0)
-
-The CNF10K-B offsets and the TX macros use the same layout.
-
-Say PF A owns RANGE rule 16 and PF B owns RANGE rule 17, which is just the
-second allocation from offset 16. A write from PF B passes the new checks.
-Its DA_RANGE_MINX(1) write would then land on rule 16's MAX register.
-Would that overwrite PF A's upper bound while rule 16 is still enabled?
-
-The real registers for RANGE rules 17-19 and COMBO rules 21-23 also seem
-to never get programmed, but their enable bits still get set.
-
-The commit message says the old code allowed "overwriting another rule's
-registers". For that to be fixed, does the per-rule stride also need to
-change (for example 0x10 for DA_RANGE and 0x18 for COMBO, checked against
-the hardware manual)?
-
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209100339.2310082-1-zihengw03%40163.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212101511.82121-1-shanshanzhang711%40gmail.com
