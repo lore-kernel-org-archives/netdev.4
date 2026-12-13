@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135322;
-	b=mnKcDiVRwvJqXqf4ICOLuMe1HDnjauI5Cv+XVeU9P1KOi66YQ/2OdwSE2cyja3ztqyIf
-	 Eve5H4Mr/0faSL0u1nH46mRw2BkFdY3bI4JJz2ImIem1lGE8Heh/wcZQ2Bdc7QajMJUs4
-	 7QYEeHVTvT6ApNOg7PtyNEkDTWEwCQtsP7Ywys0YgwKV3VZwtTfcVIF16qumCAEtGjfLx
-	 5/1U78gBOGeT+OETLb6KOGO15LZxZCR8cO5Epxskh3+9qI7CgIpGShgK+gZyu8i9N/qR6
-	 cmzTkq25DAlujLBOpfEDvtPQzJoyaWsKLQMQ3VKAXqw0K8AETSOgPN7O9APylQmbPFg==
+	t=1797135457;
+	b=Mc3VdrWH6YfIC1taH0Mzae9EF3bPwkvXpS7WlJ+fsi9KBPfNXeNV2tR82Bp04QB7QRma
+	 4JD3lnOF7EqBdvfmcjD/mTRus50JhRwIpa+hHvVTE4+z4r+ELghA80h957cHQQ82sq88K
+	 ebnxbnGnQy8bqb/IgRymHKw+MqwPfNHllkiy7gAPeCCHeiy2ovS9NBAYlWLbkZgPP1mVw
+	 JD0l5AFPvOTXcW3/Aq0BotXZW7C53HbcIU6HLwF1ChrEOi8zdonPKs5sSHeLF1qsAsavp
+	 vnLIGsHZGO/0N+JmuohANWVVuoVWeQXKB4noaLofhuhThnI8w3hmsBP/A8hpkSDTcEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135322;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=W2S1tniYJcNwcELuYW+V2H+Rqy8+UsUNHQVMcl/KgOE=;
-	b=Ua0NgaUPAUAK5RTVxAZ9NSBkFORRRNEBIw6V2/B6be3ezYjXZKSH8HLe4xqJ33VBVuaC
-	 4Zwu+OpQYXQiYvl1VsQSm0VBepyXrmPxgFFUNeLU2cZ7M0ez8E6rKgGvJzThRC6ivM/st
-	 rYuN9LE9ocb4FqVLlsQvHhHrdZaIKfbj391u4l85T8iEw8Nn/u00nGNRYJpQxl6s8EpWf
-	 Q0Np7idC8Cj+6aWRpEXkdW+SAuka1MmCHV1MHkwOnvizccxmSTtZHGA/mw7UK2ME+Iwvn
-	 rJbybcNhwZrFwILYWO/XPswUsXZXDjESfwgopREU7eWxhX8PndZN+0687M5R5RGvj8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135457;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
+	b=5qSc4E+Gjpl+rPLJADUsu0cdJ9m4uhGIFI2SMsqZes2EpyNdDMLkD6rr+r1R5SGVuCDT
+	 MBDbQWG7vYA7SOyvxx2Nnglv/mtndibQZoeMwSqxEuEcn4t2sAZkoKT0G35VMwto72Te5
+	 Mw2nh8UfCgwYNg3mbTDPgPhx3F43vTctx355Kt4oMGPKgWlkGMLqWwv86MDBr0D5BpYy4
+	 MGiw9XJKObpZveF19+jXH0YPgYFTsfktp88Or9bA5I6n5RnkxnGHIjRS4StDhu0x6DGvi
+	 Efg3ukkV7cv1KAJGrZMLmB6Ptn1P4j4G0F3PGpbcsU9Df66GT5DBG4tWfC+DgybB/ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vgr8ZLfI;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6G8dxXy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BGWIN6gD;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FB9606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FB9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EEA606A32E;
+	Sun, 13 Dec 2026 04:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EEA606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vgr8ZLfI
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921286add9fso46927466d6.3
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:15:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797135321; x=1797740121; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W2S1tniYJcNwcELuYW+V2H+Rqy8+UsUNHQVMcl/KgOE=;
-        b=Vgr8ZLfI+jnKnNg/7wxay/4Nn+ssz1UQnoMtN07VH/GD6j58UEsro0j1wuu1C239+B
-         6veoA7CMc7ej1OT32SXF9A1g8x/RYrCwc6ajZb816pkiwFPLImi24SlTrz2aeKnhukQO
-         YQPfZ/sVnkyVO2KGpAPvh6QwnCRItzYWguD19NziMwLEBcLqf5QQ++R30MJ+9sPhhuZy
-         D+MFYsL4YzpcNNJRZFQtxK5RUxxuX91ajK/6kCne+X/gsHH+C+bG0kp3Ex3cPda7BTTD
-         2/66tFczfqSQVGJmEeA8BnAK3LizT3iOKS/f8W/Yo2uGQHTuD9Upyy95RwENPKJc8JvJ
-         C+mQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797135321; x=1797740121;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=W2S1tniYJcNwcELuYW+V2H+Rqy8+UsUNHQVMcl/KgOE=;
-        b=LREVRQOK96YMiJrdDmRVc/6imvmQn3Fff/dBPU37ewHAuwqQrzAn2pl5tqPtcoarWn
-         IT2KeCQ2iYHIN7uUliTj+4pR/wOcRJ16YTIPkmKMNoO4Qn8G5KpRgBvG+hCen/CpYqje
-         s6bGmHy6lqvMpTpAOzSoI5o3EgQq2yD+aEP4Araub+rdkjAFCo7XsPusmUYEjCijjwpz
-         geQJ+Ra0Nqb5ujnS0dWRb7TogWgOdyk8Z3W0KS4Lxz++TB+1nt+8nNF4zeK/zsZ7ktco
-         0Mzm3+eLEV+UAB3bg6c5vjnp+cQjXTqg/msJxhX2YSCAX2hCqf/+wp5aLMIcSh4k7iRG
-         O6dg==
-X-Gm-Message-State: AB4q+uFX14kirkfnjCfMqX2koii97F5YS+mbgQ3fLnHOX0ArG9VProhd
-	VlKgBcTkt8XvZZCSXoPegcsBCu5sSm4XEXRMNQWJDizTvgVP1oSuvr++AsAM1EyRqjC0m1q+CQ2
-	1M78Umw/yzQ==
-X-Received: from qvbqz23.prod.google.com ([2002:a05:6214:4077:b0:921:e165:46bb])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2508:b0:921:32c6:912b
- with SMTP id 6a1803df08f44-923fc001487mr51857906d6.12.1797135320631; Sat, 12
- Dec 2026 20:15:20 -0800 (PST)
-Date: Sat, 12 Dec 2026 23:15:20 -0500
-In-Reply-To: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6G8dxXy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BGWIN6gD
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797135448;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
+	b=H6G8dxXyVwGvuXIFwgcFQSVtg2Vi8UOz7mtf3zexX5NW1NnDtLgpH7Rts/WtFKLyaZA1Di
+	Kxrz05cippJNMeJzgbGPtyDZgPFNQNdvr02hiyS96243KbhMizYDiAcnFjxPf5/GrbZKGc
+	4xWpPzHuqsfuIslQHtinipImEuNNVm8qK/Ry55PwWThbtGpYOmGRn5MoSH2HtAW0JRXV8N
+	kiV7K3iiXEhVNQSkSZdqYWM25fqmtNucDI+1RI+FQxK0wkv1/29fEPsLU5puwopI4HST12
+	QLXYTcE80MKYa6emEsvNL5QyxkRk25oZZB8ykN/C4SCMdshJyhYpAGdSt0OnpQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797135448;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
+	b=BGWIN6gD9WlqsMmGrO4DkbfqnmL9nF/+BtnGdoqzERoLBvrQDve1WYqpwEw62vVroEKyu0
+	KqCy8OAWbzuXkWDg==
+To: Petr Mladek <pmladek@suse.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Breno Leitao <leitao@debian.org>,
+	printk@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Rio <rioo.tsukatsukii@gmail.com>,
+	Bradley Morgan <brads@mainlining.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Alessandro Carminati <acarmina@redhat.com>,
+	Pnina Feder <pnina.feder@mobileye.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Dave Young <ruirui.yang@linux.dev>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Bradley Morgan <include@grrlz.net>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	"Cen Zhang (Microsoft)" <blbllhy@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	kexec@lists.infradead.org,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH printk v5 0/8] Introduce policies for unsafe flushing
+Date: Sun, 13 Dec 2026 05:19:22 +0106
+Message-ID: <20261213041727.551897-1-john.ogness@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,74 +99,85 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
-Message-ID: <willemb.3179fd2de9f7@google.com>
-Subject: Re: [PATCH net-next v2 0/3] net: usb: ax88179: Add support for PTP
-From: Willem de Bruijn <willemb@google.com>
-To: Birger Koblitz <mail@birger-koblitz.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Richard Cochran <richardcochran@gmail.com>, Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>, 
-	Manuel Ebner <manuelebnerli@mailbox.org>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Birger Koblitz wrote:
-> The latest versions of the AX88179A (AX88179A_HW_EC_VERSION >= 3),
-> the AX88772D, which shares the same MAC as the AX88179A and merely
-> has a different 100MBit PHY and all versions of the AX88279 support PTP.
-> 
-> This adds a complete implementation of PTP for these devices. It was
-> tested on the AX88179A/B, the AX88279 and the AX88772E as a latest
-> version of the AX88772D. It was cross-verified with an older version
-> of the AX88179A.
-> 
-> Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
-> ---
-> Changes in v2:
-> - Move all length manipulations of the ptp_info SKB queue with TX
->   timestamps into producer context to prevent races, age out stale
->   SKBs and cap maximum queue length
-> - Use index i to access ptp_info buffer instead of reading 0 element
-> - Fix error paths and resource cleanup in register()/unregister()
->   of PTP data structures
-> - Kill work before suspend and make sure URBs are also killed,
->   re-enable work only when link is up
-> - Use SPEED_* instead of ETHER_LINK_* on AX88179A timing
->   calculations
-> - Fix endian converion of 32 bit writes for the PBUS
-> - Use BIT_U64 for AX179A_RX_PD_PTP
-> - Fix off-by-one nanosecond carry in ax88179a_ptp_adjtime()
-> - Link to v1: https://lore.kernel.org/r/20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de
-> 
-> ---
-> Birger Koblitz (3):
->       net: usb: ax88179: Add PTP data structures and definitions
->       net: usb: ax88179: Add PTP Implementation
->       net: usb: ax88179: Enable PTP
-> 
->  drivers/net/usb/Kconfig            |   1 +
->  drivers/net/usb/Makefile           |   2 +-
->  drivers/net/usb/ax88179_lib.c      |  20 +-
->  drivers/net/usb/ax88179_lib.h      |  10 +-
->  drivers/net/usb/ax88179a_devices.c | 173 +++++++-
->  drivers/net/usb/ax88179a_ptp.c     | 883 +++++++++++++++++++++++++++++++++++++
->  drivers/net/usb/ax88179a_ptp.h     | 244 ++++++++++
->  7 files changed, 1318 insertions(+), 15 deletions(-)
-> ---
-> base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
-> change-id: 20261129-ptp-5cc2670802f5
-> 
-> Best regards,
-> -- 
-> Birger Koblitz <mail@birger-koblitz.de>
-> 
+v4 is here [0].
 
-Patch 3/3 fails build_allmodconfig_warn with two new sparse errors in
-drivers/net/usb/ax88179a_devices.c (lines 1188 and 1202, restricted
-__le64 * vs unsigned long long * comparison), which also blocked further
-nipa checks. Please fix those sparse errors in v3.
+Until now unsafe flushing is only performed at the very end of
+panic(), before entering the infinite loop. For other situations
+(such as panic-kexec or panic-reboot or emergency-reboot) no
+unsafe flushing is performed. The reasoning for this is because
+an unsafe flush could lead to fireworks, which could prevent the
+kexec or reboot from occurring.
 
-pw-bot: cr
+However, some users may be willing to take on such risks in order
+to see panic output. Indeed, for the netconsole (which does not
+support safe atomic printing) it is a regression that such unsafe
+printing does not occur [1].
+
+This series adds unsafe flushing policy flags per-console to
+allow individual consoles to perform unsafe flushing for such
+scenarios. The unsafe flushing is hard-code-enabled for the
+netconsole in patch 8/8. The justification is that this is not
+less safe than the legacy netconsole.
+
+Later these policy flags could be easily exposed to userspace
+via /sys/class/consoles/, once the sysfs per-console interface
+is available.
+
+The first 5 patches have no functional changes.
+
+Patches 6 and 7 have no functional changes because no drivers
+use the new policies yet.
+
+Changes since v4:
+
+- Lots of renaming:
+
+  enum nbcon_unsafe_flush_flags -> enum nbcon_unsafe_flush_policy
+  NBCON_PANIC_RESTART_FLUSH     -> NBCON_UF_POLICY_PANIC_RESTART
+  NBCON_EMERGENCY_RESTART_FLUSH -> NBCON_UF_POLICY_EMERGENCY_RESTART
+  PR_FLUSH_RUNTIME              -> PR_FLUSH_REASON_RUNTIME
+  PR_FLUSH_RESTART              -> PR_FLUSH_REASON_RESTART
+  PR_FLUSH_HANG                 -> PR_FLUSH_REASON_HANG
+  __console_is_usable()         -> console_is_usable_unsafe()
+  nbcon_allow_unsafe()          -> nbcon_check_unsafe()
+  console.allow_unsafe_policy   -> console.unsafe_flush_policy
+  local unsafe_policy           -> local uf_policy
+
+- Remove nbcon_is_unsafe_usable(). Use console_is_usable_unsafe()
+  directly instead.
+
+- Let nbcon_check_unsafe() set @allow_unsafe_takeover.
+
+John Ogness
+
+[0] https://lore.kernel.org/lkml/20261121163557.963029-1-john.ogness@linutronix.de
+[1] https://lore.kernel.org/lkml/20260915100140.3631650-1-ryan.roberts@arm.com
+
+John Ogness (8):
+  printk: Introduce and specify flush reasons
+  printk: nbcon: Move unsafe takeover check to higher level
+  printk: Move unsafe takeover check out of console_is_usable()
+  printk: nbcon: Use @reason instead of global variable to check flush
+    policy
+  printk: nbcon: Expand unsafe takeover check for general unsafe
+  console: Support unsafe flushing for panic/emergency restarts
+  printk: Add unsafe flush points for panic+kexec and emergency_restart
+  netconsole: Perform unsafe flushing on panic and emergency restart
+
+ drivers/net/netconsole.c |   2 +
+ include/linux/console.h  |  46 ++++++++++++++---
+ include/linux/printk.h   |  21 +++++++-
+ kernel/crash_core.c      |   1 +
+ kernel/panic.c           |   2 +-
+ kernel/printk/nbcon.c    | 103 ++++++++++++++++++++++++++++-----------
+ kernel/reboot.c          |   1 +
+ 7 files changed, 137 insertions(+), 39 deletions(-)
+
+
+base-commit: 3678834b387de9c9bb796275bf505a17a5bcbed9
+-- 
+2.47.3
+
