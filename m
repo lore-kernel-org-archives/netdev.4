@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136812;
-	b=0v620nuyNZm9E2DxixSXsVHPEY0pj+sb4wCfiIBDVd8FzE68peClkY0u1bL4/0GS/GLz
-	 NnCqq8SAUBQKfZ0tK4MEKDZjoTfx2UI3iEewfp6otIwXYaePMHJnLvuuE+jJ4L3yazXuk
-	 R1HKZn9Mfrule+zqFTLbPHycVFlkkxgztaOWcOLFNzrKykKCOxMt2lKyyYI3LRKNB8Dm6
-	 WPwSdyZU1OgVJFOZSt8BB+J+qKCvJ1Ch0m9EgmsNCEGaJf4K00dlLC+K6i5XuBCQO5ycE
-	 2aSC/tK52Qz7UTeYz5Mlzq0YyPttqjKg6bfMBK7eHr+gZHmsBg5lPqzwwxg2J5DD9WA==
+	t=1797136813;
+	b=QEGbtYYfXGtWvZoBWjHl4SGOuBKbVaPG+7jswp07rYCYrhdsOIp1XwYM7AwjyKlMDbY4
+	 R33ba6KnUV4W5jMOQMp1Pis1aJNJoNv3aYK/8PSNwFKe0k5zzgekRXXa2XJuxQ6wAYQ53
+	 qpX/M2RfuCVC2uvYrp1VUwGeOpCCnoOY2uOstR0OAR4t00TJlJelSptQfvMKlXXZE9kFM
+	 88MRFoxWmOW6P4+4Doy4H4ISpHV82I4Uus00wSglzgvPjTHLzuxIfdd9e4Oa/85aR+qCv
+	 cPlSBTXS8gmXUVFNkInIzK7P5f3uRHWXKQohuQFRnRHdU/jpplD/qYgkpFK+o98TK8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136813;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=l9SVjuGOjkkZm4AZ7Kf6i9q6gHY++QH9sZ6W2bEuX7Q=;
-	b=35Lc/AX/hTihJvCWVxrgvKhOIHZDuQyjEZiv50LPHEnl7DpwUS/DEzpwKzRyt9sqUpZ7
-	 VshAIbCoROuPlkCnTgKwaQZgRZb67A1cT6l4LbUZVtDjsPJbampuASSJxNouUllsWfJ9t
-	 McAZsmpLsg0M2/sk2BLoWhcKhC01ChPLJtBP/acdG3zoRaZP2ikPnZspR8hKR5kpchW/B
-	 pCeQYFuEXyhV3vg/nSI6iSOupKReo2qTF1xZyGJO1SWJNNfYDCvWvzYaakmlR8s7FTbIJ
-	 s+c0btW7KPmawhURTwrbRBUHRWgU9WT4LHwXg9SSA745gqk7vUnwIZtlCdrZgQTcfCg==
+	bh=c3pX2EIylgd+FkCBQfUGJVCXa+jxKrFZSO+D6XlkSZQ=;
+	b=00rVeYR5TgKAyQ11ac2u95i8CVemy9Hb1fRYQin/lEywA9A+moctLynJ2Yn8UtvzR1tY
+	 M++wyGWNG1uYiMaa54fMfL5cVbjP9zQaAsEb+6lwZWEolEjTYP7ELBPediC6uam7LjP7k
+	 UL47C/OCjX2KDWCep9nHaCnHMVsMTOYVbLGkktfyMOt3KC8+BcNa9YNUPnH3t4cSXJdsU
+	 ElSqq5QPJ2IqI/xil6dWXO4UnAkf2aj6s9SjT2QN7DVVr5IDRAGkcpW8aA5B81SCvHNh9
+	 pSFJiUBGFYMuv1rS8o8yN/dfF/Wu3GZm7/YpaNZj1Ad+UM99wL6nsAm3eKxNJNEyhFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9CsRUSo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qv7JBpHE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF807606A68C;
-	Sun, 13 Dec 2026 04:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B4E606A69F
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9CsRUSo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C331F01565;
-	Sun, 13 Dec 2026 04:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qv7JBpHE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2660F1F01563;
+	Sun, 13 Dec 2026 04:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797136811;
-	bh=l9SVjuGOjkkZm4AZ7Kf6i9q6gHY++QH9sZ6W2bEuX7Q=;
+	s=k20260515; t=1797136813;
+	bh=c3pX2EIylgd+FkCBQfUGJVCXa+jxKrFZSO+D6XlkSZQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=d9CsRUSoeRBaTdq9RVYxVf6F1J1CFtuYY5Yj3Z5sZqVKq1Mw3YHAbp/qyqSrSrjPl
-	 r8rZ/2ctvJhac8f5D/lqjNrz+Ls/iOj0fbytgm1XkOT/bsFmHqPq3FNhZ8DibyBvCX
-	 +3Ls54YKA5OUIfuGichueicp1l55KjidbLB/4dVJie4vo2S158ESPXt8ul3nkogpLq
-	 ZoS6AeKlrsN0vR8ThYRO8tKvAs8TZEoXo9K91KBPdOi8x3fI0uK4rZ46JiSPupXc40
-	 aXGkT7eLwQ6zM3GJ/MFEb4EjNXPHvTPvCcwtUQYPFb/gFd2swjpCgQlwWjUvQPeYsG
-	 saR5HsS5hZivg==
+	b=Qv7JBpHEHPFNSARp10MwnkUGeMgr5oalLhtKh8J3S3XJLi+2TjIID3Y3mATzNm3cj
+	 FfLHDsz6xXnvpMjBG17/twecQymaBLJ3AyoYzzD5DNNLhtW7kgLQ7+6tgjJFRiSQCf
+	 k/3PD8wNb82WlEghDw0zlxbGbUNqY5de/AJWrf7j5Q5Y9SMdqaQmHVdwP3/5nsLt6w
+	 YFF6a/ndlpA4H++CfTW63+NgZ0yNI2ihhhAzHf29+uM1xlH3tz4OL6COVZis+P1nsh
+	 /vg+tfkiRPpN7NpOIiMxYwVSkMbTwC8st0oXxncwttiPvZQwm+7TqCAov4gMvIFVcq
+	 zy87lme7xIkow==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B0A3808236;
-	Sun, 13 Dec 2026 04:40:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CADA3808236;
+	Sun, 13 Dec 2026 04:40:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,36 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] selftests: net: tcp_ao: test listen socket
- RST to
- a v4-mapped peer
+Subject: Re: [PATCH net-next v2] net/sched: Retire ipt ematch
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179713681015.1630761.2127162246201805690.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 04:40:10 +0000
-References: <20261208103007.26866-1-dennylin0707@gmail.com>
-In-Reply-To: <20261208103007.26866-1-dennylin0707@gmail.com>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- davem@davemloft.net, willemb@google.com, horms@kernel.org, shuah@kernel.org,
- 0x7f454c46@gmail.com, dsahern@kernel.org, rastislav.szabo@isovalent.com,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+ <179713681164.1630761.16144629661232408106.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 04:40:11 +0000
+References: <20261209201948.82200-1-stephen@networkplumber.org>
+In-Reply-To: <20261209201948.82200-1-stephen@networkplumber.org>
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+ horms@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, eyal.birger@gmail.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  8 Dec 2026 10:30:07 +0000 you wrote:
-> Test that a dual-stack listen socket replies with a signed RST to an
-> IPv4 segment from a peer whose key was added with a v4-mapped address.
+On Wed,  9 Dec 2026 12:18:41 -0800 you wrote:
+> Found while cleaning up stale xtables support in iproute2: the ipt
+> ematch has not worked in two years, and nothing in tdc exercises it.
 > 
-> Commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4 segments
-> on IPv6 listeners") fixed the key lookup for this RST, and a selftest
-> was suggested in its review [1].
+> Since iptables v1.8.11, xtables_free_opts() frees xt_params->opts
+> unconditionally. iproute2 points that at a static array, so tc aborts
+> in free() before sending a single netlink message:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] selftests: net: tcp_ao: test listen socket RST to a v4-mapped peer
-    https://git.kernel.org/netdev/net-next/c/0ebcae705eb0
+  - [net-next,v2] net/sched: Retire ipt ematch
+    https://git.kernel.org/netdev/net-next/c/21dbfabb01c4
 
 You are awesome, thank you!
 -- 
