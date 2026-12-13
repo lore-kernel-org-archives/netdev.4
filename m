@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179594;
-	b=d+IRT4bNrfuGqgEmzB1k0Z9JUB29FNIXWGXu+dCaJllfP7DoBlMQdqNd5NpWMdjfh4pJ
-	 J79QYrKzMU61sbUUEJHrvwB7k3vPJk7A5FA9ojqMGdgDIES7xChqUlqVxebZtZ2PcbYA9
-	 e770kDRZVZfBQqnwRbXkaWmX1NVZUqqNzTjqnTm5M6p7tA5NVctQZE/vkZy8K1GRqMIXo
-	 GjQH40muQ4ww3TGiQJZyk6+1gxJWNmZv0MOnfgSD2bZne0ARUcDtHaDZQ5HY6xuPYSTms
-	 d5mM+s/ekF1k+Fb6Tps93xuQIL1kQdVV0rvBd+XMVncDAtlMukjoxuMxAGrzaeS57XQ==
+	t=1797179590;
+	b=iBI1SbO3JPhbrI1Hd4PWCa0KOvcPLXDi+0frgUwWX+5e0ucJVlCFIczjjVqCe4Cm01Uu
+	 yb/FC2qdpr3zLYpM/KBaKMfono3CjBwXBXi8Um8ts/av6sr89fMFJnsVfLUuVX6cl+Myq
+	 5gBySxPBNHj0wkCIwWRxvodT+qGFag3TKmTo5OIiO/kZ/1YzoBUN2OYlxO330qL4vpiN4
+	 AZz1oW0r1fl8puAnMl+odpEMSbdBvx4rTr//JXTgEgUAKNY99eMAUlX4gJzeYl5OvKcqI
+	 /1bcuaB0OWi/nDpEQWEcYJk60S7p4l8hfoV+iVg+egncHKzrwaFh9S5rWaT7aWQX19g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PIfivTO66YXneySg246Ahes4IFaYsRIjpZLPVUg4BLo=;
-	b=TlkkJuz6qr5BFv0bBpX1uWR/QObUV7Gw7c+IhMwB8uVRUPGoRlii2p1+/OpwrwpArOAo
-	 HP02K4DL2QYCnL0JRA21DNYvwa6nA6D97T0ausi/ogxgy89J4NO3Tag0y73UBs61EqbWu
-	 M7R+RTBSpk7e5gnvS9FmC0lcjUqHcwmLjZX/JxdJgUuYIojje58B0gRQOtg4nVnU9AH2X
-	 LbmNQcnYAtAQ8vHw0ShwrqE0n2rKcsw+usGW0sDaSjSMMdK1+K6Z0EWktUNtEiL2jJbT+
-	 zFOoBeC1sANi9A+qMn0TOcbDkgjX7THb23mXJsbLxoCiUIdWlx7E1DWesNiy3PZy1Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179590;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
+	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Outbound-Client-TLS:
+	 X-Outbound-SMTP-Client:X-Outbound-Node;
+	bh=hFp2+8N81RuI5linN9rjhrqUThsFMLD49QyO6Wy4WZk=;
+	b=O7NMj6MFB27P6wADzeAsQ/0k5n/gYvH0JH4nvqvJakhVGnTGk8H3INReXXGSLEsjcRq+
+	 FOt9rvMUhGNXouEGmsBvfOR9TY553DZxIvk2TSA7wgWSs6uzlSG4iDOJjI/ytA7PPAGmB
+	 2bND/N6ZWcjTViPnmfb6NjVKt7/AbKk2dPh2aEdQjYCfkjX2OMJkmMalvhx+rV8kKeypO
+	 N7bGNYUQ+m8GkynmEV6T0J/8G97r28+RAkOP5MJKKx6P95PQiQ5BayeEjHmfq83jlumji
+	 o6fusV/HLlF7vBjnr2Rnkq/zuyHqT8EjlD1nkAy0RuxGfXRd93p9PCnLGRXde+fhVhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oce2Jbvs;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cisco.com;
+	spf=pass smtp.mailfrom=cisco.com;
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=KxjQ20z8;
+	arc=none smtp.remote-ip=173.37.142.91
+Received: from alln-iport-4.cisco.com (alln-iport-4.cisco.com [173.37.142.91])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C61B606A327
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 16:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C61B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722CD606A684;
+	Sun, 13 Dec 2026 16:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 722CD606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oce2Jbvs
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38692f62b22so4219644eec.0
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 08:33:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=KxjQ20z8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797179593; x=1797784393; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PIfivTO66YXneySg246Ahes4IFaYsRIjpZLPVUg4BLo=;
-        b=oce2JbvsB1SFkaLU3RwWg+Z6eEYQCuekO9zC4SsDTTUC2XrC0vDEnEBQIPV0X3PZMs
-         slejYl8mT8XDBtPXmgL9q6Gpzb8l1/kcDM5vyRzt9Au/rlz5w2BQOQes2M9fP7Jv8lKi
-         mXQSbGlWPqaedRQ7fCuus+V361eK2FzwcF8vJJskLzh8fXTIwJf2UrO4jen0+R/VVXhL
-         wQYzrRrM8CIB+rL7nEN3oqMqZiscxS9ULRsESAM/fN+6rWPiLjJCkQIym+d8XIWhp+r9
-         sERkIrOZPvyxdjqaImvYVfjDRVHpPDWJ77/yQyTGTpg8tZyO4bHj23hqdDkJF+7VkGhn
-         fycw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797179593; x=1797784393;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PIfivTO66YXneySg246Ahes4IFaYsRIjpZLPVUg4BLo=;
-        b=kRGcq+1dXS+1OPz+zCsM/R6zchRk68aacEnxAQYWc7Tqadz5fLc6/z/9fBRqHDnb45
-         kH2Ot7iwQ40Sc5kmJ8YA82iSnGypxJqUYEUitxqf93rox8U7/fyHqvgNn1HyzsnwHKI8
-         7UDHmzOOxC3FveHnQqNgf8GlcKBWSlw5UJ0Z100cW1y34XIbXy+CpSZTqxEAZGHqqeN/
-         HXDmaRdlJiLinxkZcnhj7vmoNG4YoHhGyJrwqOtdcDP4meP6paA3IUmshbAxh8KbI1Pi
-         Qk3Bo0MHfxzX2aOY+t8525iyILxUWQls3k0yARkpmo3+QDlqMPOjHSQBhlaAvX76cJu6
-         Y8+w==
-X-Forwarded-Encrypted: i=1; AL+hErFPfJjRnNTqMkOcsfqeh8tfBE/bljBxYTlZaxxhUyhT5KFuF5EziW2IA0sYYU8QSGsH23arqKY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGN596VEdt9ExWQSsrOr6zmZ34aPFAVdrmaOaeAUm9iy5V+rGag
-	HzlnVXr4paG3skj2SmAhgsXU6rbpuswBoOdpXa64BeVg6YqNYvFLSeg9
-X-Gm-Gg: AZFdTZeYDYuUudRb0fg+nq4dZ123tpA//UNRiurmEOOIz0ovNv9W0DIJpbnP5gywZLA
-	IALrUvndwt2MG/KVV898s6Mmi657cOealnStvj456ctY4HN5BJsNQEXGUnloxV5viZkXX+x0zmA
-	dKL7zzoJjRMcBLIRsGz75GBajxMuPT3D3Dk//m59hVR4rialPZ/0OD4b3DNWSTPDOmvbUE8TERy
-	fL23mDUo9bW4H0jvXEhxsP71yYkqB4fCczDnjDWXTE/55BQX+kXsa/p3Ah2YqcjXQFRj5rqb2R7
-	OSaxYJQOInnBYyzpXYG0Je/2uDAERMiAkQQuliImvLh9JJCoXvQB2pTauAquih6SLrIzSCi+uht
-	jfO/UFKaqa4CAwPNRVZ6jdg8wlW6fHfIZXu+kt0qO61YO4WaeZzAM01hJfk4goGWzEF0DzY8Ivc
-	Fiv/rgAM0o5ldgS7SRtOkr9R0CYYnU3uuBj032rjEL+dtMD0Yw9e0HVmnawS+h6xJ9NGf7WiYJG
-	QABoN/t8TG1vI4ONGCGGnGdg4Os3NuOXfRc9o1f047F5MuLvCXwPo6w+mmFAihd8fB1qBrkRYzP
-	fN753uSyS9kFxsjIaMlqF3eTC8gmWAc=
-X-Received: by 2002:a05:7300:6c9e:b0:387:51d9:4b39 with SMTP id 5a478bee46e88-389f61e2473mr6594668eec.3.1797179593033;
-        Sun, 13 Dec 2026 08:33:13 -0800 (PST)
-Received: from fedora ([2401:4900:659b:e44b:cc02:cedf:95fe:c64])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d763csm25195392eec.16.2026.12.13.08.33.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 08:33:12 -0800 (PST)
-From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-To: tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	richardcochran@gmail.com,
-	yangbo.lu@nxp.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
-	syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
-Subject: [PATCH] posix-clock, ptp: Split posix_clock_init() to set vclock subclass early
-Date: Sun, 13 Dec 2026 22:02:26 +0530
-Message-ID: <20261213163226.460433-1-K.Prabhakarr84@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=cisco.com; i=@cisco.com; l=2602; q=dns/txt;
+  s=iport01; t=1797179589; x=1798389189;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=hFp2+8N81RuI5linN9rjhrqUThsFMLD49QyO6Wy4WZk=;
+  b=KxjQ20z8eKzoCdZB/aD9Sq+svAzXc/WtGes8hJkc3awNxsABNfmET47R
+   zkQ0ISCAdYI/czMeCQEhRsP+T52QD+1lIxwgx9koziDWbpc4rqlxpZU+4
+   ocP0ArrdZP0a5rqkjpXZA1iT2i2teSretdcQpuaMUkiBpkRNXImkMt2bL
+   5H3rcW9S6tqoxYeLMLyP0DVAyIg+8tbYlC4Q+2vR2TqE/FD90BTNJcrhr
+   bdKh1DoOC91i/3mrrtGzuP8t6QE4B3gTYY6sqbtY5UrS1i4OKZQdeouBZ
+   dgqo+gc24FCd8k326xZS62ADyluwZGQ+IwIjJF9xTWRa6H0lGVOs6ZG7w
+   g==;
+X-CSE-ConnectionGUID: 4Ir+Zh7iSGGF6z48yguh/g==
+X-CSE-MsgGUID: JDNh5X/WTUy57E9SC44KVg==
+X-IPAS-Result: =?us-ascii?q?A0BGAgBHyB5r/5UQJK1SCB4BAQsSDIIFC4JXgVVDSYRZj?=
+ =?us-ascii?q?1OCIZhKhWKBfg8BAQEPUQQBAYUFAo4kAiY0CQ4BAgQDAgMBAQEBAQEBAQEBA?=
+ =?us-ascii?q?QEKAQEFAQEBAgEHBYEOE4ZckBMCAQMjBFIQJQImAgJGEAYBEoMCgnUDuHN6f?=
+ =?us-ascii?q?zOBAYR+2UuBaAELFAGBCi6FdIJuAYFyhAo7hEQnG4FJRIEVg2qEHIQDgmoEg?=
+ =?us-ascii?q?xwSglaXcgk/gQIcA1ksAVUTDQoLBwVjUjMDIAoLEhIYFQIUHRIPBBYyHXAMJ?=
+ =?us-ascii?q?xIpFy9YGwYFgRxzFAQTgRKBA1uBKyZdASGBBk6BKAIGgkqCAAIBRkEOB0VTC?=
+ =?us-ascii?q?SVDEkckIggSCQETGiwKgRo1PAkmPxUMZwgDGgVAAh8IAg0McjkQMBwkLwUXJ?=
+ =?us-ascii?q?jwbB4EMJx0bFw4CKAYVIQuBCxoFB20HFycCGA1IESw3Bg8ZBD0BbgeVSIIuY?=
+ =?us-ascii?q?BJ1GiVagS8uSZYWSY1da6ERhC2BaaASM4QEk2aTCS6HZpB0I4I2oS5ZhGuBa?=
+ =?us-ascii?q?DyBWTMaCBsVO4JnUxkPjisDFhyTAQG/HScyPQIHAgcOAwuTaAEB?=
+IronPort-Data: A9a23:kMwbp6Dv5fZKJRVW/4Liw5YqxClBgxIJ4kV8jS/XYbTApGx0gWBSx
+ 2oWXj2Bb/vZazOgetlyYNyy9BxQ6J6Dy4NhOVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
+ /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jUmthh
+ fuo+5eBYQX8gGYuWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
+ P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
+ 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TEn9R0T3M2Yowj1clZX3MSp
+ e0XNTBKYUXW7w626OrTpuhEj8AnKozveYgYoHwllGufBvc9SpeFSKLPjTNa9G5v3YYVQ7CHO
+ YxANWsHgBfoO3WjPn8MAY4/h+erhlH0ciZTrxSeoq9fD237nVYuiue1aoOFEjCMbed5uEbFl
+ iX5w1noX043Zee0lWamzH3504cjmgu+Aur+DoaQ+vd0jVi7ymUNBRgSUlWn5/+0liaWQN5RA
+ 0IT/yslraUsskmmJvHiXhm8rXuOlhEbXNVUHqsx7wTl4qfY/gOQFGUYZj1MctorsIkxXzNC/
+ l+OhdbyLT9iqruYTTSa7Lj8hTCvMyE9LmIYYyIACwwf7LHLu4EuhxLnTdt5FqOxyNrvFlnYy
+ jaGtiUhxLMekcIGyY2/4FbBxTmszrDRRwQ44AT/RG+p7gplIoWiYuSA7Vnd8OYFL4uDSFSFl
+ GYLltLY7+0UC5yJ0iuXT40lGLCv+ubAMybRhVBzEoI93yqi9mTlfo1K5jx6YkBzPa4sfzL1b
+ ELNkR1e6YUVP3awa6JzJYWrBKwXIbPIHNDhULXQK9FJeJU0LVXB9yB1bknW1Gfo+KQxrZwC1
+ V6gWZ7EJR4n5W5Pk1Jam891PWcX+x0D
+IronPort-HdrOrdr: A9a23:iRAdWK83ENjmJxJsmFNuk+AuI+orL9Y04lQ7vn2ZhyYlFvBw8P
+ rOoB1773HJYVkqNU3I9errBEDEewK/yXcX2+Ys1MmZPDUO0VHAROpfBMnZsl7d8kbFmtK1u5
+ 0QFpRWOZncAUd3iMDi7BL9MdoxqeP3iZyAtKPyw2hgSAdyZ7ol1Qd2DQ6HDlZ7LTM2Y6bRbK
+ DsgfZvln6HZWkdaNi9Cz0uWujOoMCOqbfdCCR2fyLOLGK1/EmVAHmQKWni4isj
+X-Talos-CUID: 9a23:2GSubG8fh1flCGij0JKVvxI1AIMXciLc91j/DRGqVTZ4R6CVDlDFrQ==
+X-Talos-MUID: 9a23:NZChfgbCzmLw7uBTlRPKhGxSc/hU3rXzV21cqr5a5+q6Onkl
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,98,1794873600"; 
+   d="scan'208";a="927270218"
+Received: from alln-l-core-12.cisco.com ([173.36.16.149])
+  by alln-iport-4.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:54 +0000
+Received: from [127.0.0.1] (unknown [10.188.114.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id 8F88F18000156;
+	Sun, 13 Dec 2026 16:32:52 +0000 (GMT)
+From: Satish Kharat <satishkh@cisco.com>
+Date: Sun, 13 Dec 2026 08:32:29 -0800
+Subject: [PATCH net-next v7 07/10] net: add dev_addr_set_sync() for driver
+ address updates
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,131 +107,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-7-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sesidhar Baddela <sebaddel@cisco.com>, 
+ Aravind Dhanasekaran <aradhana@cisco.com>, 
+ Reese Faucette <rfaucett@cisco.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=2634;
+ i=satishkh@cisco.com; h=from:subject:message-id;
+ bh=e1p2U2Gk49atGdv6ODNXhNKMoohLy67nzbOtsGuOBi8=;
+ b=EdKG+0vZN0dr0BygoHf1UEl146zVr4uQi7VtxyETHuMxmB2B9xTYOTYSoAx3Fzj2nAxGypD5e
+ /ybneg19REaBSU/kPTz9OJ4HitSf/PfsIcr3hEA34GsWR+zpwXMhrok
+X-Developer-Key: i=satishkh@cisco.com; a=ed25519;
+ pk=4BxbLoCGvHeIMH/PbpiNVx8/2IcTjFvqcr0AD8K6WLY=
+X-Outbound-Client-TLS: ANONYMOUS;unknown [10.188.114.96];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.188.114.96, [10.188.114.96]
+X-Outbound-Node: alln-l-core-12.cisco.com
 
-Commit 8db547d3ecd3 ("posix-clock: Initialize cdev state before
-publishing") added a down_write(&clk->rwsem) error path to
-posix_clock_register() when cdev_device_add() fails.
+Sysfs and SIOCGIFHWADDR hold dev_addr_sem for reading while copying
+the primary device address. Drivers that publish a new address in
+response to firmware can bypass the write-side lock taken by the
+userspace MAC setter.
 
-For PTP virtual clocks, n_vclocks_store() holds &ptp->n_vclocks_mux while
-calling ptp_vclock_register() -> ptp_clock_register() ->
-posix_clock_register().
-Because ptp_vclock_register() only calls lockdep_set_subclass() to assign
-PTP_LOCK_VIRTUAL after ptp_clock_register() returns, the virtual clock's
-&clk->rwsem still has the default (physical) lockdep class during
-cdev_device_add() and its failure path. This triggers a lockdep circular
-locking dependency splat against clock_settime()/clock_adjtime() on the
-physical clock, which takes &clk->rwsem before &ptp->n_vclocks_mux.
+Add a helper for callers that already hold RTNL. Take the semaphore
+around dev_addr_set() so the primary address and its list bookkeeping
+are updated through the normal path. Require callers to enter before
+taking the device instance lock, and leave notification and hardware
+programming to the caller.
 
-Split initialization into posix_clock_init() so ptp_clock_register() can
-assign PTP_LOCK_VIRTUAL to &ptp->clock.rwsem before posix_clock_register()
-publishes the character device via cdev_device_add(). This fixes both the
-cdev_device_add() error path and the window where userspace could open the
-virtual clock before its subclass was set.
+The following ENIC patch uses this helper when applying PF administrative
+MAC policy to a registered V2 VF, both in its notification worker and
+during policy refresh.
 
-Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
-Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
-Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+Signed-off-by: Satish Kharat <satishkh@cisco.com>
 ---
- drivers/ptp/ptp_clock.c     |  4 ++++
- drivers/ptp/ptp_vclock.c    |  5 -----
- include/linux/posix-clock.h | 10 ++++++++++
- kernel/time/posix-clock.c   | 11 ++++++++---
- 4 files changed, 22 insertions(+), 8 deletions(-)
+ include/linux/netdevice.h |  2 ++
+ net/core/dev_api.c        | 23 +++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
 
-diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
-index 67f53ab4d..e75796662 100644
---- a/drivers/ptp/ptp_clock.c
-+++ b/drivers/ptp/ptp_clock.c
-@@ -19,6 +19,7 @@
- #include <linux/debugfs.h>
- #include <linux/xarray.h>
- #include <uapi/linux/sched/types.h>
-+#include <linux/lockdep.h>
- 
- #include "ptp_private.h"
- 
-@@ -449,6 +450,9 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
- 	dev_set_name(&ptp->dev, "ptp%d", ptp->index);
- 
- 	/* Create a posix clock and link it to the device. */
-+	posix_clock_init(&ptp->clock);
-+	if (ptp->is_virtual_clock)
-+		lockdep_set_subclass(&ptp->clock.rwsem, PTP_LOCK_VIRTUAL);
- 	err = posix_clock_register(&ptp->clock, &ptp->dev);
- 	if (err) {
- 		if (ptp->pps_source)
-diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
-index e9cf4da3e..5cb7ccea6 100644
---- a/drivers/ptp/ptp_vclock.c
-+++ b/drivers/ptp/ptp_vclock.c
-@@ -192,10 +192,6 @@ static long ptp_vclock_refresh(struct ptp_clock_info *ptp)
- 	return PTP_VCLOCK_REFRESH_INTERVAL;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index e82175e456f6..be9a908ad5df 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -5172,6 +5172,8 @@ static inline void dev_addr_set(struct net_device *dev, const u8 *addr)
+ 	__dev_addr_set(dev, addr, dev->addr_len);
  }
  
--static void ptp_vclock_set_subclass(struct ptp_clock *ptp)
--{
--	lockdep_set_subclass(&ptp->clock.rwsem, PTP_LOCK_VIRTUAL);
--}
- 
- static const struct ptp_clock_info ptp_vclock_info = {
- 	.owner		= THIS_MODULE,
-@@ -259,7 +255,6 @@ struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock)
- 		goto free_vclock;
- 	}
- 
--	ptp_vclock_set_subclass(vclock->clock);
- 
- 	/* The initial sample predates registration; refresh without more delay. */
- 	ptp_schedule_worker(vclock->clock, 0);
-diff --git a/include/linux/posix-clock.h b/include/linux/posix-clock.h
-index a500d3160..d5cae81cd 100644
---- a/include/linux/posix-clock.h
-+++ b/include/linux/posix-clock.h
-@@ -113,6 +113,16 @@ struct posix_clock_context {
- 	void *private_clkdata;
- };
++void dev_addr_set_sync(struct net_device *dev, const u8 *addr);
++
+ int dev_addr_add(struct net_device *dev, const unsigned char *addr,
+ 		 unsigned char addr_type);
+ int dev_addr_del(struct net_device *dev, const unsigned char *addr,
+diff --git a/net/core/dev_api.c b/net/core/dev_api.c
+index 437947dd08ed..d632614f6eaf 100644
+--- a/net/core/dev_api.c
++++ b/net/core/dev_api.c
+@@ -85,6 +85,29 @@ void dev_set_group(struct net_device *dev, int new_group)
+ 	netdev_unlock_ops(dev);
+ }
  
 +/**
-+ * posix_clock_init() - initialize a posix_clock structure
-+ * @clk:   Pointer to the clock to initialize
++ * dev_addr_set_sync() - publish a driver-selected device address
++ * @dev: device whose address is being updated
++ * @addr: new address, with dev->addr_len bytes
 + *
-+ * Initializes the internal state of @clk prior to registration. Callers may
-+ * adjust lockdep annotations on @clk->rwsem after this call and before
-+ * calling posix_clock_register().
++ * Serialize the update with sysfs and SIOCGIFHWADDR readers.
++ * The caller holds RTNL and must hold neither dev_addr_sem nor the
++ * device instance lock.
++ * An ops-locked driver's ndo_work() callback holds the instance lock
++ * and cannot call this helper directly.
 + */
-+void posix_clock_init(struct posix_clock *clk);
-+
- /**
-  * posix_clock_register() - register a new clock
-  * @clk:   Pointer to the clock. Caller must provide 'ops' field
-diff --git a/kernel/time/posix-clock.c b/kernel/time/posix-clock.c
-index 0874a668d..8ef233de7 100644
---- a/kernel/time/posix-clock.c
-+++ b/kernel/time/posix-clock.c
-@@ -157,13 +157,18 @@ static const struct file_operations posix_clock_file_operations = {
- 	.release	= posix_clock_release,
- };
- 
-+void posix_clock_init(struct posix_clock *clk)
++void dev_addr_set_sync(struct net_device *dev, const u8 *addr)
 +{
-+	init_rwsem(&clk->rwsem);
-+	cdev_init(&clk->cdev, &posix_clock_file_operations);
-+	clk->zombie = false;
-+}
-+EXPORT_SYMBOL_GPL(posix_clock_init);
++	ASSERT_RTNL();
++	lockdep_assert_not_held(&dev_addr_sem);
++	lockdep_assert_not_held(&dev->lock);
 +
- int posix_clock_register(struct posix_clock *clk, struct device *dev)
- {
- 	int err;
- 
--	init_rwsem(&clk->rwsem);
--
--	cdev_init(&clk->cdev, &posix_clock_file_operations);
- 	/* cdev_device_add() can expose the cdev before it returns. */
- 	clk->cdev.owner = clk->ops.owner;
- 	clk->dev = dev;
++	down_write(&dev_addr_sem);
++	dev_addr_set(dev, addr);
++	up_write(&dev_addr_sem);
++}
++EXPORT_SYMBOL_GPL(dev_addr_set_sync);
++
+ int dev_set_mac_address_user(struct net_device *dev,
+ 			     struct sockaddr_storage *ss,
+ 			     struct netlink_ext_ack *extack)
+
 -- 
-2.56.1
+2.43.0
 
