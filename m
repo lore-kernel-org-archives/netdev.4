@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171774;
-	b=sXKKDWG95Kd019IazlRi+trjlSuvWqy8FnbJCcULTQqUcMv5TbeKvwEbZ1X66xHgEJBZ
-	 l4DWd5wN6E3oP8RM3KqP4OeElCqS4Er7oOyYkKIzP7FljanKHTDRCgCkOGQoNQ6tnXEqx
-	 srkwW/Zn1VlA4rIvf97n0x5u8lzdQoJmaleZXekRZem/oj6UPG+gSr9SFd5MfhvM8Zo5r
-	 EYAfXTzi4D4EPOeiXk4n+E39tJfGvfx4A054Zt+qp4sfp261SnWdGCqFeoLtyEf8jF4JW
-	 vpXXNmVHJQb1oXhaU/dwwOzQ2zXQ1qChlgINF22geDNqZvDyK92LrIwiZ1Y3WehD/Cg==
+	t=1797171781;
+	b=rVdlqKwxCLHiokz+8RuzeceeNbjGj9C8T7I1Xo5E4WoRkPAY1WNEneQEZ/yewZS5589W
+	 pu9SPTMeURDEHgujgVJ4Tb4FWoOKmcgsd801tFTH/OJsa7mvwjEWFyHJN+95WYkijm9L6
+	 NRqkCY9+t032YHIXWJwDt2zjvBQUTOTh5B0hOnW0LlXWSxYm8KnP2mazXYIaDLb7g1Mqj
+	 JmE1H6gaV8ppZ/tRA8SPfWCu71xvuFVP2j8m0cbyV+63K5cCDjJlIc0wYuHXdRcillpj9
+	 Aul/0EFqn5jNXiyfr7yq+zZsMrUe5lyANqT3P6+ySX46q3x8DIgybVLhyn9BEX31jyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171781;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZX7wXVrpRJgmplTJVRfEYx7w1WBygXPPFu5VW8wG00o=;
-	b=Me4p8S/0i7/ZUYTgZP/5jLWBIaJvBgGOGB2uhXs66djGrLO8fTOtju9y+fCvcdZ+Horf
-	 WduWii4JFYMSAgock6GpxdPX7wtKDeE8gXptgG4EK/fXr/b/GgiG9bffRezzee0cIW0Tz
-	 MXJTzQRTuMj0e4TCZb77f4b/yVzCAoETSs3y+i3DKCN0jkD1qB1e4ax5hXP4bFBDswquw
-	 MOXh0F1qInh1jfLZHqQru3l1mNyF+uOV8NfLtlmp4xt3ZdsfHgZKNQvQ+q8TRZidyeJBh
-	 VbhfdXXMIrPttfi4rpo8rCnLYv+D1fhSFI/9sCHO49bTKokcNYvXiQgYEsMuUvgX4YQ==
+	bh=Hj8fjFR6L24KR7D+EItUxj7bcAn0AsBzP+bH3ewpKDQ=;
+	b=pNJL8tngm5/CdQjuBXZ6P6jBAWJaEsHbrdBTYW9OCCMkHmjKxcUCRuvB1i/ItV5q0tvx
+	 ETaWDdvGHw7UL9vWIQibQ14ZWi4nruyQdLqAo3p6hcb9sD7/bNTCq1QYch8qH3bwNong6
+	 Y2IJ7Q/uvrOoEwDDc6O6wrbTpC2pDAsjOZIEkSSK+5g9lOFWMvUW1jlJpwI/E0Ngy8ljP
+	 BAFXLrGrMA2T9jbcIwdoJ/YSGlI4ld4jPGIab6Kbq9pZUrrl7Pcdl9HmTP08K+7XEWk7L
+	 bS0hfbS5/ua87wMX8/M1ZhwIDXaWs0Rtlqnz/RuLuNkGPxKn49BdNkPjcPAUVq288aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHWDBX4L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQKk60Ln;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DA6606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 14:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB45B606A32E;
+	Sun, 13 Dec 2026 14:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHWDBX4L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4E7B1F01565;
-	Sun, 13 Dec 2026 14:22:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQKk60Ln
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639711F01565;
+	Sun, 13 Dec 2026 14:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797171774;
-	bh=ZX7wXVrpRJgmplTJVRfEYx7w1WBygXPPFu5VW8wG00o=;
+	s=k20260515; t=1797171781;
+	bh=Hj8fjFR6L24KR7D+EItUxj7bcAn0AsBzP+bH3ewpKDQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WHWDBX4LRcCEwiW88G5mh0PLo581w5RinLHUra6NQnzfuWxYu01X+7wUBea8CMz3E
-	 tLVgzlkKeZNN6GuNp0/AOlf35rQ44NKxRAok+yS+eYo9AUNCh3IjW2BlhwAcPRDiIS
-	 xCx6Ap/F2u5cmrB7sr6WjL096v4eS/aJJNRlbDXQHjOOVmlODPTYqQ3VYqINwRWcZK
-	 szrM6nmXiS2pjxNZkpAr3ETSOSLW2UE94lQXr9cbOy0U8oieXBKrPxadIW7jpWsiQa
-	 vD7S7uJnWDXQrrZulfS+mpm8npoknPGfe4pzTvj3mvco6WZJI6Y4V0Y2CDHolctOD0
-	 EqNI2hGi/kfdg==
-Subject: Re: [PATCH net v2 2/2] seg6: drop the packet if no outer source
- address is available
+	b=bQKk60LnAQvedPlgMh6oc5yJgX7QeriR+pQ1pWVZ0Zy4WTLeT9B3M71Wxd0c20C37
+	 TD6lmITXwNn5NCywtYjH5/aPjLZVmUWAsLpHRdRwhfNeGDKUdNDbiFizebiKfWnQtb
+	 zl2qbKkpA7kTHkj7SJ98gfJ4bKN0dp3IFMmYpVX6QhcbPy99gTiNcHSctLVHi5Ris0
+	 llNU0k1ivx17ZHTcIW17JFJwULHoHH96+QnT+VbC3L6wjlcGRciv+9qkKmf9uxMaM2
+	 ka9iCWzS4YhiWitzMQbwII28qxw87qgP0S+A71k30F3GhImGbO1PVdup7c+2FEmPih
+	 AwVYUOTvrNLXw==
+Subject:
+ Re: [PATCH net v2 2/3] virtio_net: restore the VLAN filter table on resume
 From: netdev-bot+sashiko@kernel.org
-To: justin.iurman@gmail.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrea.mayer@uniroma2.it, liuhangbin@kylinos.cn
-Date: Sun, 13 Dec 2026 14:22:53 +0000
-Message-ID: <179717177325.3136.6790234612919361182@kernel.org>
-In-Reply-To: <20261212135354.6310-3-justin.iurman@gmail.com>
-References: <20261212135354.6310-3-justin.iurman@gmail.com>
+To: yanhaishuang@cmss.chinamobile.com
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 14:22:59 +0000
+Message-ID: <179717177978.3136.7142241138654896973@kernel.org>
+In-Reply-To: <20261212140643.47640-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261212140643.47640-3-yanhaishuang@cmss.chinamobile.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,103 +78,139 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says the BPF callers get the error back
-  without the packet being dropped, "which is why the skb must be left…
+- [Medium] virtio_net: vlan_get_rx_ctag_filter_info() skips restore
+  without 8021q.ko
+- [Low] The commit message for "virtio_net: restore the VLAN filter table
+  on resume" makes a side claim that does not hold.
 
 --
 
-seg6: drop the packet if no outer source address is available
+virtio_net: restore the VLAN filter table on resume
 
-With this change, set_tun_src() returns the error from ipv6_dev_get_saddr()
-instead of ignoring it. Source address selection in __seg6_do_srh_encap()
-and seg6_do_srh_encap_red() now happens before skb_cow_head() and
-skb_push(). On failure the packet is dropped, or the error goes back to
-the BPF caller, so it is no longer sent with stale saddr bytes.
+This patch makes virtnet_restore_up() push the 802.1Q VLAN IDs back to
+the device with vlan_get_rx_ctag_filter_info() after resume. The device
+reset during suspend clears its VLAN filter table. The patch also moves
+netif_device_attach() inside the RTNL section so the push sees
+netif_device_present().
 
->     Select the source address before skb_cow_head() and skb_push(), and
->     return the error before touching the skb. The lwtunnel and seg6local
->     callers then drop the packet. The BPF callers (bpf_lwt_push_encap() with
->     BPF_LWT_ENCAP_SEG6, and bpf_lwt_seg6_action() with End.B6.Encaps) do
->     not drop it but return the error to the program, which is why the skb
->     must be left untouched on failure.
+> Push the 802.1Q VLAN IDs again with vlan_get_rx_ctag_filter_info().
+> It needs the device present, so attach it before dropping RTNL; this
+> also stops a VLAN deleted right after resume from staying in the table.
 
-> diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
-> index 3bc47c5614ff4..b00e99c8457ac 100644
-> --- a/net/ipv6/seg6_iptunnel.c
-> +++ b/net/ipv6/seg6_iptunnel.c
+[Severity: Low]
 
-[ ... ]
+Is the last part of this paragraph accurate? The first paragraph says the
+reset empties the device's VLAN filter table. If so, how can a deleted VLAN
+stay in that table?
 
-> @@ -164,8 +167,14 @@ static int __seg6_do_srh_encap(struct sk_buff *skb, struct ipv6_sr_hdr *osrh,
->  	struct ipv6hdr *hdr, *inner_hdr;
->  	struct ipv6_sr_hdr *isrh;
->  	int hdrlen, tot_len, err;
-> +	struct in6_addr saddr;
->  	__be32 flowlabel;
->  
-> +	err = set_tun_src(net, dev, &osrh->segments[osrh->first_segment],
-> +			  &saddr, route_tunsrc);
-> +	if (unlikely(err))
-> +		return err;
-> +
+A delete goes through vlan_vid_del()->__vlan_vid_del(). That function
+removes the VID from vid_list even when the kill fails with -ENODEV because
+the device is not present yet:
 
-[Severity: Medium]
-Is the skb really untouched for the BPF callers when this returns? In
-bpf_push_seg6_encap() in net/core/filter.c, the BPF_LWT_ENCAP_SEG6 case
-has already changed the skb before it calls seg6_do_srh_encap():
-
-net/core/filter.c:bpf_push_seg6_encap() {
+net/8021q/vlan_core.c:__vlan_vid_del() {
     ...
-	case BPF_LWT_ENCAP_SEG6:
-		skb_reset_inner_headers(skb);
-		skb->encapsulation = 1;
-		err = seg6_do_srh_encap(skb, srh, IPPROTO_IPV6);
-		break;
-    ...
-	bpf_compute_data_pointers(skb);
-	if (err)
-		return err;
+	err = vlan_kill_rx_filter_info(dev, proto, vid);
+	if (err && dev->reg_state != NETREG_UNREGISTERING)
+		netdev_warn(dev, "failed to kill vid %04x/%d\n", proto, vid);
+
+	list_del(&vid_info->list);
     ...
 }
 
-Neither change is undone on the new -EADDRNOTAVAIL path. The error then
-goes back to the program through bpf_lwt_push_encap() and through
-bpf_lwt_seg6_action() with End.B6.Encaps.
+With the old ordering (rtnl_unlock() and then netif_device_attach()), a
+delete in that window finds a table that is already empty, and nothing
+pushes the VIDs back.
 
-If the program ignores the error and returns BPF_OK, run_lwt_bpf() in
-net/core/lwt_bpf.c just breaks out and forwarding continues. The packet
-is a plain IPv6 packet, but it carries skb->encapsulation = 1 and inner
-header offsets reset to the outer ones.
+The push could also go after unlock, attach and re-taking RTNL. In that
+case a delete before the attach removes the VID from vid_list, so the VID
+is never pushed. A delete after the attach reaches a device that is
+present. Neither case leaves a stale entry.
 
-Before this patch, that configuration (no route tunsrc, no netns tunsrc,
-no usable source address) produced a fully encapsulated packet with a
-bad saddr. Now every packet in that configuration ends up in this
-half-modified state. Before, only the rare skb_cow_head() failure did.
+The reordering seems to matter for adds instead. vlan_add_rx_filter_info()
+returns -ENODEV when the device is not present:
 
-Should bpf_push_seg6_encap() restore these fields on error? Or should the
-commit message describe the guarantee more narrowly?
+	if (netif_device_present(dev))
+		return dev->netdev_ops->ndo_vlan_rx_add_vid(dev, proto, vid);
+	else
+		return -ENODEV;
 
-There is also an older gap that weakens the same rationale. In both
-__seg6_do_srh_encap() and seg6_do_srh_encap_red(), a seg6_push_hmac()
-failure still returns after skb_push(), with the outer IPv6 header and
-SRH already written:
+With the old unlock-to-attach window, a VLAN added right after resume could
+fail. The patch closes that window by keeping the attach under RTNL.
 
-#ifdef CONFIG_IPV6_SEG6_HMAC
-	if (sr_has_hmac(isrh)) {
-		err = seg6_push_hmac(net, &hdr->saddr, isrh);
-		if (unlikely(err))
-			return err;
-	}
-#endif
-
-One example is a BPF-supplied SRH with the HMAC flag set and an unknown
-key id.
-
->  	hdrlen = (osrh->hdrlen + 1) << 3;
->  	tot_len = hdrlen + sizeof(*hdr);
->  
+This patch is tagged for stable. Could the commit message describe the
+add-side race instead? The next patch in the series ("virtio_net: keep the
+XDP program across suspend") keeps the same attach, push and unlock order,
+so this rationale is not corrected later in the series.
 
 [ ... ]
 
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -5826,16 +5826,23 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>  
+>  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+>  
+> -	if (netif_running(vi->dev))
+> +	if (netif_running(vi->dev)) {
+>  		err = virtnet_open(vi->dev);
+> -	rtnl_unlock();
+> -	if (err)
+> -		goto err_destroy_pools;
+> +		if (err) {
+> +			rtnl_unlock();
+> +			goto err_destroy_pools;
+> +		}
+> +	}
+>  
+>  	netif_tx_lock_bh(vi->dev);
+>  	netif_device_attach(vi->dev);
+>  	netif_tx_unlock_bh(vi->dev);
+>  
+> +	/* Needs netif_device_present(), so do it after attaching */
+> +	if (vlan_get_rx_ctag_filter_info(vi->dev))
+> +		netdev_warn(vi->dev, "Failed to restore VLAN filters\n");
+> +	rtnl_unlock();
+> +
+>  	enable_rx_mode_work(vi);
+>  	return 0;
+>  
+
+[Severity: Medium]
+Does this restore anything when 8021q is built as a module and is not
+loaded?
+
+vlan_get_rx_ctag_filter_info() only sends NETDEV_CVLAN_FILTER_PUSH_INFO
+down the netdevice notifier chain. The only handler for that event is
+vlan_device_event() in net/8021q/vlan.c, which calls
+vlan_filter_push_vids(). vlan_notifier_block is registered in
+vlan_proto_init(), so the handler only exists while 8021q.ko is loaded.
+
+With CONFIG_VLAN_8021Q=m, vlan_core.o is still built into vmlinux, and
+that is where vlan_vid_add() lives. A VLAN-filtering bridge calls
+vlan_vid_add() from __vlan_vid_add() in net/bridge/br_vlan.c, and DSA
+and HSR do the same. Those VIDs land in dev->vlan_info->vid_list and
+are programmed through virtnet_vlan_rx_add_vid() without 8021q.ko ever
+being loaded. The module can also be unloaded after the last 802.1Q
+VLAN netdev goes away while a bridge port still holds VIDs.
+
+In that setup nothing handles the event, call_netdevice_notifiers()
+returns NOTIFY_DONE and notifier_to_errno() turns that into 0.
+virtnet_restore_up() then returns success without the netdev_warn(),
+and the device's filter table stays empty after the reset. Tagged
+traffic on a VLAN-filtering bridge port is still dropped once
+promiscuous mode is off, which is the symptom this patch sets out to
+fix, and nothing is logged.
+
+The QEMU test in the commit message presumably used a VLAN netdev on
+eth0, which pulls in 8021q.ko, so it would not show this.
+
+Should the replay avoid depending on the 8021q notifier? For example,
+virtio_net could record the VIDs passed to virtnet_vlan_rx_add_vid()
+and virtnet_vlan_rx_kill_vid() and replay them here, or vlan_core.c
+could provide a built-in helper that pushes dev->vlan_info directly.
+Would one of those work for you? The next patch in the series keeps
+this call unchanged, so the gap is not closed later either.
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212135354.6310-1-justin.iurman%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212140643.47640-1-yanhaishuang%40cmss.chinamobile.com
