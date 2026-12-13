@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797163631;
-	b=mkpj6Ilqmz7H6+AVZPJpYD+Xyo3KElR7fC8JcvovfRsel9goqvOQSfP7Lb6iRCMFlPjn
-	 bz6QqLcnk11eybSp5wfACukBWa8nxZRLTK2OV9lVfQGftdIOIBRUDxn3Wq6UyoCWNku3N
-	 cK8yg7fYuzn19duc/3dE7KMoVZYd5rWugZkytRrOW1QowoUQ6KD22rbgTP8z2hgmSQLa0
-	 C35DZDmHGFnBR1Oty3olljkrExFEA0YsUl9EnnLU09mtPTbGFmJleXHZymCpMEbdwfytA
-	 ofoMhdmMcOLa+FTMNIuoa5RwQJxzVU/a+mPmuwpyXZdTjpCD+YPy2dNM4ofe7hPbnQQ==
+	t=1797164086;
+	b=zcKuyxaYb/L+Ba65W73qtyE7fxra6ovSp9D4s0P2apXj2IePijVEz9VRqriX3CDnef1J
+	 cXXQR4u1L0EuV6n/dgbCZpy7xrjnJZyQDEzHpEUID5vMMNEeSttEOF5HqYF+RQeeM23TA
+	 l4nv7m884RUePmQno6w0M48P9f9h1nSnqqvp+lIc8eC2WzKT9CFCoCr/Fw1rV9Yh/xC1R
+	 vf92tFzrE/Wnnn4ZPigNoBnfFD59ax7OpoCjJhzNM3Wupf9/ug5oMLTbDTkDGdkKk2MI4
+	 eBOwdu9X/oUTQergAqj5tG3MEwznMQtW9jeEfkeAefTdQpXjn2tw20JEfTjUbbhEYrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163631;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZgZXxEa9mJNU2lTXHKCtbocLwdXcyF39s7VlT0zSaTI=;
-	b=br2HvSUfCqgpv3lrYTKhIVFtw8ZFfsfgsOc4chTthG1EgFTZ+jutLpKQEUvWnk3y7bjJ
-	 6YHOTEFqElnwiowbpeim5htY5x8nSYAOXpVINwpJNhPZ+E8CS1PF7LjkC0NsP08lvvtm6
-	 b8lJ9502wCJ6H+OQ8kF800Vx8vxjFOVMMwXw1e0f6QBm7HdNEjgFwwTqRJ71ShSlh1zuq
-	 fXWn3mUIDo9GdEcFH3wBbOIgXWoXz2qTMHiSLsWPHW/jQdy6nhvdxYStvUVZZiBYmVp0v
-	 kbkkuauUnWm9+hU9ZgSgVY0XzbJX+stFBkQSndJ1EzNaAotywNHk0oQGEiTshIWp5GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164086;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=NuP7CzREj/6K/izCDXAqwFYvfrOHyxJfz0MhuqEcBE8=;
+	b=phtQJlDoqUWgEXzB30obI2P5A1LXShZVcB27hwA35KXG8FtwRWVwS6EwLv5BjqdZN7aA
+	 WxMSysXi3iUslxYhasJJ5UFRniVB6zaNP9FChwrIBHEQAiPtFqNBZUOU4gNa5+ReSNH6l
+	 +hFsF/Aty+IxTy/j3xUfURZ2tD1GlKlCaEBmX4mrqibAu9T3o/m3MSaa2CKNpCKjPNMEN
+	 AVzsqnA+bHMvyhSvilk2/LgVatytXsfh14JPvO6wTC6Rji/nlDO0oe5+qYi74fP3o3GIG
+	 dZ3X/lx5oHOcwGL99a25hadrt3ZWPpH2ORVESeE4p23AjoVlN04UEyChxP9TvQ10Yeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=yAaouocY;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFl0JDy4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA749606A32E
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 12:07:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA749606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61841606A338;
+	Sun, 13 Dec 2026 12:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=yAaouocY
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94a7cf5badbso324407885a.1
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:07:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797163630; x=1797768430; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZgZXxEa9mJNU2lTXHKCtbocLwdXcyF39s7VlT0zSaTI=;
-        b=yAaouocYppWlHNhMc9wcqL7SfjDqsWTshGDCJX6AqoxDLS1aIvX3fkW5TAHz3xbU2S
-         YXBLOzQeB0xYQMYaxwVt/dOE7kQaVP4ct+bw1BusUbKVrBvxepK9Qd3kdb98/opEotly
-         PIIIJwjGzWt6Yr2RAYgPOEDeHGwovz5KKondw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797163630; x=1797768430;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZgZXxEa9mJNU2lTXHKCtbocLwdXcyF39s7VlT0zSaTI=;
-        b=Kb6QhuUyG6+hBz2I3bwMd25fqtIsNTMMAH8MldQCTmcK3vCOjwWu7ZcxAHYR4B8VMQ
-         ZJ6vZbiFrfKQT/uPhVWJGrSGQCvAV02HYpxskpc0eeQRQae5eApbKMBfEF7+52JTiFRK
-         Qhh03bE5BWoiGLuYL62xLIx7UXX9shTeF3Xz2tGHIg1/DY6l8L4ET1/f3kBmZnWXuHVr
-         FPTBk3BOw0ZUddJhslkd/lxZ8KzxLGFVnmLKzNlgPbGc0Nbvmtb5od/Md2SLfrg1+eOI
-         5w9cfgwp21mXXtFFvrVqqOcIiXiTUiOdq+tKmGbEXHV25JN8B7aHd5uPdq+0AU75q7+D
-         xm1A==
-X-Gm-Message-State: APuU4Z8Sno/lQ0H4G4f9K63VNZ+mJsApFNW+ZDryYqRdI+TMy62fw+hC
-	rpAwewYykFtEfC8s4BSVgdY8kvfeH3ugBg9eVQq5qOwpLmEsQzWW7Wy0eaFKPku+BT/wWNlmVsO
-	+UAgMag==
-X-Gm-Gg: AZFdTZe7u7ccqPj+a+8m8GfV5R7gmQ6g8bV51crCQOw8L1otvWsLJW/NU9UetFcylNS
-	Ox1oz/JYq08LyDEhp1/0Y6ScvYJruBOp5hq8gAry803jOTKaTMSVj5Ur8ur5mSJxI4ach8e4eMO
-	Y8B5pIBLk55exAV1wN2YIcy9JF/326v8EghjmQ+j/xlw/FsSQZtW5bCIL7gMoOdaBzyfw7s0+DF
-	SPoFdqc25hyEECxMI1pePDm4K+1OHJrmvKUqS4Tcyiews0PUeSPPhuZe764dhRaUwcdgJXY7Cp1
-	8suwbCNayTeupPMKnVimPLRKPA09cCMXm3VnwWxm4k9XHFYwfekt3zp4nWv7acLtQfuh46qr3Cl
-	9AyDnDdSaCzJhnxIb4OnPW77l6ELLSPuc/Z+1SZOzy5uijXYKU0GhwonZ/uGIaD7E4TQtQSwnZJ
-	nSz/D+cCExkCqyZDICqnqBWXbXnO4T9lV3fClCCp+HD7OnYtVCg5qVYSA6hUvBA5sNTP3msiyoK
-	NjXeutCrYpB0+9Ld8xXshp8V/ULpPD2GpZegC2WacsBUeJdSS0vpfihqSOmv/A4xrUF+Zmepjy2
-	70yIS970D+VQI/LDB7XjBWmGWGeyOaTCAsu2vhIQMjB33HMhRstJWcNysaTbRV4AMSrOla9C6Ip
-	9bSz4BXg9o5lr+T5WgvnvecMBkpJvyO7jJLHXxwhG5ggdeXZFrpvuIfiTmxEBdGH0Ul3xfgMuvR
-	COw7Do0oNW/JiOK/5i9JacMJB9JdYwY4CQLzZpZh2wIdR7QgwvQvWcfNZnRAXkFHE=
-X-Received: by 2002:a05:620a:1a18:b0:93e:618f:8127 with SMTP id af79cd13be357-94af85aff05mr795039585a.8.1797163629770;
-        Sun, 13 Dec 2026 04:07:09 -0800 (PST)
-Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm139727685a.23.2026.12.13.04.07.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:07:07 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-kselftest@vger.kernel.org,
-	Shuah Khan <shuah@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [RFC PATCH net-next 2/2] selftests: netdevsim: exercise the modelled transmit ring
-Date: Sun, 13 Dec 2026 07:06:44 -0500
-Message-ID: <netdevsim_tx_ring_model.v1.r0.20261213064947-2@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <netdevsim_tx_ring_model.v1.r0.20261213064947@mojatatu.com>
-References: <netdevsim_tx_ring_model.v1.r0.20261213064947@mojatatu.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFl0JDy4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308BB1F01565;
+	Sun, 13 Dec 2026 12:14:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797164086;
+	bh=NuP7CzREj/6K/izCDXAqwFYvfrOHyxJfz0MhuqEcBE8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=cFl0JDy4n4kVlNFNKbYHMiayp35n55LvQeoPuHyxaq4Mu/cqsjgSXcNZ/31jSSBeQ
+	 i3geVLKkxE0aBhic3gzI9JCMOiAiEHuk9bMRaiHm2x3YbPX65qg5syo3ZwJS8eNihx
+	 Q/AaSfmTVoQM6fPjzeZQ27rLCMlUUou3U8xbRO0UDjbX315PiMEoxMNpImiBNdz4tp
+	 bvL/JblmouNzSSODxVclfG/fZxlup5YmdD3kpJv9khSD4xDe0tau+cfm9/PNzf8VDD
+	 rc5FqYYf3ogm2FZparcwmUVbBtQpkb4/KViXvwCBTOb6KQ5J3W81nLC1FfuUS9UVAU
+	 Qr+4YGx/uPDDw==
+Subject:
+ Re: [PATCH net-next v12 2/3] net: cortina: Add CS7542 CPU network datapath
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 12:14:44 +0000
+Message-ID: <179716408472.3136.12633189590917005736@kernel.org>
+In-Reply-To: <20261209-b4-cs7542-ethernet-v12-2-388c22942101@gmail.com>
+References: <20261209-b4-cs7542-ethernet-v12-2-388c22942101@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,161 +66,494 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Fill a small ring and check that the queue stops and the qdisc holds the
-excess, drive completions and check that the qdisc drains, then force
-NETDEV_TX_BUSY and check that the skb is requeued rather than dropped and
-is delivered once the ring drains.
+Thank you for your contribution! Sashiko AI review found 13 potential
+issue(s) to consider.
 
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
- .../selftests/drivers/net/netdevsim/Makefile  |   1 +
- .../drivers/net/netdevsim/tx-ring.sh          | 123 ++++++++++++++++++
- 2 files changed, 124 insertions(+)
- create mode 100755 tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
+Critical: 0 · High: 0 · Medium: 4 · Low: 9
 
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/Makefile b/tools/testing/selftests/drivers/net/netdevsim/Makefile
-index bb90fe89d9a1..4b77a2adf669 100644
---- a/tools/testing/selftests/drivers/net/netdevsim/Makefile
-+++ b/tools/testing/selftests/drivers/net/netdevsim/Makefile
-@@ -15,6 +15,7 @@ TEST_PROGS := \
- 	peer.sh \
- 	psample.sh \
- 	tc-mq-visibility.sh \
-+	tx-ring.sh \
- 	udp_tunnel_nic.sh \
- # end of TEST_PROGS
- 
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
-new file mode 100755
-index 000000000000..2dc8ecbc7382
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
-@@ -0,0 +1,123 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Exercise netdevsim's modelled transmit ring: the queue stops when the
-+# modelled ring is full, the qdisc holds the excess, an explicitly written
-+# completion drains it, and a forced NETDEV_TX_BUSY is requeued (not dropped)
-+# and delivered later.
-+
-+source "$(dirname "$0")/../../../net/lib.sh"
-+
-+NETDEVSIM_PATH=/sys/bus/netdevsim
-+DEBUGFS_PATH=/sys/kernel/debug/netdevsim
-+DEV1_ID=$((256 + RANDOM % 256))
-+DEV2_ID=$((512 + RANDOM % 256))
-+DEV1=""
-+DEV2=""
-+RING=8
-+
-+modprobe netdevsim 2>/dev/null || true
-+
-+cleanup()
-+{
-+	[ -n "$DEV1" ] && tc qdisc del dev "$DEV1" root 2>/dev/null
-+	echo "$DEV1_ID" > "$NETDEVSIM_PATH/del_device" 2>/dev/null
-+	echo "$DEV2_ID" > "$NETDEVSIM_PATH/del_device" 2>/dev/null
-+}
-+trap cleanup EXIT
-+
-+qlen()
-+{
-+	tc -s qdisc show dev "$DEV1" | sed -n 's/.* backlog [0-9]*b \([0-9]*\)p.*/\1/p'
-+}
-+
-+send()
-+{
-+	local n=${1:-1}
-+	local i
-+
-+	for ((i = 0; i < n; i++)); do
-+		echo x > /dev/udp/10.10.0.2/9
-+	done
-+}
-+
-+drain()
-+{
-+	local i
-+
-+	for ((i = 0; i < 64; i++)); do
-+		[ "$(qlen)" -eq 0 ] && return 0
-+		echo "$RING" > "$DEBUGFS_PATH/netdevsim$DEV1_ID/ports/0/tx_complete"
-+		sleep 0.02
-+	done
-+
-+	[ "$(qlen)" -eq 0 ]
-+}
-+
-+port_name()
-+{
-+	local id=$1
-+	local name
-+	local i
-+
-+	# udev renames a new netdevsim port; the sysfs directory follows, so
-+	# wait for a name that actually exists under /sys/class/net.
-+	for ((i = 0; i < 20; i++)); do
-+		name=$(ls "$NETDEVSIM_PATH/devices/netdevsim$id/net/" 2>/dev/null | head -1)
-+		[ -n "$name" ] && [ -e "/sys/class/net/$name" ] && {
-+			echo "$name"
-+			return 0
-+		}
-+		sleep 0.1
-+	done
-+
-+	return 1
-+}
-+
-+echo "$DEV1_ID" > "$NETDEVSIM_PATH/new_device"
-+echo "$DEV2_ID" > "$NETDEVSIM_PATH/new_device"
-+check_err $? "failed to create the netdevsim devices"
-+
-+DEV1=$(port_name "$DEV1_ID")
-+DEV2=$(port_name "$DEV2_ID")
-+check_err $? "failed to find the netdevsim ports"
-+
-+exec {NETNS}</proc/self/ns/net
-+IF1=$(cat /sys/class/net/"$DEV1"/ifindex)
-+IF2=$(cat /sys/class/net/"$DEV2"/ifindex)
-+echo "$NETNS:$IF1 $NETNS:$IF2" > "$NETDEVSIM_PATH/link_device"
-+check_err $? "failed to link the netdevsim devices"
-+
-+ip link set dev "$DEV1" up
-+ip link set dev "$DEV2" up
-+ip addr add 10.10.0.1/24 dev "$DEV1"
-+ip neigh add 10.10.0.2 lladdr 02:11:22:33:44:55 dev "$DEV1" nud permanent
-+
-+tc qdisc add dev "$DEV1" root fq_codel limit 1000
-+check_err $? "failed to install the qdisc"
-+
-+ethtool -G "$DEV1" tx "$RING"
-+check_err $? "failed to set the tx ring size"
-+
-+# Fill the ring: the queue stops and the qdisc parks the excess.
-+send $((RING * 4))
-+sleep 0.2
-+[ "$(qlen)" -gt 0 ]
-+check_err $? "the qdisc parked nothing with a full ring"
-+
-+# Completions free slots; the qdisc drains as they appear.
-+drain
-+check_err $? "the ring did not drain after the completions"
-+
-+# A forced busy return leaves the skb to the qdisc, which requeues it.
-+echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/ports/0/tx_busy"
-+send 1
-+sleep 0.2
-+[ "$(qlen)" -ge 1 ]
-+check_err $? "a forced NETDEV_TX_BUSY did not requeue the skb"
-+
-+echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/ports/0/tx_busy"
-+drain
-+check_err $? "the requeued skb did not drain"
-+
-+exit "$EXIT_STATUS"
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] RX PAUSE works around phylink's capability model, and whether
+  it is enabled depends on an unrelated DT property.
+- [Medium] Wrapped RX descriptors are never reassembled.
+- [Medium] In cs_ne_rx_packet(), the structural checks that return false
+  run before the XR_ERROR check.
+- [Medium] On remove/shutdown, cs_ne_hw_cleanup() sets
+  NI_CPUXRAM_PKT_DIS, writes 0 to DMA_LSO_TXQ_CONTROL and…
+- [Low] One out-of-range TX completion pointer permanently shuts down
+  networking on all three GMACs and pins every in-flight TX skb and DMA…
+- [Low] The driver has no hardware address filtering and never programs
+  the netdev MAC address.
+- [Low] The driver does not respect the hardware rule stated in the
+  binding.
+- [Low] The binding example includes <dt-
+  bindings/reset/cortina,cs7542-reset.h> and uses CS7542_RESET_NI ...…
+- [Low] cs_ne_qm_init_cfg() writes FIELD_PREP(QM_MTU, (ETH_DATA_LEN +
+  ETH_HLEN) & 0xff) into the 8-bit QM_MTU field (GENMASK(15, 8)).
+- [Low] The header comment on cs_ne_rx_cleanup() says 'Probe errors run
+  before any RX address is published to hardware.' The function is also…
+- [Low] Two fields of the same register, NI_CPUXRAM_CFG, are defined with
+  overlapping masks: NI_CPUXRAM_PKT_DIS_MASK = GENMASK(10, 0) (line 108)…
+- [Low] cs752x_fe_init() reads FE_STS_GLBL once.
+- [Low] cs_ne_probe() deasserts the engine resets and immediately
+  accesses the NI, QM, DMA, FE, TM, SCH and XRAM registers.
+
+--
+
+net: cortina: Add CS7542 CPU network datapath
+
+This adds a driver for the three-GMAC Cortina CS7542 network engine. It
+uses phylink, per-port NAPI RX from XRAM descriptor rings, and one shared
+coherent TX ring that is reaped from NAPI and from an hrtimer. The FE, QM,
+SCH, TM and DMA blocks are set up so that traffic from each GE port is
+steered to a CPU VOQ.
+
+Link: https://lore.kernel.org/all/sashiko-outbox-251080@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-257300@kernel.org/
+
+> diff --git a/drivers/net/ethernet/cortina/cs752x_fe.c b/drivers/net/ethernet/cortina/cs752x_fe.c
+> new file mode 100644
+> index 0000000000000..c7bb549fe6572
+> --- /dev/null
+> +++ b/drivers/net/ethernet/cortina/cs752x_fe.c
+
+[ ... ]
+
+> +int cs752x_fe_init(struct device *dev, void __iomem *fe)
+> +{
+> +	unsigned int i;
+> +	u32 val;
+> +	int ret;
+> +
+> +	val = readl(fe + FETOP_FE_STS_GLBL);
+> +	if (!(val & FE_STS_GLBL_MEM_INIT_DONE))
+> +		dev_dbg(dev, "FE_STS_GLBL mem_init_done not set: 0x%08x\n",
+> +			val);
+> +
+
+[Severity: Low]
+Should cs752x_fe_init() poll FE_STS_GLBL_MEM_INIT_DONE with a timeout here,
+rather than only logging at debug level?
+
+Every other block in this patch polls its init-done bit and fails probe on
+timeout: QM_INIT_DONE, SCH_STATUS_SCH_MEM_INIT_DONE, the TM BM/POL/PM bits
+and the FE hash init.
+
+If the FE memory-init walk is still running, the table flush and the writes
+that follow could be lost. That covers the LPB, VOQPOL, FWDRSLT, SDB and
+CLASS entries that steer GE traffic to the CPU VOQs. Could RX then get no
+traffic, or misrouted traffic, with nothing reported?
+
+> +	for (i = 0; i < ARRAY_SIZE(fe_flush_tables); i++) {
+> +		ret = fe_table_flush(dev, fe, fe_flush_tables[i]);
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/cortina/cs752x_ne.c b/drivers/net/ethernet/cortina/cs752x_ne.c
+> new file mode 100644
+> index 0000000000000..1e829e4769caf
+> --- /dev/null
+> +++ b/drivers/net/ethernet/cortina/cs752x_ne.c
+
+[ ... ]
+
+> +#define NI_CPUXRAM_CFG			0x1d8
+> +#define   NI_CPUXRAM_PKT_DIS_MASK	GENMASK(10, 0)
+> +#define   NI_CPUXRAM_PTR_TOGGLE		GENMASK(9, 0)
+
+[Severity: Low]
+Can both of these definitions be right? They overlap in the same
+NI_CPUXRAM_CFG register.
+
+cs_ne_xram_init() clears bits 10:0 as "packet enable", then pulses bits 9:0
+as a pointer toggle:
+
+    ni_rmw(ne, NI_CPUXRAM_CFG, NI_CPUXRAM_PKT_DIS_MASK, 0);
+    ni_rmw(ne, NI_CPUXRAM_CFG, NI_CPUXRAM_PTR_TOGGLE, NI_CPUXRAM_PTR_TOGGLE);
+    ni_rmw(ne, NI_CPUXRAM_CFG, NI_CPUXRAM_PTR_TOGGLE, 0);
+
+cs_ne_hw_cleanup() sets bits 10:0 as "packet disable" before it asserts the
+resets.
+
+There are 9 RX and 2 TX XRAM instances, which would fit an 11-bit
+per-instance disable field. If that is the real layout, the toggle is just a
+short disable/enable of RX0-8 and TX0.
+
+If bits 9:0 really are pointer toggles, does the teardown write toggle
+pointers instead of stopping packet writes?
+
+[ ... ]
+
+> +static int cs_ne_qm_init_cfg(struct cs_ne *ne)
+> +{
+> +	u32 val;
+> +
+> +	val = FIELD_PREP(QM_MAX_PKT_LEN, CS_NE_MAX_PKT_LEN) |
+> +	      FIELD_PREP(QM_MTU, (ETH_DATA_LEN + ETH_HLEN) & 0xff) |
+> +	      FIELD_PREP(QM_EGRESS_FC_INT_THRESHOLD, 1);
+
+[Severity: Low]
+What value is intended for QM_MTU? ETH_DATA_LEN + ETH_HLEN is 1514 (0x5ea),
+so the 8-bit field GENMASK(15, 8) gets 0xea, which is 234.
+
+The & 0xff gets past the FIELD_PREP() compile-time range check by dropping
+the high bits. The result matches neither the standard frame size nor the
+advertised jumbo limits: max_mtu is 8988, and QM_MAX_PKT_LEN and
+NI_MAX_PKT_SIZE are 9022.
+
+If the field uses some other unit, should the value be computed in that
+unit?
+
+> +	qm_wr(ne, QM_CONFIG_0, val);
+
+[ ... ]
+
+> +/* Probe errors run before any RX address is published to hardware. */
+> +static void cs_ne_rx_cleanup(void *data)
+> +{
+> +	struct cs_ne_rx_buf *buf;
+> +	struct cs_ne *ne = data;
+> +	unsigned long index;
+> +
+> +	cs_ne_rx_cancel_retry(ne);
+> +	xa_for_each(&ne->rx_buffers, index, buf) {
+> +		/* A verified held reset revokes every hardware buffer reference. */
+> +		if (!ne->dma_quiesced && WARN_ON_ONCE(buf->state != CS_NE_RX_PENDING))
+> +			continue;
+
+[Severity: Low]
+This isn't a bug, but the header comment doesn't look accurate.
+cs_ne_rx_cleanup() is also called from cs_ne_hw_cleanup() on remove and
+shutdown. By then probe has set hw_active, cleared rx_stopping and pushed
+buffers into the QM FIFO.
+
+Those buffers are in CS_NE_RX_HW, and freeing them is only safe because of
+the dma_quiesced check. Could the comment describe both callers?
+
+[ ... ]
+
+> +static void cs_ne_tx_complete(struct cs_ne *ne, struct sk_buff_head *completed)
+> +{
+> +	struct cs_ne_txq *txq = &ne->txq;
+> +	struct cs_ne_tx_buf *buf;
+> +	u16 tail = txq->tail;
+> +	u32 rptr;
+> +	int i;
+> +
+> +	if (txq->fault)
+> +		return;
+> +	rptr = readl(ne->dma + DMA_LSO_TXQ_RPTR(0)) & DMA_PTR_MASK;
+> +	/* Never consume unsubmitted descriptors or loop past the ring boundary. */
+> +	if (rptr >= CS_NE_TX_DESC_NUM ||
+> +	    ((rptr - tail) & (CS_NE_TX_DESC_NUM - 1)) >
+> +	    ((txq->head - tail) & (CS_NE_TX_DESC_NUM - 1))) {
+> +		WRITE_ONCE(txq->fault, true);
+> +		cs_ne_tx_stop_all(ne);
+> +		dev_err_ratelimited(ne->dev, "invalid TX completion pointer %#x\n", rptr);
+> +		return;
+> +	}
+
+[Severity: Low]
+Is there any way to recover once txq->fault is set? Nothing ever clears it.
+
+After one out-of-range RPTR read:
+
+- every later cs_ne_tx_complete() returns at the top
+- cs_ne_tx_arm_timer() no longer rearms
+- cs_ne_start_xmit() returns NETDEV_TX_BUSY
+- cs_ne_open() fails:
+
+    if (READ_ONCE(ne->txq.fault))
+        return -EIO;
+
+All three GMACs stop, and ifdown/ifup cannot bring them back.
+
+The in-flight skbs, their socket memory charges and their DMA mappings stay
+held until cs_ne_hw_cleanup() runs at unbind or shutdown. If the reset
+assertion there fails (dma_pinned), they are never freed.
+
+Refusing to reclaim descriptors the device may still own makes sense. Would
+an engine reset path be possible here? If not, could the commit message or
+the Kconfig help mention this fail-stop behaviour?
+
+[ ... ]
+
+> +static bool cs_ne_rx_packet(struct cs_ne_port *port, void __iomem *desc,
+> +			    u32 w1, u32 desc_len, struct list_head *recycled)
+> +{
+
+[ ... ]
+
+> +	if (desc_len < 16)
+> +		return false;
+> +	hdre_hi = readl(desc + 8);
+> +	hdre_lo = readl(desc + 12);
+> +	if (!(hdre_hi & HDRE_CPU_HEADER_HI))
+> +		return false;
+> +	pkt_size = FIELD_GET(HDRE_PKT_SIZE, hdre_lo);
+> +	off = CS_NE_BUF_HDR_OFF + 8 + 16 + 2;
+> +	dma_bytes = pkt_size > 16 ? pkt_size - 16 : 0;
+> +	total = dma_bytes > ETH_FCS_LEN ? dma_bytes - ETH_FCS_LEN : 0;
+> +	valid = total >= ETH_HLEN && total <= CS_NE_MAX_PKT_LEN;
+> +	/* Recycle every DMA buffer, including a trailing FCS-only one. */
+> +	nbufs = 1;
+> +	if (dma_bytes > CS_NE_BUF_DATA_MAX - (off & 0xff))
+> +		nbufs += DIV_ROUND_UP(dma_bytes - (CS_NE_BUF_DATA_MAX - (off & 0xff)),
+> +				      CS_NE_BUF_DATA_MAX);
+> +	if (nbufs > CS_NE_RX_MAX_BUFS ||
+> +	    desc_len < CS_NE_RX_BUF_ADDR + nbufs * sizeof(u32))
+> +		return false;
+> +	for (i = 0; i < nbufs; i++)
+> +		dma[i] = readl(desc + CS_NE_RX_BUF_ADDR + i * 4) & XRAM_BUF_MASK;
+> +	valid = cs_ne_rx_claim(port, dma, bufs, nbufs) && valid;
+> +	if (!valid || (w1 & XR_ERROR)) {
+> +		DEV_STATS_INC(ndev, rx_errors);
+> +		goto recycle;
+> +	}
+
+[Severity: Medium]
+Should the XR_ERROR check come before these structural checks?
+
+A descriptor the hardware flagged with XR_ERROR would normally be counted in
+rx_errors and recycled. cs_ne_rx_packet() returns false first in two cases:
+
+- the descriptor lacks HDRE_CPU_HEADER_HI
+- pkt_size is above about 14326 bytes, so nbufs exceeds CS_NE_RX_MAX_BUFS
+
+In either case cs_ne_rx_poll() sets the sticky port->rx_fault.
+
+cs_ne_rx_poll() has already validated NEXT_LINK by this point. Could it step
+past the descriptor instead?
+
+If the NI reports errored or oversized wire frames this way, could a single
+received frame stop RX on the port for good? cs_ne_open() reloads rd from
+NI_CPUXRAM_CPU_CFG_RX, so a reopen reads the same descriptor and faults
+again.
+
+[ ... ]
+
+> +static int cs_ne_rx_poll(struct napi_struct *napi, int budget)
+> +{
+
+[ ... ]
+
+> +		units = (next > rd ? next : port->rx_end) - rd;
+> +		if (!cs_ne_rx_packet(port, desc, w1, units * 8, &recycled)) {
+> +			fault = true;
+> +			break;
+> +		}
+
+[Severity: Medium]
+What happens when a descriptor straddles the end of the port's XRAM slice?
+
+When NEXT_LINK wraps (next < rd), units only covers rd up to rx_end.
+cs_ne_rx_packet() reads the HDRE words at +8/+12 and the buffer pointers
+from +40 straight on from ne->xram + rd * 8, with no wrap back to rx_first.
+
+A split descriptor therefore fails the desc_len checks and is treated as
+ring corruption:
+
+    if (fault && !READ_ONCE(port->rx_fault)) {
+        WRITE_ONCE(port->rx_fault, true);
+
+>From then on cs_ne_rx_rearm() leaves the interrupt masked and NAPI is never
+scheduled again. A reopen clears rx_fault, but cs_ne_open() reloads rd from
+NI_CPUXRAM_CPU_CFG_RX, which still points at the same descriptor.
+
+The GE0/GE1 slices are 525 units and a descriptor needs 6 or more. If the NI
+lays descriptors out contiguously, wouldn't one be split within roughly 90
+packets?
+
+Does the hardware guarantee that descriptors never wrap, or should the
+wrapped part be read from rx_first?
+
+[ ... ]
+
+> +static void cs_ne_get_fixed_state(struct phylink_config *config,
+> +				  struct phylink_link_state *state)
+> +{
+> +	/* Resolve RX-only PAUSE against a fixed partner advertising asymmetry. */
+> +	if (linkmode_test_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT,
+> +			      state->lp_advertising) &&
+> +	    !linkmode_test_bit(ETHTOOL_LINK_MODE_Pause_BIT,
+> +			       state->lp_advertising)) {
+> +		linkmode_set_bit(ETHTOOL_LINK_MODE_Pause_BIT, state->advertising);
+> +		linkmode_set_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT,
+> +				 state->advertising);
+> +	}
+> +}
+
+[Severity: Medium]
+Does this work around phylink's capability model? cs_ne_probe_port() sets:
+
+    port->phylink_config.mac_capabilities = MAC_10 | MAC_100 | MAC_1000FD;
+
+This has no MAC_SYM_PAUSE or MAC_ASYM_PAUSE, so phylink validates supported
+and link_config.advertising without the pause bits.
+
+This hook adds the bits back into state->advertising, and
+phylink_get_fixed_state() resolves pause from that unvalidated mask. ethtool
+ksettings_get and the emulated MII reads would then show Pause/Asym_Pause as
+advertised, while supported lacks them.
+
+cs_ne_probe_port() also installs the hook only when the fixed-link node has
+neither link-gpios nor link-gpio. With a link GPIO, rx_pause is never
+resolved and cs_ne_mac_link_up() always sets NI_MAC_RX_FLOW_DISABLE:
+
+    if (mode != MLO_AN_FIXED || duplex != DUPLEX_FULL || !rx_pause)
+        val |= NI_MAC_RX_FLOW_DISABLE;
+
+That means the asymmetric-partner case from the commit message is not
+handled on those boards. A symmetric-pause partner gets no RX flow control
+either, even though the MAC can honour received PAUSE frames.
+
+Would it be simpler to declare MAC_SYM_PAUSE | MAC_ASYM_PAUSE and ignore
+tx_pause in mac_link_up()?
+
+[ ... ]
+
+> +static const struct net_device_ops cs_ne_netdev_ops = {
+> +	.ndo_open = cs_ne_open,
+> +	.ndo_stop = cs_ne_stop,
+> +	.ndo_start_xmit = cs_ne_start_xmit,
+> +	.ndo_set_mac_address = eth_mac_addr,
+> +	.ndo_validate_addr = eth_validate_addr,
+> +	.ndo_eth_ioctl = cs_ne_eth_ioctl,
+> +};
+
+[Severity: Low]
+Is the MAC address ever written to the hardware? eth_mac_addr only updates
+the software copy, there is no .ndo_set_rx_mode, and ne->addresses[] only
+reaches eth_hw_addr_set().
+
+cs752x_fe_init() also installs a catch-all class rule that forwards to the
+CPU VOQ without matching the destination address:
+
+    ret = fe_cpu_path_setup(dev, fe, CS_CLASS_CATCHALL_IDX, 0, 1,
+                            CS_CPU_PORT0_VOQ_BASE,
+                            CS_CLASS_CATCHALL_RULE_PRIORITY);
+
+cs_ne_ni_init() sets NI_MC_ACCEPT_ALL as well.
+
+Together these make every port permanently promiscuous. Flooded and
+unknown-unicast traffic for other hosts reaches the CPU and is only dropped
+later as PACKET_OTHERHOST. IFF_PROMISC and MAC address changes have no
+effect on the hardware.
+
+Could the commit message at least mention this?
+
+[ ... ]
+
+> +static int cs_ne_cache_addresses(struct cs_ne *ne)
+> +{
+
+[ ... ]
+
+> +		ret = of_get_mac_address(np, ne->addresses[id]);
+> +		if (ret == -EPROBE_DEFER)
+> +			return ret;
+> +		if (ret) {
+> +			eth_random_addr(ne->addresses[id]);
+> +			ne->random_addresses |= BIT(id);
+> +		}
+
+[Severity: Low]
+The binding added in "dt-bindings: net: Add Cortina CS7542 network engine"
+says:
+
+    The three GMAC station addresses share their first five bytes in NI
+    registers; only the last byte is independent for each port.
+
+cs_ne_mac_link_up() has a comment saying the same.
+
+Here each port without a DT address gets a fully random address, so two such
+ports end up with different 5-byte prefixes. eth_mac_addr also accepts any
+address from userspace.
+
+Nothing writes the station address into the NI. Can the netdev therefore
+report an address the hardware cannot hold? This would matter once TX PAUSE
+or NI address filtering is used.
+
+[ ... ]
+
+> +	if (ne->hw_accessible) {
+> +		ni_rmw(ne, NI_CPUXRAM_CFG, NI_CPUXRAM_PKT_DIS_MASK,
+> +		       NI_CPUXRAM_PKT_DIS_MASK);
+> +		writel(0, ne->dma + DMA_LSO_TXQ_CONTROL(0));
+> +		writel(0, ne->dma + DMA_LSO_TXDMA_CONTROL);
+> +		readl(ne->dma + DMA_LSO_TXDMA_CONTROL);
+> +	}
+> +
+> +	/* The entire owned NE + LSO/SSP domain stays reset through release. */
+> +	ret = cs_ne_assert_resets(ne);
+
+[Severity: Medium]
+Is it safe for cs_ne_hw_cleanup() to assert the resets without waiting for
+the LSO TX DMA and the QM CPU-path DDR writer to go idle? The readl() only
+flushes the posted write.
+
+The probe comment ("Reset pulse width, not an inferred DMA idle condition")
+suggests that no idle condition is checked anywhere.
+
+Right after this the RX pages are unmapped and freed, and the TX descriptor
+ring is released. If AXI transactions are still in flight when reset is
+asserted, could the interconnect stall? Could a final QM write land in a
+page that has already gone back to the allocator?
+
+Does CS7542 have idle status bits that could be polled here?
+
+[ ... ]
+
+> +	for (i = 0; i < CS_NE_NUM_RESETS; i++)
+> +		ne->resets[i].id = cs_ne_reset_names[i];
+> +	ret = devm_reset_control_bulk_get_exclusive(dev, CS_NE_NUM_RESETS, ne->resets);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "exclusive engine resets\n");
+
+[Severity: Low]
+Is there an in-tree provider for these seven resets? The binding example in
+"dt-bindings: net: Add Cortina CS7542 network engine" includes:
+
+    #include <dt-bindings/reset/cortina,cs7542-reset.h>
+
+It uses CS7542_RESET_NI through CS7542_RESET_NI_XRAM, but that header does
+not exist at the end of the series. dt_binding_check runs the examples
+through cpp, so the example would fail to build.
+
+There is also no in-tree reset provider, and no binding for the global
+syscon behind the cortina,global-syscon phandle. As a result cs_ne_probe()
+cannot succeed on anything in the tree.
+
+The MAINTAINERS change says the reset provider is maintained separately.
+Should that dependency series be referenced or included?
+
+[ ... ]
+
+> +	ret = cs_ne_assert_resets(ne);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "assert engine reset\n");
+> +	/* Reset pulse width, not an inferred DMA idle condition. */
+> +	usleep_range(100, 200);
+> +	ret = reset_control_bulk_deassert(CS_NE_NUM_RESETS, ne->resets);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "release engine reset\n");
+> +	ne->hw_accessible = true;
+> +	ret = cs_ne_ni_init(ne, ports);
+
+[Severity: Low]
+Does the network engine need clocks or a power domain enabled before these
+register accesses? cs_ne_probe() has no devm_clk_get_enabled() and no
+runtime PM, and the binding describes no clocks. This depends on the
+bootloader leaving the engine clocks running.
+
+If a clock provider later models these clocks, could clk_disable_unused gate
+them so that the first NI access hangs? Adding clocks at that point would
+also need a binding ABI change.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-b4-cs7542-ethernet-v12-0-388c22942101%40gmail.com
