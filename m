@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797196302;
-	b=L5aqoEIyeknYkbMJ/R8GuXC0L18F1C2fH/d9HD1LpauBfmjdt0XIou30TCI7Ikjojt71
-	 FjkXu1EWGfv3W1YKr8i3mGRF3zHv33+bfFeFx7T2X7qwS0rzy6/LsRuY/CJqQ3lYDF9F/
-	 eLgh5jixROpm0iOZ5nEpTAito5ROuH+C9IXZbw+srNTxn8cX57rJ/EBqb+WLaqtfnoUwB
-	 rAFpbXdOzfvUsbxV2H9NBcxmV2Ruhv8FFyhvoU8uWczwsrOr+iWr0Je9qi0fslShPoizn
-	 P7XR+nKYq1lkkHTeOZbiIHNnA/Sdp6d66gFnZZmJXdghIq2Qpqb6fv3EnncIMfHeFcg==
+	b=xklyxqNYwiz3qNp9C/O2IYrZ3EyxmvAbJT38pQ/saclTwp3UUdAENmSHH6e+Vdb/zzgl
+	 vbkNfD2yVjfVcH7xADQoh2rueQMvoDx3qRrRAHeI69Bme7wSn9+oAcsUkogyIP3q4B2/d
+	 qlIU54xpJ5zxz16F00LOotiSRMnpNd6Qd8Nn5VTee/QN1VOqQ/Ib+sL7f9DvkR5LCh7N+
+	 PstoCEUPQZrtJ+K2kGIL6WFwFZErfSGK+Of6rwQSaBvUnjTyBSs7hLiTrJbs9NAG0t4kK
+	 uZwkb33DJl8s49rvDyZDDgWpBrOBcZanRJqGVNlozLO9qQP7WiHoRQ90CVcvZz7OdeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797196302;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XyKLnvCEW96h3gZ3CrAV22si5vut0OEKcr9MPLN58GA=;
-	b=S9GVusFRhanRuGXkbKCUdgbY3JrsSqFjj7up1n9GrP/Yo/Q6gG9Oh4uheKI+/KKnecBv
-	 fbriRCgED0WYniF29fKulAYpo5kbXiZKEp+84NyWUJode71WCgF0YtPueF5mYXYytOUdk
-	 8mlg/NHtXDCxLlPK5KRa6+aOt8ET4TjaeSxoKbUKe7KO8Ybs6CktKMr/+fYXGTghwF1hJ
-	 v5AJ6y0QvHoNnWTgQD/fRRXm7J9Ihoptswnj40LXrFjbwWANpVZO643jbZ9ShVfoUWoYE
-	 5BfIGte/AygrdZhmz6MgJ0klFj8AjAyU3fm63eoaygPq3e5paMHFC6byrV1wbygKpGw==
+	bh=/EEnvzfMbD8lQ9zgm3+dTRzweLSlarFO2FLi2zOpGn0=;
+	b=Dq3tsJROzsCbfHWXWZjJhEMuEBkf2flIHK+zjs2+CJYlFrlSar8FryUwG1aw947ZmRTv
+	 3sLSQJDkeDFVkcr16LqGO3gCg/CHPjNSA+kJwxCd17NEvcmBwd22w8v1uNf6QLgu/b8um
+	 qqDW3UE5tK0Om8SSz7JgQluV9nh6BvZtUIvYBzGQ/2wgC2rr+6PcXcC6ydensP0fZ/Rrh
+	 KLnGYpkZUztxqElyMJ2wuyNtL8c3sI6eeeC7L59bRO7NBAKiXoCgOrlsd92y/4EZ1FAaE
+	 yE+lNXjdd3CRQ+fjXpbjh766EfPIb5WfpdiPmeHRouK+8/2iJPBYDH33L2Pdn8lT3Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=il4KiKvs;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FoQeln5j;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282B9606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3537606A6A4
 	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282B9606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3537606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=il4KiKvs
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so3493896eec.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FoQeln5j
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so6843039eec.1
         for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 13:11:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797196300; x=1797801100; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797196301; x=1797801101; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XyKLnvCEW96h3gZ3CrAV22si5vut0OEKcr9MPLN58GA=;
-        b=il4KiKvsazOhrqA+NKMNR5lOurU1a6AWgZbZbksd/RPtMX8W+2cXwOPMt4n7OFrsZW
-         xx7H2zQVdY84NUlwfMxd4Xp3ArFghqkyXzKtW8njR2Pv6L0g4D5Tmr8eSgq2jaOHnXrR
-         depTbtXEY0JY9CKTsMcc7oZfdsiSGC+xvUvXmt+0eSzGcplbO0szzHpjZ9HGomWC2YX3
-         J6owRDx/2mS+ikQrZYzd/isMWPPD7Y5G5Ph5QxOpJiOuj4y833VVuNY/ToxkElSQfxis
-         t2F+vQ1MQiNk1YEtdDkvOi32kg+4/b92sGI4Ic+9LwWJddz5YiFAkJ1IxDlMWixB7cLu
-         n5Hg==
+        bh=/EEnvzfMbD8lQ9zgm3+dTRzweLSlarFO2FLi2zOpGn0=;
+        b=FoQeln5jxnQdxxootOVrue6EFcTJxZinE21GNEPrOWONkYKl6jE3M1YZW7/7+ufxj0
+         kPq61zmFbELNu/qCpHpl6rqG6uz8KnjiQm4sZ6lZsOCbMuC8TEBDI/cxbIBX+v7Iriei
+         ESNqfDOL6LAzNsW4Fxpg+KGetLU+pTZGd9fkjqZb5vN9Phrzy41gN89Ig5THWUYgkOPs
+         KLfQSYDJawnC4nbeY+V9kwDlYm9cYpiYZ0FCLLuq+AglNHJH16gXdasm9oyu+Pqw2AEh
+         mR5P4rUUx0hiw5o3cNM2ENOsvfiJzk2Jlk+Ql9Am+Hq6eRIu/aj47Ap50+t3JbHMizsL
+         z1MQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797196300; x=1797801100;
+        d=1e100.net; s=20260707; t=1797196301; x=1797801101;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XyKLnvCEW96h3gZ3CrAV22si5vut0OEKcr9MPLN58GA=;
-        b=oVszC1esKGJ9Y0ZO/7/Ch9QNbH1r1seuC89shOT/wJCX3UgjEZApX3JliyeneeHxN2
-         vRSE3Pxi0Yk4E+cDFZCGdgx0k9MrWJFtWNTjhnuUqCua57Nh4D2SUEDdkjNZcU1u/PYC
-         Wf9PujoPbDFPY5K3CJCF1i63l6ZCkV7Bcu/r7KnQidCxew/k0Znnsaz1l1FO2AsdBsnu
-         YwKrlyglsDBcYFdmi7JQNeFKzocTgUm8duE20tLT6fFOIegm72aEQXz+AuGM8EXutIbx
-         0nhFkb56WbYJd1R1h+/pn2N3p0XkmOInmNUSVV+QLtLeWFg5QNIsPijIsTRc/agLqPNS
-         Q6Tw==
-X-Forwarded-Encrypted: i=1; AL+hErG4kthpRVQaeeX8RXrg/iPgzb4HyKTnXKvntw8q9ZAWZMOApe21coTty9Gfeo198t8j9v4dUuc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmXm+9Mv6chb8qRAdqG6SAu/F01AMSKkpgbbAbQ3X615feuGe0
-	JQnmfRdVDg5EqcRWXfaaBw/Os4FZ2sFxH3PpVdCly+N5gTinsEcq/e4r
-X-Gm-Gg: AZFdTZfkt1pY6SwFJ+4RIpsHoeH/jmNAHleq1PDo2xvPby1zCkqMOKP6QcP/MpkaOku
-	D63g636MMnNSnuJAF6/sNz06u1iyBbb46oBdonPMiR/HomBlldnYY6L3Ck7kqC9FlxTIkgi9V/i
-	JdNsWgszP7OfdaWqjEYYZ4Tel7MOH3d3twJFPITH5QPbrs6g01Jen4u2MA6o74PsD3Tx+tVmHuP
-	j/hGiF0WSpo4Sf9E1gz1L7ms2czO81FphGC7vpdphxSBhjcea1HvPA/RVUNbmYgmzlmJc1Ej9/4
-	YiwwJyRxlOBPYaVLC+QSWVGFLbS15DBuVYhsWuJQXm4tOUVdMz5ATkqzGI4CUMCXJU9JWo/1/KW
-	CKGzo46vtrOgvLJN1E9ZyGr1k1LKoEs7+SvqLujJSMVgWoBQDW3xCt3tliwwLS8Q0QqY1UBWYhO
-	zi1gZsy2oMFP0J//cKWHtwaC2aui8MATP16+PPRvZqXAxhdLxyBsreVJfxWE9wAJbvI/0XHTxou
-	AssKCvuXTnqNh2upJYpXWNAqNiMHX9kUU8EECqH2E+F7kT7BwVamaIc9ulLmTKcdvrrVmffNOqO
-	8f1jWpKzxGjL1gI7/svu2Ik8D+YF2rU5tAywyjf4ThW+5MFw6OsLMfkfXhe3rnPTdLYsjW0QK5o
-	Zs0Uo4dENRjEKGnwpaNYqi0le2K9Y+7VKaw2+v1dwp47BwDjC4FlPnVfy
-X-Received: by 2002:a05:7300:1486:b0:384:6487:b155 with SMTP id 5a478bee46e88-389f63ca50cmr6650518eec.29.1797196300263;
-        Sun, 13 Dec 2026 13:11:40 -0800 (PST)
+        bh=/EEnvzfMbD8lQ9zgm3+dTRzweLSlarFO2FLi2zOpGn0=;
+        b=EqPCrQNKU5aqVjhqTXBIVfBKlYruAw0bZWLeqhfbYUMKX9xJFmSF9LkEiSi9KhjrbZ
+         juMNrQvq0RP9KrqPk4lroS+0VrcOx66vKXGYT++Ii0BwmEkZll2pHrHppYQXOXp2Gl6p
+         NIcNq7F4QxlzKrDhds4Agtm/JojIBmnz75J+ZBp5UJSC+OJnrb5P1Viu0p4DzAFyBWQe
+         PMkdk5LKgyktyiItzjiV8GvIBVLLwSCRSUdA0t9UTFRlku0hjLRP/81J6YZyIbPc6R+B
+         bNEcrNbRknM2kw7NoVmwUANvFBcXibjTS8AdceaZapybKPeIHPBLOtzwywbq7U+vxMQn
+         m4wA==
+X-Forwarded-Encrypted: i=1; AL+hErHO7ehwSC40TOZ+zwX+7gUGUKzmmBMmdgRBuDGZRoh+183KK6WXsb+9rvhELSNbXHbbiSl90NA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4sHWNhOf0+s1oq+Q5tIsoUYmowfhDQGS2vOpRTt2Gtad2lO6y
+	YTyCJRGvORc5t7I0rtYZ23RGvc07Br1j7B0RWCdETACUer9J8ngwxo2E
+X-Gm-Gg: AZFdTZcjYCrqnrk28j/8y+HeZMUPWXlAQCy9Z80CJRJmVpnAWeM5X6UVzssgPT6qvEu
+	5zwhQKDDMJ9AaEO/bhLAkXumxJezmrhGQlt+/xSbL3DFxFrRBPy6Uw7ZJD432Kvj194qGcGMWf9
+	TeyUeIVJWxX2h1kouLGkuvFLhjZLVDUFg1EG9VEx+1aT+r2ipbJE2dLE59P2VU6MycElaNahvN9
+	AEbnO1tjXhhaL0Of4Q4V6r59CTTye8dJRf58Nbc1FdJIlaDsfuWDxas58SuIv/IZNE2CWsEYJS0
+	mA4lBMMLqPioo/FmkX8o3cSorhPQ9QAeYsDxZXogH+sU5qFQcBzZ39T7pyBYJftrKtu83a9aQgN
+	AO1Zyeqodxj4FzlqQcdJ7BhCcLvnW7g0KmmZmZnPieLvWISHvgyRkgBBuTMxuL/6zUYCgfgopqk
+	PpJYlgD7ELQVgU7V9LB4cVIssJx280IkLLBQ6iW8PzROdaSfs7M+mTIcd/nh3tvejB/ZGOQssLi
+	DVWO5DgXwfSzLozGEwjeF4c/Mr2mLVHTSWoerC/TWDg/lCyMFckc0SjP6dUsUcwjEuUsL+zsM3v
+	h9aolceseeKM0WqhFz54/cK41s0oEcMRBjIunJAhpOe9OpgMSqFoluLmUo6dYNWO8Jpx3WZrNjV
+	H+4OYd68d/n9Bce3RJzBPDNmVJZPCjRjQmwbqDrfRiMdnL2KOfqLuyVfxh6fWXvLPYUTh3MlrKU
+	JiZA==
+X-Received: by 2002:a05:7300:6da1:b0:387:4c2a:ecf4 with SMTP id 5a478bee46e88-389fc9a2c7amr5745686eec.41.1797196301020;
+        Sun, 13 Dec 2026 13:11:41 -0800 (PST)
 Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm23146750eec.3.2026.12.13.13.11.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm23146750eec.3.2026.12.13.13.11.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:11:39 -0800 (PST)
+        Sun, 13 Dec 2026 13:11:40 -0800 (PST)
 From: Austin Schuh <austin.linux@gmail.com>
 To: Xin Long <lucien.xin@gmail.com>,
 	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
@@ -95,9 +96,9 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	linux-kernel@vger.kernel.org,
 	Austin Schuh <austin.linux@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net 4/9] sctp: deliver the lobby first when partial delivery ends
-Date: Sun, 13 Dec 2026 13:11:16 -0800
-Message-ID: <20261213211121.1036527-5-austin.linux@gmail.com>
+Subject: [PATCH net 5/9] sctp: only abort the partial delivery a FORWARD TSN skips
+Date: Sun, 13 Dec 2026 13:11:17 -0800
+Message-ID: <20261213211121.1036527-6-austin.linux@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261213211121.1036527-1-austin.linux@gmail.com>
 References: <20261213211121.1036527-1-austin.linux@gmail.com>
@@ -112,119 +113,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Messages on a stream with no partial delivery wait in the lobby during
-partial delivery, after they've gone through ordering.  Complete messages
-wait in the reassembly queue until it ends.
+sctp_report_fwdtsn() aborts partial delivery unconditionally, even when
+the message being handed over is live and the FORWARD TSN is about an
+earlier one, as a retransmitted FORWARD TSN often is.  The application
+loses a reliable message, the rest of its fragments are stranded in the
+reassembly queue, and the stream stalls until the association dies.
 
-When it ends, sctp_ulpq_clear_pd() drains the reassembly queue before it
-empties the lobby.  At that point ulpq->pd_mode is clear and sp->pd_mode
-is not, so with fragment interleave on, sctp_ulpq_tail_event() puts the
-drained messages directly on the receive queue.  They overtake the lobby:
-later SSNs get delivered before earlier ones on the same stream, which
-RFC 9260, Section 6.6 forbids.
-
-Move the association's messages out of the lobby first: they all arrived
-before what the drain delivers.  sp->pd_mode stays set for the drain as
-before, so that it only starts partial delivery again if fragment
-interleave allows that, and with it off, the drained messages still go
-through the lobby.
+Track which message partial delivery is on and the TSN of the last
+fragment handed over, and abort only if the FORWARD TSN skips that
+message.  The new cumulative TSN only moves over TSNs the sender
+abandoned, so the message is skipped if it reaches that fragment.  It
+may stop there: a sender without "sctp: send a FORWARD TSN for the
+unsent rest of an abandoned message" frees the rest without TSNs.  A
+FORWARD TSN about an earlier message stays below it, as a sender
+assigns the fragments of a message TSNs in sequence (RFC 9260, Section
+6.9).  An ordered message can also be skipped by name while the rest of
+it is above the new cumulative TSN.  An unordered message can only be
+skipped by TSN.
 
 Found with a stress test program we wrote while working on our userspace
-SCTP message bridge application.  It sends large ordered messages over a
-link with loss and reordering added by netem to a receiver with
-SCTP_PARTIAL_DELIVERY_POINT set.  On an ARM64 board running 6.18.39-rt,
-with SCTP unmodified, it reported messages delivered out of order on
-ordered streams.  Some of that was the partial delivery start fixed
-later in this series, but one stress case only stopped misordering with
-this patch; a stock 6.12.121 kernel misorders 4 messages in each pass of
-it.
+SCTP message bridge application.  It sends large messages, some with
+PR-SCTP lifetimes, over a link with loss and reordering added by netem
+to a receiver with SCTP_PARTIAL_DELIVERY_POINT set.  On an unmodified
+distribution 7.1.3 kernel in a VM, a live reliable message was lost in
+3 of its 8 cases.  On a stock 6.12.121 kernel on an ARM64 board, one
+case lost the association in 2 of 2 passes, though it also needed other
+fixes to pass.
 
-The pd_lobby_first case of sctp_inject.sh, added later in this series,
-reproduces this on net/main.  It fails without this patch and passes
-with it.
+The fwdtsn_beside_live_pd case of sctp_inject.sh, added later in this
+series, reproduces this on net/main.  Without this patch, the partial
+delivery is aborted and the rest of the message is never delivered.
+With it, the case passes.  The fwdtsn_skips_unordered_pd and
+fwdtsn_skips_ordered_pd cases check that a partial delivery the
+FORWARD TSN does skip is still aborted, and only once.
+fwdtsn_reaches_unordered_pd checks the same for a FORWARD TSN that stops
+at the last fragment handed over, and fwdtsn_names_ordered_pd for one
+that names the message but stops below that fragment.
 
-Fixes: ef5d4cf2f9aa ("[SCTP]: Flush fragment queue when exiting partial delivery.")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Austin Schuh <austin.linux@gmail.com>
 ---
- net/sctp/ulpqueue.c | 48 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 34 insertions(+), 14 deletions(-)
+ include/net/sctp/ulpqueue.h  |  7 +++++++
+ net/sctp/stream_interleave.c |  9 +++++++--
+ net/sctp/ulpqueue.c          | 31 ++++++++++++++++++++++++++++---
+ 3 files changed, 42 insertions(+), 5 deletions(-)
 
-diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
-index b3f9bf3d4c02..96ac3490065e 100644
---- a/net/sctp/ulpqueue.c
-+++ b/net/sctp/ulpqueue.c
-@@ -119,6 +119,28 @@ int sctp_ulpq_tail_data(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk,
+diff --git a/include/net/sctp/ulpqueue.h b/include/net/sctp/ulpqueue.h
+index 60f6641290c3..55ac6873fbd9 100644
+--- a/include/net/sctp/ulpqueue.h
++++ b/include/net/sctp/ulpqueue.h
+@@ -28,6 +28,13 @@
+ /* A structure to carry information to the ULP (e.g. Sockets API) */
+ struct sctp_ulpq {
+ 	char pd_mode;
++	/* The message in partial delivery, and the TSN of the last fragment
++	 * handed over.
++	 */
++	__u32 pd_last_tsn;
++	__u16 pd_sid;
++	__u16 pd_ssn;
++	bool pd_unordered;
+ 	struct sctp_association *asoc;
+ 	struct sk_buff_head reasm;
+ 	struct sk_buff_head reasm_uo;
+diff --git a/net/sctp/stream_interleave.c b/net/sctp/stream_interleave.c
+index 190615f76674..49d5805e245e 100644
+--- a/net/sctp/stream_interleave.c
++++ b/net/sctp/stream_interleave.c
+@@ -1257,8 +1257,13 @@ static void sctp_report_fwdtsn(struct sctp_ulpq *ulpq, __u32 ftsn)
+ 	sctp_tsnmap_skip(&ulpq->asoc->peer.tsn_map, ftsn);
+ 	/* purge the fragmentation queue */
+ 	sctp_ulpq_reasm_flushtsn(ulpq, ftsn);
+-	/* Abort any in progress partial delivery. */
+-	sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
++	/* Only if this skips the message in partial delivery.  ftsn only
++	 * moves over abandoned TSNs, so reaching a fragment handed over is
++	 * enough: a sender may have freed the rest without TSNs.
++	 * sctp_ulpq_skip() catches the message being named past ftsn.
++	 */
++	if (TSN_lte(ulpq->pd_last_tsn, ftsn))
++		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
  }
  
- /* Add a new event for propagation to the ULP.  */
-+/* Move @asoc's messages from the partial delivery lobby to the receive
-+ * queue.  Returns whether there were any.
-+ */
-+static int sctp_pd_lobby_flush(struct sock *sk,
-+			       struct sctp_association *asoc)
+ static void sctp_intl_reasm_flush_mid(struct sk_buff_head *reasm, __u16 sid,
+diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
+index 96ac3490065e..5301944a8767 100644
+--- a/net/sctp/ulpqueue.c
++++ b/net/sctp/ulpqueue.c
+@@ -179,6 +179,16 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
+ 	ulpq->pd_mode = 1;
+ }
+ 
++/* Remember which message @event handed over fragments of, up to @last_tsn. */
++static void sctp_ulpq_pd_track(struct sctp_ulpq *ulpq,
++			       struct sctp_ulpevent *event, __u32 last_tsn)
 +{
-+	struct sctp_sock *sp = sctp_sk(sk);
-+	struct sctp_ulpevent *event;
-+	struct sk_buff *skb, *tmp;
-+	int ret = 0;
-+
-+	sctp_skb_for_each(skb, &sp->pd_lobby, tmp) {
-+		event = sctp_skb2event(skb);
-+		if (event->asoc == asoc) {
-+			__skb_unlink(skb, &sp->pd_lobby);
-+			__skb_queue_tail(&sk->sk_receive_queue, skb);
-+			ret = 1;
-+		}
-+	}
-+	return ret;
++	ulpq->pd_last_tsn = last_tsn;
++	ulpq->pd_sid = event->stream;
++	ulpq->pd_ssn = event->ssn;
++	ulpq->pd_unordered = !!(event->msg_flags & SCTP_DATA_UNORDERED);
 +}
 +
- /* Clear the partial delivery mode for this socket.   Note: This
-  * assumes that no association is currently in partial delivery mode.
-  */
-@@ -141,19 +163,8 @@ int sctp_clear_pd(struct sock *sk, struct sctp_association *asoc)
- 		 * associations that is exiting PD (all of its notifications
- 		 * are posted here).
- 		 */
--		if (!skb_queue_empty(&sp->pd_lobby) && asoc) {
--			struct sk_buff *skb, *tmp;
--			struct sctp_ulpevent *event;
--
--			sctp_skb_for_each(skb, &sp->pd_lobby, tmp) {
--				event = sctp_skb2event(skb);
--				if (event->asoc == asoc) {
--					__skb_unlink(skb, &sp->pd_lobby);
--					__skb_queue_tail(&sk->sk_receive_queue,
--							 skb);
--				}
--			}
--		}
-+		if (asoc)
-+			sctp_pd_lobby_flush(sk, asoc);
- 	}
- 
- 	return 0;
-@@ -171,9 +182,18 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
  /* Clear the pd_mode and restart any pending messages waiting for delivery. */
  static int sctp_ulpq_clear_pd(struct sctp_ulpq *ulpq)
  {
-+	struct sctp_association *asoc = ulpq->asoc;
-+	struct sock *sk = asoc->base.sk;
-+	int ret;
+@@ -500,11 +510,15 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_reassembled(struct sctp_ulpq *ul
+ 		cevent = sctp_skb2event(pd_first);
+ 		pd_point = sctp_sk(asoc->base.sk)->pd_point;
+ 		if (pd_point && pd_point <= pd_len) {
++			__u32 last_tsn = sctp_skb2event(pd_last)->tsn;
 +
- 	ulpq->pd_mode = 0;
-+
-+	/* The lobby is already ordered and goes ahead of what the drain
-+	 * delivers, which with fragment interleave on bypasses it.
-+	 */
-+	ret = sctp_pd_lobby_flush(sk, asoc);
- 	sctp_ulpq_reasm_drain(ulpq);
--	return sctp_clear_pd(ulpq->asoc->base.sk, ulpq->asoc);
-+	return sctp_clear_pd(sk, asoc) | ret;
+ 			retval = sctp_make_reassembled_event(asoc->base.net,
+ 							     &ulpq->reasm,
+ 							     pd_first, pd_last);
+-			if (retval)
++			if (retval) {
++				sctp_ulpq_pd_track(ulpq, retval, last_tsn);
+ 				sctp_ulpq_set_pd(ulpq);
++			}
+ 		}
+ 	}
+ done:
+@@ -522,7 +536,7 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_partial(struct sctp_ulpq *ulpq)
+ {
+ 	struct sk_buff *pos, *last_frag, *first_frag;
+ 	struct sctp_ulpevent *cevent;
+-	__u32 ctsn, next_tsn;
++	__u32 ctsn, next_tsn, last_tsn;
+ 	int is_last;
+ 	struct sctp_ulpevent *retval;
+ 
+@@ -576,8 +590,11 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_partial(struct sctp_ulpq *ulpq)
+ 	 * further.
+ 	 */
+ done:
++	last_tsn = sctp_skb2event(last_frag)->tsn;
+ 	retval = sctp_make_reassembled_event(ulpq->asoc->base.net, &ulpq->reasm,
+ 					     first_frag, last_frag);
++	if (retval)
++		sctp_ulpq_pd_track(ulpq, retval, last_tsn);
+ 	if (retval && is_last)
+ 		retval->msg_flags |= MSG_EOR;
+ 
+@@ -622,7 +639,7 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_first(struct sctp_ulpq *ulpq)
+ {
+ 	struct sk_buff *pos, *last_frag, *first_frag;
+ 	struct sctp_ulpevent *cevent;
+-	__u32 ctsn, next_tsn;
++	__u32 ctsn, next_tsn, last_tsn;
+ 	struct sctp_ulpevent *retval;
+ 
+ 	/* The chunks are held in the reasm queue sorted by TSN.
+@@ -677,8 +694,11 @@ static struct sctp_ulpevent *sctp_ulpq_retrieve_first(struct sctp_ulpq *ulpq)
+ 	 * further.
+ 	 */
+ done:
++	last_tsn = sctp_skb2event(last_frag)->tsn;
+ 	retval = sctp_make_reassembled_event(ulpq->asoc->base.net, &ulpq->reasm,
+ 					     first_frag, last_frag);
++	if (retval)
++		sctp_ulpq_pd_track(ulpq, retval, last_tsn);
+ 	return retval;
  }
  
- int sctp_ulpq_tail_event(struct sctp_ulpq *ulpq, struct sk_buff_head *skb_list)
+@@ -966,6 +986,11 @@ void sctp_ulpq_skip(struct sctp_ulpq *ulpq, __u16 sid, __u16 ssn)
+ 	if (SSN_lt(ssn, sctp_ssn_peek(stream, in, sid)))
+ 		return;
+ 
++	/* Its next fragment may be above the ftsn, see sctp_report_fwdtsn(). */
++	if (ulpq->pd_mode && !ulpq->pd_unordered && ulpq->pd_sid == sid &&
++	    !SSN_lt(ssn, ulpq->pd_ssn))
++		sctp_ulpq_abort_pd(ulpq, GFP_ATOMIC);
++
+ 	/* Mark that we are no longer expecting this SSN or lower. */
+ 	sctp_ssn_skip(stream, in, sid, ssn);
+ 	sctp_stream_in(stream, sid)->skip_mid = ssn;
 -- 
 2.47.3
 
