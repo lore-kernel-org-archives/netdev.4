@@ -1,148 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.95
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797156881;
-	b=2N6sNChwriJS1Nxw4Lf336kF8E2fTw7FkHBcR65oFO9zAYK1nK/eHgl/J9Ybi6mz5nFB
-	 pBOEQd6ptw2L8MmdjEHTnQCoGyKLrxpk/nmiOMQ2HzoclrnMReeeO0v4wc/G3oy3SwQ4A
-	 l4MvaqyRF7N/G6m5S6WEP9da92wUxxInIF8qBFHQfkW6t/JvBCs+obsuSeI+caYDWMK6c
-	 uIifVT9eNO6o0xhFjQRCoUBBGWcewBaHXwlj7SHK+XaEMEUM6tSFRi5Xm3a9CNJzP7bUX
-	 C0Kcyk/CHdDYElAJ/J+fbInXdD9E9XUpZZaadzBWA8/N5ilpzSbk5bQX2CYq5aXd/Vg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156881;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dyDDKuKic+2DN09zc+sGrJZz1oTyEJZY3JMOU913yFA=;
-	b=K1mZniKE5kLPHqg5nVWt+uqsgy5Dj3OjwnQmKWR8ZP2MncGDs+BOUIwGYOTjjwHN4TTT
-	 WhJwd9VjuUNinfu2sabr6QpuG+QexKcPl2rhUF55fLqlTBP0Rk/f3jRJgbJMA5fZZc48G
-	 HKUKSDogOrNRIrfyzdLgw8Yoa8f2q3v62h+vcrGXM239q8TBtVxtEUF976G/0NC0me65a
-	 BWVoATtcLjgpi9CyjRXCtm42GDwMTfV+1NdGkD6O0I5b+HK/vMNhe8zdDLm+uL2MhcgY5
-	 on7X+sa/zDJLTwrCSj3ZUvAPznWUxxfAVucMQ0Nt8C9LimUYoQOkBqnuiy09gAG2iNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microsoft.com;
-	spf=pass smtp.mailfrom=microsoft.com;
-	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b="ITUrA1Y/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.95
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11023095.outbound.protection.outlook.com [40.107.159.95])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797156943;
+	b=CnEIO506xo8ArUB5kTUIYPjh5qgv7cziLnIOXtN5x7lWvXIaeylCWvOUCwZwxsxLzLkV
+	 NHw3/ZZRtvwrIqz5D1gxJSqKcFx28BB7SLSv1uy+iJErzGEG/TpDvM3Ztv2wFjoBOktnC
+	 96tC5Lq6IofJ08LTAhzdOhBtTTO/ZtsWAqyYGGPJeTSyMBtQpVYD4zPYiVkfAEFbrThaF
+	 4Za8oogypm6wSvmQmRih4kOvCY0zc4nXN1nfxQLzFRsSQZCRN7waguQiUF6+qdQ2URIrK
+	 Wsn6qoh+qnbH61OJYdOYjvDQAEentMzTlFoj8kvi4d5/IiP4T9ezpz2A9LAWLOLJCTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156943;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mmuwG0b199Aw7c3jYXas9Rqfgv3XapAAMqgCn5armRs=;
+	b=0BvfOjSwqpT4RM9pF1G3aHNB5xeJ2aLC4qjMBnS0Ui6bKFISuKxskHKDqwIuvj45LUYD
+	 htvN6CCpNixvtNru3vqJm062Dj36E4LRMmQsd2CsMsAx0nx4fr8FOyB3j/4u64sB451l2
+	 KqgFpQXK7cq8dSOtoQAtC3vXDkjmVolz3sFHMjonf6nyFtlDI6Wi9GIhVqDYdrNoL1vjb
+	 fTjMJOvM+/TN0pbbNLvLZy4WpF8WS0MuxxM6jIW6Mzt586fBwGgNYJoUrm5+92quyp+tw
+	 l/w4W3VI+xXYnDGbVVu75Bp/1sYFsyyRLOVqconPCrFW95VRilAbVzG/3WwDOA2y9SQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAem7agB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5A1606A69B;
-	Sun, 13 Dec 2026 10:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E5A1606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DB2606A691
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 10:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=ITUrA1Y/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XfNPjTFVY0H28bZj1FIHgcPJux8Iz+39XkMNkyyobP9AmWxYIbqd+yfZPG73qJWT5ppqWyV9Sn8HVZsTj0G4pr05jDQQOg/V0dZv9JEa6tUswTFwCtx0/MUzI8wBb4Amk8/6dahlbFWCScXFsSBT0b735KfY6UOtVMbJDDwbgbCip8/uAU9Kn38EC07z2cxkBJdI1+5ZL6+XnGkzlYKVhBKv3E2OKY774MAJGFy4UapTGOqqEnsvR8cNCUUV16LscBjbZNkKJ1NdsfqEr8bbgJJk0OkDu1Vw0hucxG03TJ+7q1dicj7AkZ32IQylmAwbJozj4g+aJC17zjahoF1TgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dyDDKuKic+2DN09zc+sGrJZz1oTyEJZY3JMOU913yFA=;
- b=YRydjzhPiTSzgvxOjCk7cD/yDaEGIMKMsaHs11p6AM0SNKMLg+vHkKlSt4vkuVImxnaTxJpSTJCTIGPmPwF4Dm8mV/baaiJix4nlfoFRsE47BnExxEvPVEk/yzbgG+DPnXkJIZxOE7du79iT7tTC7fIlGitS0zKfWlS2D7CbNI46TAcyaWZM+2nmdBNqrv8Grcz0sCe37Qh30IOXUcSoOf7NcLJbdwiljGhXDMJxWqb2TGrKSRfrHuA1BkkIlo7ap8AsV7Fi8KopMOUsy2PXUUR1xq/JvnJdsdg20ywKyZB/GiDe/mY6bPVUjr6jikD2VCWTTH0Lzzdk0lhWPIShYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microsoft.com; dmarc=pass action=none
- header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dyDDKuKic+2DN09zc+sGrJZz1oTyEJZY3JMOU913yFA=;
- b=ITUrA1Y/29wlDyyv8bRCZ2CPPMiuc+ORj2G6p3ODQIGMbEaSby2dD8/Rndu/j8c4U5c8Qnowgb2PRvFmmmqwACOK3JtKSESTOeBF0wfpfCSt6i+yAzSoWcByAy80vqvOFirP49XwFD6FZGVPTNsPmsIm/wrZAm3BLUn4gM2bp9w=
-Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com (2603:10a6:800:212::5)
- by GVXPR83MB0656.EURPRD83.prod.outlook.com with HTTP via P2P; Sun, 13 Dec
- 2026 10:14:35 +0000
-Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com
- ([fe80::245:55d0:d602:ba81]) by VI0PR83MB0590.EURPRD83.prod.outlook.com
- ([fe80::245:55d0:d602:ba81%4]) with mapi id 15.21.0731.000; Sun, 13 Dec 2026
- 10:14:34 +0000
-From: Felix Marti <felix.marti@microsoft.com>
-To: Sam Agazaryan <samagazaryan@google.com>
-CC: Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston
-	<matt@codeconstruct.com.au>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank
- Li <Frank.Li@nxp.com>, Leo Yang <leo.yang.sy0@gmail.com>, Bart Van Assche
-	<bvanassche@acm.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net 0/4] net: mctp: i3c: fix locking deadlocks and
- device/bus teardown races
-Thread-Topic: [PATCH net 0/4] net: mctp: i3c: fix locking deadlocks and
- device/bus teardown races
-Thread-Index: AQHdiuq/xFA1OS//xkapKW1SPASgXw==
-Date: Sun, 13 Dec 2026 10:14:33 +0000
-Message-ID:
- <VI0PR83MB05901EE564980ED346E4DEA1F2512@VI0PR83MB0590.EURPRD83.prod.outlook.com>
-References: <20261212-net-mctp-i3c-v1-0-f91e4d7962de@microsoft.com>
- <20261213021145.3409452-1-samagazaryan@google.com>
-In-Reply-To: <20261213021145.3409452-1-samagazaryan@google.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: VI0PR83MB0590:EE_|GVXPR83MB0656:EE_
-x-ms-publictraffictype: Email
-client-request-id: c7cbd1cb-bf09-43e1-a6d5-c910b49c8a2e
-request-id: 47c6bcd8-1a70-4381-2b81-08df5901e308
-x-ms-office365-filtering-correlation-id: 47c6bcd8-1a70-4381-2b81-08df5901e308
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|11063799006|4143699003|38070700021|18002099003|22082099003|7146999003|261028144727099003|261026140227099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- 9AO2nvLDH1OD7p3aM+7fPft6ZcbILJQSQ7C4X7hI7NRIDAQ4DA1xXNiCQOXbaME9+TJVaBHChsHLFHFZUCmp4sId356YkZ80lPzOGVPgGMqG917b5zHdDSvBOZP/TqrLq0MItrtmDuqee+wMWtyqhuJIZaq1814ld93i7HncX1II4uj575alneAfjcWjYDF3Lz+VjvGhbuAKPru7wVy2wzA8q2UxDU0lCOpLVDQRLIdOovLXfNRpnewKnrPxu1pPYpTs0fzxzCWQd4Wh/wEIJTXIyOCFwBLknhrRTqqoGV04V2p0BN/hFjFWHcaeGHqeqJU9+pdTnGgDEiDB0+IR3Fpmkn1vIHc7XT5F3AA89tE4CRFcMp+pz9ofwyZBRAFt5nM0P6ZaN/NzN13XX5qMoRlr1Gyo4BfrE9UwM9RcGanuezonoX0DgNPoGvE+ksqhCpeLwYRVM+7Kkb0UvAPOHeRpPkmS6EPotsi/ghfiAktZ9Xwr1fsNuoiUXmEDlkzNTGdnIfmVMlWPr1ngFLSfai2EKnM/o3ZsxhZq+0gTyiTkAv5pFYVHOcQmhwdGtMjCWFDCrWJQk6S52jnlTMxptuPiD/99CN5t5yFnB54nM+GFbhy56AdIkdGNOQytKDaLEdiAa+egpweQW5bECdfNXfJRUqfZ8awc33eiigEZygILgaCP5/ciu3liiR5eUUxKvYtd7lzo3Vsid37vvr7Vkj+GvpH8tzxy/q9Eg3MD0X4=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(38070700021)(18002099003)(22082099003)(7146999003)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?6+6zKsVoECtMoPyu8BKx9OZ+D/zTMIFg6TCGqx7BaL8THDcvhnfBR8bbFJcf?=
- =?us-ascii?Q?Z3zGrXlEXL+SIclzNiTcHYjh3z96O2UqTuaFsLgEPtq479zW+3+H8FLMLk2+?=
- =?us-ascii?Q?WGIVwOIYVgBBB2zBKQCxJs0RCJhHAbcFc9MaO1pwb8NmKWPBiqHZSW7Ujqzl?=
- =?us-ascii?Q?+255GhgCtRKSlRy91VcaY9EhCcOxKKv2zmXJXD+hVH9E8B0AuiD+ZqNh4Q3r?=
- =?us-ascii?Q?2Sv23FfcvsyPdxonrJamIFA/eCNy+0HNXjJjZGf4+ThCy++5mHDan6R9SLWg?=
- =?us-ascii?Q?gJbPlduH7dUpZGOM/iXYjlQ0kNWjkmCrO13HMrqGkEuyNs1joox0nIiprFq5?=
- =?us-ascii?Q?iIepXQR4fXsot2GA9SlOqg2XpIrU5nzQA3y1YKMXefypHhffsuEcpt58gDRz?=
- =?us-ascii?Q?OpoVqZnT687DANPGvrK4dpfTNvk26HJifAHS7XvA/6D70ZkHczazmp1n39ih?=
- =?us-ascii?Q?jnYJ/UpQQ2XhrKP6C0LfYHLayswsl6C7zw3GGlljzZObdpu8VOqTBNHquBgk?=
- =?us-ascii?Q?dUB8gkIvbIP+cd9zs6+iQmgYooNf0GcJnvV8xMqZEY8Y0EGwrw/JMjKxsDXI?=
- =?us-ascii?Q?DWnzTfpiEfHNkPyJ0RUenZ8i+VyTt6b1typMQKCmZP1hlfkQq8SZADMomphf?=
- =?us-ascii?Q?PoSfwl3iS+ja63arAjxdjoiXe0FqnwvDWXg7CvGhHA4SdCzGVNZdwPyEznbb?=
- =?us-ascii?Q?eyQ6V5X12z/VCWpj4/l2F+6CSBjboJnqRsLo5U2AA4RB5sZofnW3IOkIdbIq?=
- =?us-ascii?Q?dI46I/fTNfeQfhYFWocURJWLtxUmplO0uXzE8HTzeMEJYuxe1R5i6XPb03Tn?=
- =?us-ascii?Q?jIybXwbMJ8yCNz5iMLzOFztquQBtJ/xN8D/aRs2ym4qR0kx02BE5UtVL+XLF?=
- =?us-ascii?Q?76rGLcpGoBol2mSLFyUpXpVokQYQU4WaAwC7S2bcwpOR/sVqnDhpoc8ZvpU/?=
- =?us-ascii?Q?P93i7yglEhbftRnxJgN2L/7c4COf2m92l9PoqONVtD2+OCiQZimSGFfYYl2R?=
- =?us-ascii?Q?RDF5l9P6P0hzyyvXF4VgHIQ/U64IDKi6NWLeMtIE1yNa8KwuRLkxBmIPVjBg?=
- =?us-ascii?Q?w0A7E8IZvgLdbBEWqoGq9lOy4DGeF2crBe8FRru8IbD7LNNw1gWXBExftffE?=
- =?us-ascii?Q?+BMRk5edV3ITCgqbzJXjCEiXAdgGlb44gAykvd6g6VSE8EH0iqUip7MnESQJ?=
- =?us-ascii?Q?FhHa+4eAhUoCFdkan5S3PSTZQdGXUhsK5WM4H7Be1sOW+7gEVEa7DKYjZVrL?=
- =?us-ascii?Q?sDpUM+tke0eYemFchiBuEvuPi7v2zmnb2gGqafuRjMIlHaJSaMEjFeUVI90U?=
- =?us-ascii?Q?r/JvyvPhH8B+IzRR+nEWO8FlMuadoRF46yxSCVgbIZIxbMpb8Kr9u3D75QAp?=
- =?us-ascii?Q?dAW+/TkfRvlh2uLyG9GbxX4jEgChfykKhrXR+JrT+Qxq6HplO28gL4zO0pvg?=
- =?us-ascii?Q?lS2tzsrQF/i1eNwXB4TPm7tWkkuYsBTlV0afxW2ZeHJwIhM+amlBMdbyeEbt?=
- =?us-ascii?Q?+R9pLGOPnmYhjQjOtSUsXeeoAm7SATjerX4McyEu7nkv4gPM6VjwPdQWbGSe?=
- =?us-ascii?Q?iCz6wiMwAXtmdxKkmAI6+aAne3LhCbrbGYfuqyLP+ixXOFB6ONplT7TsXEv2?=
- =?us-ascii?Q?nHplCCL67nvCI4h/cIcq9Gm3FNtCiZHlye3jlOHLtslW?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAem7agB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 655941F00936;
+	Sun, 13 Dec 2026 10:15:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797156942;
+	bh=mmuwG0b199Aw7c3jYXas9Rqfgv3XapAAMqgCn5armRs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BAem7agB6gYjsaLWO7wE5rI5FhM9mqBEFKhpjeCWLN+zBIdRfcjsIv6YVh5gOnE5/
+	 IQ85E/iWOk0MmoHArFBKIi/r2im3E9esWFtCMWsWlVfLiAAfAdxFe8kQTwvnfZdCxV
+	 n8nCjLhoepWMiEqUZ0bc7NE35YYCioaXwb5YSCTDF9xIfhlZrgVvT4yTTIFqjjwKby
+	 WjEhzh9IrYgvDKPRNBPMQC1f7tT8Ej7A1NygtTRHVAd7r2MzqYYqnVIEycls14hN5s
+	 YbBnveW51mJNCgvfATpWPVg9CyzDtKYkpdr1E9T602CTVbjDdgssYwTr9BNqtro9jd
+	 SeOxmWyimZ1cw==
+Subject: Re: [PATCH net v2 1/2] net: ipa: ignore BYE before the modem's QMI
+ service is known
+From: netdev-bot+sashiko@kernel.org
+To: muralikrishna2444b@gmail.com
+Cc: elder@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org
+Date: Sun, 13 Dec 2026 10:15:41 +0000
+Message-ID: <179715694192.3136.16637119215550587304@kernel.org>
+In-Reply-To: <20261209095540.13069-2-muralikrishna2444b@gmail.com>
+References: <20261209095540.13069-2-muralikrishna2444b@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -152,33 +63,225 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: microsoft.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VI0PR83MB0590.EURPRD83.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47c6bcd8-1a70-4381-2b81-08df5901e308
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 10:14:33.6216
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: rkgkLSmRh25zTRajqUsMrUgPNCO+z9ryAJQrgyTJJeKPTbaslduzk03t5EC/ZPF4RU0gt3dVczXa9hdlX4/nXxRxAifqAjibuN53Rq0ic6k=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR83MB0656
 
-On Sun, Dec 13, 2026 at 02:11:45AM +0000, Sam Agazaryan wrote:=0A=
-> Just a heads-up that patch 2/4 overlaps with a fix I sent earlier this=0A=
-> week for the same mi->lock vs IBI drain deadlock [1]. It has=0A=
-> Reviewed-by tags from Matt and Frank and is waiting in netdev's queue.=0A=
-=0A=
-Hi Sam,=0A=
-=0A=
-Thanks. Your fix is in net-next as 9e50f59f80d8, so I'll drop 2/4.=0A=
-4/4 is also already covered there by 5a3f240e32b2 ("mctp: i3c: Fix=0A=
-potential thread leak on registration failure"), so that goes too.=0A=
-=0A=
-I'm withdrawing v1. I'll recheck the TX-thread stop and device-removal=0A=
-locking from 1/4 and 3/4 against net-next, including the lifetime of=0A=
-mi while the TX thread releases its lock, and follow up with whatever=0A=
-I can validate.=0A=
-=0A=
-Thanks,=0A=
-Felix=0A=
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In ipa_server_bye() (drivers/net/ipa/ipa_qmi.c:164) the new
+  check returns early for every BYE while modem_sq.sq_family is 0.
+- [Medium] net: ipa: data race on modem_sq across ipa_server_bye() and
+  client paths
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a use-
+  after-free.
+
+--
+
+net: ipa: ignore BYE before the modem's QMI service is known
+
+This patch makes ipa_server_bye() return early until
+ipa_client_new_server() has filled in modem_sq. A BYE that arrives
+between server setup and the modem's NEW_SERVER then no longer resets
+the QMI handshake flags. The patch also orders the modem_sq stores
+using smp_store_release() on sq_family, paired with smp_load_acquire()
+in ipa_server_bye().
+
+> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+> index d771f3a71f94f..f71e1e29c130c 100644
+> --- a/drivers/net/ipa/ipa_qmi.c
+> +++ b/drivers/net/ipa/ipa_qmi.c
+> @@ -154,6 +154,16 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
+>  
+>  	ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
+>  
+> +	/* The server handle is set up before the client handle, and the
+> +	 * modem's address is only known once ipa_client_new_server() has
+> +	 * filled in modem_sq.  A BYE that arrives before then can't be
+> +	 * tied to the modem, so ignore it.  The acquire pairs with the
+> +	 * release in ipa_client_new_server(), which runs on the client
+> +	 * handle's workqueue.
+> +	 */
+> +	if (!smp_load_acquire(&ipa_qmi->modem_sq.sq_family))
+> +		return;
+
+[Severity: Medium]
+Can this early return leave indication_requested set for a modem instance
+that has already gone away?
+
+ipa_server_bye() is the only place that clears modem_ready,
+indication_requested and indication_sent. The SSR notifier
+ipa_modem_notify() in ipa_modem.c only calls ipa_uc_power(),
+ipa_smp2p_notify_reset() and ipa_modem_crashed(). None of those touch
+ipa->qmi.
+
+The window where sq_family is 0 exists at initial setup. It opens again
+after every modem BYE, because the memset below clears modem_sq.
+Consider this sequence:
+
+1. A modem instance sends INDICATION_REGISTER before the client handle
+   has processed NEW_SERVER. The commit message says this can happen.
+   ipa_server_indication_register() then sets:
+
+	ipa_qmi->indication_requested = true;
+
+2. That instance crashes or is stopped before NEW_SERVER is seen. The
+   new check above drops its BYE.
+
+3. On the next modem boot, ipa_client_new_server() fills in modem_sq
+   and INIT_DRIVER succeeds, so modem_ready becomes true. uc_ready is
+   already true on any SSR boot.
+
+   ipa_qmi_ready() then calls ipa_qmi_indication(). It sees the stale
+   indication_requested and sends INIT_COMPLETE before the new instance
+   has registered. ipa_server_init_complete() sets indication_sent to
+   true. On initial boot, ipa_qmi_ready() also clears initial_boot and
+   calls ipa_modem_start().
+
+4. The new instance then sends its own INDICATION_REGISTER, and
+   ipa_qmi_indication() returns early:
+
+	if (ipa_qmi->indication_sent)
+		return;
+
+   The new instance never receives INIT_COMPLETE after registering.
+
+Before this patch, the modem's BYE in this window cleared these flags.
+The follow-up commit "net: ipa: ignore BYE for nodes other than the
+modem's" keeps the sq_family check ahead of its node check, so this
+still applies at the end of the series.
+
+The commit message also says:
+
+    Before then the BYE can't be tied to the modem, so a BYE from the
+    modem itself in that window is ignored too.
+
+Is that accurate? ipa_server_indication_register() and
+ipa_server_driver_init_complete() both receive the requester's struct
+sockaddr_qrtr *sq. The modem's node is known as soon as either request
+arrives.
+
+Could that node be recorded there and matched against the BYE node?
+That would filter unrelated BYEs without dropping the modem's own.
+
+>  	/* The modem client and server go away at the same time */
+>  	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
+>  
+
+[ ... ]
+
+> @@ -451,9 +461,10 @@ ipa_client_new_server(struct qmi_handle *qmi, struct qmi_service *svc)
+>  
+>  	ipa_qmi = container_of(qmi, struct ipa_qmi, client_handle);
+>  
+> -	ipa_qmi->modem_sq.sq_family = AF_QIPCRTR;
+>  	ipa_qmi->modem_sq.sq_node = svc->node;
+>  	ipa_qmi->modem_sq.sq_port = svc->port;
+> +	/* Set last: ipa_server_bye() reads the node once this is set */
+> +	smp_store_release(&ipa_qmi->modem_sq.sq_family, AF_QIPCRTR);
+>  
+>  	schedule_work(&ipa_qmi->init_driver_work);
+
+[Severity: Medium]
+Can storing sq_family last leave modem_sq torn when this races with
+ipa_server_bye()?
+
+qmi_handle_init() gives server_handle and client_handle separate
+ordered workqueues. ipa_server_bye() runs on the server handle's
+workqueue, ipa_client_new_server() runs on the client handle's
+workqueue, and ipa_client_init_driver_work() runs on the system
+workqueue through schedule_work(). Nothing in struct ipa_qmi
+serializes access to modem_sq across these three contexts.
+
+The release/acquire pair orders the stores here. It does not exclude
+the plain memset() of modem_sq in ipa_server_bye().
+
+Suppose sq_family is still AF_QIPCRTR when NEW_SERVER for a rebooted
+modem is handled. That happens if the BYE from the previous instance
+is still queued on the server handle. The modem keeps its QRTR node
+id, so that BYE would also pass the node check added later in the
+series. With this patch alone, a BYE from any unrelated node works
+here too. This interleaving is then possible:
+
+1. ipa_client_new_server() stores sq_node and sq_port.
+
+2. ipa_server_bye() sees sq_family set and does the memset() of
+   all of modem_sq.
+
+3. ipa_client_new_server() does the smp_store_release() of
+   sq_family and schedules init_driver_work.
+
+modem_sq is left with sq_family set to AF_QIPCRTR and with sq_node
+and sq_port both 0. Before this patch, the same interleaving left
+sq_family at 0, so qrtr_sendmsg() rejected the address with -EINVAL.
+Now the address passes that check. ipa_client_init_driver_work() then
+sends INIT_DRIVER to node 0 port 0 instead of the modem, and the
+handshake can stall.
+
+The send side has a related problem that predates this patch.
+ipa_client_init_driver_work() and ipa_server_init_complete() pass
+&ipa_qmi->modem_sq straight to qmi_send_request() and
+qmi_send_indication(). qrtr_sendmsg() checks addr->sq_family and
+looks up addr->sq_node. qrtr_node_enqueue() then reads to->sq_node
+and to->sq_port again for qrtr_tx_wait() and for the packet header. A
+memset() in ipa_server_bye() between those reads can build the packet
+and the TX flow accounting from a mix of old and zeroed fields.
+
+All three contexts can sleep. Would a mutex in struct ipa_qmi be
+simpler here? It would cover modem_sq and the readiness flags. The
+senders could copy modem_sq into a local struct sockaddr_qrtr under
+the lock and send from the copy. The early return in ipa_server_bye()
+would then be a plain sq_family check under the same lock.
+
+[Severity: High]
+This is a pre-existing issue that this patch did not introduce. Can this
+schedule_work() queue init_driver_work again after ipa_qmi_teardown() has
+already cancelled it?
+
+ipa_qmi_teardown() cancels the work before it stops the client handle's
+receive worker:
+
+void ipa_qmi_teardown(struct ipa *ipa)
+{
+	cancel_work_sync(&ipa->qmi.init_driver_work);
+
+	qmi_handle_release(&ipa->qmi.client_handle);
+	...
+}
+
+The client receive worker is only stopped inside qmi_handle_release().
+That function clears sock->sk->sk_user_data and calls
+cancel_work_sync(&qmi->work).
+
+The worker may handle a NEW_SERVER for the modem service in between.
+That can happen if a modem restart races with ipa_remove() or shutdown,
+or if a NEW_SERVER is already queued on the socket.
+ipa_client_new_server() then queues init_driver_work on system_wq again,
+and nothing cancels it. The destroy_workqueue(qmi->wq) call in
+qmi_handle_release() does not flush work on system_wq.
+
+After ipa_remove()->ipa_teardown()->ipa_qmi_teardown() returns,
+ipa_remove() calls kfree(ipa). ipa_client_init_driver_work() can then
+run on the freed struct ipa, starting with:
+
+	ret = qmi_txn_init(qmi, &txn, NULL, NULL);
+
+That call takes txn_lock and allocates from the txns idr of a
+client_handle that has already been released and memset, or freed. If
+the work runs before kfree(), it still operates on a client_handle that
+is being released at the same time.
+
+Would calling cancel_work_sync(&ipa->qmi.init_driver_work) after
+qmi_handle_release(&ipa->qmi.client_handle) close this window? Moving
+the existing cancel there would also work.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209095540.13069-1-muralikrishna2444b%40gmail.com
