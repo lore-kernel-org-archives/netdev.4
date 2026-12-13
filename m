@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797133346;
-	b=5csZ2HUuMvW1EAh3smbn9LLQLv4539R1Y6D74c4H0lrC9V6PZcLyU+1WEKOQ2UNrSaSt
-	 ZyYBQZlV75Ye8uKsWOSvVqJuGODjQZ/AjnO/oe1hN/+Lj7A4ZsBKQFYV/UK7dno/zKxJo
-	 r+60M6/9uzayztGbe1QdbG0DA3sfoAHxB6BFrHf5/1Sdlyx8dzEYB/MLyWeVA6LLrziLO
-	 jKGILiJBx4+wGGqWZwmOOuzR2mxStJCz1WcEA8x9Oqgkw0bmP1cfkKpyTzyTO0s9paUd6
-	 PwFAsJi1eu5O8su4k5rvYt5l/pxEfUfCqgEz3Z1weJ8DYtdkln0TM7uZO1QYtJ25dug==
+	t=1797133348;
+	b=TbgTlieA3VsS9DuUEtxCDo13dM+Jzictmm9mfRMVAoXZHoNtSmOJPuJxP0V5YitRsSq+
+	 1YM4RgY2WXijLKg4SuS1DQKeVnNGejmdEeuvTbqLQUr9FV3/mtiZ/3rremrtzPsTt39Vk
+	 YA4hwU/fcO6immPMsqgQCIVD/J0z7tq0mxe/tkgra4QBpMn5kVS+CfzSas+43Bgb3+PJd
+	 nxwkPxVMRY9wS4CTZPX5z+QorV4CawlNJsY3Lh1ikuDm/Ls6C64GAnJcTQSoM+v4QF7dx
+	 iQGWySiMY7AW8hcT5sbj5jo+yJUwPe6nMAu5ddbf2Xbw0fVYS1xwo1e0K+fgh0LE/Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797133346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797133348;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=xOX+zTZBb/guJ7YEAzSNUKG4/ev/Bq8YcHmzcwCLiz4=;
-	b=kHJPh5M+qKUO1xtGSy3qP0MsdLUS2tvoI9gljzLD2rUfOSNgvpkJMCj6GuTCDb5Ac2re
-	 aPg/XA7Mh27Jc4+HDs40xIXbI6zv4gDIFmh9RW/xehUmlOUJvxX6v4KHOcoGk5+cEz8yU
-	 HckoJlfFvY61dlPlrR/yU30DGXrPaeliqWH2JBkIPST14qVDjFS6Ys9DeDXnBWmeaQ/lb
-	 wPliyQMXKtaqG4FfzLKu+TH7DDzBQojkR8GE80CWkZf9EthYf1pGjlgOxnNcDrl8r5H4e
-	 PIClhssRL6MYJxaBks6vreD3IBpUtV52MdXw4t+BX3nNpEbN9CSMqmdRsd2VjQvLndg==
+	bh=DHtic1g3ub4Xzk8Mjz5qYuV99orA83Mx3uyQ4/fC15U=;
+	b=TfzckPvQdXIfLB79uJnfOZwDI3CzPwKa+rnjiuUQwfRgihJ9T5jVSZ2xawWrcglVRDZZ
+	 7V97Yoge+8FCv6COjAOIcXVH9cNtLFrb7fhv7mFHAw9YuWipbagac+3/cytns58NRDw7F
+	 VsONb4fAwtZ21KgLMFFPCuwogQWVk8QCNsUhQt5LzEzAdglgegxZn44ZfiZk/x52RRlv2
+	 S6u8h3LGsjTAuhxIaF6PbQNN7tU6/gZeNNmTcbXUpa3vBwbnGInCyfhlF6OsKJ3h+8YNT
+	 EiHYLpChSdDfORJnFDSaW5r/34exptYvggNH6t/YMuTLAMv0fusoHrL+/7tafa0tGXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxQUuZhz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUVyIyDo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4746606A329;
-	Sun, 13 Dec 2026 03:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C848A606A32C;
+	Sun, 13 Dec 2026 03:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxQUuZhz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62BDA1F00936;
-	Sun, 13 Dec 2026 03:42:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUVyIyDo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BD361F01562;
+	Sun, 13 Dec 2026 03:42:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797133346;
-	bh=xOX+zTZBb/guJ7YEAzSNUKG4/ev/Bq8YcHmzcwCLiz4=;
+	s=k20260515; t=1797133348;
+	bh=DHtic1g3ub4Xzk8Mjz5qYuV99orA83Mx3uyQ4/fC15U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bxQUuZhzhLscM1Ffg+pjdpD1ODVeO1DvvMVgzAt21RB2JVKHzU6clhTKkpJKwYoXi
-	 LMkrQPJFLBnp+JvrnBg86FykdpurB4QWgDWcxeT7jiPO/5CsWrLQmxS1E0IpcihBUP
-	 WsIo8zcLUL6gURc2lTebrR6YeuVi6n/JckKZB/Z+nKlT2WntSV7BRV/JKUac4suu8d
-	 tzdFRItaWbKm41MpPjjSZ+JWK7jjPVtOapKO2ThlES2qfuQn36APAbn24Ki1CEo1Zt
-	 b+p7oSElP94DlRjQ5iRnkORQl0YV9GcvOYkMdXZd7qlRyPCwcJRBPQryria/elkDyF
-	 mT7XyM7oSsKiQ==
-Subject: Re: [PATCH net v4 2/7] tls: device: don't let the NIC encrypt
- fallback output again
+	b=YUVyIyDo8iJ+SNLh3x7kEkYyuAbfCpupztUU8rOZgYgWe73k1VQP9S7fqFiIofqoM
+	 kzitKf7EVABoY4HdsuxZhYmqcJtCmP4NRO3ZEZ3lsgZdibdrX5NkNZmhi8goNRwIkL
+	 fZexO9eqCC54kdCWOVKrXkTsoyXBPi5Hf+s0SYA7XBZNNhwdc9naFQ6CIN1UaCXvn8
+	 oeLeQ2rIkJUBww/eVet7HN2PcjAjnjosMFvahxIq2S1d5Pl9IglQ1CHlqUqOSqgNQA
+	 +9+bQV9gqLFWIyxxiYrovKj96lfmiN3XQaBwaR1hDzWl6G8xe4zWSSFbml20+ZL5jT
+	 YGwaWTM9gggmg==
+Subject: Re: [PATCH net v4 4/7] selftests: net: py: reap commands that fail to
+ report ready
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
  corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
  rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
  linux-doc@vger.kernel.org, shuah@kernel.org
-Date: Sun, 13 Dec 2026 03:42:24 +0000
-Message-ID: <179713334492.3136.2593646258495821618@kernel.org>
-In-Reply-To: <20261209030310.1207320-3-rjethwani@purestorage.com>
-References: <20261209030310.1207320-3-rjethwani@purestorage.com>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 03:42:26 +0000
+Message-ID: <179713334676.3136.6649543024873606214@kernel.org>
+In-Reply-To: <20261209030310.1207320-5-rjethwani@purestorage.com>
+References: <20261209030310.1207320-5-rjethwani@purestorage.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,118 +68,163 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch adds `skb_is_decrypted()` to
-  `tls_is_skb_tx_device_offloaded()` (include/net/tls.h:361-370).
+- [Low] The commit message describes the baseline behaviour on a
+  readiness timeout wrongly, and leaves out the main bug that the patch…
+- [Low] cmd._reap_unready() in
+  tools/testing/selftests/net/lib/py/utils.py ends with `self.ret =…
 
 --
 
-tls: device: don't let the NIC encrypt fallback output again
+selftests: net: py: reap commands that fail to report ready
 
-This patch adds a skb_is_decrypted() check to
-tls_is_skb_tx_device_offloaded(). The NIC then no longer encrypts
-software fallback output, or data queued before TLS_TX was enabled, a
-second time. The patch also updates the helper's description in
-tls_set_device_offload() and in tls-offload.rst to match.
+This patch changes the cmd class in the net selftests Python library. A
+command that never reports ready is now SIGKILLed when the wait times out.
+If it closes the ready FD instead, it gets SIGTERM and then SIGKILL. In
+both cases it is reaped before the ksft_wait pipe is closed. The patch
+also stops process() from writing the resume byte to a command that is
+about to be terminated, and fd_read_timeout() now uses poll() instead of
+select().
 
-> diff --git a/include/net/tls.h b/include/net/tls.h
-> index 0b001b8ab1c3b..9998b55820919 100644
-> --- a/include/net/tls.h
-> +++ b/include/net/tls.h
-> @@ -365,7 +365,8 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
+> A command that never reports ready gets SIGTERM and a one-second
+> communicate(). If it ignores SIGTERM, TimeoutExpired escapes and
+> leaves it running with its pipes and the ksft_wait FD open.
+>
+> When the readiness wait times out, SIGKILL the command: it may ignore
+> SIGTERM. When it closes the ready FD instead, send SIGTERM as before,
+> then SIGKILL after one second.
+
+[Severity: Low]
+Does this describe the old timeout behaviour accurately?
+
+Before the patch, when the readiness wait timed out, fd_read_timeout()
+raised TimeoutError in cmd.__init__():
+
+    msg = fd_read_timeout(rfd, ksft_wait)
+    os.close(rfd)
+    if not msg:
+        terminate = self.proc.poll() is None
+        self._process_terminate(terminate=terminate, timeout=1)
+
+That exception went straight out of cmd.__init__(), so neither
+os.close(rfd) nor the "if not msg:" branch ran. The command was never
+signalled or reaped. rfd, the stdout/stderr pipes and ksft_term_fd all
+leaked, even when the command would have honoured SIGTERM.
+
+The old code only sent SIGTERM and called communicate(timeout=1), with
+the TimeoutExpired escape, on the EOF path. That is the case where the
+command closed the ready FD without writing anything.
+
+The message also leaves out that callers now get CmdInitFailure instead
+of TimeoutError when the readiness wait times out. No in-tree caller
+appears to catch TimeoutError from bkg(), so this only affects the commit
+message.
+
+Could the commit message describe the old timeout path as it was, and
+mention the change of exception type?
+
+> diff --git a/tools/testing/selftests/net/lib/py/utils.py b/tools/testing/selftests/net/lib/py/utils.py
+> index 1727bc4180733..fde640bb903d3 100644
+> --- a/tools/testing/selftests/net/lib/py/utils.py
+> +++ b/tools/testing/selftests/net/lib/py/utils.py
+
+[ ... ]
+
+> @@ -91,20 +93,71 @@ class cmd:
+>                  os.close(wait_fd)
+>              if ksft_ready is not None:
+>                  os.close(ready_fd)
+> -                msg = fd_read_timeout(rfd, ksft_wait)
+> -                os.close(rfd)
+> +                timed_out = False
+> +                try:
+> +                    msg = fd_read_timeout(rfd, ksft_wait)
+> +                except TimeoutError:
+> +                    msg = None
+> +                    timed_out = True
+> +                finally:
+> +                    os.close(rfd)
+>                  if not msg:
+> -                    terminate = self.proc.poll() is None
+> -                    self._process_terminate(terminate=terminate, timeout=1)
+> +                    self._reap_unready(kill=timed_out)
+>                      raise CmdInitFailure("Did not receive ready message", self)
+>          if not background:
+>              self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+>                           timeout=timeout)
 >  
->  	return sk && sk_fullsock(sk) &&
->  	       (smp_load_acquire(&sk->sk_validate_xmit_skb) ==
-> -	       &tls_validate_xmit_skb);
-> +	       &tls_validate_xmit_skb) &&
-> +	       skb_is_decrypted(skb);
+> +    def _reap_unready(self, kill):
+> +        """Stop and reap a local command that did not report ready.
+> +
+> +        One that closed the ready FD gets SIGTERM and a second to exit.
+> +        One that never answered may ignore SIGTERM: SIGKILL it. Bound
+> +        the wait for its output: what it started may still hold its
+> +        pipes open after it exits, so take the output that is there.
+> +        Reaping is separate and not bounded: once SIGKILLed, the command
+> +        cannot run on, so wait for it to exit.
+> +
+> +        Close the ksft_wait pipe last, once the command is reaped:
+> +        ksft_wait() takes EOF on it as leave to go on.
+> +        """
+> +        if self.proc.poll() is None:
+> +            if kill:
+> +                self.proc.kill()
+> +            else:
+> +                self.proc.terminate()
+> +        try:
+> +            stdout, stderr = self.proc.communicate(timeout=1)
+> +        except subprocess.TimeoutExpired:
+> +            # kill() is a no-op once the command is reaped.
+> +            self.proc.kill()
+> +            try:
+> +                stdout, stderr = self.proc.communicate(timeout=1)
+> +            except subprocess.TimeoutExpired as e:
+> +                stdout, stderr = e.stdout or b"", e.stderr or b""
+> +        self.stdout = stdout.decode("utf-8", "replace")
+> +        self.stderr = stderr.decode("utf-8", "replace")
+> +        self.proc.stdout.close()
+> +        self.proc.stderr.close()
+> +        # Exited, or SIGKILLed above if communicate() timed out.
+> +        self.ret = self.proc.wait()
+> +        self._close_term_fd()
 
-[Severity: Medium]
-This fixes the double encryption. However, cxgb4 and bonding also use this
-helper to pick a queue or a slave. Can this split one kTLS offloaded TCP
-flow across two TX paths that are scheduled independently? If so, a pure
-ACK or FIN could overtake earlier data.
+[Severity: Low]
+Can this proc.wait() in cmd._reap_unready() block indefinitely?
 
-For cxgb4 with TC-MQPRIO channel offload, cxgb_select_queue() does:
+The docstring says "once SIGKILLed, the command cannot run on, so wait
+for it to exit". However, SIGKILL does not wake a task that is in
+uninterruptible sleep in the kernel.
 
-drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:cxgb_select_queue() {
-    ...
-		txq = netdev_pick_tx(dev, skb, sb_dev);
-		if (xfrm_offload(skb) || is_ptp_enabled(skb, dev) ||
-		    skb->encapsulation ||
-		    tls_is_skb_tx_device_offloaded(skb) ||
-		    (proto != IPPROTO_TCP && proto != IPPROTO_UDP))
-			txq = txq % pi->nqsets;
-    ...
-}
+Take a ksft_ready helper such as xdp_helper or napi_id_helper that misses
+the readiness deadline because it is stuck in D state, for example on a
+lock in a driver's bind or ioctl path. The sequence would be:
 
-cxgb4_mqprio_enable_offload() places the mqprio queue ranges above
-nqsets:
+cmd.__init__()
+  fd_read_timeout() raises TimeoutError
+  _reap_unready(kill=True)
+    proc.kill()
+    proc.communicate(timeout=1) -> TimeoutExpired
+    proc.kill()
+    proc.communicate(timeout=1) -> TimeoutExpired
+    proc.wait()    <- no timeout
 
-	qoffset = mqprio->qopt.offset[i] + pi->nqsets;
+Before the patch, a readiness timeout raised at once and the Python test
+run carried on. With this change, the whole test file stalls until the
+kselftest runner timeout kills it, and the results of its remaining
+subtests are lost.
 
-t4_start_xmit() then sends those indices through the rate-limited
-ETHOFLD path:
+If the kernel operation finishes eventually, wait() just returns late. It
+only hangs for good when the kernel stays stuck.
 
-	if (unlikely(qid >= pi->nqsets))
-		return cxgb4_ethofld_xmit(skb, dev);
+Would it make sense to bound this wait as well, or at least mention the
+trade-off in the commit message?
 
-Before this patch, every skb of an offloaded socket was moved to the NIC
-ring. Now only skbs with decrypted set are moved. These skbs would stay on
-the ETHOFLD queue instead:
-
-  - pure ACKs from __tcp_send_ack()
-  - FIN-only skbs from tcp_send_fin() via tcp_init_nondata_skb()
-  - pre-offload data, where tcp_sendmsg_locked() sets
-    decrypted = !!(flags & MSG_SENDPAGE_DECRYPTED), which is 0
-
-Those skbs would get the mqprio class shaping, while the data of the same
-flow would not.
-
-For bonding, __bond_start_xmit() still pins decrypted skbs to the TLS
-lower device:
-
-	if (tls_is_skb_tx_device_offloaded(skb))
-		return bond_tls_device_xmit(bond, skb, dev);
-
-That slave was chosen once, at offload time, in
-__bond_sk_get_lower_dev():
-
-	hash = bond_sk_hash_l34(sk);
-	slave = slaves->arr[hash % count];
-
-The flow's other skbs now go through bond_3ad_xor_xmit() and its per-skb
-hash. The usable slave array can change after offload, for example when a
-slave is added or removed or a link goes up or down. Could those skbs then
-leave on a different slave than the data?
-
-The "Out of order" section of Documentation/networking/tls-offload.rst
-says:
-
-  Introducing extra processing in NICs should not cause packets to be
-  transmitted or received out of order, for example pure ACK packets
-  should not be reordered with respect to data segments.
-
-The commit message says these skbs are "steered like other TCP traffic
-rather than pinned to the device crypto path". It doesn't mention the
-reordering within one flow, or the new shaping of ACKs on cxgb4.
-
-The later patches in the series don't touch the helper, cxgb4 or bonding,
-so this seems to remain at the end of the series.
-
-Would it make sense to keep the socket-only test for queue and slave
-selection? The decrypted-aware test could then be used only where the
-driver decides whether to apply crypto.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209030310.1207320-1-rjethwani%40purestorage.com
