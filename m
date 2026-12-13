@@ -1,74 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126718;
-	b=pLhd5yenlmbfeFwJoi5lCgKIUNJdaNPoE2HpLOjiW4LIBxhQNIuUvPE2ReQxca6U3HPB
-	 hnpdQNWND2USr8Xj4/sU5gvUd+hhKQqR9wppdxT4tdhLghLYQH/4iJVMpUEiwk2kedqRC
-	 rY+fKU4PFyWA1W81zukCR0bgJ53poizbosapS/ZNWqQZqAkvnEDLtX6E+XjmdItZ59KV6
-	 gLKsJ8NUHgyLd0x6kdZ0k9yLk0JdraXGzCyjXDehVn0B9jRQrML2zFAse4UVmokHJGS2y
-	 xYUx7tQyY9HcVfZ5jpcjsLGPF7mIkfOF7/88TPLRXXXk1RlWjMK/9gG0+RFN9VuglwQ==
+	t=1797126875;
+	b=baQ+280qs6PwTz3jYuvg15qAJgqjwurZtyh/At2PRbk7CV07Jqhfd+YG3GHiGp3Zx3fh
+	 HWZomByus20ZO5emUm7B5DKwWc8OL79ITpse/Q+gmNVHV42HZddMNscft/NPE/DgD1vbk
+	 Ln5OL1s1QIAY4olIvMNXZ+TLlBb3BTFEytCDgvlaVspDkDuBpU08Fxiu4wD82DigH3hgl
+	 R9UtfamxCScmUJ5Ah1DudR+Abd+ALceXIzXJg56cjyJ2XI6swQfMcTNHI+YEmUp1WeHbp
+	 +9tzdd++8HM9a69Ji2IJQSmi1QHZMfe/9hChizFNVyE1JPOT8IvmDE9WTnoV60Cx10Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126875;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=EuZmd6Yl2kg4Tee5wd+yjU6tBD1xr91GSBiiJH7K24Q=;
-	b=pE+j0rLvndlThO77eHzN16rqfPPyH8yNwoa9nx9oLwchJplmh2rpZwSXr/pHFLSmp6wX
-	 S9Jdn/N/QNAb28jNi8kYWqDRtrWYDtdLsiydsgeTK3Is44Z0ZCBTuXE0oKygh4F7CM2yD
-	 5dyvsHymTaIYhs02LpAFu3b/rlyaPY6KaW0g1WmfFSlFT9zIILkTQMC3wj4dRNHb6lnDA
-	 dH7p1UAchafc0Zn2PnrnA5fM6DlS+lsIgMM/hBuX11o75Y7Aw5NgaJC5ZrUvO92W+bnSa
-	 gIAjrLoHY/+wSCuJfRLSJzhniSG4BPeEAyJ83C6qtpr2wPn8eatBuYqjhE1XNTwd2Hw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
+	b=IvXwEBmtzlksQdVzMBSCtZ48b/UkQb0CwaTUppAgsKBsWVzDPGN4K+f0KiFw5Y/wNpvw
+	 3q2A0taUNkOiL147NB19w6wHdOAXcUT8EkJTgXoqx2CMCH/aWRQuy+AKmlABO8ELVZX6Y
+	 m2kbYWdpNb1HxlBKOb7RdmkRmLQq0EFtcMY0YUti9fe30Wqq3PCdp0VQk4bzGKe7B63QT
+	 FcOrKI8yG30xfXtujY5ZJWUJSlqpSXVOKjxH9kUQf1PvAMLCi/vWHASlXMSTe3sLmc+r1
+	 AMSy4oVvIFzjhOwDWusiCqWAUfho2/qDYobyHOACkfYm8jbGRQIeANX76G7u0fHZhRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gd4M41nk;
-	arc=none smtp.remote-ip=209.85.160.197
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahU6SkyX;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3A9606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E3A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB4F606A685
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB4F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gd4M41nk
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55daa76673aso62700701cf.3
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:51:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahU6SkyX
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso1020697a91.2
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797126717; x=1797731517; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EuZmd6Yl2kg4Tee5wd+yjU6tBD1xr91GSBiiJH7K24Q=;
-        b=gd4M41nkTJ38cA4BhdHqnb8ikmV/rFauQ4Vraf6/CZK4qPwuxMkXPBHGN7VBcRS4mk
-         n2IRHRztvFY4Jr2N3RErqpDVvcllII+uzjz9cSRmxx6SMZxEYU/h0rzuHR7JPca9b5DN
-         fF07uW6DmY4QqXPnoxGbDnWIxHmP4duzIfn39vX3NVL4ZWEGehq4jFVqbX5i0N9vA7BO
-         6u1G/tRDiqp/hG2j94pvddK4ogP7lQEkO29dDOz8S90ZXN11U2AWusTwfl798V5uA9vk
-         H6+fN10OJRPw1IYPuklOs0MlXA/aocx3+oPf8B6EgA+S+yxKw71aRcubiaUmcZ8vi/n0
-         j8/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797126717; x=1797731517;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797126874; x=1797731674; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EuZmd6Yl2kg4Tee5wd+yjU6tBD1xr91GSBiiJH7K24Q=;
-        b=CoU4DUzJLz3zjjnZpbl/BXf36vzlyFavKSEaT7jGaa8xi04w6vaMMEuKuhLlQxoPSi
-         ILwqIF7UuMGMyYNGYxBxL4qTFqVSXjLI4FywHfvHbGSkS37XOi33OWtBVcFOhQxUmAlh
-         tjhJgqgFMJDKAtuyPWPqK53VdDQHpwjNP417avlo/BL45wHMHx1pe2iwP8tyb8/pSER+
-         AtjqtdTA+qPEXUgH0kI1J/SJnVxG870iFjViffBWXCL50uuePhMRb0aJVVUK4qGRZhFY
-         kth8TDKhqG8aWEkjC4+S/87NmgLiHHOYZpd88G2C9+OapuzgbMx+CFz/7ocLWAt7532/
-         NfmA==
-X-Forwarded-Encrypted: i=1; AL+hErEPe4iHjYzqentkUyQtmuYB3skIuHyUtzJkNLv5+rWFLLGBZtEslODHiIaz8fHzGaaNO2qpLNQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRdpP/TjT4apGOOUqUX5bxWFXVtuDNX9Zy9pUZdhnsTCUd9GlG
-	nN6TY8WheRqAIFwWu9tSpvVmnihOJ5JU5Bzd7q92LWq3zHH9Bfb0qoki0RRIYmZ/jqDKSq9kPb6
-	ifOaGv4LDvw==
-X-Received: from qknse22-n1.prod.google.com ([2002:a05:620a:8716:10b0:94c:4b48:9001])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3952:b0:93e:c12c:f147
- with SMTP id af79cd13be357-94afdfa3694mr568640985a.81.1797126716950; Sat, 12
- Dec 2026 17:51:56 -0800 (PST)
-Date: Sat, 12 Dec 2026 20:51:56 -0500
-In-Reply-To: <179703552431.3535708.10498891985402384778@skku.edu>
+        bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
+        b=ahU6SkyX9MEMVveRSa0JZ34N5z7yPN5rnTTEJEnY0Mwv/CdEtOPJx3HHuHTt/PkBs9
+         isrPFPdD9YHLrqYmzcS6/nwPjxhmaLq+3pVOZlXv0jiNduw7EeOXKuFwoaRD1K008Frf
+         rtYG4ftn41Xwfw1VI0LuTzJrdroXXMpB2gZwjsbdb+a5bG3fxGf8YaR3xpxfzZQGHfaJ
+         PiEdlIBbAP6G3nHQPjiXQhTGZYaJMRj6jygAOFf/Yrzh4c1b0zkELCdANQ6iync1tAxh
+         8J0xWHtdn4XDMcMf0sr006eiO4i3EOKHPoOKYHnIQI33Ie7AGgg4fWon3b7XNrS+rWwD
+         zbKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797126874; x=1797731674;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
+        b=BgfJ3QgPDq7pq6+EvCK1y+qrghoROug8K95O6a6dsiMnReD3Eh+eM8bk9m2/crH+BS
+         LeBO7Hha1LN2cawfVbBdJ4U2gY4gJIqqVvHy/2JW6EJS/WYsBh8VsJ0SF2jAUmDV3i4A
+         YHBut2HthBFy7zLJyuTTGpXwEcwSvEQMgA2j31H9Dz/XYoVPoCiLlqUNNPWIVLXTkq7H
+         c3EEwZbkkQiZuMZcMSlbCvd5lM6nphuLJqLtZPGcCoQIzBonyUNQ6pM9A+DubSQAp459
+         Cep5DnXiEAxLtVbGty2Y6XYIA2wvJDrely2RXNd2s2/jvKZAj1z+dgvRuSQGMW74Q8c+
+         Qetg==
+X-Forwarded-Encrypted: i=1; AL+hErEa1ByYMf2Bijq7kVAK7cE3BuTdiZmavMObsb+Xo53y2pjwA9lUIexJXNtyIyhW9dvsUg0Or2I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrpbjy2+e0a4vTZgLNeoUgPVWE6QcJfNgM7MN3Hu+gIHMv4N9A
+	HHOakq77ogrIoTiAjIunojrJeiWM6juyLwyFnk7qHOJl6OvGR3yr3nEN
+X-Gm-Gg: AZFdTZcbzhhQWNXFK93OaCqi1jadzV4NPdJTc2uAuTwoKuM3ctIn/86ptPfZjPzfTWm
+	MAreWtNDNSMACMxbFat870jhoY8FrnCN6QlJtOeOXpK7b8UJQNE81jrB0qPVbF3ua6fBLfkyFGU
+	iH+r+XZdqMaHEB37LHxdBpxe+NKs0+PqoFfhlUPcPP0tz0DGxtrqc71zwsdN7zkopTPJsc2Q1Ah
+	Crrr3LOcQC0vVZoLAohAvC/C7QlYYcd4yQ2Fefvxpct2lnz2ZJkxG8U4M1KowHilmu2Fsj90fH7
+	DtskzlRSAXcg0Uj+YPr6Iu2w1p1TW5Dz4BduQVzIE4hEkvjX/01M1U0Ix+2HtQtQAJh/qJbesBN
+	jacoc0hzREXwgFML8SvmFKejMeKA9QDHKdONgos+ZSBcS2fvYw7F594MPwoM/uwqXTO/mOv9rzw
+	/NK83miNVR+hoCdXgm4BbjA3k4whRN9coVieK1wGhCICB9pVsT+Df0Lbj76+AEB8+ZQzvQcGnkj
+	mTDBEjiKk8Vuw8Kezw4/Mn3J2FkL47e3MiQZG4qRpGFge1+42j0xH0vh+aqI1Abgv0z74Zh9sfo
+	4MBpqoRDhaaB8EgcHI0xkjk2iAC/9HjMr6HmqYha2wL8S0A+KPPzC7umjUYNg3bw14G0bgSTSX1
+	6WGMqRqnaxZS2QKpcbhEVgP33GgozsnhR1A==
+X-Received: by 2002:a17:90b:3f10:b0:3b3:bb55:d9c with SMTP id 98e67ed59e1d1-3b8e9d2c08emr1854160a91.2.1797126874104;
+        Sat, 12 Dec 2026 17:54:34 -0800 (PST)
+Received: from localhost ([153.61.198.250])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4897a2sm9833947a91.7.2026.12.12.17.54.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 17:54:33 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 13 Dec 2026 01:54:33 +0000
+Message-Id: <DNJ8B44JLISI.1RNTU4W4IHU2K@gmail.com>
+To: "Andrew Lunn" <andrew@lunn.ch>
+Cc: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
+ "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
+ <dtatulea@nvidia.com>, <noren@nvidia.com>, <netdev@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
+ "Saeed Mahameed" <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch"
+ <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com> <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com> <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch> <DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com> <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,90 +105,35 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <179703552431.3535708.10498891985402384778@skku.edu>
-Message-ID: <willemb.164686ea6dea9@google.com>
-Subject: Re: [PATCH net] net/packet: reject MSG_SPLICE_PAGES in tpacket_snd()
-From: Willem de Bruijn <willemb@google.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, 
-	David Howells <dhowells@redhat.com>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Cheng Yongkang <teel4res@gmail.com>, netdev@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Kyuwon Cho wrote:
-> With a TX ring, packet_sendmsg() hands the message to tpacket_snd(),
-> which sends the frames queued in the ring instead of msg->msg_iter and
-> returns the number of ring bytes it sent. That can be more than
-> msg_data_left(msg).
-> 
-> splice() to such a socket goes through splice_to_socket(), which passes
-> pipe pages to sock_sendmsg() with MSG_SPLICE_PAGES and then releases
-> pipe buffers for as many bytes as sendmsg() reports. Splicing one byte
-> to a socket with two 64-byte frames queued in its ring returns 128, and
-> the loop releases an empty pipe buffer past the one it handed over:
-> 
->   KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
->   RIP: 0010:splice_to_socket (fs/splice.c:827)
->   Call Trace:
->    do_splice (fs/splice.c:863 fs/splice.c:1304)
->    __do_splice (fs/splice.c:1386)
->    __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
-> 
-> MSG_SPLICE_PAGES is in MSG_INTERNAL_SENDMSG_FLAGS, so only in-kernel
-> callers such as splice_to_socket() can set it, and the ring path never
-> uses the pages they pass. Reject it with -EOPNOTSUPP. The non-ring
-> packet_snd() path is unchanged.
-> 
-> Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
-> Suggested-by: Willem de Bruijn <willemb@google.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> This follows Willem's review of the vfs patch that clamps the
-> sendmsg() result in splice_to_socket():
-> 
->   https://lore.kernel.org/all/179607207060.562302.2730435649142138817@skku.edu/
->   https://lore.kernel.org/all/willemb.ef87710a3fc0@google.com/
-> 
-> That clamp stays as defense in depth. Replacing it with a WARN_ONCE()
-> in splice_to_socket(), as iter_file_splice_write() has, is left for
-> after both patches have landed.
-> 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype. It reproduces as any user, in its
-> own user and network namespace: a one-byte splice() from a pipe to a
-> packet socket with frames queued in its TX ring. With the patch the
-> splice fails with EOPNOTSUPP and nothing crashes; write() to such a
-> socket still sends the ring, a splice to a packet socket without a ring
-> still goes through packet_snd(), and psock_tpacket passes. The
-> reproducer is available on request.
-> 
-> Tested on net 035e85510185 (with KASAN, without the vfs clamp); the
-> patch is against net.
-> 
->  net/packet/af_packet.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-> index c93a7ff7bd89..77b2a7700c13 100644
-> --- a/net/packet/af_packet.c
-> +++ b/net/packet/af_packet.c
-> @@ -2799,6 +2799,9 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
->  	int hard_header_len, hlen, tlen, copylen = 0;
->  	long timeo;
->  
-> +	if (msg->msg_flags & MSG_SPLICE_PAGES)
-> +		return -EOPNOTSUPP;
-> +
->  	mutex_lock(&po->pg_vec_lock);
->  
->  	/* packet_sendmsg() check on tx_ring.pg_vec was lockless,
+On Sat, Dec 12, 2026 at 08:45 AM Andrew Lunn <andrew@lunn.ch> wrote:
+> Which is an interesting area to explore. Are you trading one set of
+> bugs for another, or are there less bugs overall? From the users
+> perspective, the kernel cancelling a bpf_nic op is a bug, even if it
+> does not cause a crash. The MAC stops working.
 
-Reviewed-by: Willem de Bruijn <willemb@google.com>
+MAC stops working _for_a_second_, the hosts stays up and TCP conncetions
+surive. That's a big difference.
+If the bug fires after every restart then yeah,
+the MAC is down until a fixed driver is loaded.
+A driver in bpf_nic doesn't mean that you can be sloppy in writing drivers.
+It prevents attacks on the drivers that developers didn't think about.
 
-Iff this would get respun, it will be good to explicitly state that
-this has never worked.
+> You will need a fuller coverage of the API calls in the MAC driver
+> before you can answer that, one that allows you to reconfigure the
+> rings, change the MTU, etc, which then gets you into the territory
+> where you can see an ENOMEM and need to do a role back.
+
+MTU change is already there. It doesn't reallocate anything,
+since rx buffers fit max_mtu.
+
+Ring resize is not in this series to make things minimal as I explained
+in the previous email, but since you brought up it again...
+I found an example to what I was saying earlier: "It's hard to test"....
+i40e allocates the new rings first, as netdev driver philosophy demands...
+year for nine years its ENOMEM rollback could free the live tx rings and
+panic the kernel. 
+Commit 4957f668681a fixed that last month.
+And i40e as bpf_nic would have prevented the crash. See?
 
