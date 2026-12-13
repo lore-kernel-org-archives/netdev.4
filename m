@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797167935;
-	b=zpUXbp89UdirXsNu8ODkW0FSXpH0lhDBDlL2OeGBf+/5hcH5Nra4cyN5eun3QUSWffI3
-	 B2z2gNjzeWZQ9IMneqOLXGpGoPJ4/+luGUbTsvBYaTIwsd/pMHJ6fqHSSW9MxPT465m9C
-	 kqI4eon4GRKq8P++MDoEtPqpdnJY09I9K8XAFbexa+RFuKZZPnI6XZLXCIYuQ30faA0xV
-	 q33KY83vIKQ1QGsLBzitFxKG/ETVUepFQMjnWUOEmWXxkDrF6NDBfk7mVSA4qI5q9u/Jz
-	 L8i4K0IiF5mGjA+ecX7uZkxcadfdPjQO7xUHVO1ua9TTIsj1J7cafpiNzWZAX00pf5w==
+	t=1797168228;
+	b=wywtsdp8bQPJlzvGCunhSAKEA+06j+Ppwg0vPhCAwA+ynJdvT6pKxvStoe3R1bAu0QsK
+	 IZ2q+nUnMO0eOTU2hMarTyomZ/a5wZzgydqdB7v+l4XqAnWGLfbr3gHmsFxjiJZeFYc8k
+	 oQeOtXF9gHtZH2qcSGyN77uVNcU+wiWecOK5DJffy95+7jYpuKmjfuelD+dVXABg1iF5X
+	 FEvp/Luyx19a6aVJTQWkuxTJjrQMU7aIDcp/7mLh0qJhLzHo8Ma25I77lnVEgjlGDIEC8
+	 gChh6ff2zCt7yKs36oHGIx7kMwBGmWR76qxQsEcR9ImWRy2O6jLo1EtK0fD0nHngNqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797167935;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Fm20VPXIinaCg4eMfs3gWHbYAKS+a5n9Gqo6Nce9VEU=;
-	b=0Il6z+YBgSKvOG1EYHY8upE1OtfV9FoTRvsyELt4iAvRGl++xFTiI+gwwj61xzQ+0N4+
-	 rk5i1wm68dELq1h0b94xkvcEEx22bvMxopWGMQpAsaT0yJ01pswgPbwJrJusAjDBfTQwA
-	 n8P5pqqasNd1LZVqkLLbwSHv/NT5JVEH51noLI3azU9ojwROlGVhDfN1XYgEljtcCzjg9
-	 D9PJEi2b9YSxq5GQf+j7rLjTf5MhofAQZFF865EJjVE35EEeDaTXX0XjmKusDIDbadRAB
-	 VaoqaDTOpVbRfQKDS5C04vR4VHqxS2054dkiyl+7AIuHC8VuRuns3NaxEh/PX7/Ff0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168228;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8Bx877naJpLhjGRvZyvPGKxRYmLLZ1p4xrNQkVfYY9k=;
+	b=JYTnD5lQYyfq/QYx1widT/Nq2wJAjtKG70EGSWy7Da1t/TPjSamdyjWiDncH60vh8ygd
+	 +10l+nwqXMR3xOebfbOryQxAOFUJUuVO1BRKVBND1w7oPpWloEz6a5d+mRQ7Ez6EWaK56
+	 +0V9+NINqbPbUjDEsfqswQ9MH1UF84fCDtuXSbep9L+z3UJHkNOmGGGlK9MyiXxXCHoLt
+	 Yo5gjxnEos9lOVeNJyKcBUQ8dcNH04N+OMkBY+nML4HngUzMVLOrtdbz5SFfgc6JpTEr+
+	 vvSkyjrb2O88v712yM/ytSoV15Px2+YTtE8L6ivB5pFAt/NUpmaDbid6Su3iE6cYymQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qIR4e9Tu;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abuZLhAR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D95C606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 13:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D95C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD0A606A698;
+	Sun, 13 Dec 2026 13:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qIR4e9Tu
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e8f515955eso1189521b3a.1
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 05:18:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797167934; x=1797772734; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fm20VPXIinaCg4eMfs3gWHbYAKS+a5n9Gqo6Nce9VEU=;
-        b=qIR4e9Tu8doXgXCwANvfxy8nABqXaj3WkfVyQ8ls8GnVi4ws9/vnxFniqIRhUiuS+w
-         Natpfyxl8EfK1e2P/3PR7C3QgaW+5fDEmj4IyLRVt68YNNQ24IH2QVU108iWYpvnpRBB
-         4tJVIX6Kj+0fosj4j5vHGdYtLC2UO1nHfsAsjTZbZBkaaZipPfAqiNoW2cuv5R/NXwPe
-         HbkRB8O5Er4D4nPYRXURCUdfMkk21A3ImTbJ+ZD5gzw7XvShabWJs6ey6HG2hfYongWi
-         R2SdhC2brPHhKiq63miCbusAZWLnxpFD4VXxho6gKjy5uJsO/pYI+gbkkGGZOxQrt9ef
-         MoJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797167934; x=1797772734;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Fm20VPXIinaCg4eMfs3gWHbYAKS+a5n9Gqo6Nce9VEU=;
-        b=eJeXGViiAH9slSw4oNb5ST8E/nWdHYZA19u37p/G/Ui3n7+Gt9thlWi9TLRTxaHe8d
-         KCgd7Fi7zCeICIXhJTpmMO8LSR+12RFJ1Z9O+LSy4TR+I/3HVdPS4g+nwkgyc8CnEQ1q
-         JDAP/JLUiKbrxgQhO0HZm0dQ7ZlpbDNzTzW7eIW9ixpkpBhWoRjPIEOCoJZfRC5Ftcxl
-         x8qYGv7uTpDlTrXv9diVnu8wWrOE2ruxXR6WJoGV43uLbdZlNfInNyxOxw3V+QClwpHk
-         6UENerQscvNhBBwhOKQIAPH9fO+iDC9AUw0lWgzY3DvNWGk4RV2S1ZmKBIe6ZvBASrOW
-         FK9g==
-X-Gm-Message-State: AB4q+uHdWv8Rpq74aRh3MnBQVZ5UF93IC6uHeIwDjvgcel8VuoHPl04a
-	AQ3Zm3mvG4iPOVCRP2AwW4y7zrtdjhl/Xe2Oa0jJRgIIPdM3iIyANEAPI1gchDcfEg==
-X-Gm-Gg: AZFdTZfP55iu53xc3djiTqZwoQ3UToXDfi5npx29LmvpLDsF//Q8OKfq6A3B+nFeqBb
-	xUeCxHXCMG0MtrAlCK1wQhh/mfg3SrgR9IG7PFgh9DuaddmN4c7u4nslNC0kh7ouscYtFgD1S1+
-	CksQjuLjuh4e9+WL0yXqTGXTZgLRu1eN38h0mJXLReeSGwbbrLr0iTtlToZMsJiKXg3a+I02rb0
-	nblDMqGw54UGIQhuIJ8V188tgwgeCVcgchrSmiCwXzblYBkA/BEFS6uC0/jHM12AUFYyWWOxXlK
-	EvmT7gs5eiDKunTeTU7b1uy9wsUTo4lhcAzniYlTf4xVsDITGpCIO0ljG8l4asKliSREcaOhRvI
-	BChLalDMXfmA8Ug9bXvdP0/0DiU6AthAfLgquLqULNbkFalEcDQZYhNf3EgauLR7OvzTS4CHh0C
-	ImHyRuYRMS9QBF3db0CY8DBImK+9/CnYI6GZHfAfSvUlTBF/jKldmkeX16yD/rJ84hR+aEZ7HZA
-	namiZyhBiIc9xcDFXnQI76G0/tYbVJNHAxiVfL0WmnHeIbpQ3r4TUqfHE8NVKf7r7mINtKfaCdt
-	xwzrSjAcbsRo18AlTYO0H7BSNZh4C4jQicwMbLazar5YfssXolc+BoYZLHuVp8EPq41+L0znDf5
-	9BiW2xCcqqQoJ1y7bRfusXMlhQt8gruPntGMiYmZY
-X-Received: by 2002:a17:90b:4406:b0:3b4:a63:d55c with SMTP id 98e67ed59e1d1-3b8e067f01amr3201074a91.30.1797167934402;
-        Sun, 13 Dec 2026 05:18:54 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8c6ce177esm10984125a91.13.2026.12.13.05.18.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 05:18:53 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Dinh Nguyen <dinguyen@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
-	Matthew Gerlach <matthew.gerlach@altera.com>
-Subject: [PATCH net-next] net: stmmac: dwmac-socfpga: fix FPGA PTP clock select on Arria 10 and later
-Date: Sun, 13 Dec 2026 20:18:47 +0700
-Message-ID: <20261213131847.1084001-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abuZLhAR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72E91F01572;
+	Sun, 13 Dec 2026 13:23:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797168228;
+	bh=8Bx877naJpLhjGRvZyvPGKxRYmLLZ1p4xrNQkVfYY9k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=abuZLhARZ3UFENp9ivycAc1IJlpWtR4+HuKe0f36ak42Z5RvPFiBqm2RYPfh91Ly8
+	 P9N7Gw1qy6fiMZl4dWqDEtR5qm+xh+Ywnggxuc0MIt70ZEzicjKk7JSF/pEdit1+QW
+	 kdfCNv+dsTTdgTXFXb5O1GIKp8Y4k/pUsmp44hns4AeFHhYV1499L/s9QJOpcXLMwK
+	 ioW/9X9GSKVCZ+W8v9454Q22kI3V9hX7LJ0HkHuSwB0lTDXqVphzQ6uhstx6DC6wVn
+	 NCBccQ1VxBg7NjNvvQKV56hk35xZVmTHkwpFClZf42rKwDOeasMI1QErE+T/ykL9R1
+	 bioLSR+75xSPA==
+Subject: Re: [PATCH net] bng_en: add the 800G PHY types to bnge_phy_types
+From: netdev-bot+sashiko@kernel.org
+To: alexguo1023@gmail.com
+Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ bhargava.marreddy@broadcom.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 13:23:47 +0000
+Message-ID: <179716822737.3136.5403661526006480334@kernel.org>
+In-Reply-To: <179707933665.2595447.7615587290635743770@gmail.com>
+References: <179707933665.2595447.7615587290635743770@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,111 +63,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Arria 10, Stratix 10, Agilex 7 and Agilex 5, setting
-altr,f2h_ptp_ref_clk on an EMAC node does not switch its PTP reference
-clock to the FPGA: the PHC keeps counting the Clock Manager's clock.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This was found while developing an FPGA PTP clock design for a Terasic
-DE25-Nano (Agilex 5) using altr,f2h_ptp_ref_clk on gmac0: checking the
-driver against the HPS documentation and reading the System Manager
-registers on the board showed tsn_global (0x40) stayed 0 while bit 8 of
-tsn0 (0x44) was set instead.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-On Arria 10 and later SoCs, all three EMACs share one PTP clock select:
-ptp_clk_sel (bit 0) of emac_global at 0x40 (tsn_global on Agilex 5),
-rather than Cyclone V's per-EMAC bits. Since commit 40ae25505fe8 ("net:
-stmmac: socfpga: fix phy and ptp_ref setup for Arria10/Stratix10"), the
-driver never writes emac_global, and instead sets bit 8 of the per-EMAC
-register, which on these SoCs is ptp_ref_sel (timestamps from EMAC0).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Set ptp_clk_sel in emac_global for the property while the EMAC is in
-reset, rename the bit 8 mask to
-SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK, and stop setting bit 8 for
-it. Never clear ptp_clk_sel, as it switches all EMACs (the property
-belongs on every enabled EMAC); the clock rate still comes from ptp_ref.
-On Stratix 10, Agilex 7 and Agilex 5, System Manager writes go through
-TF-A, and upstream TF-A refuses access to emac_global/tsn_global (a fix
-for tsn_global on Agilex 5 has been submitted [1]); if the write is
-refused, report an error and continue.
+- [High] The patch only fixes the CR8 and SR8 PHY types.
 
-Verified on a DE25-Nano with TF-A patched to allow tsn_global [1]. With
-a 50 MHz FPGA clock and a 400 MHz ptp_ref, tsn_global became 1, tsn0
-bit 8 stayed clear, and eth0's PHC ran at 1/8 rate (versus 1x without
-this patch). With an FPGA PLL supplying 400 MHz from the board's 50 MHz
-oscillator, eth0's PHC stayed within 1 ppb of an FPGA counter on that
-oscillator, about 4.2 ppm from the HPS clock.
+--
 
-Fixes: 40ae25505fe8 ("net: stmmac: socfpga: fix phy and ptp_ref setup for Arria10/Stratix10")
-Link: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57900 [1]
-Signed-off-by: James Clark <jjc@jclark.com>
----
- .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+bng_en: add the 800G PHY types to bnge_phy_types
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-index bd0886058fc1..29092b8ca824 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-@@ -27,7 +27,9 @@
- #define SYSMGR_EMACGRP_CTRL_PHYSEL_WIDTH 2
- #define SYSMGR_EMACGRP_CTRL_PHYSEL_MASK 0x00000003
- #define SYSMGR_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000010
--#define SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000100
-+#define SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK 0x00000100
-+#define SYSMGR_GEN10_EMAC_GLOBAL_REG	0x00000040
-+#define SYSMGR_GEN10_EMAC_GLOBAL_PTP_CLK_SEL	0x00000001
- 
- #define SYSMGR_FPGAGRP_MODULE_REG  0x00000028
- #define SYSMGR_FPGAGRP_MODULE_EMAC 0x00000004
-@@ -449,6 +451,7 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
- 	u32 reg_offset = dwmac->reg_offset;
- 	u32 reg_shift = dwmac->reg_shift;
- 	u32 ctrl, val, module;
-+	bool fpga_intf;
- 
- 	if (socfpga_set_phy_mode_common(phymode, &val))
- 		return -EINVAL;
-@@ -464,22 +467,31 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
- 	reset_control_assert(dwmac->stmmac_ocp_rst);
- 	reset_control_assert(dwmac->stmmac_rst);
- 
-+	if (dwmac->f2h_ptp_ref_clk &&
-+	    regmap_set_bits(sys_mgr_base_addr, SYSMGR_GEN10_EMAC_GLOBAL_REG,
-+			    SYSMGR_GEN10_EMAC_GLOBAL_PTP_CLK_SEL))
-+		dev_err(dev, "cannot select the FPGA PTP reference clock\n");
-+
- 	regmap_read(sys_mgr_base_addr, reg_offset, &ctrl);
- 	ctrl &= ~(SYSMGR_EMACGRP_CTRL_PHYSEL_MASK);
- 	ctrl |= val;
- 
--	if (dwmac->f2h_ptp_ref_clk ||
--	    phymode == PHY_INTERFACE_MODE_MII ||
-+	if (phymode == PHY_INTERFACE_MODE_MII ||
- 	    phymode == PHY_INTERFACE_MODE_GMII ||
- 	    phymode == PHY_INTERFACE_MODE_SGMII) {
--		ctrl |= SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
-+		ctrl |= SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK;
-+		fpga_intf = true;
-+	} else {
-+		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK;
-+		fpga_intf = dwmac->f2h_ptp_ref_clk;
-+	}
-+
-+	if (fpga_intf) {
- 		regmap_read(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
- 			    &module);
- 		module |= (SYSMGR_FPGAINTF_EMAC_BIT << reg_shift);
- 		regmap_write(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
- 			     module);
--	} else {
--		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
- 	}
- 
- 	regmap_write(sys_mgr_base_addr, reg_offset, ctrl);
+This commit adds entries for the 800G PHY types (0x38-0x3d) to
+bnge_phy_types[], so bnge_get_media() no longer returns BNGE_MEDIA_UNKNOWN
+for those ports. CR8 and SR8 are mapped to CR and SR. LR8, ER8, FR8 and DR8
+are mapped to LR_ER_FR, the same classification the 100G to 400G entries
+use.
 
-base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> index 3b0dfcf273762..0d56e8290eac2 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> @@ -50,6 +50,12 @@ static const enum bnge_media_type bnge_phy_types[] = {
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] = BNGE_MEDIA_SR,
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] = BNGE_MEDIA_LR_ER_FR,
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] = BNGE_MEDIA_LR_ER_FR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] = BNGE_MEDIA_CR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] = BNGE_MEDIA_SR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASELR8] = BNGE_MEDIA_LR_ER_FR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASEER8] = BNGE_MEDIA_LR_ER_FR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASEFR8] = BNGE_MEDIA_LR_ER_FR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASEDR8] = BNGE_MEDIA_LR_ER_FR,
+
+[Severity: High]
+The 800G LR8, ER8, FR8 and DR8 entries map to BNGE_MEDIA_LR_ER_FR. Is
+there a matching 800G entry in bnge_link_modes[]? The 800G row only has
+CR, SR and KR:
+
+drivers/net/ethernet/broadcom/bnge/bnge_link.c:bnge_link_modes[] {
+    ...
+	/* 800GB PAM4_112 */
+	BNGE_LINK_M(800GB, PAM4_112, CR,        800000baseCR8),
+	BNGE_LINK_M(800GB, PAM4_112, SR,        800000baseSR8),
+	BNGE_LINK_M(800GB, PAM4_112, KR,        800000baseKR8),
+};
+
+So bnge_link_modes[800GB][PAM4_112][LR_ER_FR] is 0. Every 50G to 400G row
+has an LR_ER_FR entry, but the 800G row does not.
+
+For these four PHY types, when media_type is not DAC, bnge_get_link_mode()
+reads that zero slot:
+
+	link_mode = bnge_link_modes[speed][sig_mode][media];
+	if (!link_mode)
+		return BNGE_LINK_MODE_UNKNOWN;
+
+and still returns BNGE_LINK_MODE_UNKNOWN. bnge_get_link_ksettings() still
+falls back to bnge_get_default_speeds(). The installed-media preference in
+bnge_set_ethtool_speeds() (m == media) still never matches an 800G mode.
+
+Those are the symptoms the commit message says this patch fixes, so it
+looks like the fix only works for CR8 and SR8.
+
+Is the following part of the commit message accurate for 800G?
+
+  "Add the 800G PHY types, using the same CR/SR/LR_ER_FR classification as
+  the existing 100G to 400G entries."
+
+Can this also drop 800G modes that are reported today? Before this patch,
+phy_type 0x3a-0x3d was past ARRAY_SIZE(bnge_phy_types), so bnge_get_media()
+returned BNGE_MEDIA_UNKNOWN. bnge_get_ethtool_speeds() then took the
+all-media path:
+
+	if (media) {
+		__bnge_get_ethtool_speeds(fw_mask, media, sig_mode, et_mask);
+		return;
+	}
+
+	/* list speeds for all media if unknown */
+	for (media = 1; media < __BNGE_MEDIA_END; media++)
+		__bnge_get_ethtool_speeds(fw_mask, media, sig_mode, et_mask);
+
+That path reported 800000baseCR8, SR8 and KR8 in supported, advertising and
+lp_advertising.
+
+With media now LR_ER_FR, only that column is checked.
+__bnge_get_ethtool_speeds() skips the zero slot:
+
+		link_mode = bnge_link_modes[speed][sig_mode][media];
+		if (!link_mode)
+			continue;
+
+As a result, no 800G link mode is set in any of the three masks, while
+base.speed still reports SPEED_800000.
+
+On an 800G-only port, supported would contain only the port and FEC bits.
+ethnl_auto_linkmodes() builds advertising from supported, so "ethtool -s
+<dev> autoneg on speed 800000" would no longer find an 800G mode. Writing
+back the reported advertising mask would also drop 800G.
+
+Since this carries a Fixes: tag, stable would pick up this change too.
+
+The ethtool UAPI has ETHTOOL_LINK_MODE_800000baseDR8_Full_BIT, but it has
+no 800G LR8, ER8 or FR8 mode. Would it be better to add a matching
+bnge_link_modes[] entry, for example BNGE_LINK_M(800GB, PAM4_112,
+LR_ER_FR, 800000baseDR8), or to use a separate media class? The other
+option is to leave these four PHY types unmapped.
+
+>  };
+>  
+>  static u32 bnge_fw_to_ethtool_speed(u16 fw_link_speed)
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179707933665.2595447.7615587290635743770%40gmail.com
