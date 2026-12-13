@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797205496;
-	b=pBo3Djgi7C7mjNkKO3F4i7ess9MeH1iEDcTsBjcsLnnqVel60cwrmgWP66ixAby9OBrV
-	 Iq/IxpzsUEK8ZVYYQBh7gTjLydDe+4AhVEpJZ3SzAQaoGrrCIwMaTJRP6mCLh9Y0RkLH3
-	 tTNBpiMo9ebClNPmb+ad3plkKEvSwhzfa9LWaKbvh/9igyb+wXT2nley+Hf9WQzagp5gI
-	 aprF7Z9pvH3zAFAhj8pUpZxQP5SUTJUh0ryvW7lbOpxu6ONpxMiv3RSSfzYxL2xyZnApi
-	 MF8XbP2WMEvhyLLLPmPj1x/T0LN1AmMXG6LcW4Xkg3K+Q4dFbM+d50ekKvwN91ElQ4g==
+	t=1797205581;
+	b=RBbnYbkiNDkjrlKJiIxMpcBF3e4WJzTAH6DywmXirTQOxVNt2bxEJcbISxWz4Gk1e4QY
+	 1HQonLqC6Q1gWtfz1dCiWMwJtPYFduo7cW08/0j4ie5NOVw2V1qTyLvqbukCFhmKKRYb7
+	 EmSShvmTkNpr5Ehowf5Yn1/6RLRttZ+qS3Lw4GpP7voG/zxCXLPMJPVrU1a5yElNHTJRb
+	 SvdBRf1cNdcjj4t7Gi0MRDVhOjErB6DH5JWNYSXwUcCfvYwQPd2DasVGluSCKz6rOKnum
+	 FrhiNY894nNvwD78HUOs7eQvu4Rs2ARt76wwutZe9d8wnlb9DfOV2SZnw/9vHGbJqfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205581;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hEf5DmMvrsEmVdj+DEXmGmgfAZTu5rmpySsYh81PaSc=;
-	b=3MMZXpDZxZaK9+HcG0bJg3c2bEOlCior7+Ql3GWrUqPKBUSweN/gEpXMVxU8iF6S15Qr
-	 Xk38V4i3OqX2/cdbj7wZ6IoLjC5P8pFn6Pc2PdV6C8vyt1dtvzQgD/8qFMWhsjG9R8z7E
-	 w/O6NK9r6cLn51qO0HPrUBsrBWP8Ndfpj8i9oWt++ddQdwkRsTz7Ofs0CzCxqfzXDNqLI
-	 sB3/x0OScMgAGAip7e5vdMgcb5xpEZh1oKTA37R2dvAf/F30LjmgX07/aTtLJJuxY4sk4
-	 dL5Ss66Bnuu2tzBq2iiUi4WwZpA9IrUj3oAb6lAwvApTOsL55L6bRILR2e1p6FTwXhw==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=CwQVsLjTHOOUIw3KBdjtw6MGOCJW9uBOsw261igunnQ=;
+	b=4dq7wgQigEHulilZUNHSfQkfv8Pbt9c13BIcBP2zB5PIRv162fC7Gr2lIHYBagAfkMX8
+	 hzchO2wuOUukSkPD4daYt8/WBo+JxWQsw1ApdjSxCtRzJR7ibAQ1Y8/OrvhOShQJ3TGP8
+	 kd9uWw6mx0MjAwF3gvi8vV55RSmHF6r6qyvIflI5fBNcpnZp1ft02qGxeq+QNBH4NSfM5
+	 qPbryacS6n6PCbXtBr/xtW5Wv3n9ikkonTOMI1zV+WtaoHAiDdjcYkm/FqMNyqnnaSCGZ
+	 KUOoKvRe+o1GDwHlbpjjhCd8iGSYlnGja1s8rgkYBUQXyJOfajAz56stcy9dflGoSyA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH89rSYC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnIboFJh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011B5606A327;
-	Sun, 13 Dec 2026 23:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FEF606A31D;
+	Sun, 13 Dec 2026 23:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UH89rSYC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnIboFJh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797205495;
-	b=c132sEAV/49sPiCFLY4ITfhpzZ5DbFu/EeUpCKPvnirmBcpizRW+/xFZ7Pt94PdllNCY
-	 6XWiSLDOooj47mWieWL46qHtaCpn4kwYO3D4vN8xNnLJUmlebqwZ0wSVhwaO2g3+9nA9W
-	 V4R5csLs9FUER8qyPt0vsnIlnptRgsSJHbFS28/GeunqLTc2sApV8d9Xv3fJEL7TQ2fnL
-	 ZPx+Plkl0luGsIr9G38SehYJ82BreenFtdIPAfLopEkv8pq7ptq3iAoiV5qN9Oudu9sNZ
-	 IZF6qCOO/Ys6FAYNuNaEowMRn5UqqBtjJrTtgg7ZfoSheUsuYy6cG7TpnDNNxdXpy2w==
+	t=1797205581;
+	b=LC2/A2jiT7ZI9AElSQjmnb+brT9DI02h8S3u3VsfANRZ94FQ1ZGfqqwNqhhrrvd32nKu
+	 IQfS1SxQ17+ysdEuw+vCjgoFf+zbmhJ1RZ1MDU4q9Rl/uClRqClKVnBo5uZpJW1eUoPUK
+	 gCz1Buppiq6gG8zELxVB3ofbReV8vI437u7haxBFgoCs9VeDvOot6BPFZKZeC040Qsiwo
+	 hwhiG1stpjTa01Xsg4WKBiHOK7SVlv6bjUMlf177nOUaHwG3Fk6hy7n44vA8+FP+DsNKL
+	 +j+ShimLfRb6DflUulqwM+10RJzXrSX77/0L50zbX2yx1NEJgzi/dMO3wBbJMoL2Rrg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797205495;
+	c=relaxed/relaxed; t=1797205581;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hEf5DmMvrsEmVdj+DEXmGmgfAZTu5rmpySsYh81PaSc=;
-	b=SMQGMjnrr2rQvpMyn2wraZ2lRK0B9JLAwrhP2HXomaf2YaQgg1A3qgVK8iDNvtWqpNXV
-	 JMB8xdNq8VIKkC/GMWCOdzP2lFBEPo1qk+47Y7XfcLjL4Nn2tynUeV1dHvqz8zJfoxD37
-	 n8gmJKRSmcJR8zzKNBdS4SNx4yaSt855yqWxIpUtOTN/ASWnz4H62v0Zl87ZeeWVFQp8t
-	 Ph+5bbCRbsym+Nrvjd3MiP7Swu2JMbfks+y2SNXcXAqQeizdlyu5oPJBypDsEB5yfcJ4m
-	 ri6yyoRh4bgMRStVd/McnFT6/xihojskrbHylSbjHWpZT4Ik9U3LVLYitjFAkW3JKVw==
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=CwQVsLjTHOOUIw3KBdjtw6MGOCJW9uBOsw261igunnQ=;
+	b=2KZfbZNIzQYQitCG3Xpe1D7JX1AJDSbLzUDwboS3o+U4ouH8PMMT1VZr9hrbLRkKdtzL
+	 v+oeEDxN9d1eIiURfHsjLmJhWYmgzbjhJVxuAv85wz9M7nTfa5vokJxAtdMR7J640bdPq
+	 Xb78EbupiWczxpSaS6/SgjmXaIwgIbkOcxawM0YawldTAT3qsWM0wmYnJuKJkMKcY4J0A
+	 68V91CpoFzz8gXqE8lP1Ip1ZFhkPgDozzI5pjLlvfWGSLHX3R1ROvE11aknSzvziNUYbq
+	 im8zACJPMYpzIA8XIsd1lU0XxIQrFPUzCQ9lKQi6jFTvp7yE2ArmWrQuudlbnlUr/9A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D9CA71F01565;
-	Sun, 13 Dec 2026 23:44:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 89B7A1F00936;
+	Sun, 13 Dec 2026 23:46:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205495;
-	bh=hEf5DmMvrsEmVdj+DEXmGmgfAZTu5rmpySsYh81PaSc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UH89rSYCa9GapIqhEw+D9iXXUDk+a/JP3A1uWQsJDKYZpKhzgMlPZUw7nem57NQ3l
-	 LcErhxzNBbRTPCNmkEEj4uJbC5ABa0XlYD688DVPT86dR9eOg3ceNiEhUTUQGe/JOG
-	 iA7YkZerlwCPYkhd5BfeLCVvpf5+z3/umkvj5o6f00UCqvyf9RI3qs+72mV4Lc5yy/
-	 4prnzH+3WtS34IGg8SAW3BHbpamr369zdhtzxChbIg/2+28sx73dwU5Gu+6hmS48Oo
-	 eyGXOd+V8QpB11TfI+3vdI5+oyhm1JFdquZkmh07/xPcZ3dpjD22UFgWE2t6shx0UG
-	 OORkpeQGKyLqQ==
+	s=k20260515; t=1797205581;
+	bh=CwQVsLjTHOOUIw3KBdjtw6MGOCJW9uBOsw261igunnQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PnIboFJhSjbgARPNuYTBofA7XEgQYY1Y088QgThOzWM38TPcoPeLmbzt/iz/VmRFK
+	 7WWoW3fmxQaPCF/+LQaZ6SNd9Hq1scE5qijc0vB/xxedDkrMeGAWERf8of7JS7Wby0
+	 iyPHp1qVfilSL/GwO0L64/Gs+ess+cCK19u+ih8ZE9557Aa8YK6R1XfzmAT1M1CMcu
+	 g2pqY60KhIpD083qgT99mDueQB8DQbIo2htVPREognOUNvo43mzHE69E9mYo0796A6
+	 lKoDLNuWQmpSQsZLh66JzL3gaVTmdxZLWo16C1MYiay0usK6pClrAq3/925vL/1A2n
+	 qU5PZiMuBn/uA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 649D35378E;
-	Sun, 13 Dec 2026 23:44:53 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:44:52 +0000
-Subject: [PATCH RFC net-next v5 3/8] net: ethernet: mtk_eth_soc: carry
- MT7620 DSA ports in DMA descriptors
+	by lkml.kernel.org (Postfix) with ESMTP id 1938853785;
+	Sun, 13 Dec 2026 23:46:20 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sun, 13 Dec 2026 23:44:24 +0000
+Subject: [PATCH 6.1.y] net/mlx5e: Avoid WARN_ON when configuring MQPRIO
+ with HTB offload enabled
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,229 +84,121 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-mt7620-dsa-rfc-draft-20261208-v5-3-04f79bebed10@gmail.com>
-References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
-In-Reply-To: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
- SkyLake Huang <SkyLake.Huang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, 
- "Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
- Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205491; l=6180;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=A1DGNbol7BBwWnLxh7wHGK2icuRPxCkkytKTX8Q1lyI=;
- b=4O5T5G18rVedMYpY3GQykfeMDg2PuImtR/Sb/e5EIQOTBq1jHKbmDL6QVhN3n/Rf+zGo+wBPL
- UXwKyN5+jgHB0gaHIBLfxhIvdO0N/jwaYZraqIalbBhCmrQOxOXC7Tl
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-mlx5mqprio-61-v1-1-935496393079@certik.com>
+X-B4-Tracking: v=1; b=H4sIANctH2sC/1WNzQ7CIBCEX6XZs1uFBmJ8FeOBn9ViWqhsNTVN3
+ 13Qk8f5MvPNCkw5EMOpWSHTK3BIsQSxa8D1Jt4Igy8Z5EFqIUWH47Co8THlkFALVE51Xkl7VKS
+ hbKZM17B8fWfQrWjfcPlhfto7ubm6atEaJrTZRNdXxBT9nNKAle//PmDbPhi6JL+mAAAA
+X-Change-ID: 20261213-mlx5mqprio-61-5c53d52b85e6
+To: stable@vger.kernel.org
+Cc: cjubran@nvidia.com, tariqt@nvidia.com, pabeni@redhat.com, 
+ netdev@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205463; l=3682;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=RNQ/sTUcEWPDc/1VMWDQCdPLG6IdG2DA+iRVjLXXgnA=;
+ b=qqGCjjQNorjZPu9CtgZPlqB0WzwEU8r/u2ctobdK2KANyS9jGm9JnCbbpZRagfKo7quaBeWDB
+ 4meaBdGwFG1D8EZbjWBLpNVtbGoZCev0bJaeuI01EwQOsF5stO9fhey
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+From: Carolina Jubran <cjubran@nvidia.com>
 
-Use the port and fixed conduit stored in METADATA_HW_PORT_MUX to
-build the destination bitmap in TXD4. Attach the source port from
-RXD4 when eth_type_trans() identifies a DSA packet. This avoids
-walking the DSA port or its tag operations in the data path.
+commit 689805dcc474c2accb5cffbbcea1c06ee4a54570 upstream.
 
-The conduit can already be up when the switch binds. Allocate the
-receive metadata and preserve TX destinations before registering
-the MT7620 netdev when the OOB tagger is enabled. Keep the existing
-NETSYS v1 allocation in the open path.
+When attempting to enable MQPRIO while HTB offload is already
+configured, the driver currently returns `-EINVAL` and triggers a
+`WARN_ON`, leading to an unnecessary call trace.
 
-OpenAI Codex (GPT-6) assisted with the implementation, tests and
-changelog in response to Sashiko review.
+Update the code to handle this case more gracefully by returning
+`-EOPNOTSUPP` instead, while also providing a helpful user message.
 
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Signed-off-by: Carolina Jubran <cjubran@nvidia.com>
+Reviewed-by: Yael Chemla <ychemla@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ adapted to 6.1.y: pass extack from mqprio_init through the offload ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 88 +++++++++++++++++++++++------
- 1 file changed, 71 insertions(+), 17 deletions(-)
+6.1.y has no extack in struct tc_mqprio_qopt_offload, so this carries
+the mqprio half of c54876cd5961 ("net/sched: pass netlink extack to
+mqprio and taprio offload"): the new field and its init in
+mqprio_init(). The mlx5 hunk is the upstream diff. 6.6.y took the fix
+as 090c0ba179ea.
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 02061c9cee73..5387471d74d3 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -138,7 +138,10 @@ static const struct mtk_reg_map mt7620_reg_map = {
- #define MT7620_GDMA_STRPCRC	BIT(16)
- #define MT7620_GDMA_CSUM_EN	GENMASK(22, 20)
- #define MT7620_PDMA_BT_16DWORDS	(2 << 4)
-+#define MT7620_TX_DMA_FP_BMAP	GENMASK(27, 20)
-+#define MT7620_TX_DMA_LAST_PORT	4
- #define MT7620_RX_DMA_L4_VALID	BIT(23)
-+#define MT7620_RX_DMA_SP		GENMASK(21, 19)
- 
- static const struct mtk_reg_map mt7986_reg_map = {
- 	.tx_irq_mask		= 0x461c,
-@@ -1698,6 +1701,18 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 	int i, n_desc = 1;
- 	int queue = skb_get_queue_mapping(skb);
- 	int k = 0;
-+	u32 pdma_txd4 = 0;
-+
-+	if (IS_ENABLED(CONFIG_NET_DSA_TAG_MTK_OOB) &&
-+	    MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620)) {
-+		struct metadata_dst *md_dst = skb_metadata_dst(skb);
-+
-+		if (md_dst && md_dst->type == METADATA_HW_PORT_MUX &&
-+		    md_dst->u.port_info.lower_dev == dev &&
-+		    md_dst->u.port_info.port_id <= MT7620_TX_DMA_LAST_PORT)
-+			pdma_txd4 = FIELD_PREP(MT7620_TX_DMA_FP_BMAP,
-+					       BIT(md_dst->u.port_info.port_id));
-+	}
- 
- 	txq = netdev_get_tx_queue(dev, queue);
- 	itxd = ring->next_free;
-@@ -1714,6 +1729,8 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		return -ENOMEM;
- 
- 	mtk_tx_set_dma_desc(dev, itxd, &txd_info);
-+	if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620))
-+		WRITE_ONCE(itxd_pdma->txd4, pdma_txd4);
- 
- 	itx_buf->flags |= MTK_TX_FLAGS_SINGLE0;
- 	itx_buf->mac_id = mac->id;
-@@ -1758,6 +1775,8 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 				goto err_dma;
- 
- 			mtk_tx_set_dma_desc(dev, txd, &txd_info);
-+			if (MTK_HAS_CAPS(soc->caps, MTK_SOC_MT7620) && new_desc)
-+				WRITE_ONCE(txd_pdma->txd4, pdma_txd4);
- 
- 			tx_buf = mtk_desc_to_tx_buf(ring, txd,
- 						    soc->tx.desc_size);
-@@ -2490,6 +2509,17 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 			dev_sw_netstats_rx_add(netdev, skb->len);
- 		skb->protocol = eth_type_trans(skb, netdev);
- 
-+		if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620) &&
-+		    skb->protocol == htons(ETH_P_XDSA)) {
-+			unsigned int port;
-+
-+			port = FIELD_GET(MT7620_RX_DMA_SP, trxd.rxd4);
-+			if (port < ARRAY_SIZE(eth->dsa_meta) &&
-+			    eth->dsa_meta[port])
-+				skb_dst_set_noref(skb,
-+						  &eth->dsa_meta[port]->dst);
-+		}
-+
- 		/* When using VLAN untagging in combination with DSA, the
- 		 * hardware treats the MTK special tag as a VLAN and untags it.
- 		 */
-@@ -3788,15 +3818,44 @@ static int mtk_max_gmac_mtu(struct mtk_eth *eth)
- 	return max_mtu;
- }
- 
-+static int mtk_dsa_metadata_init(struct mtk_eth *eth)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
-+		struct metadata_dst *md_dst = eth->dsa_meta[i];
-+
-+		if (md_dst)
-+			continue;
-+
-+		md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
-+					    GFP_KERNEL);
-+		if (!md_dst)
-+			return -ENOMEM;
-+
-+		md_dst->u.port_info.port_id = i;
-+		eth->dsa_meta[i] = md_dst;
-+	}
-+
-+	return 0;
-+}
-+
- static int mtk_open(struct net_device *dev)
- {
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	struct mtk_mac *target_mac;
--	int i, err, ppe_num, mtu;
-+	int err, ppe_num, mtu;
- 
- 	ppe_num = eth->soc->ppe_num;
- 
-+	if (!mtk_is_netsys_v2_or_greater(eth) &&
-+	    mtk_uses_dsa(dev) && !eth->prog) {
-+		err = mtk_dsa_metadata_init(eth);
-+		if (err)
-+			return err;
-+	}
-+
- 	err = phylink_of_phy_connect(mac->phylink, mac->of_node, 0);
- 	if (err) {
- 		netdev_err(dev, "%s: could not attach PHY: %d\n", __func__,
-@@ -3864,22 +3923,7 @@ static int mtk_open(struct net_device *dev)
- 	if (mtk_is_netsys_v2_or_greater(eth))
- 		return 0;
- 
--	if (mtk_uses_dsa(dev) && !eth->prog) {
--		for (i = 0; i < ARRAY_SIZE(eth->dsa_meta); i++) {
--			struct metadata_dst *md_dst = eth->dsa_meta[i];
--
--			if (md_dst)
--				continue;
--
--			md_dst = metadata_dst_alloc(0, METADATA_HW_PORT_MUX,
--						    GFP_KERNEL);
--			if (!md_dst)
--				return -ENOMEM;
--
--			md_dst->u.port_info.port_id = i;
--			eth->dsa_meta[i] = md_dst;
--		}
--	} else {
-+	if (!mtk_uses_dsa(dev) || eth->prog) {
- 		/* Hardware DSA untagging and VLAN RX offloading need to be
- 		 * disabled if at least one MAC does not use DSA.
- 		 */
-@@ -5324,6 +5368,11 @@ static int mtk_add_mac(struct mtk_eth *eth, struct device_node *np)
- 	eth->netdev[id]->netdev_ops = &mtk_netdev_ops;
- 	eth->netdev[id]->base_addr = (unsigned long)eth->base;
- 
-+	/* The conduit can be opened before the switch binds. */
-+	if (IS_ENABLED(CONFIG_NET_DSA_TAG_MTK_OOB) &&
-+	    MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7620))
-+		netif_keep_dst(eth->netdev[id]);
-+
- 	eth->netdev[id]->hw_features = eth->soc->hw_features;
- 	if (eth->hwlro)
- 		eth->netdev[id]->hw_features |= NETIF_F_LRO;
-@@ -5686,6 +5735,11 @@ static int mtk_probe(struct platform_device *pdev)
- 			err = -EINVAL;
- 			goto err_unreg_netdev;
- 		}
-+		if (IS_ENABLED(CONFIG_NET_DSA_TAG_MTK_OOB)) {
-+			err = mtk_dsa_metadata_init(eth);
-+			if (err)
-+				goto err_unreg_netdev;
-+		}
- 	}
- 
- 	for (i = 0; i < MTK_MAX_DEVS; i++) {
+Tested on v6.1.194: allmodconfig W=1 builds of en_main.o and
+sch_mqprio.o, base vs patched, no new warnings. x86 QEMU/KVM guests on
+both kernels passed 17 software mqprio and htb qdisc cases. There was
+no mlx5 hardware, so the HTB conflict path itself was not exercised.
 
--- 
-2.53.0
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 7 +++++--
+ include/net/pkt_cls.h                             | 1 +
+ net/sched/sch_mqprio.c                            | 5 ++++-
+ 3 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index fb126c7e40c56..9bedad2cf4900 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -3539,8 +3539,11 @@ static int mlx5e_setup_tc_mqprio(struct mlx5e_priv *priv,
+ 	/* MQPRIO is another toplevel qdisc that can't be attached
+ 	 * simultaneously with the offloaded HTB.
+ 	 */
+-	if (WARN_ON(mlx5e_selq_is_htb_enabled(&priv->selq)))
+-		return -EINVAL;
++	if (mlx5e_selq_is_htb_enabled(&priv->selq)) {
++		NL_SET_ERR_MSG_MOD(mqprio->extack,
++				   "MQPRIO cannot be configured when HTB offload is enabled.");
++		return -EOPNOTSUPP;
++	}
+ 
+ 	switch (mqprio->mode) {
+ 	case TC_MQPRIO_MODE_DCB:
+diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
+index 7ab833b41d05f..cda1cb775e2a5 100644
+--- a/include/net/pkt_cls.h
++++ b/include/net/pkt_cls.h
+@@ -834,6 +834,7 @@ struct tc_cls_bpf_offload {
+ struct tc_mqprio_qopt_offload {
+ 	/* struct tc_mqprio_qopt must always be the first element */
+ 	struct tc_mqprio_qopt qopt;
++	struct netlink_ext_ack *extack;
+ 	u16 mode;
+ 	u16 shaper;
+ 	u32 flags;
+diff --git a/net/sched/sch_mqprio.c b/net/sched/sch_mqprio.c
+index b99e0fe0229cf..97be58109027b 100644
+--- a/net/sched/sch_mqprio.c
++++ b/net/sched/sch_mqprio.c
+@@ -283,7 +283,10 @@ static int mqprio_init(struct Qdisc *sch, struct nlattr *opt,
+ 	 * supplied and verified mapping
+ 	 */
+ 	if (qopt->hw) {
+-		struct tc_mqprio_qopt_offload mqprio = {.qopt = *qopt};
++		struct tc_mqprio_qopt_offload mqprio = {
++			.qopt = *qopt,
++			.extack = extack,
++		};
+ 
+ 		switch (priv->mode) {
+ 		case TC_MQPRIO_MODE_DCB:
+
+---
+base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
+change-id: 20261213-mlx5mqprio-61-5c53d52b85e6
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
 
 
