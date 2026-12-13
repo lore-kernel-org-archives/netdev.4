@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797164516;
-	b=D5ZzkUaRcBdGfueNrO1lMeQlrTwWAqP+NAzTB/j/guwZqg/wYcVlDMxtFpAI4fbbmrAy
-	 AyM2QTLomiN3y/3vvZKZ4ofvMTeb3sBwiMWwke5Gl35pv5nGfHtnqQGt5s9qOc3weNWtl
-	 92T8wGLf39x4N+j8pu7vAu6Sl8bJFdJwx0ZZ76mq7KYApmelt3PBGBIN2sKbAmePiP3u2
-	 VZQng+C9UNwXoplOEZJt6cUCAigrke9rYZq8070SfKxPsyoYQQu0KU7Y/EbyebL+uv8Ex
-	 60g0XyqrBzhajn2hp60D8HuphAUtjUnN/h+EUu7S4CV43Ix6UJefT8CYhgEXrrYcsNg==
+	b=KIOy1QQDutEvqmnlrltxeHCqLdSBHE+82WH8o5Z8GJaxK5mz7IVg+kYziGxL0tHqQk5b
+	 qS96wG4TyFp5LxreJZYs0r4aqzbs7VcKOm3vsjU10mEMfDSOHuyEQaYoVlMQ0uIbAD9/c
+	 04vivxhXowwpGvUGzGNapsX6JwjruPah2yEQUGpijR8KeHU0OGD7e1FF2rOVHcG0LBE2H
+	 FSaKTCGx/4mwSDfDZxhUAyiv4gIlMshCwRlG9C7d34iKpL2oNxWXSfMPBiIDVcgv5WwP/
+	 FisqEvGRb7v6AXrPJT8AnWF3RaXRiJR7ekxKJvh9tkrjXwyP6qzQ237U91409AVZouA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797164516;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z0sdvhhB50Cwqmjv/TW21MjXQE0bE4ITgDc5OmxEvDY=;
-	b=pl40Rb+MDn1sUOuU6GdXODo5FDnzA22Aa0hN8nRiBFHfHp8Nsu70Z8qeX9Z3M5SrqVi6
-	 XG4cArXK7eiVxCNUr2TkElF6QKynBtr9Qh/d9L4ZB6+I+qQ7Ev5IK+MGeiqiLFrQqkGnb
-	 Kq96OCBGTScbqDz3jodzfQk1Wv/U49Xpd49mQP9tGPRbysrcXPs8Vrz4vPXxtsFF+kQ81
-	 nSP+PX44/mKnDbVdKYNquLbW3yKmD85ESRyaa3D5BEG8ZcTXmbw4YxYXwSKxF5BvY/MFj
-	 /JcYNpkY/minoof3NiW0ojcRw4rNJPrA6/jsupFKuv9OwRilretV3DV0Oz7FJqUdoNA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=EJjqFm45EbnJqwcIYhaaMsquzf3Chw7bJKq67WDkT64=;
+	b=wI1tyaRMezb2ZSvW0p29eNrGMHSlRPdMzQ2sISXYADpzCVYx+cUDJc7TLqH79YTetfVs
+	 OgfOUqxkWPYxRp14+tKFrG8DtpCg39t9TF2e1ufpeI77DWfyV1lxClQkxZ9xiEZy2+kSD
+	 o10aCsTP63Pa6GRfgQJNczflct2Ar9xyERUQJpm9vnXghXGgVboRzUXCKlgkDJKxAIuVY
+	 Wl0lhwO7E/AKI5dAh8TjAMf57BkFJTdlCwj2P46RDYvIoQI48/MWLp6M/fxDHIX7Ltk0U
+	 UnGvD1HMH0+f2PIPJYSv7lrcwBQhkAMLXPLg++n6LV3oXNAwCwTNm3P4hDmVvHJVb+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWTwCNB7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/ICU46F";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938EB606A331
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 12:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44523606A32D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 12:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWTwCNB7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/ICU46F
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797164516;
-	b=b2HO5p9fGUP/QSwGtL91DSqkZOMD50A+BXl39WFwwcKsFsC32f7RnxphWCArZvqmurKY
-	 SrQ0qe0K5Zgnn3vgMqkSiyIYiQwEKaAB5eFtwd+r1PcdTCpyuKguKyLpYy12X4WxcHPL7
-	 ZTnPSo+a0Lc1BTLUnfe6UM1jjLjLtlRAoPj9TvlzdPCea/P+NkpZCc4y1uFppW98C+CAP
-	 5sMyWlGRP/OGLS0M7DEFqLwXdQm44g38N9MysjxtSjTLZYNflYqgx9xaf2zIDpY7YPZ8W
-	 +KE4//9LICGYV8+8DnFzJUI8RzPcJHcaIMCeu+9wtv74CU+ejR8QaJlcKS4whfUvadg==
+	t=1797164515;
+	b=LR1Ic13mKbZrtnyueQSwKEgrSYeDmevdpYDkNqyfaV+U4+FoLyPWhOsajEBCg77SeFIu
+	 gX8B46EFKOCG3X3t0isPRLpzP+C7lD3nLox/440ppLFGVMo6xvGl9uAEHDArcPp4kuuEI
+	 mJCIi95eBZG7Ok9nrSqHDpSQF4u5xhgg3R3/qn2Eb8gG3oBha+VgmH9DHqzivjnDjTJNj
+	 kzxQ/IeldulqApcurIINsZnstHi4pj8CBQ/YEdtfchxjprfHwIa8P8TrVHwwezwIc/4In
+	 D2VLtwKHwR2hJ+7PeJ1UOgdkjNxIeLjmd6WTvhTbeDUch9JmkHYmTiRwZ+FLi9z+/cw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797164516;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z0sdvhhB50Cwqmjv/TW21MjXQE0bE4ITgDc5OmxEvDY=;
-	b=HY1n7LpQMLCDw3WiK8J0ezWv5xyHmh2X4s1yPcBOcUC7rG+YR4p+vltmJec/F8j5t63U
-	 8f/x/G2BimTDGyKRa37e4VNPKdnvackt5o2hHNTVfg46GTU9A8B1xP4ryGMOhO4q3Otv7
-	 bLmE9x4sYCyHccBug2WE9oz+pTHD8iqvKjQtwlCeS6GN8A0oIAIz0lI3XgucJ+Llj+Nv+
-	 D2akBLWuFDfCmQKY/bIHIvqUR4M8nt33KD4jwOoOFgt/0h7aS+EMAkSQHhxCH2l1iWOod
-	 WFP828BJCY0H0u6ER9nXYn4kx2vifOevMG6ACGPIbZHL6osnm1uw7wX8+SXvXE0tpJA==
+	c=relaxed/relaxed; t=1797164515;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=EJjqFm45EbnJqwcIYhaaMsquzf3Chw7bJKq67WDkT64=;
+	b=F0+Zu/+Iw9SQ3TdL1F50K5xcUgY8f52iXBGHVVmcXd6hmPxGvVfOiTpiSFCytUVTYod0
+	 pHZruEIRT6FwmUJKgLC6y3F7hno+XdlWrHM+vxo4WIIYZyC1RqDmDL09uwSX7CR/8rF5A
+	 BA8C+SscK8ORFVvTnY3cFAGR/1Vb0K47EtqUum14WIMszDdETxw4VZJJIyPWMaOvA87Hg
+	 RRWtvzfdPzjZqkPpMytWQi65nENRmRgSv+D4QZyQku9Z/N/aoW0ivnHq6kM1XeaJra8OD
+	 mKTTcJvXtiFNomY9YKBtbuZuOfL3NT7aQWjtuE2b3s78Nz1YbyWxtFCYi4ddX3D2q+g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B97901F01563;
+	by smtp.kernel.org (Postfix) with ESMTPS id 58DDA1F00936;
 	Sun, 13 Dec 2026 12:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797164516;
-	bh=Z0sdvhhB50Cwqmjv/TW21MjXQE0bE4ITgDc5OmxEvDY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WWTwCNB7VKaroLWmznnbei0jBYROpTutWBc7/dgUuRKyVUqzkHFHkIfmkATukazal
-	 ImPRXTDUZXFYFxfvXuP3Il4lKIOmxU03aOl/vVbE3zT1Xzzr1srPlaeDVXG4a3eghV
-	 UrPO7AQJvubWk4Y4DMiDjGfqgHnsUC7YiQZlpENm5DL/BpsItQ7Lv7kofiT+UgVmJE
-	 BBFBcih5MoPG6+l9kuB9d3ZmXrwYEW9W4cwLz/RG3wr8WFRO6f4y4yb37ihRekvDwp
-	 kw8A/3QNeACZr105ks2vfVwYFv6+wyrXijyZsrc3ALFyXNk+yjfK86i7oCh1CeE89K
-	 x6/J1Xw/tGVjQ==
+	s=k20260515; t=1797164515;
+	bh=EJjqFm45EbnJqwcIYhaaMsquzf3Chw7bJKq67WDkT64=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=S/ICU46Fc7Yt1UKBR5xbOqiKtNw11sBZtT6/2d8McUVIIQaZFZMywKRSqYQ/alJjB
+	 B7OEGp0I0CF77L9RvW5WyZDfruIaB2NYcqW4u8Ma1Y+oHHeOByRd+osRXICdPF5qT3
+	 1x9WRvzdPVSwyr80mPOd0SNEolsgKg1oofg8hEzlWQuT9wGm1t9YVY5DvLwF1h5CxE
+	 KKLWXwPIyD0fMRPcFuv5VzYV5jtCtMxgEnNN2PgL5LBprabzQ0u8QCqsw2h9YE5HtY
+	 SbifD6jAE0lM87Btt38uuj74hP4t//6pczsc3UhVbViK1OnjbCr/XI8uthhzNrWFeG
+	 a0mgzco3Yizhg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D6B3534A0;
-	Sun, 13 Dec 2026 12:21:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DF8F553489;
+	Sun, 13 Dec 2026 12:21:54 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sun, 13 Dec 2026 13:21:54 +0100
-Subject: [PATCH net 2/2] net: mctp: test: fix gateway output test teardown
+Subject: [PATCH net 0/2] net: mctp: test: fix RCU usage and gateway test
+ teardown
+Date: Sun, 13 Dec 2026 13:21:52 +0100
+Message-Id: <20261213-net-mctp-test-fixes-v1-0-7e1c1cc87e23@microsoft.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,9 +85,11 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-net-mctp-test-fixes-v1-2-7e1c1cc87e23@microsoft.com>
-References: <20261213-net-mctp-test-fixes-v1-0-7e1c1cc87e23@microsoft.com>
-In-Reply-To: <20261213-net-mctp-test-fixes-v1-0-7e1c1cc87e23@microsoft.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQ6CQAxFr0K6tgkzggavYlho6WBNHMm0EBPC3
+ am6fO/n/RWUi7DCpVqh8CIq7+wQDhXQ45ZHRhmcIdbxFGI4YmbDF9mExmqY5MOKIRF1Q1Onc9u
+ Bl1Ph3+DhFTyA/i91vj+Z7PsH27YDHSokvXwAAAA=
+X-Change-ID: 20261213-net-mctp-test-fixes-1fcc9d40f759
 To: Jeremy Kerr <jk@codeconstruct.com.au>, 
  Matt Johnston <matt@codeconstruct.com.au>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -93,168 +97,65 @@ To: Jeremy Kerr <jk@codeconstruct.com.au>,
 Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
  netdev@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797164514; l=5767;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797164514; l=2073;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=NedR0kBtR7mH1PrAZ3cTiizudjcqlXJPACUUjs+PXEQ=;
- b=lppYd+DYayM2gYHtMuARithMAKWCitXQqx/b3kK+sxobxjri1fJ+YayAGgbVx8RuePupPvCxV
- tvmzSTRCiA4AdM+UHoMFZ3sKmosQajIfwHAy8EO4A8Rc2S0hRX5aFPs
+ bh=JHOJh7ZBlUYOwcuiYEcgftpFA0cwHxeRk6ThFcuAizA=;
+ b=KsHB8/NOir5u75D4CGNyUc3XksHBccAs5Df8ncRJynIRqFGJl1xBYlU0HvgDZzRM3vHFxMFms
+ iGvKG6XZib2C3ktKG9+bPn2FtKJidiOR11WZ7Sh2u3/qOPrf07mp26P
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
  auth_id=1850
 X-Original-From: Felix Marti <felixmarti@microsoft.com>
 Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
 
-From: Felix Marti <felixmarti@microsoft.com>
+Two fixes for the MCTP KUnit tests.
 
-mctp_test_route_gw_output() creates a test device and points its
-header_ops at a structure on the test's stack, but never destroys the
-device. After the test returns, the device stays registered with
-header_ops pointing at freed stack memory.
+Patch 1 fixes a "suspicious RCU usage" warning seen when the route
+tests first run with PROVE_LOCKING. Two test paths call
+__mctp_dev_get() without rcu_read_lock(), only to take a reference on an
+mctp_dev that the test already owns; they now use mctp_dev_hold().
 
-The test also puts a neighbour that lives on its stack on the global
-init_net neighbour list, without holding neigh_lock. While the entry is
-listed, a concurrent neighbour removal (RTM_DELNEIGH or device
-unregister) could unlink it and pass it to call_rcu() for kfree().
-The test also returns without waiting for an RCU grace period after
-list_del_rcu().
+Patch 2 fixes teardown of the gateway output test. The test never
+destroyed its device, which kept header_ops pointing at the test's
+stack after it returned. It also listed a stack-allocated neighbour on
+the global list without neigh_lock, where a concurrent neighbour
+removal could free it, and did not wait for an RCU grace period before
+returning.
 
-Keep neigh_lock held while the stack neighbour is listed, which covers
-the single mctp_dst_output() call. Neighbour lookups use RCU only, so
-the output path does not take that lock. Wait for a grace period before
-dropping the neighbour's device reference, and destroy the device
-before the test returns.
+The test helpers that insert routes, mctp_test_create_route_direct()
+and mctp_test_create_route_gw(), also add to the route list without
+RTNL. This series does not change them.
 
-Check the skb allocation before taking the destination and neighbour
-references. In the header_ops callback, return -EINVAL instead of
-dereferencing a missing address: mctp_dst_output() passes no
-destination address when the neighbour lookup fails, and AF_PACKET can
-pass no source address. Also drop the callback's fatal assertion on
-skb_push(), which cannot return NULL or an error pointer. A failed
-lookup now fails the test without skipping its teardown.
+Testing, on net (035e85510185):
+- MCTP KUnit: 94/94 on ARM with PROVE_LOCKING and on UML with KASAN and
+  PROVE_LOCKING, both with NET_DEV_REFCNT_TRACKER. Neither run reported
+  an RCU warning, lockdep splat or KASAN error.
+- Without the series, the ARM run reports the RCU warning from
+  mctp_test_dst_setup(). Reverting either half of patch 1 alone brings
+  the warning back at that caller.
+- A temporary probe at the end of the gateway test counted the
+  registered mctptest netdevs: 1 without patch 2, 0 with it.
+- GCC and Clang W=1 builds of net/mctp after each patch, and sparse
+  (C=2) on net/mctp: no diagnostics.
 
-Found by an AI-assisted review (GitHub Copilot) of the previous patch.
-GitHub Copilot helped draft the code and changelog, and I reviewed
-them. On net, all 94 MCTP KUnit tests passed with this patch on ARM
-with PROVE_LOCKING and on UML with KASAN and PROVE_LOCKING. A temporary
-probe (not part of this patch) at the end of the test found one
-mctptest netdev still registered without this patch, and none with it.
-I did not reproduce the concurrent neighbour removal.
+GitHub Copilot helped draft both patches and this cover letter, and I
+reviewed them.
 
-Fixes: 48e1736e5dc1 ("net: mctp: test: Add tests for gateway routes")
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- net/mctp/test/route-test.c | 56 +++++++++++++++++++++++++++++++++-------------
- 1 file changed, 40 insertions(+), 16 deletions(-)
+Felix Marti (2):
+      net: mctp: test: take mctp_dev references with mctp_dev_hold()
+      net: mctp: test: fix gateway output test teardown
 
-diff --git a/net/mctp/test/route-test.c b/net/mctp/test/route-test.c
-index 105ff847547a..bebf81486f76 100644
---- a/net/mctp/test/route-test.c
-+++ b/net/mctp/test/route-test.c
-@@ -1332,11 +1332,13 @@ static int test_dev_header_create(struct sk_buff *skb, struct net_device *dev,
- 				  unsigned short type, const void *daddr,
- 				  const void *saddr, unsigned int len)
- {
--	struct kunit *test = current->kunit_test;
- 	struct mctp_test_llhdr *hdr;
- 
-+	/* no daddr if the neighbour lookup fails; AF_PACKET may omit saddr */
-+	if (!daddr || !saddr)
-+		return -EINVAL;
-+
- 	hdr = skb_push(skb, sizeof(*hdr));
--	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, hdr);
- 	skb_reset_mac_header(skb);
- 
- 	hdr->magic = mctp_test_llhdr_magic;
-@@ -1369,6 +1371,17 @@ static void mctp_test_route_gw_output(struct kunit *test)
- 
- 	dev = mctp_test_create_dev_lladdr(sizeof(haddr_self), haddr_self);
- 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
-+
-+	/* construct enough for a future link-layer header, the provided
-+	 * mctp header, and 4 bytes of data
-+	 */
-+	skb = alloc_skb(sizeof(*ll_hdr) + sizeof(hdr) + 4, GFP_KERNEL);
-+	if (!skb) {
-+		mctp_test_destroy_dev(dev);
-+		KUNIT_FAIL(test, "alloc_skb() failed");
-+		return;
-+	}
-+
- 	dev->ndev->header_ops = &ops;
- 
- 	dst.dev = dev->mdev;
-@@ -1379,21 +1392,16 @@ static void mctp_test_route_gw_output(struct kunit *test)
- 	/* simple mctp_neigh_add for the gateway (not dest!) endpoint */
- 	INIT_LIST_HEAD(&neigh.list);
- 	neigh.dev = dev->mdev;
--	mctp_dev_hold(dev->mdev);
-+	mctp_dev_hold(neigh.dev);
- 	neigh.eid = 9;
- 	neigh.source = MCTP_NEIGH_STATIC;
- 	memcpy(neigh.ha, haddr_peer, sizeof(haddr_peer));
--	list_add_rcu(&neigh.list, &init_net.mctp.neighbours);
- 
- 	hdr.ver = 1;
- 	hdr.src = 8;
- 	hdr.dest = 10;
- 	hdr.flags_seq_tag = FL_S | FL_E | FL_TO;
- 
--	/* construct enough for a future link-layer header, the provided
--	 * mctp header, and 4 bytes of data
--	 */
--	skb = alloc_skb(sizeof(*ll_hdr) + sizeof(hdr) + 4, GFP_KERNEL);
- 	skb->dev = dev->ndev;
- 	__mctp_cb(skb);
- 
-@@ -1407,19 +1415,35 @@ static void mctp_test_route_gw_output(struct kunit *test)
- 	/* extra ref over the dev_xmit */
- 	skb_get(skb);
- 
-+	/* neigh is on our stack. Hold neigh_lock while it is listed, so that
-+	 * no neighbour update can unlink and free it; lookups only use RCU.
-+	 */
-+	mutex_lock(&init_net.mctp.neigh_lock);
-+	list_add_rcu(&neigh.list, &init_net.mctp.neighbours);
- 	rc = mctp_dst_output(&dst, skb);
--	KUNIT_EXPECT_EQ(test, rc, 0);
-+	list_del_rcu(&neigh.list);
-+	mutex_unlock(&init_net.mctp.neigh_lock);
- 
-+	synchronize_rcu();
-+	mctp_dev_put(neigh.dev);
- 	mctp_dst_release(&dst);
--	list_del_rcu(&neigh.list);
--	mctp_dev_put(dev->mdev);
- 
--	/* check that we have our header created with the correct neighbour */
--	ll_hdr = (void *)skb_mac_header(skb);
--	KUNIT_EXPECT_EQ(test, ll_hdr->magic, mctp_test_llhdr_magic);
--	KUNIT_EXPECT_MEMEQ(test, ll_hdr->src, haddr_self, sizeof(haddr_self));
--	KUNIT_EXPECT_MEMEQ(test, ll_hdr->dst, haddr_peer, sizeof(haddr_peer));
-+	KUNIT_EXPECT_EQ(test, rc, 0);
-+	if (!rc) {
-+		/* check that we have our header created with the correct
-+		 * neighbour
-+		 */
-+		ll_hdr = (void *)skb_mac_header(skb);
-+		KUNIT_EXPECT_EQ(test, ll_hdr->magic, mctp_test_llhdr_magic);
-+		KUNIT_EXPECT_MEMEQ(test, ll_hdr->src, haddr_self,
-+				   sizeof(haddr_self));
-+		KUNIT_EXPECT_MEMEQ(test, ll_hdr->dst, haddr_peer,
-+				   sizeof(haddr_peer));
-+	}
- 	kfree_skb(skb);
-+
-+	/* dev->ndev->header_ops points to ops on our stack */
-+	mctp_test_destroy_dev(dev);
- }
- 
- struct mctp_bind_lookup_test {
+ net/mctp/test/route-test.c | 58 ++++++++++++++++++++++++++++++++--------------
+ net/mctp/test/utils.c      |  2 +-
+ 2 files changed, 42 insertions(+), 18 deletions(-)
+---
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+change-id: 20261213-net-mctp-test-fixes-1fcc9d40f759
 
--- 
-Git-157)
+Best regards,
+--  
+Felix Marti <felixmarti@microsoft.com>
 
 
