@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122075;
-	b=RNtFXZIYw2AfCicG0ygGlJQ0SMVFvqgN1yQCltOEL7TEAePQ6RTwZ24+EqGjA2IfMnRs
-	 Zdvahr55FZaOLtv8uEE0eZNtp4UkAL8cq5T2rP5rxunZhSr8J65YrMj2qJi+tB4mDUA8y
-	 ORni0rGK2fPl5KwpI3J8glqoCmx7cIflbjVgNWaE1fi3wh4EPEfTcioZdHKqLRpU42poc
-	 /iafUy7p7x80z4NVCFKqliqRuNRtABg3LFMicPUasWXBYBYeQZKUVyKXmMv4QOOfQDJuk
-	 eZSfK+7eVU2Ew1iZ3uxyBH+zFtKjYkxtIaP5YAIERkWEEYs8h+zUZYuvreDFlcfxLxQ==
+	t=1797122078;
+	b=ocfTAsu5vO5IpI/1OkRaFyW9rXx1jOGRhzzI/mtxYRtjcgEZRFmYieLTzFYJp8s52vF5
+	 M/DTR+O1WcjzihPbUpSjk1TP/Fm0EhPqowIN6ofMNkV45HRcudSqjhjqRkrGvSN8EI/wC
+	 pulXV5Ff4b2jop7n4ah6mTzZQlFaOuXT3VlgvGIqKVhlpSbGjVTtIwlPv8igsk537uGFI
+	 jXCPwArYnfzR24XmgOcu3Bnf/8enK81YR7KE/KhurTraWtPMjo/sB0AMiuJ2OZF8AM4l4
+	 cvCtlkNRuygs7mylso5YZQKVi3ZbRcBAwexz6xWgeTARFEu6iw+htUL2iWmAFFt/0yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122078;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=twQPXGbK3JwJPP6egocwlb7gTXJZnxQgZqII2SRjL6k=;
-	b=ctRGxzTqJXkP45AmYReiDrwTfyNcPNAsExcYv6LOPi8QlXC6bWAdGmFWdfMtxG6WTSKV
-	 LXSuQY6iR4Ml/kY/ZGm//3HKkJQ00ab3eHshZRXj4i7sSDAOlvtnm5AJr6W16XbdR7kp/
-	 KJiPFAt03c+15VfoHbWgCnVzpDUhn5QA4+4FANigjIEInQCwiMpwM/o/EGT+RxvJSe3jj
-	 oAXgIoi7SrJLd1ma4sRln1E0y8+4JlTC70WDiKHd4C0eDMkoAJIq69I+Kx7Pl8mpEZNce
-	 EVQPog1qakf0qUImJBLIuYUlD2dAzHbRZ1lhVsf38Swxf6cQce8HX3neecQw1/HHpdQ==
+	bh=yv39DdxmMtk1KYpGM1ORuAOgBoQvx0U/hvc/7YBhOWU=;
+	b=bg9b2ola6Wn357QebeacEF4W2trzLTwEQyMZwBVyn3cYIY9MV0vxoN9x9UQ7KbWg0D4X
+	 d2j+PbA7smrl8jCRBRwuGl22cfgOZIGSp/LyeqDA31TBAu+WMz2QZfQROA1kDPgxE6+o/
+	 Roo+zBfwsRXrsoCihTiMY5iru5X8lErQFgtP3Zsf7gH6THD31CNk8G4T3Z6L2CdIUWyDG
+	 oc0HWOpwoYWmA57McxFAoaDYuZXgdYp8UAPBpfVIJ8/cZDjmsIneU/U0gzY8yspwsnM+Z
+	 WESbfuYuNEkG+EAJ5LXIqDVr9YwvJF+0T40VDxoeVaLkp9oUlbQZjs4ydznTex92uFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0bzoB+8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kd4fVlCW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2067606A31A
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A79606A325
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0bzoB+8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D25A1F00936;
-	Sun, 13 Dec 2026 00:34:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kd4fVlCW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73CE1F00936;
+	Sun, 13 Dec 2026 00:34:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797122075;
-	bh=twQPXGbK3JwJPP6egocwlb7gTXJZnxQgZqII2SRjL6k=;
+	s=k20260515; t=1797122078;
+	bh=yv39DdxmMtk1KYpGM1ORuAOgBoQvx0U/hvc/7YBhOWU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=i0bzoB+8BuVpPUI9zfwNZE4T4AtrHsXpBosXUEVjXImj8xugwRWFcicaeLQNt70N1
-	 iaXH0oHCz3Kmd4wDa4f1XF/6B4HxmWYDD2NAu8G5lSHPrR13OGi1ajMG84yLhZX7cs
-	 pbT10tVC4+d4Naf0Q7U9jgkwDu9oaQnc9ia/GyF6rFwieFXQqlUV+BezpHhJxne8p3
-	 ioQbyrAt6ZGxGrjfYXKiCMyptBhg+trJnhgyYhE6IURJtqWsBsDhhGHjNIczrlbYQ3
-	 h1w+svHGe1yi3zmurPe1nr3SAeJ8ct1PcVhbPlTJCLenqZZbETtU7uWXi0Ol9+3Z0E
-	 z4TFlj3C6vrOw==
+	b=kd4fVlCWOU+VNZi8+vVV0h93koJI4hoVAWlB8ELxMZhCIb8UZG+Fat8jX4GmgEvdg
+	 ltNZ1cmD8M2VGBS1Muo4yh1pSgCe5ylh843dAv7J3i7IQhntUacIDEmCkzdBUkC0Sf
+	 5YZmtpIVfJiv0EJt8cNAWx5d8UWyfTVVmMkNhPzPd6fA/iJ7DOAUtr1UjwoO23sU9n
+	 iqsIR762Zi6t9344JNHn35f9tUuKFbZ+TridoUk9IBQdkwjIUjIh3jQSJuQuzOG0UE
+	 XvvnlX+/Byb8WpeXypoV6RWNh/HcHoPHX7VASD+xCbbAikrHxSdBeFcGgCG/fOHyh3
+	 1mrcqhxioDZpQ==
 From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 01:34:22 +0100
-Subject: [PATCH net-next v11 03/14] net: ethernet: cortina: Drain free
- queue IRQ before resize
+Date: Sun, 13 Dec 2026 01:34:23 +0100
+Subject: [PATCH net-next v11 04/14] net: ethernet: cortina: Normalize free
+ queue pointers on rebuild
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-gemini-ethernet-fixes-3-v11-3-ecc01681f695@kernel.org>
+Message-Id: <20261213-gemini-ethernet-fixes-3-v11-4-ecc01681f695@kernel.org>
 References: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
@@ -67,136 +67,101 @@ To: Hans Ulli Kroll <ulli.kroll@googlemail.com>,
 Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-The software free queue interrupt remains registered while both netdevs
-are down. Merely masking the device source does not stop a threaded
-handler which was already woken. That handler can refill the queue while
-resize frees its ring and page metadata, or re-enable the source after
-teardown.
+The free queue read pointer is owned by hardware and can retain a
+position from the previous ring when the queue is rebuilt at a smaller
+order. Using an unmasked pointer to index the replacement page table can
+then access it out of bounds. A replacement ring which does not contain
+the raw retained pointer can also let hardware address past the new
+allocation.
 
-The free queue interrupt is routed through port 1, but both port IRQs
-register the global handler. Ignore the source on port 0, then disable the
-port 1 Linux IRQ for the entire resize. disable_irq() drains hard and
-threaded handlers and prevents a new thread from being woken.
+Mask software page indices to the active queue order. Keep the
+replacement ring large enough for the retained hardware pointer and
+initialize the software-owned write pointer from it before filling the
+ring. This represents an empty queue without relying on a read-pointer
+reset.
 
-After the drain, mask the device source and rebuild the queue. If setup
-succeeds, re-enable the source before the Linux IRQ. On failure, keep the
-source masked, clear freed queue state and restore the Linux IRQ so a later
-open retries setup safely.
+Testing on a D-Link DIR-685 with both ports stopped and the free queue
+disabled showed that neither a 16-bit zero write to rptr nor a 32-bit
+zero write to the pointer register resets rptr. The latter clears only
+wptr. Clearing the queue base also leaves rptr unchanged. Networking
+recovered after each rebuild, with all ten ping replies received.
+
+A retained pointer can prevent shrinking the descriptor allocation. At
+order 15 this is a 512 KiB ring. Buffer allocation initially follows that
+order too, approaching 64 MiB; a following patch decouples the RX buffer
+budget from descriptor geometry. If allocation fails, retries see the
+same floor while DMA is stopped. Keep the queue disabled rather than use
+a descriptor ring that cannot contain the retained pointer. Removing
+this restriction requires verified pointer-reset or truncation behaviour.
+
+Known intermediate limitations: an odd retained pointer still causes the
+whole-page refill to reference a fragment behind the hardware pointer.
+"Preserve in-flight free queue pages" later posts each fragment at the
+exact descriptor position and fixes that lifetime issue.
+
+The retained-pointer floor can also temporarily require about 64 MiB of
+RX pages. "Separate RX buffer capacity from free queue size" later keeps
+that descriptor geometry but bounds buffer allocations independently.
+These are required companions when backporting this series.
 
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/ethernet/cortina/gemini.c | 53 +++++++++++++++++++++--------------
- 1 file changed, 32 insertions(+), 21 deletions(-)
+ drivers/net/ethernet/cortina/gemini.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-index 0dd58e63c171..895a1adb5d80 100644
+index 895a1adb5d80..27fd7bceff8a 100644
 --- a/drivers/net/ethernet/cortina/gemini.c
 +++ b/drivers/net/ethernet/cortina/gemini.c
-@@ -1019,6 +1019,8 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
- 	}
+@@ -920,6 +920,7 @@ static unsigned int geth_fill_freeq(struct gemini_ethernet *geth, bool refill)
  
- 	kfree(geth->freeq_pages);
-+	geth->freeq_pages = NULL;
-+	geth->num_freeq_pages = 0;
- err_freeq:
- 	dma_free_coherent(geth->dev,
- 			  sizeof(*geth->freeq_ring) << geth->freeq_order,
-@@ -1059,20 +1061,37 @@ static void geth_cleanup_freeq(struct gemini_ethernet *geth)
- 	}
+ 	rw.bits32 = readl(geth->base + GLOBAL_SWFQ_RWPTR_REG);
+ 	pn = (refill ? rw.bits.wptr : rw.bits.rptr) >> fpp_order;
++	pn &= m_pn;
+ 	epn = (rw.bits.rptr >> fpp_order) - 1;
+ 	epn &= m_pn;
  
- 	kfree(geth->freeq_pages);
-+	geth->freeq_pages = NULL;
-+	geth->num_freeq_pages = 0;
+@@ -969,6 +970,7 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
+ 	union dma_skb_size skbsz;
+ 	unsigned int filled;
+ 	unsigned int pn;
++	u16 rptr;
  
- 	dma_free_coherent(geth->dev,
- 			  sizeof(*geth->freeq_ring) << geth->freeq_order,
- 			  geth->freeq_ring, geth->freeq_dma_base);
-+	geth->freeq_ring = NULL;
-+}
+ 	geth->freeq_ring = dma_alloc_coherent(geth->dev,
+ 		sizeof(*geth->freeq_ring) << geth->freeq_order,
+@@ -991,6 +993,10 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
+ 		if (!geth_freeq_alloc_map_page(geth, pn))
+ 			goto err_freeq_alloc;
+ 
++	/* Match the software pointer to the retained hardware pointer. */
++	rptr = GET_RPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG);
++	SET_WPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG, rptr & (len - 1));
 +
-+static void geth_set_freeq_irq(struct gemini_ethernet *geth, bool enable)
-+{
-+	unsigned long flags;
-+	u32 val;
-+
-+	spin_lock_irqsave(&geth->irq_lock, flags);
-+	val = readl(geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-+	if (enable)
-+		val |= SWFQ_EMPTY_INT_BIT;
-+	else
-+		val &= ~SWFQ_EMPTY_INT_BIT;
-+	writel(val, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-+	spin_unlock_irqrestore(&geth->irq_lock, flags);
- }
- 
- /**
-  * geth_resize_freeq() - resize the software queue depth
-  * @port: the port requesting the change
-  *
-- * This gets called at least once during probe() so the device queue gets
-- * "resized" from the hardware defaults. Since both ports/net devices share
-- * the same hardware queue, some synchronization between the ports is
-- * needed.
-+ * This is called when a port is opened or its RX ring size changes. Since
-+ * both ports/net devices share the same hardware queue, some synchronization
-+ * between the ports is needed.
-  */
- static int geth_resize_freeq(struct gemini_ethernet_port *port)
- {
-@@ -1082,8 +1101,6 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+ 	filled = geth_fill_freeq(geth, false);
+ 	if (!filled)
+ 		goto err_freeq_alloc;
+@@ -1101,6 +1107,7 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
  	struct net_device *other_netdev;
  	unsigned int new_size = 0;
  	unsigned int new_order;
--	unsigned long flags;
--	u32 en;
++	u16 rptr;
  	int ret;
  
  	ASSERT_RTNL();
-@@ -1120,13 +1137,8 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+@@ -1132,6 +1139,13 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+ 	}
+ 
+ 	new_order = min(15, ilog2(new_size - 1) + 1);
++	rptr = GET_RPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG);
++	if (rptr >= BIT(15)) {
++		dev_err_ratelimited(geth->dev, "invalid free queue read pointer %#x\n",
++				    rptr);
++		return -EIO;
++	}
++	new_order = max_t(unsigned int, new_order, fls(rptr));
+ 	dev_dbg(geth->dev, "set shared queue to size %d order %d\n",
+ 		new_size, new_order);
  	if (geth->freeq_ring && geth->freeq_order == new_order)
- 		return 0;
- 
--	spin_lock_irqsave(&geth->irq_lock, flags);
--
--	/* Disable the software queue IRQs */
--	en = readl(geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
--	en &= ~SWFQ_EMPTY_INT_BIT;
--	writel(en, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
--	spin_unlock_irqrestore(&geth->irq_lock, flags);
-+	disable_irq(geth->port1->irq);
-+	geth_set_freeq_irq(geth, false);
- 
- 	/* Drop the old queue */
- 	if (geth->freeq_ring)
-@@ -1136,14 +1148,10 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
- 	geth->freeq_order = new_order;
- 	ret = geth_setup_freeq(geth);
- 
--	/* Restart the interrupts - NOTE if this is the first resize
--	 * after probe(), this is where the interrupts get turned on
--	 * in the first place.
--	 */
--	spin_lock_irqsave(&geth->irq_lock, flags);
--	en |= SWFQ_EMPTY_INT_BIT;
--	writel(en, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
--	spin_unlock_irqrestore(&geth->irq_lock, flags);
-+	/* Enable the queue interrupt only after successful setup. */
-+	if (!ret)
-+		geth_set_freeq_irq(geth, true);
-+	enable_irq(geth->port1->irq);
- 
- 	return ret;
- }
-@@ -2406,6 +2414,9 @@ static irqreturn_t gemini_port_irq(int irq, void *data)
- 	irqreturn_t ret = IRQ_NONE;
- 	u32 val, en;
- 
-+	if (!port->id)
-+		return IRQ_NONE;
-+
- 	geth = port->geth;
- 	spin_lock(&geth->irq_lock);
- 
 
 -- 
 2.56.1
