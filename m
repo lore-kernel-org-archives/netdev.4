@@ -1,56 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197829;
-	b=CJvo0ADhTGXAOf2eEUZMyMyHNUf+aMcbjF9CziPobxO4voUkYaivcSH4jDQW4z6DkWRD
-	 7JIcbwcPlHUed84/gz8DxHoHmFn9wFEjiDRU+9wl2xHDZHT89qIH2lbJxwMI/73/eAtuW
-	 Y30QfOg56tk6u4t3fRv2iQ/BpkGwel68JPPT5Je8BNQLnNwAXIYgEXnXO9HqwkHCerB4v
-	 HK7yciJ8rU32NH9hwwCu/G5R1v9QE8H+MmTRZTlThIFTjA695e764xqsjmaSGmYt9a3kd
-	 8eNK4IPBeyARSa4DglpcApkv0CiL/SHyuFVwozTE5kBogEQ0dzVFgaUJtsRF336RpHA==
+	t=1797198727;
+	b=QrmdK5Ni/Mtygjw0wuwTH783oO7lQaruGajLB64qCTa0mnCXEturrKjKDXRrAx2nycuE
+	 6rJUYV/4y/1M2hKB4kT+IkPvK+yLixlfiBwD67re7Asur86BBPXQjywTwMz8RnNdhQ3lq
+	 Az+S9qujWXTqube9dFluSqwvZYQ4ppJVjUi6ma/PztBRJul8Fu9pbu4ydDuqpEFw6g7Ne
+	 wns9pWwdai8JoUi6IIR/6Qr7DrJIMEmtbMjmzmFH0HcjNLXBYk5v10NOCS5x652InDNhw
+	 hrmwMtT9pItMfRZb5fLB0Eme4FUf0mq2ELb2vcufGRTmAhy8lwEyeBHfyITUxl9gtmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197829;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Message-ID:X-Sender:
-	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=HT8wOTX2qOriIiMBmwtaXMRWGSEB7uJ4LeRnUJcfetA=;
-	b=pshLkFncgR50VDur/koRdSTcrgyrqbqIupp85skWrD1u4EoPJTU3YCFMWueYyg7xOjJZ
-	 SzK43HskHfWis5NMhJXuIjd5bNhR6hciPwRmdS7J/AyV1TLIu2JxIRXg3tHUhUAIDY4uf
-	 PB3sXmGvz00gM7BwsPPKBZ7dCDCPVwOnSpehFZIu6OLxUY5e4HNUcJrW/l57mXyJa0qhN
-	 H8YTG4wKa2m5eHvBSbycd+FvMWb473BxYsqUvFqJlpfaF48phPRV/qX/3CBftF8nv9ZC4
-	 wl/iywzu65bhuKRDtEBhhDYtn3fDMwHn/gL9YC1F6Zrqe52wiqXJB68r64bZScrrJYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198727;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=vpGukVmVOMpCSiTaCAgcxsxi6jYnRRz9saQE+EEEo3Q=;
+	b=URaHJnKbRSaxQlfxRBrokCg3NHSg0CdR/igNwINitEhHJ1GNFqesZMLFbYQlVWkprmYa
+	 07LKcH15D6pPWsX3GwWZh2gfnL5WcTDkAljdiPgovV3xD8f/9zyIqsBglFYOUtqFiZz+Q
+	 JJVNhilnh2GkVeaVUuBKe+JXIHVa9R9Q6GvMy2pUenm/ljYpAgVcuKp9SEf5LE0YbAFpM
+	 HjAZfVkBemmBANzpQHcV/8lPygPGvxX4sNkMkmS9RZUHTkxtm9SKDDmUrylTsYfyU8eVR
+	 mqT9bqxmsd9wlb9APK7x59dGZmhB66y3R4AIHG+Bvp7yDepwhkSX+Gcq3BdQJdVXTZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cyber.gouv.fr;
-	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
-	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=J8B5hsqD;
-	arc=none smtp.remote-ip=51.159.188.251
-Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZHukSbY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0CC606A31D;
-	Sun, 13 Dec 2026 21:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0CC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60B1606A31D;
+	Sun, 13 Dec 2026 21:52:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=J8B5hsqD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=oss.cyber.gouv.fr; s=default; h=Content-Transfer-Encoding:Content-Type:
-	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:MIME-Version:
-	Reply-To:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=HT8wOTX2qOriIiMBmwtaXMRWGSEB7uJ4LeRnUJcfetA=; b=J8B5hsqDh0YQMEPTkKQqh30wPa
-	toimsIwydzhKv7ckz8jQZ4oOmj1YwpkrG7p2SBoFQ+bbnfTL60DnnVqR+piZYz0pMmBopcrwF4YK0
-	/91uFqX9rZ5q3acgfrFBnWuwlIoUsjawq9uEWNlQi5kNdZFxUX66R+V7uY2cvvkWuSeY4dovw/lvn
-	YVUSw0YsO4bGaSN9SCRyfH5faU7b+jpodLPMC5iaTHbh0e2u03Voztt0tPUVoAgSVQi9+u5utn/iA
-	KgAOUCA7I6Hdr0pZ+pO9VjH7SYkAQ90epopSBsxS3G/X1Y1TPfn14+X46AqawSm/77cZqwKS+dMta
-	usP0jspA==;
-Received: from [::1] (port=47126 helo=pf-012.whm.fr-par.scw.cloud)
-	by pf-012.whm.fr-par.scw.cloud with esmtpa (Exim 4.100.3)
-	(envelope-from <jeremy.jean@oss.cyber.gouv.fr>)
-	id 1xcrFi-0000000CV2h-36JC;
-	Sun, 13 Dec 2026 22:37:06 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZHukSbY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8D8B1F00936;
+	Sun, 13 Dec 2026 21:52:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797198727;
+	bh=vpGukVmVOMpCSiTaCAgcxsxi6jYnRRz9saQE+EEEo3Q=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=NZHukSbYJfLFL9LU4kq+Vr7rtZpguFYevLuxaA8q8/cG9+dIwcnv2JYvgmGXa1srX
+	 MGejxM3X1W+KYzfFQ6wLLrY5hmKaOUBTO0hsWv7YzvQKquhMqsibY3F33flwiMyTjF
+	 yEn51F0EnXGKgtgLd+YIrQBjqO4dZGbR36uDKCw8RDgq+FmyTePFbmLu0fcsXb9oPJ
+	 0NdCDGsithYfJ8+AuQWOIV3zzmRD1rEBPNmW5amI8FcSPSjU669O2mz5YBqNjxouST
+	 T2fX39vooIO72HZxyXq+TTmYH75F013DsOkgsASvEDzMSYXBu4pO0DF8nYrfATvEN0
+	 ISKsc/rUJnAtQ==
+Content-Type: multipart/mixed; boundary="===============4327906877944915133=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,57 +49,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:37:06 +0100
-From: =?UTF-8?Q?J=C3=A9r=C3=A9my_Jean?= <jeremy.jean@oss.cyber.gouv.fr>
-To: netdev-bot+sinfo@kernel.org
-Cc: Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen
- <tung.quang.nguyen@est.tech>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, stable@vger.kernel.org
-Subject: Re: [PATCH net] tipc: reject plaintext packets while crypto is active
-In-Reply-To: <179719758543.3294.16153675523286468236@kernel.org>
-References: <20261213211923.160233-2-Jeremy.Jean@oss.cyber.gouv.fr>
- <179719758543.3294.16153675523286468236@kernel.org>
-User-Agent: Roundcube Webmail/1.7.7
-Message-ID: <bae565470e0365e6abde72bd4481a401@oss.cyber.gouv.fr>
-X-Sender: jeremy.jean@oss.cyber.gouv.fr
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
+Message-Id: <e0e059a8477800650fac632cebd41cfb392a2539902e6902cdee6f6d431d8cfc@mail.kernel.org>
+In-Reply-To: <20261213211334.3483437-5-razor@blackwall.org>
+References: <20261213211334.3483437-5-razor@blackwall.org>
+Subject: Re: [PATCH bpf-next v2 04/12] net: declare the XDP attach helpers in dev.h
+From: bot+bpf-ci@kernel.org
+To: razor@blackwall.org,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,kuba@kernel.org,hawk@kernel.org,sdf@fomichev.me,memxor@gmail.com,mykolal@meta.com,willemb@google.com,pabeni@redhat.com,netdev@vger.kernel.org,razor@blackwall.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sun, 13 Dec 2026 21:52:05 +0000 (UTC)
+
+--===============4327906877944915133==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
-X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: jeremy.jean@oss.cyber.gouv.fr
-X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: jeremy.jean@oss.cyber.gouv.fr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
-On 2026-12-13 22:33, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel 
-> messages.
-> 
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
-> 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
+> net: declare the XDP attach helpers in dev.h
 
-* Discovered using code inspection assisted by a LLM
-* Triggered locally with a reproducer.
+TL;DR: Nit only, no bug: the new dev_xdp_setup() just forwards its arguments
+to dev_xdp_install(), so it is a redundant second name. Consider exporting
+dev_xdp_install() or having the wrapper look up bpf_op itself.
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+
+[ ... ]
+
+> +int dev_xdp_validate(struct net_device *dev, enum bpf_xdp_mode mode,
+> +		     struct netlink_ext_ack *extack, struct bpf_prog *prog)
+> +{
+> +	return dev_xdp_install(dev, mode, NULL, extack, 0, prog);
+> +}
+> +
+> +int dev_xdp_setup(struct net_device *dev, enum bpf_xdp_mode mode,
+> +		  bpf_op_t bpf_op, struct netlink_ext_ack *extack,
+> +		  u32 flags, struct bpf_prog *prog)
+> +{
+> +	return dev_xdp_install(dev, mode, bpf_op, extack, flags, prog);
+> +}
+
+This isn't a bug, but dev_xdp_setup() takes exactly the same arguments as
+dev_xdp_install() and only forwards them, so it is a second name for the
+same function.
+
+Unlike dev_xdp_validate(), which fixes bpf_op to NULL and flags to 0, it
+fixes nothing.  The callers added later in the series (xdp_mprog_install(),
+xdp_mprog_uninstall() and xdp_mprog_reinstall()) all pass
+dev_xdp_bpf_op(dev, mode) as bpf_op.
+
+Could dev_xdp_install() be made non-static, or could dev_xdp_setup() look up
+bpf_op itself through dev_xdp_bpf_op(dev, mode)?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49166308205
+--===============4327906877944915133==--
