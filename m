@@ -1,80 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797193951;
-	b=Y6ka0H9kOpOEAz6LAj3xmNy1gjGSXd85CbQTchQfMFy0Qc9JC1czYPn8/kU6llGpAzFU
-	 Ud8tbggdKs9Er5VyIDOxj8yMQjgy0MOyakaWoGBewBZ1NDNnQ5Mx21ryiVdxlGzzbRItf
-	 r77pnD8LE8SwAJ6drfXwVTJ/D0vglORt3vt5Ri7gmJinyi9BJ1Sf02jH6DhPsGfZqzGU1
-	 mnRTBi7bAo+HBsEY6BM9JrdsJTbEqnV+zIxBc6/CLaEyAO6FNEMdMxem3wiazom/rNxM2
-	 fDzwk307O9dnDulQCr3FUtgLQhTKkmr4ysDjRID5eaqlyJi77QWRS8KBlJZEXzyqjkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193951;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=2RpUbK1FxiytTxIIOiPvFCCX+ZfwghiGZoZ+f/C/2a0=;
-	b=m3L6+pG01eBNJljW6J0rmoZLNNnrcN/jBJZfO+82j/g7WIOcZG/du3zWdLRwTFj+nGCK
-	 0Z3Vy2TKjup8JXu8mG3IqqjYCXVJO+FUY/zM4W1270SHG9koWRKRXqnbTB5bQI8gX9mp5
-	 6UzWiMW5v41IZXCX84r1VpZyHWcKfpzbGn2KdiacdwtasogrM2XAzNaYMtjiYBV+aPlBc
-	 9uz+XIBmgVUOEeelekajna5f7JvIZQIqeh+uz908HazUfIrm5M58iNpa63t/W4GMXw8e5
-	 ChApj9z/7Oe7vLnwJetwsbizWxc1q471hWD1dlE8QI+tv5jSoejFoDPVcmGdVSQdTog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nn1HzeHQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A33606A31D;
-	Sun, 13 Dec 2026 20:32:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nn1HzeHQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797193951;
-	b=hDY6uje+EmKRMU3KXpuHbfMjQJ+0SoMBs7fvRO6P2XVG2YsXV5cbkILufVOcIR+eNfOn
-	 jiKznolhvmWIG9r0hh1dyu5Bv/lleVNljgU5R570pZr8/Q0xnWpzp7U4vxuD4RgXLneqZ
-	 0p+Ix6qRmzxLiKCfKqAvahgJxuyS1IqnxHudv1aTO0RpJRCGJxpMpp4tArmmcikz7nfFB
-	 KGNAcPvMLTEBnr/wQvUeDZYTmAxEYk/J+spUA3bXCTpA8LGY9GDGyMFoZ0HaiYN6YfHc+
-	 4oiRNfc10bUPkgniTTOzIGhH9RRCg3UYtfyoY0egudFa95sZ5HhZ5fnX3Lr3850ML9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797193951;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=2RpUbK1FxiytTxIIOiPvFCCX+ZfwghiGZoZ+f/C/2a0=;
-	b=fcW79UM4fCuvf9BWlCUClEMZMNUOVsmaMTHOvDyhzsB+sbqoWncI0FBjMwBSEBtado9C
-	 16VonrqxUdoHgznrMthY8Fzb/JFCNEcKnzJwNHtFUDb9RtswI8fZ726Yy2OvTrCYoyxzW
-	 nKpNDKUiC2Az4IuSasgm+Il+lOuGAdAoEJ/r4pU9gJ2zZ7etRPjwK3jA1r4GjBv6UW07I
-	 4gzq9r9awJrttPuKHJb9z+LBu4+70RU7Fy8Z1FZF+9+qoWx3uZbxChFzyoyH/B74ni2nh
-	 HtRGx5On2PupsJHbnf4yCBNLvPqcVvdiNFOLazo+70dn5pOpcSE23WY86+OL+H25QKA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797196138;
+	b=Bc+rm7PjvR8GUSwjFrIfnPSAaKnMLPG1H56cc5UEgBBrQrSSHuBvGwlb47oNFBSoKp0D
+	 kT6TCxyNnztrhh+a3JSwV5INr4eO2klrHvHFl29IfDbgTJZnu1qxargWRuvhBM949oXJG
+	 25trjuC0aRgcCWo2uuLjylR+Afd9PK+Y6bN2FftFlRM0fiOl17LPHtdbVBOOK9t+3xGD5
+	 ChytPV1/1LJKrKQB0rjCExa4wnasJQQP5e7WM7mxojxkvsDJJw6OLLOseUkXjQS/64TFT
+	 g602vDvi95ShxHOh7zzIItPN+Xm37v9jbsCFWmxL925O6UlE1Jcifeevt+jg7r4Fi7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196138;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=+MpEUJKaTz+4t+xGPKmQg4bqpPLdYZqgyKhpShb/tbI=;
+	b=SrFgctvi+iRyC5YAHoZ2oaBvrEp+UcjjrGj401m8dBqlqHR2SORwXdouSonXBAV0bAPg
+	 nRXT6avWJczZn218rEJUKHgInM1rdkmh0pZFnpJwLvSf6eUp9lFvxg14NOA6fmcciLHfR
+	 dcCwkv1JvF7tn+CZEd3CKRr9HUyEPmSoJP8mV61a8UFgP3ZhPByGN4wnKq3/9cIdormL2
+	 Vo+bj0elcpGGTNT7b9EUnJY2s6toCzG1Xe1BtaSGGS56yQ7imKz73M39aBvYBPg1DUlsI
+	 DA8SGucWG97922FSJd3lbJwb/xLH+cvPNVN+HLAi4H2x2HnhD15IfEfEhYalmTmaD+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.cyber.gouv.fr;
+	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
+	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=hGORlDry;
+	arc=none smtp.remote-ip=51.159.188.251
+Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B1B551F01562;
-	Sun, 13 Dec 2026 20:32:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193951;
-	bh=2RpUbK1FxiytTxIIOiPvFCCX+ZfwghiGZoZ+f/C/2a0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=nn1HzeHQCQ9X0jMgHCibQcZzDvVycACAVFGZ4bBb9x0/BQ/AIrk6gvY8b3lb0Ewnn
-	 +m0V8Y9kHTzEbR+7BZzBN9A3Ut/PsIWkuD3lhfNKRio84O/X/6rD1C81eD4c1//O0O
-	 OHeyOn/nL7WAmzp8cjch1GWJ3fyG9p+a65vHwjP1NcPAkZ1cw2m76IuSx4bw5CZKKM
-	 yXQxzrhdJA1W5gfPVbuU5pbqsweU5BNarQdZHfHsKVasoarMULWmNX6XJ2mhu3qtJk
-	 aFUf0o+hNibFjRyk5ckpWPHwugtRGnQDzFCLPNMdPuoplviBGXrAuWynifgPrB/wVj
-	 D/13moiGJ5mWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 088D35369B;
-	Sun, 13 Dec 2026 20:32:30 +0000 (UTC)
-From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Subject: [PATCH net 0/2] udp_tunnel: do not cache a route of another netns
- in tunnel metadata
-Date: Sun, 13 Dec 2026 21:32:27 +0100
-Message-Id: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-0-99ce1c07e215@free.fr>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CDF606A31D;
+	Sun, 13 Dec 2026 21:08:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31CDF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=hGORlDry
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=oss.cyber.gouv.fr; s=default; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Sender:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References;
+	bh=+MpEUJKaTz+4t+xGPKmQg4bqpPLdYZqgyKhpShb/tbI=; b=hGORlDry4QGXL5t14U8QlzzSzx
+	7uYl8WN6M9Zn8w0Qf3I1o2tKP0UN+nBsy4fJFXnntRVGCDxwcQthUhYB6cfez0wnDxFoLbvRNiBO3
+	RfGhU6ri2+KvSMQ71kj0VnghzUzjviAPWMuGqFbbynuWpNQ5QfpJ835LIXj+2mzzpwZepIu1Qmive
+	EprLJ/CX+fr5xJnt0prVCRoTm+G45opcAhHejf5k6RkaCbnVE2bzZCX/2DDn8WCqZN0InvWoYO/k5
+	M5YaEhoL4+DpL+eLJYhI+Rpoh5XZjDIEkA+McMFur1W/rhnEk2JoaL8UmGdYG9NKq3R8ET641ro50
+	/QgpYTDw==;
+Received: from [151.115.150.205] (port=39006 helo=gepetto..)
+	by pf-012.whm.fr-par.scw.cloud with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <Jeremy.Jean@oss.cyber.gouv.fr>)
+	id 1xcqoQ-0000000Bs6X-46BA;
+	Sun, 13 Dec 2026 22:08:55 +0100
+From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	stable@vger.kernel.org
+Subject: [PATCH net] tcp: fix MD5 and AO payload hashing for frag_list skbs
+Date: Sun, 13 Dec 2026 21:06:33 +0000
+Message-ID: <20261213210632.140056-2-Jeremy.Jean@oss.cyber.gouv.fr>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,56 +77,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANsAH2sC/x2NwQrCMBAFf6Xs2UASSw7+isiSJk+7omtJ2iCU/
- rvB48Aws1NFEVS6DDsVNKny0Q7uNFCaoz5gJHcmb31w3p1Ne/KWF143VbwCvzOnmGawYtXKzRk
- 7ItocJ4QxU88sBXf5/hdX6hbdjuMHhD6o0XcAAAA=
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Vincent Jardin <vjardin@free.fr>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797193949; l=1044;
- i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=4unZIQkTPyKKMLCKAtf9SqKk7EGDeAMbcIxvO5/jxtk=;
- b=0qG5FMuPeEWWphGDsYnlUHMgvPs4gsvRkAstpuXM64g2VkmTm2QotAavuc/lmPlsGFwHkTr3k
- zQ3NLdOHeFsAyB53wBgtLwZ+vWydjeqUNneTVgrRXmAlTMO7TDbNttu
-X-Developer-Key: i=vjardin@free.fr; a=ed25519;
- pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
-X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
- auth_id=871
-X-Original-From: Vincent Jardin <vjardin@free.fr>
-Reply-To: vjardin@free.fr
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
+X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: jeremy.jean@oss.cyber.gouv.fr
+X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: jeremy.jean@oss.cyber.gouv.fr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-A UDP tunnel device (vxlan, geneve, bareudp) whose link netns is not its
-own keeps, in metadata mode, the route to an IPv6 remote in the tunnel
-metadata of tc or openvswitch, which outlives the link netns: KASAN then
-reports a use-after-free in dst_destroy(), and the kernel can crash.
+The TCP-MD5 and TCP-AO hash helpers are shared by IPv4 and IPv6. IPv6
+reassembly advances each fragment data pointer past the Fragment
+header, but does not update the child transport header. The helpers
+therefore hash the Fragment header and omit bytes at the end of each
+frag_list child.
 
-backport notes:
-- udp_tunnel6_dst_lookup() is since v6.7: older trees need
-  another patch
+The omitted payload bytes are not authenticated. An active attacker
+who can observe and inject packets can therefore modify them while
+reusing a valid TCP-MD5 digest or TCP-AO MAC, without knowing the
+key.
 
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
+When no TCP header is being skipped, start hashing at skb->data.
+
+Fixes: d7fd1b5747ff ("tcp: tcp_md5_hash_skb_data() frag_list handling")
+Fixes: 1e03d32bea8e ("net/tcp: Add TCP-AO sign to outgoing packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 ---
-Vincent Jardin (2):
-      udp_tunnel: do not cache a route of another netns in tunnel metadata
-      selftests: net: test tunnel metadata after the link netns of a device
+ net/ipv4/tcp.c    | 5 ++++-
+ net/ipv4/tcp_ao.c | 6 ++++--
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
- net/ipv6/ip6_udp_tunnel.c                          | 21 ++++++
- tools/testing/selftests/net/Makefile               |  1 +
- tools/testing/selftests/net/udp_tunnel_md_netns.sh | 86 ++++++++++++++++++++++
- 3 files changed, 108 insertions(+)
----
-base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
-change-id: 20261213-vj_udp_tunnel6_md_cache_netns_v1-04ea0dabe64d
-
-Best regards,
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376..c81939b 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -4894,13 +4894,16 @@ int tcp_getsockopt(struct sock *sk, int level, int optname, char __user *optval,
+ void tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
+ 			   unsigned int header_len)
+ {
++	const u8 *data = skb->data;
+ 	const unsigned int head_data_len = skb_headlen(skb) > header_len ?
+ 					   skb_headlen(skb) - header_len : 0;
+ 	const struct skb_shared_info *shi = skb_shinfo(skb);
+ 	struct sk_buff *frag_iter;
+ 	unsigned int i;
+ 
+-	md5_update(ctx, (const u8 *)tcp_hdr(skb) + header_len, head_data_len);
++	if (header_len)
++		data = (const u8 *)tcp_hdr(skb) + header_len;
++	md5_update(ctx, data, head_data_len);
+ 
+ 	for (i = 0; i < shi->nr_frags; ++i) {
+ 		const skb_frag_t *f = &shi->frags[i];
+diff --git a/net/ipv4/tcp_ao.c b/net/ipv4/tcp_ao.c
+index 857b868..ca0b658 100644
+--- a/net/ipv4/tcp_ao.c
++++ b/net/ipv4/tcp_ao.c
+@@ -683,14 +683,16 @@ static void tcp_ao_hash_skb_data(struct tcp_ao_mac_ctx *mac_ctx,
+ 				 const struct sk_buff *skb,
+ 				 unsigned int header_len)
+ {
++	const u8 *data = skb->data;
+ 	const unsigned int head_data_len = skb_headlen(skb) > header_len ?
+ 					   skb_headlen(skb) - header_len : 0;
+ 	const struct skb_shared_info *shi = skb_shinfo(skb);
+ 	struct sk_buff *frag_iter;
+ 	unsigned int i;
+ 
+-	tcp_ao_mac_update(mac_ctx, (const u8 *)tcp_hdr(skb) + header_len,
+-			  head_data_len);
++	if (header_len)
++		data = (const u8 *)tcp_hdr(skb) + header_len;
++	tcp_ao_mac_update(mac_ctx, data, head_data_len);
+ 
+ 	for (i = 0; i < shi->nr_frags; ++i) {
+ 		const skb_frag_t *f = &shi->frags[i];
 -- 
-Vincent Jardin <vjardin@free.fr>
-
+2.47.3
 
