@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171597;
-	b=LgKYKaNM1Dguj2dzlxF+Hqca9AsTZILbaZBqJZfDg5UzgKbTGANsCf0cZ5sNt6nSzx9P
-	 ioR74zP3Phycoq3PLXnpkUhgjcZodybo449iIvMZUWJEhh8Yk7vuqqqxBpxYExjSuTAF2
-	 WbloQQ360mD4dfZGEZ4caoMcg7tu2YSHKRpM688oYGz2B6Vzy58MroGRsnvXJ/rJA1Re7
-	 OYFWq1rLbhM3WUXziQXIU6ZuSHxfHhR0vdJfL6/TLmFsqTlUy0Hd2EhfEoWGC4GLnueUc
-	 5eCQHX7Xi5q5sI9V9kixm5ZAROzOSlDc1iOsDjtbGaQYW0R8LAmPEJienSPWi0VoHcg==
+	t=1797171628;
+	b=o0qoJ+0Je46LHX8SoKpwSxw5rj5XT0S6ql2r+ZiPaLPJCHvs5LZ+1wli5u0oBbz78l9F
+	 tblDUtqQjI7FJVYWphqDC3fW9TD1Y5rvnDPUkaJbMDk2ng5NecJL9cQf3vTn28dBq727R
+	 opjKZBr0H/o/VPwKAqlROGTuGOrWCmbAS6zQRLrKMwOmusWGrr6f9k5AIqNJ5Xzvd3F9j
+	 ivOcrcpMICKYdRu1Y7/c8SNKE3qaI1XnBfG5/XO4qJXRKehc3UNOx2ukquc2RYDnCnKh3
+	 kLI6X245UsjYKPh+BhGs4dyIfDG/rdQNSbgqYDxayAoVZqXopZfHR+evKcVNdPQfErA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171597;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=x5t7Wj5BXaWvVYQF6CZyyLATolIPOYbzsjXotaU/1iY=;
-	b=aiQNIU5k5k0sTFJSzWms8lF9iXg1BaJeUsqb1RAFRX2Tys7a2wepC2LkMm7Kp9chunov
-	 v08jY6+N0HzXprExDK+u70jskrqXz012epy0Zrp7efGTxAtumiJD5utRfVxJLYUObw+4F
-	 K0jA6VMQ5oZ1xuTYTcYoPffxKP74y70v2fZHwmfaJoyq8PbdNpbDBfcXOBfDgow74pnGj
-	 MGIMwIRKwoPCjrbfszRH7WMiZTIS4njSnSBw+7nbX6tG49cV2Mw3oinB9j5bEDgeeKnJs
-	 GZY7CZd6Hop9qDdZ19ev3c7noxw+RJ095mLIomJJlxo4QHpbtuSGfgim6yrVXtjhW6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171628;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=5QRn+aRtlC7tTBEsEDYWjs148O2SGKUhQGuZeddv8n0=;
+	b=ZYaeN+iZEzGSOXE3nE7VNFZSvdsD0m0m5hrCCkVbv2jr1nb3P5H+pfARzd1rBOoz9BOj
+	 0CdHLrsMVM54HYq9MSDx1CVPgzeKGGMwKsf6YP4ThGRF6LWkbipmAFaV3IrBWucE4NJAO
+	 /TisVyQnNdj7fo5K+Rm//6fFEydZNkoIhjbx6UI1EAnoKmPQmDbact+NuJlIcHSbmXJ72
+	 VTub5PIJdfqytjv+jMOW6cMkGiaunKdIVixlqvQFT05x8565jmEYEmnB2w/8/+djDq4CX
+	 jW6gw0NFaUEdeqrcGiy9eGbMwtxtpRCUidpA4J2c1GM9i6Q7l7fNtr5O+SzOqXj2o0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cyber.gouv.fr;
-	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
-	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=CdVGTmYJ;
-	arc=none smtp.remote-ip=51.159.188.251
-Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WpnfrKG7;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3265C606A31D;
-	Sun, 13 Dec 2026 14:19:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3265C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FA5606A31D;
+	Sun, 13 Dec 2026 14:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=CdVGTmYJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=oss.cyber.gouv.fr; s=default; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Sender:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References;
-	bh=x5t7Wj5BXaWvVYQF6CZyyLATolIPOYbzsjXotaU/1iY=; b=CdVGTmYJuuIeAnBKFBdNdshky7
-	gEUDRE29ZLZCXGNxqOyzEmzw+aiO4CHXRASA9CyZgScmBOudPSAkOi5cx5zSUr9vi3S5svvpQ2bXc
-	gM+hscxAcyxfTHWiH9UD5klnKO2FhZ8JtpDRwqfmc+dHDOINB2aXI1wDCKvJQVl4GB/l42FnxZsIC
-	iUyj2vk+UwVzJx+oUynwpc3b0EfjcKTU+aOu6e1K8c+vW59KhHUESFF7bsSXsEg4E+QjvNJJnutSu
-	2B8X7AU77gdA64d/Kxqc+Kqw1Iv76utqqePUlB1kOjdDlZ3Lozx+azLuwGcV8gwmeHgYSdWAcEmlO
-	iw9wgveQ==;
-Received: from [151.115.150.205] (port=58038 helo=gepetto..)
-	by pf-012.whm.fr-par.scw.cloud with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <Jeremy.Jean@oss.cyber.gouv.fr>)
-	id 1xckQd-00000002uWX-23XP;
-	Sun, 13 Dec 2026 15:19:55 +0100
-From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-sctp@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WpnfrKG7
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70bb20464;
+	Sun, 13 Dec 2026 22:20:23 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: netdev-bot+sashiko@kernel.org
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	yuanfuxie@stu.pku.edu.cn,
 	netdev@vger.kernel.org,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	stable@vger.kernel.org
-Subject: [PATCH net] sctp: auth: discard packet after delayed AUTH failure
-Date: Sun, 13 Dec 2026 14:19:16 +0000
-Message-ID: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
-X-Mailer: git-send-email 2.47.3
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: enc28j60: cancel work queues before freeing the netdev
+Date: Sun, 13 Dec 2026 22:20:17 +0800
+Message-Id: <20261213142017.3543768-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179715430895.3136.205271966866140049@kernel.org>
+References: <20261212093123.2754510-1-haojiang@stu.pku.edu.cn> <179715430895.3136.205271966866140049@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,81 +62,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
-X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: jeremy.jean@oss.cyber.gouv.fr
-X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: jeremy.jean@oss.cyber.gouv.fr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+X-HM-Tid: 0aa26fc6b79a03a1kunmb8851e0f15c9aa
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQkhIVkhDSEMfGEkaHhlMSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVQkJJTk
+	tVSktLVUpCS0JZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=WpnfrKG7rukkqY38+36iCx8ckkn086uRWVYlc7YcILvii9lvAlA3cpO9Gwq7x4zIIbtNoHC2yaLkDXiEkmlAAvxy7829YhthiUouMDKjcgyzO62IjCGESCyj/mKwjUYygaj+boX9E5ZG7t3W50EMVcMcU9XA31zbREao4FZ68Bk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=5QRn+aRtlC7tTBEsEDYWjs148O2SGKUhQGuZeddv8n0=;
+	h=date:mime-version:subject:message-id:from;
 
-When AUTH precedes a duplicate COOKIE ECHO, sctp_assoc_bh_rcv() marks
-the packet authenticated before checking the HMAC. If verification
-fails, only COOKIE ECHO is discarded and protected chunks that follow
-are accepted. A remote peer can therefore inject protected DATA and
-control chunks without the shared key.
+Hi,
 
-Use the endpoint AUTH setting for the delayed check. If the check
-fails, call sctp_sf_pdiscard() to drop the rest of the packet.
+Thanks for the review.  This issue has already been fixed in linux-next
+by commit bafe532bae92 ("net: enc28j60: cancel deferred works on remove
+to avoid use-after-free"), which cancels tx_work, setrx_work and
+restart_work before the netdev is freed.  I am dropping this patch.
 
-Fixes: 59d8d4434f42 ("sctp: delay the authentication for the duplicated cookie-echo chunk")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
----
- net/sctp/sm_statefuns.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-index 6a4205d..1d992be 100644
---- a/net/sctp/sm_statefuns.c
-+++ b/net/sctp/sm_statefuns.c
-@@ -653,7 +653,7 @@ static bool sctp_auth_chunk_verify(struct net *net, struct sctp_chunk *chunk,
- 	 */
- 
- 	/* Make sure that we and the peer are AUTH capable */
--	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
-+	if (!asoc->ep->auth_enable || !asoc->peer.auth_capable)
- 		return false;
- 
- 	/* set-up our fake chunk so that we can process it */
-@@ -1907,7 +1907,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_a(
- 		goto nomem;
- 
- 	if (!sctp_auth_chunk_verify(net, chunk, new_asoc))
--		return SCTP_DISPOSITION_DISCARD;
-+		return sctp_sf_pdiscard(net, ep, asoc,
-+					SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECHO),
-+					chunk, commands);
- 
- 	/* Make sure no new addresses are being added during the
- 	 * restart.  Though this is a pretty complicated attack
-@@ -2027,7 +2029,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_b(
- 		goto nomem;
- 
- 	if (!sctp_auth_chunk_verify(net, chunk, new_asoc))
--		return SCTP_DISPOSITION_DISCARD;
-+		return sctp_sf_pdiscard(net, ep, asoc,
-+					SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECHO),
-+					chunk, commands);
- 
- 	sctp_add_cmd_sf(commands, SCTP_CMD_NEW_STATE,
- 			SCTP_STATE(SCTP_STATE_ESTABLISHED));
-@@ -2130,7 +2134,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_d(
- 	 */
- 
- 	if (!sctp_auth_chunk_verify(net, chunk, asoc))
--		return SCTP_DISPOSITION_DISCARD;
-+		return sctp_sf_pdiscard(net, ep, asoc,
-+					SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECHO),
-+					chunk, commands);
- 
- 	/* Don't accidentally move back into established state. */
- 	if (asoc->state < SCTP_STATE_ESTABLISHED) {
--- 
-2.47.3
-
+Thanks,
+Hao
