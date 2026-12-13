@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192226;
-	b=mTfm7DJEO5lUm/65Uy14QuaASPEGtqKPiE8zpBqlGGVGJanCi1gsP9U111iHgEJfg+3h
-	 Yd2Hq6Cq4kRYPw+NI9l/bXpePLO2IolF0ygAOTQstXEUXtaokb9jN3NzslrmpgCEaykDO
-	 I8rfxHuu0x/In/2vQJ3WeaqJsYWsNTm5RCOHe1TynLYT8OHSR70RtY5HD94o8X69iDnXc
-	 uQOhnGM0cSXUDdz941b3eP3UyOjP/+LFCfYR6h0gJTV2yGkWWwQVQS4iJSmjJ0HPaGg/s
-	 ffg0yeuBwgU7CGYPCPsNo72uMzneLLdSP1We82XZGrMzAhzqCrNDZHbnIge8kIIzrkA==
+	t=1797192989;
+	b=4DDxeBf6TV12MEAKXOvXKfaszMu4YPdnDsD3ppiM1zV2JDb74Sxg1oLj24hPMYYlm0dC
+	 gmdTibaH8yH2EwmM9J5bHuUOHqSLEMrkxuzeX+RwltNphXvkenalvc0CcktwO9ANHTUqG
+	 ZeDHiI8FxyZKi9fBoGDtDW9SfZMQlrXsE52jGRRPQebfSJBq0hHNmoToR/4CmdYCnwbS9
+	 Szn297xHM0M44cCn/utgsKsNHkiJg/Gs83TPsJfeygKFoPDjr9PeNsIdtp3BGWcdzSrpa
+	 uPSWN99voSLWjThw1YBi3qP7ejbVI1/E7SK5q5j7ykva+ZwDedimNC6OC8TmRb90YVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192989;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cqga4vS7RUjx67DL0t+vSQ6bKiQFRlMAOL1Ht6x91FA=;
-	b=iprrPjSbABR94f8NhxUF9PNz4y7COl0ynAioyYhEZyTetu96PQH5OYQEyZy+n4YDNs9X
-	 GtY7qfwyG5D9d3bMpo8bS7WD+aEirpGrGDIroG3viZT6b+cillI1ysgmE4iCDmqod5zK1
-	 6XLgQifVjGfAlSdXgWdp5laXMkS4kKHHhYSRY9qaia6qcD4g4j/zT1gz1Z/YkimCksm1F
-	 VsTfl2nJNZmUFh56QGlBPa5yap6zk557qGsX6LW5Dpq8F6L7AaTLWC7WQ6jBJfee9XhJ3
-	 0LVcs+d/NDw3KWN0s7+FPF22MFwIsppEEQ0YopL86QgvHOF8WpdWV9HLihsElbn+3Hw==
+	bh=iHXbpwRWn6Dj8wwXM6mh4Cs9qzewsq9KbbF1By5d2oM=;
+	b=f4hoGuhWczyCrpZiQVOmzcGm4LVy+eHgKJ6xFC7XZB1KBWxXmZ8KTJO+xc85yFAPFxcJ
+	 hAy8V2MXNz/FZNg02qCnUdiT/O+lxIqbUkBnYJxEmOGE5U0v6j0O/kq99KAzHWwMFegSH
+	 a49J1tGSqGwoi+vfutMnP3ZNJ1G2kmuk95DoLZY15lzEEssVPXv0xb9HZI0bvf9dB7mDg
+	 AlfOltPpdkgs+ylXHCSiX7ePMJZymhtGA7Cb+In0yJ66uJOtbpy9vF9vjmZkksvx4mhVl
+	 Mf+q1YsCLwuMXtvxG4QiPkvMat0b6NiF8IAEGEuzX/Jzv+DIimCVyrYfgYcjyOS8Clg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOQ0SxdH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acGIj6iL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F3F606A33A
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 20:03:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B858B606A339;
+	Sun, 13 Dec 2026 20:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOQ0SxdH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704E11F01562;
-	Sun, 13 Dec 2026 20:03:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acGIj6iL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B89B1F01563;
+	Sun, 13 Dec 2026 20:16:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192226;
-	bh=cqga4vS7RUjx67DL0t+vSQ6bKiQFRlMAOL1Ht6x91FA=;
+	s=k20260515; t=1797192989;
+	bh=iHXbpwRWn6Dj8wwXM6mh4Cs9qzewsq9KbbF1By5d2oM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aOQ0SxdH2iQlPAYWR19uDE/Xz1zvQ168804Y6cNoeNheNGIPozCbk0y7/CekptJo/
-	 SVe67WyFfVA4pvlWnOGjDU49JHkvZaKWI6Icz0vD98ZyqOy3hryixJDA+gWg8i5yzt
-	 WqmTtJtwDHyTeNyAR0owDfbS4ZxBCesPqE7rLbIo5ImAi0iV8qwDr9Nn+BloORcYal
-	 g4fjb9uYO+6GxN8ImGiXGxFsjJiDKZJKWVscTus9dyoc3/Urj+CHqajsd62ZccFjiR
-	 tfzZM2nSHTsdlV/5GdRqdCH7r9hH/5OKJr00K+dCMz18neeoloTkMa7UEcj9TqIKIF
-	 yM6jWUVZLmFIQ==
+	b=acGIj6iLT7ZfXfYe2PJZz5p9b8ag1UoA3gLzLC5eIU5eYZWnDM01CHzTd4IkcvRHR
+	 /rUAOdC+il23OmD0RiDRyjgb0SNdLHqnCdZTNOUemFeL9zRDbl5/7jvudL3zOq0uu4
+	 3vpHxkKlEoBwC4ByeTfoNwZR3gIDOOGZ5IgwXpMxRy2UhLhr1fHTKnHxKOzCrQbSsN
+	 iyQf3r2iAcqSJvArmtzvtFNxpzKs4YDDXYDyYsDF+ka6UMxj3ewXn+K1V7pqnj6WrE
+	 cbXIRALSbsjXcAEAD3tBpugS7G5u0p+Kgj50WLIIiDo7JfGAb/PghYs6rL93LZwIVy
+	 s88aZAFRZyckA==
 Subject:
- Re: [PATCH net 4/4] net: xilinx: axienet: Fix teardown after a failed resume
+ Re: [PATCH net-next v8 2/3] net: mdio: Add Cortina CS7542 bus controller
 From: netdev-bot+sashiko@kernel.org
-To: suraj.gupta2@amd.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
- radhey.shyam.pandey@amd.com, michal.simek@amd.com, linux@armlinux.org.uk,
- linux-arm-kernel@lists.infradead.org, shubhrajyoti.datta@amd.com,
- daniel@iogearbox.net, andybnac@gmail.com, git@amd.com
-Date: Sun, 13 Dec 2026 20:03:45 +0000
-Message-ID: <179719222501.3136.14428943729825043630@kernel.org>
-In-Reply-To: <20261209174554.547951-5-suraj.gupta2@amd.com>
-References: <20261209174554.547951-5-suraj.gupta2@amd.com>
-X-sashiko-severity: High
+To: filipp.dunsky@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 20:16:28 +0000
+Message-ID: <179719298811.3136.3545345440540909605@kernel.org>
+In-Reply-To: <20261209-b4-cs7542-mdio-v8-2-d94db449281a@gmail.com>
+References: <20261209-b4-cs7542-mdio-v8-2-d94db449281a@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,171 +77,177 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net: xilinx: axienet: TX queue stays stopped after failed resume
-  recovery
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch now
-  relies on it.
+- [Medium] The resume path cannot restore manual mode, which contradicts
+  the commit message.
+- [Medium] One wedged MDIO transfer leaves the driver unable to recover
+  and blocks every later system suspend.
+- [Low] The MDIO_CS75XX Kconfig help says the driver supports the
+  controller "retaining the prescaler configured by platform firmware",…
+- [Low] cs75xx_mdio_configure() acks DONE in hardware (line 64:
+  writel(MDIO_CTRL_DONE, CTRL)) but never clears priv->pending, so…
 
 --
 
-net: xilinx: axienet: Fix teardown after a failed resume
+net: mdio: Add Cortina CS7542 bus controller
 
-This commit makes axienet_resume() return the result of axienet_open().
-When the reopen fails, it calls dev_close() before reattaching the
-device. It also adds a datapath_up flag so that axienet_stop() does
-nothing when open did not complete.
+This adds a Clause 22 MDIO bus driver for the Cortina CS7542 controller.
+The MDC divider comes from clock-frequency when that property is present,
+and otherwise the firmware value is kept. The driver rejects firmware
+auto-poll mode, drains a pending command at suspend and reprograms the
+controller on resume.
 
-> diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> index d3924ff22707a..63bcbbfdec923 100644
-> --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+> diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
+> index 6f272fae4bb55..3fd35d6be760c 100644
+> --- a/drivers/net/mdio/Kconfig
+> +++ b/drivers/net/mdio/Kconfig
+> @@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
+>  config MDIO_CAVIUM
+>  	tristate
+>  
+> +config MDIO_CS75XX
+> +	tristate "Cortina Systems CS7542 MDIO controller"
+> +	depends on OF_MDIO && HAS_IOMEM
+> +	help
+> +	  Support Clause 22 PHY register access through the CS7542 MDIO
+> +	  controller, retaining the prescaler configured by platform firmware.
+
+[Severity: Low]
+This isn't a bug, but is this help text accurate? cs75xx_mdio_probe()
+does not always keep the firmware prescaler:
+
+    if (device_property_present(dev, "clock-frequency")) {
+        ...
+        divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
+    } else if (!divider) {
+        divider = DIV64_U64_ROUND_UP(priv->apb_rate,
+                                     2 * CS75XX_MDIO_DEFAULT_HZ);
+    }
+
+cs75xx_mdio_configure() then writes this divider into PER_MDIO_CFG at
+probe and again on every resume. The commit message describes this
+correctly, but the Kconfig help does not.
 
 [ ... ]
 
-> @@ -3285,17 +3298,26 @@ static int axienet_suspend(struct device *dev)
->  static int axienet_resume(struct device *dev)
->  {
->  	struct net_device *ndev = dev_get_drvdata(dev);
-> +	int ret;
->  
->  	if (!netif_running(ndev))
->  		return 0;
->  
->  	rtnl_lock();
-> -	axienet_open(ndev);
-> -	rtnl_unlock();
-> -
-> +	ret = axienet_open(ndev);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but it sits in front of the
-failed-open path that axienet_resume() now handles on purpose. On the
-legacy DMA path, can the error unwind in axienet_init_legacy_dma()
-deadlock against axienet_dma_err_handler() while rtnl_lock is held?
-
-The request_irq() error unwind disables NAPI before it cancels the work.
-It also never sets lp->stopping, which was set to false on entry:
-
-xilinx_axienet_main.c:axienet_init_legacy_dma() {
-    ...
-err_eth_irq:
-	free_irq(lp->rx_irq, ndev);
-err_rx_irq:
-	free_irq(lp->tx_irq, ndev);
-err_tx_irq:
-	napi_disable(&lp->napi_tx);
-	napi_disable(&lp->napi_rx);
-	cancel_work_sync(&lp->dma_err_task);
-    ...
-}
-
-After tx_irq is requested, and possibly rx_irq, a DMA error status makes
-axienet_tx_irq() or axienet_rx_irq() call
-schedule_work(&lp->dma_err_task). Suppose the next request_irq() fails
-and the worker runs after the unwind's napi_disable(&lp->napi_tx). The
-worker then sees stopping as false:
-
-xilinx_axienet_main.c:axienet_dma_err_handler() {
-    ...
-	if (READ_ONCE(lp->stopping))
-		return;
-
-	napi_disable(&lp->napi_tx);
-	napi_disable(&lp->napi_rx);
-    ...
-}
-
-napi_disable() takes netdev_lock(), and napi_disable_locked() then loops
-on usleep_range() while NAPIF_STATE_SCHED/NPSVC is set. The earlier
-disable set those bits, and only napi_enable() clears them. Wouldn't the
-worker spin forever while holding the netdev instance lock?
-
-The unwind would then block in one of two places:
-
-  - napi_disable(&lp->napi_rx), waiting for the same netdev_lock()
-  - cancel_work_sync(), waiting for the stuck worker
-
-On resume, rtnl_mutex stays held and the resume callback never returns.
-The same path can also be reached from ndo_open.
-
-axienet_stop() avoids this by calling WRITE_ONCE(lp->stopping, true) and
-flush_work(&lp->dma_err_task) before its napi_disable() calls. Could the
-axienet_init_legacy_dma() unwind do the same? It would set lp->stopping
-and cancel or flush dma_err_task before disabling NAPI.
+> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
+> new file mode 100644
+> index 0000000000000..68bd0b436df5c
+> --- /dev/null
+> +++ b/drivers/net/mdio/mdio-cs75xx.c
+> @@ -0,0 +1,230 @@
 
 [ ... ]
 
-> @@ -3285,17 +3298,26 @@ static int axienet_suspend(struct device *dev)
->  static int axienet_resume(struct device *dev)
->  {
->  	struct net_device *ndev = dev_get_drvdata(dev);
+> +static int cs75xx_mdio_configure(struct cs75xx_mdio *priv)
+> +{
+> +	u32 cfg = readl(priv->base + PER_MDIO_CFG);
+> +	u32 previous = FIELD_GET(MDIO_CFG_DIVIDER, cfg);
+> +
+> +	/* Switching from active automatic polling can stall the engine. */
+> +	if (!(cfg & MDIO_CFG_MANUAL))
+> +		return -EOPNOTSUPP;
+
+[Severity: Medium]
+The commit message says:
+
+    Drain a pending command at
+    system suspend and restore the manual mode and divider on resume.
+
+Does any code path actually restore manual mode? Nothing in the driver
+writes MDIO_CFG_MANUAL. cs75xx_mdio_configure() only checks the bit. When
+it is clear, the function returns here, before the divider write and the
+DONE ack, so the divider is not restored either.
+
+cs75xx_mdio_resume() is just cs75xx_mdio_configure() under mdio_lock.
+DEFINE_SIMPLE_DEV_PM_OPS() also installs it as the .thaw and .restore
+callbacks.
+
+Suppose the controller loses register context and CFG comes back with
+MANUAL clear. That could be the reset default, or firmware re-enabling
+auto-poll before a hibernation restore. In that case resume returns
+-EOPNOTSUPP, which the PM core only logs, and the mii_bus stays
+registered.
+
+cs75xx_mdio_xfer() would then keep writing MDIO_CTRL_START without
+checking the mode. The commit message says an active auto-poll engine
+stalls manual transfers. Wouldn't each later PHY access then wait out
+timeout_us (at least 10 ms), fail with -ETIMEDOUT and leave
+priv->pending set?
+
+Should resume set MDIO_CFG_MANUAL itself, or should the commit message
+be changed to match what the code does?
+
+> +
+> +	/* Finish any outstanding manual frame at its original MDC rate. */
+> +	fsleep(cs75xx_mdio_frame_us(priv, previous ?: U16_MAX + 1U));
+> +	cfg &= ~MDIO_CFG_DIVIDER;
+> +	cfg |= FIELD_PREP(MDIO_CFG_DIVIDER, priv->divider);
+> +	writel(cfg, priv->base + PER_MDIO_CFG);
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	return 0;
+> +}
+
+[Severity: Low]
+cs75xx_mdio_configure() acks DONE here but does not touch
+priv->pending. If pending is still true when cs75xx_mdio_resume() runs,
+can this write consume the late DONE that cs75xx_mdio_drain() expects?
+
+The next cs75xx_mdio_xfer()->cs75xx_mdio_drain() would then poll for a
+DONE that never comes and return -ETIMEDOUT with pending still set.
+Every later transfer would fail the same way.
+
+For pending to be true at resume, a transfer has to run after
+cs75xx_mdio_suspend() succeeds, and then time out. That looks unlikely
+but possible. cs75xx_mdio_suspend() does not mark the bus as quiesced,
+and cs75xx_mdio_xfer() checks no such state. An MDIO user with no
+device link to the bus could therefore still issue commands after the
+controller has suspended.
+
+Would clearing priv->pending wherever configure() acks DONE avoid this?
+
+[ ... ]
+
+> +static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
+> +{
+> +	struct cs75xx_mdio *priv = bus->priv;
 > +	int ret;
->  
->  	if (!netif_running(ndev))
->  		return 0;
->  
->  	rtnl_lock();
-> -	axienet_open(ndev);
-> -	rtnl_unlock();
-> -
-> +	ret = axienet_open(ndev);
-> +	if (ret) {
-> +		netdev_err(ndev, "failed to reopen device on resume: %d\n", ret);
-> +		/* Drop IFF_UP before reattaching, so that the interface can be
-> +		 * brought up again once whatever made open fail is resolved.
-> +		 * Reattaching while still up would also let the stack transmit
-> +		 * on the datapath open has already torn down.
-> +		 */
-> +		dev_close(ndev);
-> +	}
->  	netif_device_attach(ndev);
-> +	rtnl_unlock();
->  
-> -	return 0;
-> +	return ret;
->  }
->  
->  static DEFINE_SIMPLE_DEV_PM_OPS(axienet_pm_ops,
+> +
+> +	/* Discard any late completion before changing the command. */
+> +	ret = cs75xx_mdio_drain(priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	writel(addr, priv->base + PER_MDIO_ADDR);
+> +	if (!(addr & MDIO_ADDR_READ))
+> +		writel(data, priv->base + PER_MDIO_WRDATA);
+> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
+> +
+> +	priv->pending = true;
+> +	ret = cs75xx_mdio_wait(priv);
+> +	if (ret)
+> +		return ret;
 
-[Severity: High]
-When axienet_open() fails here, doesn't the TX queue stay stopped for
-good, even after the interface is brought back up?
+[Severity: Medium]
+When cs75xx_mdio_wait() times out here, priv->pending stays true and
+nothing aborts the outstanding command or resets the engine. pending is
+only cleared once DONE asserts, either in cs75xx_mdio_drain() or after
+a successful transfer.
 
-axienet_suspend() calls netif_device_detach(). That clears
-__LINK_STATE_PRESENT and runs netif_tx_stop_all_queues(), which sets
-__QUEUE_STATE_DRV_XOFF on the TX queue.
+If the engine never completes the command, won't every later transfer
+busy-poll in cs75xx_mdio_drain() for timeout_us and then return
+-ETIMEDOUT?
 
-On this error path, dev_close(ndev) clears __LINK_STATE_START before
-netif_device_attach(ndev) runs. netif_device_attach() only calls
-netif_tx_wake_all_queues() when netif_running() is true. With the
-device already closed, it just sets the present bit and leaves
-DRV_XOFF set.
+cs75xx_mdio_suspend() also returns the same drain error to the PM core:
 
-When the admin later brings the interface up, __dev_open() calls
-axienet_open() and dev_activate(). Neither of them clears DRV_XOFF:
+    guard(mutex)(&bus->mdio_lock);
+    return cs75xx_mdio_drain(bus->priv);
 
-  - axienet_open() never calls netif_start_queue()
-  - axienet_stop() only calls netdev_reset_queue(), which clears the
-    BQL __QUEUE_STATE_STACK_XOFF bit and nothing else
+A non-zero return from a .suspend callback aborts the system suspend.
+pending never clears, so wouldn't every later suspend attempt fail the
+same way until the driver is rebound or the system reboots?
 
-With DRV_XOFF set, sch_direct_xmit() never calls ndo_start_xmit. That
-means no TX completions arrive to call netif_wake_queue(). Neither
-axienet_netdev_ops nor axienet_netdev_dmaengine_ops has an
-ndo_tx_timeout to recover. Further down/up cycles don't clear the bit
-either, so TX stays wedged until the device is rebound or the system
-reboots.
-
-That defeats the stated goal of letting the interface come up again
-once the cause of the failure is resolved.
-
-Would it make sense for axienet_open() to call netif_start_queue() (or
-netif_tx_start_all_queues()) once the datapath is up, paired with
-netif_stop_queue() in axienet_stop()? Moving netif_device_attach()
-ahead of dev_close() would also wake the queue. However, it reopens
-the window this comment is trying to close, where the stack can
-transmit on a datapath that open has already torn down.
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209174554.547951-1-suraj.gupta2%40amd.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-b4-cs7542-mdio-v8-0-d94db449281a%40gmail.com
