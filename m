@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135233;
-	b=ByLz2GHP8/h3w7LAQvUR6QFuOktOD/1ah6cXFx1SOmSokbB/fFXwYIvd3VIShpyvdh5A
-	 jWWfdN9SYGKeu4dsz839H/4HYKuJP7f1ShMg60uvebEHyW0jnbZMNkPx7R35kNn8WYbZX
-	 L0d7e6l6F/NrtkA5k6eTumc/q2FXv1zodonJhlMlIPZ9ASmEMQdp/pMq+QnSO5wm6p5Yw
-	 jiMfCF54WQX2D8seqBhiNxvNzS6tEtU+il9iB+OxNhiHDv2dZEB7dQsq8mxLy4QUd4AQH
-	 PgqKwWqF4HURP+UmkelFEDRmvcSIsRJ5WznqM+pIwtjQ6vlwKUtW4csvOSsiZUaWmWQ==
+	t=1797135322;
+	b=mnKcDiVRwvJqXqf4ICOLuMe1HDnjauI5Cv+XVeU9P1KOi66YQ/2OdwSE2cyja3ztqyIf
+	 Eve5H4Mr/0faSL0u1nH46mRw2BkFdY3bI4JJz2ImIem1lGE8Heh/wcZQ2Bdc7QajMJUs4
+	 7QYEeHVTvT6ApNOg7PtyNEkDTWEwCQtsP7Ywys0YgwKV3VZwtTfcVIF16qumCAEtGjfLx
+	 5/1U78gBOGeT+OETLb6KOGO15LZxZCR8cO5Epxskh3+9qI7CgIpGShgK+gZyu8i9N/qR6
+	 cmzTkq25DAlujLBOpfEDvtPQzJoyaWsKLQMQ3VKAXqw0K8AETSOgPN7O9APylQmbPFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135233;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
-	b=OcHCyteEOHgKKbKjlzv8s16CcTqVCGeM4TmsLABEtjoqxJtakgz+yHwBTfuPtdHlv1rT
-	 ruR2lPUFBgub2QCc3YhKsPbusir0vfcjcToo/+5Tk2gcpz+wY+zm7g4uwjQJINNkO2QQ9
-	 hujxEyQf/81WsHGewzk+lKzklcmGYwbf2W/XyMrELEZWkUygeQXq2M7h1z2oA4nZa7ncP
-	 b+QAdPBPtA0H2L8US99E9ctqSkpepEdl4xi6g6V+WSQtckiRueu1pEcnJ97NNXWL+XV2F
-	 47sD27fG1KvL0cGcMidk3QkaKPQuRxFEJTq0gDtVwZ8lC3snFdib/VGPUJONTT8M/Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135322;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=W2S1tniYJcNwcELuYW+V2H+Rqy8+UsUNHQVMcl/KgOE=;
+	b=Ua0NgaUPAUAK5RTVxAZ9NSBkFORRRNEBIw6V2/B6be3ezYjXZKSH8HLe4xqJ33VBVuaC
+	 4Zwu+OpQYXQiYvl1VsQSm0VBepyXrmPxgFFUNeLU2cZ7M0ez8E6rKgGvJzThRC6ivM/st
+	 rYuN9LE9ocb4FqVLlsQvHhHrdZaIKfbj391u4l85T8iEw8Nn/u00nGNRYJpQxl6s8EpWf
+	 Q0Np7idC8Cj+6aWRpEXkdW+SAuka1MmCHV1MHkwOnvizccxmSTtZHGA/mw7UK2ME+Iwvn
+	 rJbybcNhwZrFwILYWO/XPswUsXZXDjESfwgopREU7eWxhX8PndZN+0687M5R5RGvj8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vgr8ZLfI;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E414606A31D;
-	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FB9606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FB9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6561F01562;
-	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797135232;
-	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AE9TbXimp0bAM6D6HqrkNz8Eq6rwDt6DXDpNs0fIqy8vt7yY2E3vA9BsRpvgUCWc1
-	 xYS8xtSgfn/+06xmUWYtx09+hCmupWYE614XrXLgtRlyXVcKmKetj2Wf5kCXy4N9oA
-	 l+ijEo8B3s1vNxv+OT/dyDVnDjw7HpuC/hqmmwVF7Yc/Dv3Q6/QQZXAaBJ9+9gO8QY
-	 tfdcLP6gTzcKBnkw2THQd+t6QNVr8nWYkM17qsodcHChqFdFAOYt5uM/2bhrvV71ZJ
-	 d/QJe+HsiJXhC3+cPN0IZWb0iluzpzkc7smCRA29kJUXdGvwXxPhaP77zoIa+GeCp7
-	 tmsIglxaljRRg==
-Subject:
- Re: [PATCH net] net: amd-xgbe: clear skb after freeing on RX error path
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: Raju.Rangoju@amd.com, PrashanthKumar.K.R@amd.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:13:51 +0000
-Message-ID: <179713523164.3136.9337543110155201370@kernel.org>
-In-Reply-To: <20261212040149.44311-1-zihengw03@163.com>
-References: <20261212040149.44311-1-zihengw03@163.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vgr8ZLfI
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921286add9fso46927466d6.3
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:15:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797135321; x=1797740121; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W2S1tniYJcNwcELuYW+V2H+Rqy8+UsUNHQVMcl/KgOE=;
+        b=Vgr8ZLfI+jnKnNg/7wxay/4Nn+ssz1UQnoMtN07VH/GD6j58UEsro0j1wuu1C239+B
+         6veoA7CMc7ej1OT32SXF9A1g8x/RYrCwc6ajZb816pkiwFPLImi24SlTrz2aeKnhukQO
+         YQPfZ/sVnkyVO2KGpAPvh6QwnCRItzYWguD19NziMwLEBcLqf5QQ++R30MJ+9sPhhuZy
+         D+MFYsL4YzpcNNJRZFQtxK5RUxxuX91ajK/6kCne+X/gsHH+C+bG0kp3Ex3cPda7BTTD
+         2/66tFczfqSQVGJmEeA8BnAK3LizT3iOKS/f8W/Yo2uGQHTuD9Upyy95RwENPKJc8JvJ
+         C+mQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797135321; x=1797740121;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W2S1tniYJcNwcELuYW+V2H+Rqy8+UsUNHQVMcl/KgOE=;
+        b=LREVRQOK96YMiJrdDmRVc/6imvmQn3Fff/dBPU37ewHAuwqQrzAn2pl5tqPtcoarWn
+         IT2KeCQ2iYHIN7uUliTj+4pR/wOcRJ16YTIPkmKMNoO4Qn8G5KpRgBvG+hCen/CpYqje
+         s6bGmHy6lqvMpTpAOzSoI5o3EgQq2yD+aEP4Araub+rdkjAFCo7XsPusmUYEjCijjwpz
+         geQJ+Ra0Nqb5ujnS0dWRb7TogWgOdyk8Z3W0KS4Lxz++TB+1nt+8nNF4zeK/zsZ7ktco
+         0Mzm3+eLEV+UAB3bg6c5vjnp+cQjXTqg/msJxhX2YSCAX2hCqf/+wp5aLMIcSh4k7iRG
+         O6dg==
+X-Gm-Message-State: AB4q+uFX14kirkfnjCfMqX2koii97F5YS+mbgQ3fLnHOX0ArG9VProhd
+	VlKgBcTkt8XvZZCSXoPegcsBCu5sSm4XEXRMNQWJDizTvgVP1oSuvr++AsAM1EyRqjC0m1q+CQ2
+	1M78Umw/yzQ==
+X-Received: from qvbqz23.prod.google.com ([2002:a05:6214:4077:b0:921:e165:46bb])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2508:b0:921:32c6:912b
+ with SMTP id 6a1803df08f44-923fc001487mr51857906d6.12.1797135320631; Sat, 12
+ Dec 2026 20:15:20 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:15:20 -0500
+In-Reply-To: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,164 +76,74 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
+Message-ID: <willemb.3179fd2de9f7@google.com>
+Subject: Re: [PATCH net-next v2 0/3] net: usb: ax88179: Add support for PTP
+From: Willem de Bruijn <willemb@google.com>
+To: Birger Koblitz <mail@birger-koblitz.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Richard Cochran <richardcochran@gmail.com>, Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>, 
+	Manuel Ebner <manuelebnerli@mailbox.org>
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Birger Koblitz wrote:
+> The latest versions of the AX88179A (AX88179A_HW_EC_VERSION >= 3),
+> the AX88772D, which shares the same MAC as the AX88179A and merely
+> has a different 100MBit PHY and all versions of the AX88279 support PTP.
+> 
+> This adds a complete implementation of PTP for these devices. It was
+> tested on the AX88179A/B, the AX88279 and the AX88772E as a latest
+> version of the AX88772D. It was cross-verified with an older version
+> of the AX88179A.
+> 
+> Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+> ---
+> Changes in v2:
+> - Move all length manipulations of the ptp_info SKB queue with TX
+>   timestamps into producer context to prevent races, age out stale
+>   SKBs and cap maximum queue length
+> - Use index i to access ptp_info buffer instead of reading 0 element
+> - Fix error paths and resource cleanup in register()/unregister()
+>   of PTP data structures
+> - Kill work before suspend and make sure URBs are also killed,
+>   re-enable work only when link is up
+> - Use SPEED_* instead of ETHER_LINK_* on AX88179A timing
+>   calculations
+> - Fix endian converion of 32 bit writes for the PBUS
+> - Use BIT_U64 for AX179A_RX_PD_PTP
+> - Fix off-by-one nanosecond carry in ax88179a_ptp_adjtime()
+> - Link to v1: https://lore.kernel.org/r/20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de
+> 
+> ---
+> Birger Koblitz (3):
+>       net: usb: ax88179: Add PTP data structures and definitions
+>       net: usb: ax88179: Add PTP Implementation
+>       net: usb: ax88179: Enable PTP
+> 
+>  drivers/net/usb/Kconfig            |   1 +
+>  drivers/net/usb/Makefile           |   2 +-
+>  drivers/net/usb/ax88179_lib.c      |  20 +-
+>  drivers/net/usb/ax88179_lib.h      |  10 +-
+>  drivers/net/usb/ax88179a_devices.c | 173 +++++++-
+>  drivers/net/usb/ax88179a_ptp.c     | 883 +++++++++++++++++++++++++++++++++++++
+>  drivers/net/usb/ax88179a_ptp.h     | 244 ++++++++++
+>  7 files changed, 1318 insertions(+), 15 deletions(-)
+> ---
+> base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
+> change-id: 20261129-ptp-5cc2670802f5
+> 
+> Best regards,
+> -- 
+> Birger Koblitz <mail@birger-koblitz.de>
+> 
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Patch 3/3 fails build_allmodconfig_warn with two new sparse errors in
+drivers/net/usb/ax88179a_devices.c (lines 1188 and 1202, restricted
+__le64 * vs unsigned long long * comparison), which also blocked further
+nipa checks. Please fix those sparse errors in v3.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The `skb &&` term added to the state-save condition in
-  xgbe_rx_poll() (drivers/net/ethernet/amd/xgbe/xgbe-drv.c:2446) is not…
-- [Low] net: amd-xgbe: Fixes trailer cites 7d9ca345b508 instead of
-  23e4eef7cf56
-
---
-
-net: amd-xgbe: clear skb after freeing on RX error path
-
-This patch fixes a double free in xgbe_rx_poll(). A freed skb could be
-saved into rdata->state.skb when an errored descriptor has CONTEXT_NEXT
-set and the NAPI budget runs out. The patch clears skb after
-dev_kfree_skb() on the error path and adds an skb check to the
-state-save condition.
-
-> diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> index 2d6d00e3689ba..8be58cff79a9b 100644
-> --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> @@ -2333,6 +2333,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
->  
->  		if (error || packet->errors) {
->  			dev_kfree_skb(skb);
-> +			skb = NULL;
->  			goto next_packet;
->  		}
->  
-> @@ -2442,7 +2443,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
->  	}
->  
->  	/* Check if we need to save state before leaving */
-> -	if (received && (!last || context_next)) {
-> +	if (received && skb && (!last || context_next)) {
-
-[Severity: Low]
-The Fixes tag looks like it points at the wrong commit.
-
-Commit 7d9ca345b508 ("amd-xgbe: Rework the Rx path SKB allocation")
-reworked xgbe_create_skb(). It also moved the incomplete and
-context_next initialization in front of the loop and dropped
-rdata->state.incomplete and rdata->state.context_next. It did not
-touch the if (error || packet->errors) block, and it did not add the
-state save after the loop.
-
-The parts that combine into this double free seem to come from
-23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support"). That commit
-added context_next for CDA and rdata->state_saved. It also added the
-post-loop block that stores skb into rdata->state.skb when the budget
-runs out in the middle of a frame.
-
-The error branch already freed skb without clearing it at that point.
-The drain check before it tested only error and not packet->errors.
-So a stale skb could be saved across polls starting with 23e4eef7cf56.
-
-Stable uses this tag to decide how far back to apply the fix. Could you
-check whether the trailer should be:
-
-Fixes: 23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support")
-
-[Severity: Medium]
-Is the extra skb check needed here? The skb = NULL assignment in the
-error path already keeps the freed pointer from being saved.
-
-The save block stores error and len as well as the skb. On restore,
-xgbe_rx_poll() also skips the memset of ring->packet_data:
-
-	if (!received && rdata->state_saved) {
-		skb = rdata->state.skb;
-		error = rdata->state.error;
-		len = rdata->state.len;
-	} else {
-		memset(packet, 0, sizeof(*packet));
-		...
-
-The restored error value drives the drain loop:
-
-	/* Earlier error, just drain the remaining data */
-	if ((!last || context_next) && error)
-		goto read_again;
-
-With the new gate, no state is saved when skb is NULL in the middle of a
-frame. The next poll then runs the memset, clears error and len, and
-parses the rest of a frame that is being dropped as if it were a new
-frame.
-
-Take the scenario from the commit message. The LD descriptor has
-packet->errors and CDA=1, and the budget runs out. With only the
-skb = NULL change, {skb=NULL, error=0} would be saved. The next poll
-would restore without the memset, so LAST and packet->errors would stay
-set and the context descriptor would be consumed as part of the errored
-frame.
-
-With the skb check, nothing is saved. After the memset, xgbe_dev_read()
-handles the CTXT descriptor like this:
-
-	if (XGMAC_GET_BITS_LE(rdesc->desc3, RX_NORMAL_DESC3, CTXT)) {
-		/* Timestamp Context Descriptor */
-		xgbe_get_rx_tstamp(packet, rdesc);
-
-		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
-			       CONTEXT, 1);
-		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
-			       CONTEXT_NEXT, 0);
-		return 0;
-
-LAST stays 0, so the descriptor is merged into the next frame through
-read_again. A normal descriptor never clears RX_TSTAMP.
-
-Could the next frame then be delivered with the dropped frame's hardware
-timestamp if it has no context descriptor of its own?
-
-Two other paths also leave skb NULL with error set.
-
-The first is when xgbe_create_skb() fails on the first descriptor of a
-multi-descriptor frame:
-
-	if (!skb) {
-		error = 1;
-		goto skip_data;
-	}
-
-If dev_read() then reaches a descriptor that hardware still owns, the
-loop breaks. Before this patch, {skb=NULL, error=1, len} was saved and
-the rest of the frame was drained.
-
-Now the continuation descriptors would be parsed as a new frame. That
-allocates another skb while memory is already short. The frame is then
-dropped only because the buf2_len > dma_len check trips at the LD, not
-by the intended drain.
-
-The second is the buf2_len > rdata->rx.buf.dma_len check. It can set
-error = 1 on a single-descriptor frame with CDA=1 before any skb exists.
-If the context descriptor is not ready yet, the drain state is lost in
-the same way.
-
-Saving state.skb = NULL looks safe. The restore path calls
-xgbe_create_skb() when skb is NULL, and dev_kfree_skb(NULL) does
-nothing.
-
-Would it be enough to drop this hunk and keep only the skb = NULL
-change?
-
->  		rdata = XGBE_GET_DESC_DATA(ring, ring->cur);
->  		rdata->state_saved = 1;
->  		rdata->state.skb = skb;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212040149.44311-1-zihengw03%40163.com
+pw-bot: cr
