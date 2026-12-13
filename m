@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124262;
-	b=zoKdfBv1RCTwoonaoVUNTjjoDHwCA97T8GVxhUapssNV7wwXNGtnUpSe2EcC/wCVe40K
-	 6NXm1lqWt8r0eUnFsXjbzBC+TwM0ipG1+svLPqCu4jF3vp8eQ9vZGJuru2/wNUYJfYfmW
-	 rQZuwXBhAPwQ2T8chL8cEY+jcLmoE5d6QAU+jTV1d+s7wVJh1EZdzi/0SSvHd3NZKe7oF
-	 CAiLqo3sUNkvAJIw4jxn+/6NlVQN5MYZSevvMGVKl7aHaebG7RYi7+gfinmv/Gp9sfL4W
-	 L8krHCvd5eSfgCCR3e/MrXZG2RReDf4QKqGiicFVAFe4sMvVFqTZl6WmVeG2R+iwO8Q==
+	t=1797124854;
+	b=gwXC68LRW780N/d7j0CGkTdN916nF3p7gj/ZdkNktX6CuzI7Da4Z8QXKfdLYP24SHnhT
+	 EsrsQQqInbKRqmlj1YIXJ53qiMVe/X7pK8Rd2nWzp3vA8QjSF+vkh32EZcV7yXq7bMtfU
+	 0VziLBVln3s8TOPVUkYVl2V7NdvTkkVMW8Sk3NpdmLJcCjiPFnwo8l8Q0McH2qBLW2Jdc
+	 tM1l8x3ISWXuJE/LP4atNMag+OpiLctyVVvpBtunSFxn9sb8NjOBkhpaShoRqxd37v4aD
+	 kA+KYl8mlc504dZaO1eejoTwWuUGqIeZgEwkoL9Y7rFTiskgLMJ4qV7CC+CLqBETzWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124854;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HXSWynrDOmFUiaPZeh5NFLp+QYlOCiIYgYhtAmGIevI=;
-	b=LAryHMBZYOAFU7hUuojLvTwN0JISpe3M8X1GGnzDdGHJ+tmDWSVhUb9UnMR8M5yBJxBd
-	 bznhac3Z7ycmo6hHdxmPOcOLVDpRDLiMf2/DcSzw6BR9Y641yhdDGzT9R7YAMYXZK3957
-	 PH7g/whNCl6zcdxINhXcVlhj6FSMkvPHSrZoj8XLMna5RF0gA6dBEEsm8SWsY7xL2Hlov
-	 NR/mLL6semiRcW2Jn6eUutBoJeK+5wtgMBliXQc4hYkEMiVs075r78epVKzDc/RL9Egaa
-	 ggsytDW1DbLdRFFNgHTo29/neTGlQ0imQbJ28iqiiKvFUyM6DoKBAoW8ZMiSGE3Ajhg==
+	bh=u58EaH72f6lUpA+x9UqZym4e05dQPnfwUhkXq/VZOiw=;
+	b=GMefanLxKIKk7rbP2lLqoSPSEaCEPcUYfcrZCVh26X7sBdUB+JqWV8yvr3BaXz1KHMXt
+	 549ulns7x4pC1FhCe2UcCPII66v7KW9QJJN/m5KXAoRQFtc35YZDSkvU6K8h2QJdy+9lQ
+	 Q6c/Sy4/Nx2A9WEDSOX+bVJQvooi3k2YbdCPUnVSMlxto6VdUv+oAAbdImvn6lmMDp7hZ
+	 V3uhbK8FUhizEcNyMCD2/soG9gRte9pZh7ysAS7zLfFqOTX/KwBI9amYsYow2y87vCYLO
+	 a5qutscbKFATBj/f8tUGTaq3LjqCVJUeIL8zj9WQnGcmkTlc6bL96aNjWlGUGtgogjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyuD65Qy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4jXTZ+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F399A606A6BC;
-	Sun, 13 Dec 2026 01:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943B4606A31A
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyuD65Qy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5055E1F01570;
-	Sun, 13 Dec 2026 01:11:00 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4jXTZ+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7AD11F00936;
+	Sun, 13 Dec 2026 01:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124261;
-	bh=HXSWynrDOmFUiaPZeh5NFLp+QYlOCiIYgYhtAmGIevI=;
+	s=k20260515; t=1797124854;
+	bh=u58EaH72f6lUpA+x9UqZym4e05dQPnfwUhkXq/VZOiw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AyuD65QyiTtxfm7427nk6RTSmNAh+daWJOvs1dou1I6FiM4zlJZF85wQvkNH7d8h8
-	 ikJFPD45UJEpLteuyZp8tE30YD/oPoCLegCYkZdys42xh0NKqAnBAHTNsP+cJSkI9T
-	 9DeDeQAZMd6Dwi5tLRpWlHuSUc/1CIwjcZMizBTRk//o5scIb7cE3w646klDgOMpc8
-	 Sn/f/sJbEYZVS75AtbrrPer3DVwbDStwzbd5OBAkF9Zq/N+e3w8ieq6W1jarpxmlLK
-	 eVbcSXJTDd6U5rIt/KjPhs6l/46eTCqGkU933xvwNgQfFJZO5IWkv09UQOx+I6XA+m
-	 enZbog3qptM1A==
-Subject: Re: [PATCH net-next v18 13/13] dpll: sit9531x: model the inter-PLL
- sync line as a pair of pins
+	b=Z4jXTZ+qs1bXjD11pKmUjVgSpmTwrh4/0oLvtdq2+855HpG/qIo8Bwlwdxf00sABe
+	 jpeEI6duI3gwRyKKAJrALB8XSW6Xs4bNi/12HX9vuntueBD7T09dJ9We1eORVtE/Mc
+	 kOAinKhxEcg1lxp8mETYhG+lNQUDUYIS7rElYl+KqIeCLvyqFSDeuTDPe1UVTk3eVx
+	 YMfmort/rjZ2Uau0sE8eOjvRzEO/Plek5gLiqmjknKrxAUJT0GXbZa39BPQWxI5KEF
+	 xIb+E9wzFI+lLG7Hk6/0dhEPIyWcxYUmLizbYmAyhyOrLL/FoGqhiItYmLOl0Piv7X
+	 YqQc9BGibHumA==
+Subject: Re: [PATCH net-next v8 01/15] iavf: keep RSS config across resets
 From: netdev-bot+sashiko@kernel.org
-To: arouhi@sitime.com
-Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
- arkadiusz.kubalewski@intel.com, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
- Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 01:10:59 +0000
-Message-ID: <179712425979.3136.11423013831937105027@kernel.org>
-In-Reply-To: <20261211224841.8862-14-arouhi@sitime.com>
-References: <20261211224841.8862-14-arouhi@sitime.com>
+To: przemyslaw.kitszel@intel.com
+Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, anthony.l.nguyen@intel.com, aleksandr.loktionov@intel.com,
+ mschmidt@redhat.com, edumazet@kernel.org, horms@kernel.org,
+ davem@davemloft.net, jiri@resnulli.us, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, andrew+netdev@lunn.ch,
+ jacob.e.keller@intel.com, jedrzej.jagielski@intel.com, anzaki@gmail.com,
+ brett.creeley@amd.com, poros@redhat.com, donald.hunter@gmail.com,
+ cratiu@nvidia.com
+Date: Sun, 13 Dec 2026 01:20:52 +0000
+Message-ID: <179712485231.3136.11942023906471674210@kernel.org>
+In-Reply-To: <20261211215053.87951-2-przemyslaw.kitszel@intel.com>
+References: <20261211215053.87951-2-przemyslaw.kitszel@intel.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 5
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,408 +79,263 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] sit9531x_dpll_pin_is_registrable() (core.c:4964) returns true
-  for SIT9531X_INTSYNC_PIN_ID (input) and SIT9531X_INTSYNC_OUT_PIN_ID…
-- [Medium] __sit9531x_intsync_disable() (core.c) can report success even
-  though the page-0 small update (SIT9531X_REG_GLOBAL_UPDATE) failed.
-- [Medium] sit9531x_intsync_src_detect() counts the line as driven only
-  when the global enable (page 0 reg 0x40 bit 6) is set and PLLB's EXT…
-- [Low] sit9531x_dev_periodic_work() in drivers/dpll/sit9531x/core.c
-  loses one of its two back-to-back calls to…
-- [Low] sit9531x_resume() also changes how non-INTSYNC output pins are
-  handled, which fixes earlier patches in the series.
-- [Low] This patch exposes the INTSYNC destination (input) and SYNCOUT
-  source (output) pins to userspace with pin-type…
-- [Low] The comment on sit9531x_intsync_stale_retry() (core.c:3323-3327)
-  says it will 'return true when a source pin notification is pending'.
-- [Low] The INTSYNC enable/disable paths write every register in
-  intsync_config (core.c:2848-2857) as a whole byte (en_val/dis_val)…
+- [Medium] The aq_wait_count part of the fix is incomplete.
+- [Medium] iavf: IAVF_FLAG_AQ_CONFIGURE_RSS queued on RSS resize is a no-
+  op
 
 --
 
-dpll: sit9531x: model the inter-PLL sync line as a pair of pins
+iavf: keep RSS config across resets
 
-This patch registers an INTSYNC source pin and an INTSYNC destination pin
-on every sit9531x DPLL. It adds the PLLB EXT-page enable and disable
-sequences, plus detection of the current line owner. Resume now re-reads
-the INTSYNC owner and the output delays, and notifies what changed.
+This patch keeps the user-set RSS key and LUT across VF resets. It
+reallocates and resizes them when the PF reports different sizes, and
+reinits queues when the PF hands back fewer queue pairs. It also changes
+how vf_res is handled on failure, and resets aq_wait_count during init
+and on recovery from __IAVF_COMM_FAILED.
 
-> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 663ca5f7f0bad..f087cb88e3450 100644
-> --- a/drivers/dpll/sit9531x/core.c
-> +++ b/drivers/dpll/sit9531x/core.c
-
-[ ... ]
-
-> @@ -2794,6 +2813,529 @@ static int sit9531x_clear_notifications(struct sit9531x_dev *sitdev,
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+> index 4de3ea8525b3f..945b596b56907 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
 
 [ ... ]
 
-> +/*
-> + * The bytes Intsync_enable_disable.py writes, each register whole, to the EXT
-> + * page of PLLB, the only PLL that generates INTSYNC: en_val to drive the line,
-> + * dis_val to stop. They set the line's divider, which the eFuse does not hold,
-> + * so a reset clears them; writing them does not change how PLLB runs.
-> + */
-> +struct sit9531x_intsync_reg {
-> +	u8 offset;
-> +	u8 en_val;
-> +	u8 dis_val;
-> +};
-> +
-> +static const struct sit9531x_intsync_reg intsync_config[] = {
-> +	{ 0x2D, 0x02, 0x00 },
-> +	{ 0x50, 0x08, 0x00 },
-> +	{ 0x51, 0x04, 0x00 },
-> +	{ 0x54, 0x02, 0x00 },
-> +	{ 0x55, 0x28, 0x20 },
-> +	{ 0x5C, 0x0F, 0x00 },
-> +	{ 0x5D, 0xFF, 0x00 },
-> +	{ 0x6C, 0xDD, 0x00 },
-> +};
-
-[Severity: Low]
-Register 0x55 is 0x28 when enabled and 0x20 when disabled. Bit 5 is
-therefore forced to 1 in both states and only bit 3 toggles. Do 0x55, or
-any of the other listed registers, hold fields besides the INTSYNC divider?
-
-sit9531x_intsync_enable() and __sit9531x_intsync_disable() write en_val and
-dis_val as whole bytes, with no read-modify-write. A connect or disconnect
-would then overwrite any other bits that the eFuse/NVM profile or another
-host left in those registers.
-
-sit9531x_intsync_page_state() also compares whole bytes:
-
-    if (val != intsync_config[i].dis_val)
-        *off = false;
-    if (val != intsync_config[i].en_val)
-        *on = false;
-
-If a profile-owned bit differs, a fully configured source with the global
-enable set reads as partial.
-
-The comment says "a reset clears them", but 0x55 has a non-zero disable
-value of 0x20. Nothing in the code backs up "writing them does not change
-how PLLB runs" either.
-
-The bytes come from the vendor script, so this may be fine. Could the
-comment say which bits of each register belong to INTSYNC?
-
-[ ... ]
-
-> +/*
-> + * PLLB drives the line with the enable set over the whole enable pattern. The
-> + * enable set over other page content, or clear over the whole pattern, is a
-> + * partial source, not reported as the source. With neither, as after a reset,
-> + * no PLL drives it. Caller must hold sitdev->multiop_lock.
-> + */
-> +int sit9531x_intsync_src_detect(struct sit9531x_dev *sitdev)
-> +{
-
-[ ... ]
-
-> +	sitdev->intsync_src = pll;
-> +	sitdev->intsync_partial = !enabled || !on;
+> @@ -2967,6 +3077,7 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
+>  			 */
+>  			iavf_change_state(adapter, __IAVF_STARTUP);
+>  			adapter->flags &= ~IAVF_FLAG_PF_COMMS_FAILED;
+> +			adapter->aq_wait_count = 0;
+>  		}
+>  		adapter->aq_required = 0;
+>  		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> index e6b7e8f82c7c1..503ec64aa5649 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> @@ -2364,6 +2364,8 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
+>  		}
+>  		return;
+>  	}
+> +	if (adapter->state <= __IAVF_INIT_FAILED)
+> +		adapter->aq_wait_count = 0;
 
 [Severity: Medium]
-Suppose a pre-probe blob or another I2C host programs INTSYNC from PLLB
-with a valid divider other than the script bytes. The part drives the line,
-but this code records it as partial. Does that affect only reporting?
 
-For a partial record, sit9531x_intsync_driven() returns false unless a PLL
-is already locked to INTSYNC. sit9531x_prio_src_live() uses that result:
+The commit message says:
 
-    if (index == SIT9531X_INTSYNC_PIN_ID)
-        return sit9531x_intsync_driven(sitdev);
+  Reset aq_wait_count on PF replies during init, and when init starts
+  over after the PF stopped responding.
 
-That result feeds sit9531x_prio_top_live(), sit9531x_prio_activesel_pick()
-and sit9531x_reselect(). Consider a destination PLL that lists INTSYNC at
-top priority but is not yet locked to it. When its table is committed or
-reselected, could a lower-priority live source be latched as its active
-selection? The part only switches on loss of signal, so the PLL would then
-stay off INTSYNC.
+The v8 notes add "so retries count consecutive failures".
 
-The PLLB source pin would also read DISCONNECTED, and every destination pin
-would report NO_SIGNAL. The only recovery is a DISCONNECTED request on the
-source pin, which overwrites the profile's divider with the disable pattern.
+Can this reset in iavf_virtchnl_completion() run while the adapter is
+in an init state?
 
-The commit message documents the partial classification. It does not
-mention the effect on the active selection written to the part.
+During init, the PF replies to VERSION, GET_VF_RESOURCES and the
+extended caps are read by polling. iavf_poll_virtchnl_msg() is called
+from iavf_verify_api_ver(), iavf_get_vf_config() and extended caps
+receivers such as iavf_get_vf_ptp_caps():
 
-[ ... ]
+iavf_poll_virtchnl_msg() {
+    ...
+	while (1) {
+		status = iavf_clean_arq_element(hw, event, NULL);
+		...
+		if (op_to_poll == received_op)
+			break;
+	}
+    ...
+}
 
-> +static int __sit9531x_intsync_disable(struct sit9531x_dev *sitdev,
-> +				      u8 src_pll_idx, bool restore,
-> +				      bool *owner_kept, bool *touched)
-> +{
+That loop never calls iavf_virtchnl_completion().
 
-[ ... ]
+iavf_virtchnl_completion() is called from iavf_adminq_task() and from
+iavf_poll_virtchnl_response(), and the latter is only used for MAC
+changes. iavf_adminq_task() is queued by iavf_msix_aq(), which needs the
+misc IRQ. iavf_watchdog_task() also queues it, but only when
+state >= __IAVF_DOWN.
 
-> +	/* A sample taken before this write can still show a lock. */
-> +	for (i = 0; i < SIT9531X_NUM_PLLS; i++)
-> +		if (sitdev->chan[i].routed_ref == SIT9531X_INTSYNC_PIN_ID)
-> +			sitdev->chan[i].intsync_dropped = true;
-> +
-> +	rc = sit9531x_write_u8(sitdev, SIT9531X_REG_GLOBAL_UPDATE,
-> +			       SIT9531X_SMALL_UPDATE_CMD);
-> +	usleep_range(1000, 2000);
-> +	if (rc)
-> +		goto restore_global;
+The misc IRQ is requested in iavf_init_config_adapter() just before the
+state moves to __IAVF_DOWN. Every path back to an init state frees it
+first: err_mem, the register_netdevice() failure in iavf_finish_config(),
+and iavf_disable_vf().
 
-[ ... ]
+If that's right, the only reset that runs is the one in the
+__IAVF_COMM_FAILED branch of iavf_watchdog_step(). Every
+__IAVF_INIT_FAILED visit still increments the counter:
 
-> +restore_global:
-> +	/*
-> +	 * Finish the disable if the page holds the disable pattern; restore
-> +	 * the global enable only if it still holds the enable pattern. Set
-> +	 * over part of the pattern, the enable may drive the line, so it stays
-> +	 * clear.
-> +	 */
-> +	if (restore) {
-> +		bool off, on;
-> +
-> +		if (!in_window &&
-> +		    sit9531x_write_u8(sitdev,
-> +				      SIT9531X_REG(ext_page,
-> +						   SIT9531X_PLL_REG_DEBUG),
-> +				      SIT9531X_PLL_DEBUG_UNLOCK)) {
-> +			if (owner_kept)
-> +				*owner_kept = true;
-> +			goto relock;
-> +		}
-> +		if (sit9531x_intsync_page_state(sitdev, ext_page, &off, &on) ||
-> +		    (!off && !on)) {
-> +			if (owner_kept)
-> +				*owner_kept = true;
-> +			goto relock;
-> +		}
-> +		if (off) {
-> +			rc = sit9531x_pll_small_update(sitdev, src_pll_idx);
-> +			if (rc && owner_kept)
-> +				*owner_kept = true;
-> +			goto relock;
-> +		}
-> +	}
+iavf_watchdog_step() {
+    ...
+	case __IAVF_INIT_FAILED:
+		...
+		if (++adapter->aq_wait_count > IAVF_AQ_MAX_ERR) {
+			dev_err(&adapter->pdev->dev,
+				"Failed to communicate with PF; waiting before retry\n");
+			adapter->flags |= IAVF_FLAG_PF_COMMS_FAILED;
+			iavf_shutdown_adminq(hw);
+			return 5000;
+		}
+    ...
+}
 
-[Severity: Medium]
-Can this return 0 when the page-0 small update failed? Take PLLB in the
-partial state "global enable set over the whole disable pattern", and a
-DISCONNECTED request on its source pin:
+These visits include normal "reply not here yet" retries:
 
-  write SIT9531X_REG_INTSYNC_GLOBAL with the enable cleared  -> ok
-  write SIT9531X_REG_GLOBAL_UPDATE                           -> fails
-  goto restore_global (in_window is false)
-  reopen the debug window, sit9531x_intsync_page_state()     -> off
-  if (off): rc = sit9531x_pll_small_update()                 -> 0
+- iavf_init_version_check() or iavf_init_get_resources() gets -EALREADY,
+  resends, and takes goto err.
+- An extended caps RECV step retries.
+- iavf_parse_vf_resource_msg() returns -EAGAIN.
 
-The original GLOBAL_UPDATE error is overwritten here. The page-0 small
-update, which the code's own comment says "applies the global enable", is
-not reissued in this branch. The restore && was_enabled branch does reissue
-it.
+A successful init step doesn't clear the counter.
 
-sit9531x_dpll_intsync_src_state_on_dpll_set() then takes this path:
+The early-state restart in iavf_reset_step() doesn't clear it either:
 
-    if (changed && !rc) {
-        sitdev->intsync_src = state == DPLL_PIN_STATE_CONNECTED ?
-                              sitdpll->id : -1;
-        sitdev->intsync_partial = false;
-    }
+continue_reset:
+	/* If we are still early in the state machine, just restart. */
+	if (adapter->state <= __IAVF_INIT_FAILED) {
+		iavf_shutdown_adminq(hw);
+		iavf_change_state(adapter, __IAVF_STARTUP);
+		iavf_startup(adapter);
+		...
+		return;
+	}
 
-sit9531x_intsync_readback() reads SIT9531X_REG_INTSYNC_GLOBAL, which holds
-the written but unapplied clear, and so confirms there is no source.
-Userspace sees a successful disconnect, but the old enable stays applied
-until some unrelated page-0 small update. With the partial record gone,
-PLLB's destination pin can also be made SELECTABLE.
+So the count carries over across init restarts caused by PF resets.
 
-Overwriting rc seems right only when GLOBAL_UPDATE succeeded and a later
-step failed. Should the off branch reissue GLOBAL_UPDATE, or keep the
-original error when GLOBAL_UPDATE was the step that failed?
+Once the total passes IAVF_AQ_MAX_ERR, would the next wait still
+set IAVF_FLAG_PF_COMMS_FAILED, shut down the adminq and restart init
+after 5 seconds, even though the PF answered every request?
+
+The rest of the series makes this more likely. The VF is reset to grant
+queues, and it waits for them in __IAVF_INIT_FAILED. The same two reset
+sites are still the only ones at the end of the series.
+
+Should aq_wait_count also be cleared when an init step gets its reply,
+and in the iavf_reset_step() early restart? If not, could the commit
+message drop the claim about resetting on PF replies during init and
+counting only consecutive failures?
+
+>  	if (v_retval) {
+>  		switch (v_opcode) {
+>  		case VIRTCHNL_OP_ADD_VLAN:
 
 [ ... ]
 
-> +/*
-> + * Re-read a stale sync source record; return true when a source pin
-> + * notification is pending. Caller must hold sitdev->multiop_lock.
-> + */
-> +static bool sit9531x_intsync_stale_retry(struct sit9531x_dev *sitdev)
-> +{
-> +	if (sit9531x_intsync_refresh(sitdev))
-> +		return false;
-> +
-> +	if (!sitdev->intsync_ntf_pending)
-> +		return false;
-> +	sitdev->intsync_ntf_pending = false;
-> +
-> +	return true;
-> +}
-
-[Severity: Low]
-The comment says this returns true when a source pin notification is
-pending. The core.h kernel-doc for @intsync_ntf_pending says "the poll must
-send a source pin notification".
-
-The function returns false on any sit9531x_intsync_refresh() failure,
-before it looks at intsync_ntf_pending. Some notifications are owed because
-dpll_pin_change_ntf() failed, in sit9531x_drive_pins_ntf() or in the error
-path of sit9531x_dpll_intsync_src_state_on_dpll_set(). While intsync_stale
-stays set and the EXT-page scan keeps failing, those are held back.
-
-The flag is not cleared, so the notification is delayed rather than lost.
-Should the code or the two comments change so they agree?
-
-[ ... ]
-
-> @@ -3910,26 +4465,19 @@ static void sit9531x_dev_periodic_work(struct kthread_work *work)
->  	 * by the reads or asserts INTRB again, and the IRQ queues a tick.
->  	 */
->  	rc = sit9531x_clear_notifications(sitdev, &latched);
-> -	if (rc)
-> -		dev_warn_ratelimited(sitdev->dev,
-> -				     "Failed to clear notifications: %d\n",
-> -				     rc);
-> -	/*
-> -	 * The latches are W1C; left set, they keep INTRB asserted. Clear them
-> -	 * before the state reads: a latch set after the clear is either seen
-> -	 * by the reads or asserts INTRB again, and the IRQ queues a tick.
-> -	 */
-> -	rc = sit9531x_clear_notifications(sitdev, &latched);
->  	if (rc)
->  		dev_warn_ratelimited(sitdev->dev,
->  				     "Failed to clear notifications: %d\n",
->  				     rc);
-
-[Severity: Low]
-This isn't a bug, but it removes the duplicated
-sit9531x_clear_notifications() call and its copied comment. The duplicate
-was already present after "dpll: sit9531x: add support to adjust output
-phase". The commit message doesn't mention the removal, and it is unrelated
-to INTSYNC.
-
-Could this be squashed into the patch that introduced the duplicate, or at
-least noted in the commit message?
-
-[ ... ]
-
-> @@ -4417,13 +4971,13 @@ static bool sit9531x_dpll_pin_is_registrable(struct sit9531x_dpll *sitdpll,
->  		if (index == SIT9531X_MAX_INPUTS)
->  			return true;
->  		if (index == SIT9531X_INTSYNC_PIN_ID)
-> -			return false;
-> +			return true;
-
-[Severity: Medium]
-Both INTSYNC pins are now registered on all four DPLLs, with no check of
-sitdpll->id. Is that intended for the destination pin?
-
-The commit message says the input pin goes "on each destination". The
-comment above SIT9531X_INTSYNC_PIN_ID in core.h says:
-
- * INTSYNC, the inter-PLL sync line, is two pins: an input pin on the PLL that
- * locks to it, numbered after the inputs and the xtal, and an output pin on the
- * PLL that drives it, numbered after the outputs.
-
-Only PLLB can generate the line (SIT9531X_INTSYNC_SRC_PLL), so PLLB's
-destination pin never has a usable signal. It is DISCONNECTED while PLLB
-drives the line, and when PLLB isn't driving it nothing is.
-
-sit9531x_dpll_intsync_dst_state_on_dpll_set() still accepts SELECTABLE on
-PLLB when no source is recorded. That puts a never-driven source into
-PLLB's priority table. A later CONNECTED request on PLLB's source pin then
-fails with -EBUSY.
-
-The shared source pin advertises DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE in
-sit9531x_pin_props_get(). Yet sit9531x_dpll_intsync_src_state_on_dpll_set()
-always returns -EOPNOTSUPP for CONNECTED on PLLA, PLLC and PLLD.
-
-Registered pins become uAPI, so removing them later would make them vanish
-for userspace. Would it be better to skip the destination pin on PLLB, and
-possibly to register the source pin only on PLLB?
-
+> @@ -2486,19 +2547,64 @@ int iavf_parse_vf_resource_msg(struct iavf_adapter *adapter)
 >  
->  		return sit9531x_input_pin_is_registrable(sitdev, index);
+>  		return -EAGAIN;
+>  	}
+> +	/* PF could cut our queues on reset, e.g. when RSS LUT got smaller */
+> +	if (adapter->state != __IAVF_INIT_GET_RESOURCES &&
+> +	    adapter->num_active_queues > adapter->vsi_res->num_queue_pairs) {
+> +		adapter->flags |= IAVF_FLAG_REINIT_MSIX_NEEDED;
+> +		adapter->num_req_queues = adapter->vsi_res->num_queue_pairs;
+> +		iavf_schedule_reset(adapter, IAVF_FLAG_RESET_NEEDED);
+> +
+> +		return -EAGAIN;
+> +	}
+>  	adapter->num_req_queues = 0;
+>  	adapter->vsi.id = adapter->vsi_res->vsi_id;
+>  
+>  	adapter->vsi.back = adapter;
+>  	adapter->vsi.base_vector = 1;
+>  	vsi->netdev = adapter->netdev;
+>  	vsi->qs_handle = adapter->vsi_res->qset_handle;
+>  	if (adapter->vf_res->vf_cap_flags & VIRTCHNL_VF_OFFLOAD_RSS_PF) {
+> -		adapter->rss_key_size = adapter->vf_res->rss_key_size;
+> -		adapter->rss_lut_size = adapter->vf_res->rss_lut_size;
+> +		key_size = adapter->vf_res->rss_key_size;
+> +		lut_size = adapter->vf_res->rss_lut_size;
+> +	} else {
+> +		key_size = IAVF_HKEY_ARRAY_SIZE;
+> +		lut_size = IAVF_HLUT_ARRAY_SIZE;
+> +	}
+> +
+> +	if ((adapter->rss_key && adapter->rss_key_size != key_size) ||
+> +	    (adapter->rss_lut && adapter->rss_lut_size != lut_size)) {
+> +		u8 *rss_key, *rss_lut;
+> +
+> +		rss_key = kzalloc(key_size, GFP_KERNEL);
+> +		rss_lut = kzalloc(lut_size, GFP_KERNEL);
+> +		if (!rss_lut || !rss_key ||
+> +		    iavf_rss_lut_resize(adapter, rss_lut, lut_size)) {
+> +			kfree(rss_key);
+> +			kfree(rss_lut);
+> +			/* old buffers and sizes are kept, retry via reset */
+> +			iavf_schedule_reset(adapter, IAVF_FLAG_RESET_NEEDED);
+> +			return -ENOMEM;
+> +		}
+> +
+> +		if (adapter->rss_key_size == key_size)
+> +			memcpy(rss_key, adapter->rss_key, key_size);
+> +		else
+> +			netdev_rss_key_fill(rss_key, key_size);
+> +
+> +		kfree(adapter->rss_key);
+> +		kfree(adapter->rss_lut);
+> +		adapter->rss_key = rss_key;
+> +		adapter->rss_lut = rss_lut;
+> +		adapter->rss_key_size = key_size;
+> +		adapter->rss_lut_size = lut_size;
+> +		/* no queues yet on init, iavf_init_config_adapter() sets RSS */
+> +		if (RSS_AQ(adapter))
+> +			adapter->aq_required |= IAVF_FLAG_AQ_CONFIGURE_RSS;
+> +		else if (adapter->state != __IAVF_INIT_GET_RESOURCES)
+> +			iavf_init_rss(adapter);
+>  	} else {
+> -		adapter->rss_key_size = IAVF_HKEY_ARRAY_SIZE;
+> -		adapter->rss_lut_size = IAVF_HLUT_ARRAY_SIZE;
+> +		adapter->rss_key_size = key_size;
+> +		adapter->rss_lut_size = lut_size;
 >  	}
 >  
->  	if (index == SIT9531X_INTSYNC_OUT_PIN_ID)
-> -		return false;
-> +		return true;
+>  	return 0;
 
-[Severity: Low]
-This makes both pins visible to userspace. sit9531x_pin_props_get() in
-prop.c gives both the DPLL_PIN_TYPE_INT_OSCILLATOR type:
+[Severity: Medium]
+When the PF reports a new key or LUT size, this branch allocates fresh
+zeroed rss_key and rss_lut buffers. On an RSS_AQ VF it then only sets
+IAVF_FLAG_AQ_CONFIGURE_RSS.
 
-    if (sync_in) {
-        /* INTSYNC destination: a reference the PLL can lock to. */
-        props->dpll_props.type = DPLL_PIN_TYPE_INT_OSCILLATOR;
-    ...
-    } else if (sync_out) {
-        /* INTSYNC source: driving it is not a reference selection */
-        props->dpll_props.type = DPLL_PIN_TYPE_INT_OSCILLATOR;
+Does anything act on that flag? As far as I can tell,
+iavf_process_aq_command() only clears it:
 
-Documentation/netlink/specs/dpll.yaml documents int-oscillator as "device
-internal oscillator". INTSYNC is a divided clock from PLLB, and it has a
-signal only while PLLB drives it or a PLL is locked to it. The commit
-message describes the type as "a clock made inside the device other than an
-NCO", which the spec does not say.
+	if (adapter->aq_required & IAVF_FLAG_AQ_CONFIGURE_RSS) {
+		/* This message goes straight to the firmware, not the
+		 * PF, so we don't have to set current_op as we will
+		 * not get a response through the ARQ.
+		 */
+		adapter->aq_required &= ~IAVF_FLAG_AQ_CONFIGURE_RSS;
+		return 0;
+	}
 
-Each DPLL also ends up with two INT_OSCILLATOR inputs, the XO and INTSYNC,
-which only their labels tell apart. No other in-tree driver gives an output
-pin the oscillator type.
+There is no iavf_init_rss() call there, so neither iavf_fill_rss_lut()
+nor iavf_config_rss_aq() runs after the resize.
 
-The ice driver already uses INT_OSCILLATOR loosely, and no existing type
-fits better. The pin type can't change once it is released, though. Would
-it be worth proposing a documented type for an internal PLL-derived line?
+If that's right, the user LUT is not kept when there is no user LUT,
+or when iavf_rss_lut_resize() could not fold it. In that case
+adapter->rss_lut stays the zeroed buffer. iavf_get_rxfh() would then
+report every entry as queue 0, and the new key and LUT would never be
+written to the device.
 
-[ ... ]
+The lost notification has the same problem. On a resize failure,
+iavf_rss_lut_resize() calls iavf_rss_lut_lost(), which queues
+iavf_finish_config(). On a reset the state is already >= __IAVF_DOWN,
+so ethtool_rxfh_indir_lost() can fire while rss_lut is still all
+zeros, before anything refills it.
 
-> @@ -5082,13 +5663,21 @@ static int sit9531x_resume(struct device *dev)
->  	for (i = 0; i < sitdev->info->num_outputs; i++) {
->  		struct sit9531x_out *out = &sitdev->out[i];
->  		u8 hiz_mask = out->hiz_mask, hiz_state = out->hiz_state;
-> -		bool enabled = out->enabled;
->  		bool routed = out->routed;
->  		u8 pll_idx = out->pll_idx;
->  
-> +		if (out->enabled)
-> +			outs_was |= BIT(i);
-> +		/* The mute state of a request left unconfirmed is unknown */
-> +		if (out->state_stale)
-> +			outs_unread |= BIT(i);
->  		rc = sit9531x_out_state_fetch(sitdev, i);
-> -		/* A muted output keeps the Hi-Z record taken before the mute */
-> -		if (rc || (!enabled && !out->enabled)) {
-> +		/*
-> +		 * A muted output keeps the Hi-Z record taken before the mute,
-> +		 * also one whose state before the suspend was not confirmed
-> +		 */
-> +		if (rc || (((outs_unread & BIT(i)) || !(outs_was & BIT(i))) &&
-> +			   !out->enabled)) {
->  			out->hiz_mask = hiz_mask;
->  			out->hiz_state = hiz_state;
->  		}
+The v8 notes say "queue RSS_AQ reconfiguration while another virtchnl
+operation runs", so this branch seems to rely on the flag doing the
+reconfiguration. iavf_init_config_adapter() depends on the flag in the
+same way.
 
-[Severity: Low]
-This isn't a bug, but resume also changes how regular output pins are
-handled. These changes look like fixes to earlier patches in the series:
+Should IAVF_FLAG_AQ_CONFIGURE_RSS handling in iavf_process_aq_command()
+call iavf_init_rss() again? Or should this branch fill the LUT itself
+before queuing the flag?
 
-- The Hi-Z record is now also kept for an output that had state_stale set
-  before suspend and reads muted after resume. The old condition was
-  rc || (!enabled && !out->enabled). This changes which pads a later unmute
-  drives.
-
-- sit9531x_drive_pins_ntf() now notifies output pins in
-  (outs_was ^ outs_now) | outs_unread | outs_moved. The old resume sent no
-  output notifications, so a mute change over suspend went unreported. That
-  gap dates from "dpll: sit9531x: implement output pin state on a DPLL".
-
-- Output delays are now re-read on resume. "dpll: sit9531x: add support to
-  adjust output phase" never did that.
-
-The commit message partly covers this ("Resume reads the line owner and
-output delays again and notifies what changed"). It does not mention the
-Hi-Z rule change, and none of these changes is described as a fix. Could
-they be split out, or folded into the patches they fix?
-
-[ ... ]
+A smaller question about the order of the checks. iavf_config_rss()
+prefers RSS_PF over RSS_AQ, and the comment above RSS_PF() in iavf.h
+says the same. Here RSS_AQ is tested first, so a PF that advertises
+both would take the AQ branch instead of calling iavf_init_rss(). Is
+that intended?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211224841.8862-1-arouhi%40sitime.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211215053.87951-1-przemyslaw.kitszel%40intel.com
