@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124858;
-	b=F24LUg5NNEtsKmQiJ+udIoMOK4/+DsKwMBpL7KHbncA0B2Qg5Oj3YP5yc5xHBjSPGJ5u
-	 MKlP3Gr5PJOQpPzq63ZUt5pZrVwUmBHmKvLFyfbYs9vybezGd2q1OUsbr0UWCT8VD+3Kp
-	 wNltPiwQF5ZFMuWk+Ojenw7j/w63EAxaxU+M7NY5Nwafsu1LYVMQS9pvK1aZOY8uvXmv6
-	 DsaJX26yTeTWGy0+LAf8PIRzP9lPDK1S3tUWwbP12jDrpi559HU0o6SKDS14+06N2xB76
-	 EKyzets1kfFcwPCGYTdNy9legMaqwsmX3B+aMpn3xsdfYClQJ3QfRbYxIaZfXbdyQ3Q==
+	t=1797124860;
+	b=o9gxYi2YeIrJc91Ht74p5/JEPjztniogXhQM9gybMUDdMArtybaHFg15Ft0OgRoer9W2
+	 72sdHtCKb5f1hodQaIEqRdKqscG+Y9Kl0ybLdYYs4ARmztHDciM5aCR0qVdBA4s523Rgs
+	 kb1baygYlPuSxIdD1BpcOvfQuJKcvm7CT/9yaJ8cUeARdUpg5naDfpJRQ5EP//HBNOK8+
+	 wOvRCOrm3U1j7cbZM1iU7Wxp3K0X9KBGA+a++p0AKxcp+c2WqfKCDO4esOP9Z8IJYUl20
+	 qyLMLvcBbnvd910S3IqJh2PpdP8jICYaksKCeivhlsGHW668qrU55e9/ImBwqfZFvvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124860;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=0hcWmU0XVVy08gZPFVwDfUyeGc4POyOFZsy5gKpDiAM=;
-	b=LMAn7tqrkdDdHNbwbCarLd4RYBwDT3T3b5nMnLZQfTVFuJN7fa4wPrBsuqu2Rh/snyGV
-	 tGuuBU4cG7Z3224CTc54s0epkIs1tGqXAMm9wJAqtSKoKabROZV8ZOFfp6/aNsxWL3mYY
-	 TEj9CYDZulBepbRQL+zXTCKjNqKz76kgudrnVVcAR74Npj5owF571tv08vmuVrb9CkUSm
-	 kNr9Iuy5/qamFg8Py4inDc1gdZLwidbAos39FgyPxe3JArGeLeDI9nP12fTpsA7wautMJ
-	 TWAjZ4AEqqNyk6Z1U0/X10P32YDGl2ZerkWYTxLcCmE+aQvsfMfHSZs58zShEICUWiQ==
+	bh=coTANBFRpw+s0/oTBxZqteUm7ulLPI3swXYlC9epNbM=;
+	b=H03tzNPq8L8+xslVCxJRtFzwgqICmz8oxBvwrfuCUi4b2NEE+fKKjUboufuS3n+cTMKo
+	 EzGzmoGLpD8ng3VSNRvSlDb23YO/4zUSDYkPYFTdZ88sNov9ehENNqT79iVOuVcCPZ90m
+	 f2inaCNk5cJJZZIjqLQQtPqzb7XRX0+TGfhBOvOLejGITPc4ybrquOoFXhlUAYqkTUBlT
+	 +jEYzgZTz56cz+mBNP88f1xvwKAI4UCtCMNn1ovCTS08OewGuCnbT8MvrYNJA+AgxBHsg
+	 kxx3aiFM80XsbNXPH9iYXdaquqqZzQqGa38f9jA0x6Vfu7QtMURdZcuoNajfFiCPSyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsFRpGJk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foXTFuHp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE469606A31A
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:20:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E67606A32E
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsFRpGJk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7B651F01562;
-	Sun, 13 Dec 2026 01:20:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foXTFuHp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952081F01563;
+	Sun, 13 Dec 2026 01:20:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124857;
-	bh=0hcWmU0XVVy08gZPFVwDfUyeGc4POyOFZsy5gKpDiAM=;
+	s=k20260515; t=1797124859;
+	bh=coTANBFRpw+s0/oTBxZqteUm7ulLPI3swXYlC9epNbM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VsFRpGJkSEtGCbHcRykwoWAUGFV1zsgoSm9FDOwFn2JLI1bFngIkhXMDw6sSPvYb1
-	 EtoNW9InMces9cE8vVV2qzSqc9N4wgeFHqr7SpzfiSmRw181QR2037Rpe5NeiZ7XUR
-	 Tlnmz5PiqVwV/Y4flgypUmpd3vD9CzrIJJHVlCqti6avLItulTDb89xsFmleHtfiI2
-	 L9RLkKfAE3XVyOpwT+tvPSBF/bxmf4MwWK/eX1dTs80g8zFcDvDDS9rOiPEWPjaj5v
-	 PnxQFRoy25dnKMY2MkDmAesHpEW68H7i1EowPUjJiai35xVu9ULtKFR8NG0ug24Kt6
-	 UjFaQViOEPPYw==
-Subject: Re: [PATCH net-next v8 04/15] ice: add Global RSS LUT alloc and free,
- set LUT type in VSI ctx
+	b=foXTFuHp+5Te7g5sNo8EWqBkH+mqT1QcxR5eYjk70kyhCH3rlndi6XK+n+WP2c+vm
+	 jN6LWhP/iaoJW3bH84dwlB6Djn0X1SxkQ0tsKwKXv0zPsai/n8pFZwETqC91DAzJrP
+	 Bcv/gC0bRyEpfdoC6Chki6qGW3ay1JDMNYK0ttepJWy7xuWWcuuqOXQzPzUvY8XXx+
+	 dfTgcJGPk05CYEaCSJV0ij3JrGSAQ4Z+qyw7RRHP9FOdPpDY86SXguB/U99l1tb8cL
+	 Pa6mDdTKbDN0PoCGAN8iOM/fm1lJ0/GHK5JNpW4VVTPj23TgrUhRadBOD8mdCmGmze
+	 g8mWOH0TglVQg==
+Subject: Re: [PATCH net-next v8 05/15] ice: rename ICE_MAX_RSS_QS_PER_VF to
+ ICE_MAX_QS_PER_VF_VCV1
 From: netdev-bot+sashiko@kernel.org
 To: przemyslaw.kitszel@intel.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -52,10 +52,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  jacob.e.keller@intel.com, jedrzej.jagielski@intel.com, anzaki@gmail.com,
  brett.creeley@amd.com, poros@redhat.com, donald.hunter@gmail.com,
  cratiu@nvidia.com
-Date: Sun, 13 Dec 2026 01:20:56 +0000
-Message-ID: <179712485622.3136.5775865715213370927@kernel.org>
-In-Reply-To: <20261211215053.87951-5-przemyslaw.kitszel@intel.com>
-References: <20261211215053.87951-5-przemyslaw.kitszel@intel.com>
+Date: Sun, 13 Dec 2026 01:20:58 +0000
+Message-ID: <179712485812.3136.12269678455113299136@kernel.org>
+In-Reply-To: <20261211215053.87951-6-przemyslaw.kitszel@intel.com>
+References: <20261211215053.87951-6-przemyslaw.kitszel@intel.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,45 +75,48 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The comment on the new field `global_lut_id` in `struct ice_vsi`
-  (drivers/net/ethernet/intel/ice/ice.h) says it is "valid when lut_type…
+- [Low] In drivers/net/ethernet/intel/ice/ice_vf_lib.h:22-23, this patch
+  adds a comment to the renamed ICE_MAX_QS_PER_VF_VCV1 that limits its…
 
 --
 
-ice: add Global RSS LUT alloc and free, set LUT type in VSI ctx
+ice: rename ICE_MAX_RSS_QS_PER_VF to ICE_MAX_QS_PER_VF_VCV1
 
-This commit adds admin queue helpers to allocate and free a Global RSS
-LUT. It also fills the RSS LUT type and the global LUT ID in the VSI
-context from the VSI for the VSI ADD and UPDATE admin queue commands.
+This patch renames ICE_MAX_RSS_QS_PER_VF to ICE_MAX_QS_PER_VF_VCV1 across
+the ice driver and keeps the value at 16. It prepares for the next patch,
+which raises the per-VF queue maximum to 256 and keeps 16 for the v1
+virtchnl opcodes.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-> index f614b9360f7bd..d28ff576a3427 100644
-> --- a/drivers/net/ethernet/intel/ice/ice.h
-> +++ b/drivers/net/ethernet/intel/ice/ice.h
-> @@ -367,6 +367,7 @@ struct ice_vsi {
->  	u8 *rss_hkey_user;	/* User configured hash keys */
->  	u8 *rss_lut_user;	/* User configured lookup table entries */
->  	u8 rss_lut_type;	/* used to configure Get/Set RSS LUT AQ call */
-> +	u8 global_lut_id;       /* valid when lut_type == GLOBAL_LUT */
-                                               ^^^^^^^^^^^^^^^^^^^^^^
+> diff --git a/drivers/net/ethernet/intel/ice/ice_vf_lib.h b/drivers/net/ethernet/intel/ice/ice_vf_lib.h
+> index fa436b3b1eac2..4959ecee0c21c 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_vf_lib.h
+> +++ b/drivers/net/ethernet/intel/ice/ice_vf_lib.h
+> @@ -19,7 +19,8 @@
+>  #define ICE_MAX_SRIOV_VFS		256
+>  
+>  /* VF resource constraints */
+> -#define ICE_MAX_RSS_QS_PER_VF	16
+> +/* for "old" virtchnl opcodes that accept up to 16 queues */
+> +#define ICE_MAX_QS_PER_VF_VCV1	16
 
 [Severity: Low]
-This isn't a bug, but the comment on global_lut_id in struct ice_vsi
-uses names that don't exist. The field next to it is rss_lut_type, and
-enum ice_lut_type has ICE_LUT_GLOBAL, not GLOBAL_LUT.
+This isn't a bug, but the new comment limits the constant to "old"
+virtchnl opcodes. At this point in the series it is still used for more
+than that.
 
-The code that reads the field in ice_set_rss_vsi_ctx() uses the real
-names:
+In struct ice_vf it still sets the size of txq_ena, rxq_ena and qs_bw[].
+In struct ice_lag it sets the second dimension of q_home[][].
 
-	if (vsi->rss_lut_type == ICE_LUT_GLOBAL)
-		global_lut_id = vsi->global_lut_id;
+It also caps the per-VF queue allocation in ice_set_per_vf_res(), and it
+sets the VF VSI rss_size in ice_vsi_set_rss_params().
 
-Could the comment say "valid when rss_lut_type == ICE_LUT_GLOBAL"
-instead? The later patches in the series don't change it.
+The value stays at 16, so nothing changes at runtime. The follow-up patch
+"ice: bump to 256qs for VF" switches all of these users to
+ICE_MAX_QS_PER_VF. After that the comment is accurate.
 
->  
->  	/* aRFS members only allocated for the PF VSI */
->  #define ICE_MAX_ARFS_LIST	1024
+Could the comment be worded more generally for this patch? Or could the
+commit message say that the users outside the opcode handlers move to
+ICE_MAX_QS_PER_VF in the next patch?
 
 [ ... ]
 
