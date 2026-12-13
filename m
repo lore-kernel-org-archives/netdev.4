@@ -1,64 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183689;
-	b=OxDWiPd5Cm5QFWPmWq3zMsYbex+ZkKL0Br1DXSfYThpClMINVZZ3QsxQDQM9UATEzLlQ
-	 MEFTKjWjV4Pj1hWUbEaTrOag43RJh2OLEbeLtDdqUcI086de2jX5RefEh4TVBVj6EG1mf
-	 REy1+7HP/LYnjo8ehvz6noTSvPJ4LdwsQpe1fdqiJHIAxQhyfjXvZg4X0H1EH165WFmVO
-	 SQvxH2+ioUZn5z9doKiJwHen+wquGDpVNvzCStp5G+YRK1ze0JHn50HTtQnfi6cYvUGe7
-	 GU1ehNTsjWUxAUBgrBP3RhVxcZCvepiMoS4LOSgc0wn28vrtJR1nY6WgoxD1jOTSd/Q==
+	t=1797183896;
+	b=geGZJRvzQtBCQ3qDHIoy54VuozFYqev5so+wjBOb1ojEJC4daUeIpqQ2qbDH3XhZpn/J
+	 ui3yQzShgoABapWd9ydz5TDR1CDfk5XL3RsuakEfV64isH0E7x7pKBZ38TTZkdDfp0/yz
+	 LOOut1v6fz6D3nY0qiCIwX2PVAZ1YrU1UP86umT1QGmuRYrHCBtIxR+Oxr4jmeWUfs+LO
+	 qBwWeyw8S5BvfOnJFXiYl4FkfcPOuiNNrF/9McU+4dhfMukoDFTMIJ8SqezDgNI5/IwK3
+	 PN8KsSpPlvZn4nI1iMGa6OQT39Dx2M/YqqfOUQxUftDvNs5MzUAgipZJLaAMxIrYiSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183689;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
-	b=xL7WOys8gIVlNFSXWKMtxnVErTbIJWZxYZm7H0vMS8WjLtJJPq1IFcDQg1Svoj1iHaE4
-	 lUNyh1IYoWnLSWRobzNhwbaZOl8dmserIyIYJizm3oOLVCdolSa4ftaFu3sq5OP2D1FNe
-	 89Z/lB1yk3a2TYOJKjM/u3gw6LCqoxx8odPS8k+NUPB/LQzbgwvWmn5BbgdKpn+uXOGs0
-	 8mCfQF+hYk6rXFFSV5dhqRtW8kyb8sx79YixMV4MnZBG47i3iKxFrw9s+7uHAHH3LoZGV
-	 aNb9WpvE+itT1kKJesQhi561RRb+zRBfedaOSK68R4Qu4F7xugaFSGd5Ze5iMsvhyPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183896;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tJFKdxsfXHP/HRgWShOdVAYLEjIEdDLxtJAPLopc5/U=;
+	b=Rvoi8EksyAfFtygyR7UEQIU6RnNuhvj0XQ8O7b7CV94LTIZjIWtIJyY3HFEIngaBZT7q
+	 U69Oy8M5uBWbp4QSy1a/6t6f4zvLQbDPPwHVimhRTgzWktYUJ6wxaXKonLpF551uBGv4r
+	 NtOD0O9T5/Y8pK40lALAwb5cf3dwkmZAExcpQcuNdW+cD8b1s+qJRfHWv4fgfCBtRsCx9
+	 p8UjbTBWBH9DurjFXf7egBkPpvOG+GbfMnGrKOT0sYQ2LgsKgecqtpGwhFFQpl5/h18dH
+	 0HHzQi2CNwv1TxbM2++xMhyOnWCinvaw8nCFAepg+l9YozDGFkTkVyYxIxKrcJGaWsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bx9KjOBS;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FCB606A32C;
-	Sun, 13 Dec 2026 17:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73ECD606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 17:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73ECD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8001F01568;
-	Sun, 13 Dec 2026 17:41:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183689;
-	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JR6qoVsUBAcXPmb/UfRUTdfz1M9rRdV+7Vsu736YQExx/g2kGYvLtEivDXlmHeEgC
-	 wwcNh4Odb0ve/2Y7rr+jxkIs3RrpnjwEV5Lr3JiWjNOB5LSwwm70M+y5xMXMwHUsVi
-	 5ad7d3bvahLxmernBxqoxu8SNKL63BHaSlZsE3b9b7uFY5Pfbkbtqho8N+Ph5zCCmv
-	 tc4w2XNvQET9RKEj5XB7yB+42G3Ftq2hx5VgS9dlSmUZ5B3lYFDOf6HztF9aLLjuvu
-	 VG5WpDV+qXPwmF9C/VwWfOuaH88cSKZbIh/TBLgIT7srLxP4+Ybd8KKfJMDZmPiuAw
-	 oVEEY3IsJT9xw==
-Subject: Re: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
-From: netdev-bot+sashiko@kernel.org
-To: acassen@corp.free.fr
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 13 Dec 2026 17:41:27 +0000
-Message-ID: <179718368764.3136.5876449174719238814@kernel.org>
-In-Reply-To: <20261209160921.274900-7-acassen@corp.free.fr>
-References: <20261209160921.274900-7-acassen@corp.free.fr>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bx9KjOBS
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f037bc348dso20897385ad.0
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 09:44:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797183894; x=1797788694; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tJFKdxsfXHP/HRgWShOdVAYLEjIEdDLxtJAPLopc5/U=;
+        b=bx9KjOBStl1YcjDqAC1CETBsajrn5tt3L9SPcAxnhCEEv/xdmfn9IhyIDI+kxj7111
+         uIV2t0PFudexm/XXxmbZALXas8kVS1gACaXke8xMl4CoJMRtQ2HM9U8/Bdt2RdcQCtxc
+         0ERi2JYIrJ/S5HvmGOToYzMUEADv64J5TGhIcPSqUrxo0R4E5lJZhFlAxc23BCX61bQ/
+         F5vhHT6/bLhBpweUR7Oylz/mFGPWFRYAhshG/69gPjUmBVWa2/w69iymE9mm2NFqrTox
+         flb2dUPEqYyF0xMc6iFzVCVZLyjDbBqP1+rZpDG0ZValBsLnztNHKSerUvKZFDiXpBYE
+         TTEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797183894; x=1797788694;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tJFKdxsfXHP/HRgWShOdVAYLEjIEdDLxtJAPLopc5/U=;
+        b=p+TVh+iBd3tRCnAq9TGi3r6jaLmjPd6JdC04yK3Vu6Jgs49+aCgWupiMPbp/FnrK0p
+         qNVyjSOfFras3llTBP5NCJXmTzNnoH2FZShviYyg7iZXG8Zx4ZW5HWI+M1ig5nzlfqWI
+         jnyxohs5fbuE9PoKvfoMjnfILfU69m6Ke6C2La9b4H+0Je3haMZplgYi/l2oHO+duVBI
+         x1lJmns0mg28vnyuH0XVnqM0992sI5aPbex8ZCqpSWn2kFy8fWvvmbHIbE9KRbK7q4d/
+         wZIXpUF4mVN9J0Tm6fi1FiCtgv6W2K4XjClEyWXbXoGEz6lM/7Y49Dohbcr+8hWvcKmV
+         6n5A==
+X-Gm-Message-State: AB4q+uGT+m+6+Uu4z/F4FFc57fCYNY441d0/RSjgURzYAzAH76ul3LZm
+	ylJd3dK6fI5aE0G4c6Fe3PS3fPbQ8Ev08dj+ni7Nm/kjLQ86oOJkX/N+4ZTGpNVIe3A97OL85Y1
+	NtWio
+X-Gm-Gg: AZFdTZcPqVHI38h73QOMoUcaSjcH3949+mvCB6H6zsyRTuDLlrF+uXOfJNZpHzFmKEz
+	pqTbZfepgG5ZGiRE+cMMMH0FvkhILB7bgurpcpZ18f9xFsy/C699OSP6J+0syCdouzR6w+39qcy
+	+8Ba7CBMfM28BqgEjC79dzItM/m6mxbVBMNghV9jJByEIfz6tiZwLB3+FRcKyn93fSKmM/3+epe
+	BBNOyBLJXFf4qjxOSnOBWiG9jZHtF4ibvqY3MmTw2pjiBSjI4TxrBfhEgF+SjqiQNpn9xQ0dACa
+	8nFNFlV9Wk/1kSWuONhg7SsiwPcvJPTIMV/FL+yyWvjxDgERLZGaSPsVLSjwmn/OFUVjqRF539J
+	F6vXZNd3bgDaUEKQfGcl8d7yTkxrhQ5ZSEeLBIFubp8H2prNy10rhDyI/KquHSgVaUlMObWegTI
+	vbImHdhcyE4TPEVmRXGnjcYP29jEaR6KQbeP0mwQbowxuL2+r8gXpxYf1OsXN2Wmc5R5pZjUdp5
+	dFhp0joTtaAfcgD2wbOU4zlNqcODbZe6wwS3OOPbUr1vYLHdjea02/nbUy60qeEFneY5vdVe79/
+	gH+HNa0ijHORwpd0fjcqNW9eJvXRise9SArJMtv3LSlS3oolZalxJbwtAW3FW2A5Lfic
+X-Received: by 2002:a17:90b:394d:b0:3b4:1336:4f6b with SMTP id 98e67ed59e1d1-3b8e063abf8mr3453760a91.33.1797183894212;
+        Sun, 13 Dec 2026 09:44:54 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b3edsm12419591a91.7.2026.12.13.09.44.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 09:44:53 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2] ip xfrm: do not send uninitialized stack in deleteall
+Date: Sun, 13 Dec 2026 09:44:29 -0800
+Message-ID: <20261213174448.577546-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,129 +93,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Both deleteall callbacks build each delete request in an uninitialized
+stack buffer and assign the fields one at a time. nlmsg_pid and the
+tail padding of xfrm_usersa_id and xfrm_userpolicy_id are never
+written, so those bytes go on the wire. The kernel ignores them, but
+an nlmon device in the namespace sees them.
 
-Low priority / nit picks for your consideration:
+Zero the header and id before filling them in. The padding zeroing in
+addattr_l() does not cover this: both attributes here are already
+RTA aligned, so it has nothing to clear.
 
-- [Low] The new section in Documentation/networking/tc-queue-filters.rst
-  (lines 39-51) is in a driver-neutral document, but it presents GTP-U…
-- [Low] The closing caveat in Documentation/networking/tc-queue-
-  filters.rst (lines 53-54) reads 'Reducing the number of channels below…
-- [Low] docs: networking: off-by-one channel count wording for 0-based RX
-  queues
+Reported-by: Anthropic OSS scanner (ANT-2026-T16LIA0S)
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ ip/xfrm_policy.c | 1 +
+ ip/xfrm_state.c  | 1 +
+ 2 files changed, 2 insertions(+)
 
---
-
-docs: networking: describe GTP-U TEID partitioning in TC queue filtering
-
-This adds a section to tc-queue-filters.rst on GTP-U TEID partitioning.
-A flower filter with a masked gtpu_teid key and an skbedit queue_mapping
-action steers blocks of sessions to RX queues. The section also notes the
-UDP port 2152 requirement and says mlx5 drops such a filter's traffic
-while the channel count is below its queue.
-
-> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
-> index 6b417092276f6..c664dda417546 100644
-> --- a/Documentation/networking/tc-queue-filters.rst
-> +++ b/Documentation/networking/tc-queue-filters.rst
-> @@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
->     devices, TC filter directing traffic to a queue have higher
->     priority over flow director filter assigning a queue. The hash
->     filter has lowest priority.
-> +
-> +GTP-U TEID partitioning splits the TEID space into blocks. One filter with
-> +a mask on gtpu_teid steers a block to its own queue. This helps with
-> +traffic that RSS cannot spread because its hashed fields barely vary, such
-> +as GTP-U tunnels between a few endpoints. The user plane of a mobile
-> +network can then place a session on a queue by allocating its TEID from
-> +the block of that queue::
-> +
-> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
-> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-> +      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
-> +      action skbedit queue_mapping 1 skip_sw
-
-[Severity: Low]
-Should this section say which hardware the example works on?
-
-The document is driver neutral, and it already names Intel E810 for
-skbedit queue_mapping offload. ice, hns3 and octeontx2 also offload
-queue_mapping. As far as I can tell, though, only mlx5 handles
-FLOW_DISSECTOR_KEY_GTPU in this tree. The filter and the action are both
-skip_sw, so a user of one of those other drivers who copies this command
-gets an "Unsupported key used" rejection.
-
-On mlx5 there are two more limits in __parse_cls_flower() in
-drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:
-
-	if (mlx5e_is_eswitch_flow(flow)) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Matching on GTP-U TEID is only supported in NIC flows");
-	...
-	if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
-	      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Matching on GTP-U TEID is not supported");
-
-The commit "net/mlx5e: TC, match the GTP-U TEID in NIC flows" states both
-limits: "Only NIC flows take the key" and "GTP-U needs flex parser profile
-3".
-
-Could the document mention them too? As written, users in switchdev mode
-or without flex parser profile 3 get errors the document doesn't explain.
-
-> +
-> +The gtpu_teid key requires UDP destination port 2152.
-> +
-> +Reducing the number of channels below the queue of a filter drops the
-> +traffic of that filter on mlx5 devices until the channel returns.
-
-[Severity: Low]
-Isn't this off by one?
-
-The sentence compares a channel count with a queue index. Channel counts
-start at 1, but the queue given to skbedit queue_mapping is a 0-based
-index. The mlx5 offload already treats it that way:
-tc_act_can_offload_rx_queue() rejects a rule when act->rx_queue >=
-channels.params.num_channels.
-
-The same boundary applies on a channel change. If the count drops,
-mlx5e_rx_res_channels_deactivate() points the direct RQTs at
-res->drop_rqn. mlx5e_rx_res_channels_activate() then reactivates only
-indices ix < nch. The direct RQT for ix == nch stays on the drop RQ.
-
-Take the example just above, with queue_mapping 1. Setting the channel
-count to 1 leaves only queue 0 active, so the filter's traffic is
-dropped. Read literally, "below the queue of a filter" means going to 0
-channels, and mlx5e_ethtool_set_channels() refuses that with -EINVAL.
-So the documented trigger can't happen for the documented example,
-while the case that does drop traffic isn't covered. A reader could
-reduce to 1 channel expecting queue 1 to keep working.
-
-Could this say "to or below the queue index of a filter" instead? Or
-more simply, "so that the queue of a filter no longer exists"?
-
-[Severity: Low]
-Is this caveat really specific to GTP-U filters?
-
-The commit message calls it "what happens to such a filter when its queue
-goes away", and it sits right after the GTP-U paragraph. But the behaviour
-seems to come from the mlx5 skbedit queue_mapping offload in "net/mlx5e:
-TC, offload RX queue mapping in NIC flows". There, the direct RQT of an
-inactive channel points to the drop RQ, and nothing tracks the queues of
-TC rules.
-
-That would make it apply to every mlx5 RX queue_mapping rule, whatever the
-rule matches on. Would it fit better under item 2 ("TC filter with action
-skbedit queue_mapping $rx_qid selects a receive queue")?
-
-That commit also describes a second case: "A channel change racing with
-the range check of a new rule has the same result." Should that case be
-documented here too? ethtool -L is not refused when TC rules exist, so the
-traffic loss is silent in both cases.
-
+diff --git a/ip/xfrm_policy.c b/ip/xfrm_policy.c
+index ce869b4a..acdf0aa4 100644
+--- a/ip/xfrm_policy.c
++++ b/ip/xfrm_policy.c
+@@ -774,6 +774,7 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void *arg)
+ 		return 0;
+ 
+ 	new_n = (struct nlmsghdr *)(xb->buf + xb->offset);
++	memset(new_n, 0, NLMSG_LENGTH(sizeof(*xpid)));
+ 	new_n->nlmsg_len = NLMSG_LENGTH(sizeof(*xpid));
+ 	new_n->nlmsg_flags = NLM_F_REQUEST;
+ 	new_n->nlmsg_type = XFRM_MSG_DELPOLICY;
+diff --git a/ip/xfrm_state.c b/ip/xfrm_state.c
+index 7befaeb4..fee6eaf9 100644
+--- a/ip/xfrm_state.c
++++ b/ip/xfrm_state.c
+@@ -1186,6 +1186,7 @@ static int xfrm_state_keep(struct nlmsghdr *n, void *arg)
+ 		return 0;
+ 
+ 	new_n = (struct nlmsghdr *)(xb->buf + xb->offset);
++	memset(new_n, 0, NLMSG_LENGTH(sizeof(*xsid)));
+ 	new_n->nlmsg_len = NLMSG_LENGTH(sizeof(*xsid));
+ 	new_n->nlmsg_flags = NLM_F_REQUEST;
+ 	new_n->nlmsg_type = XFRM_MSG_DELSA;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
+2.53.0
+
