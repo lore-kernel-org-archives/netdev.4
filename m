@@ -1,64 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153563;
-	b=yuD4Tgiw9f3HdvDY59E1Ao5SMc0/c+We/FGNpnq1k2o0He/Hgzwph2ihZYEGW7dR8L3H
-	 DRnbV4ZvTi9l3aThgosoOW7M26Rnd1jOEgS4lIuIpuz9qcTGBIn1b5YzfW3hO4OESTuvd
-	 rlcmB/wbdnWXqAn3Fhx2aMykyJnFJzR42ji6fscUIyRDAejht4V8GKf3ubq+rghKvRqhU
-	 DeFzdGT6XIoRzsv9AGjtRFv7einJBTkCLj+/9aqLm2W+J5xIEWkHw5ay4/M49NakA5IKx
-	 ku9yy+S4663MhoRfo4aSnm3U5OvZn1M8AoHJvGl0mODPtlX+yfgh9MxdrVhDUTDd0eA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153563;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=f3rxbjbNE/mrqchYXKLV0H/H0/jvgbm3cRGwHTvfiLw=;
-	b=FY4/HkPrHl+S+vZmz9F8+qXqusZ27R2JhmqB1+g9o+xYr5jj04ZjF7TaIfwsNlrlHR6F
-	 9IsjuYyApdHEzbBDn/cFVNWPZYUxj6eko9HzbihO8kcfS72tQZHWs+leupoiJI4qMTIif
-	 ibRoi61er8X3vTc1V2V/zc3KTaIrjlUkHxJoL5jI6bFkbcNkDEVXoqsi/lYj8HESPbtPU
-	 EM6feMGdmY+1AoV9BiccaKUxmTE6seqMdfazj5XeCqNCMWyJSABFeX9qL80ZAozBJWaHj
-	 rR47l4PDe0jC/eLn9WLT6zZjua93PbBoTlMBpof73ZHe0fxzvUh/x31BKXP1yyiWQaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CII5Rqyi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797153726;
+	b=c4DaRQEl//JeyiCbSlNNBM4DmosPC3+cHurd7PL6HDBtPtr67Phue+J5IkTOJue/ezBH
+	 mhk1Lw2lnuOpOa8Z67We4FQvbjmpz4YTevDAgGXYoePlcnXVnccMlB7N+H2tmF5xRtGwj
+	 10ZZXoM3HSzo0BTxVUK+vaFI9baKjEx1iz0vI7m1YkjrjlwsV2K6Qee4+Q+IXVOXjBrxb
+	 LgLi+VDHGodAFFa2oIcSisv/d6AVgUGAmTpfyzQS4G7hZp/fPKW/0e6sD3h0inzv6b8zu
+	 NnimNYR8iRfpv+y9BB5pr0pAGnTT8h8dEwiGFe4jNK1BMA1YMpgXw1rM1H+3j82l06g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153726;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dkU3TdzeoPSVwd8zxXIFQwU5HJtoUZl8z+/30sjWRbI=;
+	b=0vKynfMggzvxrZFOPeRjFNXda08KS0oUGNlsiGMJ1jELdv5KeE76OTNvLAnswbbjuIEP
+	 0oer1SHszS9DGBTJGkf9pRKsC8FrydqinjiC6SpklTaaQow2JTH90EtXyY9NOX6cJ9UX/
+	 PLMX4Dwrtyr9gxiRJuFkcDhIbNt0Wvym7MhI+w8aVQAz67PkRlz/EWaWD49inQLuK7Uk3
+	 eYDX+QqwdlcLs7IthGWz5q6RLQFygONNo4ZdeQhqewuL9BHrFgoEmJj/cvh5T7kPzaIVR
+	 y/t1969eQTIt+YZfX/jy9+3bLnJrO4M0ZEmWFECP7izZ5s69FoE7GyFt3T8T3B48BOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UrQGmYT0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.70
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012070.outbound.protection.outlook.com [52.101.48.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4607606A327;
-	Sun, 13 Dec 2026 09:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AC0606A31D;
+	Sun, 13 Dec 2026 09:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AC0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CII5Rqyi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD8C1F01563;
-	Sun, 13 Dec 2026 09:19:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153562;
-	bh=f3rxbjbNE/mrqchYXKLV0H/H0/jvgbm3cRGwHTvfiLw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CII5RqyiFSaplb8CVpXfUeD0eeE52Wb3SKTKYZ/IBy3uIBrVmp4Sr66P3wEiLIiU1
-	 KScDEHmYFKQ0/NRGhlHhzB4w2MdFEkoryKX2yyhhK9a3Ny6XqNCKb/WWdQWptBY5KN
-	 1H5G3lnudK5+TOerEn9O0TO7LLCn+4oa9pwiiX9loPlgUH7HnHMcDkWYT4FW7Plpn9
-	 9O7Cm3abrS9TOqjSmIopJIWsDRh4xUSOtjOOC9yUVQKob8ereiX2PNG/gWHAX8+nPy
-	 kIae8N9J3ImtIQ8QIfh8NBV4L+qtI51niKBVJBFyVhUHzDfsZhRq0AsrLxANly9BCK
-	 waSU4TPjspL4A==
-Subject: Re: [PATCH net-next v3 2/2] net: ethernet: broadcom: Add BCMBCA
- SYSTEMPORT driver
-From: netdev-bot+sashiko@kernel.org
-To: wafgo01@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, hjf3108@gmail.com, william.zhang@broadcom.com,
- anand.gore@broadcom.com, kursad.oney@broadcom.com, rafal@milecki.pl,
- linux@armlinux.org.uk, bcm-kernel-feedback-list@broadcom.com,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 09:19:20 +0000
-Message-ID: <179715356076.3136.10012902930470497330@kernel.org>
-In-Reply-To: <20261209080642.24787-3-wafgo01@gmail.com>
-References: <20261209080642.24787-3-wafgo01@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UrQGmYT0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qKg515u7KMcHNfexmtDBhBkZS42NvcyL7pzgq0LcqMKLhpaIRB+eeupW1LbydBqJDHFilD3Gy3oA5Qv2jCzwuWvhqw6JB++lHOuZ61pFXl8s2UyJ1Ih86CINs11MfpZeVrEs2cidshim83bfOgUqx4szrHLc9hy80GKjLa4LYwM1SuYXpLQcVPiW8CDcC45gcHw0yeJYK/fmwVAdy2zLVlgjEkZYaJjrD5bd0VDq82ncEg0xJZMLJjhbdZUCa+Wmc/6T79Ar/ivWH0to2YWJm2AFslNqIT8kLWUviGZWNl5HrnWSk7D+xH9MRrlELA+t8GlrU+qvRcEHWbfE/Xo3fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dkU3TdzeoPSVwd8zxXIFQwU5HJtoUZl8z+/30sjWRbI=;
+ b=zPZuSQ/7/bv8PgXArwD9OZv+S2GR+OtNVbM5N3bcY6VSD2X9HhVoyQlUi/zK05sbgXfMmt0XKdIv84N3saMxqZBurxji8/Rx/akRZMxYfBtmq8CXfXNuVFkQlZ9M0SpndVWjlkkdsbigObwR4fV5/DcU2Z/XLKlldlK6Ai1N8NzCjpj+hGHWQqGfxezKmOGQXEu1Lx03si9xd3m0MOKe0PSd0CB7SNRUc1VB/5TKiHYHpSOhl9Xcof8jAMBj2BvewgkwXVH5HeOZEojBaT8V42zWNekDjQNHWXtwafrTBMM8ZLdpXtTafA4PW+Ns2S2px4ZMuNpcVpis7IJh/LCozg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.233) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dkU3TdzeoPSVwd8zxXIFQwU5HJtoUZl8z+/30sjWRbI=;
+ b=UrQGmYT0edgNBQrtxQMI+PDv9dvOCi6dvrdAhmXHlSgcHEX1lhEqNBSo4mcWtsGWtuzI+2y8XiOeV7x8yh+aBlWbLqg15nYsxTAETsLE4qolpRLRlp5Zq0BSOxdKkV07qATyNyVaawDHvZWXkPKiJtKq1Zees3ieVpz74f2maTUxB3ysfhyU2/RBfmBkcPwJgBT1F3NWvYd6AigJP42cClbccpI2nGBj82NYqzjUfqCoR5Hzf4WN+HIE882XbVibQqeffjui3+BZevDCNg6alBoLVMF+zHHyCixmxcFOAy8itDsdTLKabNZTYOUM4Cuks0xhF83MUAnfX+cwwUrnqw==
+Received: from MW4PR03CA0023.namprd03.prod.outlook.com (2603:10b6:303:8f::28)
+ by IA4PR12MB9810.namprd12.prod.outlook.com (2603:10b6:208:551::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 09:22:01 +0000
+Received: from MWH0EPF000D894F.namprd05.prod.outlook.com
+ (2603:10b6:303:8f:cafe::58) by MW4PR03CA0023.outlook.office365.com
+ (2603:10b6:303:8f::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Sun,
+ 13 Dec 2026 09:22:00 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.233) by
+ MWH0EPF000D894F.mail.protection.outlook.com (10.167.249.215) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 09:22:00 +0000
+Received: from drhqmail202.nvidia.com (10.126.190.181) by mail.nvidia.com
+ (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
+ 2026 01:21:38 -0800
+Received: from drhqmail202.nvidia.com (10.126.190.181) by
+ drhqmail202.nvidia.com (10.126.190.181) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 13 Dec 2026 01:21:37 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
+ (10.126.190.181) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
+ Transport; Sun, 13 Dec 2026 01:21:33 -0800
+From: Tariq Toukan <tariqt@nvidia.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+CC: Ben Ben-Ishay <benishay@nvidia.com>, Dragos Tatulea <dtatulea@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>, Khalid Manaa <khalidm@nvidia.com>, "Leon
+ Romanovsky" <leon@kernel.org>, <linux-rdma@vger.kernel.org>, Mark Bloch
+	<mbloch@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan
+	<tariqt@nvidia.com>
+Subject: [PATCH net] net/mlx5e: SHAMPO, Reset gso_size of packets the flow dissector rejects
+Date: Sun, 13 Dec 2026 11:21:25 +0200
+Message-ID: <20261213092125.3923433-1-tariqt@nvidia.com>
+X-Mailer: git-send-email 2.44.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,425 +118,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 12 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 5 · Low: 6
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] sysport_dma_stop() in
-  drivers/net/ethernet/broadcom/bcmbca_sysport.c detects an RDMA or TDMA…
-- [Medium] sysport_hw_init() sets PM_CNTL_EEE_EN | PM_CNTL_TX_PM_EN |
-  PM_CNTL_RX_PM_EN in TOPCTRL_PM_CNTL on every ifup, whatever the…
-- [Medium] The platform driver bcmbca_sysport_driver has no .shutdown
-  callback.
-- [Medium] sysport_stop() calls netif_stop_queue() before
-  napi_disable(&priv->tx_napi).
-- [Medium] net: bcmbca_sysport: stale rx_ring status kept on RX alloc
-  failure
-- [Medium] net: bcmbca_sysport: relaxed RDMA_PINDEX read paired with
-  dma_rmb()
-- [Low] In sysport_rx_poll(), skb_reserve(skb, NET_SKB_PAD + RSB_LEN)
-  puts the Ethernet header at a cacheline-aligned offset (NET_SKB_PAD is…
-- [Low] sysport_hw_init() sets RXCHK_EN | RXCHK_SKIP_FCS in
-  RXCHK_CONTROL.
-- [Low] The driver relies on RX_BUF_SIZE (2048) being the hardware reset
-  value of the RDMA packet-buffer-size register ('RDMA_PKTBUF_SIZE reset…
-- [Low] (Baseline: defensive hardening, not a demonstrated bug.)
-  sysport_tx_poll() uses hw_cons = le16_to_cpu(READ_ONCE(priv->csb[0]))…
-- [Low] (Baseline: defensive hardening, not a demonstrated bug.)
-  sysport_rx_poll() uses lower_16_bits(RDMA_PINDEX(0)) as the producer…
-- [Low] net: broadcom: Kconfig references non-existent BCMSYSPORT symbol
-
---
-
-net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
-
-This adds a new driver for the SYSTEMPORT Ethernet controller in BCM47622
-family SoCs. The DMA engine uses DDR descriptor rings, puts a 32 byte status
-block in front of each RX frame, and writes TX completions to memory. Only
-one RX queue and one TX ring are supported.
-
-> diff --git a/drivers/net/ethernet/broadcom/bcmbca_sysport.c b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-> new file mode 100644
-> index 0000000000000..04b0a4b9d7506
-> --- /dev/null
-> +++ b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-> @@ -0,0 +1,1185 @@
-
-[ ... ]
-
-> +#define RX_BUF_SIZE			2048	/* RDMA_PKTBUF_SIZE reset value */
-> +#define RX_BUF_ALLOC			(NET_SKB_PAD + RX_BUF_SIZE + \
-> +					 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
-
-[Severity: Low]
-Is it safe to rely on the reset value of the RDMA packet buffer size? The
-driver never programs it, and the probe path notes that CFE runs this RDMA
-before Linux does.
-
-In sysport_hw_init(), the RDMA_CONTROL update only clears RDMA_EN and
-RDMA_RING_CFG:
-
-	sysport_rmw(priv, RDMA_CONTROL, RDMA_EN | RDMA_RING_CFG,
-		    RDMA_RING_CFG_DDR_DESC);
-
-Any other RDMA_CONTROL fields that firmware left set are kept.
-
-Each RX frag is mapped for exactly RX_BUF_SIZE bytes at buf + NET_SKB_PAD,
-and skb_shared_info sits right after the mapping. If firmware left a
-non-zero buffer data offset, could RDMA write past the mapping, and would
-the RSB then be parsed from the wrong place? If it left a smaller buffer
-size, frames below max_mtu would be split and dropped.
-
-Would it be safer to program the buffer size, and any offset field,
-explicitly?
-
-[ ... ]
-
-> +static int sysport_rx_poll(struct napi_struct *napi, int budget)
-> +{
-
-[ ... ]
-
-> +	val = sysport_readl(priv, RDMA_PINDEX(0));
-> +	dma_rmb();
-> +	pindex = lower_16_bits(val);
-> +	missed = upper_16_bits(val);
-> +
-> +	while (done < budget && priv->rx_cons != pindex) {
-
-[Severity: Medium]
-Does this order the producer index read against the RX buffer reads
-that follow? sysport_readl() is readl_relaxed(), and
-Documentation/memory-barriers.txt states that the dma_*() barriers do
-not provide any ordering guarantees for MMIO accesses. The documented
-way to make a device register read complete before the CPU reads the
-DMA buffer it describes is the non-relaxed readl(). That includes the
-read barrier after the load.
-
-After this read, the loop reads the RSB status word at
-buf + NET_SKB_PAD and builds the skb over the frame data. On
-non-coherent ARMv7 the cache maintenance in dma_unmap_single() may
-hide the problem. With coherent DMA, though, the CPU could observe the
-new PINDEX and still read old RSB or frame contents.
-
-The driver already uses readl() in intrl2_ack_sync() where ordering
-matters. Could this use readl(priv->base + RDMA_PINDEX(0)) and drop
-the dma_rmb()?
-
-[Severity: Low]
-This is more hardening than a demonstrated bug. Should pindex be checked
-against ring occupancy here, for example
-(u16)(pindex - priv->rx_cons) <= RX_RING_SIZE?
-
-sysport_hw_init() resets rx_cons and RDMA_CINDEX to 0 because it assumes
-the TOPCTRL flush cleared PINDEX. If the hardware ever reported a producer
-index beyond the slots it had filled, this loop would parse unwritten page
-frags as RSB plus frame. A stale word that happened to pass the SOP/EOP,
-error and length checks would then pass old kernel memory up the stack.
-
-[ ... ]
-
-> +		skb = napi_build_skb(buf, RX_BUF_ALLOC);
-> +		if (!skb) {
-> +			dropped++;
-> +			skb_free_frag(buf);
-> +			goto next;
-> +		}
-> +		skb_reserve(skb, NET_SKB_PAD + RSB_LEN);
-
-[Severity: Medium]
-When sysport_rx_alloc() fails, this path hands the old descriptor back
-to RDMA through the RDMA_CINDEX(0) write at the end of the poll. But
-priv->rx_ring[idx].status is left untouched. The normal refill path
-goes through sysport_rx_post(), which rewrites addr and clears status
-before the slot goes back to hardware.
-
-The comment above RSB_LEN says RSB word 0 is a copy of the RX
-descriptor status, with the same layout as TX descriptor word 1. If
-RDMA writes the completion length and the SOP/EOP/error flags back into
-the descriptor, the recycled slot still carries the previous frame's
-completion status when RDMA fetches it again.
-
-Does RDMA ignore the status word of a posted descriptor? Or could it
-treat the slot as already completed? Could it also take the stale low
-bits as part of the buffer address and DMA into the wrong place? In the
-TX layout those are the upper DMA address bits [7:0].
-
-Would it be safer to clear priv->rx_ring[idx].status on this path as
-well, for example by reposting the old buffer with sysport_rx_post()?
-
-[Severity: Low]
-Does this leave the IP header misaligned? With a NET_SKB_PAD of 64 plus the
-32 byte RSB, the Ethernet header starts at offset 96. The IP header then
-starts at 110, which is 2 mod 4.
-
-sysport_hw_init() only sets the RSB mode and RBUF_BAD_PKT_DISCARD in
-RBUF_CONTROL, and no NET_IP_ALIGN pad is added. bcmsysport handles this in
-its RBUF setup:
-
-	reg |= RBUF_4B_ALGN | RBUF_RSB_EN;
-
-Does this RBUF have an equivalent option? On the Cortex-A7 targets, would
-IP/TCP header accesses otherwise hit alignment fixups for every received
-frame?
-
-[ ... ]
-
-> +static int sysport_tx_poll(struct napi_struct *napi, int budget)
-> +{
-> +	struct bcmbca_sysport *priv = container_of(napi, struct bcmbca_sysport, tx_napi);
-> +	struct net_device *ndev = priv->ndev;
-> +	unsigned int pkts = 0, bytes = 0;
-> +	u16 hw_cons, cons = priv->tx_cons;
-> +
-> +	hw_cons = le16_to_cpu(READ_ONCE(priv->csb[0]));
-> +	dma_rmb();
-> +
-> +	while (cons != hw_cons) {
-
-[Severity: Low]
-This is also hardening rather than a demonstrated bug. Should hw_cons be
-bounded by priv->tx_prod?
-
-Suppose the CSB ever held a value outside the outstanding window. The loop
-would then:
-
-- call dma_unmap_single() on slots with stale slot->dma/len
-- pass bogus counts to netif_txq_completed_wake(), and dql_completed() has
-  a BUG_ON
-- move tx_cons past tx_prod, so sysport_tx_avail() underflows
-
-[ ... ]
-
-> +static int sysport_dma_stop(struct bcmbca_sysport *priv)
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	sysport_rmw(priv, RDMA_CONTROL, RDMA_EN, 0);
-> +	sysport_rmw(priv, TDMA_CONTROL, TDMA_EN, 0);
-> +
-> +	ret = readl_poll_timeout(priv->base + RDMA_STATUS, val,
-> +				 val & RDMA_DISABLED, 10, 10000);
-> +	if (ret)
-> +		dev_warn(priv->dev, "RDMA did not stop: %08x\n", val);
-> +
-> +	ret = readl_poll_timeout(priv->base + TDMA_STATUS, val,
-> +				 val & TDMA_DISABLED, 10, 10000);
-> +	if (ret)
-> +		dev_warn(priv->dev, "TDMA did not stop: %08x\n", val);
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-What happens to the rings when one of these polls times out? Both timeouts
-only warn, the TDMA poll overwrites ret from the RDMA poll, and the function
-always returns 0.
-
-sysport_stop() then frees everything unconditionally:
-
-	sysport_umac_reset(priv);
-	sysport_dma_stop(priv);
-	sysport_free_rings(priv);
-
-sysport_free_rings() unmaps and frees every RX frag, frees pending TX skbs,
-and dma_free_coherent()s the RX/TX rings and the CSB. The
-RDMA_DDR_DESC_RING_START_*, TDMA_DDR_DESC_RING_START_* and TDMA_CSB_ADDR_*
-registers are never cleared, so they still point at that memory.
-
-The comment in sysport_stop() says a pause frame can stall TDMA. If an
-engine did not stop, can RDMA keep writing received frames into pages that
-are back in the allocator? Can TDMA keep writing the consumer index into the
-freed CSB?
-
-The sysport_open() unwind uses the same stop-then-free order:
-
-	err_dma:
-		sysport_dma_stop(priv);
-	err_rings:
-		sysport_free_rings(priv);
-
-So do the start-failure paths in sysport_hw_init().
-
-bcm_sysport_stop() in bcmsysport.c returns early and leaves the rings in
-place:
-
-	ret = tdma_enable_set(priv, 0);
-	if (ret) {
-		netdev_err(dev, "timeout disabling TDMA\n");
-		return ret;
-	}
-
-Should sysport_dma_stop() return the error, and should its callers skip
-freeing the DMA memory while the engines are still running?
-
-[ ... ]
-
-> +static int sysport_hw_init(struct bcmbca_sysport *priv)
-> +{
-
-[ ... ]
-
-> +	/* RX/TX are enabled in mac_link_up */
-> +	spin_lock_bh(&priv->cmd_lock);
-> +	umac_writel(priv, 0, UMAC_CMD);
-> +	spin_unlock_bh(&priv->cmd_lock);
-
-[ ... ]
-
-> +	/* do not drop frames with errors in the LLC/SNAP or PPPoE header */
-> +	sysport_rmw(priv, RXCHK_CONTROL,
-> +		    RXCHK_LLCSNAP_HDR_ERR_ACT | RXCHK_PPPOE_HDR_ERR_ACT,
-> +		    RXCHK_EN | RXCHK_SKIP_FCS);
-
-[Severity: Low]
-Is RXCHK_SKIP_FCS correct here? UMAC_CMD is written as 0 just above, so
-CMD_CRC_FWD stays clear and the UniMAC strips the FCS. That matches the
-"no FCS" comments in sysport_rx_poll().
-
-bcm_sysport_set_rx_csum() only sets this bit when the CRC is forwarded:
-
-	/* If UniMAC forwards CRC, we need to skip over it to get
-	 * a valid CHK bit to be set in the per-packet status word
-	 */
-	if (priv->rx_chk_en && priv->crc_fwd)
-		reg |= RXCHK_SKIP_FCS;
-
-With the FCS already stripped, would RXCHK treat the last 4 payload bytes as
-the FCS and report the wrong checker status in the RSB?
-
-[ ... ]
-
-> +	/* vendor clock divider setting */
-> +	sysport_rmw(priv, TOPCTRL_MISC_CNTL, MISC_CNTL_CLK_DIV,
-> +		    FIELD_PREP(MISC_CNTL_CLK_DIV, MISC_CNTL_CLK_DIV_VENDOR));
-> +	sysport_rmw(priv, TOPCTRL_PM_CNTL, 0,
-> +		    PM_CNTL_EEE_EN | PM_CNTL_TX_PM_EN | PM_CNTL_RX_PM_EN);
-
-[Severity: Medium]
-Should EEE be enabled unconditionally on every open? Nothing clears these
-bits, and the setting does not depend on what the link negotiated.
-
-sysport_phylink_ops has no mac_enable_tx_lpi/mac_disable_tx_lpi, and
-phylink_config sets no lpi_capabilities or lpi_interfaces. Phylink therefore
-treats mac_supports_eee_ops as false. phylink_bringup_phy() then leaves the
-PHY's EEE advertisement alone, because phy_disable_eee() is only called when
-mac_supports_eee_ops is true.
-
-sysport_ethtool_ops also has no get_eee/set_eee, so users can't inspect or
-disable EEE.
-
-bcmgenet_eee_enable_set() sets the equivalent TBUF_EEE_EN | TBUF_PM_EN bits
-only according to the resolved EEE state. Could these bits either be left
-clear, or be driven from the phylink LPI ops?
-
-The commit message also doesn't mention that EEE and power management are
-turned on.
-
-[ ... ]
-
-> +static int sysport_stop(struct net_device *ndev)
-> +{
-> +	struct bcmbca_sysport *priv = netdev_priv(ndev);
-> +
-> +	netif_stop_queue(ndev);
-> +	phylink_stop(priv->phylink);
-> +	phylink_disconnect_phy(priv->phylink);
-> +
-> +	napi_disable(&priv->rx_napi);
-> +	napi_disable(&priv->tx_napi);
-
-[Severity: Medium]
-Can TX NAPI wake the queue again after this netif_stop_queue()? The queue is
-stopped before napi_disable(&priv->tx_napi), and sysport_tx_poll() ends
-with:
-
-	netif_txq_completed_wake(netdev_get_tx_queue(ndev, 0), pkts, bytes,
-				 sysport_tx_avail(priv), TX_RING_SIZE / 2);
-
-That macro uses down_cond=false. A poll that runs in this window, with
-completions in flight and enough free descriptors, calls
-netif_tx_wake_queue() on the queue ndo_stop just stopped. The queue then
-stays awake after sysport_stop() returns.
-
-On the next ifup, __dev_open() sets __LINK_STATE_START before calling
-ndo_open. __netpoll_send_skb() only checks netif_running(),
-netif_device_present() and the queue stop bit. A netconsole message printed
-during sysport_open() could then reach sysport_xmit() in one of two ways:
-
-- while priv->tx_ring is still NULL
-- by posting a descriptor that is lost when sysport_hw_init() zeroes
-  tx_prod/tx_cons, which leaks the skb, its DMA mapping and the BQL bytes
-
-Would stopping the queue only after napi_disable(&priv->tx_napi) avoid this?
-
-[ ... ]
-
-> +static struct platform_driver bcmbca_sysport_driver = {
-> +	.probe	= bcmbca_sysport_probe,
-> +	.remove	= bcmbca_sysport_remove,
-> +	.driver	= {
-> +		.name		= "bcmbca-sysport",
-> +		.of_match_table	= bcmbca_sysport_of_match,
-> +	},
-> +};
-
-[Severity: Medium]
-Is a .shutdown callback needed here? If the interface is up at kexec, the
-UniMAC RX/TX and RDMA/TDMA stay enabled, and the rings still point at page
-frags owned by the old kernel.
-
-Received frames would then be DMA'd into pages the new kernel has reused,
-until the new kernel probes this driver. The probe path already works
-around the same situation for CFE:
-
-	/* CFE leaves RX DMA running into its own buffers */
-	sysport_umac_reset(priv);
-	sysport_dma_stop(priv);
-	intrl2_disable_all(priv);
-
-bcmgenet and bcmasp both implement .shutdown.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/Kconfig b/drivers/net/ethernet/broadcom/Kconfig
-> --- a/drivers/net/ethernet/broadcom/Kconfig
-> +++ b/drivers/net/ethernet/broadcom/Kconfig
-> @@ -52,6 +52,19 @@ config B44_PCI
->  	depends on B44_PCI_AUTOSELECT && B44_PCICORE_AUTOSELECT
->  	default y
->  
-> +config BCMBCA_SYSPORT
-> +	tristate "Broadcom BCMBCA SYSTEMPORT Ethernet support"
-> +	depends on ARCH_BCMBCA || COMPILE_TEST
-> +	depends on HAS_DMA
-> +	select PHYLINK
-> +	help
-> +	  Driver for the SYSTEMPORT Ethernet controller in Broadcom BCA SoCs
-> +	  of the BCM47622 family, e.g. BCM6755. This is not the same
-> +	  hardware as the one supported by BCMSYSPORT.
-> +
-> +	  To compile this driver as a module, choose M here: the module
-> +	  will be called bcmbca_sysport.
-> +
->  config BCM4908_ENET
->  	tristate "Broadcom BCM4908 internal mac support"
->  	depends on ARCH_BCMBCA || COMPILE_TEST
-
-[Severity: Low]
-The help text refers to BCMSYSPORT, but there is no Kconfig symbol by
-that name. The existing bcmsysport.c driver is controlled by config
-SYSTEMPORT further down in this file, so a user looking up BCMSYSPORT
-in menuconfig will not find it. Could this say SYSTEMPORT instead?
-
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D894F:EE_|IA4PR12MB9810:EE_
+X-MS-Office365-Filtering-Correlation-Id: e5626d38-3880-423c-9b9e-08df58fa8aee
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|18002099003|10067099003|260925021911599003|260925021311599003|260925022911599003|56012099006|261022075727099003|261026121527099003|261028144727099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003|261026140227099003|261021135927099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	YhxS4aVs4eQMDjpC8kKrOUiGE9QARIDasMnveu3c2JoszJzbuYSCVjQ/yEZQ90f19QDmc8T7EVRu2fgoXpvQUm1feT0m1WvPHBVVKXjByRuzIoSc4yV6tobucdWOjBaJ9bCk04vjF5NZPunHT1gtpVYG+leYqhUdXnpE+HJw4G1JGB1ixZ9X0heLcWQeJzU/wiTnQloyLm5CjWrA5hY9JDUJGvkAp+HjiJd1pRvck2hL3q4EmWPkC919ZRjM4K5czvNNUpsIyv9lR3rTKH6yl6jGwg3JT/8+CgWSZNBF9rDtXI50qy5gu0yGSFNn/qwMgC+jPNiSkcJ9ng0UyNB3VKzsq/J/kdefaxWhGIJ+p68i7gMCbTcTWvrWyOLWJMt691Hjanf/uXhIDzQ8QREPdgUpKikOvG4xmOSi6HHjCl7JIxQH5e6dtA+LvcBXZCsnE2YTGJF2X2ZMOgfkVm46dLCcD66o+hi/fEuKF4l3Y5ZfZUGQIBMMmh6IX+PVftVs2FbvAze64k1BaS842NPZ0RBcLPUXGackwhuvMLe2VS6kM8oOJ5PRUj7BpDogkxrH4n7TIdv40hAlapgirN1joxLtlNeWkhEzn0UMLykAIY9RhxB5WmGxo2vi1ZHZsuNc/t9T6QBAUi9ohzr5vn1dl+Kq57whwNM1mhfrebc7auH8GZEgvrXPQVSMOCrYsjj5FKE+wStDm/tZ2h2U9/wqPw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(56012099006)(261022075727099003)(261026121527099003)(261028144727099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026140227099003)(261021135927099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	QVcA7XmaAM3q8XDOvvsY2IltQXKdvBxtlM6J2Lj1+M2WOVvD8yKT61NTaob5fvSrbuQEW7ozOB9Vzz4mdP010hzrnZL4dSgQzRmu5Yg10pCy9bpspz2LhzHpoIdXMC7N78mdp61wCzR5G14rWWNrsu5RlsEHnGXzq5BhpNPH3YkGwqUgJ6+GAX3RSbuABMWcMUn4MKtAyyBrbpAaKMslcwmk7df4+cKaq49AIpWt4YmjC69kE0GeCOvd8drOSYx80mHJSGthPjDsJnHN0P5EwFLZb7fbPdCPoTRHMM13i/Z02Fxsj9/goaSIjOiV+stDG2Dj99CpnlasZyvLOdxU6mHVk+0IY04Lr/hk/NHr9Pjm4NWQjuw6nWGp1tMbGPrEeU9Ozk0ULHmcTj853y1ZeAq2mGLEJDdcrqg03SuOW6B0It3OwjSyVq/f0bj0bIx7
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 09:22:00.3991
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e5626d38-3880-423c-9b9e-08df58fa8aee
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000D894F.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB9810
+
+With HW GRO on, the RX handler sets gso_size on the skb of every new
+session. Since commit 083dbb54c480 ("net/mlx5e: SHAMPO, Disable
+gso_size for non GRO packets"), mlx5e_shampo_flush_skb() clears it
+again for sessions that end with a single packet.
+
+mlx5e_shampo_complete_rx_cqe() has a second path that passes the first
+packet of a session up: when skb_flow_dissect_flow_keys() fails on it.
+This happens for every ethertype the flow dissector does not know, such
+as LLDP or PPPoE discovery, and for malformed IP headers. That path
+calls napi_gro_receive() directly, so the skb keeps a non-zero gso_size
+with a zero gso_type. When such a packet is forwarded, for example by a
+bridge, validate_xmit_skb() tries to segment it, skb_mac_gso_segment()
+fails with -EPROTONOSUPPORT and the packet is dropped. This is the
+problem that the commit above fixed on the flush path.
+
+Pass the packet up through mlx5e_shampo_flush_skb() on this path too.
+It also rounds the truesize of the last fragment up to the stride
+size, which this path skipped.
+
+The drop was reproduced on ConnectX-7 with PPPoE discovery frames
+bridged from a port with HW GRO on, and this patch was verified to fix
+it.
+
+Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en_rx.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index 3f6b11da486b..cd8f369adf66 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -73,6 +73,8 @@ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w
+ static void mlx5e_handle_rx_cqe(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe);
+ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe);
+ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe);
++static void
++mlx5e_shampo_flush_skb(struct mlx5e_rq *rq, struct mlx5_cqe64 *cqe, bool match);
+ 
+ const struct mlx5e_rx_handlers mlx5e_rx_handlers_nic = {
+ 	.handle_rx_cqe       = mlx5e_handle_rx_cqe,
+@@ -1527,10 +1529,8 @@ static bool mlx5e_shampo_complete_rx_cqe(struct mlx5e_rq *rq,
+ 		return true;
+ 
+ 	skb_reset_network_header(skb);
+-	if (!skb_flow_dissect_flow_keys(skb, &rq->hw_gro_data->fk, 0)) {
+-		napi_gro_receive(rq->cq.napi, skb);
+-		rq->hw_gro_data->skb = NULL;
+-	}
++	if (!skb_flow_dissect_flow_keys(skb, &rq->hw_gro_data->fk, 0))
++		mlx5e_shampo_flush_skb(rq, cqe, false);
+ 	return false;
+ }
+ 
+
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209080642.24787-1-wafgo01%40gmail.com
+2.44.0
+
