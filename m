@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797134546;
-	b=pjLajrV1ns3CHQ16HZg1KzeRaPkLKu1Vhae13eSqStl/XEhp7AOdDFUD8DLGznlgnT6v
-	 l4EUd6sczQW2PDHliq5NZY1PMr3IGU4QR+eBZvR0kohIoVZqqVDrthb5KUKBErDuERowz
-	 uLrPVwnL8ca5hzngScpYcXF8P5xjwI6PJnVmh6nSWkCo9S4VyaD053dAXBOYDOToikhCc
-	 iOUI6+Wv6Nhph+Zu+chQpZCuGaIYxwKVrU5rdt75zNUtXgzkfsmcTkSMakNhHRdM4C2q6
-	 nC76ZLX/zPtX9eQgVVLFPvLxWDgv7nC8+sBqYvD3dRSsVdTT3AVQZZW1nHtuydosO1Q==
+	t=1797134631;
+	b=DbNa22EWsIizdsOdS9Mvkcc3oVmbugbFWKMlwGUo7yaR7/FB5QJBzAWNRp2C+3XrYMV4
+	 HUOhnp3o/mXbSBBzH4vMyxU1gfmV2d94Izg7Bl5UyP3Dxi/inPeHFSE07Hpmc0WDL6NMc
+	 IslUNYWYuKGZt3HY3lN39/jIFS8FViCZ8pFXEdqFLQ1NfN+A5HPfgv2SzSGzHbnS+K19b
+	 yRAcIueVIHWKf8M0CkhTnOtiG5dZcE1zckZmjpdkYk5LNC6/4D01SpUr1zFMcPUj6ePq7
+	 yR8Zqb+gQItwFNSE+2i7Pt48AB4auaEnciQTQu5xstp3rn+To0XlhnjfULtVI5sixrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797134631;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=31XJqonCRdi43/q0jb/UJf77k3YXbqD760Qs2BeZvm0=;
-	b=WFJNgN81EubV42ZL6NszVd49I9QLXB9/+y0Hoz2LgOm3o0EgxXvT+QQwtdg0k9apyRkk
-	 cclsS28RQvYaG84U5wCHuZaywbVSY03Xa3ctjgcC2wr+2O9lpyppCRDVOqf50Fn5bafbw
-	 NSyneZMevkUv4GcxD9G4HIo+tDkkrOoQiA2LWRTPL5qylOFTlxkBLCZ17UVPuCGx2hAJT
-	 u4kPGe7ICJBgIS5oXUJexAIYUKG1iHRgYyUI5OMUQ2qVMh8xEqO7EFRQUI7IEnGZYxFSA
-	 96bbZBejB+PTF3LWH15oXuNJbLvIlH5hm6Rtem3lKO6C9aIB1JtDID4lReQ0GvD8KMA==
+	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
+	bh=tmFI8vwW8bB/S7ptZRm5FoRDPzV83EHy+RUjFw40D2U=;
+	b=idXHjBH4VFFg/jIlW3s2+C7jefx9C8abBEl3wiu+hnLIAwLLgWlGkl/fpITm4ChlFZkR
+	 Z7gafc3szE7YuReDhb7Ef+UOJCKsqIsMn0l6ZtWgoE+hST3/okENeEELiWzSq8t/4Bmyi
+	 92Hy1wsCIWcxzFrq5TvMTbC95mFyfINI27hVUR+U5v1e7RdneuYI+YJzSDC3Vr7Td4+n6
+	 rDJL105YM/fnc6qjT0BJp8Y/8QdnH5cVrUxmRD8GN3q1ZIg8B5fpd6ByGnaa2RUtMG/qs
+	 aRMkjyF3MsvMCeDJng56kM9aqoMo4tDjJ4vjU/niEvpI2oxqHU22Osl+2wvvibjy6sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z1fKxGa8;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QFAoJVmT;
 	arc=none smtp.remote-ip=209.85.219.72
 Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EAD606A327
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94EAD606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C8E606A327
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C8E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z1fKxGa8
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921dd642509so59638316d6.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:02:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QFAoJVmT
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-923e8c7d8ebso23114146d6.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:03:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797134544; x=1797739344; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
+        d=google.com; s=20260707; t=1797134630; x=1797739430; darn=vger.kernel.org;
+        h=content-type:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=31XJqonCRdi43/q0jb/UJf77k3YXbqD760Qs2BeZvm0=;
-        b=Z1fKxGa8NO1XTVXNDM/vLlB4LwObeN2UWv8lSM3cv4NTnuFsJ8o3WYAleRjcXisjMq
-         zLGnMskpdMbdcwNIO2JKpp4z2WSTR5PVAIFSngAvQkr82oP9tE0jiFm2mnnOsy+LatUl
-         KQcCLVh9FiwD7TxOtZdan7bq9feQ1VQ48Q1lvQ+mbR8Pj3dOKDWUe2tEGi+6A7mOP6qt
-         KaE33JRx0cI4CCTlQOv5GbYQcTwpcdY84H/Q1HlNe/UYKjdekDZsgI1r2z8ST9suV7mC
-         XTUHOCoPCOtYqBRxMsKesNr/BQdcgOOjnHBSF7TMiNolmYX594SpNx8hn1lSqSCPZVke
-         vp1w==
+        bh=tmFI8vwW8bB/S7ptZRm5FoRDPzV83EHy+RUjFw40D2U=;
+        b=QFAoJVmTSxP8bJdG+OvIS0WyJCivLrrkVhbTvM8xq+fXricIPt4nE0biEJp5ihxOXK
+         WD1lCpFWi2xUgfFihSimZU95qUdL6sTW3y+ThxQJJlI1XoOFgetR/lmAt1gBjEad3PI9
+         BRsyHLgbdUtxLCRke3Shu/GNd+Sm9O9n3W+xSXgcNvSfuK8XcvARBQM9e3+tzVawiFkG
+         zRHy3P8eSlMfYmyFABkzJjY5gSU9Bisu4aKxFr4uOPtSzGG8Y8ZDHL2FF49VBxblq+7C
+         Y9Kjtr0veuawOqyDuqXDm3bxlZtYBZ4u6znOXYbfQCzcW1m5LNKBxbtqJ40ffOTAkEsh
+         s/LQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797134544; x=1797739344;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
+        d=1e100.net; s=20260707; t=1797134630; x=1797739430;
+        h=content-type:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=31XJqonCRdi43/q0jb/UJf77k3YXbqD760Qs2BeZvm0=;
-        b=iWi0KnZWvWZbi/TkLpZoSeXWDKHR8e6gwBRAm9bIWVJeafzcavfGhxq1BSZYKuv55p
-         G6fPlBEO9xfFZ+Ze+Qfe7B40kPVx2oofz+6qFPQvyBXX2IuVXVZyDvPCNqEFu4Dx2Ge6
-         bQwok4LfDCIv+car7BA+OsJa+cUqy8TxBzwBlw+GtrWlnQmTe+zee5TTm8gAF0mJLUXD
-         g8nqxpqviV+oh2brhouD2OljCZzAEflqW32sjaY+N0IEItW+9J/S+ih1JhGCWQP8vX/0
-         4/UeyJ5j4Ix2c93rCaqojEQBjcp8j7+oy1XW5HkDSX+3Hs9LCjUkTBBr03+vAUXInvgL
-         blcQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJ3IZ/N/F4Xuzfpq1QyR6IhWtLijNS70Iv0RR/9My7mVcPSVIZMXl8ysgGHtRmDFbq7ehc7D0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsOqX2+V9Jqb0LwEEhKNkoruX7FgoNj3ndfprQD8uyL6G7wIot
-	2gNEC84tGtAGH2SSVn00iQgyF2MmnkS5I+d3YlsDyFLFRADgk61hEtxw2xaxiSFrQy4DsaeQCWk
-	9vahTmJ+TGg==
-X-Received: from qvbv9-n1.prod.google.com ([2002:a05:6214:85c9:10b0:921:9b00:e9d7])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4688:b0:923:cd59:665
- with SMTP id 6a1803df08f44-923fc1a5577mr45703526d6.50.1797134544286; Sat, 12
- Dec 2026 20:02:24 -0800 (PST)
-Date: Sat, 12 Dec 2026 23:02:23 -0500
-In-Reply-To: <20261210010619.2951903-1-namangulati@google.com>
+        bh=tmFI8vwW8bB/S7ptZRm5FoRDPzV83EHy+RUjFw40D2U=;
+        b=wG7lF8d8nEyivEbiQeHcc8wHIGm62cAH7073rhE3LcNoZDB3UKSpVVv62mQCzpBnRH
+         qK4zx275bsR5tOBxtP+lx1qU7a6pqJ9yQ2v9ygaDX9if+JAqkMrr3thsX2y6OfI3vG6w
+         1Bg+NV7qkNi7DeMKJt/0g2DrxG70KEi4/Lan36EVHbiNfQSx59qC6UStSyXQ6ryfoW/U
+         eTGwhrus3+HL2AtxoRgrRL3b+sCY9EYjyMArb/P25bPxTPNcU0dNkTCUUVBPBldjlzm7
+         Vrx4DVIRYusVeLoyf0kTy5h3Q9FzTgUqKkCCtgmRWXB0S2cgUQxgcMkaGdXnwdrqi1bg
+         bKbw==
+X-Forwarded-Encrypted: i=1; AL+hErGiM+8mlUwU0XZOMxhw54+eLKCUgeGmY0PuNZo06mNDbIq/cIV0yeGgx3tr301CCwa819Og1cs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYLgZozDOTh0Iy2TiEEF7L963XFutPjnOw7Ru5/+oK/CpFxdRJ
+	g0AjGTxGLg0EI1BPTRj2Z1oLz8XjXf1p3WTVeJwi3aHHN+vu4X0SeVN4u8D+q6oEiXdeJdJ7nm8
+	ohEgWk2PO1g==
+X-Received: from qvog10.prod.google.com ([2002:a0c:f84a:0:b0:923:f5c2:deba])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:500f:b0:921:ddf8:c2dc
+ with SMTP id 6a1803df08f44-923fc14f883mr49174226d6.51.1797134629532; Sat, 12
+ Dec 2026 20:03:49 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:03:48 -0500
+In-Reply-To: <CADCevRYpvwEk92nbVTE3=iLrDhceXGQ3n1Yj7TO6RSc1gfwRNQ@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,178 +78,27 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261210010619.2951903-1-namangulati@google.com>
-Message-ID: <willemb.287ec29690adc@google.com>
-Subject: Re: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
+References: <CADCevRbDr_WvspUkiwNUHOdumffa56w3iBuu8N0gKDDzfedytw@mail.gmail.com>
+ <5ef6a06e-cd2c-4190-b2a5-2413539d8b38@redhat.com> <CADCevRYpvwEk92nbVTE3=iLrDhceXGQ3n1Yj7TO6RSc1gfwRNQ@mail.gmail.com>
+Message-ID: <willemb.38137c4526afc@google.com>
+Subject: Re: [BUG] net: veth: null-ptr-deref / rtnl_lock deadlock in
+ napi_disable() after failed veth_set_features()
 From: Willem de Bruijn <willemb@google.com>
-To: Naman Gulati <namangulati@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Naman Gulati <namangulati@google.com>, 
-	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+To: yy d <dangyuyan0427@gmail.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, netdev@vger.kernel.org, aisec@cuc.edu.cn, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, linux-kernel@vger.kernel.org, namangulati@google.com
 Content-Type: text/plain; charset="utf-8"
 
-Naman Gulati wrote:
-> veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
-> of dev->features & NETIF_F_GRO. It originally inspected wanted_features
-> in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-> because attaching an XDP program used to force NETIF_F_GRO into
-> dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
-> when using XDP") removed that manipulation, and per the documentation
-> dev->wanted_features should never be referenced in drivers.
+yy d wrote:
+> Hi Paolo,
 > 
-> When userspace enables NETIF_F_GRO via ethtool on an IFF_UP veth device,
-> ethtool sets NETIF_F_GRO in dev->wanted_features before calling
-> __netdev_update_features() and leaves it set even if ndo_set_features
-> fails and the napi was never enabled, yet still causing
-> veth_gro_requested() to return true.
-
-This part is correct: the user requested the feature, so it should stay
-in wanted_features.
-
-This driver has a weird history of (ab)using wanted_features to learn
-whether the feature was set or arrived at with XDP.
- 
-> Subsequent paths that use veth_gro_requested() to infer whether GRO NAPI
-> is active then operate on uninitialized or deleted NAPI state:
-
-This is the issue, and indeed renaming to veth_gro_enabled() and testing
-dev->features is correct.
-
-> - veth_close() calls veth_napi_del() -> napi_disable(&rq->xdp_napi) on
->   a NAPI instance that was never enabled. On error rollback,
->   netif_napi_del() leaves NAPI_STATE_SCHED | NAPI_STATE_NPSVC set, so
->   napi_disable_locked() loops forever in usleep_range() while holding
->   rtnl_lock() and netdev_lock().
+> Thanks for the pointer to the syzbot report.
 > 
-> - veth_enable_xdp() sees napi_already_on == true, skips NAPI setup, and
->   publishes an uninitialized rq->napi pointer.
-> 
-> - veth_disable_xdp(), veth_enable_range_safe(),
->   veth_disable_range_safe(), and veth_set_xdp_features() similarly
->   become inconsistent with the active NAPI state.
-> 
-> Check dev->features & NETIF_F_GRO instead and rename
-> veth_gro_requested() to veth_gro_enabled() for clarity.
-> 
-> To properly guard the code against future bugs, will attempt a broader
-> follow-up cleanup on net-next in veth to not infer napi registration by
-> NETIF_F_GRO alone.
+> I have just sent the formal [PATCH net] to netdev with the Reported-by
+> and Closes tags referencing that syzbot thread.
 
-How much broader a change is needed?
+That probably addresses the same as
 
-Can it just use
-
-while running: rtnl_dereference(rq->napi)
-
-to enable: priv->_xdp_prog || veth_gro_enabled(dev) 
-
-(also, move such statements below the ---)
-
-> Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-> Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
-> Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GAE@google.com/
-> Signed-off-by: Naman Gulati <namangulati@google.com>
-> ---
->  drivers/net/veth.c | 20 ++++++++++----------
->  1 file changed, 10 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index faa837acea7b7..5e6260e66fda6 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -1124,9 +1124,9 @@ static void veth_napi_del(struct net_device *dev)
->  	veth_napi_del_range(dev, 0, dev->real_num_rx_queues);
->  }
->  
-> -static bool veth_gro_requested(const struct net_device *dev)
-> +static bool veth_gro_enabled(const struct net_device *dev)
->  {
-> -	return !!(dev->wanted_features & NETIF_F_GRO);
-> +	return !!(dev->features & NETIF_F_GRO);
-
-nit: the double negation is not needed
-
->  }
->  
->  static int veth_enable_xdp_range(struct net_device *dev, int start, int end,
-> @@ -1190,7 +1190,7 @@ static void veth_disable_xdp_range(struct net_device *dev, int start, int end,
->  
->  static int veth_enable_xdp(struct net_device *dev)
->  {
-> -	bool napi_already_on = veth_gro_requested(dev) && (dev->flags & IFF_UP);
-> +	bool napi_already_on = veth_gro_enabled(dev) && (dev->flags & IFF_UP);
->  	struct veth_priv *priv = netdev_priv(dev);
->  	int err, i;
->  
-> @@ -1224,7 +1224,7 @@ static void veth_disable_xdp(struct net_device *dev)
->  	for (i = 0; i < dev->real_num_rx_queues; i++)
->  		rcu_assign_pointer(priv->rq[i].xdp_prog, NULL);
->  
-> -	if (!netif_running(dev) || !veth_gro_requested(dev))
-> +	if (!netif_running(dev) || !veth_gro_enabled(dev))
->  		veth_napi_del(dev);
->  
->  	veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
-> @@ -1268,7 +1268,7 @@ static void veth_disable_range_safe(struct net_device *dev, int start, int end)
->  	if (priv->_xdp_prog) {
->  		veth_napi_del_range(dev, start, end);
->  		veth_disable_xdp_range(dev, start, end, false);
-> -	} else if (veth_gro_requested(dev)) {
-> +	} else if (veth_gro_enabled(dev)) {
->  		veth_napi_del_range(dev, start, end);
->  	}
->  }
-> @@ -1295,7 +1295,7 @@ static int veth_enable_range_safe(struct net_device *dev, int start, int end)
->  			veth_disable_xdp_range(dev, start, end, true);
->  			return err;
->  		}
-> -	} else if (veth_gro_requested(dev)) {
-> +	} else if (veth_gro_enabled(dev)) {
->  		return veth_napi_enable_range(dev, start, end);
->  	}
->  	return 0;
-> @@ -1313,7 +1313,7 @@ static void veth_set_xdp_features(struct net_device *dev)
->  				     NETDEV_XDP_ACT_REDIRECT |
->  				     NETDEV_XDP_ACT_RX_SG;
->  
-> -		if (priv_peer->_xdp_prog || veth_gro_requested(peer))
-> +		if (priv_peer->_xdp_prog || veth_gro_enabled(peer))
->  			val |= NETDEV_XDP_ACT_NDO_XMIT |
->  			       NETDEV_XDP_ACT_NDO_XMIT_SG;
->  		xdp_set_features_flag(dev, val);
-> @@ -1416,7 +1416,7 @@ static int veth_open(struct net_device *dev)
->  		err = veth_enable_xdp(dev);
->  		if (err)
->  			return err;
-> -	} else if (veth_gro_requested(dev)) {
-> +	} else if (veth_gro_enabled(dev)) {
->  		err = veth_napi_enable(dev);
->  		if (err)
->  			return err;
-> @@ -1444,7 +1444,7 @@ static int veth_close(struct net_device *dev)
->  
->  	if (priv->_xdp_prog)
->  		veth_disable_xdp(dev);
-> -	else if (veth_gro_requested(dev))
-> +	else if (veth_gro_enabled(dev))
->  		veth_napi_del(dev);
->  
->  	return 0;
-> @@ -1644,7 +1644,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
->  
->  	if (old_prog) {
->  		if (!prog) {
-> -			if (peer && !veth_gro_requested(dev))
-> +			if (peer && !veth_gro_enabled(dev))
->  				xdp_features_clear_redirect_target(peer);
->  
->  			if (dev->flags & IFF_UP)
-> 
-> base-commit: 39938b43216c6b673630304413616042d6cced3f
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
-
-
+veth: check NETIF_F_GRO in dev->features instead of wanted_features
+https://patchwork.kernel.org/project/netdevbpf/patch/20261210010619.2951903-1-namangulati@google.com/
