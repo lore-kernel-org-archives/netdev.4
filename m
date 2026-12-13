@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162767;
-	b=XDrR3bGAncgL6XM+AEZN6cK59oON4tvH1x6KvY2pLd341RoBDwUnDptquT7cu1nhS1oJ
-	 fFMc7C+8DPBCBuDA1Wcgc+69LSSAoDQe17/o7qINfQdeLbpptf1JRGFZ3TT2/HJh2hoMG
-	 ktMT8rhpVvYrmHzo0FqwFSkpxV5eA9tF5LTNKNu4WQj8qu86sgpJbcMg0YEK7VOUK1JTL
-	 Y8aogQ3i16f6jUwZ6qEaTi0XeSGIoafiNW6/DV2TVaFGYPpz7VexmzgIoGPtezHCyonKb
-	 qCWFyasIWSGU9kSvHIA/wPh6SjU2VJBSHoxpljcYJnuIP56Q/KC5QNSVFe6u/Idwzbg==
+	t=1797162959;
+	b=sSUDGv0lr8/LcHeA3kjWDlovf94ZHTnlOcOsmEqvZfwUqPKl5cyoYtokgDFqmuEhMAEq
+	 YFrzWqRK9+cYB3L/JwU/DziQ+WaJRXj5ZLO0AavfKuBbZc2IAG5ylSseT7clS4S2XzKgw
+	 ANSjy8qYuWbXhc8ohpIl9fEU09pdnqfG32om4GV6JNABcD/DHpCkAoYgMNqOMd0eexVnm
+	 +5v3xNJN6HMDdjTIqeePrtCWHWZpcDwRi/W07zU0d1mfFLRnz0gMsqjCPHXiBlQnpZChJ
+	 zdUPC6LIvDZuZ7evxVwvahtPUBKDxpsxT9cKYEvxRMdnnYXSai6mKlcmgdd6OQADdMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162959;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=AQGe1ZjOX0FSl/hnvA6J+hgwIH4MOghJJNBqZo1+CH4=;
-	b=pOKpwgJvdcgY78whNHPDujgBbxmS9wPp+AyQ9irugDyfLFMdslwA4+cfpnoZMYTOlqG6
-	 QiT5U66SKAs/iP2p/Xr0wRDLvIoi1E7bt+AZyya6mxeAHSA3kidn3qAiOzJNDuYaiN0hx
-	 A0VmZOm7hTjdLIzjSfqLer2L2aanT2RJlwN/wCJgioJPZqrHmtjSI5BGfvAA+8KwsXnZg
-	 zVR8U8m6KkhaHUlNU3KGxVxbJCdMGIls5ekVmhEkyKbzdMsmoW3lwjHAln18jSWEu6CiU
-	 OtAxWz8KGcOO9Cp1ONldqe8BEBVKOUXliHGspdPZ/L2Ikq8w3scAcFe4WH4gWwsx41g==
+	bh=WMgixh9lc9NSqGPKKklsaU9lhneDq/w5NS0uRRvqMZ0=;
+	b=e/j01v4pBOR/U6h5LWbUecvGRD+g4cOwQ5TJ3RImReYxmjZqhQUnl2nBlfNkax0IMO0k
+	 ijuISIZI5425R6mRbmLgLRfOOe5RCm3JW7MF/O5LSIQ3uMIS03rv8UP0tqQd5n2y95cgV
+	 x2GrAVhKmAmqzCEN+UHxao7qzfiYiTV0Qi/Fg540hlH/UXdCdE5vxUiSlCsYZZ7urbFny
+	 3RTwV0zdSgkhknOwe43zHen8sMXWnZOIinKHTqaRDSqA0SW4iikejfhlXhs+IZEgVcqPz
+	 4DoRuJSEp7A2xmiS5zUZbKtl0/Jc81Tp/Klby9rny43QyWo+hXrXlpq8W/SB3kJFWgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/+0c29E";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFU9+FNs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC466606A6AC;
-	Sun, 13 Dec 2026 11:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F36B606A327
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 11:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/+0c29E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DA781F0156C;
-	Sun, 13 Dec 2026 11:52:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFU9+FNs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009EF1F00936;
+	Sun, 13 Dec 2026 11:55:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162767;
-	bh=AQGe1ZjOX0FSl/hnvA6J+hgwIH4MOghJJNBqZo1+CH4=;
+	s=k20260515; t=1797162959;
+	bh=WMgixh9lc9NSqGPKKklsaU9lhneDq/w5NS0uRRvqMZ0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=V/+0c29E6fI+LUav6Kjx9t4BcY8pcoaFEx/DFuhk41TFZHAWLND+ufZHC640Y7wnI
-	 v/0SIvaG2kSXmo5+jL40npDY1UmasosNBfIqQiD2QQ72fB+JoE8XnTiR0bqeYID+re
-	 /6pG6mXhM7821108B87NOPU0rFbkPF6lF/ypVw65Lo4p0wLLvlzQRFlpgO7IaYP8yD
-	 U4EqPWBNwgl+GvUV0ewTii+6eYXTfwhdtl0zKbBDa6c86itdPBDrkXFhI83guqf8Bt
-	 cLqfNEQc8gOLbK4/+uG8OYFbBUWYuxAEfRvI84pC0tDuD1HdyawlNrWflUMrxbcCgm
-	 nkNRR6KyL+gyw==
-Subject: Re: [PATCH net-next v23 12/15] net: dsa: realtek: rtl8365mb: make
- L2/LUT access work on family D
+	b=QFU9+FNsjLEV8z81/ORzqHNsDTWoZK2XecWCT1eJGZYYGGikt44iBtSblDZSSQv1c
+	 eaq9l7sjF2gsuN5ZqcJCSuejrb59bkEmdFICdAK3/acZ6gTV8dzINpgVunEAB3mVaD
+	 uc5MsutH/AcYz68oIFH544QdQ0GkUPlLckUfV19RORtpNJOt33IjYcZvfEfqzUOkl6
+	 yAyzBVDGnT8aq2yMppNkIFpzZT6ruR/ikHnnWUFwRBfqY1cygTnrM1fN+41rYRFl0Q
+	 zGzeQX1OgUkQm6JHNTQuKH0esEM5VxYRTnOMalSkPdbGNSAeSRHyFYHAX49EbnhsG2
+	 AWh622iPTrJQA==
+Subject:
+ Re: [PATCH net] net: ns83820: drain RX tasklet and refill work on remove
 From: netdev-bot+sashiko@kernel.org
-To: namiltd@yahoo.com
-Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-Date: Sun, 13 Dec 2026 11:52:45 +0000
-Message-ID: <179716276580.3136.15236247732812764307@kernel.org>
-In-Reply-To: <e94d8f85-6fa1-485a-9b8d-6daf3fd78f1e@yahoo.com>
-References: <e94d8f85-6fa1-485a-9b8d-6daf3fd78f1e@yahoo.com>
-X-sashiko-severity: Medium
+To: chenglingfei@foxmail.com
+Cc: andrew+netdev@lunn.ch, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ yuanfuxie@stu.pku.edu.cn
+Date: Sun, 13 Dec 2026 11:55:58 +0000
+Message-ID: <179716295846.3136.17754829172631899356@kernel.org>
+In-Reply-To: <tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807@qq.com>
+References: <tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807@qq.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -71,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,142 +75,127 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says the patch will "Treat every reported
-  register write failure as potentially committed" so that "bridge…
-- [Low] The subject says "make L2/LUT access work on family D", but none
-  of the family D code can run at this commit.
+- [High] The patch puts the refill-work/tasklet drain in the wrong place.
+- [Low] The KASAN splat in the commit message shows the faulting work
+  function as delayed_refill+0x70/0xc0 [ns83820_trigger], an out-of-tree…
 
 --
 
-net: dsa: realtek: rtl8365mb: make L2/LUT access work on family D
+net: ns83820: drain RX tasklet and refill work on remove
 
-This adds family D (RTL8367S-VB) L2 entry (de)serializers, table access
-differences, port-based FID isolation for an offloaded VLAN-unaware
-bridge and a LUT init step. It also reworks the rollback paths in
-rtl83xx_port_bridge_join(), rtl8365mb_port_vlan_filtering() and the
-isolation mask helpers, so that any register write that reports an error
-is treated as possibly committed.
+This patch adds tasklet_kill() for rx_tasklet and cancel_work_sync() for
+tq_refill to ns83820_remove_one(), after unregister_netdev() and
+free_irq(). The aim is to stop either one from running against unmapped
+MMIO or a freed netdev. The commit message includes a KASAN splat from a
+synthetic reproducer.
 
-> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
-> index b727628d72e2e..93bf785681b0c 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx.c
+> Found by static analysis and validated with KASAN on Linux 7.4-rc6
+> under QEMU using an emulated e1000 as a substitute device. A helper
+> altered PCI/RX state and manually queued refill work with a delayed
+> callback. The UAF occurred in three unpatched runs and was absent
+> in the patched run with the same helper.
 
 [ ... ]
 
-> @@ -411,11 +413,13 @@ int rtl83xx_port_bridge_join(struct dsa_switch *ds, int port,
->  		if (!dsa_port_offloads_bridge(dp, &bridge))
->  			continue;
->  
-> +		/* Track the current port before writing because an error does not
-> +		 * guarantee that the update did not reach the chip.
-> +		 */
-> +		mask |= BIT(dp->index);
->  		ret = priv->ops->port_add_isolation(priv, dp->index, BIT(port));
->  		if (ret)
->  			goto undo_isolation;
-> -
-> -		mask |= BIT(dp->index);
->  	}
->  
->  	/* If we support cascade switches, it should also include the
+>      queue_refill+0x23/0x1c0 [ns83820]
+>      delayed_refill+0x70/0xc0 [ns83820_trigger]
+>      process_one_work+0xbd6/0x1040
 
 [Severity: Low]
-This isn't a bug, but could the error path hardening go in its own
-patch?
 
-At this commit rtl8365mb_main.c has only the family C family_info, so
-rtl8365mb_is_d() always returns false. None of the family D code can run
-until "net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB" later
-in the series.
+This isn't a bug in the code, but a question about the evidence in the
+changelog. The work function in this trace is delayed_refill() from the
+out-of-tree ns83820_trigger helper, which then calls queue_refill(). The
+test also bound the driver to an emulated e1000, not DP83820 hardware.
 
-The changes that do affect hardware supported today are generic:
+cancel_work_sync(&dev->tq_refill) can only wait for work queued on
+dev->tq_refill. Suppose the helper queued its own work item and called
+queue_refill() directly. The patch would not affect that work, so
+"absent in the patched run" would not show that the fix works. If the
+helper replaced the callback on dev->tq_refill instead, the result would
+hold.
 
-  - rtl83xx_port_bridge_join(): mask is now updated before
-    port_add_isolation(), a failed self-isolation write now goes to
-    undo_self_isolation, and rollback failures are logged
-  - rtl8365mb_port_vlan_filtering(): the rollback is reordered, and the
-    frame filter and egress mode are restored when their own writes fail
-  - the new read-back-and-retry in rtl8365mb_port_update_isolation()
+The reproducer is private, so which work_struct did the helper use?
 
-rtl83xx_port_bridge_join() is also the .port_bridge_join of rtl8366rb,
-so this changes rtl8366rb's error handling too. The commit message only
-mentions "the shared family C error paths" and does not name rtl8366rb.
+Reading the code, the in-tree race does look real. Could the changelog
+say the bug was found by inspection? It could then either drop the
+synthetic splat or label it as instrumentation output, so stable
+backporters don't read it as a reproduced in-tree use-after-free.
 
-Would a separate patch that names rtl8366rb make bisection and stable
-backports easier?
-
-> @@ -425,9 +429,12 @@ int rtl83xx_port_bridge_join(struct dsa_switch *ds, int port,
->  	/* Add those ports to the isolation group of this port */
->  	ret = priv->ops->port_add_isolation(priv, port, mask);
->  	if (ret)
-> -		goto undo_isolation;
-> +		goto undo_self_isolation;
+> diff --git a/drivers/net/ethernet/natsemi/ns83820.c b/drivers/net/ethernet/natsemi/ns83820.c
+> index cdbf82affa7be..6df157b4199dd 100644
+> --- a/drivers/net/ethernet/natsemi/ns83820.c
+> +++ b/drivers/net/ethernet/natsemi/ns83820.c
+> @@ -2209,6 +2209,8 @@ static void ns83820_remove_one(struct pci_dev *pci_dev)
 >  
-> -	/* Use the bridge number as the EFID for this port */
-> +	/* Use the bridge number as the EFID for this port. Chips without an
-> +	 * EFID (RTL8367S-VB) set up port-based FID in this hook instead and
-> +	 * reject bridge numbers other than 1 with -EOPNOTSUPP.
-> +	 */
->  	if (priv->ops->port_set_efid) {
->  		ret = priv->ops->port_set_efid(priv, port, bridge.num);
->  		if (ret)
+>  	unregister_netdev(ndev);
+>  	free_irq(dev->pci_dev->irq, ndev);
+> +	tasklet_kill(&dev->rx_tasklet);
+> +	cancel_work_sync(&dev->tq_refill);
 
-[Severity: Medium]
-The commit message says:
+[Severity: High]
 
-  Treat every reported register write failure as potentially committed:
-  ...
-  This keeps bridge join/leave fail-closed as far as a responsive
-  management bus allows
+Does this drain run too late? By this point unregister_netdev() has
+already called ndo_stop. ns83820_stop()->ns83820_cleanup_rx() has freed
+the RX skbs, and nothing drained tq_refill or rx_tasklet first.
 
-Does this hold for the EFID and learning writes in
-rtl83xx_port_bridge_join()? This patch does not change the code that
-follows:
+The refill work can be queued before stop clears rx_info.up:
 
-	if (priv->ops->port_set_efid) {
-		ret = priv->ops->port_set_efid(priv, port, bridge.num);
-		if (ret)
-			goto undo_self_isolation;
-	}
+ns83820_rx_kick()
+    if (dev->rx_info.up && nr_rx_empty(dev) > NR_RX_DESC*3/4)
+        schedule_work(&dev->tq_refill);
 
-	if (priv->ops->port_set_learning) {
-		ret = priv->ops->port_set_learning(priv, port, true);
-		if (ret)
-			goto undo_efid;
-	}
+The work may also already be running, for example blocked in a
+GFP_KERNEL allocation. queue_refill() only checks rx_info.up for the
+kick, not for the refill:
 
-A failed port_set_efid() skips undo_efid, which is the only place that
-calls port_set_efid(priv, port, 0).
+queue_refill()
+    rx_refill(ndev, GFP_KERNEL);
+    if (dev->rx_info.up)
+        kick_rx(ndev);
 
-The family D branch of rtl8365mb_port_set_efid() falls back to the
-standalone state itself. The family C path has no such fallback; it is
-a single write:
+ns83820_cleanup_rx() clears rx_info.skbs[] without rx_info.lock and does
+not reset next_rx or next_empty. That keeps nr_rx_empty() above the
+threshold. rx_refill()->ns83820_add_rx_skb() can then store freshly
+dma_map_single()'d skbs in the cleared slots, and it writes their
+descriptors as device-owned.
 
-	return regmap_update_bits(priv->map, RTL8365MB_PORT_EFID_REG(port),
-				  RTL8365MB_PORT_EFID_MASK(port),
-				  efid << RTL8365MB_PORT_EFID_OFFSET(port));
+On the remove path, the cancel_work_sync() added here only waits for
+that late work to finish. ns83820_remove_one() then frees the RX ring
+with dma_free_coherent() and frees the netdev with free_netdev().
 
-Suppose that write reports an error after the new EFID has reached the
-chip. Could the port then be standalone as far as DSA knows, while the
-hardware EFID is still bridge.num?
+Doesn't that leak the re-added skbs and their DMA mappings, and free a
+descriptor ring that is still marked device-owned?
 
-Lookups from that port could then hit bridge entries that resolve to
-ports outside its CPU-only isolation mask. Family C has no lookup-hit
-isolation fallback, so those frames would be dropped.
+The ifdown/ifup path is not covered by this patch either. This part
+predates the patch, but it is the same race of refill work outliving
+teardown. Stale skbs left in rx_info.skbs[] survive until the next
+ndo_open. There, ns83820_setup_rx() resets the indices and descriptors
+but not skbs[]:
 
-The learning write has the same gap. If port_set_learning(priv, port,
-true) returns an error but the write committed, no rollback label calls
-port_set_learning(priv, port, false).
+ns83820_setup_rx()
+    dev->rx_info.next_rx = 0;
+    dev->rx_info.next_rx_desc = dev->rx_info.descs;
+    dev->rx_info.next_empty = 0;
+    ...
+    ret = rx_refill(ndev, GFP_KERNEL);
 
-Would the port then keep learning enabled after the failed join? That
-would affect both rtl8365mb families and rtl8366rb, even though
-rtl8365mb_setup() explicitly disables learning on standalone ports.
+Could that rx_refill() then hit this check in ns83820_add_rx_skb()?
 
-Could the port_set_efid() failure jump to undo_efid instead, since
-port_set_efid(priv, port, 0) looks idempotent? A learning-disable step
-could also be added to the rollback. Otherwise, the "every" claim in the
-commit message could be narrowed.
+    BUG_ON(NULL != dev->rx_info.skbs[next_empty]);
+
+Would it work better to call tasklet_kill(&dev->rx_tasklet) and
+cancel_work_sync(&dev->tq_refill) in ns83820_stop()? They would go after
+rx_info.up = 0 and synchronize_irq(), and before ns83820_cleanup_rx().
+ns83820_stop() runs under RTNL and queue_refill() doesn't take RTNL, so
+this shouldn't deadlock. It would also cover both ifdown and remove.
+
+ns83820_remove_one() may still need a tasklet_kill() after free_irq(),
+because the shared IRQ handler can schedule the tasklet while the
+interface is down. With rx_info.up == 0, that tasklet can't requeue the
+refill work.
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/c445d2af-893b-4249-ae28-765837afb33f%40yahoo.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807%40qq.com
