@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126875;
-	b=baQ+280qs6PwTz3jYuvg15qAJgqjwurZtyh/At2PRbk7CV07Jqhfd+YG3GHiGp3Zx3fh
-	 HWZomByus20ZO5emUm7B5DKwWc8OL79ITpse/Q+gmNVHV42HZddMNscft/NPE/DgD1vbk
-	 Ln5OL1s1QIAY4olIvMNXZ+TLlBb3BTFEytCDgvlaVspDkDuBpU08Fxiu4wD82DigH3hgl
-	 R9UtfamxCScmUJ5Ah1DudR+Abd+ALceXIzXJg56cjyJ2XI6swQfMcTNHI+YEmUp1WeHbp
-	 +9tzdd++8HM9a69Ji2IJQSmi1QHZMfe/9hChizFNVyE1JPOT8IvmDE9WTnoV60Cx10Q==
+	t=1797127818;
+	b=Xs5rF/vl6w0hj93nemp3OJJsYlzgQU5JAd/wrM5HKE4shA9mEGaNTjrFZSF4UOZ/X14C
+	 ch+abgYeqEMVt/qirl2IBIIIro0TdD9vPRGth0gP4VjD8a87y4ruhAsgc+FTXPhLh6c1s
+	 dFviX1Z4U2lCMR4HCvlc5zJYYk/3PZEwhbizxnfc2ID/UcjIqNXDIGO5c3gqAvkUj3Wyb
+	 34XU3QWTeWOLwMJ/BcbvSkL9XTaatwh0UzSRpDiE8VkUEWoWO1VVoloNuUlzm9Yi0Sdbr
+	 MhvIvGLI4OzR9s3kyxbIJlS2p+lclWdgEWucOSUk2hyxI6vP8biVu9nBrXgCitawFSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126875;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
-	b=IvXwEBmtzlksQdVzMBSCtZ48b/UkQb0CwaTUppAgsKBsWVzDPGN4K+f0KiFw5Y/wNpvw
-	 3q2A0taUNkOiL147NB19w6wHdOAXcUT8EkJTgXoqx2CMCH/aWRQuy+AKmlABO8ELVZX6Y
-	 m2kbYWdpNb1HxlBKOb7RdmkRmLQq0EFtcMY0YUti9fe30Wqq3PCdp0VQk4bzGKe7B63QT
-	 FcOrKI8yG30xfXtujY5ZJWUJSlqpSXVOKjxH9kUQf1PvAMLCi/vWHASlXMSTe3sLmc+r1
-	 AMSy4oVvIFzjhOwDWusiCqWAUfho2/qDYobyHOACkfYm8jbGRQIeANX76G7u0fHZhRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797127818;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pguWSuCTnFRfF4SSIsm93fF5LgqkgHKFT+FN2LA6t7M=;
+	b=3Mo9j0tu2qGilY19PB2FzDS/jc7ifsKc8deK7nC+fOdbT3hPvYLz/VPKFvuZiMizHGAi
+	 9xNLdFAQ3RO4d1gzpyzrDLQXj5DdIViXDxCZOuMIJ+IFLxvWuHCGG0fYZWDonCB2EinYz
+	 O16I7MCvquuhpWGpLRYfnbDdTO/FhJHmZPUDiwi4RgF70lu+ZWF3hLDuImYiiqcg/gupV
+	 YZPwiKKpEPS+911avUUj9ZRy7HD+jbyT2CXccuK/CgbZeFaw7MYOO4UAlA/mg93Z2AnRK
+	 IK0JX1gHASngQfj7SzPvuUJNpD3zqoLbqvMP5YTb8JoojFT7VrAVaI5/DfzsrdjeTvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahU6SkyX;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=zZNzLDBV;
+	arc=none smtp.remote-ip=79.135.106.29
+Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB4F606A685
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB4F606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE15D606A31A
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 02:10:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE15D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahU6SkyX
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso1020697a91.2
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:54:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797126874; x=1797731674; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
-        b=ahU6SkyX9MEMVveRSa0JZ34N5z7yPN5rnTTEJEnY0Mwv/CdEtOPJx3HHuHTt/PkBs9
-         isrPFPdD9YHLrqYmzcS6/nwPjxhmaLq+3pVOZlXv0jiNduw7EeOXKuFwoaRD1K008Frf
-         rtYG4ftn41Xwfw1VI0LuTzJrdroXXMpB2gZwjsbdb+a5bG3fxGf8YaR3xpxfzZQGHfaJ
-         PiEdlIBbAP6G3nHQPjiXQhTGZYaJMRj6jygAOFf/Yrzh4c1b0zkELCdANQ6iync1tAxh
-         8J0xWHtdn4XDMcMf0sr006eiO4i3EOKHPoOKYHnIQI33Ie7AGgg4fWon3b7XNrS+rWwD
-         zbKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797126874; x=1797731674;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
-        b=BgfJ3QgPDq7pq6+EvCK1y+qrghoROug8K95O6a6dsiMnReD3Eh+eM8bk9m2/crH+BS
-         LeBO7Hha1LN2cawfVbBdJ4U2gY4gJIqqVvHy/2JW6EJS/WYsBh8VsJ0SF2jAUmDV3i4A
-         YHBut2HthBFy7zLJyuTTGpXwEcwSvEQMgA2j31H9Dz/XYoVPoCiLlqUNNPWIVLXTkq7H
-         c3EEwZbkkQiZuMZcMSlbCvd5lM6nphuLJqLtZPGcCoQIzBonyUNQ6pM9A+DubSQAp459
-         Cep5DnXiEAxLtVbGty2Y6XYIA2wvJDrely2RXNd2s2/jvKZAj1z+dgvRuSQGMW74Q8c+
-         Qetg==
-X-Forwarded-Encrypted: i=1; AL+hErEa1ByYMf2Bijq7kVAK7cE3BuTdiZmavMObsb+Xo53y2pjwA9lUIexJXNtyIyhW9dvsUg0Or2I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrpbjy2+e0a4vTZgLNeoUgPVWE6QcJfNgM7MN3Hu+gIHMv4N9A
-	HHOakq77ogrIoTiAjIunojrJeiWM6juyLwyFnk7qHOJl6OvGR3yr3nEN
-X-Gm-Gg: AZFdTZcbzhhQWNXFK93OaCqi1jadzV4NPdJTc2uAuTwoKuM3ctIn/86ptPfZjPzfTWm
-	MAreWtNDNSMACMxbFat870jhoY8FrnCN6QlJtOeOXpK7b8UJQNE81jrB0qPVbF3ua6fBLfkyFGU
-	iH+r+XZdqMaHEB37LHxdBpxe+NKs0+PqoFfhlUPcPP0tz0DGxtrqc71zwsdN7zkopTPJsc2Q1Ah
-	Crrr3LOcQC0vVZoLAohAvC/C7QlYYcd4yQ2Fefvxpct2lnz2ZJkxG8U4M1KowHilmu2Fsj90fH7
-	DtskzlRSAXcg0Uj+YPr6Iu2w1p1TW5Dz4BduQVzIE4hEkvjX/01M1U0Ix+2HtQtQAJh/qJbesBN
-	jacoc0hzREXwgFML8SvmFKejMeKA9QDHKdONgos+ZSBcS2fvYw7F594MPwoM/uwqXTO/mOv9rzw
-	/NK83miNVR+hoCdXgm4BbjA3k4whRN9coVieK1wGhCICB9pVsT+Df0Lbj76+AEB8+ZQzvQcGnkj
-	mTDBEjiKk8Vuw8Kezw4/Mn3J2FkL47e3MiQZG4qRpGFge1+42j0xH0vh+aqI1Abgv0z74Zh9sfo
-	4MBpqoRDhaaB8EgcHI0xkjk2iAC/9HjMr6HmqYha2wL8S0A+KPPzC7umjUYNg3bw14G0bgSTSX1
-	6WGMqRqnaxZS2QKpcbhEVgP33GgozsnhR1A==
-X-Received: by 2002:a17:90b:3f10:b0:3b3:bb55:d9c with SMTP id 98e67ed59e1d1-3b8e9d2c08emr1854160a91.2.1797126874104;
-        Sat, 12 Dec 2026 17:54:34 -0800 (PST)
-Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4897a2sm9833947a91.7.2026.12.12.17.54.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 17:54:33 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 01:54:33 +0000
-Message-Id: <DNJ8B44JLISI.1RNTU4W4IHU2K@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-Cc: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
- <dtatulea@nvidia.com>, <noren@nvidia.com>, <netdev@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
- <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>, "Jakub
- Kicinski" <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
- "Saeed Mahameed" <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch"
- <mbloch@nvidia.com>
-Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com> <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com> <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch> <DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com> <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=zZNzLDBV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797127815; x=1797387015;
+	bh=pguWSuCTnFRfF4SSIsm93fF5LgqkgHKFT+FN2LA6t7M=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=zZNzLDBVwBnWty8V2vBYhpQtmbSVji9dYsz994p9lBfn3feoPMjJ1ESGn2CHJHVQo
+	 u0BnuM+zcaeKgqxGPivtTO4B1Xjwpkz/zOjfC49XTSsWS7JwjDZjPj1qOOX8LTkj9v
+	 qJvqIJgLueZrp43hz4ugn2x5b6ErwojQkluEJM1C4UOFrI6lXr8GIoutLAPx+WmHNr
+	 KGeZy4MYHM3lVMt/qBZ/jU9UuyH2RynYtZ/stNOA2o+dZUdGD4P9A0zWm0hO8GaNq6
+	 hmAeFUhTVo57nckjI2L1ZMOd3OdMhPN0wNpWnQt0bDiXsjp9ed6dgHJzVgVc2D8Woa
+	 HgABUnUTv08sg==
+Date: Sun, 13 Dec 2026 02:10:08 +0000
+To: "swing.chen" <swing.chen@ugreen.com>
+From: Richard DeFrese <richard.defrese@proton.me>
+Cc: netdev@vger.kernel.org, hanson.wang@ugreen.com, Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vlad Banea <montrealtango@gmail.com>
+Subject: Re: [RFC PATCH net] r8169: order TX completion reads after observing cur_tx
+Message-ID: <20261213020948.1098190-1-richard.defrese@proton.me>
+In-Reply-To: <20261204023642.2933576-1-swing.chen@ugreen.com>
+References: <20261204023642.2933576-1-swing.chen@ugreen.com>
+Feedback-ID: 216883557:user:proton
+X-Pm-Message-ID: 79c509f6898ed9d956e1599c39731fd716b8bfd3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,34 +64,319 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 08:45 AM Andrew Lunn <andrew@lunn.ch> wrote:
-> Which is an interesting area to explore. Are you trading one set of
-> bugs for another, or are there less bugs overall? From the users
-> perspective, the kernel cancelling a bpf_nic op is a bug, even if it
-> does not cause a crash. The MAC stops working.
+On Fri, Dec 04, 2026 at 10:36:42AM +0800, swing.chen wrote:
+> RFC question: would you keep the release/acquire pairing and leave BQL
+> accounting where it is?
 
-MAC stops working _for_a_second_, the hosts stays up and TCP conncetions
-surive. That's a big difference.
-If the bug fires after every restart then yeah,
-the MAC is down until a fixed driver is loaded.
-A driver in bpf_nic doesn't mean that you can be sloppy in writing drivers.
-It prevents attacks on the drivers that developers didn't think about.
+A data point: on my board the rtl_tx() hunk alone (smp_load_acquire()
+of cur_tx; xmit side and BQL accounting unchanged) removes the stall.
 
-> You will need a fuller coverage of the API calls in the MAC driver
-> before you can answer that, one that allows you to reconfigure the
-> rings, change the MTU, etc, which then gets you into the territory
-> where you can see an ENOMEM and need to do a role back.
+Setup:
+- Orange Pi 5 Plus (RK3588, 4x Cortex-A76 + 4x Cortex-A55), on-board
+  RTL8125B (XID 641, firmware rtl8125b-2_0.0.2 07/13/20), 1 Gbit/s.
+- Rockchip vendor 6.1 kernel. Its r8169_main.c is the stable 6.1.y
+  driver plus unrelated vendor changes (DT LED setup, one extra device
+  ID). It has the stable backport of c71e3a5cffd5, which your vendor
+  baseline lacks, and the stall happens with it.
+- Load: dd of 300 MiB from an NFSv3 mount (rsize 131072), page cache
+  dropped before each read, napi_defer_hard_irqs and gro_flush_timeout
+  at 0 (the 6.1 default), checked before and after every read.
+- Each variant loaded as a module into the same boot, in blocks of 20
+  reads, block order rotated each round, 10 rounds.
+- Not run on net or mainline; no kernel selftests.
 
-MTU change is already there. It doesn't reallocate anything,
-since rx buffers fit max_mtu.
+Results, one boot, interleaved (stalled: reads with at least one Tx
+timeout):
 
-Ring resize is not in this series to make things minimal as I explained
-in the previous email, but since you brought up it again...
-I found an example to what I was saying earlier: "It's hard to test"....
-i40e allocates the new rings first, as netdev driver philosophy demands...
-year for nine years its ENOMEM rollback could free the live tx rings and
-panic the kernel. 
-Commit 4957f668681a fixed that last month.
-And i40e as bpf_nic would have prevented the crash. See?
+  variant                       reads  stalled  Tx timeouts  stale reads
+  unmodified                      200      118          184            -
+  rtl_tx() hunk only              200        0            0            -
+  unmodified + recorder           200      112          162          162
+  rtl_tx() hunk + recorder        200        0            0            0
+
+Per round, the unmodified driver stalled in 8 to 16 of its 20 reads,
+the rtl_tx() hunk in none of its 20. The rate differs from run to run
+on this board (about 8% of reads in an earlier run in the same boot,
+59% in this one; I do not know why), which is why the variants were
+interleaved.
+
+The recorder is the test patch below. When rtl_tx() reads opts1
+without DescOwn, it does smp_rmb() and reads opts1 again. A descriptor
+between dirty_tx and cur_tx only goes from owned to completed, and the
+slot cannot be reused before rtl_tx() moves dirty_tx past it, which it
+does only after its loop, so DescOwn on the second read means the
+first read was stale. It stores the pair with a timestamp and prints
+it only at a Tx timeout or at ifdown, and rtl_tx() goes on with the
+first value as before. Its smp_rmb() also orders the loads after it
+(tx_skb[], skb->len and the descriptor address), so in the recorder rows
+only the opts1 load can be stale, and that alone gives about the same
+stall rate (112 against 118 stalled reads).
+
+In the "unmodified + recorder" run:
+- each of the 162 Tx timeouts was preceded by exactly one record, for
+  the entry just before the oldest pending one, 5 to 32 s earlier
+  (median 5.5 s);
+- every record was followed by a timeout: none was left to print when
+  the interface was closed after each block;
+- every record read 0x10000042, then 0xb0000042;
+- at every timeout the oldest pending descriptor still had DescOwn set.
+
+0x10000042 is a 66-byte frame with LastFrag, as rtl8169_start_xmit()
+leaves the descriptor before dma_wmb(); 0xb0000042 adds the DescOwn |
+FirstFrag it stores after dma_wmb() and __netdev_sent_queue(). So
+rtl_tx() had loaded the new cur_tx but read opts1 from before the
+DescOwn store, treated the descriptor as completed, unmapped and zeroed
+it. The chip then stops at the cleared slot until the watchdog. The
+first timeout of the recorder run, with its lines:
+
+  NETDEV WATCHDOG: CPU: 5: transmit queue 0 timed out 5004 ms
+  txrec: Tx timeout at 97797.440248 s: cur_tx 162127 dirty_tx 162118, oldes=
+t pending entry 70 opts1 b0000042
+  txrec: stale Tx descriptor read #1 at 97792.436801 s (printed at Tx timeo=
+ut): entry 69 opts1 10000042 then b0000042, cpu 5
+
+Receive keeps working and no error is counted. This is the mechanism
+Hanson described in [1]; here it ends in a stall rather than the DQL
+BUG (two of his four oopses were preceded by a Tx timeout, as here).
+
+Earlier runs agree: a plain smp_rmb() before the opts1 load gave no
+stall in 280 reads over two boots. With napi_defer_hard_irqs 1 and
+gro_flush_timeout 20000, r8169's default since 42f66a44d837 ("r8169:
+enable GRO software interrupt coalescing per default"), I saw no stall
+in 55 reads: rarer, I expect, not gone.
+
+The rtl_tx() loop and the cur_tx publish are the same on net, so this
+should show it there on an arm64 board (not tried; all 162 stale reads
+here were on CPU 5, a Cortex-A76, which took the NIC interrupt):
+
+  echo 0 > /sys/class/net/<if>/napi_defer_hard_irqs
+  echo 0 > /sys/class/net/<if>/gro_flush_timeout
+  sync; echo 1 > /proc/sys/vm/drop_caches
+  dd if=3D<file of 300 MiB or more on an NFSv3 mount with rsize=3D131072> o=
+f=3D/dev/null bs=3D4M count=3D75
+  cat /sys/class/net/<if>/queues/tx-0/tx_timeout
+
+Repeat the last three lines 20 times or more. A stall shows as dd
+pausing for 5 s or longer, a NETDEV WATCHDOG line in dmesg and
+tx_timeout going up. The race seems to need the sends on another CPU
+than the one running NAPI; the NFS client's unbound kworkers do that by
+default (with the unbound workqueues and the reader confined to the NAPI
+CPU I saw no stall in 80 reads).
+
+Either fix (the acquire load, or an smp_rmb() before the opts1 load)
+also orders the reads after the cur_tx load: tx_skb and skb->len in
+the loop, and the BQL counters after it. __netdev_sent_queue() already
+comes before the smp_wmb(), so the acquire load covers the BQL ordering
+Hanson asked about without moving it. That part is from reading the
+code: I have never hit the DQL BUG on this board, so I cannot say
+whether the BQL move matters for your panic. As Hanson wrote in [1],
+the loop condition's control dependency does not order the opts1
+load; smp_wmb() pairs with an acquire (memory-barriers.txt, SMP
+BARRIER PAIRING), so the acquire you already have is enough. If you
+keep only that hunk, the comment could name the smp_wmb().
+
+rtl_tx() had an rmb() in this place until a0750138704a. That commit
+moved the cur_tx update behind the write barrier, but also moved the
+read barrier behind the DescOwn test as dma_rmb(), after the opts1
+load it had to precede (101438729d84 later removed that dma_rmb()).
+So for the respin I would suggest:
+
+  Fixes: a0750138704a ("r8169: Use dma_rmb() and dma_wmb() for DescOwn chec=
+ks")
+  Cc: stable@vger.kernel.org
+
+The Sashiko review of Vlad's vector-map recheck patch pointed at the
+same missing barrier [2], and Vlad offered a separate patch for it
+[3], so I have Cc'd him. The rtl_tx() hunk applies cleanly on top of
+his v2 (checked with git apply on net). This 6.1 driver has no
+vector-map support, so what I see is not the stall his patch
+addresses.
+
+I will run the respin on this board, backported to its 6.1 kernel,
+and reply to it with my Tested-by.
+
+How this was done: I hit the stall in real use on this board and found
+your and Hanson's posts while checking upstream. At my request an AI
+coding agent (Claude Code) traced it to the missing barrier, wrote the
+recorder, built the test kernels and modules, ran the reads on my
+board and drafted this mail. I reviewed the results and the text and
+will answer for them.
+
+[1] https://lore.kernel.org/netdev/20261118141130.2694997-1-hanson.wang@ugr=
+een.com/
+[2] https://lore.kernel.org/netdev/179592208502.3146.8715233436463560934@ke=
+rnel.org/
+[3] https://lore.kernel.org/netdev/CAODTFJSonuueXOhoX6F84TgmeGeZVTB9Mu-ULvE=
+ND91X742pNQ@mail.gmail.com/
+
+Test only, not for merging: the recorder used above, against stable
+v6.1.191 (the board ran the same lines in its vendor copy of the file;
+only the context of the second hunk differs).
+
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethern=
+et/realtek/r8169_main.c
+index 416153b..17515fb 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -615,6 +615,19 @@ enum rtl_dash_type {
+ =09RTL_DASH_EP,
+ };
+=20
++/* Test only: a Tx descriptor that rtl_tx() read as completed, while a sec=
+ond
++ * read after smp_rmb() showed DescOwn. See rtl_txrec_check().
++ */
++struct rtl_txrec {
++=09u64 ns;=09=09/* ktime_get_ns() when seen */
++=09u32 entry;=09/* Tx ring entry */
++=09u32 first;=09/* opts1 as rtl_tx() read it */
++=09u32 again;=09/* opts1 read again after smp_rmb() */
++=09int cpu;
++};
++
++#define RTL_TXREC_N=0932
++
+ struct rtl8169_private {
+ =09void __iomem *mmio_addr;=09/* memory map physical address */
+ =09struct pci_dev *pci_dev;
+@@ -658,6 +671,11 @@ struct rtl8169_private {
+ =09struct rtl_fw *rtl_fw;
+=20
+ =09u32 ocp_base;
++
++=09/* Test only. Last, so that the fields above keep their offsets. */
++=09struct rtl_txrec txrec[RTL_TXREC_N];
++=09unsigned int txrec_head;=09/* records written, by rtl_tx() only */
++=09unsigned int txrec_shown;=09/* records printed, see rtl_txrec_dump() */
+ };
+=20
+ typedef void (*rtl_generic_fct)(struct rtl8169_private *tp);
+@@ -4047,9 +4065,54 @@ static void rtl_reset_work(struct rtl8169_private *t=
+p)
+ =09rtl_hw_start(tp);
+ }
+=20
++/* Test only. Print the records not printed yet. Runs from the Tx watchdog=
+ and
++ * from rtl8169_close(), never both at once: __dev_close_many() stops the
++ * watchdog under the Tx lock before it calls ndo_stop. rtl_tx() may add
++ * records concurrently in the first case, which can at worst garble a rec=
+ord
++ * that is overwritten while printed.
++ */
++static void rtl_txrec_dump(struct rtl8169_private *tp, const char *why)
++{
++=09/* Pairs with smp_store_release() in rtl_txrec_check() */
++=09unsigned int head =3D smp_load_acquire(&tp->txrec_head);
++=09unsigned int i =3D tp->txrec_shown;
++
++=09if (head - i > RTL_TXREC_N) {
++=09=09netdev_warn(tp->dev, "txrec: %u records lost\n",
++=09=09=09    head - i - RTL_TXREC_N);
++=09=09i =3D head - RTL_TXREC_N;
++=09}
++
++=09for (; i !=3D head; i++) {
++=09=09const struct rtl_txrec *r =3D &tp->txrec[i % RTL_TXREC_N];
++=09=09u32 rem;
++=09=09u64 sec;
++
++=09=09sec =3D div_u64_rem(r->ns, NSEC_PER_SEC, &rem);
++=09=09netdev_warn(tp->dev,
++=09=09=09    "txrec: stale Tx descriptor read #%u at %llu.%06lu s (printed=
+ at %s): entry %u opts1 %08x then %08x, cpu %d\n",
++=09=09=09    i + 1, sec, rem / NSEC_PER_USEC, why,
++=09=09=09    r->entry, r->first, r->again, r->cpu);
++=09}
++=09tp->txrec_shown =3D head;
++}
++
+ static void rtl8169_tx_timeout(struct net_device *dev, unsigned int txqueu=
+e)
+ {
+ =09struct rtl8169_private *tp =3D netdev_priv(dev);
++=09unsigned int dirty_tx, entry;
++=09u32 rem, opts1;
++=09u64 sec;
++
++=09sec =3D div_u64_rem(ktime_get_ns(), NSEC_PER_SEC, &rem);
++=09dirty_tx =3D READ_ONCE(tp->dirty_tx);
++=09entry =3D dirty_tx % NUM_TX_DESC;
++=09opts1 =3D le32_to_cpu(READ_ONCE(tp->TxDescArray[entry].opts1));
++
++=09netdev_warn(dev, "txrec: Tx timeout at %llu.%06lu s: cur_tx %u dirty_tx=
+ %u, oldest pending entry %u opts1 %08x\n",
++=09=09    sec, rem / NSEC_PER_USEC, READ_ONCE(tp->cur_tx), dirty_tx,
++=09=09    entry, opts1);
++=09rtl_txrec_dump(tp, "Tx timeout");
+=20
+ =09rtl_schedule_task(tp, RTL_FLAG_TASK_TX_TIMEOUT);
+ }
+@@ -4457,6 +4520,39 @@ static void rtl8169_pcierr_interrupt(struct net_devi=
+ce *dev)
+ =09rtl_schedule_task(tp, RTL_FLAG_TASK_RESET_PENDING);
+ }
+=20
++/* Test only. Between dirty_tx and cur_tx a descriptor only goes from owne=
+d by
++ * the chip to completed. If a descriptor that was just read without DescO=
+wn
++ * shows DescOwn when read again after a read barrier, the first read retu=
+rned
++ * a value from before rtl8169_start_xmit() handed the descriptor over. Re=
+cord
++ * it; rtl_tx() goes on with the first value, as without this check. The
++ * barrier also orders the reads that follow (tx_skb[], the descriptor
++ * address), so with this check only opts1 can be stale.
++ */
++static void rtl_txrec_check(struct rtl8169_private *tp, unsigned int entry=
+,
++=09=09=09    u32 first)
++{
++=09struct rtl_txrec *r;
++=09u32 again;
++
++=09/* Pairs with smp_wmb() before the cur_tx update in
++=09 * rtl8169_start_xmit(): the second read is ordered after the cur_tx
++=09 * load, so it sees at least what that cur_tx covers.
++=09 */
++=09smp_rmb();
++=09again =3D le32_to_cpu(READ_ONCE(tp->TxDescArray[entry].opts1));
++=09if (!(again & DescOwn))
++=09=09return;
++
++=09r =3D &tp->txrec[tp->txrec_head % RTL_TXREC_N];
++=09r->ns =3D ktime_get_ns();
++=09r->entry =3D entry;
++=09r->first =3D first;
++=09r->again =3D again;
++=09r->cpu =3D smp_processor_id();
++=09/* Publish the record before the count; pairs with rtl_txrec_dump() */
++=09smp_store_release(&tp->txrec_head, tp->txrec_head + 1);
++}
++
+ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
+ =09=09   int budget)
+ {
+@@ -4473,6 +4569,8 @@ static void rtl_tx(struct net_device *dev, struct rtl=
+8169_private *tp,
+ =09=09if (status & DescOwn)
+ =09=09=09break;
+=20
++=09=09rtl_txrec_check(tp, entry, status);
++
+ =09=09skb =3D tp->tx_skb[entry].skb;
+ =09=09rtl8169_unmap_tx_skb(tp, entry);
+=20
+@@ -4778,6 +4876,7 @@ static int rtl8169_close(struct net_device *dev)
+=20
+ =09netif_stop_queue(dev);
+ =09rtl8169_down(tp);
++=09rtl_txrec_dump(tp, "close");
+ =09rtl8169_rx_clear(tp);
+=20
+ =09cancel_work(&tp->wk.work);
 
