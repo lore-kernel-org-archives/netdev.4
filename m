@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150555;
-	b=C9ce1aZdIH57ts1lgtqY1aXPnmr7bZ5p7KFO0p+Coz81UIzLL5PFCCygCUhO88U+FQFq
-	 1rtIvSXzuaNnf9RXKrngjQULABbk3ZDXZ01YdJXECVYJAisMLUMPCAbMsJfQbJrB3O6UL
-	 JfMbca5B0nJ3aUKj5pSgr6jOvdxuzVOPOIr/M4FVZROth/tS1k9ZfW2/HDEle0MS90lUy
-	 XoQBC0XcP79ufmdnMf3BvHBNGjebphvRyU263MbbRxtqEMK/6ztUGVT46E0VobMNFYovI
-	 JgSQ4vl4ai4JO4SYOCU4iEmyTCWgz3oOcyU7loLUWh8oRzvKmBc6KhZlsOFISRRPPAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150555;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dcHNqyHIN+NM+o7WSybb4D9iSCSwgqwBdOLBbwi5stU=;
-	b=RCxJSFXkGi52NJApjeMEFMZmaQFSVrO19fDTW+pKd7c/OZAL8RCcv6XHHn1LCA0cnbgb
-	 pnfFD9Y0DKOlMgRLwsD2WSy30PniwEB1xgJZRFBT5mvOYNmBIwFZgMfJFy9SW142MQVuB
-	 CXPSFlbkuhK9NNVnCMIeVuG9yfckNdtncJ4EI9pFQ+dsXibWEpOfr4tFeGuMpbT/c1ek8
-	 ZGe8GETQOwH8ku3ahvyejHxDroOhod+HiwMNk2E7tw2VUtKqpZg37uFi75V66HixXA7TL
-	 ZTDFie+/gSo4oe8IoNNMYMGv4VGvNuQO2Oc70LdvSwWr+qTJM+0EYY5P36P6cZj1Fqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmYV03x6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797150694;
+	b=bKkK61UfYF0WX+MbakGPVV9cPsn6B75TphCj0wfhKpDI6KAF75yljp7UoZfcQ15jQ+qg
+	 mW6tZwkmbYJk7zJSruN2cIkNRM2k5eG/M+/uB2CmjFxTBeLKtbVajBtw3ZM8HtvHZz7tK
+	 OlOaT89Yl9btwFf6evkyS74u3CQUuAmyUfNr4zpGgSpdyduw6nT3Wy+V5HOAscsxuSFrL
+	 WkKbNzA2jUVdMyTD7aOVCBlq616848GSKD4Vb5vCR9qg8XSsk5akrmfUxgS7iWelJLCIQ
+	 cjdsNLuwALToTLCTaFvM4PPIm7aldeIvZV9wteBvgR4i7iw6TBM76JX1kRx5O0ZOshA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150694;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yWgBJP9/WdN1fa1zs8QYxpVZzsZo6FWzd6eRGxhsSX8=;
+	b=nod25auDNbMYf7CcNxWKKXoSZYNPokDXb35DB/V73TZki8tfHwe1ogHEj/fYB8YIwRhY
+	 yHTuC5xW2belLfglsgqSfVZ6Hi9VlDOwGr1hhg2lBBpA72v/5BKkPAjVWWf609J15QV69
+	 eH+9L9pYTd1FUl1euZAtT5ks7Rp153G9oUY8Xl5HI09nEbAib3bS0W6HAqjfUXKow2pLp
+	 SGi/NGDTtQ2HBimZMzuFwlScpjw1WobeeAEavTWdFjCMZNn+iQmUrcYCvlG4SlD8obMNk
+	 VFE1T4xgG07yWUZsRLsP7PERgjPRM2VnictyC4bjgdWild7lZ7I9fRBz2xkX6o4GHhw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S+cbThSR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.30
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010030.outbound.protection.outlook.com [40.93.198.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17082606A327
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 08:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A652606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 08:31:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A652606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmYV03x6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEEC31F0156A
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 08:29:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150554;
-	bh=dcHNqyHIN+NM+o7WSybb4D9iSCSwgqwBdOLBbwi5stU=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=SmYV03x6CIoFei1WItz6S9XUk4NwAixKmYj9MglJ4qZYuMZtKElOlEV3BgSbKFliZ
-	 6IsxSUvoiqTzeV3xDcy4a1xos93Qx34+JBeXXeS4tCLlwO6Q2aPll6tzs6CY8uwB6p
-	 vbAcLgukEiXCvpVOEshQREOSC8E5MFgpa1cI16iXN9WqS5vIslQjiSrTGdHoGpDweU
-	 ZE7Y6pInCGhVWXcbIRvaZddx0fvshJI6LD0T9dOHXgLmKDH0p0UbADlz2kTs2efEPN
-	 GHuJxBaEkd4Tjp/WkF0qe+iLtRizKImWs8sgmn+OeP3Q/Suu1LyUs9KKSSNbqMbnG2
-	 8DYXVlcHRuWgg==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so3258632e87.1
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:29:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHrtzCZMXXhAyYFgxTd8Fd1EHk0gyspFYqhuYZ6luIBZZMS2VGMlg0pNuM45bjDrCx9wi3Dt2I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGGz2VsbOUHJbVVTw02O9mbj20RoRueFYX2VUAR+m4IPAD9KFg
-	nTL4PGZvgmL++Sgbja8lfMptduAyYdUgFC8RKXCIP0L5hic2C3WE/O8tjC+YZIpa4XRJFvQv87P
-	/FyLJA9a6HWPBWB/4rJTab/EzA7qzlzA=
-X-Received: by 2002:a05:6512:3988:b0:5c1:4ef7:d9d with SMTP id
- 2adb3069b0e04-5c51897dafbmr486849e87.53.1797150552952; Sun, 13 Dec 2026
- 00:29:12 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S+cbThSR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kr8TvFVpPeT+fNzhrq5t+eGm+2ZDqfYe6uipombv6igd+h+pvYL8Bv1DTcRRy5qK4bKyyJMt+NtzhK6Du29qi0GfCB7xHuD4jzFvozLfCHe0CejGyOHW/o883IRTF9U6NjJuf9Aiicnb1RwmICyo1JUtj4Vmhh/Wa7fMDAK2fYEKfIoWUvIAbWgcczL8y0Mb9iBRt4/xIYHB65pfnXWfabCZZmTwHpmxwOupqdu/AR6BEZpO0+JjqtBfLQeU5xJ/2NnCFb5XbQMfHSQ2Qbuz7Dhr9kgd2G1Ktw2KvYD50xXYw+ZX5EwpmE4sh/fx8AvvR+HzCpuX6RF1qJc9NQ88Zg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yWgBJP9/WdN1fa1zs8QYxpVZzsZo6FWzd6eRGxhsSX8=;
+ b=TqUDDoFRKQpHV90Xij+zF1/7xaal4DXhsTyiZhaVxxcX6f3M9SZmUSpbXtktvkEOvFr+XpTRO59aryToE9zgdUwxm7ZDZjZ3Q/NOfcUoxJUQXrddkk+ueftcUXIqCAgg5As22Zy95qlkTmLHsZCKm7C7+uPeOYGX6jQe5030Z3MqYFUXvyGht89afHhGwIKxEMVOaQm8mgYBMy5ICR+sXtJVyo76inv9pAIsEQytOC7C3+CA2JsWbXvjc11piadtFpXECac5l7vOgd4l2dLvYUYxZsUBLRRO9ohvCFGJ9ORcnLPMkTPgFcx9hApb0pSFV2CAdqUVvXT+xNhhYa47kg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yWgBJP9/WdN1fa1zs8QYxpVZzsZo6FWzd6eRGxhsSX8=;
+ b=S+cbThSREstvPqLMzj+xj6sGmmfz2Goz9xbm5tmV86PhjLw986E3OYXGV892lLlRFWYApvSAy5hqV5UVrGH/YPV/Qh8Qoeebg7QuF49WxoYrKTj5Yp/mSIHOJm9THiNdflQeNEiXEAv35cmJ5pfpc/ibXJtK+WRh/oqxlNGNXp6pp9PN5ikwSUbDJwJTfzn9TgRGNj06pDPxKFsgq6qiLK6F0CazPxfzx4TkcC3oZxBrZrF80WFLFT2ZQq5vLRAUx/OQLFTw/a07aYAHfiXt6Ki4uZVFVxZO6+nxVM0lMYhE2Lhol7aZFYA3d4iqB595tBi/9EQFcYI2g6BIqqpWKQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by MN0PR12MB6366.namprd12.prod.outlook.com (2603:10b6:208:3c1::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 08:31:29 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 08:31:29 +0000
+Date: Sun, 13 Dec 2026 10:31:20 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Ren Wei <weir@nebusec.ai>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org, dsahern@kernel.org, u9012063@gmail.com,
+	mvohra@vmware.com, matthias.may@westermo.com, vega@nebusec.ai,
+	sashiko-bot@kernel.org, rakukuip@gmail.com
+Subject: Re: [PATCH net v2] net: erspan: avoid out-of-bounds reads on short
+ non-IP frames
+Message-ID: <20261213083120.GA445774@shredder>
+References: <20261207022418.3759355-1-weir@nebusec.ai>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207022418.3759355-1-weir@nebusec.ai>
+X-ClientProxiedBy: TLZP290CA0002.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:9::8)
+ To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,309 +98,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208145335.2357050-2-wens@kernel.org> <179695259614.3148.12767890861354021550@kernel.org>
-In-Reply-To: <179695259614.3148.12767890861354021550@kernel.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 13 Dec 2026 16:28:59 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67FBjrLQNnOWiuSmOCn873Ug7ed5erzh=KyhidjYog3AQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o0jCZjWO8ErUBRQwfF2w0JReB-O_Zjom-CQWVzgkvA8NHjRZ-oADjFTac
-Message-ID: <CAGb2v67FBjrLQNnOWiuSmOCn873Ug7ed5erzh=KyhidjYog3AQ@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes
- within 11-bit descriptor field
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	aiyengar1990@gmail.com, james.hilliard1@gmail.com, 
-	lorenzo.bianconi@oss.qualcomm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|MN0PR12MB6366:EE_
+X-MS-Office365-Filtering-Correlation-Id: b46ce1bb-a020-4fb1-09bb-08df58f37c15
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|11063799006|261022075727099003|261021123027099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|22082099003|18002099003|56012099006|261009223027099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	jQsD9TDmpyCvzZKgiQAc3H6Cl60Ifhbl8JYau+cIOCkAcVCY3eBaenVU9rf+sXpvWcLReK/tZeZVKl6nlD+/T6uIrvVUqURpZIunX2DgvStDuL8WDJV1wHSRzO9CgY+ofxrasNTSxYcbOcsVLGI2Uh4eTw1QNyrrSbAPHGapqPrdOMO/C2IGrayNPYkmtItir66xv9Rb4bsJnDCDPsJRn1nQ2PWZrQHfnejVgZcqGIhLCquRT7mPiNxkn+m4lUgLt9dEQCTfZHiH3q9PyEDk5exRBGr00LQ8gQx44yu2c3p8g+j0o1+7wklZH2tir6iHNsH60QTxx7wstgDhtkn/e111Szy2y2f/X6RyOsYLy11lZyVjd+CH3+Ka5ujYXUywQg7onuuw7UsnV1OY2nC44RcxslthiAPEj2LBXH9wStDVbPyQgb5IJaMV5KrLYymN+NVUNG6IY1oe71wHczKjEeojCXwu3eERYPQmTWdhhFcIBfkEKsJ/uHW7ILx9wG1GnjQSTDptxfhw2kJil1erYKRNPNeb/Sb6K9sPTCplSoTRD3akfeRB0U6eSsX5zcUhHk19C2MPrmI/F3anb/VvdyLfLMOmAb20OAFR7RD0/qL8YvjLetcVdVPkJN1TfTVDiieFEpthkQhDsKNpY5njDDAmjcjAPAqgD8BWjiNmkkU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(11063799006)(261022075727099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(56012099006)(261009223027099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?oDyya+mUM/5nS4pi7Lg5gEm2d59kcPSddy9TRqe1HzDlC0kTuyk/dCoHUt7I?=
+ =?us-ascii?Q?j/Ghp+QNP7dGYlK6ihYW+amcJtuydwul9b1qOY9ZPnVAJe78nVa42y8Lx8pO?=
+ =?us-ascii?Q?6W8YIA1jfS/OtpBQ4QOYCCdxHAKJuuBQbVuUiQJXzbz3w/n1I+wxHf2x+a5O?=
+ =?us-ascii?Q?OMH96N5CGr5rg4P1ponTMPs+CBdokLuqcY+ZM8uxYvnoGIRwFP18e/zFX0lH?=
+ =?us-ascii?Q?o9F21Ml72uHbG5hizLnmOGOaOarKeW/xT741okwTnx2/eDIGOcCtJeN9sSFp?=
+ =?us-ascii?Q?jT+ziK+wzRUjE/BAFZuK+jR+abux9dalUMbHw2eEhAh5OwTOsSRYx59mX/dY?=
+ =?us-ascii?Q?4zUbITUyk6DWP1IJrOXRppSyHVkJUn6AvpZ6vCCIOmWxgHpi0YQvKwZkG2Yg?=
+ =?us-ascii?Q?NUkW/4ryELQ5tmPwf0o4V34kS1PaPTXa2Ihxj5rv4+SpF+Yz1oTY8RgBXuT/?=
+ =?us-ascii?Q?KYQPlWEUNz0JqnVGDPl5I7ZOSHi1A6mK5c2vmWRMi9jJo50lDeBiZS2WnLa1?=
+ =?us-ascii?Q?2xZXwHF5sCVg6h3ne1/Ci0fS+amDt9/e58xYOKG/wXFb8SkJseYLmjrzYi/O?=
+ =?us-ascii?Q?GeQXbgCvDK99wPiv2Vqt5b5XN81KIB207lSsijGq4MlSn5zAxT9lRF5ijIz0?=
+ =?us-ascii?Q?9lQblXSgxhSbUlnaM2IqFtr8qD+riFOd+Zw0SX/TTx02yzTpc/BzzaBGlNde?=
+ =?us-ascii?Q?ISdwlSDWY1phHvgDbm1zXwU3JkMYXBoYZ8L92H+B7QFtTDYUjNibnRwf438N?=
+ =?us-ascii?Q?hVFN+Z8K4InWl42akKR3cltW7Bkg3MclY4D7Fktc1ulfK8oCXqRmooa8zdBz?=
+ =?us-ascii?Q?tnlziK2P1GCwfvAPrn0kuLU5iYBhTHoYQfZn2hsMXOqtjTV3vFC4camLqbTn?=
+ =?us-ascii?Q?9gsE82qps4OQFFH4IDK6rCorX9YBQZkmHRwin0CpP0/pmc+hVa7fy4VubJSS?=
+ =?us-ascii?Q?fnPSm2xhZ7eExdGDRuLfqUE+DqllbndeRwE51xkJjhyETyyw52ZIRjbfSMy7?=
+ =?us-ascii?Q?djJqarZ7xDWF626AoLeWBVi9QyZtjt4k1MVh7muLnE1TbDKCrG9E5OKF9U13?=
+ =?us-ascii?Q?hhaJAJy74g4cVH574LHKieAuT4M0kswb1SeZcD1Wqwasv2+zxYSGIhwhqazr?=
+ =?us-ascii?Q?h5zpPPjeZlogHjEkLHM/g8GQqQIZlY/UD/VdGsPtXvkzw/ylYDxc4fnqUvRN?=
+ =?us-ascii?Q?ptB7C2oTRRsA6rhSrxGO1xoPNDh1lUiQKW7eQpYay+W0hQcdj981LkDJg6yD?=
+ =?us-ascii?Q?xsyPctpi6eDCYWb6wDxicZ288n2ZLUHMMFxHJmmtkKkkT1gCjC2D6aIRN8An?=
+ =?us-ascii?Q?9igy9WL1dF/DX4g+rMOea9fb7TE95EcUytGE6ZBIbiyy1deLJF8YNuf4MUwU?=
+ =?us-ascii?Q?cOqSa4z/GCKR1lu8pm8fdXnDRRPJYKuKkUc3YYkCb5nR4Ow+sXm3SPz/IQWr?=
+ =?us-ascii?Q?mR99WlHj7MHHdQM+UxBQGrQgHg9JQRfw2N1JUVwEysyhUkYl/FI63kuCIlYa?=
+ =?us-ascii?Q?xcCavSF4GtQcCHji6/09TDuY4b6U+vRwIUQlaAUkMW4i1fqe+Iijy0b8u3wW?=
+ =?us-ascii?Q?rpNWI0Ua8rUQPWj6rMZsznPHeqGKT01MgQ2wsZFr3fYjy3HseCdKlCeQDKpT?=
+ =?us-ascii?Q?bukblWTvBLKFQjJtmmVpYleqD58Zp0Z4PRzV/h5W1jZO/zke98yocuu39CNr?=
+ =?us-ascii?Q?Vw/o36VlZuG09xTeCMrfHpOuqNSQaNZeZNvucEc0GdZDsZiV?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b46ce1bb-a020-4fb1-09bb-08df58f37c15
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 08:31:29.6192
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BWSdOsMlse0KjLflV/JaM59C/LKEtHfCLLywT0Ew7P0E+o8cuxsYuonUpbnrMNytAa3Fo5nI6rGlvSvCroWGsA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6366
 
-On Fri, Dec 11, 2026 at 9:29=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 1 =C2=B7 High: 2 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Critical] RX regression for normal descriptors in ring mode: the
->   hardware is given a 2032-byte buffer 2 with no valid address.
-> - [High] TX regression for normal descriptors in ring mode.
-> - [High] The TX fix the commit message claims is in unreachable code, and
->   the reachable overflow is left unchanged.
-> - [Medium] RX regression for normal descriptors in chain mode (for
->   example dwmac-sun8i, which forces chain mode): frames of 2033..2044=E2=
-=80=A6
->
-> --
->
-> net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor fie=
-ld
->
-> This commit changes BUF_SIZE_2KiB from 2048 to 2032 so it fits in the
-> 11-bit normal descriptor buffer size field and is 16-byte aligned. It
-> also drops the "- 1" workarounds in ndesc_init_rx_desc(),
-> ndesc_rx_set_on_ring() and norm_set_tx_desc_len_on_ring().
->
-> > - chain_mode.c and ring_mode.c set bmax =3D BUF_SIZE_2KiB (2048) for
-> >   normal descriptors, which overflows the 11-bit TDES1_BUFFER1_SIZE_MAS=
-K
-> >   to 0 in norm_set_tx_desc_len_on_chain().
->
-> [Severity: High]
-> Can normal descriptors actually reach the bmax =3D BUF_SIZE_2KiB code in
-> jumbo_frm() in chain_mode.c and ring_mode.c?
->
-> stmmac_xmit() is the only caller of stmmac_jumbo_frm(), and it only
-> computes is_jumbo when enh_desc is set:
->
-> drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_xmit() {
->     ...
->         if (enh_desc)
->                 is_jumbo =3D stmmac_is_jumbo_frm(priv, skb->len, enh_desc=
-);
->     ...
-> }
->
-> With enh_desc =3D=3D 0, the !enh_desc branches of is_jumbo_frm() and the
-> bmax =3D BUF_SIZE_2KiB paths look like dead code.
->
-> In chain mode, normal descriptors take this path instead:
->
-> stmmac_xmit() non-jumbo branch
->   stmmac_prepare_tx_desc(priv, first_desc, 1, nopaged_len, ...)
->     ndesc_prepare_tx_desc()
->       norm_set_tx_desc_len_on_chain()
->
-> That function still masks the full linear length and never splits it:
->
-> static inline void norm_set_tx_desc_len_on_chain(struct dma_desc *p, int =
-len)
-> {
->         p->des1 |=3D cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
-> }
->
-> max_mtu is SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), about 3.7K. Take
-> dwmac-sun8i, which forces chain mode. Wouldn't a 2048-byte linear head
-> still get a length of 0 there, and a 3000-byte head get 952?
->
-> The truncation predates this patch. Still, the commit message says this
-> patch fixes the overflow. Could the fix cap or split the head in the
-> non-jumbo path, or enable the jumbo path for !enh_desc? The other option
-> is to drop that claim from the commit message.
+On Mon, Dec 07, 2026 at 10:24:18AM +0800, Ren Wei wrote:
+> From: Luxiao Xu <rakukuip@gmail.com>
+[...]
+>  include/net/erspan.h     |  86 +++++++++++++++++---------
+>  include/net/ip_tunnels.h |  88 +++++++++++++++++++++++---
+>  net/ipv4/ip_gre.c        |  33 +++++-----
+>  net/ipv4/ip_tunnel.c     | 129 +++++++++++++++++++++++++++++++--------
+>  net/ipv6/ip6_gre.c       |  20 +++---
+>  net/ipv6/ip6_tunnel.c    |  42 +++++++++----
+>  6 files changed, 295 insertions(+), 103 deletions(-)
 
-Will drop the claim.
+I don't think a human was involved in the creation of this mega patch
+and I'm not going to be the first one to read it. This is not reviewable
+and frankly unacceptable. The erspan.h part duplicates patches 1-2 of
+Anton's v9.
 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net=
-/ethernet/stmicro/stmmac/common.h
-> > index a972bee66504b..aa0f6c1f4bfb8 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> > @@ -523,7 +523,7 @@ struct dma_features {
-> >  #define BUF_SIZE_16KiB 16368
-> >  #define BUF_SIZE_8KiB 8188
-> >  #define BUF_SIZE_4KiB 4096
-> > -#define BUF_SIZE_2KiB 2048
-> > +#define BUF_SIZE_2KiB 2032
->
-> [ ... ]
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/=
-net/ethernet/stmicro/stmmac/descs_com.h
-> > index 9d1a94a4fa49c..2aca5d6af1092 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> > @@ -57,10 +57,10 @@ static inline void enh_set_tx_desc_len_on_ring(stru=
-ct dma_desc *p, int len)
-> >  /* Normal descriptors */
-> >  static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, i=
-nt bfsize)
-> >  {
-> > -     if (bfsize >=3D BUF_SIZE_2KiB) {
-> > +     if (bfsize > BUF_SIZE_2KiB) {
-> >               int bfsize2;
-> >
-> > -             bfsize2 =3D min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB=
- - 1);
-> > +             bfsize2 =3D min(bfsize - BUF_SIZE_2KiB, BUF_SIZE_2KiB);
-> >               p->des1 |=3D cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MA=
-SK,
-> >                                                 bfsize2));
-> >       }
->
-> [Severity: Critical]
-> With normal descriptors in ring mode, does this give the MAC a 2032-byte
-> buffer 2 with no valid buffer 2 address?
->
-> stmmac_set_bfsize() also uses BUF_SIZE_2KiB as a threshold:
->
->         else if (len > BUF_SIZE_2KiB)
->                 ret =3D BUF_SIZE_4KiB;
->
-> With the new value, len in 2033..2048 (MTU 2007..2022) now selects
-> dma_buf_sz =3D BUF_SIZE_4KiB instead of 2048. For bfsize =3D=3D 4096,
-> ndesc_init_rx_desc() programs RBS1 =3D 2032. This function then programs
-> RBS2 =3D min(4096 - 2032, 2032) =3D 2032.
->
-> In that case RDES3 is never set to a buffer address:
->
-> drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_init_rx_buffers(=
-) {
->     ...
->         if (dma_conf->dma_buf_sz =3D=3D BUF_SIZE_16KiB)
->                 stmmac_init_desc3(priv, p);
->     ...
-> }
->
-> refill_desc3() in ring_mode.c only handles BUF_SIZE_16KiB as well.
-> ndesc_ops has no set_sec_addr, so stmmac_rx_check_buf2_cap() returns
-> false.
->
-> So RDES3 stays 0 from the coherent ring allocation, or holds a timestamp
-> the hardware wrote there. dwmac1000_core_init() sets GMAC_CONTROL_JE for
-> mtu > 2000, so a remote host can send a frame of 2033 bytes or more.
-> Would the MAC then DMA the tail of that frame to bus address 0, or fault
-> under an IOMMU?
->
-> The frame still completes in one last descriptor, so stmmac_rx_buf1_len()
-> returns plen:
->
->         return min_t(unsigned int, priv->dma_conf.dma_buf_sz, plen - len)=
-;
->
-> stmmac_rx() would then build the skb with bytes 2032..plen taken from
-> stale page_pool memory. With RX COE, the skb may also be marked
-> CHECKSUM_UNNECESSARY.
->
-> Before this patch these MTUs used bfsize 2048 (RBS1 2047, RBS2 1).
-> Oversized frames spilled into the next descriptor and were discarded.
-> The missing buffer 2 address already existed for MTU > 2022 (RBS2 =3D
-> 2047). This change extends it to MTU 2007..2022.
->
-> Should RBS2 stay 0 here unless a buffer 2 address is programmed?
+If you want to help, then please review and test Anton's series instead.
 
-Indeed. RBS2 should stay 0 regardless. RX buffer size will be limited to
-BUF_SIZE_2KiB.
-
-> [ ... ]
->
-> > @@ -77,10 +77,12 @@ static inline void ndesc_end_tx_desc_on_ring(struct=
- dma_desc *p, int end)
-> >               p->des1 &=3D cpu_to_le32(~TDES1_END_RING);
-> >  }
-> >
-> > -/* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
-> > +/* The maximum buffer 1 size is BUF_SIZE_2KiB, limited by the mask and
-> > + * bus width alignment.
-> > + */
-> >  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, in=
-t len)
-> >  {
-> > -     unsigned int buffer1_max_length =3D BUF_SIZE_2KiB - 1;
-> > +     unsigned int buffer1_max_length =3D BUF_SIZE_2KiB;
-> >
-> >       if (unlikely(len > buffer1_max_length)) {
-> >               p->des1 |=3D cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MA=
-SK,
->
-> [Severity: High]
-> Can this corrupt 2033..2047 byte TX buffers for normal descriptors in
-> ring mode?
->
-> Before the patch, a linear head or frag of 2033..2047 bytes was sent from
-> buffer 1 alone. Now it gets TBS1 =3D 2032 and TBS2 =3D len - 2032, which =
-is
-> 1..15 bytes.
->
-> On TX, nothing sets a buffer 2 address for normal descriptors.
-> stmmac_xmit() only calls stmmac_is_jumbo_frm() when enh_desc is set, so
-> the non-jumbo path is used. That path only writes des2:
->
-> drivers/net/ethernet/stmicro/stmmac/norm_desc.c:ndesc_set_addr() {
->         p->des2 =3D cpu_to_le32(addr);
-> }
->
-> In ring mode, jumbo_frm() in ring_mode.c is the only TX code that writes
-> des3, and normal descriptors never reach it. clean_desc3() only clears
-> des3.
->
-> Would the MAC then read the last 1..15 bytes of the frame from the
-> address in des3 (0 or stale) instead of from the skb data? With TX
-> checksum insertion, the checksum would also be computed over those wrong
-> bytes.
->
-> This needs MTU >=3D ~2019, which max_mtu allows. A remote peer could
-> trigger it, for example with an ICMP echo request whose reply is 2033..20=
-47
-> bytes. The RK3328 board used for ring mode testing uses enhanced
-> descriptors, so the tests may not have exercised this path.
->
-> The alignment rationale in the commit message only covers RX buffer
-> sizes (RDES1 RBS1/RBS2). Is there a reason to lower the TX buffer 1 cap
-> too?
-
-No. Will switch to FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) as the buffer size
-limit in the normal descriptor TX path.
-
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/=
-net/ethernet/stmicro/stmmac/norm_desc.c
-> > index d19bf7ca4db38..624290cafa68c 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-> > @@ -115,7 +115,7 @@ static void ndesc_init_rx_desc(struct dma_desc *p, =
-int disable_rx_ic,
-> >
-> >       p->des0 |=3D cpu_to_le32(RDES0_OWN);
-> >
-> > -     bfsize1 =3D min(bfsize, BUF_SIZE_2KiB - 1);
-> > +     bfsize1 =3D min(bfsize, BUF_SIZE_2KiB);
-> >       p->des1 |=3D cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
-> >
-> >       if (descriptor_mode =3D=3D STMMAC_CHAIN_MODE)
->
-> [Severity: Medium]
-> On chain mode cores with normal descriptors, such as dwmac-sun8i, are
-> 2033..2044 byte frames that used to be received now dropped?
-
-That is true. This is unfortunately a trade-off to comply with the largest
-DMA bus width.
-
-> In chain mode RDES3 holds the next-descriptor pointer, so buffer 1 is the
-> only buffer. The H616 measurement in the commit message shows about 2044
-> usable bytes with RBS1 =3D 2047. With RBS1 =3D 2032, these frames now spa=
-n
-> two descriptors.
->
-> MTU 2007..2022 now also selects dma_buf_sz =3D 4096, but only 2032 bytes
-> are programmed per descriptor.
->
-> For a descriptor that is not the last one, ndesc_get_rx_status() does:
->
->         if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
->                 x->rx_length++;
->                 return discard_frame | rx_not_ls;
->         }
->
-> stmmac_rx() then frees the skb once it reaches the last descriptor, so
-> the whole frame is lost. At an MTU of about 2011 or higher, full-size
-> frames are dropped, for example an untagged 2033-byte frame at MTU 2015.
-> Couldn't that stall TCP connections that send full-size segments?
-
-This issue already exists for higher MTU values. It will be fixed by either
-Arun's patch capping the max MTU value, or by multi-descriptor RX support
-that I plan to send later.
-
-
-ChenYu
-
-pw-bot: cr
+pw-bot: reject
