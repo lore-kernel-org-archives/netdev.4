@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135615;
-	b=2rqIMDpXuJru1kJcFR9EnYFmJe6J2tq2HPCHUqvbVhru1qyB+zIn36IcfSz/BQBUq24s
-	 fUunjJMmbR3EqNuuJfG54+XSzq5GJFu91BkzqdXrP5K0IRxo+d8XiKIs2Hxgsvr/irJp6
-	 6xoQcYIIPpUfJvZoaED4CRroUbJFPVNAP4nEONAEOrASewjCddBlWjB8KIKkoUIqeFxwq
-	 2OPR/DSb4bL6GW2U9GYorCeZoY4OhTBg6mqAi3xyHROiE+hgDiu0+kJ6jCFRSS8TsIVI3
-	 SopRdVylQoTzOM5So637+H/QxhMscoYzNBhOaDwZ8Jk6jOZH8HbRFqAH9ohYV6MoO7w==
+	t=1797135625;
+	b=zyAitxSEZ+YU3C41V9m8FjJqfy9ucS0JMsF2mg6zyq10FPwh8xD730TKRK7YOJGFL+OE
+	 BBxMo78pH7g75hxpF4BejD5D6rDHwzwLqkFmn19i8kpcEm6lzMd80ca5xLxXTU7a8sWey
+	 thhDqs9UblVVTzFeT8nLX4oac0RY5FxPZmFmOk96WqJ+WZIVxBUdKICJrwC5gHmC/uEDr
+	 U+58L7knTz9F2g/vhVaf7zuOOPfcImArps/+JALiIWv0sXeKAHePcfVPv/iQjC9f/mL6d
+	 A+xKrg2nLSVNhiNARfawiuuDI04LY/OIjlLwAImgaoYDcbAYwNxfd2q2wOp0i9t1f4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135615;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sOQxGY8u6M3QCAyBYbaLZTtxsYDzPocj3wVjb0wtlMs=;
-	b=A+n3P4E/THp8/wSVTnyUxEw8SU9yMWwfYQUvc+gNIlZZpKIQyNb531I/J9FaDH3uJNN4
-	 txygkQUV4lzGFEu6Exbvjd2s8DnoDec3ZtF5QN1jqHOMGW+iNPK3BkWeKVX3wgZ+cXs1P
-	 miZVONilSBee7M7BAfSdrS9SNx5nCx+3qhEJZ55YKGccDtVj0v3ISuIB6VmDkHqmm+iLb
-	 Eoos1I4poQQwgTKYmgamu0QxOYo7CdY4DW5+AZwAS3Zr0PsBOorB4L2zonuUjrB9SuB2N
-	 n5w7U2b9WWj9L9d/v1V5+D3odfxfn42Fqpnvv6N1Q1yeKY8v9Jilg0MXLRWx5jVm5Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+	b=EJEXPQqgVDYZfgRJ0LxD2dmlu+8V+NHagN8Ou+dHwEAoP8nKhcTrE1+PntfEuimcLFUZ
+	 FS46hDjnVmDxKLpuk8g1Gl1HJMbBEC2BnLUwY78hYgllRxpRXJ2kkd4GK1QxYV9JgxrxH
+	 0aArtd0P7AS+u4bLz82L4Chjgy9MiPCjdLTyyTQJIBWffaJ3ZJIpwc/WM54piuBLNAae8
+	 ODl+YukpM1z3uf3GEaA4XFs2ArNW75vTZua6JZfpGunARWGBIdKf3GnRfHi3M+gBp3jSY
+	 uhZOIRlBK5zI17inmFRcXeC92IkekhvaE10uoVLgrpTtJ2kFw11uFdxlqJIHVGjYyqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvZvz2N1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D9C606A684
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E621606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E621606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvZvz2N1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250BC1F01565;
-	Sun, 13 Dec 2026 04:20:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797135614;
-	bh=sOQxGY8u6M3QCAyBYbaLZTtxsYDzPocj3wVjb0wtlMs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VvZvz2N1M9tt0ijTKoCGMit2dCLMAKV+eU7h+rCC6Xj7AKqqJD2666VQMfBoWlMP0
-	 hjIEJ+YL0V5Ax59L806l4nLWsC+bsu32I/XOJyNKOPHZ3OicNphrEmKVnwjey9xJcV
-	 t7jTWav14Vy8//dSE5RTHEAEFZnvSSeuiwWOdJlOPr4o9C8CDhLyJPwnow86Xdrl+7
-	 FmtyGW3v4fTjtHXWcL7RQVU0Ouba0TwSdeK6ZCeTlLUr4F829Km0nw6uYJi+A+UTgC
-	 SJRE51clwC85PyBXBrHtU04iM+byFXt43x3wyE+3w+cOWx5wCt8nXvpTSuYH+26BtG
-	 ZCYQ9vQopLYCQ==
-Subject: Re: [PATCH net] net: pktgen: fix overflow of pps and IMIX bps in
- show_results()
-From: netdev-bot+sashiko@kernel.org
-To: anhnh.4work@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- stephen@networkplumber.org, richardsonnick@google.com, netdev@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:20:13 +0000
-Message-ID: <179713561370.3136.13689931850378119972@kernel.org>
-In-Reply-To: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
-References: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921dafa1ce6so46888266d6.1
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:20:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797135624; x=1797740424; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+        b=eFEHg+dX3A0hxRefUoIP664tPvB/LncscNR/G6x+eaKnx3qhE6cQt43JotGXBPAaXg
+         EB1A0xjWiHIvKoG9W/v3vQ23gr4KnAN76V466rPQnXp274Cc/hlMjlmAGRxcH3SUFrSS
+         JnlrvpnABgY74sReTZm/xY4A/TpfAn7MAUDGIRxAeGwnGuVQLiDARrm3Bzy5WjfGvMXh
+         S2dkUgx90fQP4g+Etg6zQ7W7uvowQjSkvVFGihvlQ/Rmcwzzm4gChUrZXBeP2mknuIbS
+         SxI8jR/b1Vy15E0ri087UKTDY1TniDhhhfMZlambKl3AVqITmqRGfOHcBq3xBaRBg8dh
+         na6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797135624; x=1797740424;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+        b=DW85Cnv7vEeQIboJcw83Btu39tXOXHpSfQYm5PwalqtVMIV3/UrcLbMvYOujZfTRUs
+         5jfN0n6Ore7DdYhzr6zd8pqJk3wuQ3tCA/U9Ur6GI97NFFgT5uoC+S29lSWd0cu09S1A
+         CxHrL1ho2wOJiuu1g5DppV1d7m9HrT/+5M4oz9cYZSMsM5tfrpAzNNWTnSg2W1yLMXoB
+         F9S4pV7lQltT3cJw/R9ijFDB3/RdBVjytMjb/oriqKiKE6mL4DClk1TfplssGxTZrt/E
+         WKm6fVpEv0B+zCx585auNdk6kNSd07xIm12HzsNEC23vwBzH3pGbO2FdOzlgJJXMooH5
+         abgg==
+X-Forwarded-Encrypted: i=1; AL+hErHMVCexraHIjMdbNuy5Ja5P7t6C6D0Kb3kEz+Yb0jhYN9TP6vPmkbFm2YYEosPm2ryDVULe/Go=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0ZwwnZiiXwWqrvXgRADLT11rEKA40xYZynxUOi5e/z3jC4SEm
+	pifpgmE0060b4oe0yaCyzms0VyFrIlkqfI9yVCECXdnFhGjW7NHYeH0D+BIDfcVAjPa55Kzqywc
+	gsS6m1g37+g==
+X-Received: from qvpl4.prod.google.com ([2002:ad4:4084:0:b0:924:965:1595])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4412:b0:923:c6d8:def4
+ with SMTP id 6a1803df08f44-923f5e961e4mr62255106d6.50.1797135624018; Sat, 12
+ Dec 2026 20:20:24 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:20:23 -0500
+In-Reply-To: <20261204190143.633361-1-hemendranaik@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,190 +77,115 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261204190143.633361-1-hemendranaik@gmail.com>
+Message-ID: <willemb.180e74ccff523@google.com>
+Subject: Re: [PATCH net-next v11 0/4] net/sched: sch_fq_pie: add per-flow
+ class statistics
+From: Willem de Bruijn <willemb@google.com>
+To: "Hemendra M. Naik" <hemendranaik@gmail.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us, jhs@mojatatu.com, 
+	shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net, toke@redhat.com, 
+	liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, vishy0777@gmail.com, tahiliani@nitk.edu.in, 
+	"Hemendra M. Naik" <hemendranaik@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hemendra M. Naik wrote:
+> FQ-PIE runs an independent PIE controller per flow but exposes no
+> per-flow statistics. This series wires up fq_pie_class_ops to expose
+> per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
+> 'tc -s class show', following a similar pattern as FQ-CoDel.
+> 
+> This patch series is accompanied by a companion iproute2 patch series that
+> will be posted on net-next as well.
+> 
+> Both the kernel and iproute2 patches can also be found in GitHub:
+> - https://github.com/H-N41K/linux-net-next/tree/fq_pie_class_stats/
+> - https://github.com/H-N41K/iproute2-next/tree/fq_pie_class_stats
+> 
+> ---
+> Changelog:
+> 
+> v11:
+> - Addressed Sashiko review comments:
+>   - Made use of WRITE_ONCE() macro on per-flow variables: deficit, qlen, backlog, vars.accu_prob
+>   - Updated tc-pie-xstats doc strings in tc.yaml
+>   - Updated the commit messages in patches 1/4 and 4/4
+> 
+> v10: https://lore.kernel.org/netdev/20261109071017.438478-1-hemendranaik@gmail.com/
+> - Update Documentation/netlink/specs/tc.yaml for fq_pie
+> 
+> v9: https://lore.kernel.org/netdev/20260928043358.6866-1-hemendranaik@gmail.com/
+> - Add a blank line between structs in commit 1/3.
+> 
+> v8: https://lore.kernel.org/netdev/20260922205924.32173-1-hemendranaik@gmail.com/
+> - No code changes since v7.
+> - Reword commit message to reflect usage of div_u64().
+> 
+> v7: https://lore.kernel.org/netdev/20260919060125.38063-1-hemendranaik@gmail.com/
+> - No code changes since v6.
+> - Rebased over the latest net-next tree and re-submitted patch.
+> 
+> v6: https://lore.kernel.org/netdev/20260917204225.275251-1-hemendranaik@gmail.com/
+> - Address Sashiko review comments:
+>   - Revert the fq_pie flows range to [1..65536]. 
+>   - Also drop the accompanying selftest 83be change.
+>   - Compute the per-flow delay with div_u64() on the full 64-bit
+>     nanosecond value.
+>   - Widen avg_dq_rate to u64 before scaling it by PSCHED_TICKS_PER_SEC.
+>   - Document the 36 to 64 byte xstats growth in the patch 1 commit message.
+>   - Fix selftest 83c0. The ping payload exceeded the TBF burst so no
+>     packet ever reached fq_pie, and the missing -W left the run waiting
+>     out ping's default timeout.
+> 
+> v5: https://lore.kernel.org/netdev/20260902035231.81866-1-hemendranaik@gmail.com/
+> - Addressed Sashiko review comments:
+>  - Omitted .tcf_block / .bind_tcf / .unbind_tcf from cl_ops (statistics
+>    only being exported; filter attach to fq_pie is now disabled).
+>  - Dropped empty tc_fq_pie_xqd_stats placeholder; class_stats is a direct
+>    struct member.
+>  - Limited flows to [1..65535] so per-flow class handles fit in a 16-bit
+>    TC minor.
+>  - Rewrote selftest 83c0 with TBF + fq_pie, ping traffic, and
+>    matchCount 1 on per-flow stats output.
+>  - Updated selftest 83be for the new flows limit.
+>  - Dropped the tools/include UAPI mirror changes from patch 3/3.
+> 
+> v4: https://lore.kernel.org/netdev/20260727164056.106203-1-hemendranaik@gmail.com/
+> - Fixed unaligned commit message; moved typo fixes to another patch.
+> 
+> v3: https://lore.kernel.org/netdev/20260630183702.170798-1-hemendranaik@gmail.com/
+> - No changes since v2.
+> - Resent after the previous submission was deferred due to the
+>   net-next tree closing during review.
+> - Updated corresponding iproute2 patch in response to review comments;
+>   kernel patches unchanged.
+> 
+> v2: https://lore.kernel.org/netdev/20260614125000.6058-1-hemendranaik@gmail.com/
+> - Addressed ABI backward compatibility issue for tc_fq_pie_xstats.
+> 
+> v1: https://lore.kernel.org/netdev/20260531125314.22492-1-hemendranaik@gmail.com/
+> - Initial submission
+> 
+> Hemendra M. Naik (4):
+>   net/sched: sch_fq_pie: add per-flow statistics via class ops
+>   selftests: tc-testing: add fq_pie per-flow class stats test
+>   net/sched: pie: correct tc_pie_xstats field documentation
+>   Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
+> 
+>  Documentation/netlink/specs/tc.yaml           | 32 +++++++
+>  include/uapi/linux/pkt_sched.h                | 21 ++++-
+>  net/sched/sch_fq_pie.c                        | 88 ++++++++++++++++++-
+>  .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 27 ++++++
+>  4 files changed, 165 insertions(+), 3 deletions(-)
+> 
+> -- 
+> 2.34.1
+> 
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 2
+Please respond to or address the sashiko Medium findings
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+pw-bot: cr
 
-- [Medium] The IMIX bps overflow can still happen after this patch, and
-  the IMIX sizes it is computed from are not the sizes actually sent.
-- [Low] The commit message does not mention a user-visible change.
-- [Low] The changelog says "Found by a static analysis tool." but does
-  not name the tool.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is in the
-  lines the patch rewrites.
-
---
-
-net: pktgen: fix overflow of pps and IMIX bps in show_results()
-
-This patch switches the pps and IMIX bps calculations in show_results()
-to mul_u64_u64_div_u64(), so the intermediate products no longer overflow
-64 bits. It also resets the IMIX count_so_far counters in
-pktgen_clear_counters(), so IMIX results no longer include packets from
-earlier runs.
-
-> Found by a static analysis tool.
-
-[Severity: Low]
-Could the changelog name the tool?
-
-Documentation/process/generated-content.rst asks that the tool be noted
-in the changelog. This credits the tool and helps other developers find
-out about it. That document also lists "What tools were used?" as
-information to provide.
-
-The AI-assistance note sits below the --- line, so it will not reach git
-history either.
-
-> diff --git a/net/core/pktgen.c b/net/core/pktgen.c
-> index d63eeadddfccd..58ed2b149045e 100644
-> --- a/net/core/pktgen.c
-> +++ b/net/core/pktgen.c
-> @@ -3194,11 +3194,15 @@ static struct sk_buff *fill_packet(struct net_device *odev,
->  
->  static void pktgen_clear_counters(struct pktgen_dev *pkt_dev)
->  {
-> +	int i;
-> +
->  	pkt_dev->seq_num = 1;
->  	pkt_dev->idle_acc = 0;
->  	pkt_dev->sofar = 0;
->  	pkt_dev->tx_bytes = 0;
->  	pkt_dev->errors = 0;
-> +	for (i = 0; i < MAX_IMIX_ENTRIES; i++)
-> +		pkt_dev->imix_entries[i].count_so_far = 0;
->  }
-
-[Severity: Low]
-The commit message says the IMIX counts are now cleared "with the other
-counters at start". However, pktgen_if_write() also calls
-pktgen_clear_counters() for the "clear_counters" command:
-
-	if (!strcmp(name, "clear_counters")) {
-		pktgen_clear_counters(pkt_dev);
-		...
-
-So writing clear_counters to /proc/net/pktgen/<dev> now also resets the
-imix_size_counts that pktgen_if_show() prints.
-
-That is probably what users expect from the command. Could the changelog
-mention this user-visible change as well?
-
-[ ... ]
-
-> @@ -3354,8 +3358,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
->  		     (unsigned long long)pkt_dev->sofar,
->  		     pkt_dev->cur_pkt_size, nr_frags);
->  
-> -	pps = div64_u64(pkt_dev->sofar * NSEC_PER_SEC,
-> -			ktime_to_ns(elapsed));
-> +	pps = mul_u64_u64_div_u64(pkt_dev->sofar, NSEC_PER_SEC,
-> +				  ktime_to_ns(elapsed));
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch.
-Since these lines are being rewritten anyway: what happens if
-ktime_to_ns(elapsed) is 0 here?
-
-On x86, mul_u64_add_u64_div_u64() is a plain divq in
-arch/x86/include/asm/div64.h, so a zero divisor raises a divide error.
-The old div64_u64() behaved the same way.
-
-elapsed is stopped_at - started_at, and nothing checks it for zero. One
-way to get a zero value is to start pktgen on a device with carrier
-down. pktgen_setup_inject() does not check link state, so the first
-pktgen_xmit() stops the device right away:
-
-pktgen_run()
-    pkt_dev->started_at = pkt_dev->next_tx = ktime_get();
-...
-pktgen_xmit()
-    if (unlikely(!netif_running(odev) || !netif_carrier_ok(odev))) {
-        pktgen_stop_device(pkt_dev);
-
-pktgen_stop_device()
-    pkt_dev->stopped_at = ktime_get();
-    show_results(pkt_dev, nr_frags);
-
-A count=1 run, or a stop issued right after start, takes a similar path.
-
-With a coarse clocksource (for example clocksource=jiffies), both
-ktime_get() calls can fall in the same tick, so elapsed is 0. The oops
-then happens in the pktgen kthread. On the pktgen_stop() path it happens
-under rcu_read_lock().
-
-The commit message's claim that "the quotient is bounded by the real
-rate of the run" also seems to assume elapsed > 0.
-
-Would it make sense to guard against a zero elapsed time here? For
-example, it could be treated as 1ns, or the rate calculation could be
-skipped.
-
->  
->  	if (pkt_dev->n_imix_entries > 0) {
->  		int i;
-> @@ -3366,7 +3370,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
->  			entry = &pkt_dev->imix_entries[i];
->  			bps += entry->size * entry->count_so_far;
->  		}
-> -		bps = div64_u64(bps * 8 * NSEC_PER_SEC, ktime_to_ns(elapsed));
-> +		bps = mul_u64_u64_div_u64(bps * 8, NSEC_PER_SEC,
-> +					  ktime_to_ns(elapsed));
-
-[Severity: Medium]
-Can bps * 8 still overflow here? It is computed in 64 bits before
-mul_u64_u64_div_u64() sees it, and so is the entry->size *
-entry->count_so_far sum above it.
-
-get_imix_entries() only enforces a minimum size:
-
-	if (size < 14 + 20 + 8)
-		size = 14 + 20 + 8;
-	...
-	pkt_dev->imix_entries[pkt_dev->n_imix_entries].size = size;
-
-On 64-bit, num_arg() accepts up to 10 digits, so size can be as large as
-9999999999. mod_cur_headers() then truncates it into the __u32
-cur_pkt_size:
-
-	entry->count_so_far++;
-	pkt_dev->cur_pkt_size = entry->size;
-
-The packets that are actually built use size mod 2^32. show_results(),
-however, sums the untruncated u64 sizes.
-
-For example, an IMIX size of 8589934656 (2 * 2^32 + 64) builds 64-byte
-packets but credits about 8.6 GB to each one. bps * 8 wraps once the sum
-passes 2^61. That is about 2.7e8 packets, or roughly 90 seconds at
-3 Mpps.
-
-After that, the printed Mb/sec and bps are wrong again. The computed rate
-is also not the "real rate of the run" that the commit message describes.
-
-Would folding the 8 into the multiplier avoid computing bps * 8? For
-example:
-
-	bps = mul_u64_u64_div_u64(bps, 8ULL * NSEC_PER_SEC,
-				  ktime_to_ns(elapsed));
-
-Capping the IMIX size in get_imix_entries() to a value the packet
-builder can actually use would also keep the statistics consistent with
-what is sent.
-
->  	} else {
->  		bps = pps * 8 * pkt_dev->cur_pkt_size;
->  	}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-kbug-l1941-v1-1-95ef3442ce5e%40gmail.com
