@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797149315;
-	b=ipwmVNDdGij2TOlpTkJgbc7xQ8B0UYI8AKdPS0PlUmMA05ud5RF4OcP6vBwyythoHNSG
-	 eOyvvUVnO0GhRxTUMuzuL8UJq5gskiikPJUMFSVf1GtgSLn1b66zKWfI1g6Dz1l1/g4uc
-	 2U7Vc2sZAFygpzCpTiqMimKtjtEWOWj/r8NLWeg/D6XtKHJXdw9TZcrLJ2jj1WbvqpVNm
-	 NUQE+9csm1xwV93fJqG+9R5WSxZZ2wEg+/VplsMJYuXYYmwRHTuHgFwt2q8mg31x50sk8
-	 eg1uDfmflBy6daOFCgNsbszIBsvDp6myZ842m+eUm3QOfc4BermXVJ5edrwe4W4/y3g==
+	t=1797149510;
+	b=UXfaVIThVjPj9pBSOq6iDemD0JqoeS3PjCrXlGX9F2FCGz3G09RVkul/5lb4XoFzqXey
+	 Jghr8+sHLeB0HieRXawWaswsBEK8RiayVtawhN1xaiALJoitv/6zA3QuOWh+yvARv29QK
+	 ZEA1brVreDDt6eBXi8GoDqClz4qJPArltPChlIX5s6mipWcc3wIDV5zij5ocGbVUdKkTB
+	 wyIZ6rq+39u3NEpio+jsIzrVxBWc6m9zO+7B39zpI89MP9D/mi3D9AaP//wMECdKaI527
+	 8yRfy3g/SPda+gyA6EMhgZ48KZNVmVmqklfu/1OKHDVeXKdvG2l59GrQMFzsKKY1GWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797149315;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=caCMGN46E6u/VDY3wMGP6l9oMGh9PqBrkzfaneeMZ5E=;
-	b=gBygd/ffA3vGy29z/aLzdyJ1VzWXor4AvQYSLFRYXvbOjH8/z72uyKltCsSG7dBizdUR
-	 R8UBuK+xz15Aje0LhzHokj/gVjD91kdIAREP3hevFCJ8+BfMW9hu68BJSJX2mu6F1MYrO
-	 Om4OusAzsiKaUbYSezbFZcWM3/31pcvFSdaUp3B1sMxa30dMEe9uyy87dcvvMT5QoHOEe
-	 1VVqnKFQalCj3+yvsVKgPfRgfxMr16MGLf/QYRn8qc3ihL5qf2SDvL1A+SyP/kw5k0We9
-	 TWa/bn/PctBUAS2XZC1R7RPrYIu6W58sjR8oSRhnrHKJa0Gk9/rrzPhCVM9LgbUjPZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797149510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
+	b=1ZtQxZPnoqYAlz4FAMHNmG0MRJPGbRLJlM6uwxHoxOMLUzN4UcJMsRBpPuUSpALdK099
+	 Tc4hL4+kkhPjQ2AkvN+/6Da/ovSlHsbuwcKmaxBvoKpF8O8sTC/VZhOiRXg19yz8Js1O9
+	 6ddzrKX0Hir4XOijlyTzldtCpWigNsW5jBQ3pC+Xo4NaQaDChg3ogVhLqfwK7gGVE8Vq5
+	 i+4IbK5dK/u/ozzDUfAWOvHPdi+X+h88KEU8/cGrG1JgJwwmanV8fMXOD91YYxLkZvRhg
+	 ycRQ9elIv8Xo+sHSAf7GfimijzDpytKcgpbIsekt6XVUUs1AYgyr4FTFkKRTF9phpZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpKWW1ei;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQi8qV5L;
+	arc=none smtp.remote-ip=74.125.229.4
+Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D326606A31D;
-	Sun, 13 Dec 2026 08:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A4C606A32C
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 08:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20A4C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpKWW1ei
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CCF1F01562;
-	Sun, 13 Dec 2026 08:08:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797149314;
-	bh=caCMGN46E6u/VDY3wMGP6l9oMGh9PqBrkzfaneeMZ5E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FpKWW1eiuBgQKlhYRU66w44cSToNyWI6sAOi50afqaAcL1iieerEhyMGiGAH19Jgl
-	 SFIdtgIlgfRVhKK4B+ecu9FwJSx6xnuFMDgbEhTrMnEPUDejENkOq988UpJOGCUWiM
-	 IsxrX2AB51kcumuXHhaL6G5r48p0sD3R+wXH39L/V9zDnae4irmeLwSjn7VlOT57YE
-	 TWnC6ounH5yC4P0wvQBEc/zjFPZvMdS0QHSaDUR13MkEmbYDfKXBOBuJ6Yzy2IqW5h
-	 lIYeN2EHT9VRa5ZQDbNIycSqeOT4U7+cRWGVDEo6j1p81HeLLMWiqHdD5d01DRT/j+
-	 yPcZiWhxKYXYg==
-Subject: Re: [PATCH net] net: re-notify tx_queue_len when a qdisc resize is
- rolled back
-From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- tariqt@nvidia.com, eranbe@nvidia.com, jiri@resnulli.us, adrianox@gmail.com,
- stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 08:08:33 +0000
-Message-ID: <179714931335.3136.17764672995718412632@kernel.org>
-In-Reply-To: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
-References: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQi8qV5L
+Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so708878eec.0
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:11:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797149508; x=1797754308; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
+        b=cQi8qV5LWMpqU6d9/9UVbjlKcZwRuwH8IF8mi2cKAiq4W5lo4wkZAkse3e5cKBa0FA
+         SNtb+MiBEqi90gLasPtbuMcT0MZDFEvqhW4tPn1agyDKzsdYfMcZw7kEXYyrsJgr/gke
+         nIVi2fhm3zV4roVZ7xb5VppC24zQswTZq1ODIIWUcS1QssVd0AqhRRSxkkyqDtQtNdr7
+         /eHCjYJM39B9Q+zreGWqlvx367Jqx0qoMDPCkyRnx+nSsPUew7JtfdM7rMnNcr2lGkyo
+         cJvMA3gka0FrG/KErZ2Eg86GA/Vks+EhaY8AzXiYNr7Aa7+cT/Q7yZImfgxtNXR9k3rt
+         Tx7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797149508; x=1797754308;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nF9T/qJiSB09POkCb3y3hE1nUr7EyxmmvUySMOz+lOk=;
+        b=OkitW2tQWvnf4L6jiiqDE3ZhQq0+uVPyn8Hwwbitj/hdZiwX+PLtY5CB0hROGFfLrm
+         ti23CsKH2X4Gqj4XgaEov8DnQwlN78y3L/SgT0UOgYtRpY2fXEcK6KqC1XAQBZa2ctXO
+         0mChPsszWnQGibab3p4YIP7iAuu3rz6OTSBSChoV9sB5JmXsHc3GrE738LZg5qdRQjQR
+         6BLVivnU9WOoLufn7DtJTwMdf2PYWUee5OBuoPM6HoA1KG0f3C/bLPUl8JvOJGgLjEm7
+         sxcAMb/oet1/vFs4DranHnEToXZFWnKsQMIdx8N28AkmaBfxvRERYal2pfsrFtH5r8IV
+         Xtdw==
+X-Forwarded-Encrypted: i=1; AL+hErG6KwwrmIyVzdP86nnt4pdt1raOC7SrFwaN65WcOuisP7qgfavVDaWVm+3gLRVgTx3o4ZibM0M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkeLh60n3MEMCJ7xFou/LGP8RSKJmwibrJDXWGjs0c7ljAAoDI
+	UhQ+v2lQEfhLEyufCl+dfPIOeGntJYVwWMicJK8QNb8wSPA55rXJsmCw
+X-Gm-Gg: AZFdTZc7HjOBNyi7v4nwWeccFoEBSUPsNRB/X5lpwV1UCQ01iAWWBmTL/sartV9GlPm
+	Tyue6mZEfj4wjosBcRkBtaKdumIe0lHJA/CAT8D/1sQ0oKHUhMbRBU9hm15YBEupwFpZearDMCk
+	zCpo+pLv1jDFWf23VBgAzXMTRoIOzEBzknx6OkQx0ExxFQzNRHU6tlK0ioWx886xJtSPm4Cw0u4
+	XmjG6OhpdJmvPFdFz5/HYKqooB5PjdmI5Ui37aWLDDq6X8A1p2goSNqYu7Y4fOixGLSP1J/v5Q/
+	/mLkoszRCQzL7n0+XAGGnErWS8N2HmEhoxoNVpjAi1sPuHUCSmZZJO3WC7mGBOSTEK5LrPahLcO
+	PeKO/3GiKzXeDhtn9O41K9rSgDgab4nMR45kxWCYqXLQ7+jKiKHsqxZoMvRylzUaZM6IhdN2bs3
+	TSVTAjN5L+Y4s25gL59/v/HZOaNGPe8vdX8RTK6XK06BeJPpLSXj+5p5e/5QnqMhQGKOze8h9gV
+	jL/Zyl9M75TpJCNWimKzHhQAlcWQyGJMj/0sO85/OeYI39eWq2W4pY2eTL+Bc20cTSGlRmHCXST
+	T7Xw43DhzgaMqQ3b89P6lT5QGTSfj6SKl/7c6iJa
+X-Received: by 2002:a05:7300:5b89:b0:387:490c:a366 with SMTP id 5a478bee46e88-389fc9b2ffbmr3497716eec.41.1797149507836;
+        Sun, 13 Dec 2026 00:11:47 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm15404393eec.22.2026.12.13.00.11.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 00:11:47 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next] inet: frags: charge reassembly queues to the netns memory cgroup
+Date: Sun, 13 Dec 2026 16:11:38 +0800
+Message-ID: <20261213081138.2237272-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,128 +110,342 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Fragments are orphaned when they are queued for reassembly, and the
+memory of the queues is not charged to any memory cgroup. It is only
+bounded by the per netns ipfrag_high_thresh sysctl, or its IPv6 and
+conntrack counterparts, which have no upper limit and are writable by
+the owner of the user namespace of the netns.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+An unprivileged user can thus own a network namespace whose queues hold
+much more memory than its memory cgroup allows: in a test with
+memory.max=64M, incomplete IPv4 datagrams held 123 MiB of unreclaimable
+memory, while memory.current stayed below 1 MiB.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Charge the memory accounted in fqdir->mem to the memory cgroup that
+struct net is charged to, i.e. the one of the task which created the
+netns. It is looked up from struct net rather than from the current
+task, because fqdir_init() also runs for all the existing netns when
+nf_defrag_ipv6 or 6lowpan registers its pernet operations. A reference
+on its obj_cgroup is kept in the fqdir, as BPF maps do for their
+elements.
 
-- [Medium] The rollback notification in `netif_change_tx_queue_len()`
-  (net/core/dev.c:10237) ignores its return value.
-- [Low] The re-notification is added on the shared `err_rollback` label
-  in `netif_change_tx_queue_len()` (net/core/dev.c), so it fires on both…
+Fragments can be queued in atomic context, so the charges use
+GFP_NOWAIT. A new queue is charged before it is allocated, and is not
+created when the charge fails. A fragment is charged right before it is
+linked, after the duplicate and overlap checks; when that charge fails,
+inet_frag_queue_insert() returns IPFRAG_NOMEM, which its callers handle
+like the other insertion errors. The memory added by
+inet_frag_reasm_prepare() is force charged, as the reassembly releases
+it right away. The limit is not strict: GFP_NOWAIT charges can be
+served from the per-cpu stock, including bytes force charged elsewhere
+in the cgroup.
 
---
+When a daemon creates the netns on behalf of a container, the queues
+are charged to the daemon's cgroup, as struct net already is. Nothing
+changes for init_net, for a netns created in the root cgroup, or when
+kmem accounting is disabled.
 
-net: re-notify tx_queue_len when a qdisc resize is rolled back
+Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
+---
+Not a regression and no crash, hence net-next and no Fixes tag.
 
-This patch fires NETDEV_CHANGE_TX_QUEUE_LEN again from the err_rollback
-path of netif_change_tx_queue_len(), after dev->tx_queue_len has been
-restored. The goal is that tun, macvtap, ipvtap and rtnetlink listeners
-pick up the original length again when dev_qdisc_change_tx_queue_len()
-fails.
+This is the first user of obj_cgroup_charge() and mem_cgroup_from_virt()
+outside of mm/, and the objcg is obtained through set_active_memcg().
+I can add a helper to memcontrol.c instead if that is preferred.
 
-Link: https://lore.kernel.org/netdev/20260928142233.1131459-1-adrianox@gmail.com/
+Tested on net-next d5cf954cebe4 in a QEMU x86_64 guest with cgroup v2:
+- The IPv4 test above: the queues now stop when memory.current reaches
+  memory.max, and the charge goes away with the netns.
+- Duplicate fragments at memory.max: 20 duplicates sent to a queued IPv4
+  datagram keep the queue alive with no ReasmFails increase.
+- Lazy module load: loading nf_defrag_ipv6 from a non-root cgroup leaves
+  init_net queues uncharged and charges queues in a pre-existing netns
+  to that netns's cgroup, not to the loader's.
+- 8000 and 60000 byte datagrams over a 1500 MTU loopback, IPv4 and IPv6:
+  no loss in a cgroup or in the root cgroup. Same for 8000 byte ones
+  (4 x 20000 datagrams) in a cgroup kept at memory.max by page cache.
+- Removing the cgroup while the netns holds charged fragments moves the
+  charge to the parent. Conntrack IPv6 defrag queues are charged too.
+- Round trip rate of fragmented datagrams (8000 and 60000 B, IPv4 and
+  IPv6, median of 10 runs on a non-debug kernel): -5.5% to -3.2%
+  relative to the root cgroup (unpatched: -1.6% to +3.1%); root cgroup
+  rate is unchanged within noise.
+- No report with lockdep, KASAN, DEBUG_VM and DEBUG_ATOMIC_SLEEP.
+- Build tested with W=1 on x86_64 (CONFIG_MEMCG=n and allmodconfig) and
+  i386.
 
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index 3202166848563..fbc20d530a8c1 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -10234,6 +10234,7 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
->  err_rollback:
->  	netdev_err(dev, "refused to change device tx_queue_len\n");
->  	WRITE_ONCE(dev->tx_queue_len, orig_len);
-> +	call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN, dev);
+The limit is not strict: memory force charged elsewhere in the cgroup
+by GFP_ATOMIC allocations made in process context can end up used by
+the fragment charges through the per-cpu stock. In one IPv6 test
+(5000 x 40 fragments), the queues reached 100 MiB with memory.max=64M
+this way, growing with the number of fragments sent. Refusing the
+charges while the cgroup is at memory.max prevented it, but also
+dropped 5-10% of the datagrams in the page cache case above, so this
+patch does not do it.
 
-[Severity: Low]
-The subject says the re-notify happens "when a qdisc resize is rolled
-back". However, both failure paths in netif_change_tx_queue_len() use the
-err_rollback label:
+ include/net/inet_frag.h  |   5 ++
+ net/ipv4/inet_fragment.c | 121 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 122 insertions(+), 4 deletions(-)
 
-    res = call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN, dev);
-    res = notifier_to_errno(res);
-    if (res)
-        goto err_rollback;
-    res = dev_qdisc_change_tx_queue_len(dev);
-    if (res)
-        goto err_rollback;
+diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
+index ea5a5484c65e..1c24b04a4bcb 100644
+--- a/include/net/inet_frag.h
++++ b/include/net/inet_frag.h
+@@ -19,6 +19,10 @@ struct fqdir {
+ 	struct inet_frags	*f;
+ 	struct net		*net;
+ 	bool			dead;
++#ifdef CONFIG_MEMCG
++	/* memory cgroup charged for the queues, NULL if none */
++	struct obj_cgroup	*objcg;
++#endif
+ 
+ 	struct rhashtable       rhashtable ____cacheline_aligned_in_smp;
+ 
+@@ -176,6 +180,7 @@ extern const u8 ip_frag_ecn_table[16];
+ #define IPFRAG_OVERLAP	2
+ #define IPFRAG_MIXED_SECPATH	3
+ #define IPFRAG_TOOBIG	4
++#define IPFRAG_NOMEM	5
+ 
+ /* Max sum of the truesize of fragments in a queue. This keeps the sums
+  * done in inet_frag_reasm_prepare() and inet_frag_reasm_finish() well
+diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+index f809ba8b5f7d..cd1a25abcd4f 100644
+--- a/net/ipv4/inet_fragment.c
++++ b/net/ipv4/inet_fragment.c
+@@ -9,7 +9,9 @@
+ 
+ #include <linux/list.h>
+ #include <linux/spinlock.h>
++#include <linux/memcontrol.h>
+ #include <linux/module.h>
++#include <linux/sched/mm.h>
+ #include <linux/timer.h>
+ #include <linux/mm.h>
+ #include <linux/random.h>
+@@ -102,6 +104,84 @@ const u8 ip_frag_ecn_table[16] = {
+ };
+ EXPORT_SYMBOL(ip_frag_ecn_table);
+ 
++#ifdef CONFIG_MEMCG
++/* Queued fragments are orphaned, and might have been sent by someone else.
++ * Charge the memory of the queues of a netns to the memory cgroup which
++ * struct net is charged to, i.e. the one of the task which created the
++ * netns, so that raising the per netns limits does not let the netns use
++ * memory outside of this cgroup. Do not use the current task: fqdir_init()
++ * also runs when a module registers its pernet operations, for all the
++ * existing netns, in the context of the task loading the module.
++ */
++static void fqdir_memcg_init(struct fqdir *fqdir)
++{
++	struct obj_cgroup *objcg = NULL;
++	struct mem_cgroup *memcg, *old;
++
++	if (!memcg_kmem_online() || net_eq(fqdir->net, &init_net))
++		return;
++
++	rcu_read_lock();
++	memcg = mem_cgroup_from_virt(fqdir->net);
++	for (; memcg && !mem_cgroup_is_root(memcg);
++	     memcg = parent_mem_cgroup(memcg)) {
++		if (mem_cgroup_tryget_online(memcg)) {
++			old = set_active_memcg(memcg);
++			objcg = get_obj_cgroup_from_current();
++			set_active_memcg(old);
++			mem_cgroup_put(memcg);
++			break;
++		}
++	}
++	rcu_read_unlock();
++
++	/* Nothing to limit for the root cgroup, and no reference to put. */
++	if (objcg && obj_cgroup_is_root(objcg))
++		objcg = NULL;
++	fqdir->objcg = objcg;
++}
++
++static void fqdir_memcg_exit(struct fqdir *fqdir)
++{
++	obj_cgroup_put(fqdir->objcg);
++}
++
++/* Called in atomic context: a GFP_ATOMIC charge is forced and never fails.
++ * A GFP_NOWAIT charge does not reclaim, and fails if it needs pages above
++ * the cgroup limit. It can still be served by the per-cpu stock, so the
++ * limit is not strict: bytes force charged elsewhere can end up here.
++ */
++static bool frag_memcg_charge(struct fqdir *fqdir, unsigned int size,
++			      gfp_t gfp)
++{
++	return !fqdir->objcg || !obj_cgroup_charge(fqdir->objcg, gfp, size);
++}
++
++static void frag_memcg_uncharge(struct fqdir *fqdir, unsigned int size)
++{
++	if (fqdir->objcg)
++		obj_cgroup_uncharge(fqdir->objcg, size);
++}
++#else
++static void fqdir_memcg_init(struct fqdir *fqdir)
++{
++}
++
++static void fqdir_memcg_exit(struct fqdir *fqdir)
++{
++}
++
++static bool frag_memcg_charge(struct fqdir *fqdir, unsigned int size,
++			      gfp_t gfp)
++{
++	return true;
++}
++
++static void frag_memcg_uncharge(struct fqdir *fqdir, unsigned int size)
++{
++}
++#endif
++
+ int inet_frags_init(struct inet_frags *f)
+ {
+ 	f->frags_cachep = kmem_cache_create(f->frags_cache_name, f->qsize, 0, 0,
+@@ -170,6 +250,7 @@ static void fqdir_free_fn(struct work_struct *work)
+ 		if (refcount_dec_and_test(&f->refcnt))
+ 			complete(&f->completion);
+ 
++		fqdir_memcg_exit(fqdir);
+ 		kfree(fqdir);
+ 	}
+ }
+@@ -200,6 +281,7 @@ int fqdir_init(struct fqdir **fqdirp, struct inet_frags *f, struct net *net)
+ 		kfree(fqdir);
+ 		return res;
+ 	}
++	fqdir_memcg_init(fqdir);
+ 	refcount_inc(&f->refcnt);
+ 	*fqdirp = fqdir;
+ 	return 0;
+@@ -334,6 +416,7 @@ void inet_frag_queue_flush(struct inet_frag_queue *q,
+ 	reason = reason ?: SKB_DROP_REASON_FRAG_REASM_TIMEOUT;
+ 	sum = inet_frag_rbtree_purge(&q->rb_fragments, reason);
+ 	sub_frag_mem_limit(q->fqdir, sum);
++	frag_memcg_uncharge(q->fqdir, sum);
+ 	q->rb_fragments = RB_ROOT;
+ 	q->fragments_tail = NULL;
+ 	q->last_run_head = NULL;
+@@ -363,6 +446,7 @@ void inet_frag_destroy(struct inet_frag_queue *q)
+ 	call_rcu(&q->rcu, inet_frag_destroy_rcu);
+ 
+ 	sub_frag_mem_limit(fqdir, sum);
++	frag_memcg_uncharge(fqdir, sum);
+ }
+ EXPORT_SYMBOL(inet_frag_destroy);
+ 
+@@ -372,9 +456,14 @@ static struct inet_frag_queue *inet_frag_alloc(struct fqdir *fqdir,
+ {
+ 	struct inet_frag_queue *q;
+ 
++	if (!frag_memcg_charge(fqdir, f->qsize, GFP_NOWAIT))
++		return NULL;
++
+ 	q = kmem_cache_zalloc(f->frags_cachep, GFP_ATOMIC);
+-	if (!q)
++	if (!q) {
++		frag_memcg_uncharge(fqdir, f->qsize);
+ 		return NULL;
++	}
+ 
+ 	q->fqdir = fqdir;
+ 	f->constructor(q, arg);
+@@ -443,6 +532,16 @@ struct inet_frag_queue *inet_frag_find(struct fqdir *fqdir, void *key,
+ }
+ EXPORT_SYMBOL(inet_frag_find);
+ 
++/* Charged right before the fragment is linked, so that a duplicate is
++ * still dropped alone. Uncharged when the fragment leaves the queue, with
++ * fqdir->mem that the caller increases after a successful insertion.
++ */
++static bool frag_memcg_charge_skb(struct inet_frag_queue *q,
++				  struct sk_buff *skb)
++{
++	return frag_memcg_charge(q->fqdir, skb->truesize, GFP_NOWAIT);
++}
++
+ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ 			   int offset, int end)
+ {
+@@ -471,13 +570,17 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ 	 * Duplicates, however, should be ignored (i.e. skb dropped, but the
+ 	 * queue/fragments kept for later reassembly).
+ 	 */
+-	if (!last)
++	if (!last) {
++		if (!frag_memcg_charge_skb(q, skb))
++			return IPFRAG_NOMEM;
+ 		fragrun_create(q, skb);  /* First fragment. */
+-	else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
++	} else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+ 		/* This is the common case: skb goes to the end. */
+ 		/* Detect and discard overlaps. */
+ 		if (offset < FRAG_CB(last)->ip_defrag_offset + last->len)
+ 			return IPFRAG_OVERLAP;
++		if (!frag_memcg_charge_skb(q, skb))
++			return IPFRAG_NOMEM;
+ 		if (offset == FRAG_CB(last)->ip_defrag_offset + last->len)
+ 			fragrun_append_to_last(q, skb);
+ 		else
+@@ -510,6 +613,8 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		/* Here we have parent properly set, and rbn pointing to
+ 		 * one of its NULL left/right children. Insert skb.
+ 		 */
++		if (!frag_memcg_charge_skb(q, skb))
++			return IPFRAG_NOMEM;
+ 		fragcb_clear(skb);
+ 		rb_link_node(&skb->rbnode, parent, rbn);
+ 		rb_insert_color(&skb->rbnode, &q->rb_fragments);
+@@ -620,8 +725,13 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		goto out_restore_sk;
+ 
+ 	delta += head->truesize;
+-	if (delta)
++	if (delta) {
+ 		add_frag_mem_limit(q->fqdir, delta);
++		/* skb_unclone() does not shrink truesize. The reassembly
++		 * is about to release all this memory, force the charge.
++		 */
++		frag_memcg_charge(q->fqdir, delta, GFP_ATOMIC);
++	}
+ 
+ 	/* If the first fragment is fragmented itself, we split
+ 	 * it to two chunks: the first with data and paged part
+@@ -644,6 +754,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		clone->csum = 0;
+ 		clone->ip_summed = head->ip_summed;
+ 		add_frag_mem_limit(q->fqdir, clone->truesize);
++		frag_memcg_charge(q->fqdir, clone->truesize, GFP_ATOMIC);
+ 		skb_shinfo(head)->frag_list = clone;
+ 		nextp = &clone->next;
+ 	} else {
+@@ -731,6 +842,7 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
+ 		}
+ 	}
+ 	sub_frag_mem_limit(q->fqdir, sum_truesize);
++	frag_memcg_uncharge(q->fqdir, sum_truesize);
+ 
+ 	*nextp = NULL;
+ 	skb_mark_not_on_list(head);
+@@ -767,6 +879,7 @@ struct sk_buff *inet_frag_pull_head(struct inet_frag_queue *q)
+ 		q->fragments_tail = NULL;
+ 
+ 	sub_frag_mem_limit(q->fqdir, head->truesize);
++	frag_memcg_uncharge(q->fqdir, head->truesize);
+ 
+ 	return head;
+ }
 
-So when a notifier rejects the first NETDEV_CHANGE_TX_QUEUE_LEN, a second
-notification now goes out as well. For example, tun_device_event(),
-macvtap_device_event() or ipvtap_device_event() return NOTIFY_BAD when
-tun_queue_resize() or tap_queue_resize() hits -ENOMEM. That second
-notification also makes rtnetlink_event() send a second RTM_NEWLINK.
-
-The rejection path existed before commit 7effaf06c3cd, which only moved
-it onto the shared label.
-
-On that path the change also looks like a fix. rtnetlink_event() is
-registered before tun/macvtap, so it has already broadcast the rejected
-length. The notifier that rejected the change gets an extra resize to the
-length its rings already have.
-
-Could the commit message say that both rollback paths now re-notify, so
-stable backporters know the full behaviour change?
-
-[Severity: Medium]
-What happens if a listener fails to apply the restored length? The return
-value of this call is thrown away.
-
-Take the commit's own reproducer, run on a tun device:
-
-netif_change_tx_queue_len()
-    call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN)
-        tun_device_event()->tun_queue_resize()   /* rings now new_len */
-    dev_qdisc_change_tx_queue_len()              /* -ENOMEM */
-  err_rollback:
-    WRITE_ONCE(dev->tx_queue_len, orig_len);
-    call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN)
-        tun_device_event()->tun_queue_resize()   /* -ENOMEM again */
-
-During the rollback, tun_queue_resize() and tap_queue_resize() allocate
-again with GFP_KERNEL: kmalloc_objs() for the ring array, then
-ptr_ring_resize_multiple_bh(). ptr_ring_resize_multiple_bh_noprof()
-allocates every queue before swapping any of them in, so on failure all
-rings stay at new_len:
-
-    queues = kmalloc_array_noprof(nrings, sizeof(*queues), gfp);
-    if (!queues)
-        goto noqueues;
-
-    for (i = 0; i < nrings; ++i) {
-        queues[i] = __ptr_ring_init_queue_alloc_noprof(size, gfp);
-        if (!queues[i])
-            goto nomem;
-    }
-
-tun_device_event(), macvtap_device_event() and ipvtap_device_event()
-then return NOTIFY_BAD. netif_change_tx_queue_len() ignores it, and logs
-nothing beyond the earlier "refused to change device tx_queue_len"
-message.
-
-The device and RTM_NEWLINK would then report orig_len while the tun/tap
-rings still hold new_len. Queues attached later through tun_attach() are
-sized from dev->tx_queue_len, so the device can end up with rings of
-different sizes.
-
-The commit message says "tun, macvtap and ipvtap resize their rings to
-the rejected value". That can still happen here, under the same memory
-pressure that caused the rollback.
-
-The commit message notes that the notifier's return is ignored because
-the rollback cannot be undone. Even so, could the result of this
-notification be checked, with something like a netdev_warn() emitted on
-failure, so this state is at least visible?
-
->  	return res;
->  }
->
-
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CORE-ATNO.v2.r0.20261209023921-1%40mojatatu.com
+2.43.0
+
