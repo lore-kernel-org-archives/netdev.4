@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191423;
-	b=swN1bW5RGcTZ6SfTiCoa6JLtaTJuXDv8bv02uGPhCl2leD77UxmX/x1trSamfUtFTPyA
-	 EIlRZYMyCTOUfcAA85q94hIWwZX7WBoHNUCwWujxmQ9Qz8jYHDSGqFkhD0+VyOvfxy4tE
-	 OxDwAUjqCEasDs0eRhEKMrdC3XZvDhIafCE6RzoEXKJfQ3oYqmlNv/SN+PEiF7d2CdL6J
-	 4JEo/vd1A+J4Ki9vHeamlQH9KAI73RWZI7rajXkvs+HoBx8i8AQqEkkzUdqdlYTVmKqkG
-	 gAWLwnw81Bhqj0oWv0pg7n/hqrhO21c8U3r7QksVcBaWPInl3+HGpjNQND1aMl+O37w==
+	t=1797191641;
+	b=aZ5S0RUyuSMXw3pofItVJ+vaDr/rhKKvBWa/5xQJBP5ZLE5n8VZBn3R6GC6ygJvtJ2Vy
+	 MrWVYONvXcJGYSCfqC7GiJChW8gyU4+rspP2Oj0vVUpG1iQzBWCuGkyhaPPOlDhXproJC
+	 eWfpjYVyb9dORhEZSSmAL+6ONdt48e82U5duv3IFJ6vXTqON9r8A9detCPjcFG71In5kW
+	 T8AkMTcf5j/XSAn1bs47IBLyCLb+bNCJAOer2XsbOLtzcY4bBRI3ENwqy+CGsljPsiYdr
+	 DbxPeMd2YHm9xTVBx3IUELs5E0RlW6MGd7aJZhwKSRLretS3Folp8lvuA8BQojIUYPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191423;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5fi/GgNOZSxtqlEAllFA7IL2NhSl6wQaUImKIWZu05Y=;
-	b=JibaneDyiuKCC7Hce4s2TJodqV8WQrKCHsFY0O6RC+99O8YgieVnra2AFg0pfJwXod+5
-	 RhZFIdR4+ejPj1H7MoHRoqHgtytUGCBTv4GBdvIYqAqKQQmkz83nEEI3oG5WaMQvxXkkv
-	 9tKcUkWfzN55CTDqM6DDkeuyrwvddDnwtN7iTZldIxpd/GRYMnc86kKztUqdGzSTQLBuE
-	 dSU3xtgXzl4bYHHvL9Y00VnQq2dbLLhY8hhpaAEvQ8/bBBlWTwhhfyTkgipRxE0c7xT3i
-	 YBuZNU70h8gh/X9UGq4v7dUqLA5s6BdF+/2wWx4mtonpXgloxITtXFDBbpx5Rz+FoXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191641;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Vea/O6nLwtoEcTZkhmYgHTksNKy+SVzm47mLZElM840=;
+	b=Vvwe17cjEqNKCxEJ95c5ETHTEPSZ/NhMl9mdE8njbqoJy95+z0gdvhIXDvaFrOi61RhL
+	 /un5bODoLYOLNGCkOjCN3plYm8s6m1T9Lyj2adD6C7B0ST899KwzwaijwrRHVKP/uaLyO
+	 L4p+5iVoeRaksTsU0ooM26VhA9J5CVkQRE8kjtBPJxhEtw2qIaG5gvJJWl4kUCKWCx3FA
+	 JgyRPZN699ICDA1a7CBZlGEjKPfEFFUrKz5z9o1ZpoBrOx5XBWttyUvAEHGGXFMStYZI7
+	 k5wYRrCfIrox2KyVRJ3obsh+T0By9QyQvm5/zjOPl2tUSX/YNSMSXsHtNckQLm38TRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jX22i1p3;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2e+F2FV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9247D606A31D;
-	Sun, 13 Dec 2026 19:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9247D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C485606A32F;
+	Sun, 13 Dec 2026 19:54:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jX22i1p3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797191422; x=1828727422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9GXx+c4Qv/o4jtS7vBNHftkWycj8IZwVwsnCMKogAVo=;
-  b=jX22i1p31M+aVLRTFbjTG9vzlGu0DuYk/80L6G5UfYwMKxTpZqYHbdi+
-   4JgCloJoznwR7FHLHjRaJSRIpfpr42p1kZgJ+bvYc5rVigJac69S613de
-   RRi/bGg4/GakmNrIhPesRop7sEcKBJV8xMk9XsvGL7ee/SoI3GjF8xIkO
-   qx4FoAGbgEBCL6UDraEkZ1brMZXtRzLoR8UPwd2h/bUP8sKUpaU8TZm7/
-   9ahnqo9WloHCb2+yctWo/ILkgHOH9o8AhHrhC/H2iaHxTZb86E0Cgq2Oo
-   g/vd637u8shUoXopcifx89QAVKfH660n9yAweLeszCb+0i09wMDBSCGxA
-   w==;
-X-CSE-ConnectionGUID: 3XiaB6ibQe+FDz3NsH4TnQ==
-X-CSE-MsgGUID: evY6FzzyQ2eyfZOjYYgeXw==
-X-IronPort-AV: E=Sophos;i="6.29,98,1794898800"; 
-   d="scan'208";a="68048642"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 12:50:15 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Sun, 13 Dec 2026 12:50:14 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Sun, 13 Dec 2026 12:50:12 -0700
-Date: Sun, 13 Dec 2026 20:50:11 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-CC: Horatiu Vultur <horatiu.vultur@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <netdev@vger.kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH net] net: lan966x: set phc->lan966x before
- ptp_clock_register()
-Message-ID: <20261213195011.oc3woxkt4jh4rnrs@DEN-DL-M70577>
-References: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2e+F2FV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5054B1F01563;
+	Sun, 13 Dec 2026 19:54:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797191641;
+	bh=Vea/O6nLwtoEcTZkhmYgHTksNKy+SVzm47mLZElM840=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=g2e+F2FVbKYxCmO+UDcO6W9fcAvxVduKMrNwnWDnHpJWLUiPTAtR1FE3a8FxNNxvx
+	 GSDkh/Yh5vgQG+q0blC5OLQA5EIEssIfH/AaCipmigepdR65x73ua0AK+TaCXlZ6qG
+	 6l/A6Tdwg2sla7PRUnNSV1ATY1abhWavGD2lLLwNLyLiR9NBlQQxX9L/dMp2s6MqGI
+	 OzTB3Vg0pdeasIwcGCPwuQPjyWzHF3S3oOQt9248X22EnA3s1Vdvn4dWI8RzemMP4V
+	 KnZL6fXEGP6KuwCDA0N0kgFlkhF83LpZ5nL1hqA77taBEqfKeyG1o+iHmXPoNk8U1z
+	 mruFvoQVbGfnA==
+Subject: Re: [PATCH net-next v2 2/3] net: pcs: rzn1-miic: Add resets to rzn1
+ info structure
+From: netdev-bot+sashiko@kernel.org
+To: khendry@reliablecontrols.com
+Cc: clement.leger@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, geert+renesas@glider.be,
+ magnus.damm@gmail.com, prabhakar.mahadev-lad.rj@bp.renesas.com,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org
+Date: Sun, 13 Dec 2026 19:53:59 +0000
+Message-ID: <179719163969.3136.780332928996777684@kernel.org>
+In-Reply-To: <20261209-miic-reset-consumer-v2-2-6fb77b895200@reliablecontrols.com>
+References: <20261209-miic-reset-consumer-v2-2-6fb77b895200@reliablecontrols.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,129 +67,189 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
 
-> lan966x_ptp_phc_init() registers the PTP clock before it stores the back
-> pointer: ptp_clock_register() is at
-> drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c:1027 and phc->index
-> = index / phc->lan966x = lan966x follow at :1031-1032 (master
-> 292ac9b693fa).  The caller lan966x_ptp_init() (:1037, reached from
-> lan966x_probe()) also runs spin_lock_init(&lan966x->ptp_clock_lock) and
-> the other lock initializers only after its registration loop
-> (:1046-1050, initializers at :1052-1054).
-> 
-> Once ptp_clock_register() has returned, the new /dev/ptpN node can be
-> opened and clock_gettime() on it reaches lan966x_ptp_gettime64() with
-> phc->lan966x still NULL: the container object comes from zeroed devm
-> allocation in lan966x_probe() and nothing writes the field in between.
-> The callback takes lan966x = phc->lan966x (:717) and then locks
-> lan966x->ptp_clock_lock (:722), a dereference of the NULL pointer.
-> 
-> Trace from a v7.3 KASAN test kernel with an unmodified lan966x driver
-> module.  The clock_gettime() came from a second CPU while the probe
-> thread was held for 1 s right after ptp_clock_register() by a kretprobe
-> test module:
-> 
->  CPU: 1 UID: 0 PID: 249 Comm: trigger Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Oops: general protection fault, probably for non-canonical address 0xdffffc000000062c: 0000 [#1] SMP KASAN NOPTI
->  KASAN: probably user-memory-access in range [0x0000000000003160-0x0000000000003167]
->  RIP: 0010:kasan_byte_accessible+0x15/0x30
->  Call Trace:
->   <TASK>
->   __kasan_check_byte+0x14/0x50
->   lock_acquire+0x106/0x2f0
->   _raw_spin_lock_irqsave+0x40/0x60
->   lan966x_ptp_gettime64+0x39/0x110 [lan966x_switch]
->   pc_clock_gettime+0x99/0xf0
->   __x64_sys_clock_gettime+0xda/0x160
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   </TASK>
-> 
-> The faulting address 0xdffffc000000062c is the KASAN shadow address of
-> 0x3160, which kasan_byte_accessible() computes as (0x3160 >> 3) +
-> 0xdffffc0000000000 and cannot read, because the shadow of an address
-> that low is not mapped; KASAN therefore flags 0x3160 as probably
-> user-memory-access.  0x3160 is the address of the lockdep map of
-> lan966x->ptp_clock_lock with lan966x == NULL.  On a kernel without KASAN
-> the same NULL dereference in spin_lock_irqsave() kills the calling task
-> with an Oops.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Set phc->index and phc->lan966x before ptp_clock_register(), so that the
-> callbacks of the published clock always find the back pointer, and run
-> the spin_lock_init()/mutex_init() calls before the registration loop in
-> lan966x_ptp_init(), so that the callbacks also find initialized locks.
-> When ptp_clock_register() fails, the clock is never published, so the
-> fields written before it stay unreachable and the error path is
-> unchanged.
-> 
-> Fixes: d096459494a8 ("net: lan966x: Add support for ptp clocks")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/net/ethernet/microchip...66x/lan966x_ptp.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> lan966x-switch module built from an unmodified v7.3 driver source
-> (switchdev stubs are linked into the same out-of-tree module, the test
-> kernel has no CONFIG_NET_SWITCHDEV): a clock_gettime() on the new
-> /dev/ptp1 from a second CPU, inside a 1 s hold right after
-> ptp_clock_register() by a kretprobe test module, produced the report
-> above in 3/3 runs; with this patch applied, no report in 1/1 run and
-> clock_gettime() returned normally inside the window.  checkpatch
-> --strict is clean.  The order in lan966x_ptp_phc_init() is the same on
-> master 292ac9b693fa, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> 
-> diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> index 8c40db90ee8f..7d0285aa036c 100644
-> --- a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> +++ b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> @@ -1018,13 +1018,12 @@ static int lan966x_ptp_phc_init(struct lan966x
->  
->  	phc->info = *clock_info;
->  	phc->info.pin_config = &phc->pins[0];
-> +	phc->index = index;
-> +	phc->lan966x = lan966x;
->  	phc->clock = ptp_clock_register(&phc->info, lan966x->dev);
->  	if (IS_ERR(phc->clock))
->  		return PTR_ERR(phc->clock);
->  
-> -	phc->index = index;
-> -	phc->lan966x = lan966x;
-> -
->  	return 0;
->  }
->  
-> @@ -1037,16 +1036,16 @@ int lan966x_ptp_init(struct lan966x *lan966x)
->  	if (!lan966x->ptp)
->  		return 0;
->  
-> +	spin_lock_init(&lan966x->ptp_clock_lock);
-> +	spin_lock_init(&lan966x->ptp_ts_id_lock);
-> +	mutex_init(&lan966x->ptp_lock);
-> +
->  	for (i = 0; i < LAN966X_PHC_COUNT; ++i) {
->  		err = lan966x_ptp_phc_init(lan966x, i, &lan966x_ptp_clock_info);
->  		if (err)
->  			return err;
->  	}
->  
-> -	spin_lock_init(&lan966x->ptp_clock_lock);
-> -	spin_lock_init(&lan966x->ptp_ts_id_lock);
-> -	mutex_init(&lan966x->ptp_lock);
-> -
->  	/* Disable master counters */
->  	lan_wr(PTP_DOM_CFG_ENA_SET(0), lan966x, PTP_DOM_CFG);
->  
->
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Bug is real, but sashiko flags a few high severity issues on this fix.
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-pw-bot: cr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] In miic_reset_control_init() (drivers/net/pcs/pcs-
+  rzn1-miic.c:774-781), RZ/N1 sets reset_required = false, and the code…
+- [Medium] Nothing in the tree provides the RZ/N1 resets ('tsrst',
+  'crst') that the driver now requests: - R9A06G032_RST_TS and…
+- [Medium] In the binding, the first reset-names entry is `enum: [rst,
+  tsrst]` at the top level.
+- [Low] The companion binding commit "dt-bindings: net: pcs:
+  renesas,rzn1-miic: Document rzn1 resets" says the first RZ/N1 reset…
+
+--
+
+net: pcs: rzn1-miic: Add resets to rzn1 info structure
+
+This patch adds "tsrst" and "crst" reset names to the RZ/N1 MIIC of_data. It
+also adds a reset_required flag to struct miic_of_data. When the flag is
+false, miic_reset_control_init() returns success if the bulk reset get
+fails. RZ/T2H keeps its current behaviour with reset_required = true.
+
+> diff --git a/drivers/net/pcs/pcs-rzn1-miic.c b/drivers/net/pcs/pcs-rzn1-miic.c
+> index 682a73cf5a87d..af9c6f2a48d84 100644
+> --- a/drivers/net/pcs/pcs-rzn1-miic.c
+> +++ b/drivers/net/pcs/pcs-rzn1-miic.c
+> @@ -128,6 +128,11 @@ static const char * const index_to_string[] = {
+>  	"CONV5",
+>  };
+>  
+> +static const char * const rzn1_reset_ids[] = {
+> +	"tsrst",
+> +	"crst",
+> +};
+
+[Severity: Medium]
+The binding update in this series makes the first reset-names entry
+enum: [rst, tsrst] at the top level. Neither the renesas,rzn1-miic then
+branch nor the RZ/T2H else branch narrows it.
+
+The driver, though, looks up one fixed name per SoC: "tsrst" here and "rst"
+in rzt2h_reset_ids.
+
+Can the schema then accept DTs that the driver cannot use?
+
+  - An RZ/N1 DT with reset-names = "rst", "crst" passes dt_binding_check.
+    The "tsrst" lookup returns -ENOENT, reset_required = false swallows it,
+    and neither reset is deasserted.
+
+  - An RZ/T2H/N2H DT with "tsrst", "crst" also passes, but probe fails with
+    "failed to get bulk reset lines".
+
+Could the per-variant name be constrained in the if/then blocks instead?
+That would be const: tsrst for renesas,rzn1-miic and const: rst in the else
+branch.
+
+[Severity: Low]
+The binding commit "dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1
+resets" says the first RZ/N1 reset "resets a different component on the
+rz/n1" (the timestamp selector). Should the MII converter driver own that
+line exclusively?
+
+With tsrst in rzn1_reset_ids, miic_reset_control_init() deasserts it and
+registers miic_reset_control_bulk_assert() as a devm action. On MIIC unbind,
+or on any probe failure after the deassert, this runs:
+
+miic_reset_control_bulk_assert()
+    reset_control_bulk_assert(miic->of_data->reset_count, miic->rsts);
+
+That asserts tsrst along with crst. Could this put the timestamp selector
+back into reset while something outside the MIIC is using it?
+
+If another driver ever requests that line, the exclusive get would return
+-EBUSY. RZ/N1 swallows that error, so crst would be skipped too.
+
+The tree doesn't show whether anything else depends on the timestamp
+selector, so this may be fine depending on the hardware. Would a shared
+reset, or ownership by the block the reset belongs to, be a better fit?
+
+[ ... ]
+
+> @@ -766,9 +773,12 @@ static int miic_reset_control_init(struct miic *miic)
+>  
+>  	ret = devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
+>  						    miic->rsts);
+> -	if (ret)
+> -		return dev_err_probe(dev, ret,
+> -				     "failed to get bulk reset lines\n");
+> +	if (ret) {
+> +		if (of_data->reset_required)
+> +			return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
+> +		else
+> +			return 0;
+> +	}
+
+[Severity: High]
+With reset_required = false for RZ/N1, does this turn every error from
+devm_reset_control_bulk_get_exclusive() into silent success?
+
+The commit message says the goal is to succeed "if there are no resets in
+the dtb". The new kernel-doc says "Whether failure to get resets node is
+critical". This branch, however, also swallows:
+
+  - -EPROBE_DEFER from __fwnode_reset_control_get() when the reset
+    controller isn't registered yet
+  - -EINVAL from a bad specifier or a provider without #reset-cells
+  - -ENOMEM
+  - -EBUSY from an exclusive conflict with another consumer
+  - -ENOENT when only one of the two names is missing.
+    __reset_control_bulk_get() puts back the controls it already got, so
+    the reset that is present stays asserted.
+
+In the -EPROBE_DEFER case, probe succeeds, so the driver core never
+re-probes once the provider appears. miic_probe() then continues:
+
+miic_probe()
+    miic_reset_control_init()   <- returns 0, nothing deasserted
+    ...
+    miic_init_hw()              <- programs MODCTRL/CONVCTRL/switch mode
+
+Could the converter still be held in reset (crst) when miic_init_hw() runs?
+
+Would devm_reset_control_bulk_get_optional_exclusive() fit better here?
+
+It returns NULL entries for absent resets, and the bulk deassert/assert
+helpers accept those. It still propagates -EPROBE_DEFER and real errors.
+The reset_required flag would then be unnecessary.
+
+>  
+>  	ret = reset_control_bulk_deassert(of_data->reset_count, miic->rsts);
+>  	if (ret)
+> @@ -855,6 +865,9 @@ static struct miic_of_data rzn1_miic_of_data = {
+>  	.miic_port_start = 1,
+>  	.miic_port_last = 5,
+>  	.sw_mode_mask = GENMASK(4, 0),
+> +	.reset_ids = rzn1_reset_ids,
+> +	.reset_count = ARRAY_SIZE(rzn1_reset_ids),
+> +	.reset_required = false,
+
+[Severity: Medium]
+Is there anything in the tree that provides the "tsrst" and "crst" resets
+for RZ/N1?
+
+  - R9A06G032_RST_TS and R9A06G032_RST_MIIC are not defined in
+    include/dt-bindings/clock/r9a06g032-sysctrl.h or any other header.
+  - The sysctrl binding (renesas,r9a06g032-sysctrl.yaml) and the sysctrl
+    node in r9a06g032.dtsi have no #reset-cells.
+  - r9a06g032_clocks_probe() in drivers/clk/renesas/r9a06g032-clocks.c
+    does not register a reset_controller_dev.
+
+Later in the series, "ARM: dts: renesas: r9a06g032: Add resets to mii
+converter" adds this to eth_miic:
+
+	resets = <&sysctrl R9A06G032_RST_TS>,
+		 <&sysctrl R9A06G032_RST_MIIC>;
+
+With those macros undefined, won't every r9a06g032 board DTB fail to build?
+The example in renesas,rzn1-miic.yaml uses the same macros, so
+dt_binding_check would fail as well.
+
+Even with the macros defined, the lookup would fail because sysctrl has no
+#reset-cells and registers no rcdev. miic_reset_control_init() would then
+report success.
+
+The commit message says these are resets "the driver needs to deassert".
+Can the driver ever deassert them in this tree?
+
+If this depends on a separate sysctrl reset controller series, could the
+commit message reference it?
+
+>  	.init_unlock_lock_regs = true,
+>  	.miic_write = miic_reg_writel_unlocked,
+>  	.type = MIIC_TYPE_RZN1,
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-miic-reset-consumer-v2-0-6fb77b895200%40reliablecontrols.com
