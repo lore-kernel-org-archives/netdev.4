@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177715;
-	b=yIQScHmUkfuCcK/ZG/uqgp60WOUsE3Xq8YU92KOMMNid9Kfw8m0BEELjRKlRdAYJuXgA
-	 wI4MvAEXoVin+tRi/iERrhTxqF4KJ6bXKreOEkM1wR7yPQn1pAEt16H+n89FAUTGCHi8X
-	 Kj2IH1rGFbBtTTEfiqhFJMB3OFs+f9FtsqWc6kXOFu6oXHiiq3q6yqN73JisZH3z6tNM8
-	 cCqok9n2/msC2ac7Oczs38407yGecPNhmvkgaB0J18H92a+tcfwdwfOyGrqlk7i1uJoOx
-	 nqkhUwdqJSfnLgerMAfjTK2ACr9jU7fxfSiJKI1wyAQFsaofjqrY3Nq95rQmt2k2ZMg==
+	t=1797177716;
+	b=SfbcfcKVEYzweQtzy/m7n5mnK/twYCpQX0nCxPZZX1fAxbO2PiOLOEHWM7uRPY7ZUEt3
+	 YoVyq4KKgQ0BZuMnUWkO1bl+VqYy+YO5Qe8euaeRqjrVDFBfVaJv1DMO8I+S+DfW4TmQZ
+	 MgjqXplkgN7NurPDHn6y1Yit+M4a1X8nU9ShGagbgnG58048RXEqvHx4jDOUzd00M+nOa
+	 /shznvH0Swhbyztftbo+54wPRszuVinoHjmSeNKhXPZG2MOtCGC6mFzCr8C73vObpo0uH
+	 MMjt2Zdf75WwF980oWrHRrySPKV0jP3MwWyf8Ycy7zW6alhAqHFVB3DmW2+/wmY4w0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177716;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jQMozNy3aD4CPwX8RxMvAlwVpCBckCePzviTYYDZ3Zc=;
-	b=0GB4dZieaQYkbPhEuUwLrepqGAfGfJbpo7f79tXRR4Uhhxf9kfnL4RTMuB9CBNDAHz3c
-	 xAJf02FZmGKJp+N5c3bvOr0mW1qAnq9KoVh9cL3qJNcrTIh37hpSsj2x5M9+FKxyklFre
-	 zYa1ADJ/hToQ5WFi7tb2Kz21KRaMgLcEop8PHxWU4V1Ks9+429Im5bG8ibhAg7UsqRiTl
-	 CkS1zPSbdHvzie4gedeR2NYgmQT2fuQKZO0F3h141UbsJaTVJph/4hNx2vGEPj6Ccykoc
-	 WMbfVepSqIOQE4/Ef1pi5NLCGXXHX51xWSbrwq+HKAZT1TgJmp2FJqO7kX7G3E2/TSw==
+	bh=iarXN3sHWqNI2TTsPKpARn9QIVrjgymPcOjfF3dbEjo=;
+	b=CQcYe+oJn/DsqETUKCt9rub2ReOCCoP8ZPhR5donqpLea+C7ps3630QXU+tDMSsvcUP9
+	 RukRpUbdGpt3GHmgcQ9+vkXyBI79ZQZvDPEFwEMa+to59FS8WMgJgSgfFCbv7ytkdW623
+	 0KnnQHU2yiaZQQw5Eqi5dGoabZAT0CQEDrCXYmmNjAePn4eB07F+nLAT2axWb8kyYx5MK
+	 x2dKWVpn4dzw04BtOvm5n6FMssfxbUvS/yiJYdDdbhn4wP/3A7D4VV8O7s5jM3j3MU5y2
+	 nSZ6yQ7HFC8AAqJTVb8rCyO985UmuhKm0zrRcqXde+xeyVw9wVfVtQdC5YZm78oxj0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifg3L7OX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UQ7PmDU/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBC1606A31D;
-	Sun, 13 Dec 2026 16:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81470606A33E
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 16:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifg3L7OX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE391F01562;
-	Sun, 13 Dec 2026 16:01:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ7PmDU/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3CF41F01562;
+	Sun, 13 Dec 2026 16:01:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177714;
-	bh=jQMozNy3aD4CPwX8RxMvAlwVpCBckCePzviTYYDZ3Zc=;
+	s=k20260515; t=1797177716;
+	bh=iarXN3sHWqNI2TTsPKpARn9QIVrjgymPcOjfF3dbEjo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ifg3L7OXu38Z+PbcT4Xsg7nN5yUbMmDBHLna9XrmvMO5QHXcweGuHoNuDwA++bOm5
-	 AKkyjCTCh6jd9k5uBuSON2zk0tuRNfBp6FcCqRLwo6NdcYTVtUFmA4HcfXNyMQxdL9
-	 ub5/wmMMX1KkjkUgbRXH4OvFabS7waRk7bY5gx4tFux3R4cB0QEXUXOufb43VSOPF1
-	 qncSZgF86Ga6b4zDvmxXtkYn2hLDypfQmRg5mqh+hjbwMWytlvsWOi+93+ytW6MaHg
-	 7OUDDe+DE6w/7zH/4lvJDA76j9NXKautcG4YG60l695sh0j3JX7qyAmx6d3LNqJ+4Z
-	 N/h13bRXsNFfg==
-Subject: Re: [PATCH net v2 3/3] bnxt_en: Return XDP_TX fragments when freeing
- a TX ring
+	b=UQ7PmDU/WQm0vMtsriScNRYPGax+B62r8G6afraQ8zy2whYMNM2A5AGN2wBByLQLa
+	 SSE9LvkiBYPqNefs63MzmSUFzK/Rhj8Ge4ylse5sylvL3SaSO62adZAedU+koKIh9x
+	 xzf/XErwoCrP+JHdZ8FXKBF0JpvR2R5hTLawqwmoCphR4M6KEqJkh105BuOrDUI1UJ
+	 VL17w6ANXjtZo7V5WtNxEsfjvXXCxxnJtcfqxW8FYzM9+jd+RumtZzUHaxUZXl6STB
+	 KxdNZV/1riOcxpPOqzb0jME6CcU+WsOXjBH4rtt5H/N6W1cHvqWpqHuVXZhP4RpEjs
+	 LhRQKiyyFkZfg==
+Subject: Re: [PATCH net-next] ipv6: do not confirm the neighbour on ICMPv6
+ PMTU updates
 From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, sdf@fomichev.me, ajit.khaparde@broadcom.com,
- somnath.kotur@broadcom.com, michal.swiatkowski@linux.intel.com,
- horms@kernel.org, dw@davidwei.uk
-Date: Sun, 13 Dec 2026 16:01:53 +0000
-Message-ID: <179717771312.3136.8113771795459418265@kernel.org>
-In-Reply-To: <20261210165050.3047125-4-bjorn@kernel.org>
-References: <20261210165050.3047125-4-bjorn@kernel.org>
-X-sashiko-severity: Medium
+To: james@jamessawyer.co.uk
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org
+Date: Sun, 13 Dec 2026 16:01:55 +0000
+Message-ID: <179717771535.3136.17799827506059899204@kernel.org>
+In-Reply-To: <20261212-ipv6-pmtu-no-neigh-confirm-v1-1-0f0806286b79@jamessawyer.co.uk>
+References: <20261212-ipv6-pmtu-no-neigh-confirm-v1-1-0f0806286b79@jamessawyer.co.uk>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,102 +75,113 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message and the Fixes tag describe this as a bug in
-  the TPH queue-restart path only, but the main hunk changes behaviour…
+- [High] The fix is incomplete.
+- [Low] The commit fixes a remotely triggerable, user-visible problem:
+  forged ICMPv6 PTBs from any host defeat NUD and delay default-router…
 
 --
 
-bnxt_en: Return XDP_TX fragments when freeing a TX ring
+ipv6: do not confirm the neighbour on ICMPv6 PMTU updates
 
-With this patch, bnxt_free_one_tx_ring_skbs() returns the fragments of
-in-flight multi-buffer XDP_TX frames to the page pool of their RX ring.
-In the TPH queue restart path, the TX completion ring free and the TX
-ring walk now run in bnxt_queue_stop() after napi_disable_locked().
-Only the HWRM TX ring free stays in bnxt_tx_queue_stop().
+This patch makes ip6_update_pmtu() pass confirm_neigh = false to
+__ip6_rt_update_pmtu(). Without it, a forged ICMPv6 Packet Too Big
+refreshes the next-hop neighbour entry, which defeats NUD and default
+router failover. The commit message argues that a PTB anyone can forge
+is no evidence of two-way communication, and that TCP still confirms
+only after its sequence number check.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index 00a2d5b36c111..5e8ce7cffe861 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
->  			continue;
->  		}
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index 7abf78b623384..cbfa3dbe3d8e4 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -3021,8 +3021,12 @@ void ip6_update_pmtu(struct sk_buff *skb, struct net *net, __be32 mtu,
+>  	};
 >  
-> +		/* The head of an XDP_TX frame stays on the RX ring, but its
-> +		 * fragments go back to the page pool only on completion, see
-> +		 * bnxt_tx_int_xdp()
-> +		 */
-> +		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
-> +			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
-> +
-> +			last = tx_buf->nr_frags;
-> +			tx_buf->action = 0;
-> +			for (j = 1; j <= last; j++) {
-> +				tx_buf = &txr->tx_buf_ring[(i + j) &
-> +							   bp->tx_ring_mask];
-> +				page_pool_put_full_page(pool, tx_buf->page,
-> +							false);
-> +				tx_buf->page = NULL;
-> +			}
-> +			i += last + 1;
-> +			continue;
-> +		}
-> +
+>  	dst = ip6_route_output(net, NULL, &fl6);
+> +	/* The ICMPv6 error that got us here is not proof that the next hop
+> +	 * received anything: its source is not verified, so do not confirm
+> +	 * the neighbour.
+> +	 */
+>  	if (!dst->error)
+> -		__ip6_rt_update_pmtu(dst, NULL, iph, ntohl(mtu), true);
+> +		__ip6_rt_update_pmtu(dst, NULL, iph, ntohl(mtu), false);
 
-[Severity: Medium]
+[Severity: High]
+Does a forged PTB still confirm the neighbour through the in-tree QUIC
+stack? quic_packet_rcv_err_pmtu() in net/quic/packet.c still passes
+true:
 
-The TPH queue restart path is not the only caller of
-bnxt_free_one_tx_ring_skbs(). bnxt_free_tx_skbs() also calls it:
+net/quic/packet.c:quic_packet_rcv_err_pmtu() {
+    ...
+		dst = __sk_dst_get(sk);
+		if (dst) {
+			dst->ops->update_pmtu(dst, sk, NULL, info, true);
+    ...
+}
 
-bnxt_free_skbs()
-  bnxt_free_tx_skbs()
-    bnxt_free_one_tx_ring_skbs(bp, txr, i);
+The only thing that ties the PTB to a connection is an address-based
+lookup on the quoted 4-tuple, with no connection ID, packet number or
+crypto check:
 
-bnxt_free_skbs() is reached from __bnxt_close_nic(),
-bnxt_half_close_nic(), and the error paths of __bnxt_open_nic() and
-bnxt_half_open_nic(). So this branch also changes what happens on every
-ifdown, reset and ring reconfiguration. The commit message doesn't
-mention this.
+net/quic/packet.c:quic_packet_rcv_err() {
+    ...
+	 * reversed compared to incoming packets. Only address-based socket
+	 * lookup is possible in this case.
+	 */
+	quic_get_msg_addrs(skb, &daddr, &saddr);
+	sk = quic_sock_lookup(skb, &saddr, &daddr, sk, NULL);
+	if (!sk)
+		return -ENOENT;
 
-Doesn't the reasoning in the commit message apply to close as well?
+	if (quic_get_mtu_info(skb, &info) || !quic_sk_accept_pmtu(sk, skb)) {
+    ...
+}
 
-In __bnxt_close_nic(), the TX rings are freed while NAPI is still
-enabled:
+As far as I can tell, paths->plpmtud_interval is never set anywhere in
+net/quic. That means this confirming branch is the one that always runs.
 
-__bnxt_close_nic()
-  bnxt_shutdown_nic()
-    bnxt_hwrm_resource_free()
-      bnxt_hwrm_ring_free()
-        bnxt_hwrm_tx_ring_free()
-  bnxt_disable_napi()
-  ...
-  bnxt_free_skbs()
+The same PTB first goes through udpv6_err_update_exception() ->
+ip6_update_pmtu(), which this patch fixes. It then continues along:
 
-Until bnxt_disable_napi() runs, NAPI can keep handling RX completions
-and XDP_TX them onto the XDP TX ring that was already freed. The XDP_TX
-path in bnxt_xdp.c has no dev_state check; only bnxt_xdp_xmit() checks
-it.
+icmpv6_rcv()
+  udpv6_err()
+    __udp6_lib_err()
+      __udp6_lib_err_encap()
+        quic_udp_err()
+          quic_packet_rcv(sk, skb, true)
+            quic_packet_rcv_err()
+              quic_packet_rcv_err_pmtu()
+                ip6_rt_update_pmtu(..., true)
+                  __ip6_rt_update_pmtu()
+                    dst_confirm_neigh()
 
-Before this patch, bnxt_free_one_tx_ring_skbs() skipped entries left
-with action == XDP_TX, because skb/xdpf is NULL for them.
+__ip6_rt_update_pmtu() calls dst_confirm_neigh() before the
+IPV6_MIN_MTU and dst6_mtu() early returns, so the MTU value does not
+matter here either.
 
-This gap looks like it goes back to a7559bc8c17c ("bnxt: support
-transmit and free of aggregation buffers"). At that commit,
-bnxt_free_tx_skbs() already handled only XDP_REDIRECT frames and skbs.
+A QUIC peer, or anyone who knows or guesses the 4-tuple, could send one
+PTB per second through the working router, quoting victim:port ->
+attacker:port. Wouldn't that keep the dead preferred router REACHABLE,
+just as the commit message describes?
 
-The tag here is:
+Should quic_packet_rcv_err_pmtu() also pass false, either in this patch
+or in a follow-up?
 
-    Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
+>  	dst_release(dst);
+>  }
+>  EXPORT_SYMBOL_GPL(ip6_update_pmtu);
 
-That commit only added the TX ring free to queue stop. With this tag,
-would stable trees from 5.19 through 6.13 miss the helper change that
-covers the close and reset path?
+[Severity: Low]
+This isn't a bug, but the commit has no Fixes: tag and doesn't say
+whether it is meant for net or net-next. The behaviour is remotely
+triggerable and user-visible.
 
-Could the commit message describe the effect on close and reset? Should
-a Fixes: a7559bc8c17c tag be added, or the message explain why close is
-not affected?
+Commit bd085ef678b2 only kept the existing confirm by passing true from
+ip6_update_pmtu(). The unconditional confirm in the IPv6 PMTU path is
+older than that.
 
-[ ... ]
+Could a Fixes: tag be added that points at the commit which first added
+the neighbour confirm to the IPv6 PMTU update path?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210165050.3047125-1-bjorn%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-ipv6-pmtu-no-neigh-confirm-v1-1-0f0806286b79%40jamessawyer.co.uk
