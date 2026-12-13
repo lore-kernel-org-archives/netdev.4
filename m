@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192223;
-	b=2gd4Ordv6mTk3bc6JjqcaFfZoRNkYZ08nBNorBKuD8/GKKGxV7U1Q7jeC074j5PEylM2
-	 mo+LElhZ5bAtMoqe4VCAC9A1nYdWXJAGrGnwj6Tr+mVMuGSIFpQnwGZ4FFC2iDtUo3W95
-	 VMg5V2LlfKRV22+VBc3ycI8rtq4hztCkwNB/JhTLpcGv5ouG7u/56Krzm9aI6ao+MW04N
-	 Cef9eXH9+b0bPE4Wy4tf7pTGE+GANo3ablX+PeHrXR2dPVOeuXim0DRacXmt7f5PcuXZc
-	 d2g5PYQ4ZOXynorbJNg7B3LUup0cz5EiEh2sgEYNJxOcXe9GRyfdnDSqEiY9AZDWQuQ==
+	t=1797192225;
+	b=qus/RbPb2WU88YAV4txRmjRduH57vcsodBapZL/8hzLA0/V7gBfwY+dJwoA+NP3wAqI0
+	 9ypSyNcj15X9VzL1Orkw1ODNtBt5uxOtxlfNssxnE7O9NFFTcbXwiizEiw/VE/INOAZu6
+	 aK/VCd/PF2e8VJLOM3QFISmmZTdUAVhObHPp+5MonACGMqrwU95s/I0c+CRKpNRkTQiBU
+	 ANtK+ZHFeqbljni8p+AMqmww3IbsL/Nfguo7g9U8dLaYz/ej2o0ULBGzra2Mpga3dl/MD
+	 ochodfL0p6kV/ivIgGhrKbVOYzi8aDwUt5a9vepw+TiKhbkoJFv+ZhvrCD7HN3BOB7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192225;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=J0FTtk8L5mDJuVprG7ol6GC1ol4rmu2RBAsjA0HUqjk=;
-	b=lJrcplvu30e+Wj7hi4UkAyC4pkHLJYsZi2VyZGGEA1tDh2sqAITxMRJWsr8NE3tXO7rL
-	 sV5lE/kJ7ruW2b8N+NCUKu6+OFQf0m5k42qVVWr8atqgeTDPoO8O9UrNLSg9Hz3rweqCE
-	 dXTPYhu4HkATZlb6VryT3rjwPLxScVUKyQxg2TsOSRKcviburPyjKQJlxpuVDLxjuaDCd
-	 pSjVpPbaTVFU8caO5Me0taUjBrYSuF3pPaWMTQwN5USi+c+l4i65glMDt+X2jpHvOEfCt
-	 F2sKasOh6DZcE1m2iGtPEz2carJPCL43nsMxnkuq3VSl2donTBqfwEErGkaPQDQDADA==
+	bh=9pSkLcOk8I/ZQG0hfZ1wWIa/KGQZ5CNH6YuwcWhiY+M=;
+	b=LbxjdbMKtRqxky8rAl0Bc2Mx9HMSZJ/TVz0LvFyaWqKJwEe2VbgPOY3cppziiWB4aA2l
+	 zQNz7Xd2Vi5A8yrHDTGQ6hZ2uTj8de/AV1yFUbUtKdRt7+SgTWCorpNHsyOMX9ADUzEc4
+	 +2YyBPIujn3+jmVPxKx4sii7B0rI4Hf2pqXcDZfEFdtHFGqmv3nFiaR8pxZ00Uhqz/oAv
+	 s8p79usB2VnhJwe2pxdZ2RKa4eqrRs/StP7hJ4ReLZ60ebTkEG/ow9iDWavDgiB+uboMi
+	 PhHAZ3JHr/Q3ywZHiwzB6mx6DQldWwiQvp/5T1jw/WteYe2K7rkhwV117ZNrEsUIShw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i0PyC9l/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNbVtGqD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93F6606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 20:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AA2606A336
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 20:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0PyC9l/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABF571F00936;
-	Sun, 13 Dec 2026 20:03:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNbVtGqD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149411F00936;
+	Sun, 13 Dec 2026 20:03:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192223;
-	bh=J0FTtk8L5mDJuVprG7ol6GC1ol4rmu2RBAsjA0HUqjk=;
+	s=k20260515; t=1797192224;
+	bh=9pSkLcOk8I/ZQG0hfZ1wWIa/KGQZ5CNH6YuwcWhiY+M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i0PyC9l/fOtE5bN43rTdNTBJ4pOffVUDuWECSUeK56DIi1prF4xzCjrZAWs8SweyV
-	 rnaAMFZ3wHt93s/5wPWijsJk/rcuX8+jVdTiNFexPS7IonZdw9Zu72SSNyfRX128wG
-	 YtEcH1H+wtPbVB4MkJ0CmHpYkn0r1UA3oblPRVVGkglm9EL4eBj361vNcFUMR4diLw
-	 vTMLr3XIV/XSLsovJoL1gad0batMJdUyTbN1gqWmRd/YgL0ywxrsPk5ZOtYwZSxnns
-	 ijEuo7aXyRAbnXnrCh0en39OC/c5i+sUaVB4ZkeGoZOGovBRJu8bAfjAQRExTSoDXO
-	 nCJQW4mHavvSQ==
-Subject: Re: [PATCH net 2/4] net: xilinx: axienet: Check device reset result
- in ndo_open
+	b=fNbVtGqD8BjweGfh+r1HHLS5b3NdKitXnefD39jVKk+UzuS9q8HCeC6aRtA55IGNY
+	 BUnr6KAUoKGyYy971EY/lBvpFULyvItkK1j3HrpPzLlelHXFX2R5KcfoA1XECIeBBM
+	 cCkD0/UUfVLqQInGsRrSoG65JXE/rdJS+PqIHtmdiXTPUlrQLoFXqItqtb/7T838di
+	 wkJL+BYE1zLeLsw1mY7H7LI4DM9OWVxQnXREmUczBOXh505u18jny5PeKbS/DNaS1Z
+	 fGuPeLkE3qnXvv8JBGpQ5T9AKiMYrPwZsxXH4Bn+Qe8lpLH5Z0AybaW90JX35lryy8
+	 wR85iADJRLccQ==
+Subject: Re: [PATCH net 3/4] net: xilinx: axienet: Unwind reset state on
+ ndo_open failure
 From: netdev-bot+sashiko@kernel.org
 To: suraj.gupta2@amd.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, davem@davemloft.net,
  radhey.shyam.pandey@amd.com, michal.simek@amd.com, linux@armlinux.org.uk,
  linux-arm-kernel@lists.infradead.org, shubhrajyoti.datta@amd.com,
  daniel@iogearbox.net, andybnac@gmail.com, git@amd.com
-Date: Sun, 13 Dec 2026 20:03:42 +0000
-Message-ID: <179719222222.3136.17094043639808019235@kernel.org>
-In-Reply-To: <20261209174554.547951-3-suraj.gupta2@amd.com>
-References: <20261209174554.547951-3-suraj.gupta2@amd.com>
-X-sashiko-severity: Low
+Date: Sun, 13 Dec 2026 20:03:43 +0000
+Message-ID: <179719222366.3136.4310379565420130807@kernel.org>
+In-Reply-To: <20261209174554.547951-4-suraj.gupta2@amd.com>
+References: <20261209174554.547951-4-suraj.gupta2@amd.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,99 +66,105 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit message of "net: xilinx: axienet: Check device reset
-  result in ndo_open" understates the bug it fixes.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On the non-dmaengine (legacy AXI DMA) path, the new err_reset
+  unwind in axienet_open() does not leave the MAC transmitter and…
 
 --
 
-net: xilinx: axienet: Check device reset result in ndo_open
+net: xilinx: axienet: Unwind reset state on ndo_open failure
 
-This patch puts back the check of the axienet_device_reset() return value
-in axienet_open(). That check was lost in commit 253761a0e61b. If the
-reset fails, open now returns the error instead of continuing with
-phylink connect and DMA setup.
-
-> net: xilinx: axienet: Check device reset result in ndo_open
->
-> axienet_open() stores the axienet_device_reset() return value in ret and
-> then overwrites it with the phylink_fwnode_phy_connect() result without
-> checking it. On the non-dmaengine path, a DMA reset timeout or a failed
-> descriptor ring allocation goes unnoticed, and the device is brought up
-> on a datapath that does not work.
-
-[Severity: Low]
-The code change looks correct. My question is about the commit message:
-does "a datapath that does not work" understate what happens before this
-patch on the non-dmaengine path?
-
-When axienet_dma_bd_init() fails, its error path calls
-axienet_dma_bd_release(), and that function sets the ring pointers to NULL:
-
-axienet_dma_bd_release() {
-    ...
-	lp->tx_bd_v = NULL;
-    ...
-	lp->rx_bd_v = NULL;
-}
-
-When __axienet_device_reset() fails, axienet_dma_bd_init() never runs. The
-rings are then still NULL, either from the zeroed priv data on first open
-or because the previous axienet_stop() released them.
-
-Before this patch, axienet_open() went on into axienet_init_legacy_dma(),
-which enables NAPI and requests the IRQs, and phylink was started. Once
-the link comes up, the first transmit dereferences the NULL ring:
-
-axienet_start_xmit()
-    cur_p = &lp->tx_bd_v[orig_tail_ptr];
-    axienet_check_tx_bd_space()
-        cur_p = &lp->tx_bd_v[(READ_ONCE(lp->tx_bd_tail) + num_frag) %
-                             lp->tx_bd_num];
-        if (cur_p->cntrl)
-
-So it looks like the pre-patch result is a NULL pointer dereference oops,
-not just a dead datapath. Could the commit message say so?
-
-The message also names only two failure modes. Should it also mention
-the PhyRstCmplt poll timeout in __axienet_device_reset()?
-
-__axienet_device_reset() {
-    ...
-	ret = read_poll_timeout(axienet_ior, value,
-				value & XAE_INT_PHYRSTCMPLT_MASK,
-				DELAY_OF_ONE_MILLISEC, 50000, false, lp,
-				XAE_IS_OFFSET);
-	if (ret) {
-		dev_err(lp->dev, "%s: timeout waiting for PhyRstCmplt\n", __func__);
-		goto out;
-	}
-    ...
-}
-
-The statement that "axienet_device_reset() releases the rings itself when
-their allocation fails, so there is nothing to unwind" looks accurate.
+This patch adds an err_reset label to axienet_open(). The label undoes
+axienet_device_reset() when phylink_fwnode_phy_connect() or the DMA init
+fails. It disables the MAC transmitter, receiver and interrupts, and on
+the non-dmaengine path it also stops the DMA and releases the descriptor
+rings.
 
 > diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> index 9b0897954dca0..e43bbfd2b0fb5 100644
+> index e43bbfd2b0fb5..d3924ff22707a 100644
 > --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
 > +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> @@ -1740,6 +1740,10 @@ static int axienet_open(struct net_device *ndev)
->  	axienet_lock_mii(lp);
->  	ret = axienet_device_reset(ndev);
->  	axienet_unlock_mii(lp);
-> +	if (ret) {
-> +		dev_err(lp->dev, "axienet_device_reset() failed: %d\n", ret);
-> +		return ret;
+
+[ ... ]
+
+> @@ -1784,6 +1784,14 @@ static int axienet_open(struct net_device *ndev)
+>  	cancel_delayed_work_sync(&lp->stats_work);
+>  	phylink_stop(lp->phylink);
+>  	phylink_disconnect_phy(lp->phylink);
+> +err_reset:
+> +	axienet_setoptions(ndev, lp->options &
+> +			   ~(XAE_OPTION_TXEN | XAE_OPTION_RXEN));
+> +	axienet_iow(lp, XAE_IE_OFFSET, 0);
+> +	if (!lp->use_dmaengine) {
+> +		axienet_dma_stop(lp);
+> +		axienet_dma_bd_release(ndev);
 > +	}
->  
->  	ret = phylink_fwnode_phy_connect(lp->phylink, dev_fwnode(lp->dev), 0);
->  	if (ret) {
+
+[Severity: Medium]
+On the non-dmaengine path, does the MAC really stay disabled after this
+unwind?
+
+The TXEN/RXEN clear and the XAE_IE_OFFSET write happen before
+axienet_dma_stop(). axienet_dma_stop() then ends with a full reset:
+
+axienet_dma_stop() {
+    ...
+	/* Do a reset to ensure DMA is really stopped */
+	axienet_lock_mii(lp);
+	__axienet_device_reset(lp);
+	axienet_unlock_mii(lp);
+}
+
+The comment in __axienet_device_reset() says:
+
+	/* Reset Axi DMA. This would reset Axi Ethernet core as well. ...
+
+If the core reset puts RCW1 and TC back to their hardware defaults, the
+TX/RX disable written just above is lost.
+
+The driver suggests that the receiver comes out of reset enabled.
+Both axienet_device_reset() and axienet_dma_err_handler() clear the RX
+enable right after the core reset:
+
+	axienet_status = axienet_ior(lp, XAE_RCW1_OFFSET);
+	axienet_status &= ~XAE_RCW1_RX_MASK;
+	axienet_iow(lp, XAE_RCW1_OFFSET, axienet_status);
+
+xilinx_axienet.h also documents XAE_OPTION_TXEN and XAE_OPTION_RXEN as
+"Default: enabled (set)".
+
+The commit message says:
+
+    On both paths, axienet_device_reset() also enables the MAC transmitter
+    and receiver and, when the core has an interrupt, its error interrupt.
+    No error path disables them again, so after a failed open the MAC keeps
+    receiving with nothing to service it.
+
+On the legacy DMA path, the MAC would still be receiving after
+phylink_fwnode_phy_connect() or axienet_init_legacy_dma() fails. Only
+the dmaengine path, which does no core reset here, would end with the MAC
+disabled.
+
+axienet_stop() clears TXEN/RXEN before axienet_dma_stop() in the same
+way, so this order seems to have been copied from there.
+
+Would it work to do the axienet_setoptions() and XAE_IE_OFFSET writes
+after axienet_dma_stop()? Another option is to clear XAE_RCW1_RX_MASK
+and the TC transmit enable after the reset, as axienet_device_reset()
+does.
+
+>  	return ret;
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209174554.547951-1-suraj.gupta2%40amd.com
