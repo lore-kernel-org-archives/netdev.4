@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155633;
-	b=RHX0fqRIgH1FspJoq76tIyC7JWA0EMC5Wj4Qsf27hS+RxRC9BFNotIBwvLCO2ZOQdw7i
-	 iSRa8GcTIizxF1pTuoDR2o8q5n96w8x9w6I4oS0Yx7TyotvFeELzwiliveNtTkZpZqrfr
-	 sF5GYt2lHWuG4t4K3ytKrV2DoxRiTundiNbKCIUb9tGxu6gwIv2JYXhZJmt9BFymowM15
-	 9WZlM0Mbvkf39oftxpRNNzfMDf8wyjYVbzb2yBM/fOofRRIDyZKu3Hhkn4zPB/Vys+xtR
-	 JWIKyNcL9YeMIfR5JqB04E9uwimqZu7ggdpjCHK54MfKcVgPQ9YUB/oaLfdwJeshNjw==
+	t=1797155635;
+	b=K/XWPoRTyUY1r+DLw8WWJabmJbkKjoe9rfv7UTrbTjPuVilLbDDMnSOvRKea94vuBh+a
+	 WzmVhu7zsMMtGRhHORWfhEZvYP6wfEUAC+XdzUooDKrA0siMIsNZ1QAaBH5fd0DkunP6u
+	 jqSjTlnRIIS3J2FR5qpGoY23v+9Xzdote0mLdlPqOAFPdEOI8TVjHjBBR/i5RpOnTR1HP
+	 a10hDOBzzQMk/3CjD2HDVaq6BXlcpg3vRvradirIMPvhlUaJFZKDc1umAMV6RPb9D/CfM
+	 bGXPUBbBub3frKF8xAQh0/JjJGn9HUX/AkMKz50bi0cNmKPMD8uCg66nci0u/uZUy0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155635;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=H6Iea+x33lw+qscn4sbA1mdoCpdeLZ3oFunWGI84Y+8=;
-	b=NYE094GrTqAfRvSFxdStniKzLTm8YZbT+3d57v352GhzLXcO1w/IPVDyOHhchVEzfF7k
-	 ovsHz+j2m2pI4shAJ8+Hlv32ZyBUVjNNqjHMFKasbJnX16fKb8fzXZTMl+UgievpMB8/O
-	 UUZyhJJD5ZasPX/8NhbjMYX6/+Hr4dUvq1neW0t8weZ4g5dA42LypXPUcCU5W2Gb8kW3K
-	 JjblOuteWCACG5VUYQBbV71kmEjwKyw6aQWXQv5kfnvIiDgN+M1MzmqwIBDYIj17ao1aJ
-	 d+EVe1mHHCWuJQy/zGOZb9CTLrEbQkl5nPl8uYf8f0b/moMB/IjjYSFnbuQS0dc6+TA==
+	bh=Ap7A/3fwtZ7sdCfh3J0d9TQqHYuTkxTiOFFyc4phwAU=;
+	b=ueoph0ovRSTjxxG27VvAeWuwPSVFUWhpqKpGRr9d2b4vq0TAgAcQQPA63yOi1zMBq9ms
+	 zY17/9Y9/HL0xOmWHtnK4xYY3j3mmc/KwZpyS0i/7avR1DvfmlbkpjfEAD1GZU/GSDqHU
+	 LZB4Avy908Ib7y4M4+N1AVtzZYMLqu7BJ9imxO+ru5IY0qHLVnlt4PfNkT7cVltmuaiPH
+	 R4mSMEumGPl2MDszu45IkdS6A3/Xo1WM7LZc1nIl57P9bSQNvKPIAprNXGVn0uov8mlkE
+	 xhuvFwguSWb1D9XARcxrOg/WK2wXtMlNZ7sbL5i9HSaNGIkiTuBSzKtOHUKAaO1X3sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S18X2hJW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSGf+N2q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897F1606A33A;
-	Sun, 13 Dec 2026 09:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D041606A6A7;
+	Sun, 13 Dec 2026 09:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S18X2hJW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82EEC1F01563;
-	Sun, 13 Dec 2026 09:53:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSGf+N2q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29471F00936;
+	Sun, 13 Dec 2026 09:53:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797155633;
-	bh=H6Iea+x33lw+qscn4sbA1mdoCpdeLZ3oFunWGI84Y+8=;
+	s=k20260515; t=1797155634;
+	bh=Ap7A/3fwtZ7sdCfh3J0d9TQqHYuTkxTiOFFyc4phwAU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=S18X2hJWSkVwrd3nI8uGqzF/j3HDlKaGlx6kWMBlSfTHc9Y18KtZtOdow15ZxPH0Y
-	 9Uh80m+byWyQs1M/70WClp0rqZdL6mBjFpgQoM8HcSH/Ww0GQaiv4Ofh4o8Ww05dyQ
-	 vGC3B3aoB7OEEJgvyXFDKmnvSQlyovRh6HcybDxKZHt+BGi2V+Fqds+B6qu5KBxGMN
-	 l9P8qJd4dCxD7EdX8EDh/d704l6+q6tz7ydjs0YxbngnmMn6NimXCn0grN0IY10xfW
-	 OM7cNsFSgorDNqjq0BvwklnCPuZzIlBjcBC6BWLmEw0lpGLl1tns0esBvi0kHYafVd
-	 WPCHoZkekzb5w==
+	b=hSGf+N2q7DCF/FeO/r8IM50XrBMX12I2FFlp1Im9Qn/TzcE6dcpNRizgj4QOgrzMn
+	 2kiAZ/zVBHNaSFUtb/jX6cwPFxjOLdfUyz9rIWM5vv2hHjuaZwdnCgWWHS15dEfyYy
+	 VMJDR7/aQy1PHoRM7u7CpW9lpde2/Xhtld4Njh75Ysj/gS1EVX8jRjNjRPAr92QFGx
+	 RaH77ct7C5aO7sQkLXLRSpRFCLEbhxwBSOKExz6TcZkEGe+7RgDMWYTFiluqmxU0C2
+	 0v1SIXYvii6/RvVT5z/AwmolD7FcTod8z8FBqD476jZccy4lYnyJA6fA1v4pqvIveu
+	 68LVjn6eR+HIg==
 Subject:
- Re: [PATCH 2/3] bpf, sockmap: Do not stop forwarding on a skb without data
+ Re: [PATCH 3/3] selftests/bpf: Test empty UDP datagram through sockmap
 From: netdev-bot+sashiko@kernel.org
 To: yangfeng59949@163.com
 Cc: john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, cong.wang@bytedance.com, ast@kernel.org,
  netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Sun, 13 Dec 2026 09:53:52 +0000
-Message-ID: <179715563205.3136.1949142947095247183@kernel.org>
-In-Reply-To: <20261209093013.813650-3-yangfeng59949@163.com>
-References: <20261209093013.813650-3-yangfeng59949@163.com>
-X-sashiko-severity: High
+Date: Sun, 13 Dec 2026 09:53:53 +0000
+Message-ID: <179715563351.3136.3490524123685368674@kernel.org>
+In-Reply-To: <20261209093013.813650-4-yangfeng59949@163.com>
+References: <20261209093013.813650-4-yangfeng59949@163.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,161 +65,128 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] On the ingress side the fix is incomplete for redirect targets
-  that are not UDP.
-- [Low] The commit message only covers empty UDP datagrams, but the
-  change applies to every zero-length skb in sk_psock_backlog(),…
+- [Low] Neither new subtest runs the ingress branch of the
+  sk_psock_backlog() fix from the companion commit "bpf, sockmap: Do not…
+- [Low] selftests/bpf: double close in
+  test_sockmap_udp_empty_datagram_redir()
 
 --
 
-bpf, sockmap: Do not stop forwarding on a skb without data
+selftests/bpf: Test empty UDP datagram through sockmap
 
-This patch changes sk_psock_backlog() so that a zero length skb counts
-as fully processed instead of being treated as a hard error that
-reports EPIPE and clears SK_PSOCK_TX_ENABLED. It also makes
-sk_psock_handle_skb() return 0 straight away for a zero length egress
-skb, so that an empty datagram cannot sit at the head of ingress_skb
-spinning on -EAGAIN.
+This commit adds two sockmap_basic subtests that send a zero length UDP
+datagram to a sockmap socket. One uses an SK_PASS verdict program and the
+other redirects to a second socket with flags 0. It also adds a
+prog_skb_verdict_egress program to test_sockmap_pass_prog.c.
 
-> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-> index 4089901a95812..bb90e873d2bdb 100644
-> --- a/net/core/skmsg.c
-> +++ b/net/core/skmsg.c
-> @@ -651,6 +651,8 @@ static int sk_psock_handle_skb(struct sk_psock *psock, struct sk_buff *skb,
->  			       u32 off, u32 len, bool ingress)
->  {
->  	if (!ingress) {
-> +		if (!len)
-> +			return 0;
+> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+> index 1fef6ec2ba7ae..14fdf92d28ae9 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+> @@ -1325,6 +1325,132 @@ static void test_sockmap_multi_channels(int sotype)
+>  	test_sockmap_pass_prog__destroy(skel);
+>  }
+>  
+> +static void test_sockmap_udp_empty_datagram(void)
+> +{
+
+[ ... ]
+
+> +	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_skb_verdict),
+> +			      map, BPF_SK_SKB_STREAM_VERDICT, 0);
+
+[ ... ]
+
+> +static void test_sockmap_udp_empty_datagram_redir(void)
+> +{
+
+[ ... ]
+
+> +	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_skb_verdict_egress),
+> +			      map, BPF_SK_SKB_STREAM_VERDICT, 0);
+> +	if (!ASSERT_OK(err, "bpf_prog_attach verdict"))
+> +		goto end;
 
 [Severity: Low]
-The commit message only talks about empty UDP datagrams. This change
-also affects zero length TCP FIN skbs.
+Can this error path close c0 and p0 twice?
 
-tcp_read_skb() unlinks FIN-only skbs with len == 0 and hands them to the
-actor before it checks TCPHDR_FIN:
+create_socket_pairs() first calls create_pair() for c0/p0. If the
+second create_pair() for c1/p1 then fails, the helper closes *c0 and
+*p0 but does not reset them to -1. This branch then jumps to end, where
+c0 >= 0 and p0 >= 0 are still true, so close(c0) and close(p0) run a
+second time on descriptors that are already closed.
 
-net/ipv4/tcp.c:tcp_read_skb() {
-    ...
-		tcp_flags = TCP_SKB_CB(skb)->tcp_flags;
-		used = recv_actor(sk, skb);
-    ...
-		if (tcp_flags & TCPHDR_FIN)
-    ...
-}
+In a normal test_progs run the second close() probably just fails with
+EBADF. If those descriptor numbers have been reused in the meantime,
+though, the cleanup would close a descriptor this test does not own.
 
-A verdict program that redirects everything, as a typical TCP sockmap
-proxy does, therefore queues the FIN on the target's ingress_skb:
+test_sockmap_no_verdict_fionread() avoids this by jumping past the
+socket close() calls when create_socket_pairs() fails. Could this test
+do the same, or just destroy the skeleton and return?
 
-tcp_read_skb()
-  sk_psock_verdict_recv()
-    sk_psock_skb_redirect()
-target sk_psock_backlog()   /* len == 0 */
+Another option is to reset *c0 and *p0 to -1 inside
+create_socket_pairs() after closing them. That would also fix the
+existing callers that use the same goto end pattern, such as
+test_sockmap_multi_channels(). Which approach would you prefer?
 
-Before this patch, the egress path got 0 back from
-skb_send_sock()->__skb_send_sock(). The backlog then reported EPIPE on
-the target and cleared SK_PSOCK_TX_ENABLED whenever the source peer
-closed.
+[Severity: Low]
+Do these two subtests cover the ingress half of the sk_psock_backlog()
+change in "bpf, sockmap: Do not stop forwarding on a skb without data"?
 
-With this patch the FIN is dropped silently and the target keeps
-forwarding.
+That commit names two cases where sk_psock_handle_skb() returns zero. The
+first is egress through skb_send_sock(). The second is ingress, where
+sk_psock_skb_ingress_enqueue() queues an empty sk_msg and returns
+copied == len == 0.
 
-That may well be an improvement. Could the commit message describe this
-change in TCP teardown behaviour for redirect targets, so that reviewers
-and stable backporters know about it?
+In test_sockmap_udp_empty_datagram(), prog_skb_verdict returns SK_PASS.
+When the empty datagram arrives, psock->ingress_skb is already empty
+because the baseline datagram has been received. So sk_psock_verdict_apply()
+calls sk_psock_skb_ingress_self() directly. That returns 0, and the skb
+never reaches the backlog worker. This subtest only exercises the
+udp_bpf_recvmsg() change.
 
->  		if (!sock_writeable(psock->sk))
->  			return -EAGAIN;
->  		return skb_send_sock(psock->sk, skb, off, len);
-> @@ -732,6 +734,8 @@ static void sk_psock_backlog(struct work_struct *work)
->  						schedule_delayed_work(&psock->work, 1);
->  					goto end;
->  				}
-> +				if (!ret && !len)
-> +					break;
+In test_sockmap_udp_empty_datagram_redir(), prog_skb_verdict_egress
+redirects with flags 0. p1's backlog therefore runs with ingress == false.
+It only reaches the egress len == 0 shortcut in sk_psock_handle_skb() and
+the new break in sk_psock_backlog():
 
-[Severity: High]
-Does this fully handle the ingress case when the redirect target is not
-a UDP socket?
+    if (!ret && !len)
+        break;
 
-On ingress, sk_psock_handle_skb() still calls sk_psock_skb_ingress().
-sk_psock_skb_ingress_enqueue() then puts an sk_msg with sg.size == 0 on
-the target's ingress_msg and returns 0. The new check counts that as
-success, dequeues the skb and keeps forwarding.
+The worker's ingress path is never reached by the new tests:
 
-The only reader that drains an empty sk_msg seems to be
-udp_bpf_recvmsg(), added by the earlier patch "bpf, sockmap: Fix
-recvmsg() stall on an empty UDP datagram". tcp_bpf_recvmsg(),
-unix_bpf_recvmsg() and vsock_bpf_recvmsg() all go through
-sk_msg_recvmsg()->__sk_msg_recvmsg(). There, a zero length first
-element hits this:
+sk_psock_backlog()
+  sk_psock_handle_skb(..., ingress=true)
+    sk_psock_skb_ingress()
+      sk_psock_skb_ingress_enqueue()   /* take_ref, skb_get() */
 
-net/core/skmsg.c:__sk_msg_recvmsg() {
-    ...
-			if (!copy) {
-				/* The elements in front of i are used up */
-				if (!peek)
-					msg_rx->sg.start = i;
-				copied = copied ? copied : -EFAULT;
-				goto out;
-			}
-    ...
-}
+That path also covers the target's udp_bpf_recvmsg() consuming the empty
+msg.
 
-The message is not dequeued, so every later recvmsg() gets -EFAULT on
-the same head message. tcp_bpf_recvmsg_parser() only special cases the
-message when msg->skb carries FIN, and even then it returns 0 without
-dequeuing.
+Suppose the backlog break were later narrowed to !ingress, or the ingress
+handling of a queued empty skb regressed. Wouldn't both new subtests still
+pass?
 
-sock_map_redirect_allowed() does not require the source and target to
-use the same protocol. A UDP socket whose verdict program redirects with
-BPF_F_INGRESS to a TCP, AF_UNIX or vsock socket could still be wedged by
-one empty datagram from any peer:
+The commit message says it covers "both ways an empty datagram reaches a
+sockmap UDP socket", but the BPF_F_INGRESS redirect case is not tested.
 
-udp_read_skb()
-  sk_psock_verdict_recv()
-    sk_psock_skb_redirect()           /* queued on target ingress_skb */
-target sk_psock_backlog()
-  sk_psock_skb_ingress()
-    sk_psock_skb_ingress_enqueue()    /* empty sk_msg, returns 0 */
-target tcp_bpf_recvmsg() / unix_bpf_recvmsg()
-  __sk_msg_recvmsg()                  /* -EFAULT, msg stays at head */
+The skeleton already has prog_skb_verdict_ingress, which redirects to slot 1
+with BPF_F_INGRESS. Could a third subtest use it to check that p1 gets a
+zero length read and then the datagram that follows?
 
-Isn't this the outcome the commit message says is fixed ("one empty
-datagram from any peer ends the redirection for good")?
+[ ... ]
 
-The behaviour after the wedge is also different from before. Previously
-the worker stopped with EPIPE. Now SK_PSOCK_TX_ENABLED stays set, so
-later skbs are charged to the target through skb_set_owner_r() and pile
-up behind a message the reader cannot get past.
-
-Once sk_rmem_alloc exceeds sk_rcvbuf, sk_psock_create_ingress_msg()
-returns NULL and the backlog gets -EAGAIN. From then on it reschedules
-itself every jiffy through schedule_delayed_work(&psock->work, 1) for as
-long as the socket stays in the map.
-
-The SK_PASS path in sk_psock_verdict_apply() reaches
-sk_psock_skb_ingress_self() with len == 0 as well, without going
-through the backlog, and it has no zero length guard either.
-
-Would it work better to avoid queueing the empty sk_msg on ingress, for
-example by skipping the enqueue when len is 0? Or should
-__sk_msg_recvmsg() handle empty messages for all of its callers?
-
->  				/* Hard errors break pipe and stop xmit. */
->  				sk_psock_report_error(psock, ret ? -ret : EPIPE);
->  				sk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);
+> +	if (test__start_subtest("sockmap udp empty datagram"))
+> +		test_sockmap_udp_empty_datagram();
+> +	if (test__start_subtest("sockmap udp empty datagram redir"))
+> +		test_sockmap_udp_empty_datagram_redir();
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209093013.813650-1-yangfeng59949%40163.com
