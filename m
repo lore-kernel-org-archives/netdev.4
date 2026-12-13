@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797140620;
-	b=eLzmydACtrlDTviJTAv0uXucXpyEAc7HnA0igGl72k0W/9HZCcXFlrmiA+95zBaqehFY
-	 0EiF8s6XlvGJjHE8bQBgv4kPvHXno+qreIp5WnyC6l209uwtTgMbYnmpq9U75AMmas1Bu
-	 hVjpCOaNxnNCnvikqRtgCqP6SaF2rEqi7HalHY8fy3bVlhs3OHgxxKIY3ieh2cWjsebuc
-	 N3wsmLGtRAVaRUBmXXDJeTYe+XGc/vI3RTympO0Mn57BDWk3DRvWRkuRNYotwbPBEeI0Q
-	 E7efAr588FIqfnqBEB8UH/8AD/ZZ1riSdcGdPi9p/12du/ryDmbq9eySGaIJrHSLNUQ==
+	t=1797141141;
+	b=pjwlQPB3tLVX6hwSjTKp6fLzRnulkqjsvDiTaU4u34EBBZoPvhnfeBBNibqfehwSPO7e
+	 SRBijTiS7o5G46e4J4bM9A7IV3V8mfiONX3WL+RO8jA/BSq2jTdbxGbnCn3Lj6EnIO5Eu
+	 dRWhfp/90+cXnTsnTEbWFnDS0TNXf3e54pgmStKxn94CX0Aqiyj2z97+dlWxiVeW51jLX
+	 stYNkoF3Iyiy+NTtgBWp2ukVpZrGpsd5Cp0Ik5aOgs5ToLN2dDiYS7Bt5FGBxS83tFhfW
+	 +UAQv6qfcc7TwboQfyE0BMsHdGhGNssIeRfaLaHsbHpPtdMvg4kMwjohLv0jGa+5tAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797140620;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=IuoEIuIblqGI0Qay8UfsAHzdlovdA2kA4ZwNWAR0R6E=;
-	b=BCmGrl0UzaQcmMuDufNFrabpfrI3323u/SnNLKibgNNJ0uQlrCjLQbsdXZafDvCRLM/K
-	 Mfe8Z+BqlV+6v63QpSSSbWZk6ens6m4BNeqhoBDAT/wOZiwGdba8g6+ZbncbEP2lYbWVB
-	 Sfr98c8nuSu1YYXAKIVPxgfdBl7eZeOoAjhR6lOTvRSzdy/lVNxgBGJnqNt57hWEqWZax
-	 EINfYxR4T+491mUP1LKtIODHy8oojWLdPceONTSixsn1UtjdWrmpSRIFsp3Zz8RWCUYtF
-	 Wd2wIqg9D0aK3trY5LpJer9105eFjucQeiNPujLnGBtoQUq3vuoz7t4ZApjbgoOFfxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141141;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=264L2Su+vx8hGi1eU+TS0l9vzqgztcOBDXJiJ8IRww0=;
+	b=RYNXen27tc+WnwIhm9EUKPFnrKdubu3jDIbGO0/pmBTM393Dd7Q2x/mENcBsPV/pJtxe
+	 AX4MDISVFO4jVMYJSaVeXW5z8VgqAPsJD8H2Yo3bnYwW0edZ0lIj15rX/zkU6wruB9Ear
+	 FwjIBKdQfrw/M3g8fwPQvrv/d7KAgH1+f8ZUoN5C3Ut96vDv+0kXrmmGAMSJvcoHYwZZG
+	 Isev3jZ1FJXpPW64g4plaxXXwsSvaICU0hH9ISi5AP+s/oaPqhbslBm8lTLEHOVigV/NO
+	 xUvnfiKJnapvHaGZ27t3MXk49RtaVqrb2W5clIlrIdRKJewm/UZQmxQRO1KbYugVQgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Me7Ssz+K;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kB5R3pYC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB3E606A31D;
-	Sun, 13 Dec 2026 05:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB3E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19EE8606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 05:52:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Me7Ssz+K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Iu
-	oEIuIblqGI0Qay8UfsAHzdlovdA2kA4ZwNWAR0R6E=; b=Me7Ssz+Kok0eWiho7H
-	FEQ/NJtCM4p5XOH05WUeEhV1z9SNdWQAK2uTlreQ5fOJ4VQScM0fou8wQQ4jZo1u
-	PWpS/IvYaPpPpVshnjG0JTa3w2IGE+cf1lBcpxQzM/3kyWkB3R/mylyAfIO+1vb/
-	SXeKj2MxQMe5wVS82Rct0Azbc=
-Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3X0taMB5ryJg2PQ--.51093S2;
-	Sun, 13 Dec 2026 13:42:51 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH net-next] net/mlx5e: TC, Fix CT label mapping leak in NIC flows
-Date: Sun, 13 Dec 2026 13:42:48 +0800
-Message-Id: <20261213054248.926697-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kB5R3pYC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BE61F00936;
+	Sun, 13 Dec 2026 05:52:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797141140;
+	bh=264L2Su+vx8hGi1eU+TS0l9vzqgztcOBDXJiJ8IRww0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kB5R3pYCDOpkU5U7EIXymuFpwaVs80owr3EyINjBMnGSEXr5iaRSpTLgjzKnQsysR
+	 GMXdQe+bla/yYzxC7pPzAj0o9l71F1N0wl1kHL/vwNn/KdvpDB8KY7qV2nSO46SiIg
+	 ZhxxtgWTsOHmyjMKKTHK+WBwo6tFYtdeSJ7zKHe5u2O/hALxiNNZ33QfCJ1QKDTdwp
+	 2yuebkDjzpRYWtanlodxuq12/pkQ2AnIcAzGWEMVee/YYTs/4Lc6tVz1guHn5Fo9SX
+	 ZBfNte0fKISVIRVjA9WhjqUPt+JvaNRjY0tyjKRm5BPRBugQSXr2+F11e7q8ZqCqK2
+	 vY6yhFLudMqDQ==
+Subject: Re: [PATCH net v2 01/11] net: phy: as21xxx: handle stale link status
+ during autoneg
+From: netdev-bot+sashiko@kernel.org
+To: cristian.ciocaltea@collabora.com
+Cc: ansuelsmth@gmail.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kernel@collabora.com,
+ netdev@vger.kernel.org
+Date: Sun, 13 Dec 2026 05:52:19 +0000
+Message-ID: <179714113956.3136.6525027950093183775@kernel.org>
+In-Reply-To: <20261209-as21xxx-fixes-v2-1-a867366a7806@collabora.com>
+References: <20261209-as21xxx-fixes-v2-1-a867366a7806@collabora.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,41 +64,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X0taMB5ryJg2PQ--.51093S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKFy8Zr48WFyDXr18KFy3Jwb_yoW8JryxpF
-	WxJa47KrykZa48ua1xJa9Yvw1ruws8KayY9a4Ik3y3urnrZFW7Cr1kK347Cry5CrWkJrZx
-	tw4qy3Z7ZFZ8Ja7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UO4SwUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7RuEJGseMFtgAgAA3q
 
-mlx5_tc_ct_match_add() takes a reference to the label mapping if the
-masked CT label is nonzero. mlx5e_tc_del_nic_flow() does not drop this
-reference when the flow is deleted or when flow setup fails.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Call mlx5_tc_ct_match_del() in mlx5e_tc_del_nic_flow() as done in
-mlx5e_tc_del_fdb_flow().
+Low priority / nit picks for your consideration:
 
-Found it by a self-developed static analysis tool and compile-test passed.
+- [Low] net: phy: as21xxx: commit message cites nonexistent
+  MDIO_STAT1_ANEGCOMPLETE
 
-Fixes: aedd133d17bc ("net/mlx5e: Support CT offload for tc nic flows")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
----
- drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 1 +
- 1 file changed, 1 insertion(+)
+--
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 142cccba907e..4056d8b73272 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -1456,6 +1456,7 @@ static void mlx5e_tc_del_nic_flow(struct mlx5e_priv *priv,
- 		mlx5e_hairpin_flow_del(priv, flow);
- 
- 	free_flow_post_acts(flow);
-+	mlx5_tc_ct_match_del(get_ct_priv(priv), &attr->ct_attr);
- 	mlx5_tc_ct_delete_flow(get_ct_priv(flow->priv), attr);
- 
- 	mlx5e_tc_free_parse_attr(attr);
+> diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
+> --- a/drivers/net/phy/as21xxx.c
+> +++ b/drivers/net/phy/as21xxx.c
+> @@ -657,6 +657,13 @@ static int as21xxx_read_link(struct phy_device *phydev, int *bmcr)
+>  		return status;
+>  
+>  	phydev->link = !!(status & MDIO_STAT1_LSTATUS);
+> +	phydev->autoneg_complete = !!(status & MDIO_AN_STAT1_COMPLETE);
+> +
+> +	/* Consider the case that autoneg was started and "aneg complete"
+> +	 * bit has been reset, but "link up" bit not yet.
+> +	 */
+> +	if (phydev->autoneg == AUTONEG_ENABLE && !phydev->autoneg_complete)
+> +		phydev->link = 0;
+>  
+>  	return 0;
+>  }
+>
+
+[Severity: Low]
+The commit message says MDIO_STAT1_ANEGCOMPLETE may be cleared before
+MDIO_STAT1_LSTATUS, but no MDIO_STAT1_ANEGCOMPLETE macro exists in
+the tree. The bit this hunk actually tests in as21xxx_read_link() is
+MDIO_AN_STAT1_COMPLETE from include/uapi/linux/mdio.h, which is
+defined as BMSR_ANEGCOMPLETE.
+
+There is no functional impact, since the code uses the correct macro.
+Could you fix the name in the changelog when you respin? That way
+anyone grepping the history for the symbol later finds the right one.
+
 -- 
-2.25.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-as21xxx-fixes-v2-0-a867366a7806%40collabora.com
