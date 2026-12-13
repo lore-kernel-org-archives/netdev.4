@@ -1,80 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.81.101
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797164516;
-	b=KIOy1QQDutEvqmnlrltxeHCqLdSBHE+82WH8o5Z8GJaxK5mz7IVg+kYziGxL0tHqQk5b
-	 qS96wG4TyFp5LxreJZYs0r4aqzbs7VcKOm3vsjU10mEMfDSOHuyEQaYoVlMQ0uIbAD9/c
-	 04vivxhXowwpGvUGzGNapsX6JwjruPah2yEQUGpijR8KeHU0OGD7e1FF2rOVHcG0LBE2H
-	 FSaKTCGx/4mwSDfDZxhUAyiv4gIlMshCwRlG9C7d34iKpL2oNxWXSfMPBiIDVcgv5WwP/
-	 FisqEvGRb7v6AXrPJT8AnWF3RaXRiJR7ekxKJvh9tkrjXwyP6qzQ237U91409AVZouA==
+	t=1797164893;
+	b=TcE6byf0sMOjsosorCYcL3uXQitVg2/OYgTJZh56P7Yio+K+PWWPVI3tOVyuAa8llAsD
+	 5Bx3r+bezSfKwkFWxpWpsUUtE1JfNm1G6JsXOJCg8SDwhcYrYN4CvNbUXbSdmHwbOaTdx
+	 QtpNCbAui/IANgyx59naW8/5e4foWBkdlQTCq0bGISgLdWQiKXI08SSIq2WcEML9qW4gM
+	 KQQ3wmHw+GlD5sPRiUmK4BJV8kddG9FXcUZ/n5TTuOm74x82LEo9iPulhQfBRjAY/za6k
+	 z0MFp9VomIAbTCmr+M4q9IiV0Flw9eiJiXjCXll98d+rfXOsu+t1aURO+qbtCWhE6Yg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164516;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=EJjqFm45EbnJqwcIYhaaMsquzf3Chw7bJKq67WDkT64=;
-	b=wI1tyaRMezb2ZSvW0p29eNrGMHSlRPdMzQ2sISXYADpzCVYx+cUDJc7TLqH79YTetfVs
-	 OgfOUqxkWPYxRp14+tKFrG8DtpCg39t9TF2e1ufpeI77DWfyV1lxClQkxZ9xiEZy2+kSD
-	 o10aCsTP63Pa6GRfgQJNczflct2Ar9xyERUQJpm9vnXghXGgVboRzUXCKlgkDJKxAIuVY
-	 Wl0lhwO7E/AKI5dAh8TjAMf57BkFJTdlCwj2P46RDYvIoQI48/MWLp6M/fxDHIX7Ltk0U
-	 UnGvD1HMH0+f2PIPJYSv7lrcwBQhkAMLXPLg++n6LV3oXNAwCwTNm3P4hDmVvHJVb+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164893;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JVz6l+0q30Rp6Et/0SetDWa8kmAYk32Zoz/a0oJbo+0=;
+	b=qo6MSwuUq82+dIndwvWO3Co2IePkpwBEKqMmqyAcp8P9f55mE+vb6UxaQ38gVZz+Du8T
+	 AfTVULIH4Fb6EAklyqdmEw6b7TXH7gOeMHqSshknav/ACnH+YjpLq8kj/QzgR6XDD/EBn
+	 ov2cxPhzTKFbBSlKrJ7GcZp+d7R5gJpWms3hNO4aqgdKvcIZPFuaBqG+gynIY3vP9iOm5
+	 gG7U0HO/xGMsbm0P3KDC2Mxn3ql+xgHpbenNFdP0TXDYj+RLTTjH/q8sSWRTrWIKLVk23
+	 qRRjJLV91TbUaDfWKh90IA2V5kv4hsRflBQ6ejMX+Ur/Edm7YgMFzvQb6beTM0wI7OA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/ICU46F";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tritechsolutions.se;
+	spf=pass smtp.mailfrom=tritechsolutions.se;
+	dkim=pass header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=TEfg6cFT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.81.101
+Received: from GVZP280CU018.outbound.protection.outlook.com (mail-swedencentralazon11021101.outbound.protection.outlook.com [52.101.81.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44523606A32D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 12:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728C4606A31D;
+	Sun, 13 Dec 2026 12:28:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 728C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tritechsolutions.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tritechsolutions.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/ICU46F
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797164515;
-	b=LR1Ic13mKbZrtnyueQSwKEgrSYeDmevdpYDkNqyfaV+U4+FoLyPWhOsajEBCg77SeFIu
-	 gX8B46EFKOCG3X3t0isPRLpzP+C7lD3nLox/440ppLFGVMo6xvGl9uAEHDArcPp4kuuEI
-	 mJCIi95eBZG7Ok9nrSqHDpSQF4u5xhgg3R3/qn2Eb8gG3oBha+VgmH9DHqzivjnDjTJNj
-	 kzxQ/IeldulqApcurIINsZnstHi4pj8CBQ/YEdtfchxjprfHwIa8P8TrVHwwezwIc/4In
-	 D2VLtwKHwR2hJ+7PeJ1UOgdkjNxIeLjmd6WTvhTbeDUch9JmkHYmTiRwZ+FLi9z+/cw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797164515;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=EJjqFm45EbnJqwcIYhaaMsquzf3Chw7bJKq67WDkT64=;
-	b=F0+Zu/+Iw9SQ3TdL1F50K5xcUgY8f52iXBGHVVmcXd6hmPxGvVfOiTpiSFCytUVTYod0
-	 pHZruEIRT6FwmUJKgLC6y3F7hno+XdlWrHM+vxo4WIIYZyC1RqDmDL09uwSX7CR/8rF5A
-	 BA8C+SscK8ORFVvTnY3cFAGR/1Vb0K47EtqUum14WIMszDdETxw4VZJJIyPWMaOvA87Hg
-	 RRWtvzfdPzjZqkPpMytWQi65nENRmRgSv+D4QZyQku9Z/N/aoW0ivnHq6kM1XeaJra8OD
-	 mKTTcJvXtiFNomY9YKBtbuZuOfL3NT7aQWjtuE2b3s78Nz1YbyWxtFCYi4ddX3D2q+g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 58DDA1F00936;
-	Sun, 13 Dec 2026 12:21:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797164515;
-	bh=EJjqFm45EbnJqwcIYhaaMsquzf3Chw7bJKq67WDkT64=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=S/ICU46Fc7Yt1UKBR5xbOqiKtNw11sBZtT6/2d8McUVIIQaZFZMywKRSqYQ/alJjB
-	 B7OEGp0I0CF77L9RvW5WyZDfruIaB2NYcqW4u8Ma1Y+oHHeOByRd+osRXICdPF5qT3
-	 1x9WRvzdPVSwyr80mPOd0SNEolsgKg1oofg8hEzlWQuT9wGm1t9YVY5DvLwF1h5CxE
-	 KKLWXwPIyD0fMRPcFuv5VzYV5jtCtMxgEnNN2PgL5LBprabzQ0u8QCqsw2h9YE5HtY
-	 SbifD6jAE0lM87Btt38uuj74hP4t//6pczsc3UhVbViK1OnjbCr/XI8uthhzNrWFeG
-	 a0mgzco3Yizhg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF8F553489;
-	Sun, 13 Dec 2026 12:21:54 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Subject: [PATCH net 0/2] net: mctp: test: fix RCU usage and gateway test
- teardown
-Date: Sun, 13 Dec 2026 13:21:52 +0100
-Message-Id: <20261213-net-mctp-test-fixes-v1-0-7e1c1cc87e23@microsoft.com>
+	dkim=pass (2048-bit key, unprotected) header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=TEfg6cFT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jfV2m7qylq/xuBUzbJnH5kcHFAISHIn9dHnBDWUbnpxgAWydlOt8CmjlSDdyjkIrLUK/Hqszo9gaiOQ87He5tyNQppPZXnovDHD/Rb5WCtZi0ZEAnGt6l9POkQM5BgYW3IHhL7QjYiiMD4F8rlvI4MrsmyiAA2NuQXwHTdRzlQDNvF0UhYxIFgn9MPI5M57q0iiLeX452vIRffttrk2N0KSTJKtPCfjOSpHmYcAFlRsTZ4tWyKI87Y0dqhwibzesyz34eBpyG/EVdhEy6h8WHdboStfGRbhjhKW+V0iPj76LUypNSGuZBkGUu13ktiwdXIe/SGojP2ZNQZesWQMQVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JVz6l+0q30Rp6Et/0SetDWa8kmAYk32Zoz/a0oJbo+0=;
+ b=PNJSX3NuvNkYaYngegzl9cDqpw/+qVQZE83Pfzd6jwiQu0kT6IcmjNvb+ZWyTcRv0E8z8iO6a/2YeLfJCIu3atmPUmbp8KITETj6Vw+ii0JdBqjV1XA+t41RMd2X9e4zB/Yr8sN08zT/qTEronkAyKzaJKS5Lnaqn4tZgijyY+eYCirZfG3H5aMBCTSFrAWEKZh6yGKZlDfx6qabk2YFNNIJq8qRhXKZzXXYIGW6EeehOilYrTQdaxaZ6k7JMUeIqTtwZIt8ZGxB6mHHYtLRrmj3MXRfjYghd9UUd2Cq453TiInXi0MuAbGACjFrCVKYTxfHHBcBnZegPRajGQWq/g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=tritechsolutions.se; dmarc=pass action=none
+ header.from=tritechsolutions.se; dkim=pass header.d=tritechsolutions.se;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tritechsolutions.se;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JVz6l+0q30Rp6Et/0SetDWa8kmAYk32Zoz/a0oJbo+0=;
+ b=TEfg6cFTYaI4KCU7JDT2xMbiSwx7umLMEmiLqGid3Ft3CudWI29GfdjZLl1vpNdcBzI2c57frH56QZOY5hx6m8EHtccgwzEs1jYnISCSYH56PB8hlMDlaIwGUc8tzle8EKQxMr1efNjjqdHumvz6oxnigRC/bQDwZPX6yeODmKKV8f7bU3ky3oXzwJrnEfDvWlzLtTkzptw0rpc/acGlD8l9W5UiwoLA4UkVWmnhkwDqtWnwiNB75280GhLQHXJU/dnBUIcKmxRkA2V7AJY2LS42QplfcohXeO4sd3MXII6ySXDzPx+30/LUu5coPfYdigLVyOAFX8+xOA4XdAQTzQ==
+Received: from GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:80c::19) by MM0P280MB0631.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:190:14::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Sun, 13 Dec
+ 2026 12:28:07 +0000
+Received: from GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
+ ([fe80::8d40:a4c5:6a79:5b6]) by GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
+ ([fe80::8d40:a4c5:6a79:5b6%3]) with mapi id 15.21.0615.013; Sun, 13 Dec 2026
+ 12:28:06 +0000
+From: "Wiholm Willie, Tritech Solutions AB"
+	<willie.wiholm@tritechsolutions.se>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+	<linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
+ Wake-on-LAN
+Thread-Topic: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
+ Wake-on-LAN
+Thread-Index:
+ AQHdfp9v1NYBF7P0JkGnB0vbhGeXcLdCROCAgANT5muAAAlwgIADLK/VgAAs7ICAEgFn8Q==
+Date: Sun, 13 Dec 2026 12:28:06 +0000
+Message-ID:
+ <GVZP280MB1613943C42D4005D016C5A6FE2F9512@GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM>
+References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
+ <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
+ <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
+ <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
+ <fc0234cd-f01b-4e9d-b25e-e496b95ced55@lunn.ch>
+ <MM0SPR01MB627881224EA83DA8251516DA7F94D2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
+ <538ae920-2aa5-4b86-94f8-8b716ad59588@lunn.ch>
+In-Reply-To: <538ae920-2aa5-4b86-94f8-8b716ad59588@lunn.ch>
+Accept-Language: sv-SE, en-US
+Content-Language: sv-SE
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=tritechsolutions.se;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: GVZP280MB161394:EE_|MM0P280MB0631:EE_
+x-ms-office365-filtering-correlation-id: 8d9ce628-a1a5-4c16-9bd6-08df59148a8a
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|56012099006|11063799006|4143699003|3023799007|38070700021|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261021121427099003|261022105027099003|10067099003;
+x-microsoft-antispam-message-info:
+ otQ6hHYUSk+dbYkIY1WPXn+jBtPMp4m/Y4JAZ699JibYgwWqj5PrGiviDavclroDTEoNkFq2q5uqY8E3DlooOg3tZ/fur6PR8Tik42pL3YsfbyPHf24F1Mo6WNvVt9FL7a53DEj5IwMy0hcJjNkvmU4o0TnP+Fi8ZoDwjBw+2p7cSammlheLSnzFvyY+7lFhdGusZ7+JSgMi25LfwTn7mNOMXaSTWD1rDv5nnJ+rjzllpso84BT3MBNlU9RzYim/ehXbiy2flvYHGZsMgSfMXu4znX69k4NHl8m7YqxcWPVnkMIu1aYYY7/mttW41JAxaC5YHm5ih6AV9My1xxRpFqTReVjwvdc0pBKNuRGpqeShWo/URLpDmA4tQN2vAb83+ynRs3u+DLukpgj6cucjf2oFUsAOpHL68UddnpcLRKuUjl65t7d3Ukw5v/I/Kp/tZ6aqeGgnkJGJMY3izKgzqvrGcHZg0xepeuPuIbtTK+zD83gVlvyzXceToKsGHbq4x4tnoYRrNwmMBcJKCyiWUIly58rFv4N2n2C/HkdRCnCbq/yVIVj9MBtf2yvWBxcGEulmS3A9bgoonXRUPgpL+ZyqyouuC781XuE8ImCOY2+3LURuKEdHdJX0KiuLS97g5Lq0i8kxegtQHjfoX3bucW2TDgcxZUAHYRIAds0SRXtf2Ip1oEh11KbWuYGeKXt9Tb8EkuCM0Nvz83X4MSQtmPlPEdt2wK3WPO9vRznt7T4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(11063799006)(4143699003)(3023799007)(38070700021)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?nmo5vr6uO+h+J94bxhYWhR8r2szfI7E9NXERJp58cDLRW3ZhDl9yQDRfAR?=
+ =?iso-8859-1?Q?dA7+WfKQX0aHyq73hKYp+JlWp8p5aKeVyipOy30snBiaAWYQWEoAxP7ItY?=
+ =?iso-8859-1?Q?0uQsjftCfzjmZ8gaKYKmtKI4D3G7B8FzyvL2zpp8404ThqfbVm3Y4eKyOV?=
+ =?iso-8859-1?Q?u1QuztWJZNzekUWdAXP8l6Ls72kXTr9W0Ejx89d9QoLmRj1T0EW2wJIWkU?=
+ =?iso-8859-1?Q?EXfQ+h6JZTjVzpQxn+yroSnsiQ3VmtfGePPUmw7H4LI2IcAqClhpRelyOe?=
+ =?iso-8859-1?Q?rAc0WBWAm3j5OiySTfJ5w8h7/QsXBGl3d3o8YPacET5w1jUIWYXwXzOlcF?=
+ =?iso-8859-1?Q?47/Mn1Fq3OuxXmdBU7VUQcyxKxTwfi8RvbJmOQIrfaubXfdsT0sP4mcOx3?=
+ =?iso-8859-1?Q?zhMyeBLQ027qDald0vCFMN3SHhOR0JJCeQIMDWX34avVqLx3YFGnRSRe44?=
+ =?iso-8859-1?Q?+0KY6VukHglcHhl/Qg4MipZfnwFqn1nDtDBi2pKduHBqR28LgyD34Dmb7y?=
+ =?iso-8859-1?Q?6LhJJz6oBXlBV/EZvRfCyFMt0pHyreB8MvKdCmi8OC91WkjJuq1aI9oG62?=
+ =?iso-8859-1?Q?KiV2Rr6fQLiILdhJmgGPji5tr4iRny1FrLKCVfsOe57fpOA27FYOhTlWi9?=
+ =?iso-8859-1?Q?OaC7ffNf6gh0Nv/G2vGiAtOIhrV8FOBa3XsWU/Pmo3OiDoZM6pOrjwnsBl?=
+ =?iso-8859-1?Q?dXagH1TJ0QypqPtz87ZFtaiMkEhOVAH6Aj9fHCn0scXhO4LldRADmSK7IU?=
+ =?iso-8859-1?Q?xzXP/l7SkexUwS1OaAzIJPhj9v/ZXa/TU1pkzpxiTSvyp0kpnHfS7IvHBN?=
+ =?iso-8859-1?Q?zIS7oSSDmiuEaB7t0jJYmPvsLytCGyDyj2MPNaOicrMCJdepoms7oAFNmu?=
+ =?iso-8859-1?Q?Cp+X1rrKSYybpJiCqcxqQR8Ww/ZCD6Y9Sb9wxepnHaBceVshE6yGWVwyj7?=
+ =?iso-8859-1?Q?84qvVIvneYzKiHaHRo5lEqbvSduKqy5YG2xeuw3GzcvmVO5X/w4DI+Ui/k?=
+ =?iso-8859-1?Q?ZRbwXbMwgSAnJ3NuGZvGFv+8OxZ6EUWkW+/GBbXKmpPgpAkjf/XpkM8mxi?=
+ =?iso-8859-1?Q?6LdM9qqdtEfiPEcon+z/e+tjcdRA6DkvgkZbsz1pgzyBDN49AVqleznvm0?=
+ =?iso-8859-1?Q?FbhEiWnmgcTD/YPGTw2ecl3GLgvWaf4gvrEbXIBJUxN0nZmej6V47zXpsP?=
+ =?iso-8859-1?Q?1pgbOHLcaCw5XEHuwAsbrI9nMwOHo6MuToxfepwb0clQ6y0hY1Dn5CPPEt?=
+ =?iso-8859-1?Q?3lxLk5L5Ni/56C4ijy03HbFF8xuA0vr18kqM9TwAb8fP9EipI0O2Uf/p5/?=
+ =?iso-8859-1?Q?sNd1J8wD2GjRXS+zX7VJkAI/UAOVVm3hBbb015VnxBlkw+MXfzZJQD7p2t?=
+ =?iso-8859-1?Q?HEVIXXno0UmjvN54wfGGKS9bfuJw8pmjell/uhurq3o1NkYH0RCVRkUyg7?=
+ =?iso-8859-1?Q?yrExYY0vDvfkYMjJoOLP+JmrR1On2WV0IraQbhHD44sXykABqKsFZhelp3?=
+ =?iso-8859-1?Q?I+PpEIeYiZU0M6Z2QQdIw4PEqkcBSPDsZO+3gyGeVW0TDLN5To/8QhF5bU?=
+ =?iso-8859-1?Q?/kQWH84rD8ey9pj8e4VYz9OW41OVgf1gYOfcOYqpSyCwrv1p9jUfmB9eFa?=
+ =?iso-8859-1?Q?lJVquFPR1X4fWk92iE4VHC08oSbDpyZc+6qFnvS95HU7S5RP1x7ErGluWy?=
+ =?iso-8859-1?Q?NLy5fY0JoGRC5/kGoOq83+9LgENivoptsnTHo08lmHr0earRPOeJdDv5sS?=
+ =?iso-8859-1?Q?Snp6QmIFN1gPVFLm3+fdI8oKOe2wZDkjECWA/qZHVs28xOWlWg8qwmvWOe?=
+ =?iso-8859-1?Q?XYK5ib/9NSXQaIjnOheZLEP1ZZopQbE=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,78 +160,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQ6CQAxFr0K6tgkzggavYlho6WBNHMm0EBPC3
- am6fO/n/RWUi7DCpVqh8CIq7+wQDhXQ45ZHRhmcIdbxFGI4YmbDF9mExmqY5MOKIRF1Q1Onc9u
- Bl1Ph3+DhFTyA/i91vj+Z7PsH27YDHSokvXwAAAA=
-X-Change-ID: 20261213-net-mctp-test-fixes-1fcc9d40f759
-To: Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797164514; l=2073;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=JHOJh7ZBlUYOwcuiYEcgftpFA0cwHxeRk6ThFcuAizA=;
- b=KsHB8/NOir5u75D4CGNyUc3XksHBccAs5Df8ncRJynIRqFGJl1xBYlU0HvgDZzRM3vHFxMFms
- iGvKG6XZib2C3ktKG9+bPn2FtKJidiOR11WZ7Sh2u3/qOPrf07mp26P
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
+X-OriginatorOrg: tritechsolutions.se
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d9ce628-a1a5-4c16-9bd6-08df59148a8a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 12:28:06.7925
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 150427fe-46aa-4d8a-8b27-19fb6f0a7670
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: pc5fiqLYeKf4cKD0ZhKvK5EBKcOY9izd8l5g88DAGdvtkU2mZ+EWl9EL0zqM348WZ5w7Z7haVBHwU0gp2rt0H4yuFh24c/8TCoV4lciR75uzHHVBGQyMkAObTLC/upSU
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MM0P280MB0631
 
-Two fixes for the MCTP KUnit tests.
-
-Patch 1 fixes a "suspicious RCU usage" warning seen when the route
-tests first run with PROVE_LOCKING. Two test paths call
-__mctp_dev_get() without rcu_read_lock(), only to take a reference on an
-mctp_dev that the test already owns; they now use mctp_dev_hold().
-
-Patch 2 fixes teardown of the gateway output test. The test never
-destroyed its device, which kept header_ops pointing at the test's
-stack after it returned. It also listed a stack-allocated neighbour on
-the global list without neigh_lock, where a concurrent neighbour
-removal could free it, and did not wait for an RCU grace period before
-returning.
-
-The test helpers that insert routes, mctp_test_create_route_direct()
-and mctp_test_create_route_gw(), also add to the route list without
-RTNL. This series does not change them.
-
-Testing, on net (035e85510185):
-- MCTP KUnit: 94/94 on ARM with PROVE_LOCKING and on UML with KASAN and
-  PROVE_LOCKING, both with NET_DEV_REFCNT_TRACKER. Neither run reported
-  an RCU warning, lockdep splat or KASAN error.
-- Without the series, the ARM run reports the RCU warning from
-  mctp_test_dst_setup(). Reverting either half of patch 1 alone brings
-  the warning back at that caller.
-- A temporary probe at the end of the gateway test counted the
-  registered mctptest netdevs: 1 without patch 2, 0 with it.
-- GCC and Clang W=1 builds of net/mctp after each patch, and sparse
-  (C=2) on net/mctp: no diagnostics.
-
-GitHub Copilot helped draft both patches and this cover letter, and I
-reviewed them.
-
----
-Felix Marti (2):
-      net: mctp: test: take mctp_dev references with mctp_dev_hold()
-      net: mctp: test: fix gateway output test teardown
-
- net/mctp/test/route-test.c | 58 ++++++++++++++++++++++++++++++++--------------
- net/mctp/test/utils.c      |  2 +-
- 2 files changed, 42 insertions(+), 18 deletions(-)
----
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
-change-id: 20261213-net-mctp-test-fixes-1fcc9d40f759
-
-Best regards,
---  
-Felix Marti <felixmarti@microsoft.com>
-
-
+On Wed, Dec 02, 2026 at 02:29:11AM +0100, Andrew Lunn wrote:=0A=
+> I try to avoid any dependencies on firmware.=0A=
+=0A=
+OK, dwmac-intel should set PHY2MAC_INTR_POL itself for EHL=0A=
+boards. I will look into adding this together with the interrupt=0A=
+controller in an RFC for net-next.=0A=
+=0A=
+I still think this fix is useful for the polled case:=0A=
+=0A=
+dp83867_set_wol() enables WOL_INT_EN in MICR, but INT/PWDN_N is=0A=
+only an output when INT_OE is set, and config_init() only sets=0A=
+INT_OE when the PHY has an interrupt. With a polled PHY the driver=0A=
+enables an interrupt that can never leave the PHY. Is that not a=0A=
+bug in the PHY driver, independent of the MAC?=0A=
+=0A=
+The MAC interrupt can also only be used where the board connects=0A=
+the PHY INT pin to the MAC, and ACPI does not describe that, so I=0A=
+think the irq_domain would need to be opt-in for known boards.=0A=
+Other boards would stay polled.=0A=
+=0A=
+Patch 2/2 only changes the polled case as well, so neither patch=0A=
+should conflict with a future the irq_domain. Would you consider=0A=
+the two patches for net?=0A=
+=0A=
+Willie=0A=
