@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797133348;
-	b=TbgTlieA3VsS9DuUEtxCDo13dM+Jzictmm9mfRMVAoXZHoNtSmOJPuJxP0V5YitRsSq+
-	 1YM4RgY2WXijLKg4SuS1DQKeVnNGejmdEeuvTbqLQUr9FV3/mtiZ/3rremrtzPsTt39Vk
-	 YA4hwU/fcO6immPMsqgQCIVD/J0z7tq0mxe/tkgra4QBpMn5kVS+CfzSas+43Bgb3+PJd
-	 nxwkPxVMRY9wS4CTZPX5z+QorV4CawlNJsY3Lh1ikuDm/Ls6C64GAnJcTQSoM+v4QF7dx
-	 iQGWySiMY7AW8hcT5sbj5jo+yJUwPe6nMAu5ddbf2Xbw0fVYS1xwo1e0K+fgh0LE/Jg==
+	t=1797133345;
+	b=BphQifSEsZPyOhVgH5ZPyWF9DghsVK5iaL5aAOsMnczFtqxtKveRymYS4OTAtm5PEXyx
+	 lstkSVOctP3qpfIW/fN7bJQ6yOXc/7a725W3JWiUwA8Ya61Vbw9yIdpEyqQvnKqN3svxR
+	 3UP0SBv7/Dtd+mzZ5bLtAX0I5MwwVI8Awqtc7uB4yHvyNJkK+gQNB+sboxXKRoUXsIcLK
+	 K0kgLy4b8B2eVUkKVyIwhmomyJMLuAgBbC1XSJwvqxCjs4xpu+9/KYXzrktKDevM5qS45
+	 7yFxMQ4kQbiYRS2PzKeGaLXsBKhhIRd+ufokcd+qJVG61i+R9eO8psT5pKDVy5E1REA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797133348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797133345;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DHtic1g3ub4Xzk8Mjz5qYuV99orA83Mx3uyQ4/fC15U=;
-	b=TfzckPvQdXIfLB79uJnfOZwDI3CzPwKa+rnjiuUQwfRgihJ9T5jVSZ2xawWrcglVRDZZ
-	 7V97Yoge+8FCv6COjAOIcXVH9cNtLFrb7fhv7mFHAw9YuWipbagac+3/cytns58NRDw7F
-	 VsONb4fAwtZ21KgLMFFPCuwogQWVk8QCNsUhQt5LzEzAdglgegxZn44ZfiZk/x52RRlv2
-	 S6u8h3LGsjTAuhxIaF6PbQNN7tU6/gZeNNmTcbXUpa3vBwbnGInCyfhlF6OsKJ3h+8YNT
-	 EiHYLpChSdDfORJnFDSaW5r/34exptYvggNH6t/YMuTLAMv0fusoHrL+/7tafa0tGXw==
+	bh=2RGtKlX9nP5T/OTGUhjJOrtUyx1hn4dVRlI0CUeJ7Fk=;
+	b=OTenrcZhZ/nCRk4gWs+ZH+LmNdMdztIuh16ioUWOpForOcsusmFnfJL+l84e8NedXT/w
+	 PnAPTbVIUS2a2xThTh9NX54LD8e9pKxbsZmpxJm6a9wjxfooLBFFtNUr2si+26q130tO/
+	 uCjhbEjd3AHUAYTP6aPN/D7UhaOAIhcnuTgfjgtgZDoPcKYob/4OQQBSnxnnGwhwDcJ4q
+	 0hOuwphNF0WbQWkciqg2E5t0sPmFRb9QAqYU9K7M7XvrKEKOL1klGj6C3Bk9nFraviSIa
+	 5OWlvYVRDWLWadzrQnj4ecxRD3mR74qoG975+4fWiC8ZQRJXT5nY49I983oOLvr8yyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUVyIyDo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiWsntPB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C848A606A32C;
-	Sun, 13 Dec 2026 03:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEAA606A31D;
+	Sun, 13 Dec 2026 03:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUVyIyDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BD361F01562;
-	Sun, 13 Dec 2026 03:42:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiWsntPB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC061F01562;
+	Sun, 13 Dec 2026 03:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797133348;
-	bh=DHtic1g3ub4Xzk8Mjz5qYuV99orA83Mx3uyQ4/fC15U=;
+	s=k20260515; t=1797133344;
+	bh=2RGtKlX9nP5T/OTGUhjJOrtUyx1hn4dVRlI0CUeJ7Fk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YUVyIyDo8iJ+SNLh3x7kEkYyuAbfCpupztUU8rOZgYgWe73k1VQP9S7fqFiIofqoM
-	 kzitKf7EVABoY4HdsuxZhYmqcJtCmP4NRO3ZEZ3lsgZdibdrX5NkNZmhi8goNRwIkL
-	 fZexO9eqCC54kdCWOVKrXkTsoyXBPi5Hf+s0SYA7XBZNNhwdc9naFQ6CIN1UaCXvn8
-	 oeLeQ2rIkJUBww/eVet7HN2PcjAjnjosMFvahxIq2S1d5Pl9IglQ1CHlqUqOSqgNQA
-	 +9+bQV9gqLFWIyxxiYrovKj96lfmiN3XQaBwaR1hDzWl6G8xe4zWSSFbml20+ZL5jT
-	 YGwaWTM9gggmg==
-Subject: Re: [PATCH net v4 4/7] selftests: net: py: reap commands that fail to
- report ready
+	b=fiWsntPBO1qZuvMKOI15GjgiyCQutOelAignUCHPB+Y+z6j9rURM6AJ42LDlpfaem
+	 Y/gPraqfpMZDs6596ggXzLhdvRyVjpCL3HmE23E5ZKx1+0gwUtQgS7vMI2S2DVl4G4
+	 YKKs2TgU21hndhR4FH5CcdwuuyR8c4L/mNA4NEmZHo6ZjbOZ514glKxZjFMUwXYOTj
+	 XbkXzkG8sbvx191EVnynJqisyBf5HJgiYRTxmWoc9RpdSY6vkjGohHXxNVtTtq21WE
+	 c5AMC/cG/vrGG0eef+Stj923a6ixm5Jobjg8X4W5IbfvvXY7I2YBXxBtlxTrQ8LPWv
+	 x8o15sCUvEamw==
+Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from
+ encrypting its own output
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
  corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
  rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
  linux-doc@vger.kernel.org, shuah@kernel.org
-Date: Sun, 13 Dec 2026 03:42:26 +0000
-Message-ID: <179713334676.3136.6649543024873606214@kernel.org>
-In-Reply-To: <20261209030310.1207320-5-rjethwani@purestorage.com>
-References: <20261209030310.1207320-5-rjethwani@purestorage.com>
-X-sashiko-severity: Low
+Date: Sun, 13 Dec 2026 03:42:22 +0000
+Message-ID: <179713334298.3136.18171487453288627151@kernel.org>
+In-Reply-To: <20261209030310.1207320-2-rjethwani@purestorage.com>
+References: <20261209030310.1207320-2-rjethwani@purestorage.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,163 +68,134 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-- [Low] The commit message describes the baseline behaviour on a
-  readiness timeout wrongly, and leaves out the main bug that the patch…
-- [Low] cmd._reap_unready() in
-  tools/testing/selftests/net/lib/py/utils.py ends with `self.ret =…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] tls: unmarked skb appended with TLS plaintext bypassed in
+  tls_sw_fallback()
+- [Low] The commit message understates what the bug is and where it comes
+  from.
 
 --
 
-selftests: net: py: reap commands that fail to report ready
+tls: device: keep tls_sw_fallback() from encrypting its own output
 
-This patch changes the cmd class in the net selftests Python library. A
-command that never reports ready is now SIGKILLed when the wait times out.
-If it closes the ready FD instead, it gets SIGTERM and then SIGKILL. In
-both cases it is reaped before the ksft_wait pipe is closed. The patch
-also stops process() from writing the resume byte to a command that is
-about to be terminated, and fd_read_timeout() now uses poll() instead of
-select().
+The patch makes tls_sw_fallback() return skbs that are not marked
+decrypted without changing them. It also clears nskb->decrypted in
+complete_skb(), so a second fallback pass doesn't encrypt the ciphertext
+again with the same keystream.
 
-> A command that never reports ready gets SIGTERM and a one-second
-> communicate(). If it ignores SIGTERM, TimeoutExpired escapes and
-> leaves it running with its pipes and the ksft_wait FD open.
->
-> When the readiness wait times out, SIGKILL the command: it may ignore
-> SIGTERM. When it closes the ready FD instead, send SIGTERM as before,
-> then SIGKILL after one second.
-
-[Severity: Low]
-Does this describe the old timeout behaviour accurately?
-
-Before the patch, when the readiness wait timed out, fd_read_timeout()
-raised TimeoutError in cmd.__init__():
-
-    msg = fd_read_timeout(rfd, ksft_wait)
-    os.close(rfd)
-    if not msg:
-        terminate = self.proc.poll() is None
-        self._process_terminate(terminate=terminate, timeout=1)
-
-That exception went straight out of cmd.__init__(), so neither
-os.close(rfd) nor the "if not msg:" branch ran. The command was never
-signalled or reaped. rfd, the stdout/stderr pipes and ksft_term_fd all
-leaked, even when the command would have honoured SIGTERM.
-
-The old code only sent SIGTERM and called communicate(timeout=1), with
-the TimeoutExpired escape, on the EOF path. That is the case where the
-command closed the ready FD without writing anything.
-
-The message also leaves out that callers now get CmdInitFailure instead
-of TimeoutError when the readiness wait times out. No in-tree caller
-appears to catch TimeoutError from bkg(), so this only affects the commit
-message.
-
-Could the commit message describe the old timeout path as it was, and
-mention the change of exception type?
-
-> diff --git a/tools/testing/selftests/net/lib/py/utils.py b/tools/testing/selftests/net/lib/py/utils.py
-> index 1727bc4180733..fde640bb903d3 100644
-> --- a/tools/testing/selftests/net/lib/py/utils.py
-> +++ b/tools/testing/selftests/net/lib/py/utils.py
+> After the TLS device goes down, tls_validate_xmit_skb_sw() runs
+> tls_sw_fallback() at both the bond and its slave. The second pass
+> encrypts ciphertext with the same keystream and can expose plaintext.
 
 [ ... ]
 
-> @@ -91,20 +93,71 @@ class cmd:
->                  os.close(wait_fd)
->              if ksft_ready is not None:
->                  os.close(ready_fd)
-> -                msg = fd_read_timeout(rfd, ksft_wait)
-> -                os.close(rfd)
-> +                timed_out = False
-> +                try:
-> +                    msg = fd_read_timeout(rfd, ksft_wait)
-> +                except TimeoutError:
-> +                    msg = None
-> +                    timed_out = True
-> +                finally:
-> +                    os.close(rfd)
->                  if not msg:
-> -                    terminate = self.proc.poll() is None
-> -                    self._process_terminate(terminate=terminate, timeout=1)
-> +                    self._reap_unready(kill=timed_out)
->                      raise CmdInitFailure("Did not receive ready message", self)
->          if not background:
->              self.process(terminate=False, fail=fail, expect_fail=expect_fail,
->                           timeout=timeout)
+> Fixes: c55dcdd435aa ("net/tls: Fix use-after-free after the TLS device goes down and up")
+
+[Severity: Low]
+Is this description narrower than the bug the code change fixes?
+
+sk_validate_xmit_skb() in net/core/dev.c calls the socket's validate
+hook for each device the skb passes through. After device-down,
+tls_validate_xmit_skb_sw() calls the fallback with no device check:
+
+net/tls/tls_device_fallback.c:tls_validate_xmit_skb_sw() {
+	return tls_sw_fallback(sk, skb);
+}
+
+So any stacked device, such as a VLAN or macvlan, would get two passes,
+not only a bond and its slave.
+
+With offload still up, tls_validate_xmit_skb() exempts only ctx->netdev
+and bond masters:
+
+net/tls/tls_device_fallback.c:tls_validate_xmit_skb() {
+	if (dev == rcu_dereference_bh(tls_get_ctx(sk)->netdev) ||
+	    netif_is_bond_master(dev))
+		return skb;
+
+	return tls_sw_fallback(sk, skb);
+}
+
+A VLAN or macvlan on top of a physical device other than ctx->netdev
+would then get one fallback pass at the upper device and a second at the
+lower device. Before this patch, skb_copy_header() in complete_skb()
+copied decrypted=1 into nskb. The second pass's fill_sg_in() would find
+the record again and encrypt the ciphertext a second time.
+
+That device-up path appears to come from the original fallback design,
+not from c55dcdd435aa.
+
+The code change handles all of these cases, because the first pass now
+clears decrypted. Could the commit message and Fixes tag be updated to
+cover the non-bond stacked device cases and the device-up trigger? That
+would help stable backporters and anyone judging exposure on setups
+without bonds.
+
+[ ... ]
+
+> diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+> --- a/net/tls/tls_device_fallback.c
+> +++ b/net/tls/tls_device_fallback.c
+> @@ -371,6 +374,10 @@ static struct sk_buff *tls_sw_fallback(struct sock *sk, struct sk_buff *skb)
+>  	s32 sync_size = 0;
+>  	u64 rcd_sn;
 >  
-> +    def _reap_unready(self, kill):
-> +        """Stop and reap a local command that did not report ready.
+> +	/* Pre-offload data or tls_sw_fallback() output */
+> +	if (!skb_is_decrypted(skb))
+> +		return skb;
 > +
-> +        One that closed the ready FD gets SIGTERM and a second to exit.
-> +        One that never answered may ignore SIGTERM: SIGKILL it. Bound
-> +        the wait for its output: what it started may still hold its
-> +        pipes open after it exits, so take the output that is there.
-> +        Reaping is separate and not bounded: once SIGKILLed, the command
-> +        cannot run on, so wait for it to exit.
-> +
-> +        Close the ksft_wait pipe last, once the command is reaped:
-> +        ksft_wait() takes EOF on it as leave to go on.
-> +        """
-> +        if self.proc.poll() is None:
-> +            if kill:
-> +                self.proc.kill()
-> +            else:
-> +                self.proc.terminate()
-> +        try:
-> +            stdout, stderr = self.proc.communicate(timeout=1)
-> +        except subprocess.TimeoutExpired:
-> +            # kill() is a no-op once the command is reaped.
-> +            self.proc.kill()
-> +            try:
-> +                stdout, stderr = self.proc.communicate(timeout=1)
-> +            except subprocess.TimeoutExpired as e:
-> +                stdout, stderr = e.stdout or b"", e.stderr or b""
-> +        self.stdout = stdout.decode("utf-8", "replace")
-> +        self.stderr = stderr.decode("utf-8", "replace")
-> +        self.proc.stdout.close()
-> +        self.proc.stderr.close()
-> +        # Exited, or SIGKILLed above if communicate() timed out.
-> +        self.ret = self.proc.wait()
-> +        self._close_term_fd()
+>  	/* worst case is:
+>  	 * MAX_SKB_FRAGS in tls_record_info
+>  	 * MAX_SKB_FRAGS + 1 in SKB head and frags.
 
-[Severity: Low]
-Can this proc.wait() in cmd._reap_unready() block indefinitely?
+[Severity: High]
+Can this early return send TLS record plaintext out in the clear?
 
-The docstring says "once SIGKILLed, the command cannot run on, so wait
-for it to exit". However, SIGKILL does not wake a task that is in
-uninterruptible sleep in the kernel.
+The check treats decrypted == 0 as proof that the skb holds no offload
+plaintext. That only holds if tcp_sendmsg_locked() never appends
+MSG_SENDPAGE_DECRYPTED data to an unmarked tail skb. Its reuse test
+does not compare the decrypted state:
 
-Take a ksft_ready helper such as xdp_helper or napi_id_helper that misses
-the readiness deadline because it is stuck in D state, for example on a
-lock in a driver's bind or ioctl path. The sequence would be:
+net/ipv4/tcp.c:tcp_sendmsg_locked() {
+		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
+		    unlikely(skb_frags_readable(skb) != !binding)) {
+	...
+}
 
-cmd.__init__()
-  fd_read_timeout() raises TimeoutError
-  _reap_unready(kill=True)
-    proc.kill()
-    proc.communicate(timeout=1) -> TimeoutExpired
-    proc.kill()
-    proc.communicate(timeout=1) -> TimeoutExpired
-    proc.wait()    <- no timeout
+A sendmsg() that races setsockopt(SOL_TLS, TLS_TX) on the same socket
+can create such an skb. inet_sendmsg() and inet6_sendmsg() read
+sk->sk_prot with READ_ONCE() before taking the socket lock. The sender
+can therefore resolve to tcp_sendmsg() and then block in lock_sock().
+Meanwhile tls_set_device_offload() sets start_marker_record->end_seq to
+tp->write_seq and calls tcp_write_collapse_fence() on the queue as it
+is at that moment. It then installs tls_validate_xmit_skb, and the
+socket's sendmsg is switched to tls_device_sendmsg().
 
-Before the patch, a readiness timeout raised at once and the Python test
-run carried on. With this change, the whole test file stalls until the
-kselftest runner timeout kills it, and the results of its remaining
-subtests are lost.
+Once the first sender gets the lock, tcp_sendmsg_locked() queues a new
+skb at that write_seq with decrypted = 0 and eor = 0. With MSG_MORE,
+TCP_CORK, autocork or cwnd limits it can stay at tcp_write_queue_tail().
+The next tls_device_sendmsg() -> tls_push_data() -> tls_push_sg() then
+splices record plaintext into the same skb, and decrypted stays 0.
 
-If the kernel operation finishes eventually, wait() just returns late. It
-only hangs for good when the kernel stays stuck.
+Before this patch, fill_sg_in() looked up that skb's seq and got the
+first data record with a negative sync_size. It returned -EINVAL, and
+tls_sw_fallback() dropped the skb. Now the skb is returned unchanged,
+so the record bytes go out on the wire unencrypted.
 
-Would it make sense to bound this wait as well, or at least mention the
-trade-off in the commit message?
-
-[ ... ]
+Would it be better to have tcp_sendmsg_locked() start a new skb when
+skb_is_decrypted(skb) doesn't match MSG_SENDPAGE_DECRYPTED? Then the
+decrypted bit could be trusted here. As far as I can tell, none of the
+later patches in this series adds such a check.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209030310.1207320-1-rjethwani%40purestorage.com
