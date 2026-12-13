@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185603;
-	b=dqnrXeWf5bU+9nYutOc2bN+eE5OMMKORjPAlif3Z3ANG0rGOLGO89sP3AQW248iiKTuT
-	 b9W7PtuYcndWHSBvUuD4f3yAraiXCYme6pAUcedjTu/b4RMce/jyrFaELUBxmb0KYLFrL
-	 e/rSE9ecuFwbpam2EvB6QZA9QQ33xDknVaVNmF0ht5nOqasr6D6nt7Q8eusmz6EChJMGM
-	 Szu/21RFZr4dfYk4pa45gRm2BXTirMzQgskrCtmw/nYrwJUz3XnqyOqa6Xtg9ggnCIBnR
-	 dgCJYjvfRK6cKW0E3OW0dGiD8JGmH2LQPJmXjYWIlebMmkEytGDDX/UV/nSxjB8ws+Q==
+	t=1797185708;
+	b=sq/qCMd4Ha8JXIUPhO8SZ69sQtnExZofIioyDV02teCYCjRd6rcW6eOf21TT4L8RPDVK
+	 5Jn8PTLbvtNtZKRzZKIzV8iyHq4J5xJ7e6W/oyxoEtDgEw1FPVTXZNZ1XIi4AYcNZ2Twf
+	 UYIb8tnLzO+32Muc09/zCHtsdGuGozQON+iQXGOOvST4hIxSDZIjpFelVz8w0LX0WI1YN
+	 tRbMx8ZHGsWXamRCgzmIGx5aZkv0nkX3tIOFkrqkH69N1ARtwi4w2umkIdyQxh4GR0se1
+	 dlLLOtrNXMPG+n3CkejrnUo9vK2yUBK12bpTNlXI7N+fDKT8Lvsr0L/DlblbBt6Endw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185603;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=+bDfucpoxlNjeAoYc91CRqe7GB9pBFBNAioOW83NSvU=;
-	b=QYpnU6wV/RckMxMwCgcLLjCBMJ246GHzUHPMf8BtxSOoTgdmtDkA8R6jO181cD8fG0YO
-	 xwlw0uZ4EfjYWVOJgMxbXaTkpwbaeB7YFhgSIfTxCirjdLbewwDUoLCEv6oRzyDT/xsvc
-	 p4JsLCkRlR8znMcJa9QQ9K6g3mQB0K5uU7mRHSUuOC9Euz4qU1OadCOlthaAErax16y8y
-	 A5XI5kCmUCxdPVO3iirwow/G+yvjYMb0kUsqR4xAtXxOgQ2+b9cae3rem13F+6PsEQ2d9
-	 NdVGn4WPN2GL7Ew8E/5imyifyCOY/mrf1025teVYnXrllug3Opt+fRhq7Hmtxm9jGWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=HHmOblFzonAWvCTrKJvzAXTLPHJpMNixGAuZjkYx0uo=;
+	b=ZaYo0ACgvm/sq6qt42ZqObNZAy7r1X5L3whXLQbcZZo4M1929BiwwZ5OTM6Y5q6GSCjJ
+	 CWhs6H4C0jBT16uvYGhiuFF+oX8J8LerGfUDKPgjb/Z2VtqKIqMg2uGZ0iO+OueR0inTl
+	 k52YfYMScixm2gvSePYSg4jMywheExCdu9Jn4LCsZt2yjjVxxi4kvyJqFlcLcarnbv9r4
+	 LWoTdaUoopHCp1arRbzopeNnlhwCUR8v5vG2TqbxlFB5P3angpnNMw9avIyY8W0wIf0w1
+	 Og3oXt799tMsJuTEH8DaCdHfC+9rwfmItVcUfEGEc96liwPWnT+nog2eeGPvYTDiJ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b="a/rwJv6X";
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u5lLszl2;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A65606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 18:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A65606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848E8606A32D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 18:15:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 848E8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=a/rwJv6X
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EA80610285C;
-	Sun, 13 Dec 2026 19:13:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797185597;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=+bDfucpoxlNjeAoYc91CRqe7GB9pBFBNAioOW83NSvU=;
-	b=a/rwJv6XztTBts1Nv+AGGBUZxwkG61eRcBksqxgF9RtBh9nI6MZewuGXUccBpd3iWU1c0P
-	Hrh6rylwsg7cJyaCNzo4l8Wd2kOm60iD9hd2zCpg+5Ve77vS7Ux9wRHSJDLgqAfoFonuzA
-	krZetj2D8CuncGJrHI8lxk0oZJye0RDfmLIXLd2J61Dsm02Z+6xf1GQgGiSYUlog0Fcp5g
-	a2Fqd7+TQ4xa4dwvQVwW05Jr4uM6OUGmKliRQx1kfcnJGCWKpmfkQaktkyksfsEp8lwwQr
-	yOfwdlQ7q0foYYGNI2Uu28YmuNJO3pT9hFsT8JiwDR9CpYHbnfqxOkVlNwxBwA==
-Date: Sun, 13 Dec 2026 19:13:13 +0100
-From: Pavel Machek <pavel@nabladev.com>
-To: dickson.wu@certik.com
-Cc: cip-dev@lists.cip-project.org, Pavel Machek <pavel@nabladev.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Ulrich Hecht <uli@fpond.eu>, Zizhen Liu <pointerliu@126.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH 5.10.y-cip] net: skbuff: propagate shared-frag marker in
- skb_zerocopy()
-Message-ID: <ax7gObYH063kZ-Oe@duo.ucw.cz>
-References: <20261127-cip-nfq-510-v1-1-100519287635@certik.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u5lLszl2
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso1127601b3a.2
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 10:15:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797185708; x=1797790508; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HHmOblFzonAWvCTrKJvzAXTLPHJpMNixGAuZjkYx0uo=;
+        b=u5lLszl2QPXZC3StyqyDBL2JA2iEpIx3N+F9OcuiIrfE5Ya+hmQCrwkK8xiTTeoTyC
+         U0W1UHJCOH75mDErG9zpraofRLMFW349miV1++BFsC3tYoXgGGFbjoFZyKhqdNDMMhIc
+         RRAZjI/+0PNIKy5sdYms1pQgeLmgRk3+zjzYBX6OXLztGkUEQmG2aN0GF0tyugu6jzWp
+         j1icirrpf+p4/dzG8nFv21Ft3jkwZ3DyiMIrjEgJsj/lYgJL5UmaMmPGQxn0VjGeDVSl
+         CZB3pwNI+9x9qRXYi7fXETFySrdv31KHyN5BdNd7fAWzoMHVrQZZyVtvFONbdjDMRz7G
+         bL2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797185708; x=1797790508;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HHmOblFzonAWvCTrKJvzAXTLPHJpMNixGAuZjkYx0uo=;
+        b=ElYtaDXePCfK7oD2o6KUtR9QcmcFJjzAkVl9V6X1tvtJ2PZPBuN+ifq72T8vUrHDxI
+         Ak+79x0HmN4g8b5z2Wdewq91MqdE8YSfGuR4kZNL4FQKhoMYnhBsOXIbF+blTmM5+ufH
+         o2EPGLzo6f/vlNC2TQFaiMOV4/jdvKUqFYUKQhjW+I4Y59L52rZZqn8ByAiGrgINbsnZ
+         BJ8Q+N9BkGlC58vekBKw7ZVOixlfyvYvsRJ3vKUev8hThIA/y4oOLtFAZdZNwqm32rb+
+         TUC5oJBe1bV1mQ1Ig/n/JD3kP567b7TDIqO4yqvE80kkkHA/dai/JZzVB6rFsaY4oLCj
+         iT5w==
+X-Forwarded-Encrypted: i=1; AL+hErGXKk9/8+b7O/pOaDPMMyHUg/KsqauRtjo24z/w/fa61sSw4L9qKiTx5s8FJfv7ObmwRFoOFq8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFthyFcNMJaDJ5uJLEYtAMsKrhg+EuSSXUNdyYi/WkQ/ESlxIfz
+	lh4RlZZzvRDtkLeWrX86qL3lmq2WpIN2Rfdb7swzE8P9hwKvBMmJo7YV
+X-Gm-Gg: AZFdTZeTF+2mvedaSXFCzT0dHCzko/dXWN0CcS4V0NwO09kEfFYPwy2UCxu5+kaOXuo
+	8XnyHUZw8fdbPSNtUNERylQmJaH3cGvSGM8V6u44wcGBoaYfZ3b4CyyKHujFqi9XVWEwVawrjOX
+	j4TWb8n/TfIicihaWW2hAhL9kJsP9bDRvoDXfKH64NiM1+sIvMiN9kkkdIUtDv2ZbvPzOPHFqA2
+	3kLRRNr5lbdN9LX8FmjuCe0jm/ByvNkTMxld/4MhA2P6clsnu/IlUKhioEpvIc5+EmpyNMWWwIG
+	EFaCKU78u9Lfq6guUpMPg9sM/RlGXhvrMd0gWTqSKbeDk62H2SLBJ1WP1gCQyth5bkJdJPWvkY0
+	jRE39Rt/UYgTchNjDV4uifXnBXABFSEAQua9QN8aHIBOYyYa0Hbq25Cif62qVlrWfdL5DgDEM7L
+	iV+4CREk2s5L4l7lpf09+2NX2nTjLuTC07+geUTub3PJra8+z5CKpZiFa+b3w2fXO8Kt56Ulg0U
+	G6PYBuxH994frLWFMXhWFOgJKaqnWkLPczWLA5n/kgqfHvJEcJSVOvz80dRu98oAehpuJovy1JC
+	deqxJt7pPzeMrY6Bov7oky9DQDuUOM9MLH/tvBZDRxMi1pRwim0ISIlCdL5v+7p8h1o9irNwa6d
+	SzV9H24JWddqTtbJEzPQe+FhzIY1Pdz31pA==
+X-Received: by 2002:a05:6a00:94d1:b0:874:705d:f649 with SMTP id d2e1a72fcca58-8e984407a26mr3167088b3a.43.1797185707685;
+        Sun, 13 Dec 2026 10:15:07 -0800 (PST)
+Received: from localhost ([153.61.198.250])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff558sm1713870b3a.4.2026.12.13.10.15.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 10:15:06 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 13 Dec 2026 18:15:06 +0000
+Message-Id: <DNJT5VR71UO0.2HB75K6PL9N0P@gmail.com>
+Cc: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
+ "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
+ <dtatulea@nvidia.com>, <noren@nvidia.com>, <netdev@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
+ "Saeed Mahameed" <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch"
+ <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Andrew Lunn" <andrew@lunn.ch>
+In-Reply-To: <d12c2772-df24-4699-9eb4-6f68830af92d@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com> <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com> <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch> <DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com> <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch> <DNJ8B44JLISI.1RNTU4W4IHU2K@gmail.com> <d12c2772-df24-4699-9eb4-6f68830af92d@lunn.ch>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,53 +106,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="NIcldUFBVJ/BrgR0"
-Content-Disposition: inline
-In-Reply-To: <20261127-cip-nfq-510-v1-1-100519287635@certik.com>
-X-Last-TLS-Session-Version: TLSv1.3
 
+On Sun, Dec 13, 2026 at 06:48 AM Andrew Lunn <andrew@lunn.ch> wrote:
+> Go look at some drivers. Most don't actually work that way. They
+> allocate buffers for the standard 1500MTU. If user space asks for 9K
+> jumbo frames, they allocate new buffers based on that size and then
+> free the old ones.
 
---NIcldUFBVJ/BrgR0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+"Most don't"? Hmm.
+There are 126 ndo_change_mtu() in drivers/net/ethernet.
+When the netdev is up they:
 
-Hi!
+  stop the device and start it again          ~60
+  set the MTU and don't reallocate            ~45
+  refuse                                      ~10
+  allocate new buffers, then free the old     ~10
 
-> skb_zerocopy() moves frag descriptors from @from into @to and takes a
-> reference on each frag, but it does not copy skb_shinfo(from)->flags into
-> skb_shinfo(to)->flags.  A destination skb holding the same page-cache
-> backed frags as the source therefore reports skb_has_shared_frag() as
-> false.
->=20
-> That breaks the invariant relied on by later in-place writers.  ESP input
-> checks skb_has_shared_frag() before deciding whether an uncloned
-> nonlinear skb can skip skb_cow_data(); with the marker lost, an skb that
-> skb_zerocopy() built for nfnetlink_queue or for an openvswitch upcall is
-> decrypted in place, letting an unprivileged user write into the page
-> cache of a root-owned read-only file.
->=20
-> Propagate SKBFL_SHARED_FRAG when frag descriptors are copied, as done for
-> the other frag-transfer helpers.
+So it's only one out of ten... most??
 
-This looks okay to me.
+> You are wasting a lot of memory if you always have
+> 9K buffers on embedded systems which don't often actually use jumbo
+> packets. Maybe in data centre class hardware you don't care, but that
+> is a niche.
 
-Reviewed-by: Pavel Machek <pavel@nabladev.com>
+That's one driver, not the framework. bpf_nic doesn't pick the size of
+rx buffers. The driver does.
+bpf-igb is a minimal driver for selftests, so it has one size for any MTU.
+It's a #define in igb.bpf.c. bpf-mlx5 packs many frames into one buffer.
+An embedded driver can use 2K buffers and set max_mtu to match.
+Swapping buffers at run time is a small addition to bpf_nic. It can come
+with the first driver that needs it.
 
-I can apply it if it passes testing and there are no other comments.
+It's not a data center thing either. r8169 is in home PCs everywhere
+and uses 16K per rx buffer with any MTU.
 
-Best regards,
-                                                                Pavel
+> You need to show your framework is generic.
 
---NIcldUFBVJ/BrgR0
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCax7gOQAKCRAw5/Bqldv6
-8gD8AJ4wUzu7tDb94l9v3XaqX2vbF2TgvwCgpHTGct+quLyfgGj2pugnjHI/0MA=
-=1SYT
------END PGP SIGNATURE-----
-
---NIcldUFBVJ/BrgR0--
+It is generic. Two drivers with completely different rx buffers already
+run on it. If you think it's not, point to the part of the design that
+gets in the way.
