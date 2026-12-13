@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797133730;
-	b=q/8Fsf6hNLJ0oK048lrZ9fnC+qp9dL0fhE+ufUJd7oCDkxQEtsQmCjmQ9xg2PBnXa2y7
-	 ZW74/He94gNvXWQ63ubjxgZNjNXbkutoXCESGCbQmkCtJcBYQBlEyAia09Hp0szILnrSr
-	 VyzuxJh7Eza+eSxHtoytnQi+z9vnjCsKYLphb0u9VffRItaJyhVbY8UbFbbl0KdEYn0xf
-	 FKSgDt24Bfogl9E5oX/EmFM+dT/lcXAnuSIFuOoF1WFeNmqFNhaepcI0ocVPBMy1lLp+T
-	 nkemix5UofpUvjC3+d4v6dgsp6qX7AM6lQpkpBgnn+8u4cLMmY/tRN0w+2Im33nTuJQ==
+	t=1797134546;
+	b=pjLajrV1ns3CHQ16HZg1KzeRaPkLKu1Vhae13eSqStl/XEhp7AOdDFUD8DLGznlgnT6v
+	 l4EUd6sczQW2PDHliq5NZY1PMr3IGU4QR+eBZvR0kohIoVZqqVDrthb5KUKBErDuERowz
+	 uLrPVwnL8ca5hzngScpYcXF8P5xjwI6PJnVmh6nSWkCo9S4VyaD053dAXBOYDOToikhCc
+	 iOUI6+Wv6Nhph+Zu+chQpZCuGaIYxwKVrU5rdt75zNUtXgzkfsmcTkSMakNhHRdM4C2q6
+	 nC76ZLX/zPtX9eQgVVLFPvLxWDgv7nC8+sBqYvD3dRSsVdTT3AVQZZW1nHtuydosO1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797133730;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
-	b=WN9rCqdiFdJAGz5GqsGC5XJV/j94TUKN9OMIgKpLRRqFvqKtn0gyP48jsG5UHCY/Y3Tx
-	 ydY6QM162yxAhikE2WHFs1QzXjrozJDeoAz123LF4BICJ6V2piVWsTBErpbWC2hzvdFd2
-	 CJR9rXSF6yPVx8rmBz3afa8vD+sZ4Khy+q1hut930u4IiKpOphVDLJh01imF/FHSE07CE
-	 wZ2f23EFbqTOCJ2N/82fJYB9MwXDmr816blPwsq/O4omdxGgPtNfBLvn2N+Z1L8+/WGrV
-	 s3PzWNIDlM+T3nTC8r1iKOhymwxfyo7OLuoUdeYQPJW+o0YOR5aVKk5nC3smjq7UhSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797134546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=31XJqonCRdi43/q0jb/UJf77k3YXbqD760Qs2BeZvm0=;
+	b=WFJNgN81EubV42ZL6NszVd49I9QLXB9/+y0Hoz2LgOm3o0EgxXvT+QQwtdg0k9apyRkk
+	 cclsS28RQvYaG84U5wCHuZaywbVSY03Xa3ctjgcC2wr+2O9lpyppCRDVOqf50Fn5bafbw
+	 NSyneZMevkUv4GcxD9G4HIo+tDkkrOoQiA2LWRTPL5qylOFTlxkBLCZ17UVPuCGx2hAJT
+	 u4kPGe7ICJBgIS5oXUJexAIYUKG1iHRgYyUI5OMUQ2qVMh8xEqO7EFRQUI7IEnGZYxFSA
+	 96bbZBejB+PTF3LWH15oXuNJbLvIlH5hm6Rtem3lKO6C9aIB1JtDID4lReQ0GvD8KMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z1fKxGa8;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3F9606A327;
-	Sun, 13 Dec 2026 03:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EAD606A327
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:02:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94EAD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922141F00936;
-	Sun, 13 Dec 2026 03:48:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797133730;
-	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z4Qivrkevppx/eUyysshJX+LUL8xa5ztL38T0wNWpG2eon+EbTwK+3Vvp8+JEsk1c
-	 sGKcs4C2NfgWmdEzZ+Zw8AhfuwvZCvoJEXTwwA/dLmmnZC+pGdQD3VaxJGRVUYqZFL
-	 7X7I3okFThxpJnUoHOFxdOigYLOBMtfqYtZiQxDQlofS12/dFsLjLJwPeq71U6rb3U
-	 FRKnm6DtmaeJSWvkKwArjBTiYCXAXMo+BXcMtbZ7c721cINXN+7PumX2BEBtryRjia
-	 AKeVTgyF1DPBXmpvPJN8gov8+z+Rbm6w9SnqhiRPlKnPR3DYoFTktJ+4ZsWVP1hKpv
-	 k0+WfMLcl/aSw==
-Subject: Re: [PATCH net] net: tulip: fix NULL deref on early open during probe
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-parisc@vger.kernel.org, u.kleine-koenig@baylibre.com,
- stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 03:48:49 +0000
-Message-ID: <179713372904.3136.10889902086281049142@kernel.org>
-In-Reply-To: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z1fKxGa8
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921dd642509so59638316d6.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:02:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797134544; x=1797739344; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=31XJqonCRdi43/q0jb/UJf77k3YXbqD760Qs2BeZvm0=;
+        b=Z1fKxGa8NO1XTVXNDM/vLlB4LwObeN2UWv8lSM3cv4NTnuFsJ8o3WYAleRjcXisjMq
+         zLGnMskpdMbdcwNIO2JKpp4z2WSTR5PVAIFSngAvQkr82oP9tE0jiFm2mnnOsy+LatUl
+         KQcCLVh9FiwD7TxOtZdan7bq9feQ1VQ48Q1lvQ+mbR8Pj3dOKDWUe2tEGi+6A7mOP6qt
+         KaE33JRx0cI4CCTlQOv5GbYQcTwpcdY84H/Q1HlNe/UYKjdekDZsgI1r2z8ST9suV7mC
+         XTUHOCoPCOtYqBRxMsKesNr/BQdcgOOjnHBSF7TMiNolmYX594SpNx8hn1lSqSCPZVke
+         vp1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797134544; x=1797739344;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=31XJqonCRdi43/q0jb/UJf77k3YXbqD760Qs2BeZvm0=;
+        b=iWi0KnZWvWZbi/TkLpZoSeXWDKHR8e6gwBRAm9bIWVJeafzcavfGhxq1BSZYKuv55p
+         G6fPlBEO9xfFZ+Ze+Qfe7B40kPVx2oofz+6qFPQvyBXX2IuVXVZyDvPCNqEFu4Dx2Ge6
+         bQwok4LfDCIv+car7BA+OsJa+cUqy8TxBzwBlw+GtrWlnQmTe+zee5TTm8gAF0mJLUXD
+         g8nqxpqviV+oh2brhouD2OljCZzAEflqW32sjaY+N0IEItW+9J/S+ih1JhGCWQP8vX/0
+         4/UeyJ5j4Ix2c93rCaqojEQBjcp8j7+oy1XW5HkDSX+3Hs9LCjUkTBBr03+vAUXInvgL
+         blcQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJ3IZ/N/F4Xuzfpq1QyR6IhWtLijNS70Iv0RR/9My7mVcPSVIZMXl8ysgGHtRmDFbq7ehc7D0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsOqX2+V9Jqb0LwEEhKNkoruX7FgoNj3ndfprQD8uyL6G7wIot
+	2gNEC84tGtAGH2SSVn00iQgyF2MmnkS5I+d3YlsDyFLFRADgk61hEtxw2xaxiSFrQy4DsaeQCWk
+	9vahTmJ+TGg==
+X-Received: from qvbv9-n1.prod.google.com ([2002:a05:6214:85c9:10b0:921:9b00:e9d7])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4688:b0:923:cd59:665
+ with SMTP id 6a1803df08f44-923fc1a5577mr45703526d6.50.1797134544286; Sat, 12
+ Dec 2026 20:02:24 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:02:23 -0500
+In-Reply-To: <20261210010619.2951903-1-namangulati@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,128 +77,179 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261210010619.2951903-1-namangulati@google.com>
+Message-ID: <willemb.287ec29690adc@google.com>
+Subject: Re: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
+From: Willem de Bruijn <willemb@google.com>
+To: Naman Gulati <namangulati@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Naman Gulati <namangulati@google.com>, 
+	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Naman Gulati wrote:
+> veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
+> of dev->features & NETIF_F_GRO. It originally inspected wanted_features
+> in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> because attaching an XDP program used to force NETIF_F_GRO into
+> dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
+> when using XDP") removed that manipulation, and per the documentation
+> dev->wanted_features should never be referenced in drivers.
+> 
+> When userspace enables NETIF_F_GRO via ethtool on an IFF_UP veth device,
+> ethtool sets NETIF_F_GRO in dev->wanted_features before calling
+> __netdev_update_features() and leaves it set even if ndo_set_features
+> fails and the napi was never enabled, yet still causing
+> veth_gro_requested() to return true.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+This part is correct: the user requested the feature, so it should stay
+in wanted_features.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This driver has a weird history of (ab)using wanted_features to learn
+whether the feature was set or arrived at with XDP.
+ 
+> Subsequent paths that use veth_gro_requested() to infer whether GRO NAPI
+> is active then operate on uninitialized or deleted NAPI state:
 
-- [High] The fix is incomplete.
+This is the issue, and indeed renaming to veth_gro_enabled() and testing
+dev->features is correct.
 
---
+> - veth_close() calls veth_napi_del() -> napi_disable(&rq->xdp_napi) on
+>   a NAPI instance that was never enabled. On error rollback,
+>   netif_napi_del() leaves NAPI_STATE_SCHED | NAPI_STATE_NPSVC set, so
+>   napi_disable_locked() loops forever in usleep_range() while holding
+>   rtnl_lock() and netdev_lock().
+> 
+> - veth_enable_xdp() sees napi_already_on == true, skips NAPI setup, and
+>   publishes an uninitialized rq->napi pointer.
+> 
+> - veth_disable_xdp(), veth_enable_range_safe(),
+>   veth_disable_range_safe(), and veth_set_xdp_features() similarly
+>   become inconsistent with the active NAPI state.
+> 
+> Check dev->features & NETIF_F_GRO instead and rename
+> veth_gro_requested() to veth_gro_enabled() for clarity.
+> 
+> To properly guard the code against future bugs, will attempt a broader
+> follow-up cleanup on net-next in veth to not infer napi registration by
+> NETIF_F_GRO alone.
 
-net: tulip: fix NULL deref on early open during probe
+How much broader a change is needed?
 
-This patch moves pci_set_drvdata() and the tp->link_change selection in
-tulip_init_one() so they run before register_netdev(). The aim is to stop
-tulip_open() -> tulip_up() -> tulip_set_wolopts() from seeing NULL drvdata
-when the interface is opened right after register_netdev() returns.
+Can it just use
 
-> diff --git a/drivers/net/ethernet/dec/tulip/tulip_core.c b/drivers/net/ethernet/dec/tulip/tulip_core.c
-> index a7200eb66594d..8d2dc22850a56 100644
-> --- a/drivers/net/ethernet/dec/tulip/tulip_core.c
-> +++ b/drivers/net/ethernet/dec/tulip/tulip_core.c
-> @@ -1690,12 +1690,19 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
->  #endif
->  	dev->ethtool_ops = &ops;
+while running: rtnl_dereference(rq->napi)
+
+to enable: priv->_xdp_prog || veth_gro_enabled(dev) 
+
+(also, move such statements below the ---)
+
+> Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+> Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GAE@google.com/
+> Signed-off-by: Naman Gulati <namangulati@google.com>
+> ---
+>  drivers/net/veth.c | 20 ++++++++++----------
+>  1 file changed, 10 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index faa837acea7b7..5e6260e66fda6 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+> @@ -1124,9 +1124,9 @@ static void veth_napi_del(struct net_device *dev)
+>  	veth_napi_del_range(dev, 0, dev->real_num_rx_queues);
+>  }
 >  
-> +	pci_set_drvdata(pdev, dev);
-> +
-> +	if (tp->chip_id == PNIC2)
-> +		tp->link_change = pnic2_lnk_change;
-> +	else if (tp->flags & HAS_NWAY)
-> +		tp->link_change = t21142_lnk_change;
-> +	else if (tp->flags & HAS_PNICNWAY)
-> +		tp->link_change = pnic_lnk_change;
-> +
->  	i = register_netdev(dev);
->  	if (i)
->  		return i;
+> -static bool veth_gro_requested(const struct net_device *dev)
+> +static bool veth_gro_enabled(const struct net_device *dev)
+>  {
+> -	return !!(dev->wanted_features & NETIF_F_GRO);
+> +	return !!(dev->features & NETIF_F_GRO);
+
+nit: the double negation is not needed
+
+>  }
 >  
-> -	pci_set_drvdata(pdev, dev);
-> -
+>  static int veth_enable_xdp_range(struct net_device *dev, int start, int end,
+> @@ -1190,7 +1190,7 @@ static void veth_disable_xdp_range(struct net_device *dev, int start, int end,
+>  
+>  static int veth_enable_xdp(struct net_device *dev)
+>  {
+> -	bool napi_already_on = veth_gro_requested(dev) && (dev->flags & IFF_UP);
+> +	bool napi_already_on = veth_gro_enabled(dev) && (dev->flags & IFF_UP);
+>  	struct veth_priv *priv = netdev_priv(dev);
+>  	int err, i;
+>  
+> @@ -1224,7 +1224,7 @@ static void veth_disable_xdp(struct net_device *dev)
+>  	for (i = 0; i < dev->real_num_rx_queues; i++)
+>  		rcu_assign_pointer(priv->rq[i].xdp_prog, NULL);
+>  
+> -	if (!netif_running(dev) || !veth_gro_requested(dev))
+> +	if (!netif_running(dev) || !veth_gro_enabled(dev))
+>  		veth_napi_del(dev);
+>  
+>  	veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
+> @@ -1268,7 +1268,7 @@ static void veth_disable_range_safe(struct net_device *dev, int start, int end)
+>  	if (priv->_xdp_prog) {
+>  		veth_napi_del_range(dev, start, end);
+>  		veth_disable_xdp_range(dev, start, end, false);
+> -	} else if (veth_gro_requested(dev)) {
+> +	} else if (veth_gro_enabled(dev)) {
+>  		veth_napi_del_range(dev, start, end);
+>  	}
+>  }
+> @@ -1295,7 +1295,7 @@ static int veth_enable_range_safe(struct net_device *dev, int start, int end)
+>  			veth_disable_xdp_range(dev, start, end, true);
+>  			return err;
+>  		}
+> -	} else if (veth_gro_requested(dev)) {
+> +	} else if (veth_gro_enabled(dev)) {
+>  		return veth_napi_enable_range(dev, start, end);
+>  	}
+>  	return 0;
+> @@ -1313,7 +1313,7 @@ static void veth_set_xdp_features(struct net_device *dev)
+>  				     NETDEV_XDP_ACT_REDIRECT |
+>  				     NETDEV_XDP_ACT_RX_SG;
+>  
+> -		if (priv_peer->_xdp_prog || veth_gro_requested(peer))
+> +		if (priv_peer->_xdp_prog || veth_gro_enabled(peer))
+>  			val |= NETDEV_XDP_ACT_NDO_XMIT |
+>  			       NETDEV_XDP_ACT_NDO_XMIT_SG;
+>  		xdp_set_features_flag(dev, val);
+> @@ -1416,7 +1416,7 @@ static int veth_open(struct net_device *dev)
+>  		err = veth_enable_xdp(dev);
+>  		if (err)
+>  			return err;
+> -	} else if (veth_gro_requested(dev)) {
+> +	} else if (veth_gro_enabled(dev)) {
+>  		err = veth_napi_enable(dev);
+>  		if (err)
+>  			return err;
+> @@ -1444,7 +1444,7 @@ static int veth_close(struct net_device *dev)
+>  
+>  	if (priv->_xdp_prog)
+>  		veth_disable_xdp(dev);
+> -	else if (veth_gro_requested(dev))
+> +	else if (veth_gro_enabled(dev))
+>  		veth_napi_del(dev);
+>  
+>  	return 0;
+> @@ -1644,7 +1644,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+>  
+>  	if (old_prog) {
+>  		if (!prog) {
+> -			if (peer && !veth_gro_requested(dev))
+> +			if (peer && !veth_gro_enabled(dev))
+>  				xdp_features_clear_redirect_target(peer);
+>  
+>  			if (dev->flags & IFF_UP)
+> 
+> base-commit: 39938b43216c6b673630304413616042d6cced3f
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
+> 
 
-[ ... ]
 
-> @@ -1707,13 +1714,6 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
-
-[ ... ]
-
->  	/* Reset the xcvr interface and turn on heartbeat. */
->  	switch (chip_idx) {
->  	case DC21140:
-
-[Severity: High]
-
-The commit message says this puts "everything the open path touches" in
-place before the device becomes visible. Does that hold for the hardware
-state?
-
-After register_netdev() returns, tulip_init_one() still programs the chip
-in this switch, and then snoozes it:
-
-    /* put the chip in snooze mode until opened */
-    tulip_set_power_state (tp, 0, 1);
-
-Suppose tulip_open() -> tulip_up() runs in the same window this patch
-targets. tulip_up() wakes the chip and starts DMA:
-
-tulip_up() {
-    ...
-    /* Wake the chip from sleep/snooze mode. */
-    tulip_set_power_state (tp, 0, 0);
-    ...
-    iowrite32(tp->csr6 | TxOn, ioaddr + CSR6);
-    ...
-    tulip_start_rxtx(tp);
-    ...
-}
-
-The probe thread then runs this switch. The DC21142 case also covers the
-QEMU 1011:0019 device used for testing:
-
-    case DC21142:
-        if (tp->mii_cnt  ||  tulip_media_cap[dev->if_port] & MediaIsMII) {
-            iowrite32(csr6_mask_defstate, ioaddr + CSR6);
-            iowrite32(0x0000, ioaddr + CSR13);
-            iowrite32(0x0000, ioaddr + CSR14);
-            iowrite32(csr6_mask_hdcap, ioaddr + CSR6);
-        } else
-            t21142_start_nway(dev);
-
-The other cases also write CSR6:
-
-  - MX98713/COMPEX9881 write 0x00000000.
-  - MX98715/MX98725 write 0x01a80000.
-  - LC82C168 rewrites CSR6/CSR12 and resets tp->nway/tp->nwayset.
-
-None of these CSR6 values has the Tx/Rx start bits set. Wouldn't that stop
-Tx/Rx DMA on an interface that is already up?
-
-t21142_start_nway() also rewrites tp->csr6, dev->if_port, tp->nway,
-tp->mediasense, tp->nwayset and tp->lpar without holding tp->lock. Could
-that race with the media timer and the link-change interrupt path, which
-tulip_up() has already started?
-
-The final tulip_set_power_state(tp, 0, 1) then sets CFDD_Snooze in config
-space on HAS_ACPI chips, DC21142/43 among them. That undoes the wake done in
-tulip_up().
-
-The interface would then be IFF_UP, with its queue started and its timer
-armed, while the chip is stopped or snoozed. That would lead to Tx watchdog
-timeouts and no Rx.
-
-Would it be better to move register_netdev() to the end of tulip_init_one(),
-after the xcvr reset switch and the tulip_set_power_state(tp, 0, 1) call?
-That would also cover the drvdata and link_change ordering, so the
-individual lines would not need to be reordered.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212034142.2876402-1-yuanfuxie%40stu.pku.edu.cn
