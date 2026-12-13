@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136815;
-	b=QOo3vvhAmDrcbc0df4aghPD36GC5JUCxzLTizg4BULeKZUfr6sdfx6Z9UROv0Px74Ej8
-	 zz6pUo5Vwe+REeoYkthdgqatUCfoxMLxmeSgOU02tU3ncNKK6rvBr+MPUqh8wAFGsHxzB
-	 Cl8UZTVFCFJTTTt+x4SaCBqw0pecaoxAmKeNSQdgq1rrQAou/LTMkQqSzLcsurLdAJJTV
-	 jheErsRn19smdKyHY353DhWgDU3/DKMe4Ixa/dLlP6nB8mHnxFD5H+owr8y8Q6x2F5yBK
-	 lEpw8WwVeAB5XKUn3wpYqE9BZhZEkVHwRqLTTZBE7wHpWC6LN0uVPnpNN2swsUVo5Fw==
+	t=1797136810;
+	b=Ls44U8RPnnB3YSGFFFeEmcISWYZle6ftgqSp24tNtZT0KaSHqa4fs62dQX5KDYLWrAKv
+	 n80MZ2RlUqEu9l8cmGrmM4tbifZDyV5TRtAYJsKcJV0Bfh43hKyRK6cuaOy9q1B4AoFW/
+	 c7Z9JsOIxFoPCc3BctleFc+R89rqKWNA3MIecy8PkIa4Y6btnklFb0+Sls0nLBYDamknz
+	 Hisiklx5dx09VB49k8+7XImbLaId8NrkTOGj0kuiGP4doW7FP4KmNnfN31r9ibc+dT0wU
+	 EaXsCrO1KJxbSYknx9K2h05BKjzq8rQ4K+FDtw2c6Vr+K63V1/YNZD3Q0CVwlyqD0SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136810;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=tSCZ2TPiJonbSba84Y6sM8Mugkr2q7uJr8JDqikw/+k=;
-	b=4JXKGjXejfk12V1Uvzuzz8lXbZiQBoTAotzj/2ZfdR6xAB6KDquJOqybKx66Y7sumgov
-	 XM8a50ibTln6I5c5xyxpYvRGZJDk2LHNQGS8Jzj7ntP3f/A67JmAAyyebmWqK2KpxA5hf
-	 dvtety9xkNOheQIIaSOnSGm/Z8kl1NA+2JKpX2BoMYMvVUJKROS6QUtiWmu/53tGcwZCY
-	 iCnzOysmkKF7/7cSO3/8rjZEdYQAZGWEC5Skz/Jd8Quc8IdCWQwXlYvo1CYccn9Dav3lc
-	 lwM3oy0k6Prqf/WY3NyO2+wqoDOu1+TsDX6t8A1lbhaappOcKTelTQWPalspIpwWX9g==
+	bh=PPWe0PT+GPzrloAKWwU3B3VR/SofbdSS2LGJe+W9ou0=;
+	b=pHDdA5+Pxw3lE2r8SImgSF6ZpWqE+fz4CDgMP2Nq5Q0RwIOIVpzVoIxxP68D+UKPWq15
+	 8qHbVQb2MfJrbNebkIAClTWGaDiMDvRhdlHUS5TBt3W6Qr/iIzqZD/GsQHbbJRdq5AFpJ
+	 HVbPkNbHw60C0o92d5sAspMz4Isn7qOZmKJb0e2Vq7WD2kf1NN1r+uJ/xoAGFsLDqfJaL
+	 74gG7sDadZBnXeGu1nbLTIZsWlCC1fiFd5Ud3tZUaFXFmc5t354aeNP/X0EyKBQocV/xF
+	 2x0Vs0oBofkVr8znblHIsjXFcoQzQmLLlX42V4jpDoe7giz6KlU3v1cCfHkB0Pkv6Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mO2PB+aZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpqT5hz3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0142E606A68C
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D94606A336;
+	Sun, 13 Dec 2026 04:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mO2PB+aZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40711F01563;
-	Sun, 13 Dec 2026 04:40:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpqT5hz3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264C41F01562;
+	Sun, 13 Dec 2026 04:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797136814;
-	bh=tSCZ2TPiJonbSba84Y6sM8Mugkr2q7uJr8JDqikw/+k=;
+	s=k20260515; t=1797136810;
+	bh=PPWe0PT+GPzrloAKWwU3B3VR/SofbdSS2LGJe+W9ou0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=mO2PB+aZxoo50jaKnkGKIpOvCek6gkQ7fvUF1pEoacbYooRNXxvzfq3I7b8vUb+k8
-	 +huzaRp7aO6ivjvLcInD5cp42O1bE6KxE5ASxnxxLZ1vRfbqmBfy722a3Kf1yxIaBU
-	 VXCtSOKOaF2/Up55V6kCwaU4LB4IrLRDG4nqDptlEU59ukWdbm22C0vJmCs3ENz8tk
-	 B4YKgtIMMEoh5i4cCUlA1pW5dBZIk7ZbcUM9FyK/cvvX/4Az5FSApmoOYyJqrIONod
-	 4wjkgtXqrrLHvPYfPGKt4BIbbIUacd5GWRDjPUJIu0ASMju/5tyxYNgNqNSQ9n6Wf0
-	 Vi/5gWvUn5Nyg==
+	b=SpqT5hz3Mq4+2LTw/eU+2m1bOMPKLKREcIVWxxsCMCSMZCdzU2TdjuGLN01o4l+nT
+	 nPlNs+tfLHwIUuvqzWbedakPcGpG4T5DS+KAcyp0buYAH9W9Z84OyEit1XxBqBe3gx
+	 fx+Nx4UKRhaEXyII4ObbM0rMfAFHLCzLCfPfFsGs66Xkg5ATY7lSMOOK70X1qxGtZE
+	 /nyARB3NoSM68Y4GaueDiDYrN6XiZUAj+aiRJEsIJKGCXgqBOTiTdcah6Jx/1kbFh0
+	 FkpcRollmEcBvSanmLKWPnOD29DgDGS/jV7FqGYLqSJBVGjW/PTmLbTAFPeLpcQIAr
+	 4/dm0/z3fGGcA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C303808236;
-	Sun, 13 Dec 2026 04:40:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9F03808236;
+	Sun, 13 Dec 2026 04:40:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] tcp: make tcp_timewait_state_process() drop
- monitor
- friendly
+Subject: Re: [PATCH net-next v3] igmp: use copy-on-write RCU updates in
+ ip_mc_source()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179713681314.1630761.10672530704466574217.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 04:40:13 +0000
-References: <20261208105508.315881-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261208105508.315881-1-jiayuan.chen@linux.dev>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org
+ <179713680864.1630761.2128088965068259297.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 04:40:08 +0000
+References: <20261209032822.457660-1-18983559317@163.com>
+In-Reply-To: <20261209032822.457660-1-18983559317@163.com>
+To: Binbin Deng <18983559317@163.com>
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  8 Dec 2026 18:55:07 +0800 you wrote:
-> We see unexpected drops on a normal 4-way close:
+On Wed,  9 Dec 2026 11:28:22 +0800 you wrote:
+> ip_mc_sf_allow() reads pmc->sflist under rcu_read_lock() when filtering
+> incoming multicast packets. However, ip_mc_source() modifies the source
+> addresses and count in place while holding RTNL and the socket lock,
+> neither of which excludes these readers. When growing the list, it also
+> publishes the replacement before adding the new source.
 > 
->   # bpftrace -e 'tracepoint:skb:kfree_skb {
->         printf("%s reason=%d\n", ksym(args->location), args->reason); }'
->   tcp_v4_rcv reason=2
-> 
-> 2 is SKB_DROP_REASON_NOT_SPECIFIED.
+> A reader can therefore observe a partially updated source list and accept
+> or drop a packet contrary to the configured filter. This can happen when
+> source membership updates run concurrently with multicast reception.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] tcp: make tcp_timewait_state_process() drop monitor friendly
-    https://git.kernel.org/netdev/net-next/c/d8c69e0fd4e6
+  - [net-next,v3] igmp: use copy-on-write RCU updates in ip_mc_source()
+    https://git.kernel.org/netdev/net-next/c/0376f17f2bfe
 
 You are awesome, thank you!
 -- 
