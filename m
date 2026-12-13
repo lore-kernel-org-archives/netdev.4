@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797167666;
-	b=5AHeq8LJzuVqtfWvU5jKP821fYZOk1aNEkmAjUuxLNyllpYn6bjpp4tfzQTtQs2ySUnK
-	 7LhqhoQ3Qj+aGQ78H5v8GJnloM2ng1ueme5PSwqCP7hEXFqTqg5p+wnHWzt27sRCFE3tu
-	 LNd909f4VICbugVmA5fw1GVoVYmBEdaI2FEbeD0q+Zex7F3fX9N7fT7CidflKz3Y4ec5U
-	 Y+NCMgnEEqxlCHncqy1nOGv6AjmQIxiRVKY9jz1EXHvK1XApCU+iSke9VB8sLN0hzCCpR
-	 RbClO1OS/GNAKQRHIey2MK/N9qrKadNhOBV8QoU29G3uAz6iUidy8nczDVxk1Zu3+BA==
+	t=1797167935;
+	b=zpUXbp89UdirXsNu8ODkW0FSXpH0lhDBDlL2OeGBf+/5hcH5Nra4cyN5eun3QUSWffI3
+	 B2z2gNjzeWZQ9IMneqOLXGpGoPJ4/+luGUbTsvBYaTIwsd/pMHJ6fqHSSW9MxPT465m9C
+	 kqI4eon4GRKq8P++MDoEtPqpdnJY09I9K8XAFbexa+RFuKZZPnI6XZLXCIYuQ30faA0xV
+	 q33KY83vIKQ1QGsLBzitFxKG/ETVUepFQMjnWUOEmWXxkDrF6NDBfk7mVSA4qI5q9u/Jz
+	 L8i4K0IiF5mGjA+ecX7uZkxcadfdPjQO7xUHVO1ua9TTIsj1J7cafpiNzWZAX00pf5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797167666;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=enTjg8rRNBI2qPkgU7pSN1EkV++svTKuKAuawEjg08c=;
-	b=BNLX/2TUSNu0Mt1Ma31ttGYdUBo7Jv4TjvneqEM3pzvGvXR/MjaHJCPDoCbp658iN/14
-	 RgOmT7agc8D4H1hreZJBvBje64yiI+qKN1H50NfOw5l9vtr0FjQhMxS6K/IqSAzJn+xHc
-	 qbLGJNn3UgayONMgESqXSIKzfNX3pGPf5345+Qda0/1hNCehabLHF38ZDGyZtb+c0QK5y
-	 hKzH2TtAajLe7yiFkbAyke2AmS1/ZlsCZIBpXHdQfFH4Xb1DQxPzaCevIBnxVYZzuHzsL
-	 J5kLKQGb1w8qd3fIEQTPADGrEwkiBgcCGirlj3nBPs9pFNR9USeIgjQhnUaEIYrQ+EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797167935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Fm20VPXIinaCg4eMfs3gWHbYAKS+a5n9Gqo6Nce9VEU=;
+	b=0Il6z+YBgSKvOG1EYHY8upE1OtfV9FoTRvsyELt4iAvRGl++xFTiI+gwwj61xzQ+0N4+
+	 rk5i1wm68dELq1h0b94xkvcEEx22bvMxopWGMQpAsaT0yJ01pswgPbwJrJusAjDBfTQwA
+	 n8P5pqqasNd1LZVqkLLbwSHv/NT5JVEH51noLI3azU9ojwROlGVhDfN1XYgEljtcCzjg9
+	 D9PJEi2b9YSxq5GQf+j7rLjTf5MhofAQZFF865EJjVE35EEeDaTXX0XjmKusDIDbadRAB
+	 VaoqaDTOpVbRfQKDS5C04vR4VHqxS2054dkiyl+7AIuHC8VuRuns3NaxEh/PX7/Ff0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+aivRcD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qIR4e9Tu;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513B0606A31D;
-	Sun, 13 Dec 2026 13:14:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D95C606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 13:18:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D95C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+aivRcD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE921F00936;
-	Sun, 13 Dec 2026 13:14:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797167666;
-	bh=enTjg8rRNBI2qPkgU7pSN1EkV++svTKuKAuawEjg08c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=E+aivRcDa7vOUEWGBQAbnsY6veqWVbEmejdXIcdXsMwBVqUEZ9lPiMzmiepMAUOWY
-	 Lxzc+hR3RFVbPT94Z/+rWc7BQ3JZ8kjXGqKeIabEDdvCJjf4XtqhXk81PxordiY8dN
-	 PWmeOFKc1Qf78W7xZS+/FdKVeFAgfpSBu5ohBNX/BGWe+38Xp4m6dM5Ewc63TqjPpV
-	 Bsm/TsNpWjo+MKTbJqnbijtSexRqKfj5RPO0yMi5i26WgFPLYu31eYD7uqGPZ3L45R
-	 YY5ksa/SdArFMXzgDRdHYI18R9NMy9P4/tmgr59gOMLYMb9G2Jcfu6G5a1NJzALDtK
-	 VnnRxxPla3gDg==
-Subject: Re: [PATCH net-next] vsockmon: require CAP_NET_ADMIN in the initial
- user namespace
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, horms@kernel.org, stefanha@redhat.com,
- virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 13:14:24 +0000
-Message-ID: <179716766483.3136.16527577681491845980@kernel.org>
-In-Reply-To: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk>
-References: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qIR4e9Tu
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e8f515955eso1189521b3a.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 05:18:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797167934; x=1797772734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fm20VPXIinaCg4eMfs3gWHbYAKS+a5n9Gqo6Nce9VEU=;
+        b=qIR4e9Tu8doXgXCwANvfxy8nABqXaj3WkfVyQ8ls8GnVi4ws9/vnxFniqIRhUiuS+w
+         Natpfyxl8EfK1e2P/3PR7C3QgaW+5fDEmj4IyLRVt68YNNQ24IH2QVU108iWYpvnpRBB
+         4tJVIX6Kj+0fosj4j5vHGdYtLC2UO1nHfsAsjTZbZBkaaZipPfAqiNoW2cuv5R/NXwPe
+         HbkRB8O5Er4D4nPYRXURCUdfMkk21A3ImTbJ+ZD5gzw7XvShabWJs6ey6HG2hfYongWi
+         R2SdhC2brPHhKiq63miCbusAZWLnxpFD4VXxho6gKjy5uJsO/pYI+gbkkGGZOxQrt9ef
+         MoJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797167934; x=1797772734;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fm20VPXIinaCg4eMfs3gWHbYAKS+a5n9Gqo6Nce9VEU=;
+        b=eJeXGViiAH9slSw4oNb5ST8E/nWdHYZA19u37p/G/Ui3n7+Gt9thlWi9TLRTxaHe8d
+         KCgd7Fi7zCeICIXhJTpmMO8LSR+12RFJ1Z9O+LSy4TR+I/3HVdPS4g+nwkgyc8CnEQ1q
+         JDAP/JLUiKbrxgQhO0HZm0dQ7ZlpbDNzTzW7eIW9ixpkpBhWoRjPIEOCoJZfRC5Ftcxl
+         x8qYGv7uTpDlTrXv9diVnu8wWrOE2ruxXR6WJoGV43uLbdZlNfInNyxOxw3V+QClwpHk
+         6UENerQscvNhBBwhOKQIAPH9fO+iDC9AUw0lWgzY3DvNWGk4RV2S1ZmKBIe6ZvBASrOW
+         FK9g==
+X-Gm-Message-State: AB4q+uHdWv8Rpq74aRh3MnBQVZ5UF93IC6uHeIwDjvgcel8VuoHPl04a
+	AQ3Zm3mvG4iPOVCRP2AwW4y7zrtdjhl/Xe2Oa0jJRgIIPdM3iIyANEAPI1gchDcfEg==
+X-Gm-Gg: AZFdTZfP55iu53xc3djiTqZwoQ3UToXDfi5npx29LmvpLDsF//Q8OKfq6A3B+nFeqBb
+	xUeCxHXCMG0MtrAlCK1wQhh/mfg3SrgR9IG7PFgh9DuaddmN4c7u4nslNC0kh7ouscYtFgD1S1+
+	CksQjuLjuh4e9+WL0yXqTGXTZgLRu1eN38h0mJXLReeSGwbbrLr0iTtlToZMsJiKXg3a+I02rb0
+	nblDMqGw54UGIQhuIJ8V188tgwgeCVcgchrSmiCwXzblYBkA/BEFS6uC0/jHM12AUFYyWWOxXlK
+	EvmT7gs5eiDKunTeTU7b1uy9wsUTo4lhcAzniYlTf4xVsDITGpCIO0ljG8l4asKliSREcaOhRvI
+	BChLalDMXfmA8Ug9bXvdP0/0DiU6AthAfLgquLqULNbkFalEcDQZYhNf3EgauLR7OvzTS4CHh0C
+	ImHyRuYRMS9QBF3db0CY8DBImK+9/CnYI6GZHfAfSvUlTBF/jKldmkeX16yD/rJ84hR+aEZ7HZA
+	namiZyhBiIc9xcDFXnQI76G0/tYbVJNHAxiVfL0WmnHeIbpQ3r4TUqfHE8NVKf7r7mINtKfaCdt
+	xwzrSjAcbsRo18AlTYO0H7BSNZh4C4jQicwMbLazar5YfssXolc+BoYZLHuVp8EPq41+L0znDf5
+	9BiW2xCcqqQoJ1y7bRfusXMlhQt8gruPntGMiYmZY
+X-Received: by 2002:a17:90b:4406:b0:3b4:a63:d55c with SMTP id 98e67ed59e1d1-3b8e067f01amr3201074a91.30.1797167934402;
+        Sun, 13 Dec 2026 05:18:54 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8c6ce177esm10984125a91.13.2026.12.13.05.18.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 05:18:53 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Dinh Nguyen <dinguyen@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
+	Matthew Gerlach <matthew.gerlach@altera.com>
+Subject: [PATCH net-next] net: stmmac: dwmac-socfpga: fix FPGA PTP clock select on Arria 10 and later
+Date: Sun, 13 Dec 2026 20:18:47 +0700
+Message-ID: <20261213131847.1084001-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,218 +106,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Arria 10, Stratix 10, Agilex 7 and Agilex 5, setting
+altr,f2h_ptp_ref_clk on an EMAC node does not switch its PTP reference
+clock to the FPGA: the PHC keeps counting the Clock Manager's clock.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 1
+This was found while developing an FPGA PTP clock design for a Terasic
+DE25-Nano (Agilex 5) using altr,f2h_ptp_ref_clk on gmac0: checking the
+driver against the HPS documentation and reading the System Manager
+registers on the board showed tsn_global (0x40) stayed 0 while bit 8 of
+tsn0 (0x44) was set instead.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Arria 10 and later SoCs, all three EMACs share one PTP clock select:
+ptp_clk_sel (bit 0) of emac_global at 0x40 (tsn_global on Agilex 5),
+rather than Cyclone V's per-EMAC bits. Since commit 40ae25505fe8 ("net:
+stmmac: socfpga: fix phy and ptp_ref setup for Arria10/Stratix10"), the
+driver never writes emac_global, and instead sets bit 8 of the per-EMAC
+register, which on these SoCs is ptp_ref_sel (timestamps from EMAC0).
 
-- [Medium] The commit message says "The only behaviour change is for a
-  vsockmon created from a non-initial user namespace".
-- [Medium] vsockmon_newlink() calls capable(CAP_NET_ADMIN)
-  unconditionally, so it also refuses vsockmon creation from a non-…
-- [Medium] The new check in vsockmon_newlink() uses
-  capable(CAP_NET_ADMIN), which only checks the credentials of current,…
-- [Low] The patch has no Signed-off-by from its author/submitter (James
-  Sawyer); the trailer block ends with the Fixes: tag.
+Set ptp_clk_sel in emac_global for the property while the EMAC is in
+reset, rename the bit 8 mask to
+SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK, and stop setting bit 8 for
+it. Never clear ptp_clk_sel, as it switches all EMACs (the property
+belongs on every enabled EMAC); the clock rate still comes from ptp_ref.
+On Stratix 10, Agilex 7 and Agilex 5, System Manager writes go through
+TF-A, and upstream TF-A refuses access to emac_global/tsn_global (a fix
+for tsn_global on Agilex 5 has been submitted [1]); if the write is
+refused, report an error and continue.
 
---
+Verified on a DE25-Nano with TF-A patched to allow tsn_global [1]. With
+a 50 MHz FPGA clock and a 400 MHz ptp_ref, tsn_global became 1, tsn0
+bit 8 stayed clear, and eth0's PHC ran at 1/8 rate (versus 1x without
+this patch). With an FPGA PLL supplying 400 MHz from the board's 50 MHz
+oscillator, eth0's PHC stayed within 1 ppb of an FPGA counter on that
+oscillator, about 4.2 ppm from the HPS clock.
 
-vsockmon: require CAP_NET_ADMIN in the initial user namespace
+Fixes: 40ae25505fe8 ("net: stmmac: socfpga: fix phy and ptp_ref setup for Arria10/Stratix10")
+Link: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57900 [1]
+Signed-off-by: James Clark <jjc@jclark.com>
+---
+ .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-This patch adds a newlink callback to vsockmon. The callback requires
-CAP_NET_ADMIN in the initial user namespace (via capable()) before it
-registers the device, and vsockmon_setup() now marks every vsockmon
-netns-immutable. The aim is to stop an unprivileged user from capturing
-vsock traffic through a vsockmon created inside their own user namespace.
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+index bd0886058fc1..29092b8ca824 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+@@ -27,7 +27,9 @@
+ #define SYSMGR_EMACGRP_CTRL_PHYSEL_WIDTH 2
+ #define SYSMGR_EMACGRP_CTRL_PHYSEL_MASK 0x00000003
+ #define SYSMGR_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000010
+-#define SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000100
++#define SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK 0x00000100
++#define SYSMGR_GEN10_EMAC_GLOBAL_REG	0x00000040
++#define SYSMGR_GEN10_EMAC_GLOBAL_PTP_CLK_SEL	0x00000001
+ 
+ #define SYSMGR_FPGAGRP_MODULE_REG  0x00000028
+ #define SYSMGR_FPGAGRP_MODULE_EMAC 0x00000004
+@@ -449,6 +451,7 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
+ 	u32 reg_offset = dwmac->reg_offset;
+ 	u32 reg_shift = dwmac->reg_shift;
+ 	u32 ctrl, val, module;
++	bool fpga_intf;
+ 
+ 	if (socfpga_set_phy_mode_common(phymode, &val))
+ 		return -EINVAL;
+@@ -464,22 +467,31 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
+ 	reset_control_assert(dwmac->stmmac_ocp_rst);
+ 	reset_control_assert(dwmac->stmmac_rst);
+ 
++	if (dwmac->f2h_ptp_ref_clk &&
++	    regmap_set_bits(sys_mgr_base_addr, SYSMGR_GEN10_EMAC_GLOBAL_REG,
++			    SYSMGR_GEN10_EMAC_GLOBAL_PTP_CLK_SEL))
++		dev_err(dev, "cannot select the FPGA PTP reference clock\n");
++
+ 	regmap_read(sys_mgr_base_addr, reg_offset, &ctrl);
+ 	ctrl &= ~(SYSMGR_EMACGRP_CTRL_PHYSEL_MASK);
+ 	ctrl |= val;
+ 
+-	if (dwmac->f2h_ptp_ref_clk ||
+-	    phymode == PHY_INTERFACE_MODE_MII ||
++	if (phymode == PHY_INTERFACE_MODE_MII ||
+ 	    phymode == PHY_INTERFACE_MODE_GMII ||
+ 	    phymode == PHY_INTERFACE_MODE_SGMII) {
+-		ctrl |= SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
++		ctrl |= SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK;
++		fpga_intf = true;
++	} else {
++		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_SEL_MASK;
++		fpga_intf = dwmac->f2h_ptp_ref_clk;
++	}
++
++	if (fpga_intf) {
+ 		regmap_read(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
+ 			    &module);
+ 		module |= (SYSMGR_FPGAINTF_EMAC_BIT << reg_shift);
+ 		regmap_write(sys_mgr_base_addr, SYSMGR_FPGAINTF_EMAC_REG,
+ 			     module);
+-	} else {
+-		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
+ 	}
+ 
+ 	regmap_write(sys_mgr_base_addr, reg_offset, ctrl);
 
-> Fixes: 0b2e66448ba2 ("VSOCK: Add vsockmon device")
-
-[Severity: Low]
-The trailer block ends at this Fixes: tag. There is no Signed-off-by
-from the author.
-
-Documentation/process/coding-assistants.rst has the AI agent leave out
-Signed-off-by. It also requires the human submitter to add their own
-Signed-off-by to certify the DCO before submitting.
-
-Could a Signed-off-by be added? Without one, the patch can't be applied
-under submitting-patches.rst.
-
-> diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
-> index 53fb76d574c6e..d7d3754ac3e7a 100644
-> --- a/drivers/net/vsockmon.c
-> +++ b/drivers/net/vsockmon.c
-> @@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
->  
->  	dev->mtu = DEFAULT_MTU;
->  	dev->pcpu_stat_type = NETDEV_PCPU_STAT_LSTATS;
-> +
-> +	/* A tap may only see what its creator was allowed to see; do not
-> +	 * let it be handed to another namespace after creation.
-> +	 */
-> +	dev->netns_immutable = true;
-
-[Severity: Medium]
-The commit message says:
-
-    The only behaviour change is for a vsockmon created from a non-initial
-    user namespace, which now fails with an extack message. Root in the
-    initial user namespace, including privileged containers that share it,
-    is unaffected.
-
-Is that accurate? This line sets netns_immutable on every vsockmon,
-including those created by root in the initial user namespace.
-
-__dev_change_net_namespace() rejects moving such a device whatever the
-caller's privilege:
-
-net/core/dev.c:__dev_change_net_namespace() {
-    ...
-	err = -EINVAL;
-	if (dev->netns_immutable) {
-		NL_SET_ERR_MSG(extack, "The interface netns is immutable");
-		goto out;
-	}
-    ...
-}
-
-So a sequence that used to work for a fully privileged admin now fails
-with -EINVAL:
-
-    ip link add vsockmon0 type vsockmon
-    ip link set vsockmon0 netns X
-
-IFLA_NETNS_IMMUTABLE also starts reporting 1 for these devices. The
-reviewer notes say the move failed in testing, but the commit body does
-not mention it.
-
-Separately, does netns_immutable enforce "cannot be moved into a less
-privileged namespace afterwards"? A privileged user can still create the
-vsockmon directly in any target netns with IFLA_NET_NS_FD or
-IFLA_NET_NS_PID:
-
-rtnl_newlink_create()
-    rtnl_create_link(tgt_net, ...)
-    ops->newlink() -> vsockmon_newlink()
-
-vsockmon_newlink() never looks at the target netns. An unprivileged user
-couldn't move a device out of init_net anyway, so the flag appears to
-block only moves made by privileged users.
-
-> +}
-> +
-> +static int vsockmon_newlink(struct net_device *dev,
-> +			    struct rtnl_newlink_params *params,
-> +			    struct netlink_ext_ack *extack)
-> +{
-> +	/* vsock taps receive packets from every network namespace that can
-> +	 * reach the sender, and on kernels or configurations without vsock
-> +	 * namespace isolation that is all of them. Namespace-local
-> +	 * CAP_NET_ADMIN, which any user gets from a user namespace, must
-> +	 * not be enough to watch other namespaces' traffic.
-> +	 */
-> +	if (!capable(CAP_NET_ADMIN)) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace");
-> +		return -EPERM;
-> +	}
-
-[Severity: Medium]
-Should this check depend on the vsock mode of dev_net(dev)?
-
-As written, vsockmon_newlink() refuses creation from a non-initial user
-namespace even when the target netns is in vsock local mode. The commit
-message itself says 2388bb763e32 already protects local-mode namespaces.
-
-__vsock_deliver_tap() only delivers to a tap that passes the mode check:
-
-net/vmw_vsock/af_vsock_tap.c:__vsock_deliver_tap() {
-    ...
-	list_for_each_entry_rcu(tmp, &vsock_tap_all, list) {
-		if (!vsock_net_check_mode(dev_net(tmp->dev), net))
-			continue;
-    ...
-}
-
-vsock_net_check_mode() allows delivery across namespaces only when both
-are in global mode:
-
-include/net/af_vsock.h:vsock_net_check_mode() {
-    ...
-	if (net_eq(ns0, ns1))
-		return true;
-    ...
-	return mode0 == VSOCK_NET_MODE_GLOBAL && mode0 == mode1;
-}
-
-The header comment in af_vsock.c says a netns's mode is fixed at creation,
-and a local namespace can't set child_ns_mode to global. A vsockmon in a
-local-mode netns therefore only sees that netns's own traffic.
-
-With this patch, suppose the init_net admin sets child_ns_mode=local. An
-unprivileged user then runs "unshare -Urn" followed by "ip link add type
-vsockmon", and vsockmon_newlink() returns -EPERM.
-
-The mode can't change and the device is now netns-immutable. Would it be
-enough to require capable() only when vsock_net_mode(dev_net(dev)) ==
-VSOCK_NET_MODE_GLOBAL? That would close the hole and still allow
-vsockmon in local-mode namespaces.
-
-[Severity: Medium]
-Does capable() here cover whoever opened the rtnetlink socket?
-
-capable() checks only the credentials of current, which is the task
-writing the RTM_NEWLINK message. On this path, the only check on the
-socket opener is in rtnetlink_rcv_msg():
-
-net/core/rtnetlink.c:rtnetlink_rcv_msg() {
-    ...
-	if (kind != RTNL_KIND_GET && !netlink_net_capable(skb, CAP_NET_ADMIN))
-		return -EPERM;
-    ...
-}
-
-That checks the opener against the user namespace that owns the socket's
-netns. A user who created their own user namespace passes it.
-
-Here is one possible sequence:
-
-1. An unprivileged user runs "unshare -Urn" and opens a NETLINK_ROUTE
-   socket in the new netns.
-
-2. They pass the fd to a process with init-userns CAP_NET_ADMIN, for
-   example via SCM_RIGHTS or as the stdout or stderr of a setuid program.
-
-3. That process writes an attacker-controlled RTM_NEWLINK kind=vsockmon
-   message to the fd.
-
-Both checks pass, and register_netdevice() creates the vsockmon directly
-in the attacker's netns. netns_immutable doesn't help, because the device
-is never moved.
-
-The rtnetlink core uses netlink_net_capable() and netlink_ns_capable()
-with the skb for its own checks, so that both the opener and the writer
-are covered (the CVE-2014-0181 fix).
-
-struct rtnl_newlink_params doesn't carry the skb, so the driver can't
-call netlink_capable() itself. Would this need a check in the core
-instead? For example, rtnl_newlink() could test an rtnl_link_ops flag
-and call netlink_capable(skb, CAP_NET_ADMIN).
-
-macvlan_common_newlink() already uses capable() this way for
-bc_queue_len, so there is precedent. This sequence also needs a
-privileged process that will write attacker-supplied data to an
-attacker-supplied fd. Still, the stated goal of this patch is that only
-init-userns CAP_NET_ADMIN can create a tap.
-
-[ ... ]
-
+base-commit: 82560a7ce5dd73a01856b11124e81fd868e7bf54
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-vsockmon-init-cap-v1-1-42571eebe844%40jamessawyer.co.uk
+2.56.1
+
