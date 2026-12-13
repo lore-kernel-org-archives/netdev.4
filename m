@@ -1,75 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797125749;
-	b=IeG9IgcyUCJPQ9WSgVY0cbMP+MenhQrbIuIiHOfvMBBEpAc4nbVjUjH+75+kGLUYHS8s
-	 EHQMTOLyuHDanX7+8TomfBwevt19OED452UlojDBDuEQV4Ma3TK1t2Sp8gTYvRIBQ2MV6
-	 wn7yPn7Ivxd1NyZHLuyhHZ86mxirwzf7Vk3dm+29o3xaSPigZRIHGp6zxXqkeyszmVJZa
-	 ALZ0r26LNNZ5hwtwRx76rkOKkgG7YSMSgORAeNxqI9w6hX/Z/PxTWhTcVNqE/UWKYiCHU
-	 f+HOKGyBgP6tnvRlBfa45qnM6k5KuXdEyKhD9MLoS8y/zFeI7PWQ1kWvYwhMQw0lZXQ==
+	t=1797126531;
+	b=cX+965UbYCor1RbCRfa7q36nWZATbA+A8sKVkH3FrEEUqb3kA4Umow/vhRWbDjOXFeZM
+	 6K7klgMw+s6j28YmscUlam2D+k8Uu3Wf9WsHXRNIHVuPxbv1FYoUPyclLHYLvXb/9scbk
+	 CFCSyOUK3E1enWbjUp8VEsYSL0WEnHfecdTx9zuZTXPQaWs93ovEAKEa3x8B8LHwVZlH8
+	 DUlnbMDttRHkFFW5bv5led3jAT+Ty+FySzEJ42sNCSILE8KCnP3JhPhJvdIul+E1moFfh
+	 voM6JGHYRbJDbK28+8P0MEZ0S1TB9cN10IHINMdVvsvJJwcV/rN4NBznzu6l2WHB+xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797125749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
-	b=PdVpkdgNmkdU6pGhO5/+DhfqvWi7SnDr5tFsqYRmnnPIZqTC2+kW7nyqwK+Woad/Gfbg
-	 92hSD1TqcZTs7Im3nIbqGUBScv9M8qEXUne8JrLLbckfzn42YiQobGeWw2ksXFbgXzNgV
-	 f09IkP/pvP/UhSDxwNxxe2ZY4RDIDQHAgKOqW2tUhLTy2RSFv4kfKHfbO6KIpkcOr2asI
-	 j7wZAaEfyeWPoxVJ069ish4fWca9vBKaTDFcAuOetSxeP5Cf6LuPoZBvkIFCeWLCb/cfu
-	 hBxg/UGYTOp2cstmW5toze8q2EKSDJDLNJ3G9nPtiEBmJUf/mIs3yoxqDUszq3mLeZw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nT0QbpVi8qVln10VKzS0Y0hA3Xc6g9hihJ3Leab147s=;
+	b=f7YYb9HMIZ8TTRaDYLRohuJo6ecLRtAUIrjwnFnE5mwS7Z0BaiVG6vdugBLzHPRsEklr
+	 LuWaj13tT7F2f3M4S//cNHGAvUc0rP9YOuMmnAI7uPjgN1nJ0vbmXcUmFe82YYS2+SY1F
+	 LAVjZof13+wiN9esT2ROYFOo35jHbCIq1tdN3bu8GLwSScUA/qAcl7bCYUgGj/99JlFc0
+	 KAECMHqFrF8E9cKOfwL1MKrpCpYbDPmrZ3VxjoWT+R1JJCEAsnFN6M5yKKZ1KFZat1dDc
+	 xwJaEpXbtSR0Wf9Lah1zRCdEfTTI57B6ModEevDW9T6u78HmYbPA57VGogTqkUlM1TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ks5eScxU;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcWd7tfh;
+	arc=none smtp.remote-ip=74.125.229.4
+Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE67606A31A
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FE67606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515A5606A31A
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 515A5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ks5eScxU
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-448d51840c4so943062fac.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:35:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcWd7tfh
+Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so647785eec.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 17:48:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797125748; x=1797730548; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797126530; x=1797731330; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
-        b=ks5eScxUlpulZezsAMM3DolryENOuGk6DpmAbjKpp3cMiGNjSWP9XSa+S5CHisyqFS
-         L0zZZTbsCslyejTApXYgGR1IWPqczSPhhFqIVhCgkgSu9YIfmMkCyQvE0kec20PPqcNj
-         ny9L2/qzajf1kcArKgS6DbQrFwY7lVPwFrlYPPCkt35XqPAeY9gWBjY9sNylejRs3q/P
-         I0DtqNU0sUpuAHBCO9zCYesgRuJtO7AFAi/myXYmdgULVJn07gcoqi6vPHVDvx1n45Ec
-         HixclMl63QMTd8PcSn8S3b2WQalVTpm724f8Cp0hFz9t/Zpbu0w1SypeFc9gxelERv+8
-         2eOQ==
+        bh=nT0QbpVi8qVln10VKzS0Y0hA3Xc6g9hihJ3Leab147s=;
+        b=gcWd7tfhj6aNhBAT97jOI5NX4APtNdUlk1/iqYSaDAvbHjNGhypqSKtyyqxKZtgEnH
+         8v5D7U5onNRfM0kCS05X+mptNiptLW9aLPcHN9s3OET+EpMV/nfB6bAx9s08b88d3qsW
+         OxbUgVdeT0A7aL+JXGgtKRM5cLtadp8lYA5fOZF8jNxr6b/UHe1Sq/VckXxZriF1t4o1
+         TyqHvpwA+TsxhOG9tNgW4x+nft3D1e9ZC/T0P57DvSBdFQjrSJxg8ZVVH+KdhPCC4HbS
+         sAvtN+jlk4QOobBdc5WFz1ldNesbmRLUTyde5IWoraF7WU81DmTEpNtcbMjWzx7LKq/N
+         x9ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797125748; x=1797730548;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797126530; x=1797731330;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
-        b=IeBpJj5iRXPlVqdCX8jVDSdxNABuPMm4AwhuZy5Ao36iVoi7hkP3R163CskBqsuE0Z
-         df9uaJs2UrBtoaQaVHo3TGU3mVPcEQ3vsbmazotXiw33k8rxaM9YMoU2//DuDsL/foAA
-         OpTjmmTCwwDsPeGPWFwA61wwfz4HFk3jA7Mb/BTGCRXZ6HhlyLOjnlxso+GVC78HMmHV
-         W7M9/uqrIJTpzN2fBn5p09tC3/IL6+WnAy/FiwS2F+x6vBHsbQlV6lheIujQ9gLTQ8X3
-         XyCC14252RrXkGgeT2VB/z2+RD8uDMBrimXXEF8qwnzHh9ElXEMDbZUb4pvbVJBFnqoA
-         dBvw==
-X-Forwarded-Encrypted: i=1; AL+hErH+pSu2n6C7AsJuQEQKupxzH1cHxR82UWv/kK0EzpDuXpS+nUplrSmKbS4s0AnYoVwILTfJ16c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9k3YabWMIS1MdBnD/joJ3KjQRgsm06hPjK114StkKgZ5x1W/z0
-	V2I/UZ7ds8NSkG6G6cCW8oAGR9mbg9LNvYI14zdIkTwvbqi4FWx9Cd3S3mEJ9HRL6ak1JmCXpaG
-	oGbyrZln1RCAjOkUXQSu25dG/zd8QOA==
-X-Received: from jabms3-n1.prod.google.com ([2002:a05:6638:e043:10b0:624:3ec6:d2f2])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:3203:b0:572:61c7:bee2 with SMTP id 5614622812f47-57fed871c87mr3043435b6e.1.1797125748156;
- Sat, 12 Dec 2026 17:35:48 -0800 (PST)
-Date: Sun, 13 Dec 2026 01:35:44 +0000
-In-Reply-To: <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
+        bh=nT0QbpVi8qVln10VKzS0Y0hA3Xc6g9hihJ3Leab147s=;
+        b=quaKxpHokCBAAVkCp3Cpr+cmPCzFkXPWpd43QJCpJz3FFrk5AIDli2APWVTRs/cnt0
+         aXivlaZ04habXziqBqkm91vIgiWYmuPFgDq/P/2bNGs9OnFFNjnxXmElUcB0/Egzi7oA
+         vyT7K7ssLq/5lFFN5YZjWGUermduj36vr9Nw+eGwU26XyciFiyDLu2cJaSI0e1PvxlJf
+         0DSuBMUJ5iXTpPwU1sjU+GRtIhFrJj239pFkL3925F2hngwQm8CydmPEfcHeBG32AASv
+         GVsgnUZknmCSsjfC6Zqc7Qrf3JVYVsUDabo/PYp5SMiBj7e9ceeK4/zwVw+fhgQfU8ew
+         hFIA==
+X-Forwarded-Encrypted: i=1; AL+hErGCTwHpRk6R7Mh9ITeTPyE3VcwiMgZKF1pq8+oauc840+B27+/MnapmqMDQdIsdLBrngHrO90M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFv3G3OXS4l5o5YYdVgtjTSd07oSiA5Nm3eZxyAIZG65zvQlJr3
+	LSJ3iRvmLxoT4OeQ63WV81q3KnffWJyQLZGb56AaPNGfMsVZu9yyv9iT
+X-Gm-Gg: AZFdTZfuWlsbNZUJQ9DLaw5GafkmBK1e5F7vQF/li/vjJLWk0bioW/z8hslmJnPIsHi
+	6ZtgSARhXgJi42vQIu13petGXx92cQS5NlIlDj0C0hSTwD0fvymZF08g4G14JhLOLzWOdv2o33C
+	6nxZDy3jgXWKH930+ipEPD8aUSHXqwdX8dNfrePY27hdSz63MzAYlNrKBd6zgI7ilypgoS90nq8
+	c54rJI7oIrqQU7HmK6lxFrU5FhyRrfRzSDhtag+VFIb6+FObxp6Na9nqY02CoybV+tqC2j2o8hm
+	aH+ZNB3oEfS80t8l80bGnuAQagqL3VhEFMMhAAwOVj1xNNL7nPZLezNEdhOgVkljE5K+vKRK7QQ
+	LCS7xo9ndWKaN0E/9QTJowZbQrm5BQY7gz0GETGVCk7u6vNJmC+pr/+8xz0sGvf2B+MZtR9chG5
+	ls5tJ5l4OwvxDoRPnnuLIVzFyzw0n7vx2/Ok4+lITLymzzzfdmE3YqvV+xaEEMMCxW75ARB/FxE
+	Q0meUqThfzTswmPIjpQqJqKSI43zIMFtdL7J6oeQiXidrlJBKPa+z9VVtxpvafygJoCMnT/RgYU
+	uiMQ3oUH4pkFcnWoYc/cUkZir39bQq/wKq26s57GY++TqZ49gEfL4SGbT2Til+bQSreHywsRz2g
+	HAIn95a8Q8sglgH3BquZ7M1M4A945gVX9A+m8kTj2zCnIpVV++g9XsEov0ui0kjaydZYk7uP86a
+	W4qd2cE30hwFU=
+X-Received: by 2002:a05:7300:6ca7:b0:386:a70b:75dc with SMTP id 5a478bee46e88-389fc92113bmr2357427eec.11.1797126530289;
+        Sat, 12 Dec 2026 17:48:50 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f772f97asm14105695eec.28.2026.12.12.17.48.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 17:48:50 -0800 (PST)
+Message-ID: <949713dc-1f96-4992-9db2-c89e6d756911@gmail.com>
+Date: Sat, 12 Dec 2026 17:48:49 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,57 +93,32 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208002704.2542659-1-samagazaryan@google.com>
- <20261208002704.2542659-2-samagazaryan@google.com> <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261213013545.3361716-1-samagazaryan@google.com>
-Subject: Re: [PATCH v6 1/4] i3c: use actual_len for read transfers
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Sam Agazaryan <samagazaryan@google.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
-	Frank Li <Frank.Li@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andy Shevchenko <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
-	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Jorge Marques <jorge.marques@analog.com>, 
-	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: atlantic: receive dies after RX buffer allocation failures
+To: =?UTF-8?Q?Timoth=C3=A9e_Girard?= <contact@kohiblock.com>,
+ Sukhdeep Singh <sukhdeeps@marvell.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Tim Richardson <tim@growthpath.com.au>, netdev@vger.kernel.org
+References: <atlantic-rx-report.1796871468.contact@kohiblock.com>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <atlantic-rx-report.1796871468.contact@kohiblock.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 04:51:50PM +0000, Frank Li wrote:
-> On Tue, Dec 08, 2026 at 12:27:01AM +0000, Sam Agazaryan wrote:
-> > - * @actual_len: actual length in bytes are transferred by the controller
-> > + * @actual_len: number of bytes received on a read, valid only if the
-> > + *		transfer succeeded. Set by the controller driver and clamped
-> > + *		to @len by the core; 0 for a write
->
-> 0 for write is not what expected, suppose it should be the same as len for
-> SDR. after support HDR, some target may reject some data, which may less
-> than len.
+Hi, Timothée,
 
-Makes sense. In v7 the core will set actual_len to len for a write
-before calling the controller driver, so a write that succeeds
-reports len unless the driver lowers it because the target accepted
-less. Reads still start at 0 and are set by the driver, and the core
-still clamps actual_len to len and zeroes it on error.
+On 12/11/26 12:29, Timothée Girard wrote:
+> The steps to reproduce are not in this message: security-bugs.rst asks
+> never to share publicly the reproducer of a bug found with AI
+> assistance. The injection change and the steps to reproduce go to the
+> driver maintainer in a separate message; other maintainers can ask me
+> privately for them and for the full test script.
 
-svc writes 0 back to actual_len for writes today, so v7 will make it
-copy actual_len back only for reads.
+I think this only applies to security bugs. Feel free to share them.
 
-I'd also like I3C_IOC_XFER to return actual_len for writes, not just
-reads, so userspace sees a short HDR write once a controller can
-report one. Does that all match what you had in mind?
-
-Thanks,
-Sam
+Ethan
