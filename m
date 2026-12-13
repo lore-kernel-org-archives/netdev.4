@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797172833;
-	b=GmDPBbWeDANjdwnUhB8GNnVfk31AQl00fvUOIRZNlmaanmEwUALEZoZAjncmf9zZJRqZ
-	 CxjTQnpcfgQz0P3H3kWp2+b03JPsA1xVlxaRqwCnPelZ0lp6MGzjAOzYeU0z9APC8vbUv
-	 vFgECoBlVVN94+Z9ewXyha/6FnFMQwGF6VMuy9/QNGsuJaIifnVh1uTLgyXLnHcVVg3nq
-	 9ZA4mNyddcjnOfuC8VGs0xHWVk8+z5bKH1+lMyViGzL68N05xdiBOjyqTokss44bTCAKo
-	 XEdtQnlrYA1xURprnMW9mMM3AxQnksyMNhRpUmXvmLs911vsTnWf3FQX2WtbZnGQhfg==
+	t=1797172947;
+	b=LegbAC+JNkqvYwOgpwnCc+bRotiK5NBSwJewwEiZh4wxj2K7+DQmJOmLQYLSs/zAMlk6
+	 Fw/0eob3TTuI/8R6tLo7LEwqdQa7vcwW/jH0YBnaa4RtGVIfU+jr7Yu6DV5WFbAI2u1qE
+	 fYDVgaGemWFrMABifYEEcNGUB8KcNmHoyKCqL9ityOrjk1p2zkqriTPZljT60w1mHrYeQ
+	 KuO2/s/7e2AW/JeBrKAPTDHxGTpB91E/GKL3T99Jl5+GrQa/vhnTUudIXGu2H/miktqog
+	 tl6aN8szBBIXg2PkTjUdhPUjlocGpgakxkqQPkADjRUmwR96+1ZpzEh/q65NBMTp6iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797172833;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=BJZk1HoKw5phE4joR3yB5OCWNcTHge2SJT53OAp2e4k=;
-	b=OtO10Fh+EauuXyc3Ohenf2R+XB0Q6vX+P3H/RtQ2rf6TaK/LSHnDuGEty8vMdp5GEG4D
-	 T7UDc+hk6Mg3opdtfHQ/zZnqSU/yYotIeEOax6pOCEHoZIRmvH8iFOFJMC5Ibw6OSzlmO
-	 dcOz2gE5B+PNxrfY6i3vxP4WSEKOWci9D6fksZH7toioVhTPcxkqlW0mI0GbEuD2Qzmhi
-	 rGWQJnmb7/1Y+a3fONK0hmiFGoAJoq5EnLN3jEl38p7J+jRVQs2+zbDnBQjTwhX8sszYf
-	 mgdZHVBD1Anjvdibu63ChPmvcU91xF3afg4N/CGD9EAJklAZbDa221T+iKPHclHyKVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172947;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XlSwqBNBLzUitdmdjW2D1Bw+Gmfkfec/9ye7x4GOmZg=;
+	b=E5lWwnA8iUM4+nH9K4Ie4yiN5iskoXQj6ZPImwkGUWp+T0wd9NMS1K2iCzqf3F/FI060
+	 y8zh4VX9/d99xQ05pYx0sPXxWhDTdqq5KdUfMXzwCAK/OFdIPfYbQV5+weXHS34uRtN1I
+	 IS8gF+hcY5uWIpy6QUFDJdrX3Z46wgeb00r0hg0Xqqs5mF30phQcgp6/S+2wKN90J/pK4
+	 4jEn2vUdz8SY/PAOAuDMTuBVvJN1aYNfBC6gXT0hvIfvTXXi/OtNWQlPYj5N+SAEJF7Xm
+	 jEZSPV6AnJFZ9/Km/kLjyphp4TG1hv7AuNcDJK0mrJtNH9WgtvQkcBzHEy5UpVG14QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KIjJ9sCe;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUnLtLQA;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028E9606A31D;
-	Sun, 13 Dec 2026 14:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA703606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 14:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA703606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=KIjJ9sCe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=BJZk1HoKw5phE4joR3yB5OCWNcTHge2SJT53OAp2e4k=; b=KIjJ9sCeU5jh/8ir1LFssjd8Ve
-	7n5qP0ZFLK/DSAz189YoLqQZOmHgbJ2WyJcf59/Hh7AiMLv93fQDXfsz74uUorszzAU/O0pUCpCOU
-	z4V5N8LHIwFQ9KlkBrcyk19XGGGe3EEHZIkUGXE0ws9qsFH8At6BohkkZb6o+ERJfKMU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xckkX-004vxk-36; Sun, 13 Dec 2026 15:40:29 +0100
-Date: Sun, 13 Dec 2026 15:40:29 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org, kuba@kernel.org, bhelgaas@google.com,
-	robin.murphy@arm.com, saeedm@nvidia.com, leonro@nvidia.com,
-	tariqt@nvidia.com, mbloch@nvidia.com
-Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-Message-ID: <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
- <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
- <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
- <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUnLtLQA
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so21517575e9.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 06:42:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797172945; x=1797777745; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XlSwqBNBLzUitdmdjW2D1Bw+Gmfkfec/9ye7x4GOmZg=;
+        b=xUnLtLQAVQ+DW7f2UEUAnqnoE1A7kfyjMkze+OhHn8dj7jW2ns+AlL3mM2/MbJTGT3
+         mZXiM2Fic/EVsdZbK58capaLelncjedsQTor1em9g6X5cCsotCvILyhJBywyV5DzdJYe
+         ye42eoN9iWYGgUnzEf3e1KKeUeH7HrIheg68jOxfzQ/iz8DQJDJEGfMgxVfGgR/1lQD3
+         1bQS7bzV12pmzqcVz8ITtiQP0G8dOR3rEameSPLEbAdrQI8M5rB54//mYsvTh99NFoxF
+         WIcGjdClMBN7kk7Z3jP8BcpZh3ZiEkIqVNGorSZjiDQ5n+PrMIZD3mvqnDU53L+sItlY
+         W4wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797172945; x=1797777745;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XlSwqBNBLzUitdmdjW2D1Bw+Gmfkfec/9ye7x4GOmZg=;
+        b=aWMUxWgF+3rTsNO3bJXM58LFPsuffGH51Ls1g+shtc4/8JFejszmTLHb0DnWzmz/OS
+         LEeiSJKlRdI8DnbZ6Qm2p9LCHzCY5nXRIiPj9nw9P5ng/Zv1fUGORstTgi8EFA3xjYkK
+         RQ4dP9bPBxQzW5KRXvgb0/4G0Q2/qn/SnvggOiKJQ65sGBBP7IQTweh8twopXTDRKj0G
+         iUnyCw2ODC6CxK2+knje/fyzc6aZdOpckFp/wBNEC5ubIgm4H/PjrpLWMeYx109t5wvm
+         yMSpkc/2owRCm8YyKTqAR3+Wo1muqOqj8Pd+kgdMkteKkUjBIz9/W9dSLGzDDLzxCK7A
+         AnNQ==
+X-Forwarded-Encrypted: i=1; AL+hErH6r3Pvq2rq3lZUs5wNIgZWUORot7DwWkaABBavriCLpYIQeJypj7m6fUoayyARJYoGaeri6d4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MX2kvN5SA8tuwwrj2swgPttqQg7L5GHU1RD83VOlISGEgeUnV
+	DBMcG6FGQWJc9qUBTYDgfjcq2bAqvyNXWs1bpp1pfHgFbKuXtTb+Qk8O
+X-Gm-Gg: AZFdTZf1QNdSwN9nXOeAJi0RznAN9F5N20CVwaGQwTdTa1RIBcImc6ZR153L0u4c9uK
+	4rdwm/Sa5d9J31Nb2hMoD3BJeHc+5oa2xv+a9sOciM1rx5LijBIsjkAqrWBXgw47seccOkiWxc8
+	sjmlM4SdrMCX/aUgw7C9bWkzTJQjHJP1XU11XSJ1o5GTNAoBhs30XRGsmZhJL1V6wDxFqVPkYDN
+	G9tV7t0WIF6lvtdhfduEWd+DhOR6FbnzzkOnxIrcr6+311MsPSyiqOXe4tUFCTMLmJPokBQCXrE
+	mb87TJZrT6dsCHpAhBQZNqdehaGx7O121/mU4xPemVgS/qytDiaS1VcAAEen4DzQJ0L8jf6CkU3
+	M0KM+CVFjKHYJRcOg2OcWE7IgPrfuBjtmfjrsAs/VSRqFAS/Ci3+1cCE1uvkkt4nGfzayylXtno
+	eYhWrXvx/EBVhzMSuunJ+Iy6iyixWzPBlKuxxZ/pbIvRB1KU6z8Kfnp7YBFhLbi18/KdYnBV4qi
+	LWmOwYIA7aog0aGmAq0Edv0RQsJNcKqTph4vs3Fbo/GvfFAKwdkYOcuplwY2Bifth0y4XKcsVzH
+	jBVba+xDfP9wMmYj6jzx69e3Xd5Kgd64dgwUFlu2nxJrMlq5QkSPKULbfyTWAjYZfg==
+X-Received: by 2002:a05:600c:a5a6:b0:4bb:643e:3b8a with SMTP id 5b1f17b1804b1-4bc31993405mr67922795e9.17.1797172944969;
+        Sun, 13 Dec 2026 06:42:24 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d82f1a9sm3859182f8f.59.2026.12.13.06.42.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 06:42:24 -0800 (PST)
+Date: Sun, 13 Dec 2026 14:42:23 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: 163wangjack@gmail.com, netdev@vger.kernel.org,
+ andriy.shevchenko@linux.intel.com, davem@davemloft.net,
+ edumazet@google.com, esalomatkina@ispras.ru, horms@kernel.org,
+ jesus.sanchez-palencia@intel.com, jhs@mojatatu.com, jiri@resnulli.us,
+ kuba@kernel.org, linux-kernel@vger.kernel.org, pabeni@redhat.com,
+ victor@mojatatu.com, vinicius.gomes@intel.com
+Subject: Re: [PATCH net v6 1/2] net/sched: cbs: use signed 64-bit math for
+ BYTES_PER_KBIT conversions
+Message-ID: <20261213144223.35f68547@pumpkin>
+In-Reply-To: <179716596537.3136.4026353927045629898@kernel.org>
+References: <20261209121301.66308-2-163wangjack@gmail.com>
+	<179716596537.3136.4026353927045629898@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,31 +104,169 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> Agree that the set is narrow. The goal is to improve security
-> of NICs that are facing the internet or facing the untrusted workloads.
-> bpf_nic may or may nor help security of usb-ethernet things.
-> I didn't investigate.
+On Sun, 13 Dec 2026 12:46:05 +0000
+netdev-bot+sashiko@kernel.org wrote:
 
-I don't know data centres too well, but i expect those have enterprise
-grade firewalls protecting them, and a BOFH maintaining those
-firewalls.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 0 (1)
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>=20
+> - [Medium] This patch does not finish making software CBS correct on
+>   ILP32.
+>=20
+> Pre-existing issues:
+> - [High] cbs_change() in net/sched/sch_cbs.c (lines 406-409) stores the
+>   user-supplied idleslope, sendslope, locredit and hicredit from=E2=80=A6
+> - [Low] After this patch alone, cbs_change() writes the s64 fields
+>   q->idleslope and q->sendslope with WRITE_ONCE() under RTNL only.
+>=20
+> --
+>=20
+> net/sched: cbs: use signed 64-bit math for BYTES_PER_KBIT conversions
+>=20
+> This patch casts speed in cbs_set_port_rate(), and qopt->idleslope and
+> qopt->sendslope in cbs_change(), to s64. That makes the BYTES_PER_KBIT
+> multiplications use signed 64-bit arithmetic on ILP32. Before this, on
+> 32-bit kernels negative sendslope values turned positive and large
+> idleslope and port_rate values overflowed.
+>=20
+> > diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
+> > index 1c93469c56e3d..9ef31ecdaa058 100644
+> > --- a/net/sched/sch_cbs.c
+> > +++ b/net/sched/sch_cbs.c
+> > @@ -335,7 +335,7 @@ static void cbs_set_port_rate(struct net_device *de=
+v, struct cbs_sched_data *q)
+> >  		speed =3D ecmd.base.speed;
+> > =20
+> >  skip:
+> > -	port_rate =3D speed * 1000 * BYTES_PER_KBIT;
+> > +	port_rate =3D (s64)speed * 1000 * BYTES_PER_KBIT; =20
+>=20
+> [Severity: Medium]
+> The commit message says the 32-bit math breaks software CBS on ILP32. It
+> also says the fix was verified on i386. Is the software path fully fixed,
+> though?
+>=20
+> cbs_dequeue_soft() still computes the transmit time estimate with a narrow
+> multiply:
+>=20
+> net/sched/sch_cbs.c:cbs_dequeue_soft() {
+>     ...
+> 	int len;
+>     ...
+> 	else
+> 		q->last =3D now + div64_s64(len * NSEC_PER_SEC,
+> 					  atomic64_read(&q->port_rate));
+>     ...
+> }
+>=20
+> len is an int and NSEC_PER_SEC is 1000000000L. On ILP32 this is a 32-bit
+> signed multiply, and it wraps for len >=3D 3 before div64_s64() sees it.
 
-End systems, devices in SOHO, homes etc, are much more at risk, with
-maybe just NAT protecting them, not much more, from whatever is going
-on on the Internet.
+NSEC_PER_SEC probably ought to be 64bit (aka LL).
+Pretty much every use is going to involve a 64bit value.
 
-The point is, you need to show the framework is not specific to one
-class of device. A USB-dongle would show that message passing
-transports including I2C, SPI, etc are possible. These are seen in
-automotive networking. stmmac is probably the most used ethernet
-driver, since it is used in so many different embedded system, and
-embedded system outnumber data centre devices.
+David
 
-	 Andrew
+>=20
+> At 1 Gb/s with len =3D 1500, the product wraps to 1,056,413,696. That puts
+> q->last about 8 ns after now instead of 12,000 ns. For small packets such
+> as len =3D 64, the product goes negative and q->last lands before now.
+>=20
+> q->last is used for the "previous packet is still being sent" check. It is
+> also where idle credit accrual starts (now - q->last). So idleslope credi=
+ts
+> would accrue during transmission, and the class would get more bandwidth
+> than configured.
+>=20
+> Is (s64)len * NSEC_PER_SEC needed here too, to match the casts in this
+> patch? The follow-up patch "net/sched: cbs: use atomic64_t for idleslope
+> and sendslope" does not touch this line.
+>=20
+> [ ... ]
+>=20
+> > @@ -405,8 +405,8 @@ static int cbs_change(struct Qdisc *sch, struct nla=
+ttr *opt,
+> >  	/* Everything went OK, save the parameters used. */
+> >  	WRITE_ONCE(q->hicredit, qopt->hicredit);
+> >  	WRITE_ONCE(q->locredit, qopt->locredit);
+> > -	WRITE_ONCE(q->idleslope, qopt->idleslope * BYTES_PER_KBIT);
+> > -	WRITE_ONCE(q->sendslope, qopt->sendslope * BYTES_PER_KBIT);
+> > +	WRITE_ONCE(q->idleslope, (s64)qopt->idleslope * BYTES_PER_KBIT);
+> > +	WRITE_ONCE(q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT); =20
+>=20
+> [Severity: High]
+> This is a pre-existing issue, but cbs_change() stores the user-supplied
+> idleslope, sendslope, hicredit and locredit from TCA_CBS_PARMS without any
+> sign or range check. cbs_policy only checks the attribute length.
+>=20
+> Take idleslope =3D=3D 0 with a negative sendslope and a negative locredit=
+. The
+> first dequeue makes q->credits negative. On the next dequeue,
+> delay_from_credits() returns S64_MAX:
+>=20
+> net/sched/sch_cbs.c:delay_from_credits() {
+> 	if (unlikely(slope =3D=3D 0))
+> 		return S64_MAX;
+>     ...
+> }
+>=20
+> cbs_dequeue_soft() then does:
+>=20
+> 	qdisc_watchdog_schedule_ns(&q->watchdog, now + delay);
+>=20
+> now + S64_MAX wraps negative. qdisc_watchdog_schedule_range_ns() arms an
+> absolute hrtimer with that expiry and does not check whether it is in the
+> past. The timer then fires immediately and the cycle repeats:
+>=20
+> qdisc_watchdog()
+>   __netif_schedule()
+> ...
+> net_tx_action()
+>   qdisc_run()
+>     ...
+>       cbs_dequeue_soft()
+>         qdisc_watchdog_schedule_ns(&q->watchdog, now + delay) /* past */
+>=20
+> Can this loop forever and pin a CPU? A negative idleslope seems to behave
+> the same way. In that case delay_from_credits() returns a negative delay
+> and q->credits keeps falling with no lower bound.
+>=20
+> Changing the qdisc only needs CAP_NET_ADMIN in the device's netns, which
+> an unprivileged user can get through user namespaces. This has been
+> reachable on 64-bit since CBS was added. This patch restores signed math
+> on ILP32, so it becomes reachable there again.
+>=20
+> Would it make sense to reject idleslope <=3D 0 and sendslope >=3D 0 in
+> cbs_change(), and to bound hicredit and locredit, using
+> NL_SET_ERR_MSG_ATTR()? Saturating now + delay is another option.
+>=20
+> [Severity: Low]
+> This isn't a bug introduced by this patch, but q->idleslope and
+> q->sendslope are s64 fields written here with WRITE_ONCE() under RTNL
+> only. qdisc_change() calls ops->change without the qdisc lock, and
+> cbs_dequeue_soft() reads the fields with plain loads:
+>=20
+> 	credits =3D timediff_to_credits(now - q->last, q->idleslope);
+>=20
+> On 32-bit, WRITE_ONCE() on an s64 is two 32-bit stores. With this patch
+> the upper word is non-zero for a negative sendslope or a large idleslope.
+> Could a concurrent dequeue see a torn slope value?
+>=20
+> The next patch in the series, "net/sched: cbs: use atomic64_t for
+> idleslope and sendslope", appears to fix this. It converts both fields to
+> atomic64_t and uses atomic64_set() and atomic64_read() for every access.
+> hicredit, locredit and the slopes are still updated together without a
+> lock, but that is minor.
+>=20
 
-
- 
