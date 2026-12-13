@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797187223;
-	b=go080XEdz0IJe4ysWKcJPS/qf6y49wmBhzCJ1hNQMgJjsgyWly9FgUhlCnPpmLXPnGLH
-	 HHo0++5pctDd/1LFuWsHkquJTfI92MsN43PkyJ60m/jifJZSzZCbiiLu/pX1WGyYJAxHg
-	 uvXPFlAubIrDluae2hOY5ZJ5um8RSKRrm5yMIulspzdpMUCrVS2pQTKQ8eFcxZc1RZlST
-	 oaHd1JKeyRgiBy/RYQ00LgWjXY+HRPU15/M80e7V7NKrRck/2um0CyOAcBFJyogm1+hYD
-	 tJRuUe6GvKjFNA724iMwmUsDoKSRDfSqQqeLjQAVTLRIxSECo91y6vlTtqeNdAG8LRQ==
+	t=1797187224;
+	b=X03Rh8sjPwfp95L3DJpvoCmgN8xrQgLVSAG2EKgjtWOlYvs5sAuhwuzQoz2Z0gK1IDsf
+	 v50fhWZuPiCmIAOox2FHD7UcdWQ3Yr/sHHUwBhBBBxxiT5l3QR3rpyL+MMwF6DBuUSxGx
+	 lWsmpYMzDepKrllDp9w1Emz0PqUnS6fb8bsBia3EkdxJGoor6ja2NvisIAzklOnpjYJPf
+	 M9/upCCBi36xPinurnpFvRhkpKVOdnw5nui3dnn6XKsq2amR4VN2u9BBkd04B1B4DGqjZ
+	 yJBaSwOR/NvTjjQ7dCEMZkKXWfWMJ3muPuSgss0VLheilNq6N1Qh+Jn9QHf3yFUyLXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797187223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797187224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Djxsnu+8kd+5QVPyXuqFXEdWxPrC3NTwzitWdkdZFuU=;
-	b=JZHggeoIX4RJBi8Wzouc+5iTwg24OnXaKb4092igO8gjlKygM9mgywovpxD+Ly/IsRQL
-	 GRTE9oh602s8zrygLpJ2rJE1eJM3S4nxmJoyX+XMhfzVlNqyzk4gqNOOIe0+RuO7AHHKb
-	 sEyNCGBvmUGw6Yo8LaxDBobdLo+6ZelTDs/2TNkFF+SLhpqgK6jR3rv1pBY+YIlyhHp+y
-	 wSfxt6brpK7/tCz020+3AXhgycrpNSQf9HLA2wNzfiZhi69ydx1splkJeT0aWDb9ZFDIQ
-	 m0UiNZfYwMADAI90TJ6ukffqGBMJmvMDywK3ubMamFZ2J0E3whUxZrjqkJ5EV3ZQW1w==
+	bh=dMMVd1wVtmqfBjva4F5qVDOhLY6My1Y36PQeKzD1/lg=;
+	b=t1wZIf7MRDHflFzGBrZn8yrpibBX4v+i5zJlauvJ7OeBoSVSF4hoKZPaJ5wZ9/PDdV+R
+	 rYFGG3MEXX/bq0sXG7OHEbUpHUgRWDroKwii07cI7bKzSqzmjTfWJgYxst+HXsNtrhl08
+	 lkvt/0wbH9rNQ67SocgSE50+7Gy50U2zKKcnGmWtp7W6aKavum8reW3iDq8Kl3qTfCoDj
+	 HGOhgInTdTxhBgleUNJVIkPEE0bNDJ9qIiR/uxYzQxg8QlqIwYWZvKvYGe1TecjP3Jk+o
+	 /eXUAwjBnIZ2Wt6NDDzAQQEFFrczstccGfz1l/UjVFQaKIH0aglla98yeRXMcBabcgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gMjEmy3U;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mc+a9DCj;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09D7606A32D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 18:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F09D7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6954606A339
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 18:40:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6954606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gMjEmy3U
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1182449b3a.2
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 10:40:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mc+a9DCj
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1109826a91.2
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 10:40:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797187222; x=1797792022; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797187223; x=1797792023; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Djxsnu+8kd+5QVPyXuqFXEdWxPrC3NTwzitWdkdZFuU=;
-        b=gMjEmy3UcGKouFXEBtG5uYDlEj9x2e+IH177WaE1mbpdFM0lko4hTxIB8FI5L4YJAX
-         nTtEpPfnr+XkCf8hGJxDfO8eQidj6PZU3YaVEn2dTcTiGlqFuFNvBXSQGaaLldDXZCtn
-         ZKm7tNpotfY/KN2xIJZC8lz0+GzwH9IRYCEBa1cTivbNbjOYwqZPjZ3mhsSs1IA4vB/M
-         mJoNpdMecW5m45/zQFrbHGz84+4Dc6DurLElwGW/Kr9rZRnYU00UJB8tHy7PiorCAVO+
-         6uIaylSBG3yx/pnwYDRiXDVaspeXtlSxm/nQ+YWD3TKKYojB90wv5kaluWf4QgwU1H7u
-         Un6A==
+        bh=dMMVd1wVtmqfBjva4F5qVDOhLY6My1Y36PQeKzD1/lg=;
+        b=mc+a9DCjI5RLiWdNNan7HY5klndPhg1zT/h/gTtdZPqb2WQM8Iqv3lW6SClp00JI5H
+         VdM0FOP1pA+nAQol7b/c8pqAZO8v/QuG4UFcwLo+4T77w/0MgfcxnvLyNF9zQV1ai/V7
+         gjBgVhWM4VjLU405vCYHSjCmwfLturr2wXarP1/yZLV6OZgz+Hog6UckeS+9CosL0BTx
+         umHyMDYlXpOAYmVeJGIT5ElxJ65k/x5escuG+NmZ0u2y0KAxP2wyegvhR6dbqM/s9Lfe
+         bObsXctl5fD/Zmz6NwKdMWE7jDctpNBmYgUVCaHdZeq60doDxIlFGpDhv9W4r/Zi0u1E
+         1ruQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797187222; x=1797792022;
+        d=1e100.net; s=20260707; t=1797187223; x=1797792023;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Djxsnu+8kd+5QVPyXuqFXEdWxPrC3NTwzitWdkdZFuU=;
-        b=QtIXRxer8MnKsiOe+mEt12oS+oT4jskJkVNoIjdoMaQ7GUI9/BbqvnCyQJrv8gZucB
-         ara6SOVENgzWQD/LJ5S+flalcd56e8/fEIWcTOgXT0nOIrtfoLqkjufPhMjzEC8OE6HA
-         L2Hn0QyblOXwJbI+hNFGpfwUNt284rFNH2jZNTJF5E4Oh1bExVGVN5vOe/PGJC0zcqZ3
-         OMt1i8i9uUAmYs1nxlcV4pbi8jjZ36DtW+JSBmmZJx5O3eM3BqvSm7SSXtgjvakx9XNf
-         oEvK7iXG4Gh53hZzzm+UtKuFQp0b5JIVYbo0H88NXf2IRU/5owOLuoFBlxUpK4RmgrMW
-         snvg==
-X-Gm-Message-State: AB4q+uHi8UaW/cAzZBmA1FuQGqacdK1vFs+/b+vbM/o/wq6sIbKACnk5
-	OWNzZDsJWNP0NWSMpIljmtPHx3mGQ+W9ddZqqs2QChuVe4iV/SaxDd49zO9hQVDrQoVhaIq5VTT
-	cWM7973k=
-X-Gm-Gg: AZFdTZcEpHuVWZJbMQwLr7x0MQICN6O5NcD4mcRwN5Ztbd6UvfSGCmyvRaQYKhhkRVK
-	lcYXre1fbv8YNJ0FeqefndtiNfgRcaE7tlQ+Tx+P2LEmtIsK5tp/JbC0Xux3zBsEtpY9RkzvdgZ
-	Ubh1JbN3Ff3Y+hOGO7EbCgpe2D6goBBg8k45hfNpQ8doh3cwXY9jV+VAiHWVkC+WffBZTv/BgVt
-	2sE5cZlaNGdbHCvsJmL7YnBZlGJmHdmie0zIEgu/ZyZQiA0nBgM0V5zqLy9oCIzd2UgvAmYS0qR
-	3pf/7tXeaf6CO9dq6XcCGkzcjdko8hZkv0A9BztoFV/i++98vOj8uuwBAdmk3/+r6tuG2pGMpyL
-	hSOrunBYTb7de6U/Y/87gIOOrWaLOEjws+HSHc9Yn5iViQc2UVX3CWHSJdWtAmcnIyTdX8ADzyw
-	EihHMwLvI7tpwq5O6d4+TaqPbmzCKB8F5UbDA8JZ99JQWpU7KHGX7z38rMsJjjguwLfzX9wUuJf
-	qRZOsqJuInDPfoM7OA/olsffHDHXPqWNgNMEBg/UpZti0x3i8O8mpf6XOArvRIcyX1/rbuH4lIO
-	7pdpo8NAcFvwNeHrGF/DuYoNDZJxhEyJ8PmeLfigw+LCDtVsWqsHX7ifiTKFS3wNHT7J
-X-Received: by 2002:a17:90a:e7c8:b0:3b0:a37a:230a with SMTP id 98e67ed59e1d1-3b8e063a7a0mr3559544a91.25.1797187222378;
-        Sun, 13 Dec 2026 10:40:22 -0800 (PST)
+        bh=dMMVd1wVtmqfBjva4F5qVDOhLY6My1Y36PQeKzD1/lg=;
+        b=EYFknXy2PlnSKtRUh0uW+FNJ9iECH6z+jT+jVl0fBbrtbEXXEsK0ZnGVRXE/jBJN3d
+         Pb+LwITwRc7qwl8mQF7ZWUNwfpFTGTvBXr58VLpk3A8wEDFWlDrb7G9by17vyFtoUtr7
+         B6W2vmTpnJZk0Dm9FVuKZXawe11HXEGDrSvR+N7Dn60ysKN6aPMnzoUC4MLMPDsyTFKP
+         wvdUbliI8xRUduVbwxNTOdlsB4Wx8ymAqNnuXeRrQ+iIEYT9u6twzscDYdMbfhEGSAyW
+         ePS8eJOtY4G+gg1kqYYuFbimGTTxDs/L3lGHUUKiTPnLsBtBS0PerVaGqAI+SA59PnEQ
+         PvaQ==
+X-Gm-Message-State: AB4q+uGVuLqSEROWxAcUKUisfy9nqzJ0BnO3UeV2Hl9LrQRF1an18M51
+	RyNBHlqy5EDxOQY06ljdKWH0wwt0vg0be/2AAIqAdTY1zDL9gvfr2MSMeWl8c/fDUlvG5zkinGW
+	+q14U8b4=
+X-Gm-Gg: AZFdTZf5fUwZ/JJuhJnI8hjZ47VXIWQRv3adNi72PA5a06EnsieNA6OLsJ3fHEJNPP8
+	ZoEGCXboX4OYPJ064DxE0jbjm+TvgepAnRwOrRdVg4CwphnzV5LXqQ27bqsYGsHrewgUBIhqWtR
+	aoCIzWw2rbBjBD0Ke0m50PTLDnlcsJpz3U5TwiYKVIM38NkzH2ydxdjCe6OyKz0LkIpEcXBC2R4
+	ir4uBcj9BPojaEkz7bGB78lT9VeLD/liucjDPUpBECuxwJ+JugOmVeJ2pbeDxPvWTNbq5MyFmEX
+	dGXuHzge0nwYZTMAwFtowb5Lg62NrzZSM67xUNKEyhq3VorYHBSoy1Olmk7+Jrf54M+4mocQvOL
+	2yXAx83AF+6hyhNLz+6G8xUmEs/5REuLY5kHznimDYD5Dt8XzYkDCIdOVthbGJn17Nkq6aBh0n7
+	50fhSETRlpoNv++S3UhUGfXbq20LIQuuOVEVAueBkMCC6PgGzRoXHzcOqYQF9pgT2UxnlNwpsEO
+	dMkZh8MQwJ+8JQ0QtZTEW6diZWhCpx5Va9S9nP88pxFr5rY3BPAai7R9E4LYxYx9F+XLJtkMeCj
+	HtPxM6fLVo5wAcuUGiuQu3n6IWbGc/gjkqbtWu3D/FIA/I7LndkGJ1mU4LZdGFiNLg/Z
+X-Received: by 2002:a17:90b:4c90:b0:3b4:184c:c216 with SMTP id 98e67ed59e1d1-3b8e072b27fmr3807007a91.53.1797187223088;
+        Sun, 13 Dec 2026 10:40:23 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm12905847a91.0.2026.12.13.10.40.21
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0e7c80sm12905847a91.0.2026.12.13.10.40.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 13 Dec 2026 10:40:22 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
@@ -84,9 +84,9 @@ Cc: dsahern@kernel.org,
 	jiri@resnulli.us,
 	parav@nvidia.com,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2 2/3] devlink: bound the traffic class index from a rate reply
-Date: Sun, 13 Dec 2026 10:40:16 -0800
-Message-ID: <20261213184017.1027303-2-stephen@networkplumber.org>
+Subject: [PATCH iproute2 3/3] devlink: vdpa: do not report a failed socket open as success
+Date: Sun, 13 Dec 2026 10:40:17 -0800
+Message-ID: <20261213184017.1027303-3-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261213184017.1027303-1-stephen@networkplumber.org>
 References: <20261213184017.1027303-1-stephen@networkplumber.org>
@@ -101,35 +101,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-parse_rate_tc_bw() returns the DEVLINK_RATE_TC_ATTR_INDEX u8 straight
-from the message, and parse_tc_bw_entries() uses it to index
-rate_tc_bw[DEVLINK_RATE_TCS_MAX], so an index above the array writes
-past the end of struct dl_opts. The command line parser already checks
-this index, the reply parser did not.
+mnlu_gen_socket_open() frees the buffer and closes the socket on
+failure but leaves both pointers set. dl_init() and vdpa_init() turn
+its error into -errno, and a callback can fail without setting errno:
+get_family_cb() returns MNL_CB_ERROR when a reply carries no
+CTRL_ATTR_FAMILY_ID. The init then returns 0 and the caller goes on to
+use the closed socket and freed buffer.
 
-Reject an out of range index where it is read; both callers already
-skip an entry that fails to parse.
+Return the error from mnlu_gen_socket_open() instead of -errno, and
+set errno to EPROTO in mnlu_socket_recv_run() when a callback fails
+without one, which also gives the other mnl users a sane errno.
 
-Reported-by: Anthropic OSS scanner (ANT-2026-IYYKR2JD)
+Reported-by: Anthropic OSS scanner (ANT-2026-G67PFWMS)
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- devlink/devlink.c | 3 +++
- 1 file changed, 3 insertions(+)
+ devlink/devlink.c | 2 +-
+ lib/mnl_utils.c   | 4 ++++
+ vdpa/vdpa.c       | 2 +-
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/devlink/devlink.c b/devlink/devlink.c
-index 16d636c7..85ecee92 100644
+index 85ecee92..5507f8ab 100644
 --- a/devlink/devlink.c
 +++ b/devlink/devlink.c
-@@ -5816,6 +5816,9 @@ parse_rate_tc_bw(struct nlattr *nla_tc_bw, uint8_t *tc_index, uint32_t *tc_bw)
- 		return MNL_CB_ERROR;
+@@ -10698,7 +10698,7 @@ static int dl_init(struct dl *dl)
+ 				   DEVLINK_GENL_VERSION);
+ 	if (err) {
+ 		pr_err("Failed to connect to devlink Netlink\n");
+-		return -errno;
++		return err;
+ 	}
  
- 	*tc_index = mnl_attr_get_u8(tb_tc_bw[DEVLINK_RATE_TC_ATTR_INDEX]);
-+	if (*tc_index >= DEVLINK_RATE_TCS_MAX)
-+		return MNL_CB_ERROR;
+ 	ifname_map_init(dl);
+diff --git a/lib/mnl_utils.c b/lib/mnl_utils.c
+index c49afed7..0c17442d 100644
+--- a/lib/mnl_utils.c
++++ b/lib/mnl_utils.c
+@@ -165,6 +165,10 @@ int mnlu_socket_recv_run(struct mnl_socket *nl, unsigned int seq, void *buf, siz
+ 				  ARRAY_SIZE(mnlu_cb_array));
+ 	} while (err > 0);
+ 
++	/* Callers report failure as -errno, but a callback may not have set it */
++	if (err < 0 && !errno)
++		errno = EPROTO;
 +
- 	*tc_bw = mnl_attr_get_u32(tb_tc_bw[DEVLINK_RATE_TC_ATTR_BW]);
+ 	return err;
+ }
  
- 	return MNL_CB_OK;
+diff --git a/vdpa/vdpa.c b/vdpa/vdpa.c
+index 8719a636..b1381c4d 100644
+--- a/vdpa/vdpa.c
++++ b/vdpa/vdpa.c
+@@ -1073,7 +1073,7 @@ static int vdpa_init(struct vdpa *vdpa)
+ 				   VDPA_GENL_VERSION);
+ 	if (err) {
+ 		fprintf(stderr, "Failed to connect to vdpa Netlink\n");
+-		return -errno;
++		return err;
+ 	}
+ 	new_json_obj_plain(vdpa->json_output);
+ 	return 0;
 -- 
 2.53.0
 
