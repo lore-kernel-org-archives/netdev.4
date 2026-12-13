@@ -1,85 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199053;
-	b=CE4hrEvT/5GyF86eLJvNWwrBctHWKlrIs2YZph7XxDUBzo13WJEFb4MqbKEgoQcEkoxf
-	 yuKd8Wjz7bNM06+I40FfJSnxv30tjMuk4Z6uynC07R7NMIpD/80wJBkdzd0oO/7J/+EeE
-	 RB4GIFU1EZTBe9tgsMNaNdBooLhbDIUbjih+9PIwwBJHTcxj/gCYRWrWbihMVED2ZgVOj
-	 0bLmnJ4CBTz4NMtZG71+iUDthDzdQWQbfnb6lnVV1Du50Rqs55uErTFa+1OGseUGTteHw
-	 MvclY+Uft2r2P6EUPjwBY/dNeolhCR3O/ol53yk34E2DODOkvtKLw/DYjOrw/RwFgqQ==
+	t=1797199056;
+	b=QTfvBFx+plSbsnDAELgu8qOZ3TgPb6KNQ+EYN0n56ystVZbHv9nO+QnU555d7AztCMQm
+	 DCxL/zfueN/ErZKkbJ4EkkEJE7UDtpYIkfXNwusqU7UeNb92kv8DKijY12RVKkjJ7cKhw
+	 HlIPw5jbs+e44dYPIgRettkG0DgJXku0mhUlTaeXJa9H/ijbne2YEFIM4Zr2HtDqrgNrg
+	 5dEpGVG69Iqt48QZPo1YUef5+uns/NB5XZD6IcmzjlD7evUxvMN3vxmf/4FxmBJmgqTMj
+	 A8oekeryb8iuwBVQGdE3dX/UsoaXxyEN8YtQiBvfR9mg4/wHYSEegRxUU8g35uLFo7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199053;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:DKIM-Signature:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=hUOVfaHxoJsHtAYepZGe+BEX4Zl1yarE1u/mYwHZ+Bk=;
-	b=20s/7VwoDqHlkGKalDEAIBMcz9O9YkHTekmmjj65htWMV5DrTjdcFo2OJUnkaXc5PU9D
-	 Y3s9G6tbwJ0DX/dKfDZ/HjZhA2OWWuf9vXQ1NpWdafs3MlK18irAdAWIIgdeQIJ8eNuxk
-	 CP26nvF87S76jpBgUQUQbGvN/VWnO1dK57VCh35entQSpnA+KXN6KtT3rHfra7f/DWxYW
-	 jP0jcHX/ft8sJ+ucl5oxepV7yWZo3BaW/n+wrE85ZGkCWXwI61M4KdypE+DlQcYPfPLkm
-	 ivZQlI/4UuCxbH1Rvb23TGBJLzdN28FkptMbi+T77g4A9q/AI6Nt4NzJSGhNRCacqfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199056;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PATYgXrGxH39hnuqlZRKXiCLqca5EhMj1m1OauJMQ0Y=;
+	b=X+i3jk6nL5nLNrbuaJDVYkhTxtcevuLOrIk12lU2alWfRZcPMWmQAOalJE9XJ0RI1whp
+	 jd7WrQQPL/eENVTWwV9RKTjl7x+c2Y0D8xELGXXX+ONSuq5x9K7iLE7yB3T3IpY370JUy
+	 8jZPMD6yFIrB6urVkTmXQS2AlpLpMPcJHeWQDkvsxjf6D8SS/Ub+G4vt2N9DGbZNzzKt4
+	 s5jmIgS82oIjPav61Gsm6ZUf9MtSayjnITEleAoypnzsRgspa5789tWCvKA/dD4lW9Uot
+	 i0Np5/B06j/WiuJV/D26/dRj50vX2OAMCzwzc++PcA2yY0Q3uZwLLmuSRsrsfM1ayzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=devling.xyz;
-	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=mDai5Zb5;
-	arc=none smtp.remote-ip=136.175.108.21
-Received: from mail-108-mta21.mxroute.com (mail-108-mta21.mxroute.com [136.175.108.21])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=my08VMME;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADC0606A327
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ADC0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75BA606A33A;
+	Sun, 13 Dec 2026 21:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D75BA606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=mDai5Zb5
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta21.mxroute.com (ZoneMTA) with ESMTPSA id 1a271691e0e000d084.019
- for <netdev@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Sun, 13 Dec 2026 21:57:24 +0000
-X-Zone-Loop: 0e0a93f04531dd704b564e077e99820250135887d341
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
-	; s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:
-	Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References; bh=hUOVfaHxoJsHtAYepZGe+BEX4Zl1yarE1u/mYwHZ+Bk=; b=mDai5Zb51oHWFc
-	fwghaaxBgdPMHFyw32GD9KVGGsr4+puYbQeakBbjBSTwqtSwkFJEWkWNO3UgFK6c5oQnysj4vQ+sw
-	zKKtuKFbxNnnS0mwcm+ua68JzEXSLD+DxQVo3hY/PEnfCER+vZYulvXjZinp7vbpRpuMQKb0BTCsi
-	WEv3of3gRdbKIfamCJ/WfgNh22SloPGs//BuOBAesJIxnayeZJ9ul5DTTBZIE140l/S1iOnkgoVVa
-	3gwHfBGliUjnwilqkd7wH0KXt1TAurGcCwvaTBwWU3XYL9s9vQjZeN6uaJLujCs8MZmpJCDWOlK+q
-	KKmSIbOViOFMsUxYUsDQ==;
-From: valentin <valentin@devling.xyz>
-To: Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Qi Wu <shijing.wuqi@linux.alibaba.com>,
-	Valentin D'Emmanuele <valentin@devling.xyz>
-Subject: [PATCH bpf-next 0/3] bpf: Fewer and shorter RCU waits for tcx and netkit
-Date: Sun, 13 Dec 2026 22:57:06 +0100
-Message-ID: <20261213215709.286145-1-valentin@devling.xyz>
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=my08VMME
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797199047; bh=c+GvhEdkKyyIO61IreRUeJNCPeeRFO0ukBXnVILaf/Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=my08VMMESKy4uAaTfrvjAbHXPXOMix4u06FsmyNheby77wg8727Y2uCd5Ke4DvRYG
+	 SlYJPV5nDvTeQT87BpAi2Fnwpq7wI0cS9kGm/fNJJXOyzV6J2rBubFcVq1eOQt3kSO
+	 hjKiRNgb6syIhsRwHJOJ3vajzsNdEEkApeGiz93sdyj26zC1icc5mBz/ykFsyw7fOE
+	 JgU9iwV6/CWKbHnJa4bpw5FLQRi/+zCn8gJBEUpn6LqjKQGYNriPu4JNC6ILLOLpQR
+	 TKXkDwU7lprPAdE4xxNQ3Gssez3MfdRFiEEK513Ejc9UolvWNG7aAc0DMPyMfsXjVk
+	 CWngx8NbWH6OQ==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id CDB5F44C00D4;
+	Sun, 13 Dec 2026 22:57:25 +0100 (CET)
+Message-ID: <527e44f8-2fc6-45bb-9666-6faa4523ae0a@corp.free.fr>
+Date: Sun, 13 Dec 2026 22:57:24 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,51 +56,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: valentin@devling.xyz
-
-From: Valentin D'Emmanuele <valentin@devling.xyz>
-
-Detaching a tcx or netkit program from a live device waits for a normal
-RCU grace period under RTNL, and so does removing a device that has such
-programs, once per device and direction. On an 8-vCPU KVM guest, closing
-1,000 tcx links takes 6.2 s, and removing 1,000 TUN devices with a tcx
-link each takes 6.6 s. Alexei asked whether tcx_entry_sync() and
-netkit_entry_sync() should use synchronize_net() [1].
-
-Patch 1 does that, and can be applied alone. Under RTNL the waits become
-expedited: the 1,000 detaches take 15 ms and the removal 0.21 s, for one
-IPI per wait to each CPU that is not idle.
-
-Patches 2 and 3 drop the wait from the removal, where nothing needs it:
-unregister_netdevice_many() already waits for readers for all its
-devices at once. This saves one expedited grace period, and its IPIs,
-for each device and direction that has programs; the TUN removal takes
-0.18 s.
-
-On a kernel with KASAN, lockdep and PROVE_RCU, the tc_links, tc_opts,
-tc_netkit, tc_redirect, tc_change_tail, netns_cookie and dst_clear tests
-of test_progs pass with the series, and nothing is reported when TUNs
-with tcx programs are removed under traffic, netkit pairs with links are
-removed, or a tc filter request holds clsact across the removal.
-
-I wrote and tested this series with the help of an AI coding
-assistant, and reviewed it myself.
-
-[1] https://lore.kernel.org/all/DMV63QDBPR8M.OQPRTU7QTUUC@gmail.com/
-
-Valentin D'Emmanuele (3):
-  bpf: Use synchronize_net() in tcx_entry_sync() and netkit_entry_sync()
-  netkit: Do not wait for a grace period in netkit_release_all()
-  bpf, tcx: Do not wait for a grace period in tcx_uninstall()
-
- drivers/net/netkit.c | 7 +++++--
- include/net/tcx.h    | 2 +-
- kernel/bpf/tcx.c     | 9 ++++++++-
- 3 files changed, 14 insertions(+), 4 deletions(-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 1/6] net/mlx5e: TC, offload RX queue mapping
+ in NIC flows
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261209160921.274900-2-acassen@corp.free.fr>
+ <179718368185.3136.3779714325008982948@kernel.org>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179718368185.3136.3779714325008982948@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-base-commit: 54e3802a0d7f58b8f0c0a79a58d01814961da899
--- 
-2.53.0
+
+On 12/13/26 18:41, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> Is it safe to read flow->priv->channels.params.num_channels here without
+> a lock?
+> 
+> mlx5e_setup_tc() registers the flower block with
+> f->unlocked_driver_cb = true, so this path does not run under rtnl. It
+> does not take priv->state_lock either.
+> 
+> The writer is mlx5e_switch_priv_channels(). It copies the whole struct
+> under state_lock and can roll the copy back:
+> 
+> 	priv->channels = *new_chs;
+> 	...
+> 	if (preactivate) {
+> 		err = preactivate(priv, context);
+> 		if (err) {
+> 			priv->channels = *old_chs;
+> 			goto out;
+> 		}
+> 	}
+> 
+> Apart from the KCSAN data race report, the check can accept a rule against
+> a channel count that never gets committed. Say ethtool -L moves from 4 to
+> 16 channels and then rolls back to 4 because preactivate failed. A rule
+> with queue_mapping 10 could pass the check during that window. It would
+> then point at the direct TIR of an inactive channel.
+> 
+> The commit message covers a channel change that races with the check. It
+> doesn't cover a count that is never committed. rtnl serializes ethtool
+> ntuple rules against set_channels, but that doesn't apply here, and
+> mlx5e_ethtool_set_channels() has no record of TC rx_queue rules.
+> 
+> Would doing the check under priv->state_lock, or at least annotating the
+> read, keep it consistent with the committed channel state?
+
+
+v5 will read netdev->real_num_rx_queues with READ_ONCE(). That annotates 
+the read.
+
+The window remains. mlx5e_num_channels_changed() raises 
+real_num_rx_queues before mlx5e_update_tc_and_tx_queues() and sets it 
+back when that call fails. A rule checked in between points at a channel
+that does not come up. Its traffic is dropped, as when the channel of a
+rule goes away. state_lock would close this window, but the count can
+still drop right after the check, with the same result. The v5 notes
+will cover this case.
+
+
+
+> [Severity: Medium]
+> The notes below the commit message say:
+> 
+>    num_channels never exceeds the maximum channel count. Any value read is
+>    a valid bound for the direct TIRs.
+> 
+> The commit message also says "The rule always points to a valid one."
+> Does the code actually guarantee this?
+> 
+> The range check in tc_act_can_offload_rx_queue() is the only bound on
+> act->rx_queue. act_skbedit accepts any u16 queue_mapping, and
+> tcf_skbedit_offload_act_setup() passes it through unchanged.
+> 
+> mlx5e_rx_res_get_tirn_direct() does no bounds check of its own:
+> 
+> 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+> 
+> and res->channels has only max_nch entries:
+> 
+> 	res->channels = kvzalloc_objs(*res->channels, res->max_nch);
+> 
+> The bound comes from a plain lockless load of a u16. The whole-struct copy
+> in mlx5e_switch_priv_channels() writes that u16. Such a copy usually
+> compiles to a memcpy (rep movsb on x86 with FSRM), which doesn't promise to
+> write the two bytes of num_channels atomically.
+> 
+> Take max_nch == 256 (MLX5E_MAX_NUM_CHANNELS) and ethtool -L going from 256
+> to 128 channels. A torn read could see 0x0180 (384).
+> 
+> Could an rx_queue in the range 256 to 383 then pass the check? If so,
+> tc_act_parse_rx_queue() would read past the end of res->channels[] and
+> program a garbage TIR number as the rule destination.
+> 
+> This depends on the compiler emitting a non-atomic write for
+> num_channels. That hasn't been confirmed in generated code.
+> 
+> Would it help to also bound act->rx_queue by
+> mlx5e_rx_res_get_max_nch(priv->rx_res) or priv->max_nch, or to do the
+> check under priv->state_lock? Either would remove the reliance on a
+> lockless read that is never torn.
+
+Not in v4. v5 will check netdev->real_num_rx_queues with READ_ONCE()
+instead. It is an unsigned int and no struct copy writes it. mlx5e only
+sets it to a channel count, and mlx5e_attach_netdev() caps that count at
+max_nch before TC can add a rule. Every value read is then a valid bound
+for res->channels.
+
+
 
