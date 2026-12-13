@@ -1,102 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797132581;
-	b=dwwUEeaZFOX3353GxFlc1GRm1TD0FSQ8hQkKZU+9G3cxUANYd2V5jGXpzmjgV2b+WS3T
-	 ixGHHRCPStzPvXqIv0X7SS16PthchwCF+WccgoVA9D2q47JvfKDDtOUSb8oLbRoA6J0vk
-	 DgzG+oBAVWxV+CvWOHCQvnGlbTwnbsFqyyyleuUcG56VVh4qk87Z4JRh7eSdWzZWgJUu6
-	 K58uCFYFpe5zmaeI/B6rGEHRCo0HkMGN2dK05hXa2dsQy8Yz5SXAJcFvGk2NNyi9qFsid
-	 igPgjXkpZJPYxZYW4bmMF+6JUpDeHMEcH5TPd2PwUkVP1iVpuc9/RsMFJsCVRVI/y6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
-	b=mfKxx0wbXQPeZrhjBkByNUF9jzqhQqzLp1IV1pYCPmSkNyjGMLzYIJoQhoXCuiGZFw0i
-	 r3spw2tkq9sOuDSeOG86HjlqwFkICNarZa8zMjGMN/qABkl4KUaWWe6WyLZ7out1nm0kG
-	 37EHs/52iwpiXsN/3Hz0S6GD7wTssZmhkDf5X30eIWZCxkXawfEJdcJNyZZ12bDTydx4A
-	 BK4M7sUwwtmKPEdfAbjgGt5Gb9+/2ceuH3ZdqaM6pqcqm7nhYFQrurQqQn1A7U/lrE7rE
-	 54ybYt4iXB+P/6JcjWt6BocL9srRQ3fcyG7W3/3UgFg6yxleWlcgvWMpuipxvhOznkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5kUYAc7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797132849;
+	b=iuA92sHugzEV6z6hhDiP0ehRD2qKIBFCPhf4/ttZ2wHnbBluzLSj02cLGGvog30HF5Wj
+	 UR94Tldi92KLCbd5/GX+iaOxUurh6YKkRN+HmgSeYyCSSWiIC4A6svnZFyK0DEnFfFk7c
+	 T7I0YLy7T9pb6SqilNw06EYKvtwXjeBVouMwl0vsQGVEL8aIDDyQOluHkOr/mtQWKRVC1
+	 WaL5Z1C/Wz65rNj/Uo8lx00cyqj2lQ2aSquHxfYnwtch5T1iuvsp1Y94pp1asNTdW/DOV
+	 mOXvAs0D6BJ85ql7B1sopIEdHK9F4ayD2KTHAlpuQ6cN6kfSQam9jJYEhzeqOHXAwnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132849;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=InJ+/hSwXGm5Qx3unxJAxK7hhgEchpTBGEfLPYLRpDk=;
+	b=Shs1TuH0/FsRPSCoRuuHHs/hsmUj0aTSHsnuFxfvWXmEjy0VJOSz+KwahTM7cj2kZ3Po
+	 3QActVkO6RUFN8G85eRXCVN8bIrrHDEvAQt14sH4Sq3Vo9ID658dzDiO+ANfpt7QtxypW
+	 5tjCagEsTC1YVWzw7ZeQ+CkIABLmGlXRVYbiUCzB8ZW4BQhV5wSJMMXkcY3d9ndUcf8k+
+	 eZEhGp4Vylu4mHuC8i4aX6/ffRVdwhqvA/Glp7HSbyK2fqLcx4B2vQc+FZTaX5xNsePhv
+	 mFYIe1aF/sRiJD6age2gEnh1pKIAp08pAJ2sI57dLLiB5wIP8C7JsI6tbXqeQI+1Sxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rxp0+s00;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0393F606A32C
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 03:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0393F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B38606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 03:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B38606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5kUYAc7
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-677bc4704cbso2460788d50.0
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 19:29:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797132580; cv=none;
-        d=google.com; s=arc-20260327;
-        b=piTeQIhpWAxPbMgu8tBhh9kRzMXuatn5qhsAcTTBdYATJfk6nzcMKk56LC5LjDGNK2
-         C618reUth4xp2syyGRwwLiR6GOhLXMw8usEK/b3rBu5tJwA/Kvd77Es44rQYFZdCJY0z
-         NNXyh1t6dO1LAPJG+1oQJCq/5Ntmvn0kXlBANFA+tepTdKwfn2p8UDMZMEO/5pTKl8ee
-         IbgPzaxk5yqdI+XcQ6R/gGKK3NyEGG1VDCi/lEiZslZ/MLfykZpXKxh8Gjd+vsVJAJdg
-         dqUtsW8s9gBC3LwuSxykv4kM17ECNyRnveo2YqbjT69e0/khvVHPDJ+KRWjq6mXeSvhI
-         6F+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
-        fh=QTR/EJgvX/QiYTf2J1S8mgXcEphA0nS7SHGkLCTnqzI=;
-        b=Qryy1IdlIm5pYGny8vOQS6JOAna39sKiNr414qCFcVuQzQMJiRHLn/5mGVPEGb45fo
-         nlOyov6wRDmAOu/P9BwIj+u7INYbW7Oj193FWKOX2CMPRuVYG1NTDXbO4QGouFkgjYIF
-         yUnKuEkz1LzK+A7eDQh2SO2Z7gsWsfcI9a9VBBBa+TLG+zFRXbVsl2DAa5BWxJ1Ss03u
-         tDJVtxudnCCfml7o1d5COobBWMwsCFbgdVd+ukJHX0WughpjFNHi+QeAdC2JrErvIQ9O
-         1iyKiYb6Ojd0j/AtB76FlnPe9Y6UqKBxwdJPdNSJfupHYTtGRaDLtKbPk5RpKR+pDGNq
-         1m2w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797132580; x=1797737380; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
-        b=Q5kUYAc7n3VGXja2vyVk8nbXJDJRv/fqZ+hLXsg2syNxGGOe3JplVPOo0H+a+LwD1c
-         4JvpA7KTKadQvGb0vhkGDHNeX+bhaiKnJDquy8eU/pArFJ1QJDgOSohu+9KMbKuEPtQL
-         qbOpnruIqTOApWeXaiNPqw2TShzF67Oa5Cx87IlsFtqjyXCIlAp5elaXUwPb2OV2j8/i
-         7IG28kagf1vTiHcHY4K9noNj7AAwhfmuEyHWlT3XKb5TOohT9QHeLmr5XdpoEFmK4kdb
-         Debpnaz/IV6oIOrFATATi/xjii7zd53174mVlFhUfqnuGWI6B6T6rkpDxImY33KFq+27
-         QxNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797132580; x=1797737380;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
-        b=Hvxy3y7y9g5Wg4q6ELL2Szu+XdxFhemUULBSnT40nfBfZGKTDezFAMkWdNUO3FixUI
-         DU8ZMpoqnDdlNcIO1cDdx80QspC6ICju+TGE2OzCadMbcMvASGon+OfwYJ9LRdWwQDgq
-         4AOjDnbbRT6O5XUOA3qoeJctzNg+0wVrKEemAhQa70cuUqHc4BdpstN4hZxJ1/N+z495
-         181+N2hAszDTu1Ff2WeGAPjJTqusTU7+ALJQ5+SOkiDCIWI3M9rruobcGQkmQ0PHe9UV
-         6Mwpd+1X7LSpAJgMBK8dXrqPgZt98vxXATOCU8mXsw1rNAc5CGG/Fr7P441E/5EQbDA9
-         5mig==
-X-Forwarded-Encrypted: i=1; AL+hErFl3pPu5FCoK8SxDP0a+XxRsV7jXS2q4hJpTbJyt2q3wodXcUOKBua9xR0A/vNoeYwoTxOFZ84=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA/UKok3teReGS3v3vbMmymNVHrRm048qqrIrD5pubY1rW4UjW
-	ubHgqA7M8D0fnKT5yUmEJCl9c5INgl3gMr0uHVI+STzjUhUQQbIhDhKqDhJOtABlvgg1QuZFasj
-	c/9unqrk6d6Z3BxrZ3ScVKMiKAvpgQIM=
-X-Gm-Gg: AZFdTZeqKJ7VD8IMaWbeAwWGQ1mQeZexnJlwpDhGWsSxwD2hRHYR3UdK4b+kXvXXY9n
-	lyzjKOjPd+W/md+lhDd53fUh1aVUKKZUCRI8oSt4iJzxG1a8kC3kvxYLOTWtxeNaIQp93BJwJe2
-	fnwnZ5h/2EaZpoCsrWZP8pR+mIbO6L6JILY0k8xxmkjgLL+/Vu1lCv3oxRJ6rkOM/EN2pyZCQQC
-	8qv3cT07w8UZ45NIWFXJs4pKv5RsUSd//v34gu0reUvNChMVFA140Xc59XSLaU+7jF9Z+3JPaxZ
-	lH6t+ZGv5b/LRFjWI+d4JmIq7qPDrX7AJPozttRm5x1n9KJjCmvTcigFkfsjznipV34A6Uj1e6W
-	43b3n2FvsNPZKc4Q81IV/xgZX6TaRHx/QggVVeBflna/sQAjnVZraH+JB9sI9DkSymhHtDn1xn1
-	z4ACveltM6NKqhZcr7DDy1Zsb0lY1EGWM00Xeimr9Cn9Ajb7cpRtLJenkou+ZG9hdS9ZCBv2LeG
-	JCUxB7y
-X-Received: by 2002:a05:690e:140e:b0:67e:58f:5736 with SMTP id
- 956f58d0204a3-68067df6275mr625603d50.77.1797132579752; Sat, 12 Dec 2026
- 19:29:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rxp0+s00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=In
+	J+/hSwXGm5Qx3unxJAxK7hhgEchpTBGEfLPYLRpDk=; b=Rxp0+s00WS24x+8RNo
+	fSbKvTvcVBSUrMgzj2JgVibUIHJrAokf9CZbQERi95QZCtB4mptoq6j9rlwUidSd
+	IpY0kgFdJPZWClZ8LISkR0NIfdzkayaN5CA7JbBlIajoPwYX9aSgx4MLfaeT9us5
+	7vU4XThjbpTSyxEjoSaA+ZgKo=
+Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnmn_SER5rZIktLg--.22288S2;
+	Sun, 13 Dec 2026 11:32:36 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: maxime.chevallier@bootlin.com,
+	heiko@sntech.de,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	p.zabel@pengutronix.de
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH net-next] net: stmmac: rk: Fix PHY reset control leak on probe failure
+Date: Sun, 13 Dec 2026 11:32:29 +0800
+Message-Id: <20261213033229.799892-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,102 +71,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
-In-Reply-To: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
-From: JonathanBT <thamrinjonathan@gmail.com>
-Date: Sun, 13 Dec 2026 10:29:27 +0700
-X-Gm-Features: Aa3M54rMkTl15PF6tMVxN9VgASQOvot11SkvY0cBPi9xocdhoSnoJCQtMl2U6es
-Message-ID: <CANdk078P_30OFkrU37_E5Jy7YO-JGzN-RMofR168cWU5smv=fg@mail.gmail.com>
-Subject: Re: [PATCH net v2 0/2] vsock: account queued skbs to a memory cgroup
-To: thamrinjonathan@gmail.com
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCnmn_SER5rZIktLg--.22288S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1UZr13Kr13tF4ftw13urg_yoW5Xw4kpa
+	yDAay29rWxXr1fKa1FyrWkZFyrAw1IgFyYgr4xKwsa9FySy34DJFnYvFWFyryrArWkWa43
+	Jw1jyF1kuFsrCr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U1OJOUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7hbbe2seEdYnewAA32
 
-Self-NAK for 2/2: a guest can send OP_RW packets with len 0, which
-still get queued on the host socket, so charging only skbs with
-payload leaves them uncharged. v3 will charge by op (all OP_RW,
-control packets not charged) for both patches. I'll send it after
-the 24h window.
+rk_gmac_setup() acquires a reset control from the PHY node. If
+rk_gmac_clk_init() or rk_gmac_init() fails, probe returns without
+calling rk_gmac_exit(), causing a leak.
 
-On Sun, 13 Dec 2026 at 10:06, Jonathan Bastari Thamrin via B4 Relay
-<devnull+thamrinjonathan.gmail.com@kernel.org> wrote:
->
-> vsock skbs built by the virtio transports and by vhost are allocated
-> with GFP_KERNEL, so data queued on a socket whose reader isn't reading
-> is not accounted to any memory cgroup. A socket's buffer can be raised
-> to 4 GiB - 1 without privilege, so a task can hold far more memory than
-> its memory.max allows.
->
-> Patch 1 accounts skbs built by virtio_transport_alloc_skb() to the
-> sending task's memcg. Patch 2, following Bobby's review of v1, does the
-> same for the skbs vhost_vsock_alloc_skb() builds for guest to host
-> traffic, which charges them to the vhost device owner, normally the
-> VMM. Both only charge skbs that carry payload, so control packets
-> (credit update, shutdown, reset, response) never fail because a memcg
-> is full. Charging the receiving socket's memcg instead would need
-> sk_memcg support in vsock, so I left that as future work.
->
-> This was found with the help of Claude Code while reviewing the vsock
-> buffer size and credit handling, and confirmed with a reproducer on
-> v6.12.121 (KASAN build). The code is unchanged in current net.
->
-> Testing on net (7da4f133091d), KASAN build (v1 of patch 1 was also
-> tested on v6.12.121):
-> - patch 1: the loopback reproducer is stopped by the memcg OOM killer
->   at memory.max, and memory.current follows the queued data
-> - patch 2: a test program that drives /dev/vhost-vsock as the guest
->   shows the same before the patch and is stopped by the memcg OOM
->   killer at memory.max after it
-> - tools/testing/vsock/vsock_test over loopback on net with both
->   patches: 44/44 (test 33 only prints a G2H transport notice), no
->   KASAN or WARN
-> - checkpatch.pl --strict is clean
->
-> The reproducers are available. I'm sending them to the vsock
-> maintainers privately.
->
-> Not covered: rx buffers the virtio guest driver posts from its refill
-> worker, where there is no task to charge. Also not covered:
-> virtio_transport_collapse_rx_queue() copies queued data into new skbs
-> allocated with GFP_KERNEL. The uncharged part is bounded by what stays
-> charged in the queue, so it is an undercount rather than a way around
-> the limit. I left it for a follow-up.
->
-> An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
-> SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
-> could break users who raise vsock buffers for throughput, so I went
-> with accounting, but I can switch if you prefer the cap.
->
-> Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-> ---
-> Changes in v2:
-> - Add patch 2, accounting vhost guest to host skbs (Bobby)
-> - Only charge skbs that carry payload, so control packets can't fail
->   at the memcg limit (Sashiko)
-> - Link to v1: https://lore.kernel.org/r/20261211-vsock-l2-v1-1-762f8b0382=
-16@gmail.com
->
-> ---
-> Jonathan Bastari Thamrin (2):
->       vsock/virtio: account TX skbs to the sender=E2=80=99s memcg
->       vhost/vsock: account guest TX skbs to the device owner's memcg
->
->  drivers/vhost/vsock.c                   | 7 +++++--
->  net/vmw_vsock/virtio_transport_common.c | 6 +++++-
->  2 files changed, 10 insertions(+), 3 deletions(-)
-> ---
-> base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
-> change-id: 20261211-vsock-l2-c062f141cc3e
->
-> Best regards,
-> --
-> Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
->
->
+Fix this by using devm_add_action_or_reset() to release the reset
+control and removing the explicit reset_control_put() calls.
+
+Sashiko flagged this leak. Code inspection confirmed both error paths.
+Compile-tested passed.
+
+Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
+Link: https://lore.kernel.org/netdev/93e351e3-5a91-4725-bfa8-1bd0920964e6@bootlin.com/
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+This follows up on the review of the PHY clock fix in commit
+ad34f9a4feae ("net: stmmac: rk: Fix clock reference leak on probe failure").
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+index 051f338bb71f..c9f9eebb8a6c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+@@ -1347,6 +1347,11 @@ static struct phylink_pcs *rk_select_pcs(struct stmmac_priv *priv,
+ 	return xpcs_to_phylink_pcs(priv->hw->xpcs);
+ }
+ 
++static void rk_gmac_put_phy_reset(void *data)
++{
++	reset_control_put(data);
++}
++
+ static struct rk_priv_data *rk_gmac_setup(struct platform_device *pdev,
+ 					  struct plat_stmmacenet_data *plat,
+ 					  const struct rk_gmac_ops *ops)
+@@ -1463,6 +1468,11 @@ static struct rk_priv_data *rk_gmac_setup(struct platform_device *pdev,
+ 			if (IS_ERR(bsp_priv->phy_reset)) {
+ 				dev_err(&pdev->dev, "No PHY reset control found.\n");
+ 				bsp_priv->phy_reset = NULL;
++			} else {
++				ret = devm_add_action_or_reset(dev, rk_gmac_put_phy_reset,
++							       bsp_priv->phy_reset);
++				if (ret)
++					return ERR_PTR(ret);
+ 			}
+ 		}
+ 	}
+@@ -1487,7 +1497,6 @@ static struct rk_priv_data *rk_gmac_setup(struct platform_device *pdev,
+ 	if (ops->init) {
+ 		ret = ops->init(bsp_priv);
+ 		if (ret) {
+-			reset_control_put(bsp_priv->phy_reset);
+ 			dev_err_probe(dev, ret, "failed to init BSP\n");
+ 			return ERR_PTR(ret);
+ 		}
+@@ -1718,13 +1727,9 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
+ 	return rk_gmac_powerup(bsp_priv);
+ }
+ 
+-static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
++static void rk_gmac_exit(struct device *dev, void *bsp_priv)
+ {
+-	struct rk_priv_data *bsp_priv = bsp_priv_;
+-
+ 	rk_gmac_powerdown(bsp_priv);
+-
+-	reset_control_put(bsp_priv->phy_reset);
+ }
+ 
+ static int rk_gmac_probe(struct platform_device *pdev)
+
+base-commit: 80aae0ee2c1cdd80d8233030a9f08f4a3aae5d3d
+-- 
+2.25.1
+
