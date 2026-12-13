@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136824;
-	b=UhpKFmqnErB9MOklunr5FyOyVHNLaiybTBBeUcM30lEqVw9+ow2mDQNOB46lIzWWN5wL
-	 wORlcedSaKPoEr/92EoAgxpHgC5LTgmB+dCj42UMld7dJyCLHVB9Jme2teY1RK5Nkgxaj
-	 q4Q2uwPgUw3bOqO+1nDmkLau1JMlVAwqLLkOtzAnOxnbECcy51d6nJ2XaQdGmvLPN365t
-	 xnVBJjg8BekFaxdH2luTZFx3/FT1Cf8MrUlt17uEfR5vznO6FxALlbL9ALklbQYD2SyzU
-	 vSv9fHCoZISR23Nbh+ii+Ez3tf3RG47YcgUAvf363FoferVLlqxCMXu/NWpvW+A1xUQ==
+	t=1797136825;
+	b=VAg5yhmYhKICq0lsf1yPxvxd0ECbpIlqaYs/5iSmyd+ITkeQGYPTeryxLW0V4op2MJ3n
+	 oBIKQVy1ERT1BqufsTxCmKZ6YegguVBdFNR88yRMWx28Iex50jFAZuZkz4zyi6ADWGPc/
+	 5bMsg7p+CYZ6rYPgAtpoBW9yEc5g4Y1gJsIcI/QSkmzoZgv+hluoXdoRhxVfesNST04Rk
+	 FfGqOuUy+tIyaqjVoZB4dawKuiQgs3CrZivn95fJ7bJSTapWzEBDvJr3P2hJwvoXurSYs
+	 jnrtl2OyZ2Z9oYIR6VnXjiCA7sSW6atTp2vDEm8+uvkponPXWC4MlEt1s39zVKVj+OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136825;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=fdfzlG2RsEF1RCw0XFc2zbEOOlYUmwuioY/CcsosBws=;
-	b=r7GJVYZOXWigNsG+UymnXj9Q7RngnCRlJ6Ceh0kavA4Ny62XkUPXwoXZFFYTzKcM/2qe
-	 rNc0DDJ7+Siga2IhSLHX8l1NWciXKNenaCzQ2ME02pnQyB+sa95Om+6Pzhf0wArWLN40p
-	 nvawy9yqEpASi1E2sFdPGkVRzDBSEXniaqdMSZtV90BrBrxMGNbAPZmhauch1yLNPKTnX
-	 Xf7P5nG3hOt5ZphYOO/RsR78hyovi8vljQs2V/3FiZl9L1ulE8JSxlag8aM+iR5Lvy4Lj
-	 Rb5n3+hC/hkfz06qP9x/ECkq8xY7xFFche8BRpgKpOn+P4fv+AIxnU1Gko5DIoKv1sQ==
+	bh=P8IWQiT/gQA3uMdS33rF091zZmF29Zp8Hrfc4Q6hj/0=;
+	b=UD4UAP7CeKcrVo04mVKrgq8n5qIfL3RDr4QWp4zVTcoYrlwdelU1qZ7M01RyS40Um43Q
+	 aJE2swgwcP9SwIuBKYT1wP/f/yVicVYEsv5h12Q1v3+yKq2pR4kZw3xs0G6xjmdMX3SXr
+	 yKWX1/LQJIBUs4CDor1D8wfM95Xn76QjyWvz7hdgF+nx4AwOCyV0shtfq4CC0vOvYlCrB
+	 BCWn2SNPl3T0kFMBRyJcgRIw7TLli7uAzrQPe9DEv/xb1IEhHkKc7vcOGCr1CD8xEoHBd
+	 Hcjqn522iPB9vWKJDBz1T/yOjay72sS8meXC/CSvTtC89awCj9CLTvaRyC8y151uYcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAOF8VEf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZdqhIy1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB9860A260E;
-	Sun, 13 Dec 2026 04:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E7B606A695;
+	Sun, 13 Dec 2026 04:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAOF8VEf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3361F01568;
-	Sun, 13 Dec 2026 04:40:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZdqhIy1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6F81F01569;
+	Sun, 13 Dec 2026 04:40:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797136823;
-	bh=fdfzlG2RsEF1RCw0XFc2zbEOOlYUmwuioY/CcsosBws=;
+	s=k20260515; t=1797136825;
+	bh=P8IWQiT/gQA3uMdS33rF091zZmF29Zp8Hrfc4Q6hj/0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UAOF8VEfmeHfwX7mBJzC/P2XS7nB2I7rGYXiub5zX5sAhbZLbENqIEymPk2P8utME
-	 jfga5kLIrkaRv+787Q3dZ3vf9KxOMktzpukPegndNPkfNNB2FNd7PBrm/OOo86m6hX
-	 LPcUPOOJE4n5p9GzFVmVvU5OaCoQMwXfZ4wvHRDN2FzWWmN7/XFY0XeeObgSje/qo0
-	 2piE8XS2aa1Z3RUtgPDD6eKE2wvVDjJbgc47ZQcawVEbnsK7L4JghbeLgaWyqEszjo
-	 O6cr1P7KT244PbrFnqog+734/PYAueqBRQfPdoNZElXtyQID1C+r/FsIXUjW6/VIy4
-	 dsMaSAInmAeug==
+	b=PZdqhIy1YZOzza/SrYPuNPYo/DiL90J8PyokS/jbFddx4VvdUumYAP0+Xig90pUsN
+	 sXh2cRQHaGS5lQkr1rMuy9aQUw++dUXmbfIexkRmLJb/DS23dFfMrwaEOyxgbwbjvt
+	 4bGbOx0ri1pk325f+YDAFo+EqFlGC8sBmceF8y8nYlTK+0LdnO6nJHwdqmLNcjsa+n
+	 lOcAsIBgSj5CQMpdk6Wgo2Zoigbo4TUd8BvQ/vn5MDBS5QpLwMizm/9eCMfMoa1Mxd
+	 0nAwe0jFnhFmqhb2JEMRjYJGq9F9x0QB0s+eFFPt97motfYjJtvvlmZ9cWsiefrv2u
+	 KGEQivMojzqZQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AB23808236;
-	Sun, 13 Dec 2026 04:40:23 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB443808236;
+	Sun, 13 Dec 2026 04:40:25 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] dpaa2-eth: defer freeing S/G table page until after
- Rx
- processing
+Subject: Re: [PATCH] net: usb: replace GPLv2 license headers with
+ SPDX-License-Identifier
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179713682214.1630761.15923912294611450229.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 04:40:22 +0000
-References: <20261207080748.3315082-1-0xbeac@gmail.com>
-In-Reply-To: <20261207080748.3315082-1-0xbeac@gmail.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
+ <179713682364.1630761.9738114319552388361.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 04:40:23 +0000
+References: <20261206221614.307652-1-enelsonmoore@gmail.com>
+In-Reply-To: <20261206221614.307652-1-enelsonmoore@gmail.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: s.shtylyov@auroraos.dev, kuba@kernel.org, peter@korsgaard.com,
+ horms@kernel.org, pabeni@redhat.com, andrew@lunn.ch,
+ andriy.shevchenko@linux.intel.com, linux-usb@vger.kernel.org,
+ netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon,  7 Dec 2026 16:07:48 +0800 you wrote:
-> For scatter-gather (dpaa2_fd_sg) frames, vaddr points to the RX buffer
-> page that holds the hardware annotation (fas, ts, fapr) and the S/G
-> table. Both dpaa2_eth_rx() and dpaa2_eth_rx_err() call
-> free_pages((unsigned long)vaddr, 0) right after
-> dpaa2_eth_build_frag_skb(), while later code in the same functions still
-> reads that page or frees it on error:
+On Sun,  6 Dec 2026 14:15:58 -0800 you wrote:
+> A few files in drivers/net/usb contain GPLv2 boilerplate text in
+> their header comments. Replace this text with SPDX-License-Identifier
+> comments.
+> 
+> These changes were largely scripted.
+> 
+> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] dpaa2-eth: defer freeing S/G table page until after Rx processing
-    https://git.kernel.org/netdev/net-next/c/c7213c984a3c
+  - net: usb: replace GPLv2 license headers with SPDX-License-Identifier
+    https://git.kernel.org/netdev/net-next/c/54d25dd8dab6
 
 You are awesome, thank you!
 -- 
