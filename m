@@ -1,93 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203138;
-	b=lF3J0H7q5hfxV6BsguyapYHYT1XYv8MNdHSvCo6RuPIgZ7yLHaCLQH/1kDw1oFG7MeNB
-	 VRCVjOibb+4Jaclr1jf3bmkGM3pg+CwrX8y803kRkV1kyO2OGepdcREGPo3Bj2GAi+v0V
-	 t60XH/4cB3YgL9dt76/wlXX+JHzZTrU485ZYAU5HA3NM06Dir2nbx5dzLPxU6adRSbZlG
-	 HcBG/pBcF5kKP6HxVRkOM1Ijso64oTk3INNHt6i/GH+BBYPnfGsWMCQgt5aB+uNn2QY6S
-	 +d3v4Z+vJD/DLpYg4bGvqOjx1mhCtYovZZuBawkZCvK1fSpwVNIAYshCCd3xyk5+8KQ==
+	t=1797204541;
+	b=LyTZTsYxDw2PmPsoAN2YRRyJhFr8Tda8xm82ZFC8busfj8ctADB12HTxUmqiPzc/oHfL
+	 LRPWe1JICmiwUjZHC6DiHl+iCYqkuKF+KLeJpM8pwNAZLQ0zexALw2Ijjwxcl5GKG3KG6
+	 slKBV17A0pdTXqqA47dT9xqW+XdXdHXQ/o8m4PGHGD6bprjuaI0J0lPVcMJJlqVkWVVI3
+	 HyJajsaDY4a+SIyB+6qlioyQT1N+uCsD2SddxpRn+KvWxuFJBlYecAzAcUX3emUHLz7MD
+	 CPP2uBCaXydvTBSynFGqFStw93C0rXiE+v7jt5uWX0h/EPCMU+/88GMz6Gyfi6xMk4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5COtZ0X4tDAOs8hj5c9RgDIpfhzIGbmysSJUZuC9B2Y=;
-	b=okja5usbywFq67DLcUSvDyyb6LDRJLecXz8511ppEyhj1BxSGY+4jL00BposOpk2sRIy
-	 4CmFuAmY0bXIPeFMCP90CUV+MRi2r6FgEcktfqalSrZEUaeyDlDy+xd2CwkExIbFAu/rr
-	 4tUeSAPEZQCGvAivJQPvYtiRmX41SATPY8n2ILJinFxTxIgYWnC3hhFxr1OjNXsBp3iJh
-	 7oaN8aKucFOmb/PdU9NMQERVIGK55nD0HY63lDSA5fkR929rCDauaz8B5UcyCGAmqGqSL
-	 yUHs5VLfr8GKytl0Jb7Gyjw/Cr3PFKy0qo3sWrWgS5Qf7XPQTMNGFr1yFrqmGKoVKOg==
+	bh=LCUzQLETmdLABByZzx4IJ+vFtvVCfKl8J5QubG6wJa8=;
+	b=qy+T3/dB4Lyc6wIRmVbS7IrQ6a/XpVqUoW/1PfGxi8K+OfnjhU8EXrKJvlkkYWBger4j
+	 L1WLvf/ZdnQgGzlzamIVAzPjlx1/jMCnX7FRpQufY3Po1cJ0x4M71p9Pwj5hlT99X1scn
+	 LiKuF/95ww+XDM+grHd5xITm+7jop1MyjjcS86U2J2K5fIiQnp7kcAl4u7+zXiW7d2eAE
+	 KWUOrlVQ1O7zS2Zzu7WP0evYLUAMAagTZ/qw9RnzWFsIud4TBH5TbgpqUDX4dvMw7Ithd
+	 HyvpMXGBV/iiaJOIw9NzLRXmGV0vM+wkID4Pv+xz2pnaz7CjJlMCDY1ebKYa5Et2UxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGNmtscR;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TF95/XXg";
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD1A606A685
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD1A606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395AB606A327
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395AB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGNmtscR
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so3340055c88.1
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TF95/XXg
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1475442a91.3
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:29:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203137; x=1797807937; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5COtZ0X4tDAOs8hj5c9RgDIpfhzIGbmysSJUZuC9B2Y=;
-        b=hGNmtscRM5+vO9gA9cRUBD3v8u4D3Oc7KSEMjjQIXB75SAFZb1ZeAEy99C9MKuS697
-         whtOiRViGnMW1nT9knWNVuSfR3kiPBCi3XMjXNxpYpbPBjzBAbEDv04GV0eea6P70jCV
-         bWcDiWoFXPkUA2oniEQr/GPIp6Fhwj3UdBCBJzVgSknc/LD3W7YKfV4i+t9MhEqn9kDy
-         dz56m1E6K6V/nkQY8ZBlYk7ERij5jw/PZozoLUhqdWESnRAugRY9cG+JlIKA/JH09WOy
-         AjP7/XeJQeWRXiJTYyq47Y9Cb1VBkMT3038sdmKnoFBHcSzERw8sHbe0iZkYhFP6pnOc
-         ZU0w==
+        d=gmail.com; s=20260707; t=1797204539; x=1797809339; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LCUzQLETmdLABByZzx4IJ+vFtvVCfKl8J5QubG6wJa8=;
+        b=TF95/XXg8d0cLGhshRQ9zD3QvwWZYk9Aqib3LLmfgnlctmMe9wt5Oj7s5cUongz5aO
+         4dBtg0fle7ZeUZEnjnTzw5EU6iOvsOGFAMXCgvrlOOCsLeZfNhNsXzvVO16iiLCrPQ3h
+         Vkvd/MliVwCqV9gAZXvatmMnaU/Pj0tebNUXtkPSTqs17QTllGEtT5X4gMhobPv1AILA
+         SCi8oqB1LzYPxQipU85HnrJExF7JGFZweUBeB5K9STp4P4karWKYv4Vpym4MD/79Ek9g
+         o832fXjrJEWYf/E0QPztr13HHWoVay642Y8kcAjKBNu6o4b8OIBALIych06PeAcrvz3V
+         t8ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203137; x=1797807937;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5COtZ0X4tDAOs8hj5c9RgDIpfhzIGbmysSJUZuC9B2Y=;
-        b=EcFX5GW6qZo1dRDfGiBxx4Gwb/IobE6BFug6qOFh5HqA1NB/kcx/gdV3kJ0zVCKLCb
-         EHrS75lcyRgQW4s8YlBEUlxe0YISGrfJZk/s8tZjc4JxTchCwQDVbHK7BHDswmiY9PhN
-         oCvQiWoGNDRdXFe7SLDBK2fk42EJIjmRIZyKr/uBHG4gJ4QNaWalC46gcqneRHVnfjvO
-         iNBJttXLzDG7UIZqOqV6hAdv2ZWxy7xEZfSdsCpu0AbSNuJb4eKR7EaD9zEUZxqdTyhI
-         HmScaLhYE6Nuea83pCdB/nsoUZkkijqhOp/7JxTdUYw0W9rOeBdUSRHf2zVAKOyiSPqc
-         4KrQ==
-X-Gm-Message-State: APuU4Z/O2EINBTVCnShRVeZmKfepqAG7v7htojhVigqViyTe/mhNclW1
-	fRweVRjFmC9Vr4HhhUJQV7oz9PECJQhxjta1G8vU6CTZw3Hmqms24yy50lzspA==
-X-Gm-Gg: AZFdTZdQRhePmtalCTiUFrw+oGWJFJ2pmv56L0NVOw4NTMZoMxrIn+87hP2B1egP0Bi
-	soM3zHSRpAd1jsZEPhK2lZxq0gkTgijw4hu8UV7ORyPpKnLRFpoM2h4W9ZVeZpx7O+9V3ZYG7eE
-	ctyIt21prbdFxGE/jD4TxGJbX5/kXU5Ux9Dk5X84XcAjsYzWldXa2KmCXM1TZlkf4rInDVy/5/w
-	4i7zkelvkTRLzXDk2a39tyPXk4iuZ8QeJVPzIwsJ1r//amjHlp+QXIt4X82x2DR2vjCFYxZ2pXN
-	zvtNOdag8cuf3BEacvNmpyXgIphXGEqD7iFp3GlSJmEkOOas4xQSYZ29fxgAGF4koUTVByFkHys
-	YxLWdZTcBPTdMwDgiIYrclBGLGCABKkbfByapdu5xaKmx/J5Uo0cs4JvvnI+E5oXz42CB9V9IcZ
-	tJYdh1dAxNqZGGtf01i2HbGUSSs6d6GWmaMLextxoh5IpxrBqA2w26P7+Fce6A0hVGqylODQULv
-	CnuDqv6BCrxzWtqMD6ZG5VujMn09Ty4Jmpd/141O+ccf8QVyZIJzcwofNVqPwtvH9zese+K6Y6P
-	5lHrb1RdvQnMNefmWOGKB/SFOot1ZNF/HsndZ0YVqSMGcCM0KHwtLNKTIy2n/MmaBwMNQ5Oy+QH
-	VdsmX2ynIB+WXHr3OBAvjq4sUhxLi4weZXIbWW0Veo2khmw==
-X-Received: by 2002:a05:7022:b15e:10b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b621b86ebcmr3800092c88.17.1797203137014;
-        Sun, 13 Dec 2026 15:05:37 -0800 (PST)
-Received: from l ([2603:8002:ea00:6800:f1fd:eb00:2fcf:8370])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.36
+        d=1e100.net; s=20260707; t=1797204539; x=1797809339;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LCUzQLETmdLABByZzx4IJ+vFtvVCfKl8J5QubG6wJa8=;
+        b=LhEVi4TmtDPlDq7QQUnieluqHylQXRUgbpHPuELS571h9umYrq603I0KM5+sQI1Ot/
+         sxZxJJ5CI0JYc9Mdo+sJZwRSwkpkR7bgjaZMcSmLdijcKmYgnhX/pOwcJtaSKyjvsVOv
+         AgdYQn69nKixSkEVGmw4NgSLXrJyQcClCqJd8Bq4c29tscpcB/FS+uQz3iIJzFtrBmCG
+         iDcBhVc5jQCPaSaxYjK+tH1fPvLEnR/Qe7vuXuF76CuNIkB4bjzI3sVcwEIchtjL7TXp
+         W8ghTRtmNdc3mC6lX43hRCZn864emNnFliF0MqH0de7/iBClRBZHHhIpQeqys+qSlABq
+         A++g==
+X-Forwarded-Encrypted: i=1; AL+hErE8ou3hAgTteB5okZLtcuR/z1PziDLyNXayX4Q+CsxisksAJqZRJLT83KjKHQ6U9sBrL1R5yTg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqsHywBBTxh3GbtM9pN9fBhzZw1xwJZqCWARbj6Qw9MClEm5MI
+	qdVtfmkltkzM8ZdeLe05nw1Op5L0j4yDauv7OnsxOrVA9ktvW/YggAmg
+X-Gm-Gg: AZFdTZf8JyNZV+u7u41riAjdp+ZMuc+oq/rSxCaMfBfxVRzw9CPEDOD+58sT9Nz8n9f
+	ic8yC/x+bvemE9C9j0EEcBbaJEojb62BH+82MuzBu1CKLg8xtgMF+mBI6E9aONn9ouAKiODwDdZ
+	AMWoFpXEWnJNckH1jU6rypo4yvivX66ri3MSwFZu7Oe5L/fzZ1PzMoUEo+2uMvY1YQgmvOqznrm
+	HYWyuDUWHFDAjuxdtWcQ/jt1YXdmCdZtAzCcx+uNCteKxFEJuE6JXDItwMDQvKiqi7PmKXfjyH9
+	rNzO0IoUlPLPijBLuXDJ4X2CeBu/1fKqdWlJQuhfC/xe1xYTTh7kd9l9KwaBu+yv7wAMKsGmrHN
+	Y9aDa3N2hZ8Lh/xwOtyfGU9mUvlupuVaEweqfscXHVe1l/v3iJyF5V9sH1dkWumVAKftWUBDN6q
+	cYaezaFzpMlMymdF8BjXWviDBI6bCHxw/q9cm/PYZP+0JfWV6rSs+R1m9dxBTQv83ZxbK6nakI/
+	49Y2Utxt6NXmdqPR+imc7ssUpwCfZ7H6YZW/71YxxX61+/Tvxa6NEzralZTPoHLwbpXgxhSx5so
+	+0zYI2h4Oo1hGoWtQCf7mmcgnQ+XmCpYMISAOEzIbLBMAeGJh0jJROM9rAifzs1CsLt3WyfanTO
+	7JAOk9FeqEnv4iRka83z/QutTHkY1Lw==
+X-Received: by 2002:a17:90b:5590:b0:3b4:ab19:ae01 with SMTP id 98e67ed59e1d1-3b8e0648d9dmr3705175a91.21.1797204539413;
+        Sun, 13 Dec 2026 15:28:59 -0800 (PST)
+Received: from jmaxwell-thinkpadp1gen4i.redhat.corp ([210.185.90.163])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm12234640a91.2.2026.12.13.15.28.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:05:36 -0800 (PST)
-From: Dave Seddon <dave.seddon.ca@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Ahern <dsahern@kernel.org>,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 10/15] ip: l2tp: do not show the previous session's cookie
-Date: Sun, 13 Dec 2026 15:05:24 -0800
-Message-ID: <20261213230529.2107201-11-dave.seddon.ca@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
-References: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
+        Sun, 13 Dec 2026 15:28:58 -0800 (PST)
+From: Jon Maxwell <jmaxwell37@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Jon Maxwell <jmaxwell37@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>,
+	Dipayaan Roy <dipayanroy@linux.microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Aditya Garg <gargaditya@linux.microsoft.com>,
+	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] net: mana: Clamp the recorded RX queue in mana_select_queue()
+Date: Mon, 14 Dec 2026 10:28:27 +1100
+Message-ID: <20261213232829.3313276-1-jmaxwell37@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,58 +115,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"ip l2tp show session" keeps the cookies of one session when it reads
-the next, so a session with no cookie is shown with the cookie of the
-session before it. The same goes for -j:
+mana_select_queue() falls back to the RX queue recorded in the skb when
+the socket-cached TX queue is unusable:
 
-  # ip l2tp add tunnel tunnel_id 1 peer_tunnel_id 1 encap udp \
-      local 127.0.0.1 remote 127.0.0.1 udp_sport 5000 udp_dport 6000
-  # ip l2tp add session tunnel_id 1 session_id 1 peer_session_id 1 \
-      cookie 0102030405060708
-  # ip l2tp add session tunnel_id 1 session_id 2 peer_session_id 2
-  # ip l2tp show session
-  Session 1 in tunnel 1
-  [...]
-    cookie 0102030405060708
-  Session 2 in tunnel 1
-  [...]
-    cookie 0102030405060708
+	txq = sk_tx_queue_get(skb->sk);
 
-The reorder timeout and the interface name are kept in the same way.
-Clear them before each reply is read.
+	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
+		if (skb_rx_queue_recorded(skb))
+			txq = skb_get_rx_queue(skb);
+		else
+			txq = mana_get_tx_queue(ndev, skb, txq);
+	}
 
-Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+	return txq;
+
+The bounds check only decides whether the socket-cached value has to be
+recomputed; it does not validate the value that is returned.  The
+recorded RX queue belongs to whichever device the skb was received on,
+so when a packet is forwarded from an interface with more queues than
+the MANA port has, an out of range index is returned and
+netdev_core_pick_tx() complains:
+
+  enPX selects TX queue 43, but real number of TX queues is 32
+  enPX selects TX queue 42, but real number of TX queues is 32
+  enPX selects TX queue 33, but real number of TX queues is 32
+
+netdev_cap_txqueue() then forces every one of those packets onto TX
+queue 0, so besides the log spam all affected flows collapse onto a
+single queue.
+
+This is easy to hit when traffic is forwarded out of a MANA port.
+Other devices may size their queues differently and end up with more
+TX queues than the MANA port has, so the index recorded on receive is
+out of range by the time it reaches the MANA transmit path.
+
+Wrap the queue into range, the same thing the generic path does in
+skb_tx_hash() and that mlx5e_txq_to_ch_ix() does for mlx5e.  A single
+subtraction is not enough: the recorded index can be an arbitrary
+multiple of real_num_tx_queues, so use a modulo and keep it off the
+fast path with an unlikely() check.  Read real_num_tx_queues once while
+at it, so that all the tests agree on one value even if the queue count
+is changed concurrently.
+
+Guard the modulo by returning early whenever fewer than two TX queues
+are visible, rather than only on the existing == 1 case.  A torn down
+port can race the transmit path and report no queues at all, and a
+modulo by zero there is a divide error rather than merely a bad queue
+index.  Returning queue 0 matches what the single queue case already
+does.
+
+Clamp after the whole block rather than only in the recorded-queue arm,
+because mana_get_tx_queue() is not bounded either.
+
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
 ---
-Tested on x86-64 as root in QEMU, kernel 7.4-rc5. With show_cookie.t,
-to follow in a testsuite series, 7 of the 12 rows fail before and none
-after.
+v2:
+- Make comment accurate for current kernel revision
+- Snapshot real_num_tx_queues into a local, so the bounds check
+  and the wrap can't see different values if ethtool changes the
+  queue count underneath us
+- Wrap after the whole block rather than in the recorded-queue
+  arm, so the mana_get_tx_queue() path is covered too
 
-"ip l2tp" cannot change the reorder timeout or add a session with no
-interface, so those two were checked with a small netlink sender: a
-session after one with a timeout of 500 showed 500, and a PPP session
-after an Ethernet one showed "interface name: l2tpeth0". Both are right
-now.
+v3:
+- Protect the modulo from a divide by zero when the adapter is torn
+  down and num_txq is 0, by returning early on num_txq < 2
+---
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
- ip/ipl2tp.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/ip/ipl2tp.c b/ip/ipl2tp.c
-index 97f7ff08..48b2088a 100644
---- a/ip/ipl2tp.c
-+++ b/ip/ipl2tp.c
-@@ -343,6 +343,12 @@ static int get_response(struct nlmsghdr *n, void *arg)
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a..707ce380163b 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -684,20 +684,32 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
+ static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
+ 			     struct net_device *sb_dev)
+ {
++	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
+ 	int txq;
  
- 	parse_rtattr(attrs, L2TP_ATTR_MAX, (void *)ghdr + GENL_HDRLEN, len);
+-	if (ndev->real_num_tx_queues == 1)
++	/* Also catches a torn down port reporting no queues at all,
++	 * which would make the modulo below divide by zero.
++	 */
++	if (num_txq < 2)
+ 		return 0;
  
-+	/* optional in a reply: do not keep the previous message's */
-+	p->cookie_len = 0;
-+	p->peer_cookie_len = 0;
-+	p->reorder_timeout = 0;
-+	p->ifname = NULL;
+ 	txq = sk_tx_queue_get(skb->sk);
+ 
+-	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
++	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
+ 		if (skb_rx_queue_recorded(skb))
+ 			txq = skb_get_rx_queue(skb);
+ 		else
+ 			txq = mana_get_tx_queue(ndev, skb, txq);
+ 	}
+ 
++	/* The queue was recorded by another device, which may
++	 * have many more queues than this port, so wrap it
++	 * into range like skb_tx_hash() does. Also take ethtool
++	 * txq changes into account.
++	 */
++	if (unlikely(txq >= num_txq))
++		txq %= num_txq;
 +
- 	if (attrs[L2TP_ATTR_PW_TYPE])
- 		p->pw_type = rta_getattr_u16(attrs[L2TP_ATTR_PW_TYPE]);
- 	if (attrs[L2TP_ATTR_ENCAP_TYPE])
+ 	return txq;
+ }
+ 
+
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
 -- 
-2.56.0
+2.56.1
 
