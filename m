@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129010;
-	b=pmD6dW0FINx5XiltfYvZdXMx7lApLlOPNsd74vIT7y99aveWtZpbjyRY5v0lOEwNEIa/
-	 dRwBDkoHXNymqx1t8Tfv94TEX/iM6JmEaTRisOHDQUDcwofqTBTt4vbAFGnVIdr8fCfR8
-	 s7kJ9WHMMxZfJ5gzRhYrAbNo3EZou2QZB+NK+L+AOmVq4dfupWrO/0vJLry/iuXMvIOzd
-	 SqEtIOPZC3puPNgRmy23a80LtqTAyBoMzC/F03XTMLXP4Q/iKmPjBjwThO4krOG6tqPx3
-	 Kzyk408D0o9+TyzQ2/jM8oCI4vOwyuz3JDUmbJd4GqVrS88Y95jesYI4WsO+fPnmMkw==
+	t=1797129012;
+	b=CrwOvpSeAA7ib6OnXuv0XTkXim5WGa6MwcBMDPzatcSxfCtL5abNGzNzkz6v1NdbFBi0
+	 XIe+fOcW3AuMtGWP8EE+caLFFuztb2BKSPH0ziE3VnLlg7bxM1aBUKD+yrTyJF4PwHd04
+	 cWg1d/dbBR0XsKbuKsemqjgG5aIXGCCXmGhwu/xD3AyANN/thchFbdsMzsyTV0mf4sJS1
+	 yNVo5/ucIXZ67JOK9ZYp8RLJF1ZdJwQokIEo2vRUzB47FEJaMcF5sGFvY4V0KXqJ/HQp5
+	 F9o8bmzMnkzY7ZFbBQuTqNyNaO7lg+c17SRmvaLiTJO6Ef2a54XaGPwgLUvhG7V5GfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129012;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=cYSk00tOgYgQTfC2f2zCc/iM9um/rNHNAa56qcUfmy8=;
-	b=tsjPgpM1p+L3iNhbNP2dcW1gFooehgZNecBqi9eln2pbghgB9GiX9S5/gCyNkOpFqBf2
-	 zBIFcym3NKMz+yH/cRpdknFbx7koZZN3wmYubZdntMT87bxFBLkD6e6MmzyxSIxjB+fyY
-	 4Tqv0Bsq87VeKh2RmAdUi47M+QIZDkIuxmYSl40Z9JljBVSBAspY8tKQX5AnQa7AvgtdW
-	 pGIuxZWhEQ7X8wBDNZ8tuqroPiQa3ecE7oK3ZjIF6f8Evdua3JJQBo8BCVpzLCkgxc8Tw
-	 1TNrUO7ANR25qWcl2ioISzBScuPhXMSqHaeSte44L6Dyqjw6E+NRY6mCqm/4WMbObUg==
+	bh=D1iRGUDrbRW+P82BPNA9y1zhmzp9aP9RGALgEuspUX8=;
+	b=3rA2Pm7RtijhjpCZqt0CB7qwOlHt+chH00kBVHA27ME5EUJivClu7qpCW5R2Ef+/9tBE
+	 jtjh7hQTYjz4Dds+Ab3wJEK6emVN+hlNVWoPn1N79VvQdG7DyuVOBc2rH2nMhq7qPNDRt
+	 W3eOY97UhNTa+qnJn7KGIJzKdzeyPMLMKcnaFa3hWW0l9dZBtmtWeqDL1AGrFWnBAniyK
+	 DQgqJZYLCTTtkhw6sXhZtfEQES4XoSXnD0WU7C7VgdPAHLpaZhhPi2Z7h4L3o54PGqOf6
+	 o0iG6xfhyLV5uB2DqvZIK4r2pqinBRlyEWVzLB6nZGckMUlxDComvVWzlwG2+mKqwLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y8N/tABz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdnDh04C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4F8606A336
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 02:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0B4606A682;
+	Sun, 13 Dec 2026 02:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8N/tABz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688391F01562;
-	Sun, 13 Dec 2026 02:30:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdnDh04C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7161F00936;
+	Sun, 13 Dec 2026 02:30:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129010;
-	bh=cYSk00tOgYgQTfC2f2zCc/iM9um/rNHNAa56qcUfmy8=;
+	s=k20260515; t=1797129012;
+	bh=D1iRGUDrbRW+P82BPNA9y1zhmzp9aP9RGALgEuspUX8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Y8N/tABzSTYE7rX1RzQ7X4xyB7VMK1eZ+ogAQUJ1f12dTL6Y08ul2YsIlOGxR8q37
-	 7Cnb/6gJpEsCt52ZyBvp25Rqy5dk5Qu0PHChec9+sYGCmcIfZEmP1uEUbgD+lJT7xz
-	 jJKAq6eBGJqjVtzByzy/F8ShNDN5fTXZ76H2Ozka8bUFH5lm14xqlURBzxIoTXa+wM
-	 MgkHClhBCb3eppJv6uSQ4IL0pXZ5LD8YPcKSFu2uYx1s5Iw2ept5/x4stEGsoXd5kz
-	 bcTqGWuUe5cwN1DxEYWXN5NOcuitCQWxZP4T2agmOVdKNHNQVx+6tVxlNqRNLZLeuz
-	 9njkJgL319Y8Q==
+	b=NdnDh04C3TISW5ohD+XkZunAm4u+6bv+UvQz3xNypsgV5C8DXD6fBHf+cyF5qg4Rx
+	 7rajxS4thp1u/Tubx1cyx+i2YH1CspOZIEol0ivhiR9k+bYgJ3eifRGV+4FiV0aACw
+	 /o1ZylPLkGZQ5NyKEXeFgWeonlKqQNVD68F94X8tgIWZeXfS83/+THMQx3VzrMYBpN
+	 urh2Ol4BMEXdkQe5/uJfzoQGKyrrZ7Wd/KfcSVLCyoDtkjzAIwfgFeSuAJOvnQR9pz
+	 9TULBSf6xcVyS69QV2emif1cGlEGu1HGWmsqwWb4dGnqlzO7/LK6IYFhCoP1+vClEr
+	 HuNTblx5MbxhA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C093808236;
-	Sun, 13 Dec 2026 02:30:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C1E3808236;
+	Sun, 13 Dec 2026 02:30:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,60 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
+Subject: Re: [PATCH net-next 00/10] mptcp: misc improvements for v7.5
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179712900914.1592911.2220139850601437810.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:09 +0000
-References: <20261207080058.1529334-1-zxyan0222@gmail.com>
-In-Reply-To: <20261207080058.1529334-1-zxyan0222@gmail.com>
-To: Zxyan Zhu <zxyan0222@gmail.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
+ <179712901039.1592911.16609826180958521815.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 02:30:10 +0000
+References: 
+ <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
+In-Reply-To: 
+ <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org, fw@strlen.de,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, josef@toxicpanda.com, quanyeyang@proton.me,
+ rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ linux-trace-kernel@vger.kernel.org, gnoack3000@gmail.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon,  7 Dec 2026 16:00:58 +0800 you wrote:
-> DWC_xgmac protects the safety-relevant control registers with parity:
-> parity is generated for each write to the protected CSRs and validated
-> on application reads and on a periodic safety read.  A mismatch is
-> reported through the CPI bit of MAC_DPP_FSM_Interrupt_Status, which
-> the driver already logs when it handles MAC safety interrupts.
+On Fri, 04 Dec 2026 22:44:32 +0100 you wrote:
+> Here are some unrelated improvements for MPTCP and its selftests:
 > 
-> The feature is selected by DWCXG_ASP_ALL, so it is present in every
-> ASP configuration that reaches this point (0x1/0x2/0x3); the EASP-only
-> configuration (ASP 0x4) has already returned above.
+> - Patches 1-4: make sure RM_ADDR are not lost when receiving or sending
+>   them, e.g. when they are close to each other or to an ADD_ADDR. These
+>   are non-urgent fixes for issues found by code inspection or during a
+>   review, that can be backported if needed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] net: stmmac: enable the XGMAC CSR parity checker
-    https://git.kernel.org/netdev/net-next/c/e944fe7062b1
+  - [net-next,01/10] mptcp: pm: work on a copy of the received RM_ADDR list
+    https://git.kernel.org/netdev/net-next/c/aafdae6001b4
+  - [net-next,02/10] mptcp: pm: don't drop an RM_ADDR behind a pending one
+    https://git.kernel.org/netdev/net-next/c/edcb09ba3de2
+  - [net-next,03/10] mptcp: pm: don't drop an RM_ADDR because of an ADD_ADDR
+    https://git.kernel.org/netdev/net-next/c/b36d27001bdc
+  - [net-next,04/10] mptcp: pm: keep an RM_ADDR when computing the MSS
+    https://git.kernel.org/netdev/net-next/c/87b331bd95fd
+  - [net-next,05/10] mptcp: annotate lockless access to msk->scaling_ratio
+    https://git.kernel.org/netdev/net-next/c/6bf39f2d44d5
+  - [net-next,06/10] selftests: mptcp: join: dump stats with right title
+    https://git.kernel.org/netdev/net-next/c/e56ccdf87292
+  - [net-next,07/10] selftests: mptcp: sockopt: pass total bytes to do_getsockopts
+    https://git.kernel.org/netdev/net-next/c/245ffef82e9d
+  - [net-next,08/10] selftests: mptcp: sockopt: drop unreachable FIN accounting
+    https://git.kernel.org/netdev/net-next/c/a635672270c8
+  - [net-next,09/10] mptcp: add msk_is_mptcp() helper
+    https://git.kernel.org/netdev/net-next/c/6ba919eaa739
+  - [net-next,10/10] selftests: mptcp: print stats before socket closure
+    https://git.kernel.org/netdev/net-next/c/15c6c81b31ea
 
 You are awesome, thank you!
 -- 
