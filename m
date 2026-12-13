@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191643;
-	b=BxyfSuLpu8XoenynU/Kt0rcaFfWbJdsvuS5qQ067Qa7pWhS1zPYciQoVjDnMltY1IvCR
-	 0qIbhaZQOSeOyqD8cVwqG5X/d61B8wW1rtbM0eQ4S8SQ9E+VAzxbp6j3TeAR0VInMHUCI
-	 nEG0ryW8yf8KnrF6Mnzj9UPPTaE1+TRlRUSrfX1FPYNy9cN9GiJPM2K7PIzHu4rRLR4b9
-	 eaOQdjGomHz5Nm717nqVVmsQNGtBF0oEpaw7GU9UQ7V7h0i7bXidYy6WFRK2XWE/oTP7g
-	 8U2gQJJq4FoSFtsIwq6GC+f0e/hRXEUkJwfAJKUKHVYUUys30T1d8LnQW9m1V5474mw==
+	t=1797191640;
+	b=R4MWVln2yzptYnmyK6q7DxPicYUOud8jhaK04gPp2O17OIr1dRNApVLK9hOjnnkdLmsB
+	 eD0I3E6xgW/R/lrShdumto4/k9GqhBg10QFFwB20wiLZlHZhY6HCiVjWjArridI6BuPh4
+	 bnyN8gVAFIVhqbimATKi1t1N1rOEMooGbAinXlysQ1bfy5Wz6IMkhJsgdy8Ds1yTnta9o
+	 Y7mCt2OblMNdlQZgdPhjf9VNdosQBE5+ObEPKf/fZ4aKHIg+Cc/wDRNr1B1MgSKy6hULr
+	 d38VtYpQU7c82NXYz7pDEyVPANE4qtJxy5xzVViPnp25Dd1rC1K8eoSSR207b79DnjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191640;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Mc7HT0pV/Sd6Blp1BHmmekgiz72wPyAnRI4AdZ+meoQ=;
-	b=PLyt29c9gfvoW26y+I1FAbUhwdlk+QUHBZBuDav3/uNEPx+4yXYaNLl+fgpYk2OC2LIk
-	 eWH4kkSe7WCVc2sFkXkg0eVr0nxYKWSDQefwZd92TyLwmAlB84Fe1eYYBF2sVzJJtI+k3
-	 jajM/qDcuNwZDsOavcAmAIBYlVjxmzqmDdZSQNgQ8PJbZlnsgRfRQbtjUqsbUY0kEenEs
-	 zWnwQVJ0pofE5ZBST1Jmv6vrBs/026QFcOpGJ89XWn4sCf6Dp3B90xWwPVqUZuwbHsP/3
-	 ENf3JSCHDee8NVIf/CqLPRYWRwJYEkgbLnAVTJKlr2oJkoEbGie3gf5lSlPRUczR4cQ==
+	bh=KRMqu4kzq57Wsafm8o88GGJ9Rgj40XCotfEz1falnnU=;
+	b=IRbf18l51qHE1tOJ9rn3AZsA5hQTgi2fRhN1ih9KAYBgWXUO/S7KVLKwwYFWQb1mHg20
+	 Ho0Q14PySSLPHlG2UQBI/waIZY7fmdtrxt+GNvMLuKLcWSzocifZWowZLzIqhN+2o/uNc
+	 f0ktKOxc6xWhZ1ORUgQL9Sn7UGWTjgqsJ9rQ0+253JfvDulH2Bc6xiS/743sCk70u/AZf
+	 0fS+CXhTr5AxXf79rk1AeYynu80/FkcRu0LC8ywIkdDmEeTz52hGub5v8Y3S74sC7ojdH
+	 GHzaDkR/URyF4HnGtKN7w5e2ZYBByAraXg2wr/tSW5pC1xrKNoYVBaSTdQWCtcWYz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9GXLdYq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qj5mxB0/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4301A606A33A;
-	Sun, 13 Dec 2026 19:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0A7606A31D;
+	Sun, 13 Dec 2026 19:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9GXLdYq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3FC41F01562;
-	Sun, 13 Dec 2026 19:54:01 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj5mxB0/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78E371F00936;
+	Sun, 13 Dec 2026 19:53:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797191642;
-	bh=Mc7HT0pV/Sd6Blp1BHmmekgiz72wPyAnRI4AdZ+meoQ=;
+	s=k20260515; t=1797191639;
+	bh=KRMqu4kzq57Wsafm8o88GGJ9Rgj40XCotfEz1falnnU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=D9GXLdYqa/zQ4cJXqH1aJY6TX78huFqKr4ICU3V7DCDD5CvpiAbTOzTCh59PzCUxI
-	 deVWbiF1WxxX1kkt/bAQCagFSUk7Ks9xNk4Ee4fpkGsssm/oPkh4KRu/R20b4PwaDR
-	 a/s1Gi2TC1zFca0ckFmunEgCxHCI1CkXd+uEfKbYSxlFS63Rif8KfHGeRnMWYQlDLC
-	 RhrFyjpSqkhT+jXARRN4nn+gT99ZLlNReMOZkeEdMSxNWSeMfBcWvNOrmjgyBZXaZW
-	 ZWhCxMsai5xEKBhPoZkdNlwrK53jGmVBEGLOc0JskQO5qykE1rAp+D6DEHX6VRuArL
-	 p2JpqgPd4Dmhg==
-Subject: Re: [PATCH net-next v2 3/3] ARM: dts: renesas: r9a06g032: Add resets
- to mii converter
+	b=Qj5mxB0/PSoW/mUmA1+CKewnfNlwzklGcRsdKXtUYQoIEBj21dtWzPuzRa3tshyM9
+	 CmTop8kAdy3/y9sfIAlmiE7tJvk4uLFgT+f15vGF52edcsoOmAtFwsIlWdsdwMUe/C
+	 jhWapftBZrre6GMVNYo2+Z1J545lHEnSwukT5Giqwb7X7xurgeRoiDeOBiFhx3IQyw
+	 kE1g1Eurxz2xvArFgHjwL+Nr0m6rE/inYf361WNTuSl7JYJ7/dBO2B7J+HjJSAKU4P
+	 bxaQohy/XyviGnuvWbdBizM0wFE/VeP+3ZeHDpONRImG8IXl+Ch8H3haoMS9CVHvOq
+	 Yx0rMlTmvWIZg==
+Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: pcs: renesas,rzn1-miic:
+ Document rzn1 resets
 From: netdev-bot+sashiko@kernel.org
 To: khendry@reliablecontrols.com
 Cc: clement.leger@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -51,11 +51,11 @@ Cc: clement.leger@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
  andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
  devicetree@vger.kernel.org
-Date: Sun, 13 Dec 2026 19:54:01 +0000
-Message-ID: <179719164142.3136.10427998994828174875@kernel.org>
-In-Reply-To: <20261209-miic-reset-consumer-v2-3-6fb77b895200@reliablecontrols.com>
-References: <20261209-miic-reset-consumer-v2-3-6fb77b895200@reliablecontrols.com>
-X-sashiko-severity: High
+Date: Sun, 13 Dec 2026 19:53:58 +0000
+Message-ID: <179719163800.3136.7743069790568878746@kernel.org>
+In-Reply-To: <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+References: <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,134 +79,58 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new `resets` property in the `eth_miic` node of
-  arch/arm/boot/dts/renesas/r9a06g032.dtsi (lines 465-467) uses…
-- [Medium] net: pcs: rzn1-miic: miic_reset_control_init() swallows reset
-  get errors
-- [Low] dt-bindings: net: pcs: unconstrained per-compatible reset-names
-  in rzn1-miic
+- [Medium] The new RZ/N1 example in
+  Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml uses…
+- [Medium] The patch changes reset-names item 0 from `const: rst` to
+  `enum: [rst, tsrst]` at the top level of renesas,rzn1-miic.yaml, and…
 
 --
 
-ARM: dts: renesas: r9a06g032: Add resets to mii converter
+dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1 resets
 
-This commit adds resets and reset-names properties to the eth_miic node
-in r9a06g032.dtsi. The two reset lines point at the sysctrl node.
+This patch documents two optional resets for the RZ/N1 MIIC. It widens the
+first reset-names entry to accept either rst or tsrst. It also removes the
+resets: false and reset-names: false restriction from the RZ/N1 branch and
+adds resets to the example node.
 
-> diff --git a/arch/arm/boot/dts/renesas/r9a06g032.dtsi b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-> index 8645bab7ee239..ff8aa411d0df8 100644
-> --- a/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-> +++ b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-> @@ -462,6 +462,9 @@ eth_miic: eth-miic@44030000 {
->  				 <&sysctrl R9A06G032_CLK_RMII_REF>,
->  				 <&sysctrl R9A06G032_HCLK_SWITCH_RG>;
->  			clock-names = "mii_ref", "rgmii_ref", "rmii_ref", "hclk";
-> +			resets = <&sysctrl R9A06G032_RST_TS>,
-> +				 <&sysctrl R9A06G032_RST_MIIC>;
-> +			reset-names = "tsrst", "crst";
-
-[Severity: Low]
-This dtsi uses reset-names = "tsrst", "crst", which matches
-rzn1_reset_ids in pcs-rzn1-miic.c. The binding change earlier in this
-series ("dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1
-resets") broadened the top level reset-names to:
-
-  reset-names:
-    items:
-      - enum: [rst, tsrst]
-      - const: crst
-
-but neither the then branch for renesas,rzn1-miic nor the else branch
-for renesas,r9a09g077-miic and renesas,r9a09g087-miic narrows it per
-compatible.
-
-As a result dtbs_check would accept reset-names = "rst", "crst" on
-RZ/N1, where the driver looks up "tsrst". With reset_required = false
-miic_reset_control_init() would then silently skip the deassert.
-It also loosens the existing RZ/T2H and RZ/N2H schema, which would
-now accept "tsrst", "crst" even though rzt2h_reset_ids expects "rst",
-so those boards would fail to probe with -ENOENT.
-
-Could the allOf branches pin down the first item, with const: tsrst
-for renesas,rzn1-miic and const: rst for the RZ/T2H and RZ/N2H
-compatibles?
+> diff --git a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> index f9d39114e6672..06cedcc372027 100644
+> --- a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> +++ b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> @@ -52,12 +52,12 @@ properties:
+>  
+>    resets:
+>      items:
+> -      - description: Converter register reset
+> +      - description: Converter register or timestamp selector reset
+>        - description: Converter reset
+>  
+>    reset-names:
+>      items:
+> -      - const: rst
+> +      - enum: [rst, tsrst]
+>        - const: crst
 
 [Severity: Medium]
-With the resets now described in the dtsi, the error handling in
-miic_reset_control_init() becomes reachable on RZ/N1. Because
-rzn1_miic_of_data sets reset_required = false, every error from
-devm_reset_control_bulk_get_exclusive() is turned into a return 0.
+Should reset-names be constrained per compatible? This enum sits at the top
+level and nothing in allOf narrows it, so both names are accepted for every
+SoC.
 
-That covers more than the old-DTB-without-resets case it seems to be
-meant for. -EPROBE_DEFER, -ENOMEM from devres_alloc() in
-__devm_reset_control_bulk_get(), -EBUSY, -ENODEV and -EINVAL are all
-dropped as well. When that happens, reset_control_bulk_deassert() and
-devm_add_action_or_reset() are skipped, and miic_probe() goes on to
-call miic_init_hw() and publish the PCS with platform_set_drvdata()
-while R9A06G032_RST_TS and R9A06G032_RST_MIIC are still asserted,
-and nothing is logged.
+After this patch the rzn1 then branch no longer mentions resets. The else
+branch for renesas,r9a09g077-miic and renesas,r9a09g087-miic only lists
+resets and reset-names under required.
 
-The -EPROBE_DEFER case is not only theoretical either:
-r9a06g032_clocks_probe() only does a dev_warn() when
-devm_reset_controller_register() fails, and still registers the PM
-domain through r9a06g032_add_clk_domain(). eth_miic then gets past
-dev_pm_domain_attach() and hits -EPROBE_DEFER in
-__fwnode_reset_control_get(), which is then ignored.
+That means an RZ/T2H or RZ/N2H DT with reset-names = "tsrst", "crst" passes
+dt_binding_check, but the driver only knows "rst":
 
-The error swallowing was added earlier in the series by "net: pcs:
-rzn1-miic: Add resets to rzn1 info structure", but this dtsi change is
-what makes it reachable.
+drivers/net/pcs/pcs-rzn1-miic.c:
+static const char * const rzt2h_reset_ids[] = {
+	"rst",
+	"crst",
+};
 
-Would it be better to use
-devm_reset_control_bulk_get_optional_exclusive() when reset_required
-is false, and to return dev_err_probe() on any non-zero error? Absent
-reset lines would then be NULL, which reset_control_bulk_deassert()
-and reset_control_bulk_assert() already ignore, so older DTBs
-without resets would keep probing.
+The lookup then fails in miic_reset_control_init():
 
-[Severity: High]
-Where are R9A06G032_RST_TS and R9A06G032_RST_MIIC defined?
-
-The dtsi only includes arm-gic.h and dt-bindings/clock/r9a06g032-sysctrl.h.
-That header only has clock IDs and ends like this:
-
-include/dt-bindings/clock/r9a06g032-sysctrl.h:
-    #define R9A06G032_CLK_UART7		153
-
-    #endif /* __DT_BINDINGS_R9A06G032_SYSCTRL_H__ */
-
-With no definitions, the bare identifiers stay inside the < > cells and
-dtc fails with a syntax error. The node being status = "disabled" does
-not prevent this.
-
-That would break the build of r9a06g032-rzn1d400-db.dtb, which includes
-this dtsi. The binding example added earlier in this series ("dt-bindings:
-net: pcs: renesas,rzn1-miic: Document rzn1 resets") uses the same macros,
-so it looks like dt_binding_check would also fail.
-
-Defining the macros wouldn't be enough on its own, because sysctrl is not
-a reset provider today. The node has no #reset-cells:
-
-    sysctrl: system-controller@4000c000 {
-        compatible = "renesas,r9a06g032-sysctrl";
-        reg = <0x4000c000 0x1000>;
-        #clock-cells = <1>;
-        #power-domain-cells = <0>;
-
-The renesas,r9a06g032-sysctrl.yaml binding has
-additionalProperties: false and does not describe #reset-cells. Also,
-drivers/clk/renesas/r9a06g032-clocks.c does not register a
-reset_controller_dev.
-
-Even if only #reset-cells were added, wouldn't the reset lookup return
--EPROBE_DEFER forever, since no reset provider ever registers?
-
-At runtime this would also fail silently. The RZ/N1 of_data in
-pcs-rzn1-miic.c sets reset_required = false, so miic_reset_control_init()
-drops every lookup error:
-
-drivers/net/pcs/pcs-rzn1-miic.c:miic_reset_control_init() {
-    ...
 	ret = devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
 						    miic->rsts);
 	if (ret) {
@@ -215,24 +139,72 @@ drivers/net/pcs/pcs-rzn1-miic.c:miic_reset_control_init() {
 		else
 			return 0;
 	}
-    ...
-}
 
-In that case the TS and MIIC resets would never be deasserted, and
-nothing would be logged.
+RZ/T2H has reset_required = true at the end of the series, so probe aborts.
 
-The commit message says:
+The reverse case also validates: an RZ/N1 DT that uses "rst". The later
+patch "net: pcs: rzn1-miic: Add resets to rzn1 info structure" sets
+rzn1_reset_ids = {"tsrst", "crst"} and reset_required = false. With that
+driver, the bulk get fails and miic_reset_control_init() returns 0.
+Wouldn't that leave crst asserted without any message?
 
-    Add references to the resets in the system driver that the miic uses
+The combined description "Converter register or timestamp selector reset"
+also covers different hardware on each SoC. Could each branch get its own
+items list instead, tsrst/crst for rzn1 and rst/crst for the else branch,
+each with its own description?
 
-Does this depend on a series that is not in the tree yet? That series
-would need reset IDs in a dt-bindings header, a reset controller in the
-sysctrl driver, #reset-cells on the sysctrl node and a sysctrl binding
-update. It would have to be applied before this patch so bisection keeps
-working.
+[ ... ]
 
->  			power-domains = <&sysctrl>;
->  			status = "disabled";
+> @@ -229,6 +227,9 @@ examples:
+>                <&sysctrl R9A06G032_CLK_RMII_REF>,
+>                <&sysctrl R9A06G032_HCLK_SWITCH_RG>;
+>        clock-names = "mii_ref", "rgmii_ref", "rmii_ref", "hclk";
+> +      resets = <&sysctrl R9A06G032_RST_TS>,
+> +               <&sysctrl R9A06G032_RST_MIIC>;
+> +      reset-names = "tsrst", "crst";
+
+[Severity: Medium]
+Where are R9A06G032_RST_TS and R9A06G032_RST_MIIC defined? The example only
+includes dt-bindings/net/pcs-rzn1-miic.h and
+dt-bindings/clock/r9a06g032-sysctrl.h. The second header only has
+R9A06G032_CLK_* and R9A06G032_HCLK_* IDs.
+
+cpp leaves undefined names as bare identifiers. Won't dtc fail to parse the
+example, so that dt_binding_check fails for this schema?
+
+Is sysctrl a reset provider at all?
+
+renesas,r9a06g032-sysctrl.yaml only defines #clock-cells,
+#power-domain-cells, #address-cells and #size-cells, and it sets
+additionalProperties: false, so it can't have #reset-cells. The sysctrl node
+in r9a06g032.dtsi has no #reset-cells either. Also,
+drivers/clk/renesas/r9a06g032-clocks.c doesn't register a reset controller.
+
+On this SoC the clock gates handle the module resets. For example,
+HCLK_SWITCH_RG (the MIIC hclk) owns reset bit RB(0x188, 1):
+
+drivers/clk/renesas/r9a06g032-clocks.c:
+	D_MODULE(HCLK_SWITCH_RG, "hclk_switch_rg", CLK_REF_SYNC_D4, RB(0x188, 0),
+		 RB(0x188, 1), RB(0x188, 2), RB(0x00, 0),
+	...
+
+r9a06g032_clk_gate_set() then de-asserts that bit:
+
+	/* De-assert reset */
+	clk_rdesc_set(clocks, g->reset, 1);
+
+A new reset provider would have to sort out which driver owns these bits.
+
+The later patch "ARM: dts: renesas: r9a06g032: Add resets to mii converter"
+adds the same R9A06G032_RST_TS and R9A06G032_RST_MIIC references to
+r9a06g032.dtsi. No patch in the series adds any of the following:
+
+  - the reset ID header
+  - #reset-cells in the sysctrl binding or node
+  - reset controller support in the clock driver
+
+The commit message doesn't name a prerequisite series. Is a dependency
+missing here?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-miic-reset-consumer-v2-0-6fb77b895200%40reliablecontrols.com
