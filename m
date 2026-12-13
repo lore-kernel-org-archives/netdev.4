@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797175082;
-	b=2+VcwtrpoPUmsgj9lQB+JRet3PvwLqPvDMvIMlRp80CB3YpcxrwGcHqtDY9UsPZAPyJZ
-	 XbjfnhFhIDw0Q7XCQ7zvYl7lTmJteAWZbUZse2zQ+GdtpSARbB1n9wTFuC3kDQCcL+WZq
-	 3Iq85lDaAnN0Q5tC/9L/Tdu6UOiPyAjThp3tdyUHYx5GV0pK2Zle40uKTXQrFDNjVGXgC
-	 sKuG/Plu39NCpbmlltuirZQHAL3Oc7Z8cYFxrOtLJd22b9W1gbus1JfaaFlbr7Ksf+zfy
-	 8REwHFLK8Z9OYwsUIJVi/Wjswes3jgx9FuEQpE8cuDYT5ZxJUuaZAqM9lxOpvk6D3jw==
+	t=1797175087;
+	b=fB5e5oiVhoHA5IaDs+oUUqq6blKPT0c0mSqd88muU+jGWibZ23bKMNhFU6rsVdZ4JUei
+	 deu/jQh2hGNWaRMgylNMDK3IT83K9FlNL2J4FnG5bX9Uo6jHrGnGDFccEI6wrAheC1hn6
+	 o/MM1Li4pOn7HZyZQN/ywjMnjmlf7vFOflm3XRM2l9W6H9YmR6oMbtEclCzs5iwagxbdX
+	 Zcb57VMVswIWEZbcTXqAMdPzc1llfVJ1FFFsjppIc4PmuLxyulR6NaDdDl2G9gUWB9CV/
+	 lbytIphx9xzHcYffLcxgHZiQbiycdSAyh32l0c7ie/2M2fM5vBX6Ydu2UMMJkhFDm/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175087;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nFHEHf6ZoO7yI68w2Mc5mokUZ482lugJbryWBS3W3xw=;
-	b=NvRrZFt1gcY9ymiHYjrw2SCTgUS6mJO70wkB764gW6fmETvsRgPDay64Eec2itkRDj+O
-	 Y/G4yhYG6sudY24J7k8+yRTmdaVEbqiKAVQvsAJhI3qcXx4mvJgKpa6QFzOL8GfNCrPGN
-	 kO3OuwnOAuH++XOqTpbI70zWIX4cWy5CHvHCdGXjQk2635z3TvaVp0ACp1U/NHNy3kmXF
-	 oiKOT0P1j6zcBu4GOlKRnygo5flytxhRaHigwoz1AVxoJjl6J/wBGtw9QQYDqTIfTw66E
-	 fBiXdd0jeCuK3VQttdit9uAsi5LeS79Q1dbaCqzAYUW2lrKizgma4Aq5J5ucS4L+WUQ==
+	bh=tM8gshtGiG0h29bKuOecvFvHRIAFb1bINBwqWJjyOhQ=;
+	b=Cy7KUS90I1hiITQC3a2qKUurHAo3v1GMGsjFAP0wb7JREUNBO+MJPnQgO8gi2rRkpCEu
+	 dPQbWZpPxINGkstvw88w7A6BJB0vcyuMaDkBeh5mM58Z+ecBKU4DfaBr3P9tHG/fJjwtW
+	 HeYEcObMiy259skaeyxh5uns/7ngM0BJG8DqYhiWRtr5MQbgZor8P8hcwKHfmk0sQxuxy
+	 KABZkewosY0s16jO/DjEdGQGI3JEigUkJWfSi4cRPGwb5bF3jlF2W4T4ewYjbBFM2nqEZ
+	 ndEnyvSiY6dJToP5+QjOSX1hJ7zYXy62U2XqaRN0WqY1en7TD9dKFQTOf0gONdPAjig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV+5Kyox;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDfpguYv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5FE606A681;
-	Sun, 13 Dec 2026 15:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450C5606A6A5;
+	Sun, 13 Dec 2026 15:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV+5Kyox
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23EC1F01567;
-	Sun, 13 Dec 2026 15:18:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDfpguYv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882271F0156F;
+	Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175082;
-	bh=nFHEHf6ZoO7yI68w2Mc5mokUZ482lugJbryWBS3W3xw=;
+	s=k20260515; t=1797175087;
+	bh=tM8gshtGiG0h29bKuOecvFvHRIAFb1bINBwqWJjyOhQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hV+5Kyox08uShpo7xxfnhUgACItqIER5yXC6NsRKliS/aWLPipdD64vtyilpgNlyX
-	 URZbVBiqitVfrznfndnUfqeVmO1n/iOLAwayNbAFbJMiH/DchO0vxENsnUzKaCqD2S
-	 fsS+m7fwGnTCd50rY/KRzJSFmme8L5kD7YKRCAsfrET5CNZ3vn+lwNT+pEHYR2rstQ
-	 +k0zRmRgO5OKNYxC5/2zkSCOtI9iF8DSvgI/qNI/hW9NwfkiVvvDucWZftcm0e5IvS
-	 9CUqBGgGy+Wef7dCngHnuVr3dpbOg3wvlb0YAcOAZy6CiNaUrPchza2erQtVU4wrp/
-	 JbzQf3o4w7Vaw==
-Subject: Re: [PATCH net v3 07/10] ice: take the switch rule AQ error from the
- response descriptor
+	b=QDfpguYvDF1x8m4laPFKlKfbAHHEiZsNbxRO0hMcMfOUc/QY0PIDP6raE/augpQ0h
+	 f9rXGpQ/g/3mDzZK2MDcMPSxdTuVgHU0+FZ5EjW1ExCSEr3sIiWNAwsWmDReylK/wa
+	 i2YI2fEdR+lsERKX0szUJj+w7VAw13V1JerSqLxSjmh60jETW34VcFNcbzBDHA36KF
+	 EKpBrbHtOBvCbAVv9T1jV8HGm2WNiAkeyUlDZ+uRh3HFkpo8q2aLkw9Ot0b6VSZraH
+	 tCLfiu+UjF4QTcZ3oiUjFLcPTT5poV5/7cxiG2RHuTbat0hz4GSkbp5m50qf4jx9+t
+	 BGIChimLh8dHA==
+Subject: Re: [PATCH net v3 10/10] ice: fix unsigned stat widths
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
@@ -55,11 +54,11 @@ Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
  stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com,
  ivecera@redhat.com, aleksandr.loktionov@intel.com
-Date: Sun, 13 Dec 2026 15:18:00 +0000
-Message-ID: <179717508050.3136.6263041924391548719@kernel.org>
-In-Reply-To: <20261209143152.1367868-8-poros@redhat.com>
-References: <20261209143152.1367868-8-poros@redhat.com>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 15:18:05 +0000
+Message-ID: <179717508513.3136.17980250204393524564@kernel.org>
+In-Reply-To: <20261209143152.1367868-11-poros@redhat.com>
+References: <20261209143152.1367868-11-poros@redhat.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -72,128 +71,99 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] ice_vsi_sync_fltr() now takes the MAC-filter-overflow (forced
-  promiscuous) branch only when err == -ENOSPC.
+- [Low] This patch widens four fields in struct ice_vsi from u32 to u64:
+  tx_restart, tx_busy, rx_buf_failed and rx_page_failed.
 
 --
 
-ice: take the switch rule AQ error from the response descriptor
+ice: fix unsigned stat widths
 
-This patch makes ice_aq_sw_rules() read the AQ error from the returned
-descriptor instead of the shared hw->adminq.sq_last_status, and only
-when the command failed. A firmware ENOSPC on add_sw_rules is now
-translated to -ENOSPC, and ice_vsi_sync_fltr() checks err == -ENOSPC
-instead of sq_last_status before it enters the MAC filter overflow
-handling.
+This commit changes four struct ice_vsi fields (tx_restart, tx_busy,
+rx_buf_failed and rx_page_failed) from u32 to u64. They are filled from
+sums of the 64-bit per-ring counters, and as u32 they were truncated.
+It mirrors the i40e fix in commit 3b8428b84539.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 5a4afb2667020..ea2bac7df4ac7 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
+> index 432da05c48c08..a14e290ef27af 100644
+> --- a/drivers/net/ethernet/intel/ice/ice.h
+> +++ b/drivers/net/ethernet/intel/ice/ice.h
+> @@ -345,10 +345,10 @@ struct ice_vsi {
+>  	u64 tx_linearize;
+>  	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
+>  	unsigned int current_netdev_flags;
+> -	u32 tx_restart;
+> -	u32 tx_busy;
+> -	u32 rx_buf_failed;
+> -	u32 rx_page_failed;
+> +	u64 tx_restart;
+> +	u64 tx_busy;
+> +	u64 rx_buf_failed;
+> +	u64 rx_page_failed;
 
-[ ... ]
+[Severity: Low]
+Can these widened counters tear on 32-bit kernels?
 
-> @@ -383,7 +381,7 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
->  		 * should go into promiscuous mode. There should be some
->  		 * space reserved for promiscuous filters.
->  		 */
-> -		if (hw->adminq.sq_last_status == LIBIE_AQ_RC_ENOSPC &&
-> +		if (err == -ENOSPC &&
->  		    !test_and_set_bit(ICE_FLTR_OVERFLOW_PROMISC,
->  				      vsi->state)) {
->  			promisc_forced_on = true;
-> diff --git a/drivers/net/ethernet/intel/ice/ice_switch.c b/drivers/net/ethernet/intel/ice/ice_switch.c
-> index ecd021bbc98f8..1c96414ab87ed 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_switch.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_switch.c
-> @@ -1958,9 +1958,16 @@ ice_aq_sw_rules(struct ice_hw *hw, void *rule_list, u16 rule_list_sz,
->  	desc.flags |= cpu_to_le16(LIBIE_AQ_FLAG_RD);
->  	cmd->num_rules_fltr_entry_index = cpu_to_le16(num_rules);
->  	status = ice_aq_send_cmd(hw, &desc, rule_list, rule_list_sz, cd);
-> -	if (opc != ice_aqc_opc_add_sw_rules &&
-> -	    hw->adminq.sq_last_status == LIBIE_AQ_RC_ENOENT)
-> -		status = -ENOENT;
-> +	if (status) {
-> +		enum libie_aq_err aq_err = le16_to_cpu(desc.retval) & 0xff;
-> +
-> +		if (opc != ice_aqc_opc_add_sw_rules &&
-> +		    aq_err == LIBIE_AQ_RC_ENOENT)
-> +			status = -ENOENT;
-> +		else if (opc == ice_aqc_opc_add_sw_rules &&
-> +			 aq_err == LIBIE_AQ_RC_ENOSPC)
-> +			status = -ENOSPC;
-> +	}
+ice_update_vsi_ring_stats() in ice_main.c writes them with plain stores
+after rcu_read_unlock(). No lock or u64_stats_sync is held:
 
-[Severity: Medium]
-Can ice_vsi_sync_fltr() still skip the forced promiscuous fallback when
-the ENOSPC comes from some other command on the MAC add path?
-
-Only add_sw_rules gets the -ENOSPC translation here. Suppose the MAC
-already has a rule on another VSI, for example a multicast address
-shared by the PF and its VFs. The add then goes through:
-
-ice_fltr_add_mac_list()->ice_add_mac()->ice_add_rule_internal()->
-    ice_add_update_vsi_list()
-
-ice_add_update_vsi_list() sends two other commands:
-
-    status = ice_create_vsi_list_rule(hw, &vsi_handle_arr[0], 2,
-                                      &vsi_list_id,
-                                      new_fltr->lkup_type);
-    if (status)
-        return status;
+drivers/net/ethernet/intel/ice/ice_main.c:ice_update_vsi_ring_stats() {
     ...
-    status = ice_update_pkt_fwd_rule(hw, &tmp_fltr);
+	rcu_read_unlock();
 
-The path ice_create_vsi_list_rule()->ice_aq_alloc_free_vsi_list()->
-ice_aq_alloc_free_res() sends alloc_res and returns its status
-unchanged. ice_update_pkt_fwd_rule() and ice_update_vsi_list_rule() send
-ice_aqc_opc_update_sw_rules.
+	/* Save non-netdev (extended) stats */
+	vsi->tx_restart = tx_stats.tx_restart_q;
+	vsi->tx_busy = tx_stats.tx_busy;
+	vsi->tx_linearize = tx_stats.tx_linearize;
+	vsi->rx_buf_failed = rx_stats.rx_buf_failed;
+	vsi->rx_page_failed = rx_stats.rx_page_failed;
+    ...
+}
 
-If firmware returns ENOSPC for either one, ice_sq_send_cmd() reports it
-as -EIO:
+ICE_STAT() uses sizeof_field(). Because of that, this change also switches
+the reader in __ice_get_ethtool_stats() in ice_ethtool.c to a plain 64-bit
+load, with no fetch/retry loop:
 
-    if (!status && retval != LIBIE_AQ_RC_OK)
-        status = -EIO;
+drivers/net/ethernet/intel/ice/ice_ethtool.c:__ice_get_ethtool_stats() {
+    ...
+	for (j = 0; j < ICE_VSI_STATS_LEN; j++) {
+		p = (char *)vsi + ice_gstrings_vsi_stats[j].stat_offset;
+		data[i++] = (ice_gstrings_vsi_stats[j].sizeof_stat ==
+			     sizeof(u64)) ? *(u64 *)p : *(u32 *)p;
+	}
+    ...
+}
 
-The old sq_last_status check also caught ENOSPC from these commands, as
-long as no other command overwrote the field first. With the
-err == -ENOSPC check, these failures now take the out label. That sets
-the FLTR_CHANGED bits again, and ice_sync_fltr_subtask() then sets
-ICE_FLAG_FLTR_SYNC again:
+Several paths can write these fields at the same time:
 
-    if (pf->vsi[v] && ice_vsi_fltr_changed(pf->vsi[v]) &&
-        ice_vsi_sync_fltr(pf->vsi[v])) {
-        /* come back and try again later */
-        set_bit(ICE_FLAG_FLTR_SYNC, pf->flags);
-        break;
-    }
+  ice_watchdog_subtask()->ice_update_vsi_stats()->ice_update_vsi_ring_stats()
+    (service task, no rtnl)
+  __ice_get_ethtool_stats()->ice_update_vsi_stats()
+    (under rtnl)
+  ice_get_stats64()->ice_update_vsi_ring_stats()
+    (from dev_get_stats(), e.g. /proc/net/dev, under RCU only)
 
-Would the same failing add, and its "Failed to add MAC filters" message,
-then repeat on every service task run? It also looks like
-ICE_FLTR_OVERFLOW_PROMISC would never be set, so the VSI would not
-receive traffic for that address.
+On a 32-bit build, a u64 store or load is done as two 32-bit accesses. An
+ethtool -S read can land between the two halves of a store, or two writers
+can interleave their halves. If the low word is carrying at that moment,
+the reported value would be off by about 2^32 until the next service task
+update.
 
-The driver source doesn't show whether firmware reports VSI list
-exhaustion or update_sw_rules failures as LIBIE_AQ_RC_ENOSPC. If it can,
-would it make sense to carry the descriptor's AQ error through the
-alloc_res and update_sw_rules paths as well? Another option is to report
-the failing command's AQ error back to ice_vsi_sync_fltr().
+The ice Kconfig has no 64BIT dependency, so 32-bit builds are possible.
+As u32, each of these fields was a single-word access and could not tear.
 
->  
->  	if (!status) {
->  		if (opc == ice_aqc_opc_add_sw_rules)
+tx_linearize and vsi->net_stats already use the same unprotected pattern.
+Should these counters be covered by u64_stats_sync, as the networking
+driver guidelines suggest for 64-bit stats?
+
+>  	u16 num_q_vectors;
+>  	/* tell if only dynamic irq allocation is allowed */
+>  	bool irq_dyn_alloc;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209143152.1367868-1-poros%40redhat.com
