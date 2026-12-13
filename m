@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.185.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.185.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181170;
-	b=NGMzHn0e6++TSDJCC0Cv9MxRp+kmqptF9DiqxAvpNME8xGmV2VpEYagCr2TazaHOHv8G
-	 ApQzRJkoNX05Yu6gOgm6J5HZ21p0kUXHWtb3BcPGx1gsf7M6/rPeLlSYrp39JGiH874bh
-	 Ee83kQbOZ8Ja1bexKuPASX0h4tqWKixNBhBX5U5+9bzi6ftPXueAdmY5bz7wFwTn2M/f+
-	 KNrqflaVKjlX9PR7zF0C8zKANDP5K7GzzNq5A1iZMLu+0HKTGn3aRxJ8XaWY3Szn23vD4
-	 z+x+HWBCu+KDSC0oTQz6tDBZ87CaeU6G8hLrzvDrcF8JVshTvw02A+3SQ+fs4T7lwhA==
+	t=1797182236;
+	b=Q290KT7QLKjVDBMogEpl6wPg2pqdlN0dD0OhRCyVQTWUSh7jbBQFWksH8b0H7g2bdz+F
+	 OARNwPho8/nEAw0D/DVTGOH+Cl2QP/LGmIeWtpL7fte7oJfCxlWq09BbAn7rh+QUNOEKs
+	 ahuRz59zQbSZCKM6WHdzASzVvSm+sqFiUBBJNm5mRNxKaaAYNfyLyQCA6AvCgxJw0QbpD
+	 AC8dCxWwwzPdOSAm6p4xxBUZzBz8GF4V0/5m4/H4hC+RfN9LPuzalSDhC8aArlOoeqx6k
+	 qHoJye/cMFy6RKsveOIHlfH/Ou5EoXfyBui/doarFKRGy8gwsyasRW1Lr3T4IaZzwTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182236;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=/9Htx5XCFgQ26ySZNfEGtLKjgITq7IEXoYTOZDYh9po=;
-	b=S+FOMm9WlVD8FcR1LfZU5H3swrsV8M1F37+o520d1LcSpRqPCkFZWQLTJYAOFbVf87vn
-	 U+R5zarm/k7rUTNuAC+W2esKZ8gYCnGrzCum5rFPQ3yz07p3IP4CImZZhD3Se4ZZ6/64f
-	 aul8O8Cvtk0aNeCV4Q/RcPFHK54IoipOfHqDWWXv0TzSTQ07TAPvxYiSOx53G4MiHHYvg
-	 eNVKc7GTilqNVYztVqG8c5PZeYqoCWrQlsXtOdctOi3FBoZDM2Rp2op3V6Mn3u1b4SFaK
-	 fYDOAXNDqZWNga8hhcqmW9QXvHlI/SS42kg3BVAVtAR0hcq/g8k9tDRW8/oi8J4wfrg==
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=gsQXp+jldtVbrdWP0mjvWElEkFv49A6T2TQkRbZmi4Y=;
+	b=qbf1sLP5yGzyiLSeRz16xAEqQHhm1s978xA2brdD4mjQ7uZvb2C+ZrY0m7iHZzFb/lq8
+	 S/JwPnzG4psMb2dDAYWX1YJ0FdAeyZGNFheIyxcR5SToge5mAmb/hwc4dQwYiNvZLOw+k
+	 SMxRTmIzwRTbiRg/zUAsklPlY6RAIg8s+gDpDk0YmMQtNzzYQT7mO1N7+nC+BQJFAXWoW
+	 S/Re/vP2tJyw07mlKQPxM4NWIOKcsPzxznFT0HClYd0s3K2q1p5NVPkcAbclDqOTl0VLn
+	 zdLv39vmTIc1G7xU+jxrJLQx4G0cSc4W5zTGaCxDXwJ7KOMwRbdiJMbzgk37VdPNlKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=BzrgGpjU;
-	arc=none smtp.remote-ip=66.163.185.147
-Received: from sonic305-21.consmr.mail.ne1.yahoo.com (sonic305-21.consmr.mail.ne1.yahoo.com [66.163.185.147])
+	dmarc=pass header.from=schaufler-ca.com;
+	spf=pass smtp.mailfrom=schaufler-ca.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=EqQ0JJtN;
+	arc=none smtp.remote-ip=66.163.185.153
+Received: from sonic305-27.consmr.mail.ne1.yahoo.com (sonic305-27.consmr.mail.ne1.yahoo.com [66.163.185.153])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9065606A32E
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 16:59:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9065606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CA606A69B
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 17:17:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CA606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=BzrgGpjU
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=EqQ0JJtN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797181168; bh=/9Htx5XCFgQ26ySZNfEGtLKjgITq7IEXoYTOZDYh9po=;
- h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=BzrgGpjULtcsx5OiVki51EIXbSjZvn8cZkOk4NzZnthRZChF9R1U+DE5ljcY06pBgKz1JBjg2nG
- lVQsaRnycJHFcLJ91p+IbMhd4Df8QjzrGya2ou6lwP6Er0VyoGQNndKz0AWqKy/MHvsQ4kPulEPou
- 0xjopPpE3e9rlTqeRJZZpkjDXR8aLRAPf6E8ZzxHI5e9VlsG6e3zeoitXdhZiLaXQAc6yaZ13NdvG
- IsvEWo11FynU+RTFBg7of1zOC60gdQfL+xe9P87cP2+MK4bTJ4k5GBd6jnEdpyZRLN9cSTe2TzhSg
- MI5fhjHdQG1wFZO10UzYQyqM1v4CgYMNDNEw==
+ t=1797182234; bh=gsQXp+jldtVbrdWP0mjvWElEkFv49A6T2TQkRbZmi4Y=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=EqQ0JJtNCJqPmQO97CPwwVC3KPbhgLjSHQtx40vRf8sWtGqWbD8o87fKY5STtAavH5w62iVK4bn
+ R2torIqtw5kwvvX7ROWj8aw7iI3af+W9axHc9bFO0RVH3bqQ1qk8mx/RLI/b712L7I8LjAFgwU7Oe
+ Mjr6kGzAFjL4oJsq+4Xypi+5nDs6nZXnfrdGL8Y746m2HybeB1U2S8RCggBQw4IcqHulOoxckoA1Y
+ izEMcW7rkVbRWOhqxBs97b5EmBv/R7fay+Kgh1I8KRECzO5LVCDS0wmjl6BWsZSJ6xIlBaEGAVicL
+ yeS1kgUujmOGaLyBCWFjGnyQFu6a7EovbkZQ==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797181168; bh=196DkJS+2lEVM90THSxwqYaBOxezo5XUcMRXOP2N8X1=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=BYCiK+Byh3VA+KikNwWlo5tts/+
- nEY3bJ5OBsDf9hiAo+jzgZo+GGCnYzl0z5s2C7WG9RXCBH1JXuEuenA3xOxduTgEdQ/iWGYy3xovT
- DWCQPGkSJ+aUAqV9n1mnwoyz0H3xxvYZhQUr35GYdVj+Yakaf230gKVPEjWNgfcPH+QuYKTREUvss
- viCVDNDuMRhlqR8noVebKANxKD1cLomW99DvOZgVBEpPey7oA0rB2citgZRxtHv/zzQEY6CbhAaC1
- ZHAascg5kE+uvyGzdHo879sP74nKuEKM2e+rfysWTF77IczIZnSadZxjsMArW8kVJi1zS35sNXBGt
- Q9tUpLQ==
-X-YMail-OSG: haBn59EVM1lnLAe0GEhQ9LtYEg.7Va.xiLpHHb6hu_uMtwinYYqxNNCfzhukI6O
- iQFpWSukH73sHMsSlflU26pmJgCEXHOQP99olDdPF7UEgX3l.2.GXqeuRTnxPMDVn18BSjy3mSX8
- DxYfmSSC0NFyoot124GHuCO..H7YYrMCytRaAAcrp2dgLrSqD7x_Sx4TjCpzzKeQQXvJnrA8JYv5
- pqYMbV76eI61wjBaMQIQBc2UhvWrJJcHwQkiJ7yoBmVo6cL3.yA1b8dk7NkK33u8F9FCdwHagay6
- xCAw7sOLX2zIVe..m2DaSgDe8AuHhf_2fWurpub1gxdHKuBTy3xQ_W7w3NwhF9neOwPJTWa_GV3b
- sS0YPpR2npv7L..Vcxsw7MpPRcw804FjkRH56yAUhb7KmYG0DLjHTtICVaP8mCQ44oPa9I_lB_Mw
- Rj9z_oeHWBjFQBosoIWHRlKQ9oEnes85UfiUOsfigcrvzN8gLbWi3x4tagQgWyqJo71rA0NFNXN7
- cI2Zn6ZmwXY9KzhYMU5QFMRIhTBBAC5zsW8nmWb9r57Fdy9uAeEqpW1137FJfTvJVgZiXgUGfANl
- HOyj2ZEucMb2IgSI1yHRVf6nEat5zRvK_amgiyeC32XCS_G3jkdYx3grSFVa8uOnxPKkuHu0ZxND
- gmOHXUPd569Ez383jMz.XCHGWxNCnSPXwLz6GXS0k5PncPxBmIVMwExmtAcr_.rjspkVkTM3rjOo
- pLGMvgGwLee0VglKbKPWBtFEdT_cYUN476F6RuOuEB1wLwI4u33wr3JuKpuuh0LNsDWvlxBUTuv1
- uZsScGavCax3Piqo751Ik4Xe8x.6n5yLA9xCTR_oQxduCWMi4UvRMkJcKFPeP.uqNlfSks37TSFr
- LjsQ6r38wrc29S.KEvembDb5pdii4AMG.9B9.aPOfSAeo0pRKYNB7YBbGufRVoM4lDc71PpdXSI0
- ZMLkeJx3U3kbpkwoEWpznD4nhxLNXuzSc1UDbRBfZyzAFxf6n6edxEDKcMJvrVpehBSeHXkTvOsv
- l.LUIqzNUfGjdP1vozTuAz0u8s_dmHjQ4uOlcmsFjw65L5LWixq4h72QG9gxomALy1PVu9k7wgXX
- 1l0i9P1794NkATfTpbMo5bz7zXK9yOezl7Bbv64nXr6g.h4XFZXKPkgGrZBdueEqR6I3HfJCAH_z
- .Qp3bkRvFeVo6Knzx7lHQWKAKyJUWGCjbtbR3xREJ6AhR_.RHyHJIYLkCXPg3C9rzoKGxF_Xmgqe
- A8QbS6L.rmKzueWBmVnffT9Nxvn_5pWzySY5.yLHB8AH3dePxbRAG50zdABT5OdAduRpwve6SZO5
- rbpG3jy7DLaRKO7am5ocnZxY8Krp1ekF0ixn6ecmnX.4t0v3RfkKV_7HM9zBhYOxQWFQn2Dl4NoY
- 4W_OjimYLSLEwt9sOFZrxZkN5mWMyR7b.tkbzThv.evj.wsgA7129JpTS.O2TxSGOwty6asOy9Wh
- p.EyJKcqCh_dkhf7xL.iWMDR2U3pSbXjmduSNTa5Pm4Lye2Nro5cCFNUplL6x3p0vl4jyQtlzQze
- QbDEefbcXZtzbgnyoxPN.ZNN6S1VRZMeII4GA6L7CRL3I6tO1En4NcCwy7PFJBtDf6DUf7nrSPz3
- g_yfDNeMLMFbeYEDUfm7g2hEDPEMbI.hN.5FJQOG73fK3YqBhRAiebsZPwXOZ00JWz.aIFGBPpih
- iZ2HlyMkJKQ6Yxmh.KAc4cc6EmOnKqzVtp4SUm3G.UNejBuxhZCuY6w1H6dh5z6vfx.SxkbmHfBa
- hFAv2MTEzzMCESaj_b2hN9TrXLa_V0kdvAUGpAtKzoLHnBOzNzTxozN5b8kvLBblwwDOiCyL.zYo
- 9ER2IYlMyuC2VIkEQWawvoDqlPe_KcYCotFTydaF_.sKYv2RpLhE8uDskbMED48yAZas8GxNH8VN
- PMYCXBGRlF068xqGdd_GzA2MkSi5f4tSy4OpTryVxYJvTwjHAE91wdWtVlzrlsokj_UiL95.5J3.
- NcgQ0ILUnh7Yfm5.2.cYfXWn0bYcgKjtCxIWZs6QdW_EIcCVjPXvu3dhI7bHikM6zyLmxUzFXVpd
- FzbTifjekMf.NsSHrEL.TToZQE9GbauwKYfUpw3DPabzLd7DndrrfSxGbcXjMSEp2ecMb40C.Kr3
- TbOuxXUUGL3ODaqfVP0dm9R8q7.wYVclkCyw_NkMfUnvPH_hGS5DE4QFtIHXSIpeKx5mMbPe2pmH
- .W2MsCcTv3XmX5W5oPfXeTcMs0P_Ls6wPAAzAAkOmFxFYu5__XKvEKp3b63oz0Zp2HXMtlcN1eHm
- K4oOsIqd3XTSoJWMMbZqxU6SpvBL_a8vF2JV4MIDxo.rFAg--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: e76a0f8a-979b-459c-888d-60fa94879c95
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.ne1.yahoo.com with HTTP; Sun, 13 Dec 2026 16:59:28 +0000
-Received: by hermes--production-ir2-7c4859dc89-55s69 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 9966893878b08eaa43071d3c6e8b130d;
-          Sun, 13 Dec 2026 16:59:22 +0000 (UTC)
-Message-ID: <2fddb667-3e4e-4521-92c4-f246551f7643@yahoo.com>
-Date: Sun, 13 Dec 2026 17:59:19 +0100
+ t=1797182234; bh=mMSuH8YKOyqTU4Nkc9ULN9QkQeuCVizx/3gyqt2vPki=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=HvkIksiUFEF/HTEtPavC0RLMj9O
+ rm+TAbcZvY2GLXqpGvbDmnudf77xY7u9NDcT4CSHbpw5d985ho6Oi+bIKMcU3DUXXdKgGSF719Qkd
+ zZiDBnN17EdF0A5UVcO6mckTl9hjsC9GXdlsBRe7T4PZM4vIlRShNwxvdX0AoD80EuNotqglnsRVK
+ CFf2nuuBoH6uADPPDDc0qTVdHdv2DqG7LVqE+kuRzS309ffdPyPUyXy7Kn7Qo5tubDk7H6c3+ev4R
+ YLYDvN04/5yH4PGT78HBp0DFsyD5GW55DWmkp9I15IpS/Kmq+LnUEF8oRvClXCnimX1M9+qCyUZLE
+ RWHztcA==
+X-YMail-OSG: 1r5df2UVM1mVI8_nKeazjVgii8KjyrrzVyJOkpr9.8U0nr9oKU.bjGPwwxDzuh.
+ _4DXI9AcJfisLB8F5gmni5_0ziOexd2vzSOvH1VPC8BWq75pQyLJiy6Zrh_.CrwRJhK1k4ogyHnV
+ FUEdbCh3DPF4p5SQ5oAjoPubhGwX979bs4tOLgCXr0RyHEQgR3QmMQnkTeRlIPaHRLZMkEipusc1
+ EbfUmti32657SrkvnYBHXPMtcNcLnde9qCRZ80evtSsXJlMjzaFb2GuQOTA_DqEjokvcCI_yZwbR
+ Zj53.s4.0aSbsH9I_jNlR7zA4LU21rk0ZbClJkwgb5wru9QT_JjFJQHzMbr7hKuyx_PrDPNx2c35
+ ziP4tRfHPD5ioUtPbufQOGpx2u5szY8T6215bzMmHqrt_fvVtPHWoiG0A0RuE2sEwZh6WeNFqLis
+ a2uUw2r5KVO_mrLwBeSJ53J8B_lxzVXKINC4WBOZF.6fZ3cQj_eaB2ixyVW4.WNsQ5J2Mslywjyk
+ ET0DkPR5uw4bWc77CUsNexp758JqlrGxO3V.PhPoWg4iFkubvH_2wcIf3l5F.EnV2C2Wm_LtmPHu
+ lb6nq99ZkSfMw_lQXA7TOl0vJd0J5DhgPChxbbVjMJw98k1VYYMNdxl7n3acPyCoHcsYiGAL9w7N
+ D.pmwcN1u3h3bxUgOh2dbQpi63EUDY4thkVcjJalIjGQRCJm.DCQEHXuog9mqXBCJSdMCalwl9Rd
+ 4kh.Gb07olM5XjL0Y.US0x4Afe4o34tP4ZmvtdlNGdrltRjXXvvsTxxa5mVStymp3pUXVoIDF7KV
+ MbIGsw8OCKACT4crbd9UK5k4Gar5soGXgeIn1V7MAKqhwE_hFNjc9QURET.eIwrJ8MRuSQm6vTca
+ A6_npjhudS3v6jzLnWv36KcUmZVkVOtNxNZ_DDl6Z71DuMomvjPJV9f0.dfzYT.bZ2v93Lndy9rd
+ MJRnz200WfN3fIAoXmrPkjjwPD_Sy7W_ysouFfgrDrBcZMRODI4sqVCyPqnh39YaOi6jW7IkTM3M
+ ku2OfRc7kvHYpUOezfWdHuiU6yUvelWung8SkAvMh5vcUPS5_MfW4VLI.KeNctMx680EtErWP2HD
+ Y6EWzF8ySZeUrjpTyDdxSIiAervTjjSwqs3XCa0m1XXtYtdxNnBtgJchloKPa473_zdgtnC_Axqv
+ bzmq1BNtKkOM.UB4Bn8sgvMeXwnJekp6CZiVFduxtjYBe4pMS8W.CQm1Pw0Hon31o2zeDqzJGpy9
+ bS3CKDHPztOOuSbPxvLNiPtR4Pj7iYTo.BzQwk0oJNVjj5ERTLoGuA7fpNHmstHC2r9yHMSe9da9
+ i0Yarp.unFKUk2ljmnfB3vB4y01Qc1zYESAiEBPIZZC__EWhTM2tE7FXJQhE3_cFURwG08.hU691
+ 7AY6CHvj0vtSxkLPkvPaZiZ3fTFiRr_noNdeP8yhgMQpe9V1q9Qg4I__elsl2eljq3AeScO0zITB
+ yENro6QewfKkDMrrzPWw6PygCI3eEOybpiPoFfc7ob2oHEIkoiqX_IhtPKvlPPVVHl4nENQA_N_c
+ xhY5ZgYU78qapKVt0baZKN2CaliCnYLsv0_B_HDiUBlwuN7ONInPvUbOmxIF0yIR0lzmH46xaj5X
+ FqPYblohnnONRYmTzZzFytJQflPBnet8fnAYqWa_WXpFEkNyFcHTHkQum6wmxObbCPklzpdQOgAw
+ dnn5cIU8fsYgnJiL8gc7_wPssbtyWX2Xt4eeV1ZMHYJM9J3iVAc.Qp8UL9SAb3VbNcIRW6QaJZ2D
+ 9UzD7zhP.poL2SqqB.IU1tGSHlzpd_WLWS9EH2xPFP1yOhJ17.f3HJqVnkh_7WSf4.w1WcKBGf2x
+ ADPyNby9fjCjPeDZpFRuFe3FIJs3xTuLU.kt4eHnhl6qPoVN8RGEtuaeyduk7CqHONujibaVC1zK
+ CjJEcHTOPqrFREEBMDZQp_SGBNgG_rlk16GfwqYpKZ71rjASWkDT2vYuebAOUGnryrh8PyKAWMhG
+ JuWZXA3sBHMQ0cog__tQaGqjsGPRk0pQTP1WkhTwvKKilXkOBG4MnCzcwIsN7xcVqkX.49HnVadt
+ 3lxxlo.uenvP0ALY7VqZkuLdTu0j7JjQuyBJ.J7d3jW8iTi2OsxI4XCsWbjbRvbeiqXFr_m_4o4t
+ GgixnXlyza6CHmjXzHnQO6yQe.FnAPDHW9W4mei_WWzHcsr539I4mExg1WGTxBq.k6DlDdd9ZSG4
+ QqXZt1QnpM02iooamRk_K4fH91FZ3RNkiKxMHL5R2hRkrNptHZlqTLnv4E4yb7aYTHIbm9Jiw5rM
+ s_vX3wQ5Rqw--
+X-Sonic-MF: <casey@schaufler-ca.com>
+X-Sonic-ID: e12510d2-ce56-4bf4-b90d-f8887fd85de8
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.ne1.yahoo.com with HTTP; Sun, 13 Dec 2026 17:17:14 +0000
+Received: by hermes--production-gq1-7c58b65db6-ct9fj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6addbdd7976d90a10fd62eb06d6bfea2;
+          Sun, 13 Dec 2026 17:17:09 +0000 (UTC)
+Message-ID: <773593c5-8a42-4836-93ef-ec0f0a584a6e@schaufler-ca.com>
+Date: Sun, 13 Dec 2026 09:17:06 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,207 +99,265 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v25 15/15] net: dsa: realtek: rtl8365mb: add support
- for RTL8367S-VB
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-Content-Language: pl
-In-Reply-To: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Subject: Re: [PATCH net-next v5 15/16] netlabel: cipso: introduce CONFIG_CIPSO
+ to decouple IPv4 dependency
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Paul Moore <paul@paul-moore.com>,
+ Willem de Bruijn <willemb@google.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Florian Westphal <fw@strlen.de>,
+ Ard Biesheuvel <ardb@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Eric Biggers <ebiggers@kernel.org>, Amery Hung <ameryhung@gmail.com>,
+ Tim Fuechsel <t.fuechsel@gmx.de>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>,
+ Yingjie Wang <1075151112@qq.com>, Wyatt Feng <bronzed_45_vested@icloud.com>,
+ Joel Granados <joel.granados@kernel.org>, Yung Chih Su
+ <yuuchihsu@gmail.com>, linux-security-module@vger.kernel.org,
+ Casey Schaufler <casey@schaufler-ca.com>
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-16-fmancera@suse.de>
+Content-Language: en-US
+From: Casey Schaufler <casey@schaufler-ca.com>
+In-Reply-To: <20261213142444.4623-16-fmancera@suse.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-Add the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the chip table.
-It is the first chip of family D, whose handling was added in the
-preceding patches, so this is the patch that makes it reachable.
+On 12/13/2026 6:24 AM, Fernando Fernandez Mancera wrote:
+> Currently, the Commercial IP Security Option (CIPSO) is unconditionally
+> tied to CONFIG_NETLABEL. Because CIPSO is inherently an IPv4 protocol
+> feature, this creates a transitive dependency where subsystems relying on
+> NetLabel (such as Smack) are forced to depend on CONFIG_IPV4, even if
+> the user only wants to utilize IPv6/CALIPSO.
+>
+> This patch introduces a new CONFIG_CIPSO boolean that is automatically
+> enabled only when both NETLABEL and IPV4 are selected. It abstracts the
+> CIPSO-specific Makefile targets, sysctls, and kernel APIs behind this
+> new config.
+>
+> By safely stubbing out the CIPSO netlabel_kapi functions to return
+> -ENOSYS when disabled, this allows NetLabel and Smack to be successfully
+> built and used on IPv6-only kernels.
+>
+> Acked-by: Paul Moore <paul@paul-moore.com>
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
 
-The chip exposes seven ports, numbered 0-4, 6 and 7, which port_mask in
-its chip info describes, as for the other chips. The SGMII/HSGMII
-SerDes sits on port 6 and the MII/TMII/RMII/RGMII interface on port 7,
-as on family C, but the external interface indices are one lower (EXT0
-and EXT1 instead of EXT1 and EXT2). rtl8365mb_family_d selects the
-family D implementations added in the preceding patches: the force-mode
-configuration, the VLAN 4k accessors, the PVID handling, the L2 entry
-(de)serializers and the QoS priority numbering.
+For the Smack changes, assuming they have been tested:
+Acked-by: Casey Schaufler <casey@schaufler-ca.com>
 
-Unlike family C, rtl8365mb_family_d leaves jam_table unset (NULL), so no
-family C initialization jam sequence is run during switch setup; the
-subsystems touched by family D program their required registers
-explicitly. This matches the vendor RTL8367D API, where
-dal_rtl8367d_switch_init() returns without writing anything. Several
-addresses of the family C jam table are other registers on family D
-(0x1303-0x1305 and 0x13F9 port_macForceLinkExt, 0x13EB combo port
-media, 0x09DA mirror leaky/keep, 0x18E0 RLDP). Tests on an EX511 v2
-pass the same without the jam, although 20 of the 26 jam registers then
-read differently than on an image that still writes it.
-
-0x1200 and 0x0884, which the family C jam table sets, do not control
-the maximum frame length on family D (0x1200 is the egress threshold
-and IPG register there; 0x0884 does not exist in the vendor RTL8367D
-register map). The frame length limit is taken from 0x088C.
-
-The L2 learning limit is the same as on family C (2112 entries), as
-given by the Realtek rtl8367 common API (rtl8367_common V1.4.2), so
-RTL8365MB_LEARN_LIMIT_MAX needs no per-family handling; only its
-comment is updated.
-
-Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port over HSGMII
-(2500base-x) to an IPQ5018) with bridge VLAN filtering and per-port
-PVIDs, and on a TP-Link EX511 v2 (RTL8367S-VB, CPU port over 1G SGMII
-to an IPQ5018). On the EX511 v2, jumbo frames up to MTU 8992 pass at 1G
-with only 0x088C written (0x0883 = 0, 0x03FA = 0x0007 after reset). RGMII
-mode and throughput above 1 Gbps on the SerDes port have not been tested.
-See the cover letter for details.
-
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
----
- drivers/net/dsa/realtek/Kconfig          |  3 +-
- drivers/net/dsa/realtek/rtl8365mb.h      |  4 --
- drivers/net/dsa/realtek/rtl8365mb_main.c | 59 +++++++++++++++++++++---
- 3 files changed, 55 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
-index f1530ba..e366632 100644
---- a/drivers/net/dsa/realtek/Kconfig
-+++ b/drivers/net/dsa/realtek/Kconfig
-@@ -35,7 +35,8 @@ config NET_DSA_REALTEK_RTL8365MB
- 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
- 	select NET_DSA_TAG_RTL8_4
- 	help
--	  Select to enable support for Realtek RTL8365MB-VC and RTL8367S.
-+	  Select to enable support for Realtek RTL8365MB-VC, RTL8367S and
-+	  RTL8367S-VB.
- 
- config NET_DSA_REALTEK_RTL8366RB
- 	tristate "Realtek RTL8366RB switch driver"
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 0ada87b..bdcd6c2 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -70,10 +70,6 @@ struct rtl8365mb_family_info {
- const struct rtl8365mb_family_info *
- rtl8365mb_get_family_info(struct realtek_priv *priv);
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause);
--
- static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
- {
- 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 5425604..ddff052 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -89,6 +89,18 @@
-  * things will work out-of-the-box for other chips, and a careful review of the
-  * vendor driver may be needed to expand support. The RTL8365MB-VC seems to be
-  * one of the simpler chips.
-+ *
-+ * The RTL8367S-VB (chip ID 0x6642) is not part of the family listed above. It
-+ * belongs to a newer generation, which this driver calls family D. Its
-+ * registers differ in the VLAN table, the external interface speed and RGMII
-+ * configuration, the SerDes, the L2 lookup table (FDB/MDB entry layout, no
-+ * EFID, LUT configuration registers) and the table access control register,
-+ * so the code paths specific to it are selected with rtl8365mb_is_d() or
-+ * through struct rtl8365mb_family_info. Unlike family C, it does not use an
-+ * initialization jam table: the vendor RTL8367D driver leaves switch_init()
-+ * empty, the max packet length is taken from 0x088C (selected by default
-+ * through 0x0883; the alternate config at 0x088D is not used), and 0x03FA
-+ * is left at its reset default.
-  */
- 
- #include <linux/bitfield.h>
-@@ -119,9 +131,9 @@
- #define RTL8365MB_NUM_PHYREGS		32
- #define RTL8365MB_PHYREGMAX		(RTL8365MB_NUM_PHYREGS - 1)
- #define RTL8365MB_MAX_NUM_PORTS		11
--/* Valid for the whole family except RTL8370B, which has 4160 entries.
-- * RTL8370B is mentioned in vendor code but it might not even belong
-- * to the same RTL8367C family.
-+/* Valid for the whole RTL8367C family (and for family D, RTL8367S-VB)
-+ * except RTL8370B, which has 4160 entries. RTL8370B is mentioned in
-+ * vendor code but it might not even belong to the same RTL8367C family.
-  */
- #define RTL8365MB_LEARN_LIMIT_MAX	2112
- #define RTL8365MB_MAX_NUM_EXTINTS	3
-@@ -827,6 +839,10 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 					    bool link, int speed, int duplex,
- 					    bool tx_pause, bool rx_pause);
- 
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause);
-+
- static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.family = RTL8365MB_FAMILY_C,
- 	.jam_table = rtl8365mb_c_init_jam,
-@@ -848,6 +864,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
-+static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-+	.family = RTL8365MB_FAMILY_D,
-+	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-+	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
-+	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_d_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_d_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_d_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_d_vlan_pvid_port_clear,
-+	.l2_entry_size = RTL8365MB_D_L2_ENTRY_SIZE,
-+	.l2_data_to_uc = rtl8365mb_d_l2_data_to_uc,
-+	.l2_uc_to_data = rtl8365mb_d_l2_uc_to_data,
-+	.l2_data_to_mc = rtl8365mb_d_l2_data_to_mc,
-+	.l2_mc_to_data = rtl8365mb_d_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-+};
-+
- /**
-  * struct rtl8365mb_chip_info - static chip-specific info
-  * @name: human-readable chip name
-@@ -938,6 +972,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 		},
- 		.num_tx_queues = 8,
- 	},
-+	{
-+		.name = "RTL8367S-VB",
-+		.chip_id = 0x6642,
-+		.chip_ver = 0x0010,
-+		.family_info = &rtl8365mb_family_d,
-+		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
-+		.extints = {
-+			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
-+			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-+				PHY_INTF(RMII) | PHY_INTF(RGMII) },
-+		},
-+		.num_tx_queues = 8,
-+	},
- };
- 
- enum rtl8365mb_stp_state {
-@@ -2043,9 +2090,9 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 	return 0;
- }
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause)
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause)
- {
- 	u32 r_tx_pause;
- 	u32 r_rx_pause;
---
-2.53.0
-
+> ---
+>  include/net/cipso_ipv4.h         | 18 +++++++++++-------
+>  net/Kconfig                      |  3 ---
+>  net/ipv4/Makefile                |  2 +-
+>  net/ipv4/sysctl_net_ipv4.c       |  4 ++--
+>  net/netlabel/Kconfig             |  4 ++++
+>  net/netlabel/Makefile            |  2 +-
+>  net/netlabel/netlabel_cipso_v4.h |  7 +++++++
+>  net/netlabel/netlabel_kapi.c     |  3 +++
+>  net/netlabel/netlabel_mgmt.c     |  3 ++-
+>  security/smack/Kconfig           |  1 -
+>  10 files changed, 31 insertions(+), 16 deletions(-)
+>
+> diff --git a/include/net/cipso_ipv4.h b/include/net/cipso_ipv4.h
+> index b41672221797..8b972d2d35f1 100644
+> --- a/include/net/cipso_ipv4.h
+> +++ b/include/net/cipso_ipv4.h
+> @@ -100,7 +100,7 @@ struct cipso_v4_std_map_tbl {
+>   * Sysctl Variables
+>   */
+>  
+> -#ifdef CONFIG_NETLABEL
+> +#ifdef CONFIG_CIPSO
+>  extern int cipso_v4_cache_enabled;
+>  extern int cipso_v4_cache_bucketsize;
+>  extern int cipso_v4_rbm_optfmt;
+> @@ -111,7 +111,7 @@ extern int cipso_v4_rbm_strictvalid;
+>   * DOI List Functions
+>   */
+>  
+> -#ifdef CONFIG_NETLABEL
+> +#ifdef CONFIG_CIPSO
+>  int cipso_v4_doi_add(struct cipso_v4_doi *doi_def,
+>  		     struct netlbl_audit *audit_info);
+>  void cipso_v4_doi_free(struct cipso_v4_doi *doi_def);
+> @@ -144,19 +144,23 @@ static inline struct cipso_v4_doi *cipso_v4_doi_getdef(u32 doi)
+>  	return NULL;
+>  }
+>  
+> +static inline void cipso_v4_doi_putdef(struct cipso_v4_doi *doi_def)
+> +{
+> +}
+> +
+>  static inline int cipso_v4_doi_walk(u32 *skip_cnt,
+>  		     int (*callback) (struct cipso_v4_doi *doi_def, void *arg),
+>  		     void *cb_arg)
+>  {
+>  	return 0;
+>  }
+> -#endif /* CONFIG_NETLABEL */
+> +#endif /* CONFIG_CIPSO */
+>  
+>  /*
+>   * Label Mapping Cache Functions
+>   */
+>  
+> -#ifdef CONFIG_NETLABEL
+> +#ifdef CONFIG_CIPSO
+>  void cipso_v4_cache_invalidate(void);
+>  int cipso_v4_cache_add(const unsigned char *cipso_ptr,
+>  		       const struct netlbl_lsm_secattr *secattr);
+> @@ -171,13 +175,13 @@ static inline int cipso_v4_cache_add(const unsigned char *cipso_ptr,
+>  {
+>  	return 0;
+>  }
+> -#endif /* CONFIG_NETLABEL */
+> +#endif /* CONFIG_CIPSO */
+>  
+>  /*
+>   * Protocol Handling Functions
+>   */
+>  
+> -#ifdef CONFIG_NETLABEL
+> +#ifdef CONFIG_CIPSO
+>  void cipso_v4_error(struct sk_buff *skb, int error, u32 gateway);
+>  int cipso_v4_getattr(const unsigned char *cipso,
+>  		     struct netlbl_lsm_secattr *secattr);
+> @@ -304,6 +308,6 @@ static inline int cipso_v4_validate(const struct sk_buff *skb,
+>  	return err_offset;
+>  
+>  }
+> -#endif /* CONFIG_NETLABEL */
+> +#endif /* CONFIG_CIPSO */
+>  
+>  #endif /* _CIPSO_IPV4_H */
+> diff --git a/net/Kconfig b/net/Kconfig
+> index 6f65a45e905d..a015f7a6a8f8 100644
+> --- a/net/Kconfig
+> +++ b/net/Kconfig
+> @@ -136,10 +136,7 @@ if INET
+>  source "net/ipv4/Kconfig"
+>  source "net/ipv6/Kconfig"
+>  source "net/mptcp/Kconfig"
+> -
+> -if IPV4
+>  source "net/netlabel/Kconfig"
+> -endif # if IPV4
+>  
+>  endif # if INET
+>  
+> diff --git a/net/ipv4/Makefile b/net/ipv4/Makefile
+> index 003ad176d6ee..3b6bf940c0b6 100644
+> --- a/net/ipv4/Makefile
+> +++ b/net/ipv4/Makefile
+> @@ -63,7 +63,7 @@ obj-$(CONFIG_TCP_CONG_YEAH) += tcp_yeah.o
+>  obj-$(CONFIG_TCP_CONG_ILLINOIS) += tcp_illinois.o
+>  obj-$(CONFIG_NET_SOCK_MSG) += tcp_bpf.o
+>  obj-$(CONFIG_BPF_SYSCALL) += udp_bpf.o
+> -obj-$(CONFIG_NETLABEL) += cipso_ipv4.o
+> +obj-$(CONFIG_CIPSO) += cipso_ipv4.o
+>  
+>  obj-$(CONFIG_XFRM) += xfrm4_policy.o xfrm4_state.o xfrm4_input.o \
+>  		      xfrm4_output.o xfrm4_protocol.o
+> diff --git a/net/ipv4/sysctl_net_ipv4.c b/net/ipv4/sysctl_net_ipv4.c
+> index 2659b062eb6f..e661d953b2da 100644
+> --- a/net/ipv4/sysctl_net_ipv4.c
+> +++ b/net/ipv4/sysctl_net_ipv4.c
+> @@ -574,7 +574,7 @@ static struct ctl_table ipv4_table[] = {
+>  		.mode		= 0644,
+>  		.proc_handler	= proc_dointvec
+>  	},
+> -#ifdef CONFIG_NETLABEL
+> +#ifdef CONFIG_CIPSO
+>  	{
+>  		.procname	= "cipso_cache_enable",
+>  		.data		= &cipso_v4_cache_enabled,
+> @@ -603,7 +603,7 @@ static struct ctl_table ipv4_table[] = {
+>  		.mode		= 0644,
+>  		.proc_handler	= proc_dointvec,
+>  	},
+> -#endif /* CONFIG_NETLABEL */
+> +#endif /* CONFIG_CIPSO */
+>  	{
+>  		.procname	= "tcp_available_ulp",
+>  		.maxlen		= TCP_ULP_BUF_MAX,
+> diff --git a/net/netlabel/Kconfig b/net/netlabel/Kconfig
+> index 4383ac29693e..bcc27196d5bd 100644
+> --- a/net/netlabel/Kconfig
+> +++ b/net/netlabel/Kconfig
+> @@ -17,3 +17,7 @@ config NETLABEL
+>  	   * https://github.com/netlabel/netlabel_tools
+>  
+>  	  If you are unsure, say N.
+> +
+> +config CIPSO
+> +	def_bool y
+> +	depends on NETLABEL && IPV4
+> diff --git a/net/netlabel/Makefile b/net/netlabel/Makefile
+> index 5a46381a64e7..8afc1bf00424 100644
+> --- a/net/netlabel/Makefile
+> +++ b/net/netlabel/Makefile
+> @@ -12,5 +12,5 @@ obj-y	+= netlabel_mgmt.o
+>  
+>  # protocol modules
+>  obj-y	+= netlabel_unlabeled.o
+> -obj-y	+= netlabel_cipso_v4.o
+> +obj-$(CONFIG_CIPSO) += netlabel_cipso_v4.o
+>  obj-$(subst m,y,$(CONFIG_IPV6)) += netlabel_calipso.o
+> diff --git a/net/netlabel/netlabel_cipso_v4.h b/net/netlabel/netlabel_cipso_v4.h
+> index 9518ab56ec98..fb718f86bcbd 100644
+> --- a/net/netlabel/netlabel_cipso_v4.h
+> +++ b/net/netlabel/netlabel_cipso_v4.h
+> @@ -147,6 +147,13 @@ enum {
+>  #define NLBL_CIPSOV4_A_MAX (__NLBL_CIPSOV4_A_MAX - 1)
+>  
+>  /* NetLabel protocol functions */
+> +#if IS_ENABLED(CONFIG_CIPSO)
+>  int netlbl_cipsov4_genl_init(void);
+> +#else
+> +static inline int netlbl_cipsov4_genl_init(void)
+> +{
+> +	return 0;
+> +}
+> +#endif
+>  
+>  #endif
+> diff --git a/net/netlabel/netlabel_kapi.c b/net/netlabel/netlabel_kapi.c
+> index c0eddb6afef3..cb0eedb457af 100644
+> --- a/net/netlabel/netlabel_kapi.c
+> +++ b/net/netlabel/netlabel_kapi.c
+> @@ -332,6 +332,9 @@ int netlbl_cfg_cipsov4_map_add(u32 doi,
+>  	struct netlbl_domaddr_map *addrmap = NULL;
+>  	struct netlbl_domaddr4_map *addrinfo = NULL;
+>  
+> +	if (!IS_ENABLED(CONFIG_CIPSO))
+> +		return -ENOSYS;
+> +
+>  	doi_def = cipso_v4_doi_getdef(doi);
+>  	if (doi_def == NULL)
+>  		return -ENOENT;
+> diff --git a/net/netlabel/netlabel_mgmt.c b/net/netlabel/netlabel_mgmt.c
+> index 3e89c3b3a1a4..efadfe31667b 100644
+> --- a/net/netlabel/netlabel_mgmt.c
+> +++ b/net/netlabel/netlabel_mgmt.c
+> @@ -689,7 +689,8 @@ static int netlbl_mgmt_protocols(struct sk_buff *skb,
+>  		protos_sent++;
+>  	}
+>  	if (protos_sent == 1) {
+> -		if (netlbl_mgmt_protocols_cb(skb,
+> +		if (IS_ENABLED(CONFIG_CIPSO) &&
+> +		    netlbl_mgmt_protocols_cb(skb,
+>  					     cb,
+>  					     NETLBL_NLTYPE_CIPSOV4) < 0)
+>  			goto protocols_return;
+> diff --git a/security/smack/Kconfig b/security/smack/Kconfig
+> index b4e6d0168bd1..5a8dfad469c3 100644
+> --- a/security/smack/Kconfig
+> +++ b/security/smack/Kconfig
+> @@ -3,7 +3,6 @@ config SECURITY_SMACK
+>  	bool "Simplified Mandatory Access Control Kernel Support"
+>  	depends on NET
+>  	depends on INET
+> -	depends on IPV4
+>  	depends on SECURITY
+>  	select NETLABEL
+>  	select SECURITY_NETWORK
