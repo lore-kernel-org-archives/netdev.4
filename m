@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797203133;
-	b=vrNkOzkY4tb8svlq60OL7HAMRzhuhJUHoKkD+GBWb6W1HaY7W5ZXIP80Cba9g1CZrmYE
-	 DnXP2b0CI3ooMR2zpDc6E1NAOp0h9I5CQsTAwO5ZEg7RwNh3FVmtUUSP/as40GF8OmcBX
-	 HTTOxCHc7mMAcBy3ZsjWqw4qMdXOpS4+grLD/nsJjSEniBdx1mDII5MDwTv9BTDJy+yZA
-	 uX7LhGRfNmQyclNWj0aiTClmXIr1JpxnPEoUchjpLI+Nt+MjZv4rwWdW6XX+oUA+QHahd
-	 K2ocFpzWl5L/KFq3LdEdg8Tzr2CT9VflsQg17GCZCXKKoghUilbkVgs43w5P24cGExQ==
+	b=ND50IAf0huN0vIni+CPAnPlC36rnAWvKIRmVFwNeURQosDJig/xwsw7/F4t8MEuDEEw9
+	 1GEvPH7qZtC/0GQwH0ekyHd3FoKSTDS7krCrKKkBIm5NX+qCkDW1FiOBThyLOOjhkYQuM
+	 +NQ1kmT2Gc8fYTYsCLjRJvr4VvBnSmqeX3v0auMTV8EvrtdHhJ60nHnwEpc5Al62BvvZR
+	 U1nr3cKvdXdbrGcsZj7wFLjuUV038sQZy5ULzfom1ZehDl79jqUnd24OOpBe02TL+TDQ4
+	 a+fK2H36jn9nGpyodN8eMIQMX8ph72bqDDf4ctuGHkr2e/JGzKk4SXIon8AGOj4eMvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797203133;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3vGgDP13p2MgHeS29YbWrnzich8S7K3fyCN5CAk7vdo=;
-	b=YH5ILNiOZLfVAemzwoEVZHi52iP8e/rUHp+pC+tjzTZWZ0M8W+8/P+oDkszAagY/3qoP
-	 5fKEWf6fw5iPq88gQ9FHM707re2jv4DKGCFo4gKMwvJ2j/TAG4EVHpm+s74ROht8cHF7d
-	 t8sbHQPwJhWL86sgR6lKsnVn7ardTiPLKlz4hW3IkNFkwIoU35u6RrOITxqU8xKTLo3mO
-	 nphdu22MiFprPCnV0eXwrd8KyQZwERKYP07v4yjLe8a27cZgJtsL93/A0LiEArSFSyX/b
-	 fiUgNkhT7s/y59N+nez5CJDeK2KRQHiP9yyGiJfRDBri3TSBzAr8jWMENfFAhOjb3SA==
+	bh=0OBMl4geVEeqi2C6QhiU9ysFQZztFr2TvF1mM/P89t8=;
+	b=mxahlBYnkfurzAc5mScegODiMVFa82yveCC6cLpEAvmPH++renL57HHGKCBRTQEO9luD
+	 QnqC/t6LRoEGf1SFTjh+clqoMIrlRsETkDbE71SXSRoHVKld3KDaMTBSyxSRk4usWZPau
+	 b31y3jZcTcq8yiyaOhzSnaHCD1fYz32ON1Zvii3DKChONgcMRMtlKs/x3i3yrGJ/NQNfU
+	 3RQMZ+I02X+qTbfXU7ClOet14qJDaf0hmfqgFY7TiVo91pQH3RyqjhjLhDavWzJDWJSp8
+	 hqz0zM541I31/FhXTEHtR5JjiHN1AcpyQ3reUpuootu8OJU+a0Jv0BSpkKiE5Kgh7/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T/c2Rjsj";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LpLYnC/P";
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BBD606A330
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8BBD606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DEF606A684
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DEF606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T/c2Rjsj
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b589050416so3707486c88.0
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LpLYnC/P
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so4112386c88.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203132; x=1797807932; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797203133; x=1797807933; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3vGgDP13p2MgHeS29YbWrnzich8S7K3fyCN5CAk7vdo=;
-        b=T/c2Rjsjt0nilkejZcCvcWp919UPgv+14gZgovN4iVsG6/1yLq3YdYR8IL1wdS0Vst
-         Y3Qdm7EuzbQlanVSbfvqSqEdYUXQfnHLOxCPm5n1lw9r9zfuvFNIxzyScMeByK09v4rG
-         IBvMoPGKy7/MDuq00mAHWyFYfhExG/QcNh7YjcFeENU2IvYdcuHFRGaERygU2xR7wjBn
-         cGmkl3TWUW9p1LnjbSDUqw+rFEIrFGeo+nY5wphb3N1zuoIefGFqaAURfkCL1o9G965c
-         eldYCzzs8TUflm93vApVCcve9g06cIr5xuNmvreUQIM9duElX/v+rS18y0oRG+CNNHVA
-         Dq2Q==
+        bh=0OBMl4geVEeqi2C6QhiU9ysFQZztFr2TvF1mM/P89t8=;
+        b=LpLYnC/PHFDuoCNQF1epY+55AtwtuanF/pGNgdqCrFFsKEC0rbXNNkA7QJq/RC7F8O
+         OsqLzsXl7/0ylLDES8LABwZVivmteD08bOBfOijKYklkTNGPjA69bn+p0Bh4r4+ZWYZt
+         7t4c1iCk3zB+l3woNg7VGIZiclQAze6AeHzYhjkQDc8ffylwb9IEL15R806CAWbLurBm
+         bY2yW/BqDnUTpvNbSc7+eFlPmO9ATIa/ckdyac2x3fYcO45GITOsMYkSSn0b3dTbtiy6
+         84qpprM5Pun7IWPJ60VOB/RGpV5H/vrQXhEAN/EZOhj4aQXRj2IFRnzCupCITAbCPbM0
+         ZDhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203132; x=1797807932;
+        d=1e100.net; s=20260707; t=1797203133; x=1797807933;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3vGgDP13p2MgHeS29YbWrnzich8S7K3fyCN5CAk7vdo=;
-        b=0PRD2QbVJxJNqm4G9K/cLBLtaSUgvkku7uK5DHVVYjdqcf4Uinq8RAs7t6mHA+UqIs
-         M/0fO9sIpLv2snZCuzBzVuzkRsKDwVEnJSWUaU2wAHf+e7MvlAU+agb7d8c0/+k+wHL+
-         dtTAu+bycfapryQZgolYu6CvDLoxGZT+D+0NnwSMn2WqdDdi2lfKn/buaebsJs4M+OZp
-         dUbYEPShTYHCsnyuThKxKX+AuZGKlLQpxGFZMh0ABzSigFEkUqivZAqGyT9uzKHCntor
-         KtJi5DVd2G/HBb+X0TofRRaHVHcBTa7GRJEqEI1K9Is5JnTKecCA6Qw74sNILCBXqpp8
-         g5eA==
-X-Gm-Message-State: APuU4Z+VcnYjVm36WvIiau4cMHthBQPw3CDtRWIoFm21JQm1gE2LZMAe
-	ZatanebxRaud4BDQSnLtfADCX1jFrC71P1uZiAT2IFSeOVFZHRMB5PauOsybbw==
-X-Gm-Gg: AZFdTZe2khU1zrOMI191D08UUxYikur2fGKbgpdXppj88vA5P1eBbWNQuEAI1h11e5D
-	ImSPJVvdk3BHVNAtLJ+bi6lPMYPn2+eIDDD4t+rn39vBbe9lqwNvJSMnXCaKaMyEnCjPHmZIwyE
-	Ai44e927Gvo9AjkwfpadYCPAJvR//kRUJuJDbXw2V+CutJHlKYglMfteieyCEfuDsb7714LHcgd
-	v4U9jjSoWB6zHALxCneyfpQiGNRi2zwVYbDJOArU1gLSaFwDVl3VrmtZUxnz2puzJ2OpAQ7CjZv
-	DpIkRtgN9RsZUPNhB+BRP8/HLUl43lds2/SXobS+rZGAseIDzcIxIwh+NqohkLBeUSvGEiekA/p
-	qTp24Bo/7Fw0KU9Dxns5CcrRVOUR4S3Vn36N6hNeUWlD96y9oDz2ajLg9MBpBi3RbRTF2MGu0Bb
-	n0zPDuVYkFdsb5VBeusWSc7FSW+LN/5pZzToja8Srs2wAOp96h6EeU3pAi6dSToy4QMNqFvVSVP
-	Z7wkxC6kFDszZcgvaiA6lKCwnQIPRrUlk1A/K9RyQkSa31qGyKh4i58U/unnLNPWoqxKS9N3M5H
-	rtxkRZsplKMTKGEs+2P9E0CSndnT1Yedno4n7p48GCunuuVyHyFGQPZYs4ng+Oj34JAzHHXdJl3
-	4vUBtPCOOJZ9uK/FxL1cGXwKXU78OYGNdIcWaK526OygtAA==
-X-Received: by 2002:a05:701b:4206:10b0:1b5:94b9:2c90 with SMTP id a92af1059eb24-1b625344157mr3176851c88.27.1797203131902;
-        Sun, 13 Dec 2026 15:05:31 -0800 (PST)
+        bh=0OBMl4geVEeqi2C6QhiU9ysFQZztFr2TvF1mM/P89t8=;
+        b=oLi0Jc9NtDxUs1XuiJBgsmYGa0x6O0PBGtEZ5Trel6NnsXGUPR1XiOFLU830dtQzs2
+         eRBx+pl2Ca67mfMulwIYs2fmI6X3nz60U9hXbPc1DxxfzioCeXHrRtQNRsI2BptlwmZK
+         n4PfUiXCnhbLpmNVPbf+PNlgsrYpyWXvZjpY+TbOKekBzpSVHz1d7FItymlskOHiEjoY
+         CYPUKRb/NZfVzPe3HeZJKSB8e9oujiYfBNHTkP5fu5JNSIyPJL9AmDJx4N5UGvzN4tze
+         +PRRoGe4ofqnPXtlCcieemToHqlsgvaBipfnpQjIqqzl5slFIsNVrNcsCbAfgCS1/zIC
+         lrzw==
+X-Gm-Message-State: APuU4Z/RfbjEMNj9etCGZTkJgIYwEEWvjyMc1evAqFEquhD8lGHVNfRB
+	tZrinqoV9JnP7RKkV9c14qAxLCmV2OlFcXC/L4805kcmfuSiMba+rsE15RjLuA==
+X-Gm-Gg: AZFdTZdkv9cRPoHr/ejI0JGSLFQdlO2sHTfTVFMoGli+F1VodPYp7dq2oOVj+GzlaKR
+	sve0SlZS5FgpcPfAIa+35E8qlEwONNXPcfptJyz49oQxN/Sq7NdFVOvH5Xg8Sar5paybs7dRAL0
+	1b1/9/3Rkjqiyk/O0v1uOe9DCcg4wJ3X9TLZyeLsLPKchwWtDDKTp7nkFK+GvV3khq5P+QXQSfN
+	EgB9aJ32ihu2PmgvqKTjMh2IlSLXkalEeAxaBkU0Ok1T6ed7rNXsubAMpEy70pFq0fZtNjWMXN7
+	rcyONah7iwNl9MtePImGbtjkQrQUpfOos/SESqrqWFmhA/z2RVI+LEZYtPBcC7kX3qiWtwUkqVt
+	pxhknW3k2b09+e4QerbhfhVBfYcdOrzIkQSazpXCara5jwVN/YnY0lQ36QQwqywknWaUcRMpeF2
+	vRX/NaWt5CpmxWQEDPCKqMYI0TYS/mardckoEqRwMRzmq3m07802bca0OKdeYDT9bc4jkDgipYz
+	sWl4a+zxHZiCg60F7R2IJIkXs41XnRHBmRPjqQ5MLbafr4EYuD+KeiKU257hQrQQuETNUthEx94
+	SyHG38/TbI3uMvXtlZ7FwVnyV8YMZy3gqzuPm6C12LGJMV6PrtAcpwTHgnH2qpNDidyfJBR9tPP
+	S67TfEBxYQgGMfU85wIIifQEXykjpci6hM8jju8CrgSoSMQ==
+X-Received: by 2002:a05:701a:cc8a:10b0:1b7:7395:e3f7 with SMTP id a92af1059eb24-1b77395e5ebmr664909c88.37.1797203132512;
+        Sun, 13 Dec 2026 15:05:32 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:f1fd:eb00:2fcf:8370])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.31
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:05:31 -0800 (PST)
+        Sun, 13 Dec 2026 15:05:32 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 02/15] ip: vti: keep the tunnel's device on change
-Date: Sun, 13 Dec 2026 15:05:16 -0800
-Message-ID: <20261213230529.2107201-3-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2-next 03/15] ip: link: return the afstats error
+Date: Sun, 13 Dec 2026 15:05:17 -0800
+Message-ID: <20261213230529.2107201-4-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
 References: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
@@ -99,57 +99,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"ip link change ... type vti" reads the tunnel's current options first,
-and reads the bound device's ifindex with rta_getattr_u8(). An ifindex
-above 255 is truncated and sent back, so a change of any other option
-moves the tunnel to another device, or to none:
+"ip link afstats" exits 0 when the device does not exist, and when the
+dump fails, because do_iplink() ignores what iplink_afstats() returns.
 
-  # ip link add d0 index 257 type dummy
-  # ip link add v0 type vti local 192.0.2.1 remote 192.0.2.2 key 5 dev d0
-  # ip link change v0 type vti ikey 6
-  # ip -d link show v0
+  # ip link afstats dev nosuch; echo $?
+  Device "nosuch" does not exist.
+  0
 
-The tunnel is now bound to lo (ifindex 1). vti6 does the same.
-
-IFLA_VTI_LINK is a u32. Read it as one.
+Return it, as the other ip link commands do, and return -1 from the
+two dump error paths, as "ip link xstats" does. A missing device or a
+failed dump now exits 1, the same as "ip link show dev nosuch".
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-Before, with the device at ifindex 256 or 65536 the tunnel is left with
-no device, at 257 it moves to lo, and at 2147483647 it is shown as
-"dev if255". Now it stays where it was. An ifindex up to 255, a tunnel
-with no device and "change ... dev OTHER" work as before.
+The two dump error paths were not reached in testing. No other command
+in do_iplink() drops a return value.
 
- ip/link_vti.c  | 2 +-
- ip/link_vti6.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ ip/iplink.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/ip/link_vti.c b/ip/link_vti.c
-index 2106a9d2..c596e664 100644
---- a/ip/link_vti.c
-+++ b/ip/link_vti.c
-@@ -101,7 +101,7 @@ static int vti_parse_opt(struct link_util *lu, int argc, char **argv,
- 			okey = rta_getattr_u32(vtiinfo[IFLA_VTI_OKEY]);
+diff --git a/ip/iplink.c b/ip/iplink.c
+index 6b325e20..5af0be0f 100644
+--- a/ip/iplink.c
++++ b/ip/iplink.c
+@@ -1704,13 +1704,13 @@ static int iplink_afstats(int argc, char **argv)
+ 				      NULL, NULL) < 0) {
+ 		perror("Cannot send dump request");
+ 		delete_json_obj();
+-		return 1;
++		return -1;
+ 	}
  
- 		if (vtiinfo[IFLA_VTI_LINK])
--			link = rta_getattr_u8(vtiinfo[IFLA_VTI_LINK]);
-+			link = rta_getattr_u32(vtiinfo[IFLA_VTI_LINK]);
+ 	if (rtnl_dump_filter(&rth, print_af_stats, &ctx) < 0) {
+ 		fprintf(stderr, "Dump terminated\n");
+ 		delete_json_obj();
+-		return 1;
++		return -1;
+ 	}
  
- 		if (vtiinfo[IFLA_VTI_FWMARK])
- 			fwmark = rta_getattr_u32(vtiinfo[IFLA_VTI_FWMARK]);
-diff --git a/ip/link_vti6.c b/ip/link_vti6.c
-index 7362f336..f2124737 100644
---- a/ip/link_vti6.c
-+++ b/ip/link_vti6.c
-@@ -103,7 +103,7 @@ static int vti6_parse_opt(struct link_util *lu, int argc, char **argv,
- 			okey = rta_getattr_u32(vtiinfo[IFLA_VTI_OKEY]);
+ 	delete_json_obj();
+@@ -1835,10 +1835,8 @@ int do_iplink(int argc, char **argv)
+ 	if (matches(*argv, "xstats") == 0)
+ 		return iplink_ifla_xstats(argc-1, argv+1);
  
- 		if (vtiinfo[IFLA_VTI_LINK])
--			link = rta_getattr_u8(vtiinfo[IFLA_VTI_LINK]);
-+			link = rta_getattr_u32(vtiinfo[IFLA_VTI_LINK]);
+-	if (matches(*argv, "afstats") == 0) {
+-		iplink_afstats(argc-1, argv+1);
+-		return 0;
+-	}
++	if (matches(*argv, "afstats") == 0)
++		return iplink_afstats(argc-1, argv+1);
  
- 		if (vtiinfo[IFLA_VTI_FWMARK])
- 			fwmark = rta_getattr_u32(vtiinfo[IFLA_VTI_FWMARK]);
+ 	if (matches(*argv, "property") == 0)
+ 		return iplink_prop(argc-1, argv+1);
 -- 
 2.56.0
 
