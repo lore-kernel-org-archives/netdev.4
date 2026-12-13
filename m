@@ -1,106 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155158;
-	b=w9ac3JIp74fjmsUhcxPvLSIsM2F+X4rOiUVIzpc4W/87uot1jpR/ujweFRtMgjp9ET70
-	 D651SyDKONKC0AaglkrFt71D3RhNG+2jW0W5UceW9XVpdkFAXQJ2D5Tez0nDIpkEungN3
-	 9T0GUodh4DHv4SEMkO4ZnqdOZ6fzCm67W5UNrt4u038lS/U3fPT8ZLC/fKnBhhhf4k+Bu
-	 IpWFPcdb+gEXiuL3D06RmkjLS38i9tWPI/xwn2fiIThMMj722T2Dq6mUWlTTinsSouyp8
-	 6QbtuxyqeVr+iBKkSgbhe0BcOlz0AcA+KhWb9oBFDYeQd9e6Xf/vwlmWufkwVRyChow==
+	t=1797155248;
+	b=pbvziMxOge9hWIkuqV+Qgdu0VovNrO96tyLSBnc/Ft6uTCnJ6b+HxFGb/9Flg6RNWZLp
+	 GnEDLiGzJyVgEwvpLLcd8mq9cVkPxo9a6wx+pB+AQxQMOjQiLSTYNTy1W+tmu9gImVXyP
+	 7gFd4gSfm5ejO7Xr1CVgTMB5Z2SNtj2/fY/5LHQIIuvpeOTtNYkCfNthLRYBVEookKKjr
+	 wbGDJMa7ramstkXSTryvb/U3Y9scTLt0bnYnHOkP/S+EIfppV245kJNDw/4lmSNJ4qND+
+	 HuI/kwmhnwmxZZ2MvmpwqfHRb2K0VKb2AL31+JyHxnCfhnm4Eri6nC7Av+Loi5NdYHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dwseFGoG0j6CHvcQi/H1T3QkDecl0SzAznBUI9rLpLM=;
-	b=mOi8ldVcZzE4/auH7NFOTTBcXNQBFLWuwjB37lb1azbpNobZ0WlEzbxojKTRWkFjF36z
-	 xE3fXgNsIwrWOq41ALhKIj3ND6cpnzBYU5AGgwmnWLEFbqukVeAUy7PTSAVE9f5okbuvx
-	 sZixa9m6QhKAlBK6YVIVDZUrgjndHWheeCZIUR1Ix97s5MbnRYnvXAkIeSxZbbF1yudEW
-	 4kE40+iBKEMCFX84uurM6nskqEVhm2cxu/LJRIn0lYPINhfMi52JGwHpNuLVJUW3ThKOn
-	 yw7WlTZrGP30LCTw1OvLNW5XUXcdUMnPBqa2cnL9Rm3aW2QYJeNDXH690qU53L2aFQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155248;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=318Rxr8Pr72KvnGIy0w7F4pAYqemYmTCoh03cmPBdRU=;
+	b=OSW3dzjg/a0GgHntPwaLakt9cCyaXKY0wnk1UX56fbiX5dJuuQ3cxYh4q1nD20S3iNcG
+	 962DdTF2qkQ5qDPsBAAZMMnOLGQJg2YWwZiYPopKYIxnGjc3nfHTLD34zz5BI1QANPusB
+	 EJ2UFD991SmAlVjBYy2hMQjDNdc0YAxXGl/Cn4lOJfnjXxJD8FUEXhKXATRYJzfI816NC
+	 koajcRm9+/b8rCwJrDkcflRznoKMaI4yjnd1tBuFKgvHMjw1lj7dqmWSOlMRfUpZqfs1j
+	 Zgy3LvYa20+9bK/THuLFQX6YupNjPL8mgKZ1ZGySrDSfMDWkOmYvVqExJvdQw9p7WLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAFM3fuf;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvP8Hg5F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4935D606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 09:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4935D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD734606A32F;
+	Sun, 13 Dec 2026 09:47:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAFM3fuf
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0481b35c9so12376445ad.0
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:45:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797155158; x=1797759958; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dwseFGoG0j6CHvcQi/H1T3QkDecl0SzAznBUI9rLpLM=;
-        b=qAFM3fufFMWPqjylsX8jEwnWfI3QWFE9GPIAbDd2osn17XArW1Y+IhrwUpB2DbtLMl
-         2ntF73Ls2zEDOAoIrp1l2kRAFMcrnGkmyHl72GLqv0PdUv6/9k6q75f9El5JPTyQc3Qf
-         eqUCCvDAIjbNkUJxmUFg487rtXtSI0diHX5SBB59ruGPtIgDPVlFae2zwgdodkbtaIlt
-         yRSU0Hxj57jMcUx9edLjic76iZfygAbgsLYC9nsa8YhKH7XYMVKDykqC8g/K18lGhRt9
-         9n70WWgibEnnE10WbHIESNa5noSVS41kLPfUqpR9IliF8T/3kU+sXC42Tec1Jwv4H2aN
-         NCzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797155158; x=1797759958;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dwseFGoG0j6CHvcQi/H1T3QkDecl0SzAznBUI9rLpLM=;
-        b=NVTEHWYPvZzVIPDn+8zbRoWxW5fGwUcqi+odvAIKJB28Adpo+48hdF/jJXRyK2ildF
-         aarbeiQC0X8odZe9wm2kZlfSfzqFK5A89lqqpED2BMesRqzzk12MWGUiuOMpio6XLBbu
-         WdPbGr+zdASqsweFLSVr1cRvz+IgN4gjrm2v4vLMZ1d6m6f0OsDPjIf3AEnmvLRD/KM1
-         45hLkumLxneux9n7d4KNimS1ZF/zi942vIYkDQomVSrt/HyX6lek5NXChDeyDXsQxoy8
-         /qOwPRFURATnEC9MVeBNQVotaNLD0NZVIkeutglRANo92R43RiIh1Bc1u4amYmBqEFii
-         HypQ==
-X-Forwarded-Encrypted: i=1; AL+hErFj6gjETopYLgIdtmaykwb1661FHbs1MA5Y1TM5i1Avcohk+3lZGCascXRhl1eQnpNijpJZzl4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmpxq/HTiIGT1KjC6wyEBTbm7cdi6h56WsTcA1c2P77daq1+Vc
-	DBqulFkRciBC+TfEUo9AZF0eIwHZcvp07VaCTdnP5mCrGSRORkdMBnGo
-X-Gm-Gg: AZFdTZeXD+QhoJFtlSQLfwRtNBX/hKBFFsLEGXrb4r1RXGNU/hkQ59//x7SgZbYrVlE
-	LzILosXSk1vBHSIBQ+rbKf71Z1BYZHjc7vq1gpGvtUAUw/OadUmOn0n/9lg8OBeUGu8WhyGkcdC
-	H+dgiGbiDceevG77+yxf1Vfl+SzohvQ7CyqUr5TlE1JcPKFG85vTP7UKbdXZ7sVvps0FyGtkTKf
-	HTRKqBKQKY9XneEgqG4LEBwnv16b8TuMC/5+HziLpbsVL8E8jsN+X/p/iCeyRx6V0HchsXo1ofc
-	xFoBBAY/ZCDtwbcL6nmpN7AjjnwwKZKSjBfqBhDmIJgxlL6d+IyioLyrAaWQ9RBy4i3auaXIzhc
-	m3UO1BvYFHjNnB34Pvdfm0j0xy3XKUNIQcFA+IoW/B6dSLCMOEeGua9KXfTXCPLSZur5CykoLET
-	Lg5chqwzRPnxSNLODtlrlCWw5XgUigrLaTL07fJEszm3RLomDJaFpZCCfuzh2hrKZlg7GtY+xW2
-	glXop8sEP4JVQGEkR9RCjWwOEKUkYQFNU1QCLxTIEBpG/gLsYcZ/KnZMST1S0MRkqvqr/PYqq5m
-	Ecb0TprWc2RGo1bi2NQK/pzbfpFY20lu/N0tIcIYCLNiy1uGpY7SvJhmZ8F3LuczDetRnEbfX5L
-	XhRidKG5R+tXs/xknumc=
-X-Received: by 2002:a17:903:184c:b0:2ef:d46a:aa2b with SMTP id d9443c01a7336-2f49f545f2emr25852925ad.38.1797155157609;
-        Sun, 13 Dec 2026 01:45:57 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b70e23sm15445335ad.42.2026.12.13.01.45.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:45:56 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	M Chetan Kumar <m.chetan.kumar@intel.com>,
-	netdev@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH] net: wwan: iosm: Use raw spinlock for task queue
-Date: Sun, 13 Dec 2026 17:45:46 +0800
-Message-ID: <20261213075000.99999-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212101511.82121-1-shanshanzhang711@gmail.com>
-References: <20261212101511.82121-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvP8Hg5F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94D131F01562;
+	Sun, 13 Dec 2026 09:47:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797155248;
+	bh=318Rxr8Pr72KvnGIy0w7F4pAYqemYmTCoh03cmPBdRU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VvP8Hg5FO4Yde97bDy3xd4wb+j0j5eO8zB/ZSXkk7e+oGTtXX/vi73zRMJ4Hvkcv1
+	 TUO4kHJWjRJ+McVNt6PI+95lffb/zLQoDl2YzBrQt9ro1+8NLJgOUmeDukJLOWFEw+
+	 ZQm3APoZpjPRA7IMWKLArvd1DjFiHoAaZdWz45Vb225x0SDV++QvseALyCZWrVIDYH
+	 r7cA0zBvjsBM6uMBFKTY2q1tDQefsMmv4ZIVJ27MYLxGjglUnEqGwGJJ+sOSn3LJFk
+	 5Vlb0nAVDKD5lco3cWEyBhDIPNZh0YFNRGNvwD6bagRTmScscxGjik22biaB3eu3tf
+	 3csrGMax7SzJA==
+Subject: Re: [PATCH net-next 2/5] bnge: remove resource reservation from open
+From: netdev-bot+sashiko@kernel.org
+To: vikas.gupta@broadcom.com
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
+ vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
+ dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+Date: Sun, 13 Dec 2026 09:47:27 +0000
+Message-ID: <179715524712.3136.7598630538948071570@kernel.org>
+In-Reply-To: <20261212085541.500764-3-vikas.gupta@broadcom.com>
+References: <20261212085541.500764-3-vikas.gupta@broadcom.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,32 +65,281 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hello Loic,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-You are right. I rechecked the hrtimer modes and the original commit
-message was incorrect.
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 2
 
-All five reported hrtimers are initialized with HRTIMER_MODE_REL in
-ipc_imem_config(), and their hrtimer_start() calls also use
-HRTIMER_MODE_REL. They are not marked with HRTIMER_MODE_HARD, so on a
-PREEMPT_RT kernel these callbacks run in softirq context by default,
-typically in the ktimers thread, rather than in hardirq context.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-There is also no hardirq caller from the device IRQ path: the MSI
-interrupt is requested with request_threaded_irq() and a NULL primary
-handler, so ipc_msi_interrupt() runs as a threaded IRQ handler. The
-q_lock critical section therefore does not require a raw spinlock based
-on the reported paths.
+- [Medium] In bnge_resc.c, bnge_reserve_resources() calls
+  bnge_l2_min_ok(), which fails the probe with -ENOMEM unless the…
+- [Medium] bnge_build_max_res() and bnge_reserve_resources() send one
+  HWRM_FUNC_CFG at probe that asks for the function's full…
+- [Low] The patch replaces BNGE_MIN_ROCE_CP_RINGS (2) with
+  BNGE_MIN_ROCE_NQS = 3, and the commit message says "RoCE needs three…
+- [Low] The comments and code that account for XDP rings in bnge_resc.c
+  contradict each other: - bnge_build_max_res() (line 200) says "XDP TX…
 
-For additional context, the patch came from a static-analysis scan and
-was theoretical; I have no runtime stack trace or kernel log. The tool
-incorrectly modeled all hrtimer callbacks as hardirq context on
-PREEMPT_RT without checking for HRTIMER_MODE_HARD. This answers the
-automated netdev-bot question as well.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but this patch
+  reworks the same failure path and leaves it unsafe.
 
-I am withdrawing the patch. Thanks for catching this.
+--
 
-Best regards,
-ShanShanZhang
+bnge: remove resource reservation from open
+
+This commit moves the firmware ring reservation from open to probe. At
+probe it reserves the function's maximum rings, VNICs, RSS contexts and
+MSI-X vectors once, into bd->l2_res_pool. The default rings are carved
+from that pool, RoCE's share is held back from L2, and XDP resources are
+reserved before XDP support exists.
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
+> index d1cc2e8b6e9bf..f7b70389b35d1 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
+
+[ ... ]
+
+> @@ -197,7 +208,13 @@ void bnge_rdma_aux_device_add(struct bnge_dev *bd)
+>  	if (rc) {
+>  		dev_warn(bd->dev, "Failed to add auxiliary device for ROCE\n");
+>  		auxiliary_device_uninit(aux_dev);
+> -		bd->flags &= ~BNGE_EN_ROCE;
+> +		/* The netdev is already registered: the resource paths run
+> +		 * under its ops lock and read the RoCE share, so change it
+> +		 * under the same lock.
+> +		 */
+> +		netdev_lock_ops(bd->netdev);
+> +		bnge_disable_roce(bd);
+> +		netdev_unlock_ops(bd->netdev);
+>  		return;
+>  	}
+
+[Severity: High]
+This is a pre-existing issue, not one this patch introduced, but the
+patch is adding locking to this exact path.
+
+auxiliary_device_uninit(aux_dev) still runs before netdev_lock_ops(). Its
+put_device() drops the last reference, so bnge_aux_dev_release() runs
+right here with no lock held:
+
+bnge_aux_dev_release():
+	if (auxr_dev) {
+		kfree(auxr_dev->auxr_info);
+		kfree(auxr_dev);
+	}
+	bd->auxr_dev = NULL;
+
+bnge_netdev_alloc() has already called register_netdev(), so an open can
+run at the same time:
+
+bnge_open()
+  ...
+    bnge_hwrm_vnic_cfg()
+      bnge_aux_registered()
+        struct bnge_auxr_dev *ba_dev = bd->auxr_dev;
+        if (ba_dev && ba_dev->auxr_info->msix_requested)
+
+Can bnge_aux_registered() read auxr_dev->auxr_info after it has been
+freed? The new comment says the resource paths run under the ops lock,
+but only bnge_disable_roce() was moved under it.
+
+Should the uninit, or at least clearing bd->auxr_dev, also happen under
+the lock?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
+> index 13cb9289f5b89..e67cac2f80a32 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
+> @@ -6,7 +6,7 @@
+>  
+>  #include <linux/auxiliary_bus.h>
+>  
+> -#define BNGE_MIN_ROCE_CP_RINGS	2
+> +#define BNGE_MIN_ROCE_NQS	3
+>  #define BNGE_MIN_ROCE_STAT_CTXS	1
+
+[Severity: Low]
+The commit message says "RoCE needs three NQs". Where does the third NQ
+come from?
+
+bng_re still uses BNG_RE_MIN_MSIX = 2, with one CREQ vector and one NQ,
+and it prints "RoCE requires minimum 2 MSI-X vectors". bng_re has no MPC
+code either, so the MPC channel does not account for a third NQ.
+
+With this value, bnge_min_vectors(), bnge_roce_min_ok(),
+bnge_aux_alloc_msix() and bnge_aux_get_dflt_msix() all require 3. When
+only the L2 minimum plus 2 vectors or NQs are available, RoCE is dropped
+with "Not enough MSI-X vectors for RoCE" or "Insufficient reserved
+resources for RoCE", even though bng_re could run. On a single-CPU system,
+RoCE now also holds 3 vectors back from L2 instead of 2.
+
+Could the reason for raising the minimum be documented, or could the two
+drivers be made to agree?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> index 1fe2242df7388..48863fad0662a 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+
+[ ... ]
+
+> @@ -265,405 +120,283 @@ static void bnge_copy_reserved_rings(struct bnge_dev *bd,
+
+[ ... ]
+
+> +static bool bnge_l2_min_ok(const struct bnge_hw_rings *res)
+> +{
+> +	return res->nq >= BNGE_MIN_L2_NQS && res->tx >= BNGE_MIN_L2_TX_RINGS &&
+> +	       res->cmpl >= BNGE_MIN_L2_CMPL_RINGS &&
+> +	       res->rx >= BNGE_POOL_RX_PER_CHAN &&
+> +	       res->stat >= BNGE_MIN_L2_STAT_CTXS &&
+> +	       res->vnic >= BNGE_MIN_L2_VNICS &&
+> +	       res->rss_ctx >= BNGE_MIN_L2_RSS_CTXS;
+> +}
+
+[Severity: Medium]
+Is 16 RSS contexts really what one L2 channel needs?
+
+bnge_setup_vnic() allocates bnge_cal_nr_rss_ctxs(rx_nr_rings) contexts per
+VNIC, and that is 1 for up to 64 rings. So one channel with the default
+and NTUPLE VNICs needs 2. That is also what the removed bnge_rings_ok()
+checked:
+
+	hwr->rss_ctx >= bnge_cal_nr_rss_ctxs(hwr->grp) * BNGE_BASE_VNICS;
+
+bnge_pool_channels() and bnge_rss_ctx_capable() already reduce the
+channel count to fit a smaller grant. The value 16 looks like
+BNGE_RSS_TABLE_MAX_TBL * BNGE_BASE_VNICS, which is a full table for both
+VNICs rather than a one-channel minimum.
+
+If a function's max_rsscos_ctxs is between 2 and 15, does
+bnge_reserve_resources() now return -ENOMEM and fail a probe that used to
+succeed?
+
+The "16 RSS contexts" in the commit message and the comment in
+bnge_resc.h would need to match whatever minimum is used. The floor is
+still 16 at the end of the series, in "bnge: add ethtool
+set_channels/get_channels support".
+
+> +static bool bnge_roce_min_ok(const struct bnge_dev *bd,
+> +			     const struct bnge_hw_rings *res)
+
+[ ... ]
+
+> +static void bnge_build_max_res(struct bnge_dev *bd, struct bnge_hw_rings *res)
+> +{
+> +	u8 max_tc = clamp_t(u8, bd->max_tc, 1, BNGE_MAX_QUEUE);
+> +	struct bnge_hw_resc *hw = &bd->hw_resc;
+> +	u16 rx_per = BNGE_POOL_RX_PER_CHAN;
+> +	unsigned int tx, l2_tx, cmpl;
+> +	u16 rx;
+> +
+> +	res->nq = bd->irqs_acquired;
+> +	rx = min_t(u16, hw->max_rx_rings / rx_per, res->nq);
+> +	rx = min_t(u16, rx, BNGE_MAX_RSS_TABLE_ENTRIES);
+> +	res->rx = rx * rx_per;
+> +	/* XDP TX rings run on the RX channels' NQs and need no NQ of their own. */
+> +	l2_tx = res->nq * max_tc + rx * BNGE_XDP_TX_PER_NAPI;
+> +	/* Leave TX rings and CQs for the MPC channels. */
+> +	tx = l2_tx + bnge_mpc_total_rings(bd);
+> +	res->tx = min_t(unsigned int, hw->max_tx_rings, tx);
+> +	cmpl = rx + l2_tx + bnge_mpc_total_rings(bd);
+> +	res->cmpl = min_t(unsigned int, hw->max_cp_rings, cmpl);
+> +	res->stat = min_t(unsigned int, res->nq, hw->max_stat_ctxs);
+> +	res->vnic = hw->max_vnics;
+> +	res->rss_ctx = hw->max_rsscos_ctxs;
+> +}
+
+[Severity: Medium]
+This requests the function's full FUNC_RESOURCE_QCAPS maximum:
+
+  - all VNICs and RSS contexts
+  - TX rings and CQs for max_tc on every NQ
+  - two XDP TX rings and CQs per RX channel
+  - the MPC rings
+  - every vector
+
+bnge_reserve_resources() keeps this grant until remove, and nothing
+shrinks it later. FUNC_RESOURCE_QCAPS_RESP_FLAGS_MIN_GUARANTEED is never
+checked.
+
+If firmware takes these maximums from a pool shared with other functions
+(multi-host or NPAR PFs, or VFs later on), can the first function to probe
+hold all of it? A sibling function would then fail bnge_l2_min_ok() and
+its probe with -ENOMEM.
+
+Also, bd->xdp_prog is added by this patch but is never assigned anywhere
+in the series. Its only users are rcu_access_pointer() reads in
+bnge_pool_channels(), and later in bnge_check_channels() and
+bnge_calc_ring_layout().
+
+That means the XDP TX rings and CQs are reserved from firmware but can
+never be used. The XDP branches (tx_nr_rings_xdp, nq_per = 1 + !!xdp, and
+the xdp divisors) are dead code in this series.
+
+Could the XDP reservation be added together with XDP support instead?
+
+> +
+> +int bnge_reserve_resources(struct bnge_dev *bd)
+> +{
+
+[ ... ]
+
+> +static u16 bnge_pool_channels(struct bnge_dev *bd, bool shared, bool agg)
+> +{
+> +	const struct bnge_hw_rings *pool = &bd->l2_res_pool;
+> +	u16 rx_per = agg ? BNGE_POOL_RX_PER_CHAN : 1;
+> +	u16 tcs = max_t(u8, bd->num_tc, 1);
+> +	u16 xdp, nq_per, ch;
+> +
+> +	/* Each channel also owns its XDP TX rings and their CQs. */
+> +	xdp = rcu_access_pointer(bd->xdp_prog) ? BNGE_XDP_TX_PER_NAPI : 0;
+> +	/* The NAPI of a channel with XDP cannot also serve its regular TX
+> +	 * rings, so XDP takes a second NQ per channel.
+> +	 */
+> +	nq_per = shared ? 1 + !!xdp : 2;
+> +	ch = bnge_l2_nq_limit(bd) / nq_per;
+> +
+> +	ch = min_t(u16, ch, pool->rx / rx_per);
+> +	ch = min_t(u16, ch, pool->tx / (tcs + xdp));
+> +	ch = min_t(u16, ch, pool->cmpl / (tcs + 1 + xdp));
+
+[Severity: Low]
+Which NQ model is intended for XDP? The comments in this file disagree
+with each other.
+
+bnge_build_max_res() says "XDP TX rings run on the RX channels' NQs and
+need no NQ of their own". Here, XDP takes a second NQ per channel.
+
+bnge_net_init_dflt_rings() says the XDP rings run on the channels' own
+NQs, but then doubles the NQ count:
+
+	/* XDP TX rings run on the channels' own NQs, so XDP needs shared
+	 * channels.
+	 */
+	bd->tx_nr_rings_xdp = shared && rcu_access_pointer(bd->xdp_prog) ?
+			      channels * BNGE_XDP_TX_PER_NAPI : 0;
+	...
+	bd->nq_nr_rings = shared ? channels * (1 + !!bd->tx_nr_rings_xdp) :
+				   channels * 2;
+
+The tx and cmpl divisors above also charge XDP rings when !shared, while
+bnge_net_init_dflt_rings() only creates XDP rings when shared.
+
+None of this has an effect yet, because xdp_prog is never set. However,
+the same contradictions are still there at the end of the series in "bnge:
+add ethtool set_channels/get_channels support", and the follow-up XDP
+series is meant to build on these rules.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212085541.500764-1-vikas.gupta%40broadcom.com
