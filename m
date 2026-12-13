@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203133;
-	b=ND50IAf0huN0vIni+CPAnPlC36rnAWvKIRmVFwNeURQosDJig/xwsw7/F4t8MEuDEEw9
-	 1GEvPH7qZtC/0GQwH0ekyHd3FoKSTDS7krCrKKkBIm5NX+qCkDW1FiOBThyLOOjhkYQuM
-	 +NQ1kmT2Gc8fYTYsCLjRJvr4VvBnSmqeX3v0auMTV8EvrtdHhJ60nHnwEpc5Al62BvvZR
-	 U1nr3cKvdXdbrGcsZj7wFLjuUV038sQZy5ULzfom1ZehDl79jqUnd24OOpBe02TL+TDQ4
-	 a+fK2H36jn9nGpyodN8eMIQMX8ph72bqDDf4ctuGHkr2e/JGzKk4SXIon8AGOj4eMvQ==
+	t=1797203134;
+	b=K/wefusD+xCRURpjlH1tFWgo6QdUEXXLOef0JW0A3Y0bnwe8lbXJNCtfMbCJhaVN/7Xc
+	 qWd97vFOKi8xUXxsk7PkUj7wZ6eePGKXir02LAuhYYABe0d07PcwdYW6tOuG70i7lB7RZ
+	 ol7VMMfe1SK5HeqEXYe1v3GkFq+Ld7iAht9qdRiPQbnnPFwKUp6PPNUKC7xHMzHJrSef/
+	 rEGUzAjqPlPNy9CEqIOp0zlYhcfjMXGW/06k4ly7NtKCm7V1DrddAoy3kQUIo8nlr8Jrl
+	 XejMWYsyzoijJQPcwTg5Y2D6k9xboRe4tBZlQrSjJKwui6GdrAtgWyULKrlL1riCwIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0OBMl4geVEeqi2C6QhiU9ysFQZztFr2TvF1mM/P89t8=;
-	b=mxahlBYnkfurzAc5mScegODiMVFa82yveCC6cLpEAvmPH++renL57HHGKCBRTQEO9luD
-	 QnqC/t6LRoEGf1SFTjh+clqoMIrlRsETkDbE71SXSRoHVKld3KDaMTBSyxSRk4usWZPau
-	 b31y3jZcTcq8yiyaOhzSnaHCD1fYz32ON1Zvii3DKChONgcMRMtlKs/x3i3yrGJ/NQNfU
-	 3RQMZ+I02X+qTbfXU7ClOet14qJDaf0hmfqgFY7TiVo91pQH3RyqjhjLhDavWzJDWJSp8
-	 hqz0zM541I31/FhXTEHtR5JjiHN1AcpyQ3reUpuootu8OJU+a0Jv0BSpkKiE5Kgh7/g==
+	bh=CaQXWOfhbWUnb7FE5hHk6TA760973dKb320hUMDYqnA=;
+	b=VzCALMBnIFILOC6g5XeAR9cU7ij6GGwGttrymooFKDC0yG58FOWZMeIPPMorc5it9Vq0
+	 /wHuWfUFbsOylWOV2SaVc3srRZoqSi/HgEyJvaHoPc3veJg8hZ9iP7iNJo0t49L7UASem
+	 V2JNKoWdZNW6q7uz1aXY6u1J4hbBryf7fkouwwHZzfHM5sBg2Z5k6gte4txTmFxdTIx6j
+	 mJFBg6Mb/DsyX9Kov/g8sUUaUlYNIHJUfJgYATSkETvPMzTE8nxZyHuHqkgWl67pOsZLx
+	 I+Sfnd1lZ5xLl7r/7TqBEzRY9zlQWyBNys8k61FZ8mS0j1zg0mXOFrRgwGrwTzKfE0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LpLYnC/P";
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fYANcze2;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DEF606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1FD606A68B
 	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DEF606A684
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED1FD606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LpLYnC/P
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so4112386c88.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fYANcze2
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1763252c88.1
         for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797203133; x=1797807933; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0OBMl4geVEeqi2C6QhiU9ysFQZztFr2TvF1mM/P89t8=;
-        b=LpLYnC/PHFDuoCNQF1epY+55AtwtuanF/pGNgdqCrFFsKEC0rbXNNkA7QJq/RC7F8O
-         OsqLzsXl7/0ylLDES8LABwZVivmteD08bOBfOijKYklkTNGPjA69bn+p0Bh4r4+ZWYZt
-         7t4c1iCk3zB+l3woNg7VGIZiclQAze6AeHzYhjkQDc8ffylwb9IEL15R806CAWbLurBm
-         bY2yW/BqDnUTpvNbSc7+eFlPmO9ATIa/ckdyac2x3fYcO45GITOsMYkSSn0b3dTbtiy6
-         84qpprM5Pun7IWPJ60VOB/RGpV5H/vrQXhEAN/EZOhj4aQXRj2IFRnzCupCITAbCPbM0
-         ZDhQ==
+        bh=CaQXWOfhbWUnb7FE5hHk6TA760973dKb320hUMDYqnA=;
+        b=fYANcze2ba2zgLw1cyaQE7PkqpD+jED/FgEf5mLwj9REZUPEbuauY1kN38Ul+6e4aM
+         ahHH1q2K7gw0U9LpKpRKMvbhhQXTKMU3f8BqA7JCCm3ua+o6Unu6reXTkseLNm5+iz3i
+         CmqL8IsdAIvXXUeoPtiqxBZC7DUbjgPGhXtZtGnEkYk6//YEwYZvHUgjvfftP5diOagN
+         X5+Q5BdduGEYUCY29+86ockbozqBmwsFYX6SIK8QbZuOizfwqIeOTZp+MrachwpGD4Nw
+         Cp0yxf4Wx1/nMgnFyeD66dUxmu+YP1RAt3zAJeogXXg6mkckefAY088NCgu5LALzVr9i
+         ke7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797203133; x=1797807933;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0OBMl4geVEeqi2C6QhiU9ysFQZztFr2TvF1mM/P89t8=;
-        b=oLi0Jc9NtDxUs1XuiJBgsmYGa0x6O0PBGtEZ5Trel6NnsXGUPR1XiOFLU830dtQzs2
-         eRBx+pl2Ca67mfMulwIYs2fmI6X3nz60U9hXbPc1DxxfzioCeXHrRtQNRsI2BptlwmZK
-         n4PfUiXCnhbLpmNVPbf+PNlgsrYpyWXvZjpY+TbOKekBzpSVHz1d7FItymlskOHiEjoY
-         CYPUKRb/NZfVzPe3HeZJKSB8e9oujiYfBNHTkP5fu5JNSIyPJL9AmDJx4N5UGvzN4tze
-         +PRRoGe4ofqnPXtlCcieemToHqlsgvaBipfnpQjIqqzl5slFIsNVrNcsCbAfgCS1/zIC
-         lrzw==
-X-Gm-Message-State: APuU4Z/RfbjEMNj9etCGZTkJgIYwEEWvjyMc1evAqFEquhD8lGHVNfRB
-	tZrinqoV9JnP7RKkV9c14qAxLCmV2OlFcXC/L4805kcmfuSiMba+rsE15RjLuA==
-X-Gm-Gg: AZFdTZdkv9cRPoHr/ejI0JGSLFQdlO2sHTfTVFMoGli+F1VodPYp7dq2oOVj+GzlaKR
-	sve0SlZS5FgpcPfAIa+35E8qlEwONNXPcfptJyz49oQxN/Sq7NdFVOvH5Xg8Sar5paybs7dRAL0
-	1b1/9/3Rkjqiyk/O0v1uOe9DCcg4wJ3X9TLZyeLsLPKchwWtDDKTp7nkFK+GvV3khq5P+QXQSfN
-	EgB9aJ32ihu2PmgvqKTjMh2IlSLXkalEeAxaBkU0Ok1T6ed7rNXsubAMpEy70pFq0fZtNjWMXN7
-	rcyONah7iwNl9MtePImGbtjkQrQUpfOos/SESqrqWFmhA/z2RVI+LEZYtPBcC7kX3qiWtwUkqVt
-	pxhknW3k2b09+e4QerbhfhVBfYcdOrzIkQSazpXCara5jwVN/YnY0lQ36QQwqywknWaUcRMpeF2
-	vRX/NaWt5CpmxWQEDPCKqMYI0TYS/mardckoEqRwMRzmq3m07802bca0OKdeYDT9bc4jkDgipYz
-	sWl4a+zxHZiCg60F7R2IJIkXs41XnRHBmRPjqQ5MLbafr4EYuD+KeiKU257hQrQQuETNUthEx94
-	SyHG38/TbI3uMvXtlZ7FwVnyV8YMZy3gqzuPm6C12LGJMV6PrtAcpwTHgnH2qpNDidyfJBR9tPP
-	S67TfEBxYQgGMfU85wIIifQEXykjpci6hM8jju8CrgSoSMQ==
-X-Received: by 2002:a05:701a:cc8a:10b0:1b7:7395:e3f7 with SMTP id a92af1059eb24-1b77395e5ebmr664909c88.37.1797203132512;
-        Sun, 13 Dec 2026 15:05:32 -0800 (PST)
+        bh=CaQXWOfhbWUnb7FE5hHk6TA760973dKb320hUMDYqnA=;
+        b=Tgv98HhqAOzKi4EJCCPu3ntzd/C5TShdMletrH/1SkvfkzMfsdkHsci/+EZDPvuaxJ
+         VxtrByYNBQ95DdnR7XbB6Twyzn8kl7GtzZaEb3NDXPml08Czj8gpgEpRv41iWouu7Tge
+         /blTZANyyOsZX6wAmeSlzmeGVZGIKfeG17NwN9YEQ2xd03aOljzco5oOjq2YHzQc1Y1f
+         BAjv33pSwf85xYYuOwXAssC6ujgsYBqlf36dgYB2NBiRJV80h7YNAsWD6WHUBGX9m5IG
+         etNoDVGwrdHglC4g3lQO6T4MUmpT3wNmnEfF0udPOmy1w6b0R5y0dPhJtVbTmKbMK8yp
+         qiXw==
+X-Gm-Message-State: APuU4Z9REYpHWQP07z3M1z+gwds5btmWEI0ThooMAtLkM099wqK31Ljn
+	vazVhMg91ZxAAlz5G4CU9tLMq9T3cVa2mAd2EPEXNrDhwomnkwdh0p3HzefJIQ==
+X-Gm-Gg: AZFdTZdEHISvgOH/QGxYz91XOPdrbVWkA5D6+KJNYl/n1zZ2Ze12n7APXpMagWiYBVn
+	JwBMbd22cheBlCSIaR9ea+YWIZmy9KBjFIQdMC2HXscbqFVtV6xXKg1YUECYgiR3l2BgqWwDTmn
+	Zs+rNOxun8aEDpsXfU6RRQ835Zkvgfff2lEIktfKiQmA59qxfcE3YKxxal6+HQ2SoUPEWLF8MAb
+	7J8xZkEgn+plhba/qSvoIbSXb9eaaILVZtoCTNYQpGATO0V2VJhjnSFYKyhv3sD6AvcATG0Ca7I
+	pON6Ht9gf2CZWATLVsJYxpT5xbrWOhaUcV/xFP5XCS4CfYMSQjt/QOrLMVBI6feypHNy8xIQ4b2
+	jTLi5gjTLeALGnQ0e78zqwEa4JTj641XeC05SHe6x5XwqNssEhRkPfSKwzgAIecuh9kmx5qAaxL
+	Yc9r/4Xs4hVXVXZFaLWYAfBRmhOfi8En0M19KSdA2BugihrCRAmwL9ndMxHcrAuxNF8J5ph5phG
+	FGUFy6WlQRjmWJakvM50jJ3mnS9mknV54pUKG33/AHh0119XukOWCzlkpbJiyaYgQcENwG3qRJf
+	zvpgd5Pd75E5YhiQ0VZU/X4kpG4XgQX47wA3LWHtidCYQ1HHiVHqbe8RcReRBQ55u94lzO8LNKM
+	zirAuGQu3tmEFOVpIBj1IvYuzdNIyk2CQx7w6EsthqZA5p3k8p1aLUAdTcHjW62BPumk=
+X-Received: by 2002:a05:701a:698d:20b0:1b5:4d7b:9ea8 with SMTP id a92af1059eb24-1b6216c00f8mr4424763c88.20.1797203133136;
+        Sun, 13 Dec 2026 15:05:33 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:f1fd:eb00:2fcf:8370])
         by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,9 +82,9 @@ From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 03/15] ip: link: return the afstats error
-Date: Sun, 13 Dec 2026 15:05:17 -0800
-Message-ID: <20261213230529.2107201-4-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2-next 04/15] ip: sr: refuse an hmac secret longer than 64 bytes
+Date: Sun, 13 Dec 2026 15:05:18 -0800
+Message-ID: <20261213230529.2107201-5-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
 References: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
@@ -99,58 +99,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"ip link afstats" exits 0 when the device does not exist, and when the
-dump fails, because do_iplink() ignores what iplink_afstats() returns.
+"ip sr hmac set" sends the length of the secret in a u8 attribute, so a
+length above 255 wraps. A secret of 256 characters is sent with length
+0, which the kernel takes as a request to delete the key:
 
-  # ip link afstats dev nosuch; echo $?
-  Device "nosuch" does not exist.
-  0
+  # ip sr hmac set 3 sha1        (16 characters)
+  # ip sr hmac set 3 sha1        (256 characters)
+  # ip sr hmac show
 
-Return it, as the other ip link commands do, and return -1 from the
-two dump error paths, as "ip link xstats" does. A missing device or a
-failed dump now exits 1, the same as "ip link show dev nosuch".
+The second command exits 0 and key 3 is gone. A secret of 300
+characters is stored as its first 44.
+
+The kernel takes at most SEG6_HMAC_SECRET_LEN (64) bytes and refuses a
+length from 65 to 255 with EINVAL. Refuse a longer secret before it is
+sent.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-The two dump error paths were not reached in testing. No other command
-in do_iplink() drops a return value.
+Before, with key 3 set: a secret of 256 or 512 characters deletes the
+key, and 257, 300 and 320 replace it with the first 1, 44 and 64
+characters. All exit 0. Now each is refused and the key is unchanged.
+1, 20, 63 and 64 characters work as before, and a blank line still
+deletes the key.
 
- ip/iplink.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ ip/ipseg6.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/ip/iplink.c b/ip/iplink.c
-index 6b325e20..5af0be0f 100644
---- a/ip/iplink.c
-+++ b/ip/iplink.c
-@@ -1704,13 +1704,13 @@ static int iplink_afstats(int argc, char **argv)
- 				      NULL, NULL) < 0) {
- 		perror("Cannot send dump request");
- 		delete_json_obj();
--		return 1;
-+		return -1;
- 	}
- 
- 	if (rtnl_dump_filter(&rth, print_af_stats, &ctx) < 0) {
- 		fprintf(stderr, "Dump terminated\n");
- 		delete_json_obj();
--		return 1;
-+		return -1;
- 	}
- 
- 	delete_json_obj();
-@@ -1835,10 +1835,8 @@ int do_iplink(int argc, char **argv)
- 	if (matches(*argv, "xstats") == 0)
- 		return iplink_ifla_xstats(argc-1, argv+1);
- 
--	if (matches(*argv, "afstats") == 0) {
--		iplink_afstats(argc-1, argv+1);
--		return 0;
--	}
-+	if (matches(*argv, "afstats") == 0)
-+		return iplink_afstats(argc-1, argv+1);
- 
- 	if (matches(*argv, "property") == 0)
- 		return iplink_prop(argc-1, argv+1);
+diff --git a/ip/ipseg6.c b/ip/ipseg6.c
+index efd37227..d0e21998 100644
+--- a/ip/ipseg6.c
++++ b/ip/ipseg6.c
+@@ -227,6 +227,12 @@ int do_seg6(int argc, char **argv)
+ 			}
+ 			opts.cmd = SEG6_CMD_SETHMAC;
+ 			opts.pass = getpass(HMAC_KEY_PROMPT);
++			if (strlen(opts.pass) > SEG6_HMAC_SECRET_LEN) {
++				fprintf(stderr,
++					"Error: hmac secret is longer than %d bytes\n",
++					SEG6_HMAC_SECRET_LEN);
++				return -1;
++			}
+ 		} else {
+ 			invarg("unknown", *argv);
+ 		}
 -- 
 2.56.0
 
