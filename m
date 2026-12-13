@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124048;
-	b=Dts6DTum4VP5F7QYdfyudih8TEaefKwE6kW8UU6JCIxATRuPLzCErlBOl7GQrguXekLV
-	 0vSgMmvVSqOc+e/0W3ewAcfihy9IuA8L43WlOzXaoybT34MTZK1unCGB+XFRwF0qYdAVm
-	 /m7UyTcjoDNl2dkWmlS1kunPjdlW+oWsbEet9qXp2FZo38Nffo21ink787axmPCH7upL3
-	 grXrc6LXFq7XKirl4lG2aBu+zc2ewYlKU+Mrrq8/yWpbAPlEDRkWPFDgrgEgjbVwDSLi4
-	 9SqZtxBoAEyuKO5G4u3XTOeCcZweK2wFg/EkkW94Nn4TUfzK1FOqznk3Hf+yhNyrr7Q==
+	t=1797124250;
+	b=Mh2zqPZo914jwjYmivLSOFSIXMNI00Z2XojTYDVYsjqfh5t6yUUR80itTQ2nQB8MQ2r+
+	 tHUdYY5tM26hP7MPV0UqDM68bUS0+qdeOAWCItqMOSaY0o9nejnxhXXTC9dHTnuBtFwmM
+	 eWTFpkrsUBsK/Vp7WoZOhhlHcUAzxf8yFd7wgLNNxj6awPvetgEsOBWcVLOqG8cMx5sls
+	 q7Huj27m+AsTr4kWPtqNeehjw+XA+ZmpiTMG2FI1tYpUgKDw0aF/sG8hUzi2Pby78uZjb
+	 a5Jp5vpfLJmEnlIWGytz54wgLjKvKK+7IZBr8G8BBcSetNfLkqfzEbWrw24f0IvCIzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124250;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Yzjk4q4u/Um/heInOIcBj7T5sxPItjW6GC8E14N19yA=;
-	b=KhOQVykW45ixBwbVMNxYhNc5Noh/fJLFbcOKAuqi4qaqdIMd5lPSb0LX2VRf41h1/K0i
-	 r6beE0eRNR42Gwvp+7FvCtj1WnNkw9hQ2jVmAQSi7IDLVj8u7eNPCGnIZTrv9xMOT4LoX
-	 dyizVL0qca1O7AmqbrmWfmGB/qi4mMv6rt5ztdN286H64vCnEL4qGSdiJQHgEiSvu9A5P
-	 9xmFUHXY2rvB1xswmTKuceLkO9ng75A/NsvTSl5kbJ45xQiFienxm8nI1HMD0WfPN4Gdc
-	 DOCZUDejI0aXZKIElQoGCQZmh3soWUJDVcn6gKtZKPcuZMo3RUut0AxiogjaXoFhTAA==
+	bh=kalOIkRmMI7nPtgRc3unZmEhPdtt7jkKrHz7H1hAc10=;
+	b=Sb7kLuLcJ5jbrA7jZDHXk248s5pMNECRDkHhr7ZnSFHQEJEjjzIAmaY8Hzj0qfb4N7/k
+	 K0p9E0HMLlKdMB9QM+Hsj4mTl12JP9pWVYshDaHmME1rVHb9lkf/6M555H/RRwMEI90BA
+	 IfvmeBIK9MSG1nLfaOO+GUZR+nrsxBlIVa88Xvm3ilT69nk99OCh0DXoBjzvw7gogm0b9
+	 E3eAO+V9NSV4XeIEY654xRZAUyuLPzYplARMQEc7RtJLv8kruToq6FGVJDJmXs2w9gnQG
+	 TQIcYp7AlaabyNTKCiiceg1pLoktF3+KxyDpcssMCeO4AAG0vh3g7rM7R9kw2FMlQlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CI8gkwbj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyeoAoBf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A630606A329;
-	Sun, 13 Dec 2026 01:07:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD4E606A331;
+	Sun, 13 Dec 2026 01:10:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CI8gkwbj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4101F00936;
-	Sun, 13 Dec 2026 01:07:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyeoAoBf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 062CD1F00936;
+	Sun, 13 Dec 2026 01:10:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124048;
-	bh=Yzjk4q4u/Um/heInOIcBj7T5sxPItjW6GC8E14N19yA=;
+	s=k20260515; t=1797124249;
+	bh=kalOIkRmMI7nPtgRc3unZmEhPdtt7jkKrHz7H1hAc10=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CI8gkwbjCO0YWo12vg3hOSkQ/YPVu9BgXTjTWyFk6kZCy6EZo7kl3axdrkNvWgbVV
-	 8b6Lfs2W9HcpcCkqoufzbG6SMAWjXEvCtQYOIWJfm1TrVcV+l7syB57mHXRUU7rWGP
-	 nm+hwTvuPl/LrRTBvcRIBBhf7SipY1/BiC5OTonFRJ6Zs7kBzTAxjALIzES2/+KhA/
-	 vrTnRWM7Wb/KTDbcW1CpGTHNfVQ9li23m3cK68XNI+j2E6+/ijBWMPAcgZ+9hd8+WM
-	 16SYUHLsxU6TnjEv6+WCLH9KTt6A1Jpjp1Tm8y9a/6p/bu2aTn8KccTWzFX48eoX1y
-	 XBjnfRSTjqDoQ==
-Subject: Re: [PATCH net v5 2/4] net: mscc: ocelot: fix the offload count of a
- bridged LAG
+	b=VyeoAoBfgBWQG1ny0BUhvC/WwqIcMV3vCWzc0ic5mMZEV85ryDlcPiq+u5JE+CJKp
+	 qNRH0zS/owbt83NeLiiW7FN4V0VNF04athRJKlZmeFI7lm63oRaXSSofE5mPRT+39q
+	 kYheieWFkwv7HljYzHt6/fpPRJrqtwsrbAA7Lj5cHAsJG3riv4RLnS6rssJkMV1/Oz
+	 demRn8YElxXErjSKdymHzRvnrBFtIIAoPle1SC1sCocqnao8eCSjmr6LoH6SBNdsjq
+	 q1r2Fee0otqKEqP0SILAWgCLWbX+FhPMRNl/y7bNm/HKwIwYQLGxB7VNd6/9jYfwIp
+	 C9GAVcTsvRp2Q==
+Subject:
+ Re: [PATCH net-next v18 06/13] dpll: sit9531x: register DPLL devices and pins
 From: netdev-bot+sashiko@kernel.org
-To: koralilgun@gmail.com
-Cc: jiri@resnulli.us, vladimir.oltean@nxp.com, razor@blackwall.org,
- idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, daniel.machon@microchip.com,
- UNGLinuxDriver@microchip.com, alexandre.belloni@bootlin.com,
- bridge@lists.linux.dev, netdev@vger.kernel.org, koral.ilgun@adtran.com
-Date: Sun, 13 Dec 2026 01:07:26 +0000
-Message-ID: <179712404664.3136.4680133366098754123@kernel.org>
-In-Reply-To: <20261212010142.3570196-3-koralilgun@gmail.com>
-References: <20261212010142.3570196-3-koralilgun@gmail.com>
-X-sashiko-severity: High
+To: arouhi@sitime.com
+Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
+ arkadiusz.kubalewski@intel.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
+ Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 01:10:48 +0000
+Message-ID: <179712424857.3136.16547765891626593639@kernel.org>
+In-Reply-To: <20261211224841.8862-7-arouhi@sitime.com>
+References: <20261211224841.8862-7-arouhi@sitime.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (2) · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,263 +78,252 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] When a bridged ocelot LAG leaves the bridge, the LAG is never
-  unoffloaded, so offload_count is never dropped and the hwdom bit leaks.
-- [Medium] The new gate in ocelot_netdevice_pre_lag_leave(), `if
-  (priv->port.bridge != bridge_dev) return;`, relies on…
-- [Low] net: ocelot: type-confused read in
-  ocelot_netdevice_pre_lag_leave()
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  ocelot_bridge_num_put() (drivers/net/ethernet/mscc/ocelot_net.c:1376)…
-- [High] This problem wasn't introduced by this patch, but the early loop
-  exit it keeps in ocelot_netdevice_lag_changeupper()…
+- [Medium] The INTRB handler sit9531x_irq_thread_fn()
+  (drivers/dpll/sit9531x/core.c) acknowledges only the fixed set of…
+- [Low] One transient I2C read failure is reported to user space as a
+  loss of lock, and a change notification is sent for it.
+- [Low] The status cache does not decouple DPLL netlink requests from I2C
+  traffic.
+- [Low] sit9531x_dpll_device_register() (drivers/dpll/sit9531x/core.c)
+  copies the const sit9531x_dpll_device_ops table into the writable,…
+- [Low] sit9531x_prio_table_read() (drivers/dpll/sit9531x/core.c) issues
+  one I2C read per slot, 11 reads, although sit9531x_prio_reg() maps…
 
 --
 
-net: mscc: ocelot: fix the offload count of a bridged LAG
+dpll: sit9531x: register DPLL devices and pins
 
-ocelot_netdevice_changeupper() already returns a notifier value. This patch
-stops ocelot_netdevice_lag_changeupper() from passing that value through
-notifier_from_errno() a second time, so bridge join errors now reach
-__netdev_upper_dev_link(). It also makes ocelot_netdevice_pre_lag_leave()
-unoffload the LAG only for a port whose ocelot_port->bridge matches the
-LAG's bridge.
+This patch registers each PLL of the SiT9531x as a DPLL device with lock
+status and mode callbacks, and registers the XO as a pin on each. A kthread
+worker polls the status registers into a cache twice a second, INTRB can
+schedule a tick early, and the sleep PM ops stop the poll and restart it.
+The clock_id comes from the die ID, or from the OUI plus I2C bus and
+address when the die ID is blank or already in use.
 
-> diff --git a/drivers/net/ethernet/mscc/ocelot_net.c b/drivers/net/ethernet/mscc/ocelot_net.c
-> index 4d45e136f08f5..35fe6c2e82741 100644
-> --- a/drivers/net/ethernet/mscc/ocelot_net.c
-> +++ b/drivers/net/ethernet/mscc/ocelot_net.c
-> @@ -1485,12 +1485,17 @@ static int ocelot_netdevice_lag_join(struct net_device *dev,
->  static void ocelot_netdevice_pre_lag_leave(struct net_device *dev,
->  					   struct net_device *bond)
->  {
-> +	struct ocelot_port_private *priv = netdev_priv(dev);
->  	struct net_device *bridge_dev;
->
->  	bridge_dev = netdev_master_upper_dev_get(bond);
->  	if (!bridge_dev || !netif_is_bridge_master(bridge_dev))
->  		return;
->
-> +	/* Only the ports that joined the bridge offload the LAG */
-> +	if (priv->port.bridge != bridge_dev)
-> +		return;
+> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
+> index dd3f8930f2e11..d95e4b5024426 100644
+> --- a/drivers/dpll/sit9531x/core.c
+> +++ b/drivers/dpll/sit9531x/core.c
+
+[ ... ]
+
+> @@ -16,113 +18,1369 @@
+
+[ ... ]
+
+> +/* Caller must hold sitdev->multiop_lock. */
+> +static int sit9531x_prio_table_read(struct sit9531x_dev *sitdev, u8 pll_idx,
+> +				    u8 *srcs)
+> +{
+> +	u8 val, slot;
+> +	int rc;
+> +
+> +	for (slot = 0; slot < SIT9531X_PRIO_MAX_SLOTS; slot++) {
+> +		rc = sit9531x_read_u8(sitdev,
+> +				      sit9531x_prio_reg(pll_idx, slot), &val);
+> +		if (rc)
+> +			return rc;
+> +
+> +		srcs[slot] = sit9531x_prio_slot_get(val, slot);
+> +	}
 
 [Severity: Low]
-Is dev always an ocelot port here?
+sit9531x_prio_reg() maps slots 2n and 2n + 1 to the same register
+(slot / SIT9531X_PRIO_SLOTS_PER_REG). Doesn't that mean each of the first
+five priority registers is read twice here, with its two nibbles coming
+from separate bus transactions?
 
-When a LAG of ocelot ports leaves an outer LAG that is a bridge port,
-ocelot_netdevice_lag_prechangeupper() calls
-ocelot_netdevice_prechangeupper(dev, lower, info) with dev set to the
-inner LAG. This netdev_priv(dev) is then a struct bonding or a struct
-team, not a struct ocelot_port_private, and priv->port.bridge reads
-whatever sits at that offset in the other driver's private data.
+sit9531x_chan_state_fetch() also reads the sixth register of the block,
+the CLK_ACTIVESEL_PLL nibble at base + 5, in a separate read. Its access
+order (PLL page, page 0, page 1, page 0, PLL page, page 1) adds several
+page select writes per PLL.
 
-The commit message says the read is in bounds and never matches the
-bridge. On current layouts it lands on bonding::primary_slave or on a
-field of struct team, and none of those can equal bridge_dev. That
-still makes the control flow here depend on the private layout of
-the bonding and team drivers, and nothing in ocelot enforces it.
+Over 4 PLLs that comes to about 20 redundant reads, plus extra page
+switches, in every 500 ms tick, and all of it happens under multiop_lock.
+Could each register be read once with both nibbles decoded, and the
+accesses grouped by page? The pattern is the same at the end of the
+series.
 
-Before this patch, netdev_priv(dev) was only passed as an opaque ctx
-to switchdev_bridge_port_unoffload(), so this is the first place that
-actually dereferences it as an ocelot port.
+[ ... ]
 
-Would it be better to return early when ocelot_netdevice_dev_check(dev)
-fails, before reading priv? Or should the argument order in
-ocelot_netdevice_lag_prechangeupper() be fixed so that dev is always
-an ocelot port here? Either way, skipping the unoffload of the outer
-LAG would be explicit instead of a side effect of struct bonding and
-struct team happening to keep a non-matching pointer at that offset.
+> +static void sit9531x_dev_periodic_work(struct kthread_work *work)
+> +{
 
-[Severity: Medium]
-Can ocelot_port->bridge still be stale here after a plain sequence of
-commands, so that the unoffloads still don't match the joins?
+[ ... ]
 
-ocelot_netdevice_lag_changeupper() still returns after the first lower on
-NOTIFY_OK. So when the LAG leaves the bridge, only the first port runs
-ocelot_netdevice_bridge_leave(). Tracing this sequence:
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	/*
+> +	 * The latches are W1C; left set, they keep INTRB asserted. Clear them
+> +	 * before the state reads: a latch set after the clear is either seen
+> +	 * by the reads or asserts INTRB again, and the IRQ queues a tick.
+> +	 */
+> +	rc = sit9531x_clear_notifications(sitdev, &latched);
+> +	if (rc)
+> +		dev_warn_ratelimited(sitdev->dev,
+> +				     "Failed to clear notifications: %d\n",
+> +				     rc);
+> +	sit9531x_dev_ref_states_update(sitdev);
+> +	sit9531x_dev_chan_states_update(sitdev);
+> +	mutex_unlock(&sitdev->multiop_lock);
 
-1. swp0 master bond0; bond0 master br0
-   Only swp0 runs ocelot_netdevice_bridge_join(), offload_count = 1.
+[Severity: Low]
+multiop_lock is held here for the whole tick. That covers
+sit9531x_clear_notifications() (10 reads plus W1C writes),
+sit9531x_dev_ref_states_update() (2 reads per input) and
+sit9531x_dev_chan_states_update() (about 18 reads per PLL), so roughly
+100 paged I2C transfers.
 
-2. swp1 master bond0
-   ocelot_netdevice_lag_join() joins swp1 to the bridge, offload_count = 2,
-   swp1->bridge = br0.
+sit9531x_dpll_lock_status_get() only reads cached fields, but it takes
+the same lock, and the DPLL core calls it with the global dpll_lock held:
 
-3. bond0 nomaster
-   The PRECHANGEUPPER unoffload is lost (see the comment on
-   ocelot_netdevice_lag_prechangeupper() below). On CHANGEUPPER only swp0
-   runs the bridge leave, so swp1->bridge stays br0 and swp1 keeps its
-   hardware bridge state.
+dpll_device_change_ntf()
+    mutex_lock(&dpll_lock);
+    __dpll_device_change_ntf()
+        ...
+            ops->lock_status_get()
+                mutex_lock(&sitdev->multiop_lock);
 
-4. bond0 master br0
-   Only swp0 joins, and the new bridge port has offload_count = 1.
+The netlink doit and dump handlers also run under dpll_lock.
 
-5. swp1 nomaster
-   The new test passes because swp1->bridge == br0.
-   switchdev_bridge_port_unoffload(bond0, priv1) drops offload_count to 0
-   and releases the hwdom while swp0 still forwards in hardware and marks
-   frames with offload_fwd_mark.
+Won't every DPLL device GET or dump on the system, and every
+dpll_device_change_ntf() from other DPLL drivers, then wait on dpll_lock
+for as long as this tick holds multiop_lock?
 
-6. swp0 nomaster
-   The test passes again, and nbp_switchdev_del() hits:
+At 100 kHz that is tens of milliseconds every 500 ms. On a stuck bus,
+where each transfer runs into the adapter timeout, it could be several
+seconds per tick. At the end of the series the tick also runs retries
+under this lock that can msleep(100) in sit9531x_prg_relock().
 
-	if (WARN_ON(!p->offload_count))
-
-There is a second way to get a stale pointer. If ocelot_add_vlan_unaware_pvid()
-fails in ocelot_port_bridge_join() after ocelot_port->bridge = bridge, the
-pointer stays set, because the err_join path in
-ocelot_netdevice_bridge_join() does not clear it.
-
-The commit message notes that stale pointers are not covered. This sequence
-needs no error path, though. Does the stated goal "so that the unoffloads
-match the joins" hold for a bridged LAG?
-
-Step 5 also interacts with the series patch that clears the hwdom of a port
-that stops the offload. The bridge would then refuse frames toward ports
-without a hwdom and send copies to the other ocelot ports.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the new test only gates the
-unoffload. ocelot_netdevice_lag_leave() still calls
-ocelot_netdevice_bridge_leave() for a LAG member that never joined the
-bridge, and that call ends in ocelot_bridge_num_put():
-
-drivers/net/ethernet/mscc/ocelot_net.c:ocelot_bridge_num_put() {
-	...
-	if (!ocelot_bridge_num_find(ocelot, bridge_dev))
-		clear_bit(bridge_num, &ocelot->bridges);
-}
-
-Is this test inverted? ocelot_bridge_num_find() returns the bridge_num of a
-port still on the bridge, or -1 if there is none.
-
-When the last port leaves, !(-1) is false and the bit leaks. The bit is
-cleared only when another port still on the bridge holds bridge_num 0.
-
-After num_phys_ports bridge lifetimes, find_first_zero_bit() returns
-num_phys_ports for every new bridge. Coexisting VLAN-unaware bridges would
-then share a bridge_num and the same reserved PVID.
-
-Can this also reach clear_bit(-1, &ocelot->bridges)?
-ocelot_port_bridge_leave() sets bridge_num = -1, and a member that never
-joined passes its own bridge_num:
-
-1. swp0,swp1 master bond0; bond0 master br0
-   swp0 gets bridge_num 0.
-
-2. swp1 nomaster
-   clear_bit(0) runs too early, and swp1->bridge_num becomes -1.
-
-3. bond0 nomaster; swp1 master bond0; bond0 master br0
-   swp0 gets bridge_num 0 again.
-
-4. swp1 nomaster
-   ocelot_bridge_num_put(ocelot, br0, -1) runs. ocelot_bridge_num_find()
-   returns 0, so clear_bit(-1, &ocelot->bridges) runs outside the bitmap
-   word.
+The commit message says the cache exists so that "a netlink call does not
+become a burst of I2C transfers", but the call still waits for the poll's
+burst. Could the fetched values be published under a separate small lock,
+or as a snapshot, so that lock_status_get does not wait on I2C?
 
 > +
->  	ocelot_netdevice_pre_bridge_leave(dev, bond);
->  }
->
-> @@ -1564,7 +1569,7 @@ ocelot_netdevice_lag_changeupper(struct net_device *dev,
->
->  		err = ocelot_netdevice_changeupper(lower, dev, info);
->  		if (err)
-> -			return notifier_from_errno(err);
-> +			return err;
+> +	list_for_each_entry(sitdpll, &sitdev->dplls, list)
+> +		sit9531x_dpll_changes_check(sitdpll);
+> +
+> +	kthread_queue_delayed_work(sitdev->kworker, &sitdev->work,
+> +				   msecs_to_jiffies(SIT9531X_STATUS_POLL_MS));
+> +}
+> +
+> +/* Queue an immediate poll tick; polling continues as a fallback. */
+> +static irqreturn_t sit9531x_irq_thread_fn(int irq, void *data)
+> +{
 
-[Severity: High]
-Now that -EBUSY propagates, does the LAG bridge join start to fail outright
-after repeated leave/rejoin cycles?
+[ ... ]
 
-When a bridged LAG leaves its bridge (ip link set bond0 nomaster), the
-unoffload goes through ocelot_netdevice_lag_prechangeupper():
+> +	sitdev->irq_ack_fails = 0;
+> +	/* No latch set: the core counts the interrupt as unhandled */
+> +	if (!latched)
+> +		return IRQ_NONE;
 
-	err = ocelot_netdevice_prechangeupper(dev, lower, info);
+[Severity: Medium]
+What clears INTRB if a source outside sit9531x_notifs[] holds it
+asserted? That could be a notify register that isn't listed, or a bit the
+table treats as reserved.
 
-Here dev is the LAG and lower is the physical port. That is the reverse of
-the order used by the join path above:
+The driver never programs the INTRB source enables, so the loaded profile
+decides which sources drive the pin. sit9531x_clear_notifications() only
+writes back the listed bits:
 
-	err = ocelot_netdevice_changeupper(lower, dev, info);
+	val &= sit9531x_notifs[i].bits;
+	if (!val)
+		continue;
 
-ocelot_netdevice_pre_bridge_leave(bond0, swpX) therefore calls
-switchdev_bridge_port_unoffload(swpX, netdev_priv(bond0), ...). In
-br_switchdev_blocking_event(), a bond slave has no bridge port, so the
-SWITCHDEV_BRPORT_UNOFFLOADED event is dropped:
+The poll uses the same routine, and irq_ack_fails only counts I2C errors.
+Nothing tracks an interrupt that is asserted while no listed latch is set.
 
-	p = br_port_get_rtnl(dev);
-	if (!p)
-		goto out;
+On a level-triggered line with IRQF_ONESHOT, wouldn't the line be
+unmasked on return and fire again at once? Each pass would do about 10
+paged reads under multiop_lock, until the spurious IRQ detector disables
+the line.
 
-The CHANGEUPPER path, ocelot_netdevice_bridge_leave(), never unoffloads.
-del_nbp() only calls switchdev_deferred_process().
+On an edge-triggered line, INTRB would stay asserted with no new edge, and
+interrupt-driven updates would stop without any message.
 
-So none of these run for the LAG's bridge port:
+Is the list guaranteed to cover every INTRB source on these parts, or
+should INTRB be masked to the listed sources at probe? The handler is the
+same at the end of the series.
 
-  br_switchdev_port_unoffload()
-  nbp_switchdev_unsync_objs()
-  nbp_switchdev_del()
-  nbp_switchdev_hwdom_put()
+[ ... ]
 
-As a result, its bit in br->busy_hwdoms stays set after the port is freed.
+> +static int sit9531x_dpll_device_register(struct sit9531x_dpll *sitdpll)
+> +{
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +	int rc;
+> +
+> +	sitdpll->ops = sit9531x_dpll_device_ops;
 
-If the LAG is the only port of that switch in the bridge, each leave/rejoin
-cycle takes a new bit in nbp_switchdev_hwdom_set():
+[Severity: Low]
+This isn't a bug, but is the per-instance copy of the ops needed?
 
-	hwdom = find_next_zero_bit(&br->busy_hwdoms, BR_HWDOM_MAX, 1);
-	if (hwdom >= BR_HWDOM_MAX)
-		return -EBUSY;
+Nothing changes sitdpll->ops after this assignment, here or later in the
+series. Its only users are this assignment, dpll_device_register() and
+dpll_device_unregister(). Meanwhile, the function pointers the core calls
+on every request live in the writable kzalloc'd struct sit9531x_dpll:
 
-After BR_HWDOM_MAX - 1 cycles, every new switchdev offload on that bridge
-fails with -EBUSY. With this change, ip link set bond0 master br0 then fails
-instead of having the error swallowed.
+	struct dpll_device_ops		ops;	/* per-instance copy */
 
-The swapped arguments come from 2f5dc00f7a3e, which is in the Fixes tags.
-The commit message mentions the swap only for the outer LAG case.
+dpll_device_register() is keyed on (ops, priv). Could
+&sit9531x_dpll_device_ops be passed directly for all four PLLs, and the
+ops field dropped?
 
-Should ocelot_netdevice_lag_prechangeupper() call
-ocelot_netdevice_prechangeupper(lower, dev, info) instead, so that the
-bridged LAG's unoffloads match its joins?
+> +
+> +	sitdpll->dpll_dev = dpll_device_get(sitdev->clock_id, sitdpll->id,
+> +					    THIS_MODULE, &sitdpll->tracker);
 
-[Severity: High]
-This is a pre-existing issue, but the early return kept here on NOTIFY_OK
-can cause a hardware forwarding blackhole.
+[ ... ]
 
-Take a LAG that already has several ocelot members (swp0 and swp1) when it
-joins a bridge with ip link set bond0 master br0. Only swp0 runs
-ocelot_port_bridge_join(). swp1 keeps ocelot_port->bridge == NULL but stays
-in the LAG's bond_mask.
+> +	rc = dpll_device_register(sitdpll->dpll_dev,
+> +				  sit9531x_prop_dpll_type_get(sitdev,
+> +							      sitdpll->id),
+> +				  &sitdpll->ops, sitdpll);
 
-For another bridged ocelot port A:
+[ ... ]
 
-- ocelot_get_bridge_fwd_mask() only includes ports with
-  ocelot_port->bridge == bridge. PGID_SRC + A therefore has swp0 but not
-  swp1.
+> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
+> new file mode 100644
+> index 0000000000000..e9952e578face
+> --- /dev/null
+> +++ b/drivers/dpll/sit9531x/dpll.c
+> @@ -0,0 +1,279 @@
 
-- ocelot_set_aggr_pgids() writes the full bond_mask as the LAG destination.
-  It also spreads the aggregation codes over all active members, including
-  swp1:
+[ ... ]
 
-	if (num_active_ports)
-		ac |= BIT(aggr_idx[i % num_active_ports]);
+> +	chan = sit9531x_chan_state_get(sitdev, sitdpll->id);
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +
+> +	if (chan->stale) {
+> +		*status = DPLL_LOCK_STATUS_UNLOCKED;
+> +		if (status_error)
+> +			*status_error = DPLL_LOCK_STATUS_ERROR_UNDEFINED;
 
-The analyzer ANDs these masks. Take a frame from A toward the LAG whose
-aggregation code selects swp1. Won't it end up with an empty port set and
-be dropped?
+[Severity: Low]
+Can one transient I2C error be reported to user space as a loss of lock
+here?
 
-A CPU copy would carry offload_fwd_mark because A is bridged, so the
-software bridge would not forward it to the LAG either.
+sit9531x_chan_state_fetch() does about 18 reads per PLL and gives up on
+the first error. When it fails, sit9531x_dev_chan_states_update() sets:
 
-The commit message says that only the first port joins and leaves the full
-loop to a later series. This behavior dates back to 41e66fa28fef.
+	sitdev->chan[i].stale = true;
 
->  	}
->
->  	return NOTIFY_DONE;
+This branch then reports UNLOCKED with ERROR_UNDEFINED.
+sit9531x_dpll_changes_check() sees that this differs from
+sitdpll->lock_status and calls dpll_device_change_ntf(). The next good
+tick clears stale and sends a second notification. A PLL that stayed
+locked would then appear as LOCKED -> UNLOCKED -> LOCKED. A failed read
+on resume sets stale in the same way.
+
+The commit message says the poll "notifies the core of what changed", but
+on this path it reports a change the hardware didn't make.
+
+Would keeping the previous sample for a bounded number of failed ticks,
+or reporting stale only after several consecutive failures, avoid the
+flap? The behaviour is the same at the end of the series.
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212010142.3570196-1-koralilgun%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211224841.8862-1-arouhi%40sitime.com
