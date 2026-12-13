@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797175277;
-	b=mNgyJ5vFzCY5FVkv/OhlBaFJb3SVFsseaeKEP7ndJSr5cDwo/Nplg1j/LQPHB3DlchMM
-	 R3FsCjBgVlWietIILnTf3l02w2tbleUpNYI7hLSNYRGTqXbniEntE11NGT5xLst+uAvOY
-	 8XpZMoANd0QK5VlRN89fbefIiiew2a4aLFczbftuYX+jlFr28VZ1oeXcfp9L6SYH4QBjk
-	 PEkQwZCk2+Kop2Py82tD82a3sMDIxdR4/KZWJZsDO5h7ljX0JkIn9v/VCts4Xi/FDv3sJ
-	 /7qbXbgAXgprX9sswBT4NYTIWcAyP9R1PQ4Zshw/ZpV1E7aTDBnBb8U0H9K7D1r1o4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175277;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DfTt1+8pgrDtJKm3dy1qo0Oe/H0wC/exsOnWnvkZzwk=;
-	b=WAGGWx0yyqGC+6ryC2R02agDRi7RbIC+z1lPFfs2gBLK0sUjIeASAeHZWd+LpZAqR2mm
-	 Xqx3WdMcGxRRqouOJxWfm1GM6NztAD/TsOQQhuPNeQKEvFALyddVzZf3lehQ8S1BsTtDX
-	 R3xIzuzQPZPGOSlco7ehGUaMniOmyRQwNNQE+QFkZVCz486XPxQFJ/iJHJDhvcjiTGWvm
-	 dwcVKm81KW1d2xb7FWtYv0s9K9q/bVVsjdX24z741e58hqwfLaYL8MNOZFB9uVsS1mXdw
-	 VSg4EKIa5DwFogud3FHwU6Vd0T17/jb7piNwxtKh/CtgWeVSXi7S+P3cW7v6lLW0oPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlOC3CGK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797175421;
+	b=Da0oreKx7jABcf1gpQJk5r5Lt/Lakj9/mqcFPfXmp7oVF0s6GanrkRpm/TpqqTmu9/fy
+	 dqjPdy2+EW8W3k381ThMlBnfsmjc7BVEYHVz6l6P1PpG8vg1RA+al2af1JzSJGFa3jwId
+	 ju4Twrg4OswOkZyQfclifknw9NEYzyPJZH6Y9p2nBqnJDK8pm3S3X6hxOhC4gvfRViTbF
+	 /vs+MTaCAol/jnukjIxf+Cg5f16IgVlPvzIniZHKpIEPO01LLLMSepjVxKZFkmXL4EkDw
+	 jOoRgfoYCInGO7d7lYejChp1h3hm3v5hWH4z48ur9K3C64uKiapkb5hGyyCipwGuuiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175421;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=fJ4dB/vH9gBka+dcnGONgLqnGk1oYJ3JFL/G2PtmYCc=;
+	b=z6B/qO6jDIjKrE73iDjLX72L7LctIkebosUrWjtUxLQ6fWffcLpOlWdIJ8ldsbuvhF8n
+	 ulxBCTosda10ec8HD5P2f2yz/FuORcGI96J8CPInz9gc2EaVW/+smphiyhHhqtTDqH/0H
+	 OvQmo3K1JBqq7VYFT5nQ0MJSlpeWSkfsQRMtqpb8rJgIE389mM2eaZRh0BDWE1LvjU8II
+	 wtsZvDhJa7LOH63dVMUhJAUD4avMACt3xNLQSPWpxKkY0+NdXnxvxWxqzr4wFEYT+JvAB
+	 +qc/bhGIYBeAriYErBuFWi/5qsS1kDE79TlRC6WzVM3Ee3Ju6DNoWYq9kZDORYV6Y/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bdXVOrFj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B595A606A31D;
-	Sun, 13 Dec 2026 15:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50ECA606A327
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50ECA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlOC3CGK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55E121F01562;
-	Sun, 13 Dec 2026 15:21:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175277;
-	bh=DfTt1+8pgrDtJKm3dy1qo0Oe/H0wC/exsOnWnvkZzwk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OlOC3CGKVeJngzJfPeSPseWUX29HV/v23OI96F6fUpXndtPMLN/xpZKLxD8+XzSr4
-	 bBpLfEdh71Qv3FBugfqH6klCJtqC2LmQQu/9hBgY2XNJU/FKGeO73IlxYJScBoQbsv
-	 CwQ4DC5NtNCSaMqq1Coe3Bto4tx8x4oCVoZc/2qUm0H/rjL/FwWs6olRVmOf/R9Ozy
-	 TXbEbkkCz+ukmuXTHRMHpwN14H3YGpLA+RfK4jxETTaEgc2Qq2KVaBvQippr0cZqBQ
-	 v8+TgLUcDCbEi0gIBaiIfeuEnJT+LSKAsxlo2oGVQKkZIIq1zzeTMzPOsmiBh/zlGX
-	 vZLo3ZtLOgMSw==
-Subject: Re: [PATCH net-next v15 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
- ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 15:21:15 +0000
-Message-ID: <179717527587.3136.4918588885641847150@kernel.org>
-In-Reply-To: <20261212-b4-cs7542-ethernet-v15-1-97afd80ff2b3@gmail.com>
-References: <20261212-b4-cs7542-ethernet-v15-1-97afd80ff2b3@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bdXVOrFj
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so19365315e9.0
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 07:23:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797175420; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oUafP4YNeXVBd35DCOEjhkWBVSb+oLJ7tdCF6VPecuxX78wxHZZFC2nYTCQ2/nuTU0
+         N09oJVaFMZi5XFfzXOd1NqY6PQ0fUTJ5cmT7GsTDFsmKRvgV8jsZOPIH3w6izMGJ39cY
+         AYuo18M11qmFHS390ntL5H+OtW3W9nMA6P9Nz6/RXBJ61RAfjpTUriYhNhSn4losaimM
+         9c20yugfh47Fry9dyuetIRnlDBAeUFhJUVjotyqeWNeGINi0P8b6jr/xCt1ck6oEv/XF
+         IJ+A51BmCeI7WVtVkoKh3am/zX4Y+dXtw/6bcRAx1Wn0mhHSHVycte5tjfnA8e58Fb4S
+         tLUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=fJ4dB/vH9gBka+dcnGONgLqnGk1oYJ3JFL/G2PtmYCc=;
+        fh=+1Z/WNYv6ZTeFN0WQdylppopLCD/DPFzOUoH8vyFKC8=;
+        b=UHbjqqp/54z8GJ3ocMoobeDh42oxSFEERXZPF8OLeSf8j0J0UqmugY9cTnLj8djCde
+         qn0P9/NGaBNC2EqpgaeakLB9Dfiz6l6fBIRHtTWm4PioNKxp2Tok+Q1Zzh1inN5pTOiv
+         bHEVRgUe7JUk2XGmeJEJdq/6ONPrgoD8t2ZioPD9YfJSalSUmwxfJ+RS5sKwozazUKMB
+         JgwI1lVKqDlbA8M7d2fYl0tLqI4WkLMzE+B7dTRz0WEfqIwTSBZXr0lEUvL33Q9+VbBY
+         qrv0j5g9Q0rC2oD8bNfnHxW/dvY26di8Zv9tpVqBzHYb5RpNRQhvtsCI0SsTs5G0dMsT
+         jWCw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797175420; x=1797780220; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fJ4dB/vH9gBka+dcnGONgLqnGk1oYJ3JFL/G2PtmYCc=;
+        b=bdXVOrFjyVYn+qJ0SWS15DgJGr3W+ZKGKVFFY+XwhiwdX85wbuGOSSAQ0DYIhH6ILg
+         fh5Beq4cazMbn56eMdBFTNYryueR5bM9GSJyWwMaC0oKvpApbxa+C1xsCM6cBh32G3vZ
+         7ZRrpAqSZ7e3H5IoN3YPYcFLOowyKz17GcPW6Keg06OZVTLPH+vX0/afpImGAKTb6ORQ
+         9vaLnVFilaNa/4ygfJkInizi8BJs4m+Ged53bcCGj02YtGT3/b0K1AseqYYwiPxYvrsP
+         puuxe1lQVWuELFbe4CgaQoug6OtkxrYsBMTT3/f25z3oRyIv6LjnX3Tdm1GeXcXQvx7y
+         pyoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797175420; x=1797780220;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fJ4dB/vH9gBka+dcnGONgLqnGk1oYJ3JFL/G2PtmYCc=;
+        b=A7dwimhUYNNwZrfRgo9k4zydqEK5NMeSAhRIDUp/oD135Gtnyzzq+wXjYtsYnFuSVk
+         rmKRJ7ID2uWBzYBc2GFyJRQyMzwTWS8wvgSPYKc9T98/WdywneHsoaJ+2o1XSaGYwf6V
+         0h2YYEWwTVovid6PfD+ZCSLoYb+aE+cjVurxdmtkiXlF+lRzElGMRI3lxAdh8nmVZrOv
+         ooE2QOTHBYRzpYbceRdH7bq99bbTvu21L+AMUb/mR0opr1KC13+hPyH3xmR3zxDrb1MX
+         nFDjR4pFidVZtW1Fx+MN8ip1TP5n5EoKdd0ty4nc3DLyScqR4Y82i6vORcF+p+ic2vkd
+         Y+pw==
+X-Gm-Message-State: APuU4Z8SAnWbVkMgkbM/UZb4jtSXqEMSaocpCeRvvhKCa3kX/NRPPde0
+	qvGPwOj4ArYHmUJFVdTFckxYSYXLOT4YJGjTxNWhaQNK8649Xyyoeox02D4+siwq8eXoWmAzQBN
+	Gn3DDv4CgoIhZwP56+U9mEGr1oWtL/rQ=
+X-Gm-Gg: AZFdTZcIYkCjIVgQku6rsGCO1/Egk7tV3ZgqurPlDHArcUvat/EE57iy0ANuOgt62cs
+	Jl4GU9VuN3jd1bJwn1V4hwyHMvns/0VqNBQwydi1gaSSTRpX/m5dCffhY1+CqJB67WxZJEK4hIc
+	hCIjxcBuPD2TsOndzF59JYpnKSxjEPTUS7HsyDAZhXEjKFk+qOMukmuvb5ck/fu8tzw2DB1u11E
+	IbvALr39LxHV+DZNqPodwXLCcXm7A2ctV/SvIfuqO9M9rSBWWsvshdg7xlOrXDSY7zWU8Pz3r0h
+	gnjqyb507OcxzOz2ORxCuYGUY/YOOwWpkt9zKQeDmn/RlAJYmIOcnia5Cic1y/55qSm073wPI4w
+	+u8WrsR8ggzaJS5pFqeHK0WwHdxILnGSB8CfSBb30fEuKttL9UJ+W3BKP9/kuK7Y9msZciiC6pS
+	3yjMkNJLwF/IIquseUPFX6rLxBLnk4tr6QpxavX5gVJSZQhT5GgzhPAZWfdJYeQNlCxThlvmmjJ
+	bw0yLeADoV5g/tbtgAKL9QeaS7GVfrJEhYuvFVtabB44OIh+8Fr
+X-Received: by 2002:a05:600c:474a:b0:4bc:309e:7353 with SMTP id
+ 5b1f17b1804b1-4bc368754camr78259955e9.8.1797175419532; Sun, 13 Dec 2026
+ 07:23:39 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 13 Dec 2026 09:23:38 -0600
+From: azaalijani06@gmail.com
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,184 +104,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 09:23:38 -0600
+X-Gm-Features: Aa3M54roKg1xcqwjG0rB2h7eBnEbyS0wDaq9EetSppOZ0BZFFaWwaU3mu6zT1OY
+Message-ID: <CAMr8NgqzxwjCOwhphuW9D=4mn38oeYB6jmdLL-x=DaVuseuvCQ@mail.gmail.com>
+Subject: [PATCH net v2] net/sched: em_meta: reject out-of-range INT shift values
+To: jhs@mojatatu.com, jiri@resnulli.us
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	stable@vger.kernel.org, syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+The meta ematch stores the shift values from the userspace-supplied
+header without any validation. When a packet is classified,
+meta_int_apply_extras() shifts an unsigned long by that value, so a
+shift of 64 or more is undefined behaviour and triggers a UBSAN
+shift-out-of-bounds splat.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+Reject such configurations in em_meta_change(): if either value is
+of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
+the invalid filter is never created. Reproduced with the syzbot C
+reproducer: UBSAN splat before this change, clean run after.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+Cc: stable@vger.kernel.org
+Signed-off-by: yealux <azaalijani06@gmail.com>
+---
+v2:
+- Resend with [PATCH net v2] tag so CI runs. No code change.
 
-- [Medium] The binding example in
-  Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml…
-- [Low] The binding requires the vendor phandle 'cortina,global-syscon',
-  described as 'Global control syscon for network drive strength and…
-- [Low] In the ethernet-port child schema, 'reg' has only 'maxItems: 1'
-  (lines 98-99) and no value range.
-- [Low] The DMA reset entry (line 64) is described as 'Shared DMA-LSO/SSP
-  reset, exclusively owned by this consumer.' That is software ownership…
-- [Low] The binding lists only three interrupts, eth0-eth2, all described
-  as 'GMACn CPU receive queue interrupt' (lines 45-49).
+ net/sched/em_meta.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
---
+diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
+index 48bdd77df..608b78c9a 100644
+--- a/net/sched/em_meta.c
++++ b/net/sched/em_meta.c
+@@ -936,6 +936,11 @@ static int em_meta_change(struct net *net, void
+*data, int len,
+ 	memcpy(&meta->lvalue.hdr, &hdr->left, sizeof(hdr->left));
+ 	memcpy(&meta->rvalue.hdr, &hdr->right, sizeof(hdr->right));
 
-dt-bindings: net: Add Cortina CS7542 network engine
-
-This adds a new YAML binding for the Cortina CS7542 network engine. It
-describes seven register windows, three per-GMAC receive interrupts,
-seven resets, a reserved queue manager memory region, a global control
-syscon phandle and up to three ethernet-port child nodes.
-
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> new file mode 100644
-> index 0000000000000..6389f8bd5ca5c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> @@ -0,0 +1,162 @@
-
-[ ... ]
-
-> +  interrupts:
-> +    items:
-> +      - description: GMAC0 CPU receive queue interrupt
-> +      - description: GMAC1 CPU receive queue interrupt
-> +      - description: GMAC2 CPU receive queue interrupt
-
-[Severity: Low]
-Only the three GMAC receive queue interrupts are described here. The
-top-level description also lists packet DMA, QM, TM, FE and the scheduler
-as parts of the engine. Does this block route TX completion, DMA or error
-interrupt lines to the GIC?
-
-The driver added later in the series ("net: cortina: Add CS7542 CPU
-network datapath") reaps TX completions from NAPI and an hrtimer. In
-cs_ne_ni_init() in drivers/net/ethernet/cortina/cs752x_ne.c it also clears
-an engine interrupt enable register through the syscon:
-
-    ret = regmap_write(ne->global, GLOBAL_NETWORK_ENGINE_INTENABLE_0, 0);
-
-If more lines exist, should they be described now? Adding them later means
-appending entries to keep the interrupts order compatible. If the hardware
-really has only these three lines, could the description say so?
-
-[ ... ]
-
-> +  resets:
-> +    items:
-> +      - description: Network interface reset.
-> +      - description: Forwarding engine reset.
-> +      - description: Traffic manager reset.
-> +      - description: Scheduler reset.
-> +      - description: Queue manager reset.
-> +      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
-
-[Severity: Low]
-This isn't a bug, but "exclusively owned by this consumer" reads like a
-software ownership policy, not a hardware description. It matches the
-driver's choice in cs_ne_probe():
-
-    ret = devm_reset_control_bulk_get_exclusive(dev, CS_NE_NUM_RESETS, ne->resets);
-
-The reg entry "Complete DMA-LSO and DMA-SSP registers" also gives the
-whole window to this node. Would it be better to state the hardware fact
-instead? For example, the binding could say that the SSP function is part
-of the network engine and cannot be used on its own.
-
-If an SSP function is ever described as a separate node, this wording and
-the exclusive reset model would conflict with it.
-
-> +      - description: Network interface XRAM reset.
-
-[ ... ]
-
-> +  cortina,global-syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: Global control syscon for network drive strength and status.
-
-[Severity: Low]
-This vendor phandle is listed in required, but the commit message doesn't
-mention it. The message says only:
-
-  "Describe the register windows, interrupts, resets, GMACs and reserved
-  queue-manager memory."
-
-Could the commit message describe this dependency and explain why it is
-needed?
-
-The driver later in the series uses the syscon to set GMAC pad drive
-strength directly in cs_ne_ni_init():
-
-    ret = regmap_update_bits(ne->global, GLOBAL_IO_DRIVE_STRENGTH,
-                             GMAC_DS_MASK, GMAC_DS_MASK);
-
-Pad drive strength is normally pin configuration, described with pinctrl-*
-properties. Here the maximum strength is hard-coded, so board DTs cannot
-tune it. Would pinctrl be a better fit for the drive strength part of this
-syscon dependency?
-
-> +
-> +patternProperties:
-> +  "^ethernet-port@[0-2]$":
-> +    type: object
-> +    $ref: ethernet-controller.yaml#
-> +    unevaluatedProperties: false
-> +
-> +    properties:
-> +      reg:
-> +        maxItems: 1
-
-[Severity: Low]
-The port reg has only an item count constraint, no value range. The node
-name pattern checks only the text of the unit address. Something like this
-would pass dt_binding_check and dtbs_check, even though only GMAC0-2
-exist:
-
-    ethernet-port@1 {
-        reg = <7>;
-        ...
-    };
-
-The driver rejects this at probe in cs_ne_cache_addresses():
-
-    if (ret || id >= CS_NE_PORTS || (present & BIT(id)))
-        return -EINVAL;
-
-So there is no out-of-range access. Should reg still get "maximum: 2" or
-"enum: [0, 1, 2]" so that schema validation catches this?
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-
-[Severity: Medium]
-Does this header exist anywhere in the tree? The only cortina headers under
-include/dt-bindings are reset/cortina,gemini-reset.h and
-clock/cortina,gemini-clock.h. Nothing in this series adds
-include/dt-bindings/reset/cortina,cs7542-reset.h.
-
-dt_binding_check runs each example through cpp. The missing include is a
-fatal error, so the tree-wide dt_binding_check run fails once this patch is
-applied. Without the header, the CS7542_RESET_* macros in the example
-resets property are also undefined.
-
-No binding in the tree describes the global control/reset/syscon node that
-&global and cortina,global-syscon point to either. So the reset index ABI
-is not defined anywhere in the tree.
-
-This commit message doesn't mention a dependency. Only the later driver
-commit "net: cortina: Add CS7542 CPU network datapath" says it needs "the
-CS7542 global reset provider from global-controls v7", which is an
-external series. Could this patch state that dependency explicitly, or be
-sent together with the global control binding and header?
-
-[ ... ]
-
++	if (meta_type(&meta->lvalue) == TCF_META_TYPE_INT &&
++	    (meta->lvalue.hdr.shift >= BITS_PER_LONG ||
++	     meta->rvalue.hdr.shift >= BITS_PER_LONG))
++		goto errout;
++
+ 	if (!meta_is_supported(&meta->lvalue) ||
+ 	    !meta_is_supported(&meta->rvalue)) {
+ 		err = -EOPNOTSUPP;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-b4-cs7542-ethernet-v15-0-97afd80ff2b3%40gmail.com
+2.56.0
