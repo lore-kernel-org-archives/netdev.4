@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124854;
-	b=gwXC68LRW780N/d7j0CGkTdN916nF3p7gj/ZdkNktX6CuzI7Da4Z8QXKfdLYP24SHnhT
-	 EsrsQQqInbKRqmlj1YIXJ53qiMVe/X7pK8Rd2nWzp3vA8QjSF+vkh32EZcV7yXq7bMtfU
-	 0VziLBVln3s8TOPVUkYVl2V7NdvTkkVMW8Sk3NpdmLJcCjiPFnwo8l8Q0McH2qBLW2Jdc
-	 tM1l8x3ISWXuJE/LP4atNMag+OpiLctyVVvpBtunSFxn9sb8NjOBkhpaShoRqxd37v4aD
-	 kA+KYl8mlc504dZaO1eejoTwWuUGqIeZgEwkoL9Y7rFTiskgLMJ4qV7CC+CLqBETzWw==
+	t=1797124856;
+	b=172l7m7eN5mjKOTWEPsULQMSIvdapveKLcvGK8UqDvkq9xGnqA+nPo8O9R5WLau1lOUC
+	 keKMXfTHDJLuMI0ia5Cn5KnWs6pOrYFJgur2qRpUXfEwHT6h2KNivCuN039u2lTJs19w9
+	 w1L+65BvtUOQkxv/oG6kq0hCVWrlkxjfOaFGJckAKCU74XV/3HMygrilUCU1sBDevwOB2
+	 kM1T5zbrR3AtwdwqaZ+Kz0SF1TjJonWYHX1oeZBWTCwgbooqWuFlL1mPST9eWpb+lKIlC
+	 doiCUruw+g2Vk5VxCQR1tTNmtR9Xx9U5Aq8N8I3qDCGNstmFi5lIsIUDOOsCf/K8CgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124856;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=u58EaH72f6lUpA+x9UqZym4e05dQPnfwUhkXq/VZOiw=;
-	b=GMefanLxKIKk7rbP2lLqoSPSEaCEPcUYfcrZCVh26X7sBdUB+JqWV8yvr3BaXz1KHMXt
-	 549ulns7x4pC1FhCe2UcCPII66v7KW9QJJN/m5KXAoRQFtc35YZDSkvU6K8h2QJdy+9lQ
-	 Q6c/Sy4/Nx2A9WEDSOX+bVJQvooi3k2YbdCPUnVSMlxto6VdUv+oAAbdImvn6lmMDp7hZ
-	 V3uhbK8FUhizEcNyMCD2/soG9gRte9pZh7ysAS7zLfFqOTX/KwBI9amYsYow2y87vCYLO
-	 a5qutscbKFATBj/f8tUGTaq3LjqCVJUeIL8zj9WQnGcmkTlc6bL96aNjWlGUGtgogjA==
+	bh=KFusC1STNLDvAixCWYWNe99NLJ0UbmaQCq5THTQY7tA=;
+	b=PfFmmbT+KPm3n9h+e9JmVtlNChXIBA/YufmZbEOWpMIjfhhIfeycsXFQNpvGO2YFZvL5
+	 mdLRRQbL6HbZTyINrlP0DYIsv748s2Z54NepY8mOrO1OZCfTptYXJWe+kPSYPqd5UFtQE
+	 HSMHusBt0JUd6x6m+DwD6x20x4LcTJQk5JZQc3AEqn1L6ATH1+gtf1gPoWjTqrtCKSmSt
+	 jamsk/JzKsrDrdNjY3pCX+lSUngPCR/LeGosJUFdDLBLs5fyWSkAFPd2zmXSXQX1HeQrk
+	 oH4cyH1QeOJAhj8PzXESmveZcnjNLxqsdDHk4Hvd5Uqzyox7jpr/Qigk/Ry6OP+yPsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4jXTZ+q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0Td7l0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943B4606A31A
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F51606A31A
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 01:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4jXTZ+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7AD11F00936;
-	Sun, 13 Dec 2026 01:20:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0Td7l0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55D21F01562;
+	Sun, 13 Dec 2026 01:20:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124854;
-	bh=u58EaH72f6lUpA+x9UqZym4e05dQPnfwUhkXq/VZOiw=;
+	s=k20260515; t=1797124856;
+	bh=KFusC1STNLDvAixCWYWNe99NLJ0UbmaQCq5THTQY7tA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z4jXTZ+qs1bXjD11pKmUjVgSpmTwrh4/0oLvtdq2+855HpG/qIo8Bwlwdxf00sABe
-	 jpeEI6duI3gwRyKKAJrALB8XSW6Xs4bNi/12HX9vuntueBD7T09dJ9We1eORVtE/Mc
-	 kOAinKhxEcg1lxp8mETYhG+lNQUDUYIS7rElYl+KqIeCLvyqFSDeuTDPe1UVTk3eVx
-	 YMfmort/rjZ2Uau0sE8eOjvRzEO/Plek5gLiqmjknKrxAUJT0GXbZa39BPQWxI5KEF
-	 xIb+E9wzFI+lLG7Hk6/0dhEPIyWcxYUmLizbYmAyhyOrLL/FoGqhiItYmLOl0Piv7X
-	 YqQc9BGibHumA==
-Subject: Re: [PATCH net-next v8 01/15] iavf: keep RSS config across resets
+	b=I0Td7l0xnSO23piAB/Ag6zG56p8H5YcOnG5Cii2E+a7gM9LQv8ovrq0DLo3VdjJ3m
+	 d7E5/j72r4bq6cdSl71K68O7J9FJq1xnExQRs315tjmxeVq7xatL+Z3BM5t4KOrTkO
+	 EkbGYwRexGRqOsG4+zljmbN/r57wSiVGne8kRDKqnSUxgCKReY3O5EU+s6bbkmUyJ3
+	 CbVPVjkjFZoR1KAIH5k6iO2PLlr+n6m3WFWOGTgw+5gCKpDfqH2cpkUUj5Ok/A9Rnq
+	 geR+4WnITBG1NCYyfydZSolNawihrpx80W9MDDWTcelr+4NT2y/DdMzFqQM1IiZpFs
+	 W1i2ai2oSwQlg==
+Subject: Re: [PATCH net-next v8 02/15] ice: prepare RSS LUT config for runtime
+ LUT changes
 From: netdev-bot+sashiko@kernel.org
 To: przemyslaw.kitszel@intel.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -51,10 +52,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  jacob.e.keller@intel.com, jedrzej.jagielski@intel.com, anzaki@gmail.com,
  brett.creeley@amd.com, poros@redhat.com, donald.hunter@gmail.com,
  cratiu@nvidia.com
-Date: Sun, 13 Dec 2026 01:20:52 +0000
-Message-ID: <179712485231.3136.11942023906471674210@kernel.org>
-In-Reply-To: <20261211215053.87951-2-przemyslaw.kitszel@intel.com>
-References: <20261211215053.87951-2-przemyslaw.kitszel@intel.com>
+Date: Sun, 13 Dec 2026 01:20:54 +0000
+Message-ID: <179712485425.3136.3132563936911599613@kernel.org>
+In-Reply-To: <20261211215053.87951-3-przemyslaw.kitszel@intel.com>
+References: <20261211215053.87951-3-przemyslaw.kitszel@intel.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +69,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,263 +80,274 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The aq_wait_count part of the fix is incomplete.
-- [Medium] iavf: IAVF_FLAG_AQ_CONFIGURE_RSS queued on RSS resize is a no-
-  op
+- [Medium] The commit message says pf->rss_lut_lock protects "q_opt_rss
+  of the VSI context" and is taken around VSI context writes that…
+- [Low] ice_vsi_cfg_def() (ice_lib.c:2450-2453) applies the default RSS
+  LUT type and size only when vsi->flags has ICE_VSI_FLAG_INIT.
+- [Low] The ice_cfg_rdma_fltr() change fixes a real, user-visible bug,
+  but it is folded into a 'prepare' patch with no Fixes: tag.
+- [Low] In this patch, ice_set_rss_vsi_ctx() still derives the VSI-
+  context Q_OPT LUT selector from vsi->type instead of vsi->rss_lut_type…
+- [Low] ice_get_rxfh() re-reads vsi->rss_table_size for its copy loops
+  after scoped_guard(rss_lut_lock) has ended.
+- [Low] The patch adds scoped_guard(mutex, &pf->rss_lut_lock) blocks to
+  functions that still clean up with goto labels, which…
 
 --
 
-iavf: keep RSS config across resets
+ice: prepare RSS LUT config for runtime LUT changes
 
-This patch keeps the user-set RSS key and LUT across VF resets. It
-reallocates and resizes them when the PF reports different sizes, and
-reinits queues when the PF hands back fewer queue pairs. It also changes
-how vf_res is handled on failure, and resets aq_wait_count during init
-and on recovery from __IAVF_COMM_FAILED.
+This commit adds pf->rss_lut_lock to protect the RSS LUT config of a VSI.
+It sets the default RSS LUT type and size only on VSI init, and caps the
+RSS queue count to what the LUT type can address. It also makes
+ice_cfg_rdma_fltr() build the Q_OPT section from vsi->info instead of the
+cached VSI context.
 
-> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-> index 4de3ea8525b3f..945b596b56907 100644
-> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
-> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
+> diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+> index 8f13b7607c9ff..a4d23c8d9df99 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+> @@ -3645,11 +3645,13 @@ ice_get_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh)
+>  	if (!rxfh->indir)
+>  		return 0;
+>  
+> -	lut = kzalloc(vsi->rss_table_size, GFP_KERNEL);
+> -	if (!lut)
+> -		return -ENOMEM;
+> +	scoped_guard(mutex, &pf->rss_lut_lock) {
+> +		lut = kzalloc(vsi->rss_table_size, GFP_KERNEL);
+> +		if (!lut)
+> +			return -ENOMEM;
+>  
+> -	err = ice_get_rss(vsi, rxfh->key, lut, vsi->rss_table_size);
+> +		err = ice_get_rss(vsi, rxfh->key, lut, vsi->rss_table_size);
+> +	}
+
+[Severity: Low]
+The lut buffer is sized from vsi->rss_table_size under rss_lut_lock. After
+the guard ends, ice_get_rxfh() reads vsi->rss_table_size again for the copy
+loops:
+
+	for (i = 0; i < vsi->rss_table_size; i++)
+		rxfh->indir[i] = lut[i];
+
+The ethtool core sizes the rxfh->indir buffer from
+ice_get_rxfh_indir_size() without this lock. ice_set_rxfh() also loops up
+to the current rss_table_size over that indir buffer.
+
+If the LUT size could change between those reads, would lut[] and
+rxfh->indir[] be overrun?
+
+Later in the series, ice_rss_lut_pf_size_set() takes rtnl_lock() around
+ice_rss_lut_set(), and ethtool get/set_rxfh run under rtnl. So rtnl, not
+rss_lut_lock, seems to be what serializes the size here. Could
+rss_table_size be read once under the lock? Or could a comment say that
+rtnl protects these loops?
+
+>  	if (err)
+>  		goto out;
+
+[Severity: Low]
+This isn't a bug, but include/linux/cleanup.h says goto-based cleanup and
+guard()/scoped_guard() should not be mixed in the same function. Here lut
+is allocated inside the scoped_guard() with an early return, and then
+freed through goto out -> kfree(lut).
+
+The same mix shows up in three other places:
+
+- ice_vsi_cfg_rss_lut_key() uses goto ice_vsi_cfg_rss_exit.
+- In ice_set_channels(), goto adev_unlock jumps over the new
+  scoped_guard(), and adev_mutex is locked by hand.
+- ice_vsi_cfg_def() gains two scoped_guard() blocks next to its goto
+  unroll_* chain.
+
+None of these gotos skip an unlock today. Could these functions be fully
+converted, or keep plain mutex_lock()/mutex_unlock()?
 
 [ ... ]
 
-> @@ -2967,6 +3077,7 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
->  			 */
->  			iavf_change_state(adapter, __IAVF_STARTUP);
->  			adapter->flags &= ~IAVF_FLAG_PF_COMMS_FAILED;
-> +			adapter->aq_wait_count = 0;
->  		}
->  		adapter->aq_required = 0;
->  		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
-> diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-> index e6b7e8f82c7c1..503ec64aa5649 100644
-> --- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-> +++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-> @@ -2364,6 +2364,8 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
->  		}
->  		return;
->  	}
-> +	if (adapter->state <= __IAVF_INIT_FAILED)
-> +		adapter->aq_wait_count = 0;
+> diff --git a/drivers/net/ethernet/intel/ice/ice_idc.c b/drivers/net/ethernet/intel/ice/ice_idc.c
+> index 102d63c3018b1..3827d7b490aa3 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_idc.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_idc.c
+> @@ -207,15 +207,21 @@ int ice_rdma_update_vsi_filter(struct iidc_rdma_core_dev_info *cdev,
+>  	if (!vsi)
+>  		return -EINVAL;
+>  
+> -	status = ice_cfg_rdma_fltr(&pf->hw, vsi->idx, enable);
+> -	if (status) {
+> -		dev_err(ice_pf_to_dev(pf), "Failed to  %sable RDMA filtering\n",
+> -			enable ? "en" : "dis");
+> -	} else {
+> -		if (enable)
+> -			vsi->info.q_opt_flags |= ICE_AQ_VSI_Q_OPT_PE_FLTR_EN;
+> -		else
+> -			vsi->info.q_opt_flags &= ~ICE_AQ_VSI_Q_OPT_PE_FLTR_EN;
+> +	scoped_guard(mutex, &pf->rss_lut_lock) {
+> +		status = ice_cfg_rdma_fltr(&pf->hw, vsi->idx, &vsi->info,
+> +					   enable);
 
 [Severity: Medium]
+The commit message says rss_lut_lock is taken "around VSI context writes
+that include q_opt_rss". Do some writers of vsi->info still run without
+it?
 
+ice_vsi_update_local_lb() and ice_vsi_update_security() in ice_lib.c copy
+all of vsi->info into a local ctx, send the admin queue update, and then
+write the whole struct back:
+
+drivers/net/ethernet/intel/ice/ice_lib.c:ice_vsi_update_local_lb() {
+	struct ice_vsi_ctx ctx = {
+		.info	= vsi->info,
+	};
+	...
+	if (ice_update_vsi(&vsi->back->hw, vsi->idx, &ctx, NULL))
+		return -ENODEV;
+
+	vsi->info = ctx.info;
+}
+
+ice_eswitch_setup_env() calls ice_vsi_update_local_lb(uplink_vsi, true)
+on the PF VSI. This path holds only devl_lock:
+
+ice_ena_vfs()
+  ice_eswitch_attach_vf()
+    ice_eswitch_enable_switchdev()
+      ice_eswitch_setup_env()
+        ice_vsi_update_local_lb()
+
+At the same time, ice_set_rss_hfunc() (under rtnl and rss_lut_lock) can
+update vsi->info.q_opt_rss. ice_rdma_update_vsi_filter() can also update
+vsi->info.q_opt_flags. If either runs during the admin queue round trip in
+ice_vsi_update_local_lb(), the write-back restores the old values.
+
+ice_cfg_rdma_fltr() now builds the hardware Q_OPT section from vsi->info.
+Could the next RDMA filter toggle then write a stale hash function to
+hardware? That is the symptom this patch is fixing. In the same way, a
+later ice_set_rss_hfunc() could drop PE_FLTR_EN from q_opt_flags.
+
+Both writers are still unchanged at the end of the series. Should they
+take rss_lut_lock too, or write back only the sections they changed?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
+> index 910951a179502..d44566890ce14 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_lib.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_lib.c
+
+[ ... ]
+
+> @@ -2401,6 +2447,11 @@ static int ice_vsi_cfg_def(struct ice_vsi *vsi)
+>  
+>  	vsi->vsw = pf->first_sw;
+>  
+> +	if (vsi->flags & ICE_VSI_FLAG_INIT) {
+> +		scoped_guard(mutex, &pf->rss_lut_lock)
+> +			ice_vsi_set_dflt_rss_lut_type(vsi);
+> +	}
+> +
+
+[Severity: Low]
 The commit message says:
 
-  Reset aq_wait_count on PF replies during init, and when init starts
-  over after the PF stopped responding.
+  Set the default RSS LUT type and size of a VSI only on its init, so
+  a VSI rebuild will keep a LUT changed via devlink.
 
-The v8 notes add "so retries count consecutive failures".
+Does this hold for reset rebuilds? The reset paths pass ICE_VSI_FLAG_INIT
+as well:
 
-Can this reset in iavf_virtchnl_completion() run while the adapter is
-in an init state?
+ice_vsi_rebuild_by_type()
+	err = ice_vsi_rebuild(vsi, ICE_VSI_FLAG_INIT);
 
-During init, the PF replies to VERSION, GET_VF_RESOURCES and the
-extended caps are read by polling. iavf_poll_virtchnl_msg() is called
-from iavf_verify_api_ver(), iavf_get_vf_config() and extended caps
-receivers such as iavf_get_vf_ptp_caps():
+ice_vf_rebuild_vsi()
+	if (ice_vsi_rebuild(vsi, ICE_VSI_FLAG_INIT)) {
 
-iavf_poll_virtchnl_msg() {
-    ...
-	while (1) {
-		status = iavf_clean_arq_element(hw, event, NULL);
-		...
-		if (op_to_poll == received_op)
-			break;
-	}
-    ...
-}
+The ADQ rebuild does the same. So rss_table_size and rss_lut_type go back
+to their defaults on PF, core and global resets. vsi->rss_lut_user is a
+devm buffer, so it survives the rebuild.
 
-That loop never calls iavf_virtchnl_completion().
+Suppose a devlink change had shrunk the LUT. With the larger restored
+rss_table_size, ice_vsi_cfg_rss_lut_key(), ice_vsi_manage_rss_lut() and
+ice_set_rxfh() would access rss_lut_user past its end.
 
-iavf_virtchnl_completion() is called from iavf_adminq_task() and from
-iavf_poll_virtchnl_response(), and the latter is only used for MAC
-changes. iavf_adminq_task() is queued by iavf_msix_aq(), which needs the
-misc IRQ. iavf_watchdog_task() also queues it, but only when
-state >= __IAVF_DOWN.
+Later patches in the series handle this. ice_vsi_cfg_def() frees
+rss_lut_user when the size changes. Also, "ice: represent RSS LUTs as
+devlink resources" notes that the PF LUT is given back after each reset.
 
-The misc IRQ is requested in iavf_init_config_adapter() just before the
-state moves to __IAVF_DOWN. Every path back to an init state frees it
-first: err_mem, the register_netdevice() failure in iavf_finish_config(),
-and iavf_disable_vf().
-
-If that's right, the only reset that runs is the one in the
-__IAVF_COMM_FAILED branch of iavf_watchdog_step(). Every
-__IAVF_INIT_FAILED visit still increments the counter:
-
-iavf_watchdog_step() {
-    ...
-	case __IAVF_INIT_FAILED:
-		...
-		if (++adapter->aq_wait_count > IAVF_AQ_MAX_ERR) {
-			dev_err(&adapter->pdev->dev,
-				"Failed to communicate with PF; waiting before retry\n");
-			adapter->flags |= IAVF_FLAG_PF_COMMS_FAILED;
-			iavf_shutdown_adminq(hw);
-			return 5000;
-		}
-    ...
-}
-
-These visits include normal "reply not here yet" retries:
-
-- iavf_init_version_check() or iavf_init_get_resources() gets -EALREADY,
-  resends, and takes goto err.
-- An extended caps RECV step retries.
-- iavf_parse_vf_resource_msg() returns -EAGAIN.
-
-A successful init step doesn't clear the counter.
-
-The early-state restart in iavf_reset_step() doesn't clear it either:
-
-continue_reset:
-	/* If we are still early in the state machine, just restart. */
-	if (adapter->state <= __IAVF_INIT_FAILED) {
-		iavf_shutdown_adminq(hw);
-		iavf_change_state(adapter, __IAVF_STARTUP);
-		iavf_startup(adapter);
-		...
-		return;
-	}
-
-So the count carries over across init restarts caused by PF resets.
-
-Once the total passes IAVF_AQ_MAX_ERR, would the next wait still
-set IAVF_FLAG_PF_COMMS_FAILED, shut down the adminq and restart init
-after 5 seconds, even though the PF answered every request?
-
-The rest of the series makes this more likely. The VF is reset to grant
-queues, and it waits for them in __IAVF_INIT_FAILED. The same two reset
-sites are still the only ones at the end of the series.
-
-Should aq_wait_count also be cleared when an init step gets its reply,
-and in the iavf_reset_step() early restart? If not, could the commit
-message drop the claim about resetting on PF replies during init and
-counting only consecutive failures?
-
->  	if (v_retval) {
->  		switch (v_opcode) {
->  		case VIRTCHNL_OP_ADD_VLAN:
+Could the commit message here say that the LUT is kept only across
+ICE_VSI_FLAG_NO_INIT rebuilds?
 
 [ ... ]
 
-> @@ -2486,19 +2547,64 @@ int iavf_parse_vf_resource_msg(struct iavf_adapter *adapter)
+> @@ -2426,7 +2477,8 @@ static int ice_vsi_cfg_def(struct ice_vsi *vsi)
+>  	ice_vsi_set_tc_cfg(vsi);
 >  
->  		return -EAGAIN;
->  	}
-> +	/* PF could cut our queues on reset, e.g. when RSS LUT got smaller */
-> +	if (adapter->state != __IAVF_INIT_GET_RESOURCES &&
-> +	    adapter->num_active_queues > adapter->vsi_res->num_queue_pairs) {
-> +		adapter->flags |= IAVF_FLAG_REINIT_MSIX_NEEDED;
-> +		adapter->num_req_queues = adapter->vsi_res->num_queue_pairs;
-> +		iavf_schedule_reset(adapter, IAVF_FLAG_RESET_NEEDED);
-> +
-> +		return -EAGAIN;
-> +	}
->  	adapter->num_req_queues = 0;
->  	adapter->vsi.id = adapter->vsi_res->vsi_id;
+>  	/* create the VSI */
+> -	ret = ice_vsi_init(vsi, vsi->flags);
+> +	scoped_guard(mutex, &pf->rss_lut_lock)
+> +		ret = ice_vsi_init(vsi, vsi->flags);
+
+[Severity: Low]
+ice_vsi_init() fills the Q_OPT section through ice_set_rss_vsi_ctx(),
+which still picks the LUT selector from vsi->type:
+
+ice_set_rss_vsi_ctx() {
+	switch (vsi->type) {
+	case ICE_VSI_CHNL:
+	case ICE_VSI_PF:
+		lut_type = ICE_AQ_VSI_Q_OPT_RSS_LUT_PF;
+	...
+}
+
+Once rss_lut_type can change at runtime, would a rebuild point the
+hardware at a different LUT than the one ice_set_rss_lut() programs from
+vsi->rss_lut_type?
+
+Nothing breaks in this patch, because rss_lut_type always matches the
+vsi->type default. Later in the series, "ice: add Global RSS LUT alloc
+and free, set LUT type in VSI ctx" switches this to rss_lut_type and
+global_lut_id.
+
+>  	if (ret)
+>  		goto unroll_get_qs;
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_switch.c b/drivers/net/ethernet/intel/ice/ice_switch.c
+> index d873eda9af826..70eed3bcc404b 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_switch.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_switch.c
+
+[ ... ]
+
+> @@ -1850,9 +1852,10 @@ ice_cfg_rdma_fltr(struct ice_hw *hw, u16 vsi_handle, bool enable)
+>  	if (!ctx)
+>  		return -ENOMEM;
 >  
->  	adapter->vsi.back = adapter;
->  	adapter->vsi.base_vector = 1;
->  	vsi->netdev = adapter->netdev;
->  	vsi->qs_handle = adapter->vsi_res->qset_handle;
->  	if (adapter->vf_res->vf_cap_flags & VIRTCHNL_VF_OFFLOAD_RSS_PF) {
-> -		adapter->rss_key_size = adapter->vf_res->rss_key_size;
-> -		adapter->rss_lut_size = adapter->vf_res->rss_lut_size;
-> +		key_size = adapter->vf_res->rss_key_size;
-> +		lut_size = adapter->vf_res->rss_lut_size;
-> +	} else {
-> +		key_size = IAVF_HKEY_ARRAY_SIZE;
-> +		lut_size = IAVF_HLUT_ARRAY_SIZE;
-> +	}
-> +
-> +	if ((adapter->rss_key && adapter->rss_key_size != key_size) ||
-> +	    (adapter->rss_lut && adapter->rss_lut_size != lut_size)) {
-> +		u8 *rss_key, *rss_lut;
-> +
-> +		rss_key = kzalloc(key_size, GFP_KERNEL);
-> +		rss_lut = kzalloc(lut_size, GFP_KERNEL);
-> +		if (!rss_lut || !rss_key ||
-> +		    iavf_rss_lut_resize(adapter, rss_lut, lut_size)) {
-> +			kfree(rss_key);
-> +			kfree(rss_lut);
-> +			/* old buffers and sizes are kept, retry via reset */
-> +			iavf_schedule_reset(adapter, IAVF_FLAG_RESET_NEEDED);
-> +			return -ENOMEM;
-> +		}
-> +
-> +		if (adapter->rss_key_size == key_size)
-> +			memcpy(rss_key, adapter->rss_key, key_size);
-> +		else
-> +			netdev_rss_key_fill(rss_key, key_size);
-> +
-> +		kfree(adapter->rss_key);
-> +		kfree(adapter->rss_lut);
-> +		adapter->rss_key = rss_key;
-> +		adapter->rss_lut = rss_lut;
-> +		adapter->rss_key_size = key_size;
-> +		adapter->rss_lut_size = lut_size;
-> +		/* no queues yet on init, iavf_init_config_adapter() sets RSS */
-> +		if (RSS_AQ(adapter))
-> +			adapter->aq_required |= IAVF_FLAG_AQ_CONFIGURE_RSS;
-> +		else if (adapter->state != __IAVF_INIT_GET_RESOURCES)
-> +			iavf_init_rss(adapter);
->  	} else {
-> -		adapter->rss_key_size = IAVF_HKEY_ARRAY_SIZE;
-> -		adapter->rss_lut_size = IAVF_HLUT_ARRAY_SIZE;
-> +		adapter->rss_key_size = key_size;
-> +		adapter->rss_lut_size = lut_size;
->  	}
->  
->  	return 0;
+> -	ctx->info.q_opt_rss = cached_ctx->info.q_opt_rss;
+> -	ctx->info.q_opt_tc = cached_ctx->info.q_opt_tc;
+> -	ctx->info.q_opt_flags = cached_ctx->info.q_opt_flags;
+> +	/* not from the cached ctx, that misses later RSS changes */
+> +	ctx->info.q_opt_rss = info->q_opt_rss;
+> +	ctx->info.q_opt_tc = info->q_opt_tc;
+> +	ctx->info.q_opt_flags = info->q_opt_flags;
 
-[Severity: Medium]
-When the PF reports a new key or LUT size, this branch allocates fresh
-zeroed rss_key and rss_lut buffers. On an RSS_AQ VF it then only sets
-IAVF_FLAG_AQ_CONFIGURE_RSS.
+[Severity: Low]
+This looks like a fix for a user-visible bug in its own right.
+ice_set_rss_hfunc() updates only vsi->info.q_opt_rss, and ice_update_vsi()
+never refreshes the cached hw->vsi_ctx[] copy. So loading irdma after
+setting symmetric-xor with ethtool -X reverts the hardware to plain
+Toeplitz, while ethtool still reports symmetric-xor.
 
-Does anything act on that flag? As far as I can tell,
-iavf_process_aq_command() only clears it:
+Could this be split out into its own patch with a tag like:
 
-	if (adapter->aq_required & IAVF_FLAG_AQ_CONFIGURE_RSS) {
-		/* This message goes straight to the firmware, not the
-		 * PF, so we don't have to set current_op as we will
-		 * not get a response through the ARQ.
-		 */
-		adapter->aq_required &= ~IAVF_FLAG_AQ_CONFIGURE_RSS;
-		return 0;
-	}
+Fixes: 352e9bf23813 ("ice: enable symmetric-xor RSS for Toeplitz hash function")
 
-There is no iavf_init_rss() call there, so neither iavf_fill_rss_lut()
-nor iavf_config_rss_aq() runs after the resize.
+so it can go to net and stable without the new mutex and LUT capping
+changes?
 
-If that's right, the user LUT is not kept when there is no user LUT,
-or when iavf_rss_lut_resize() could not fold it. In that case
-adapter->rss_lut stays the zeroed buffer. iavf_get_rxfh() would then
-report every entry as queue 0, and the new key and LUT would never be
-written to the device.
-
-The lost notification has the same problem. On a resize failure,
-iavf_rss_lut_resize() calls iavf_rss_lut_lost(), which queues
-iavf_finish_config(). On a reset the state is already >= __IAVF_DOWN,
-so ethtool_rxfh_indir_lost() can fire while rss_lut is still all
-zeros, before anything refills it.
-
-The v8 notes say "queue RSS_AQ reconfiguration while another virtchnl
-operation runs", so this branch seems to rely on the flag doing the
-reconfiguration. iavf_init_config_adapter() depends on the flag in the
-same way.
-
-Should IAVF_FLAG_AQ_CONFIGURE_RSS handling in iavf_process_aq_command()
-call iavf_init_rss() again? Or should this branch fill the LUT itself
-before queuing the flag?
-
-A smaller question about the order of the checks. iavf_config_rss()
-prefers RSS_PF over RSS_AQ, and the comment above RSS_PF() in iavf.h
-says the same. Here RSS_AQ is tested first, so a PF that advertises
-both would take the AQ branch instead of calling iavf_init_rss(). Is
-that intended?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211215053.87951-1-przemyslaw.kitszel%40intel.com
