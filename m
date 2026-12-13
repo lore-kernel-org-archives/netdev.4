@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190989;
-	b=gAp3vOdeEH1VESaqzDqBCP/O4YCJtvpTQoEYYOWfXqnE8vWMEISLXuSdqzZUE6+1Da96
-	 I1rjt9YLI2/L0ReOUq4GfbLEf9Z2lvVPkRo3+kNI3K9aN8A2GMsoKNqT2ygTbfu8/icrp
-	 hWrdnCzq31aL4PN8ABoIJZuDpZ7/QBfNXn0pa9K4qse0bCn/NUj9lsFOj8HPxNbiLyEN3
-	 3k0HL9X32hK2hajAlY3wEOeKm/wdB1S/wDL6naK56/h4DpAuNSoWxiMoaKqaz9pG0mYs/
-	 4Dd+9q0joFi//5XHQ9x6x4kMhK8iUJBpELMLxgMg8fBURmI0vmDAuXQKYdFbwo/xH4g==
+	t=1797190990;
+	b=Krm9MliFFyV1NMgX1JzP0oJDOnl++ZQovR3nusWhD/YK0j6dR6b+5bnYYePYl/jhUMDh
+	 EGqP4NsQgOdleu9ISueZfWrqDb1i/++oY5J4xhYsGrcSPSNuKNdxXQ1VsFsymrtl35vPG
+	 +gwyMHCGk8cQWcR3ZaWKGADmyQXjJHWJrqrmL/zVbaPou1Eu8ccl29BlHx6LWtddvO5MO
+	 Jb2uTzXQa0prH8SYwxhoCZkpgkU26Va/i4Bf6NwZgflYhZlWKHdeNh3DGMWJcmO1+0Z0N
+	 eAIWpa9zY/hlYUQrFUlV+QAN1ZELjeHvBDbAm+1Zk+zJXaD4+xvu/lNCMrHq1i37Sug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797190990;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w0y1cZfWoLNCSjEXrCCJ3luM4AxUY9LpxD3jTQIGoPI=;
-	b=YGYoZq7kdGRLU5xKOnKsNmkwpQqkJuFcwAQJ693KhB62NqOeh33fgIA4uePDR/lQ9osi
-	 tPcBL67uK5luGxa2IR5wc9UcFbdbhgI3z2L/0RutPZfQE+Pon68/O0wOaRf1S0K62o1wq
-	 OlfoTBhWxfs6DXUhuTBerpyTrxFEy3qvYhmfB29oiXQtzXHufnavZ8kVYlB+BuMkLGtB0
-	 XO9hVfbnL6u92FSvUMaqlxbJBIklYhCUjwY+eH3pBfTlsz/HXbkyk4u5ZGFo9RBupKBpE
-	 ingcgnMa6wC4PhCqPbhETWurYII9aUyzfJavHE+D9jeuJm/p5PYx1DmAZglIxQvGWYg==
+	bh=TURs0pbwX+fXwDaDzV7dTxLStoyRQLk86RRUyerQMT8=;
+	b=pN27v+Z7WRS/J5LBnQqJFDU72s0oCqNna6FX5YRJA90WOp+nRwXZZb4cYx4cwI5gNevI
+	 Wr3MSh7AsHy0e+Iq926wvIp/2ERLhUSwPfDyq222luCWyGCHqv778/4eUT0pPCWjFZV9U
+	 L+aKeYRD5HDbaLJROsOq5FK9NN/MP/3CwV/Z6o9aZXagimZD3HeQskiqXAHDoSUgK/5u2
+	 AHEVgwD7g4qxe8ACkbb5TvJNzJJ1LFCoDB2DeLVdTMde/Oibt7Ox1F5GNrQHAx1iGVVyz
+	 rQr/M8g7O4c76Z0BSHXnRIJs9TTTQe3Nb4iG5vmiQQAtjAEo4OJ2RDdAHRb2pIl6f0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7YfWCAH;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogGHPaLP;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37C9606A32D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 19:43:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37C9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E2D606A336
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 19:43:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E2D606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7YfWCAH
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso6887846eec.0
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 11:43:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogGHPaLP
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so5758248eec.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 11:43:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797190988; x=1797795788; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797190989; x=1797795789; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w0y1cZfWoLNCSjEXrCCJ3luM4AxUY9LpxD3jTQIGoPI=;
-        b=Q7YfWCAHN/S0CyIyW4fOzgMedUBOV3o3kVh8PueHOwz9tZg28i9TPoe/JFOBBFMhNJ
-         rVGjvx0IltpdCQTxS953xTNbJ8/zSW3x5PZGcz0euCiU9FJyr6lSxqVpFitJnI1eeUAm
-         0jZ03y9CLaxgx9OhXgjnad+nQO/OlHv2UgpCssht4zwf7LXipfGEWCZvH3V9YDbqOzX1
-         bU9dggE4nIq0uhEHp5I9AXmJuM8dxi+F9kDJzLQ4tBi1rZHXeBrEXmdW4S6ewfgbDad9
-         igRgEU7Wmj65b5CGuphgQTp2dqhjb+RHa4jt7GmMedeKNYB2Hf62tLrPf6kIaQ06ucl4
-         Y3Cw==
+        bh=TURs0pbwX+fXwDaDzV7dTxLStoyRQLk86RRUyerQMT8=;
+        b=ogGHPaLP9w5nt3FAPJf4famDVj8AmqNyYMohNXLWU3xVcs3h8u17VrEnsyH+/rdPRj
+         Mq6qYz5EVe2UvnNY9KRJZIYI2IzJ4ZojRdieU6LefEgsuChz6cX4yYx/auwiMtNH1tpU
+         97tney5iYmLyEC0bcheBFayWorIR40emovg5+xcSqPZYeKj7pA+VP/jXPUdBOLsRO6Lf
+         Jty2+zoqKupi/WR6P7nQaf1kHA40dRpPeVEcpLE+J8VdJ9iYud9z3bc5ygalDemPf1DW
+         qHb81gLPYmE+0CTvyf3e1SjTmwRJsMe+1bnjFT4dCdpXZ/evpf7WxhwO7+AAQU5nWRfL
+         gb3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797190988; x=1797795788;
+        d=1e100.net; s=20260707; t=1797190989; x=1797795789;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w0y1cZfWoLNCSjEXrCCJ3luM4AxUY9LpxD3jTQIGoPI=;
-        b=l+6W4lDuFm01WVNWzwuAYoPTciqomGe6hH8ppIMarSjn0YOYOJjQY8C5W8JXej43xL
-         gB7qzn21T6n8X5lDrcx9YYDvEFFGuCcrNeOTMzcw9gfzbz3h5Kd9Vdx8MREpUubL8VJP
-         jAgVpwnKW4zlKmkRKb2lBTYbPxU0cNj3wGDWbcfmBpQJKxzGxH0anR524q46jlQS2VUY
-         gBK3XfSnE0wRkywGc/lVlRFH129o//VDYEJLJC944hH6y20jjR46CDT2EA7qh/ibymxG
-         97t0XQGSz6tr5HWMlZKcCDmtQ+wMbbpp/EClvjE/bVPP473vHQq8Dg5zvyIHKjZVpWMy
-         Pxow==
-X-Forwarded-Encrypted: i=1; AL+hErGPBvXRwi5IR/89f/NJ4pA4Dq1yNpmtVipqYMg6hqLFcyaBO1zvA37dVxb4Mryj0ZgGXwQ7thA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoJFZNlgCK6O0f8JbHKTZviv4tG81c7NbmXyLMPuiDtRXPndCS
-	qoZe8iC0cdOe+3OpTHEVfaDi7aMolonZcFCiEhQ7Qhf1qOjQML0dbqrf
-X-Gm-Gg: AZFdTZdbPN560D8CWWPd8T0LneGKYq0GrajkpBljzLWXDYJl2oRdEHIqVjMug/JQ8DK
-	kPQ7rnXt21yYIGWvHp2XdKZBo7T1M7qPsAAfVpYTAxuLOBU1z4MXN4vWrk12IPeVzwN4X+NehzW
-	d3lwdR953xIILTPELmFjLaHwctnq442sCdUBRa2uDBorX9JLDJ5WnObBW3cMKM8OZ0zzUKjW+eb
-	3NkL0+R9Srkp9uHljt+09tedPrS3NH4ofCn+IUQFcdWp4n0aXOUnKTNEqwoj4WNlmRPepbd2Es5
-	nYUnDd2jQewhS92sw9Oxc08vtzCegboqdTJWd7Ac1uHC30lfDwulhiYR2MV5YLr5jY5fqvHm40y
-	zZGKcv4eZFl6uVI5c3szRvV4CZuyBCM9XIOHR6fGuF3P5kqvKQ+j0tA6I/CrZNbIyR1IU710ngT
-	b05ndsmgTg8BXcaIY8CPy4JaXh3xcy2uv9G9kJmSUmLBlk/5Mkpdk+k/uJH6vtSTKeWKpBBy+V1
-	ulQs5/O074sIHAKizcavpGw6J8Nz4iJ5xtYdxpTd/Q+j2cC92/WeO3eCoBe/INQfw69PKJvEcwh
-	zRi9HQB8UIu4YNCm3eh6UfvEV/DmiJPqRMKeOa64lZ1ScaS4HweijdH6+DkGmjtrMo2GFmkD1gD
-	iSeABojPexFLWwEfRHEpmAw==
-X-Received: by 2002:a05:7301:9c95:b0:386:abe8:32b0 with SMTP id 5a478bee46e88-389fc90a02amr4799619eec.8.1797190987866;
-        Sun, 13 Dec 2026 11:43:07 -0800 (PST)
+        bh=TURs0pbwX+fXwDaDzV7dTxLStoyRQLk86RRUyerQMT8=;
+        b=J0ky8IRQUzLjwFFoqA22whUl2v6akW3VeKA2seSsLvmtkKElhFPVfovi9XlI8gIP3v
+         LvXnmSxQ3ysjpSkT6YkZ5HDmPwotHr6xXZ2sXCIdyBeAXC6NAysQh/byoGYk5dK4Vz61
+         /cV35FPKdHcEa7cD94geS174PNYCuSs2EQTrN3NBqm7LQrO4/7ZuNZJWkEF5jrxrAUEw
+         tY3XZTViGFbQ5mQ4WENJcprE5YVmoEaB0vNqZvc8dpnhoMAyI2ysSGdMKTo2VI+LLSOi
+         +tV8Sp/uuaVgIwN70Z7w26jgfrrUng1iz1GkGPQ9vQ016J7udK0IolECOuSPeXiRjzYP
+         N8Cg==
+X-Forwarded-Encrypted: i=1; AL+hErHqxh6CJ6PwuTidyxzKE1IwMZN7B1kr4lBwpYpsBceayyy/rfULdhpnQiFEs4IN55nPYst4M3Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdMEed+yNKst35GwmFykKsnploMv0LG5EkTe0GCyP0UZ1xJdre
+	CvipHbnrnt9YqdH8u1SX37iYzJ/nFs3bAiAUd0k0WPnrtHCUc0E2Gu6E
+X-Gm-Gg: AZFdTZfRLYEjRW+W4XLvavHA5aBlDFQR57Cgfaze51X+K5Y2GI57OW2hzSpoW006bfx
+	hmqYPFyw9r/hfzLbB6AOZ7/2DBPu4X0pbgQnHtFoOmR40kSmqIuqRk486caqfuzcc1X89rqS0c0
+	EFOORZTrrwYR3Vc0KARV/xbeD2LOLqme5LavP95ju89k3QqGh2c1YPOIy6MnCvqogOgH3wkHnEN
+	WGMBfBbWHlljWZfeyJuJ0DcRRfL3Y+BGjhFgJQRUlBlB2GzyjRe70k2O/qeJYNBj4pLQvSxBxiD
+	2vxW5lS8kfVSnISFWvZjubXO5zfT0AhOVVNe8i++i4qJ9kGJF/nt2cGSjqO8nJZBWCtiQAYJATL
+	13kj297XaQfJyR4aL5dbCff/OXZhq+cI9q5WQqoCaJF4OZFkJHhu/dYrQ6OXccwlCynarO1xb3J
+	jwj0ukbJ8TwELxfwOKpnkLW32Ryq4dYy04CVPBQLzewqr0sUGWTgXzvl3dvUr3sViNXGrfGczEb
+	ONN8iGH8bCjlf1kniyM3xMNzQ4vnI0ZJIbaWJm7l58bbTWx39t7HKS4sF06DpU1KhotgrHoiEjp
+	HdAYi5hVymujPuVX0DpLPSggdWkMOg8RtkNX9wtn4ybQ3bVTRkDdGI+BjVZ2jOiPLLO2AslmeWi
+	2AjsnQEn91On3HDNbhyqgiA==
+X-Received: by 2002:a05:7300:7315:b0:381:c532:3d88 with SMTP id 5a478bee46e88-389fc95358emr6157190eec.23.1797190988988;
+        Sun, 13 Dec 2026 11:43:08 -0800 (PST)
 Received: from samniyama.tailbcd61.ts.net ([76.20.4.3])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aad68sm19839283eec.12.2026.12.13.11.43.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aad68sm19839283eec.12.2026.12.13.11.43.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:43:07 -0800 (PST)
+        Sun, 13 Dec 2026 11:43:08 -0800 (PST)
 From: Koral Ilgun <koralilgun@gmail.com>
 To: Vladimir Oltean <vladimir.oltean@nxp.com>,
 	UNGLinuxDriver@microchip.com,
@@ -91,9 +91,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	Ioana Ciornei <ioana.ciornei@nxp.com>,
 	netdev@vger.kernel.org,
 	Koral Ilgun <koral.ilgun@adtran.com>
-Subject: [PATCH net 4/6] net: mscc: ocelot: unoffload a LAG only for the ports that offload it
-Date: Sun, 13 Dec 2026 11:42:59 -0800
-Message-ID: <20261213194301.3216915-5-koralilgun@gmail.com>
+Subject: [PATCH net 5/6] net: mscc: ocelot: free the number of a bridge that no port uses
+Date: Sun, 13 Dec 2026 11:43:00 -0800
+Message-ID: <20261213194301.3216915-6-koralilgun@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261213194301.3216915-1-koralilgun@gmail.com>
 References: <20261213194301.3216915-1-koralilgun@gmail.com>
@@ -110,102 +110,77 @@ Content-Transfer-Encoding: 8bit
 
 From: Koral Ilgun <koral.ilgun@adtran.com>
 
-ocelot_netdevice_lag_prechangeupper() calls
-ocelot_netdevice_prechangeupper() with the LAG as the port and the
-lower port as the bridge port. The function takes the port first and
-the bridge port second, as ocelot_netdevice_lag_changeupper() passes
-them.
+ocelot_bridge_num_put() must free the number of a bridge when no ocelot
+port uses the bridge any more. It tests !ocelot_bridge_num_find(), but
+ocelot_bridge_num_find() returns -1 for a bridge with no ocelot port and
+the number of the bridge otherwise. So:
 
-So when an offloaded LAG of ocelot ports leaves a bridge,
-ocelot_netdevice_pre_bridge_leave() calls
-switchdev_bridge_port_unoffload() for the lower port, with the private
-data of the bond as ctx. The lower port is not a bridge port, so
-br_switchdev_blocking_event() ignores the event, and
-br_switchdev_port_unoffload() does not run for the LAG:
+- When the last ocelot port leaves a bridge, the number of the bridge
+  stays set. Once all bits below num_phys_ports are set,
+  find_first_zero_bit() in ocelot_bridge_num_get() returns
+  num_phys_ports, and each later bridge gets that same number.
+- When a port leaves bridge number 0 and another ocelot port stays in
+  it, the function clears bit 0, and the next new bridge also gets
+  number 0.
 
-- nbp_switchdev_del() does not run, and del_nbp() deletes the bridge
-  port of the LAG with its offload_count and its hwdom. If no other port
-  of the bridge has that hwdom, the hwdom stays busy until the bridge is
-  deleted. After BR_HWDOM_MAX - 1 such leaks, nbp_switchdev_hwdom_set()
-  returns -EBUSY for a port that needs a new hwdom.
-- nbp_switchdev_unsync_objs() does not run. A VLAN of the bridge itself
-  that the LAG is not a member of stays in the VLAN table for the ports
-  that left. A permanent MDB entry of a VLAN-unaware bridge stays in the
-  MAC table, because its deferred deletion reaches ocelot after
-  ocelot_port_bridge_leave() and ocelot_port_mdb_del() then looks for it
-  in another VLAN.
+The ports under a VLAN-unaware bridge use the pvid
+VLAN_N_VID - bridge_num - 1, from ocelot_vlan_unaware_pvid(). Two
+VLAN-unaware bridges with the same number share that VID, so the FDB
+isolation of the commit in the Fixes tag fails between them. For a
+frame in one bridge to an address that the other bridge learned, the
+MAC table gives a port of the other bridge as the destination. The
+forwarding mask of the ingress port does not include that port, so the
+switch does not forward the frame.
 
-Pass the lower port as the port and the LAG as the bridge port.
+Test for a negative number, as ocelot_bridge_num_get() does.
 
-ocelot_netdevice_pre_lag_leave() also unoffloads the LAG for a port
-that did not offload it. When the TX type of a LAG is not hash, the
-port stays in the LAG in software and its bond stays NULL. It does not
-offload the LAG when it joins a LAG that is a bridge port, or when the
-LAG joins a bridge. When such a port leaves a LAG that is a bridge
-port, the unoffload hits WARN_ON(!p->offload_count) in
-nbp_switchdev_del() if no other port offloaded the LAG. If a port of
-another driver offloaded it, ocelot removes the count of that offload.
-The count can then reach 0 while the other driver still offloads the
-LAG, and the unoffload of that driver hits the same WARN_ON(). Unoffload
-the LAG only if the bond of the port is the LAG that it leaves.
+This needs three earlier patches, because each one stops a bridge leave
+of a port that did not join the bridge:
 
-The test needs the new argument order. With the old order,
-ocelot_netdevice_pre_lag_leave() gets the LAG as the port when the LAG
-leaves an outer LAG, and the test would read the private data of the
-bond or team as an ocelot port. With the new order it gets the lower
-port, whose bond is the inner LAG, so the test also stops the unoffload
-of the outer LAG for a port that did not offload it.
+- "net: mscc: ocelot: skip the lowers of a LAG that do not offload
+  it". Without it, an ocelot port after a lower of another driver does
+  not join the bridge with the LAG, but leaves the bridge when it leaves
+  the LAG.
+- "net: mscc: ocelot: walk all ports of a bridged LAG and pass on
+  errors". Without it, only the first ocelot port of a LAG joins the
+  bridge when the LAG joins it, and no port after an ocelot port with
+  another bond joins, but each port leaves the bridge when it leaves the
+  LAG.
+- "net: mscc: ocelot: leave the bridge of a LAG only for a port that
+  offloads it". Without it, a port in a LAG with a TX type that is not
+  hash, or a port whose bond is another LAG, leaves the bridge when it
+  leaves the LAG.
 
-This needs "net: mscc: ocelot: skip the lowers of a LAG that do not
-offload it". Without it, the loop can skip an ocelot port at the join
-and reach it at the leave: a LAG of a foreign port and an ocelot port,
-in that order, joins a bridge, and the ocelot port does not offload the
-LAG. When the foreign port then leaves the LAG and the LAG leaves the
-bridge, the ocelot port unoffloads the LAG and hits
-WARN_ON(!p->offload_count) in nbp_switchdev_del().
-
-It also needs "net: mscc: ocelot: walk all ports of a bridged LAG and
-pass on errors". Without it, a LAG of two ocelot ports gets one offload
-when it joins a bridge, and the leave would then unoffload it twice and
-hit the same WARN_ON().
+In each case, ocelot_bridge_num_put() gets a number that
+ocelot_bridge_num_get() never gave the port for that bridge: 0 or -1,
+or in a nested LAG the number of another bridge. If no ocelot port uses
+the bridge, this patch then clears that bit, which another bridge can
+use, or calls clear_bit(-1).
 
 Found by reading the source with Claude Code. Not triggered and not
 reproduced. Compiled only (x86_64, W=1, sparse); no ocelot hardware.
 Claude Code wrote the change and this changelog under my direction;
 I reviewed both.
 
-Fixes: 2f5dc00f7a3e ("net: bridge: switchdev: let drivers inform which bridge ports are offloaded")
+Fixes: 54c319846086 ("net: mscc: ocelot: enforce FDB isolation when VLAN-unaware")
 Signed-off-by: Koral Ilgun <koral.ilgun@adtran.com>
 ---
- drivers/net/ethernet/mscc/ocelot_net.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mscc/ocelot_net.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/mscc/ocelot_net.c b/drivers/net/ethernet/mscc/ocelot_net.c
-index e681a37ec9e5..0b5ee33011fe 100644
+index 0b5ee33011fe..26290b0745c9 100644
 --- a/drivers/net/ethernet/mscc/ocelot_net.c
 +++ b/drivers/net/ethernet/mscc/ocelot_net.c
-@@ -1485,8 +1485,12 @@ static int ocelot_netdevice_lag_join(struct net_device *dev,
- static void ocelot_netdevice_pre_lag_leave(struct net_device *dev,
- 					   struct net_device *bond)
- {
-+	struct ocelot_port_private *priv = netdev_priv(dev);
- 	struct net_device *bridge_dev;
+@@ -1373,7 +1373,7 @@ static void ocelot_bridge_num_put(struct ocelot *ocelot,
+ 	/* Check if the bridge is still in use, otherwise it is time
+ 	 * to clean it up so we can reuse this bridge_num later.
+ 	 */
+-	if (!ocelot_bridge_num_find(ocelot, bridge_dev))
++	if (ocelot_bridge_num_find(ocelot, bridge_dev) < 0)
+ 		clear_bit(bridge_num, &ocelot->bridges);
+ }
  
-+	if (priv->port.bond != bond)
-+		return;
-+
- 	bridge_dev = netdev_master_upper_dev_get(bond);
- 	if (!bridge_dev || !netif_is_bridge_master(bridge_dev))
- 		return;
-@@ -1638,7 +1642,7 @@ ocelot_netdevice_lag_prechangeupper(struct net_device *dev,
- 		if (!ocelot_netdevice_offloads_lag(lower, dev))
- 			continue;
- 
--		err = ocelot_netdevice_prechangeupper(dev, lower, info);
-+		err = ocelot_netdevice_prechangeupper(lower, dev, info);
- 		if (err)
- 			return err;
- 	}
 -- 
 2.43.0
 
