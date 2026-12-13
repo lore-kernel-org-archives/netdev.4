@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135052;
-	b=GbO3DWxyzg3j2Tg9MzJI6Dyg9jyOBbcVZ9omxj7aScmXqyzhJtayTJCh6sdzOFoImc+k
-	 utSIbK4lLDezDiMWxBwlzzd9LcimpeS8/Hu7gYoadU503hrzXRsEWvCsQ1+uxjTqZNZHD
-	 e5/9abEw/NRwcqA/l7186bppRbtjZajBo9c/f53XYG/7MIzZBCSB3f849tyrnWlsgXiwp
-	 6OTvRPch4t5hhut+46NwcEbFLPj4OnoObfiadvshpvwoPR6J39cOQp7y0nb7iD8WgkUAK
-	 jVjY1uZIvdRX/h3clCw2I/Q/Fi8nNZYoCZdzbIUGlTIzH4SZUVAzi7IYCHz7YYITjzg==
+	t=1797135233;
+	b=ByLz2GHP8/h3w7LAQvUR6QFuOktOD/1ah6cXFx1SOmSokbB/fFXwYIvd3VIShpyvdh5A
+	 jWWfdN9SYGKeu4dsz839H/4HYKuJP7f1ShMg60uvebEHyW0jnbZMNkPx7R35kNn8WYbZX
+	 L0d7e6l6F/NrtkA5k6eTumc/q2FXv1zodonJhlMlIPZ9ASmEMQdp/pMq+QnSO5wm6p5Yw
+	 jiMfCF54WQX2D8seqBhiNxvNzS6tEtU+il9iB+OxNhiHDv2dZEB7dQsq8mxLy4QUd4AQH
+	 PgqKwWqF4HURP+UmkelFEDRmvcSIsRJ5WznqM+pIwtjQ6vlwKUtW4csvOSsiZUaWmWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=d2udkll5/2DNgPQ2yIAqDgCbB9fItkKE8CcLlhmXBiU=;
-	b=p0VEr9r+M0jfYU/QndHgymMGb+dC8VwQuafQez3mhFkkJFX+Pmu2D24mvZrJ55U577pv
-	 IXWq/FQoU6izd4UykNGZaGvDEKUyYoRxj8HU7T4o0/kPrWIT1Jutdvxb+kl5mIlxZF4DL
-	 GUnhI1Ms9VzLFfec06rPy3mUu16kHbvECrg353XI5AqugRkn9tgQbUIudfOj2ILnCplmW
-	 Dl27Ka4LTXe8up+XoLXiAdqj9kBco16YipMNYq7Rez25teNrZKW/8+pFsnHNHMrPRWm+v
-	 KsQ78eHYYIiaJmcWVJwa+7ZqM+AaVGaV3Xa1sXxe5SvA32hhAiR55ADhVoJCn3Che4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135233;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
+	b=OcHCyteEOHgKKbKjlzv8s16CcTqVCGeM4TmsLABEtjoqxJtakgz+yHwBTfuPtdHlv1rT
+	 ruR2lPUFBgub2QCc3YhKsPbusir0vfcjcToo/+5Tk2gcpz+wY+zm7g4uwjQJINNkO2QQ9
+	 hujxEyQf/81WsHGewzk+lKzklcmGYwbf2W/XyMrELEZWkUygeQXq2M7h1z2oA4nZa7ncP
+	 b+QAdPBPtA0H2L8US99E9ctqSkpepEdl4xi6g6V+WSQtckiRueu1pEcnJ97NNXWL+XV2F
+	 47sD27fG1KvL0cGcMidk3QkaKPQuRxFEJTq0gDtVwZ8lC3snFdib/VGPUJONTT8M/Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IKN525Np;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48785606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48785606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E414606A31D;
+	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IKN525Np
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92109408212so41772566d6.1
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:10:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797135051; x=1797739851; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=d2udkll5/2DNgPQ2yIAqDgCbB9fItkKE8CcLlhmXBiU=;
-        b=IKN525NprLPC9nnHhQwr0/gsUM+KwzG8kMsUBYNZJr0A5KcW1wqqf8QwEDgecZJgN/
-         Mn1O8gOb9Y8hzsvh6YwR1ZXONEThY/uX/z/yFM6AIyQaZm49cgOvF5ALVeChQrqgGu+0
-         1z3nF2TNgNNLaJoiMwztEAMhaYauxK9OEJbox/NuGR4UHMseoZl+85hUBSMHE9hnnx5g
-         bxLh5M++5YAL6/fUU3sHe8dkSzQAByzQCSxuWILbIuY4JQECth8/U8omotrHft2cZeJR
-         rEA5iq80OUWQjDeW2WbbmyujX0VIL25HzV0DNzScqu2RPzd2v80FWBi3A6gG3zU9jT/1
-         oxtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797135051; x=1797739851;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d2udkll5/2DNgPQ2yIAqDgCbB9fItkKE8CcLlhmXBiU=;
-        b=FvTEtJgfe+PcKyOiy2kQ9W0pdaoU0t2tK9qjpkYJWS5zjILERZDhXukIPPKCTaIUfY
-         J2vcYMRJYdNB9/1ysnteiBUgUd72X6WxG4hDdD8Zs7MuZOrxZDOnJC8paZ9nz3s215RU
-         y7e4Zqd7F3m2BMZWGWCf5ws69mYgn24BW+Mm3Zyhi1/nyxWz6PyiwbIP+kfJ9DkSRCMW
-         t6rmW3M0LzAqIxK2DmRET8PFFYqyVUds/iFZytig8cs3p7CDLxUvVIgFvbhHIi2yu3my
-         FXeEftBB7cnMI0ABrUN5Kjk03PT6pT4vwCjb3HMTW7hUXnITLdJ+dGjLFRV2yxKzjG06
-         fi+w==
-X-Forwarded-Encrypted: i=1; AL+hErGF5A/UvojJ7RQIox+C66CIpbGQfW1fIghVkiobrtmv2ABRWqFE1NcfzTDmRBYtdVPi8agA0+I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGM+53oKrm7OBgPGixgpKExcUhVyoSqt4YFsRByJ3SzhjbBImaw
-	6yhZVhhbnBx5gnHo5x7qdocrw3/qsNELY4tq85L7zHUPQPV0ueoRnJF+TuwDef/HQ+qWStCYMWz
-	G1HZdEEXJyw==
-X-Received: from qvbk17-n2.prod.google.com ([2002:a05:6214:61d1:20b0:920:f8f3:95db])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5991:b0:923:e3db:7ca
- with SMTP id 6a1803df08f44-923f5e6af0amr63169716d6.58.1797135050992; Sat, 12
- Dec 2026 20:10:50 -0800 (PST)
-Date: Sat, 12 Dec 2026 23:10:50 -0500
-In-Reply-To: <179657318220.3148.12465726452993772879@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AE9TbXim
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6561F01562;
+	Sun, 13 Dec 2026 04:13:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797135232;
+	bh=d2ChN5iQqivMoH3GH6tpki+fra/hGESNNQO3yyx2PkA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AE9TbXimp0bAM6D6HqrkNz8Eq6rwDt6DXDpNs0fIqy8vt7yY2E3vA9BsRpvgUCWc1
+	 xYS8xtSgfn/+06xmUWYtx09+hCmupWYE614XrXLgtRlyXVcKmKetj2Wf5kCXy4N9oA
+	 l+ijEo8B3s1vNxv+OT/dyDVnDjw7HpuC/hqmmwVF7Yc/Dv3Q6/QQZXAaBJ9+9gO8QY
+	 tfdcLP6gTzcKBnkw2THQd+t6QNVr8nWYkM17qsodcHChqFdFAOYt5uM/2bhrvV71ZJ
+	 d/QJe+HsiJXhC3+cPN0IZWb0iluzpzkc7smCRA29kJUXdGvwXxPhaP77zoIa+GeCp7
+	 tmsIglxaljRRg==
+Subject:
+ Re: [PATCH net] net: amd-xgbe: clear skb after freeing on RX error path
+From: netdev-bot+sashiko@kernel.org
+To: zihengw03@163.com
+Cc: Raju.Rangoju@amd.com, PrashanthKumar.K.R@amd.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 04:13:51 +0000
+Message-ID: <179713523164.3136.9337543110155201370@kernel.org>
+In-Reply-To: <20261212040149.44311-1-zihengw03@163.com>
+References: <20261212040149.44311-1-zihengw03@163.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,113 +62,164 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261205151201.2705110-3-julius@bairaktaris.de> <179657318220.3148.12465726452993772879@kernel.org>
-Message-ID: <willemb.1a14a45cb6fdc@google.com>
-Subject: Re: [PATCH net 2/2] net/sched: sch_cake: charge an SCTP GSO packet by
- its own segments
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, julius@bairaktaris.de
-Cc: toke@toke.dk, netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] net/sched: cake_overhead() returns 0 for GSO_BY_FRAGS with
->   NULL frag_list
->=20
-> --
->=20
-> > diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-> > --- a/net/sched/sch_cake.c
-> > +++ b/net/sched/sch_cake.c
-> > @@ -1426,6 +1426,20 @@ static u32 cake_overhead(struct cake_sched_data =
-*q, const struct sk_buff *skb)
-> >  	if (segs =3D=3D 1)
-> >  		return cake_calc_overhead(q, len, off);
-> > =20
-> > +	/* SCTP: each skb on the frag list is one packet, sent behind the
-> > +	 * headers of the head
-> > +	 */
-> > +	if (shinfo->gso_size =3D=3D GSO_BY_FRAGS) {
-> > +		const struct sk_buff *frag;
-> > +		u32 hdr =3D skb->len, adjlen =3D 0;
-> > +
-> > +		skb_walk_frags(skb, frag)
-> > +			hdr -=3D frag->len;
-> > +		skb_walk_frags(skb, frag)
-> > +			adjlen +=3D cake_calc_overhead(q, hdr + frag->len, off);
-> > +		return adjlen;
-> > +	}
-> > +
-> >  	/* borrowed from qdisc_pkt_len_segs_init() */
-> >  	if (!skb->encapsulation)
-> >  		hdr_len =3D skb_transport_offset(skb);
->=20
-> [Severity: Medium]
-> If this branch is entered with skb_shinfo(skb)->frag_list =3D=3D NULL,
-> both skb_walk_frags() loops run zero times and cake_overhead()
-> returns 0. Before this patch the function always went through
-> cake_calc_overhead(), so it could never return 0.
->=20
-> gso_size =3D=3D GSO_BY_FRAGS together with qdisc_pkt_segs() !=3D 1 does
-> not guarantee a frag list, though.
->=20
-> A cls_bpf program calling bpf_skb_pull_data(skb, skb->len), or
-> act_pedit through skb_ensure_writable(), ends up in
-> __pskb_pull_tail(). That pulls the frag_list skbs into the head and
-> clears frag_list, but leaves gso_size and the pkt_segs value cached
-> by qdisc_pkt_len_segs_init() alone. With no-split-gso on a device
-> that advertises NETIF_F_GSO_SCTP (veth, lo, ifb, ...), that skb
-> reaches cake_overhead() unsegmented.
->=20
-> xen-netback also accepts a guest-supplied gso.size of 0xffff on TCP
-> frames, which never have a frag list there. For header-only frames
-> gso_segs comes out as 0, so even the default split-gso path does not
-> catch it.
->=20
-> With adjusted_len =3D=3D 0:
->=20
-> - cake_advance_shaper() charges nothing to the tin, global and
->   failsafe shapers.
-> - cake_dequeue() takes nothing out of flow->deficit or
->   b->tin_deficit.
-> - The mpu, overhead and ATM/PTM handling in cake_calc_overhead(),
->   and the netlen and adjlen statistics, are skipped entirely.
->=20
-> Such packets are sent for free and their flow is never made to
-> yield.
->=20
-> Could this path be limited to skb_has_frag_list(skb), with anything
-> else charged as a single packet via cake_calc_overhead(q, len, off)?
-> Or do you see a better way to account for how such an skb will
-> actually go out? Either way, cake_overhead() should not be able to
-> return 0 here.
->=20
-> --=20
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261205151201.2705110-1-julius%40bairaktaris.de
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Please fix Patch 2/2 per Sashiko's Medium finding: handle
-!skb_has_frag_list(skb) inside the GSO_BY_FRAGS branch (returning
-cake_calc_overhead(q, skb->len, off) rather than 0, and guarding segs <=3D
-1) so linearized or xen-netback frames cannot bypass shaper accounting.
-Given v7.4-rc6, please also retarget v2 to [PATCH net-next v2] keeping
-the Fixes tags.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-pw-bot: cr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The `skb &&` term added to the state-save condition in
+  xgbe_rx_poll() (drivers/net/ethernet/amd/xgbe/xgbe-drv.c:2446) is not…
+- [Low] net: amd-xgbe: Fixes trailer cites 7d9ca345b508 instead of
+  23e4eef7cf56
+
+--
+
+net: amd-xgbe: clear skb after freeing on RX error path
+
+This patch fixes a double free in xgbe_rx_poll(). A freed skb could be
+saved into rdata->state.skb when an errored descriptor has CONTEXT_NEXT
+set and the NAPI budget runs out. The patch clears skb after
+dev_kfree_skb() on the error path and adds an skb check to the
+state-save condition.
+
+> diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> index 2d6d00e3689ba..8be58cff79a9b 100644
+> --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> @@ -2333,6 +2333,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+>  
+>  		if (error || packet->errors) {
+>  			dev_kfree_skb(skb);
+> +			skb = NULL;
+>  			goto next_packet;
+>  		}
+>  
+> @@ -2442,7 +2443,7 @@ static int xgbe_rx_poll(struct xgbe_channel *channel, int budget)
+>  	}
+>  
+>  	/* Check if we need to save state before leaving */
+> -	if (received && (!last || context_next)) {
+> +	if (received && skb && (!last || context_next)) {
+
+[Severity: Low]
+The Fixes tag looks like it points at the wrong commit.
+
+Commit 7d9ca345b508 ("amd-xgbe: Rework the Rx path SKB allocation")
+reworked xgbe_create_skb(). It also moved the incomplete and
+context_next initialization in front of the loop and dropped
+rdata->state.incomplete and rdata->state.context_next. It did not
+touch the if (error || packet->errors) block, and it did not add the
+state save after the loop.
+
+The parts that combine into this double free seem to come from
+23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support"). That commit
+added context_next for CDA and rdata->state_saved. It also added the
+post-loop block that stores skb into rdata->state.skb when the budget
+runs out in the middle of a frame.
+
+The error branch already freed skb without clearing it at that point.
+The drain check before it tested only error and not packet->errors.
+So a stale skb could be saved across polls starting with 23e4eef7cf56.
+
+Stable uses this tag to decide how far back to apply the fix. Could you
+check whether the trailer should be:
+
+Fixes: 23e4eef7cf56 ("amd-xgbe: Add hardware timestamp support")
+
+[Severity: Medium]
+Is the extra skb check needed here? The skb = NULL assignment in the
+error path already keeps the freed pointer from being saved.
+
+The save block stores error and len as well as the skb. On restore,
+xgbe_rx_poll() also skips the memset of ring->packet_data:
+
+	if (!received && rdata->state_saved) {
+		skb = rdata->state.skb;
+		error = rdata->state.error;
+		len = rdata->state.len;
+	} else {
+		memset(packet, 0, sizeof(*packet));
+		...
+
+The restored error value drives the drain loop:
+
+	/* Earlier error, just drain the remaining data */
+	if ((!last || context_next) && error)
+		goto read_again;
+
+With the new gate, no state is saved when skb is NULL in the middle of a
+frame. The next poll then runs the memset, clears error and len, and
+parses the rest of a frame that is being dropped as if it were a new
+frame.
+
+Take the scenario from the commit message. The LD descriptor has
+packet->errors and CDA=1, and the budget runs out. With only the
+skb = NULL change, {skb=NULL, error=0} would be saved. The next poll
+would restore without the memset, so LAST and packet->errors would stay
+set and the context descriptor would be consumed as part of the errored
+frame.
+
+With the skb check, nothing is saved. After the memset, xgbe_dev_read()
+handles the CTXT descriptor like this:
+
+	if (XGMAC_GET_BITS_LE(rdesc->desc3, RX_NORMAL_DESC3, CTXT)) {
+		/* Timestamp Context Descriptor */
+		xgbe_get_rx_tstamp(packet, rdesc);
+
+		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
+			       CONTEXT, 1);
+		XGMAC_SET_BITS(packet->attributes, RX_PACKET_ATTRIBUTES,
+			       CONTEXT_NEXT, 0);
+		return 0;
+
+LAST stays 0, so the descriptor is merged into the next frame through
+read_again. A normal descriptor never clears RX_TSTAMP.
+
+Could the next frame then be delivered with the dropped frame's hardware
+timestamp if it has no context descriptor of its own?
+
+Two other paths also leave skb NULL with error set.
+
+The first is when xgbe_create_skb() fails on the first descriptor of a
+multi-descriptor frame:
+
+	if (!skb) {
+		error = 1;
+		goto skip_data;
+	}
+
+If dev_read() then reaches a descriptor that hardware still owns, the
+loop breaks. Before this patch, {skb=NULL, error=1, len} was saved and
+the rest of the frame was drained.
+
+Now the continuation descriptors would be parsed as a new frame. That
+allocates another skb while memory is already short. The frame is then
+dropped only because the buf2_len > dma_len check trips at the LD, not
+by the intended drain.
+
+The second is the buf2_len > rdata->rx.buf.dma_len check. It can set
+error = 1 on a single-descriptor frame with CDA=1 before any skb exists.
+If the context descriptor is not ready yet, the drain state is lost in
+the same way.
+
+Saving state.skb = NULL looks safe. The restore path calls
+xgbe_create_skb() when skb is NULL, and dev_kfree_skb(NULL) does
+nothing.
+
+Would it be enough to drop this hunk and keep only the skb = NULL
+change?
+
+>  		rdata = XGBE_GET_DESC_DATA(ring, ring->cur);
+>  		rdata->state_saved = 1;
+>  		rdata->state.skb = skb;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212040149.44311-1-zihengw03%40163.com
