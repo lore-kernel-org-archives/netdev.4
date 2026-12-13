@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122106;
-	b=j8yr+dmTmJBQdf0d8CmsT3mFaqaA4ZM4UzbUChZppHpUqlBfgfjHPY3xGKSvqJy0Rl5c
-	 NXvL1CJ/Y88i9fj3eGBIuwIJaJd8dVIyCFzyK0cd9ym+RVQSWuo2Ooz6LrTBflt4MAuFB
-	 Zxma5pki5T2dQYq+mIxOrQvzqYXktp1sz/16XiKlJXXGjlSP4TCTqT0J9UtPQMvdspfHF
-	 zTfjuIxGrzJ2n4pSVJll4koQyLqZsaxSBRmR+rBkjqCq2SFzWv1nSH+mIlOZU3LJdHLte
-	 Jy6VWDQ2TB/MriZV6J2k/1s3wmb+K8BfV4+5Hn6G8JcbFadB9q3q6dT+yINeVf/6yQQ==
+	t=1797122109;
+	b=0AiK1jXiaY2EXSZdS0Q9Lb2OQvSlvXVgv7z7cheXCC3qQQ0ShXxq6CCJ+uoUICTW+aK0
+	 ZQSI5lYKD//b/vMOd4nUtpItzinqE5wvGzZwYdEcMhEj/abVa3el2ENi9Q7D5OV/6DyX3
+	 NNr74ayx1FdN9XfKb0+mOs2L4YRlIRSRNIUCnwXeOQdFtBPsB0V3ASpOvegfYuAkt1ZUU
+	 oN4ToVrEjt8Wf4+sl4x+QdE5Bn6Q/luqbP2SST26lLTLU1C/01Q3E5sQCzry9ei9JvTiv
+	 oaniblJNRw5jo10FJ7O7kZwGf9a+kgC7tyezNqhoBRnn0v8+/X5SlawysJDEM3q4RaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122109;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=LQaXtDSXiRTFttLaeYtrcYEyWUEQ/FjMsJXxN/2QwKU=;
-	b=wO2nLasx9d5JXRIs+mWyef3tLutI2ECXQhGx9e51V6YZk6NrS/D4Aj+E7fdY5tHwaHGr
-	 lCdztfVF+PuF8L9P/G2V2zMsAKl+gMODlZTa7gOttRDdtxqyJ5H2aXGstcsnUPgUJz5E4
-	 zuQlTgP89l7oG7IENboDMXJ/5oqKGogTNlRhhlIFuPIKv26Q2dLE/+S+mrjAhX3ciOBMG
-	 L3CfhdSi4gklIimth/Jdm/rHa7/0vTDsgI8ls8DvTz+KPdmUz310QlK2mKv1Te5WE4S7d
-	 OFLH6+1xlZfEs9qBI1TKoFztNd4yQwVCTPzTqU07SIPfvymZFlxtlbYUmELVIkBzfTA==
+	bh=IrGhOjwF2FZ2B5LOmxamWb9Vn9y399glYUAo3zV3PN4=;
+	b=PgP4wWjtjTjb07toBycTvj028ytwtdQyCMw0uJfGE2Ef6HyDZ/mAw96pSnXtwYkJv2jH
+	 1AGQZMtQbDXMyQiOJc/qV3pBU8KTJsdWSgXC4J4PHtfA00nOGEv0dysQFGtWDLF0yRJbB
+	 GNuRjU+myz79QkVjKoXVThshKRArHyihCiiaBfdAxxO7J7+Na3nC7UX5/fekhurZEQJst
+	 HR+aTp6MFrXWTMZDTQnSClFxdt23aPCCR2Dr+z6RE7npYOfCBmMA0PEQwDVimjFpE3Sx1
+	 eLk+6Lj8zyZXkPQvHxTcGi0E5X77mSIIrvyejXD5cfEjhPfaO4VaWg70t2fqQ9sWDAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCND518O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQ2QWmxl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9F7606A31A
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85095606A325
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:35:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCND518O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40C01F00936;
-	Sun, 13 Dec 2026 00:35:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQ2QWmxl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56BE1F00936;
+	Sun, 13 Dec 2026 00:35:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797122106;
-	bh=LQaXtDSXiRTFttLaeYtrcYEyWUEQ/FjMsJXxN/2QwKU=;
+	s=k20260515; t=1797122109;
+	bh=IrGhOjwF2FZ2B5LOmxamWb9Vn9y399glYUAo3zV3PN4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GCND518OD/3vvwTeoXfD4tHx2nO6ahLs8KqHQXwfjSZACIBBDrtRhWnhQvTaEeLbq
-	 4MMMpCZ20OXQ7e6wUf6CGTMs2VnpLEg9SEClKy4ajFnpxc1n1ghwF7AdVtIqY60EDo
-	 BPQ3zxoVmjiSWEvWPuHPr31DqfOY64LdUlC/VFlzEaJtdm4TrqPyIQAFcAKAeUNAZE
-	 bWNUkhjqzQfLqb5tYB8yTUE2l7+3DH8pgbLqw29/+gpxPoqBizC4Pte9IW0yynhzAb
-	 avv28qEm92/6ZGptEvIxcniKu+04bCf3IOcYEZAvW0v0I9onUStWJbwtPYPTMZV3GP
-	 KiBOq7FiWS6jQ==
+	b=TQ2QWmxlnl+BMNK4tTReq5DzKeRMwPIyL0jaF8imqayy5b7yEKJiCeXhRNlft4rRc
+	 8Bwc4MhcW0XqoGjXfl/4RqSjzZk6ANzWPGkSw/+0xPyXzqETzAfbaa0G4pBKwpT2iA
+	 PrCchIwpW6fQztMhJzKjZr+KB1+lBkYl9xrgg6wcKnPK4kJsFBudtJOy5QYcT0k6Pr
+	 6YU9wzkK1PFbD9XUnTLNA5q6tnvZwso4fjP6scPCA7Qix7+TrxDNbqxypzre7hOmFM
+	 650dEuqIwkg2IAZBYtMsfClxHdjeMN9cLCfmICpCPIPzALkU8AR4H2E5qDNJfjW9i3
+	 CgsqsW+SpLFVQ==
 From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 01:34:32 +0100
-Subject: [PATCH net-next v11 13/14] net: ethernet: cortina: Release partial
- RX frames on stop
+Date: Sun, 13 Dec 2026 01:34:33 +0100
+Subject: [PATCH net-next v11 14/14] net: ethernet: cortina: Scale Gemini RX
+ queues to system memory
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-gemini-ethernet-fixes-3-v11-13-ecc01681f695@kernel.org>
+Message-Id: <20261213-gemini-ethernet-fixes-3-v11-14-ecc01681f695@kernel.org>
 References: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
@@ -67,55 +67,71 @@ To: Hans Ulli Kroll <ulli.kroll@googlemail.com>,
 Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-A NAPI poll can retain a partially assembled frame across invocations. The
-stop path clears port->rx_skb without freeing the skb retained in
-napi->skb. If the interface is reopened, napi_get_frags() returns that
-stale skb. The next frame overwrites its fragment array from index zero
-while len and data_len still include the partial frame.
+The default RX queues contain 512 descriptors per port. The shared
+software free queue is sized at twice their combined capacity, requiring
+4 MiB of page fragments even on Gemini systems with only 32 or 64 MiB of
+RAM.
 
-This can lose page references belonging to the old fragments or pass an
-skb with inconsistent fragment accounting to GRO. If the interface is
-removed without reopening, NAPI teardown eventually frees the stale skb.
+Choose smaller default RX queues on memory-constrained systems. Use 256
+descriptors per port and a 2 MiB free queue with at most 64 MiB of RAM,
+and 128 descriptors per port with a 1 MiB free queue with at most 32 MiB.
+Keep the existing defaults on systems with more memory.
 
-Free a pending fragment skb after disabling NAPI and before clearing the
-saved RX state. Count the discarded frame as dropped under the RX
-statistics sequence counter. Use the irqsave update helpers because
-ndo_stop runs in preemptible process context while 32-bit statistics
-writers must not be preempted.
-
-The issue was found by inspecting the partial frame lifetime and statistics
-writer contexts. The series was tested on a D-Link DIR-685 with media
-playback and ksmbd transfers under ping load.
+This preserves the existing relationship between RX descriptor capacity
+and the free queue. Users can still override the defaults with ethtool.
 
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/ethernet/cortina/gemini.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/ethernet/cortina/gemini.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-index 4162570f8b39..12fa3e730189 100644
+index 12fa3e730189..59ca3abc2358 100644
 --- a/drivers/net/ethernet/cortina/gemini.c
 +++ b/drivers/net/ethernet/cortina/gemini.c
-@@ -2279,12 +2279,19 @@ static int gmac_open(struct net_device *netdev)
- static int gmac_stop(struct net_device *netdev)
+@@ -16,6 +16,7 @@
+ #include <linux/kernel.h>
+ #include <linux/bitmap.h>
+ #include <linux/init.h>
++#include <linux/mm.h>
+ #include <linux/module.h>
+ #include <linux/net.h>
+ #include <linux/platform_device.h>
+@@ -38,6 +39,7 @@
+ #include <linux/skbuff.h>
+ #include <linux/phy.h>
+ #include <linux/crc32.h>
++#include <linux/sizes.h>
+ #include <linux/ethtool.h>
+ #include <linux/tcp.h>
+ #include <linux/u64_stats_sync.h>
+@@ -510,6 +512,17 @@ static int gmac_pick_rx_max_len(unsigned int max_l3_len)
+ 	return -1;
+ }
+ 
++static unsigned int gmac_pick_rxq_order(void)
++{
++	if (totalram_pages() <= (SZ_32M >> PAGE_SHIFT))
++		return DEFAULT_GMAC_RXQ_ORDER - 2;
++
++	if (totalram_pages() <= (SZ_64M >> PAGE_SHIFT))
++		return DEFAULT_GMAC_RXQ_ORDER - 1;
++
++	return DEFAULT_GMAC_RXQ_ORDER;
++}
++
+ static int gmac_init(struct net_device *netdev)
  {
  	struct gemini_ethernet_port *port = netdev_priv(netdev);
-+	unsigned long flags;
+@@ -2934,7 +2947,7 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
+ 	port->geth = geth;
+ 	port->dev = dev;
+ 	port->msg_enable = netif_msg_init(debug, DEFAULT_MSG_ENABLE);
+-	port->rxq_order = DEFAULT_GMAC_RXQ_ORDER;
++	port->rxq_order = gmac_pick_rxq_order();
  
- 	hrtimer_cancel(&port->rx_coalesce_timer);
- 	netif_tx_stop_all_queues(netdev);
- 	gmac_disable_tx_rx(netdev);
- 	gmac_stop_dma(port);
- 	napi_disable(&port->napi);
-+	if (port->rx_skb) {
-+		napi_free_frags(&port->napi);
-+		flags = u64_stats_update_begin_irqsave(&port->rx_stats_syncp);
-+		port->stats.rx_dropped++;
-+		u64_stats_update_end_irqrestore(&port->rx_stats_syncp, flags);
-+	}
- 	port->rx_skb = NULL;
- 	port->rx_frag_nr = 0;
- 	port->rx_dropping = false;
+ 	/* DMA memory */
+ 	port->dma_base = devm_platform_get_and_ioremap_resource(pdev, 0, NULL);
 
 -- 
 2.56.1
