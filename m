@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122097;
-	b=B9W0uvuoNhbyzH5yrZGvP2dyMwa+hx7kxsiPT2wBmt7wYlbQs9IFORGBahoO3TBfXDh3
-	 oWHYRqvtzH9L3La9XQO9zSxJ0CsK6dPXa89EGwe+Y4xR7V1PYUVY0xyP/v78O7iL8PtGQ
-	 +bfEwUdbNjKfFlMuB4e5vUHHnRc2kQsluxXmz5XDQa/z+ba+LpaFfmTRWjya5SnRzjrAA
-	 iNMAg/xZiXBaiI4nOKSpMQ3MH1sX786pSyPENDSfZScb4UOHcs120qtYiS5mkvefLKMt/
-	 95NDmjDDgGWNUid2a3vRBgxEEWP+xYWKaLqepShOxRM0cHCaMgZc8nNrkVPuWviBCTw==
+	t=1797122100;
+	b=TjnMflhfb0DHNZlPsRjx+iyID0Ukcst2cdXbF0xXxuRyPDrxbdRzySpqyU7BlC9BPgU4
+	 LxkU1MZ9pqYZX7Ncyihn5gi+fLDhnhUW5cFg0AWW+mregqpDAoCFIxf95Ck4Fe8u1mTJc
+	 OeqoiZFRYSarKr4ROc5za5TRwOJGxJ7hzBAhPAldmmL0GtKr0S1jPTK2qe1z4CPga42AQ
+	 I4jdfiZ7go1cNr6yST+A3VQFcsGbUjVae1FRzyCdgtVZ+W7m/D4GHeSuUdiFhDdFLJFGx
+	 xY/SZbg6rpjtG6RrthJdE2nxyYX56la/z5xz3rXS1iKFhY0PgJENPge5ef0jkaPWitQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122100;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=NoXxckKNZKgCVPWCorBWv80RSX2W/7t9LXsvqpUgQsc=;
-	b=C66fJHWkzfm75GCJz+GjT9jf3IZYKTZISVOB8C0i3E62ci0zOPHeZsxDG2EdD8WiEvfz
-	 n1JeFX9DETorrNqkcyP/8w+3Swg9Ge7ylgy5HdCizYc+E34KxN3gIuOTiKznw+R5kurCR
-	 uz+kRasqMHnYXJE06uMH3vrOe8MouCNFtvyPEAtXjC/Tryu3ARJSLCryxWrp2hlr5bCLG
-	 amEbrLGiHiGeBCZ/xi6FDK74uFhymgbTNq0Q2nELYRDeVk1cQ+vIEIHxJGdIun3hZI5F2
-	 4yaVentnZOpdwOOFZwYWIJ8GVD8Q8xAsScWQsn7ym/e0WSxsMfCSOPpZbOIr01B2qMA==
+	bh=2Osdc6CFMFUOmNLvEItFm5qoVmp0ona3zOAWgeOJNIk=;
+	b=knomiBkVp+epVHdQDhuQiGkhbN668wESkFs+2cPKyhn262p9bQOtPwtJZTr1KC47n6ni
+	 83rh8qeoumYAcQ4Expxw+BTZHB4XKY8Z1C2wHrs8YRpnjTWlCGWLoHv7Xv0xHSwaNuUpr
+	 HbBS3ZVYbR1ATHr/YCPiYU/YW78iXpzc2QdJqFAFlZbza0wTFD/uA93yGquOeBTr4//vG
+	 ErdON9V/MgJCWMVjZq3eSHq5a6k1y2DSar1SNaVACzJjlZyLA+Yl/cPYpOMhohh4G9f1s
+	 W8drTnE701zmC6yvuNPXhKT3un7mSl2dC4578LHhWl3KMFzZKh6L+1m8W9vn9waM/Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhO47Aw7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly2YLyvw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F8C606A327
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:34:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804FC606A336
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhO47Aw7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598DF1F01562;
-	Sun, 13 Dec 2026 00:34:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly2YLyvw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 997771F00936;
+	Sun, 13 Dec 2026 00:34:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797122097;
-	bh=NoXxckKNZKgCVPWCorBWv80RSX2W/7t9LXsvqpUgQsc=;
+	s=k20260515; t=1797122100;
+	bh=2Osdc6CFMFUOmNLvEItFm5qoVmp0ona3zOAWgeOJNIk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GhO47Aw7UgddrEoCIP3XuS9JR9bWjFnYYLLMNv+2/AilfkzrNJSm4E/+Y68CHE7uP
-	 SHpUaUg9pkKvc3TcQBTy0uPlKq+vb76Mk6OaTGhwKCZOqf4jh2G6zvFSkQmPhZf06A
-	 zS/10rb0ze9YP1rwV11OcPHh8FH1e87eeTRgb28DESQdOF4BkykzKlqkGoVrdaXaZb
-	 j+tSgxrP8ZPC6s7BocwfIoNV0pk+XlUgm/T0Llgb1WPP28tX4uSCe/Epjq1EkOgYQD
-	 9FAIvU/Jw6zlV7dAkVrCYx2J9NslBbGVhNeYq0SCdvW3s7YHIWPnGOInULRORXvtMl
-	 6SZ7inEhoQd+g==
+	b=ly2YLyvwa5vZjYSxDebAdrtsel31Mx3CaXOQxCka1tGqTP9j7CizddP7FqwCJTyW7
+	 mFE3twOQYy5RawioZ9cda65CEjysv9ui9XjZjXTu/XCH47BfVctWU8lYE3hcC9aOZO
+	 Hc5XP6WPfZdweyhCtoerIh7LspnaID+r8h4OarY41EcvMYkXbC0ByAI5/delfv2wnh
+	 +wGnU7U6ibMlgOvz5b8XIAb/R74/J3JvtOUU6ZVyxdyDJ02UtAJnupNHwkEf1tsA2n
+	 bOrJGVY9sybdL4F5cTxSZkIok9EPIEglDavmf9SfLGc517+Q+gimbSBP+A/kgc/8qI
+	 sVAUCpsPqrBjQ==
 From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 01:34:29 +0100
-Subject: [PATCH net-next v11 10/14] net: ethernet: cortina: Separate RX
- buffer capacity from free queue size
+Date: Sun, 13 Dec 2026 01:34:30 +0100
+Subject: [PATCH net-next v11 11/14] net: ethernet: cortina: Validate RX
+ fragment lengths
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-gemini-ethernet-fixes-3-v11-10-ecc01681f695@kernel.org>
+Message-Id: <20261213-gemini-ethernet-fixes-3-v11-11-ecc01681f695@kernel.org>
 References: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
@@ -67,174 +67,133 @@ To: Hans Ulli Kroll <ulli.kroll@googlemail.com>,
 Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-Containing a retained hardware read pointer can force an order-15 free
-queue even when the configured RX rings need far fewer buffers. Filling
-that descriptor ring requires nearly 64 MiB of pages on systems with
-32 to 128 MiB of RAM. Allocation failure persists across retries because
-the stopped DMA engine cannot advance the pointer.
+RX descriptor lengths are used to adjust the page offset and populate skb
+fragments without checking that the resulting range remains inside the
+posted free queue fragment. A zero-length descriptor is logged but is still
+appended.
 
-Keep the descriptor geometry required by the retained pointer, but size
-the RX buffer budget from the configured port rings. Bound the posted
-occupancy and refill work by that budget, including after dropping the
-free queue lock to allocate a page. Size page metadata and the NAPI refill
-threshold from the same budget.
+The backing page is larger than the default 2 KiB DMA fragment, so checking
+only the page boundary would allow a malformed descriptor for the first
+half of a page to consume data from the sibling fragment. That fragment may
+still be owned by the device.
 
-For a retained pointer of 16384 and a requested buffer order of 10, this
-keeps the 512 KiB descriptor ring but posts 2044 KiB of RX pages instead
-of 65532 KiB. No hardware pointer-reset behaviour is assumed.
+Reject a short initial fragment before applying NET_IP_ALIGN. Validate the
+final fragment length derived from the total frame byte count, rejecting
+underflow and ranges extending beyond either the DMA fragment or the page.
 
-Found by review and checked with a ring-geometry model covering every
-supported retained pointer and buffer order.
+Drop zero-length non-final descriptors. If an EOF descriptor carries no new
+data after earlier descriptors completed the frame, release its unused page
+reference and pass the assembled skb to GRO. Check this case before the
+fragment limit so an empty EOF can terminate a full fragment array.
+
+Correct the copied buffer_size comment to match the Gemini manual, which
+defines it as the transfer buffer size associated with the descriptor.
+Require the final frame length to cover an Ethernet frame so a malformed
+chain cannot pass a short skb to GRO. Account descriptor inconsistencies as
+drops rather than wire length errors.
+
+The issue was found by inspecting the descriptor arithmetic and validated
+against the Gemini receive descriptor definitions. The series was tested on
+a D-Link DIR-685 with media playback and ksmbd transfers under ping load.
 
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/ethernet/cortina/gemini.c | 41 ++++++++++++++++++++++-------------
- 1 file changed, 26 insertions(+), 15 deletions(-)
+ drivers/net/ethernet/cortina/gemini.c | 42 +++++++++++++++++++++++++++--------
+ drivers/net/ethernet/cortina/gemini.h |  2 +-
+ 2 files changed, 34 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-index a76a7e57b7ac..7693fd219ae3 100644
+index 7693fd219ae3..42f1355f2cbc 100644
 --- a/drivers/net/ethernet/cortina/gemini.c
 +++ b/drivers/net/ethernet/cortina/gemini.c
-@@ -169,6 +169,7 @@ struct gemini_ethernet {
+@@ -1800,6 +1800,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 	struct gemini_ethernet_port *port = netdev_priv(netdev);
+ 	unsigned short m = (1 << port->rxq_order) - 1;
+ 	struct gemini_ethernet *geth = port->geth;
++	unsigned int freeq_frag_len = 1 << geth->freeq_frag_order;
+ 	void __iomem *ptr_reg = port->rxq_rwptr;
+ 	unsigned int frag_nr = port->rx_frag_nr;
+ 	struct sk_buff *skb = port->rx_skb;
+@@ -1874,6 +1875,9 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 			if (!skb)
+ 				goto err_drop;
  
- 	spinlock_t	irq_lock; /* Locks IRQ-related registers */
- 	unsigned int	freeq_order;
-+	unsigned int	freeq_buf_order; /* RX buffer budget, independent of ring size */
- 	unsigned int	freeq_frag_order;
- 	struct gmac_rxdesc *freeq_ring;
- 	dma_addr_t	freeq_dma_base;
-@@ -1103,15 +1104,17 @@ static unsigned int geth_fill_freeq(struct gemini_ethernet *geth, gfp_t gfp)
- 	unsigned int fragments = 1 << fpp_order;
- 	unsigned int len = 1 << geth->freeq_order;
- 	unsigned int ring_mask = len - 1;
--	unsigned int remaining = geth->num_freeq_pages + (len >> fpp_order);
-+	unsigned int buf_len = 1 << geth->freeq_buf_order;
-+	unsigned int capacity = buf_len - fragments;
-+	unsigned int remaining = geth->num_freeq_pages + (buf_len >> fpp_order);
- 	unsigned int count = 0;
- 	unsigned int rptr, wptr;
- 	unsigned long flags;
- 	union dma_rwptr rw;
- 	bool space;
- 
--	/* Bound retries and post at most one ring's worth of fragments. */
--	while (remaining-- && count < len - fragments) {
-+	/* Bound retries and post at most one buffer budget per refill. */
-+	while (remaining-- && count < capacity) {
- 		dma_addr_t page_mapping;
- 		struct page *page;
- 		int ret;
-@@ -1120,7 +1123,8 @@ static unsigned int geth_fill_freeq(struct gemini_ethernet *geth, gfp_t gfp)
- 		rw.bits32 = readl(geth->base + GLOBAL_SWFQ_RWPTR_REG);
- 		rptr = rw.bits.rptr & ring_mask;
- 		wptr = rw.bits.wptr & ring_mask;
--		space = CIRC_SPACE(wptr, rptr, len) >= fragments;
-+		space = CIRC_SPACE(wptr, rptr, len) >= fragments &&
-+			CIRC_CNT(wptr, rptr, len) <= capacity - fragments;
- 		ret = -ENOSPC;
- 		if (space && geth->freeq_recycle_pending) {
- 			ret = geth_freeq_recycle_page(geth, wptr);
-@@ -1147,7 +1151,8 @@ static unsigned int geth_fill_freeq(struct gemini_ethernet *geth, gfp_t gfp)
- 		rw.bits32 = readl(geth->base + GLOBAL_SWFQ_RWPTR_REG);
- 		rptr = rw.bits.rptr & ring_mask;
- 		wptr = rw.bits.wptr & ring_mask;
--		if (CIRC_SPACE(wptr, rptr, len) < fragments) {
-+		if (CIRC_SPACE(wptr, rptr, len) < fragments ||
-+		    CIRC_CNT(wptr, rptr, len) > capacity - fragments) {
- 			ret = -ENOSPC;
- 		} else if (geth->freeq_recycle_pending) {
- 			ret = -EAGAIN;
-@@ -1217,10 +1222,10 @@ static void geth_freeq_release_pages(struct gemini_ethernet *geth)
- }
- 
- static unsigned int
--geth_freeq_page_slots(struct gemini_ethernet *geth, unsigned int order)
-+geth_freeq_page_slots(struct gemini_ethernet *geth, unsigned int buf_order)
- {
- 	unsigned int fpp_order = PAGE_SHIFT - geth->freeq_frag_order;
--	unsigned int slots = 1 << (order - fpp_order);
-+	unsigned int slots = 1 << (buf_order - fpp_order);
- 
- 	if (geth->port0 && geth->port0->netdev)
- 		slots += 1 << geth->port0->rxq_order;
-@@ -1241,7 +1246,7 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
- 	unsigned int filled;
- 	u16 rptr;
- 
--	page_slots = geth_freeq_page_slots(geth, geth->freeq_order);
-+	page_slots = geth_freeq_page_slots(geth, geth->freeq_buf_order);
- 
- 	geth->freeq_ring = dma_alloc_coherent(geth->dev,
- 		sizeof(*geth->freeq_ring) << geth->freeq_order,
-@@ -1270,7 +1275,7 @@ static int geth_setup_freeq(struct gemini_ethernet *geth)
- 	rptr = GET_RPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG);
- 	SET_WPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG, rptr & (len - 1));
- 
--	expected = len - (1 << fpp_order);
-+	expected = (1 << geth->freeq_buf_order) - (1 << fpp_order);
- 	filled = geth_fill_freeq(geth, GFP_KERNEL);
- 	if (filled != expected)
- 		goto err_freeq_bitmap;
-@@ -1371,6 +1376,7 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
- 	unsigned int new_size = 0;
- 	unsigned int page_slots;
- 	unsigned int new_order;
-+	unsigned int buf_order;
- 	u16 rptr;
- 	int ret;
- 
-@@ -1400,25 +1406,29 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
- 			   other_port->rxq_order);
- 	}
- 
--	new_order = min(15, ilog2(new_size - 1) + 1);
-+	buf_order = min(15, ilog2(new_size - 1) + 1);
-+	if (buf_order <= PAGE_SHIFT - geth->freeq_frag_order)
-+		return -EINVAL;
++			if (frag_len < NET_IP_ALIGN)
++				goto err_drop;
 +
- 	rptr = GET_RPTR(geth->base + GLOBAL_SWFQ_RWPTR_REG);
- 	if (rptr >= BIT(15)) {
- 		dev_err_ratelimited(geth->dev, "invalid free queue read pointer %#x\n",
- 				    rptr);
- 		return -EIO;
- 	}
--	new_order = max_t(unsigned int, new_order, fls(rptr));
-+	/* Contain the retained pointer without increasing RX buffer memory. */
-+	new_order = max_t(unsigned int, buf_order, fls(rptr));
- 	dev_dbg(geth->dev, "set shared queue to size %d order %d\n",
- 		new_size, new_order);
--	if (new_order <= PAGE_SHIFT - geth->freeq_frag_order)
--		return -EINVAL;
+ 			page_offs += NET_IP_ALIGN;
+ 			frag_len -= NET_IP_ALIGN;
+ 			frag_nr = 0;
+@@ -1882,15 +1886,33 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 			goto err_drop;
+ 		}
  
- 	if (geth->freeq_ring) {
--		page_slots = geth_freeq_page_slots(geth, geth->freeq_order);
-+		page_slots = geth_freeq_page_slots(geth, buf_order);
- 		if (geth->freeq_order == new_order &&
-+		    geth->freeq_buf_order == buf_order &&
- 		    geth->num_freeq_pages == page_slots)
- 			return 0;
- 		if (other_running && geth->freeq_order >= new_order &&
-+		    geth->freeq_buf_order >= buf_order &&
- 		    geth->num_freeq_pages >= page_slots)
- 			return 0;
- 	}
-@@ -1435,6 +1445,7 @@ static int geth_resize_freeq(struct gemini_ethernet_port *port)
+-		if (word3.bits32 & EOF_BIT)
++		if (word3.bits32 & EOF_BIT) {
++			if (frame_len < ETH_ZLEN ||
++			    frame_len < skb->len)
++				goto err_drop;
+ 			frag_len = frame_len - skb->len;
++		}
++
++		if (!frag_len) {
++			if (word3.bits32 & EOF_BIT) {
++				put_page(page);
++				page = NULL;
++				goto complete_frame;
++			}
++
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "Received fragment with len = 0\n");
++			goto err_drop;
++		}
  
- 	/* Allocate a new queue with the desired order */
- 	geth->freeq_order = new_order;
-+	geth->freeq_buf_order = buf_order;
- 	ret = geth_setup_freeq(geth);
+ 		/* append page frag to skb */
+ 		if (frag_nr == MAX_SKB_FRAGS)
+ 			goto err_drop;
+-
+-		if (frag_len == 0 && net_ratelimit())
+-			netdev_err(netdev, "Received fragment with len = 0\n");
++		if (frag_len > freeq_frag_len -
++			       (page_offs & (freeq_frag_len - 1)) ||
++		    frag_len > PAGE_SIZE - page_offs)
++			goto err_drop;
  
- 	/* Enable the queue interrupt only after successful setup. */
-@@ -1936,7 +1947,7 @@ static int gmac_napi_poll(struct napi_struct *napi, int budget)
- 	unsigned int received;
- 	bool reschedule;
+ 		skb_fill_page_desc(skb, frag_nr, page, page_offs, frag_len);
+ 		skb->len += frag_len;
+@@ -1898,11 +1920,13 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+ 		skb->truesize += frag_len;
+ 		frag_nr++;
  
--	freeq_threshold = 1 << (geth->freeq_order - 1);
-+	freeq_threshold = 1 << (geth->freeq_buf_order - 1);
- 	u64_stats_update_begin(&port->rx_stats_syncp);
+-		if (word3.bits32 & EOF_BIT) {
+-			napi_gro_frags(&port->napi);
+-			skb = NULL;
+-			frag_nr = 0;
+-		}
++		if (!(word3.bits32 & EOF_BIT))
++			goto next_desc;
++
++complete_frame:
++		napi_gro_frags(&port->napi);
++		skb = NULL;
++		frag_nr = 0;
+ 		goto next_desc;
  
- 	received = gmac_rx(napi->dev, budget, &freeq_consumed, &reschedule);
+ err_drop:
+diff --git a/drivers/net/ethernet/cortina/gemini.h b/drivers/net/ethernet/cortina/gemini.h
+index d359c633c5de..43006fe44c9f 100644
+--- a/drivers/net/ethernet/cortina/gemini.h
++++ b/drivers/net/ethernet/cortina/gemini.h
+@@ -519,7 +519,7 @@ struct gmac_txdesc {
+ union gmac_rxdesc_0 {
+ 	unsigned int bits32;
+ 	struct bit_8060 {
+-		/* bit 15:0 number of descriptors used for the current frame */
++		/* bit 15:0 transfer buffer size for this descriptor */
+ 		unsigned int buffer_size:16;
+ 		/* bit 21:16 number of descriptors used for the current frame */
+ 		unsigned int desc_count:6;
 
 -- 
 2.56.1
