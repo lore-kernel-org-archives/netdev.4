@@ -1,63 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797132027;
-	b=H3J9achQ+39EbEnkP56BqGExYjX+VZXlrFv5OzfE1mwTOAWWVnhLkV6iIlsxa7Ouf9eQ
-	 18rlTy7eAcAsqUq+cF/OYk9UA7ahhpt8hDmi6vEqGcb5uTMGJQB31N5R7ZjpUxSrdQ5Pi
-	 hRvfCeyjtvzWwf3+egJkwFJcSNzpnGo9VEogLX0VT5/32pHTc1UjY2OEEpgOWiOsNidSS
-	 0KJj6C/Q/JqigHSAPhItZGtMQe7sm6MbrnGejfc/440NFtVd8cmGNcAg0CAgHFsrOQcYT
-	 irsKBkS4U8JXg5rjaPp34YGum0wo4MciQ6BzqWj9mqtECEDB8abtEK7j16+Rp+31TdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132027;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6uyu7IEcDTldavKfH/cv1HwBny2W/k4IE48VUnki4Sg=;
-	b=Kc7FAcY5US07Lef03XNcusTHYFUOo1XQEcYr+gYFtJNjHsgy61YLPHsaubVaUfu9HeiB
-	 kGsz4dlPS5/OrhF0E+xTOQ1yLX5MQGrpmeQ5AOhWl9GMUwXH0s6xdNiHIE2kpnFbAON+h
-	 CSVPAFZFP7JMcnsLb3m3lga9AiYRvayVLivOygHVoDI9Wa+geOufODntNzn6FGloxbJYo
-	 4rfQpfTgjnfyoAGVD8iQxHg33IkQ5eAUbv/nhakbXAuMcP6vHOenj6VrMBbxGxpgS2v3n
-	 u914WZeWM+GdBGHbLZL2mqkKj+79RDvTu9GJCqgzrFYF4CErukVoct7hxHqtxjyZqaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzAWA+6F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797132581;
+	b=dwwUEeaZFOX3353GxFlc1GRm1TD0FSQ8hQkKZU+9G3cxUANYd2V5jGXpzmjgV2b+WS3T
+	 ixGHHRCPStzPvXqIv0X7SS16PthchwCF+WccgoVA9D2q47JvfKDDtOUSb8oLbRoA6J0vk
+	 DgzG+oBAVWxV+CvWOHCQvnGlbTwnbsFqyyyleuUcG56VVh4qk87Z4JRh7eSdWzZWgJUu6
+	 K58uCFYFpe5zmaeI/B6rGEHRCo0HkMGN2dK05hXa2dsQy8Yz5SXAJcFvGk2NNyi9qFsid
+	 igPgjXkpZJPYxZYW4bmMF+6JUpDeHMEcH5TPd2PwUkVP1iVpuc9/RsMFJsCVRVI/y6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132581;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+	b=mfKxx0wbXQPeZrhjBkByNUF9jzqhQqzLp1IV1pYCPmSkNyjGMLzYIJoQhoXCuiGZFw0i
+	 r3spw2tkq9sOuDSeOG86HjlqwFkICNarZa8zMjGMN/qABkl4KUaWWe6WyLZ7out1nm0kG
+	 37EHs/52iwpiXsN/3Hz0S6GD7wTssZmhkDf5X30eIWZCxkXawfEJdcJNyZZ12bDTydx4A
+	 BK4M7sUwwtmKPEdfAbjgGt5Gb9+/2ceuH3ZdqaM6pqcqm7nhYFQrurQqQn1A7U/lrE7rE
+	 54ybYt4iXB+P/6JcjWt6BocL9srRQ3fcyG7W3/3UgFg6yxleWlcgvWMpuipxvhOznkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5kUYAc7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962F1606A31D;
-	Sun, 13 Dec 2026 03:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0393F606A32C
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 03:29:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0393F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzAWA+6F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257EA1F00936;
-	Sun, 13 Dec 2026 03:20:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797132027;
-	bh=6uyu7IEcDTldavKfH/cv1HwBny2W/k4IE48VUnki4Sg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HzAWA+6FK9alaQD6Eg5MIMGK1Jj1ixOOXdz24ISaUb9DcaJzBcZnRJQ4usfJgpmf2
-	 QvPb4h3555JfuPw88tskNRwnYAVjAHwjh0zrO3ukny6+iqSbd0VxNsh9gh3d51SlF1
-	 7WkIRIr6V1VehY1Y6kas1musuAQ8z9RcjW1QcXZnMuPBK99QC1DWMtjeNZqZfw2HPz
-	 GzPra1qlk+dRem2oPHAkAV8UfON7NRaV42o3VVBu1XNZl/MOz13irqcJ1osmRMawuI
-	 1OQHue7d6pJDBBh7kNWvFlyiA4gp4iF3Z9uzVrT1BLluovx2jGiiiFnMAeK0kq0ixa
-	 FZdNK3r/smAQw==
-Subject:
- Re: [PATCH net v4 6/9] net: skbuff, skmsg, strparser: reject unreadable frags
-From: netdev-bot+sashiko@kernel.org
-To: tavip@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- almasrymina@google.com, narcisav.kernel@gmail.com, sdf@fomichev.me,
- kaiyuanz@google.com, dsahern@kernel.org, idosch@nvidia.com,
- john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
- sd@queasysnail.net, ilias.apalodimas@linaro.org, hawk@kernel.org,
- herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Sun, 13 Dec 2026 03:20:25 +0000
-Message-ID: <179713202568.3136.2154727809799606907@kernel.org>
-In-Reply-To: <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
-References: <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5kUYAc7
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-677bc4704cbso2460788d50.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 19:29:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797132580; cv=none;
+        d=google.com; s=arc-20260327;
+        b=piTeQIhpWAxPbMgu8tBhh9kRzMXuatn5qhsAcTTBdYATJfk6nzcMKk56LC5LjDGNK2
+         C618reUth4xp2syyGRwwLiR6GOhLXMw8usEK/b3rBu5tJwA/Kvd77Es44rQYFZdCJY0z
+         NNXyh1t6dO1LAPJG+1oQJCq/5Ntmvn0kXlBANFA+tepTdKwfn2p8UDMZMEO/5pTKl8ee
+         IbgPzaxk5yqdI+XcQ6R/gGKK3NyEGG1VDCi/lEiZslZ/MLfykZpXKxh8Gjd+vsVJAJdg
+         dqUtsW8s9gBC3LwuSxykv4kM17ECNyRnveo2YqbjT69e0/khvVHPDJ+KRWjq6mXeSvhI
+         6F+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+        fh=QTR/EJgvX/QiYTf2J1S8mgXcEphA0nS7SHGkLCTnqzI=;
+        b=Qryy1IdlIm5pYGny8vOQS6JOAna39sKiNr414qCFcVuQzQMJiRHLn/5mGVPEGb45fo
+         nlOyov6wRDmAOu/P9BwIj+u7INYbW7Oj193FWKOX2CMPRuVYG1NTDXbO4QGouFkgjYIF
+         yUnKuEkz1LzK+A7eDQh2SO2Z7gsWsfcI9a9VBBBa+TLG+zFRXbVsl2DAa5BWxJ1Ss03u
+         tDJVtxudnCCfml7o1d5COobBWMwsCFbgdVd+ukJHX0WughpjFNHi+QeAdC2JrErvIQ9O
+         1iyKiYb6Ojd0j/AtB76FlnPe9Y6UqKBxwdJPdNSJfupHYTtGRaDLtKbPk5RpKR+pDGNq
+         1m2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797132580; x=1797737380; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+        b=Q5kUYAc7n3VGXja2vyVk8nbXJDJRv/fqZ+hLXsg2syNxGGOe3JplVPOo0H+a+LwD1c
+         4JvpA7KTKadQvGb0vhkGDHNeX+bhaiKnJDquy8eU/pArFJ1QJDgOSohu+9KMbKuEPtQL
+         qbOpnruIqTOApWeXaiNPqw2TShzF67Oa5Cx87IlsFtqjyXCIlAp5elaXUwPb2OV2j8/i
+         7IG28kagf1vTiHcHY4K9noNj7AAwhfmuEyHWlT3XKb5TOohT9QHeLmr5XdpoEFmK4kdb
+         Debpnaz/IV6oIOrFATATi/xjii7zd53174mVlFhUfqnuGWI6B6T6rkpDxImY33KFq+27
+         QxNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797132580; x=1797737380;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+        b=Hvxy3y7y9g5Wg4q6ELL2Szu+XdxFhemUULBSnT40nfBfZGKTDezFAMkWdNUO3FixUI
+         DU8ZMpoqnDdlNcIO1cDdx80QspC6ICju+TGE2OzCadMbcMvASGon+OfwYJ9LRdWwQDgq
+         4AOjDnbbRT6O5XUOA3qoeJctzNg+0wVrKEemAhQa70cuUqHc4BdpstN4hZxJ1/N+z495
+         181+N2hAszDTu1Ff2WeGAPjJTqusTU7+ALJQ5+SOkiDCIWI3M9rruobcGQkmQ0PHe9UV
+         6Mwpd+1X7LSpAJgMBK8dXrqPgZt98vxXATOCU8mXsw1rNAc5CGG/Fr7P441E/5EQbDA9
+         5mig==
+X-Forwarded-Encrypted: i=1; AL+hErFl3pPu5FCoK8SxDP0a+XxRsV7jXS2q4hJpTbJyt2q3wodXcUOKBua9xR0A/vNoeYwoTxOFZ84=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGA/UKok3teReGS3v3vbMmymNVHrRm048qqrIrD5pubY1rW4UjW
+	ubHgqA7M8D0fnKT5yUmEJCl9c5INgl3gMr0uHVI+STzjUhUQQbIhDhKqDhJOtABlvgg1QuZFasj
+	c/9unqrk6d6Z3BxrZ3ScVKMiKAvpgQIM=
+X-Gm-Gg: AZFdTZeqKJ7VD8IMaWbeAwWGQ1mQeZexnJlwpDhGWsSxwD2hRHYR3UdK4b+kXvXXY9n
+	lyzjKOjPd+W/md+lhDd53fUh1aVUKKZUCRI8oSt4iJzxG1a8kC3kvxYLOTWtxeNaIQp93BJwJe2
+	fnwnZ5h/2EaZpoCsrWZP8pR+mIbO6L6JILY0k8xxmkjgLL+/Vu1lCv3oxRJ6rkOM/EN2pyZCQQC
+	8qv3cT07w8UZ45NIWFXJs4pKv5RsUSd//v34gu0reUvNChMVFA140Xc59XSLaU+7jF9Z+3JPaxZ
+	lH6t+ZGv5b/LRFjWI+d4JmIq7qPDrX7AJPozttRm5x1n9KJjCmvTcigFkfsjznipV34A6Uj1e6W
+	43b3n2FvsNPZKc4Q81IV/xgZX6TaRHx/QggVVeBflna/sQAjnVZraH+JB9sI9DkSymhHtDn1xn1
+	z4ACveltM6NKqhZcr7DDy1Zsb0lY1EGWM00Xeimr9Cn9Ajb7cpRtLJenkou+ZG9hdS9ZCBv2LeG
+	JCUxB7y
+X-Received: by 2002:a05:690e:140e:b0:67e:58f:5736 with SMTP id
+ 956f58d0204a3-68067df6275mr625603d50.77.1797132579752; Sat, 12 Dec 2026
+ 19:29:39 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,168 +106,102 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
+In-Reply-To: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
+From: JonathanBT <thamrinjonathan@gmail.com>
+Date: Sun, 13 Dec 2026 10:29:27 +0700
+X-Gm-Features: Aa3M54rMkTl15PF6tMVxN9VgASQOvot11SkvY0cBPi9xocdhoSnoJCQtMl2U6es
+Message-ID: <CANdk078P_30OFkrU37_E5Jy7YO-JGzN-RMofR168cWU5smv=fg@mail.gmail.com>
+Subject: Re: [PATCH net v2 0/2] vsock: account queued skbs to a memory cgroup
+To: thamrinjonathan@gmail.com
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Self-NAK for 2/2: a guest can send OP_RW packets with len 0, which
+still get queued on the host socket, so charging only skbs with
+payload leaves them uncharged. v3 will charge by op (all OP_RW,
+control packets not charged) for both patches. I'll send it after
+the 24h window.
 
-Low priority / nit picks for your consideration:
-
-- [Low] The kernel-doc for skb_to_sgvec() in net/core/skbuff.c still says
-  the function "Returns either the number of scatterlist items used, or…
-- [Low] skmsg: dead skb_frags_readable() check in
-  sk_psock_skb_ingress_enqueue()
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same bug
-  class it fixes stays open on the TCP-MD5 and TCP-AO receive paths.
-
---
-
-net: skbuff, skmsg, strparser: reject unreadable frags
-
-This patch stops __skb_to_sgvec(), __skb_send_sock(), sockmap ingress,
-strparser and skb_try_coalesce() from treating net_iov frags as
-CPU-accessible struct pages. On unreadable skbs these paths now return
--EFAULT or refuse to proceed. The goal is to keep skb->unreadable uniform
-across an skb and its frag_list.
-
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 8ac7ad1378a12..351cb65237047 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-
-[ ... ]
-
-> @@ -5391,6 +5395,9 @@ __skb_to_sgvec(struct sk_buff *skb, struct scatterlist *sg, int offset, int len,
->  		offset += copy;
->  	}
+On Sun, 13 Dec 2026 at 10:06, Jonathan Bastari Thamrin via B4 Relay
+<devnull+thamrinjonathan.gmail.com@kernel.org> wrote:
 >
-> +	if (unlikely(!skb_frags_readable(skb)))
-> +		return -EFAULT;
-> +
-
-[Severity: Low]
-Should the kernel-doc for skb_to_sgvec() be updated to cover this new
-return value? It still says:
-
- *	region of the buffer space attached to a socket buffer. Returns either
- *	the number of scatterlist items used, or -EMSGSIZE if the contents
- *	could not fit.
-
-skb_to_sgvec() passes the -EFAULT through unchanged:
-
-	if (nsg <= 0)
-		return nsg;
-
-sk_psock_skb_ingress_enqueue() now relies on telling -EMSGSIZE apart from
-other errors. Going only by the documented contract, its
-num_sge != -EMSGSIZE branch would look like dead code.
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. The same
-class of bug looks like it is still open on the TCP-MD5 and TCP-AO receive
-paths.
-
-tcp_md5_hash_skb_data() in net/ipv4/tcp.c walks every paged frag and
-kmaps it without checking skb_frags_readable():
-
-	skb_frag_foreach_page(f, skb_frag_off(f), skb_frag_size(f),
-			      p, p_off, p_len, copied) {
-		vaddr = kmap_local_page(p);
-		md5_update(ctx, vaddr + p_off, p_len);
-		kunmap_local(vaddr);
-	}
-
-tcp_ao_hash_skb_data() in net/ipv4/tcp_ao.c does the same thing and passes
-the result to tcp_ao_mac_update().
-
-For a net_iov frag, skb_frag_page() returns NULL. That means p is a NULL
-struct page plus a page offset, and kmap_local_page(p) turns it into a wild
-kernel virtual address that is then read.
-
-tcp_inbound_md5_hash() computes the hash over the whole received skb before
-it compares the signature:
-
-	if (family == AF_INET)
-		tcp_v4_md5_hash_skb(newhash, key, NULL, skb);
-	else
-		tp->af_specific->calc_md5_hash(newhash, key, NULL, skb);
-	if (crypto_memneq(hash_location, newhash, 16)) {
-
-The call chain is:
-
-tcp_v4_rcv()/tcp_v6_rcv()
-  tcp_inbound_hash()
-    tcp_inbound_md5_hash()
-      tcp_v4_md5_hash_skb()
-        tcp_md5_hash_skb_data()
-          kmap_local_page(p)
-
-For TCP-AO, tcp_ao_hash_skb() reaches tcp_ao_hash_skb_data() the same way.
-
-Take a devmem or io_uring zcrx steered flow with header split, where the
-payload sits in net_iov frags, and a socket in that flow that has an MD5 or
-AO key. Could a remote peer oops the machine in softirq just by sending a
-payload-carrying segment with a bogus MD5 option? The signature is only
-checked after the frag walk.
-
-The series covers __skb_to_sgvec(), __skb_send_sock(), skmsg, strparser,
-GRO, defrag, ip_frag_next and tls_strp, but not these hashing helpers.
-Should tcp_md5_hash_skb_data() and tcp_ao_hash_skb_data() also bail out on
-unreadable skbs?
-
-[ ... ]
-
-> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-> index 4089901a95812..9818f1703c267 100644
-> --- a/net/core/skmsg.c
-> +++ b/net/core/skmsg.c
-> @@ -554,16 +554,22 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
->  {
->  	int num_sge, copied;
+> vsock skbs built by the virtio transports and by vhost are allocated
+> with GFP_KERNEL, so data queued on a socket whose reader isn't reading
+> is not accounted to any memory cgroup. A socket's buffer can be raised
+> to 4 GiB - 1 without privilege, so a task can hold far more memory than
+> its memory.max allows.
 >
-> -	/* skb_to_sgvec will fail when the total number of fragments in
-> -	 * frag_list and frags exceeds MAX_MSG_FRAGS. For example, the
-> -	 * caller may aggregate multiple skbs.
-> +	/* skb_to_sgvec will fail with -EMSGSIZE when the total number of
-> +	 * fragments in frag_list and frags exceeds MAX_MSG_FRAGS, or with
-> +	 * -EFAULT when the range touches unreadable fragments.
->  	 */
->  	num_sge = skb_to_sgvec(skb, msg->sg.data, off, len);
->  	if (num_sge < 0) {
-> +		if (num_sge != -EMSGSIZE)
-> +			return num_sge;
-> +
-
-[Severity: Low]
-Can this check ever trigger?
-
-skb_to_sgvec() always calls __skb_to_sgvec() with recursion_level 0,
-so the recursion_level >= 24 test cannot fire at the top level. For an
-unreadable skb, __skb_to_sgvec() then has only two outcomes:
-
- - the whole range fits in the linear head, and it returns a positive
-   count, or
- - it reaches the new skb_frags_readable() test and returns -EFAULT.
-
-The only other sources of -EMSGSIZE are the sg_is_last() checks in the
-nr_frags and frag_list loops, and both loops sit behind that test.
-
-So when num_sge == -EMSGSIZE reaches this point, skb_frags_readable(skb)
-is already known to be true, and the -EFAULT return here cannot be hit.
-For an unreadable skb, the num_sge != -EMSGSIZE branch just above has
-already passed the -EFAULT back to the caller.
-
-There is no runtime effect. However, the check suggests to readers that
-skb_to_sgvec() can return -EMSGSIZE for an unreadable skb, and the
-__skb_to_sgvec() change in this same patch rules that out.
-
-Was this meant as a guard to keep skb_linearize() away from net_iov
-frags in case __skb_to_sgvec() changes later? If so, would a short
-comment saying that help? Otherwise, could the check simply be dropped?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797037761.git.tavip%40google.com
+> Patch 1 accounts skbs built by virtio_transport_alloc_skb() to the
+> sending task's memcg. Patch 2, following Bobby's review of v1, does the
+> same for the skbs vhost_vsock_alloc_skb() builds for guest to host
+> traffic, which charges them to the vhost device owner, normally the
+> VMM. Both only charge skbs that carry payload, so control packets
+> (credit update, shutdown, reset, response) never fail because a memcg
+> is full. Charging the receiving socket's memcg instead would need
+> sk_memcg support in vsock, so I left that as future work.
+>
+> This was found with the help of Claude Code while reviewing the vsock
+> buffer size and credit handling, and confirmed with a reproducer on
+> v6.12.121 (KASAN build). The code is unchanged in current net.
+>
+> Testing on net (7da4f133091d), KASAN build (v1 of patch 1 was also
+> tested on v6.12.121):
+> - patch 1: the loopback reproducer is stopped by the memcg OOM killer
+>   at memory.max, and memory.current follows the queued data
+> - patch 2: a test program that drives /dev/vhost-vsock as the guest
+>   shows the same before the patch and is stopped by the memcg OOM
+>   killer at memory.max after it
+> - tools/testing/vsock/vsock_test over loopback on net with both
+>   patches: 44/44 (test 33 only prints a G2H transport notice), no
+>   KASAN or WARN
+> - checkpatch.pl --strict is clean
+>
+> The reproducers are available. I'm sending them to the vsock
+> maintainers privately.
+>
+> Not covered: rx buffers the virtio guest driver posts from its refill
+> worker, where there is no task to charge. Also not covered:
+> virtio_transport_collapse_rx_queue() copies queued data into new skbs
+> allocated with GFP_KERNEL. The uncharged part is bounded by what stays
+> charged in the queue, so it is an undercount rather than a way around
+> the limit. I left it for a follow-up.
+>
+> An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
+> SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
+> could break users who raise vsock buffers for throughput, so I went
+> with accounting, but I can switch if you prefer the cap.
+>
+> Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+> ---
+> Changes in v2:
+> - Add patch 2, accounting vhost guest to host skbs (Bobby)
+> - Only charge skbs that carry payload, so control packets can't fail
+>   at the memcg limit (Sashiko)
+> - Link to v1: https://lore.kernel.org/r/20261211-vsock-l2-v1-1-762f8b0382=
+16@gmail.com
+>
+> ---
+> Jonathan Bastari Thamrin (2):
+>       vsock/virtio: account TX skbs to the sender=E2=80=99s memcg
+>       vhost/vsock: account guest TX skbs to the device owner's memcg
+>
+>  drivers/vhost/vsock.c                   | 7 +++++--
+>  net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+>  2 files changed, 10 insertions(+), 3 deletions(-)
+> ---
+> base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+> change-id: 20261211-vsock-l2-c062f141cc3e
+>
+> Best regards,
+> --
+> Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+>
+>
