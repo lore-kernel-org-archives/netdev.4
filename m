@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141142;
-	b=LxCsDOtJ1IDWoaIZ1NWxVKoytSVsIrVpIrpQopLsfsPSbd60VMbV+Gzc4b2wogD7c/bL
-	 8m+cZX2xx3s/m/TJ4SYxiUXCyzby2lrcst4MFlgw97LGQnl6HSP5uRvsPd6BlU1B4MuUF
-	 ssN6dVfKOSK2ZACf/2aDjQphjEJQJGWQ17D/E5JN4UNwfIDKvEa25UhTfgLAC2CkjZkwc
-	 N8Twr9jBLn56dFsNiIj6LiSeAsQcvRAYiLi9pmraLeFPx9JREMGwPh5SOzfVMLAyltIcY
-	 KhraEX5Jj5sOk1D4CXUzMD0U+F9xNYMfccJb07OH5CPBgCt74DSAMSmEKKq2CGakX2A==
+	t=1797141143;
+	b=jhmxhrJq3d2Po114Cj7uI27FJtjJNjxb/CL2gfIkzpj/QlFbzqgwTlxEHcKkiqUDwKOP
+	 HxMJsGtG62DwoQhwDiBDTPsqJr3hnmHbl5bZyEc1KQ1AIzNUnlE7CH+YlmKPV7Lk5bo9Y
+	 8Gn+VoSuyKCSI0n4MI23GEg91G/p3sO3jU481+X3v/zmDrfJlcI0NtPbPodo7NDb+zTHN
+	 Iu2wvMiY9cArRK76K4RPBHtVX0VpG4nTQVfG9dP5abfQNokZifhisGZVD84Qfkid59PVf
+	 gWAaF/Vx4WfVo8lOBAzyLUs27hBOoVsZtSrDowhrb+gog9WETPDPrn8PqOWuqAlAAYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141143;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ux/dQe2GgJKdNidYj4xvhGMoxsh2rojUoARKDkW0eg0=;
-	b=P8q5sweYvlGduFXzqQk/fb6Z2VoAvbz+Wj1t7pxvPXiIMLtVO90/HZrDrt0rrYXmFnB2
-	 bsLXMVOheQMW01iYdFcqIwZPf9NDtcOus3fw1ze9wcK1578sSZAQ3W8wx0x7LUbv+2Z3m
-	 CLeZ5btxuBQO2nsPQw6YFyIwCReazf1WzQzwjmreRU4ViWwwKJfxGniKSeMcY9Hp7F3wi
-	 HO22ynNAW/ukoGg8rwNKBO1ZgRz1Pf233jYgK8oEihwQgdrkIwasQ1rxbn5f1EAxmNKdo
-	 o2MQVKPHQG+i5TM1Zww0QZGzL97DEd2U0GcProI6bww/0J6TvsOT666jfLrhI3bNz+w==
+	bh=pkk/ukhqgKErQgGzLRu+yRVXV50N0TF/cYOiAKQmi2g=;
+	b=0kqbLWEYC68wrnnsMCKSf5PmikSo/Og2DAKJOpyop4UT/1U7xWZFyussGOFAtXy7uILJ
+	 7cQFftY+JUk+9IRGYapMFdo1Vyq23k2CzJo4iW7GL4w4G73TipKhRqGhMgbRYycTaQHvR
+	 mloLzu2aZITmzGnxTlWeZ4SymjDRYb0Pvqmnl4O7RUKcLwFDFOaiGbXR7rQouCLzkliPI
+	 owjVUGrVik+QZag85ReZ4WaXRMAj297kjdkZy/wOaLCLdSBGI7H9QWWSnWIgLIMi6E5kD
+	 6JQh3TENmcatfgRMmQlCmp+sAEfg/0CdFQ1ewVYA6y27EKduyUq17qoDxWxV00GPKwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLNlVHoj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B828Y1DM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FE7606A334
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 05:52:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E34B606A32C
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 05:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLNlVHoj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5406C1F00936;
-	Sun, 13 Dec 2026 05:52:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B828Y1DM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A8F1F00936;
+	Sun, 13 Dec 2026 05:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797141141;
-	bh=Ux/dQe2GgJKdNidYj4xvhGMoxsh2rojUoARKDkW0eg0=;
+	s=k20260515; t=1797141143;
+	bh=pkk/ukhqgKErQgGzLRu+yRVXV50N0TF/cYOiAKQmi2g=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bLNlVHojNNgXUS4R8R7c2qlDttklyumT6wqRozOgQMtsA3wndtr6fVev7JSpoIPVb
-	 itQaOGYwOnA3rRvShl92/5EiCqUrBW+7lQhzONSQTSmrZ7tOKGT504aNmXg2G0Q0bR
-	 AJ8rwHuNgt5JPviQ72FyeQ/6HrNECBaz1T8/v0lVMH5CJhM8zdhGAv2esmFZYumsTo
-	 WmjXieiLBcamnYSaHM+SvEZ7ZVhpFgtvV50Cd8M6r1S9H+uB9S5KeaAItUGREXSqB3
-	 r6vlY62aIrJB+/Hb6PRowO33n2OsSX5vsvZ9M1Zm2aA0wAH+pjZZ9SJ96G6JTiWCr3
-	 MY5x91bBHp06w==
-Subject: Re: [PATCH net v2 07/11] net: phy: as21xxx: Add LED patterns not
- relying on 10M link
+	b=B828Y1DMoPChKTpOnYukJTWnZ4OX60Osh6L0NJTIkyDkgC5E2mTsfsuKSQCUdXv9C
+	 EGRFvLlaLPx8DnVl0UAsnAh2TxqH6D53RyUpG7dUjZC//yNDpIyF3baKPa6HOtJDBD
+	 Tbb9t64y36t6fopLAIuhnao6EBn1UpASgrJpkM/LhZRzm+lvhLuCqMuJjNRGuu4ngN
+	 hop8jcpUCK22Og4148pbK8AuNIPzNAEXuIMqdRQIEFXcSpL6DqRuObDM7JvST0Jp8L
+	 eP3AimAxdRKRHI8hikf2/Zp2jnagS5pYj4yx73xbIu8Unnin0XQweDnRp9MhENn23B
+	 7gwS3xqJYa9rA==
+Subject: Re: [PATCH net v2 08/11] net: phy: as21xxx: Remove unsupported 10/100
+ link modes
 From: netdev-bot+sashiko@kernel.org
 To: cristian.ciocaltea@collabora.com
 Cc: ansuelsmth@gmail.com, andrew@lunn.ch, hkallweit1@gmail.com,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, kernel@collabora.com,
  netdev@vger.kernel.org
-Date: Sun, 13 Dec 2026 05:52:20 +0000
-Message-ID: <179714114088.3136.129771396695137589@kernel.org>
-In-Reply-To: <20261209-as21xxx-fixes-v2-7-a867366a7806@collabora.com>
-References: <20261209-as21xxx-fixes-v2-7-a867366a7806@collabora.com>
-X-sashiko-severity: Low
+Date: Sun, 13 Dec 2026 05:52:22 +0000
+Message-ID: <179714114212.3136.6596369181337238653@kernel.org>
+In-Reply-To: <20261209-as21xxx-fixes-v2-8-a867366a7806@collabora.com>
+References: <20261209-as21xxx-fixes-v2-8-a867366a7806@collabora.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,88 +65,111 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] This commit adds two LED pattern entries that drop the 10M rule
-  but map to the same hardware events as the existing entries that…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message gives one reason for the change: the
+  firmware never advertises 10baseT/Half, 10baseT/Full or 100baseT/Half…
 
 --
 
-net: phy: as21xxx: Add LED patterns not relying on 10M link
+net: phy: as21xxx: Remove unsupported 10/100 link modes
 
-This commit adds new entries to as21xxx_led_supported_pattern[]. Some use
-the generic link rule and others leave out the 10M rule, so hardware
-offload can still be selected once the 10baseT link modes are removed.
-The new entries go before their existing counterparts so that they are
-the ones reported when the hardware control state is read back.
+This commit clears 10baseT/Half, 10baseT/Full and 100baseT/Half from
+phydev->supported in as21xxx_get_features(). It does this after calling
+genphy_c45_pma_read_abilities(). The reason given is that the AS21xxx
+firmware never advertises these modes during auto-negotiation.
 
 > diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-> index 9edd0e932565f..735957ec9e062 100644
+> index 735957ec9e062..8adcdb0b19aab 100644
 > --- a/drivers/net/phy/as21xxx.c
 > +++ b/drivers/net/phy/as21xxx.c
-> @@ -217,6 +217,11 @@ static struct as21xxx_led_pattern_info as21xxx_led_supported_pattern[] = {
->  		.pattern = BIT(TRIGGER_NETDEV_LINK),
->  		.val = VEND1_LED_REG_A_EVENT_ON_LINK
->  	},
-> +	{
-> +		.pattern = BIT(TRIGGER_NETDEV_LINK_100) |
-> +			   BIT(TRIGGER_NETDEV_LINK_1000),
-> +		.val = VEND1_LED_REG_A_EVENT_ON_FE_GE
-> +	},
->  	{
->  		.pattern = BIT(TRIGGER_NETDEV_LINK_10) |
->  			   BIT(TRIGGER_NETDEV_LINK_100) |
+> @@ -659,9 +659,23 @@ static int as21xxx_probe(struct phy_device *phydev)
+>  
+>  static int as21xxx_get_features(struct phy_device *phydev)
+>  {
+> +	int ret;
+> +
+>  	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
+>  
+> -	return genphy_c45_pma_read_abilities(phydev);
+> +	ret = genphy_c45_pma_read_abilities(phydev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The PHY supports neither 10BASE-T nor half duplex */
+> +	linkmode_clear_bit(ETHTOOL_LINK_MODE_10baseT_Half_BIT,
+> +			   phydev->supported);
+> +	linkmode_clear_bit(ETHTOOL_LINK_MODE_10baseT_Full_BIT,
+> +			   phydev->supported);
+> +	linkmode_clear_bit(ETHTOOL_LINK_MODE_100baseT_Half_BIT,
+> +			   phydev->supported);
+> +
+> +	return 0;
+>  }
 
-[Severity: Low]
-At this point in the series, can the LED light up on a 10M link even
-though the user turned link_10 off?
+[Severity: Medium]
 
-The driver's own legend says the FE event also covers 10M:
+The commit message only talks about what the firmware advertises during
+auto-negotiation. Removing these bits from phydev->supported also changes
+forced (autoneg off) operation. Is that intended?
 
-drivers/net/phy/as21xxx.c:
- * FE: Fast-Ethernet (10/100)
- * GE: Gigabit-Ethernet (1000)
+Take a request like "ethtool -s ethX speed 10 duplex full autoneg off".
+phy_ethtool_ksettings_set() only checks that the forced speed is 10, 100
+or 1000, so it accepts the request.
 
-At this commit, as21xxx_get_features() still returns the modes from
-genphy_c45_pma_read_abilities(), including 10baseT. So the netdev trigger
-still shows link_10, and a user can still force a 10M link, for example
-with "ethtool -s ... speed 10 duplex full autoneg off".
+Phylink MACs behave the same way. When a PHY is attached,
+phylink_ethtool_ksettings_set() hands off to phy_ethtool_ksettings_set()
+before it does its own lookup against pl->supported.
 
-With link_100=1, link_1000=1 and link_10=0, as21xxx_led_hw_control_set()
-would now program VEND1_LED_REG_A_EVENT_ON_FE_GE.
+The request then goes through:
 
-Before this patch, that combination fell back to software blinking. In
-that mode, set_baseline_state() in ledtrig-netdev.c only lights the LED
-at 10M when TRIGGER_NETDEV_LINK_10 is set:
+_phy_start_aneg()
+  phy_sanitize_settings()
+    phy_caps_lookup(SPEED_10, DUPLEX_FULL, phydev->supported, false)
 
-	if (test_bit(TRIGGER_NETDEV_LINK_10, &trigger_data->mode) &&
-	    trigger_data->link_speed == SPEED_10)
-		blink_on = true;
+With no 10M mode left in supported, no entry has speed <= 10.
+phy_caps_lookup() then falls back to last, the slowest supported entry,
+which is 100/Full:
 
-The same question applies to the new LINK_100 | LINK_1000 | TX | RX
-entry, which maps to VEND1_LED_REG_A_EVENT_ON_FE_GE_BLINK_ACT.
+	if (!match && !exact)
+		match = last;
 
-Because the new entries come first, as21xxx_led_hw_control_get() reports
-ON_FE_GE as link_100|link_1000, even though the hardware event may also
-cover 10M.
+phy_sanitize_settings() then sets phydev->speed to 100, and
+genphy_c45_pma_setup_forced() programs 100M. Would a user who asks for
+forced 10M now get 100M without any error?
 
-This assumes ON_FE_GE does light at 10M, as the legend suggests. That
-hardware behaviour has not been confirmed.
+Before this patch, forced 10M stayed available as long as the PMA reported
+MDIO_PMA_EXTABLE_10BT. An earlier patch in this series, "net: phy:
+as21xxx: Correct the 10M speed status value", fixed the 10M decode in
+as21xxx_read_status(). That fix was based on the PHY reporting 0x40 for a
+forced 10M link:
 
-The next patch in the series, "net: phy: as21xxx: Remove unsupported
-10/100 link modes", removes 10baseT from phydev->supported. After that,
-link_10 is hidden and phy_sanitize_settings() changes a forced speed of
-10 to a supported one. So the problem only exists between these two
-commits.
+	case VEND1_SPEED_10:
+		phydev->speed = SPEED_10;
+		phydev->duplex = DUPLEX_FULL;
+		break;
 
-Would it make sense to fold the two patches together? Then no bisect
-point would have both 10M support and the mappings without 10M.
+After this change, that decode in as21xxx_read_status() looks
+unreachable, and so does its later form in as21xxx_read_speed(). The later
+patch "net: phy: as21xxx: Configure autoneg advertisement via IPC" adds an
+IPC_CU_AN_TOP_SPD_10 entry to aeon_top_speeds[], and that entry would be
+unused as well.
 
-[ ... ]
+If the hardware cannot do 10BASE-T at all, could the commit message say
+so? It would also help to explain why the earlier 10M status fix was
+needed.
+
+If the hardware can do forced 10M, does this patch remove a working mode
+based only on the auto-negotiation behaviour?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-as21xxx-fixes-v2-0-a867366a7806%40collabora.com
