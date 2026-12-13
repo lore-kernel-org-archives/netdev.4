@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129016;
-	b=dfx29dliR0/0EsADskRicN9G8+JnUBSAIY2l7J6Odk18lIgeCb5ddu5O7YUL1kQ12W5u
-	 9CAvnDaVPo/njA1lPEqlnSITRNn0DObVhOBsbL0oql3Spyl3k2O02a0n0Iwhg6ioIujue
-	 Ko8Nt1BbFXFfs5AGbN3sNFLmNylI/kTW/MlhUYYAQenypR3x/7tLvaR8xaI+qRnTOl6gi
-	 ZAJT2Oz8lxv9KQdysLLfHnBWVNk49f5S1PTSoafNj1srNFtQfgRsPUwQm6Jr127VqI7O1
-	 sf/Hf4g/TMqErMkxrWkq0Iej7D4pfGea7xFIB/4aOUF0FdNz/tNoTJN6DE4rl5HG1qg==
+	t=1797129714;
+	b=KlbYVJxxkDCcuxoGzNre35Indc8qn1+NWWN03X9ZzxRtAEGgKCE3YOgy5pqP4L6qg/9J
+	 /6kDQzMxGWZ6YrASiSSYXDgSJEN/5cffRyeP41J2MY3Oq4xwlthsvr2SHYjFsSkfgRVJT
+	 vfFDCegRGROP4v+69FeMlmq2A751EcHSiFNQWwGlfkw1N9izOEEupvPxXeLIsLYUuzC9j
+	 BtmPmNjjJ649W3mG2MEY0a/wZ2NhsT4u93EkG+PO7XWi+MoqwUVr3my82WBUpydQXUlUU
+	 yi1qcds01gYMDjKoogmkAEFq5OtoAYy7MxSeWDQpTuuLcT1vS4VU1W0ymw3XzKHow2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129016;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=NuwdC0NdAJq4WTv/hoNAU2vupuo0U65Nipkv09CQdQY=;
-	b=fWJ1TnhZzjc3FwWMqzjNyVktNfMpT2dOGtFyk1PL2ose33DT1BkWnimbciuBFJkhXkaW
-	 zXBaWEs7BPBJzL7VbLnF2s32Eirk2iDYGmrAywJgzVKWUGgsgRF2OKsVHtBHwt1Kw7Az4
-	 bc7S2svMPm2zlqAXrxHk4SqygJjT2huccbcgFNXka0tGTMPw2LspWtjFMGCcbUqvjrJAV
-	 WSZSAQAvCZMd7Rd8m7RpTl3/bwxvAGNF1emLhq3FOz2HnF1W04KhqCt4h+HV+3QZh0vzh
-	 cXWlfrkB4tAPTEYN2qbQZz95JPD2/qptofnjm7PtmmhsxXmWtjUpWQay2H2QAUtL3gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129714;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=vA3rKJ/XZY3zpUAYLArn5Wzk1EeEfQID7PtvZaSZ2H0=;
+	b=2yNwEa4tSjk/PdNU9YwoGwKO+Uf8f2CbQ5ecI5y63UGLFRPhCcxrRmodQVeRErHuIY//
+	 Vv+2WlJ7IRqT9UoapxcSWrleR491KJn6bktMrqDQbjm+rM2VIaA5a9ng8ytEjr6DsdVrj
+	 FjZXuc+536IxPYb+QyhXUAWeQ33GuP8neZGkqX6eyGM9ww1ck0lKW6sYZn47kQsOu9Keo
+	 qkzg7IBDM4F3V7unXZqgouoEIo6I/8uk2TtFOKbXIh35/A4p/5D42+Nr4lqFBTtdT/GVb
+	 kDGeVB+ha9fbtAejlb3ZJegKTDm+83ZjwngngkjA27xxb74VPYoQrOxhkPGZJja1pZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhR8d8bp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="kH04sY/6";
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D290E606A693;
-	Sun, 13 Dec 2026 02:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF1A606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 02:41:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF1A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhR8d8bp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6389E1F01567;
-	Sun, 13 Dec 2026 02:30:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129016;
-	bh=NuwdC0NdAJq4WTv/hoNAU2vupuo0U65Nipkv09CQdQY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DhR8d8bpJuSaSf++6CaxTPlyW668DBZxGDbESvGSvYC0Cih9t6z+Nm7AWsbxDziSX
-	 icZiUiu9ZKvZqUGn8l6nUEjydCE0GzwHybNq5jjm8+Ubd3wPKiP+0nEW+kzDcTgul1
-	 1XneQvilaIigxo4v7JpSISscvMqbvJ4L7p0rGWqJyoNgMP3z8TYkd430/FolPGNdbu
-	 n/0O3CEAl/Rcn1yYC8YfrKPmxWk/BPAy2elC/6lRpnfj/LbeSh2k1lBlLnUFVpuuEX
-	 Zz4y0QMBnIfJFfsPYO7BBtJ7Ia2CpHPBPutxSPuwhxa2o8xs1xJk2AF/yf4IxkzWIz
-	 1QBtja3id+BLA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A5B3808236;
-	Sun, 13 Dec 2026 02:30:16 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kH04sY/6
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f2005ce21so365369785a.3
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 18:41:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797129713; x=1797734513; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vA3rKJ/XZY3zpUAYLArn5Wzk1EeEfQID7PtvZaSZ2H0=;
+        b=kH04sY/6alX35nqyxBXDPsZsdpjybDNyoe9zDunGoLtO6zDnMytasL07XiFDumGGj/
+         hwQXSJkjAh1DgB8HrzY0it1aMbskDoOjiU9YiwMcKlgbtaFw427wyvLzlNpAlglD8Jul
+         4NBpA/b8GEfuDSRX5kG0C2CE3s5o7vo7JU52CKOJi5D6aPPnylYhuF1RQ7UiI3OO7+XX
+         7R8ysCk5JPskI4tlDRj4Fhuib6+hIdbW2id82K4Z9SkJh/mUxiacg9bKOtTkjiHcxrGn
+         OFNdTeJHgF8AKaqzvHu9jXo5sn4Rx1ih4zUS21Zi5dMQMEm8e2Uhx2DmXPV9gh4Jjx/L
+         hY+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797129713; x=1797734513;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vA3rKJ/XZY3zpUAYLArn5Wzk1EeEfQID7PtvZaSZ2H0=;
+        b=QMrIc0W2I4qked/6YFLwyWaCUzjy6bSMOtcMMeXQJL7xm8iCKENN9vwfLIp0nGBKI0
+         KNcmSCI9Cl9RagzNZJXBKeEDqtdXfBjXbRuubneXwtR2YgoJd/0THdLHIdjbnPpEFBus
+         9Dq08xs9uNXMOsXbJUR1Djbxw6wEuCT0GfVgglvX/pLO9SxZvzwGB4V6QZvx87gESjtT
+         G1kDqSz63IItWHngDeOZu0MhpPiNlLag1v+GRiP/MPGrjfosIZLLq5N6v7w5puBOJ5wZ
+         gGuDiqB9iw5XpnkKHcmbwZifdPVQ07vGwSeg4d/M/xW6SLPkL+FS7kUvK7h+9Utt3zo6
+         C9TQ==
+X-Forwarded-Encrypted: i=1; AL+hErHgUlF45xDX666qoQeamsuLnwEkgqrPNTTquToI+BA9JpwYLDoLri1h9q8Q09ex1NrWPsNirfE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pBHuJqpV8bX2/bNcVECPY5M7zyE5U9YPFTS7tRO5NS5PDBGYr
+	NFhLLIUXTr71lqQM+g5Lt4vsJZdfCur4cTyQxdkD+cu+FjiPV04mF/VvU27P6Qw3YdhiU1574Ab
+	P4PdEd1IMYQ==
+X-Received: from qknxy18.prod.google.com ([2002:a05:620a:5dd2:b0:94c:2e51:24cc])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1724:b0:93e:942f:b8b1
+ with SMTP id af79cd13be357-94afdf0765cmr587971785a.64.1797129713392; Sat, 12
+ Dec 2026 18:41:53 -0800 (PST)
+Date: Sat, 12 Dec 2026 21:41:52 -0500
+In-Reply-To: <810f5399-0a5b-4a65-99d5-e2ee3c140589@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,46 +77,75 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/sched: sch_choke: fix skb leak on packet ring
- wrap
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179712901490.1592911.7324897117881163022.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:14 +0000
-References: <20261205035232.2243251-1-graypanda.inzag@gmail.com>
-In-Reply-To: <20261205035232.2243251-1-graypanda.inzag@gmail.com>
-To: Junyoung Jang <graypanda.inzag@gmail.com>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, gwanhyunlee@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+References: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
+ <e1e7601ed2daed9b3bc943b3beba38e3@tipi-net.de> <810f5399-0a5b-4a65-99d5-e2ee3c140589@gmail.com>
+Message-ID: <willemb.2b8c28cc3154e@google.com>
+Subject: Re: [PATCH net] net: usb: smsc95xx: check for a full RX header in
+ each loop iteration
+From: Willem de Bruijn <willemb@google.com>
+To: Zijie Zhao <zzjas98@gmail.com>, Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Steve Glendinning <steve.glendinning@shawell.net>, UNGLinuxDriver@microchip.com, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Sat,  5 Dec 2026 12:52:31 +0900 you wrote:
-> CHOKe represents an empty ring with q->head == q->tail. When
-> choke_drop_by_idx() removes a matched packet from an interior slot,
-> it clears q->tab[idx] and decrements sch->q.qlen without reducing
-> choke_len(q).
+Zijie Zhao wrote:
+> On 12/8/26 5:22 PM, Nicolai Buchwitz wrote:
 > 
-> Repeated interior drops can bring choke_len(q) to q->tab_mask while
-> sch->q.qlen is still below q->limit. The next admitted packet moves
-> q->tail onto q->head while live skbs remain in q->tab.
+> > On 7.12.2026 23:12, Zijie Zhao via B4 Relay wrote:
+> >> From: Zijie Zhao <zzjas98@gmail.com>
+> >>
+> >> A short trailing fragment in the URB buffer makes smsc95xx_rx_fixup()
+> >> read the next status word past the received data. If the length
+> >> decoded from it is zero, no bytes are consumed and the loop spins
+> >> forever in usbnet's softirq receive path.
+> >>
+> >> Check the remaining length before each header read.
+> >>
+> >> Found by a static analysis tool.
+> >>
+> >> Fixes: 2f7ca802bdae ("net: Add SMSC LAN9500 USB2.0 10/100 ethernet 
+> >> adapter driver")
+> >> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> >> ---
+> >
+> >> [...]
+> >
+> > Fix looks right. But IMHO real hardware can't produce such a short tail,
+> > so this would need a malicious or emulated device?
 > 
-> [...]
+> Yes. Each frame comes with a 4-byte status header and is padded to a
+> 4-byte boundary, so a working LAN95xx should not leave 1-3 bytes after
+> the last frame. Hitting this needs a malicious or emulated USB device
+> (e.g. raw-gadget). If such a device does it, rx_fixup() can loop forever
+> 
+> in the usbnet softirq receive path and hang that CPU.
 
-Here is the summary with links:
-  - [net,v2] net/sched: sch_choke: fix skb leak on packet ring wrap
-    https://git.kernel.org/netdev/net-next/c/e6e7752ec141
+Is this the only way that a malicious or emulated device can trigger
+unexpected paths in this driver?
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+In general, the answer is no: drivers are not coded to be resistent to
+misbehaving devices. That is infeasible and adds tons of defensive code.
+
+See also the kernel threat model on this point:
+https://docs.kernel.org/process/threat-model.html
+
+> 
+> >
+> > Makes it probably material for net-next - but that's for the netdev 
+> > maintainers to decide.
+> 
+> Fine with me either way. If the maintainers prefer net-next, I can
+> resend it there.
+> 
+> Thanks for the review!
+> 
+> >
+> > Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+> >
+> > Thanks,
+> > Nicolai
 
 
