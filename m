@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162760;
-	b=0MMQCE3KE4Y8CMOKVv7LIu7FImUTF4c6UJY+pIh6AXiUJP43+tUp7DWphaZj9ZFscWcR
-	 MzG2j8AXozzKSWZZWUly6qqrHK/wrivI3miC3Ri+qv/qpGNUA7DcnUmKh4askWgu/oCB6
-	 JPSFH9a5xppzRsjQqtEQMyi+On/MBaGU97bmeRW88dSq6DDnjQ7MH/joqpwSoCMwVmfqU
-	 C7aivbb9tame55FCii+Pv9YlAB0athYdgrAGTmOW+BFpNrY+QwHajtwmC+Sdo5ShsGw71
-	 K0X/UtXm6VphrgDpurtueUrdnTLEJ49qTT94H45ESsRdWb/EYWX6tDmvfGLoD/Z867g==
+	t=1797162765;
+	b=NzXgne4KS66R53dqnkLlPLRHY8wJM8j5R0gDcWUZzbDpUOTcFeoGrHIIUDML/2VGoad6
+	 09m0mtvxJNzIpQtOkHf3LmOVj1JKYQ+bDdP9+aWJIUg05D5+zlvczVWNnSv7f+ARhKjl/
+	 SRPPy7YMqxGa2lnxKN5TWUpXTY9oRxU0gMyl1slJw6sLxBWAMkEh1NANuDXIDnvh0wleo
+	 T6UyhPC+WRQqCH9f0/9dK2sUhvWuOd3ZM57gRUnJWtHMxhFTQuujLSHQZRjEZ6oWzlrFa
+	 PIPotuX6J+jKtdJGMwypAEXXj47CTzwfHrf5svoQNwa8qM8+4DKLkets/h/sJJ1ATxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162765;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jbW15Kz1ae0s+OSzwaEuePXB1/S8+BrOuovXwj5OE/w=;
-	b=dbW1Fh5J0c3EoyGYg5oXVuJZzPdNiapaxcKm0ZJ+qIStRzEVtmSmNSATazDIr2C6Z90z
-	 aS3joiJ0iv2OcBlnEOigu2BMxKS7YI9cCr5GE42iXt1QRff8stf/iNALNPvg4DDYBHtaB
-	 AQMW0coDVFxUZsDxEBPlv8z7mdwzVCsTC4xeBTWpoFtQMAHaEr5zbz8bfJ3ksUCXb6maa
-	 HmNuLiBWUVuU1FI8uqy3VlWYCc3xJR5ZgECsdCypQrZiu2n2Q6UdXEVFGB5ltunY0jPUu
-	 QHzDTu3Ls/YB6lRe7g39KusWSyHk+ME+j+xSWD8CvibMTgyBLkmQxKTxPIXnaAAY/9A==
+	bh=yP5iKKLivSgSoc7AXsyz8BOPcUywSqNr1owh92olMFI=;
+	b=RtMqV5G/luzwNJMDMhzosnFPbXwHQbN6n8Reeyf1ffLbvyW7WCPYkWSAf1RglsR9vSb7
+	 XS9NB4fX+lfMu2DxgXHNcsAcs/kY02IWxcjXRCIpbRhc7E0nvtKSZ/biNCi4Dk+nDPDTz
+	 MgTsB3DIx0mql3b6G+T1wIbuf95FAmLdcKJ/gz2D+AYdJGBry2dai3dc0v8/2CBmwA+/Q
+	 EFc/Pf1oDTBtRP55mZTiWr1TbxE8w6vlGkMhJZfmC31y4GQ/1MxzH6R0f0aQ9x4gl+UDB
+	 3AiRQyyyGltmPo4tounQO7g9Yo0WXQ20mqT1dqYFaHz6rcFWOJ87B66I09z7cTmoAsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYH2d0fV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWd76aPl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC72606A31D;
-	Sun, 13 Dec 2026 11:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB68606A33A;
+	Sun, 13 Dec 2026 11:52:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYH2d0fV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689B61F01562;
-	Sun, 13 Dec 2026 11:52:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWd76aPl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D2D1F01568;
+	Sun, 13 Dec 2026 11:52:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162760;
-	bh=jbW15Kz1ae0s+OSzwaEuePXB1/S8+BrOuovXwj5OE/w=;
+	s=k20260515; t=1797162765;
+	bh=yP5iKKLivSgSoc7AXsyz8BOPcUywSqNr1owh92olMFI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JYH2d0fV9RRog03w/tXwHD5wYP12Jh4mbIZp9Dru4h2VSJ2KfbP7F/q5GoJ1II69g
-	 XM449lAqhMe0FzRfGabgKOSoN0I+U8Dv6G2aTRPWwT7tbpWkd9PdizbWAyEEiW288b
-	 vcpiL0RYBvV7IolUduQYXrLu1iVz7rFktmKZ5Cw5YXVbRoRcB4tgKPo2w2RmCaUQ62
-	 EvXH/rNXcVTbort0XBLskhsV9k/i4kmOC6y8yeZCWLbTE476jsUF5kgrRDIGtErW59
-	 bz4TgkjxYXdoO9HP6Q1x6hs71ugoiF0IrBBgWbRwhGxH1HviSCstY8kvZQ691yrjF6
-	 KisVGbXz9YnQA==
-Subject: Re: [PATCH net-next v23 04/15] net: dsa: realtek: rtl8365mb: set
- speed for family D
+	b=WWd76aPl5HtyK1isVlDzTrro7PAiizLk0213hl0N5IsfZlk0unYwqKacUybZt//Lx
+	 HzF5yvqTA2zdow+HtoH11Q9DMcByaBgPeqdlklbSv/rVLU+gtWj6H9ZbreZs8Bn6Hy
+	 R2dlJzV4Sv5jr938C7kkGDYK7zD6Gmk/XEFS5Xw+bkD74GkYlqD3QfL1u87Qh+t9ob
+	 dnzTsgf0mVqw44dYCyTMDfDiAQQxIzbBC4jKnM6Dw7lDbsMnUw2N+eogm1Tv5RgtDk
+	 K6UlrQckTj8c4C/CPwBZsa+y7lAb226W4Aarr0pvwAHaYpgoN5h775+m6DDldD9ADx
+	 AVTcBTA3DQ08Q==
+Subject: Re: [PATCH net-next v23 10/15] net: dsa: realtek: rtl8365mb: add
+ family D SDS13 PCS support
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,10 +51,10 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Sun, 13 Dec 2026 11:52:38 +0000
-Message-ID: <179716275895.3136.14962612602911311570@kernel.org>
-In-Reply-To: <e73c39d2-c998-45b7-9f3b-787d9aba0a19@yahoo.com>
-References: <e73c39d2-c998-45b7-9f3b-787d9aba0a19@yahoo.com>
+Date: Sun, 13 Dec 2026 11:52:44 +0000
+Message-ID: <179716276423.3136.1213986937342442082@kernel.org>
+In-Reply-To: <8f8eefc0-c6af-4c16-bea9-76b761933f2e@yahoo.com>
+References: <8f8eefc0-c6af-4c16-bea9-76b761933f2e@yahoo.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,133 +74,95 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] net: dsa: realtek: rtl8365mb_d_ext_config_forcemode() duplicates
-  family C logic
+- [Low] The commit message says "Keep the existing family C path
+  unchanged", but the patch also changes the SerDes indirect-access…
 
 --
 
+net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
+
+This commit extends the RTL8367S SGMII/HSGMII PCS code to family D
+switches, whose CPU SerDes is reached through the indexed SDS13 window.
+It adds the family D tuning tables and the family D SDS_MISC programming.
+It also serializes each SDS_INDACS indirect transaction with map_lock.
+
+> Realtek RTL8367D port API distributed in the TP-Link ER7212PC v2 GPL
+> release 2.2.3 (dal_rtl8367d_port.c: SGCfg[] and HSGCfg[]). Keep the
+> existing family C path unchanged and select the new behavior from the
+> driver's chip-family metadata, making the implementation reusable by other
+> family D boards.
+
+[ ... ]
+
+> Serialize each complete SDS_INDACS transaction with map_lock and use the
+> non-locking regmap while it is held. The data, address and command
+> registers form one shared indirect-access window and must not be
+> interleaved with another read or write.
+
 > diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index f176726e92826..1987e4dda782a 100644
 > --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 > +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> @@ -1729,6 +1751,92 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
+
+[ ... ]
+
+> @@ -1380,68 +1421,97 @@ static int rtl8365mb_ext_config_rgmii(struct realtek_priv *priv, int port,
 >  	return 0;
 >  }
 >  
-> +int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-> +				     bool link, int speed, int duplex,
-> +				     bool tx_pause, bool rx_pause)
-> +{
-> +	u32 r_tx_pause;
-> +	u32 r_rx_pause;
-> +	u32 r_duplex;
-> +	u32 r_speed;
-> +	u32 r_link;
-> +	int val;
-> +	int ret;
-> +
-> +	if (!rtl8365mb_get_port_extint(priv, port))
-> +		return -ENODEV;
-> +
-> +	if (link) {
-> +		/* Force the link up with the desired configuration */
-> +		r_link = 1;
-> +		r_rx_pause = rx_pause ? 1 : 0;
-> +		r_tx_pause = tx_pause ? 1 : 0;
-> +
-> +		if (speed == SPEED_2500) {
-> +			r_speed = RTL8365MB_D_PORT_SPEED_2500M;
-> +		} else if (speed == SPEED_1000) {
-> +			r_speed = RTL8365MB_PORT_SPEED_1000M;
-> +		} else if (speed == SPEED_100) {
-> +			r_speed = RTL8365MB_PORT_SPEED_100M;
-> +		} else if (speed == SPEED_10) {
-> +			r_speed = RTL8365MB_PORT_SPEED_10M;
-> +		} else {
-> +			dev_err(priv->dev, "unsupported port speed %s\n",
-> +				phy_speed_to_str(speed));
-> +			return -EINVAL;
-> +		}
-> +
-> +		if (duplex == DUPLEX_FULL) {
-> +			r_duplex = 1;
-> +		} else if (duplex == DUPLEX_HALF) {
-> +			r_duplex = 0;
-> +		} else {
-> +			dev_err(priv->dev, "unsupported duplex %s\n",
-> +				phy_duplex_to_str(duplex));
-> +			return -EINVAL;
-> +		}
-> +	} else {
-> +		/* Force the link down and reset any programmed configuration */
-> +		r_link = 0;
-> +		r_tx_pause = 0;
-> +		r_rx_pause = 0;
-> +		r_speed = 0;
-> +		r_duplex = 0;
-> +	}
-> +
-> +	val = FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK,
-> +			 r_tx_pause) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK,
-> +			 r_rx_pause) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_LINK_MASK, r_link) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_DUPLEX_MASK,
-> +			 r_duplex) |
-> +	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK,
-> +			 r_speed &
-> +			 RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK);
-> +
-> +	/* Speed is 3 bits on family D: bits[1:0] go into FORCE_SPEED,
-> +	 * bit[2] goes into FORCE_SPEED2 (register bit 12); only 2500M
-> +	 * sets it. Register bit 13 is reserved.
-> +	 */
-> +	val |= FIELD_PREP(RTL8365MB_D_DIGITAL_INTERFACE_FORCE_SPEED2_MASK,
-> +			  FIELD_GET(RTL8365MB_D_PORT_SPEED_MSB_MASK,
-> +				    r_speed));
-> +	ret = regmap_write(priv->map,
-> +			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG(port),
-> +			   val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_write(priv->map,
-> +			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_EN(port),
-> +			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_ALL_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-> +
->  static void rtl8365mb_phylink_get_caps(struct dsa_switch *ds, int port,
->  				       struct phylink_config *config)
+> -static int rtl8365mb_sds_write(struct realtek_priv *priv, u16 addr, u16 data)
+> +static int rtl8365mb_sds_write(struct realtek_priv *priv, u8 index,
+> +			       u16 addr, u16 data)
 >  {
+>  	int ret;
+>  
+> -	ret = regmap_write(priv->map, RTL8365MB_SDS_INDACS_DATA_REG, data);
+> +	/* SDS_INDACS is a shared indirect-access window. Keep DATA, address and
+> +	 * command together so another access cannot retarget this transaction.
+> +	 */
+> +	mutex_lock(&priv->map_lock);
+> +
+> +	ret = regmap_write(priv->map_nolock, RTL8365MB_SDS_INDACS_DATA_REG,
+> +			   data);
+
+[ ... ]
+
+> -static int rtl8365mb_sds_read(struct realtek_priv *priv, u16 addr, u16 *data)
+> +static int rtl8365mb_sds_read(struct realtek_priv *priv, u8 index,
+> +			      u16 addr, u16 *data)
+>  {
+>  	u32 val;
+>  	int ret;
+>  
+> -	ret = regmap_write(priv->map, RTL8365MB_SDS_INDACS_ADR_REG, addr);
+> +	/* Serialize the complete indirect transaction, as in sds_write(). */
+> +	mutex_lock(&priv->map_lock);
+> +
+> +	ret = regmap_write(priv->map_nolock, RTL8365MB_SDS_INDACS_ADR_REG,
+> +			   addr);
 
 [Severity: Low]
-Most of this function repeats rtl8365mb_c_ext_config_forcemode()
-right above it. The repeated parts are the rtl8365mb_get_port_extint()
-check, the link and pause translation, the SPEED_1000/100/10 and
-DUPLEX_FULL/HALF decoding with the same dev_err() messages, zeroing
-everything on link down, and the FIELD_PREP() packing of TXPAUSE,
-RXPAUSE, LINK, DUPLEX and the low speed bits.
+Is "Keep the existing family C path unchanged" in the commit message
+accurate?
 
-As far as I can tell, the two functions differ in only three ways:
+Both families use rtl8365mb_sds_write() and rtl8365mb_sds_read(), and
+neither helper checks rtl8365mb_is_d(). On RTL8367S and RTL8367SB, the
+helpers now hold priv->map_lock for the whole DATA/ADR/CMD sequence (and
+for the BUSY poll and DATA read), and they use priv->map_nolock. Before
+this patch, each access went through priv->map on its own.
 
-- SPEED_2500 encoding: 1000M on family C, value 5 on family D with
-  bit 2 routed to FORCE_SPEED2.
-- Force enable: FORCE_EN in bit 12 on family C, the separate
-  0x12c8 + port register on family D.
-- Force register index: extint->id on family C, port on family D.
+This affects every SerDes access from rtl8365mb_pcs_config() and
+rtl8365mb_pcs_get_state() on family C. The CMD word also gains
+FIELD_PREP(RTL8365MB_SDS_INDACS_CMD_INDEX_MASK, index). Family C passes
+index 0, so the value written there does not change.
 
-Nothing is broken today. However, any future fix to the parameter
-handling will have to be made twice, and the two copies can easily
-drift apart.
+The last paragraph of the message presents the serialization as a
+requirement of the shared window. It does not mention that this also
+changes locking on family C.
 
-Could the common validation and bitfield packing move into a shared
-static helper that returns the encoded speed and the common register
-value? The per-family callbacks would then keep only the register
-layout and the enable write. That would still dispatch through
-ext_config_forcemode without any rtl8365mb_is_d() checks.
+Could the message say so? Could it also say whether this fixes a family C
+problem that was actually seen, which would need its own patch with a
+Fixes: tag, or whether it is only hardening?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/c445d2af-893b-4249-ae28-765837afb33f%40yahoo.com
