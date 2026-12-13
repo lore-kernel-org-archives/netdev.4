@@ -1,59 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797167287;
-	b=lkYOlHvWEtb7Bxi+IiwKn/Q47npH++lMjb9AxhEP7yptm+JSWMhiqjogLDq4hvu+R7Y9
-	 IWXzqxPTlRHkOZjbqM9rU4dogHmd91sqliJ1BbxElpM/XnXIWwlAKXafmEPTSk0F/lohU
-	 kIvtFHNOkaRDdXKLi7n6lVvoOUtLG/Eun6+waLl64L24P1pJmX2ndyR6QiSQevHRWKhrn
-	 HjBP8IfsGkq6fZqKk1kJ1W96cLiNC1w4x01Mjvb72/9ZdTTmhA4LcX1Z638j2LBRMztZD
-	 /nHkSqq+6mRjAwfQ6mD9GHSNyNgi+Yww2bThbV0xZ8kdfeEtVI+a8Jb4h7wJ7dgNh2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797167287;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=40l5qBq9NwG2Q1r9Krzja2o4m6J6XbbAK01uHtokyvE=;
-	b=1NRgUY9+gxL0OeGgyZVuHJg2wanLO7oAFHl6amBH3QVpVl9wYHrVIQMgZiCcubTvnnvg
-	 7tFkWFpoSTiIAEN37bPQMQUp4CMxf+vw4wJE/6McDkwzpQypl1wBVkG0ZcIQUnXmqE2ew
-	 Dx0d5BCUe38WTUGzyGZTD7DADx55EPxQ3768glWa0wOPe/8IXirKl3VEvxd2umIXqy8P9
-	 lUd51P+x4ItdD3LsTwmHQFrFX6MF6JgGnym+0tIPp2O78Rn255k0PRJAnnME8m59Xl3jZ
-	 ckBhza4dYhNlWPuz42U1tIkeaW5FBxxepgaflwEgZzKdGCC4q2nb6ATWKS6WYxAK0VA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqzN7JIh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797167401;
+	b=iGDH0FlQf2Sfk0rP+fsaxXcGVo6AMDPj44rrIx9gP8ghKEUEz4JIkFjd0IRd7LLxy/qz
+	 mVHIfRJDq09j3FAsAEzeezIH8NDkmf//RqXFenoGnoCUzzo9SvlDBosLb0dPzmKhDCFcw
+	 63nde1KDLsYHZ2QAu1mLsuG7eyYiTboUvGx63JJhwUwgs8Pd8g94mzqKHkInkKoC+NY+Z
+	 dAoEHWIJBTNCh3QYjcWcc2qIZs0/5n0oH8lkiwaN8RlzN8tVlv4T1YR8V48uxn9Q7fznI
+	 bVobj7NSCE/9KGhRrx/gzd70ExwaJVh3iDFvTBeApEguV8IzbqGbCy/x5539S06gtGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797167401;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TicmioZxT2WBZn8SPoQ46ok7uxsX13qZmbKeC92SZK4=;
+	b=qw7+hD5HIDkFZtxNJhUMCzOZl/MrhEnRKsIZz2dn2K59gj1wrMSu088ip6fE1urkRMIN
+	 zj1kZyNGLKHSlKZK+myTYdG/SemiAEEHAMG55gGeAxS/0IunjXNVwm7bQE4gPfGRnd3ma
+	 wg8ra+2QateNLCfzzpNx1LD8CNvSjvoOVuNahGo5FNjIsi5hx8t2rbNHXtgXMtCG/gXSA
+	 GPgMx458xDFC3Ctg3To+hNHLEGsmCdR1kHRxQwULyzg3rTRGiswslyuV7BsEa+lwnFAt/
+	 RbEamHn8Ep+o/1ATCxrwJ8ufNlh6WaSJedqjwmWVQiDFpTHlRric1Osx4H6JZh3pxFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OWlu9wSO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012010.outbound.protection.outlook.com [40.107.200.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5080D606A31D;
-	Sun, 13 Dec 2026 13:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1F0606A329;
+	Sun, 13 Dec 2026 13:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD1F0606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqzN7JIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCC11F00936;
-	Sun, 13 Dec 2026 13:08:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797167286;
-	bh=40l5qBq9NwG2Q1r9Krzja2o4m6J6XbbAK01uHtokyvE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CqzN7JIhLRSrRPwAzKl2n8gmxEmPGX/oYPdfxeltQn24w5Pn3+r6yLswlskaE6Wot
-	 4TieTU4rEvMPMPAGxloll7mDb0K/gyuHWsfAxJJGLCnXAAx2DzC/DsSl2ujp0oNOBR
-	 5kEcM5vS1SrZOFONip92rVjBTJchyrjLNRDNYYNOEfEL9jdv2TaHXrMLzu7yh5pQac
-	 DSQS3apwhXpDIfTTofz59BkTwlclxjqqBW9ZHTVjVY4LF5w/aQ727rDNFpEabQV/YX
-	 cAFqAftaXoe6hiWZfA/2tg9fwVeF52dKacwyT0uYFUaHCOqjdTdKppPldBQ/Be2dBr
-	 GG5sGdiv1Bh8A==
-Subject: Re: [PATCH net-next v2] ip_tunnel: handle a tunnel MTU below
- IPV6_MIN_MTU like sit
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
-Date: Sun, 13 Dec 2026 13:08:05 +0000
-Message-ID: <179716728584.3136.13817163182451028628@kernel.org>
-In-Reply-To: <20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487@jamessawyer.co.uk>
-References: <20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487@jamessawyer.co.uk>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OWlu9wSO
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OjsQK6ZZ21qFXP1617eXB+kOh8yOajQuxKH+DOS+BMz76x5UmKL6sXnCSgyC4BGR+kAVe8sqcFW46SbALAGoiO9ZgTW6ELpJ9JOqvUxo0nwFjX1fuk1j/iUlb38PhMOOXYQKPFQhRah5KZB+Fkyeh3/G6HAX6TFHHO5eWAgu2TOP+y1Z0znrYazLDxZaaPaS0jnpwdrFoeFpSM36U+gfByMl66rYlytrObmZvEh2PDunwpSaUlDsgTM7pw+MZLAou/nOGVfvF/jVqQIpHsNQJdAiMA9+XoAVAFfS/YwMmN1pJQh81IwCpvSpk2USTnFm00sksenmaNGfOZtvRkiYeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TicmioZxT2WBZn8SPoQ46ok7uxsX13qZmbKeC92SZK4=;
+ b=sLdWNH8vG9sHyQmInyqR70zM0tM8nIEtLl4duPgh56RdMKhjSYdPqxq66pXpBFfgZ8Cu538bApJLUcn2Qyxw5Gi7kA53frGG/SapouZbo6ySbxvWk8SPRd8FcPblhZqyJuj2EVdfsQDILN9EXhisoBSKxQi0ABIHfcOC9LfjNAzB899yevdV47vGIOjGAT0eiK8GudiAAp8UNn4sY+ZEbq7nzRn2EaqpUMDGK9q5Sf/Hy1eh/o0i8aYuFYnKFWA5IMn/L/iR18dkxxd39M4ivoKYVLthjPCHYIf1V4tpEwxf7NtcTa03iBMsvLBKNWjihEW9d8C4CT6xd+sUW9h2pA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TicmioZxT2WBZn8SPoQ46ok7uxsX13qZmbKeC92SZK4=;
+ b=OWlu9wSOMf5jVMT7TJlA1tP6fqh9057eDGdzWWybMYfM65deAdHzsnfTmQrdaiI6v1jznXkVmXnwrRFb9+ffDrxqRoU2+sABkoIChj4JZgVpnP3hJJsAt3VklZVrRwjxm4u9CeJkwRrCeCXoarCjoNJop9msHIVBRQ6H0H8Fnnk3hq6H2zug8sKVVx1Yzz17X5tKFKVgBelGuvhuiKtsTNza3XXesW4fS7mpFYlmlWfH1k+n3sH+Bw1lgbjjmwxDEDmJd8h6au4cdblH+INTWd4T9H9XYbgaKEtRRQiGoSBXC76pycrbMEOJYldnPfLtw28Sj7j4rvciub8sJw5qWQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by SA3PR12MB7784.namprd12.prod.outlook.com (2603:10b6:806:317::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Sun, 13 Dec
+ 2026 13:09:55 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 13:09:55 +0000
+Date: Sun, 13 Dec 2026 15:09:46 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Vladimir Vdovin <deliran@verdict.gg>
+Cc: netdev-bot+sashiko@kernel.org, dsahern@kernel.org, davem@davemloft.net,
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+	willemb@google.com, horms@kernel.org, shuah@kernel.org,
+	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v6 1/2] ipv6: Cache pmtu for all paths of a
+ multipath route
+Message-ID: <20261213130946.GA613859@shredder>
+References: <179698144620.3148.2664627778530970650@kernel.org>
+ <20261211103824.83185-1-deliran@verdict.gg>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211103824.83185-1-deliran@verdict.gg>
+X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::12) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,170 +99,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SA3PR12MB7784:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6600138a-1000-45b9-2f2f-08df591a615f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|10067099003|261026121527099003|261102123227099003|261021121427099003|261022075727099003|261009223027099003|6133799003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	ZCmpu0NdnzijKVrKOrO78ETNQZHF4gOdJ5A3O5rHFy8ZrHY+7XM4IelFw08rI71e+rzl7Fgf+vXIEU5xiYnVAEbIxAuUP6v+DTj83yWS+bFNdhl3Wdc2G5Q6yGb2GywtQZ98s6XLp+EpBeApgW5PB6jckLBIQof6Shzj7Irc0WzmjULyylNi8dOgwMIHju0eucfhP2+LVTRyh/W2h8pdIJDKikGb3nSNlcZdxRTgcxMbRevBCFsiDEVBrMSBE+7H2jhyTBPY527r2OS8loSlrbsURH9T/B05B6hGTI0ItWJdzYoK5KTdT/To0r4wfGUoDAi02aJuqjD5sr+EBWsGUNmXlSvPQsa9+Dncco11uQTzisZ2xpfntCMaqvwqf+ZURk1Pe6uLmrsFTity1Sv8pFCP0wOylBS8SxSQRM4qcNKdlDNJNeCwcZCkqPbU/bqF85WU5eWkgNDzM99z5dHU2bb7gjGsVxs3lAjDmRZbtVgMaTCVtM8rqplN1sBJmDYYPHVCWZkroaSEP7BHqqYb3NtJZ4+I6SH0LDcsceTmR0iUog8+bPdHjpAzhtFzJ+njxnCYIzdUww6f9WlKbTOZmZs8zCpILVAQOVdU6aDRirvN6d+5EWVZvbUTn09EmlXcVs28Ca4NVAb8RTfIkCWIux54lMDWeS9CebcVv0khJ6I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261026121527099003)(261102123227099003)(261021121427099003)(261022075727099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?veUzV4+LobvL8vZK9hUwMOL2HNmZ1RXl1D8P9u32oKgNipFGyWehh7nR0dPX?=
+ =?us-ascii?Q?i6PL7/HH/Lrf8jFk35IoXVzi3sE19QSG7d8EyXXY1DOCEjztajU0QkMJbeZP?=
+ =?us-ascii?Q?TD/AXSoqKsy69o3+DySZ3edLxEBf9gwmtnsvVtCkV4um3Vfh0tWACrxw++b+?=
+ =?us-ascii?Q?8UyPBOmhphgb+rO4jgGwDg2zlxKMbZ2rMqRpl3oQ/1rG9PWr9ro6FDrjwDnD?=
+ =?us-ascii?Q?t+wafNtbRSNtbYe180RLFzaBHMQJN8vv6aVLUzleA6+xlH0WEZ84wqEYsG3P?=
+ =?us-ascii?Q?iDEr0zR7j8zL9rSwoYSwyugbU8slhfk878I3EGcOBSS4pH3502lhd95OHfaS?=
+ =?us-ascii?Q?HovUd+hjA54lxrjpBXk9Y+Cxwsll6o1suaiCEuVkgeLxJCgnP76yjLMxhYMC?=
+ =?us-ascii?Q?en5vOanTeSzOD4RVaG8Q9IcR2UzXb5mvMuUPYa/lxKxs4VoaoSZca4maSo3J?=
+ =?us-ascii?Q?ggXkun2ZbHNe7Kaloi3Ap7+1e1yacSsFhdR9F+TvXm2E3870O+KBsPf1iUOF?=
+ =?us-ascii?Q?2dLU/LaRLa7LxgnPJLLvv9nRYfhm8JM22DaQPbIgv7o/Jmh0C/0DMpZHjqDe?=
+ =?us-ascii?Q?f5noy5/u7OtR3iTtriiH65zEQQG676+x0Yg9YTy9oxaIOx3zdydLQdlU6DWu?=
+ =?us-ascii?Q?F8NzOiD0k+6DtXb9t9KaVS2924a5Gw8Nmk2pd9eeaiu++fZyWhm8p0vKbBp9?=
+ =?us-ascii?Q?dDPMaDe94tgL3KZo4YE+YO7P/hEjvprXkTkMjDmxGDnnF1ahpE6uAp2vy4K8?=
+ =?us-ascii?Q?kcvK8t5HUOufQFxnsmqbI6wOBtZFhD3Knb4wsg2F22VUJYHVXR0gRRTRP3G8?=
+ =?us-ascii?Q?B7wGrvOMOkQJZ197L/ervocifk+fhU8i3HjLCWcMbZxiDRxNHb2sst2kocmD?=
+ =?us-ascii?Q?mPD61sodJ+0KVhNCjfFvIO+pLkjKp3HTKo9DC1vzCb8TJ5NisdHGMJX7TUxi?=
+ =?us-ascii?Q?ZML/4V1p2JwfxIZdiWsRw6vRb+BrPCyOsSjGLn0ZlZUYS8yx1G3kDeO+R7Yl?=
+ =?us-ascii?Q?YY3Rb7lUp8z8b6xzzl1+vOxpVz+cJxwKvWTblV87iiiw40fkoZ7RozYDkgzw?=
+ =?us-ascii?Q?3yyFke2gPgoXKhL0zI7Ef3JtdjWm4CzQ8Zht/xFoyS+hiDVL9cWJG9bm3uWm?=
+ =?us-ascii?Q?3mijGtEYJjC9A0PK1YJFu7u5OXtjmp1FxQTnAnTUWBiBnSUkS0P5w9c6TfGw?=
+ =?us-ascii?Q?YM1MelFMTJxSqzf5j//fnreg5+GZhTg5vGYRfpSPOrWtw8Xtnog8yakLvO+T?=
+ =?us-ascii?Q?qvjilpO1omh2KJvoZHmtcVJYYH61ZyutTHl589U+JUWGBOVN45CVufz9WmiX?=
+ =?us-ascii?Q?9KLAMjAxJJ77bqzVrR3XIG9owQpJWOKH0gumWO0g8hP1LmpCVF7egxnSiSw8?=
+ =?us-ascii?Q?2SQWnsBMiLKSZS5Q2IM5xa2y/f9fk5eRGKEgxtyIfB6NbJ1rJFfupRl6uSg6?=
+ =?us-ascii?Q?s3ITXlNvfofOBKklEyrdYI8mO/kSMI0ZNVo+fOf/j7snQID+OxsPeNoWhnK5?=
+ =?us-ascii?Q?YWegPtfEfT8JGE8wCAll79OalPotQMNCxI+k9vy/Yfwq5vBOvruJOwMAh15R?=
+ =?us-ascii?Q?Q307VCmZ4bb/oAvHrLAd35SSDBD0so1u8iyndWA8SlkwNWIqx5tyu6sxJ3+F?=
+ =?us-ascii?Q?V4sAJvBWiW/gh8rwg0yX4s1aNDPB0zi856ETi2DEBIgVQ8RuC1girB6tmd5Q?=
+ =?us-ascii?Q?DCGQ5LWqi5Vt84b/V1DUQ3gcwOsGVC67xMI71Hm0Ok3tKkTq?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6600138a-1000-45b9-2f2f-08df591a615f
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 13:09:54.9522
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DJVc5en81RMcmILRdsKJxgMscd6BN8vIycj3PXZDYsN0ZFRQonKVDjuhyhAeK6su8PBm3cHwqnvl9drAahrSMA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7784
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Fri, Dec 11, 2026 at 01:38:24PM +0300, Vladimir Vdovin wrote:
+> > Have the dst accounting effects of one exception per path been
+> > considered?
+> 
+> Each new exception counts toward gc_thresh, so a wide ECMP route can
+> reach the threshold sooner. Crossing it triggers a GC check. Allocation
+> can still proceed, and ip6_dst_gc() rate-limits the scan.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Yes. Note that the number of exceptions per nexthop is bounded by the
+size of the exception table, similar to IPv4. Also, David is working on
+removing the IPv6 dst GC, which will make this comment irrelevant and
+make IPv6 similar to IPv4 in this regard.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+https://lore.kernel.org/netdev/20261202015529.7846-1-dsahern@kernel.org/
 
-- [Medium] The commit message describes underlay PMTUs below 552 as
-  already working ("values below 552 are stored locked and…
-- [Low] The commit has no Signed-off-by tag.
-- [Low] The patch title says it handles a small tunnel MTU "like sit",
-  but it copies only part of sit's logic.
+> > Can this cache an unreachable dst as a PMTU exception on a path whose
+> > device has lost its inet6_dev?
+> 
+> With an explicit route MTU, fib6_mtu() can pass the check even if that
+> nexthop has no inet6_dev. ip6_rt_cache_alloc() can then return a clone
+> with dst.error set, and v6 can insert it. I haven't verified how long
+> the exception survives after IPv6 is restored on the device.
+> 
+> Ido, would you prefer a check for dst.error here before insertion?
+> That would keep the early return and the multipath walk as in v6.
 
---
+Yes, something like:
 
-ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index d0cd3a60ac8c..dca8f8f771e6 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -2951,7 +2951,7 @@ static int rt6_nh_update_pmtu(struct fib6_nh *nh, void *_arg)
+ 	rt = ip6_rt_cache_alloc(res, arg->daddr, arg->saddr);
+ 	if (rt) {
+ 		rt6_do_update_pmtu(rt, arg->mtu);
+-		if (rt6_insert_exception(rt, res))
++		if (rt->dst.error || rt6_insert_exception(rt, res))
+ 			dst_release_immediate(&rt->dst);
+ 	}
+ 
 
-For IPv6 payloads on tunnels that are not collect-md, this commit makes
-tnl_update_pmtu() raise the computed MTU to IPV6_MIN_MTU and clear the
-outer DF bit when the underlay path leaves less than 1280 bytes. This is
-meant to match ipip6_tunnel_xmit(): inner packets larger than 1280 get a
-Packet Too Big (1280), and packets of 1280 bytes or less are sent with the
-outer packet fragmented.
+> > Does this need to run the whole rt6_insert_exception() epilogue once
+> > per path?
+> 
+> Yes, each new exception takes tb6_lock and bumps the serial number.
+> An in-place PMTU update skips that work. Group members share a
+> fib6_info, while legacy siblings have separate entries on the GC list.
+> I'd keep the existing insertion path unless measurements show that
+> repeated invalidations are a problem.
 
-> ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+OK.
 
-[ ... ]
+In v7, please also address the duplication Sashiko pointed out in patch
+#2 and drop the extra blank line before setup_multipath().
 
-> This issue was found and the fix written with AI assistance.
-
-[Severity: Low]
-The commit message ends here and has no Signed-off-by tag.
-
-Documentation/process/coding-assistants.rst says AI agents must not add
-Signed-off-by. The human submitter has to add their own Signed-off-by to
-certify the DCO.
-
-Could the submitter add a Signed-off-by for the next version?
-
-> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-> index c73a53df07dce..e247bcd152543 100644
-> --- a/net/ipv4/ip_tunnel.c
-> +++ b/net/ipv4/ip_tunnel.c
-
-[ ... ]
-
-> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
->  	pkt_size = skb->len - tunnel_hlen;
->  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
->  
-> -	if (df) {
-> +	if (*df) {
->  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
->  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
-> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
-> +		    mtu < IPV6_MIN_MTU) {
-> +			mtu = IPV6_MIN_MTU;
-> +			*df = 0;
-> +		}
-
-[Severity: Medium]
-The commit message says:
-
-    values below 552 are stored locked and iptunnel_xmit() already clears
-    DF then.
-
-Doesn't this clamp still change behaviour in that locked range?
-
-If an ICMP fragmentation-needed reports an MTU below ip_rt_min_pmtu,
-__ip_rt_update_pmtu() stores a locked 552:
-
-net/ipv4/route.c:__ip_rt_update_pmtu() {
-    ...
-	if (mtu < net->ipv4.ip_rt_min_pmtu) {
-		lock = true;
-		mtu = min(old_mtu, net->ipv4.ip_rt_min_pmtu);
-	}
-    ...
-}
-
-A GRE tunnel with default pmtudisc has df set. So tnl_update_pmtu()
-computes mtu = 552 - 20 - 4 = 528, and the new block raises that to 1280.
-
-Before this patch, 528 skipped both of the mtu >= IPV6_MIN_MTU blocks.
-iptunnel_xmit() then cleared DF for the locked route:
-
-net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
-    ...
-	iph->frag_off	=	ip_mtu_locked(&rt->dst) ? 0 : df;
-    ...
-}
-
-As a result, inner IPv6 packets up to dev->mtu (for example 1476) were
-delivered with the outer packet fragmented.
-
-After this patch, non-GSO inner packets from 1281 bytes up to dev->mtu get
-icmpv6_ndo_send(ICMPV6_PKT_TOOBIG, 1280) and are dropped with -E2BIG. If
-the sender's PTB is filtered, those packets are lost completely.
-
-Should the commit message describe this change for underlay values below
-552?
-
-The rt6 metric update further down in tnl_update_pmtu() is affected too:
-
-		if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
-			   mtu >= IPV6_MIN_MTU) {
-			if ((daddr && !ipv4_is_multicast(daddr)) ||
-			    rt6->rt6i_dst.plen == 128) {
-				rt6->rt6i_flags |= RTF_MODIFIED;
-				dst_metric_set(skb_dst(skb), RTAX_MTU, mtu);
-			}
-		}
-
-Now that mtu is exactly 1280, this block runs for every underlay value
-that leaves less than 1280. On plain GRE that covers both the locked range
-and the 552 to 1303 range. It writes RTAX_MTU = 1280 on the per-cpu rt6
-copy of the forwarding route, and that value does not expire.
-
-After the IPv4 and IPv6 PMTU exceptions have both expired, ip6_mtu() on
-that per-cpu route still returns 1280. Forwarded IPv6 packets larger than
-1280 keep getting PTB(1280) until the fib6 entry changes.
-
-This is only mentioned in the notes below the line ("With this patch a
-value of 1280 can also be stored there"). Should the commit message
-describe it, or should the patch avoid storing the pinned 1280?
-
-[Severity: Low]
-The subject says this handles a small tunnel MTU like sit. However,
-ipip6_tunnel_xmit() first rejects an MTU below IPV4_MIN_MTU, and only then
-raises it:
-
-net/ipv6/sit.c:ipip6_tunnel_xmit() {
-    ...
-	if (df) {
-		mtu = dst4_mtu(&rt->dst) - t_hlen;
-
-		if (mtu < IPV4_MIN_MTU) {
-			DEV_STATS_INC(dev, collisions);
-			ip_rt_put(rt);
-			goto tx_error;
-		}
-
-		if (mtu < IPV6_MIN_MTU) {
-			mtu = IPV6_MIN_MTU;
-			df = 0;
-		}
-    ...
-}
-
-In tnl_update_pmtu(), any mtu below 1280 becomes 1280 with DF cleared,
-including values below 68 and negative values. That can happen with a
-small dst_mtu(&rt->dst) combined with a large tunnel_hlen (GRE
-key/csum/seq, FOU/GUE encap) or with gretap's hard_header_len.
-
-In that case the tunnel advertises 1280 and sends PTB(1280). ip_fragment()
-then splits each 1280-byte inner packet into many tiny outer fragments,
-where sit would drop the packet and count a collision.
-
-Should the IPV4_MIN_MTU check from sit be added here as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487%40jamessawyer.co.uk
+pw-bot: cr
