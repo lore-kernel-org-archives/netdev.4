@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162563;
-	b=aDPO3Usl9Z1HdGjDqhMDfyrXgF48cqSPUNyVHFt++LVF4IINyHS21os7Jf/yp5M5JNtk
-	 hB+2q7GyHvLrfjcHdvFURlTIqAwPj/gCcnCgdCB5OXVgfbiffAKwyvYkPhkG6qigAaiFh
-	 mrCVsbDQNbZN9+5rn/tw6D7tumlpeM4KnQx+zV3OzFLS5Ul/ijPKh/MC+YS+k5f2LUU0D
-	 G89JSY247FQNLPw9IzkNTj4QuQ+ROGj4vpyWADc2LFvML2zBUDycHtKRgtTRuJT447zEi
-	 j7NZEkFJxSkfRNyJU9DIKjU64FaU6sGQ/ziez7NmfgtfReG+KnFJu9RV5L0mtbrkqtQ==
+	t=1797162568;
+	b=lzXHKI27gEAJ9d+6YqqpK96mg6vPMbVNeS48hBN0WtjBsNGTDV3drfQwtWqoNDnDA6tN
+	 qGlJ8Px5qKfOF9pZHn6Tq7mtH0wJE6ED7DI8P+QsnZEruF/TsjTTa44NjDf0cJULu3Rwq
+	 hA2M96keO5XagaFTxY3yXL7J+eiUF28tNDuqNsCDGsGGgFxqQNd83aH4dv85iofltWHaT
+	 1LZErZ3SDQlFZi4IvwlLUEl5zSlaJf5slrw8ENsXMM4H3iD6qwyyS9ezFS8Pz6xaVGmEZ
+	 AhJ/qRxuRQQIAD1WRzyup2iphQ3xFf/U/sd/wCInQ2LA0yzYWu7xpJuqhuR9Rztsl5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162568;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=VgXwoJRzCbzkceRjy3grurYWNiU49YBePg8W7cJtuNo=;
-	b=S4p68WIc5kh3Yhj/HA653NA5VEZADfKzVU9avlrXT9yXMrxoy2CYGRHWPnNQQjoYK1qt
-	 2bwaQwQW4C5Ed/hc0T7WY/z2DvFw9Q1C4o2PJryM28Fll1o1UcO81Z2IgYv5FQAXG18NO
-	 GiYg8dNOzSWAjFqNnlm/WNiq5mDaGgd32hOthybkIs0zF+/qGoHKdKq679ZdexYwLA+ki
-	 sWmpoSHm6PjqFyagyUi1RyutKg25L0rffkyDRQPncuk1YwdMY39qApIP5ScqUo3um1mSs
-	 1DI/XYFjPIpNPXlSNe6eCbaQ6k+DLbHf5Da66T8/JOHfHeHi5YW8jDPrRF6559Nh0qg==
+	bh=y/Ourt2EXWlyjovI+gmzIQeMA2AGpphqpADqAwzhkuw=;
+	b=S7/0ZkhRMivGuA+f81KkTSFwgz7KmMHaI/OSCpmHZHUSXdIG5kNFMgDtITDRt39ithFE
+	 2MuY3+0SHPjK4yjFKOFEEoZtTBVa1f/8op2EGbY4AtgsOrKz4xfqsn6fO/wK1CpcFa0y+
+	 R+ULSsdh+CAVEjFcJWuGWkH+TPz7a0bY5FlMywPxhDHGpypanmZeiuqqpNEgRW8Qq2P9M
+	 uhQ1GaQUCrSSg5zrof7RcAqFCCeJPku66FBefBBikAI+rkjUVgiQ0dT4zmkZodwVbm4So
+	 pLU2FPqHkW7XweBTZhhU1q/dJEdQtpx0MqrOpSo2/0YpKL24dXeKk8vgHQ3wBc1eERQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2e5u3tF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwAFeN3i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB52E606A31D;
-	Sun, 13 Dec 2026 11:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A157606A681;
+	Sun, 13 Dec 2026 11:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2e5u3tF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6331F00936;
-	Sun, 13 Dec 2026 11:49:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwAFeN3i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E81011F01566;
+	Sun, 13 Dec 2026 11:49:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162562;
-	bh=VgXwoJRzCbzkceRjy3grurYWNiU49YBePg8W7cJtuNo=;
+	s=k20260515; t=1797162568;
+	bh=y/Ourt2EXWlyjovI+gmzIQeMA2AGpphqpADqAwzhkuw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L2e5u3tF7ZZtA0GRiUOj/hZndASfzQYugiOv81WDGua+MwqgHSOIae0rAkjPF9mZk
-	 aah88LgcC/zpGQxSZJ0MXVa6wehlQeBoxICUUdm262k7IS5WPRCNHc4Kc0afaeYbp4
-	 nONQJpdWoaNQMfjlWhzAS2hqZQ5Brq5Zps7n2+mKI8CuObEP9C4T4e/Mo1Zka8Juab
-	 OC57qL1qkaXMUuQsJ7qks3fjI3e1ZmpBXfNtTMoWYn8SB1JjVdn9z55+lFqbg7nxkk
-	 dA7XPvXHcxn4MNVgpgFdORqOprU2ZMSV65/dHeKAknRiYvKRyAsbST7+pYN2Yor6mv
-	 7JJsoXi81WyNw==
-Subject: Re: [PATCH net-next v15 1/6] net: wwan: t9xx: Add PCIe core
+	b=mwAFeN3ipOzscnaDbR/PSBylHour1dk18/4ZkGmG963SVXO6AlH8QsoEcgpUMQl9G
+	 rCPnEmMKbWa3DOIGDLtuML+biFSmQLKsUy/feGUWzZSgZt6SFsjG4TMVpY21rXBpOy
+	 u8+6YKg296MyhWVw7bSeO56sVCLzf1EfTJP4gbGY1qaywELwUXsv9ixSiNWjY4KXsC
+	 Q6md+ONBMgUlaGvtD6U8qdAKYzZ0mIq6QBOQFCvITmtTR/O/C/rAA1kTcYkBcoK3/P
+	 /SYojKmrj4LGVbkREyWVtCdYSjrdAirvnsL6L6fbXfn6arlrL6WCzwTu6lDvia/2Vl
+	 DbGUT/rFLFuGg==
+Subject:
+ Re: [PATCH net-next v15 6/6] net: wwan: t9xx: Add AT & MBIM WWAN ports
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -52,10 +53,10 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Sun, 13 Dec 2026 11:49:21 +0000
-Message-ID: <179716256100.3136.12745445285474856971@kernel.org>
-In-Reply-To: <20261209-t9xx_driver_v1-v15-1-14d1ca382e75@compal.com>
-References: <20261209-t9xx_driver_v1-v15-1-14d1ca382e75@compal.com>
+Date: Sun, 13 Dec 2026 11:49:26 +0000
+Message-ID: <179716256649.3136.10072426063613720663@kernel.org>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-6-14d1ca382e75@compal.com>
+References: <20261209-t9xx_driver_v1-v15-6-14d1ca382e75@compal.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +70,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,256 +81,209 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] mtk_pci_remove() (drivers/net/wwan/t9xx/pcie/mtk_pci.c) sends
-  config requests to the endpoint too early after a reset.
-- [Medium] On the MHCCIF doorbell path, mtk_pci_remove() waits only
-  MTK_MHCCIF_RESET_POLLS × 20 ms (about 3 s) for PCI_COMMAND.MEMORY to…
-- [Medium] net: wwan: t9xx: mtk_pci_remove() clobbers saved BARs if
-  already reset
-- [Low] The probe error path in mtk_pci_probe() (label disable_atr,
-  drivers/net/wwan/t9xx/pcie/mtk_pci.c) releases the low-power hold in…
-- [Low] net: wwan: t9xx: mtk_pci_remove() poll loop ignores device
-  disconnect
+- [Medium] The blocking-write path can sleep with no time limit while the
+  WWAN core's ops_lock is held.
+- [Low] The comment on struct mtk_wwan_port
+  (drivers/net/wwan/t9xx/mtk_port.h) says w_lock "serialises ...…
+- [Low] This patch is the first to send modem RX payloads to userspace
+  (the AT and MBIM WWAN char devices), and the RX length comes from the…
 
 --
 
-net: wwan: t9xx: Add PCIe core
+net: wwan: t9xx: Add AT & MBIM WWAN ports
 
-This adds the PCIe core of the MediaTek T9xx 5G WWAN modem driver. It
-covers probe and removal, MSI-X setup, the MHCCIF doorbell and event
-channels, and the register access helpers. Removal resets the modem
-through ACPI MRST._RST, or through an MHCCIF reset doorbell if that is
-not available, then waits for the reset and restores config space.
-Shutdown runs the same path on a kexec reboot.
+This patch adds AT and MBIM WWAN ports to the t9xx port infrastructure.
+The ports are created on FSM_STATE_READY and implement the start, stop,
+tx and tx_blocking operations. TX back-pressure goes through
+wwan_port_txon()/txoff(). The port core also gains an optional ->exit
+op and a per-port tx_complete hook.
 
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
-> new file mode 100644
-> index 0000000000000..84f81630b8198
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/mtk_port_io.c
+> index 2e07db90a0c4c..e0383b2915b5b 100644
+> --- a/drivers/net/wwan/t9xx/mtk_port_io.c
+> +++ b/drivers/net/wwan/t9xx/mtk_port_io.c
 
 [ ... ]
 
-> +static void mtk_pci_hold_active(struct mtk_md_dev *mdev)
+> @@ -20,6 +24,127 @@ static void mtk_port_struct_init(struct mtk_port *port)
+>  	init_waitqueue_head(&port->trb_wq);
+>  }
+>  
+
+[ ... ]
+
+> +static int mtk_port_wait_tx_space(struct mtk_port *port)
 > +{
-> +	struct mtk_pci_priv *priv = mdev->hw_priv;
-> +	u32 val;
+> +	union ctrl_hif_cmd_data hif_cmd = { .rx_ch = port->info.rx_ch };
+> +	struct mtk_md_dev *mdev = port->port_mngr->ctrl_blk->mdev;
+> +	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+> +	int ret = 0;
 > +
-> +	val = mtk_pci_mac_read32(priv, REG_PCIE_MISC_CTRL);
-> +	mtk_pci_mac_write32(priv, REG_PCIE_MISC_CTRL, val | MTK_FORCE_MAC_ACTIVE);
-> +	mtk_pci_mac_write32(priv, REG_DIS_ASPM_LOWPWR_SET_0, MTK_DIS_LOWPWR_L1);
-
-[ ... ]
-
-> +static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
-> +{
-
-[ ... ]
-
-> +free_irq:
-> +	mtk_pci_free_irq(mdev);
-> +free_mhccif:
-> +	mtk_mhccif_exit(mdev);
-> +	pci_free_irq_vectors(pdev);
-> +	priv->irq_cnt = 0;
-> +disable_atr:
-> +	mtk_pci_atr_disable(priv);
-> +	mtk_pci_mac_write32(priv, REG_PCIE_MISC_CTRL,
-> +			    mtk_pci_mac_read32(priv, REG_PCIE_MISC_CTRL) & ~MTK_FORCE_MAC_ACTIVE);
-> +	mtk_pci_mac_write32(priv, REG_DIS_ASPM_LOWPWR_CLR_0, MTK_DIS_LOWPWR_L1);
-
-[Severity: Low]
-Should this error path release the hold in the reverse of the order
-mtk_pci_hold_active() takes it?
-
-Here MTK_FORCE_MAC_ACTIVE is cleared first. The MTK_DIS_LOWPWR_L1 release
-follows as a second posted write, with no read-back between the two.
-
-The commit message says "a device in low power loses MMIO writes". If
-dropping force-active lets the MAC start entering low power before the
-REG_DIS_ASPM_LOWPWR_CLR_0 write lands, could the L1 disable stay set?
-
-ASPM L1 would then stay disabled until the next platform reset, which
-doesn't match "A failed probe releases the hold". Would it help to clear
-the L1 disable first, flush it with a read, and only then clear
-MTK_FORCE_MAC_ACTIVE?
-
-> +log_err:
-> +	dev_err(dev, "Failed to probe device, ret=%d\n", ret);
-> +
-> +	return ret;
-> +}
-> +
-> +/* Probe enabled memory decoding and only a reset of the endpoint clears
-> + * it again, so the bit reading back clear means the device has been
-> + * reset and answers config requests.  A dead link reads all-ones.
-> + */
-> +static bool mtk_pci_reset_seen(struct pci_dev *pdev)
-> +{
-> +	u16 cmd;
-> +
-> +	pci_read_config_word(pdev, PCI_COMMAND, &cmd);
-> +	return !PCI_POSSIBLE_ERROR(cmd) && !(cmd & PCI_COMMAND_MEMORY);
-> +}
-
-[Severity: Medium]
-Can this overwrite a good saved state if the endpoint has already reset
-by itself before remove() runs?
-
-mtk_pci_link_check() only reads the Vendor ID through
-pci_device_is_present(). If the modem went through a watchdog or PMIC
-reset while bound and the link stayed up below a non-hotplug port, it
-still answers config reads, but with BAR0..BAR5 and PCI_COMMAND back
-at their power-on zeroes.
-
-pci_save_state() then replaces pdev->saved_config_space, which still
-holds the BARs assigned at enumeration, with those zeroes. After the
-reset, mtk_pci_reset_seen() finds PCI_COMMAND_MEMORY clear on the
-first poll, since it was never set again, and pci_restore_state()
-writes the zeroed BARs back. On the doorbell path the MHCCIF write
-through BAR2/3 does not even reach the device, as memory decoding is
-off, yet the restore still runs.
-
-On the next bind pcim_enable_device() only sets PCI_COMMAND_MEMORY; it
-does not program the BAR registers from pdev->resource[]. The new
-driver maps the assigned addresses while the device decodes none of
-them, and it stays unreachable until a remove and rescan or a reboot.
-
-mtk_pci_reset_seen() already treats a clear PCI_COMMAND_MEMORY as the
-sign of power-on defaults. Should pci_save_state() be skipped when it
-returns true here, so the copy saved while the device was configured
-is kept?
-
-[ ... ]
-
-> +static void mtk_pci_remove(struct pci_dev *pdev)
-> +{
-
-[ ... ]
-
-> +	ret = mtk_pci_pldr(mdev);
-> +	if (!ret) {
-
-[ ... ]
-
-> +	} else if (mtk_pci_link_check(mdev)) {
-> +		if (ret == -ENODEV)
-> +			dev_info(dev, "no MRST._RST, trying MHCCIF reset\n");
-> +		else
-> +			dev_warn(dev, "PLDR failed (%d), trying MHCCIF reset\n", ret);
-> +		mtk_pci_send_ext_evt(mdev, DEV_EVT_H2D_DEVICE_RESET);
-> +		polls = MTK_MHCCIF_RESET_POLLS;
-> +	} else {
-
-[ ... ]
-
-> +	start = jiffies;
-> +	end = start + msecs_to_jiffies(MTK_RESET_READY_MAX_MS);
-> +	for (i = 0; i < polls && !mtk_pci_reset_seen(pdev); i++)
-> +		msleep(MTK_PLDR_READY_POLL_MS);
-
-[Severity: Low]
-Can this loop keep sleeping after pciehp has marked the device
-disconnected?
-
-Neither reset is bracketed with pci_hp_ignore_link_change(), so below a
-hotplug-capable port the link drop makes pciehp run
-pciehp_unconfigure_device(). That marks pdev with
-pci_channel_io_perm_failure through pci_dev_set_disconnected() before
-it blocks on the device lock held around mtk_pci_remove(), and the
-marking is permanent for this pci_dev.
-
->From then on pci_read_config_word() returns 0xffff without touching the
-hardware, so mtk_pci_reset_seen() can never return true. The
-pci_dev_is_disconnected() check after mtk_pci_pldr() only catches a
-disconnect that has already happened, and the doorbell path has no
-check at all. There the firmware resets the endpoint asynchronously,
-so the disconnect normally arrives while this loop is running.
-
-The loop then sleeps through every remaining poll, about 1 s after
-MRST._RST or 3 s after the doorbell, with the device lock held. That
-delays the unbind, a kexec shutdown and the pciehp re-enumeration, and
-it ends with the "device not back" warning for a device that pciehp
-is already removing.
-
-mtk_pci_reset_pending() already checks pci_dev_is_disconnected(), as
-pci_dev_wait() does in the PCI core. Would it make sense to stop this
-loop on pci_dev_is_disconnected(pdev) as well, and to return without
-the warning in that case, as the MRST._RST branch already does?
-
-[Severity: Medium]
-Is a settle delay missing between the link coming back up and the first
-config request here?
-
-After MRST._RST or the DEV_EVT_H2D_DEVICE_RESET doorbell, this loop
-polls PCI_COMMAND every 20 ms through mtk_pci_reset_seen(). The
-pci_restore_state() below runs on the first read that shows
-PCI_COMMAND_MEMORY clear.
-
-PCIe Base Spec 6.6.1 requires software to wait before it sends a config
-request to the device. The wait is at least 100 ms, or the device's
-d3cold_delay, after a Conventional Reset, or after link training
-completes on ports faster than 5 GT/s. The PCI core does this before it
-starts polling:
-
-drivers/pci/pci.c:pci_bridge_wait_for_secondary_bus() {
-    ...
-	if (!pcie_wait_for_link_delay(dev, true, delay)) {
-		/* Did not train, no need to wait any further */
-    ...
-	return pci_dev_wait(child, reset_type,
-			    PCIE_RESET_READY_POLL_MS - delay);
-}
-
-That function is not exported, and this path has no equivalent delay. On
-the doorbell path the firmware resets the endpoint asynchronously, so a
-20 ms poll can land well inside that window.
-
-Could this cause completion timeouts, which some root complexes report
-as AER errors? Could pci_restore_state() also write the BARs, the PCIe
-capability (ASPM/L1SS), MSI-X control and the AER/ACS registers into a
-function that is not yet required to accept them? If so, the next driver
-to bind would find unprogrammed BARs.
-
-> +	/* Keep waiting, up to 60 s in total, while the device does not
-> +	 * answer config requests and its link is up.
+> +	add_wait_queue(&port->trb_wq, &wait);
+> +	/* The check takes submit_lock, so it cannot be a wait_event()
+> +	 * condition.  An error from it is left to the submit to report.
 > +	 */
-> +	while (time_before(jiffies, end) && mtk_pci_reset_pending(pdev))
-> +		msleep(MTK_PLDR_READY_POLL_MS);
-> +	if (!mtk_pci_reset_seen(pdev)) {
-> +		dev_warn(dev, "device not back %u ms after reset, config space not restored\n",
-> +			 jiffies_to_msecs(jiffies - start));
-> +		return;
+> +	while (mtk_pcie_hif_cmd_func(mdev, HIF_CTRL_CMD_CHECK_TX_FULL, &hif_cmd) > 0 &&
+> +	       test_bit(PORT_S_WR, &port->status)) {
+> +		if (signal_pending(current)) {
+> +			ret = -ERESTARTSYS;
+> +			break;
+> +		}
+> +		wait_woken(&wait, TASK_INTERRUPTIBLE, MAX_SCHEDULE_TIMEOUT);
 > +	}
 
 [Severity: Medium]
-On the doorbell path, what happens if the firmware accepts
-DEV_EVT_H2D_DEVICE_RESET but resets the endpoint after this window has
-passed?
+Can this wait leave other users of the same port stuck in D state?
 
-mtk_pci_send_ext_evt() only rings a doorbell, and the firmware decides
-when the endpoint resets. Until it does, config reads succeed with
-PCI_COMMAND_MEMORY still set. mtk_pci_reset_pending() therefore returns
-false, and the wait is bounded by MTK_MHCCIF_RESET_POLLS * 20 ms, about
-3 s.
+The call chain is:
 
-If the reset lands later than that, remove() logs the warning above and
-returns. The pending reset is not cancelled. Nothing restores config
-space when it lands, so the endpoint goes back to power-on defaults by
-itself: BARs cleared, Memory Space Enable cleared, MSI-X disabled.
+wwan_port_op_tx()                    /* mutex_lock(&port->ops_lock) */
+  mtk_port_wwan_write_blocking()
+    mtk_port_wwan_tx()
+      mtk_port_common_write()
+        mtk_port_wait_tx_space()     /* wait_woken(MAX_SCHEDULE_TIMEOUT) */
 
-If the driver was bound again in the meantime, for example on a module
-reload, wouldn't the late reset also wipe the ATR windows, the
-force-active hold and the IMASK settings that the new probe just
-programmed? Below a non-hotplug port, nothing recovers the device until
-the driver is bound again.
+The loop ends only in three cases:
 
+  - a TX completion
+  - a port disable that clears PORT_S_WR
+  - a signal to the writer
+
+The modem could stop draining CLDMA1 TXQ(2)/TXQ(5) without the FSM moving
+to FSM_STATE_OFF. In that case the writer sleeps here indefinitely and
+holds ops_lock the whole time.
+
+Meanwhile, poll() on the same port blocks in wwan_port_fops_poll() on
+mutex_lock(&port->ops_lock). A second writer blocks the same way in
+wwan_port_op_tx(). Both of those waits are uninterruptible, so the tasks
+ignore SIGKILL. They can also trigger hung task warnings until the first
+writer is signalled or the port is disabled.
+
+The commit message says this is intentional:
+
+  "Like the t7xx .tx path, this wait sleeps interruptibly under the WWAN
+  core's ops_lock, with no timeout."
+
+Would a bounded timeout be worth adding here? It would cap how long the
+other ops_lock users stay blocked.
+
+> +	remove_wait_queue(&port->trb_wq, &wait);
 > +
-> +	/* The reset returned the endpoint to its power-on defaults: put back
-> +	 * the saved config space for the next driver that binds.
-> +	 */
-> +	pci_restore_state(pdev);
+> +	return ret;
 > +}
+
+[ ... ]
+
+> @@ -192,8 +317,309 @@ static const struct mtk_port_ops port_internal_ops = {
+
+[ ... ]
+
+> +static int mtk_port_wwan_open(struct wwan_port *w_port)
+> +{
+
+[ ... ]
+
+> +	mutex_lock(&port->w_priv.w_lock);
+> +	ret = mtk_port_common_open(port);
+> +	if (!ret)
+> +		port->w_priv.w_port = w_port;
+> +	mutex_unlock(&port->w_priv.w_lock);
+> +	if (ret) {
+> +		mtk_port_put_locked(port);
+> +		return ret;
+> +	}
+> +
+> +	/* WWAN_PORT_TX_OFF persists on the wwan_port across close/open
+> +	 * cycles; start every session writable.
+> +	 */
+> +	wwan_port_txon(w_port);
+
+[Severity: Low]
+Does the comment on struct mtk_wwan_port in mtk_port.h match this code?
+It says:
+
+	/* w_lock serialises w_port and PORT_S_OPEN against the receive path,
+	 * and txoff/txon against TX completion.  ...
+
+Here wwan_port_txon() runs after w_lock has been dropped. By contrast,
+mtk_port_wwan_tx_complete() and mtk_port_wwan_tx_pause() call
+wwan_port_txon() and wwan_port_txoff() with w_lock held.
+
+Nothing goes wrong today. The WWAN core's ops_lock keeps this txon
+ordered against the txoff in mtk_port_wwan_tx_pause(), because .start
+and .tx/.tx_blocking all run under ops_lock. A txon racing another txon
+is harmless.
+
+Even so, a future txoff added outside the ops_lock-serialised tx path
+could rely on the comment and miss this unlocked txon. Could the txon
+move inside the w_lock section? Alternatively, the comment could say
+that ops_lock orders the txon in open.
+
+[ ... ]
+
+> +static int mtk_port_wwan_recv(struct mtk_port *port, struct sk_buff *skb)
+> +{
+
+[ ... ]
+
+> +	mutex_lock(&port->w_priv.w_lock);
+> +	if (!test_bit(PORT_S_OPEN, &port->status) || !port->w_priv.w_port) {
+> +		mutex_unlock(&port->w_priv.w_lock);
+> +		dev_dbg_ratelimited(port->port_mngr->ctrl_blk->mdev->dev,
+> +				    "Drop RX for unopened port(%s)\n", port->info.name);
+> +		return -ENXIO;
+> +	}
+> +
+> +	wwan_port_rx(port->w_priv.w_port, skb);
+
+[Severity: Low]
+Can this pass stale kernel heap bytes to userspace?
+
+These are the first modem RX skbs that reach userspace, and their length
+comes from the device. The RX buffers are not zeroed:
+
+drivers/net/wwan/t9xx/pcie/mtk_cldma.c:mtk_cldma_reload_rx_skb() {
+    ...
+	req->skb = __dev_alloc_skb(req->mtu, GFP_KERNEL);
+    ...
+}
+
+mtk_cldma_rx_skb_adjust() only clamps the device-written length to
+req->mtu:
+
+	recv_len = le16_to_cpu(req->gpd->rx_gpd.data_recv_len);
+	if (recv_len > req->mtu) {
+		ret = -EPROTO;
+		recv_len = req->mtu;
+	}
+	...
+	skb_put(req->skb, recv_len);
+
+The rest of the path is:
+
+  - mtk_port_rx_dispatch() strips the CCCI header but never compares
+    skb->len with ccci_h->packet_len.
+  - mtk_port_wwan_recv() hands the skb unchanged to wwan_port_rx().
+  - wwan_port_fops_read() then copies skb->len bytes with copy_to_user().
+
+Suppose the modem reports a data_recv_len larger than what it actually
+wrote by DMA. That could come from a firmware bug, padding or a hostile
+device. Would the leftover bytes then be stale heap contents, up to
+about 3.5K per packet, readable by whoever has the AT or MBIM node open?
+
+An IOMMU does not prevent this, because the device needs no read access
+to cause it. Before this patch only the in-kernel MDCTRL/SAPCTRL ports
+consumed these skbs. The t7xx driver trusts the device in the same way.
+
+Could the skb be trimmed to the length in ccci_h->packet_len, with
+packets dropped when the two lengths disagree? Zeroing the RX buffers
+would also close this.
+
+> +	mutex_unlock(&port->w_priv.w_lock);
+> +	return 0;
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-t9xx_driver_v1-v15-0-14d1ca382e75%40compal.com
