@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797137502;
-	b=JZwLrHTnLH94hlk+7llmB/XkuOm9tYYIGt6nTjp5PZYsKgoC+y6nkpnGwHlW43QdN2Mn
-	 B6zswIo+ZG4hWqID84a7S+pHZ6ilmNiDKbaU66UVWFBaKBMQ7AFCuLHdgDf5O4yfs9f4B
-	 avCVe+JeRkcbonOqeo0qRH1qZEwMIvwF7a1q4ifXVJBxW8l89296IEtH+kFl7G2+EcvUZ
-	 dz8rFu8O/8loNKZ2WGPys3WB2aBnpfx3BQUFHiW73/3mUawSKNwvnwgY5iWISw5OqceBj
-	 s4wPxWxuEIjch7rnrK0zVWAubupnH+qJ3DKZcIFHy8H1tSqxJnbXMFKi1mY9+SN/kEA==
+	t=1797137500;
+	b=Xigxi818RjD6Bftpd8zTvHHogSMHW22vQNmxBtdyhHcMTKOZQvKZ2LhalO6kE+U0s/nn
+	 SXUUmrdVOR5jUuQHrNmS1LA7F5OJYR89g2mAYT4g8Tcy/kO1Wpf7BC9fT+NN7n56uW1No
+	 v/wzBuxcWol7DMJU27yj6vglwfqYQN0C2Af6Hho7VeDnohFkcmfGoV+ajWvz6zdtmVk9f
+	 b7rrFzCi2oeklvUD+tuOiJDL6MoNuNfnX+IvEhCCnmTP9DufPjz1P1ogXvP2LgbhjdQJ0
+	 oh2WenxdUzwfkx3hASGJ3mjx45pt+NelHVMqSsQ00NYsM717NujXEhGos6H3wiZoTtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797137500;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UjVPE0dVrPE1Uh2DXjjeIHktaztjNaQpnUHyhzPLuXA=;
-	b=rJ5VXqJbgbfBwNCAJ8ayRDBzYgV6/fxFfJ1DEu/D1dzTTOP9UR4uppxGp6RT3VUP74Lw
-	 vMRII2iHaQImADMMcRawquazasI6r1wmO1EsWcKoX4tfK0DnbLtAd9x1xSQ1tr4mnpMht
-	 iSIsF/wLQAjjD2D/JhLislfi71lP1Pp+YGS7CWkFrAtfCi2crUinKS00e7Nl5ffWl+5Lx
-	 T/t6veZ4t8Z1Lb9h+Vr4T8exCy76bZ4SPFCz1U1MWdC6u4ndI6jlNkBUze5QbrICnM+kA
-	 tWGOzR768D9XC3WjCIVUvb48pdDaIm8e0EFG2akRhm57Q+XeBMWRS5MayUJ5DYj/ngQ==
+	bh=3X1k6Xjs00PCS/zhnEa0JczXAYW/f1XPpnR8DMOKeGc=;
+	b=XKQO50xQ5eXJ4zUtFrHrOktQ9stksFyG67U74MIt+yxJbB5UcVrgLbCFGPj0+PyYcw3+
+	 9sKDUT2XQfg0aB7pF23Uma1su1JJzeHNa7lhid34b3LD+H8ORtfK1ikaghJJoEXk85Wkx
+	 t0BB1snFC2TxlkrY0mLCkJTSLyGGnaDpiIqGD/v3FbLPhcH/+5lVN/WrtPawZLB0iVHSq
+	 SWUgiA7lpFKCeZXhIadt5iCKQVVadguPkC0TtiU/eAGK87ZLm9DQsowK0tzUfhu2YG+lH
+	 dJE5lMbe5JbZbR0esekHbvzdqeyLTI9OiTCI6B3YaTYVeWD+JHzsis1weMPJ1cdXJmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ngwNgwq/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3IzitC1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8782606A32C;
-	Sun, 13 Dec 2026 04:51:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngwNgwq/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BF71F00936;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D90606A327;
 	Sun, 13 Dec 2026 04:51:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3IzitC1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F216A1F01562;
+	Sun, 13 Dec 2026 04:51:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797137502;
-	bh=UjVPE0dVrPE1Uh2DXjjeIHktaztjNaQpnUHyhzPLuXA=;
+	s=k20260515; t=1797137500;
+	bh=3X1k6Xjs00PCS/zhnEa0JczXAYW/f1XPpnR8DMOKeGc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ngwNgwq/WvHYyYeCwEzqhopVshYpqpt91Uo08Kl7m6+CJ1z7s/xvjz2Iv+KByvY2U
-	 +k/WBD2w6Owndrs3k55e7G/fN8ZC3dWtW8Eu5EsGQ9ei8m5pil/QxWG50/h6LmF/rF
-	 e/sf8nzNyVnjU2SRt0Wzf7vtmia6sO7UHQlFo1QI7cxj24dzv0Uq9cUchIkoYkwJnd
-	 7C9MoIfv0DlJjT6EfVp9XU7qkleyjjTj9vfPM23Dq4VtOSZZq71dH3fEjoAKY93JE/
-	 M9l2BHnSZX7HSaXat+vkh+uEAoiUXINwF2uddfyxoE+kmSq77GtKNiPGfIR0QYAHeV
-	 vqkiaTgbP2qhA==
-Subject: Re: [PATCH net v3 8/8] net: kunit: test unreadable net_iov defrag and
- skb helpers
+	b=h3IzitC1oWHs1Egi9ZgPdyIjLb7Ml+SrWG56uHw7oREDMKEAB89pUwe00a0Ykfvq4
+	 aHn1HTv/KF60Wt4mzfcunf9gu/0CIxQ/UXAevDyDD/Q4moolHhv3/iS7zH2ca4XWON
+	 pzT702lncj8Hor/uftKCDHJmXlZHoaCXZe4Q4tiWf/opwRbUoq13E5YDlGZ59vq0vD
+	 EXjGI4CA8Af3gsBgJdN/LjZqK6c2K7FWp5z7ZIs5X9ekTghlR5zxLu0mWEXw1IHZXR
+	 1F67BVk0yOS/yj5GGNWHbEUoD95UIjKQ5/g7ozOm+4ztug6aS2cFT/hsAQ3MvhDENV
+	 TkR6PCBS4jzTw==
+Subject:
+ Re: [PATCH net v3 7/8] net: kunit: test unreadable net_iov GRO handling
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
  sd@queasysnail.net, ilias.apalodimas@linaro.org, hawk@kernel.org,
  herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:51:40 +0000
-Message-ID: <179713750052.3136.3226508728471467585@kernel.org>
-In-Reply-To: <7513d6f7d9255f4083973b56343ec9d7f82a18fd.1796769075.git.tavip@google.com>
-References: <7513d6f7d9255f4083973b56343ec9d7f82a18fd.1796769075.git.tavip@google.com>
+Date: Sun, 13 Dec 2026 04:51:38 +0000
+Message-ID: <179713749850.3136.8241671740781474758@kernel.org>
+In-Reply-To: <008e670824d66680217e1954ac972706457b4a90.1796769075.git.tavip@google.com>
+References: <008e670824d66680217e1954ac972706457b4a90.1796769075.git.tavip@google.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,90 +74,114 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message says "All tests verify balanced page_pool and
-  devmem binding reference counts", but the code does not fully support…
+- [Low] In netmem_unreadable_test_napi_reuse() (net/core/net_test.c), the
+  last sub-test feeds napi_gro_frags() an skb built by build_skb() on a…
 
 --
 
-net: kunit: test unreadable net_iov defrag and skb helpers
+net: kunit: test unreadable net_iov GRO handling
 
-This commit adds KUnit tests to net_test for unreadable net_iov handling.
-They cover IPv4 fragment reassembly, skb_to_sgvec() and
-skb_send_sock_locked() on unreadable frags and frag_list children, and
-strparser handling of unreadable skbs.
+This adds KUnit tests to net_test for unreadable net_iov skb handling in
+GRO. The tests cover napi_frags_skb() header pull failure,
+napi_reuse_skb() reset and recycle behaviour, and rejection of
+readability mismatches in skb_gro_receive() and skb_gro_receive_list().
+It also exports both receive helpers with EXPORT_SYMBOL_IF_KUNIT().
 
 > diff --git a/net/core/net_test.c b/net/core/net_test.c
-> index e8a07ed5a6cbd..003f300b8f0b6 100644
+> index 47f5dc0fa5cf6..e8a07ed5a6cbd 100644
 > --- a/net/core/net_test.c
 > +++ b/net/core/net_test.c
 
 [ ... ]
 
-> @@ -2083,6 +2089,630 @@ static void netmem_unreadable_test_gro_mismatch(struct kunit *test)
+> @@ -1720,6 +1724,365 @@ static void netmem_ref_test_tcp_devmem_recv(struct kunit *test)
 
 [ ... ]
 
-> +static void netmem_unreadable_test_ip_defrag(struct kunit *test)
+> +static void netmem_unreadable_test_napi_reuse(struct kunit *test)
 > +{
 
 [ ... ]
 
-> +	page = page_pool_dev_alloc_pages(env->pool);
-> +	KUNIT_ASSERT_NOT_NULL(test, page);
-> +	frag1 = alloc_ipv4_frag_skb(0x4242, IP_MF);
-> +	frag2 = alloc_ipv4_frag_skb(0x4242, 16 >> 3);
+> +	/* An skb whose linear head itself comes from a page_pool page (for
+> +	 * example via generic XDP skb_pp_cow_data()) must not be reused with
+> +	 * pp_recycle cleared; napi_reuse_skb() must recycle it immediately.
+> +	 */
+> +	head_page = page_pool_dev_alloc_pages(env->pool);
+> +	KUNIT_ASSERT_NOT_NULL(test, head_page);
+> +	base_ref = page_ref_count(head_page);
+> +	base_pp_ref = atomic_long_read(&head_page->pp_ref_count);
+> +
+> +	skb = build_skb(page_address(head_page), PAGE_SIZE);
 
 [ ... ]
 
-> +	res = run_ipv4_defrag_pair(test, 0x4247, frag1, frag2);
-> +	KUNIT_EXPECT_FALSE(test, skb_frags_readable(res));
-> +	KUNIT_EXPECT_EQ(test, pskb_trim(res, sizeof(struct iphdr) + 1024), 0);
-> +	KUNIT_EXPECT_TRUE(test, skb_frags_readable(res));
-> +	KUNIT_EXPECT_EQ(test, skb_shinfo(res)->nr_frags, 1);
-> +	KUNIT_EXPECT_EQ(test, skb_copy_bits(res, sizeof(struct iphdr),
-> +					    buf, sizeof(buf)),
-> +			0);
-> +	consume_skb(res);
+> +	local_bh_disable();
+> +	napi->skb = skb;
+> +	ret3 = napi_gro_frags(napi);
+> +	pp_cached = napi->skb;
+> +	local_bh_enable();
 > +
-> +	netmem_unreadable_env_check(test, env);
-> +}
+> +	KUNIT_EXPECT_EQ(test, ret3, GRO_MERGED_FREE);
+> +	KUNIT_EXPECT_NULL(test, pp_cached);
+> +
+> +	kunit_release_action(test, gro_test_napi_cleanup_action, ctx);
+> +	KUNIT_EXPECT_EQ(test, atomic_long_read(&head_page->pp_ref_count),
+> +			base_pp_ref);
+> +	KUNIT_EXPECT_EQ(test, page_ref_count(head_page), base_ref);
+> +	page_pool_put_full_page(env->pool, head_page, false);
 
 [Severity: Low]
-The commit message says:
+What happens here if the regression this sub-test checks for actually
+happens?
 
-  All tests verify balanced page_pool and devmem binding reference counts,
+With the current napi_reuse_skb() the test passes. The head_frag check,
+added earlier in the series by "net: gro: reset unreadable and
+pp_recycle in napi_reuse_skb", consumes the skb:
 
-Does this check cover the readable page_pool pages that this test
-allocates?
-
-netmem_unreadable_env_check() only looks at the synthetic net_iov and the
-binding percpu_ref:
-
-net/core/net_test.c:netmem_unreadable_env_check() {
-	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->niov.desc.pp_ref_count),
-			2L);
-	KUNIT_EXPECT_EQ(test, atomic_long_read(&env->binding.ref.data->count),
-			env->base_ref);
+net/core/gro.c:napi_reuse_skb() {
+    ...
+	if (unlikely(skb->pfmemalloc || skb->head_frag)) {
+		consume_skb(skb);
+		return;
+	}
+    ...
+	skb->unreadable = 0;
+	skb->pp_recycle = 0;
+    ...
 }
 
-netmem_unreadable_test_ip_defrag() calls page_pool_dev_alloc_pages() on
-env->pool in four places: case 1, the mixed frags[] case, case 5 and
-case 6. Those pages then go through ip_defrag() reassembly,
-validate_xmit_skb_list(), ip_fraglist_init() and pskb_trim().
+If that check is lost, the build_skb() skb stays on napi->skb with
+pp_recycle cleared. KUNIT_EXPECT_NULL() on pp_cached does not stop the
+test, so teardown goes ahead and frees the cached skb through the non
+page_pool path:
 
-Nothing checks that those pages are returned to the pool.
-netmem_unreadable_env_cleanup() only calls page_pool_destroy(env->pool).
-If pages are still in flight, that defers the release and warns later,
-but it does not fail the test case.
+gro_test_napi_cleanup()
+  __netif_napi_del_locked()
+    napi_free_frags()
+      kfree_skb()
+        skb_free_head()
+          skb_free_frag()
 
-That means a leak or over-release of a readable page_pool page in the
-reassembly, trim or frag_list paths would go unnoticed. The
-sg_and_send and strp tests do not use readable page_pool pages, so the
-gap is only in this test.
+This drops head_page's _refcount to zero. The page goes back to the buddy
+allocator while page_pool still counts it as in flight. With
+check_pages_enabled you get a "page_pool leak" bad page report instead.
 
-Could the commit message be narrowed to the net_iov and binding
-refcounts? Alternatively, could an inflight check on env->pool be added
-before cleanup?
+The page_pool_put_full_page(env->pool, head_page, false) that follows
+would then work on pp_ref_count of a freed page. That field aliases
+page->private, so the page could be returned to the pool or the
+allocator a second time. page_pool_destroy() would also never finish
+draining.
+
+Could the test recover when pp_cached is non-NULL? For example, it could
+clear napi->skb under BH, restore pp_recycle = 1, call consume_skb() on
+the skb and then abort. That would match the "if (!err) {
+consume_skb(...); goto out_cleanup; }" handling in
+netmem_unreadable_test_gro_mismatch().
+
+Switching to KUNIT_ASSERT_NULL() alone would not be enough. The deferred
+gro_test_napi_cleanup_action would still free the cached skb through the
+wrong path.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796769075.git.tavip%40google.com
