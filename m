@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162762;
-	b=4IU/Ck6mOWMVd4PFwY+9+qhmOfZePn98VAXVLD6l9S+B3ybjIWhsm5pHabfkKGfJSyUe
-	 KdnISXD+lnRltiQnlZbviio43wT7qaj2XRGmWmXBwy30JKm589Bi8JoXyqNzlYGF9xxaY
-	 lwr/SU21mETCqL/SlUh+cYelJdToT8nc1lArXKHFYAp/crKLHudZrpxAdClrHJ+VY5VqF
-	 2lAXhqhJmvMQ2QzZ78cXY81bvh0ROp12KZRYiPSNWS1IXvpwo4owmyV69OFaGcAa6gPvo
-	 9fIYVQVldCPmoRxN3lMoqxWaZUs1QQ76O/bnkwxmNzZy+CZiT5LM5XfihJGa/aogutg==
+	t=1797162764;
+	b=YsYEMAUR1cfPPxMk20D6MZtMkNJPRO/vZ2NCmMdyCWr55aYTz7wLXKfI7Lb3khNqko5G
+	 IvOFZ+96aMhSNa9p50b8wBCS8EFmUczKeK4mX9VI3ExWfTsJkWWZheAGmcYhoVR5vbGXn
+	 DdyBLVhRG/75kkSYisM1cPP4jTBWQl/YWUtYs/1Pk/fvcWankDWu7roH0SbJ+k1ye+kEX
+	 lpBiDLdMLW5FIRvXPAev92l63TgJIihGt+lEMXmb1wF4X7IDyXn4lrSqB4/Pg8V142Cg3
+	 BDemdTdwMY+rJ0FvtzA4IF3Is7LQfpTpqQLZrRxdmqiw1jmiDS9yp3+qhf85SMeWjqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797162764;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sXkq+vPKu9XkFmaLBERvy+tbcZgWTQs8C0RX0IClsH4=;
-	b=YLVXyx0MOYcGWQ6EbGt8m3ClbbcETrip4orytCo3azUoxpagmMYBHjk50JlIbOG2/2h1
-	 gW9Aprruf01DOGrSbhBMmRJhnHbpG8pfenbp99b+ackS0rFnq7JS6lClOZLlOjz12KfEE
-	 Ahi0YKZBm+msgqDXOd/F3AEVSkuZOkRluHRNxBSXFBK+rZ3euz7V7ZULFQwBRdnS+PyjS
-	 JIenp6kNsnewdyc4Ti7hTNFci/qHjJSycqopXRFX/HoyxPGFClCtKD3dnTNTPd3G+87X3
-	 4wALwMIDaPvt5BLgm1U5uMm6/y/U/6Yo+fNMQOwgb3sX6bvQWIyyneZ7SPfre1nSUmA==
+	bh=5ggLnRAwps0BmLwnMiqqPaCD+dBIUiKRR6rt8aLizx4=;
+	b=1OHzcFN0HpjqGayqPfOOLzRdTMLvehEqlcnwMk2zoag5+JutUmgbwAetPsrIKihi/f8k
+	 pC7JQ1Ze9gByUbCjo5q/7qxlZjykpAhBYrInJ9bx1Sqlhc25iMmQLBs2KhY53gpaWf5p+
+	 WRTV480pR/zz66opPqPYFv/Cpq9Y49D4hVBLm271DOXN87ObAOABh30cyJcA64hQ5UM5z
+	 B2jrsM0UXNkk053RpFyKKvITLntofYoVVokGlEIfxVJ7NHdBFHQirmuj3664+gaocqIGG
+	 8/ob2VErPLqwZKNCLHWy39XenSjGUG9OVlenN8Bjx3kwWjsNKUYSsT6XCn6vRwh/Tsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WvbP/68z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfnGPxXq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51062606A336;
-	Sun, 13 Dec 2026 11:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5727C606A32C;
+	Sun, 13 Dec 2026 11:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvbP/68z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9881F01565;
-	Sun, 13 Dec 2026 11:52:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfnGPxXq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45F91F01566;
+	Sun, 13 Dec 2026 11:52:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797162762;
-	bh=sXkq+vPKu9XkFmaLBERvy+tbcZgWTQs8C0RX0IClsH4=;
+	s=k20260515; t=1797162764;
+	bh=5ggLnRAwps0BmLwnMiqqPaCD+dBIUiKRR6rt8aLizx4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WvbP/68zqax4LY7t/7CiJ+mNaaayOQFcxq342miYfVHIPUiLAI8zc7DCb49+b4x99
-	 zFjK8Q9giZqB2S5yy4ByETzps6YemdqmBYy9+6Hec68COVITDCPDBtggpw4MSjCt72
-	 J1NwGIzzEEKPh46xdW/ieHH725z6ikeY3SxqVbfNzn26+1U8H1qu9E/jPAmFKBdRlN
-	 JSQ5KiudVIgaU/IK0NtyT82KdzeXB5R0dfahTid3lOA83JGxIzEMvQu5V4k2Yf8TUr
-	 v5yOhls+gItjnTQf3AsSTkzvXefUNxe+3vV7UpRR642Dcwb6grEyp0wdmUT3fLGgPU
-	 UfJhv5WGbhIdw==
-Subject: Re: [PATCH net-next v23 07/15] net: dsa: realtek: rtl8365mb: add VLAN
- 4k/IVL for family D
+	b=bfnGPxXq20Cqx1yLgLu149uAYpp5XVdHybRGmvpuuIa61HTS+EfgPUhIvxB2w7z8N
+	 DhTfr5zlxrhdPHnaQKA8W6nDeAadUUd9dKw44iapNFsXVsDDw6Vrd2k1e1Ak3Wa3sT
+	 C77pTfGA80nXEsiTvt+kQEGuw5DJYkfiqtq2xLkxF4G2QO7m7ERPY0gLK4JR9C8S3k
+	 P6h+ReRArvx2osVfpOWCDdKZsYum7tPkL5AyZkdZvnjn+vk5bZh5H6ntH1lshs4cqp
+	 F8cCPz5s1aga+2fRaPfLApKEtC/Ulj6uIhgEC4yJ+EhS8GHVFMMfHeuH0DhLqTYDMO
+	 vdwKWTrKX5UjQ==
+Subject: Re: [PATCH net-next v23 09/15] net: dsa: realtek: rtl8365mb: use raw
+ VID for PVID on family D
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,10 +51,10 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Sun, 13 Dec 2026 11:52:40 +0000
-Message-ID: <179716276058.3136.1306509013916003880@kernel.org>
-In-Reply-To: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
-References: <09cd394f-d932-4abd-9a07-9308da24a283@yahoo.com>
+Date: Sun, 13 Dec 2026 11:52:42 +0000
+Message-ID: <179716276236.3136.9898729738289141530@kernel.org>
+In-Reply-To: <8137f0a8-1a36-4d20-b5aa-64c9d8551150@yahoo.com>
+References: <8137f0a8-1a36-4d20-b5aa-64c9d8551150@yahoo.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,95 +74,117 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch moves the kernel-doc block of the exported helper
-  rtl83xx_port_fast_age() onto the new rtl83xx_port_fast_age_checked()…
+- [Low] The patch is titled and mostly described as dormant family D
+  support ('use raw VID for PVID on family D', 'Nothing points to the…
 
 --
 
-net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
+net: dsa: realtek: rtl8365mb: use raw VID for PVID on family D
 
-This commit adds two-word CVLAN pack/unpack helpers for family D and a
-switch-wide IVL/SVL refresh. The refresh runs on vlan_filtering changes
-and walks only the VIDs tracked in a new vlan_4k_used bitmap. It also adds
-rtl83xx_port_fast_age_checked() so L2 flush errors during the transition
-can be seen, and it adds rollback of the old 4K entry when a write fails.
+This adds family D versions of the PVID get/reset/set/clear helpers. They
+write a raw 12-bit VID into a per-port register instead of using the
+VLANMC table. The patch also changes shared code in
+rtl8365mb_port_vlan_add(), rtl8365mb_port_vlan_del() and
+rtl8365mb_vlan_setup(). Those paths now report rollback failures, restore
+the PVID after a failed VLAN 4K deletion, and reset the PVID at setup
+through a new per-family hook.
 
-> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
-> index ad42c05d0a88d..b727628d72e2e 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx.c
-> @@ -538,7 +538,7 @@ void rtl83xx_port_bridge_leave(struct dsa_switch *ds, int port,
->  EXPORT_SYMBOL_NS_GPL(rtl83xx_port_bridge_leave, "REALTEK_DSA");
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index a15aa1738ed44..f176726e92826 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+
+[ ... ]
+
+> @@ -2461,15 +2470,41 @@ static int rtl8365mb_port_vlan_del(struct dsa_switch *ds, int port,
+>  		return -EOPNOTSUPP;
 >  
->  /**
-> - * rtl83xx_port_fast_age() - flush dynamic FDB entries learned on a port
-> + * rtl83xx_port_fast_age_checked() - flush dynamic FDB entries on a port
->   * @ds: DSA switch instance
->   * @port: port index
->   *
-> @@ -546,23 +546,37 @@ EXPORT_SYMBOL_NS_GPL(rtl83xx_port_bridge_leave, "REALTEK_DSA");
->   * @port.
->   *
->   * Context: Can sleep.
-> - * Return: Nothing.
-> + * Return: 0 on success, or a negative error code on failure.
->   */
-> -void rtl83xx_port_fast_age(struct dsa_switch *ds, int port)
-> +int rtl83xx_port_fast_age_checked(struct dsa_switch *ds, int port)
->  {
->  	struct realtek_priv *priv = ds->priv;
->  	int ret;
+>  	mutex_lock(&priv->vlan_lock);
+> -	ret = rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
+> +	ret = rtl8365mb_vlan_port_get_pvid(priv, port, &pvid_vid);
+>  	if (ret)
+>  		goto out_unlock;
 >  
-> -	if (!priv->ops->l2_flush) {
-> -		dev_warn_once(priv->dev, "l2_flush op not defined\n");
-> -		return;
-> -	}
-> +	if (!priv->ops->l2_flush)
-> +		return -EOPNOTSUPP;
->  
->  	dev_dbg(priv->dev, "fast_age port %d\n", port);
->  
->  	mutex_lock(&priv->l2_lock);
->  	ret = priv->ops->l2_flush(priv, port, 0);
->  	mutex_unlock(&priv->l2_lock);
-> +
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(rtl83xx_port_fast_age_checked, "REALTEK_DSA");
-> +
-> +void rtl83xx_port_fast_age(struct dsa_switch *ds, int port)
-> +{
-> +	struct realtek_priv *priv = ds->priv;
-> +	int ret;
-> +
-> +	ret = rtl83xx_port_fast_age_checked(ds, port);
-> +	if (ret == -EOPNOTSUPP) {
-> +		dev_warn_once(priv->dev, "l2_flush op not defined\n");
-> +		return;
+> +	if (pvid_vid == vlan->vid) {
+> +		ret = rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
+> +		if (ret)
+> +			goto out_unlock;
 > +	}
+> +
+>  	ret = rtl8365mb_vlan_4k_port_del(ds, port, vlan);
+> -	/* There is little incentive to try to undo the removal of PVID (if it
+> -	 * was really in use) as an error here might indicate the ASIC stopped
+> -	 * to answer.
+> -	 */
+> +	if (ret && pvid_vid == vlan->vid) {
+> +		bool member;
+> +
+> +		/* vlan_4k_port_del() attempts a full-entry rollback. Verify
+> +		 * membership before restoring the PVID; the deletion flags
+> +		 * do not describe the previous untag state.
+> +		 */
+> +		rollback_ret = rtl8365mb_vlan_4k_port_is_member(priv, port,
+> +								vlan->vid,
+> +								&member);
+> +		if (rollback_ret) {
+> +			dev_err(priv->dev,
+> +				"VID %u: failed to verify VLAN membership: %pe\n",
+> +				vlan->vid, ERR_PTR(rollback_ret));
+> +		} else if (member) {
+> +			rollback_ret =
+> +				rtl8365mb_vlan_pvid_port_set(ds, port, pvid_vid,
+> +							     NULL);
 
 [Severity: Low]
-This isn't a bug, but the kernel-doc block moved from
-rtl83xx_port_fast_age() to rtl83xx_port_fast_age_checked().
+This isn't a bug, but this hunk changes behavior on family C hardware as
+of this patch. The subject and most of the commit message describe
+family D support that nothing uses yet. The commit message says:
 
-rtl83xx_port_fast_age() is still exported in the REALTEK_DSA namespace
-but now has no kernel-doc. Its exported rtl83xx_* neighbours, such as
-rtl83xx_port_bridge_leave() and rtl83xx_port_fdb_add(), all keep theirs.
-This is still the case at the end of the series.
+  Nothing points to the new functions until the family D info is added
+  together with the chip table entry in the last patch.
 
-Should rtl83xx_port_fast_age() get its own kernel-doc block?
+But rtl8365mb_vlan_4k_port_is_member() is also new in this patch, and
+rtl8365mb_port_vlan_del() calls it on family C right away.
 
-The new Return: line for rtl83xx_port_fast_age_checked() says only
-"0 on success, or a negative error code on failure". The wrapper above,
-though, reads -EOPNOTSUPP as meaning the l2_flush op is missing.
+When rtl8365mb_vlan_4k_port_del() fails, family C now also runs
+rtl8365mb_vlan_pvid_port_set()->rtl8365mb_c_vlan_pvid_port_set(). That
+call finds or allocates a VLANMC entry again and rewrites the frame
+filter.
 
-Could the Return: section say that -EOPNOTSUPP is returned when
-priv->ops->l2_flush is not defined?
+The rollback reporting in rtl8365mb_port_vlan_add() is shared code that
+runs on all families. The same goes for the new fi->vlan_port_reset_pvid()
+call in rtl8365mb_vlan_setup().
 
-> +
->  	if (ret)
->  		dev_err(priv->dev, "failed to fast age on port %d: %d\n", port,
->  			ret);
+These changes are only explained in the last few paragraphs of the
+commit message, which read like revision notes:
+
+  Apply the same best-effort recovery while clearing a PVID: ...
+  Remember whether the deleted VLAN was the port PVID. ...
+  Also report a rollback failure if port_vlan_add() cannot restore the
+  previous PVID ...
+
+The successful family C path does look unchanged. The new early PVID
+check matches the early returns already in
+rtl8365mb_c_vlan_pvid_port_clear(), and rtl8365mb_c_vlan_port_reset_pvid()
+just returns 0.
+
+Could the shared error-path changes in rtl8365mb_port_vlan_add() and
+rtl8365mb_port_vlan_del() go into a separate patch? That way they could
+be bisected and backported apart from the family D additions.
+
+If they stay here, could the commit message say up front that the
+family C error paths change too, and correct the "Nothing points to the
+new functions" sentence?
+
+> +			if (rollback_ret)
+> +				dev_err(priv->dev,
+> +					"VID %u: failed to restore port PVID: %pe\n",
+> +					vlan->vid, ERR_PTR(rollback_ret));
+> +		}
+> +	}
+>  
+>  out_unlock:
+>  	mutex_unlock(&priv->vlan_lock);
 
 [ ... ]
 
