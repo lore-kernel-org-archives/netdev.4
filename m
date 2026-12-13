@@ -1,85 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178514;
-	b=46WvTApuhkOYB5TPWbuX5o9tJH2tbMiV2iViad4WZAIYRTDsBa2JoYnwugbVb2VsCacn
-	 wEy27PfEn7HdvIZgNvEPXjzlE6Z6MV+1Xq84DpUo1GGqdl1NX0Ov3mFAAxty6UYhjnNAD
-	 SwFY+2rrfwMVPmRDfEy0EMJWrdRXsyUveflJWNOyeTGt9pdEBlxLq2CGbR0S7eM2dgvu4
-	 /bKYA71V0InaiSmD0fGr+wIroRk1g6xk1d0duJuvrXPNEM42z+ohXFz/KtexBNYtJaatD
-	 TlD6+RMssw0mdBADC6nT93YmQnEyVd83pxHPa3RkZzsmBypzfLPOzapdP4duOf5ddYA==
+	t=1797178811;
+	b=Xx1FKRMX6IM/RPcAUTm9EgGOc434GU6aEDX9gsU1xiOpNq6MHnZIBxUCRKx4X1OKKsfq
+	 rO892tdESUMH6eBFEaYqr1bnsK2NjNGQBOuCGxfrscaOzmyM/ijmwL4bOqTJk08+sfKml
+	 lv1vOBiGT9bUpciDzbUKHWtgM/kfYv6aFEiHzaK7gMNRKAwkehkdqpTFynEoHcrwnDpT4
+	 Io0LhiRdYdyuLXrlv2y6iaGzTUM14/cjz6Zrpvss3wOi6uKudujG/P+ObdeObmeuYe+an
+	 P/hNeP3bfSjKMRrRrB9HBVMUroZukoFZ8MJQW2rXDH/UJM8p8FkSTBKaK4hvZI+XgBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178514;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jwgfOoSZZxCv9ttbXRXaATxXXlqDr3ubywD9w7cSp8g=;
-	b=wg9ffD30rG7HjDVsV7OjQmYJXbg45JVG0DklGhCQjJOyt7tcRhjrhjqjoz+0/BVmB7QT
-	 RhGyNXIItUScZs3dtPprwuyVnH4ebx0UPrrnr/3TCbvS48nYy/c41thO98FzHWDtSaZY4
-	 pykLb8WJhJQtG4aDKDUkJVSvvZrPziA3isDGca9OMLok7omBU6ZfwLCSZ/lnDqHhG60Vq
-	 nQYynB7tp8OfnzHDA/RX9L3auM0kNYWE4KK98qKlGBinrzHR/hNBNrQr0/wb0UZX4YszT
-	 iU6ek+s/yo70X2ObJJi6qW9NpHU3KvkOLkGLSHeMRbX5HH2k8hFJgSaGUhIbFBVNrCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178811;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Jb5FgVM/JWz9+ve+N9So0lJkxsi+0h/FGRpENEuA6jM=;
+	b=qSFkKfGmgPL+HzA+3bBJ6f0WNSmTD2IcdIgialX38Sf0Ec7GoP2q7Pn4fwvdjV0VkoSv
+	 qa//TdDFpvq7cZAEwC1jIs3dl/0lJIsb0K59ASjmHGOqhNHiEfx49Xn6etNRDBF1wZjm8
+	 ScwbqSMpyV6NrfdKLbwP+/YgJZNnU0NoT8XVVTV/Ar6oAIJ+F43J0f5VqqZpLuNUfzFxr
+	 jw4nHNG54CvNvRSbVNmjyM0JXodOEk9gF1ULHFeetkWOZ8l1cCbMCvj4AKFbsxbsPfgM8
+	 UAT3nutcH/56Sq+lZXCpcwz2TprzjMvZJZMeh66T7+uuM+O2vpnTdVTwmHc9jsYmRlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd35ZZH5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPSlfaUx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761FB606A33F;
-	Sun, 13 Dec 2026 16:15:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6757606A31D;
+	Sun, 13 Dec 2026 16:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd35ZZH5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FB491F01809;
-	Sun, 13 Dec 2026 16:15:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPSlfaUx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F61F1F00936;
+	Sun, 13 Dec 2026 16:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178514;
-	bh=jwgfOoSZZxCv9ttbXRXaATxXXlqDr3ubywD9w7cSp8g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fd35ZZH5nI2iBjj8qgbYRuHGqsASLvsZaOtb3BmXA5escjuf3co7lwiVjDTstl2Qj
-	 ckiMLRmwAbZq1GnoMrcsN+1orB4pUF4aG9RjxU2ANcOKlRrHpY3VOBAzBsRMxw2X0d
-	 nfWKYrV56B1HSbSsLMdRle6vLLajFoh719H71VRannxXons1SdaK4IkibWxRnTUtJN
-	 4yGmQ+D5ZHrtJRmN2n9Xcph+rdn2QuWxqFJer67BNjw0YDB6n6I0kwJu5RFKX/1cRS
-	 o3BmOwK6GhtvUnEdFCh+xWVTMSNIeYkjGxoo5cOnY18cBYnR58Jl5lnsHrpirzOTR/
-	 4UioHHgwRvD/Q==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Alex Elder <elder@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Jeff Johnson <jjohnson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Sean Paul <sean@poorly.run>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-media@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	ath12k@lists.infradead.org,
-	linux-remoteproc@vger.kernel.org
-Subject: Re: (subset) [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
-Date: Sun, 13 Dec 2026 10:14:45 -0600
-Message-ID: <179717849287.1234987.9934051881040464121.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
-References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+	s=k20260515; t=1797178811;
+	bh=Jb5FgVM/JWz9+ve+N9So0lJkxsi+0h/FGRpENEuA6jM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IPSlfaUxIMl9ycpshYoLkcqvYbPBFbYTV0gxB3XK04Nh3ts+hfuwHR6+VRmPddz5d
+	 5gp8TeYzzdFSUldYBPtjICRAa9B2EWdWbB6YKVYEiFIatxqu+RtNRPEJkEWTVcLIxc
+	 xYTqt3Exmxiy0BB10n8qBBiWCzLtSzu0A7NvtSNUjVyPpNAaiNLN7JeMRw/Ja4x0+C
+	 POVn+kOJN/V1BHMcB3Ds0Km3KHZlnLKcVFVGSAAXGp9ya9Sx5kLgKRV7ucMUh3oUmk
+	 AcHsRASue7KzOKRcBCjsfjnuPV4A99NPYQaAY05EP75WUbj6Ez0tt8/Lv9G8XHDhhv
+	 wvoiHm3IMZVAw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B8F3808236;
+	Sun, 13 Dec 2026 16:20:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,26 +53,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: phy: xpowers: prevent TX trim wraparound on
+ AC200 and AC300
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179717881010.1882138.13417545298574677555.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 16:20:10 +0000
+References: 
+ <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
+In-Reply-To: 
+ <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, vaksick@gmail.com,
+ linux-sunxi@lists.linux.dev
 
+Hello:
 
-On Thu, 10 Dec 2026 00:54:42 +0530, Mukesh Ojha wrote:
-> In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
-> public function, migrate every user to the new PAS context-aware API
-> qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Sun, 06 Dec 2026 23:35:21 -0700 you wrote:
+> On an Orange Pi Zero 2W with an AC300 fused at 0x6, the 100BASE-TX
+> link to an ASIX AX88179 repeatedly drops when the vendor driver
+> programs 0x9. The link stays up with the factory code.
 > 
-> This series migrates every remaining caller of the deprecated APIs
-> (qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
-> removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
+> Mainline copied the vendor driver's +3 offset and four-bit mask for
+> both packages. The TX trim field uses four-bit two's complement, so
+> adding 3 to factory codes 5, 6 and 7 and keeping the low four bits
+> selects -8, -7 and -6. In sweeps of all 16 settings, these gave the
+> three weakest outputs: 28-33% below the AC200 test board's own factory
+> level and 35-43% below the AC300 board's.
 > 
 > [...]
 
-Applied, thanks!
+Here is the summary with links:
+  - [net,v2] net: phy: xpowers: prevent TX trim wraparound on AC200 and AC300
+    https://git.kernel.org/netdev/net/c/3caa9b7e43fc
 
-[1/9] firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated context
-      commit: ca0bc77b0b8a8d9714a42c1fb2596ab90392ee76
-
-Best regards,
+You are awesome, thank you!
 -- 
-Bjorn Andersson <andersson@kernel.org>
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
