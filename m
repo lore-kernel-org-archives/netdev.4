@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797203134;
-	b=K/wefusD+xCRURpjlH1tFWgo6QdUEXXLOef0JW0A3Y0bnwe8lbXJNCtfMbCJhaVN/7Xc
-	 qWd97vFOKi8xUXxsk7PkUj7wZ6eePGKXir02LAuhYYABe0d07PcwdYW6tOuG70i7lB7RZ
-	 ol7VMMfe1SK5HeqEXYe1v3GkFq+Ld7iAht9qdRiPQbnnPFwKUp6PPNUKC7xHMzHJrSef/
-	 rEGUzAjqPlPNy9CEqIOp0zlYhcfjMXGW/06k4ly7NtKCm7V1DrddAoy3kQUIo8nlr8Jrl
-	 XejMWYsyzoijJQPcwTg5Y2D6k9xboRe4tBZlQrSjJKwui6GdrAtgWyULKrlL1riCwIA==
+	b=2ZfKuYcknGh2ox7bLXUGg8RlJi74TdSVFjfL+l6werv55Fk/FO6gKMcBfael8f9S1dvW
+	 51ea6+SVZcKtYvhNIwdtxQCNSUMDzVyNRjWFxHrns5O9KFM+jFqhNn9yK+V/gQ89+B/7o
+	 NvdqDAlaxM4xH40rDyWlfe6QFmvQsXEkkMPuPXOJG8164XUUVVf0SclcM+UJPQSNtCkP5
+	 0N+spZkJ67L7WcLDG23T8l+Hl0EtAMv+iTJQh13vePjzIu2kM4cKpewqscNu5A8td+Nqk
+	 I7rv/J1OoxW+2G+gUrnfaDo7t4mBmTF4nPahQFI7WWr/V1tE688ep5kcdSEbuqzdGxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797203134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CaQXWOfhbWUnb7FE5hHk6TA760973dKb320hUMDYqnA=;
-	b=VzCALMBnIFILOC6g5XeAR9cU7ij6GGwGttrymooFKDC0yG58FOWZMeIPPMorc5it9Vq0
-	 /wHuWfUFbsOylWOV2SaVc3srRZoqSi/HgEyJvaHoPc3veJg8hZ9iP7iNJo0t49L7UASem
-	 V2JNKoWdZNW6q7uz1aXY6u1J4hbBryf7fkouwwHZzfHM5sBg2Z5k6gte4txTmFxdTIx6j
-	 mJFBg6Mb/DsyX9Kov/g8sUUaUlYNIHJUfJgYATSkETvPMzTE8nxZyHuHqkgWl67pOsZLx
-	 I+Sfnd1lZ5xLl7r/7TqBEzRY9zlQWyBNys8k61FZ8mS0j1zg0mXOFrRgwGrwTzKfE0A==
+	bh=uXHY1MR1QSqXZXYWD0Lbqv/ZjALDg13/rKuLLjNSz8k=;
+	b=OTsW9t0H8Up8MXYSU+jFARJ9Qx0O4mmPhPzQHEZwMKzN3ODLmR6YYn4O6XAsuscAY24Z
+	 BP9lbBPW+2ctHLto3NxbrNoKYtG6YXz+nGDuuU4iVSvfPVfVDTBRnjJEivQYXxnzW6yrp
+	 xnVHjahaIOh4v+6OykHAT9s23RqXX/JohRDh0p7EvmfELNC915kMjyKFQ+pOYxQj86Oh9
+	 9KjdVS/4pwFnnA+2wdkF7JLEJM6xenAOfspxYjYkIzLy+BbQh3nHvZ1H8V1efInGYfOfg
+	 Xrs6GISKFkcvBXjg63ex5dsMWPW8joTFY4peKZm6buu+WtBl6pnCQfX+UWjNuHp6/xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fYANcze2;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7tOmdrn;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1FD606A68B
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED1FD606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6C7606A32C
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6C7606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fYANcze2
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1763252c88.1
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7tOmdrn
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3392822c88.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203133; x=1797807933; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797203134; x=1797807934; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CaQXWOfhbWUnb7FE5hHk6TA760973dKb320hUMDYqnA=;
-        b=fYANcze2ba2zgLw1cyaQE7PkqpD+jED/FgEf5mLwj9REZUPEbuauY1kN38Ul+6e4aM
-         ahHH1q2K7gw0U9LpKpRKMvbhhQXTKMU3f8BqA7JCCm3ua+o6Unu6reXTkseLNm5+iz3i
-         CmqL8IsdAIvXXUeoPtiqxBZC7DUbjgPGhXtZtGnEkYk6//YEwYZvHUgjvfftP5diOagN
-         X5+Q5BdduGEYUCY29+86ockbozqBmwsFYX6SIK8QbZuOizfwqIeOTZp+MrachwpGD4Nw
-         Cp0yxf4Wx1/nMgnFyeD66dUxmu+YP1RAt3zAJeogXXg6mkckefAY088NCgu5LALzVr9i
-         ke7A==
+        bh=uXHY1MR1QSqXZXYWD0Lbqv/ZjALDg13/rKuLLjNSz8k=;
+        b=j7tOmdrn36f9KhfX/ArbDLL9yoKrW3Qh/BDaGcgcnjFr2CXV+1TbW7M2bf7oAJ3uNr
+         XPJwfFdZramoFLGu43dPlQjnvGBlC1Pd7gNJTQIfIt6kR05UhCDjYTdEd45/Do4M+Dxq
+         xtG7rQMUlXs7V/WA7v54LKXW5sYqm/GK1sJeA5yPEc8jPtf62EvVd/nTnEVN52nlqrQv
+         rJhgguk+6n9KYj9sQKSfv/2+D8Qux6YJYRtrz7T9YumH8+C5YMyMbGsSqwaA9oWlTf+j
+         veZmygr3wSpcqzhmLrr6O24VjjfJ1lR3rHicabhnhDHKsQ/rmUd8IRjUPnxUC+LYKeo5
+         /f/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203133; x=1797807933;
+        d=1e100.net; s=20260707; t=1797203134; x=1797807934;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CaQXWOfhbWUnb7FE5hHk6TA760973dKb320hUMDYqnA=;
-        b=Tgv98HhqAOzKi4EJCCPu3ntzd/C5TShdMletrH/1SkvfkzMfsdkHsci/+EZDPvuaxJ
-         VxtrByYNBQ95DdnR7XbB6Twyzn8kl7GtzZaEb3NDXPml08Czj8gpgEpRv41iWouu7Tge
-         /blTZANyyOsZX6wAmeSlzmeGVZGIKfeG17NwN9YEQ2xd03aOljzco5oOjq2YHzQc1Y1f
-         BAjv33pSwf85xYYuOwXAssC6ujgsYBqlf36dgYB2NBiRJV80h7YNAsWD6WHUBGX9m5IG
-         etNoDVGwrdHglC4g3lQO6T4MUmpT3wNmnEfF0udPOmy1w6b0R5y0dPhJtVbTmKbMK8yp
-         qiXw==
-X-Gm-Message-State: APuU4Z9REYpHWQP07z3M1z+gwds5btmWEI0ThooMAtLkM099wqK31Ljn
-	vazVhMg91ZxAAlz5G4CU9tLMq9T3cVa2mAd2EPEXNrDhwomnkwdh0p3HzefJIQ==
-X-Gm-Gg: AZFdTZdEHISvgOH/QGxYz91XOPdrbVWkA5D6+KJNYl/n1zZ2Ze12n7APXpMagWiYBVn
-	JwBMbd22cheBlCSIaR9ea+YWIZmy9KBjFIQdMC2HXscbqFVtV6xXKg1YUECYgiR3l2BgqWwDTmn
-	Zs+rNOxun8aEDpsXfU6RRQ835Zkvgfff2lEIktfKiQmA59qxfcE3YKxxal6+HQ2SoUPEWLF8MAb
-	7J8xZkEgn+plhba/qSvoIbSXb9eaaILVZtoCTNYQpGATO0V2VJhjnSFYKyhv3sD6AvcATG0Ca7I
-	pON6Ht9gf2CZWATLVsJYxpT5xbrWOhaUcV/xFP5XCS4CfYMSQjt/QOrLMVBI6feypHNy8xIQ4b2
-	jTLi5gjTLeALGnQ0e78zqwEa4JTj641XeC05SHe6x5XwqNssEhRkPfSKwzgAIecuh9kmx5qAaxL
-	Yc9r/4Xs4hVXVXZFaLWYAfBRmhOfi8En0M19KSdA2BugihrCRAmwL9ndMxHcrAuxNF8J5ph5phG
-	FGUFy6WlQRjmWJakvM50jJ3mnS9mknV54pUKG33/AHh0119XukOWCzlkpbJiyaYgQcENwG3qRJf
-	zvpgd5Pd75E5YhiQ0VZU/X4kpG4XgQX47wA3LWHtidCYQ1HHiVHqbe8RcReRBQ55u94lzO8LNKM
-	zirAuGQu3tmEFOVpIBj1IvYuzdNIyk2CQx7w6EsthqZA5p3k8p1aLUAdTcHjW62BPumk=
-X-Received: by 2002:a05:701a:698d:20b0:1b5:4d7b:9ea8 with SMTP id a92af1059eb24-1b6216c00f8mr4424763c88.20.1797203133136;
+        bh=uXHY1MR1QSqXZXYWD0Lbqv/ZjALDg13/rKuLLjNSz8k=;
+        b=wBlwebUWNfy5Ta5clzOwnrKs3faI1i9+ZVZjgk18OuezX2SsNWK/5zApYh1f3njisW
+         rZmtHS/BbduAw/6h3iCLRvtpzx/NHotT/a3EKVFsoQU1I37OS0kR6ZEKSTziCPB9lBcy
+         nM/BordqtuA54YvtO2Q6qE5wAEINa+jhlUvYVPYaf5mZk9FyaX8b7htaX48o4zelwG1b
+         SWJk4jkMBOMt+7x20/Zf0xfOwxexC9GAwAHPHvMdTZEEE8jJ+Xo0mNcSCdg14qqxXiKf
+         RZTwXOA7I9mAF+rt3XdHYa6y1qaUaumzOh1CWG2Je8KnFektWGsflTrjExMZ980NY3oM
+         KLag==
+X-Gm-Message-State: APuU4Z+d0Muil6aNeeF3F3K0Q/FYFKH6S/OPM+XHHH8S9IF2QpM9IGvK
+	7IaflFUrzM8PKQojUo1nWonx8qlFMfqreQaLW+lI5h9TNHjLo9jI4CmR7BM/Pw==
+X-Gm-Gg: AZFdTZfVeZfMPBsA2MTXX2It0Mvt7TqPtikHEEIwrlWbp2+qBTCrDyRzMN5eet08cJp
+	0arjbh9mhEGwWWwF4rtHtX1EcNuVFSi9kgtb6pDon6lNJDy3DDLFWhMj/mxwZycLmKlhvGUOdo6
+	Bfl37yn7WCvY892mtzNv1AOUstzzPv6N9NjbBZheHodNhNN+ydkkSD23mrQckx5/duDaBYkK9vH
+	HhtVkfbjjkbrEkjtsXs/HcKnsC6PhqlhnSz6kAUrn8F/DMhcqyt+Th65w4fuYQrUxE2XU2lSLYi
+	oR7BeAs2TZAu57px7UUzhmPm7r5aD5ZpHixWWtwN6vm0R1AMMXfg3VD7jn+xAw7Qhyl4nGIQwzn
+	LSGLAilX1rTp9S/dk9jCME6z6b/cYIDClyCVibZcCOfMLXQjC8u/8Wj2fns/SCxTkc/duCx+e+5
+	NRISa2neYLYgFRv5qfx56toNZLGAL5rSw5nHrNYXWdfRNlBX1KUwdTEWHv+o/xYNSo40DFhD3lz
+	Jdo1vCvKtdZQQfUEhML26glciZ5GTyIjQUIqgfR2QdLfv46AeLtmGjyziD5jU3Fx2FnwoiELTKY
+	mIq/rU7NloP62Xh8JOCVIeDOyu6HLhlaJUn25U9mCiOoQCLdaOH/CrEuVCcU+iTCSrggsGsKXHb
+	AWKVTsikqEOQuV1X2WA7moxzs30aC4jW22FgfrxVAP9cioA==
+X-Received: by 2002:a05:7023:c9c7:10b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b62529ea82mr3234818c88.16.1797203133699;
         Sun, 13 Dec 2026 15:05:33 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:f1fd:eb00:2fcf:8370])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.32
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:05:32 -0800 (PST)
+        Sun, 13 Dec 2026 15:05:33 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 04/15] ip: sr: refuse an hmac secret longer than 64 bytes
-Date: Sun, 13 Dec 2026 15:05:18 -0800
-Message-ID: <20261213230529.2107201-5-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2-next 05/15] ip: sr: show all of a 64 byte hmac secret
+Date: Sun, 13 Dec 2026 15:05:19 -0800
+Message-ID: <20261213230529.2107201-6-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
 References: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
@@ -99,49 +99,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"ip sr hmac set" sends the length of the secret in a u8 attribute, so a
-length above 255 wraps. A secret of 256 characters is sent with length
-0, which the kernel takes as a request to delete the key:
+The kernel stores an HMAC secret of up to SEG6_HMAC_SECRET_LEN (64)
+bytes, but "ip sr hmac show" has room for 63. A 64 byte secret is shown
+without its last byte, after this warning:
 
-  # ip sr hmac set 3 sha1        (16 characters)
-  # ip sr hmac set 3 sha1        (256 characters)
-  # ip sr hmac show
+  HMAC secret length 64 > 63, truncated
 
-The second command exits 0 and key 3 is gone. A secret of 300
-characters is stored as its first 44.
-
-The kernel takes at most SEG6_HMAC_SECRET_LEN (64) bytes and refuses a
-length from 65 to 255 with EINVAL. Refuse a longer secret before it is
-sent.
+Make the buffer one byte larger.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-Before, with key 3 set: a secret of 256 or 512 characters deletes the
-key, and 257, 300 and 320 replace it with the first 1, 44 and 64
-characters. All exit 0. Now each is refused and the key is unchanged.
-1, 20, 63 and 64 characters work as before, and a blank line still
-deletes the key.
+Before, a 64 character secret is shown as 63. Now all 64 are shown, and
+the warning is not printed.
 
- ip/ipseg6.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ ip/ipseg6.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/ip/ipseg6.c b/ip/ipseg6.c
-index efd37227..d0e21998 100644
+index d0e21998..0fd600a0 100644
 --- a/ip/ipseg6.c
 +++ b/ip/ipseg6.c
-@@ -227,6 +227,12 @@ int do_seg6(int argc, char **argv)
- 			}
- 			opts.cmd = SEG6_CMD_SETHMAC;
- 			opts.pass = getpass(HMAC_KEY_PROMPT);
-+			if (strlen(opts.pass) > SEG6_HMAC_SECRET_LEN) {
-+				fprintf(stderr,
-+					"Error: hmac secret is longer than %d bytes\n",
-+					SEG6_HMAC_SECRET_LEN);
-+				return -1;
-+			}
- 		} else {
- 			invarg("unknown", *argv);
- 		}
+@@ -56,16 +56,15 @@ static struct {
+ 
+ static void print_dumphmac(struct rtattr *attrs[])
+ {
+-	char secret[64];
++	char secret[SEG6_HMAC_SECRET_LEN + 1] = {};
+ 	char *algstr;
+ 	__u8 slen = rta_getattr_u8(attrs[SEG6_ATTR_SECRETLEN]);
+ 	__u8 alg_id = rta_getattr_u8(attrs[SEG6_ATTR_ALGID]);
+ 
+-	memset(secret, 0, 64);
+-
+-	if (slen > 63) {
+-		fprintf(stderr, "HMAC secret length %d > 63, truncated\n", slen);
+-		slen = 63;
++	if (slen > SEG6_HMAC_SECRET_LEN) {
++		fprintf(stderr, "HMAC secret length %d > %d, truncated\n",
++			slen, SEG6_HMAC_SECRET_LEN);
++		slen = SEG6_HMAC_SECRET_LEN;
+ 	}
+ 
+ 	memcpy(secret, RTA_DATA(attrs[SEG6_ATTR_SECRET]), slen);
 -- 
 2.56.0
 
