@@ -1,45 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198731;
-	b=so5WGS6M2hJJe8Q6JM0k25vmUTacPjgdtzMhMEPp3dI8PhUV+jGj11PLf0HbolwBtElG
-	 YOqXpO0TRMh+2qmrT3yWhvrLYQuV7BikKbVGxExw6CgUak3gpw9yaxXsmjr1JiIIT/6st
-	 4FlHE8J6a4qIhBFZl2et2ujI99Aga3xX65tQZATASp9nLu7fUXfoL6OwJo6vpyVz93aWj
-	 4c33J30yW/Rg2hwvBVW9Du86hT9f13iFwQO3ei2yZLAWT4J297PzWg4TzG7SKf9jufbUE
-	 0m/6UxX9lPYXhgonbqEmazzA4AB8W+CJCslbCnl1KKF+gOgkN8uJNiQUI5/Db02vmZw==
+	t=1797198917;
+	b=T5XQmk3wvAcDc9uiwZSdVyxvu8hz+CvHuuPo9HoZ5HKUzyvBurswpxInQOmQEeI7SXnp
+	 x+7PKvvnRgdc4p3JxcQCGxBIjO9zVKn5B2Biz5HrzaaNfWhxRBeU12Fcs3Bas+J6XciaX
+	 g1zoVEv3znrP0J0OE4WaPA98fPQNl8hyQr+9DEczqsCOr8SA9FxZbsoV0xuk1N9M3ZcQ3
+	 0ta12q40VfRlmk1cOHiaBu4msJsynPhMwtgOIJb5sUule1a36/GoslVuAbmthW8CNgKqj
+	 eI9D0v7RL3io99Y5iMXDx4sJnoJdLYdhusb8WjAiXa3DFVKMc+MVt6WYB0fU2M3Owvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198731;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=V7x57aryaY8uMyDjpEMRpl0QCb1JYTNYuPwSR6SYBCc=;
-	b=24D5SBOaqz5EKGvV6fG2BrqAOqTIXblzJr81i4h1nQe/x/J4eIs96Iho9sjTl8TrAXrV
-	 1Wap0runCwtcgV93uzVGWwmHO95xQTlzmHSTw7gO2W7Dr11/GykyQIf67gvOMBi4aldUG
-	 HwTQUNd4DUSlpUyexyNtJgnQmwRrRV6HNml7OmY4/RLZpZwbIjbzDU49k2QakKXp3+rVO
-	 HShSCURp5Qea7Ov4BxRGmmoIMKNi+Q5VFHF0kMMr4jIZ3VkPlHo3dGI+KIul5FH3Nna9q
-	 hZ9NAbC6Pxru8Hb4c8gP1/BxDECUVJjR458tDEDoa/Bv2NAsOqqJIKo9xm7Q+Jll3EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198917;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1n0qIzR+AwGnLuyXkVLlZJT7xRK4OnO6TnwTD4b5h5A=;
+	b=MvFQl+uVPWyY91LIjZ/VvXQRSMcnFnDt/vtzn9t+p7XLsCWbP94fwtt4M1RzVwwD8MEA
+	 oDkz+ZB5FE+19n/fUnUzHER/L45WXQm0pwcPIKRRdR5CX6Hdg2SQvB5a06qNdZ9rg7v+q
+	 7SuheFnALhxgNudIlnW2fLCawVcrR8EtDSxTzlBTKsRVXz20jSRqk1dt+od4meh8hDXyw
+	 ObzpmaGHrFCd+nEHTAxSv7K4lDSivKi0ujjqJ0bAC6xZat1kqgaCO6/8I9SjEH2zsSCM4
+	 RvDZM+4s30hvGyGJa7RWpXbtYTCidbhGhSaEuLJ+JEDn9c98GyiAe0OEZ+khR23EOUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3xZFiau;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6c3J2R+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DB6606A327;
-	Sun, 13 Dec 2026 21:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6424606A327;
+	Sun, 13 Dec 2026 21:55:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3xZFiau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5321F01562;
-	Sun, 13 Dec 2026 21:52:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6c3J2R+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EC81F00936;
+	Sun, 13 Dec 2026 21:55:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198731;
-	bh=V7x57aryaY8uMyDjpEMRpl0QCb1JYTNYuPwSR6SYBCc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=L3xZFiaun1rXh93o6U6cohkLx5Fj9gqnJds5YtcHQ1dObjDkDLKUqNvPdrbzcGo4T
-	 CuXZ+9QknTIog0IkCW++mCg3gjlZp8+FKEIJeJUhhVM2c4Da3R7de9MMm8mrI84ySy
-	 8yiW/4Q1yW9zwezDygV1DZoV4KBz0lq5Ue0RlVmlVuPmESPn3XOKQolj1Q+a0iPS4t
-	 gvAwHN7lCMDIKUkXa3k0MB6UEqO2vRumgN2l2QPF17Swh7HjKclGtEZ7nCtEh8Mf64
-	 EYvzodN4SpTPzQgBI4vUnIdP53nA1pdmF/R/QCtvAXxydC9xqKkmh8hEa72rm62wN4
-	 JwT3taSrD/B6Q==
-Content-Type: multipart/mixed; boundary="===============0057123811874953808=="
+	s=k20260515; t=1797198917;
+	bh=1n0qIzR+AwGnLuyXkVLlZJT7xRK4OnO6TnwTD4b5h5A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i6c3J2R++4K15qtSXxQDMeVdmONOMbLWWmIS+qm//QTZ+pGnVuiOt7OaoeeYPhFGG
+	 sMX3TdlIkSd0DP7VbMicYUCP/vXRIdD9IfFqp98aRL/VWxEOXKa5tADYAM5hQteRgZ
+	 jT09dEkCHSBjZA1i6+1kjF86gLgK0CsJOlNGv9zUYlTCJUqzmoIYc5o4GrkyXzLhIv
+	 kwhp/5sxJevvWrmUAEkMNao5QH7TkIh1J9agQwK1t1kAdRFw58PEvv7WwRdfiUxc3N
+	 TM4eNX72kurF25Wi4J+663rZrXodsiMhzJXmfF6YjrfcAp6Lfuk7dgnrPIBU+XooCI
+	 bhuuL/Kyo7Jlw==
+Subject: Re: [PATCH net] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
+From: netdev-bot+sashiko@kernel.org
+To: ahmetbilalyazicioglu@gmail.com
+Cc: netdev@vger.kernel.org, david@ixit.cz, oe-linux-nfc@lists.linux.dev,
+ kuba@kernel.org, krzk@kernel.org, johan@kernel.org, horms@kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 21:55:16 +0000
+Message-ID: <179719891632.3136.15374864600891617661@kernel.org>
+In-Reply-To: <20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com>
+References: <20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,60 +62,182 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <019d19091822cd16059c9ee0bfbac4cb14ec04e1986e77858760bee02fc6c6a5@mail.kernel.org>
-In-Reply-To: <20261213211334.3483437-9-razor@blackwall.org>
-References: <20261213211334.3483437-9-razor@blackwall.org>
-Subject: Re: [PATCH bpf-next v2 08/12] bpf: report XDP link attach type and mode
-From: bot+bpf-ci@kernel.org
-To: razor@blackwall.org,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,kuba@kernel.org,hawk@kernel.org,sdf@fomichev.me,memxor@gmail.com,mykolal@meta.com,willemb@google.com,pabeni@redhat.com,netdev@vger.kernel.org,razor@blackwall.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 21:52:09 +0000 (UTC)
 
---===============0057123811874953808==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> bpf: report XDP link attach type and mode
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
 
-TL;DR: Nit only: dev_xdp_mode_flags() in net/core/dev.c could move to dev.h
-next to dev_xdp_mode(), so xdp_mprog_install() and xdp_mprog_reinstall() can
-reuse it instead of open-coded ternaries.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
+- [Medium] nfcmrvl_bulk_complete() (drivers/nfc/nfcmrvl/usb.c:64) now
+  dereferences drv_data->priv as its first action on every bulk-IN…
 
-[ ... ]
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but:
+  nfcmrvl_resume() (drivers/nfc/nfcmrvl/usb.c:409-424) tests NCI_RUNNING…
+- [Medium] This problem wasn't introduced by this patch, but: in
+  nfcmrvl_resume() (drivers/nfc/nfcmrvl/usb.c:412-417), when…
 
-> @@ -10920,32 +10920,54 @@ static void bpf_xdp_link_dealloc(struct bpf_link *link)
->  	kfree(xdp_link);
->  }
+--
+
+nfc: nfcmrvl: test NCI_RUNNING in priv->flags
+
+This patch changes nfcmrvl_bulk_complete() and nfcmrvl_resume() to test
+NFCMRVL_NCI_RUNNING in drv_data->priv->flags instead of drv_data->flags.
+In drv_data->flags that bit is actually NFCMRVL_USB_BULK_RUNNING. The
+stated goal is that deferred TX URBs get played on resume after an
+earlier bulk-IN submit failure.
+
+> diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+> index c9a6b59606cf2..f29fa4ba6c3f3 100644
+> --- a/drivers/nfc/nfcmrvl/usb.c
+> +++ b/drivers/nfc/nfcmrvl/usb.c
+> @@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
+>  	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
+>  		urb, urb->status, urb->actual_length);
 >  
-> -static void bpf_xdp_link_show_fdinfo(const struct bpf_link *link,
-> -				     struct seq_file *seq)
-> +static u32 dev_xdp_mode_flags(enum bpf_xdp_mode mode)
-> +{
-> +	switch (mode) {
-> +	case XDP_MODE_SKB:
-> +		return XDP_FLAGS_SKB_MODE;
-> +	case XDP_MODE_DRV:
-> +		return XDP_FLAGS_DRV_MODE;
-> +	default:
-> +		return XDP_FLAGS_HW_MODE;
-> +	}
-> +}
+> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
+> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+>  		return;
 
-This isn't a bug, but could dev_xdp_mode_flags() go in net/core/dev.h next
-to dev_xdp_mode(), so that xdp_mprog_install() and xdp_mprog_reinstall()
-can use it instead of their own open-coded ternaries?
+[Severity: Medium]
+Can drv_data->priv still be NULL when this runs?
 
-  u32 flags = mode == XDP_MODE_SKB ? XDP_FLAGS_SKB_MODE : XDP_FLAGS_DRV_MODE;
+nfcmrvl_probe() only stores drv_data->priv after
+nfcmrvl_nci_register_dev() returns:
 
+	priv = nfcmrvl_nci_register_dev(NFCMRVL_PHY_USB, drv_data, &usb_ops,
+					&intf->dev, &config);
+	if (IS_ERR(priv))
+		return PTR_ERR(priv);
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+	drv_data->priv = priv;
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49166308205
---===============0057123811874953808==--
+By that point, nfcmrvl_nci_register_dev()->nci_register_device()->
+nfc_register_device() has already called device_add() and
+nfc_genl_device_added(). So NFC_CMD_DEV_UP can reach
+nfcmrvl_nci_open()->nfcmrvl_usb_nci_open() and submit bulk URBs with
+context drv_data while drv_data->priv is still NULL.
+
+Before this patch, the first check here only read drv_data->flags. Some
+completions returned without touching priv:
+
+  - completions with a non-zero urb->status (URB kill, bus error)
+  - completions that arrived before nfcmrvl_usb_nci_open() set
+    NFCMRVL_USB_BULK_RUNNING
+
+Now every completion dereferences priv first, in URB completion context.
+
+The commit message says:
+
+  "nfcmrvl_bulk_complete() already dereferences drv_data->priv for
+  received data"
+
+That is only true for status == 0 completions with BULK_RUNNING set.
+
+The i2c transport guards the same probe window in
+nfcmrvl_i2c_int_irq_thread_fn():
+
+	if (!drv_data->priv)
+		return IRQ_HANDLED;
+
+Would it make sense to NULL check priv here, using READ_ONCE() or
+smp_load_acquire() paired with smp_store_release() in probe? Another
+option is to only touch priv inside the !urb->status branch.
+
+>  
+>  	if (!urb->status) {
+> @@ -406,7 +406,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
+>  	if (--drv_data->suspend_count)
+>  		return 0;
+>  
+> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
+> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+>  		goto done;
+>  
+>  	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does RX ever recover
+after the resume-time bulk-IN failure described in the commit message?
+
+In nfcmrvl_resume():
+
+	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
+		err = nfcmrvl_submit_bulk_urb(drv_data, GFP_NOIO);
+		if (err) {
+			clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
+			goto failed;
+		}
+
+usb_resume_both() ignores the error, so the interface stays bound and
+the NCI device stays open. Only nfcmrvl_usb_nci_open() sets BULK_RUNNING
+again. Neither nfcmrvl_resume() nor nfcmrvl_bulk_complete() re-arms
+bulk-IN while the bit is clear.
+
+With this patch, the next resume skips the bulk-IN block and calls
+nfcmrvl_play_deferred(). The deferred NCI commands now reach the
+controller, but nothing reads their responses or notifications. Before
+the patch the session was just as stuck, with the commands left on the
+deferred anchor.
+
+Should a later resume re-arm the bulk-IN URBs, or is a full close and
+reopen the expected way to recover?
+
+[Severity: High]
+This is a pre-existing issue, but is nfcmrvl_resume() serialized
+against nfcmrvl_usb_nci_close()?
+
+nfcmrvl_resume() tests NCI_RUNNING and BULK_RUNNING without a lock, then
+allocates and submits bulk-IN URBs. nfcmrvl_usb_nci_close() does:
+
+	cancel_work_sync(&drv_data->waker);
+
+	clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
+
+	nfcmrvl_usb_stop_traffic(drv_data);
+	usb_kill_anchored_urbs(&drv_data->tx_anchor);
+	err = usb_autopm_get_interface(drv_data->intf);
+
+cancel_work_sync(&drv_data->waker) does not cover a remote-wakeup resume
+from hub_event. The usb_autopm_get_interface() call that would wait for
+that resume only comes after the kill:
+
+CPU1 (remote wakeup)                 CPU2 (dev_down)
+nfcmrvl_resume()
+  test_bit(BULK_RUNNING) is true
+  nfcmrvl_submit_bulk_urb()
+    usb_alloc_urb(GFP_NOIO) sleeps
+                                     nfcmrvl_usb_nci_close()
+                                       clear_bit(BULK_RUNNING)
+                                       usb_kill_anchored_urbs(&bulk_anchor)
+    usb_anchor_urb()
+    usb_submit_urb()
+
+The bulk URB now outlives close. Suppose the interface is then unbound
+while the device is still attached (sysfs unbind or rmmod), before the
+next autosuspend kills the URB:
+
+  - .soft_unbind = 1 makes usb_unbind_interface() skip
+    usb_disable_interface()
+  - nci_unregister_device()->nci_close_device() does not call ops->close
+    because NCI_UP is already clear
+  - nfcmrvl_disconnect() frees priv, and devres frees drv_data
+
+When the URB completes later, for example via usb_hcd_flush_endpoint()
+in usb_suspend_both(), nfcmrvl_bulk_complete() reads the freed drv_data.
+With this patch it also reads drv_data->priv->flags. After rmmod, the
+completion would also run freed module text.
+
+Here the flag test in nfcmrvl_resume() is doing the job of a lock. Would
+a real lock close this window? Another option is to do the kill after
+usb_autopm_get_interface() in nfcmrvl_usb_nci_close(), so that close is
+ordered after any in-flight resume.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209213840.37140-1-ahmetbilalyazicioglu%40gmail.com
