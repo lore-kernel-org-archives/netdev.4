@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797166292;
-	b=hwDRlw8sSj9/YAJtcJ/rWS7oFK96eBxR8b1/lKPyyZc7Rj5EbFWP91GQsgWueu8m8fBQ
-	 s1X+peSbiZk8Pnhdf5DGjHEefXM6bHlBQxfUg08uOSesYSIlrNu4YIn7iqH1ArUZ3lQzs
-	 pceF2LDsErnE6AEfiZVm5CCKsYePNq5UBpBizFKzfJCgI3/IvpRx3XJVPqP3lRHg/2JG0
-	 ewvoVqGn0s1m886CGZQz7mmitypw2YA5bWd4JJIE00LeXefpOiZiE2juBa+1hX/J5L+MD
-	 8/rII539un68tkjR+qSxLBECFrYusSraDkV5p1PAotZc5Ptv3R/SyQNORzBLD8pDtIQ==
+	t=1797167287;
+	b=lkYOlHvWEtb7Bxi+IiwKn/Q47npH++lMjb9AxhEP7yptm+JSWMhiqjogLDq4hvu+R7Y9
+	 IWXzqxPTlRHkOZjbqM9rU4dogHmd91sqliJ1BbxElpM/XnXIWwlAKXafmEPTSk0F/lohU
+	 kIvtFHNOkaRDdXKLi7n6lVvoOUtLG/Eun6+waLl64L24P1pJmX2ndyR6QiSQevHRWKhrn
+	 HjBP8IfsGkq6fZqKk1kJ1W96cLiNC1w4x01Mjvb72/9ZdTTmhA4LcX1Z638j2LBRMztZD
+	 /nHkSqq+6mRjAwfQ6mD9GHSNyNgi+Yww2bThbV0xZ8kdfeEtVI+a8Jb4h7wJ7dgNh2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797166292;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i9aAuKx30M323awaDG0OH/yMZ0YDYDt8jobw0E4pR7M=;
-	b=Mn6TKJprRM7kXJEpEZjUOdcZYfoM9nKcvhpTcOxGToawhON5g1yBID9GGwtzbYOKsmL4
-	 LZUZZ/A6k69Rcc+RQswlqikkUzUUiEx7+0796C4sH5P8wN4PX0MWKspnn/7LBZodHhVP1
-	 GZu2tzaIy/A4bvDkHMCvW6oJVx3RhnCAZWpWBvZ6EMzAX0J/saJRk73jLaIFKlb6Q2eiP
-	 yvllcUdc1/BZup7USKKwzCNPexQ/NBeJjU81Ss2iYcNfz459+PguVFSjganLZxTJvftg+
-	 kOmd0chVq4h9YcIWy9WFLpo28CouCjHHC9GlOh0Y6ltRlXue6nRvu1oXpCALQpgsdjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797167287;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=40l5qBq9NwG2Q1r9Krzja2o4m6J6XbbAK01uHtokyvE=;
+	b=1NRgUY9+gxL0OeGgyZVuHJg2wanLO7oAFHl6amBH3QVpVl9wYHrVIQMgZiCcubTvnnvg
+	 7tFkWFpoSTiIAEN37bPQMQUp4CMxf+vw4wJE/6McDkwzpQypl1wBVkG0ZcIQUnXmqE2ew
+	 Dx0d5BCUe38WTUGzyGZTD7DADx55EPxQ3768glWa0wOPe/8IXirKl3VEvxd2umIXqy8P9
+	 lUd51P+x4ItdD3LsTwmHQFrFX6MF6JgGnym+0tIPp2O78Rn255k0PRJAnnME8m59Xl3jZ
+	 ckBhza4dYhNlWPuz42U1tIkeaW5FBxxepgaflwEgZzKdGCC4q2nb6ATWKS6WYxAK0VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gmMEeeDJ;
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqzN7JIh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A127606A329
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 12:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A127606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5080D606A31D;
+	Sun, 13 Dec 2026 13:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gmMEeeDJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797166287; bh=i9aAuKx30M323awaDG0OH/yMZ0YDYDt8jobw0E4pR7M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gmMEeeDJbh8aTDMJ3zfftalWEzScP7HcixhhOVcq8PuAZ0tzy4UGbgmoAlmaDR8jf
-	 nbJ5aSBBCKNIL4kVxh17aKKbm3R/T/oWhkudZ5hrvfJruEf9NEi1XFIXt140B3vk31
-	 jEmt03IIcGXysmC+EODZwcvOIw5lX73nrgp4EEho=
-Received: from time-VMware-Virtual-Platform.localdomain ([121.231.158.254])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id CD835C10; Sun, 13 Dec 2026 20:51:24 +0800
-X-QQ-mid: xmsmtpt1797166284tr2qvue45
-Message-ID: <tencent_C3FF249AC31719EFE73545B78CC670C2B108@qq.com>
-X-QQ-XMAILINFO: NcjEK/sT0KHjc3BQNC4vwiFV4st91WY0ytnIz3fR9lqXQYZdJWt9rjzhujp0CP
-	 IqExI7VWMF0DAYFyd34CCyzpN8QQMquR5yhtcqvYHynh5W1MQUn1bYiYn6TqIqqbXy4RRXDFgmOE
-	 hueUGKTNlKfQHnac/xHLFFU2QnbUwUTDzttms0ubmigJ0DTe9H3vcvBhuVRkf6++RddUzeq0pGQ6
-	 8owWZpXmAB5qDVAISYXNLrQLL0gh0vKZvcOH1A3yCXck4ZVSfYXCOMON+JCtAIETc6WWgYb8NGpo
-	 gJGMvgyFMRQs72h1jEqLmQO3/yi29FtS6siCmuVbsdqgnMr0dlv4FWjuSfSt/GOVchfGSqf12DfA
-	 5ZSUr/mlgM4TRrv48crDy3wpakMgV3rjsozoP1PmX6ZJFCl4xuoWAPVng3YK5XyEcHBezhO1W6nD
-	 AellJH+PV3sYVtUX7KCsb2FURQ8wT53DcSBeVPDBel5dnctEkXxuOLMOFL9A9KJEBo1RJ/IZnhfS
-	 tthmwldxHBL5c0cOUrcE4AAoGZYJg/pRbmFkVvz0QF+ab7eD9LT9xVBhabX23pL8Tq18NZ2RpZeC
-	 qMy0Kq6DAywHjQ9lD9UlLw+zq1yg9tGng2x2yaA9+akr/LoKrPJLA8W4yaHt8kE36bWwJOPhadJf
-	 2bfcKSP5NZshb8BqpXtSOm1/FSJT+sqRhaAe4Qsc0jsjumyzvOf/alWEdupMr6E2tNbeOKRDt6Qs
-	 we2kC/G4x8YdnBhpQUOYqitU0aazT6Osb7uoHf3NXkCTy1RN2yM3pUAioAuLoh+DMAZUNsy7Yz4z
-	 pa17YpQUHiC5epWI5WyfJU6ovr5WmaSwLA12GMrIFeEOM+af2nXk4cc/EVDPbqHu4e45qEmACpoY
-	 dU8xgMFA0sCtPtI9JwQqNQb5A/PrhBTqm92LCGCSAp+AgORUi6qFzHH1rqSSy6WO3kfmFjThcvLN
-	 Dd+ib2BbFtQ88IHNr/6qvMyieLPgBaGblAW58FwFxpwSYTB5/LXWFaykuvYclEJu33+JQ9iOyXLC
-	 oispK9qnH6Rjoz3yVfQn3LJoYZUVvbn334c/0jYNrjjK5ll3YQH+Kq3nugsSRCRCBJtebPJ3vzQO
-	 OrsLH+72giE8xE66ArGAd4h97SI30pk4aJMIqCyDoofjlhInM=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Dai Wenjie <3596417740@qq.com>
-To: netdev@vger.kernel.org
-Cc: netdev-bot+sinfo@kernel.org,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	bo cao <treebacker@foxmail.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Subject: Re: [PATCH net v3] ipv6: reject datagrams that leave no room past the fragment header
-Date: Sun, 13 Dec 2026 20:51:23 +0800
-X-OQ-MSGID: <20261213125123.3576-1-3596417740@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179716611739.3294.8071181531517597556@kernel.org>
-References: <179716611739.3294.8071181531517597556@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqzN7JIh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCC11F00936;
+	Sun, 13 Dec 2026 13:08:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797167286;
+	bh=40l5qBq9NwG2Q1r9Krzja2o4m6J6XbbAK01uHtokyvE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CqzN7JIhLRSrRPwAzKl2n8gmxEmPGX/oYPdfxeltQn24w5Pn3+r6yLswlskaE6Wot
+	 4TieTU4rEvMPMPAGxloll7mDb0K/gyuHWsfAxJJGLCnXAAx2DzC/DsSl2ujp0oNOBR
+	 5kEcM5vS1SrZOFONip92rVjBTJchyrjLNRDNYYNOEfEL9jdv2TaHXrMLzu7yh5pQac
+	 DSQS3apwhXpDIfTTofz59BkTwlclxjqqBW9ZHTVjVY4LF5w/aQ727rDNFpEabQV/YX
+	 cAFqAftaXoe6hiWZfA/2tg9fwVeF52dKacwyT0uYFUaHCOqjdTdKppPldBQ/Be2dBr
+	 GG5sGdiv1Bh8A==
+Subject: Re: [PATCH net-next v2] ip_tunnel: handle a tunnel MTU below
+ IPV6_MIN_MTU like sit
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
+Date: Sun, 13 Dec 2026 13:08:05 +0000
+Message-ID: <179716728584.3136.13817163182451028628@kernel.org>
+In-Reply-To: <20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487@jamessawyer.co.uk>
+References: <20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487@jamessawyer.co.uk>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,23 +63,170 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-how the issue was found: not in production, not syzbot. It came out of a
-manual audit of __ip6_append_data() that started from CVE-2026-53362
-(736b380e), with LLM assistance for the initial code reading; the
-arithmetic, the reproducer and the fix were derived and verified by hand
-on a real kernel.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Geometry: mtu - fragheaderlen in [8,15] makes maxfraglen collapse to
-fragheaderlen and the clamp set datalen to zero. Reproduced on 6.12.96
-with IPV6_MTU=1280, a 1232-byte routing header and one splice() with
-SPLICE_F_MORE: hundreds of milliseconds of CPU and about 514 MB of
-transient memory before -ENOBUFS; with the patch it returns -EMSGSIZE
-in well under a millisecond.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Dai Wenjie
+- [Medium] The commit message describes underlay PMTUs below 552 as
+  already working ("values below 552 are stored locked and…
+- [Low] The commit has no Signed-off-by tag.
+- [Low] The patch title says it handles a small tunnel MTU "like sit",
+  but it copies only part of sit's logic.
 
+--
+
+ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+
+For IPv6 payloads on tunnels that are not collect-md, this commit makes
+tnl_update_pmtu() raise the computed MTU to IPV6_MIN_MTU and clear the
+outer DF bit when the underlay path leaves less than 1280 bytes. This is
+meant to match ipip6_tunnel_xmit(): inner packets larger than 1280 get a
+Packet Too Big (1280), and packets of 1280 bytes or less are sent with the
+outer packet fragmented.
+
+> ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+
+[ ... ]
+
+> This issue was found and the fix written with AI assistance.
+
+[Severity: Low]
+The commit message ends here and has no Signed-off-by tag.
+
+Documentation/process/coding-assistants.rst says AI agents must not add
+Signed-off-by. The human submitter has to add their own Signed-off-by to
+certify the DCO.
+
+Could the submitter add a Signed-off-by for the next version?
+
+> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
+> index c73a53df07dce..e247bcd152543 100644
+> --- a/net/ipv4/ip_tunnel.c
+> +++ b/net/ipv4/ip_tunnel.c
+
+[ ... ]
+
+> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
+>  	pkt_size = skb->len - tunnel_hlen;
+>  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+>  
+> -	if (df) {
+> +	if (*df) {
+>  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
+>  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
+> +		    mtu < IPV6_MIN_MTU) {
+> +			mtu = IPV6_MIN_MTU;
+> +			*df = 0;
+> +		}
+
+[Severity: Medium]
+The commit message says:
+
+    values below 552 are stored locked and iptunnel_xmit() already clears
+    DF then.
+
+Doesn't this clamp still change behaviour in that locked range?
+
+If an ICMP fragmentation-needed reports an MTU below ip_rt_min_pmtu,
+__ip_rt_update_pmtu() stores a locked 552:
+
+net/ipv4/route.c:__ip_rt_update_pmtu() {
+    ...
+	if (mtu < net->ipv4.ip_rt_min_pmtu) {
+		lock = true;
+		mtu = min(old_mtu, net->ipv4.ip_rt_min_pmtu);
+	}
+    ...
+}
+
+A GRE tunnel with default pmtudisc has df set. So tnl_update_pmtu()
+computes mtu = 552 - 20 - 4 = 528, and the new block raises that to 1280.
+
+Before this patch, 528 skipped both of the mtu >= IPV6_MIN_MTU blocks.
+iptunnel_xmit() then cleared DF for the locked route:
+
+net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
+    ...
+	iph->frag_off	=	ip_mtu_locked(&rt->dst) ? 0 : df;
+    ...
+}
+
+As a result, inner IPv6 packets up to dev->mtu (for example 1476) were
+delivered with the outer packet fragmented.
+
+After this patch, non-GSO inner packets from 1281 bytes up to dev->mtu get
+icmpv6_ndo_send(ICMPV6_PKT_TOOBIG, 1280) and are dropped with -E2BIG. If
+the sender's PTB is filtered, those packets are lost completely.
+
+Should the commit message describe this change for underlay values below
+552?
+
+The rt6 metric update further down in tnl_update_pmtu() is affected too:
+
+		if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
+			   mtu >= IPV6_MIN_MTU) {
+			if ((daddr && !ipv4_is_multicast(daddr)) ||
+			    rt6->rt6i_dst.plen == 128) {
+				rt6->rt6i_flags |= RTF_MODIFIED;
+				dst_metric_set(skb_dst(skb), RTAX_MTU, mtu);
+			}
+		}
+
+Now that mtu is exactly 1280, this block runs for every underlay value
+that leaves less than 1280. On plain GRE that covers both the locked range
+and the 552 to 1303 range. It writes RTAX_MTU = 1280 on the per-cpu rt6
+copy of the forwarding route, and that value does not expire.
+
+After the IPv4 and IPv6 PMTU exceptions have both expired, ip6_mtu() on
+that per-cpu route still returns 1280. Forwarded IPv6 packets larger than
+1280 keep getting PTB(1280) until the fib6 entry changes.
+
+This is only mentioned in the notes below the line ("With this patch a
+value of 1280 can also be stored there"). Should the commit message
+describe it, or should the patch avoid storing the pinned 1280?
+
+[Severity: Low]
+The subject says this handles a small tunnel MTU like sit. However,
+ipip6_tunnel_xmit() first rejects an MTU below IPV4_MIN_MTU, and only then
+raises it:
+
+net/ipv6/sit.c:ipip6_tunnel_xmit() {
+    ...
+	if (df) {
+		mtu = dst4_mtu(&rt->dst) - t_hlen;
+
+		if (mtu < IPV4_MIN_MTU) {
+			DEV_STATS_INC(dev, collisions);
+			ip_rt_put(rt);
+			goto tx_error;
+		}
+
+		if (mtu < IPV6_MIN_MTU) {
+			mtu = IPV6_MIN_MTU;
+			df = 0;
+		}
+    ...
+}
+
+In tnl_update_pmtu(), any mtu below 1280 becomes 1280 with DF cleared,
+including values below 68 and negative values. That can happen with a
+small dst_mtu(&rt->dst) combined with a large tunnel_hlen (GRE
+key/csum/seq, FOU/GUE encap) or with gretap's hard_header_len.
+
+In that case the tunnel advertises 1280 and sends PTB(1280). ip_fragment()
+then splits each 1280-byte inner packet into many tiny outer fragments,
+where sit would drop the packet and count a collision.
+
+Should the IPV4_MIN_MTU check from sit be added here as well?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487%40jamessawyer.co.uk
