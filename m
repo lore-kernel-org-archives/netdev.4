@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797137306;
-	b=vozwbHOaH02NN2+C7UnT4FVJCn2sAUVZI4kO535Qv+97J1YhqraqRUzxTdb06KUsem8a
-	 +VWatKpXS9nC8gF0G0lpeuuSE0KQLfIe1BURfhuvg8ueYR5kpjisbiGbNOk1SCltr5q3k
-	 V27QuUoYhjNPmmtSIuP8ZBo4h8Vkb3/LmedGhYI4O7BxptWo5M92d3uKuATalFk+CihL0
-	 KHD7cZG9iTb5/tkHxSrw9agN+H9q5ncnGLiS/CKgJdSBWYTFbRN4ulOH4WPWG7nte+Ta5
-	 jQqduHOpa4nHyQSbHWBt0DulcGJ5EnMxS73q1MhBCTAl0UvjbPWx5fk3uxPoEi8oDBw==
+	t=1797137498;
+	b=f7VpgrFGPX6f54raGEnabGb2OXs5w7CP5VJcIiECe0GI8NHbAqDM6qpbYIl0BtHfE4h1
+	 2G3CrO+qOCL0TxkPwc5mAZJmRqBhQxffcAWXfy6Kj1+4XfV7DJeaV0ZPcVl0lHL+vU090
+	 SF/r8GuKy6EgqyneZcmneb6R5W5h/LsITrBr029CpVkOum0ur74OQoovroqASbIUcSwYs
+	 TpShzEKZdhukC6DHAwCmEpEdan3aLVpZvgVAbFftyhzgufsWw/AvrpS4+T8qsGuAY2t4z
+	 hZR3UW2f7GhH/3Dtkw3NfKw5rCRuagEXvrAKPIsXQNFwBlvl/YI5hXZC43Ai6M2ZAlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797137498;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=szgveVmZVulhGb8nFSL5BbOOwa07FMwjdJ0AEMamNRU=;
-	b=3J0d+7k+kgy4OprexeP62JX4AhIGudx2PWKNDfuIkXXseeV0GB1/nf3Z2tL+tGYJR1/c
-	 5y72UtY1zk2pE/KFwNwMjFiaJN1J4MO7QFSKrq9p5ZpY2doGSeeTfWczIHvZ93uwUzkbb
-	 V687PnmRTGmY5daYFVH5C2iHRdAXAenFjn/MVbKg/E/uWyv3x4+G8z59/48JnOe7iCQ/z
-	 4HqTzyGcXB2UvM/qo20WICcKmlRw4i6truD07iH2oE4LAtoH8wVHsk+woJWz6klR6rvTA
-	 VN8l+Mn6bmQkC+F7+mG5ALoiCq59IZWSfYK/jColhlHCnRf+bDOS9nmAqkA/qt+HG+g==
+	bh=evQt35tOawqKpmcil5sTy4UFvyDvYALnu82dkH6CtZE=;
+	b=Iw8CTSEL3WyE/OwvGCCcp8UFbPTyESHL16VExcKDTywPG4xTs3zhI7U6JsVPB+UeS9ex
+	 UduL4WyjTYuKq4zSf16oQ66TPY8EX4xlc+v9I9y3nU2HPksIARX1XHSX9NPTGqgQJdNBk
+	 sKfGPyeB1cBdMgD+o9YrTcoHKZmFmOEHSTm02JXJqSYepXX797CCNFl/eCE5XV3jGBp4Q
+	 JR2cMF8id0EB+RC2dkJcdTftQs8SIo8rSMx+L8q5p/3ErWOUcmzu03spBzCwNjEoY8eCd
+	 Wgx6MfGyZQfr2UWv8GFrftjFVGwpuft9T3jfKYCZ5CQFirqz2iTFOCzYE38kw8EDojg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUdIK7Eh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUkUr4+Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D316606A31D;
-	Sun, 13 Dec 2026 04:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C34606A31D;
+	Sun, 13 Dec 2026 04:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUdIK7Eh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62FB31F00936;
-	Sun, 13 Dec 2026 04:48:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUkUr4+Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239DA1F00936;
+	Sun, 13 Dec 2026 04:51:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797137306;
-	bh=szgveVmZVulhGb8nFSL5BbOOwa07FMwjdJ0AEMamNRU=;
+	s=k20260515; t=1797137498;
+	bh=evQt35tOawqKpmcil5sTy4UFvyDvYALnu82dkH6CtZE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hUdIK7EhRZJABiOOy5pB6lO9Su1gb6LwlnOHpRUEiD3a4ZVHdclJa8DFQOPinqRv5
-	 gX4mrCPgZwRvw1NX54BKbZ2jK5JNqNlwWPNOp/+aM5v7RBe+3EWeHtJLHScDCFJ5c1
-	 2IJrV1tQ+9AyMqH1qgM4J4dzmgQspnQQCh3df1s9/udtNbb7+MGQp5vJTvvXJAqeln
-	 l8IuY5WjmNxnp/wh77IldMbBNd2ecW47wUQpHY2uOsbaZ/UEREnXZYvaXNLVjoFz9P
-	 Ze5UagloXZgAaiLZS7FvGMR082wUXXtfmNT2+x3yp03kLOo6s7gCI/nHBG3XbQNpWR
-	 9keRdGPmcDZPg==
-Subject:
- Re: [PATCH net v2] net: macb: check pdev->dev for wakeup around PHY PM
+	b=bUkUr4+ZfKbMsW9pwMuka1NE7heLVOxFRQyv3k86qxDx+HoH00GW4WlBZSMuTeHYm
+	 Mh037TDTWao4OvnDPrVaAMWWu+HTbMP19XuovkNpkwV7Dnh9ducr739sZhBw9Pyv/N
+	 CBT3STsQDFVrGeTlm+xgGnR1SUxLuPhPV+a64kt7I8sx8Q79xAyO+HqUJlsqLSY7nf
+	 wzFzUNOvr3EYA7BzGm4ghqrvlam1VQrah76/awFCTwtU+NropJtEA2NhW9ZzMGfODL
+	 Lmsyr5J14uH2inWX74bAKZWbkO1DTXh1YtVo43UmgjVji0u+e3td2aPs9t6oCn+/QR
+	 tENIqf7dqqjPw==
+Subject: Re: [PATCH net v3 4/8] inet: frag: propagate unreadable flag during
+ fragment reassembly
 From: netdev-bot+sashiko@kernel.org
-To: NicoleBarnes6102@outlook.com
-Cc: theo.lebrun@bootlin.com, conor.dooley@microchip.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, radhey.shyam.pandey@amd.com, nb@tipi-net.de,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:48:24 +0000
-Message-ID: <179713730489.3136.15416531708329820045@kernel.org>
-In-Reply-To: <BL0PR20MB2132AC4B34B5817DB4BD6C97D2522@BL0PR20MB2132.namprd20.prod.outlook.com>
-References: <BL0PR20MB2132AC4B34B5817DB4BD6C97D2522@BL0PR20MB2132.namprd20.prod.outlook.com>
+To: tavip@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ almasrymina@google.com, narcisav.kernel@gmail.com, sdf@fomichev.me,
+ kaiyuanz@google.com, dsahern@kernel.org, idosch@nvidia.com,
+ john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
+ sd@queasysnail.net, ilias.apalodimas@linaro.org, hawk@kernel.org,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, bpf@vger.kernel.org
+Date: Sun, 13 Dec 2026 04:51:36 +0000
+Message-ID: <179713749667.3136.9344929303110074347@kernel.org>
+In-Reply-To: <ee3dde496ad3c06ff12c36d822a7f04dc3ee4c71.1796769075.git.tavip@google.com>
+References: <ee3dde496ad3c06ff12c36d822a7f04dc3ee4c71.1796769075.git.tavip@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0 (1)
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,236 +79,312 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] net: macb: macb_resume() skips phy_init() when down and wakeup
-  enabled
+- [Medium] The patch changes what skb->unreadable means and does not say
+  so.
+- [Low] The new helper skb_recompute_unreadable()
+  (include/linux/skbuff.h:4244-4263) treats skb_frag_is_net_iov() as…
 
 Pre-existing issues:
-- [Medium] Non-WoL suspend/resume with the interface up still breaks the
-  generic-PHY ordering contract.
-- [Medium] macb_suspend() calls phy_exit(bp->phy) at 6521-6522 before it
-  validates WAKE_ARP.
-- [Low] macb_suspend()/macb_resume() decide the wakeup question with two
-  different predicates.
+- [High] This problem wasn't introduced by this patch, but the IPv4/IPv6
+  fragmentation slow path calls BUG() when it copies unreadable data.
+- [High] This problem wasn't introduced by this patch, but the rewritten
+  TX validator skb_devmem_xmit_dev_ok() (net/core/dev.c:4171-4196) keeps…
 
 --
 
-net: macb: check pdev->dev for wakeup around PHY PM
+inet: frag: propagate unreadable flag during fragment reassembly
 
-This patch changes the device_may_wakeup() guards around phy_exit() in
-macb_suspend() and phy_init() in macb_resume(). They now check the
-platform device (dev) instead of &bp->netdev->dev, because the platform
-device is where the WoL wakeup state is kept. As a result, a WoL suspend
-on ZynqMP SGMII no longer exits the PS-GTR lane.
+This patch copies the unreadable bit from frag_list members onto the
+reassembled head skb in inet_frag_reasm_finish(), and onto the clone skb
+in inet_frag_reasm_prepare(). It adds skb_recompute_unreadable() to clear
+a stale bit after trim, carve and fraglist detach. It also extends
+validate_xmit_unreadable_skb() to check all frags and frag_list members.
 
-> diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-> index 5ad0e32e2b400..82e0cef58ba17 100644
-> --- a/drivers/net/ethernet/cadence/macb_main.c
-> +++ b/drivers/net/ethernet/cadence/macb_main.c
-> @@ -6518,7 +6518,7 @@ static int __maybe_unused macb_suspend(struct device *dev)
->  	u32 tmp, ifa_local;
->  	unsigned int q;
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index cf6a8e64b4031..b7e0307a42c82 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -4241,6 +4241,27 @@ static inline void skb_frag_list_init(struct sk_buff *skb)
+>  #define skb_walk_frags(skb, iter)	\
+>  	for (iter = skb_shinfo(skb)->frag_list; iter; iter = iter->next)
 >  
-> -	if (!device_may_wakeup(&bp->netdev->dev))
-> +	if (!device_may_wakeup(dev))
->  		phy_exit(bp->phy);
-
-[Severity: Medium]
-Does this change what happens when the interface is down but wakeup
-is enabled on the platform device?
-
-Before this patch, device_may_wakeup(&bp->netdev->dev) was always
-false, so phy_exit() and phy_init() always ran when the interface was
-down. Now, with device_may_wakeup(dev) true and !netif_running(netdev),
-macb_suspend() skips phy_exit() and then returns before arming WoL or
-calling enable_irq_wake(). macb_resume() skips phy_init() and also
-returns early. Nothing is armed for wakeup in that case, so the PHY
-is neither exited on suspend nor re-initialized on resume.
-
-On ZynqMP this looks like it can leave the PS-GTR lane unconfigured.
-Consider this sequence:
-
-1. The interface is down and &pdev->dev is runtime-suspended, either
-   after the pm_runtime_put_autosuspend() in macb_probe() or the
-   pm_runtime_put() in macb_close(), with wakeup disabled. In
-   zynqmp_gpd_power_off(), device_may_wakeup() is false, so the PMUFW
-   requirement for PD_ETH_x is dropped and the genpd goes to
-   GENPD_STATE_OFF.
-
-2. Wakeup is enabled through the sysfs power/wakeup attribute.
-   wakeup_store() calls device_set_wakeup_enable(), which sets
-   should_wakeup without runtime-resuming the device or telling genpd.
-
-3. On system suspend, genpd_sync_power_off() returns early because the
-   domain is already off. zynqmp_gpd_power_off() is not called again,
-   so PMUFW never gets ZYNQMP_PM_CAPABILITY_WAKEUP for PD_ETH_x. The
-   FPD can be powered down, which resets the PS-GTR PLL and
-   ICM_CFG0/1.
-
-4. On resume, xpsgtr_runtime_resume() only restores the saved lane
-   calibration registers and sets skip_phy_init to false, expecting
-   the consumer to call phy_init(). macb_resume() now skips that call.
-
-5. A later macb_open() does not call phy_init() because init_count is
-   still 1, and phy_power_on() reaches xpsgtr_wait_pll_lock(), which
-   times out with -ETIMEDOUT.
-
-The interface then can't be brought up until the driver is rebound or
-the system is rebooted. Step 2 needs a privileged sysfs write, but the
-old code handled this sequence correctly.
-
-Setting WoL through ethtool doesn't seem to hit this, since the ethtool
-core does pm_runtime_get_sync()/pm_runtime_put() on dev->dev.parent,
-which re-runs zynqmp_gpd_power_off() with the new wakeup state.
-
-macb_suspend() never arms WoL when the interface is down. Should
-phy_exit() and phy_init() therefore still run whenever
-!netif_running(netdev) || !device_may_wakeup(dev)?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but phy_exit() still runs
-before the WAKE_ARP check later in macb_suspend():
-
-	if (bp->wol & MACB_WOL_ENABLED) {
-		if (bp->wolopts & WAKE_ARP) {
-			...
-			if (!ifa) {
-				rcu_read_unlock();
-				netdev_err(netdev, "IP address not assigned as required by WoL walk ARP\n");
-				return -EOPNOTSUPP;
-			}
-
-If this error return is taken, does the PS-GTR lane stay exited with
-nothing to undo it?
-
-The PM core sets dev->power.is_suspended only when the suspend callback
-returns 0. Otherwise device_resume() skips the device:
-
-drivers/base/power/main.c:device_resume() {
-	...
-	if (!dev->power.is_suspended)
-		goto Complete;
-	...
-}
-
-So macb_resume() and its phy_init() never run. The interface stays up
-with the lane refclk disabled (init_count 0, power_count 1), and traffic
-stops. A later ifdown/ifup would then reach
-xpsgtr_phy_power_on()->xpsgtr_wait_pll_lock() with no refclk.
-
-A later successful suspend calls phy_exit() again with init_count at 0.
-phy_exit() decrements the count without an underflow check:
-
-drivers/phy/phy-core.c:phy_exit() {
-	...
-	--phy->init_count;
-	...
-}
-
-Once init_count is -1, phy_init() only brings it back to 0 and never
-calls ops->init again. Does that leave the lane unconfigured until a
-reboot or a driver rebind?
-
-With this patch, the path is only reachable when device_may_wakeup(dev)
-is false while bp->wol has WoL enabled, for example after a sysfs
-power/wakeup write that contradicts the ethtool setting. Before this
-patch, ethtool WoL with WAKE_ARP and no IPv4 address was enough.
-
-Could the WAKE_ARP check be moved before phy_exit(), or could phy_init()
-be called on this error path?
+> +static inline void skb_recompute_unreadable(struct sk_buff *skb)
+> +{
+> +	const struct skb_shared_info *shinfo;
+> +	const struct sk_buff *iter;
+> +	int i;
+> +
+> +	if (likely(skb_frags_readable(skb)))
+> +		return;
+> +
+> +	shinfo = skb_shinfo(skb);
+> +	for (i = 0; i < shinfo->nr_frags; i++)
+> +		if (skb_frag_is_net_iov(&shinfo->frags[i]))
+> +			return;
 
 [Severity: Low]
-This is a pre-existing issue, but macb_suspend() now makes the wakeup
-decision with two different predicates.
+This isn't a bug today, but this loop treats any net_iov frag as
+unreadable. Documentation/networking/netmem.rst ("Decouple net_iov from
+unreadability") says new code "must not assume net_iov implies unreadable
+memory (check readability via netmem_address() or skb_frags_readable()
+instead)".
 
-The phy_exit() guard and pm_runtime_force_suspend() use
-device_may_wakeup(dev). The WoL arming, and the skip of
-phylink_stop()/macb_reset_hw(), depend only on bp->wol:
+Every in-tree net_iov is unreadable today, so nothing changes now. If a
+readable net_iov provider is added later, the unreadable bit would stay
+set after trim, carve or fraglist detach. Readable data would then see
+spurious -EFAULT or pull failures.
 
-	if (bp->wol & MACB_WOL_ENABLED) {
-		...
-		enable_irq_wake(bp->queues[0].irq);
+Could this check readability directly instead of using
+skb_frag_is_net_iov()?
+
+> +
+> +	skb_walk_frags(skb, iter)
+> +		if (!skb_frags_readable(iter))
+> +			return;
+> +
+> +	skb->unreadable = 0;
+> +}
+
+[ ... ]
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index 3202166848563..22990226848de 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -4168,12 +4168,36 @@ static struct sk_buff *sk_validate_xmit_skb(struct sk_buff *skb,
+>  	return skb;
+>  }
+>  
+> +static bool skb_devmem_xmit_dev_ok(const struct sk_buff *skb,
+> +				   const struct net_device *dev)
+> +{
+> +	const struct skb_shared_info *shinfo = skb_shinfo(skb);
+> +	const struct sk_buff *iter;
+> +	int i;
+> +
+> +	for (i = 0; i < shinfo->nr_frags; i++) {
+> +		const struct net_iov *niov =
+> +			skb_frag_net_iov(&shinfo->frags[i]);
+> +
+> +		if (niov && net_is_devmem_iov(niov) &&
+> +		    READ_ONCE(net_devmem_iov_binding(niov)->dev) != dev)
+> +			return false;
+> +	}
+
+[Severity: High]
+This is a pre-existing issue, but since this check is being rewritten:
+should it also reject io_uring zcrx net_iovs and RX-direction devmem
+net_iovs?
+
+Only devmem niovs whose binding->dev differs from dev are rejected. Two
+cases still get through.
+
+(a) io_uring zcrx net_iovs (NET_IOV_IOURING). io_zcrx_map_area() maps
+their DMA addresses against ifq->dev with DMA_FROM_DEVICE:
+
+	ret = dma_map_sgtable(ifq->dev, &mem->page_sg_table,
+			      DMA_FROM_DEVICE, IO_DMA_ATTR);
+
+This check never rejects them, so they pass on any NETMEM_TX_DMA device.
+
+(b) devmem RX-binding net_iovs. struct net_devmem_dmabuf_binding records
+its direction ("FROM_DEVICE for Rx binding, TO_DEVICE for Tx"), but this
+check never looks at it. These net_iovs pass whenever they are sent back
+out the device they arrived on.
+
+For any net_iov frag, __skb_frag_dma_map() ignores its dev argument and
+returns the stored address:
+
+	if (skb_frag_is_net_iov(frag)) {
+		addr = netmem_dma_addr_decode(
+			netmem_get_dma_addr(frag->netmem));
+		return addr + offset + frag->offset;
 	}
 
-The two are only kept in sync in macb_set_wol():
+A forwarded RX skb, or a frag_list member sent out through
+ip_fraglist_init() / ip6_fraglist_init(), can take this path:
 
-	device_set_wakeup_enable(&bp->pdev->dev, bp->wol);
+ip_forward()
+  dev_queue_xmit()
+    validate_xmit_skb()
+      validate_xmit_unreadable_skb()
+        skb_devmem_xmit_dev_ok()     /* accepts the frag */
+driver xmit
+  skb_frag_dma_map()
+    __skb_frag_dma_map()             /* returns stored RX-side address */
 
-A write to the sysfs power/wakeup attribute goes through
-wakeup_store()->device_set_wakeup_enable(). It changes should_wakeup but
-leaves bp->wol alone.
+The TX descriptor then gets either a DMA_FROM_DEVICE IOVA or an IOVA from
+another device's IOMMU domain. With an IOMMU in translated mode, can this
+cause TX DMA read faults? Could the NIC also transmit whatever memory that
+IOVA maps to in its own domain?
 
-Suppose power/wakeup is set to disabled while ethtool WoL is on. Then
-phy_exit() runs and macb_runtime_suspend() gates the clocks, but the WoL
-registers are still armed and enable_irq_wake() is still called.
+> +
+> +	if (unlikely(skb_has_frag_list(skb))) {
+> +		skb_walk_frags(skb, iter) {
+> +			if (!skb_frags_readable(iter) &&
+> +			    !skb_devmem_xmit_dev_ok(iter, dev))
+> +				return false;
+> +		}
+> +	}
+> +
+> +	return true;
+> +}
 
-Should the WoL arming in macb_suspend() also require
-device_may_wakeup(dev)? The predicate this patch uses matches the one in
-macb_runtime_suspend() and in zynqmp_gpd_is_active_wakeup_path(), so
-this would extend the same approach. The most serious effect of the
-mismatch is the WAKE_ARP case above.
+[ ... ]
 
->  
->  	if (!netif_running(netdev))
-> @@ -6631,7 +6631,7 @@ static int __maybe_unused macb_resume(struct device *dev)
->  	unsigned long flags;
->  	unsigned int q;
->  
-> -	if (!device_may_wakeup(&bp->netdev->dev))
-> +	if (!device_may_wakeup(dev))
->  		phy_init(bp->phy);
+> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+> index f330d0a398233..e9e8bb4169fd0 100644
+> --- a/net/ipv4/inet_fragment.c
+> +++ b/net/ipv4/inet_fragment.c
+
+[ ... ]
+
+> @@ -710,6 +716,7 @@ void inet_frag_reasm_finish(struct inet_frag_queue *q, struct sk_buff *head,
+>  				head->data_len += fp->len;
+>  				head->len += fp->len;
+>  				head->truesize += fp->truesize;
+> +				head->unreadable |= fp->unreadable;
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but does the non-WoL path
-still have the same problems that the commit message describes as WoL
-symptoms?
+With this change, head->unreadable can be set because of a frag_list
+member even when head's own frags[] are ordinary readable pages. The same
+applies to the clone OR in inet_frag_reasm_prepare(), and to
+skb_recompute_unreadable() keeping the bit set. Is that safe for consumers
+that treat the flag as a property of this skb's own frags[]?
 
-  On ZynqMP SGMII this drops the PS-GTR lane refclk, and
-  when the interface is running, phy_init() on resume logs
-  "phy_power_on was called before phy_init" and reprograms the lane PLL.
+For example, __pskb_pull_tail() returns early on the flag alone:
 
-macb_open() calls phy_power_on(bp->phy). The only phy_power_off() calls
-are in macb_close() and the macb_open() error path.
-
-On a non-WoL suspend with the interface up, macb_suspend() calls
-phy_exit() first, while the GEM is still running. phylink_stop() and
-macb_reset_hw() only run later:
-
-	if (!(bp->wol & MACB_WOL_ENABLED)) {
-		rtnl_lock();
-		phylink_stop(bp->phylink);
-		rtnl_unlock();
-		spin_lock_irqsave(&bp->lock, flags);
-		macb_reset_hw(bp);
-		spin_unlock_irqrestore(&bp->lock, flags);
-	}
-
-The phy-core kerneldoc for phy_exit() says "Must be called after
-phy_power_off()". Here xpsgtr_phy_exit() disables the lane refclk while
-the MAC/PCS is still active.
-
-On resume, phy_init() finds power_count (1) greater than init_count (0):
-
-drivers/phy/phy-core.c:phy_init() {
-	...
-	if (phy->power_count > phy->init_count)
-		dev_warn(&phy->dev, "phy_power_on was called before phy_init\n");
-	...
+net/core/skbuff.c:__pskb_pull_tail() {
+    ...
+	if (!skb_frags_readable(skb))
+		return NULL;
+    ...
 }
 
-So the warning and the PLL reprogramming still happen on every non-WoL
-suspend/resume cycle with the interface up.
+Take a reassembled datagram whose readable first fragment has its L4
+header in frags[0], not in the linear area. Drivers using napi_gro_frags
+produce this layout, as do header-split NICs that split IP fragments at
+L3. Add a later fragment from a devmem/zcrx queue.
 
-power_count stays at 1, so phy_power_on() is never called again.
-xpsgtr_phy_power_on()->xpsgtr_wait_pll_lock() is then skipped before
-macb_init_hw() and phylink_start().
+Before this patch, pskb_may_pull() of the TCP/UDP header in tcp_v4_rcv()
+or __udp4_lib_rcv() succeeded. skb_copy_bits() only touched the readable
+frags[] and never reached the unreadable frag_list member. Now:
 
-This ordering was introduced by 6c461e394d11. Would it be better to call
-phy_power_off() and phy_exit() after the MAC is quiesced in
-macb_suspend(), and phy_init(), phy_set_mode_ext() and phy_power_on() in
-macb_resume()?
+ip_defrag()
+  inet_frag_reasm_finish()
+    head->unreadable |= fp->unreadable
+tcp_v4_rcv() / __udp4_lib_rcv()
+  pskb_may_pull()
+    __pskb_pull_tail()
+      returns NULL, datagram dropped
+
+skb_copy_bits() likewise now refuses the readable bytes in head's own
+frags[].
+
+Does this match the commit message's claim that the approach "preserves
+fragmented datagrams for consumers such as io_uring zcrx that handle
+readable and unreadable fragments individually"? That seems to hold only
+when the first fragment's L4 header is linear.
+
+Several comments still describe the old meaning:
+
+  struct sk_buff kernel-doc:
+    "@unreadable: indicates that at least 1 of the fragments in this skb
+     is unreadable."
+
+  skb_frags_readable():
+    "Return true if frags in this skb are readable by the host."
+
+  skb_try_coalesce():
+    "All frags in an skb must either all be struct page-backed or all
+     belong to the same memory provider instance"
+
+  tcp_recvmsg_dmabuf():
+    "!skb_frags_readable() should indicate that ALL the frags in this skb
+     are dmabuf net_iovs."
+
+In tcp_recvmsg_dmabuf(), a reassembled TCP head with page frags[] would
+now take the dmabuf path and end up here:
+
+	if (!skb_frag_net_iov(frag)) {
+		net_err_ratelimited("Found non-dmabuf skb with net_iov");
+		err = -ENODEV;
+		goto out;
+	}
+
+Should the new meaning of the flag be documented, and these users
+audited? No later patch in the series changes __pskb_pull_tail() or these
+comments.
 
 >  
->  	if (!netif_running(netdev))
+>  				*nextp = fp;
+>  				nextp = &fp->next;
+> diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+> index 94a40e7ed534e..5908ec2756918 100644
+> --- a/net/ipv4/ip_output.c
+> +++ b/net/ipv4/ip_output.c
+> @@ -601,6 +601,7 @@ void ip_fraglist_init(struct sk_buff *skb, struct iphdr *iph,
+>  
+>  	iter->frag = skb_shinfo(skb)->frag_list;
+>  	skb_frag_list_init(skb);
+> +	skb_recompute_unreadable(skb);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the IPv4 and IPv6
+fragmentation slow paths still crash if they copy unreadable data:
+
+net/ipv4/ip_output.c:ip_frag_next() {
+    ...
+	if (skb_copy_bits(skb, state->ptr, skb_transport_header(skb2), len))
+		BUG();
+    ...
+}
+
+net/ipv6/ip6_output.c:ip6_frag_next() {
+    ...
+	BUG_ON(skb_copy_bits(skb, state->ptr, skb_transport_header(frag),
+			     len));
+    ...
+}
+
+ip_do_fragment() never checks skb_frags_readable() before it falls back
+to the slow path. skb_copy_bits() returns -EFAULT once it moves past the
+linear area of an unreadable skb, or when it recurses into an unreadable
+frag_list member.
+
+Two cases send an unreadable skb here. One is forwarding a DF=0 packet
+larger than the egress MTU. The other is refragmenting after
+conntrack/act_ct/OVS defrag.
+
+In both cases one of the fast path checks has to fail: frag->len > mtu,
+skb_cloned(), shared frags, or skb_headroom(frag) < hlen + ll_rs. The
+headroom check always fails for the alloc_skb(0) clone that
+inet_frag_reasm_prepare() puts on frag_list. The path is:
+
+ip_forward()
+  ip_output()
+    __ip_finish_output()
+      ip_fragment()
+        ip_do_fragment()        /* slow path */
+          ip_frag_next()
+            skb_copy_bits()     /* -EFAULT */
+            BUG()
+
+IPv6 conntrack refragmentation goes through ip6_fragment() and reaches
+the same BUG_ON() in ip6_frag_next().
+
+This patch makes mixed-readability reassembled datagrams a supported
+case. Should ip_do_fragment() and ip6_fragment() check
+skb_frags_readable() and drop the packet before taking the slow path?
+Neither later patch in the series ("net: skbuff, skmsg, strparser: reject
+unreadable frags" and "tls: handle skb_copy_bits() errors in tls_strp")
+touches ip_output.c or ip6_output.c.
+
+>  
+>  	iter->offset = 0;
+>  	iter->iph = iph;
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/BL0PR20MB2132AC4B34B5817DB4BD6C97D2522%40BL0PR20MB2132.namprd20.prod.outlook.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796769075.git.tavip%40google.com
