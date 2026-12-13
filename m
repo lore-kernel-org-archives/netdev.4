@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122100;
-	b=TjnMflhfb0DHNZlPsRjx+iyID0Ukcst2cdXbF0xXxuRyPDrxbdRzySpqyU7BlC9BPgU4
-	 LxkU1MZ9pqYZX7Ncyihn5gi+fLDhnhUW5cFg0AWW+mregqpDAoCFIxf95Ck4Fe8u1mTJc
-	 OeqoiZFRYSarKr4ROc5za5TRwOJGxJ7hzBAhPAldmmL0GtKr0S1jPTK2qe1z4CPga42AQ
-	 I4jdfiZ7go1cNr6yST+A3VQFcsGbUjVae1FRzyCdgtVZ+W7m/D4GHeSuUdiFhDdFLJFGx
-	 xY/SZbg6rpjtG6RrthJdE2nxyYX56la/z5xz3rXS1iKFhY0PgJENPge5ef0jkaPWitQ==
+	t=1797122103;
+	b=Yb6/uTYdGGZyBw6dTE5xmUjGHQGLLZZWZmDsgOgY9l+wcD9mxixnlbpF520bevgGZ02U
+	 DbGutB1fm/uwFLem/wEKg45WMXuasa5le/UkB5KB3p8CanSMFUOtgGnwfH2yTwigHbrgB
+	 e05KalouRwNzxWKskgJBNORnvoXvyq5E0EM9XGXfCb/2vzUh1pmma1w1BUhPEPX2aL7ji
+	 Txtbx+B7YczWqvDj4+MUwqhCtjPlwLjCkMdOM1Q68DmEJpYwvRlYiydEJb+I0uK+ZhhBf
+	 qmjP/zQ6sEMexQxnpECTizvspVM6eS4wnENmJGTo80ryv6qOCPPVdbFuH/JdlMlYeEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122103;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=2Osdc6CFMFUOmNLvEItFm5qoVmp0ona3zOAWgeOJNIk=;
-	b=knomiBkVp+epVHdQDhuQiGkhbN668wESkFs+2cPKyhn262p9bQOtPwtJZTr1KC47n6ni
-	 83rh8qeoumYAcQ4Expxw+BTZHB4XKY8Z1C2wHrs8YRpnjTWlCGWLoHv7Xv0xHSwaNuUpr
-	 HbBS3ZVYbR1ATHr/YCPiYU/YW78iXpzc2QdJqFAFlZbza0wTFD/uA93yGquOeBTr4//vG
-	 ErdON9V/MgJCWMVjZq3eSHq5a6k1y2DSar1SNaVACzJjlZyLA+Yl/cPYpOMhohh4G9f1s
-	 W8drTnE701zmC6yvuNPXhKT3un7mSl2dC4578LHhWl3KMFzZKh6L+1m8W9vn9waM/Pg==
+	bh=YzZyz3N0l30KRtxb9Jt+XAEXZs7fsJ+XS/nWZM4EW+I=;
+	b=IsVBEQZpAqmpmcsKKhu8GosSGNQL7HxtkelSDp9Wf4X24+XjR1y9YPsDaes2rnuPEm8R
+	 TAvIHrhmp1ymGsF9YH0cqziodonlHvYgeSR/r9zSdeBp2c1hacqytKbrsCg6ITfg5UFxN
+	 Pt1KQ0QxR/IX/DAWRrRFx5BrB+n1K6FmWclBWTnoflrDdZD5vQSAlJsPRTJqA4JFSWOrY
+	 +rDfOAia97IeCb8q4u0tKJwIb7O2nPVPHUKYCBx5iUlOHTHCdG6EIAkstBV0Tze+24iad
+	 BmDm+ijfuHrQYoKXLPRjODvYlwlMQPOJW1mXn2o5D5wicB3TSPozfb/v7x4KAXdGY0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly2YLyvw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/QbeBoL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804FC606A336
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87CAF606A31A
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 00:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ly2YLyvw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 997771F00936;
-	Sun, 13 Dec 2026 00:34:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/QbeBoL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE811F01566;
+	Sun, 13 Dec 2026 00:35:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797122100;
-	bh=2Osdc6CFMFUOmNLvEItFm5qoVmp0ona3zOAWgeOJNIk=;
+	s=k20260515; t=1797122103;
+	bh=YzZyz3N0l30KRtxb9Jt+XAEXZs7fsJ+XS/nWZM4EW+I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ly2YLyvwa5vZjYSxDebAdrtsel31Mx3CaXOQxCka1tGqTP9j7CizddP7FqwCJTyW7
-	 mFE3twOQYy5RawioZ9cda65CEjysv9ui9XjZjXTu/XCH47BfVctWU8lYE3hcC9aOZO
-	 Hc5XP6WPfZdweyhCtoerIh7LspnaID+r8h4OarY41EcvMYkXbC0ByAI5/delfv2wnh
-	 +wGnU7U6ibMlgOvz5b8XIAb/R74/J3JvtOUU6ZVyxdyDJ02UtAJnupNHwkEf1tsA2n
-	 bOrJGVY9sybdL4F5cTxSZkIok9EPIEglDavmf9SfLGc517+Q+gimbSBP+A/kgc/8qI
-	 sVAUCpsPqrBjQ==
+	b=R/QbeBoLmubJa24gzFah6aQhEU2zi+kXS4cUcsMiqYmqjBKiZE0Ibtpyq9y8v4ERJ
+	 /LlUipowLtl/28bXM/OUmQwHabYpKVtaVaLs+rBMmBQNcn5rbpOnXa1IPovP+fW3FU
+	 da9sHfWYtPgQcR9aTUbkMaLklGBJ3sWSrKVjU9D2q83HUtFNeS9+HgjZ7kFPr/sVKF
+	 YFuplOQ8s6NIFaeYjsvS+EWysxtUCH/22oSAJO3pHvMnXEoPaKIpIyOn6fMohVRdan
+	 YzoFHYyuFQ6oYlcIIJpEDeFOA26lc5rWSVw3/7Is9HPEf76piugzEXfhWJ+hmCFE6r
+	 tUDlafp3zgwYw==
 From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 01:34:30 +0100
-Subject: [PATCH net-next v11 11/14] net: ethernet: cortina: Validate RX
- fragment lengths
+Date: Sun, 13 Dec 2026 01:34:31 +0100
+Subject: [PATCH net-next v11 12/14] net: ethernet: cortina: Account RX
+ buffer size in truesize
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-gemini-ethernet-fixes-3-v11-11-ecc01681f695@kernel.org>
+Message-Id: <20261213-gemini-ethernet-fixes-3-v11-12-ecc01681f695@kernel.org>
 References: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695@kernel.org>
 To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
@@ -67,133 +67,35 @@ To: Hans Ulli Kroll <ulli.kroll@googlemail.com>,
 Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-RX descriptor lengths are used to adjust the page offset and populate skb
-fragments without checking that the resulting range remains inside the
-posted free queue fragment. A zero-length descriptor is logged but is still
-appended.
+gmac_rx() charges only the received payload length for each page fragment
+attached to an skb. Each fragment pins a complete free queue DMA buffer, so
+short packets understate their memory use to GRO and socket accounting.
 
-The backing page is larger than the default 2 KiB DMA fragment, so checking
-only the page boundary would allow a malformed descriptor for the first
-half of a page to consume data from the sibling fragment. That fragment may
-still be owned by the device.
+Charge the full posted fragment size for every attached fragment. The skb
+already accounts for its own head separately.
 
-Reject a short initial fragment before applying NET_IP_ALIGN. Validate the
-final fragment length derived from the total frame byte count, rejecting
-underflow and ranges extending beyond either the DMA fragment or the page.
-
-Drop zero-length non-final descriptors. If an EOF descriptor carries no new
-data after earlier descriptors completed the frame, release its unused page
-reference and pass the assembled skb to GRO. Check this case before the
-fragment limit so an empty EOF can terminate a full fragment array.
-
-Correct the copied buffer_size comment to match the Gemini manual, which
-defines it as the transfer buffer size associated with the descriptor.
-Require the final frame length to cover an Ethernet frame so a malformed
-chain cannot pass a short skb to GRO. Account descriptor inconsistencies as
-drops rather than wire length errors.
-
-The issue was found by inspecting the descriptor arithmetic and validated
-against the Gemini receive descriptor definitions. The series was tested on
-a D-Link DIR-685 with media playback and ksmbd transfers under ping load.
+The issue was found by reviewing the RX fragment accounting. The series was
+tested on a D-Link DIR-685 with media playback and ksmbd transfers under
+ping load.
 
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/ethernet/cortina/gemini.c | 42 +++++++++++++++++++++++++++--------
- drivers/net/ethernet/cortina/gemini.h |  2 +-
- 2 files changed, 34 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/cortina/gemini.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-index 7693fd219ae3..42f1355f2cbc 100644
+index 42f1355f2cbc..4162570f8b39 100644
 --- a/drivers/net/ethernet/cortina/gemini.c
 +++ b/drivers/net/ethernet/cortina/gemini.c
-@@ -1800,6 +1800,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 	struct gemini_ethernet_port *port = netdev_priv(netdev);
- 	unsigned short m = (1 << port->rxq_order) - 1;
- 	struct gemini_ethernet *geth = port->geth;
-+	unsigned int freeq_frag_len = 1 << geth->freeq_frag_order;
- 	void __iomem *ptr_reg = port->rxq_rwptr;
- 	unsigned int frag_nr = port->rx_frag_nr;
- 	struct sk_buff *skb = port->rx_skb;
-@@ -1874,6 +1875,9 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 			if (!skb)
- 				goto err_drop;
- 
-+			if (frag_len < NET_IP_ALIGN)
-+				goto err_drop;
-+
- 			page_offs += NET_IP_ALIGN;
- 			frag_len -= NET_IP_ALIGN;
- 			frag_nr = 0;
-@@ -1882,15 +1886,33 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 			goto err_drop;
- 		}
- 
--		if (word3.bits32 & EOF_BIT)
-+		if (word3.bits32 & EOF_BIT) {
-+			if (frame_len < ETH_ZLEN ||
-+			    frame_len < skb->len)
-+				goto err_drop;
- 			frag_len = frame_len - skb->len;
-+		}
-+
-+		if (!frag_len) {
-+			if (word3.bits32 & EOF_BIT) {
-+				put_page(page);
-+				page = NULL;
-+				goto complete_frame;
-+			}
-+
-+			if (net_ratelimit())
-+				netdev_err(netdev,
-+					   "Received fragment with len = 0\n");
-+			goto err_drop;
-+		}
- 
- 		/* append page frag to skb */
- 		if (frag_nr == MAX_SKB_FRAGS)
- 			goto err_drop;
--
--		if (frag_len == 0 && net_ratelimit())
--			netdev_err(netdev, "Received fragment with len = 0\n");
-+		if (frag_len > freeq_frag_len -
-+			       (page_offs & (freeq_frag_len - 1)) ||
-+		    frag_len > PAGE_SIZE - page_offs)
-+			goto err_drop;
- 
+@@ -1917,7 +1917,7 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
  		skb_fill_page_desc(skb, frag_nr, page, page_offs, frag_len);
  		skb->len += frag_len;
-@@ -1898,11 +1920,13 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
- 		skb->truesize += frag_len;
+ 		skb->data_len += frag_len;
+-		skb->truesize += frag_len;
++		skb->truesize += freeq_frag_len;
  		frag_nr++;
  
--		if (word3.bits32 & EOF_BIT) {
--			napi_gro_frags(&port->napi);
--			skb = NULL;
--			frag_nr = 0;
--		}
-+		if (!(word3.bits32 & EOF_BIT))
-+			goto next_desc;
-+
-+complete_frame:
-+		napi_gro_frags(&port->napi);
-+		skb = NULL;
-+		frag_nr = 0;
- 		goto next_desc;
- 
- err_drop:
-diff --git a/drivers/net/ethernet/cortina/gemini.h b/drivers/net/ethernet/cortina/gemini.h
-index d359c633c5de..43006fe44c9f 100644
---- a/drivers/net/ethernet/cortina/gemini.h
-+++ b/drivers/net/ethernet/cortina/gemini.h
-@@ -519,7 +519,7 @@ struct gmac_txdesc {
- union gmac_rxdesc_0 {
- 	unsigned int bits32;
- 	struct bit_8060 {
--		/* bit 15:0 number of descriptors used for the current frame */
-+		/* bit 15:0 transfer buffer size for this descriptor */
- 		unsigned int buffer_size:16;
- 		/* bit 21:16 number of descriptors used for the current frame */
- 		unsigned int desc_count:6;
+ 		if (!(word3.bits32 & EOF_BIT))
 
 -- 
 2.56.1
