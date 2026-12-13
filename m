@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797142930;
-	b=j5QTQK4CtGKJEumiJF9AbudS8OqyoxstYnqFA05hC1rSj3BNzd1rLU+0uCPIq5ymHTjA
-	 bW3XgS/a5lJdf+POugficTSEpXrODN6R47kE0SgBqyGI9BMukfIM+ExDNW8HCao4Cb/8b
-	 zlEkOQEHDHwo1IWFXHhdS1WaQ3VsGpbtgw/qIhRvgEzTIia88YvnbFdhFc9cxoC2E7/nQ
-	 L3UVPbRdQZXkaEdxbV25jNfJDRIz04lNCJWBPZxUPz9mYPuBwR+mTpPOM0gjcx5iEXtJH
-	 ayHctOSBfSZWvuzCyuzGDPRnV6Ay0S3Lv86v09+N2T4v6EB6xXgcnHBPZYXV9gfggGw==
+	t=1797143306;
+	b=WXBUyMy0WDK1alCKZGGV94OG78+cn/+uJq95c+JEabvxDfOk7L/AivuBrjCH3EUPubLn
+	 dejg/8acdFr2+wcMu9WIlAn+rEzwfval/ia0zmI0MDUokWHOPreM5+09MktUTHEH8gsUt
+	 OEr2Ep0X5oxOdYInOVsqScFrrBRUZEQsJAzuPAOAAH67lMC+sLNt93qnfYkB7PmbhW/GG
+	 C86LSvwccVeljtmnLoCH48YKpdBVFA3YjpctOCoibtusoS7RONSIsmjrlUtK/NLtL4xMz
+	 wxoPT0X5SsSyLIuXuPJe38ivtTL96HrGnnUMAmlHciKLiaVr8yk94aGTxiznXe1xghA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797142930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143306;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rYSqH6Qavi29rq2ADdUAR8pKe8jf3zcG9e61uEp2E/A=;
-	b=S5AsrLydNVzJaZK1lA5MivYZ3fx48h1pHXp43P1xZ8PAWTCVnOpTEBnX/Cge+Unp67dS
-	 AU5X92zA20JmutdIop43nMHkR1S1jWUyOQArTP1sHb+S1B7wJzc4gzWyKqjXZwxdWDWHn
-	 xfZ2orb4QWJnitxduYV3nPhby7tAGT3bVxaNjebj6o0SeYv8yuwbdktYST9jsEZI9UfgJ
-	 5iXfo429SCRCpLBEz7gPXi2drsPBHrpCMlAFgCEOHa+XX8b0PSr3t3VpUMEaaBvvQ5wGq
-	 DhPSbaMymL1HQw2r/3Wk0b0253aDzFnl/XoKEzv0htQSutOjBT9cHSmIL6mM5fsP9qg==
+	bh=IOafTA0uZK4HCd/x7IYlmTV6yjFh+DvOTmwuhwO2mhQ=;
+	b=k1vv9+GVS/8KzwP85njyZTxpJJzfrmFbahWK0DV8k6OSG6G2VjDX7YlRQ/d79AYzbZc9
+	 Nsaepth7DYqa+zQYC7Y3IiodSoUVPrsz04my52fyAzkR4bZ+Mp1Z3e9x44AAaxhiuliV/
+	 +hWuuzET+mdZ9kArm/UzYCGl7I1ldCFkmL2c8ozpxS2O0KrZl1Z9RBw7Ms/VvJZ+2k67Y
+	 fIiHkqkfFQDP17qjE2FreJkHJUqQx4HHQCEuw4866ML01byNd4HCckaJQROchCNAXTJ/7
+	 WPK2fNVzEBHxIe3QLfwoNDshreiP9XLpBUb8Hf9l0suuht4HrgNvct3SahBCbiVtc2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Up55ML8e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSGxd2VS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A527606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 06:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841F2606A31D;
+	Sun, 13 Dec 2026 06:28:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Up55ML8e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01291F00936;
-	Sun, 13 Dec 2026 06:22:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSGxd2VS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFA91F00936;
+	Sun, 13 Dec 2026 06:28:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797142930;
-	bh=rYSqH6Qavi29rq2ADdUAR8pKe8jf3zcG9e61uEp2E/A=;
+	s=k20260515; t=1797143306;
+	bh=IOafTA0uZK4HCd/x7IYlmTV6yjFh+DvOTmwuhwO2mhQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Up55ML8eOQ/sAExaj1/tUaQdtD/1ovY+H+i0phrVQ60BXbu+GMkNa620rbXuwUdfb
-	 Q/piJ8F7FOoqo/aten90F1osqNO4/IaekBJpAYqYZ85TjHEUKqZvIwllr59RKjBcl4
-	 xEWh2Ddp1itVQaKlezKrEJd+7KxvwIFfXlbb8DeQQdzMUVAb9C4W8/kBpDLJQeh4wy
-	 akLqmkCQs2U2K1yu7FLkdoRgL3/Vf9PEb6rliPBKYKKcqPqvZgIp/ZStpGEo80LVD9
-	 B3p4a42MbY7um6HkCxmB9P8iP44AsIMdUfBgFhdk//MS2UObLCfWzfoonRb3x/GTiV
-	 huTvWJJD6fZcA==
-Subject:
- Re: [PATCH] rxrpc: Return -EAGAIN when rxrpc_wait_to_be_connected() times out
+	b=FSGxd2VSbuVRfzlDUfmwKya6y8TwfVGJZVp1vNbUP2SI91EkV2dN3hknEmenW5UIq
+	 dQiLnd00DuX5L5v1fn9t4KSq0Aw9azFz6E/+bvtaXSDs/ZRyzZUgA4Rbn6vSlfVZUF
+	 FuBmP8PnZb1KEhmfLHNXhbd3p29bJoquuNZnSjGD6uyWYkHKFeFrj0f9DPoLKO5E75
+	 nskSSt12Vipx5t33UvYwu5ugZm67Ijaa25raFNMr4bWUf16aMDKtHpimsyYk7U6rXt
+	 LSjbC7giBGwPMEl/7wrNMPrAkWOf8rjNxePkOBFe3JfmYLEAR7QlKX054YUEehDH4i
+	 MZZ08na95udYw==
+Subject: Re: [PATCH net] net: amd-xgbe: wire up MII ioctl support via phylib
 From: netdev-bot+sashiko@kernel.org
-To: linma@zju.edu.cn
-Cc: dhowells@redhat.com, marc.dionne@auristor.com, netdev@vger.kernel.org,
- linux-afs@lists.infradead.org, kuba@kernel.org
-Date: Sun, 13 Dec 2026 06:22:09 +0000
-Message-ID: <179714292937.3136.15719913679070552400@kernel.org>
-In-Reply-To: <20261209034727.3119489-1-linma@zju.edu.cn>
-References: <20261209034727.3119489-1-linma@zju.edu.cn>
+To: SarathBabuNaidu.Gaddam@amd.com
+Cc: netdev@vger.kernel.org, pabeni@redhat.com, kuba@kernel.org,
+ edumazet@kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
+ linux-kernel@vger.kernel.org, prashanthkumar.k.r@amd.com, Ajit.Kumar@amd.com
+Date: Sun, 13 Dec 2026 06:28:25 +0000
+Message-ID: <179714330535.3136.12470243961294997295@kernel.org>
+In-Reply-To: <20261209054927.969649-1-SarathBabuNaidu.Gaddam@amd.com>
+References: <20261209054927.969649-1-SarathBabuNaidu.Gaddam@amd.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +63,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 1 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,183 +74,266 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch adds a new -EAGAIN return on the first non-blocking
-  send of a new client call, and the retry that -EAGAIN invites does not…
-- [High] The fix is incomplete for the 'timed-out sends' case it claims
-  to fix.
-- [Medium] rxrpc: rxrpc_wait_to_be_connected() checks signal_pending()
-  before !*timeo
-- [Low] The commit message describes the old behaviour wrongly.
+- [High] The new `.ndo_eth_ioctl = phy_do_ioctl_running` hook
+  (drivers/net/ethernet/amd/xgbe/xgbe-drv.c:2056) lets userspace use…
+- [Medium] The patch also sends SIOCSMIIREG to phy_mii_ioctl().
+- [Low] With SIOCSMIIREG, phy_mii_ioctl() writes
+  phydev->autoneg/speed/duplex/advertising without phydev->lock and may…
+- [Low] phy_mii_ioctl() passes the user-supplied phy_id (any address
+  below PHY_MAX_ADDR) straight to mdiobus_read/mdiobus_write (and the…
+- [Low] On SFP ports, the xgbe mii_bus C22 accessors ignore the `addr`
+  argument.
+- [Low] In CL22 mode, xgbe_set_ext_mii_mode() (xgbe-dev.c) sets Clause-22
+  framing in MAC_MDIOCL22R only for the configured port (`reg_val |= (1…
 
 --
 
-rxrpc: Return -EAGAIN when rxrpc_wait_to_be_connected() times out
+net: amd-xgbe: wire up MII ioctl support via phylib
 
-This patch adds an early exit to rxrpc_wait_to_be_connected(). When *timeo
-is zero, the function now returns -EAGAIN. This covers MSG_DONTWAIT sends
-and sends whose SO_SNDTIMEO has expired, which no longer wait for the call
-to leave RXRPC_CALL_CLIENT_AWAIT_CONN.
+This commit sets ndo_eth_ioctl in xgbe_netdev_ops to
+phy_do_ioctl_running(). The standard MII ioctls (SIOCGMIIPHY, SIOCGMIIREG,
+SIOCSMIIREG) then go to the external PHY that phy_attach_direct()
+attached. Interfaces without a phylib PHY now return -ENODEV instead of
+-EOPNOTSUPP.
 
-> When rxrpc_send_data() is invoked with MSG_DONTWAIT or after
-> SO_SNDTIMEO expires, *timeo is 0, so schedule_timeout(0) returns
-> immediately with the task back in TASK_RUNNING and the loop spins
-> without yielding or exiting.
+> diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> index 2d6d00e3689ba..281ab5be2c767 100644
+> --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+> @@ -2053,6 +2053,7 @@ static const struct net_device_ops xgbe_netdev_ops = {
+>  	.ndo_fix_features	= xgbe_fix_features,
+>  	.ndo_set_features	= xgbe_set_features,
+>  	.ndo_features_check	= xgbe_features_check,
+> +	.ndo_eth_ioctl		= phy_do_ioctl_running,
 
-[Severity: Low]
-Is this description of the old behaviour accurate?
+[Severity: High]
+Is netdev->phydev stable for the duration of this ioctl on SFP ports?
 
-rxrpc_wait_to_be_connected() sets TASK_INTERRUPTIBLE or
-TASK_UNINTERRUPTIBLE at the top of every pass. schedule_timeout() only
-special-cases MAX_SCHEDULE_TIMEOUT and negative values. With a timeout of
-0 it still does:
+The ioctl path holds only RTNL. phy_do_ioctl() loads dev->phydev twice
+and takes no reference:
 
-kernel/time/sleep_timeout.c:schedule_timeout() {
-    ...
-	expire = timeout + jiffies;
-	...
-	add_timer(&timer.timer);
-	schedule();
-    ...
+drivers/net/phy/phy.c:phy_do_ioctl() {
+	if (!dev->phydev)
+		return -ENODEV;
+
+	return phy_mii_ioctl(dev->phydev, ifr, cmd);
 }
 
-So the task sleeps until process_timeout() fires on the next tick, or
-until call->waitq is woken.
+On SFP ports, xgbe frees the external phy_device at runtime from the
+service workqueue, which does not take RTNL:
 
-It looks like the old loop woke once per jiffy rather than spinning. The
-visible problem was that a MSG_DONTWAIT or timed-out send had no time
-limit. It held call->user_mutex until the call left
-RXRPC_CALL_CLIENT_AWAIT_CONN or a signal arrived.
+xgbe_service()
+  pdata->phy_if.phy_status()
+    xgbe_phy_link_status()
+      xgbe_phy_sfp_detect()
+        xgbe_phy_sfp_mod_absent()
+          xgbe_phy_free_phy_device()
 
-Could the changelog describe that instead of a busy loop?
+drivers/net/ethernet/amd/xgbe/xgbe-phy-v2.c:xgbe_phy_free_phy_device() {
+	...
+	if (phy_data->phydev) {
+		phy_detach(phy_data->phydev);
+		phy_device_remove(phy_data->phydev);
+		phy_device_free(phy_data->phydev);
+		phy_data->phydev = NULL;
+	}
+}
 
-> diff --git a/net/rxrpc/sendmsg.c b/net/rxrpc/sendmsg.c
-> index 312be27ca75b5..bdde532d87481 100644
-> --- a/net/rxrpc/sendmsg.c
-> +++ b/net/rxrpc/sendmsg.c
-> @@ -75,6 +75,10 @@ static int rxrpc_wait_to_be_connected(struct rxrpc_call *call, long *timeo)
->  			ret = sock_intr_errno(*timeo);
->  			break;
->  		}
-> +		if (!*timeo) {
-> +			ret = -EAGAIN;
-> +			break;
-> +		}
+This runs on every poll in three cases:
+
+- the module is absent
+- any EEPROM read fails ("Treat any error as if there isn't an SFP
+  plugged in")
+- the EEPROM contents change
+
+The only lock held there is xgbe_phy_comm_lock. The ioctl path takes that
+lock only briefly, inside each mii_bus access.
+
+If phy_detach() clears netdev->phydev between the two loads, can
+phy_mii_ioctl() be called with a NULL phydev?
+
+If the free happens after the check, wouldn't phy_mii_ioctl() read
+phydev->mdio.bus and phydev->mdio.addr from freed memory?
+
+The SIOCSMIIREG path looks like the widest window:
+
+	mdiobus_write(phydev->mdio.bus, prtad, devad, val);
+
+	if (prtad == phydev->mdio.addr &&
+	    devad == MII_BMCR &&
+	    val & BMCR_RESET)
+		return phy_init_hw(phydev);
+
+	if (change_autoneg)
+		return phy_start_aneg(phydev);
+
+Once mdiobus_write() drops the comm lock, the worker can free the phydev.
+phy_start_aneg() would then call mutex_lock(&phydev->lock) on freed
+memory.
+
+phy_init_hw() also polls for reset completion with many separate
+phy_read() calls. Each of those calls drops the comm lock.
+
+The same worker also creates the PHY and publishes it in netdev->phydev,
+again without RTNL:
+
+xgbe_phy_config_aneg()
+  xgbe_phy_an_config()
+    xgbe_phy_find_phy_device()
+      phy_attach_direct()
+
+The commit message says:
+
+  No new driver state is needed.
+
+As far as I can tell, phy_do_ioctl_running() is only safe when RTNL
+serializes phydev attach and detach, for example when they happen only in
+ndo_open and ndo_stop. Does xgbe's SFP hot-plug handling meet that
+condition?
 
 [Severity: Medium]
-Should the !*timeo test come before the signal_pending() test?
+This also sends SIOCSMIIREG to phy_mii_ioctl(), whose kernel-doc says:
 
-As placed, a MSG_DONTWAIT send, or one whose SO_SNDTIMEO has run out,
-still takes the signal branch first if current has a signal pending.
-rxrpc_do_sendmsg() creates userspace client calls as
-RXRPC_INTERRUPTIBLE by default, so that branch is live. It returns
-sock_intr_errno(*timeo), and with *timeo == 0 that is -EINTR rather
-than -EAGAIN.
+ * Note that this function is currently incompatible with the
+ * PHYCONTROL layer.  It changes registers without regard to
+ * current state.  Use at own risk.
 
-The result is that the same non-blocking sendmsg() returns -EAGAIN or
--EINTR depending on whether a signal happens to be pending at that
-moment. A non-blocking caller does not expect -EINTR from an operation
-that never slept.
+Some SIOCSMIIREG writes go to MII_BMCR, MII_ADVERTISE or MII_CTRL1000 at
+the PHY's own address. For those, phy_mii_ioctl() updates
+phydev->autoneg, speed, duplex and advertising. It then calls
+phy_start_aneg(), or phy_init_hw() when BMCR_RESET is set.
 
-The usual socket wait helpers test the timeout first. For example,
-sk_stream_wait_connect() does:
+amd-xgbe keeps its real settings in pdata->phy. xgbe_phy_an_config()
+copies them into phydev and never reads phydev back:
 
-	if (!*timeo_p)
-		return -EAGAIN;
-	if (signal_pending(tsk))
-		return sock_intr_errno(*timeo_p);
+	phy_data->phydev->autoneg = pdata->phy.autoneg;
+	linkmode_and(phy_data->phydev->advertising,
+		     phy_data->phydev->supported,
+		     lks->link_modes.advertising);
 
-rxrpc_send_data() itself also tests MSG_DONTWAIT at wait_for_space
-before it calls rxrpc_wait_for_tx_window().
+How do the two stay consistent after a user write? For example, a
+forced-speed BMCR write sets phydev->autoneg to AUTONEG_DISABLE.
+pdata->phy.autoneg stays AUTONEG_ENABLE.
 
-Would it be better to move the new check above the signal_pending()
-test, so that non-blocking and timed-out sends consistently get
--EAGAIN?
+xgbe_phy_link_status() would then keep reporting link down even though
+the PHY has link:
 
-[Severity: High]
-Can userspace retry successfully after getting this -EAGAIN?
+		if ((pdata->phy.autoneg == AUTONEG_ENABLE) &&
+		    !phy_aneg_done(phy_data->phydev))
+			return 0;
 
-For a new user_call_ID, rxrpc_do_sendmsg() has already created the call
-through rxrpc_new_client_call_for_sendmsg() before rxrpc_send_data() gets
-here. The call is already in rx->calls. Its tx_total_len,
-interruptibility, exclusive and upgrade settings have already been copied
-from the cmsgs.
+ethtool would keep showing the old settings. The next
+xgbe_phy_config_aneg() would silently revert the change. That can come
+from xgbe_check_link_timeout(), an_restart or ethtool.
 
-rxrpc_connect_call() only queues the call on local->new_client_calls for
-the I/O thread. So with MSG_DONTWAIT, the call is nearly always still in
-RXRPC_CALL_CLIENT_AWAIT_CONN at this point, and the new check fires.
-Before this patch, the path slept one tick at a time until the call
-connected, then queued the data.
+A BMCR_RESET write runs phy_init_hw(). That does not re-apply the SFP PHY
+quirks, which xgbe_phy_external_phy_quirks() applies only once, from
+xgbe_phy_find_phy_device(). Could the SGMII-to-copper programming on
+those modules be lost?
 
-A retry of the same sendmsg() finds the existing call through
-rxrpc_find_call_by_user_ID() and then reaches this in rxrpc_do_sendmsg():
+The commit message advertises SIOCSMIIREG, but only reads (mii-tool -v)
+were tested. Would it make sense to limit this to SIOCGMIIPHY and
+SIOCGMIIREG, or to document these caveats?
 
-	switch (rxrpc_call_state(call)) {
-	case RXRPC_CALL_CLIENT_AWAIT_CONN:
-	case RXRPC_CALL_SERVER_RECV_REQUEST:
-		if (p.command == RXRPC_CMD_SEND_ABORT)
-			break;
-		fallthrough;
-	...
-		ret = -EBUSY;
+[Severity: Low]
+Is there a lock shared between this ioctl and the xgbe service worker
+for these phydev fields?
 
-If the call has connected by then and the retry repeats RXRPC_TX_LENGTH,
-it gets -EINVAL instead:
+phy_mii_ioctl() writes phydev->autoneg, speed, duplex and advertising
+without phydev->lock. phy_init_hw() does not take that lock either.
 
-		if (p.call.tx_total_len != -1) {
-			ret = -EINVAL;
-			if (call->tx_total_len != -1 ||
-			    call->tx_pending ||
-			    call->tx_top != 0)
-				goto out_put_unlock;
+Meanwhile, the service worker reaches xgbe_phy_link_status(), which calls
+phy_read_status() and phy_aneg_done() without phydev->lock:
 
-RXRPC_EXCLUSIVE_CALL and RXRPC_UPGRADE_SERVICE on the retry are also
-silently ignored. rxrpc_poll() sets EPOLLOUT from sk_wmem_alloc only, so
-no readiness event tells userspace that the call has connected.
+		ret = phy_read_status(phy_data->phydev);
 
-Suppose userspace takes -EAGAIN to mean nothing happened and moves to a
-new user ID. Doesn't the half-set-up call then keep its user ID and call
-slot until it is aborted, times out, or the socket is closed?
+xgbe_phy_an_config() writes the same fields holding only pdata->an_mutex,
+and the ioctl never takes that lock.
 
-Would it be better to not return -EAGAIN once the call has been created
-and configured? Another option is to let the retry path accept SEND_DATA
-on a call still in AWAIT_CONN. The commit message also doesn't mention
-this change to MSG_DONTWAIT behaviour.
+Could a forced speed or duplex from the ioctl race with
+genphy_read_status() updating the same fields?
 
->  		*timeo = schedule_timeout(*timeo);
->  	}
->  
+Could a PHY soft reset from the ioctl interleave with the worker's status
+reads and give bogus transient link results?
 
-[Severity: High]
-Does this fully cover the timed-out send case? The commit message says
-that timed-out sends after SO_SNDTIMEO expires will "return as expected".
-However, only rxrpc_wait_to_be_connected() gets the !*timeo check.
+[Severity: Low]
+phy_mii_ioctl() passes the user-supplied phy_id straight to
+mdiobus_read() and mdiobus_write(), and to the C45 variants. It does not
+restrict the address to phydev->mdio.addr.
 
-rxrpc_send_data() passes the same timeo to rxrpc_wait_for_tx_window(), and
-the only check before that is for MSG_DONTWAIT:
+On MDIO-connected ports, xgbe_phy_mii_write_c22() forwards that address
+unchanged:
 
-wait_for_space:
-	ret = -EAGAIN;
-	if (msg->msg_flags & MSG_DONTWAIT)
-		goto maybe_error;
-	mutex_unlock(&call->user_mutex);
+	else if (phy_data->conn_type & XGBE_CONN_TYPE_MDIO)
+		ret = xgbe_phy_mdio_mii_write_c22(pdata, addr, reg, val);
 
-	ret = rxrpc_wait_for_tx_window(rx, call, &timeo,
-				       msg->msg_flags & MSG_WAITALL);
+The comment in xgbe_phy_get_comm_ownership() says the bus is shared:
 
-Both rxrpc_wait_for_tx_window_intr() and
-rxrpc_wait_for_tx_window_nonintr() loop with no exit once the timeout has
-expired:
+	/* The I2C and MDIO/GPIO bus is multiplexed between multiple devices,
 
-		trace_rxrpc_txqueue(call, rxrpc_txqueue_wait);
-		*timeo = schedule_timeout(*timeo);
+dev_ioctl() requires only ns_capable(net->user_ns, CAP_NET_ADMIN) for
+these ioctls.
 
-Take a finite SO_SNDTIMEO and a send that fills the 256-slot Tx window to
-a peer that is slow to ACK. Won't sendmsg() keep waiting one tick at a
-time until space appears or the call completes? Only the intr variant
-also stops on a signal.
+Can an admin in a netns that owns one xgbe port now read and write PHYs
+of sibling ports on the same bus, including ports in another netns? One
+example would be setting BMCR_PDOWN on another port's PHY.
 
-Should these Tx window waits get the same check, so that all the waits in
-rxrpc_send_data() handle an expired timeo the same way?
+Any driver on a shared MDIO bus gets this behavior from phy_mii_ioctl(),
+but this patch is what exposes it on xgbe.
+
+[Severity: Low]
+On SFP ports, the C22 mii_bus accessors ignore the addr argument.
+xgbe_phy_i2c_mii_read() and xgbe_phy_i2c_mii_write() always target the
+fixed SFP PHY address:
+
+	ret = xgbe_phy_i2c_write(pdata, XGBE_SFP_PHY_ADDRESS,
+				 mii_data, sizeof(mii_data));
+
+All 32 MDIO addresses therefore alias the same physical PHY.
+
+phy_mii_ioctl() only updates the phydev state and runs the phy_init_hw()
+or phy_start_aneg() follow-ups when this matches:
+
+		if (prtad == phydev->mdio.addr) {
+
+Would a SIOCSMIIREG with any other phy_id still reset or reconfigure the
+real SFP PHY and skip all of that bookkeeping?
+
+Tools that scan addresses would also see the same PHY at every address.
+
+[Severity: Low]
+In CL22 mode, xgbe_set_ext_mii_mode() enables Clause-22 framing only for
+the configured port:
+
+	case XGBE_MDIO_MODE_CL22:
+		if (port > XGMAC_MAX_C22_PORT)
+			return -EINVAL;
+		reg_val |= (1 << port);
+
+xgbe_phy_mdio_mii_read_c22() checks only the global mode before using the
+user-supplied addr:
+
+	if (phy_data->phydev_mode != XGBE_MDIO_MODE_CL22)
+		return -EOPNOTSUPP;
+
+	return pdata->hw_if.read_ext_mii_regs_c22(pdata, addr, reg);
+
+xgbe_create_mdio_sca_c22() then builds the SCA with only RA and PA set.
+
+Suppose the controller uses Clause-45 framing for ports whose
+MAC_MDIOCL22R bit is clear. Would a C22 SIOCGMIIREG or SIOCSMIIREG to
+another phy_id then go out as a C45 frame to MMD 0?
+
+If so, a read would return data from a different register space and
+report it as a successful C22 read. A write could land in the C45
+register space of whatever device sits at that address.
+
+The code does not confirm how the hardware frames these transactions, so
+this one may not happen in practice.
+
+>  	.ndo_hwtstamp_get	= xgbe_get_hwtstamp_settings,
+>  	.ndo_hwtstamp_set	= xgbe_set_hwtstamp_settings,
+>  };
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209034727.3119489-1-linma%40zju.edu.cn
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209054927.969649-1-SarathBabuNaidu.Gaddam%40amd.com
