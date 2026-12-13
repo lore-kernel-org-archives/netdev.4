@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797164459;
-	b=PMMIb4/8U4Bs2X2f9kGwEGQux7M4At4Guo/teg1gaFloPbNLQ2oxQe6RdKaWAn4AuRj4
-	 P0USzxrzhtaaZ1CU7i4MentRmoT4N0WZt2YA1M0YEd/luB7wBp2TDR6xM8DRNWrocinBX
-	 s3X4WiQf9Y/Zz133cwlyECgLth/4y82kJT9FhbEJPrIXX8ePftyRgu7jHHQTznyKTO96T
-	 3NfvbI625GU0CkEMu6iGVZk6Iee99ra9mUleuHFTkKPk9CMbN2fHWQC9esIhaxc6ZrpUI
-	 fOSFmlSnb3K2JrIDt6x+jz4PzR5EbbQMLZjksnvVNlUWxxEDSuoz8p5RiP3FSDJD7tQ==
+	b=3vxsoZblFJBN1v9aJFZ0WbobWfMjBgOHRRtASZnOyE7+xwyqdWdsBc/7SpgI0TL7Ukj2
+	 SwGfkLWkkntu9VoNaSAXqqbOS6J+GMW73LDCHrnr/ItEgMxhz2oAdKV2CWjYoEXF5oHXM
+	 tfOs4qucllHf/HCMzpODTusJu7uac2wRJoWaGgl3D4KNMjLjmEmtaug1Xnl2g73QAta7V
+	 OCNrlsxwVrKTW7LWLvQxZAzc4enkdKyvpSTuyxNozqYkk4HB0hY7ff2HokST4ccNhiILf
+	 iOCY65ZxOGloLhUWr5BkOTigjaV4w620+jrcmJcvcb24b3M7oElvPlzDKHZIu7ODG2w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797164459;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=23CElD1zC414rTpuGgVZrYIKHanplG7gH3BwGtkoxrs=;
-	b=DHgReB1Sk07rQMajpC7VL9ioG/sRSP0p6wDWqqC6jXhaw7BaS+d4hs3gzJN8rTcwpYOq
-	 A26cCfrRczXu2YhfxhIlEn72FkohOXBL7x1bsDf3B62tb8Uto2DTA/al4m2UhZvFI4zLZ
-	 tXuc0BleYJVZQr1wX+KpWYqwpmSetB98V5FYPNJvTaEF9byY9TuwtUR+wYBqgQIaAAi8B
-	 UIwuBj9qU6V2kZl9Lw5t3xcKLv12/TbtyKLDQtyOCXsmx7xqoQlu4w9m/opMKFi9UUJJO
-	 gY9fomTr7e5ZZxrYeR1l6jnSz+lsH0xhUNA2h6+p9rUc+MC80joU2KeGE/Q3KNmvZcA==
+	bh=XSbfYvR7drlElcAHtKMunpYAYeAfw0AGEvIPdBZleZE=;
+	b=u4+5fHKpiF5BnAHFst9HeQn5TVwE6+N/NYNjeEY7ZUGVzMRvd/9tLdqoDBymsn54ahF9
+	 u8iCdGMcqlLOzA3VOogG/fr/3ATATA3kK9q6Dzg89cVQlosC5PUUhDGhezeqR2LaUJmiM
+	 tAGZBdT4B/n4RC9un6Jm3Wx3qm2RH8blyVxYkdLDyG7fo9+k3+wZaj0wYMrXxzpUFuL4B
+	 f/l/UR0GrsSGCYEr41kCaznQMb7mMKPc0dF/tm8NjiybNM0iRSEIweqXtWD7cRCC+A88L
+	 rNGGDjFjaXiuHDyaTPYvM3oaHEH0QLFogbfexgbX6r9VUJQfrPUZAG8qyVoWbjiTWvQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xe6+L6Y4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DG6rhOUs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C92E606A339;
-	Sun, 13 Dec 2026 12:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D43606A327;
+	Sun, 13 Dec 2026 12:20:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xe6+L6Y4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DG6rhOUs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797164459;
-	b=CN2D3h3UHnpS2DgfXP8rMyUMxDPr2siE4SB08Zj9kwr66JeF13Fj/+bYQo8ykvxAwEz1
-	 8QS2l51z4u6tZlIQZI9Lv6Ly2dmM9gAfnxJxiPOe1cKtU49JH9zkQEWYIunzMR/6/fZPk
-	 jr27/ulLsdRiZjmKnMZ7wlHNlJkcOkGyZtQHArdS4E5QE0Ph+kteG3lyuIJAvzT+Vh6DF
-	 9NG5eYBxffmTvRVPSTMb5ytMZt0mU9Q3R4h5auxWgX/Lx592keSAMHeObEse84UDqvj1K
-	 MXkE6VoHtTR+btRvp4dm/D6ckbTSdlddV8XQd39Rd5Srfg1TAcWi1DbKXHzX35hV6dw==
+	t=1797164458;
+	b=TLwk5GLA6uTb6F62HeZ6l0Gkx9xR6RR8F1l04pQQSrYa3tvm+GTxW6wqXe4saOsCcgRx
+	 1f3fAx1SwcZNhxaaEu0LfR+7W1lqWAWZYdQDvFT9xYNnKvcm3vYlCkYuV2nrIY4JOYZtw
+	 AY5eSsSn6PT+pBkPIeY64ff3SWq2N895Bnmss5yQtKu/78FKgKTNnSvlnj+aUp4rFhKgN
+	 3sKuz0MAf0gLrmAQhe39XBAvLSye+eiarI7btknd/8+3luTFE3oIP5oO4CMhgJQcc0JJ1
+	 w+2BXrf157e4o/HTTUcATwpcc6GWr0jAprInoSioxxVbadAuBUgDt7hTQko3phWKlBA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797164459;
+	c=relaxed/relaxed; t=1797164458;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=23CElD1zC414rTpuGgVZrYIKHanplG7gH3BwGtkoxrs=;
-	b=kWDy5Gc14TXXcgNPD2ELSr52OIXVISR0aLEsGZMumecTXOyD/jWiKN3gqgOfd4gWxWUT
-	 ySUGqvjUclX6cfI11LvR5YvBXe/DrF9TtWLwJOSTUvMWk7+Cn4v9TycSqkKgpVRGVuNTx
-	 HYH0MNsj6xExoqWRLRUGHKstc+vyH2yfpH1+8FoP2AuhorfeL1yeDwnm0FPYyc8rxDrFJ
-	 DcFF5mDiAbPz25OwDBuAbzXHiY7+jsJmtDq4PqadD8U56XvmKXhqqmLA0LNKMM3C+eBSt
-	 uOGt9MLlUR87ca2iSenSUAVw0D37CFU0yA0hpV1aByvNKSc3s54MiKtadHV3toKiOBA==
+	bh=XSbfYvR7drlElcAHtKMunpYAYeAfw0AGEvIPdBZleZE=;
+	b=lfKZ/ik2arWBSIhbqE5rLU76UEPEcs++3vKTiJKVhCi9bJl+Ejh0/pykyc+nNrqujK3n
+	 XsyTeIGFrF5B8HEVycPnS/WhTEzFKVzVNyxY+IfeRQ9a73xNrRVtVnbeKC1cxFwIh8UWW
+	 7jO0PGjWMFbwSDVKHeOHPKFlICA3XmbfyX1UUpRDkmc8woEp7fx8CK+A+3QQ9Duh42S9i
+	 xPt/y5I5A0k7Ao/GGJRxHF6LdzgEj96XkUwt7t122xmOoaSkhHjvMgtYsxXegB+v9vKo1
+	 BFJCBnr3K/EQYdXT5oPEQfEiZSPzTyoRkqU51lyV1oq7PPupNxanRVwNU3ROLcS/mOw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 566241F01563;
+	by smtp.kernel.org (Postfix) with ESMTPS id 249651F01562;
 	Sun, 13 Dec 2026 12:20:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797164459;
-	bh=23CElD1zC414rTpuGgVZrYIKHanplG7gH3BwGtkoxrs=;
+	s=k20260515; t=1797164458;
+	bh=XSbfYvR7drlElcAHtKMunpYAYeAfw0AGEvIPdBZleZE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Xe6+L6Y46cS9KAIhqx71ah/8mVnxCAvLbDesZXyfiGCqI/0+H4KKnDLZqT2Dg2nzA
-	 RToYeUf6MPHiBT0mM44rgqEZxUtkJRRZVJxBZ6tygNKP+XyqUufKrOvXiorIzBnTCX
-	 LvANJ61yg5GuzNuGwsJ/0k3Ue0lfdQAhriponKY6lmKAs+eIXzZQxWblKrLPccxgC3
-	 eQOYpto7rWL1uDM9XNbqtx2eOvbrl8A3uwG9z+EDZJ2AUGebq3nAklSx1PV91LW0Sh
-	 lLxOA8aOW80tnrD4/yQ+8rk8BxA26XIGAtXYx4gqu9pzR3PLpxoeh6GA1E97/HjcD4
-	 /IXyFOfMe7PPA==
+	b=DG6rhOUs2X+0mOlm6y8MsoYMS3TlbPGXxc7U2nv3JNcElM9RYtgV8m3u7J6cO+A1b
+	 B0E8EmZx7V0lI+SrEEz3SyVnFi0oSUm3BfXvHDYyN85rHPIFsOwqNQu4vqgNaHx4GZ
+	 u+OCk/DCYJUrH1GSEwPqAdUOFirpeM5mdHpqEOh1ppXDNjyG5bHl/WnCCT9Sz9w4K7
+	 0OE8sh7XvJ+sTMRYiL30WeWxqtS2h2aNQQxqUdgnEnCBm0gi72tmT5++pwQLksvUQx
+	 zC1gsNEFvRpk1rMKMfaxNe3GrcTEX/8Sxf6nanKqlwFXRR2rnIg/N02lyHTZX6/JZB
+	 blEtqHSZwY/2w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA15A5348F;
+	by lkml.kernel.org (Postfix) with ESMTP id A7DEC53489;
 	Sun, 13 Dec 2026 12:20:57 +0000 (UTC)
 From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sun, 13 Dec 2026 13:20:56 +0100
-Subject: [PATCH net-next v2 2/2] net: mctp: test: add KUnit test for
- mctp_register_netdevice() rollback
+Date: Sun, 13 Dec 2026 13:20:55 +0100
+Subject: [PATCH net-next v2 1/2] net: mctp: clean up mctp_dev when
+ register_netdevice() fails
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-net-mctp-core-v2-2-227981335444@microsoft.com>
+Message-Id: <20261213-net-mctp-core-v2-1-227981335444@microsoft.com>
 References: <20261213-net-mctp-core-v2-0-227981335444@microsoft.com>
 In-Reply-To: <20261213-net-mctp-core-v2-0-227981335444@microsoft.com>
 To: Jeremy Kerr <jk@codeconstruct.com.au>, 
@@ -95,11 +95,11 @@ Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
  Andrew Stellman <bugs@stellman-greene.com>, netdev@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797164456; l=3609;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797164456; l=2251;
  i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=4YPfzkJO11MvAn750XW+RZNBJGpQBDpTLbJ98eKl9q4=;
- b=t5ahDf0JIfX2krgXaC97Gozem1gRBeGrDmpxoboTxcWb6J0Lnlha9k3k368g4e5S0Q1V021OC
- IVm9K5YzVIhB+9cFi5TWm1UjuFNAt9NQ+WKXh1OsiZVbwQV3RIge5kh
+ bh=djCNpimGfEVwdV9tBctIiVcVvFxiqlgQVLVq0F8n1/Y=;
+ b=QHF2xUX/VwJqMzfK/wFAO1BpsZu5+uSoChJ46WJtpx2xwBdSLEqM4+ElG273kUJBSrkXEppI0
+ DrkIHvjublsBSoCtBN17fsmMtObBg4bA326H5ccM6I1PePWTFL1DYI4
 X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
  pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
 X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
@@ -110,116 +110,63 @@ Content-Transfer-Encoding: 7bit
 
 From: Felix Marti <felixmarti@microsoft.com>
 
-Add an mctp-device KUnit suite, built into device.c in the same way as
-the route and socket tests, so that it can call
-mctp_register_netdevice() and mctp_unregister() directly.
+mctp_register_netdevice() calls mctp_add_dev() before
+register_netdevice(). mctp_add_dev() allocates the struct mctp_dev,
+takes a reference on the netdev and publishes dev->mctp_ptr. That state
+is normally released by mctp_unregister() from the NETDEV_UNREGISTER
+notifier.
 
-The test gives a new MCTP netdev the name of the init_net loopback
-device. register_netdevice() then fails with -EEXIST before the
-NETDEV_REGISTER notifiers run, and the test checks that dev->mctp_ptr
-has been cleared and that the netdev reference taken by mctp_add_dev()
-has been dropped. RTNL is held from copying the name through to
-registration, so the name cannot change in between, and loopback
-cannot move to another namespace.
+register_netdevice() only sends NETDEV_UNREGISTER on failure when a
+NETDEV_REGISTER notifier fails. Earlier failures, such as -EEXIST from
+dev_get_valid_name(), return without it. The caller then frees the
+netdev, leaking the mctp_dev and its netdev reference.
 
-After the checks the test calls mctp_unregister(). That does nothing if
-the rollback worked; otherwise it releases the leftover state so that
-free_netdev() is safe. If registration unexpectedly succeeds, the test
-unregisters the device before freeing it.
+The I2C, I3C and serial drivers pass a fixed name: the I2C and I3C
+drivers format it from the adapter or bus number, and the serial driver
+from an allocated index. Registration therefore fails with -EEXIST when
+another netdev already has that name, for example after a rename.
 
-The test was drafted with GitHub Copilot and reviewed by me.
+Call mctp_unregister() when register_netdevice() fails. It does
+nothing if the notifier path has already cleared dev->mctp_ptr.
 
+Found by an AI-assisted code audit (GitHub Copilot), which also drafted
+the fix; Sashiko had already reported the same leak (Link below). The
+KUnit test in the next patch passes with this change. Without it, the
+test finds dev->mctp_ptr still set and the netdev refcount at 2 instead
+of 1.
+
+Fixes: 67737c457281 ("mctp: Pass flow data & flow release events to drivers")
+Link: https://lore.kernel.org/r/179542769062.3135.9147379725438179456@kernel.org/
 Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- net/mctp/device.c           |  4 +++
- net/mctp/test/device-test.c | 67 +++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 71 insertions(+)
+ net/mctp/device.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/net/mctp/device.c b/net/mctp/device.c
-index 27067c490a56..9e45621e1a55 100644
+index 9f76ff092559..27067c490a56 100644
 --- a/net/mctp/device.c
 +++ b/net/mctp/device.c
-@@ -567,3 +567,7 @@ void __exit mctp_device_exit(void)
- 	rtnl_af_unregister(&mctp_af_ops);
- 	unregister_netdevice_notifier(&mctp_dev_nb);
+@@ -480,6 +480,7 @@ static int mctp_register_netdevice(struct net_device *dev,
+ 				   enum mctp_phys_binding binding)
+ {
+ 	struct mctp_dev *mdev;
++	int rc;
+ 
+ 	mdev = mctp_add_dev(dev);
+ 	if (IS_ERR(mdev))
+@@ -488,7 +489,11 @@ static int mctp_register_netdevice(struct net_device *dev,
+ 	mdev->ops = ops;
+ 	mdev->binding = binding;
+ 
+-	return register_netdevice(dev);
++	rc = register_netdevice(dev);
++	if (rc)
++		mctp_unregister(dev);
++
++	return rc;
  }
-+
-+#if IS_ENABLED(CONFIG_MCTP_TEST)
-+#include "test/device-test.c"
-+#endif
-diff --git a/net/mctp/test/device-test.c b/net/mctp/test/device-test.c
-new file mode 100644
-index 000000000000..48d5b50afe56
---- /dev/null
-+++ b/net/mctp/test/device-test.c
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#include <kunit/test.h>
-+
-+#include "utils.h"
-+
-+static netdev_tx_t mctp_test_dup_start_xmit(struct sk_buff *skb,
-+					    struct net_device *ndev)
-+{
-+	kfree_skb(skb);
-+	return NETDEV_TX_OK;
-+}
-+
-+static const struct net_device_ops mctp_test_dup_netdev_ops = {
-+	.ndo_start_xmit = mctp_test_dup_start_xmit,
-+};
-+
-+static void mctp_test_dup_setup(struct net_device *ndev)
-+{
-+	ndev->type = ARPHRD_MCTP;
-+	ndev->mtu = MCTP_DEV_TEST_MTU;
-+	ndev->netdev_ops = &mctp_test_dup_netdev_ops;
-+}
-+
-+/* Registering a duplicate name fails in register_netdevice() before the
-+ * NETDEV_REGISTER notifiers run, so mctp_register_netdevice() has to undo
-+ * mctp_add_dev() itself.
-+ */
-+static void mctp_test_register_dup_name(struct kunit *test)
-+{
-+	struct net_device *dup;
-+	int init_refs, rc;
-+
-+	dup = alloc_netdev(0, "mctpdup", NET_NAME_PREDICTABLE,
-+			   mctp_test_dup_setup);
-+	KUNIT_ASSERT_NOT_NULL(test, dup);
-+	init_refs = netdev_refcnt_read(dup);
-+
-+	/* RTNL stops a rename, and loopback cannot leave init_net */
-+	rtnl_lock();
-+	netdev_copy_name(init_net.loopback_dev, dup->name);
-+	rc = mctp_register_netdevice(dup, NULL, MCTP_PHYS_BINDING_SMBUS);
-+	KUNIT_EXPECT_EQ(test, rc, -EEXIST);
-+	if (rc) {
-+		KUNIT_EXPECT_NULL(test, rcu_access_pointer(dup->mctp_ptr));
-+		KUNIT_EXPECT_EQ(test, netdev_refcnt_read(dup), init_refs);
-+		/* Releases anything left behind if the rollback is missing */
-+		mctp_unregister(dup);
-+	} else {
-+		unregister_netdevice(dup);
-+	}
-+	rtnl_unlock();
-+
-+	free_netdev(dup);
-+}
-+
-+static struct kunit_case mctp_test_cases[] = {
-+	KUNIT_CASE(mctp_test_register_dup_name),
-+	{}
-+};
-+
-+static struct kunit_suite mctp_test_suite = {
-+	.name = "mctp-device",
-+	.test_cases = mctp_test_cases,
-+};
-+
-+kunit_test_suite(mctp_test_suite);
+ 
+ int mctp_register_netdev(struct net_device *dev,
 
 -- 
 Git-157)
