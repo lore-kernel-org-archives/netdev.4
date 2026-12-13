@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.84
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199063;
-	b=v+olaXAC67c8opNKMPIoCL9SKnYLNekzK4ecT6Mw0bk0drZxkokjcbIjiHfG96Es0Cya
-	 gn3zTFXmUDDT0GmOd8mrvsef3w6ZsJb4BSaD1tPMM/9wpHXEAKy40SsMmBgFmZ2ZPENSm
-	 5wfB7+gvzTrOU/7zwtq8DgVnncS4f15p1WkrFpfFeot9posk21QbD0HTMuStk5RQ6f1ii
-	 pAy4NMQo8mG/q/ssjvalBrTH1yzCW2JqTxX7d445UwhQMGsrwIE22kHhLt+lCFBSBQ8vo
-	 ky+U9GSzQ+oVzzVMxYZbOIwKuqKciU2mqS46refCiIs7AaqPDiUnDve4aF6FzGajrZQ==
+	t=1797199068;
+	b=PiuNWDzVHSKjEN3sXuOaOMulwNQ+pm5bqOFDRlOn4R36mxeMe8Tq0caeLr27jTMs4DTn
+	 rL6In9hqfjP6onmDWTx3wC6Ukjwalxtdhufm3OrqzZF2qJpedonSTUKvMAAjksnX3PAVy
+	 6/kp6hYFiCOQvaklV9Ol184ABuBTkNBRkljg0sD+vE4JIG5pJ3am8YkMKejT6Ia7aa4G3
+	 7G7r+6cPLNSeA6JcwIq2yvJ6E4zgPJgAtxUp3JLLlW+7nQU7UzSNmr4d9mfpVk9IOu/kr
+	 6AA4lW+u0cFwJlClWrmdEQZAvP/eHCTM6PV4MpDRWNtBYP+Que/6m138PvmNJ0PrU0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199068;
 	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:DKIM-Signature:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=0WM+lSU2T8L/uSNIUVQMPAoP0h+VklOI5xG7blYJkUo=;
-	b=5TWko8+wtNLNOD/1gxFtsoBVxus8p6ruiaQcQY26fiAafDRAJFtKz2MZbKeNXrekIfg3
-	 yGKLHBW98nQHm4ZQzuj0vmBvHbaF1k2zIkq3WODYjWrgzXTWU+yy5QMnrCpDmiPcHVagv
-	 3CZKASYwHozjPf73IsaoQdQOq5kbDupWPbXRarUCjWGNnOJyQCi8cEdxPNJbrZuoFzddz
-	 IsWaCbVnDtohgfMtSbJ/kSQjHgrivi17sG6VL0wBjIWHhIkDEmFJsEx2ZoCOuPLiWTuY0
-	 qiLbUWFqWvPIR9Kl+BUTfu/j/5Wq/X6Nhjr2OyReqmcqkQs1xWZDlj6LAnLrxNuILaw==
+	bh=s8h1h3B2Kh22NCijg0oSfWhnwiqWLvb37ZyAdGe81q4=;
+	b=YV6fJ/j85nra02pney6u7bW93Ph9PgU5nBKOLK4gkfz28Ea9C7WIsuAASypDm75sL4MY
+	 H20/TgTRyQCLCquHG7qNnCu9iHlsxptl1aKsOYgVWpYRW49WEbl//3ARXk2hHkBY5rpdy
+	 3oJI5v8LQiQJGLxcJ8PnWFUCkXDRSrBvvRpalIGV/uPHShRNR/adabNlX+bd+AGnq7xOR
+	 ks6H7YutPcgYmy6cIZcgmhl+6Q5dWYYYvmHyWkHNLVAEacILl0Ltf5r+gKQ4bHBhABFwU
+	 BMvEsHBQGv/Z5uZwuyGwr9IN6fASep4QZJYy3lYIbN7p4USdtIMyjh5kY23qZE1COrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=devling.xyz;
 	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=KzjaHj3w;
-	arc=none smtp.remote-ip=136.175.108.84
-Received: from mail-108-mta84.mxroute.com (mail-108-mta84.mxroute.com [136.175.108.84])
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=Rp6f2ZqQ;
+	arc=none smtp.remote-ip=136.175.108.225
+Received: from mail-108-mta225.mxroute.com (mail-108-mta225.mxroute.com [136.175.108.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4D5606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC4D5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD24606A327
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD24606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=KzjaHj3w
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=Rp6f2ZqQ
 Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
  (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta84.mxroute.com (ZoneMTA) with ESMTPSA id 1a271693d74000d084.019
+ by mail-108-mta225.mxroute.com (ZoneMTA) with ESMTPSA id 1a271694eed000d084.019
  for <netdev@vger.kernel.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Sun, 13 Dec 2026 21:57:32 +0000
-X-Zone-Loop: 6a82bc29fa7771dc3a803fe6ca7c63816152eb6b4de6
+ Sun, 13 Dec 2026 21:57:36 +0000
+X-Zone-Loop: 41767e6338670191ac11cb28fcfb32841c14b2405cfe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
 	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
 	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=0WM+lSU2T8L/uSNIUVQMPAoP0h+VklOI5xG7blYJkUo=; b=KzjaHj
-	3wajtFyJJb0q+B7ch8l2cmx5IStwueZ4IyT+HymnRRLjDVwLnj9peNqGrBzkPf1tT2QpvUm72plB7
-	22cvfHYfXduciN3/jqXUroh29WRm4VYTmiuqgyyOZKNgyvWIv4Pcx0HKDFB/hv2mgbmtYLt2gaP7N
-	gAzRvoZgSSgIAfZuQweuCGdi0miak1exo+NNfyiRTBrK+Q17fFakF1A82bCIa6EteZhazddMmLFZI
-	yRLZpM8ulGk8OpC6DWdu2qidsDI8WnvXmAbU73dE4XYRDjHrppK3q+6o/zihPLD3R9mxfPwxjGEU/
-	/3E1D5oE07fQBd2nyuy6m6VFDmNA==;
+	:Resent-Message-ID; bh=s8h1h3B2Kh22NCijg0oSfWhnwiqWLvb37ZyAdGe81q4=; b=Rp6f2Z
+	qQsskSNXv8VsjPUtqJONf0KjEFXaH1yNFZRhx69CtSojeGDEzyFVaJcPsr0zTBVp+oP0uKrcrqRSR
+	fCUGQfSdBMG5fSwVRJcDN705lc/YzIWN8Ny+8L2tfrs3/rwqHF86z0F7Tj6kazAoJOJ18lUTPbCK4
+	0LMWH7K/AEArIf5vusx/rBQdTdNilaDmkC+TFHZ0TtAtXuPb4o7pG40hiwbVIhxgH+dqj/byOnPYb
+	hGASMRIOeLI5HZW7QV7m5vx72q5ATL2ekOEvyAABNOulfgvWxT3txyu3aUecNVGXRekXnuHYg4Cjp
+	XC+yUYoK7azlp8K/DAYyKCOIjDwQ==;
 From: valentin <valentin@devling.xyz>
 To: Daniel Borkmann <daniel@iogearbox.net>,
 	Nikolay Aleksandrov <razor@blackwall.org>,
@@ -77,9 +77,9 @@ Cc: netdev@vger.kernel.org,
 	Jesper Dangaard Brouer <hawk@kernel.org>,
 	Qi Wu <shijing.wuqi@linux.alibaba.com>,
 	Valentin D'Emmanuele <valentin@devling.xyz>
-Subject: [PATCH bpf-next 1/3] bpf: Use synchronize_net() in tcx_entry_sync() and netkit_entry_sync()
-Date: Sun, 13 Dec 2026 22:57:07 +0100
-Message-ID: <20261213215709.286145-2-valentin@devling.xyz>
+Subject: [PATCH bpf-next 2/3] netkit: Do not wait for a grace period in netkit_release_all()
+Date: Sun, 13 Dec 2026 22:57:08 +0100
+Message-ID: <20261213215709.286145-3-valentin@devling.xyz>
 In-Reply-To: <20261213215709.286145-1-valentin@devling.xyz>
 References: <20261213215709.286145-1-valentin@devling.xyz>
 X-Mailing-List: netdev@vger.kernel.org
@@ -96,61 +96,45 @@ X-Authenticated-Id: valentin@devling.xyz
 
 From: Valentin D'Emmanuele <valentin@devling.xyz>
 
-tcx_entry_sync() and netkit_entry_sync() wait for a normal grace period
-after a program or link is detached, and when a device with programs is
-removed. Every caller holds RTNL for the whole wait, so closing many
-links, or removing many devices, holds RTNL for one grace period each.
+netkit_uninit() runs in the loop of unregister_netdevice_many_notify()
+and calls netkit_release_all(), which waits for a grace period for each
+device that has programs, an expedited one since RTNL is held.
 
-Use synchronize_net(), which waits for an expedited grace period when
-RTNL is held. That gives the same guarantee sooner, at the cost of one
-IPI to each CPU that is not idle.
+No CPU can run the programs at that point. Every removal of a netkit
+device that can have programs goes through netkit_del_link(), which
+clears the peer pointers of both devices, and netkit_xmit() runs the
+programs only after it has found the peer. The synchronize_net() that
+unregister_netdevice_many_notify() does before the loop has waited for
+any CPU that found the peer before. The programs are freed after a grace
+period, and the bundle is part of the device, which is freed after the
+removal.
 
-1,000 TUN devices or netkit pairs with a link each, on an 8-vCPU KVM
-guest (HZ=1000) with one vCPU spinning in user space, median of 3 boots:
+Removing 1,000 netkit pairs, each primary with a link, takes about as
+long as before, 0.38 s, but a busy CPU gets 12 IPIs instead of 1,012
+(8-vCPU KVM guest with one vCPU spinning in user space, median of 3
+boots).
 
-                              before   after
-  tcx, closing the links      6.23 s   15 ms
-  tcx, removing the TUNs      6.56 s   0.21 s
-  netkit, closing the links   4.35 s   15 ms
-  netkit, removing the pairs  6.42 s   0.39 s
-
-The 1,000 tcx detaches sent 1,000 IPIs to the spinning vCPU and took
-3.3 ms of its time.
-
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/all/DMV63QDBPR8M.OQPRTU7QTUUC@gmail.com/
 Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
 ---
- drivers/net/netkit.c | 2 +-
- include/net/tcx.h    | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/netkit.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-index 75a1a561e5a..18bb7a3b205 100644
+index 18bb7a3b205..d587a516e6a 100644
 --- a/drivers/net/netkit.c
 +++ b/drivers/net/netkit.c
-@@ -705,7 +705,7 @@ static void netkit_entry_update(struct net_device *dev,
- 
- static void netkit_entry_sync(void)
- {
--	synchronize_rcu();
-+	synchronize_net();
- }
- 
- static struct net_device *netkit_dev_fetch(struct net *net, u32 ifindex, u32 which)
-diff --git a/include/net/tcx.h b/include/net/tcx.h
-index 23a61af1354..226d855babc 100644
---- a/include/net/tcx.h
-+++ b/include/net/tcx.h
-@@ -50,7 +50,7 @@ static inline void tcx_entry_sync(void)
- 	/* bpf_mprog_entry got a/b swapped, therefore ensure that
- 	 * there are no inflight users on the old one anymore.
- 	 */
--	synchronize_rcu();
-+	synchronize_net();
- }
- 
- static inline void
+@@ -1048,7 +1048,10 @@ static void netkit_release_all(struct net_device *dev)
+ 	if (!entry)
+ 		return;
+ 	netkit_entry_update(dev, NULL);
+-	netkit_entry_sync();
++	/* No wait: netkit_xmit() runs the programs only if it finds the
++	 * peer, which netkit_del_link() cleared before
++	 * unregister_netdevice_many() waited for readers.
++	 */
+ 	bpf_mprog_foreach_tuple(entry, fp, cp, tuple) {
+ 		if (tuple.link)
+ 			netkit_link(tuple.link)->dev = NULL;
 -- 
 2.53.0
 
