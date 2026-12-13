@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136271;
-	b=UQ24bUe/VFwZWibMvj7gmP12SBYv6KsVqHeEfJNONUxobuS7crss/3stgHhvlsA5rRG0
-	 rGMY/YPX3MhuiyGWgf9xdgcEmfNAZ1YmPGpBg07N0shjlasC8hDVOPnPmgRo30hCKAfkV
-	 BuQoAIISAi06IyDb/fG9ZZxUTFWWsGiPb45WovwY8C6hLBC9sueEEESGdt+RhfFroTD4q
-	 dUOBnhpKfc1ZBrFtuaBWULqU2u3xbp5eQd6gOFmQ5VNdZlIsQEbCP4WhRxF6XZnqy/5ag
-	 /vA5mfW6ikX/P3ysRFsMUdQ3pdI+dzhmsqh/sF4MDFJddjDwsFfF5B9uolxtXq42ZsA==
+	t=1797136741;
+	b=kGdyCiwIyPUmIcKtvz5NwzlXrSpM9hBEZmxZsq5LTK9m9Ox9CTXjrjl/GbaY7Tf5AMhm
+	 opuH85nJanGQibD1uxafyWCQPotCCnBfW1C3OIjD7nEgJGplqKhBGx3RRi5ISAoLN0IeE
+	 MXWWyx4ZUuLFbdRWMmeR/nc7xWHH2n8852jlDEIy8sHZ193C+Vdp1wzJVHjeYPdlXvvHj
+	 IrPlHMs0VvT8pqAKDfLGKgN64ZWSwd0bV/indap30tUMeGo2l+ZRh7u3A6Y2ZZPYtncq3
+	 LkAujvDL6bV+0UBrTwSACcouNNs17xt5I74tIlOnyB1f7wQdRmz0+GgQvu96uiaFYAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136271;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Gq1tJ3rwf4iiJKkPRI+Ndb7Kcf/FyCq8P+veXID0YvE=;
-	b=Y1qIIFOHEhepLSNtXURkv3v8phjT5ThZxmm/6Tnk6sZxOGQpEZaXDGzWaoSotZedH9xd
-	 FIyQvQDjWJQXL4lmSCag+c7NL1v32sj4yNs1S249cyIPF2mA42D5r1YKAi+VThvcAi6HY
-	 ljb/ewDpfWxx8Hx0IPhGZqXFn82jvFJyKDuDhQ9jwsq1XF8KRqJMGmKyGt/x4y/rHExKj
-	 sFBIcRtuY6W7KZF0GxZZUumDf3Ty+4At4+OO6YnTpoh5gBr6VpYBnbZYi72N9HTPrv5nX
-	 BTQJBC/Yxo2d05OMiFcwMuzF13fWBgaN/IMquiuOjMMTAKBssY56f3f0eQXnHv32d6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136741;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yYvZpbcwYlkVD09GFjPuzp+/3BzU/KgyjGGo9Bzm6TA=;
+	b=ZSOq2aNuULhpJ4gRLyXTGYD7DP5kZHKeXaNgrJhICM54TLU2x11K0AP/E22sqKno2jHa
+	 5Y7RoeMQvCVimF5g8C7Yo5cdmUFVf5qJsO6mbohbZWsKFv/l0saCMTofRE1/R2mc1zaHB
+	 Lk6gIRIr/BXcDZuDi+Tf4kjxcVNXAUYe6qfxdNN2o3xet4539Gm/xxk2cdTArYUJbiFWP
+	 wUummd2cL9KuTRnHoOmp5+n7F28qO2N5zc8d++Pvwj4NH8yPYSSGAkWgMVTcc+bUmJb3J
+	 5eIW0/zi2x0ko9OgpN6bbvmuaSA+5R7GjhOUiTyMZRTrE+CPMOzDmdgOzcKL12F6JoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V6FGGLnP;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUjGVR+o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85154606A31D
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85154606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8380B606A31D;
+	Sun, 13 Dec 2026 04:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V6FGGLnP
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921e4a71d6cso43398806d6.2
-        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 20:31:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797136270; x=1797741070; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gq1tJ3rwf4iiJKkPRI+Ndb7Kcf/FyCq8P+veXID0YvE=;
-        b=V6FGGLnP2k066jhyPg5tnRc82Qb2fmeuIt+RXYWycObfYORNngZ4VMH7AVrx9hph5y
-         JdNEaNvPO37hhlhaBMFiyyn7WDtPtawt9vKCbrYDsgwZEDkcAAQ3iN1/GXx6dU+tYcRe
-         5ZwnM7JkC/Lh7zmJZ1IKlGcKvFQLYQAAle+iklnjoo5vo2MrRiOSK4xtLJvhLNlRdTUl
-         SSyvLL5elnqS1/HXWVykNGWzLBUcYxnFPlRB6qlL+FWYPLKbudGa5dSnAGMCi9SdC6UD
-         0+9vAF3oB7eTDCnV5+WCd85xVSbSBcHeaE266T6v+RFUzqUZ1/hV5ZWjVq4138Gu7rBH
-         nS8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797136270; x=1797741070;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gq1tJ3rwf4iiJKkPRI+Ndb7Kcf/FyCq8P+veXID0YvE=;
-        b=LqUV033rkQbBeeCVlAw+wQafxBHAuvpgaqIrgxI0f0yjXQ1LO6Jm/JQX0aFIDO1gjG
-         7DTtaGqWONd7djw5DWKMG1PPbcUUhlFqR5uiaq6mWwQGZ6/tWuABHqCtAu0t80tLCVIW
-         AsCh6mhQF/9o2jxJWwhht/UeMC28eyNyT1HTd7kMFEZXIlRbcn3iHj+TaHM1daojJqyY
-         oQkooQX2hk28ydhpT08babMW2VAIzk1E7TQAIDrPtTrBotQN6gcmrl3P8qCT0mrXJf0r
-         1bsprEHq9KAGahDtDHSvjBYCH9scuMseccoTOJNFxOEq1pGJuQjNXViQatkYsvpzGGsP
-         wWmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHd04GNKRskpuWtTuPX8IicBSjEq/5LdzNk30az2e8fS2oZ24GYFeYQhCRoWwt3T4KN5dgxSyQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5qIghruZ0pU6kEBSw57jNjjagVl0EsmuthVkNcZRGInlFfqAb
-	3/Q3vUOJvco/BuCpessh7dVIIeVjAvHTJmWTgFpkKvOQwWgK1sqZG8b8/7RAPGnln9X4E7wBGJm
-	xiiXaVPpeuQ==
-X-Received: from qvbg6-n1.prod.google.com ([2002:a05:6214:83c6:10b0:921:d66a:57a8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5f12:b0:923:d255:49b8
- with SMTP id 6a1803df08f44-923fbffebd5mr46723216d6.19.1797136270132; Sat, 12
- Dec 2026 20:31:10 -0800 (PST)
-Date: Sat, 12 Dec 2026 23:31:09 -0500
-In-Reply-To: <20261207115005.32526-1-kaloz@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUjGVR+o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32BD1F00936;
+	Sun, 13 Dec 2026 04:39:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797136741;
+	bh=yYvZpbcwYlkVD09GFjPuzp+/3BzU/KgyjGGo9Bzm6TA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gUjGVR+oiuINBvm4Skf7JfsfRjbTzrUnfGc2VqvvOq/7lcgmv+QsuaC7FdKpztsRK
+	 kDujw+wA+xl/tuIcGp56EgreizapVBMWkNgRtbQ5CHxnhge+C3xtON21slE7O1xWmW
+	 I38pl3Ez5EBjEnHtHyRS/vsz1TtWUF1vuJXKMQbKDXWqPf5h1uMi7xs37ZORdn7sdG
+	 Q2otF1EuxkMnDt/h0eYGwpYMHnPNPN3Agxs3CBd82k65Z86W7L72tdQ4L94evqs2b1
+	 I4jyGgSQfVgM6k2VAjlGgUVWEdClAXu5DpXNmLYmBDtEX51RO3N0jlaTdojPEYoCcz
+	 Ks0s5tC19TB8g==
+Subject:
+ Re: [PATCH net] net: dwc-xlgmac: clear skb after freeing on RX error path
+From: netdev-bot+sashiko@kernel.org
+To: zihengw03@163.com
+Cc: Jose.Abreu@synopsys.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 04:39:00 +0000
+Message-ID: <179713674015.3136.8711734790166353441@kernel.org>
+In-Reply-To: <20261212040156.44321-1-zihengw03@163.com>
+References: <20261212040156.44321-1-zihengw03@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,91 +62,186 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207115005.32526-1-kaloz@kernel.org>
-Message-ID: <willemb.102cbb1f4bc7c@google.com>
-Subject: Re: [PATCH net-next v3 00/13] net: sgi: ioc3-eth: error reset,
- locking and DMA fixes
-From: Willem de Bruijn <willemb@google.com>
-To: Imre Kaloz <kaloz@kernel.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	linux-mips@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Imre Kaloz wrote:
-> Thirteen fixes for ioc3-eth.
-> 
-> When the reset in the error interrupt fails to allocate RX buffers, the
-> handler goes on to process TX completions on the emptied ring (1), the
-> old RX buffers are freed again at close (2), and the queue keeps
-> feeding the dead TX ring (9).
-> 
-> The shared IRQ is requested in probe before the state its handler uses
-> exists and outlives free_netdev() (3). Probe arms the link timer before
-> its last PHY reads and sets up the link after register_netdev() (5).
-> 
-> The link timer reads the PHY without ioc3_lock (4), ioc3_init() waits
-> for it in hardirq context and an error reset stops it (6), and only the
-> timer writes ETCSR, which EMCR_RST resets (13).
-> 
-> ioc3_close() stops the chip without the lock that ndo_set_rx_mode
-> takes (7), and ioc3_rx() runs unlocked while ioc3_timeout() may free
-> its ring (10).
-> 
-> A failed RX refill recycles an skb with skb->data moved (8), completed
-> TX buffers are never unmapped (11), and the reset paths rescan for the
-> PHY with unbounded MDIO waits (12).
-> 
-> Tested on an SGI Fuel.
-> 
-> ---
-> Changes in v3:
-> - Patch 6 (v2 patch 2) also clears the RX and TX enables in ip->emcr
->   in ioc3_stop(), so the link timer cannot turn DMA back on after a
->   reset whose RX buffer allocation failed, as reported in the review of
->   v2 patch 2 [1].
-> - Patch 4 is new, for the MII race reported in the same review.
-> - Patches 1 and 2 are new and fix the same allocation failure path: an
->   oops in ioc3_tx() and a double free at close.
-> - Patch 5 is new. Probe finishes the PHY setup before registering the
->   netdev, and the link timer is armed only in ndo_open, its first run
->   setting up the link.
-> - Patches 7 to 13 are new, for further bugs found reviewing the
->   driver.
-> - Patch 3 is v2 patch 1.
-> 
-> v2: https://lore.kernel.org/r/20261128154953.2664-1-kaloz@kernel.org
-> v1: https://lore.kernel.org/r/20261116101934.25910-1-kaloz@kernel.org
-> [1] https://lore.kernel.org/r/willemb.1d854c02a7876@google.com
-> 
-> Imre Kaloz (13):
->   net: sgi: ioc3-eth: stop handling events after an error reset
->   net: sgi: ioc3-eth: free a partial RX ring when allocation fails
->   net: sgi: ioc3-eth: request the IRQ in open, not probe
->   net: sgi: ioc3-eth: hold ioc3_lock for the link timer's MII reads
->   net: sgi: ioc3-eth: finish PHY setup before registering the netdev
->   net: sgi: ioc3-eth: do not wait for the link timer in ioc3_init
->   net: sgi: ioc3-eth: stop the chip under ioc3_lock in ioc3_close
->   net: sgi: ioc3-eth: allocate the RX refill before consuming the skb
->   net: sgi: ioc3-eth: stop the queue when an error reset fails
->   net: sgi: ioc3-eth: take ioc3_lock in the interrupt handler
->   net: sgi: ioc3-eth: unmap completed TX buffers
->   net: sgi: ioc3-eth: bound MDIO waits, scan for the PHY only in probe
->   net: sgi: ioc3-eth: set ETCSR in ioc3_start
-> 
->  drivers/net/ethernet/sgi/ioc3-eth.c | 127 ++++++++++++++++------------
->  1 file changed, 75 insertions(+), 52 deletions(-)
-> 
-> 
-> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
-> -- 
-> 2.47.3
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Patch 11/13 fails the source_inline check by adding an inline keyword in
-a .c file (ioc3_tx_unmap). While respinning v4, please also address or
-rebut the seven Medium Sashiko findings across patches 1, 2, 3, 9, 10,
-and 12, and drop Cc: stable on patches targeting net-next.
+Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0
 
-pw-bot: cr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The new `skb &&` term in the post-loop save condition of
+  xlgmac_rx_poll() (drivers/net/ethernet/synopsys/dwc-xlgmac-net.c:1268)…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but amd-xgbe's
+  xgbe_rx_poll() (drivers/net/ethernet/amd/xgbe/xgbe-drv.c), from which…
+- [Medium] This problem wasn't introduced by this patch, but
+  xlgmac_unmap_desc_data() (dwc-xlgmac-desc.c) clears…
+
+--
+
+net: dwc-xlgmac: clear skb after freeing on RX error path
+
+This commit sets skb to NULL after dev_kfree_skb() on the RX error path in
+xlgmac_rx_poll(). It also adds an skb check to the post-loop condition that
+saves RX state. The aim is to stop a freed skb pointer from being saved
+across poll boundaries and then freed again on the next poll.
+
+> diff --git a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
+> index 37101dc50d04c..68c1f4a7bcd4f 100644
+> --- a/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
+> +++ b/drivers/net/ethernet/synopsys/dwc-xlgmac-net.c
+> @@ -1180,6 +1180,7 @@ static int xlgmac_rx_poll(struct xlgmac_channel *channel, int budget)
+>  				netif_err(pdata, rx_err, netdev,
+>  					  "error in received packet\n");
+>  			dev_kfree_skb(skb);
+> +			skb = NULL;
+>  			goto next_packet;
+>  		}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does amd-xgbe have the same
+double free? This driver was derived from it.
+
+xgbe_rx_poll() in drivers/net/ethernet/amd/xgbe/xgbe-drv.c has the same
+error path:
+
+		if (error || packet->errors) {
+			dev_kfree_skb(skb);
+			goto next_packet;
+		}
+
+It also has the same post-loop save:
+
+	if (received && (!last || context_next)) {
+		rdata = XGBE_GET_DESC_DATA(ring, ring->cur);
+		rdata->state_saved = 1;
+		rdata->state.skb = skb;
+
+On the last descriptor, xgbe_dev_read() sets CONTEXT_NEXT from RDES3.CDA
+and sets packet->errors from ES, and it checks the two bits independently.
+That looks like the same ES + CDA + budget exhaustion combination described
+in this commit message.
+
+On the next poll the freed skb is restored. packet is not memset, so
+packet->errors is still set. The context descriptor then goes through the
+error path, and dev_kfree_skb() is called on the freed skb a second time.
+
+Should xgbe_rx_poll() get the same skb = NULL fix?
+
+> @@ -1264,7 +1265,7 @@ static int xlgmac_rx_poll(struct xlgmac_channel *channel, int budget)
+>  	}
+>  
+>  	/* Check if we need to save state before leaving */
+> -	if (received && (incomplete || context_next)) {
+> +	if (received && skb && (incomplete || context_next)) {
+
+[Severity: High]
+Does the new skb check also throw away the saved len and error whenever
+skb is NULL?
+
+A frame can legitimately be in the middle of reception with skb == NULL
+and error == 1. This happens when xlgmac_create_skb() fails on the first
+descriptor of a frame that spans several descriptors:
+
+			if (dma_desc_len && !skb) {
+				skb = xlgmac_create_skb(pdata, napi, desc_data,
+							dma_desc_len);
+				if (!skb)
+					error = 1;
+
+The code then does goto read_again. If the next descriptor is still owned
+by hardware, hw_ops->dev_read() returns 1 and the loop breaks with
+incomplete set.
+
+Before this patch, {skb = NULL, error = 1, len} was saved. The next poll
+then drained the rest of the frame here:
+
+		if ((incomplete || context_next) && error)
+			goto read_again;
+
+With this change nothing is saved. error = 1 only ever occurs with
+skb == NULL, so state.error can no longer be saved as non-zero, and the
+drain-across-polls logic becomes unreachable.
+
+The next poll then takes the fresh-packet branch (pkt_info memset,
+len = 0, error = 0) on a descriptor in the middle of a frame. Since rx.len
+is cumulative:
+
+			dma_desc_len = desc_data->rx.len - len;
+
+dma_desc_len becomes the full accumulated length, and xlgmac_create_skb()
+is called with that value. rx.hdr_len is 0 on a non-first descriptor, so
+stale header buffer contents are copied. After that, xlgmac_create_skb()
+does:
+
+		skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
+				desc_data->rx.buf.pa.pages,
+				desc_data->rx.buf.pa.pages_offset,
+				len, desc_data->rx.buf.dma_len);
+
+with len much larger than rx.buf.dma_len, which is at most PAGE_SIZE.
+
+Can this fragment cover neighbouring descriptors' buffers, or run past the
+end of the page allocation? The resulting skb would then pass the MTU
+check and go up the stack via napi_gro_receive().
+
+Is the skb check needed at all? With only the first hunk, the original
+condition saves a NULL skb. On restore, pkt_info is not memset, so the
+stale pkt_info->errors sends the context descriptor back through the error
+path, where dev_kfree_skb(NULL) is a no-op.
+
+The commit message presents the check as part of the use-after-free fix:
+
+    Clear skb to NULL after dev_kfree_skb(skb) on the error path and check
+    skb before saving RX state across poll boundaries.
+
+It doesn't mention that the check also stops the drain state from being
+saved.
+
+>  		desc_data = XLGMAC_GET_DESC_DATA(ring, ring->cur);
+>  		desc_data->state_saved = 1;
+>  		desc_data->state.skb = skb;
+
+[Severity: Medium]
+This is a pre-existing issue, but is the parked skb leaked on teardown?
+
+When xlgmac_rx_poll() leaves in the middle of a frame, the saved
+state.skb is the only owner of a partly assembled skb.
+
+Two paths call xlgmac_unmap_desc_data() on every descriptor:
+
+- xlgmac_free_ring(), on close.
+- xlgmac_free_rx_data(), via xlgmac_restart_dev() for an MTU change or
+  the restart work.
+
+xlgmac_unmap_desc_data() only does:
+
+	if (desc_data->state_saved) {
+		desc_data->state_saved = 0;
+		desc_data->state.skb = NULL;
+		desc_data->state.len = 0;
+		desc_data->state.error = 0;
+	}
+
+So the skb and its page fragments are dropped without being freed. For
+comparison, stmmac calls dev_kfree_skb_any() on its saved state.skb during
+teardown.
+
+Just freeing state.skb in xlgmac_unmap_desc_data() may not be safe,
+though. xlgmac_rx_poll() never clears state_saved or state.skb after
+restoring them. Descriptors that were consumed but not yet refreshed can
+still point to skbs already passed to GRO, and freeing those would be a
+double free.
+
+Would the fix need to clear the saved state on restore, or free only the
+live entry at ring->cur?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212040156.44321-1-zihengw03%40163.com
