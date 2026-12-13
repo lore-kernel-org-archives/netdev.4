@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141147;
-	b=K1qPZD2PAwkWZ2j6W1vLLD/2TMRykR4oD8oL+uTVKQ2X4qhoKrVuVIOFsw5gJ4Y5rYhX
-	 A6gDQa4vMWPJ4yT72MxZ/uvxIFToCSeQUs4w6lfs2qOsEmtTanPuQJEWHl0dlp21ZxVrg
-	 G12+soeWMFMHkHKHEwQYW1M/ca/ZwfWSVXcjYsYUFIhjWdBt3CzWoGWR+jmaPZyMw2iXS
-	 7Pqz1jUsfJAeT1oYiCButIwhnJjKmTI0PzuCSFNC+YR86HdfCFC03VwDtcYHy4VOloZyY
-	 wJ77ooK/a1NdfCL/hJO0m0BG8G7t/y7s66Gutvtvm/CC/3UmTr648BAKRD0+7rdIP0w==
+	t=1797141186;
+	b=V86Djlb9ochSKPDJEY71njRwmQC4REwcWWt1kAmuGbywT91pmOaGoD5TBNTgjdlozuXU
+	 3x91cQ2u1Tr48F6S4fhJUEeZd8D9EM0g/GvXGNNjJvHR/lpty9tQ7k1wNKDowHS/HkcA3
+	 z3QadMNqtHnjpCSZ8t4vGRaSqgxDyZPXArZ0TPwH2URFG+su2TAWPwMMwi3BVhc965Iru
+	 vltuhjWIpKojtGUL7ElHviKJd1ve8himpm1ubN0iHqLlhbiWrsEWYSrbw/4w5x0G674ws
+	 /l1dejnWAKQ5sOAYKJebXmdkyDOC94NEJklRPiCjeB9No5VVvJh0dTCdYIdpZmltbog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141147;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=OJMMfiJm6N1MgWns++RvMY1apuowiS4mHN1ga8wqlY0=;
-	b=VqBVlki0LuNhpz6YMrF8a6t/J9BCUyfNPfW1TyCB4jq9pPdW/FzfOYPdwplCpte4l96z
-	 lEja9PkDcmFrK8eNu6LaH33IfzKleYVf3rMrMr+APjeADZm/nhvh3/RvEUYq2q/+cpMVA
-	 rrZfyEuji9uCC+DYl84w5lCa/eQmtncdrsqtH6zRJi1R4AFkEEY4c11cCrX8h1VY59JC1
-	 9lKsB8GScmvXWNNeCOSKSPdNLiObl3yMpsdxfdscq3weRqjBPnC/2tn8SXQOUhByTCBm5
-	 tjcntA6EH79QnsS/wJaUEn4MrDW/rJCUwkCEPhcBFE35joQZnjH0P8lqotvotzg5mEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141186;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Bk5omBP3ZtRJilLg5qBgMGVytqonHTqyMQNJpIH85CA=;
+	b=D+Coywy0TnZTowTq9qEm8VBTvTgsLJg/99JpLV/9Al7VfL/dLBmYi6hTpxyK6Id7lrYW
+	 S/SSVm9CMnpdYAIt6xFYet90AML+CgpERhMraXbm6Qsz6jKfm3mcxvFcEAeWkCa4uLqZZ
+	 p4m5U+720gYAeuwUuK9Ca1fg5Zg174TuSei8MVTKqVCT7yHfCGE8GrHMuNKnUB0gqaFnx
+	 xxv59udrnWt7CsYTgt9jAVTJTgU/i060klkMV2SHEIB7NjlsPKQ4aaHp4UDvmQiEZJacH
+	 wdhJ4cQCYc2705aMgVMmI3XKebDaGgYAf2rr5uIy56ByN0vn6oMJL8R1c07W9auFCZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1AAI1lP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2Evvh69;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544A4606A331
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 05:52:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB20606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 05:53:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB20606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1AAI1lP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62BCC1F00936;
-	Sun, 13 Dec 2026 05:52:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797141147;
-	bh=OJMMfiJm6N1MgWns++RvMY1apuowiS4mHN1ga8wqlY0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=U1AAI1lPPb0MlZe5xf24wGKu/jOtdeKpiQ3JK8InQClYlKVik53NQv4LqvCsPrEv9
-	 L9SqlTc+CuXJayDjVsahw1RVTXkaZvV63tBplVfrjZ2tAhltfpfbN8Qs3gj5O9Wkqx
-	 KicrlALSGOGioPOcBbvtJC/e3DS7hqNZ8xD9XingJ5MYV7jD2eIH82Gr03WlbXo4BY
-	 SnreNL5cT8cbvxeMkqHUglm+f4wXpznIcYQE+nwufyLWSaAS8aMsICrEmclNHbpgKF
-	 yvTo9BVABcbqsKB7eTDOl4D6DsYRIGzFJiuygPaMyTlSjxMGGPpQFiw6WvTNU8A/hE
-	 sOuDTCm/qwYPQ==
-Subject:
- Re: [PATCH net v2 11/11] net: phy: as21xxx: Fix speed and duplex reporting
-From: netdev-bot+sashiko@kernel.org
-To: cristian.ciocaltea@collabora.com
-Cc: ansuelsmth@gmail.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kernel@collabora.com,
- netdev@vger.kernel.org
-Date: Sun, 13 Dec 2026 05:52:25 +0000
-Message-ID: <179714114595.3136.5827291292864607035@kernel.org>
-In-Reply-To: <20261209-as21xxx-fixes-v2-11-a867366a7806@collabora.com>
-References: <20261209-as21xxx-fixes-v2-11-a867366a7806@collabora.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2Evvh69
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386d1859e1cso1806375eec.0
+        for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 21:53:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797141185; x=1797745985; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bk5omBP3ZtRJilLg5qBgMGVytqonHTqyMQNJpIH85CA=;
+        b=g2Evvh69rqDpIYo/OmsnLBkjKkwArRBAipa1h7/JubCkI1uuk+rs2GV+VbZhupU3SD
+         7biXBeOm+P5/QbFoQMj05XjnQFdQBLYb3YrUSOSaOOJO63voS25nqIfk36ki8sxDbKso
+         czpEwIO+W3Oc4oQwNek7XC5fLxnSJ2g15Bwpe/LanRIkcdrlE742Hude0T6UDJG7gj+3
+         jewNSbdnKnaCYr4/Lo1oRC5vBNo5aBprAgRUJboOC+X1ZJuCOflcLg3w0f9CwXIUSs7w
+         WVpIVF50voFj2wit0lNFHfKkOAKMc56ITQfJKLlSNdNk1jH0SmwZ5TnMJT1k4QLN7W8H
+         XZQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797141185; x=1797745985;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Bk5omBP3ZtRJilLg5qBgMGVytqonHTqyMQNJpIH85CA=;
+        b=KzkzDks6hga83bLQw4rRtC3zko8g2RYp8qFockJMXLUrf74Fh5K3y6vSl2h2qgsCED
+         9AUH6DtlLaiKDnl9A8yTOBpfFkNZ3kjcnepANJBlGeyecwKa9WZ8XaSETaGT37BFLNgA
+         ujlOd+P9emvUSenjnIPq2QXCCGkp0hAP3esETPuc8wZ7vzboDiRK4pFypp4dDcsG1qrv
+         UjGBhjP2hNDgPgdnUnWNTZbiHZ3bVf3V4TdTlIJBIq/lxMHejbcSR7FlV+dV3Xqr9lrw
+         Av64GL22rT1em+z9e3JU44UT/ATFN78Whenm7tSJXN1vi85p8Zf1WUYn0QSegGARkci4
+         fSwA==
+X-Gm-Message-State: AB4q+uFmXaxoRvLmlU+4P2DHh/Oe4ixJ9EkrkF8hgSrXAKYlUJ4kWwyM
+	6ADVxvKH5eW4/k7lDpM9RWJaEnZB1pQu92VHbUKiTqdGzz4/se668GJb
+X-Gm-Gg: AZFdTZc5RW1RG/qbNEf/dxPW5nXmGwP4ZO2oi+yA4dGaj6eXOX6XF+cbU+EXzzu2LOO
+	1nIJUy0w11avV8XvUPYC3vQ6I7ud2hCIssJ4Jg1eixWxgMDTJ7bn9OePA/1aKewLPnBvpGht92X
+	jz55JanE5EFi8aoRe1kyTCDCdutluwQIaDVfQBFVi0GQny4ySm/A1c7XBhb1R6HSZJcK/X3OPVu
+	BwttyKz6U83QyP5JHR5/iFn9ygyZ1HykKb7hIT1ew9IYtalaIl5o3TGKoEvEVbZwvSaVNBdU+2s
+	newP9XmX4KAKd7Vo4/6xsbl0I3YZsDOBQXs69XbcjKgUPORPINyx9wHYOolBK9Xa7fcYg1y3sn2
+	T+6I+8kRQtIMNuriaorc0gNemcwokWaBeljj929/267YNgykEkYes/8xWLRMAopU9XK6kXW5Qad
+	xhGefSBbDn6N4eEGdWwkwV7z3wlmb0q1hjtEMX3VXp9UuCAR/WsfpcezUSxEk8zxCua/fo7Vh4Y
+	XTGnuoTX4BFhXSkw/YzqGRkfTkfh2NnLzLlM5e+Bm5Q5K1eJPbxtn8p/PAt2azTDV6Ksx9fKuTA
+	Dbb8MqeFbZm6tmcHmQacMIWOe0FipaNCILbm7DSAcdyfJWbMe776ygkzEbwkX1Wv3RzTN3JKfKS
+	XLkrgPB4yYWp1AppQSwP7ce3jQyKmGuDp7JPlGk2pIKPYfYVpUpg8mnOD/Fs2zFjMCXtsnrvC5N
+	R04ZDg+CmorsnbFeZLHCGpT21AHb9N91i2wdTmi9xIGyppaJH6Ev4UrHpYViI=
+X-Received: by 2002:a05:7300:f40c:b0:386:ab85:a011 with SMTP id 5a478bee46e88-389f49738cbmr3184678eec.27.1797141184867;
+        Sat, 12 Dec 2026 21:53:04 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm21837777eec.15.2026.12.12.21.53.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 21:53:04 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jeff Garzik <jeff@garzik.org>,
+	David Gibson <david@gibson.dropbear.id.au>
+Cc: netdev@vger.kernel.org
+Subject: 
+Date: Sat, 12 Dec 2026 21:52:57 -0800
+Message-ID: <20261213055259.3238452-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,214 +99,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From f3d22f03dba84323e1e5cafd787ac2184e5a7462 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Sat, 12 Dec 2026 21:50:26 -0800
+Subject: [PATCH net v2 0/2] net: ibm: emac: fix TX skb double frees
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Two TX skb double frees in the EMAC driver. Both happen when the TX
+ring is cleaned while MAL NAPI can still run emac_poll_tx() for the
+EMAC, which treats a cleaned descriptor as completed.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Patch 1 cleans the ring under the TX lock in emac_full_tx_reset(), which
+keeps the EMAC on the MAL poll list. Patch 2 fixes the emac_close()
+path, where the EMAC is removed from the poll list first: it makes the
+poll list RCU protected and has mal_poll_del() wait for running polls.
+That also fixes mal_poll() following the next pointer that list_del()
+poisons.
 
-- [Medium] On the autoneg path, as21xxx_read_status() now always sets
-  phydev->duplex = DUPLEX_FULL (line 915) and reads no hardware register…
-- [Medium] net: phy: as21xxx: off-by-one LED index check causes OOB
-  access
+Tested on a Cisco Meraki MX60 (APM821xx, single CPU) on 6.18 with
+forwarding iperf3 traffic in both directions: 300 s of MTU toggling
+between 1502 and 2000 (6146 changes, each a full TX reset) and 30
+ifdown/ifup cycles, with no splats. Without patch 1 the same test hit
+list_del corruption within minutes. The emac_close() race needs SMP,
+such as the dual-core 476GTR, so the MX60 can only regression-test
+patch 2. Both patches are build-tested on next-20261211.
 
---
+The analysis, patches and messages were written with Claude Code
+(Claude Opus 5.5); I tested the fixes on hardware.
 
-net: phy: as21xxx: Fix speed and duplex reporting
+Changes in v2:
+- patch 1: mention the emac_close() path and the patch that fixes it.
+- new patch 2 for the emac_close() race, raised in the v1 review.
 
-This commit makes as21xxx_read_status() take the speed from
-VEND1_SPEED_STATUS on the autoneg path too, so links that come up through
-parallel detection no longer report an unknown speed. On that path the
-duplex is always set to full, and pause is resolved from the link partner
-advertisement. With autoneg disabled, the programmed settings are now
-reported via genphy_c45_read_pma().
+v1: https://lore.kernel.org/netdev/20261105231516.120321-1-rosenp@gmail.com/
 
-> diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-> index 772218503003e..413d8a4971edd 100644
-> --- a/drivers/net/phy/as21xxx.c
-> +++ b/drivers/net/phy/as21xxx.c
+Rosen Penev (2):
+  net: ibm: emac: fix TX skb double free in emac_full_tx_reset()
+  net: ibm: emac: mal: fix poll list races with NAPI
 
-[ ... ]
-
-> @@ -822,63 +876,45 @@ static int as21xxx_read_status(struct phy_device *phydev)
-
-[ ... ]
-
-> +	/* The link partner abilities are missing after parallel detection,
-> +	 * so the speed cannot always be resolved from the advertisements.
-> +	 * Take it from VEND1_SPEED_STATUS, which the firmware keeps up to
-> +	 * date in all cases.
-> +	 */
-> +	ret = as21xxx_read_speed(phydev);
-> +	if (ret || !phydev->link)
-> +		return ret;
->  
-
-[ ... ]
-
-> +	ret = as21xxx_read_lpa(phydev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Half duplex is never negotiated */
-> +	phydev->duplex = DUPLEX_FULL;
-
-[Severity: Medium]
-Is full duplex correct for the parallel detection case this patch is
-meant to fix?
-
-The commit message gives this reason:
-
-  Report full duplex, as the firmware never advertises half duplex
-  modes, and resolve pause from the link partner advertisement.
-
-Parallel detection does not exchange any advertisement, though. The
-partner has autoneg off, which in practice means a forced 100BASE-TX or
-10BASE-T link. IEEE 802.3 Clause 28 resolves parallel detection to half
-duplex.
-
-No register is read for duplex here either. as21xxx_read_speed() only
-decodes the speed field:
-
-	switch (val & VEND1_SPEED_MASK) {
-
-VEND1_SPEED_MASK is GENMASK(7, 0), so any other status bits in
-VEND1_SPEED_STATUS are ignored.
-
-The only support for full duplex only operation seems to be this comment
-in as21xxx_get_features():
-
-	/* The PHY supports neither 10BASE-T nor half duplex */
-
-The PMA extended abilities report 100BTX/10BT, and genphy maps those to
-the half duplex modes as well. The earlier patch in this series, "net:
-phy: as21xxx: Remove unsupported 10/100 link modes", only says that the
-firmware never advertises those modes and that "there is no reliable way
-to get this information from the hardware".
-
-"net: phy: as21xxx: Correct the 10M speed status value" also shows that
-the PHY does link at 10M when forced. That doesn't match the 10BASE-T
-part of the comment. The driver also defines
-VEND1_LED_REG_A_EVENT_ON_COLLISION, and collisions only happen in half
-duplex.
-
-Suppose the copper side does run half duplex after parallel detection
-with a forced 100M partner. Wouldn't phylib, ethtool and the MAC then be
-told full duplex, which leads to a duplex mismatch?
-
-Has this been tested against a partner forced to 100M? If the hardware
-really is full duplex only, could the commit message say so directly
-instead of relying on what the firmware advertises?
-
-> +
-> +	phy_resolve_aneg_pause(phydev);
->  
->  	return 0;
->  }
-
-[ ... ]
-
-> @@ -800,12 +814,52 @@ static int as21xxx_led_restore(struct phy_device *phydev)
->  	return 0;
->  }
->  
-> +/* An unrecognised speed status leaves phydev->speed untouched and holds the
-> + * link down until the status settles.
-> + */
-> +static int as21xxx_read_speed(struct phy_device *phydev)
-> +{
-> +	int val;
-> +
-> +	val = phy_read_mmd(phydev, MDIO_MMD_VEND1, VEND1_SPEED_STATUS);
-> +	if (val < 0)
-> +		return val;
-> +
-> +	switch (val & VEND1_SPEED_MASK) {
-> +	case VEND1_SPEED_10000:
-> +		phydev->speed = SPEED_10000;
-> +		break;
-> +	case VEND1_SPEED_5000:
-> +		phydev->speed = SPEED_5000;
-> +		break;
-> +	case VEND1_SPEED_2500:
-> +		phydev->speed = SPEED_2500;
-> +		break;
-> +	case VEND1_SPEED_1000:
-> +		phydev->speed = SPEED_1000;
-> +		break;
-> +	case VEND1_SPEED_100:
-> +		phydev->speed = SPEED_100;
-> +		break;
-> +	case VEND1_SPEED_10:
-> +		phydev->speed = SPEED_10;
-> +		break;
-> +	default:
-> +		dev_warn_once(&phydev->mdio.dev,
-> +			      "Unknown speed status 0x%04x\n", val);
-> +		phydev->link = 0;
-> +		break;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static int as21xxx_read_status(struct phy_device *phydev)
->  {
-> -	int bmcr, old_link = phydev->link;
-> +	int old_link = phydev->link;
->  	int ret;
->  
-> -	ret = as21xxx_read_link(phydev, &bmcr);
-> +	ret = as21xxx_read_link(phydev);
->  	if (ret)
->  		return ret;
->  
-
-[Severity: Medium]
-This isn't in the lines touched here, but now that the series adds
-the priv->led_cfg[] shadow copy, is the LED index check in the LED
-callbacks still correct?
-
-AEON_MAX_LEDS is 5 and struct as21xxx_priv ends with:
-
-	u16 led_cfg[AEON_MAX_LEDS];
-
-so the valid indices are 0..4. as21xxx_probe() and
-as21xxx_led_restore() loop only up to AEON_MAX_LEDS - 1. However
-as21xxx_led_brightness_set(), as21xxx_led_hw_is_supported(),
-as21xxx_led_hw_control_get(), as21xxx_led_hw_control_set() and
-as21xxx_led_polarity_set() all check:
-
-	if (index > AEON_MAX_LEDS)
-		return -EINVAL;
-
-That check lets index == 5 through.
-
-of_phy_led() only rejects a DT reg value above U8_MAX before it calls
-led_polarity_set() and stores phyled->index. An LED node with
-reg = <5> therefore reaches these callbacks, for example on a board
-that numbers its LEDs from 1. With the shadow array, that becomes a
-write past the end of priv in as21xxx_led_brightness_set() and
-as21xxx_led_hw_control_set(), and a read past the end in
-as21xxx_led_hw_control_get(). priv is allocated in as21xxx_probe(),
-so this is a slab out-of-bounds access.
-
-Before this series the same check already allowed an access to
-VEND1_LED_REG(5), which is not one of the five LED registers. In
-as21xxx_led_polarity_set(), BIT(5) also does not fit in the
-GENMASK(12, 8) polarity field. FIELD_PREP() then silently drops the
-bit instead of the call failing with -EINVAL.
-
-Should all five checks be index >= AEON_MAX_LEDS? The original check
-comes from 830877d89edc. Would it make sense to fix it in its own
-patch, placed before the one adding led_cfg[], so the out-of-bounds
-access is never introduced in the series?
+ drivers/net/ethernet/ibm/emac/core.c |  7 +++++++
+ drivers/net/ethernet/ibm/emac/mal.c  | 27 ++++++++++++++-------------
+ 2 files changed, 21 insertions(+), 13 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-as21xxx-fixes-v2-0-a867366a7806%40collabora.com
+2.56.1
+
