@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193373;
-	b=Cbr/ZHnLKQZqudxyAHeyPFD9sGdTBBzYW0uvyCyaeQ8n5homDfMi2cNnQjoBBhlYh1kr
-	 4Hbfu5hppqHpQnk2bRBG4PY+sQDgjvfYOSymwdonEyZOWmifjbI1Wxk70GD+Teecfc10c
-	 1Eo8sOSLEM01HEHTGhcf9J6TahSdFRpJj5nx23qdssYRZKl0brTyr4qXkZdVR8gO8FDY6
-	 JKeyMy2z5r4miDSCFf+KVRnzUBubw33DJaRbLlKYlTuiUPf0dCon79cC39tR8aPLTzCw/
-	 BBG5OZ1T1n4bmAmoyaUnOVwq2yCnHL18JnEGZYfk7cE8txH055rYdsnJJSeUBD7ypyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193373;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1mu1qJz5LTGmdx4gWPOlCaPlGEXa7BPGr3L/K3gv9ko=;
-	b=mX2ysD248/UIAUJmBoO1AMoiS1I59ZaEicGeFfabz2u4oOETXS8sPfcm4zA+g1xcqTbG
-	 Pblh5Dkjm9f7+YICkAoENNS0D3wuhcUeVrEDTsob09SDGpBStuSCmqEWonia/aZBq8YFu
-	 EZsKjQ1ThACwYFD9SNkYrL64BrKIf8XQUeV+WoGmuiz9nBgvDuDhiSzs/53ASEVyny4ot
-	 kCkFkKwN1DpQupRuanlJG4sUP7zDuH5O4PYgYGsiuewA8fg98jtSK3P/5gBR8RRjQv75o
-	 k0rKVj8FQMk6WwMJ58zMkyhw7rctHK7F9/uDu35tM/Rb0Mpp18JZihevfFP5dJWNKqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7jly8A;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797193952;
+	b=vuUNUehC/WO6lwnPR5quW1Rt+/z85sTBvMZRU2h6j8PaZceifUajYPBauwdwaMU92YU7
+	 ugEZgyetVkWozgSJxRkNtHBNHBwsiyy4oIejkzLIo0iADKijqC/JveESJyAPQFpOVoJ9X
+	 BU/ZZbU9DXvLuxFQ9kriF2duFA0rsGAwYc2/Ep54Po3dVLdt6CiHaSGzNRE1QasdRM79v
+	 pDWS+chiNPgjSvcHliTYYzKpnMaQYxLZw9At7q/WNZcX3Jcc7ZzpVXgsfX/dDOuu5NmZw
+	 fTpv4JJPU3XOoUMApo2QQgXAnU5he7lewz0eCp7Rc/CnRTaWrWaoeVYVQc2HrKcUBfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193952;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pquBcfaxdc08BSA1kroucac/Pz8yRfE3bxXju0m2qJc=;
+	b=Qz8gDEvLPo8K/gc2SAlqnMtQgy/Zgecx7YUWSVrej8ay09QxFMRzuj/3OWTtCmtI9Bop
+	 jLtXCOLrHacFqY99Nsk8gH2Yva7o+vc7Gvn1S4V0x9GtRuPvRa24UVXtUXahtZ9onePhb
+	 l/h043Won7f0YMfWnl1Zy/nhjG/gfEZg/Hwy+XRGW4r88Ayo3G9Uj33Nf8rA23VSSe19n
+	 pMHMDb88K5iiXV/jVbOoNsK206DuNCJ2MNaqm8ynjq3EwPRQ1B4zSfNmplXrhFwai320A
+	 FVspnSkHriTnARtxY+opE1t76xAkgfjavSzqw4wymmQNEELs8O4mppp4lU+av6lj/KA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3IDyhbZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BC4606A682;
-	Sun, 13 Dec 2026 20:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE910606A32F;
+	Sun, 13 Dec 2026 20:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV7jly8A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB4E1F01563;
-	Sun, 13 Dec 2026 20:22:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3IDyhbZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797193951;
+	b=Sl+wNqnItFuWDrdBI+cV09aPD4iRcDyoE7d0DvqV1nSC/8twzm6wxB3xCfodMSrimTB+
+	 p5d1DWXy6FtT7X+BqgeMcn5WGlsNJXXoYLbXHICRejjPNCPi8XhYO1FvBAsygAMBVHR1K
+	 j26vAApe4nvi815NTvk0FIH9s9q+wwiDhy6f42+09ZQZ5CJoiTpx5MoKYcq77GaBAiZc8
+	 fKnf8ZI6kBoUWt9h6PfHJQcN0O1MbeVazeTlL+QjkIuhISsiF+TT3G3dbSSLHPbHAIzet
+	 G+KFMZ1/DEk3LTRSWxFTUcf04/P0+8LLTjWCEUJ1MEUQ/2zIpTyVeuktsatIpZO9heQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797193951;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pquBcfaxdc08BSA1kroucac/Pz8yRfE3bxXju0m2qJc=;
+	b=OJc5EpFyC3BHnm14h2RAyIprOpNAi4cMagOh5m95cnomVUmOuiDXlbff4ihbC0REQwoO
+	 vXvCQkqmS2Ir+ZVqq5YPQ9IWJE50lFQUE2c7W3RWxHBLQOf1Kz6iCbB/HJ6hk4Wwhj5iW
+	 0XEBvk0gmFNiEZae/Lm4CM1Gz0PaAYOZyUyMmu6X6EkjqHMzc3zqIEFHycAe18qEtUiFK
+	 QO1ZHvWWMHHy3eRAWX2xlAWmwOjQB8AMk9RseBEw3K4hYSTHiux0nj877Cfk+fICOk7X3
+	 x9CR2In63js6j5bEHv6m+BWT2539WbGRiTvJlMuQtKeBOtyJodVXKZlFtakPQameseg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3AF571F01563;
+	Sun, 13 Dec 2026 20:32:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797193372;
-	bh=1mu1qJz5LTGmdx4gWPOlCaPlGEXa7BPGr3L/K3gv9ko=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AV7jly8AilxICQcbkF0jnga6at2oQKXDxnWGnkSuLoEFNpWkf/wjJcvqKCJk+2JwZ
-	 Y+crQUZpWnyhB8yi4eLiArR1oy/uqYFtYiIxB63YgejjbVRLBIUmSD2GwwC4jOYL78
-	 54ZsgZPzAZNzQdoTye0bxFR/E9PSIWu3/Ul7s+kfN3l/UXb9w0XWHMB4ZFPRxxWmjx
-	 ebInPk42lmAIDzVE5bNYHKYo/SGBcH3tH1N7Gc3flOgsMJVDsbHCIbZDSvtKQ9J1DA
-	 jr5K7Bvgx4/CgivcfWtQWkuFgKKk3K0w8Q3sggdWWqaXK8q7Beq8rxFsz2jtTrTfIz
-	 Nh1JlBlHjYiFw==
-Subject: Re: [PATCH net v5 2/2] sctp: drop a pending stream reconf request on
- peer restart
-From: netdev-bot+sashiko@kernel.org
-To: wbriggs@cellusys.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 20:22:51 +0000
-Message-ID: <179719337181.3136.17691656860070138149@kernel.org>
-In-Reply-To: <20261209191707.3301-3-wbriggs@cellusys.com>
-References: <20261209191707.3301-3-wbriggs@cellusys.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797193951;
+	bh=pquBcfaxdc08BSA1kroucac/Pz8yRfE3bxXju0m2qJc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=g3IDyhbZiu7POp2UZ1Wc/oDBAHQynbrNe5MgskHIA6HEdPyp9zZ9Z3HYbnpbz9ylD
+	 YURXQfNlMO68n81IRuhUlL8CUius/tEyYMy8rDdXVSmUXtvVBq4IGbYs/0ThUiq4oL
+	 UAgbOciqTyuyJCVyPp01XHi2UzSquLgSnUBvDq3+iMj5GF7arErHu/C32ty3vR1IlB
+	 mVbJbkTkDfcT7yl5xOAL5URdDQ0edzLuckXfWjxxdvgH131ZlRd4KtJ1Gf4FK38uf3
+	 9ar5gA8qqChaCZBsWLa0rQoAMd7ubklzSDc9qSy6WuueJkEaGUTYxjxUntb/MGsQ3h
+	 BnTmXiAxd011Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B3BE3536A3;
+	Sun, 13 Dec 2026 20:32:30 +0000 (UTC)
+From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Date: Sun, 13 Dec 2026 21:32:28 +0100
+Subject: [PATCH net 1/2] udp_tunnel: do not cache a route of another netns
+ in tunnel metadata
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,386 +83,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-1-99ce1c07e215@free.fr>
+References: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-0-99ce1c07e215@free.fr>
+In-Reply-To: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-0-99ce1c07e215@free.fr>
+To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Vincent Jardin <vjardin@free.fr>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797193949; l=2339;
+ i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
+ bh=d1P3H7EDOH2LWJzvZ+x6KslYI7UcXcuJZoGcW3uCYUU=;
+ b=5sVJSEJlOHHzxCCX4qq0WbLUB3Ms/K22iuUGfzKdIpPljYPbxd/qRJhLz275y9QM9pWBeZzhn
+ 5gzt1vrbVoWDAlHqwa9+CP881dLGW6Bzo5OPcKuyAN9g4QZiheRCX3u
+X-Developer-Key: i=vjardin@free.fr; a=ed25519;
+ pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
+X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
+ auth_id=871
+X-Original-From: Vincent Jardin <vjardin@free.fr>
+Reply-To: vjardin@free.fr
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Vincent Jardin <vjardin@free.fr>
 
-Critical: 1 · High: 1 · Medium: 1 · Low: 0
+Fix:
+  BUG: KASAN: slab-use-after-free in dst_destroy+0x2e5/0x350
+  Read of size 8 at addr ffff88810c1c0d30 by task swapper/2/0
+  Call Trace:
+   <IRQ>
+   dst_destroy+0x2e5/0x350
+   rcu_do_batch+0x285/0xfd0
+   rcu_core+0x33e/0x7d0
+   handle_softirqs+0x242/0x9a0
+  Allocated by task 246:
+   copy_net_ns+0xc1/0x610
+  Freed by task 13:
+   cleanup_net+0x4c1/0x9d0
+  The buggy address belongs to the cache net_namespace of size 8256
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+In metadata mode, vxlan, geneve and bareudp cache the route to the
+remote in the tunnel metadata, which can outlive the link netns: an
+IPv6 dst then points into a freed struct net. Skip that cache when the
+link netns is neither the netns of the device nor init_net.
 
-- [Critical] sctp: sctp_stream_reconf_purge() leaves stream->out_curr
-  dangling on rollback
-- [High] sctp_stream_reconf_purge() (net/sctp/stream.c) does not handle
-  the one case the commit message says it covers: a RECONF request that…
-- [Medium] sctp: sctp_assoc_update() updates prsctp_capable before reconf
-  purge
+Fixes: d71785ffc7e7 ("net: add dst_cache to ovs vxlan lwtunnel")
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
+---
+ net/ipv6/ip6_udp_tunnel.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
---
-
-sctp: drop a pending stream reconf request on peer restart
-
-This patch adds sctp_stream_reconf_purge() and calls it from the
-established branch of sctp_assoc_update(). When the peer's verification
-tag changes, it drops a pending stream reconfiguration request, undoes the
-request's local effects, reports it to the user as failed and releases
-asoc->strreset_chunk. The parameter walk moves into
-__sctp_chunk_lookup_strreset_param(), so requests that were never
-transmitted can be purged too.
-
-> diff --git a/net/sctp/associola.c b/net/sctp/associola.c
-> index 9a78fd8ec80c3..49a02567c8abd 100644
-> --- a/net/sctp/associola.c
-> +++ b/net/sctp/associola.c
-> @@ -1147,6 +1147,7 @@ int sctp_assoc_update(struct sctp_association *asoc,
->  		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
->  		asoc->addip_serial = new->addip_serial;
->  		asoc->strreset_outseq = new->strreset_outseq;
-> +		sctp_stream_reconf_purge(asoc);
->  
->  		/* Reinitialize SSN for both local streams
->  		 * and peer's streams.
-> diff --git a/net/sctp/stream.c b/net/sctp/stream.c
-> index 30037d0ca160e..94ee96adc6f97 100644
-> --- a/net/sctp/stream.c
-> +++ b/net/sctp/stream.c
-
-[Severity: Medium]
-Does calling the purge here run sctp_stream_shrink_out() against the
-wrong prsctp_capable value?
-
-sctp_outq_tail() only counts a chunk in asoc->sent_cnt_removable if
-the peer was PR-SCTP capable when the chunk was queued:
-
-	if (chunk->asoc->peer.prsctp_capable &&
-	    SCTP_PR_PRIO_ENABLED(chunk->sinfo.sinfo_flags))
-		chunk->asoc->sent_cnt_removable++;
-
-sctp_assoc_update() copies new->peer.prsctp_capable into the
-association at the top of the function, before it reaches the
-established branch. sctp_stream_reconf_purge() may then roll back a
-pending ADD_OUT_STREAMS request. In that case
-sctp_stream_outq_migrate() calls sctp_stream_shrink_out(), which
-drops the unsent chunks on the added streams. It uncounts them using
-the restarted peer's capability, not the old one:
-
-	if (asoc->peer.prsctp_capable &&
-	    SCTP_PR_PRIO_ENABLED(ch->sinfo.sinfo_flags))
-		asoc->sent_cnt_removable--;
-
-Chunks for the added streams can sit on out_chunk_list while the
-request is pending, because sctp_sendmsg_check_stream() only checks
-the sid against the already grown outcnt.
-
-Suppose the restarted peer advertises Forward-TSN support and the old
-one did not. Then each SCTP_PR_SCTP_PRIO chunk on those streams takes
-sent_cnt_removable below zero. In the other direction, chunks that
-were counted are dropped without being uncounted.
-
-Nothing on the restart path resets the counter. sctp_prsctp_prune()
-then either keeps scanning the queues under send buffer pressure, or
-stops pruning once later PRIO chunks bring a negative counter back to
-zero.
-
-Could the purge run before the peer parameters are copied? For
-example, at the start of sctp_assoc_update() when asoc->state >=
-SCTP_STATE_ESTABLISHED. Or is there a reason it has to follow the
-strreset_outseq assignment?
-
-[ ... ]
-
-> +void sctp_stream_reconf_purge(struct sctp_association *asoc)
-> +{
-> +	struct sctp_chunk *chunk = asoc->strreset_chunk;
-
-[ ... ]
-
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST) ||
-> +	    SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST))
-> +		for (i = 0; i < stream->outcnt; i++)
-> +			SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
-> +
-> +	t = chunk->transport;
-> +	if (t && timer_delete(&t->reconf_timer))
-> +		sctp_transport_put(t);
-> +
-> +	sctp_chunk_put(asoc->strreset_chunk);
-> +	asoc->strreset_chunk = NULL;
-> +	asoc->strreset_outstanding = 0;
-> +}
-
-[Severity: High]
-Can the RECONF chunk still reach the peer after this purge?
-
-This only drops the reference held through asoc->strreset_chunk. A request
-that was never transmitted is still on asoc->outqueue.control_chunk_list,
-and the outqueue holds its own reference to it. One way to get there is
-src_out_of_asoc_ok, which sctp_send_asconf_del_ip() sets when the last
-address is deleted, holding the chunk back:
-
-net/sctp/outqueue.c:sctp_outq_flush_ctrl() {
-    ...
-		if (ctx->asoc->src_out_of_asoc_ok &&
-		    chunk->chunk_hdr->type != SCTP_CID_ASCONF)
-			continue;
-    ...
-}
-
-On the peer restart path the leftover chunk gets freed anyway, because
-sctp_sf_do_dupcook_a() queues an outqueue teardown that runs after the
-update:
-
-	sctp_add_cmd_sf(commands, SCTP_CMD_PURGE_OUTQUEUE, SCTP_NULL());
-
-The commit message says sctp_sf_do_dupcook_b() also reaches this branch,
-but that path queues no outqueue purge:
-
-sctp_sf_do_dupcook_b()
-  sctp_sf_do_assoc_update()
-    sctp_assoc_update()
-      sctp_stream_reconf_purge()
-
-Later, sctp_process_asconf_ack() clears src_out_of_asoc_ok. Wouldn't the
-stale chunk then be sent with its old request_seq and the new peer vtag?
-By that point the user has already been told the request failed, and
-outcnt and the stream states have been rolled back.
-
-The chunk no longer matches asoc->strreset_chunk, so sctp_outq_flush_ctrl()
-arms no reconf timer for it:
-
-			if (chunk == ctx->asoc->strreset_chunk)
-				sctp_transport_reset_reconf_timer(ctx->transport);
-
-The peer's answer is also never matched to a request.
-
-The previous patch sets strreset_outseq from new->strreset_outseq, which is
-our retained initial TSN. If the stale request was the first one on the
-association, its request_seq is the one the peer expects. Could the peer
-then perform a stream reset, add-streams or TSN reset that we already
-reported as failed and rolled back?
-
-Our next request would reuse that sequence number. The peer would treat it
-as a retransmission and answer with the cached result, and we would accept
-that answer for the new request. The two endpoints would then disagree on
-stream and TSN state.
-
-Would it make sense to unlink and free the chunk if it is still queued,
-before dropping the association's reference? For example:
-
-	if (sctp_chunk_pending(chunk)) {
-		list_del_init(&chunk->list);
-		sctp_chunk_free(chunk);
-	}
-
-[ ... ]
-
-> @@ -522,6 +518,146 @@ static struct sctp_paramhdr *sctp_chunk_lookup_strreset_param(
->  	return NULL;
->  }
->  
-> +static struct sctp_paramhdr *
-> +sctp_chunk_lookup_strreset_param(struct sctp_association *asoc,
-> +				 __be32 resp_seq, __be16 type, bool match_seq)
-> +{
-> +	struct sctp_chunk *chunk = asoc->strreset_chunk;
-> +
-> +	if (!chunk || !chunk->transport)
-> +		return NULL;
-> +
-> +	return __sctp_chunk_lookup_strreset_param(chunk, resp_seq, type,
-> +						  match_seq);
-> +}
-> +
-> +static void sctp_stream_reconf_event(struct sctp_association *asoc,
-> +				     struct sctp_ulpevent *ev)
-> +{
-> +	if (ev)
-> +		asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
-> +}
-> +
-> +/* The peer's verification tag has changed, so the peer has no record of
-> + * a stream reconfiguration request still waiting for its answer. Drop
-> + * the request, undo what sending it did and report it to the user as
-> + * failed, as a failed answer would. The request may not have been
-> + * transmitted yet, so it is looked up without the transport check.
-> + */
-> +void sctp_stream_reconf_purge(struct sctp_association *asoc)
-> +{
-> +	struct sctp_chunk *chunk = asoc->strreset_chunk;
-> +	struct sctp_stream *stream = &asoc->stream;
-> +	struct sctp_strreset_addstrm *addstrm;
-> +	struct sctp_strreset_outreq *outreq;
-> +	struct sctp_strreset_inreq *inreq;
-> +	struct sctp_ulpevent *ev;
-> +	struct sctp_transport *t;
-> +	__u16 i, nums, flags;
-> +	__be16 *str_p;
-> +	__be16 type;
-> +
-> +	if (!chunk)
-> +		return;
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST)) {
-> +		type = SCTP_PARAM_RESET_OUT_REQUEST;
-> +		outreq = (struct sctp_strreset_outreq *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (outreq) {
-> +			flags = SCTP_STREAM_RESET_OUTGOING_SSN |
-> +				SCTP_STREAM_RESET_FAILED;
-> +			str_p = outreq->list_of_streams;
-> +			nums = (ntohs(outreq->param_hdr.length) -
-> +				sizeof(*outreq)) / sizeof(__u16);
-> +			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
-> +								   nums, str_p,
-> +								   GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_IN_REQUEST)) {
-> +		type = SCTP_PARAM_RESET_IN_REQUEST;
-> +		inreq = (struct sctp_strreset_inreq *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (inreq) {
-> +			flags = SCTP_STREAM_RESET_INCOMING_SSN |
-> +				SCTP_STREAM_RESET_FAILED;
-> +			str_p = inreq->list_of_streams;
-> +			nums = (ntohs(inreq->param_hdr.length) -
-> +				sizeof(*inreq)) / sizeof(__u16);
-> +			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
-> +								   nums, str_p,
-> +								   GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST)) {
-> +		flags = SCTP_ASSOC_RESET_FAILED;
-> +		ev = sctp_ulpevent_make_assoc_reset_event(asoc, flags, 0, 0,
-> +							  GFP_ATOMIC);
-> +		sctp_stream_reconf_event(asoc, ev);
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_OUT_STREAMS)) {
-> +		type = SCTP_PARAM_RESET_ADD_OUT_STREAMS;
-> +		addstrm = (struct sctp_strreset_addstrm *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (addstrm) {
-> +			const struct sctp_sched_ops *sched;
-> +			__u16 number;
-> +
-> +			nums = ntohs(addstrm->number_of_streams);
-> +			number = stream->outcnt - nums;
-> +
-> +			sched = sctp_sched_ops_from_stream(stream);
-> +			sched->unsched_all(stream);
-> +			sctp_stream_outq_migrate(stream, NULL, number);
-> +			sched->sched_all(stream);
-> +			stream->outcnt = number;
-> +
-> +			flags = SCTP_STREAM_CHANGE_FAILED;
-> +			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
-> +								    0, nums,
-> +								    GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_IN_STREAMS)) {
-> +		type = SCTP_PARAM_RESET_ADD_IN_STREAMS;
-> +		addstrm = (struct sctp_strreset_addstrm *)
-> +			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
-> +							   false);
-> +		if (addstrm) {
-> +			flags = SCTP_STREAM_CHANGE_FAILED;
-> +			nums = ntohs(addstrm->number_of_streams);
-> +			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
-> +								    nums, 0,
-> +								    GFP_ATOMIC);
-> +			sctp_stream_reconf_event(asoc, ev);
-> +		}
-> +	}
-> +
-> +	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST) ||
-> +	    SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST))
-> +		for (i = 0; i < stream->outcnt; i++)
-> +			SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
-> +
-> +	t = chunk->transport;
-> +	if (t && timer_delete(&t->reconf_timer))
-> +		sctp_transport_put(t);
-> +
-> +	sctp_chunk_put(asoc->strreset_chunk);
-> +	asoc->strreset_chunk = NULL;
-> +	asoc->strreset_outstanding = 0;
-> +}
-> +
->  static void sctp_update_strreset_result(struct sctp_association *asoc,
->  					__u32 result)
->  {
-
-[Severity: Critical]
-Can this rollback leave asoc->stream.out_curr pointing at a stream
-whose ext has just been freed?
-
-sctp_sched_dequeue_done() sets stream->out_curr when the chunk it
-dequeued is not the last fragment of its message. A partially sent
-message on one of the added streams therefore leaves out_curr pointing
-at that stream's SCTP_SO() entry.
-
-Normally the added streams stay SCTP_STREAM_CLOSED until the peer
-answers. However, sctp_stream_alloc_out() does not reinitialise slots
-it re-exposes. If sctp_process_init() shrank outcnt during the
-handshake, a later add-streams request grows it over the old genradix
-entries, which are still marked SCTP_STREAM_OPEN.
-sctp_outq_flush_data() will then send fragments on them before the
-request completes.
-
-The request can be ours via SCTP_ADD_STREAMS. It can also be the one
-sctp_process_strreset_addstrm_in() sends when the peer asks for more
-streams.
-
-sctp_stream_outq_migrate() then frees the remaining fragments in
-sctp_stream_shrink_out() without calling dequeue_done, since its
-comment assumes they are not scheduled. sctp_stream_free_ext() frees
-the ext of each dropped stream and sets it to NULL. Neither clears
-out_curr.
-
-On the peer restart path sctp_sf_do_dupcook_a() has already queued
-SCTP_CMD_PURGE_OUTQUEUE, which runs right after the update:
-
-sctp_outq_teardown()
-  __sctp_outq_teardown()
-    sctp_outq_dequeue_data()
-      sctp_sched_fcfs_dequeue()
-
-The other schedulers' dequeue callbacks do the same as FCFS:
-
-	if (stream->out_curr) {
-		ch = list_entry(stream->out_curr->ext->outq.next,
-				struct sctp_chunk, stream_list);
-
-Wouldn't that be a NULL pointer dereference in softirq context as
-soon as any chunk for the remaining streams is queued? If
-out_chunk_list happens to be empty, out_curr survives the teardown and
-the next sendmsg() hits the same dereference.
-
-The failure path of sctp_process_strreset_resp() shrinks outcnt the
-same way, so the underlying problem predates this patch. The purge
-now makes it reachable from a peer restart, though.
-
-Should sctp_stream_outq_migrate() clear stream->out_curr when it
-points at a slot at or above the new outcnt? Should
-sctp_stream_alloc_out() also reset re-exposed slots to
-SCTP_STREAM_CLOSED with mid and mid_uo zeroed? Or would you rather
-handle out_curr only in the purge?
+diff --git a/net/ipv6/ip6_udp_tunnel.c b/net/ipv6/ip6_udp_tunnel.c
+index 32525a051a6f..7e6d6d3a63ff 100644
+--- a/net/ipv6/ip6_udp_tunnel.c
++++ b/net/ipv6/ip6_udp_tunnel.c
+@@ -9,6 +9,7 @@
+ #include <linux/in6.h>
+ #include <net/udp.h>
+ #include <net/udp_tunnel.h>
++#include <net/dst_metadata.h>
+ #include <net/net_namespace.h>
+ #include <net/netns/generic.h>
+ #include <net/ip6_tunnel.h>
+@@ -113,6 +114,23 @@ void udp_tunnel6_xmit_skb(struct dst_entry *dst, struct sock *sk,
+ }
+ EXPORT_SYMBOL_GPL(udp_tunnel6_xmit_skb);
+ 
++#ifdef CONFIG_DST_CACHE
++static bool udp_tunnel6_dst_cache_usable(const struct sk_buff *skb,
++					 const struct net_device *dev,
++					 const struct net *net,
++					 const struct dst_cache *dst_cache)
++{
++	const struct ip_tunnel_info *info;
++
++	if (net_eq(net, dev_net(dev)) || net_eq(net, &init_net))
++		return true;
++
++	info = skb_tunnel_info(skb);
++
++	return !info || dst_cache != &info->dst_cache;
++}
++#endif
++
+ /**
+  *      udp_tunnel6_dst_lookup - perform route lookup on UDP tunnel
+  *      @skb: Packet for which lookup is done
+@@ -146,6 +164,9 @@ struct dst_entry *udp_tunnel6_dst_lookup(struct sk_buff *skb,
+ 	struct flowi6 fl6;
+ 
+ #ifdef CONFIG_DST_CACHE
++	if (!udp_tunnel6_dst_cache_usable(skb, dev, net, dst_cache))
++		dst_cache = NULL;
++
+ 	if (dst_cache) {
+ 		dst = dst_cache_get_ip6(dst_cache, saddr);
+ 		if (dst)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209191707.3301-1-wbriggs%40cellusys.com
+2.43.0
+
+
