@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203141;
-	b=QWwKOhuagxUAsMPUwHZx3q6hfEVx8Iv6x/L/uwdLA07lVQBrsLa5HLOr6Rqw6Rq7IOL3
-	 i2e/Mff+Z4L+oeUT/U8BXziH2CiywT0R/sGFhAhud8QdZZK1E+nBXgXXhEj0nFIOPZsvk
-	 cJ6szAcff6bTYVpPTJBWB8/1q6LLXA2ojiVqaasuz2/17EQVXHgiFNC1mH3xwmSagoIpB
-	 HL28WNDo5hRESdHN2E34ql9WSdm1cs/fTajnWTMBRJNTLQRwh2hbW+zrTI/SiLipeGETj
-	 XmN62tSEAU8Jv69pt8ufuYFXMiHSW42L5ja8rY6CBEvsw2PK29+q+yXBeUcUV2yfV8A==
+	t=1797203138;
+	b=lF3J0H7q5hfxV6BsguyapYHYT1XYv8MNdHSvCo6RuPIgZ7yLHaCLQH/1kDw1oFG7MeNB
+	 VRCVjOibb+4Jaclr1jf3bmkGM3pg+CwrX8y803kRkV1kyO2OGepdcREGPo3Bj2GAi+v0V
+	 t60XH/4cB3YgL9dt76/wlXX+JHzZTrU485ZYAU5HA3NM06Dir2nbx5dzLPxU6adRSbZlG
+	 HcBG/pBcF5kKP6HxVRkOM1Ijso64oTk3INNHt6i/GH+BBYPnfGsWMCQgt5aB+uNn2QY6S
+	 +d3v4Z+vJD/DLpYg4bGvqOjx1mhCtYovZZuBawkZCvK1fSpwVNIAYshCCd3xyk5+8KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203138;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PLUyE+X072tNkyuWMZoGSnjchH3O7B7hdyHurdRZA8g=;
-	b=c9n7MImarRTCkUXN54g8SH0ZcVXrEl/NgiW7COzqrAW04Rvcl0fvD0anXN7Yq7Y4HF9E
-	 givw6fUaaBqisrvnXWLSg1m/KJJHLQ8yXpmcFquBenfL/cgt2Hq/uaU7OesktJgkiuw3T
-	 rJiljUf0XSWPpW6EASIXqqU3kUxnOzygCppmCPO2/Ua63XPDdgbUGUcH1nsqFZjNcT3rg
-	 zwSD8b1EHPNorSmRxrTTKPnB4td0UHCO9KGzrZ/XEU0q7RaA1ZNArbIOfvMKDxzOpiHsT
-	 fcS2/G0QnN8hnkvxi22zSBPAqMlKPAv8lMp6mGkclKiclgK7eRRgbyUS7leKvzOCRrw==
+	bh=5COtZ0X4tDAOs8hj5c9RgDIpfhzIGbmysSJUZuC9B2Y=;
+	b=okja5usbywFq67DLcUSvDyyb6LDRJLecXz8511ppEyhj1BxSGY+4jL00BposOpk2sRIy
+	 4CmFuAmY0bXIPeFMCP90CUV+MRi2r6FgEcktfqalSrZEUaeyDlDy+xd2CwkExIbFAu/rr
+	 4tUeSAPEZQCGvAivJQPvYtiRmX41SATPY8n2ILJinFxTxIgYWnC3hhFxr1OjNXsBp3iJh
+	 7oaN8aKucFOmb/PdU9NMQERVIGK55nD0HY63lDSA5fkR929rCDauaz8B5UcyCGAmqGqSL
+	 yUHs5VLfr8GKytl0Jb7Gyjw/Cr3PFKy0qo3sWrWgS5Qf7XPQTMNGFr1yFrqmGKoVKOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0WkrhY86;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGNmtscR;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52826606A688
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52826606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD1A606A685
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:05:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD1A606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0WkrhY86
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4803679c88.1
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGNmtscR
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so3340055c88.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:05:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203140; x=1797807940; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797203137; x=1797807937; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PLUyE+X072tNkyuWMZoGSnjchH3O7B7hdyHurdRZA8g=;
-        b=0WkrhY86QUqEP6n0VsLeFMrawobe5XWH9FxEdgOwkS6FLSrB/2GGZcTDT9OQ2/Bdry
-         QgFjER4UZn/a5yBFw3SLU+ej6PveJeuPhQfHwsOmpCnKJfYlBQFQadRubhTiprTCvp+/
-         MxCqJI5evUTxxF0DL8obZXYpIkzSApxCmCbaI+e2egrZ3y9B6zM7NK5g7GrAUk8O5DBJ
-         cqmQhwMJu/uCppTy8SaipEGX3EnvIhAO+YVVfn4RWYdy4N2HSl7PXrl06H+WGqaVa0kG
-         E1HTcsWbUiB2AD2hPXxfkQwSeGggZzcqTZYDQHTTBfVSTvCyvURmP/n8dGdoyBJGNwFU
-         zrWg==
+        bh=5COtZ0X4tDAOs8hj5c9RgDIpfhzIGbmysSJUZuC9B2Y=;
+        b=hGNmtscRM5+vO9gA9cRUBD3v8u4D3Oc7KSEMjjQIXB75SAFZb1ZeAEy99C9MKuS697
+         whtOiRViGnMW1nT9knWNVuSfR3kiPBCi3XMjXNxpYpbPBjzBAbEDv04GV0eea6P70jCV
+         bWcDiWoFXPkUA2oniEQr/GPIp6Fhwj3UdBCBJzVgSknc/LD3W7YKfV4i+t9MhEqn9kDy
+         dz56m1E6K6V/nkQY8ZBlYk7ERij5jw/PZozoLUhqdWESnRAugRY9cG+JlIKA/JH09WOy
+         AjP7/XeJQeWRXiJTYyq47Y9Cb1VBkMT3038sdmKnoFBHcSzERw8sHbe0iZkYhFP6pnOc
+         ZU0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203140; x=1797807940;
+        d=1e100.net; s=20260707; t=1797203137; x=1797807937;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PLUyE+X072tNkyuWMZoGSnjchH3O7B7hdyHurdRZA8g=;
-        b=EJb8SVV55PPjSFUGnzuE2rB2SmA2pS7SeR2SgWxT0frMf6yT4/lYIuGVc9sUiJp1co
-         3uBPzVRuBpnKVDdrXLaTFgYrYGmt3fIiEsoJVd7uh9z67QLvVOlm7d/LLUgPm5ychE5E
-         fatFW/9o43kUdkaK5/KuNFZuyQF9bt6C7RI4VZl8fH51DSj3L1nTh1DzvVbJC4fByBH5
-         d4S9FhIBk+jwHF66MIUYJ7bUkohEuUueQquwYfASI3l8d+kk/PJoYVgrhTliIAvqrEXr
-         e+SGmQtbBXprwV2j/iOWqQ845eSBkfzizwp+F1zUhXbcAjPFBS03mL+cdeyj3MOXOXCu
-         6jYg==
-X-Gm-Message-State: APuU4Z9+8/sSb+CvcEX/HLjMHgPkKWZpg3gkSMtqPsdPHmvO203RWWSv
-	AWT3GhGraXCUOBVyj5o8ILwZlipH13eCSTphfrec3u6uLGSME+u48AxZCNr3eA==
-X-Gm-Gg: AZFdTZdE5yJIAP9JG4GQB3+//hxvKOc1JVAve2Ztp18N5vWS6AMI5e0MeE30u5h/G4c
-	cI0G7/og0GvJD1WveelUn75fQJ2auJw3969a/4BwDb46KDuFC5XqD/+X4oeaaA9AvMq9VMDYMlQ
-	oPHnWOewh5vtzYTLIcDysN8Rj9j2TNW4/XpZBiVEC+Spp2SOSx0NRhMY6OB/DhgngT9eFVU5Izp
-	9EwmycBgRGY/piLgO5qQHj/ey2lHsoBhBvTD1ZHS2CbmRU/ab89YCzDPavUlZkLrrgcB1vgAwzS
-	Evu/R9exsx2Rfx0MFMDiVSu5NGBAXISrwFgDDYbbdZYwnRVDiMlgf8qk+D1zmlgvzTlJvZAxarx
-	IoymVwFG9EbGh37+qMV6PbMyOhsjKe6PrNP+Z1SAaNUUxtMhPlvV60hnhSMkgycav7NVPFey9JY
-	Zua+Qf03hMdx5xczmrElRePtMRCoPRu5Xea4LzMa8IO9vzxDpv3y1H+BkQDVSFjYneD9lVNFiz7
-	WoB6xZiAivavaeZilAbKfb5e3grpI+JnOx2cQBjw+l8YYjjqsfUZu+jZUuPdSQkd8GuvqFnmvxX
-	Cm1yzUstPRJ8Dxw6F8ixa3SmNzxxb4hfsAhsdPRbzKjtoQMEsUctVF7rHTHF/Bhb3zDEIdsCK8e
-	+rlSjrWwWm3PvSF3K/uLq8fer4UFwqDUAmGeQbA4JlyUzqA==
-X-Received: by 2002:a05:701a:6990:10b0:1b6:cd9:aa5 with SMTP id a92af1059eb24-1b6252f02f6mr3022655c88.41.1797203140515;
-        Sun, 13 Dec 2026 15:05:40 -0800 (PST)
+        bh=5COtZ0X4tDAOs8hj5c9RgDIpfhzIGbmysSJUZuC9B2Y=;
+        b=EcFX5GW6qZo1dRDfGiBxx4Gwb/IobE6BFug6qOFh5HqA1NB/kcx/gdV3kJ0zVCKLCb
+         EHrS75lcyRgQW4s8YlBEUlxe0YISGrfJZk/s8tZjc4JxTchCwQDVbHK7BHDswmiY9PhN
+         oCvQiWoGNDRdXFe7SLDBK2fk42EJIjmRIZyKr/uBHG4gJ4QNaWalC46gcqneRHVnfjvO
+         iNBJttXLzDG7UIZqOqV6hAdv2ZWxy7xEZfSdsCpu0AbSNuJb4eKR7EaD9zEUZxqdTyhI
+         HmScaLhYE6Nuea83pCdB/nsoUZkkijqhOp/7JxTdUYw0W9rOeBdUSRHf2zVAKOyiSPqc
+         4KrQ==
+X-Gm-Message-State: APuU4Z/O2EINBTVCnShRVeZmKfepqAG7v7htojhVigqViyTe/mhNclW1
+	fRweVRjFmC9Vr4HhhUJQV7oz9PECJQhxjta1G8vU6CTZw3Hmqms24yy50lzspA==
+X-Gm-Gg: AZFdTZdQRhePmtalCTiUFrw+oGWJFJ2pmv56L0NVOw4NTMZoMxrIn+87hP2B1egP0Bi
+	soM3zHSRpAd1jsZEPhK2lZxq0gkTgijw4hu8UV7ORyPpKnLRFpoM2h4W9ZVeZpx7O+9V3ZYG7eE
+	ctyIt21prbdFxGE/jD4TxGJbX5/kXU5Ux9Dk5X84XcAjsYzWldXa2KmCXM1TZlkf4rInDVy/5/w
+	4i7zkelvkTRLzXDk2a39tyPXk4iuZ8QeJVPzIwsJ1r//amjHlp+QXIt4X82x2DR2vjCFYxZ2pXN
+	zvtNOdag8cuf3BEacvNmpyXgIphXGEqD7iFp3GlSJmEkOOas4xQSYZ29fxgAGF4koUTVByFkHys
+	YxLWdZTcBPTdMwDgiIYrclBGLGCABKkbfByapdu5xaKmx/J5Uo0cs4JvvnI+E5oXz42CB9V9IcZ
+	tJYdh1dAxNqZGGtf01i2HbGUSSs6d6GWmaMLextxoh5IpxrBqA2w26P7+Fce6A0hVGqylODQULv
+	CnuDqv6BCrxzWtqMD6ZG5VujMn09Ty4Jmpd/141O+ccf8QVyZIJzcwofNVqPwtvH9zese+K6Y6P
+	5lHrb1RdvQnMNefmWOGKB/SFOot1ZNF/HsndZ0YVqSMGcCM0KHwtLNKTIy2n/MmaBwMNQ5Oy+QH
+	VdsmX2ynIB+WXHr3OBAvjq4sUhxLi4weZXIbWW0Veo2khmw==
+X-Received: by 2002:a05:7022:b15e:10b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b621b86ebcmr3800092c88.17.1797203137014;
+        Sun, 13 Dec 2026 15:05:37 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:f1fd:eb00:2fcf:8370])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.39
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm17902188c88.10.2026.12.13.15.05.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:05:40 -0800 (PST)
+        Sun, 13 Dec 2026 15:05:36 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 15/15] ip: macsec: refuse an address with no port
-Date: Sun, 13 Dec 2026 15:05:29 -0800
-Message-ID: <20261213230529.2107201-16-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2-next 10/15] ip: l2tp: do not show the previous session's cookie
+Date: Sun, 13 Dec 2026 15:05:24 -0800
+Message-ID: <20261213230529.2107201-11-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
 References: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
@@ -99,63 +99,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The SCI of a macsec device is given as "sci SCI", as "port PORT", or as
-"address LLADDR port PORT". With "address" alone the address is read
-and then ignored, and port 0 is sent:
+"ip l2tp show session" keeps the cookies of one session when it reads
+the next, so a session with no cookie is shown with the cookie of the
+session before it. The same goes for -j:
 
-  # ip link add d0 address 02:00:00:00:00:10 type dummy
-  # ip link add link d0 ms0 type macsec address 02:00:00:00:00:09
-  # ip -d link show ms0
+  # ip l2tp add tunnel tunnel_id 1 peer_tunnel_id 1 encap udp \
+      local 127.0.0.1 remote 127.0.0.1 udp_sport 5000 udp_dport 6000
+  # ip l2tp add session tunnel_id 1 session_id 1 peer_session_id 1 \
+      cookie 0102030405060708
+  # ip l2tp add session tunnel_id 1 session_id 2 peer_session_id 2
+  # ip l2tp show session
+  Session 1 in tunnel 1
+  [...]
+    cookie 0102030405060708
+  Session 2 in tunnel 1
+  [...]
+    cookie 0102030405060708
 
-The command exits 0 and the device has the SCI 0200000000100000: the
-address of d0 and port 0, which "port 0" itself refuses.
-
-Refuse an address that is not followed by a port.
+The reorder timeout and the interface name are kept in the same way.
+Clear them before each reply is read.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-This changes a command that exits 0 today: "type macsec address LLADDR"
-with no port now fails with
+Tested on x86-64 as root in QEMU, kernel 7.4-rc5. With show_cookie.t,
+to follow in a testsuite series, 7 of the 12 rows fail before and none
+after.
 
-  Error: argument "02:00:00:00:00:09" is wrong: expected port after address
+"ip l2tp" cannot change the reorder timeout or add a session with no
+interface, so those two were checked with a small netlink sender: a
+session after one with a timeout of 500 showed 500, and a PPP session
+after an Ethernet one showed "interface name: l2tpeth0". Both are right
+now.
 
-"address LLADDR port PORT", "port PORT" and "sci SCI" work as before.
-"ip macsec add DEV rx address LLADDR" with no port was refused before
-and still is.
+ ip/ipl2tp.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
- ip/ipmacsec.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/ip/ipmacsec.c b/ip/ipmacsec.c
-index 37506a6a..33a73493 100644
---- a/ip/ipmacsec.c
-+++ b/ip/ipmacsec.c
-@@ -282,6 +282,7 @@ static int get_sci_portaddr(struct sci *sci, int *argcp, char ***argvp,
- 	char **argv = *argvp;
- 	int ret;
- 	bool p = false, a = false, s = false;
-+	char *addr = NULL;
+diff --git a/ip/ipl2tp.c b/ip/ipl2tp.c
+index 97f7ff08..48b2088a 100644
+--- a/ip/ipl2tp.c
++++ b/ip/ipl2tp.c
+@@ -343,6 +343,12 @@ static int get_response(struct nlmsghdr *n, void *arg)
  
- 	while (argc > 0) {
- 		if (strcmp(*argv, "sci") == 0) {
-@@ -307,6 +308,7 @@ static int get_sci_portaddr(struct sci *sci, int *argcp, char ***argvp,
- 			ret = ll_addr_a2n(sci->abuf, sizeof(sci->abuf), *argv);
- 			if (ret < 0)
- 				invarg("expected lladdr", *argv);
-+			addr = *argv;
- 			a = true;
- 		} else if (optional) {
- 			break;
-@@ -323,6 +325,9 @@ static int get_sci_portaddr(struct sci *sci, int *argcp, char ***argvp,
- 	if (!optional && !sci_complete(s, p, a, port_only))
- 		return -1;
+ 	parse_rtattr(attrs, L2TP_ATTR_MAX, (void *)ghdr + GENL_HDRLEN, len);
  
-+	if (a && !p)
-+		invarg("expected port after address", addr);
++	/* optional in a reply: do not keep the previous message's */
++	p->cookie_len = 0;
++	p->peer_cookie_len = 0;
++	p->reorder_timeout = 0;
++	p->ifname = NULL;
 +
- 	if (p && a)
- 		sci->sci = make_sci(sci->abuf, sci->port);
- 
+ 	if (attrs[L2TP_ATTR_PW_TYPE])
+ 		p->pw_type = rta_getattr_u16(attrs[L2TP_ATTR_PW_TYPE]);
+ 	if (attrs[L2TP_ATTR_ENCAP_TYPE])
 -- 
 2.56.0
 
