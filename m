@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129015;
-	b=MF/hl4wkZg+AR5kM5P3J+JzNORaouFJomgdiKGwe8gWVvon9HWk2oz5Hcr2qcx/atKnJ
-	 2RHd0+SHzNwFVXvOnnGe+ThNo7Qt0DZVAyA8bIxevVASD5OS4NviZpqf48v0CJZag1gud
-	 B2l81M4q/QtNVHq0jrUod0qRcvISaaD2dabPCm92txXqQgaH2M/Rb9W+WcoCcIwbUGfn7
-	 WfsHHzXPvxZ1YPmFKS8GUeSEXYevqcE55uoOZ9MWl0ygy9jsZG2LkStAnCtHdzFkGV6NF
-	 LN0pPBgRfWgc88jB+zTvL/znly+RqG/9sE6UA7y5D+AcAc+khQyX3aPWUsNz2HrHqog==
+	t=1797129016;
+	b=dfx29dliR0/0EsADskRicN9G8+JnUBSAIY2l7J6Odk18lIgeCb5ddu5O7YUL1kQ12W5u
+	 9CAvnDaVPo/njA1lPEqlnSITRNn0DObVhOBsbL0oql3Spyl3k2O02a0n0Iwhg6ioIujue
+	 Ko8Nt1BbFXFfs5AGbN3sNFLmNylI/kTW/MlhUYYAQenypR3x/7tLvaR8xaI+qRnTOl6gi
+	 ZAJT2Oz8lxv9KQdysLLfHnBWVNk49f5S1PTSoafNj1srNFtQfgRsPUwQm6Jr127VqI7O1
+	 sf/Hf4g/TMqErMkxrWkq0Iej7D4pfGea7xFIB/4aOUF0FdNz/tNoTJN6DE4rl5HG1qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129016;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
-	b=HDrWPFCf1OVI/g2cdUVCQBvwNxHQEePX8VBaEqUTJzkOVgDh7hRTum+IzJOxiEIz0XyK
-	 5gcYoGaullPfk6gRjUzjEHTCWhqsZ0T0dI4EXU/uu31MuPL/8nyO+eqG3CXaUl3oTK3hI
-	 AKoSpHv4mFNKE1hnv5h9I0aHpBjoOrFeg9vR+K/7cU9zatrEk1LcsQHRUAt/wuf5205+f
-	 0+I6QfLHmMz4uETvI5xT8xg778uRWKs9DjohySAmbSJYHa7NYhxCS4EqTSIZU+q6oJ3Qp
-	 u43Ul6c10EpIYXC3TVb8FSBZnubqfGsF1qJmA17SzYSMetqr5wjn3oSrGdgSTvEs2DQ==
+	bh=NuwdC0NdAJq4WTv/hoNAU2vupuo0U65Nipkv09CQdQY=;
+	b=fWJ1TnhZzjc3FwWMqzjNyVktNfMpT2dOGtFyk1PL2ose33DT1BkWnimbciuBFJkhXkaW
+	 zXBaWEs7BPBJzL7VbLnF2s32Eirk2iDYGmrAywJgzVKWUGgsgRF2OKsVHtBHwt1Kw7Az4
+	 bc7S2svMPm2zlqAXrxHk4SqygJjT2huccbcgFNXka0tGTMPw2LspWtjFMGCcbUqvjrJAV
+	 WSZSAQAvCZMd7Rd8m7RpTl3/bwxvAGNF1emLhq3FOz2HnF1W04KhqCt4h+HV+3QZh0vzh
+	 cXWlfrkB4tAPTEYN2qbQZz95JPD2/qptofnjm7PtmmhsxXmWtjUpWQay2H2QAUtL3gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhR8d8bp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2506B606A681;
-	Sun, 13 Dec 2026 02:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D290E606A693;
+	Sun, 13 Dec 2026 02:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E8F1F01565;
-	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhR8d8bp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6389E1F01567;
+	Sun, 13 Dec 2026 02:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129015;
-	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
+	s=k20260515; t=1797129016;
+	bh=NuwdC0NdAJq4WTv/hoNAU2vupuo0U65Nipkv09CQdQY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MPyF7au0ZT5nORPtAXd5VAP3SNNpa+3Feg4Fe9aZzBt1jDn9xY0ow1/wYkYe9OgHk
-	 +5IvW+SIaDAec0lGtmLb0R3CRxaj18oWbz4VE4T3VIk4h3KHBvImCt+SUuZS/0AbJB
-	 AaQZiDxL/ilMhNg9a3MMlOv8VpKiczUPN7ezZg6sUz8ixjpXwpTvSK2NxyhrN2kcv5
-	 ixhAIUU7xGRnH0oSe1HSnQtEdfd5kqHcDSnWq/eixTqu+qweuPHz0oha24jKOw002D
-	 SpTp9cf5qQzRQsm2nk3r09WCsl+QJvQfPJUKVT9ty3JvJM1VQwp9Q8MqMIWgq1xeVe
-	 h+2MqgsBKtl7g==
+	b=DhR8d8bpJuSaSf++6CaxTPlyW668DBZxGDbESvGSvYC0Cih9t6z+Nm7AWsbxDziSX
+	 icZiUiu9ZKvZqUGn8l6nUEjydCE0GzwHybNq5jjm8+Ubd3wPKiP+0nEW+kzDcTgul1
+	 1XneQvilaIigxo4v7JpSISscvMqbvJ4L7p0rGWqJyoNgMP3z8TYkd430/FolPGNdbu
+	 n/0O3CEAl/Rcn1yYC8YfrKPmxWk/BPAy2elC/6lRpnfj/LbeSh2k1lBlLnUFVpuuEX
+	 Zz4y0QMBnIfJFfsPYO7BBtJ7Ia2CpHPBPutxSPuwhxa2o8xs1xJk2AF/yf4IxkzWIz
+	 1QBtja3id+BLA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CE43808236;
-	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A5B3808236;
+	Sun, 13 Dec 2026 02:30:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] veth: disable preemption between the NAPI mark and
- its wake-up
+Subject: Re: [PATCH net v2] net/sched: sch_choke: fix skb leak on packet ring
+ wrap
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179712901340.1592911.647156567237942054.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:13 +0000
-References: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
-In-Reply-To: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
-To: Florent Carli <fcarli@gmail.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bigeasy@linutronix.de,
- clrkwllms@kernel.org, rostedt@goodmis.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- bpf@vger.kernel.org, toshiaki.makita1@gmail.com, stable@vger.kernel.org
+ <179712901490.1592911.7324897117881163022.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 02:30:14 +0000
+References: <20261205035232.2243251-1-graypanda.inzag@gmail.com>
+In-Reply-To: <20261205035232.2243251-1-graypanda.inzag@gmail.com>
+To: Junyoung Jang <graypanda.inzag@gmail.com>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, gwanhyunlee@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 07 Dec 2026 15:12:39 +0100 you wrote:
-> From: Florent Carli <fcarli@gmail.com>
+On Sat,  5 Dec 2026 12:52:31 +0900 you wrote:
+> CHOKe represents an empty ring with q->head == q->tail. When
+> choke_drop_by_idx() removes a matched packet from an interior slot,
+> it clears q->tab[idx] and decrements sch->q.qlen without reducing
+> choke_len(q).
 > 
-> On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-> BH-disabled sections of the transmit path leave preemption enabled
-> there. A producer can be preempted after napi_schedule_prep() has
-> marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-> up. Every later producer then sees rx_notify_masked or
-> NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns.
-> When the peer runs threaded NAPI, its thread then sleeps until the
-> preempted producer runs again. The other producers do not block on a
-> lock, so priority inheritance cannot shorten the wait.
+> Repeated interior drops can bring choke_len(q) to q->tab_mask while
+> sch->q.qlen is still below q->limit. The next admitted packet moves
+> q->tail onto q->head while live skbs remain in q->tab.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] veth: disable preemption between the NAPI mark and its wake-up
-    https://git.kernel.org/netdev/net-next/c/ff60ff141a3c
+  - [net,v2] net/sched: sch_choke: fix skb leak on packet ring wrap
+    https://git.kernel.org/netdev/net-next/c/e6e7752ec141
 
 You are awesome, thank you!
 -- 
