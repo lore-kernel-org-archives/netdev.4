@@ -1,105 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797163293;
-	b=gZU5tFb2hOD4rRd3eVTVcLg0FLYav9jukgnH7iYOK03V0B8v8IpPog6ybY/KCWFcoHs8
-	 nBbGPHZrfI6NSk/HBO+p5PTfYmvMJQSOAXR4telbvoEU5F7q00GfD/Y0EBh9xanRUR9I+
-	 bWjtl565Bk6vf9YBNauiqf6b8JqdfTnMIXdWTc23T6I68k64cAMwlKY669pBT+LSN8C1C
-	 p9WyY6u0f9JRbsIwFAKk7TMyWMf6AY7O0X+f8EP2HWu02+vECOEcpRrFRsb/8MZ57Cr4G
-	 kp+p4dXyUpy6MZsGuUvGBUqYKV6gB+iXD8D3Fp2Tpc4ntVefx8YXyXt4Z8FlaUnMMtA==
+	t=1797163336;
+	b=2OgjtLEu5d9FBY+ytt26zgdkZG6ISaJuf1tipPHKfOy3e0cSKwAOMwvgRGxyKn5yBWj5
+	 6Pb1984btL353CClZq0DIZXl+kwN7eVirKt1Tz6SKVrHDcJMIg3H7TusXsNgMcyFr/pQi
+	 /o4XPh9Q9CA9eokb5lC8MFb3Scf5NaphAUbnwm/M06yfp1I9asOqkI7nvzI120w1LUf/f
+	 3bCMjRbhnQe1eEVmINU4iwdzM2+qRThoHt+01QWLwAduY8fLXJTVMSglTeZD8WRwpCIsa
+	 bmeX7GrYYK6AUJ22Xy8jhDmXncOC6axvIn0UI6EburqgNgQcDnn25U4KY6EHHObZwNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163293;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aPatOl5pvC+UeRdjmgntqOqG3B31wIt9dWvIIWAb/J8=;
-	b=TA/NVijyPiml0FQGY0TWXq21XuyebH30ry6C957hnA3PkgT+Z6n4tW/dXvaZg+3fe05q
-	 JGU8sdjMAZtzwkAGVLhRT13KU2GbLsvDeVCHAW+wx18mWNYrM+DoUszai3KqgCLeUXskD
-	 sVNT9iy3H4ZSTCa3rCz1F6QbNqpxLPTSr9iYRJLKADr4R3lbJT7aspjIWY35zo0lEmAcf
-	 4KvoZ2u4iMji1EHNumUaWeRGuS0x2qeENM1KVRHDuJPB6/fp56Vb9zk0UNxC2fyvBf65G
-	 FzoHMapv5n+evIUtB08IxCZAkXKIKKr0vSOgBMktEVgoXn6Z3NH/8kKm+C4ehzaVNVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163336;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cCCDCCjRArF2w5BfeXjwgHpnF0zrxIPpxdXI7SZhYGc=;
+	b=AnVBVjv7Y8Mxrfkg4M6+yK5fhEJiPoE6IzKAq5WPlc+hjRjNy7X/yn4ck7tFZYqxPySf
+	 yb3hTOU9oReMIRLolgZ89jtVw+hawO1ccuC1rlcNOo/yIbglwqLLAxWEwMB9xR8tNXBl6
+	 Bpvtcht7pH1X/mxQo3KQffm2PXMeJuvAQxLtHiW0Pv5TVJDn3m4W3K4li50njiEyAieRt
+	 Oftx0DucBsfZVxSpW4NtG4VhH6F+21XA1yBnFwrCKRlwLvowYxMIY5qS9HE+nYUtOpbGc
+	 8yDwnR6E+/hwjVMn+ViU+aMjv2jFDs3p2d5DPMOCjJT7VCxcUkv8QmLaKVLVa4Gx3Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=SvBRku5B;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZErxeob4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0234606A327
-	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 12:01:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0234606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0666606A31D;
+	Sun, 13 Dec 2026 12:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=SvBRku5B
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55eb0cae896so6457071cf.3
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:01:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797163292; x=1797768092; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aPatOl5pvC+UeRdjmgntqOqG3B31wIt9dWvIIWAb/J8=;
-        b=SvBRku5BZPFytd0Lr53pWzeTuY1U0Q2VYt8ee5nJgWL9WT4tzjuksDYjaHG4tfMAyc
-         2zkmB3UD9nJbbO+69qEtf1LeQW8nOKwXmjgBYvdkfcPhNcL8hFwGe1kTeZR504ni6iUv
-         XP3kwKa66tHnG6PLO12zqX3h29sQxvn7hibrY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797163292; x=1797768092;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aPatOl5pvC+UeRdjmgntqOqG3B31wIt9dWvIIWAb/J8=;
-        b=IhGRkTLSpQ+m0kZqE7qGtPgYsNkI/dItWOdcGNI88aEeOV42ZRHAcXdllyB/j438KI
-         GSkwVNNH5aOszns3nraWWgZ/65ddEkymeaecPnXaeJeT5Aq4NqO9i/z/x6QLpqGYMHWq
-         vXKfzz6UCZpLiaY0dus2Q74rao+S40+Nn7inOzyjPtfYh/dmSYM6HY8CqFGXWPGsKnDL
-         cjPoT1JrhBhhiFu0ei5ck3vNeUl6Uk+qxjAQEodp5/9BHf6viRAdfLc3eISnJEpqFYH5
-         pS+SfbfXFaCjL2rvAYq5iW4jjCLnTnHK1AVWbyTMBq91745nFoEdPET3BM+oQtNHreG+
-         yRDw==
-X-Gm-Message-State: APuU4Z9yRVs4OASljDrlm2gJhjGdW3opXe7IRKeQJcjAxrU0TCxnlmYo
-	6zXmGB5dSk5fDCrkt4hs9Tu7T86RQkkFi6im1yahJQaDM6rXcsSZeK6nQmg1kOI/s+dCUqj0N29
-	ScgL3RA==
-X-Gm-Gg: AZFdTZfY0Kr194j+Yf+y1UEUSSV6tFIjB4AzJlioyL5T/a7WjlHbb93EoDR3C86ig/a
-	TeUeyBOP7A7V57qq63wFIYSW5Fqna/IRE1ETc9EFTjMQQ8Fax8G0WB+dB+qzioxAreu1Qjqvimf
-	//i8eAS1qVpdsV/YlA7nWfD9sHZQfhRynEEPHiTM4g0Gwwp8++wtI0wF4QTMl/SIhcnwjwZfNb6
-	CTjzIvENogQk669L/Ga7xfJ4SadV0G/BnTzg6hMOWhEeJUpwLIf1i9WhI1OI2tWXTmisSDPzSqG
-	pUOY8vg0VL9rH6v4GNQqay78uxtf08rOihnHJVluxxfnIF/fEfqAkVqn3GPgec/kPdr25+jBDiR
-	wpzjprLxxAQX0uJxHS5P+I0YoHXIVPylyOxUTEf2Bd9oDwjmatrc8dnujzCYFPhbR2UHbBoTX/M
-	6LC2j6nDK+3Lln9DRhm/Gzq15B/H99dl/1rglN0yzBDYEaET59E6hNyM+EvNfDQD8xs0Z1zvc/Q
-	MeNhoCNtBUERQThh6F8/7ibFu0+bddj/33H8fbU074Ac5AwpUVNFnkWEpPv+TJGgKg0Yf7kL4br
-	1e1fyrSc6QLDG4qOG7CB7Xh7L25nLJ0INfOefMTn8jW+fHXRACze8iTYIKojl1q59m5XmgDaJU/
-	uIUU1rX4aM5gWRf0ARd0dtxRYVIEta6H7sl1Nmz2XILnhYUNVa/6BuqjUsmE3JJ7L9giMRnu6Si
-	EKA1Oqh8K/aT5EN9QPF646g+ntFOadBei0drDLH0G1YUB6b8LrYGMku+Rbjh7ka4M=
-X-Received: by 2002:ac8:5fc9:0:b0:55d:330f:e2d5 with SMTP id d75a77b69052e-55eab5a3f65mr63750691cf.35.1797163291533;
-        Sun, 13 Dec 2026 04:01:31 -0800 (PST)
-Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd62944sm14359521cf.19.2026.12.13.04.01.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:01:30 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Willem de Bruijn <willemb@google.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	cake@lists.bufferbloat.net,
-	Victor Nogueira <victor@mojatatu.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH net-next v18 4/4] net/sched: cake: resolve the flow only after the split is admitted
-Date: Sun, 13 Dec 2026 07:00:53 -0500
-Message-ID: <QDISC-BA27.v18.r0.20261213053114-4@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <QDISC-BA27.v18.r0.20261213053114@mojatatu.com>
-References: <QDISC-BA27.v18.r0.20261213053114@mojatatu.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZErxeob4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5B21F01562;
+	Sun, 13 Dec 2026 12:02:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797163336;
+	bh=cCCDCCjRArF2w5BfeXjwgHpnF0zrxIPpxdXI7SZhYGc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZErxeob4mdveqUfYr4zphRfO2dYt5lqiMxsdSsKby9IvsjvRSvaPRYedV5N6CjOsS
+	 /WlFAVgIiy8yGIlB+2zzxsdahpzyIDgUnXF+A7VVDea6E/lzAtso6CWugtyg7foU+v
+	 MBYrQuVlwCx5yQZE8G1wtCtd82hIjcbdPrjEcX5Ib5lp9nttkB7pLiCn9JHySznYhn
+	 fJWYWxl8vOvUbUjBEILaGkzhy7krc6cP3g5/p+BvRvC9+i/t9k7fBsV30GhbBmWne+
+	 3gmXhf1E3znPb3rSMbVlTAqIw3g1WRsRN1QBt0OGvkD3pmCwn30AeHjbRHZdoEd9YF
+	 P5VEwlewDwE2Q==
+Subject: Re: [PATCH net] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+From: netdev-bot+sashiko@kernel.org
+To: alchark@flipper.net
+Cc: heiko@sntech.de, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ roger.chen@rock-chips.com, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 12:02:14 +0000
+Message-ID: <179716333487.3136.9692203465452128309@kernel.org>
+In-Reply-To: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net>
+References: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,358 +65,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-The Fix: 3/4 bounds cake at enqueue, but a split can still grow the
-ancestors by the headers replicated per segment without passing their
-enqueue guard, so refuse such a split here.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-To make the refusal leave no state behind, segment before the flow is
-resolved: split cake_hash() into
-a side-effect-free key extraction (still on the original skb) and a
-resolution that runs only on admission.  This also stops a failed
-skb_gso_segment() from leaving the set-associative table updated for a
-packet that was dropped.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-A split an ancestor cannot absorb is refused, because
-qdisc_tree_reduce_backlog() would grow it without its enqueue guard
-seeing the sum.  The list is deferred to free so the tail segment's
-sock_wfree() never runs under the qdisc lock.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Found by our review of an earlier revision of this series, and refined by
-Sashiko's reviews of the split path.
+- [High] The fix covers only one stmmac platform glue driver, but the
+  root cause it names is common to all of them.
+- [Medium] rk_gmac_shutdown() closes the interface on every shutdown
+  transition, including SYSTEM_POWER_OFF.
 
-Some context: tag every deferred segment with QDISC_DROP_OVERLIMIT --
-skb_gso_segment() keeps the control block at cb offset 32, aliasing the
-qdisc drop reason into every segment, so tagging only the head left the
-rest with a headroom-sized value. Read the flow mode once with READ_ONCE()
-so a concurrent cake_mq reconfiguration cannot extract and resolve in
-different modes.
+--
 
-The reconciliation's length is signed, so the segment-sum subtraction
-cannot be mistaken for growth.
+net: stmmac: dwmac-rk: Stop the DMA on shutdown
 
-Conditions to recreate the bug:
-  # Create the device and set its tx queue before attaching the held fd:
-  # tun_attach() sizes the tx ring from tx_queue_len, so the ring takes
-  # that many frames before the qdisc sees them.  Setup needs
-  # CAP_NET_ADMIN in a user namespace of its own (unshare -Urn); the
-  # packets themselves do not.
-  ip tuntap add dev tun0 mode tun
-  ip link set tun0 txqueuelen 32 up
-  ip addr add 10.99.0.1/24 dev tun0
-  # Attach a held fd with TUNSETIFF(IFF_TUN | IFF_NO_PI |
-  # IFF_BACKPRESSURE) and never read it: with the ring at 32, the first 32
-  # frames fill it and the next 4093 queue in cake.
-  # The stab overhead accounts each 92-byte frame at 1048560 bytes, so:
-  #   - 4093 frames queued in cake leave 1114063 bytes below
-  #     QDISC_MAX_BACKLOG.
-  #   - The split's segment sum is 66316 bytes, so it is admitted.
-  #   - One more frame queued in cake (4094) leaves 65503, 813 short, and
-  #     the split is refused before it books anything.
-  #   - A 65000-byte UDP_SEGMENT payload at a 1400-byte segment size sums
-  #     to 66316 bytes.
-  tc qdisc add dev tun0 root handle 1: stab overhead 1048468 \
-      cake split-gso memlimit 512Mb
-  # Send 32 frames for the ring and 4093 for cake, then the split.
-  python3 -c 'import socket
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 33554432)
-for _ in range(4125):
-    s.sendto(b"A" * 64, ("10.99.0.2", 9))'
-  python3 -c 'import socket
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.setsockopt(socket.IPPROTO_UDP, socket.UDP_SEGMENT, 1400)
-s.sendto(b"A" * 65000, ("10.99.0.2", 9))'
-  # The split books the segment sum, not the clamped qdisc_pkt_len(): the
-  # parent's `len` booking is cancelled by the reduce's `len` term, so the
-  # net growth is the 66316-byte sum.  The checks compare that sum against
-  # QDISC_MAX_BACKLOG before any state is committed.
-  #
-  # The ancestor-room half of the check is a defensive bound, not a proven
-  # one: the shape that reaches it is an encapsulated trusted TSO with a
-  # small inner MSS, where every segment replicates the outer and inner
-  # headers.
+This adds a .shutdown callback to the Rockchip stmmac glue driver. The
+callback detaches the netdev and closes it if it is running. The aim is
+to stop the GMAC receive DMA before kexec hands memory to the next
+kernel.
 
-Link: https://lore.kernel.org/netdev/179231933068.3135.80340792633077986@kernel.org/
-Link: https://lore.kernel.org/netdev/179269577270.3135.16072065138845192450@kernel.org/
-Suggested-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index 01fec12aa16af..8cdcad7887e31 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
 
----
-v17 -> v18 (Toke Høiland-Jørgensen):
-  - Reserve one split copy in cake, as in 3/4: the original is not booked
-    on the ancestors yet, and a duplicate reaches the same check.
----
- net/sched/sch_cake.c | 143 ++++++++++++++++++++++++++++++-------------
- 1 file changed, 102 insertions(+), 41 deletions(-)
+[ ... ]
 
-diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-index 3c787007e741..16568c564487 100644
---- a/net/sched/sch_cake.c
-+++ b/net/sched/sch_cake.c
-@@ -709,19 +709,28 @@ static u16 cake_get_flow_quantum(struct cake_tin_data *q,
- 		get_random_u16()) >> 16;
- }
- 
--static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
--		     int flow_mode, u16 flow_override, u16 host_override)
-+struct cake_hash_keys {
-+	u32 srchost_hash;
-+	u32 dsthost_hash;
-+	u32 flow_hash;
-+};
-+
-+static void cake_hash_keys(const struct sk_buff *skb, int flow_mode,
-+			   u16 flow_override, u16 host_override,
-+			   struct cake_hash_keys *out)
- {
- 	bool hash_flows = (!flow_override && !!(flow_mode & CAKE_FLOW_FLOWS));
- 	bool hash_hosts = (!host_override && !!(flow_mode & CAKE_FLOW_HOSTS));
- 	bool nat_enabled = !!(flow_mode & CAKE_FLOW_NAT_FLAG);
--	u32 flow_hash = 0, srchost_hash = 0, dsthost_hash = 0;
--	u16 reduced_hash, srchost_idx, dsthost_idx;
- 	struct flow_keys keys, host_keys;
- 	bool use_skbhash = skb->l4_hash;
- 
-+	out->flow_hash = 0;
-+	out->srchost_hash = 0;
-+	out->dsthost_hash = 0;
-+
- 	if (unlikely(flow_mode == CAKE_FLOW_NONE))
--		return 0;
-+		return;
- 
- 	/* If both overrides are set, or we can use the SKB hash and nat mode is
- 	 * disabled, we can skip packet dissection entirely. If nat mode is
-@@ -756,50 +765,62 @@ static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
- 	switch (host_keys.control.addr_type) {
- 	case FLOW_DISSECTOR_KEY_IPV4_ADDRS:
- 		host_keys.addrs.v4addrs.src = 0;
--		dsthost_hash = flow_hash_from_keys(&host_keys);
-+		out->dsthost_hash = flow_hash_from_keys(&host_keys);
- 		host_keys.addrs.v4addrs.src = keys.addrs.v4addrs.src;
- 		host_keys.addrs.v4addrs.dst = 0;
--		srchost_hash = flow_hash_from_keys(&host_keys);
-+		out->srchost_hash = flow_hash_from_keys(&host_keys);
- 		break;
- 
- 	case FLOW_DISSECTOR_KEY_IPV6_ADDRS:
- 		memset(&host_keys.addrs.v6addrs.src, 0,
- 		       sizeof(host_keys.addrs.v6addrs.src));
--		dsthost_hash = flow_hash_from_keys(&host_keys);
-+		out->dsthost_hash = flow_hash_from_keys(&host_keys);
- 		host_keys.addrs.v6addrs.src = keys.addrs.v6addrs.src;
- 		memset(&host_keys.addrs.v6addrs.dst, 0,
- 		       sizeof(host_keys.addrs.v6addrs.dst));
--		srchost_hash = flow_hash_from_keys(&host_keys);
-+		out->srchost_hash = flow_hash_from_keys(&host_keys);
- 		break;
- 
- 	default:
--		dsthost_hash = 0;
--		srchost_hash = 0;
-+		out->dsthost_hash = 0;
-+		out->srchost_hash = 0;
- 	}
- 
- 	/* This *must* be after the above switch, since as a
- 	 * side-effect it sorts the src and dst addresses.
- 	 */
- 	if (hash_flows && !use_skbhash)
--		flow_hash = flow_hash_from_keys(&keys);
-+		out->flow_hash = flow_hash_from_keys(&keys);
- 
- skip_hash:
- 	if (flow_override)
--		flow_hash = flow_override - 1;
-+		out->flow_hash = flow_override - 1;
- 	else if (use_skbhash && (flow_mode & CAKE_FLOW_FLOWS))
--		flow_hash = skb->hash;
-+		out->flow_hash = skb->hash;
- 	if (host_override) {
--		dsthost_hash = host_override - 1;
--		srchost_hash = host_override - 1;
-+		out->dsthost_hash = host_override - 1;
-+		out->srchost_hash = host_override - 1;
- 	}
- 
- 	if (!(flow_mode & CAKE_FLOW_FLOWS)) {
- 		if (flow_mode & CAKE_FLOW_SRC_IP)
--			flow_hash ^= srchost_hash;
-+			out->flow_hash ^= out->srchost_hash;
- 
- 		if (flow_mode & CAKE_FLOW_DST_IP)
--			flow_hash ^= dsthost_hash;
-+			out->flow_hash ^= out->dsthost_hash;
- 	}
-+}
-+
-+/* Commit the flow into the set-associative table, only after admission. */
-+static u32 cake_hash_resolve(struct cake_tin_data *q,
-+			     const struct cake_hash_keys *keys, int flow_mode)
-+{
-+	u32 flow_hash = keys->flow_hash, srchost_hash = keys->srchost_hash,
-+	    dsthost_hash = keys->dsthost_hash;
-+	u16 reduced_hash, srchost_idx, dsthost_idx;
-+
-+	if (unlikely(flow_mode == CAKE_FLOW_NONE))
-+		return 0;
- 
- 	reduced_hash = flow_hash % CAKE_QUEUES;
- 
-@@ -1717,10 +1738,8 @@ static struct cake_tin_data *cake_select_tin(struct Qdisc *sch,
- 	return &qd->tins[tin];
- }
- 
--/* Run the qdisc's optional external classifier. Returns true when a
-- * terminal TC action wants the packet dropped, with the reason in *qerr;
-- * the caller must drop the skb. Otherwise *flow and *host hold the
-- * filter's overrides (0 if none).
-+/* Run the optional external classifier; true means a terminal drop with
-+ * the reason in *qerr.  Otherwise *flow and *host hold the overrides.
-  */
- static bool cake_tcf_classify(struct Qdisc *sch, struct sk_buff *skb,
- 			      u16 *flow, u16 *host, int *qerr)
-@@ -1769,11 +1788,18 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 	struct cake_sched_data *q = qdisc_priv(sch);
- 	int len = qdisc_pkt_len(skb), ret;
- 	u16 flow_override, host_override;
-+	struct sk_buff *segs = NULL;
- 	struct sk_buff *ack = NULL;
-+	struct cake_hash_keys keys;
- 	ktime_t now = ktime_get();
- 	struct cake_tin_data *b;
- 	struct cake_flow *flow;
- 	bool same_flow = false;
-+	int flow_mode;
-+	u64 slen = 0;
-+	u64 reserve;
-+
-+	flow_mode = READ_ONCE(q->config->flow_mode);
- 
- 	/* Classify first: a terminal verdict means do not enqueue. */
- 	if (cake_tcf_classify(sch, skb, &flow_override, &host_override, &ret)) {
-@@ -1787,12 +1813,52 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 	if (unlikely(qdisc_backlog_overflow(sch, skb)))
- 		return qdisc_drop_overlimit(skb, sch, to_free);
- 
--	/* choose flow to insert into */
-+	/* Select the tin and extract the keys before segmenting:
-+	 * skb_gso_segment() rewrites encapsulated headers, which
-+	 * changes the keys.
-+	 */
- 	b = cake_select_tin(sch, skb);
--	idx = cake_hash(b, skb, q->config->flow_mode, flow_override,
--			host_override) + 1;
-+	cake_hash_keys(skb, flow_mode, flow_override, host_override, &keys);
-+
-+	if (qdisc_pkt_segs(skb) > 1 &&
-+	    q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
-+		netdev_features_t features = netif_skb_features(skb);
-+		struct sk_buff *nskb, *seg;
-+
-+		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
-+		if (IS_ERR_OR_NULL(segs))
-+			return qdisc_drop_reason(skb, sch, to_free,
-+						 QDISC_DROP_GENERIC);
-+
-+		/* we never use the original skb after splitting */
-+		consume_skb(skb);
-+		skb = NULL;
-+
-+		/* The split books the segment sum; one copy, see
-+		 * qdisc_ancestors_backlog_room().
-+		 */
-+		skb_list_walk_safe(segs, seg, nskb)
-+			slen += seg->len;
-+
-+		reserve = slen;
-+		if (unlikely((u64)sch->qstats.backlog + reserve >
-+			     QDISC_MAX_BACKLOG ||
-+			     !qdisc_ancestors_backlog_room(sch, reserve))) {
-+			qdisc_qstats_overlimit(sch);
-+			/* __skb_gso_segment() leaves SKB_GSO_CB over
-+			 * tc_skb_cb.drop_reason; tag every segment.
-+			 */
-+			skb_list_walk_safe(segs, seg, nskb)
-+				tcf_set_qdisc_drop_reason(seg,
-+							  QDISC_DROP_OVERLIMIT);
-+
-+			return qdisc_drop_all(segs, sch, to_free);
-+		}
-+	}
-+
-+	/* Admitted: resolve the flow. */
-+	idx = cake_hash_resolve(b, &keys, flow_mode);
- 	tin = (u32)(b - q->tins);
--	idx--;
- 	flow = &b->flows[idx];
- 
- 	/* ensure shaper state isn't stale */
-@@ -1819,14 +1885,9 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 	if (unlikely(len > b->max_skblen))
- 		WRITE_ONCE(b->max_skblen, len);
- 
--	if (qdisc_pkt_segs(skb) > 1 && q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
--		struct sk_buff *segs, *nskb, *seg;
--		netdev_features_t features = netif_skb_features(skb);
--		unsigned int slen = 0, numsegs = 0;
--
--		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
--		if (IS_ERR_OR_NULL(segs))
--			return qdisc_drop(skb, sch, to_free);
-+	if (segs) {
-+		struct sk_buff *nskb, *seg;
-+		unsigned int numsegs = 0;
- 
- 		skb_list_walk_safe(segs, seg, nskb) {
- 			skb_mark_not_on_list(seg);
-@@ -1840,7 +1901,6 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 			qdisc_qlen_inc(sch);
- 			numsegs++;
- 			q->buffer_used += seg->truesize;
--			slen += seg->len;
- 			WRITE_ONCE(b->packets, b->packets + 1);
- 		}
- 
-@@ -1851,10 +1911,10 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		WRITE_ONCE(b->tin_backlog, b->tin_backlog + slen);
- 		WRITE_ONCE(b->backlogs[idx], b->backlogs[idx] + slen);
- 
--		qdisc_tree_reduce_backlog(sch, 1-numsegs, len-slen);
--		consume_skb(skb);
-+		qdisc_tree_reduce_backlog(sch, 1 - numsegs,
-+					  (s64)len - (s64)slen);
- 	} else {
--		/* not splitting */
-+		/* not splitting - skb pointer still valid */
- 		int ack_pkt_len = 0;
- 
- 		cobalt_set_enqueue_time(skb, now);
-@@ -1948,7 +2008,8 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		flow->set = CAKE_SET_SPARSE;
- 		WRITE_ONCE(b->sparse_flow_count, b->sparse_flow_count + 1);
- 
--		WRITE_ONCE(flow->deficit, cake_get_flow_quantum(b, flow, q->config->flow_mode));
-+		WRITE_ONCE(flow->deficit,
-+			   cake_get_flow_quantum(b, flow, flow_mode));
- 	} else if (flow->set == CAKE_SET_SPARSE_WAIT) {
- 		/* this flow was empty, accounted as a sparse flow, but actually
- 		 * in the bulk rotation.
-@@ -1957,8 +2018,8 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 		WRITE_ONCE(b->sparse_flow_count, b->sparse_flow_count - 1);
- 		WRITE_ONCE(b->bulk_flow_count, b->bulk_flow_count + 1);
- 
--		cake_inc_srchost_bulk_flow_count(b, flow, q->config->flow_mode);
--		cake_inc_dsthost_bulk_flow_count(b, flow, q->config->flow_mode);
-+		cake_inc_srchost_bulk_flow_count(b, flow, flow_mode);
-+		cake_inc_dsthost_bulk_flow_count(b, flow, flow_mode);
- 	}
- 
- 	if (q->buffer_used > u64_stats_read(&q->buffer_max_used)) {
+> @@ -1789,6 +1791,18 @@ static int rk_gmac_probe(struct platform_device *pdev)
+>  	return devm_stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
+>  }
+>  
+> +static void rk_gmac_shutdown(struct platform_device *pdev)
+> +{
+> +	struct net_device *ndev = platform_get_drvdata(pdev);
+> +
+> +	/* Stop the DMA before kexec hands its buffers to the next kernel */
+> +	rtnl_lock();
+> +	netif_device_detach(ndev);
+> +	if (netif_running(ndev))
+> +		dev_close(ndev);
+
+[Severity: Medium]
+
+This closes the interface on every shutdown, including SYSTEM_POWER_OFF.
+Could that break PHY-based Wake-on-LAN from poweroff?
+
+rk_gmac_suspend() keeps the PHY powered when device_may_wakeup() is true,
+so WoL is a supported setup on this driver. Before this patch, poweroff
+left a PHY armed with "ethtool -s ethX wol g" alone.
+
+The shutdown path now does this:
+
+rk_gmac_shutdown()
+  dev_close()
+    stmmac_release()            /* via ndo_stop */
+      __stmmac_release()        /* phylink_stop(), MAC and DMA stopped */
+      phylink_disconnect_phy()
+        phy_detach()
+          phy_detach_internal()
+            phy_device_reset(phydev, 1);
+
+If the board DT describes a PHY reset GPIO, the PHY is left held in reset
+and loses its WoL configuration. This only affects PHY-based WoL. MAC PMT
+was never armed at shutdown before this patch.
+
+dwmac-motorcomm already handles this case in motorcomm_shutdown():
+
+	wake = system_state == SYSTEM_POWER_OFF && netif_running(ndev) &&
+	       (spriv->wolopts & WAKE_MAGIC) && device_may_wakeup(&pdev->dev);
+
+Should this callback check system_state or the WoL configuration too? That
+would stop the DMA for kexec and reboot but keep the wake path armed for
+poweroff.
+
+> +	rtnl_unlock();
+> +}
+
+[Severity: High]
+
+The commit message gives the cause as "nothing else on the platform bus
+stops the controller". Doesn't that apply to every stmmac platform glue
+driver, and not only to dwmac-rk?
+
+Neither stmmac_platform.c nor stmmac_main.c has a shutdown helper. The
+shared probe path only registers a devm remove action, and devm actions
+do not run at shutdown:
+
+stmmac_platform.c:devm_stmmac_pltfr_probe() {
+	ret = stmmac_pltfr_probe(pdev, plat, res);
+	...
+	return devm_add_action_or_reset(&pdev->dev, devm_stmmac_pltfr_remove,
+					pdev);
+}
+
+Under drivers/net/ethernet/stmicro/stmmac/, dwmac-sun8i is the only other
+platform glue driver with a shutdown hook. sun8i_dwmac_shutdown() only
+calls sun8i_dwmac_exit(). It does not close the netdev or stop the DMA.
+dwmac-motorcomm also has a shutdown hook, but it is a PCI driver.
+
+So dwmac-generic, imx, meson8b, qcom-ethqos, stm32, socfpga, starfive,
+tegra, mediatek, thead, sun8i and the other glue drivers can still have RX
+DMA writing into the next kernel's memory after a kexec without ifdown.
+
+rk_gmac_shutdown() has no Rockchip-specific code. Would a common
+stmmac_pltfr_shutdown() in stmmac_platform.c, which glue drivers can set
+as their .shutdown, be a better fit than a per-driver callback?
+
+If limiting the fix to Rockchip is intentional, could the commit message
+say why, given the Cc: stable tag?
+
+>  static const struct of_device_id rk_gmac_dwmac_match[] = {
+>  	{ .compatible = "rockchip,px30-gmac",	.data = &px30_ops   },
+>  	{ .compatible = "rockchip,rk3128-gmac", .data = &rk3128_ops },
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f%40flipper.net
