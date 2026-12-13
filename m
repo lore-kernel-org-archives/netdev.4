@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797205581;
-	b=RBbnYbkiNDkjrlKJiIxMpcBF3e4WJzTAH6DywmXirTQOxVNt2bxEJcbISxWz4Gk1e4QY
-	 1HQonLqC6Q1gWtfz1dCiWMwJtPYFduo7cW08/0j4ie5NOVw2V1qTyLvqbukCFhmKKRYb7
-	 EmSShvmTkNpr5Ehowf5Yn1/6RLRttZ+qS3Lw4GpP7voG/zxCXLPMJPVrU1a5yElNHTJRb
-	 SvdBRf1cNdcjj4t7Gi0MRDVhOjErB6DH5JWNYSXwUcCfvYwQPd2DasVGluSCKz6rOKnum
-	 FrhiNY894nNvwD78HUOs7eQvu4Rs2ARt76wwutZe9d8wnlb9DfOV2SZnw/9vHGbJqfg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797206037;
+	b=4SQCr7He0P/rsFHzo+npXLYxrUMSwEKPTcE1PvBiTW2LB2nCehtkZw9ifObWtepWTeXd
+	 D5A4h5L4+4bbsgR2bfUHjBDZ9jQMt177vE7D7aRlcwMxIhewIN9DoOdGMdV9zwpzhWtOD
+	 w09XirTPMGgaUcqUy02lD7LrUe2E0SOWJ2wFUy67CS4hfFUQ+M2dflw790ktlJKScrBUb
+	 dZcpvQy24RrOfkIuUhRvm08EEOW8mtj60mck+u3SbClsAvik75VT5xk1G7CFZCqLDEglE
+	 P2Af0wMYoYBk66vYP0NW59ldh8VXu6TsclSNPMjfU4+ydN4HZrih0vJCtuqcjn6T8ow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205581;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=CwQVsLjTHOOUIw3KBdjtw6MGOCJW9uBOsw261igunnQ=;
-	b=4dq7wgQigEHulilZUNHSfQkfv8Pbt9c13BIcBP2zB5PIRv162fC7Gr2lIHYBagAfkMX8
-	 hzchO2wuOUukSkPD4daYt8/WBo+JxWQsw1ApdjSxCtRzJR7ibAQ1Y8/OrvhOShQJ3TGP8
-	 kd9uWw6mx0MjAwF3gvi8vV55RSmHF6r6qyvIflI5fBNcpnZp1ft02qGxeq+QNBH4NSfM5
-	 qPbryacS6n6PCbXtBr/xtW5Wv3n9ikkonTOMI1zV+WtaoHAiDdjcYkm/FqMNyqnnaSCGZ
-	 KUOoKvRe+o1GDwHlbpjjhCd8iGSYlnGja1s8rgkYBUQXyJOfajAz56stcy9dflGoSyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797206037;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:
+	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=87rqYXU2Dr3FEV05gpvHLy0HyunYUFsp4ApW30G/rFQ=;
+	b=TDsOnTryalK9SRS3wB97XvWmpkSq/l9Z1bdtOWOovb3YoBx7jK42BXYXsyJ81Sb/w0fc
+	 zRJSKwo2D3xG9c+ZoMDLXdBTibQxPBlLt6B/1xalNl4aFNKjtwvjU60F1IF0dMY/UWqwW
+	 Ftio3a9tEjJ1vPIvnipS4gG5WM3sGzKLSBxkoefy5LPLTuZvlc9z/5HPMnTE90swpBiNm
+	 vtfCNT4WFfRlMsweo2Uk7y+62Epv6LAJTUEAslU4btqv/iZiTOBTmKYMkB99tozyYVEuz
+	 jZwyEf864v+tbcvXyRT1/smHjblCjqmItcmy//MoULIKwDdLoP1xRDNtrC2SL634w/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnIboFJh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FEF606A31D;
-	Sun, 13 Dec 2026 23:46:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnIboFJh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797205581;
-	b=LC2/A2jiT7ZI9AElSQjmnb+brT9DI02h8S3u3VsfANRZ94FQ1ZGfqqwNqhhrrvd32nKu
-	 IQfS1SxQ17+ysdEuw+vCjgoFf+zbmhJ1RZ1MDU4q9Rl/uClRqClKVnBo5uZpJW1eUoPUK
-	 gCz1Buppiq6gG8zELxVB3ofbReV8vI437u7haxBFgoCs9VeDvOot6BPFZKZeC040Qsiwo
-	 hwhiG1stpjTa01Xsg4WKBiHOK7SVlv6bjUMlf177nOUaHwG3Fk6hy7n44vA8+FP+DsNKL
-	 +j+ShimLfRb6DflUulqwM+10RJzXrSX77/0L50zbX2yx1NEJgzi/dMO3wBbJMoL2Rrg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797205581;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=CwQVsLjTHOOUIw3KBdjtw6MGOCJW9uBOsw261igunnQ=;
-	b=2KZfbZNIzQYQitCG3Xpe1D7JX1AJDSbLzUDwboS3o+U4ouH8PMMT1VZr9hrbLRkKdtzL
-	 v+oeEDxN9d1eIiURfHsjLmJhWYmgzbjhJVxuAv85wz9M7nTfa5vokJxAtdMR7J640bdPq
-	 Xb78EbupiWczxpSaS6/SgjmXaIwgIbkOcxawM0YawldTAT3qsWM0wmYnJuKJkMKcY4J0A
-	 68V91CpoFzz8gXqE8lP1Ip1ZFhkPgDozzI5pjLlvfWGSLHX3R1ROvE11aknSzvziNUYbq
-	 im8zACJPMYpzIA8XIsd1lU0XxIQrFPUzCQ9lKQi6jFTvp7yE2ArmWrQuudlbnlUr/9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oQk9Ni0D;
+	arc=fail smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89B7A1F00936;
-	Sun, 13 Dec 2026 23:46:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205581;
-	bh=CwQVsLjTHOOUIw3KBdjtw6MGOCJW9uBOsw261igunnQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PnIboFJhSjbgARPNuYTBofA7XEgQYY1Y088QgThOzWM38TPcoPeLmbzt/iz/VmRFK
-	 7WWoW3fmxQaPCF/+LQaZ6SNd9Hq1scE5qijc0vB/xxedDkrMeGAWERf8of7JS7Wby0
-	 iyPHp1qVfilSL/GwO0L64/Gs+ess+cCK19u+ih8ZE9557Aa8YK6R1XfzmAT1M1CMcu
-	 g2pqY60KhIpD083qgT99mDueQB8DQbIo2htVPREognOUNvo43mzHE69E9mYo0796A6
-	 lKoDLNuWQmpSQsZLh66JzL3gaVTmdxZLWo16C1MYiay0usK6pClrAq3/925vL/1A2n
-	 qU5PZiMuBn/uA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1938853785;
-	Sun, 13 Dec 2026 23:46:20 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sun, 13 Dec 2026 23:44:24 +0000
-Subject: [PATCH 6.1.y] net/mlx5e: Avoid WARN_ON when configuring MQPRIO
- with HTB offload enabled
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64518606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:53:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64518606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oQk9Ni0D
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67da7d18f2fso2935832d50.0
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 15:53:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797206036; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HNz1u4GE+e1y3tDTVSi8dCx6p9E32VdHY3qi/hZGDO0zIl4eoXXrf6vubh63xj8Sks
+         zn3tzCih5y2HCzMQXXek9LIyi7DzkdygX77z+5JLUcmg4p/oiElyPRcphjgBdqA/3AS0
+         u81OHpm+mJ6bfNF51SrEF3t6NI4BDshwmCpgEjg7Py7X8WP0EvPkiMdMjzKJTOEY4Hre
+         A0uMD8dtTFiK6r8aOAx/3NVyDUYkRPZiQLjPro8ZKzfvH05EbEExEK5Wpcme/i/TWGCk
+         V23L45axp50eoTLOXQc6qR3F2A8NWNKMlG3FMWnlhnp5ncr0HDChaqj+50hLpk7rnEPe
+         DoVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:references
+         :in-reply-to:from:mime-version:dkim-signature;
+        bh=87rqYXU2Dr3FEV05gpvHLy0HyunYUFsp4ApW30G/rFQ=;
+        fh=MdFYD5YuG1iaRgxvL37aWntcQDxBJ7QWngs0hTTG3uc=;
+        b=Mct16j5RAsyvPdfYFxgNrrYk6whE+4MQQt4G45CyBdpCNSREq1q+6c37y91jx8CSYm
+         dnCqo3ExQs6Ap4f5Zm7Np979KtvZfjlpeCUm6NSGId5+WcCes6hGajg1+GmDFj6esFQl
+         LU4DCvdO5rw2O4kUTRI5HRgH1b+dW3jvyL6AFlLAw/6oIxAMtnSFpwT8DNAjhMkLqGN2
+         JRgvoagZLNTzmFed324qybczF4UUUhPM9SmOuyD8TrN1aQ3Xg2Y/19zY5QnaQgX3X4Ii
+         Pih/horBzIbMECrDpzZ9NzZ3booAZ6ldeOhaTeQMTu14xpxE/iDUs8y3WNBF0wj9WdTB
+         e4xA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797206036; x=1797810836; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=87rqYXU2Dr3FEV05gpvHLy0HyunYUFsp4ApW30G/rFQ=;
+        b=oQk9Ni0D87cJR47OR1VGX6BMgh+AfjpuctXbNQpth5vxX4dHheBiED84A86/0uX1Do
+         x2kwwLc1zpv0dK6pXrQsX2nUGUffgQOf73fQxVrnH63A7wg5BpRN0sci4R3JBhWk1GjN
+         YpzpDPrg4SzzYfNMtYlJff24B2SrMTkOwAXA1JrqFE/Yxj1Az3Bpmeu6bwutzQa/vm59
+         FClN+9ETOsiuGJCht81yyIXNOVHL0DIEhcHE65NsbcAKsaPQyXbADA8vMIMEwCJgowL0
+         XU4opaHJIEI0Za/IrTbB/iDp7PDNxq+jQhqQ/YF8644GH6wtUwBO7NBDBDuxEtqdzwA8
+         IYbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797206036; x=1797810836;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=87rqYXU2Dr3FEV05gpvHLy0HyunYUFsp4ApW30G/rFQ=;
+        b=TQnQDzA3NVp0FAFhC2Q0boooxuCIrIa6JU9Oy9h7yVN4atog6wbpRHDWA05fFctBN2
+         jqh8v8gPWalp4SlRKEj/SfK2pu/RDkpXKzaSsOgTdyrhJ2vrNj2EVpLB9GvRGUeF/KLc
+         /rxUO3BYJCZOjcAOiVvoHLsBFdh10EXAKG6YmT8Ufb9qyTeuwLJF2LOl979cOzikzhTC
+         IcSbGVgBUTZNlZ0Qyl/aiWEmVGcqTEjkIiRLRo/AKVUVkyvtLrpHLtVGt70khq4EQYzf
+         Pmiv0dtT2UPFV3B46Lyg8lRc6moe0s9u6T5Rpf9FkWb692ymft6GD0jk7b14MzbrAoBW
+         L+VA==
+X-Gm-Message-State: AB4q+uEjkeMBkPqlVBTdl4Jn0KnBfHuuQ8KSeP1ij9F4Ny894+LkMfXE
+	O5ELvROixmxWGVXDOeYQfM0kWPgxEYXlF/4LQ5ULqZlbZuv2IlUUb/FaEMh59LqcViYjJTiEEY5
+	elujP7psjcwKwjl6zE5zZHtFMvKaRpaDZQHme
+X-Gm-Gg: AZFdTZc8dFt/lTuiFyI6jNiYUxsK4SEF/3Z5kDgGVUSaFkT/dG7QPsaQ/sQIhRP4igA
+	tjYLl91/rfQap/0g9kOJLJ3eX6A0k6MREWUPGw5THl5VBOmVxjySIqLMOO9lFwJIEXGyTNJEAS0
+	QmJ9NA92eO3ewx9gFniD1SdkldX2msdTZ2kecFLwIKD2lv+2VGdD/VuJZBVgZNN1KbPh61HVV/o
+	Jyg2InL0TmnjtbKew1bvJnV/vu8kWyanGtWskd67ioDffBeTSDh9KQLUAho7WZehQRp+HPkKI/c
+	YHcAd8JtJCYPQj5lFoiFfyO9CrBiHmhC+TI4gvMAXhAVoiV7Neo4pcOjvgU5q36WOXV8o15T2rm
+	OUVBrufF14fA24tGRvAkGtwbaAx76VhfdVf7emrSTrLcGO6FkECADjOWIltEiH7QCsHNWcOA458
+	+em3TY3SoqpWaAZdli4d4aTDFpRGdo87sv+cassyusr5s+aWRmnSmYgjKOMXG4E6Asf4pu+hi39
+	ZWp+Lro5oxhizMJFcGY082zpbOrMF058bR9Q9+QQw==
+X-Received: by 2002:a05:690e:c4e:b0:67d:bcce:d615 with SMTP id
+ 956f58d0204a3-6805e8ee2d9mr2169498d50.10.1797206036494; Sun, 13 Dec 2026
+ 15:53:56 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 13 Dec 2026 15:53:56 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,122 +107,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-mlx5mqprio-61-v1-1-935496393079@certik.com>
-X-B4-Tracking: v=1; b=H4sIANctH2sC/1WNzQ7CIBCEX6XZs1uFBmJ8FeOBn9ViWqhsNTVN3
- 13Qk8f5MvPNCkw5EMOpWSHTK3BIsQSxa8D1Jt4Igy8Z5EFqIUWH47Co8THlkFALVE51Xkl7VKS
- hbKZM17B8fWfQrWjfcPlhfto7ubm6atEaJrTZRNdXxBT9nNKAle//PmDbPhi6JL+mAAAA
-X-Change-ID: 20261213-mlx5mqprio-61-5c53d52b85e6
-To: stable@vger.kernel.org
-Cc: cjubran@nvidia.com, tariqt@nvidia.com, pabeni@redhat.com, 
- netdev@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205463; l=3682;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=RNQ/sTUcEWPDc/1VMWDQCdPLG6IdG2DA+iRVjLXXgnA=;
- b=qqGCjjQNorjZPu9CtgZPlqB0WzwEU8r/u2ctobdK2KANyS9jGm9JnCbbpZRagfKo7quaBeWDB
- 4meaBdGwFG1D8EZbjWBLpNVtbGoZCev0bJaeuI01EwQOsF5stO9fhey
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+From: dormancygrace@gmail.com
+In-Reply-To: <sashiko-outbox-267295@kernel.org>
+References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
+ <20261212-mt7620-dsa-rfc-draft-20261208-v4-1-a2e0513944e9@gmail.com> <sashiko-outbox-267295@kernel.org>
+Date: Sun, 13 Dec 2026 15:53:56 -0800
+X-Gm-Features: Aa3M54q_HxVlRwVxPeycXp_5kTmYu7XZ_NyHFQThxP2lLdeyk9gVD3STkZhtWNw
+Message-ID: <CAKb52UThG71yVm8Us3GFn0n8FzxUUhoQPCphEn_H84KNeYivww@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next v4 1/8] net: phy: add a driver for the MT7620
+ embedded PHYs
+To: sashiko-reviews@lists.linux.dev
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Carolina Jubran <cjubran@nvidia.com>
+Hi,
 
-commit 689805dcc474c2accb5cffbbcea1c06ee4a54570 upstream.
+> Can a transient MDIO error in mt7620_ephy_init_shared() permanently
+> lock out all five MT7620 PHYs?
 
-When attempting to enable MQPRIO while HTB offload is already
-configured, the driver currently returns `-EINVAL` and triggers a
-`WARN_ON`, leading to an unnecessary call trace.
+Yes, for the lifetime of the PHY package. In v4 the once flag is set
+before programming starts, and subsequent calls return the cached
+error.
 
-Update the code to handle this case more gracefully by returning
-`-EOPNOTSUPP` instead, while also providing a helpful user message.
+In v5 the driver checks init_done under the package lock and sets it
+only after programming and page restoration both succeed. Another
+config_init call can then retry a failed sequence.
 
-Signed-off-by: Carolina Jubran <cjubran@nvidia.com>
-Reviewed-by: Yael Chemla <ychemla@nvidia.com>
-Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ adapted to 6.1.y: pass extack from mqprio_init through the offload ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.1.y has no extack in struct tc_mqprio_qopt_offload, so this carries
-the mqprio half of c54876cd5961 ("net/sched: pass netlink extack to
-mqprio and taprio offload"): the new field and its init in
-mqprio_init(). The mlx5 hunk is the upstream diff. 6.6.y took the fix
-as 090c0ba179ea.
+I simulated a single failure at each MDIO operation in a host test
+of the driver functions for both package variants. Across 68 cases,
+all five follow-up calls per case failed in v4. All 340 succeeded
+with the change in v5.
 
-Tested on v6.1.194: allmodconfig W=1 builds of en_main.o and
-sch_mqprio.o, base vs patched, no new warnings. x86 QEMU/KVM guests on
-both kernels passed 17 software mqprio and htb qdisc cases. There was
-no mlx5 hardware, so the HTB conflict path itself was not exercised.
+https://lore.kernel.org/netdev/20261213-mt7620-dsa-rfc-draft-20261208-v5-1-=
+04f79bebed10@gmail.com/
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 7 +++++--
- include/net/pkt_cls.h                             | 1 +
- net/sched/sch_mqprio.c                            | 5 ++++-
- 3 files changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index fb126c7e40c56..9bedad2cf4900 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -3539,8 +3539,11 @@ static int mlx5e_setup_tc_mqprio(struct mlx5e_priv *priv,
- 	/* MQPRIO is another toplevel qdisc that can't be attached
- 	 * simultaneously with the offloaded HTB.
- 	 */
--	if (WARN_ON(mlx5e_selq_is_htb_enabled(&priv->selq)))
--		return -EINVAL;
-+	if (mlx5e_selq_is_htb_enabled(&priv->selq)) {
-+		NL_SET_ERR_MSG_MOD(mqprio->extack,
-+				   "MQPRIO cannot be configured when HTB offload is enabled.");
-+		return -EOPNOTSUPP;
-+	}
- 
- 	switch (mqprio->mode) {
- 	case TC_MQPRIO_MODE_DCB:
-diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
-index 7ab833b41d05f..cda1cb775e2a5 100644
---- a/include/net/pkt_cls.h
-+++ b/include/net/pkt_cls.h
-@@ -834,6 +834,7 @@ struct tc_cls_bpf_offload {
- struct tc_mqprio_qopt_offload {
- 	/* struct tc_mqprio_qopt must always be the first element */
- 	struct tc_mqprio_qopt qopt;
-+	struct netlink_ext_ack *extack;
- 	u16 mode;
- 	u16 shaper;
- 	u32 flags;
-diff --git a/net/sched/sch_mqprio.c b/net/sched/sch_mqprio.c
-index b99e0fe0229cf..97be58109027b 100644
---- a/net/sched/sch_mqprio.c
-+++ b/net/sched/sch_mqprio.c
-@@ -283,7 +283,10 @@ static int mqprio_init(struct Qdisc *sch, struct nlattr *opt,
- 	 * supplied and verified mapping
- 	 */
- 	if (qopt->hw) {
--		struct tc_mqprio_qopt_offload mqprio = {.qopt = *qopt};
-+		struct tc_mqprio_qopt_offload mqprio = {
-+			.qopt = *qopt,
-+			.extack = extack,
-+		};
- 
- 		switch (priv->mode) {
- 		case TC_MQPRIO_MODE_DCB:
-
----
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
-change-id: 20261213-mlx5mqprio-61-5c53d52b85e6
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+Thanks,
+Gleb
 
 
+On Sun, 13 Dec 2026 21:39:20 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] net: phy: mt7620_ephy_config_init() permanently latches
+>   shared init failure
+> --
+>
+> commit e8185a961cbf02ae70fd4add87d3fd53fa7de3f7
+> Author: Gleb Pesin <dormancygrace@gmail.com>
+>
+> net: phy: add a driver for the MT7620 embedded PHYs
+>
+> This commit adds a PHY driver for the five integrated Fast Ethernet PHYs =
+in
+> MediaTek MT7620 SoCs, programming shared analog tuning registers once per
+> package and per-port tuning values in config_init.
+>
+> > diff --git a/drivers/net/phy/mediatek/mt7620-ephy.c b/drivers/net/phy/m=
+ediatek/mt7620-ephy.c
+> > new file mode 100644
+> > index 0000000000000..c7f6aea866402
+> > --- /dev/null
+> > +++ b/drivers/net/phy/mediatek/mt7620-ephy.c
+>
+> [ ... ]
+>
+> > +static int mt7620_ephy_config_init(struct phy_device *phydev)
+> > +{
+> > +	struct mt7620_ephy_shared *shared =3D phy_package_get_priv(phydev);
+> > +	int addr =3D phydev->mdio.addr;
+> > +	int ret;
+> > +
+> > +	if (addr >=3D ARRAY_SIZE(mt7620_ephy_local))
+> > +		return -EINVAL;
+> > +
+> > +	/* All ports must see the result of the one shared tuning sequence. *=
+/
+> > +	phy_package_lock(phydev);
+> > +	if (phy_package_init_once(phydev))
+> > +		shared->init_err =3D mt7620_ephy_init_shared(phydev);
+> > +	ret =3D shared->init_err;
+> > +	phy_package_unlock(phydev);
+> > +	if (ret)
+> > +		return ret;
+>
+> [Severity: Medium]
+> Can a transient MDIO error in mt7620_ephy_init_shared() permanently lock =
+out
+> all five MT7620 PHYs?
+>
+> phy_package_init_once() sets bit 0 of shared->flags irreversibly for the
+> lifetime of the package.  When config_init() fails, phy_attach_direct()
+> detaches the PHY without unbinding the driver, so the devm-managed packag=
+e
+> state stays alive with shared->init_err latched.
+>
+> Every subsequent mt7620_ephy_config_init() call on any of the five ports =
+then
+> skips mt7620_ephy_init_shared() and returns the stale error, leaving all =
+five
+> ports unusable until all PHY drivers are unbound and rebound.
+>
+> Since phy_package_lock() is already held across the check and initializat=
+ion,
+> tracking an init_done flag in struct mt7620_ephy_shared and setting it on=
+ly
+> when mt7620_ephy_init_shared() returns 0 would still serialize all ports =
+while
+> allowing later attempts to retry.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-mt7620-d=
+sa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com?part=3D1
