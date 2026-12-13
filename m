@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135613;
-	b=lNJLy96aW5UGDYDiQPeOU8qIFQ/ov5KAbxtO0SFjT7nrDSUXWai4h5pzjjvB+y2ma36x
-	 WbKOkCQsbwOOMLKWDZkDzrWq7BB+ZrfdTdbShSqrttM3sfX3W1ijW09/2TUACfnDNRZRx
-	 LlT1fXYYdD7KSfSGty47Bxt7WB11YBS9Y0EaAJFYeBhsKmt8AmDyspV6XJmc7yL5QIoqS
-	 fvYKLkaX/kaNBeqhgsTCYWiADY1AxRJU9JGTBk5Fpqnb+eO1SgEgreT2Q91RdDVvywvDU
-	 0t+S43EZF54qC2bs9qyBayCk+Md4PxJju3dbqhRcP3k7XzV/f1kLHyX/9MhpM+c68Sg==
+	t=1797135615;
+	b=2rqIMDpXuJru1kJcFR9EnYFmJe6J2tq2HPCHUqvbVhru1qyB+zIn36IcfSz/BQBUq24s
+	 fUunjJMmbR3EqNuuJfG54+XSzq5GJFu91BkzqdXrP5K0IRxo+d8XiKIs2Hxgsvr/irJp6
+	 6xoQcYIIPpUfJvZoaED4CRroUbJFPVNAP4nEONAEOrASewjCddBlWjB8KIKkoUIqeFxwq
+	 2OPR/DSb4bL6GW2U9GYorCeZoY4OhTBg6mqAi3xyHROiE+hgDiu0+kJ6jCFRSS8TsIVI3
+	 SopRdVylQoTzOM5So637+H/QxhMscoYzNBhOaDwZ8Jk6jOZH8HbRFqAH9ohYV6MoO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135615;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
-	b=AC7ryX7Gpj9kfzuQRGwiIOzFIeFCPS2WL0pK0ufxvvv09inzx9bNimkqEMeYyX3I1LPe
-	 vt5vS1F+JdBoaEaXF3w9b9rAujTGmAGLVU6MswMwtA5Gn6eOd8wygVKWWRJ1AuWBS3iZr
-	 Ck8SpSBPqk3Eb5UUBMl7+2JFc27U5wc/1aG9hNGMYtEujhjuiytGZU1hPhcGzljSBFBSm
-	 bYDtxp4XugXlrRVsO/SZ4G9ObBKgBZYbF2v5k3DTVzJzQRTV7A8UqJf8ZZvKXsyFa4xRx
-	 pNbEyvavzypIMhLoa163Ua2+pNSZDUpT0vsWmm72UUpPDemb+ya4vITxkz7Q5UsCKpg==
+	bh=sOQxGY8u6M3QCAyBYbaLZTtxsYDzPocj3wVjb0wtlMs=;
+	b=A+n3P4E/THp8/wSVTnyUxEw8SU9yMWwfYQUvc+gNIlZZpKIQyNb531I/J9FaDH3uJNN4
+	 txygkQUV4lzGFEu6Exbvjd2s8DnoDec3ZtF5QN1jqHOMGW+iNPK3BkWeKVX3wgZ+cXs1P
+	 miZVONilSBee7M7BAfSdrS9SNx5nCx+3qhEJZ55YKGccDtVj0v3ISuIB6VmDkHqmm+iLb
+	 Eoos1I4poQQwgTKYmgamu0QxOYo7CdY4DW5+AZwAS3Zr0PsBOorB4L2zonuUjrB9SuB2N
+	 n5w7U2b9WWj9L9d/v1V5+D3odfxfn42Fqpnvv6N1Q1yeKY8v9Jilg0MXLRWx5jVm5Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvZvz2N1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06BE606A31D;
-	Sun, 13 Dec 2026 04:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D9C606A684
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 04:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C791F00936;
-	Sun, 13 Dec 2026 04:20:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvZvz2N1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250BC1F01565;
+	Sun, 13 Dec 2026 04:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797135613;
-	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
+	s=k20260515; t=1797135614;
+	bh=sOQxGY8u6M3QCAyBYbaLZTtxsYDzPocj3wVjb0wtlMs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nfXM7cAHv6Jykp6rayzun9okhATGlhMVEve+MLsWqX0YVq6B93w+ZwXEiTtcowCdO
-	 afwBZGzb4nz4vOU9Ht73RXZ6piDAxLnjFRTdldMTd+WBe0vpWs/jUo4pjaONSGj1H/
-	 1DwRe0sRg6jG7lsgqQmBk7wmJpUnK0VAJ8XIGaZP9bWXFblEcfP9Sik+hkSI2om7jd
-	 mmQ2Y18JlHtdwEkFbCymfeLYl2jnPGIT96IJ3wy35CGkST+sgMfWUpT7iMBAFV2L1W
-	 tP066thoNKH7mCAVUsJqd5sYrz5iUDXzYsZE94i1HqmsknoURFqVgvdFIUtAWG3sGX
-	 b6zi/V9eZkT8A==
-Subject:
- Re: [PATCH net] net: ucc_geth: init priv fields before register_netdev
+	b=VvZvz2N1M9tt0ijTKoCGMit2dCLMAKV+eU7h+rCC6Xj7AKqqJD2666VQMfBoWlMP0
+	 hjIEJ+YL0V5Ax59L806l4nLWsC+bsu32I/XOJyNKOPHZ3OicNphrEmKVnwjey9xJcV
+	 t7jTWav14Vy8//dSE5RTHEAEFZnvSSeuiwWOdJlOPr4o9C8CDhLyJPwnow86Xdrl+7
+	 FmtyGW3v4fTjtHXWcL7RQVU0Ouba0TwSdeK6ZCeTlLUr4F829Km0nw6uYJi+A+UTgC
+	 SJRE51clwC85PyBXBrHtU04iM+byFXt43x3wyE+3w+cOWx5wCt8nXvpTSuYH+26BtG
+	 ZCYQ9vQopLYCQ==
+Subject: Re: [PATCH net] net: pktgen: fix overflow of pps and IMIX bps in
+ show_results()
 From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- stable@vger.kernel.org, kees@kernel.org, rosenp@gmail.com,
- maxime.chevallier@bootlin.com, horms@kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:20:11 +0000
-Message-ID: <179713561197.3136.7415583933669808796@kernel.org>
-In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
+To: anhnh.4work@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ stephen@networkplumber.org, richardsonnick@google.com, netdev@vger.kernel.org
+Date: Sun, 13 Dec 2026 04:20:13 +0000
+Message-ID: <179713561370.3136.13689931850378119972@kernel.org>
+In-Reply-To: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
+References: <20261212-kbug-l1941-v1-1-95ef3442ce5e@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,187 +75,177 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch moves the private-field assignments ahead of
-  devm_register_netdev(), but ucc_geth_probe() still initializes netdev…
+- [Medium] The IMIX bps overflow can still happen after this patch, and
+  the IMIX sizes it is computed from are not the sizes actually sent.
+- [Low] The commit message does not mention a user-visible change.
+- [Low] The changelog says "Found by a static analysis tool." but does
+  not name the tool.
 
 Pre-existing issues:
-- [High] ucc_geth registers its netdev with devm_register_netdev(), so
-  unregister_netdev() runs only from devres_release_all(), after probe…
-- [High] uec_get_regs() in
-  drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads ugeth->ug_regs…
+- [High] This problem wasn't introduced by this patch, but it is in the
+  lines the patch rewrites.
 
 --
 
-net: ucc_geth: init priv fields before register_netdev
+net: pktgen: fix overflow of pps and IMIX bps in show_results()
 
-This patch moves the ugeth->ug_info, ugeth->dev, ugeth->ndev and
-ugeth->node assignments in ucc_geth_probe() to before
-devm_register_netdev(). The goal is to stop ethtool callbacks such as
-uec_get_ringparam() from seeing a NULL ug_info once the netdev is
-visible.
+This patch switches the pps and IMIX bps calculations in show_results()
+to mul_u64_u64_div_u64(), so the intermediate products no longer overflow
+64 bits. It also resets the IMIX count_so_far counters in
+pktgen_clear_counters(), so IMIX results no longer include packets from
+earlier runs.
 
-> diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
-> index 7af4b5e3f38ea..0e4427b30c95f 100644
-> --- a/drivers/net/ethernet/freescale/ucc_geth.c
-> +++ b/drivers/net/ethernet/freescale/ucc_geth.c
-> @@ -3580,6 +3580,11 @@ static int ucc_geth_probe(struct platform_device* ofdev)
+> Found by a static analysis tool.
+
+[Severity: Low]
+Could the changelog name the tool?
+
+Documentation/process/generated-content.rst asks that the tool be noted
+in the changelog. This credits the tool and helps other developers find
+out about it. That document also lists "What tools were used?" as
+information to provide.
+
+The AI-assistance note sits below the --- line, so it will not reach git
+history either.
+
+> diff --git a/net/core/pktgen.c b/net/core/pktgen.c
+> index d63eeadddfccd..58ed2b149045e 100644
+> --- a/net/core/pktgen.c
+> +++ b/net/core/pktgen.c
+> @@ -3194,11 +3194,15 @@ static struct sk_buff *fill_packet(struct net_device *odev,
 >  
->  	ugeth->phylink = phylink;
->  
-> +	ugeth->ug_info = ug_info;
-> +	ugeth->dev = device;
-> +	ugeth->ndev = dev;
-> +	ugeth->node = np;
+>  static void pktgen_clear_counters(struct pktgen_dev *pkt_dev)
+>  {
+> +	int i;
 > +
->  	err = devm_register_netdev(&ofdev->dev, dev);
+>  	pkt_dev->seq_num = 1;
+>  	pkt_dev->idle_acc = 0;
+>  	pkt_dev->sofar = 0;
+>  	pkt_dev->tx_bytes = 0;
+>  	pkt_dev->errors = 0;
+> +	for (i = 0; i < MAX_IMIX_ENTRIES; i++)
+> +		pkt_dev->imix_entries[i].count_so_far = 0;
+>  }
 
-[Severity: Medium]
-With the assignments moved, ucc_geth_probe() still initializes netdev state
-after the device is published. of_get_ethdev_address() runs after
-devm_register_netdev() has returned:
+[Severity: Low]
+The commit message says the IMIX counts are now cleared "with the other
+counters at start". However, pktgen_if_write() also calls
+pktgen_clear_counters() for the "clear_counters" command:
 
-ucc_geth_probe()
-    devm_register_netdev(&ofdev->dev, dev);
-    ...
-    of_get_ethdev_address(np, dev);
-        eth_hw_addr_set()
-            dev_addr_mod()
-                rb_erase(&ha->node, &dev->dev_addrs.tree);
-                memcpy(&ha->addr[offset], addr, len);
-                memcpy(&dev->dev_addr_shadow[offset], addr, len);
-                __hw_addr_insert(&dev->dev_addrs, ha, dev->addr_len);
+	if (!strcmp(name, "clear_counters")) {
+		pktgen_clear_counters(pkt_dev);
+		...
 
-This runs without RTNL or dev_addr_sem held.
+So writing clear_counters to /proc/net/pktgen/<dev> now also resets the
+imix_size_counts that pktgen_if_show() prints.
 
-A concurrent SIOCSIFHWADDR or RTM_SETLINK IFLA_ADDRESS takes both locks and
-goes through ucc_geth_set_mac_addr()->eth_hw_addr_set()->dev_addr_mod() on
-the same dev_addrs tree.
-
-Can these two updates interleave and trigger the WARN in dev_addr_check()
-or __hw_addr_insert(), or corrupt dev->dev_addrs.tree?
-
-The commit message also says:
-
-  The ndo_open path cannot reach the uninitialized fields before the MAC
-  is written, because eth_validate_addr() rejects the all-zero address
-
-Does this still hold once userspace has set a valid MAC in this window?
-With this patch ucc_geth_open() can succeed there, because ugeth->dev is
-now set and this call no longer faults:
-
-    err = phylink_of_phy_connect(ugeth->phylink, ugeth->dev->of_node, 0);
-
-ucc_geth_init_mac() would then program MACSTNADDR1/2 from the user's
-address. After that, probe overwrites dev->dev_addr with the DT/nvmem MAC,
-without going through ndo_set_mac_address and without NETDEV_CHANGEADDR.
-
-Wouldn't the hardware then keep filtering on the old address while the
-kernel reports the new one?
-
-The RTM_NEWLINK and uevent sent at registration also advertise
-00:00:00:00:00:00, and nothing is sent after the MAC is written.
-
-Could of_get_ethdev_address() and its -EPROBE_DEFER check move before
-devm_register_netdev() as well, so that registration is the last step of
-probe that can fail? That would also remove the phylink_destroy() unwind
-that currently runs after registration.
-
->  	if (err) {
->  		if (netif_msg_probe(ugeth))
-> @@ -3592,11 +3597,6 @@ static int ucc_geth_probe(struct platform_device* ofdev)
->  	if (err == -EPROBE_DEFER)
->  		goto err_destroy_phylink;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but it
-sits right next to the reordered lines. The netdev is registered with
-devm_register_netdev(), so unregister_netdev() only runs from devres. That
-happens after probe fails or after ucc_geth_remove() returns.
-
-If of_get_ethdev_address() returns -EPROBE_DEFER (for example passed on
-from the nvmem MAC provider), this goto runs:
-
-err_destroy_phylink:
-	phylink_destroy(phylink);
-err_put_tbi:
-	of_node_put(ug_info->tbi_node);
-
-while the netdev is still registered. ugeth->phylink is left pointing at
-the memory that phylink_destroy() freed with kfree(pl) until devres
-unregisters the device.
-
-In that window, can unprivileged ethtool getters pass the freed phylink to
-phylink_ethtool_*()? Examples are ETHTOOL_GLINKSETTINGS
-(uec_get_ksettings()), ETHTOOL_GPAUSEPARAM (uec_get_pauseparam()) and
-get_wol.
-
-The remove path seems to have the same ordering problem:
-
-static void ucc_geth_remove(struct platform_device* ofdev)
-{
-	...
-	ucc_geth_memclean(ugeth);
-	phylink_destroy(ugeth->phylink);
-	of_node_put(ugeth->ug_info->tbi_node);
-}
-
-ucc_geth_memclean() frees the TX/RX rings and skbs and the MURAM. It
-ucc_fast_free()s uccf and sets it to NULL, and it iounmaps ug_regs. If the
-interface is up, TX, NAPI and the IRQ handler can keep running against the
-freed rings until devres runs.
-
-Devres then does:
-
-unregister_netdev()
-  dev_close()
-    ucc_geth_close()
-      ucc_geth_stop()
-        phylink_stop(ugeth->phylink)      <- phylink already freed
-        ugeth_disable()
-          uccf->enabled_tx                <- uccf is NULL
-      phylink_disconnect_phy(ugeth->phylink)
-
-Does unbind or rmmod of an interface that is up end in a use-after-free
-followed by a NULL pointer dereference here?
-
-This ordering appears to come from the devm_register_netdev conversion
-(85d05befbbfc) and the phylink conversion (53036aa8d031).
-
-Moving of_get_ethdev_address() and its -EPROBE_DEFER check before
-devm_register_netdev() would address the probe side. Unregistering the
-netdev before teardown in ucc_geth_remove() would address the remove side.
+That is probably what users expect from the command. Could the changelog
+mention this user-visible change as well?
 
 [ ... ]
 
+> @@ -3354,8 +3358,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
+>  		     (unsigned long long)pkt_dev->sofar,
+>  		     pkt_dev->cur_pkt_size, nr_frags);
+>  
+> -	pps = div64_u64(pkt_dev->sofar * NSEC_PER_SEC,
+> -			ktime_to_ns(elapsed));
+> +	pps = mul_u64_u64_div_u64(pkt_dev->sofar, NSEC_PER_SEC,
+> +				  ktime_to_ns(elapsed));
+
 [Severity: High]
-This isn't a bug introduced by this patch, but uec_get_regs() in
-drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads through
-ugeth->ug_regs without checking it for NULL:
+This is a pre-existing issue and was not introduced by this patch.
+Since these lines are being rewritten anyway: what happens if
+ktime_to_ns(elapsed) is 0 here?
 
-	u32 __iomem *ug_regs = (u32 __iomem *)ugeth->ug_regs;
-	u32 *buff = p;
+On x86, mul_u64_add_u64_div_u64() is a plain divq in
+arch/x86/include/asm/div64.h, so a zero divisor raises a divide error.
+The old div64_u64() behaved the same way.
 
-	for (i = 0; i < sizeof(struct ucc_geth) / sizeof(u32); i++)
-		buff[i] = in_be32(&ug_regs[i]);
+elapsed is stopped_at - started_at, and nothing checks it for zero. One
+way to get a zero value is to start pktgen on a device with carrier
+down. pktgen_setup_inject() does not check link state, so the first
+pktgen_xmit() stops the device right away:
 
-ug_regs is only mapped in ucc_struct_init(). That is reached from
-ucc_geth_init_mac() via ucc_geth_open(), ucc_geth_resume() and
-ucc_geth_timeout_work(), never from probe. ucc_geth_memclean() unmaps it
-and sets it back to NULL on every stop.
+pktgen_run()
+    pkt_dev->started_at = pkt_dev->next_tx = ktime_get();
+...
+pktgen_xmit()
+    if (unlikely(!netif_running(odev) || !netif_carrier_ok(odev))) {
+        pktgen_stop_device(pkt_dev);
 
-Can ethtool -d (ETHTOOL_GREGS) on an interface that is registered but not
-open oops here while RTNL is held? ethtool_get_regs() calls
-ops->get_regs() without checking netif_running(). This covers both the
-time between probe and the first open and any time after an ifdown.
+pktgen_stop_device()
+    pkt_dev->stopped_at = ktime_get();
+    show_results(pkt_dev, nr_frags);
 
-uec_get_ethtool_stats() in the same file already handles a NULL ug_regs:
+A count=1 run, or a stop issued right after start, takes a similar path.
 
-	if (ugeth->ug_regs)
-		base = (u32 __iomem *)&ugeth->ug_regs->tx64;
-	else
-		base = NULL;
+With a coarse clocksource (for example clocksource=jiffies), both
+ktime_get() calls can fall in the same tick, so elapsed is 0. The oops
+then happens in the pktgen kthread. On the pktgen_stop() path it happens
+under rcu_read_lock().
 
-Should uec_get_regs() have a similar check?
+The commit message's claim that "the quotient is bounded by the real
+rate of the run" also seems to assume elapsed > 0.
+
+Would it make sense to guard against a zero elapsed time here? For
+example, it could be treated as 1ns, or the rate calculation could be
+skipped.
+
+>  
+>  	if (pkt_dev->n_imix_entries > 0) {
+>  		int i;
+> @@ -3366,7 +3370,8 @@ static void show_results(struct pktgen_dev *pkt_dev, int nr_frags)
+>  			entry = &pkt_dev->imix_entries[i];
+>  			bps += entry->size * entry->count_so_far;
+>  		}
+> -		bps = div64_u64(bps * 8 * NSEC_PER_SEC, ktime_to_ns(elapsed));
+> +		bps = mul_u64_u64_div_u64(bps * 8, NSEC_PER_SEC,
+> +					  ktime_to_ns(elapsed));
+
+[Severity: Medium]
+Can bps * 8 still overflow here? It is computed in 64 bits before
+mul_u64_u64_div_u64() sees it, and so is the entry->size *
+entry->count_so_far sum above it.
+
+get_imix_entries() only enforces a minimum size:
+
+	if (size < 14 + 20 + 8)
+		size = 14 + 20 + 8;
+	...
+	pkt_dev->imix_entries[pkt_dev->n_imix_entries].size = size;
+
+On 64-bit, num_arg() accepts up to 10 digits, so size can be as large as
+9999999999. mod_cur_headers() then truncates it into the __u32
+cur_pkt_size:
+
+	entry->count_so_far++;
+	pkt_dev->cur_pkt_size = entry->size;
+
+The packets that are actually built use size mod 2^32. show_results(),
+however, sums the untruncated u64 sizes.
+
+For example, an IMIX size of 8589934656 (2 * 2^32 + 64) builds 64-byte
+packets but credits about 8.6 GB to each one. bps * 8 wraps once the sum
+passes 2^61. That is about 2.7e8 packets, or roughly 90 seconds at
+3 Mpps.
+
+After that, the printed Mb/sec and bps are wrong again. The computed rate
+is also not the "real rate of the run" that the commit message describes.
+
+Would folding the 8 into the multiplier avoid computing bps * 8? For
+example:
+
+	bps = mul_u64_u64_div_u64(bps, 8ULL * NSEC_PER_SEC,
+				  ktime_to_ns(elapsed));
+
+Capping the IMIX size in get_imix_entries() to a value the packet
+builder can actually use would also keep the statistics consistent with
+what is sent.
+
+>  	} else {
+>  		bps = pps * 8 * pkt_dev->cur_pkt_size;
+>  	}
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212041819.2913099-1-yuanfuxie%40stu.pku.edu.cn
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-kbug-l1941-v1-1-95ef3442ce5e%40gmail.com
