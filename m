@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182770;
-	b=uV7FuHev3mwLjEm4leOgCt6nzQGsFZKNbsX346tSFuyuGkgz6jFxRc62DXTOXjL6Vtd+
-	 3Zd4O+VGkXCmVPhPMCmLC+CM/moYrk15yb7JLd0y7KUZjqlXqGqJBx7mzBAcwkF4fH2Z7
-	 kasw2OFnAtsX7B+4D+u0/uJVqY3Bs5RL/ojVpmbseER6/2iTjuwgptaL0WSX6j6tpR4NP
-	 kT4tCrTbStktLhXbj3j2VG2Yj38tLxAqtYDEHzp/qvcLE16XlEYfoGRlddagIXDrpydv/
-	 yvDhP7QjCKN0vYu4mqlVes07eShPAhzSNP/safWj9GWooVS+yFPqn+0awp+eaWmDyeQ==
+	t=1797182780;
+	b=A9gkRZGP3hnRNuuXzr0SAJKdvtwOLcre3LoAymPLqMS1nJ92GCzV4HDC38yyHOxi2RSg
+	 kInfusEYQFZ4eM+k1K0nXrH6+MCh9reEIAbRIzPpooOZT8nk58roy2wwifE9SORufdxoa
+	 pn9N+1fHPYlVvGXCodhKvRfQTC3qUDK0c9K3ZjOQPubQyzdJvLK4fiRiyla8zzgdL1w23
+	 2LMYMfxHvgq3cnd99iM6GFgmcuzApeHHE6ySEoqbC6tmvLJE7xK9/6x5mPE0k4PjVDBkH
+	 8gYZQy7MOy6pVwnC6xtfaKUR1dHDdEXWWdL86EIiWdaLqlOesIAzSiq1zlNURhsnsdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182780;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Oc1t0qHVt3m2nIW3G2viA+d0xeN2OsNLsPxDr5s0lpo=;
-	b=KeRatVXqAAlT+zw0ou/TQgEG8JgG7dtxWEIK5TYcYuw4iIIndTY8Ai/Hd/KuiyqcgopI
-	 46i9LDBUQvvkyShp8OKOLtjUm6qhX4MN7tZXSz95Xxa1oBF71bL/k5uGAHREptjlWKP2r
-	 x+Ow69f+uQe0BYHyJbcvrtTVGrahlq7LTdlipcA+gjtN4DLiR39QLD9G1LUr/2Lrb6+k1
-	 lqGCO2iy/XljPhpX46QAtoMKBp/36CaBKXU5xM6agmeN7i9dFByG/ahdBaBsOyFfFzn2c
-	 OjS5K5XzLjlv1YIBZPbFrLNd5ATWAS5qoBDh06QogIU7IDz8JTllzDHn3gG9hV1WTPQ==
+	bh=TWqe9e6k4SLb7DtjIZ8l0uxSSRzO0Zhd0qQ/votGzR4=;
+	b=MoL/AdC/mZovZi0s2mH5tCpRtMGmBJbY9OGg76hT0K3ikCMwBwYPV5i6nNAyZNNiOKYA
+	 dhdMYDHt+9Dh6LHA7/EbX09TdL3xlaG714pREQlvZd9WlO4nbIigyM0sMs6Vmqsat3J8T
+	 K6VF8qhnMOhR6KZE/oXi7Q5Fb0d2eWJYgaquuF1AH4NTKLv14oVNMnayt+lbc6hyg2E2n
+	 OPqnnzY0shMjgL5BzcZvJLqzYa5O3NfMPVq9FQ4FBIQKSk9KLXROSjIk+vbaUET/SDrPC
+	 MSd4AhcCIiF/rvqDoqBGVNq++BCFGTx0ypOdd+AZuPIRK3nbjGJAtWcgqlpCS7O7cIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VV5xC2mr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9IOEfRB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BA7606A329;
-	Sun, 13 Dec 2026 17:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAE4606A32C;
+	Sun, 13 Dec 2026 17:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VV5xC2mr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E09DE1F01563;
-	Sun, 13 Dec 2026 17:26:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9IOEfRB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A931F00936;
+	Sun, 13 Dec 2026 17:26:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182769;
-	bh=Oc1t0qHVt3m2nIW3G2viA+d0xeN2OsNLsPxDr5s0lpo=;
+	s=k20260515; t=1797182779;
+	bh=TWqe9e6k4SLb7DtjIZ8l0uxSSRzO0Zhd0qQ/votGzR4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VV5xC2mr+dnuBq7jaQE01pNY5ZjXRwfDZYR9pGqi3OFhj5aacyow+6Sb2Cv/NfGzW
-	 5BdESQX4phamMvO7EzVren9Be1G3q/d1ePRuioV0s5wDmTydcGwvQjQ8QPPqVG5kWR
-	 iXXuzmhiaprwNHsRd5ZlvKKVrpbgR3GjPi+oy+o5cRN86r1utvUuXFWKm+PAmRmiAF
-	 Zwa4c6ddHjExDywG7uQi2aViOWcAMOQ5alEy9jsyG00uiDt6Gexthpn0bXjiSReeO4
-	 7UMzXa/SO68LiKwcPjGvqJAMPYOY9+9T7QZFs4RN6C7pLPldvYFMmOXAPOhOqa1QY9
-	 Fq0dQRZ69n0fQ==
+	b=C9IOEfRBpr6CXuyovSrtnLE1iobjNTLT8n709E1GNfyon4cr4rqk0/3JwEF9Ptjn6
+	 IoEhJEOe3M3IWZeZfNNwiSbcBWAUHZUR3TwQ0jjwNtHRWscQwlaJdC9hxcz5zO6zMt
+	 tOwIG59cXxAZBmZwTbK7gJ1B9Oi9c/lY0rTNtrxkW6g+duvcrMY4UuL82YCaX18C6y
+	 kSQQfQW+WjiB0f/kwL02haKPToWfBFJ0B0pG+WAKqI11idXIZdwwvrYO23IJllgKjP
+	 orTm5btrCpsJd+VTMMeRxggS7ZUp1G2AN5EqxKlGd1fszK88TnVX8Oefb96ySjkWs3
+	 EIByXdXebACbw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	doruk@0sec.ai,
+	davem@davemloft.net,
+	dsahern@kernel.org,
+	edumazet@google.com,
 	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
 	netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.6.y] net: usb: ipheth: fix carrier_work UAF on disconnect
-Date: Sun, 13 Dec 2026 12:25:47 -0500
-Message-ID: <2026-12-13-1-daily-reply-0005@kernel.org>
+	Damiano Melotti <melotti@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Lee Seong Hyeon <ihopenre@gmail.com>
+Subject: Re: [PATCH 6.12.y] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
+Date: Sun, 13 Dec 2026 12:25:55 -0500
+Message-ID: <2026-12-13-1-daily-reply-0013@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-iphwq-66-v1-1-d9736d638845@certik.com>
-References: <20261212-iphwq-66-v1-1-d9736d638845@certik.com>
+In-Reply-To: <20261212181907.59414-1-ihopenre@gmail.com>
+References: <20261212181907.59414-1-ihopenre@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,9 +69,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> commit fde39b8a521780391fb4e5bda2c0aa4928947f12 upstream.
+> commit 7aaa8f5e45a92678256c1e17f1fa2c2f45c61dd1 upstream.
 
-Queued for 6.6, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
