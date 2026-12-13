@@ -1,58 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143306;
-	b=WXBUyMy0WDK1alCKZGGV94OG78+cn/+uJq95c+JEabvxDfOk7L/AivuBrjCH3EUPubLn
-	 dejg/8acdFr2+wcMu9WIlAn+rEzwfval/ia0zmI0MDUokWHOPreM5+09MktUTHEH8gsUt
-	 OEr2Ep0X5oxOdYInOVsqScFrrBRUZEQsJAzuPAOAAH67lMC+sLNt93qnfYkB7PmbhW/GG
-	 C86LSvwccVeljtmnLoCH48YKpdBVFA3YjpctOCoibtusoS7RONSIsmjrlUtK/NLtL4xMz
-	 wxoPT0X5SsSyLIuXuPJe38ivtTL96HrGnnUMAmlHciKLiaVr8yk94aGTxiznXe1xghA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143306;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IOafTA0uZK4HCd/x7IYlmTV6yjFh+DvOTmwuhwO2mhQ=;
-	b=k1vv9+GVS/8KzwP85njyZTxpJJzfrmFbahWK0DV8k6OSG6G2VjDX7YlRQ/d79AYzbZc9
-	 Nsaepth7DYqa+zQYC7Y3IiodSoUVPrsz04my52fyAzkR4bZ+Mp1Z3e9x44AAaxhiuliV/
-	 +hWuuzET+mdZ9kArm/UzYCGl7I1ldCFkmL2c8ozpxS2O0KrZl1Z9RBw7Ms/VvJZ+2k67Y
-	 fIiHkqkfFQDP17qjE2FreJkHJUqQx4HHQCEuw4866ML01byNd4HCckaJQROchCNAXTJ/7
-	 WPK2fNVzEBHxIe3QLfwoNDshreiP9XLpBUb8Hf9l0suuht4HrgNvct3SahBCbiVtc2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSGxd2VS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.39
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797143606;
+	b=BANyf3SOtyPkHPRyIRUQBvJ3Sxigg77h8OrVyfC7O/b4pxGa8ihn8T++J0+7U68sfd1P
+	 q/Lmj/h8Yq20ytHqLrhyMKD8fWvlbIG0EblTHWgzuq4TQvGmZ/xGT4wzS5atmtE0PXnbZ
+	 Z9VZz59DUNPXfPcy4+XmJMQOtn42TCqQ0acMfh40lmQxhGRnrQEd2LjVLmX+JWXfihECn
+	 YwXk6YmfpTV77BMbej+nQKLahTDl2R7u4IhuAP1jMheiluFl3DCYOCs2jH+KTKz1lSpyD
+	 pUsyzIp5J9st18QVdmmcv29VjzeRg/W9pSWQ/SQ4F22qhdxDvgBI3oE/gI7dtZEAmnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143606;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:Date:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sG/pnMADD/EGqe/cVXHX2n9Un/as4WM3uAAAo61j8a0=;
+	b=aWVXULdfwlN7zWQ6T5eluF4Rjd5tckvtS6C18G4xZyCVTGFvyMEZNG3f1uDNyHGxDIAQ
+	 0Af1xVVjztaOV4glAFVs718oW+CASq77zSJ+J/ZqvQhR8l6Q0VOgBCaCzTDr9tk9Ey9nU
+	 K53pq4yYDZR/B1/7cx3ordM1kNJezox37EOkH8vqd9kFbACwvYc4VhOB5eUf0jTwiefij
+	 c+5qVvGwRfXNMnhwb8oAu3+D9Y6f0OXSOelaAbo2bvttI0MDHpPZtMI0ZpILxw1oJ6M4q
+	 BjrIQcFH5qI8iKg+GgF5KvMDx5GpfA4nfSAqXvkgDSNOmyrqN8dOKKiXWFspiey5qvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=PP44LY6i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.39
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011039.outbound.protection.outlook.com [52.103.43.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841F2606A31D;
-	Sun, 13 Dec 2026 06:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975D2606A31D
+	for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 06:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975D2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSGxd2VS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFA91F00936;
-	Sun, 13 Dec 2026 06:28:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797143306;
-	bh=IOafTA0uZK4HCd/x7IYlmTV6yjFh+DvOTmwuhwO2mhQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FSGxd2VSbuVRfzlDUfmwKya6y8TwfVGJZVp1vNbUP2SI91EkV2dN3hknEmenW5UIq
-	 dQiLnd00DuX5L5v1fn9t4KSq0Aw9azFz6E/+bvtaXSDs/ZRyzZUgA4Rbn6vSlfVZUF
-	 FuBmP8PnZb1KEhmfLHNXhbd3p29bJoquuNZnSjGD6uyWYkHKFeFrj0f9DPoLKO5E75
-	 nskSSt12Vipx5t33UvYwu5ugZm67Ijaa25raFNMr4bWUf16aMDKtHpimsyYk7U6rXt
-	 LSjbC7giBGwPMEl/7wrNMPrAkWOf8rjNxePkOBFe3JfmYLEAR7QlKX054YUEehDH4i
-	 MZZ08na95udYw==
-Subject: Re: [PATCH net] net: amd-xgbe: wire up MII ioctl support via phylib
-From: netdev-bot+sashiko@kernel.org
-To: SarathBabuNaidu.Gaddam@amd.com
-Cc: netdev@vger.kernel.org, pabeni@redhat.com, kuba@kernel.org,
- edumazet@kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
- linux-kernel@vger.kernel.org, prashanthkumar.k.r@amd.com, Ajit.Kumar@amd.com
-Date: Sun, 13 Dec 2026 06:28:25 +0000
-Message-ID: <179714330535.3136.12470243961294997295@kernel.org>
-In-Reply-To: <20261209054927.969649-1-SarathBabuNaidu.Gaddam@amd.com>
-References: <20261209054927.969649-1-SarathBabuNaidu.Gaddam@amd.com>
-X-sashiko-severity: High
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=PP44LY6i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AOfR0H+BuydPit3s6pQUX2R3LM9LCV6gvZCelEiF0N9dd1dHHaIOLJNYo2E8FsyDX/UvnWRtwh2kRHfXcv2L/Ppj7uoB9ETLpHLq1sjQ2d0x01UQ554g802OoKFxStJh7RI0wLkQVnLryCef583rtY9hRHlkpvPb+9QmxwoMMKL9avKH1iW7rqDQ1ZgeG6hb4E9pqxYtRKV6cCxstf3ZtS/X+/tH+6EF+cF7Ze2o8ZMmmS0PnZ6ecjQ7HZIrT00/ZXLtZMTYzLSstTOs0g1gr4rQ/8AdpWm47LzuV/onah4jRujeJ9cjCF1w10S/z+MnabqevOkQSzrsTNk9rS/dTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sG/pnMADD/EGqe/cVXHX2n9Un/as4WM3uAAAo61j8a0=;
+ b=OvRVbyuX/FXIXzw/AdnrhzFgbeFdg4icQWuPU9YqQ6C6qSkFwbUYYLLYHTiJvmxOaIduaTqfupyO+yqiYuz19H5Q6qRdTjRGrQjgDVvUQdW2+3A4iuwCh9uRH9Zb/Tp5K3eKM1amRifNafd85zvf1MT8957biG+iEk3MD5Czg7QC2HvkRb5xu5tFAmxuuOySxDlrF+3ygJ9w14QJvDL8qJrNl7scPliXDLTQ6ltL3eWuJQUH5lW46pa/oGixUYxhseoiW6Jl4HyAJG/EHMKHctVtMvlS7S/5tyZ+xrgfeEde2U5O3XYDxvVyPHyUr0Dv+PRYwoT3CrmXsy2T7cn34g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sG/pnMADD/EGqe/cVXHX2n9Un/as4WM3uAAAo61j8a0=;
+ b=PP44LY6irvujy6DhYR0BnGhfLwjpeF9g5J0CBvRDAfzrjYy1zRYCaG7W0f2r3h1wmQXSYpvutZe/Ns13OjAhX3i3aZiJLo0M93ap/1GG5UlqX+4vDcXCXIN7U/Bu/we/qEJY8bgBDLiTij3kXcYg+JE5HNTyUMvGG+tuhVhY1zTJjTo4AVx8jdxREjgf1pxNOz+Ktg5Jxl+5VC9ZxaNgyreOKNC2FfEi8HUroGOZWgTzK93LUEGa8mEclPR9reue/mfTCbjbPlmP7RBHj6+24wNszoHn4CUAYWr0T+VNo+3RkkQR1ZzIScETF3XvdMYyrSm9p3OOejz+Q5OjHQbO5Q==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TY1PR01MB10739.jpnprd01.prod.outlook.com (2603:1096:400:323::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Sun, 13 Dec
+ 2026 06:33:21 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.005; Sun, 13 Dec 2026
+ 06:33:21 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?[PATCH_net_v2]_virtio=5Fnet:_fix_teardown_and_queu?=
+	=?us-ascii?Q?e_access_after_a_failed_restore?=
+Message-ID:
+ <OS3PR01MB10251117FA7F17F9A35C844D4E7512@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+	"Jason Wang" <jasowangio@gmail.com>
+Cc: "Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, 
+	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	<netdev@vger.kernel.org>, <virtualization@lists.linux.dev>
+Date: Sun, 13 Dec 2026 06:33:16 +0000
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0008.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:9::9)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <7841fd89-eed3-456b-bcc5-ce9a9e1a2123@milk.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,278 +95,401 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY1PR01MB10739:EE_
+X-MS-Office365-Filtering-Correlation-Id: aebb5482-4858-4e62-b52f-08df58e2fb0e
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|41001999006|6090799003|12121999013|22091999003|25031999004|24121999003|5062599005|5072599009|15080799012|23021999003|51005399006|25010399006|55001999006|24021099003|19110799012|8060799015|440099028|4302099013|3412199025|1602099012|12091999003|40105399003|10035399007;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?YkFRRjh1WVpNTkJMWnNKTmdQcjRVeDhYbklSckZSM1ZHcDY0clNaSWxIeU1M?=
+ =?utf-8?B?Z1hkanRlaGZnbTYrM25DaEZNZVFVZ3BHdndKYmlrclJtRTk2MStOUURUVllM?=
+ =?utf-8?B?bUh5RUNhaTVSdFFJY2QreVRybGZDZVFIRlNpVjZEZUlTanJsdnV4bW51QjhE?=
+ =?utf-8?B?Y2V6VndVaDNUaFByL2ZaSXhRRnF6QnBVT1ZCOXZmMm1MSnlzUjZiU0x0MjE4?=
+ =?utf-8?B?M2ZDR092UFozY25xdTMzR1NMeG80UlBkcnNrRk9lK0ZVekJ5NGFRb2VVS1hG?=
+ =?utf-8?B?UUU4Wm4rNjlWOTB4dVB4emZ6VEtaMVcxdytEdnlnRVVOQTFVMXVqYjZNdW1y?=
+ =?utf-8?B?WnlrQVRMN2NVVEVERHhYTmdpK0pTc1B5aDVSUnp6OWpPUHdKNWFqS2NCU1Jw?=
+ =?utf-8?B?NFpHbHRMUDdRd0x5Y2JUVXM5RFRMalhKdU5sZ2ZRTlFXcVMxZ09QdStpT1hs?=
+ =?utf-8?B?VFlpb1l0L0RHWEh2MUVzQi9jMjV6UlZGSHYrVDlzZGF6am8wYS9BblFRWWJp?=
+ =?utf-8?B?NjQ1QlU5aE9kY3NRMEpITHExTWFuTzVySkpSUEJLOXo1MDZCTW0vckgvZzVC?=
+ =?utf-8?B?NFU0V0ppRWdSdy9nMEJXNHZCdk03MWFFdi8rK1JheFNiSkIya3dHcmk3cEs3?=
+ =?utf-8?B?aE5YQ1hndE1jV2dpdjh6VEZjRFoybXVqYm9XQTlydHAzdzQrYVFCM2hCdEIy?=
+ =?utf-8?B?NURHeGgyUk1QWXJDRi9wTVROUmhMM2RPMzR1UGhOMGhrWlhRY1JqOWRFUm0w?=
+ =?utf-8?B?WEdpQi96YjJkTzhtRkRYS1gvM3IxdnFPMmhTMGZhakV6RFh5aml0UTNqeVhH?=
+ =?utf-8?B?MHRscFloR05vZTlGYi91bjBRYUlnQU4wd0tCWG5XSktGbUFKdWV2bEN6OEoy?=
+ =?utf-8?B?aWhhcHIrdU9POUxNd1pGVzRsRk1WeFdSUjM2NnpaSk1kL1dtRTE2Q1BENi9w?=
+ =?utf-8?B?UisxdHVwdDZMMUZ5TDYwMktCNGU5OElHazJNWEIxa0tWMDAvaE1jemVFb0FR?=
+ =?utf-8?B?SVZCYUFtNEpUY1N4ME84YlFOR1FDeWJuVW8rbmovVFhiRUQrcEVvaDF0N21h?=
+ =?utf-8?B?cnk4TlArVmFhRHdqdG9abDdMOUYvcHBGUmYzZHovenl1cmQ0VElyNFd3Mlg1?=
+ =?utf-8?B?S3F6alprcEVBV1dSSUQrNDA1Zy9OMm9xbzZvTy9SWXBMdjNTTktacXNFdHVX?=
+ =?utf-8?B?UnYrazVCNU1KY3VvRTJhOXAraTJYTUMrVUs2TlB2YmI0NmM1OGQ4dWJCaFhC?=
+ =?utf-8?B?eEVSVE96TWhybWJhUDNmY25pY1ZvWitlaTVLcTYvTUQ4dFI0RG0vbDJIa212?=
+ =?utf-8?B?NXVyazduT3Axc0ZtU0I0cENrM2ZoUVovZjA1U2lLYmFnQkx0d3BxS3lITG9m?=
+ =?utf-8?B?UGlETy9ielhZQjZ0UCtUUWhQM0NKYyszemlFOEpUNlpVTjA2VXJUbVRWSnll?=
+ =?utf-8?B?b1ovQmxFRGcyNVBUcmlaVzNlakVOMFl1ZWo5MjNuRy9Jc0NWb2NwRTFBaDBC?=
+ =?utf-8?B?WjNWMFF0NXR0VDRrZTBBVlVJdlFTbHVkRHFlODFTRUowaTVia0lXajRpcW1F?=
+ =?utf-8?B?K0R2ajJGbjhkV2xlbmdyUENBa2l2ZW5sK3VnL3lUWklHVmhJOVZ6TCtCZVR2?=
+ =?utf-8?B?bzVVQ0p0ZFFZMEpuT0UwNVZZZHQ3QUtZdjBqRUNOUjF4YzU4QkxnODlyQ2xM?=
+ =?utf-8?Q?JjMAIFVofM1olTRjz7nb?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cjhRdUFlK0dHcHNrMTNnMldvS2JyTERXVld1T01ZeEtiQk5PMGFyNXNXZkIw?=
+ =?utf-8?B?U201Z0NIZ2lBdURuOXc5YUNDbnNXbG5zdk5qWldQSTNtaWF1Vk4yT2hiRkxq?=
+ =?utf-8?B?OWwzd25IRGNZbTlGSnZ4SkVYU1JvWFpDRldBcFZaNUlXQ0dMNkpaV2JNZ3dB?=
+ =?utf-8?B?YzFkdytHYi8wdldzd0RQRUJiMjFnRldRT1QreDJHU2Z2dzYzRldsQldCZUVB?=
+ =?utf-8?B?R3Uyd0NLR2ozUGFVQmk2SGpPOWI2K2lYMDFhVjRwalJXVWZKZE1ONG9ISUFC?=
+ =?utf-8?B?UDNvNHdUN3FMV2RqVWFFNXlYaEpzSVl2bW16VjhsRkVkUXhGMk5aUStrOGJa?=
+ =?utf-8?B?MXl5dzlsYUlibktpL2NGRUdHeWFpaWdXUXBCMzhIdHlJUmxRZ1FTM0NxTnBW?=
+ =?utf-8?B?UUJ3S2Z0MldLRHNwRDJ6ekZCbDg4eHRFYzdZN0FCNGhzUytjVm83Z1ByRTBl?=
+ =?utf-8?B?eklRazQ2cnRRVy9pSFJhSXd0VEtZd3ZyT1hRd1RvRzVTczMxRENIakpNWWRJ?=
+ =?utf-8?B?Rm9NNDVJdWJTUzBOODVyREtOaEVVY3RBQjluM2VUUjA2QmxEdThBYm1yR01L?=
+ =?utf-8?B?RXJTUk9RamE2WjVqZ0FzZk94bklpN1g0T09xN0c3cFJQUTBxbkFVeEg0WVFM?=
+ =?utf-8?B?ZDd6RCtON011TG9HNU9zNHpJRStPTThsWFJVZzZaaExaZm52bVJCOGVXNmk1?=
+ =?utf-8?B?ci80eFZZNnZueDFoelJJNk1FSVhNLzV1aWVvOWd3Q2hVWkZyNWIxM1p3eGxv?=
+ =?utf-8?B?b3BaeXdyb2tmeDBvMUEwK1NyRGJNeG8vQ1puVitQTFZVQTJwTUtrd1YxTkFq?=
+ =?utf-8?B?bFB3enp2NGxCdnRncG1ZRUp5QnRYKzZSQnN4T3F1ZVNHQ0p3eUYxQ1FBYnpG?=
+ =?utf-8?B?ZFlCWTVtQmJ0Z3FBREp4eEJMWXp6Wnp3emdYNDZuVCsxa3ZUMGV4S0ZYRE1X?=
+ =?utf-8?B?V0hwbDloZ0IxcVlISXJPUDVnaW1qMDB2Q2FXTVI3b2dMa1hBOWVFVFhRdFlN?=
+ =?utf-8?B?WkFidUFjTHdRek1ZZG80Yyt5ZFVhUTZDdDJPUURPRHEyV3R6RGMzOW4zdUlq?=
+ =?utf-8?B?TitkMU1aWFVsWklPVTRWdzhGc296UE1tc2RvRUxOYm9GbUpnRGpNTVRsek84?=
+ =?utf-8?B?Ung4NnpYRnQ4VUNMMmZsamZmdklMNEpPYU5MbkJESU9Cem4zSDFlUjVYUjJ3?=
+ =?utf-8?B?TDBlb01ReUgwTFliSzBodjN3ZVU1S1YyeGFOQVFXenEyQjNaQzBKaGNjd3hT?=
+ =?utf-8?B?YmRiQlcySUJjZTNCL2lrMEpOV1lLTVJzV3IySUIyTk9ZYXJxQjFrelBZYzhr?=
+ =?utf-8?B?a09IOGUzNmJjcndid2N3emMwMWpyK2RZNmJIekIxQ2xpS0hqaUREYXcvZVNS?=
+ =?utf-8?B?bkNnWjlzNW85M0xVakJGWmRxdWQzamVKQjJpZXZFVUM0NmVnM1FaVWhjMmhu?=
+ =?utf-8?B?VjgzY21GZDM0ODlOcVZ5cVFFM3VjaDY0d1h3Wm55U0JOaGM0UHE5cUp1QlZO?=
+ =?utf-8?B?V096dUEvWjJ0Q2lGcHQzKzlPOUVXQ0dxeEJpd0JaUEJBbk1iT3BsZk50RkdB?=
+ =?utf-8?B?SzNwaXZBbEd1eGFnbU9ZWmNUdTZXc2JnTTBYVHhXV2RuMDJyTDQ0Mks5NFNJ?=
+ =?utf-8?B?T21yck9WNFZ6SmJINmZyczM5TTd2QnZaTm5UZjV0VnJ0Wkx5SG1zT2FST3BJ?=
+ =?utf-8?B?aEpGNS9DWGhDTm9iYTJLQVlNU1NwdU4xSHhrZUVYR2Rwc1U5cW10M2lnaktM?=
+ =?utf-8?B?VGdjemNnYTFqU0JkNnh5M3VwWTFTU2lLdUJkaGFwd1llaVBOQ2VxeTRmY0w4?=
+ =?utf-8?B?WFcrL3c2QnFGYVg5bklSS21EcDdUYWQzNC9kOGxNNFVUbUljdTRHazh2elN4?=
+ =?utf-8?B?L0xuQkFRN0RvUzNZZytHM0N2Qi9YOUE0TWdpTzVYRUQ4TXc9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: aebb5482-4858-4e62-b52f-08df58e2fb0e
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 06:33:21.1019
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY1PR01MB10739
+
+If restore fails, the netdev stays registered, but freeze has already
+freed the queue arrays and removed the CPU hotplug instances. Reading
+/proc/net/dev then reads the freed rq/sq, and unbinding the driver
+removes the hotplug instances again and oopses.
+
+The netdev is only detached in virtnet_freeze_down(), so treat a
+detached netdev as already torn down in freeze, remove and close.
+remove still resets the device. Hold RTNL from the running check
+through detach in freeze, and through attach in restore, so close
+never sees a detached netdev after virtnet_open() has enabled NAPI.
+
+If the netdev is brought down while detached, attach does not wake
+the TX queues that detach stopped. With TX NAPI off, nothing wakes
+them after a later open. Start them in restore when the netdev is
+down.
+
+Clear rq, sq and ctrl when freed, and check them in the callbacks a
+detached netdev can still get. Refuse XDP TX and XSK wakeup while
+detached, and read their queues only after the presence check.
+
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support =
+S4")
+Fixes: 8017c279196a ("net/virtio-net: Convert to hotplug state machine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
+---
+v2:
+- Take RTNL around close/detach and open/attach. Without it, a close
+  between open and attach in restore could skip the teardown. (Sashiko)
+- Start the TX queues on restore if the netdev is down. With
+  napi_tx=3D0 they stayed stopped after fail, down, restore, up. Ping
+  works now (2/2), v1 got 0/2. (Sashiko)
+- Read the queues only after the presence check in XDP TX and XSK
+  wakeup. (Sashiko)
+- XDP detach while frozen still leaves stale XDP state. Same thing
+  after a normal restore: the new rqs have no prog, so
+  virtnet_xdp_set() returns early. Left for XDP across hibernation.
+
+v1: https://lore.kernel.org/all/OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3=
+PR01MB10251.jpnprd01.prod.outlook.com/
+
+Found this while looking at the virtio_console fix for the same
+failure:
+https://lore.kernel.org/all/20261211042721.28865-1-physicalmtea@gmail.com/
+
+Tested with failslab in a hibernation test cycle (pm_test=3Ddevices),
+QEMU virtio-net-pci, KASAN. After a failed restore: stats reads, link
+up/down, unbind, a second cycle. No warnings.
+
+Not covered: readers racing with freeze, XDP/XSK across hibernation.
+
+ drivers/net/virtio_net.c | 87 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 71 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..e1f2ddb4f110 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -1504,11 +1504,24 @@ static void xsk_wakeup(struct napi_struct *napi, st=
+ruct virtqueue *vq)
+ 	local_bh_enable();
+ }
+=20
++static bool virtnet_present(struct net_device *dev)
++{
++	if (!netif_device_present(dev))
++		return false;
++
++	/* For lockless readers of the queues. Pairs with
++	 * netif_device_attach() in virtnet_restore_up(): the queues are
++	 * set up before the device is marked present.
++	 */
++	smp_rmb();
++	return true;
++}
++
+ static int virtnet_xsk_wakeup(struct net_device *dev, u32 qid, u32 flag)
+ {
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+=20
+-	if (!netif_running(dev))
++	if (!netif_running(dev) || !virtnet_present(dev))
+ 		return -ENETDOWN;
+=20
+ 	if (qid >=3D vi->curr_queue_pairs)
+@@ -1630,7 +1643,7 @@ static int virtnet_xdp_xmit(struct net_device *dev,
+ {
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+ 	struct virtnet_sq_free_stats stats =3D {0};
+-	struct receive_queue *rq =3D vi->rq;
++	struct receive_queue *rq;
+ 	struct bpf_prog *xdp_prog;
+ 	struct send_queue *sq;
+ 	int nxmit =3D 0;
+@@ -1638,6 +1651,11 @@ static int virtnet_xdp_xmit(struct net_device *dev,
+ 	int ret;
+ 	int i;
+=20
++	if (!virtnet_present(dev))
++		return -ENXIO;
++
++	rq =3D vi->rq;
++
+ 	/* Only allow ndo_xdp_xmit if XDP is loaded on dev, as this
+ 	 * indicate XDP resources have been successfully allocated.
+ 	 */
+@@ -3616,6 +3634,9 @@ static bool virtnet_send_command_reply(struct virtnet=
+_info *vi, u8 class, u8 cmd
+ 	/* Caller should know better */
+ 	BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
+=20
++	if (!vi->ctrl)
++		return false;
++
+ 	mutex_lock(&vi->cvq_lock);
+ 	vi->ctrl->status =3D ~0;
+ 	vi->ctrl->hdr.class =3D class;
+@@ -3721,7 +3742,7 @@ static void virtnet_stats(struct net_device *dev,
+ 	unsigned int start;
+ 	int i;
+=20
+-	for (i =3D 0; i < vi->max_queue_pairs; i++) {
++	for (i =3D 0; vi->rq && i < vi->max_queue_pairs; i++) {
+ 		u64 tpackets, tbytes, terrors, rpackets, rbytes, rdrops;
+ 		struct receive_queue *rq =3D &vi->rq[i];
+ 		struct send_queue *sq =3D &vi->sq[i];
+@@ -3855,6 +3876,9 @@ static int virtnet_close(struct net_device *dev)
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+ 	int i;
+=20
++	if (!netif_device_present(dev))
++		return 0;
++
+ 	/* Prevent the config change callback from changing carrier
+ 	 * after close
+ 	 */
+@@ -5685,26 +5709,30 @@ static void virtnet_get_queue_stats_rx(struct net_d=
+evice *dev, int i,
+ 				       struct netdev_queue_stats_rx *stats)
+ {
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+-	struct receive_queue *rq =3D &vi->rq[i];
+ 	struct virtnet_stats_ctx ctx =3D {0};
+=20
++	if (!vi->rq)
++		return;
++
+ 	virtnet_stats_ctx_init(vi, &ctx, (void *)stats, true);
+=20
+ 	virtnet_get_hw_stats(vi, &ctx, i * 2);
+-	virtnet_fill_stats(vi, i * 2, &ctx, (void *)&rq->stats, true, 0);
++	virtnet_fill_stats(vi, i * 2, &ctx, (void *)&vi->rq[i].stats, true, 0);
+ }
+=20
+ static void virtnet_get_queue_stats_tx(struct net_device *dev, int i,
+ 				       struct netdev_queue_stats_tx *stats)
+ {
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+-	struct send_queue *sq =3D &vi->sq[i];
+ 	struct virtnet_stats_ctx ctx =3D {0};
+=20
++	if (!vi->sq)
++		return;
++
+ 	virtnet_stats_ctx_init(vi, &ctx, (void *)stats, true);
+=20
+ 	virtnet_get_hw_stats(vi, &ctx, i * 2 + 1);
+-	virtnet_fill_stats(vi, i * 2 + 1, &ctx, (void *)&sq->stats, true, 0);
++	virtnet_fill_stats(vi, i * 2 + 1, &ctx, (void *)&vi->sq[i].stats, true, 0=
+);
+ }
+=20
+ static void virtnet_get_base_stats(struct net_device *dev,
+@@ -5785,15 +5813,14 @@ static void virtnet_freeze_down(struct virtio_devic=
+e *vdev)
+ 	flush_work(&vi->config_work);
+ 	disable_rx_mode_work(vi);
+=20
+-	if (netif_running(vi->dev)) {
+-		rtnl_lock();
++	rtnl_lock();
++	if (netif_running(vi->dev))
+ 		virtnet_close(vi->dev);
+-		rtnl_unlock();
+-	}
+=20
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_detach(vi->dev);
+ 	netif_tx_unlock_bh(vi->dev);
++	rtnl_unlock();
+ }
+=20
+ static int init_vqs(struct virtnet_info *vi);
+@@ -5813,17 +5840,24 @@ static int virtnet_restore_up(struct virtio_device =
+*vdev)
+=20
+ 	virtio_device_ready(vdev);
+=20
++	rtnl_lock();
+ 	if (netif_running(vi->dev)) {
+-		rtnl_lock();
+ 		err =3D virtnet_open(vi->dev);
+-		rtnl_unlock();
+-		if (err)
++		if (err) {
++			rtnl_unlock();
+ 			goto err_destroy_pools;
++		}
++	} else {
++		/* The device may have been closed while detached, leaving the
++		 * queues stopped by detach. Attach only wakes a running device.
++		 */
++		netif_tx_start_all_queues(vi->dev);
+ 	}
+=20
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+ 	netif_tx_unlock_bh(vi->dev);
++	rtnl_unlock();
+=20
+ 	enable_rx_mode_work(vi);
+ 	return 0;
+@@ -6188,10 +6222,16 @@ static int virtnet_xdp_set(struct net_device *dev, =
+struct bpf_prog *prog,
+=20
+ static int virtnet_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+ {
++	struct virtnet_info *vi =3D netdev_priv(dev);
++
+ 	switch (xdp->command) {
+ 	case XDP_SETUP_PROG:
++		if (!vi->rq)
++			return xdp->prog ? -ENODEV : 0;
+ 		return virtnet_xdp_set(dev, xdp->prog, xdp->extack);
+ 	case XDP_SETUP_XSK_POOL:
++		if (!vi->rq)
++			return xdp->xsk.pool ? -ENODEV : 0;
+ 		return virtnet_xsk_pool_setup(dev, xdp);
+ 	default:
+ 		return -EINVAL;
+@@ -6384,6 +6424,9 @@ static void virtnet_free_queues(struct virtnet_info *=
+vi)
+ 	kfree(vi->rq);
+ 	kfree(vi->sq);
+ 	kfree(vi->ctrl);
++	vi->rq =3D NULL;
++	vi->sq =3D NULL;
++	vi->ctrl =3D NULL;
+ }
+=20
+ static void _free_receive_bufs(struct virtnet_info *vi)
+@@ -6604,8 +6647,10 @@ static int virtnet_alloc_queues(struct virtnet_info =
+*vi)
+=20
+ err_rq:
+ 	kfree(vi->sq);
++	vi->sq =3D NULL;
+ err_sq:
+ 	kfree(vi->ctrl);
++	vi->ctrl =3D NULL;
+ err_ctrl:
+ 	return -ENOMEM;
+ }
+@@ -6646,6 +6691,8 @@ static ssize_t mergeable_rx_buffer_size_show(struct n=
+etdev_rx_queue *queue,
+ 	struct ewma_pkt_len *avg;
+=20
+ 	BUG_ON(queue_index >=3D vi->max_queue_pairs);
++	if (!vi->rq)
++		return -ENODEV;
+ 	avg =3D &vi->rq[queue_index].mrg_avg_pkt_len;
+ 	return sprintf(buf, "%u\n",
+ 		       get_mergeable_buf_len(&vi->rq[queue_index], avg,
+@@ -7233,8 +7280,10 @@ static void remove_vq_common(struct virtnet_info *vi=
+)
+ static void virtnet_remove(struct virtio_device *vdev)
+ {
+ 	struct virtnet_info *vi =3D vdev->priv;
++	bool frozen =3D !netif_device_present(vi->dev);
+=20
+-	virtnet_cpu_notif_remove(vi);
++	if (!frozen)
++		virtnet_cpu_notif_remove(vi);
+=20
+ 	/* Make sure no work handler is accessing the device. */
+ 	flush_work(&vi->config_work);
+@@ -7246,7 +7295,10 @@ static void virtnet_remove(struct virtio_device *vde=
+v)
+=20
+ 	net_failover_destroy(vi->failover);
+=20
+-	remove_vq_common(vi);
++	if (frozen)
++		virtio_reset_device(vdev);
++	else
++		remove_vq_common(vi);
+=20
+ 	free_netdev(vi->dev);
+ }
+@@ -7255,6 +7307,9 @@ static __maybe_unused int virtnet_freeze(struct virti=
+o_device *vdev)
+ {
+ 	struct virtnet_info *vi =3D vdev->priv;
+=20
++	if (!netif_device_present(vi->dev))
++		return 0;
++
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
+ 	remove_vq_common(vi);
+
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+--=20
+2.56.1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 4
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new `.ndo_eth_ioctl = phy_do_ioctl_running` hook
-  (drivers/net/ethernet/amd/xgbe/xgbe-drv.c:2056) lets userspace use…
-- [Medium] The patch also sends SIOCSMIIREG to phy_mii_ioctl().
-- [Low] With SIOCSMIIREG, phy_mii_ioctl() writes
-  phydev->autoneg/speed/duplex/advertising without phydev->lock and may…
-- [Low] phy_mii_ioctl() passes the user-supplied phy_id (any address
-  below PHY_MAX_ADDR) straight to mdiobus_read/mdiobus_write (and the…
-- [Low] On SFP ports, the xgbe mii_bus C22 accessors ignore the `addr`
-  argument.
-- [Low] In CL22 mode, xgbe_set_ext_mii_mode() (xgbe-dev.c) sets Clause-22
-  framing in MAC_MDIOCL22R only for the configured port (`reg_val |= (1…
-
---
-
-net: amd-xgbe: wire up MII ioctl support via phylib
-
-This commit sets ndo_eth_ioctl in xgbe_netdev_ops to
-phy_do_ioctl_running(). The standard MII ioctls (SIOCGMIIPHY, SIOCGMIIREG,
-SIOCSMIIREG) then go to the external PHY that phy_attach_direct()
-attached. Interfaces without a phylib PHY now return -ENODEV instead of
--EOPNOTSUPP.
-
-> diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> index 2d6d00e3689ba..281ab5be2c767 100644
-> --- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> +++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
-> @@ -2053,6 +2053,7 @@ static const struct net_device_ops xgbe_netdev_ops = {
->  	.ndo_fix_features	= xgbe_fix_features,
->  	.ndo_set_features	= xgbe_set_features,
->  	.ndo_features_check	= xgbe_features_check,
-> +	.ndo_eth_ioctl		= phy_do_ioctl_running,
-
-[Severity: High]
-Is netdev->phydev stable for the duration of this ioctl on SFP ports?
-
-The ioctl path holds only RTNL. phy_do_ioctl() loads dev->phydev twice
-and takes no reference:
-
-drivers/net/phy/phy.c:phy_do_ioctl() {
-	if (!dev->phydev)
-		return -ENODEV;
-
-	return phy_mii_ioctl(dev->phydev, ifr, cmd);
-}
-
-On SFP ports, xgbe frees the external phy_device at runtime from the
-service workqueue, which does not take RTNL:
-
-xgbe_service()
-  pdata->phy_if.phy_status()
-    xgbe_phy_link_status()
-      xgbe_phy_sfp_detect()
-        xgbe_phy_sfp_mod_absent()
-          xgbe_phy_free_phy_device()
-
-drivers/net/ethernet/amd/xgbe/xgbe-phy-v2.c:xgbe_phy_free_phy_device() {
-	...
-	if (phy_data->phydev) {
-		phy_detach(phy_data->phydev);
-		phy_device_remove(phy_data->phydev);
-		phy_device_free(phy_data->phydev);
-		phy_data->phydev = NULL;
-	}
-}
-
-This runs on every poll in three cases:
-
-- the module is absent
-- any EEPROM read fails ("Treat any error as if there isn't an SFP
-  plugged in")
-- the EEPROM contents change
-
-The only lock held there is xgbe_phy_comm_lock. The ioctl path takes that
-lock only briefly, inside each mii_bus access.
-
-If phy_detach() clears netdev->phydev between the two loads, can
-phy_mii_ioctl() be called with a NULL phydev?
-
-If the free happens after the check, wouldn't phy_mii_ioctl() read
-phydev->mdio.bus and phydev->mdio.addr from freed memory?
-
-The SIOCSMIIREG path looks like the widest window:
-
-	mdiobus_write(phydev->mdio.bus, prtad, devad, val);
-
-	if (prtad == phydev->mdio.addr &&
-	    devad == MII_BMCR &&
-	    val & BMCR_RESET)
-		return phy_init_hw(phydev);
-
-	if (change_autoneg)
-		return phy_start_aneg(phydev);
-
-Once mdiobus_write() drops the comm lock, the worker can free the phydev.
-phy_start_aneg() would then call mutex_lock(&phydev->lock) on freed
-memory.
-
-phy_init_hw() also polls for reset completion with many separate
-phy_read() calls. Each of those calls drops the comm lock.
-
-The same worker also creates the PHY and publishes it in netdev->phydev,
-again without RTNL:
-
-xgbe_phy_config_aneg()
-  xgbe_phy_an_config()
-    xgbe_phy_find_phy_device()
-      phy_attach_direct()
-
-The commit message says:
-
-  No new driver state is needed.
-
-As far as I can tell, phy_do_ioctl_running() is only safe when RTNL
-serializes phydev attach and detach, for example when they happen only in
-ndo_open and ndo_stop. Does xgbe's SFP hot-plug handling meet that
-condition?
-
-[Severity: Medium]
-This also sends SIOCSMIIREG to phy_mii_ioctl(), whose kernel-doc says:
-
- * Note that this function is currently incompatible with the
- * PHYCONTROL layer.  It changes registers without regard to
- * current state.  Use at own risk.
-
-Some SIOCSMIIREG writes go to MII_BMCR, MII_ADVERTISE or MII_CTRL1000 at
-the PHY's own address. For those, phy_mii_ioctl() updates
-phydev->autoneg, speed, duplex and advertising. It then calls
-phy_start_aneg(), or phy_init_hw() when BMCR_RESET is set.
-
-amd-xgbe keeps its real settings in pdata->phy. xgbe_phy_an_config()
-copies them into phydev and never reads phydev back:
-
-	phy_data->phydev->autoneg = pdata->phy.autoneg;
-	linkmode_and(phy_data->phydev->advertising,
-		     phy_data->phydev->supported,
-		     lks->link_modes.advertising);
-
-How do the two stay consistent after a user write? For example, a
-forced-speed BMCR write sets phydev->autoneg to AUTONEG_DISABLE.
-pdata->phy.autoneg stays AUTONEG_ENABLE.
-
-xgbe_phy_link_status() would then keep reporting link down even though
-the PHY has link:
-
-		if ((pdata->phy.autoneg == AUTONEG_ENABLE) &&
-		    !phy_aneg_done(phy_data->phydev))
-			return 0;
-
-ethtool would keep showing the old settings. The next
-xgbe_phy_config_aneg() would silently revert the change. That can come
-from xgbe_check_link_timeout(), an_restart or ethtool.
-
-A BMCR_RESET write runs phy_init_hw(). That does not re-apply the SFP PHY
-quirks, which xgbe_phy_external_phy_quirks() applies only once, from
-xgbe_phy_find_phy_device(). Could the SGMII-to-copper programming on
-those modules be lost?
-
-The commit message advertises SIOCSMIIREG, but only reads (mii-tool -v)
-were tested. Would it make sense to limit this to SIOCGMIIPHY and
-SIOCGMIIREG, or to document these caveats?
-
-[Severity: Low]
-Is there a lock shared between this ioctl and the xgbe service worker
-for these phydev fields?
-
-phy_mii_ioctl() writes phydev->autoneg, speed, duplex and advertising
-without phydev->lock. phy_init_hw() does not take that lock either.
-
-Meanwhile, the service worker reaches xgbe_phy_link_status(), which calls
-phy_read_status() and phy_aneg_done() without phydev->lock:
-
-		ret = phy_read_status(phy_data->phydev);
-
-xgbe_phy_an_config() writes the same fields holding only pdata->an_mutex,
-and the ioctl never takes that lock.
-
-Could a forced speed or duplex from the ioctl race with
-genphy_read_status() updating the same fields?
-
-Could a PHY soft reset from the ioctl interleave with the worker's status
-reads and give bogus transient link results?
-
-[Severity: Low]
-phy_mii_ioctl() passes the user-supplied phy_id straight to
-mdiobus_read() and mdiobus_write(), and to the C45 variants. It does not
-restrict the address to phydev->mdio.addr.
-
-On MDIO-connected ports, xgbe_phy_mii_write_c22() forwards that address
-unchanged:
-
-	else if (phy_data->conn_type & XGBE_CONN_TYPE_MDIO)
-		ret = xgbe_phy_mdio_mii_write_c22(pdata, addr, reg, val);
-
-The comment in xgbe_phy_get_comm_ownership() says the bus is shared:
-
-	/* The I2C and MDIO/GPIO bus is multiplexed between multiple devices,
-
-dev_ioctl() requires only ns_capable(net->user_ns, CAP_NET_ADMIN) for
-these ioctls.
-
-Can an admin in a netns that owns one xgbe port now read and write PHYs
-of sibling ports on the same bus, including ports in another netns? One
-example would be setting BMCR_PDOWN on another port's PHY.
-
-Any driver on a shared MDIO bus gets this behavior from phy_mii_ioctl(),
-but this patch is what exposes it on xgbe.
-
-[Severity: Low]
-On SFP ports, the C22 mii_bus accessors ignore the addr argument.
-xgbe_phy_i2c_mii_read() and xgbe_phy_i2c_mii_write() always target the
-fixed SFP PHY address:
-
-	ret = xgbe_phy_i2c_write(pdata, XGBE_SFP_PHY_ADDRESS,
-				 mii_data, sizeof(mii_data));
-
-All 32 MDIO addresses therefore alias the same physical PHY.
-
-phy_mii_ioctl() only updates the phydev state and runs the phy_init_hw()
-or phy_start_aneg() follow-ups when this matches:
-
-		if (prtad == phydev->mdio.addr) {
-
-Would a SIOCSMIIREG with any other phy_id still reset or reconfigure the
-real SFP PHY and skip all of that bookkeeping?
-
-Tools that scan addresses would also see the same PHY at every address.
-
-[Severity: Low]
-In CL22 mode, xgbe_set_ext_mii_mode() enables Clause-22 framing only for
-the configured port:
-
-	case XGBE_MDIO_MODE_CL22:
-		if (port > XGMAC_MAX_C22_PORT)
-			return -EINVAL;
-		reg_val |= (1 << port);
-
-xgbe_phy_mdio_mii_read_c22() checks only the global mode before using the
-user-supplied addr:
-
-	if (phy_data->phydev_mode != XGBE_MDIO_MODE_CL22)
-		return -EOPNOTSUPP;
-
-	return pdata->hw_if.read_ext_mii_regs_c22(pdata, addr, reg);
-
-xgbe_create_mdio_sca_c22() then builds the SCA with only RA and PA set.
-
-Suppose the controller uses Clause-45 framing for ports whose
-MAC_MDIOCL22R bit is clear. Would a C22 SIOCGMIIREG or SIOCSMIIREG to
-another phy_id then go out as a C45 frame to MMD 0?
-
-If so, a read would return data from a different register space and
-report it as a successful C22 read. A write could land in the C45
-register space of whatever device sits at that address.
-
-The code does not confirm how the hardware frames these transactions, so
-this one may not happen in practice.
-
->  	.ndo_hwtstamp_get	= xgbe_get_hwtstamp_settings,
->  	.ndo_hwtstamp_set	= xgbe_set_hwtstamp_settings,
->  };
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209054927.969649-1-SarathBabuNaidu.Gaddam%40amd.com
