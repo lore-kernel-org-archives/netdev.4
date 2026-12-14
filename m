@@ -1,153 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.123
-ARC-Seal: i=4; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797248280;
-	b=5dk6uLybTrhpqr5ClXRHcXtzn0N5RtSOSrNuUDxz6qXmWCOCdDnWSMupTynXi5Mgbhqk
-	 I51qesidBPwtFsPsIJN808r9l1CFROwHaHhNPENCilgfgp+z+lujX2l9VKPfh/l6U0cbb
-	 J+XYE2/jYRG0dM2oYuK2BOTT+dz4zTWMX67827joNlPv/2pZOfY517Uv2ueLgff6yBO23
-	 1CPjrmN1B00HzDfy1bqWgcefnknfOHPVgL/vECx0Xq+AQNPejJMFI69/aLHBdx2LnKXTA
-	 eGfhCuw2q4jzzMm3V7sI5ck15h4mFNSNZo/zdCWZdgRII2VoHJT30k+4tSqCaTYWM6Q==
-ARC-Message-Signature: i=4; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248280;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
-	 Date:Subject:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-CLOUD-SEC-AV-Info:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-CLOUD-SEC-AV-UUID:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xh3y+h6taXa7UxKwj6yGHatQSG1kB2cnHdZ4JfKvC7w=;
-	b=ZuDEDScuXkq/tAj0lqseMldLz2T9zmyO+91z8LfmG2mAPCHC5K53eJbjmdZb5iBCCGSU
-	 QK4g4UuKjuuZDceqEzOCIPcUttydlqYSYBP8UwuwqYa3CIHFiTQRve66NWYqwnEm4lLYc
-	 NIkCAQjjm1a7saHOdQvQPoK79n4wkIhG0qr3fSf8ZWOyVLjDnS2H3jGqZBKmKjnLikFDE
-	 gw66JFv43ieF4BSXuzFC3FQLo1GS24k1xhLR/yN/j673SvhyUDOFJWKAh7nkqufMwBKKc
-	 Uzspg+WZDEA9UPUqC/+6+Ih3nItPORwGHAhJtU9E09ABwe8ZqD/ajDbedR9YnZpq4ow==
-ARC-Authentication-Results: i=4; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=solid-run.com;
-	spf=pass smtp.mailfrom=solid-run.com;
-	dkim=pass header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b="MkrdnLV/";
-	dkim=pass header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b="MkrdnLV/";
-	arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.123
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11021123.outbound.protection.outlook.com [40.107.130.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797248800;
+	b=5kZT/4udE+IRBAwJC2HhHiv0yqPvDiXTDoTCm20rOei9AlOqQU+pq3D0t5F7nOFBoj66
+	 CxCBUAlK8/480IQKb4guftvrF2MKqp5nGK9HTBoU7BQ/y2KMxo42bpwVcu1x/u2y7aUVQ
+	 MpjQS2MUqCVXqLwYhugLLLYPwvfFoV8Tfn4scfGY0kDkquoJOAjGFd4x26U3u47pXyUOl
+	 CgnE8lQ+2kF+PlXoUz3thpS3JNhG4UYkNzwgKVawCNr7IpqK9WWwTLzjXRIDewXN70cIa
+	 /eKSc9zA5zJr0amI2qsvTGEaX5W7UmaJu9+Nalcu2MzQNUHMDSRno7gRcG+tKEZpxJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248800;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
+	b=oqydSZIKeHQQPRtPaanOkXW5z5F8h5OxN7eCMHLmH+IUKdp/Qh6LNL6CU1K+O/2HafzQ
+	 Kj8pirDP5vzEfVFvPqcwtxWj7jfJOX09/NsmrNKGSTSrowZzU0VNIQnAmsYQo9DUJqfdS
+	 qj3T8IVdVAfC340rVCfRb/lmSypxgugBsEknMgF2evjNKr6WVSLn3GKqbYctROKG3LCa9
+	 Gt1b3hpkCHYiPYi7HHidR0nF9b9Laf5wtLC9+2wMkejlASq3hkN2tIjOBLUdrGBbl0gju
+	 qvbZEUkoSmuLGrSsSEQushoNNIHIKxBG6sGVE0DxVWsk1/1YOehDbHsUQMyt9Mj56iw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aGOMgFwi;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rzR+9Wtl;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECBD606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ECBD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=solid-run.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=solid-run.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E655606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:46:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E655606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=MkrdnLV/;
-	dkim=pass (2048-bit key) header.d=solid-run.com header.i=@solid-run.com header.a=rsa-sha256 header.s=selector1 header.b=MkrdnLV/
-ARC-Seal: i=3; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=kdBwBYgMyy2eSTObBFntsD6mZJ4W8+ai9G9A6CciY47VAxqicTDKKzNWOLC4ub2IZV03O7uVcuybzWK383H4fPGZjDBnpNDzryh3rl7a1Gm5abAS8dY+63XOkn2FaHCTVheiEdcCMPEvpGyHTbLVwU7kOmQqc/5kQKD64IG5mTBGE3L8QbkNcJO7U/c2cUteFWFZSOXasvPjsau/tD8ccNTF+0CLmiti/c5bAKGSYiVUYt8uZ/xfYsTgqFzPPXTE/FuRq8H9j82KhyFQqgauEUv2YYvoTH+ExeDa68jwTLSsB/4qzjeBvAQXJgsF5aX5YvWqpmZhA4pzGwLIFpTygA==
-ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xh3y+h6taXa7UxKwj6yGHatQSG1kB2cnHdZ4JfKvC7w=;
- b=GBt0BiTuZcWJTJduseNcalBCHI59Fw6Yu5gjNxsP6eMxA+Wp3+otyNRu2qxZrIQEJAMiDw9Hmv553PZmHu+/V41UGn//7URKn9KPzrFUWjpgJBIeb0ejC+pu4PCuKSt2TtsQGydHnlVFmn4vDXE9GJfTku59lL9oLeN2Jh0WkuEGhnC/kcRCLkPRZguyguHFi4hzcv5is6J20EVDMHz8MHzCrVatknvhAWz/d+g+pB3b3V3JNYukE7yJlHz9RPqaKwrbZrm3x3yH6lAR3xa7cMOvM9OELvlsUKGwzIskeMdQaJ4A5Q33/BgUK+X9kfQ5fRNUIe6JR5vzULVV80kB4w==
-ARC-Authentication-Results: i=3; mx.microsoft.com 1; spf=fail (sender ip is
- 52.17.62.50) smtp.rcpttodomain=armlinux.org.uk smtp.mailfrom=solid-run.com;
- dmarc=bestguesspass action=none header.from=solid-run.com; dkim=pass
- (signature was verified) header.d=solid-run.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=solid-run.com] dkim=[1,1,header.d=solid-run.com]
- dmarc=[1,1,header.from=solid-run.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xh3y+h6taXa7UxKwj6yGHatQSG1kB2cnHdZ4JfKvC7w=;
- b=MkrdnLV/XqGlF1LhdMAcJqyS32HJs8l1Dumsv0b+uBKgWM+gIxyQNiIhWkz9AECKZ2L5ClDM7eLDTWBAaYsTa5+4QVNSlF75u6sENTzhmNvTD8qe3IM2CFq6GYB9T4pIrvwrs+P2NoNnLzhhGoOQjegSxZ97WPWmIxoe1fpPSodm9D5XBKFU6tW9IsuiUv+HA1CJdt1qGJgWaCNtxDovi1tK3lXowG+bq03+iugjBWq9gllvOZuRxEqyaG80jdxL6Y8gx15kMJaJxCsfdyHXPI8D/+SzFC1d8SS6FNK5hh+sd4lUYe7n8OvOQ5p71kcx7+17eeQmjm7Il7bvgEm24Q==
-Received: from AM6PR10CA0095.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:209:89::44)
- by VI2PR04MB10978.eurprd04.prod.outlook.com (2603:10a6:800:27e::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 11:37:45 +0000
-Received: from AM2PEPF00070CF8.eurprd02.prod.outlook.com
- (2603:10a6:209:89:cafe::36) by AM6PR10CA0095.outlook.office365.com
- (2603:10a6:209:89::44) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 11:37:43 +0000
-X-MS-Exchange-Authentication-Results: spf=fail (sender IP is 52.17.62.50)
- smtp.mailfrom=solid-run.com; dkim=pass (signature was verified)
- header.d=solid-run.com;dmarc=bestguesspass action=none
- header.from=solid-run.com;
-Received-SPF: Fail (protection.outlook.com: domain of solid-run.com does not
- designate 52.17.62.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=52.17.62.50; helo=eu-dlp.cloud-sec-av.com;
-Received: from eu-dlp.cloud-sec-av.com (52.17.62.50) by
- AM2PEPF00070CF8.mail.protection.outlook.com (10.167.242.10) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Mon, 14 Dec 2026 11:37:42 +0000
-Received: from emails-8434527-12-mt-prod-cp-eu-2.checkpointcloudsec.com (ip-10-20-6-148.eu-west-1.compute.internal [10.20.6.148])
-	by mta-outgoing-dlp-596-mt-prod-cp-eu-2.checkpointcloudsec.com (Postfix) with ESMTPS id 44D527F428;
-	Mon, 14 Dec 2026 11:37:42 +0000 (UTC)
-ARC-Seal: i=2; cv=pass; a=rsa-sha256; d=checkpointcloudsec.com;
- s=arcselector01; t=1797248262;
- b=IJUxl1jQss1fvKLvakRxCsjzp4xArHG7MFbbyy4g/7a0V0aymdkFfTKUUCUvtj9wRU1/D
- v9WOFLA4ZZXtA5ESRdQkN2yf1viZiCC1Lxkk9bD0kkFqEVYidFkx7TpUuUHI5/1hGxPsQAT
- zuW0IVjzaU9DCugK/X5sGLT19qF2t8A=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed;
- d=checkpointcloudsec.com; s=arcselector01; t=1797248262; h=from : to :
- subject : date : message-id : content-type : mime-version;
- bh=xh3y+h6taXa7UxKwj6yGHatQSG1kB2cnHdZ4JfKvC7w=;
- b=iqvGoM6eCEAY5s/haj+FxI9cBPboRWtCSqEtsfq8tUOliBhNwqdqi8Cwvtrl43mGnctGz
- uzZpu4BmW2623ushSD61p6iJO+QaiWoGlDqdzAVs7/qxGaPlsXHAWdaQBHUVSbWbbpmVc9g
- 2E1fHYS9s5YhHUfXjqX7s62JhsB0wQs=
-ARC-Authentication-Results: i=2; mx.checkpointcloudsec.com;
- arc=pass;
- dkim=none header.d=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=solid-run.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xh3y+h6taXa7UxKwj6yGHatQSG1kB2cnHdZ4JfKvC7w=;
- b=MkrdnLV/XqGlF1LhdMAcJqyS32HJs8l1Dumsv0b+uBKgWM+gIxyQNiIhWkz9AECKZ2L5ClDM7eLDTWBAaYsTa5+4QVNSlF75u6sENTzhmNvTD8qe3IM2CFq6GYB9T4pIrvwrs+P2NoNnLzhhGoOQjegSxZ97WPWmIxoe1fpPSodm9D5XBKFU6tW9IsuiUv+HA1CJdt1qGJgWaCNtxDovi1tK3lXowG+bq03+iugjBWq9gllvOZuRxEqyaG80jdxL6Y8gx15kMJaJxCsfdyHXPI8D/+SzFC1d8SS6FNK5hh+sd4lUYe7n8OvOQ5p71kcx7+17eeQmjm7Il7bvgEm24Q==
-Authentication-Results-Original: mx.checkpointcloudsec.com; arc=pass;
- dkim=none header.d=none
-Received: from MMZPR04MB400504.eurprd04.prod.outlook.com (2603:10a6:190:28::8)
- by PA1PR04MB10723.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 11:36:14 +0000
-Received: from MMZPR04MB400504.eurprd04.prod.outlook.com
- ([fe80::2f52:2d22:c7b3:4292]) by MMZPR04MB400504.eurprd04.prod.outlook.com
- ([fe80::2f52:2d22:c7b3:4292%6]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 11:36:14 +0000
-From: Josua Mayer <josua@solid-run.com>
-Date: Mon, 14 Dec 2026 12:36:10 +0100
-Subject: [PATCH net-next 2/2] net: phy: vitesse: don't disable polarity
- correction in forced mdi mode
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-phy-mscc-mdix-v1-2-244db579f20c@solid-run.com>
-References: <20261214-phy-mscc-mdix-v1-0-244db579f20c@solid-run.com>
-In-Reply-To: <20261214-phy-mscc-mdix-v1-0-244db579f20c@solid-run.com>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, Pawel Dembicki <paweldembicki@gmail.com>, 
- Josua Mayer <josua@solid-run.com>
-X-Mailer: b4 0.14.3
-X-ClientProxiedBy: FR0P281CA0250.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:af::20) To MMZPR04MB400504.eurprd04.prod.outlook.com
- (2603:10a6:190:28::8)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aGOMgFwi;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rzR+9Wtl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797248799;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
+	b=aGOMgFwi4ILqEIl5c+0vYZ+aE6A+pEQQOTIG4dq7OOAWPGwKfuSryDPK5nXDVJBlBE7M3G
+	OmGTPfvB4N+8OefFGGxCT2sJ3uNSbDfd1WQqnakGm7HXAWdjQs4Pt5xLkFQQuDaTh673Kh
+	MTKq0TSZxczDgJBbuwjY6XOVrzQ7mmA=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-643-2LUp8po9OLyDdql5WQ3o0w-1; Mon, 14 Dec 2026 11:46:37 +0000
+X-MC-Unique: 2LUp8po9OLyDdql5WQ3o0w-1
+X-Mimecast-MFC-AGG-ID: 2LUp8po9OLyDdql5WQ3o0w_1797248796
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc0743d26bso29085225e9.3
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:46:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797248796; x=1797853596; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
+        b=rzR+9Wtlb7ADERScN1LwLy10doIpXAcu1tIVU3HdSmJ/6J1hHPXTxpFAKXhb2/Bwm8
+         vm36O4Dz+E/vIEeNSm/EHMNfta7SdS3Fmw/1FqYicDkvAnTqZyjg9M5KKYIfUnQPZNl2
+         KaEJzJphjfPbz76NWj0rZYJ5Qzh+5RGsee5r5ostutALcKaHiB7w5VFt2WxYkCoOypG3
+         3TQWNlqXYR0CckwyfGk06sgj5xeLNmjFkmdhPMX5eALnQzaMYqUoCiEenf5f8Cuc271g
+         cXu8tJ9z5j5AqT2miAPmVsVfrHk5F4r+AWhdVYy4SZ6rw5A1pNbm52dtqnoLQem2Tf7E
+         iYaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797248796; x=1797853596;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
+        b=SX0z9NB1E0F4WSMUYlax3VndutHnEiwhnr9O0TYjUhFKqopsQjXepC6xfwITOeKW4n
+         kosi/0DQ14XXnPthS9LUNCBCVUQOhFVybzUEqckdAh+lz2dEeqFsNc83R5yby42VNDB+
+         itQd/PnTZdo9NCkauuOKd3KQNW1iakms58EJUSloCb/ahA7wSflCkwW6MoMaw6rXCuPL
+         ed4ZvKDLaPQb8XXzwIltsvVjJiTIB5QrqqRjGxsNwxqCA6G1m9iP3XQtyXrY0ANCFB8A
+         jx/L+v9C4mQk6E49iW8yflSx8tjAImWVYbHugmQUKXMGb2fzoO1K7QMv81Peq0c1Lrtg
+         8cRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlnoIYC2F23xeV5//KMFeCGTPk0fNej6y50otTYkevdsa+Po9dyCfwo6iOagTnSBtuFCP35KE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Pm2hdPt7trJyP5nltpPSP813PRLuqGff2tTu5FTXUgMatWQXm
+	smFExjYkcQgvmC4qOvMRaawRnBtuLDrsYcUPKK26QbXb8otBheobhdQr23RYoIKis0f8WgBc3AC
+	Br3SquQNSBm8SrKe1hoYwZZ8Q8CPzU/fN7iNwKr/dZHF2T8VYnpB1hUx4xg==
+X-Gm-Gg: AZFdTZcGwCppOL2x0EtpSkvYLRmNZVfUOIcaNu1E0Bn7X2+rVjVGiUms1DSTlAoyZk1
+	Mg353AvU3Sx+Ldxto41MfwFLXqWHTHDXRK0cZR77HbGChgJ45xue6teqi/FiaNW7k8uJNAVC4PP
+	mTlVXgaiPrTN+/thLUEPSmy/8sKAN72AN7ZKnzCo87JMcTLMWcf8tY9RI2efZqiMKn+iY0WCrh4
+	F1S7p/0CR0CPsYjg5WbxB1ajfcRL4mCY2PanaTqhXNJmdjWjH5INSdDJRuVNi4S20Ht8uMCF+JE
+	KopV6CKGlym24LHU3BuWTPOx2oxEPy+M/o3wplAkpetbOIsCqBcd6hKp/wZd7AZ7XM95ZPWsmyK
+	SWiXpuCuG9jQz2qQL238IaPSoijqvggqJ+2i1D94S6LFb8MMrIQhYSg65381LIdM0WI6+FVtbcc
+	HASWFJjqOnWD2VCZlJ04+URHPsAix/72ndnY/CrzcJ+2s6
+X-Received: by 2002:a05:600c:3488:b0:4bc:3509:a3b8 with SMTP id 5b1f17b1804b1-4bc368bb5e0mr98149775e9.22.1797248796008;
+        Mon, 14 Dec 2026 03:46:36 -0800 (PST)
+X-Received: by 2002:a05:600c:3488:b0:4bc:3509:a3b8 with SMTP id 5b1f17b1804b1-4bc368bb5e0mr98149055e9.22.1797248795404;
+        Mon, 14 Dec 2026 03:46:35 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd83021f3bsm71483145e9.1.2026.12.14.03.46.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:46:34 -0800 (PST)
+Message-ID: <b2e1c364-c5a5-4bc5-aa2f-21b223b5d9fa@redhat.com>
+Date: Mon, 14 Dec 2026 12:46:33 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -157,102 +111,211 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic:
-	MMZPR04MB400504:EE_|PA1PR04MB10723:EE_|AM2PEPF00070CF8:EE_|VI2PR04MB10978:EE_
-client-request-id: ef23adb6-3c4f-4b37-8878-1823e3354380
-request-id: 83ac4824-0b74-4b80-40d0-08df59d674b9
-X-MS-Office365-Filtering-Correlation-Id: f2fcfe11-c148-49d9-e4c7-08df59d6aa7c
-X-CLOUD-SEC-AV-Info: solidrun,office365_emails,sent,inline
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|376014|10070799003|366016|23010399003|1800799024|52116014|56012099006|261009223027099003|6133799003|18002099003|22082099003|261102123227099003|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original:
- dPFvZODtieYJSHiwrXjEUaJMWwd4GWK1yqZKGoACFC0i8kvoytOp/mQx6k6iaRSivJMRwDUGCSvP0NvjalIL5IxJMcRRibnnbXOJ30up5gp3x/1U3lVoOSNZMSa/d/L6eno4R61QhXpQPjn77A1IRLsnbR5KipjMb1ZCRfIxy+/eNQaGp+J1gMbBd5Tn98X1AfUC5H64d1TlvG1HsBwAbSRqlJBJWwQx4PMS5v0vCf01/CmnMRSAvnpXWJqZBNwPthk2x4d7+M6Q5uLptWbA8gD6UWTj5xvMeABv/g3Y+8dhT0xZjtaoLQ1N1Z5qiifADStRIHrk3wbe3ETYqJ525wBmDlhS8rv/30qZRNmQS0dhMBpnJjqw3J3EDgiPH81PhYQV9PqYFdIyupN7W/+ycZubnaXcJIvvgmS/uRGoh7cU5g7DWY2EekPnQgphFnSxxXjRcvurJsgfMNE9F3O7axWdZLENkCfKaAsjMXTTOIzF7A7skEF/GvCqmaFJi/kBWjPVk+TB+diSqidC04RdOTCb9YA64v5LE4opA4+INPg0a0Fb0rGAb8OR6K6y1USpvvcaDJJHQRnjPp6p60UjPz9cIiSM6qhK8rneaKu+lrsG9DApwrsYl7LNMdGIeFL+f0UNMGGqqH88AOCAkJqAYuIBcW6sQ6IF5Sa3yUnTVEY=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(366016)(23010399003)(1800799024)(52116014)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1102;
-X-Exchange-RoutingPolicyChecked:
- A7SZlM2+m+bG+gv91NMEHNXsGt3KtDo8BQLvKzeiTIbAhYfT406jIH5R7tjlQ4fabOaIHHvXsXba/j3lUNv7UgzkkCC5xnQtd3w0tKja3mpygh4u9t+RlazupJIJGjf9G99nWaBaElelJZRyfmfuVploo7yshzZESVYcodWfJtsOSKhmXMlbnv33OtFpzF+/6NOuSNByBfT0C69HpO8uMN7isDM5Uz63JA1TpEkRRBvKrnN6cFL8fAuzb6UfmRe8l5+4Cr0J8kh+Aruf/EmCCXuOicyvkKnM88bJ7u41va1CbvLzWztVY4ckWZMcfJ3Ig+F3AGxYNMq65iZ4gDBFWQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10723
-X-CLOUD-SEC-AV-UUID: 3fc47c10d6a54f3898f7f6ba756a17c2:solidrun,office365_emails,sent,inline:680409223744845ca9b0fa46449a7305
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VlUUWSAxZ2acJmhMjFV3U9pR5McqaxPY+7wAIRF5JNZ7WdtSWSxbo/2N5XfeNVweV1KIj5XtIGKg+YT/lUOwGRuLmtDIhl1A4AELGKM75E5AHlpgVjVlxQk6uiryn17BXJ2q/SP+7hWBNmkJBnEU5ktVHIFTf7qZqHoj9lA3rp5k8o316nXUeedo7UXzBNkxmuHtqMym/monb5XJLm2KFNboACvOnO8c7iLbAdyaVdRUeiHQKCnW97vGnfmaCcfDUbK99N6wz+HkukCaeOnh42HN+GpLBBq25iylZGGnDKQmGfXVG+h7TYh+5+aNAqHI69we/XexyZkdZ9HQbl8IQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xh3y+h6taXa7UxKwj6yGHatQSG1kB2cnHdZ4JfKvC7w=;
- b=XPbQLIw2gzTAF9FutkMYt3xreM3zhtuGwhZYxno8UsVPfD0RuW7WgBqd9PLr9v+sBpeBIQGdpBG12GLqX4+SwBgXQynAHjbfp6Qo+Okh4jVYYLXPpvv2ugJnR7Flal8u+GLkx4cayEA7u4DC0QtJ/cZl/sheHKpPrSNxUxAyEhNiAiWdmKcBC9Y1q6TwMhnyBs/S5CF8GoR8iGcQqJqZWtRwr/f8x7Y1bCEcaBtQLxwx9GvqMXwy3JvQW3hBh2difxUs+7h0eUYaerwrjPa7lHjSBLD+bpSuJbI6YloXt6VJjKl4jma0URHvMt863Mf3n8LkaezpUnfFtVhAQ2+xgg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=solid-run.com; dmarc=pass action=none
- header.from=solid-run.com; dkim=pass header.d=solid-run.com; arc=none
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- AM2PEPF00070CF8.eurprd02.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	83ac4824-0b74-4b80-40d0-08df59d674b9
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|35042699022|376014|1800799024|36860700016|14060799003|56012099006|261009223027099003|6133799003|18002099003|22082099003|261022105027099003|261028144727099003|261102123227099003|261022075727099003|261026140227099003|261021123027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	UZd40XIVnn5yvEMXye5dGapcFXLX4CWeLc59VdspiQXky3hy2bCmW72BDf0nDfpOSffkQXhXHOpV6YZYNbgsG0f+bzdUMFSwKQ7B1OFjIAlaEV9owJaxZ30ZnlsXYngu+aHvzR7l45JP5ACppRV2gN1xKXys7psFjgDdu8J7+HojDpnyhNNWyxdCrXcznTJ6XOdEX/cRimY8GDwS5XP+f69lnRiETgHTt2EcvHX4uqgaMBqrCxaZ4i829rbETSplvXzbcjZAI0fVESinignw1MdcNTevGiPd1KLbhziDWbulRA1U4T8YWf59/7kh5KGNJsS97wwwbxedMmbJ9THNhe/5MxXDsdyaEJc3QheoIqJ+afvx+I5bvQPm7MZyl4tuF6HZw40CIgOb+5Q95g7RdOjgAtS6wBnejIbxo5dz93x1Z2vUA3tEQC1q21hgzpgP7zTUnyo946QZ5jiXPlv0GYpQz+vlC1cbneP25KgEVVUazWL2I5Jnm7QqzeipHsRvl82SX+Xg4CsaL5vFik5veQStLsqg5mrMlc7zhehuDxrnHboJgk4SB/k98w+81Ql1jSB6eVDJEYluJJDYqPAfK3vxeO5fsbTUE9OcbNk8nojx+Zo/4Yn9HoyYUOkdAIOnWVZeX1nuPR16ds4Ksclx3cU68xDdSpfm9tJToSphVl/buhrlHdX18UrbD828VIZSYTbDuYe4poJn6B5xA5pcDA==
-X-Forefront-Antispam-Report:
-	CIP:52.17.62.50;CTRY:IE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:eu-dlp.cloud-sec-av.com;PTR:eu-dlp.cloud-sec-av.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(35042699022)(376014)(1800799024)(36860700016)(14060799003)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261022105027099003)(261028144727099003)(261102123227099003)(261022075727099003)(261026140227099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	f1OZXRZgVk/PYPNwq3Lc5D8B0HuPEXaN9wTWMYgpS2RiCRBJq824vt/qZgT0UZlL3IcMDjsd9XWTBBXm4NpG++BU9Ajzksa7wMkltJ5CQbjnK6RFRTj/2/gsnhpQnY93lbsARfgJX0o4jXU6gaC9xe56TsC/B8ADTqpPz+Ys1OLJHK5IHPYp87kgiV3JzbVrOZifxwGS40LGOhKYe3JrXj1EGPHUxq/B47Ryyciq9be9rkGRtOEU0SjrSShCh4px5XhUGbz2P4NIkhDcG6CYJLg1WXWaQOQzLb+GAsg2i+pyDPWASKfSv48ohYBREH9yDp2U/3tXXGwUr6kr+FTuwQe1s4xBdW2wkE0kNKkqX4L0n00Wbgf6GZGTjwScscbL7CBjYVaguioqfaCsCl6IX/ArncCCEIwJ/ql2b238Z1AOMN6YOwsVfWTDNxo0UDWA
-X-OriginatorOrg: solid-run.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 11:37:42.7161
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f2fcfe11-c148-49d9-e4c7-08df59d6aa7c
-X-MS-Exchange-CrossTenant-Id: a4a8aaf3-fd27-4e27-add2-604707ce5b82
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=a4a8aaf3-fd27-4e27-add2-604707ce5b82;Ip=[52.17.62.50];Helo=[eu-dlp.cloud-sec-av.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AM2PEPF00070CF8.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB10978
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v25 00/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
+To: Mieczyslaw Nalewaj <namiltd@yahoo.com>, linusw@kernel.org,
+ andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net,
+ edumazet@google.com, linux@armlinux.org.uk, luizluca@gmail.com,
+ maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com,
+ kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com,
+ contact@c127.dev, o.rempel@pengutronix.de
+References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53.ref@yahoo.com>
+ <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Polarity correction and MDI-X are distinct features. MDI-X swaps pairs
-to correct for straight or crossover ethernet cables. Polarity
-correction swaps the polarity within a pair, which is permitted for
-1000BASE-T.
+On 12/13/26 17:21, Mieczyslaw Nalewaj wrote:
+> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
+> rtl8365mb driver. The chip belongs to a new "family D" that differs from
+> the existing family C in its VLAN and L2 table layouts, speed/RGMII
+> configuration, SerDes (SDS13) and untagged PCP handling.
+> 
+> Patch 1 documents the chip in the devicetree binding.
+> Patch 2 adds the chip family infrastructure, with the per-family data
+> (init jam table, with the common jam table folded into family C) in
+> struct rtl8365mb_family_info (no functional change).
+> Patch 3 moves the external interface force-mode configuration behind
+> the family info (no functional change).
+> Patches 4-5 add the port speed and RGMII mode configuration for family D.
+> Patch 5 also programs the EXT1 RGMII pad controls explicitly, including
+> the pin drive and slew controls, the DN=7 and DP=5 values prescribed by
+> the RTL8367D port API, and SEL33_EXT1. The vendor headers name SEL33_EXT1
+> but do not document its electrical meaning.
+> Patch 6 moves the VLAN 4k table accessors behind the family info (no
+> functional change).
+> Patch 7 adds the VLAN 4k table access and tracks the last successfully
+> programmed switch-wide IVL learning mode for family D. It makes L2 flush
+> failures visible, rolls the VLAN table back after a failed transition and
+> invalidates the cache so the next operation retries both the scan and the
+> flush. Ordinary VLAN membership writes also restore the complete old entry
+> if a reported write error may have reached the chip. If the IVL refresh
+> fails, the previous VLAN egress mode is restored before unwinding the
+> frame-filter and transparent-VLAN changes.
+> Patch 8 refactors the PVID handling behind the family info (no functional
+> change).
+> Patch 9 adds the raw-VID PVID handling for family D, skips redundant
+> PVID clears and uses a shared, vlan_lock-protected VLAN helper to verify
+> membership before restoring the PVID after a failed deletion. It keeps
+> the VLAN 4K entry representation private to the VLAN implementation,
+> uses one raw-PVID write helper and reports rollback failures.
+> Patch 10 adds SDS13 PCS support and shares the external-interface
+> metadata scan between families C and D. It serializes each complete
+> SDS_INDACS transaction so accesses to the shared data, address and command
+> registers cannot interleave.
+> Patch 11 refactors the family C L2 MAC handling by introducing shared
+> pack/unpack helpers and reaching the family C serializers through
+> function pointers in the family info (no functional change).
+> Patch 12 makes the L2 (FDB/MDB) table access work on family D, which
+> has a 5-word entry layout, narrower table access fields and no EFID,
+> where a VLAN-unaware bridge (VID 0) is isolated in FID 1 using
+> port-based FID, and where LUT hits outside the ingress isolation mask
+> fall back to flooding within the isolation mask (0x0A10 bit 0) with
+> each port included in its own mask.
+> It also centralizes the ordered PBFID/PBFIDEN updates in a shared family
+> D helper, checks the fast-age operation after a PBFID change, and restores
+> the saved state and fast-ages the port again on error. Reported write
+> errors in VLAN filtering and bridge join are treated as potentially
+> committed: the current write is included in rollback, isolation updates are
+> read back and retried, and rollback failures are reported. The identical
+> isolation add and remove readback/retry sequences share one update helper.
+> Patch 13 refactors the QoS priority handling: the conversion between
+> the traffic types of the shared QoS layer and the chip's priorities, and
+> the programming of the PCP of untagged frames, move behind hooks in the
+> family info (no functional change).
+> Patch 14 numbers the internal priorities like PCP values on family D, as
+> the vendor API does, so that with the default priority untagged frames
+> keep PCP 0 and the PCP, DSCP and port priority tables stay consistent
+> with the traffic type numbering of the shared QoS layer. Family D has no
+> separate untagged-PCP register (0x0851-0x0852), and its PVID registers
+> contain only the VID.
+> Consequently, PCP trust requests are rejected with -EOPNOTSUPP on
+> family D, because untagged frames could not be assigned the requested
+> PCP before 802.1Q priority classification. Port-based default priority
+> and DSCP trust remain supported.
+> Patch 15 adds the RTL8367S-VB chip table entry. It comes last, so that
+> no intermediate commit exposes a family D chip with incomplete
+> handling and the series stays bisectable.
+> 
+> Family C's functional behaviour is unchanged. The L2 table access and
+> FDB/MDB code is shared; the family D handling is selected at runtime
+> through the family info and rtl8365mb_is_d() (patch 12), and the QoS
+> handling through family info hooks only (patches 13 and 14). The
+> RTL8367S-VB exposes seven ports, numbered 0-4, 6 and 7, as described by
+> port_mask in its chip info (patch 15). On family D, FDB/MDB offload is
+> available, but there is no per-bridge EFID.
+> Instead, port-based FID (FID 1) isolates the offloaded VLAN-unaware
+> bridge from standalone and software-bridged ports in FID 0, and 0x0A10
+> bit 0 (with self-bits in the port isolation masks) ensures tagged frames
+> on standalone ports matching an IVL bridge VLAN flood to the CPU instead
+> of dropping. max_num_bridges = 1 limits this switch to allocating one new
+> bridge number, and rtl8365mb_port_set_efid() rejects any bridge number
+> other than 1 with -EOPNOTSUPP so any other bridge falls back to software
+> forwarding instead of sharing FID 1. Bridges that DSA cannot offload
+> are isolated by the port isolation masks (patch 12).
+> 
+> Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port 6 over
+> HSGMII (2500base-x) to an IPQ5018, with the UNIPHY mode sequence run
+> at GMAC probe) with bridge VLAN filtering and per-port PVIDs, and in
+> a reboot loop (16 boots, none broken, with traffic through the CPU
+> port and no FCS or symbol errors), by Oleg Gavrilov.
+> 
+> Tested on family D by Gustavo Foletto Mora on a TP-Link EX511 v2
+> (RTL8367S-VB, CPU port 6 over 1G SGMII to an IPQ5018) on a live network,
+> with a VLAN-aware bridge (tagged trunk with VIDs 10-40, access ports on
+> VIDs 10 and 20) and a VLAN-unaware one: VLAN table and PVIDs, tagged and
+> untagged traffic through the CPU port, VLAN isolation, FDB and MDB
+> entries, VLAN add/delete churn, moving a port to a second bridge,
+> traffic in the switch and through the CPU port, a conduit down/up and
+> reboots, with no FCS, symbol, drop, fragment or jabber errors on the
+> checked ports. A further run of 66 tests passed without failures, with
+> the same results as before, and the SerDes CPU port came up at 1G as
+> before.
+> 
+> Gustavo Foletto Mora tested the L2/LUT handling with port-based FID
+> isolation (register readback across live vlan_filtering toggles and
+> bridge leave, unicast between standalone ports through a VLAN-unaware
+> bridge) and the lookup-hit isolation fallback (0x0A10) with self-port
+> isolation masks.
+> 
+> Gustavo Foletto Mora also tested the family D init without the jam
+> table: 20 of the 26 jam registers read differently than on an image
+> that still writes it, and everything passes the same. Reading back right
+> after each VLAN filtering toggle showed no learned rows left under the
+> old key (lan2:0 after off, lan2:100 after on).
+> 
+> Jumbo frames also passed at 1G on the EX511 v2 with the MTU at 8992, the
+> largest that its conduit accepts. 0x088C reads 0x2336 (9014) while 0x0883
+> (0) and 0x088D stay unchanged, and ping -s 8964 passed 20/20 between
+> standalone ports, with VID 100 and through a VLAN-unaware bridge, with no
+> drops in the counters. 0x03FA reads 0x0007 right after boot without the
+> jam table.
+> 
+> Tested on family D by tutzulyk on a TP-Link Archer AX53 v1 (RTL8367S-VB,
+> CPU port 6 over HSGMII to an IPQ5018) with a bridge (br-lan, with a
+> VLAN 99 interface on top) over LAN ports 1 and 4, with several gigabytes
+> of traffic through the CPU port and no RX/TX errors on the checked ports.
+> 
+> Regression-tested on family C by Stanislaw Pal on a TP-Link Archer AX55
+> v1 (RTL8367S, CPU port 6 over a 2500base-x fixed link to an IPQ5018),
+> on a tree that also carries an 802.1Q-based tagger for this switch:
+> three boots (after sysupgrade, a reboot and a cold start), a further run
+> of 23 boots (20 reboots, 3 power cycles, none broken, with the UNIPHY
+> mode sequence run at GMAC probe), and traffic between a LAN client and
+> an 802.11s mesh in both directions, with no FCS errors, drops or driver
+> warnings. Family D paths are not exercised on that chip.
+> 
+> Not covered: the family D RGMII path on hardware, real Wi-Fi stations,
+> flow control on the family D SerDes port, DCB DSCP trust on family D and
+> the rejection of PCP trust on family D (the tested images have no
+> CONFIG_DCB), which is intentional because the chip cannot assign a
+> configurable PCP to untagged ingress frames. The EXT0 field of
+> DIGITAL_INTERFACE_SELECT is not programmed for the SerDes on family D and
+> keeps its power-on or strap default. The vendor RTL8367D API (TP-Link
+> ER7212PC v2 GPL release 2.2.3) does not write it for the SerDes either,
+> and the link came up on all tested boards.
+> The error paths in 7/15, 9/15 and 12/15 (including VLAN-entry and PVID
+> rollback, L2 flush failures, IVL_EN rollback, VLAN-filtering rollback,
+> isolation retry, EFID and learning rollback on bridge join,
+> PBFID/PBFIDEN restore and rollback fast-age), as well as
+> rejecting a second offloaded bridge in 12/15, were not exercised either.
+> The QoS refactor in 13/15 was retested on family D, but not on family C
+> hardware. The successful data paths as of v23
+> were retested on family D by Gustavo Foletto Mora (all 68 tests passed on
+> the EX511 v2, with no regressions against v15:
+> https://github.com/gusfm/ex511-hwtest). The SDS indirect-access
+> serialization added in 10/15 was tested on family D by Gustavo Foletto
+> Mora; it preserves the register sequence while holding the existing map
+> lock across the complete transaction.
+> 
+> Throughput above 1 Gbps on the family D SerDes port was not tested; the
+> HSGMII link was only verified to come up and carry traffic.
+> 
+> A cold boot without prior firmware/bootloader SerDes initialization has
+> not been tested on family D.
+> 
+> Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+> ---
+> v25:
+>    - Resend with a fixed cover letter subject line prefix (PATCH instead
+>      of [PATCH) so automated review and CI bots (Patchwork/Sashiko) properly
+>      pick up the series. No code changes since v24.
+Sadly you reposted this large series well within the 24h grace period, with
+no maintainer nor reviewer asking for it.
 
-Drop the polarity correction bit from vsc73xx_mdix_set so that it is
-unaffected by the MDI-X setting.
+This grossly violates the netdev policies:
 
-This change was only compile-tested.
+https://elixir.bootlin.com/linux/v7.4-rc4/source/Documentation/process/maintainer-netdev.rst#L15
 
-Assisted-by: LLM
-Signed-off-by: Josua Mayer <josua@solid-run.com>
----
- drivers/net/phy/vitesse.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Additionally this series is threaded to some lore-unknown message. That in
+turn has a good chance of breaking the nipa tools.
 
-diff --git a/drivers/net/phy/vitesse.c b/drivers/net/phy/vitesse.c
-index 1a430e832f66e..5b6d08b704dd7 100644
---- a/drivers/net/phy/vitesse.c
-+++ b/drivers/net/phy/vitesse.c
-@@ -384,8 +384,7 @@ static int vsc73xx_mdix_set(struct phy_device *phydev, u8 mdix)
- 	switch (mdix) {
- 	case ETH_TP_MDI:
- 		val |= MII_VSC73XX_PBC_FOR_SPD_AUTO_MDIX_DIS |
--		       MII_VSC73XX_PBC_PAIR_SWAP_DIS |
--		       MII_VSC73XX_PBC_POL_INV_DIS;
-+		       MII_VSC73XX_PBC_PAIR_SWAP_DIS;
- 		break;
- 	case ETH_TP_MDI_X:
- 		/* When MDI-X auto configuration is disabled, is possible
-@@ -394,8 +393,7 @@ static int vsc73xx_mdix_set(struct phy_device *phydev, u8 mdix)
- 		 */
- 	case ETH_TP_MDI_AUTO:
- 		val &= ~(MII_VSC73XX_PBC_FOR_SPD_AUTO_MDIX_DIS |
--			 MII_VSC73XX_PBC_PAIR_SWAP_DIS |
--			 MII_VSC73XX_PBC_POL_INV_DIS);
-+			 MII_VSC73XX_PBC_PAIR_SWAP_DIS);
- 		break;
- 	default:
- 		return -EINVAL;
+I'm setting this series to 'changes requested'. Do not repost before upcoming
+merge window completes.
 
--- 
-2.53.1
+Paolo
 
