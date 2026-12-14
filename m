@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234435;
-	b=CNc3L/OgYLs1fDwcTp5gCKAYGBnW0htFK0h6N8q3OBPKd3hiV85pQp4FJ7H8+syhZFRc
-	 NPgkHofrycorih5oQdARaKkusAKQ28bxkhWRxND+2k4RT+dr4nFhKrfGfen/I99jpA4NZ
-	 lEmEAggtSTtD72KEveplHkGfwXCyfX3fOON3XK9FPaIFZ4zLVynYLNWzkfNetywvE8/yh
-	 ctW0OZxffA/s/v8uET9fva3A53JMkT32DDgcze4oZjqn8d+4rMKO1KG+2ZQa7wc/XCpUS
-	 E7GOU3CCftN3XVNX4o8HOJtzPLMlA7E+2UFg3A0sjcUonHYtvazLO63qZWHT0LR7nqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234435;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797234506;
+	b=PraBl+9Qf3fWTzxLbUveCAQ9+MwWqSmKwb8HElqCTBIfb7noxcD7MpzmhlfWbwHRGqNX
+	 oC6wp2OU4ccSbQS0wMTeOnsUc+2abzBw7GU7q+ODDKldKzCN/BGKnqRORjKSTeCUZj3yS
+	 j/QGMrRva4s5HQhzuuNt/fp/yBQ1R4dMdWTZFI5CuYZO8HuXVIvLOWJVO8BONkyOjqoaM
+	 GUfCoXDJK59RRWA9fjwGkPduRy5cX0uxDO8XqbkZftqW1O5D3OdGi/t4+ufr34U8TZMUT
+	 RMR3bMaFLWZkrx903ztExyEQH6Qu7zIA4O0JcR9+PG4D6BnhTIakFRiLBLTm60XGJnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-	b=pfeTJI5xSKIHJTzDnGOLrtbAbAJWF/aNsYcLdcHR4A+VC1k6nZBao6QcKUP9wzWgNQdD
-	 rSL7UWDR6hydOOGLKC81vpw2ZaaEk4bAbjOcm/EaqMXbRioe0LQGGJ9S5gH0HWkE2tP6O
-	 ftla/mNgg6pB3lI0h0DpdcHFcHu++fqdoGSTOPzvabXzi4XMX47vZ6/ELkweawx6stWwg
-	 LZGbsGt1U2bJGtIObePNECo7KLb6XcvtB3dgLXzb+wfhGG7HoqyflTRwiocUtdqoMRaWi
-	 38LvBmHSoJb5jvXaUaGwN7fyVVOXvuApSg/euOxfI5J84RT0L7xj5TEKDyoGvyg/tKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+	b=l97kA9MVEmiiz/fk8ikMauW8qXE5gt69EidKGsJgeOkMgUT9xaSC3yP4X2/DoME5d+Dg
+	 Tz2pNtfQ5qCFhZhIYf9Mj4QV60B5V8lVS2BiCzEDacJdoDY3v3J4pDdcxbEt9sBQU9+D9
+	 tJQHoo1yANAp/eOVm7X8ljU74n3fAcA5ruVytgd6ifDxJcclpg5v7+l0sywRCJMyNewRY
+	 rcOxzBoUS3+7K422wZANCOT8zd46Papqs58Qlcz9DxX29WpaPbLSsj19Xwmq4F16lNC2Y
+	 NIB0qiGE/opV+XORZ2T3CCqicUpmYzZv2S9XfjCjctx5ABKV7ffm2Y4PKfGzUedJnKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNMP2jgC;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sweB05LU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38379606A329
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 07:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38379606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C16606A32C
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 07:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C16606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MNMP2jgC
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so3789515e9.2
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:47:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sweB05LU
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-923e1902276so23618696d6.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 23:48:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797234505; cv=none;
+        d=google.com; s=arc-20260327;
+        b=P/qyIaNBLJnUZb1LvBKtCU8c/lB1PvPocyUcMfTwRClluex6l9rQBAwcAtO7/+BJ3t
+         GZeshH/25Lr3DpHrbHlykEUfjXoKwx0nv9hvJVk/1OO8pWgwG0e/TcBfH5wkC/WSNtdp
+         gUfiFW83b2WCXSmZYgG+VWi7NoIAuDENACaC2CkiRoD1Ds7VT9Jq+c1T63oz5IIjMLzg
+         S0UJjG30JuCV3nV/dLB/1Z7QCKpN6mYhgu0PetgOKjo0dUV+uAfnb3werhihedtgwdMz
+         3Dqolk7jf/qHKgiZGqh5PFZHu0jUozYuAwCYg+6r8alKGCAupzVn8Pelc0jnJl4s6DR9
+         0sLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+        fh=Sz1rbH94ncfa5FhbTiHfGkWc6d95hF7uXUQwzclsfdI=;
+        b=GSa+D/bUcatYA3mWPRqnkTzztrLTT8+mqwpPmUiwvOW0oaz/9Yf6jK2DK14AOiWa3K
+         QfXGsrBG7QBBUoOZDZOEOSLAy8MHkDuQ6uH2TugYddFQyYSqQ88ksTncyIsKbV2vUJBa
+         4/b8r2lX2hXPYVXqAhSvPEm2OcERRaERyDrzf+uMwTeylvFjK4cMa5GYkn2dX98SzMcf
+         ELwr00PzxazYktPclGSDverijb1GO0cEw9VWHzEhbN4KOgsglF4n5+TEDZyrnmkL+SMx
+         nTloppCZgWRzUNXOKlMNq3YICZSbikrof2mOPR9iLUYx3Cp74PVlVYYk2GCvR0xpEcK8
+         1Dow==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234434; x=1797839234; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-        b=MNMP2jgCbq9f1xwcEw/Giij2TTe+gF9Rd0Yah2Ts77q3s364Re/ifndLCxrqGyEKrI
-         OsOVgIH3B3xjUUivI0236gnfcUjFST66KVM5uwO89nDi4OgjELR6BTDJ4JrPoePnWg0b
-         2O0BLEeMMRh5UkOOjNhJx0NkfDUTjqSA7j924Y8PoTIkdUrDXZzv9evj6C4zC9IRDoKd
-         MUauNo+hQdE4y2tV4YUGfD8XACc/1IJQCm3zQxHv1ZFpErljspG2oyuewIE8u6/IkROF
-         4g89qqCzrXaCIutwilQNT1zcbeI6K45VOOVM6IFR/Y/b2i4YS7u3bTEByIz77sB4lAR5
-         Y6NA==
+        d=gmail.com; s=20260707; t=1797234505; x=1797839305; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+        b=sweB05LUoHMcI8bzcGw5r7Zj6dhRS1W1oV9oHhP+p/DtzR8psEfpCHkQlRN+vPOLix
+         taE1YclGEG6b79r816IyZUWRnUGpMecyUHoeyB5EB/AbHU6qS+YFOpQ1OzXi9gvXiG5Y
+         AGLEvZmn5HokHwdF336JZ0ol3ey6ubYIy2RADCFwXt51dk9QQbI1RkCskoBQSSS0Dxp4
+         Y5sev5JZjUveUzf+UK19YVicWv22DqdRr+6aHXzd68X46Dz7SKe+PnzkNwTUPXPoswHJ
+         hyJTJUMP8Bn+JM04yxBvZAqhCqFTtPWGiNn/KXqyjaKm10w9+JzJiYph6634WidoWyZb
+         tgzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234434; x=1797839234;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pfGEgRAXd8iZ9u7eAFDn4506lKNxvTfPPtVdXoanVA0=;
-        b=t/YLl6Z4evK8DwPJKpV4U1GzO9TGs3lWOfJbIVerUTNWRwlP/g1E/b60VdInVTgeCb
-         peO12jyJSRvFURnBHYZiUWX5Dwe7Ku7WLvxSU7egnZo4X2qxdJzCMafRSVItmI17KUTa
-         eNraICWv6iUeclRRRWlqF254J60vFll7JmgJiQwhmqrdVBRGDhk/aUWGDrDpNg+aRbIz
-         vLTMrsovg6OEscJYOeY1TSY85S+AM2IMNRcYCxSYc0iaZflIMYptQD+RHjfLNLRK1X3l
-         ZUt/2upwg8q4mNCDyTCjSjPxioOMtGqTNFf2H80SJ39opp2u30tb/otne9pPm43RJWF3
-         Wlxw==
-X-Forwarded-Encrypted: i=1; AL+hErFgjQzX+tOrfe/VyLO+1QldHeZvRMtfNzuwvEVVrFtFljBwMC/rIL1Ig6JRNGkF7YH0C3eCePo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/755HdUIW3gob7oiuo2aLsWSIRTm3MRnSKHDahsv/O+mqjgYHU
-	oeTHaysSpJ682fBmJ2lGfV8RYTriAJo+ze2hs/D49QvIO2WpXhij+zcE
-X-Gm-Gg: AZFdTZcvWANA6ibcepz8X0fcMzAtR6O3H5k5sZHZlxBvCTwlOYu1+kfF5+HmLsgPHRP
-	nsYeOSvGbRnlG6xcmOATZKq+qsOvxhsyURwqIoGKL4uE7gBFiMu0kIcpZ2HsYNMEWBLzZdKPN/S
-	QQePVHyWSPBrLW9SiuM6B0zlVTqO1aUm2rR8PPT8Clvc86Q0b8u05tF7qvIQC0qTdaUdrP1Vcfk
-	OSrhV8NxjG29z7RJeDI8TpC7paB4ovJUYl1Z9lAdifr7SGaIalWlCvLoAp547/gQT2Vtie7A5J8
-	PkWiULVdIoxm9wFVtvQ4wYfWHF5hRnMnOXYaRsnrI0gZeUsMyFF68z0KDL6LKvInVL+thF1hA3/
-	+Py2f49ESnB+2B5M6mQQkDGmojXNYcm/I5eLqLmwh2AK7SrvYGVgJmZ6SW8ZS1syVpsLEKi66p7
-	8pfBhNOJZkBfJhg7fgkRoA3CFeuEqN/Q033JYakvhWIOFcGt6Zsp09N6QgK+rs5pDVW9BfwQJDT
-	nnQr5yghZ3O6aTB6T9BioaFSa7M0+5o6UZ9fDwZ0UGpYY8YX45VeeO+592vxZTjK1GYy8XMLgMq
-	VGq983RW3sYaYq7yYHvtI87UKx7XBbu1FuQUQcu+KAA1uXDdR1rMYEwRggmyPZMfJVNetAQLb6y
-	jTqnebNaruSiPbjtoek7TNu86fT3uWlvkLouHgLEvkQHD7NeaQfF0C7FHBjffmM2zOcxwgqnhcs
-	ABl529tGwxWPua6uj/
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr82879145e9.20.1797234433644;
-        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
-Received: from navid-pc ([2a01:4b00:a856:6220::a10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091ecsm8644186f8f.9.2026.12.13.23.47.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:47:13 -0800 (PST)
-From: Navid Ghahremani <ghahramani.navid@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: linux-arm-kernel@lists.infradead.org,
-	arnd@arndb.de,
-	stefandoesinger@gmail.com,
-	krzk@kernel.org,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH v2 15/24] net: mdio: Add ZTE ZX279128S MDIO controller
-Date: Mon, 14 Dec 2026 07:47:12 +0000
-Message-ID: <20261214074712.1277898-1-ghahramani.navid@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
-References: <20261014072109.1759502-1-ghahramani.navid@gmail.com> <20261014072109.1759502-16-ghahramani.navid@gmail.com> <595371a9-6b7b-4ad9-985e-66f0e659f4a1@lunn.ch>
+        d=1e100.net; s=20260707; t=1797234505; x=1797839305;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JkNOP+18ovBRy6JG/nmhcda/hJXluU0j8Qho3j82HM8=;
+        b=EvbiI/7ijhSy+LLceqIqT18uuaIs2kqItiLJmAK7/l86UD/yCTFF0E1TsDtmbfb1s0
+         i80E4g6CEicyJh+aag0x47oNn2+xXeOpr/48mxOjF2xngnwoHAaqZGZ4GXYvs2lkOmin
+         X0zLIq5TicFX1MMi79+aZCoGzNEBmSWoOOqAa0j7ik6kPfdiJ3LHW3QBmC4GzFK0VEZG
+         7vc1CWg4ZewuSexeMOqOsphliiQo0/oaoo+9PuatIpN/so64s4/S1mLrmFQipTEer+Gs
+         1NobhW25RNrvkIESFpHcX4o/5d0FoGs50DVR45nHAfFxZdWaliqfmE5RuIc+awsA+X+6
+         ReHA==
+X-Forwarded-Encrypted: i=1; AL+hErFHzOcRisGQtkyAUl8KxI+DNbhhYrlM7F22ThKzqZYJJ8Pe6sTwxutK+Y+ztBz5dIno2c+838A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBNB3XzRsuuC4iIESMKYB5t/2vIdVWn5h9lSapzCj/B7ZawoL/
+	50oCdB6a5BIktjfsQpLjhh5PiOoH8ss4Nf9nqLnWgk+5Cq7COFpnD+obiC9XoLmS6iBjnV+P/yS
+	sp/NARj50B/DryN0QEeDr+JMhcwhip5I=
+X-Gm-Gg: AZFdTZePC+LVL4fq3bJt5ImUOJ1wW34QMqgpVdaHs6sxZi1iztHyQTLdPdQORQKyws7
+	41XMxv3mRKROijt6PAV+J9VCiF+AtiDiXXmYc0wrAjbBPgCnGFDgVOvmI7Fls/lHMKDgXkc4Gcj
+	9s7Ta0TaMMog8S9bbj/9M4ZosBK4DrOCuMmP75jGmVmsEbEAOIl5zR/Gz/5Wv1gUk5nON6q7ZfS
+	ApDDsbSbgpgC7jVuNHhL/oOfELROWIfGGuuE2ZU1J6V3oeMBDXS6a9pehZAIA1eeesOLyJ/I6BS
+	Pz4oSWqHTS8FlMV6bFQuK7vDAJu0lPtdxo5LdgbVI1b8BtnDJfzTFi/GhKz1LXhVaEDppZzjN6F
+	h4dg9Yt7AhCZB+431HvMyW+Nsd/bukuuP0McaGbS0uYWGwXa0wVDwEfa9tg==
+X-Received: by 2002:ad4:4eaf:0:b0:921:d6f3:2a91 with SMTP id
+ 6a1803df08f44-923f5d15c94mr112988006d6.6.1797234504725; Sun, 13 Dec 2026
+ 23:48:24 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,32 +104,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261210123421.2340826-1-zxyan0222@gmail.com> <20261213112220.533100-1-cyyzero16@gmail.com>
+In-Reply-To: <20261213112220.533100-1-cyyzero16@gmail.com>
+From: zhu xin <zxyan0222@gmail.com>
+Date: Mon, 14 Dec 2026 15:48:14 +0800
+X-Gm-Features: Aa3M54oguiG3gEeJhs-cQ7zrWpd0tmsPrkFK7Zq7ejWoCMarnyeSNIq29k4325U
+Message-ID: <CAP7veTJmm+sB-K1FMiUmmNgK3jea4oVFg6qHE_rs7qFiTDfxOA@mail.gmail.com>
+Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via
+ shared-memory mmap
+To: Yiyang Chen <cyyzero16@gmail.com>
+Cc: alexandre.torgue@foss.st.com, andrew+netdev@lunn.ch, chenhuacai@kernel.org, 
+	corbet@lwn.net, davem@davemloft.net, edumazet@kernel.org, jstultz@google.com, 
+	kuba@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	maxime.chevallier@bootlin.com, mcoquelin.stm32@gmail.com, mlichvar@redhat.com, 
+	mohd.anwar@oss.qualcomm.com, netdev@vger.kernel.org, pabeni@redhat.com, 
+	rdunlap@infradead.org, richardcochran@gmail.com, rmk+kernel@armlinux.org.uk, 
+	sboyd@kernel.org, skhan@linuxfoundation.org, tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Andrew,
+ Hi Yiyang,
 
-A follow-up on the MDC clock. I measured what I could, but I have not
-looked at MDC on the wire yet.
+Thanks for the detailed and very helpful feedback.
 
-The 100 MHz work clock really is four times the 25 MHz one. With the
-UART divisor left alone, switching the UART clock mux from 25 to
-100 MHz moved the baud rate that decodes cleanly from 115200 to 460800.
+> One of the challenges I encountered was the relative frequency
+> offset between the PHC and the system counter.
 
-For MDIO I held the bus lock and read register 2 of the PHY at address
-8 in batches of 1000, polling the start and done bits directly. With
-the LSP1 divider field at 39, the median read took 29.484 microseconds
-with command bit 12 clear and 29.486 with it set. With the divider at
-79 both took 58.722 microseconds. The PHY ID 0x84b9 read back the same
-every time. The driver itself is a bit slower, because it polls every
-10 microseconds. Afterwards I put the divider and command registers
-back and unloaded the test module.
+You are absolutely right.  The mmap scheme interpolates assuming the
+PHC and the system counter advance at the same rate, which is not
+true.
 
-So doubling the divider doubles the read time, and bit 12 makes no
-difference. The old comment that calls bit 12 an MDC divider looks
-wrong. 100 MHz divided by 40 would give 2.5 MHz, but the read time
-alone does not prove that, because I do not know how much of it is the
-frame and how much is the controller. I will say that in the driver
-and measure MDC on the wire before I send the networking series again.
+> Whether the existing auxiliary POSIX clock infrastructure in
+> mainline could be a good fit for this use case.
 
-Best regards,
-Navid
+I agree it is the right approach.  It reuses the existing timekeeping
+and clock_adjtime() infrastructure, phc2sys can steer it to the PHC
+with both phase and frequency correction (no discontinuity), and
+applications read it via vDSO with no syscall.  I verified this on an
+arm64 board: CLOCK_AUX0 reads at ~44 ns via vDSO, and clock_adjtime()
+with ADJ_FREQUENCY / ADJ_OFFSET / ADJ_SETOFFSET all work.
+
+So the shared-memory mmap ABI proposed in this RFC is not needed and
+I will not pursue it further.
+
+Thanks again for pointing me in the right direction.
+
+Regards,
+Zxyan
+
+On Sun, Dec 13, 2026 at 7:22=E2=80=AFPM Yiyang Chen <cyyzero16@gmail.com> w=
+rote:
+>
+> Hi Zxyan,
+>
+> Interestingly, I have been exploring a very similar approach at
+> work and ended up implementing a shared-memory-based solution
+> for fast PHC reads.
+>
+> > - Is the fixed 10 ms default refresh period sensible, or should it be
+> >   derived from the PHC/counter drift?
+>
+> One of the challenges I encountered was the relative frequency
+> offset between the PHC and the system counter. While periodically
+> refreshing the base timestamp helps limit the extrapolation error,
+> it does not compensate for the frequency offset itself.
+>
+> This may introduce time discontinuities when the base timestamp
+> is refreshed, resulting in either forward or backward jumps even
+> when the PHC itself advances continuously.
+>
+> Similar to the current proposal, my implementation does not
+> compensate for the relative frequency offset either, as the small
+> discontinuities introduced by each refresh are acceptable for our
+> internal use case. However, for a general-purpose interface in the
+> Linux kernel, I think this is an issue that needs to be addressed.
+>
+> I suspect that addressing this properly would require some form of
+> frequency estimation and clock discipline, which might introduce
+> considerable complexity if implemented in the kernel.
+>
+> This made me wonder whether the existing auxiliary POSIX clock
+> infrastructure in mainline could be a good fit for this use case.
+>
+> Auxiliary clocks provide independently adjustable software clocks
+> with vDSO support for fast userspace reads. With the auxiliary clock
+> support in phc2sys, an auxiliary clock could be synchronized to the
+> PHC through both phase and frequency adjustments, while applications
+> could read the synchronized clock without a syscall.
+>
+> It seems that this approach could achieve similar goals by reusing
+> the existing timekeeping and clock synchronization infrastructure.
+>
+> Thanks,
+> Yiyang
