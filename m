@@ -1,67 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255507;
-	b=yaFPs8qiG8Dp2Bt1EEvsmYMdDp1fFDFaXoXCnFDDriVQcGGmXirFo0Mx4wFxrt9q1W2s
-	 C4D3muHPecYh/iVCE0AOjIR0JVc5bpLO1K68WpPaHWYuF4KrNcIm9SboSk7b4kw72PdVw
-	 ZKW+P/wwQP/tjCteV7wKhfvPjkIn1a87bUurgrMGDuqL0ru1JnEgOFOA8ObPkJH3oVmTg
-	 018k/YstPNpHAcXYSbxr7XPXea78K09WI6Oo5+YRyJgmJAcww9xQRDfHMf2GQ0aWq/VxI
-	 MqZo6DXjPuNoUJPeaqXzmN7aIg9f5idcojknqlrm3gxo8ldOPSP1Zkq6A0ybUT59Lkw==
+	t=1797256048;
+	b=ouzfwVW1nXDxPdZZqH87MDL42emTBfpEaeTDTLar7xGX17T+BGqfqvzQLgKLb/arJ9Ug
+	 g0bR7gZ8wmY8x+Mr+YiFkcotSyCjKuDQ3CBJfJgCwe7bSKx32c4pOojLgOV5k0B8OUR08
+	 qKprmx21uzKSqG/BXGHbtxss+MuL78JpSZ6gaDQ3Ge39FunYeTRkjmUc56dRruG2BLans
+	 mK9IIAPsEI9hbv+Ahlou6syCSju2SYMx7gAaUd3CabFQqo3ofE4Fko5NAru9mC59juJCf
+	 +JhPOOZWca5ZhFZEOcaW/yHBuegoC2zJ26MPZqxJbLuNB4idh+F8pRW60R0sPT4hJwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255507;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:From:To:
-	 Subject:CC:X-Mailer:References:In-Reply-To;
-	bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
-	b=JbxUQrYfRSYbXGX5gI+ck60MoxmUzsOzAr1zveIoJw5hrnM54nt0YIdCcGa6PfNxabaC
-	 Vnj3/LBe1h8zE7ZrsMUBSdvbFbj8EuCkiT3QWimVrwTLKD1XC9SQlYuUgXguAJ5zgJ+pe
-	 L/7VRaTld2TRSXItI/LIww4FH6SM7g0kLg159TKhdZ+aK61OEsWyQFnlJOHLyJ/GSifJI
-	 X0meg+IzTo32fT4nmvaAccUDu2Bu5Gg/oUX3sajqdUwkZrv55DHY37m5q2NaGqkDHIJVH
-	 awT9s5eyhWMC8mcUGfeb+MYbjYJhjqjt9w0U/cKDQXo7H3a2nKcBcOypK72IJ3w+QJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256048;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3VxeXEYyoe97c9pASr9CWHMsArulbGclC6fHXtUbYeg=;
+	b=NQGdMRudy6ahZ+MSw+gAMriFXwM5fzI4cO0HZaASUJkzf4uKkPraN1bXPj3oaELDgFx0
+	 y/fAUJ/fJyMoJSuGAbGlmmmXejYbwynTZulMAqXtpuhZ/6FQx2D6c6wDE7UtD3Q9K86D8
+	 9TnGdGCP+W4kZqE1YSMMVpWGJMVly4P6w57VUs+KM4QLzm8c6yXeCPRBte+qZ/3PvqsG4
+	 hLtiWn0yFzsAarWRALESZzfIS+9G95W3M3dBEoDi4JttYBBdSimLtrL3IeCNH4h7poTZP
+	 O7t4F3IMbzpGHYlPsaYA7IIJi3bA/RxCcubMuwGn6qb0LTFOb+54nUWWU1VH1wOc0hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d6iGk3Fh;
+	arc=none smtp.remote-ip=95.215.58.7
+Received: from mta1.migadu.com (out-7.mta1.migadu.com [95.215.58.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A685606A327;
-	Mon, 14 Dec 2026 13:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A685606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC4E606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC4E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797255507; x=1828791507;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   from:to:subject:cc:references:in-reply-to;
-  bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
-  b=ZR5VMSbEs6qPI0lJiiTXh95Offme/yeeUM7z//QZMX+zedf6JKILDw5T
-   e1hFviBBK+gywpjRcTOZoOYhxmYA4JKHCpRZMHuvnYCU+sV1jxszLhgCw
-   VjD4UCtzAIKvZIxjg9VI+gAuyyuQ5engewFX5bSVKVm2oNAxkBsh714Wo
-   h/G1byMa9OklljMLTCsaDA8ewQIosxmQ9uMt79e6AmmOiQCKBDjRt+25N
-   Cu47MIoTglQHlEjk1AN2TBb9ubXExGmnfIpjPVBN6TChuVK2CvYxx8Am8
-   Fk+i3Uy4DrwEUiHGC5khfu/rQeize1CtTP4+IJLxELUbl80c97yE5AaSo
-   g==;
-X-CSE-ConnectionGUID: UcrfTzXASCOAy8KDyN4+YQ==
-X-CSE-MsgGUID: FPtJVfOxRoWWufB2iIggGg==
-X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
-   d="scan'208";a="234891571"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 06:38:26 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 14 Dec 2026 06:38:25 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 14 Dec 2026 06:38:25 -0700
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d6iGk3Fh
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NVtsXP3arPAvN/0DLh3pQPuofbRcCRocpsDrQflgNZg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797256046; v=1; x=1797860846;
+ b=d6iGk3Fh8N55b3sucCUHUydaiNZ/MVydEGOcwIXqk2FBYGvjJEnQVRgpJk6uRg1jVTsDD+Og
+ VIwG6EoJViCmCBMzYRmHqN71Owuogp+kSeBtGZne0veYwbsRpwOO5Uy2uK2CcwGm1Ppip//3zUB
+ ZSNTrjB4Q9tS1AYduQAamRX0=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id cba00ec908116ffa;
+	Mon, 14 Dec 2026 13:47:25 +0000
+X-Mizu-Trace-ID: cba00ec908116ffa
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <17a3987e-a3df-4de8-ae60-e063ee286147@linux.dev>
+Date: Mon, 14 Dec 2026 13:47:24 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,76 +58,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 14 Dec 2026 14:38:18 +0100
-Message-ID: <DNKHWHZZSMRA.2OW235QQ7QMDU@microchip.com>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: Colin Foster <colin.foster@in-advantage.com>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Subject: Re: [PATCH v2 2/5] mfd: ocelot: Select the chip through match data
-CC: Lee Jones <lee@kernel.org>, <UNGLinuxDriver@microchip.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	<mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>
-X-Mailer: aerc 0.21.0
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-2-d0b811aebfbf@microchip.com> <axxjaB_euYx3rEcq@colin-ia-desktop>
-In-Reply-To: <axxjaB_euYx3rEcq@colin-ia-desktop>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] ptp: ocp: fix an uninitialized timer in
+ ptp_ocp_detach()
+To: Andrey Misiurov <andrey.misyrov@gmail.com>,
+ Richard Cochran <richardcochran@gmail.com>
+Cc: Duoming Zhou <duoming@zju.edu.cn>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261213173056.3774835-1-andrey.misyrov@gmail.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261213173056.3774835-1-andrey.misyrov@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri Dec 11, 2026 at 9:56 PM CET, Colin Foster wrote:
-> Hi Jens,
->
-> On Fri, Dec 04, 2026 at 01:02:37PM +0100, Jens Emil Schulz =C3=98stergaar=
-d wrote:
->> The SPI interface bootstrap, the chip reset and the child devices are
->> hardcoded for the VSC7512. Pass the chip through the SPI and OF match
->> data, and select the serial interface configuration target, its
->> registers, the IF_CFGSTAT readback value, the padding byte calculation,
->> the soft reset register and the child devices with a switch on the
->> chip. This prepares for adding the LAN9645x switch family.
->>=20
->> The VSC7512 soft reset defines get a VSC7512 prefix. The reset is
->> polled with regmap_read_poll_timeout(), which returns at the first
->> failed read instead of retrying until the timeout.
->>=20
->> The chip numbers start at 1, so the probe fails for a device bound
->> without match data. Otherwise there is no functional change.
->>=20
->> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaa=
-rd@microchip.com>
->
-> For the VSC7512
->
-> Tested-by: Colin Foster <colin.foster@in-advantage.com>
->
-> Also, FYI: this might be somenthing you'll see.
-> https://lore.kernel.org/all/87a599dsy7.fsf@prevas.dk/
+On 13/12/2026 17:30, Andrey Misiurov wrote:
+> Since commit 8bf935cf7898 ("ptp: ocp: fix use-after-free bugs causing
+> by ptp_ocp_watchdog") ptp_ocp_detach() deletes the watchdog timer
+> unconditionally. But the timer is set up only in ptp_ocp_init_clock(),
+> and only if the board has a pps_to_clk resource.
+> 
+> So detach deletes a timer that was never set up if the board has no
+> pps_to_clk (the ART card), or if probe fails before
+> ptp_ocp_init_clock(). The timer is zeroed memory then.
+> 
+> A debug kernel reports it and turns lockdep off:
+> 
+>    INFO: trying to register non-static key.
+>    The code is fine but needs lockdep annotation, or maybe
+>    you didn't initialize this object before use?
+>    turning off the locking correctness validator.
+>    ...
+>    Call Trace:
+>     <TASK>
+>     dump_stack_lvl+0x110/0x1a0
+>     register_lock_class+0xe4a/0x1330
+>     __lock_acquire+0x822/0x43f0
+>     lock_acquire+0x1e0/0x660
+>     __timer_delete_sync+0x185/0x1e0
+>     timer_delete_sync+0x18/0x30
+>     ptp_ocp_detach+...
+>    ...
+>    ODEBUG: assert_init not available (active state 0) object: 00000000205e608d object type: timer_list hint: 0x0
+>    WARNING: CPU: 1 PID: 7171 at lib/debugobjects.c:514 debug_print_object+0x1b9/0x300
+>    ...
+>    Call Trace:
+>     <TASK>
+>     debug_object_assert_init+...
+>     __try_to_del_timer_sync+0x77/0x180
+>     __timer_delete_sync+0x102/0x1e0
+>     timer_delete_sync+0x18/0x30
+>     ptp_ocp_detach+...
+> 
+> Set up the timer in ptp_ocp_probe(), before the first error path that
+> calls ptp_ocp_detach(), and only arm it in ptp_ocp_init_clock().
+> 
+> Fixes: 8bf935cf7898 ("ptp: ocp: fix use-after-free bugs causing by ptp_ocp_watchdog")
+> Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+> ---
+> Found while reviewing a 6.12.y backport of 8bf935cf7898.
+> 
+> I do not have a Time Card, so I tested it with a small test module
+> that calls ptp_ocp_detach() of the loaded ptp_ocp on a zeroed
+> struct ptp_ocp, set up the way probe leaves it when
+> pci_alloc_irq_vectors() fails (the traces above are cut below
+> ptp_ocp_detach()). Tested on a 6.12.88 debug kernel with lockdep and
+> debugobjects. Without 8bf935cf7898 nothing is reported; with it both
+> reports appear; with the timer set up first, as this patch does,
+> there are none.
 
-Thank you for testing the patches and the heads up. I had not seen that ser=
-ies.
-We handle the reset problem in patch 4 here. LAN9645x uses 15 padding bytes
-out of reset.
-
-Before the reset, we configure padding bytes to 15 in the SI. This way,
-whenever the reset hits the configured padding bytes stays the same. The
-register reads 0 in either endianess, so that does not need special care.
-
-Unfortunately this trick does not work for VSC7512, if it comes out of rese=
-t
-configured with 0 padding bytes.
-
->
-> I never got around to updating the patch, and I believe the MDIO work
-> was dropped. It doesn't have any real observable effect on the
-> functionality, but is probably worth a clean up. If you're performing a
-> SPI reset, you might come across it.
->
-> Thanks again for the contributions!
->
-> Colin Foster
-
-Thanks,
-Emil
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
