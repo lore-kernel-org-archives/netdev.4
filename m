@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239274;
-	b=Z70vm4UYapy28DKMXiRw5R7eJPbWLHD7OfN3tfCFLVlNv4irVP8ISiC4B5Q3ArNysGi5
-	 9Rnm3j6f3n0L2Xx72F0yR531dH583xvm3yc4JLMi97LwPcWsyeQ8noywj938RWgtyLUmX
-	 HjsjmYDO0LoLHYDNSrjCU9I5yKghLT9CTHCMzVucnKFs6dmGK4Cw4nBC/OF/vBE+9Bvhn
-	 9PN4y/zrxdNXIgE0GjaHJujGj3iqw7b9Fl7ZahiqDmW8BDUfiloGJfkbTsDNhYaKEL5qa
-	 ilsOS6Hl2Z7KBREwP+MlPHrTx/G/7nAeLkAMcfLrCKvu+ClqNi7Ws6xVQMKPJ8zmQcg==
+	b=t3+ASOcyh/er8FK1F/O11JhdwaqJ5DtkvaPHKR4kAS2YjjJW5oOLe8zw9htxgkDWfoDn
+	 +e8z8r8O8FZu9ZJpn3uN0NIztLfvrM20iwr+C6504Dc3+oyxQfhalsviaZGoALCA7RRfX
+	 e5IqifAXfJsL3AWAB1/ErPX5bqGtQTvFTArfNaJqXkqJ4WYF3/CYpLpRxlojpjcFI+ryZ
+	 F4ICX1hnlxuRPJVDMQmqUQALKYAD9O+6L4Z5VChh9lzXcKNZNmHlp9uVtVyObLGLJQqDy
+	 5XVzh1FfC4tnyNWx4zy/Opcm7wAQKECrRoQdnT6rMSTYr93R4xVOQQ/eMIhgCx0FIIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HDh9K1izFddSKuvJqQngTEAV5HYVu7XbQA4qwU+ROKM=;
-	b=WpI4LdvcbWTQBoprtvzlTkWXEQCXCY4IFqqx2TgZA9C4t5SvUm5QqvacmIzpyZ3mYLfb
-	 /kJXXjqbwwulxs3sg0Ez/YPAVR3mbKUht+uKvgRaSmaeBNEUNKlE0bdqlFB07b8sqh2Wy
-	 Nndtx+dEXPXDz8T3WdUY8v9i3dnUaQ93ewQO/CUaHOl7nKvp9gJwNtSMj+3PZR9tuTYwK
-	 SGxiPRx4inJ4NfDG2UnRySpLHd8vJHHyOphiDVvcTgjEi0/GlOKmXZY80s6jH7kn86HT1
-	 Sg954Q6hv5jVCTidFmIvquyQdCXapm86xZRXL5lA38BWeHrnNrta92VV9bJGH5uvuew==
+	bh=NXMrWEbmdR9mOB7PoEORcatgA2jAOPvtWmtS9d/zxjo=;
+	b=qmOAirRHGlNkNwS0VLzfgwy10p72ADKdtH88epVywVu++BLaifofmFh7BCFsx13QofUf
+	 4LlQYWjsqBFSGWPSnv+oIU8VWABbwc5H7B/0JaGcA1hSVcK9koj4jzNarpBdbBbjVXCe0
+	 jnWc6CisNsipQ65nBme51g8cxUibD+oszi3QOL1/5ZWy3Mrm86kFcyAsveAy04YjPZKv2
+	 PdcA8MSGruDx5nOw527ugjNVmaDAJ8R0otdb/KIPl9kFd7YKAH72zqZLLKBdaxZAvmjN/
+	 s50h3NVRUHxxGgg2dCuC66OLFUc/jxLWGjbuNzqvE3PDtBaPGHiA7CEGEW9RG7I7GSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB+L2bUe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVeGw6CL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0720160A5BC5;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0724560A5BC7;
 	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PB+L2bUe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E83DA1F01574;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVeGw6CL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9E5A1F01801;
 	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239273;
-	bh=HDh9K1izFddSKuvJqQngTEAV5HYVu7XbQA4qwU+ROKM=;
+	bh=NXMrWEbmdR9mOB7PoEORcatgA2jAOPvtWmtS9d/zxjo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PB+L2bUeYGZmMck/OFe976RQAcEtdU+Z3LmNY9XkU37iCpGXCwuz/qC2eFro8FdVL
-	 4eMpmDnJPW4xl1xzsV2tpgrQydvkKdXatKpDkT4zHSz6wLtXMnk88498M5JQ3I+JiT
-	 Db2nkxWVOJneozZvXvWRqSGCzNXXntaobNPvj9tQQj9Tt3K022WxI7uyvBYBg55jel
-	 p3xqDHbjxPGLTkpd8pwoDtxMdD1HgKaIESavG+Q5AH5SUoLFpk8k8Jt0A0IA1fy3v9
-	 FGC5fY0NfhOiR6/NqMd4i1MX3pgv93iPlx2ftXIP64KZHmtV08kWkbopIjBEDclZTG
-	 GRwZTWwC/CK0g==
+	b=iVeGw6CLwerjj3z0pqof/Ev4wG0M9DvDecr0whCKnn2o8/OdsWmvUtqW/N+UuZEr5
+	 BsSHbQt5ouXBxwjxbISKNtYjBV11QSSLGHebDQ9dtQRBcb2srsLH/TbyramarP3VOq
+	 RY+NIZg191cQS/AhaLaHRdXXZZwOjFPtvbY3u1X/e+3jdCawerHlpe+1kwria7wPYt
+	 G2XH2+eniMMu9X5ZbDct0CsouuqOyXRXuv8FxrT9Zt8zWvWebISwXwYT7hobf8ANiT
+	 tvVCglRfXb9YRtd/3ZqKxKdGEjF6gn35QCaNVCbhrr6mRGELf08CV86bKo3oIfOy/C
+	 /dkmmJNVMlcdQ==
 Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Paolo Abeni <pabeni@redhat.com>, 
-	stable@vger.kernel.org, "Maciej W . Rozycki" <macro@orcam.me.uk>, 
-	"David S . Miller" <davem@davemloft.net>, netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>
-Subject: Re: [PATCH net] FDDI: defza: Initialise ring_rmc_tx_size before
- requesting the IRQ
-Message-ID: <20261214-elfish-sophisticated-squid-3b8b3e@quoll>
-References: <20261212044326.2938711-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Huazhong Tan <tanhuazhong@huawei.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Shuaisong Yang <yangshuaisong@h-partners.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jijie Shao <shaojijie@huawei.com>, 
+	Hao Chen <chenhao418@huawei.com>, Yunsheng Lin <linyunsheng@huawei.com>, 
+	Peng Li <lipeng321@huawei.com>, linux-kernel@vger.kernel.org, 
+	Kees Cook <kees+treewide@kernel.org>, netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	Jian Shen <shenjian15@huawei.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net] net: hns3: shut down timer and work in
+ hclge_state_uninit
+Message-ID: <20261214-humorous-sambar-of-finesse-905aa2@quoll>
+References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,68 +65,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044326.2938711-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:43:25 +0800, Yuanfu Xie wrote:
-> fza_probe() requests the shared interrupt handler before it initializes
-> fp->ring_rmc_tx_size; that field stays 0 until the later assignment of
-> FZA_RING_TX_SIZE because the netdev private area is zero-initialised at
-> allocation.  The handler is therefore live during that window with a
-> zero ring size, and any TX_DONE event delivered in the window (e.g. an
-> event pending on the line when the handler is installed) makes fza_tx()
-> execute a division by fp->ring_rmc_tx_size.  The driver's own comment
-> already notes that transmit done interrupts can trigger during reset,
-> which is one way a TX_DONE event can be pending at request_irq()
-> time.  The resulting divide error raises an oops in interrupt context,
-> which panics the kernel ("Fatal exception in interrupt"):
+On Thu, 10 Dec 2026 16:02:26 +0800, Yuanfu Xie wrote:
+> hclge_uninit_ae_dev() calls hclge_state_uninit(), which sets
+> HCLGE_STATE_REMOVING and then drains hdev->reset_timer and
+> hdev->service_task with timer_delete_sync() and
+> cancel_delayed_work_sync().  The misc vector interrupt is only disabled
+> later in hclge_uninit_ae_dev(), so an in-flight hclge_misc_irq_handle()
+> can still run while this is going on.  On the HCLGE_VECTOR0_EVENT_RST
+> path it calls hclge_reset_task_schedule(), which passes its unlocked
+> !test_bit(HCLGE_STATE_REMOVING) check and then re-queues the work with
+> mod_delayed_work(hclge_wq, &hdev->service_task, 0).  Nothing stops that
+> rearm once cancel_delayed_work_sync() has already returned, so the
+> cancelled work is queued again.
 > 
->   Oops: divide error: 0000 [#1] SMP KASAN NOPTI
->   CPU: 0 UID: 0 PID: 85 Comm: insmod Tainted: G  O  7.3.0 #1 PREEMPT(lazy)
->   RIP: 0010:fza_interrupt+0xf8e/0x1780 [defza]
->   RAX: 00000000ffffffff RBX: 0000000000000000
+> The requeued hclge_service_task then runs while hclge_uninit_ae_dev() is
+> unmapping the device registers and destroying hdev->vport_lock, or after
+> hdev has been freed, and faults in hclge_get_reset_level():
+> 
+>   BUG: kernel NULL pointer dereference, address: 0000000000000070
+>   Workqueue: hclge hclge_service_task [hclge]
 >   Call Trace:
->    <IRQ>
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    handle_simple_irq+0xdf/0x100
->    resend_irqs+0xac/0xe0
->    tasklet_action_common+0x187/0x200
->    handle_softirqs+0xf8/0x570
->    __irq_exit_rcu+0xf3/0x150
+>     hclge_reset_service_task+0xff/0x760 [hclge]
+>     hclge_service_task+0x5d/0xb70 [hclge]
+>     process_one_work+0x5a7/0xcf0
 > 
->   Kernel panic - not syncing: Fatal exception in interrupt
+> Found by a static analysis of remove() ordering in network drivers.
+> Reproduced in QEMU on a stand-in PCI device with stub modules that fake
+> the device register page and firmware responses, pausing
+> hclge_reset_task_schedule() in a kprobe to widen the window.
 > 
-> Found by a static analysis of interrupt-request ordering in drivers.
+> Fix this by using the shutdown variants in hclge_state_uninit():
+> timer_shutdown_sync() for hdev->reset_timer and
+> disable_delayed_work_sync() for hdev->service_task.  Both mark the
+> object so that any later attempt to start the timer or re-queue the work
+> is ignored, which closes the window without reordering the interrupt
+> shutdown.  hdev->reset_timer has a second unguarded rearm path that gets
+> the same treatment: hclge_reset_event(), wired up as .reset_event,
+> re-arms it with mod_timer() and no HCLGE_STATE_REMOVING check.
+> hclge_state_uninit() has a single caller (hclge_uninit_ae_dev), so the
+> change covers all remove paths; probe failure paths do not go through
+> it.  The VF driver has the same pattern, with
+> hclgevf_state_uninit() still using cancel_delayed_work_sync(); this
+> patch does not change the VF driver.
 > 
-> Move the existing initialisation of fp->ring_rmc_tx_size (with its
-> comment) above the request_irq() call.  The assignment only writes the
-> constant FZA_RING_TX_SIZE and is later overwritten with the value read
-> back from the adapter's init command, so moving it changes nothing
-> else.
-> 
-> Fixes: 61414f5ec983 ("FDDI: defza: Add support for DEC FDDIcontroller 700 TURBOchannel adapter")
-> Cc: stable@vger.kernel.org
+> Fixes: 7be1b9f3e99f ("net: hns3: make hclge_service use delayed workqueue")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on the v7.3-based debugging kernel (KASAN + LOCKDEP) used to
-> reproduce the bug.  The natural window is only the few microseconds
-> between request_irq() and the assignment, so the test widens it: a
-> test-only kprobe module busy-waits 5 s on return from
-> request_threaded_irq(), and a stub TURBOchannel device raises a
-> TX_DONE interrupt every 20 ms so one lands inside the window.
-> Without the patch, three consecutive runs of this test each hit the
-> divide error in fza_interrupt() shown above and panicked; with only
-> this change applied, the same run no longer hits it (the probe then
-> fails on the simulated hardware with the expected -EIO from the reset
-> timeout).  On torvalds/master b83b037f934ea2bc I
-> verified that the patch applies and passes checkpatch --strict; the
-> driver is unchanged there since v7.3.  A reproducer (a stub
-> TURBOchannel bus module plus a device simulator) can be provided
-> privately on request.
+> Environment: Linux 7.4-rc6 (292ac9b693fa) in QEMU with a debug kernel
+> config (KASAN, lockdep, CONFIG_DEBUG_OBJECTS).  hnae3, hclge_common,
+> hclge and hns3 were built unchanged as modules from that tree.  No hns3
+> hardware is present, so the PCI device is a virtio-net-pci stand-in
+> bound to hns3 through driver_override.  Three stub modules provide the
+> rest: one fakes the pci_match_id result for the stand-in, the device
+> register page, firmware command responses and the interrupt status bits
+> so hclge_init_ae_dev() completes; one kprobes
+> hclge_reset_task_schedule() and pauses there (2.5 s or 5 s) to widen
+> the race window; one invokes hclge_misc_irq_handle() directly in
+> process context.
 > 
->  drivers/net/fddi/defza.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+> Before: with the unmodified hclge.ko, the failure appeared in 4 of 6
+> runs with the pause in hclge_reset_task_schedule() (2.5 s or 5 s):
+> ODEBUG warnings on the service_task objects, the workqueue warning in
+> __queue_delayed_work(), and the NULL pointer dereference in
+> hclge_get_reset_level() from hclge_service_task (excerpt below, from a
+> 5-second run).
+> 
+> After: with only hclge.ko rebuilt with this change and the same
+> procedure otherwise, hclge_service_task no longer ran; the ODEBUG
+> deactivate warning, the workqueue warning and the oops disappeared.
+> Two reports remain in that run and belong to the stubbed timing: a
+> caller-side KASAN use-after-free in hclge_reset_task_schedule() and one
+> ODEBUG assert_init warning, because the artificial 5-second pause
+> pushes the rearm call past the hdev free, where it writes freed memory;
+> under real interrupt timing the misc vector is disabled before hdev is
+> freed.  Driver probe and unbind completed normally in the patched run.
+> 
+> The patched module builds and loads; checkpatch.pl --strict is clean.
+> The fix was not tested against kernel selftests.
+> 
+> A reproducer is available privately on request.
+> 
+> 	...
+> [   17.755136] ODEBUG: assert_init not available (active state 0) object: 00000000637475e2 object type: timer_list hint: hclge_service_task+0x0/0xb70 [hclge]
+> [   17.808787] WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: insmod/111
+> [   17.862062] ODEBUG: deactivate not available (active state 0) object: 00000000bdcfd6e2 object type: work_struct hint: hclge_service_task+0x0/0xb70 [hclge]
+> 	...
+> [   17.880204] BUG: kernel NULL pointer dereference, address: 0000000000000070
+> [   17.883676] Workqueue: hclge hclge_service_task [hclge]
+> [   17.889122] Call Trace:
+> [   17.889272]  <TASK>
+> [   17.889404]  hclge_reset_service_task+0xff/0x760 [hclge]
+> [   17.890025]  hclge_service_task+0x5d/0xb70 [hclge]
+> [   17.890329]  process_one_work+0x5a7/0xcf0
+> ---
+>  drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
