@@ -1,118 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797256474;
-	b=NWNw0dP4lDwvI9GJuIkzGIPrE6sV1xEsAERb00HVNrAeUFnpxwEaHRwfP9R6vdIfcjAK
-	 VLVy4+PxLcQGFlUCOjl0wwzN9fzIDS4CwT5eGzQbVCpUbQSjbZY2PGQ5WrCY18ZyOAaf2
-	 syHoyaxAqosn7Nd5uAc4j0/7oGPByf9/wCOO6llhQkuq9LZk4qPVS0vk4zdJQc1A0d30u
-	 5uMQG1xAcJKJf0WOeV9qydBRyDF4196iPJSnK3ID9z4BmYedsARe6ZYZS2VEdsfm2gpAx
-	 rvesJbfVNyqM6mXh7Mj9Ah7M5xfoFR8C+ilacg2lMwaQvKAEu8k0K3V3LchoO/fqXUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256474;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
-	b=damE0TWzD5eNZeRBMRRcM1XcuJw9wzrtQoQ1tdFanrSsxTXFBdpzOG6Ut8jL9WpEBmAl
-	 wH64Wawh++Uov1vIdsEW94Z7geq1qpHyVlEkcTzKCmeFNBcz88VXnZDxsRiY0SUD5Sm7q
-	 tNfpSmIqIBV8MJuPjUBPD+eLqAko13COlD3ofNsLk9W4VGBIAEbYzjCc3u1U7AO/k4Gwz
-	 RKgh5mMhJV7X1Pdaf4VAWo4VHOl4MpIHTAvScqtYR3sDplPMj+vxtNvbS99LvVqEFeaCn
-	 I/InGmRwKQh7ugd6O0uAyw98pOLWcPoL34NYi4FMxFsvEkudqrNHZAClPRrB1Amloaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SkNn2azF;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jyy7GWz2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797256520;
+	b=s8gV7K1cSBvdarHWmdhQWADhAGWYJvmonn3EBRegiFkY8Xt5FctseUYdGmvOx7cK+pt/
+	 htnMcPwWwP6B611FWb/PfwpG/NPb/6S+oDEWPKwBFw6gaCtFK7upFrtD8NhF6DLbsgs/x
+	 KmCTFflhU6wgXuyarrenpxV9QyKzYFNqiEc/BP5u675djxzPUXv3iEae8IRxtZGYD7eXk
+	 i+WdCqcFPJJ/bkPKf/oY8tbM9dS7vtSFfLls1BACw2QU9qmQxbRs8NZJjhwOrFrpiocCW
+	 7eguBvglssVED+bIbLx5RpvSrEdom2/QB2NAINlckmCKlhShbpIZVXUQ5aEQEFuzzfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256520;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=O6aEsZ3UzGRczk7WeO6TMAMBkLAihOQBb69piC+12XU=;
+	b=GH6jhN21SOcrQZ+jHu+zBnDSI3fAUY6knONc/NkmyCbf8gTmxJYFg+lOQDnDjDM1maQY
+	 iSG/4I0KbmBYHd06ntqc1cks2QrTxfU6IS2W+Fl53kp+3lJzJR+b4elAt2MVshxolv102
+	 sd213VpyTog009FeAhBwm446Saj5OsoeHa1HQdk7eHRhZZjBqTM4cX09/zCYggyDHsjXt
+	 o9KEFzqGdF8kDqOWQ8nK3crxDLlu0a3dA5+OvIyJXbxYrWUvD86PSIO6QiDtEmjRuwjNt
+	 7UiKwU77n0T/BL3npyjTVrtm0rQXxYwV+L/c0D1dH5Fv6kXeMJ2+bpmdmSbT1k4Jk4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=t0okyHpD;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7713A606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7713A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B1A606A331;
+	Mon, 14 Dec 2026 13:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B1A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SkNn2azF;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jyy7GWz2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797256472;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
-	b=SkNn2azFxswP5albSaZ+hEIfFzB40PsJU+SEFxPSOblz5u8GjmZx8XJNGdqecnKtxf2mU9
-	Gv+bENp3W5S6SFusjGol6Sow3NqCY7LV9+Iie6kTXsjPmll3xn1ZpLan6VpWIYnTYqhCWb
-	XkNQOz4NSJocR8ecUSJz8vSnyonKweo=
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-605-X8PKudifNaO-kthttTcrSQ-1; Mon, 14 Dec 2026 13:54:30 +0000
-X-MC-Unique: X8PKudifNaO-kthttTcrSQ-1
-X-Mimecast-MFC-AGG-ID: X8PKudifNaO-kthttTcrSQ_1797256470
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921df409d6cso2085046d6.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:54:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797256470; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JZFw8NH0la3xmfntM43/u/72ETXHb9sOYxZlufqn7+t6ae7uqZ8UaseBSViglxHWgg
-         +0q6nH+rlCTsWX1DtLeMFCG5i6crlQ2QWe+L47wNR+PYBAif6AcNTaxCqbCL7bbDGwlD
-         IwysKwdGloXqX8qL/AQaZ7TWfzOkg8lBXy0ekvDz4abSyDAyDtizxiwUKUySOeIoJ633
-         j6Pv78xDIVb09Nc4EZEvJaYHKbNk2UiGGjSkNS77bRS6zeYeMhUrHOsRO4FcPGFEvyPE
-         RpdUZwdvqIYIA+3p6UTOTTs9KMWTCwc6IMvLTwnPZYN+NCs0mipfsGswCqmbD332DMrF
-         P15g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
-        fh=DhgQK5sO+T5s/tNF8jmBBNHy/KENhFv60rYc5OvLL5Q=;
-        b=sZp9sEqfRRL08p4YQmAODX1bgJw/XxSc65pNtsKpyn/kSExgNmDbJ+R1mWsTHo61D2
-         S4mYTn0dAkgPUu+D7Ej8mLuOTG4SkNANssakMRPvEJCky4JKXDHnyT7t9993gIah6zij
-         evZ00p8hdQh1BfVhaMngHJgWRsx44xmOHtQl4Q27XFQPyzyXU7pF3pi+ovBVhLPYCOGG
-         kz7q2UfkxuayPIK4C1W9NaWO1dqfFANBkJpzxDNx2tPOgqC7srS9IZ1JWp4z5LMSTTec
-         HK0sGiw2/VuVsc4qm20vHvyiDoZ3ticpHa/xnDch8YlYpq5S2ingV9FkcSda/8inhfPO
-         ohhw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797256470; x=1797861270; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
-        b=jyy7GWz2KQCFBNU0Bzsatj7UxL1oI2vSd3FIaHKCLK6jQ4PSlVgtthY3uQEpI5lYd2
-         LXAZ3074kZlYs1XCD6hqSc4vniSaVyzKGeDJs9hAzbLaj3I9xuwJ0LvUTIYJj0QAd3Du
-         HFod/yKNLInmK2GNIbBMr1u8CWfUpVXuShVmc1/kOYFArlN0vXn9PCPixiiUXSneJZ6g
-         9DOnCFQtnFwSlNnHGr/+IuR75BooNwlSoz2BhsJeGY6v9oYQvNOGGMyoSC012THUF04C
-         oAGt5BT/BDPKFSJrRcBskBr26+LcZbNC+8CreHLYC3ycrSI0UAPid+pUg7EHT8zp/cp3
-         Gf4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256470; x=1797861270;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
-        b=edGYrQANRxEiNQ6uGAGfutt1s2WEwvDWPp4K78FmYNdg/Vfl057TgDl779pvFQl8f8
-         lrUIqwt4ypexQvVZGKvekW7IfYC07vdbkNUD9hJ4GAueAnYGo7smiUhtrlX4qIqV1yDy
-         vk9QnIPr4hqXQZ+HYAftMm58Kr9cbC/ABI4VCASlBkLc0jACAtpAwKIqZyTUWBTU+t8V
-         /g8voMZiNPR0hK7nTmii1yTZyvqik6MicAM6tJaH8bAFQHjTcCAhN71PtG7wTAgpPEYC
-         VoO+CeOPU0JP2Va3hh5QK1c+lnt7zPSlC6wBFr5NAUF9r8ODv6nMpd4gSFiR3aTbNV0I
-         2EyQ==
-X-Gm-Message-State: AB4q+uEfWVTbd3hni1Bd/yxb/9ACNlQOtBrPJ4ZEfLivhmzoStrmg6QE
-	2O88aUhHnmWeY6x8qOY0DDpDY2PwDX/346f/9WNPv+r8oD6elEcsHv1N+5HrElPIB0kbPAf8HuN
-	PYca1tr5UZYbe7Ba7KjfE5Iatlg6kGPCbqQkj35yeKszQyGqqY25gqwO1A8MUsYxlFl++iwu7zk
-	KaXbT9WqGQLp0hJ3x8/KWN0KASP7KbkXGr
-X-Gm-Gg: AZFdTZcNNHZTRdJxmxjYpzFFlo27jmXUg67sUMMASk+k6UMf27YU+hXd6pDnGVr2Szs
-	hIe9Jsqg1b0kMyMh+CENei9ZlpHAQkp2mfvWbLjEr7w2/V8sBEcx/67XQuGXB1HwSuN+3gWvNDH
-	z9IpS3E8Ym+AGsSsH/qIPwAPiB+thOkMvFj/pbuK7vr8swAsqIyM/2KdbA
-X-Received: by 2002:a05:6214:27ea:b0:921:223a:fb7c with SMTP id 6a1803df08f44-923f3b76336mr211462216d6.0.1797256470044;
-        Mon, 14 Dec 2026 05:54:30 -0800 (PST)
-X-Received: by 2002:a05:6214:27ea:b0:921:223a:fb7c with SMTP id
- 6a1803df08f44-923f3b76336mr211461686d6.0.1797256469535; Mon, 14 Dec 2026
- 05:54:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=t0okyHpD
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=O6aEsZ3UzGRczk7WeO6TMAMBkLAihOQBb69piC+12XU=; b=t0okyHpDoEMIfRahdNWTjQ5Nos
+	Fw2MAY/7TfTRGwZEHYuz7L0DPAtICdLoNNF8a84h3AtgQdQ4qHRb7Uf9u1pGjYOmGBUJqTbJ57cH5
+	ypNw77Xeg2orjtMj1jjh599w5E9zANPRCcwejxEcd8wZXe6Qpvj6JFl3NiMas+ohfHxA=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xd6Vj-0055Vr-Gy; Mon, 14 Dec 2026 14:54:39 +0100
+Date: Mon, 14 Dec 2026 14:54:39 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: dormancygrace@gmail.com
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	"Chester A. Unal" <chester.a.unal@arinc9.com>,
+	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
+	Landen Chao <Landen.Chao@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH RFC net-next v5 1/8] net: phy: add a driver for the
+ MT7620 embedded PHYs
+Message-ID: <af1e2928-07e2-4963-a326-8254076cd265@lunn.ch>
+References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
+ <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -122,72 +86,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211170758.91995-1-sstamou@redhat.com> <ax9Q7k5wct7X77wY@fedora>
-In-Reply-To: <ax9Q7k5wct7X77wY@fedora>
-From: Stella Stamou <sstamou@redhat.com>
-Date: Mon, 14 Dec 2026 14:54:18 +0100
-X-Gm-Features: Aa3M54o6R9nWFaXLrBu06rZEq5xQnIVURG5czJzqoASGxPosQbq933oyrI9k1n8
-Message-ID: <CANf_8NFWDRGfnOWAKoAyAQGWk0Qnc8xhjCvDAPK--MSP=q0c6g@mail.gmail.com>
-Subject: Re: [PATCH net-next] selftests: net: nat6to4.sh: clean up network
- namespace on exit
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, shuah@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com>
 
-Hi,
+On Sun, Dec 13, 2026 at 11:44:50PM +0000, Gleb Pesin via B4 Relay wrote:
+> From: Gleb Pesin <dormancygrace@gmail.com>
+> 
+> The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
+> tuning values that depends on the SoC package, written partly to global
+> registers behind PHY address 1 and partly to each PHY.
 
-Thank you for your review. I will update the patch to clean up the
-namespace inside an EXIT trap. This should preserve the test's exit
-status.
+This did not apply cleanly to net-next. As a result, none of the CI
+checks have been run.
 
-Best regards,
-Stella
+       Andrew
+> +static int mt7620_ephy_config_init(struct phy_device *phydev)
+> +{
+> +	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
+> +	int addr = phydev->mdio.addr;
+> +	int ret = 0;
+> +
+> +	if (addr >= ARRAY_SIZE(mt7620_ephy_local))
+> +		return -EINVAL;
+> +
+> +	/* Leave shared tuning retryable after an MDIO error. */
+> +	phy_package_lock(phydev);
+
+Is this because of an LLM review? MDIO errors don't happen. If they
+do, they are generally fatal. Don't make the code more complex trying
+to recover when there is probably no recovery. Ignore the LLM.
 
 
-On Mon, Dec 14, 2026 at 3:15=E2=80=AFAM Hangbin Liu <hangbin.liu@linux.dev>=
- wrote:
->
-> Hi Stella,
-> On Fri, Dec 11, 2026 at 06:07:58PM +0100, Stella Stamou wrote:
-> > tools/testing/selftests/net/nat6to4.sh does not clean up the
-> > created namespace on exit. This was verified by executing:
-> >
-> > ip netns list
-> > ./nat6to4.sh
-> > ip netns list
-> >
-> > Fix this by adding:
-> > ip netns delete "${NS}"
-> > at the end of the script.
-> >
-> > Signed-off-by: Stella Stamou <sstamou@redhat.com>
-> > ---
-> >  tools/testing/selftests/net/nat6to4.sh | 2 ++
-> >  1 file changed, 2 insertions(+)
-> >
-> > diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/sel=
-ftests/net/nat6to4.sh
-> > index 0ee859b622a4..e0e10a8a7e42 100755
-> > --- a/tools/testing/selftests/net/nat6to4.sh
-> > +++ b/tools/testing/selftests/net/nat6to4.sh
-> > @@ -13,3 +13,5 @@ tc -n "${NS}" filter add dev lo ingress prio 4 protoc=
-ol ip \
-> >
-> >  ip netns exec "${NS}" \
-> >     bash -c 'echo 01234567890123456789012345678901234567890123456789012=
-3456789012345678901234567890123456789012345678901234567890123456789abc | so=
-cat - UDP4-DATAGRAM:224.1.0.1:6666,ip-multicast-loop=3D1'
-> > +
-> > +ip netns delete "${NS}"
-> > --
-> > 2.56.1
-> >
->
-> With this cleanup, the test return value will be overwritten.
->
-> Thanks
-> Hangbin
->
+> +	if (!shared->init_done) {
+> +		ret = mt7620_ephy_init_shared(phydev);
+> +		if (!ret)
+> +			shared->init_done = true;
+> +	}
+> +	phy_package_unlock(phydev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
+> +}
+> +
+> +static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
+> +	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
+> +	{ .family = "Ralink", .soc_id = "mt7620n" },
+> +	{ }
+> +};
+> +
+> +static int mt7620_ephy_probe(struct phy_device *phydev)
+> +{
+> +	const struct soc_device_attribute *soc;
+> +	struct mt7620_ephy_shared *shared;
+> +	int ret;
+> +
+> +	soc = soc_device_match(mt7620_ephy_soc_match);
+> +	if (!soc)
+> +		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
+> +				     "MT7620 SoC identification unavailable\n");
+> +
+> +	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
+> +				    sizeof(*shared));
+> +	if (ret)
+> +		return ret;
+> +
+
+Generally, there is a call to phy_package_init_once() here, in order
+to initialise share registers.
+
+
+    Andrew
+
+---
+pw-bot: cr
