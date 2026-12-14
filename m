@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239276;
-	b=SQphRoI8aUgPs7aOpeAb3leKpasqXSPPDAT3pvD/mWxyK/uPVPuSfPHJkOymADO5WT69
-	 njA5fcDPPND2CNr2oIAdbTxgaoJag9T2KV69r/6C5QlGTVVoG6GArEA3Z7M/lO7XHFOrG
-	 4GNzarkH+RIQiRG3s/hNbE84OS53HO++J97Kvh9G9eAR5BK74qJIvL3RTJaHva5fteMr7
-	 NRahOaSt84mew1GigqBtjcRI6jBs3nzvHwZZIGI5IzAdMF2+3RSX6Io9Av1W105DGT8A5
-	 l5D97QNF3R/VkFkur8w4cVW4sEWzXHG0GN6EirYOXwHV7lwIs/dAOSe9QwPeTMiX3RQ==
+	t=1797239271;
+	b=aI6NdCQk9qAwUgLvjTIZLAQ8OLkNsnjffi0lzPB+u+2hWfofGZelp5/a/nXklgPpUXT+
+	 tfW9ENqloRRux416qNj8i6PTCrunIZFiL+qbRQtSVduWSK0fyfp9+FiX1npyzhFB/GR2n
+	 JRggte7FUAT9V6kp4xmzZLSFFZj05OCc34lOYUMAEMa9TKqNb1NM4oXQUL3wD2N3TsC6t
+	 3gZ612FYNJ5cC57Ppk8jP6riZtS6hQ5DcZa+z1lpLNG9/j0+ps5vhLwV5YgivKQSD6eNP
+	 P5T9bPz4reIKXVGVSC6+roYmk4FFxkibeAC+o/eQiCVZHU5AAPvG8Pg0/luR7uyri4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=24PTk77fyl9Z3BU4nvdIoIPL56s6fainafBsynTQKcw=;
-	b=V0Kx/tkz/+INroZMQbamRfxdjZ978wyh7Z0qERKLVdPV4Ad+Kzu4WnEqVOVlfhyupKvX
-	 vCve8DWjHvTukD0Ee9cCzTW0IQF/BltGiDtvfF0Ezbl+oM/46ep19uLR1XzhkIwCFaltU
-	 46phiYHf9/9fCcRatU8SgOMG0fE6h50UrJCvXNrWvgiYetCaR7EKbtzfkymzg1HQWaKhF
-	 UUlmBODIkLscWsrAwXSlQ20OU8WqCDhRbxNDVerxGZIDSFp/91VJ6s52Ob+doY+ZRmg+0
-	 +bruJY3Db5SHM5fQGSozmGM4iGziRJ1tI4Lf8MucSTnWCkrBsimS9guMPA1PqL9aAFQ==
+	bh=dznkn84mASQUIzcvV8UOgtnk0vFiah/uWruLAWMYSPo=;
+	b=j5FlOXg7xfinFp/C5VVIh7yBPdSjehhVVnrKD5W19/KUxY6zJZbMrvFmEwaOLOwaw9GP
+	 kECE00856TUCLcwkaTe8D2l+caSwGk6khsYVbnJ/9QI6ntNGPUJdi4hLqp2c3Q6s0MByQ
+	 kOXhg8T+VxltVKdLoNRHrVQ3pDx0yWfHml3zUhY7bHjWuldSUk1+pdmjfpBDBSflBuWw9
+	 /PTJaJLwaionuUg2ApYGeMPvDTafZnDr+RK+rWX2dabTa7BGwgge5L/l+lQWm+nPM103a
+	 pCy5eWo6fe+0Zs6toqBnTC/P2lEIcFW1uqHMoc4+Z44ewV6AAg+JgkMrCs8jNjcmndg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTcWAHg4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwodUWz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D14606BF4E
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FF6606A693;
+	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTcWAHg4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AF41F01809;
-	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwodUWz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1833E1F01569;
+	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239276;
-	bh=24PTk77fyl9Z3BU4nvdIoIPL56s6fainafBsynTQKcw=;
+	s=k20260515; t=1797239271;
+	bh=dznkn84mASQUIzcvV8UOgtnk0vFiah/uWruLAWMYSPo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dTcWAHg4Bko9Fpszsal2o/T54LFgrfU16KLOUUwRfF7wFdHa/agXK/NpJcgVpdK9M
-	 BSFwKlIY0vDfhCYglNENEWod/nVOSlNZsATXKC73WYdvQrVY/ccUa3mE1MQsKThgJp
-	 cy+pgiw4fPgPh+eSjAZb8gY+Lx31YvMQ86IsRj0eZG4bs+ZCwo3+wHHg1yjikQYSWR
-	 MMnqBn0O7XEknCUwVJIvx1OiIieDOvkD6ARCbTc8tE14wRBxdmHdWtu9f0BKIBG0mb
-	 nIIfe7KS98iDJst2Rls7jvg0lKRrOraL/plfJsDrTMNoDk+At+AB5scGm/k2PoekuL
-	 yWYXbiomL4bOA==
-Date: Mon, 14 Dec 2026 10:07:53 +0100
+	b=bwodUWz0nj5fkeJB1VzTCV8K0hPH8HVnNvyDyg1KVsjPPosSsC58pfeuiVUoTuOMK
+	 p6V/kfnwsC74CSKeeeMwzlEx2ubtsmVlJS/NXelEF1yCFsuaoDru/VIhLySWF5jaZN
+	 4HwRQRffSdWEx8Hw4f3fjBDkif6bu4lVD8njOKw3rSgJKVpZW2Ilfc4xlhGGNdZXb8
+	 xH55pBxELlVVCCIb1aQwl5iIJe90GFlIbfbEKBL2fBXlTboNFywfjkPYy2E+DVwV2T
+	 kIDXOeoClhcqFziQCnnABLoC9TkNr4l0PzK9ctqG5xG+rTH2yxnQPsIoxNe6FtJ09O
+	 4Zx11RonebhcQ==
+Date: Mon, 14 Dec 2026 10:07:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: sukhdeeps@marvell.com, netdev@vger.kernel.org, pabeni@redhat.com, 
-	davem@davemloft.net, richardcochran@gmail.com, andrew+netdev@lunn.ch, kuba@kernel.org, 
-	edumazet@kernel.org
-Subject: Re: [PATCH net] net: atlantic: initialize poll_sync before
- registering PTP clock
-Message-ID: <20261214-quick-avocet-from-arcadia-2d209c@quoll>
-References: <20261212073457.3132142-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Richard Cochran <richardcochran@gmail.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, stable@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] ixgbe: ptp: init timecounter before registering the
+ clock
+Message-ID: <20261214-prophetic-granite-dog-3b4ebe@quoll>
+References: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,87 +60,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073457.3132142-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:34:56 +0800, Yuanfu Xie wrote:
-> aq_ptp_init() publishes /dev/ptpN with ptp_clock_register() and only
-> afterwards runs INIT_DELAYED_WORK() on aq_ptp->poll_sync.  aq_ptp is
-> kzalloc'ed, so in between the two calls poll_sync is an all-zero
-> delayed_work, and nothing serializes the two steps against the PTP
-> chardev: ptp_clock_register() returns only after cdev_device_add() has
-> made the device node usable, and the EXTTS enable path takes only the
-> per-clock pincfg_mux.
+On Mon, 14 Dec 2026 16:29:39 +0800, Yuanfu Xie wrote:
+> ixgbe_ptp_init() registers the PTP clock, and thus exposes /dev/ptpN,
+> before ixgbe_ptp_reset() initializes adapter->hw_cc and adapter->hw_tc.
+> A process with access to the clock device that reads it in that window
+> reaches timecounter_cyc2time() with tc->cc == NULL, and clock_settime()
+> calls through the zero cc->read pointer.  Initialize the timecounter and
+> ptp_tx_work before ptp_clock_register().
 > 
-> An ioctl(PTP_EXTTS_REQUEST) issued in that window reaches
-> aq_ptp_extts_pin_configure(), which calls cancel_delayed_work_sync()
-> and schedule_delayed_work() on the zeroed work.  That trips the
-> unconditional WARN_ON_ONCE() checks in __queue_delayed_work()
-> (timer->function != delayed_work_timer_fn, !list_empty(&work->entry))
-> and the WARN_ON(!work->func) in __flush_work(), plus, with
-> CONFIG_DEBUG_OBJECTS_TIMERS=y, an ODEBUG assert_init warning on the
-> uninitialized timer.  On kernels without debugobjects the queued timer
-> is silently dropped by __mod_timer() (by inspection) because
-> timer->function is NULL, so each ioctl in the window leaves a WARN with
-> a stack trace from the driver's own ->enable callback:
+> Found by static analysis; compile-tested only (no runtime test on
+> hardware).
 > 
->   ODEBUG: assert_init not available (active state 0) object: ...
->   WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, CPU#1: repro/103
->   Call Trace:
->    <TASK>
->    debug_object_assert_init+0x1c2/0x250
->    __timer_delete+0x6d/0x130
->    try_to_grab_pending+0x48/0x3f0
->    cancel_delayed_work_sync+0x19/0xa0
->    aq_ptp_gpio_feature_enable+0x46b/0x4e0 [atlantic]
->    </TASK>
-> 
->   WARNING: kernel/workqueue.c:4409 at __flush_work+0x6be/0x6e0, CPU#1: repro/103
->   Call Trace:
->    <TASK>
->    cancel_delayed_work_sync+0x81/0xa0
->    aq_ptp_gpio_feature_enable+0x46b/0x4e0 [atlantic]
->    </TASK>
-> 
->   WARNING: kernel/workqueue.c:2606 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: repro/103
->   Call Trace:
->    <TASK>
->    queue_delayed_work_on+0x80/0x90
->    aq_ptp_gpio_feature_enable+0x4a4/0x4e0 [atlantic]
->    ptp_ioctl+0x8a7/0xef0
->    </TASK>
-> 
->   WARNING: kernel/workqueue.c:2608 at __queue_delayed_work+0x1cf/0x1f0, CPU#1: repro/103
-> 
-> Move INIT_DELAYED_WORK() to before ptp_clock_register() so the work is
-> fully initialized before the clock device is usable.  The sync1588 work
-> can also run before aq_ptp->ptp_clock is assigned, and after
-> aq_ptp_unregister() has cleared it (which the old order already
-> allowed), so guard the ptp_clock_event() call in aq_ptp_check_sync1588()
-> with a NULL check; the event is dropped instead of dereferencing a NULL
-> clock.
-> 
-> Found by static analysis of the PTP setup ordering in this driver.
-> 
-> Fixes: 9c477032f7d0 ("net: aquantia: add support for PIN funcs")
+> Fixes: 1a71ab24914b ("ixgbe: (PTP) refactor init, cyclecounter and reset")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/aquantia/atlantic/aq_ptp.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
+> Compile-tested on v7.3 (c03c1a14507d) at the object level with the
+> default and W=1 configurations: no new warnings.  The patch applies
+> cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: the PTP clock
+> is only registered on 82599/X540/X550 hardware, which is not available
+> here.
 > 
-> Tested on a forensic kernel (Linux 7.3.0, x86_64, KASAN + LOCKDEP +
-> CONFIG_DEBUG_OBJECTS_TIMERS=y) with an emulated PCI device bound to the
-> unmodified atlantic module.  The registration window was widened to 3 s
-> with an out-of-tree kprobe module to make the race deterministic; the
-> natural window width was not measured.  With the unpatched module, an
-> ioctl(PTP_EXTTS_REQUEST) issued inside the window produced the warnings
-> above in 3/3 runs; the workqueue WARNs are unconditional and do not need
-> the debug options.  In a separate run with this patch applied,
-> aq_ptp_init() completed, the same in-window ioctl returned 0, and no
-> workqueue or ODEBUG warning appeared.  No request was sent after
-> initialization completed, so normal PTP operation after probe was not
-> exercised.  On master only git am and checkpatch were run.
-> A reproducer package is available on request.
+>  drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
