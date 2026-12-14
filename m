@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236887;
-	b=Lp9tmaM69kvMqJNVSqBUWK4QZ8LDZqt2qxh9+5RjZxJjM18hoCnTvj5OXwTo7c7HsZ2J
-	 nrcmhp3+YSNXJOeLx0A0QF5cXgzxDWbQpxEsFEZcTC/hWT59BpYAD7PH0aIIL/4yEKJZB
-	 k5fkbO2dvNMh4zjqg58i1oyI9FC7r2qLPEQQzFv9VRNh5Hvnx4SxZfl9FMMy7iqhk3OYB
-	 0FJ4l2yRBsMwgdL/yvndHe0jFdD/KWHA093s+Q+q6QoougPdXdkJ1gHhxH6devm0+QVSj
-	 1xpaJcTVmp9/tfn1JN6M/zPXWds3K0SGfWIePN6mqBrDWG0eHhpnXwOWW2H+YTSLQSQ==
+	t=1797236942;
+	b=iFyEAi7HATpcf2QXbQ8yoqyiUFGVspVLJohkRYHUww8IdF3+zZw8HyZoR4zQ+7bYI0u3
+	 +hsiPkCjB68QngzD8nljg0Un7SUmBf9HB8Mq7+epkUmmqItCYRYZxufiGW6TXS5Y1HUNl
+	 bi5N7p17BGGtQXCMc2xj++KfAtDlzZcuREI3JWtIEcCzVicoAGRof0kNxIGbZ/UpcmUPL
+	 oB1hLAEa67SAuqnCBMeGD7P2IZbMJrFbQQ1LNumo/zXJheKBgqPJtXGv0EovtVJ2ZhTto
+	 G/8KOgEny1dol/BEKY7nWQFGfMt3aO3q5VeV2Bd0n3SMrdhVw9Va8ZRH5zU1ggMMGSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236887;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=1ldj9eWaTQB5fPSrpHJtsvhOsnzHLeA3DfI+MbR1B8sndPn+68glaTXhitTCYzZ3Aj5L
-	 q20XBViyX4i/nAMla5EIbk8jXyeAY/9OMQjZTrch+USuP1GUzllYf8w9S4X1dY6iuFQ8a
-	 7JAGwclk3eMcJWqk9DfhXjqZQ8qx0ycDYHjcu0/uqhLY7N7WAHu4WDbxXtODntiuoK5Fj
-	 YFnF3I9RNjBIWWTlaex+Q/Ry23x2fzsIhVn5UqT5BpGBUWlLNK8+fncf+JiqoWWgv1A9L
-	 aIKrtOvs4OYhhuzVepFVGhE7H8HdeTXMdX2hIYmJ0zGOy5EDvm5VOyclof5uES/el5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236942;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=yqxGxxwQZsbUcOgqb/NEy2B8Ld5uylR09XHBpEEUvsc=;
+	b=gmrlXZBxyUlFK+YMkU5r5gee7lb/cOVgVQnXuerYR4FLJMV7a26u849np69pDiq6dqej
+	 5Nxfwq5OddufPKP+B29tqFDPgLCLCwQwzMjDWupgf8pg+BrcdIMa8788d8j66D2PvGurn
+	 RKwGd/ljbLV4pUNAEZUnYmu141YArfrczQieCuTSLbbxLwbwY8Z4jTXMeM/y0rTnM8VHW
+	 hAaaovCy8INWsr+6Tn+h/NEm4upFeiXMh8gjaebfaUClBFcsUhwjjUjIfgviMnoMuzNkA
+	 AXMugd2nC3cn49BAhSSl+GthKlUf5UfvhF+br0gN8HMxC7LxF2rRRjBstMn2EwHkZvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0F05SDg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=er8tAXWy;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C8E606A327;
-	Mon, 14 Dec 2026 08:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D24A606A33E;
+	Mon, 14 Dec 2026 08:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D24A606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0F05SDg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71DEA1F00936;
-	Mon, 14 Dec 2026 08:28:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797236887;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C0F05SDgcaJTi972jL74iR6pa7tf4JYw7Fo33VvBBLfAdYL12J3eYQU28MjZJ2VcN
-	 MtwLxQTbWUnT7gfCiJtFDaFWt6QNn4XSRjk2pXiH8I2z7KJ/rK4+kvznzWmUN2Zptv
-	 POviTw3ESzIm18NLVwQ3X4ydl+xPkd9vpy+VSZ8k+vx4WC0z9uemrs48JyRkiOqaqg
-	 4ARcw4/Drhpu0DY4Dx//ebu+NdfvXgJbJtOxkKMkxEcg0HmEayBzfzY2zu/IDlUURr
-	 8q+NAvJ3VAFLOb/xPrUMOikxe7/74WDH6eDWwb7cpofwMfFqwc1rtx0L+xBqS9iZHt
-	 vKy829NlvQqig==
-From: netdev-bot+sinfo@kernel.org
-To: javen <javen_xu@realsil.com.cn>
-Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: 
- Re: [PATCH net v2] r8169: use new Tx descriptor format for TSO on RTL8127A
-Date: Mon, 14 Dec 2026 08:28:06 +0000
-Message-ID: <179723688600.3294.655654275163673935@kernel.org>
-In-Reply-To: <20261214082344.1762-1-javen_xu@realsil.com.cn>
-References: <20261214082344.1762-1-javen_xu@realsil.com.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=er8tAXWy
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d380219;
+	Mon, 14 Dec 2026 16:28:50 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] ice: add the NAPI instances before registering the netdev
+Date: Mon, 14 Dec 2026 16:28:49 +0800
+Message-ID: <20261214082849.2496810-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,26 +61,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa273ab367a03a1kunmd9f0a0ff1901d3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTk9JVk8aSkJOQxpKH0pJT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=er8tAXWy7/5jRXbaYTTgwChkpDtQvyK2ccYZpgytdI83eZNSeafuPcQ3Sh1A1r04ru+vcmmf4TjuF48P0mtTtn2Q3djSQVUNgUFzVYJGXw6totNQNsPmJOMHbRvLH6+5xd3BGFjfeCo9dOu3MuFfPT14mqITlxjI3RuI6aKNNtM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=yqxGxxwQZsbUcOgqb/NEy2B8Ld5uylR09XHBpEEUvsc=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi!
+ice_load() registers the netdev and only then calls ice_napi_add();
+ice_sf_cfg_netdev() does the same for subfunction netdevs.  Once
+register_netdev() returns, user space can open the device: ice_open()
+then consumes q_vector->napi while napi->config, napi->dev and
+NAPI_STATE_SCHED are still unset, which ends in a NULL dereference in
+the XPS path, then in libeth, then in the napi_enable() BUG_ON.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Move ice_napi_add() ahead of register_netdev() in both paths;
+free_netdev() on the failure paths releases the NAPIs again.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Found by static analysis; compile-tested only (no runtime test on
+hardware).
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Fixes: 5b246e533d01 ("ice: split probe into smaller functions")
+Fixes: 8f9b681adb44 ("ice: implement netdev for subfunction")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
+W=1, before and after the change: no new compile warnings; the modpost
+unresolved-symbol warnings from the missing LIBETH/LIBIE/PACKING/PLDMFW/
+DPLL libraries are identical before and after.  The patch applies cleanly
+to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.  No runtime
+test was possible.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+ drivers/net/ethernet/intel/ice/ice_main.c   | 4 ++--
+ drivers/net/ethernet/intel/ice/ice_sf_eth.c | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index 9644b25..d005700 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -5065,6 +5065,8 @@ int ice_load(struct ice_pf *pf)
+ 
+ 	SET_NETDEV_DEVLINK_PORT(vsi->netdev, &pf->devlink_port);
+ 
++	ice_napi_add(vsi);
++
+ 	err = ice_register_netdev(vsi);
+ 	if (err)
+ 		goto err_register_netdev;
+@@ -5073,8 +5075,6 @@ int ice_load(struct ice_pf *pf)
+ 	if (err)
+ 		goto err_tc_indir_block_register;
+ 
+-	ice_napi_add(vsi);
+-
+ 	ice_init_features(pf);
+ 
+ 	err = ice_init_rdma(pf);
+diff --git a/drivers/net/ethernet/intel/ice/ice_sf_eth.c b/drivers/net/ethernet/intel/ice/ice_sf_eth.c
+index a730aa3..3b39a53 100644
+--- a/drivers/net/ethernet/intel/ice/ice_sf_eth.c
++++ b/drivers/net/ethernet/intel/ice/ice_sf_eth.c
+@@ -60,6 +60,8 @@ static int ice_sf_cfg_netdev(struct ice_dynamic_port *dyn_port,
+ 	netdev->netdev_ops = &ice_sf_netdev_ops;
+ 	SET_NETDEV_DEVLINK_PORT(netdev, devlink_port);
+ 
++	ice_napi_add(vsi);
++
+ 	err = register_netdev(netdev);
+ 	if (err) {
+ 		free_netdev(netdev);
+@@ -146,8 +148,6 @@ static int ice_sf_dev_probe(struct auxiliary_device *adev,
+ 		goto err_netdev_decfg;
+ 	}
+ 
+-	ice_napi_add(vsi);
+-
+ 	devl_register(devlink);
+ 	devl_unlock(devlink);
+ 
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
