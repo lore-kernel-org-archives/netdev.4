@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260066;
-	b=Fog9kzNbTvSLRxowUvPUEf4nUeMRiRUsIDFn6L7YNBf92kzogjJPmkDmBvWl2Rwt5zqF
-	 EnIiCxkjghS7RJeZRRMyw++kR4oqWJwQ2CwSqhae5Krrw1cKQQwbj1O2zohjfFS3awzM5
-	 rDsAlpV5FknEgEYU9GyW3TfcJzsl8c0AZrVoORywiVvYcuRUcIOO0UrcElxf7i/+NDPT+
-	 BDXhvX4Q/c2MRXB6zPtniNpXHMBlrJb6y/tb+8NoAMYCk5vLCvZn6KGKPNtvBbV9wnrBB
-	 lj1KXs0g03QGEHpgqpX/o9SR/2ATpjaLuwReBRM7ysOj1HKtFPYpqvMCTEBF13s7lxw==
+	t=1797260074;
+	b=uJOXRZMy6gxcBoB/zpTOQL672OU7Qav1S3lAeBeeC/NTnrQ3OnnXJVlg62ylVpIifC7Z
+	 0VkjuyhZ0hTtJi0PMb8YeQAx5KB6YGcpcF851tDP+S0jlOO5u8uiz4w6GZHlbS5wgARCC
+	 UdDKshlXEm1LUA7S51HJlIDPDZSlG/e44mdwHcERLcEkdTQogQ30r8HcgJ6BKULYGT4QI
+	 eqa6EhfV3bCoAYSpKIEnEm6hkjVLtuZiLTpmYnBEX+jHV8ysfkWaqDeGJHMQRbZrCoVRy
+	 6s/7/cVL/LesYbbAdrftzpPA0eRSy/IB33aOiVnnnwowKOxO4z3tuAJj3o765HNukOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260074;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=GRSndjH0Z+SP96AzoIDv4vWpaIrtaJIhhSDL1X7BsRA=;
-	b=U4wb2X9AT62P4B5WW25fh2milP0Hw2V63bEq8GP/BuGMtdIurRI3qBfdNEFhBosvprEg
-	 d8ye8WP3WAXd8l50WRQkCwDpnBSZC/ljlsZJoM4lc7s6vUAcs95zPJCfzxVo5hfZYwcxg
-	 6oOOVHm/CH3do9MGO1t1HJkmWa4vzyirt3WbvDOHb6I4GrSjnwia9Jsm0ov7RyDNt802O
-	 oNvSbKuL4FBNiM2liqikB4Au5ckyAaKetLXg1QPv6PKVszva4vCqu70wjEsqtUsq5r8Sr
-	 PihTTvN/JpMJK9M0UwWJl+fdtKbgY6O8urPqDUA2pdtYCs5/A6lvoaIc29lyuNV/RdA==
+	bh=m1BkIwGHzv3Gxbo9abq2H8DkyW4TO+zneGrM6p26LP4=;
+	b=hx4hKzqcF6Cc8wFeAWExcY26LaEdGETCurdGnLnO16NNilfRqtN7YhantXlC/4DK1pQC
+	 JuV4q59J8OnMoXxDdXQuPoWn8GfcGh/DMXxOMnDG5CoG+0XFLGjs32ogdFwv+dhSiUD0h
+	 zzsI/jUNXcGuZU/WL80YODvAfpVyK4QRzn7IZgOZCb7mYa1CO+GgEXrxzyRms6wfZQtFb
+	 9Ouqdym9gwxTFwPKN1VmGapUeHGvHGNu6HuPdK0VMoYwOSMKpIickUuSyHDklC8iUPTrX
+	 v/5DOVlzjM1IUNzC3pfPLR4Ft1YyNh2qRkstswjE9p1/a5BNCtDMv+Tx1naqGGFE9Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="l/ixPryU";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SoYWiaTg;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lSwlY0kl;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T3EZj41o;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3436606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3436606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52F7606A68B
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52F7606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l/ixPryU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SoYWiaTg
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjxuF962936
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:54:24 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lSwlY0kl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T3EZj41o
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjrSi3671859
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:54:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GRSndjH0Z+SP96AzoIDv4vWpaIrtaJIhhSDL1X7BsRA=; b=l/ixPryUzXCjiYMF
-	otAQCgNh2rei5iY4sGLn5wDCsqgojYuxrFUeLwAuVzjeVshkpI9mg37OG7QDRSXr
-	38Swa4RzdnwXyARpsSuCST82KpZvoBIy/QhFEGUjIBGokQm55HVbgAlfGSYSrebS
-	xaRxnd5YXEUnzn1Q40+CBbCtKKy3HyubVptxkwGKYVtUG8yZ9Kb3QL/YYnZpIPLb
-	5dVp06BP2DGwf7BuMDjBJs4RZGQHoMSgKhwJn379ePID9sKJIcu8JdTdvqegbVoL
-	aboIx39ebSS1uvC7PB0+8c6xri4HogAbtcy43ShDuRXpTjqTM1rcMFtJUf4nNxfe
-	87HD6Q==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsjqae-1
+	m1BkIwGHzv3Gxbo9abq2H8DkyW4TO+zneGrM6p26LP4=; b=lSwlY0klYZ8HjMxR
+	OxjTQaGZa1VVJ+8ZWMKRzY6nLgibERAES0necZEDu4x8LzegbLzZuXH6qcZUfPbM
+	xGloBlpGGnubtozwalsU++u6bg0+rmU4zciROLcp8P4ItuOnguZX9Mci3VA9714B
+	oyoIP6k7GLHHyB9EpafgKEftJHYgR3QtRDM08F/sf78TkMieqrV3A7fGtRKRM+Gv
+	8+lV6GwdBIbKQ2/9cPNKYJjhWCRVHxU2sEd5A8OUzts0AfD+R7qO0UWLXctVJ6ZK
+	KnyTYW0aGX5CfFIoAEuf+PYsA/oBw67yRQ+R0IrTH+D1p3s+neRTMbHiBbGESOoB
+	tlt+Ug==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1kru6e-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:54:24 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so3033201a91.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:54:24 -0800 (PST)
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:54:32 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4092b645aso2759221a91.2
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:54:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797260064; x=1797864864; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797260072; x=1797864872; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GRSndjH0Z+SP96AzoIDv4vWpaIrtaJIhhSDL1X7BsRA=;
-        b=SoYWiaTgNDv+34i50skoXAQRDeCHCMhp4djart2+vklVe0uj01AUOqkEbac/oM+1lZ
-         ds+nXtVpCMjQfio13VE0WnF+90qPL4SUZ+rSnwcPln/t59/F81/xw0eXaX/zacsMik2k
-         72NItuHKkJAC7GDWC7+10bawYI7Dweq+ktZgJH3MeK9gxzarv/hoBO+igtsxzjjDbuDL
-         qJOR1r+dgSVihqCXpwnrOeRipU7eTn9d1VZnwfJ8nqND68+cl6qLtR2PmS8iJW2VADFo
-         9U9eic62XdGdCgN0jNrRCqrMb7r8wuNpd/kpvYkRHqWent8HYtuBe9iM3/rTQEEml9B6
-         lY7w==
+        bh=m1BkIwGHzv3Gxbo9abq2H8DkyW4TO+zneGrM6p26LP4=;
+        b=T3EZj41oqEWsqkz2T6TcSR4hGTibcO9MgnoVteaZkdIMiuJxV9jnELXFxnk7hMB0V6
+         emICPN+NWSXGTacy6Kv1yZMicZ5TrBGJ9M9pbX/v2Y56VOFOuKln8wSqNvbPeGFLGxFI
+         TOOZz/0OkTQfPGBgLlwubwWFL96WKEAWd0pID9KYdkhemLhs1Uj22duYGAzA8WyrnhMX
+         5zQkrtLb3TNPkThysasOtMWta7nN8u8OCsrS4hWFgTZ6OleQcRYBQug0CB4gBXJr/271
+         nXYE9go4GeeAnHBR9sx+MXrPjYZM5TMA8rQjXGvEMunK88vbYjRGTRE5Kjwhk68S3cXP
+         5AWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260064; x=1797864864;
+        d=1e100.net; s=20260707; t=1797260072; x=1797864872;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GRSndjH0Z+SP96AzoIDv4vWpaIrtaJIhhSDL1X7BsRA=;
-        b=n+k88NsZC903Dq0RKU+QhfzJ6KWHk3AKIuBCmk7Ed24o2Opyy5QODafiK9dHawSuLo
-         YFvv1XAcH+Sn4Zh+Gq5R61o4F4JYSKfBW0c5LScbU1/wLMXvWEsoCwQYrSJ5uAHkifzB
-         Zqnn2j7TN1+BHblN974wi1RY8K8MTBy0c+QDrwgdlw+NwOTce8P225pdO1jpamlbyevm
-         FwZK5vV4rDdXZh3PzaivPzxGdAZCBBgmVC7Hc3ALiMC8NWkkK3waUynG6QR3c1NrFPO5
-         2cthMkhn7jc8CphYjrnhuGnYxLH7ZYH9aaGGxJI85adiVx2Kh5xnhJHqlVid1j4tkzoV
-         JkvA==
-X-Gm-Message-State: AB4q+uHTRLkFSshRR44Qioc8hO6XEoN43IYERzoNNx75FyGKeL+zVILz
-	vhAcDDDazcUn5vX7+VrWzN7Y0LqS0Uk0jEcxb4SbehqHTG6avesvWp4lnnRGBj6jbuI1mEpN/EG
-	/1tg+XXOposIJIbWxdsuEhcMS99cPKsz/1qVZVuuUBHGiJ1RLT7/zloNYVPE=
-X-Gm-Gg: AZFdTZdlDkaWGiYdINVQbbDosvKnGMsIYlxkIt5eBO2mFguzWkR1zivPeMY2furFk9y
-	wKpyupeso4wsWk/3qsCCT1kjJpL7VbFFuBEin1md+Ff/Sqz02ZE9mmapfhnHlQSzFXu/gfqLkjf
-	akkC/m9knClcw1/I82t1hUv9Zw7mTgB8je+hlHubSLVVvA/ZLFMNZBYhWXuw/HxZaEKM5AQHJFi
-	RNigVcyt+J2GMvJHPAOYMDSCN5wARXeJpQ7nhYzGvYruhW6AXYLvTFwwwxMFnQPrygyjwP7LFYI
-	s2D3arp8w78CwWk3fO5tAVOteTGn5a97LqIfZS+b/V6YxpswjD/a7TJSDYwic4wJxyvP6S2E5wh
-	e8oFuEjdfC4ph0Losyegz1E8N7ABDqNvZIaUnuKCK11ufyChwVfna5zIItznXJMjY3N0QSTon+b
-	A30Xg=
-X-Received: by 2002:a17:90b:2809:b0:3b4:1359:45e8 with SMTP id 98e67ed59e1d1-3b8e9fec93dmr5090840a91.44.1797260063465;
-        Mon, 14 Dec 2026 06:54:23 -0800 (PST)
-X-Received: by 2002:a17:90b:2809:b0:3b4:1359:45e8 with SMTP id 98e67ed59e1d1-3b8e9fec93dmr5090797a91.44.1797260062674;
-        Mon, 14 Dec 2026 06:54:22 -0800 (PST)
+        bh=m1BkIwGHzv3Gxbo9abq2H8DkyW4TO+zneGrM6p26LP4=;
+        b=NIhRuqnpaFOCVXCxN7HKEW51TVCPtsEWBK8NnxOunylXH57tQY02fPZLHXuD2MxkTT
+         O6zik81ybMkD2gQf3nZVLWubCH3N+NztK15+v8KmxTRKmQC+f1JSsLbbrMz9EE8NNmMN
+         JHh9Xr3Vf6t8Q6IJN3zAtO+WKQzXHuukFr+S0QZIMAQkInsqtSqrxDA18qrei0dYOyeL
+         4f6RIWP/kCgVSLBtGwIK+ww4n4JJnEj8StiiVjnqkLC+JojCBCPRrxyZIzI5+qGltmmG
+         N4Bd1khMR4esAMpJNRvpOg2zt6bMLLwvjxMt9MdlD0DD/BryAmH59mbP/un8k8MJOa31
+         1KEQ==
+X-Gm-Message-State: AB4q+uESH7JH4gzItO9jofZta9Ao2I7lXrOBvVnh822gtlseUg2gSazs
+	t8xZFSQ/F9aSR4jYQrzaHkwAplApgcTKa3Qe84A/my7Bn9mLuFUYUYgjKpJxqAC8vNyHB2SYxTK
+	HGx3lXludoL9IDh1EPK/plKO9aEI9JZeH7LlK7qTayg7BJLiB9aHneqXHQoE=
+X-Gm-Gg: AZFdTZcFqGk7UYo+cj8sd0Kt/mt8BephkODed7XxJamkVH4MYnxlijr2rHh9rsEtw8J
+	thuk6kWbkf2CJzvesr7sL6Dg8vdOe09wCjhwjGDNa5EbVc9rksFdMvP5ooiSyKefaZcdDCR27+S
+	gaT/t83mjNMj1kOWJLxeN6/FD6vHewKg5c3NfJsrCUEC3j91GabKstqF0KBeYS31acDpRkeOMfx
+	oLgsAM5bYIVk5Etog4KQCEy5buUgpXBJ2WdeDoYyGWZBCZsRfeAp++sKnWNyK2jJdoboxm7ErDF
+	u2KmYiCEskFUtUrgff3fzl5rUQkGxqrlDVHs3mSv7FZQoN/jW/9cpFGxcZjqo2Fp2JONRRrW+Wq
+	lWJ7BdldefDqSSdBVaoQaiHIPEzRLmRFkRuvAH40coyv8OubiwbLsxsMlZj4pBiMaYRfm+m4s7j
+	KBXYo=
+X-Received: by 2002:a17:90b:1fd0:b0:3b4:22d:e078 with SMTP id 98e67ed59e1d1-3b8e0426514mr5905826a91.1.1797260071538;
+        Mon, 14 Dec 2026 06:54:31 -0800 (PST)
+X-Received: by 2002:a17:90b:1fd0:b0:3b4:22d:e078 with SMTP id 98e67ed59e1d1-3b8e0426514mr5905766a91.1.1797260070870;
+        Mon, 14 Dec 2026 06:54:30 -0800 (PST)
 Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b57f84bsm320236a91.11.2026.12.14.06.54.13
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b57f84bsm320236a91.11.2026.12.14.06.54.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:54:21 -0800 (PST)
+        Mon, 14 Dec 2026 06:54:30 -0800 (PST)
 From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 20:23:14 +0530
-Subject: [PATCH net-next v5 07/10] net: stmmac: qcom-ethqos: share common
- GMAC4 address table
+Date: Mon, 14 Dec 2026 20:23:15 +0530
+Subject: [PATCH net-next v5 08/10] net: stmmac: qcom-ethqos: add
+ per-platform NOC clock voting
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-shikra_ethernet-v5-7-ea0221089a80@oss.qualcomm.com>
+Message-Id: <20261214-shikra_ethernet-v5-8-ea0221089a80@oss.qualcomm.com>
 References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
 In-Reply-To: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -143,177 +143,244 @@ Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
         linux-arm-kernel@lists.infradead.org,
         Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259997; l=4889;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259997; l=6787;
  i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
- bh=PLQW1FXte8IlsACgcutMivgNNdti0I/U3mjXWvdd6Hw=;
- b=/ifSkztFtdvbzwbov7wkpT+XvQDUxcR62rDpxgyAucuoJFfEdfuc2vCL4uVGT7hGLvRR2sw4T
- XA+EWGUYjQ9D98/v5gVOTaJfrJ0GGWHcfJyxv+piMBIga8VEhg9rgcQ
+ bh=TUHGnUQdiFCPP5I1K2tg78X+5dL4GL9Un8k8gwfPLzI=;
+ b=mspS4HJGP1THdiPxUvTGkBCaGq4Vc05F5auYLREHpyOPng1c6oO6yl6onYyzvAvayaTo2VkLq
+ TLSG7APwJssC79J4PkUMahWrOKARW2lZH+0A6ojyHac4onqF26/1h72
 X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
  pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX6pZy1tXSfbmX
- I6zm4+CxE+IKwXEr2/Rmx76I+gucYDwmWMAKy1OzWCvePTME3L+AqcP5u8r8rHqrJPV4gjv36Hg
- 77kv4JO6Yver9Qm2IfdGzhzjZBuBJOA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX2kUkPNLMUKHZ
- dpAFfx7eeY4NgdemK6/OpKeyV56m7ztE9AnVqq1EPgWiaGzFtzlqXKxIw0JjT0ii7IsnHCn5aMe
- tXXonW02G9RhlqtaTdEVeroP2DvqpaSw1JcvQklAEA/nyCygh+1dOO1Pk8CVb3cpmkzVGTwE/C8
- WEsRql0stXHzncXHhA7FbHxVseKow0EPtQgGf6oILzj8oKYLkjXeLoMcPuHLAZfABotcH0Yj62f
- gAEn69IJAxljI4UdINBNa1HqKxVuXUVXWsXENx4FDaJHn2iSW+lS1kg1+tdFo1NQK9rU0Izv8t0
- Xd+MazMpsiJgPQabdzRJLC+hc1OYWDL2vPrl9AGAttp2tUY3xMD645ZtdPgIQ/bdqNUfk2kmpNZ
- usfsZo96Si2zM/GZVf5VuSYt8Q0SxHIdaFqPnIz8xx9UtMSdwJAyEZKB2qyQ5MIXuoHb56UrZMn
- i7vDYH/ioG5lAL2nf/w==
-X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b200320 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfXwjd8YuYTnA7F
+ mQ54vTewruIbfsNbBgiymBVdOOqS1/eyUX5Hs8eqI1B6QSGhe2YLXSSHW3N0UysIrCwuXAmxXxL
+ 3KEQbaUUXJoMKJdhf059bAGlpnfdcDXCiLNvn9qaSVURtAjElUmqRU3PDxjfRCFIYxyc80qfW5O
+ wmep32B4KNhXR2KC/NcPdw7cxcmM4Xr1Wlj+scEjdRTp5COqNeEjLwo3BP6XozJcu1oKaQpkEFd
+ l2mg80m8LsvA6L7eRyHbhbmrdR5djtO27FU2gaFu+uQ8BeBuUhDHNtj+7BJoc3jZ99sT572ucHY
+ rgE7dTq0VGJSSHxjAb8yLh9IU2XdQ2V+11rjMfuDDy8CJFnR/kUnEPbOj59QLE2rz/iAfh5cIX9
+ xxOGPDw1C/eFKaNqdYMCA4pkxtHGAf7D/d99XCD5nBfsa/SVfOmXIOueoOjTXWeyvKS04EfrbpX
+ xF05cyo9EAdfs3GekUA==
+X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b200328 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=koHM5ydvv4bFC7S24qUA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: hHN-8bnbSfG4ZtTSsQ01IDieUOeseR62
-X-Proofpoint-GUID: hHN-8bnbSfG4ZtTSsQ01IDieUOeseR62
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=k8d0eEfT8buLz8A-5AEA:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-GUID: s4qzM3o-NGpDNEboiYV26WWjUvoLPOv2
+X-Proofpoint-ORIG-GUID: s4qzM3o-NGpDNEboiYV26WWjUvoLPOv2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfXzIUEzcQLbC5y
+ mTVjqAok+CM2zQE4Pfyl9c+Y9mVtTuztWchvGgvb7afUf8muOEUHeko7n5IgQRr7liEyRxghpHz
+ wN8Vn8NdrOH1fp2W14I3UXbs83egefM=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140059
+ suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140059
 
-Several ETHQOS versions use identical GMAC4 DMA and MTL address offsets.
-Store the descriptor once and let per-compatible data reference it.
+Some SoCs gate the EMAC DMA path behind dedicated AXI clocks. Add
+per-platform clock-name lists and configure them as a single
+multi-clock OPP. The OPP core programs every clock rate and propagates
+the required power state.
 
-Use its presence, rather than has_emac_ge_3, when passing it to stmmac
-core. This keeps address-table ownership independent of the feature
-flag.
+Select PM_OPP because DWMAC_QCOM_ETHQOS calls PM OPP APIs for
+compatibles that describe AXI OPP clocks.
 
-No functional change intended.
+No functional change for existing compatibles. This will help us when
+we add support for Shikra.
 
-Suggested-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 ---
- .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 74 +++++++---------------
- 1 file changed, 23 insertions(+), 51 deletions(-)
+v5: pass the requested frequency to qcom_ethqos_set_opp() and pass
+ULONG_MAX at the caller.
+---
+ drivers/net/ethernet/stmicro/stmmac/Kconfig        |   1 +
+ .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 104 +++++++++++++++++++++
+ 2 files changed, 105 insertions(+)
 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+index c6559e749c0c..15639666e837 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
++++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+@@ -146,6 +146,7 @@ config DWMAC_QCOM_ETHQOS
+ 	tristate "Qualcomm ETHQOS support"
+ 	default ARCH_QCOM
+ 	depends on OF && (ARCH_QCOM || COMPILE_TEST)
++	select PM_OPP
+ 	help
+ 	  Support for the Qualcomm ETHQOS core.
+ 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-index 3c5b0acbb2dd..0d626247c61f 100644
+index 0d626247c61f..1da727fb8c59 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-@@ -100,7 +100,7 @@ struct ethqos_emac_driver_data {
- 	bool has_emac_ge_3;
- 	u8 dma_addr_width;
+@@ -6,6 +6,7 @@
+ #include <linux/of_net.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
++#include <linux/pm_opp.h>
+ #include <linux/phy.h>
+ #include <linux/phy/phy.h>
+ 
+@@ -102,6 +103,8 @@ struct ethqos_emac_driver_data {
  	const char *link_clk_name;
--	struct dwmac4_addrs dwmac4_addrs;
-+	const struct dwmac4_addrs *dwmac4_addrs;
+ 	const struct dwmac4_addrs *dwmac4_addrs;
  	bool needs_sgmii_loopback;
++	const char * const *noc_clk_names;
++	unsigned int num_noc_clks;
  	/* Fixed PTP reference clock rate, used on SCMI platforms where
  	 * firmware does not implement the clock protocol allowing linux to
-@@ -263,6 +263,23 @@ static const struct ethqos_emac_driver_data emac_v2_1_0_data = {
- 	.setup = ethqos_hlos_setup,
+ 	 * query it.
+@@ -119,6 +122,8 @@ struct qcom_ethqos {
+ 	phy_interface_t phy_mode;
+ 	struct dev_pm_domain_list *pds;
+ 	const struct ethqos_emac_driver_data *data;
++	struct clk_bulk_data *noc_clks;
++	unsigned int num_noc_clks;
  };
  
-+static const struct dwmac4_addrs ethqos_dwmac4_addrs = {
-+	.dma_chan = 0x00008100,
-+	.dma_chan_offset = 0x1000,
-+	.mtl_chan = 0x00008000,
-+	.mtl_chan_offset = 0x1000,
-+	.mtl_ets_ctrl = 0x00008010,
-+	.mtl_ets_ctrl_offset = 0x1000,
-+	.mtl_txq_weight = 0x00008018,
-+	.mtl_txq_weight_offset = 0x1000,
-+	.mtl_send_slp_cred = 0x0000801c,
-+	.mtl_send_slp_cred_offset = 0x1000,
-+	.mtl_high_cred = 0x00008020,
-+	.mtl_high_cred_offset = 0x1000,
-+	.mtl_low_cred = 0x00008024,
-+	.mtl_low_cred_offset = 0x1000,
-+};
+ static u32 rgmii_readl(struct qcom_ethqos *ethqos, unsigned int offset)
+@@ -726,18 +731,62 @@ static int ethqos_mac_finish_serdes(struct net_device *ndev, void *priv,
+ 	return ret;
+ }
+ 
++static int qcom_ethqos_set_opp(struct qcom_ethqos *ethqos,
++			       unsigned long requested_freq)
++{
++	struct device *dev = &ethqos->pdev->dev;
++	unsigned long freq = requested_freq;
++	struct dev_pm_opp *opp;
++	int ret;
 +
- static const struct ethqos_emac_por emac_v3_0_0_por[] = {
- 	{ .offset = RGMII_IO_MACRO_CONFIG,	.value = 0x40c01343 },
- 	{ .offset = SDCC_HC_REG_DLL_CONFIG,	.value = 0x2004642c },
-@@ -277,22 +294,7 @@ static const struct ethqos_emac_driver_data emac_v3_0_0_data = {
- 	.num_rgmii_por = ARRAY_SIZE(emac_v3_0_0_por),
- 	.rgmii_config_loopback_en = false,
- 	.has_emac_ge_3 = true,
--	.dwmac4_addrs = {
--		.dma_chan = 0x00008100,
--		.dma_chan_offset = 0x1000,
--		.mtl_chan = 0x00008000,
--		.mtl_chan_offset = 0x1000,
--		.mtl_ets_ctrl = 0x00008010,
--		.mtl_ets_ctrl_offset = 0x1000,
--		.mtl_txq_weight = 0x00008018,
--		.mtl_txq_weight_offset = 0x1000,
--		.mtl_send_slp_cred = 0x0000801c,
--		.mtl_send_slp_cred_offset = 0x1000,
--		.mtl_high_cred = 0x00008020,
--		.mtl_high_cred_offset = 0x1000,
--		.mtl_low_cred = 0x00008024,
--		.mtl_low_cred_offset = 0x1000,
--	},
-+	.dwmac4_addrs = &ethqos_dwmac4_addrs,
- 	.setup = ethqos_hlos_setup,
- };
++	opp = dev_pm_opp_find_freq_floor_indexed(dev, &freq, 0);
++	if (IS_ERR(opp)) {
++		ret = PTR_ERR(opp);
++		dev_err(dev, "Failed to find AXI NOC OPP: %d\n", ret);
++		return ret;
++	}
++
++	ret = dev_pm_opp_set_opp(dev, opp);
++	dev_pm_opp_put(opp);
++
++	return ret;
++}
++
+ static int ethqos_clks_config(void *priv, bool enabled)
+ {
+ 	struct qcom_ethqos *ethqos = priv;
+ 	int ret = 0;
  
-@@ -313,22 +315,7 @@ static const struct ethqos_emac_driver_data emac_v4_0_0_data = {
- 	.link_clk_name = "phyaux",
- 	.needs_sgmii_loopback = true,
- 	.dma_addr_width = 36,
--	.dwmac4_addrs = {
--		.dma_chan = 0x00008100,
--		.dma_chan_offset = 0x1000,
--		.mtl_chan = 0x00008000,
--		.mtl_chan_offset = 0x1000,
--		.mtl_ets_ctrl = 0x00008010,
--		.mtl_ets_ctrl_offset = 0x1000,
--		.mtl_txq_weight = 0x00008018,
--		.mtl_txq_weight_offset = 0x1000,
--		.mtl_send_slp_cred = 0x0000801c,
--		.mtl_send_slp_cred_offset = 0x1000,
--		.mtl_high_cred = 0x00008020,
--		.mtl_high_cred_offset = 0x1000,
--		.mtl_low_cred = 0x00008024,
--		.mtl_low_cred_offset = 0x1000,
--	},
-+	.dwmac4_addrs = &ethqos_dwmac4_addrs,
- 	.setup = ethqos_hlos_setup,
- };
+ 	if (enabled) {
++		if (ethqos->num_noc_clks) {
++			ret = qcom_ethqos_set_opp(ethqos, ULONG_MAX);
++			if (ret) {
++				dev_err(&ethqos->pdev->dev,
++					"NOC OPP set failed: %d\n", ret);
++				return ret;
++			}
++		}
++
+ 		ret = clk_prepare_enable(ethqos->link_clk);
+ 		if (ret) {
+ 			dev_err(&ethqos->pdev->dev, "link_clk enable failed\n");
++			if (ethqos->num_noc_clks)
++				dev_pm_opp_set_rate(&ethqos->pdev->dev, 0);
+ 			return ret;
+ 		}
  
-@@ -337,22 +324,7 @@ static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data = {
- 	.needs_sgmii_loopback = true,
- 	.dma_addr_width = 36,
- 	.ptp_clk_rate = 230400000,
--	.dwmac4_addrs = {
--		.dma_chan = 0x00008100,
--		.dma_chan_offset = 0x1000,
--		.mtl_chan = 0x00008000,
--		.mtl_chan_offset = 0x1000,
--		.mtl_ets_ctrl = 0x00008010,
--		.mtl_ets_ctrl_offset = 0x1000,
--		.mtl_txq_weight = 0x00008018,
--		.mtl_txq_weight_offset = 0x1000,
--		.mtl_send_slp_cred = 0x0000801c,
--		.mtl_send_slp_cred_offset = 0x1000,
--		.mtl_high_cred = 0x00008020,
--		.mtl_high_cred_offset = 0x1000,
--		.mtl_low_cred = 0x00008024,
--		.mtl_low_cred_offset = 0x1000,
--	},
-+	.dwmac4_addrs = &ethqos_dwmac4_addrs,
- 	.setup = ethqos_scmi_setup,
- };
++		if (ethqos->num_noc_clks) {
++			ret = clk_bulk_prepare_enable(ethqos->num_noc_clks,
++						      ethqos->noc_clks);
++			if (ret) {
++				dev_err(&ethqos->pdev->dev,
++					"NOC clocks enable failed: %d\n", ret);
++				clk_disable_unprepare(ethqos->link_clk);
++				dev_pm_opp_set_rate(&ethqos->pdev->dev, 0);
++				return ret;
++			}
++		}
++
+ 		/* Enable functional clock to prevent DMA reset to timeout due
+ 		 * to lacking PHY clock after the hardware block has been power
+ 		 * cycled. The actual configuration will be adjusted once
+@@ -746,7 +795,12 @@ static int ethqos_clks_config(void *priv, bool enabled)
+ 		qcom_ethqos_set_sgmii_loopback(ethqos, true);
+ 		ethqos_set_func_clk_en(ethqos);
+ 	} else {
++		if (ethqos->num_noc_clks)
++			clk_bulk_disable_unprepare(ethqos->num_noc_clks,
++						   ethqos->noc_clks);
+ 		clk_disable_unprepare(ethqos->link_clk);
++		if (ethqos->num_noc_clks)
++			dev_pm_opp_set_rate(&ethqos->pdev->dev, 0);
+ 	}
  
-@@ -1006,8 +978,8 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
- 	plat_dat->bsp_priv = ethqos;
- 	plat_dat->ptp_clk_freq_config = ethqos_ptp_clk_freq_config;
- 	plat_dat->core_type = DWMAC_CORE_GMAC4;
--	if (data->has_emac_ge_3)
--		plat_dat->dwmac4_addrs = &data->dwmac4_addrs;
-+	if (data->dwmac4_addrs)
-+		plat_dat->dwmac4_addrs = data->dwmac4_addrs;
- 	plat_dat->pmt = true;
- 	if (of_property_read_bool(np, "snps,tso"))
- 		plat_dat->flags |= STMMAC_FLAG_TSO_EN;
+ 	return ret;
+@@ -774,6 +828,52 @@ static void ethqos_ptp_clk_freq_config(struct stmmac_priv *priv)
+ 	netdev_dbg(priv->dev, "PTP rate %lu\n", plat_dat->clk_ptp_rate);
+ }
+ 
++static void qcom_ethqos_noc_opp_cleanup(void *dev)
++{
++	dev_pm_opp_set_rate(dev, 0);
++}
++
++/* Some SoCs gate NOC access behind dedicated clocks. Acquire them here
++ * and set up an OPP table to vote for the required rate and power.
++ */
++static int qcom_ethqos_init_noc_clks(struct qcom_ethqos *ethqos,
++				     const struct ethqos_emac_driver_data *data)
++{
++	struct dev_pm_opp_config config = {
++		.clk_names = data->noc_clk_names,
++		.config_clks = dev_pm_opp_config_clks_simple,
++	};
++	struct device *dev = &ethqos->pdev->dev;
++	unsigned int i;
++	int ret;
++
++	if (!data->num_noc_clks)
++		return 0;
++
++	ethqos->noc_clks = devm_kcalloc(dev, data->num_noc_clks,
++					sizeof(*ethqos->noc_clks), GFP_KERNEL);
++	if (!ethqos->noc_clks)
++		return -ENOMEM;
++
++	for (i = 0; i < data->num_noc_clks; i++)
++		ethqos->noc_clks[i].id = data->noc_clk_names[i];
++	ethqos->num_noc_clks = data->num_noc_clks;
++
++	ret = devm_clk_bulk_get(dev, ethqos->num_noc_clks, ethqos->noc_clks);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to get NOC clocks\n");
++
++	ret = devm_pm_opp_set_config(dev, &config);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to configure OPP clocks\n");
++
++	ret = devm_pm_opp_of_add_table(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add OPP table\n");
++
++	return devm_add_action_or_reset(dev, qcom_ethqos_noc_opp_cleanup, dev);
++}
++
+ static int ethqos_hlos_setup(struct qcom_ethqos *ethqos,
+ 			     struct plat_stmmacenet_data *plat_dat)
+ {
+@@ -781,6 +881,10 @@ static int ethqos_hlos_setup(struct qcom_ethqos *ethqos,
+ 	struct device *dev = &pdev->dev;
+ 	int ret;
+ 
++	ret = qcom_ethqos_init_noc_clks(ethqos, ethqos->data);
++	if (ret)
++		return ret;
++
+ 	ethqos->rgmii_base = devm_platform_ioremap_resource_byname(pdev, "rgmii");
+ 	if (IS_ERR(ethqos->rgmii_base))
+ 		return dev_err_probe(dev, PTR_ERR(ethqos->rgmii_base),
 
 -- 
 2.34.1
