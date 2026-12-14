@@ -1,87 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255422;
-	b=i/EMUSCoEfoKdJI3cq0QU+7WwIKUZ0rrKDEj/li/OuiwUvqtGbT2r/ENK+iiqYP+0X0d
-	 bDcVKswFdt3A6iBlWWmxaqdSL/KU2sv4Nc2Lmk2JT/b/HDHogDXlzLiw3b72bi98J8gfb
-	 zQCYznEtku9+poYzM04Iyg2G3FRRBGhRyIm8Rjf3ywJyMW0D4PdYHRxWH1FG6TLDxWDlj
-	 KwQmDwwq7H86LjdDuXODlORNz+Nn34n87Cpyxj4pAwQsiz7nk7tq9tD5prwRZzZfW6Ozu
-	 umD/A72Zw6WJgl24WFyYDWGgFIuKwBTtjivacZsZarhm3XScvonP7jRG8wI4AwKSZIg==
+	t=1797255507;
+	b=yaFPs8qiG8Dp2Bt1EEvsmYMdDp1fFDFaXoXCnFDDriVQcGGmXirFo0Mx4wFxrt9q1W2s
+	 C4D3muHPecYh/iVCE0AOjIR0JVc5bpLO1K68WpPaHWYuF4KrNcIm9SboSk7b4kw72PdVw
+	 ZKW+P/wwQP/tjCteV7wKhfvPjkIn1a87bUurgrMGDuqL0ru1JnEgOFOA8ObPkJH3oVmTg
+	 018k/YstPNpHAcXYSbxr7XPXea78K09WI6Oo5+YRyJgmJAcww9xQRDfHMf2GQ0aWq/VxI
+	 MqZo6DXjPuNoUJPeaqXzmN7aIg9f5idcojknqlrm3gxo8ldOPSP1Zkq6A0ybUT59Lkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255507;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
-	b=vdk9L9ftmndDOlooSBhDkDlxHNDcPuCg7E2rP91PpDxZMIM0mEdvBPaCzY6V68OV7pik
-	 IlHN8oTZC38YVr5ukNvs+rDF4A5Upy+c+z5tZOBRBUJldcd1oE3izKL1pEBUQcl4ft4Xc
-	 mcJuLUpcr968oWfG9dldoebv4kgmnGtDpQ5nhoSPnsDKS58xMZfp6qqnxLiVZIuUgL8yF
-	 xpymyXlmX5nw+V7FclMW9v+CA+6yVjSZ1d/UUS0EbKUAC4TWvba/JF2V8gm2YIdpbIR66
-	 7XTfre8fu54MRydKVgGmyokzBqXgOIIsXlxQ27rRSQDuhAIrkgYr/m1ybxi+hKETdRw==
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:From:To:
+	 Subject:CC:X-Mailer:References:In-Reply-To;
+	bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
+	b=JbxUQrYfRSYbXGX5gI+ck60MoxmUzsOzAr1zveIoJw5hrnM54nt0YIdCcGa6PfNxabaC
+	 Vnj3/LBe1h8zE7ZrsMUBSdvbFbj8EuCkiT3QWimVrwTLKD1XC9SQlYuUgXguAJ5zgJ+pe
+	 L/7VRaTld2TRSXItI/LIww4FH6SM7g0kLg159TKhdZ+aK61OEsWyQFnlJOHLyJ/GSifJI
+	 X0meg+IzTo32fT4nmvaAccUDu2Bu5Gg/oUX3sajqdUwkZrv55DHY37m5q2NaGqkDHIJVH
+	 awT9s5eyhWMC8mcUGfeb+MYbjYJhjqjt9w0U/cKDQXo7H3a2nKcBcOypK72IJ3w+QJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A74606A330;
-	Mon, 14 Dec 2026 13:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A74606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A685606A327;
+	Mon, 14 Dec 2026 13:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A685606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797255422; x=1828791422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
-  b=h4OgbPyRtrNdYRnjerJk/xz8LzQ6l9MRNKKRZvTK7RZ3XpE2xc7UrW6U
-   dLWAOM0VVjcNIzzQ8Qjq4SlbswFkvEvZljE9qt5U1TR3Gl3wnuk0PQoV+
-   LMPchqsBrNq65jhRQXeP35TPrOGxhXxnofJ3M04u1rboVu9pDFfSOVGG0
-   W1rURdPXKlKs3mDVammI4J79D6hsxJPUsq9jdu8f7Ri5uI1ZxxAdJyr/B
-   8hc+NVORiesSr3q+7+eSZ+eXpP74mFllnwky7Mk0kXEqsRrGrbfHXqJzP
-   tvJ1TsBwXSB4SNO2OT4666ey6M2balP70RpmtCItL30cN/Y+NjHrZBHr+
-   A==;
-X-CSE-ConnectionGUID: c4OpxoCuSGWFMstYbgguig==
-X-CSE-MsgGUID: 8rjRGPFKQr6wm7ZITDBZZA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6350795"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6350795"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:36:36 -0800
-X-CSE-ConnectionGUID: s1bYfN1UR8eQKaGSerKmEQ==
-X-CSE-MsgGUID: Fgvy05n9SIqGqOSwNCik/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16431712"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 05:36:29 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xd6E6-00000000GqR-2qjI;
-	Mon, 14 Dec 2026 13:36:26 +0000
-Date: Mon, 14 Dec 2026 21:36:22 +0800
-From: kernel test robot <lkp@intel.com>
-To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
-	Dipinder Chhabra <dipinder_chhabra@dell.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Tristram Ha <tristram.ha@microchip.com>
-Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
- transport
-Message-ID: <20261214212622.1AjOoOZB-lkp@intel.com>
-References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797255507; x=1828791507;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   from:to:subject:cc:references:in-reply-to;
+  bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
+  b=ZR5VMSbEs6qPI0lJiiTXh95Offme/yeeUM7z//QZMX+zedf6JKILDw5T
+   e1hFviBBK+gywpjRcTOZoOYhxmYA4JKHCpRZMHuvnYCU+sV1jxszLhgCw
+   VjD4UCtzAIKvZIxjg9VI+gAuyyuQ5engewFX5bSVKVm2oNAxkBsh714Wo
+   h/G1byMa9OklljMLTCsaDA8ewQIosxmQ9uMt79e6AmmOiQCKBDjRt+25N
+   Cu47MIoTglQHlEjk1AN2TBb9ubXExGmnfIpjPVBN6TChuVK2CvYxx8Am8
+   Fk+i3Uy4DrwEUiHGC5khfu/rQeize1CtTP4+IJLxELUbl80c97yE5AaSo
+   g==;
+X-CSE-ConnectionGUID: UcrfTzXASCOAy8KDyN4+YQ==
+X-CSE-MsgGUID: FPtJVfOxRoWWufB2iIggGg==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="234891571"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 06:38:26 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 06:38:25 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Mon, 14 Dec 2026 06:38:25 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,148 +71,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2026 14:38:18 +0100
+Message-ID: <DNKHWHZZSMRA.2OW235QQ7QMDU@microchip.com>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Colin Foster <colin.foster@in-advantage.com>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH v2 2/5] mfd: ocelot: Select the chip through match data
+CC: Lee Jones <lee@kernel.org>, <UNGLinuxDriver@microchip.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	<mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-2-d0b811aebfbf@microchip.com> <axxjaB_euYx3rEcq@colin-ia-desktop>
+In-Reply-To: <axxjaB_euYx3rEcq@colin-ia-desktop>
 
-Hi,
+On Fri Dec 11, 2026 at 9:56 PM CET, Colin Foster wrote:
+> Hi Jens,
+>
+> On Fri, Dec 04, 2026 at 01:02:37PM +0100, Jens Emil Schulz =C3=98stergaar=
+d wrote:
+>> The SPI interface bootstrap, the chip reset and the child devices are
+>> hardcoded for the VSC7512. Pass the chip through the SPI and OF match
+>> data, and select the serial interface configuration target, its
+>> registers, the IF_CFGSTAT readback value, the padding byte calculation,
+>> the soft reset register and the child devices with a switch on the
+>> chip. This prepares for adding the LAN9645x switch family.
+>>=20
+>> The VSC7512 soft reset defines get a VSC7512 prefix. The reset is
+>> polled with regmap_read_poll_timeout(), which returns at the first
+>> failed read instead of retrying until the timeout.
+>>=20
+>> The chip numbers start at 1, so the probe fails for a device bound
+>> without match data. Otherwise there is no functional change.
+>>=20
+>> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaa=
+rd@microchip.com>
+>
+> For the VSC7512
+>
+> Tested-by: Colin Foster <colin.foster@in-advantage.com>
+>
+> Also, FYI: this might be somenthing you'll see.
+> https://lore.kernel.org/all/87a599dsy7.fsf@prevas.dk/
 
-kernel test robot noticed the following build warnings:
+Thank you for testing the patches and the heads up. I had not seen that ser=
+ies.
+We handle the reset problem in patch 4 here. LAN9645x uses 15 padding bytes
+out of reset.
 
-[auto build test WARNING on net-next/main]
+Before the reset, we configure padding bytes to 15 in the SI. This way,
+whenever the reset hits the configured padding bytes stays the same. The
+register reads 0 in either endianess, so that does not need special care.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
-patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
-config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/reproduce)
+Unfortunately this trick does not work for VSC7512, if it comes out of rese=
+t
+configured with 0 padding bytes.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214212622.1AjOoOZB-lkp@intel.com/
+>
+> I never got around to updating the patch, and I believe the MDIO work
+> was dropped. It doesn't have any real observable effect on the
+> functionality, but is probably worth a clean up. If you're performing a
+> SPI reset, you might come across it.
+>
+> Thanks again for the contributions!
+>
+> Colin Foster
 
-All warnings (new ones prefixed by >>):
-
->> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for function 'ksz_iba_encode' [-Wmissing-prototypes]
-     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:201:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for function 'ksz_iba_decode' [-Wmissing-prototypes]
-     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for function 'ksz_iba_command' [-Wmissing-prototypes]
-     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:234:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for function 'ksz_iba_attempts' [-Wmissing-prototypes]
-     242 | unsigned int ksz_iba_attempts(unsigned int operation)
-         |              ^
-   drivers/net/dsa/microchip/ksz_iba.c:242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     242 | unsigned int ksz_iba_attempts(unsigned int operation)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for function 'ksz_iba_validate_control' [-Wmissing-prototypes]
-     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-         |     ^
-   drivers/net/dsa/microchip/ksz_iba.c:249:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for function 'ksz_iba_response_matches' [-Wmissing-prototypes]
-     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
-         |      ^
-   drivers/net/dsa/microchip/ksz_iba.c:442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
-         | ^
-         | static 
->> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for function 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
-     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
-         |      ^
-   drivers/net/dsa/microchip/ksz_iba.c:752:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
-     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
-         | ^
-         | static 
-   7 warnings generated.
-
-
-vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
-
-   199	
-   200	VISIBLE_IF_KUNIT
- > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-   202	{
-   203		switch (width) {
-   204		case 8:
-   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
-   206		case 16:
-   207			value &= 0xffff;
-   208			if (!(reg & 2))
-   209				value <<= (reg & 1) ? 8 : 16;
-   210			return value;
-   211		default:
-   212			return value;
-   213		}
-   214	}
-   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
-   216	
-   217	VISIBLE_IF_KUNIT
- > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-   219	{
-   220		switch (width) {
-   221		case 8:
-   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
-   223		case 16:
-   224			if (!(reg & 2))
-   225				value >>= (reg & 1) ? 8 : 16;
-   226			return value & 0xffff;
-   227		default:
-   228			return value;
-   229		}
-   230	}
-   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
-   232	
-   233	VISIBLE_IF_KUNIT
- > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-   235	{
-   236		return (operation << KSZ_IBA_CMD_SHIFT) |
-   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
-   238	}
-   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
-   240	
-   241	VISIBLE_IF_KUNIT
- > 242	unsigned int ksz_iba_attempts(unsigned int operation)
-   243	{
-   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
-   245	}
-   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
-   247	
-   248	VISIBLE_IF_KUNIT
- > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-   250	{
-   251		if (!(control & SW_IBA_ENABLE))
-   252			return -ENODEV;
-   253	
-   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
-   255			return -EINVAL;
-   256	
-   257		return 0;
-   258	}
-   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
-   260	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Emil
