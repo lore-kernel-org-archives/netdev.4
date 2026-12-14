@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214258;
-	b=2piIgpYseCHi+w6gPkLwtVgGXuPO6frfbRjVCOYBeUblK8aH2PANCBJglG7Fw3l0f0ik
-	 Zo/SjISawui65xTyvxC5Xh0Dxi06Bvv2Ri/t9rwyu4+iBGkvU2oOYO0D4vHZWRqXGtvNj
-	 F2hyfpjxINK7Ehvp88t9bzf7ezJo/1Dmfo/pyBcfO3eskqRhjHHPd5QRFhnLwDCfrPPIb
-	 tJyh8I491iC6Kb4m23pDCkEDanDvSLGUINV4tCP0v0DzgXxx5CbmUBpIYgEcBEVXcg022
-	 IGNf2nNjFWWX9N6GFj9q7vJ1iVMrMAqjsGnYoOx9Y8v8GyXFAyaQ5GESn3R5ULPTj2w==
+	t=1797214464;
+	b=13s5eQFIhsFU53vMn054TuaigJVQd7X83nThPEiW1t7bYkGLGk2X8OzKo1vV4SJ3Tdzb
+	 fcq8qWUQ2jUoWV6cxafoh+gPlAAwOduMS+4mg7OOz448wJJQJqsCq+C7q1B74ugnGByp9
+	 UmmpOSvZFLPTC2XCyQeDZmopgOpipPd5qQPmSdsHcKDsbXaszWRk0uBVAnbB8fz0X9mWr
+	 5iBUTnt3H9qzAhnXh8Mc6swE+uH1J1HXA41/YZrb9vJx4OZEZ7okhYkEJpROGJ+D0oIRV
+	 cJQNtrbkAhNeu9ruCYn0wmyZ1pnhVarItWBZTpt2L5kdx9o6HnBLTRi58+SpA01t6kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214464;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=thYM9yHLAUHzR+dyHROQbkB35UNwsawbwpriJV6j7uY=;
-	b=D0fAHXMipI2Hramsl7BLI9hT0RFKw6v9ntqvqVvGo8KFirtvoPn9Ka8dQToTzAODxTax
-	 XExqnvRjcp5UYAx+HQYGIcfDsBCXjTYYXhZ9gS+YEKMhRlQJmXBpdgEvLzletebLA+Ll0
-	 K/TfaU9BiRSq8tAzqWdnGSSXb9/kg9ZLlPkpvnXUxQbwsvzyV6AdFfv/Xsf/2aMdQHHXW
-	 ZLcjm1OIKyQWS+Y6EHoboDtlqNiU6HU8/yIEkGrfvBsLIbZHDrJf6yP3j+PIxUiMnIRPl
-	 5GRhSVHPx9yPejTebwUoAjB/A+0P7B6YEihbkBxlfEdvezL7GnLhqoJv3dVji2/OzCg==
+	bh=DfpSaON7cp2Ip5LNE7PMGMobGTHfdoMcaEiEW+Sf6OE=;
+	b=BARecGUks7kSKPsETY1y1oopFrADmLXM4ZxX/cbh8BNEHgC7PwemIz4WISBYVDj+CehA
+	 Afw9PxQGhvnQjetroZ6wciztgzCJqP4PRzvE5MgklpONZFw+NKhivOO8rKAPzVnznRj8T
+	 5zLber9UaO5yDyyknhpagswpIUYsgUKh/DrOuZlL9w/bS88bg+J0lFfp/BGiXSV3e+r5i
+	 Xdg9TWSuxWIBTs/hvL49OGLoW/38o3961KCwhsaw2YGD0Ba4ET9WeKKST6L2PQCxPWZJ+
+	 X2agMbdBlwSCq52ePFE0CppB9k/kfxMsgBoHkf14H5GQOJd/eePJ3Zi/XDRzKZi346w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="T9bz/0q2";
-	arc=none smtp.remote-ip=95.215.58.194
-Received: from mta1.migadu.com (out-194.mta1.migadu.com [95.215.58.194])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TyQeno5G;
+	arc=none smtp.remote-ip=91.218.175.47
+Received: from mta0.migadu.com (out-47.mta0.migadu.com [91.218.175.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C88606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:10:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C88606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EACB606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:14:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EACB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9bz/0q2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TyQeno5G
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zBGtPs3WVtc9bPA08DYQxfLpB0hGV/4qspZNY/CO8xU=;
+DKIM-Signature: a=rsa-sha256; bh=pcnzUGvQXhgQayGoIbGxgIgwzU6B1jGq0WPMBnbieJ8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797214255; v=1; x=1797819055;
- b=T9bz/0q2xLipmH9cFNTs5lFwS1GthYCqwB8upWt7VbtzCK8vym24+6zdnoNjZdrtPM5eru3n
- UwUoTiB3GZKjxhqt4YqgwTBblGxj0SAIuGj0HLBrY1389JcFpeTiru0XbsAy2xTNmnRbflvqLou
- 2bVS9+3ScEXx4Idk6Jz0EaIg=
+ t=1797214461; v=1; x=1797819261;
+ b=TyQeno5Gr0UjFU4TPpnOalOlLlc3PFITEfhrQI1tHEQDznC5EvQSV1dqRelL/QohAX4LZlHd
+ jb00oll0De7RO3CNX8yQ9nvudSEXm5tGxWOP4svIUoTPL5rXHucSY0HTT+aZVUY4eb8h/G1xvxq
+ LtgJht4B8M6YJv8soRlltfRM=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 1c00182fd41b46ae;
-	Mon, 14 Dec 2026 02:10:55 +0000
-X-Mizu-Trace-ID: 1c00182fd41b46ae
+Received: by mta10.migadu.com with ESMTPS id fdce835f898375c9;
+	Mon, 14 Dec 2026 02:14:21 +0000
+X-Mizu-Trace-ID: fdce835f898375c9
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 10:10:41 +0800
+Date: Mon, 14 Dec 2026 10:14:06 +0800
 From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Eric Hagberg <ehagberg@janestreet.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	James Hageman <jhageman@janestreet.com>
-Subject: Re: [PATCH net 0/2] igmp, mld: do not send empty MODE_IS_INCLUDE
- records
-Message-ID: <ax9QIYh1x-wosIYr@fedora>
-References: <20261211192103.207547-1-ehagberg@janestreet.com>
+To: Stella Stamou <sstamou@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	shuah@kernel.org
+Subject: Re: [PATCH net-next] selftests: net: nat6to4.sh: clean up network
+ namespace on exit
+Message-ID: <ax9Q7k5wct7X77wY@fedora>
+References: <20261211170758.91995-1-sstamou@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,59 +68,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211192103.207547-1-ehagberg@janestreet.com>
+In-Reply-To: <20261211170758.91995-1-sstamou@redhat.com>
 
-On Fri, Dec 11, 2026 at 02:21:01PM -0500, Eric Hagberg wrote:
-> Linux can answer a Group-and-Source-Specific Query with a
-> MODE_IS_INCLUDE record that has no sources. RFC 3376 section 5.2 and
-> RFC 3810 section 6.3 say that no response is sent in that case.
+Hi Stella,
+On Fri, Dec 11, 2026 at 06:07:58PM +0100, Stella Stamou wrote:
+> tools/testing/selftests/net/nat6to4.sh does not clean up the
+> created namespace on exit. This was verified by executing:
 > 
-> It happens when a socket drops the queried source while the response
-> is pending. The other sources of the group are not marked for the
-> response, so add_grec() finds nothing to report, but it still emits the
-> record header.
+> ip netns list
+> ./nat6to4.sh
+> ip netns list
 > 
-> A querier that follows the RFCs ignores such a record. Some snooping
-> switches do not. We found the IGMP case on a network where several
-> hosts drop the same source of an SSM group within about a second of
-> each other. After the empty record the switch (Arista EOS 4.35.4M)
-> stopped forwarding the other sources of the group to the host until
-> the next General Query. The MLD code has the same logic. I found that
-> by reading it, and it has not been seen on a real network.
+> Fix this by adding:
+> ip netns delete "${NS}"
+> at the end of the script.
 > 
-> Patch 1 fixes IGMPv3 and patch 2 fixes MLDv2.
+> Signed-off-by: Stella Stamou <sstamou@redhat.com>
+> ---
+>  tools/testing/selftests/net/nat6to4.sh | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> Testing:
-> 
->  - Patch 1 on 6.12.117, on hosts behind that switch: 0 of 76 staggered
->    leaves lost traffic on two patched hosts, against 8 of 38 on an
->    unpatched host that ran next to them.
-> 
->  - Both patches on 7.3.7 (UML), with a veth pair and a Python script
->    that plays the querier with raw sockets. It sends Q(G, {S2}), drops
->    (S2, G) on the host while the response is pending, and then sends a
->    General Query. Without the patches the host answers the first query
->    with IS_IN(G, {}), for IGMPv3 and for MLDv2. With them it sends
->    nothing, and it answers the General Query with IS_IN(G, {S1}).
-> 
-> The script needs only python3 and iproute2. I can send it as a selftest
-> for net-next if that is useful.
-> 
-> Disclosure: the patches, the changelogs and the test script were
-> written with an AI coding assistant, which also made the 7.3.7 UML
-> runs. James Hageman ran the 6.12.117 test on real hardware. I have
-> reviewed the code and the changelogs.
-> 
-> Eric Hagberg (2):
->   ipv4: igmp: do not send empty MODE_IS_INCLUDE records
->   ipv6: mcast: do not send empty MODE_IS_INCLUDE records
-> 
->  net/ipv4/igmp.c  | 3 ++-
->  net/ipv6/mcast.c | 3 ++-
->  2 files changed, 4 insertions(+), 2 deletions(-)
-> 
+> diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
+> index 0ee859b622a4..e0e10a8a7e42 100755
+> --- a/tools/testing/selftests/net/nat6to4.sh
+> +++ b/tools/testing/selftests/net/nat6to4.sh
+> @@ -13,3 +13,5 @@ tc -n "${NS}" filter add dev lo ingress prio 4 protocol ip \
+>  
+>  ip netns exec "${NS}" \
+>     bash -c 'echo 012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789abc | socat - UDP4-DATAGRAM:224.1.0.1:6666,ip-multicast-loop=1'
+> +
+> +ip netns delete "${NS}"
 > -- 
-> 2.43.7
+> 2.56.1
 > 
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+With this cleanup, the test return value will be overwritten.
+
+Thanks
+Hangbin
