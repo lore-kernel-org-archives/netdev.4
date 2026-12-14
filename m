@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280987;
-	b=tlw/97LHHu53hIfwC3IudfRuFzck+WwoKqWOTvHLt9L/GtbxtmkE0sWgQyNk625OeTFd
-	 J/2Yk3s8eqhoJ0WeYqr2BBGai+eHv67KX4/kPPjkXYaHvp5ua0MbEnxwtrRqB2s9Zswkh
-	 e+5VwVWMtkX77eosYxswH32rhjEu1zYygHTDQ8G0Uj47E/fcpbJMIWpQXo+/2IriAU464
-	 n3LBITO6bQdD6tpkCwRT+PioRQRjpHSOcfVfDMvTmW8mGsuH2sYdbGSlekijLh7CM6WSF
-	 uBwxeNb+C6d+206nuSY9EJ3yJVGmFa+SbvFMcTN8Ancizk29EZQMGlCgtw6o/WDMa5g==
+	t=1797280988;
+	b=1NtUbsJBuj4Gw/Pc8EFrwnQIv9Aal5CspE9+y/CmFURmHdBJJ2CpzfkNKf7MB7Ki3/6E
+	 aEsrBJlPR7AUKFwuNiTMsab8zTdmXIRWdtvnFV77BtSqiODlKr9FOoV+pd7cgMwD1EePq
+	 vuaJ/6Ru8TBwU1W1wvR+Fk7OiggqRkjUu0tacjz6chL+TCDwe1qY7UEwa1CNfjXNx6lCu
+	 6VR3z+sk3KDbN1aPGvqIIw+QrmDYfonyuLZ/0OSblwDTZptWfuAKwXBAPmrhQmeqANZTH
+	 HL6H5Er4FVGSaJ8vDKISFA1EJk6L3AXBhnzP4a7LBGoS3csYK3OXLhWYG3TenbvHhgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280988;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/+hb5ZKOEkLsrxnm62NzBcr7hTqSVK1uWuZ6ZUIcexY=;
-	b=gLfF4X9iiQng/F54ry07UaZ3v0fSfNK8qxW+k2cwC2OoFY2u37DkTzyyob8e52xZ8JDY
-	 FbXVJSXNjDYowIEWJv+aSE6qNCk9+x2W/plQLx7o1sgD+lbXr0p8zT+nLTh9IBJD50gFB
-	 IPhLO7EgT/MKOlu2aBJ2vXdK42151UOV0c4lYzDzh0dTg4wembuzl6OJjkSncZQkuo949
-	 FXG+ZOzbi82G0lU14q6wF6p7YxDobO72lFPfPfJZnFUN5jo5NJ72wG9xcU91sR0Fkxf9Q
-	 7GctD7+0X2/nJyDmpgP1oQ6FiEq1fJk8TUpFvkSFBnjf/7ZdvAl0BzKcKHIGdpS3C7Q==
+	bh=k6oCPOGdZPCllTOrsETPjK22QrGeexDkUmbYXLbK638=;
+	b=RBszcKf0zi3PVOv7BgCoU9orOXkAXC4DpmOn/gqowNlQV56kNXjHAjYd/82U/0YZz3sC
+	 /gEXO639SwaMEntfsnUCrmesa5q98ZU00uAlKYXEmVKSQPNxJl6CCsSmQhYd40uYsU/Jt
+	 JUC8t6QjL3Ti6/9w0Unc5ag2aHVlqKTIQjeTEttWkWqQDSIDDqr+GdvzhaPBqAnVF+BM6
+	 iWeQ7Oj8DbVhdg0PhAVOPmTUNk34+fO1J+lfbdONnWbGx8UuIHogyVAXUd1/B2k0FzoXM
+	 K4M18pL/KbfCHc/CzqkLmSQcaYtN7OC5yS1tjZW1wSXEKq3VjJr1I4pXnqbIVJCpuNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODZzmLr5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXwL1Pp1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2140E606A338;
-	Mon, 14 Dec 2026 20:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54B6606A324;
+	Mon, 14 Dec 2026 20:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODZzmLr5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C852E1F01564;
-	Mon, 14 Dec 2026 20:43:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXwL1Pp1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905E21F01564;
+	Mon, 14 Dec 2026 20:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280987;
-	bh=/+hb5ZKOEkLsrxnm62NzBcr7hTqSVK1uWuZ6ZUIcexY=;
+	s=k20260515; t=1797280988;
+	bh=k6oCPOGdZPCllTOrsETPjK22QrGeexDkUmbYXLbK638=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ODZzmLr5QeGMv6ksW9y4EiYMlK1Lj3pwvDoxXa+g3/uEhOT5bBFSNDwK8LT1D7v/f
-	 ELDSskQLudSDfixx+gzksyR65kRSF/GobbhIZz988+J8APhkwKSXTh0RGxjx20PoS2
-	 UpsTo1Hf1dwsvP+5r7g7+Y6xSten8f0/aSpj2GwdJZNSapIvkXJzxWW0Eq/JUANtbP
-	 LAduYweMO5rEV+9er6dItE/cOeJUNa3E4dEjBwS8CTkr0tSdoGYdV3QNvbWKqzmxAy
-	 NpTs2WDeLoR/33t1Q9jNPXdzqKOA3psfvECBsrYa+GlCRaMF3rjZ62ox4I20pSbC1I
-	 PCTBDgaTxxeFA==
-Subject: Re: [PATCH net-next v3 2/8] docs: networking: Document IPQ5332 as a
- supported SoC
+	b=XXwL1Pp1xDbVA9Y40gugy1j6ZUxCyRdGRtvzq0sN7GE0gyjYz+NXHWqBpuANXwnMS
+	 w91gMUuA0fy7FKVXP9/QTk0SkPGmTWPTLPT3L0kGA9AWqudY6KasfMDvZg/LIpOxsM
+	 2Gp960auCZFy1WdpG3YGDZdmpr6VYHxPK52j5Muryq0R7Vs7nEYFpNV1w5A1CBuXNK
+	 WcEoj/BvqdBRggcU8IcWKieH3ifJGFd7knn5MIYtFMr8hy8oY7LJtZGBhPY7erFkQK
+	 DMoSw0Uifzg3gRFsqFqLiqwx7NztWkb1T4bOF1OXaYr5bty6TTKVAO/GxLjuTJX0oZ
+	 QTZYT1WLMzVJA==
+Subject: Re: [PATCH net-next v3 5/8] net: ethernet: qualcomm: ppe: Add IPQ5332
+ QM configuration
 From: netdev-bot+sashiko@kernel.org
 To: mail@tk154.de
 Cc: netdev@vger.kernel.org, jie.luo@oss.qualcomm.com, andrew+netdev@lunn.ch,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, jie.luo@oss.qualcomm.com, andrew+netdev@lunn.ch,
  rdunlap@infradead.org, quic_leiwei@quicinc.com, quic_suruchia@quicinc.com,
  quic_pavir@quicinc.com, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Mon, 14 Dec 2026 20:43:05 +0000
-Message-ID: <179728098537.3136.7376742391301658339@kernel.org>
-In-Reply-To: <20261210193823.1419650-3-mail@tk154.de>
-References: <20261210193823.1419650-3-mail@tk154.de>
+Date: Mon, 14 Dec 2026 20:43:07 +0000
+Message-ID: <179728098716.3136.5518791277180849108@kernel.org>
+In-Reply-To: <20261210193823.1419650-6-mail@tk154.de>
+References: <20261210193823.1419650-6-mail@tk154.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,41 +74,87 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] docs: networking: ppe: misstated IPQ5332 MAC-to-UNIPHY topology
-  in ppe.rst
+- [Low] The IPQ5332 QM table added by this patch
+  (ipq5332_ppe_qm_queue_config[1] in…
 
 --
 
-> diff --git a/Documentation/networking/device_drivers/ethernet/qualcomm/ppe/ppe.rst b/Documentation/networking/device_drivers/ethernet/qualcomm/ppe/ppe.rst
-> --- a/Documentation/networking/device_drivers/ethernet/qualcomm/ppe/ppe.rst
-> +++ b/Documentation/networking/device_drivers/ethernet/qualcomm/ppe/ppe.rst
-> @@ -118,6 +122,8 @@ PPE driver:
->      through the UNIPHY PCS block. Each MAC block includes the GMAC and XGMAC blocks and
->      the switch port can select to use GMAC or XMAC through a MUX selection according to
->      the external PHY's capability.
-> +    IPQ5332 has two MACs (MAC0 and MAC1), connected to switch ports port1 and
-> +    port2 through two UNIPHY instances.
->  - EDMA (Ethernet DMA)
->      The Ethernet DMA is used to transmit and receive Ethernet packets between the PPE
->      ports and the ARM cores.
+net: ethernet: qualcomm: ppe: Add IPQ5332 QM configuration
+
+This patch adds IPQ5332 QM settings to ppe_config_qm(). Group0 gets 500
+buffers, unicast queues get a ceiling of 300 and multicast queues get a
+ceiling of 50, both with a resume offset of 18.
+
+> diff --git a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
+> index 1b69c94e095e9..4bc6eab376fd4 100644
+> --- a/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
+> +++ b/drivers/net/ethernet/qualcomm/ppe/ppe_config.c
+> @@ -376,6 +376,33 @@ static const struct ppe_qm_queue_config ipq5424_ppe_qm_queue_config[] = {
+
+[ ... ]
+
+> +	{
+> +		/* QM settings for multicast queues 256 to 299. */
+> +		.queue_start	= 256,
+> +		.queue_end	= 299,
+> +		.prealloc_buf	= 0,
+> +		.ceil		= 50,
 
 [Severity: Low]
-As written, this sentence places the two UNIPHY instances between
-MAC0/MAC1 and switch ports port1/port2. That contradicts the rest of
-the same MAC bullet, the UNIPHY description earlier in the document
-and the overview diagram.
+Should this multicast entry end at 279 instead of 299?
 
-The MAC blocks live inside the PPE switch core and map directly onto
-the switch ports (MAC0 to port1, MAC1 to port2). The UNIPHY PCS sits
-outside the PPE, between the MAC and the external PHY.
+The driver gives each PPE port its own multicast queues. Port 0 gets
+PPE_P0_MULTICAST_QUEUE_NUM (16) and every other port gets
+PPE_MULTICAST_QUEUE_NUM (4). In ppe.c, IPQ5332 is defined with three
+ports:
 
-It's only documentation, but readers will use this to understand the
-IPQ5332 datapath, so it is worth getting right. Wording closer to the
-IPQ9574 text just above would fit better. For example, MAC0 and MAC1
-correspond to switch ports port1 and port2 and connect to the
-external PHYs through two UNIPHY instances.
+    /* 2 physical ports and 1 EDMA FIFO. */
+    #define IPQ5332_PPE_PORT_MAX		3
 
-Can you reword this in the next revision?
+That works out to 16 + 2 * 4 = 24 multicast queues, 256 to 279.
+
+The IPQ5424 table just above already follows this rule:
+
+    /* Multicast queues are dedicated per PPE port. IPQ5424 has only 3 physical
+     * PPE ports, versus IPQ9574's 6 PPE ports, so multicast queues 284 to 299
+     * are not available on IPQ5424, ...
+
+The IPQ5332 scheduler resource table added later in the series ("net:
+ethernet: qualcomm: ppe: Add IPQ5332 scheduler resource configuration")
+agrees. Its last port ends at 279:
+
+    .ucastq_start	= 160,
+    .mcastq_start	= 276,
+    .mcastq_end	= 279,
+
+With queue_end = 299, ppe_config_qm() still runs over queue IDs 280 to
+299. For each of those queues it enables multicast admission control,
+attaches the queue to group0 and clears the enqueue and dequeue disable
+bits:
+
+    PPE_AC_MULTICAST_QUEUE_SET_EN(multicast_queue_cfg, true);
+    PPE_AC_MULTICAST_QUEUE_SET_GRN_GRP_ID(multicast_queue_cfg, 0);
+    ...
+    reg = PPE_ENQ_OPR_TBL_ADDR + PPE_ENQ_OPR_TBL_INC * queue_id;
+    ret = regmap_clear_bits(ppe_dev->regmap, reg, PPE_ENQ_OPR_TBL_ENQ_DISABLE);
+
+The result is 20 multicast queues programmed for ports 3 to 7, which
+IPQ5332 does not have. They are static and have prealloc_buf = 0, so
+there may be no visible effect. Is the 500-buffer group0 limit sized on
+the assumption that those queues exist?
+
+If IPQ5332 really uses the full 256 to 299 range, could the commit
+message explain why it differs from the per-port rule? Otherwise, should
+queue_end be 279 and the comment updated to match? The end of the series
+still has queue_end = 299.
+
+> +		.weight		= 0,
+> +		.resume_offset	= 18,
+> +		.dynamic	= false,
+> +	},
+> +};
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210193823.1419650-1-mail%40tk154.de
