@@ -1,61 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236571;
-	b=cUZN2A3kyDYBO1W56UYBA8NOd7/C7ELqdknaDcTsL6h6fPNV/0E7fznBWQq1RlhAW9wy
-	 +RNAf5iQIWIFWI+ZihYaYm2KTFp7ncCMd/BQLz9VP9N9pt0mp5Ml1Tw46wucdiVeN50JQ
-	 qGBV8Gz4xtMnmlSLEeAi8SNr0S818w1O3Ves8nRjz8gXva7C1tLw9tpcgSO6TZA5Z8WaB
-	 LeT+AqY5RsiI91hFMqFdsgB8tMKEbt2JSIuoEbVz6BdTONPQ/5lnxsmPiZUMCgiijmHww
-	 NPc225p2agHBzg9fi1KdUqKpeBW3xrX83j1hA38Gk42ogyXOn2JdU4ZBGXjB/yCngNQ==
+	t=1797236607;
+	b=VN2BJ2npP5q8E3Hl9ho5vCLaujTdgzHwKMG+chtJ++GsPhvbbUKgypQVW0ytKPU+Y3pq
+	 MNsOQH0c5vlXIfhh+ZXjWJ563tXjfdNWzPbf4ApqRulP3rM4jEb2DpIi6Y6CUVMvNm2uc
+	 hNc0zsP1TDT6l/pX6iQo8lW1CeGPSO36VBB/lEmoq0s8110bXDkwXdfzMVHSCcz2x3FiS
+	 MdQ7Q23bREWNsiuv+D4sdEplzvkw4r1jcHw6RAa/HcQv90L1lpGuu+cm9XT3XWpYJ/WrK
+	 ZmMMdQx120LbGw8pJri41LxRi1oYYp1vqHfXkdraFIW94S3BeEL5mmfBb7CqkfzwAZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236571;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
-	b=uCycC74skao9bHkSmgVCDsKzt8HGprG2PYBjK/V08QqBkvhjwuqb+/NF5ehlA2kBQvE+
-	 jAB0sNvmYNxO/kN66Gb0bhLMpo0btUodroXbhkK539nxOb6WUpPah8LppvCyDeo5pQu/Y
-	 aiOkDmrszvaB+ettqumIrhzW73Xk/OLjL9ks7oEfQ1LH9QUNTfdKlTO5nwkb1Edw2aWa5
-	 TL2GtqutwfAjqq2UQvcEustMAOHlZgcLTkkECWlEQhFu0+4GyolHnU55ahUXf+VkS9gAw
-	 y2Vebjg+xiEVaPbSQXLKjyCkPDNgrrzLzemT1BmS4KvBoMqxl+ylTPcf9M7ZrT5pfKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236607;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5EcVRaQ++ozLwtL+o0kcZWXkNhEtP18bu/dUv3rAOpI=;
+	b=SQxzl7WdOk077GB0Y4WNmKXYhabIAPkkj7UUPtbKQuCPuRM/Fgr8ALoN+RZ8imkAalNf
+	 mZ2AX1hmHgllGkX6WLGMLRDCHaIIUDUblj23PvdEPGIxOo0oAHt1KYwcf+zD0qtBIB12H
+	 vlG5Z1fdNiWDxlm8fDJO72x5Uc+Cuw638hzT0Oq1MZlOPUk4QI4tMs3ISJh5lqQ/V2dS6
+	 30P8fzHPuYj8NIMabt7SV/D2aYJ3GGV5s/A0P/H5BVM1PSjTaD6KANjTXKSvTVfgklGZo
+	 Gn9h6auDX29q3oBuGJ1+hzamhJUPwfZQ+Q/DHZgJoHXbz3dXAkUS2553A70Q0SNXk9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2851660A2612;
-	Mon, 14 Dec 2026 08:22:51 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Mh5v5A15;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF1FE606A68D;
+	Mon, 14 Dec 2026 08:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF1FE606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B59B1F01571;
-	Mon, 14 Dec 2026 08:22:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797236571;
-	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i9+pRMgzU5MuChuTafMP7xoFWuADiFlRopIOCZP5nn4D6toIX282VuxFWAabJtIa5
-	 uSTft24xRRyiCWOvIkuGnWhEnABydXLZod3KBbv38ywcAXodSwKnMJ1mkniFE3rhqO
-	 wsn/lT/Kv7GDPXRXlWlf1cdD45W/m483MxNBu+t2AuU2FJB56p1jxeId1TcIar3Fk8
-	 Hxn554a+fNojyLjKV3WCpEB0gNWmx6qoyOsg1UVR4uZmDkshoFzWAGsiVLsz2kGAbc
-	 LRSPqUbpT0TECcetx7pzZqdSMgAAUKJ+BNnjbddrMXBWC/kbPPhr4EJzpzy1sygk7B
-	 ciI3xpcQ+tYHg==
-Subject: Re: [PATCH ipsec] xfrm: iptfs: fix KASAN slab-out-of-bounds write of
- the mac header
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, netdev@vger.kernel.org, ipsec@lists.linux.dev,
- horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- chopps@labn.net
-Date: Mon, 14 Dec 2026 08:22:49 +0000
-Message-ID: <179723656975.3136.12052041456083879025@kernel.org>
-In-Reply-To: <20261210075114.2258219-1-piyus@iiitd.ac.in>
-References: <20261210075114.2258219-1-piyus@iiitd.ac.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Mh5v5A15
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Mh5v5A15Gl5XAXVXbCCid7RsvltDFxifMh8rEOliAVI/0Fox4tJJZv9ddIvBWlCiGbHw35uMZqNKy
+	 jgH0u23h9Kdt//oGpa+pdW6Rbh6XnxOqydGEnEo5+cO6rFZEbJ0tffXTTnTxQ4+/aTCeU9FsM7TXf0
+	 gGhXWS1dwseYUpFg=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b1fa77cc48-f75eb;
+	Mon, 14 Dec 2026 16:23:24 +0800 (CST)
+X-RM-TRANSID:2ee56b1fa77cc48-f75eb
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1fa772188-d70ea;
+	Mon, 14 Dec 2026 16:23:24 +0800 (CST)
+X-RM-TRANSID:2ee46b1fa772188-d70ea
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v3 3/3] virtio_net: keep the XDP program across suspend
+Date: Mon, 14 Dec 2026 00:23:11 -0800
+Message-ID: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,141 +84,173 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+virtnet_freeze() drops the XDP program with the receive queues, and
+virtnet_restore() never installs it again. After resume packets bypass
+the program, so e.g. an XDP_DROP filter stops dropping. Detaching it
+then leaves vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off"
+fails with -EBUSY.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Keep a reference to the program at freeze and install it on all queues
+before the device is opened at restore, clearing the guest offloads the
+reset turned back on. A detach while suspended drops the kept program
+and attach is refused. If restore fails, release the program, and
+remove it from the queues before they are freed.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Found by code review and reproduced in QEMU. With the fix, XDP_DROP
+still drops and XDP_PASS still sees every packet after resume, and
+rx-gro-hw can be turned off after detaching.
 
-- [Medium] The commit message describes a bug that the target tree has
-  already fixed, and the code it adds can never run.
+Fixes: f600b6905015 ("virtio_net: Add XDP support")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 69 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 66 insertions(+), 3 deletions(-)
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it sits on the
-  exact lines the patch changes.
-
---
-
-xfrm: iptfs: fix KASAN slab-out-of-bounds write of the mac header
-
-This patch adds a skb_cow_head() call in __input_process_payload() before
-the outer mac header is copied in front of a newly allocated inner skb.
-If skb_cow_head() fails, the inner packet is dropped and
-LINUX_MIB_XFRMINBUFFERERROR is incremented. The goal is to stop the
-mac_header offset from wrapping when mac_len exceeds the skb headroom.
-
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 9c24849787396..b8cd47cefed2b 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-> @@ -1162,6 +1162,13 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
->  			skb->protocol = protocol;
->  			if (old_mac) {
->  				/* rebuild the mac header */
-> +				if (skb_cow_head(skb, first_skb->mac_len)) {
-> +					XFRM_INC_STATS(net,
-> +						       LINUX_MIB_XFRMINBUFFERERROR);
-> +					kfree_skb(skb);
-> +					data += capturelen;
-> +					continue;
-> +				}
-
-[Severity: Medium]
-Can this skb_cow_head() call ever fail here? The commit message says:
-
-  The new skb comes from iptfs_alloc_skb() with only
-  XFRM_IPTFS_MIN_L2HEADROOM bytes of headroom, 80 on x86-64.  Nothing
-  checks that the mac header fits, and it can be longer.
-
-The tree this applies to already has commit 818dce1fc13f ("xfrm: iptfs:
-reserve room for the outer MAC header in new inner skbs"). That commit has
-the same Fixes: tag and Cc: stable. It makes iptfs_alloc_skb() reserve
-room for the template's mac_len:
-
-net/xfrm/xfrm_iptfs.c:iptfs_alloc_skb() {
-    ...
-	if (!l3resv) {
-		resv = XFRM_IPTFS_MIN_L2HEADROOM;
-		...
-		if (unlikely(tpl->mac_len > resv))
-			resv += ALIGN(tpl->mac_len - resv, L1_CACHE_BYTES);
-    ...
-	skb_reserve(skb, resv);
-}
-
-Both allocators that reach this block use first_skb as the template:
-
-  iptfs_pskb_add_frags(first_skb, ...)
-    iptfs_alloc_skb(tpl, copy_len, false)
-
-  iptfs_pskb_extract_seq(...)
-    iptfs_alloc_skb(st->root_skb, skblen, false)
-
-Here st->root_skb is first_skb. The new skb is freshly allocated and not
-cloned, so skb_headroom(skb) >= first_skb->mac_len and __skb_cow() should
-return 0. If so, the XFRMINBUFFERERROR / kfree_skb() / continue branch
-can never run.
-
-The test base named below the cut line, d70570cf8003, does not appear to
-contain 818dce1fc13f. That would explain why KASAN reproduced there.
-
-Should this patch be dropped as superseded, or reworded as hardening on
-top of 818dce1fc13f? As written, the commit message describes an
-out-of-bounds write that a user in a user namespace can trigger. Together
-with the Cc: stable tag, it suggests the current tree is still affected.
-
->  				skb_set_mac_header(skb, -first_skb->mac_len);
->  				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
->  				eth_hdr(skb)->h_proto = skb->protocol;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but it is on the lines being
-changed. Is this h_proto store safe when first_skb->mac_len is smaller
-than ETH_HLEN?
-
-old_mac only records whether a mac header was set, not how long it is:
-
-	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
-
-ESP can arrive on an L3 device with no link-layer header, such as tun in
-IFF_TUN mode, PPP/PPPoE, ipip/sit/ip6tnl or non-NBMA ipgre. Then the mac
-header is set but mac_len is 0. skb_set_mac_header(skb, 0) points at the
-inner IP header that was just copied in, and the eth_hdr(skb)->h_proto
-store overwrites bytes 12-13 of that header.
-
-For IPv4 this overwrites the first two bytes of saddr. After
-xfrm_input(skb, 0, 0, -2) re-injects the packet, the ip_fast_csum() check
-in ip_rcv_core() fails and the packet is dropped.
-
-For IPv6 it overwrites part of saddr. iptfs_complete_inner_skb() sets
-ip_summed to CHECKSUM_NONE, so the transport checksum either drops the
-packet or it is delivered with a corrupted source address. Any mac_len
-from 1 to 13 gives the same overwrite.
-
-The reuse path earlier in __input_process_payload() already guards the
-same store:
-
-	skb_mac_header_rebuild(skb);
-	if (skb->mac_len)
-		eth_hdr(skb)->h_proto = skb->protocol;
-
-xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() in
-net/xfrm/xfrm_input.c guard it the same way.
-
-This affects every inner packet that takes the new-skb path. That
-includes the second and later packets of each aggregated payload.
-
-Should this block be gated on first_skb->mac_len? Ideally the h_proto
-write would require mac_len >= ETH_HLEN.
-
->  			}
->  		}
-
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 2e854fd7f8b7..769b2a3c3c81 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -401,6 +401,9 @@ struct virtnet_info {
+ 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
+ 	bool xdp_enabled;
+ 
++	/* XDP program kept across freeze/restore */
++	struct bpf_prog *frozen_xdp_prog;
++
+ 	/* VLAN IDs in the device filter table, added again after a reset */
+ 	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
+ 
+@@ -5812,6 +5815,34 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ }
+ 
+ static int init_vqs(struct virtnet_info *vi);
++static int virtnet_clear_guest_offloads(struct virtnet_info *vi);
++static void free_receive_bufs(struct virtnet_info *vi);
++
++static void virtnet_put_frozen_xdp(struct virtnet_info *vi)
++{
++	if (vi->frozen_xdp_prog) {
++		bpf_prog_put(vi->frozen_xdp_prog);
++		vi->frozen_xdp_prog = NULL;
++	}
++}
++
++static void virtnet_restore_xdp(struct virtnet_info *vi)
++{
++	struct bpf_prog *prog = vi->frozen_xdp_prog;
++	int i;
++
++	if (!prog)
++		return;
++
++	vi->frozen_xdp_prog = NULL;
++	bpf_prog_add(prog, vi->max_queue_pairs - 1);
++	for (i = 0; i < vi->max_queue_pairs; i++)
++		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
++
++	/* The reset turned the guest offloads back on */
++	if (virtnet_clear_guest_offloads(vi))
++		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
++}
+ 
+ static void virtnet_restore_vlans(struct virtnet_info *vi)
+ {
+@@ -5832,7 +5863,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	err = init_vqs(vi);
+ 	if (err)
+-		return err;
++		goto err_put_xdp;
+ 
+ 	err = virtnet_create_page_pools(vi);
+ 	if (err)
+@@ -5844,12 +5875,13 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+ 	virtnet_restore_vlans(vi);
++	virtnet_restore_xdp(vi);
+ 
+ 	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
+ 	rtnl_unlock();
+ 	if (err)
+-		goto err_destroy_pools;
++		goto err_free_bufs;
+ 
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+@@ -5858,7 +5890,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	enable_rx_mode_work(vi);
+ 	return 0;
+ 
+-err_destroy_pools:
++err_free_bufs:
++	/* Drop the XDP program first, so ndo_xdp_xmit() stops using the queues */
++	free_receive_bufs(vi);
++	synchronize_net();
+ 	virtio_reset_device(vdev);
+ 	free_unused_bufs(vi);
+ 	virtnet_destroy_page_pools(vi);
+@@ -5868,6 +5903,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ err_del_vqs:
+ 	virtio_reset_device(vdev);
+ 	virtnet_del_vqs(vi);
++err_put_xdp:
++	rtnl_lock();
++	virtnet_put_frozen_xdp(vi);
++	rtnl_unlock();
+ 	return err;
+ }
+ 
+@@ -6111,6 +6150,21 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 	u16 xdp_qp = 0, curr_qp;
+ 	int i, err;
+ 
++	/* Suspended: the queues are gone, only forget the program */
++	if (vi->frozen_xdp_prog) {
++		if (prog) {
++			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
++			return -EBUSY;
++		}
++		virtnet_put_frozen_xdp(vi);
++		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
++		vi->xdp_queue_pairs = 0;
++		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
++		xdp_features_clear_redirect_target(dev);
++		vi->xdp_enabled = false;
++		return 0;
++	}
++
+ 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
+ 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
+ 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
+@@ -7277,6 +7331,7 @@ static void virtnet_remove(struct virtio_device *vdev)
+ 	net_failover_destroy(vi->failover);
+ 
+ 	remove_vq_common(vi);
++	virtnet_put_frozen_xdp(vi);
+ 
+ 	free_netdev(vi->dev);
+ }
+@@ -7287,6 +7342,14 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
+ 
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
++
++	/* remove_vq_common() drops the XDP program, keep it for restore */
++	rtnl_lock();
++	vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
++	if (vi->frozen_xdp_prog)
++		bpf_prog_inc(vi->frozen_xdp_prog);
++	rtnl_unlock();
++
+ 	remove_vq_common(vi);
+ 
+ 	return 0;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210075114.2258219-1-piyus%40iiitd.ac.in
+2.43.0
+
+
+
