@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797223251;
-	b=lqLllPBPLT0a+9qBGGweVGM7Ccmf/zUDAwB+44OkqnFoVpPBuvzO4Mm1HRd7Niftgnxn
-	 Rgchu36G6N4tqtzQ+ZlLQbepTkJ1aGdRLhtSZLlaXbbWXD0dlS/0xNANGn9ebN3NhMYX2
-	 B2TlJBnHx2BDVErOItjfH6XPZTt1wZJsbNjC7OhPzbNzA+ECJtNiPNEGxNHi+L5EuMgW3
-	 bbXgo0kVvUDcQM+yLaEuW9nxw7j+UKXx/qEFKv1qT2/aUnzdQ1cpfYsvPfRGZtzqlSph3
-	 za1k6RrqpSo0VwxFNb/UHeNGpRR+9jJOWNrh2nqn5SPfWGpnZQHsGJmuNWRDWkbGjjg==
+	t=1797223531;
+	b=CtbOASkQk1wuRwcFAMhTEqnIEPWEF3s0/wZUdK/QWq5BrvS97UOT2/nO3IQMQAInPq+0
+	 KcT7SwUJgzN3x7zgl6v49CY9MsmJPtI8ywEJKrpAc+/EyAuhLki3FH6QIQL7lZfYUeyoq
+	 SxhtqphaBOZUqL/N/bHUZIlKuJPjzQWBLEwKx87zvGP/CEjvFY3+21vvAM3jw6USXR8N5
+	 S8HW5oES4ELJHczRDsPmjA254X1dHZv/K8gl/LA8aI3Ss6TLxd0GPCtMTCDNeizdlC79y
+	 Mj9goxwJMrcNvcIsSSLZasmuX3el+EGkp4nEZE+Y+/OPAgT/gi53PAB9hMNxGIzJUBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223251;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HbUfbdVG+sokRZKzRsiXFPsymxzTNS3OufDuKaVAVg8=;
-	b=NT89Js4LV/UmqkHZjE+UknusYi21QYr29nRPeVH73suDZVA0SaAkKsHf6uqV68xNaL9j
-	 9UtwwJb66GNL36lMzwzbW74IatvOnA3jfvgl6KD6QVMEk/i+9JDx5FUPI1VgEwtwZBIqw
-	 0C8gCd0k2BsAZQmRZJ71rEaFA4rGZMEuN3IyDwDNt6SO9aLVKdGPcclJ7ey2Lp4jnFYjg
-	 ZKgByLRKCbSKnBTzB6PYPw6lX+b9wHRmjhfytWbFWy3I2/zNYuEfvZ/sEeRWoUlPZmYzd
-	 GabeiDl9hF6wnLksppO1xAtCjVAswCGxib0beKUg/V93YGLKF6ILG5rjcKm5yRmGSjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223531;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=q4PjqYMnShMU81i24fntnlVyOT6h0aJ3Ki42RqruDTg=;
+	b=Zkp0GMB0t1q5vPdakRU6JKlXVGU8NeE0H1ys7YTTlstZNkspKt7Fm7h3Igz6vVERuvyj
+	 nZjzp5Hkxremh0sakmfkeLPZ1TWsyX2U/yqtrS6vuj18Av1OIMXbdy7DV9/vKr93eWdIE
+	 6p5wHJfdMnGPw0mxQX4hZtDtJNrqvAEKMm0gQtjz4NO4CeGM7iLms9kf9KS4AFBHeLwcM
+	 WA4f9FhMYesvX8HpznSq9s//kJ2K9VhkTDeT+nXlyuqJGsKjQmC5tpUPfhwHI/+Q22RQ6
+	 alZ716geWFgspMIKk7hJNCvAjtIZY4kjgJZLWE42AdZWf6C4tbEQTtlJTLWgM9Nx8tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nl4J7qSe;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdUi+QO4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52414606A31D;
-	Mon, 14 Dec 2026 04:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52414606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20DA9606A31D;
+	Mon, 14 Dec 2026 04:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nl4J7qSe
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3fBXn2898588;
-	Mon, 14 Dec 2026 04:40:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=HbUfbdVG+sokRZKzRsiXFPsymxzTNS3OufD
-	uKaVAVg8=; b=Nl4J7qSesVQsALZlifdAc4oE/Fa3mmoqgIEt/Ov3p+DbEJg5+2S
-	Z0m8qI9G1b82pqwtOfBfV/n9QTO9brtRn1r4BhvB+MmSSanku5mEALkm9WJIeqJw
-	HC3McjTvQmIY9IB8PNTa1Dhg7ej4r8xFiQ43ZMyuTEHKO9EgTBwnew3nSzJD0Ww9
-	sFrFjQsQw1PonCI5XJUKEnJYYSqoQxa1vYBY6eFg+T/jmH67eZxYXrv2azde4noD
-	sXSHdCYqoNBWiwQkjN4TCrf9+uzGNPkPb8lgPNfI/oL0hCNHJtkXs67AQugvUq86
-	4Jv/Eui0v7wupCDv7DLyvXOwpo1pDN7Ni9Q==
-Received: from aptaippmta01.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfqvbhj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 04:40:34 +0000 (GMT)
-Received: from pps.filterd (aptaippmta01.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE4eW3x240491;
-	Mon, 14 Dec 2026 04:40:32 GMT
-Received: from ap-kernel-sh03-lnx.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BE4eWWp240481
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 04:40:32 +0000 (GMT)
-Received: from ap-kernel-sh03-lnx.qualcomm.com (localhost [127.0.0.1])
-	by ap-kernel-sh03-lnx.qualcomm.com (Postfix) with ESMTP id 4687E4054D;
-	Mon, 14 Dec 2026 12:40:32 +0800 (CST)
-From: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-To: netdev@vger.kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
-        davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-        pabeni@redhat.com, Jose.Abreu@synopsys.com,
-        shengchao.guo@oss.qualcomm.com, bartosz.golaszewski@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
-Subject: [PATCH] net: pcs: xpcs: wait for USXGMII rate adapter reset
-Date: Mon, 14 Dec 2026 12:40:29 +0800
-Message-ID: <20261214044029.39567-1-zhangfei.gao@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdUi+QO4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E251D1F00936;
+	Mon, 14 Dec 2026 04:45:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797223530;
+	bh=q4PjqYMnShMU81i24fntnlVyOT6h0aJ3Ki42RqruDTg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jdUi+QO4iuvEJ6yobQ7hQoSGYwPLIiqYsdqG3B/GXK24E5MxSyjUBizaaYLOvG4I6
+	 /9bPrkn30AHUa2ZZvNS1BZ33EfTA+V0NwAy6QYF+Vq/f52yLtjC3tMKn6KAuTVVAXH
+	 ta/xgn1+yEKSrku/TUO5I7qtmShgcokftad3dJZ7Vzkw18Xtwo6o7U07vkfmmcp6cH
+	 ICaK0sa1ZU+5MmvRAfv8yW12eS75p1XaqPU5gz3GSK6+AyfmtNKwJ87W85IQxCZ+/H
+	 6fPmwZHdTTush5Xt0C2x+nwKq+cUiAflIs194Z066PzOQ/P74Mw9wjvCHM95U9VQh3
+	 v7jUFUDBGFyYg==
+Subject:
+ Re: [PATCH net 1/1] net/ncsi: hold the command skb across the response timer
+From: netdev-bot+sashiko@kernel.org
+To: xuyuqiabc@gmail.com
+Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, xuyq21@lenovo.com, lvsr1@lenovo.com,
+ stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 04:45:29 +0000
+Message-ID: <179722352943.3136.13202794743542277558@kernel.org>
+In-Reply-To: <20261210042803.3044594-1-xuyuqiabc@gmail.com>
+References: <20261210042803.3044594-1-xuyuqiabc@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,85 +64,150 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: 98iVnFBZAIOVgZzKvM5pUO2BfAly03f2
-X-Proofpoint-ORIG-GUID: 98iVnFBZAIOVgZzKvM5pUO2BfAly03f2
-X-Authority-Analysis: v=2.4 cv=Yuya1IYX c=1 sm=1 tr=0 ts=6b1f7342 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8 a=H0TN49Mb7dIJbRlyj1MA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAxOCBTYWx0ZWRfX+Dv2kHgL4HvJ
- 4bsQdNTHSMLriidrG8I9mxyLpLkAYyHI2DAW+M0Zefa287trcw7NGTGhJ5gOMlcMVyo/j2tsofJ
- Hs9WOUekxvWXKdiqbAKoIv+64n5O9PM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAxOCBTYWx0ZWRfX87XxvDoYkJNP
- sUSkr0n/wB2agatIh04txJ47eHBmSvQGhTCb8hl4ln2+f9Dt7hemGff7O8hMUwfN4Fhc+PGvtrP
- DneKGQBr9mhub1R25UI5m6DtU/O9cgQxgQiVX7+UP4Y3jbn4mNtjuktlsNO+0U3W+0vXxX/h/Ks
- otG7wo2XZIpw8szfVuU30HRyK4+977V4R0sgWt1m/NTyr4GU3lgGD0T9NrB0xAGmyOKkFNSKVtF
- R20d/iMjWKj489FPICveBpNMNkWtZ4oNvP4xkvFLdI15htNWaST44nR3jGu0htLYwj/f6Lg+rW5
- +KhBGGpxzrGTzCn0nZPmg81fMpGg68hnMJJ4RbwfHiUEqPKPz+Sd5g9mfmAwv8l/moPeGfwQP3O
- VPT1yymCNtOZ10QIVYQuAFlgq5jpo55LXGvguSOWEiHfGccdd0I7biHIvckuUI5PEnLZ+XxlXDy
- Hl4jiO1SXqyxCF8ZXgw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 bulkscore=0 malwarescore=0 adultscore=0
- clxscore=1011 lowpriorityscore=0 phishscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140018
 
-xpcs_link_up_usxgmii() sets USRA_RST and returns immediately.  The DWC
-XPCS databook 3.41a, section 7.6, step 18, requires software to wait for
-this bit to self-clear before continuing the USXGMII link-up sequence.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Without the wait, the PHY and PCS can report a valid link while the rate
-adapter data path is not ready.  This was observed with an AQR113C on
-Qualcomm Nord: the link came up at 100Mbps/full duplex, but the receive
-counter remained at zero and traffic failed.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Poll USRA_RST after setting it and use the existing error path for read
-errors and timeouts.  Waiting for reset completion restores receive
-traffic on the affected system.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: fcb26bd2b6cab ("net: phy: Add Synopsys DesignWare XPCS MDIO module")
-Signed-off-by: Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>
----
- drivers/net/pcs/pcs-xpcs.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+- [High] The fix is incomplete, and the commit message's ownership claim
+  is false.
 
-diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
-index 73c24c589dbc..88bee825e0f9 100644
---- a/drivers/net/pcs/pcs-xpcs.c
-+++ b/drivers/net/pcs/pcs-xpcs.c
-@@ -416,7 +416,7 @@ static int xpcs_config_aneg_c37_usxgmii(struct dw_xpcs *xpcs)
- 
- static void xpcs_link_up_usxgmii(struct dw_xpcs *xpcs, int speed)
- {
--	int ret, speed_sel;
-+	int ret, speed_sel, val;
- 
- 	switch (speed) {
- 	case SPEED_10:
-@@ -456,6 +456,16 @@ static void xpcs_link_up_usxgmii(struct dw_xpcs *xpcs, int speed)
- 	if (ret < 0)
- 		goto out;
- 
-+	ret = read_poll_timeout(xpcs_read_vpcs, val,
-+				val < 0 || !(val & DW_USXGMII_RST),
-+				1000, 100000, true, xpcs, MDIO_CTRL1);
-+	if (val < 0) {
-+		ret = val;
-+		goto out;
-+	}
-+	if (ret < 0)
-+		goto out;
-+
- 	return;
- 
- out:
+--
+
+net/ncsi: hold the command skb across the response timer
+
+This patch takes a local reference on nr->cmd in ncsi_xmit_cmd() before
+the response timer is armed. It then passes that local skb pointer to
+dev_queue_xmit() instead of reading nr->cmd again. This is meant to avoid
+a NULL dereference in __dev_queue_xmit() when the timeout handler frees
+the request between mod_timer() and dev_queue_xmit().
+
+> diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
+> index b3ff37a181d73..09a9579870661 100644
+> --- a/net/ncsi/ncsi-cmd.c
+> +++ b/net/ncsi/ncsi-cmd.c
+
+[ ... ]
+
+> @@ -389,6 +390,12 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
+>  	else
+>  		eth_broadcast_addr(eh->h_source);
+>  
+> +	/* Take a reference before the timer is armed: the timeout handler
+> +	 * frees the request and clears nr->cmd, so it cannot be re-read.
+> +	 */
+> +	skb = nr->cmd;
+> +	skb_get(skb);
+> +
+>  	/* Start the timer for the request that might not have
+>  	 * corresponding response. Given NCSI is an internal
+>  	 * connection a 1 second delay should be sufficient.
+> @@ -397,8 +404,7 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
+>  	mod_timer(&nr->timer, jiffies + 1 * HZ);
+>  
+>  	/* Send NCSI packet */
+> -	skb_get(nr->cmd);
+> -	ret = dev_queue_xmit(nr->cmd);
+> +	ret = dev_queue_xmit(skb);
+>  	if (ret < 0) {
+>  		ncsi_free_request(nr);
+>  		return ret;
+
+[Severity: High]
+
+The commit message says:
+
+    Once the request is owned by the timer it is not used again, so
+    the single reference is enough.
+
+Is that accurate? After mod_timer() hands nr to ncsi_request_timeout(),
+the error path above still calls ncsi_free_request(nr). The new comment
+also says the request must not be re-read once the timer is armed.
+
+Suppose the stall from the commit message happens here, and
+dev_queue_xmit() then returns a negative value. Examples are -ENETDOWN,
+or -ENOMEM from __dev_queue_xmit() when a no-queue device is down. By
+then the timer may already have run:
+
+ncsi_request_timeout()
+  ncsi_free_request(nr)
+    nr->cmd = NULL;
+    nr->rsp = NULL;
+    nr->used = false;
+    consume_skb(cmd);
+
+ncsi_xmit_cmd() would then call ncsi_free_request(nr) a second time, on
+a slot it no longer owns.
+
+ncsi_alloc_request() hands out any slot with !used. Could another sender
+(netlink, ndp->work or the channel monitor) already own
+&ndp->requests[i] at that point?
+
+If so, the stale free would see the new owner's nr->enabled == true. It
+would call timer_delete_sync() on the new owner's timer. It would also
+call consume_skb() on the new owner's cmd and rsp, possibly while the new
+owner is still building its packet.
+
+For EVENT_DRIVEN requests, this also decrements ndp->pending_req_num one
+extra time:
+
+ncsi_free_request() {
+    ...
+	if (driven && cmd && --ndp->pending_req_num == 0)
+		schedule_work(&ndp->work);
+    ...
+}
+
+Even without slot reuse, can the error path race with the timer callback
+running on another CPU? ncsi_request_timeout() clears nr->enabled under
+ndp->lock, so the error path's ncsi_free_request() skips
+timer_delete_sync():
+
+ncsi_free_request() {
+	if (nr->enabled) {
+		nr->enabled = false;
+		timer_delete_sync(&nr->timer);
+	}
+    ...
+}
+
+The error path then clears nr->cmd and drops the last skb reference,
+because dev_queue_xmit() has already consumed the local one. At the same
+time, the NETLINK_DRIVEN branch of ncsi_request_timeout() reads nr->cmd
+without holding the lock:
+
+	if (nr->flags == NCSI_REQ_FLAG_NETLINK_DRIVEN) {
+		if (nr->cmd) {
+			/* Find the package */
+			cmd = (struct ncsi_cmd_pkt *)
+			      skb_network_header(nr->cmd);
+			...
+			ncsi_send_netlink_timeout(nr, np, nc);
+
+and ncsi_send_netlink_timeout() does:
+
+	net = dev_net(nr->cmd->dev);
+
+Could this lead to a NULL dereference or a use-after-free in timer
+softirq context?
+
+The local skb_get() keeps the skb object alive, but it does not protect
+nr itself. The lockless nr->enabled check in ncsi_free_request() cannot
+tell "never armed" apart from "already fired".
+
+Would it make sense for the error path to settle ownership explicitly?
+Some options:
+
+- do not free nr from ncsi_xmit_cmd() once the timer is armed
+- let the result of timer_delete() under ndp->lock decide who frees nr
+- arm the timer only after a successful transmit
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210042803.3044594-1-xuyuqiabc%40gmail.com
