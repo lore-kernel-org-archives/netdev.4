@@ -1,113 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246753;
-	b=mplV4DabBORCRKTV8dZZgH4XjvQypPkfNBZjzVVTuU+W8Lmdm81t/QcOnwgcOQ8Rl/zD
-	 G1SP7pSjq8Zn62qCJlihTJVzNwHJYp0n7gQgnm8YS32/0VlJAmJ/D28dBFPcgCDNxNHmi
-	 nqCOUbC/r6pnAAEPM7LF8oHzKc0uomru2JWfas6QE2ldM8TpiFbQ3sNHiRO+WZthDzYbX
-	 SbvN305+HgKbY95QTObOhVElhmTiuGoPXyhLF17gGjR7ozlXSO2q0T04FxlzQ1BP5Ar0m
-	 qiEnCaME2+/H4cuGBH9hFqyBpQkscTzlh+YaL+7zNR2wsXNc1SkymzsVBdF5ubKVxMw==
+	t=1797247124;
+	b=2xaj1LN6ALec48RMt/ZJdTfTm97WAr46wOskOaeY0TZXZI3jK6tLNJx5Gz/2jCX29AP+
+	 NnH1Nagb1hGa2VZVIfU7apE/76JdWmNwHd6h5JIyXJKfCkia32Xprk1AA/HLoo8WQ7GRV
+	 FWhAlv2prTwpcG+bNGRFZDZ3MjLyv3JNUXGl3a1PnPS3JgTO/rDlI+yfMPNdMdpBrkghw
+	 dcSXyTf/Bcmhz+0JHYwOodPaD4T4xC0c3y4EgNbSrrkCMKDCrSMa7oUE0hUMR5p+t6ccs
+	 ANGkrgx1MVXu+VFGTXmO0rlsH0QP5O6+fz10sEU55n2WWTrIY+zXJx23/PnOeipWYQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247124;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition:X-Mutt-Fcc;
-	bh=buxXPyVEypWr+YaSHJsVm4vTPSBg1yMzzP8GNdQCNt4=;
-	b=p/2kSFs/NRe8VdcQ6oS1EcE/sLzZZAgEWbtO6NIvIH0G/lJXjAWRqTQEL/W7R4qgs41S
-	 Ak2IrJZKMaeV7wX0+cNh5pRxBDJ86mU5byqxeL9jGudbj34ivl6tS6OFlUgbJDDsAdenE
-	 ZS3ePjyGaj16vcSleIruJXLvftRIpI0qcyuClpBiQCT3QbCEtGBBCbuQMdQYfEq6pu0Gx
-	 X8oWQEX5WppO3pIHzNp9iliBwShIXWJARwmj5zOSjw54fuy9ZuKbq+fj9wA64sWTBUQRP
-	 VquxJuD6wLHXqlVXN+x6juxqvyh1/yNW7skpFnEC2f+jraWkL0p9mdMARWtuIkWa17Q==
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
+	b=IEEFceVc1iB3FP8ERdvC1s1a77An4+/Lui0E6jEiRGJ/CPKqb/kyZHezvoyHTPkaP+Ha
+	 tWUvH6RI89AlgBMyt8w5T3DOfiS+hsnBledeoMui0uf8xsG5LTXnNui1zd31+ZQvAJQb1
+	 h6sCjoGGhxb41Q/qiG2vaDJ6V54KTsWJbcgbY0YGx8nLwLVmKJ3xrqdWHpKsp8RIYQLSt
+	 uJJ//0Whhd/GHD/jPgwojRAWdD0ompLBJxqYpFWLD6ViBBTjCLgGAXoBuqrZHZWePSGnJ
+	 UTwyFJwxvQBG3XlSN12I/rlK4WfdyIBBPIxe0O+8KKicUda2QdmZXNbfnIu61Z203hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZaysQHj;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WFWSasFt;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pk1R7Z92;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dXZPGzgS;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13F6606A336
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:12:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13F6606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A259606A68F
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:18:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A259606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZaysQHj;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WFWSasFt
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pk1R7Z92;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dXZPGzgS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797246750;
+	s=mimecast20190719; t=1797247117;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=buxXPyVEypWr+YaSHJsVm4vTPSBg1yMzzP8GNdQCNt4=;
-	b=VZaysQHjzDkrXMi3F3wPN6VPEQv4vvuDckYPWi4S5yhKyG4mdBIm5/61v3sORIeacMgIHZ
-	NcjTbvN6X7W+jw9RC4YpF39zM89tibDxr5f73yT/XiqgTmAnNEeJFy2cZd/rVlsJjaY6rE
-	T4jSI97LEW7oQhWSG/2asXVGir7nMjI=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
+	b=Pk1R7Z92lg3ssrNTR61sPUQSlkjFwV0K+HxdAjC/ywR8SoXR/HZIQQ2u+prQTZ5mgpeqDx
+	wmuR1AiC09gLvMIlb9ngcM2c/Ma8BCtIyM6CZzB9JmShSab2rl7zvXIm1zIwlbPJu2xjU+
+	u+I4qoryOhcdVWDzRSzPgB6W55dA9ck=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-231-yiz4_nrUMh2f14pMreOo3Q-1; Mon, 14 Dec 2026 11:12:28 +0000
-X-MC-Unique: yiz4_nrUMh2f14pMreOo3Q-1
-X-Mimecast-MFC-AGG-ID: yiz4_nrUMh2f14pMreOo3Q_1797246747
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso22428555e9.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:12:28 -0800 (PST)
+ us-mta-616-FxgRzFdmNq-o6JGwG-HmJA-1; Mon, 14 Dec 2026 11:18:34 +0000
+X-MC-Unique: FxgRzFdmNq-o6JGwG-HmJA-1
+X-Mimecast-MFC-AGG-ID: FxgRzFdmNq-o6JGwG-HmJA_1797247113
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so3152445e9.2
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:18:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797246747; x=1797851547; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1797247113; x=1797851913; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=buxXPyVEypWr+YaSHJsVm4vTPSBg1yMzzP8GNdQCNt4=;
-        b=WFWSasFtdYN04E9bHZVlqYYZgfhwkFjhXmI4PiE0+GLzg5D9nbT4zPWD+xYF8FR729
-         Kotoh8uvFGGwhCIexE8/+FamI/dOzM7gsVcUaNNaBIv6L7zzR4LD/yif9XP6YNtrL81D
-         2PEO0rAKfmCg9lbFY3HxW7V56F7DE7QEPBUxIWsdDQ1FJ/FK3mT3KozPV0QSs2Pxp2pb
-         HGCQRV9JxVw8haklhEC4Z87OSZHcPnE0gCRqE5ZKDI++JouoOK+2FxB7ggvDm6ntXElJ
-         oLgARMshIHA9XPSwlNyjgG6wexRNwaWMkCmzCKRP5xI/a0B9lw0Q9A8yFkCFOJ8yj+sf
-         2mVQ==
+        bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
+        b=dXZPGzgSLaJfoiIwYmebczIgcmD0AWsqQhJQRn8fLG+M/HVYZXrimBEkzz7Z4m99IT
+         DTz9/S5s09Mv87NCbhtdbY6l23Uup0RmicxVkcvbBSvSwgL2+lyFI0vIQErZv+HLj46E
+         mtr969n9F/m62DV9Rjt/e7smTa8vTEyWpzr3p8tWPVN8AYLvuwHzmUHTGY9xyIK7pzhr
+         C6FJKXNzAlcMdIlmqGET+qeGZ10gGnWJHvLydw03h1yZ1V2/LSCO+v8Y/mCfh7EXsjTj
+         KaHwaYlVdUQEznc0UrVqn2d1EX/HkUOLbrwe3foMQdRabcjwY8lf0SMPK/ZCUOHuD38r
+         TCuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797246747; x=1797851547;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797247113; x=1797851913;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=buxXPyVEypWr+YaSHJsVm4vTPSBg1yMzzP8GNdQCNt4=;
-        b=Q4GtgB6+R7Esb4NR6mM0vxJZDIJDwyZxpNG6hDId+SzpYgQGtLN+VjKYI+iu+438A9
-         nTCGx+7uWgZCdy54xeTHPCqsRLIWrTB/YBpXcJLmIRtHR2ZlB67iqB44+pnnLv+vHmen
-         OJMVjELsPQWSF6ATQcYuuPYMcO84mrvfbMSjnvkPGpa5102uKToU8xWcLc92lcXs7JTK
-         BlQub9brlQIO3DgeysJq2opNArlQ6CMbBtk0B/Q2QaNFFP7qhvLacASUM1/lHDJTWmKk
-         pNE+jSLgq3uoFSIEJqROmFASw+L4Fsk7qF5U7xh0AWQIrYxzwMkIxUprVZ4QpjJ3Jnl3
-         Ekbw==
-X-Forwarded-Encrypted: i=1; AL+hErF3mSq7e6iMVl/0t+53Zhkdbun3thN/Jn7G0UrPyhxIIS+6GIIKJcAWWOBqG6m2e5X8XJjSCHk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8DsWoGf2lFfNqNzDpTuyLnxjnnyI3VwB9J/wcD2kYte9Gf667
-	ETQA60JuE1p0S8vsTWIP0Wv2lwpIjirtjmHkDheVM4zgfqRYpP7MR4Yb95pdMgTWGi3PpQN0Mbv
-	5M1fMUC1LVzM8ERrKyS5qpYEpyfy+w5VW0mCmvtuCHzC8l3meuV/XuwkBcA==
-X-Gm-Gg: AZFdTZcnMmSMqkAmqyue1RoOOK4LL4ML9sBFYt22uRSabSTuOamcUI0r/yykvYuINEV
-	2ZXh/b09IbodTC0Ns+WrYHLuE2uYuMgloW9E0CdI02xKaa9cmK+iPxMQOjqbVAS40wPPbXte0Bu
-	3mh6hx78GtFWwgtNQfxw7KT7rqvii9KishXZjFfnTFsUTv77N2yja4VpQ7EJQ0KY1q6fN5kU6vF
-	UGMJQjswn/SMd6hL2ZRiGCU/23jmCTPjhRMxj+XN2irkJOzWdivODhhGODlq43I/PrHs3aXj991
-	ZcLFn+3dNXwk7u8XCHYTiPEulAcVobqOmtUYcIIq5TWKN1z0QYN/NS6XI7zSxxI1ZUDqEQ3V1rM
-	RnfMK33zb8fH8ImVaRtfaMR/236EPjxo2S8n4J1JL+A==
-X-Received: by 2002:a05:600c:4692:b0:4ba:73f:ef5 with SMTP id 5b1f17b1804b1-4bc368d5174mr112516625e9.34.1797246746818;
-        Mon, 14 Dec 2026 03:12:26 -0800 (PST)
-X-Received: by 2002:a05:600c:4692:b0:4ba:73f:ef5 with SMTP id 5b1f17b1804b1-4bc368d5174mr112515995e9.34.1797246746239;
-        Mon, 14 Dec 2026 03:12:26 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm250420455e9.6.2026.12.14.03.12.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:12:25 -0800 (PST)
-Date: Mon, 14 Dec 2026 06:12:23 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	alexander.h.duyck@linux.intel.com, dtatulea@nvidia.com,
-	eperezma@redhat.com, fangxy@xiaopeng.com, hruben@meta.com,
-	ljs@kernel.org, longpareto@gmail.com, mst@redhat.com,
-	ndokutovich@gmail.com, nikolai@kalinidze.me, oss.patchbox@gmail.com,
-	raoxu@uniontech.com, stable@vger.kernel.org, vladimir@dfb.sh,
-	xiongweimin@kylinos.cn
-Subject: [GIT PULL] vhost,vdpa,virtio: fixes
-Message-ID: <20261214061223-mutt-send-email-mst@kernel.org>
+        bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
+        b=f+c+XhD/t9/CUTyl67O+RWcRmcJq8tywtG4f5ytZXY3sv+mU+6gRmPLzbjZeVSDuYC
+         2Bql0cLhu8muj/+Ae5FBgt83fJtyKrFqRKy+98pLUVA+XT59bN4w19nOztmTKER2kAz1
+         UiAPhs3zOOIz1LqVwguD2X+CWQP3ZCPtEZFeXMfAwP7OqkEmBIqgfS1ZBCGHJY35j2aa
+         4POoq4ey0bNcfg46e9kGwY/OnW9wC3ij+0EHVe76003dT1aRFqpIa/+NSUESCTGYaYg3
+         SGSG2UM9EYZA7T3W1RP3DnapSHgSWRgdNenQmSLc6q2pDf9hiZ4Ux9sJm2N8OXi4H/FR
+         7VIQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4VGk3MFdSUUOCy8CCHOWrrnTa3w0I1pmdwfedj4+Jc4YtgfQkfczjlnpuMmR1HiQ6QBLgIT4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8mjpBQ2rlbBjXhhYNnLBj3JjtQQUvAuURlaLnusarMMaDnlz1y
+	hyKO3m+MbmOnLKXnkX4BHXnaH8SIxqTeKdzm2U7d9+u5MyFiAZFOZCSQgb8UfyeKnegtdSWXSPt
+	oybs2vM4WGiiPYquLdxyIkzdso0rZIlbBP95eCr6ro0z5kxGMoNMMhBeniA==
+X-Gm-Gg: AZFdTZfAmxbMfn6BgvTpEiHy+GQ5ncwL/tm5c16NhGTd6NxZiaxCnZV3eun3LwFARol
+	2vZU/aZzUbI2GEedgI4wKslgRog8t8huA35SSS8Mzeq4IvhBJGFKvdcvPb51Qdgx81DQbSNY29I
+	UTGdos5hExf6KtRXTPC1URPQedzRjqbdZn8qn8CsAQc35rR5nC8x9wuZxp508VHbkwkcMdYP69+
+	vsjatamJ0cvSOMk0yhME0H2HtSqx+dz2RbU06Bz/HH/2EeRKTazRJiMAg17kHN9ouaEksdp7kMx
+	Seex90H6Zn6ibMfmUA4wAxJDaUnUzUKTnfFlH/9XjHKVBAI1zuQ4d2AZYrtNZOpXO5RlVc2Mi/X
+	VppiyNhar2X0Gt1qXvytw+Y9wl+wrun4V6b8YRL/3cqZM4JBYwWMunng143cuXMCBlDa85f5JNY
+	SSPiHW3vIYhd0LeDbBOHL1mmog0DBZWHSCX6rXIIo8S6Zz
+X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id 5b1f17b1804b1-4bc88d50af8mr85489645e9.17.1797247113213;
+        Mon, 14 Dec 2026 03:18:33 -0800 (PST)
+X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id 5b1f17b1804b1-4bc88d50af8mr85489255e9.17.1797247112835;
+        Mon, 14 Dec 2026 03:18:32 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm269416955e9.15.2026.12.14.03.18.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:18:32 -0800 (PST)
+Message-ID: <771dc183-61f2-42f3-9616-69224e9d54a6@redhat.com>
+Date: Mon, 14 Dec 2026 12:18:30 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,72 +112,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Mutt-Fcc: =sent
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v8 0/2] net: dsa: sja1105: preserve the PTP_CLK pin
+ function on disable
+To: Ahmad Byagowi <ahmadexp@gmail.com>, netdev@vger.kernel.org
+Cc: richardcochran@gmail.com, horms@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, olteanv@gmail.com, andrew@lunn.ch,
+ linux-kernel@vger.kernel.org
+References: <20261208002852.27463-1-ahmadexp@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261208002852.27463-1-ahmadexp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The following changes since commit 700737df3b825a1b9d0724acfc62b177f1e723df:
+On 12/8/26 01:28, Ahmad Byagowi wrote:
+> The EXTTS and PEROUT callbacks share the PTP_CLK pin. Disabling one
+> function must not switch a pin still used by the other function.
+> Keep disable behavior independent of the mux selection.
+> 
+> Changes since the mixed v7 series:
+> - Split out driver patches 1 and 2 as suggested by Simon Horman.
+> - Keep the EXTTS code unchanged and carry its Reviewed-by.
+> - In PEROUT, select the pin only after validating and programming
+>    the timing registers. Do not add rollback after the start command.
+> 
+> Previous series: https://patchwork.kernel.org/series/1224818/
+> Split suggestion: https://patchwork.kernel.org/comment/27445059/
+> 
+> Coding-assistant support was used to revise the PEROUT patch, prepare
+> the local regression fixture and edit the changelogs. The mux ordering
+> follows Simon Horman's review.
+> 
+> Validated with standalone tests that execute the driver callbacks
+> against modeled SPI and clock operations, and PTP/SJA1105 object
+> builds on x86_64 and i386 (allmodconfig/allyesconfig, W=1,
+> KCFLAGS=-Werror). No physical switch was tested.
+> 
+> Ahmad Byagowi (2):
+>    net: dsa: sja1105: keep pin function on EXTTS disable
+>    net: dsa: sja1105: keep pin function on PEROUT disable
+> 
+>   drivers/net/dsa/sja1105/sja1105_ptp.c | 16 +++++++++-------
+>   1 file changed, 9 insertions(+), 7 deletions(-)
+Given both issues addressed here are present since day-1, there
+is no H/W testing, and we are very late in the cycle, I'm applying
+them to net-next.
 
-  vhost: reject used ring batches larger than the ring (2026-12-02 19:48:05 -0500)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
-
-for you to fetch changes up to 4d74498026f88e542cee8d8f95d6dacd8815e03c:
-
-  nvdimm: virtio_pmem: reset the device if nvdimm_bus_register() fails (2026-12-04 10:41:36 -0500)
-
-----------------------------------------------------------------
-vhost,vdpa,virtio: fixes
-
-A bunch of vdpa fixes, in particular for a regression that made it in
--rc. Pls a couple of fixes for very old vhost/virtio bugs, but
-the fixes themselves seem rather obvious.
-
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-
-----------------------------------------------------------------
-Dragos Tatulea (3):
-      vdpa/mlx5: Fix error cleanup when VQ setup fails in .dev_add
-      vdpa/mlx5: Increase the maximum virtqueue size
-      vdpa/mlx5: Don't flush the workqueue under reslock
-
-Fang Xieyan (1):
-      vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
-
-Michael S. Tsirkin (2):
-      virtio_ring: add virtqueue_enable_cb_delayed_max
-      virtio_balloon: submit reported pages as individual buffers
-
-Nikolai Dokutovich (1):
-      vduse: drop the stale v1 member from vduse_iotlb_entry_v2's doc
-
-Vladimir Petrzhikovskii (1):
-      vdpa/mlx5: Bound the KLM count of the user MR
-
-Xu Rao (1):
-      vhost/net: Fix receive queue test in busy poll
-
-Yuho Choi (1):
-      nvdimm: virtio_pmem: reset the device if nvdimm_bus_register() fails
-
-chenglong ma (2):
-      vduse: reject imports backed by VDUSE domain files
-      vduse: don't set VM_IO on the domain file mapping
-
-xiongweimin (1):
-      vhost-vdpa: reject zero-size unmap
-
- drivers/nvdimm/virtio_pmem.c         |   1 +
- drivers/vdpa/mlx5/core/mlx5_vdpa.h   |   2 +-
- drivers/vdpa/mlx5/core/mr.c          |  23 ++++++-
- drivers/vdpa/mlx5/net/mlx5_vnet.c    |  18 +++--
- drivers/vdpa/vdpa_user/iova_domain.c |   4 +-
- drivers/vhost/net.c                  |   2 +-
- drivers/vhost/vdpa.c                 |   5 +-
- drivers/virtio/virtio_balloon.c      |  59 ++++++++++++----
- drivers/virtio/virtio_ring.c         | 127 +++++++++++++++++++++++++++++++++++
- include/linux/virtio.h               |   2 +
- include/uapi/linux/vduse.h           |   6 +-
- 11 files changed, 222 insertions(+), 27 deletions(-)
+/P
