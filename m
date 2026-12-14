@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239287;
-	b=fPEZohg2N6TDnc/6P9MP1cDGit/WKXPt/y41qaEwviTZo8IEeLfkgLNvQW7337FCDbU/
-	 TUvuusQDqpTYFJ85rohswQkAZUpz0dexLMraGNwZuQ+XHdjnbXu+l0EQxvHacACewGJKV
-	 REe/ZSRTfc8gnweLW78lnLtgHVX9ZmQZRNB8uMQASOiGAtijrn80/ZcxK3+Tkz83+kIoB
-	 BjQ1LEC7ps5rDGHr34ORNM+ON5WpIR9LruBcjtafLtaZdXjtSrsnKrfltpevw4PQ2TGbt
-	 70d/CWvh1fGLhF3gYBlviU4WtIIAgIB7tV8pwc4yclPF2E1jtpTkQti6wyHLAJAOSlg==
+	t=1797239529;
+	b=jkt2IFSps5t8SCm/LwhlkH45CU58FBKlVRQUWsMCB9CKNH3D5XDic3ITv17RZ87lr0RM
+	 beYDXg8NbhczgqPaQvVS04hwCXPexOphrAvB8PcVUloyuiRdRvh8ymenETo7aiFQDwZFj
+	 asrf+YLzjyMhKGwXFR3z63Au6Ni85S8w86gj4dJX2+xcTy7iR906NniMDUPTWxT67tFlj
+	 Vrij7EceBlbOoVgCFH2D/lqSfInJ3pg85623WRKsNy0yUKiaiKpPQL2twvcUroNQzRh2l
+	 0ObUFcx3Y9FV0cfKgALvz0xreOQjH8tFODc66hKndJpfgZh0oeGo+NYi1hb5Y7Vn7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x6EfZcxK8pXglz50Tmu/xYrA1pL4K6h8mzfCCKzLyNk=;
-	b=4PGQsnBwXO+Mq/4f03LnP5DgdxrxthKAdrKjUGgU9Zo1o/8iVrlKVWLABrxFxUaybV89
-	 f9Etk48lkZDP+GD08JcbTClbVcm4CTvzf2sBZtaJXjToNz6sXN5mGdmrF4hHBav920tks
-	 I8HwJHfOLh9iSqFqtDu+BgKnHZkfYLsxx0tvRqYBsB7CvoLDuKVZaViP5ZgboE683+nPL
-	 paxYc9plt7kkHIyNj/kFFV6YXlos48WvKwjJC9IJzI9B3mGVIcXSBolXRhl8wBn+F59io
-	 RGvhr1hrCNstWzTPUMWokwTBMBTF/Qn4DxmXhbRIZUblwu2oLpoIvzved+UeZ7baiXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239529;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BJC3iBPfcmTuZbJ5XgPhuhrdNUyaBwJvUXCdYtL35Es=;
+	b=OgHp6Mb64j3b5kq963f9Qw8bJ9b9MwiycHrUNj2mUcfBRWeSIC8M7NOHXu55zGdMQEYF
+	 hSVY1IEHoOkJJYq9QXXX08tfWOx5S+LdQGcJlL6IfCYZM56djFSQx+hlQcMXUFhVxMBnY
+	 SdqstgINLsV7J5o2QPLbB9Gn/gZZxHc/OjVdD+R42IN4y+C9Z7Wjua7M4loiMHKKJfEXD
+	 T4kSOiL6ExgEufqBw2QeemTiSg2kuUKny/uOC3KVDNmkMi85ebRYkrkr3rb0W3RH47xiy
+	 jMJKAcmlC1K+abmRc0duG/1AqxpjwlnE4uTBd3IaNchvv0U8SQEQmR0nXjRxaXuNxsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tv/VZZLr";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ag2+Fajz;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401FA60753ED;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D483606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:12:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D483606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv/VZZLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3D51F02828;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239287;
-	bh=x6EfZcxK8pXglz50Tmu/xYrA1pL4K6h8mzfCCKzLyNk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tv/VZZLrxaAjofdCw6sPjJ0sHdBLI3QXZPIL7/wQFDUmpUYIaMuiEzI2LeBOwbF4M
-	 4TcSOup6eVMou+TjOLVO4q+1ebTRbHhuYjcW8yQ9J1HI+EGUdfW186bqoXcafRNA+6
-	 o6rkhiDfe35sEf06ubzFux+sYv9TzaFOWqvbjAAIdQM37Ufdd/HUYEp5VZLnU2YxQL
-	 CIr3IpobuGC/dVmlCIHmmYyL+OTIUmHPjvE8X1PTRsYoFrLX/YjQI934iWIdWg/6hm
-	 UZ43iUmVAUK0SJLl0W0R8VIkBemka5PPxyq9tYGV/NMxaAkwLrFTukMjed9wlTLPJ8
-	 U8Z+tS2ZCP90g==
-Date: Mon, 14 Dec 2026 10:08:04 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: GR-Linux-NIC-Dev@marvell.com, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net] net: qla3xxx: init workqueue and timer before
- register_netdev()
-Message-ID: <20261214-uppish-ammonite-from-betelgeuse-f5ccb0@quoll>
-References: <CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B@stu.pku.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ag2+Fajz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797239517; bh=BJC3iBPfcmTuZbJ5XgPhuhrdNUyaBwJvUXCdYtL35Es=;
+	h=From:To:Cc:Subject:Date;
+	b=Ag2+FajznYixwaO24tJ05X+1Y6Lo1is034ybDVbKR36LydSKqlr2s3dJSPYNp+d0O
+	 9SEw4ux7sATLXecVI9/9jEQ47wQYuuWfJacmJf0hUMfJ/FWK5C5/g9U81M5LmyD5X1
+	 miyr8liaR86O6FcQkYQZ2gy/zqtnekfsmJqLWILI=
+Received: from kyz ([202.108.31.47])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 2F708A01; Mon, 14 Dec 2026 17:11:55 +0800
+X-QQ-mid: xmsmtpt1797239515tu19udsdx
+Message-ID: <tencent_7B028D9CEC2D1C8B9C2602669A010947F808@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GZDXFrcdX9h8ICTKfPREXDlziHf6sTkZ5EwRSlX6XAQDrJJu2De
+	 uearRXSnkDMhPJYHSKiQc5cfaEtjrQkKu5bYJGC4nQmhUS9D4eyfQ5D3vRmJjy54TGMkQA56i3Tl
+	 +rOSERpKLUJn9oJ/i3E6cgk/o57IS0thZx3HRqwnpwE4WYxZgU6VIChSefweSv3/Qr2hes5OzR5H
+	 dGPO2LfvRuXdE9TQ+6ZuY4qGC7gbBhV/Juq+OvP1W9ukFbqk72We6nbjik+PweVh4LfmGOguMkBk
+	 4r7BhD/Nc4IvfF2+E+rxIFya7r3sYXnB9VzD529xiIaCdQ+PCWrITF4vP6qS9zEshCXyIPBR9nXh
+	 a/miTp0AfjwCVcZ7WPsWxD9J30GZrz8+QLyLT7GHoJKSatg/YwBqVdvjrE6d56otHXJhjLhhxVLe
+	 vXNagYpuPFfbhPKe5rWgrfWeYGzifZEI725nBWlkLafCUz7nNeYi0rSx1QvwNiJJjZ0bpXNn8tcN
+	 MHO9QdqDBLjO3iLYPApArgM5a88XJypFGu/LbjU3Ex2uatJliKFaCrDxfFLQ/W2rrhu92cxJhn1/
+	 jraLNDiNUk1908m2/6SStGY5WhfLTeJVX9wW8XURyWinn0V8Kaag/gYKW9XaHeTN1jLFXuIvkCL/
+	 oHOaSbnb6Jddhu7/uUNTHva44KwvL/sfCSturpnMhykqB9O5UU2dztrP0w3gDkHrsW9QfUhyfAT0
+	 KOnMcY+uXc+zl04C6zmI7WnTYyuw0SAwuLm2i9K+m05Hh+6c+TIXMgdY+KSYnmZPOA6Tk5Rh0WqI
+	 Drd0iEqyDiGVINJ5DQjajg6ELHVTuEAfmP7+kw4Msi3S0u6ycTjGUVDQeMGfqecsxt6sBoK2Yfve
+	 T3/Ccd6JslXXe31QrWAlLnFSscvzQmb29+tjZozR5VTQc9e0Ji+BASC9km+djKfL+r/W3s2GZogg
+	 /9ejfFKLUZFcYFEzG0wKZtUe1ZW+ZCWQ7DzyN+Rkp/P1wn/ALCkRR9J3K+DzwwU+ooUlORx/DjE1
+	 p5LhjPtQ==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Yunzhi Ke <1578597627@qq.com>
+To: andrea.mayer@uniroma2.it
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com
+Subject: [PATCH net 0/2] ipv6: sr: fix RFC 8754 receiver validation for SRH HMAC
+Date: Mon, 14 Dec 2026 17:11:52 +0800
+X-OQ-MSGID: <20261214091154.1018-1-1578597627@qq.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,105 +77,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CC87EAE3-A7E3-49C7-B04D-0FF426E1C58B@stu.pku.edu.cn>
+Content-Transfer-Encoding: 8bit
 
+RFC 8754 requires two receiver-side checks for HMAC-protected SRv6 packets
+that Linux does not enforce: the Last Entry / Segments Left bounds
+(section 4.3.1.1, S09-S11) and the current-segment destination address
+check (section 2.1.2.1).  As a result, one valid HMAC-signed SRH can be
+replayed with a modified destination address, Segments Left and TLV-area
+bytes; the kernel then forwards the packet to an attacker-chosen address,
+or decapsulates an attacker inner packet through a seg6local
+decapsulation SID.
 
-On Tue, 08 Dec 2026 03:00:08 +0800, Yuanfu Xie wrote:
-> ql3xxx_probe() registers the netdev before it creates qdev->workqueue,
-> initialises the three delayed works and sets up qdev->adapter_timer.
-> Once register_netdev() has returned the netdev is visible to userspace,
-> so ndo_open() can run on another CPU while the rest of probe() is still
-> pending.  qdev comes zeroed from alloc_etherdev(), so until then
-> qdev->workqueue is NULL and the works and the timer are uninitialised.
-> 
-> ql_adapter_up() installs the interrupt handler before it initialises
-> the adapter.  ql3xxx_isr() queues qdev->reset_work whenever
-> ispControlStatus has ISP_CONTROL_FE or ISP_CONTROL_RI set.  If that
-> happens before probe() has got past register_netdev(), queue_delayed_work()
-> hands the NULL qdev->workqueue to __queue_work(), which dereferences it
-> and oopses.  ql3xxx_tx_timeout() and ql3xxx_timer() use qdev->workqueue
-> the same way.
-> 
-> Create the workqueue, initialise the delayed works and set up the timer
-> before register_netdev(), and destroy the workqueue if register_netdev()
-> fails.  ndev->name is still "eth%d" at that point, so name the workqueue
-> after the PCI device.
-> 
-> Discovered by a static analysis of probe() ordering in network drivers.
-> The oops was reproduced on v7.3 in a QEMU guest with
-> no QLA3xxx hardware and no modification of kernel or driver code: the
-> unmodified driver was bound to a virtio-9p-pci device, out-of-tree
-> kprobe modules made probe() pass its NVRAM tests, held it for 20 s
-> after register_netdev() and forced the branch the handler takes for
-> FE|RI, and the handler was entered through the CONFIG_DEBUG_SHIRQ call
-> in free_irq().  The race was not hit without holding probe(), and it
-> was not observed on real hardware.  Reproducer available on request.
-> 
-> BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
-> Read of size 4 at addr 00000000000001c0 by task ifconfig/2101
-> RIP: 0010:__queue_work+0x96/0x970
-> Call Trace:
->  <TASK>
->  queue_delayed_work_on+0x80/0x90
->  ql3xxx_isr+0x2ce/0x300 [qla3xxx]
->  free_irq+0x34e/0x4c0
->  ql_adapter_up+0xc88/0x2c70 [qla3xxx]
->  __dev_open+0x231/0x460
->  __dev_change_flags+0x2e9/0x390
->  ...
->  dev_change_flags+0x64/0x110
->  devinet_ioctl+0x959/0xbe0
->  ...
->  __x64_sys_ioctl+0xc6/0x110
->  </TASK>
-> BUG: kernel NULL pointer dereference, address: 00000000000001c0
-> Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> Fixes: 5a4faa873782 ("[PATCH] qla3xxx NIC driver")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in the same QEMU set-up on v7.3 (KASAN, lockdep, DEBUG_SHIRQ):
-> 13/13 runs without the patch oops as shown above, 4/4 runs with it do
-> not, and three bind/unbind cycles with no concurrent open behave the
-> same with and without it.  Compiled on master (d14d00a5fea1) with W=1,
-> no new warnings.  Not tested on real QLA3xxx hardware; the driver has
-> no selftests.  The unmodified driver still reproduces on master
-> v7.4-rc6 (292ac9b693fa): 3/3 boot runs hit the same signature with
-> the master-tree qla3xxx.ko loaded as is.
-> ---
->  drivers/net/ethernet/qlogic/qla3xxx.c | 32 ++++++++++++++++-----------
->  1 file changed, 19 insertions(+), 13 deletions(-)
-> 
+Patch 1 adds the S09-S11 checks to ipv6_srh_rcv().  Patch 2 adds the
+destination address check to seg6_hmac_validate_skb().  Linux's HMAC text
+does not cover the HMAC TLV D/RESERVED bits, so the D bit is not
+authenticated; patch 2 therefore rejects reduced-SRH HMAC packets
+(Segments Left > Last Entry) rather than trusting the D bit.  Details are
+in the individual commit messages.
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+Tested by building v7.4-rc7 with the patches: the reproducer's attack
+cases are rejected, the SRv6 selftests pass, and sparse is clean.
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
+Yunzhi Ke (2):
+  ipv6: sr: enforce RFC 8754 Last Entry and Segments Left checks
+  ipv6: sr: check destination address during SRv6 HMAC verification
 
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
+ net/ipv6/exthdrs.c   | 12 ++++++++++++
+ net/ipv6/seg6_hmac.c | 14 ++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
-
-
-
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.43.0
 
