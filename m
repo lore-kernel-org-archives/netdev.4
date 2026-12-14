@@ -1,68 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797225673;
-	b=l8Thp5MlpqF5AwomnUbtKAwreEelibaV+xz6wAIPipQudkOH5LOnZpekHYqPpQkyvYiu
-	 +bTLqtIj1JqH4yDzRI+c+ysuyU6aIF4EVhpCzK5OEc8CTvDvwlbgl+A5sAWX1DdR8kLfr
-	 fzUrW61uwArQVU5v6WMbP4v+VGe/1wKDkStNWcON2lf5n7Veh7YLxzvuE2lpDlNRL5JZ3
-	 Gecnh5M/oO4R443gWIxqC4Q0QhmpBxcXTbtqxWptF+beGuUClTFhttlNd39a9z8TGrIo9
-	 RcswPSjz45YfLxlkIlGWelEz61VrMnb8yMYNXI/lHIkLmm9hCPIioe6WaSKTp1VKhdQ==
+	t=1797225734;
+	b=IOFaspRfpv35Dakrff3ep8ZCnmeKdfVZrVduyGk2cu7ycAFetsYngY4BDqN1XeD2wdnW
+	 cwgjFIUVcQcVmCQU3HT4JcX42O7sgOukisMUqvivbC3Ms1Z2d6cVV2bgr+llO80O62UnD
+	 iSnCy4MQeWp1sE4MCplR5ohyzGw7pHZpvnCSZTtGeTNANUlzN+Iyr1b6ltoBXFSUJFYOL
+	 yuQrJEINFR5defcQF7R8gW0h/x8PrpZqaFQTVS30Jj3VMgbLpxO0Hw3RIvguBp9xwbvYQ
+	 fDEFPh0U6S/gJhm9GMOmvDMHny3tK3a2smqYR42FsMYpV1fgHwonGYnSUvMZo6fuVEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225673;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=pgZA1WBPtb14GOUv8jzYspBifBc1GMqdVeUkSO7v+RI=;
-	b=n+7r4TG2C/jXVdKZ7JKG5kThmWdqfYGhzLZjSvUwB3L1BQ8rZmWlAaoFomp4KqZmPsZy
-	 sfAbQlgXT2ANZcIUiGuRDqtf7Bz4C/HvPWiUsc6GLn0rNm4uPUeGOVt+uux4y0mHg/Q2p
-	 BuG1W+nv8wP5KQqMS4iNxTePnvpHkL06pfdBBOGwHjY33XaE5MYVqV9O/hvZ0D7PP5fcs
-	 IEl3Ou8Xf65N6anZnuOftipMiAyHNWlKjsuqQLNt1PsDBlhypKcQBWN1uumc8OWi/47tE
-	 zMZlr1ckk6NCDP3eS58SyXHtbvbuSXoOKGMQri7UHY9Y9jTTgb2Uwt42sMiDx6bRRcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225734;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QfMDj3UYSvjOHq+I/RWm+oXsfSYwFiLAKYyqV0HyELM=;
+	b=3Vf5ghx5j6jr8a6VQwIuQ5YrPBP2d9Ysn+o6njvUOEQkhG+roMVpYp77/NipY8QUjhhB
+	 +FkVV13gqOoRw5OT20MAzGiYqNLDSi6W2Dwe5Y9TGT7SvmjdneFvZB0CLSaFNlbZsT0/H
+	 VJHtqNhXQc+XM/U0/+xeH0nTN5cUSR/qh0RaJspTAOGHrNMRTMzhjqEQOZ43rJPInUw9q
+	 C2FUAfY+HprAERGkwVBrzZlGjs86X03T2iznH0bk8yRXKbUQ1+ROS1u+NR2alL7ui7S0s
+	 wRYP7y7fW3RNrxQkqx7LYC5JjMl7Zxv3e6CAcyocFRkQ5NiNdAL+gDOrw8gF02kbuqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BwEPWEnG;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPtEVrTg;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713CF606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:21:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 713CF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18370606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18370606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=BwEPWEnG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPtEVrTg
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso1403464b3a.3
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:22:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797225670;
-	bh=pgZA1WBPtb14GOUv8jzYspBifBc1GMqdVeUkSO7v+RI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BwEPWEnGiM04BS2KMbrZuMtIPBMSbVZfexJVDr/sN39Udq7jw49q2DN8V72IraORf
-	 omAxkoduTLDF8kfGVkDItYjzlZzAVFvxD7VIxoDuf4xkQrlT0+U7zlloIDyLX1MMSL
-	 xL6uuI1TFiltAAxKu9aWILH+Tw5fQDXkXjbZAU/cbfGRFssGtbch7bw/Xp3Z2y4yCa
-	 Rl4kJ78vxjq4WfjL6Zr3p5+sTsc3tbuREQ8Lt7+zrlUuAGNjbUcMLvOJRRhAa84mF8
-	 lhCGeL0L7RgFG7s9PEdBm3nSKG+iD5oJolSOZbctGHmfH2CDn96Nsn3ZAiOWMzinQG
-	 ppal9Nspv2+bQ==
-Received: from [192.168.72.161] (210-10-213-150.per.static-ipl.aapt.com.au [210.10.213.150])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 6947761A53;
-	Mon, 14 Dec 2026 13:21:10 +0800 (AWST)
-Message-ID: <7ff50a8f503b24fb7a4b04cc7cc7cd5d52374668.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net 1/2] net: mctp: test: take mctp_dev references with
- mctp_dev_hold()
-From: Jeremy Kerr <jk@codeconstruct.com.au>
-To: felixmarti@microsoft.com, Matt Johnston <matt@codeconstruct.com.au>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	netdev@vger.kernel.org
-Date: Mon, 14 Dec 2026 13:21:10 +0800
-In-Reply-To: <20261213-net-mctp-test-fixes-v1-1-7e1c1cc87e23@microsoft.com>
-References: <20261213-net-mctp-test-fixes-v1-0-7e1c1cc87e23@microsoft.com>
-	 <20261213-net-mctp-test-fixes-v1-1-7e1c1cc87e23@microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+        d=gmail.com; s=20260707; t=1797225733; x=1797830533; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QfMDj3UYSvjOHq+I/RWm+oXsfSYwFiLAKYyqV0HyELM=;
+        b=oPtEVrTgoZYqTcDzY7QQaw6/n0J5wm1kqvyr9MA5w2B+2b5n2BsMeaBqm518+Vf3Xv
+         U0CU6dRW9mHqNaJ8Swp/pi/OxeMSvInmYnUsm+zw+5JVEyof1CJeCP9EjtHHzXWR1YAH
+         THCfDwdYZi34GlIw/3+wrrSySEvoILnVrhh3xGAceLVQi/zl7YJgIZ5H/mqrxJYcLdoP
+         1ewHFkexV7vdOzqkJ3JBC3v1FeqCxPbacX4bpgBEtgtWOY2yeuj9hfTA3j9+8Z4v1ayB
+         NTBsdLLi3PovkRrq1l5qZ4MPXxzQ0UuT22v/HMQJ7eX9J1wHtUqLEaudEVXGpedHrEPS
+         SeSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797225733; x=1797830533;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QfMDj3UYSvjOHq+I/RWm+oXsfSYwFiLAKYyqV0HyELM=;
+        b=0Txg/HLgIEBxglXYbBnA+g+urLTESAmqanZjBsIntgJqWWIgSxRAQb7uKNnJetXTSv
+         z2UC2fJMQQ58FW7VMsPK+F7rr9MYSinaXV0HFKfYonmVdR4BKyGQuKSPXlxmpF4ZZ2bn
+         +RajV5tDDr1hFZTrSIxDerA7a5TBMM8pg6Pk2FDjGldLkoQQrhRf+g73Rf2mfNFGoyPC
+         0woqTqu97NlFLSRnFxwY1oILkksR6LhZs56gkIM/t5AD9HgRB+brCoWPB4nxy1BZkoKZ
+         fG3Vs7A68J3SBDcw+UtEuk1c24ggjhIPg28j5OFKn1XQBFE64b2A9qVfb+NVRoNnzZyZ
+         W79Q==
+X-Gm-Message-State: AB4q+uEZVB38z2HF/LuOWbl0vA2+Jq0o8jbw8mlfFUyxWS5H8tYQGTPV
+	kbZ/v0y4d1o00CUbMlmPIlBCPx4rBbklEBr1gYO7d4MRfd01fkcDxVks
+X-Gm-Gg: AZFdTZf32cjwxuuSxX2XuZSxarbBMHHLB4FwGQ7uRFYGthPAF187uZLtEQ1ISJorWMf
+	ahnI+U5U58g/9S85qitod6zZ8p9JPeeBcy5AwOcMRKzoIgndDwBYguPwr9ecXf4WRGnOYRq8rF1
+	79PQSwX93O4tx2ge8ZlIlnN3hO/E7JN4Whee5kVY7NvHlPvDHN1fjNI+Drw5d97eRufnB0SaBNp
+	0FfW5KkX6Ww8a9I6lZDnQ1+CYE0SL33DoOtf5RXmtJHOAPkF+W7AfUtvOPZimkjWdZAR7468dI/
+	625OZFnymrjDEQzedlPXKKCrVKlPuaTDXpa6Fxz0ew1xqWJTYf9uKhC8R1VjQwdUt6FmirXOXIk
+	7xujxgP1fJ112QXubMFE9c9yMW8utdsMmZ7QkxvkImqrYvr0vr9KfqjsJLNqLxP4MPwyViRiouD
+	jAWhI58ysJWlpHwO6KrtqRqPwsPt1JGvjRb/TNAMAethNG0rV2Sj0xZICwu6gKDF88wE1cDLKgr
+	vEFmQSBBC+MAevtgyiby6HJaPwnCouXC/tIBO8a7eMOa4CGwq0/gpn+Ea0vjUWEsvRDG1GRQJFm
+	FpPAsObaPhwaEOYCXH/EhZTaC+LOmeKAB1BzDV8NW7tahaGw2w89TwUHT7vb0+GM2j2Bcb9Bt7Z
+	NEk3P5c1jrw7Nqds=
+X-Received: by 2002:a17:90b:2d4b:b0:3b8:d698:3d42 with SMTP id 98e67ed59e1d1-3b8e04295bcmr4275103a91.9.1797225733315;
+        Sun, 13 Dec 2026 21:22:13 -0800 (PST)
+Received: from WR5220G5-Peking-BMC.labs.lenovo.com ([103.244.59.5])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm11176452a91.11.2026.12.13.21.22.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 21:22:12 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	sam@mendozajonas.com,
+	fercerpav@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	xuyq21@lenovo.com,
+	lvsr1@lenovo.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net 1/1] net/ncsi: hold the command skb across the response timer
+Date: Mon, 14 Dec 2026 13:21:04 +0800
+Message-ID: <20261214052201.3512329-1-xuyuqiabc@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179722352943.3136.13202794743542277558@kernel.org>
+References: <20261210042756.3044177-1-xuyuqiabc@gmail.com> <20261210042803.3044594-1-xuyuqiabc@gmail.com> <179722352943.3136.13202794743542277558@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,37 +108,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-Hi Felix,
+On Mon, Dec 14, 2026 at 04:45:29AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> The local skb_get() keeps the skb object alive, but it does not protect
+> nr itself.
 
-> From: Felix Marti <felixmarti@microsoft.com>
->=20
-> mctp_test_dst_setup() and mctp_test_route_gw_output() take a reference
-> on a test device's mctp_dev by calling __mctp_dev_get(). They do this
-> without holding rcu_read_lock(), which __mctp_dev_get() requires. With
-> CONFIG_PROVE_LOCKING, the first test that uses the helper triggers:
->=20
-> =C2=A0 WARNING: suspicious RCU usage
-> =C2=A0 net/mctp/device.c:32 suspicious rcu_dereference_check() usage!
-> =C2=A0 ...
-> =C2=A0=C2=A0 __mctp_dev_get from mctp_test_dst_setup+0x64/0x110
-> =C2=A0=C2=A0 mctp_test_dst_setup from mctp_test_fragment+0xb4/0x6a0
->=20
-> Both callers reach the same rcu_dereference() in __mctp_dev_get(). Once
-> the first caller triggers the warning, that site does not report the
-> gateway caller separately.
->=20
-> The test fixture already owns a reference to dev->mdev, so no lookup is
-> needed. Take the destination's reference directly with
-> mctp_dev_hold(); mctp_dst_release() is unchanged.
+Thank you for pointing this out. You're right. I focused on keeping
+the skb alive and overlooked the transmit error path. If dev_queue_xmit()
+fails, ncsi_xmit_cmd() still calls ncsi_free_request(nr).
 
-Looks good, thanks!
+I'm sorry for the misleading statement in the commit message. I'll
+rework the error path in v2 and explain who owns the request after the
+timer is armed.
 
-Reviewed-by: Jeremy Kerr <jk@codeconstruct.com.au>
+Thanks for the careful review,
+Yuqi
 
-However, I would think net-next rather than net for this.
-
-Cheers,
-
-
-Jeremy
+pw-bot: cr
