@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266538;
-	b=d66qYoP3nbnMK4r70euIm3H2HddZUnUJ2GX7/R1oMIxEzs7PIRnWcFbLPHtOlYO+Kf9s
-	 epJrZjvztMVMy9ytSiNH6ocYUGaGn2kSE80bjUPWwosrTee9EcGR8wu9WNMPQxtQ1i0Kt
-	 yfpPNt79ijY3qiNmNRxShP0CVZgvrUCnISvK5QvCe1a9wf4WWcyLaOKRmuWfi4nLCWArL
-	 S+Yp3RcM0MeASFJI6bu/rKEoF9f9gHJYlWsaytzfWJw0GV1Dacz9IeYRDG4rK0ByWcVVU
-	 o6CBeCgwaCrR+I7hTGdy5/pWhg9ls7FjsoKs4oG4j272eldQTQFetKP9DcmLNwEHGFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266538;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qMbCPOGoHOl2F8slcX/Vg8G3CwkLBfL0W20Lz/8lXSg=;
-	b=Vm74kmFkOZ55ZPgJBLVFNEP9lTmDFEgjEY1/I3R9v/Ljpb9VNfbAAJkUcc4E9CUSdQ3t
-	 AIf9q/Wzg8omPT3XHPz8o17Sl+gQU9ySLnmEN+NV1EHJ99+KFSYckEH796qkjM7Er1M5M
-	 R3GzdG3eIGcDRkxpvwxJbynFcv6Qx7LigAUbYrlpayf/gJNYLFKFeDm1twuF1jagq6dR7
-	 Ev+UWO6bIXnBwKH2E3W4E8ReADV3CdvZ9IGosSRos0xi0d0/Mvy+BtU+BE92ijoyfM0mI
-	 LhN9YfCFLatvZV508TOQlefws6bWQIJjcY1m+jARf3GQ5CspSxykX+jFYLkUzLAtdyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797266540;
+	b=aOsB4Xs1HwTYnkIIm7xqkEGJxG/RyzMfUpN3kTKn6yDkcxdJzdD/IItg2VR3Ykc9Dj/I
+	 TX8mCBKLGx8Hhh76mjQAS7NA2l9gcQy58m/d/4Vb3W3maxf3m4zCuMgRePS7B0NXM0ejI
+	 irg4zv7FqKXNcLxdoKVsU/KD0aLXxevlTt1arfg/wFK2YSzg4l0Dm5V4dkv+mFMfhrSuN
+	 ucyxdl4zmjIwYOD20ATeXaZqHb7sYFCKcU7PiUezdQQcnYuulMmTtnY6EikcNLjcZDFMe
+	 u3YrkzUzNgSXIbHVB4eLKOJabT3P2kocAvVwekNh2wIrNKSqpGfBLGdVrxqOp9ksMUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=84kBAaAYfcshEqXR9PS/fGH1Mf3FvIeG60jfIqGvQT0=;
+	b=IflApEuZRkFfn24cwXPOGWvkN0P0P63Y6X8NUbZvzBblT3DM+S+gcrXhYJJo1LcIRhn1
+	 eIWMFQ2fya3xJpJ4UrCMQUSkwhhxqpivJOnbh9FmhqM1aFeSBybz1Zzvc/59CYSPfpfVl
+	 GQoIO4qSc+CicsKu7tuEVDD8Gfg/b80sxOXnv2At2MfcEiy7dF70Wy/V49qkEiruuf1nI
+	 dUoLqNVKIl9QHt12VEaJqn+tn0+sSjl5FJ/p48IAZGgZJiGzgmz0WgHr6l2ggtbT2Yodt
+	 80FYRkR+LLLp8FV6QFaYeZaIHNzEFmpns6bSkPymbIDkdq9Sl3tFszH3ix7sPyrOskw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WoFE5eM4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0F1606A6A1;
-	Mon, 14 Dec 2026 16:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD0F1606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
-Received: from simon-Latitude-5450.fritz.box ([129.217.186.90])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BEGfdT2027513
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 17:41:39 +0100 (CET)
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
-        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
-        Simon Schippers <simon.schippers@tu-dortmund.de>,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-Subject: [PATCH net-next v10 0/4] veth: add Byte Queue Limits (BQL) support
-Date: Mon, 14 Dec 2026 17:41:09 +0100
-Message-ID: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E57A60A2634
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 16:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E57A60A2634
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WoFE5eM4
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso4155848e87.3
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 08:42:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797266538; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JhIaIggvbhPAVVpod6n6rwz0HNQ9I1wj8HcS9Ks4nubDquY9WZngj80WSoM2EoW3JX
+         axLrhtlMlGBBuW5XuCYxgLP54dnLOuAxRRWUERPmLvQhFJI+DfSR60fxOnL8yr4XbdvV
+         qUlf2T1H8yayO4E3A1LTWsWCnFSgb5O2oDt3rTcdWDU4ebhUE7HPvDxrZLRdt9hL7pl4
+         Kl2+DmJ0Ri3N07gu7st57FQYwj/SbWgnNgcDU1vk9gxW1w24H016+N4+qYJsd8KELRy6
+         O9qbXJQqX1YOmRCX/zTA/Ozvld7SVV67OCDSAqGcCNjmqnOFGn85nAXUMjcxnDduRF84
+         2iEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=84kBAaAYfcshEqXR9PS/fGH1Mf3FvIeG60jfIqGvQT0=;
+        fh=qPcRjPj8qTWoMlYZz8GdBHHSFqnFit6yWyqVdD69AdE=;
+        b=b8mxl5SX70OrB1yzVmm36ZBmbhmBBpxoLiSJl5LaX/dygYL4LH3glYwX4iOjEY4JgP
+         O7WrN6SE3Kd6PGSwIaodgvrKOBEDlB/mVKgiH1orC2Hz3Tlc6a7LZbD0na1a4jPxY2ou
+         ECmHXaIYmrgj7uqL4VRgiZKiE5B8RJqDrNBVzlAOq9WKAH1gN7aSIxqphm8rVCw8s5Bg
+         OXSNdxxwk2dFtFj3npodHSoq/TcHUMjUGZPFQfXb3n1Zm/V/Vhs+u4gGGpjJ+NHhJIpx
+         Xfccff95XfgWxISX3jGbFdg3fQIt+XjFrpr2Tt0Zn/wpdw0t+Xhzsdq6+Id3nMi9B41W
+         b5AA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797266538; x=1797871338; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=84kBAaAYfcshEqXR9PS/fGH1Mf3FvIeG60jfIqGvQT0=;
+        b=WoFE5eM4u8AMQ2bqWt9yqaokqPC5PhwensoPxhMO0+3cdyvslW7BGTjwpDNJhwWD9E
+         UEKDmEMzRiuhrj7lEtUf8gRbpuwApqhNi9GI5AooqFJMdgljN3D/bJYdwoI5ueiz5WQi
+         SGaRSDWej3T3qlDM/DklfaiBid8wBkUpuFqbfujSMgOkK2nH0dI3Nl+grKTZHN1au+Rg
+         pI1WExwZPbIer0dTyW8NUFRNE1w6jQkqO3kw8HO4k+c5EfywaZ/8ILyFfdYnHw414V48
+         Pbzs6oJjHk1XjEj2b87abYJcZyAAPPR+08Aylnlsy3fX1YJXHc4rBzZeE1bt54dyH3+s
+         avGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797266538; x=1797871338;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=84kBAaAYfcshEqXR9PS/fGH1Mf3FvIeG60jfIqGvQT0=;
+        b=h1MjNLxH08kkZ6PoBSaIpM4SpyUjQ6cKHQL7cFkuYYoOuJ2XuU8pjEQ3zdtfpThpnN
+         OTqhBVux37e6qSqv2QatTEVFFkuYMV6qydPZhR4r4Xgk0eRPVd9Im5pXiy6ZFK+qbz6f
+         uFYGY23wqM+1STvqS83QWmBDUMaFdWFJmkSB20EK6cQl0evcndq3RHoFa5aWY/4Xvk0U
+         fQtZhse2Xn3FRtwgg/XeYZaRURKFT1Gspumg50KUZGdM7CTu39Km51IkmcRiqfkz2m2q
+         H5G1I/b2LE++BAofb8d0L+t/yiGnExqCUSya0osIF8zLQdeo6sX5g2Lo4dTdSGU0t7JA
+         eU6Q==
+X-Forwarded-Encrypted: i=1; AL+hErE4nbVh+fEt87Tw4k6aRAvrxURx/kCGMQC/neMNZKQzBIg11b6gW+C+NMMHAK/n4XKMKitYEoM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHN42uE/IdmziL5eAcXkeRSEbyY6MATblov9SZ7Po0KC9przFrY
+	r0A1QHWvbWcHbZ1TLQokapnDBGlL1gO7ek9FQs5tEo8P/63PUBF3DvH8IH8xaGizqn6MX8y/gRd
+	r6cH/udRzyqFJVRd/qWiJhwBuDRz8T8E=
+X-Gm-Gg: AZFdTZelH+qYsn5w3kWQcsZw/IiOfEH5zFBTchy6qrXdvipBsIKibHxzdOy+m6X0VmV
+	Q821Mz9ui123isZqO555bCjV45w62P0g/vnUnKAmY32ckidq71iYTBZgyT9IhO+o3FbpxzY/SPD
+	Vj84Yoxm/ZdkecChOeCnUuY1DaVtvZympwJ8BetG/ugL1B9Pe0b8HKNDtlWoGKp//gxEsNJIeAv
+	MMUHKm4Y+iQtL1udiOADptjj94dSIigJjJ7xvdcIJ9CyWrqjKflSjxQvUDfSpAohoJQ+5ASuH+D
+	dI4c71a5PqutTokh1RQfMskXivpnTZlboBLse0B5ynW6oGORf0yIxdEcb1zrC2iuFGhoK+uOAyS
+	50YCYNrajP1sy0eR28vZQAGLBK0z0sPDy9iGpfFLimQ+91RdmEeAUMEdXbBCUY8Q/NqwOC/q2zx
+	O7zMDyvprSprGXO6zi7hN+udDOx4Dgss2Pb7gbDqDNrJ2dCwgpCTNk9g==
+X-Received: by 2002:a05:6512:a83:b0:5c1:a403:618 with SMTP id
+ 2adb3069b0e04-5c51894f53bmr1605073e87.37.1797266537511; Mon, 14 Dec 2026
+ 08:42:17 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,247 +105,165 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261206174843.34371-1-tomasz.figa@gmail.com> <179683144895.3148.8337214551887910303@kernel.org>
+ <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com> <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com>
+In-Reply-To: <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com>
+From: Tomasz Figa <tomasz.figa@gmail.com>
+Date: Tue, 15 Dec 2026 01:42:01 +0900
+X-Gm-Features: Aa3M54oOmWWK1xMmVdO4chcDNsVCFNdIRrrdYoyzwRJn9HbfCG7HXKFBvxuWmQs
+Message-ID: <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+Subject: Re: [PATCH] net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, ansuelsmth@gmail.com, andrew@lunn.ch, 
+	olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-latency by dynamically limiting in-flight packets in the ptr_ring and
-moving buffering into the qdisc where AQM algorithms can act on it.
+2026=E5=B9=B412=E6=9C=8814=E6=97=A5(=E6=9C=88) 21:04 Paolo Abeni <pabeni@re=
+dhat.com>:
+>
+> On 12/13/26 07:15, Tomasz Figa wrote:
+> > 2026=E5=B9=B412=E6=9C=8810=E6=97=A5(=E6=9C=A8) 0:50 <netdev-bot+sashiko=
+@kernel.org>:
+> >>
+> >> Thank you for your contribution! Sashiko AI review found 2 potential
+> >> issue(s) to consider.
+> >>
+> >> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> >>
+> >> If you believe none of the issues are legitimate, please reply to each
+> >> issue of Medium severity or higher and explain why the AI is wrong.
+> >> If any of them are legitimate and you plan to respin, please let patch=
+work
+> >> know by including "pw-bot: cr" as a separate line at the end of your r=
+eply
+> >> (one such reply per series is enough).
+> >>
+> >> - [Medium] The new macro BIT(2 + (_i) * 2) has no port range limit.
+> >> - [Low] The patch fixes a long-standing, user-visible bug, but the com=
+mit
+> >>    message has no Fixes: tag and no stable Cc.
+> >>
+> >> --
+> >>
+> >> net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+> >>
+> >> This patch turns QCA8K_REG_EEE_CTRL_LPI_EN() from a bit index into a
+> >> BIT() mask, because qca8k_set_mac_eee() uses the result directly as a
+> >> mask. It also moves the fixed offset of 2 out of the argument expressi=
+on
+> >> to address a checkpatch warning.
+> >>
+> >>> diff --git a/drivers/net/dsa/qca/qca8k.h b/drivers/net/dsa/qca/qca8k.=
+h
+> >>> index 9563388930325..c33871f63cb28 100644
+> >>> --- a/drivers/net/dsa/qca/qca8k.h
+> >>> +++ b/drivers/net/dsa/qca/qca8k.h
+> >>> @@ -174,7 +174,7 @@
+> >>>
+> >>>   /* EEE control registers */
+> >>>   #define QCA8K_REG_EEE_CTRL                           0x100
+> >>> -#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       ((_i + =
+1) * 2)
+> >>> +#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       BIT(2 +=
+ (_i) * 2)
+> >>
+> >> [Severity: Low]
+> >> Should this patch have a Fixes: tag and go to net?
+> >>
+> >> The old definition has not changed since the driver was first added:
+> >>
+> >> Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx family=
+")
+> >>
+> >> qca8k_set_mac_eee() uses the macro value directly as a mask:
+> >>
+> >>          u32 lpi_en =3D QCA8K_REG_EEE_CTRL_LPI_EN(port);
+> >>          ...
+> >>          if (eee->eee_enabled)
+> >>                  reg |=3D lpi_en;
+> >>          else
+> >>                  reg &=3D ~lpi_en;
+> >>
+> >> With the old macro, port 1 gives 0x4, port 2 gives 0x6, and so on. Non=
+e
+> >> of these masks reach the per-port bits BIT(4)..BIT(12). So ethtool
+> >> --set-eee has never set the real per-port LPI bits on any kernel that =
+has
+> >> this driver.
+> >>
+> >> Without a Fixes: tag, stable trees may not pick up the fix.
+> >
+> > Fair enough, happy to resend with a Fixes: tag if needed.
+>
+> Since this was broken from day-1, the patch basically enables a feature a=
+nd
+> is IMHO net-next material. Tag not needed.
 
-Problem: veth's 256-entry ptr_ring acts as a "dark buffer" invisible to
-the qdisc's AQM. Under load the ring fills, adding up to 256 packets of
-unmanaged latency before the qdisc sees congestion. Mike Freemon
-reported this at Cloudflare and showed that a ptr_ring of 30 entries
-made fq_codel work dramatically better, and Chris Arges wrote the
-reproducer. Jesper Dangaard Brouer wrote versions 1 to 7 of this series.
+That works for me too.
 
-Solution: BQL stops the queue before the ring fills, pushing excess
-packets into the qdisc where sojourn-based AQM can drop them. veth
-completes packets one at a time, and reporting every packet to DQL
-drives the limit down to two packets. So DQL gets completion coalescing
-for software interfaces: completions are collected for a per-queue
-window (byte_queue_limits/coal_usecs, 100 us by default on veth) before
-they are passed to dql_completed(). dql_completed() is unchanged, so
-hardware drivers are not affected.
+>
+> >>
+> >> [Severity: Medium]
+> >> What happens with this macro for port 0 and port 6?
+> >>
+> >> The macro has no range limit. Port 0 maps to BIT(2) of QCA8K_REG_EEE_C=
+TRL
+> >> and port 6 maps to BIT(14). Ports 0 and 6 are MAC-only CPU/SerDes port=
+s
+> >> with no internal PHY.
+> >>
+> >> The vendor layout appears to define per-PHY-port LPI bits only for por=
+ts
+> >> 1-5 (bits 4, 6, 8, 10 and 12). Nothing in the tree documents BIT(2) or
+> >> BIT(14) as LPI enables.
+> >>
+> >> These ports can reach this path. qca8k_switch_ops sets:
+> >>
+> >>          .support_eee            =3D dsa_supports_eee,
+> >>          .set_mac_eee            =3D qca8k_set_mac_eee,
+> >>
+> >> dsa_supports_eee() returns true for every port. qca8k_phylink_mac_ops
+> >> does not implement mac_enable_tx_lpi, so the only thing
+> >> dsa_user_set_eee() checks before calling set_mac_eee is whether the po=
+rt
+> >> has a phydev:
+> >>
+> >> net/dsa/user.c:dsa_user_set_eee() {
+> >>          ...
+> >>          if (!phylink_mac_implements_lpi(ds->phylink_mac_ops)) {
+> >>                  /* Port's PHY and MAC both need to be EEE capable */
+> >>                  if (!dev->phydev)
+> >>                          return -ENODEV;
+> >>                  ...
+> >>                  ret =3D ds->ops->set_mac_eee(ds, dp->index, e);
+> >>          ...
+> >> }
+> >>
+> >> Take a user port on port 6 (or port 0) that has an external SGMII/RGMI=
+I
+> >
+> > Given that those are CPU ports, is that even possible?
+> >
+> > In any case, I think that should be a separate patch adding a bound
+> > check to qca8k_set_mac_eee(), if really necessary.
+> I agree that should be a separate patch.
 
-Outlook: tun and tap also complete packets one at a time, and BQL for
-them, using the same DQL coalescing, is planned as a follow-up.
+If I'm reading the code correctly, port 0 is always a CPU port, but
+port 6 could indeed be paired with an external PHY. Do you want me to
+send a follow-up patch to address that? I wouldn't be able to test it
+because both are CPU ports on my device.
 
-Results with fq_codel and threaded NAPI, in a VM on isolated host CPUs
-at a fixed frequency, over 10 alternating boots per kernel. iptables
-rules in the peer's netns slow down the consumer, and ping measures the
-RTT through the same qdisc:
+Given that the QCA8K_REG_EEE_CTRL register seems to actually configure
+the internal PHY behavior, I suppose the right implementation would be
+to:
+ - implement .support_eee() to return dsa_port_is_user()
+ - change .set_mac_eee() to bail out without an error for ports 0 and >=3D =
+6.
 
-                                   unpatched           BQL
-                                   RTT avg  RTT p99    RTT avg  RTT p99
-  one 64 byte UDP stream,
-  3500 rules                       13.1 ms  13.4 ms    0.79 ms  1.02 ms
-  pktgen, 1000 rules               3.25 ms  3.69 ms    0.24 ms  0.30 ms
-  pktgen, 100 rules                0.38 ms  0.44 ms    0.19 ms  0.25 ms
-  two UDP streams, 100 rules       0.60 ms  0.69 ms    0.30 ms  0.68 ms
+Although it would be good if someone more familiar with this switch
+than I could comment.
 
-With rules, pktgen and the two streams lose at most 3.2% throughput.
-Without rules, pktgen loses up to 1.4% packets/s and iperf3 up to 3.3%
-throughput. Patch 4 has the details. The benchmark and the commands for
-these runs are at
-https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql
-
-Patch overview:
-  1. net: dql: add completion coalescing for software interfaces
-  2. net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
-  3. net: bql: provide support for dql coalescing for software interfaces
-  4. veth: implement Byte Queue Limits (BQL) for latency reduction
-
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: Chris Arges <carges@cloudflare.com>
-Cc: Mike Freemon <mfreemon@cloudflare.com>
-Cc: Toke Høiland-Jørgensen <toke@toke.dk>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: kernel-team@cloudflare.com
-
----
-Changes since V9:
-  All changes except the rebase and the new results are due to the
-  Sashiko review of V9.
-  - Patch 1: only store coal_step_shift when it changes, so that most
-    flushes skip the smp_mb().
-  - Patch 1: in the hold path, read jiffies only when the step is 0.
-  - Patch 1: in the hold path, only move last_reap forward, and only
-    while stall_thrs is set, so that it cannot undo the last_reap set
-    when stall detection is enabled.
-  - Cover letter and patch 4: new results of V10 against net-next
-    5522001ea087, over 10 boots per kernel.
-  - Rebase onto net-next.
-
-Changes since V8:
-  All changes except the line wraps and the rebase are due to the
-  Sashiko reviews of V8.
-  - Patches 1 and 3: after a flush stores a larger step, re-read
-    coal_usecs and stall_thrs behind an smp_mb() that pairs with the
-    sysfs setters, so that a step reset by writing coal_usecs or
-    stall_thrs is not lost. Describe this in both commit messages.
-  - Patches 2 and 3: document that dev->bql must be set before
-    register_netdevice(), and that IFF_NO_QUEUE and lltx devices also
-    need it for the coalescing sysfs attributes. Name veth as the first
-    user of dev->bql in the patch 2 message.
-  - Patches 2 and 4: wrap two lines that exceeded 80 columns.
-  - Patch 3: also reject writes in the store of byte_queue_limits/limit
-    on devices with coalescing, as its 0444 mode can be changed with
-    chmod.
-  - Patch 4: document in the ABI that veth counts packets in
-    byte_queue_limits, and in the commit message that qdisc bulk
-    dequeue then takes no more packets than the limit allows.
-  - Rebase onto net-next, which now has commit ff60ff141a3c ("veth:
-    disable preemption between the NAPI mark and its wake-up").
-
-Changes since V7:
-  - Simon Schippers takes over the series from Jesper.
-  - Move completion coalescing from veth into the completion cache line
-    of struct dql, with the new dql_completed_batched() (patch 1) and
-    netdev_tx_completed_queue_batched() (patch 3), so hardware drivers
-    are unaffected. V7 patch 5 is folded into patch 4.
-  - Read the clock only when the completions cross a step of limit/16
-    to limit/8, instead of for every packet.
-  - Use BQL sysfs (byte_queue_limits/coal_usecs, per queue) instead of
-    ethtool tx-usecs, which fits better now that the window is in
-    struct dql. byte_queue_limits/limit is read-only on such devices.
-  - Add the missing smp_rmb() before completion. Without it, a weakly
-    ordered CPU could read a stale num_queued in dql_completed() and
-    hit its BUG_ON().
-  - Drop the watchdog patches (V7 patches 3 and 4), which Jesper will
-    post separately.
-  - Patch 2: mention lltx in the subject and kdoc, no functional change.
-  - Patch 4: at teardown, report the charges of the drained skbs
-    through netdev_tx_completed_queue_batched().
-  - Patches 1, 3 and 4: add Co-developed-by for Jesper Dangaard Brouer
-    and Jonas Köppeler.
-  - New benchmark results in the cover letter and patch 4.
-  - Rebase onto net-next with the recent veth fixes.
-
-Prior versions:
-  V9:
-https://lore.kernel.org/r/20261213103051.48342-1-simon.schippers@tu-dortmund.de
-  V8:
-https://lore.kernel.org/r/20261208190531.72492-1-simon.schippers@tu-dortmund.de
-  V7: https://lore.kernel.org/all/20260612083530.1650245-1-hawk@kernel.org/
-  V6: https://lore.kernel.org/all/20260527135418.1166665-1-hawk@kernel.org/
-  V5: https://lore.kernel.org/all/20260505132159.241305-1-hawk@kernel.org/
-  V4: https://lore.kernel.org/all/20260501071633.644353-1-hawk@kernel.org/
-  V3: https://lore.kernel.org/all/20260429172036.1028526-1-hawk@kernel.org/
-  V2: https://lore.kernel.org/all/20260413094442.1376022-1-hawk@kernel.org/
-  V1: https://lore.kernel.org/all/20260324174719.1224337-1-hawk@kernel.org/
-
-Changes since V6:
-  - Patch 2 (teardown): rework veth_napi_del_range() to drain the ptr_ring
-    and balance the peer txq's BQL/DQL by completing the outstanding charges
-    via netdev_tx_completed_queue(), instead of netdev_tx_reset_queue().
-    dql_reset() races with a concurrent producer, whereas completion is the
-    normal single-completer path and is safe once NAPI is gone
-    (synchronize_net()) and the producer has stopped charging BQL (it
-    observes rq->napi == NULL).  Fixes races reported by sashiko.  The
-    peer txq is still woken to clear any leaked DRV_XOFF.
-  - Patch 2: document the lltx/DQL locking model at the BQL charge site --
-    veth is lltx so the stack skips HARD_TX_LOCK; the ring producer_lock is
-    the single-producer lock for dql_queued() (1:1 with the peer txq) and
-    the peer NAPI in veth_xdp_rcv() is the single completer.
-  - Patch 3 (watchdog): add a VETH_WATCHDOG_TIMEOUT_MS #define for the
-    tx_timeout value instead of an inline magic number, and expand the
-    math behind the value (64-packet NAPI budget * 250 ms/pkt = 16 s)
-    in a comment (Paolo).
-  - Patches 2+5: add Co-developed-by for Jonas Koeppeler.
-  - Patch 5 (coalescing): flush when n_bql exceeds dql.limit to handle
-    BQL starvation.  Removes the empty-ring STACK_XOFF check (and its
-    smp_rmb) -- the dql.limit comparison handles it more directly.
-  - Patch 5: at teardown, also complete the coalesced bql_state.n_bql
-    pending from the last NAPI poll, on top of the patch 2 ring drain.
-  - Patch 5: mirror tx_coal_usecs onto the peer in veth_set_coalesce() so
-    a veth pair always coalesces symmetrically; the completion path reads
-    its own device's value.
-  - Patch 5: use WRITE_ONCE/READ_ONCE for tx_coal_usecs (Paolo).
-  - Patch 5: init bql_state before napi_enable() to avoid race (sashiko).
-  - Patch 5: tx-usecs=0 handled as normal path, no special case.
-  - Patch 5: n_bql type changed to uint; explicit if/++ instead of
-    implicit bool-to-int addition.
-  - Patch 5: call veth_bql_maybe_complete() on every iteration for
-    accurate completion intervals with mixed XDP/non-XDP packets.
-  - Patch 5: reject tx-usecs above half the tx_timeout watchdog in
-    veth_set_coalesce() (return -ERANGE) -- the coalescing window delays
-    BQL completions, so an over-large value could trip a false watchdog;
-    half the watchdog leaves a generous margin.
-
-Changes since V5:
-  - Drop patch 1 (OOB txq fix) -- applied to net tree by Paolo as
-    08f566e8f83b, already in net-next.
-  - New patch 5: time-based BQL completion coalescing via ethtool
-    tx-usecs (Simon Schippers).  Resolves the throughput regression
-    Paolo flagged on V5: per-packet completion forced DQL to limit=2,
-    causing cache-line bouncing between producer/consumer CPUs.
-    Coalescing batches completions on a configurable time threshold
-    (default 100 us), letting DQL discover a higher useful limit.
-  - Patch 2: use __ptr_ring_check_produce() instead of open-coded
-    ring-full check (Simon Schippers nit).
-
-Changes since V4:
-  - New patch 1: fix OOB txq access in veth_poll() when veth peers have
-    asymmetric RX/TX queue counts.  XDP redirect can deliver frames to
-    an RX queue index that exceeds the peer's TX queue count, causing
-    an out-of-bounds netdev_get_tx_queue() access.  Found by sashiko-bot.
-  - Patch 3 (veth BQL): wake stopped peer txqs in veth_napi_del_range()
-    to clear DRV_XOFF after NAPI teardown.  A concurrent veth_xmit()
-    can set DRV_XOFF between rcu_assign_pointer(napi, NULL) and
-    synchronize_net(); with NAPI gone, no veth_poll() clears it.
-    Guarded by netif_running() to skip during device close.
-
-Changes since V3:
-  - Drop selftest patch (patch 5 from V3) per maintainer request.
-  - Rebase on latest net-next.
-
-Changes since V2:
-  - Patch 2 (veth BQL): fix syzbot WARNING in veth_napi_del_range():
-    clamp BQL reset loop to peer's real_num_tx_queues.  The loop was
-    iterating dev->real_num_rx_queues but indexing peer's txq[], which
-    goes out of bounds when the peer has fewer TX queues (e.g. veth
-    enslaved to a bond with XDP attached).
-
-Changes since V1:
-  - Patch 1 (dev->bql flag): add kdoc entry for @bql in struct net_device.
-  - Patch 2 (veth BQL): charge fixed VETH_BQL_UNIT (1) per packet instead
-    of skb->len.  veth has no link speed; the ptr_ring is packet-indexed.
-    Byte-based charging lets small packets sneak many entries into the ring.
-    Testing: min-size packet flood causes 3.7x ping RTT degradation with
-    skb->len vs no change with fixed-unit charging.
-  - Patch 3 (tx_timeout watchdog): fix race with peer NAPI: replace
-    netdev_tx_reset_queue() with clear_bit(STACK_XOFF) + netif_tx_wake_queue()
-    to avoid dql_reset() racing with concurrent dql_completed().
-  - Cover letter: update CoDel fix reference to merged commit in net tree.
-
-Jesper Dangaard Brouer (1):
-  net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx
-    devices
-
-Simon Schippers (3):
-  net: dql: add completion coalescing for software interfaces
-  net: bql: provide support for dql coalescing for software interfaces
-  veth: implement Byte Queue Limits (BQL) for latency reduction
-
- .../ABI/testing/sysfs-class-net-queues        |  22 ++++
- .../networking/net_cachelines/net_device.rst  |   2 +
- drivers/net/veth.c                            | 104 ++++++++++++++---
- include/linux/dynamic_queue_limits.h          |  49 +++++++-
- include/linux/netdevice.h                     |  66 +++++++++++
- lib/dynamic_queue_limits.c                    | 108 ++++++++++++++++++
- net/core/net-sysfs.c                          | 101 +++++++++++++++-
- 7 files changed, 429 insertions(+), 23 deletions(-)
-
-
-base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
--- 
-2.43.0
-
+Best,
+Tomasz
