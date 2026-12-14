@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797243072;
-	b=c2TkoUMBZvcmfTX0Uqfe3BUYO8LFOGY1VIaxpgs7WZAGazV0ga+frr7sNPnzV35vYiPh
-	 65kdAyU42sr/auYk5nr8d0HLsX+AgzQHmvXgqmvcjKsH9MP4A4f1RBwHxFGUjW0XvupMo
-	 xyE93PePH9V+JT7/6zns6mMN5JkMsgzWVUBUPo8WxeAQlDOEVta6joUIG1zfQff2RkWBJ
-	 rsP/q2ceMqtgqQy+zWW1rDZNlCvlK9fnLzLsjvCuv4A1Bj19HlZkIFb/w3ghl/tA2tBJv
-	 Nf/JUrfL6yznRAwxRYWEeFucHPBavMIajlVky3y8m7hCEBY875ILeo4rUtVZVb4aG7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243072;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vsf91hiKBu9ultalGQRv1M8Pot2HLM3+RgjBjmfKyCg=;
-	b=BT3VL3VWjEqB+IVSgja9/h9Tyue4E2QPxic/+zMdBGoJ7h8FAoIaYSyyjsP/E5zhyUH3
-	 MXapkDCNpfEDWZEqNFyKFtlWkz3w7hUfR1wv9OdxhZGLw+mckJKng4YuNHLMLAbBai7p9
-	 Jm5xrBODSekS+TFwE0noMYENNkAWgXiDNyA7EV5muF9+QmFQ9D+yJjcjPY+bFfTjB21pg
-	 3dLz3lDzNtPOEKYeGmJdPjZMnSGRFkvc8+D3reZlbNIl7kyRZZ/yRiPM3H/wTBIj6gHiG
-	 Nsr1xm283iH4RAgy0drIUop9IDT12Jk5C4fYDYniwWvrPiW1fGUS3hcO/O+GRrYgBRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWf7xCh5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797243249;
+	b=JAvGhT54vZ0LNGwrOgIBNXnegtHg89A8TL17JkYLd8wgL3+/4qgsCw4F2QADctzRX3Mm
+	 h2vGQ8lmfZnfGXfVZbeJGPK0M56rqsiif1YWTtfKMp8sLL8m0ocMv2b+j+ataHmhuwopo
+	 fd1nds7xM+MWnMB7+VMGOBBfZjM3nyq9oMYzKe6M+ZUNgAtchgAUseUvawPIxF1wUY5Qa
+	 M/ut9gy/ogV11PsukJ1PKtit+3KGfKhBBD4q6YxqAODnos5RHNfnBpvx6NSPEEOk+zn0E
+	 BxgtcXZX+lhA8BNzYQUvcIUEhMjMsBOyfEGLj2IeLyBr0qjCEHtsmj8b+rQKFHowLmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243249;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DZN+iwVhbD2r4AxDseaDwDUnIdVN3OlYc9lU2xUAdX0=;
+	b=JpVPYDl6oyTjNal1R+LMlVHqhF0IMgAf6yT+zbBdRv7i1gj0ftZQQTqs9mkFFtw0hWgY
+	 sOKKS0MfUzrDhD9YcU44bE5hqvmpA1uXnCZMXXah7CjWxE263Ru0bSaB0hkQnwM4QmugR
+	 kGPmZ2subtw3AQryJJcKjmrmAleVzqiI0Q/rvcdZVj02K3ddCuixCHsWo49vYdGo7Z4H8
+	 x9eIyOmQPGx7bCRyk6MgSQior3yJM8XRXe9h1M1qJJb7dpNSNZtHW+Kj8qZKwnUqT8Qbt
+	 ltMO7GqLoSgBKabKjga9pvBJ0kDeFpJQa+R9xOS7zPWusnDDERGQnxsumJoxyaD/nJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7llCxsr;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303E6606A31D;
-	Mon, 14 Dec 2026 10:11:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A25606A32F
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWf7xCh5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797243072;
-	b=bcbJnDydjWTUciPVERaW+AtD6vVCwFwtz2Sehcv92J66/M4PMWNwrUNDbjmACwsP5OCM
-	 yEivkon33ng3SlHvHz5hsJH+1l2j1Xp9ahuq6Upff9TGUMwv5fqSz7qZKEpKofCzdqZs5
-	 N7Qrry11DavUIcNIGq4aqcFtjU1y5kZBPayXBcQmyBPdJ6X0UpKz2iqlwA+v8jVD9NTCs
-	 VkKFGliw8smrZezCKDmLtWJSNolzz+RRpr79Pe08JmPDURYAQ++LHaI78i638P19o+ysY
-	 ui8KuyWKfMvn5tsVGJVPaXN/QuSp/TaUjArQKHz4vfZURMKrKKfL5glCNFSwWNaOQEg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797243072;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Vsf91hiKBu9ultalGQRv1M8Pot2HLM3+RgjBjmfKyCg=;
-	b=ODQMt7Iq2M8Ga+uXFvzOl3mEOJgyt79Gn3jNj/Vn5aIonfy7KDoJatU60x6q6TAYaEza
-	 W8Kbb49V10gQ3fpClWMox3Y5qb5k6N5xf1Wd0nK16xccQk8Ia/0KndkPPzRMKOEpsdeI4
-	 penua1K/o4Se7YJJbb9Mhbm68Egzgoz3s4/2h17hvdiLXnaeF4t8S+fnDYbop8y7sOkhh
-	 IOW88MHbqYPSIZomrPMaVKICZlczl6WmQONZ+2bSI/2z6WRheLZAGIhOSiMu2jfQKk0n8
-	 1a5+C4fdATxZ0MkY+tddaIIEpvAbVv6mOV5By3h1BJJbty8XvN6hrH6H4fDY9EPCM+g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5D91A1F00936;
-	Mon, 14 Dec 2026 10:11:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7llCxsr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03861F01565;
+	Mon, 14 Dec 2026 10:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243072;
-	bh=Vsf91hiKBu9ultalGQRv1M8Pot2HLM3+RgjBjmfKyCg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=BWf7xCh5StKoCEtDvU22kSkk69BuJmOzeCJ9eHVLgAc+qqk/WQsg7WjkH4M3FTF/p
-	 LEy0DasL48Um6fK5fqeEYC7N2pfseRyXHj6MrOHbYVHU/+uMkywbb5SI10Ia5qobb4
-	 6ncdbQx7MTTbV2AjL8tTFrjejC74Eo+uO0Y6wTdUGV1eZFVHRPgriyZ3bFyzOdf5T5
-	 M7/uaMuxg7eHUhmpnAOGmKwUiXtrwEIIMhAp1vW8IGvtXzQZofPlTODwCe3q4dbJUO
-	 9Lj/DUY1DOzNxnwT2qjZfZHy5AsZQ0MLhYTeHnQkOjpINa9MCMEH6g8nejb5otufqX
-	 M4K+xVwiwH+zQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B08A153AE7;
-	Mon, 14 Dec 2026 10:11:10 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Mon, 14 Dec 2026 10:11:03 +0000
-Subject: [PATCH net-next v4] ip_tunnel: handle a tunnel MTU below
- IPV6_MIN_MTU like sit
+	s=k20260515; t=1797243249;
+	bh=DZN+iwVhbD2r4AxDseaDwDUnIdVN3OlYc9lU2xUAdX0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=V7llCxsr3pedMYKKOl5Ircdb7YlfLMPMAOa1EL8rn6FA8lhXM8/GwdXSnC3joJruk
+	 gDWXO9lZ0fMSSlEUDndQ/yFEVoUNKP5cxNu/kqtzd1fjeo0BNR45Ymp+X2oOh7wrDx
+	 YYwxLH9BUyx/pQHNxHc8tzY1Clv8i/J9Qa97ahHZPA1RaFd7TynpOUeF87S8GwbQQ6
+	 7YHZLtFtSb1I1ly60LrbSgnI7lUHLOeeBskgf2+bPhNaBUiDRJqB5UwgLNXA8CtlgW
+	 jUyCi1cr4RcUGiCjZO3w7lD+Xb2/P8m2Y1mCru6fA/o5WDOztPNpPqfZdYiTEGCsS9
+	 yu7461/KXvGiw==
+Subject: Re: [PATCH net v4] tls: avoid blocking sends from workqueue context
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
+ sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, vakul.garg@nxp.com,
+ jiayuan.chen@linux.dev, syzbot+ca1345cca66556f3d79b@syzkaller.appspotmail.com,
+ security@kernel.org, ncardwell@google.com, kuniyu@google.com
+Date: Mon, 14 Dec 2026 10:14:08 +0000
+Message-ID: <179724324837.3136.4812108476157352183@kernel.org>
+In-Reply-To: <20261210-tls-close-flush-v4-1-839fc34b4bda@certik.com>
+References: <20261210-tls-close-flush-v4-1-839fc34b4bda@certik.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,173 +64,308 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43OwW7CMAwG4FdBOc8oTtq02WnvMe0QWgcCa4qSN
- IBQ353QXTgMxM2W/X/2lUUKjiL7XF1ZoOyiG31pqo8V63bGbwlcX3omuFAouAR3hDR5T7+lygo
- G52FIE/QWmrrVyliNupGs5I+BrDsv9jfzlMDTObGfv0mcNnvq0p2+7+5cTGO4LG9kXBJvXMwIC
- GSrTYW1RjT1194MFKM5XSisu3E9HZZ7WTyK+pUoilgL3gsphKna5pkoH0Tkr0RZxFbZVhH10nD
- +nzjP8w2CaCAligEAAA==
-X-Change-ID: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Willem de Bruijn <willemb@google.com>, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797243070; l=6643;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=Bcjof4+qc7v8hxMt4UYxPX9rG5CVBCSldQZkQVQXjAA=;
- b=lhH+3TD4k+yVu7hzxID3dkEtVMBlnPGZfRbPhjsQGG9Vxso1MsWRTqQgsO8LabUz9raCud7bK
- NX+4qH9K0HCC9GFLKmhkbv+HbZLEVtme92siBQU5lACDWF9ASnrjOQN
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-When the path MTU to the tunnel peer leaves less than IPV6_MIN_MTU for
-an IPv6 payload, tnl_update_pmtu() computes an MTU that IPv6 cannot use.
-__ip6_rt_update_pmtu() ignores it, the rt6 metric update and the Packet
-Too Big are both skipped because they require mtu >= IPV6_MIN_MTU, and
-the outer DF stays set, so ip_fragment() drops the encapsulated packet.
-IPv6 over GRE then silently blackholes every packet larger than the
-remaining MTU and the sender gets no signal at all.
+Critical: 0 · High: 3 · Medium: 1 · Low: 1
 
-The underlay path MTU can be lowered to such a value by an ICMP
-fragmentation-needed message for the tunnel's outer packet. With plain
-GRE (24 bytes of overhead) any value from 552 to 1303 triggers it; values
-below 552 are stored locked and iptunnel_xmit() already clears DF then.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-sit handles this case in ipip6_tunnel_xmit() by raising the MTU to
-IPV6_MIN_MTU and clearing DF. Do the same in tnl_update_pmtu() for IPv6
-payloads, before the MTU is used, so the existing paths behave as in
-sit: the inner route PMTU becomes 1280, a packet larger than that gets
-a Packet Too Big (1280), and a packet of 1280 bytes or less is sent with
-the outer packet fragmented. tnl_update_pmtu() now takes df by
-reference.
+- [High] The worker and exit/kthread close paths are made non-blocking
+  only when sk_sndtimeo is exactly MAX_SCHEDULE_TIMEOUT.
+- [High] tls: exiting check in tls_sw_release_resources_tx() misses
+  io_uring workers
+- [High] tls: TOCTOU race on sk_sndtimeo lets tx_work_handler() sleep
+  forever
+- [Medium] In tx_work_handler() (infinite timeout, the default) and in
+  tls_sw_release_resources_tx() (both the exiting non-blocking flush and…
+- [Low] The comment above sk_forced_mem_schedule() in net/ipv4/tcp.c
+  still limits forced charging to FIN packets and, in general, to "one…
 
-Collect-md tunnels are left unchanged: there df is set only when the
-tunnel key carries IP_TUNNEL_DONT_FRAGMENT_BIT, which is an explicit
-request for DF that geneve also honours, so it is not overridden.
+--
 
-This issue was found and the fix written with AI assistance.
+tls: avoid blocking sends from workqueue context
 
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Changes in v4:
-- Leave locked underlay PMTUs alone (Sashiko on v2). For a locked route
-  MTU iptunnel_xmit() already clears DF, so before this patch IPv6
-  payloads up to the device MTU went out with the outer packet
-  fragmented; v3 turned that into a PTB of 1280 and a 1280 metric on the
-  per-cpu route. Measured, locked 552, 1400-byte UDP over GRE: v3
-  EMSGSIZE + PTB 1280, v4 delivered 3/3 with no PTB, as unpatched. The
-  unlocked case still gets PTB 1280 as in v3.
-- Ido, I dropped your Reviewed-by because of the code change.
-- Link to v3: https://patch.msgid.link/20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00@jamessawyer.co.uk
+When the socket send timeout is infinite, this patch makes
+tx_work_handler() push TLS records with MSG_DONTWAIT. If the push gets
+-EAGAIN with empty TCP queues, the work is requeued one tick later. On
+close from an exiting task or a kthread, pending records are first
+flushed without waiting, then handed to TCP through a new
+tcp_sendmsg_locked_force() that force-charges socket memory.
 
-Changes in v3:
-- Add the missing Signed-off-by (Ido Schimmel). No code change.
-- The rt6 metric write noted in v2 will be removed in a follow-up
-  once this is applied, as Ido suggested.
-- Link to v2: https://patch.msgid.link/20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487@jamessawyer.co.uk
+Link: https://lore.kernel.org/netdev/20260227063231.168520-1-jiayuan.chen@linux.dev/
 
-ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376a9d2ef..30539ec248306 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
 
-Notes for reviewers (not for the commit):
-- Found and fixed with AI assistance. Measured by me in a lab; a
-  reproducer is available privately on request.
-- Tested on x86_64 net-next 984c1923938c (QEMU/KVM), IPv6 over GRE,
-  underlay PMTU lowered to 1000 by an ICMP fragmentation-needed. Without
-  the patch, UDP datagrams with 1232 bytes of payload (a 1280-byte IPv6
-  packet) and 1400 bytes of payload are dropped with no ICMPv6 to the
-  sender. With it, the 1280-byte packets are delivered and the larger
-  ones get a Packet Too Big (1280). W=1 build of ip_tunnel.o is clean.
-- Not changed by this patch: the rt6 metric update in tnl_update_pmtu()
-  writes RTAX_MTU on the forwarding route's per-cpu copy, so it does
-  not expire and "ip -6 route flush cache" does not remove it; only a
-  fib6 change does. This already happens today for any tunnel MTU from
-  1280 up (an underlay PMTU of 1330 leaves 1306 on that CPU in both the
-  patched and unpatched kernel). With this patch a value of 1280 can
-  also be stored there.
+[ ... ]
 
-Changes in v2:
-- Target net-next and drop the Fixes: tag; it is not a regression
-  (Ido Schimmel).
-- Drop the code comment (Ido Schimmel).
-- Raise the MTU to IPV6_MIN_MTU as well as clearing DF, before the MTU is
-  used, so the inner route PMTU, the rt6 metric update and the Packet Too
-  Big run as they do in sit: packets larger than 1280 get PTB(1280) and
-  only packets of 1280 bytes or less are fragmented. v1 cleared DF only,
-  which left the MTU below 1280 so none of those paths ran and inner
-  packets from 1281 bytes up were fragmented silently (Sashiko).
-- Leave collect_md tunnels unchanged, so an explicit
-  IP_TUNNEL_DONT_FRAGMENT_BIT keeps DF, as geneve does (Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk
----
- net/ipv4/ip_tunnel.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> @@ -1253,12 +1261,13 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+>  
+>  		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
+>  
+> -		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
+> +		if (copy <= 0 || (force && skb_zcopy_pure(skb)) ||
+> +		    !tcp_skb_can_collapse_to(skb) ||
+>  		    unlikely(skb_frags_readable(skb) != !binding)) {
+>  			bool first_skb;
+>  
+>  new_segment:
+> -			if (!sk_stream_memory_free(sk))
+> +			if (!force && !sk_stream_memory_free(sk))
+>  				goto wait_for_space;
+>  
+>  			if (unlikely(process_backlog >= 16)) {
+> @@ -1268,7 +1277,7 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+>  			}
+>  			first_skb = tcp_rtx_and_write_queues_empty(sk);
+>  			skb = tcp_stream_alloc_skb(sk, sk->sk_allocation,
+> -						   first_skb);
+> +						   first_skb || force);
+>  			if (!skb)
+>  				goto wait_for_space;
+>  
 
-diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-index c73a53df07dc..4f0aafac6a80 100644
---- a/net/ipv4/ip_tunnel.c
-+++ b/net/ipv4/ip_tunnel.c
-@@ -525,7 +525,7 @@ int ip_tunnel_encap_setup(struct ip_tunnel *t,
- EXPORT_SYMBOL_GPL(ip_tunnel_encap_setup);
- 
- static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
--			    struct rtable *rt, __be16 df,
-+			    struct rtable *rt, __be16 *df,
- 			    const struct iphdr *inner_iph,
- 			    int tunnel_hlen, __be32 dst, bool md)
- {
-@@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
- 	pkt_size = skb->len - tunnel_hlen;
- 	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
- 
--	if (df) {
-+	if (*df) {
- 		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
- 		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
-+		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
-+		    mtu < IPV6_MIN_MTU && !ip_mtu_locked(&rt->dst)) {
-+			mtu = IPV6_MIN_MTU;
-+			*df = 0;
-+		}
- 	} else {
- 		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
- 	}
-@@ -650,7 +655,7 @@ void ip_md_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
- 
- 	if (test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags))
- 		df = htons(IP_DF);
--	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, tunnel_hlen,
-+	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, tunnel_hlen,
- 			    key->u.ipv4.dst, true)) {
- 		ip_rt_put(rt);
- 		reason = SKB_DROP_REASON_PKT_TOO_BIG;
-@@ -838,7 +843,7 @@ void ip_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
- 	if (payload_protocol == htons(ETH_P_IP) && !tunnel->ignore_df)
- 		df |= (inner_iph->frag_off & htons(IP_DF));
- 
--	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, 0, 0, false)) {
-+	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, 0, 0, false)) {
- 		ip_rt_put(rt);
- 		reason = SKB_DROP_REASON_PKT_TOO_BIG;
- 		goto tx_error;
+[Severity: Low]
 
----
-base-commit: 984c1923938c745ae5f286c48af047a589ffcaa1
-change-id: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
+This isn't a bug, but the comment above sk_forced_mem_schedule() still
+describes a narrower contract than the one this new caller relies on:
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+net/ipv4/tcp.c:
+/* We allow to exceed memory limits for FIN packets to expedite
+ * connection tear down and (memory) recovery.
+ ...
+ * In general, we want to allow one skb per socket to avoid hangs
+ * with edge trigger epoll()
+ */
 
+With force set, __tcp_sendmsg_locked() skips the sk_stream_memory_free()
+gate. It force-charges every new skb here and every payload chunk through
+tcp_wmem_schedule_force(). It also starts a new skb whenever the tail is
+pure zero-copy. As the commit message says, the forced overcharge grows
+with the pending TLS tx_list.
 
+Could that comment be updated to cover the tcp_sendmsg_locked_force()
+case?
+
+[ ... ]
+
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index 5f02d03a2d9c2..b8579dc321fe1 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+
+[ ... ]
+
+> @@ -2337,11 +2337,20 @@ void tls_sw_release_resources_tx(struct sock *sk)
+>  	struct tls_context *tls_ctx = tls_get_ctx(sk);
+>  	struct tls_sw_context_tx *ctx = tls_sw_ctx_tx(tls_ctx);
+>  	struct tls_rec *rec, *tmp;
+> +	bool exiting = current->flags &
+> +		(PF_KTHREAD | PF_POSTCOREDUMP | PF_EXITING);
+> +	int ret;
+>  
+>  	/* Wait for any pending async encryptions to complete */
+>  	tls_encrypt_async_wait(ctx);
+>  
+> -	tls_tx_records(sk, -1);
+> +	if (exiting && sock_sndtimeo(sk, false) == MAX_SCHEDULE_TIMEOUT)
+> +		ret = tls_tx_records(sk, MSG_DONTWAIT, false);
+> +	else
+> +		ret = tls_tx_records(sk, -1, false);
+> +	if (exiting && (ret == -EAGAIN || ret == -EINTR ||
+> +			ret == -ERESTARTSYS))
+> +		tls_tx_records(sk, MSG_DONTWAIT, true);
+
+[Severity: High]
+Does this exiting test cover io_uring's own threads? io_sq_thread and
+the io-wq workers are created by create_io_thread(), so copy_process()
+clears PF_KTHREAD and sets PF_USER_WORKER | PF_IO_WORKER instead.
+Because PF_KTHREAD is clear, __fput_deferred() queues ____fput() on
+the worker's own task_work rather than on delayed_fput.
+
+io_sq_thread() runs that task_work at the end of its loop. It still
+holds sqd->lock at that point and has not yet called do_exit():
+
+io_uring/sqpoll.c:io_sq_thread() {
+    ...
+	io_uring_cancel_generic(true, sqd);
+    ...
+	io_run_task_work();
+	mutex_unlock(&sqd->lock);
+    ...
+	do_exit(0);
+}
+
+Here none of PF_KTHREAD, PF_POSTCOREDUMP or PF_EXITING is set. If the
+thread is stopping on SIGKILL, get_signal() has already dequeued it,
+so signal_pending() can also be false.
+
+Suppose that ____fput() drops the last reference to a kTLS socket that
+has an infinite timeout, and the peer window is closed. Then exiting
+is false here, and tls_tx_records(sk, -1, false) sleeps in
+sk_stream_wait_memory(). io_sq_thread_stop() only calls
+wake_up_process(), and that does not make sk_stream_wait_memory()
+return. Every later io_sq_thread_park(), io_sq_thread_stop() or
+io_sq_thread_finish() then blocks uninterruptibly in
+mutex_lock(&sqd->lock), including ring teardown. The same ____fput()
+can also run from the main io_sq_thread() loop or from an io-wq
+worker, and that thread hangs the same way.
+
+Should the mask also include PF_IO_WORKER (or PF_USER_WORKER)? Or is
+there a better test for a context where no user task is waiting in
+close()?
+
+Separately, an ordinary close() still only gets the forced handoff
+when exiting is set. tls_tx_records(sk, -1, false) can stop there
+with -EINTR or -ERESTARTSYS. It can also return -EAGAIN when a record
+was saved with MSG_DONTWAIT. In those cases the loops below free
+encrypted records that sendmsg() already reported as sent, right
+before tcp_close() sends the FIN. That predates this patch, but is it
+meant to stay that way for the non-exiting case?
+
+[Severity: Medium]
+
+Does passing bare MSG_DONTWAIT here drop the per-record flags? In
+tls_tx_records(), any flags value other than -1 replaces rec->tx_flags.
+That covers the partially sent head record and every ready record:
+
+net/tls/tls_sw.c:tls_tx_records() {
+    ...
+		if (flags == -1)
+			tx_flags = rec->tx_flags;
+		else
+			tx_flags = flags;
+    ...
+}
+
+tls_push_record() saves the user's msg_flags in rec->tx_flags, and
+tls_sw_sendmsg() accepts MSG_MORE, MSG_EOR and MSG_NOSIGNAL. Records
+flushed by either call here would lose all three:
+
+- MSG_EOR: TCP_SKB_CB(skb)->eor is not set, so later data can be
+  collapsed into the skb.
+- MSG_MORE: the corking hint is dropped.
+- MSG_NOSIGNAL: on -EPIPE, sk_stream_error() may send SIGPIPE to
+  current.
+
+The worker below has the same problem. With the default infinite timeout
+it now calls tls_tx_records(sk, MSG_DONTWAIT, false) instead of passing
+-1, which kept rec->tx_flags.
+
+tls_device_write_space() does its background push with MSG_NOSIGNAL
+alongside MSG_DONTWAIT. Would OR-ing MSG_DONTWAIT into rec->tx_flags
+inside tls_tx_records() avoid blocking and still keep these flags?
+
+[ ... ]
+
+> @@ -2441,10 +2450,20 @@ static void tx_work_handler(struct work_struct *work)
+>  		return;
+>  
+>  	if (mutex_trylock(&tls_ctx->tx_lock)) {
+> +		bool retry;
+> +		int flags = -1;
+> +		int ret;
+> +
+>  		lock_sock(sk);
+> -		tls_tx_records(sk, -1);
+> +		if (sock_sndtimeo(sk, false) == MAX_SCHEDULE_TIMEOUT)
+> +			flags = MSG_DONTWAIT;
+> +		ret = tls_tx_records(sk, flags, false);
+
+[Severity: High]
+There is also a race on sk->sk_sndtimeo here. sk_setsockopt() handles
+SO_SNDTIMEO_OLD and SO_SNDTIMEO_NEW before it takes
+sockopt_lock_sock(), and sock_set_timeout() stores the value with
+WRITE_ONCE(). Holding tls_ctx->tx_lock and lock_sock() in the worker
+does not stop another thread from changing it.
+
+This check reads the timeout once. Every tcp_sendmsg_locked() call
+made through tls_push_sg() then reads it again:
+
+net/ipv4/tcp.c:__tcp_sendmsg_locked() {
+    ...
+	timeo = sock_sndtimeo(sk, flags & MSG_DONTWAIT);
+    ...
+}
+
+A second thread can first set a short finite SO_SNDTIMEO. Then flags
+stays -1 here, and the records go out with their saved blocking
+tx_flags. The thread can then set the timeout back to zero, which
+means infinite. If that lands before tcp_sendmsg_locked() reads the
+value, the worker gets timeo == MAX_SCHEDULE_TIMEOUT without
+MSG_DONTWAIT. Any chunk or record in the same tls_tx_records() pass
+can hit this. With the peer window closed, the worker sleeps in
+sk_stream_wait_memory() while holding tx_lock. A later close() then
+waits uninterruptibly in disable_delayed_work_sync(), called from
+tls_sw_cancel_work_tx().
+
+The user controls both threads and can keep toggling across many
+chunks and records, so the race does not look hard to win. This is
+separate from the large finite timeout question. Even an exact
+MAX_SCHEDULE_TIMEOUT check here does not hold for the TCP calls that
+follow.
+
+Could the worker avoid relying on a value it reads only once? For
+example, it could always push with MSG_DONTWAIT added to the saved
+per-record flags.
+
+[Severity: High]
+
+Can an unprivileged user still leave the worker stuck by setting a huge
+finite SO_SNDTIMEO?
+
+sock_set_timeout() only stores MAX_SCHEDULE_TIMEOUT when tv_sec is at
+least MAX_SCHEDULE_TIMEOUT / HZ - 1:
+
+net/core/sock.c:sock_set_timeout() {
+    ...
+	val = MAX_SCHEDULE_TIMEOUT;
+	if ((tv.tv_sec || tv.tv_usec) &&
+	    (tv.tv_sec < (MAX_SCHEDULE_TIMEOUT / HZ - 1)))
+		val = tv.tv_sec * HZ + DIV_ROUND_UP((unsigned long)tv.tv_usec,
+						    USEC_PER_SEC / HZ);
+    ...
+}
+
+With tv_sec = 1e9 (about 31 years), the equality test above fails and
+flags stays -1. The worker then sends each record with its saved
+blocking rec->tx_flags. If the peer keeps its window closed, it sleeps
+in sk_stream_wait_memory() inside tcp_sendmsg_locked() while holding
+tls_ctx->tx_lock.
+
+close() would then wait uninterruptibly for that worker:
+
+tls_sk_proto_close()
+  tls_sw_cancel_work_tx()
+    disable_delayed_work_sync(&ctx->tx_work.work)
+
+tls_sw_release_resources_tx() uses the same equality test. An exiting
+task or a delayed_fput kworker with a large finite timeout therefore
+takes the tls_tx_records(sk, -1, false) branch and blocks there.
+
+The forced handoff only runs once that first flush returns -EAGAIN,
+-EINTR or -ERESTARTSYS. That would not happen within the chosen timeout.
+An exiting task gets no further signals, and a stuck delayed_fput worker
+holds up later delayed fputs. These look like the same hangs the commit
+message says are fixed.
+
+Separately, tls_push_sg() calls tcp_sendmsg_locked() again after any
+partial progress, and each call starts a new full timeout. Could a peer
+that trickles ACKs stretch even a moderate timeout this way?
+
+Would it work better to never block in the worker and exiting contexts,
+or to cap the wait at a kernel-defined limit, instead of checking for
+MAX_SCHEDULE_TIMEOUT?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-tls-close-flush-v4-1-839fc34b4bda%40certik.com
