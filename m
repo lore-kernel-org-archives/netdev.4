@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243479;
-	b=WSYIhzAozL4Ew8M7zu7Eb9VyLS3FHna8G65DY4LaguNWAor8Wb5kGLLKuQATXVE45vky
-	 UeD70ll3b4Vi7X1xtJcBQ6JmZ2lu+44goVwZVfoMYrWBThpxRe6n/eKugj8G5cygIorVF
-	 ombjfttjpf9PryTWHBeRSzz8m8NtRyrbiHZ8xjqBmyZ4+viP/16bP3nBB5UQBrDojtFcX
-	 5xloO55LCcA0x2850m5NO/lcK+KrBIQ13x98aP0IC2vH2WTjJc043XohHitG4+P6Ej9fy
-	 bjIXLDT3xsgI7CCTyhhUVPfqfXcnfZnxJA2sologbMDEQTjmONXJ1HKNx7MI1ivHEAg==
+	t=1797243496;
+	b=Get/Cg0/b0WfL9aV5RqciH9zaKGsDcP2SYdWYSAkLDZ3v830uJLAG1UaXozRcQWbS2pK
+	 J/ZS6edD1qFpTWLeYWiP3x58B7Bgp9n0SBLO5B3sKo31+GVB1hLvH+VY1GYcWOqR30oWC
+	 jIAANAoyIJCaQG3fOOwX0+pP4qgd5Ok3ig7Re2Zwj2Z5g787KOCI1ba7X6YnT9DdQJDC5
+	 3G4OP84qGv6+znymVSzYphpd+Y6tzwGGvXZwAxyP+Qc3sATelmyBoEOV3eEd76o6ZKqOy
+	 fIPTf2eXBDnTm3nQGM9aiKfqnSLTv+Hd758FRfEi1MOmpIRn5BV7L7FqViQTze2gMng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243479;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=VfnXYdsuKRphyuOybfK/ZWX14Hs6tM3H68uB24u59kS5H+qOtJU+BKdq+7j8O0++NCLK
-	 tgC2MHZJMY/5/TiMuPSVD26hupQt/O6kUg/72zBNfoFRdN8wcH/vKde5Qc93g2xdYBFi+
-	 7eqVwHG7LaEhNmzi47pcKFDly1qpNCTgeBmTl+cH58aZE7gRy9Rpk1YINhAxnx23nkENI
-	 nBxwZ+P5XVcCUYwGr0nvme0KTuWeAA9G+TbLd65t77tSlnYlvd1dsxKC53Lsv8dPd7yiJ
-	 prJZBNMu4+dvURT3AwmRX72ieqJwjHQblpPKyEQ0IY+zyuyaVti/5PHdJHleuYy2Omg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=D81MUROCRuypBmxz8Q6k+xx+mELgQDBopD+fKxcqyT8=;
+	b=fOuJdOyuIbWo9mL66iIYiA5nU+wZmgH+RNtMC+eD2aCcAqIKhTY1d4PNs8gCHr3lmTAw
+	 qGymdDsnB6ziaXm+BTUI+vOtsMnUQocWVHsRsRWXd111ps5rvN0L6r6odTKNGaxnuBwT9
+	 Px1QJIP6O24K5oaAAbGX+Sc0rGPMQrNkkKMypfP2cS3EGrWFXC/xvptSZsHLU3KageUFi
+	 uQno86bNCyv015GcwdmQioxL7P9JLIN84Vjc1ntn7NxJiplHQf2ymX2c+xCZyQZFgyQGu
+	 gV/2n97AdlDxYzy0yqz2WS7PzTWroIH4bp5/rrPeHszyK4sK46Usam4rCS19bjjmWxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWED728o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=kEUWmF8r;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F62606A31D;
-	Mon, 14 Dec 2026 10:17:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215AD606A327
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215AD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWED728o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD931F01563;
-	Mon, 14 Dec 2026 10:17:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243478;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IWED728oSwF3bbj9qUhZQkEdqlIr2IfpP0ibzwKMAai6PeAuo5T+vuxxNEhE1N308
-	 DFs/GWIkiuXpxJmLlPY8LwrVnEgFbW6yK5gx5d/7GE0dzhbKGrGJC+zs5jEPEDSrti
-	 f0YZGDEJIMT57CrCz2vpoOqE+cx1jpdk4vKHR3eHnzbHV2hnfW1ZThA6fQucRXNzFt
-	 667fI/L9pefDuJQDvSxLkzgUeHXDl/l5CmYmZl8DnwUnJqQwQgYZ2mxNzv98VHl0ZI
-	 kP3BkLc9ujOmZzr1e8t+mPeRI0z2F3CiKvV7KN/zzZJIZx4zZVxkKJZs82Yk8CyXnt
-	 qwtRFuXGpSx0g==
-From: netdev-bot+sinfo@kernel.org
-To: Jingyi Sun <1045704958@qq.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: avoid 32-bit overflow in cstamp_delta() and
- inet_fill_ifmcaddr()
-Date: Mon, 14 Dec 2026 10:17:57 +0000
-Message-ID: <179724347778.3294.7504969942864693189@kernel.org>
-In-Reply-To: <tencent_2272E0C5D01C5AEC4E9DDC0575392AD48509@qq.com>
-References: <tencent_2272E0C5D01C5AEC4E9DDC0575392AD48509@qq.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=kEUWmF8r
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2411072f8f.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:18:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797243493; x=1797848293; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D81MUROCRuypBmxz8Q6k+xx+mELgQDBopD+fKxcqyT8=;
+        b=kEUWmF8rodK4gGOFfMVX8QlRhYbBfhUHL9tkNj7ZM4rdWXfOv09DVtPjFF2XchCb2l
+         EMG5L0FXYyykUj7FMIzf8iU7wCiwV+wqEZgXCbWbJ7tJt0YJ+6NFtsHaq+fgxrxrODWR
+         0QhwpauH6YqbhfgT2rjeJywXtRZI/sXAdmE1OCtao3tWo+TsgerF2jPACv3Vdi4x5UBd
+         Wf/tHHIwb2Zn3xqRfm+fqxRsJVZvA1JwVHccpcJLQFO9TewY+HXgCjjaSxPc0nv7BX9f
+         daXBb0GcQzK6iLsW0zQ/0exgVFbdlpv91S8jdTcb+DYuSR/djbBTrZFDNIE3DQEUy1s9
+         qBqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797243493; x=1797848293;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D81MUROCRuypBmxz8Q6k+xx+mELgQDBopD+fKxcqyT8=;
+        b=rbmAbWUN40rrH7UnhJfCQPMg/msXz9RattYgSdUZTRqAtNHqjG+8Yel/SGCh/b3IDg
+         aneN8fbgFFf+2cFBlXTDAJ9fRI5NNffTFZxVDJ7Ai7Mshrm2nbwk6GMaECkVusvtyJHB
+         XyHi5smx3wmHhb496BvMhcdj5ENUE4wTwY+Mf6PQCCfAI7VSRIoZ3YQruCgavEaJE2dg
+         DtydE3z6hOh8nH47T5I4cwpgtb7vkKlP8HpKmzI2PKYWoDM0Iy6UarVPWYBJLduuhBT4
+         IO/qgOnTO0wBdtCr8O6en3gryvXp8q7OpRDHRTFthuOockTxicXngGFFso1+i3MYkUr3
+         4w9w==
+X-Forwarded-Encrypted: i=1; AL+hErEbv2DHHrnqivtlQPmzmkdTUtUaA/WdtvkURj5++M5Jswi8/JCEGBQ7fmN/mznbPHC+RDuVs58=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWF4kfwZneXN+Ml83+uJb/8r/q5++ho3H6VukXIJts9652VuV4
+	PeYAgCJ+rhg1dpZuUoxtRFkhnjKsjf5r3aozoMkKNe7QjS+dMgUcEgVplaYQjlLF9g4=
+X-Gm-Gg: AZFdTZfcLHoDA6EhPJqw0C+S+M0sKoxPvRqweTrKWU3p9hQZnsO2gY9Ov9HRmDSZbzb
+	x+x89iXDdA8+jDyWXtd2l0yX/2ZXomUvxXejWOv7PniGJn0z3rLk9k864wFfepwL+GnPqoHAaru
+	7uALO1m7npVqj33wtBNoT/xwIvbgthyQSMNHP1YYlwo2GJiTI5Wt644/MMf5fCeGnuYDN1y2EfB
+	gTqVldRRB6dI+QxQ5P7BcDdw2WB96LdIERdmw/LvMTNUF/h87kxXGEXGGzg8tY1wmQbAqSpAQUb
+	arYqQ4sSTssnI1WWSisT47n7zIZwpxWQ3CLnkrdrb5LqsuvqMOwd3lKeEnuSy+TrJoNZOxfyv1j
+	ceaZpKYrbelmT9AcivRwphXRuKA0W1x8z2SUNpFTAVmUgbLmSpEVh5SWUrOErMhQHUeYVJlwXZE
+	+VyEbn0K2EgN10z2O90xd0XBb1fcGC7OOnYlUVjYFnWpvNK9YvQipK/4krtoQU8JhTaZEaB8E4J
+	GK2SCTWmVe8ucDVfsyQfvzBPYHzcgBQp61x9gz0cUO6h4RSuzu4Jw2M+uFGFzsX3owqC2zAih4c
+	MRFNXNt7919lUq5PzGKVrnjL916eM0dLGz5x32JLXyw49LVNKQYMRDMsdM0=
+X-Received: by 2002:a05:6000:2f86:b0:4c6:e973:cf27 with SMTP id ffacd0b85a97d-4e55a7d9490mr8641607f8f.35.1797243493272;
+        Mon, 14 Dec 2026 02:18:13 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093e1sm8500751f8f.20.2026.12.14.02.18.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:18:12 -0800 (PST)
+Message-ID: <a93fe25a-e455-4a31-af17-cee167cad4a8@blackwall.org>
+Date: Mon, 14 Dec 2026 12:18:11 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +91,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 1/3] net: bridge: mdb: notify switchdev only
+ when a group is joined or left
+Content-Language: en-US, bg
+To: admin@wizle.tech, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
+ <jensemil.schulzostergaard@microchip.com>, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+References: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
+ <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi!
+On 11/12/2026 19:18, Anatoliy Oleinikov via B4 Relay wrote:
+> From: Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> The bridge notifies switchdev of a port group not only when it is created,
+> but also when it changes: on a replace, when an IGMPv3 or MLDv2 report
+> changes its sources or filter mode, when its group timer turns it to
+> INCLUDE and when its (S, G) entry is blocked or unblocked. A host join
+> that is replaced through netlink is notified again too. Each of these
+> reaches the driver as one more addition of the same MAC address and VID,
+> while the deletion comes once.
+> 
+> So the additions and the deletions do not pair up, and nothing can count
+> them. DSA counts the MDB entries of CPU and DSA ports, and an entry added
+> more often than deleted stays there for good. A driver whose multicast
+> entries are keyed by MAC address and VID cannot count either, and when
+> two IP groups share a MAC address on a port, the deletion of one of them
+> removes the port from the entry the other still needs.
+> 
+> The MDB object has only the MAC address and the VID, so the changes do
+> not concern switchdev. Notify it only when the host or a port joins or
+> leaves a group, and send the changes to user space alone, as is already
+> done for the offload flags. A replace does not add the entry again, so
+> keep the offload flags it had: user space gets them with the replace, and
+> an entry whose offload failed stays so until it is added anew.
+> 
+> Suggested-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+> Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+> ---
+>   net/bridge/br_mdb.c       | 35 ++++++++++++++++++++++++++---------
+>   net/bridge/br_multicast.c |  8 ++++----
+>   net/bridge/br_private.h   |  4 ++--
+>   net/bridge/br_switchdev.c |  2 +-
+>   4 files changed, 33 insertions(+), 16 deletions(-)
+> 
+[snip]
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Separating membership notifications from state updates makes sense.
+mlxsw already refcounts per-port memberships by mac/fid so duplicate
+ADDs matter there too.
+Can we keep explicit REPLACE as an offload retry? For example, add a
+permanent MDB entry before adding its VLAN to an mlxsw port.
+mlxsw_sp_port_mdb_add returns success without programming the entry,
+and adding the VLAN doesn't replay it. Today REPLACE after the VLAN
+add installs the entry. With this patch REPLACE only notifies
+userspace. Retrying only entries marked OFFLOAD_FAILED misses this
+case because the first ADD returned success. A retry should reuse the
+existing membership without taking another reference.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Input from other swdev folks would be helpful.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Cheers,
+  Nik
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
