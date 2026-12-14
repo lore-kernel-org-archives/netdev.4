@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253406;
-	b=ivLsAmf3Bnpzun++G0SqsyaalZbH2oZXWOYH4DAmcxHGxPogDY5y5nDDP4r9rKXXzjea
-	 pSQwkiewuPr4g0748womwFw7tMLV6lv/1hQ6wshLzMK8g2wCJv48Zm7JJpC2MP5y5nlwF
-	 McFbSB1Eja28I0K2NK4CMiejnyOcSB/vWn5Z4VDjvSR0N4+X/AZ69c3crF0EDSmsiOulJ
-	 dWYvR9cpa+EjstwVriMzWGos2hA8RitA/vrEisPk+JiKMQeGP4W3fADmDwjwDUj4mhqPc
-	 gwe5p/YVPdLawNVcWmdxV1dmQ9S1neV2Mp9M3kKU+SRsh0X6r9n2fUk4HkqbPGtNb1w==
+	t=1797253509;
+	b=ATV09q5ax8w3ncLUm2jBGXsI8jbL39pDvsxVBHNsateRLd7xb1qqtq3z7xCUaAmTPKkV
+	 uz3atqo52pdgApE9zBZ/UzSwEvUp+OsMYivRMMNA7Ur0sput/TzyB+4vQGtcwAvoO/Bxt
+	 Nb4l38ZmVnASGdPEGTT5UbPt81sUuEI0NmwZVutjfRMvF3CitOCGlSNCXEIVZg0dlQk0/
+	 9mDDb+9+VKV9fRoNBgPJPgaZ/YoYMhQbWyzu0h+NEXSLjKbRs8P9vvzUMiATLgiAan9L4
+	 kiF309+amlsHGW+iRDIJK8MhbUmb4TVYkSbWBPV6yhMVXESTNXKbFDqoCQuqdCdadPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253406;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:CC:From:To:
-	 Subject:X-Mailer:References:In-Reply-To;
-	bh=7mxPhhWoAKod0eXnj9UCMiv0M8JnGJ+JOujR2PyYaco=;
-	b=S1981a8ugUJghTLjINfPYXje1D04zLkC4VtdhY/vCgdK3tfmwfSixBSxRg6KzsjZNNi0
-	 b8kiD6+rsPBMdwGfhY5BCaxi7Ywl3WiipFUfjTNHIoV/SACg2J86PD0Ne9gwXbdfhOSDZ
-	 bMZ6jVJCXknFZgjR7odhPtTWcjop8I6iTddwGhBfERKEhiVvoW9gz/PMIGF8CFxlKZSFR
-	 1EuV1CLaBJD8myo4n7HB6prSAtFTJ2J/Ssnl03eYQACI1RblG2OlqVH+h+zR7qCYA/zJ9
-	 ZjgtpXUmHwQTEOoxfJUC1kaD+L5kfpXobwiQg0liTHf81ekkdU3wThyiJMkeKS+a9BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253509;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=um4eO0AABTIQ7qw4uE+hFXgvvzYC8eCljCtdjGgfd0Q=;
+	b=rqa0FIE/v/jnZ+Y/xDmpE2ZaZXJ4iRZDAe0LF+Hs2t6jrsExmSK7W+x3RNq+cdhqAoZ8
+	 VJzj9IqtLTtOnT5a8AFnv3aGPQJIwsyvc6Wx4roPI6iLIm7TGdAZE5rUSCbyTSveZgN8M
+	 H3ZM4C/GfW0MMCadwshZo4CISOh5UDwSe34TRtm9q8ynQVcn+EZr0y8Ba4Sjl4fXhuRHL
+	 wMPdKwWZaxFfBX2ZOa/uFyADZUKn3TsF2coq9fRIgEc1VZW+TF2+5FNgxISLA8l405Dg1
+	 CaZqsAjheKaZMsrISuSSxnUwHUnzRDcvAbUmP/6BkHAlzAsH/OL9aG+4GPPWug1qIhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=MRWKHvY7;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtdfRJUz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDA6606A32E
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDA6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A4D606A31D;
+	Mon, 14 Dec 2026 13:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=MRWKHvY7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797253406; x=1828789406;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   cc:from:to:subject:references:in-reply-to;
-  bh=3+e61I/9Kdvo23NG5S0bZILw6qft4I2JFjcP+is2ccQ=;
-  b=MRWKHvY7cd1pebqsGVsfnufhxJnC07ZLoGfh2+DciUrkfwvKvK6Ghfi9
-   OzofJ1Vu95tY+DbFtW4NHmztK9y+bkSNWEsII98gi/c+nVv3oLCCKmQ+s
-   XMseQkm+ttCyIvv5rXR07hY/DH1tyqt3dJ5DFxT4P6swQgt/TgbRWF3gv
-   u0VACqc45AtudCro5fa7cqt5unHXFgTc3PYFPBChoCttoIsPyrGqUEy+U
-   1bVFgIpZjF9VnccMchp90jmYIVG8udlY8wWo4O5EgxhW6n76MW6QqbxCJ
-   byRzy2HalFVqP8L8H9L6GO4e9J+tcZ70BoAh+oaBqym7nOy6rjm8GP9r3
-   A==;
-X-CSE-ConnectionGUID: JKeKF8y3SLWUX+qU8c666g==
-X-CSE-MsgGUID: kjGI46TgTQCNzLbdns99ow==
-X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
-   d="scan'208";a="78873278"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 06:03:19 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 14 Dec 2026 06:03:18 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
- (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 14 Dec 2026 06:03:18 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtdfRJUz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566FD1F00936;
+	Mon, 14 Dec 2026 13:05:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797253509;
+	bh=um4eO0AABTIQ7qw4uE+hFXgvvzYC8eCljCtdjGgfd0Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TtdfRJUz92sIte+6r1MMUL43wkjSQKYMdgb6TO2PIgXN3WaONhqjI4B6IwgMenCHE
+	 pk9CYso3Gc/KROPvt1AoR/gz9r3LvYment4dMdD9Y03QefcOH0qGDCw3TWDIGhlsUY
+	 2bcfObHI+uesZqbPA64pwfjyvdH4dxJ6OSdyvr5YLyzc3MqZ/okFCvlkrsQOipveLw
+	 mwIp39wcnhKyXb08nFCwA+nrPh2powlk+NBgxADdjxHz5W4lgVjPbwUjSNRv9Q4/GA
+	 kH1qdKBEbBVVFVc5tVW05pLeV+FLgclyhSuxDhCwC/blYWr9HSAuQ2vXE5UEaagqlg
+	 zaxgqYZKGF8kg==
+Subject: Re: [PATCH net] octeontx2-vf: init QoS state before register_netdev
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
+ sbhatta@marvell.com, bbhushan2@marvell.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hkelam@marvell.com, naveenm@marvell.com,
+ stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 13:05:07 +0000
+Message-ID: <179725350788.3136.8889139334995591718@kernel.org>
+In-Reply-To: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,143 +64,168 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 14 Dec 2026 14:03:17 +0100
-Message-ID: <DNKH5OI56JDW.DK124I73VOBG@microchip.com>
-CC: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
-	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Horatiu Vultur
-	<horatiu.vultur@microchip.com>, <linux-arm-kernel@lists.infradead.org>,
-	<netdev@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: Matthieu Baerts <matttbe@kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Subject: Re: [PATCH net-next v2 03/10] net: microchip: vcap: index rule ids
- with an xarray
-X-Mailer: aerc 0.21.0
-References: <20261210-sparx5-l3-fib-tracking-v2-0-a267d9b3606a@microchip.com> <20261210-sparx5-l3-fib-tracking-v2-3-a267d9b3606a@microchip.com> <6bccea72-6f2e-4f98-a495-b73ca804775a@kernel.org>
-In-Reply-To: <6bccea72-6f2e-4f98-a495-b73ca804775a@kernel.org>
 
-On Fri Dec 11, 2026 at 11:21 AM CET, Matthieu Baerts wrote:
-> Hi Jens,
->
-> On 10/12/2026 15:00, Jens Emil Schulz =C3=98stergaard wrote:
->> vcap_alloc_rule() picks a rule id by probing ids from 1 and walking the
->> rule lists of every VCAP instance for each probe, so one allocation is
->> quadratic in the number of installed rules. Every lookup by id walks the
->> same lists.
->>=20
->> The id is picked in one vcap lock section and the rule is put on its lis=
-t
->> in another, in vcap_add_rule(). Only listed rules are checked, so two
->> allocations in between get the same id. All current callers hold RTNL, s=
-o
->> this does not happen today. The sparx5 LPM rules that follow are
->> allocated from a workqueue without RTNL.
->>=20
->> Keep the rule ids in an xarray in struct vcap_control. vcap_alloc_rule()
->> reserves the id with xa_alloc(), or xa_insert() for an id given by the
->> caller, and the slot holds the caller's rule as a tagged pointer.
->> vcap_insert_rule() stores the installed copy in the slot, and lookups
->> skip tagged entries, so they only find installed rules. The API copies
->> rules, so the caller's rule, the installed copy and decoded copies share
->> an id. vcap_free_rule() releases the slot with xa_cmpxchg(), only when i=
-t
->> frees the rule that the slot holds.
->>=20
->> xa_alloc() returns the lowest free id, so the assigned ids are unchanged=
-.
->> They are capped at INT_MAX, as vcap_lookup_rule_by_cookie() returns an i=
-d
->> as an int. An id given by the caller that is in use now fails with
->> -EEXIST instead of -EINVAL.
->>=20
->> Add a kunit test of the id lifecycle.
->
-> (...)
->
->> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c b/driv=
-ers/net/ethernet/microchip/vcap/vcap_api_kunit.c
->> index 675289001a00..4e833577ddee 100644
->> --- a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
->> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
->> @@ -234,6 +234,7 @@ static void vcap_test_api_init(struct vcap_admin *ad=
-min)
->>  	/* Initialize the shared objects */
->>  	INIT_LIST_HEAD(&test_vctrl.list);
->>  	mutex_init(&test_vctrl.lock);
->> +	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
->>  	INIT_LIST_HEAD(&admin->list);
->>  	INIT_LIST_HEAD(&admin->rules);
->>  	INIT_LIST_HEAD(&admin->enabled);
->> @@ -1690,6 +1691,64 @@ static void vcap_api_rule_insert_reverse_order_te=
-st(struct kunit *test)
->>  	vcap_del_rule(&test_vctrl, &test_netdev, 200);
->>  }
->> =20
->> +static void vcap_api_rule_id_test(struct kunit *test)
->> +{
->> +	static u32 keydata[32] =3D {};
->> +	static u32 mskdata[32] =3D {};
->> +	static u32 actdata[32] =3D {};
->> +
->> +	struct vcap_admin admin =3D {
->> +		.vtype =3D VCAP_TYPE_IS0,
->> +		.first_cid =3D 10000,
->> +		.last_cid =3D 19999,
->> +		.lookups =3D 4,
->> +		.last_valid_addr =3D 3071,
->> +		.first_valid_addr =3D 0,
->> +		.last_used_addr =3D 3072,
->> +		.cache =3D {
->> +			.keystream =3D keydata,
->> +			.maskstream =3D mskdata,
->> +			.actionstream =3D actdata,
->> +		},
->> +	};
->> +	struct vcap_rule *rule, *copy;
->> +
->> +	vcap_test_api_init(&admin);
->> +
->> +	rule =3D vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_Q=
-OS,
->> +			       10, 100);
->> +	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
->> +	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
->> +	KUNIT_EXPECT_EQ(test, -ENOENT,
->> +			PTR_ERR(vcap_get_rule(&test_vctrl, 100)));
->> +	KUNIT_EXPECT_EQ(test, -EEXIST,
->> +			PTR_ERR(vcap_alloc_rule(&test_vctrl, &test_netdev,
->> +						10000, VCAP_USER_QOS, 10,
->> +						100)));
->
-> Coccicheck is complaining about the PTR_ERR comparisons:
->
->   drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c:1723:3-10: WARNING=
-: Consider using %pe to print PTR_ERR()
->   drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c:1725:3-10: WARNING=
-: Consider using %pe to print PTR_ERR()
->
-> https://netdev-ctrl.bots.linux.dev/build/cocci/results/948949/
->
-> Is it possible to avoid that (using a temp variable?), please?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Yes, in v3 the result of PTR_ERR() goes to a local variable
-first, and KUNIT_EXPECT_EQ() compares that. ptr_err_to_pe.cocci reports
-nothing for the series after the change.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
->
-> I think it would be cleaner than adding exceptions just for that.
->
-> pw-bot: cr
->
-> Cheers,
-> Matt
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Emil
+- [High] The fix is incomplete.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same
+  'netdev published before private state is ready' ordering remains in…
+
+--
+
+octeontx2-vf: init QoS state before register_netdev
+
+This patch moves otx2_qos_init() ahead of register_netdev() in
+otx2vf_probe(). The QoS list head, the mutex and tc_tx_queues are then set
+up before the VF netdev becomes visible. It addresses a NULL list head
+write in otx2_qos_alloc_root() that TC HTB offload can reach.
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+> index abc1a3974930a..1c2f0d397883f 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+> @@ -740,6 +740,8 @@ static int otx2vf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>  	if (err)
+>  		goto err_ipsec_clean;
+>  
+> +	otx2_qos_init(vf, qos_txqs);
+> +
+
+[Severity: High]
+Does otx2_probe() in otx2_pf.c need the same change? It has the same
+ordering, which came in with the same Fixes: commit:
+
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:otx2_probe() {
+    ...
+	err = register_netdev(netdev);
+	...
+	err = otx2_wq_init(pf);
+	...
+	err = otx2_init_tc(pf);
+	...
+	err = otx2_register_dl(pf);
+	...
+	err = otx2_sriov_vfcfg_init(pf);
+	...
+	otx2_cgx_config_linkevents(pf, true);
+	...
+#ifdef CONFIG_DCB
+	err = otx2_dcbnl_set_ops(netdev);
+	...
+#endif
+
+	otx2_qos_init(pf, qos_txqs);
+
+	return 0;
+    ...
+}
+
+Several of the steps in between sleep on AF mailbox round trips. That
+makes the window on the PF wider than the VF window fixed here.
+
+The PF uses the same .ndo_setup_tc = otx2_setup_tc. A TC_HTB_CREATE in
+that window would go:
+
+otx2_setup_tc()
+  otx2_setup_tc_htb()
+    otx2_qos_root_add()
+      otx2_qos_alloc_root()
+        list_add_tail(&node->list, &pfvf->qos.qos_tree);
+
+Here qos_tree is still a zeroed head, so this is the same crash the commit
+message describes.
+
+The late call has other effects on the PF too. otx2_qos_init() runs
+INIT_LIST_HEAD() and mutex_init() with no lock held. Could it wipe a
+qos_tree that already holds nodes, or re-initialize qos_lock while an HTB
+path is using it?
+
+The PF could also be opened in that window, for example by udev or
+NetworkManager. In that case otx2_alloc_queue_mem() sizes qset->sq from
+otx2_get_total_tx_queues() while tc_tx_queues is still 0.
+otx2_config_nix() programs the NIX LF SQ/CQ counts from the same value.
+
+Later, otx2_qos_init() raises tc_tx_queues on the live device. After that,
+the loops in otx2_q_intr_handler() and otx2_free_hw_resources() run to the
+larger count:
+
+otx2_free_hw_resources() {
+    ...
+	for (qidx = 0; qidx < otx2_get_total_tx_queues(pf); qidx++) {
+		sq = &qset->sq[qidx];
+		/* sq->sqe is not initialized for unused QoS queues */
+		if (sq->sqe) {
+			qmem_free(pf->dev, sq->sqe);
+    ...
+}
+
+Would this read past the end of the qset->sq allocation and pass an
+arbitrary pointer to qmem_free()?
+
+The same applies to otx2_qos_get_qid(). It hands out qidx values bounded
+by the new tc_tx_queues. otx2_qos_sq_aux_init() and
+otx2_qos_sq_free_sqbs() then use them to index
+qset->sq[non_qos_queues + qidx].
+
+Since this is tagged for stable, should otx2_probe() also move
+otx2_qos_init() ahead of register_netdev()?
+
+>  	err = register_netdev(netdev);
+>  	if (err) {
+>  		dev_err(dev, "Failed to register netdevice\n");
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the same ordering problem
+remains for vf->flow_cfg in otx2vf_probe(). register_netdev() still runs
+before otx2vf_mcam_flow_init() and otx2_init_tc(), and probe does not hold
+RTNL at that point. Nothing else in otx2_vf.c sets vf->flow_cfg.
+
+Inside otx2vf_mcam_flow_init(), the steps run in this order:
+
+- pfvf->flow_cfg is assigned right after devm_kzalloc.
+- A sleeping GFP_KERNEL devm_kcalloc() follows.
+- Only then does INIT_LIST_HEAD(&flow_cfg->flow_list_tc) run.
+
+So a concurrent tc caller could see either NULL or a flow_cfg whose list
+heads are still zeroed.
+
+otx2_tc_del_flow() uses flow_cfg without any check:
+
+otx2_tc_del_flow() {
+	struct otx2_flow_config *flow_cfg = nic->flow_cfg;
+	...
+	flow_node = otx2_tc_get_entry_by_cookie(flow_cfg, tc_flow_cmd->cookie);
+    ...
+}
+
+otx2_tc_get_entry_by_cookie() then walks:
+
+	list_for_each_entry(tmp, &flow_cfg->flow_list_tc, list) {
+
+Unlike otx2_tc_add_flow(), otx2_tc_del_flow() does not test
+OTX2_FLAG_TC_FLOWER_SUPPORT.
+
+Assume hw-tc-offload is enabled and a clsact qdisc is bound. If a flower
+filter is added with skip_sw, the add fails in otx2_tc_add_flow() and
+fl_hw_replace_filter() calls fl_hw_destroy_filter() right away. Without
+skip_sw, __fl_delete() calls fl_hw_destroy_filter() when the filter is
+deleted. Either way, FLOW_CLS_DESTROY reaches otx2_tc_del_flow().
+
+If that happens before otx2vf_mcam_flow_init() has finished, can it oops
+in otx2_tc_get_entry_by_cookie() with RTNL held?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210124849.969554-1-yuanfuxie%40stu.pku.edu.cn
