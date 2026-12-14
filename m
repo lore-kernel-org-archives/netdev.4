@@ -1,61 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244989;
-	b=nL7k2su7fLWpjg0Nmrg/oeVb4vbHby3Lkj4WqbpRXbieZdEHWLSBj2bmv0rXbeLRUHVw
-	 nCZZ+uZ7RatMUvExkPlgqewJ4Hy9/evji0S/eGAVOmUuwhNwgaRsEtOGwb2tZGtbZVuIj
-	 d6u3UdXfDZDSrUjuWIx+y8PXIADD8emDUlwyziVcopeBCd5jNUHZ5E5fG0zPklKK02/b4
-	 rWUOgY0RzJAZikB7S1X/wIFeBljA8kmggUDx4H9Ciw11u2+h5djCSYGvf9x3sB7uJckiU
-	 3CQGWscoKSZxQEdJ5lscJ0/Hx+ymgWyC/F/9y695Z2nZDLwZsubIQqH68F5v2gpfrjg==
+	t=1797245131;
+	b=laAsZU8K0ceaeDMcOzhJfdSycNEjpwfsvt2PNqEISCGCquXBwdM3obsWmA7w6J5HcfP2
+	 4bYWGc7D7Ouaqmo7jqgxa8hRFATenaIT3cToWqkmjFZkBjKJTwAcgKElxXJ98wzH/T8mD
+	 O7RtsbCw51Vfh51Cx5Aesp5/xg1UbyXX9VVfh6UNQm6XHAZlXHdLdbD4K/siuHEGDuYSs
+	 ygP9cywri98HkZ/nPW42qoX3VbVisAvmy7jrLLwT2lBCoN23fa4M22vCEPXsK9k9gTdyO
+	 /pX73Ha+t2h4IfcWM1iSnIsIkCBlc5QFqb93lStsRdHtGfC9DoucXPsAy9rSMsqgIGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244989;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=AL6lwcog1Zkq9nB9/AHR9jGF+9uSKHrbYrElm77s/qA=;
-	b=U7sMS0CEFs7XA4ADxssEJTfQtP/I8DGINM26hsTOn7wMM1b3//FZPYNOSpLyTTgwufNV
-	 mNz5KtHW4vIRarT8GY+yDhQkM2DX6rV2TjdC7On/4Fmx3gkDdewzWp0lJzZD8sZxULpyj
-	 USExSgZTWz1eyjgJwIwshxjciwv4KHZq9bBtrWAGd6SrcOS5eNLW1lZfrr9Rqz32SEK1b
-	 hxbDBafpASORJA7VEtVt3sXYtcH0k6PqEdKhmVPbIAIx6QxbMtKm3PxX/b0cn8/R82IPV
-	 CasSt9SsWekoFVlTMCHePVIs+tGoGPvGbz7tXKPZYHDWk4wKdLJ42vY0U5WfxtbjJcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245131;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9baOmR+hj5poiVxYqIlwutRh1fDJ+GzhIcOPwtyRvmw=;
+	b=c9/1ZUEwhGrm3VS8Og3/NAMX/kspn7z8Ina17kAjN9a1Nn5IVgtywp4nfXM8GJFzt6TK
+	 ychu99VGxexWaGOem0NB5f9kLDX6KaSa5Qkjon02OgIyZzwDpfTItyGhwDu+1rBtppZbs
+	 b7pxNN6gmuvT3bU7APzvwu63D3MgSLO8gpoRVajmpEKhGOqurE46vPWjlXV0iZt/oc+N+
+	 rzmQ5SspnzUN7LTeqcZhPSHqcG+cKSNm5cenNfnN1T564BaI1fQiyqOt9ojCGJiKddEYm
+	 pn7zCoefP6JfM0RxDHTElQ7/YhisN+CfUY5ktadmo4K1I4ZeAL52x8P3pO5IyYX/HEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.170
-Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com [115.124.28.170])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TjAr444C;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KN6deTBO;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C57606A32F;
-	Mon, 14 Dec 2026 10:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C57606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0671292|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0134643-0.000115836-0.98642;FP=16767207868511903474|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kNYxG2G_1797244974;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kNYxG2G_1797244974 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 18:42:59 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com
-Subject: [PATCH net-next v30 0/3] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
-Date: Mon, 14 Dec 2026 18:42:51 +0800
-Message-Id: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F235606A686
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:45:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F235606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TjAr444C;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KN6deTBO
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAhGru3849154
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:45:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9baOmR+hj5poiVxYqIlwutRh1fDJ+GzhIcOPwtyRvmw=; b=TjAr444CsU7H++NB
+	tNX3I5Z9ecM4NJQE17gYhuBkFx7Kh60c3etBXTa0mf/190DhogsdxxGEeAW/8K3G
+	3ZLumcKU+Z2ZkvD1Q6AXZ1+a+AqEmh/30jtsACGN1HMj5IFF19wG9EsEn3WQDrzN
+	E9sJu+z+zb9x6PuK/F2JyaQBdnR8ZnH1gEQxbqG1XPNL8rqdqjyoBeNdjo3OUrll
+	H9vwaAJRjyK9RKOoFLdt+CDzCNxtRd5qbFR59ySBuWlHipR3JykX4J9tihme9Jbz
+	yDbHhnlrMpH0wYpug7CTGQR0Bgo0bWwR9m8z0w1gQOzww6qJq+XNaau7W+0Pf7TM
+	zqx/VA==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcg3kd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:45:29 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdaf2073b0cso1703810a12.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:45:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797245128; x=1797849928; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9baOmR+hj5poiVxYqIlwutRh1fDJ+GzhIcOPwtyRvmw=;
+        b=KN6deTBOUSGvKDXW1P3hK59vJwhi87dSsm3zdgMEoQda121lIQjRKXX+lXUHd1HU3J
+         e2zZUn2cO1plj76SCD9nZWubXzEZ1mmK4ffSSJcEV8OVDncuaKacYOQFnpSfoLz44oQX
+         MoksMajsR3h8eE7nq4HjqaDW0K1CTs+v3bob/v+ffeBpHx3C7Ub/shc+zNKnLyGVjfv+
+         WNmamYpKV++2OyyQdTRBzOosVw/6e5Egv7Yr8D47iQ5RFvqRa+ppLVwBFrY4JisNAsQv
+         3Si6e/IUP4i0hYiOgIBphLjOhdqufnSfoPSgaUS2gB4ptIXcQy2WATsu/Bb/J0tkj/xy
+         ZaFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797245128; x=1797849928;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9baOmR+hj5poiVxYqIlwutRh1fDJ+GzhIcOPwtyRvmw=;
+        b=RqQY6XCArrmhqtC99x33gY8Srk4tTwnaJbmYN2wl0WozYNyYyxlX575h/IEWnmcG+S
+         6IxMyOlM9Nbtk3QNnb2mCeETKELokWQ8LA9HSTgrtGSNkqIO2/6DGtWiUuYuUk0hE4LY
+         yW5OLL2/pjgeHX2W3NHo6KBWzTTyPWQKqqWhbnvZQbUY1drPBQIZJqsvgE5wFHnb3ewm
+         dTlGz5W/omEzdaRzRul1GPMUMro+bio6tk5R/wbzEsrymZ7Qk7M657b04oPlxzrlt08g
+         uZVZKMERHzH2iLeC+Vt8KvwV1DUpIa54nT4R0IknW/wzlc8ALCB8pz9xm7qVA0pZ92Ki
+         ouBQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1lTPLcRU1/aKLPJ85RsDbukabNJEgO2u1TMJ5CnygezDqZc/CybJ5KCwA48OER7BAnM55zxk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0sOdfR1cFw1m804IIampyMw+/2aFXOfSbzLu2hvWeTFj7Jyd6
+	70vw/YuvBx/XiuIq0cMrwtsdXTZHvskG6oHmal8H2LsTwoeuiacPoEyYrQAPzpejOyDiSK96j2e
+	CERD1ftcHfjFRbMc8zzpglW15nMzD650wPIROFiKh4PNizdzuF61zgxh/od8=
+X-Gm-Gg: AZFdTZcKSyiUJK2z+9tTCo3ELtdLCRM/IcqD7C6pdilxApIIUUY99YHFDA21ZGTASNI
+	PG7RS0RIS633Ceh8WTtqZeQ7uvsFLFOxNk9jjCo/w4obefCgtD1kxiRI4jKkFIpNnHaNBycSDDB
+	y8m6GUpwuYQ62CYUASQPzc99Mk+3i94rV0sAg4+D0IC1qMeAE7Dy7L1WgbJjejXKnVDVBt7unhM
+	TIqNx5kucw/LS4cfCNhysVeFoYOW+tDFyRDMahiR9kVblWroUoesR+K6QJlt+ypA34hhBK7h9ER
+	4ShMCmzFqVzzdCXKGCKt86HSoc2d9O79hMTiUFvEj/THvHHpXHolL63H53osWS2D0noTsTTBtTj
+	DAODN3IczfVAGqnZ6I9AJC71KeOyA/awgIcw8IAI5f4V6+4HZjVg1YJ6NIKFY1VnzOaYNimz/3q
+	VcZqy+GA==
+X-Received: by 2002:a05:6a00:278d:b0:8c0:7517:b9de with SMTP id d2e1a72fcca58-8e9ea7c256fmr3795198b3a.32.1797245128412;
+        Mon, 14 Dec 2026 02:45:28 -0800 (PST)
+X-Received: by 2002:a05:6a00:278d:b0:8c0:7517:b9de with SMTP id d2e1a72fcca58-8e9ea7c256fmr3795176b3a.32.1797245127861;
+        Mon, 14 Dec 2026 02:45:27 -0800 (PST)
+Received: from [10.218.31.237] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4535e033sm3317074b3a.39.2026.12.14.02.45.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:45:27 -0800 (PST)
+Message-ID: <c8ad80c6-e1c6-400c-b75a-20090d60aa4d@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 16:15:21 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,198 +116,240 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
+ supported by the modem
+To: netdev-bot+sashiko@kernel.org
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, stephan@gerhold.net,
+        loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
+        johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+        netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+        deepak.singh@oss.qualcomm.com
+References: <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
+ <179640397025.3146.150033065893799132@kernel.org>
+Content-Language: en-US
+From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+In-Reply-To: <179640397025.3146.150033065893799132@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-
-This patchset mainly implements the phy8824 driver. The phy8824 is
-an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
-The driver mainly covers two application scenarios:
- 1. external PHY8824
- 2. PHY8824 embedded in a switch.
-The patchset mainly consists of three parts:
- 1. the DTS for the phy8824
- 2. a generic template testmode configuration api.
- 3. the phy8824 functional functions.
-
-changes in v30
-1) Modify the dts reg validity check in patch1.
-2) Add pma testmode4 dual selection in patch2.
-3) Move the share register to the yt8824_config_utp_top_ext_init_paged
-   interface to avoid repeated configuration in patch3.
-4) Modify the code comments to keep them consistent with the code.
-
-changes in v29
-1) Add allOf/if-then constraints to the binding so reg is validated against
-   motorcomm,package-mode, instead of only being described in prose.
-2) Optimize the commit message for patch1.
-3) Remove GENMASK() in uapi/linux/mdio.h and replace it with plain hex.
-4) Rename genphy_c45_template_testmode() to genphy_c45_pma_test_mode().
-5) Modify the PHY8824 register layout.
-6) Add utp_shared_initialized to track whether the UTP shared register
-   initialization has completed.
-7) Add package_validated to indicate whether package initialization has
-   actually completed.
-
-changes in v28:
-1) Rebase.
-
-changes in v27:
-1) Remove unuse macros and "," after yt8824_read_page() and
-   yt8824_write_page().
-2) Modify the function description for yt8824_restore_working_status()
-   and yt8824_config_init().
-3) Add UTP power up operation after init success in yt8824_config_init().
-4) Set sds_initialized to 1 in resume.
-
-changes in v26:
-1) Rebase
-
-changes in v25:
-1) Correct the naming of some register name macro definitions used for
-phy8824 initialization to follow the conventional naming style.
-
-No functional change.
-
-changes in v24:
-1) Fix the typo during sds init.
-2) Add priv->sds_initialized to indicate whether the SDS extended
-registers shared by the four channels have been initialized.
-
-changes in v23:
-1) Remove meaningless comments in driver.
-2) Using #define to replace magic numbers during PHY8824 init.
-
-changes in v22:
-1) Using motorcomm,package-mode to replace phy-mode in DTS.
-2) The corresponding parsing has also been updated, using
-   "motorcomm,package-mode".
-
-changes in v21:
-patch 1: 1) Add maintainer for motorcomm,yt8824.yaml.
-    2) Using 10g-qxgmii instead of usxgmii.
-patch 3: 1) Change the usxgmii space to serdes space.
-         2) Add lock operation during phy-package init in probe()
-         3) Add check for whether auto-negotiation is enabled
-         when updating the link status in read_status().
-
-changes in v20:
-patch 1: Add phy-mode description in properties in motorcomm,yt8824.yaml
-
-changes in v19:
-patch 2: Replace the int type with the u16 type for test_mode.
-patch 3: 1) Merge yt8824_utp_normal_test_mode_paged() and
-         yt8824_utp_invalid_test_mode_paged() into 
-         yt8824_utp_set_template_test_mode().
-  2) Add a fatal error return when phy-mode is missing in
-         the DTS.
-
-changes in v18:
-1. Split the template_testmode() into a small patch 
-   and optimize the implementation.
-2. Optimize the definition and initialization of 
-   interface_mode by adopting the existing approach.
-
-changes in v17:
-patch 1: Remove redundant description.
-         Use phy-mode instead of motorcomm,interface to describe the
-         interface.
-         Add the required checks.
-patch 2: Use phy-mode to get interface mode.
-         Need return after init configuration is done to avoid falling
-         into the error path.
-
-changes in v16:
-1. Add DTS documentation.
-2. Fix redundant initialization.
-
-changes in v14:
-1. Refactor the error return path to preserve and return the initial error,
-   rather than letting later errors mask it.
-
-changes in v13:
-1. Fix the lock release issue on the error path to prevent potential
-   deadlock or resource leak.
-2. Add a func yt8824_restore_defaults() to restore configuration on
-   the error path,ensuring the hardware/device is left in a known
-   good state upon failure.
-
-changes in v12:
-1. Refactor the yt8824_read_status() function to ensure proper state
-   synchronization between hardware registers and the phy_device structure.
-
-changes in v11:
-1. Clean build_clang warning.
-
-changes in v10:
-1. Within the interface that swaps to the USXGMII reg space,the lock
-   include shared_lock and mdio mutex must remain held throughout 
-   the entire operation and should only be released after all steps
-   have completed.
-2. Improve the template interface in phy-c45.c
-3. Fix the handling of some failure paths.
-
-changes in v9:
-1. Add shared_lock mutex prevents UTPs from interfering with each other 
-   due to swapping reg space.
-
-change in v8:
-1. Clean up format warning.
-2. Fix exception handling code logic based on Sashiko/Gemini.
-3. Remove interrupt/handle function
-
-changes in v7:
-1. Refactor the using of mdio lock
-  In all cases of swapping to the USXGMII side interface, lock the MDIO bus
-  at the beginning, switch to the UTP address space after the operation is
-  completed, and then release the lock.The purpose of doing this is to
-  ensure that it will not affect other UTPs operating in the UTP address
-  space.
-2. Rename YT8824_RSSR_FIBER_SPACE to YT8824_RSSR_USXGMII_SPACE.
-
-changes in v6:
-1. Add  test mode helper in phy-c45.c
-2. Refactor the using of swapping paged for utp and fiber
-
-changes in v5:
-1. Fix diffs issue which caused by unexpected whitespace.
-2. Fix "exceeding 80 columns" warning.
-
-changes in v4:
-1. Remove motorcomm,yt8xxx.yaml, will update in other patch thread
-2. Fix locking issue. Since every interface requires switching of space, 
-   the bus is already locked during the space switching process in
-   phy_select_page(), other operations within the interface cannot 
-   be locked again before unlock in phy_restore_page().
-3. Fix warning log identified during the inspection process using
-   checkpatch.pl.
-4. Fix the way of using common api in phy_package.c
+X-Proofpoint-GUID: EZ0bRs2xFhFPuD7aQjBtGyeRuWxhx4Xa
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfX2DdvzLlkYjTX
+ xyORJoddW0mGRLUYrB+JWgFrXNU3stcRmpsGEusfDqf7hKyiGeu3SN8nQbTDTx/F3g7lAFUfJlw
+ mQx3uR1usjx5yA5bke3SanzqSnNe8zraYjf0/zBomOeRvX+NHR3TPvrWC4nL2tL+o96GqCuNJUj
+ n1a6jlGNI8Q81/vkG3M9HYHaIhDASdiH270SMuQsf3Km60vsIDGRegqNWbTIh2mdfvbF7vWxj0o
+ n6VOrw2XqDOJ6Sizygt1T1ySFsAVgkbYUeuGn3Cs2QuETetCxMYzJdgq6HxbXssGnDbSlzE0IIq
+ /8MiHg8ff54os5ZUtlR0vytLfV02LIIN8dQSo+iAGYeU59jjON/FWWeAtcWyUY7X+T1z4lGUekR
+ TczwFP2+AGtcIbHAXRXAms8bLGXWF06KYCbleV4UUmW2OXiG//UihUPTxko59e12cyoAZNw0qQ3
+ ya+Ky9fZaJ3iXVOo8zA==
+X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b1fc8c9 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=yuXVkNpv1A1MB4xvHWkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-ORIG-GUID: EZ0bRs2xFhFPuD7aQjBtGyeRuWxhx4Xa
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MiBTYWx0ZWRfXw+DjkNUOhNmr
+ acB2Mk1rHaBR37Qrg6aYw6eQ6nTnHs63MsTBPkZdxTbccW+7lPbhFR1d+gLTE5fqV2oHfeenRM7
+ c3d1ujo+FyUI64Le5v3oKjtps9yoZdY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
+ priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140042
 
 
-changes in v3:
-1. Using common apis defined in phy_package.c to handle shared top
-extend register space.
-2. Add dts demo in motorcomm,yt8xxx.yaml.
-3. Fix unnecessary redundant judgments.
-4. Fix BMCR registers operation using magic number.
-5. Rename function based on its approximate functionality.
+On 04-12-2026 10:36 pm, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 · High: 0 · Medium: 2 · Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] In drivers/net/wwan/qcom_bam_dmux.c, the patch turns on QMAP
+>    for every channel whose remote OPEN has signal bit 1 set.
+> - [Medium] The QMAP enable bit only reaches the modem in the host OPEN
+>    sent by bam_dmux_netdev_open(), the only caller of…
+> - [Low] The patch tracks QMAP per channel (dmux->remote_qmap), but
+>    bam_dmux_cmd_data() (drivers/net/wwan/qcom_bam_dmux.c:537-548) never…
+>
+> --
+>
+> net: wwan: qcom_bam_dmux: enable QMAP if supported by the modem
+>
+> The commit stores, per channel, the QMAP bit (bit 1 of the signal byte)
+> from the modem's OPEN command. It sets the same bit in the OPEN command
+> the host sends from ndo_open(), which asks the modem to enable QMAP on
+> that channel so rmnet can run on top of the BAM-DMUX netdev.
+>
+>> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
+>> index a7d05b1b8b123..9e82a30b16a68 100644
+>> --- a/drivers/net/wwan/qcom_bam_dmux.c
+>> +++ b/drivers/net/wwan/qcom_bam_dmux.c
+> [ ... ]
+>
+>> @@ -90,6 +93,7 @@ struct bam_dmux {
+>>   	struct work_struct tx_wakeup_work;
+>>   
+>>   	DECLARE_BITMAP(remote_channels, BAM_DMUX_NUM_CH);
+>> +	DECLARE_BITMAP(remote_qmap, BAM_DMUX_NUM_CH);
+> [Severity: Low]
+> Should bam_dmux_cmd_data() look at remote_qmap when it sets
+> skb->protocol? The RX path still guesses the protocol from the first
+> nibble of the payload:
+>
+> 	switch (skb->data[0] & 0xf0) {
+> 	case 0x40:
+> 		skb->protocol = htons(ETH_P_IP);
+> 		break;
+> 	case 0x60:
+> 		skb->protocol = htons(ETH_P_IPV6);
+> 		break;
+> 	default:
+> 		skb->protocol = htons(ETH_P_MAP);
+>
+> include/linux/if_rmnet.h defines the first QMAP byte as MAP_CMD_FLAG
+> (BIT(7)), MAP_NEXT_HEADER_FLAG (BIT(6)) and MAP_PAD_LEN_MASK
+> (GENMASK(5, 0)). Take a QMAP data frame with the next-header flag set:
+>
+>    - With pad length 0-15 it starts with 0x40-0x4f and is tagged
+>      ETH_P_IP.
+>    - With pad length 32-47 it starts with 0x60-0x6f and is tagged
+>      ETH_P_IPV6.
+>
+> Before this patch QMAP was never requested, so these frames could not
+> arrive. rmnet_rx_handler() doesn't check skb->protocol. Other consumers
+> would see the wrong value: ptype_all taps, tc/BPF ingress, and the IP
+> input path when no rmnet link is attached.
+>
+> On a channel with remote_qmap set, could skb->protocol just be set to
+> ETH_P_MAP?
+>
+>>   	struct work_struct register_netdev_work;
+>>   	struct net_device *netdevs[BAM_DMUX_NUM_CH];
+>>   };
+>> @@ -247,6 +251,8 @@ static int bam_dmux_send_cmd(struct bam_dmux_netdev *bndev, u8 cmd)
+>>   	hdr->magic = BAM_DMUX_HDR_MAGIC;
+>>   	hdr->cmd = cmd;
+>>   	hdr->ch = bndev->ch;
+>> +	if (cmd == BAM_DMUX_CMD_OPEN && test_bit(bndev->ch, dmux->remote_qmap))
+>> +		hdr->signal = BAM_DMUX_OPEN_QMAP;
+> [Severity: Medium]
+> Could this break existing raw-IP users on firmware that already
+> advertises QMAP?
+>
+> The original driver commit 21a0ffd9b38c said that "some newer firmware
+> versions support QMAP ... but this is not currently supported by this
+> driver". Users of that firmware have been running raw IP directly on
+> wwanN.
+>
+> After this patch, a kernel upgrade alone makes the host request QMAP
+> whenever the modem advertises it. There is no module parameter, netlink
+> attribute or other opt-in, and nothing reports which mode is active.
+>
+> bam_dmux_netdev_setup() still sets the netdev up as a raw-IP
+> point-to-point device:
+>
+> 	dev->type = ARPHRD_RAWIP;
+> 	SET_NETDEV_DEVTYPE(dev, &wwan_type);
+> 	dev->flags = IFF_POINTOPOINT | IFF_NOARP;
+>
+> bam_dmux_tx_prepare_skb() also forwards any skb, including plain
+> IPv4/IPv6 from the stack, without checking for ETH_P_MAP. By contrast,
+> ipa_modem_start_xmit() drops such traffic when QMAP is configured:
+>
+> 	if (endpoint->config.qmap && skb->protocol != htons(ETH_P_MAP))
+> 		goto err_drop_skb;
+>
+> Suppose the modem switches the channel's framing to QMAP once this bit
+> is set. Would uplink IP packets then be parsed as MAP headers? Would
+> downlink QMAP frames be dropped when no rmnet link is attached?
+>
+> The code doesn't show whether the bit alone switches the framing or
+> only allows QMAP to be selected later through QMI WDA. The commit
+> message says "Firmware that does not set the bit is not affected", but
+> it doesn't say what happens with firmware that does set it. Could that
+> be clarified?
 
-changes in v2:
-1. Remove duplicate code and replace it with existing api.
+Echoing bit 1 in the BAM-DMUX OPEN command does not switch the channel
+framing on its own. The channel continues to carry Raw-IP unless
+userspace configures QMAP via QMI WDA. I will clarify this in the
+commit message in v2.
 
-Kyle Switch (3):
-  dt-bindings: net: Document Motorcomm YT8824 PHY package
-  net: phy: add genphy_c45_pma_test_mode() helper
-  net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+Thanks,
+Vishnu
 
- .../bindings/net/motorcomm,yt8824.yaml        |  108 +
- MAINTAINERS                                   |    2 +
- drivers/net/phy/Kconfig                       |    4 +-
- drivers/net/phy/motorcomm.c                   | 2160 ++++++++++++++++-
- drivers/net/phy/phy-c45.c                     |   53 +
- include/linux/phy.h                           |    1 +
- include/uapi/linux/mdio.h                     |   22 +
- 7 files changed, 2347 insertions(+), 3 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+>
+> [ ... ]
+>
+>> @@ -548,13 +554,17 @@ static void bam_dmux_cmd_open(struct bam_dmux *dmux, struct bam_dmux_hdr *hdr)
+>>   {
+>>   	struct net_device *netdev = dmux->netdevs[hdr->ch];
+>>   
+>> -	dev_dbg(dmux->dev, "open channel: %u\n", hdr->ch);
+>> +	dev_dbg(dmux->dev, "open channel: %u (signal %#x)\n", hdr->ch,
+>> +		hdr->signal);
+>>   
+>>   	if (__test_and_set_bit(hdr->ch, dmux->remote_channels)) {
+>>   		dev_warn(dmux->dev, "Channel already open: %u\n", hdr->ch);
+>>   		return;
+>>   	}
+>>   
+>> +	/* Use QMAP on our side of the channel only if the remote supports it */
+>> +	assign_bit(hdr->ch, dmux->remote_qmap, hdr->signal & BAM_DMUX_OPEN_QMAP);
+> [Severity: Medium]
+> Is the QMAP request ever sent again if the modem closes and re-opens
+> the channel while wwanN stays up?
+>
+> The only host OPEN comes from bam_dmux_netdev_open(), and
+> bam_dmux_cmd_close() only detaches the netdev:
+>
+> 	if (netdev)
+> 		netif_device_detach(netdev);
+>
+> The interface stays IFF_UP, so ndo_open() does not run again. The next
+> remote OPEN updates remote_qmap and calls netif_device_attach(), but no
+> host OPEN with BAM_DMUX_OPEN_QMAP is sent.
+>
+> A modem restart without a CLOSE has a similar problem.
+> remote_channels is cleared only in bam_dmux_cmd_close(), not in
+> bam_dmux_power_off() or bam_dmux_pc_irq(). The restarted modem's OPEN
+> would take the "Channel already open" early return above, before the
+> assign_bit().
+>
+> In both cases, if the modem resets its per-channel QMAP state, would
+> rmnet keep sending QMAP frames on a channel the modem no longer treats
+> as QMAP, until userspace takes the link down and up again?
+>
+> The commit message says "The modem always opens a channel before its
+> network interface is created, so the bit is known by the time
+> ndo_open() sends the OPEN command". That only covers the first
+> bring-up.
+>
+> The host OPEN not being sent again after a remote re-open predates
+> this patch. This patch is what makes the QMAP state depend on that
+> one-time handshake.
 
--- 
-2.25.1
+As noted, not re-sending a host OPEN command when the remote side
+closes and re-opens a channel is pre-existing driver behavior. When the
+modem resets or closes the channel, userspace (ModemManager) tears down
+and re-opens the network interface, which sends a new OPEN command.
 
+Thanks,
+Vishnu
+
+pw-bot: cr
+
+>
+> [ ... ]
+>
