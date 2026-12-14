@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241534;
-	b=GGHf6GI9CCoA5rc6oWp0kO0JGUqlozzW/UgV37qR01uOeFng3BDZMJAjPOtBLqoQv2D8
-	 yJQ3MCt/a6yE9UwQ1XXBnIb76dut6aZVnAChzZrbsvDLi9jvhHFfkzf6FdK83QUr/yfhU
-	 hvIMfPsqqq30JljCAymBvD/xIrA9XibmycH4xBOcPZ6c8CZdqpGdTtGb2bjzrAR6uqXb+
-	 bkOQSN/347uAbdZN8WJiRjv2BCKiGvVmiqUVrrl+KR3Hp7rBZn4gRXXGP5857Qm4S3LhF
-	 EXRo85akorC9qEiK4PJBeRPCiqRZGyWFeuEfg3yXogR61f4eAFFnfOCPWmqWp9HLckg==
+	t=1797241938;
+	b=pUOjfxuVkFY5tJNxhWIm93zE8hF/MXriGQhoNpx7y/pgm/ddr+8zqoF4PwR94spV1SFB
+	 e+CdzHKuQHlshHHP/TT8NpMSOFmbeFZmswJ8NtTt88acxzLnO5xVb7oYQZLnoMJhoGj4Z
+	 3TdHYr/GFAa0mPFF622Y0z9S5gobSeV2NssMuF1FUx/yRz/7HAi5/cG608GFWex0pcTMe
+	 Xjd9+yEOpKa8NWYQLeg0oP36xHyFLRmF229vfRjtmpboVV837935agmFJEKuo8phXNLbp
+	 PgB4wkZ9wiK0JrQmGTdp88uraYCKKsaJU3wMXpvrx8Gl/szGHLNmWrvo/bGwNYpsJ4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241938;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9Bn5XDELwi5R7EP2LhMit34Jm4rYKJ3LNBFn0jcIR00=;
-	b=DcFMSiRvHfNndOoxnipgQVrGKMwTsSv8/QTF2A9dahdEXUCuu14IgnTtqJcaWt6d+qdH
-	 SrFdt8zSrsWbufASdprqd9iyPJ6v5bm1UZAFwZhdyi2XJijA1gN9lVlfobUYipD3BqDud
-	 hAFP8KKjKOdRns/pbkzfq/rnQ4S4nAx2GoZ6JJdcaEynQks/0ws45pZ1uxZwY34UnEQG+
-	 7NMbw0xXBn8oi9pI6PuMJ9bJhG6hSpw7pUvPaKUIfJIL38DrvggnXCZDRnkR/+nLNgE2t
-	 ZPJ1s0Btkjl0Huxp1g7kthUouk73KXB608QinaXROyl0ZXXFJ2+5tWDIlh6F8/p2SJQ==
+	bh=yDWKJjPw+dUbClel3D8N8USO9R+Jt0wdTIKXelXrMcI=;
+	b=W+nlz6Cs4sjvHKW1Xj9HjawZLjyEiM1vIIeTPiS7zgH+AkSlLgBbCk50I5snBnuUIzP6
+	 /mOR2HCp255eg4Wu44zImyLPTcUQ+nqXz0wngPKa0iT4ZW5ZDEr45mkJx3p0Qw6MFT4Dt
+	 XFAYn4RbS0holPR9bETNqMTAIvra/9P/sQHFPBD/FAi4HNMXK+I4o/XaaxBO23z+FV7KO
+	 0UnX13YFXmXWcVBD0A2Xef3PpD0NnNfHs7JwBKXnO4JP8Zt8a1FFTkWDGJI+1v5+tmBpR
+	 m/Kh8msGcICOsjhICiEbeDdwwZcKkQJ0nOj5PNkpGmm3q/B+aGl6+pocWaDZj7D5BPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQtjkFBR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U16PaRfm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3217E606A329;
-	Mon, 14 Dec 2026 09:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220EA606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:52:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQtjkFBR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1904C1F01564;
-	Mon, 14 Dec 2026 09:45:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U16PaRfm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409691F01563;
+	Mon, 14 Dec 2026 09:52:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241533;
-	bh=9Bn5XDELwi5R7EP2LhMit34Jm4rYKJ3LNBFn0jcIR00=;
+	s=k20260515; t=1797241937;
+	bh=yDWKJjPw+dUbClel3D8N8USO9R+Jt0wdTIKXelXrMcI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OQtjkFBR85h+2MwFtPp/Xxf39vv8IUJ3uM5fmkh/qZHfe8QaN4CoiWVLrfKkcBEkw
-	 QpA+0ZB3txUikRhX/zN80jOLK9o/hPit61QBiD7ViO1Hinnzm+x1QkbjmKFsgwP0OU
-	 Rcyg54g96m1VQksu2miNXMrFvInx18gpjYD7757J/w3ei6IdypQYi6iwiFRe6T31SC
-	 YZxZpCqqdJJxNyox9DrBAlvZ3sjylxzNx9Zd85hbqTPkUtkzV7emB4ZYbZYwq0FWh6
-	 S/ZXa4F2nxD4ALomRmtHE1gKMDDpaK1ReeLDV8f65QOJWaNBITLqDTosEXJvQ8gtul
-	 sDEHA+de+KViw==
-Subject:
- Re: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
+	b=U16PaRfmNkERMkY+kv6jb/fxfWLEsAOST78vXISo5a2+z6cLQ29JQ8fy4JweGBUiF
+	 FzRrbWnBJnTTa2GDkieqJBm4IF++SSEU9r1iJJZsiz6jTOUhERDtF9cPAMHWSwOiV1
+	 cQgSQukBSiEO5D6dSZr4kP+h1ZIzROOvLf9zf+tnQZOZiLY9r8kSgbXKj4mM7kUyKO
+	 tyX47mba01gi30d3Dfg9a9W/dT3IKybBLvsl2YqPrN+MXRBZ4e0/U/6g8sxQdh/5mu
+	 Cew5bnBXTB/Qxxq1GdozsPPmt7qF0K0sGCVbMtgojaAsad7JAULmjRWp5RqYQtxftW
+	 Aob6C/xXdFq/w==
+Subject: Re: [PATCH net v4] iavf: restore queues after failed VF reset
 From: netdev-bot+sashiko@kernel.org
-To: atharva.a.vartak@gmail.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, davem@davemloft.net,
- horms@kernel.org, netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 09:45:32 +0000
-Message-ID: <179724153265.3136.13963963696474814314@kernel.org>
-In-Reply-To: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-References: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-X-sashiko-severity: Critical
+To: cldlss@gmail.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, marcin.szycik@linux.intel.com
+Date: Mon, 14 Dec 2026 09:52:16 +0000
+Message-ID: <179724193681.3136.12221060246406022047@kernel.org>
+In-Reply-To: <179689058943.98344.10263372273141815599.iavf-v4@gmail.com>
+References: <179689058943.98344.10263372273141815599.iavf-v4@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 1 · High: 2 · Medium: 0 (1) · Low: 0
+Critical: 0 · High: 0 · Medium: 4 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,213 +75,327 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Critical] xfrm: UAF in xfrm_dev_resume() after ndo_stop() and
-  ndo_uninit()
-- [High] If the TX queue never wakes up, the new device reference on an
-  skb in the per-CPU xfrm backlog is never released.
-- [High] validate_xmit_xfrm() assumes every -EINPROGRESS from
-  x->type_offload->xmit() means the skb will come back through…
-
-Pre-existing issues:
-- [Medium] This problem was not introduced by this patch, and no concrete
-  driver is shown to be affected.
+- [Medium] The patch restarts queues automatically after
+  iavf_disable_vf() and rebuilds the MAC filter list from netdev->uc/mc…
+- [Medium] On a local send failure, the new restore loop in
+  iavf_add_ether_addrs() sets f->add = true again and re-arms…
+- [Medium] iavf_add_ether_addrs() now leaves out filters that have both
+  f->add and f->remove set (`if (f->add && !f->remove)`).
+- [Medium] The patch makes iavf_request_traffic_irqs() the only owner of
+  partial-request unwind ('Leave partial unwind to the request helper')…
+- [Low] Moving netif_napi_set_irq_locked() from iavf_alloc_q_vectors()
+  into iavf_request_traffic_irqs() fixes a separate bug from…
+- [Low] Besides the IFF_UP/DOWN queue-restart recovery, the patch changes
+  several ordinary paths that would normally each be a separate fix: (a)…
 
 --
 
-xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
+iavf: restore queues after failed VF reset
 
-This patch takes a net_device reference with dev_hold() in
-validate_xmit_xfrm() before calling the offload xmit that may complete
-asynchronously. The reference is dropped in xfrm_dev_resume() after a
-successful transmit, or in the esp_output_done() error paths. The goal is
-to keep xfrm_dev_resume() from using a freed skb->dev when async ESP crypto
-completes after the device has been unregistered.
+After a failed VF reset leaves the adapter in __IAVF_DOWN while the netdev
+keeps IFF_UP, this patch restarts the data queues from the finish-config
+worker. The queue-start sequence moves out of iavf_open() into
+iavf_start_queues(). MAC filters are reconciled before the restart, and
+the watchdog retries with a two-second back-off. The patch also moves
+NAPI IRQ binding into iavf_request_traffic_irqs() and changes how
+ADD_ETH_ADDR failures are handled.
 
-> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-> index 3bbb970cd337f..d02b7b19e4a80 100644
-> --- a/net/xfrm/xfrm_device.c
-> +++ b/net/xfrm/xfrm_device.c
-> @@ -179,15 +179,18 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
->  
->  		xo->flags |= XFRM_DEV_RESUME;
->  
-> +		dev_hold(dev);
->  		err = x->type_offload->xmit(x, skb, esp_features);
->  		if (err) {
->  			if (err == -EINPROGRESS)
->  				return ERR_PTR(-EINPROGRESS);
-
-[Severity: High]
-Can this leak the reference on dev when the SA uses TCP encapsulation?
-
-This return keeps the reference because it assumes every -EINPROGRESS
-means esp_output_done()->xfrm_dev_resume() will run later. However,
-esp_output_tail() also returns -EINPROGRESS when crypto_aead_encrypt()
-succeeds synchronously on an espintcp SA:
-
-net/ipv4/esp4.c:esp_output_tail() {
-    ...
-	if (!err && x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
-		err = esp_output_tail_tcp(x, skb);
-    ...
-}
-
-net/ipv4/esp4.c:esp_output_tail_tcp() {
-    ...
-	/* EINPROGRESS just happens to do the right thing.  It
-	 * actually means that the skb has been consumed and
-	 * isn't coming back.
-	 */
-	return err ?: -EINPROGRESS;
-}
-
-On this path no AEAD completion callback runs, so neither
-esp_output_done() nor xfrm_dev_resume() calls dev_put().
-
-esp_xmit() and esp6_xmit() reach esp_output_tail() on the CRYPTO_FALLBACK
-path. That happens when validate_xmit_xfrm() strips NETIF_F_HW_ESP for a
-rerouted GSO skb or on sequence overflow, or when esp-hw-offload is turned
-off with ethtool. Neither xfrm_dev_state_add() nor drivers such as
-netdevsim and ixgbe reject x->encap for crypto offload states.
-
-The segment-list loop below has the same problem. Its final -EINPROGRESS
-else branch also skips dev_put(), so one reference would leak per segment.
-The IPv6 path (esp6_output_tail()->esp_output_tail_tcp()) looks the same.
-
-Wouldn't the leaked reference leave the device stuck in
-netdev_wait_allrefs_any() at unregister time?
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+> index 4de3ea8525b3f..260569ac7809b 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
 
 [ ... ]
 
-> @@ -495,6 +501,8 @@ void xfrm_dev_resume(struct sk_buff *skb)
->  		skb_queue_tail(&sd->xfrm_backlog, skb);
->  		raise_softirq_irqoff(NET_TX_SOFTIRQ);
->  		local_irq_restore(flags);
-> +	} else {
-> +		dev_put(dev);
+> @@ -551,6 +553,7 @@ iavf_request_traffic_irqs(struct iavf_adapter *adapter, char *basename)
+>  				 "Request_irq failed, error: %d\n", err);
+>  			goto free_queue_irqs;
+>  		}
+> +		netif_napi_set_irq_locked(&q_vector->napi, irq_num);
 >  	}
->  	rcu_read_unlock();
->  }
+>  
+>  	return 0;
 
-[Severity: Critical]
-Does holding a reference on dev here actually make xfrm_dev_resume()
-safe once the device is being unregistered?
+[Severity: Low]
+This isn't a bug, but moving the bind from iavf_alloc_q_vectors() to here
+also seems to fix a separate problem from b0ca7dc0e70e ("iavf: convert to
+NAPI IRQ affinity API"). That problem has nothing to do with reset
+recovery.
 
-dev_hold() only delays free_netdev() until netdev_run_todo() sees the
-refcount drop in netdev_wait_allrefs_any(). It does not stop
-unregister_netdevice_many_notify() from running __dev_close_many()
-(ndo_stop), dev_shutdown(), the NETDEV_UNREGISTER notifiers and
-ndo_uninit() while the skb is still sitting in cryptd.
+Before this patch, iavf_alloc_q_vectors() bound each NAPI to its IRQ only
+once. iavf_free_traffic_irqs() unbinds it on every iavf_close():
 
-When the completion fires afterwards,
-esp_output_done()->xfrm_dev_resume() calls netdev_core_pick_tx(),
-which may invoke ndo_select_queue(). It then calls
-dev_hard_start_xmit() whenever the txq is not stopped. Nothing checks
-netif_running(dev) or dev->reg_state first.
+    netif_napi_set_irq_locked(&q_vector->napi, -1);
 
-Looking closer at macvlan and vxlan, this doesn't seem theoretical.
+iavf_open()->iavf_request_traffic_irqs() never bound it again. After a
+plain ifdown/ifup, napi->irq stayed -1 and the core affinity notifier
+stayed removed.
 
-macvlan_stop() does not stop the TX queues, while macvlan_uninit() does
-free_percpu(vlan->pcpu_stats) and can call macvlan_port_destroy(). A
-late macvlan_start_xmit() would then go through macvlan_queue_xmit()
-using vlan->port and update this_cpu_ptr(vlan->pcpu_stats), which is a
-write to freed per-CPU memory.
+The commit message only says "so retries restore the notifier". The
+close/open impact appears only in the notes below the --- line, which
+git am drops.
 
-vxlan_uninit() calls rhashtable_destroy(&vxlan->fdb_hash_tbl) and
-vxlan_vnigroup_uninit(), again with the queues left running, so a late
-vxlan_xmit()->vxlan_find_mac_tx() would walk a destroyed table.
+Would it make sense to move this into its own patch with a Fixes: tag for
+b0ca7dc0e70e?
 
-An unprivileged user inside a user+net namespace can create both
-devices and a software ESP SA backed by cryptd. Deleting the device or
-exiting the netns while encryption is in flight therefore looks
-reachable without privileges.
+[ ... ]
 
-So on these drivers the patch moves the UAF from the struct net_device
-to the driver-private state. For drivers that do stop their queues in
-ndo_stop(), it ends up in the xfrm_backlog retry loop described above.
+> @@ -2027,33 +2114,56 @@ static void iavf_finish_config(struct work_struct *work)
 
-Would it be enough to test netif_running(dev) inside the existing
-rcu_read_lock() section in xfrm_dev_resume(), and drop the skb with a
-dev_put() when the device is down? That would rely on the
-synchronize_net() that follows clearing __LINK_STATE_START on the
-close path. Or is there a better place to flush these in-flight skbs
-at unregister time?
+[ ... ]
 
-[Severity: High]
-Does anything release this reference if the TX queue never wakes up?
+> +		} else if ((netdev->flags & IFF_UP) &&
+> +			   netif_device_present(netdev) &&
+> +			   iavf_queue_recovery_ready(adapter) &&
 
-The commit message says:
+[ ... ]
 
-  When xfrm_dev_resume() re-queues the packet to xfrm_backlog because
-  the TX queue is busy, the reference is kept until the backlog
-  retry successfully transmits.
-
-The only consumer of sd->xfrm_backlog is xfrm_dev_backlog(), called from
-net_tx_action(). It just calls xfrm_dev_resume() again:
-
-	while (!skb_queue_empty(&list)) {
-		skb = __skb_dequeue(&list);
-		xfrm_dev_resume(skb);
-	}
-
-It has no device state check, no retry limit and no drop path.
-
-Nothing else cleans up these skbs either. flush_backlog() only walks
-input_pkt_queue and process_queue. dev_cpu_dead() neither migrates nor
-frees xfrm_backlog. So nothing purges these skbs when the device is
-unregistered or the CPU goes offline.
-
-For example, with a software ESP SA using cryptd over a tun device:
-
-validate_xmit_xfrm()
-    dev_hold(dev)
-    esp_xmit() returns -EINPROGRESS
-ip link set tun0 down
-    tun_net_close() stops all TX queues
-esp_output_done()
-    xfrm_dev_resume()
-        netif_xmit_frozen_or_stopped(txq) is true
-        skb re-queued to xfrm_backlog, reference kept
-net_tx_action()->xfrm_dev_backlog()->xfrm_dev_resume()
-    re-queued again, indefinitely
-
-Deleting tun0 or exiting the netns would then wait forever in
-netdev_wait_allrefs_any() ("unregister_netdevice: waiting for tun0 to
-become free"). In the netns exit case this would also stall cleanup_net().
-
-Before this patch, the same sequence was the use-after-free being fixed.
-On this path, the patch seems to turn the UAF into a permanent reference
-hold.
-
-Would this need a purge of xfrm_backlog entries for a device being
-unregistered, and at CPU-dead time, with a matching dev_put()? The other
-option would be to release the reference before re-queueing.
+> +			/* The netdev kept IFF_UP while the VF was down. */
+> +			adapter->flags |= IAVF_FLAG_QUEUES_DISABLED;
+> +			err = iavf_start_queues(adapter, true);
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but should xfrm_dev_resume()
-check netif_running() or reg_state before calling into the driver?
+Does this recovery path ever restore the VLAN and cloud filters that
+iavf_disable_vf() removed? iavf_disable_vf() frees the VLAN list:
 
-xfrm_dev_resume() runs from the async crypto completion, outside the
-original __dev_queue_xmit() RCU-BH section. The only check before
-dev_hard_start_xmit() is netif_xmit_frozen_or_stopped(txq):
+	list_for_each_entry_safe(fv, fvtmp, &adapter->vlan_filter_list, list) {
+		list_del(&fv->list);
+		kfree(fv);
+	}
+	adapter->num_vlan_filters = 0;
 
-	txq = netdev_core_pick_tx(dev, skb, NULL);
+It also frees every cloud filter.
 
-	HARD_TX_LOCK(dev, txq, smp_processor_id());
-	if (!netif_xmit_frozen_or_stopped(txq))
-		skb = dev_hard_start_xmit(skb, dev, txq, &ret);
+iavf_start_queues(adapter, true)->iavf_reinit_mac_filters() rebuilds the
+MAC state from netdev->uc and netdev->mc, but nothing does the same for
+VLANs.
 
-The synchronize_net() in dev_deactivate_many() does not wait for pending
-crypto requests. So ndo_start_xmit could be entered after ndo_stop, or
-after ndo_uninit during unregister, on a driver that does not stop its
-queues.
+In a normal reset, the GET_VF_RESOURCES and GET_OFFLOAD_VLAN_V2_CAPS
+completion handlers re-add VLANs from vlan_filter_list by setting
+vlf->state = IAVF_VLAN_ADD. Here that list is empty. The 8021q layer does
+not call ndo_vlan_rx_add_vid() again for VIDs it already holds.
 
-The new dev_hold() only pins the struct net_device allocation and does
-not order against teardown.
+After this automatic restart, could VLANs from 8021q subinterfaces or
+bridge VLAN filtering, and ADQ cloud filters, still be missing on the VF
+even though the queues are reported as restarted? Depending on the PF
+(ice, or i40e once VLAN pruning applies), tagged traffic for those VIDs
+could stay blocked.
 
-No in-tree driver has been found that actually dereferences freed
-resources here. vxlan, ip_tunnel and wireguard looked safe, so this may be
-theoretical.
+> +			adapter->queue_recovery_failed = !!err;
+
+[ ... ]
+
+> @@ -2993,6 +3117,9 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
+>  			if (ret && ret != -EOPNOTSUPP &&
+>  			    adapter->state == __IAVF_RUNNING)
+>  				iavf_request_stats(adapter);
+> +			retry_add = !ret && !adapter->current_op &&
+> +				    (adapter->aq_required &
+> +				     IAVF_FLAG_AQ_ADD_MAC_FILTER);
+>  		}
+>  		if (adapter->state == __IAVF_RUNNING)
+>  			iavf_detect_recover_hung(&adapter->vsi);
+> @@ -3011,7 +3138,7 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
+>  		iavf_schedule_reset(adapter, IAVF_FLAG_RESET_PENDING);
+>  	}
+>  
+> -	return adapter->aq_required ? 20 : 2000;
+> +	return adapter->aq_required && !retry_add ? 20 : 2000;
+>  }
+
+[Severity: Low]
+This back-off also applies in __IAVF_RUNNING, __IAVF_DOWN_PENDING and
+__IAVF_TESTING, not only during recovery.
+
+iavf_process_aq_command() handles IAVF_FLAG_AQ_ADD_MAC_FILTER before
+DEL_MAC, ADD/DEL_VLAN, CONFIGURE_QUEUES, ENABLE_QUEUES and others. While
+an ADD send keeps failing locally, is every later pending aq_required
+command starved, with the watchdog polling only every 2 seconds?
+
+Beyond the IFF_UP recovery, the patch also changes several ordinary paths:
+
+  - the ndo_open IRQ error path (err_req_irq removed)
+  - skipping unused vectors in the request helper's unwind
+  - ADD selection and failed-batch requeue in iavf_add_ether_addrs() in
+    every state
+  - this watchdog back-off
+  - iavf_resume() taking the netdev lock and pre-setting
+    IAVF_FLAG_RESET_PENDING
+
+The commit message does not mention the RUNNING-state back-off. The single
+Fixes: tag for d916d273041b does not cover these changes.
+
+Would splitting them into separate patches make review and backporting
+easier?
+
+[ ... ]
+
+> @@ -4518,7 +4625,7 @@ static int iavf_open(struct net_device *netdev)
+>  	/* clear any pending interrupts, may auto mask */
+>  	err = iavf_request_traffic_irqs(adapter, netdev->name);
+>  	if (err)
+> -		goto err_req_irq;
+> +		goto err_setup_rx;
+>  
+>  	spin_lock_bh(&adapter->mac_vlan_list_lock);
+>  	iavf_add_filter(adapter, adapter->hw.mac.addr);
+> @@ -4532,11 +4639,9 @@ static int iavf_open(struct net_device *netdev)
+>  
+>  	iavf_irq_enable(adapter, true);
+>  
+> +	adapter->queue_recovery_failed = false;
+>  	return 0;
+>  
+> -err_req_irq:
+> -	iavf_down(adapter);
+> -	iavf_free_traffic_irqs(adapter);
+>  err_setup_rx:
+>  	iavf_free_all_rx_resources(adapter);
+>  err_setup_tx:
+
+[Severity: Medium]
+Partial unwind now belongs to iavf_request_traffic_irqs(). Does
+iavf_reset_step() still free the traffic IRQs twice? It is unchanged and
+still does:
+
+reset_err:
+	if (running) {
+		set_bit(__IAVF_VSI_DOWN, adapter->vsi.state);
+		iavf_free_traffic_irqs(adapter);
+	}
+	iavf_disable_vf(adapter);
+
+Suppose iavf_request_traffic_irqs() fails inside iavf_reset_step() with
+running set. Its free_queue_irqs loop has already released the IRQs it
+requested, and then reset_err calls free_irq() on every traffic vector a
+second time.
+
+The same thing happens if iavf_setup_all_tx_resources() or
+iavf_setup_all_rx_resources() fails after
+iavf_reinit_interrupt_scheme(adapter, true) has already called
+iavf_free_traffic_irqs(). It also happens if iavf_request_misc_irq() fails
+inside that reinit.
+
+Each case would trigger the "Trying to free already-free IRQ" warning for
+every vector. This path goes straight into iavf_disable_vf(), which is the
+scenario this patch targets.
+
+Should iavf_reset_step() follow the same unwind ownership rule?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> index e6b7e8f82c7c1..53c73da31aa2b 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
+> @@ -578,7 +578,7 @@ int iavf_add_ether_addrs(struct iavf_adapter *adapter)
+>  	spin_lock_bh(&adapter->mac_vlan_list_lock);
+>  
+>  	list_for_each_entry(f, &adapter->mac_filter_list, list) {
+> -		if (f->add)
+> +		if (f->add && !f->remove)
+>  			count++;
+>  	}
+>  	if (!count) {
+
+[Severity: Medium]
+Can this make the PF see a DEL for an address it never installed?
+
+Take an address that was queued for ADD but not yet sent, then removed by
+iavf_addr_unsync() before the next watchdog run, for example a quick
+multicast join/leave. It has both f->add and f->remove set.
+
+Before this patch it reached the PF as ADD then DEL, because
+ADD_MAC_FILTER is handled before DEL_MAC_FILTER. Now it is skipped here,
+but iavf_del_ether_addrs() still sends every f->remove entry and frees it
+locally.
+
+On an i40e PF, i40e_vc_del_mac_addr_msg() stops at the first unknown
+address:
+
+		if (i40e_del_mac_filter(vsi, al->list[i].addr)) {
+			ret = -EINVAL;
+			spin_unlock_bh(&vsi->mac_filter_hash_lock);
+			goto error_param;
+		}
+
+Every later address in the same DEL batch would then stay installed on
+the PF. iavf has already freed those entries and will not retry, and the
+leaked filters keep counting against the VF's MAC quota. An ice PF
+continues the batch but logs that the MAC does not exist for the VF.
+
+Only iavf_reinit_mac_filters() drops never-submitted stale entries
+locally. Should the runtime unsync path also drop them, so they are not
+sent as a DEL either?
+
+[ ... ]
+
+> @@ -621,12 +621,34 @@ int iavf_add_ether_addrs(struct iavf_adapter *adapter)
+>  	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+>  
+>  	ret = iavf_send_pf_msg(adapter, VIRTCHNL_OP_ADD_ETH_ADDR, (u8 *)veal, len);
+> -	kfree(veal);
+>  	if (ret) {
+> -		dev_err(&adapter->pdev->dev,
+> -			"Unable to send ADD_ETH_ADDR message to PF, error %d\n", ret);
+> +		/* Preserve the unsent batch for recovery retries. */
+> +		spin_lock_bh(&adapter->mac_vlan_list_lock);
+> +		list_for_each_entry(f, &adapter->mac_filter_list, list) {
+> +			if (f->remove)
+> +				continue;
+> +			/* ndo_set_mac rolls back failed primary changes. */
+> +			if (f->is_primary &&
+> +			    !ether_addr_equal(f->macaddr,
+> +					      adapter->netdev->dev_addr))
+> +				continue;
+> +			for (i = 0; i < count; i++) {
+> +				if (ether_addr_equal(f->macaddr,
+> +						     veal->list[i].addr)) {
+> +					f->add = true;
+> +					adapter->aq_required |=
+> +						IAVF_FLAG_AQ_ADD_MAC_FILTER;
+> +					break;
+> +				}
+> +			}
+> +		}
+> +		spin_unlock_bh(&adapter->mac_vlan_list_lock);
+
+[Severity: Medium]
+Does the ndo_set_mac rollback also undo this restore for UC/MC entries,
+not just the primary?
+
+On the iavf_set_mac()->iavf_replace_primary_mac()->iavf_set_mac_sync()->
+iavf_add_ether_addrs() path, the batch contains every pending f->add
+entry. That includes UC/MC filters that iavf_add_filter() created with
+is_new_mac set.
+
+A local send failure never returns -EAGAIN, so iavf_set_mac() calls
+iavf_mac_add_reject(). That function frees every is_new_mac entry,
+whatever its add bit:
+
+		if (f->is_new_mac) {
+			list_del(&f->list);
+			kfree(f);
+		}
+
+So the entries restored here would be freed right afterwards. Their
+netdev->uc/mc counterparts keep sync_cnt set, so later
+__hw_addr_sync_dev() calls will not sync them again. Those filters (a
+multicast group, for example) would stay lost until the address is
+removed and re-added.
+
+The commit message says "This keeps single and final batches pending
+after a local send failure". Does that hold on the ndo_set_mac path?
+
+> +		dev_err_ratelimited(&adapter->pdev->dev,
+> +				    "Unable to send ADD_ETH_ADDR message to PF, error %d\n",
+> +				    ret);
+>  		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
+>  	}
+> +	kfree(veal);
+>  
+>  	return ret;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210081220.971668-1-atharva.a.vartak%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179689058943.98344.10263372273141815599.iavf-v4%40gmail.com
