@@ -1,96 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283318;
-	b=Or17+f3mBlTDD72tdEtB7hzk37hqRBpgPGqJFL3+JZHFlJ/d2m4gpCGojpw8MfdwRHnb
-	 Gq4j7u37mnzWzVPRVQUf8cnVpr9VTJxqV3wTZY2mN/+8OPVbSiSUr8t6KeX88vP4OWWQJ
-	 viynVQw912ETqGY7R80TpGN6r5CihWjZRceOG8tfeI2GOwYy9qTknejiW9rZUzka9cQWm
-	 zAUKq+QFb+3cwOnJZXZpp8ZzhINiwL/PZmlrqtIBhj/KfPs7bZXHXrb/TEV5siavMZbyI
-	 nobdJ08SziUs1pT8KKXHAWDUl0D81Iy/YsnK67cFNhnnLbwiixCjJ6mahRiT6vC9wRQ==
+	t=1797283326;
+	b=eEiYzq+lppTWdGKSgUFxW4OKJO3sRdLlMnJTj/unIVoK9jXHCWIiOF8BhMsoUNLaZWw0
+	 7V8Uq7twOl17rlfget8TnisIedm38TRiP9LDuoO0YxkBlAOVbPunGCsOEzAtLcLrHRRt/
+	 GBReJW/es/dkFLSXzUG/FdK3pSBB5H4XEW+ogCXAhUX4nqRxj0XAgG0ulrnI3Ye0yAlUF
+	 DvWRDiGMUqD4aMUswvbE6iVFe2teujZ218TBQ31QJh2ps+JMYVZL7zrS3Jh/jqmLaK6ip
+	 CBCyIlWktny9gvywVn7FOYLuOnAaK7afns8py0U7biwWxqDE78IgDzRB8PH/V7iXR8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6X7qdGAdoG84FBDGZsCXWKSPfhdmcTjG6vlXLOTtQSs=;
-	b=zswH4RdbbHWN+rEaXYsFWHP/STNN2456WuyJRIZ4B0fqUbSMpvEpJ3MN/GTHhnts46EY
-	 oGzFkPSblNFsYN1VNPc4+T2t0ZZF/+Uj+QPrLjdKcdZV43CuYosv0xiXsz1Sttuxhot19
-	 fzakGouSkZqLD2CGy7AqyDjg6mpRp9GKQky2C8g7MKQOdIZUQESSy7Z52R5dMDPWAWb9g
-	 yf6MDPa+qYBPrjMnksUn8bdWEohKfLe/YzPtd4JAptqx7bWq6JHmM9QczBWgKu+J8loCZ
-	 khVBXE3Hj3zP8AKBvuoVSFPrt8wwyeAfHAHYKtni8WCxyqbic4hlSPWB82BzSm5V0SA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
+	b=vQkpU1O3PO178k/jzk/MV5hWpURGVzoe/m+pPOn5FXb+9JAkA68uIvmYWnHPUWVoE82o
+	 XQ33tHCQ7c3LwL1wdUN9IjizO6vx7vgikeEY6+4avmtuJh8hw7rhXIl7+d0tRSp+e/aEV
+	 MnV/2GSg7REH1UuBglrPONgysjjsbrzTzYzwoFHi3A+riQ8tTQevEzyTqMjCqvh8ivEwO
+	 y5A+p7GmHgGN9Vm7kU/K/WuR4mfCwqQE6riz5agPt84oMsf9N7+dW8gHhW6bt5WCvIHhC
+	 aOHKSuzuzFCKAkq4sNMbyUmlCZjmsWj0GuQNu6YPkpcOFJI5SrTt5ead7McfphtOYng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=bhrguMxJ;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=Ls5zNjes;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94ADD606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 21:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94ADD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA1E606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 21:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA1E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=bhrguMxJ
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso1337eec.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:21:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=Ls5zNjes
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so5567810eec.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:22:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1797283317; x=1797888117; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6X7qdGAdoG84FBDGZsCXWKSPfhdmcTjG6vlXLOTtQSs=;
-        b=bhrguMxJTnclyxhmVBGxwPGh9cjLzDtIaqKT41B0UvAAEH7HKRg5GkU8+MQqArECMQ
-         EXQU8uTEhrefE/N3YWUCLoSdL+nEuw/rCRbI0hGKDSl2WMTnXEg7Y2P6eHP0uWUxdFfn
-         bLsxXbHRLZRohXJzAMxpAujCFnkAtBTDRSuBt9gKPsXwp54GxHxP7xZs79ncR3afgcZV
-         wltDkqicvuxDCdTD1Wb9slq/k2eS+TjTbtReKGuZ6t2S6MZAZMZsNuykjQHlzpa52PVi
-         Gle6D5dU8wnZmfQ8bJvi0TuOgIje85eczlTnDLDUKYzWif6bWoCQdQGD3pL0NyD9r6U/
-         T/Tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283317; x=1797888117;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=blockcast.net; s=google; t=1797283325; x=1797888125; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6X7qdGAdoG84FBDGZsCXWKSPfhdmcTjG6vlXLOTtQSs=;
-        b=ukhierF+eCz5GkAGxJmSZgnC3sQhVt2RlqAWw7feqJClojz2Ym54hoCKvfQCoSDxik
-         pfVbpp7R8DtW6yfGm8wxPEdB9AoxCDJ3i+PrOmyXNl3uMPajOC5m1Tev+aIeEWrLVR4a
-         myv601P4ySHMMLuRsiFUJnF9Ze21A9hXMcz/f5/KOgtZMPpgZhqMNA+/f0wnbNbH+b0g
-         3yiYlJZRv+nHOivx40lhSkUNC+k5nPNnusjS921c0wln90Fl5OSYp1QzUvocyk4t1aQt
-         zD2M2oA0cFsrMUGCx3LNI+IYIixPJEgormO+2tMOaqbKwUnLr0uOBQgbJzTzc70MkQHa
-         IQRw==
-X-Gm-Message-State: AB4q+uG80h7B/MTpqTiyvMRu+S2r72KQ+/Xt9InQfIdxQxCjes+HobbS
-	YG9dcSxXuop2Qp7R2Ro01Yf/ulbXlatBJv6ewr8E3ToWyoMdLcaNlzlZfUUCX9ZQcmg=
-X-Gm-Gg: AZFdTZerQMVxNSi1iPzJyYQU9D8cLsxvRGzIy8/5//Bv4C3x7drpHu/wr1OMyVUHxIU
-	OTLCh4wMmQLbvg2fiRp/ivXVHxiX7V59lNOF9VE/b2RcyZaZnn1zmiw1qSiJIJ3MKuTX4n9Dg+E
-	ytZNwo6H+cnyOEPB9FOhrwqJkNVPd6+8MEdv5Izyhu8FEYjKMH0DwFitUcnVMxX7s2+c5TUONxu
-	7R06e9FAqV2hlL5F2xJSoIYSnRpNwGrb9DkJpI1IyP7rcHowrTFTGVm9cRxSavl5pkM00TsAiKq
-	ymKCqc3N/mLBNFRZxHDF2dBBYMn4pUpMNCEYyx29EGti/7V2RXXvu4jpQw6hvLIBDR0q+MN0mSw
-	wbNbHksn/OPvzYPwhCPT+4ZiRwU2sONLP1BVecf9tKVP68WiYfTsXMsVUAtBsNRLf8f5fzPvh3Q
-	dDJB/WReYM7ccLPXHv7W5p6xdzSf0F1vbqpMRjHaxl2YuWkM3+GnWYo7As+llUwtTR2nJICEGKr
-	09Bh57EdI5Gn5IKVDop6Ce3hKKsCHfL16dACLEJnSUAjRSD1MuPhdetpcepW1GBitOc86fKIDXl
-	BP4PTZ/WHDZR5yC3pcwDNSRolOlNL1EmKEq7bFKu1B3GAYeQhvwdoYFmBCkX6+nHpRdIb9osPzr
-	Va74B09IfBAzm+hsfUU1/PZ8bKPA=
-X-Received: by 2002:a05:7300:30cb:b0:386:da66:671f with SMTP id 5a478bee46e88-389fc953575mr10091857eec.28.1797283316516;
-        Mon, 14 Dec 2026 13:21:56 -0800 (PST)
+        bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
+        b=Ls5zNjesloRHBbFUv8a/L+0o+mBUl5O4pTURV0+paBCPG48qE7sd1FbFFE2/EXfoOU
+         bPM8+ebZG6XGyioJUQ8zuYCn5OQjecKXHaNDeNJpV8mw3w2uFGshM7VQlKa9ug4gjJnv
+         vqqO1Hm1bb8C58u55S4gRYhfm+yGW0/Wh06n7liVH1R6yUhnpT/3VeG25eG7oe8KC8Ms
+         /x+ReEnRzmpf4o8QEZqdaiEnbOL+nM/ygLBuCsVL4suho2QD40yIHjGzaPanZQP4FTdd
+         yqnCbAYi+opA6yISMqPNnEvSbjKtWcHPnUklCOXZEpIhlZ9/57BMFg6daMsQ51gFGtoR
+         OYPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283325; x=1797888125;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
+        b=nSVQKAlzWC1aXQnXZUUVLRJroGwP+ig5NLg4Tx6tejfqHoz7weum9dEGv+VP8vHCyS
+         WrlkdoSjWvI5Firn1jqsa2E3qvqxgwFQ5PvSIC3c3AcE3XNZbRzoRp24SU0oa5twGHYm
+         4HvrQQguuSmXyjcWqsLiRUXxh0jBsxmhsUGEiPn6BYE9sb/E4k8AyK/Imy9Me+JNHSVb
+         EDE3N6O3Z0BoHaYRZGzYaBO8uvrElnLSEKbGNDY7UJoYeyTuBtDUmW1xEPO3yEyEbLfn
+         ojq2QagIFq2wDTXLG4knxj3fIW0kCDK2Hv3U0wtiR0gWfvkaqZOCdgD7roDmbgIh290I
+         iadQ==
+X-Forwarded-Encrypted: i=1; AL+hErEc5vJYcaxfFKijawUpTGc62H2kCLi7LD64tzQC7O51H1/RX6j0Oj/l5y1zW3Y9G9IyAxiQoOg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwjeZMQt8QACE0HDx3FPwyjEAWxlH2Fdes9NZlt0N3Gl4vFBMQ
+	rYWBV36lUbeGwj6pInOwO5yZiSQQiZRA7XskAGF9lsb9Hg04IjwYmr/7Z2MFRl2nu7A=
+X-Gm-Gg: AZFdTZdYR1kTXS9VDIXqSvRGi2aQ2DcqJD5hmQFh3nyrVVPm8ajLmYdU7DjwSmOO78N
+	Px4Q0buf/EFtYcyX5sW7gomFSUGrZWTz+1d2mKl9Mleg1XpTvRQniKu3+kRQaUd9b4A87JxXeaR
+	rApZae8RqlN1glNa1dlHqwTLgu36+O+KprEx1byjM371lFObeh9gMaqJYVFXEcClRVtCJQp+O67
+	Ievh7CPnDx6fl92zBdvXUFAnZ+EIj4O1D72xR8dwb1iYmBX/fDBLhpHuUR0HNUqtn2h+IBxaTPR
+	qLAFglPfjHM3ij/yCh7Cv0hFdloyLP16+Sih8n1TxqCuTs/hL7eOqIIODgIOoLbVguvZex5NV9C
+	45kvycCreiQ4/erg1nE9XySeuZZ0YoJmBNhmYW6b3s3R8gXLFbx9z6FFhpy9lpwK7Ich8piyfCv
+	vkLAsa6a6OuoVW+G05guNPRpfoH9sX+mMseo5nrCGY19LWMcXoE4Rw2JstUHmY3ACoWlPmye01C
+	rmxYs8iGVMmwMJaxfGF5IYNBiSEqHqF7/ZHc33pf/8fSpz5flYF0kgpQDa802yJG38BzSZiJwd0
+	jCo6nQoiD2cdDCVGXbFY5+wFID1r8qCsW1nRuVi50Jo1Li0NMsWjzNAAi2fDLN63R3J6swjZzsS
+	emhGto4ujctqx9G3w+uF/UBgwjcE=
+X-Received: by 2002:a05:7300:b505:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-389f63c86d1mr9909263eec.17.1797283324834;
+        Mon, 14 Dec 2026 13:22:04 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abd14sm31490721eec.13.2026.12.14.13.21.55
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm33359968eec.4.2026.12.14.13.22.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:21:55 -0800 (PST)
+        Mon, 14 Dec 2026 13:22:04 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
-To: Donald Hunter <donald.hunter@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Taehee Yoo <ap420073@gmail.com>,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH net-next] netlink: specs: rt-link: add the amt link kind
-Date: Mon, 14 Dec 2026 21:21:53 +0000
-Message-ID: <20261214212153.1957916-1-omar@blockcast.net>
+To: netdev-bot+sashiko@kernel.org
+Cc: ap420073@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	willemb@google.com
+Subject: Re: [PATCH net-next v6 07/12] amt: send the AMT gateway control plane over IPv6
+Date: Mon, 14 Dec 2026 21:22:01 +0000
+Message-ID: <20261214212202.1962680-1-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179627240022.3146.8274048803110548214@kernel.org>
+References: <20261202043200.286260-8-omar@blockcast.net> <179627240022.3146.8274048803110548214@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,102 +112,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the amt (Automatic Multicast Tunneling) link kind, so that
-YNL can create and dump amt devices without a hand-built IFLA_INFO_DATA.
+On Thu, 03 Dec 2026 04:33:20 +0000, netdev-bot+sashiko@kernel.org wrote:
 
-The types follow amt_policy and amt_fill_info() in drivers/net/amt.c:
-the ports are big-endian u16 and the IPv4 addresses big-endian u32.
-The set is IFLA_AMT_MODE to IFLA_AMT_MAX_TUNNELS, the attributes in
-include/uapi/linux/amt.h.
+This is deliberate, and 2/12's message says so: control messages pass no
+netdev, so they stay out of tx_packets and tx_bytes as for IPv4, and a
+drop after the hand-off to IPv6 output is not counted in tx_errors.
+udp_tunnel6_xmit_skb() returns void, so amt_send_ctrl_v6() cannot count
+it itself; the only way is to pass amt->dev, which would also count every
+Discovery and Request as a transmitted packet. A lost Discovery or
+Request is retried, so I would leave it.
 
-Assisted-by: LLM
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
----
-Asked for by Antonio Quartulli in review of the amt offload RFC. The IPv6
-outer transport and the per-tunnel limits series are not in net-next; each
-adds its attributes to this spec in its own series.
-
-Checked on net-next 71a58f7ebc7c: the spec validates, ynl-regen.sh leaves the
-tree clean, rt-link-user.c builds against include/uapi/linux/amt.h, and YNL
-creates and reads back an amt relay and a gateway on a booted kernel.
-
- Documentation/netlink/specs/rt-link.yaml | 50 ++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
-
-diff --git a/Documentation/netlink/specs/rt-link.yaml b/Documentation/netlink/specs/rt-link.yaml
-index 81b586339..67719a658 100644
---- a/Documentation/netlink/specs/rt-link.yaml
-+++ b/Documentation/netlink/specs/rt-link.yaml
-@@ -847,6 +847,15 @@ definitions:
-     entries:
-       - p2p
-       - mp
-+  -
-+    name: amt-mode
-+    enum-name: ifla-amt-mode
-+    name-prefix: amt-mode-
-+    header: linux/amt.h
-+    type: enum
-+    entries:
-+      - gateway
-+      - relay
-   -
-     name: br-stp-mode
-     type: enum
-@@ -2368,6 +2377,44 @@ attribute-sets:
-         name: mode
-         type: u8
-         enum: ovpn-mode
-+  -
-+    name: linkinfo-amt-attrs
-+    name-prefix: ifla-amt-
-+    header: linux/amt.h
-+    attributes:
-+      -
-+        name: mode
-+        type: u32
-+        enum: amt-mode
-+      -
-+        name: relay-port
-+        type: u16
-+        byte-order: big-endian
-+      -
-+        name: gateway-port
-+        type: u16
-+        byte-order: big-endian
-+      -
-+        name: link
-+        type: u32
-+      -
-+        name: local-ip
-+        type: u32
-+        byte-order: big-endian
-+        display-hint: ipv4
-+      -
-+        name: remote-ip
-+        type: u32
-+        byte-order: big-endian
-+        display-hint: ipv4
-+      -
-+        name: discovery-ip
-+        type: u32
-+        byte-order: big-endian
-+        display-hint: ipv4
-+      -
-+        name: max-tunnels
-+        type: u32
- 
- sub-messages:
-   -
-@@ -2427,6 +2474,9 @@ sub-messages:
-       -
-         value: ovpn
-         attribute-set: linkinfo-ovpn-attrs
-+      -
-+        value: amt
-+        attribute-set: linkinfo-amt-attrs
-   -
-     name: linkinfo-member-data-msg
-     formats:
-
-base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
+v7 adds a comment at the call and no code change.
