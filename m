@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291323;
-	b=O++hhlxPilXbq+7t1vxwKWz55fR0uJthOVeR8iTlwlsC6GXTRbhrjtETcc7O3Z9wUUbc
-	 62Pw1zIdiwTnMZYqWmy3ou/4NFoDmosIJ7sgs2TmEza8ipB08G1L/9hM7sD6AhjQtulaw
-	 nJlRd9nrskdo5lbMT2YG4SqYAtnX8+6Eh4T16/3kjg+4zLRPp7JlPFSNWHQCS5LVnEmfo
-	 LkNzKCb+/5723TZHVwMlWNlsofov2pOJb89DkU42E/64uquFH0DdImQ+Ogr9byvAktENj
-	 wwv5Fsb/PKNj0vptOh2EdrWh6rQZBVgO4GXVpTmXELgpkIvwMH+ZSj1UVnsoFJU05tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291323;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y98XW6Dh3m2rl/ySSMbqI2NgXSVBCs+Yw7OSiusFlC4=;
-	b=V79QCBugo0MKUl4s7ff4yOfWrYWQSGeT6mkSk4Pg3WU0lVCGIRY/0f5kkuqHJUkLL0d4
-	 j7qd0JnRJhIUClHaN4h99SmMoehxHiyh5GkbQtGulwxCEa/LIiDJ12SZTlBkxQNlyo9Z5
-	 v4RbfcH+blPbzBMP1Bj5xPGGmFDa0E+77CaYzfm9rExxYm/5UETFCTwRAkr3R9jOVCWhR
-	 LYhZiofEhVqBX1fypmCDrlegEw371PLgh5nVw8ajgw4M4N0B2dPXMXv4luRfVibUOBpxt
-	 Vj1iWH0FwAQgXynsi2QVuEAIYtjwk38PB2VIVOep1zP0x7BJJ9vrt+ia0NgF4PbZg7Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=O0xWvf5e;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797291520;
+	b=mxpsx1T3+J7PPiwdfKlZmxXrjA68PGMUjHu/8uk6K3ENooFFGrQOIjLyDwyT6johLdiY
+	 CBUUsjx7nq9oVfYOnMb6iADO8iBZIQOFxK2ow8L4apD4nlhDYdK0Wl19vqlmUCX5KSQ6u
+	 S2F98pFZMIgOuyFoCoDSa++dL1ef0Mnx5/Q/COw+c6mIinxDAOlQZXvGeLnE/p9p4wyIk
+	 e+/tBMPf95jUn0aOVsmEsl1Iogrj1tWjBiE2mtc52uSv5bWQV51sj2+w0HSGSFkvm0y9A
+	 tSUANBBxh+BCpZbtpeE6JA4ZkPY4GctboAT+AWFfpOzFSg5AGFcyaDLXGSPWgcFoTmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291520;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MSQjnIMSKh76O76G+B9Ovb0XrFez7hfxl5mAsv93dRc=;
+	b=hDLPdO43/JpyK7KIeYeNMahcpGMIgRbPv9m1Fw3HHFbj508DeGoj5vK4NeQjIBmV/fmN
+	 2xiAl8GI5WS6P8JBIcdmDgAkwKVcY+2r9jGDpMOx4viECmAmqDKfMQg4b1EGJIoUlLcc9
+	 f0Zj4Xr4srWaY0m2Loq2fAXFfqHdZJySzLAD7gL7I5WAowo0hpI59VvQHdQjsO6M4WxRD
+	 3HOaMSw5ICqu2e03AaPsKRzjdatR+4jrowAm9kmw9n+jR2qFfte6Gh+6eK77Yq1R9nCuu
+	 sM9xBuIpVL4W64daQJf/bm7uQAznvs4jSV/qqNt4RgJT2v/sgmkHSBA/igIEMAArnEw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H19lhHM1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0827606A33C;
+	Mon, 14 Dec 2026 23:38:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H19lhHM1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797291520;
+	b=ZZGriEbkx08hHEvGLyScvBf4opzpev0f4dumg7U4w1HSbgaENTIZn7dHAdi7GdrCgxvk
+	 n9mFj7FscHvouzHKxWPLl3ljglnWUBsK+yo+oipO0vE7l8K2meHh3ijl4wvc2MnMXKeWQ
+	 c8Ukhut0mAzFHH5i2xNh3Xb8QwHY4tWLucFanZtKeLKPtYe1e6KRp7A58fWCBQuy1cz2e
+	 Qhgu/Uw0S54D/KfPbV/IqrSYXsQTR2adj1Wki4aHhjpL1dZCvqb/Ij3wMkAF96BaJXCBH
+	 OG6YiV5e4aRcz0ou89U4UYZ6O2bC6YyJryO4nfJOxDH6WbXVgVVW5glxJ/TlLXqISag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797291520;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MSQjnIMSKh76O76G+B9Ovb0XrFez7hfxl5mAsv93dRc=;
+	b=uXkcskCx7lMZo44qHsT5XS0FqpcolQIAVRTEoyc1ItizO1dNXEkogkiDgwCC73Sws5DN
+	 n++GvcWywBqCRcf9DemCHKqNOh/QIhtHu8yvH+ezks+0G6aK8U028TWHWs7VKg70HcAtv
+	 bIDeavswtIi1oa9Ft3ojz9vR8vsdOiSaOyo8kXN3qXvzMxXJVgo/bd/TgV179rBnBJtEc
+	 WnW6Clrro2Poh08nTWWuhvkwwfJtvdlXivYT7daM153iZKZTsx4ZpsG+ldblw8gOnfM16
+	 /1Kz/rNaQREmMlwnbr/4tqsnp4vtbu/XOKauOd+qkoCtSWSiE2lboRcE9CkP073BrQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C15960A5BCC
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C15960A5BCC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=O0xWvf5e
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a3a7cb097so184910eec.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:35:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1797291322; x=1797896122; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y98XW6Dh3m2rl/ySSMbqI2NgXSVBCs+Yw7OSiusFlC4=;
-        b=O0xWvf5e1taYNMcYgklTDdMUx8OkUwWgFOr3X14R3VUO0Skp8aoqubJxBOYbvIyhRK
-         /TKnBJX/7hxG3BYwHZf1+vYRIP+g3dc2dwD+qG9ZuKlAABR73xVKTF2FVbKHfjNePVIg
-         vwua10Od3oa8F6v5hdj+IPogu5Ee7AvWGQ7I2i0qaxMwM9SNv9bXgQaEEXf8xDN7weMu
-         9ZWVrAfHsP/eJ1RCcuA1ohDtY0yhX4me5x5RoODvCwfy6sTcjW1wjjgYs3c06qRSpFTu
-         dMMMRVzDiW2JMbwfv7Hcw9bSiwh+m4fckeAdYCG0ioq5K/geQIVjLwG+LGiNYnb6UTmN
-         mxUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291322; x=1797896122;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y98XW6Dh3m2rl/ySSMbqI2NgXSVBCs+Yw7OSiusFlC4=;
-        b=UGEAP3hi6gRld/GwKpzSz3cSYQYKq8LWC+HyazTmV5e7Gm4JMCEZ7RlWe/IUc3yLF7
-         Muy/FC+f+qIVZAtjSJjZgsku1LsVlH2S4xGdvCDkMItEnsWGH/a8+o/CCRfpaaOpTLFq
-         yFtz9PxsHlt58iPlsxJp7zOpyV0O+24Q7/zBWCd1LNvQthX7FWTaIOu4lopAQQZpbspO
-         bkv4YhUQcNctGJJjbBN7jXslECJpcrcZXoXv6xvLi4MBFrnaOZG9iwOtvRUnr9q/Qeru
-         8AQqnPt45SnnUTsZRJmSw5u/TzwTVGZ0DACww6DgDzG1tF7FXepZjj3Y6Wu65xRhH1RM
-         rhiA==
-X-Forwarded-Encrypted: i=1; AL+hErE91JR/p4WC3X4mvIo05tjICAS1PXhOefjqfQB3EIr2GeFSS0WTuweLu6h8qFuypXSQZKBfMTw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z923GqTtaV9C0H+qzU42FUf+750c0mBgwAt5XxpmryScTVkej0y
-	Zrrj+RWnhsMRzjLvDWCCVgK1C4T8v2DNYdH9LMky31khbyI+O1TDMD9/bmd1+ZZsBhE=
-X-Gm-Gg: AZFdTZcZ6awT0gNj9dwQkgyGcg5lVxxpXZA495CLXH/YUBTTBBeTX3/N2wuYy6GxpFR
-	wSX3XN6DVBWRcs42ZUsOZdDZOLEM2a2E0T2If06dUIWQJmj0LngfxknY5zWQ8jpAkvzmaJnIm9D
-	Z3O0uhsN9KhOLrbdmLA5hzWbgXJAXYvnUhUTz0yNReU/pS+cT6JXst9kw8iT8EmCG+NATViRGnz
-	HhyLJAcLBa4jmrDonFqRhEnq1jjseBmWpfrDuvojWW3csirA63fAufrVQfePhvTb/0h4JHwka3T
-	iPpTt2IJbae4pxKGOJdxECUfGviwyRT4tU4+At5O7PGsUZBgho+aluTQJsAYe1SbyDzpHL/bIIL
-	1kaqhnLhnZNmZr9B1X4RNeDKVuUFMQGSfBFfbvfskvYwN5FLySo6S/CGIM9OcnVmuHYyHDIpwVI
-	JPubuhKCX01rNhvd5n4nqkHYX7Ds9A/uKNXmYWQ08KXkT1kYf8B52b2Nwdc8jAla/jikzdTSFIM
-	TWfBFKm6qlOT1lrxz9WivqFHO02KJcGc3vc/OMl+1rZcyj3D/7PzhKWFatyYvdh0OO40GI5w6Zf
-	8Yz6kqwcRHk8cvMpmgrvZOFbbYyTFME8Q7QfTtxa13yx+fQqV/2kuPtvFedyPxLNW9sHb4o+wM/
-	WgPrt/PvA6t/GbgX7NeNE9d9rGQ0=
-X-Received: by 2002:a05:7300:4313:b0:389:c43e:5e0a with SMTP id 5a478bee46e88-38a40b896cbmr289089eec.37.1797291321286;
-        Mon, 14 Dec 2026 15:35:21 -0800 (PST)
-Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3a2d9sm250035eec.19.2026.12.14.15.35.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:35:20 -0800 (PST)
-From: Omar Ramadan <omar@blockcast.net>
-To: Taehee Yoo <ap420073@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net-next v7 12/12] selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
-Date: Mon, 14 Dec 2026 23:34:54 +0000
-Message-ID: <20261214233455.666983-13-omar@blockcast.net>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214233455.666983-1-omar@blockcast.net>
-References: <20261214233455.666983-1-omar@blockcast.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id EB7371F01564;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797291520;
+	bh=MSQjnIMSKh76O76G+B9Ovb0XrFez7hfxl5mAsv93dRc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=H19lhHM1MSydqUI73nly0YGs1KemDxWBzoNgRgyPDLWM7aQExM1H1m5wC069BoYZ7
+	 N/kFqSIrn7+YlLgsYXpc/2C78Q3PAUKs9PbUBe3QA9NRqhNWnRRqRgNpSs5Pm8OtCs
+	 7XlBeF9Pz3ts3z/isO6WU1JYIOTAofT23/gQRE41w94lKaOmla5XozKojSYxUO10O+
+	 1poYj1rP5eoB48XTl6cMRTOAN/vi8u2c5oKAHHSzlcGGJucgHawnR6w3UKhdzCpFBl
+	 n+i8SPR+drtNOaS7M7dB3CPdxk1VzYs6/M7yFOVWmdepWSv2qhruUNrdpWjlNMsHeq
+	 zXidQHf7DRasA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 74A4353DD2;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
+From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
+Date: Mon, 14 Dec 2026 15:38:00 -0800
+Subject: [PATCH net-next v14 01/15] dt-bindings: net: add onsemi's S2500
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,286 +82,193 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-s2500-mac-phy-support-v14-1-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Richard Cochran <richardcochran@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>, 
+ Piergiorgio Beruto <piergiorgio.beruto@gmail.com>, 
+ Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Jerry Ray <jerry.ray@microchip.com>, 
+ Ciprian Regus <ciprian.regus@analog.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=4417;
+ i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
+ bh=yXnG3yR2eh5XiVODirTC6KeqEilami6ukk9Sv0q/oDU=;
+ b=adtt5i01P9ASufnjr8MZvlP2z7d/kfs7rdp7sd98h62l4GxV1ZpQo5z8YGVZVLu+99dbiZuee
+ uR169vTAJ+nCHiBmVsWzhmOFa1krQpdIWO9OeWbAOWNorgM+9vm8uKg
+X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
+ pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
+X-Endpoint-Received: by B4 Relay for
+ Selvamani.Rajagopal@onsemi.com/20260531 with auth_id=803
+X-Original-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+Reply-To: Selvamani.Rajagopal@onsemi.com
+Content-Transfer-Encoding: 7bit
 
-amt_v6.sh checks the data plane with valid attributes only. The
-link-creation rules for IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6
-are not exercised.
+From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-This adds a companion without a data plane: one netns and one dummy
-device. It checks that the IPv6 local and discovery addresses of a
-gateway, and the local address of a relay, read back through
-amt_fill_info(), that a relay reports no discovery address, that an IPv4
-gateway still creates and reports its IPv4 discovery address, and that
-an IPv4 relay still accepts the IPv4 discovery address it has always
-ignored. It then checks each rejection: a gateway without a discovery
-address, a gateway whose local and discovery addresses differ in family,
-an IPv6 relay given a discovery address of either family, an IPv4 relay
-given an IPv6 one, and an unspecified, loopback, multicast or
-IPv4-mapped IPv6 local or discovery address. Each is matched on its
-extack message, so a rule that fails for the wrong reason is not a pass.
-The unspecified and multicast cases need iproute2 to pass those
-addresses on as given, which it does: ip/iplink_amt.c tests
-is_addrtype_inet(), true for "::" and multicast, and the IPv6 branch of
-the iproute2 patch adds its attribute without a test.
+Add device tree binding for the onsemi S2500 IEEE 802.3cg
+compliant Ethernet transceiver device.
 
-Not covered, as iproute2 cannot express them: both `discovery <v4>` and
-`discovery <v6>`, or both `local` forms, in one command, and a 16-byte
-IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP.
+S2500 has both Media Access Controller (MAC) and 10BASE-T1S
+Ethernet PHY. MAC implements 10 Mbps half duplex Ethernet
+MAC. Communication between the host and MAC-PHY is defined in
+OPEN Alliance 10BASE-T1x MACPHY Serial Interface document.
 
-The probe skips on an iproute2 without IPv6 AMT support: one that
-rejects the literal or does not know amt, or that packs the 16-byte
-literal into the IPv4 attribute. This kernel refuses that with "binary
-attribute size out of range", logged as a passing test before the skip;
-a kernel without that rule truncates it to an IPv4 address (`discovery
-2001:db8:a::2` reads back as 32.1.13.184), and the probe skips on that
-readback only. It also skips on a kernel that ignores the attributes
-("Local attribute is required"), has no amt ("Unknown device type") or
-no IPv6. Any other failure to create the probe link, and any other
-readback without a colon, is a FAIL.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Assisted-by: LLM
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- tools/testing/selftests/net/Makefile     |   1 +
- tools/testing/selftests/net/amt_gw_v6.sh | 219 +++++++++++++++++++++++
- 2 files changed, 220 insertions(+)
- create mode 100755 tools/testing/selftests/net/amt_gw_v6.sh
+changes in v14
+  - No change
+changes in v13
+  - No change
+changes in v12
+  - No change
+changes in v11
+  - No change
+changes in v10
+  - No change
+changes in v9
+  - No changes
+changes in v8
+  - Changed the interrupt type to level triggered
+  - Added reset-gpios entry that was recently supported.
+changes in v7
+  - Added the missing review tag
+  - Removed the word YAML from the commit message
+changes in v6
+  - Moved the signed off information to the right place.
+changes in v5
+  - no changes
+changes in v4:
+  - added spi-max-frequency as suggested by AI review
+  - changed interrupt to IRQ_TYPE_EDGE_FALLING as it is
+    being taken care in net (stable) branch
+changes in v3
+  - Removed URL link that failed verification
+changes in v2
+  - removed spi-max-frequency entry
+  - changed the compatible string to s2500
+changes in v1
+  - Added the first version of YAML file for onsemi MAC-PHY
+---
+ .../devicetree/bindings/net/onnn,s2500.yaml        | 71 ++++++++++++++++++++++
+ MAINTAINERS                                        |  6 ++
+ 2 files changed, 77 insertions(+)
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index f4c3bcd52..bb09428bb 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -9,6 +9,7 @@ CFLAGS += -I../
- TEST_PROGS := \
- 	altnames.sh \
- 	amt.sh \
-+	amt_gw_v6.sh \
- 	amt_v6.sh \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
-diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-new file mode 100755
-index 000000000..e69285585
+diff --git a/Documentation/devicetree/bindings/net/onnn,s2500.yaml b/Documentation/devicetree/bindings/net/onnn,s2500.yaml
+new file mode 100644
+index 000000000000..e1df674c0f1e
 --- /dev/null
-+++ b/tools/testing/selftests/net/amt_gw_v6.sh
-@@ -0,0 +1,219 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Netlink coverage for IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6 and the
-+# rules that validate them; amt_v6.sh covers the data plane. Not covered, as
-+# iproute2 cannot express them: `discovery` or `local` in both families in one
-+# command, and a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP.
++++ b/Documentation/devicetree/bindings/net/onnn,s2500.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/onnn,s2500.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+# shellcheck disable=SC1091 # lib.sh is not followed
-+# shellcheck source=lib.sh
-+source lib.sh
-+# shellcheck disable=SC2154 # set by lib.sh
-+KSFT_SKIP=$ksft_skip KSFT_FAIL=$ksft_fail
++title: onsemi S2500 10BASE-T1S MACPHY Ethernet Controllers
 +
-+readonly V6_LOCAL="2001:db8:a::1"
-+readonly V6_DISC="2001:db8:a::2"
-+# What an iproute2 that packs the literal into a 4-byte attribute reads back.
-+readonly TRUNC_DISC="32.1.13.184"
-+readonly V4_LOCAL="192.168.0.1"
-+readonly V4_DISC="192.168.0.2"
++maintainers:
++  - Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 +
-+# add_amt <name> <args...>: create an amt link on gw_dev, stderr in $ADD_ERR.
-+add_amt()
-+{
-+	local name=$1; shift
++description:
++  The S2500 combines a Media Access Controller (MAC) and an
++  Ethernet PHY to enable 10BASE-T1S networks. The Ethernet Media Access
++  Controller (MAC) module implements a 10 Mbps half duplex Ethernet MAC,
++  compatible with the IEEE 802.3 standard and a 10BASE-T1S physical layer
++  transceiver integrated into the S2500. The communication between
++  the host and the MAC-PHY is specified in the OPEN Alliance 10BASE-T1x
++  MACPHY Serial Interface (TC6).
 +
-+	ADD_ERR=$(ip -n "$GW" link add "$name" type amt dev gw_dev "$@" 2>&1)
-+}
++allOf:
++  - $ref: /schemas/net/ethernet-controller.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
 +
-+# amt_field <name> <key>: one attribute as amt_fill_info reports it.
-+amt_field()
-+{
-+	ip -n "$GW" -d -j link show "$1" 2>/dev/null |
-+		jq -r ".[0].linkinfo.info_data.$2 // empty"
-+}
++properties:
++  compatible:
++    const: onnn,s2500
 +
-+# check_test <message> <test args>: check_err on the status of [ <test args> ].
-+check_test()
-+{
-+	local msg=$1; shift
++  reg:
++    maxItems: 1
 +
-+	[ "$@" ]
-+	check_err $? "$msg"
-+}
++  interrupts:
++    description:
++      Interrupt from MAC-PHY asserted in the event of Receive Chunks
++      Available, Transmit Chunk Credits Available and Extended Status
++      Event.
++    maxItems: 1
 +
-+# Probe on the readback, not only the exit code: an iproute2 without the IPv6
-+# attributes may pack the literal into the 4-byte attribute, which this kernel
-+# refuses and an older one truncates. Skip only for missing IPv6 AMT support.
-+probe_v6_gateway()
-+{
-+	local got
++  reset-gpios:
++    description:
++      GPIO connected to the active-low RST_N pin of the MAC-PHY.
++    maxItems: 1
 +
-+	if ! ip link help 2>&1 | grep -q amt; then
-+		echo "SKIP: missing amt support in iproute2"
-+		exit "$KSFT_SKIP"
-+	fi
++  spi-max-frequency:
++    maximum: 25000000
 +
-+	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
-+	     discovery "$V6_DISC"; then
-+		case "$ADD_ERR" in
-+		*"binary attribute size out of range"*)
-+			# An older iproute2: the exact attribute length refused
-+			# the 16 bytes.
-+			RET=0
-+			log_test "16-byte IPv4 address attribute is refused"
-+			echo "SKIP: iproute2 lacks IPv6 AMT support"
-+			exit "$KSFT_SKIP"
-+			;;
-+		*"Local attribute is required"*|*"expected rather than"*|\
-+		*"IPv6 support is disabled"*|*"Unknown device type"*)
-+			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
-+			exit "$KSFT_SKIP"
-+			;;
-+		esac
-+		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
-+		exit "$KSFT_FAIL"
-+	fi
-+	got=$(amt_field amtprobe discovery)
-+	ip -n "$GW" link del amtprobe
-+	if [[ "$got" != *:* ]]; then
-+		# Only a truncated literal is a skip; any other readback is a
-+		# FAIL.
-+		if [ "$got" != "$TRUNC_DISC" ]; then
-+			echo "FAIL: discovery read back as '$got'"
-+			exit "$KSFT_FAIL"
-+		fi
-+		echo "SKIP: iproute2 lacks IPv6 AMT support (read back '$got')"
-+		exit "$KSFT_SKIP"
-+	fi
-+}
++required:
++  - compatible
++  - reg
++  - interrupts
++  - spi-max-frequency
 +
-+test_v6_gateway_roundtrip()
-+{
-+	RET=0
-+	add_amt amtg6 mode gateway local "$V6_LOCAL" discovery "$V6_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	check_test "discovery did not read back as $V6_DISC" \
-+		"$(amt_field amtg6 discovery)" = "$V6_DISC"
-+	check_test "local did not read back as $V6_LOCAL" \
-+		"$(amt_field amtg6 local)" = "$V6_LOCAL"
-+	ip -n "$GW" link del amtg6 2>/dev/null
-+	log_test "v6 gateway: discovery round-trips through fill_info"
-+}
++unevaluatedProperties: false
 +
-+test_v6_relay_roundtrip()
-+{
-+	RET=0
-+	add_amt amtr6 mode relay local "$V6_LOCAL"
-+	check_err $? "create failed: $ADD_ERR"
-+	check_test "local did not read back as $V6_LOCAL" \
-+		"$(amt_field amtr6 local)" = "$V6_LOCAL"
-+	check_test "a relay reported a discovery address" \
-+		-z "$(amt_field amtr6 discovery)"
-+	ip -n "$GW" link del amtr6 2>/dev/null
-+	log_test "v6 relay: local round-trips, no discovery reported"
-+}
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    spi {
++      #address-cells = <1>;
++      #size-cells = <0>;
 +
-+test_v4_gateway_unchanged()
-+{
-+	RET=0
-+	add_amt amtg4 mode gateway local "$V4_LOCAL" discovery "$V4_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	[ "$(amt_field amtg4 discovery)" = "$V4_DISC" ]
-+	check_err $? "discovery did not read back as $V4_DISC"
-+	ip -n "$GW" link del amtg4 2>/dev/null
-+	log_test "v4 gateway still creates (no ABI change)"
-+}
++      ethernet@0 {
++        compatible = "onnn,s2500";
++        reg = <0>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&eth0_pins>;
++        interrupt-parent = <&gpio>;
++        interrupts = <25 IRQ_TYPE_LEVEL_LOW>;
++        spi-max-frequency = <15000000>;
++      };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0675dbf094ac..bd1d091ab23a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21012,6 +21012,12 @@ S:	Supported
+ W:	http://www.onsemi.com
+ F:	drivers/net/phy/ncn*
+ 
++ONSEMI S2500 10BASE-T1S MACPHY ETHERNET DRIVER
++M:	Selvamani Rajagopal <selvamani.rajagopal@onsemi.com>
++L:	netdev@vger.kernel.org
++S:	Supported
++F:	Documentation/devicetree/bindings/net/onnn,s2500.yaml
 +
-+# An IPv4 relay has always ignored IFLA_AMT_DISCOVERY_IP, and still must.
-+test_v4_relay_unchanged()
-+{
-+	RET=0
-+	add_amt amtr4 mode relay local "$V4_LOCAL" discovery "$V4_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	ip -n "$GW" link del amtr4 2>/dev/null
-+	log_test "v4 relay still accepts a v4 discovery (no ABI change)"
-+}
-+
-+# expect_reject <description> <extack substring> <args...>: the create must
-+# fail, and for the stated reason.
-+expect_reject()
-+{
-+	local desc=$1 want=$2; shift 2
-+
-+	# shellcheck disable=SC2034 # read by check_err in lib.sh
-+	RET=0
-+	add_amt amtbad "$@"
-+	check_fail $? "link was created but should have been rejected"
-+	ip -n "$GW" link del amtbad 2>/dev/null
-+	grep -qi -- "$want" <<< "$ADD_ERR"
-+	check_err $? "rejected for the wrong reason: $ADD_ERR"
-+	log_test "$desc"
-+}
-+
-+require_command jq
-+if [ ! -e /proc/net/if_inet6 ]; then
-+	echo "SKIP: the kernel has no IPv6"
-+	exit "$KSFT_SKIP"
-+fi
-+trap cleanup_all_ns EXIT
-+setup_ns GW || exit "$KSFT_SKIP"
-+ip -n "$GW" link add gw_dev type dummy
-+ip -n "$GW" link set gw_dev up
-+ip -n "$GW" addr add "$V4_LOCAL/24" dev gw_dev
-+# nodad: only read back, never used to send.
-+ip -n "$GW" addr add "$V6_LOCAL/64" dev gw_dev nodad
-+
-+probe_v6_gateway
-+
-+test_v6_gateway_roundtrip
-+test_v6_relay_roundtrip
-+test_v4_gateway_unchanged
-+test_v4_relay_unchanged
-+expect_reject "gateway without discovery is rejected" \
-+	"Discovery attribute" \
-+	mode gateway local "$V6_LOCAL"
-+expect_reject "gateway v6 local + v4 discovery is rejected" \
-+	"of the local family is required" \
-+	mode gateway local "$V6_LOCAL" discovery "$V4_DISC"
-+expect_reject "gateway v4 local + v6 discovery is rejected" \
-+	"of the local family is required" \
-+	mode gateway local "$V4_LOCAL" discovery "$V6_DISC"
-+expect_reject "v6 discovery in relay mode is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V6_LOCAL" discovery "$V6_DISC"
-+expect_reject "v4 discovery on a v6 relay is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V6_LOCAL" discovery "$V4_DISC"
-+expect_reject "v6 discovery on a v4 relay is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V4_LOCAL" discovery "$V6_DISC"
-+# iproute2 sends :: and multicast as given, so these reach amt_newlink(); the
-+# extack match in expect_reject() is what pins the kernel rule as the cause.
-+expect_reject "unspecified v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::
-+expect_reject "v4-mapped v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::ffff:192.168.0.1
-+expect_reject "loopback v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::1
-+expect_reject "multicast v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ff02::1
-+expect_reject "multicast v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ff02::1
-+expect_reject "loopback v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::1
-+expect_reject "unspecified v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::
-+expect_reject "v4-mapped v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::ffff:192.168.0.2
-+
-+exit "$EXIT_STATUS"
+ OP-TEE DRIVER
+ M:	Jens Wiklander <jenswi@kernel.org>
+ L:	op-tee@lists.trustedfirmware.org (moderated for non-subscribers)
+
+-- 
+2.43.0
+
+
