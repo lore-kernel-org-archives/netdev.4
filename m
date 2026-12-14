@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289571;
-	b=CyE6RHi/TzAX0ey5XY3SqACK9SMjMSR5JN/AhuZjZe0qbGcwqOIOSiJDS/nDQUcH8AZ8
-	 f7abTYbCqne7qQsAp8D1SbtfHsbpSBlf2RoyOSadO9Zm1gTRt5TBw6Ucrho+oJ/QfcZBo
-	 L41VmudHoEbLqNR3b3IFsLFm75ScBTcAHflORKqvTzs26wFdHjUI5rZVaTD5qjlw8kyDU
-	 owyKojIe/ua6sDB734/U8iDHkcVXkSz+IrmX0/aGCtsHuk/JCUEHDx+nYXuVP0gM8kgmY
-	 dgIouvIEOjmF8HalMfLeBju8MtuX9gZM+dnhmjjuAJAAXMcWZg/us5lFXzTeUUe9Vtw==
+	t=1797289697;
+	b=yTe5fwtUNhttPN3PkEw/6LVkJ0mV5Nr2cRdp9o2hunTmPkEi78sphtWrBe3yG4Hce64c
+	 xhCMO6CwfkRgoZqwVeR20drtBT7R/CBK/liR6J96Ud+bV9hfhsikdYQbKPPIfDW60a98+
+	 UH0MGFnkVky7xLiIMF0ObmEpZ3eEPw99Mv5LffjMnjmZyaAUEZkpHQz5vXilZFQppSLvK
+	 YAOEIA1/DXIGEJ/o/Tl+YGi7zuGrg9HvXIhsaBeTJZEegurmgwku9/HOoBSrTXWfD18cE
+	 up8PTZujg8fTuwvA0LwiKlJ29QsgRwqrdItc8CXwYD/SDek6Wb5zmCAfa4FfU0aEpiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289571;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Uq02kOquAOycfqIVscARqM081WFflsuSw0ASKz2tDkU=;
-	b=pXGjNTXJ1mnKySlmNA7M5nOdBAsGwxmugMuajcPkWrcL4Q4DLhWTEwLEDum402IumMBH
-	 4oKr8lf0U1woWytp2L7ybHFh+dK/+sqfp8gJa56iLNotuKyEj2H9n04tkIZq6/bXWRRq7
-	 TnIxsoPRXClPFQZeObY6YztZ0xPtxQ3imFrwbOGTB90meZERqUEgrAiP7GlzNFeUCO+i8
-	 HMMACgQD3BdTVuvj5YeZJ3VagBHLeBqEMyd9FqTjVm5fJojO6I7HRpAR5Q1wcWEIwHS0O
-	 0YBzCeMC5ztjPUQiEFS0aQ4nQjE6KVWiWh/Jfw4gAblwNvfXNSOkYj+cDjgGwfrpbaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289697;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ahxinjF+rdAmVE3SqVxhZCfXa4jSCsc4NmnFfwwC/dc=;
+	b=Y/jrcY1NeCzhbk+vxMi/AIdyJhxhz7n9vRHrtIBGlW6NDR0oZqjXcaV+/xLjeJyQU2rc
+	 ATSRqxrxFv2x1XoJqsd5pRMP4S38MBTdnho9pGvI2UJXcsBIWo/2n6b+L2RmF2rGMrxSp
+	 EDcMN286Oms+qmgtaFwQd55jEbaZVmNYjjXeh5wPRwuJ+TVFespD3IqbKLsmW0N2EP/KP
+	 mL3ntwBzJJMmFjTepbGOR1Wuyhvr5fOpnOwaw8qKzRMeZFSyhgRbptrQ/VSBAUz0OciHv
+	 Ns7MAtxifE69ze9jPQAroUjMwodrCWKa2BFMYb9zwWjUeHj3Z05cV5NsfcDf8ylPTGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpLMuy1m;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8IM3klq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53447606A31F
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:06:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53447606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BD4606A31D;
+	Mon, 14 Dec 2026 23:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpLMuy1m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797289571; x=1828825571;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Uq02kOquAOycfqIVscARqM081WFflsuSw0ASKz2tDkU=;
-  b=PpLMuy1mg3jCZN12N0T6te0sXkWPYyOGK1ucmcoV9xH6dIIwhZJaAei1
-   8jBJ0caZ99861YCL7V+52LkqSu3PNG7gW9YNp3xpUSUMLDoFF0JqV34RL
-   X0kU4fVZwXiWodDZVEguQK44oGa2QC/spI2TRE9+Ar6zj8UzSgk+oDjJY
-   BxoN6lQG0GRaLx6uxofMG2QHYDN4yWjDdM5/DMMT3StRscw/7xjT+nIXR
-   6ADZ6u6vdQzeHmrBmkvm3cTiVeh3BtuMtyhy0CLvM5G+D96EJIYUZlv4m
-   00H1YjnBaacnv7fKPqBYwbAsA1VLoZwXJ8M0uWUMZZkgbP6+L23P0kEOf
-   g==;
-X-CSE-ConnectionGUID: 8CXbESA4Q3m4wwb5Wu7B1A==
-X-CSE-MsgGUID: 4NBQGEAvT72iF/amKr8AQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6185880"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6185880"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:06:10 -0800
-X-CSE-ConnectionGUID: /IfmPWUUQLqhhj2VlOXisg==
-X-CSE-MsgGUID: s6M4mEhKSv+iP6/20WhLrg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16988930"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa009.fm.intel.com with ESMTP; 14 Dec 2026 15:06:08 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdF7M-00000000Hup-3fcj;
-	Mon, 14 Dec 2026 23:06:04 +0000
-Date: Tue, 15 Dec 2026 07:05:24 +0800
-From: kernel test robot <lkp@intel.com>
-To: carina.deaconu@ens-lyon.fr, netdev@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	thomas.begin@ens-lyon.fr, jhs@mojatatu.com, jiri@resnulli.us,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Subject: Re: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow
- to drop from, if multiple are equal
-Message-ID: <20261215070049.GGMUTIC4-lkp@intel.com>
-References: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8IM3klq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5712F1F00936;
+	Mon, 14 Dec 2026 23:08:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797289697;
+	bh=ahxinjF+rdAmVE3SqVxhZCfXa4jSCsc4NmnFfwwC/dc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=c8IM3klqE7vG+tm+5NjXaioI1Ak8M29I2MJIpaQXOCSJT6HO+w+owoIJ0Ol72EvYY
+	 GBtYVCaiwvHsKdIgDxaf/b8PwWVG+CFKTdB6/DmGYWPE7vF0JABcKw5MHLkjatP8bl
+	 9kKOgiWGXR8P2rqfwT16iRNcoUdkN7pJW0UEqnFmSBzhyhH24rD52/HYsSA5iz1w//
+	 asftPdxrWgbKaXK+Su6oEKPXzbQUMgEI2W5xpvgKwpxRZ/PF9pLSCludEeA906Emam
+	 h4A2y9KFoc9HD+raIzaG637g80YiHOcyrjC4KQLylRGTGDsB+m5yP7ZPTyRMqts/69
+	 RVbpwwF0Opsjg==
+Subject: Re: [PATCH net] net: mana: use software GSO for skbs that the
+ hardware can't segment
+From: netdev-bot+sashiko@kernel.org
+To: hamza@kernel.org
+Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
+ decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
+ kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
+ stephen@networkplumber.org, linux-hyperv@vger.kernel.org,
+ stable@vger.kernel.org, netdev-bot+sashiko@kernel.org
+Date: Mon, 14 Dec 2026 23:08:15 +0000
+Message-ID: <179728969587.3136.9243439041606385382@kernel.org>
+In-Reply-To: <20261210224748.1299763-1-hamza@kernel.org>
+References: <20261210224748.1299763-1-hamza@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,117 +66,159 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-kernel test robot noticed the following build warnings:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-[auto build test WARNING on net-next/main]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/carina-deaconu-ens-lyon-fr/net-sched-fq_codel-choose-random-fat-flow-to-drop-from-if-multiple-are-equal/20261211-191054
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261211181054.3255-1-carina.deaconu%40ens-lyon.fr
-patch subject: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow to drop from, if multiple are equal
-config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/reproduce)
+- [High] net: mana: mana_features_check() leaves CSUM offload set for
+  non-IP VLAN GSO
+- [Medium] In drivers/net/ethernet/microsoft/mana/mana_en.c,
+  mana_features_check() prevents LSO WQEs with an invalid MSS only by…
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215070049.GGMUTIC4-lkp@intel.com/
+--
 
-All warnings (new ones prefixed by >>):
+net: mana: use software GSO for skbs that the hardware can't segment
 
->> net/sched/sch_fq_codel.c:169:23: warning: variable 'drop_idx' is used uninitialized whenever 'for' loop exits because its condition is false [-Wsometimes-uninitialized]
-     169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
-         |                                     ^~~~~~~~~~~~~~~~
-   net/sched/sch_fq_codel.c:183:19: note: uninitialized use occurs here
-     183 |         flow = &q->flows[drop_idx];
-         |                          ^~~~~~~~
-   net/sched/sch_fq_codel.c:169:23: note: remove the condition if it is always true
-     169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
-         |                                     ^~~~~~~~~~~~~~~~
-   net/sched/sch_fq_codel.c:145:29: note: initialize the variable 'drop_idx' to silence this warning
-     145 |         unsigned int pick, drop_idx, i, threshold, len;
-         |                                    ^
-         |                                     = 0
-   1 warning generated.
+This patch clears the GSO features in mana_features_check() for skbs
+the hardware can't segment. These are skbs whose gso_size is larger
+than the MTU, and skbs that won't be IPv4 or IPv6 once
+validate_xmit_vlan() has pushed any tag the device can't insert. It
+also builds mana_features_check() unconditionally, makes it call
+vlan_features_check(), and advertises a new driver capability flag,
+GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION, to the PF.
 
+Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
 
-vim +169 net/sched/sch_fq_codel.c
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3e1a8..0a25539c1f372 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
 
-   137	
-   138	static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
-   139					  struct sk_buff **to_free)
-   140	{
-   141		struct fq_codel_sched_data *q = qdisc_priv(sch);
-   142		struct sk_buff *skb;
-   143		struct fq_codel_flow *flow;
-   144		unsigned int maxbacklog = 0, first_idx = 0, ties = 0, pos = 0;
-   145		unsigned int pick, drop_idx, i, threshold, len;
-   146		unsigned int mem = 0;
-   147	
-   148		/* Queue is full! Find the fat flow and drop packet(s) from it.
-   149		 * This might sound expensive, but with 1024 flows, we scan
-   150		 * 4KB of memory, and we dont need to handle a complex tree
-   151		 * in fast path (packet queue/enqueue) with many cache misses.
-   152		 * In stress mode, we'll try to drop 64 packets from the flow,
-   153		 * amortizing this linear lookup to one cache line per drop.
-   154		 */
-   155		for (i = 0; i < q->flows_cnt; i++) {
-   156			if (q->backlogs[i] > maxbacklog) {
-   157				maxbacklog = q->backlogs[i];
-   158				first_idx = i;
-   159				ties = 1;
-   160			} else if (maxbacklog > 0 && q->backlogs[i] == maxbacklog) {
-   161				ties++;
-   162			}
-   163		}
-   164	
-   165		if (ties <= 1) {
-   166			drop_idx = first_idx;
-   167		} else {
-   168			pick = get_random_u32_below(ties);
- > 169			for (i = first_idx; i < q->flows_cnt; i++) {
-   170				if (q->backlogs[i] == maxbacklog) {
-   171					if (pos == pick) {
-   172						drop_idx = i;
-   173						break;
-   174					}
-   175					pos++;
-   176				}
-   177			}
-   178		}
-   179	
-   180		/* Our goal is to drop half of this fat flow backlog */
-   181		threshold = maxbacklog >> 1;
-   182	
-   183		flow = &q->flows[drop_idx];
-   184		len = 0;
-   185		i = 0;
-   186		do {
-   187			skb = dequeue_head(flow);
-   188			len += qdisc_pkt_len(skb);
-   189			mem += get_codel_cb(skb)->mem_usage;
-   190			tcf_set_qdisc_drop_reason(skb, QDISC_DROP_OVERLIMIT);
-   191			__qdisc_drop(skb, to_free);
-   192		} while (++i < max_packets && len < threshold);
-   193	
-   194		/* Tell codel to increase its signal strength also */
-   195		WRITE_ONCE(flow->cvars.count, flow->cvars.count + i);
-   196		WRITE_ONCE(q->backlogs[drop_idx], q->backlogs[drop_idx] - len);
-   197		q->memory_usage -= mem;
-   198		__qdisc_qstats_drop(sch, i);
-   199		qstats_backlog_sub(sch, len);
-   200		WRITE_ONCE(sch->q.qlen, sch->q.qlen - i);
-   201		return drop_idx;
-   202	}
-   203	
+[ ... ]
+
+> @@ -612,10 +614,32 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
+>  		 */
+>  		features &= ~NETIF_F_GSO_MASK;
+>  	}
+> -	return features;
+> -}
+>  #endif
+>  
+> +	if (skb_is_gso(skb)) {
+> +		/* The HW stops the SQ if the MSS is larger than its maximum
+> +		 * payload size. The MTU never exceeds that.
+> +		 */
+> +		if (skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
+> +			features &= ~NETIF_F_GSO_MASK;
+
+[Severity: High]
+When the protocol after validate_xmit_vlan() is ETH_P_8021AD or
+ETH_P_8021Q, this clears NETIF_F_GSO_MASK but leaves NETIF_F_IP_CSUM
+and NETIF_F_IPV6_CSUM set. Can __mana_start_xmit() handle the
+software-segmented packets that this produces?
+
+vlan_features_check() only masks features for multi-tagged skbs.
+Both harmonize_features() and skb_segment() look through the VLAN
+header with skb_network_protocol():
+
+skb_segment()
+    proto = skb_network_protocol(head_skb, NULL);
+    ...
+    csum = !!can_checksum_protocol(features, proto);
+
+So csum is true, and the segments come out as CHECKSUM_PARTIAL. Their
+page frags (and SKBFL_SHARED_FRAG) are intact, and skb->protocol is
+still the VLAN ethertype.
+
+In __mana_start_xmit() each segment then misses both the ipv4 and the
+ipv6 check. mana_checksum_info() also looks at skb->protocol, so it
+returns 0, and the skb goes to skb_checksum_help(). For an skb with
+shared frags (sendfile(), splice(), MSG_ZEROCOPY), skb_checksum_help()
+calls __skb_linearize(), and nr_frags drops to 0. However,
+pkg.wqe_req.num_sge was already computed from the old nr_frags:
+
+    pkg.wqe_req.num_sge = 1 + skb_shinfo(skb)->nr_frags;
+
+mana_map_skb() then only fills in the head SGE.
+mana_gd_post_work_request() posts a WQE whose trailing SGEs are
+either all-zero (pkg.sgl_array) or uninitialized heap memory from
+kmalloc_objs() (pkg.sgl_ptr). Wouldn't the hardware then reject the
+WQE or DMA from bogus addresses?
+
+The stale num_sge after skb_checksum_help() might already be
+reachable with non-GSO in-band VLAN traffic. With this patch, though,
+every segment of a TSO flow over 802.1ad, or over 802.1Q without
+tx-vlan-offload, takes that path. That is exactly the traffic the
+patch is trying to fix. Even without shared frags, every segment
+now pays for a software checksum in the driver.
+
+Should this also clear NETIF_F_CSUM_MASK when proto isn't ETH_P_IP
+or ETH_P_IPV6, for non-GSO skbs too? Then skb_segment() and
+skb_csum_hwoffload_help() would finish the checksum before the
+driver sees the skb. Separately, should __mana_start_xmit() recompute
+num_sge after skb_checksum_help() linearizes the skb?
+
+[Severity: Medium]
+Is the MTU actually guaranteed to stay below the hardware MSS limit? The
+comment and the commit message both say it never exceeds that limit,
+but the driver doesn't seem to enforce this anywhere.
+
+ndev->max_mtu comes straight from the adapter_mtu that the PF reports:
+
+mana_probe_port()
+    ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+
+mana_bpf.c sets max_mtu from the same value. mana_query_device_cfg()
+only rejects values that are too small:
+
+    } else if (resp.adapter_mtu < ETH_MIN_MTU + ETH_HLEN) {
+        dev_err(dev, "Adapter MTU too small: %u\n",
+            resp.adapter_mtu);
+        return -EPROTO;
+    } else {
+        gc->adapter_mtu = resp.adapter_mtu;
+    }
+
+So it accepts any u16 value up to 65535.
+
+Suppose the PF reports an adapter_mtu above the 9K jumbo limit and the
+MTU is raised. Could a GSO skb with a gso_size between 9K and the MTU
+then pass this check and stop the SQ? tun, or a packet socket with a
+vnet header, can produce such a gso_size.
+
+If adapter_mtu is 16398 or more, the MTU can be set to 16384.
+__mana_start_xmit() then does:
+
+    pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
+
+and the value is written into the 14-bit client_data_unit field of
+struct gdma_wqe. A gso_size of 16384 would still be sent as an MSS of
+0, which is the case the commit message describes.
+
+The new GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION comment says the driver
+"never posts an LSO WQE with an MSS of 0 or above the MTU". That
+promise also seems to hold only if the PF reports a correct
+adapter_mtu.
+
+Could gso_size also be bounded by the hardware limit, or by the field
+width (GENMASK(13, 0))? Another option is to clamp adapter_mtu to the
+hardware maximum in mana_query_device_cfg().
+
+> +
+> +		/* __mana_start_xmit() can only segment IPv4 and IPv6 skbs.
+> +		 * validate_xmit_vlan() runs after this, and pushes a tag the
+> +		 * device can't insert into the packet.
+> +		 */
+
+[ ... ]
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210224748.1299763-1-hamza%40kernel.org
