@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215521;
-	b=lJR1LI2QuAaijSWJKdNYtLDS8AlZ49Rn24rQwmuB57yOiNvMjkwD7P2PNxBO4A3I30bW
-	 egHafpOvgzDg700r9oBNwBZp/eJ4yamF4m6F0i2QpCioNP596AjDFXzhgC7S9vbqnmsa7
-	 5MMEZGNGBW3caI7FGpT2UTi3QMu0h0Dw9Q1K6/LABMRVPy6a+qg4asx3As/j6YkLf9PRM
-	 6HS8gi8HlUopoN3+obB1koPin5L5T++xcYcaRPMRuMGQVOYOYNxm/mNa7XhKyGRlMcFMr
-	 I357zF99f4nktkpmDreDSuOMZ+zFKXKsSkDtqo706q4lYZ58s3EKcyYragMjKzC3duA==
+	t=1797215582;
+	b=qDG1wrTrJI8Bx7md/lWio+ygwuUNnIu0FXrq7py/FxbrzL5sFuNeddQd9tWZXMCTaYqg
+	 fqDF5ICRjePLNZjkPdlTWoix+3sdEG1V0AWtkOsj1zfhFLTrxfVG0LN9gkQEnes/wBj6A
+	 jm/B6POhDcuk8xsMznA5zVUePsYrOuEj9y6i2EPzbEaIGEpxQG6+XsScgsyD3bcsVlrAt
+	 8hi4qq8DSqgQ3CqN7NfjRLaptZtXErO7sPjSv0D7dMb2efFBUIyDLxYV+A/elOdMz+cqP
+	 R+JR5U8PQEvsopPzmc27tV4PfFzG6nYBt+Nb1Hu5OHnVf5xe8tmW9Imi7W+jwb0hpdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215521;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=QBfE6GrzysQGGuPVTTR4gnlKVl6NnLAYvBMbvK+yZ30=;
-	b=V8o4VPIpuUT1xFnf5X7RS1oGv7jtWM0qZyLdmTIcTOfP5AXjUMEZZV4cBsx9xPRHq2U5
-	 gbDNGmWJhO81GsQGOwWDuN4so1y8ZyzBIqlDvoWXcVJzSxn2YnjHz4MfmvZuXCDgfXzHZ
-	 1lyHomiKoii6zuI5MYafQeabb0U8Fwg4GzzAhGIH1wTHYnj5WzFzfgV3S5QO8brWgvuJd
-	 wVgOoIAbHe6oQ6D6SC1WWCZ02ZISzrtX18h8FosZ9uWnJMcmYixIYMrpLj+L/m4rB8h0/
-	 PIoOa9R6Y8vpIobukdIMb1MiSj+d6WQZlvIs2Y2RB7CZdkgMl9bZKusbKLv2PphQlXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215582;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VtojBKqXRAaOBTHZAs6EiWiJsxQSbGfo46JWyHE/nNc=;
+	b=nVpSWgG8jlq3hnWblNsIQiKeBhStdaWKk4WVfbCJdSYbjSQEXGTTyH+hUHMyf2XFGPrh
+	 uOR3kXzG/WjT6Kx8bY8j2eCetacmRYLwhXzV/dRFCX2zvbCNzlgnWWDf42uLirzEp5Bpm
+	 1duhm5x0EbQhf4+VBLS16W0/7Fs3iFLfJWr9IMW4gyWIju8uiSJXDTsTbSzIl4qDGpgv/
+	 G4skOITIi+gJL63nhPvvITsJQh1ScbS/CncTsALjMOp//Ym+GYiz3EvoVWypYu08t3RbK
+	 gC27pYZxMjUP99HDyxCGwf2oHwd4KgtQbQ4AojfvOkrS8ObpN6kmQAymqNA6eFcJIAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPcW5Sn2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bkuWrAsL;
+	arc=none smtp.remote-ip=95.215.58.62
+Received: from mta1.migadu.com (out-62.mta1.migadu.com [95.215.58.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD1B606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85D0606A327
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C85D0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPcW5Sn2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E2B1F01563;
-	Mon, 14 Dec 2026 02:32:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797215521;
-	bh=QBfE6GrzysQGGuPVTTR4gnlKVl6NnLAYvBMbvK+yZ30=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YPcW5Sn2UIM96khduhLM6ooO/HbGHxMXOpTvt8IKSfgMsosPrnCgER1AjOS7g+7bo
-	 PS1OdfIkZ1Bq7fiHI3kR1dnxZZzMUBrzeNbohu0RrP4UFFVmM2G7iN4zPKhjYMoW2K
-	 9XD3G+UDg+IMu7uPCj5TCYt1Std1eBQcSqUDlnn4dosRKHrQevvsyqhHNcdQL+bkkr
-	 TsCZg/CYDykKJ/c0sYes0hurhOscyamWPTRJSxl/V2/dmFz0I9JVeKoxOHVM6SnhMT
-	 0SzSg5pCUmPI4xy/2E75ajJlA8TzgYcXkrGT9rqdFO7/uEFfbwRfi0vi7/1U7sNMRH
-	 QBBF8u/12j5sA==
-Subject:
- Re: [PATCH net] ipv6: rpl: fix stale IP6CB offsets after in-place SRH rebase
-From: netdev-bot+sashiko@kernel.org
-To: a0yami@mailbox.org
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, alex.aring@gmail.com, netdev@vger.kernel.org
-Date: Mon, 14 Dec 2026 02:31:59 +0000
-Message-ID: <179721551972.3136.5395498354851788132@kernel.org>
-In-Reply-To: <20261210142959.254926-1-a0yami@mailbox.org>
-References: <20261210142959.254926-1-a0yami@mailbox.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bkuWrAsL
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Vh+S+Hi8+tbAzn49GFfUJ9Z7of5jcB/QTswnYJedpm0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797215578; v=1; x=1797820378;
+ b=bkuWrAsLXBvoiUCFHLbvSKRbiyt55/rT47xI9dH+auv+Q6dlDLfLS53Hf1Wcq5u8ZawyNhFa
+ E8ANgGjI99UU1gjIwzu9Jp4Qq4Y5ouIoW0R+Ksdf8mcxLkFHmFniDcKL+YvK5yssi9mGQiUor2c
+ Vc0XAfbBxIb1SARF0xh26rlw=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e156c16ba5560c5f;
+	Mon, 14 Dec 2026 02:32:58 +0000
+X-Mizu-Trace-ID: e156c16ba5560c5f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <54775e0b-f3f1-435e-b951-343b07bbe915@linux.dev>
+Date: Mon, 14 Dec 2026 10:32:51 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,168 +58,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 net 1/2] tcp: Don't allow changing l3mdev between
+ bind() and listen().
+To: Kuniyuki Iwashima <kuniyu@google.com>, Eric Dumazet
+ <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, Joanne Koong <joannelkoong@gmail.com>,
+ Robert Shearman <rshearma@vyatta.att-mail.com>,
+ Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org,
+ syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com
+References: <20261209114629.3120399-1-kuniyu@google.com>
+ <20261209114629.3120399-2-kuniyu@google.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261209114629.3120399-2-kuniyu@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/9/26 7:45 PM, Kuniyuki Iwashima wrote:
+> syzbot reported the splat below. [0]
+> 
+> This can be triggered if SO_BINDTODEVICE or SO_BINDTOIFINDEX
+> is changed between bind() and listen().
+> 
+>   import os
+>   from socket import *
+>   s = socket()
+>   s.bind(('', 0))
+>   os.system('ip link add vrf1 type vrf table 1')
+>   s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'vrf1')
+>   s.listen()
+>   [  214.449820] WARNING: net/ipv4/inet_connection_sock.c:579 at inet_csk_get_port+0x7dc/0x7f0, CPU#55: python3/1118
+> 
+> Also, the same warning can be triggered in two other ways by
+> changing the effective l3mdev between bind() and listen():
+> 
+>   by changing master:
+> 
+>   os.system('ip link add dummy0 type dummy')
+>   os.system('ip link add vrf1 type vrf table 1')
+>   s = socket()
+>   s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'dummy0')
+>   s.bind(('', 0))
+>   os.system('ip link set dummy0 master vrf1')
+>   s.listen()
+>   [  333.460375] WARNING: net/ipv4/inet_connection_sock.c:590 at inet_csk_get_port+0x10da/0x1440, CPU#14: python3/1113
+> 
+>   by changing net.ipv4.tcp_l3mdev_accept:
+> 
+>   os.system('ip link add vrf1 type vrf table 1')
+>   os.system('sysctl -w net.ipv4.tcp_l3mdev_accept=0')
+>   s = socket()
+>   s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'vrf1')
+>   s.bind(('', 0))
+>   os.system('sysctl -w net.ipv4.tcp_l3mdev_accept=1')
+>   s.listen()
+>   [  281.368280] WARNING: net/ipv4/inet_connection_sock.c:590 at inet_csk_get_port+0x10da/0x1440, CPU#37: python3/975
+> 
+> So, this cannot be prevented by simply forbidding SO_BINDTODEVICE
+> and SO_BINDTOIFINDEX after bind().
+> 
+> Once this happens, the newly allocated bhash/bhash2 buckets
+> are leaked, the socket bypasses the conflict check, and
+> reuseport grouping gets broken.
+> 
+> Since no one has hit this for 8 years, there is no such use cases.
+> 
+> Let's return an error in inet_csk_get_port() when the buggy
+> l3mdev change happens.
+> 
+> [0]:
+> inet_csk(sk)->icsk_bind_hash != tb
+> WARNING: net/ipv4/inet_connection_sock.c:580 at inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580, CPU#0: syz-executor329/5951
+> Modules linked in:
+> CPU: 0 UID: 0 PID: 5951 Comm: syz-executor329 Not tainted syzkaller #0 PREEMPT(full)
+> Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 10/07/2026
+> RIP: 0010:inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580
+> Code: fe ff ff e8 c7 29 7c f7 4c 8b 64 24 08 e9 01 f8 ff ff e8 b8 29 7c f7 c7 44 24 28 00 00 00 00 e9 c1 fb ff ff e8 a6 29 7c f7 90 <0f> 0b 90 e9 8a fc ff ff e8 98 29 7c f7 90 0f 0b 90 e9 a7 fc ff ff
+> RSP: 0018:ffffc9000351fc10 EFLAGS: 00010293
+> RAX: ffffffff8a4be6da RBX: ffff88807715ae00 RCX: ffff8880286f8000
+> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+> RBP: ffffc900018184a8 R08: ffffffff8a4bf580 R09: 0000000000000000
+> R10: ffff88807715ae00 R11: fffffbfff22f4e90 R12: 1ffff1100f039286
+> R13: dffffc0000000000 R14: ffff8880781c8d00 R15: ffff8880781c9430
+> FS:  0000555577589400(0000) GS:ffff888123abf000(0000) knlGS:0000000000000000
+> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+> CR2: 00007ffea795aedc CR3: 000000007a876000 CR4: 00000000003526f0
+> Call Trace:
+>  <TASK>
+>  inet_csk_listen_start+0x17c/0x380 net/ipv4/inet_connection_sock.c:1358
+>  __inet_listen_sk+0x2d3/0x5c0 net/ipv4/af_inet.c:225
+>  inet_listen+0xa5/0x110 net/ipv4/af_inet.c:247
+>  __sys_listen_socket net/socket.c:1999 [inline]
+>  __sys_listen net/socket.c:2014 [inline]
+>  __do_sys_listen net/socket.c:2019 [inline]
+>  __se_sys_listen net/socket.c:2017 [inline]
+>  __x64_sys_listen+0x1c7/0x240 net/socket.c:2017
+>  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>  do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> RIP: 0033:0x7f978c41ca97
+> Code: 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 32 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+> RSP: 002b:00007ffea795c108 EFLAGS: 00000202 ORIG_RAX: 0000000000000032
+> RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007f978c41ca97
+> RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
+> RBP: 00007f978c479224 R08: 0000000000000000 R09: 0000000000000000
+> R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffea795c160
+> R13: 0000000000000002 R14: 00007f978c479240 R15: 0000000000000002
+>  </TASK>
+> 
+> Fixes: 3c82a21f4320 ("net: allow binding socket in a VRF when there's an unbound socket")
+> Reported-by: syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com
+> Closes: https://lore.kernel.org/netdev/6b193e69.032c4f57.1554a0.0000.GAE@google.com/
+> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 
-- [High] ipv6_rpl_srh_rcv() (net/ipv6/exthdrs.c:606-607) now sets
-  opt->nhoff to the new compressed RPL header's own nexthdr byte.
-- [Medium] The rebase in ipv6_rpl_srh_rcv() (net/ipv6/exthdrs.c:583-614)
-  drops every extension header that came before the RPL SRH (hop-by-hop,…
-- [Medium] The new reset block in ipv6_rpl_srh_rcv()
-  (net/ipv6/exthdrs.c:605-611) recomputes nhoff, srcrt and lastopt and…
 
---
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-ipv6: rpl: fix stale IP6CB offsets after in-place SRH rebase
-
-ipv6_rpl_srh_rcv() rebuilds the packet in place when it reinjects it towards
-the next segment. This patch recomputes nhoff, srcrt and lastopt after that
-rebuild and clears dst0 and dst1. The goal is to fix a KASAN out-of-bounds
-read in ip6_protocol_deliver_rcu() when hop-by-hop and destopt headers come
-before the RPL SRH and the packet goes back in through dst_input().
-
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c08..ad82514dd1397 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -602,6 +602,14 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
->  	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
+> ---
+>  net/ipv4/inet_connection_sock.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+> index 1b4cd5a968a7..1404f2132e84 100644
+> --- a/net/ipv4/inet_connection_sock.c
+> +++ b/net/ipv4/inet_connection_sock.c
+> @@ -522,6 +522,9 @@ int inet_csk_get_port(struct sock *sk, unsigned short snum)
+>  	struct net *net = sock_net(sk);
 >  
-> +	/* the rebase changed the header layout; recompute the IP6CB offsets */
-> +	chdr = (struct ipv6_rpl_sr_hdr *)skb_transport_header(skb);
-> +	opt->nhoff = (&chdr->nexthdr) - skb_network_header(skb);
+>  	l3mdev = inet_sk_bound_l3mdev(sk);
+> +	if (inet_csk(sk)->icsk_bind_hash &&
+> +	    inet_csk(sk)->icsk_bind_hash->l3mdev != l3mdev)
+> +		return -EINVAL;
+>  
+>  	if (!port) {
+>  		head = inet_csk_find_open_port(sk, &tb, &tb2, &head2, &port);
 
-[Severity: High]
-
-Does this leave nhoff and transport_header out of step on the reinjection
-path?
-
-chdr is the transport header here. That makes nhoff 40, pointing at the
-nexthdr byte of the compressed RPL header itself. The transport header,
-though, is still at the start of the RPL header, set by this earlier call:
-
-	skb_set_transport_header(skb, sizeof(struct ipv6hdr));
-
-The segments_left == 0 path mentioned in the commit message moves the
-transport header forward before it sets nhoff:
-
-	skb->transport_header += (hdr->hdrlen + 1) << 3;
-	opt->nhoff = (&hdr->nexthdr) - skb_network_header(skb);
-
-The VRF case from the commit message has a dst dev without IFF_LOOPBACK. It
-goes through dst_input()->ip6_input()->ip6_input_finish(), and then
-ip6_protocol_deliver_rcu() does:
-
-	if (!pskb_pull(skb, skb_transport_offset(skb)))
-		goto discard;
-	nexthdr = skb_network_header(skb)[nhoff];
-
-After that pull, skb->data sits on the RPL header, but nexthdr comes from
-chdr->nexthdr (UDP, TCP, ESP, IPv6, ...). Wouldn't udpv6_rcv(), the tunnel
-handler or xfrm6_rcv() then read the RPL header bytes as their own header?
-The remaining RPL segments would also never be processed.
-
-Now take a plain IPv6+RPL packet with no extension headers before the SRH.
-ip6_rcv_core() sets:
-
-	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
-
-After the memmove, nh[6] still holds NEXTHDR_ROUTING. Before this patch the
-reinjected packet went back through ipv6_rthdr_rcv() and was handled
-correctly. Is that case now sent to the wrong handler?
-
-In the HBH+destopt+RPL case the KASAN read goes away. The packet still seems
-to end up at the wrong upper-layer handler, though.
-
-Would it be more consistent to set nhoff = offsetof(struct ipv6hdr, nexthdr)
-and rewrite ipv6_hdr(skb)->nexthdr to NEXTHDR_ROUTING? That would match
-ipv6_srh_rcv(), which leaves nhoff on the byte that announces the routing
-header when it reinjects.
-
-> +	opt->srcrt = skb_network_header_len(skb);
-> +	opt->lastopt = opt->srcrt;
-> +	opt->dst0 = 0;
-> +	opt->dst1 = 0;
-
-[Severity: Medium]
-
-Should opt->dsthao and the IP6SKB_HOPBYHOP flag be reset here too?
-
-dsthao is another nh-relative offset in struct inet6_skb_parm.
-ipv6_dest_hao() sets it:
-
-	opt->dsthao = opt->dst1;
-	opt->dst1 = 0;
-
-After the rebase it still points to where the removed destopt header used
-to be.
-
-icmpv6_send() can still run on the rebuilt skb. Examples are the
-hop_limit <= 1 branch on the IFF_LOOPBACK path, ip6_forward(), and the
-unknown nexthdr branch of ip6_protocol_deliver_rcu(). It calls
-mip6_addr_swap(), which does:
-
-	if (opt->dsthao) {
-		off = ipv6_find_tlv(skb, opt->dsthao, IPV6_TLV_HAO);
-		...
-			if (hao->length == 16)
-				swap(iph->saddr, hao->addr);
-
-Could this swap iph->saddr with 16 sender-controlled bytes from the RPL
-header or the payload? mip6_destopt_reject() uses the same stale offset.
-Because dsthao is still non-zero, a later ipv6_dest_hao() would also drop
-the packet as a duplicated hao.
-
-IP6SKB_HOPBYHOP also stays set in opt->flags even though the HBH header is
-gone. ip6_datagram_recv_specific_ctl() would then pass the header at
-nh + sizeof(struct ipv6hdr) to userspace as IPV6_HOPOPTS, and that header is
-now the RPL SRH. ip6_protocol_deliver_rcu() also starts exthdr_cnt at 1
-because of this flag.
-
-> +
->  	ipv6_hdr(skb)->daddr = addr;
->  	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
-
-[Severity: Medium]
-
-Is ipv6_hdr(skb)->nexthdr stale here when HBH or destopt headers came before
-the RPL SRH?
-
-The skb_pull() of the old RPL header and the skb_push(skb, chdr_len) that
-follows keep only the IPv6 header and the new compressed RPL header. Any HBH
-or destopt headers in front of the SRH are dropped.
-
-The IPv6 header is copied over unchanged:
-
-	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
-
-After that, only daddr and payload_len are rewritten. In the commit
-message's scenario, nexthdr would still say NEXTHDR_HOP or NEXTHDR_DEST even
-though the RPL SRH now comes right after the IPv6 header.
-
-On the forwarding path, wouldn't the next hop parse the RPL header as TLV
-options? Code that walks the chain again from the IPv6 header, such as
-ipv6_find_hdr(), would misclassify it as well.
-
-The stale byte isn't new with this patch. It does limit how nhoff can be
-fixed for the layout this patch targets, though. If nhoff pointed at
-offsetof(struct ipv6hdr, nexthdr) and this byte stayed as it is,
-ip6_protocol_deliver_rcu() would dispatch on NEXTHDR_HOP. That protocol has
-no inet6_protos handler, so the packet would be dropped with
-ICMPV6_UNK_NEXTHDR.
-
-The commit message doesn't mention that the rebase drops these headers.
-Should ipv6_hdr(skb)->nexthdr be set to NEXTHDR_ROUTING as part of this fix?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210142959.254926-1-a0yami%40mailbox.org
