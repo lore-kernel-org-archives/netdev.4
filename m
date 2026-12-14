@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797219421;
-	b=dcBqrVu5o5bWINtmS4fcP8ZcZG06w+uivMLFvbnbi+XzpzTtELy24TPqySyuIQoGUsG8
-	 K9glIebSOE0yw/0nTCI2Fx13qfIbkVdvqtuK2+e6kR6GwGmRFsKb8tZNDJOiYkC0fiMBo
-	 mSWu+bhekDF4z44PiNdwR+MuGo6qsuinmygSN5rcERZKSNMdI35ZajNASmgmdOwyNJl3R
-	 efE6fKjMl9nnW7nrqU38czPkskOlVabKTRbMig50h4HuelklZChfjwDLUW/WByB2sRoxO
-	 D1vee694xVeRzjsXqxlxn+DLF9N5PpzNjN4YGoHzKrPfK1xHZbRDAFxfigz/g/GfS5g==
+	t=1797220981;
+	b=Z+c993pOu8u+uHGwiPktRP8ScLYZlFsdPd8W8CfYPwY/Ybm7fQlODc0Y9eqLa52Fa/X1
+	 Sl0RpDCaC7cxcwGgCmCbE5SIshG/Ql8+QqvUWE/iubHz365FYmZZX0XU28uVfNKhiCgG1
+	 tE3+e+IGh7ShP9za3/1rqunmH2DTTrCaQe9qq7dCwk4o1yXL5ZStJuD2MdfSl0SV4TcnI
+	 Sa+oDddhipBKwmZ7sVKaMqaIHNS9yW36qJK8/mV9E66kJmgANQnrd3W0SOqwQXmiDH+WW
+	 +ootA1bAvjZnUMyp9V2KnAJ6TNXL+nSfnpkf4dGsbeI+lG+Bp4h54p2UdaBjxVNIaCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219421;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=suXFM8+EeHeGkSOU2XdMs6B1zI/B8zXBoCG4HV/a+Es=;
-	b=qnesRSczGpjaTi7JGfe69FjvtcuEzZBibJmeKDEe691RE9XCB3qBMHdtOeHd2E+O4Qx+
-	 U4MlBdZ8611Xgxu5aCoDARY/ccTL5jjIfw1/OovmQy+Y94/gkUU9ZjNQKh4D0JM37NSu1
-	 3JzKTG8nlS291XGoWSAT+wnaX8VXkUXkFVTZcpTly3xekKbjxo+g95xfC1lu5jgOmUFQN
-	 7rom+Mk8BydAFeeiUN7Vm2niq598ZYgf3JVCGip7i4gbVwV/6eiEWXOGJus8F6Sd0PNHT
-	 A6A1TO7CXzdUGXshVLrMhVdCw/5vaiq7FXb5CuTmltaduER184/Jw2uQwu0nO1SsAYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220981;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:CC:Subject:To:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=dByYJ8F1zPbSMorJyOtZzYCmFmMqOBHH1jx0tdXXx54=;
+	b=xJ9si3GL9CGGu+sxmIcmVEr1GCA7412GIKtfawR0eHLw+lNS48WzsDdP334NdKfyQ9ed
+	 Jctgj+L0mjcwg7lzB0AkQF+dtrx06JNjVB+CUsE8jDBzk5VJBjFHDtssAIYXqUeE8yKCo
+	 i4pivQUn9Xo2n7G7KHBfiow62HSNrryyDb+QPl8T5DwsuiEzVf4cDZ5b9dVLrAF649ExM
+	 IHTP9xduilfh3JdsF2xl/fvy4mUOzWJEh0551YND8IHwrJ4T1wEmlXS8bpCHuc+jTzCYw
+	 2Xq/9XXw6WGc1qOwD0OTgSZp/ll7jiQrMDN2IucZZYUPbJlCDZNbeQ7HvsRidmaEsVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W0NLGV+O;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QXL3ETvr;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1D5606A31D;
-	Mon, 14 Dec 2026 03:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C1D5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F5D606A31D;
+	Mon, 14 Dec 2026 04:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F5D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W0NLGV+O
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=suXFM8+EeHeGkSOU2XdMs6B1zI/B8zXBoCG4HV/a+Es=;
-	b=W0NLGV+OiPQyRcqmA1789xl9qPhkReAqffiSyxC6+tLFvN0ocg376PU0HWtEQX
-	VHnsdcKzy6vZzG/0/wyVWzFz7U4byrxRKbJi9L88cjhTPeYn39LF3RtJQUIv0u7G
-	btHCiyj1W6aM/Lo1AVQZ+6yzEYUJJ5b+dyHZYLZuZNaPY=
-Received: from GHT-5854251031.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgBXmyspZB9rsGlXLw--.53582S2;
-	Mon, 14 Dec 2026 11:36:10 +0800 (CST)
-From: Wanquan Zhong <zwq2226404116@163.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Wanquan Zhong <zwq2226404116@163.com>,
-	mhi@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: Re: [PATCH v9 1/2] bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151 support
-Date: Mon, 14 Dec 2026 11:36:06 +0800
-Message-ID: <20261214033606.2230-1-zwq2226404116@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179704764848.3231.3739526086539040596.b4-reply@b4>
-References: <cover.1796868087.git.zwq2226404116@163.com> <a76e20e604d3a1078083b10659089bf988ed6576.1796868087.git.zwq2226404116@163.com> <179704764848.3231.3739526086539040596.b4-reply@b4>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QXL3ETvr
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=dByYJ8F1zPbSMorJyOtZzYCmFmMqOBHH1jx0tdXXx54=;
+	b=QXL3ETvrZZZhSeLG24Bbu+O4lmYkpsbbMzKXHM3F2h2kOg1rEoS4zYoiN67PuhwinHXMaSyOD
+	yriGeV8EOD8WBUXSI8G9SkcjbpY4I5Y2fu6xb7324Pm5Uj4FyIEgd8BmhGzwok9as/KWXdBrGYK
+	q/Cma7YRkSyON9rCkjZ5XXc=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jnmgy0XD3zLlTP;
+	Mon, 14 Dec 2026 12:01:18 +0800 (CST)
+Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
+	by mail.maildlp.com (Postfix) with ESMTPS id 875CA40563;
+	Mon, 14 Dec 2026 12:02:55 +0800 (CST)
+Received: from [10.67.121.233] (10.67.121.233) by
+ kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 14 Dec 2026 12:02:54 +0800
+Message-ID: <60fff1cd-1cbe-4b1b-8a76-a8f6703c6eaf@huawei.com>
+Date: Mon, 14 Dec 2026 12:02:53 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,44 +62,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgBXmyspZB9rsGlXLw--.53582S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr13tr18WF15uF4ftry8AFb_yoW8JFy3pF
-	W3JwsYyw4DGw18u3WkX348ZwnYvws5CayDJ39YgryI9w15JFyrGF48KF1UJr13t3s7Wr4j
-	vayq9a4rCa9xA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUtOzsUUUUU=
-X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC9ArFHWsfZConmQAA3i
+User-Agent: Mozilla Thunderbird
+CC: <shaojijie@huawei.com>, <linux-kernel@vger.kernel.org>, Shuaisong Yang
+	<yangshuaisong@h-partners.com>, Kees Cook <kees+treewide@kernel.org>, Hao
+ Chen <chenhao418@huawei.com>, Huazhong Tan <tanhuazhong@huawei.com>, Yunsheng
+ Lin <linyunsheng@huawei.com>, Peng Li <lipeng321@huawei.com>
+Subject: Re: [PATCH net] net: hns3: shut down timer and work in
+ hclge_state_uninit
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Jian Shen <shenjian15@huawei.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, <netdev@vger.kernel.org>
+References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+From: Jijie Shao <shaojijie@huawei.com>
+In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemo500018.china.huawei.com (7.202.195.199)
 
-On Sat, Dec 12, 2026 at 09:24:08AM +0530, Manivannan Sadhasivam wrote:
-> Why are you matching against all sub-Device IDs? Just use explicit IDs.
 
-Hi Mani,
+on 2026/12/10 16:02, Yuanfu Xie wrote:
+> hclge_uninit_ae_dev() calls hclge_state_uninit(), which sets
+> HCLGE_STATE_REMOVING and then drains hdev->reset_timer and
+> hdev->service_task with timer_delete_sync() and
+> cancel_delayed_work_sync().  The misc vector interrupt is only disabled
+> later in hclge_uninit_ae_dev(), so an in-flight hclge_misc_irq_handle()
+> can still run while this is going on.  On the HCLGE_VECTOR0_EVENT_RST
+> path it calls hclge_reset_task_schedule(), which passes its unlocked
+> !test_bit(HCLGE_STATE_REMOVING) check and then re-queues the work with
+> mod_delayed_work(hclge_wq, &hdev->service_task, 0).  Nothing stops that
+> rearm once cancel_delayed_work_sync() has already returned, so the
+> cancelled work is queued again.
+>
+> The requeued hclge_service_task then runs while hclge_uninit_ae_dev() is
+> unmapping the device registers and destroying hdev->vport_lock, or after
+> hdev has been freed, and faults in hclge_get_reset_level():
+>
+>    BUG: kernel NULL pointer dereference, address: 0000000000000070
+>    Workqueue: hclge hclge_service_task [hclge]
+>    Call Trace:
+>      hclge_reset_service_task+0xff/0x760 [hclge]
+>      hclge_service_task+0x5d/0xb70 [hclge]
+>      process_one_work+0x5a7/0xcf0
+>
+> Found by a static analysis of remove() ordering in network drivers.
+> Reproduced in QEMU on a stand-in PCI device with stub modules that fake
+> the device register page and firmware responses, pausing
+> hclge_reset_task_schedule() in a kprobe to widen the window.
+>
+> Fix this by using the shutdown variants in hclge_state_uninit():
+> timer_shutdown_sync() for hdev->reset_timer and
+> disable_delayed_work_sync() for hdev->service_task.  Both mark the
+> object so that any later attempt to start the timer or re-queue the work
+> is ignored, which closes the window without reordering the interrupt
+> shutdown.  hdev->reset_timer has a second unguarded rearm path that gets
+> the same treatment: hclge_reset_event(), wired up as .reset_event,
+> re-arms it with mod_timer() and no HCLGE_STATE_REMOVING check.
+> hclge_state_uninit() has a single caller (hclge_uninit_ae_dev), so the
+> change covers all remove paths; probe failure paths do not go through
+> it.  The VF driver has the same pattern, with
+> hclgevf_state_uninit() still using cancel_delayed_work_sync(); this
+> patch does not change the VF driver.
+>
+> Fixes: 7be1b9f3e99f ("net: hns3: make hclge_service use delayed workqueue")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Thanks for the review.
-
-For PCI_DEVICE_SUB(..., PCI_VENDOR_ID_ROLLING_WIRELESS, PCI_ANY_ID) on
-QCOM 0x011a / 0x0309: we use PCI_ANY_ID for Rolling subvendor 0x2099 only
-when the MHI channel/event layout matches the existing MBIM SKUs. New
-Rolling modules under the same PID that reuse that layout can then bind
-without another pci_generic ID-table patch. SKUs with a different layout
-(e.g. 2099:1502 QMI) stay on an explicit entry listed before the wildcard.
-
-This follows the same pattern as the Foxconn T99W696 entry in this file.
-If you prefer explicit subdevice IDs for every Rolling SKU anyway, we can
-list them in v10 — please let us know.
-
-On Loic's v8 comments (for the next revision):
-
-1) Merge modem_rolling_rw135r_config and modem_rolling_rw151_config into
-   one shared controller config (only EDL path / mhi_pci_dev_info differ).
-
-2) Keep mhi_rolling_rw151_sp_events separate from mhi_rolling_generic_events
-   even though they match today, so future SP-only event tweaks do not
-   affect MBIM SKUs.
-
-3) Use PCI_VENDOR_ID_ROLLING_WIRELESS in the PCI ID table instead of 0x2099.
 
 Thanks,
-Wanquan Zhong
 
+For VF, you can send another patch to make the changes, or I can send a patch from my side.
+
+Reviewed-by: Jijie Shao <shaojijie@huawei.com>
+Tested-by: Jijie Shao <shaojijie@huawei.com>
+
+
+> ---
+> Environment: Linux 7.4-rc6 (292ac9b693fa) in QEMU with a debug kernel
+> config (KASAN, lockdep, CONFIG_DEBUG_OBJECTS).  hnae3, hclge_common,
+> hclge and hns3 were built unchanged as modules from that tree.  No hns3
+> hardware is present, so the PCI device is a virtio-net-pci stand-in
+> bound to hns3 through driver_override.  Three stub modules provide the
+> rest: one fakes the pci_match_id result for the stand-in, the device
+> register page, firmware command responses and the interrupt status bits
+> so hclge_init_ae_dev() completes; one kprobes
+> hclge_reset_task_schedule() and pauses there (2.5 s or 5 s) to widen
+> the race window; one invokes hclge_misc_irq_handle() directly in
+> process context.
+>
+> Before: with the unmodified hclge.ko, the failure appeared in 4 of 6
+> runs with the pause in hclge_reset_task_schedule() (2.5 s or 5 s):
+> ODEBUG warnings on the service_task objects, the workqueue warning in
+> __queue_delayed_work(), and the NULL pointer dereference in
+> hclge_get_reset_level() from hclge_service_task (excerpt below, from a
+> 5-second run).
+>
+> After: with only hclge.ko rebuilt with this change and the same
+> procedure otherwise, hclge_service_task no longer ran; the ODEBUG
+> deactivate warning, the workqueue warning and the oops disappeared.
+> Two reports remain in that run and belong to the stubbed timing: a
+> caller-side KASAN use-after-free in hclge_reset_task_schedule() and one
+> ODEBUG assert_init warning, because the artificial 5-second pause
+> pushes the rearm call past the hdev free, where it writes freed memory;
+> under real interrupt timing the misc vector is disabled before hdev is
+> freed.  Driver probe and unbind completed normally in the patched run.
+>
+> The patched module builds and loads; checkpatch.pl --strict is clean.
+> The fix was not tested against kernel selftests.
+>
+> A reproducer is available privately on request.
+>
+> 	...
+> [   17.755136] ODEBUG: assert_init not available (active state 0) object: 00000000637475e2 object type: timer_list hint: hclge_service_task+0x0/0xb70 [hclge]
+> [   17.808787] WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: insmod/111
+> [   17.862062] ODEBUG: deactivate not available (active state 0) object: 00000000bdcfd6e2 object type: work_struct hint: hclge_service_task+0x0/0xb70 [hclge]
+> 	...
+> [   17.880204] BUG: kernel NULL pointer dereference, address: 0000000000000070
+> [   17.883676] Workqueue: hclge hclge_service_task [hclge]
+> [   17.889122] Call Trace:
+> [   17.889272]  <TASK>
+> [   17.889404]  hclge_reset_service_task+0xff/0x760 [hclge]
+> [   17.890025]  hclge_service_task+0x5d/0xb70 [hclge]
+> [   17.890329]  process_one_work+0x5a7/0xcf0
+> ---
+>   drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> index 67327ae6cd3c..64ed14297f05 100644
+> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> @@ -9220,9 +9220,9 @@ static void hclge_state_uninit(struct hclge_dev *hdev)
+>   	set_bit(HCLGE_STATE_REMOVING, &hdev->state);
+>   
+>   	if (hdev->reset_timer.function)
+> -		timer_delete_sync(&hdev->reset_timer);
+> +		timer_shutdown_sync(&hdev->reset_timer);
+>   	if (hdev->service_task.work.func)
+> -		cancel_delayed_work_sync(&hdev->service_task);
+> +		disable_delayed_work_sync(&hdev->service_task);
+>   }
+>   
+>   static void hclge_reset_prepare_general(struct hnae3_ae_dev *ae_dev,
