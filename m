@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.77.167.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239038;
-	b=Q1n+lx3fKY++2X7eW5UnL/lqr9Mq7VG8mtSMa+/kXDl4ctbPg50AuHEUVYeuT41mCvx+
-	 5CEBWMO5eYDto+BKfnrdrXcMsYEiwYDoo2WivsVS7YVG7DegNVon6+BTvTcfpsh+0Cn4M
-	 8vU6s29DrexNWLXeG2NDPyzOH+iMnldXY90Y+Abb/tAPWt3yAl0Cp0Xme3Z4+6KZrbP9w
-	 k3HUE2VfEmys+/3vdjpFztwchkjVCL2UpVgK5WZiPyBWk56USMkHFHo9HywJ/RK6wuCcv
-	 QJ9n4fNU8cAUCtT1CrPPNiZrjs4hgPgVEjd3cnPPTCo8uPqJAtKvz+/oXcamLFpMi/g==
+	t=1797239231;
+	b=F528MX/6Ilam2WWYDgl7yXwOODWMYcMbnNyrxP/2GDQYAppY8ggC19N3ZCgwz3qMYFO8
+	 vZAP10uqkuGXmGCSlOzr/DXXb9bj1CtZd1pDVcWfwWJ32x6FMbBcTWqk/JzvSkgmfe7pT
+	 xyhC2WvQE6OUOmhQrpgpYCPe2aaHOgHdthQCNLh/B8DoOThdKfWmzfPMq2ufq9IFRn9J5
+	 VK08Jhhkcj9uZSFLe46U/PmewbiyZPWcymKxHaDOV2GnIuGu+TG1p8NVASVnTjOLVe7LH
+	 A4s+fvlJx2eufbZcVpMdkshp8fQyNiFZJvVZuyUAidmpqxqjQfT+L2icSQzrnvTtqsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239038;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=oTs7Pwvf23J86QMXa0AAf7c2Oo9tRJ2R00qw/wERg+I=;
-	b=aIHH7NUZUZsCu60yCLPUqELEHEB4BeyvdNzb1xXrcDcTDvMM5V+0EMX/EXngQ/iUc0Km
-	 IP81bSX9t3+VC+BHTDz9FmnazznVlgUNyaAewn9mm0cPaisQs56WYSeIbMwTUMFR8WSzF
-	 B3PoKMf+BoNbTsNP752y731uZMLpbIxluwplaak0NH7RUaD5ZfoFHdLWJQPE2vCFCQ6xN
-	 WrSs4OrGPj5ylbYUsGyryZkbhyqEoPk27/GxLO8Nz+yhHIw/y15NgwmxmLVCRVlP783pu
-	 OznlXE1HGeVSTrSY8nOU5ssiXadel8q47jVar52Z20M0jPoEGNOULwI+NxO8rOPjv2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239231;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=4Ly8gXjIGf4dTnUKBlak+gmSxIygO3y/v0FI/g6cgMk=;
+	b=boeWbsQDWrpqeXNCW6PD9gVJ6GSGzj/RwVgXEU/Dw8seGJSHIpQ1oM9iSamhy8TOg4Yq
+	 EbICWuaYgfb7wKVMjzYQx3ET4YvPfqlNura/BrwGHt8kD+Q9npz58gGuaeHybWaTxh8ug
+	 Rwpduus/5cxgHkGM82Zu/EQs9eqZw0oJbKXF6SKf5KB3D7yhtbUv4IKJCkVUYqo5tvnsG
+	 Ild231UT0fxVZzOSLpSrApXlDQ+gmCrcUa5NHMynIcvquxxlA5ywUYLR3UzPczK5mCvXL
+	 f5Ty2qIuZzFg0HtFGOGQWP61yCSZ9cqZbXPqs/xJSwKCxz4Ie5DtE8RVHARYgdDqJFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ens-lyon.fr;
-	spf=pass smtp.mailfrom=ens-lyon.fr;
-	dkim=pass header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=uQKJRzWL;
-	arc=none smtp.remote-ip=140.77.167.80
-Received: from lxc-smtp1.ens-lyon.fr (lxc-smtp1.ens-lyon.fr [140.77.167.80])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=gp3xYcxt;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C67606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C67606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ens-lyon.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ens-lyon.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CE7606A31D;
+	Mon, 14 Dec 2026 09:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2CE7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=uQKJRzWL
-Received: from localhost (localhost [127.0.0.1])
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 554C92216C5;
-	Mon, 14 Dec 2026 10:03:56 +0100 (CET)
-X-Virus-Scanned: by amavis-2.13.0 (20230106) (Debian) at ens-lyon.fr
-Received: from lxc-smtp1.ens-lyon.fr ([127.0.0.1])
- by localhost (lxc-smtp1.ens-lyon.fr [127.0.0.1]) (amavis, port 10024)
- with ESMTP id YVC097rkq6lV; Mon, 14 Dec 2026 10:03:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ens-lyon.fr; s=2024;
-	t=1797239036; bh=oTs7Pwvf23J86QMXa0AAf7c2Oo9tRJ2R00qw/wERg+I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=uQKJRzWLxM/whurlUu7IyGpFmEXjqd2RVV9T8mvrSjvq5Xx+ve7I8C2n8AlQoPwX8
-	 J6HfQD6QDdhLsElTOAYom5BT0GIWb3ujOETrg9GKoNzmRtTINuljiKkRnFuQl1NJA0
-	 X+wwLofcmgLdbyKWiHjweG0DqmqqcGgSfes4YHWTd0iQYLiXbeOrVI/cZ84QQSMi3U
-	 73pXCdjceIMvARXObqTZUiaWnHXkFr2z0+mGY2LpidaJ3+5MKSOsR/VoQU3ymTvbma
-	 B6NNcPqfyfHAEkQU+ocpVm20cwNNoE+JSI93k686AU2vsRbQThHKUC+DTfkNaMbZ2J
-	 fejbrSg2tibJw==
-Received: from fq-codel-lab.lip.ens-lyon.fr (dhcp-13-199.lip.ens-lyon.fr [140.77.13.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTPSA id 41B7A22160E;
-	Mon, 14 Dec 2026 10:03:55 +0100 (CET)
-From: carina.deaconu@ens-lyon.fr
-To: carina.deaconu@ens-lyon.fr
-Cc: netdev@vger.kernel.org,
-	thomas.begin@ens-lyon.fr,
-	jhs@mojatatu.com,
-	jiri@resnulli.us,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: Re: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow to drop from, if multiple are equal
-Date: Fri, 11 Dec 2026 19:27:41 +0100
-Message-ID: <20261211182741.3554-1-carina.deaconu@ens-lyon.fr>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
-References: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=gp3xYcxt
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE96aO622949928, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797239196; bh=4Ly8gXjIGf4dTnUKBlak+gmSxIygO3y/v0FI/g6cgMk=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=gp3xYcxtOz1YvS88SWDPYV3W+USHCfMN6j9LXFXFKd6+SumcfZFzJ5Cx/rgIoLdIu
+	 27sfeQvJzrDq+oBvez0Giw4dxrVCIVPfBL0Rc9WsoANumjf93rqrSzNQs8eqwCZwNr
+	 xWmWvSDPGxkGeyvmbKhv5JsjBkMXlYddtiv7Aaz6HXruhbC2fwzXalpLLZj1nvU+NH
+	 HLMnj2mZCBelWplyLndIZjBAS32IArBFI81Wf1I1DsJ8hC4LHmdeXnAwV3SwK0f6jb
+	 yiJ2f8AiZNvqenYlRKvQb+ZPmFvvdf1dkFmO/K7bn2+5f9o8xnW3bpCQJP0CGO4ZPJ
+	 wqZ6u4XJugJSA==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE96aO622949928
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 14 Dec 2026 17:06:36 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 17:06:37 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 17:06:36 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Mon, 14 Dec 2026 17:06:36 +0800
+From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
+	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
+	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
+	<mail@birger-koblitz.de>
+Subject: RE: [PATCH net-next v11 05/12] r8152: split r8156_init by generation
+ and factor out wait_autoload_done
+Thread-Topic: [PATCH net-next v11 05/12] r8152: split r8156_init by generation
+ and factor out wait_autoload_done
+Thread-Index: AQHdhuUTo8olirK37U6wtbgLpGdRVbdYmJiAgAOsg+A=
+Date: Mon, 14 Dec 2026 09:06:35 +0000
+Message-ID: <a16a829db8044b4daf2d7d5202a73a40@realtek.com>
+References: <20261208072343.2411-6-nic_swsd@realtek.com>
+ <179706560527.3148.10772663047404834610@kernel.org>
+In-Reply-To: <179706560527.3148.10772663047404834610@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,69 +93,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-I re-tested using the script provided in v1:
-
----captured output---
-queue-engineer@fq-codel-lab:~/kernel-lab/linux$ uname -a
-Linux fq-codel-lab 7.4.0-rc6-g4f97ad716ca7 #7 SMP PREEMPT_DYNAMIC Fri Dec 11 17:33:13 CET 2026 aarch64 GNU/Linux
-queue-engineer@fq-codel-lab:~/kernel-lab/linux$ cat /proc/version
-Linux version 7.4.0-rc6-g4f97ad716ca7 (queue-engineer@fq-codel-lab) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #7 SMP PREEMPT_DYNAMIC Fri Dec 11 17:33:13 CET 2026
-queue-engineer@fq-codel-lab:~/kernel-lab/linux$ ../run_fqcodel_stress_test.sh 
-tc utility, iproute2-6.19.0, libbpf 1.6.3
-==================================================================
-RUN 1: Launching Flow 1 (port 5201) first, then Flow 2 (port 5202)
-==================================================================
---- Run 1 | Flow 1 (port 5201 - started 1st) ---
-- - - - - - - - - - - - - - - - - - - - - - - - -
-[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
-[  5]   0.00-15.00  sec  14.3 MBytes  8.00 Mbits/sec  0.000 ms  0/15001 (0%)  sender
-[  5]   0.00-15.00  sec  8.54 MBytes  4.78 Mbits/sec  0.347 ms  6045/15000 (40%)  receiver
-
-iperf Done.
---- Run 1 | Flow 2 (port 5202 - started 2nd) ---
-- - - - - - - - - - - - - - - - - - - - - - - - -
-[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
-[  5]   0.00-15.00  sec  14.3 MBytes  8.00 Mbits/sec  0.000 ms  0/15002 (0%)  sender
-[  5]   0.00-15.00  sec  8.60 MBytes  4.81 Mbits/sec  0.357 ms  5980/15002 (40%)  receiver
-
-iperf Done.
---- Run 1 | qdisc stats ---
-qdisc htb 1: root refcnt 9 r2q 10 default 0x10 direct_packets_stat 1 direct_qlen 1000
- Sent 18735723 bytes 18018 pkt (dropped 12029, overlimits 17945 requeues 0) 
- backlog 0b 0p requeues 0
-qdisc fq_codel 10: parent 1:10 limit 1p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 
- Sent 18735633 bytes 18017 pkt (dropped 12029, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  maxpacket 1042 drop_overlimit 12029 new_flow_count 5831 ecn_mark 0
-  new_flows_len 1 old_flows_len 2
-
-==================================================================
-RUN 2: Launching Flow 2 (port 5202) first, then Flow 1 (port 5201)
-==================================================================
---- Run 2 | Flow 2 (port 5202 - started 1st) ---
-- - - - - - - - - - - - - - - - - - - - - - - - -
-[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
-[  5]   0.00-15.05  sec  14.4 MBytes  8.00 Mbits/sec  0.000 ms  0/15053 (0%)  sender
-[  5]   0.00-15.05  sec  8.60 MBytes  4.79 Mbits/sec  0.040 ms  6036/15053 (40%)  receiver
-
-iperf Done.
---- Run 2 | Flow 1 (port 5201 - started 2nd) ---
-- - - - - - - - - - - - - - - - - - - - - - - - -
-[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
-[  5]   0.00-15.00  sec  14.3 MBytes  8.00 Mbits/sec  0.000 ms  0/15001 (0%)  sender
-[  5]   0.00-15.00  sec  8.61 MBytes  4.82 Mbits/sec  0.369 ms  5970/15000 (40%)  receiver
-
-iperf Done.
---- Run 2 | qdisc stats ---
-qdisc htb 1: root refcnt 9 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
- Sent 18808014 bytes 18079 pkt (dropped 12009, overlimits 17988 requeues 0) 
- backlog 0b 0p requeues 0
-qdisc fq_codel 10: parent 1:10 limit 1p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb drop_batch 64 
- Sent 18808014 bytes 18079 pkt (dropped 12009, overlimits 0 requeues 0) 
- backlog 0b 0p requeues 0
-  maxpacket 1042 drop_overlimit 12009 new_flow_count 5661 ecn_mark 0
-  new_flows_len 1 old_flows_len 1
----captured output end---
-
+PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
+ZCAxIHBvdGVudGlhbA0KPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCj4gDQo+IENyaXRpY2FsOiAw
+IMK3IEhpZ2g6IDAgwrcgTWVkaXVtOiAxIMK3IExvdzogMA0KPiANCj4gSWYgeW91IGJlbGlldmUg
+bm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBp
+c3N1ZSBvZg0KPiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
+QUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFyZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxh
+biB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3JrIGtub3cNCj4gYnkgaW5jbHVkaW5nICJw
+dy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChv
+bmUgc3VjaA0KPiByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+IA0KPiAtIFtNZWRpdW1d
+IHI4MTUyOiB3YWl0X2F1dG9sb2FkX2RvbmUoKSBleHBvc2VzIHVuaW5pdCBzdGFjayByZXR1cm4g
+aW4NCj4gICBvY3BfcmVhZF93b3JkKCkNCj4gDQo+IC0tDQo+IA0KPiA+IGRpZmYgLS1naXQgYS9k
+cml2ZXJzL25ldC91c2IvcjgxNTIuYyBiL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jDQo+ID4gLS0t
+IGEvZHJpdmVycy9uZXQvdXNiL3I4MTUyLmMNCj4gPiArKysgYi9kcml2ZXJzL25ldC91c2Ivcjgx
+NTIuYw0KPiA+IEBAIC00MTc3LDYgKzQxNzcsMjMgQEAgc3RhdGljIHUxNiByODE1M19waHlfc3Rh
+dHVzKHN0cnVjdCByODE1MiAqdHAsDQo+IHUxNiBkZXNpcmVkKQ0KPiA+ICAgICAgIHJldHVybiBk
+YXRhOw0KPiA+ICB9DQo+ID4NCj4gPiArc3RhdGljIGludCB3YWl0X2F1dG9sb2FkX2RvbmUoc3Ry
+dWN0IHI4MTUyICp0cCkgew0KPiA+ICsgICAgIHUxNiBvY3BfZGF0YTsNCj4gPiArICAgICBpbnQg
+cmV0Ow0KPiA+ICsNCj4gPiArICAgICByZXQgPSByZWFkX3BvbGxfdGltZW91dChvY3BfcmVhZF93
+b3JkLCBvY3BfZGF0YSwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICB0ZXN0X2Jp
+dChSVEw4MTUyX0lOQUNDRVNTSUJMRSwNCj4gJnRwLT5mbGFncykgfHwNCj4gPiArICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAob2NwX2RhdGEgJiBBVVRPTE9BRF9ET05FKSwNCj4gPiArICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAyMDAwMCwgMTAgKiBVU0VDX1BFUl9TRUMsIGZhbHNl
+LCB0cCwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICBNQ1VfVFlQRV9QTEEsIFBM
+QV9CT09UX0NUUkwpOw0KPiA+ICsNCj4gPiArICAgICBpZiAocmV0KQ0KPiA+ICsgICAgICAgICAg
+ICAgZGV2X2VycigmdHAtPmludGYtPmRldiwgImF1dG9sb2FkIGRvbmUgdGltZW91dFxuIik7DQo+
+ID4gKw0KPiA+ICsgICAgIHJldHVybiB0ZXN0X2JpdChSVEw4MTUyX0lOQUNDRVNTSUJMRSwgJnRw
+LT5mbGFncykgPyAtRU5PREVWIDogMDsNCj4gPiArfQ0KPiA+ICsNCj4gPiAgc3RhdGljIHZvaWQg
+cjgxNTNiX3Vwc19lbihzdHJ1Y3QgcjgxNTIgKnRwLCBib29sIGVuYWJsZSkgIHsNCj4gPiAgICAg
+ICBpZiAoZW5hYmxlKSB7DQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gcmVhZF9wb2xsX3Rp
+bWVvdXQoKSBldmFsdWF0ZXMgdGhlIG9wIGJlZm9yZSB0aGUgY29uZGl0aW9uLCBib3RoIG9uIHRo
+ZSBmaXJzdA0KPiBpdGVyYXRpb24gYW5kIGFmdGVyIGV2ZXJ5IHNsZWVwLCBzbyBvY3BfcmVhZF93
+b3JkKCkgaXMgbm93IGNhbGxlZCBvbg0KPiBQTEFfQk9PVF9DVFJMIGV2ZW4gd2hlbiBSVEw4MTUy
+X0lOQUNDRVNTSUJMRSBpcyBhbHJlYWR5IHNldC4gSW4gdGhhdCBjYXNlDQo+IGdlbmVyaWNfb2Nw
+X3JlYWQoKSBiYWlscyBvdXQgd2l0aCAtRU5PREVWIHdpdGhvdXQgd3JpdGluZyB0byB0bXAsIGFu
+ZA0KPiBvY3BfcmVhZF93b3JkKCkgc2hpZnRzLCBtYXNrcyBhbmQgcmV0dXJucyBhbiB1bmluaXRp
+YWxpemVkIHN0YWNrIHZhbHVlLg0KPiANCj4gVGhlIGxvb3BzIGJlaW5nIHJlcGxhY2VkIGRpZCBu
+b3QgZG8gdGhhdC4gVGhlIG9uZXMgaW4gcjgxNTNiX3Vwc19lbigpIGFuZA0KPiByODE1M2NfdXBz
+X2VuKCkgdGVzdGVkIFJUTDgxNTJfSU5BQ0NFU1NJQkxFIGJlZm9yZSBlYWNoIHJlYWQsIGFuZCB0
+aGUNCj4gb3RoZXJzIGluIHI4MTUzX2luaXQoKSwgcjgxNTNiX2luaXQoKSwgcjgxNTNjX2luaXQo
+KSBhbmQNCj4gcjgxNTZfaW5pdCgpIHRlc3RlZCBpdCByaWdodCBhZnRlciBtc2xlZXAoKSwgYmVm
+b3JlIHRoZSBuZXh0IHJlYWQuDQo+IA0KPiBXaXRoIHRoZSBoZWxwZXIsIHR3byBjYXNlcyBub3cg
+cmV0dXJuIHVuaW5pdGlhbGl6ZWQgZGF0YSBmcm9tDQo+IG9jcF9yZWFkX3dvcmQoKToNCj4gDQo+
+IC0gYSBkaXNjb25uZWN0IGR1cmluZyB0aGUgc2xlZXAsIGluIGFueSBvZiB0aGUgY29udmVydGVk
+IGNhbGxlcnMNCj4gLSBhIGZhaWxlZCBVU0JfTUlTQ18wIHJlYWQgcmlnaHQgYmVmb3JlIHRoZSBj
+YWxsIGluIHRoZSB1cHNfZW4gcGF0aHM7DQo+ICAgZ2V0X3JlZ2lzdGVycygpIGZpbGxzIGluIDB4
+ZmYsIHNvIFBDVVRfU1RBVFVTIHN0aWxsIHJlYWRzIGFzIHNldA0KPiAgIHdoaWxlIHRoZSBmbGFn
+IGdldHMgc2V0DQo+IA0KPiBGdW5jdGlvbmFsbHkgdGhlIHZhbHVlIGlzIGRpc2NhcmRlZCBiZWNh
+dXNlIHRlc3RfYml0KCkgc2hvcnQtY2lyY3VpdHMgdGhlIGNvbmRpdGlvbi4NCj4gSG93ZXZlciwg
+d2l0aCBDT05GSUdfS01TQU4gYW5kIHRoZSBkZWZhdWx0DQo+IENPTkZJR19LTVNBTl9DSEVDS19Q
+QVJBTV9SRVRWQUw9eSB0aGUgcmV0dXJuIHZhbHVlIG9mDQo+IG9jcF9yZWFkX3dvcmQoKSBpcyBj
+aGVja2VkIGVhZ2VybHksIHNvIGFuIG9yZGluYXJ5IHVucGx1ZyBkdXJpbmcgaW5pdCBvciByZXN1
+bWUNCj4gd2lsbCBwcm9kdWNlIGFuIHVuaW5pdC12YWx1ZSByZXBvcnQuDQoNClRoZSByZWFkIGNh
+biBydW4gYWZ0ZXIgUlRMODE1Ml9JTkFDQ0VTU0lCTEUgaXMgc2V0LCBidXQgdGhlIHZhbHVlIGlz
+IG5ldmVyIHVzZWQuDQpJZiB0aGlzIGluZGVlZCBjYXVzZXMgYW4gaXNzdWUsIHRoZSByaWdodCBm
+aXggbWF5IGJlIHRvIGluaXRpYWxpemUgYHRtcGAgaW4gdGhlDQpvY3BfcmVhZF8qIGhlbHBlcnMu
+DQoNCj4gDQo+IENvdWxkIG9jcF9yZWFkX3dvcmQoKSBpbml0aWFsaXplIHRtcCAob3IgaGFuZGxl
+IHRoZSBnZW5lcmljX29jcF9yZWFkKCkgZXJyb3IpPw0KPiBPciBzaG91bGQgd2FpdF9hdXRvbG9h
+ZF9kb25lKCkgdGVzdCBSVEw4MTUyX0lOQUNDRVNTSUJMRSBiZWZvcmUgZWFjaCByZWFkDQo+IGxp
+a2UgdGhlIG9sZCBsb29wcyBkaWQ/IFRoZSBmb3JtZXIgd291bGQgYWxzbyBjb3ZlciBvdGhlciBv
+Y3BfcmVhZF93b3JkKCkNCj4gY2FsbGVycyB0aGF0IHJ1biBhZnRlciB0aGUgZGV2aWNlIGlzIGdv
+bmUuDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtw0KPiBodHRwczovL25ldGRldi1h
+aS5ib3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAyNjEyMDgwNzIzNDMuMjQxMS0x
+LQ0KPiBuaWNfc3dzZCU0MHJlYWx0ZWsuY29tDQoNCkJlc3QgUmVnYXJkcywNCkNoaWgtS2FpDQo=
