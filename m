@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247993;
-	b=p1M5gRxno9ugoqjIgzvUSzn3EU49I8O0P13CZ860r7HBED/xEmjnhvhLguZth/DZf11l
-	 iMLxfIAPLUuLNCRtwWBMMnkP30VfRrm3m0h0+/SobaT7ajjLsdo7xowAWtCssooAJAJZf
-	 O2E9A5t5WwCbFtaC1M+IR2aB+pj07pvLMFIOCkYIjfZYXxfNXh+JBfigJwKXCvb66QA59
-	 NlyKrNNEt2Bq8yqbHq3HRTObdWHTIxJ7kQi2DNhUfxFCRrf09TgE99aPRNsqr73k/FZz1
-	 Bwc1TJM90GKN0upCXiQrFnGR+VG1R0Cy5ZDAMmQS1Uer7GfU/TUnXOfCPjH9iPIYP7A==
+	t=1797247994;
+	b=egCaxRJk5nb1E7pYKhroFAg5KGtBb3A+Y0vljqeZrr58llhoBhylujSuhLi4E+bnoHRs
+	 ZhlAiEx2g5QNSOliwGxjXLXi5le80bfh4wipPp3vqGV07H+KDDGp9bxeNZKwRDkbVLBhE
+	 zWGyT1pTrQJPlVu6HrDWKC/IrjcU8deMMPvSb9E9MkQCYFJy/rFaKo53Q/vV9TOZaSAHt
+	 O5s4eU5Xl2d3LSJXGWBMarnUCJ+nMZOH3CiBJ89uAUGLj2TXi/Y0DknXqh/TOqm+KCyt/
+	 rLmJOwV2+Urhw5HVfVSQub53VcAEZkXBrnZLq0rZVCX+rZJPy+Ps8mnrmBzJQ5I3SpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247994;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=4+LW7LSXWGMyL9rC6KFPSXWtpGK3MLFA9/AJOTy+Pzs=;
-	b=iWosktxOGU9aUCxfvrVT/GYfmAGmqV2PgyMzPxYVdrfH8Bb5qGOZ5WHgFjho3/LHnGEZ
-	 ma+hfVB7EwOz5afZzDepG0e/5mDkI8xr+vTbfi6Vk+QopdQ2VuBgnnaop2qsgkvJvdUux
-	 XbrEo+ZdpMPPI8he4v55uOtPyC/UfC/Or9o7x4uNU7cXVwjbKxtMp93aO5sbwj9KftrFK
-	 WMzfXt1YA+LoJWWRXmWozZF317Hb8ojLwNAGmJTm3XcGvnLi94tqJA0/6zx5X5wJIoAvm
-	 F0+ory3ALjGjqwm5im0ZF0qDHr6P3e+qUkLXOWNfa9e1scs0RifFE1kq5VN2R4j7Upg==
+	bh=fG/29V1AlRneH6XuLmzob5zBMerrwCVNhBUMHXPrHEI=;
+	b=PtyneQFpBMrxPY+V9eUMhEGwYmoJs+/1nx0/lKy5uz6DTyudHcClQZMoeYC0jfoK8XSv
+	 khnVeY9KgfxsCElJD0fjHIBCk0xJ8kLhqpj5HfpCelDlzO+Fv40L7AHsptg+7biqqRTeJ
+	 r/W6f8zi0V0K4tHkXj17RCnmV+XzQ2WZn4XSdCXX4GNIC4ur/NL8AyebfrELeT0JuwOqj
+	 olBlCGtNCBGDvgUsmI+UI0iD4BPQWK4oaEO28AJnPUraH4uobZ/wmqQUgml00XqFMa3tz
+	 97fFxVp8esWThzF2mlsN1hcCL8BjfperPgkEjIsPeJfD9rK/UY94/satsEjA2mKplvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JcfoXHOp;
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=M5RXikN2;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE16606A6A3
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE16606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B14C606A68D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B14C606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JcfoXHOp
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f03eeda984so17602745ad.2
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=M5RXikN2
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so2152158a91.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:09 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247990; x=1797852790;
+        d=1e100.net; s=20260707; t=1797247988; x=1797852788;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4+LW7LSXWGMyL9rC6KFPSXWtpGK3MLFA9/AJOTy+Pzs=;
-        b=fLcegv99o8dNV6Hjj3T/S10G7w+rhIJPhVvyk5C3o7GCvcCtXw7zUS2oHkTyoq+Uur
-         6AIpr1xg0U8hEirECdKbi2g0i5w0rZ8bqU69p4fF/FywtiY70isZ6myeqPlIkoAxT2sV
-         mLxegwcbkQr2xl94B88A02Yc37nthVcYDeWGl61Dt3Ta0fiufPLydzTV54kS/NSIpibl
-         rP5QZSL9pt0N2Vy8UkCpy9jJhKhLahRuHEUfjhePeEquVwRT+8nWwS5JDQOpw+gx8NMP
-         HFmwmftjC/3klMWbOwLLobYjwVm/zkS5rVhuob3MFJ8jhvzldy15HNUk/0fGAwL33ZcT
-         wl+Q==
-X-Gm-Message-State: AB4q+uFQox8uGoNYAi1UguLKhfxgBnjko1Z4mnrrZqthpI4P2YscrWcf
-	yktPOdBcZTY72Dt5C2G0U9T5O6iNibqtx1Ac5+/GAjwK8sMgdvGZiLFVOsHtczpwxCb1C0tGpG4
-	KaweqpuHbFmpFBPoYempL5hbbHZ+lGo3mDfqQOAbd1lPAE/qa759iZtO9d2hzBvNWhGV0HH6u9t
-	0nA+AFtqxs8hHxcUi0Ytmxc9m+bkRqDroBfwlooEj7FhP0mtxglCBsLJ2/yrOSd38VSckGtYfj9
-	WxPBxEz41k=
-X-Gm-Gg: AZFdTZfe7FbnUxJozqBijDIlxu8LIuqS+CYKcugnuUjFg3hMeNQ48U471pE7hMFvf8h
-	+s5k5x5xCFVkFDw+eMJ5XGE7kf38FAiQAM+uJ3stVa7lEY3N5QuOgfhpVlkPfoDYrx2tXn9AvKs
-	zKkMvmvHQDbSmYobUNc9KI1KvPMDUhmK5w+xe34H2lkRClPh6H7LESs8msiyO8dNNhLJsroQWip
-	xskuYYYHEIitszpu10E4tIyOm2lFJUaVjrNtOPCuCfDsopjzpn/HI4UEV7Y06ewIgyU5rpn9CNr
-	+MrLeHrBVLnB/INaF8Ka+jX7/x2ID0POUUMTwgc3L2T9RhMAF9yCDli+6VTZsD8CLKTRX2C/gn2
-	3hzDqnA6orUfPFAzcrNQsRnWix0iwKnpowqJa+maZKF6QG8GertLGTd0LocK5/6ks6E1iTQWx71
-	a1bCOfHBKD23OmU6TSAqKJD7HgZ3WbtrNauus=
-X-Received: by 2002:a17:902:d4c4:b0:2f0:2c63:69b2 with SMTP id d9443c01a7336-2f4a9299cdemr47946585ad.16.1797247989772;
-        Mon, 14 Dec 2026 03:33:09 -0800 (PST)
+        bh=fG/29V1AlRneH6XuLmzob5zBMerrwCVNhBUMHXPrHEI=;
+        b=FjGRDRhpmTCEUS1jekvgCrWIH8y4W+td2qfqyuB01NyXuaV13WiAy7XmyfE00m2CBA
+         gSHM46mhNmAtIaHsHO2dfasLYCPqRQaru3N/9NY3rEN/cjXcRwj2nxEkxKkeHXkXZ0SX
+         xeydpUyntCnLlJ0qN03NUeOukfsp27Nd33pHglp1svX4Jg+fORPVcCKJRoCDjUYulWC/
+         24Ywb+gwJxHByyg9b5lK4a+KqbQxfGRVaG0kgQShthma2c/7tAI7xOITFaq91E2iyzaG
+         xknEBCstgqHNYTEbq+zQI27orbENpRpDv6YzHi2uf0c8vu9FZpnpeAmQuuJ/3BajcyQy
+         NjRQ==
+X-Gm-Message-State: AB4q+uGfKNDOSVjkIKgKvtxr1k8OYjRoV9bL9kuZBf1998qdt6CLYSco
+	Ltyeo7cOrvOnRJEh1GvSKAo2rhDKoa1EHWgME4Q5ZzuK3bXxOlVJ0zLB3knmiPztUzkgg4X3Dt1
+	ppk7Jo48nnUki6CfMe8laEj6asPXen/SSN+L/xGEZ5m5DKDYw+oyZ/jdnQqnL6s7Po9WC45Vibc
+	amV7RKUBIU3x3jPY8T2nkYr///W00kO6Trs/S9iF/p41PEMVW6B6nz82NvBhmEI//+qx/8Ee6pF
+	3ZqE2c9M0g=
+X-Gm-Gg: AZFdTZdYPTHzxjpwOml9pRUPldkjqx6PB5w8RTDDNSeMZ7i3KX4AONXWgAz/TNYK8ya
+	8weniypz0FoH8EgzbiPAZhzCNQCjJjGTZdV+ZtgiuwI1Bz2KXJgov1K6R3gNgyZNrIowHylVNcN
+	5v5yBpD4J1zc+C/OGLoUY6qL6IOAywjjWGJZnL8SQj3ybfakhRtJ4jpcEbhALXJO7dgzQXE3679
+	mBCfayhOe4riko/CPpXj6XzWCZ44dI7zrI+5RTeUt79oxJkKmE6/Ub6hbDRiJEuK5ifC5UCuAax
+	dGa/6y4oNZ7xK/RFWrdp72h1vCCHOvRwQ6zHk8/dgxdi4kFHL5Pz3ndffvBkfUVX2IZj32rIUHo
+	z1aoIDj2lcrmNApAYcXNqUhoFAmumfvkC0pANU5mO5EuRQ1WsgKOR9aFhCDP0JEEX8dcOhL171+
+	euaRIT5FtUKa8e1iBP4b3WzH3DLj8i7Deei6c=
+X-Received: by 2002:a17:90b:5630:b0:3b0:cc6f:1046 with SMTP id 98e67ed59e1d1-3b8ea03101dmr4168363a91.67.1797247988494;
+        Mon, 14 Dec 2026 03:33:08 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f4b3b82de3sm2691665ad.41.2026.12.14.03.33.09
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8beffc62fsm4918966a91.3.2026.12.14.03.33.07
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:33:09 -0800 (PST)
+        Mon, 14 Dec 2026 03:33:08 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-387568f8f14so4040866eec.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:08 -0800 (PST)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso3747685eec.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797247988; x=1797852788; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797247986; x=1797852786; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4+LW7LSXWGMyL9rC6KFPSXWtpGK3MLFA9/AJOTy+Pzs=;
-        b=JcfoXHOpL4iT1+minQ73WhCoBnkWS8llpMaw/ruNOdJJ9GfDiSADi7Gd61GeIanhDe
-         /Z5WZC/UW76//FztlqHqMDUOvCjJExbUlo/jAxl6uJ4ZJ1YuIDaX6Tq6gCQued+58+8B
-         lyh+gfp9LMfIBLkaq4pImHhjPvz+HLgM2TYHA=
-X-Received: by 2002:a05:7300:2215:b0:386:d2a2:135b with SMTP id 5a478bee46e88-389fc991ccbmr7612105eec.39.1797247987647;
-        Mon, 14 Dec 2026 03:33:07 -0800 (PST)
-X-Received: by 2002:a05:7300:2215:b0:386:d2a2:135b with SMTP id 5a478bee46e88-389fc991ccbmr7612069eec.39.1797247986800;
+        bh=fG/29V1AlRneH6XuLmzob5zBMerrwCVNhBUMHXPrHEI=;
+        b=M5RXikN2FJ6Ky7dWWVLdzTXxuHHqB+PrctyooE8/I7wy0L9fzkWbhniH4YQYs3gzao
+         0TQ+mb8+uRExK7Dg8grf3vG+/4+mijdSOsEdqgWitT7ZFxHja2exSbwC7xD2WgO4Ozfu
+         CuSgEQb0eZH5XmN3tiiNc9I0F/WeuhB3lHgN8=
+X-Received: by 2002:a05:7300:7f9f:b0:389:df50:d192 with SMTP id 5a478bee46e88-389fc97db55mr8122421eec.33.1797247986127;
         Mon, 14 Dec 2026 03:33:06 -0800 (PST)
+X-Received: by 2002:a05:7300:7f9f:b0:389:df50:d192 with SMTP id 5a478bee46e88-389fc97db55mr8122382eec.33.1797247985461;
+        Mon, 14 Dec 2026 03:33:05 -0800 (PST)
 Received: from lvnvda3289.lvn.broadcom.net ([192.19.161.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm28512116eec.25.2026.12.14.03.33.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm28512116eec.25.2026.12.14.03.33.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:33:06 -0800 (PST)
+        Mon, 14 Dec 2026 03:33:04 -0800 (PST)
 From: Michael Chan <michael.chan@broadcom.com>
 To: davem@davemloft.net
 Cc: netdev@vger.kernel.org,
@@ -99,9 +99,9 @@ Cc: netdev@vger.kernel.org,
 	andrew+netdev@lunn.ch,
 	pavan.chebbi@broadcom.com,
 	andrew.gospodarek@broadcom.com
-Subject: [PATCH net-next v7 11/13] bnxt_en: Restore the TC configuration if the reopen fails
-Date: Mon, 14 Dec 2026 03:32:01 -0800
-Message-ID: <20261214113203.3711275-12-michael.chan@broadcom.com>
+Subject: [PATCH net-next v7 10/13] bnxt_en: Refactor bnxt_num_cp_to_tx()/bnxt_num_tx_to_cp() helpers
+Date: Mon, 14 Dec 2026 03:32:00 -0800
+Message-ID: <20261214113203.3711275-11-michael.chan@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214113203.3711275-1-michael.chan@broadcom.com>
 References: <20261214113203.3711275-1-michael.chan@broadcom.com>
@@ -117,86 +117,115 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-bnxt_setup_mq_tc() updates bp->num_tc and the ring counts and then
-calls netdev_set_num_tc() before reopening the device, and restores
-none of it if bnxt_open_nic() fails.  Today a TX ring shortage with
-TCs configured is caught by the TC reset at the end of
-bnxt_reserve_rings(), which leaves bp->num_tc and dev->num_tc both
-at 0.  A later patch in this series rejects the short reservation
-earlier, so that reset is no longer reached and the mismatched state
-becomes visible.
+Add 2 parameters tx_xdp and rx to these 2 helpers.  tx_xdp will be
+passed in by the caller instead of always using bp->tx_nr_rings_xdp.
+All current callers will pass in bp->tx_nr_rings_xdp so there is no
+change in behavior.  The rx parameter is unused until the next patch
+to clamp the XDP rings.  The callers now pass in the correct rx
+value for this purpose.
 
-Save the TC configuration and the ring counts before the change and
-restore them if the reopen fails, similar to bnxt_xdp_set().
-Note that deleting the TCs cannot be unwound if there is a failure.
-bnxt_dcbnl_ieee_setets() goes through the same path and is fixed the
-same way.
+To be consistent in bnxt_num_cp_to_tx(), tcs is now correctly set to 1
+when bp->num_tc is 0.  This fix is for correctness and is unreachable
+today.
 
-This issue was found by Sashiko while reviewing the last patch in the
-series.
-
-Link: https://lore.kernel.org/netdev/179695143236.3148.5121018045055101245@kernel.org/
+Reviewed-by: Andy Gospodarek <andrew.gospodarek@broadcom.com>
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 29 +++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 28 +++++++++++------------
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h |  2 +-
+ 2 files changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index f8b8a2b1a959..6ac679fb5a92 100644
+index f6ec9c088205..f8b8a2b1a959 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -15937,8 +15937,10 @@ void bnxt_set_cp_rings(struct bnxt *bp, bool sh)
- 
- int bnxt_setup_mq_tc(struct net_device *dev, u8 tc)
- {
-+	int old_tx, old_tx_per_tc, old_tx_xdp, old_rx;
- 	struct bnxt *bp = netdev_priv(dev);
- 	bool sh = false;
-+	u8 old_tc;
- 	int rc;
- 
- 	if (tc > bp->max_tc) {
-@@ -15958,6 +15960,12 @@ int bnxt_setup_mq_tc(struct net_device *dev, u8 tc)
- 	if (rc)
- 		return rc;
- 
-+	old_tc = bp->num_tc;
-+	old_tx = bp->tx_nr_rings;
-+	old_tx_per_tc = bp->tx_nr_rings_per_tc;
-+	old_tx_xdp = bp->tx_nr_rings_xdp;
-+	old_rx = bp->rx_nr_rings;
-+
- 	/* Needs to close the device and do hw resource re-allocations */
- 	if (netif_running(bp->dev))
- 		bnxt_close_nic(bp, true, false);
-@@ -15974,10 +15982,23 @@ int bnxt_setup_mq_tc(struct net_device *dev, u8 tc)
- 	bp->tx_nr_rings += bp->tx_nr_rings_xdp;
- 	bnxt_set_cp_rings(bp, sh);
- 
--	if (netif_running(bp->dev))
--		return bnxt_open_nic(bp, true, false);
--
--	return 0;
-+	if (netif_running(bp->dev)) {
-+		rc = bnxt_open_nic(bp, true, false);
-+		/* a TC delete cannot be undone, only an add or a change */
-+		if (rc && tc) {
-+			bp->num_tc = old_tc;
-+			bp->tx_nr_rings = old_tx;
-+			bp->tx_nr_rings_per_tc = old_tx_per_tc;
-+			bp->tx_nr_rings_xdp = old_tx_xdp;
-+			bp->rx_nr_rings = old_rx;
-+			bnxt_set_cp_rings(bp, sh);
-+			if (old_tc)
-+				netdev_set_num_tc(dev, old_tc);
-+			else
-+				netdev_reset_tc(dev);
-+		}
-+	}
-+	return rc;
+@@ -8297,7 +8297,7 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
+ 	rc = bnxt_trim_rings(bp, &rx_rings, &hwr.tx, hwr.cp, sh);
+ 	if (bp->flags & BNXT_FLAG_AGG_RINGS)
+ 		hwr.rx = rx_rings << 1;
+-	tx_cp = bnxt_num_tx_to_cp(bp, hwr.tx);
++	tx_cp = bnxt_num_tx_to_cp(bp, hwr.tx, bp->tx_nr_rings_xdp, rx_rings);
+ 	hwr.cp = sh ? max_t(int, tx_cp, rx_rings) : tx_cp + rx_rings;
+ 	if (hwr.tx != bp->tx_nr_rings) {
+ 		netdev_warn(bp->dev,
+@@ -11470,27 +11470,24 @@ static int __bnxt_num_tx_to_cp(struct bnxt *bp, int tx, int tx_sets, int tx_xdp)
+ 	return (tx - tx_xdp) / tx_sets + tx_xdp;
  }
  
- static int bnxt_setup_tc_block_cb(enum tc_setup_type type, void *type_data,
+-int bnxt_num_tx_to_cp(struct bnxt *bp, int tx)
++int bnxt_num_tx_to_cp(struct bnxt *bp, int tx, int tx_xdp, int rx)
+ {
+-	int tcs = bp->num_tc;
++	int tcs = bp->num_tc ? bp->num_tc : 1;
+ 
+-	if (!tcs)
+-		tcs = 1;
+-	return __bnxt_num_tx_to_cp(bp, tx, tcs, bp->tx_nr_rings_xdp);
++	return __bnxt_num_tx_to_cp(bp, tx, tcs, tx_xdp);
+ }
+ 
+-static int bnxt_num_cp_to_tx(struct bnxt *bp, int tx_cp)
++static int bnxt_num_cp_to_tx(struct bnxt *bp, int tx_cp, int tx_xdp, int rx)
+ {
+-	int tcs = bp->num_tc;
++	int tcs = bp->num_tc ? bp->num_tc : 1;
+ 
+-	return (tx_cp - bp->tx_nr_rings_xdp) * tcs +
+-	       bp->tx_nr_rings_xdp;
++	return (tx_cp - tx_xdp) * tcs + tx_xdp;
+ }
+ 
+ static int bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
+ 			   bool sh)
+ {
+-	int tx_cp = bnxt_num_tx_to_cp(bp, *tx);
++	int tx_cp = bnxt_num_tx_to_cp(bp, *tx, bp->tx_nr_rings_xdp, *rx);
+ 
+ 	if (tx_cp != *tx) {
+ 		int tx_saved = tx_cp, rc;
+@@ -11499,7 +11496,8 @@ static int bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
+ 		if (rc)
+ 			return rc;
+ 		if (tx_cp != tx_saved)
+-			*tx = bnxt_num_cp_to_tx(bp, tx_cp);
++			*tx = bnxt_num_cp_to_tx(bp, tx_cp, bp->tx_nr_rings_xdp,
++						*rx);
+ 		return 0;
+ 	}
+ 	return __bnxt_trim_rings(bp, rx, tx, max, sh);
+@@ -11724,7 +11722,8 @@ static int bnxt_init_int_mode(struct bnxt *bp)
+ 	if (rc)
+ 		goto msix_setup_exit;
+ 
+-	tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings);
++	tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings, bp->tx_nr_rings_xdp,
++				  bp->rx_nr_rings);
+ 	bp->cp_nr_rings = (min == 1) ?
+ 			  max_t(int, tx_cp, bp->rx_nr_rings) :
+ 			  tx_cp + bp->rx_nr_rings;
+@@ -15929,7 +15928,8 @@ static int bnxt_change_mtu(struct net_device *dev, int new_mtu)
+ 
+ void bnxt_set_cp_rings(struct bnxt *bp, bool sh)
+ {
+-	int tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings);
++	int tx_cp = bnxt_num_tx_to_cp(bp, bp->tx_nr_rings, bp->tx_nr_rings_xdp,
++				      bp->rx_nr_rings);
+ 
+ 	bp->cp_nr_rings = sh ? max_t(int, tx_cp, bp->rx_nr_rings) :
+ 			       tx_cp + bp->rx_nr_rings;
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+index 77314f53fc7f..5ba105014822 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+@@ -3030,7 +3030,7 @@ int bnxt_hwrm_set_coal(struct bnxt *);
+ size_t bnxt_copy_ctx_mem(struct bnxt *bp, struct bnxt_ctx_mem_type *ctxm,
+ 			 void *buf, size_t offset);
+ void bnxt_free_ctx_mem(struct bnxt *bp, bool force);
+-int bnxt_num_tx_to_cp(struct bnxt *bp, int tx);
++int bnxt_num_tx_to_cp(struct bnxt *bp, int tx, int tx_xdp, int rx);
+ unsigned int bnxt_get_max_func_stat_ctxs(struct bnxt *bp);
+ unsigned int bnxt_get_avail_stat_ctxs_for_en(struct bnxt *bp);
+ unsigned int bnxt_get_max_func_cp_rings(struct bnxt *bp);
 -- 
 2.51.0
 
