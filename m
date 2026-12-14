@@ -1,59 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267498;
-	b=W/a3cNv+wvRxGYGMu9QWha8exb1Sw68CrE3bQPW7zX+SMeX+ocvNFBiVCUEB5s6R5bTa
-	 HpGkLETVaukWLN6Q24Yzdwv81OgnULjIi8g8VI9mnpYpPs0mLHMiisgsGCrV/WTWD55uR
-	 N4fmdDsABs9EJ/I96j15LpBMJxzBUyShQ7O6cY1JHp+2oAsVSCH09ByQCSGb+Vzw8xJvk
-	 l/ap3I1Nk6YsW7f3xNYGMn49CqktdZsfHVDwjELChSA69yz5A8lC5vw27UKRexeoIpGP7
-	 WY6RjnwkJDm4AYmOwBsRpGSZbTbuVtFIpxBMRnzgd2BdynOSSkWASyBLR0cY8gSmvzw==
+	t=1797267576;
+	b=KA9IQjqJZH/tyEa5yLnaw2hB5R0sdvGf9KXrMlFeBYkqQx/pBBNlIhRXJqCFdVrHOOd2
+	 18Aoboupx+w0KNz2iy7XkWQpS7Tz+yLkl2LUzwYyFfA6dJRVZVf7f8daIIqOD4KPX9ySk
+	 ZjZNCtyDLYISHnjSNoCRLTTEfJZjGkE+QLIEeMMyXE/0G0cTgTYBmxWqVHoTXRQiqFRka
+	 M+Wd9myw+udFXcZ29DkI308gOwEJRuAHrYsyg6xXYFlh5BMUd32tO1f5ulMGY9hL+7iZR
+	 a0jYGa6fSfpSl5fK5LPNlpfNluoQw56bPdoWV5BwtwgBs1Kzmkfj2pJpXb7mrEL/JCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267498;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=uqdWQ5F0wU2OVnS6AQJQxbe/9Zn5l2pITAbIYJWOVucyhPOmwFIqer9CMQ6SBWV+kA2b
-	 6TGzTXm56QTyCI9rRtlqdlIFK9tRdpjxDIl8bumgeFVjImivEFSTu8A9FHce/y3+JTYuB
-	 zSRRD5HbrNnv17bwm6h1uhiQCcVfo4QcV4DdK648DfEYJ7Y//muqfJvJzLYdNA73jp4bD
-	 pppwyWIHP4HsL0/CioMLgmgyaEFRmEMeYfHe8mk9dqYyRu++6eJQ2ZnAByO5FygWIxRxu
-	 QJNQ/mgfKkOYrmmohz/UBQLv0NyOEanBh+Fm6IdSxtNNGHDx15TUVvwKPFzBDVK++Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267576;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cj4QDY2Jg2H1QmU/6dQToyKy3TeTDqB17kYkmf76TEk=;
+	b=jT43O436qCd7c8LyYiQeC5ZJIq54AFEvqTfXJNE1zYYXalhvjxEvS3W/v4GNZiKT4Jxz
+	 bIu6JHfaWKmB9JgmJ1kcJr1Xd8WcDLFNaCmKXiS/jyDKQsK/0SrU4u7Sjpcbw8Rv+CWn3
+	 hzk8e0xvN5isknwPN3aIwkR7qwmDlXkXOLPEe5rzixX7PvNfcVE0IQZIIwI8zXt7JjmkD
+	 d3oNHwl63O4U0QnMIzxr3YOxIyaYRv3gbx1IO69najtn/K8SY3hYBKteaA0Ay4kM6h95x
+	 G8e6RAxKj7GV88mXomber5QL1GtRKC3SNs5CgBoGf2eO3JKgI+5aTa84PwFD2am5Hjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YffCKP2X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wWup7qxz;
+	arc=none smtp.remote-ip=91.218.175.168
+Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B69606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 16:58:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC38606A338
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 16:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC38606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YffCKP2X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 021A91F00936;
-	Mon, 14 Dec 2026 16:58:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267498;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YffCKP2XsTazLfLbV4PTxL+hOYujvoHhdKiZljptplLO9246CITkNV795zhA14lOu
-	 oHeX/RUNEVvoM3G+v4nt2qJHWsIzWN2putDhku92hLs0Ah4Aa4oWFTiuJg9dtIYjNy
-	 x1Y6GkcZOhc/E7nC2JkKVcDM5ldbNbHNJT3ERHz7tgMU3LldotGP5pYkPneYj/nLFe
-	 3ySHIvvp6vacvFnEljrfRxQimbWZBMwUPN4nsDTVnlA54CXLgh7D7E7NGAJZGs9Or4
-	 nKVCTJVEitLSJZV/j3Du/EsXor7B3UempnUo2aLBrqzq+tNO5wpMNnF3kseAS0aEKI
-	 6dr3WhNkBpTKA==
-From: netdev-bot+sinfo@kernel.org
-To: Ioana Ciornei <ioana.ciornei@nxp.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, davem@davemloft.net,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, chleroy@kernel.org,
- linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH net 0/3] dpaa2: assorted fixes
-Date: Mon, 14 Dec 2026 16:58:17 +0000
-Message-ID: <179726749754.3294.5401986536800406742@kernel.org>
-In-Reply-To: <20261214165246.4117056-1-ioana.ciornei@nxp.com>
-References: <20261214165246.4117056-1-ioana.ciornei@nxp.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wWup7qxz
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=m+tCJSGB353VtoqA+/FBS5XBsCX8J9FTCq3GsE3kvWU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797267573; v=1; x=1797872373;
+ b=wWup7qxzhyLLq4WqyguzYXHg15fQnewK0/fewvBGLFiL0diWjbsJlO59NS4o/uJL2W8R+W5y
+ dyHp5YsJBEPIXfW3WnKTt7vN6gF5GMC12EK47mQ7o2iO4T5duuS4lFsyb3T0qor3RXPxVZ0JtrJ
+ LQCzLogOT/VnKpgmPSR62S/Q=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 3bd7935c75656fb6;
+	Mon, 14 Dec 2026 16:59:33 +0000
+X-Mizu-Trace-ID: 3bd7935c75656fb6
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org,
+	jack@suse.cz,
+	gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	hawk@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer size
+Date: Mon, 14 Dec 2026 08:58:50 -0800
+Message-ID: <20261214165931.3288986-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261209112535.1abd1229@pumpkin>
+References: <20261208222408.67218-1-usama.arif@linux.dev> <20261208222408.67218-3-usama.arif@linux.dev> <20261209112535.1abd1229@pumpkin>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,26 +92,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+On Wed, 9 Dec 2026 11:25:35 +0000, David Laight wrote:
+> On Tue,  8 Dec 2026 14:23:33 -0800
+> Usama Arif <usama.arif@linux.dev> wrote:
+>
+> > Let the opener set the size of the first buffer and have sysfs ask for
+> > PAGE_SIZE, so that the default can shrink without every sysfs read on
+> > 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> > seq_preallocate(), the buffer is still allocated by the first read or
+> > seek, so sysfs files that are opened only for writing, or never read,
+> > don't pay for it.
+> >
+> > [...]
+>
+> If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+> code can go away for readers.
+> That would let a whole lot of 'slightly dubious' duplicated code
+> be deleted.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+seq_set_initial_size() doesn't allocate, on purpose.  kernfs calls
+->open for every open, including O_WRONLY ones, so an "echo foo >" to
+most sysfs attributes goes through sysfs_kf_seq_open().  If it
+allocated, each of those opens would also allocate a PAGE_SIZE read
+buffer it never uses (64K on 64K pages, zeroed with init_on_alloc).
+Today those opens allocate no read buffer.  Checking FMODE_READ would
+avoid that, but for readers it only moves the same single allocation
+from the first read to open, which is what seq_preallocate() does.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+seq_preallocate() is in next, from Christian's procfs work.  Moving
+kernfs's ->prealloc reads over to seq_file would be a separate cleanup.
+->prealloc was added so md's userspace metadata handler can write its
+sysfs files without allocating.  Reads share that buffer only for
+consistency, so the write side stays either way.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> Once the buffer is allocated (by open for pre-alloc, or the first read
+> otherwise) it isn't freed until close - so it doesn't really make much
+> difference to the amount of kernel memory a user process can keep allocated.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Right, the series doesn't try to change that bound.  What it changes
+is the cost of each open and read: 64K allocated, and zeroed with
+init_on_alloc, for files like /proc/<pid>/stat that return a few
+hundred bytes. 
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Usama
