@@ -1,143 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797214619;
-	b=JcTQ5V7kH0KXu3saNDdK6pWTqlE9B9Y9VVzbm0zzMnhSqqGjh0O7+R7wNCvROguLdWiP
-	 UxFkJ2rOApSoJgs+UtRdfapY01Mvcydo/C1aQlPi/roFtUrqQuMVJbex4NTURxMcY/qGu
-	 0IeSiOrB320jpOn0E0+la0XCmn/Hl3hul4vV80nrqSPHJeIIu3qpIwx3PkqcoZYKTapwn
-	 5dYhrPsaDqQuFSSaoQjf+6zAjSTLSgVbH+FtG4jgpeorncCQViRzbkLVu0VyMYJZLw9o2
-	 lakUMp9o5OrMn1Ghi/b51qF/Ix5eLymwCmjtRrTF1XFgiQ9DthJjix8QyFOTK60UFvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214619;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sjW+kyD+ltAMlhnPPM2XsClfrs0Uu82g/tOMh7lsHXk=;
-	b=EM9eheLlznzwVFlonTQibQptCx0txefM3kTXBhm3yboE02nmy1P+szgasAG5LLHr1SYz
-	 6OvrzDvhPWMr97vaY10E1xA0Xjh6mVaaNpllZyl5MG2qsLGd9AUjocOCHUNkLeLw8A2lg
-	 IOt72O4y/MMA05zgzw/HzAV71HXvlf2fH5rVPzOLNNqBzskaZiHqv674jtAqQInBKyQDB
-	 2dAndmPPEnYVpMGOLimuuUe3EuMyNg088cghcAZqpCPVIpNCcgyCvjmq3D4jJC0Vi5afC
-	 KiguO8qtYvKJ9bLLHgesyal2mbn+2E532H5Z12o/Pe22Byqj1zqTasaBQTvghL3dTzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bwfgr3LJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.22
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013022.outbound.protection.outlook.com [52.101.72.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797215521;
+	b=lJR1LI2QuAaijSWJKdNYtLDS8AlZ49Rn24rQwmuB57yOiNvMjkwD7P2PNxBO4A3I30bW
+	 egHafpOvgzDg700r9oBNwBZp/eJ4yamF4m6F0i2QpCioNP596AjDFXzhgC7S9vbqnmsa7
+	 5MMEZGNGBW3caI7FGpT2UTi3QMu0h0Dw9Q1K6/LABMRVPy6a+qg4asx3As/j6YkLf9PRM
+	 6HS8gi8HlUopoN3+obB1koPin5L5T++xcYcaRPMRuMGQVOYOYNxm/mNa7XhKyGRlMcFMr
+	 I357zF99f4nktkpmDreDSuOMZ+zFKXKsSkDtqo706q4lYZ58s3EKcyYragMjKzC3duA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215521;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QBfE6GrzysQGGuPVTTR4gnlKVl6NnLAYvBMbvK+yZ30=;
+	b=V8o4VPIpuUT1xFnf5X7RS1oGv7jtWM0qZyLdmTIcTOfP5AXjUMEZZV4cBsx9xPRHq2U5
+	 gbDNGmWJhO81GsQGOwWDuN4so1y8ZyzBIqlDvoWXcVJzSxn2YnjHz4MfmvZuXCDgfXzHZ
+	 1lyHomiKoii6zuI5MYafQeabb0U8Fwg4GzzAhGIH1wTHYnj5WzFzfgV3S5QO8brWgvuJd
+	 wVgOoIAbHe6oQ6D6SC1WWCZ02ZISzrtX18h8FosZ9uWnJMcmYixIYMrpLj+L/m4rB8h0/
+	 PIoOa9R6Y8vpIobukdIMb1MiSj+d6WQZlvIs2Y2RB7CZdkgMl9bZKusbKLv2PphQlXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPcW5Sn2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03997606A685;
-	Mon, 14 Dec 2026 02:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03997606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD1B606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=bwfgr3LJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SHOkCil0QrtWftw1mghfb8BS74/ZGQUcYXlyN0cXdLSgqivbkHVqi4FxpfRbHfqJXz6mS1/1jXBQdhozCbutkl62HKvfH8P9F34QnAIhFXfgtBFMdD3z1XU7QYd4DBisuzZmmPpMkKej2bnSBvI+VDWgNUcSagAG1Z23xDOThbyB5NcKJdNnFCm+/yrPG38V0FbCxgPaBu/yiF4H0dtT5+RCpt8uJSWLPv+w4dBIJRPTieql5wJHsdh4ctPytD7/1I6+BCRGgBPv5+srWiCh9piuPQfG9y1j+mBUTVgxflYeopN/vxO9ruOVvXJpG+/9Ekha+rPRL+r6tW0k/5Spxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sjW+kyD+ltAMlhnPPM2XsClfrs0Uu82g/tOMh7lsHXk=;
- b=vgc9FCCt+0PHkHxueTXmdidJgA0QIFmxs5roRQFiQO8GmonaLY0oMSymA7shflOcvn53PspemNq6TYWCsIDsGO0qzKbN0hfREXPVuPylEpFbWQn1sHoXGpiH6BeIHEDgdWfPzFNETESiZ1Xt2kbeMhGdNQA/pTw63ky0YM37bkoswhq4QdyNWH9DG9fQ2pp+f9MPcv10BsYCgU4gF6DGtP7tEdnv5DVp8nVbaqcp/lKgd5BNxXAMUANxr6ZiCz/WsQft/2Tki8icE2A97Wz0szQqDixbS5+b5HRm9hQAVPauK3M4uzDFQac+coJAbs7JN6g2wKbn18ZWrykoo/D4Fw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sjW+kyD+ltAMlhnPPM2XsClfrs0Uu82g/tOMh7lsHXk=;
- b=bwfgr3LJHFPXeFsK79JJypcFLZ02EK4DfMXeSq1SvNTqDTw0QbL1jn//e3pNzElvweRWMcuUtUBKNUDVKVDVwVAs6sgwhNui2S8yvebmN0bypB814zYJqZ5af48c9SlOQ7yUObyw/R6R/I5g4PmAIbKxT8LE+vIsMtDY0IViuZqHcwPTLMXETyMdy9MP/0fOg/FgCXWhY5DcvT2RDuOi9EK/gUF1NXvWHnhvPc+ExgPKG0UQr39N7hNIyJUn4yBxscJj5Jd4+3S9Ht+XrxPq6bGdK8Lxv4ZokFR3IkjlmLIKG/ZhgGmvGCwZvDXE8Kug/e9va+VQnzZmg4aFPd+CXA==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by AMBPR04MB879831.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 02:16:56 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 02:16:55 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Alex Guo <alexguo1023@gmail.com>, Clark Wang <xiaoning.wang@nxp.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
-Thread-Topic: [PATCH net] net: dsa: netc: Hide multicast entries from FDB dump
-Thread-Index: AQHdijVLgxRrewi3E02y/y3sxSr3brdbzanw
-Date: Mon, 14 Dec 2026 02:16:55 +0000
-Message-ID:
- <AS4PR04MB9338FDC218BE07686DFE9DB588502@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <179707892888.2591688.1855358136182186576@gmail.com>
-In-Reply-To: <179707892888.2591688.1855358136182186576@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AMBPR04MB879831:EE_
-x-ms-publictraffictype: Email
-client-request-id: 61d8a879-d167-44d4-93aa-18059665fe1a
-request-id: be198025-f3cc-45ea-cdc8-08df59885348
-x-ms-office365-filtering-correlation-id: be198025-f3cc-45ea-cdc8-08df59885348
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|18002099003|22082099003|38070700021|10067099003|261022075727099003|261021123027099003|261021135927099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261022105027099003|261009223027099003|6133799003|56012099006|11063799006|3023799007;
-x-microsoft-antispam-message-info:
- Al2s6o7Z4NAkBJlsxgOs8h8hUi6KZV/8Y4SoJ6IzjK0ZJbffeUdEshD0KsbB4dDsd24VmmoWf527OocajIKFJnv+xj6UIxp8JSKZ/FgfFK2ZaIYzn2y8RK93rEp991o+HjSpgY6OFJjxbHDnSNZ6w1C2Lv6H9bJINZRav2hSxNcXRg01EeAy33xGTHyZJrWOBEcT3Bgsy5uAHkbneWbn9QMuu/DuSp5ZEp5/fyD5MPB1pW7/JPy6hMh+NemqYhfCLDOHv91Fna7EE4lbREcR1ENvLZOAcJ2j3t1T6a1vED3BtR8TaOZkm5AUQZRARsp920AEAI7o5bl2i03cZvy8/SawjH27YSwZCGUGCq4Lg5IJ4Aft4MmuDTqSL41isVz163j5Nl1U2XWtTGGjxKJf/Q1IuxQSMBho+XztmOX3UELiigzn8J2lC5qnJb54yo4KurjU+axCKhoAGmJLya4IKVlwLm9u4eMQqtiExLPYoYUCQXdyHgN95ZvKr5/2xu7+czQ4chZ3egwQNawQdG5MoOoq9xwPKFVuXEk7UEip39yJ3S/+2hKRr3i2NtnaVakBu254HlgzY+Owzzq33I9qi+Z95qiqvqavW1MeDjZuqnhFiR3L2CjGNdaFg6aPKXooUIzgzbyjG7boVoPaBkXnz2bVQ/zoZmjMtYwwAJp6JueWySmqTeebJkUD9fKiDglLW4JO6F2WQCfExPqpTVDm3Ww3TmHcbH5KH/CDcRKWY2U=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261021123027099003)(261021135927099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022105027099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?esAxbGh8l457/XTdtos+I0sZCp+CpGH4GLtdusCrljtHjh0hIUDXHq2UeDVX?=
- =?us-ascii?Q?JdHAGtKZNi7WfYrVi1AGt8nPmdIa//f9G77dKx1eATrUGqh6ZasMkOvJwR15?=
- =?us-ascii?Q?AB9jtVuUxJIO/CgbanBQH4D9C9GVj9YA9z0/L32JX/SOvLCkguafHZAAoLUA?=
- =?us-ascii?Q?eU8MCzEhBaTWlbiebCXJ5dQORMuXc9jdVU/iOjA903uiJkyt7e8qdgMKpmqg?=
- =?us-ascii?Q?fkskeP5LTUreDKN2HRLzz75YQ9CouI0f4xIO9n+UOmlxlcFrrjjzDDi5K+9a?=
- =?us-ascii?Q?xIHH6JT2p6pBn4A1EMbjQlnGImj9C8VQj7CrWUEQRGhSO6FWQLMzw98f4dO0?=
- =?us-ascii?Q?9CWCapKbfxEhC0ND563MiAzkQrXQkRcV/PYzcnGUU/Xl06Li5gVDCu/nTYOD?=
- =?us-ascii?Q?xOeoNxHGeI6XyyESL8Wb72yIIHsN4FHHJH2TPmlXR69phJ1lA97y01pdSx3u?=
- =?us-ascii?Q?gmbS4TYxkoaQ5MW441pVDJok2EbZA8XVzC/2CsIh8Z05cWcv2KyvK77Czwgp?=
- =?us-ascii?Q?hessN2gfGipt5tHQCOZ49Ojbj5CHglmXWnYYApLeSibw8jEOcG4FOCtT9WYR?=
- =?us-ascii?Q?29KnuI/sG48Jw+aEshZrbdKeXkVlwjoqa+FHrXn08fQZJUnnuM8X4iLphxGM?=
- =?us-ascii?Q?p81KJ9JyATIxghP47FGXjQUnvdtcQu1VGWvIy6kaeHh+bd9BmzoWwJ9t32UA?=
- =?us-ascii?Q?EzfuVK0EyFb2/57WSp/Wukhxp65qUs5bQBTg9vE40GY92KFcEK4kIs73k/MT?=
- =?us-ascii?Q?330Sh4Xqp13SMfmbJnyD05whKupSB6pnX9FnhFxaX+Ume39OOrSGF4lDSEoQ?=
- =?us-ascii?Q?+ipCtgFdcwq4FXCIrO/Qe8dvHwvX0Sp47J1ZF3hr+tW/KhWp9cHnN5fcZ7QE?=
- =?us-ascii?Q?5cOm9pyC89HSLdjqrw/IO9rWKjT7N2njxWJkwUWXJLNjpsbHqqV8IpJD9eOU?=
- =?us-ascii?Q?dM38jKfa9AQ5oFyJyuVroO3ygQy8dQcNwHB0nQK373CYKAYqUP4Ggsobqs8I?=
- =?us-ascii?Q?D8ym4FIhtC27uoe788Pj22hLZnTDfeTTrtyIgTyu6Dn2Hl5b9xtppdN9gUzc?=
- =?us-ascii?Q?t3UL98oDdC8NFC8+cFxlcxfVaAIZ0bHJwOn7bcYEM5acEEfHeWGhs+xeYl6A?=
- =?us-ascii?Q?rYyoqAxwvdZdiyiq/Ni+UjE7V3IJ9XV3CmXQpPM5FesPdaG9DSxizWwszYD9?=
- =?us-ascii?Q?RP42JktBm0TYD7A+ODo/snJ6Yx6jICgGIPeEFVlbX4Nw1CEQWwniUPJESJPL?=
- =?us-ascii?Q?sVFjmHJBsYZu6rfV4hgKwHPM70wynzvTfwXfZp5G+0jaeW9ODF4dsExg0gPO?=
- =?us-ascii?Q?zSVxu7w8c2QLRFxqTAwg0SViiKFHqwWZHh6ogLUv843o+tKYfCwSerUg+3Qn?=
- =?us-ascii?Q?FhhU+7aK9ZlnH50Hec7Z3xJQhEHZJyIh+6a/xnlhYZEWxPFxO9xrjdlcO7tR?=
- =?us-ascii?Q?sXJ2sK4VB2l34b1FitaIwT+beExNgWe5SR+Sbbkdb481BOI4Zn1aMb2V5h1M?=
- =?us-ascii?Q?ugdg2qj23CDZvG452ol1SCceKqufCW+UzNwZGX0Sn2iqAi1W5oIaNTfWClML?=
- =?us-ascii?Q?Z9fq6QoqiaDovbPsgtFhKI3bkzr9H0Eq8+b/aRFKDUAnqPAuzSXMbf1mj4xi?=
- =?us-ascii?Q?wYlWHXxjO4DVPaF+znL6/0ixzmpnRzlvgl5wX5BcP4dm6iGfTX2FY6kkHhHW?=
- =?us-ascii?Q?dLuNsBgCO1e2OlpqIUIgd5mXWjtFlZs+KBzmjkTsnF1MPPou?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPcW5Sn2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E2B1F01563;
+	Mon, 14 Dec 2026 02:32:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797215521;
+	bh=QBfE6GrzysQGGuPVTTR4gnlKVl6NnLAYvBMbvK+yZ30=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YPcW5Sn2UIM96khduhLM6ooO/HbGHxMXOpTvt8IKSfgMsosPrnCgER1AjOS7g+7bo
+	 PS1OdfIkZ1Bq7fiHI3kR1dnxZZzMUBrzeNbohu0RrP4UFFVmM2G7iN4zPKhjYMoW2K
+	 9XD3G+UDg+IMu7uPCj5TCYt1Std1eBQcSqUDlnn4dosRKHrQevvsyqhHNcdQL+bkkr
+	 TsCZg/CYDykKJ/c0sYes0hurhOscyamWPTRJSxl/V2/dmFz0I9JVeKoxOHVM6SnhMT
+	 0SzSg5pCUmPI4xy/2E75ajJlA8TzgYcXkrGT9rqdFO7/uEFfbwRfi0vi7/1U7sNMRH
+	 QBBF8u/12j5sA==
+Subject:
+ Re: [PATCH net] ipv6: rpl: fix stale IP6CB offsets after in-place SRH rebase
+From: netdev-bot+sashiko@kernel.org
+To: a0yami@mailbox.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, alex.aring@gmail.com, netdev@vger.kernel.org
+Date: Mon, 14 Dec 2026 02:31:59 +0000
+Message-ID: <179721551972.3136.5395498354851788132@kernel.org>
+In-Reply-To: <20261210142959.254926-1-a0yami@mailbox.org>
+References: <20261210142959.254926-1-a0yami@mailbox.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -147,104 +63,168 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be198025-f3cc-45ea-cdc8-08df59885348
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 02:16:55.7268
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JxBw241INB0d9EFVA29GhbJaBpna4DWZH0Fo9w48myHzCCl71qeREDbJIH5iPw5aFJir268yJd1yW//IQsX2Rw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB879831
 
-> The NETC switch keeps FDB and MDB entries in the same hardware FDB
-> table: netc_port_mdb_add() simply calls netc_port_fdb_add().
-> netc_port_fdb_dump() walks the table for the port and reports every
-> entry it finds to the DSA dump callback, so groups added with "bridge
-> mdb add" (or by snooping) show up in "bridge fdb show" as static FDB
-> entries of the port.
->=20
-> Skip multicast addresses in the dump, as done for sja1105 and in commit
-> d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
-> The skipped entries still count against the loop limit.
->=20
-> Fixes: 46d6407692c8 ("net: dsa: netc: add FDB, STP, MTU, port setup and
-> host flooding support")
-> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
-> ---
->=20
->     Evidence that the bug can trigger:
->     - "bridge fdb show" -> dsa_user_fdb_dump() net/dsa/user.c:560 ->
->       .port_fdb_dump (drivers/net/dsa/netc/netc_main.c:2412) ->
->       netc_port_fdb_dump() :1642 -> ntmp_fdbt_search_port_entry() :1665 -=
->
->       cb() :1676 for every hit, with no address class check.
->     - "bridge mdb add" -> .port_mdb_add netc_port_mdb_add() :1693-1697 ->
->       netc_port_fdb_add() -> netc_port_set_fdb_entry() stores the group i=
-n the
->       same table with port bitmap BIT(port) (:644, :693-694).
->     - The search matches the port bitmap
-> (drivers/net/ethernet/freescale/enetc/
->       ntmp.c:790-792), so a group with this port as member is returned an=
-d
->       reported. Normal user (CAP_NET_ADMIN) action, wrong output.
->     - The check is written as "if (!multicast) { cb(); }" instead of
->       "continue" so the loop guard counter (++cnt) still runs for every e=
-ntry.
->=20
->     Similar fixes:
->     - 02c652f54650 net: dsa: sja1105: hide all multicast addresses from "=
-bridge
->       fdb show" - the seed; same shared FDB/MDB table, same fix.
->     - d42bce414d1c net: dsa: b53: skip multicast entries for fdb_dump() -=
- same
->       fix with is_multicast_ether_addr() before the callback.
->=20
->     How it was found: by an LLM-based static analysis tool that starts fr=
-om
->     existing bug fixes and looks for other code with a similar bug patter=
-n,
->     then confirmed by reading the code. It has not been reproduced at
->     runtime. Compile-tested only (x86_64 allmodconfig); not tested on rea=
-l
->     hardware.
->=20
->  drivers/net/dsa/netc/netc_main.c | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/net/dsa/netc/netc_main.c
-> b/drivers/net/dsa/netc/netc_main.c
-> index 1225ff8153d4..6097a6ec2193 100644
-> --- a/drivers/net/dsa/netc/netc_main.c
-> +++ b/drivers/net/dsa/netc/netc_main.c
-> @@ -1673,9 +1673,14 @@ static int netc_port_fdb_dump(struct dsa_switch
-> *ds, int port,
->  		if (vid >=3D NETC_VLAN_UNAWARE_PVID(ds-
-> >max_num_bridges))
->  			vid =3D 0;
->=20
-> -		err =3D cb(keye->mac_addr, vid, is_static, data);
-> -		if (err)
-> -			break;
-> +		/* The FDB table is shared by FDB and MDB entries, but
-> +		 * "bridge fdb show" only wants to see unicast addresses.
-> +		 */
-> +		if (!is_multicast_ether_addr(keye->mac_addr)) {
-> +			err =3D cb(keye->mac_addr, vid, is_static, data);
-> +			if (err)
-> +				break;
-> +		}
->=20
->  		/* To prevent hardware malfunctions from causing an
->  		 * infinite loop.
-> --
-> 2.43.0
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thanks!
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [High] ipv6_rpl_srh_rcv() (net/ipv6/exthdrs.c:606-607) now sets
+  opt->nhoff to the new compressed RPL header's own nexthdr byte.
+- [Medium] The rebase in ipv6_rpl_srh_rcv() (net/ipv6/exthdrs.c:583-614)
+  drops every extension header that came before the RPL SRH (hop-by-hop,…
+- [Medium] The new reset block in ipv6_rpl_srh_rcv()
+  (net/ipv6/exthdrs.c:605-611) recomputes nhoff, srcrt and lastopt and…
 
+--
 
+ipv6: rpl: fix stale IP6CB offsets after in-place SRH rebase
+
+ipv6_rpl_srh_rcv() rebuilds the packet in place when it reinjects it towards
+the next segment. This patch recomputes nhoff, srcrt and lastopt after that
+rebuild and clears dst0 and dst1. The goal is to fix a KASAN out-of-bounds
+read in ip6_protocol_deliver_rcu() when hop-by-hop and destopt headers come
+before the RPL SRH and the packet goes back in through dst_input().
+
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c08..ad82514dd1397 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -602,6 +602,14 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
+>  	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
+>  
+> +	/* the rebase changed the header layout; recompute the IP6CB offsets */
+> +	chdr = (struct ipv6_rpl_sr_hdr *)skb_transport_header(skb);
+> +	opt->nhoff = (&chdr->nexthdr) - skb_network_header(skb);
+
+[Severity: High]
+
+Does this leave nhoff and transport_header out of step on the reinjection
+path?
+
+chdr is the transport header here. That makes nhoff 40, pointing at the
+nexthdr byte of the compressed RPL header itself. The transport header,
+though, is still at the start of the RPL header, set by this earlier call:
+
+	skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+
+The segments_left == 0 path mentioned in the commit message moves the
+transport header forward before it sets nhoff:
+
+	skb->transport_header += (hdr->hdrlen + 1) << 3;
+	opt->nhoff = (&hdr->nexthdr) - skb_network_header(skb);
+
+The VRF case from the commit message has a dst dev without IFF_LOOPBACK. It
+goes through dst_input()->ip6_input()->ip6_input_finish(), and then
+ip6_protocol_deliver_rcu() does:
+
+	if (!pskb_pull(skb, skb_transport_offset(skb)))
+		goto discard;
+	nexthdr = skb_network_header(skb)[nhoff];
+
+After that pull, skb->data sits on the RPL header, but nexthdr comes from
+chdr->nexthdr (UDP, TCP, ESP, IPv6, ...). Wouldn't udpv6_rcv(), the tunnel
+handler or xfrm6_rcv() then read the RPL header bytes as their own header?
+The remaining RPL segments would also never be processed.
+
+Now take a plain IPv6+RPL packet with no extension headers before the SRH.
+ip6_rcv_core() sets:
+
+	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
+
+After the memmove, nh[6] still holds NEXTHDR_ROUTING. Before this patch the
+reinjected packet went back through ipv6_rthdr_rcv() and was handled
+correctly. Is that case now sent to the wrong handler?
+
+In the HBH+destopt+RPL case the KASAN read goes away. The packet still seems
+to end up at the wrong upper-layer handler, though.
+
+Would it be more consistent to set nhoff = offsetof(struct ipv6hdr, nexthdr)
+and rewrite ipv6_hdr(skb)->nexthdr to NEXTHDR_ROUTING? That would match
+ipv6_srh_rcv(), which leaves nhoff on the byte that announces the routing
+header when it reinjects.
+
+> +	opt->srcrt = skb_network_header_len(skb);
+> +	opt->lastopt = opt->srcrt;
+> +	opt->dst0 = 0;
+> +	opt->dst1 = 0;
+
+[Severity: Medium]
+
+Should opt->dsthao and the IP6SKB_HOPBYHOP flag be reset here too?
+
+dsthao is another nh-relative offset in struct inet6_skb_parm.
+ipv6_dest_hao() sets it:
+
+	opt->dsthao = opt->dst1;
+	opt->dst1 = 0;
+
+After the rebase it still points to where the removed destopt header used
+to be.
+
+icmpv6_send() can still run on the rebuilt skb. Examples are the
+hop_limit <= 1 branch on the IFF_LOOPBACK path, ip6_forward(), and the
+unknown nexthdr branch of ip6_protocol_deliver_rcu(). It calls
+mip6_addr_swap(), which does:
+
+	if (opt->dsthao) {
+		off = ipv6_find_tlv(skb, opt->dsthao, IPV6_TLV_HAO);
+		...
+			if (hao->length == 16)
+				swap(iph->saddr, hao->addr);
+
+Could this swap iph->saddr with 16 sender-controlled bytes from the RPL
+header or the payload? mip6_destopt_reject() uses the same stale offset.
+Because dsthao is still non-zero, a later ipv6_dest_hao() would also drop
+the packet as a duplicated hao.
+
+IP6SKB_HOPBYHOP also stays set in opt->flags even though the HBH header is
+gone. ip6_datagram_recv_specific_ctl() would then pass the header at
+nh + sizeof(struct ipv6hdr) to userspace as IPV6_HOPOPTS, and that header is
+now the RPL SRH. ip6_protocol_deliver_rcu() also starts exthdr_cnt at 1
+because of this flag.
+
+> +
+>  	ipv6_hdr(skb)->daddr = addr;
+>  	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
+
+[Severity: Medium]
+
+Is ipv6_hdr(skb)->nexthdr stale here when HBH or destopt headers came before
+the RPL SRH?
+
+The skb_pull() of the old RPL header and the skb_push(skb, chdr_len) that
+follows keep only the IPv6 header and the new compressed RPL header. Any HBH
+or destopt headers in front of the SRH are dropped.
+
+The IPv6 header is copied over unchanged:
+
+	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
+
+After that, only daddr and payload_len are rewritten. In the commit
+message's scenario, nexthdr would still say NEXTHDR_HOP or NEXTHDR_DEST even
+though the RPL SRH now comes right after the IPv6 header.
+
+On the forwarding path, wouldn't the next hop parse the RPL header as TLV
+options? Code that walks the chain again from the IPv6 header, such as
+ipv6_find_hdr(), would misclassify it as well.
+
+The stale byte isn't new with this patch. It does limit how nhoff can be
+fixed for the layout this patch targets, though. If nhoff pointed at
+offsetof(struct ipv6hdr, nexthdr) and this byte stayed as it is,
+ip6_protocol_deliver_rcu() would dispatch on NEXTHDR_HOP. That protocol has
+no inet6_protos handler, so the packet would be dropped with
+ICMPV6_UNK_NEXTHDR.
+
+The commit message doesn't mention that the rebase drops these headers.
+Should ipv6_hdr(skb)->nexthdr be set to NEXTHDR_ROUTING as part of this fix?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210142959.254926-1-a0yami%40mailbox.org
