@@ -1,72 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255316;
-	b=OUCfDh64uuJVBIBZwyS3O1Hyd2pfVXAFtBNJTRg9yLH1DcE33cWPKlMc136xiVLBK5C6
-	 S88pKph2kmigSHK94jJRaf3gNvAhBPOlkB3oWBfUyB7+DcyPfn+9drKeF+d1pkWHFWQlc
-	 TZDvpSCjon/QLISzACjcHFPsVnECmcMA0Xf93YkPL5m6Q5sxmTsRxeFKhbOJ3DCxwRCZN
-	 70myXejC+ff4Ie2+qaXiB6BLuGgtaj/69MGpCjGfDP9Mx0TVDXIGv67qTqVSGaPpsLpyi
-	 /ujKsb3CfP3gaKYmFxJgP332CMtBAOk2DTSYztcVAXzZIWVbGT80zlRzsXs2AQsdVVg==
+	t=1797255422;
+	b=i/EMUSCoEfoKdJI3cq0QU+7WwIKUZ0rrKDEj/li/OuiwUvqtGbT2r/ENK+iiqYP+0X0d
+	 bDcVKswFdt3A6iBlWWmxaqdSL/KU2sv4Nc2Lmk2JT/b/HDHogDXlzLiw3b72bi98J8gfb
+	 zQCYznEtku9+poYzM04Iyg2G3FRRBGhRyIm8Rjf3ywJyMW0D4PdYHRxWH1FG6TLDxWDlj
+	 KwQmDwwq7H86LjdDuXODlORNz+Nn34n87Cpyxj4pAwQsiz7nk7tq9tD5prwRZzZfW6Ozu
+	 umD/A72Zw6WJgl24WFyYDWGgFIuKwBTtjivacZsZarhm3XScvonP7jRG8wI4AwKSZIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255316;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hbZ8EhjZsL0RNzUnIeLa3/OLsG++vS43W116ERn+QMM=;
-	b=JcAdjTLvZ5KBcnFp5tUX+8Vts1M8NGDU7M0prdVJDkcUBgpjvRCEY2jZ5taoRTA0T8Er
-	 QB+DpAUOmDUPwpIp4xo6IKck+cP0GOsJtX8ojGsyFFzj0XESD9FA/OqPsqBx374qrYzXp
-	 bh3RCSSvfsiZ+1JiMznKXS0IJcZ6k6CkJoMKMEy+jsDml5BUIw3szVfhkC7lul1TUkwrc
-	 8TKVoBCDoDbJ8RkliJnv1ijuNyNOQWb+xHJXerwB6wUt6Z1UAHGblhC1tVPlnhvxeoGs1
-	 J/xWIe7AO+Z5jAhCJ4rYa4pV5YdO0H+T4OkA89UHoi6scMkObkAFAJ2RExCeKdIQE7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
+	b=vdk9L9ftmndDOlooSBhDkDlxHNDcPuCg7E2rP91PpDxZMIM0mEdvBPaCzY6V68OV7pik
+	 IlHN8oTZC38YVr5ukNvs+rDF4A5Upy+c+z5tZOBRBUJldcd1oE3izKL1pEBUQcl4ft4Xc
+	 mcJuLUpcr968oWfG9dldoebv4kgmnGtDpQ5nhoSPnsDKS58xMZfp6qqnxLiVZIuUgL8yF
+	 xpymyXlmX5nw+V7FclMW9v+CA+6yVjSZ1d/UUS0EbKUAC4TWvba/JF2V8gm2YIdpbIR66
+	 7XTfre8fu54MRydKVgGmyokzBqXgOIIsXlxQ27rRSQDuhAIrkgYr/m1ybxi+hKETdRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKhbElcK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34FC606A31D;
-	Mon, 14 Dec 2026 13:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A74606A330;
+	Mon, 14 Dec 2026 13:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A74606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKhbElcK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36B61F00936;
-	Mon, 14 Dec 2026 13:35:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255315;
-	bh=hbZ8EhjZsL0RNzUnIeLa3/OLsG++vS43W116ERn+QMM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WKhbElcKx325HSCgy2bWewh4VCVXwhip4WqkAM8D7za5/K5t7zasbi/swN25PdEHF
-	 U/Pqve1pmYC/ihoB980DR3nsZtfYSsaXssIbcFgsOflgKanJgi+97gZEwT2WgV9wXQ
-	 /0xLUDM9f7zi7kLX5zbAWwuoLiyTwLIkQdis0BgMSgJxl9bZKfsbPkBD8yR5NtEnVU
-	 UY1q6UM4vu/WRrpsTA1GmKAN3xD4OxJWGKQfyp1OVch7RZ3X3obi9y4rWYnqPjMkur
-	 RPSIvz1L9X6IN/YwCijtdziTt5LbjNDFrkTg+OlmdSQIsxuRBc9gLRheuHLSEMHayT
-	 6jK59mh7FSBWw==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h4OgbPyR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797255422; x=1828791422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0y8opWsuJ58vX4TqFIpzKPwq9zZE9CEzQZESpNpkAHw=;
+  b=h4OgbPyRtrNdYRnjerJk/xz8LzQ6l9MRNKKRZvTK7RZ3XpE2xc7UrW6U
+   dLWAOM0VVjcNIzzQ8Qjq4SlbswFkvEvZljE9qt5U1TR3Gl3wnuk0PQoV+
+   LMPchqsBrNq65jhRQXeP35TPrOGxhXxnofJ3M04u1rboVu9pDFfSOVGG0
+   W1rURdPXKlKs3mDVammI4J79D6hsxJPUsq9jdu8f7Ri5uI1ZxxAdJyr/B
+   8hc+NVORiesSr3q+7+eSZ+eXpP74mFllnwky7Mk0kXEqsRrGrbfHXqJzP
+   tvJ1TsBwXSB4SNO2OT4666ey6M2balP70RpmtCItL30cN/Y+NjHrZBHr+
+   A==;
+X-CSE-ConnectionGUID: c4OpxoCuSGWFMstYbgguig==
+X-CSE-MsgGUID: 8rjRGPFKQr6wm7ZITDBZZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6350795"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6350795"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:36:36 -0800
+X-CSE-ConnectionGUID: s1bYfN1UR8eQKaGSerKmEQ==
+X-CSE-MsgGUID: Fgvy05n9SIqGqOSwNCik/Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16431712"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 05:36:29 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd6E6-00000000GqR-2qjI;
+	Mon, 14 Dec 2026 13:36:26 +0000
+Date: Mon, 14 Dec 2026 21:36:22 +0800
+From: kernel test robot <lkp@intel.com>
+To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
+	Dipinder Chhabra <dipinder_chhabra@dell.com>,
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Ajit Khaparde <ajit.khaparde@broadcom.com>,
-	Somnath Kotur <somnath.kotur@broadcom.com>,
-	Simon Horman <horms@kernel.org>,
-	David Wei <dw@davidwei.uk>
-Subject: [PATCH net v3 3/3] bnxt_en: Return XDP_TX fragments when freeing a TX ring
-Date: Mon, 14 Dec 2026 14:34:40 +0100
-Message-ID: <20261214133447.3099126-4-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214133447.3099126-1-bjorn@kernel.org>
-References: <20261214133447.3099126-1-bjorn@kernel.org>
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Tristram Ha <tristram.ha@microchip.com>
+Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
+ transport
+Message-ID: <20261214212622.1AjOoOZB-lkp@intel.com>
+References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,101 +91,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
 
-bnxt sends the fragments of a multi-buffer XDP_TX frame from pages of
-the RX page pool, and returns them when the frame completes. With TPH,
-a queue restart, as bnxt_tph_update() does, frees the TX ring, so
-frames still in flight never complete. bnxt_free_one_tx_ring_skbs()
-frees only skbs and XDP_REDIRECT frames, so their fragments stay in
-flight, and the old page pool is never released.
+Hi,
 
-Return the fragments to the page pool of their RX ring. Close, reset
-and a failed open run the same walk, with the NAPI disabled or never
-enabled. Like the one for skbs, it must not race with the NAPI
-completing the same frames, but the restart walks the TX ring before
-it disables the NAPI. Free only the TX ring while the NAPI runs, as
-the ring free waits for a completion that the NAPI handles. Free the
-completion ring and walk the TX ring once the NAPI is disabled. A
-failed ring free is handled as before.
+kernel test robot noticed the following build warnings:
 
-On a BCM57504 at MTU 9000, a link partner sent 8062-byte UDP frames at
-49.9 Gb/s, which XDP_TX returned, so the XDP ring was full. 300 RX
-queue restarts from a test-only debugfs hook left 154 page pools with
-47764 pages in flight. With this patch, none, also under KASAN,
-kmemleak and lockdep.
+[auto build test WARNING on net-next/main]
 
-Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 34 +++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
+patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
+config: sparc64-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214212622.1AjOoOZB-lkp@intel.com/reproduce)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 00a2d5b36c11..5e8ce7cffe86 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
- 			continue;
- 		}
- 
-+		/* The head of an XDP_TX frame stays on the RX ring, but its
-+		 * fragments go back to the page pool only on completion, see
-+		 * bnxt_tx_int_xdp()
-+		 */
-+		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
-+			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
-+
-+			last = tx_buf->nr_frags;
-+			tx_buf->action = 0;
-+			for (j = 1; j <= last; j++) {
-+				tx_buf = &txr->tx_buf_ring[(i + j) &
-+							   bp->tx_ring_mask];
-+				page_pool_put_full_page(pool, tx_buf->page,
-+							false);
-+				tx_buf->page = NULL;
-+			}
-+			i += last + 1;
-+			continue;
-+		}
-+
- 		skb = tx_buf->skb;
- 		if (!skb) {
- 			i++;
-@@ -11913,9 +11933,6 @@ static void bnxt_tx_queue_stop(struct bnxt *bp, int idx)
- 			continue;
- 
- 		bnxt_hwrm_tx_ring_free(bp, txr, true);
--		bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
--		bnxt_free_one_tx_ring_skbs(bp, txr, txr - bp->tx_ring);
--		bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
- 	}
- }
- 
-@@ -16809,6 +16826,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- {
- 	struct bnxt *bp = netdev_priv(dev);
- 	struct bnxt_rx_ring_info *rxr;
-+	struct bnxt_tx_ring_info *txr;
- 	struct bnxt_cp_ring_info *cpr;
- 	struct bnxt_vnic_info *vnic;
- 	struct bnxt_napi *bnapi;
-@@ -16842,6 +16860,16 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- 	napi_disable_locked(&bnapi->napi);
- 
- 	if (bp->tph_mode) {
-+		/* With the NAPI disabled, nothing else uses the TX rings
-+		 * bnxt_tx_queue_stop() freed or their completion rings.
-+		 */
-+		if (bp->flags & BNXT_FLAG_SHARED_RINGS)
-+			bnxt_for_each_napi_tx(i, bnapi, txr) {
-+				bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
-+				bnxt_free_one_tx_ring_skbs(bp, txr,
-+							   txr - bp->tx_ring);
-+				bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
-+			}
- 		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
- 		bnxt_clear_one_cp_ring(bp, rxr->rx_cpr);
- 	}
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214212622.1AjOoOZB-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for function 'ksz_iba_encode' [-Wmissing-prototypes]
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:201:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for function 'ksz_iba_decode' [-Wmissing-prototypes]
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for function 'ksz_iba_command' [-Wmissing-prototypes]
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:234:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for function 'ksz_iba_attempts' [-Wmissing-prototypes]
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         |              ^
+   drivers/net/dsa/microchip/ksz_iba.c:242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     242 | unsigned int ksz_iba_attempts(unsigned int operation)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for function 'ksz_iba_validate_control' [-Wmissing-prototypes]
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         |     ^
+   drivers/net/dsa/microchip/ksz_iba.c:249:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for function 'ksz_iba_response_matches' [-Wmissing-prototypes]
+     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         |      ^
+   drivers/net/dsa/microchip/ksz_iba.c:442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
+         | ^
+         | static 
+>> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for function 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
+     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         |      ^
+   drivers/net/dsa/microchip/ksz_iba.c:752:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
+         | ^
+         | static 
+   7 warnings generated.
+
+
+vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
+
+   199	
+   200	VISIBLE_IF_KUNIT
+ > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
+   202	{
+   203		switch (width) {
+   204		case 8:
+   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
+   206		case 16:
+   207			value &= 0xffff;
+   208			if (!(reg & 2))
+   209				value <<= (reg & 1) ? 8 : 16;
+   210			return value;
+   211		default:
+   212			return value;
+   213		}
+   214	}
+   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
+   216	
+   217	VISIBLE_IF_KUNIT
+ > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
+   219	{
+   220		switch (width) {
+   221		case 8:
+   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
+   223		case 16:
+   224			if (!(reg & 2))
+   225				value >>= (reg & 1) ? 8 : 16;
+   226			return value & 0xffff;
+   227		default:
+   228			return value;
+   229		}
+   230	}
+   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
+   232	
+   233	VISIBLE_IF_KUNIT
+ > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
+   235	{
+   236		return (operation << KSZ_IBA_CMD_SHIFT) |
+   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
+   238	}
+   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
+   240	
+   241	VISIBLE_IF_KUNIT
+ > 242	unsigned int ksz_iba_attempts(unsigned int operation)
+   243	{
+   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
+   245	}
+   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
+   247	
+   248	VISIBLE_IF_KUNIT
+ > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
+   250	{
+   251		if (!(control & SW_IBA_ENABLE))
+   252			return -ENODEV;
+   253	
+   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
+   255			return -EINVAL;
+   256	
+   257		return 0;
+   258	}
+   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
+   260	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
