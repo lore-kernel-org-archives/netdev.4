@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292678;
-	b=rBX47GTSt1S80WLH3VStW+a4Zu7wB+ooADn0ybfMY8hmce7yqyIpwo/9iqGpGHxd6MrF
-	 cI6pg2JL0qEKwHfl1frPRs1cabmdkoKjShjNTywKpynzRUyBa2q99blFZNvpazQeYvKZa
-	 eDMoYaEZYufwmB7uDCl6B62565nbE2nW0vDmwDuqTzHcZWNWIy66E/Jipri/1uykJ992r
-	 i6xIuKn5d06ApALb8+RXr9agMppAUEVfWcbSebzwbolk3b9hfLSJanUALwOxEvN6Dpeb3
-	 fdiguaRw0z2iNoeRnVBtjCegVjNIa0QYosOoB3JbAkyECRrHbemzOEwICMw7ivjpimQ==
+	t=1797292680;
+	b=ijEVfwH3Twncq4dOK3dVyWJWiz4QN4BxpfveXPspGZygXIU7WNYbh7k9DDm6i1wFvssm
+	 HbXdYPlXKT3wAePFqHS7XuMaY/dW0+/K+Tiuut/m2+odfo3Xunw8f2vcA/ORn301vNtyz
+	 IWykT0dnnjlVMdcgeZR8oF6E7yZqm0jVJTMbyFyP/v/TrMDb+kg6EmbaGLU39vEA4I/hd
+	 3dzynAywwVF5WPr8HZHrkfDiXBHXdbo0l9q2F6jX49VPMTDR8R/LFpDPT4JWuoyk+P3OU
+	 Pj2HpGuwp+/Kkhr3HQkiQeW968Ck9cUE0zUGxiLhsrfP/7ltsjfd9sOrh91EesuJuTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292680;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=dMyaXY9LPd7+dY3TmJ/vdQX72PRljeeJsJf5E0yvs/4=;
-	b=Z8yPLzXfvwbUUt2x+W+uf+OcVpN9qrEZIRAmpaQd9hDA024Bf8E5ONJyL+eG3AIrIdYO
-	 A5sauPOak8pNSnNFTCU0zWdCYTwpHR9K6ypC6fri1eRZBsL6Ejx8OCfNuE1hG9ZvksVj7
-	 3BYgR5dWdwf5GXgvV0Y9N56yEDCBD4147Xswyrz9aUr6WmAxXS08o9Kj6I38iPPV9RGPT
-	 k7pw65HIniWJ1rvAs7o98mrRAMH96uSZyVpZswd1BxRLJ4OEOnvJ4lW5M+ELzJmvKw7Z5
-	 v1zBBGZRO49ntmMFEo0HTNulTYqUO407Loxpbm7kYouDY1k3Mu6lh9xGYaF644Xs6Kw==
+	bh=SLwqSuYYOnaoWM6lRWcrulFEmv4awJWvSvwGsBMf1kw=;
+	b=ua6d6ilq2gPvVqkXYghryr2v1mJpyyF2eHWcr00oZ37VkAYu2jIc0z4sFQEiIpqOJs6K
+	 ZyiCR/orC+6VVd60cxZd8vRaQcUtriIFqDkybvIL7SDcj8b9drYR1MfZYgEy2K/PgFb8p
+	 9IvgBAhepmzdTCAGXEitZ9spYCAYiqJeJiMIkS0/xYZmC6gT/pTbT3TzNbu5Z99Pd7DbQ
+	 DQGMTh3fj2QQCUoeB19Lgy5oLRqyZNXozbRBTAyIJnnnle1nHIa20zmep2FKCIHxfxp/P
+	 fA6zAwMe5HxhmFiBU7g12O5n8/g3ivEL655sM9y5wgd8niduWCALSObWA6GwY+vwJww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TbO1s4Yd;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=S58yvEEh;
+	arc=none smtp.remote-ip=74.125.82.227
+Received: from mail-dy1-f227.google.com (mail-dy1-f227.google.com [74.125.82.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33014606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33014606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD790606A685
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD790606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TbO1s4Yd
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so63724a91.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=S58yvEEh
+Received: by mail-dy1-f227.google.com with SMTP id 5a478bee46e88-386ab9ab619so158759eec.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:59 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797292677; x=1797897477;
+        d=1e100.net; s=20260707; t=1797292679; x=1797897479;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dMyaXY9LPd7+dY3TmJ/vdQX72PRljeeJsJf5E0yvs/4=;
-        b=viE6R6Acq5IfoOoQ4AmOwLLzYPN5iMZVauRDp1EZPwBHIGMHxddQ9m0tRDwNTAtZC/
-         y9OSRj/1CVaa4k/09azaaLmSmIawJ4EHxz6AoINrMBg3u6kdnOqpyrB6DJUo9y4XpBND
-         bUKjGJquGDwczsI3WEybJmU/7zBieRXvoZsDml59OBjXii0cE7zbwtHaZQ6WUcIAnfqt
-         DaCxfwNYnpj8RHwmJOVhf5VNCCzq8vwSkGnod7bcrqV2d6kBmINELUQ42Br4+L6c1QG9
-         FR2/37md9k9bSWqfYvPhXnaI8n4PaAHzW5rmn9HuiVx8XEuwxcLZFOaGC5TvGP8jjMpf
-         uX+g==
-X-Gm-Message-State: AB4q+uHF0d+AqBxk4+3rQ24cYYY7JVeSfid9uTUgaZh/YRh2O1s3C8HM
-	5qkOSCZugSVzT4X5Q1CXfkHtcOwrQu34bMDM3NNlufT7b2R69c1K/k2t3sNAvu8vDJsXldpkDe+
-	GZwB5nQLXLzlgnB3+08VwsD/h0op1iRJ8c7XlB18je9xJfBxCsSIMmPr9wjNVHG2qIa3GakWVLy
-	U+JiNcV9M4H2gFH92ukbghJo1BRdA5E8AShD69suWGClgYq5jEqXTGgMY2kIdVDl99LLTe9wrtT
-	U6QH9V3jifTJQVb
-X-Gm-Gg: AZFdTZduky5OGpejr4epG+ytglTp3jV1Y+it/M4245DXdDsDxdm+yZR9Fn8aSwDGQWB
-	K6Dd3/1kOYdMPu95ajemPUN/1mGXPhrWNcRNPm3q/wQkkqkwunJZp1iHxDXCYw/4sIl3IDB7U+p
-	xV4w+6xIcwNvrSpE+EMkEwQp54i6d7YfxCl0w6duxzP0GIvpFQczdLeRaNGksX17M6jGrL2qTgS
-	iDIt7s6RTw1KFTVk9Qdx08ihUYQRROl/Km4Ve5DKgHeYoSC+bqUrbFNpsXRvgf0hWOL5wHy5pkP
-	TFlkomUqODZzk5qyPNaT2Y/au6wTjY/OTclnp5zx7D7ev8FXuClMqp8Gb3DpSb9YR7vm5mALHqX
-	agxzhytIrmLvxULtm4CNmhRAiO9I2WS43VgaGqJI7+9z4ryaNPG/U+Cs2KJoFB0nA
-X-Received: by 2002:a17:90b:1dc8:b0:3b4:1336:4f6b with SMTP id 98e67ed59e1d1-3b931318ea2mr514377a91.33.1797292677491;
-        Mon, 14 Dec 2026 15:57:57 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b934df640esm23535a91.1.2026.12.14.15.57.57
+        bh=SLwqSuYYOnaoWM6lRWcrulFEmv4awJWvSvwGsBMf1kw=;
+        b=n9i/w63oAvriTweP6TX4YAxFFK1zzfLHKSI4bvL/Ep7Aj+Wj1+1AfSNqzc5KpQ6lsZ
+         Yw42SDdbzwhx+YIbqdfk6o40m6ir/epg21+r3XtYt30hWvRVSCC5vRzdWKEDDjY7hod3
+         U36r8d0ss8i7hSPrsFSO0l78cnxrA7PBg5Qp0ZfCZkKR5PhZcYsj5cGsBYB9e/ohRyBy
+         E+OzMU4F3yRWoqRY/UAeYxiGrgkUzeAF5Uy2wyce9/CfPDLT7f2M99PAPWjf+JEHgYud
+         rH23XE2Aa0Des0y/K4DagP9vpSMdDSQqNvnWiUiE1ClK2D0lFL4vhXpfavcPnXx6JjrD
+         gibA==
+X-Gm-Message-State: APuU4Z8OyJ/G1+au+JcIQf8KnNgI8X2XhI2gIrS3Bx90dhLrlW/5LJmm
+	XiD142KfcS1wYYcnyy0a5bnDcWcOszcfhazkWQY6wPNP9wwb4rk2aD9SzYTsgwJGMLiypFpuFoo
+	ke4Zfykd1v2TmI03SzCdi6cTsPCCVVn2JxbSQ7wZX/TO0fhdzlwDE4LCbwohn63R4dBY3f77q6o
+	QFh2xLhUC0JIbUd/nAtxQ+oV49ic495mZekaUv1GUAVk99sABdRNHmb/bAGdVi306Sf/OFPBCDK
+	0ucXSw9/QSXn+Kr
+X-Gm-Gg: AZFdTZdkDfw5J4Du45YRvzmxVt8jJL4b56imBvWwtNAs6Pp9p56bY9bVpdd0yMe+KRJ
+	3wSUUj22gKknHRwa86TV6F6ZbYXQDNdYQeQUhZd2L+drg6wUfRZZqxsB+SSAJ7VXKEb7Fysktft
+	qHkvMgQ34xmA/o867V3/9kWNKtCSVmp7bEodl2c56aLaPA2VCb7MO7xyN/Z+e0kT33xqSqEha5A
+	GNTfYL6qpIEBA7oRrQNe9wlRjVK0qX4FDbkbQnzTFywVmLROJHKiw42PoIoM0Up5elVXcAgzer1
+	MfAdYV+lkWRfIhTvpQ/lVfwBl367GQ/xJjGAui/wrwQQqfSIGFpmu1Suq/em7qT0x/1PC9zRm3m
+	/p1HZrQ3iCjuGjL/qDej1EoaGXynmHIe+rdZNov6pCJP1BVz5HZebnEAOzklBfIMuXxBc+FEVyX
+	uXsT+7DIqcrfOOLikVB2j2nKhSmMQgxuyUilD8YeTK
+X-Received: by 2002:a05:693c:3944:b0:389:c077:ce9 with SMTP id 5a478bee46e88-38a40aa12dcmr358327eec.10.1797292678688;
+        Mon, 14 Dec 2026 15:57:58 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38a41970a02sm16760eec.19.2026.12.14.15.57.58
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 15:57:57 -0800 (PST)
+        Mon, 14 Dec 2026 15:57:58 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso134728eec.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:56 -0800 (PST)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so185361eec.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797292676; x=1797897476; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797292677; x=1797897477; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dMyaXY9LPd7+dY3TmJ/vdQX72PRljeeJsJf5E0yvs/4=;
-        b=TbO1s4YdrZ8l+1eo2zabNM6U/I0xTNWqS9gMupLJf/9nFK7bsfnpokMVc7tOt8MkcO
-         ZhYMJ9OqWBFHBov7nLnFGfHgyCoHjB4IJYUbCWzQhl+ClP2YDNOFDO6M7PdBDOlZEHPo
-         y39NZJLMGI9e/jRL632MSgP6bKSHSGt3ITBOQ=
-X-Received: by 2002:a05:7300:50d:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38a4081f695mr550385eec.1.1797292675551;
+        bh=SLwqSuYYOnaoWM6lRWcrulFEmv4awJWvSvwGsBMf1kw=;
+        b=S58yvEEhNE5SKE4xQXdjCKb1npt9jd/YK8bRItkiMTe6e5ix8Vv7wlT/6zBUeaFE59
+         3/7DfdViw+bdyk55vPPdxYjjG4R0H+sZJfz9g0i4Fe4DuYPrPCQueGxsSpBgSQjdgzk+
+         8KQO66yDSNBc7zqp2nBlDBrWynh1G7mMMHf8w=
+X-Received: by 2002:a05:7301:9c92:b0:36a:15ee:c20e with SMTP id 5a478bee46e88-38a40b606c9mr388580eec.33.1797292676741;
+        Mon, 14 Dec 2026 15:57:56 -0800 (PST)
+X-Received: by 2002:a05:7301:9c92:b0:36a:15ee:c20e with SMTP id 5a478bee46e88-38a40b606c9mr388537eec.33.1797292675891;
         Mon, 14 Dec 2026 15:57:55 -0800 (PST)
-X-Received: by 2002:a05:7300:50d:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38a4081f695mr550326eec.1.1797292674568;
-        Mon, 14 Dec 2026 15:57:54 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm365332eec.12.2026.12.14.15.57.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm365332eec.12.2026.12.14.15.57.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:57:53 -0800 (PST)
+        Mon, 14 Dec 2026 15:57:55 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+Cc: Nicolai Buchwitz <nb@tipi-net.de>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
 	Andrew Lunn <andrew@lunn.ch>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
@@ -103,9 +105,9 @@ Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
 	Richard Cochran <richardcochran@gmail.com>,
 	Michael Walle <michael@walle.cc>,
 	Jonathan Lemon <jonathan.lemon@gmail.com>
-Subject: [PATCH net-next v4 6/7] net: phy: broadcom: Restore PTP timestamping config on PHY init
-Date: Mon, 14 Dec 2026 15:56:41 -0800
-Message-ID: <20261214235642.3644989-7-florian.fainelli@broadcom.com>
+Subject: [PATCH net-next v4 7/7] net: phy: broadcom: Recover BCM54210E from aborted cable tests
+Date: Mon, 14 Dec 2026 15:56:42 -0800
+Message-ID: <20261214235642.3644989-8-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214235642.3644989-1-florian.fainelli@broadcom.com>
 References: <20261214235642.3644989-1-florian.fainelli@broadcom.com>
@@ -121,192 +123,421 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The hardware timestamping configuration is programmed into the PHY by
-bcm_ptp_hwtstamp_set() and cached in struct bcm_ptp_private, but
-bcm_ptp_config_init() does not re-apply it. If the PHY is reset and
-initialized again, the cached state claims that timestamping is enabled
-while the TX/RX event modes and SLICE_CTRL are back to their defaults,
-so no timestamps are inserted or captured.
+From: Nicolai Buchwitz <nb@tipi-net.de>
 
-This already happens on resume for PHYs using PHY_BRCM_IDDQ_SUSPEND,
-such as the ones attached to bcmgenet, which soft reset the PHY and call
-config_init(), and it is needed by the upcoming BCM54210E cable test
-recovery as well.
+A stuck ECD run can leave the PHY in PHY_CABLETEST indefinitely.
+Time out after five seconds. phylib reports completion without
+pair results, so log the timeout to distinguish it from a
+successful test.
 
-Split the register programming out of bcm_ptp_hwtstamp_set() and re-apply
-it from bcm54xx_ptp_config_init() when a configuration is active. The TX
-timestamp queue is purged since the PHY reset dropped the pending
-captures, and the update is serialized against bcm_ptp_hwtstamp_set()
-with the PTP mutex since config_init() does not run under RTNL.
+Reset the PHY from bcm54xx_config_init() while it is still in
+PHY_CABLETEST, which phylib reaches through phy_init_hw() when a
+cable test is aborted. This covers timeout, status read errors and an
+interface stop during the test. A reset stops the ECD engine
+before the defaults, including auto power-down, are re-applied.
 
-Fixes: 39db6be781cd ("net: phy: broadcom: Add PTP support for some Broadcom PHYs.")
+The reset is done there rather than in a .soft_reset callback, since
+phy_init_hw() would otherwise clear phydev->suspended after every call,
+including when no reset took place. It is best effort: a failure is
+logged and config_init() still runs to completion.
+
+The datasheet states that a soft reset clears all registers in the
+chip. Flush the clear-on-read statistics counters beforehand, and
+preserve the LED routing, including the LED selector shadow registers
+that bcm_phy_led_brightness_set() programs, as well as the enabled wake
+filters and interrupt mask across the reset without changing the host
+IRQ wake state. When a PTP clock is registered, stop the EXTTS/PEROUT
+pins like suspend does, and save the PHC time and frequency to restore
+them after the reset so that an aborted cable test does not silently
+reset the clock. The time is advanced by the elapsed monotonic time, a
+servo will correct the remaining error. The frequency is restored even if
+the time could not be saved, in which case a warning is logged. The PTP
+timestamping configuration is re-applied by config_init(). The normal
+initialization sequence reapplies the driver's defaults.
+
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Co-developed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- drivers/net/phy/bcm-phy-lib.h |  5 +++
- drivers/net/phy/bcm-phy-ptp.c | 80 ++++++++++++++++++++++++-----------
- drivers/net/phy/broadcom.c    |  4 +-
- 3 files changed, 64 insertions(+), 25 deletions(-)
+ drivers/net/phy/bcm-phy-lib.h |  15 ++++
+ drivers/net/phy/bcm-phy-ptp.c | 102 ++++++++++++++++++++-----
+ drivers/net/phy/broadcom.c    | 135 +++++++++++++++++++++++++++++++++-
+ 3 files changed, 230 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/net/phy/bcm-phy-lib.h b/drivers/net/phy/bcm-phy-lib.h
-index bba94ce96195..829eac6e2901 100644
+index 829eac6e2901..2e403e926503 100644
 --- a/drivers/net/phy/bcm-phy-lib.h
 +++ b/drivers/net/phy/bcm-phy-lib.h
-@@ -100,6 +100,7 @@ int bcm_phy_cable_test_get_status(struct phy_device *phydev, bool *finished);
- struct bcm_ptp_private *bcm_ptp_probe(struct phy_device *phydev);
+@@ -101,6 +101,9 @@ struct bcm_ptp_private *bcm_ptp_probe(struct phy_device *phydev);
  void bcm_ptp_config_init(struct phy_device *phydev);
  void bcm_ptp_stop(struct bcm_ptp_private *priv);
-+void bcm_ptp_restore_hwtstamp(struct bcm_ptp_private *priv);
+ void bcm_ptp_restore_hwtstamp(struct bcm_ptp_private *priv);
++void bcm_ptp_save_clock(struct bcm_ptp_private *priv);
++void bcm_ptp_restore_clock(struct bcm_ptp_private *priv);
++void bcm_ptp_discard_clock(struct bcm_ptp_private *priv);
  #else
  static inline struct bcm_ptp_private *bcm_ptp_probe(struct phy_device *phydev)
  {
-@@ -113,6 +114,10 @@ static inline void bcm_ptp_config_init(struct phy_device *phydev)
- static inline void bcm_ptp_stop(struct bcm_ptp_private *priv)
+@@ -118,6 +121,18 @@ static inline void bcm_ptp_stop(struct bcm_ptp_private *priv)
+ static inline void bcm_ptp_restore_hwtstamp(struct bcm_ptp_private *priv)
  {
  }
 +
-+static inline void bcm_ptp_restore_hwtstamp(struct bcm_ptp_private *priv)
++static inline void bcm_ptp_save_clock(struct bcm_ptp_private *priv)
++{
++}
++
++static inline void bcm_ptp_restore_clock(struct bcm_ptp_private *priv)
++{
++}
++
++static inline void bcm_ptp_discard_clock(struct bcm_ptp_private *priv)
 +{
 +}
  #endif
  
  int bcm_phy_set_wol(struct phy_device *phydev, struct ethtool_wolinfo *wol);
 diff --git a/drivers/net/phy/bcm-phy-ptp.c b/drivers/net/phy/bcm-phy-ptp.c
-index 443917c9d1bc..5a5db425e43e 100644
+index 5a5db425e43e..e20b2944c0d4 100644
 --- a/drivers/net/phy/bcm-phy-ptp.c
 +++ b/drivers/net/phy/bcm-phy-ptp.c
-@@ -792,16 +792,47 @@ static int bcm_ptp_hwtstamp_get(struct mii_timestamper *mii_ts,
- 	return 0;
+@@ -139,6 +139,11 @@ struct bcm_ptp_private {
+ 	u16 nse_ctrl;
+ 	bool pin_active;
+ 	struct delayed_work pin_work;
++	u32 freq;			/* last NCO frequency, 0 if never set */
++	bool saved_pending;		/* bcm_ptp_save_clock() was called */
++	bool saved_valid;		/* saved_ts and saved_raw are valid */
++	struct timespec64 saved_ts;	/* PHC time saved by bcm_ptp_save_clock() */
++	ktime_t saved_raw;
+ };
+ 
+ struct bcm_ptp_skb_cb {
+@@ -333,6 +338,30 @@ static int bcm_ptp_adjtime(struct ptp_clock_info *info, s64 delta_ns)
+ 	return err;
  }
  
-+/* Program the timestamping engine from the cached configuration, returns the
-+ * value written to SLICE_CTRL.
-+ */
-+static u16 bcm_ptp_hwtstamp_program(struct bcm_ptp_private *priv)
++static void bcm_ptp_set_freq_locked(struct bcm_ptp_private *priv, u32 freq)
 +{
-+	u16 mode, ctrl;
++	u16 ctrl;
 +
-+	ctrl  = priv->hwts_rx ? SLICE_RX_EN : 0;
-+	ctrl |= priv->tx_type != HWTSTAMP_TX_OFF ? SLICE_TX_EN : 0;
++	ctrl = bcm_ptp_framesync_disable(priv->phydev, priv->nse_ctrl);
 +
-+	mode = TX_MODE_SEL(PORT, SYNC, REPLACE_TS) |
-+	       TX_MODE_SEL(PORT, DELAY_REQ, REPLACE_TS) |
-+	       TX_MODE_SEL(PORT, PDELAY_REQ, REPLACE_TS) |
-+	       TX_MODE_SEL(PORT, PDELAY_RESP, REPLACE_TS);
++	bcm_phy_write_exp(priv->phydev, NCO_FREQ_LSB, freq);
++	bcm_phy_write_exp(priv->phydev, NCO_FREQ_MSB, freq >> 16);
 +
-+	bcm_phy_write_exp(priv->phydev, TX_EVENT_MODE, mode);
++	bcm_phy_write_exp(priv->phydev, NCO_TIME_2_CTRL, FREQ_MDIO_SEL);
 +
-+	mode = RX_MODE_SEL(PORT, SYNC, INSERT_TS_64) |
-+	       RX_MODE_SEL(PORT, DELAY_REQ, INSERT_TS_64) |
-+	       RX_MODE_SEL(PORT, PDELAY_REQ, INSERT_TS_64) |
-+	       RX_MODE_SEL(PORT, PDELAY_RESP, INSERT_TS_64);
++	/* load on next framesync */
++	bcm_phy_write_exp(priv->phydev, SHADOW_LOAD, FREQ_LOAD);
 +
-+	bcm_phy_write_exp(priv->phydev, RX_EVENT_MODE, mode);
++	bcm_ptp_framesync(priv->phydev, ctrl);
 +
-+	bcm_phy_write_exp(priv->phydev, SLICE_CTRL, ctrl);
++	/* clear load */
++	bcm_phy_write_exp(priv->phydev, SHADOW_LOAD, 0);
 +
-+	if (ctrl & SLICE_TX_EN)
-+		bcm_phy_write_exp(priv->phydev, TX_TS_CAPTURE, TX_TS_CAP_EN);
++	bcm_ptp_framesync_restore(priv->phydev, priv->nse_ctrl);
 +
-+	return ctrl;
++	priv->freq = freq;
 +}
 +
- static int bcm_ptp_hwtstamp_set(struct mii_timestamper *mii_ts,
- 				struct kernel_hwtstamp_config *cfg,
- 				struct netlink_ext_ack *extack)
- {
- 	struct bcm_ptp_private *priv = mii2priv(mii_ts);
--	u16 mode, ctrl;
-+	u16 ctrl;
+ /* A 125Mhz clock should adjust 8ns per pulse.
+  * The frequency adjustment base is 0x8000 0000, or 8*2^28.
+  *
+@@ -346,7 +375,6 @@ static int bcm_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
+ 	struct bcm_ptp_private *priv = ptp2priv(info);
+ 	int neg_adj = 0;
+ 	u32 diff, freq;
+-	u16 ctrl;
+ 	u64 adj;
  
- 	switch (cfg->rx_filter) {
- 	case HWTSTAMP_FILTER_NONE:
--		priv->hwts_rx = false;
- 		break;
- 	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
- 	case HWTSTAMP_FILTER_PTP_V2_L4_SYNC:
-@@ -813,36 +844,20 @@ static int bcm_ptp_hwtstamp_set(struct mii_timestamper *mii_ts,
- 	case HWTSTAMP_FILTER_PTP_V2_SYNC:
- 	case HWTSTAMP_FILTER_PTP_V2_DELAY_REQ:
- 		cfg->rx_filter = HWTSTAMP_FILTER_PTP_V2_EVENT;
--		priv->hwts_rx = true;
- 		break;
- 	default:
- 		return -ERANGE;
- 	}
+ 	if (scaled_ppm < 0) {
+@@ -359,24 +387,7 @@ static int bcm_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
+ 	freq = (8 << 28) + (neg_adj ? -diff : diff);
  
-+	/* Serialize against bcm_ptp_restore_hwtstamp() */
-+	mutex_lock(&priv->mutex);
-+	priv->hwts_rx = cfg->rx_filter != HWTSTAMP_FILTER_NONE;
- 	priv->tx_type = cfg->tx_type;
+ 	mutex_lock(&priv->mutex);
+-
+-	ctrl = bcm_ptp_framesync_disable(priv->phydev, priv->nse_ctrl);
+-
+-	bcm_phy_write_exp(priv->phydev, NCO_FREQ_LSB, freq);
+-	bcm_phy_write_exp(priv->phydev, NCO_FREQ_MSB, freq >> 16);
+-
+-	bcm_phy_write_exp(priv->phydev, NCO_TIME_2_CTRL, FREQ_MDIO_SEL);
+-
+-	/* load on next framesync */
+-	bcm_phy_write_exp(priv->phydev, SHADOW_LOAD, FREQ_LOAD);
+-
+-	bcm_ptp_framesync(priv->phydev, ctrl);
+-
+-	/* clear load */
+-	bcm_phy_write_exp(priv->phydev, SHADOW_LOAD, 0);
+-
+-	bcm_ptp_framesync_restore(priv->phydev, priv->nse_ctrl);
+-
++	bcm_ptp_set_freq_locked(priv, freq);
+ 	mutex_unlock(&priv->mutex);
  
--	ctrl  = priv->hwts_rx ? SLICE_RX_EN : 0;
--	ctrl |= priv->tx_type != HWTSTAMP_TX_OFF ? SLICE_TX_EN : 0;
--
--	mode = TX_MODE_SEL(PORT, SYNC, REPLACE_TS) |
--	       TX_MODE_SEL(PORT, DELAY_REQ, REPLACE_TS) |
--	       TX_MODE_SEL(PORT, PDELAY_REQ, REPLACE_TS) |
--	       TX_MODE_SEL(PORT, PDELAY_RESP, REPLACE_TS);
--
--	bcm_phy_write_exp(priv->phydev, TX_EVENT_MODE, mode);
--
--	mode = RX_MODE_SEL(PORT, SYNC, INSERT_TS_64) |
--	       RX_MODE_SEL(PORT, DELAY_REQ, INSERT_TS_64) |
--	       RX_MODE_SEL(PORT, PDELAY_REQ, INSERT_TS_64) |
--	       RX_MODE_SEL(PORT, PDELAY_RESP, INSERT_TS_64);
--
--	bcm_phy_write_exp(priv->phydev, RX_EVENT_MODE, mode);
--
--	bcm_phy_write_exp(priv->phydev, SLICE_CTRL, ctrl);
-+	ctrl = bcm_ptp_hwtstamp_program(priv);
-+	mutex_unlock(&priv->mutex);
- 
--	if (ctrl & SLICE_TX_EN)
--		bcm_phy_write_exp(priv->phydev, TX_TS_CAPTURE, TX_TS_CAP_EN);
--	else
-+	if (!(ctrl & SLICE_TX_EN))
- 		ptp_cancel_worker_sync(priv->ptp_clock);
- 
- 	/* purge existing data */
-@@ -880,6 +895,23 @@ void bcm_ptp_stop(struct bcm_ptp_private *priv)
+ 	return 0;
+@@ -895,6 +906,59 @@ void bcm_ptp_stop(struct bcm_ptp_private *priv)
  }
  EXPORT_SYMBOL_GPL(bcm_ptp_stop);
  
-+/* Re-apply the timestamping configuration after the PHY was reset, the
-+ * cached state in @priv is otherwise out of sync with the hardware.
++/* A PHY reset clears the NCO, remember the PHC time and frequency so that
++ * bcm_ptp_restore_clock() can put them back. The time is advanced by the
++ * time that elapsed in between, which is good enough for a servo to pick up.
 + */
-+void bcm_ptp_restore_hwtstamp(struct bcm_ptp_private *priv)
++void bcm_ptp_save_clock(struct bcm_ptp_private *priv)
 +{
-+	/* The PHY reset dropped whatever was waiting in the TX capture FIFO,
-+	 * do not keep the aux worker polling for it.
-+	 */
-+	skb_queue_purge(&priv->tx_queue);
++	mutex_lock(&priv->mutex);
++	priv->saved_pending = true;
++	priv->saved_valid = !bcm_ptp_framesync_ts(priv->phydev, NULL,
++						  &priv->saved_ts,
++						  priv->nse_ctrl);
++	priv->saved_raw = ktime_get_raw();
++	mutex_unlock(&priv->mutex);
++
++	if (!priv->saved_valid)
++		phydev_warn(priv->phydev,
++			    "Failed to save PHC time, it will restart from 0\n");
++}
++EXPORT_SYMBOL_GPL(bcm_ptp_save_clock);
++
++/* Must be called after bcm_ptp_config_init() */
++void bcm_ptp_restore_clock(struct bcm_ptp_private *priv)
++{
++	struct timespec64 ts;
 +
 +	mutex_lock(&priv->mutex);
-+	if (priv->hwts_rx || priv->tx_type != HWTSTAMP_TX_OFF)
-+		bcm_ptp_hwtstamp_program(priv);
++	if (priv->saved_pending) {
++		if (priv->freq)
++			bcm_ptp_set_freq_locked(priv, priv->freq);
++
++		if (priv->saved_valid) {
++			ts = ns_to_timespec64(timespec64_to_ns(&priv->saved_ts) +
++					ktime_to_ns(ktime_sub(ktime_get_raw(),
++							      priv->saved_raw)));
++			bcm_ptp_settime_locked(priv, &ts);
++		}
++	}
++	priv->saved_pending = false;
++	priv->saved_valid = false;
 +	mutex_unlock(&priv->mutex);
 +}
-+EXPORT_SYMBOL_GPL(bcm_ptp_restore_hwtstamp);
++EXPORT_SYMBOL_GPL(bcm_ptp_restore_clock);
 +
- void bcm_ptp_config_init(struct phy_device *phydev)
- {
- 	/* init network sync engine */
++/* Drop the state saved by bcm_ptp_save_clock() without restoring it */
++void bcm_ptp_discard_clock(struct bcm_ptp_private *priv)
++{
++	mutex_lock(&priv->mutex);
++	priv->saved_pending = false;
++	priv->saved_valid = false;
++	mutex_unlock(&priv->mutex);
++}
++EXPORT_SYMBOL_GPL(bcm_ptp_discard_clock);
++
+ /* Re-apply the timestamping configuration after the PHY was reset, the
+  * cached state in @priv is otherwise out of sync with the hardware.
+  */
 diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
-index c7e5e5d277c4..022041fe4f92 100644
+index 022041fe4f92..0d53ab5da8b0 100644
 --- a/drivers/net/phy/broadcom.c
 +++ b/drivers/net/phy/broadcom.c
-@@ -375,8 +375,10 @@ static void bcm54xx_ptp_config_init(struct phy_device *phydev)
- {
- 	struct bcm54xx_phy_priv *priv = phydev->priv;
+@@ -30,6 +30,9 @@ MODULE_DESCRIPTION("Broadcom PHY driver");
+ MODULE_AUTHOR("Maciej W. Rozycki");
+ MODULE_LICENSE("GPL");
  
--	if (priv->ptp)
-+	if (priv->ptp) {
++/* An ECD run takes less than a second */
++#define BCM54XX_CABLE_TEST_TIMEOUT_MS	5000
++
+ struct bcm54xx_phy_priv {
+ 	u64	*stats;
+ 	struct bcm_ptp_private *ptp;
+@@ -37,6 +40,7 @@ struct bcm54xx_phy_priv {
+ 	bool	wake_irq_enabled;
+ 	bool	brr_mode;
+ 	bool	mode_1000bx_en;
++	unsigned long cable_test_timeout;
+ };
+ 
+ /* Link modes for BCM58411 PHY */
+@@ -377,6 +381,7 @@ static void bcm54xx_ptp_config_init(struct phy_device *phydev)
+ 
+ 	if (priv->ptp) {
  		bcm_ptp_config_init(phydev);
-+		bcm_ptp_restore_hwtstamp(priv->ptp);
-+	}
++		bcm_ptp_restore_clock(priv->ptp);
+ 		bcm_ptp_restore_hwtstamp(priv->ptp);
+ 	}
+ }
+@@ -466,7 +471,93 @@ static int bcm54811_config_init(struct phy_device *phydev)
+ 	return bcm5481x_set_brrmode(phydev, priv->brr_mode);
  }
  
- static int bcm5481x_set_brrmode(struct phy_device *phydev, bool on)
+-static int bcm54xx_config_init(struct phy_device *phydev)
++/* Reset the PHY to stop an ECD run that did not complete, the engine cannot be
++ * stopped otherwise. This is best effort: the caller goes on to re-initialize
++ * the PHY regardless, so failures are only logged and never skip config_init().
++ *
++ * Called from the cable test abort path with phydev->lock held. A raw
++ * BMCR_RESET write through phy_mii_ioctl() while a cable test is running can
++ * get here without it, phylib does not serialize that.
++ */
++static void bcm54210e_cable_test_reset(struct phy_device *phydev)
++{
++	static const u16 wol_regs[] = {
++		BCM54XX_WOL_MPD_DATA1(0), BCM54XX_WOL_MPD_DATA1(1),
++		BCM54XX_WOL_MPD_DATA1(2), BCM54XX_WOL_MPD_DATA2(0),
++		BCM54XX_WOL_MPD_DATA2(1), BCM54XX_WOL_MPD_DATA2(2),
++		BCM54XX_WOL_MASK(0), BCM54XX_WOL_MASK(1), BCM54XX_WOL_MASK(2),
++		BCM54XX_WOL_INT_MASK,
++	};
++	struct bcm54xx_phy_priv *priv = phydev->priv;
++	int wol_ctl, led_ctl, leds1, leds2, ret;
++	u16 wol_values[ARRAY_SIZE(wol_regs)];
++	bool restore_wol = false;
++	unsigned int i;
++
++	/* The reset takes the network sync engine back to its defaults, stop the
++	 * EXTTS/PEROUT pins and the aux worker so that the cached PTP state
++	 * matches the hardware afterwards, like bcm54xx_suspend() does.
++	 */
++	bcm54xx_ptp_stop(phydev);
++	if (priv->ptp)
++		bcm_ptp_save_clock(priv->ptp);
++
++	/* The statistics are clear-on-read, do not lose what was counted
++	 * since the last read.
++	 */
++	bcm_phy_update_stats_shadow(phydev, priv->stats);
++
++	/* The reset clears all registers in the chip, preserve the programmed
++	 * wake filters and interrupt routing. The LED routing is preserved
++	 * regardless of Wake-on-LAN being enabled.
++	 */
++	led_ctl = bcm_phy_read_exp(phydev, BCM54XX_TOP_MISC_LED_CTL);
++	leds1 = bcm_phy_read_shadow(phydev, BCM54XX_SHD_LEDS1);
++	leds2 = bcm_phy_read_shadow(phydev, BCM54XX_SHD_LEDS2);
++
++	wol_ctl = bcm_phy_read_exp(phydev, BCM54XX_WOL_MAIN_CTL);
++	if (wol_ctl >= 0 && (wol_ctl & BCM54XX_WOL_EN)) {
++		restore_wol = true;
++		for (i = 0; i < ARRAY_SIZE(wol_regs); i++) {
++			ret = bcm_phy_read_exp(phydev, wol_regs[i]);
++			if (ret < 0) {
++				restore_wol = false;
++				break;
++			}
++
++			wol_values[i] = ret;
++		}
++	}
++
++	ret = genphy_soft_reset(phydev);
++	if (ret < 0) {
++		phydev_err(phydev, "Failed to reset PHY after cable test: %d\n",
++			   ret);
++		return;
++	}
++
++	if (led_ctl >= 0)
++		bcm_phy_write_exp(phydev, BCM54XX_TOP_MISC_LED_CTL, led_ctl);
++
++	/* The LED source selectors may have been set through the LED class
++	 * with bcm_phy_led_brightness_set().
++	 */
++	if (leds1 >= 0)
++		bcm_phy_write_shadow(phydev, BCM54XX_SHD_LEDS1, leds1);
++	if (leds2 >= 0)
++		bcm_phy_write_shadow(phydev, BCM54XX_SHD_LEDS2, leds2);
++
++	if (!restore_wol)
++		return;
++
++	for (i = 0; i < ARRAY_SIZE(wol_regs); i++)
++		bcm_phy_write_exp(phydev, wol_regs[i], wol_values[i]);
++
++	bcm_phy_write_exp(phydev, BCM54XX_WOL_MAIN_CTL,
++			  wol_ctl & ~BCM54XX_WOL_RST);
++}
++
++static int __bcm54xx_config_init(struct phy_device *phydev)
+ {
+ 	int reg, err, val;
+ 
+@@ -568,6 +659,30 @@ static int bcm54xx_config_init(struct phy_device *phydev)
+ 	return 0;
+ }
+ 
++static int bcm54xx_config_init(struct phy_device *phydev)
++{
++	struct bcm54xx_phy_priv *priv = phydev->priv;
++	int ret;
++
++	/* phylib reinitializes the PHY before leaving PHY_CABLETEST on an
++	 * abort. Reset the ECD engine before the defaults, including auto
++	 * power-down, are applied below.
++	 */
++	if (phy_id_compare_model(phydev->drv->phy_id, PHY_ID_BCM54210E) &&
++	    phydev->state == PHY_CABLETEST)
++		bcm54210e_cable_test_reset(phydev);
++
++	ret = __bcm54xx_config_init(phydev);
++
++	/* Do not act on the PHC state saved by the reset if the PTP
++	 * initialization was not reached.
++	 */
++	if (priv->ptp)
++		bcm_ptp_discard_clock(priv->ptp);
++
++	return ret;
++}
++
+ static int bcm54xx_iddq_set(struct phy_device *phydev, bool enable)
+ {
+ 	int ret = 0;
+@@ -1481,6 +1596,7 @@ static int bcm54xx_disable_autonomous_eee(struct phy_device *phydev)
+ 
+ static int bcm54xx_cable_test_start(struct phy_device *phydev)
+ {
++	struct bcm54xx_phy_priv *priv = phydev->priv;
+ 	int val, ret;
+ 
+ 	/* The ECD run never finishes on a line without energy while auto
+@@ -1505,20 +1621,33 @@ static int bcm54xx_cable_test_start(struct phy_device *phydev)
+ 		genphy_config_aneg(phydev);
+ 		bcm54xx_adjust_rxrefclk(phydev);
+ 		bcm54210e_apply_master_mode(phydev);
++		return ret;
+ 	}
+ 
+-	return ret;
++	priv->cable_test_timeout = jiffies +
++		msecs_to_jiffies(BCM54XX_CABLE_TEST_TIMEOUT_MS);
++
++	return 0;
+ }
+ 
+ static int bcm54xx_cable_test_get_status(struct phy_device *phydev,
+ 					 bool *finished)
+ {
++	struct bcm54xx_phy_priv *priv = phydev->priv;
+ 	int ret;
+ 
+ 	ret = bcm_phy_cable_test_get_status(phydev, finished);
+-	if (ret < 0 || !*finished)
++	if (ret < 0)
+ 		return ret;
+ 
++	if (!*finished) {
++		if (time_before(jiffies, priv->cable_test_timeout))
++			return 0;
++
++		phydev_warn(phydev, "Cable test timed out\n");
++		return -ETIMEDOUT;
++	}
++
+ 	/* Put auto power-down and the forced master mode back the way
+ 	 * config_init() left them, the cable test cleared MII_CTRL1000.
+ 	 */
 -- 
 2.56.1
 
