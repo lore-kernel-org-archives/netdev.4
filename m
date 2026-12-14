@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229677;
-	b=V6nPuVjPE7LHpQ21C7A2jkap86wroxXeDPgOBAfh8nNfwy2UqeH23BawG6Wwk1Jn+PGH
-	 09I/UyRpJ3i90IV1R1qwADybRhffkLUa+6jn5f+6r1wMJn0kWZj/WSkfuCDkkCjDIk9Dr
-	 8x0FisTqOSjljG8Si2xTnsDQJiGL01r1O80lzwdRNq128UpKq5mh7pS/fIQ12UKimM9ct
-	 yStJR9SJnWbjrLv8g0cnhHeslqtkdo4iECd7iuUEIaSz86IibdEunhrwht3UL8QoMx0oB
-	 Vowp1U/eIhXh9DldLG4mW/itRsZHjvGqEQciowEucYIpw53ASWDOonug5APK1asFO4A==
+	t=1797230111;
+	b=fmPVDQCVD+w7Z9GIbpcJPJinr5Kaai36YGOht0TGD3ESKJUQcSRLsSsd2wQAuxKo8Bnz
+	 3jIZ7Sn4kYPiVaSVqE2WF9at18T8kVcrHZ8iZjTPCyWMfwg9KgfwXs3UcGA8K325dGizr
+	 iYZ6UH0j4tMumV5aRookdnkD2lc7ViWuqGlbgBVq8kndhkVFVxq9jFiucTrFVY6MdA13i
+	 toyXV4tAi6nnvpdtKWgtNz0sD0NCPYiubT3GChQ8m1tEVkI3HYo0tDCAKaWeodBwl/gtT
+	 a0yqTXkMCfO2ZPaihgfysQ15FdqZoP1FuvlJfkkizhDJ39oIZarYqIHMtCkzxT5jkqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229677;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/G0X0zFKuiRPriEEY7XCtbF8Xe9T4p2uY9ieNzH915k=;
-	b=3m5N5faNUxVcLRBN0TYN87GnQktB6LfLazgcWGnBO0sUQbaVgco8EYmzLkieVNN7rG/e
-	 jhkH/oj6XO0Wi9XECMIAgpy7Umrjhorzq2OmTZitUCzSEcO67Y8LFVYzqHG4jCPAlt6U0
-	 v+sQpkiXkyp9Gxi0JJ9VBpocfW9oyamRk4KvDxTizasOJatfsppWjUqnATWqxvo7xR/of
-	 /wktPO+c7Asmv5Xd45bYnB70FxmiyRwq5VzWjG8woWKZWqbmPI21dk7VxIE4MxtZn/k56
-	 QuRGywrOtV+mO4uB2q1Zd51kXaWncNpA5jLthRAKPuxgJmnG+E8yzjko0iqqxuxYpdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230111;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=n3DMYiJgtCQAyrUBEso7xdoWms429IIHjpe5VFO4Yoc=;
+	b=wFpTfWCPfYmyiTF6HcAt/GtnKnzPtB1kCwf6THjtaU1Wy4eYsgn7ZmB/uznTfNmzmtuR
+	 HkN1evDswwu/PvFiyzVAhHs7aji8dDYqaIVCBfqVQ/vOeIJS8b6b7rKaf/6oDuokv3kvM
+	 tU4lnQmMGSbL2TtO5owsajOJ7ZYdW9Ay1O7vSZUv48FYa16Sv5CtRXwhNYpiV/DZWgNI2
+	 UJUC2ZC8W6fwMT+YrILhPN/z0lBn2Jl4rTuAuAIDBYp4KlfzsYouIWivG2csYzq+ZBKKc
+	 DK2nt6UUvMn+jD9vrWanv0Y7yaBDu7ubAS4lYkLppC9tWfJQjQu3qeW/+a5NW06030w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjldmOPU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UoTRNM1E;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01AF606A331;
-	Mon, 14 Dec 2026 06:27:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CCE606A68D;
+	Mon, 14 Dec 2026 06:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6CCE606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjldmOPU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EC981F01564;
-	Mon, 14 Dec 2026 06:27:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797229677;
-	bh=/G0X0zFKuiRPriEEY7XCtbF8Xe9T4p2uY9ieNzH915k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IjldmOPUIE634FslkrO6NBu662LNBTMwO9boUYCFatWgZtFGJPq2nJ23YE90sZuB4
-	 sluRFZyD/Ud1cXh+DXsu6DHkO69HTmX5kVSd6VS0mwiycdIYPdQnhTFBLWathQvGvy
-	 /4N59tdYe6Kh2Z7lFq7OHkMA2CO2AoW6UIVuPgWq6Rku6Vzk0zCgSaMPp+amHcw0Vv
-	 Y8UZAtk8DRe5Gt3ne1ZePePGtZKzv4WNl6xWRJTpYQOiqvtsMAQT5sHNJdeNvC6axz
-	 78ctRaOFqmUQjWrOwCRQiXJUR9qEw6PRg3CRPOBTAQjicjT3oIPW+OwQbwk+CBBQ7U
-	 LDOdtkGmBG+nQ==
-Subject: Re: [PATCH net] net: phy: avoid synchronous request_module() from
- async probe context
-From: netdev-bot+sashiko@kernel.org
-To: NicoleBarnes6102@outlook.com
-Cc: netdev@vger.kernel.org, pabeni@redhat.com, kuba@kernel.org,
- edumazet@kernel.org, davem@davemloft.net, hkallweit1@gmail.com,
- andrew@lunn.ch, linux-kernel@vger.kernel.org, uwu@icenowy.me,
- linux@armlinux.org.uk
-Date: Mon, 14 Dec 2026 06:27:56 +0000
-Message-ID: <179722967664.3136.12158394781735363385@kernel.org>
-In-Reply-To: <DM5PR20MB2134A252A54520D0D7EC7A77D2542@DM5PR20MB2134.namprd20.prod.outlook.com>
-References: <DM5PR20MB2134A252A54520D0D7EC7A77D2542@DM5PR20MB2134.namprd20.prod.outlook.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UoTRNM1E
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE40M8P3369484;
+	Mon, 14 Dec 2026 06:34:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=n3DMYi
+	JgtCQAyrUBEso7xdoWms429IIHjpe5VFO4Yoc=; b=UoTRNM1EoD1yOh8zSGCFj1
+	k4RTLXxVzoyPcg0pbPeLfmCp+slQF9opoXegvPAI34VYLQAGhlRJfCmZV7Ue0g/4
+	wTgnSzqMthZenozsFfij0Ce/uxnKorrcEu8lxKRxT2M+oBbGHdLKOSjxsFpJ9dxh
+	zFmDfCy+3gbPSNYEx7pqqJSZqk61tajPgipCtPd/xrObJh06R4d0T4iH7DPsa/BE
+	ZpRdDbwDUX94cOF+E65lfk18iaGuTwlfs/49YdVXKqKL76XYPxQYfBLlekMKBBZA
+	p+YBxmmsi4ZGT4SnTm6Rqhsf/QldWFD87eu4QjOyZAMjKK6ocdFYOxQum4S/DeUA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygffftj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 06:34:52 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3nsFt1769050;
+	Mon, 14 Dec 2026 06:34:51 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjktja-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 06:34:51 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE6Yoiv14615116
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 06:34:50 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 54C435805E;
+	Mon, 14 Dec 2026 06:34:50 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C995658043;
+	Mon, 14 Dec 2026 06:34:44 +0000 (GMT)
+Received: from [9.43.55.196] (unknown [9.43.55.196])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 06:34:44 +0000 (GMT)
+Message-ID: <bf23b643-2e46-4b19-9709-d6a4704ca060@linux.ibm.com>
+Date: Mon, 14 Dec 2026 12:04:42 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,371 +85,122 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+From: Hidayath Khan <hidayath@linux.ibm.com>
+To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Willem de Bruijn <willemb@google.com>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
+        Simon Horman <horms@kernel.org>,
+        Thorsten Winkler <twinkler@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+ <b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com>
+Content-Language: en-GB
+In-Reply-To: <b2b5d697-8f1b-43a1-9a10-fc68f361c885@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: -bRC6sDbgKS9OKHxU7YDeNiTNCWjwKl4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX1xG/EQcswcPZ
+ LqSE+8dtxqXyuqCC+D8le62mVT8ZH/xTVemvFtyTwg7eLBgpm3lI0XJ4e2gLMjYHF6AIsSLxMsb
+ 3arIDd2H5sW6IUb99heSA83RkEdATtE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNSBTYWx0ZWRfX5OQ+EPMtJ0TQ
+ Lhmzzgum0ypHBuQ/0Y2Vyk35Wj9yI6mCubFy6h0qBAjtZv9ikSGWMnW9t0P6oMh67SmZ4bZ7I/r
+ /5REA0E635/dolVVy87addA4tc+iXYdL8LOGqJdBCaJsrWb0QfF/q781UUjr3RpnYdtwmaqcUbB
+ ugmCrEhxmf5VrWZiGx/uXHGvEA50LSwDFcRDiXxSEBG6i7IRJ9o81rG3tpdffSKAGgACZQN49Qw
+ pMPZVZIn10kkiNjdZs/gshIL6tRsxab09HWMNKF0FJ87dP7Tde5KBuSVKaEknvH+4e2qU4Rc6pX
+ otWPdaqDYavRBDjLwafl1I5j9t5SXzFGfK7V65Prhrd5WemeDR64G/5AgZQWgCqXab09Y1VbDZq
+ Ju+3W1dKo0QJA8I0G6G90qCmcC1R3bSZ+WDz0iEbbQ1vidTq2IunPH4I9sz0VLJMMCmaboexKZt
+ nL9KWOClFNtxct8z6jQ==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1f8e0c cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=P0o1KPyy8yAg6YeyuSUA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: kyVuNG1xJo-5lWWV6JA1qoHGkglHC6no
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140025
+
+
+On 11/12/26 6:38 pm, Hidayath Khan wrote:
+> Hi Bryam,
+>
+> Here is my review of v5, patch by patch.
+>
+> I also went through the Sashiko findings: of the six on v1, the
+> missing Fixes: tags, the parked reader's -ENOTCONN, the stray frames
+> charged to the control budget, and the SO_MSGLIMIT-in-IUCV_BOUND
+> budget mismatch are all closed in v5 - the last one by 1/10, which
+> takes one of the 2 options Sashiko proposed. The repeated-SHT one is
+> covered by 2/2 of the net pair. The refused-SYN child leak is
+> pre-existing and out of scope for this series; it is covered by a
+> fix we are holding until stage 1 lands. The v4 AI review items are
+> in your v5 changelogs as fixed. Nothing unaddressed remains that I
+> can find.
+>
+> Per patch review:
+>
+> 1/10 - no comments from me. Alexandra has reviewed it, and my runs
+>     cover it: on the z/VM guest the option was refused with the SYN
+>     still unanswered in 128 of 130 cycles.
+> 2/10 - no comments.
+> 3/10 - no comments. Verified on hardware, z/VM guest: prompt -EPIPE
+>     in 595 of 595 cycles.
+> 4/10 - one note. This also changes the classic z/VM transport -
+>     recvmsg() and the sendmsg() memory wait are shared code. My runs
+>     were HiperSockets only. I will run a classic IUCV test between
+>     two guests before this drops the RFC tag.
+> 5/10 - looks fine.
+> 6/10 - no race left that I can see. (For later, not for this
+>     series: deferring all frames while the socket is owned would
+>     make 7/10 unnecessary.)
+> 7/10 - no comments. Verified on hardware, LPARs: 59779 cycles,
+>     0 misses.
+> 8/10 - in iucv_sock_recv_skb(), when the state is IUCV_DISCONN but
+>     sk_receive_queue is not empty, please read what is queued before
+>     returning -ENOTCONN. Your mdelay test shows a call that returns
+>     -ENOTCONN while a byte is queued, and the next calls then return
+>     the byte and EOF - the reader should get the byte first.
+> 9/10 - no comments.
+> 10/10 - no comments. 
+
+Hi Bryam,
+
+Two comments I missed in my review.
+
+4/10: I agree with Sashiko's MSG_PEEK report on this patch: the wait
+should end on a new skb, as in __skb_wait_for_more_packets(), not on
+a non-empty queue.
+
+9/10: Please use the same pattern as TX_NOTIFY_DELAYED_OK:
+
+     if (atomic_dec_return(&iucv->pendings) <= 0)
+         iucv_sock_wake_msglim(sk);
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+so a sender waiting on pendings is woken (Sashiko's report on this
+patch).
 
-Critical: 0 · High: 2 · Medium: 3 · Low: 1
+On the Sashiko findings on the linux-s390 list, which I had missed:
+the v1 to v4 findings about stage 1 are fixed in v5. On v5, apart
+from the two above and the 8/10 one I already asked for in the
+review, the rest are annotations or performance points, or need a
+forged frame, so I would leave them out of stage 1.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks,
+Hidayath
 
-- [High] The fix is incomplete: the deadlock it claims to close is still
-  reachable on the PCI path the commit message uses as its example…
-- [High] The patch makes it routine, in async probe, for the PHY module
-  to load (and its driver to bind) at the same time as the MAC attaches…
-- [Medium] In async probe the vendor PHY driver often ends up permanently
-  replaced by genphy, and the commit message does not disclose that the…
-- [Medium] The commit message gives the wrong reason why PHY modules call
-  async_synchronize_full().
-- [Medium] net: phy: async PHY probe overwrites DT mii_timestamper and
-  leaks its ref
-- [Low] The reasons given for the new Clause-45 ID dedup in
-  phy_device_create() are inaccurate.
-
---
-
-net: phy: avoid synchronous request_module() from async probe context
-
-When current_is_async() is true, this patch makes
-phy_request_driver_module() call request_module_nowait() instead of
-request_module(). The goal is to avoid the __request_module() WARN and the
-deadlock against async_synchronize_full() in do_init_module(). It also
-skips duplicate Clause-45 device IDs in phy_device_create() before
-requesting modules.
-
-> Calling synchronous request_module() (wait = true / UMH_WAIT_PROC) from
-> an async worker triggers WARN_ON_ONCE(wait && current_is_async()) in
-> __request_module() and causes a deterministic deadlock when loading PHY
-> drivers: at the end of do_init_module(), modules without
-> async_probe_requested (including all PHY drivers, because
-> phy_driver_register() forces PROBE_FORCE_SYNCHRONOUS) call
-> async_synchronize_full(), which waits for the calling
-> async_run_entry_fn() worker to return.
-
-[Severity: Medium]
-Is PROBE_FORCE_SYNCHRONOUS the right reason here? As far as I can tell,
-mod->async_probe_requested does not come from driver.probe_type. It comes
-from the module.async_probe parameter or a per-module async_probe= option:
-
-kernel/module/main.c:load_module() {
-    ...
-	mod->async_probe_requested = async_probe;
-    ...
-}
-
-kernel/module/main.c:unknown_module_param_cb() {
-    ...
-	if (strcmp(param, "async_probe") == 0) {
-		if (kstrtobool(val, &mod->async_probe_requested))
-			mod->async_probe_requested = true;
-		return 0;
-	}
-    ...
-}
-
-phy_driver_register() setting PROBE_FORCE_SYNCHRONOUS only affects how the
-driver core schedules probes.
-
-With module.async_probe=1, do_init_module() skips async_synchronize_full().
-In that setup the old synchronous request_module() from an async worker
-only hit the WARN_ON_ONCE. It still loaded the vendor PHY driver before
-phy_device_register().
-
-With this patch those systems also go through request_module_nowait(), so
-timing now decides whether the vendor driver or genphy binds.
-
-Should the commit message correct the PROBE_FORCE_SYNCHRONOUS reasoning and
-mention this behaviour change?
-
-> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-> index b39e945cebd73..83e43e2437f4d 100644
-> --- a/drivers/net/phy/phy_device.c
-> +++ b/drivers/net/phy/phy_device.c
-
-[ ... ]
-
-> @@ -639,8 +640,16 @@ static int phy_request_driver_module(struct phy_device *dev, u32 phy_id)
->  {
->  	int ret;
->  
-> -	ret = request_module(MDIO_MODULE_PREFIX MDIO_ID_FMT,
-> -			     MDIO_ID_ARGS(phy_id));
-> +	/* Synchronous request_module() from an async probe worker triggers
-> +	 * WARN_ON_ONCE(wait && current_is_async()) and can deadlock against
-> +	 * do_init_module()'s async_synchronize_full().
-> +	 */
-> +	if (current_is_async())
-> +		ret = request_module_nowait(MDIO_MODULE_PREFIX MDIO_ID_FMT,
-> +					    MDIO_ID_ARGS(phy_id));
-> +	else
-> +		ret = request_module(MDIO_MODULE_PREFIX MDIO_ID_FMT,
-> +				     MDIO_ID_ARGS(phy_id));
-
-[Severity: Medium]
-Does this break the ordering that fwnode_mdiobus_register_phy() relies
-on for device-tree timestampers?
-
-fwnode_mdiobus_register_phy() calls fwnode_find_mii_timestamper()
-before get_phy_device(). register_mii_timestamper() probes a channel,
-sets mii_ts->device = desc->device and takes get_device(desc->device).
-After phy_device_register() it then does:
-
-drivers/net/mdio/fwnode_mdio.c:fwnode_mdiobus_register_phy() {
-    ...
-	/* phy->mii_ts may already be defined by the PHY driver. A
-	 * mii_timestamper probed via the device tree will still have
-	 * precedence.
-	 */
-	if (mii_ts)
-		phy->mii_ts = mii_ts;
-    ...
-}
-
-That only gives the DT timestamper precedence if the PHY driver has
-already probed by this point. With the synchronous request_module(),
-the module was loaded before phy_device_register(). The vendor driver
-therefore bound during device_add(), and the assignment above
-overwrote the driver's own mii_ts as intended.
-
-With request_module_nowait() from an async worker, a modular
-PTP-capable PHY driver can finish loading after this assignment. Its
-probe then overwrites the pointer unconditionally, for example:
-
-drivers/net/phy/dp83640.c:dp83640_probe() {
-    ...
-	phydev->mii_ts = &dp83640->mii_ts;
-    ...
-}
-
-bcm-phy-ptp, micrel, microchip_rds_ptp, nxp-c45-tja11xx and mscc_ptp
-do the same thing in their probe paths.
-
-The embedded mii_ts has device == NULL. When phy_device_remove() calls
-unregister_mii_timestamper(phydev->mii_ts), it returns early:
-
-drivers/net/phy/mii_timestamper.c:unregister_mii_timestamper() {
-    ...
-	if (!mii_ts->device)
-		return;
-    ...
-}
-
-So desc->ctrl->release_channel() is never called for the DT
-timestamper channel, and the reference taken on desc->device is never
-dropped. The documented precedence is also reversed: the PHY's
-internal timestamper is used instead of the one the board describes.
-
-The trigger needs an async-probed DT MDIO bus, a timestamper property
-on the PHY node, and a PTP PHY driver built as a module. That is not
-common, but it leaks one channel and one device reference per
-affected PHY, and timestamping silently uses the wrong hardware.
-
-How do you intend to keep this ordering? One option would be to
-reapply the DT timestamper after the PHY driver probes. Another would
-be to stop PHY drivers from overwriting a phydev->mii_ts that is
-already set. Or is falling back to the synchronous path required when
-the PHY node has a timestamper property?
-
-[Severity: High]
-Does this cover every case of the r8169 path in the commit message?
-pci_call_probe() does not always probe inline. If the device has a valid,
-online NUMA node, it moves the probe to a pci_probe_wq worker and waits
-for it:
-
-drivers/pci/pci-driver.c:pci_call_probe() {
-    ...
-	if (node < 0 || node >= MAX_NUMNODES || !node_online(node) ||
-	    pci_physfn_is_probed(dev)) {
-		error = local_pci_probe(&ddi);
-	} else {
-		...
-			queue_work_on(cpu, wq, &arg.work);
-			rcu_read_unlock();
-			flush_work(&arg.work);
-    ...
-}
-
-In that case rtl_init_one()->...->phy_request_driver_module() runs in a
-kworker whose current_func is local_pci_probe_callback.
-current_is_async() returns false there, so the synchronous
-request_module() is still used. That gives this cycle:
-
-async_run_entry_fn() worker
-  host bridge probe
-    pci_call_probe()
-      flush_work()                <- waits for pci_probe_wq worker
-
-pci_probe_wq worker
-  rtl_init_one()
-    ...
-      request_module()            <- waits for modprobe to exit
-
-modprobe
-  do_init_module()
-    async_synchronize_full()      <- waits for the async entry above
-
-Can this still hang boot? The conditions would be an async-probed host
-bridge driver (pcie-spacemit-k1, pcie-qcom, pci-imx6, pci-hyperv and
-others), CONFIG_NUMA with a valid node on the PCI device, and a modular
-PHY driver that is not loaded yet.
-
-The WARN_ON_ONCE in __request_module() would not fire here either, because
-the task calling request_module() is not the async worker.
-
-current_is_async() seems to catch only the case where the async entry is
-the current task. It misses an async entry that is waiting on the current
-task.
-
-[Severity: High]
-With request_module_nowait(), can the PHY driver bind at the same moment
-the MAC attaches the PHY?
-
-Before this patch, request_module() returned only after modprobe exited.
-module_init() and driver_attach() had therefore finished before
-phy_device_register(). Now the vendor module's driver_attach() can overlap
-with phy_connect()->phy_attach_direct().
-
-The driver core binds under device_lock() and sets dev->driver before it
-calls probe:
-
-drivers/base/dd.c:really_probe() {
-    ...
-re_probe:
-	device_set_driver(dev, drv);
-    ...
-	ret = call_driver_probe(dev, drv);
-    ...
-}
-
-phy_attach_direct() checks and assigns d->driver without device_lock():
-
-drivers/net/phy/phy_device.c:phy_attach_direct() {
-    ...
-	if (!d->driver) {
-		if (phydev->is_c45)
-			d->driver = &genphy_c45_driver.mdiodrv.driver;
-		else
-			d->driver = &genphy_driver.mdiodrv.driver;
-
-		phydev->is_genphy_driven = 1;
-    ...
-	if (!phy_drv_supports_irq(phydev->drv) && phy_interrupt_is_valid(phydev))
-		phydev->irq = PHY_POLL;
-    ...
-}
-
-Suppose really_probe() has set dev->driver but phy_probe() has not yet set
-phydev->drv. phy_attach_direct() then skips genphy and calls
-phy_drv_supports_irq(NULL). Would that oops?
-
-If both sides see d->driver == NULL, could genphy and the vendor driver
-both run phy_probe() on the same phydev at once? The error paths
-(error_module_put clearing d->driver, or device_unbind_cleanup()) could
-then leave the binding state inconsistent.
-
-[ ... ]
-
-> @@ -721,18 +730,35 @@ struct phy_device *phy_device_create(struct mii_bus *bus, int addr, u32 phy_id,
->  	 * -- because it relies on the device staying around for long
->  	 * enough for the driver to get loaded. With MDIO, the NIC
->  	 * driver will get bored and give up as soon as it finds that
-> -	 * there's no driver _already_ loaded.
-> +	 * there's no driver _already_ loaded. When called from async
-> +	 * probe context, phy_request_driver_module() falls back to
-> +	 * request_module_nowait() because waiting for modprobe there
-> +	 * can deadlock against async_synchronize_full(), so drivers
-> +	 * probed asynchronously must ensure any required PHY driver is
-> +	 * built-in or preloaded.
->  	 */
-
-[Severity: Medium]
-If the vendor PHY module finishes loading after the MAC has attached the
-PHY, does the vendor driver ever get to bind?
-
-MAC drivers that attach in probe right after mdiobus_register() will
-usually reach phy_attach_direct() first and bind genphy_driver or
-genphy_c45_driver. The vendor module's later driver_attach() then gets
--EBUSY in __driver_probe_device(), because dev->driver is already set.
-
-On detach, phy_detach_internal() only releases genphy:
-
-drivers/net/phy/phy_device.c:phy_detach_internal() {
-    ...
-	if (phydev->is_genphy_driven) {
-		/* The release below lets phy_probe() write this field. */
-		phydev->irq = phydev->mdio.bus->irq[phydev->mdio.addr];
-		device_release_driver(&phydev->mdio.dev);
-		phydev->is_genphy_driven = 0;
-	}
-    ...
-}
-
-Nothing triggers a reprobe, so the next phy_attach_direct() sees
-d->driver == NULL and binds genphy again. The fallback then lasts until a
-manual unbind/bind or a reboot. During that time vendor setup such as
-RGMII delays, errata writes and C45 firmware/SerDes init never runs.
-
-The commit message says phy_attach_direct() "may fall back to
-genphy_driver". It does not say that the fallback is permanent or that
-nothing warns about it.
-
-Should this be documented, or warned about at runtime? Clause-45 PHYs are
-also listed as untested.
-
->  	if (is_c45 && c45_ids) {
->  		const int num_ids = ARRAY_SIZE(c45_ids->device_ids);
-> -		int i;
-> +		int i, j;
->  
->  		for (i = 1; i < num_ids; i++) {
-> -			if (c45_ids->device_ids[i] == 0xffffffff)
-> +			u32 id = c45_ids->device_ids[i];
-> +
-> +			if (id == 0xffffffff)
-> +				continue;
-> +
-> +			/* Skip duplicate MMD IDs so request_module_nowait()
-> +			 * does not spawn redundant concurrent modprobes when
-> +			 * kmod duplicate tracking is bypassed.
-> +			 */
-> +			for (j = 1; j < i; j++) {
-> +				if (c45_ids->device_ids[j] == id)
-> +					break;
-> +			}
-> +			if (j < i)
->  				continue;
-
-[Severity: Low]
-This isn't a bug, but are this comment and the commit message accurate?
-The commit message says:
-
-  kmod_dup_request_exists_wait() skips duplicate suppression when !wait.
-
-Without CONFIG_MODULE_DEBUG_AUTOLOAD_DUPS, which is a debug option,
-kmod_dup_request_exists_wait() is a stub that always returns false:
-
-kernel/module/internal.h:
-static inline bool kmod_dup_request_exists_wait(char *module_name, bool wait, int *dup_ret)
-{
-	return false;
-}
-
-So normal kernels never suppress duplicate requests, whether wait is set
-or not. The !wait bypass exists only in kernel/module/dups.c. What nowait
-actually changes is that the per-MMD requests now run concurrently instead
-of one after another.
-
-The dedup also only looks at one PHY's device_ids[]. mdiobus_scan() can
-walk a multi-port package where every address reports the same ID, and
-the async worker would still start several modprobes for the same alias.
-
-Could the comment and changelog be reworded to reflect this?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/DM5PR20MB2134A252A54520D0D7EC7A77D2542%40DM5PR20MB2134.namprd20.prod.outlook.com
+>
+> Thanks,
+> Hidayath
