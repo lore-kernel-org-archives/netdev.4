@@ -1,98 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797264874;
-	b=24+TSa/7LiSId1ME39Nt1yde/9y1jcWlEDVU+AqLofcKyyk0VEbIpUsFd1hfuATuPz1A
-	 UQtw6Ect5XgFvKeFtqbdpvc31ZSjyRW6nd8UUMx+cnf3FLZXcOnTboIspopX0HAhpnpaq
-	 Zk2ZomD2xBlzs6/rkHEkwu202gY0l1bueR9f/3GZIENn76dVb1ovw+o4q1pMcPSdT0SVm
-	 wHM5y+RzCm5bMVDJVQKIDg++dYsv1uuVHyYfd5m7hQI+quCk2dWsLU7Radu+hucVmCg8W
-	 zw7qjjU44lwEbPIR3kagXfvHsGFmgwUkps2Bn038y21pwS65QTXGK40tpF7ILw30KVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264874;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1y+P/HNnVcAW161L1wQtdk6Jwn8KzOMDaWAaGSTozEI=;
-	b=WH6pbjVkeuRUtcqIT25V/xp8M0BYjfr57ZkAJdDb4EtOWntxr0byKDju9m0HXuQLsk8t
-	 LfQrEyf4yU50w4NAJKw+tLyBQ+f1Y/EEouBWLzcf5Mc2eODOuxeH2TxNWZtBCXp/01doF
-	 DCZDVUeGKV3VxnHrZMkQnUemijJALY26g1sbpUf7OJjgQAOSkOIBnBYUypUMlaAPD7ESM
-	 AkHnCZq9Sxl4hBOWtRb5s3VDHolftWPzonifNzwRqkl+v94Je+1KoVxqFhj2MpCSs4OOc
-	 LhjJTIPsa0M2Ahe42phl6NYVjZLnhnYYg3BB65QkACik7RBPjoRCexf5stal2o7u9yQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ruhuewds;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.22
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012022.outbound.protection.outlook.com [40.93.195.22])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797264916;
+	b=JwUbVOiqOAHDDPBrAXVuNriyXH6+uA8z5/Ou/1+AN3smQTeL9y3DxmzDkvKNslxdzGE7
+	 G5e7VEdU1yZ9gHrSEmTqF3hJ+H53WVG3z+xI/ZLTP8Wlw5LWOwAZdjVDxx7j5nPpbGz0k
+	 2pwuBuzMj7YYSrY5wJfaU4QND3WQ5IuuWIvDQ7QmsFQnbR8Frqb8ALFkHl7cEpXqSNeHQ
+	 X8S9SZWpMPtaM7VRM6oiKyY0ccgRtsNiINvq7YfUQsAFcANUDNgUqL/fBC1uyxQQq8kAN
+	 W5LPeULK7yuKJ3M5ipXd0BsKGnFzgq++qUTaSLvIoryw1rdaC4mPIJ04X43fABBeTwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264916;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	b=LTcBl/81RoFw289HqYqvD7F2uKMZRfQSTUXrC4ojtwOUGX2eHuRYKiNlrNDoOZ8/oBrY
+	 uK5HfvtSXQTF3ODFTslxmO6mbETrSbkZIQEf0qJcXf38EFXpgOKIV1jLgNbYAFsKiyXEZ
+	 ecXQqzrnTvkQ26YJ+iilDeYaJmuFfPVVEbzT3fltTVaD11Apm5KhzmbZPy1swcEli7IMG
+	 tiOF387Y6qDQ1gXsbruSVw8K363PF5ZAFIyBP0lJHzBZLYflexS4cbKVgTaaA7Jd6Jorr
+	 zm7/OgfB43fD5qFwHDZiuKww5LCk9KIqOdmogNGo1X0xPxGdWBj2se4J1QXG27BFe7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA82D606A681;
-	Mon, 14 Dec 2026 16:14:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA82D606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86A2606A32C;
+	Mon, 14 Dec 2026 16:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ruhuewds
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XTz2qYW4bgxSokEXwwq+Ted1RjFH7E6MDKb9+yT9Q2Z9aUPgBKRe3j1xOXCM+vU4zMhZq2xpyV+bdMn4z//axB1hnLk/OCr1bWEsX2SBqkpy6Voch9T4tBbvF03xVwC8ykBYin3Eu4Qpi7AlI7DxOj0tInU+le7frvP19nW7ZCXjYvStFE+MthfFfafdTwjeZxXjX0egoPqK1HgW7pMp3LcGYW/1Z0giRAkJGCT2APQ0A74VgQYoIAYv6aD3MVxawkV5hWv3JUF9/yxnZ0y2OObbq6kg24eYdkt3t++wuj2yOU9O2AbJRLj2++MCldfe7J0mr0H0bgxg/Aen1JeUKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1y+P/HNnVcAW161L1wQtdk6Jwn8KzOMDaWAaGSTozEI=;
- b=CBI2g8bjwyu34VhJMBqTg6Mhzl3DpP80vm/IizZwU/Y3lVIvTczCNS7ZaRyK2Oh74G6iv7D2PqVUNBGDRua5IPVCtY3buYz4OdfhJJswtswBoKgK3w4LNsJqxFT/CYZwzObvegrls48IW7asr9uwvSDx+6QW/gHfTjctxUPt9pq0CR74T1vaa/6HE9dt9DGypu4RdjQPrQzsD3BO1XetGGwnhrL/1X+V/J386VBbUR7MY1YFtX88KKpK1MRdGp32z6O1IzuVFlSX1CLH7yuVLreUMjCZgP9XigEnycqpm3KCBKrJWYIevVMVccATaoZtFfdmIcQsCHRvOjfF59OR4A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1y+P/HNnVcAW161L1wQtdk6Jwn8KzOMDaWAaGSTozEI=;
- b=RuhuewdsISmySEvlR1ofyg8+nAZ52m9i0KI00C4zrFNILj/fBDtF1nssAqJSP4GeVRooAa+tLpa1Ehq/QJomNUJDWHUsS6ACAjsdJGTVnJU7kzBFjaqsfmLRl8ZCTwDO9q8kcJLe5X7obp9MlW4zVRRP3aKlTXdRP68OR+/vFhI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS4PR12MB740486.namprd12.prod.outlook.com (2603:10b6:8:4be::21)
- by PH7PR12MB7020.namprd12.prod.outlook.com (2603:10b6:510:1ba::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 16:14:25 +0000
-Received: from DS4PR12MB740486.namprd12.prod.outlook.com
- ([fe80::7c61:8be6:5f57:543]) by DS4PR12MB740486.namprd12.prod.outlook.com
- ([fe80::7c61:8be6:5f57:543%2]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 16:14:25 +0000
-Message-ID: <abe2dc7e-ae47-4fb0-8f6c-1fd6eeaea103@amd.com>
-Date: Mon, 14 Dec 2026 21:44:17 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length
- from residue in dmaengine path
-To: netdev-bot+sinfo@kernel.org, Srinivas Neeli <srinivas.neeli@amd.com>
-Cc: radhey.shyam.pandey@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BF21F00936;
+	Mon, 14 Dec 2026 16:15:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797264916;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gNvybTrAX01Ju9kPxZMwoA/DV+DrGM+bp2vgSn8xC8O0fJkXetOmI55YLPrwzuU9C
+	 UStqzh/IN8V5/ykE5MZROFJACnADkPDRG9TmM1aOvyrDcz/4FBKI6L4SU+zd8zThFd
+	 uS4YUb2GX8F5vtdnacnJYx0KJks4xLRUdptmhR809Ln2dd71iwyu+7ImxPkG/qrl0X
+	 i+HCjR3rvNDWo1Tw2VHeHOoTAi62r0HZbvMLClCWL+MFXgOrKsIWq4/ktKmzsPSRrD
+	 8xThKcpCo+uYhIeYlA6Ye/ji+ohapsqvAJ2ZaOvjVDu8C8cuf6VFX9/XbVE8UlcTYl
+	 /954Dt45OXnbA==
+Subject:
+ Re: [PATCH net v8 1/6] igb: don't wait for RTNL when runtime suspending
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- michal.simek@amd.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- git@amd.com
-References: <20261214144754.501532-1-srinivas.neeli@amd.com>
- <179725993010.3294.10975552717332215223@kernel.org>
-Content-Language: en-US
-From: "Neeli, Srinivas" <srneeli@amd.com>
-In-Reply-To: <179725993010.3294.10975552717332215223@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:15:14 +0000
+Message-ID: <179726491466.3136.1758559415457845252@kernel.org>
+In-Reply-To: <20261210153450.1913294-2-antonio@mandelbit.com>
+References: <20261210153450.1913294-2-antonio@mandelbit.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0066.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1b3::11) To DS4PR12MB740486.namprd12.prod.outlook.com
- (2603:10b6:8:4be::21)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,109 +69,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PR12MB740486:EE_|PH7PR12MB7020:EE_
-X-MS-Office365-Filtering-Correlation-Id: 96428ca6-e110-432f-b473-08df59fd5252
-X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|7416014|56012099006|11063799006|4143699003|6133799003|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	dvuzTvXCpR3+VAj2viB3LXZ5BZpdMoHBm+IioLGf8F3UR9NDHrW4shWonD7xTn7BHvauRj+siTVuAamxXcDqjhPleAHcAdOlSBjGApVg7qh56FBpVEa1FaNBUGIr0FV1rSknM4uOOSRwU1A5J4Pqmo8cCqcetFL/Drs8KcjDmr18u+3d+cf/BGRKQN/A5bv2Ux1XKR/1qG28LnFe6onDgkFy4Pm5MgqKSOAc+u5sufeT2GsiT3/VeRM10VfzxjQobC7KpeV12SUg3LwVB/gHIuHq7Z8ZfI0msF24d3ghEflXLpcp85JaZM9+NaCGs4ktt9uo65rZi5uuEgqsEhPtq8QmpQy2DhVKLsSHNdbUW4jhRGQu+VU6YoXpGP3kvjVHhY3K8xMmcxz27VtLj2JFChHXgirpiS501V4Nqfmoz7HwSR5YJLoZoKgoTgqMiO4QSnsFGoyi+rFakqhs4p0y7LDXNtGMV3PC1b/GUoKeFGAur7Dc0WLXhVpF9UlMePBYy4k6ISqoK2x00mPkX0vlkiesULXfD8rUZAzeiJbC546ZOo7+l6Bissn2kJOpXHNWh4YCPFde4K79EF8tLTu+bs/Pv7xvk6y/pb6DZFHgnOvSiR7YDCbrY7LkBWhqadQx
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB740486.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(7416014)(56012099006)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MlpJRjRUdjRMbWROMjNFT2N5eGw5YThra2pXTmlHRmZiSzBaUGNtMnJUSENQ?=
- =?utf-8?B?cTZjT2F3VHcyclA3TjBRS3dWRnFFY0hyL2RmMTZsY1BHZDYvVWFTN295U1dC?=
- =?utf-8?B?L3U0UjRqVTBXQzl1aStuektscERUUFUyNXVuakx6ZVRrY1RtbTNUOHdFSTBy?=
- =?utf-8?B?dVl0RWYreFlGdldGbmc5ZkZpcE1CUDlzcUVTTzVHdWJkaDQ4K3V5MGQ5RmxY?=
- =?utf-8?B?eTk0UUJHbTR6NWNxWjROZ0NaMnZOM2l5dElldUJDOHJyYjNOSllmYUdNNUVY?=
- =?utf-8?B?c1g5RU90MVNPWkszQmFGRGZuZXV2ZWdJYXg5MDg1bms3UGliMEp4M1E4UGJQ?=
- =?utf-8?B?WkVvNTh5VU00czdPekJTS2lvRzhuV0xTczVxYkhjbzF0UVowaUlFWXJPOTJ0?=
- =?utf-8?B?d2o0bnNqZzF5OXZKbE51TEg0dmRydC9XUU5SMytpRmVFS1FRdkVteDVvODJr?=
- =?utf-8?B?NE9zNGx6M0JrenBTUkVLUE1aQ1E4WHZuRkJIdDJQL0hKRjFjZys2VitpMHhF?=
- =?utf-8?B?MnIvNEE5Y29aMWpidWdHSDU2U2ZsUEpDcnpYQjlnVzNuTW02WU4vYm10dVNv?=
- =?utf-8?B?bks5dXR6bjdKSU5DYWJEbDNrR0Jjc1VvREd1KzMwWUVBN3JGQXVaUDNJMlVp?=
- =?utf-8?B?L2VUVERtNThNbTBTNHZlOFlQZ2FNNFFJWHh6UU5TV2xHdEpyTXJXeFZLa2Yv?=
- =?utf-8?B?SENpVys2d3dHdkRFanRiNTVSK0Q1MWY3Tkc3L3hnMW83SjBlWUNMaEFDeEUr?=
- =?utf-8?B?R3A5WmdVTUVmdzZxYTJDb2pHMlJ3SGJtMXNib2JnSXdTczdmUW8xMi9DRjVa?=
- =?utf-8?B?SnVTSGMrenJITU16aUhqT2QzWFgzejlleCtYQ3Q5azFIZVhEOE5vYkwvWG5l?=
- =?utf-8?B?RGVzRHNVK2l3cVJzR2Yvakdsa21HVGwwOUZKTHg4RGFpaElSUlVnaGtreHZz?=
- =?utf-8?B?N1FDL0R4RWt4NXlDQ2RhZGtNalpvQzhEcmFWYjhqYUdGNTVLWXRBL0ltSVNQ?=
- =?utf-8?B?VGJnT3pTbTEwaDFNNlljMHpQUzRHQ0w1cC9lNzlEV0VXTk41TDRvYmV4Yjht?=
- =?utf-8?B?WFNraXpiVU0vNGp3SzR2cm5SakJVNFFHQVNhMmZmYzlEdC9XNUV4K1k2VlNP?=
- =?utf-8?B?OEdXcmlzM0ZEZTF1UmEydC91WFY2OGpQUTZHUEFic3RTVFZwV2ZSV3czeEFK?=
- =?utf-8?B?Y2dDbFFLR0QwaGFwYVJRYmVYeW0yTGxWVk1mOVZZYWlTMnh5VmMrQ0EyN0lQ?=
- =?utf-8?B?Y1V4bG1FMlB1cWJzaGZtVFovRmNVRHFwQmZiS1h2OHFZRjJJTmZRNnFpMmFi?=
- =?utf-8?B?a2o4Q3E0L1gxNkkyQy9BaDhXWWdBNFgyNU1XNFZmaWpiTU4yVjJOb2R6RTB3?=
- =?utf-8?B?Nk1vSlFybVNQVzBaWmZ2cndiM0tPSlBPVFViTUdEWk16RTdFMXgwbnpGdjJF?=
- =?utf-8?B?TVlRQ0gzb0R1WEJBWVRONlFWNEUrdnE4dTgzWlNjT3psN0pwVWV5OW95TXBS?=
- =?utf-8?B?dTZlT3dUcDU4QllEVWhWaW5sZ3Z4ekNEVVVUY2pySm80ZGxYbThQYk5XYVk4?=
- =?utf-8?B?cEowWXUrd2JNTnVsNHNXWUVBbk5WSjByYlZmS3ZMOC9ST21oY29McGRKbmRs?=
- =?utf-8?B?Rld2VWxZRWN1NXFsazVEcG9yMnNWdy94U0NqdzF5cldsL2xGS210WFZZM2J1?=
- =?utf-8?B?aEM0YVBrMWY3NEVjSHpjWHdZMDRjZVgyZ21hQ1AzOSs3MjUzR0lxR3FxeVZM?=
- =?utf-8?B?azE2MUIycjJ6L2tlVmFaNTZ2VUhjWkN0YU45VnErNzlJWEc2YWwwZ3BkMXpQ?=
- =?utf-8?B?Z1dOeGkzY3UxaHlQQkR1RUxRYThFOVdBSlhFSytSVXJTazVjdTJQZitzc3du?=
- =?utf-8?B?YzFtbGRQd09ySnBsRUE5eldUbVc4MkZWbVpISDJlL2NCQ1pwL200K3doWXdU?=
- =?utf-8?B?dG5jWEh5STRnTGJLK2xiRXExbnVRTHVQNm5CQVExbXo3cVlzOFVwRVpDbk5h?=
- =?utf-8?B?d3lOaWlCYWdtWnJtNTRlN2szRzNwcHVFZDNqTVV2bVFPaFFpU3NSQnBFemhB?=
- =?utf-8?B?SHo5WnJLZmYyK2dHaHRBTHFPM0FKRjhxWUd1blhNQ1UzemVvd1l6ZGVOZHRM?=
- =?utf-8?B?bnF3bGw0WEUzRDBqZEh2ZGJTbWxBdU8xVXcvUDJtY1hoY3M3VEZhZC9QUm9J?=
- =?utf-8?B?Wk9SbEZkb21TOFpPMmZPbThVSW1nOGZOUCs5d09XSXhaanpnT0lBdnhHd1Zy?=
- =?utf-8?B?VXpKb25jc0RKSktxRUZtRXZqZjRIYXlSK3o4ZVBXL3ZNT3ltMklucHVZaEZE?=
- =?utf-8?B?aXNFUWppK2tkbjNmOWpGeVlwdHJRYkpYdVNuYTdidGpKVTcvbVVpZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 96428ca6-e110-432f-b473-08df59fd5252
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB740486.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:14:25.4106
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pzpxfxxLd5phy78QsTW9qMPEzYaMDii94d+wp40wGZpLCHVPkYl6DmJq/LKuCelE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7020
 
-Hi,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On 12/14/2026 8:22 PM, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->   - How the issue was discovered, e.g. hit in production, hit during
->     development, syzbot report, manual code inspection, LLM or static
->     analysis tool scan.
->
->   - Whether the issue was actually triggered, or is only theoretical
->     (e.g. found by LLM and not proven at runtime). If it was triggered
->     please include the symptoms, like the stack trace or kernel messages.
->
->   - What hardware the change was tested on. For driver fixes please
->     mention the device (and if relevant firmware version) used for
->     testing, or say that the change was not tested on real hardware.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-  The issue was found during hardware testing of the AXI MCDMA series:
-https://lore.kernel.org/lkml/20260818174151.1608971-4-srinivas.neeli@amd.com/ 
+Low priority / nit picks for your consideration:
 
+- [Low] igb: igb_rpm_retry_task() can wake an already runtime-suspended
+  device
 
-   It was triggered at runtime when the AXI4-Stream status/control
-   interface was disabled. In that configuration, the RX APP words are not
-   populated, so the RX frame length derived from app[4] was invalid.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but igc (the
+  driver derived from igb) has the same runtime-suspend/RTNL ABBA…
 
-   Tested on ZCU102 with AXI Ethernet using AXI DMA, and with the TSN
-   design using AXI MCDMA.
+--
 
-   Thanks,
-   Srinivas Neeli
+igb: don't wait for RTNL when runtime suspending
 
+When runtime suspending, __igb_shutdown() now uses rtnl_trylock() instead
+of rtnl_lock(). If RTNL is already held, it returns -EBUSY and schedules
+a work item that resumes and releases the device so a new suspend is
+attempted. This avoids a deadlock between an RTNL holder waiting for an
+in-progress suspend and the suspend waiting for RTNL.
 
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 131df3e09ba14..2fb9615d3bab3 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+
+[ ... ]
+
+> @@ -9500,7 +9503,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+>  	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+>  	bool wake;
+>  
+> -	rtnl_lock();
+> +	/* The PM core marks the device as suspending before a runtime
+> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+> +	 * Only try to take it: -EBUSY keeps the device active, and
+> +	 * igb_rpm_retry_task() schedules a new suspend.
+> +	 */
+> +	if (!runtime) {
+> +		rtnl_lock();
+> +	} else if (!rtnl_trylock()) {
+> +		schedule_work(&adapter->rpm_retry_task);
+> +		return -EBUSY;
+> +	}
+
+[Severity: Low]
+Can igb_rpm_retry_task() end up waking a device that has already been
+runtime suspended again?
+
+When rtnl_trylock() fails, __igb_shutdown() queues rpm_retry_task with
+schedule_work() and returns -EBUSY, and rpm_suspend() puts the device
+back to RPM_ACTIVE. If the RTNL holder is one of the paths that took a
+runtime PM reference (ethtool, igb_open(), igb_close()), its
+pm_runtime_put() runs igb_runtime_idle(). That arms a new suspend
+via pm_schedule_suspend() 5 seconds later. The new suspend runs from
+pm_wq, independently of the system workqueue the retry was queued on.
+
+If the retry work is delayed past that point, the second suspend can
+already be in RPM_SUSPENDING or RPM_SUSPENDED by the time
+igb_rpm_retry_task() runs. pm_runtime_get_sync() then waits for the
+suspend to complete and calls igb_runtime_resume() ->
+__igb_resume(dev, true). That brings the PCI device back to D0,
+reallocates the interrupt scheme and rings and resets the hardware,
+only for pm_runtime_put() to schedule yet another suspend. The resume
+also runs without RTNL, so it reopens the existing RTNL-less
+__igb_resume() window for no reason.
+
+The timing is unlikely, and the end result is only a spurious
+wake/suspend cycle. Still, the retry seems to only need to kick the
+idle check while the device is still active. Would something like
+pm_runtime_barrier() followed by pm_request_idle() work here?
+pm_request_idle() only queues an idle request when the device is
+RPM_ACTIVE, so it would never resume an already suspended device.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does igc have the same
+runtime suspend vs RTNL deadlock? Nothing in this series touches
+drivers/net/ethernet/intel/igc/.
+
+igc_runtime_suspend() calls __igc_shutdown(pdev, NULL, 1), which takes
+RTNL unconditionally while the PM core has the device marked
+RPM_SUSPENDING:
+
+drivers/net/ethernet/intel/igc/igc_main.c:__igc_shutdown() {
+    ...
+	rtnl_lock();
+	netif_device_detach(netdev);
+    ...
+}
+
+Meanwhile, RTNL holders can resume the device synchronously. One example
+is dev_ethtool()->__dev_ethtool():
+
+	if (dev->dev.parent)
+		pm_runtime_get_sync(dev->dev.parent);
+
+Another is __igc_open() with resuming == false:
+
+	if (!resuming)
+		pm_runtime_get_sync(&pdev->dev);
+
+__igc_close() does the same when suspending is false, and
+ethnl_ops_begin() follows the same pattern for ethtool netlink.
+
+Because the status is RPM_SUSPENDING, rpm_resume() waits for the suspend
+to finish, and igc_runtime_suspend() waits for RTNL. Wouldn't both
+threads hang with RTNL held, as in igb before this patch?
+
+The suspend is scheduled via pm_schedule_suspend() from
+igc_runtime_idle() and from the watchdog when the link is down and
+runtime PM is enabled. Local users can issue the ethtool queries.
+
+igc already has the matching resume-side handling, since __igc_resume()
+only takes RTNL when !rpm. That suggests igc shares this history with igb.
+
+Should igc get the same rtnl_trylock() handling? If not, could the commit
+message say whether igc is affected?
+
+>  	netif_device_detach(netdev);
+>  
+>  	if (netif_running(netdev))
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
