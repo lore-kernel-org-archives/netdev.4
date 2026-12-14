@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272805;
-	b=5DvwLmM6nd4h/u1gKQ+hq3KyafJmBDfc4jn74HxZFwvcEDyir4HkFpdV4OhXQE0R5UXY
-	 SkCp8kmVZgG+Pstk76+okiVjsNwMBmebde8MwqpP5LZMUb1nSgKMnOZdOjVSOeOFrvXTj
-	 sIzu2Lwr09cmnrAeDrRcEmKoYJuoy42exKvTxzNW2T5FPg1pqTlDe4TOg0jpzk3VgGIQe
-	 pyQjkLD0qEM45YrmlHG0CfnWN3ZbrkL5nTHSENEpk4S0KrU1RQX5jkKh7X8chqLGEEXxG
-	 8FuiC4ymjMbu0OTLxiHtlIpBaCVJtj9ax2mTX2CwEH0v+KNPDVue8vIWj9zsCJLH/2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272805;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
-	b=BEi+//xfF/qMa30pJkHB0lX43iz6yFl336bmLrKvtVqKERy9JUPn1+93QBQpBsu5KfEK
-	 TAdevduU+v0877K6gqh/RqJO9kAQ3GzWJK/PFay6o5Tn8al8aodBg5u7YcAARQGPBihQ7
-	 i/GC0OtWuyTDTclaFLYVZZMOpgNStrpVeLmePBX7AjW9cBLBPCZaIN/24VCA3JXzKi9Ep
-	 /pqNc7GFDz9NZzx9he/pq4jwQO0ZCwRgMceNOfH3pE0r3g1mj//fuhjQJtp6e3eK/ioJy
-	 xHcsbxgq36v9WGEt85ipFWvnbyJ6LA1K5R5KKSE/DfivseriIi+L4P5La0g8D+RHTcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KRHSZZxY;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797273919;
+	b=OSD8OXRJaRSEV22NjydE/plpG9iiKJVaGUIooWEmbQzOqEDmHXHZ7lG7cZAEqWC9umQ+
+	 5iTee8LCRdyG4B3J0sfmRR9oJxqDwGjnKqmKZlA3JsBKn+wQz5+505McFtG/Ux3g9PPE7
+	 CQCDnDIUizDIOBwC/kCvKdO6fpR5SWRGoZj5juB+4kJAloCgzMDzUIXJIl2w0TQF5fvge
+	 h1mjuxnqZLBN7uHKytoH7/lmSJuLeGy0BD6v+g6Z1XK2D7w/NsbrWq+K+ldrdAb4jOmTF
+	 sfQsAdqlJR1/OWPtJg6545uC/fepN1aLwAhQb8Xvuex1D8aXtVUVJAwV7gOA6T37Qqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273919;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wznwvgq0BINKOaE6aWwPBkF3zsNkgxC2sVbr/vOvjz0=;
+	b=c6wAgEL1enQ3m0WEH5T5RvlyZpKz411rgyHbRJ+XF/292IDJWz9FayjqjZtDFQcpzoaK
+	 nhGZ0vf47EyQYduFv+FjAPRP12Xh7FxL8s/3zn6rhjKDy3IqBVaW6VCFcsefVvL6AJg6L
+	 FRDvhuLJ6tC+5CRoRt1U5HDT0H1SBrDWfNj66+Bne1VAMgFNBVO5K6jjdo/vC8r8mwM70
+	 HmXy0j0wYVK+YFpq1D7YT7Wgcjhmlb1H1b9rXNtLu6/e2dCMHRrRWl4f1BEeaiUx+PF5f
+	 9J7zX/WHN3zchhAUz0pI+LN+FwPlzjgvi0dywqXGHAMalPKPZANr4LvRANd0W0bdevA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJdpLG3m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A50D606A31D;
+	Mon, 14 Dec 2026 18:45:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJdpLG3m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797273918;
+	b=hRS9yRDH1Evltn0b9tUKDwsgP2ku2vxp1VFkLHzr/iM0kAB7Uhk3eOZ6qXg0XGUoALem
+	 jCReHuuNftgV9XAF912Vun2+ZuDz0upAl+2CCj1PsPVcURdU6zH2H1Ge1Kvow9w6445tr
+	 mSwEbwe8Zk7k+FWyCGbcPApnxSYe5QUEz6Q6QF4skSKc5WI63TpS5Jvop5SBho+9eFzta
+	 +783pNk+AFjKaw0xnwkSh0XHsn+HpfbhSkt62mIylPznWr3YVJsfzpgIs7Q2eXfEqVVwC
+	 MZ+W8tVOO/YVQPocQeY4RsCmEmONbvzA621wFKPwR8Sh9zM6KRJNqpAk/sjywEBVJiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797273918;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wznwvgq0BINKOaE6aWwPBkF3zsNkgxC2sVbr/vOvjz0=;
+	b=GOo86Luv+hAx6D8hYi9J790hXkUpdclBRDRDYYQrH9yZhjB/DzknxPRPh2rmPVFLnSlc
+	 /FHBsCvfMMHhLc26DUboRtCDRJ1F0s4QlbRx/Qo/pDCzyA20whfqY1Ld26Ga/Su899poS
+	 wZAKnP8Ti4glNGwTX6CO0/cD+IZGOHM5jwLxzR7S5g9KpJ288DS+VZezBpmyrrrkXUZjS
+	 E1OVXjh0hLGNkL2x3Kpn6SGpQw5BTCgrLxhnZGxTPgY3H9hCZo4ZhBZMT3cKXz/rBtF9N
+	 UeM2+F7w3lnpshiGh/wJUhn0ohT8qyTS1FlEwtw2l88TpbEWi7qQjwN7a7cAlZH6brA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12CD606A324
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:26:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F12CD606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KRHSZZxY
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso1772859a91.2
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:26:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272804; x=1797877604;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
-        b=oabeqS146fPcJQE+ZbXP7mNLrm2viOa8RRW6/ZX8J2heBSbqaEL+E+M5cwvSxdLk/C
-         iCGGf1myGD3Sdnuwmnrch/AjMWT2qhLqU0DTiG6n01RzqGyowFOjtcs+HZfG0OeMk9+8
-         qJSnKHt0wojvb3Hjg3o6CjkDUT+UXVn2xRmQv0HcL3ECVpSO3apHYbMD7YNi217EsVjL
-         WylAjYCLTBnZD+GfGjqSOyWJlh1sJx+4t1OffcFB1B8auXqWlTPtCmHVXb+Zwkdm3JOM
-         eYCTPZ7YVwStDCSmalqG+hvB8qTUsQxtrH18JZ6kZfLV326ADmMoa1fZjTZK2OWke48q
-         28RA==
-X-Gm-Message-State: AB4q+uGyKR2/VeUaKvrE/xKi5orFBMOsSbtPXyGoQcu7Ve6JVe42RAQR
-	A2bBwVcHTUJEBFJ4Q1Mwp8VtoIJkH8cmampiD+VfrImhCVqUMt28gKfUTbW/Iz+hBIoZQuIXRMm
-	Hnn3aHDZo4oMjoRL7Bgfz2uwA85noh58MIlYu7Q/iv4/voMPYVzPI56SjSPfYC1kbsSgUVjFw6/
-	RabcumsBVOSOvOTeAgrE2FXtc8b90N0aitY/CcPYLoUc49mRondLyHIL55ZTxfzIjjBPZnM3bHE
-	xGNP4xeb5n4qHho
-X-Gm-Gg: AZFdTZelO9CTdu7UaQyCK2OqwwAkCrAG4sYbDy9zUD0Df6raRZUF6uxCPWE+lWkc5t/
-	iUv+8QwjVFTj5dfoFCZMlyQq/xZ3MIXpGD0pgpLYMgfHH/2URsyo1Kdzwc26mfDXjAkMeD+X6dR
-	QsF11k9OjR1gPM1e5delyDlwq13PHQIU8s9kdaFLK1/O0L0ZAesMxQVlTwtFuTMBc62AZaAfl0D
-	Xh2xBmp34Fbt0StObq24YoNH6wiNrpukOjxlHsX7ap03J34yylWd96rn3UVhw1Mm57PQ0s6R7qK
-	HORXRiG1ZyEhBYCUKFQdJKx8+3Xkpot817cmPEq1g1nZQtxr7Bcmtdpfo+tKgaWaMjUvBlp8PwZ
-	t4Ib+Zu1GuPJ+gZCTIUToYJcEHPUNQX2DaAj+0tYTWsmKg7DfcX7Tc01RiJLu52r561csm35Zg/
-	tlL5kf2H+hgdosrqFqtlgBZRcy7m6Tf0KtPZxzMg==
-X-Received: by 2002:a17:90b:390b:b0:3b0:9941:8d42 with SMTP id 98e67ed59e1d1-3b8ea024c93mr5002420a91.33.1797272804193;
-        Mon, 14 Dec 2026 10:26:44 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b92b5a047fsm279886a91.1.2026.12.14.10.26.43
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:26:44 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso2248491a91.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:26:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797272802; x=1797877602; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VzfKLjqfaTaJZvg1NOWHoRCT7oR3PBbT4fJqc0xpyoU=;
-        b=KRHSZZxYMkt+ALsIm3oavSWb1YiizIQXJAofcRgI8eLsJUtlAChNjCivj4xwsSRnBI
-         6SjJ9EQ3HjEEvMLQipCpzer+zMEQrJDY/IjRkSEbYu2O26/Z/P8ZVvt+7B0bb9wDb0wX
-         qaxYpB15+ndpWl2GKT++Jlz1xIi97P+x2POzs=
-X-Received: by 2002:a17:90b:2d82:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3b8ea00fa2bmr5225289a91.14.1797272802513;
-        Mon, 14 Dec 2026 10:26:42 -0800 (PST)
-X-Received: by 2002:a17:90b:2d82:b0:3b8:bc19:ba83 with SMTP id 98e67ed59e1d1-3b8ea00fa2bmr5225268a91.14.1797272801957;
-        Mon, 14 Dec 2026 10:26:41 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b55a5f7sm1203720a91.2.2026.12.14.10.26.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:26:41 -0800 (PST)
-Message-ID: <dd43051f-cd70-44cf-bd30-b63fe1be48fa@broadcom.com>
-Date: Mon, 14 Dec 2026 10:26:39 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 431301F01565;
+	Mon, 14 Dec 2026 18:45:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273918;
+	bh=wznwvgq0BINKOaE6aWwPBkF3zsNkgxC2sVbr/vOvjz0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EJdpLG3meio9S0AOKi/r5BHG9mxITX3ZPvPyGfDvgXGF4wtYMTXPvA+S6VGN5jje7
+	 vE6x7o/fVIM1mfY0nK/aVJ7rmbqEN6hGOjMtNPYqKXoH0ZKirWSAFeMrVjjWu92lvz
+	 CVVCXph+z1HoKr83sKin4nWkX+9woeM7EoPmL67ngsQ/RjahuZXYSYEGRMcl2dQviF
+	 92z9KoUcGgBhw58n/rVDzKX2sbRvdvVlwMFytcYyvFIjrZrcHEKynA0cekWjCZtgeS
+	 HN3AYvTEzWG5+rKq765eUrp5n7g2QsYv21rUTXamnF2o7bv7H4pKcmblDOhCMPsUh8
+	 qdE5hUOp7oM8Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C93AB53CD0;
+	Mon, 14 Dec 2026 18:45:17 +0000 (UTC)
+From: Tobias Wiesing via B4 Relay <devnull+tobias.hueske.digital@kernel.org>
+Date: Mon, 14 Dec 2026 19:45:14 +0100
+Subject: [PATCH net 1/2] tcp: record the TSval of ACKs sent by a request
+ socket
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,107 +83,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net: dsa: b53: add LED support for BCM53125
-To: Joseph Telaak <joseph@telaak.dev>, Jonas Gorski <jonas.gorski@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Lee Jones <lee@kernel.org>, linux-leds@vger.kernel.org
-References: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-tsecr-reqsk-ack-v1-1-de83533e284d@hueske.digital>
+References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
+In-Reply-To: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
+To: Eric Dumazet <edumazet@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, stable@vger.kernel.org, 
+ Tobias Wiesing <tobias@hueske.digital>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797273916; l=4471;
+ i=tobias@hueske.digital; s=20261214; h=from:subject:message-id;
+ bh=ZEjtQFL30I3nFIQJNj3f5ffItEm2fcpDEg1X97sv7zs=;
+ b=bXwU/7wrNsMqTCoJI+VcfaJcQo0sqvKuPrF6g3HPEdAq14+LiDq5L5yVJdxo4je0JRkAPcTPn
+ 8GDuHUrmKUFCC4YchXrlhXz9PoCLUDumJVFBoljHUftvHXMRWmgRXlX
+X-Developer-Key: i=tobias@hueske.digital; a=ed25519;
+ pk=lB2Y4ypQoRXtPVaWuTqeApFTGBeNRUtOBOkAd6ysrGE=
+X-Endpoint-Received: by B4 Relay for tobias@hueske.digital/20261214 with
+ auth_id=1877
+X-Original-From: Tobias Wiesing <tobias@hueske.digital>
+Reply-To: tobias@hueske.digital
+Content-Transfer-Encoding: 7bit
 
-On 12/13/26 13:55, Joseph Telaak wrote:
-> The BCM53125 drives its port LEDs from one controller in the control
-> page: two 16-bit function words (0x10, 0x12), a per-port map choosing one
-> of them (0x14), an enable map (0x16) and two mode maps (0x18, 0x1a) that
-> put a port's LEDs off, on, blinking or under control of the functions. A
-> port shifts out the functions set in its word, highest bit first, so LED
-> n of a port shows the n-th highest function, up to four LEDs per port.
-> b53 leaves all of this at its strap defaults.
-> 
-> Register the LEDs under a user port's "leds" node as LED class devices
-> the netdev trigger can offload: link, activity, link and activity, full
-> duplex, and link or link and activity at given speeds. A request is
-> supported only if the port's LED order can show it and a word can hold
-> the port's new word: one that already does, else one no other port uses,
-> else one only ports without LED nodes use, which then show the new
-> functions too. A word another port with LED nodes uses is never
-> rewritten. Only chips flagged as having this controller register LEDs,
-> today the BCM53125.
-> 
-> The mode maps act per port, so one LED cannot be switched on, off or
-> made to blink alone: there are no brightness or blink operations,
-> default-state is not applied, and an LED keeps its hardware function
-> when its trigger is removed.
-> 
-> Tested on a BCM53125 with two user ports' LEDs offloaded to the netdev
-> trigger (link; link and activity).
-> 
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-> ---
+From: Tobias Wiesing <tobias@hueske.digital>
 
-Woohoo excellent, here is some feedback:
+Since commit 3ba075278c11 ("tcp: be less liberal in TSEcr received
+while in SYN_RECV state"), tcp_check_req() drops a segment whose TSecr
+is not between snt_tsval_first and snt_tsval_last, the TSvals of the
+SYNACKs sent. A request socket also sends ACKs: for an out-of-window or
+PAWS-rejected segment, and as the challenge ACK on such a drop. These
+carry the current TSval, which is not recorded. A peer that echoes it
+is then dropped (TcpExtTSEcrRejected) until it retransmits with an
+older TSecr after the next SYNACK.
 
-   Issues found
-   - Offload depends on the order LEDs are configured (medium). 
-b53_led_plan() treats the strap-default functions in a port's other LED 
-slots as constraints.
-     - With the datasheet default 0x2C04 for function word 1, a port 
-with two LEDs fails with -EOPNOTSUPP if LED 0 is set to link and 
-activity before LED 1 is set to
-       link. Setting LED 1 first, then LED 0, works.
-     - The LED has no brightness ops, so the netdev trigger write 
-returns -EOPNOTSUPP as well.
-     - The author's test covers only one LED per port, so this path 
-looks untested.
-   - LEDs without a DT node can go dark (low). The planned word keeps 
-only the first num_leds functions, and it is rewritten whenever the word 
-doesn't already show the
-     requested function.
-     - A port that lists only reg 0 loses the functions behind its LEDs 
-1 to 3.
-     - The commit message only mentions the effect on other ports that 
-share the word.
+Without TCP_DEFER_ACCEPT the request rarely outlives the third ACK, and
+the next SYNACK retransmit follows soon. With it, the bare third ACK is
+dropped, the request stays in SYN_RECV and no SYNACK is retransmitted
+before the defer period ends. A client that sends a keepalive probe on
+the idle connection gets such an ACK, and its first request is not
+taken before its first retransmit after that SYNACK, which comes 31 s
+after the connect for TCP_DEFER_ACCEPT of 30 s, Apache's default on
+Linux.
+
+A listener with TCP_DEFER_ACCEPT of 30 s, a client with SO_KEEPALIVE
+and TCP_KEEPIDLE of 2 s that sends its request after 4 s idle, on
+7.4-rc7:
+
+  before: request read after 52.75 s, TcpExtTSEcrRejected +9
+  after:  request read after  0.02 s, TcpExtTSEcrRejected +0
+
+Record the TSval of these ACKs in snt_tsval_last. The accepted range
+stays between the first SYNACK and now, which SYNACK retransmits reach
+as well. A reqsk ACK that races a SYNACK retransmit may store the older
+of two TSvals; the echo of the newer one is then dropped once, as with
+two racing SYNACKs today.
+
+Fixes: 3ba075278c11 ("tcp: be less liberal in TSEcr received while in SYN_RECV state")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tobias Wiesing <tobias@hueske.digital>
+---
+ net/ipv4/tcp_ipv4.c | 9 ++++++++-
+ net/ipv6/tcp_ipv6.c | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index c817120aa14..5367d9dc34c 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1087,6 +1087,7 @@ static void tcp_v4_timewait_ack(struct sock *sk, struct sk_buff *skb,
+ static void tcp_v4_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 				  struct request_sock *req)
+ {
++	u32 tsval = tcp_rsk_tsval(tcp_rsk(req));
+ 	struct tcp_key key = {};
+ 
+ 	/* sk->sk_state == TCP_LISTEN -> for regular TCP_SYN_RECV
+@@ -1148,11 +1149,17 @@ static void tcp_v4_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 			key.type = TCP_KEY_MD5;
+ 	}
+ 
++	/* tcp_check_req() accepts a TSecr between the first and the last TSval
++	 * the request socket sent: record the one of this ACK.
++	 */
++	if (inet_rsk(req)->tstamp_ok)
++		WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
++
+ 	/* Cleaning ECN bits of TW ACKs of oow data or is paws_reject */
+ 	tcp_v4_send_ack(sk, skb, seq,
+ 			tcp_rsk(req)->rcv_nxt,
+ 			tcp_synack_window(req) >> inet_rsk(req)->rcv_wscale,
+-			tcp_rsk_tsval(tcp_rsk(req)),
++			tsval,
+ 			req->ts_recent,
+ 			0, &key,
+ 			inet_rsk(req)->no_srccheck ? IP_REPLY_ARG_NOSRCCHECK : 0,
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 4ffb91952f6..fb13f404ecd 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1221,6 +1221,7 @@ static void tcp_v6_timewait_ack(struct sock *sk, struct sk_buff *skb,
+ static void tcp_v6_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 				  struct request_sock *req)
+ {
++	u32 tsval = tcp_rsk_tsval(tcp_rsk(req));
+ 	struct tcp_key key = {};
+ 
+ #ifdef CONFIG_TCP_AO
+@@ -1277,6 +1278,12 @@ static void tcp_v6_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ #endif
+ 	}
+ 
++	/* tcp_check_req() accepts a TSecr between the first and the last TSval
++	 * the request socket sent: record the one of this ACK.
++	 */
++	if (inet_rsk(req)->tstamp_ok)
++		WRITE_ONCE(tcp_rsk(req)->snt_tsval_last, tsval);
++
+ 	/* sk->sk_state == TCP_LISTEN -> for regular TCP_SYN_RECV
+ 	 * sk->sk_state == TCP_SYN_RECV -> for Fast Open.
+ 	 */
+@@ -1284,7 +1291,7 @@ static void tcp_v6_reqsk_send_ack(const struct sock *sk, struct sk_buff *skb,
+ 			tcp_rsk(req)->snt_isn + 1 : tcp_sk(sk)->snd_nxt,
+ 			tcp_rsk(req)->rcv_nxt,
+ 			tcp_synack_window(req) >> inet_rsk(req)->rcv_wscale,
+-			tcp_rsk_tsval(tcp_rsk(req)),
++			tsval,
+ 			req->ts_recent, sk->sk_bound_dev_if,
+ 			&key, ipv6_get_dsfield(ipv6_hdr(skb)) & ~INET_ECN_MASK,
+ 			0,
 
 -- 
-Florian
+Git-157)
+
+
