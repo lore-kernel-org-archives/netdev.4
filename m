@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277101;
-	b=u0pquW9FFa3qV+sp5f74TGCLT3lOlRCjDV/B2MLCLJgC/Pxi7rt3vqE0B67AF+ibZe0E
-	 FsdardV+pNWHk/KLq6tsguqz+xDJ7A+F2QleoUVlRZ96tH7yF0B5mM+zTivdr3eOyRPod
-	 QsP3TPGSazbQcd8YCJKz+TPTRmjfkZIsDymp6QBpAZm6U9jgLFcrWrPu0WbOh+U6O6/tM
-	 Ms6tdnY5+sKoGSlg4SYb503h6FFARM6a17RHv0M4vn+xk1EaXYArvoZpahkOAhGOdimJN
-	 u0s4xL5UnQna8jGUAyNND4Uu7YfjGPHHvCP72zq/aIlubm1kh2VYabWkNnKN2XnYVRw==
+	t=1797277108;
+	b=MClFpA5MBf0OHUS2ltX5sLoVyT/6ws+bmdKAmFg9xqiVaWpjz1BWvo/cLA2xgNHfmmY5
+	 zxyCXW2MIU0onis18ORumiXHBUKdEvMlpEsbMDeYVkF6/VZDD/Hwds08Pdoj2UJDIsIt7
+	 pAhk2OxlWPnCao6ZZ9+eCP+ncimKffxcK1PR2AYJYjrPNJTcqpmIOCmf1sPdDTEN2iM+J
+	 hNosNzl938pG7EJkrFTH2G/jD6L7rHnNjSjbOgbRiOVFEtlZ7DNaBbL+8S8L7wIZb2Zdu
+	 CkahtzffKtot8iK0aEJY7sd1qXL+onuzjY5HGbp//tMf/+Wz3Bv/CWv4TYLfHOvwLxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277108;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Q7bc8orrI6ZSY2cJYHfJ9eBlXh4svn5Bbrht7vSmp10=;
-	b=l6a40tc1BjzOBTSUlGACLlWCOLqZJbGifMqfb4LwZpWgxVJ1jvAyBBomqhV7KPf5jPhJ
-	 6PjRbTunr0mPn1aREczVV0Z/8OeOiBjsY1VAIAxKL3v6dbmovKCWohjRp8JhD9+XbnLN4
-	 LDryNWryEZHrt6z+7tTIWeGDzghqIW/EE5B2miFxaafr4x0z7zAcfJv8leatjFBFsjjBU
-	 O69pf6xdi5cWL84Y/J8TUSJykgPm25vOTRXG375pkbVDNn6M1mX9X35B6oazPBCNA4xCD
-	 6MJ5ROh4grpbczZedT8mZ6v5KldYBVYzYxrifuHwjC15MqXH2AzkQA4nfpVFngiPZbw==
+	bh=L7yc4SIK7GdQ9ooqHAbFvaMfPDNXTgOI9N6x64pmOMo=;
+	b=c+73SFKGO9w0xyifsv9YwHDr+KHVxCJiaH6gvVcxTnF6wyL7T+MPHeeKcTHvHZMN9VVU
+	 F6+6YvyI+RjsW0KvfYvFSi6rIvbwUEh7lHmXpP+/c2VKOCTTnkfz2j4/8kBD9LrlWhokR
+	 NXNrTcYjX+z8TkhB0rgZOkYYMkC1XoLUZl2l4Q5wBCv2LL1RQF2g8xsrMzn7wQWSDnbDM
+	 BZN4NmsmrxpLm7QcnnsuNi5KK8fNWc5+j34Sbymxo4mCCEOawbwgL2/WfM5CYFv6S22s2
+	 TFXBIDZWjL2Da5XLmPaqlKaoNkAKnFdbC4A2rHqzXuC8cdiMSy65df+4QRe+l2tsR2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ncLczyBP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="qPrU/FnD";
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=EKhR67hP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="4A4Dj7/M";
 	arc=none smtp.remote-ip=103.168.172.142
 Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A11360A2603
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 19:38:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A11360A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAEF460A2634
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 19:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAEF460A2634
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ncLczyBP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qPrU/FnD
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=EKhR67hP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=4A4Dj7/M
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 598C01380369
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:38:20 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id 251B91380343
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:38:26 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:38:20 -0500
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 14:38:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277100;
-	 x=1797280700; bh=Q7bc8orrI6ZSY2cJYHfJ9eBlXh4svn5Bbrht7vSmp10=; b=
-	ncLczyBPzLN/eG8hFU7tSK8lhOz2sWWMikcUzvsS6Y/lagRUAU6U/lxI/e7oE2hz
-	YGjWcwhQI3sq2NyPqok2hAqqDOWaWy4vX6wIiZtrTsoReT8/y2OPuoJ1i8o5zWxJ
-	5nN2Cso8MXv1fbd/sPWkWP1Tgfta3YgWH5z/slayOD2f4C3dLV/PXL8gaTHKtf1K
-	Wm1ufVU4oALLBF+qR03smeC3rIkvjJYV0pPTbo7nywSgh83ZNJI/kLzNIWo0Cmds
-	BuOLcaQMjoDxS1/FCeLmeP8sMVV9vSHMiGCT7+TWoQelAiq6kRM0v/Ki9P3YfHoA
-	4IhcHBLSHclAdZWala/9Rg==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797277105;
+	 x=1797280705; bh=L7yc4SIK7GdQ9ooqHAbFvaMfPDNXTgOI9N6x64pmOMo=; b=
+	EKhR67hPry4WTzU7WWwwaeH/euFFB/Lfx2XjiORGxI6MXSXdWthDvd5ZvkxmnST9
+	OG/c3KbT6unGhw8qX2jYb5U22saSHNzrAGvdmC9mIAsQ7iO/8EEkuNvgkDQAzgqU
+	TesQfeaQ9OdSOCkZSiakZB/Zqceg8/JQiYmTThdEzm/kv+vzW8NB6dAu1KiwRcJG
+	ECzIJLAsMeHpAP+mhTZ0UDZnR2PNRAji+Js63Kw/T6R6DMLEwC/qwTkOU/UID8Oy
+	zJsvCsKWbKPBZInktn8TdS9w7kXkUB+AH2ePVo8amm2UEm4TmDW3Cx3fkDSlOTVb
+	lyfElWFPr9pyHc4r+SVB7A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277100; x=
-	1797280700; bh=Q7bc8orrI6ZSY2cJYHfJ9eBlXh4svn5Bbrht7vSmp10=; b=q
-	PrU/FnD2NBEBX8ggD24zOflgy6ePedPvVU5C5G5PE0jpLY7fiZ3w1K2IVl9XNPXa
-	Az5Wuuvz/mjY0IjDDmGmseWvxsE0WlSC2mqMho56G70pZf2SceL6aZkv09TvVtmJ
-	KPNU/OHdvGHEFTLT1xw2r9eQVI0bfRl9z76OmfG370aqCnmTiSDNNBQejR7pbSoE
-	YVE7hHcika7AhXuv0paSOZ6FH1hOnAeyrecUjJeisz9xH1sqkZLhb9xXPcPWCfT4
-	2BJYbOJFA14g7gRiozMaMGVHIJ5cWXJwsFGmuVEh7Q/ntPsKhXBL2yzmGNNx5MTT
-	V4hlxCw6CRovHrKarLgMw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797277105; x=
+	1797280705; bh=L7yc4SIK7GdQ9ooqHAbFvaMfPDNXTgOI9N6x64pmOMo=; b=4
+	A4Dj7/MWd7th5bafgFk1Q+6k5mJZaZBLQIZQsY2RiVymyODqMcaCgYFrKXzJcmmv
+	HeMEkOIKeE1dxKgi7uQUhbhmeNgWTW90Z6sPTOVTNcKi/PLwg1LJbYt6nL+1jFwJ
+	uILJjyof2JEj+0bwIdbUrSs03iogY7i+w6J/0BKz+hBV2oyo55lCw9Y52sF1uQMr
+	EpAffO0DtutaJZiGLVZHuIss3bGYwQwGdbnMXpJhq2x8oiNI/LV7W0AzX7LeTWD4
+	xOWHOA8iHCvI8cZhNoH+zMYVMbradAQGde9zktrx2V1KyT9t4k7mXaKWuV0pd4D9
+	slWGcXCUNajhJw7zVl6kA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797277100; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797277105; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:k6yS0daWVaNzXtQvWHJt1s2slES0oo7byrCgxDbMqBMoEUg
-	iUrxITV8hlb8E1FXBdL4ChSt9XNAkM8B/nAvUVrBN7pXR10t2ZMLXzkdbst6AIFk
-	1QNyup9o/tu+smuhUuGHQliBWd92kNFapK1mljGOFeyGtMn2dV5iN+0BomBmn4nC
-	tkdoVuKdi3+qnpBzQ7wSugtqyWv5uc2ogLmkv5izWciT8f2BiCVoScRZTbvCpeLr
-	B3I5JgLdYkzM5sZsl+E9EwsGuXakRyKSvgOM5yI9pHfAwFwL4Q9Z0/ET2lNRj35K
-	p2bwSxc0ATKubnO6wawpfhvxd12zIB0o7bVfjcg==;
+	s=fm1:rsa-sha256:hsI7Ly8b0kAZSz3b+GN9BuHw2XDva/KB2rnXjyWa9XlkA6O
+	hfcIDXrgJLvT9HiihEOeLGszmh1EIpPJFEl1xdX1iNulBo5IMcJtYqNTgdhTy89I
+	ynZjfMB/GmR4oKiJCN4EFfbMUMvSZsk6HwsYCp31Ecdr65ofjx7+1ipwOgargg88
+	AaqaImIxskfdkDnOOoZk28E8PSQ2n+sBgtVtF9MyQGknoRKwZ9YcgfHfJVI9V/MV
+	TwXU6v5g9t0vWYW81mD14CL4iGtjQ3x6t2B1E+5n44T1/kHRIr5CMHtGlFwt446H
+	jCh2uZ2sFOhsgAeCLATjeuno4VTgONHmyNMVhkg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jDgZamXBqDd+eKJTF7Xmq9bo1qigJ5geizBp51LnRGE=:XKbvCn8JfwI2afsJvgsh7v/4haqMywIjrsxdzlsv6ZY=;
-X-ME-Sender: <xms:rEUga3jO6xjIs4_QGn1tGbgkS7kT1aoBKVvj3DD3pqiAjzwSacoDFQ>
-    <xme:rEUga-2MFbrzU20Uicuuc2I1bOylVL3TOstZY5_0IJkw6I5Wni25XsmcfLQ4X2PrQ
-    MNyDFNImpc-BBJtjSFi8gvzSOWWd7YJlgdt2LBqvSNYgvrd-ysh4w_H>
-X-ME-Proxy-Cause: dmFkZTGrMBIRfDZvqYCmXu/yUKfi7S8IQLYwIiiVDeMg+Jc5BqoumWDJ4kYUS8X6JjcBmE
-    06aK9Q8Qwnouos8YkaC9j1DNHHca9i0j0aN/AtFD0qpTZ+vKsOZgcPZLeceGzNIkZVUTUj
-    VOb6f2o9zzAzsGiab281xHG8j3gyAmozlf/NsY5uurOcJldGI4fCbau4DDXaTSH+8TPtnR
-    P7lipqOoor4tA3YDjlyoSkHyb7TUAxVEM76mjNq/bFrdzOPA/Ki0KRXnF9fnQW3rQOJDM2
-    JpVslNf2PZsYl2QvkJ1YmB/AU8xTeXKigw65TtPLLi4Jnm0xjsklb/zv5LvpUI9KKkEIod
-    +DIp3qv7e2lVSmdfDvviip8IqGuqp695q3x9CLI2Rdv8zfXnuPqYVTDx1xQDTSMJ40C4Zs
-    jaA05KXhkyLqjwW9PcgHgbR4O50hcwPE6MY8cGQf7gCHd+ekb0YJe3q+Ds5BQHk7DDPHit
-    6y+27a2hpHnQa08IqMm0fczbiwleEmToqOVSZZqhSZaaVpuNyFtG7QAOwpFQWojtdIBYJf
-    M90Nutd9GkfP4D9609WHNdk3l8B5FNTEyzaqnFmA0pNzuJ31S6xhqIGVTEapS8cQuvkFQB
-    JqtqMSFoAki0JEmvj3G3r495d0a0gBWQgJpEBPpDXjGO5guZKmtcrDChtP4A
-X-ME-Proxy: <xmx:rEUga2FSqV7ZrZvxlnrvI5SUEJIblE7jCmtk8iSQHkBm2tH-CGlbHw>
-    <xmx:rEUga8pu-kf-v9ih-MZKoSPgChdxJd_uVCMjHNxsiJ8RX4zsxhwkXQ>
-    <xmx:rEUga8OfMFBlVCNnHbg3RFb4zXkSj51tYTkGiX-Is6syRo1EZqXm3Q>
-    <xmx:rEUga8oajhOjnRIs0J1F0c1QNqUTS4nzQ6Nrs6V7FqAaIqwY9qFh1A>
-    <xmx:rEUga5tand3oqczHpjT9Yi3zije7Cm5WEPAb9arvpfj279ZhEPbgwMD8>
+Message-Instance: m=1; h=sha256:cNNG5Pd+jwvixbAeLE/mMIANZud2WFDA/PE1UM/UxLQ=:p2ihIyGN+qHcWUhvN7cVFSmXpxleGObS+wjFLzTemA0=;
+X-ME-Sender: <xms:sUUga419m4AoRWEabxvLcH1ruCUy-X8EEuiUE6umQcsHXzKAeiHLBA>
+    <xme:sUUga972i1TwgBAvgeANQUdwWY1wt26wZMs8CdnQU_K_QHzp0Te0DoKvqqxcqlHXg
+    mrn_R4jFxIhqRRr0X7hAnpSUxHHCYc60eChnww5XQ_VlS-1eZnM9KqU>
+X-ME-Proxy-Cause: dmFkZTGd2Om1hDZgGRG4pKS75JQxEu6irOOEX+SfmNUcrVsyTDMmW7Lzu6k8u7C53jDWgh
+    8x+R7OeH91UyE3g41f4qVDs0pVF03h9arolLd2HuwWWA7epOixosS+sIq6EWQo0Jae0z9W
+    x8gXVcXClFFwJpBfEL9wgBuHdJWrk08eAip3zpQSVThqkAlUyWr23zmkrETAWlY/3gZ+hG
+    nuXliPj6XJpQMA9gw9gbMRrSzMUgOYhRIvm/4udi4RKAfWRI2LeCRrAxK4Q+hOPK1Idtv3
+    K4HynEuUXt/EsEiC1/D0zEMzpyPD3DhvYtuEs3BW43q/ywOGQ/HoRtXF1Ayx8+B+/jemeF
+    keQV37VC3aGCZQrxKy9gHKw1lf7X5bawK4Hdx9uuOJLZJh3+DxeDBwtzlE6Ti8MwqaqA+b
+    XF4htaMb61vSm4G3HQayJEg15W3YOkxiP+G9Vt4xDxW9Xtj7kgVsrwV1dI9oFW2Tqr9hPs
+    7zU4lNUBrvMTYayDHP6d1jNjEQqL+tNsYutfDyPIg4pB3jbvZF4hPF+lhMEL98sb4V0gWB
+    ZwtUmuI+BPol6jgkgohyWE0XOapFQU7M5MfJ2PyQAipir8rEzyruGDLJGE3k1Px9thpNCB
+    P/XOa2gl7OdZdE/dcKONHJqW/zKZ3OW8XVP8eDfoQ57GptfEtCKxKfg86R1Q
+X-ME-Proxy: <xmx:sUUga85vd783NKTIY2_9X9zf1WR93L_8zeVWNFGnr-LYO3-BNeHeGQ>
+    <xmx:sUUgazPkqFTyfbfhqydHo-fa_zpxNuIsIGjvENuFaQinkP4BWh6Ovg>
+    <xmx:sUUga3jzwL7l_ona-1BbK-TT6XJvNhB3aEB5C6zZjfNaPmfiNjfdFQ>
+    <xmx:sUUga9tcEvOsXRJcevhQhzPMzq06lLa0-T5xTnoXeyUi18x_0U2gKQ>
+    <xmx:sUUga8CtB6Y1dhQhQWHn1wKad0CIdI-SS9tKI4uVo2KDWrJP_yECTNkc>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 05317B60070; Mon, 14 Dec 2026 14:38:20 -0500 (EST)
+	id 5DC15B6006E; Mon, 14 Dec 2026 14:38:25 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -116,7 +116,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-ThreadId: AB-iJVyrODcZ
-Date: Mon, 14 Dec 2026 14:37:59 -0500
+Date: Mon, 14 Dec 2026 14:38:05 -0500
 From: "Josef Bacik" <josef@bacik.io>
 To: "Christian Brauner" <brauner@kernel.org>,
  "Alexander Viro" <viro@zeniv.linux.org.uk>
@@ -138,152 +138,299 @@ Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
  linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
  netdev@vger.kernel.org, io-uring@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Message-Id: <20261214-b4-ofd-seals-v1-8-568b92b95aa7@bacik.io>
+Message-Id: <20261214-b4-ofd-seals-v1-10-568b92b95aa7@bacik.io>
 In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
 References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-Subject: [PATCH RFC 08/13] net: add F_OFD_SEAL_ADDR
+Subject: [PATCH RFC 10/13] Documentation: describe the seals of open files
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-A task that gets a socket can use it to talk to somebody else.  It can bind
-or connect it, or pass an address to sendto().  That's also possible with a
-connected TCP socket, because connect() with AF_UNSPEC disconnects it.
-
-Add F_OFD_SEAL_ADDR, which makes bind(), connect(), listen() and sending to
-an address fail with EPERM.  So does shutdown() on a listening socket,
-because it would stop listening for everybody.
-
-The sockets that accept() returns get the seal too, otherwise they could be
-disconnected and connected to something else.
+Add a document about how to add seals, who can do that, and what each of
+them covers and doesn't cover.
 
 Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- fs/ofd_seals.c                 |  3 +++
- include/uapi/linux/ofd_seals.h |  2 ++
- net/socket.c                   | 38 ++++++++++++++++++++++++++++++++--
- 3 files changed, 41 insertions(+), 2 deletions(-)
+ Documentation/userspace-api/index.rst     |   1 +
+ Documentation/userspace-api/ofd-seals.rst | 260 ++++++++++++++++++++++
+ 2 files changed, 261 insertions(+)
+ create mode 100644 Documentation/userspace-api/ofd-seals.rst
 
-diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-index 28d7945d92ac0..25f1ffc125c3e 100644
---- a/fs/ofd_seals.c
-+++ b/fs/ofd_seals.c
-@@ -28,11 +28,14 @@
- 				 F_OFD_SEAL_SEAL)
- #define OFD_SEALS_DIR		(F_OFD_SEAL_FLAGS | F_OFD_SEAL_IOCTL | \
- 				 F_OFD_SEAL_SEAL | F_OFD_SEAL_BENEATH)
-+#define OFD_SEALS_SOCK		(OFD_SEALS_FILE | F_OFD_SEAL_ADDR)
+diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
+index a68b1bea57a85..2905861025606 100644
+--- a/Documentation/userspace-api/index.rst
++++ b/Documentation/userspace-api/index.rst
+@@ -21,6 +21,7 @@ System calls
+    ebpf/index
+    ioctl/index
+    mseal
++   ofd-seals
+    rseq
  
- static unsigned int ofd_seals_known(const struct file *file)
- {
- 	if (d_is_dir(file->f_path.dentry))
- 		return OFD_SEALS_DIR;
-+	if (S_ISSOCK(file_inode(file)->i_mode))
-+		return OFD_SEALS_SOCK;
- 	return OFD_SEALS_FILE;
- }
- 
-diff --git a/include/uapi/linux/ofd_seals.h b/include/uapi/linux/ofd_seals.h
-index 6d4355ebe8ca7..9f2e45444aba2 100644
---- a/include/uapi/linux/ofd_seals.h
-+++ b/include/uapi/linux/ofd_seals.h
-@@ -22,6 +22,8 @@
- #define F_OFD_SEAL_FLAGS	0x0004
- /* no ioctl() except for a few harmless ones */
- #define F_OFD_SEAL_IOCTL	0x0008
-+/* a socket cannot be bound, connected or made to listen */
-+#define F_OFD_SEAL_ADDR		0x0010
- /* no fchmod(), fchown(), fsetxattr() and the like */
- #define F_OFD_SEAL_META		0x0040
- /* no more seals can be added */
-diff --git a/net/socket.c b/net/socket.c
-index 8691e9e83f4bf..ce15f75497498 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -671,6 +671,14 @@ static ssize_t sockfs_listxattr(struct dentry *dentry, char *buffer,
- 	return used;
- }
- 
-+/* sock->file is NULL for the kernel's own sockets */
-+static bool sock_sealed(const struct socket *sock, unsigned int seals)
-+{
-+	const struct file *file = READ_ONCE(sock->file);
+ Security-related interfaces
+diff --git a/Documentation/userspace-api/ofd-seals.rst b/Documentation/userspace-api/ofd-seals.rst
+new file mode 100644
+index 0000000000000..39f103082e2cb
+--- /dev/null
++++ b/Documentation/userspace-api/ofd-seals.rst
+@@ -0,0 +1,260 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+	return file && file_sealed(file, seals);
-+}
++=================================
++Seals on an open file description
++=================================
 +
- static int sockfs_setattr(const struct mnt_idmap *idmap,
- 			  struct dentry *dentry, struct iattr *iattr)
- {
-@@ -813,8 +821,13 @@ static inline int sock_sendmsg_nosec(struct socket *sock, struct msghdr *msg)
- 
- static int __sock_sendmsg(struct socket *sock, struct msghdr *msg)
- {
--	int err = security_socket_sendmsg(sock, msg,
--					  msg_data_left(msg));
-+	int err;
++A seal takes one kind of control over an open file away from everybody who
++holds it, and still lets them use the file.  Seals are for handing a file to
++somebody who should use it, but not change it: a log file for a program that
++must not open it again for reading, a device for a helper that must not
++reconfigure it, a listening socket for a worker that must not bind it elsewhere,
++or a directory that a worker must not leave.
 +
-+	if (msg->msg_name && msg->msg_namelen &&
-+	    sock_sealed(sock, F_OFD_SEAL_ADDR))
-+		return -EPERM;
++Seals are on the open file description, which is what ``open()``, ``socket()``
++or ``accept()`` create, and what ``dup()``, ``fork()`` and ``SCM_RIGHTS`` share.
++So a seal binds every holder of the open file, including the one who added it.
++To keep control over a file, open it twice, and only seal the one that you hand
++over.
 +
-+	err = security_socket_sendmsg(sock, msg, msg_data_left(msg));
- 
- 	return err ?: sock_sendmsg_nosec(sock, msg);
- }
-@@ -1945,6 +1958,9 @@ int __sys_bind_socket(struct socket *sock, struct sockaddr_storage *address,
- {
- 	int err;
- 
-+	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
-+		return -EPERM;
++Seals are never removed.
 +
- 	err = security_socket_bind(sock, (struct sockaddr *)address,
- 				   addrlen);
- 	if (!err)
-@@ -1996,6 +2012,9 @@ int __sys_listen_socket(struct socket *sock, int backlog)
- {
- 	int somaxconn, err;
- 
-+	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
-+		return -EPERM;
++.. contents:: :local:
 +
- 	somaxconn = READ_ONCE(sock_net(sock->sk)->core.sysctl_somaxconn);
- 	if ((unsigned int)backlog > somaxconn)
- 		backlog = somaxconn;
-@@ -2066,6 +2085,13 @@ struct file *do_accept(struct file *file, struct proto_accept_arg *arg,
- 	if (err < 0)
- 		goto out_fd;
- 
-+	/* Or it could be disconnected and connected to something else. */
-+	if (file_sealed(file, F_OFD_SEAL_ADDR)) {
-+		err = file_add_seals(newfile, F_OFD_SEAL_ADDR);
-+		if (err)
-+			goto out_fd;
-+	}
++Interface
++=========
 +
- 	if (upeer_sockaddr) {
- 		len = ops->getname(newsock, (struct sockaddr *)&address, 2);
- 		if (len < 0) {
-@@ -2139,6 +2165,9 @@ int connect_socket(struct socket *sock, struct sockaddr_storage *address,
- {
- 	int err;
- 
-+	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
-+		return -EPERM;
++The ``F_OFD_SEAL_*`` values are in ``<linux/ofd_seals.h>``.
 +
- 	err = security_socket_connect(sock, (struct sockaddr *)address,
- 				      addrlen);
- 	if (err)
-@@ -2555,6 +2584,11 @@ int __sys_shutdown_sock(struct socket *sock, int how)
- {
- 	int err;
- 
-+	/* This would make the socket stop listening for everybody. */
-+	if (sock_sealed(sock, F_OFD_SEAL_ADDR) &&
-+	    READ_ONCE(sock->sk->sk_state) == TCP_LISTEN)
-+		return -EPERM;
++``fcntl(fd, F_ADD_SEALS, F_SEAL_OFD | seals)``
++  adds ``seals`` to the open file and returns all of its seals.  If ``seals``
++  is 0, it only reads them, which every holder may do.  It works for ``O_PATH``
++  descriptors, too.
 +
- 	err = security_socket_shutdown(sock, how);
- 	if (!err)
- 		err = READ_ONCE(sock->ops)->shutdown(sock, how);
++  ``EINVAL``
++    The kernel does not have one of the seals, or not for this kind of file.
++  ``EPERM``
++    The caller may not seal the file, or ``F_OFD_SEAL_SEAL`` is set and this
++    would add a seal.
++
++Without ``F_SEAL_OFD``, ``F_ADD_SEALS`` is about the seals of a memfd, such as
++``F_SEAL_WRITE``, which are on the inode and have nothing to do with these.
++``F_GET_SEALS`` always is, because it never had an argument that could tell the
++two apart.
++
++Who may add seals
++-----------------
++
++A seal binds every holder, so not every holder may add one.  It takes one of
++these:
++
++- the same filesystem user id as the task that opened the file
++- ``CAP_SYS_ADMIN`` in the user namespace that the file was opened in
++
++If you share a file with a task that has the same user id, and it must not add
++seals, add ``F_OFD_SEAL_SEAL`` first.
++
++Seal a file before you hand it over.  A call that has already started when a
++seal is added may still succeed.
++
++Which seals a file takes
++------------------------
++
++======================  =========  ======  ==========
++Seal                    Directory  Socket  Other file
++======================  =========  ======  ==========
++``F_OFD_SEAL_REOPEN``   \          yes     yes
++``F_OFD_SEAL_FLAGS``    yes        yes     yes
++``F_OFD_SEAL_IOCTL``    yes        yes     yes
++``F_OFD_SEAL_ADDR``     \          yes
++``F_OFD_SEAL_SOCKOPT``  \          yes
++``F_OFD_SEAL_META``     \          yes     yes
++``F_OFD_SEAL_SEAL``     yes        yes     yes
++``F_OFD_SEAL_BENEATH``  yes
++======================  =========  ======  ==========
++
++``F_OFD_SEAL_ALL`` adds every seal that the running kernel has for the file, so
++it can add more on a newer kernel.  ``fcntl()`` also returns it if the file has
++all of them.
++
++Every seal except for ``F_OFD_SEAL_SEAL`` also adds ``F_OFD_SEAL_REOPEN``, or
++``F_OFD_SEAL_BENEATH`` for a directory.  Otherwise the file could be opened
++again without the seal.
++
++Seals
++=====
++
++A call that a seal forbids fails with ``EPERM``, no matter who makes it.  The
++exception is a lookup or rename that would leave a directory with
++``F_OFD_SEAL_BENEATH``, which fails with ``EXDEV``.
++
++F_OFD_SEAL_REOPEN
++-----------------
++
++The open file cannot be opened again.  Without this, whoever has a descriptor
++can open the file through ``/proc/self/fd``, and only the permissions of the
++inode decide how.  For example, that makes the read end of a pipe a write end.
++
++The seal forbids:
++
++- using ``/proc/pid/fd/N`` as a path, such as for ``open()``, ``truncate()`` or
++  ``chmod()``, and with ``O_PATH``, too
++- using the descriptor with an empty path, such as for ``openat()`` with
++  ``O_EMPTYPATH``, or for ``execveat()`` or ``linkat()`` with ``AT_EMPTY_PATH``
++- ``move_mount()`` of the descriptor, which would give the file another name
++- ``PR_SET_MM_EXE_FILE``, because ``/proc/pid/exe`` opens the file again
++- ``FUSE_DEV_IOC_CLONE`` of the descriptor
++
++``stat()``, ``readlink()`` and ``access()`` with ``F_OK`` still work, and so
++does opening the file by its name.
++
++The seal does not cover:
++
++- ``/proc/pid/map_files``, which needs ``CAP_CHECKPOINT_RESTORE``
++- ``/dev/tty``, if the file is the controlling terminal
++- ``open_by_handle_at()`` with a handle that somebody already has
++- ``BPF_OBJ_PIN``, DRM leases, and what fanotify and FUSE passthrough open for a
++  task with ``CAP_SYS_ADMIN``
++
++Programs that open ``/dev/stdout`` or ``/dev/stderr`` fail if it is sealed.
++
++F_OFD_SEAL_FLAGS
++----------------
++
++The file status flags except for ``O_NONBLOCK``, the owner and the signal of the
++open file do not change.
++
++The seal forbids:
++
++- ``F_SETFL``, if it would change ``O_APPEND``, ``O_ASYNC``, ``O_DIRECT`` or
++  ``O_NOATIME``
++- ``F_SETOWN``, ``F_SETOWN_EX`` and ``F_SETSIG``, and the ioctls ``FIOASYNC``,
++  ``FIOSETOWN`` and ``SIOCSPGRP``
++- taking a lease, a delegation or a dnotify watch, which can change the owner
++  and ``O_ASYNC``
++- giving a pipe to autofs, which turns on ``O_DIRECT``
++
++Giving up a lease that was taken before still works, and resets the owner, the
++signal and ``O_ASYNC``.
++
++F_OFD_SEAL_IOCTL
++----------------
++
++Only these ioctls still work:
++
++- ``FIOCLEX``, ``FIONCLEX`` and ``FIONBIO``
++- ``FIOQSIZE``, ``FIGETBSZ`` and ``FS_IOC_FIEMAP``
++- ``FIONREAD`` for a regular file, a pipe, a socket or a terminal
++- ``TCGETS``, ``TCGETS2`` and ``TIOCGWINSZ`` for a terminal, which ``isatty()``
++  needs
++
++All others fail, including those that a later kernel adds.  So does
++``IORING_OP_URING_CMD``, except for a socket, where it stands for socket calls.
++
++There is no way to allow single ioctls.  For example, a shell needs its terminal
++without this seal.
++
++F_OFD_SEAL_ADDR
++---------------
++
++A socket stays bound, connected and listening where it is.  Add this seal when
++the socket is set up.
++
++The seal forbids:
++
++- ``bind()``, ``listen()`` and ``connect()``, also with ``AF_UNSPEC``
++- sending to an address, so a datagram socket has to be connected
++- ``shutdown()`` of a listening socket
++
++The sockets that ``accept()`` returns have the seal, too.
++
++The seal does not cover:
++
++- the route and the source address, which need ``F_OFD_SEAL_SOCKOPT``
++- SCTP, which also binds and connects with socket options
++- protocols that use ioctls for this, which need ``F_OFD_SEAL_IOCTL``
++- the addresses in what raw and packet sockets send
++
++F_OFD_SEAL_SOCKOPT
++------------------
++
++The options of a socket do not change.
++
++The seal forbids:
++
++- ``setsockopt()``, except for ``SO_DEVMEM_DONTNEED``
++- sending control data other than ``SCM_RIGHTS`` and ``SCM_CREDENTIALS``, so
++  ``AF_ALG`` and the TLS record types of kTLS do not work
++- ``MSG_DONTROUTE``
++- changing the owner of the socket, which routing rules can depend on
++
++The sockets that ``accept()`` returns do not have the seal, because whoever
++accepts a connection has to set it up.
++
++F_OFD_SEAL_META
++---------------
++
++The metadata of the inode cannot be changed through the open file.
++
++The seal forbids:
++
++- ``fchmod()``, ``fchown()``, ``futimens()``, ``fsetxattr()`` and
++  ``fremovexattr()``
++- ``file_setattr()`` and the ioctls ``FS_IOC_SETFLAGS`` and
++  ``FS_IOC_FSSETXATTR``
++- ``F_SETPIPE_SZ``, ``F_SET_RW_HINT``, ``FS_IOC_WRITE_STREAM_SET``, and
++  ``F_ADD_SEALS`` for a memfd
++- taking a lease or a delegation
++
++The mode that the file was opened with still decides about the rest, so whoever
++may write to the file may also truncate it.
++
++The seal does not cover other ioctls that change the inode, such as
++``FS_IOC_ENABLE_VERITY``, which need ``F_OFD_SEAL_IOCTL``.
++
++F_OFD_SEAL_SEAL
++---------------
++
++No more seals can be added.
++
++F_OFD_SEAL_BENEATH
++------------------
++
++Lookups that start at the directory stay beneath it, as with ``RESOLVE_BENEATH``
++of ``openat2()``, and fail with ``EXDEV`` otherwise.  This goes for all calls
++that take a directory descriptor, such as ``openat()``, ``unlinkat()`` or
++``statx()``.
++
++If a rename or a mount races with ``..``, they do not fail with ``EAGAIN``,
++unless the caller passed ``RESOLVE_BENEATH`` itself.
++
++A directory that is opened through this one gets all of its seals, and lookups
++that start there stay beneath *that* directory.
++
++The seal forbids these, because nothing would keep the lookups that come after
++them beneath the directory:
++
++- ``fchdir()`` and ``fchroot()``
++- ``open_tree()`` and ``move_mount()``, with the directory or with a lookup that
++  starts there
++- ``open_by_handle_at()`` with the directory as the mount
++- making the directory an overlayfs layer with ``FSCONFIG_SET_FD``
++- following ``/proc/pid/fd/N`` to the directory, which fails with ``EXDEV``
++- moving a directory into or out of it, which fails with ``EXDEV``
++
++``execveat()`` of a script fails with ``ENOENT``, because the interpreter could
++not open ``/dev/fd/N/script``.
++
++The seal does not cover:
++
++- absolute paths, the working directory, and other open files that the task has,
++  even of the same directory
++- ``open_by_handle_at()`` with any other file of the filesystem as the mount
++
++What no seal covers
++===================
++
++- the file offset and locks
++- system calls for special kinds of files, such as ``epoll_ctl()``,
++  ``timerfd_settime()``, ``bpf()``, ``pidfd_send_signal()`` and ``setns()``
++- what a netlink socket asks of the kernel
 
