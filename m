@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239274;
-	b=u8JMf9hSGz2rxcKTj4sDsqEnudNkjlYlJ6+2S4K31QvaK7w68kNDILcxaes8Ol6p1FWt
-	 kp6+Uy0EPgGXiDEfpE78sm4L0Yw5cIC5ii7szflVj+bd6lB/vTgtLkS6iOr/xp30fq5LB
-	 f1+T7e7RgSuwCh6ElDlMEk7fPNg3l4GIGqbcglygrRaCro8277sVu6lctaL2YOVrfBUU4
-	 60DRVI6MwKQfR+coFpoA56eY5cs5kzkXlnH9ED9UbiA1HAo/mZ+hVabL2GRybl1dGkayF
-	 TNfT0CsKEdlDEYOSjtFzeVMKR9TJUcYv1ezYOUTGKh/oiq22FOkjoiZHJ+qBrQSdPcQ==
+	t=1797239276;
+	b=UXLYnaQ7EtniemhM/8syvLaCg0lutD971BhonO5IhMu17quxuHjIoZrBCiJDnsofWy3/
+	 cKp67rz16Na5GLJyOPWnhPi8yZFQ6SjIPYhCQ71RIjq52DxtvKaTet4jFrrcvzFg3/mZI
+	 0J6ZS9S9uNOS4tSwkQwsGxd8++TB9gA2Mpkv27sbAEW/f7p6iWmQWz6Tn7crLd1Bd3eX/
+	 X5GB6M5mV7F2TSWqJ/uG9H4gbhW+W+XycnHcASggIDlfoanJB1XLTj8ZoTlWnWreETOtu
+	 iZUQiyW/iMyNIgsAfhyYgthD8EvsWZ2v7KpBQqyWNTTIu3jcMdWR4R72lWUsG8f5d/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BrX2A99hW8uUKtRV1Xtm+N4NT7Tx61zY4Jci+QAlB54=;
-	b=YhD4IRiZHE4uiEullkvGYFMi12ZuNl1fnkBjgBk7eyG5uvtjuamj9OYHqKJZ/polQ9BV
-	 Z4E3pxZlvxJ5IHcKoSKimZRMOeiR8WJe2XTCrmM8gn49AFJJGAOvsbTOhUESHEGwA29Z6
-	 jeebvMbqjZhp6Vm4i9OaUhnDzJXGxtoA9wWv/70HJ/vW2OF9SDHoTuKpr0D/6r0CnBLPg
-	 Vh8pYLcToqKQI/TgVrTKqunBO2J0G/A4iY0gNck+c/B3IJ+VOP+5Wej4NKrbLCDhz/vSM
-	 urRIJfUV2B4F33SumPCDpPwEIWLmZBoFgn0AwS+v3UlnGunDhIef88Q4vWbdJnxY57A==
+	bh=CJoMu3veZRSc75yt1oCKNBZvw8BXjqXvB0W8jko0QXk=;
+	b=LBi/VXdCfOZTB2QuAP7xPOnJr64avJcV6DPlYSXT9/ea7zdCGMhwhZ1oElOeXGWQ3Cgz
+	 MVdOke82EpbDNuvofQZ3HtMssSkXlFMPh9aM/p1trrP95vRy0iHH9OrdC4e6K2qzx/ykx
+	 45YRy52hrjN8v7o43lUK3OCrDWtjyFrVLPM+kpEwDH8uNmBeAZ9wRPTqbklHxkdqdmr63
+	 AUlzq1FkkjVc05YbjqzAGvVaNHHMPQH0XMzA6/kBQz5WSWErpvq+EC+mW5EW7fMZ3Z0C7
+	 U+91Sz43Y3Ye3gDkPaLnHlHXG3QScyxOEgE2dbj5I6V63WOjFmwf4ri3OjMtIydrK0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZH/+LEOL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etg099I2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C115E60A6F7F;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DA4606BF46;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZH/+LEOL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E915E1F01809;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etg099I2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51761F0157E;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=BrX2A99hW8uUKtRV1Xtm+N4NT7Tx61zY4Jci+QAlB54=;
+	s=k20260515; t=1797239276;
+	bh=CJoMu3veZRSc75yt1oCKNBZvw8BXjqXvB0W8jko0QXk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZH/+LEOLMksav71IN+NyEjhFbHbmepgHLHnzFBxiovFWC2Huax+TJY92JszHyuJGT
-	 a36wDZv6Ocjr7AsN8pTfpDX9eWkAPLypV2VBVh7h/SVdjUyXdgIJvUoeBmhIPwqbgN
-	 XmxbWF/1BudCvAw0uN3QCX0MVUNo8dDnXkHs1tTb1wuAbvRiZQujkV/5+kTAKr9DNz
-	 2EH8Z3bSmA7I/3bYlDChIDoQKppJCKs9GW7NyFvW2g1fGLuEvbPLsDD9TNydSlPJLx
-	 qpge9Rm8n+J2HM4phrQ8scB8wkNTAAOn/nMBB/OvFng3ETEMS7eFz7Qq41O4akg7ZX
-	 KEmxVYh5HiB6g==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=Etg099I2eVC40owRZ36sR3TD6VceMiMg+krd+TBnZRUd2vMjZkw1qwZDQPsaBd8DV
+	 2k0Tsk/j54W00FpfWZ2hnH8TFQN0/L2f4pur6eGjiOTc9JwBnW2Trv3xkz5rNBFpjs
+	 CEiotn60OoXvp/fhlCUPySvV9BXt/7ER43gjTSBZGe/drvqfzQcY87tX8bMq+22JyN
+	 SBFKFnSi5Jc4S1LuldOUYkg6b5QCEs0RriRvmXY6d8lavdjSiNxdCSFrmM4LGgOlak
+	 Pdx/t9aBEVml7/cofsBYGoyhE3WBKq0Lp5A/W1bl/iNvAitEf6gUJ7Uz4U2mxAit6E
+	 1ThWJAu0DJeRA==
+Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	"David S. Miller" <davem@davemloft.net>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net] xgmac: disable tx timeout work before unregistering
- netdev
-Message-ID: <20261214-bettong-of-inescapable-dew-4809da@quoll>
-References: <20261212093116.2754438-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: davem@davemloft.net, kees@kernel.org, kuba@kernel.org, 
+	rosenp@gmail.com, stable@vger.kernel.org, edumazet@kernel.org, 
+	andrew+netdev@lunn.ch, netdev@vger.kernel.org, horms@kernel.org, pabeni@redhat.com, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, maxime.chevallier@bootlin.com
+Subject: Re: [PATCH net] net: ucc_geth: init priv fields before
+ register_netdev
+Message-ID: <20261214-aggressive-golden-bandicoot-ea69a4@quoll>
+References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,80 +61,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093116.2754438-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:16 +0800, Hao Jiang wrote:
-> xgmac_remove() frees both IRQs, unregisters the net device and unmaps the
-> device registers, but it never cancels priv->tx_timeout_work.  That work item
-> is queued from xgmac_tx_timeout() (ndo_tx_timeout) and from xgmac_interrupt(),
-> and it starts with napi_disable() followed by
-> writel(0, priv->base + XGMAC_DMA_INTR_ENA).  A work item that is still queued
-> or running when xgmac_remove() reaches iounmap(priv->base) writes to an
-> unmapped address, and the workqueue worker takes a page fault.
+On Sat, 12 Dec 2026 12:18:17 +0800, Yuanfu Xie wrote:
+> ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
+> which releases RTNL before returning, and only afterwards assigns
+> ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
+> from devm_alloc_etherdev(), whose private area is zero-initialized, so
+> between the registration and the assignments ugeth->ug_info is NULL
+> while the device is globally visible and usable by name.
 > 
-> Found by a static analysis of device removal ordering in network drivers and
-> validated by reproducing the fault in QEMU on 7.4-rc6 with the unmodified
-> driver.  The kernel is not modified: the driver is bound to a fake platform
-> device created by a loadable module, and the remove path is held open after
-> iounmap() from the test environment so that the driver's own
-> ndo_tx_timeout() can queue the work item inside that window.
+> During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
+> SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
+> CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
+> ug_info->bdRingLenRx[0] with ug_info == NULL:
 > 
-> Disable the work item before unregistering the net device.
-> disable_work_sync() is called after free_irq(), which synchronizes the
-> interrupt handler, and before unregister_netdev(): at that point the netdev
-> is still up, so it waits for a running work item to finish or drops a queued
-> one while the DMA descriptor rings and the register mapping are still valid,
-> and it also prevents the work item from being queued again.  The latter
-> closes the window: ndo_tx_timeout() can still be called while the netdev
-> watchdog is armed, so a schedule_work() that races with a plain
-> cancel_work_sync() can put the work item back on the queue after the cancel
-> returns.  Once the work item is disabled, such a queue attempt fails and the
-> work cannot run after iounmap().
+>   BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+>   Read of size 2 at addr 00000000000001a8 by task trigger/77
+>   CPU: 1 UID: 0 PID: 77 Comm: trigger
+>   Call Trace:
+>    <TASK>
+>    kasan_report+0x96/0xd0
+>    uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+>    dev_ethtool_locked+0x735/0x3a30
+>    dev_ethtool+0x5c6/0x710
+>    dev_ioctl+0x1a5/0x7a0
+>    sock_do_ioctl+0x147/0x190
+>    sock_ioctl+0x2f6/0x410
+>    __x64_sys_ioctl+0xc6/0x110
+>    do_syscall_64+0x116/0x5f0
+>   </TASK>
 > 
-> The disable cannot be placed after unregister_netdev(): unregister_netdev()
-> closes the device, and xgmac_stop() frees the descriptor rings and sets
-> priv->dma_tx to NULL, so a work item queued before xgmac_remove() would still
-> race with that free and dereference NULL in desc_init_tx_desc().  The change
-> adds one line and no locking; xgmac_remove() runs in process context.
+> The crash happens while the trigger holds RTNL, so networking
+> configuration also hangs afterwards.  The ndo_open path cannot reach
+> the uninitialized fields before the MAC is written, because
+> eth_validate_addr() rejects the all-zero address; after
+> of_get_ethdev_address() writes the MAC only a few instructions remain
+> before the assignments.
 > 
-> Fixes: 85c10f282861 ("net: add calxeda xgmac ethernet driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Fix this by moving the four assignments before devm_register_netdev().
+> All right-hand sides (ug_info, device, dev, np) are already available
+> at that point, and no failure or remove path depends on the fields
+> staying NULL until after registration.
+> 
+> Found by a static analysis of probe() ordering in network drivers.
+> 
+> Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
-> fake calxedaxgmac platform device that supplies an MMIO window and two fake
-> IRQs; the driver source and the module under test were not changed, only the
-> test environment was.  The remove() path was held open after iounmap() by a
-> kretprobe in the test environment only, and the work item was queued from
-> ndo_tx_timeout() inside that window.  Without this patch the worker faults in
-> writel() at xgmac_tx_timeout_work+0x3f in 3 of 3 boots.  With the patch the
-> teardown completes without the page fault in 2 of 2 boots; those runs still
-> arm the synthetic trigger inside the iounmap() window, and the work item is
-> not queued because schedule_work() fails on the disabled work item.  A KASAN
-> variant of the same environment, in which the worker is held at napi_disable()
-> until after free_netdev(), reports a slab-use-after-free in
-> xgmac_tx_timeout_work() with the unpatched driver and no driver use-after-free
-> with the patch.  The racing watchdog callback that could try to queue the work
-> between the disable and the watchdog deactivation is not sampled dynamically;
-> disabling the work is what makes such a queue attempt fail.  The ndo_stop()
-> path is unchanged.  The driver has no kernel selftest; a reproducer is
-> available privately on request.
+> Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
+> window is only a few instructions wide, so a kprobe module (included with the
+> private reproducer) delays the return of register_netdev() by 1500 ms to
+> widen it, and the device is a synthetic platform_device whose OF node matches
+> the driver, built out-of-tree with a compat shim for the PPC big-endian
+> accessors; the driver sources were byte-identical copies of v7.3
+> (ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
+> ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
+> the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
+> uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
+> produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
+> window.  A further unpatched run in which the trigger dropped to uid/gid
+> 65534 immediately before the ioctl hit the same report, with UID: 65534
+> in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
+> Also builds clean on PPC32 (v7.3, four builds, no new warnings).
+> On current master the patch was verified with git am and checkpatch only.
 > 
-> [    8.760094] BUG: unable to handle page fault for address: ffffc90000055f1c
-> [    8.770274] #PF: supervisor write access in kernel mode
-> [    8.773909] Oops: Oops: 0002 [#1] SMP KASAN NOPTI
-> [    8.779413] Workqueue: events xgmac_tx_timeout_work [xgmac]
-> [    8.780585] RIP: 0010:xgmac_tx_timeout_work+0x3f/0x200 [xgmac]
-> [    8.784898] RAX: ffffc90000055000
-> [    8.791479] CR2: ffffc90000055f1c
-> [    8.792173] Call Trace:
-> [    8.792616]  process_one_work+0x5a2/0xcf0
-> [    8.794733]  worker_thread+0x30a/0x5a0
-> [    8.796832]  ret_from_fork+0x3c5/0x530
+> A reproducer for this issue can be provided privately on request.
+>  drivers/net/ethernet/freescale/ucc_geth.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
->  drivers/net/ethernet/calxeda/xgmac.c | 1 +
->  1 file changed, 1 insertion(+)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
