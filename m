@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270115;
-	b=N/Fa9WSbKfX5j2PY7RGJF3pR6cC4nHZ5TTOgm/pU++CSOoigHmdyIu4jHa8JmNAVsYjU
-	 68MTg/bNCGsd/u25kOLHGJLjQKGGhxzakdbY1dymUEbpq3ypua/PJVsKhENDNIL9nafLS
-	 eHUN2aHltSc6ZeXEweZY2Ez99gGJiOYpZ+2vRFYNaGaFY6WAbRyWtp+y0W0ij+ZmbbVKP
-	 Wfx+zLvIuuN5CnLK6cmFAMC6597DDYLa0u/9cXVH/ICVO+hf95t5VvE7N/scyXfpKvhgN
-	 aKOhFrcyqa+iwZBZjpJLx4b3BaSuCVHXhfHp3y3XuTTM+qDOpenbmo8KhAl8MK+teXw==
+	t=1797270263;
+	b=ZbvztfTb1yFpsP34eQZkX2L4jYzq1weazh/V1lJzUBOqbgHtvTAd49Fa/j41XOClnlRQ
+	 DJv+eiFzeIU43sJqxbRAgkPEy7GdAl6tpvG4VRqo2Z0PGlf9Tea4/bqDXEvBtz1i0aHrj
+	 mJaF7obAKX2TFRH70PZ39eR4QzU5zP5x7GBCG7d16bnD6G3UEP1h30Oq6kD6I/aIyrUsa
+	 Vf4qUNS834nHY1QUUs8vGrwIljmV55FiPNYlGUOAKKe6ZHcQH35QUS0iwIdN/PDUY2LpR
+	 OHFsa23bbX9RFH/KA3MUo+w3KA5C0O9pqCyCoVDlGfefC6wQ0k2nwFbY9YJsONnj5pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270115;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=fCt2NAXQJWMcvzkegCFdI/7JH/3/HfNpIkrS1d9i1Yo=;
-	b=FBf+8aqQdeQPFv3YBKcAziZt+0ULQyZOyLVxA44i4DdhJH4kqqRdBK1beLgTP8lPV/KO
-	 Dx+FLPE7eNKS+fRuweSTIiekK4Q6+FVFc3aJUGGU/W0NZCnP8TMgy5fcEBAJ/V5PLjQUD
-	 A293mnUtGIiX6/9IU/b7UQwCVGBvoFk3MiBUt5qt2WCADBhQ6hTBnUu0641D0HsDEjlJD
-	 l76vQuGWdmFExYds+2Y6XfHo+UVRokrqiZJMPRYr377D1JuGx0wPui93Q7z/+BQXNnbjk
-	 xBXycGbBhwlutwHVMgBaB+aQ5he/Z1KDEfj4bHnoI0xtuXQMwLEFr0l6RHPUxA6lYxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270263;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=RAG2JMslIvPFwIuqz0pArgaD3gULbgTd0NiEW2CNLII=;
+	b=HJ8xY1amXllbj6NGgvI+sdCTPfqyuQhBeR2v3GpRFlNoNA4YwPZcCnu2d0twMi11QXCf
+	 E8f0IrGKy3nvhtJoGILhI/lt8oCjKfXI94O2eBR3VuGCIlLmlU6MxEGPkbm+hAw3fRbJV
+	 7c2AJz6kG0CI85StENuJrBhLk44gRponwdlJXIbPLTifSsZ/aOvPSqV6AaB4RSPuud39I
+	 HVmsQYRXOjBGEatOk5TENuGFitoYEinIH7B9ZYxOqo8sX0uWwsjlupwpo4GrGWzG8AAzA
+	 qlcpNNich6tlfhYzgyp9usN+b8NL6nqWiUHxAC8zD3jVTPKD1W99kcQEfeE4t+Feu/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mc+9Ozp3;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 068A9606A327;
-	Mon, 14 Dec 2026 17:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 068A9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=vgXwkyID;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E51606A327;
+	Mon, 14 Dec 2026 17:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E51606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mc+9Ozp3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=fCt2NAXQJWMcvzkegCFdI/7JH/3/HfNpIk
-	rS1d9i1Yo=; b=Mc+9Ozp3ICypBuA6dHgN8HJ+JjKoBCWb3lYwylWxhJYbr/54m2
-	6vJtHhoyh9Vn5vIucXJhm43zP0EQnLYrtipBNKfn7QkQLucBu8Bs9fzltMOdsHch
-	5OaxqQ+cdXGZlB/iNl2HHAoD7o3W5JQjnd4jbGj4ewFUXqd5amczJ/B8c=
-Received: from jbt.. (unknown [59.66.223.33])
-	by web1 (Coremail) with SMTP id yAQGZQBn3T1EKiBrqZyFAw--.37455S4;
-	Tue, 15 Dec 2026 01:41:36 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Moritz Fischer <mdf@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net 2/2] net: nixge: unmap and free in-flight TX skbs on ring release
-Date: Tue, 15 Dec 2026 01:41:23 +0800
-Message-ID: <20261214174123.3822696-3-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=vgXwkyID
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797270262; x=1828806262;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=kiRPH2OFAsS6NN8dAn2AW8YyjFZFKsW85BdDSLNwvN0=;
+  b=vgXwkyIDHXjBa8uo9S4loystbiCg5IlJVIq702zHU9Qj9Nw3WVJ09859
+   KvYpLXrVgE3sVoeLZi/cBWqrROGiMwbqOovY7x+zl9baFgil5irb3fxgL
+   vVrDZkvgldxpWCOqD0ypss5dGHJtsfLMiFbaHgSFQR1aU6rJRCKVpo1hQ
+   rr/m35wBXmsfdTh1uHA1GGCSafAPHxkFKoKDXDraP3vq8lgy4iWijftm6
+   GoYPIDuLYNImJnCZIPdw9sTXiLmrQznr+apzSta3139hepCTMDICW6cmB
+   5a7AnhWDPWZd+4TQ8bLMg5UIxQ4OA38Q+gfppKvsEkdn+Q5gVIHTIiTuO
+   g==;
+X-CSE-ConnectionGUID: y0f7WpTrSR6qKWmRbOS65Q==
+X-CSE-MsgGUID: tcJFP4X9RqmKDXLo3axJ/g==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="67891258"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 10:44:21 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 10:44:20 -0700
+Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 10:44:18 -0700
+Date: Mon, 14 Dec 2026 12:44:15 -0500
+From: Charles Perry <charles.perry@microchip.com>
+To: =?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>, Simon Horman
+	<horms@kernel.org>, Kevin Hao <haokexin@gmail.com>, Richard Cochran
+	<richardcochran@gmail.com>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Nicolai Buchwitz <nb@tipi-net.de>, "Paolo
+ Valerio" <pvalerio@redhat.com>, Vladimir Kondratiev
+	<vladimir.kondratiev@mobileye.com>, Gregory CLEMENT
+	<gregory.clement@bootlin.com>, =?iso-8859-1?Q?Beno=EEt?= Monin
+	<benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Vineeth Karumanchi
+	<vineeth.karumanchi@amd.com>, <charles.perry@microchip.com>
+Subject: Re: [PATCH net-next v10 3/7] net: macb: shuffle empty Tx rings
+Message-ID: <ayAq709xedWjIGBB@MON-LT-C78453.mchp-main.com>
+References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+ <20261211-macb-set-channels-v10-3-c64d63c6c722@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,133 +91,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQBn3T1EKiBrqZyFAw--.37455S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxCw45Jw47XrWxZF47Ar15CFg_yoWrXFW3pF
-	yUAayFkFWxtr45uF1kXr40qa43Za1fJry3WFy8Gw4Fvr1akF18trW0kay2vrZ8XrZ5WF4f
-	tr4q9F43KF4UJFDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmC14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
-	8EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4U
-	JwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
-	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErc
-	IFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GwCF04k20xvY0x0EwIxGrwCFx2Iq
-	xVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r
-	106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AK
-	xVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7
-	xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_
-	Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0pRXJ57UUUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgMBDGsfrQiyCwAAsk
+In-Reply-To: <20261211-macb-set-channels-v10-3-c64d63c6c722@bootlin.com>
 
-In nixge_stop(), the driver stops the TX queue, halts the AXI DMA
-channels, kills dma_err_tasklet, frees the TX/RX IRQs, and calls
-nixge_hw_dma_bd_release().
+Hello Théo,
 
-However, nixge_hw_dma_bd_release() immediately calls devm_kfree() on
-priv->tx_skb without walking the TX ring to release active entries. Any
-linear or multi-fragment TX packet still in flight when nixge_stop()
-runs leaks its sk_buff and streaming DMA mappings.
+On Fri, Dec 11, 2026 at 06:12:29PM +0100, Théo Lebrun wrote:
+> The shuffle algorithm has a shortcut if the ring is 'empty'. It means
+> all Tx frames were transmitted and reclaimed properly.
+> 
+> There is one risk with this shortcut: if slot 0 is a tail buffer from a
+> multi-buffer frame, its TX_USED is clear (known HW quirk) but its
+> address points to a buffer that was already unmapped.
+> 
 
-Move nixge_tx_skb_unmap() above nixge_hw_dma_bd_release() and iterate
-over all TX_BD_NUM slots in cyclic order starting from priv->tx_bd_ci
-before freeing priv->tx_skb. Walking from priv->tx_bd_ci ensures that
-for any multi-fragment TX frame wrapping across the ring boundary, all
-of its DMA mappings are unmapped before the final descriptor frees the
-skb with dev_kfree_skb_any(). On the nixge_hw_dma_bd_init() error path,
-priv->tx_skb is zero-initialized and priv->tx_bd_ci is 0, so every
-iteration is a safe no-op.
+We do hit this issue in practice.
 
-Found by a formal verification tool under development and confirmed by
-code inspection. Validated against unmodified nixge.c via an out-of-tree
-ARCH=um KUnit + KASAN test reproducing linear, multi-fragment SG,
-ring-wrapping SG, and partially completed TX frames on nixge_stop()
-(all passing with zero leaked skbs, DMA mappings, or KASAN errors after
-the fix). Compile-tested with W=1 on i386 and sparc64; no physical NI
-XGE hardware is available for runtime testing. AI tools assisted with
-the local KUnit test and drafting this commit message; I reviewed the
-driver code, the fix, and the test results.
+We carry this patch [1] on 6.18 for PIC64-HPSC but yours looks better.
 
-Fixes: 492caffa8a1a ("net: ethernet: nixge: Add support for National Instruments XGE netdev")
-Cc: stable@vger.kernel.org
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
----
- drivers/net/ethernet/ni/nixge.c | 46 +++++++++++++++++++--------------
- 1 file changed, 26 insertions(+), 20 deletions(-)
+[1]: https://github.com/pic64-hpsc-hx/linux/commit/2066fd016c7bba1909c383ce29b7ac7709e6059b
 
-diff --git a/drivers/net/ethernet/ni/nixge.c b/drivers/net/ethernet/ni/nixge.c
-index 255f649de2..dcd543b74c 100644
---- a/drivers/net/ethernet/ni/nixge.c
-+++ b/drivers/net/ethernet/ni/nixge.c
-@@ -241,6 +241,26 @@ static u32 nixge_ctrl_read_reg(struct nixge_priv *priv, off_t offset)
- 	readl_poll_timeout((priv)->dma_regs + (addr), (val), (cond), \
- 			   (sleep_us), (timeout_us))
- 
-+static void nixge_tx_skb_unmap(struct nixge_priv *priv,
-+			       struct nixge_tx_skb *tx_skb)
-+{
-+	if (tx_skb->mapping) {
-+		if (tx_skb->mapped_as_page)
-+			dma_unmap_page(priv->ndev->dev.parent, tx_skb->mapping,
-+				       tx_skb->size, DMA_TO_DEVICE);
-+		else
-+			dma_unmap_single(priv->ndev->dev.parent,
-+					 tx_skb->mapping,
-+					 tx_skb->size, DMA_TO_DEVICE);
-+		tx_skb->mapping = 0;
-+	}
-+
-+	if (tx_skb->skb) {
-+		dev_kfree_skb_any(tx_skb->skb);
-+		tx_skb->skb = NULL;
-+	}
-+}
-+
- static void nixge_hw_dma_bd_release(struct net_device *ndev)
- {
- 	struct nixge_priv *priv = netdev_priv(ndev);
-@@ -271,6 +291,12 @@ static void nixge_hw_dma_bd_release(struct net_device *ndev)
- 	}
- 
- 	if (priv->tx_skb) {
-+		for (i = 0; i < TX_BD_NUM; i++) {
-+			u32 idx = (priv->tx_bd_ci + i) % TX_BD_NUM;
-+
-+			nixge_tx_skb_unmap(priv, &priv->tx_skb[idx]);
-+		}
-+
- 		devm_kfree(ndev->dev.parent, priv->tx_skb);
- 		priv->tx_skb = NULL;
- 	}
-@@ -441,26 +467,6 @@ static void nixge_handle_link_change(struct net_device *ndev)
- 	}
- }
- 
--static void nixge_tx_skb_unmap(struct nixge_priv *priv,
--			       struct nixge_tx_skb *tx_skb)
--{
--	if (tx_skb->mapping) {
--		if (tx_skb->mapped_as_page)
--			dma_unmap_page(priv->ndev->dev.parent, tx_skb->mapping,
--				       tx_skb->size, DMA_TO_DEVICE);
--		else
--			dma_unmap_single(priv->ndev->dev.parent,
--					 tx_skb->mapping,
--					 tx_skb->size, DMA_TO_DEVICE);
--		tx_skb->mapping = 0;
--	}
--
--	if (tx_skb->skb) {
--		dev_kfree_skb_any(tx_skb->skb);
--		tx_skb->skb = NULL;
--	}
--}
--
- static void nixge_start_xmit_done(struct net_device *ndev)
- {
- 	struct nixge_priv *priv = netdev_priv(ndev);
 -- 
-2.43.0
-
+Thanks,
+Charles
