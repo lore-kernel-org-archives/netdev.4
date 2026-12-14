@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797291524;
-	b=fRLRIcFtRtltggVveQS+Odj8mNkvs0DLhNIHuj3W41d6NGtODFbqc1qZ9g+qDygJ0107
-	 NIg/cDhZAGmUbAwdYXQPz06SUdWG4mJFlnYlp5MvLWAaaQVPLvDIESV3Xv4COLhYy5fP0
-	 OPUp5aS25S4d9OVu6ZJRih2j88gz0TxbSvSoQQWE0C0QrGMMj5Jm6numc7PuucPt3mgUY
-	 uX4Arnt0VPP3ktpoozr/fyNocSfe4BfZIfyU1ObWSCLNji9cb/ajLjRog4TAuuKwrjl/y
-	 NaghQ8gDzPVez6OrxCSLAi7ZPO9DXP2WGsgKc1Wihantgqc3YsIQBMIvNWwQA4P4cBw==
+	t=1797291525;
+	b=1fiGtPsmeOABSa7MSh3kcxvPXpm8u5+wzPli4IrYrLPWZ2KUBqucceJeN4T5Mk/56ycP
+	 6ouoK65SgUm02hoCrZ6Ii7sEdY1JjxVTJFs6gGjdNeycBI1Xq9brDPERnAV+4X5tVllpc
+	 QXb45TtGjJe9I9pUAmL0nVzeZuI7aNiSE7l2ozZDw3Zd+JBq4+3tIUU3OLIzq86HxPNZI
+	 oiD778s5QAb5uu/GUqC8+tyisrtxYiMCNwyKYLkF0T/RXRx9P9qJ81tZRSloVxlcZRp9D
+	 qcDZ09zUtLW4uNqZKQpkMlckIKTb3AgFWeuq9CfJAcqb9BSV5wtTkAbaAFxMiOVi+CA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291525;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p5QjnRCSz+evffuTNZOLFB1CRRApDnMi7l3SevZSkpQ=;
-	b=wg7eslterhO1PeFxKKb/H2p5XfExVUH/uj7g1X0MbeewmrDJGTq7yETZSG4XycKhFG05
-	 2gx+6JYmAx2R2udzG8aALgH3lzX6XQ/NvEvQvuP5LwtfEwL9MtTV5/lIz7POuB6aOV2+J
-	 ObjStDtmawJ6RTL+zgCEblLSFJa6UsHZL2xIu0Nw48xG/omgkcwwbXgy9glZHIjaevYBw
-	 qOb3tTvVMCdamkizm/iH0jpzk1MbsDnD5ZOtZupKKZ+gFirhtwAH8WK8MYnqjE2A/v9nR
-	 nl0wqKNMATq2HnA1UIiOlw8hkWk7bux9LCVdEszspIkktYHDKsN0YFbX436zvnrq0wA==
+	bh=1YI4FJRMBfLvjgVJqmbUnoD09n1Rs4jJ9ChdVtao760=;
+	b=VbwSG+vQ4bI5G4Fs5O1InRCY+RVq7MIyRM8KXiCqlUAWj3utv1VoHtD7VDO8mXuZAAxQ
+	 xTxxlIyKSjvnWaK0fzamB0N8sG0bqvFBKfxd35WYQOGBA6+GLoll/N7ciw5dxLEMSG9nM
+	 5AkgOVaseRlzgFGo/HtlwhRSCOoIukYZ09j58VHanDd3jJSgNs/zyo2WQ3SaAGABwxK29
+	 cqLFfuobO47AcMtotAEwQpgawpbSfIK88//I8Qvi8e4ALAdSfoBI3T3UYx+WiVMnNS6oC
+	 d9xafnphb1cvx/UWN+TYOA7wYhwxxh6h+US6rF8r4CxPs6Y6SXsncwFJXu+P2SAhsqQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mB81jmZT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJp7SXGd;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B23E0606A693;
-	Mon, 14 Dec 2026 23:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CB6606A699;
+	Mon, 14 Dec 2026 23:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mB81jmZT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJp7SXGd
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797291524;
-	b=RThUUQxga40m9VhqH0U2bmxf6bjhFkjkHptP2tUGFBIcCLiRWzc+tBo3rtFHYvA0gx9n
-	 W2Z/hPs+urSyK/GF+9u5ePCVACYKvN7UivtLWz1swuH3k7HQYTWy3Jw5kIdUTLk960UG4
-	 T/4+WGreBIQG6oegsmTH6WxaQsMNkPgMxoGGygGgH+20QjN4+qOGd7pKy/t/i5ZowcwqC
-	 OVaGeRxd1NVp5nnB2O+hyB93xFUq1K1rK/yabvO3vPWvfJKT8nd9gED2D5UxBvl3LhLeS
-	 aON3bVPP8SjDJ5y0Xqxy/zDwOjKCPprk05CXAY2b/sfV/hRSykAo2SwV5c4bOBrHFMw==
+	b=FOHYPIttTKQummfC3O7ztn73A5CBvPbIPJZmZXRPBqpzgpGyrSfNf1/9dnMibiqzgulJ
+	 jDQ7Ae/5Qq19OeJc7d+kPQ+/75Eng7b4PUBoS8gUP22icuFMsYXxpOgYoeoUY6nWTdtl6
+	 j2ELreEwvcR+kbr4OvW2wl5fnqbcua/zLZ0f3ZY2m4Oq4Z3qVhYsnFAGa3poMRGc3m1oH
+	 LRh79IkrVmPA3jW+rLeFYpNdEm9iyqWF5+3itvwTs6QLsyK+AU48nzSSQfibH6YL5VRp2
+	 XeB9GwOsEqQJF6wFDK5YB1K/quDxaByISLOwCAEflWyydfcdPtmSki6XsO8XzZGeSsA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797291524;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p5QjnRCSz+evffuTNZOLFB1CRRApDnMi7l3SevZSkpQ=;
-	b=fVcZzIyeSS1As6IMz1wXJsQvfWaVawEZFTkTl4Ly6ZTBjAK9cZcp2EsANQ/98cveXJ0h
-	 hER62ggV/GSzEfRnJ286RAzW+spGXS/GKzxZAqp+0XSy9zG0gdgR5cITqqSzCTsE9X2MA
-	 zBmAJChCjfxiT5L9MCF7R9Kk0zoa7F5cC43mnjiHPjQvEb/RztqHwm5RUWGH/xKUkklLj
-	 1BIdGGvsE0DtaNfx2BNu1xSFQTlKSenEEgrV5wmVHEYIuOVLdR4GMDwabYBXXq4Ek+3cn
-	 Z+ZI8i85RHNzKVn/0OFvsquIWXFQn//vqhLLA41rAsLyJ+hH725C/1CkfwoDu0v2k7g==
+	bh=1YI4FJRMBfLvjgVJqmbUnoD09n1Rs4jJ9ChdVtao760=;
+	b=a+TxA2wxehmma69o5t4sPqqIKfBw89xe9GxN3e0Li9KPxD7DgPpHDEXDiO5omV3+MmGb
+	 e2Z0V8CghtYiEKqVG6KJGj3MNGqUUmIqvQo2BqvJkZ0iLy/ZRKF35rbhcfamXriK0D4li
+	 zR4YXeXjVcizIinvA3ARy8XNlGHbcxQXK1umBK88KWAVI2Yt2qKBWHAHoxQsaGdwf8eeF
+	 8A9V0XcjbA08yFQuIxpgSX1jLHG4Oj9NCUpxao978We6CeVWaw8ViKnr6mrRzdofwNP0+
+	 TCJHOcmx8mrkYPNWRiBZY4Bk7Fk+OjLiYwhM3E3aEbV9jZlIVr2vEL7Mw9lKXhV5e7w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 897671F01579;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F2451F01564;
 	Mon, 14 Dec 2026 23:38:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797291524;
-	bh=p5QjnRCSz+evffuTNZOLFB1CRRApDnMi7l3SevZSkpQ=;
+	bh=1YI4FJRMBfLvjgVJqmbUnoD09n1Rs4jJ9ChdVtao760=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mB81jmZTcdvLhBwEjd5RGYK0s3j6P4H9jR5d9NCF0ecfBs3sYOqT3Bg4qNu1ZEx7f
-	 lWhKh4IzApLRXmFjJ0EZ+ze/tAjCdAjQSAWTpL9Ai6qYcp0SFApB6F2KUvIgVvqGFM
-	 oYh3nWrfY52kspP33Fnc+hv53WzZWOuUcF/iSd73iihLGi5M1+TVQBXIFtecoX80xD
-	 coFai/4UsoWUfC/cQI5Bf2+pqHVDjdA3WrIdw+1doX7b0YJKqe3kE11BCO4WmpSN0I
-	 50QbZVNs0riT6GoHoId/0mRY33V6Dbr+wRHrY6eUWbyTN057KTjlbq4nzSJXYHvgRn
-	 4VW7f5KCKyNuA==
+	b=jJp7SXGdBAmyDzEjVZS3Nap7GfleUxTU8nYRtUlyi60dShmcPzYLNLfnAGUNVjVwf
+	 JJF7LNJ3xdZzcJR9tcUvz7o5bOVgMZ49KNlW+qEBh3+meZ7xizwl3VXJ50ZjJRU1lD
+	 G4VCO4yUb1hmTOFyMp5se2+BTGUpChQT6KddMJStzv696U/LGdmXSr2FANcytK9tEY
+	 kKe8j4SJz3AmX5FrZQ6eoLjIbiU9K9LAkEJetgjOK4I7avOJgWG3gWnyhZTS0EmLjd
+	 5XvKB8GUoE4JmRSE9WoQwu7gs6YmcWhjIIKKsW8L2EnZh/PNz7/mvs0NWLGlD0CW3F
+	 lzeyG+xs5eyDg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E5DA53E06;
-	Mon, 14 Dec 2026 23:38:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C353753DFC;
+	Mon, 14 Dec 2026 23:38:39 +0000 (UTC)
 From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Mon, 14 Dec 2026 15:38:13 -0800
-Subject: [PATCH net-next v14 14/15] net: phy: dp83867: Use
- genphy_loopback_no_speed()
+Date: Mon, 14 Dec 2026 15:38:10 -0800
+Subject: [PATCH net-next v14 11/15] net: phy: ncn26000: Enable enhanced
+ noise immunity
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-s2500-mac-phy-support-v14-14-75475944266b@onsemi.com>
+Message-Id: <20261214-s2500-mac-phy-support-v14-11-75475944266b@onsemi.com>
 References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
 In-Reply-To: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
 To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
@@ -108,11 +108,11 @@ Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>,
  Jerry Ray <jerry.ray@microchip.com>, 
  Ciprian Regus <ciprian.regus@analog.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291489; l=1465;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=2498;
  i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=xz9sKIodmKNOdohVp11Cs8i1rdyaB9pkBTrlMId1IeY=;
- b=gH1DsLTXo096x6fxiyHcVC4uW69O1+2SU70WE6NtZHQ7biPQN/cV7zI5abpagWWE0ivZNwcbS
- dIKsQb6Q1cIBXKmTcLqJcyQ9TOlINaWrZkNKFygIX6I4+rAMudAs2j5
+ bh=81T+09fFpJMgOtRnLKkDEsBmIuH9N2Leu+DVvDY6hwk=;
+ b=bKndE003/OA4hSD5ddnAFmBvrrFhx6nQt3xNSXfcfhUJQ8g5ohBKmiINH5tOMQVH729/lmWgl
+ KAef0isEMulAzdAPMjBksgQSQvxU3HnzQSSOaIGDn3OzsF3O7jke0V9
 X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
  pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
 X-Endpoint-Received: by B4 Relay for
@@ -123,9 +123,12 @@ Content-Transfer-Encoding: 7bit
 
 From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Replace dp83867_loopback() with genphy_loopback_no_speed(), which
-does the same. No functional change.
+Intercept PLCA enable/disable requests in set_plca_cfg() and set or
+clear the proprietary ENI bit accordingly. By setting the ENI bit,
+noise immunity is improved and it is specifically meant for PLCA
+enabled nodes.
 
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
 ---
@@ -136,41 +139,75 @@ changes in v13
 changes in v12
   - No change
 changes in v11
-  - Moved the vendor changes into its own patch.
-  - New patch in v11.
+  - Updated commit message to be more accurate
+changes in v10
+  - No change
+changes in v9
+  - Added Reviewed tag
+changes in v8
+  - No change
+changes in v7
+  - No change
+changes in v6
+  - No change
+changes in v5
+  - No changes
+changes in v4
+  - No changes
+changes in v3
+  - Moved as a separate patch
 ---
- drivers/net/phy/dp83867.c | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ drivers/net/phy/ncn26000.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
-index b4b4931c6f8c..dc00484c6c7a 100644
---- a/drivers/net/phy/dp83867.c
-+++ b/drivers/net/phy/dp83867.c
-@@ -1057,15 +1057,6 @@ static void dp83867_link_change_notify(struct phy_device *phydev)
- 	}
+diff --git a/drivers/net/phy/ncn26000.c b/drivers/net/phy/ncn26000.c
+index cabdd83c614f..888d74b83125 100644
+--- a/drivers/net/phy/ncn26000.c
++++ b/drivers/net/phy/ncn26000.c
+@@ -35,6 +35,9 @@
+ 
+ #define TO_TMR_DEFAULT			32
+ 
++#define NCN26000_REG_PHYCFG1		0x8001
++#define NCN26000_PHYCFG1_ENI		BIT(7)
++
+ static int ncn26000_config_init(struct phy_device *phydev)
+ {
+ 	/* HW bug workaround: the default value of the PLCA TO_TIMER should be
+@@ -100,6 +103,24 @@ static int ncn26000_read_status(struct phy_device *phydev)
+ 	return 0;
  }
  
--static int dp83867_loopback(struct phy_device *phydev, bool enable, int speed)
--{
--	if (enable && speed)
--		return -EOPNOTSUPP;
--
--	return phy_modify(phydev, MII_BMCR, BMCR_LOOPBACK,
--			  enable ? BMCR_LOOPBACK : 0);
--}
--
- static int
- dp83867_led_brightness_set(struct phy_device *phydev,
- 			   u8 index, enum led_brightness brightness)
-@@ -1291,7 +1282,7 @@ static struct phy_driver dp83867_driver[] = {
- 		.resume		= dp83867_resume,
- 
- 		.link_change_notify = dp83867_link_change_notify,
--		.set_loopback	= dp83867_loopback,
-+		.set_loopback	= genphy_loopback_no_speed,
- 
- 		.led_brightness_set = dp83867_led_brightness_set,
- 		.led_hw_is_supported = dp83867_led_hw_is_supported,
++/* Intercept PLCA enable/disable request to
++ * set the proprietary, ENI mode accordingly
++ */
++static int ncn26000_c45_plca_set_cfg(struct phy_device *phydev,
++				     const struct phy_plca_cfg *plca_cfg)
++{
++	int ret = genphy_c45_plca_set_cfg(phydev, plca_cfg);
++	u16 eni_cfg = 0;
++
++	if (ret || plca_cfg->enabled < 0)
++		return ret;
++
++	eni_cfg = (plca_cfg->enabled) ? NCN26000_PHYCFG1_ENI : 0;
++	return phy_modify_mmd(phydev, MDIO_MMD_VEND2,
++			      NCN26000_REG_PHYCFG1,
++			      NCN26000_PHYCFG1_ENI, eni_cfg);
++}
++
+ static irqreturn_t ncn26000_handle_interrupt(struct phy_device *phydev)
+ {
+ 	int ret;
+@@ -151,7 +172,7 @@ static struct phy_driver ncn26000_driver[] = {
+ 		.read_status		= ncn26000_read_status,
+ 		.handle_interrupt       = ncn26000_handle_interrupt,
+ 		.get_plca_cfg		= genphy_c45_plca_get_cfg,
+-		.set_plca_cfg		= genphy_c45_plca_set_cfg,
++		.set_plca_cfg		= ncn26000_c45_plca_set_cfg,
+ 		.get_plca_status	= genphy_c45_plca_get_status,
+ 		.soft_reset             = genphy_soft_reset,
+ 	},
 
 -- 
 2.43.0
