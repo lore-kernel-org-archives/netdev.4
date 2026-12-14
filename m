@@ -1,130 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243692;
-	b=o5DkAo2QFdX70srlXPHPH6tbUvgVEZCNpd1D+8I/VK0Q9ShK9QkslHtwj2sjh34daOl+
-	 /mqvE+k1uAoz4Sz8lsX8Z1VS/ww07Y999tcp9JZcFlqEOAia8Ynh4fE4+KoXlDhp+q5hn
-	 mqgPz9G24iAbaWFn8KZujJSZGyH1GCutTHHRQXxUHde9UnA6C+6OTEJ6xIbSB4q8UV4ez
-	 yqh2UqCOHwuQGYYgdFaWmqDrfRCXRcGCyb9vWUHjj6cUwT5Ztw5D8tnR/u3cXhvKr3mMk
-	 hhEhTsm0G9nruys4bcaKG1xo5PEpdKO+KdPFlcCg0yYDAfkgY7NRwLUmVka3AKWcLdg==
+	t=1797243755;
+	b=3435vcg5KT0IyvhMCw6GQBoeFrTPftK6JKzgciHYr8DxmyDuIdpXnQTtqGq4MV4alEUI
+	 ehZPcV8oL8kJZTratbYg9bLpy9kHIUqv2U6jiHi9nQITV3jEZSicfriWAyhQuAd275wKd
+	 ILwlSrQ/X5rFoFlAIcZ7LycToDNDodvjSCmSqFFCF/LpWhjbdeGQmJEKLd94HaWXbR/Sg
+	 PqGzSr/qu4t++T8bPC8nXQEidpkxeHNtPsCoTQMoKr/1UVP0/18lAqc0Fc23GNZED6GUF
+	 RbK12oPzO55Lz7F0v0HycFjAUbs+MEhC1ucbayw4NdtEzh1ZS3Bu7tpQffUFSjICrew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243692;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YsRqrPukuCGGtjBOx/idvx9Dylt7HsSd6hRxf5lvLiY=;
-	b=loEx91gA23wRWYoIb7NKV9D8Ci/hDb6pM6mwNwGhdfDU6Sxwt59WcbnmwcL2ND1klDGm
-	 1VFYCWeC/7yjncyt2pcLDIXOaQ1xoSxqKXhp3KNr/ervDn08UO60lnlt0TiA8FrguAVbO
-	 bZMBDFriS/2huJJqu2TRJqPO2yrZIv2RG1YVyO5usGReqqxBnjt2draGX3ZTm/PDEDyY6
-	 IVKeMOayPAMM9uxSOSphE74fVrUNc16/h0ivWVIDxVyyR88o9NIGjzJrXUJCZZQ2+ahNe
-	 jfBZDg6VyCt0Ofjp0hvfII1wuA69OQsKyQLd2kKn0rWolVyAs4g+CGazhX0o7Kp9e8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243755;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=rotNm6Had45qpbe2p6TtGV4Y2UpzNp4eBIvkOS/MGYg=;
+	b=ByCw1n716PMSE+kOxvpSQIK+IinJO4wI94Gr+Up6Q517w6p/fagQrq0A//FNjxXo8EQd
+	 CGPJgpmzf0qj3uU048YehFyQL5rVd/VMEjTOHMYmCaihS5+xpXOELpeN2KFMrRIuTlXCA
+	 IvIsl3+f7qD2YBdXdV6Auq3dKfVjLJoqhlv2rEujiyaty5GJR4tQf0R1N6BMLCeZEqGDf
+	 CcApfTBLqSlvFfdoykx343gvbcwS6g45aKQohwAyr33Dlc0nk2W1TGdoZOiJvfvVuubin
+	 vk5Wb/nqj0Art/n9JY9QDQ0WbdZQ4KIVm16p8a1bTZvil5KqCkMwKqkqWmcmUciESgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=X842GUKC;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l8IRaNGP;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG3N2RgO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64156606A32E
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:21:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64156606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B06606A329;
+	Mon, 14 Dec 2026 10:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=X842GUKC;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l8IRaNGP
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 536791D000CA
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:21:31 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 05:21:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797243687;
-	 x=1797330087; bh=YsRqrPukuCGGtjBOx/idvx9Dylt7HsSd6hRxf5lvLiY=; b=
-	X842GUKCYbT5ClvP5B9whTcqmeQ17yZ0QSFJDy4uHO+pQd/qnnWqBqXmSFyBdZk6
-	h180Bbmz4DOgoiF09yGv2YNF2OHPTWiq2kAhEDTz+mgvEhcdCbD8qfRCNqtxc/Dx
-	LPcuyOiIPjQp5qR/1ayB4vQj9de4HuT0xAv5w3hHygnW33n+Obc5I1AjXm/7SgvN
-	JOdbC7SKrNxScyoaOfVygwx/zG3i7zafbchiW823AJWZCuviJs2GA0uu/D+aC+Ph
-	EcbeVOvvv+GG8WaVNGrXlFNX3ayOEw1vfy3q7aRIJNLTuRTROCSyFsrJjgUo+vcg
-	PHzIpf0OznUMgUMFvh6/fg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797243687; x=
-	1797330087; bh=YsRqrPukuCGGtjBOx/idvx9Dylt7HsSd6hRxf5lvLiY=; b=l
-	8IRaNGPoanvAe87s0rYXQseebSS+5gj7b+2KVa5iEXQ05d+hxHBQVf9p5w62ZEKX
-	60uQn441yT3xJnUFRTn1cLLNHuTLPOekdp2EyBe118hpZkj/l2xmFqjweoJJW5sN
-	GQT9MAXPDDk6ERl7mtcIkAJI1XVfUC3PPuHjEXh0J9FwSkA7py+/B37I4tyaB018
-	J0O8tNs0enVew/Fhe38BGxy06QQn4GrIGep87SG0DnpbsQOuvxQD4MUUCg27vQwP
-	OU5nYvr4sk20/RE00VC4sP1QAMFtLef2tBQTilS8u2NIW8sYT99jPFAUTBudot4B
-	gsE/q1kw8vuQISeep4CiQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797243687; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:r/PeK+d1EI1ExqBA4xf4+sae5ge9zkfDltvTRNJVnb5Kyz9
-	GUJDPTctkhldkV1rGTxf0kLgX7ZKey63p3G6LP+Zl34gf5i0bt2VAck38/yq4cuG
-	2rV6k9fjkycb1lSzbXdhrkxO8FpzpFIzajUeWKJzN0IrY9ASyx6H2Qd2MUGVoDe8
-	+yxobuxkk0vzn6VrXJep5WjieMWl8FQLh8/o6J1pHK8CQy7f2qNMA9HXC1dl3Fs4
-	XhUZplTFqo05zVQVwRrnckjPWohPv93rV7D+C+g9NdQs+hVIyifPsUsQ+3brvz5y
-	tpN/6QmIbIKq42ZpEmgDDfkLhx/5zwW4tpazjlg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:V8X+dXR61O3MVMokrWme0DEnm05gmhL7woUXtNuJkEc=:o7HLJLLu/ousST66vdJicaj7eSkL9WwUSGDB9IZ+ty8=;
-X-ME-Sender: <xms:JsMfa0YNcxf-BqldwVK1ga_6Mi5oAIVOYNqwEVfMPJiw1NbqogtULg>
-    <xme:JsMfa27iaALD99dn6IP_ifiAuBa601ClZN5mkroDLyFAXDa7RUTr_G9uR0MWFNLen
-    jc5aoJDFbMgL-MVM7m6Wkd8N-aBf7_3TBy3ON4_tu3PuCtwNqNz1mI6>
-X-ME-Received: <xmr:JsMfa1BTI-0mKItPn853iRpOo-7vztKgK-eboD4XpOJvPYs5W_RyOHKpo7XppjmaCBS8pxecKlwXoX6anWkTfogG>
-X-ME-Proxy-Cause: dmFkZTEG2RZ4h4E2aylOlxSC7X7Y/B6LBfGZKkp4IH1nuMaP67A/0dTEOGJE5nK0Zr2BoE
-    DHs3oyMbqd5PCjRbQ+DCHORlrLkgONlt7wDT52OcIHlsX5dO9N13WYcrK6C0SkSMqvcPXn
-    OBFuUo8DWw06EDsJkQCH8ywD+PY97g5zbiXJ9Vrpmvps6uvsIS72StnlccPUF9OKfxdxU/
-    vNoZJZnZGdJwsJF6HPsrv6mMQOZIAUy4+yhOpewOoQK/E4Sx8ASYccM8oRRekMsgRYVRi2
-    unSm/ndudOw4xr0QqnRf4ONq8kUsGFuIDeVFY/vMq8rc0/NF5zxs9780Lb3axRJHlIC6gJ
-    +mp9iVxGKJyeFjucYIkE/M0C3wcS+JVCPpMJF/eTjchFLVatpV8cdREhrAo09bkLb+XKtJ
-    rKdlh5J95a9UrrLR9cJA8DcmRGyZJ/ZHC9GBfTlo6TUEhE0dfqgmYs8aJgYhTbrhUM1/m+
-    fgOmVUr7DC37okH4CxD7hf0LLu931j0+amE0KLjtcNkpakfuLt5hsjeu98Y1tOUEFRizRC
-    nxZDa6zyeJ4lXu/OeER5yh0Dz3iguXXAMpBPS5Hw1cr5rBHHExclrv63gKrKy5YolUiHs3
-    +8bSqf8StKMSp2Z09vKDk7/V61ugu2Oj1nPZ8o4OngTAZ+AKet6k+wzVf6oQ
-X-ME-Proxy: <xmx:JsMfa8tiVTJqHm_tEpdvNQf4OeUCcnlqeDQkwEBTd-RMO5WNG-UfMQ>
-    <xmx:JsMfa6tT7z_Z1KLFIN4u6LJLgvo-BcRF-JEBgPL1gb7UyR1c1T9TMw>
-    <xmx:JsMfawqV2eYE7Mo25oiX7QRTN9Fa0l4IM0fJbQ6U_xjRbqYgMKOy4g>
-    <xmx:JsMfa2NbfrzfqCwCghlpb_6bmSD5pFh1u2k1FgnV2qzJ2R6a7p9vvA>
-    <xmx:J8Mfa8PLT4s0221xMvcZqi8OMXGbBNieNWxa3PpLF5Tnnd-pUCmfYYC3>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 05:21:20 -0500 (EST)
-Date: Mon, 14 Dec 2026 19:21:17 +0900 (JST)
-Message-Id: <20261214.192117.1730205677385230272.tomo@flapping.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: engineer.jjhama@gmail.com, fujita.tomonori@gmail.com,
- tmgross@umich.edu, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v6 1/2] rust: net: phy: make &mut Device mean
- exclusive access
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <179723377676.3136.5016019510360969982@kernel.org>
-References: <20261210-exp-phy-rs-maybelocked-v6-1-9906ef758ec7@gmail.com>
-	<179723377676.3136.5016019510360969982@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG3N2RgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA5F1F00936;
+	Mon, 14 Dec 2026 10:22:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797243755;
+	bh=rotNm6Had45qpbe2p6TtGV4Y2UpzNp4eBIvkOS/MGYg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=SG3N2RgOBcaITwckjemtwTXzS5gUt/z4Yhi+CxgyTcXTvjLceNylhIHN/LeMGejzC
+	 XQOWGthguSgA2mosGEDZrGvDRp+2a2qwjZBvXvigbBKnvntD+RdyG0eqV1e60QVglo
+	 epBeIMciA+Sdeag7PQMyXSevob4AoULJdYsUxxkDdljnKHD79I0anoYDgtdov2PIiG
+	 ai/lZKcvGfHKi3rOAcgaS28R39vLkfo99gCMhNCqa8q9OfP5EePE0uU3Siz/zzVJ0L
+	 RDTD3z9WRdH706YsR++NQGKwU+GouJirj12W3sTuVL9czACKV5TaUVstrFFdEu3HMw
+	 ZYjShF9ofRoyg==
+Message-ID: <2ebac2a3-df09-44b5-bf35-6820e383384a@kernel.org>
+Date: Mon, 14 Dec 2026 11:22:30 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -133,41 +50,96 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v3] selftests: net: hsr: reject duplicate ping
+ replies
+Content-Language: fr
+To: Mariano Baragiola <mbaragiola@linux.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org,
+ hangbin.liu@linux.dev, Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+References: <20261210101706.2637760-1-mbaragiola@linux.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
+ YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
+ c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
+ WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
+ CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
+ nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
+ TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
+ nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
+ VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
+ 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
+ YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
+ AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
+ EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
+ /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
+ MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
+ cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
+ iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
+ jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
+ 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
+ VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
+ BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
+ ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
+ 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
+ 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
+ 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
+ mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
+ Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
+ Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
+ Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
+ x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
+ V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
+ Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
+ HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
+ 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
+ Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
+ voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
+ KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
+ UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
+ vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
+ mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
+ JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261210101706.2637760-1-mbaragiola@linux.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 07:36:16 +0000
-netdev-bot+sashiko@kernel.org wrote:
+Hi Mariano,
 
-> [Severity: High]
-> Does soft_reset_callback() still give out a &mut Device on paths that
-> lack the exclusive access from_raw_mut() requires?
-> 
-> The SAFETY comment says the phy_mii_ioctl() path is outside the
-> guarantee. Even so, from_raw_mut() is called unconditionally, and its
-> precondition says "the caller must have the exclusive access that
-> [Device] describes".
++cc Sebastian
 
-We agreed on v3 to treat the phy_mii_ioctl() path as an exception:
-https://lore.kernel.org/r/bfd7a44f-2bba-4aee-9758-1dd88f94566f@lunn.ch
+On 10/12/2026 11:17, Mariano Baragiola wrote:
+> The output normalizer in do_ping_long() discards ping's duplicate
+> counter. A summary with ten replies, one or more duplicates, and no
+> loss can therefore pass even though the test says that it rejects
+> duplicates.
 
-> The other part of the justification is that an unlocked phy_init_hw()
-> call comes from "a MAC driver that then ensures exclusive access". Does
-> that hold for in-tree callers? bcmgenet_irq_task() runs from a work item
-> while the PHY state machine is active:
-> 
-> drivers/net/ethernet/broadcom/genet/bcmgenet.c:bcmgenet_irq_task() {
->     ...
-> 	if (status & UMAC_IRQ_PHY_DET_R &&
-> 	    priv->dev->phydev->autoneg != AUTONEG_ENABLE) {
-> 		phy_init_hw(priv->dev->phydev);
-> 		genphy_config_aneg(priv->dev->phydev);
-> 	}
->     ...
-> }
-> 
-> tc35815_restart() does the same from tc35815_restart_work.
+For some reason, the hsr_ping.sh got unstable recently:
 
-This is an existing race, like the phy_mii_ioctl() path. I think it is
-reasonable for this series to treat it as an exception too.
+https://netdev.bots.linux.dev/contest.html?remote=virt-net-extra-dbg&test=hsr-ping-sh
+
+For example, here, duplications are visible:
+
+  # Expect to send and receive 10 packets and no duplicates.
+  # Full message: 10 packets transmitted, 10 received, +1 duplicates, 0% packet loss, time 924ms.
+  # FAIL: Longer ping test failed (ns2).
+
+https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-extra-dbg/results/953449/2-hsr-ping-sh/
+
+This is only visible when using a debug kernel. Maybe in this mode, it
+is more likely to have duplications? Do you mind having a look, please?
+
+pw-bot: cr
+
+Or is it due to Sebastian's series?
+
+https://lore.kernel.org/20261210-hsr_ptp-v15-0-a18a18130a52@linutronix.de
+
+Cheers,
+Matt
