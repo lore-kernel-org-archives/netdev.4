@@ -1,80 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278073;
-	b=5lx4YuBoHKN4tsu5mtQZze2eDOWvgRRm1nAdMB6iJfst4xupQGzsouuXK40oBY+WfxS9
-	 aAoPNqJf9nhjTBb+c8l9D1Y8pQmXBQtsqUvuWd1O73ToKWUjnyyfR3FmqMOHvthYf+3Gd
-	 WUEP30lOZCgYarkGD1OOoGKIayz1SpxFDsi3D0WRFFFeQcHpbP1cfNDQ9LjAo8ThkEuva
-	 XRduFiV0NSNgwUJxHskmVf1Fo/kPDMgMyK2YxybIwY7XiaeAaIpDXzoSrYL+TkBwfS3jT
-	 M6Ze/kG6radwnx56bReNdnRmiYJln9gc1V6q3wTqabWC/pSxAKUGJ1HsftRQkx0EsnQ==
+	t=1797278082;
+	b=I+5CJZC3wDdjEcaos7ESHjvI3pTkEp7gasoqJiDLSHows3gnvNpXXf0q2vA7JFxuepQY
+	 mpZPGkh2EvFCnPY/8WUpanmV1NJ+mAATjuKL5ocZEqPVITLGd2ictez7qTKgl4R1/UXNH
+	 J3L5GwYF1G5tX4C1yZNObY2trX/Sgc8Va6dnMtg8YxcxVDGRvMdf7LDKMpycgic35t/sq
+	 RR3sHvSpwd1llT+liwaI6yH5ruYiE/hlLF6XoWElQRFJpRD/MDo23wnDOKafl1xCEx99I
+	 gqRlnJIjduK+JNH/40+NO7jJ2Fg2N5h566vr6BmKxEyWkM9b2O5LSWjoW2t748/sokA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278073;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZPZYvfxEsAObiyT9+AaFL5ohInrjtu9sD3+5HeGV2qI=;
-	b=GUY9L2BpDovsgI2FkgBkYWY9iUckNMF1hkVGCGCmM8JbswmLZZWxLqv1gawM2Fyk1RvX
-	 UCP1I5VIauDrnyYnKvHn66+QNYffbVgaKgzDN6vAI+pTMzJedcONpwti+hw6KGY+Ns5B+
-	 5MmdPxWh+YbUtNm1tf+P+xvXw7n/2EMln7Eu+FpQ++mSs94pChB+Xw9UpCapo3UnEciMh
-	 IuVMbhyO6GB6ml8MJYb9F9F0DeIV6uqTwI8xod9linxG5s71wL0oXv/oXtC0UBiH34U4f
-	 kMyItmBrwYonkNhZlVPqRJ2162VI059OXiJbq4bK6BUgl+94vaSWMq/Xowj5AvrxUxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278082;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/5flBRnObhQOXG8B8tJ87XPVJSA3fayUSkvp6FFhG3A=;
+	b=FtvCXMmTnuwgfukn4jdUDYCnANOUH7gWlKCFltPIG/LvMGUMN5OVH3BZ09v3doGeCiuO
+	 QArdWYXnA5xX1JWk8uSmsd3dczYoM/QiOj8Gg+j3mSFiZdoX9/irVW2ZAPl0Knyym7luI
+	 UL4Jn8W79AOrzcs2Bn0Z3t4HAFjZUas4u3A8c+SWnjkFw/y2rFA+aX1khF4AWqm95P5GK
+	 1b4uPXJ/mOBKyOoOb92fKXb0lJ5N9HCcbPUwixCQvUQgyon8bhtE03oXQUNeUUJI4m7+R
+	 ACed8Sgb1SIgauoXwssHys60Sce2Jk7555KhctITkUoMJVwObw5D2U7sUEi1SA8ftKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=aZpU3ZMh;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhpFl+ga;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1FD606A337;
-	Mon, 14 Dec 2026 19:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D1FD606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550BF606A322;
+	Mon, 14 Dec 2026 19:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=aZpU3ZMh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797278071; bh=e6fSlXtT/Fy2/v+Wx7Wn6mvKeHGClVYP3reE/rmUha8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aZpU3ZMhH1477pWfNBY2hEtN42BtfDbhGDueSGM3eWC6F2jvVnFMF0HwpBi6ZkOPH
-	 a5mwCr1hN8MSW+Yg3veQWfDpPS9jFd30Yz0kYXELeJO20v7hmNFTQS0QCY6xD11BLF
-	 IRqCyZ4Ajig+rNyt9HUsCsgrILGuqVd1MlsmOb/6LLFdaRFjBmuSg76I7VHLEFE1RF
-	 VQe4NM5/hual+xt9YuMn6bO+LSw6Z9A8Qrty9nx7XP7tgoU1U9hs0Ahl5/itcVFUEf
-	 U6CZKBGJLwj4gnFoPxzyK7V4D8JmqzrtNAQ9Fom6ci6QYpwekj7pQ4keD80l//IUwK
-	 1tmoC1Z660MVA==
-Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 53AA244C0848;
-	Mon, 14 Dec 2026 20:54:31 +0100 (CET)
-From: Alexandre Cassen <acassen@corp.free.fr>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 4/4] net/mlx5e: TC, allow postdecrypt_chain with IPsec packet offload
-Date: Mon, 14 Dec 2026 20:54:18 +0100
-Message-ID: <20261214195423.1399212-5-acassen@corp.free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214195423.1399212-1-acassen@corp.free.fr>
-References: <20261214195423.1399212-1-acassen@corp.free.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhpFl+ga
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04EF41F01566;
+	Mon, 14 Dec 2026 19:54:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797278082;
+	bh=/5flBRnObhQOXG8B8tJ87XPVJSA3fayUSkvp6FFhG3A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BhpFl+ga7elaq32xCzBsWXTIR43MprIucI7qybowTK9xoNMTEb66nLgxRdGIou78H
+	 NRcsm9Er7Gi8DMjusNYhh3OT5V4jGoi3ThnxuNtNL41gPzjHxeNvO3dbvZjOw/8xu/
+	 dsR8rdSmAD6vHYM2sunD56436cUtGZNERMuKD0TR/bmFpaX7g1cunYFYy8UxdsWuEB
+	 QnOtoTZ3Pu7AkhvHpNp96TrxRzuEdJVHbgLUesqMV3Eufe0B1KZ7N+cOEM153V7vX3
+	 RzjYl7ov+c32vBJpSxzKABOHxFzayEmIyEoxF0796TL1rKZ2wP5E1Im+0fISpJO5il
+	 Rk7e3VRYdwfkQ==
+Subject: Re: [PATCH net v4] tls: charge decrypted records held on rx_list to
+ the socket
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
+ sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, vakul.garg@nxp.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, security@kernel.org
+Date: Mon, 14 Dec 2026 19:54:40 +0000
+Message-ID: <179727808049.3136.6098114296534792779@kernel.org>
+In-Reply-To: <20261210-tls-rxlist-rmem-v4-1-444a3b8aec19@certik.com>
+References: <20261210-tls-rxlist-rmem-v4-1-444a3b8aec19@certik.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,318 +65,298 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-TC offload and IPsec offload are mutually exclusive on a netdev. A TC
-rule and an IPsec RX rule each write the whole flow_tag. The order of
-TC and IPsec is also not aligned between SW and HW.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-A filter of postdecrypt_chain matches after IPsec decryption and keeps
-the IPsec marker in the flow_tag. The devlink param makes this order
-explicit. Let these filters coexist with the IPsec packet offload
-SA and policies.
+Critical: 0 · High: 1 · Medium: 3 · Low: 1
 
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
- Documentation/networking/devlink/mlx5.rst     |  6 ++--
- .../mellanox/mlx5/core/en_accel/en_accel.h    | 34 +++++++++++++++----
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 26 ++++++++++----
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 33 +++++++++++++-----
- include/linux/mlx5/driver.h                   | 11 ++++--
- 5 files changed, 85 insertions(+), 25 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/Documentation/networking/devlink/mlx5.rst b/Documentation/networking/devlink/mlx5.rst
-index 79b3217e259d..614f79429310 100644
---- a/Documentation/networking/devlink/mlx5.rst
-+++ b/Documentation/networking/devlink/mlx5.rst
-@@ -164,8 +164,10 @@ parameters.
-      - u32
-      - driverinit
-      - Index of the TC chain for IPsec decrypted packets in NIC mode. The
--       parameter has no effect in switchdev mode. The chain supports
--       neither the ``goto`` action nor connection tracking.
-+       parameter has no effect in switchdev mode. An ingress filter of this
-+       chain matches the packets that IPsec packet offload has decrypted.
-+       It can be offloaded with IPsec packet offload SA and policies. The
-+       chain supports neither the ``goto`` action nor connection tracking.
- 
-        In software, a filter of this chain is only reached through a
-        ``goto`` action.
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-index 799e67d746a3..8c652dab6985 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h
-@@ -225,28 +225,50 @@ mlx5e_accel_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
- 	       mlx5e_ktls_shampo_can_merge(skb, cqe);
- }
- 
--static inline int mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev)
-+static inline bool mlx5e_offload_blocked(const u64 *num_block,
-+					 enum mlx5_offload_class class)
-+{
-+	return num_block[MLX5_OFFLOAD_EXCL] ||
-+	       (class != MLX5_OFFLOAD_POSTDECRYPT &&
-+		num_block[MLX5_OFFLOAD_POSTDECRYPT]);
-+}
-+
-+static inline int
-+__mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev,
-+			       enum mlx5_offload_class class)
- {
- 	int ret = 0;
- 
- 	spin_lock_bh(&mdev->offload_block.lock);
--	if (mdev->offload_block.num_block_accel)
-+	if (mlx5e_offload_blocked(mdev->offload_block.num_block_accel, class))
- 		ret = -EBUSY;
- 	else
--		mdev->offload_block.num_block_tc++;
-+		mdev->offload_block.num_block_tc[class]++;
- 	spin_unlock_bh(&mdev->offload_block.lock);
- 
- 	return ret;
- }
- 
--static inline void mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev)
-+static inline int mlx5e_accel_block_tc_offload(struct mlx5_core_dev *mdev)
-+{
-+	return __mlx5e_accel_block_tc_offload(mdev, MLX5_OFFLOAD_EXCL);
-+}
-+
-+static inline void
-+__mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev,
-+				 enum mlx5_offload_class class)
- {
- 	spin_lock_bh(&mdev->offload_block.lock);
--	if (!WARN_ON_ONCE(!mdev->offload_block.num_block_tc))
--		mdev->offload_block.num_block_tc--;
-+	if (!WARN_ON_ONCE(!mdev->offload_block.num_block_tc[class]))
-+		mdev->offload_block.num_block_tc[class]--;
- 	spin_unlock_bh(&mdev->offload_block.lock);
- }
- 
-+static inline void mlx5e_accel_unblock_tc_offload(struct mlx5_core_dev *mdev)
-+{
-+	__mlx5e_accel_unblock_tc_offload(mdev, MLX5_OFFLOAD_EXCL);
-+}
-+
- static inline int mlx5e_accel_init_rx(struct mlx5e_priv *priv)
- {
- 	return mlx5e_ktls_init_rx(priv);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index 9fdaece133d9..4af46b814afa 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@ -2589,13 +2589,23 @@ static bool accel_ipsec_should_block_tc(struct mlx5e_ipsec_sa_entry *sa_entry)
- 		sa_entry->attrs.dir == XFRM_DEV_OFFLOAD_IN;
- }
- 
-+/* Crypto offload leaves the ESP header on the decrypted packet */
-+static enum mlx5_offload_class
-+accel_ipsec_offload_class(struct mlx5e_ipsec_sa_entry *sa_entry)
-+{
-+	return sa_entry->attrs.type == XFRM_DEV_OFFLOAD_PACKET ?
-+	       MLX5_OFFLOAD_POSTDECRYPT : MLX5_OFFLOAD_EXCL;
-+}
-+
- int mlx5e_accel_ipsec_fs_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- {
-+	enum mlx5_offload_class class = accel_ipsec_offload_class(sa_entry);
- 	bool block_tc = accel_ipsec_should_block_tc(sa_entry);
- 	int err;
- 
- 	if (block_tc) {
--		err = mlx5e_accel_block_tc_offload(sa_entry->ipsec->mdev);
-+		err = __mlx5e_accel_block_tc_offload(sa_entry->ipsec->mdev,
-+						     class);
- 		if (err)
- 			return err;
- 	}
-@@ -2612,12 +2622,13 @@ int mlx5e_accel_ipsec_fs_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- 
- err_out:
- 	if (block_tc)
--		mlx5e_accel_unblock_tc_offload(sa_entry->ipsec->mdev);
-+		__mlx5e_accel_unblock_tc_offload(sa_entry->ipsec->mdev, class);
- 	return err;
- }
- 
- void mlx5e_accel_ipsec_fs_del_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- {
-+	enum mlx5_offload_class class = accel_ipsec_offload_class(sa_entry);
- 	struct mlx5e_ipsec_rule *ipsec_rule = &sa_entry->ipsec_rule;
- 	struct mlx5_core_dev *mdev = mlx5e_ipsec_sa2dev(sa_entry);
- 
-@@ -2626,7 +2637,7 @@ void mlx5e_accel_ipsec_fs_del_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- 		mlx5_packet_reformat_dealloc(mdev, ipsec_rule->pkt_reformat);
- 
- 	if (accel_ipsec_should_block_tc(sa_entry))
--		mlx5e_accel_unblock_tc_offload(mdev);
-+		__mlx5e_accel_unblock_tc_offload(mdev, class);
- 
- 	if (sa_entry->attrs.dir == XFRM_DEV_OFFLOAD_OUT) {
- 		tx_ft_put(sa_entry->ipsec, sa_entry->attrs.type);
-@@ -2683,7 +2694,8 @@ int mlx5e_accel_ipsec_fs_add_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
- {
- 	int err;
- 
--	err = mlx5e_accel_block_tc_offload(pol_entry->ipsec->mdev);
-+	err = __mlx5e_accel_block_tc_offload(pol_entry->ipsec->mdev,
-+					     MLX5_OFFLOAD_POSTDECRYPT);
- 	if (err)
- 		return err;
- 
-@@ -2698,7 +2710,8 @@ int mlx5e_accel_ipsec_fs_add_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
- 	return 0;
- 
- err_out:
--	mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev);
-+	__mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev,
-+					 MLX5_OFFLOAD_POSTDECRYPT);
- 	return err;
- }
- 
-@@ -2709,7 +2722,8 @@ void mlx5e_accel_ipsec_fs_del_pol(struct mlx5e_ipsec_pol_entry *pol_entry)
- 
- 	mlx5_del_flow_rules(ipsec_rule->rule);
- 
--	mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev);
-+	__mlx5e_accel_unblock_tc_offload(pol_entry->ipsec->mdev,
-+					 MLX5_OFFLOAD_POSTDECRYPT);
- 
- 	if (pol_entry->attrs.dir == XFRM_DEV_OFFLOAD_IN) {
- 		rx_ft_put_policy(pol_entry->ipsec,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index ea808987e097..2683f6bc0215 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -46,6 +46,7 @@
- #include <net/dst_metadata.h>
- #include "devlink.h"
- #include "en.h"
-+#include "en_accel/en_accel.h"
- #include "en_accel/ipsec.h"
- #include "en/tc/post_act.h"
- #include "en/tc/act_stats.h"
-@@ -4985,6 +4986,8 @@ static bool is_flow_rule_duplicate_allowed(struct net_device *dev,
-  * same interface.
-  * Additionally, as IPsec and TC order is not aligned between software and
-  * hardware-offload, only one is allowed for a specific interface.
-+ * A filter of postdecrypt_chain coexists with IPsec packet offload. It matches
-+ * after IPsec decryption and keeps the IPsec marker in the flow_tag.
-  */
- static bool is_tc_accel_check_needed(struct net_device *filter,
- 				     struct mlx5e_priv *priv)
-@@ -4998,9 +5001,18 @@ static bool is_tc_accel_check_needed(struct net_device *filter,
- 	return true;
- }
- 
-+static enum mlx5_offload_class
-+mlx5e_tc_offload_class(struct mlx5e_priv *priv, struct flow_cls_offload *f)
-+{
-+	return is_postdecrypt_chain_filter(priv, f) ?
-+	       MLX5_OFFLOAD_POSTDECRYPT : MLX5_OFFLOAD_EXCL;
-+}
-+
- static int mlx5e_tc_block_accel_offload(struct net_device *filter,
--					struct mlx5e_priv *priv)
-+					struct mlx5e_priv *priv,
-+					struct flow_cls_offload *f)
- {
-+	enum mlx5_offload_class class = mlx5e_tc_offload_class(priv, f);
- 	struct mlx5_core_dev *mdev = priv->mdev;
- 	int ret = 0;
- 
-@@ -5008,24 +5020,27 @@ static int mlx5e_tc_block_accel_offload(struct net_device *filter,
- 		return 0;
- 
- 	spin_lock_bh(&mdev->offload_block.lock);
--	if (mdev->offload_block.num_block_tc)
-+	if (mlx5e_offload_blocked(mdev->offload_block.num_block_tc, class))
- 		ret = -EBUSY;
- 	else
--		mdev->offload_block.num_block_accel++;
-+		mdev->offload_block.num_block_accel[class]++;
- 	spin_unlock_bh(&mdev->offload_block.lock);
- 
- 	return ret;
- }
- 
- static void mlx5e_tc_unblock_accel_offload(struct net_device *filter,
--					   struct mlx5e_priv *priv)
-+					   struct mlx5e_priv *priv,
-+					   struct flow_cls_offload *f)
- {
-+	enum mlx5_offload_class class = mlx5e_tc_offload_class(priv, f);
-+
- 	if (!is_tc_accel_check_needed(filter, priv))
- 		return;
- 
- 	spin_lock_bh(&priv->mdev->offload_block.lock);
--	if (!WARN_ON_ONCE(!priv->mdev->offload_block.num_block_accel))
--		priv->mdev->offload_block.num_block_accel--;
-+	if (!WARN_ON_ONCE(!priv->mdev->offload_block.num_block_accel[class]))
-+		priv->mdev->offload_block.num_block_accel[class]--;
- 	spin_unlock_bh(&priv->mdev->offload_block.lock);
- }
- 
-@@ -5041,7 +5056,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
- 	if (!mlx5_esw_hold(priv->mdev))
- 		return -EBUSY;
- 
--	err = mlx5e_tc_block_accel_offload(dev, priv);
-+	err = mlx5e_tc_block_accel_offload(dev, priv, f);
- 	if (err)
- 		goto esw_release;
- 
-@@ -5090,7 +5105,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
- err_free:
- 	mlx5e_flow_put(priv, flow);
- out:
--	mlx5e_tc_unblock_accel_offload(dev, priv);
-+	mlx5e_tc_unblock_accel_offload(dev, priv, f);
- 	mlx5_esw_put(priv->mdev, is_postdecrypt_chain_filter(priv, f));
- esw_release:
- 	mlx5_esw_release(priv->mdev);
-@@ -5133,7 +5148,7 @@ int mlx5e_delete_flower(struct net_device *dev, struct mlx5e_priv *priv,
- 	trace_mlx5e_delete_flower(f);
- 	mlx5e_flow_put(priv, flow);
- 
--	mlx5e_tc_unblock_accel_offload(dev, priv);
-+	mlx5e_tc_unblock_accel_offload(dev, priv, f);
- 	mlx5_esw_put(priv->mdev, is_postdecrypt_chain_filter(priv, f));
- 	return 0;
- 
-diff --git a/include/linux/mlx5/driver.h b/include/linux/mlx5/driver.h
-index 5e934ac18cc0..7964afb69f11 100644
---- a/include/linux/mlx5/driver.h
-+++ b/include/linux/mlx5/driver.h
-@@ -737,6 +737,13 @@ enum mlx5_wc_state {
- 	MLX5_WC_STATE_SUPPORTED,
- };
- 
-+/* Only IPsec packet offload and TC flows on decrypted packets coexist */
-+enum mlx5_offload_class {
-+	MLX5_OFFLOAD_EXCL,
-+	MLX5_OFFLOAD_POSTDECRYPT,
-+	MLX5_OFFLOAD_CLASS_NUM,
-+};
-+
- struct mlx5_core_dev {
- 	struct device *device;
- 	enum mlx5_coredev_type coredev_type;
-@@ -791,9 +798,9 @@ struct mlx5_core_dev {
- 		/* Protects the fields below. */
- 		spinlock_t lock;
- 		/* Counts accel users/rules which block TC. */
--		u64 num_block_tc;
-+		u64 num_block_tc[MLX5_OFFLOAD_CLASS_NUM];
- 		/* Counts TC flows which block accel protocols. */
--		u64 num_block_accel;
-+		u64 num_block_accel[MLX5_OFFLOAD_CLASS_NUM];
- 	} offload_block;
- #ifdef CONFIG_MLX5_MACSEC
- 	struct mlx5_macsec_fs *macsec_fs;
+- [High] tls: blocking tls_sw_recvmsg() deadlocks in TCP zero-window band
+  below rcvbuf
+- [Medium] The commit message says async readers "stop and drain when
+  charged rx_list memory reaches sk_rcvbuf".
+- [Medium] A reader that only peeks can stall permanently once
+  `ctx->rx_list_forced` is set.
+- [Medium] tls: forced-peek reserve uses non-copy anchor truesize equal
+  to tcp_inq()
+- [Low] The marked-peek reservation in tls_sw_recvmsg()
+  (`__sk_rmem_schedule(sk, reserve, false)`, with reserve > PAGE_SIZE)…
+
+--
+
+tls: charge decrypted records held on rx_list to the socket
+
+This commit charges decrypted TLS records that are retained on rx_list
+(by MSG_PEEK or partial reads) to the socket's receive memory. Normal
+charges are bounded by sk_rcvbuf, and at most one record can be
+force-charged. It also adds an async-read retry path, sends a TCP window
+update when charged rx_list memory is freed, exports
+sk_forced_mem_schedule() and __tcp_cleanup_rbuf(), and adds selftests.
+
+[ ... ]
+
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index 5f02d03a2d9c2..37fbc99074c40 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+
+[ ... ]
+
+> @@ -1904,6 +1975,32 @@ int tls_sw_recvmsg(struct sock *sk,
+>  
+>  		rxm = strp_msg(tls_strp_msg(ctx));
+>  		tlm = tls_msg(tls_strp_msg(ctx));
+> +		if (is_peek && ctx->rx_list_forced) {
+
+[ ... ]
+
+> +			reserve = max_t(unsigned int, tls_strp_msg(ctx)->truesize,
+> +					SKB_TRUESIZE(0) + PAGE_SIZE +
+> +					PAGE_ALIGN(rxm->full_len));
+> +			rmem = atomic_read(&sk->sk_rmem_alloc);
+> +
+> +			if (rmem >= (unsigned int)READ_ONCE(sk->sk_rcvbuf) ||
+> +			    reserve > INT_MAX || rmem > INT_MAX - reserve ||
+> +			    !__sk_rmem_schedule(sk, reserve, false))
+> +				goto recv_end;
+> +		}
+
+[Severity: Medium]
+Is tls_strp_msg(ctx)->truesize a single-record size at this point?
+
+In non-copy mode, tls_strp_read_sock() calls
+tls_strp_load_anchor_with_queue(strp, inq) with inq = tcp_inq(sk).
+That sets anchor->truesize to offset + len, which covers the whole
+unread TCP receive queue.
+
+tls_strp_msg_load() only reloads the anchor with stm.full_len when
+force_refresh is true. tls_read_flush_backlog() returns false for
+records inside a 128K window while tcp_inq(sk) > max_rec. So from the
+second record of a marked peek, released is false and the anchor
+truesize still spans everything queued in sk_receive_queue.
+
+reserve then becomes offset + tcp_inq(sk), possibly several megabytes,
+for every record. In non-copy mode the anchor itself never lands on
+rx_list. The retained skb is a new cleartext skb for one record, and
+only copy mode can hand the anchor over via tls_strp_msg_detach().
+
+That seems to have two effects:
+
+  - The INT_MAX - reserve check and __sk_rmem_schedule() test the size
+    of the whole queue. A peek can stop early under a memcg limit, at
+    tcp_mem[2], or on an SO_RCVBUFFORCE socket near INT_MAX, even when
+    the record being decrypted would fit.
+  - Each record raises sk_forward_alloc, tcp_memory_allocated and the
+    memcg charge by the whole queue, and sock_rfree() and
+    sk_mem_reclaim() then hand the excess back. That is O(records * inq)
+    charge churn per peek. It can force proto_memory_pcpu_drain() and
+    may push tcp_memory_allocated past tcp_mem[1] long enough to enter
+    memory pressure spuriously.
+
+Was the intent to size reserve from rxm->full_len alone, or to use the
+anchor truesize only when ctx->strp.copy_mode is set?
+
+[Severity: Medium]
+Can a reader that only peeks stall here once rx_list_forced is set?
+
+This gate exits before decrypting a record that tls_rx_rec_wait() has
+already reported as ready. sk_rmem_alloc includes that record's ciphertext
+in sk_receive_queue. The only path that releases it is the
+decrypt-and-consume step that the gate skips:
+
+  tls_rx_rec_done()
+    tls_strp_msg_consume()
+      tcp_read_done()
+        tcp_eat_recv_skb()
+          sock_rfree()
+
+This sequence seems to reach that state:
+
+  - a non-peek recv() partially reads a record while TCP's queue is near
+    sk_rcvbuf
+  - put_on_rx_list -> tls_rx_list_add(retain=true) cannot fit the
+    remainder, so it force-charges it, sets rx_list_forced and leaves
+    rmem > rcvbuf
+  - every later MSG_PEEK, including a blocking MSG_PEEK | MSG_WAITALL,
+    sees rmem >= rcvbuf and returns only the rx_list bytes
+
+Peeks never consume, so TCP keeps advertising a zero window.
+tcp_rcv_space_adjust() only runs from tcp_read_done(), so the buffer does
+not autotune either. rx_list_forced is cleared only when rx_list becomes
+empty.
+
+Meanwhile tls_sk_poll() keeps reporting EPOLLIN because rx_list is not
+empty:
+
+    if (skb_queue_empty_lockless(&ctx->rx_list) &&
+        (!tls_strp_msg_ready(ctx) ||
+         READ_ONCE(ctx->key_update_pending)))
+        mask &= ~(EPOLLIN | EPOLLRDNORM);
+
+Take an application that peeks for a message spanning the rx_list record
+and the next record, which is already fully queued on the socket. It would
+spin forever. Plain TCP MSG_PEEK and the pre-patch TLS code both return
+those bytes.
+
+The commit message says:
+
+  Later peeks retry the reservation, so they can progress once memory
+  becomes available or the receive buffer grows
+
+For a peek-only reader, isn't the memory counted here releasable only by
+the decryption that this gate blocks?
+
+[Severity: Low]
+Does this reservation survive until the decrypted record is charged?
+
+Between __sk_rmem_schedule() and tls_rx_list_add(), the loop runs
+tls_rx_rec_done(). In non-copy mode that goes through:
+
+  tls_strp_msg_consume()
+    tcp_read_done()
+      tcp_eat_recv_skb()
+        sock_rfree()
+          sk_mem_uncharge()
+            sk_mem_reclaim()
+
+sk_mem_reclaim() returns any reclaimable sk_forward_alloc of PAGE_SIZE or
+more. reserve is larger than PAGE_SIZE, so this seems to include the
+reservation that was just taken.
+
+tls_rx_list_charge() then calls sk_rmem_schedule() again. Suppose global
+or memcg pressure appears after the probe and that call fails. The
+retained peek record then falls back to sk_forced_mem_schedule(), which
+charges memcg with __GFP_NOFAIL and skips the tcp_mem limit.
+
+Is this reservation a capacity probe rather than a guarantee for the
+later charge? It also adds a charge/uncharge round trip against
+memory_allocated and memcg on every marked-peek iteration.
+
+The commit message also says "Reclaim any unused speculative receive
+reservation on exit." Wouldn't the sk_mem_reclaim() added at end: then
+usually have nothing left to reclaim?
+
+[ ... ]
+
+> @@ -1967,7 +2064,16 @@ int tls_sw_recvmsg(struct sock *sk,
+>  put_on_rx_list:
+>  				decrypted += chunk;
+>  				len -= chunk;
+> -				__skb_queue_tail(&ctx->rx_list, skb);
+> +				if (tls_rx_list_add(sk, ctx, skb, false,
+> +						    !async || is_peek)) {
+> +					async_retry = async && !is_peek;
+> +					goto recv_end;
+> +				}
+> +				if (atomic_read(&sk->sk_rmem_alloc) >=
+> +				    READ_ONCE(sk->sk_rcvbuf)) {
+> +					async_retry = async && !is_peek;
+> +					goto recv_end;
+> +				}
+
+[Severity: High]
+Does stopping only at sk_rcvbuf leave TCP able to open a window for the
+next record?
+
+__tcp_select_window() advertises a zero window well before
+sk_rmem_alloc reaches sk_rcvbuf:
+
+    if (free_space < (allowed_space >> 4) || free_space < mss)
+        return 0;
+
+With sk_rcvbuf = 262144 and the default scaling, allowed_space is about
+131072 and the cutoff is about 8192 bytes of free space. That means
+sk_rmem_alloc around 249600 already gives a zero window. With a large
+rcv_mss on loopback or jumbo-frame links, the cutoff moves tens of
+kilobytes further below sk_rcvbuf.
+
+Suppose the charged rx_list records leave sk_rmem_alloc in that band.
+tls_rx_list_add() succeeds and this check does not fire. When
+decrypted + copied < target (MSG_WAITALL or SO_RCVLOWAT), the loop
+goes back to tls_rx_rec_wait() and sleeps while still holding the
+charged records.
+
+Part of the next record may still arrive under the last advertised
+window, but rx_list alone keeps free_space below the cutoff. The window
+stays at zero and the sender can only send zero-window probes. The rest
+of the next record never arrives, so the reader sleeps until its
+timeout, or forever.
+
+This seems reachable on two paths:
+
+  - async non-peek reads on TLS 1.2. Non-zc or ITER_KVEC callers such
+    as kernel_recvmsg() queue records on rx_list before draining them.
+  - blocking MSG_PEEK | MSG_WAITALL, including with synchronous crypto.
+
+Before the patch the rx_list skbs were not charged, so decrypting
+released the ciphertext, reopened the window, and these reads made
+progress.
+
+The commit message says the reader stops and drains "so a blocking
+reader does not wait for a record that cannot arrive". Should the stop
+condition instead check whether TCP can still advertise room for the
+next record, for example via tcp_space() or the next record's length?
+Comparing sk_rmem_alloc against sk_rcvbuf misses this band.
+
+The peek_window_update test peeks with MSG_DONTWAIT, so it would not
+catch a blocking peek stuck here.
+
+[Severity: Medium]
+The commit message says:
+
+  Stop and drain when charged rx_list memory reaches sk_rcvbuf, so a
+  blocking reader does not wait for a record that cannot arrive.
+
+Is sk_rmem_alloc the right counter for that? On a kTLS socket it also
+counts the TCP receive queue skbs that hold ciphertext tls_strp has not
+consumed yet. They are released only through
+tls_strp_msg_consume()->tcp_read_done()->tcp_eat_recv_skb().
+
+Consider a receiver that is the bottleneck while the sender fills the
+window. sk_rmem_alloc stays near sk_rcvbuf, and tls_read_flush_backlog()
+keeps refilling it during the read. Each async non-peek record then
+either fails the non-retained charge in tls_rx_list_charge():
+
+    failed = overflow || rmem >= rcvbuf || size > rcvbuf - rmem ||
+             !sk_rmem_schedule(sk, skb, size);
+
+or trips the check after the add above. Both set async_retry and jump to
+recv_end.
+
+The retry path only resumes when the read is still below target:
+
+    if (async_retry && err >= 0 && len &&
+        decrypted + copied < target &&
+        skb_queue_empty(&ctx->rx_list)) {
+        ...
+        async = false;
+        async_copy_bytes = 0;
+        goto recv_again;
+    }
+
+For a plain recv() without MSG_WAITALL, sock_rcvlowat() gives a target
+of 1. Would the call now return after about one record? Before the patch
+it kept submitting async decryptions while tls_strp_msg_ready() was true.
+
+With MSG_WAITALL, wouldn't each pass become submit, then
+tls_decrypt_async_wait(), then drain, then goto recv_again, with only
+about one record in flight per wait?
+
+The forced MSG_PEEK gate checks the same socket-wide total. It can also
+stop while rx_list holds much less than sk_rcvbuf.
+
+Could rx_list memory be tracked separately? If not, could the commit
+message describe the threshold that is actually implemented and mention
+the reduced async pipelining? The changelog notes that the async non-peek
+path was reviewed from code but not exercised.
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-tls-rxlist-rmem-v4-1-444a3b8aec19%40certik.com
