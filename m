@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263967;
-	b=gasSipMAQJKwlH29uTW38ZAmCYrx1aV5mVUe5+SBJwYG5FOhTU52FBHnAKDp3rAie5RX
-	 0pw65KlXNX7MDq1U7lxtZTVXd94myA+ydhCAfuvK6FTggSzO1JaHzTHNge1JEMcokTlV3
-	 y8iuNDinfbo6wJOVuwJU2zaYODS53NcOtzM0SGDqiLHE67mHvwP3HsfmQqlL64H4pcJpN
-	 27ZR3+dgrVOLnbXjVoRETvp0CmwPMW2im4+4BfebYVRPMRUsUSdzxrfux3h8/opabUSv0
-	 oe3/E7yiEnAM8awT0rsoLOkvOjN562hC4GsHexFRrt+IEjgF/eNdHGQJWE2XzWXfbqQ==
+	t=1797263970;
+	b=knG5oAA2acgJgghd0ohRmG86JkeLD0zOMlkbbDgnrR/WnjezLDxUGYiSwZgZg6xApVO6
+	 EEf3F/mdTGmUoW+yChd0PByEgZF8khGybpCQ7KRSjDf3v1+Wt4HLboemcEvifnHQpWfDd
+	 5JZaC+Yd/RPb7RuWQRlOmZvNEyhOMj5uW5EY0hfk+FsnTD6Pnr/1MDvA4iz2/JG3zumzP
+	 V/+r2tOmJiJSvZI7KmY/pmCCUMzgyseAuKXodwbWUb8iRa2dmnvI3HbUsrY9U7tfvrO7T
+	 J/ROlgGR3fGEDeodN5IKfxD84LyBUOr5iUbPyfxoOU8jWQWAW9TegpxzOlBWZ4/a3lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263970;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dgc1pZyNQslsCzxQNopjLG/A/lyzA0jteNvBBWEwcdY=;
-	b=mwF8zTB9Os1wUF11wXlCpAvcd/n3EZZfCxI6IIOE/WhqUVAGMv0la4qXIRIGLvtcdC2P
-	 bo5tA/1QWQmznd2S0sNkL4Bd9ZfJJCmBG+g/6KezQFsGk+vvbssWZQORCDH06WlLj6HDZ
-	 Ed3FyFC1nHyM5qBnVn9fD4QnR+b4I3AeExl/4CkKrMh15yzluhf9WipGquxz36Gtrwa4T
-	 sfW5NAd8H/QqOm5lOpnbsvELDPDrpvzVKQ4UR9IvXG1xFxGGIP9yblMpStyJ6N0122YUx
-	 rHTLhvzz1YywbbjXdAWrLqn2dsDiBothNOgKL87C3uyXVmf2T7qe2u/ciGr7R+csbHw==
+	bh=eXAkiRG7y32NxJJolrANVF6BntL2WY3nQjaK5AU4xaM=;
+	b=yOGqSVUeomQd0vNX2iIpNx1hdiZ3Oq+b5OAyqfT/O8VVTuju/7KA3d7+3PPjGDX18fnP
+	 wNW+xTlZHEwuqkx8rIawVHSz/ekeHMbY5kcMzKBpOb3WBEkj5BiMiFLcSytxK3qRp2XIB
+	 LEbOcUwWnW4WkZIKVRen4fPtyHsU6BcQZkAeHALXljuyKsAePtkjsVTQSSdtS9mPJrgxG
+	 3MMMWtMXG2REKIB8B3xkI6geKaKY1Dgpkk/tsEPG3YuIOK7vAXX/qhy5I2MKrh9M76zFA
+	 +04g3gPrXS8UM4hHjobKZ+UvgjMg5TeNlvPdV8OunFb6U1vyQeNOJZOSFt0grhjzZZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=xnF6L7an;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=kn5ZuCmt;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2E5606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:59:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A2E5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E63606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86E63606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=xnF6L7an
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso6605960eec.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 07:59:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=kn5ZuCmt
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so4648748c88.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 07:59:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797263966; x=1797868766; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1797263970; x=1797868770; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dgc1pZyNQslsCzxQNopjLG/A/lyzA0jteNvBBWEwcdY=;
-        b=xnF6L7an3Mbi6meLQNe+jhZ1ohvtGajeQVcLjz/v6QdrfXRhF32DULKtgDTEgNITKB
-         cMRSidENW/QG7/8IWIkVCcpXnyEvB90UTw+fG2ii3BeH+jU2lqyES77TdDjCw9V+6X6o
-         ISM4pgb8U9JgXE4iw11kLZcNWek9B9pBhxdV8=
+        bh=eXAkiRG7y32NxJJolrANVF6BntL2WY3nQjaK5AU4xaM=;
+        b=kn5ZuCmt31MDHgcqbFy6XST92ykNESo+g2SVGc/Z2hlVpiJ7+V9dqIUAMKdKQ6KnUf
+         bRp/BhiZiXWIGRDPTdwIGqOWTkKlrPag88gIeEnR9HXYxZJqnAwg8JEk0C73hxV955LY
+         xz2vm88EtfGpwVJwVQU240EEprkoDlZFHA22A=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263966; x=1797868766;
+        d=1e100.net; s=20260707; t=1797263970; x=1797868770;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dgc1pZyNQslsCzxQNopjLG/A/lyzA0jteNvBBWEwcdY=;
-        b=durbTKE51Xy5CJIe6tdY70/cRdZg99LqrWKE26Uw20yXZ3S+Cenk0yjQffbZMp3eBw
-         TwwjGcLIj5be3djWU7q5Tf3A/e21Ux1uN832ErrvxE6ZdXGWk2L0/EGy6pVYWEGijCOY
-         /fJLK6S/0MQFE5F4LIGP4/+zSST+4B+hM6O4449TulZ50+DeJtcrlXfOZm/E8WdvcaS/
-         cgfRDJTdADX3GEEXw8C4m9cvHraNLZU14fT650Oy4VhD1NkFaxVCz+jQxdGdjlMUJfoT
-         ocv/MEmhBTF/Kk9qUQNwQqsDqTYDdNLrdovW7ZJSyr7WrTbEiO78mfK1rPgtj6TdLVW8
-         LCRA==
-X-Gm-Message-State: AB4q+uHzunYcZgNKbJtc1HnTEQonkvvldFlN/VdhwDAVKnxNH+ChJODP
-	MMde0N4Z8IkV8xoyAyUBBEYesIZyr7S7RIjTG4ZKYGO/dINdra2ngsDB4nkDKUd2uH4HPvDFTl8
-	ud3Uv3Q==
-X-Gm-Gg: AZFdTZe+1tg/ld+lPQeFDS+6vT6A/rXfxjmYX3h9xno7G+XgJswkPqhBAyZfGIaLr62
-	wcdHmgxL6lVSInSZFg7pPeR8MQD84FH/B5U3i+7r0F62/BJd+yOeDUU6xPvnfB1d+pv8sT4BsAi
-	P4tqL9zGOiNmerUnTN/MX1S26t7rAxQXVk/XlBeRb9KTKROj4jWSq2yJKy4cRNgmmDJnzqCjjIr
-	TYWZ/Yjxr/mtqnciBSG8nGvmt+nVK8wMm7eL4J1y+qdD9ZrCPirZnDH3RjnB0eIBlXsZXIy9mm9
-	ukGdEuFEi65yg1SQ6ojomipac04gCOtomr+s8y65lBW4FKPt3P+EUT6QdySd47bnePoURjCZ5f/
-	P5iv3KaFVRiYKfkpL3TUDHz6frrLLQ+ENAd471hwj/h9GjEV91ffbFS1N8Rw0BRyTUBrnzDXToa
-	7AOw7PYmSW3+emurneJADFQUfTvUvHZX/r/uq1oqUV395Ev7ob0HUN171k6JeOpJTsZ1rSSCPAi
-	yyDGeC0fhhr9xEgmQ5E40s2vwy03FOjqFNo/9em1fDCzfQadZHC11I4oU6Sd0S2LZmi8vYibjHK
-	7M0OukUIjyk0dYObfZ9Nro/4HV80WqP8um1dy+TFryHQIa6lK5CCkIOd
-X-Received: by 2002:a05:7300:80ce:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-389f6452f4dmr8729868eec.30.1797263966403;
-        Mon, 14 Dec 2026 07:59:26 -0800 (PST)
+        bh=eXAkiRG7y32NxJJolrANVF6BntL2WY3nQjaK5AU4xaM=;
+        b=tMFzK9uT4S9wxrww2P7I+tP48/9gRVLyyLacncaLWEyyjZacyu8Qlqag2KQfWWeH2u
+         RhzMj08tvW7ZbivR6uHVIwjPZjAfxMDdTr9jM8wJnhL02Lz7sV9voaypzXzzw1YS2Pf9
+         CgFuY3Adj/dkVDL8n20Lz8GcLnSE1i5h7+0qDFjZz2wNzM2c6kId8Rq2E+8O8rLeu+e1
+         vPgKtUy0zMK4l+Xw09zaXgW1Po4gVap0qzRFC0gEXc7//nA8+U1pkg0f4MY6pA9LWg8F
+         +MlvQzmzCJvgmCW9Abwk7krPFZ/MkoQXXX2C3HsTj8G+Ot54AMabObRamDWLscAhuHgQ
+         ZpWA==
+X-Gm-Message-State: APuU4Z9OS/gmZpFn/dfn4r9l7WNNWrTCTKOuTplvlPhwZIqTsEV+z0fq
+	YxwgMlsKQJ/9Dnd5AjSdPRarFxzCs/IFNizfhFQ82UpUrA53tqjsbl+l71iWBi5yhy8melKJNb0
+	ZgzCRaQ==
+X-Gm-Gg: AZFdTZd4CR/PfYxI8B5GATnGNEeTiob6O4PPGbdMZNM48508vD4YFvaqnjp4YVBpR0N
+	rnB9SSz0n+Bn5fb0rzDoFuLqu2S51LNbWEmLv8dZszYQptWZ2fqcY2PHgOlzhs2TenhXBBMIMjP
+	3DFXLmJmhMcL/v/OMfMEcsik+vBhRCWEJMGISCG6b/UVV4/myYrifZxOpi20ye0AIK6n/jNTFyw
+	Qolyw70QBUB3gBCe3vLFtxcoZe/hfbk/mkYC0T93dInrG7QqgNPk0mDNYrQeKDAf2i/OiOE9sra
+	dLZ11t7CESFMAYdcPK/9eUExyZv60uD3TMJDeDhCKnlol/45gMI9PYH1aWNfZ5HQ4BV5Nf3B53Q
+	z0TjBQWLCIyW0wfEjyI64owaL5JIgv6bdZCmuQNO3EeqkxVxpX1dNQYLApWAybP+UHnVA9IiOyh
+	G0r9YLTKv5JlRQA9uOERJRbvz02fmTY6+Q58sjFrl/8+b0Jrp0Ny2kF41ap9ebUslWREGVg4LUp
+	TupT4El9LstvVakX4gJWx5CD0f9WFE3WNlmhce2nXpDC64G1TPVQOphVQsd/a7DF8dFWSWcC2dP
+	Sl/nQhqcL3NUoH30dPT7CHRTBJKJxg9MLjcrXQXYqLydEQZ0C/B49SXY
+X-Received: by 2002:a05:701a:cc53:20b0:1b6:2426:d846 with SMTP id a92af1059eb24-1b62529ec1cmr4648167c88.17.1797263969493;
+        Mon, 14 Dec 2026 07:59:29 -0800 (PST)
 Received: from exu-caveira.tail33bf8.ts.net ([2804:14d:5c54:4d67::1c9d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm22276067c88.15.2026.12.14.07.59.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm22276067c88.15.2026.12.14.07.59.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:59:25 -0800 (PST)
+        Mon, 14 Dec 2026 07:59:29 -0800 (PST)
 From: Victor Nogueira <victor@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jiri Pirko <jiri@resnulli.us>,
@@ -86,9 +86,9 @@ Cc: Jiri Pirko <jiri@resnulli.us>,
 	Simon Horman <horms@kernel.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>,
 	sashiko-bot <sashiko-bot@kernel.org>
-Subject: [PATCH net-next v4 1/6] net/sched: fq: skip empty rounds in the deficit refill loop
-Date: Mon, 14 Dec 2026 12:59:12 -0300
-Message-ID: <QDISC-TIAE.v4.r0.20261214094809-1@mojatatu.com>
+Subject: [PATCH net-next v4 2/6] net/sched: fq_codel: skip empty rounds in the deficit refill loop
+Date: Mon, 14 Dec 2026 12:59:13 -0300
+Message-ID: <QDISC-TIAE.v4.r0.20261214094809-2@mojatatu.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <QDISC-TIAE.v4.r0.20261214094809@mojatatu.com>
 References: <QDISC-TIAE.v4.r0.20261214094809@mojatatu.com>
@@ -106,44 +106,42 @@ Content-Transfer-Encoding: 8bit
 This is a followup of commit 8f735d64382d ("net/sched: bound qdisc_pkt_len
 to prevent qdisc soft lockup") as reported by Sashiko.
 
-The issue: fq_dequeue() refills the head flow one quantum per iteration
-until it has credit. With a quantum of 256 and a size table that inflates
-the packet length to QDISC_PKT_LEN_MAX (1 MiB), one dequeue over 8192
-flows spins under the qdisc lock with BH disabled for milliseconds.
+The issue: __fq_codel_dequeue() refills the head flow one quantum per
+iteration until it has credit. With a quantum of 256 and a size table
+that inflates the packet length to 1 MiB, one dequeue over 8192 flows
+spins under the qdisc lock with BH disabled for milliseconds.
 
 The Fix: while no flow of the old list can be served, a round gives every
 flow one quantum and leaves the list order unchanged, so the rounds still
 owed can be computed from the current head and added to every flow in one
-pass. fq_skip_rounds() does that once this dequeue call has refilled the
-head flow FQ_SKIP_ROUNDS_THRESH times.
+pass. fq_codel_skip_rounds() does that once this dequeue call has
+refilled the head flow FQ_CODEL_SKIP_ROUNDS_THRESH times.
 
-An empty flow gets the credit it would have had when detached by the
+An empty flow gets the deficit it would have had when detached by the
 one-quantum loop. It stays in the list and is detached on its normal
-visit, so the throttle, drop and detach paths do not need to know about
-the bulk pass. A packet that arrives for such a flow before its visit is
-queued as an old flow: it is not moved to new_flows and does not get
-the flow_refill_delay credit top-up.
+visit, which keeps the CoDel state reset done by codel_dequeue() exactly
+where it was. A packet that arrives for such a flow before its visit is
+queued as an old flow, so it loses the new-flow priority (and is not
+counted in new_flow_count).
 
-The scan stops at the first flow that can already be served, and at the
-first flow that is not in the current band (fq_flow_add_tail() would move
-it). To bound the cost of the scans, the next one is allowed only after as
-many refills as flows the last scan looked at.
+The scan stops at the first flow that can already be served. To bound the
+cost of the scans, the next one is allowed only after as many refills as
+flows the last scan looked at.
 
 Some context: all flows share the same quantum, so a scan needs a single
 divide, plus one per empty flow that is about to be detached. With 8192
-flows behind a size table, the longest fq_dequeue() goes from 11.2 ms to
-45 us and the total time in fq_dequeue() during the drain goes from
-165 ms to 4.0 ms.
+flows behind a size table, the last dequeue goes from 72.7 ms to 84 us and
+the total time in __fq_codel_dequeue() during the drain goes from 75 ms
+to 2.9 ms.
 
 Conditions to recreate the bug:
 - root: stab mtu 2048 tsize 0 overhead 1048576 tbf rate 100kbit \
     burst 2mb limit 1000000 (stab must be on the root)
-- child: fq quantum 256 orphan_mask 65535
-- one packet in each of 8192 flows (a distinct destination or port per
-  packet so the flow hash separates them; orphan_mask lifts the default
-  1024-flow orphan cap), then raise the tbf rate to release them
-- fq also hits the loop when a band holds only empty flows while packets
-  wait in another band or in throttled flows
+- child: fq_codel flows 65536 quantum 256, target and interval 100s so
+  the AQM never drops
+- one packet in each of 8192 flows (SO_PRIORITY = 0x10:<i>, or a distinct
+  destination per packet so the flow hash separates them), then raise the
+  tbf rate to release them
 - CAP_NET_ADMIN (unshare -Urn is enough)
 
 Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
@@ -156,27 +154,28 @@ Signed-off-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
 v3 -> v4:
-- one patch per qdisc; this is the fq part of the combined patch.
+- one patch per qdisc; this is the fq_codel part of the combined patch.
 - the round tracking is gone: the rounds are derived from the current head
   and added to every flow in one pass, so the throttle, drop and detach
   paths do not know about the bulk pass.
-- an empty flow keeps the credit it would have had when detached and is
-  unlinked on its normal visit.
+- an empty flow keeps the deficit it would have had when detached and is
+  unlinked on its normal visit, which keeps the reset of the CoDel vars
+  done by codel_dequeue() where it was.
 - the scan is bounded by a dequeue-local refill counter instead of a
   repeat after every bulk refill.
 
- net/sched/sch_fq.c | 82 ++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
+ net/sched/sch_fq_codel.c | 81 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 80 insertions(+), 1 deletion(-)
 
-diff --git a/net/sched/sch_fq.c b/net/sched/sch_fq.c
-index a282812c192e..27a2962e79df 100644
---- a/net/sched/sch_fq.c
-+++ b/net/sched/sch_fq.c
-@@ -732,12 +732,84 @@ static struct fq_flow_head *fq_pband_head_select(struct fq_perband_flows *pband)
- 	return pband->old_flows.first ? &pband->old_flows : NULL;
+diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
+index e0fcda26ff62..81b27008febb 100644
+--- a/net/sched/sch_fq_codel.c
++++ b/net/sched/sch_fq_codel.c
+@@ -281,12 +281,81 @@ static void drop_func(struct sk_buff *skb, void *ctx)
+ 	qdisc_qstats_drop(sch);
  }
  
-+/* Called from fq_dequeue() when the first flow of pband->old_flows has
++/* Called from __fq_codel_dequeue() when the first flow of old_flows has
 + * no credit, and new_flows is empty.
 + *
 + * As long as no flow can be served, each round gives one quantum to every
@@ -185,55 +184,52 @@ index a282812c192e..27a2962e79df 100644
 + * rounds can be needed. Add them all at once.
 + *
 + * An empty flow gets the credit it would have had when detached by the
-+ * one-quantum loop. It stays in the list and is detached on its next visit.
++ * one-quantum loop. It stays in the list and is detached on its next visit,
++ * which keeps the CoDel state reset in codel_dequeue().
 + *
-+ * Returns true if credits were changed, and the number of flows looked at
++ * Returns true if deficits were changed, and the number of flows looked at
 + * in *scanned.
 + */
-+static bool fq_skip_rounds(const struct fq_sched_data *q,
-+			   const struct fq_perband_flows *pband,
-+			   unsigned int *scanned)
++static bool fq_codel_skip_rounds(const struct fq_codel_sched_data *q,
++				 unsigned int *scanned)
 +{
 +	u32 add = U32_MAX, quantum = q->quantum;
-+	int max_credit = INT_MIN;
++	struct fq_codel_flow *flow;
++	int max_deficit = INT_MIN;
 +	bool changed = false;
 +	unsigned int n = 0;
-+	struct fq_flow *f;
 +
-+	for (f = pband->old_flows.first; f; f = f->next) {
++	list_for_each_entry(flow, &q->old_flows, flowchain) {
 +		n++;
-+		/* fq_flow_add_tail() would move f to another band. */
-+		if (f->band != q->band_nr)
-+			goto out;
-+		if (!f->qlen)
++		if (!flow->head)
 +			continue;
-+		if (f->credit > 0)
++		if (flow->deficit > 0)
 +			goto out;
-+		max_credit = max(max_credit, f->credit);
++		max_deficit = max(max_deficit, flow->deficit);
 +	}
 +
 +	/* All flows have the same quantum: the non-empty flow with the
-+	 * highest credit is the first one to get credit.
++	 * highest deficit is the first one to get credit.
 +	 */
-+	if (max_credit != INT_MIN)
-+		add = DIV_ROUND_UP(1U - (u32)max_credit, quantum) * quantum;
++	if (max_deficit != INT_MIN)
++		add = DIV_ROUND_UP(1U - (u32)max_deficit, quantum) * quantum;
 +
-+	for (f = pband->old_flows.first; f; f = f->next) {
-+		int credit = f->credit;
++	list_for_each_entry(flow, &q->old_flows, flowchain) {
++		int deficit = flow->deficit;
 +
-+		if (!f->qlen) {
-+			if (credit > 0)
++		if (!flow->head) {
++			if (deficit > 0)
 +				continue;
 +			/* Only flows to be detached need a divide. */
-+			if (add > (u32)-credit) {
-+				credit += DIV_ROUND_UP(1U - (u32)credit,
-+						       quantum) * quantum;
-+				f->credit = credit;
++			if (add > (u32)-deficit) {
++				WRITE_ONCE(flow->deficit, deficit +
++					   DIV_ROUND_UP(1U - (u32)deficit,
++							quantum) * quantum);
 +				changed = true;
 +				continue;
 +			}
 +		}
-+		f->credit = credit + add;
++		WRITE_ONCE(flow->deficit, deficit + add);
 +		changed = true;
 +	}
 +out:
@@ -241,39 +237,40 @@ index a282812c192e..27a2962e79df 100644
 +	return changed;
 +}
 +
-+/* Number of one-quantum refills in fq_dequeue() before fq_skip_rounds()
-+ * is tried.
++/* Number of one-quantum refills in __fq_codel_dequeue() before
++ * fq_codel_skip_rounds() is tried.
 + */
-+#define FQ_SKIP_ROUNDS_THRESH  8
++#define FQ_CODEL_SKIP_ROUNDS_THRESH  8
 +
- static struct sk_buff *fq_dequeue(struct Qdisc *sch)
+ static struct sk_buff *__fq_codel_dequeue(struct Qdisc *sch)
  {
- 	struct fq_sched_data *q = qdisc_priv(sch);
- 	u64 offload_horizon = fq_offload_horizon(sch, q);
-+	unsigned int next_skip = FQ_SKIP_ROUNDS_THRESH;
- 	struct fq_perband_flows *pband;
- 	struct fq_flow_head *head;
++	unsigned int next_skip = FQ_CODEL_SKIP_ROUNDS_THRESH;
+ 	struct fq_codel_sched_data *q = qdisc_priv(sch);
+-	struct sk_buff *skb;
+ 	struct fq_codel_flow *flow;
 +	unsigned int refills = 0;
- 	u64 time_next_packet = 0;
- 	struct sk_buff *skb;
- 	struct fq_flow *f;
-@@ -782,6 +854,16 @@ static struct sk_buff *fq_dequeue(struct Qdisc *sch)
- 	f = head->first;
- 	retry = 0;
- 	if (f->credit <= 0) {
+ 	struct list_head *head;
++	struct sk_buff *skb;
+ 
+ begin:
+ 	head = &q->new_flows;
+@@ -298,6 +367,16 @@ static struct sk_buff *__fq_codel_dequeue(struct Qdisc *sch)
+ 	flow = list_first_entry(head, struct fq_codel_flow, flowchain);
+ 
+ 	if (flow->deficit <= 0) {
 +		if (unlikely(++refills >= next_skip) &&
-+		    head == &pband->old_flows) {
++		    head == &q->old_flows) {
 +			unsigned int scanned;
-+			bool skipped = fq_skip_rounds(q, pband, &scanned);
++			bool skipped = fq_codel_skip_rounds(q, &scanned);
 +
 +			/* Bound the cost of scans to the number of refills. */
 +			next_skip = refills + scanned;
 +			if (skipped)
 +				goto begin;
 +		}
- 		f->credit += q->quantum;
- 		head->first = f->next;
- 		fq_flow_add_tail(q, f, OLD_FLOW);
+ 		WRITE_ONCE(flow->deficit, flow->deficit + q->quantum);
+ 		list_move_tail(&flow->flowchain, &q->old_flows);
+ 		goto begin;
 -- 
 2.43.0
 
