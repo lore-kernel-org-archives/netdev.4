@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797285386;
-	b=LoLhFgqCYdZirMLzgseQYKBeZ2fcpZrVHbYYPxCjI4kpbXOEsvt1FKw9NwvrXMORZQJD
-	 rvE/Qc0tHfRpOeahVepU6WV2g7tjOXP9arUkHG6HA06zpKwGht5aVnttKiYg+0Jn2GBX4
-	 zPWgAH9AWbssclRb56g4RLP8uBLkm7ipiiGrYywcDYp+VcszfYr9MZfMIYdPewy2fC88i
-	 J5nPAhSlh7e2p6XavBsGUnioHUDSJ6lv9soFbJTZQTp9eYHotM9FpVfso2Iv4zwXpTSix
-	 2LdSIZ/ZovvUiMU2R6GtgVY5BtJA8e6ZHMHP620GoZYE+hySefdFhwwn67h7GnuaUYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285386;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PiwsbO6x65gStvkq+ENNaXsGmVwC+scGofGhL574q5E=;
-	b=L+JOYtR2SbLaqs+i2frS6uGQmdTFIQCu0s6oKX8fW/QqUpn9GmprFsP8Q5D3ehr200WA
-	 2qj7jSJETTvEViKhFWduzJ+6jxjs/1JsnErRcEM7XAvi23IhJ2n40hysCIoDNJU8QbjrQ
-	 8oELdu0uhhjGpineRhC4sokyr9HWls3AQjzG2rDEzXWLVOgCbb3v+L+YgXuIIlRGrhnBo
-	 7EsI1ufaGKWiC/mcVpuZKEN/xaXd89bwFIt0wH4qIiGTwYyD9x7P52KMvtIxbQpZrqRXI
-	 99xDGgK1ardJmyQzY0FaUTs4x0SMEI1VzAzdEF+BsoQmSt/yoGywcKxcmi54x+FjN1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S795uNXU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797285480;
+	b=yUhrB3V7nD5Wz5rR0Ua2jFNjFNC7P82ADoStToVli2cOc1eCuC/Tw/xbXcM/SkORJ/pL
+	 xDAhDif0GHuLnSFXGgt5Zx2dDLYWlr2kf5aGCr+B3HdNfgQ8uL7BxH7F0+lQMnYXnuV2b
+	 aVrYBdseejr92jo/7JRP0soVHSwmVkcdzA8nQrygPnBeOh7sYx5oVjbzEMZySzmCh9GfP
+	 gvHUHp74PVqH8OoDUVuDx+U/bJRAUa1IeOUCPdkb0l8rmD006X3xGeFXNiWUbW6nWVCv8
+	 DJxg90Fk4VDoHf7THRCrX10rHmutpUunLC92wD6DJheP+/CIkRfZKfBjc2PgHZAvkOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285480;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=7qSl1L2R/Y61rx7yusPz9xohdiUuqXmkxO4Sd0HlviM=;
+	b=QaKD3W8LU+VdkIaojQWnoXbWc20LlkdCplBGSBtDTAiIXdwsYtz7gI1/Yfg+6EQ5Wzhf
+	 WllrJCJk8iW05W6FjZMd7AtGi1+BLI3KWLOO0mmDIRNyOB0lhHM6fyAjSWX6jQ1IAXc8M
+	 iKxQHnA/ww3j4RKn961pJgBgATDd8kXm8sM1bfuKBldici3lFciiR42YeLRc9/ZxQ1NaP
+	 AUwIlTS7BQE8+pXnASco6uMc7FJYJOk8tFHz2Bpbjes8Dk4hmNiKQkYyEMBPfhqzY1jFv
+	 Sye49QnVAG7pNaYzaMr0cX4bij5Cume8Tsc5K7ShHvCZtROMYxXnYxrCTZ3Tvajz7Ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=UWOJvPKu;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B6B606A326;
-	Mon, 14 Dec 2026 21:56:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22536606A31D;
+	Mon, 14 Dec 2026 21:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22536606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S795uNXU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797285385;
-	b=PQlkjxy2nai5rIBl6JdlCqIsscic4cTLU1klPE1mzONCNVU8iCZ9XKg0FvvlRJNeHo17
-	 zUCbVK686Ba1vaDV4ASut2tIng3LqWH/7PhZ2ZjacbmrEH6DbIcUXI6/6EsVkjqBKm5VA
-	 7bsvhxc7UyOMAU79p2gq1CcCIVo9dNpj0clPlCxht+tIPm1T1msYROhkatoS5vqKr8s5z
-	 DXQlp0nkVooS3TRcaFP6Kz4agHQi8GaZGkOkqjpVDfuwhFS+G383Mnjv++AlWWCx68oko
-	 K1St0v63gzCBlKprmPC2Q5HBuN7IlZScg8uTC+8pqGaNW1/t2UVX5Y7my9DeQdlNwbg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797285385;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PiwsbO6x65gStvkq+ENNaXsGmVwC+scGofGhL574q5E=;
-	b=to1sOf+rHA9OziXUcbOGj5ACWMjA9xMfyB5OxW932xpFkW6fQfjQ8GNxrq+Toh1nZm3Z
-	 fHpgI0hAd/oKec1SU44iGpQGEkR99IrKOLzUg2KYmUvBJ+0ZfVIlhnBNN8jM5xSveOdeJ
-	 PHL11+m29KdvY9VVhY7iVJW6u48t/dDJYkhq1WeSleY7R4QhwQ7JUh9O7EE9gVI5o3fis
-	 QUapS4FNqa+hxbpeKNjCESa03nP00W1gE0dFM4PTT4rKKWnePHFVvLilzKWlJGl3KJPAv
-	 HMiHr0GSwyJzqahV3s9ii5dk1/ob6SZtHhDddiGhl2Cu8nEB8vHhCd1uDpxlU2Xo3AA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B9A51F01565;
-	Mon, 14 Dec 2026 21:56:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797285385;
-	bh=PiwsbO6x65gStvkq+ENNaXsGmVwC+scGofGhL574q5E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S795uNXUZ3vNlfCss5R6DhRIdqTom4b28UfB5ylwXKkEPFJs47xhWMc/F72Aj9ak+
-	 5eugBGZ1ZRN8GEwXt5AOxFRa7cQ9WsiMcfiGGJu0KuJqG0Zw2UpE0EZEQwnhUyDfYR
-	 apZOIA7YlHqsV2LTP6HSrtbx/LhFpgD2zYzx2dBHliB/FR4Chl2/MTg9DKhn9kqeDu
-	 YJ51OpbgDaqE5qLskB9Do315utfTGdv7ewbgcpjTiE5VVzIlR9LTbvcPTGgCt/91H/
-	 FY2crKSprVQO7mtfF+gF7uVLtk5R2YnB7BJM4VbSgm+DorLPU94XfKMJZWd1emoWis
-	 MX3s28YjAQrKw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C9F953D6B;
-	Mon, 14 Dec 2026 21:56:24 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Mon, 14 Dec 2026 22:56:21 +0100
-Subject: [PATCH net-next v3 1/3] net: mctp: i3c: read drvdata under
- busdevs_lock in mctp_i3c_remove()
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=UWOJvPKu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=7qSl1L2R/Y61rx7yusPz9xohdiUuqXmkxO4Sd0HlviM=; b=UWOJvPKus9lt6/ACAsjzanuMiI
+	qPC4e2H9x2mFIbgxYeMGkbJngiU8kchO5lI6Y8PTtxqY6fPnBMDeoxkUZx9h7rzKvR8r05zNCwlVa
+	q0ZZ17W4R8nbHffjYI7HrnaFdeukOe5pUO7YdzVfP/e15fUaxU2F75/1nhT8XRiJzx90=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdE3I-005ASO-SM; Mon, 14 Dec 2026 22:57:48 +0100
+Date: Mon, 14 Dec 2026 22:57:48 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing
+ DMA buffer overwrite
+Message-ID: <1aac3007-b399-410e-b9be-5c95685dc31a@lunn.ch>
+References: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,96 +66,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-net-mctp-i3c-v3-1-1a2e037c7a35@microsoft.com>
-References: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
-In-Reply-To: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>, 
- Matt Johnston <matt@codeconstruct.com.au>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, 
- Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- linux-i3c@lists.infradead.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Felix Marti <felixmarti@microsoft.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797285383; l=2338;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=7jvEV3/aDd7Cn9AX3tHd1jsGfwnw961RwDB0e94v6yE=;
- b=4jK5t54IjRGK2XTVidygZQNhlEi5o88rP4QQ6Rxx5IJJHEZp1NDDUy/DB8bNGGLplcgIkQFEp
- OuVXW7PWtOcAwDHWeetyE+zw4X4vygA+gBTyVyZjIhLU7RdNdkX6EEN
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
 
-From: Felix Marti <felixmarti@microsoft.com>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
 
-mctp_i3c_remove() reads the drvdata before taking busdevs_lock. An
-I3C_NOTIFY_BUS_REMOVE for the same bus also removes the device, under
-busdevs_lock: mctp_i3c_remove_device() clears the drvdata and frees mi.
-If that runs between the read and mutex_lock(), mctp_i3c_remove() uses
-the freed mi.
+Does this bother anybody? If it did, don't you think somebody would of
+reported it by now?
 
-The I3C core sends the bus remove notify before it unregisters the
-devices, from the same thread, so the two only overlap when the driver
-is unbound from the device at the same time. One example is unloading
-mctp-i3c: i3c_driver_unregister() runs mctp_i3c_remove() while the bus
-notifier is still registered, so the controller can be removed
-concurrently.
+https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
 
-Read the drvdata after taking busdevs_lock. The notify path clears it
-under the same lock, so it is either still valid or already NULL.
 
-A GitHub Copilot audit identified the race. The locking was checked by
-inspection and the fix was compile-tested with W=1; the concurrent
-unbind was not reproduced or tested on hardware.
+    Andrew
 
-Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
-Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
-Notes: the audit that found this was AI-assisted (GitHub Copilot),
-and Copilot also drafted the fix. I checked the ordering by reading the
-code and compile-tested the change with W=1 using GCC and Clang.
----
- drivers/net/mctp/mctp-i3c.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
-index 978238434c0d..f21ef8d82c30 100644
---- a/drivers/net/mctp/mctp-i3c.c
-+++ b/drivers/net/mctp/mctp-i3c.c
-@@ -332,16 +332,15 @@ __must_hold(&busdevs_lock)
- 
- static void mctp_i3c_remove(struct i3c_device *i3c)
- {
--	struct mctp_i3c_device *mi = i3cdev_get_drvdata(i3c);
-+	struct mctp_i3c_device *mi;
- 
--	/* We my have received a Bus Remove notify prior to device remove,
--	 * so mi will already be removed.
-+	/* A Bus Remove notify may have already removed and freed mi. Read
-+	 * drvdata under busdevs_lock so that cannot happen after the check.
- 	 */
--	if (!mi)
--		return;
--
- 	mutex_lock(&busdevs_lock);
--	mctp_i3c_remove_device(mi);
-+	mi = i3cdev_get_drvdata(i3c);
-+	if (mi)
-+		mctp_i3c_remove_device(mi);
- 	mutex_unlock(&busdevs_lock);
- }
- 
-
--- 
-Git-157)
-
-
+pw-bot: cr
