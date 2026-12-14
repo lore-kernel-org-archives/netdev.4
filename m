@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277141;
-	b=XrwtC3VL/9L94T5oBqMcYbtgwMVIfUfo/tPV/Ke0A9PDf+cNhBwrL0u0cFeRbYJCQ3g0
-	 pWIqe3NMZrSMNeqLkVcMPSDHWO0nhWvuCHFNjzoLgVQnO6xIiHxYmQQEI6HhZxl41X7Or
-	 7PoOSF3NZiCr7tnS3LMkVm1E0TiTOrsgz0wkkauaT2BjTKWzc4XTKE9sVt7smq4lLkzax
-	 0/SYK2Em/Tr2hGQYygJgu+vGBCSwdWrY7IJhVDsrLEHfzkiFGowTt8OeRtL1xniBaRm1Q
-	 PxL9vtx+EsIG6+Q9yONEL2Hl4Lut5EzYeQ0LGqPoUhEalJm77QJjlLgeAXzNC226Yiw==
+	t=1797277137;
+	b=HTHsbEeP6upbzdZr+YxlxnyTrywTRWV9K7MqJeRNSkRljDqvj/8GPz6saO3Gj6UgCuWH
+	 fJ0d31AvIGcZPjDnH/yKu0Zay3xNCot8RtaJCGI+MkhY8+qX5Pl5ywGUKr/sY9DVS+SUn
+	 KT4dkDFHTHxQnEr4i8Y5yvItq77+uQ9fUdqVQIk9innfzKlwWMt6Y6ob914hXtE/Y6Lsd
+	 9rOMED84Mwzo2lAccTu2Dam4wdRVdkme9ePV8kYF36ix01rZXiqrT3lJY5okZXlo4LsW9
+	 CsomsicVJf1sXXTtGyzLOXr2JZ8Ogsx4PDKph7ottI7Rgb/y4oQuF1pfcpJ4mDNjQHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277137;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gInJrh3vjMtk05+hZxgmkH4eMI2moTeJ9T0nV6rx4D4=;
-	b=mwKigg1rULdf7av9DZXUc5VbuT25Qkm8gTRkbMlZ2EWQG0ABgGqKC22MWHkH6CuBRWBI
-	 q64bVQm6eYSAZcAsUloucUOj+rrkzmJVp/RRYzjVFmrzZyvBGqfU3pDygz6wyIjK753Uj
-	 bNP/SRRWqIK5e3ABAs6DB38TKQ8gT9qKMQtNJxoyuA10L8GiE0iuGC9bmgDqnQNvpjohj
-	 xRR+x5koAh5RDuX3EsWsL91o5cNaVUdAOoJWrduLSwQG766AC8xY+/EvdDGuDKLcgLIHL
-	 SSqTlX7la8YyLt+CR2isJDdt1Bey26Eja2das65tHFNGvPwZ8iHDCNoObS8+I2Mnzdg==
+	bh=y+c7OTq1jUR2dfZDpllxpfklu4rvD43haTuuA7cz9Jg=;
+	b=yeU3nlH/z8yxmRH/Ln2sPwHhmAIeYOHO/TImoJGnSHRxdxxZSAKpuXRMYfLQzFyZj/K0
+	 CYJzGyZeKSzq8MO6KcgxUvrEo1+rVfBJgMZPxVgBEGvo+1iO7RBCUD16eHHTJvhAD7lKC
+	 +/sbQP6s7kGU64RsrB0HL2jtfII8jiW49xP0Ll0eFPPHxgfzt1rFMXLypCeOR0RyX8l82
+	 oTGHP3a1cJpYizuCLPx4AcKZ7vD1DXOIcQelIN7maKNsxxAW6JJKECRXwYJUfjDwsDi67
+	 aKDfUj8GwObd0Lcmz5Dq+FnGvRQYqew9SDv5mbDTcVrNRQ0ppDoM+h+cafXYESzC/dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK8tnm2d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRHtn8cF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D2E606A69A;
-	Mon, 14 Dec 2026 19:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED45606A684;
+	Mon, 14 Dec 2026 19:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK8tnm2d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C891F01573;
-	Mon, 14 Dec 2026 19:38:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRHtn8cF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0CE61F01573;
+	Mon, 14 Dec 2026 19:38:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277140;
-	bh=gInJrh3vjMtk05+hZxgmkH4eMI2moTeJ9T0nV6rx4D4=;
+	s=k20260515; t=1797277137;
+	bh=y+c7OTq1jUR2dfZDpllxpfklu4rvD43haTuuA7cz9Jg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hK8tnm2doE5K489cgHX5lpck5hHQWxuPv+OVZWSgPCXDGS+Bj10eemY3jwZYxFbWK
-	 xgQsbMWqaSSzSu0+KJ3yADjMVCR3zyNvNg1/CsDlx5bu/w7k5U2rJVhh9J/HIpARrq
-	 yCDMoRwgkXJhIi91wfLh5baU6qdA/IzjLqvNMGUo90UNYG/Bzu5DOtYhUIYIldbuxp
-	 /BU+LKapI4v9meoWB3mGCR1iDrQBdrf39eM7+KaDdI5YGT0jT/DPSLeI7GjnmaG+sA
-	 bHz113yyOyq+coP3dy4+qRJinHjftVTQJLdU2dHxmu1co5iLtu+SQeP4mAl7qvOWG1
-	 Snh9chZQK3BtQ==
-Subject: Re: [PATCH net v5 7/8] selftests: net: test TLS fallback after
- rerouting to an upper device
+	b=RRHtn8cFf+UCwehOR3delQoIZi2hDAtca2yXHc6YfSdhYRQkkhHAN8HZO6KAiOKAN
+	 63+G69B4k6U/sdCBY0iVtNbh8meRXzYWz85+MBO61KkixWt+MVF6cv7+jDWPS+ztl7
+	 mBZCGn3RY3j+SQSinJyCdnvfzM/V5rs2Ekqjiz2qRhnWFCcprb+VJUYjtCOjoHwtNe
+	 prbf0EJc+KEAF30XMUOGKY4tuy6IdxKqFSkBVytlJr2AoXD7CqmGCQWpGArUKQu5KZ
+	 NGUrBczmKcvZ/KRib9emTx5l077Yq2Yz2tPu0hsofoz+My1OsQIInKfW154mxdUZo/
+	 B6CgJ8XfTpaeA==
+Subject: Re: [PATCH net v5 4/8] selftests: net: py: reap commands that fail to
+ report ready
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
  corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
  rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
  linux-doc@vger.kernel.org, shuah@kernel.org
-Date: Mon, 14 Dec 2026 19:38:58 +0000
-Message-ID: <179727713891.3136.8615397109344516442@kernel.org>
-In-Reply-To: <20261210184843.1791918-8-rjethwani@purestorage.com>
-References: <20261210184843.1791918-8-rjethwani@purestorage.com>
+Date: Mon, 14 Dec 2026 19:38:55 +0000
+Message-ID: <179727713551.3136.6875674370160773910@kernel.org>
+In-Reply-To: <20261210184843.1791918-5-rjethwani@purestorage.com>
+References: <20261210184843.1791918-5-rjethwani@purestorage.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,154 +79,141 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] test_tls_offload_upper_reroute() in
-  tools/testing/selftests/drivers/net/hw/tls_hw_offload.py assumes the…
-- [Low] selftests: net: setup_macvlan() sets arp_ignore to 1 instead of 8
+- [Medium] cmd._reap() in tools/testing/selftests/net/lib/py/utils.py
+  finishes with `self.ret = self.proc.wait()`, which has no timeout.
+- [Low] bkg.__init__() still sets `self._exit_wait = exit_wait`, but this
+  patch removed the only code that read it: the old `terminate =…
+- [Low] The new comment in bkg.__exit__() says "If the command already
+  exited, process() still reports its failure." That only holds when…
 
 --
 
-selftests: net: test TLS fallback after rerouting to an upper device
+selftests: net: py: reap commands that fail to report ready
 
-This adds test_tls_offload_upper_reroute() to tls_hw_offload.py. Partway
-through the stream, the test reroutes an offloaded TLS connection through
-a macvlan on the same NIC. The socket stays offloaded, so the NIC has to
-send the software fallback output unchanged. The test then checks that
-the echo matches and that the resumed echo went through the macvlan.
+This commit adds a _reap() helper to the net selftest cmd class. The
+helper kills and reaps commands that fail to report ready, and also bkg()
+children left behind by an aborted context or by a timed out exit. The
+commit also skips the ksft_wait resume byte when terminating, and it
+switches fd_read_timeout() from select() to poll().
 
-> diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> index 9f3f299937a58..75e269effe791 100755
-> --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> diff --git a/tools/testing/selftests/net/lib/py/utils.py b/tools/testing/selftests/net/lib/py/utils.py
+> index 1727bc4180733..6863535c24f90 100644
+> --- a/tools/testing/selftests/net/lib/py/utils.py
+> +++ b/tools/testing/selftests/net/lib/py/utils.py
 
 [ ... ]
 
-> +def setup_macvlan(cfg):
-> +    """Keep peers from learning the temporary macvlan's MAC for the DUT.
+> @@ -91,20 +93,58 @@ class cmd:
+
+[ ... ]
+
+> +    def _reap(self, kill, timeout):
+> +        """Reap without resuming the command or masking the original exception.
 > +
-> +    A static neighbour and arp_ignore suppress ARP on the macvlan. Replies
-> +    still arrive on the lower NIC, which needs loose reverse-path filtering.
-> +    """
-> +    ip(f"link add {MACVLAN_IFNAME} link {cfg.ifname} type macvlan "
-> +       "mode bridge")
+> +        Descendants may hold the output pipes open after the command exits,
+> +        so bound the wait for output, not the wait for the command.
+> +        """
+> +        if self.proc.poll() is None:
+> +            if kill:
+> +                self.proc.kill()
+> +            else:
+> +                self.proc.terminate()
+> +        try:
+> +            stdout, stderr = self.proc.communicate(timeout=timeout)
+> +        except subprocess.TimeoutExpired:
+> +            self.proc.kill()
+> +            try:
+> +                stdout, stderr = self.proc.communicate(timeout=1)
+> +            except subprocess.TimeoutExpired as e:
+> +                stdout, stderr = e.stdout or b"", e.stderr or b""
+> +        self.stdout = stdout.decode("utf-8", "replace")
+> +        self.stderr = stderr.decode("utf-8", "replace")
+> +        self.proc.stdout.close()
+> +        self.proc.stderr.close()
+> +        self.ret = self.proc.wait()
 
 [Severity: Medium]
-Will the rerouted traffic reach the peer on NICs that filter TX frames by
-source MAC?
+Can this block forever if SIGKILL does not reap the child?
 
-No address is passed here, so macvlan_common_newlink() gives tlsmv0 a
-random MAC:
+When we get here, SIGKILL has already been sent and both communicate()
+calls may have timed out. But self.proc.wait() has no timeout.
 
-drivers/net/macvlan.c:macvlan_common_newlink() {
-    ...
-	if (!tb[IFLA_ADDRESS])
-		eth_hw_addr_random(dev);
-    ...
-}
+The direct child might be stuck in uninterruptible sleep in the kernel
+code under test. Examples are lock_sock(), or a hung close() run from
+task_work in do_exit(). In that case _reap() never returns.
 
-After reroute_macvlan() installs the /32 route, every segment of the
-resumed echo leaves the lower NIC with that random source MAC. Some
-setups only allow the assigned MAC. Examples are a VF with spoofchk on
-(such as the mlx5 legacy e-switch ingress ACL), a vNIC or vport limited
-to its assigned MAC, and switch port security. Wouldn't those setups
-silently drop these frames?
+Before this patch, bkg.__exit__() raised subprocess.TimeoutExpired after
+20 seconds in this situation. The test case failed, and the remaining
+cases still ran. Now all three callers end up waiting here:
 
-Neither reroute_macvlan() nor the final check would catch this.
-reroute_macvlan() only looks at the "ip route get" result. The ksft_ge()
-check reads the macvlan's software tx_bytes counter, and
-macvlan_start_xmit() increments that counter as soon as the frame is
-queued:
+  bkg.__exit__() timeout branch:  self._reap(kill=True, timeout=1)
+  bkg.__exit__() aborted context: self._reap(kill=False, timeout=20)
+  cmd.__init__() ready failure:   self._reap(kill=timed_out, timeout=1)
 
-drivers/net/macvlan.c:macvlan_start_xmit() {
-    ...
-	ret = macvlan_queue_xmit(skb, dev);
+The test then hangs until the external kselftest runner timeout sends
+SIGTERM, and the remaining cases in the file are lost.
 
-	if (likely(ret == NET_XMIT_SUCCESS || ret == NET_XMIT_CN)) {
-		...
-		u64_stats_add(&pcpu_stats->tx_bytes, len);
-    ...
-}
+Would a bounded wait here be preferable?
 
-In that case the connection stalls until the helper's PAUSE_IO_TIMEOUT_S
-(about 72 seconds) or the bkg() budget runs out. The case is then
-reported as FAIL rather than SKIP, which looks the same as a broken TLS
-fallback or a second encryption by the NIC.
+There is a second, smaller problem. The second communicate(timeout=1) can
+time out inside Popen.wait() instead of while reading the pipes. That
+happens when the pipes are already at EOF but the child has not been
+reaped yet. The TimeoutExpired is then raised without any output.
 
-Neither the commit message nor the README says that the NIC must accept
-a second source MAC.
+Does this line then replace the output Popen already buffered with empty
+bytes?
 
-Could an L2-mode ipvlan be used instead? It is still an upper device that
-triggers the fallback, but it transmits with the lower device's MAC.
+    stdout, stderr = e.stdout or b"", e.stderr or b""
 
-Another option is to send a probe through the new route and raise
-KsftSkipEx if no reply arrives.
+> +        self._close_term_fd()
 
-> +    defer(ip, f"link del {MACVLAN_IFNAME}")
-> +    with open(f"/proc/sys/net/ipv4/conf/{MACVLAN_IFNAME}/arp_ignore", "w",
-> +              encoding="utf-8") as fp:
-> +        fp.write("1")
+[ ... ]
+
+> @@ -197,13 +242,16 @@ class bkg(cmd):
+>          return self
+>  
+>      def __exit__(self, ex_type, ex_value, ex_tb):
+> -        terminate = self.terminate
+> -        # Force termination on exception, but only if bkg() didn't already exit
+> -        # since forcing termination silences failures with fail=None
+> -        if self.proc.poll() is None:
+> -            terminate = terminate or (self._exit_wait and ex_type is not None)
 
 [Severity: Low]
-Does writing 1 here keep tlsmv0 quiet on every host?
+This isn't a bug, but this was the only code that read self._exit_wait.
+Should the assignment in bkg.__init__() be removed too?
 
-The per-device value does not override the global one.
-IN_DEV_ARP_IGNORE() is built on IN_DEV_MAXCONF(), so arp_ignore() in
-net/ipv4/arp.c switches on the larger of conf/all/arp_ignore and
-conf/tlsmv0/arp_ignore:
+    self._exit_wait = exit_wait
 
-include/linux/inetdevice.h:
-#define IN_DEV_ARP_IGNORE(in_dev)	IN_DEV_MAXCONF((in_dev), ARP_IGNORE)
+After this change, every live bkg() in an aborted context gets SIGTERM
+through _reap(kill=False, ...), whatever exit_wait is set to. Keeping the
+attribute suggests that exit_wait still affects that path.
 
-Suppose the DUT already has net.ipv4.conf.all.arp_ignore=3, which is a
-documented setting. The effective mode on tlsmv0 is then 3, not 1.
-That case clears in_dev and calls inet_confirm_addr() with
-RT_SCOPE_LINK. It finds LOCAL_V4 on cfg.ifname, so arp_ignore()
-returns 0. The reserved values 4..7 return 0 unconditionally.
+> -        return self.process(terminate=terminate, fail=self.check_fail,
+> -                            expect_fail=self.expect_fail)
+> +        # If the command already exited, process() still reports its failure.
 
-In bridge mode, macvlan floods broadcast ARP requests from the lower
-NIC up to tlsmv0. With any of those global settings, tlsmv0 can answer
-a request for LOCAL_V4 with its random MAC. The setup_macvlan()
-docstring says this code prevents exactly that.
+[Severity: Low]
+Is this comment accurate for a default bkg()?
 
-The peer, and anything else on the segment, can then cache tlsmv0's
-MAC for the DUT address. Once the deferred "link del" runs, the lower
-NIC no longer accepts that MAC. Traffic to the DUT can then be lost
-until the neighbour entry is resolved again.
+With exit_wait=False and ksft_wait=None, bkg.__init__() sets:
 
-This case now runs before test_tls_offload_bond and
-test_tls_offload_bond_bounce. Wouldn't those later cases be the ones
-that fail, with nothing pointing back at this test?
+    self.terminate = not exit_wait and not ksft_wait
 
-Writing 8 ("do not reply") makes the effective value 8 for every valid
-global setting, so tlsmv0 never replies whatever the host
-configuration is. Is there a reason to prefer 1 here?
+So self.terminate is True, and check_fail defaults to None.
 
-[ ... ]
+If the context aborts after the command has exited, the code falls
+through to process(terminate=True, fail=None). There:
 
-> +def reroute_macvlan(cfg, _port):
-> +    """Pin the source address because the macvlan is unnumbered."""
-> +    peer = cfg.remote_addr_v["4"]
-> +    ip(f"route add {peer}/32 dev {MACVLAN_IFNAME} src {cfg.addr_v['4']}")
-> +    defer(ip, f"route del {peer}/32 dev {MACVLAN_IFNAME}")
-> +    # A ping bound to the macvlan would miss replies arriving on the NIC.
-> +    route = ip(f"route get {peer} from {cfg.addr_v['4']}", json=True)[0]
-> +    if route.get("dev") != MACVLAN_IFNAME:
-> +        raise KsftFailEx(f"{peer} still routed through {route.get('dev')}")
-> +
-> +
-> +@ksft_disruptive
-> +def test_tls_offload_upper_reroute(cfg):
+    if fail is None:
+        fail = not terminate
 
-[ ... ]
+fail ends up False, so a non-zero exit is silently accepted.
 
-> +    setup_macvlan(cfg)
-> +    before = read_tx_bytes(MACVLAN_IFNAME)
-> +    run_tls_test(cfg, pause=reroute_macvlan)
-> +    sent = read_tx_bytes(MACVLAN_IFNAME) - before
-> +    ksft_ge(sent, RESUMED_ECHO_BYTES,
-> +            comment=f"resumed echo did not go through {MACVLAN_IFNAME} "
-> +                    f"({sent} bytes)")
-
-[ ... ]
+The failure is only reported with exit_wait, ksft_wait, or an explicit
+fail=True. In those cases the CmdExitFailure replaces the test's
+in-flight exception, which is chained as __context__. The _reap()
+docstring says the other branch is meant to avoid exactly that.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210184843.1791918-1-rjethwani%40purestorage.com
