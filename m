@@ -1,129 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243802;
-	b=3tFls9BMzcVAZYY2B0VHycILAVszJpZDNAxqFQThI6e2BeK39RnNPHap0j35QAJDuG1F
-	 vYeMX+4NQWXzE75Bavl3LB9dzlL/sHYfmOb/pvT8TX5Mj+qenMqjzNwhQ3JmFuPtQzikL
-	 i9U8UuRnuCqfm7vzag68ADnxef1clQAUyQcOyw/xqNJcvWGjt/LXpf/iSKk5rCx+1LJ4L
-	 sBX5g5AUtD8NfFcIdJgQrvbjeLqBnD9MLL4mKxP3fFUeug/uzbUDsgLYK2yDoyuD1KmD3
-	 4aXSKjQPUAK/xUi5MZWxlOxC8SzTbJTpYTxt7ljkra1xiqaH+z43TgWoLjPw/pby6PA==
+	t=1797243941;
+	b=f0HVR9Cfc1XCKBAw5BaHAERucbPlxJyzqi3TNUkTlcxXr2mocepp6rT7K5TK/6/PpSZs
+	 8syy1CtYu9/ABrcR07/nQO3/3kfnjUpYAHkd98ftFwXm4Bm0YwxPruQm751Fh6HHbwcOk
+	 qTJ9w1sMQfm1Cm1NGjNj2G20qqOTa8AC+IaqZgIZCSajk+khZm7Jd6ycaj/41D6zh7Ib1
+	 +QL4aByZbLAjmTVDZkizSX1E1WHSEO0W5/JAiwU6cT/bAJJy6w0UgioHVjBbfaZlXLj/r
+	 c0eUiYprT3xyfOSTeZTjCkcXrBSf1klPlKwXdNVJAQxtK8zGIXugUU2+MsgGpXGikPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243802;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DCjuhOtQ6zTiIQIgAssnNIUDSSF6zUdPayYc7g3VAXU=;
-	b=A9JR+Tj8wSAbklDgZFOfLGmVgUr6UpD3tQQbUYD5ukjfY634uZNFO1plV/Fpp2Se8H9j
-	 7Rccf4P4JDgfvygMQ2qcjGvXtUZD7R7H4RxTDupKY8YBUkDGIcGBb3ctACs2SaRX2PNE1
-	 SwK+oSr0qCmDug71USmkTnDVVF7R1iYBW8UG8zL/9n/PSNSGs5PYUtvDoJsUmHNtAhTR1
-	 gJNWa+qa73TWmko70WRJ+STznuxVPATrRm73Btwsp8TACQLmYJNa48WD34JvspALE6XtD
-	 TUjYA9lhLxGxcnrtsYUz80z3nmpVH/B5mGfUwzMQwx6IYF5T5XDuVBNftPPM92Zk/UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UG+6Kz36zst9nlSDRCP0Fbf6lLmQDKza9HiAtWkSXtE=;
+	b=Oy4U6lsx3SRopK7BEePYBZUWY11K/gaJQqIpAay6rxjs0MjNWp9hjw53GxxHTD0eo0Uh
+	 SV4c70oippuI5qKY4m76VY8K41TLTG8X4Kb7C2/7Cmwn2VMM6bhLn/xPFov5jQyANuIXR
+	 Tw+kpGBPooJf5G7iHeHebtCMSnya7dZuUkFca+WCjQEftZm+tn0mXDLFR0QYPP99YVdQk
+	 OOVAO/G87C5U2pMQFsxka6EShVBJZdmZ175JuSSt0rhgbmBspJ+9q2VPJQBbzkyvdFI2V
+	 A4CmNaMSTrtRduLwZYnN7WmXEvFb/dIL9tTc8K3QCzuJMHX1bfAcTORFmWlRt9vUzyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=CBWqox0D;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jzpg5tsI;
-	arc=none smtp.remote-ip=202.12.124.157
-Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=aZNebqxT;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C46606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C46606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235E2606A32D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:25:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 235E2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm3 header.b=CBWqox0D;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jzpg5tsI
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id BC6067A0088
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:23:20 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 05:23:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797243796;
-	 x=1797330196; bh=DCjuhOtQ6zTiIQIgAssnNIUDSSF6zUdPayYc7g3VAXU=; b=
-	CBWqox0DRDuGBIaMYJuIIwJ2d0RM8XONDMNj7/ATTaJihZxLJtrcykU9zdb0uB3t
-	498wSyh5JxySjiKWxAuHMPDiaSBa+pj+OXcGWs93WRZdOIMG15e8F+3YL4OYTffq
-	e8cpgnHLx7cuZl/wyr/JVXmmh35lB1WjRlvKBsQZEQQ/3m5+jLDIuDt/hHFxVa1p
-	IuSP69EnRKuEPkPCR2DyTvTileJcBm6eMu9GIy9OqRm3RrdPHMPgrbdU/6nInc9X
-	gxxHtrsDtw/eR8qLLGPRpGG0pOGhFz/zk58/cUhc9zi1SQhIwTnYu2QzWz4uDEWP
-	bRFE1Owbr80jP2gKg6/TuQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797243796; x=
-	1797330196; bh=DCjuhOtQ6zTiIQIgAssnNIUDSSF6zUdPayYc7g3VAXU=; b=J
-	zpg5tsIAB2U/nbBT5AefP9Fd08NlvNP3a2jVJ2AyHMsooi8v9/J23J74PnTW+AbS
-	GyWD8WlviDtqaFF9OALxWWSvt6elB2vXuSeZvhcLAqbRaBzZkC+OrtOswlTqfPv5
-	R4dBnAbHiGVYgTXAGO+b0s23iEC48TZmlPKY6fAXpoxoyUPV5BwNt3I+MoE0hK3Y
-	f9w64zjyrARy/Z29Nbn4QL+VYM8C3RBbvB3NK8std/8SUdxAWkQystsDDFp9NPtK
-	5nORxmKKbpRJ2lt3QiQ9Aw9VYUACrOiT7hnoLxMtHECNobSkLR4ZJxM5GyiUsjzl
-	jSKYOVS/IYiXWSKrAhM9w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797243796; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:v/DjJHy3cMNmhuQ5rbVECHvImUAtYmUcN6bJdLQhcSwVtcM
-	EvV1D4Pjtj1F2ZMWlP+PGTzUcmyQMXZaFaWKL0gEt1MC+2f8FZePo/2lWODUjB4n
-	GNpTPQXVsk4p/fkDRn3+QXrDvftYn8JR9jny6/gffuZlLO2JB04yobHJxujBCYzy
-	O0XgXSBHw8M0V+nJc9e0hctcJ6ZM0a7nn3vQZklcKjWVPTVJHlGB2a37eC+NQi7p
-	Z7P/XsyZrL3LL6KMxQf1DvT5MzV64kd7eb1B7j9KIgeF83O3wW8DYTj2LqwKJZiB
-	t8ewdGgiWIyA4Ei+rSa6WovV2GCqG9EyPZX/+9A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:DslldTPX4MpBVc5ioV0oAGEUTb5MQwVO3ALxOGvrW9w=:kuUz+heeiJlFU3m01hRCGsukGfrx8QX/k5oij5cLrxM=;
-X-ME-Sender: <xms:lMMfa3XmtWP8ew5z7uJdfI2By_uNCV0Ny0KQy-OHDQdyk3OauE6Q4w>
-    <xme:lMMfa3_WoDVlKyYt-qlTpeyTcxcfD9sDG1cWDTjSKigiesQtpnMoi__Ish-oZaiQ1
-    ALPC22rHeU-M2UCXEOIGwhQ_NgIuHt8DOVjC55kmbXeS8oJat1a7uax>
-X-ME-Received: <xmr:lMMfa1nGCWCXST0C-12MfD7IeYJHq_1u7VozmHHzixjcLcixmbFkARWsH7NjL9qnoD9TmRIXlqpj9au_G4b3iJ1W>
-X-ME-Proxy-Cause: dmFkZTGow+NQ3Q7gZC+0xhkzuyH+JGejvkHsABnKQyl4VvD2YdecdDq2t6WbXHKC3YqqJz
-    1DN6RktxkTYDVfIn/mH64IpT1eps6nc3KlLuvoucsVQUCwPU4+GrNYKgXqbuCXsWO3Vhjf
-    UO7h1zWdR+KMXp42F6DpNJWgHsR75vjgGrsMhoz+KvnfGOtoqgIjH/bXgzFWu8ahP0RMfu
-    9AbaGbCuAM7oLhAvTmytag6A2c8y1HFXE0cm3oT8nODIYm6QDVljQICQZYA/H/gaQPkabU
-    gJm/WDkkbYrXetP9VU37ig+khYa4OAYDUeCtcM1J/roEkXLe6gLCUhQNLccNogHOTh3gQb
-    RJ1KGrLfqqQ9m6JO9TKl5yP2cJk6+RtfRTELeIjrXcbHaUcLKnB0eTTgZj4Q7+FKraKd1d
-    Fpitz2t1QLgwy+CIDM50K2KhRwelqHFx2YTSnswlKCM+X9OzSq1GnnttZssrPqXeONMYBc
-    7bruNgA3i18HLO3ZoHR4bg0Ai6DurQ8vRHZHX3NJtOaOoWpZIS7aW4Wa8y3q/JBHdhZJeG
-    glQkR74CTNShiQsgnTBXqnHCHgR6FQRDrcrqRMYn4baIauRZub8+oCeR0aa40jswLK0Vae
-    1kgtDHQrEM+SF1nNRT9ohqU014HVvOJwdcMGroIxuHnIcMvvar5o70SXUPMg
-X-ME-Proxy: <xmx:lMMfa6Kbx6XDJhCmF4EwNCN4qwDflCriG3S4akkNgSjzzBWLYwHyOQ>
-    <xmx:lMMfazo5-io0cPHm5bqVr8sWozE8KayWy6g6ODEywQN-yCdq2ynDlg>
-    <xmx:lMMfa_TYe23-7RgqlbjxXI5mbtAMwtYdTv13ojCtZSsUpqeb_t-V_A>
-    <xmx:lMMfa-5BiB_hcgirphhL469yTRc2FeXEtSiYt4h8ocsicTcpJUY1mw>
-    <xmx:lMMfa8mKbUlsWYNTB7K57Rh42SyL6-Lu_yxlBw391bMz6Zx-lfm6sF55>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 05:23:10 -0500 (EST)
-Date: Mon, 14 Dec 2026 19:23:09 +0900 (JST)
-Message-Id: <20261214.192309.108705065186563018.tomo@flapping.org>
-To: engineer.jjhama@gmail.com
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, ojeda@kernel.org, boqun@kernel.org,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, dakr@kernel.org,
- daniel.almeida@collabora.com, tamird@kernel.org, acourbot@nvidia.com,
- work@onurozkan.dev, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, netdev@vger.kernel.org,
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v6 2/2] rust: net: phy: pass &Device to
- suspend, read_mmd and write_mmd
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261210-exp-phy-rs-maybelocked-v6-2-9906ef758ec7@gmail.com>
-References: <20261210-exp-phy-rs-maybelocked-v6-0-9906ef758ec7@gmail.com>
-	<20261210-exp-phy-rs-maybelocked-v6-2-9906ef758ec7@gmail.com>
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=aZNebqxT
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492690dd5daso2387176f8f.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:25:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797243939; x=1797848739; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UG+6Kz36zst9nlSDRCP0Fbf6lLmQDKza9HiAtWkSXtE=;
+        b=aZNebqxTOIJ9nviB384dYefsVnv9FjkVakgg1phwOTqDaQfTcpswON0RDrF2eXG0UZ
+         16VF/HKsuCujGGd88Q3/KfyTCKwcuNrRvZx9LBcCu+lJL5yx6h2f6QXCzdsrSRr8XuM5
+         JeJD/eGNgdoc1uGYbGKqj61u8/0fX1y2fsQQK8/1kx+qbkTiWhKHxM6icof1FiTcl8Yt
+         d5xgEr0mlKGSVWp0wNYkaCZAE51T8G6swf81w6qloeltkeq9u8YBWRAYPn2labP+nDvk
+         PDqZXeIt8qieLfegOiCNY+K4nT+FFLBRzo1LCRrEaCRp+T/WPuDJVPrMy8r3p6AEu1Qr
+         jI5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797243939; x=1797848739;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UG+6Kz36zst9nlSDRCP0Fbf6lLmQDKza9HiAtWkSXtE=;
+        b=nSi+E6VrT1+q6cq5xw/0C/RVN/FST+ML+7ZF6Np/qFa6PV8sgAYU+skx667tzi+H9V
+         eCdBPwok1GOakR7QAbE6y/tTbsepbIZmiSOIJMtj90NaDBdo65chrEDFKxmoFlHwIntL
+         2IEJiD9c60VpdXBAjtMMw8Ce9jvBFAvHlfv4utBKh90J/h+j/v8/qzcLc4iuDGHhk5po
+         VgzsqpH8i2XPuKxuOxihIjgQvr7XF+Pdmu5IYf2TnHe/EnwV3ZaCJo/++/9Im3SU9va1
+         LbpqSpLvtYam6jLgeHFQxc+tzfezwVPNknOgRHsNixyfuq+laTMi4ActO+sQV8/KVWyB
+         SsyQ==
+X-Forwarded-Encrypted: i=1; AL+hErGH3z1b88G3trFlUcdBOmO1+h412xeYcVTrk54a5WeZqr0MBiPiNhvk3cXdsLgAfKqqXsD6SuQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEohc5c2iX74x3ASO3u1V9O1xb/L/IxTT45a6HxVC9wFM/WUAsf
+	hkh7er4xa+R8nzkDZEQOE8wiIU1gYN0TNV1lf+rvd8Og0At+dnezRJ0UNWiGFMxy7hY=
+X-Gm-Gg: AZFdTZdZTkcl1XPEKYffXWs70wYTvj5IZoPbvDUSAjjuy6yO9BODLRvgLlrbUgSAYeu
+	GR+p2p3lSxd8Assf6BfrFNyNC3Bp+PjbjnoGUCn4294c0fe8+FEA+o3rYyOFNViyu9Yak8kjDNM
+	lh++07+lP6woNJwr00OGH56eRNZN7cAMP9ESyIjSi9DsxIW4UhYD/PDhq2eYn7Ou75sN85OFukA
+	uE3RYzriapYYXHICwMTdH5NH7Ez8r9OwuDPgB2d2L+NcjibfMu7AWJcRB77ge/cuSzweytgCw4m
+	WNTFa4FjxhHaFWbcvuAPVtJDBV6dhx8a0stlR80gq8GO3BpSOIdQU+SfIPeLZhbxK0cvoZfmkP2
+	/6hdfYquleWdwFpt/XE6aNGXqi8xF5PSuVsTwXnCgj/Wv0urmPY9INp/nC08TghFlXB/eNv8aWF
+	+Vw+6nxjfQFxJF3yh2zYg+h2iGTc0YfoaL4xpB238uaWPo7E5XxHM79nN41R6MNmMqVAJ8jHcV5
+	Aa/hLINsnBJ8LLQp1xfjPGHAgNm0DL8CvUCfT8tYIl4T2g1H2ZVDGnl+4id475VkHE0iPRM7yKD
+	q4KJK6+8WFn1OWJ2X3WPa0+iXk+GDXzQ6gkx/hcDJonjL2iP0J4464aCsdc=
+X-Received: by 2002:a05:6000:288c:b0:491:da8f:7276 with SMTP id ffacd0b85a97d-4e5588f29d4mr8507094f8f.26.1797243938266;
+        Mon, 14 Dec 2026 02:25:38 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209b4asm9261402f8f.16.2026.12.14.02.25.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:25:37 -0800 (PST)
+Message-ID: <f3c31a1f-b250-47a3-94c4-370bbb49277c@blackwall.org>
+Date: Mon, 14 Dec 2026 12:25:36 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -132,30 +90,85 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 2/3] net: bridge: switchdev: replay the whole
+ MDB of a port
+Content-Language: en-US, bg
+To: admin@wizle.tech, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
+ <jensemil.schulzostergaard@microchip.com>, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+References: <20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech>
+ <20261211-mdb-pair-v2-2-fff1f724b311@wizle.tech>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261211-mdb-pair-v2-2-fff1f724b311@wizle.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 16:10:22 +0900
-SeungJong Ha <engineer.jjhama@gmail.com> wrote:
-
-> phy_suspend() calls `suspend` without `phy_device->lock`, also right
-> after the state machine drops it, and __phy_read_mmd() and
-> __phy_write_mmd() call `read_mmd` and `write_mmd` with the MDIO bus lock
-> held but not necessarily `phy_device->lock`. Yet these callbacks get a
-> `&mut Device` and can call methods such as set_speed() that rely on the
-> lock.
+On 11/12/2026 19:18, Anatoliy Oleinikov via B4 Relay wrote:
+> From: Anatoliy Oleinikov <admin@wizle.tech>
 > 
-> Pass a `&Device` instead, and document that genphy_suspend(), which
-> takes the MDIO bus lock, deadlocks in `read_mmd` and `write_mmd`. Update
-> ax88796b_rust, the only user of `suspend`; it only calls
-> genphy_suspend().
+> The replay of the MDB of a port that starts or stops offloading the
+> bridge does not run while multicast snooping is disabled, and the replay
+> of the deletions stops at the first one that fails. Disabling snooping
+> deletes the port groups that are not permanent, but leaves the permanent
+> ones and the host joins in switchdev, and a host leave later reaches all
+> ports of the bridge. So a port that joins with snooping disabled misses
+> additions, and a port that leaves keeps entries that its driver was
+> given.
 > 
-> Suggested-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-> Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
+> Replay the MDB also with snooping disabled. There is nothing to roll
+> back on a deletion, so go on past the ones that fail.
+> 
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 > ---
->  drivers/net/phy/ax88796b_rust.rs |  4 ++--
->  rust/kernel/net/phy.rs           | 36 +++++++++++++++++++++---------------
->  2 files changed, 23 insertions(+), 17 deletions(-)
+>   net/bridge/br_switchdev.c | 6 ++----
+>   1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 908f11c98a36..b9f653173a02 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
+> @@ -715,9 +715,6 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>   
+>   	br = netdev_priv(br_dev);
+>   
+> -	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+> -		return 0;
+> -
+>   	if (adding)
+>   		action = SWITCHDEV_PORT_OBJ_ADD;
+>   	else
+> @@ -767,7 +764,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>   		err = br_switchdev_mdb_replay_one(nb, dev,
+>   						  SWITCHDEV_OBJ_PORT_MDB(obj),
+>   						  action, ctx, extack);
+> -		if (err == -EOPNOTSUPP)
+> +		/* A deletion has nothing to roll back, so go on with the others */
+> +		if (err == -EOPNOTSUPP || !adding)
+>   			err = 0;
+>   		if (err)
+>   			goto out_free_mdb;
+> 
 
-Reviewed-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Continuing after a failed DEL makes sense. With an injected failure
+on the first of two callbacks, base attempted one DEL and v2
+attempted both, but please split the teardown fix from ADD replay
+with snooping disabled. On lan966x a port joining an already bridged
+LAG can reinstall entries that disabling snooping cleared from hardware.
+That can restrict traffic that should flood.
+
+Checked also mlxsw, and it keeps the MAC lookup entry out of hardware while snooping is
+disabled but replay still allocates a multicast ID for a new key and updates the
+replication table. A failure there can now reject a port joining a bridged LAG
+where base skipped MDB replay. Normal mlxsw detach already flushes MDB state
+during vlan/fid teardown.
+
