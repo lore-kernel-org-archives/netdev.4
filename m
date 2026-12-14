@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269782;
-	b=nk6wQkoFhC7uXg7RDHd4ZraXjFVJQ0LSUbtzqdP5ZznbI9MG47RJVE3I6rj9vzXI/Q3U
-	 EEj17cMVkZDPwI2sc4C9UaxaVy4KrzrkA4BFUNxe6ajfcMpXg0lUf5/KOQp1O648LkeG8
-	 FgdBcxTS+DsF50UYl2CEXFQX1DIgIOyJeFrgZI/WWVVxzfWb9aOk8oaKryx/dwr127UJd
-	 2xCMbz5IQJqeF1Qmh7tmMp1Z04GUVSoUXqChs3roRRdBOWKops7huI83HExkSrJgluBFP
-	 o6KNvUjhefQfNRfyYeZERPCn3FlP1kIdY1NPcftvMGdlcmV8XzFPM21gEdhtVARHyQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269782;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=urwGT9B7EqXmS/FWwvBcf7hGnhSgEbydt73MoeSM9yE=;
-	b=e7nPcXbf0If0GeygTilSbrN5p+wsjuOzS0ZS8L6lWTtiYG93JsIvzysonphWNDbjrBWm
-	 0mc9mQQjEim+9QwKHcQCWBNXQdoawhXQrQSqfKdEIBlRMcEjKLpsMI7dVgSHRwfavAolp
-	 i3UEM260BOF4RjL8y8ASHbJ9etlNfFk8Wv3sNtwTN8gnyb0b7s5CkNrsDxmxrlnxKoY2l
-	 VRPDlTJZ/NuOxg9JDmrmjxjCPzFBBeekeGsgtslS+9ILXt9TQuBeImbu6mi2DYV+Etq2E
-	 1GYyYdGEv9up/OFNfzbtU2m/BXOMmIVFPwT/RajcGYcHs4TqQ7WF8n36oDbIEye88/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTwNvB6k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797269902;
+	b=e9RiYezQfV/RPLpwY3F84KDG3DtfCkAQf8d9cNBOxgHLv8ZyfgsiXkdWkfAWSuh6A+zg
+	 bdxHsyKZykqzHKp9TO5pjHtl+SQqxKAswsCYBUkmuJHPMJHcTUPjo83o1aiVnmfL6ibMw
+	 pLUh0dxrf+rCmRa+HybRcLX3K0OmtnR8Hu4mTP8HT72iM5g35R/ihx8zlEf/pv+iZj/9M
+	 4XewVKlMjKqvudzVg9k1Xg0X2hH/t7iFn1cy33rN56/RydgmslhHBw9fPkdGDc8mNbWtq
+	 WFp03DahEFkh9abIPJWz7VjV+OXdrvBsQIaWJRCUv5xd5r3V/LpWsrB++mRFHZC4b6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269902;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=C4KuaJJACd8UKmdlyetZVOdpVlUzGlTmZWM7QIlM0Pc=;
+	b=Zj3vCE1vtV2KFC2fdcSZC5NxGfX183Sd6/6De+wNuvs8ymXpjecdPLtpjyLx57ShSmjh
+	 kKOBjWgpmWvKon1SqBV0CAhYHO/c14teLMWzsFb9RlNHITK1yuSODruNeqYZBFiEmi971
+	 tfQ+lfHA7UaFf4hdm+HnNVjang70r7z4+Wlkdk+WSRhx0yHhgJNKj0UGlZ/ZgFYhQxCed
+	 +aglT9kllJ2S//xSW375E/n9zI/HvgSj6zLsxoAHTvSb0pV5rRo3GrDphcli74a+uYUG6
+	 uBH8/pub0UF6C6KSCD0TPE3+xAM5CgyWLBwrondtBhlTjwe0y1jcl1AM3pZoEwos39A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN3p7bAq;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475F3606A336;
-	Mon, 14 Dec 2026 17:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A18F606A327;
+	Mon, 14 Dec 2026 17:38:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTwNvB6k
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797269782;
-	b=XfD5ngbRARUke2LY87pPXIRt59y3dcIxauMBtisYuNWqY1Yly0upmdWVwiIn0Vt+l7Z0
-	 8EARmIOcz38F8bCnVqvKq1FvvVMaNalb4Z1m4bSVw0EnU0FCTaS9jBs1PGEXXtzWRpPnX
-	 EnEmqwxyDK8NMuSsgSh25KsWyiANGf3ylliJbnxMKfxPn6UZBVQMXLiHyoOhDWbFd7QTR
-	 VIErIY/byoy0Gl2oDd8hx1NpQPeF4akAiFezA/bqfiM3vdl0dcvzJpSqhNVFnNdJX8vav
-	 Sp+uf6F3ytJpkzT0q3/ZaTD2VW+5lDiIj5ADvF09N4q3Iu+7nWKFt79nsTkiXcwoIqA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797269782;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=urwGT9B7EqXmS/FWwvBcf7hGnhSgEbydt73MoeSM9yE=;
-	b=d29M4PioiUI3pBwrPPZ6zo71gP0ifxY4kwYjUNj/L+0wQ3SChjNNYCUX7DmJ1jgBJk7I
-	 6fA1qVjv4Fcdb7Ey1WNgUS8Qej5dLxsUdpExpRM0yWiFo433lWpDzhWmc5GjYJ3sOXK5m
-	 i+LAeATYb1QxdK+T8QHqVHJ76ARrdUp2+nfiSah9g6JG5555BIFGqnS64HngBkwLb2P7r
-	 HKNjbIX9GrSSWIURYJ+aNBJJHSqrRrRf7AFeO9fDTOtHFcg9JoJgF0zMQXiZ4NSn/Kjp2
-	 KjkFiUVg53IEIH/9e/J/FwdfN13J02bvmK0CBgwhvsxORYKIabiD6u0uY8XrTIPWZ3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EBE0F1F01568;
-	Mon, 14 Dec 2026 17:36:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN3p7bAq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCFD1F00936;
+	Mon, 14 Dec 2026 17:38:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269782;
-	bh=urwGT9B7EqXmS/FWwvBcf7hGnhSgEbydt73MoeSM9yE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WTwNvB6kriBLZHQQm5lRBDR1ACgda4mDzW7wrQTeXr/xfzO8V8Lr6Vi3svxauX2+S
-	 511JktXSRmNHVUhNcH5C11EUgIZnOXwXsDEwoVl0+9eIiLfx2KnCgpDb+aoAXj3tFK
-	 QLjOpeYEIlaciPPDq8IGHOBumzvRM4T3zqiSC+pzkhXw28EVGeFCYfKmrvlyAeRn6N
-	 2LTKvl+RmcZnDIRyN6F70NUjtfQjGbLVqf6ll+f/pT8mzI/n4bClV1kwU92HudcvC1
-	 S+MJdylN/IxK6M31KzIourWoi4loo1i1LslQInJHf8oaU8LOc6DHhcQMaRDYwKsVgE
-	 O23tZY4wuHeiA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77D8253CA5;
-	Mon, 14 Dec 2026 17:36:20 +0000 (UTC)
-From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 00:36:01 +0700
-Subject: [PATCH net v3 2/4] vsock/virtio: charge the skb built by receive
- queue collapse
+	s=k20260515; t=1797269901;
+	bh=C4KuaJJACd8UKmdlyetZVOdpVlUzGlTmZWM7QIlM0Pc=;
+	h=From:To:Cc:Subject:Date;
+	b=FN3p7bAqeZjcUuPdFQnWir16ChCVg5toe8+ToUzCzM1cbZ8cjRmjkVdxXqxpFM/Fq
+	 rvA8T1CH6yKH63QeN7Y5zn75KUQy2LRJxvfwpKYdHP9wmlsW1TEU27tthjO/gUxyv2
+	 uKOv6P1jk1GoJ0QMBe4raHSVJaqLpSqRqBlo8oXRad0ucDY/pFtNfKABucJZg5JImX
+	 PAT/b5s/T7CZlQIDWsXdtJUoLu8VfqriRrP/VxZlpNRY12rLPd2GdX2/OrYx895F9A
+	 W0DWmwwEuP3D3p//nzaNAphxggYc2HBc7v9xgs3TeYheQWK6XifIFxPc3CmroN9MIA
+	 OdrzXKxLfW8EQ==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	LABBE Corentin <clabbe.montjoie@gmail.com>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>
+Subject: [PATCH net 0/6] net: stmmac: Fix DMA threshold mode and TX underflow handling
+Date: Tue, 15 Dec 2026 01:38:08 +0800
+Message-ID: <20261214173815.1457826-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,92 +69,119 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-vsock-l2-v3-2-5baf349c006b@gmail.com>
-References: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
-In-Reply-To: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>, Cindy Lu <lulu@redhat.com>, 
- virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org, 
- Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269778; l=2516;
- i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
- bh=tWGsn+GVzoj5eA8rdhVcX58j5Aq86Kgs+biu1gyLHmk=;
- b=7WPkEwYv4RbylfGJFkJU87deFlxUZVDsWofrXdthbMFfjf7HQswGJhFMT+8fn1P03ZiL+xYYn
- Z4oyXrq4WQBAyss+KGMQZbf5v9LNNHL2840i66pzay36c+JLM/oCmzM
-X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
- pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
-X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
- with auth_id=1383
-X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-Reply-To: thamrinjonathan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Hi,
 
-virtio_transport_collapse_rx_queue() runs when a socket's receive queue
-reaches buf_alloc / SKB_TRUESIZE(0) skbs. It copies the data of small
-queued skbs into a new linear skb, allocated with GFP_KERNEL, and frees
-the originals. Now that queued data skbs are charged to a memcg, freeing
-them uncharges that memcg while the copy stays in memory uncharged.
+This series fixes six DMA threshold-mode and TX underflow handling bugs
+in stmmac and dwmac-sun8i found while developing and testing jumbo frame
+and cut-through / threshold DMA support:
 
-Allocate the copy with GFP_KERNEL_ACCOUNT, so it is charged to the
-context delivering the packet. For vhost that is the device owner, the
-same memcg the queued skbs from the guest are charged to. Loopback and
-the virtio guest driver deliver from a kworker, which has no memcg, so
-there the copy stays uncharged as before. That undercounts but doesn't
-get around the limit: collapse frees little more than room for the next
-packet, so the queue stays near its cap, mostly small charged skbs of at
-least SKB_TRUESIZE(0) each, while the copies hold at most the queued
-data, which credit limits to buf_alloc. So they can't grow past roughly
-what the same socket keeps charged.
+- Patch 1 moves the force_thresh_dma_mode TX checksum offload disable
+  outside `if (priv->hw_cap_support)` in stmmac_hw_init(), so cores
+  without a hardware DMA capability register (such as dwmac-sun8i) do
+  not keep TX checksum offload enabled in threshold mode (which breaks
+  all outbound TCP/UDP traffic).
+- Patch 2 (by Arun Iyengar, picked up from [1] with added discovery and
+  test notes) fixes the swapped EMAC_RX_TH_32 / EMAC_RX_TH_64 bitfield
+  encodings in dwmac-sun8i.
+- Patch 3 fixes the strict `<` threshold comparisons and missing `else`
+  clamps in dwmac-sun8i's RX/TX DMA operation mode helpers, which
+  shifted exact boundary values up by one step and wrapped maximum
+  thresholds (128 B RX / 256 B TX) back to 64 B.
+- Patch 4 calls stmmac_enable_dma_transmission() at the end of
+  stmmac_bump_dma_threshold() (including when tx_threshold > 256) so TX
+  DMA exits SUSPEND after a TX FIFO underflow instead of stalling queued
+  descriptors until a later packet or TCP RTO fires.
+- Patch 5 renames mac_device_info::irq_ctrl_lock to reg_lock, passes
+  struct stmmac_priv * to the enable_dma_transmission DMA op, serializes
+  all live EMAC_RX_CTL1 / EMAC_TX_CTL1 read-modify-writes in
+  dwmac-sun8i, and guards sun8i_dwmac_enable_dma_transmission() on
+  EMAC_TX_DMA_EN so a racing poll demand cannot restart stopped TX DMA.
+- Patch 6 unmasks EMAC_TX_UNDERFLOW_INT in dwmac-sun8i and returns
+  tx_hard_error_bump_tc on TX underflow instead of tearing down and
+  flushing the TX ring via stmmac_tx_err() at a stuck 64 B threshold.
 
-The allocation shouldn't reclaim hard or invoke the memcg OOM killer
-while holding the socket lock (and, for vhost, the vq mutex), so add
-__GFP_NORETRY and __GFP_NOWARN. If the allocation or the charge fails,
-collapse stops and the queue is left as it is, as when there is nothing
-to merge: the new packet is queued if it fits, or refused as before.
+Base & merge notes:
+- Based on linux-next's pending-fixes (7d241b547281, which includes
+  net-7.4-rc7 and is identical to netdev/net main at
+  commit 035e85510185 ("macvlan: reset conntrack on broadcast delivery")
+  under drivers/net/ethernet/stmicro/stmmac/; verified clean git am -3
+  on netdev/net main).
+- Hardware testing was performed standalone on next-20261211
+  (b9e6e52465c9), then trivially cherry-picked onto pending-fixes (only
+  an include-block context adjustment in Patch 5) and re-verified with
+  W=1 C=1 compile/sparse checks on arm and arm64.
+- Expected merge conflict with net-next:
+  - drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c: trivial include
+    conflict at the top of the file between <linux/bitfield.h> (added in
+    net-next commit 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause
+    frames when the RX FIFO fills")) and <linux/cleanup.h> (Patch 5) --
+    keep both in alphabetical order. The remaining net-next changes in
+    dwmac-sun8i.c (including commit fa54bbfafb9e ("net: stmmac:
+    dwmac-sun8i: set the RX FIFO flow control in the RX mode setup") in
+    sun8i_dwmac_dma_operation_mode_rx()) auto-merge cleanly within the
+    reg_lock guard.
 
-Fixes: 2a12c05aef213 ("vsock/virtio: collapse receive queue under memory pressure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
----
- net/vmw_vsock/virtio_transport_common.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Overlap notes:
+- Patch 2 is picked up from Arun Iyengar's earlier jumbo-frame series [1]
+  so the dwmac-sun8i threshold fixes can land together cleanly.
+- Patch 5 intentionally uses the same `reg_lock` name as James Hilliard's
+  complementary net-next series [2] (which serializes EMAC_RX_CTL0 /
+  EMAC_RX_CTL1 updates in dwmac-sun8i) to minimize merge conflict.
 
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 198ddf6765dd1..cbd69fb8bf4fa 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -541,8 +541,15 @@ virtio_transport_collapse_rx_queue(struct virtio_vsock_sock *vvs,
- 				goto next;
- 			}
- 
-+			/* The merged skb replaces charged ones, so charge it
-+			 * too, to the context delivering the packet (for vhost,
-+			 * the device owner). Failing is fine: the queue is
-+			 * just left as it is.
-+			 */
- 			new_skb = virtio_vsock_alloc_linear_skb(alloc_size +
--					VIRTIO_VSOCK_SKB_HEADROOM, GFP_KERNEL);
-+					VIRTIO_VSOCK_SKB_HEADROOM,
-+					GFP_KERNEL_ACCOUNT | __GFP_NORETRY |
-+					__GFP_NOWARN);
- 			if (!new_skb)
- 				break;
- 
+Reproduction & testing summary:
+- Patches 1, 2, 3, 4, and 6 were all reproduced at runtime on real
+  hardware (see per-patch commit messages and footers):
+  - Patch 1: broken outbound TCP/UDP (SSH timeout while ICMP worked) on
+    Allwinner H618 with snps,force_thresh_dma_mode.
+  - Patches 2 & 3: inverted/shifted/wrapped EMAC_RX_CTL1 and
+    EMAC_TX_CTL1 encodings via ethtool -d tc sweeps on Allwinner H616.
+  - Patch 4: live A/B reproduction on Rockchip RK3328 (ROC-RK3328-CC,
+    1 Gbps DWMAC1000) sending finite 32 KiB TCP bursts to Orange Pi 5
+    Plus (non-stmmac peer) -- 208.5 ms TCP RTO stall (TcpExtTCPTimeouts
+    0 -> 1) on unpatched next-20261211 vs. 0 stalls across 3 hardware TX
+    underflows with Patch 4 applied.
+  - Patch 6: repeated TX underflows triggering stmmac_tx_err() without
+    bumping q0_tx_threshold on Allwinner H616.
+- Patch 5 fixes a theoretical hard-IRQ vs. TX/suspend/XSK RMW race found
+  by AI code review audit.
+- Full series hardware-tested standalone on next-20261211 (b9e6e52465c9)
+  on Allwinner H616 (Orange Pi Zero 2, both default store-and-forward
+  mode and snps,force_thresh_dma_mode), Rockchip RK3328 (ROCK Pi E,
+  DWMAC1000 forced threshold mode), and Rockchip RK3568 (ROCK 3A,
+  DWMAC4/5 MTU 9000 store-and-forward mode).
+
+[1] https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-1-aca0cf23cf17@gmail.com
+[2] https://lore.kernel.org/r/20261207-submit-sun8i-rxall-v1-v5-4-218cf8d99913@gmail.com
+
+Thanks
+ChenYu
+
+Arun Iyengar (1):
+  net: stmmac: dwmac-sun8i: Fix the RX_TH threshold encoding
+
+Chen-Yu Tsai (5):
+  net: stmmac: Disable TX checksum offload in forced threshold DMA mode
+  net: stmmac: dwmac-sun8i: Fix DMA RX/TX threshold comparisons
+  net: stmmac: Resume TX DMA after underflow in
+    stmmac_bump_dma_threshold()
+  net: stmmac: dwmac-sun8i: Serialize RX/TX DMA control updates
+  net: stmmac: dwmac-sun8i: Bump TX threshold on TX underflow
+
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  6 +-
+ .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 56 +++++++++++--------
+ .../ethernet/stmicro/stmmac/dwmac1000_core.c  |  4 +-
+ .../net/ethernet/stmicro/stmmac/dwmac4_core.c |  4 +-
+ .../net/ethernet/stmicro/stmmac/dwmac_dma.h   |  3 +-
+ .../net/ethernet/stmicro/stmmac/dwmac_lib.c   |  3 +-
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   |  4 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.c    |  2 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |  5 +-
+ .../net/ethernet/stmicro/stmmac/stmmac_fpe.c  |  4 +-
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 19 +++++--
+ 11 files changed, 63 insertions(+), 47 deletions(-)
 
 -- 
-2.56.0
-
+2.53.0
 
