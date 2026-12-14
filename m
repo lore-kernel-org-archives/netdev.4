@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282641;
-	b=ewxJp2FU8gKxb47LI7xFzrHmkGarRtXAu8BRg63gKi8t6MyJgzqQyqi/+j1k9VxSDPE7
-	 WZCQIoYA5mNX1NhxsXRMMY0qvzLTiXSL2CmPHgbaG4cAKRMpE6HhLZ1fSxuONjKKEDO8h
-	 mw6H1D+VdJXKz5Rv+GQicFQ6gN0ej3SvWHfM59qZigR9MKuGNDYEXD4QWcH0x5zg3jTcb
-	 AojqT6vIfgxL2O/Oy/bdz8MDEG/5iHQZ5+jZBK2BE3VOgD3xZohE5XPJsBgjXCeMd8mzL
-	 N2sKut7SuTEjvsueRR/m1rWM8OD98iorTdR1xe+4T8vlhphfXtu2sq3QsUqCROw93xw==
+	t=1797282675;
+	b=piTaxaICoVKtbcmqF/paVeWT7IDdB33VGk4P7dC4oqY81F/6NVh69y7wykW+4R2S4yc3
+	 SPcfLbka/nvGFoc1ZK9wNUMHYujeMR4RsP3YARCsoH9WHlPxFf/hoG/M5zPXwRB20JIsQ
+	 YvCunEd+s68dc1ovaTuNaYhqSIXH31YAEPH9Zq99TSG4OVojYeUwjEbwXCDJ7WS6z8KAR
+	 fKToDunTJHqUufCJWIvUc+ZYaCZFFEooRS4quiE7wzIgbYfPSOeUbGRtXzNEbU/8ueDpl
+	 06BlgF0+noqyw8Hl8b/1G+ar1gabZGvB7n0GfKiuHfv7g5DYGeezE/VzT7UIpnwkfhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282641;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YillbIko9s/HI/CoTuOmJvHEYCxiMFKdU6vUlXKSIeo=;
-	b=pGFhUj2TTjq5FoZgo8vV4uev3WuHJ33xCm57Ht1tsjJeW80TfGSKHZBLztwSE+Ng479g
-	 vU8cPrR8G6NlUdl/jvIiGcSzcM0eb5XATtuatnXUBHBqmWZ1+Wf6hqHGCcLAkd23eNflz
-	 Lza9VeYpIAnBcVNx6WpYNNQ8aL+u1RD/g3/YQni0m0kDfkFa4I3S0zkLip0Cd4Uv4pc9U
-	 h4VARF4skrvKSLshQfV2W31DkDutX9KHzTA2L4V9jnHnOV/EVsyZdKvg+0LohcKmNp/jK
-	 0ASdavQZs1USg7rsnS0IKr1RaXC0mEqgGloykJpsU755lEXGRVuWUXudImbHxxZGL5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282675;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=IkPr3w8DZHfO65D3ubSvGEU2u0IuxKGfYbqxQ2jcC38=;
+	b=kJPpjUm2MklFTL82Edoi7RCzGeV4LX90D6t50fsVZum/5YzJQ0jj3+8siVtTaQlPnXlW
+	 S4uzP1kkCs5m+XgUND8S3TTf/9+IUMQ073nEBMdbt84BI++xcmgMhXlXFYeBnowaukNmN
+	 8m07khHY3bFi/E3ZlOkuDma3pYvupdDcREySsCijLHfVttTR3pb96dr8TiIAa6yfRWyZh
+	 kwc7vEyMbewnZ/95v5RKn1Ze6Y6pzXcszSF4cw04rDSbkkamb2dmdk7RwQglw9TRiPYj0
+	 tm/VYpIOSwM/XDCcpBx1b6GjjoRdb5bg6Z6Z2N2jeG7pDKgs6typpVAX9Gsbg7VgtJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmz+1AI0;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=JZtZx7gy;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D149606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 21:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D149606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CABC606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 21:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CABC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vmz+1AI0
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso713715e9.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:10:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282639; x=1797887439; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YillbIko9s/HI/CoTuOmJvHEYCxiMFKdU6vUlXKSIeo=;
-        b=vmz+1AI0zgmHAKa5f9tdB2ccp/28/4Nk8v3bofmlazABXLvrVOVW4G2iyxRxfB/Qin
-         rrXgX6omV4UuAsQ6oSrxUIDUSanC2w8n0/AtORKzNNMidQ2J181Jx2ZTUKMtbLgYO0jD
-         069oC5gaVALaLfh3M/yf0LadDOCM2dFH01cyuw1zPDds+DGRFo3WTN8dBetmUkfFU4v8
-         5H7es0mNZe8W03J/jm9RjJaTSeOwD/mbiBnLNoqP+iYdw/fwEfPyIvl8TnyP2K6eP39w
-         wL214e32hfJaW3dyOnHScpEscmtirgj9sPRjo/Bov3zKusop82nkfHji6cDxvKz0JDUX
-         XYOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282639; x=1797887439;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YillbIko9s/HI/CoTuOmJvHEYCxiMFKdU6vUlXKSIeo=;
-        b=r93abCAcpja32ovTcOXUqAzjLG133tcUiBTVqYwiTtifc73NEVe1bRfljC1vlj+zs6
-         7WTHjiDO8lpC95SFzcgXJp84mToVblbMjrHV3aLNPYZJH75b6kInLpOkmyoaZmLMUjEd
-         dqvQjfjVuqSQ0Okxwu2HnmQ2r9AX9SSeE7l0eABgjmTHv5Gs3+yLbW9k2mMOvdbfLwni
-         97rsAJ76SPZqPXwUAiveK5KTjjtEMq8AlyfiJfMmI73THpBGR+OSqont4jxK4DvmGJXO
-         usVFhNGTFo+Y/62G1BrWmWkI3foFwGfdx5FP6jhEYGOxicEAA35fyDKYgybipZl+SiF/
-         qyvg==
-X-Gm-Message-State: APuU4Z8fH2MvXi1NS/2yfBRkNZTwPF41hLoPtm3zLpIFGcIRuljvgqLg
-	JjoGzC/dPG6ie0Q0rI9FxI4pBcbSvziClhT4Ynt196ZrCsab9HOKBvwR
-X-Gm-Gg: AZFdTZfmp3drIjSk5EjhdJUH5n3y5A//vpVe/XQx+UV/3mz9oG0OSIzrZf4aMkTcB1a
-	6E4bYEAP2qwwX5bgx6VhVZl21JAYvYrZ8qtpKkVtUhrQZP0BT6E+TNuK3wLZqS2Fopi9Gv4ZmSD
-	TmNWuq69h5ey0XcRMUAM8eavd3mjTyBollqBxUfbAzHcrZMdkMNBRu/7ZgsQl1V1lab381GOWI/
-	phWfxRJGKuqT1wd4rmHyc1V4USrJ2Yux37ad75rNZwR+4wgvCqK5jj2O1pJKC8I5/PmcJNqtMDf
-	s0hTeVbIYdurDZG1wulN8Ib+JEC3zr7vO272kInqq3gZofYr+ytfcfFNW65eoWKJQGG90NQwLf8
-	m2Xvc/hqilnKpsvGdrZfAXMvTsQ8xUSJrbWuJ98CFusFd8kjHv6auZqwanEfs5qPpRG+Odz0gBS
-	FDZCYh8REifBsnh4KXecu7bUeb8a30gnH+3gfwHUv+ft3sjw2UwzlEtpdoxqQMwMmEq8G47+D3G
-	c/fJzZswxwAUItpji3v9coUH0jmn4mNPhEpOEnQ2nlpSCQXzu7OtZPvPRHCcygznLqF54ZpCask
-	fxJ+mfPiLj3oM28h+KI7PESgCcVke/lM9RI6lyIpN0962WU0TnH49L4NhQXX0K+FTgZOhe47wEw
-	NCCno0zBtLMrh1wFfRvLGBIdgg32NPbl1Ww0xgLwHyhlMF0E9Q+txnbxc
-X-Received: by 2002:a05:600c:3b18:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bc368dfe08mr144418575e9.32.1797282638873;
-        Mon, 14 Dec 2026 13:10:38 -0800 (PST)
-Received: from kali ([95.86.84.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm25819595e9.11.2026.12.14.13.10.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:10:37 -0800 (PST)
-From: Nave <naveh.me123@gmail.com>
-To: krzk@kernel.org,
-	kuba@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	ian.ray@gehealthcare.com,
-	david@ixit.cz,
-	willemb@google.com,
-	oe-linux-nfc@lists.linux.dev,
-	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
-	Nave <naveh.me123@gmail.com>
-Subject: [PATCH net v2] nfc: nci: stop queuing cmd_work when unregistering device
-Date: Mon, 14 Dec 2026 23:09:55 +0200
-Message-ID: <20261214210955.141285-1-naveh.me123@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=JZtZx7gy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=IkPr3w8DZHfO65D3ubSvGEU2u0IuxKGfYbqxQ2jcC38=; b=JZtZx7gyjgiM6x02iiEMZZSIuV
+	YOx/bRavZPHCaCMaQkZAXEuhEFFIM8+9m8IF0vnjYsDzZNTnD2Ubvko0ZyluIH/HzjOb8LtwipMmS
+	88OCQrturHSF1I6JdgpwPH/qcOcDuIqgJsOBjJZSHhfnT9hV72t54RFYsnuiHz3M0zSc=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdDKA-005A3Y-KI; Mon, 14 Dec 2026 22:11:10 +0100
+Date: Mon, 14 Dec 2026 22:11:10 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	Filip Jensen <dev-Felipe.Jensen@duagon.com>
+Subject: Re: [RFC net-next v2 1/1] net: ethernet: add MEN Z87 driver
+Message-ID: <6b7df4cf-a977-4b8f-9587-300dca68f887@lunn.ch>
+References: <20261210135423.51961-1-dev-josejavier.rodriguez@duagon.com>
+ <20261210135423.51961-2-dev-josejavier.rodriguez@duagon.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,86 +63,149 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210135423.51961-2-dev-josejavier.rodriguez@duagon.com>
 
-syzbot hit a "pwq busy" warning in destroy_workqueue() when removing an
-NCI device in nci_unregister_device().
+> +static int z87_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
+> +{
+> +	switch (cmd) {
+> +	case SIOCGMIIPHY:
+> +	case SIOCGMIIREG:
+> +	case SIOCSMIIREG:
+> +		return z87_phy_ioctl(dev, ifr, cmd);
+> +	default:
+> +		break;
+> +	}
 
-After commit 4527025d440c ("nfc: nci: fix circular locking dependency in
-nci_close_device"), there is a small window where new work can still get
-added to cmd_wq during teardown. Even after nci_unregister_device() sets
-NCI_UNREG and nci_close_device() flushes cmd_wq, another thread calling
-nci_send_cmd() or an expiring nci_cmd_timer can still queue cmd_work
-before destroy_workqueue(ndev->cmd_wq) runs. Also, nci_cmd_work() can
-restart cmd_timer after the device is already closing.
+phylink_mii_ioctl()
 
-To fix this, check that NCI_UNREG is not set and the device is active
-(NCI_UP or NCI_INIT) in nci_send_cmd(), nci_cmd_timer(), and before
-restarting cmd_timer in nci_cmd_work(). Finally, cancel cmd_timer and
-cmd_work in nci_unregister_device() right before destroying cmd_wq.
+> +static int z87_mdio_write(struct mii_bus *bus, int addr, int regnum, u16 val)
+> +{
+> +	struct net_device *dev = bus->priv;
+> +	int res;
+> +
+> +	/* wait until a previous BUSY disappears */
+> +	res = z87_wait_status_busy_change(dev);
+> +	if (res < 0)
+> +		goto mdio_write_out;
+> +
+> +	z87_write32(dev, Z087_REG_MIIADR, (regnum & 0xff) << 8 | addr);
+> +	z87_write32(dev, Z087_REG_MIITX_DATA, val);
+> +	z87_write32(dev, Z087_REG_MIICMD, OETH_MIICMD_WCTRLDATA);
+> +
+> +	/* wait until a previous BUSY disappears */
+> +	res = z87_wait_status_busy_change(dev);
+> +
+> +mdio_write_out:
+> +	return res;
+> +}
+> +
+> +static struct z87_private *z87_config_to_priv(struct phylink_config *config)
+> +{
+> +	return container_of(config, struct z87_private, phy.phylink_config);
+> +}
+> +
+> +static void z87_mac_config(struct phylink_config *config, unsigned int mode,
+> +			   const struct phylink_link_state *state)
+> +{
+> +}
 
-Reported-by: syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
-Fixes: 4527025d440c ("nfc: nci: fix circular locking dependency in nci_close_device")
-Signed-off-by: Nave <naveh.me123@gmail.com>
----
-v2: add missing CCs, specify net tree in subject, and wrap lines under 80 chars
-v2: add missing CCs, specify net tree in subject, and wrap lines under 80 chars
- net/nfc/nci/core.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+That arrangement for functions is a bit odd here. Why not have the
+rest of the MDIO bus driver here, after the read and write functions?
 
-diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-index 73e3a9647..b4661aea1 100644
---- a/net/nfc/nci/core.c
-+++ b/net/nfc/nci/core.c
-@@ -623,6 +623,11 @@ static void nci_cmd_timer(struct timer_list *t)
- {
- 	struct nci_dev *ndev = timer_container_of(ndev, t, cmd_timer);
- 
-+	if (test_bit(NCI_UNREG, &ndev->flags) ||
-+	    (!test_bit(NCI_UP, &ndev->flags) &&
-+	     !test_bit(NCI_INIT, &ndev->flags)))
-+		return;
-+
- 	atomic_set(&ndev->cmd_cnt, 1);
- 	queue_work(ndev->cmd_wq, &ndev->cmd_work);
- }
-@@ -1329,6 +1334,9 @@ void nci_unregister_device(struct nci_dev *ndev)
- 
- 	nci_close_device(ndev);
- 
-+	timer_delete_sync(&ndev->cmd_timer);
-+	cancel_work_sync(&ndev->cmd_work);
-+
- 	destroy_workqueue(ndev->cmd_wq);
- 	destroy_workqueue(ndev->rx_wq);
- 	destroy_workqueue(ndev->tx_wq);
-@@ -1392,6 +1400,11 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
- 	struct nci_ctrl_hdr *hdr;
- 	struct sk_buff *skb;
- 
-+	if (test_bit(NCI_UNREG, &ndev->flags) ||
-+	    (!test_bit(NCI_UP, &ndev->flags) &&
-+	     !test_bit(NCI_INIT, &ndev->flags)))
-+		return -ENODEV;
-+
- 	pr_debug("opcode 0x%x, plen %d\n", opcode, plen);
- 
- 	skb = nci_skb_alloc(ndev, (NCI_CTRL_HDR_SIZE + plen), GFP_KERNEL);
-@@ -1632,8 +1645,11 @@ static void nci_cmd_work(struct work_struct *work)
- 
- 		nci_send_frame(ndev, skb);
- 
--		mod_timer(&ndev->cmd_timer,
--			  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
-+		if (!test_bit(NCI_UNREG, &ndev->flags) &&
-+		    (test_bit(NCI_UP, &ndev->flags) ||
-+		     test_bit(NCI_INIT, &ndev->flags)))
-+			mod_timer(&ndev->cmd_timer,
-+				  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
- 		kcov_remote_stop();
- 	}
- }
--- 
-2.53.0
+> +static void z87_mac_link_up(struct phylink_config *config,
+> +			    struct phy_device *phy, unsigned int mode,
+> +			    phy_interface_t interface, int speed, int duplex,
+> +			    bool tx_pause, bool rx_pause)
+> +{
+> +	struct z87_private *np = z87_config_to_priv(config);
+> +	struct net_device *dev = np->dev;
+> +	unsigned long flags;
+> +
+> +	raw_spin_lock_irqsave(&np->lock, flags);
+> +	if (duplex == DUPLEX_FULL)
+> +		z87_set_mode_flags(dev, OETH_MODER_FULLD);
+> +	else
+> +		z87_clear_mode_flags(dev, OETH_MODER_FULLD);
+> +	raw_spin_unlock_irqrestore(&np->lock, flags);
+> +
+> +	spin_lock_bh(&np->tx_lock);
+> +	if (!test_bit(__Z87_DOWN, &np->state))
+> +		netif_wake_queue(dev);
+> +	spin_unlock_bh(&np->tx_lock);
+> +}
+> +
+> +static void z87_mac_link_down(struct phylink_config *config, unsigned int mode,
+> +			      phy_interface_t interface)
+> +{
+> +	struct z87_private *np = z87_config_to_priv(config);
+> +
+> +	netif_stop_queue(np->dev);
+> +}
+> +
+> +static const struct phylink_mac_ops z87_phylink_mac_ops = {
+> +	.mac_config	= z87_mac_config,
+> +	.mac_link_up	= z87_mac_link_up,
+> +	.mac_link_down	= z87_mac_link_down,
+> +};
 
+These i would of put in main.
+
+> +int z87_phy_register_mdio(struct net_device *dev)
+> +{
+
+I would drop the _phy_. An MDIO bus is just an MDIO bus. It might have
+a PHY on it, it might have lots of PHYs on it, or it might have an
+Ethernet switch. So it is best to just consider it an MDIO bus.
+
+> +int z87_phy_register(struct net_device *dev)
+> +{
+> +	struct z87_private *np = netdev_priv(dev);
+> +	struct phylink_config *config;
+> +	struct phylink *phylink;
+> +	struct phy_device *phydev;
+> +
+> +	phydev = phy_find_first(np->phy.mdiobus);
+
+phy_find_first() is not great. If you can avoid it, it is better to.
+Embedded systems use DT, and the MAC points to the PHY using phandle.
+
+> +	/*
+> +	 * Address 0 may be a broadcast alias of the PHY, which its driver can
+> +	 * disable at attach time. Prefer the PHY's own address when present.
+> +	 */
+> +	if (phydev->mdio.addr == 0) {
+
+It is annoying when vendor break the 802.3 standard and have a
+broadcast address. Ideally you design the board without the strapping
+to enable it. Does this board actually strap the PHY to use the
+broadcast address?
+
+> +		struct phy_device *next = phy_find_next(np->phy.mdiobus, phydev);
+> +
+> +		if (next)
+> +			phydev = next;
+> +	}
+> +
+> +	config = &np->phy.phylink_config;
+> +	config->dev = &dev->dev;
+> +	config->type = PHYLINK_NETDEV;
+> +	config->mac_capabilities = MAC_10FD | MAC_100FD;
+> +	if (np->phy.hf_supported)
+> +		config->mac_capabilities |= MAC_10HD | MAC_100HD;
+> +	__set_bit(PHY_INTERFACE_MODE_MII, config->supported_interfaces);
+> +
+> +	phylink = phylink_create(config, NULL, PHY_INTERFACE_MODE_MII,
+> +				 &z87_phylink_mac_ops);
+> +	if (IS_ERR(phylink))
+> +		return PTR_ERR(phylink);
+> +
+> +	np->phy.phydev = phydev;
+
+You should not need to know the phydev in the MAC driver. Only phylink
+does. Although it is not relevant for this hardware, there are boards
+which have two PHYs, and only phylink knows which is which and which
+should be accessed when.
+
+	Andrew
