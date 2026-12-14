@@ -1,100 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259766;
-	b=3QztBk6JzOlbzUITMWz38GBnYbemEL7gyb8eroVOcdxv3+2Xcg+n16UJyDxRBLzijnVI
-	 SQF8ZPZTMseGk4EDI/RKnRmMihu1n3ExDl0rRS6FACouPdDrB8yGZ8R+LyoOEL0V/LW2I
-	 IRdMPcOeFKd61tKykViXyAL2mDmf2tSpWAwVRMouKc8wy6nyWYSrzsWcgeQ3t/skYPP1Y
-	 Go7Mox07EgNrJwIysQ5QUrnpUhoTxYys/9ik3pA/4xntaWPbIgWBI23rEQE8JnTJoQTYw
-	 +KzstA9FiM6tOp9fE8wbmXAvPbEysR6SJ4Ks+vRaa3eU2DXVO0lzAXOXFUc5N7bQcIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-	b=VeNPAeBvru1du2Wib7LS5Dh9r4WAddD+/uwwwfTjQXqL/8IWSqpTXBVHTPNVL4CzPBuE
-	 RE/wWlgWpEcu35aFHHIEuxJZ2eSemZTvlzp27Fv8LHIRTd2mA2F6caC/tZe14myMH+k2j
-	 Yp4BIsiJXbn9BD3NT9hB3VJaUvgTfn2RMP2/DJDXbzBQcD/s86do+xQ+PqhI0246oZggb
-	 +YBNS+9re7LQrO4WCEtoCizwpGleNBqrQLTguhQzUPx0QpbWEttoRIxFaGyTDSE/Wpkul
-	 NUeQCoD8VZalAEksJ6eZG78Lq1BZWFsv7ajuZK5X7Z8aWgH8898qTshxyIuXK0N2JoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ9jtnL8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797259842;
+	b=BDFjzhPBA/DOkMbUMzzX5LkSctYi0C6ap4y1lD/i876fEXWofdQFys37qxPeS2Va5+hT
+	 3NNHdFFMFB2XxEf2Hqh6K8vNZNkxCmFw1nptLh+ryVRCs6EHi8Ei0UMTkVsBptVsDYaBv
+	 INXQo1bAA2ZERzWheV9Dq/Wx+HTf8MwqS6eAdqc52373jxdmg8V60reNAZF9wNEW3P69s
+	 lMcm1WeA4ZHIHB8UjibWSIhR0ZVjV7vv0lrXbD5LVHUTyV5xXmHBBy0KkaHz1cjghdS3m
+	 aIWXEyM/0Og8Cf/QErIaquWy/vEsBZTjPLXayGplq+LkxTDZ/1Fh6LYKg4uchpuY0Mw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259842;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=hoJFzCkqLcjpWBp71aPEzhqDZYy3Ei2XOgq7WXNdjy6VVCEU1j0x6JrVhT8Rd0SNOlBO
+	 tH/vFEkdghCtiYOqPHUqugAPnO3/F8vbab2VJX3ulwTOBD9zlGyDUmybrHeMIaVXk3GeN
+	 QyUdiTDp1iHfh2GWj/NlkAezgt6ldm0RuBv0jPcEqgvihEaws78dvB17AdQm26R8cfh64
+	 cQZy9/BmiiU5/alG42aSEpSZi7meWPDHXlS8P/WBQhSsocjdt5CFosdlTZ6oQ+Qf4QnFY
+	 q5cqMx7LRBD/KaIxAHKmB6Ka7+xRxztzxE2foUOdDuobmSE4yI+vEZZwkfV9EU5uKsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uIVAcD1G;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=51UasQhx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="y47ZI2/k";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nc+RFAzz;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45EE606AA31
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45EE606AA31
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F68606A33F;
+	Mon, 14 Dec 2026 14:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43F68606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ9jtnL8
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1551173a91.2
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:49:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797259765; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ToJT8juuX6O6nFHmtjfWGEuICEckRt+FdNhHdV2kgYX5gjlJQqfrUL06hv5md91T9H
-         enNFkCEw2BZ8YwMj4HL1IOd+gm7bNXb4nfE2xdanGP7B/Zf2mNJvqO1Hn5QzYYTUTB82
-         P9o4si448Zsmkg3PlWTZsHmuyA81eZPp2rlIMcBEv/qurIb1bD8sjXByEx5WY62cXufz
-         KXUfrmu3NZJ+JxEjm9pXHv/FX6V/dMnQgs4h0F1DFjCsBTVfrkB93Korm8DBhKCwDJT5
-         ukpyQtrMXN7A2ZtP2r1eN31fWl3YH7Uaaq3J0sV/G36e7szR+tlPtH9xPxteKq6SMyg5
-         zZNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-        fh=LdEcWzYvDe+Rz1aeWv2qMtJOmWsMC6RR9zoAShTYiLw=;
-        b=szQtSVJ6rUG2wyJuBEZQ/ih+jI+HhWEA53V6uZHyHweGclgp3k0MtKI2oif09SK/vr
-         yAXsrVzMB24DX9oBIqc2F3otUGhskXF2WrjoCsOR9ux67i8hQopJxP/cduGY3JlnDHlY
-         BF0pB3HDgyT/6ZpF8xNkSWdw7ctYy+ocZvZ+UYZu/ElbLgSJIcpSoQGv62Xn4XkpXfuT
-         llijKm5YwXFGqBLJPM2KiknTtsMSIGRWZ4OYy8akwtgK7foYPcReicn2Z0dl7mBXIzJ7
-         Oj+YgS5yBfkOR4LCzzWrNUup2KwDsbegiK8k89UNuavdQ1EKd6VOnR/DolzvPhkqp1TM
-         L99A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797259765; x=1797864565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-        b=QZ9jtnL8xuE7VBFWrypUi55GbSShjb2oUhnez/VUy1QhbN3OWgD/yQ5HvqPqPYnIYD
-         1ZX1NvtTvDobbdRElVs61hgUigX4tIFdKAOPkleUBP1vCpkcSFhevGP4TXhMr7gWJXGl
-         aNGXPKqmGlpsSg80/JxEt4cvDY3iTAN93VfoRDn4Tn22QPATAe0qEDBl4mbHDbGBz3pJ
-         c02GZfbTI/p0IiPFkEBMzrm+Hp0Rb64YDcTm0SlBMP9ugdNArq/dZ9hew84trAtSV3cR
-         xbYo/sz4owi0PgBQ6F9HBDNUvlfYoK+8FS4y19Y8xbnKHg25rjnmtsIzm9AGSZrJaEVP
-         gr+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259765; x=1797864565;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-        b=w+Ueidf16BiKAtHFCAcbLTXgV6fK49/4CQotBvA8y4xRn/qtENzLkIt+xIMac9h5HG
-         Be/Wav+bzWUOH9DLsrieBz0yiLwyXjc2Wj7HSYxI5f5qznOP6Znsm5Xnzy5tuIsh9JO1
-         wea7opqTjqT1X6Rvm0Z2VCmW5M1C6wOpg4VpcG7XksiR0e39g383nlP1keQ7uOIWnkNx
-         DiJxNVAx3UUw5U49rYJUs1PRwxxV1gJRuKDVQ1WSWNKd82q6FgkfIxu9OVqLP5nqeK3P
-         YmkH08obG2W4HKb7Gz6j36wvSkZTC2MW9VsY0cJ94hV7rWeB55DJgLwF/KMTglYRJp4W
-         AK/A==
-X-Forwarded-Encrypted: i=1; AL+hErHRZ6hyQ9xwIKGGvrVGhs2rC4AKrZM6KKpgrlgklhpkd/B0QuDcE6EYEQWH6nBZ84T0mTYQIUQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqLRHP0qKGWZRAs9rOyw6rIIInfcnAdyFS/Nhg6pWjX4O4ISXt
-	iRZpJjBEr7aqfxMKXZLG68chMhc15tlh8hDJ5FXButnnkSJPQY3/N0AUXdX0jRKV+04/5MVWmci
-	PLD1exrJ0mOxNYOkgvGRfj26CEKIty/c=
-X-Gm-Gg: AZFdTZfd4Bs/PdjBKq7Q7jeAK0GeJpBGtLd6BzvVE6kyJaaHdtf65uvObow3FlCyGzg
-	lODjCVo3kZg7OXs2ePULp7VtvQl4GkWZJyvFx1op71UhpZr+dHLHku4T3Pj8lrXzY77hUmCooh9
-	cwikabNyvSBR0xkWApOZl56bvon9ZtyPMNypf+RaktvK2ZAggwG2E2iR7UWqy0k7FTaEhUjyo5P
-	zi5rTEJ0EB27aUapAlSgcdi50zk/XoVVLjq8lwbrwpayJ+4yHXtr2mZ/WTWV9v1mfgEh8XA345J
-	FbROet7KQP3p/dKYAMFJ7rO7rOh6en4+zIOCWvl2bBVDwjR00dGI8TXHZmfjO5waqdN27heX8hq
-	GKx830LzZoQtEJN6L+/2zStmcltaQ2JanqIUVfee3Dp/WnMg5JKRUQ/OeglSC
-X-Received: by 2002:a17:90b:5590:b0:3b4:ab19:ae01 with SMTP id
- 98e67ed59e1d1-3b8e0648d9dmr5289057a91.21.1797259765059; Mon, 14 Dec 2026
- 06:49:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uIVAcD1G;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=51UasQhx;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=y47ZI2/k;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nc+RFAzz
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 24D3E1FCBB;
+	Mon, 14 Dec 2026 14:50:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797259831; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=uIVAcD1GB3WE+cySXhdxemizuBluP3vnEtwS8Xl/qsLIwyaYQRuB2efNPHmpYbwHwurg4O
+	G94ZYWJnV0qldrgpus8ekwp9+ae7Sm/yzWJ+Ge5Wt7IUreKXgQfMS0ds5ZJFbnZdDAi6XL
+	xXbHL0hT/RM+pLsDhpIQP5aFBB5z7Go=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797259831;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=51UasQhxVPLiavUVN8k+Qim5CKHiU5FSaX0Ge3/CmPFBth1IH5pneQdiUTNiFrH7ZjOX5A
+	usqg4h7lFo89rwDQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b="y47ZI2/k";
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=nc+RFAzz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797259830; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=y47ZI2/k8P5Wxp83+M+LqZ3PAnkqdywJ3QEX23ocAjJobt8tZngJnMlz7Velr5mZ5x2Smp
+	2z3o23NAYMEnQL5qrbLEZIFZBLQv7xeAL4ReSdOlCbFq4i98Wfnl7r8F361BBzja+S/OYm
+	7caFEYtfLoYX41kuZgQUd2BZ/BTxwVw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797259830;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eT26CDTphjtiVbpBqsgUhNR6F12P7xrQDpJo+5IHJNI=;
+	b=nc+RFAzzzssQFhfpFx9Kq/gnI747ShqhgYGY0EuG8LqNtV5LMBbRQn52IRKyvpKXqm0TiU
+	QzVd9nUU7cOYlBBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EA13413353;
+	Mon, 14 Dec 2026 14:50:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id gelXMTUCIGsYUQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 14 Dec 2026 14:50:29 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 7E3FA11E718; Mon, 14 Dec 2026 15:50:29 +0100 (CET)
+Date: Mon, 14 Dec 2026 15:50:29 +0100
+From: Jan Kara <jack@suse.cz>
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	"Eric W . Biederman" <ebiederm@xmission.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jan Kara <jack@suse.cz>, Kees Cook <kees@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Matt Bobrowski <matt@bobrowski.net>, Andrew Morton <akpm@linux-foundation.org>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+	netdev@vger.kernel.org
+Subject: Re: [PATCH] ucount: tell a failed allocation from a reached limit
+Message-ID: <4k2sppvspqic6qsgvj6iz5vtccjy4mdkcj7i5h5zmdtoj3pccz@uigxok3rptl7>
+References: <20261213141540.86693-1-dingf3ng@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,169 +122,389 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210075229.2611142-1-bjorn@kernel.org>
-In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Mon, 14 Dec 2026 15:49:11 +0100
-X-Gm-Features: Aa3M54pOxYJ5Pxj5wVjhyTzRxbmIlow2iWsmJR50rJNRRTXtUhQ00YjMBNE6yUw
-Message-ID: <CAJ8uoz2si5xpEmPhprhQwmTzCQATWGo=riHRyycduxQua7xtcw@mail.gmail.com>
-Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
- in kernel memory
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	intel-wired-lan@lists.osuosl.org, =?UTF-8?Q?Cl=C3=A9ment_Lecigne?= <clecigne@google.com>, 
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, 
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>, 
-	Michal Kubiak <michal.kubiak@intel.com>, Dragos Tatulea <dtatulea@nvidia.com>, 
-	Jason Xing <kerneljasonxing@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213141540.86693-1-dingf3ng@gmail.com>
+X-Rspamd-Queue-Id: 24D3E1FCBB
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCPT_COUNT_TWELVE(0.00)[29];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	R_RATELIMIT(0.00)[to_ip_from(RLtfwqtwqh1i9dpjkjmfpuncx3)];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,xmission.com,zeniv.linux.org.uk,suse.cz,gmail.com,bobrowski.net,linux-foundation.org,colorfullife.com,stgolabs.net,cmpxchg.org,suse.com,virtuozzo.com,linutronix.de,davemloft.net,redhat.com,google.com,vger.kernel.org,kvack.org];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Spam-Level: 
+X-Spam-Score: -13.01
 
-On Thu, 10 Dec 2026 at 08:56, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrot=
-e:
->
-> A packet that AF_XDP receives in zero-copy mode over several buffers
-> keeps its shared info, the fragment list and its count, in the UMEM,
-> which userspace can write while the kernel uses it. A rewritten list
-> or count makes the kernel read and write out of bounds.
->
-> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
-> libeth count XSk XDP_TX buffers one by one, as it read the shared info
-> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
-> a tailroom that single-buffer pools do not reserve. The generic one
-> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
-> read past the data.
->
-> Sashiko found the issues [1], Cl=C3=A9ment the one of patch 2 earlier [2]=
-.
-> Patch 3 was reproduced on igb in QEMU.
->
-> v7 was tested on igb and veth in QEMU with KASAN and kmemleak. The
-> AF_XDP selftests give the same results as on net/main, and the patch 3
-> reproducer faults without that patch and passes with it. v2 was also
-> tested on virtio-net and on mlx5 hardware. None covers multi-buffer
-> zero copy, XDP_TX on idpf or the generic skb builder, so i40e, ice,
-> idpf and gve are only build-tested, patch 1 included. Intel folks,
-> could you run your multi-buffer zero-copy and XDP_TX tests on them?
->
-> Also found and not touched here: libeth may send only the first
-> buffers of a multi-buffer XDP_TX or .ndo_xdp_xmit frame when the XDPSQ
-> fills up, and drops the rest. The head stays on the ring without its
-> last descriptor. Patch 1 fixes the count of such a frame for XSk
-> XDP_TX, but for the other two the head still counts the whole frame.
->
-> libeth can also leave the frags flag on the head of an XSk XDP_TX frame
-> when a bulk flush fails partway, and free that head later with
-> whatever fragment list the pool holds by then. That predates this
-> series, and the libeth folks will fix it separately.
+On Sun 13-12-26 22:15:40, Ding Feng wrote:
+> inc_ucount() returns NULL both when the ucounts cannot be allocated and
+> when a limit is reached. Its callers take NULL for the limit. So when
+> memory is short, unshare(), clone() and open_tree(OPEN_TREE_CLONE) can
+> fail with ENOSPC, and inotify_init() and fanotify_init() with EMFILE,
+> although no limit is reached. The man pages give ENOMEM for a lack of
+> memory.
+> 
+> Return ERR_PTR(-ENOMEM) or ERR_PTR(-ENOSPC) instead, and pass the error
+> on. inotify_init() and fanotify_init() still turn a reached limit into
+> EMFILE. They also store the ucounts in the group only once it is valid,
+> because freeing the group drops whatever is stored there.
+> 
+> Found with the help of our verification tool and the AI coding assistant
+> Claude. Claude was also used to write the patch, the tests and this text.
+> 
+> Fixes: f6b2db1a3e8d ("userns: Make the count of user namespaces per user")
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 
-Thanks for this fix Bj=C3=B6rn!
+Looks good. Feel free to add:
 
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-> Changes in v7:
-> - Patch 4: do not reset the fragment count on free. With the shared
->   info in the pool, a late free of a libeth XDP_TX head would write
->   the count of the packet the pool builds next. The first fragment of
->   a packet sets it (Sashiko)
-> - Add Jason's reviews, rebase on net
->
-> Changes in v6:
-> - Patch 4: keep the tailroom of multi-buffer pools and the UMEM
->   headroom limit, and say that a backport needs only patch 1. Handing
->   the whole chunk to the device moves to net-next (Dragos)
-> - Patches 2 and 3: drop the sentence about the last patch
-> - Patch 3: give a reproducer without tail growth, as v6 no longer
->   lets the tail grow to the end of a chunk
-> - Add Dragos's acks, rebase on net
->
-> Changes in v5:
-> - Same code as v3, with the messages and tags of v4
-> - Drop v4 patch 1, which made libeth count completed XDP_TX buffers
->   up. With an exact count, a partly sent non-XSk XDP_TX frame can
->   bring the in-flight count of idpf to 0 too early, and idpf then
->   completes XDP_TX buffers as XSk xmit frames. An idpf XDPSQ shared
->   with XSk xmit needs a wider idpf and libeth fix (Sashiko)
-> - Patch 1: keep the old sign, as acked on v3
-> - Rebase on net
->
-> Changes in v4:
-> - New patch 1: count completed XDP_TX buffers up in libeth. v2 left
->   it for a separate fix, but patch 2 depends on it (Sashiko)
-> - Patch 2: count up after patch 1, and describe a frame cut short by
->   a full XDPSQ (Sashiko)
-> - Patch 3: give the worst case, the whole shared info (Sashiko)
-> - Patch 5: state what a forged shared info allows, and the privilege
->   it needs (Sashiko)
-> - Add Maciej's reviews, rebase on net
->
-> Changes in v3:
-> - Patch 2: describe the 2K chunk case and its impact (Sashiko)
-> - Patch 4: give the shared info of the pool its own cache lines after
->   the data path members (Maciej)
-> - Patch 4: say that backports need patches 1 to 3 (Sashiko)
-> - Add Olek's acks, rebase on net
->
-> Changes in v2:
-> - New patches 2 and 3 (Sashiko, Cl=C3=A9ment)
-> - Patches 1 and 4: kernel-doc, buffer flag and ordering fixes
->   (Sashiko)
-> - Drop the selftest patch, it goes to net-next (Maciej)
->
-> v6: https://lore.kernel.org/netdev/20261209065904.1420738-1-bjorn@kernel.=
-org/
-> v5: https://lore.kernel.org/netdev/20261207103558.3530745-1-bjorn@kernel.=
-org/
-> v4: https://lore.kernel.org/netdev/20261204142030.626820-1-bjorn@kernel.o=
-rg/
-> v3: https://lore.kernel.org/netdev/20261203095647.3448925-1-bjorn@kernel.=
-org/
-> v2: https://lore.kernel.org/netdev/20261130123737.125432-1-bjorn@kernel.o=
-rg/
-> v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.=
-org/
->
-> [1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@=
-kernel.org/
-> [2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.=
-com/
->
-> Bj=C3=B6rn T=C3=B6pel (4):
->   libeth: xsk: Count each XDP_TX buffer on its own
->   xdp: Size zero-copy skbs from the data, not the frame size
->   intel: Copy the exact length of XSk packets to skbs
->   xsk: Keep the shared info of zero-copy buffers in kernel memory
->
->  drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
->  drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
->  drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
->  drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
->  include/net/libeth/tx.h                      |  8 ++--
->  include/net/libeth/xdp.h                     |  9 ++++-
->  include/net/libeth/xsk.h                     |  6 ++-
->  include/net/xdp.h                            | 13 +++++++
->  include/net/xdp_sock_drv.h                   |  8 ++--
->  include/net/xsk_buff_pool.h                  |  2 +
->  net/core/xdp.c                               | 40 ++++++++++++++------
->  net/xdp/xsk_buff_pool.c                      | 13 ++++++-
->  12 files changed, 80 insertions(+), 31 deletions(-)
->
->
-> base-commit: f19082084d60cac532a1be84a9a1d95fadc5416f
-> --
+								Honza
+
+> ---
+> Tested on v7.4-rc6 in QEMU, by failing each allocation of a call in turn:
+> open_tree(OPEN_TREE_CLONE), unshare() of the eight namespace types,
+> inotify_init1() and fanotify_init(). For unshare(CLONE_NEWNET) these were
+> the first 399 allocations. Without the patch, one allocation of every call
+> gives ENOSPC, or EMFILE for inotify_init1(). With it, that allocation
+> gives ENOMEM. A limit of 0 still gives ENOSPC or EMFILE.
+> 
+> fanotify_init() was tested for this only with the patch.
+> 
+> With a limit of 1, inotify_init1(), fanotify_init(), inotify_add_watch(),
+> fanotify_mark() and a binfmt_misc registration with the F flag behave the
+> same with and without the patch: the first call passes, the second hits
+> the limit, and once the first is undone the next one passes again.
+> 
+> The calls fail either way, only with a misleading error, so I did not add
+> a stable tag. I can send the tests.
+> 
+>  fs/binfmt_misc.c                   |  4 ++--
+>  fs/namespace.c                     |  4 ++--
+>  fs/notify/fanotify/fanotify_user.c | 18 +++++++++++-------
+>  fs/notify/inotify/inotify_user.c   | 19 +++++++++++--------
+>  ipc/namespace.c                    |  4 ++--
+>  kernel/cgroup/namespace.c          |  4 ++--
+>  kernel/pid_namespace.c             |  4 +++-
+>  kernel/time/namespace.c            |  5 +++--
+>  kernel/ucount.c                    | 10 +++++++++-
+>  kernel/user_namespace.c            |  4 +++-
+>  kernel/utsname.c                   |  5 +++--
+>  net/core/net_namespace.c           |  4 ++--
+>  12 files changed, 53 insertions(+), 32 deletions(-)
+> 
+> diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
+> index d945b4f..aa8afd2 100644
+> --- a/fs/binfmt_misc.c
+> +++ b/fs/binfmt_misc.c
+> @@ -334,8 +334,8 @@ static int entry_attach_interpreter(struct binfmt_misc_entry *e,
+>  	/* The binding keeps a file open, so charge it to whoever binds it. */
+>  	ucounts = inc_ucount(current_user_ns(), current_euid(),
+>  			     UCOUNT_BINFMT_MISC_INTERPRETERS);
+> -	if (!ucounts)
+> -		return -ENOSPC;
+> +	if (IS_ERR(ucounts))
+> +		return PTR_ERR(ucounts);
+>  
+>  	/* One allocation, both strings in it, like the entry's own buffer. */
+>  	interp = kmalloc_flex(*interp, name, nlen + plen + 2,
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 229b9be..6c99ec0 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+> @@ -4412,8 +4412,8 @@ static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns,
+>  		ns_flags |= NS_COMMON_KERNEL;
+>  
+>  	ucounts = inc_mnt_namespaces(user_ns);
+> -	if (!ucounts)
+> -		return ERR_PTR(-ENOSPC);
+> +	if (IS_ERR(ucounts))
+> +		return ERR_CAST(ucounts);
+>  
+>  	new_ns = kzalloc_obj(struct mnt_namespace, GFP_KERNEL_ACCOUNT);
+>  	if (!new_ns) {
+> diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
+> index 63c9759..5a1a870 100644
+> --- a/fs/notify/fanotify/fanotify_user.c
+> +++ b/fs/notify/fanotify/fanotify_user.c
+> @@ -1414,9 +1414,12 @@ static struct fsnotify_mark *fanotify_add_new_mark(struct fsnotify_group *group,
+>  	 * in the limited groups account.
+>  	 */
+>  	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_MARKS));
+> -	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS) &&
+> -	    !inc_ucount(ucounts->ns, ucounts->uid, UCOUNT_FANOTIFY_MARKS))
+> -		return ERR_PTR(-ENOSPC);
+> +	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS)) {
+> +		ucounts = inc_ucount(ucounts->ns, ucounts->uid,
+> +				     UCOUNT_FANOTIFY_MARKS);
+> +		if (IS_ERR(ucounts))
+> +			return ERR_CAST(ucounts);
+> +	}
+>  
+>  	fan_mark = kmem_cache_alloc(fanotify_mark_cache, GFP_KERNEL);
+>  	if (!fan_mark) {
+> @@ -1589,6 +1592,7 @@ DEFINE_CLASS(fsnotify_group,
+>  SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+>  {
+>  	struct user_namespace *user_ns = current_user_ns();
+> +	struct ucounts *ucounts;
+>  	int f_flags, fd;
+>  	unsigned int fid_mode = flags & FANOTIFY_FID_BITS;
+>  	unsigned int class = flags & FANOTIFY_CLASS_BITS;
+> @@ -1676,11 +1680,11 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+>  		return PTR_ERR(group);
+>  
+>  	/* Enforce groups limits per user in all containing user ns */
+> -	group->fanotify_data.ucounts = inc_ucount(user_ns, current_euid(),
+> -						  UCOUNT_FANOTIFY_GROUPS);
+> -	if (!group->fanotify_data.ucounts)
+> -		return -EMFILE;
+> +	ucounts = inc_ucount(user_ns, current_euid(), UCOUNT_FANOTIFY_GROUPS);
+> +	if (IS_ERR(ucounts))
+> +		return PTR_ERR(ucounts) == -ENOSPC ? -EMFILE : PTR_ERR(ucounts);
+>  
+> +	group->fanotify_data.ucounts = ucounts;
+>  	group->fanotify_data.flags = flags | internal_flags;
+>  	group->memcg = get_mem_cgroup_from_mm(current->mm);
+>  	group->user_ns = get_user_ns(user_ns);
+> diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
+> index 5f19c24..3fed786 100644
+> --- a/fs/notify/inotify/inotify_user.c
+> +++ b/fs/notify/inotify/inotify_user.c
+> @@ -579,6 +579,7 @@ static int inotify_new_watch(struct fsnotify_group *group,
+>  			     u32 arg)
+>  {
+>  	struct inotify_inode_mark *tmp_i_mark;
+> +	struct ucounts *ucounts;
+>  	int ret;
+>  	struct idr *idr = &group->inotify_data.idr;
+>  	spinlock_t *idr_lock = &group->inotify_data.idr_lock;
+> @@ -597,9 +598,10 @@ static int inotify_new_watch(struct fsnotify_group *group,
+>  		goto out_err;
+>  
+>  	/* increment the number of watches the user has */
+> -	if (!inc_inotify_watches(group->inotify_data.ucounts)) {
+> +	ucounts = inc_inotify_watches(group->inotify_data.ucounts);
+> +	if (IS_ERR(ucounts)) {
+>  		inotify_remove_from_idr(group, tmp_i_mark);
+> -		ret = -ENOSPC;
+> +		ret = PTR_ERR(ucounts);
+>  		goto out_err;
+>  	}
+>  
+> @@ -642,6 +644,7 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+>  {
+>  	struct fsnotify_group *group;
+>  	struct inotify_event_info *oevent;
+> +	struct ucounts *ucounts;
+>  
+>  	group = fsnotify_alloc_group(&inotify_fsnotify_ops,
+>  				     FSNOTIFY_GROUP_USER);
+> @@ -665,14 +668,14 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
+>  
+>  	spin_lock_init(&group->inotify_data.idr_lock);
+>  	idr_init(&group->inotify_data.idr);
+> -	group->inotify_data.ucounts = inc_ucount(current_user_ns(),
+> -						 current_euid(),
+> -						 UCOUNT_INOTIFY_INSTANCES);
+> -
+> -	if (!group->inotify_data.ucounts) {
+> +	ucounts = inc_ucount(current_user_ns(), current_euid(),
+> +			     UCOUNT_INOTIFY_INSTANCES);
+> +	if (IS_ERR(ucounts)) {
+>  		fsnotify_destroy_group(group);
+> -		return ERR_PTR(-EMFILE);
+> +		return PTR_ERR(ucounts) == -ENOSPC ? ERR_PTR(-EMFILE) :
+> +						     ERR_CAST(ucounts);
+>  	}
+> +	group->inotify_data.ucounts = ucounts;
+>  
+>  	return group;
+>  }
+> diff --git a/ipc/namespace.c b/ipc/namespace.c
+> index 69a7c94..90b8576 100644
+> --- a/ipc/namespace.c
+> +++ b/ipc/namespace.c
+> @@ -43,10 +43,9 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+>  	struct ucounts *ucounts;
+>  	int err;
+>  
+> -	err = -ENOSPC;
+>   again:
+>  	ucounts = inc_ipc_namespaces(user_ns);
+> -	if (!ucounts) {
+> +	if (IS_ERR(ucounts)) {
+>  		/*
+>  		 * IPC namespaces are freed asynchronously, by free_ipc_work.
+>  		 * If frees were pending, flush_work will wait, and
+> @@ -54,6 +53,7 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
+>  		 */
+>  		if (flush_work(&free_ipc_work))
+>  			goto again;
+> +		err = PTR_ERR(ucounts);
+>  		goto fail;
+>  	}
+>  
+> diff --git a/kernel/cgroup/namespace.c b/kernel/cgroup/namespace.c
+> index 7666033..b78bf7b 100644
+> --- a/kernel/cgroup/namespace.c
+> +++ b/kernel/cgroup/namespace.c
+> @@ -63,8 +63,8 @@ struct cgroup_namespace *copy_cgroup_ns(u64 flags,
+>  		return ERR_PTR(-EPERM);
+>  
+>  	ucounts = inc_cgroup_namespaces(user_ns);
+> -	if (!ucounts)
+> -		return ERR_PTR(-ENOSPC);
+> +	if (IS_ERR(ucounts))
+> +		return ERR_CAST(ucounts);
+>  
+>  	/* It is not safe to take cgroup_mutex here */
+>  	spin_lock_irq(&css_set_lock);
+> diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+> index 127a5fd..f2f16ab 100644
+> --- a/kernel/pid_namespace.c
+> +++ b/kernel/pid_namespace.c
+> @@ -89,8 +89,10 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
+>  	if (level > MAX_PID_NS_LEVEL)
+>  		goto out;
+>  	ucounts = inc_pid_namespaces(user_ns);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		err = PTR_ERR(ucounts);
+>  		goto out;
+> +	}
+>  
+>  	err = -ENOMEM;
+>  	ns = kmem_cache_zalloc(pid_ns_cachep, GFP_KERNEL);
+> diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
+> index 635f7e5..f452cc4 100644
+> --- a/kernel/time/namespace.c
+> +++ b/kernel/time/namespace.c
+> @@ -85,10 +85,11 @@ static struct time_namespace *clone_time_ns(struct user_namespace *user_ns,
+>  	struct ucounts *ucounts;
+>  	int err;
+>  
+> -	err = -ENOSPC;
+>  	ucounts = inc_time_namespaces(user_ns);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		err = PTR_ERR(ucounts);
+>  		goto fail;
+> +	}
+>  
+>  	err = -ENOMEM;
+>  	ns = kzalloc_obj(*ns, GFP_KERNEL_ACCOUNT);
+> diff --git a/kernel/ucount.c b/kernel/ucount.c
+> index 94b7050..52e8fb4 100644
+> --- a/kernel/ucount.c
+> +++ b/kernel/ucount.c
+> @@ -215,12 +215,20 @@ static inline bool atomic_long_inc_below(atomic_long_t *v, long u)
+>  	return true;
+>  }
+>  
+> +/*
+> + * Return: the charged ucounts, ERR_PTR(-ENOMEM) if it cannot be allocated, or
+> + * ERR_PTR(-ENOSPC) if a limit of @ns or of one of its ancestors is reached.
+> + */
+>  struct ucounts *inc_ucount(struct user_namespace *ns, kuid_t uid,
+>  			   enum ucount_type type)
+>  {
+>  	struct ucounts *ucounts, *iter, *bad;
+>  	struct user_namespace *tns;
+> +
+>  	ucounts = alloc_ucounts(ns, uid);
+> +	if (!ucounts)
+> +		return ERR_PTR(-ENOMEM);
+> +
+>  	for (iter = ucounts; iter; iter = tns->ucounts) {
+>  		long max;
+>  		tns = iter->ns;
+> @@ -235,7 +243,7 @@ fail:
+>  		atomic_long_dec(&iter->ucount[type]);
+>  
+>  	put_ucounts(ucounts);
+> -	return NULL;
+> +	return ERR_PTR(-ENOSPC);
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(inc_ucount, "binfmt_misc");
+>  
+> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> index 5b04619..247e201 100644
+> --- a/kernel/user_namespace.c
+> +++ b/kernel/user_namespace.c
+> @@ -97,8 +97,10 @@ int create_user_ns(struct cred *new)
+>  		goto fail;
+>  
+>  	ucounts = inc_user_namespaces(parent_ns, owner);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		ret = PTR_ERR(ucounts);
+>  		goto fail;
+> +	}
+>  
+>  	/*
+>  	 * Verify that we can not violate the policy of which files
+> diff --git a/kernel/utsname.c b/kernel/utsname.c
+> index 1ebf87e..486e124 100644
+> --- a/kernel/utsname.c
+> +++ b/kernel/utsname.c
+> @@ -40,10 +40,11 @@ static struct uts_namespace *clone_uts_ns(struct user_namespace *user_ns,
+>  	struct ucounts *ucounts;
+>  	int err;
+>  
+> -	err = -ENOSPC;
+>  	ucounts = inc_uts_namespaces(user_ns);
+> -	if (!ucounts)
+> +	if (IS_ERR(ucounts)) {
+> +		err = PTR_ERR(ucounts);
+>  		goto fail;
+> +	}
+>  
+>  	err = -ENOMEM;
+>  	ns = kmem_cache_zalloc(uts_ns_cache, GFP_KERNEL);
+> diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
+> index 217021e..1fe3980 100644
+> --- a/net/core/net_namespace.c
+> +++ b/net/core/net_namespace.c
+> @@ -565,8 +565,8 @@ struct net *copy_net_ns(u64 flags,
+>  		return get_net(old_net);
+>  
+>  	ucounts = inc_net_namespaces(user_ns);
+> -	if (!ucounts)
+> -		return ERR_PTR(-ENOSPC);
+> +	if (IS_ERR(ucounts))
+> +		return ERR_CAST(ucounts);
+>  
+>  	net = net_alloc();
+>  	if (!net) {
+> -- 
 > 2.56.1
->
->
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
