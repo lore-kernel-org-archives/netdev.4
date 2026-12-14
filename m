@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.186.143
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.168.86
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797262192;
-	b=cvexTD2DMjqtC/CtietcSlWsB1cudcC2Lf9vBf8hHTASSPT87j/R6lIiMwrRQtLqZnZ6
-	 Rlc4ZdmIylVhnq5juE3sNdLflyZzpk9Cf5NNdx0atkdm3gV6S5eoVItASPQwdZvbSvLYi
-	 qbSGaJBroghRlapGCuQxox5BrtYq7mpvXM+ljGoBI8oRoFmZB7hSRtQMhdCSvTx3KQWfd
-	 iV4ltaKngW59snVLnT/BDemE9R7of9uUedGkDF92HzkdY+9vUFqi2hD25wNxI0ZjTriIY
-	 oQwdEhKGFkKrSoKGpZMuQOCG1pifsj1J3U3wzXJ09FcPtol8G2Qq2z4x0dpCyj2ucoQ==
+	t=1797262193;
+	b=KY1gvnAHTna5SYtNW9r7TrNmzAkggG2PijW9PeC14e7S0fYajjBivv1u2FtvKc28dZ0G
+	 fB149Mld5aBKfN03sH909Sv0fVZvI3LoyKpXNk7UwPVEYC1DBg4qZWULEl6J62+53WIyb
+	 YitZAtaYnywM6GHzqJXXPYkeUsFHqp0HOMYPOE7iFoMoGn74JchKqMVPRENiTtvAmAABF
+	 ck5lzr32FwAkm9QRoV1jJT0aKFIsCFRTVC8IHqUUBe00s9DF+xjiy0X86ty9Fm4nPXqwf
+	 JU3JhTeHpoQXmwsXzcabS6D3xwdbvcXDDVIESOfGptNxFfrpSzVZGxjGFWv/x956zRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262193;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:X-SEPP-Suspect:Received:Received:Received:Received:Received:
@@ -43,128 +43,129 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wxgnzXD/K9wIbPpn8YrkmoHgI3gBaq5Mb+tWQCR4BOE=;
-	b=gRsZiCCHd+OYgDGGkWVqEGhABlgcqjvz77SjoD4rHm56An9SDX2UwtTAjZkp7Xjk7hCY
-	 x7XL26VJiw6lAb6B8joedhpuExNx/4oRZC2fT9dc5EDxy/rDIBcS/ljpjB955nBL8tJCP
-	 7+zzxdkFZrZr+VlV7+i0eNjDX/btvddQoSxTm6MyDLl9kBH5o7GPpCeEV+jxRtHeJyimS
-	 24wpCVz5nu9i794ktr0kATnMkfMzBK1+UyIb49lA5C9JDTBM+w88rca6N8BC4vCb9cvrT
-	 VMdbCRfvzQW3RRka3U5UeCWoqDsK1ogvVNu3BbBji9RNrXKK+dqBp1VOe/Hu6TDolhQ==
+	bh=HzAWrLp0+JL6Ftkjp4cc+YOgSKMEWBNACtF9EOQXCdY=;
+	b=JiSkh7oqg1lYdCSGFxF5tHxQ8VOeiGgh/p9rdvGIQCXYhH4BFp3BIaBRqNKxQpp6lp+V
+	 uuqIejd3LRF5LM9zEDJcAOQRilKo6bsK0JJMm1amupZ7AagXARjVIE5PlYqkxRcej43B5
+	 0VE8PiiG4e5/9BdJ2j7PSqu3p6uNZBlvznGiqscyGhMZimYYpodFSsCeihJat2ZKoSo6/
+	 hFXxGDvGFPphLFSKKD9doOWFx6y8RKhQ7GLllLCYehRNlswnC4o071uvihz8nwENjCExA
+	 1Un8h3N0vab+vF4EHEeCy1VF/1bsHZtMjlet9cleW0rcCByKdbslDRN5lQ8Qi5bIb+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=duagon.com;
 	spf=pass smtp.mailfrom=duagon.com;
-	dkim=pass header.d=duagon.com header.i=@duagon.com header.a=rsa-sha256 header.s=selector1 header.b=IiM6OVst;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.186.143
-Received: from ZRAP278CU002.outbound.protection.outlook.com (mail-switzerlandnorthazon11020143.outbound.protection.outlook.com [52.101.186.143])
+	dkim=pass header.d=duagon.com header.i=@duagon.com header.a=rsa-sha256 header.s=selector1 header.b=rIbS1juY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.168.86
+Received: from ZR1P278CU001.outbound.protection.outlook.com (mail-switzerlandnorthazon11022086.outbound.protection.outlook.com [40.107.168.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F5D606A680;
-	Mon, 14 Dec 2026 15:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F5D606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE5F606A693;
+	Mon, 14 Dec 2026 15:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCE5F606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=duagon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=duagon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=duagon.com header.i=@duagon.com header.a=rsa-sha256 header.s=selector1 header.b=IiM6OVst
+	dkim=pass (1024-bit key, unprotected) header.d=duagon.com header.i=@duagon.com header.a=rsa-sha256 header.s=selector1 header.b=rIbS1juY
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Xm7ApXAkUOAqR9czNBXkJADowOs/wtqCDOcHLlh8equaTAJMTSGUcWafO4hWXIzAhMOoflYqfOvW6+PAU+2tljffPaedWXxsEsD0jpGnNhxXtvvZk+oZ4xBMk/TVC3BVM+ojXjHAIuSmW8WKTVlzKDL5/z2iaQyjmyUIlsh2y1wVEFn+Azdi8CrcBabO6kb+rxwgJF8Qid0Z+R77DZmlkxC6xYCEaJlh3a35HzfsSBiS7lMgD/XIKylv4xOcnTny0JVn0Vxx7H25g7YRzwQRD1tmfXxzuQ/RGOSpvgQglYkBuUJ8wdTeI0L9iTfEV0JaXtdiNDjvB3p8wbGX9WZnaw==
+ b=j9XgVZ6UrSbpDC8YbyK+JAlM/uZVDPocVe/ai+DIAY2ZEbE63fbbAUAMao5RIrFEUF/uCwndon6MoTMZjMOxpjdwf32PNnrgVLOQk9mXTYmZ27WOFRQ8Ans9HkUTq9x+PpfIjabs45a1Ba4TNKuFUp9f7hbAujkaz8e2TpqvB+5xuCgQfU16b0aNRcmFU5TfK1q/+wS4T7wptxcz38w/xC9m/tvpTZP7aFCVqCKuFZfXTzcQGEIOZG1eLu1JuplNm7VtmKVhgRW46Sg0wuAKTQ++p3SKRU9f+IFDpc5zLXWnhnamXlUfS+tp31RSobbtdOkmK8PqY2jayeGFZMcSGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wxgnzXD/K9wIbPpn8YrkmoHgI3gBaq5Mb+tWQCR4BOE=;
- b=dhpkhaiqTFkKkW6wcTgr31hrIbywqY3P4BXa5As5xfRHoRKls3o1WVKJlUMhoj0cOaptwmgmEZt52WdhgZ/8CMsVOsDIKHRockFEP8howY00S88SPhT8BwW5o1n3fjq2IYum9H+vQBx4PsHXkwnRutHPnjxU58U3GkoSaVo+dD7igNr1LGI0MZ0GnwpY9ZoqBSxiKbau1OPJ0auQlieitN49ybPOMEW42ZMNRuKfEZYYR5LNtZvwSWvo4Wrva22JVnsWSbE+5L/L4uyvAuXGJEMlD3aQjPWnVjb3NE8DKvGkhJ3jzJXeEY4eJCSnE6obwdN3rYnn4NphnbF+vf67ag==
+ bh=HzAWrLp0+JL6Ftkjp4cc+YOgSKMEWBNACtF9EOQXCdY=;
+ b=WeintT2FMmMok1cVsy9SIYNJOLK9XdhNY/IDfR40AQDRc/cpFJmK7bnKS1lPcvm2TnYXfl1/67fWkhB6CwU3zwuSzKf8EzBv0dmvAPArp3rvz/tmWFi3n9SmStyfRYCyew5U72u0KIubrsPLnOeTPzEaJhTIatBPvU9QaAjvMnOo9yZ0H1K16RWymVYsxzhamGJUbPK+umhlkklQauCNk7s4+npGyQM5qaP9groH+8sTvixUVXtcEatSwSRRJvLK1Rbxt5rFk2nza91HhpPP0QH1OR91OOg2wXfTU9FkTwOsfPSvF/UOg+d3V6DrqWVmFku9VByyx9RHr8iyjxZA0A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 40.93.85.50) smtp.rcpttodomain=davemloft.net smtp.mailfrom=duagon.com;
+ 40.93.85.55) smtp.rcpttodomain=davemloft.net smtp.mailfrom=duagon.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=duagon.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=duagon.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wxgnzXD/K9wIbPpn8YrkmoHgI3gBaq5Mb+tWQCR4BOE=;
- b=IiM6OVstTZ77Cq1kCfK3OqKC+o14iY8hW5k5BqRIsYBM2jrnPJCHwanQSFvMlLzfGhwy0Swtlder8xkqLN+c9KKuWlJPo2MG9oUjPU9Z44i6YuKGb9xN761VTBeOkQ1YOoMRmqBiH41gs/HfsNYBKjmrXL8gBvJBX8CfihIqb8M=
-Received: from GV0P278CA0058.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:2a::9) by
- ZR1P278MB1277.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:6b::10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.15; Mon, 14 Dec 2026 15:29:47 +0000
-Received: from GV1PEPF000006FA.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:710:2a:cafe::5d) by GV0P278CA0058.outlook.office365.com
- (2603:10a6:710:2a::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 15:29:47 +0000
+ bh=HzAWrLp0+JL6Ftkjp4cc+YOgSKMEWBNACtF9EOQXCdY=;
+ b=rIbS1juY/U1D/NGX3UZ71hVm0lNT2XzwM4eUEnnNvkSsJutJanXGs/T8ItYF9CaXEuFAKzbynr6Jv5Qrn+DVqmWDRc+kLG4tPjVK7tpnhSTmfhzmtLRbvLmxElvcrjy+dBFUPpcyPBb/Lg7Pm45gOF67MDVr4xXdrJeIoq/Ss3s=
+Received: from FR0P281CA0215.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:ac::19)
+ by GV0P278MB0829.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:50::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 15:29:46 +0000
+Received: from ZR2PEPF0000012E.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ac:cafe::a4) by FR0P281CA0215.outlook.office365.com
+ (2603:10a6:d10:ac::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Mon, 14
+ Dec 2026 15:29:46 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 40.93.85.50) smtp.mailfrom=duagon.com; dkim=none (message not signed)
+ is 40.93.85.55) smtp.mailfrom=duagon.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=duagon.com;
 Received-SPF: Pass (protection.outlook.com: domain of duagon.com designates
- 40.93.85.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=40.93.85.50; helo=ZR1P278CU001.outbound.protection.outlook.com;
+ 40.93.85.55 as permitted sender) receiver=protection.outlook.com;
+ client-ip=40.93.85.55; helo=ZR1P278CU001.outbound.protection.outlook.com;
  pr=C
 Received: from sy-deliver01.de.seppmail.cloud
  (2a04:d480:4400:11:f816:3eff:fe57:da56) by
- GV1PEPF000006FA.mail.protection.outlook.com (2603:10a6:718::6) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Mon, 14 Dec 2026 15:29:46 +0000
-Received: from hz-glue03.de.seppmail.cloud (unknown [10.11.0.9])
+ ZR2PEPF0000012E.mail.protection.outlook.com (2603:10a6:918::126) with
+ Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 15:29:45 +0000
+Received: from sy-glue03.de.seppmail.cloud (unknown [10.80.0.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by sy-deliver01.de.seppmail.cloud (Postfix) with ESMTPS id 4jp3yL28hmz2ygy;
-	Mon, 14 Dec 2026 16:29:46 +0100 (CET)
-Received: from hz-glue03.de.seppmail.cloud (unknown [172.18.0.8])
-	by hz-glue03.de.seppmail.cloud (Postfix) with SMTP id 4jp3yL1Tcxz1xsw;
-	Mon, 14 Dec 2026 16:29:46 +0100 (CET)
-X-SEPP-Suspect: f18bd1ea6e9d41c283c5084ea453e766
-Received: from hz-scan07.de.seppmail.cloud (unknown [10.11.0.49])
+	by sy-deliver01.de.seppmail.cloud (Postfix) with ESMTPS id 4jp3yK1FKtz2ygL;
+	Mon, 14 Dec 2026 16:29:45 +0100 (CET)
+Received: from sy-glue03.de.seppmail.cloud (unknown [172.18.0.4])
+	by sy-glue03.de.seppmail.cloud (Postfix) with SMTP id 4jp3yK14sVz3wn1;
+	Mon, 14 Dec 2026 16:29:45 +0100 (CET)
+X-SEPP-Suspect: 265188a9e2ba4d3792bc5f4609e658b7
+Received: from sy-scan05.de.seppmail.cloud (unknown [10.80.0.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by hz-glue05.de.seppmail.cloud (Postfix) with ESMTPS id 4jp3yL0gK5z1yFt;
-	Mon, 14 Dec 2026 16:29:46 +0100 (CET)
-Received: from hz-scan07 (localhost [127.0.0.1])
-	by hz-scan07.de.seppmail.cloud (Postfix) with SMTP id 4jp3yL00Gnzmt6;
+	by sy-glue03.de.seppmail.cloud (Postfix) with ESMTPS id 4jp3yK0q8sz3wmp;
 	Mon, 14 Dec 2026 16:29:45 +0100 (CET)
-Received: from hz-m365gate03.de.seppmail.cloud (unknown [10.11.0.36])
+Received: from sy-scan05 (localhost [127.0.0.1])
+	by sy-scan05.de.seppmail.cloud (Postfix) with SMTP id 4jp3yK0L9cz1XjQ;
+	Mon, 14 Dec 2026 16:29:45 +0100 (CET)
+Received: from sy-m365gate03.de.seppmail.cloud (unknown [10.80.0.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by hz-scan07.de.seppmail.cloud (Postfix) with ESMTPS;
+	by sy-scan05.de.seppmail.cloud (Postfix) with ESMTPS;
 	Mon, 14 Dec 2026 16:29:44 +0100 (CET)
-Received: from ZR1P278CU001.outbound.protection.outlook.com (mail-switzerlandnorthazlp17012050.outbound.protection.outlook.com [40.93.85.50])
+Received: from ZR1P278CU001.outbound.protection.outlook.com (mail-switzerlandnorthazlp17012055.outbound.protection.outlook.com [40.93.85.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature RSA-PSS (4096 bits) server-digest SHA256
-	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature RSA-PSS (4096 bits)
+	 client-signature RSA-PSS (2048 bits))
 	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
-	by hz-m365gate03.de.seppmail.cloud (Postfix) with ESMTPS id 4jp3yH1q6Jz1yx6;
-	Mon, 14 Dec 2026 16:29:43 +0100 (CET)
-Received: from ZR2P278CA0073.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:52::16)
- by ZR4P278MB597919.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:303::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Mon, 14 Dec
- 2026 15:29:39 +0000
-Received: from ZRH2EPF00000152.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:52:cafe::21) by ZR2P278CA0073.outlook.office365.com
- (2603:10a6:910:52::16) with Microsoft SMTP Server (version=TLS1_3,
+	by sy-m365gate03.de.seppmail.cloud (Postfix) with ESMTPS id 4jp3yG02wmz3wfY;
+	Mon, 14 Dec 2026 16:29:41 +0100 (CET)
+Received: from DUZPR01CA0236.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b5::15) by ZR5P278MB1909.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:b0::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Mon, 14 Dec
+ 2026 15:29:36 +0000
+Received: from DB1PEPF000509FB.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b5:cafe::4b) by DUZPR01CA0236.outlook.office365.com
+ (2603:10a6:10:4b5::15) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 14 Dec 2026 15:29:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 20.79.220.33) smtp.mailfrom=duagon.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=duagon.com;
+ 14 Dec 2026 15:29:36 +0000
+X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 20.79.220.33)
+ smtp.mailfrom=duagon.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=duagon.com;
 Received-SPF: Pass (protection.outlook.com: domain of duagon.com designates
  20.79.220.33 as permitted sender) receiver=protection.outlook.com;
  client-ip=20.79.220.33; helo=de1-emailsignatures-cloud.codetwo.com; pr=C
 Received: from de1-emailsignatures-cloud.codetwo.com (20.79.220.33) by
- ZRH2EPF00000152.mail.protection.outlook.com (10.167.241.23) with Microsoft
+ DB1PEPF000509FB.mail.protection.outlook.com (10.167.242.37) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 15:29:39 +0000
-Received: from ZRAP278CU002.outbound.protection.outlook.com (40.93.85.20) by de1-emailsignatures-cloud.codetwo.com with CodeTwo SMTP Server (TLS12) via SMTP; Mon, 14 Dec 2026 15:29:38 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 15:29:34 +0000
+Received: from ZR1P278CU001.outbound.protection.outlook.com (40.93.85.54) by de1-emailsignatures-cloud.codetwo.com with CodeTwo SMTP Server (TLS12) via SMTP; Mon, 14 Dec 2026 15:29:32 +0000
 Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
  signed) header.d=none;dmarc=none action=none header.from=duagon.com;
 Received: from ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:34::6) by
  ZR3P278MB1586.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:9e::6) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.15; Mon, 14 Dec 2026 15:29:37 +0000
+ 15.21.709.15; Mon, 14 Dec 2026 15:29:31 +0000
 Received: from ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM
  ([fe80::30b2:3be9:48ab:c354]) by ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM
  ([fe80::30b2:3be9:48ab:c354%3]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 15:29:37 +0000
+ 15:29:31 +0000
 From: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>
 To: netdev@vger.kernel.org
 CC: dev-Felipe.Jensen@duagon.com,
@@ -176,9 +177,9 @@ CC: dev-Felipe.Jensen@duagon.com,
 	mohsin.bashr@gmail.com,
 	linux-kernel@vger.kernel.org,
 	Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>
-Subject: [net-next v3 6/7] net: z87: add ethtool support
-Date: Mon, 14 Dec 2026 16:28:54 +0100
-Message-ID: <20261214152855.68066-7-dev-josejavier.rodriguez@duagon.com>
+Subject: [net-next v3 3/7] net: z87: add hardware access helpers
+Date: Mon, 14 Dec 2026 16:28:51 +0100
+Message-ID: <20261214152855.68066-4-dev-josejavier.rodriguez@duagon.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214152855.68066-1-dev-josejavier.rodriguez@duagon.com>
 References: <20261214152855.68066-1-dev-josejavier.rodriguez@duagon.com>
@@ -197,145 +198,338 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-TrafficTypeDiagnostic:
-	ZR0P278MB0523:EE_|ZR3P278MB1586:EE_|ZRH2EPF00000152:EE_|ZR4P278MB597919:EE_|GV1PEPF000006FA:EE_|ZR1P278MB1277:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34f9775e-f829-4526-cc75-08df59f715b3
+	ZR0P278MB0523:EE_|ZR3P278MB1586:EE_|DB1PEPF000509FB:EE_|ZR5P278MB1909:EE_|ZR2PEPF0000012E:EE_|GV0P278MB0829:EE_
+X-MS-Office365-Filtering-Correlation-Id: a92f8934-eb4c-4f92-0850-08df59f71501
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|52116014|18002099003|22082099003|38350700014|10067099003|261009223027099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|11063799006|56012099006;
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|52116014|18002099003|22082099003|38350700014|10067099003|261009223027099003|261021121427099003|261102123227099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|11063799006|56012099006;
 X-Microsoft-Antispam-Message-Info-Original:
- qYDHGxbwSkvkSwItrbJcKfEmRWs6hpNQGuRDANnataOb8UHpu1s5le153MnzBsKuzm7C+ofk4+HJkeqaupsycrkX+ycwTO+ET7Ylhaz53ecr8PD4ES9HJc9OpZgQ9/M1BJs7Gw08SwafOMha7DSQ683Mk4AY25WTt7Elbvicv4OgKn1nCgSHcqfN58h5JfTsOoBA6sSOIE89jJN0l9EZ4U/JBaM4RBsyEr7Ot+qQKQWVF2p/a4JJw5dtk3gLur9gEkRWmYIAVk1oEaowU6h/8/S717cf2thKLpqfSelrdMwZm3V6FAyXV/1VeczcpomDm31zDbwW+eshb+ko3NO+T4QByo4WAmKo5/HqeHPOHZPge7Ny/L0cbM/tmMlsRCa0cbwDVUkP65b9exCzPF30jV+LISCH7mKw+8OWA2wYIRPcwIOfzMniA+EGqETxFhiaJXB7OdFs88mfvznifCsNLfJUTJL3oOpiioeETXOUV9b7HW5K9c3KUda8ajZgYwuaYX8AkcvbmPM7j5GT3Qemp9rEL4v2jDCXlkcZsuuhTzm4rHLYj57MnaGzKqJuxps9P6WwkrujNtcnOQP1zbaZNScnzPgLDh8MHXz/QpXw1L6CGxwFG6UoQIbOCOg4/hxPcqH7VUdrwoIKNAkewp2zd96PHK5qersI5FXa90BXAikr4qQ42yY/+G8yxjaPQ0oKyfm7kw4OwB+LUlKLya6qI81JwqDtLxeAEMD7uZwZY4c=
+ SYkQgfRqnmAKYu/Nc0QC4On1AHxhAXc4bNY8h0uO4KMWbmGoMXgfDq0mSWYIdtUa5fXvLQCTvcEOk+v5TCvjDdyaiZ1C8StKu+A8usVJLBFlEiE6muNkAI1kRwYgzLHRBi8cfyhqDpOPqgfwYAdKR2Uvr7zdb5x7lYVZ0OHNOA0JhUq/6Vf+bPrw/Zs8CM7qQelfIG+xRvQ6S0WKr8m8ula5lX1Klh8BZeuaASLWO4X0Pw//3wo5UEEgSaYm+ZEF8rF0YpHiHLmjGlU+c7b8iGbvMvpsCJ/Cn+t9dz4Wz2E1+33IK9Zby5rdN87b5HzmN0dE20ciq+6uLi0R5oh5IO7pG6WG4jzDZYHgu924wPYQzKWVJrjMEm+yw/BnJp+vPuW5RVPU98+jTHoUsinKUgGdknuWDZ4dRSFXuqSnBmOoPH0CTZwiveZkDn51DWjhU97DV59mcBeKTdJIFZZbg+6/xtm7LdeDqu7DCJtk1BQBPNv6JJwPmwncE0EkTu28vU6Ihory4aN+rU4r8eNjaWhuNAALYLmsv1OwvHhtYzJZFmCo+8FiWW5WS8THcHlZVSNS4RJWsQFp5RGJXYKnAPg6IIzyLjzMSrd0z1WwPCY5saGXHUDFvNC98NhnkG5PUNUQxLHTdEi+pI/HVS6gTuUYIOYhzUA9omTfEUWyYsizaRdNKYnF5omO1j8FJUqqOXqMPTspfSV9NQHNdRUJIOpyQE4BYnMhIXQkkVOIxgA=
 X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(52116014)(18002099003)(22082099003)(38350700014)(10067099003)(261009223027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
-X-Exchange-RoutingPolicyChecked: l3c4mk/bEq+51O4WmobtM2N3WocpuwkyKT+Pf8D4/3kc2eKrffI6ZxIABVrU/GOHbOJKkyvZ7rE6dUZfitpfmP/QGGYsd+W4dxa+bXeAQgTjKKHact05SIcFO3uyIyhtyOCam4kmYE73r6+QDtOsGWIvkCobGTj38UJtcKJgWp1FzWK9sN11uyOYhp5lR5br9SN/Pz+mWEn4hmmlGtZfHdY4GAG2VU00ttBiDiJoM9lNpAit1DNAuNRx95hXYHWj+oIoqGpCkTu1Ez9KxxfjUvp/vGw9zCG+XE8a2oLGlxBcyX8Iyp9yqPcn63G3yjhquj0NxUjXwDO/t5pM6jjIBg==
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(52116014)(18002099003)(22082099003)(38350700014)(10067099003)(261009223027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
+X-Exchange-RoutingPolicyChecked: Vvth5z7FmtQ4uQYcIEQCuX6IVF3Ucz3OesWfU2Wk4Pmhop4U+PeodPPV0tOzlEz9h5zS1OYKuxhfgqkkMrxNOxlI1CCWY/96WEixE0gkGXj41GsmmrbZKjh0uq4+ckEiZDbOPdetv+zwJZRjgRNFHZOLHpS8ayYo8DQ7Xpp/EeFLl+VsiE0aVoejGm1Osl3jUjEdW2KX2TSzAgHSWD1/PSHp6v9TBirBI7aarKKL6ffjat2KIqE3fAIflsphogwP1EKBOh2kEwRiU1BjjD/DKAtUOj+oJEJleePgMvHo4XDrArO/oOQAeb0OaV7jCXiP8NYFFXz1J1M6V1srjbtM8w==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR3P278MB1586
-X-CodeTwo-MessageID: 69e1abb3-9574-460c-968c-ff963bd0e179.20261214152938@de1-emailsignatures-cloud.codetwo.com
+X-CodeTwo-MessageID: ae509294-1a55-489c-b94d-75bbc6cb6976.20261214152932@de1-emailsignatures-cloud.codetwo.com
 X-CodeTwoProcessed: true
 X-EOPAttributedMessage: 1
 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- ZRH2EPF00000152.CHEP278.PROD.OUTLOOK.COM
+ DB1PEPF000509FB.eurprd03.prod.outlook.com
 X-MS-Office365-Filtering-Correlation-Id-Prvs:
- 640f8cd2-d146-4c76-34d9-08df59f70fdc
+ a0105448-c41e-43e8-16a6-08df59f70c45
 X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|36860700016|23010399003|1800799024|14060799003|82310400026|376014|35042699022|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|11063799006|56012099006;
+ BCL:0;ARA:13230040|376014|35042699022|82310400026|36860700016|1800799024|14060799003|23010399003|56012099006|11063799006|261009223027099003|18002099003|22082099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261022075727099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info-Original:
- qryeVCIYX3FDSEWyZXtuCTisK66KNLkrNFs2OVTZtJ1XV3d/LFWHVn0vpHs3BiDDkOLehTnO0xLA7ilhstSRRuSl66Ok3oY3Q2NRRp6uZctLs5J+z1iOi1roqrRKmVKuplLyIsF42QlWa9Wfge0qorj+LJPFOGaonz5pX8Bq4eD9O0QFgSGY8uqIz6woULFAL+PiIaaQEUqo8bwG8cAy6hNEvoXVtCj41BzEET+pjedic6QIybX2ZPd2CgKAKrll4afulkhEKO+2AmKV8caQAb4lMjV8C1p9oqIflUy/2fr82rh0JMULgxg+DtJzMoHreQ06z/SFvfLIVId/az5KVa6SgLwtoZ0vGjeHakfMG65lMd0C9JlAQ1tRg5P3fuFbZ0NQUAnzeA0Dhw0suh9iSzkt1nLdFoMFBgTaRJKBSMKkLT78AIL1R/4frWG5GP3gyKuTDWQeAbUykB+thdCLv/+VfqwVDtArop/3CtcptwZ+cdeEi8Iy6lab6p7ygNmM35QYBdP3bHLW9w7V7ZcqxAh+4tG1yvcGTPOTFINTbeAMKG0f88AQpa9zQHajvXh+rF6vRPaIzxvBvYE4x4I3p0OTago0GNfU9zOJtLbE9bCe68pgH2GzStXXUs7MsdT30Sy3NtLuOsligMYQuTx1Q4Xet1yRStLIyqhYZ94QUMyVS6Gm/HQplspB3/9oXxNUQMEpCpi+7ZNAT4Vy4k5g2w==
+ MXIkxOXY9tBU3FqO9sS6ANmJjPte1uMs9bleDVwNhB5Ez/tEIx6+CwIHfFTXx557gB+ydqc+edFwBOXG1NyAR+v6/gZLaF5W3B3FkRMArDnmrwOOwCTxqJbGM6naeinMPHqrnk+mmcYIXGbEAu6oERdO7KzoWqtyiYAbNFpvQbr41AP07hDgehurKYBkzi/1RIOMa4mZGX/weHJLOJItiYxyEDEnCa2cI3FGV1YumhUCFwWlmTOR36fNMg9a25j0K5EZcXvKbegH9tkMEAAEczb99rkfbMUAh2rVxVAVYpjg5VzRj+Ao/9Z2lpxcFyiq9pUxq5DeUAZ8K/02CieiKuT0sxVHrFtZhsPxlASVWrfRvAC3nXBV48OHmm7xn4glsiHROUok5VfmE6Myy4toUGpAZYdgMelG5PD+/zI7P6YVlViO63Ng3m3lIJ+0KCh35SN7+Mm+BMlA6Vm1CJ52xKvOREyR6Cr6oBKirJNo9zIV+d/5N8sHyks/ZuUYAD9eFW/TLq0izjerE/nzl8uczla20j1vcvM0s3up7+8Ub+0vJ4SXclcLYJRNa+4kH2pNb9MB3rDRvpFgSzwh64LM2omvooWyh0aeVQzhYtRZNIxalyg7err+rVGx7Hqn4/7oWzEh4ge/goXJNGC1xCaBmgzzFMsHEjNuX8/uG3ag1BuQwjAlcvJnrVVQHNY+9gbLUEpCv1HvLS4uDUr3G/A/Gw==
 X-Forefront-Antispam-Report-Untrusted:
- CIP:20.79.220.33;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:de1-emailsignatures-cloud.codetwo.com;PTR:de1-emailsignatures-cloud.codetwo.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(14060799003)(82310400026)(376014)(35042699022)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR4P278MB597919
+ CIP:20.79.220.33;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:de1-emailsignatures-cloud.codetwo.com;PTR:de1-emailsignatures-cloud.codetwo.com;CAT:NONE;SFS:(13230040)(376014)(35042699022)(82310400026)(36860700016)(1800799024)(14060799003)(23010399003)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR5P278MB1909
 X-SEPP-CCCVersion: 2026-11-17T09:39:28+01:00 93ee4c03
 X-MS-Exchange-SkipListedInternetSender:
- ip=[40.93.85.50];domain=ZR1P278CU001.outbound.protection.outlook.com
+ ip=[40.93.85.55];domain=ZR1P278CU001.outbound.protection.outlook.com
 X-MS-Exchange-ExternalOriginalInternetSender:
- ip=[40.93.85.50];domain=ZR1P278CU001.outbound.protection.outlook.com
+ ip=[40.93.85.55];domain=ZR1P278CU001.outbound.protection.outlook.com
 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- GV1PEPF000006FA.CHEP278.PROD.OUTLOOK.COM
+ ZR2PEPF0000012E.CHEP278.PROD.OUTLOOK.COM
 X-MS-PublicTrafficType: Email
 X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	0285bcef-a973-424b-f356-08df59f7116b
+	6a76303c-e4e4-442b-dc2b-08df59f70e9c
 X-SM-ruleversion: 2.1.0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|376014|35042699022|1800799024|10070799003|56012099006|5063699009|11063799006|261009223027099003|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261021123027099003|261022105027099003|261026140227099003|261021121427099003|10067099003;
+	BCL:0;ARA:13230040|10070799003|35042699022|376014|36860700016|82310400026|1800799024|23010399003|56012099006|5063699009|11063799006|261009223027099003|18002099003|22082099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	IQQMxPh4T5FDjg+7AJRtYcjowDsEmyr2ajYGqhoGPenXyPv/7eOH+fNy4g+gKZWG/ENhJdswWwoQW78fpmW6P7DDbWZK2YC2yHY+RnraRwOPM/A1jfLgVih1qHHIQzyCy4E3zIYYokTCmi2efEnYuAzyu8T2yBB+kUg4vilJ9Q16oK/T8xhD0Isk2qFZz6Jr0BQNYJBNnUEeJm2PCkqU0ucgCZY4zzuiu87UxEFgE4UUu+x9cmOrbTiARDMP5UyBeCmLOa4jR1+3TlMl2bHBbE0MY7DPj2QzJ7E2hBZx7ZUjgk10pe1MU7KUSPCPPgVhMe8m/JRhzRAOImCH2MpccDRFXcxaRj4T7vi1ymKcHapFSnf+jRbpMnpCpgHLFkJyFjm8JjyrcXXWC4vrS7XHjHmnaIWEf7KzzXnQ5I6aNTO4HcaDkUeAHI86CadJvYUkj17ZzvnJZ5TToKf/fiNVNX9cfzl6Sh/uJSI5Jw6pkBCuhwSaYf36vzLUuPztbcSjJcUc/UoT1OIkJE6tgQ+qTVrxwwDOFSR3L802pfM3B0uYOztNJJlUZ4f7yBuxupYZfuz3FMmdbR2YpY8yTbVoD9u/I2ajPs8KewqO/U/MlWVMLfKPcj3ZG6XcU8Jy9qYSDcuGsN9CQfti+Ckry3jfw8Q5TNs0XgNRtejC9Vfm53rY08vlVIC1sGt84ZYTO24JPn4SBAmo/ttLntegSvRpw3J9C6lAHZbYMo3IonFjUgJ7iSgLWbLMdhxBAte9ZeCVbcXLa0i82IlIFLiZ3FW8CWX/WVoNSUys1mZlFH7GsnjQJEeE4T5kMfde4Cq+Ru/tU5guqAFgsQyhmg9JZ+E4qjE+A+A0PCUXe8IiSRkHGFfQKOlucX83xJuQ8uY4f2/z
+	=?us-ascii?Q?9K7E/qzu7CxVZoJpw0Ei901Ge0LPYH8etE1+DbJ4XVsE2bzaQjtCjCqeiRCs?=
+ =?us-ascii?Q?WSXY2WL9Zr1CkTamawMDDRHuyPDb7YijsiuCCsWC7IC005WKMI97a79p4fcy?=
+ =?us-ascii?Q?zEFldq+iWrFZlWuzlcpK6jqyXFE5Wi7Cj5muGhPnxC8dn8RsWzIh2+qO0fmE?=
+ =?us-ascii?Q?4HA1vrJLqeeK92+379b1L8ujS0te1ys6TgABduNkvReEGkJi3gyEOor0RGXa?=
+ =?us-ascii?Q?AJHjaOcbh8nAQVh4sIAPhW6XH8gEuLHB8VDrk4PAq21SIwl2pzeZ9VEyDsn3?=
+ =?us-ascii?Q?57VzSiSu1r8fmYXhKOycQr+ySZqt0m0SdznTvxP1i6Za6qsyL9o6aiJTiEMv?=
+ =?us-ascii?Q?S/u/QYLBCfNS3AsW2oHQSHXQC1KNLHDmBehGX/JzWc1UgeITJAGrqLoPnWBO?=
+ =?us-ascii?Q?X/hAwI44hkfKhhkS8RxWrbCFtUzG/tB1ngeBmX378HFf7+8u4NCkexCG7Yb9?=
+ =?us-ascii?Q?OtUSmXEtdCxp6bUH8Va/duh20VZBYL3lIvwaQMXPgM57JxpmmOW4brVXsBYy?=
+ =?us-ascii?Q?AWhGqTtHO7vRXZuGdMtc2JoyBtojemmPKNkxy0wO0XFIXGBZ2HuGIqhbKNtj?=
+ =?us-ascii?Q?++1/aqw1jB+s3OjMG+xZGF9TOHQ/2CfNKShRSCIQOWgOfUSMjHmLejN0AzjU?=
+ =?us-ascii?Q?XAh5OqgNCfbUrZM/oKN0L6TqV06F1ZXhQqx3PNpHHbvdeJhrSaA/5L9aa0Tk?=
+ =?us-ascii?Q?n/jPGCPA6TWHGpaIg74p7AipoptJA7DQHve3a5784Hmp12qSucrOCBNQGDpA?=
+ =?us-ascii?Q?J1zLNTvOyTbLClOgwtt1ARMEwYym0GIIMyz1OvwL9zUUIgDsapmi9O6weEAt?=
+ =?us-ascii?Q?iT/XW1agtwBUHs+UjiM8vFSC7M0c/k/b0sXLqF1QUjf6smliyWCpfdk2v3gk?=
+ =?us-ascii?Q?ovnLIucMyXzLk6tA7xdzywqYiY5rBDzDhkdouajLOCEwfDv/RceHj8WJbr2a?=
+ =?us-ascii?Q?N1E8BIILLTXUGSzI+hYhGyvYEebIx3IWWu/Z4WpZKImsRHwb2OeE4UpFyXdn?=
+ =?us-ascii?Q?XIy4ZkLnVim2DdyxJt99R7PCxS6mWcnCF8ZRMlf9sIKCfYE=3D?=
 X-Forefront-Antispam-Report:
-	CIP:2a04:d480:4400:11:f816:3eff:fe57:da56;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZR1P278CU001.outbound.protection.outlook.com;PTR:mail-switzerlandnorthazlp17012050.outbound.protection.outlook.com;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(376014)(35042699022)(1800799024)(10070799003)(56012099006)(5063699009)(11063799006)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021123027099003)(261022105027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+	CIP:2a04:d480:4400:11:f816:3eff:fe57:da56;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZR1P278CU001.outbound.protection.outlook.com;PTR:mail-switzerlandnorthazlp17012055.outbound.protection.outlook.com;CAT:NONE;SFS:(13230040)(10070799003)(35042699022)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(56012099006)(5063699009)(11063799006)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	/vGGzlIUnMeZmLuqcmPgPvPemgRyH2bRvT2KhpoA1DD1o5qYBkTGgdbHtxbYTiz+/aoHs/bh5/vrLZbK8jIJqY0pyzUX2cJex1oJtwO2UQUk0pbAU3fh4PJwYFMQMmvZIZ+5MiBcnSOn2zA0V3Ketddz6Jp631B7Atshcd7mN57RqwrvDPYECWY4tVHDqn+5slyMJJ0xPhqTfjVpvW8jhAx3kufgm9Ma3FTanf7Jb1gAdwzY/X16tVueLdjsOIBwZC613GfqwIKyIFK8/f4BI/I5WRCd2Y0WZz6VyQczvqPudecxRdIxCyzfYw8qITMc8UJfUKVCwYSQQimhDXglceNGXVC6pUejv8avCq084D5R8ryTispPzWMZSyFKi+OQzYnz2ARgEGLj5hPyz45eEBiw5zAjWHJKTjI6pXyeu+NzaBC63My0DODb40kCm5I6
+	xLPzGMUoZg34a5v16Yg4OIPCiJfH5FcE0jMRLNUEauasyqfa8KX+ZCFYDeDE2YyB30FVVEsTmSFNWzrh+XBP2SXlG2GdAHvBQD4k1qmWzrblqaNyD9E3s2oX79uZIi78u4znH1yQ8j3o+dY7MJ7GytDL6z62wjyuEwOELfUkrYnt88qCvUyX329shTbDBXvaiX+VYXXLLnsX4OEn5cvTdAcBhcIJyUVb6u629esiWY+Wahgh7Si9HBT2OmWPgnU7iFaeii5sttL2X/MsTy4izlTdBp4Xsa3IzYd5FShOiLMrgkDsYuTBhtinlUt7UEBDuL/SMYZr8TC8qjTokg0QCJ/P9ejSfHt4A8qzaq2QF2waPMkXGlCsqMjTFxTAwWF43GX/A0pIdmq4DWn/FRaUUd5HDsXt2SEKW+qBly0ffYmmJIs1/JL2w8srqK3WIQPx
 X-OriginatorOrg: duagon.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:29:46.4983
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:29:45.3340
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34f9775e-f829-4526-cc75-08df59f715b3
+X-MS-Exchange-CrossTenant-Network-Message-Id: a92f8934-eb4c-4f92-0850-08df59f71501
 X-MS-Exchange-CrossTenant-Id: e5e7e96e-8a28-45d6-9093-a40dd5b51a57
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5e7e96e-8a28-45d6-9093-a40dd5b51a57;Ip=[2a04:d480:4400:11:f816:3eff:fe57:da56];Helo=[sy-deliver01.de.seppmail.cloud]
-X-MS-Exchange-CrossTenant-AuthSource: GV1PEPF000006FA.CHEP278.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthSource: ZR2PEPF0000012E.CHEP278.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR1P278MB1277
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV0P278MB0829
 
-Implement the ethtool operations. The link settings and autonegotiation
-restart are delegated to phylink. Driver information and message level
-are handled by the driver.
+Add helpers to read and write the Z87 hardware registers and
+to access the transmit and receive buffer descriptors.
 
 Reviewed-by: Filip Jensen <dev-Felipe.Jensen@duagon.com>
 Signed-off-by: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@dua=
 gon.com>
 ---
- .../net/ethernet/men/z87/men_z87_ethtool.c    | 63 +++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 drivers/net/ethernet/men/z87/men_z87_ethtool.c
+ drivers/net/ethernet/men/z87/men_z87_hw.h | 217 ++++++++++++++++++++++
+ 1 file changed, 217 insertions(+)
+ create mode 100644 drivers/net/ethernet/men/z87/men_z87_hw.h
 
-diff --git a/drivers/net/ethernet/men/z87/men_z87_ethtool.c b/drivers/net/e=
-thernet/men/z87/men_z87_ethtool.c
+diff --git a/drivers/net/ethernet/men/z87/men_z87_hw.h b/drivers/net/ethern=
+et/men/z87/men_z87_hw.h
 new file mode 100644
-index 000000000000..fbb1d0fd44a0
+index 000000000000..b52a6068ac7a
 --- /dev/null
-+++ b/drivers/net/ethernet/men/z87/men_z87_ethtool.c
-@@ -0,0 +1,63 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/drivers/net/ethernet/men/z87/men_z87_hw.h
+@@ -0,0 +1,217 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) 2026 duagon Germany GmbH
 + *
 + * See MAINTAINERS file for support contact information.
 + */
 +
-+#include <linux/ethtool.h>
++#ifndef _MEN_Z87_HW_H_
++#define _MEN_Z87_HW_H_
 +
++#include <linux/io.h>
++#include <linux/netdevice.h>
++#include <linux/bitfield.h>
++
++#include "men_z87_regs.h"
 +#include "men_z87_main.h"
 +
-+static void z87_ethtool_get_drvinfo(struct net_device *dev,
-+				    struct ethtool_drvinfo *info)
++#define Z087_TBD_FLAGS_MASK   GENMASK(15, 0)
++#define Z087_TBD_LEN_MASK     GENMASK(31, 16)
++#define Z087_TBD_LEN_SHIFT    16
++
++static inline u32 z87_mmio_read32(unsigned long base, u32 reg)
 +{
-+	strscpy(info->driver, KBUILD_MODNAME, sizeof(info->driver));
++	return readl((void __iomem *)(base + reg));
 +}
 +
-+static u32 z87_ethtool_get_msglevel(struct net_device *dev)
++static inline void z87_mmio_write32(unsigned long base, u32 reg, u32 val)
 +{
-+	struct z87_private *np =3D netdev_priv(dev);
-+
-+	return READ_ONCE(np->msg_enable);
++	writel(val, (void __iomem *)(base + reg));
 +}
 +
-+static void z87_ethtool_set_msglevel(struct net_device *dev, u32 v)
++static inline u32 z87_read32(const struct net_device *dev, u32 reg)
 +{
-+	struct z87_private *np =3D netdev_priv(dev);
-+
-+	WRITE_ONCE(np->msg_enable, v);
++	return z87_mmio_read32(dev->base_addr, reg);
 +}
 +
-+static int z87_get_link_ksettings(struct net_device *dev,
-+				  struct ethtool_link_ksettings *cmd)
++static inline void z87_write32(const struct net_device *dev, u32 reg, u32 =
+val)
 +{
-+	struct z87_private *np =3D netdev_priv(dev);
-+
-+	return phylink_ethtool_ksettings_get(np->phy.phylink, cmd);
++	z87_mmio_write32(dev->base_addr, reg, val);
 +}
 +
-+static int z87_set_link_ksettings(struct net_device *dev,
-+				  const struct ethtool_link_ksettings *cmd)
++static inline void z87_set_mode_flags(const struct net_device *dev, u32 fl=
+ags)
 +{
-+	struct z87_private *np =3D netdev_priv(dev);
-+
-+	return phylink_ethtool_ksettings_set(np->phy.phylink, cmd);
++	z87_write32(dev, Z087_REG_MODER,
++		    z87_read32(dev, Z087_REG_MODER) | flags);
 +}
 +
-+static int z87_nway_reset(struct net_device *dev)
++static inline void z87_clear_mode_flags(const struct net_device *dev, u32 =
+flags)
 +{
-+	struct z87_private *np =3D netdev_priv(dev);
-+
-+	return phylink_ethtool_nway_reset(np->phy.phylink);
++	z87_write32(dev, Z087_REG_MODER,
++		    z87_read32(dev, Z087_REG_MODER) & ~flags);
 +}
 +
-+const struct ethtool_ops men_z87_ethtool_ops =3D {
-+	.get_drvinfo		=3D z87_ethtool_get_drvinfo,
-+	.get_link_ksettings	=3D z87_get_link_ksettings,
-+	.set_link_ksettings	=3D z87_set_link_ksettings,
-+	.nway_reset		=3D z87_nway_reset,
-+	.get_link		=3D ethtool_op_get_link,
-+	.get_msglevel		=3D z87_ethtool_get_msglevel,
-+	.set_msglevel		=3D z87_ethtool_set_msglevel,
-+};
++static inline void z87_enable_irqs(const struct net_device *dev, u32 mask)
++{
++	z87_write32(dev, Z087_REG_INT_MASK,
++		    z87_read32(dev, Z087_REG_INT_MASK) | mask);
++}
++
++static inline void z87_disable_irqs(const struct net_device *dev, u32 mask=
+)
++{
++	z87_write32(dev, Z087_REG_INT_MASK,
++		    z87_read32(dev, Z087_REG_INT_MASK) & ~mask);
++}
++
++/* Generic BD accessors */
++
++static inline void z87_bd_set_addr(const struct z87_private *np, struct z8=
+7_desc *desc, u32 addr)
++{
++	WRITE_ONCE(desc->addr, cpu_to_le32(addr));
++}
++
++static inline u32 z87_bd_get_addr(const struct z87_private *np, struct z87=
+_desc *desc)
++{
++	return le32_to_cpu(READ_ONCE(desc->addr));
++}
++
++static inline void z87_bd_set_flags(const struct z87_private *np, struct z=
+87_desc *desc, u16 f)
++{
++	u32 flags =3D le32_to_cpu(READ_ONCE(desc->flags));
++
++	flags |=3D FIELD_PREP(Z087_TBD_FLAGS_MASK, f);
++
++	WRITE_ONCE(desc->flags, cpu_to_le32(flags));
++}
++
++static inline u16 z87_bd_get_flags(const struct z87_private *np, struct z8=
+7_desc *desc, u16 f)
++{
++	u32 flags =3D le32_to_cpu(READ_ONCE(desc->flags));
++
++	return FIELD_GET(Z087_TBD_FLAGS_MASK, flags) & f;
++}
++
++static inline void z87_bd_clear_flags(const struct z87_private *np, struct=
+ z87_desc *desc, u16 f)
++{
++	u32 flags =3D le32_to_cpu(READ_ONCE(desc->flags));
++
++	flags &=3D ~FIELD_PREP(Z087_TBD_FLAGS_MASK, f);
++
++	WRITE_ONCE(desc->flags, cpu_to_le32(flags));
++}
++
++static inline void z87_bd_set_len(const struct z87_private *np, struct z87=
+_desc *desc, u16 l)
++{
++	u32 len =3D le32_to_cpu(READ_ONCE(desc->flags));
++
++	len &=3D ~Z087_TBD_LEN_MASK;
++	len |=3D FIELD_PREP(Z087_TBD_LEN_MASK, l);
++
++	WRITE_ONCE(desc->flags, cpu_to_le32(len));
++}
++
++static inline u16 z87_bd_get_len(const struct z87_private *np, struct z87_=
+desc *desc)
++{
++	u32 len =3D le32_to_cpu(READ_ONCE(desc->flags));
++
++	return FIELD_GET(Z087_TBD_LEN_MASK, len);
++}
++
++static inline void z87_bd_clear_len(const struct z87_private *np, struct z=
+87_desc *desc)
++{
++	u32 len =3D le32_to_cpu(READ_ONCE(desc->flags));
++
++	len &=3D ~Z087_TBD_LEN_MASK;
++
++	WRITE_ONCE(desc->flags, cpu_to_le32(len));
++}
++
++/* BD offset helpers */
++static inline struct z87_desc *z87_tbd_base(const struct z87_private *np, =
+u32 n)
++{
++	return np->tx_desc + n;
++}
++
++static inline struct z87_desc *z87_rbd_base(const struct z87_private *np, =
+u32 n)
++{
++	return np->rx_desc + n;
++}
++
++/* TBD accessors */
++static inline void z87_tbd_set_addr(const struct z87_private *np, u32 n, u=
+32 addr)
++{
++	z87_bd_set_addr(np, z87_tbd_base(np, n), addr);
++}
++
++static inline u32 z87_tbd_get_addr(const struct z87_private *np, u32 n)
++{
++	return z87_bd_get_addr(np, z87_tbd_base(np, n));
++}
++
++static inline void z87_tbd_set_flags(const struct z87_private *np, u32 n, =
+u16 f)
++{
++	z87_bd_set_flags(np, z87_tbd_base(np, n), f);
++}
++
++static inline void z87_tbd_clear_flags(const struct z87_private *np, u32 n=
+, u16 f)
++{
++	z87_bd_clear_flags(np, z87_tbd_base(np, n), f);
++}
++
++static inline u16 z87_tbd_get_flags(const struct z87_private *np, u32 n, u=
+16 f)
++{
++	return z87_bd_get_flags(np, z87_tbd_base(np, n), f);
++}
++
++static inline void z87_tbd_set_len(const struct z87_private *np, u32 n, u1=
+6 l)
++{
++	z87_bd_set_len(np, z87_tbd_base(np, n), l);
++}
++
++static inline u16 z87_tbd_get_len(const struct z87_private *np, u32 n)
++{
++	return z87_bd_get_len(np, z87_tbd_base(np, n));
++}
++
++/* RBD accessors */
++static inline void z87_rbd_set_addr(const struct z87_private *np, u32 n, u=
+32 addr)
++{
++	z87_bd_set_addr(np, z87_rbd_base(np, n), addr);
++}
++
++static inline u32 z87_rbd_get_addr(const struct z87_private *np, u32 n)
++{
++	return z87_bd_get_addr(np, z87_rbd_base(np, n));
++}
++
++static inline void z87_rbd_set_flags(const struct z87_private *np, u32 n, =
+u16 f)
++{
++	z87_bd_set_flags(np, z87_rbd_base(np, n), f);
++}
++
++static inline void z87_rbd_clear_flags(const struct z87_private *np, u32 n=
+, u16 f)
++{
++	z87_bd_clear_flags(np, z87_rbd_base(np, n), f);
++}
++
++static inline u16 z87_rbd_get_flags(const struct z87_private *np, u32 n, u=
+16 f)
++{
++	return z87_bd_get_flags(np, z87_rbd_base(np, n), f);
++}
++
++static inline u16 z87_rbd_get_len(const struct z87_private *np, u32 n)
++{
++	return z87_bd_get_len(np, z87_rbd_base(np, n));
++}
++
++static inline void z87_rbd_clear_len(const struct z87_private *np, u32 n)
++{
++	z87_bd_set_len(np, z87_rbd_base(np, n), 0);
++}
++
++static inline bool z87_rbd_is_empty(const struct z87_private *np, u32 n)
++{
++	return z87_rbd_get_flags(np, n, OETH_RX_BD_EMPTY) !=3D 0;
++}
++
++#endif /* _MEN_Z87_HW_H_ */
 --=20
 2.56.1
 
