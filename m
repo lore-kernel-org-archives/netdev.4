@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797292671;
-	b=W7eGGXaCAGFCQlpINezuQOHlEP0b4vzwYjZc1ZFpV+ERnGxkq0Xy92QQwjVs/3rZ2P8U
-	 WTjdoeaA+AqeMRk0VCXUaHnQ004v7ClnlgkEAkOtVMH2eUc1p1xoU4DJzQOLqR5F/H1ZX
-	 QmY9AHN5KarlQ7capKWtNOBWG1ie30v5ATsy3aDkReb2BOoyaW6mB7iExLd4DUqz79zDh
-	 Qv8jtakSK3mLpWqj1zmP8IxjJ8kGrBBz3CirsNHtdRuMBgFTLsS4bnBJT0d8v88izpQUZ
-	 5SytPqd6p0IysDvir3MtYnILM5p+87ejgNgkS+Zlhya60VdOSWSWaYamJqagnuk3IRw==
+	b=FFzS4MFu+wr1Yh+Z6qLKnViqzeWeTwC1wt5B05dzjWtA7SE2vdCNkk+qD6R7VFIX33CB
+	 0tpb1TmWp1k7WOkTf1Xxp98mYdSZYX8YmG2QJ7bN+ElLKwFXyJzlRUeLrlkv5qBNGh+VG
+	 +M/1ogMPB6nhfFL/22RaTkoc1Qhcevf0RXWDdA8RWyV8T6cFwM5flyPxv9H0JB1viQ/0P
+	 VfTWiF3cr8iHXAdBmiI5mImz8CBDavR8B7Qa5g5AtCznFuZz3VAtVVzwqBRwYlehObvoj
+	 FVBH+QYyNsExXyZIOMMnC4gC38UyqthFyy0ZaoBaMDQrtK+ArMejJRsFQImC0G33KAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797292671;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=/ErPGInh0mzXPSNpv4PRwSvvuZ4bZGEL0uF2kfSpJI8=;
-	b=a4KjpuOLKJA3/0mPGxvBMBk81k4EnMRb744ngJFPgtws+htazwYocBsOeUB0QvFuU22z
-	 RJ0QRYBXBRGxIAveGkaDDXSQoKJCejOlORrthVkBLUgtMjNBlroXqzTMxANDxED9J55YX
-	 YxffmovxYZJ6pdvnpOvhTJkgdjttMX9zohwj3k7BrnozvGaEcBVTL7MuWChSE2swe8DD8
-	 ldfMrCitoPryH5s5Sp9iyZ8JDcYvPq9kELbmQrACtsx3QOcswX0vSz2j0n8LZgWNFwzbd
-	 fnYYjrHxXTaQ4wSQ9k7YBsvRe/aCjUehkUbdM9XhoQRG6t7KWSZbjm22ebdpIacTgLw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=oVDTxZDDT8HLLP4gva4aflDkwGHeTZgd5T3Qeq5+E94=;
+	b=AxPz7OauNwdmJDDYIlAzbjwaWssBSx7nO42YuO3EOtF4NhoFCxO7fSy0Kabtcrl3We4O
+	 hSYJWaVJq7Dn+evc0ADp2Um99JgCdlPRXnzr4alT29gbOMjALJMGZ/YOHVSSR/YAwV4t6
+	 Z5qluneegDZyB21SOnf6M1XQ9GXtwlJYlPNmiG160MLgUdFIqUlFM3GENqgbRoliABoIh
+	 vS53NZcrEa6JKvmBKQIG9RfzAZfDBHbclWksfg0l1nrxoPriBTTA8W2lhjtIAXh7VTtZV
+	 k8DQGAXrtrcIo509qAtXkltb9HmaYNgf1Hc4WRULuFal4cAEeva66BiopCJbqQRj7NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MmfAj6WT;
-	arc=none smtp.remote-ip=209.85.160.228
-Received: from mail-qt1-f228.google.com (mail-qt1-f228.google.com [209.85.160.228])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FWOYPhkf;
+	arc=none smtp.remote-ip=74.125.82.227
+Received: from mail-dy1-f227.google.com (mail-dy1-f227.google.com [74.125.82.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CA2606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CA2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD72606A324
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD72606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MmfAj6WT
-Received: by mail-qt1-f228.google.com with SMTP id d75a77b69052e-55e0e8bdd43so629291cf.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FWOYPhkf
+Received: by mail-dy1-f227.google.com with SMTP id 5a478bee46e88-389abda70cbso190169eec.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:51 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797292669; x=1797897469;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/ErPGInh0mzXPSNpv4PRwSvvuZ4bZGEL0uF2kfSpJI8=;
-        b=jOKs442Q0VyA1gdrImOiKhML25Nj1HnzK/pKvEXBCk40bT+kP0eDjqksVzrAIHU7lM
-         tmnbdKTCBQ3OH7sWv+CLqU41CxVjrlRZ1Vzs7RkFAP6oDfPWuvN0HGsL/kWTPAnP8PVF
-         vd7tC4Q0IaUYAHkV6QpMS+BckFspSC4GXHR5zu+iIhbE2+xawl8RP5gclCAtDWGkdmIw
-         khG+AANlotXfmgW/BcAiQwTRP20evLEj2JvLZOVKtjPuhwWSsabiA2817GgBziDHknLU
-         Hv6+/eI5lu8gHhP29LEHzz4GJk1nSlwU6TeEsrOYvWVRa26vTfa8xdOgLLu5BDIWdaKg
-         HkSw==
-X-Gm-Message-State: APuU4Z+qZ6EoKFoudbTpOkO8IPiSFt4iapusf9YJu2GtNgzvSpDgqGdY
-	gEkYLqiQgj9i1z7HAPvIA2/ttnU90wczp83eJrBAU7k9UVEoedPHcEYKn2fJsm3r4IV+/SXk8b4
-	Y/WoqsZYbAMLif177z7wqsjoMoopHruMWWdaceva0sfAHGnosz1wsGW/DI1IzuAqEjA531Nh+LE
-	PsKpIvKxTRI9mmK5sAe3Bkr0KEN7DxsCgVenecQQS25w3WeAlI/reau29aUgBcCDBwqVqoRVJiA
-	2AuwX0/xbSkWRFV
-X-Gm-Gg: AZFdTZdGaM11K8kkVqvHSFjjf6rliOzXJlQHgsJsRQ3xtLiY2pdQN6I+GrCci5qRlHg
-	ffLNJdC8S8uAHaybjVisoGZmMHfa5hEFjkzUNtrva6DqmyU7YdNjs5F+fDnfr5HiOoUXuCO96F/
-	NLbf5e7WwIt2iY8LrY+3er0yQU8qGLL0LXp4Kcsza9uoqNuMmOsAceNcCin39AM6n4TZj7ciFh5
-	1sbEJH8b9L2GgfUCir/+HHsQfsSzoPMxqBL8IflknKnyviv2E6uQUcuXvvDhZLHVaKoghLSVPM3
-	Q/tVfTHdmEzxG2z36oovHrUFHXf6m/2BpQNbdvocWXghG0oRBzZDLQ6BSRs3A06+mb2nz6dg5gS
-	8fXUHc90bO3FabUNRgVabZCjVQtZizadMzYWL9WdGhkCGA+zBiVuSNo0M6uMBVdUpRfxnrBiE0O
-	j7p0C6Qm9NRs6JD2FQScpk/zn0naO+mSKDPekOJEqd
-X-Received: by 2002:a05:622a:838b:b0:560:30ab:4bde with SMTP id d75a77b69052e-56030ab50cdmr6277401cf.40.1797292668724;
-        Mon, 14 Dec 2026 15:57:48 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id d75a77b69052e-56030fd060esm40401cf.42.2026.12.14.15.57.47
+        d=1e100.net; s=20260707; t=1797292670; x=1797897470;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oVDTxZDDT8HLLP4gva4aflDkwGHeTZgd5T3Qeq5+E94=;
+        b=WPjRW5CNG/Y0s2ygXXJEmy78hFVDPrzCUM/PuBpfX92gl8vULgNcKTyvYc7yx33Ot7
+         dRXDxTBdKK3ookQEHTJkJ/o8QkcC7K8ULhuHSwS6wgux2HZ9m11Ged2vK2RuUS0zw5yO
+         hVK6rscC4POkesGB6iYypcCvsZBGdqCb4UMYjaOFOjCfT4WVEp4sUO8p9fSg0F57+Qrs
+         /XuC7cGXaZIFIQICiJH4NFewavQHn785exUlmIae1MUjJPuT5zKH4L//iu/aQ6acpvLa
+         6BVd7HpqPHbFKBvP8yx8SY9kO7mbG7urOHEimjvJW4EWMp9eRIQ5yid19cdxaBwSUYxi
+         5ekw==
+X-Gm-Message-State: AB4q+uFZMwCyeMor7723tXamjzrjctvqUJ9lrGbxh0qxrTNrQr6o4LMP
+	rCXJFgw9zk8uD3SlhBT6qVxkil5+vRWq1exOVKjFG/maZeEy8nlub+iKyFx5WKYdP9Z9tou3ixP
+	XdSeEjqP6v1uLAFztQrrEYCtD5Pp0owCi0Yod8rcM4HMbM5wrtFQIwPXGBSHYoE5GEGjSg+AxBi
+	ndxq+1mTYv9eFecVb2szrdBmMjnpwTHlqdoYmOhZPaH3BWul1Y/cubNvwmny0R/N4XC6cqdBsNq
+	/YhA1LigoGgz04S
+X-Gm-Gg: AZFdTZeWGSnXd4nMu92Pa1I9Xrx8VB/i8ckxoMBckW/Rkr2dt2xnkcjni16gV5qOPbi
+	sI7n8sYl8M/NDsX3NxYF5kN9Sk3kFg1ogS3pWKt9Jm0/gdUgQ+4YFT0L08FlQvdGSnOXbvJwGgR
+	2pVO5dJaHPl7KXXDJcO6+DNhUOhJQdhMI9bLF+x6wQm/A6FfAbjRBWdBQ3e21wf69jpC7zIwXZB
+	UFqbgW8w9JgdCFjfrogaFH/YsvdBCxnxoWx1qQzObI/pwBLxwj51OIJmJx1Tg7mnKnGBvcI/pe8
+	SDlyvIfc6sQLXXIv/lAkIDNXKVSlvUg/ODVTCrx3cZiwP9lGRVGiFadF7v6AUU+7DglY+q537rp
+	J+3vnFrR0AI809BvLTc5+o5IIMUd5Ljz6BwkPUYhvZMwrxTO7xSi2YEDecSpzstgBSR7tUdlBxI
+	wrJoAnRAn8Jo1Xsn7u3NZisV64rhC5nIG6k3O4JA==
+X-Received: by 2002:a05:7301:608:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38a40ab5611mr375235eec.17.1797292670295;
+        Mon, 14 Dec 2026 15:57:50 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38a41970a02sm16727eec.19.2026.12.14.15.57.49
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 15:57:48 -0800 (PST)
+        Mon, 14 Dec 2026 15:57:50 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso306764eec.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:47 -0800 (PST)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so109700eec.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:57:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797292667; x=1797897467; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/ErPGInh0mzXPSNpv4PRwSvvuZ4bZGEL0uF2kfSpJI8=;
-        b=MmfAj6WTL/7gfpZXnZYj0/Kqzxrfo61+wNyqNynFmObGXllZQKmuGYtMjHGmkGC9lR
-         HZhsGeiTerlYHulSxpSqkLbHQAJ75MjcbDMo22IyTpZeWsfA8h6kpS155b3j4ls3dcCA
-         GdXnQBJ3sNd2iE4ddnXlhzGOd3Mjr/tg5cgvU=
-X-Received: by 2002:a05:7300:3244:b0:389:f409:bfa0 with SMTP id 5a478bee46e88-38a40b55f86mr398420eec.33.1797292666871;
-        Mon, 14 Dec 2026 15:57:46 -0800 (PST)
-X-Received: by 2002:a05:7300:3244:b0:389:f409:bfa0 with SMTP id 5a478bee46e88-38a40b55f86mr398370eec.33.1797292665850;
-        Mon, 14 Dec 2026 15:57:45 -0800 (PST)
+        d=broadcom.com; s=google; t=1797292668; x=1797897468; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oVDTxZDDT8HLLP4gva4aflDkwGHeTZgd5T3Qeq5+E94=;
+        b=FWOYPhkfOR6hH6nE/51DYi7BJVqbb/rYyVWcMXgc3SksZefS6bg+lpplwwK3iLKupX
+         hJvJA0+RfbIfcmL8NAKUWvQa5pJvjJxI8JHir9x4yYPF9VvjjCwD8smv8NnE4dkcXziB
+         4W1rUYvQzIBm/o6sf1aoRlIGNoFkGlxruXTp4=
+X-Received: by 2002:a05:7300:a90d:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38a40781df8mr344443eec.5.1797292668017;
+        Mon, 14 Dec 2026 15:57:48 -0800 (PST)
+X-Received: by 2002:a05:7300:a90d:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38a40781df8mr344392eec.5.1797292667153;
+        Mon, 14 Dec 2026 15:57:47 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm365332eec.12.2026.12.14.15.57.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm365332eec.12.2026.12.14.15.57.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:57:45 -0800 (PST)
+        Mon, 14 Dec 2026 15:57:46 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+Cc: Nicolai Buchwitz <nb@tipi-net.de>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
 	Andrew Lunn <andrew@lunn.ch>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
@@ -102,10 +105,12 @@ Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
 	Richard Cochran <richardcochran@gmail.com>,
 	Michael Walle <michael@walle.cc>,
 	Jonathan Lemon <jonathan.lemon@gmail.com>
-Subject: [PATCH net-next v4 0/7] net: phy: broadcom: Add cable test support for BCM54210E
-Date: Mon, 14 Dec 2026 15:56:35 -0800
-Message-ID: <20261214235642.3644989-1-florian.fainelli@broadcom.com>
+Subject: [PATCH net-next v4 1/7] net: phy: broadcom: Report failed ECD pairs as unspecified
+Date: Mon, 14 Dec 2026 15:56:36 -0800
+Message-ID: <20261214235642.3644989-2-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214235642.3644989-1-florian.fainelli@broadcom.com>
+References: <20261214235642.3644989-1-florian.fainelli@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,72 +123,121 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-This series adds cable diagnostics (ethtool --cable-test) support for
-the BCM54210E and BCM54210PE PHYs, reusing the ECD helpers shared with
-the BCM54140. It was verified on a Raspberry Pi 4 Model B (BCM54210E)
-and on Raspberry Pi CM4 and CM5 boards (BCM54210PE).
+From: Nicolai Buchwitz <nb@tipi-net.de>
 
-The first patch fixes the shared result handler to report pairs for
-which the ECD engine failed as unspecified rather than as a fault at a
-bogus distance. The remaining patches add the BCM54210E specific
-initialization, wire up the cable test operations, and make sure the
-PHY recovers when a cable test gets stuck or is aborted. Patches 3 and 5
-are prerequisites found while addressing the review feedback.
+The ECD engine can return the saturated value 0x47ae in a pair's
+length register when the measurement fails. The shared result
+handler currently reports it as a fault distance of 18350 cm.
 
-Changes in v4:
-- Patch 1: propagate a failure to read the length register instead of
-  dropping it, bcm_phy_cable_test_report_pair() now returns an error and
-  the status handler bails out; document that the ECD engine refreshes
-  all four length registers on every run, so the failure marker is never
-  stale (Sashiko)
-- Patch 3 (new): make bcm_phy_read_shadow() return the MDIO error rather
-  than masking it into a plausible register value, which made the
-  "< 0" checks in all of its callers dead code (Sashiko)
-- Patch 4 (was patch 3): when the cable test fails to start, also
-  restore BMCR, MII_ADVERTISE and MII_CTRL1000 from the cached
-  configuration with genphy_config_aneg() before re-applying auto
-  power-down and the forced master mode, phylib does not reprogram the
-  PHY in that case (Sashiko)
-- Patch 5 (new): BCM54616S stored a struct bcm54616s_phy_priv in
-  phydev->priv while using callbacks shared with the other bcm54xx PHYs
-  that expect struct bcm54xx_phy_priv, move mode_1000bx_en there and
-  probe through bcm54xx_phy_probe(), this lets the PTP hooks added in
-  the next patch dereference priv->ptp safely (Sashiko)
-- Patch 6 (was patch 4): purge the TX timestamp queue since the reset
-  dropped the pending captures, serialize against bcm_ptp_hwtstamp_set()
-  with the PTP mutex, mention that this also covers resume with
-  PHY_BRCM_IDDQ_SUSPEND, and add a Fixes: tag (Sashiko)
-- Patch 7 (was patch 5): stop the EXTTS/PEROUT pins and the aux worker
-  before the reset like suspend does; save and restore the PHC time and
-  frequency across the reset, since it clears the NCO, and log when the
-  time cannot be saved; also preserve the LED selector shadow registers;
-  drop the saved clock state if config_init() fails before it can be
-  restored (Sashiko)
-- Remove Gerrit Change-Id lines, fix Signed-off-by ordering
+The fault type nibble cannot be trusted in this case either, and may
+even read as OK. Always read the length register, and when it holds
+the failure marker, report an unspecified result and omit the
+distance. The distance is only reported for OPEN and SHORT results.
 
-Not changed: bcm54210e_cable_test_reset() can still be reached without
-phydev->lock through a raw BMCR_RESET write via phy_mii_ioctl(), which
-is a pre-existing phylib limitation, and PHC read/set/adjust calls that
-land in the reset window are not serialized against it.
+Fixes: 11ecf8c55b91 ("net: phy: broadcom: add cable test support")
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Co-developed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ drivers/net/phy/bcm-phy-lib.c | 61 +++++++++++++++++++++--------------
+ include/linux/brcmphy.h       |  1 +
+ 2 files changed, 37 insertions(+), 25 deletions(-)
 
-Florian Fainelli (5):
-  net: phy: broadcom: Implement cable test initialization for BCM54210E
-  net: phy: broadcom: Propagate shadow register read errors
-  net: phy: broadcom: Wire-up cable tests for BCM54210E
-  net: phy: broadcom: Use struct bcm54xx_phy_priv for BCM54616S
-  net: phy: broadcom: Restore PTP timestamping config on PHY init
-
-Nicolai Buchwitz (2):
-  net: phy: broadcom: Report failed ECD pairs as unspecified
-  net: phy: broadcom: Recover BCM54210E from aborted cable tests
-
- drivers/net/phy/bcm-phy-lib.c | 230 +++++++++++++++++++++++++++++----
- drivers/net/phy/bcm-phy-lib.h |  20 +++
- drivers/net/phy/bcm-phy-ptp.c | 182 +++++++++++++++++++-------
- drivers/net/phy/broadcom.c    | 233 +++++++++++++++++++++++++++++++---
- include/linux/brcmphy.h       |   1 +
- 5 files changed, 575 insertions(+), 91 deletions(-)
-
+diff --git a/drivers/net/phy/bcm-phy-lib.c b/drivers/net/phy/bcm-phy-lib.c
+index b64beade8dd9..28f7d4cb8591 100644
+--- a/drivers/net/phy/bcm-phy-lib.c
++++ b/drivers/net/phy/bcm-phy-lib.c
+@@ -722,19 +722,31 @@ static bool bcm_phy_distance_valid(int result)
+ 	return false;
+ }
+ 
+-static int bcm_phy_report_length(struct phy_device *phydev, int pair)
++static int bcm_phy_cable_test_report_pair(struct phy_device *phydev,
++					  u8 pair, int fault)
+ {
+-	int val;
++	int code = bcm_phy_cable_test_report_trans(fault);
++	int len;
+ 
+-	val = __bcm_phy_read_exp(phydev,
++	len = __bcm_phy_read_exp(phydev,
+ 				 BCM54XX_EXP_ECD_PAIR_A_LENGTH_RESULTS + pair);
+-	if (val < 0)
+-		return val;
++	if (len < 0)
++		return len;
+ 
+-	if (val == BCM54XX_ECD_LENGTH_RESULTS_INVALID)
+-		return 0;
++	/* The ECD engine refreshes all four length registers on every run, so
++	 * a failure marker is never stale. It takes precedence over the decoded
++	 * fault type, which cannot be trusted when the engine failed, even if
++	 * it reads as OK.
++	 */
++	if (len == BCM54XX_ECD_LENGTH_RESULTS_FAILED)
++		code = ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
+ 
+-	ethnl_cable_test_fault_length(phydev, pair, val);
++	ethnl_cable_test_result(phydev, pair, code);
++
++	if (code != ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC &&
++	    bcm_phy_distance_valid(fault) &&
++	    len != BCM54XX_ECD_LENGTH_RESULTS_INVALID)
++		ethnl_cable_test_fault_length(phydev, pair, len);
+ 
+ 	return 0;
+ }
+@@ -772,23 +784,22 @@ static int _bcm_phy_cable_test_get_status(struct phy_device *phydev,
+ 	pair_c = FIELD_GET(BCM54XX_ECD_FAULT_TYPE_PAIR_C_MASK, ret);
+ 	pair_d = FIELD_GET(BCM54XX_ECD_FAULT_TYPE_PAIR_D_MASK, ret);
+ 
+-	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_A,
+-				bcm_phy_cable_test_report_trans(pair_a));
+-	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_B,
+-				bcm_phy_cable_test_report_trans(pair_b));
+-	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_C,
+-				bcm_phy_cable_test_report_trans(pair_c));
+-	ethnl_cable_test_result(phydev, ETHTOOL_A_CABLE_PAIR_D,
+-				bcm_phy_cable_test_report_trans(pair_d));
+-
+-	if (bcm_phy_distance_valid(pair_a))
+-		bcm_phy_report_length(phydev, 0);
+-	if (bcm_phy_distance_valid(pair_b))
+-		bcm_phy_report_length(phydev, 1);
+-	if (bcm_phy_distance_valid(pair_c))
+-		bcm_phy_report_length(phydev, 2);
+-	if (bcm_phy_distance_valid(pair_d))
+-		bcm_phy_report_length(phydev, 3);
++	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_A,
++					     pair_a);
++	if (ret)
++		goto out;
++	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_B,
++					     pair_b);
++	if (ret)
++		goto out;
++	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_C,
++					     pair_c);
++	if (ret)
++		goto out;
++	ret = bcm_phy_cable_test_report_pair(phydev, ETHTOOL_A_CABLE_PAIR_D,
++					     pair_d);
++	if (ret)
++		goto out;
+ 
+ 	ret = 0;
+ 	*finished = true;
+diff --git a/include/linux/brcmphy.h b/include/linux/brcmphy.h
+index 174687c4c80a..e90b0f7fc7b8 100644
+--- a/include/linux/brcmphy.h
++++ b/include/linux/brcmphy.h
+@@ -527,5 +527,6 @@
+ #define BCM54XX_RDB_ECD_PAIR_D_LENGTH_RESULTS	0x2a5
+ #define BCM54XX_EXP_ECD_PAIR_D_LENGTH_RESULTS	(MII_BCM54XX_EXP_SEL_ER + 0xc5)
+ #define BCM54XX_ECD_LENGTH_RESULTS_INVALID	0xffff
++#define BCM54XX_ECD_LENGTH_RESULTS_FAILED	0x47ae	/* saturated, ECD failure */
+ 
+ #endif /* _LINUX_BRCMPHY_H */
 -- 
 2.56.1
 
