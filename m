@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213791;
-	b=JeHRNGJDzgqbeaDTGEgE92SI0pr5i4lNKgGFSKTT6K61zG/Ri+nQTES+DSDDe3IQoMiq
-	 3yRD/lEnzr3JyOUWkgpOqxD9y5hIuXiT7uM3PNM1t/sN0/bDg7qz59mRKYv0qCOqMV5Fs
-	 mPU1UcK4QLCOlgYHXXkuMTIjeBHTlEoG9qDX3xUSVAaFDT+5XCWfRT0UnfK0KEBgvRrqQ
-	 o4abFV7YX37Q+Bf5Ze4e//cBHjAYf3lowg7fDdsF2E/vWAXw9K1SIlGS80HuS31PFoAE2
-	 6k4JUEl151CFgXO24XzGNeM0+wOooa3jv79X1xDE/XWh+bR7oAQWGys7xAeyrYtZtfQ==
+	t=1797213821;
+	b=PW4Rak9CCITcP0szw8A3CLZnat2vpzl1JJxo9bXhI77HplZul4BPEL6TOTtrnGau8pBo
+	 PCQziBhS1vGAC3W6V4MlMom0i9vYbHFggO743XnXHVQGonLDp90E7Qxy4VSBZcSZvjlrb
+	 dEPIHYjp6JB10bNF5NvRG/Henm157KEQbdRMXEl9zerpChId2G1E/W82fw1ICIwAh6/DI
+	 lNgKS4YraXeZs5evRbP+Z6bRYcSUO22rRggSHQkvbaz8pFP6O1eTjfpwU72SJTEOEmYtj
+	 HITSibkLhRHVq48znskHpAJFnhStLkYzIYgBGEI+9dFf0avZ1wcu1oLPc8YK8pdZQug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213821;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qTUT+5jdsvg+cTcD+zqnw+gL6i0hPNG5twHpu2oTFZM=;
-	b=1agfIpI53iX2imIztd6Bt2E8E5ZH7Pn0JsIJmh4LlGljSxTz1TxKC9LFqWJXe7snfU+E
-	 uECHtHe0L5Ku4G8g6RjBJVK/bzNmT/n/upbF8+t0VDa6E5ssMiqE/LxguP/FCk1pegdC5
-	 qV+6BJfGfiUGVnjvGVeB/oJZLaVnxCGrK2bRK7jm0BjE+ACVWW6H51hiPRtBu9M1/a5pn
-	 VdJj28DERVnJWVrvG3KHg6uedoTXPpPxmbaoOv6Yav8eLSyCtm+F5Kz16/hZJ254cUP51
-	 /2WQIua6Xk0UiSuazBKtp5xIrMQz4MOyWOGqeqE4xhtAEaFcTMQdRD4N/Sk8gVY6Czg==
+	bh=jtL2YK73k3+r4mH51n3XwmeR9HX9R8fByM3e/K94a1Q=;
+	b=miqTEOKh09Lrr0Xk2LnIlttgwMqkMpEFu5CSfmafj3sstw4jiyuPRWB6wJjN/QFe77fo
+	 LxmGspgKes1zLSXCMV9jNLlDtfB0yC0aE43cUvgQESFvZAHXK1YJ1dl0nLPQ91uSzDI+Y
+	 eHL6N5QZDJOA8nLrhi6wZIVngTgVuK72wtnmhUeKr9HW4UvcjGl3RaX4uCsxc7e4uAEU1
+	 H0GF/0dHEaAINjnMaXwxMz36rmAxoQma0kLfTOCUPYBl5vlvjaY9U66V3tvP5J+ZepAhO
+	 F5GkTT8xK/s6maK3Yi282SXTtpvTPkaHuQ/Xb7vAKalQNupW94ZhclGCH1LADx6FK6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="wv5c2D/e";
-	arc=none smtp.remote-ip=95.215.58.94
-Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A3IgUEdu;
+	arc=none smtp.remote-ip=91.218.175.189
+Received: from mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86433606A329
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86433606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D79E606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D79E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wv5c2D/e
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A3IgUEdu
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FnDOWb9l/AfOx3FURVZbafKjgfueXDxcRm7dRu9852E=;
+DKIM-Signature: a=rsa-sha256; bh=jCA+B5huQeBhdXtNi3NoLFNk5HRJxkVixGmYfL6fvus=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797213788; v=1; x=1797818588;
- b=wv5c2D/ehDjm6N+XeIPTzu9y4QB/o1b+z998vkyVCmWUQ5q7oILqNmu4AkQmCS362sXO5mP/
- lqMcx+MbLes/FGm/3+qoia1S+wxmzWefvV9hJF4JucWfzj2poVlatHgt7ScWcn8JuvtgYqs/b7d
- N4uBK0MNT99+T326LNNzpt14=
+ t=1797213818; v=1; x=1797818618;
+ b=A3IgUEduBvQQ53MDsF5+TATfceRGbr/rOPksogLxIOYKOyXl6fpN0T72PDlqh8Me1U9bDI/T
+ JzMjAHg1qKtPz9tZKMHTbOIGicRqH1c3m5cJQuuXG7FiLVRL3qp7Qs/RYIr79i9rzJ2LP0TBiE1
+ vrf0I4wHOajT//T5/3P3BIH0=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b51e25b32a3cf08f;
-	Mon, 14 Dec 2026 02:03:08 +0000
-X-Mizu-Trace-ID: b51e25b32a3cf08f
+Received: by smtp.migadu.com with ESMTPS id 1c7f67e454d46f4d;
+	Mon, 14 Dec 2026 02:03:38 +0000
+X-Mizu-Trace-ID: 1c7f67e454d46f4d
 X-Migadu-Flow: FLOW_OUT
 From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
 To: netdev@vger.kernel.org,
@@ -85,9 +85,9 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org,
 	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
-Date: Mon, 14 Dec 2026 11:01:39 +0900
-Message-ID: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+Subject: [PATCH net-next v2 3/6] ipv4: raw: do not use skb_header_pointer() in icmp_filter()
+Date: Mon, 14 Dec 2026 11:01:40 +0900
+Message-ID: <20261214020143.1677305-4-xuanqiang.luo@linux.dev>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
 References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
@@ -104,175 +104,99 @@ Content-Transfer-Encoding: 8bit
 
 From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-ip_neigh_gw4() passes the address of its by-value @daddr argument to
-__neigh_create() when the lockless lookup finds no neighbour.
+raw_local_deliver() is called for every IPv4 packet delivered locally.
 
-Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=y)
-into its callers, ip_finish_output2() being the one in the transmit path
-of every IPv4 packet, although creating a neighbour is rare compared to
-finding one.
+icmp_filter() passes the address of a local struct icmphdr to
+skb_header_pointer(). Once inlined, this forces a stack canary
+(CONFIG_STACKPROTECTOR_STRONG=y) into raw_local_deliver(), although
+only ICMP packets matching a raw socket need the filter.
 
-Change ip_neigh_gw4() to take a pointer to the address, like
-ip_neigh_gw6(). All callers have the address in the route, in the packet,
-in static storage or in another object that is not on their stack.
+Prefer pskb_may_pull(), as commit a14d93179045 ("ipv6: do not use
+skb_header_pointer() in icmpv6_filter()") did for IPv6.
 
-Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
-that the lookup and the creation are no longer inlined twice there.
+skb->data already points to the transport header here.
 
-Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
-address is now given to ip_neigh_gw4().
-
-Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
-canary for other reasons.
+skb->head can change, reload iph pointer in raw_v4_input().
 
 $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
-add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
+add/remove: 0/0 grow/shrink: 0/1 up/down: 0/-95 (-95)
 Function                                     old     new   delta
-nf_flow_offload_ip_hook                     2065    2068      +3
-ip_do_fragment                              1441    1425     -16
-skb_do_redirect                             4529    4446     -83
-ipv4_dst_neigh_lookup                        684     587     -97
-vrf_finish_output                           1614    1345    -269
-ip_finish_output2                           1775    1471    -304
-Total: Before=24077656, After=24076890, chg -0.00%
+raw_local_deliver                            648     553     -95
+Total: Before=24076890, After=24076795, chg -0.00%
 
 Reviewed-by: Simon Horman <horms@kernel.org>
 Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 ---
- include/linux/filter.h           |  2 +-
- include/net/route.h              | 16 ++++++++--------
- net/core/filter.c                |  6 ++++--
- net/ipv4/route.c                 | 15 +++++++--------
- net/netfilter/nf_flow_table_ip.c |  4 +++-
- 5 files changed, 23 insertions(+), 20 deletions(-)
+ net/ipv4/raw.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 84d770aea722..71002d80b91d 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -871,7 +871,7 @@ struct bpf_skb_data_end {
- struct bpf_nh_params {
- 	u32 nh_family;
- 	union {
--		u32 ipv4_nh;
-+		__be32 ipv4_nh;
- 		struct in6_addr ipv6_nh;
- 	};
- };
-diff --git a/include/net/route.h b/include/net/route.h
-index 3fccd31eb74d..1571e1c6082c 100644
---- a/include/net/route.h
-+++ b/include/net/route.h
-@@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst_entry *dst)
- }
- 
- static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
--					     __be32 daddr)
-+					     const __be32 *daddr)
+diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
+index f33a9dfc5309..87b8ec42ca8a 100644
+--- a/net/ipv4/raw.c
++++ b/net/ipv4/raw.c
+@@ -140,16 +140,14 @@ EXPORT_SYMBOL_GPL(raw_v4_match);
+  *	0 - deliver
+  *	1 - block
+  */
+-static int icmp_filter(const struct sock *sk, const struct sk_buff *skb)
++static int icmp_filter(const struct sock *sk, struct sk_buff *skb)
  {
- 	struct neighbour *neigh;
+-	struct icmphdr _hdr;
+ 	const struct icmphdr *hdr;
  
--	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-+	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
- 	if (unlikely(!neigh)) {
- 		struct neigh_table *tbl = arp_table(dev_net(dev));
+-	hdr = skb_header_pointer(skb, skb_transport_offset(skb),
+-				 sizeof(_hdr), &_hdr);
+-	if (!hdr)
++	if (!pskb_may_pull(skb, sizeof(*hdr)))
+ 		return 1;
  
--		neigh = __neigh_create(tbl, &daddr, dev, false);
-+		neigh = __neigh_create(tbl, daddr, dev, false);
- 	}
++	hdr = (const struct icmphdr *)skb->data;
+ 	if (hdr->type < 32) {
+ 		__u32 data = raw_sk(sk)->filter.data;
  
- 	return neigh;
-@@ -425,17 +425,17 @@ static inline struct neighbour *ip_neigh_for_gw(struct rtable *rt,
- 						bool *is_v6gw)
+@@ -166,8 +164,7 @@ static int icmp_filter(const struct sock *sk, const struct sk_buff *skb)
+  * RFC 1122: SHOULD pass TOS value up to the transport layer.
+  * -> It does. And not only TOS, but all IP header.
+  */
+-static int raw_v4_input(struct net *net, struct sk_buff *skb,
+-			const struct iphdr *iph, int hash)
++static int raw_v4_input(struct net *net, struct sk_buff *skb, int hash)
  {
- 	struct net_device *dev = rt->dst.dev;
--	struct neighbour *neigh;
-+	const __be32 *daddr;
- 
- 	if (likely(rt->rt_gw_family == AF_INET)) {
--		neigh = ip_neigh_gw4(dev, rt->rt_gw4);
-+		daddr = &rt->rt_gw4;
- 	} else if (rt->rt_gw_family == AF_INET6) {
--		neigh = ip_neigh_gw6(dev, &rt->rt_gw6);
- 		*is_v6gw = true;
-+		return ip_neigh_gw6(dev, &rt->rt_gw6);
- 	} else {
--		neigh = ip_neigh_gw4(dev, ip_hdr(skb)->daddr);
-+		daddr = &ip_hdr(skb)->daddr;
- 	}
--	return neigh;
-+	return ip_neigh_gw4(dev, daddr);
- }
- 
- #endif	/* _ROUTE_H */
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 0b53d44f6f26..6490c8ba12e7 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2368,9 +2368,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
- 
+ 	int sdif = inet_sdif(skb);
+ 	struct hlist_head *hlist;
+@@ -178,13 +175,20 @@ static int raw_v4_input(struct net *net, struct sk_buff *skb,
+ 	hlist = &raw_v4_hashinfo.ht[hash];
  	rcu_read_lock();
- 	if (!nh && netif_is_l3_master(dev)) {
-+		static const __be32 inaddr_any = htonl(INADDR_ANY);
+ 	sk_for_each_rcu(sk, hlist) {
++		const struct iphdr *iph = ip_hdr(skb);
 +
- 		/* The route leads to another device, this one looks it up again */
- 		skb_dst_drop(skb);
--		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
-+		neigh = ip_neigh_gw4(dev, &inaddr_any);
- 	} else if (!nh) {
- 		struct rtable *rt = skb_rtable(skb);
+ 		if (!raw_v4_match(net, sk, iph->protocol,
+ 				  iph->saddr, iph->daddr, dif, sdif))
+ 			continue;
  
-@@ -2383,7 +2385,7 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
- 		neigh = ip_neigh_gw6(dev, &nh->ipv6_nh);
- 		is_v6gw = true;
- 	} else if (nh->nh_family == AF_INET) {
--		neigh = ip_neigh_gw4(dev, nh->ipv4_nh);
-+		neigh = ip_neigh_gw4(dev, &nh->ipv4_nh);
- 	} else {
- 		rcu_read_unlock();
- 		goto out_drop;
-diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 02f043e67b71..9f9857a33d2e 100644
---- a/net/ipv4/route.c
-+++ b/net/ipv4/route.c
-@@ -419,15 +419,14 @@ static struct neighbour *ipv4_dst_neigh_lookup(const struct dst_entry *dst,
+ 		delivered = 1;
+-		if ((iph->protocol != IPPROTO_ICMP || !icmp_filter(sk, skb)) &&
+-		    ip_mc_sf_allow(sk, iph->daddr, iph->saddr,
++		if (iph->protocol == IPPROTO_ICMP) {
++			if (icmp_filter(sk, skb))
++				continue;
++			/* icmp_filter() might have changed skb->head. */
++			iph = ip_hdr(skb);
++		}
++		if (ip_mc_sf_allow(sk, iph->daddr, iph->saddr,
+ 				   skb->dev->ifindex, sdif)) {
+ 			struct sk_buff *clone;
  
- 	rcu_read_lock();
- 	dev = dst_dev_rcu(dst);
--	if (likely(rt->rt_gw_family == AF_INET)) {
--		n = ip_neigh_gw4(dev, rt->rt_gw4);
--	} else if (rt->rt_gw_family == AF_INET6) {
-+	if (unlikely(rt->rt_gw_family == AF_INET6)) {
- 		n = ip_neigh_gw6(dev, &rt->rt_gw6);
--        } else {
--		__be32 pkey;
--
--		pkey = skb ? ip_hdr(skb)->daddr : *((__be32 *) daddr);
--		n = ip_neigh_gw4(dev, pkey);
-+	} else {
-+		if (likely(rt->rt_gw_family == AF_INET))
-+			daddr = &rt->rt_gw4;
-+		else if (skb)
-+			daddr = &ip_hdr(skb)->daddr;
-+		n = ip_neigh_gw4(dev, daddr);
- 	}
+@@ -208,8 +212,7 @@ int raw_local_deliver(struct sk_buff *skb, int protocol)
+ {
+ 	struct net *net = dev_net(skb->dev);
  
- 	if (!IS_ERR(n) && !refcount_inc_not_zero(&n->refcnt))
-diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-index 78bba416dd5b..19f62005b517 100644
---- a/net/netfilter/nf_flow_table_ip.c
-+++ b/net/netfilter/nf_flow_table_ip.c
-@@ -872,7 +872,9 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
- 			flow_offload_teardown(flow);
- 			return NF_DROP;
- 		}
--		neigh = ip_neigh_gw4(rt->dst.dev, rt_nexthop(rt, ip_addr->ip));
-+		neigh = ip_neigh_gw4(rt->dst.dev,
-+				     rt->rt_gw_family == AF_INET ?
-+				     &rt->rt_gw4 : &ip_addr->ip);
- 		if (IS_ERR(neigh)) {
- 			flow_offload_teardown(flow);
- 			return NF_DROP;
+-	return raw_v4_input(net, skb, ip_hdr(skb),
+-			    raw_hashfunc(net, protocol));
++	return raw_v4_input(net, skb, raw_hashfunc(net, protocol));
+ }
+ 
+ static void raw_err(struct sock *sk, struct sk_buff *skb, u32 info)
 -- 
 2.43.0
 
