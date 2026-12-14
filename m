@@ -1,87 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289208;
-	b=hJUkDTQ86LXEkk2WcAv9q9t25b38GWxu7MzJfTxbHCMNc2SrzAF2jG9tut0PO00RVgFe
-	 rGEmkwuHWDLd0mdLWH+XtnM+uqCoqR07ohDCJjtXu0JHS1f/tMYjU8XZ2kouDETiLUIRW
-	 i+7QWBcAIBf1bsQ1mNB1xYwjdlXjPrluNhXSjwUcJASgmZx/Dr1ZgwDLQsoDJlZzBuKlb
-	 AB5qluBFnH2Xn9pV7kgTjw4QIJuAKNt3ihrcvoRqxsahy3l7WpJcyL+JtZwoITOIatkMf
-	 wqgoHNCU84dTio4PeOo4yUlFcg2If32XUaboaExvVbcWFK3jDtjfiBUa8tFAE36GCSg==
+	t=1797289571;
+	b=CyE6RHi/TzAX0ey5XY3SqACK9SMjMSR5JN/AhuZjZe0qbGcwqOIOSiJDS/nDQUcH8AZ8
+	 f7abTYbCqne7qQsAp8D1SbtfHsbpSBlf2RoyOSadO9Zm1gTRt5TBw6Ucrho+oJ/QfcZBo
+	 L41VmudHoEbLqNR3b3IFsLFm75ScBTcAHflORKqvTzs26wFdHjUI5rZVaTD5qjlw8kyDU
+	 owyKojIe/ua6sDB734/U8iDHkcVXkSz+IrmX0/aGCtsHuk/JCUEHDx+nYXuVP0gM8kgmY
+	 dgIouvIEOjmF8HalMfLeBju8MtuX9gZM+dnhmjjuAJAAXMcWZg/us5lFXzTeUUe9Vtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289571;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=thVWuILMrB7b9J7ckwUZKJNMNYCKMb97gxYfK7a4Gmw=;
-	b=HJeHXMKFx27uYtjrOr0DB8zIoLc5bvfxYQ5YnALsnvO6kmTkFtuWz4Vyi+U6vZcXWRhs
-	 lP6cCiGREShUI6vGVIIizj2MpLpSLjv4Ci14fWobPcDjBIEaVj1+3HZk9ugYiGqdiBhap
-	 1cI+UtXzl1PqJDa/NCgVn9U9auMw8GyIT1ObHqacGWL2wPfva95kCh31tlNMPyuWggEff
-	 xr1aNuOPzlj0VocBXu31877E89IuL0PoUvRYuzbzcr0GFHEZ/XlF374Prs2FMXkYYCeqS
-	 yiGeNxkP7XWRhIulxJZRc1aUOYW7uhkeiOEg3pMz6Eafm1K+gUJSlCK7IKqWA6yDUpQ==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Uq02kOquAOycfqIVscARqM081WFflsuSw0ASKz2tDkU=;
+	b=pXGjNTXJ1mnKySlmNA7M5nOdBAsGwxmugMuajcPkWrcL4Q4DLhWTEwLEDum402IumMBH
+	 4oKr8lf0U1woWytp2L7ybHFh+dK/+sqfp8gJa56iLNotuKyEj2H9n04tkIZq6/bXWRRq7
+	 TnIxsoPRXClPFQZeObY6YztZ0xPtxQ3imFrwbOGTB90meZERqUEgrAiP7GlzNFeUCO+i8
+	 HMMACgQD3BdTVuvj5YeZJ3VagBHLeBqEMyd9FqTjVm5fJojO6I7HRpAR5Q1wcWEIwHS0O
+	 0YBzCeMC5ztjPUQiEFS0aQ4nQjE6KVWiWh/Jfw4gAblwNvfXNSOkYj+cDjgGwfrpbaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=G9WNtFw4;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpLMuy1m;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A06B606A31D;
-	Mon, 14 Dec 2026 23:00:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A06B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53447606A31F
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:06:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53447606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=G9WNtFw4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PpLMuy1m
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797289208; x=1828825208;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=thVWuILMrB7b9J7ckwUZKJNMNYCKMb97gxYfK7a4Gmw=;
-  b=G9WNtFw4diKAeImJ0I/cB/LU+KX8jDAUWZkIonagOUSbWsZ7kvLmZtJk
-   W6QJKyyqSJbESgspqzFUjGvpJU41+Zk2YEp7o3XVAE7WG0BESvRXVKWaB
-   BUYjUp6N7f8wsoOc3M3SulMihXQQQx5KGuztrjGUXuy0sNPpBKHO+GUTN
-   c4tbSvYs84EBevIqLHtWHMddha3xGcpGPetL9XetEPg8RjCd+fxdU7qQX
-   xKWIqYzsX8bwTjss3FxOSz0leUbxYj1TMC2jwKGv0rPy+OKUchoqT++ZB
-   ryMqFe6bFH5IBv8Qe6pzs87H+xm5kA0iKlABo3gbELC4tRCQrX2761z3P
-   w==;
-X-CSE-ConnectionGUID: YtmgMFeBTWaN7clYsQKeCg==
-X-CSE-MsgGUID: ozQI3oPEStmDmC34D1+17w==
-X-IronPort-AV: E=Sophos;i="6.29,101,1794873600"; 
-   d="scan'208";a="37021813"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 23:00:01 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:24034]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.58.158:2525] with esmtp (Farcaster)
- id cc28b404-be36-4867-8804-bf230f88db0f; Mon, 14 Dec 2026 23:00:00 +0000 (UTC)
-X-Farcaster-Flow-ID: cc28b404-be36-4867-8804-bf230f88db0f
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 14 Dec 2026 23:00:00 +0000
-Received: from dev-dsk-aarnahmd-2a-95203392.us-west-2.amazon.com
- (172.19.38.251) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 14 Dec 2026
- 23:00:00 +0000
-From: Aaron Ahmed <aarnahmd@amazon.com>
-To: <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-CC: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
-	<daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, "John
- Fastabend" <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>,
-	Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Maciej Fijalkowski
-	<maciej.fijalkowski@intel.com>, Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Lorenz Brun
-	<lorenz@monogon.tech>, <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<intel-wired-lan@lists.osuosl.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH net] xdp: make room for skb_shared_info in xdp_build_skb_from_zc()
-Date: Mon, 14 Dec 2026 22:59:59 +0000
-Message-ID: <20261214225959.31720-1-aarnahmd@amazon.com>
-X-Mailer: git-send-email 2.47.3
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797289571; x=1828825571;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Uq02kOquAOycfqIVscARqM081WFflsuSw0ASKz2tDkU=;
+  b=PpLMuy1mg3jCZN12N0T6te0sXkWPYyOGK1ucmcoV9xH6dIIwhZJaAei1
+   8jBJ0caZ99861YCL7V+52LkqSu3PNG7gW9YNp3xpUSUMLDoFF0JqV34RL
+   X0kU4fVZwXiWodDZVEguQK44oGa2QC/spI2TRE9+Ar6zj8UzSgk+oDjJY
+   BxoN6lQG0GRaLx6uxofMG2QHYDN4yWjDdM5/DMMT3StRscw/7xjT+nIXR
+   6ADZ6u6vdQzeHmrBmkvm3cTiVeh3BtuMtyhy0CLvM5G+D96EJIYUZlv4m
+   00H1YjnBaacnv7fKPqBYwbAsA1VLoZwXJ8M0uWUMZZkgbP6+L23P0kEOf
+   g==;
+X-CSE-ConnectionGUID: 8CXbESA4Q3m4wwb5Wu7B1A==
+X-CSE-MsgGUID: 4NBQGEAvT72iF/amKr8AQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6185880"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6185880"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:06:10 -0800
+X-CSE-ConnectionGUID: /IfmPWUUQLqhhj2VlOXisg==
+X-CSE-MsgGUID: s6M4mEhKSv+iP6/20WhLrg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16988930"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa009.fm.intel.com with ESMTP; 14 Dec 2026 15:06:08 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdF7M-00000000Hup-3fcj;
+	Mon, 14 Dec 2026 23:06:04 +0000
+Date: Tue, 15 Dec 2026 07:05:24 +0800
+From: kernel test robot <lkp@intel.com>
+To: carina.deaconu@ens-lyon.fr, netdev@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	thomas.begin@ens-lyon.fr, jhs@mojatatu.com, jiri@resnulli.us,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Subject: Re: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow
+ to drop from, if multiple are equal
+Message-ID: <20261215070049.GGMUTIC4-lkp@intel.com>
+References: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,83 +85,117 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
 
-napi_build_skb() puts struct skb_shared_info at the tail of the buffer,
-but xdp_build_skb_from_zc() sizes the buffer with xdp->frame_sz, which
-only describes the XSk chunk and leaves no room for it. With a large
-enough packet the copy overwrites the shared info with packet data.
+Hi,
 
-This was hit on an Intel E810 (ice) with AF_XDP zero-copy, 2048 byte UMEM
-chunks and MTU 1500, with the XDP program passing full-size TCP frames to
-the stack:
+kernel test robot noticed the following build warnings:
 
-Oops: general protection fault, probably for non-canonical address 0x36316e6f6d6d6f43: 0000 [#1] SMP NOPTI
-RIP: 0010:skb_release_data+0x7d/0x120
-Call Trace:
- <IRQ>
- sk_skb_reason_drop+0x4c/0x120
- ip_local_deliver_finish+0xdf/0x100
- ip_sublist_rcv_finish+0x80/0x90
- ip_sublist_rcv+0x19c/0x230
- ip_list_rcv+0x122/0x150
- __netif_receive_skb_list_core+0x295/0x2c0
- netif_receive_skb_list_internal+0x1c2/0x300
- ? ice_clean_rx_irq_zc+0x528/0x760 [ice]
- napi_complete_done+0x79/0x190
- ice_napi_poll+0xf7/0x290 [ice]
- __napi_poll+0x2a/0x1e0
- net_rx_action+0x131/0x2f0
+[auto build test WARNING on net-next/main]
 
-Make sure the headroom, the copy and the shared info all fit, growing
-the buffer if needed.
+url:    https://github.com/intel-lab-lkp/linux/commits/carina-deaconu-ens-lyon-fr/net-sched-fq_codel-choose-random-fat-flow-to-drop-from-if-multiple-are-equal/20261211-191054
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261211181054.3255-1-carina.deaconu%40ens-lyon.fr
+patch subject: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow to drop from, if multiple are equal
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215070049.GGMUTIC4-lkp@intel.com/reproduce)
 
-Fixes: 560d958c6c68 ("xsk: add generic XSk &xdp_buff -> skb conversion")
-Reported-by: Lorenz Brun <lorenz@monogon.tech>
-Closes: https://lore.kernel.org/all/20260512152658.2818805-1-lorenz@monogon.tech/
-Cc: stable@vger.kernel.org
-Signed-off-by: Aaron Ahmed <aarnahmd@amazon.com>
----
-Tested on an Intel E810 with the ice driver, AF_XDP zero-copy, 2048 byte UMEM
-chunks and MTU 1500: panics without this change, runs without a panic with it.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215070049.GGMUTIC4-lkp@intel.com/
 
-"xsk: respect tailroom for ZC setups" (1ee1605138fc) is already present and
-does not cover this case, as it only reserves tailroom for multi-buffer pools.
+All warnings (new ones prefixed by >>):
 
- net/core/xdp.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+>> net/sched/sch_fq_codel.c:169:23: warning: variable 'drop_idx' is used uninitialized whenever 'for' loop exits because its condition is false [-Wsometimes-uninitialized]
+     169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
+         |                                     ^~~~~~~~~~~~~~~~
+   net/sched/sch_fq_codel.c:183:19: note: uninitialized use occurs here
+     183 |         flow = &q->flows[drop_idx];
+         |                          ^~~~~~~~
+   net/sched/sch_fq_codel.c:169:23: note: remove the condition if it is always true
+     169 |                 for (i = first_idx; i < q->flows_cnt; i++) {
+         |                                     ^~~~~~~~~~~~~~~~
+   net/sched/sch_fq_codel.c:145:29: note: initialize the variable 'drop_idx' to silence this warning
+     145 |         unsigned int pick, drop_idx, i, threshold, len;
+         |                                    ^
+         |                                     = 0
+   1 warning generated.
 
-diff --git a/net/core/xdp.c b/net/core/xdp.c
-index 1d679e8fd..dc421a61d 100644
---- a/net/core/xdp.c
-+++ b/net/core/xdp.c
-@@ -740,15 +740,22 @@ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
- {
- 	const struct xdp_rxq_info *rxq = xdp->rxq;
- 	u32 len = xdp->data_end - xdp->data_meta;
--	u32 truesize = xdp->frame_sz;
- 	struct sk_buff *skb = NULL;
- 	struct page_pool *pp;
-+	u32 truesize;
- 	int metalen;
- 	void *data;
- 
- 	if (!IS_ENABLED(CONFIG_PAGE_POOL))
- 		return NULL;
- 
-+	/* frame_sz leaves no room for skb_shared_info, make sure it fits */
-+	truesize = max_t(u32, xdp->frame_sz,
-+			 SKB_HEAD_ALIGN(xdp->data_meta - xdp->data_hard_start +
-+					LARGEST_ALIGN(len)));
-+	if (unlikely(truesize > PAGE_SIZE))
-+		return NULL;
-+
- 	local_lock_nested_bh(&system_page_pool.bh_lock);
- 	pp = this_cpu_read(system_page_pool.pool);
- 	data = page_pool_dev_alloc_va(pp, &truesize);
+
+vim +169 net/sched/sch_fq_codel.c
+
+   137	
+   138	static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
+   139					  struct sk_buff **to_free)
+   140	{
+   141		struct fq_codel_sched_data *q = qdisc_priv(sch);
+   142		struct sk_buff *skb;
+   143		struct fq_codel_flow *flow;
+   144		unsigned int maxbacklog = 0, first_idx = 0, ties = 0, pos = 0;
+   145		unsigned int pick, drop_idx, i, threshold, len;
+   146		unsigned int mem = 0;
+   147	
+   148		/* Queue is full! Find the fat flow and drop packet(s) from it.
+   149		 * This might sound expensive, but with 1024 flows, we scan
+   150		 * 4KB of memory, and we dont need to handle a complex tree
+   151		 * in fast path (packet queue/enqueue) with many cache misses.
+   152		 * In stress mode, we'll try to drop 64 packets from the flow,
+   153		 * amortizing this linear lookup to one cache line per drop.
+   154		 */
+   155		for (i = 0; i < q->flows_cnt; i++) {
+   156			if (q->backlogs[i] > maxbacklog) {
+   157				maxbacklog = q->backlogs[i];
+   158				first_idx = i;
+   159				ties = 1;
+   160			} else if (maxbacklog > 0 && q->backlogs[i] == maxbacklog) {
+   161				ties++;
+   162			}
+   163		}
+   164	
+   165		if (ties <= 1) {
+   166			drop_idx = first_idx;
+   167		} else {
+   168			pick = get_random_u32_below(ties);
+ > 169			for (i = first_idx; i < q->flows_cnt; i++) {
+   170				if (q->backlogs[i] == maxbacklog) {
+   171					if (pos == pick) {
+   172						drop_idx = i;
+   173						break;
+   174					}
+   175					pos++;
+   176				}
+   177			}
+   178		}
+   179	
+   180		/* Our goal is to drop half of this fat flow backlog */
+   181		threshold = maxbacklog >> 1;
+   182	
+   183		flow = &q->flows[drop_idx];
+   184		len = 0;
+   185		i = 0;
+   186		do {
+   187			skb = dequeue_head(flow);
+   188			len += qdisc_pkt_len(skb);
+   189			mem += get_codel_cb(skb)->mem_usage;
+   190			tcf_set_qdisc_drop_reason(skb, QDISC_DROP_OVERLIMIT);
+   191			__qdisc_drop(skb, to_free);
+   192		} while (++i < max_packets && len < threshold);
+   193	
+   194		/* Tell codel to increase its signal strength also */
+   195		WRITE_ONCE(flow->cvars.count, flow->cvars.count + i);
+   196		WRITE_ONCE(q->backlogs[drop_idx], q->backlogs[drop_idx] - len);
+   197		q->memory_usage -= mem;
+   198		__qdisc_qstats_drop(sch, i);
+   199		qstats_backlog_sub(sch, len);
+   200		WRITE_ONCE(sch->q.qlen, sch->q.qlen - i);
+   201		return drop_idx;
+   202	}
+   203	
+
 -- 
-2.50.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
