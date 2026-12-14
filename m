@@ -1,49 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258606;
-	b=DZPLip8relCePctE6s78UQDJzGfubc32IQv+/EQ3wVqd1az6KNwiGkwm5CuX/17BOsKD
-	 +K9+RzIuS2dCE4peNeEaOlV7kYMyl/Jj8O2ZAxD6BNTX0/AX2Veoq3NW9hEbMJH3xoXvV
-	 brEI82swp0fhGQPCcyEwMkXGV/fhxEPNXGNFXFOnNghVE+aWKHDc37K0XqnmjjqcA2zjd
-	 1D2lODbM0F1YMx8fnKJr/+542bx5cDXsqeUqsbcem/78ZsmVtl6cyDJ6uPviYr+rvB2sY
-	 quDrOjkJPb7KQ4A2QZoxpmPsGvddGlun5liMpcaC5McYpLlrvUrDXvS0gFEHcG22FkA==
+	t=1797258656;
+	b=m+NJEv0DlTRiPnKsXmewqQouPgpWDEeCQ/wdj/lfXar6kPJq+0lgCQ3DOKkHBeVLP2ZO
+	 i4u2uRaNcdYP47/6SlrOG0S0nU8aTjZWSmWGSL/tUcxpQBShDuhAk+rv3emEk6O4jLs/p
+	 L4SqFRM97dNVcDFucFsLMB8ed1BgG/86lrEz2/9uOBpipRwueyeqpHQSV4KCkX6RkdeO+
+	 x2XTpBy988eqMH/lCTIIW1M6uHEblg/Spzbbwr/CEL7ahj48jfU+wmO36j+adARW+ktq2
+	 nTRniB5csKvhpPshSV+L+bgOfN/9dYnhkrVU1oX7JiCc/wZOpq16gcXYZoB46UGlbyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=WoMcxHxdRYuWK81N2gaGIewegkGsLCLXE3e1dlxuzcs=;
-	b=fIkO8FFFhrhD7KJ1yYWyAVJxjDkB7sEUdw0PRkMXyiT07rcJRt9q8TBFg8ibPzAbEYmv
-	 n7/y3lBLucBHig6CbIJOwiNuQoE9Yv2nVbEK/2RXki2HtbkK+9saobw7ybtlBpIBq8Qc4
-	 Ssv7KMtc+CstoxTz+TcOfQbHQdZGR00IaHy/MXsxr1O9zgX0NrugTYn/MvB7ge859DxFt
-	 LhUyXYLNUHADI/4rIKOApyzdf37s0ZQ3VNcWL6gaFPcjzGBXoJcd6KM415zCWsNBuhxvC
-	 5mmGB4eWsz7AyB+yMBuBVBc8YPJJ3c2QVnxn0L//igUir2x5NNQ3ZccAGCwK9zmnIcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258656;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iVkRzve9neMX9z5Ix2GhLb54AxP4Zuz37Gn+Okt0ypA=;
+	b=rDCDUxRkYZ/HTaNHmO8Cf/kw+QredQLcWEITEt+zOgwBH4I1dzVWSNyR48CJqr43MPtL
+	 7xKh+7/zC46f2rgAELr/7UHJYVvuQl0pHtogdjOokCYXE3aITo4E2DVT3jPSqfoAplmfg
+	 VnzirusaEukLGlOE8FOByyWY/gw5ZcneRAx/nGYmUd0mAl+cm2CSpdiwkmaGPLCKsq9RS
+	 bi/1nkth9nRX/N9hc6FuP3c7btu0HWuhgd8OiZZEiWBTceTB3S81lg9QNoKmwA2TFDgcC
+	 oK8Fh9371T/YVNvLOMThZgJpAmyAVxXK91Dy0AtgXS4n0h1GzHcr1lVI5t7thbyfocw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NO8TVBN7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1lZcCX4F;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F27E606A32E;
-	Mon, 14 Dec 2026 14:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F41606A31D;
+	Mon, 14 Dec 2026 14:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97F41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NO8TVBN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34CF1F0156D;
-	Mon, 14 Dec 2026 14:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258606;
-	bh=WoMcxHxdRYuWK81N2gaGIewegkGsLCLXE3e1dlxuzcs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NO8TVBN7iXMVsZ4FCxPQQ01oSccMid81cP1JPqpth2mEI0t3O1fJTMkFgCDXIt4IV
-	 Q13zGHgQzPxeKQfJ78yH0FLhXOtLMvQtkRW7kQpRccOGvHEHJYcCD2xUBpZrkSel9W
-	 w6A6avAcTcoo3+RCDqxoO95IvXIwogVz5NjZJzWvzgP1+jx00po+ZuJc5YE6rsC/wO
-	 FMDWNbK+FNvI+sdkQ5cQENa28Iuxk6drOv9+KZSXlVek4d4Ef+Rl+GW17KdLiz6x0b
-	 G3Mg1ZfAnCjkDihAXxst/t2bBG7jyBePYGf23zDQaNJ0ud8JRVgC4GVWq4dNrUAuQb
-	 2jSmQcRTCEKzQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BED3808236;
-	Mon, 14 Dec 2026 14:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1lZcCX4F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797258655; x=1828794655;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=s/mRwham3rltPah/6p72DHURqEeoOMc638BJfrt8wuA=;
+  b=1lZcCX4FO/NTB4jVx/mJ9nRiTOlAXnK2FRZmbOpP4zqqADXtISU8YNpC
+   XGHy3ix08PT0ahroXMMcaT+dS/rIPLeFgyjnCLCITMGe3GGZq9qeNZPW7
+   zir0KYDXEAqTStbcNHJYLMN1XH39TOUOXVSFweGhXRutaz96fKGhXgoQz
+   bizqZlYKWubYT6Bb9HBcmbKp6sXqFhfNnFwdn4HFaDKhHgLrP/dpPRdA3
+   aDdyWQOSztKQS8+f9FAYEPTj2yTkNn8JHcrTFy9x7BEmnuoSL1PONAanW
+   cZYzBnY1E5LJusMTaCHFwn2LwAlKwAGez3uWjM4F329337X/XZgBQfjk0
+   Q==;
+X-CSE-ConnectionGUID: 7vm9hkwkSDe7/PAQ35fYQw==
+X-CSE-MsgGUID: Q+rYN3x5Q6a+6uS0C1psBQ==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="299296896"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 07:30:54 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 07:30:53 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 07:30:51 -0700
+Date: Mon, 14 Dec 2026 15:30:50 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Alex Guo <alexguo1023@gmail.com>
+CC: "Chester A. Unal" <chester.a.unal@arinc9.com>, Daniel Golle
+	<daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
+	<olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH net] net: dsa: mt7530: skip multicast entries in
+ mt7530_port_fdb_dump()
+Message-ID: <20261214143050.fwl6wsrf3ervxxdk@DEN-DL-M70577.microsemi.net>
+References: <179665763555.1182088.8020433850367911296@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,45 +85,27 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] xsk: Annotate the lockless accesses of
- cached_need_wakeup
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179725860466.2952054.1209496540675821459.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 14:30:04 +0000
-References: <20261209062415.1395606-1-bjorn@kernel.org>
-In-Reply-To: <20261209062415.1395606-1-bjorn@kernel.org>
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- sdf@fomichev.me, horms@kernel.org, jonathan.lemon@gmail.com,
- kerneljasonxing@gmail.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <179665763555.1182088.8020433850367911296@gmail.com>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Wed,  9 Dec 2026 07:24:14 +0100 you wrote:
-> Drivers set and clear the need_wakeup flags of a buffer pool from
-> their NAPI, while sendmsg, recvmsg and poll read them without a lock.
-> Currently, the RX and TX flags share one byte, and all accesses are
-> plain. RX and TX may run in different NAPIs, as on igb with separate
-> RX and TX vectors. Then the helpers of one direction read the byte
-> while the other changes it, and two updates at once could lose one.
+> mt7530_port_fdb_dump() walks the whole ARL table and reports every
+> entry whose port map contains the port. Since MDB support was added,
+> mt7530_port_mdb_add() installs multicast groups as static entries in
+> the same ARL table, so these groups are also reported through the
+> unicast FDB dump.
 > 
-> [...]
+> This happens whenever a multicast group is offloaded to a port, e.g.
+> with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
+> snooping: the group address then shows up in "bridge fdb show" as a
+> static FDB entry of that port.
+> 
+> Skip multicast addresses in the dump, as done for b53 in commit
+> d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
+> 
+> Fixes: 5a30833b9a16 ("net: dsa: mt7530: support MDB and bridge flag operations")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 
-Here is the summary with links:
-  - [net,v2] xsk: Annotate the lockless accesses of cached_need_wakeup
-    https://git.kernel.org/netdev/net/c/548a0565220f
+LGTM.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
