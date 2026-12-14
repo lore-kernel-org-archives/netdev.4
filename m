@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239273;
-	b=w396LWaSRTwBM496Q26It0kgdlNr1XrupNM9fidonErSbney7J9q8yYd5/hledzbnTmB
-	 fuNLBoCaFoVIXp0kxsNmXP1sE4P1+2DafWxO116u+DttB6RDaP3dIWgU3t9Qlrlm3hoC2
-	 kohAGx745Joi/9rzAxFI40mU3el7WZ2lH5ehiTvtK9UwEdzmLmQHmKtxs2/4APKhqpKSL
-	 SE2rqR4bnSMw3FIH9Z04jNR+fV8diYiXN4yNkWus6T10BWE9P7X0UOQrX/x/gLK/6qXYU
-	 98N13fj5cSAS9hen4BnlnmrfbxV3DvHPYek6QK1zejtT5rA4pDiP/G6uCqyXKL5wnLw==
+	b=iSS1W5aiYblHuyG7IiTeTioAtIcoFWOl5krEUSHLOAw1o5WRUQqkSqaIFHmKvCrGASXz
+	 TofEoR/lYgChjvBiAv4escXELEPTRcz6n/3MK5Z7BVw6S5Xh3qY/dEJ3TWvy/cLVoKrM6
+	 DcCTgiBzsBhVU7QwfstkquH6Dz4ZFrubUjwEkfQd1j46XM/DH6hHLaOrgVJnaaaw716lT
+	 pby0ou3emWRYyNmbM/blfgN8GizqMJqmswoE+KUguarRej0nB1kFlKaCx0k1Jjj76gy9j
+	 1Ix6017HuM9xU66kGqz1ypzQyTZ791ZfI2xsvY2UFKSiY2/F1oyO/soK64J6ATaTHLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B5g0BHsu6xLTnZ9lgxk0z0lcGuqZcboe8Dkk24QorI4=;
-	b=TPoJUyh3B0q90EOblkYLfP836sAz6BaQ4nyou/LNgwSlViFEtLI3DJpMTZkgGZUT8Tim
-	 J15b+U4x0a2bRInnHe+ZM+OUGhuH+DbfIwNr5pn4Tml2SGDKHlE0PwDqSd23eoQevqByp
-	 d1TmwYs5eB8GtspbtGrWd85N++hUkuC95ulEVg/8raVNg1hP1uRHs05JxX4e5t1Ex3COA
-	 y6zFd9FU2nw7XokxgycJweHx1pl5mwZs/OlYRHNLbRrZSDoAhSCR96quoKgG6d3Zto3Cg
-	 8goLTN90O4kml7a42TWHBCNm5r8rL4ocx2e9WmaDNBluM6z7I8VXTFuwpQkL2BphZ+g==
+	bh=Xo1mmalmdaDMUWFCDuXpKJuJx+wcffMJq+yypsimS2Q=;
+	b=c0Q6dqIeZ0MvruFZ2da2nGzg6u7G62+HkkGX0SG7K7jkzy8GesFkW1ll+Ei0YGdX9f9H
+	 W9m31MUdGdO5DCP1tI4O3tqBb1QLKKYwMp0+GibjOlfd4yLyRH3j+F+OZMjW/lAAKqbB3
+	 Q+Q8fPGaggDjrwwYEJVINfaVdwivh3UWZQz8MvOHcbg3nm6454VgngeG7YkQyYu3WIkSx
+	 f6h9fik0jNBEd/OTC3XTsnex1ceNDe19raKIcs2HBKnsk1apfq/XSvoDm7fOcYm09DLgk
+	 IkQmAEVrGJIK07fNT5NO2bGA+rtcG19psMj8Kt8sVzPhGpNv4kBOolvR9usGcG+aw3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGlmTIb1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVsm+t9v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0133560A2629;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19F860A3832;
 	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGlmTIb1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CCE1F0156E;
-	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVsm+t9v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A7C1F01809;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239272;
-	bh=B5g0BHsu6xLTnZ9lgxk0z0lcGuqZcboe8Dkk24QorI4=;
+	s=k20260515; t=1797239273;
+	bh=Xo1mmalmdaDMUWFCDuXpKJuJx+wcffMJq+yypsimS2Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LGlmTIb1V90A8qGr2/emiJfXxOL1BCGn+mmlvfkwfR47G3+Gudy5HZw262HIJein1
-	 Pdq9n6TfenD/fGyp8FuOBky4rOm99ST/m9f42C+I7WHwxU0y6oWYS1GzRj4Dln+wry
-	 G/rL7mjFws/oTBky64HShr0KguJc+uQQ9flq9S14epwk9AYRzvchk7uGlNYlGr93SB
-	 F52dMb6+S8kn6k/jJj8b6tT5ROwYqhCk5t1Kwn9l63Loqff6l8P558YdnHfR3l/bLE
-	 CdfOI2wltxIFvchMH0iw3bcGrJ/Ish6sAB7PWb5ZNLdVMEpfAL9sFPENc1Xc/6wKla
-	 5N469QNt4zCHQ==
+	b=HVsm+t9vMGW45KeUgzhajXdrOVXQvZpSbqzN47E0V84ujUzb6nDC6cRiyYRsFsPoY
+	 ka7Y5JNIOPRXnvYKIyXx0InMFd/i+m0HlrYqqbb41kyOAuzXObaD8vdeT6lyjXezSv
+	 Tm+5jqVUtz1aoXjfPk58e49tj9sO0rz5Es2WQ7jNCcZI73ObN5jHZbPX0uVO1RSdXg
+	 yPLapxnU1oGBI93nR2C+w5tVblC38ZQneqpy3uP8J+6/pkthLO8+CsqfQVvSZiId1O
+	 ua+tKhUf48PkX9eDb809fypdJE/qhzxZGx0HTJa5b0nPANssC+N8A8odI83IhLr96Y
+	 s7X8jdXYPSasg==
 Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: netdev@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org, 
-	"David S . Miller" <davem@davemloft.net>, stable@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	linux-kernel@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: Re: [PATCH net] ice: add the NAPI instances before registering the
- netdev
-Message-ID: <20261214-neon-yak-of-diversity-2d0bee@quoll>
-References: <20261214082849.2496810-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Jacob Keller <jacob.e.keller@intel.com>, 
+	"David S. Miller" <davem@davemloft.net>, Kory Maincent <kory.maincent@bootlin.com>, 
+	Raghu Vatsavayi <rvatsavayi@caviumnetworks.com>, Yuho Choi <dbgh9129@gmail.com>, 
+	Satanand Burla <satananda.burla@caviumnetworks.com>, Eric Dumazet <edumazet@kernel.org>, 
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, Zilin Guan <zilin@seu.edu.cn>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, Robert Richter <Robert.Richter@caviumnetworks.com>, 
+	Paolo Abeni <pabeni@redhat.com>, linux-kernel@vger.kernel.org, 
+	Felix Manlunas <felix.manlunas@caviumnetworks.com>
+Subject: Re: [PATCH net] liquidio: kill droq tasklet before freeing output
+ queues
+Message-ID: <20261214-heavenly-certain-orangutan-6ad7d1@quoll>
+References: <20261209214943.1107219-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,39 +66,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082849.2496810-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261209214943.1107219-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:28:49 +0800, Yuanfu Xie wrote:
-> ice_load() registers the netdev and only then calls ice_napi_add();
-> ice_sf_cfg_netdev() does the same for subfunction netdevs.  Once
-> register_netdev() returns, user space can open the device: ice_open()
-> then consumes q_vector->napi while napi->config, napi->dev and
-> NAPI_STATE_SCHED are still unset, which ends in a NULL dereference in
-> the XPS path, then in libeth, then in the napi_enable() BUG_ON.
+On Thu, 10 Dec 2026 05:49:29 +0800, Yuanfu Xie wrote:
+> octeon_destroy_resources() tears the device down in the wrong order.
+> On the OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE path it deletes each
+> output queue with octeon_delete_droq(), which memsets and vfrees
+> oct->droq[i], and it later unmaps the PCI BARs with
+> octeon_unmap_pci_barx(). The droq tasklet is only killed at the very
+> end of the function. Until then the tasklet is still enabled and can
+> be scheduled: liquidio_destroy_nic_device() re-enables it with
+> tasklet_enable(), and lio_wait_for_oq_pkts() calls tasklet_schedule()
+> while polling the queues.
 > 
-> Move ice_napi_add() ahead of register_netdev() in both paths;
-> free_netdev() on the failure paths releases the NAPIs again.
+> octeon_droq_bh() runs in softirq context and shares no lock with the
+> remove path. If it runs while octeon_destroy_resources() is between
+> octeon_delete_droq() and the final tasklet_kill(),
+> octeon_droq_process_packets() dereferences the freed droq, which ends
+> in a KASAN vmalloc-out-of-bounds report, a page fault on the vfreed
+> memory, and a kernel oops. The path is reached via
+> liquidio_remove() -> liquidio_destroy_nic_device() ->
+> octeon_destroy_resources().
 > 
-> Found by static analysis; compile-tested only (no runtime test on
-> hardware).
+> Found by a static analysis of remove() ordering in network drivers.
 > 
-> Fixes: 5b246e533d01 ("ice: split probe into smaller functions")
-> Fixes: 8f9b681adb44 ("ice: implement netdev for subfunction")
-> Cc: stable@vger.kernel.org
+>   BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets
+>   Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1
+>   Call Trace:
+>     octeon_droq_process_packets+0x2a/0x230
+>     octeon_droq_bh+0xab/0x1a0 [liquidio]
+>     tasklet_action_common+0x187/0x200
+>   BUG: unable to handle page fault for address: ffffc90000045078
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> Fix this by killing the droq tasklet at the top of the
+> OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE case, before the queues are
+> deleted. A queued or running tasklet is drained there, so it can no
+> longer touch freed queues or unmapped BARs. The tasklet_kill() at the
+> end of the function is kept for the other teardown cases. No other
+> behaviour changes.
+> 
+> Fixes: f21fb3ed364b ("Add support of Cavium Liquidio ethernet adapters")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Tested on Linux 7.4-rc6 (commit 292ac9b693fa) in QEMU on x86_64 with a
+> KASAN-enabled debug kernel. The liquidio modules were built out-of-tree
+> against that tree from the unmodified driver sources; the patched
+> modules for the negative control were built the same way with this
+> patch applied. QEMU has no model for this device, so a helper stub
+> module presents the emulated pci-testdev to the driver as a CN23XX PF
+> device (fake configuration space and CSR region, with
+> pci_enable_device()/pci_request_region() forced to succeed); the
+> driver's probe then fails at the interrupt request and its own
+> rollback path calls liquidio_remove(). To make the teardown race
+> observable, the stub re-kicks droq_tasklet on CPU 1 and widens the
+> window at the entry of octeon_droq_process_packets() by 2 s. Before
+> the patch, this PoC produced the KASAN vmalloc-out-of-bounds report
+> followed by an oops in 3 out of 3 runs; the excerpt below is from one
+> of them. With the patched modules, the same PoC drained the tasklet at
+> the new tasklet_kill() and reached a clean power-down with no such
+> report. The probe and remove path otherwise completes normally in the
+> negative control, the patched modules build against 7.4-rc6, and
+> scripts/checkpatch.pl --strict reports no errors or warnings.
 > 
-> Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
-> W=1, before and after the change: no new compile warnings; the modpost
-> unresolved-symbol warnings from the missing LIBETH/LIBIE/PACKING/PLDMFW/
-> DPLL libraries are identical before and after.  The patch applies cleanly
-> to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.  No runtime
-> test was possible.
+> A reproducer is available privately on request.
 > 
->  drivers/net/ethernet/intel/ice/ice_main.c   | 4 ++--
->  drivers/net/ethernet/intel/ice/ice_sf_eth.c | 4 ++--
->  2 files changed, 4 insertions(+), 4 deletions(-)
+> [   13.181000] BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
+> [   13.181016] Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1/26
+> 	...
+> [   13.181029] Call Trace:
+> [   13.181077]  octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
+> [   13.181103]  octeon_droq_bh+0xab/0x1a0 [liquidio]
+> [   13.181109]  tasklet_action_common+0x187/0x200
+> [   13.181125]  run_ksoftirqd+0x33/0x60
+> [   13.181137]  kthread+0x1dc/0x220
+> 	...
+> [   13.181192] BUG: unable to handle page fault for address: ffffc90000045078
+> [   13.195067] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> ---
+>  drivers/net/ethernet/cavium/liquidio/lio_main.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 You sent multiple independent patches, to multiple independent
