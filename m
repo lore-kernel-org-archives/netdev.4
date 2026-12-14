@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216734;
-	b=Wy1RWeUtDkNMbicdI+t6jxv3Jge1m0Ur8ZWRn/57HsfQyewF9CWzzrzkFCYTRBxXHu+2
-	 yUA1T/wIpfilOd/fT4n2Jeuna+kzJzhaev1h9vqqD18lP6oDUpakhvQx0cQUsN3vHWiQJ
-	 gW3+HJlOmy01elvzXlUpAqcWvKtEEQ5BsYR/P5Cvl7dTX/U/qifGJvpzqxdRmwrwonOgH
-	 OExdWKF+CwYdQ77OJI6GmKfXKEONeTVC64CbXLmD2GleNq9khJFk45SkY5slB3+rKkU7a
-	 TRAlCcVHXY75kjLx072+dSt/AiPb3uqJUBXlXK4oMH7VMmZ9GeV2DzMB8nUQVhbho/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216734;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=HH9IcpwSRPf9wLfwa4MBjfD2z0MAc1sb8ziCqhMv9YA=;
-	b=36wpD5grChBLPjNo/coOhXSEIn/KH/yN/68QKnFyMjd9lgBgvk7tMpWqaWR/Owd9N0vw
-	 IUYEK7l25az39oBeqUqVFaUPRL/YM04J/tUkpJvLflsLvps4WWZWFEyN7wcvtw+uXoXMx
-	 YWUuUhOdC1Q9+aJbzABmEFYG4XWW16gL380b+93o8LuAPcXVbHFiCYgfDcmgAZO31ucu1
-	 h9mVw7fuarZ7PIEvcBz8Ai3HDutzJjzANZwh9UxxfvuTZN6DB/ESMHVHQmEed3g5iv7r2
-	 yOkK1AqCol3pC2VcHsJ6n+WNSBZek3N50uaSC6XX2jhkh5znHaSemcnIX6n3McKIa4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b="oScoAeD/";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797217622;
+	b=KtD8C1bABgJO3cHrmfry8QOoriyvHcZGsgPX0l9Wla7x4m+Lg2c0k3CrKXinFeOsQpbf
+	 g3JlyIcS3sKvKecTgbUx6QbrsbQqzHgoL6HGi3pFx9wcN/ogZIjcQC3oiCa81Ru1mpOot
+	 lVFLP+BvjDGQbprmy8b2f/GrS4VNA0+LOgbpBp472QxSUS3WvkS7xpM1sZ/v2m0XgtM+e
+	 1pnQKA+ibmWbvWimVsEPJL1Gx5Kv4rL9h9RLCV2bCzdzRsJKgdmXfTAI25M3RNjpEUPQP
+	 82K/sxcuvvPAV8I07A+bzOab+rlZzPbxqtSIoBQnQfH7yzp3GfEYYj6L4P2tr/hcX9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217622;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=k5xc1yALJREvqprzviOgigTfm3BNqCm9xqw1mRtRylQ=;
+	b=UbHn0sJcoLr1NqLuznigy/pDpw6IHUKl8uIZPONjNXn+x/XxxAnMI646C3IVf80/g/D5
+	 JPOMyLv/mDB8dDB4RJY+k3uGVl2tNlUG2SSwYAYaPglfYwuOlxaKA/Dkf575ObyS7W0p4
+	 3QxRNlIoVa2z/dSHfuC9qP90CFvL/Ywwl687yXZ8ohruMVFqXW6+B8iffXe4bgf8/G1dK
+	 cfJr3+OCV4Iodt+0PMfiJSsWTx1nBLfyhCUvx2KDUNDhpAdw9KeQdrE02biJ+nV13KkU0
+	 4V3EljK9CRatB4FS01QwbfRfCQglkUmLxD1AE5IJkmhhIkl3GzhtdmOjYzZYBURC83w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J+IcUr7i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7D4606A31D;
-	Mon, 14 Dec 2026 02:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A7D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FF3606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74FF3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=oScoAeD/
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE2oRkQ52729961, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1797216628;
-	bh=HH9IcpwSRPf9wLfwa4MBjfD2z0MAc1sb8ziCqhMv9YA=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=oScoAeD/6pBNZZNKUE1lvFWCGRAd+7JC+RWPPfJwI14NrfI7mR+wA40/A/9Vg92EE
-	 O1xDclDpTOi62o4CnAm2ck/xN1+wZ3hpBVwZFibUPfQz76OSI49/g1YQElHF80mRX3
-	 j8D7DAE/bkLuCbTj+4EWAfnfzHevDpDSXFLNqG7XUnzwqTu78Bd+hT8UFN4cQn3W6j
-	 H2UjmonoSe0wQ1h2C+hFsC3xRyE6uHdbLy3UvHDZeE+rTbpEK87TMulA20MQgbhPXk
-	 64xFCbRudRu6yVtWu1zjYCmk4ysP8KKPb5IhD+aSYCwl6D6a30CS8Bmdr8B/ezRVAH
-	 S35iAfUsJ8a4w==
-Received: from RS-EX-MBS2.realsil.com.cn ([172.29.17.102])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE2oRkQ52729961
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 14 Dec 2026 10:50:28 +0800
-Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
- RS-EX-MBS2.realsil.com.cn (172.29.17.102) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 10:50:27 +0800
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
- RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.058; Mon,
- 14 Dec 2026 10:50:27 +0800
-From: Javen <javen_xu@realsil.com.cn>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
-	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
-	<edumazet@google.com>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>, "vladimir.oltean@nxp.com"
-	<vladimir.oltean@nxp.com>
-Subject: RE: [PATCH net-next v7 1/4] net: ethtool: tsconfig: allow selecting a
- provider
-Thread-Topic: [PATCH net-next v7 1/4] net: ethtool: tsconfig: allow selecting
- a provider
-Thread-Index: AQHdhvXSpvDr7U0C10mrwFd0eMdlHrdYriEAgAMtcSA=
-Date: Mon, 14 Dec 2026 02:50:27 +0000
-Message-ID: <0b8d0372769b4901acdd66ed4d97ffcc@realsil.com.cn>
-References: <20261208092343.778-2-javen_xu@realsil.com.cn>
- <179707025875.3148.7534191208381283419@kernel.org>
-In-Reply-To: <179707025875.3148.7534191208381283419@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J+IcUr7i
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1697301b3a.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 19:07:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797217621; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WHaUrzxpkHkS7D0Ew7dx0c2W1U0Xs1XqFfMpTP4/3ed3FFumDW9cCok136lvHZhzUd
+         ZYLkgsFJS8PZUYGh31OpddYybWKCD8Ma8f1yzBpB+Zd1gM72ncZ48trE5ttd0XZGe/hc
+         0yiWkHSxtosdRqgmnq9STqexPPc723nT74aGRTUpz0r+0t2m3hekUNNSO4IXJ8GN1zsj
+         4VUu1nfMGHiBS45iPPPOsFUUv3sK3qqYdSEgZWkiTM61GcNzd8yT98vFjQCOxwGyv1bw
+         T+PjbA0FxVlC8xST1jsedXCjEwCuf3+0d5lDxOGn2QcCM/rPOs50LBAcDoWoIDb+QcdM
+         t0lw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=k5xc1yALJREvqprzviOgigTfm3BNqCm9xqw1mRtRylQ=;
+        fh=lLkZ6oqVAJmN0UEAi4wqR297WrE0vtTE1zRhTltY9cs=;
+        b=lTrR6Phv0RkFk8uo7PWaBRasiVR0s5hjvg/7it+O73WGXhyD4sxCaLAKI9n4pR+uvi
+         1aFfCgT+HkwmHSstDUoCV8CC0rotaLZVOW0iiX7jzNA1Kin9c5sT6MhQOF2nXN/0SltK
+         VeonpR71fRFsCg9suqcRVGaEv7CkX9COVZObwwuUG6bPKp7xtvPGYuJ4G8dsjhC54URu
+         P/9QlKzTWvI3RCDHlItLSOSY7jTjtTPvKGutxOXlRg8RJEBHA+frEoi2Tsv5W6AtLn3Z
+         AH8W2g9WL1+qT9mlZpjZYMay2C0xuRZrCGuuIH0W7ZoRYHolVCv+6O59i19RqmYorsOA
+         4bUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797217621; x=1797822421; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=k5xc1yALJREvqprzviOgigTfm3BNqCm9xqw1mRtRylQ=;
+        b=J+IcUr7i9ybIZ9f/JmAkyfgfD5aS3xBIZPe2MkPkHcj08R5fsluCFZ81lzfZB6WD5X
+         KCOIP0uxyUINGAUYxbpMhL7yHY5DM6RcBWd5HrztWhWjn4tKGjAhKNVp6hBmCptUA7XQ
+         EAc0oxwCLaXaWFxvJIgKHGFEShmliyJss6imELmMphtmIMNVYP8Ofqa89u79Cdz210JL
+         kKnh/VqZwLuYOnld28o17qaiHVqRTfZ5HAL3gnV3ZLFOzV61ubX5B/xfc4WNcYKEOlsT
+         HiDF09Xs7I8tN7bgn9lJ0YEcXJdSiOsfov6pZQ3gMK59KaLNUFKXH33OTpRPkoJlmUH9
+         +dig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797217621; x=1797822421;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k5xc1yALJREvqprzviOgigTfm3BNqCm9xqw1mRtRylQ=;
+        b=GL6BVS8IhWcM2Vg0jlYs9gulGiTioofIHF4ODXoN9hcDO3U2BCIeQ8CCkCFpwADf6E
+         NwYFYtkYrC4larb2sbAMcPlsLt/8nFfTok9seywqB/2RnL6ZRCEScBiCq5aNBp/aISOf
+         flcsTCSA9Lp5HjXH3coJClv3A2xdo3nqhBCfwM51LnCl+jMXsDtE112DdouFrn1qKZ3r
+         r6sVb+9aKufO8Q/HPjSF3a2TEyQjnzzP3CxtSQnN9cZOEbEKn6xtZQzINQnGlKpBOp5F
+         wUXsT+OKacSuEnc66DIBVv4bfjwW7Je5nhENwq5+is2H8XAHP2aQYzX3aUmsKyusAy0o
+         hODg==
+X-Forwarded-Encrypted: i=1; AL+hErG6/JIiFASFLMCB/wL9aPOH2CtGjEX0sQjYSPxm2CzNUC5QCaxNK+5onaqqQHmNXgctQyeG/u8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq6L6jwow7MixwuKtQywkxPqWq1hox0RMtQt9k8tVOUom5yKb0
+	3ZWSLET4Y2dVjeMUw6WiufaIax5FLk091ME9487izLZAQFYTljxTbaQBMurA+9/Xmbeb+dVCi+b
+	Lnf3RU4p669ma50FJg7bhQ6uV5bGWMlw=
+X-Gm-Gg: AZFdTZcQOGSGMHg+6bafQ25XlaT+Oa2WkCR+o7y4+vGXpc/V/Lv6pb+/M8pEScSyk3U
+	9qajtCmUtWaWHATCRMwhs/Brv9DuAFtjXrti4MdFg25mZqVf13OMDuFRPXkHLW1sbc2FI1qNB2A
+	AbN4b/aWnSTCxa7sUqLOs1+ryTuijbX3nai4bKjRggYPndufLOb/xfdkuGKBR82pD87HB2d3xac
+	vkqGAY7Fi0ap8hOnm6tx0oi/jQI59atCM/7/fbKoi5veQuAqT0w5BhcQWGodRhF0/BKPkiKmGXh
+	OWLjJ4XSCcdXBXr8TXK72VIp8SbdtEfjgadbXy1VFlNSzv92sCZRefKoxd30TeaxnXAYmyaRPgH
+	Exs8/rAWz5WaNR+13v9mR3aA+9inct08UX1QeLBzUfHY0ZyoFFgxCFi0vtG2AyzGIORcXzWBVEO
+	0R3W5AXSu0xCE2Dylo7nVREgxAgYe2aQNQ397DpbEAD0l1KlBxEKAPqGk=
+X-Received: by 2002:a05:6a00:3013:b0:8dc:85d4:56b with SMTP id
+ d2e1a72fcca58-8e9eacb160emr3195347b3a.38.1797217620666; Sun, 13 Dec 2026
+ 19:07:00 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,158 +105,269 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261205144434.28458-2-kq5y@proton.me> <179683125243.3148.15522037471336125915@kernel.org>
+In-Reply-To: <179683125243.3148.15522037471336125915@kernel.org>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Sun, 13 Dec 2026 22:06:48 -0500
+X-Gm-Features: Aa3M54pyEOQHBwhJ6A0rs6WSw-uVeg_zW6rNsS-Nes-KXk0wpH6I7i6Lxjpuats
+Message-ID: <CADvbK_e4AwpT3hta2G97XXva9SyLV5rBJRo9ts2Ew_yc_2_Bxw@mail.gmail.com>
+Subject: Re: [PATCH net 2/2] sctp: admit remote error notifications like
+ received data
+To: netdev-bot+sashiko@kernel.org
+Cc: kq5y@proton.me, marcelo.leitner@gmail.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Pg0KPlRoYW5rIHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2aWV3IGZv
-dW5kIDIgcG90ZW50aWFsDQo+aXNzdWUocykgdG8gY29uc2lkZXIuDQo+DQo+Q3JpdGljYWw6IDAg
-wrcgSGlnaDogMCAoMSkgwrcgTWVkaXVtOiAyIMK3IExvdzogMA0KPg0KPklmIHlvdSBiZWxpZXZl
-IG5vbmUgb2YgdGhlIGlzc3VlcyBhcmUgbGVnaXRpbWF0ZSwgcGxlYXNlIHJlcGx5IHRvIGVhY2gg
-aXNzdWUgb2YNCj5NZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
-QUkgaXMgd3JvbmcuDQo+SWYgYW55IG9mIHRoZW0gYXJlIGxlZ2l0aW1hdGUgYW5kIHlvdSBwbGFu
-IHRvIHJlc3BpbiwgcGxlYXNlIGxldCBwYXRjaHdvcmsga25vdw0KPmJ5IGluY2x1ZGluZyAicHct
-Ym90OiBjciIgYXMgYSBzZXBhcmF0ZSBsaW5lIGF0IHRoZSBlbmQgb2YgeW91ciByZXBseSAob25l
-IHN1Y2gNCj5yZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+DQo+LSBbTWVkaXVtXSBBZnRl
-ciB0aGlzIHBhdGNoLCBhIFBIWSB0aW1lc3RhbXBlciBvbiBhIE1BQyB0aGF0IGNhbm5vdA0KPiAg
-dGltZXN0YW1wIHdvcmtzIG9ubHkgdGhyb3VnaCBhIGRldi0+aHdwcm92IHNlbGVjdGlvbiBtYWRl
-IG92ZXIgZXRodG9vbOKApg0KPi0gW01lZGl1bV0gZXRobmxfc2V0X3RzY29uZmlnKCkgZGVjaWRl
-cyBoYXNfaHd0cyBmcm9tIHdoZXRoZXIgdGhlDQo+ICBuZG9faHd0c3RhbXBfc2V0IHBvaW50ZXIg
-ZXhpc3RzLCBub3QgZnJvbSB3aGV0aGVyIHRoZSBNQUMgY2FuIGFjdHVhbGx54oCmDQo+DQo+UHJl
-LWV4aXN0aW5nIGlzc3VlczoNCj4tIFtIaWdoXSBUaGlzIHByb2JsZW0gd2Fzbid0IGludHJvZHVj
-ZWQgYnkgdGhpcyBwYXRjaCwgYnV0IHRoZSBwYXRjaA0KPiAgd2lkZW5zIHdobyBjYW4gcmVhY2gg
-aXQuDQo+DQo+LS0NCj4NCj5uZXQ6IGV0aHRvb2w6IHRzY29uZmlnOiBhbGxvdyBzZWxlY3Rpbmcg
-YSBwcm92aWRlcg0KPg0KPlRoaXMgcGF0Y2ggcmVsYXhlcyB0aGUgY2hlY2sgaW4gZXRobmxfc2V0
-X3RzY29uZmlnKCkuIEEgaHd0c3RhbXAgcHJvdmlkZXIgY2FuDQo+bm93IGJlIHNlbGVjdGVkIHRo
-cm91Z2ggRVRIVE9PTF9NU0dfVFNDT05GSUdfU0VUIGV2ZW4gd2hlbiB0aGUgZGV2aWNlDQo+aGFz
-IG5vIGFjdGl2ZSB0aW1lIHN0YW1waW5nIHNvdXJjZSwgYW5kIHRoZSAiZGlzYWJsZSBjdXJyZW50
-IHRpbWUgc3RhbXBpbmciDQo+c3RlcCBpcyBza2lwcGVkIGluIHRoYXQgY2FzZS4gVGhlIGNvbW1p
-dCBtZXNzYWdlIGFsc28gc3RhdGVzIHRoYXQgbmV3IFBIWQ0KPmRyaXZlcnMgc2hvdWxkIHJlbHkg
-b24gZGV2LT5od3Byb3YgcmF0aGVyIHRoYW4gZGVmYXVsdF90aW1lc3RhbXAuDQo+DQo+PiBkaWZm
-IC0tZ2l0IGEvbmV0L2V0aHRvb2wvdHNjb25maWcuYyBiL25ldC9ldGh0b29sL3RzY29uZmlnLmMg
-aW5kZXgNCj4+IDJkYjBlN2JhOGI5ZjUuLjljOTgzNjY2YTFiMDIgMTAwNjQ0DQo+PiAtLS0gYS9u
-ZXQvZXRodG9vbC90c2NvbmZpZy5jDQo+PiArKysgYi9uZXQvZXRodG9vbC90c2NvbmZpZy5jDQo+
-PiBAQCAtMzAwLDE0ICszMDAsMTYgQEAgc3RhdGljIGludCBldGhubF9zZXRfdHNjb25maWcoc3Ry
-dWN0IGV0aG5sX3JlcV9pbmZvDQo+KnJlcV9iYXNlLA0KPj4gICAgICAgc3RydWN0IGh3dHN0YW1w
-X3Byb3ZpZGVyICpod3Byb3YgPSBOVUxMOw0KPj4gICAgICAgc3RydWN0IG5ldF9kZXZpY2UgKmRl
-diA9IHJlcV9iYXNlLT5kZXY7DQo+PiAgICAgICBzdHJ1Y3QgbmxhdHRyICoqdGIgPSBpbmZvLT5h
-dHRyczsNCj4+ICsgICAgIGJvb2wgaGFzX2h3dHM7DQo+PiAgICAgICBpbnQgcmV0Ow0KPj4NCj4+
-ICAgICAgIGlmICghbmV0aWZfZGV2aWNlX3ByZXNlbnQoZGV2KSkNCj4+ICAgICAgICAgICAgICAg
-cmV0dXJuIC1FTk9ERVY7DQo+Pg0KPj4gLSAgICAgaWYgKCFkZXYtPm5ldGRldl9vcHMtPm5kb19o
-d3RzdGFtcF9zZXQgJiYNCj4+IC0gICAgICAgICAhcGh5X2lzX2RlZmF1bHRfaHd0c3RhbXAoZGV2
-LT5waHlkZXYpICYmDQo+PiAtICAgICAgICAgIW5ldGRldl9vcHNfbG9ja19kZXJlZmVyZW5jZShk
-ZXYtPmh3cHJvdiwgZGV2KSkNCj4+ICsgICAgIGhhc19od3RzID0gZGV2LT5uZXRkZXZfb3BzLT5u
-ZG9faHd0c3RhbXBfc2V0IHx8DQo+PiArICAgICAgICAgICAgICAgIHBoeV9pc19kZWZhdWx0X2h3
-dHN0YW1wKGRldi0+cGh5ZGV2KSB8fA0KPj4gKyAgICAgICAgICAgICAgICBuZXRkZXZfb3BzX2xv
-Y2tfZGVyZWZlcmVuY2UoZGV2LT5od3Byb3YsIGRldik7DQo+PiArICAgICBpZiAoIWhhc19od3Rz
-ICYmICF0YltFVEhUT09MX0FfVFNDT05GSUdfSFdUU1RBTVBfUFJPVklERVJdKQ0KPj4gICAgICAg
-ICAgICAgICByZXR1cm4gLUVPUE5PVFNVUFA7DQo+DQo+W1NldmVyaXR5OiBNZWRpdW1dDQo+DQo+
-QWZ0ZXIgdGhpcyBjaGFuZ2UsIGEgUEhZIHRpbWVzdGFtcGVyIGJlaGluZCBhIE1BQyB3aXRob3V0
-IHRpbWVzdGFtcGluZyBvbmx5DQo+d29ya3MgdGhyb3VnaCBhIGRldi0+aHdwcm92IHNlbGVjdGlv
-biBtYWRlIG92ZXIgZXRodG9vbCBuZXRsaW5rLg0KPkRvZXMgdGhhdCBzZWxlY3Rpb24gc3Vydml2
-ZSBhbiBpbnRlcmZhY2UgZG93bi91cD8NCj4NCj5UaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyBuZXcg
-UEhZIGRyaXZlcnMgc2hvdWxkIHJlbHkgb24gZGV2LT5od3Byb3YgcmF0aGVyDQo+dGhhbiBkZWZh
-dWx0X3RpbWVzdGFtcC4gVGhlIFJUTDgxMjdhIGRyaXZlciBsYXRlciBpbiB0aGlzIHNlcmllcyBk
-b2VzDQo+dGhhdDogcnRsODEyN2FfcHRwX3Byb2JlKCkgc2V0cyBwaHlkZXYtPm1paV90cyBidXQg
-bmV2ZXIgc2V0cw0KPmRlZmF1bHRfdGltZXN0YW1wLg0KDQpUaGlzIGlzIGV4cGVjdGVkIGJlaGF2
-aW9yLiBEZXYtPmh3cHJvdiBpcyBtYW51YWxseSBzZWxlY3RlZCBieSB1c2Vyc3BhY2UsIHNvIHdo
-ZW4gdGhlIFBIWSBpcyBkZXRhY2hlZCBvbiB0aGUgaW50ZXJmYWNlIGRvd24sIHVzZXJzcGFjZSBp
-cyBleHBlY3RlZCB0byByZS1zZWxlY3QgaXQuIERlZmF1bHRfdGltZXN0YW1wIG11c3Qgbm90IGJl
-IHNldCBieSBkZWZhdWx0IGluIG5ldyBQSFkgZHJpdmVycy4NCg0KPg0KPnI4MTY5IGNvbm5lY3Rz
-IHRoZSBQSFkgaW4gcnRsX29wZW4oKSBhbmQgZGlzY29ubmVjdHMgaXQgb24gY2xvc2U6DQo+DQo+
-cnRsODE2OV9jbG9zZSgpDQo+ICBwaHlsaW5rX2Rpc2Nvbm5lY3RfcGh5KCkNCj4gICAgcGh5X2Rp
-c2Nvbm5lY3QoKQ0KPiAgICAgIHBoeV9kZXRhY2goKQ0KPiAgICAgICAgcGh5X2RldGFjaF9pbnRl
-cm5hbCgpDQo+DQo+cGh5X2RldGFjaF9pbnRlcm5hbCgpIHRoZW4gZHJvcHMgdGhlIHNlbGVjdGlv
-bjoNCj4NCj4gICAgICAgIGlmIChod3Byb3YgJiYgaHdwcm92LT5waHlkZXYgPT0gcGh5ZGV2KSB7
-DQo+ICAgICAgICAgICAgICAgIHJjdV9hc3NpZ25fcG9pbnRlcihkZXYtPmh3cHJvdiwgTlVMTCk7
-DQo+ICAgICAgICAgICAgICAgIGtmcmVlX3JjdShod3Byb3YsIHJjdV9oZWFkKTsNCj4gICAgICAg
-IH0NCj4NCj5XaGVuIHRoZSBpbnRlcmZhY2UgY29tZXMgYmFjayB1cDoNCj4NCj4tIGRldl9zZXRf
-aHd0c3RhbXBfcGh5bGliKCkgY29tcHV0ZXMgcGh5X3RzID0gZmFsc2UsIGJlY2F1c2UNCj4gIHBo
-eV9pc19kZWZhdWx0X2h3dHN0YW1wKCkgZmFpbHMuIEl0IHRoZW4gcmV0dXJucyAtRU9QTk9UU1VQ
-UCwgYmVjYXVzZQ0KPiAgcjgxNjkgaGFzIG5vIG5kb19od3RzdGFtcF9zZXQuDQo+LSBfX2V0aHRv
-b2xfZ2V0X3RzX2luZm8oKSBmYWxscyBiYWNrIHRvIHRoZSBNQUMgZ2V0X3RzX2luZm8gYW5kIHJl
-cG9ydHMNCj4gIG5vIFBIQy4NCj4tIHNrYl9jbG9uZV90eF90aW1lc3RhbXAoKSBhbmQgc2tiX2Rl
-ZmVyX3J4X3RpbWVzdGFtcCgpIHJldHVybiBlYXJseS4NCj4NCj5Ub29scyB0aGF0IG9ubHkgdXNl
-IFNJT0NTSFdUU1RBTVAgYW5kIEVUSFRPT0xfR0VUX1RTX0lORk8sIHN1Y2ggYXMNCj5wdHA0bCwg
-Y2Fubm90IGZpbmQgb3IgZW5hYmxlIHRoZSBQSFkgdGltZXN0YW1wZXIgb24gdGhlaXIgb3duLiBU
-aGUgc2VsZWN0aW9uDQo+YWxzbyBjYW4ndCBiZSBtYWRlIGluIGFkdmFuY2Ugd2hpbGUgdGhlIGlu
-dGVyZmFjZSBpcyBkb3duLCBiZWNhdXNlIHRoZSBQSFkgaXMNCj5ub3QgYXR0YWNoZWQgb3IgaW4g
-dGhlIGxpbmsgdG9wb2xvZ3kgYXQgdGhhdCBwb2ludC4NCj4NCj5UaGUgY2xlYXJpbmcgaW4gcGh5
-X2RldGFjaF9pbnRlcm5hbCgpIHByZWRhdGVzIHRoaXMgcGF0Y2guIElzIGl0IGludGVuZGVkIHRo
-YXQgdGhlDQo+UEhZIHRpbWVzdGFtcCBzb3VyY2UgaXMgc2lsZW50bHkgbG9zdCBvbiBldmVyeSBk
-b3duL3VwPw0KPg0KPklmIHNvLCBzaG91bGQgdGhpcyBiZSBkb2N1bWVudGVkIHNvbWV3aGVyZSwg
-Zm9yIGV4YW1wbGUgaW4gdGhlDQo+ZGVmYXVsdF90aW1lc3RhbXAga2VybmVsLWRvYyBpbiBwaHku
-aCwgdGhlIHBoeV9pc19kZWZhdWx0X2h3dHN0YW1wKCkNCj5jb21tZW50LCBvciBEb2N1bWVudGF0
-aW9uL25ldHdvcmtpbmc/DQo+DQo+W1NldmVyaXR5OiBIaWdoXQ0KPg0KPlRoaXMgaXMgYSBwcmUt
-ZXhpc3RpbmcgaXNzdWUgYW5kIHdhcyBub3QgaW50cm9kdWNlZCBieSB0aGlzIHBhdGNoLCBidXQg
-dGhlIHJlbGF4ZWQNCj5jaGVjayBoZXJlIG1ha2VzIGl0IHJlYWNoYWJsZSBvbiBtb3JlIGRldmlj
-ZXMuDQo+DQoNClRoaXMgaXMgYSBwcmUtZXhpc3RpbmcgaXNzdWUgaW4gdGhlIFNGUCBQSFkgZGV0
-YWNoIHBhdGggYW5kIGlzIHVucmVsYXRlZCB0byB0aGlzIHBhdGNoLiBJdCBzaG91bGQgYmUgYWRk
-cmVzc2VkIHNlcGFyYXRlbHkuDQoNCj5od3Byb3YtPnBoeWRldiBpcyBhIHJhdyBwb2ludGVyLCBh
-bmQgbm8gcmVmZXJlbmNlIGlzIGhlbGQgb24gdGhlIFBIWS4NCj5od3Byb3YtPlRoZQ0KPm9ubHkg
-cGxhY2UgdGhhdCBjbGVhcnMgZGV2LT5od3Byb3Ygd2hlbiBpdHMgUEhZIGdvZXMgYXdheSBpcw0K
-PnBoeV9kZXRhY2hfaW50ZXJuYWwoKS4NCj4NCj5waHlfc2ZwX2Nvbm5lY3RfcGh5KCkgYWRkcyBh
-biBTRlAtbW9kdWxlIFBIWSBiZWhpbmQgYSBQSFktZHJpdmVuIFNGUA0KPmNhZ2UgdG8gZGV2LT5s
-aW5rX3RvcG8gdmlhIHBoeV9saW5rX3RvcG9fYWRkX3BoeSgpLiBUaGF0IFBIWSBpcyBuZXZlcg0K
-PmF0dGFjaGVkIHRvIHRoZSBuZXRkZXYgd2l0aCBwaHlfYXR0YWNoX2RpcmVjdCgpLg0KPg0KPmV0
-aHRvb2xfcGh5X2dldF90c19pbmZvX2J5X3BoYygpIHdhbGtzIGRldi0+bGlua190b3BvLT5waHlz
-LCBzbw0KPnRzY29uZmlnX3NldF9od3Byb3ZfZnJvbV9kZXNjKCkgY2FuIHN0b3JlIHRoYXQgbW9k
-dWxlIFBIWSBpbg0KPmh3cHJvdi0+cGh5ZGV2Lg0KPg0KPldoZW4gdGhlIG1vZHVsZSBpcyB1bnBs
-dWdnZWQ6DQo+DQo+c2ZwX3NtX3BoeV9kZXRhY2goKQ0KPiAgc2ZwX3JlbW92ZV9waHkoKQ0KPiAg
-ICBwaHlfc2ZwX2Rpc2Nvbm5lY3RfcGh5KCkNCj4gICAgICBwaHlfbGlua190b3BvX2RlbF9waHko
-KQ0KPiAgICAgIHBoeV9zZXRfdXBzdHJlYW1fcG9ydChwaHksIE5VTEwpDQo+ICBwaHlfZGV2aWNl
-X3JlbW92ZSgpDQo+ICBwaHlfZGV2aWNlX2ZyZWUoKQ0KPg0KPnBoeV9zZnBfZGlzY29ubmVjdF9w
-aHkoKSBuZXZlciBjaGVja3MgZGV2LT5od3Byb3YuIENhbg0KPmRldi0+aHdwcm92LT5waHlkZXYg
-dGhlbiBiZSBsZWZ0IHBvaW50aW5nIGF0IHRoZSBmcmVlZCBwaHlfZGV2aWNlPw0KPg0KPlRoZXNl
-IHBhdGhzIHdvdWxkIGRlcmVmZXJlbmNlIGl0IGFmdGVyd2FyZHM6DQo+DQo+LSBza2JfZGVmZXJf
-cnhfdGltZXN0YW1wKCkgYW5kIHNrYl9jbG9uZV90eF90aW1lc3RhbXAoKSBvbiB0aGUgUlgvVFgN
-Cj4gIHBhdGgsIHRocm91Z2ggcGh5ZGV2LT5taWlfdHMNCj4tIGRldl9nZXRfaHd0c3RhbXBfcGh5
-bGliKCkgYW5kIGRldl9zZXRfaHd0c3RhbXBfcGh5bGliKCkNCj4NCj5CZWZvcmUgdGhpcyBwYXRj
-aCwgdGhlIHNhbWUgcGF0aCB3YXMgcmVhY2hhYmxlIG9ubHkgd2hlbiB0aGUgTUFDIGhhZA0KPm5k
-b19od3RzdGFtcF9zZXQuIFdpdGggdGhpcyBwYXRjaCBpdCBpcyBhbHNvIHJlYWNoYWJsZSBvbiBN
-QUNzIHdpdGggbm8NCj50aW1lc3RhbXBpbmcgc291cmNlIGF0IGFsbC4NCj4NCj4+DQo+PiAgICAg
-ICBpZiAodGJbRVRIVE9PTF9BX1RTQ09ORklHX0hXVFNUQU1QX1BST1ZJREVSXSkgeyBAQCAtNDEx
-LDkNCj4+ICs0MTMsMTIgQEAgc3RhdGljIGludCBldGhubF9zZXRfdHNjb25maWcoc3RydWN0IGV0
-aG5sX3JlcV9pbmZvICpyZXFfYmFzZSwNCj4+ICAgICAgICAgICAgICAgLyogRGlzYWJsZSBjdXJy
-ZW50IHRpbWUgc3RhbXBpbmcgaWYgd2UgdHJ5IHRvIGVuYWJsZQ0KPj4gICAgICAgICAgICAgICAg
-KiBhbm90aGVyIG9uZQ0KPj4gICAgICAgICAgICAgICAgKi8NCj4+IC0gICAgICAgICAgICAgcmV0
-ID0gZGV2X3NldF9od3RzdGFtcF9waHlsaWIoZGV2LCAmemVyb19jb25maWcsIGluZm8tPmV4dGFj
-ayk7DQo+PiAtICAgICAgICAgICAgIGlmIChyZXQgPCAwKQ0KPj4gLSAgICAgICAgICAgICAgICAg
-ICAgIGdvdG8gZXJyX2ZyZWVfaHdwcm92Ow0KPj4gKyAgICAgICAgICAgICBpZiAoaGFzX2h3dHMp
-IHsNCj4+ICsgICAgICAgICAgICAgICAgICAgICByZXQgPSBkZXZfc2V0X2h3dHN0YW1wX3BoeWxp
-YihkZXYsICZ6ZXJvX2NvbmZpZywNCj4+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICBpbmZvLT5leHRhY2spOw0KPj4gKyAgICAgICAgICAgICAgICAg
-ICAgIGlmIChyZXQgPCAwKQ0KPj4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ290byBl
-cnJfZnJlZV9od3Byb3Y7DQo+PiArICAgICAgICAgICAgIH0NCj4NCj5bU2V2ZXJpdHk6IE1lZGl1
-bV0NCj4NCj5oYXNfaHd0cyBkZXBlbmRzIG9uIHdoZXRoZXIgdGhlIG5kb19od3RzdGFtcF9zZXQg
-cG9pbnRlciBleGlzdHMsIG5vdCBvbg0KPndoZXRoZXIgdGhlIE1BQyBjYW4gYWN0dWFsbHkgdGlt
-ZXN0YW1wLiBXaWxsIHByb3ZpZGVyIHNlbGVjdGlvbiBzdGlsbCBmYWlsIG9uDQo+TUFDcyB3aG9z
-ZSBkcml2ZXIgaGFzIHRoZSBuZG8gYnV0IHdob3NlIGhhcmR3YXJlIGhhcyBubyB0aW1lc3RhbXBp
-bmc/DQo+DQoNClRoaXMgcGF0Y2ggc3BlY2lmaWNhbGx5IGFkZHJlc3NlcyBNQUNzIHdpdGhvdXQg
-bmRvX2h3dHN0YW1wX3NldC4gSXQgd2lsbCBzdGlsbCBmYWlsLCB3aGljaCBpcyB0aGUgc2FtZSBi
-ZWhhdmlvciBhcyBiZWZvcmUgdGhpcyBwYXRjaCAobm8gcmVncmVzc2lvbikuDQoNCj5Gb3IgZXhh
-bXBsZSwgdGczX2h3dHN0YW1wX3NldCgpIGRvZXM6DQo+DQo+ICAgICAgICBpZiAoIXRnM19mbGFn
-KHRwLCBQVFBfQ0FQQUJMRSkpDQo+ICAgICAgICAgICAgICAgIHJldHVybiAtRU9QTk9UU1VQUDsN
-Cj4NCj5zdG1tYWNfaHd0c3RhbXBfc2V0KCkgYWxzbyByZWplY3RzIGV2ZXJ5IGNvbmZpZyBiZWZv
-cmUgdmFsaWRhdGluZyBpdCwgaW5jbHVkaW5nDQo+dGhlIGFsbC16ZXJvIGNvbmZpZzoNCj4NCj4g
-ICAgICAgIGlmICghcHJpdi0+cGxhdC0+Y2xrX3B0cF9yYXRlIHx8DQo+ICAgICAgICAgICAgIShw
-cml2LT5kbWFfY2FwLnRpbWVfc3RhbXAgfHwgcHJpdi0+YWR2X3RzKSkgew0KPiAgICAgICAgICAg
-ICAgICBOTF9TRVRfRVJSX01TR19NT0QoZXh0YWNrLCAiTm8gc3VwcG9ydCBmb3IgSFcgdGltZSBz
-dGFtcGluZyIpOw0KPiAgICAgICAgICAgICAgICAuLi4NCj4gICAgICAgICAgICAgICAgcmV0dXJu
-IC1FT1BOT1RTVVBQOw0KPg0KPlRha2Ugc3VjaCBhIGRldmljZSB3aXRoIGEgUEhZIHRpbWVzdGFt
-cGVyIHRoYXQgaXMgbm90IGRlZmF1bHRfdGltZXN0YW1wLg0KPkV4YW1wbGVzIGFyZSBhIERUIG1p
-aV90aW1lc3RhbXBlciBzZXQgdXAgYnkgZndub2RlX21kaW9idXNfcmVnaXN0ZXJfcGh5KCksDQo+
-b3IgYSBuZXcgUEhZIGRyaXZlciB0aGF0IGZvbGxvd3MgdGhpcyBjb21taXQncyBndWlkYW5jZS4g
-SGVyZSBoYXNfaHd0cyBpcyB0cnVlLg0KPg0KPmRldl9zZXRfaHd0c3RhbXBfcGh5bGliKCkgd2l0
-aCB6ZXJvX2NvbmZpZyB0aGVuIHNlZXMgaHdwcm92ID09IE5VTEwgYW5kIGENCj5ub24tZGVmYXVs
-dCBQSFksIHNvIGl0IHRha2VzIHRoZSBORVRERVYgcGF0aC4gbmRvX2h3dHN0YW1wX3NldCgpIHJl
-dHVybnMgLQ0KPkVPUE5PVFNVUFAsIHRoZSBjb2RlIGp1bXBzIHRvIGVycl9mcmVlX2h3cHJvdiwg
-YW5kIHRoZSBQSFkgcHJvdmlkZXIgaXMNCj5uZXZlciBpbnN0YWxsZWQuDQo+DQo+VGhpcyBiZWhh
-dmVzIHRoZSBzYW1lIGFzIGJlZm9yZSB0aGUgcGF0Y2gsIHNvIG5vdGhpbmcgcmVncmVzc2VzLiBT
-dGlsbCwgdGhlDQo+Y29tbWl0IG1lc3NhZ2Ugc2F5czoNCj4NCj4gIFRoaXMgcGF0Y2ggbWFrZXMg
-aXQgcG9zc2libGUgdG8gc2VsZWN0IGEgUEhZIHRpbWUgc3RhbXBlciBvbiBhIE1BQw0KPiAgd2l0
-aG91dCB0aW1lIHN0YW1waW5nIHN1cHBvcnQuDQo+DQo+Q291bGQgLUVPUE5PVFNVUFAgZnJvbSB0
-aGUgemVyb2luZyBjYWxsIGJlIHRyZWF0ZWQgYXMgIm5vdGhpbmcgdG8gZGlzYWJsZSI/DQo+VGhh
-dCB3b3VsZCBjb3ZlciBib3RoIHRoZSBtaXNzaW5nLW5kbyBjYXNlIGFuZCB0aGlzIG9uZS4NCj4N
-Cj4+DQo+PiAgICAgICAgICAgICAgIC8qIENoYW5nZSB0aGUgc2VsZWN0ZWQgaHd0c3RhbXAgc291
-cmNlICovDQo+PiAgICAgICAgICAgICAgIF9faHdwcm92ID0gcmN1X3JlcGxhY2VfcG9pbnRlcihk
-ZXYtPmh3cHJvdiwgaHdwcm92LA0KPg0KPi0tDQo+U2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6
-Ly9uZXRkZXYtDQo+YWkuYm90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMjA4
-MDkyMzQzLjc3OC0xLQ0KPmphdmVuX3h1JTQwcmVhbHNpbC5jb20uY24NCg==
+On Wed, Dec 9, 2026 at 10:47=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 2 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] sctp: sctp_ulpevent_make_remote_error() thrashes memory on
+>   unsubscribed sockets
+> - [Medium] sctp: per-cause skb alloc and memcg reclaim loop under memory
+>   pressure
+>
+> Pre-existing issues:
+> - [High] The patch adds receive-buffer admission (the sk_rcvbuf check
+>   plus sk_rmem_schedule()) to only one place:=E2=80=A6
+>
+> --
+>
+> sctp: admit remote error notifications like received data
+>
+> This commit adds a receive buffer check and sk_rmem_schedule() to
+> sctp_ulpevent_make_remote_error(), matching how DATA is admitted, so that
+> SCTP_REMOTE_ERROR notifications no longer go past sk_rcvbuf. It also make=
+s
+> sctp_cmd_process_operr() keep walking the error causes when a notificatio=
+n
+> can't be built, so causes such as an unrecognized ASCONF still get handle=
+d.
+>
+> > diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
+> > index da899e8168d91..394f776c71d13 100644
+> > --- a/net/sctp/ulpevent.c
+> > +++ b/net/sctp/ulpevent.c
+>
+> [ ... ]
+>
+> > @@ -389,16 +391,29 @@ sctp_ulpevent_make_remote_error(const struct sctp=
+_association *asoc,
+> >       /* Pull off the ERROR header.  */
+> >       skb_pull(chunk->skb, sizeof(*ch));
+> >
+> > +     /* One notification is queued per cause.  Admit it to the receive
+> > +      * queue as sctp_ulpevent_make_rcvmsg() admits DATA.
+> > +      */
+> > +     if (asoc->ep->rcvbuf_policy)
+> > +             rx_count =3D atomic_read(&asoc->rmem_alloc);
+> > +     else
+> > +             rx_count =3D atomic_read(&sk->sk_rmem_alloc);
+> > +     if (rx_count >=3D READ_ONCE(sk->sk_rcvbuf))
+> > +             goto drop;
+> > +
+Please change the check to:
+
+        if (rx_count >=3D READ_ONCE(sk->sk_rcvbuf) ||
+            !sk_rmem_schedule(sk, chunk->skb, sizeof(*sre) + elen))
+                return NULL;
+
+keeping consistent with the one in sctp_ulpevent_make_rcvmsg().
+
+instead of if (!sk_rmem_schedule(sk, skb, skb->truesize)) below.
+
+> >       /* Copy only this cause into the notification, not the rest of th=
+e
+> >        * chunk.
+> >        */
+> >       event =3D sctp_ulpevent_new(sizeof(*sre) + elen, MSG_NOTIFICATION=
+, gfp);
+> > -     if (!event) {
+> > -             skb_pull(chunk->skb, elen);
+> > -             goto fail;
+> > -     }
+> > +     if (!event)
+> > +             goto drop;
+> >
+> >       skb =3D sctp_event2skb(event);
+> > +     if (!sk_rmem_schedule(sk, skb, skb->truesize)) {
+> > +             kfree_skb(skb);
+> > +             goto drop;
+> > +     }
+> > +
+>
+> [Severity: Medium]
+> What happens here when the socket is still under sk_rcvbuf, but the
+> global SCTP memory limit or the socket's memcg is exhausted?
+>
+> The rx_count check passes and sctp_ulpevent_new() allocates the skb
+> with GFP_ATOMIC. sk_rmem_schedule() then fails, firing
+> trace_sock_exceed_buf_limit(), and the skb is freed again.
+>
+> sctp_cmd_process_operr() no longer returns on a NULL event, so the
+> loop does the same for the next cause, and the next. A maximum size
+> ERROR chunk can hold roughly 16k 4-byte causes. One chunk from the
+> peer becomes up to 16k alloc_skb() / __sk_mem_schedule() /
+> kfree_skb() cycles with the socket lock held. Nearly all of those
+> notifications will be rejected too, since the memory situation is
+> unlikely to change between two causes.
+>
+> In the backlog path (__release_sock() -> sctp_backlog_rcv())
+> softirqs are enabled, so gfp_memcg_charge() returns GFP_KERNEL. Each
+> failed mem_cgroup_sk_charge() can then go into try_charge_memcg()
+> direct reclaim. The process that owns the socket would stall for the
+> whole chunk.
+>
+> Before this patch the first failure ended the walk, so this
+> amplification could not happen. The cost was that the ASCONF
+> handling got skipped, which you rightly want to keep.
+>
+> sctp_ulpevent_make_rcvmsg() checks sk_rmem_schedule() before it
+> clones anything, while here the check comes after the allocation.
+> Could the admission be done before sctp_ulpevent_new()?
+> Alternatively, sctp_cmd_process_operr() could stop building
+> notifications for the rest of the chunk once one is rejected, and
+> still walk the causes for the SCTP_ERROR_UNKNOWN_CHUNK handling.
+>
+> [Severity: Medium]
+> Does this need to check whether the association actually wants
+> SCTP_REMOTE_ERROR before doing any of this work?
+>
+> sp->subscribe starts out as 0 in sctp_init_sock(). On a default
+> socket, every cause in an ERROR chunk still builds a notification
+> here. enqueue_event() then throws it away in sctp_ulpq_tail_event()
+> or sctp_enqueue_event() when sctp_ulpevent_is_enabled() fails.
+>
+> Before this patch that cost an alloc, an sk_mem_charge() and a free.
+> sk_forward_alloc dipped to -truesize and came back to 0.
+>
+> Now sk_rmem_schedule() runs first. With sk_forward_alloc at 0 it
+> goes through __sk_mem_schedule() and __sk_mem_raise_allocated().
+> That bumps the global sctp_memory_allocated, calls
+> mem_cgroup_sk_charge(), and may call sk_enter_memory_pressure().
+>
+> When the event is freed right after, the path is sctp_sock_rfree()
+> -> sk_mem_uncharge() -> sk_mem_reclaim(). It sees a full page of
+> forward alloc and calls __sk_mem_reclaim(). sk_forward_alloc is
+> back to 0 for the next cause, and the whole cycle repeats.
+>
+> A peer can pack roughly 16k minimal 4-byte causes into one 64KB
+> ERROR chunk. That is up to 16k charge/uncharge round trips per chunk
+> against the global counter and the memcg, for notifications nobody
+> asked for.
+>
+> The chunk may be processed from the backlog via __release_sock() ->
+> sctp_backlog_rcv(). There softirqs are enabled, so
+> gfp_memcg_charge() hands GFP_KERNEL to mem_cgroup_sk_charge(). Each
+> round trip can then enter memcg direct reclaim while the socket is
+> owned.
+>
+> One possible fix is to check
+> sctp_ulpevent_type_enabled(asoc->subscribe, SCTP_REMOTE_ERROR) right
+> after pulling the error header, and go to drop when it is not set.
+> That would skip the allocation, the copy and the accounting on
+> unsubscribed associations. Would that work, or is there a reason the
+> notification has to be built anyway?
+>
+You may add a bool notify, and initialize it to
+
+notify =3D sctp_ulpevent_type_enabled(asoc->subscribe, SCTP_REMOTE_ERROR);
+
+and then only create the event when it's true, set it to false if it
+fails once, like:
+
+                if (notify) {
+                        ev =3D sctp_ulpevent_make_remote_error(asoc, chunk,=
+ 0,
+                                                             GFP_ATOMIC);
+                        if (ev)
+                                asoc->stream.si->enqueue_event(&asoc->ulpq,=
+ ev);
+                        else
+                                notify =3D false;
+                }
+
+NOTE: you may need to move skb_pull() out of sctp_ulpevent_make_remote_erro=
+r().
+
+This way you will address both concerns above.
+
+Thanks.
+
+pw-bot: cr
+
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the same problem exists in
+> other notification builders that a peer can trigger. The admission check
+> only lives in this one builder. Should the other peer-triggered builders,
+> or the shared notification path, get the same treatment?
+>
+> In sctp_sf_eat_auth() in net/sctp/sm_statefuns.c, every authenticated AUT=
+H
+> chunk whose key id is not the active one builds a notification:
+>
+>         if (asoc->active_key_id !=3D ntohs(auth_hdr->shkey_id)) {
+>                 struct sctp_ulpevent *ev;
+>
+>                 ev =3D sctp_ulpevent_make_authkey(asoc, ntohs(auth_hdr->s=
+hkey_id),
+>                                     SCTP_AUTH_NEW_KEY, GFP_ATOMIC);
+>
+> Nothing updates active_key_id here. A peer using a valid non-active key c=
+an
+> therefore queue one SCTP_AUTH_NEW_KEY event per packet.
+> sctp_ulpevent_make_authkey() calls only sctp_ulpevent_new() and
+> sctp_ulpevent_set_owner(), with no sk_rcvbuf or sk_rmem_schedule() check.
+>
+> sctp_process_strreset_outreq() in net/sctp/stream.c has the same issue. I=
+t
+> builds a stream reset event for each RECONF out-request whose request_seq
+> matches strreset_inseq, and strreset_inseq is then incremented:
+>
+>         asoc->strreset_inseq++;
+>         ...
+>         *evp =3D sctp_ulpevent_make_stream_reset_event(asoc,
+>                 SCTP_STREAM_RESET_INCOMING_SSN, nums, str_p, GFP_ATOMIC);
+>
+> The peer controls request_seq, so it can step it forward without limit. T=
+he
+> other sctp_ulpevent_make_stream_reset_event(), assoc reset and stream cha=
+nge
+> call sites in stream.c look similar.
+>
+> sctp_ulpq_tail_event() only checks the subscription and RCV_SHUTDOWN befo=
+re
+> it splices the event into sk_receive_queue.
+>
+> sctp_skb_set_owner_r() only calls sk_mem_charge(). It never raises
+> sk_memory_allocated or charges memcg.
+>
+> So a subscriber to SCTP_AUTHENTICATION_EVENT or SCTP_STREAM_RESET_EVENT t=
+hat
+> doesn't read its socket would still keep notifications beyond its receive
+> buffer and outside the SCTP memory limits. That is the failure the commit
+> message describes for SCTP_REMOTE_ERROR.
+>
+> >       sre =3D skb_put_zero(skb, sizeof(*sre));
+> >       skb_put_data(skb, chunk->skb->data, elen);
+> >
+>
+> [ ... ]
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261205144434.28458-1-kq5y%40proton.me
