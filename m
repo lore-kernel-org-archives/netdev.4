@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213766;
-	b=RKeIFBUQwuspJOlRsuslrTJw6WXaUj9R68QQjepWDdv+JXPXuNn9VDyKeKkBtx/UAqva
-	 d+9eXzyTQhhBp7+vItP5pQgGLK+UxeMAb+uerOQ0ELgIokz3iVovvOfAUEPe39GGEjmO8
-	 m9UPOTxFLvjFt61ah1D11VKzrRSL0/nwCuFDEczIO7ilafqzu67TzI+rWqzFmUmoZMh/x
-	 qpupAPqih1oHb1HBN+C3rMEPRjG9NI719J1DbKqnIBmqrbzuct9P6viZXXN0obRsK2k3W
-	 hjD9KcrLQC+IS8jQLEVUSHz6g8dHXBwIzfu317dER3xj/FkAE508HcL0L9lwsOuqH8Q==
+	t=1797213791;
+	b=JeHRNGJDzgqbeaDTGEgE92SI0pr5i4lNKgGFSKTT6K61zG/Ri+nQTES+DSDDe3IQoMiq
+	 3yRD/lEnzr3JyOUWkgpOqxD9y5hIuXiT7uM3PNM1t/sN0/bDg7qz59mRKYv0qCOqMV5Fs
+	 mPU1UcK4QLCOlgYHXXkuMTIjeBHTlEoG9qDX3xUSVAaFDT+5XCWfRT0UnfK0KEBgvRrqQ
+	 o4abFV7YX37Q+Bf5Ze4e//cBHjAYf3lowg7fDdsF2E/vWAXw9K1SIlGS80HuS31PFoAE2
+	 6k4JUEl151CFgXO24XzGNeM0+wOooa3jv79X1xDE/XWh+bR7oAQWGys7xAeyrYtZtfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213791;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=h0Eh21NDCSjsEF6fuJgFZbgY6pNsFCyyqfn2dZwpLsw=;
-	b=KkdsRa0KPgf16H5jDl2fL9RQWRpOCl06HIW8TNTihwVvwVM1yeaMhZduR/MwRydF0hxe
-	 zF7Bds11kzayGsl6Yni7AX2iGgtfi9WMgs/ya1DozjOK/FAmACrrJ1p2mWdCWXA0WAL5D
-	 PbCANg+0JAqJ49vANF+yfcGJFgGdtZzWKuoLpHJ2nbHhGc2oRCS6G86s+SBokhe6r0qQa
-	 meTd9bLoeGnoVIUX4uPSqE9Ju3laeR9XIcAUJZt7DBCM1ocYDb47wjmHFE4vRw/ZZGjUm
-	 rtgfXg4WoGPo9wGoy5rm70/9dHZ2XApun0cD3z/VeCkeoVlXgiE62JQnB902mRWUq+A==
+	bh=qTUT+5jdsvg+cTcD+zqnw+gL6i0hPNG5twHpu2oTFZM=;
+	b=1agfIpI53iX2imIztd6Bt2E8E5ZH7Pn0JsIJmh4LlGljSxTz1TxKC9LFqWJXe7snfU+E
+	 uECHtHe0L5Ku4G8g6RjBJVK/bzNmT/n/upbF8+t0VDa6E5ssMiqE/LxguP/FCk1pegdC5
+	 qV+6BJfGfiUGVnjvGVeB/oJZLaVnxCGrK2bRK7jm0BjE+ACVWW6H51hiPRtBu9M1/a5pn
+	 VdJj28DERVnJWVrvG3KHg6uedoTXPpPxmbaoOv6Yav8eLSyCtm+F5Kz16/hZJ254cUP51
+	 /2WQIua6Xk0UiSuazBKtp5xIrMQz4MOyWOGqeqE4xhtAEaFcTMQdRD4N/Sk8gVY6Czg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q6SNevbK;
-	arc=none smtp.remote-ip=91.218.175.161
-Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="wv5c2D/e";
+	arc=none smtp.remote-ip=95.215.58.94
+Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9622B606A327
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9622B606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86433606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86433606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q6SNevbK
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wv5c2D/e
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+rp/9INGF1reJ0v5PleWDKIc2KSGBcfurAz3dJHbFZM=;
+DKIM-Signature: a=rsa-sha256; bh=FnDOWb9l/AfOx3FURVZbafKjgfueXDxcRm7dRu9852E=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797213763; v=1; x=1797818563;
- b=q6SNevbKlUpZgQsMWL7oqoJgvqokauUH18iJcUpn8ELOEw9FW75Ln4QWNhPYCh3isSl2Zqle
- J6sW6Nc9Q39+YZjrFWJzGcPUIm4NXSf8kDUc6y5s3B9Gj10oc1LwDCZ0mRJTDY/CrL1VxcoEOri
- 1DLGYzxzSjM4U5Qax3ylw9ME=
+ t=1797213788; v=1; x=1797818588;
+ b=wv5c2D/ehDjm6N+XeIPTzu9y4QB/o1b+z998vkyVCmWUQ5q7oILqNmu4AkQmCS362sXO5mP/
+ lqMcx+MbLes/FGm/3+qoia1S+wxmzWefvV9hJF4JucWfzj2poVlatHgt7ScWcn8JuvtgYqs/b7d
+ N4uBK0MNT99+T326LNNzpt14=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e069bb19d24c382b;
-	Mon, 14 Dec 2026 02:02:43 +0000
-X-Mizu-Trace-ID: e069bb19d24c382b
+Received: by smtp.migadu.com with ESMTPS id b51e25b32a3cf08f;
+	Mon, 14 Dec 2026 02:03:08 +0000
+X-Mizu-Trace-ID: b51e25b32a3cf08f
 X-Migadu-Flow: FLOW_OUT
 From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
 To: netdev@vger.kernel.org,
@@ -85,9 +85,9 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org,
 	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net-next v2 1/6] tcp: avoid a stack canary in __tcp_select_window()
-Date: Mon, 14 Dec 2026 11:01:38 +0900
-Message-ID: <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
+Subject: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
+Date: Mon, 14 Dec 2026 11:01:39 +0900
+Message-ID: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
 References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
@@ -104,125 +104,175 @@ Content-Transfer-Encoding: 8bit
 
 From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-__tcp_select_window() passes the address of two locals to
-mptcp_space(), but only for MPTCP subflows.
+ip_neigh_gw4() passes the address of its by-value @daddr argument to
+__neigh_create() when the lockless lookup finds no neighbour.
 
-With CONFIG_STACKPROTECTOR_STRONG=y, this forces a stack canary in
-__tcp_select_window() for all TCP sockets.
+Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=y)
+into its callers, ip_finish_output2() being the one in the transmit path
+of every IPv4 packet, although creating a neighbour is rare compared to
+finding one.
 
-Return both values in a small structure instead, following commit
-7a4cd71fa451 ("net: add vlan_get_protocol_offset_inline() helper"). On
-ABIs that do not return 8-byte structures in registers, the compiler
-uses a hidden stack return slot instead of passing two out-pointers.
+Change ip_neigh_gw4() to take a pointer to the address, like
+ip_neigh_gw6(). All callers have the address in the route, in the packet,
+in static storage or in another object that is not on their stack.
 
-While we are at it, do not compute tcp_space() and tcp_full_space()
-for MPTCP subflows, their values were overwritten.
+Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
+that the lookup and the creation are no longer inlined twice there.
+
+Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
+address is now given to ip_neigh_gw4().
+
+Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
+canary for other reasons.
 
 $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
-add/remove: 0/0 grow/shrink: 0/3 up/down: 0/-51 (-51)
+add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
 Function                                     old     new   delta
-mptcp_space                                   87      86      -1
-tcp_connect                                 5892    5876     -16
-__tcp_select_window                          706     672     -34
-Total: Before=24077707, After=24077656, chg -0.00%
+nf_flow_offload_ip_hook                     2065    2068      +3
+ip_do_fragment                              1441    1425     -16
+skb_do_redirect                             4529    4446     -83
+ipv4_dst_neigh_lookup                        684     587     -97
+vrf_finish_output                           1614    1345    -269
+ip_finish_output2                           1775    1471    -304
+Total: Before=24077656, After=24076890, chg -0.00%
 
 Reviewed-by: Simon Horman <horms@kernel.org>
 Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 ---
- include/net/mptcp.h   | 13 +++++++++++--
- net/ipv4/tcp_output.c | 14 ++++++++++----
- net/mptcp/subflow.c   |  9 ++++++---
- 3 files changed, 27 insertions(+), 9 deletions(-)
+ include/linux/filter.h           |  2 +-
+ include/net/route.h              | 16 ++++++++--------
+ net/core/filter.c                |  6 ++++--
+ net/ipv4/route.c                 | 15 +++++++--------
+ net/netfilter/nf_flow_table_ip.c |  4 +++-
+ 5 files changed, 23 insertions(+), 20 deletions(-)
 
-diff --git a/include/net/mptcp.h b/include/net/mptcp.h
-index 53ec88673368..da725f3760cd 100644
---- a/include/net/mptcp.h
-+++ b/include/net/mptcp.h
-@@ -126,6 +126,12 @@ struct mptcp_pm_ops {
- 	void (*release)(struct mptcp_sock *msk);
- } ____cacheline_aligned_in_smp;
- 
-+/* Result of mptcp_space(). */
-+struct mptcp_space_info {
-+	int space;
-+	int full_space;
-+};
-+
- #ifdef CONFIG_MPTCP
- void mptcp_init(void);
- 
-@@ -151,7 +157,7 @@ static inline bool msk_is_mptcp(const struct sock *sk)
- 	       sk->sk_protocol == IPPROTO_MPTCP;
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 84d770aea722..71002d80b91d 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -871,7 +871,7 @@ struct bpf_skb_data_end {
+ struct bpf_nh_params {
+ 	u32 nh_family;
+ 	union {
+-		u32 ipv4_nh;
++		__be32 ipv4_nh;
+ 		struct in6_addr ipv6_nh;
+ 	};
+ };
+diff --git a/include/net/route.h b/include/net/route.h
+index 3fccd31eb74d..1571e1c6082c 100644
+--- a/include/net/route.h
++++ b/include/net/route.h
+@@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst_entry *dst)
  }
  
--void mptcp_space(const struct sock *ssk, int *space, int *full_space);
-+struct mptcp_space_info mptcp_space(const struct sock *ssk);
- bool mptcp_syn_options(struct sock *sk, const struct sk_buff *skb,
- 		       unsigned int *size, struct mptcp_out_options *opts);
- bool mptcp_synack_options(const struct request_sock *req, unsigned int *size,
-@@ -303,7 +309,10 @@ static inline bool mptcp_skb_can_collapse(const struct sk_buff *to,
- 	return true;
- }
- 
--static inline void mptcp_space(const struct sock *ssk, int *s, int *fs) { }
-+static inline struct mptcp_space_info mptcp_space(const struct sock *ssk)
-+{
-+	return (struct mptcp_space_info){ };
-+}
- static inline void mptcp_seq_show(struct seq_file *seq) { }
- 
- static inline int mptcp_subflow_init_cookie_req(struct request_sock *req,
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index a2aca5f3fb67..fda3a25f540c 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -3393,12 +3393,18 @@ u32 __tcp_select_window(struct sock *sk)
- 	 * fluctuations.  --SAW  1998/11/1
- 	 */
- 	int mss = icsk->icsk_ack.rcv_mss;
--	int free_space = tcp_space(sk);
--	int allowed_space = tcp_full_space(sk);
-+	int free_space, allowed_space;
- 	int full_space, window;
- 
--	if (sk_is_mptcp(sk))
--		mptcp_space(sk, &free_space, &allowed_space);
-+	if (sk_is_mptcp(sk)) {
-+		struct mptcp_space_info info = mptcp_space(sk);
-+
-+		free_space = info.space;
-+		allowed_space = info.full_space;
-+	} else {
-+		free_space = tcp_space(sk);
-+		allowed_space = tcp_full_space(sk);
-+	}
- 
- 	full_space = min_t(int, tp->window_clamp, allowed_space);
- 
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 3c2aff563575..2df8bedb2f27 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1557,13 +1557,16 @@ bool mptcp_subflow_data_available(struct sock *sk)
-  * as far as mptcp peer is concerned that data is still inflight.
-  * DSS ACK is updated when skb is moved to the mptcp rx queue.
-  */
--void mptcp_space(const struct sock *ssk, int *space, int *full_space)
-+struct mptcp_space_info mptcp_space(const struct sock *ssk)
+ static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+-					     __be32 daddr)
++					     const __be32 *daddr)
  {
- 	const struct mptcp_subflow_context *subflow = mptcp_subflow_ctx(ssk);
- 	const struct sock *sk = subflow->conn;
-+	struct mptcp_space_info info;
+ 	struct neighbour *neigh;
  
--	*space = __mptcp_space(sk);
--	*full_space = mptcp_win_from_space(sk, READ_ONCE(sk->sk_rcvbuf));
-+	info.space = __mptcp_space(sk);
-+	info.full_space = mptcp_win_from_space(sk, READ_ONCE(sk->sk_rcvbuf));
-+
-+	return info;
+-	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
++	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
+ 	if (unlikely(!neigh)) {
+ 		struct neigh_table *tbl = arp_table(dev_net(dev));
+ 
+-		neigh = __neigh_create(tbl, &daddr, dev, false);
++		neigh = __neigh_create(tbl, daddr, dev, false);
+ 	}
+ 
+ 	return neigh;
+@@ -425,17 +425,17 @@ static inline struct neighbour *ip_neigh_for_gw(struct rtable *rt,
+ 						bool *is_v6gw)
+ {
+ 	struct net_device *dev = rt->dst.dev;
+-	struct neighbour *neigh;
++	const __be32 *daddr;
+ 
+ 	if (likely(rt->rt_gw_family == AF_INET)) {
+-		neigh = ip_neigh_gw4(dev, rt->rt_gw4);
++		daddr = &rt->rt_gw4;
+ 	} else if (rt->rt_gw_family == AF_INET6) {
+-		neigh = ip_neigh_gw6(dev, &rt->rt_gw6);
+ 		*is_v6gw = true;
++		return ip_neigh_gw6(dev, &rt->rt_gw6);
+ 	} else {
+-		neigh = ip_neigh_gw4(dev, ip_hdr(skb)->daddr);
++		daddr = &ip_hdr(skb)->daddr;
+ 	}
+-	return neigh;
++	return ip_neigh_gw4(dev, daddr);
  }
  
- static void subflow_error_report(struct sock *ssk)
+ #endif	/* _ROUTE_H */
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 0b53d44f6f26..6490c8ba12e7 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2368,9 +2368,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
+ 
+ 	rcu_read_lock();
+ 	if (!nh && netif_is_l3_master(dev)) {
++		static const __be32 inaddr_any = htonl(INADDR_ANY);
++
+ 		/* The route leads to another device, this one looks it up again */
+ 		skb_dst_drop(skb);
+-		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
++		neigh = ip_neigh_gw4(dev, &inaddr_any);
+ 	} else if (!nh) {
+ 		struct rtable *rt = skb_rtable(skb);
+ 
+@@ -2383,7 +2385,7 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
+ 		neigh = ip_neigh_gw6(dev, &nh->ipv6_nh);
+ 		is_v6gw = true;
+ 	} else if (nh->nh_family == AF_INET) {
+-		neigh = ip_neigh_gw4(dev, nh->ipv4_nh);
++		neigh = ip_neigh_gw4(dev, &nh->ipv4_nh);
+ 	} else {
+ 		rcu_read_unlock();
+ 		goto out_drop;
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index 02f043e67b71..9f9857a33d2e 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -419,15 +419,14 @@ static struct neighbour *ipv4_dst_neigh_lookup(const struct dst_entry *dst,
+ 
+ 	rcu_read_lock();
+ 	dev = dst_dev_rcu(dst);
+-	if (likely(rt->rt_gw_family == AF_INET)) {
+-		n = ip_neigh_gw4(dev, rt->rt_gw4);
+-	} else if (rt->rt_gw_family == AF_INET6) {
++	if (unlikely(rt->rt_gw_family == AF_INET6)) {
+ 		n = ip_neigh_gw6(dev, &rt->rt_gw6);
+-        } else {
+-		__be32 pkey;
+-
+-		pkey = skb ? ip_hdr(skb)->daddr : *((__be32 *) daddr);
+-		n = ip_neigh_gw4(dev, pkey);
++	} else {
++		if (likely(rt->rt_gw_family == AF_INET))
++			daddr = &rt->rt_gw4;
++		else if (skb)
++			daddr = &ip_hdr(skb)->daddr;
++		n = ip_neigh_gw4(dev, daddr);
+ 	}
+ 
+ 	if (!IS_ERR(n) && !refcount_inc_not_zero(&n->refcnt))
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 78bba416dd5b..19f62005b517 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -872,7 +872,9 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
+ 		}
+-		neigh = ip_neigh_gw4(rt->dst.dev, rt_nexthop(rt, ip_addr->ip));
++		neigh = ip_neigh_gw4(rt->dst.dev,
++				     rt->rt_gw_family == AF_INET ?
++				     &rt->rt_gw4 : &ip_addr->ip);
+ 		if (IS_ERR(neigh)) {
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
 -- 
 2.43.0
 
