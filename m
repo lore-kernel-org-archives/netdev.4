@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245298;
-	b=Rduk0dM5QDdoBYT/AMgEWboaZHVRFb1P1vdVIHret6vV9cExPspg6p3NXa11BB4UK5i5
-	 GA1SfwmMgKWeM0mFIkZsQp/oEw2MUI6Ufq834DXBO1mnXm+40jXjTI+lQidSh0YAzK1w2
-	 QHhysgFCiAPbBF7wTKxOEEZncPhxwWZUAkSWv7p01f4VQuvHi8SHdLJSrtxn/KwiKsOs6
-	 rf1Eu4ETNVk8jlu0KzALLpWAuJxfK4ShMfBdxDpjLjXH24X+S+/6ke8Wg/sJLA+mDlPHo
-	 uBneAyeoK/4JvbDXoUf3/7rE+Tt2U1SQmsIJaoDGjO7H873h1EBjxOwKdW+GKfBnD+Q==
+	t=1797245354;
+	b=Lzh3IQu/QSyobb2L3vpYTm/KLWehGkEkPCpXKxufoTCDUT/a80pOg53afEN/rZvYvRdg
+	 j7liO0VRXW6YkdDT4pXc7OtOC3HkV/SjXul4nLQL9NlKWgIwJGGDSWtCYiFEGd8ZLOnMJ
+	 BCpev0Us/8yny03w1AeTsUnk0gkZhFRopWE/GMt19Guu4YZoZTZO6RiIWOkZNqONyaeR4
+	 dJQhZXe/QnMZb5RC/71ibH+xpEnAKHauEC+964l6UdTk7cJoKm0B69Ouf+zG2Rn2Zq+04
+	 CUG5Zn6jGUrtO50jr4SmvP+9gpaEvzaoM/tgq7tR718lvVkuyZD30c17J8wZZQWlY0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245354;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=XIcg+Rm9+aQNi1xNJy2mtBrsatWrjR66xIXUixoq7Ak=;
-	b=Nhz2J6URjqy0YauSHXnoJEOo/Q9jWjQ7AKfsHVREnyW1EpNc0wq6DB0VRoRRHQ/xWcf4
-	 dXwxRZ3vn1RrTFKvda66J9yrAkSvS8XkBI8Xv+0TqwC9tlhuH6wRWfIdqMWdzJYbmHd1K
-	 IQ/VV+wLGJbxMfgHhkhtWhTBc8hGK99EW0/lFUJLxQzXdyYCNe95POuuAaWBd2kkXQEfF
-	 G1acik8Cod9NCvtPCW1pZGdSZUI78I7kquW1JR9xjO+A2ZmM5dD74lmrcGiryND82mFFV
-	 ONq/rPOL5HGl9nHwX9uR9WsRjRLBf4DO/MtnKatLLddUyW8XMNV+lB6eRtgalrexwRw==
+	bh=HkfZakZTiSOy2HBEM9Fh+CUPozG+WuA89895yY/UkGg=;
+	b=UVYcPFU/VPgK427QxVh2U8dkeDe3XI0jLOb55oZeGGRi5NOvPaLyIS2MnBUrUhmsAoXa
+	 ZOtqmp+bSIW5dOVl+kSS3FwuQ1BbN6p8zFeqAcbia0cUf0QabstfELjnZIDQnwejp1TR8
+	 TGx7SZj6hlWDWbnHUfdRiJSZ2PZq04xwg3XqgzJ9PwZmNpWY/sZprJbs/UiK0LY9U3t9e
+	 S1A1RPqwWR5JYwNOD3W5vJckOuHEjS/+qkEPWL7VQEwSZEvo6wt08Fx5WcHI8dzYMDaaG
+	 o5GzP0iZ0iPe4SN+QRJnaCSgAkgQ72Xwk/iknphhXhpXatqqGrq4Kw/vYPm8h+Yw/tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=SjFN4dco;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=wciA01V5;
 	arc=none smtp.remote-ip=185.70.43.19
 Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5C5606A6A2
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE5C5606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B94606A69E
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B94606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=SjFN4dco
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=wciA01V5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797245294; x=1797504494;
-	bh=XIcg+Rm9+aQNi1xNJy2mtBrsatWrjR66xIXUixoq7Ak=;
+	s=protonmail3; t=1797245351; x=1797504551;
+	bh=HkfZakZTiSOy2HBEM9Fh+CUPozG+WuA89895yY/UkGg=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=SjFN4dcon0KHAQ2NyKZ1VQY7Be3VCyVSm0J02iqhMNHgxD4zB8zDr0r+gd3XtyhE/
-	 T/PAiqE5C1Nd1MDc4cW0grYPn/KeMLmZ8o++0omXCwdg/pY5D4bX14eD3Q8lp9KuN3
-	 OIrB7MpQ9ri0icvk5tnBC9pn6hMkp1KpUW8ffxeZIishM5aRkO5nR0yJw7qqGkD+5E
-	 iVySzU96uOFF3FKiO0MNVuDVMsqui3B4byHbtsWeATqNfYS/nAK2n61xtgsTPQtfEv
-	 eNVrMll7cPutrO0oUEnXanwcgqVABhttM23fdZxfCqIyiuKiMe6ZLpAuFBdn34i7Hl
-	 uW7YPS++CgyRQ==
-Date: Mon, 14 Dec 2026 10:48:08 +0000
-To: Julian Anastasov <ja@ssi.bg>
+	b=wciA01V5lFUblXszgBH9eakEK+DaQ+jjpTUfbbt/LLsAspxURPeMpAOmr/JBpUDei
+	 FtlRIirlQwlnYUclWy9sZuXW7u1WwmGRVEzCMrYmnVCptKWsem+38skW9es5KrK15p
+	 LE9DNAe1Qd5YBfAdratd7jm6hIieYK3LdjYcJOQ78iUFl7cQZLFuBQpAVlcyF++AdC
+	 ERHNSwvQuXjbmMTivnNCelMhwS6DeDeQ87+n6004QlEIHD0sjIESGR7fBsbAVQhN0U
+	 yRrgKRIfO2kw4ErxWTwuu779GQwPc2n7KA0+TfYsvApfibuYoD81TMlVD35UiwJzOu
+	 nxYb5vU2zYU4Q==
+Date: Mon, 14 Dec 2026 10:49:06 +0000
+To: netdev-bot+sashiko@kernel.org
 From: James Sawyer <jamessawyer@protonmail.com>
-Cc: James Sawyer <james@jamessawyer.co.uk>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, lvs-devel@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates for local routes
-Message-ID: <1KbisKAd2uOBP9U5On8tBgTxhlbvcdom-2qwzVmL2-EGjeKm4BvNiO8e7KYsDHUHT0pMvGeSC89QnXgjvhETAwl1RgsYBr_EkTJTd_W4dJI=@protonmail.com>
-In-Reply-To: <9c594deb-86c2-bbb4-67c4-8e6a87a7dd07@ssi.bg>
-References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk> <9c594deb-86c2-bbb4-67c4-8e6a87a7dd07@ssi.bg>
+Cc: james@jamessawyer.co.uk, dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next] ipv6: do not confirm the neighbour on ICMPv6 PMTU updates
+Message-ID: <YW3rmCm5U2eRwmuUGuHRtXYmcXQqT6Z0wa1OUzzXVd5u66GZsIDKutT_JJKYhcmDVXfLBuyZdNN6gxjt4E7jVWmmTcpDSrSWdz9uoHIA5tw=@protonmail.com>
+In-Reply-To: <179717771535.3136.17799827506059899204@kernel.org>
+References: <20261212-ipv6-pmtu-no-neigh-confirm-v1-1-0f0806286b79@jamessawyer.co.uk> <179717771535.3136.17799827506059899204@kernel.org>
 Feedback-ID: 659972:user:proton
-X-Pm-Message-ID: a5c871166930f92eadfe2390625e97732b0e7ba7
+X-Pm-Message-ID: 1e6b171319d4a0c91ce04b5d17289dbdcfdeb7f8
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,68 +67,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Julian,
+> This series looks like a fix, but its commit messages seem to be
+> missing some information:
+>  - How the issue was discovered
 
-On Fri, 11 Dec 2026, Julian Anastasov wrote:
-> For the remaining dsts they will get ICMP messages sent
-> from ensure_mtu_is_adequate(), so ip6_update_pmtu() still can be
-> called by udpv6_err_update_exception():
+Found by reading the ICMPv6 error paths while looking at what an
+off-path sender can influence with a forged Packet Too Big, with an
+AI assistant helping with the code reading. It was then confirmed with
+the two-router failover test described in the commit message (QEMU
+guests, packets forged between network namespaces only).
 
-You're right, and thanks for the pointer. I reproduced it on net-next
-71a58f7ebc7c with your "ipvs: pass correct sk to update_pmtu and on
-tunneling" v6 applied: an unconnected UDP local client sends 1400-byte
-DONTFRAG datagrams to a VIP that IPVS tunnels to a real server with a
-1360-byte tunnel MTU. Without 2/2, the Packet Too Big from
-ensure_mtu_is_adequate() puts "mtu 1360" on the VIP route and the
-client's second send fails with EMSGSIZE. With 2/2 no exception is
-created and the second send goes out at 1400 again. IPv4 still worked
-with 1/2, but only because udp_err() also calls ipv4_sk_update_pmtu(),
-which 1/2 did not change.
-
-That exposed a hole in 1/2. A forged error whose quoted source port
-matches any unconnected UDP socket on the host (0.0.0.0:5353 in my test)
-still puts "mtu 600" on 127.0.0.1 through ipv4_sk_update_pmtu().
-
-For v2 I would accept an update on a local route only when the ICMP
-error arrived on a loopback device. The check would go in
-ipv4_update_pmtu(), __ipv4_sk_update_pmtu(), ipv4_sk_update_pmtu() and
-ip6_update_pmtu(), which ip6_sk_update_pmtu() also calls. Errors the
-host generates for itself, including the ones from IPVS, are delivered
-on lo. An error from another host cannot be about a packet to a local
-address, because such a packet never leaves the host:
-
-static bool ip6_rt_pmtu_ignore_local(const struct dst_entry *dst,
-=09=09=09=09     const struct sk_buff *skb)
-{
-=09return (dst_rt6_info(dst)->rt6i_flags & RTF_LOCAL) &&
-=09       !(skb->dev->flags & IFF_LOOPBACK);
-}
-
-and the same with rt->rt_type =3D=3D RTN_LOCAL for IPv4.
-
-Tested in network namespaces on net-next 71a58f7ebc7c plus your v6,
-with KASAN, comparing the base kernel, + v1 and + v2:
-
-  IPVS local client, unconnected UDP, IPv4  learns 1380 on all three
-  IPVS local client, unconnected UDP, IPv6  learns 1360 on base and v2;
-                                            never learns with v1
-  forged error via the UDP socket path,     mtu 600 on base and v1;
-  quoting 127.0.0.1                         none with v2
-  forged errors quoting 127.0.0.1, a VIP    exception on base;
-  on lo, or an own IPv6 address             none with v1 and v2
-  forged errors quoting a remote address    exception on all three
-  IPVS TCP local client over IPIP           works on all three
-
-KASAN, lockdep and WARN reported nothing.
-
-One case I have not tested is VRF. As far as I can tell, an error that
-the host generates for itself inside a VRF is delivered on the VRF
-device rather than lo, so with v2 an IPVS local client in a VRF would
-no longer get these updates. Is that a setup IPVS needs to support?
-
-If this direction looks right to you, I'll send it as v2.
-
-Regards,
+Thanks,
 James
 
 
@@ -136,60 +85,134 @@ James
 
 Sent from ProtonMail, encrypted email based in Switzerland.
 
-On Friday, 11 December 2026 at 4:20 PM, Julian Anastasov <ja@ssi.bg> wrote:
+On Sunday, 13 December 2026 at 4:02 PM, netdev-bot+sashiko@kernel.org <netd=
+ev-bot+sashiko@kernel.org> wrote:
 
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 >=20
-> =09Hi James,
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 1
 >=20
-> On Thu, 10 Dec 2026, James Sawyer via B4 Relay wrote:
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
 >=20
-> > The socket-less PMTU handlers, ipv4_update_pmtu() and ip6_update_pmtu()=
-,
-> > apply the MTU from an ICMP error to the route for the destination of
-> > the quoted packet. They do not check whether that route is local. So
-> > any host that can reach another can lower the PMTU of the other host's
-> > own addresses: 127.0.0.1 and addresses on lo for IPv4, and the host's
-> > addresses and addresses on lo for IPv6 (not ::1). One error lasts
-> > ip_rt_mtu_expires / ip6_rt_mtu_expires and the next one renews it.
-> > With default sysctls this takes the MSS of new loopback TCP connections
-> > from 32741 to 548 and makes DF UDP sends to 127.0.0.1 over 600 bytes
-> > fail with EMSGSIZE; on IPv6 the local MSS goes from 32732 to 1208.
-> >
-> > This is an RFC because commit 097576468448 ("ipv6: allow PMTU
-> > exceptions to local routes") allows exceptions on local routes on
-> > purpose, for IPVS with a local client and a tunnelled real server. As
-> > far as I can tell IPVS creates those through dst->ops->update_pmtu(),
-> > passes only outer tunnel headers to ipv4_update_pmtu() and does not
-> > call ip6_update_pmtu(), so these patches leave it alone. Julian, is
-> > there anything else that relies on the socket-less path for a local
-> > route?
->=20
-> =09IIRC, that should be all for IPVS because ip_vs_icmp_xmit_v6()
-> does not send ICMP for ICMP errors. But see below for ip6_update_pmtu().
->=20
-> =09For your information, there is a pending patch that reduces the
-> set of dsts that will get the update_pmtu() indication:
->=20
-> https://lore.kernel.org/lvs-devel/20261120174405.93587-1-ja@ssi.bg/
->=20
-> =09For the remaining dsts they will get ICMP messages sent
-> from ensure_mtu_is_adequate(), so ip6_update_pmtu() still can be
-> called by udpv6_err_update_exception():
->=20
-> https://sashiko.dev/#/patchset/20261210-local-route-icmp-pmtu-v1-0-7ea407=
-a05d22%40jamessawyer.co.uk
->=20
-> =09These exceptions reduce the MTU from local client to
-> VIP when the packets are forwarded via some tunnel server.
->=20
-> =09As you noted, ipv4_update_pmtu() is called with the
-> outer header (tunnel endpoints) in ip_vs_in_icmp() while
-> maybe_update_pmtu() uses the original dst and sk as used by
-> the local client.
->=20
-> Regards
+> - [High] The fix is incomplete.
+> - [Low] The commit fixes a remotely triggerable, user-visible problem:
+>   forged ICMPv6 PTBs from any host defeat NUD and delay default-router=
+=E2=80=A6
 >=20
 > --
-> Julian Anastasov <ja@ssi.bg>
 >=20
+> ipv6: do not confirm the neighbour on ICMPv6 PMTU updates
+>=20
+> This patch makes ip6_update_pmtu() pass confirm_neigh =3D false to
+> __ip6_rt_update_pmtu(). Without it, a forged ICMPv6 Packet Too Big
+> refreshes the next-hop neighbour entry, which defeats NUD and default
+> router failover. The commit message argues that a PTB anyone can forge
+> is no evidence of two-way communication, and that TCP still confirms
+> only after its sequence number check.
+>=20
+> > diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> > index 7abf78b623384..cbfa3dbe3d8e4 100644
+> > --- a/net/ipv6/route.c
+> > +++ b/net/ipv6/route.c
+> > @@ -3021,8 +3021,12 @@ void ip6_update_pmtu(struct sk_buff *skb, struct=
+ net *net, __be32 mtu,
+> >  =09};
+> >
+> >  =09dst =3D ip6_route_output(net, NULL, &fl6);
+> > +=09/* The ICMPv6 error that got us here is not proof that the next hop
+> > +=09 * received anything: its source is not verified, so do not confirm
+> > +=09 * the neighbour.
+> > +=09 */
+> >  =09if (!dst->error)
+> > -=09=09__ip6_rt_update_pmtu(dst, NULL, iph, ntohl(mtu), true);
+> > +=09=09__ip6_rt_update_pmtu(dst, NULL, iph, ntohl(mtu), false);
+>=20
+> [Severity: High]
+> Does a forged PTB still confirm the neighbour through the in-tree QUIC
+> stack? quic_packet_rcv_err_pmtu() in net/quic/packet.c still passes
+> true:
+>=20
+> net/quic/packet.c:quic_packet_rcv_err_pmtu() {
+>     ...
+> =09=09dst =3D __sk_dst_get(sk);
+> =09=09if (dst) {
+> =09=09=09dst->ops->update_pmtu(dst, sk, NULL, info, true);
+>     ...
+> }
+>=20
+> The only thing that ties the PTB to a connection is an address-based
+> lookup on the quoted 4-tuple, with no connection ID, packet number or
+> crypto check:
+>=20
+> net/quic/packet.c:quic_packet_rcv_err() {
+>     ...
+> =09 * reversed compared to incoming packets. Only address-based socket
+> =09 * lookup is possible in this case.
+> =09 */
+> =09quic_get_msg_addrs(skb, &daddr, &saddr);
+> =09sk =3D quic_sock_lookup(skb, &saddr, &daddr, sk, NULL);
+> =09if (!sk)
+> =09=09return -ENOENT;
+>=20
+> =09if (quic_get_mtu_info(skb, &info) || !quic_sk_accept_pmtu(sk, skb)) {
+>     ...
+> }
+>=20
+> As far as I can tell, paths->plpmtud_interval is never set anywhere in
+> net/quic. That means this confirming branch is the one that always runs.
+>=20
+> The same PTB first goes through udpv6_err_update_exception() ->
+> ip6_update_pmtu(), which this patch fixes. It then continues along:
+>=20
+> icmpv6_rcv()
+>   udpv6_err()
+>     __udp6_lib_err()
+>       __udp6_lib_err_encap()
+>         quic_udp_err()
+>           quic_packet_rcv(sk, skb, true)
+>             quic_packet_rcv_err()
+>               quic_packet_rcv_err_pmtu()
+>                 ip6_rt_update_pmtu(..., true)
+>                   __ip6_rt_update_pmtu()
+>                     dst_confirm_neigh()
+>=20
+> __ip6_rt_update_pmtu() calls dst_confirm_neigh() before the
+> IPV6_MIN_MTU and dst6_mtu() early returns, so the MTU value does not
+> matter here either.
+>=20
+> A QUIC peer, or anyone who knows or guesses the 4-tuple, could send one
+> PTB per second through the working router, quoting victim:port ->
+> attacker:port. Wouldn't that keep the dead preferred router REACHABLE,
+> just as the commit message describes?
+>=20
+> Should quic_packet_rcv_err_pmtu() also pass false, either in this patch
+> or in a follow-up?
+>=20
+> >  =09dst_release(dst);
+> >  }
+> >  EXPORT_SYMBOL_GPL(ip6_update_pmtu);
+>=20
+> [Severity: Low]
+> This isn't a bug, but the commit has no Fixes: tag and doesn't say
+> whether it is meant for net or net-next. The behaviour is remotely
+> triggerable and user-visible.
+>=20
+> Commit bd085ef678b2 only kept the existing confirm by passing true from
+> ip6_update_pmtu(). The unconditional confirm in the IPv6 PMTU path is
+> older than that.
+>=20
+> Could a Fixes: tag be added that points at the commit which first added
+> the neighbour confirm to the IPv6 PMTU update path?
+>=20
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261212-ipv6-pmtu-no-neigh-confirm-v1-1-0f0806286b79%40jamessawyer.co.=
+uk
 > 
