@@ -1,88 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267576;
-	b=KA9IQjqJZH/tyEa5yLnaw2hB5R0sdvGf9KXrMlFeBYkqQx/pBBNlIhRXJqCFdVrHOOd2
-	 18Aoboupx+w0KNz2iy7XkWQpS7Tz+yLkl2LUzwYyFfA6dJRVZVf7f8daIIqOD4KPX9ySk
-	 ZjZNCtyDLYISHnjSNoCRLTTEfJZjGkE+QLIEeMMyXE/0G0cTgTYBmxWqVHoTXRQiqFRka
-	 M+Wd9myw+udFXcZ29DkI308gOwEJRuAHrYsyg6xXYFlh5BMUd32tO1f5ulMGY9hL+7iZR
-	 a0jYGa6fSfpSl5fK5LPNlpfNluoQw56bPdoWV5BwtwgBs1Kzmkfj2pJpXb7mrEL/JCA==
+	t=1797267596;
+	b=IqkQYPKJvt0Dor48g8h2++RnwKZ7r7Px/GZmvLYn3+FNb/5gOzImOPzSlogL6f7GMz/w
+	 DDtr+JMbq0Fx3PH2h817C1oEAQV7Z1UtgJMX4PhucIaVLCCoMO48iQU4V8m9gpwVawJCC
+	 KJpqp7lhnzuHQyrUivbwAmH1ZfQT/MpSUWUj85UGU3ojXPnUzaKlRp0pEq0Ey5rWgwKaI
+	 AEF63CTxH/9td8GhZ6AtxccuaJY8lulvT5xMbdf/Q7ejQJjIvYt449ZAXrSua4GhX+uOy
+	 KHCsi/bdCkGYz0IbaikHi96PbRPj26rlqXq/CjHXx9IqYTf8dXIatxQD8awAbr7DJnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267576;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267596;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Organization:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cj4QDY2Jg2H1QmU/6dQToyKy3TeTDqB17kYkmf76TEk=;
-	b=jT43O436qCd7c8LyYiQeC5ZJIq54AFEvqTfXJNE1zYYXalhvjxEvS3W/v4GNZiKT4Jxz
-	 bIu6JHfaWKmB9JgmJ1kcJr1Xd8WcDLFNaCmKXiS/jyDKQsK/0SrU4u7Sjpcbw8Rv+CWn3
-	 hzk8e0xvN5isknwPN3aIwkR7qwmDlXkXOLPEe5rzixX7PvNfcVE0IQZIIwI8zXt7JjmkD
-	 d3oNHwl63O4U0QnMIzxr3YOxIyaYRv3gbx1IO69najtn/K8SY3hYBKteaA0Ay4kM6h95x
-	 G8e6RAxKj7GV88mXomber5QL1GtRKC3SNs5CgBoGf2eO3JKgI+5aTa84PwFD2am5Hjg==
+	bh=4TOoERl7+WdjevLBZ4/TXTHbPO9UHCFI1h9QkYOvMYQ=;
+	b=QTZ4ajp7UoyrE4U98bpvWRlsu5CutEbsEUIifIL17ZP+64JqIkT1wRHLD4SnLQJJoyD5
+	 ljKeg6PfwNVHl6pygtfz026AV+83cuFDiPsIcgDpZjTFlURa1Q/fnzkJ+BTAvtUQCkafV
+	 2O3ygnKepMklDg1FHDNz0trV3FBaoVMC0tNtKTgoFEhf81FBtXXeVvDe38c5x7d6xTi+O
+	 soJeeulkd/LvB0EJ4VKSKami4tfoCKU2nT9WKJZrOzCF89fJjVb7A9PKNUZRfbeCmtCO3
+	 ei+sQeVnWSkUqHkvuDD4kcCShY1TIA89I724OMOBTNxcaQjCbo2cI04sxwgu+58NkCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wWup7qxz;
-	arc=none smtp.remote-ip=91.218.175.168
-Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC38606A338
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 16:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC38606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lhr0F+vb;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4574E606A32E;
+	Mon, 14 Dec 2026 16:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4574E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wWup7qxz
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=m+tCJSGB353VtoqA+/FBS5XBsCX8J9FTCq3GsE3kvWU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797267573; v=1; x=1797872373;
- b=wWup7qxzhyLLq4WqyguzYXHg15fQnewK0/fewvBGLFiL0diWjbsJlO59NS4o/uJL2W8R+W5y
- dyHp5YsJBEPIXfW3WnKTt7vN6gF5GMC12EK47mQ7o2iO4T5duuS4lFsyb3T0qor3RXPxVZ0JtrJ
- LQCzLogOT/VnKpgmPSR62S/Q=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 3bd7935c75656fb6;
-	Mon, 14 Dec 2026 16:59:33 +0000
-X-Mizu-Trace-ID: 3bd7935c75656fb6
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Al Viro <viro@zeniv.linux.org.uk>,
-	brauner@kernel.org,
-	jack@suse.cz,
-	gregkh@linuxfoundation.org,
-	rafael@kernel.org,
-	dakr@kernel.org,
-	johan@kernel.org,
-	pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	hawk@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	kas@kernel.org,
-	harry@kernel.org
-Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer size
-Date: Mon, 14 Dec 2026 08:58:50 -0800
-Message-ID: <20261214165931.3288986-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261209112535.1abd1229@pumpkin>
-References: <20261208222408.67218-1-usama.arif@linux.dev> <20261208222408.67218-3-usama.arif@linux.dev> <20261209112535.1abd1229@pumpkin>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lhr0F+vb
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6F3211476;
+	Mon, 14 Dec 2026 08:59:51 -0800 (PST)
+Received: from [10.57.80.160] (unknown [10.57.80.160])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 477253F628;
+	Mon, 14 Dec 2026 08:59:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797267594; bh=IjSo8jKllCCmjBHOBrmRF1zM3fVQY7DtkLGMO3q/Ktw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lhr0F+vbgWFVQ3c1dRvayhrH1nEBsTcaDnpKO90bt8omg6VdmyffrMtdQT0RGQTSu
+	 Gt967HTPzlnCSZ0wiT2Bv6EROXPjGvnaMpopXoWa5JKPiDffa6UpqGAHHh9OctOudC
+	 SalmTmaI1+EYws5j0xjedMMEw/EBrnMPnKVKeP+M=
+Message-ID: <795350b1-1556-4a20-8492-23ee47176c73@arm.com>
+Date: Mon, 14 Dec 2026 16:59:46 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,49 +54,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: linux-next: manual merge of the bpf-next tree with the arm64 tree
+To: Mark Brown <broonie@kernel.org>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Eduard Zingerman <eddyz87@gmail.com>, Daniel Borkmann
+ <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>,
+ Networking <netdev@vger.kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ Linux Next Mailing List <linux-next@vger.kernel.org>,
+ Will Deacon <will@kernel.org>, Ada Couprie Diaz <ada.coupriediaz@arm.com>
+References: <ayAPBqgTKrRA8nLB@sirena.org.uk>
+From: Ada Couprie Diaz <ada.coupriediaz@arm.com>
+Content-Language: en-US, en-GB, fr
+Organization: Arm Ltd.
+In-Reply-To: <ayAPBqgTKrRA8nLB@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 9 Dec 2026 11:25:35 +0000, David Laight wrote:
-> On Tue,  8 Dec 2026 14:23:33 -0800
-> Usama Arif <usama.arif@linux.dev> wrote:
+Hi Mark,
+
+On 14/12/2026 15:45, Mark Brown wrote:
+> Hi all,
 >
-> > Let the opener set the size of the first buffer and have sysfs ask for
-> > PAGE_SIZE, so that the default can shrink without every sysfs read on
-> > 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
-> > seq_preallocate(), the buffer is still allocated by the first read or
-> > seek, so sysfs files that are opened only for writing, or never read,
-> > don't pay for it.
-> >
-> > [...]
+> Today's linux-next merge of the bpf-next tree got a conflict in:
 >
-> If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
-> code can go away for readers.
-> That would let a whole lot of 'slightly dubious' duplicated code
-> be deleted.
+>    arch/arm64/include/asm/insn.h
+>
+> between commit:
+>
+>    91df52e0ba0a9 ("arm64: insn: clean-up memory barrier types")
+>
+> from the arm64 tree and commit:
+>
+>    5e78ba604d50e ("arm64, insn: Drop the unused outer shareable barrier types")
+>
+> from the bpf-next tree.  This kept Ada's version of _MB_OSH, there was a
+> case statement referencing it and they're both cleanups so it seemed the
+> better side to err on.
+>
+> I fixed it up (see below) and can carry the fix as necessary. [...]
+>
+Thank you for taking care of the conflict Mark, the fixup looks OK to me.
+> 							[...] This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
+>
+I share Will's sentiment : it would be great for changes to the arm64 insn
+framework to go through the arm64 tree, and get some eyes from our side as well.
+Especially as we do use it in the arm64 tree for patching, KVM and other logic  !
 
-seq_set_initial_size() doesn't allocate, on purpose.  kernfs calls
-->open for every open, including O_WRONLY ones, so an "echo foo >" to
-most sysfs attributes goes through sysfs_kf_seq_open().  If it
-allocated, each of those opens would also allocate a PAGE_SIZE read
-buffer it never uses (64K on 64K pages, zeroed with init_on_alloc).
-Today those opens allocate no read buffer.  Checking FMODE_READ would
-avoid that, but for readers it only moves the same single allocation
-from the first read to open, which is what seq_preallocate() does.
-
-seq_preallocate() is in next, from Christian's procfs work.  Moving
-kernfs's ->prealloc reads over to seq_file would be a separate cleanup.
-->prealloc was added so md's userspace metadata handler can write its
-sysfs files without allocating.  Reads share that buffer only for
-consistency, so the write side stays either way.
-
-> Once the buffer is allocated (by open for pre-alloc, or the first read
-> otherwise) it isn't freed until close - so it doesn't really make much
-> difference to the amount of kernel memory a user process can keep allocated.
-
-Right, the series doesn't try to change that bound.  What it changes
-is the cost of each open and read: 64K allocated, and zeroed with
-init_on_alloc, for files like /proc/<pid>/stat that return a few
-hundred bytes. 
-
-Thanks,
-Usama
+Kind regards,
+Ada
