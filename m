@@ -1,108 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247124;
-	b=2xaj1LN6ALec48RMt/ZJdTfTm97WAr46wOskOaeY0TZXZI3jK6tLNJx5Gz/2jCX29AP+
-	 NnH1Nagb1hGa2VZVIfU7apE/76JdWmNwHd6h5JIyXJKfCkia32Xprk1AA/HLoo8WQ7GRV
-	 FWhAlv2prTwpcG+bNGRFZDZ3MjLyv3JNUXGl3a1PnPS3JgTO/rDlI+yfMPNdMdpBrkghw
-	 dcSXyTf/Bcmhz+0JHYwOodPaD4T4xC0c3y4EgNbSrrkCMKDCrSMa7oUE0hUMR5p+t6ccs
-	 ANGkrgx1MVXu+VFGTXmO0rlsH0QP5O6+fz10sEU55n2WWTrIY+zXJx23/PnOeipWYQg==
+	t=1797247163;
+	b=RCG3Kv9T4KFmfYSbvNOxC9be5UD1iw/6ravu+xV5AAnpcuMimmteSwzZzD6BWAX3n59t
+	 1A48Y3R6aHbE1dSDb7RdhliJjP0ngFDhudGuTkdYNYYY3Uuwvg/pEMevEO7oqVFI2+aOU
+	 3Bt+LVRtSzVW49ehxHuOm9Ub/Fc8WHT6ctwMBhfF1F7GCKnq80zMP1ljhdh7C0vIQldza
+	 7xsY4cc3+RYqSAidUjcU3cTIqND0tLSoEmqRL38zEm5Sgu8B/ZDEK6goq49NnFJGeNuGt
+	 cdoMyYXO/u+rbrb8k8XsJAtcJsJNWDjZ83hA2ROVxHcZskH2whi8e0uHnhv64J3/iww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247124;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
-	b=IEEFceVc1iB3FP8ERdvC1s1a77An4+/Lui0E6jEiRGJ/CPKqb/kyZHezvoyHTPkaP+Ha
-	 tWUvH6RI89AlgBMyt8w5T3DOfiS+hsnBledeoMui0uf8xsG5LTXnNui1zd31+ZQvAJQb1
-	 h6sCjoGGhxb41Q/qiG2vaDJ6V54KTsWJbcgbY0YGx8nLwLVmKJ3xrqdWHpKsp8RIYQLSt
-	 uJJ//0Whhd/GHD/jPgwojRAWdD0ompLBJxqYpFWLD6ViBBTjCLgGAXoBuqrZHZWePSGnJ
-	 UTwyFJwxvQBG3XlSN12I/rlK4WfdyIBBPIxe0O+8KKicUda2QdmZXNbfnIu61Z203hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247163;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xRsopmNdnQc0hj2Y6XlzpLPIHQqrX0Un4QXfWuUkfZo=;
+	b=W8MkPz9G0IwShkuf8/gbf8rMr2nzIdKlDSXHUI+W091mmtjqjVyPtFm9ePVOjj4fFtqf
+	 yCz245cFfNqE0HKCDaHFTUfAvXoQjRlckZ0MK72mq5guLbm/68rzk64ZNinvzrlg8N0gW
+	 Efl2JnfnvC2c7Dvc6y9ddFbYEmLHezjJ8wbsEVu85Ue8AXRJCe9hbLJcdG9aewocm18L0
+	 b13EITiFICpvmfsP3rLMknjVr+ECflQRPipTKw53B6D1GkmM6/qEYynjNN5EPi9RVpep6
+	 ZPyXCaKUhUEMPuxUSw2K41Kpg4zajoKz/qcRPNFLTlXqO6SoVq4IDA0Ad5mQBhhgtdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pk1R7Z92;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dXZPGzgS;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVqr8dxF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A259606A68F
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:18:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A259606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F149606A6A0
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pk1R7Z92;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dXZPGzgS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797247117;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
-	b=Pk1R7Z92lg3ssrNTR61sPUQSlkjFwV0K+HxdAjC/ywR8SoXR/HZIQQ2u+prQTZ5mgpeqDx
-	wmuR1AiC09gLvMIlb9ngcM2c/Ma8BCtIyM6CZzB9JmShSab2rl7zvXIm1zIwlbPJu2xjU+
-	u+I4qoryOhcdVWDzRSzPgB6W55dA9ck=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-616-FxgRzFdmNq-o6JGwG-HmJA-1; Mon, 14 Dec 2026 11:18:34 +0000
-X-MC-Unique: FxgRzFdmNq-o6JGwG-HmJA-1
-X-Mimecast-MFC-AGG-ID: FxgRzFdmNq-o6JGwG-HmJA_1797247113
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so3152445e9.2
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:18:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797247113; x=1797851913; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
-        b=dXZPGzgSLaJfoiIwYmebczIgcmD0AWsqQhJQRn8fLG+M/HVYZXrimBEkzz7Z4m99IT
-         DTz9/S5s09Mv87NCbhtdbY6l23Uup0RmicxVkcvbBSvSwgL2+lyFI0vIQErZv+HLj46E
-         mtr969n9F/m62DV9Rjt/e7smTa8vTEyWpzr3p8tWPVN8AYLvuwHzmUHTGY9xyIK7pzhr
-         C6FJKXNzAlcMdIlmqGET+qeGZ10gGnWJHvLydw03h1yZ1V2/LSCO+v8Y/mCfh7EXsjTj
-         KaHwaYlVdUQEznc0UrVqn2d1EX/HkUOLbrwe3foMQdRabcjwY8lf0SMPK/ZCUOHuD38r
-         TCuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247113; x=1797851913;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bh7bUFy5qc0noaoSG65raHn4M+4BH9PD3LtnYvDdH7c=;
-        b=f+c+XhD/t9/CUTyl67O+RWcRmcJq8tywtG4f5ytZXY3sv+mU+6gRmPLzbjZeVSDuYC
-         2Bql0cLhu8muj/+Ae5FBgt83fJtyKrFqRKy+98pLUVA+XT59bN4w19nOztmTKER2kAz1
-         UiAPhs3zOOIz1LqVwguD2X+CWQP3ZCPtEZFeXMfAwP7OqkEmBIqgfS1ZBCGHJY35j2aa
-         4POoq4ey0bNcfg46e9kGwY/OnW9wC3ij+0EHVe76003dT1aRFqpIa/+NSUESCTGYaYg3
-         SGSG2UM9EYZA7T3W1RP3DnapSHgSWRgdNenQmSLc6q2pDf9hiZ4Ux9sJm2N8OXi4H/FR
-         7VIQ==
-X-Forwarded-Encrypted: i=1; AL+hErF4VGk3MFdSUUOCy8CCHOWrrnTa3w0I1pmdwfedj4+Jc4YtgfQkfczjlnpuMmR1HiQ6QBLgIT4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mjpBQ2rlbBjXhhYNnLBj3JjtQQUvAuURlaLnusarMMaDnlz1y
-	hyKO3m+MbmOnLKXnkX4BHXnaH8SIxqTeKdzm2U7d9+u5MyFiAZFOZCSQgb8UfyeKnegtdSWXSPt
-	oybs2vM4WGiiPYquLdxyIkzdso0rZIlbBP95eCr6ro0z5kxGMoNMMhBeniA==
-X-Gm-Gg: AZFdTZfAmxbMfn6BgvTpEiHy+GQ5ncwL/tm5c16NhGTd6NxZiaxCnZV3eun3LwFARol
-	2vZU/aZzUbI2GEedgI4wKslgRog8t8huA35SSS8Mzeq4IvhBJGFKvdcvPb51Qdgx81DQbSNY29I
-	UTGdos5hExf6KtRXTPC1URPQedzRjqbdZn8qn8CsAQc35rR5nC8x9wuZxp508VHbkwkcMdYP69+
-	vsjatamJ0cvSOMk0yhME0H2HtSqx+dz2RbU06Bz/HH/2EeRKTazRJiMAg17kHN9ouaEksdp7kMx
-	Seex90H6Zn6ibMfmUA4wAxJDaUnUzUKTnfFlH/9XjHKVBAI1zuQ4d2AZYrtNZOpXO5RlVc2Mi/X
-	VppiyNhar2X0Gt1qXvytw+Y9wl+wrun4V6b8YRL/3cqZM4JBYwWMunng143cuXMCBlDa85f5JNY
-	SSPiHW3vIYhd0LeDbBOHL1mmog0DBZWHSCX6rXIIo8S6Zz
-X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id 5b1f17b1804b1-4bc88d50af8mr85489645e9.17.1797247113213;
-        Mon, 14 Dec 2026 03:18:33 -0800 (PST)
-X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id 5b1f17b1804b1-4bc88d50af8mr85489255e9.17.1797247112835;
-        Mon, 14 Dec 2026 03:18:32 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm269416955e9.15.2026.12.14.03.18.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:18:32 -0800 (PST)
-Message-ID: <771dc183-61f2-42f3-9616-69224e9d54a6@redhat.com>
-Date: Mon, 14 Dec 2026 12:18:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVqr8dxF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE90B1F00936;
+	Mon, 14 Dec 2026 11:19:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797247162;
+	bh=xRsopmNdnQc0hj2Y6XlzpLPIHQqrX0Un4QXfWuUkfZo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nVqr8dxFcvlx3wR6Vpn8Wy3hFR8QBPncdZhIeQ9kn7XeloxaOD0jHExzsBs2vzr0J
+	 R7lUu6atZ+Bsw57MxNWo5zec7yp9gbe6Exs5lzrS23dtOJp0sxRr5l+BlLjb1SXdQq
+	 c19sVSxQrGot1tEJaFNEUvf7kB4G8V/5Vf50V1DTf4FhA+taFuLvZOQKqCDb6RJ4dM
+	 4NLVTJe9njsGpBmpVoWQbwkFQv2r+KWTvDIbULcHV5FZia3Rm067VtEqO6GOyNsX/s
+	 rMwZ+WGioQxCJg9C1kvkYVqKtBGcbZN/QpVRD8DZUlJJYsTqDWqxfc99JKSvlK60W5
+	 UVe49td4HIytw==
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix flexible PPS outputs 1-3
+ before core 3.20
+From: netdev-bot+sashiko@kernel.org
+To: jjc@jclark.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 0x1207@gmail.com,
+ fancer.lancer@gmail.com, jacob.e.keller@intel.com,
+ lorenzo.bianconi@oss.qualcomm.com, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Mon, 14 Dec 2026 11:19:21 +0000
+Message-ID: <179724716145.3136.6036174580239834977@kernel.org>
+In-Reply-To: <20261210111619.874604-1-jjc@jclark.com>
+References: <20261210111619.874604-1-jjc@jclark.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,51 +67,128 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v8 0/2] net: dsa: sja1105: preserve the PTP_CLK pin
- function on disable
-To: Ahmad Byagowi <ahmadexp@gmail.com>, netdev@vger.kernel.org
-Cc: richardcochran@gmail.com, horms@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, olteanv@gmail.com, andrew@lunn.ch,
- linux-kernel@vger.kernel.org
-References: <20261208002852.27463-1-ahmadexp@gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261208002852.27463-1-ahmadexp@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/8/26 01:28, Ahmad Byagowi wrote:
-> The EXTTS and PEROUT callbacks share the PTP_CLK pin. Disabling one
-> function must not switch a pin still used by the other function.
-> Keep disable behavior independent of the mux selection.
-> 
-> Changes since the mixed v7 series:
-> - Split out driver patches 1 and 2 as suggested by Simon Horman.
-> - Keep the EXTTS code unchanged and carry its Reviewed-by.
-> - In PEROUT, select the pin only after validating and programming
->    the timing registers. Do not add rollback after the start command.
-> 
-> Previous series: https://patchwork.kernel.org/series/1224818/
-> Split suggestion: https://patchwork.kernel.org/comment/27445059/
-> 
-> Coding-assistant support was used to revise the PEROUT patch, prepare
-> the local regression fixture and edit the changelogs. The mux ordering
-> follows Simon Horman's review.
-> 
-> Validated with standalone tests that execute the driver callbacks
-> against modeled SPI and clock operations, and PTP/SJA1105 object
-> builds on x86_64 and i386 (allmodconfig/allyesconfig, W=1,
-> KCFLAGS=-Werror). No physical switch was tested.
-> 
-> Ahmad Byagowi (2):
->    net: dsa: sja1105: keep pin function on EXTTS disable
->    net: dsa: sja1105: keep pin function on PEROUT disable
-> 
->   drivers/net/dsa/sja1105/sja1105_ptp.c | 16 +++++++++-------
->   1 file changed, 9 insertions(+), 7 deletions(-)
-Given both issues addressed here are present since day-1, there
-is no H/W testing, and we are very late in the cycle, I'm applying
-them to net-next.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-/P
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In dwxgmac2_flex_pps_config()
+  (drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c), PPSEN0 is put…
+- [Medium] On XGMAC cores before 3.20, if PPSEN0 is clear, disabling
+  output 1-3 returns success but the output keeps pulsing.
+- [Low] On XGMAC cores before 3.20, enabling periodic output 1, 2 or 3 in
+  dwxgmac2_flex_pps_config() now clears XGMAC_PPSx_MASK(0) and sets…
+
+--
+
+net: stmmac: xgmac: fix flexible PPS outputs 1-3 before core 3.20
+
+On XGMAC cores before 3.20, PPSEN0 switches every PPS output between
+fixed and flexible mode, and PPSEN1-3 are read-only. Since db456d90a4c1,
+enabling outputs 1-3 has left them stuck at fixed 1 PPS. This patch
+changes dwxgmac2_flex_pps_config() so that, on those cores, enabling
+outputs 1-3 clears output 0's field and sets PPSEN0.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index c43e8c597a09c..aff2db4139bad 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -1181,16 +1181,27 @@ static int dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
+
+[ ... ]
+
+>  	val |= XGMAC_PPSENx(index);
+> +	if (index && !(val & XGMAC_PPSENx(0))) {
+
+[Severity: Medium]
+This handling only runs on the enable path. Can the disable path still
+hit the problem the commit message describes?
+
+Earlier in dwxgmac2_flex_pps_config(), the disable branch returns before
+it reaches this code:
+
+	if (!enable) {
+		val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
+		val |= XGMAC_PPSENx(index);
+		writel(val, ioaddr + XGMAC_PPS_CONTROL);
+		return 0;
+	}
+
+On a pre-3.20 core, XGMAC_PPSENx(index) is read-only 0 for index 1-3.
+PPSEN0 keeps whatever value was read back from the register.
+
+According to the commit message, every output carries the PPSCTRL0
+fixed mode signal while PPSEN0 is clear. PPSEN0 is clear after boot, and
+after a MAC reset clears MAC_PPS_CONTROL.
+
+In that state, would a PTP_PEROUT_REQUEST with on=0 for output 1 return
+0 while the pin keeps putting out 1 PPS? The path is:
+
+stmmac_enable()->stmmac_flex_pps_config()->dwxgmac2_flex_pps_config()
+
+with enable == false.
+
+The commit message's diagnosis, "sets only the requested output's PPSEN
+bit, so outputs 1-3 stay in fixed mode", seems to fit this branch too.
+Should the same PPSEN0 handling be applied before the STOP command is
+written?
+
+> +		u32 version = readl(ioaddr + GMAC4_VERSION);
+> +
+> +		if (FIELD_GET(DWMAC_USERVER, version) == DWXGMAC_ID &&
+> +		    FIELD_GET(DWMAC_SNPSVER, version) < DWXGMAC_CORE_3_20) {
+
+[Severity: Medium]
+Does this check leave XLGMAC uncovered? dwxlgmac2_ops also uses this
+function:
+
+	.flex_pps_config = dwxgmac2_flex_pps_config,
+
+hwif.c matches XLGMAC with .dev_id = DWXLGMAC_ID (0x27). That means the
+USERVER == DWXGMAC_ID test is never true on XLGMAC.
+
+Before db456d90a4c1, the enable path set XGMAC_PPSEN0 for every index on
+both XGMAC and XLGMAC. That commit changed both to
+XGMAC_PPSENx(index). This fix restores PPSEN0 only on XGMAC.
+
+Suppose XLGMAC's MAC_PPS_Control works like pre-3.20 XGMAC, with only
+PPSEN0 writable and acting as the global fixed/flexible switch. Would
+outputs 1-3 on XLGMAC then still put out 1 PPS after this patch?
+
+Was XLGMAC checked and found to be unaffected? If so, could the commit
+message or the comment say so?
+
+> +			val &= ~XGMAC_PPSx_MASK(0);
+> +			val |= XGMAC_PPSENx(0);
+
+[Severity: Low]
+This isn't a bug, since PPSEN0 is a single global switch and the driver
+always set it before db456d90a4c1. It does have a visible effect that the
+commit message leaves out, though.
+
+Enabling output 1-3 now stops the default fixed 1 PPS signal on output 0.
+The code comment says "PPS0 is then stopped", but the commit message only
+describes the register write.
+
+Nothing clears PPSEN0 again later. Disabling index 0 sets
+XGMAC_PPSENx(0) again, and disabling index 1-3 keeps the PPSEN0 bit read
+back from the register. So PPS0 stays stopped until a MAC reset, or until
+output 0 is programmed explicitly.
+
+Could the commit message mention this for boards that use the default
+PPS0 1 PPS signal, and for stable backports?
+
+> +		}
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210111619.874604-1-jjc%40jclark.com
