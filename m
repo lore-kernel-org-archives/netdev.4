@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=HVLuWrQhRELoMEa2blmhutCI5jMqhlc6Oi+LcYBeiZAVIcc5j5PC+Whd6FcN2Gdl9tC/
-	 5jJn7SMv6pl5kbkwZDPDHSnKla641qzfIyn+NPA0xshQvZJafnkrP8/OXZztXsIVbtSRQ
-	 F+dIk1ebQhyQ20wvNm7Yq47jlmBMYunwRdxCXfF+M7kQMl1AgWUsDF3rOtXp+wg2PuQmI
-	 YiwazLlvDiZM3B3CskHzZ0nSOXyqNoBh1g0+aRZkLLzAs+cUZ6gJ4LIxOZ8PYVFueYVIQ
-	 oEfhOc37f5CTiZqY4LYm0JRyr6oqzpIK50dOsKnutA9SnxX0j4Lk5yOKDODH2cFGjnA==
+	t=1797239286;
+	b=KJEj63a3tZALdhoaW7pOClawJJP5Jd96bpFtbtNqeh5zlh9jOwxrZIlb/RxR4/K0iz9S
+	 mk0dP7dDvm0p+e+6FQ07pbqWGAj7xNNwwihumb+TAqwrbK4SV1QZnFRIfGKC77j3MQzf2
+	 6YUD/hL5N+dk3MnuU6bG5W2MMZ0JhM/WJUJdCQpOrjjNFrEhJh9wi9aQRdvthQEoy1vdS
+	 X5T4eEgFkKpWuk+HKqofiogiSRXjeZktcBu8+qqH+HEPc35w7cCLP53mTEAAP4oTgJQRo
+	 ZwblfrJVd1lC9reIKEHwnShMp0SDJgkmUhos7/m/EucjqFySdNezXTZ8iuhFBFRHs7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
-	b=1mee+bd5YlTPrl6Ka4rcG0VT4jRS8UjR0j6OxoZleJnu/hi08QUuQA3hyzWwxxd5Xdgu
-	 q4AA4VdEYYLeQFgw2fCEy4YG9TqEEDBcmaHe0nr/OuqBGaqhiSsPJ068e360qIYBKfEax
-	 k4sxJQL3HwAmKo6/DAXMgEfpPDE+5bDrcMve7ZgyxuKOfLGKU/v6vjbkqM3CX8H1Qn1Vp
-	 zfHU/D0LO7OJwdtIb9sEfHwD3TiOq+hsWPp570y3eRwU5F92tDtOLfcSTtVwD8JpGQlE6
-	 yS95HDALOZ7gEqdqarSR2RuIkUS9yP+9wRdM2YW5jlAST0DfBKK20C2pHQNktCQicrA==
+	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
+	b=w1LxGmAh/JdUjllpzjw60OY2XvosGRoGHeGSby/8/5ce8rpv6D1A3iVVnXJdk3BltP1c
+	 2ejf1b8DqRbiFWbAPOm37XPohKtPoAFtZqa2YUl1rZe0bs5XWBbGwl3xe5rlUjWBsx/n3
+	 lo7zVLmOeii7RcwqDxCHHWR5IHErVV2mFELgqm8G3kRySA5SrYvmBNmgAlZxzSH/D2GZp
+	 w+MhAQATpWF3tlS8Rml0+2lkZZtKSBTDggYBpIOttgHw4HRX32VbyO9JWg9FsvHslyMl4
+	 NQa5yLdKShI4pwnnd8nbEnlKZtfX6ymv5QhAAmyOq4hLCKstIhZ2Om1jiUEymTgWoqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67266070409;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB866074AAE;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A5D1F01579;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F121F01822;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
+	s=k20260515; t=1797239286;
+	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QjKYIScNcApQV/FN7zTJ9+fe7acuEwX9dDSYX9XkUcb2/WlDJ1JiFU5NPGFFyP0wl
-	 /EZ7IVnYSGbECHsNtmTiMnj1KJRCYRFgPcxVIHFBJG6lXKTryz42nXgVM6Bp0+rOOk
-	 20fSPvk5a+TdMdAVwRxrhgWI4sItlkuk8P3siTa1xyPAc7W6j1muvm7EnuPhnMbhp6
-	 /7N31o89OT9hK5f0H981Kq7UCvNAgay51ctkk+fCX5baR9hJUznoR1EAzQ6EYOe++C
-	 9RNtrZUNyDnuTKANbWdUeDKsENJezcVci7Mu732X03Iy5kr1GjoXOSBj41K1NrSYmy
-	 wrRm5lDWtGpvg==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=c1l8OqSa3xrbdJMYv52F/NLHZmZOdmu5JqNlfJnT/ZW1XmfuqylJ8cpPDaxBVhfq0
+	 sSWagRJUnCI3rlk/6y7Ra/0PUwvH2AZajexeAeVpzAts/rKhU/bnP+93WbQSbNWRe+
+	 aofF4ij5cEC7ZPRZ3NsIPzu7xD0/Jaf31oGI2d8Ix89yGnLA6+nkXsnCZS+tuYoVFd
+	 bK9k0Y0oaMyxIZe5HCWF0eBjtUI5OLk0DznBRdMicWGXw5MdFOLQa/QiDH8b+TTnRB
+	 uk8fXvjSW4x0g5714z1DHO3yoGrlw+pRpkWN+6ya8+sRtZx7k9gysiX3tx7pMcnLJH
+	 WYJANQOj+yTWw==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, linux-omap@vger.kernel.org, 
-	netdev@vger.kernel.org, Roger Quadros <rogerq@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	linux-kernel@vger.kernel.org, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH net] net: davinci_emac: unregister the netdev before DMA
- teardown
-Message-ID: <20261214-furious-copperhead-of-wonder-d9eca4@quoll>
-References: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Andrew Morton <akpm@linux-foundation.org>, davem@davemloft.net, 
+	Eric Dumazet <edumazet@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Alexandre Bounine <alexandre.bounine@idt.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] rionet: initialize per-net state before
+ register_netdev
+Message-ID: <20261214-woodoo-careful-wrasse-d1a4d9@quoll>
+References: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,71 +61,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:29 +0800, Hao Jiang wrote:
-> davinci_emac_remove() destroys priv->txchan and priv->rxchan, destroys the
-> CPDMA controller, and only then calls unregister_netdev().  The net device
-> is still registered and up while its DMA channels are gone, so a packet
-> transmitted in that window reaches emac_dev_xmit() (ndo_start_xmit) and
-> cpdma_chan_submit(priv->txchan) takes the lock of a freed struct
-> cpdma_chan.  priv->txchan is not cleared and cpdma_chan_destroy() frees the
-> channel immediately with devm_kfree(), so the access is a use-after-free.
+On Fri, 11 Dec 2026 22:57:14 +0800, Yuanfu Xie wrote:
+> rionet_add_dev() registers the net_device before it initializes the
+> per-net state that rionet_open() depends on: register_netdev() happens
+> inside rionet_setup_netdev() (drivers/net/rionet.c:527), while
+> INIT_LIST_HEAD(&nets[netid].peers), spin_lock_init(&nets[netid].lock)
+> and the nact/ndev assignments run only afterwards, at
+> drivers/net/rionet.c:590-593.  nets[] is zero-initialized at boot, so
+> in the window between registration and those four lines
+> nets[netid].peers.next is NULL and nets[netid].lock is an unstructured
+> zeroed spinlock.
 > 
-> The driver is only usable on DaVinci/OMAP3 ARM platforms
-> (CONFIG_COMPILE_TEST builds it elsewhere but does not run it), and the
-> window requires a transmit to overlap an unbind, so ordinary testing does
-> not hit it.  Found by a static analysis of device removal ordering in
-> network drivers and validated by reproducing the use-after-free in QEMU on
-> 7.4-rc6 with the unmodified driver.  The kernel is not modified: the driver
-> is bound to a fake platform device created by a loadable module, and the
-> remove path is held open after cpdma_ctlr_destroy() from the test
-> environment so that the network stack can transmit inside that window.
+> register_netdev() releases RTNL before it returns and the device is
+> visible to userspace at that point, so a concurrent dev_open() reaches
+> rionet_open() in that window.  rionet_open() takes
+> nets[netid].lock with spin_lock_irqsave() and walks nets[netid].peers
+> with list_for_each_entry() (drivers/net/rionet.c:354-358): with
+> CONFIG_DEBUG_SPINLOCK the zeroed lock makes the first
+> spin_lock_irqsave() a bad-magic BUG, and the NULL peers.next makes the
+> loop read peer->rdev at address 0x10, a kernel oops on any kernel.
 > 
-> Call unregister_netdev() before the DMA channels and the controller are
-> destroyed.  unregister_netdev() closes the device synchronously:
-> dev_deactivate_many() stops the qdisc and synchronizes with outstanding
-> transmits, ndo_stop() stops the queues and frees the IRQs, and IFF_UP is
-> cleared before it returns.  After that no path can reach ndo_start_xmit()
-> and the channels can be destroyed.  The change only moves one statement,
-> adds no locking, and remove() runs in process context.
+> Found by a static analysis of probe() ordering in network drivers.
 > 
-> Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> From a v7.3 KASAN + lockdep test kernel with the unmodified rionet
+> module and a test module that holds register_netdev() for 1500 ms and
+> runs dev_open() in that window:
+> 
+>  BUG: spinlock bad magic on CPU#1, repro/78
+>   lock: nets+0x18/0x360 [rionet], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+>   rionet_open+0x1db/0x2c0 [rionet]
+>   __dev_open+0x231/0x460
+>   netif_open+0xba/0x110
+>   dev_open+0x5c/0x100
+>   trigger_thread+0xf3/0x180 [rio_stub]
+>  BUG: KASAN: null-ptr-deref in rionet_open+0x20a/0x2c0 [rionet]
+>  Read of size 8 at addr 0000000000000010 by task repro/78
+>  BUG: kernel NULL pointer dereference, address: 0000000000000010
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> Move the four initializations before rionet_setup_netdev() so the
+> net_device is never registered against partially initialized state,
+> and clear nets[netid].ndev on the setup failure path so no dangling
+> net_device pointer is left behind.
+> 
+> Fixes: 2fb717ec3ec7 ("rapidio/rionet: rework to support multiple RIO master ports")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
-> fake davinci_emac platform device that supplies an MMIO window, a fixed
-> clock, one fake IRQ and a zero-descriptor CPDMA pool; the driver source and
-> the module under test were not changed, only the test environment was.  The
-> remove() path was held open after cpdma_ctlr_destroy() by a kretprobe in
-> the test environment only, and one packet was queued through
-> dev_queue_xmit() from another CPU inside that window.  Without this patch
-> the KASAN report below appears in 3 of 3 boots.  With the patch the same
-> run completes with no report in 2 of 2 boots: the netdev is already down
-> when the window opens (flags 0x1002) and dev_queue_xmit() returns
-> NET_XMIT_DROP without entering emac_dev_xmit().  A reproducer is available
-> privately on request.
+>  drivers/net/rionet.c | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
 > 
-> Frames marked [test_env] in the reports below are from the test helper
-> module that models the missing hardware; they are not part of the driver
-> under test.
+> Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel with an
+> unmodified rionet module built out of tree together with the rapidio
+> core (the guest has no RapidIO hardware).  A test module registers a
+> fake rio_mport and rio_dev, which reaches rionet_add_dev(), and holds
+> register_netdev() for 1500 ms with a kretprobe while another thread
+> runs dev_open() on the already registered net_device: the spinlock
+> bad-magic BUG, the KASAN null-ptr-deref in rionet_open() and the Oops
+> above appeared in 5/5 runs without the patch; with this patch applied
+> the same test gave no report in 2/2 runs and dev_open() returned 0.
+> The window in the unmodified code is only the version printk between
+> register_netdev() and the four lines, so without the kretprobe hold
+> the trigger was not attempted; the report above needs
+> CONFIG_DEBUG_SPINLOCK for the bad-magic BUG, the NULL deref and Oops
+> do not.  No rionet selftests exist, so none were run.  Both module
+> builds are warning-free at W=1 apart from two toolchain/pahole
+> environment messages.  The order is the same on master
+> b83b037f934ea2bc, where the patch applies; checkpatch --strict is
+> clean.
 > 
-> [    9.051143] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
-> [    9.051161] Read of size 1 at addr ffff88800a6d6c90 by task repro/83
-> [...]
-> [    9.051430]  cpdma_chan_submit+0x97/0x120 [ti_cpsw_common]
-> [    9.051563]  emac_dev_xmit+0xde/0x2f0 [davinci_emac]
-> [    9.051587]  dev_hard_start_xmit+0xd0/0x3a0
-> [    9.051607]  sch_direct_xmit+0x199/0x490
-> [    9.051706]  __dev_queue_xmit+0xabc/0x1ce0
-> [    9.051944]  trigger_fn+0x327/0x350 [test_env]
-> [    9.052538]  cpdma_chan_destroy+0xa6/0x100 [ti_cpsw_common]
-> [    9.052566]  davinci_emac_remove+0x61/0xe0 [davinci_emac]
+> A reproducer is available privately on request.
 > 
->  drivers/net/ethernet/ti/davinci_emac.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
