@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239276;
-	b=UXLYnaQ7EtniemhM/8syvLaCg0lutD971BhonO5IhMu17quxuHjIoZrBCiJDnsofWy3/
-	 cKp67rz16Na5GLJyOPWnhPi8yZFQ6SjIPYhCQ71RIjq52DxtvKaTet4jFrrcvzFg3/mZI
-	 0J6ZS9S9uNOS4tSwkQwsGxd8++TB9gA2Mpkv27sbAEW/f7p6iWmQWz6Tn7crLd1Bd3eX/
-	 X5GB6M5mV7F2TSWqJ/uG9H4gbhW+W+XycnHcASggIDlfoanJB1XLTj8ZoTlWnWreETOtu
-	 iZUQiyW/iMyNIgsAfhyYgthD8EvsWZ2v7KpBQqyWNTTIu3jcMdWR4R72lWUsG8f5d/Q==
+	b=XAgNSng3vKHNGRtJvei9ZzHx1g93nv4HNhzCGY20fgO1aEWsnbqQ610zajyTIoZeTNFn
+	 pawJ7oSG4bDPjfYodCojxAGyinSs6bhEAw3UL/ap0IE42+4SFOXrno1/5+mfccts46xyJ
+	 fu0ZgP424xHR3+/qCiwBlNnn+aOkDXrl8Y0Pnp72tRRSZQ9o7ZxagmNS3W3mOy1PgOo1G
+	 qNLg8qSFis8u8aRTDDeAqjdPxECFwgsqdJ+rjCpXP/H8ErhWvjWsHatzYRMteQdiY2VJm
+	 q+3DJxAzSRQqB+AaXhQCHhnxqKofy8UXVjJui/wKWKPk11U1VYSAhTO1os/oIrmxlWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CJoMu3veZRSc75yt1oCKNBZvw8BXjqXvB0W8jko0QXk=;
-	b=LBi/VXdCfOZTB2QuAP7xPOnJr64avJcV6DPlYSXT9/ea7zdCGMhwhZ1oElOeXGWQ3Cgz
-	 MVdOke82EpbDNuvofQZ3HtMssSkXlFMPh9aM/p1trrP95vRy0iHH9OrdC4e6K2qzx/ykx
-	 45YRy52hrjN8v7o43lUK3OCrDWtjyFrVLPM+kpEwDH8uNmBeAZ9wRPTqbklHxkdqdmr63
-	 AUlzq1FkkjVc05YbjqzAGvVaNHHMPQH0XMzA6/kBQz5WSWErpvq+EC+mW5EW7fMZ3Z0C7
-	 U+91Sz43Y3Ye3gDkPaLnHlHXG3QScyxOEgE2dbj5I6V63WOjFmwf4ri3OjMtIydrK0Q==
+	bh=86iBv2S7b5VAXYPAnvGTRjIgM4APu5PXt+I+hzcoz6Q=;
+	b=YVtKU5WfTNflw588AWW9aNrDCol+9LcszqKyLxoyC72yoB/O9UCe9aebhijtkbz2kjZo
+	 eNxSh93GMtd/mNtgJ4y8yVSuuiJcM0DTXsE2ERn2Vdv6fhE/PL+IHha155daOXmPnnIp2
+	 Y6weGx6VJi5iQvNO8cV1IgWlFBSyptoyfUdgZ7pYZDaOFGio+/qiIb5e+3gpUrJ5J8bzB
+	 bxjbdp33pgprDWHjbaOI6dvIjbSb9dFkUy33ncajYUU6HvY0SDMW7//B4b+uxG452oDAr
+	 K7H/si/OuQfV3IRtsJhuasVChfXDmK+jMUG0d0UN0Bj4I4wRnNDVcnIJv4HExm5qgXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etg099I2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrOJ9jsu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DA4606BF46;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C7E606BF49;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Etg099I2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51761F0157E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrOJ9jsu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E981F0180C;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239276;
-	bh=CJoMu3veZRSc75yt1oCKNBZvw8BXjqXvB0W8jko0QXk=;
+	bh=86iBv2S7b5VAXYPAnvGTRjIgM4APu5PXt+I+hzcoz6Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Etg099I2eVC40owRZ36sR3TD6VceMiMg+krd+TBnZRUd2vMjZkw1qwZDQPsaBd8DV
-	 2k0Tsk/j54W00FpfWZ2hnH8TFQN0/L2f4pur6eGjiOTc9JwBnW2Trv3xkz5rNBFpjs
-	 CEiotn60OoXvp/fhlCUPySvV9BXt/7ER43gjTSBZGe/drvqfzQcY87tX8bMq+22JyN
-	 SBFKFnSi5Jc4S1LuldOUYkg6b5QCEs0RriRvmXY6d8lavdjSiNxdCSFrmM4LGgOlak
-	 Pdx/t9aBEVml7/cofsBYGoyhE3WBKq0Lp5A/W1bl/iNvAitEf6gUJ7Uz4U2mxAit6E
-	 1ThWJAu0DJeRA==
+	b=VrOJ9jsu+IJN9lRXNvRhJqB/3UfAd7c/iePGRTTTkAyoziesFOq0IKZclAnWKHatZ
+	 zovFHw5SzYXFzalU3QqtIRYXwupSp4lrPW/8byAULcKAWQLd3ZxMh4xAZ0xxJ2DXGP
+	 I2K/NJTRzBvnKDTM7VTT1rPHH0Q1SlktqnSVGPCBxgAtzwP34jsVky4MMP1ISrwV+2
+	 /L29pO59ptF6oq6E6GygzNzmV4S+6+1pnGqgVR/0nU+uMoBniaMIBZtgkvRma18KoW
+	 UZhXmGWWGs2frNx9alzg5FPWRs5BUnV5ahe7WBC215bE2b8vUQZTbRxDFIxyoZEBpk
+	 z5LxII+gP3kHw==
 Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: davem@davemloft.net, kees@kernel.org, kuba@kernel.org, 
-	rosenp@gmail.com, stable@vger.kernel.org, edumazet@kernel.org, 
-	andrew+netdev@lunn.ch, netdev@vger.kernel.org, horms@kernel.org, pabeni@redhat.com, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, maxime.chevallier@bootlin.com
-Subject: Re: [PATCH net] net: ucc_geth: init priv fields before
- register_netdev
-Message-ID: <20261214-aggressive-golden-bandicoot-ea69a4@quoll>
-References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>, 
+	Eric Dumazet <edumazet@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-parisc@vger.kernel.org
+Subject: Re: [PATCH net] net: tulip: fix NULL deref on early open during probe
+Message-ID: <20261214-organic-amorphous-echidna-9f1aac@quoll>
+References: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,76 +61,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:18:17 +0800, Yuanfu Xie wrote:
-> ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
-> which releases RTNL before returning, and only afterwards assigns
-> ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
-> from devm_alloc_etherdev(), whose private area is zero-initialized, so
-> between the registration and the assignments ugeth->ug_info is NULL
-> while the device is globally visible and usable by name.
+On Sat, 12 Dec 2026 11:41:41 +0800, Yuanfu Xie wrote:
+> tulip_init_one() registers the net device before it has stored itself in
+> the PCI device, and before it has selected the link-change handler:
 > 
-> During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
-> SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
-> CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
-> ug_info->bdRingLenRx[0] with ug_info == NULL:
+> 	i = register_netdev(dev);		/* :1693 */
+> 	if (i)
+> 		return i;
 > 
->   BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
->   Read of size 2 at addr 00000000000001a8 by task trigger/77
->   CPU: 1 UID: 0 PID: 77 Comm: trigger
->   Call Trace:
->    <TASK>
->    kasan_report+0x96/0xd0
->    uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
->    dev_ethtool_locked+0x735/0x3a30
->    dev_ethtool+0x5c6/0x710
->    dev_ioctl+0x1a5/0x7a0
->    sock_do_ioctl+0x147/0x190
->    sock_ioctl+0x2f6/0x410
->    __x64_sys_ioctl+0xc6/0x110
->    do_syscall_64+0x116/0x5f0
+> 	pci_set_drvdata(pdev, dev);		/* :1697 */
+> 	...
+> 		tp->link_change = ...;		/* :1710-1715 */
+> 
+> register_netdev() takes RTNL, calls register_netdevice(), which adds the
+> device to dev_base_head (net/core/dev.c:11789), and drops RTNL again
+> before returning (dev.c:11883).  The probe path itself holds no RTNL, so
+> from the moment register_netdev() returns the device is visible to user
+> space while the two lines above have not run yet.  Bringing it up needs
+> CAP_NET_ADMIN; the probe itself runs when the module is loaded or the
+> device is bound.
+> 
+> Opening it goes through SIOCSIFFLAGS -> devinet_ioctl()
+> (net/ipv4/devinet.c:1199 in the v7.3 test kernel) -> dev_change_flags()
+> -> netif_change_flags() -> __dev_change_flags() -> __dev_open() ->
+> ndo_open, which is tulip_open().  tulip_open() calls tulip_up()
+> (tulip_core.c:514) without any state check, and tulip_up() calls
+> 
+> 	tulip_set_wolopts(tp->pdev, 0);		/* :300 */
+> 
+> unconditionally.  tulip_set_wolopts() starts with
+> dev = pci_get_drvdata(pdev) (:1776), which returns NULL in this window,
+> so netdev_priv(dev) evaluates to NULL + offsetof(struct net_device, priv)
+> and the following read of tp->flags (:1780) dereferences the resulting
+> address.  The thread that opened the interface faults and is killed by
+> the Oops:
+> 
+>  BUG: KASAN: user-memory-access in tulip_set_wolopts+0x2d/0xb0 [tulip]
+>  Read of size 4 at addr 00000000000018b8 by task busybox/209
+>  Call Trace:
+>   <TASK>
+>   tulip_set_wolopts+0x2d/0xb0 [tulip]
+>   tulip_up+0x106/0x1040 [tulip]
+>   tulip_open+0x489/0x4f0 [tulip]
+>   __dev_open+0x231/0x460
+>   __dev_change_flags+0x2e9/0x390
+>   netif_change_flags+0x5e/0xc0
+>   dev_change_flags+0x64/0x110
+>   devinet_ioctl+0x959/0xbe0
+>   __x64_sys_ioctl+0xc6/0x110
 >   </TASK>
+>  BUG: unable to handle page fault for address: 00000000000018ba
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> The crash happens while the trigger holds RTNL, so networking
-> configuration also hangs afterwards.  The ndo_open path cannot reach
-> the uninitialized fields before the MAC is written, because
-> eth_validate_addr() rejects the all-zero address; after
-> of_get_ethdev_address() writes the MAC only a few instructions remain
-> before the assignments.
+> 0x18b8 is offsetof(struct net_device, priv) (0xdc0 in this build) plus
+> offsetof(struct tulip_private, flags) (0xaf8); 0x18ba is the third byte
+> of that int, which is what the generated testb reads.
 > 
-> Fix this by moving the four assignments before devm_register_netdev().
-> All right-hand sides (ug_info, device, dev, np) are already available
-> at that point, and no failure or remove path depends on the fields
-> staying NULL until after registration.
+> Store the driver data and pick the link-change handler before
+> register_netdev() instead, so everything the open path touches is in
+> place before the device becomes visible.  Both depend only on pdev, dev,
+> tp->chip_id and tp->flags, all of which are set earlier in the probe.
+> The failure path keeps its behaviour: pci_set_drvdata() cannot fail, the
+> link-change selection is a plain assignment, and a failing
+> register_netdev() still returns before the device is usable.
 > 
 > Found by a static analysis of probe() ordering in network drivers.
 > 
-> Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
+> Fixes: db6f30078dcb ("tulip: implement wake-on-lan support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
-> window is only a few instructions wide, so a kprobe module (included with the
-> private reproducer) delays the return of register_netdev() by 1500 ms to
-> widen it, and the device is a synthetic platform_device whose OF node matches
-> the driver, built out-of-tree with a compat shim for the PPC big-endian
-> accessors; the driver sources were byte-identical copies of v7.3
-> (ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
-> ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
-> the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
-> uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
-> produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
-> window.  A further unpatched run in which the trigger dropped to uid/gid
-> 65534 immediately before the ioctl hit the same report, with UID: 65534
-> in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
-> Also builds clean on PPC32 (v7.3, four builds, no new warnings).
-> On current master the patch was verified with git am and checkpatch only.
+>  drivers/net/ethernet/dec/tulip/tulip_core.c | 18 +++++++++---------
+>  1 file changed, 9 insertions(+), 9 deletions(-)
 > 
-> A reproducer for this issue can be provided privately on request.
->  drivers/net/ethernet/freescale/ucc_geth.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, on the
+> guest's tulip PCI device (QEMU -device tulip, 1011:0019), with the
+> tulip module built out of tree from unmodified v7.3 sources.  The window
+> is a few instructions wide there; a kretprobe held register_netdev() for
+> 3 s so that a second CPU could open eth0 inside it, which gave the
+> report above in four complete runs out of five (the remaining run was
+> cut short after the Oops).  With this patch applied the same setup gave
+> no report in 2/2 runs and the interface came up.  The diff is clean
+> under checkpatch --strict, and tulip_init_one() is unchanged on master
+> b3b75d4f18c4, where this patch applies.
+> 
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
