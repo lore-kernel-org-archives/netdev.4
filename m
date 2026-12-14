@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266813;
-	b=kOFtWTS4rGEOa1TOyAroALQUNAAIXIOZ5TXpmmJhl5YLrYX2dXRa8+uUKoQrekiaS8MC
-	 7sVjQmp7oKn1iOfN/YhREDHEiwQ5xw5IcIsy4O34+0S9MDAyv8Y2C/hAC69/I9TnOzpF5
-	 9qR+urSTGDftppV0NhhCpvUSfH8V/YfqQc5AFTcEsr4ugsruRaSYaoAHdjrqv82dysY1c
-	 W+VrpOlOf3lGMGfUc/SEsuZ50s01iHkHoWKbxBrV4t43+kUG+9CJKjoxqCNSIZqShKtiI
-	 KD5bwHbDXxIeZP4Jqm63YbQQIYBngqRUvMjq8Z0ri/z53FW91adZOLdeL1KusrM3K/w==
+	t=1797266815;
+	b=30QZ05YORO9oQPxON+GBB9dkXlMUD1nGi7ISiplaayo6Ks4bsg7nj6tG9Vw9dbIFjYwp
+	 6pLhdTpdN9CKxeVEgdRNxJpH91jTD/gTBa31H23ps2H6RmoBA5FMVCW0HKso+SqlorZg+
+	 Y+pFuAcefaCT6nIMvtWwPiw44G9T5zhVRrROO88ypCOSExbmxiEB57oke2UI+ge58VCiF
+	 5/lx0OFKnc90YAn4HDAKUvZhFP8rhTbmYaF+sLPPAu6/x1oSCZPDNkUQJFeNFDJd/hwI9
+	 6ujXTx96X4MmjPJJCpXNaux0DqDlBC0TvVXYTZL/8HbwatJHdN8zmgZ6XUSh+bAxWTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266815;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wCiwfGNd+jUEAfJE3AEQRAT/o3Ox81maDtju7R8ODrE=;
-	b=uYhPTSVFoX9IQUtNIZptOZtScNvCbGF3Tdm9aKgRKYtO924POd0qYflo3pwalwKph+kd
-	 G6uIydm+O7qpciFNVOmdy/0H8fKAoRHiG+4s4B2FSkP9otF3H/IvSXQUtkyMLXWIXcS1w
-	 pbHMXb3JR6IFKUoPWGQVrNRwRUJmyTluAffZO7U2Brcz+gVWFvqy46Rf0zMelXVUFNrkB
-	 KfG49LFv9uPJiassauhhXNbYY1etXzhlkH7bDTOGwK55tVcAsIhnUOG5fYFGrhJRVyjs/
-	 blOKhhl4nvE5SHrmUHqeOfeiaZX/idCQvb71ba29/7nDUorJfBwU6IZhHwcXfW1m3rw==
+	bh=EUgC/iS760bFtZi50V/YkeJ45R4GRGfsaMQFrnstda8=;
+	b=mTF4t6eOFTri/q/jAqfOH7f4Fq3UFP0p9M5yTPylPDOBEgUVZ4oszK6WziNT+Umn3ifS
+	 A7PPr9pWkwr6EQBv4ftTSQ3M7FD1/IpOXjgS/fKSGUnlFVo5KWYqPZaSAaHARTUa0TLKB
+	 3D00+PfxPZp5DRpP4EGHumkTSyU5DFT9hv6bbCoWXdBN/+OtctwT5LZbbwLQrRggnXHkQ
+	 REqWuPCbfMR0xNPZpsDVMB/Xz8cJifHtpVrpYMDQne7Wgwc4EupWUBDDNTkgS6b6VXdQc
+	 QomnQBdTPKPa0A9cuwEIKnMmZjkjancnlkjJCL/AKG5fcaX6ruGM90Zz2dZbnz8Ax2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvJl+u4p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYZmSTtp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D16A606A336;
-	Mon, 14 Dec 2026 16:46:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCEE606A6A9;
+	Mon, 14 Dec 2026 16:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvJl+u4p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C60651F00936;
-	Mon, 14 Dec 2026 16:46:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYZmSTtp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212A31F0156B;
+	Mon, 14 Dec 2026 16:46:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266813;
-	bh=wCiwfGNd+jUEAfJE3AEQRAT/o3Ox81maDtju7R8ODrE=;
+	s=k20260515; t=1797266814;
+	bh=EUgC/iS760bFtZi50V/YkeJ45R4GRGfsaMQFrnstda8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AvJl+u4p2UY6db72aOFN/TBvXb6Ha3Wx8jWI6fxM1fFaaNk7x/9bjaVDLfb8+JXyv
-	 CrNTZX0sIszW+ki/xACfFiLvt17nmWxavdu0oKNHFrQ+bUq/h6fIREsLet7INAJt1q
-	 noXnz0rqASj/D0Tdwz8snlUATZCmTIoRYbvSA8jVQrBf+yOztGVcuDrKkRuMwcHdtH
-	 xE6sKEpEaNdoSRhzOXUBy7c0VSMkhQpHTNsV+cZ/T0Wq+TGp5H56mcKpN+g658d/1o
-	 XAIrax03zDA+oemwtiaZo3NhiwC2Cm/TAkiPnGit7To/CNlRSUsxvg9J13TTzPq0Lg
-	 q/llnpIGFff4Q==
-Subject: Re: [PATCH net v6 3/4] octeontx2-af: Validate channel range in NIX
- backpressure requests
+	b=kYZmSTtpS+yW/5FLk1Nk4AjSbrdr98D594s2XOc12sH6GpFhjsK3+DcobL4q4oCaj
+	 /d6zYFofZ1MrSY/4kPwQEkGSeFD5f7ATYAaw0ondxte3hFJU2j9hJHAEE7O+zzLcGd
+	 TdwAJboDZnjmfZ3i7QezAt3RDLU1cqUnMobiP8AJSkp0oEIZHwezsH0PJ6B5RndO+I
+	 /QZfAlXdgZL0a5qzFiZ6vEkkM/sq9GEiNNGXAMGKhYBS9XaEE5tP9m6trf/dHoy4Xz
+	 szeh9O+XhMkDqF5RxK96t59DHfqyvAAOGwm5z6rg+W53DyrNWbr8XEnVc/J7IQemS/
+	 cPD52ByQQ/ZHA==
+Subject: Re: [PATCH net v6 4/4] octeontx2-af: Fix BPID allocation and release
+ in NIX backpressure
 From: netdev-bot+sashiko@kernel.org
 To: nshettyj@marvell.com
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
@@ -49,10 +49,10 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  gakula@marvell.com, sbhatta@marvell.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  horms@kernel.org
-Date: Mon, 14 Dec 2026 16:46:52 +0000
-Message-ID: <179726681237.3136.16530440761231549792@kernel.org>
-In-Reply-To: <20261210160712.2112829-4-nshettyj@marvell.com>
-References: <20261210160712.2112829-4-nshettyj@marvell.com>
+Date: Mon, 14 Dec 2026 16:46:53 +0000
+Message-ID: <179726681366.3136.12755008164878815817@kernel.org>
+In-Reply-To: <20261210160712.2112829-5-nshettyj@marvell.com>
+References: <20261210160712.2112829-5-nshettyj@marvell.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 2 (2) · Low: 0 (1)
+Critical: 0 · High: 2 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,234 +77,242 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new range check in nix_bp_enable() and nix_bp_disable() does
-  not stop a CGX function from touching channels it does not own.
-- [Medium] For CGX functions, the new ownership bound in nix_bp_enable()
-  and nix_bp_disable() is the software BPID-reservation constant…
-- [Medium] nix_bp_enable() and nix_bp_disable() read req->chan_base and
-  req->chan_cnt from the mailbox request several times: in the new range…
-
-Pre-existing issues:
-- [High] In nix_bp_disable(), the LBK branch frees a BPID taken from
-  NIX_AF_RX_CHANX_CFG with no BIT(16), range or ownership check: bpid =…
-- [Medium] nix_bp_enable() allocates one more LBK BPID than it programs.
-- [Medium] SDP functions can enable backpressure but cannot disable it.
-- [Low] The comment in rvu_nix_get_bpid() describes 16 channels/BPIDs per
-  LMAC: 'cgx(0)_lmac(0)_chan(0 - 15) = bpid(0 - 15)',…
+- [High] nix_bp_enable() still leaks LBK BPIDs when it gets a
+  NIX_BP_ENABLE or NIX_CPT_BP_ENABLE for a channel that already has…
+- [High] The rewritten nix_bp_chan_disable() treats BIT(16) of
+  NIX_AF_RX_CHANX_CFG plus fn_map ownership as proof that the BPID in…
+- [Low] The commit message says the old out-of-bounds __clear_bit() in
+  nix_bp_disable() is something 'an LBK VF could trigger', which…
 
 --
 
-octeontx2-af: Validate channel range in NIX backpressure requests
+octeontx2-af: Fix BPID allocation and release in NIX backpressure
 
-This patch adds a range check to nix_bp_enable() and nix_bp_disable() for
-the chan_base and chan_cnt values in the mailbox request. CGX requests are
-bounded by NIX_BPIDS_PER_LMAC and LBK/SDP requests by pfvf->rx_chan_cnt.
-Out-of-range requests are rejected with NIX_AF_ERR_INVALID_BPID_REQ before
-any BPID is allocated or any register is written.
+This commit changes nix_bp_enable() to allocate one BPID per channel
+before any channel register is written, and to report the BPID actually
+programmed on each channel. nix_bp_disable() now frees only the BPID it
+reads back from a channel, and only if backpressure is enabled there and
+the caller owns that BPID. The commit also snapshots the request fields
+with READ_ONCE() and treats chan_cnt == 0 as a no-op.
 
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> index 7d5d090df80af..153a41ce791c0 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> @@ -630,6 +630,14 @@ static int nix_bp_disable(struct rvu *rvu,
->  		return err;
->  
->  	bp = &nix_hw->bp;
-> +	/* CGX may use up to NIX_BPIDS_PER_LMAC channels (PFC) */
-> +	if (type == NIX_INTF_TYPE_CGX) {
-> +		if ((u32)req->chan_base + req->chan_cnt > NIX_BPIDS_PER_LMAC)
-> +			return NIX_AF_ERR_INVALID_BPID_REQ;
-
-[Severity: Medium]
-Is NIX_BPIDS_PER_LMAC the right ownership bound for CGX channels? It is the
-software BPID reservation per LMAC, not the hardware channel stride.
-
-With programmable channels, rvu_nix_chan_cgx() lays out CGX channels using
-the per-LMAC count read from NIX_AF_CONST[7:0]:
-
-	return rvu->hw->cgx_chan_base +
-		(cgxid * hw->lmac_per_cgx + lmacid) * cgx_chans + chan;
-
-rvu_set_channels_base() packs the LMAC ranges back to back, and nothing
-checks that cgx_chans >= NIX_BPIDS_PER_LMAC.
-
-If a part reports fewer than 8 channels per LMAC, rx_chan_base +
-req->chan_base + i would run into the next LMAC's channels, which belong to
-another PF. This loop would then clear BP_ENA on those channels, and
-nix_bp_enable() would program BP_ENA/BPID on them.
-
-I couldn't tell whether any supported silicon reports fewer than 8. On CN9K,
-with a fixed 16 channels per LMAC, this cannot happen. Should the bound also
-take the hardware per-LMAC channel count into account?
-
-> +	} else if ((u32)req->chan_base + req->chan_cnt > pfvf->rx_chan_cnt) {
-> +		return NIX_AF_ERR_INVALID_BPID_REQ;
-> +	}
-
-[Severity: Medium]
-This is a pre-existing issue, but can the SDP case of this else branch ever
-run in nix_bp_disable()?
-
-When the early return earlier in the function is evaluated, type is still
-NIX_INTF_TYPE_CGX:
-
-	type = is_lbk_vf(rvu, pcifunc) ? NIX_INTF_TYPE_LBK : NIX_INTF_TYPE_CGX;
-	if (!is_pf_cgxmapped(rvu, pf) && type != NIX_INTF_TYPE_LBK)
-		return 0;
-
-	if (is_sdp_pfvf(rvu, pcifunc))
-		type = NIX_INTF_TYPE_SDP;
-
-is_pf_cgxmapped() explicitly excludes SDP PFs, so an SDP PF/VF gets 0 back
-before any register is written.
-
-nix_bp_enable() sets the SDP type before its version of this check, and it
-does set BP_ENA/BPID on SDP channels. As a result, BP_ENA seems to stay set
-on SDP RX channels after a NIX_BP_DISABLE that returns success.
-
-> +
->  	chan_base = pfvf->rx_chan_base + req->chan_base;
->  	for (i = 0; i < req->chan_cnt; i++) {
-
-[Severity: Medium]
-Can req->chan_base and req->chan_cnt change between the new check and their
-use here?
-
-They are read from the mailbox request in the range check, again for
-chan_base, and again for the loop bound on every iteration. In
-nix_bp_enable() they are also read inside rvu_nix_get_bpid() and in the
-response loop.
-
-If the requester changes the mailbox memory while the AF is processing the
-message, the values used to index NIX_AF_RX_CHANX_CFG may not be the ones
-that were validated.
-
-The later commit in this series, "octeontx2-af: Fix BPID allocation and
-release in NIX backpressure", takes one READ_ONCE() snapshot of chan_base,
-chan_cnt and bpid_per_chan and uses the local copies throughout. Could that
-snapshot be done in this patch, so the new check works on its own?
-
->  		chan = chan_base + i;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the LBK branch later in this
-loop frees a BPID read straight from the register:
-
-		if (type == NIX_INTF_TYPE_LBK) {
-			bpid = cfg & GENMASK(8, 0);
-			mutex_lock(&rvu->rsrc_lock);
-			rvu_free_rsrc(&bp->bpids, bpid - bp->free_pool_base);
-
-It does not check BIT(16), the BPID range or ownership, and rvu_free_rsrc()
-does an unchecked __clear_bit(id, rsrc->bmap).
-
-An LBK VF sending chan_base=0, chan_cnt=1 passes the new check. If the BPID
-field in NIX_AF_RX_CHANX_CFG is 0, or any value below free_pool_base, does
-the negative index clear a bit outside the bpids bitmap? A repeated
-NIX_BP_DISABLE would also free the same BPID twice.
-
-The later commit "octeontx2-af: Fix BPID allocation and release in NIX
-backpressure" replaces this code with nix_bp_chan_disable() and
-nix_bp_free_lbk_bpid(). Those check BIT(16), the free-pool range and fn_map
-ownership before freeing.
-
-> @@ -781,6 +789,14 @@ static int nix_bp_enable(struct rvu *rvu,
->  	if (err)
->  		return err;
->  
-> +	/* CGX may use up to NIX_BPIDS_PER_LMAC channels (PFC) */
+> - In nix_bp_disable(), release only the BPID read back from the
+>   channel. Release it only if backpressure was enabled on the channel
+>   (BIT(16) set in NIX_AF_RX_CHANX_CFG), the BPID lies in the LBK free
+>   pool and it is owned by the requesting pcifunc. Previously a BPID
+>   below free_pool_base (e.g. the reset value 0) caused an out-of-bounds
+>   __clear_bit() that an LBK VF could trigger, a redundant disable could
 
 [Severity: Low]
-This isn't a bug introduced by this patch, but the comment in
-rvu_nix_get_bpid() still describes 16 channels/BPIDs per LMAC:
 
-	 * cgx(0)_lmac(0)_chan(0 - 15) = bpid(0 - 15)
-	 * cgx(0)_lmac(1)_chan(0 - 15) = bpid(16 - 31) ....
-	 * cgx(1)_lmac(0)_chan(0 - 15) = bpid(64 - 79) ....
+Does "that an LBK VF could trigger" understate how this was reached
+before the patch? It reads as if a misbehaving VF were required. The
+in-tree otx2 driver looks like it hits it during normal interface
+bring-up.
 
-The code there and the new check both use NIX_BPIDS_PER_LMAC, which is 8.
+otx2_open() -> otx2_init_hw_resources() always sends the CPT disable,
+LBK VFs included:
 
-> +	if (type == NIX_INTF_TYPE_CGX) {
-> +		if ((u32)req->chan_base + req->chan_cnt > NIX_BPIDS_PER_LMAC)
-> +			return NIX_AF_ERR_INVALID_BPID_REQ;
-> +	} else if ((u32)req->chan_base + req->chan_cnt > pfvf->rx_chan_cnt) {
-> +		return NIX_AF_ERR_INVALID_BPID_REQ;
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:otx2_init_hw_resources() {
+	...
+	/* Default disable backpressure on NIX-CPT */
+	otx2_nix_cpt_config_bp(pf, false);
+
+	/* Enable backpressure for CGX mapped PF/VFs */
+	if (!is_otx2_lbkvf(pf->pdev))
+		otx2_nix_config_bp(pf, true);
+	...
+}
+
+If hw->cpt_links is non-zero, nix_bp_disable() does not return early.
+The old code then called:
+
+	rvu_free_rsrc(&bp->bpids, bpid - bp->free_pool_base);
+
+for a CPT channel that was never enabled. Its BPID is the reset value,
+so the index is negative.
+
+The generic __clear_bit() turns that negative int into a huge unsigned
+long bit number. The write would then most likely land at a wild address
+and oops, rather than corrupt memory next to the bitmap.
+
+Could the commit message name this trigger, so stable backporters can
+judge urgency?
+
+  otx2vf_open() -> otx2_open() -> otx2_init_hw_resources()
+    -> otx2_nix_cpt_config_bp(pf, false)
+
+This depends on cpt_links being non-zero on the affected silicon and on
+the reset BPID being below free_pool_base. I have not confirmed either
+of those.
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> index 153a41ce791c0..0f74f114feb4f 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+
+[ ... ]
+
+> @@ -599,20 +600,61 @@ static u16 nix_get_channel(u16 chan, bool cpt_link)
+>  	return cpt_link ? chan | BIT(11) : chan;
+>  }
+>  
+> +static void nix_bp_free_lbk_bpid(struct rvu *rvu, struct nix_bp *bp,
+> +				 u16 bpid, u16 pcifunc)
+> +{
+
+[ ... ]
+
+> +	/* Only release the bpid if it is owned by this function. */
+> +	mutex_lock(&rvu->rsrc_lock);
+> +	if (bp->fn_map[idx] == pcifunc) {
+> +		rvu_free_rsrc(&bp->bpids, idx);
+> +		bp->fn_map[idx] = 0;
+> +		bp->ref_cnt[idx] = 0;
 > +	}
+> +	mutex_unlock(&rvu->rsrc_lock);
+> +}
 > +
->  	bpid_base = rvu_nix_get_bpid(rvu, req, type, chan_id);
-
-[Severity: Medium]
-This is a pre-existing issue, but does nix_bp_enable() leak an LBK BPID on
-every call?
-
-bpid_base is allocated before the loop. rvu_nix_get_bpid() is then called
-again at the end of every iteration, including the last one:
-
-		chan_id++;
-		bpid = rvu_nix_get_bpid(rvu, req, type, chan_id);
-
-For LBK, each call does rvu_alloc_rsrc(&bp->bpids), so one more BPID is
-allocated than is programmed. A BPID is also allocated when chan_cnt == 0.
-
-nix_bp_disable() then clears fn_map/ref_cnt for every BPID the function owns
-but frees only one bitmap bit. After that, rvu_nix_flr_free_bpids() can no
-longer reclaim the extra ones, and repeated enable/disable cycles would
-eventually exhaust the shared LBK BPID pool.
-
-The later commit "octeontx2-af: Fix BPID allocation and release in NIX
-backpressure" allocates exactly one BPID per programmed channel. It also
-returns early for chan_cnt == 0, unwinds on failure and frees only the owned
-BPID.
-
->  	chan_base = pfvf->rx_chan_base + req->chan_base;
+> +static void nix_bp_chan_disable(struct rvu *rvu, struct nix_bp *bp,
+> +				int blkaddr, u16 chan, bool cpt_link,
+> +				int type, u16 pcifunc)
+> +{
+> +	u16 chan_v = nix_get_channel(chan, cpt_link);
+> +	u64 cfg;
+> +
+> +	cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
+> +	rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
+> +		    cfg & ~BIT_ULL(16));
+> +
+> +	if (type != NIX_INTF_TYPE_LBK || !(cfg & BIT_ULL(16)))
+> +		return;
+> +
+> +	nix_bp_free_lbk_bpid(rvu, bp, cfg & GENMASK_ULL(8, 0), pcifunc);
+> +}
 
 [Severity: High]
-Can a CGX function still reach channels it does not own through this path?
 
-For CGX, the new check only bounds the offset (req->chan_base +
-req->chan_cnt <= NIX_BPIDS_PER_LMAC). Nothing confirms that
-pfvf->rx_chan_base has been set up for the caller.
+Can BIT(16) in NIX_AF_RX_CHANX_CFG be stale here after an FLR?
 
-nix_get_struct_ptrs() only requires pfvf->nixlf:
+__rvu_flr_handler() calls rvu_nix_flr_free_bpids(). That returns every
+LBK BPID the VF owns to the bitmap and clears fn_map, but leaves the
+channel registers alone:
 
-	if (!pfvf->nixlf || *blkaddr < 0)
-		return NIX_AF_ERR_AF_LF_INVALID;
+rvu_nix_flr_free_bpids() {
+	...
+	for (bpid = 0; bpid < bp->bpids.max; bpid++) {
+		if (bp->fn_map[bpid] == pcifunc) {
+			bp->ref_cnt[bpid]--;
+			if (bp->ref_cnt[bpid])
+				continue;
+			rvu_free_rsrc(&bp->bpids, bpid);
+			bp->fn_map[bpid] = 0;
+		}
+	}
+	...
+}
 
-That flag is set at ATTACH_RESOURCES time in rvu_update_rsrc_map(). For CGX,
-rx_chan_base, rx_chan_cnt and cgx_lmac are only written by
-nix_interface_init(), which runs from NIX_LF_ALLOC:
+I could not find anything on the FLR or NIX LF teardown path that clears
+BIT(16) or the BPID field on the VF's link or CPT channels.
 
-	pfvf->rx_chan_base = rvu_nix_chan_cgx(rvu, cgx_id, lmac_id, 0);
+Consider this sequence for an LBK VF:
 
-rvu->pf and rvu->hwvf are allocated zeroed, so these fields stay 0 until
-NIX_LF_ALLOC runs.
+  before FLR: link channel holds BPID X (pool idx 0) with BIT(16) set,
+              CPT channel holds BPID Y
+  FLR:        rvu_nix_flr_free_bpids() frees X and Y, registers unchanged
+  re-attach:  NIX_CPT_BP_ENABLE
+                rvu_alloc_rsrc() returns idx 0 again, so X is now
+                programmed on the CPT channel with fn_map[X] == pcifunc
+  then:       NIX_BP_DISABLE for the link channel
+                nix_bp_chan_disable() reads stale cfg: BIT(16) set, BPID X
+                nix_bp_free_lbk_bpid() sees fn_map[X] == pcifunc, frees X
 
-A CGX-mapped PF or VF could then do:
+X is now back in the free pool while the CPT channel still has it
+programmed with backpressure enabled. Another LBK VF can then be handed
+X. That VF's auras and CQs would throttle this VF's CPT channel.
 
-ATTACH_RESOURCES (pfvf->nixlf = true)
-NIX_BP_ENABLE or NIX_BP_DISABLE with chan_base=0, chan_cnt<=8, no NIX_LF_ALLOC
-  nix_get_struct_ptrs() succeeds
-  CGX range check passes
-  chan_base = 0 + req->chan_base
-  read-modify-write of NIX_AF_RX_CHANX_CFG(0..7)
+This looks like the case the commit message says is fixed ("a redundant
+disable could free a BPID still in use by another channel"). Ownership is
+checked per pcifunc, not per channel. That means a stale register value
+looks the same as a BPID the function currently has programmed on a
+different channel.
 
-On both silicon variants channels 0..7 are LBK channels (NIX_CHAN_LBK_CHX(0,
-0) is 0, and hw->lbk_chan_base is NIX_CHAN_LBK_CHX(0, 0) in
-rvu_set_channels_base()). Enable would set BP_ENA and program CGX0/LMAC0's
-BPID on them, because rvu_nix_get_bpid() uses the zeroed cgx_lmac. Disable
-would clear BP_ENA on them.
+Should the FLR path also clear backpressure on the function's channels?
+Or should BPID ownership be tracked per channel?
 
-This looks like the cross-function NIX_AF_RX_CHANX_CFG access the commit
-message says is now rejected. The LBK/SDP branch is only safe here because
-rx_chan_cnt == 0 rejects any non-zero count.
+[ ... ]
 
-The later commit "octeontx2-af: Fix BPID allocation and release in NIX
-backpressure" keeps the same constant-only CGX bound, so the problem seems
-to remain at the end of the series. Should the CGX path also make sure the
-caller's channels have been set up, for example by checking that
-NIX_LF_ALLOC has run, before using rx_chan_base?
+> @@ -784,48 +820,56 @@ static int nix_bp_enable(struct rvu *rvu,
 
->  	bpid = bpid_base;
+[ ... ]
+
+> -	for (i = 0; i < req->chan_cnt; i++) {
+> -		chan = chan_base + i;
+> +	for (i = 0; i < req_cnt; i++) {
+> +		bpid = rvu_nix_get_bpid(rvu, pcifunc, type, req_base, req_cnt,
+> +					bpid_per_chan, i);
+>  		if (bpid < 0) {
+>  			dev_warn(rvu->dev, "Fail to enable backpressure\n");
+> +			if (type == NIX_INTF_TYPE_LBK)
+> +				while (i--)
+> +					nix_bp_free_lbk_bpid(rvu, bp,
+> +							     bpids[i], pcifunc);
+>  			return -EINVAL;
+>  		}
+>  
+> +		bpids[i] = bpid & 0x3FF;
+> +		rsp->chan_bpid[i] = ((req_base + i) & 0x7F) << 10 |
+> +				    bpids[i];
+> +	}
+> +
+> +	for (i = 0; i < req_cnt; i++) {
+> +		chan = chan_base + i;
+> +		bpid = bpids[i];
+>  		chan_v = nix_get_channel(chan, cpt_link);
+>  
+>  		cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
+>  		cfg &= ~GENMASK_ULL(8, 0);
+>  		rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
+>  			    cfg | (bpid & GENMASK_ULL(8, 0)) | BIT_ULL(16));
+
+[Severity: High]
+
+Does this still leak LBK BPIDs when NIX_BP_ENABLE or NIX_CPT_BP_ENABLE
+arrives for a channel that already has backpressure enabled?
+
+For NIX_INTF_TYPE_LBK, rvu_nix_get_bpid() always takes a new entry from
+the free pool:
+
+	case NIX_INTF_TYPE_LBK:
+		/* Alloc bpid from the free pool */
+		mutex_lock(&rvu->rsrc_lock);
+		bpid = rvu_alloc_rsrc(&bp->bpids);
+		...
+		bp->fn_map[bpid] = pcifunc;
+		bp->ref_cnt[bpid]++;
+
+nix_bp_enable() never checks BIT(16) or the BPID already in
+NIX_AF_RX_CHANX_CFG. The second loop clears cfg[8:0] and writes the new
+BPID, so the old one is dropped without a call to
+nix_bp_free_lbk_bpid().
+
+nix_bp_chan_disable() only frees the BPID it reads back from the
+register. The overwritten BPID therefore stays set in the bitmap, with
+fn_map == pcifunc, until rvu_nix_flr_free_bpids() runs at FLR.
+
+Each repeated enable from an LBK VF (for example a guest or a VFIO/DPDK
+driver) would remove chan_cnt entries from the pool that all LBK VFs on
+the NIX block share. Once the pool is empty, rvu_nix_get_bpid() returns
+NIX_AF_ERR_INVALID_BPID to other LBK VFs and nix_bp_enable() returns
+-EINVAL.
+
+The in-tree otx2 LBK VF never sends an enable. Still, the commit message
+says "Fix the leak by allocating one BPID per programmed channel", and
+this path leaks.
+
+Should the enable path reuse the BPID already programmed on the channel,
+or release it first?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210160712.2112829-1-nshettyj%40marvell.com
