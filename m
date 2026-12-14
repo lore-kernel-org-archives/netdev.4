@@ -1,53 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261890;
-	b=mDcYb3at6bisRBOjIOBVzDfXd1cTwsisDVchNBslH1lU88BkXhb649WumA/TMsvsrVYv
-	 nfnQhMTRr+74Hn1SSrSuRadHWwVne14zx401gaUHgTBzmrM+lkWXjIRn2yiGIp9OrZ8w3
-	 sAFjv47uEMMLSvSdwWN7htJIEbOC9SZWVoXVZrqU/QOHuOfbRDkZrIJWK9fYTzCKwaeHJ
-	 /gpwjPDG0UOB4HQGuRVzAJSVRFnJk49VYqB2xYFWFOiZHTfXtENcJMJIjaLhW4fm76cpx
-	 49ZCNuuOtI8EV7r7M3f9MJkyowqadC0IuW3mqFEdyRr0RzZuYVImaTXm2Hz0q136DGg==
+	t=1797262117;
+	b=IryTFcZ8tfeHeDfj6gZtT+03V3GsqC3hq1Z+Ig2RNMmFKYBrztlkS79LrWPjIaUnc6XM
+	 /dwXT7solnhcutuSM6mToRrat8+iitU7IY7xrZt4wKbb8akwrEJ0QpeS20r8RKcga9z7X
+	 J0re96wkeVVai9JkYLkjQ16W09pXioIivHozaUg1C9J02KZzc/CWpkxsZmxKRQdGyR6+Y
+	 1oxjeKa3Vykr05MV2RRegeP5NbohjGC0qpwBZpo24iJg1en+g2psWU29gJgyg8Nba+rFU
+	 uC9j0DUaciciiE0wAoeEV7ROOBJcH4IDthGrdaq9u1ZezOYTVSpn/pen6BWYmpsTCFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261890;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kcerNWqyNqaiWv2BNdmpFrZMGn22DwJyGrVcjYGM4i0=;
-	b=2qn+QJJBYAJ+W3UhqvI2Ycgk+/WCe1hnCZ2MPgLUz3pa2UIV5vWk5pso9Dj43GZ0TdSh
-	 H/CFUAZJ+bkQqU9tpWT+nr9cqg5k657mB01xQ8ti5u+VrkLv9HGEu0rPBhDdhTbfJRoca
-	 V9DPf/1Ch2NthJwyEZV9tlld1CkwYPxxfWZFxxtMORGTdr+UM9IEb6wCXuTkwPcbz6r9Q
-	 Bpc3ubN3wqhNIvHWPklnOHR+/78yTPOuTPE0OPTpOlLsGQpqssSNRJzP1kGmPG/KgzXrE
-	 rwifbz+8LtpcPbdQQcfInfbG9nUHI8xhdF0/dlpc5dF3S3B8hD857BUk1Sim9wq0YUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262117;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=FTxf/oLcjmntMTRzwtF46Mu73TdcVJLzDfAYbzTCNEE=;
+	b=E8w7f3JSH5z2jUGq7A402QF98xmuOeOWf5FiAHozt/Ae2VnKahwuFaKI2qKYQcgyuZPA
+	 yJ38MOJvrNCGQgWIRQh1eKqq+pS8QN1a7xfB3Dv/3qLgJWt9rXUIuQ9binR1zFGREKKJP
+	 s6HtXYskRriupJQiGsWVsQrpASXlUT07H9tIKcSLGw5F1aE+uGCfMx5uHry0PuZVX/Gbp
+	 ZZsfVH5IeLjBVJ+GdZ6XRar2s4Jn6QiMJJuhv/zaZX+3SzbFM5VhkCCgmf1rBcs87PA3q
+	 Q38e6pmW0IYK5hRQy9AmoaE22+y/K8N4afrqGLljOhCPKdjaC1CVaHM3EYsTaS5BelA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjsJJbNP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NBtrbJb7;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA45606A31D;
-	Mon, 14 Dec 2026 15:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2E0606A31D;
+	Mon, 14 Dec 2026 15:28:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B2E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjsJJbNP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBD5F1F00936;
-	Mon, 14 Dec 2026 15:24:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261889;
-	bh=kcerNWqyNqaiWv2BNdmpFrZMGn22DwJyGrVcjYGM4i0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UjsJJbNPssDcU0Cjivx5AaoFMFyak4r2WrCw6USkV3In15fXYkOSdSbvUNfmmto2y
-	 CzKwJCYb9FnvXvz1YrTmhjR0FwzJD9sRAj0PPeU90DG7/963pp+aOLwIkvP8B5GCI1
-	 /ZMW76au5lBTRQC1sIvAven5aFy3iz3DVDpM7I//2ngQcbMPYhmfC0M3BcSk3H68kJ
-	 QnilRD7/MgIQouUqcd2KAn0lD3N3GrOiBkdlcRKrqEZUlAgkOnuQ5BZJm0RmVzg5VC
-	 5bRRTOrJLnYqhX8i7O6kAhfz8Cqp22vMmvjx+7bM0geu6E7MVqQUJjM0LKfmbcCwPK
-	 dpxgA74SaxgqA==
-Date: Mon, 14 Dec 2026 15:24:46 +0000
-From: Simon Horman <horms@kernel.org>
-To: Shubham Antil <shubham@octane.security>
-Cc: netdev@vger.kernel.org, gio@octane.security,
-	David Heidelberg <david@ixit.cz>, oe-linux-nfc@lists.linux.dev
-Subject: Re: [PATCH net v9 1/2] nfc: nci: uart: protect the driver registry
-Message-ID: <20261214152446.GT192805@horms.kernel.org>
-References: <20261130040045.41928-1-shubham@octane.security>
- <20261130040045.41928-2-shubham@octane.security>
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NBtrbJb7
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A824C1A1A3B;
+	Mon, 14 Dec 2026 15:28:28 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C7D360223;
+	Mon, 14 Dec 2026 15:28:28 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2897E103C1BA5;
+	Mon, 14 Dec 2026 16:28:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797262103; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=FTxf/oLcjmntMTRzwtF46Mu73TdcVJLzDfAYbzTCNEE=;
+	b=NBtrbJb7xlgb2lKFcHPpfrhGn0Sm+kpZ7k82U1+Wad+fIks7SwLdN9AybMVFLKl8bIwMUj
+	0FZ5AaQIg9TyqX0ca7hpG8kHLQcWX7zPNPtw+CbZzI9GkJH321u2v+qaw5MVlO1xTe0oO+
+	7+4JbzHPKufZ++ZXyGHUzV5RqPaXaCDR4gWBz4CJLkHvDh3R0IL8/CeF6Zyd8btV3GFsis
+	3J+RRGoB2INyT8oZJ/9bIlc+xF8p6d2vksRieXJlnreB197S6qqwIt/E4PUI7g+1Ysj08w
+	91yQuxth/0eEGdpChRyctiuyjg8xejgdt9FgZ5VOg11ri80pBEopG7Rbwjxwwg==
+Message-ID: <7bd285a2-3779-46af-9ef3-7ccc60eea79c@bootlin.com>
+Date: Mon, 14 Dec 2026 16:28:19 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,38 +62,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130040045.41928-2-shubham@octane.security>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
+To: Carlo Szelinsky <github@szelinsky.de>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <1a13f9df-8bef-45c5-8d46-bb5f7ec3d7a4@bootlin.com>
+ <20261212211806.2715670-1-github@szelinsky.de>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261212211806.2715670-1-github@szelinsky.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Nov 30, 2026 at 09:30:44AM +0530, Shubham Antil wrote:
-> nci_uart_set_driver() reads a transport template before pinning its
-> module, while unregister can remove that template concurrently.
-> Registration also indexes the global table without validating a negative
-> enum value.
+
+
+On 12/12/26 22:18, Carlo Szelinsky wrote:
+> On 12/10/26 11:09, Kory Maincent wrote:
+>> Ok, I will try to find time to test these both fixes when they land.
 > 
-> Serialize lookup, registration, and removal with a mutex. Pin the
-> transport module while the template is protected, copy it only after the
-> pin succeeds, and validate the driver index before accessing the table.
-> Drop the module reference if transport open fails.
+> Thanks! Both are out now:
 > 
-> Discovered during an AI-assisted source audit using OpenAI Codex,
-> gpt-5.6-sol. Patch development and test planning used the same assistant.
+> net (lock and firmware state fixes):
+> https://lore.kernel.org/r/20261212203813.2704048-1-github@szelinsky.de
 > 
-> Fixes: 9961127d4bce ("NFC: nci: add generic uart support")
-> Assisted-by: LLM (OpenAI Codex, gpt-5.6-sol)
-> Signed-off-by: Shubham Antil <shubham@octane.security>
-> ---
->  net/nfc/nci/uart.c | 49 ++++++++++++++++++++++++++++++++--------------
->  1 file changed, 34 insertions(+), 15 deletions(-)
+> net-next (log a firmware problem only once):
+> https://lore.kernel.org/r/20261212204117.2705444-1-github@szelinsky.de
+> 
+> I am also happy to get your feedback on this series. For patch 2, I am
+> still waiting for Lee and Pavel to say which trigger design they want.
 
-Hi Shubham,
-
-This patch is complex and does more than one thing.
-Please split it into discrete changes, one per patch.
-
-And in doing so please direct any changes that are not critical bug
-fixes to net-next as follow-up once the fixes land there (via net).
+I have taken a quick look, this series seems good.
+I will test it and add my R-by tag for next version as it seems you have 
+to change a few little things following sashiko review.
 
 -- 
-pw-bot: changes-requested
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
