@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260311;
-	b=VsSge3OaoMdxDHDWx9LNdUBrJ1Il5nLbZa3qrIuemFAmcqkUSpBXc/AiuQ223G51tYUg
-	 6HI3WjGKJUJvEF9AWO9tk82NVMeKFn3+y+BzGG7eWYHbBqIdvnPtF0RUcmcFOBosq/Okb
-	 lt7tQ/GMDefICdKFg94NXGvJtPrqoxwu7GUy2+mWSvTumxeaRdlS6Ilhogk0GWPjxbrde
-	 m9KwJ+SoDEujuJ/5N1SyjxeVD4AsNha+PCVdJ04LigeETfwljt5VetmgrhzFowE1wN4hy
-	 rmq5tqI6GiXWNLuhNl/2UnsQX/abTz9nsd4fsBiyTiapy6Y5D3eks5VkQRDnBva+Yzg==
+	t=1797260486;
+	b=FzIcupRd+j2f7QDwAWumR8y3iJJ3UWJP4ID4IaRy9qfz36qbdDxd4YwK8hQjyRvKb2TX
+	 8hGKAs/jdRDunWiZNqbEvmzH8mDGh5+nILBNqQ9VW2meGzqTF6OjgHioxGAKpdLTl0fg9
+	 XbItFCQfQdfrvT/ZTVFyp6gLsn2Up8MGFsVokmXTXGP3CwNti6IgRr477b+PJy/plWXgR
+	 ICYmpZY9NAdqBNMG4y6HxosId1h3rGktP1h3+qFpf9e+8ydEUxUqrejtcf6xu9X/ou670
+	 hmJLp6K5skm89tkrhVh28epdyWBSYz3qzDij65HWTX5hiRitO9EOhocMFpjGeHJYphw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260311;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0Ful4u5p2NtgyYyy+a/yjBdyf+tq2q60E++5OYSl8hU=;
-	b=mAc1Hizsg+W/cJ90ji6HNekbi/Y9FukCCPp4rHJOJfHr+ycHRH9mPktTNH4OCSxbBIHg
-	 Yeb4ToXUWF7mnH+xlcD1XCA8MnGma+9q4IFmgYQyUAsYZjURHr5oakeJ0G8Zh/rtdbfVs
-	 5x5EXsaig6m7DPMBIpnV5EiUSUZHkBwpsHgsNMKrNgHuYVYx9xjpaG1oE4NYyw80Y6aLV
-	 Pf/7tmQ4ytTv258x6S97ivw5cVHcus/vabLhKn4ivpsa6KOiUmtOlOL8YPIiksc2r/DbR
-	 a2zlUnz9zM7W/XhRmisi630q+2vWiN3DUbEnaMSulTSmLk0lIdg5RKQNFKmg9024TQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260486;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Or1dZtUDDqwy32//xf6/AOUq8KWj4SsEl5aVi4tQE00=;
+	b=ny3BJoHMJjK57KuibRdG8EeWL+Jq9cflz2sWRgMTniZJFxz/mOpiUfG2yQWsGs88W20M
+	 2SGMLE6uuHBnfcB60yTVV2TMSaa9+Ke5yWL8QwuFbpVm9V2ENmVVPQGb28ZUDL2Et31YQ
+	 PmIQ1MNSGid/RWXZ/ShmNkYifRpDnYB7e+bmvVS2fcYDwonrLSBP9zEFIA6X2CkNztqZY
+	 FHcAJREDqi24OVs5xdMoeol6NXWVU9hdzE2fLpJCFfoQZXikxKVCx9IRa5MBhJ8oMmNKj
+	 q/zw+DoCVKBmu0QQKh1PwWfZxYmnDdfx0oo5B2IzDS97wPsgVVwaqWmsDhsh1Ve3OoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozeVj88W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRyYyblB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E7D606A32D;
-	Mon, 14 Dec 2026 14:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FC3606A31D;
+	Mon, 14 Dec 2026 15:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozeVj88W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6031F01565;
-	Mon, 14 Dec 2026 14:58:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRyYyblB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 515C61F01563;
+	Mon, 14 Dec 2026 15:01:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260310;
-	bh=0Ful4u5p2NtgyYyy+a/yjBdyf+tq2q60E++5OYSl8hU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ozeVj88WugMOExINg+pJtgSzM0mL09ZdUSsI1LN07yh2wWIN5JvcoLoqXwIPicZyu
-	 vnMxzY/WzQUf6UuCuggJPy+Ul3z5pnfIkbLYQFvWKlRsGPdhcAPt7CKtoE2fYKUrrw
-	 JQj4cg9XeHXEqDW9gxbfuWRFFkrxxQptAG1H+e/HRIjImC9+xsQrYuR8Qy+uQNMqF+
-	 SIePyD/+846V8725P98G8y4ALqnHpg8HZFtoboxzs/eVTRsm3vDpPXt0I0oy8AZHJo
-	 uoUnLp2bKRXYKeMzbU2am/DxcKy9ow5el2VU8C+AfDfOYqK1LszzeKNu2aSNeFeRHT
-	 TlS8ruiBgMPgA==
-Message-ID: <27258368-bb36-4a1a-8585-7d1372daafb1@kernel.org>
-Date: Mon, 14 Dec 2026 15:58:24 +0100
+	s=k20260515; t=1797260486;
+	bh=Or1dZtUDDqwy32//xf6/AOUq8KWj4SsEl5aVi4tQE00=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HRyYyblBcScHTgl1BYOtycnyfXB6lmWCM1sy1zkSXaKHx3mie9KVvPTtgOjTxR1Yw
+	 gLP8qVNPXP9pHzqXJTIh/TMZ27NEqs9nBCGzheHlovalFkX4Klc47qY9XHr5vGVCUx
+	 lXEakNpjHuXGLlQo4ej4wSx3wFzv0VTT8jOVKt2asKDf56GzkLm4dkUlxQ4DIjC79z
+	 ORskFJTRFv1G2XUA9a8aKl5Y5oj2flAf7BCGdodTbssZU5hg5XxJys/IDTZuufMVlw
+	 VYBexcYrbMXTnfieYGJ/BCWM7dmdhOkaUfc7TvB3Kk1RtHNpCGMhT3bQdIRt09duq+
+	 GfFczasHjZzdQ==
+Subject: Re: [PATCH net-next v4] net: dsa: b53: mirror CPU-bound frames to
+ port 5 when port 8 is unused
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, f.fainelli@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 15:01:24 +0000
+Message-ID: <179726048481.3136.10039476545996246912@kernel.org>
+In-Reply-To: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
+References: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,85 +64,196 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v4] selftests: net: hsr: reject duplicate ping
- replies
-Content-Language: fr
-To: Mariano Baragiola <mbaragiola@linux.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Hangbin Liu <liuhangbin@kylinos.cn>
-References: <20261214141336.2299286-1-mbaragiola@linux.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261214141336.2299286-1-mbaragiola@linux.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Mariano,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On 14/12/2026 15:13, Mariano Baragiola wrote:
-> The output normalizer in do_ping_long() discards ping's duplicate
-> counter. A summary with ten replies, one or more duplicates, and no
-> loss can therefore pass even though the test says that it rejects
-> duplicates.
-> 
-> The netdev CI debug jobs exposed this as a real HSR failure.
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
-Correct, but then why did you send the exact same code from v3? We don't
-want selftests introducing flakyness. So either the issue is in the
-kernel code, and we need a fix for that, or an exception for the debug
-jobs, explaining why it is fine to have it for this mode without hiding
-a real bug.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-pw-bot: cr
+- [Medium] The comment above b53_setup_cpu_mirror() says that, apart from
+  frames to the bridge group address, everything the switch traps for…
+- [Medium] When the DT marks port 8 unused, b53_setup_cpu_mirror() turns
+  on its transmitter: it writes PORT_CTRL(8) = RX_DISABLE | DIS_STATE,…
+- [Medium] For bridged ports, the port 8 egress mirror only delivers
+  frames the switch actually sends out of port 8, and port 8 is not a…
+- [Low] Two Fixes: tags make this net-next patch a stable candidate, but
+  it removes tc mirror offload.
 
-Cheers,
-Matt
+--
+
+net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
+
+This patch covers 531x5 switches that use port 5 as the CPU port with
+Broadcom tags while port 8 is unused. In that dual-IMP setup, frames
+trapped for the CPU go to port 8. The patch enables Tx on port 8 with a
+forced link and mirrors its egress to port 5. It also adds an ingress DA
+mirror for the bridge group address and refuses tc mirror offload.
+
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index ee2d27732c0c8..c341f86da97a9 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+
+[ ... ]
+
+> @@ -1326,6 +1330,68 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+>  }
+>  EXPORT_SYMBOL(b53_setup_devlink_resources);
+>
+> +/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
+> + * mode and still traps frames for the CPU from the user ports to port 8.
+> + * Mirror them to port 5: frames to the bridge group address as they enter a
+> + * user port, everything else as it leaves port 8, which needs Tx enabled and
+> + * its link forced up for that, so b53_disable_port() leaves it alone.
+> + * This takes the switch's only mirror.
+> + */
+
+[Severity: Medium]
+Is this comment accurate for bridged ports? It says that everything except
+frames to the bridge group address reaches port 5 as it leaves port 8.
+
+However, the patch needs a separate ingress DA mirror for
+01:80:c2:00:00:00 because the port 8 egress mirror does not deliver BPDUs
+from a bridged port. The commit message also says that frames to
+01:80:c2:00:00:02, 03 and 0d still do not reach the CPU from a bridged
+port.
+
+One possible cause is visible in b53_br_join(). It sets the PVLAN mask of
+a bridged port to the bridge members, with CPU port 5 already added and
+port 8 never included. It also switches the port to EAP_MODE_BASIC.
+Standalone ports stay in EAP_MODE_SIMPLIFIED, which redirects frames to
+the IMP.
+
+b53_enable_mcast_snooping() runs right after b53_setup_cpu_mirror() and
+enables HL_PRTC copy-to-CPU for IGMP/MLD. In dual-IMP mode those copies
+go to port 8, and they matter mostly on bridged ports. The only
+B53_IG_MIR_MAC filter is already used for eth_stp_addr, so the ingress
+mirror cannot cover them.
+
+Can IGMP/MLD copies from a bridged port reach port 5 at all? If they take
+the same path as the 02/03/0d frames, the bridge would still miss reports
+once a group is offloaded. The commit message notes that the IGMP/MLD
+copies were not tested.
+
+> +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
+> +{
+
+[ ... ]
+
+> +	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
+> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
+> +			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
+> +			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
+> +			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+This turns on the transmitter of a port that the DT marks unused and
+forces its link up at 1000/full. The new early return in
+b53_disable_port() means that the later dsa_port_setup() ->
+dsa_port_disable() call for the unused port no longer sets
+PORT_CTRL_TX_DISABLE either.
+
+Before this patch, b53_disable_port() set RX_DISABLE | TX_DISABLE on
+port 8, so no frames left that port. Now port 8 sends out everything the
+switch traps or redirects to the CPU: BPDUs, IGMP/MLD copies, and all
+standalone-port traffic via EAP_MODE_SIMPLIFIED. BRCM_HDR_P8_EN is not
+set, so these frames probably leave without a Broadcom tag.
+
+The v4 changelog keeps RX_DISABLE because a MAC can be wired to port 8
+but left out of the DT. What about the Tx direction for such a board?
+Would a host MAC or a second processor wired to port 8 now receive copies
+of host-bound traffic, including standalone-port unicast, that it did not
+receive before?
+
+[ ... ]
+
+> +	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL,
+> +			  BIT(B53_CPU_PORT));
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Does the switch actually send CPU-bound frames in bridge VLANs to port 8,
+so that this egress mirror can copy them?
+
+Port 8 is a member only of the default VLAN that b53_setup() creates.
+b53_vlan_add() adds only the port that DSA passes in:
+
+    vl->members |= BIT(port);
+
+DSA never calls it for the unused port 8, so port 8 is outside every
+bridge VLAN.
+
+b53 sets ds->vlan_filtering_is_global, so with a VLAN-aware bridge the
+whole switch runs in 802.1Q mode. CPU-bound copies in a bridge VID, such
+as the HL_PRTC IGMP/MLD copies from b53_enable_mcast_snooping(), would
+then reach port 8 only if the switch ignores VLAN membership for them.
+Even if they do reach it, their egress tagging would follow port 8's VLAN
+entry rather than port 5's forced-tagged one.
+
+The driver did not depend on this before, because the IMP port was always
+the CPU port and DSA added it to every VLAN. None of the tested bridged
+traffic goes through port 8. BPDUs use the ingress DA mirror, and
+broadcast and flooded multicast reach port 5 through the flood masks.
+
+On a VLAN-aware bridge, could IGMP/MLD copies be dropped before they
+reach port 8, or arrive on port 5 with unexpected tagging?
+
+[ ... ]
+
+> @@ -2688,6 +2758,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
+>  	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
+>  	int ret;
+>
+> +	if (dev->cpu_mirror) {
+> +		NL_SET_ERR_MSG_MOD(extack,
+> +				   "The mirror carries CPU traffic to port 5");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+
+[Severity: Low]
+The commit carries two Fixes: tags:
+
+    Fixes: 8fab459e69ab ("net: dsa: b53: Enable Broadcom tags for 531x5/539x families")
+    Fixes: 4227ea91e265 ("net: dsa: b53: prevent standalone from trying to forward to other ports")
+
+These make it a candidate for stable tooling. The note saying it is meant
+only for net-next sits below the '---' line and is dropped when the patch
+is applied.
+
+On qualifying BCM53115/53125/53128/53134 boards (port 5 as the CPU port,
+Broadcom tags, port 8 left out of the DT), b53_setup_cpu_mirror() always
+takes the mirror. Every later b53_mirror_add() then returns -EOPNOTSUPP,
+and there is no way to opt out.
+
+A matchall mirred filter with skip_sw would then fail. Without skip_sw it
+falls back to software mirroring, which only sees traffic that reaches
+the CPU. Would a stable backport count as a user-visible regression for
+tc hardware mirroring on these boards?
+
+The hunks also depend on recent code that the commit message does not
+mention: b53_mirror_init(), the cap_mask/cap_port rework in
+b53_mirror_add(), and b53_enable_mcast_snooping(). Should the commit
+message list these prerequisites, or should the Fixes: tags be
+reconsidered, given that the patch is meant for net-next?
+
+>  	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
+>  	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-b53-bpdu-mirror-v4-1-5ee022627b10%40telaak.dev
