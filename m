@@ -1,105 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797257524;
-	b=UCat/wDznZLlL2lTtdatPLEh/O50oQMP9jl/wGIKZ6c54EV9mcDDBu/jo92i3Dwphysi
-	 JcSvs+EV5znNoLRMXUR0zHihFUhXDqnP/ZuRHXDjYz6DG+VEkwNlVzpS+KFQLBPgrjEXq
-	 CPXLBN+cMF42AQE+TM+G1U9C8gMVCoZHZWk5vaVejlzYbmqNnjjaIHGcdjyvgGQLDEz0L
-	 QOcRkCW3gKhwLVd5B+aSRJv9YavVfZWmZppC3g6OmMzPiKLZUd62pw7M9jOfxHs5a+076
-	 /oiFTfdjUwKRyTI6lRjOeHgBzLGN5G5CdY/Uy/+PzWrM9CL+HPx92fUA9wTycXcklDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257524;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797257624;
+	b=UKPjgRYkVx7ZoLsVRnKcQcp4lBU7MU9wQNPIMlVbCqSpbEOjBBxe0zQM8GKAo9AaCm65
+	 HbGWcj1gWE5ecA3OFewsAWt3R0XSAdxqiBH/rGXVRu/kL7hKwwsWkKU4EeaZDQj5cJWHy
+	 pPDezycD/J7WsQ6X+x0EKacoE7cfAeP0+4Va7UtruM+9qz/Pzo51HH++VWVd+xCdBrR4o
+	 CUF698QwHqlqnUdX6dnM6rPysg/MuBG7IHQW6nMQyciCp8Cq0ijotFAlH1TlyNeEQdP7q
+	 HviI57FmZnM1ElUpDAh6ckNY+iPIGvxoHa23S/wI0A/DDGq6CKKXEd5ISS1Rv3ykK7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257624;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=LMmSETfXznVW4Sd/VKKO9q2nq8o2xTclFmfXq0pFYTs=;
-	b=kisRWkIt0RSKmW1sUo3n/nxJCKtyZ8oIq534G2FGQBHIyYmS2YkAVg8GWmFlPQqiYKpl
-	 RiM7lNE9qR8BW7lccMOdPxt3yFY1SjgF3Hvm7qaDEzzJ1uVjJtLZhrRpRlpD5vIfroJQm
-	 i5U3i8xDLoa2kYFDSSJ92+isQItSEdxnViisMzWjtfz9qhZxb9MzeMOBJsXliIjAsQLZ5
-	 UBbZlbWRAlJdsOOpChmQTRbubuQLt4lXhke9QriYVUUOdFA2jq1nYICbOAd5VdVLvS7i/
-	 0KdlONpn9Tle3KnroaMBRscMAZBOOXzUVraRs4OBN9Y9P8pY7cCRVlEKLXmkBHNhQhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Nsk6ihdnGkIfsRdciEIxD9Dh1LwJEAtTqQvGzzH5TjI=;
+	b=449dSeA4w1xzmekhUvb+HOX/W0kByBHUG1O3Y9Gic/F4ktsBbVyuT4iQe64V5qHFJwzK
+	 rUihLlaz2HbOOPjdW6rVUwFf8XtR9WaDCJYmVQwUDC4s992/gYyTKvXVzbtN07rw2Cg+V
+	 GtJHLa3PwxX1/oU4XwmTqWUTN0SclkB/GOrQU6E5YZHBDAbK2AM7OKgvn7Rco89fJYFXQ
+	 jy7ATVU0VuyB8Er0eemFmxKg99Qmoew6raZE9nbEC1JgAkS6G3s7zdoe9LwEyGPqEIWvJ
+	 xwUqv/xcekuteXo7O3vvLvUDh4jF1BpXbL5r3B2qdC4mXADQEm3afSWdMc1MY3lVWEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+ApLo0C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQBjbyTC;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C258E606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:12:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C258E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE972606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE972606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+ApLo0C
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db23d8892so2742502d50.2
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:12:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797257523; cv=none;
-        d=google.com; s=arc-20260327;
-        b=a7+1KosVt4t0cRBvWAwOhT07xVqKEQ7G4kf29kgiPFaHBz/TUXGYxfevbcUGD6T5Cl
-         rrQVoLadveATDQKgSrchsCJ+/tdFq3c5/7fB/8c3SiS/mC4mgjA8PU38KNSIH7rAURon
-         St+X3MxxlPDrbxD3DXPLVReEW/ub1aDsVYwiMyJ1/vCoDSSq9UyvMJT8Rt9mkn15j67Z
-         X/ledmcgLFZFiL4I/iOhULq1hYncffXkTF9OZRpB9chxPqFqM06rwuQEnp4ccWeCHeov
-         WqoodBsYWWs6KOsPEx9g3uatEp5oF1J+K1/HvXoiPqe1QF8JfJlyLaALoMctPO0upqWU
-         Jdzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=LMmSETfXznVW4Sd/VKKO9q2nq8o2xTclFmfXq0pFYTs=;
-        fh=O2aa2kn6DYHvQTMPJqxnIfj0sHkVRV6FqH6lWvReX5c=;
-        b=qfQgW9um3VRP2tkGurAVzA3AFrn4Pu//eVUOR2t76fmU8en9N2BYG4RpDKtG8VY9zn
-         QB/LtI4rvERhjgA/EHUZdTdj9TKg7TmxsPCScvulWEr/dbBrmLcZaItszi8vaQuwYspR
-         7FE8VfHvTw/zWsQK+XnodUElkZWWzaWquR/E6zbiiOoqK5nFucnq+DIrLfwbaG9w96RX
-         E7YSxF/vMYZbRcthR1ZuKRKAXLH7TjKbzeUPpJ0ao7K97ydgPUBj3gpMneFNtAzmXaLV
-         gEuAyX2azEdWU80RNwkMRQltK8H59ze6IAm/RqAYYPT/elOoI2TkyjMTlnHZrc+vWsXK
-         0m2w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQBjbyTC
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-387486ad5abso6334953eec.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:13:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797257523; x=1797862323; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LMmSETfXznVW4Sd/VKKO9q2nq8o2xTclFmfXq0pFYTs=;
-        b=u+ApLo0CGNH5esb5PVx4FrPuWFQh/+1V+XHPgGQcg4O7JhEpA/H2rMj0xX58cn53e1
-         r+mi5NM8a6eWPRqu4CJbx3quhyUT2D4rk6SLoiPZvcIkVG19Epj1fk2TZS5IpchHJX96
-         aYI8lEBI8DKsG3Hlphasc7U1m4W7PwCUdBRPdiE+CDCBtltJZDGFskb4zG69sPRZDamC
-         CYSexwsJWaqb8PaDFbu5PKTGGgl4uaFDAZHn9knR+0zXFZ1I+gt8RGWWol4GpUrF9G0G
-         HQ59DToIHLagr9tJ1jdWxilpL+StvGZ+tzVkFVLTRZXqqO6Ib1x+KF6N5Oh8XZku/aHI
-         LiCw==
+        d=gmail.com; s=20260707; t=1797257622; x=1797862422; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nsk6ihdnGkIfsRdciEIxD9Dh1LwJEAtTqQvGzzH5TjI=;
+        b=CQBjbyTCeF7tKsfQYYQlyVmiQ9WuzfrsSbelLnIVxYBkeKsZ4WdtIvYGNzH/HM0aDt
+         M40T7wE1YWr0vGVbIREUDF2Xm60QAFNsYnxWnsmlP+CE/GNYVlvI/BlwMhNQ74mnqbRr
+         6+EUgpWOsl/LffHUcM2o32UX+WwUet8Vswi3xkVwo/tGn8GL6h9dXRAnqz2Zjtqy7RQB
+         RSWhOvRkDN1TRdUXkK6nXFl9u2a3rIZRmdepLcNtM9BkS+SBCQsJGFqxNRIVn5N+D58w
+         noAx2Q127PKUPDWblsUVXAPbY7qMB4X2KvWjRu8y6fdOszAugSuxwhGAs7NPimyk2qaD
+         Guag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257523; x=1797862323;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LMmSETfXznVW4Sd/VKKO9q2nq8o2xTclFmfXq0pFYTs=;
-        b=UKREF5CQq9EOvTK8tVJJEg8aUUeyVTQlqzjUBAae/IGTB+eNSeG7+EqbBjISyxy4yy
-         IV/yQ1kkL05lFfVKRQ6CCgISSIfkIQW18/EZPa/ssMSUWVgd8k87xyyyxO+XB+yj8yIh
-         N4yfrc6WcivMArRHcwaxg8SiVvKjyj4RIx1o7K/81pU69sdekhGp62lhRl7CfuHdS0lF
-         v1zkAdQHf19es98+WuJB3Q0QyzYSdIGl7QJORtGwoNHzDIJNco0rBHhJzFo5wU+gGhzI
-         OOrtuQfCZmuq8KTNBKsSINynq0vD3VBiHnFtTOPTUshC14kCcPl3SFUZZjxBP3Rdtga0
-         Rzqg==
-X-Forwarded-Encrypted: i=1; AL+hErFZ7T5Zi8qP2EjTIYIr5Psci/mDuvJUxBL3QYw3CTUBD4VhyvyVh3igK8FxEMFZJ/h5Fs5TicE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbli7n/paikWYSJS6zsRwIhuUZWOewNhiqQdX0lK2ii3AhW3S5
-	3irBFoRXfqjsa2pxa5PW/hUINm23lajJ5Jqm4JIfis+5xfZ2syygxCkFGtQ/O1MRCbFrQhkGy4s
-	wVHpL1COG+Yef2MuzDYsPyErQwCuw510=
-X-Gm-Gg: AZFdTZf9aNLs3q8kMZBtI6AUGL38y2UCYt9Qb3GXN0IvTmoXqlZYSgoZ4+47eBhnWsS
-	mICwb+VYMHtXUqwDMeUvMFJf8ewHijZMxpfEC5NLzVq4YVObYx95wV09IDKCRXgDf8o074GG6gf
-	34Z27uiB60j9LXDoD/QvfFukCBIhJOATGMNWodllX2OpG2wduK/U8WlQrlB11XUhIFFCEJ1Giv9
-	FzpqQvKYUaWT4u0PIErxRtcsT8kcsAUJpq6rDLcQs1gfGNR0SMmPILTl4md9XndGpvVlAxw9fv3
-	DrF1hmdGtCar7Lz0imLV4Fr7Ysm8Ik2c9zVC5CcFTVk0GU4fODCQsGIicPPjo7RiZ8Ic1UyVonY
-	WsTlLxz4mYjJOOI14QLo205YnaU1ALwGeINcchC0bZwDnQevg9msIEglgeuzvXbDzKjwi16ufNq
-	dgyYhYtB5yi4oHgxE/4X3A5lJ3mqRNyIj2gO/fjW8HA+aKwTdm0euEERjN67xdi6dBZSm/BymA7
-	qqcs71sWVg0+n1OSrZsEgW+j0U4quLHKe9/LR4CSg==
-X-Received: by 2002:a05:690e:138d:b0:67e:64ae:90be with SMTP id
- 956f58d0204a3-680644df6f1mr3546831d50.66.1797257522894; Mon, 14 Dec 2026
- 06:12:02 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 09:12:01 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 09:09:21 -0500
+        d=1e100.net; s=20260707; t=1797257622; x=1797862422;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nsk6ihdnGkIfsRdciEIxD9Dh1LwJEAtTqQvGzzH5TjI=;
+        b=egu4lWzUwAsc90ov38gTWnibZ89rbFGZq1vJnSAk0YgViBVqCbzPcUJhFl1oTRjtRU
+         x4VIF4uOYB31K4V7/On1YT6uDkDpNok1VfPVCIZf3+VoV9eYdtYzGnWyK2BR2SRtzOy3
+         wrJ1lKgUUQeJD33nI+s8fcwpyilVPuf1nn0T557oB60qwLtSj/9Zd3yMvXyTvaF2nQ8X
+         1NAFJK++uTv7Jf7kUxigmqwCo2eWHmuva9U/6gAgu7YvTpk/0M3ltBPJRHY1dtzmbABi
+         GEWeW3wKVi/5WrmhhWRq06mKSN+eAMMQrcx+gHLwFPKsgcYlngG4r1d2knuO3zn2XnWD
+         oyjA==
+X-Forwarded-Encrypted: i=1; AL+hErFQ5NS5rWcrWRPN37sgdhDJzNPbGT89iXX09/oPuajr+dOhzZ+uwQTIQcJKTXoApLe2TIO1ZXM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFzcDTt3r8qAwcLoGZr+a8LF9+jzkVKPKMIy9Ra9xTz8CuANDv
+	aXFtizLHXbmQuBMjSHf5EUMVI7JNZac8Xqtlz6/yqstp9x7S9u/t9O33
+X-Gm-Gg: AZFdTZcuNIRFyvHyD10m2UQiTZ3a3SmoFLpTOnhyLWwO4/7WmCZy138Q7VS18XeO74u
+	5PvgOG/XbB1FxEwAIHiulH+I9115wcgeHqahdtza3Lou+F9ksKWTJjGGiOZ1sNcOwvtfJcl+mY8
+	qhYJ/CIdlc3z31u4w56L5iXQnjKpcA6Sw7nh9Vi4x59dBbN0hszXj+dT6s7tQ6sa3tIZzteWLt1
+	8A7FH/fV7DZdmkGaBV+OCOlipQVYZNsWpRo7kL1ivEIQVB952rX0SdljFdGABWtsX+FbfJMuCJ7
+	7BL9cwDIyDw/9YTLT4rjAVg8LaOWhItcpvHQbVlGpMe4jsniuNuQwDndJUmeV1yfJLWeLLB77+h
+	NFi3am2wEVEiRFGHEsBH1wHecwLTYEIorEbZ6LOqH2trZ9mMhYSR845ilufrhFVUZCcSPmyOIMY
+	jdv4ELVGE/s2T81ZGWk2iw1bIoK8Q+7QgM3TPtIQu0l92cqiyTAq7EBmM5VJFZ8xKUeU0iTbKHH
+	nww0TxMd+e1RsDNWiCkyHFDGQOQClyK352vg/LQa5cflXDXxVUIViNuGjHk0v1C+2QqrPdADee6
+	FYihcKD+pfxCXx7lr3h0i0qTfr70S8u5G7VaG9az14oQI6q/gjYk42GjkqIBnNXsryGPlMtYyUS
+	9Hm5I/uHgA3gOZgs=
+X-Received: by 2002:a05:7301:5f16:b0:389:a95f:28ed with SMTP id 5a478bee46e88-389f6393dbdmr9049978eec.11.1797257621881;
+        Mon, 14 Dec 2026 06:13:41 -0800 (PST)
+Received: from mariano-dell.taild6b28d.ts.net ([2803:9810:8266:bb08:e3fb:17cb:cda0:56fa])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62212396esm23808815c88.5.2026.12.14.06.13.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:13:41 -0800 (PST)
+Sender: Mariano Baragiola <mariano.ignacio.baragiola@gmail.com>
+From: Mariano Baragiola <mbaragiola@linux.com>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Hangbin Liu <liuhangbin@kylinos.cn>
+Subject: [PATCH net-next v4] selftests: net: hsr: reject duplicate ping replies
+Date: Mon, 14 Dec 2026 11:13:36 -0300
+Message-ID: <20261214141336.2299286-1-mbaragiola@linux.com>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,57 +107,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 14 Dec 2026 08:09:07 -0600
-In-Reply-To: <af1e2928-07e2-4963-a326-8254076cd265@lunn.ch>
-References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
- <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com> <af1e2928-07e2-4963-a326-8254076cd265@lunn.ch>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Mon, 14 Dec 2026 09:12:01 -0500
-X-Gm-Features: Aa3M54okZH2H9HcFdsg_mFzDzxA616kA00NWqi-Ml_LbzfHptDRFIIvMu6h-c6s
-Message-ID: <CAKb52UR1XUjj8W00o4tF8RvX=nkYpdCTL=NvT7KjHe=2CzZ9dg@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next v5 1/8] net: phy: add a driver for the MT7620
- embedded PHYs
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
-	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Vladimir Oltean <olteanv@gmail.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	"Chester A. Unal" <chester.a.unal@arinc9.com>, Felix Fietkau <nbd@nbd.name>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	=?UTF-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>, 
-	Landen Chao <Landen.Chao@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Andrew,
+The output normalizer in do_ping_long() discards ping's duplicate
+counter. A summary with ten replies, one or more duplicates, and no
+loss can therefore pass even though the test says that it rejects
+duplicates.
 
-> This did not apply cleanly to net-next. As a result, none of the CI
-> checks have been run.
+The netdev CI debug jobs exposed this as a real HSR failure. A local
+debug-kernel run based on the same CI configuration failed 9 of 30
+full hsr_ping.sh runs. Each failure received ten replies plus one
+duplicate. The failures covered HSRv0 and HSRv1, VLAN and non-VLAN,
+and IPv4 and IPv6. Before each failed ping, all three node tables held
+both expected remote nodes and no zero address. Waiting longer for the
+node tables would not prevent these duplicates.
 
-I reproduced this on net-next 5522001ea087. Patches 1 and 2 apply,
-but 3/8 needs the MT7620 frame engine support from the Ethernet RFC.
-I'll submit the PHY driver separately against net-next so it can go
-through CI on its own.
+A separate netem reproducer can test the parser without changing the
+kernel. Duplicate replies make the unpatched helper return success:
 
-> Is this because of an LLM review?
+  ip netns add a; ip netns add b
+  trap 'ip netns del a; ip netns del b' EXIT
+  ip link add va netns a type veth peer name vb netns b
+  ip -n a addr add 192.0.2.1/24 dev va
+  ip -n b addr add 192.0.2.2/24 dev vb
+  ip -n a link set va up; ip -n b link set vb up
+  ip netns exec b tc qdisc add dev vb root netem duplicate 100%
+  cd tools/testing/selftests/net/hsr; source ./hsr_common.sh
+  do_ping_long a 192.0.2.2
 
-Yes. I added the retry logic in v5 after Sashiko's review of v4.
-I only reproduced the MDIO failure with fault injection. I haven't
-seen it on hardware.
+Reject a positive duplicate counter for both iputils and BusyBox
+formats. Keep the existing normalizer for other ping summary
+differences, and include one more field so an explicit zero duplicate
+count remains valid.
 
-> Generally, there is a call to phy_package_init_once() here, in order
-> to initialise share registers.
+The netem duplicate case failed as expected after the change. Clean
+iputils and BusyBox runs passed. Eighteen format fixtures passed.
+hsr_ping.sh, prp_ping.sh, and hsr_redbox.sh passed against the host
+kernel; hsr_prp_redbox.sh skipped because that kernel lacks PRP
+RedBox interlink support.
 
-I'll drop the private init_done flag and use phy_package_init_once()
-in probe after devm_phy_package_join(). I'll keep the per-port
-settings in config_init().
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Signed-off-by: Mariano Baragiola <mbaragiola@linux.com>
+---
+Changes in v4:
+- Drop the proposed node-table readiness patch. Local debug-kernel
+  reproduction showed complete tables before all nine failures.
+- Add the 30-run debug-kernel result to the commit message.
+- Keep the parser change identical to v3.
 
-Thanks,
-Gleb
+v3: https://lore.kernel.org/netdev/20261210101706.2637760-1-mbaragiola@linux.com/
+
+ tools/testing/selftests/net/hsr/hsr_common.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh b/tools/testing/selftests/net/hsr/hsr_common.sh
+index 1dc882ac1c7..dcffc40b43d 100644
+--- a/tools/testing/selftests/net/hsr/hsr_common.sh
++++ b/tools/testing/selftests/net/hsr/hsr_common.sh
+@@ -37,6 +37,7 @@ do_ping_long()
+ 	local netns="$1"
+ 	local connect_addr="$2"
+ 	local ping_args="-q -c 10 -i 0.1"
++	local dup_re='[[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?,'
+ 
+ 	if is_v6 "${connect_addr}"; then
+ 		$ipv6 || return 0
+@@ -50,9 +51,10 @@ do_ping_long()
+ 		return 1
+ 	fi
+ 
+-	VAL="$(echo $OUT | cut -d' ' -f1-8)"
++	VAL="$(echo $OUT | cut -d' ' -f1-9)"
+ 	SED_VAL="$(echo ${VAL} | sed -r -e 's/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2 received \3 loss/')"
+-	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
++	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
++	   [[ "${OUT}" =~ ${dup_re} ]]
+ 	then
+ 		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
+ 		echo "Expect to send and receive 10 packets and no duplicates."
