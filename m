@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256718;
-	b=Fp+0VsB93f/783kS5jl+zJ6PyMkUzP3r6PdW34+q20hSjjs9q+dIRPFacZJ3p6/0n380
-	 jp1aPIF64kGtajW8aNJMWjnmqqBpUM7CzHfdiv84VKKJbRZcvK3qiuxn6SV3U70pKD0xb
-	 Ilb4edBEebO0x4xDyAntnIz5YYApzggYBumJbhTj1E8jAWd65qB3krRUIdhUG1gY32Smn
-	 9zRhR3RFqvx4OeQ8kufdqF0a3UZBJwOJQGcLt2NPcZDaBbNQ0n+JvrrWr8YBHcC1zrfen
-	 FYVQ5hg2TBGE0Ur7QPNaBnsUMaQkWkKpy62xpjbKijHg6WE0j++BU17gbWl2K5mm1fw==
+	t=1797256838;
+	b=1ma7lT92nXfibr6MT+4W7uSYi8pdzM7FJTc1qLLWVRwGN6rHHXNbK+oADIq1fjUDoj7K
+	 atL6kzUvBxi4Vh7ee5pz3NttfEYpSb8wfILjAhiE+lppjU9cVIYKcprRGYKo7/xjOO5vu
+	 0/SFYbJ0HWKmNXaxeZ3Y2jYij3O5UvF7oDaUCfmzxYWj3DaP3CODklxm3RXTPF7fWYbws
+	 X7GXFlTVypz8flURIqTfR4l6HLbbYbpaM8L/ccxpYQreQHoRyov0jdPCcM8eoPSaXan7H
+	 ueqq+EbJ+ystVwwfoeWTId7PTjGmL+Gt2IYm0AMsg1aZP4CXRqeh/U0TP7pCpAprinQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZWo4IUYrnpWOqTA0IF64NQ3uvuCM5oX+j5TRUakJEMQ=;
-	b=LyG6YpB1618GH7ocuGX9I66k1U6vbwgT5J90a5UbsrnsnsjGSjPJIPpmlBC8CwgqLojw
-	 aSW6C7+uORWc7ENzlJGz6xddz5SHmrG/Unca8XaSe1rUoLlkYC82xw0mgMM2m8nsn0gEy
-	 pq2amUZGndFbeyM7rI3MsGqAGp0Gt+YAuvWcxgEhsZNSlu0aoTRzDEWy8ovNG4KtC1K88
-	 Q5LTmxuA6kz5sJHtDP/dB74TBEakebjpwPGGedcoXydkzAsZeuWMAS4IEGrRlk6f7f6HK
-	 O7VjMcddCrz20DGz19cq0OS33XmFequxjfrMEqdpHre3DcWKINvKdDJFAEvXCMvVnJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256838;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mz2sZg0+swqtcLqNNPUejlMJgkThckcCRZpinv/l0Kw=;
+	b=EKIXyJgmqo5jv7bnoAlxB01Nnbm003u5zpC1XCZYRa5cTdRupYdYiMkWawvdYi+l/YM/
+	 M84sV7HvkA4nbehhyqJrxBmXwzV/MKZrABi4Np4DH76biX8W188UDjvUvfJPFmgIDzb6Z
+	 9aNfGFMyHMJV798FGx2iwr60FRO+tD6zNFBm33s3NoUYnnchbA8xuzCwgYNFYRe/FXrhZ
+	 yMq/dUR8WoAYLkQTx7TND/SOZmK+KJ0USchnL6nxq36KqoC9RiJIqUwf/j/lpRiN+24Rq
+	 p2f+1qOZMbb+UEz+4EQ9VIZJ25QLZkwHPVAQ99zVIsumZB4B8n9VScVUxCin7BzCB6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openvpn.net;
-	spf=pass smtp.mailfrom=openvpn.com;
-	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b="E6zFweG/";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GMC3+6uh;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7D7606A32C
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB7D7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE72606A327
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:00:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE72606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=E6zFweG/
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492690dd5daso2589409f8f.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:58:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvpn.net; s=google; t=1797256716; x=1797861516; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZWo4IUYrnpWOqTA0IF64NQ3uvuCM5oX+j5TRUakJEMQ=;
-        b=E6zFweG/4UzHiC5mkh2aNIW+aBaCVjwb7p94NNiaFtmWdwBsETQ8AfvvtvprgHNf4a
-         qXQ9lXInWrbGLH2xnVo1EaAI1MSSFrAPI0aVAGIXyshml6BQGQTUt7VMpMbQyvcodvNc
-         Ry9fC9m5VeuYwag0ykrXAVHXG3AZ2ydFJj/J6F/p/qJuD0eKY/RHNyteE53wi8PVXWAr
-         M+vxmIYdAjh98nb4WXuUQLH6GnWZlP1NS0+OMeknH/rnKYP0tZIRErmKRbKmozhJgY71
-         JtqIHu00oMz2jvD+hyW1m7fbJOwA4M3EbcvX5Bvw8UXVMFZDdUuoBmqDa0M+vQvAzP00
-         VEKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256716; x=1797861516;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZWo4IUYrnpWOqTA0IF64NQ3uvuCM5oX+j5TRUakJEMQ=;
-        b=n0Sbz1RjdvJ52CaXjHG7l0klEH9mFlv5kZYCxqmPPg9oBEkF7HRZ5SJ6uOoeewDRnG
-         5Jb8ZAf75h2r9hIKcWl0mhqJHthVBcpaGKojxDZ6zUKSgyyO8MA4SSdsrlL8Vs5Y/0DA
-         jLqXpO4aKFGw34IG2ai+UxjvKGQgAZug1q8k6xf4xxkCa6Ug8uMHBgCSJSA7Gk/ILggz
-         k9POVaMes3GGgcaVbUYVnZnKYcKiVFr1cUwSLWd+hGtQ3jcNZ3AxX9Wl6+E52exXxbw2
-         itga5xGo1OwNJVZAzlaJjsjn4VZtO9xf3O/TyYAL35a3gK83uD5boLXcYpKQdoWO/NZk
-         Qbcw==
-X-Gm-Message-State: AB4q+uFtckGUK1s5mhvO+zKuevi1O+urhvU2lF+IgWSI5209cKRIMlPm
-	iUxKbCNGs/JAHjd3TzsUxYG6Qaw312gQyvw0B8+Ql4YXErC0U2FSgIyfZkPpV7kkQHTnIXryUmo
-	HBP3IuBSHojAOVZfRy4iNPUCliSokbknTptIvxTCRiAMmXeDGUhb4p+KedFt/ApUU
-X-Gm-Gg: AZFdTZci5acVTgGgvi1nNhQz4CpRmH+tKhhajdWXbNEvtzDse9jhkl+g8hCgyRnLmui
-	OxOlKgZRofoIrWfHOddnUAKbeRbOaLqYSoH+4U8oPa2q7JSrwVBlb9USdS7/9RGcgsmteJF4XY0
-	msuN47CTZr+fMyrRxYXQ2S2T8UQEz5BD1GmFY1osqSZlPq/1/akoMsiLihDRPFrP8tQcF4M8EY4
-	iva+NK/5+JBtD/MFYR+PSz/9+fXjNV00L2J+vLJPuGckqNECPemPmQOwWfGhMS5rtYlNS2IpypX
-	OVDmf+B8Fepz3tdL/cVzdJ6j6J6EdiK8i6+SPU/HVwWF5ZBSXWL3HKcIbcGmYoGmSqDhTUlEqb5
-	jC/SsVeMiWj7ws71bkuOSta1N4Nl1eLCkwkCj4q436VrropWL5YiNvZlYASL0i6fYXucW7iR3Mc
-	TWlx6XoomdlD16koIvCIxdi0YgrgzHAoGIXyLK67LntRuspWCOomoMQfUy7gxCWlGTyUyUMjhyn
-	47CFbHang5xm9X43x587F0OfKfmRzlhqtGBlkjOtaN1ny4Vcig+FijOnJK3guVkxpji4iI3UZLJ
-	OPnGRa4OHAFv8a9wV6OMoOFLN1pFnM28myvBZJV3M0yMvRN47MN9v4AIhWykmRgBnfokUv+uKQe
-	zDBCEhIdKrDiLX0b+7TU=
-X-Received: by 2002:a5d:5f86:0:b0:4dc:87ee:2aa8 with SMTP id ffacd0b85a97d-4e5587fe354mr10002028f8f.21.1797256715170;
-        Mon, 14 Dec 2026 05:58:35 -0800 (PST)
-Received: from inifinity.homelan.mandelbit.com ([2001:67c:2fbc:1:4624:8675:7d6b:bd66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091f7sm10022283f8f.18.2026.12.14.05.58.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:58:34 -0800 (PST)
-From: Antonio Quartulli <antonio@openvpn.net>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GMC3+6uh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797256833; bh=mz2sZg0+swqtcLqNNPUejlMJgkThckcCRZpinv/l0Kw=;
+	h=From:To:Cc:Subject:Date;
+	b=GMC3+6uh8lhHZhsnN5hnSjdGbiqXRdLPlMMcZ/Ts3Y1EvIdjoLosoIMGR2hh9fQkH
+	 yRnPy4wtpSX10bDcli25xoezJwNuIGztnEPfnJeG8duJqYob0eDbHsJs0ctwnFj0Mi
+	 Qu/KcIJbc7LI4I1G5xtIL6ffbrbNZiLHWlvMkj/k=
+Received: from time-VMware-Virtual-Platform.localdomain ([121.231.158.254])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 1DA220C; Mon, 14 Dec 2026 22:00:29 +0800
+X-QQ-mid: xmsmtpt1797256829ti272aqpo
+Message-ID: <tencent_9AD5E4DCBA188B080FFC2B6AE25FF8BDFB0A@qq.com>
+X-QQ-XMAILINFO: NbgegmlEc3JuO0/fIa2ZELilxcxe729nzV9c5IbBb//SIkZ05MflCN7w7CJ9U4
+	 ZcEzPpD1lZbpw1h5tkNC4BSQ4+Pfk28G34tyEnzJ0pzuw+KtxJ5ZU6DvOn+0k/+2Xgd9ZgTSc41A
+	 V3BEpSMkuKOfyhFkdUQq8ApIRzr0FNlDOE+3y7DJxx6bkfSf8YP4Nz7ixVdr80vOf47S1rIjY+h8
+	 isHhsmGgcu04hsPAQCkoRKl95Bk0NUwbNijyh/krux2rU6nCbJMziYwtwpc6lJzlwtr5ZeNvUP1b
+	 lLgWZxHoDZVBUV3AXiTekCnVjgA0q5J6y3N5pJFkzPDEnZkbZUE5X5hGGNpBuC8F3rycqI0hfGh3
+	 cbBd1bQxi8ocTuX7p+yKouNIv+tlTeWfI3LMhhOwuWfxkKzVNwr9mtoUUKPruxrgp73j1nBecUmP
+	 YRrcopdCp0SM5Sg9QgY191GpxNWFHzGVOfSKh13vKHXNLV5MoTjC12kxQhukur6MKjAzJuxHI3r6
+	 MCBsL9rx6GmQpLMGLwZsuZS1PnV7vELTPckeEZyb5dZILdbMflxCF7X01ZTumWioyXX8RrdPIvzo
+	 Gs0yX/0ALWRcNRprYf+FjqwI4FivT6xms6AMNPyISYsELzDuVk/yCVpVt6n26LUBp/EuM5fcK+c3
+	 pCvGFisMBp1z8o91PzegX/nAMG/qEDdlNgRuWcGQ7b4NdUsoox/wBYP7R3X7eNdCwtZ/e0aF9txI
+	 vDxNe3h/hXVYejjXwZft+t7Lz/m9V+UF+9q4zhm399d0tNOJHEDqz8oU157c2fiJMvKFmQdA0fa1
+	 4cc9b4dW44Bxs5u6UcLMS+ahrxCo+MTJV+iFYMifkE8uXsG/huqYPHzDi/vSdNl1Bt+9b6s8Cp5f
+	 w/n63ZNcMtUQz1WXM8tdmQQBgqS5nRTVU0NvpVC4SIQdYUDSGZijIPRSnKjBEGCM58U4F7rx8pfF
+	 eRWFFtsicTrY/D6XrIbqsyOQNKdqS3yE3Ddlf9J71y/HRwv3SmJlNxawfNNVxaW03VDXgIKCtaye
+	 D4IeFMA1zAeosvyYmnTzNzTTWm4Z71T837p0PoBbXUJ4XIYzH0woOosryGY3eze37u0ZW+gPEK0B
+	 ZJTQxL9Cd0gim00stPhf/VEx6ggM1MI5wdDpJ7
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Dai Wenjie <3596417740@qq.com>
 To: netdev@vger.kernel.org
-Cc: Sabrina Dubroca <sd@queasysnail.net>,
+Cc: "David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Ralf Lici <ralf@mandelbit.com>,
-	stable@vger.kernel.org,
-	Antonio Quartulli <antonio@openvpn.net>
-Subject: [PATCH net 4/4] ovpn: recheck UDP socket family before transmit
-Date: Mon, 14 Dec 2026 14:58:27 +0100
-Message-ID: <20261214135827.1480856-5-antonio@openvpn.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214135827.1480856-1-antonio@openvpn.net>
-References: <20261214135827.1480856-1-antonio@openvpn.net>
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	bo cao <treebacker@foxmail.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Dai Wenjie <3596417740@qq.com>
+Subject: [PATCH net v4] ipv6: reject datagrams that leave no room past the fragment header
+Date: Mon, 14 Dec 2026 22:00:13 +0800
+X-OQ-MSGID: <20261214140013.3403-1-3596417740@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,245 +85,178 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ralf Lici <ralf@mandelbit.com>
+__ip6_append_data() does not check that fragmenting can make progress.
+When the MTU leaves only 8..15 bytes past fragheaderlen, maxfraglen
+collapses to fragheaderlen and the clamp below reduces datalen to zero:
 
-ovpn validates UDP peer remotes against the socket family when the
-remote endpoint is configured through netlink. That is not enough, as
-both the remote of a peer and the state of its socket can change after
-the peer was configured.
+    if (datalen > (cork->length <= mtu ? mtu : maxfraglen) - fragheaderlen)
+            datalen = maxfraglen - fragheaderlen - rt->dst.trailer_len;
 
-The remote changes on RX when a peer floats. ovpn looks up the peer by
-its peer ID without checking that the packet was received on the peer's
-own socket, and takes the new remote family from the outer packet. If
-the instance has UDP sockets of different families attached, a peer
-using an AF_INET socket can therefore float to an IPv6 remote when a
-valid packet for it arrives over IPv6 on another socket. Likewise, a
-peer using an IPv6-only socket can float to an IPv4 remote.
+The paged allocation path (MSG_SPLICE_PAGES, MSG_ZEROCOPY) then computes
 
-The socket itself also remains owned by userspace. IPV6_V6ONLY can still
-be set after the socket was attached, as long as it is not bound yet,
-which leaves a dual-stack AF_INET6 socket unable to send to an IPv4
-remote.
+    pagedlen = datalen - transhdrlen - fraggap     (underflows)
+    copy     = datalen - transhdrlen - fraggap - pagedlen
 
-The IPv6 TX path relies on the socket carrying IPv6 state, as
-ip6_dst_lookup_flow() dereferences inet6_sk(sk), which is NULL for
-native AF_INET sockets. Checking the family at transmit time
-guarantees that ovpn_udp6_output() is only reached with a socket that
-has valid IPv6 state, regardless of how the peer remote was installed.
+where the two underflows cancel and copy evaluates to zero, while
+skb_put(skb, fraglen - pagedlen) wraps back to a valid size.  length -=
+copy + transhdrlen consumes nothing, so the loop re-enters alloc_new_skb
+and allocates one skb per iteration until the socket wmem budget
+(2 * sk_sndbuf) runs out and the send fails with -ENOBUFS.
 
-Recheck the socket family in ovpn_udp_output before selecting the UDP
-transmit path. When the peer remote family no longer matches the socket
-state, emit a ratelimited warning, drop the packet with -EAFNOSUPPORT
-and delete the peer with TRANSPORT_ERROR.
+The same state is reachable without the paged path: rawv6_sendmsg()
+passes transhdrlen == 0, so copy is zero rather than negative and the
+existing copy < 0 check does not fire.  It is also reachable through
+xfrm, because ip6_append_data_mtu() subtracts rt->dst.header_len from
+mtu for the first fragment and can lower maxfraglen after the entry
+checks have passed.
 
-Peer deletion is deferred through a common transport-error work item,
-because the UDP transmit path can run from non-sleepable contexts while
-ovpn_peer_del may release sockets and sleep. Use the same helper for TCP
-transport errors instead of keeping a TCP-only deferred delete work
-item.
+A 64-byte UDPv6 datagram with IPV6_MTU=1280 and a 1232-byte routing
+header (fragheaderlen 1272) reproduces this on 6.12.96: with SO_SNDBUF
+set to 128M, splice() burns hundreds of milliseconds of CPU and
+allocates about 514 MB of transient kernel memory before ENOBUFS.
 
-Fixes: 08857b5ec5d9 ("ovpn: implement basic TX path (UDP)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
+Two tests are needed.  The clamp condition itself cannot be trusted when
+maxfraglen < fragheaderlen: if cork->length > mtu the ternary selects
+maxfraglen, the threshold wraps to 0xfffffff8 and the clamp is skipped,
+so a test placed inside it would never run.  That gate uses the same
+cork->length comparison the clamp does, so datagrams that fit in mtu are
+unaffected and are still sent as a single packet.
+
+Inside the clamp the test follows what the loop does next.  Once the
+clamp has applied, the trailer add-back restores datalen to room, so the
+allocation puts fragheaderlen + transhdrlen + fraggap + trailer_len
+bytes.
+
+On the paged path the payload is spliced by the append branch, which is
+only entered while skb->len < maxfraglen; the allocation branch resets
+copy to 0 for MSG_SPLICE_PAGES, so the arithmetic copy value does not
+drive progress.  The allocation therefore has to fit in maxfraglen and
+room must be at least need + trailer_len.  Equality recovers after one
+extra allocation round with transhdrlen reset to 0.
+
+On the non-paged path copy is room - need and the existing copy < 0
+check covers the rest, so only a room smaller than need can loop:
+
+    need_min = need ? need : 1;
+    limit    = paged ? trailer_len + need_min : need_min;
+    if (maxfraglen < fragheaderlen || room < limit)
+            reject;
+
+The one in need_min keeps an empty datagram with room == 0 out of the
+loop on the non-paged path.
+
+The paged flag is also set by MSG_ZEROCOPY and by UDP_SEGMENT.  Both
+zerocopy paths require csummode == CHECKSUM_PARTIAL, which in turn
+requires headersize == sizeof(struct ipv6hdr); fragheaderlen is then 40
+and room stays far above trailer_len + need, so the test passes for
+them.  With xfrm the first-fragment mtu is lowered after those entry
+checks, so such datagrams can still be clamped, and the test then
+simply passes.  UDP_SEGMENT sets paged regardless of checksum mode but
+builds with mtu == IP6_MAX_MTU, where room is likewise huge.
+
+A zero-payload datagram of exactly mtu bytes is never clamped and still
+works.
+
+Tested on 6.12.96.  With IPV6_MTU 1288 and fragheaderlen 1272 the first
+fragment has room == need == 8, and a 200-byte splice() completes, which
+exercises the extra allocation round above.  With a transport-mode ESP
+SA (cbc(aes) + hmac(sha256)-128, ::1) so that trailer_len is 33,
+and IPV6_MTU 1320 (first-fragment mtu 1296, room 16, need 8), the paged
+path returns -EMSGSIZE instead of looping while the non-paged path
+sends the same datagram; the SA packet counters were checked to confirm
+the datagrams were actually transformed.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+
+Found by manual inspection of __ip6_append_data() that started from
+CVE-2026-53362 (736b380e), with LLM assistance for the initial code
+reading; the analysis and the reproducer were derived and verified by
+hand.
+
+Signed-off-by: Dai Wenjie <3596417740@qq.com>
 ---
- drivers/net/ovpn/peer.c | 19 +++++++++++++++++++
- drivers/net/ovpn/peer.h |  5 +++--
- drivers/net/ovpn/tcp.c  | 23 +++--------------------
- drivers/net/ovpn/udp.c  | 28 +++++++++++++++++++++++++---
- 4 files changed, 50 insertions(+), 25 deletions(-)
+Changes since v3:
+ - make the in-clamp test branch aware: the paged path requires
+   room >= trailer + need, the non-paged path only rejects a room
+   smaller than need.  This answers the two medium findings of the
+   v2 review: datagrams that fit in mtu are no longer rejected, and
+   the trailer is no longer subtracted from the bound for non-paged
+   sends.
+ - the window test stays outside the clamp because the clamp
+   condition itself wraps when maxfraglen < fragheaderlen; datagrams
+   whose fragment headers exceed mtu are covered by the entry check
+ - tested the equality case and both paths with a transport-mode ESP SA
 
-diff --git a/drivers/net/ovpn/peer.c b/drivers/net/ovpn/peer.c
-index 2067825bb5b6..5e22015351eb 100644
---- a/drivers/net/ovpn/peer.c
-+++ b/drivers/net/ovpn/peer.c
-@@ -83,6 +83,24 @@ static void ovpn_peer_keepalive_send(struct work_struct *work)
- 	local_bh_enable();
- }
- 
-+static void ovpn_peer_transport_error_work(struct work_struct *work)
-+{
-+	struct ovpn_peer *peer = container_of(work, struct ovpn_peer,
-+					      transport_error_work);
-+
-+	ovpn_peer_del(peer, OVPN_DEL_PEER_REASON_TRANSPORT_ERROR);
-+	ovpn_peer_put(peer);
-+}
-+
-+void ovpn_peer_del_transport_error(struct ovpn_peer *peer)
-+{
-+	if (WARN_ON(!ovpn_peer_hold(peer)))
-+		return;
-+
-+	if (!queue_work(ovpn_wq, &peer->transport_error_work))
-+		ovpn_peer_put(peer);
-+}
-+
- /**
-  * ovpn_peer_new - allocate and initialize a new peer object
-  * @ovpn: the openvpn instance inside which the peer should be created
-@@ -117,6 +135,7 @@ struct ovpn_peer *ovpn_peer_new(struct ovpn_priv *ovpn, u32 id)
- 	kref_init(&peer->refcount);
- 	ovpn_peer_stats_init(&peer->vpn_stats);
- 	ovpn_peer_stats_init(&peer->link_stats);
-+	INIT_WORK(&peer->transport_error_work, ovpn_peer_transport_error_work);
- 	INIT_WORK(&peer->keepalive_work, ovpn_peer_keepalive_send);
- 
- 	ret = dst_cache_init(&peer->dst_cache, GFP_KERNEL);
-diff --git a/drivers/net/ovpn/peer.h b/drivers/net/ovpn/peer.h
-index 8256c628f769..de3222a9a232 100644
---- a/drivers/net/ovpn/peer.h
-+++ b/drivers/net/ovpn/peer.h
-@@ -72,6 +72,7 @@ struct ovpn_route_key {
-  * @refcount: reference counter
-  * @rcu: used to free peer in an RCU safe way
-  * @release_entry: entry for the socket release list
-+ * @transport_error_work: work used to delete peer on transport error
-  * @keepalive_work: used to schedule keepalive sending
-  */
- struct ovpn_peer {
-@@ -107,8 +108,6 @@ struct ovpn_peer {
- 			struct proto *prot;
- 			const struct proto_ops *ops;
- 		} sk_cb;
--
--		struct work_struct defer_del_work;
- 	} tcp;
- 	struct ovpn_crypto_state crypto;
- 	struct dst_cache dst_cache;
-@@ -128,6 +127,7 @@ struct ovpn_peer {
- 	struct kref refcount;
- 	struct rcu_head rcu;
- 	struct llist_node release_entry;
-+	struct work_struct transport_error_work;
- 	struct work_struct keepalive_work;
- };
- 
-@@ -156,6 +156,7 @@ static inline void ovpn_peer_put(struct ovpn_peer *peer)
- struct ovpn_peer *ovpn_peer_new(struct ovpn_priv *ovpn, u32 id);
- int ovpn_peer_add(struct ovpn_priv *ovpn, struct ovpn_peer *peer);
- int ovpn_peer_del(struct ovpn_peer *peer, enum ovpn_del_peer_reason reason);
-+void ovpn_peer_del_transport_error(struct ovpn_peer *peer);
- void ovpn_peers_free(struct ovpn_priv *ovpn, struct sock *sock,
- 		     enum ovpn_del_peer_reason reason);
- 
-diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
-index 36f3ff237990..f6a64e04d9af 100644
---- a/drivers/net/ovpn/tcp.c
-+++ b/drivers/net/ovpn/tcp.c
-@@ -143,11 +143,7 @@ static void ovpn_tcp_rcv(struct strparser *strp, struct sk_buff *skb)
- 	ovpn_recv(peer, skb);
- 	return;
- err:
--	/* take reference for deferred peer deletion. should never fail */
--	if (WARN_ON(!ovpn_peer_hold(peer)))
--		goto err_nopeer;
--	if (!queue_work(ovpn_wq, &peer->tcp.defer_del_work))
--		ovpn_peer_put(peer);
-+	ovpn_peer_del_transport_error(peer);
- 	ovpn_dev_dstats_rx_dropped(peer->ovpn->dev);
- err_nopeer:
- 	kfree_skb(skb);
-@@ -235,7 +231,7 @@ void ovpn_tcp_socket_wait_finish(struct ovpn_socket *sock)
- {
- 	struct ovpn_peer *peer = sock->peer;
- 
--	/* NOTE: we don't wait for peer->tcp.defer_del_work to finish:
-+	/* NOTE: we don't wait for peer->transport_error_work to finish:
- 	 * either the worker is not running or this function
- 	 * was invoked by that worker.
- 	 */
-@@ -278,9 +274,7 @@ static void ovpn_tcp_send_sock(struct ovpn_peer *peer, struct sock *sk)
- 			/* in case of TCP error we can't recover the VPN
- 			 * stream therefore we abort the connection
+bo cao's v4 addresses the same guard at function entry.  This series
+checks after ip6_append_data_mtu() has lowered mtu and includes
+dst.trailer_len, which is what closes the paged + ESP case: with a
+transport-mode ESP SA, a first-fragment room below trailer_len + need
+(8, 16, 24, 32 or 40 on the 8-byte grid) still loops under the entry
+check.  If both land, the in-loop test is what covers xfrm.
+The bound follows need rather than a fixed amount of room: with a
+16-byte fragmentable destination option, room 16 and need 24 is
+rejected here, while an entry check requiring room >= 8 admits it.
+
+Changes in v3:
+ - gate the window test on cork->length > mtu, so datagrams that fit in
+   mtu are not rejected
+ - keep a window test inside the clamp as well, since room has wrapped
+ - move this changelog below ---
+
+Link: https://lore.kernel.org/netdev/tencent_E8EFDDA8E6F376CED84FD8F4FF4FB3EA0205@qq.com/
+---
+ net/ipv6/ip6_output.c | 37 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 50b41be5d..2549abdf4 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1610,8 +1610,41 @@ static int __ip6_append_data(struct sock *sk,
  			 */
--			ovpn_peer_hold(peer);
--			if (!queue_work(ovpn_wq, &peer->tcp.defer_del_work))
--				ovpn_peer_put(peer);
-+			ovpn_peer_del_transport_error(peer);
+ 			datalen = length + fraggap;
  
- 			/* we bail out immediately and keep tx_in_progress set
- 			 * to true. This way we prevent more TX attempts
-@@ -550,15 +544,6 @@ static void ovpn_tcp_build_protos(struct proto *new_prot,
- 				  const struct proto *orig_prot,
- 				  const struct proto_ops *orig_ops);
- 
--static void ovpn_tcp_peer_del_work(struct work_struct *work)
--{
--	struct ovpn_peer *peer = container_of(work, struct ovpn_peer,
--					      tcp.defer_del_work);
--
--	ovpn_peer_del(peer, OVPN_DEL_PEER_REASON_TRANSPORT_ERROR);
--	ovpn_peer_put(peer);
--}
--
- /* Set TCP encapsulation callbacks */
- int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
- 			   struct ovpn_peer *peer)
-@@ -591,8 +576,6 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
- 		goto err;
- 	}
- 
--	INIT_WORK(&peer->tcp.defer_del_work, ovpn_tcp_peer_del_work);
--
- 	__sk_dst_reset(ovpn_sock->sk);
- 	skb_queue_head_init(&peer->tcp.user_queue);
- 	skb_queue_head_init(&peer->tcp.out_queue);
-diff --git a/drivers/net/ovpn/udp.c b/drivers/net/ovpn/udp.c
-index 055cdb1bee13..b61df8945391 100644
---- a/drivers/net/ovpn/udp.c
-+++ b/drivers/net/ovpn/udp.c
-@@ -415,6 +415,7 @@ static int ovpn_udp_output(struct ovpn_peer *peer, struct dst_cache *cache,
- 			   struct sock *sk, struct sk_buff *skb,
- 			   struct ovpn_route_key *key)
- {
-+	unsigned short sock_family;
- 	struct ovpn_bind *bind;
- 	int ret;
- 
-@@ -431,18 +432,39 @@ static int ovpn_udp_output(struct ovpn_peer *peer, struct dst_cache *cache,
- 		goto out;
- 	}
- 
-+	sock_family = READ_ONCE(sk->sk_family);
-+	ret = -EAFNOSUPPORT;
- 	switch (bind->remote.in4.sin_family) {
- 	case AF_INET:
-+		/* IPv4 remote on an IPv6-only socket: either IPV6_V6ONLY was
-+		 * set after attach or the peer floated here via another socket
-+		 */
-+		if (unlikely(sock_family == AF_INET6 && ipv6_only_sock(sk))) {
-+			net_warn_ratelimited("%s: peer %u: IPv4 remote, IPv6-only socket\n",
-+					     netdev_name(peer->ovpn->dev),
-+					     peer->id);
-+			ovpn_peer_del_transport_error(peer);
-+			break;
-+		}
+-			if (datalen > (cork->length <= mtu ? mtu : maxfraglen) - fragheaderlen)
+-				datalen = maxfraglen - fragheaderlen - rt->dst.trailer_len;
++			/* When the datagram has to be fragmented the clamp test below
++			 * wraps if maxfraglen < fragheaderlen, and is skipped.
++			 */
++			if (cork->length > mtu && maxfraglen < fragheaderlen) {
++				err = -EMSGSIZE;
++				goto error;
++			}
 +
- 		ret = ovpn_udp4_output(peer, bind, cache, sk, skb, key);
- 		break;
- #if IS_ENABLED(CONFIG_IPV6)
- 	case AF_INET6:
-+		/* IPv6 remote on an AF_INET socket: the peer floated here via
-+		 * another socket
-+		 */
-+		if (unlikely(sock_family != AF_INET6)) {
-+			net_warn_ratelimited("%s: peer %u: IPv6 remote, IPv4 socket\n",
-+					     netdev_name(peer->ovpn->dev),
-+					     peer->id);
-+			ovpn_peer_del_transport_error(peer);
-+			break;
-+		}
++			if (datalen > (cork->length <= mtu ? mtu : maxfraglen) - fragheaderlen) {
++				unsigned int need = (unsigned int)transhdrlen + fraggap;
++				unsigned int room = maxfraglen - fragheaderlen;
++				unsigned int trailer = (unsigned int)rt->dst.trailer_len;
 +
- 		ret = ovpn_udp6_output(peer, bind, cache, sk, skb, key);
- 		break;
- #endif
--	default:
--		ret = -EAFNOSUPPORT;
--		break;
- 	}
++				/* With the clamp applied, the trailer add-back below
++				 * restores datalen to room, so skb_put() asks for
++				 * fragheaderlen + need + trailer bytes.  On the paged
++				 * path the payload is spliced by the append branch,
++				 * which is only entered while skb->len < maxfraglen,
++				 * so the allocation has to fit in maxfraglen.  On the
++				 * non-paged path
++				 * copy is room - need and the existing copy < 0 check
++				 * covers the rest, so only a room too small for need
++				 * can loop.  maxfraglen < fragheaderlen leaves room
++				 * wrapped; test it before room is used.
++				 */
++				unsigned int need_min = need ? need : 1;
++				unsigned int limit = paged ? trailer + need_min
++							   : need_min;
++
++				if (maxfraglen < fragheaderlen || room < limit) {
++					err = -EMSGSIZE;
++					goto error;
++				}
++				datalen = room - trailer;
++			}
+ 			fraglen = datalen + fragheaderlen;
+ 			pagedlen = 0;
  
- out:
 -- 
-2.56.1
+2.43.0
+
 
