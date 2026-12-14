@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797240238;
-	b=DScLSbH71Aog5kP3oMUptAO2PCD2AuTxhWAfOEY2Ndul00vjnxPs6jQtiDUWC0YGHlKR
-	 0LwCfG95j+GmP/gjWidMIwgNa6c3ouO5bvHVrvWcRBzh5q/4EjEwURxV8TIxq++2px9pG
-	 FHUsueRX/OI29Z6ajaxyiNaiQA6sWBF8HFeYoOxZPwxJAfJmUoHiH1Q5AlBjzJsar4Aaq
-	 7uO96kwFMmRI6SvOjvL8maEMF/OKS1in2ONjxOvKXlvI22YA4IXJZY66dJYoWaeaBX1uJ
-	 jOn74/0PeGAQvHE+UstAHjx2sFg/lyRhyE0gkWI8/KHfGt9VyYdoK3a9IDgO1jUKBfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240238;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=4h/AaQbCROXFu7gCa9+dYDCcjbgEEUyBksmHQYp0ZE0=;
-	b=nzuwCY5QBYO/h9hy9h0pYxHK10BX7enItAiPkTeDhu1b5a9RO1gVUQV/W4Mzq5hd8SBw
-	 Mu9wT/lV0PRtE6Dp2PqgeZwyOLLd/nA5cZ/kQ3Z+ZeFkH5SXfjg7XQVDFSYQskI3HGsSG
-	 cG2XBL/CJ+k7oYHSufFPZDrnwJ0ir3R5RG0422uH5nqxVU2rZeWv3mTJGiWZrm1rSX0Mt
-	 7fN53ckvn/EpfGKZDQIbrc4Swy7FTsOQ9MLgGHkSmbpvz10PlT527/6+Sph/rbZV6dUHI
-	 p/dANdqBWIlZ6H3A+WBMfmvsrxu3F26NL9hUU71Sg1bIzc2uribPJSMfn8Lhqz6H0Kg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N6AGbMne;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797240244;
+	b=nzsCa+wOhAFQAsQRpPcq2J3wn9KMHDLXzzlfha++vEZ0HOG6xxf8ZjJ5VKxM6H78S9SK
+	 eCkQWWy5k6GzO25TW/BT5KuHgx2k19l4P4LhJdy13F9hyJhhO3i9NdoNkBHKjwrfdBTba
+	 8ypiCEsGNIA1VePioX8N3S29sFf0vC2ATcLbkkeGxWG/6gDPXgCBGHQnHSnkQ+Y5TTFnv
+	 vspQJZJZyuZgO/Z/TEXGzejNHshvgjPyicijIJXb95K7T//By+ABzaq2N5/k1aTxfL67F
+	 TFCnW4s1nXnxrKKYXQ5d4lwH1s9w5j6SahOOsiWi990qa2EtBrQSxnnYmVj5jn1pZSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240244;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=RW6aCw0nLc8hOYyuUn1Xo5yWjOw8TOfH63krSt4OKus=;
+	b=ir+6+QwdfU+jCduKeKj0QGfQdS1yI6LXfoI8gmwAuB+08xrAZWd7gCSBc2awNa4cq6MD
+	 1y0IA8ujW4yPCACyXcrzGyqP/MlYFlGjltoK5tpopVMS4/BLBQAiWXzEgj5e6NzkkpubZ
+	 umsVy+yXOlJcoVuKV8TFuaH3en3nnOiW7/DGhSvS7zeC0m2BTx6uTem4HSlrT0lTdUOJ1
+	 j1oH/4MMvVcZOvbqmdL65tFCOA2rsQ8ANHqoG5NqKW1SnqdV1W1p6N+GXZITPWgrttcSf
+	 5I6Qo3kLPUPBOagi+1+CoV4d0SalEik/7+AoxmLl08yHU6YIZUZnDBTNP8xW+YMPi0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=E3dpKzUN;
+	arc=none smtp.remote-ip=43.163.128.48
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C20606A31D;
-	Mon, 14 Dec 2026 09:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C20606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC41F606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC41F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N6AGbMne
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BE730201ACE;
-	Mon, 14 Dec 2026 10:23:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797240234;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4h/AaQbCROXFu7gCa9+dYDCcjbgEEUyBksmHQYp0ZE0=;
-	b=N6AGbMneQ/uf6XQrg4vwvSPkRmNwOqw2hlqwp68OwFACXiiGgPRXYh+Y19yYmAPV7e2Qw6
-	0GJqT0rpedfVInCrjKESLxVFXFYQp1rbVH766WEa3IdfGALIJ74LnOVpTt24tvNMfbV10K
-	ZcGqU0tRsQNbCswtAJjIvGmKX6xXrnTe19tSQO7+xpSbtdNlx2304BTy5myA/OTlTPTbQp
-	XEjVCg+TnN4JTp8VSJSMO2b5ib0JMqRsvZPwiIl538i16x0NzMyINW51NftqU/anjpNA3a
-	JT1nhM4TtqNeX+chksHJqF6JgF9D3yOj/ZaA8vQjtmRwRGOV4NECR7ECsP4Q+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797240234;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4h/AaQbCROXFu7gCa9+dYDCcjbgEEUyBksmHQYp0ZE0=;
-	b=A+/lfbhVRPVw7StSO5gtMUpUwAKPHiOVYgK+nApJqndkxXwZKBqcHlPPKYnlyAvxDnOeMG
-	RuJVZPQT06RfI+4y54ra0vKsvtI5zRr89Qkv3QEtNWR3cqAvUxHpoKAHyCP65nSObdFGSY
-	e+E6ek071Hkym5payDqM1DcVPtbyfF2XQrVnlvWZyBSyOf8DSRhS9iCx0U8f2T0sUV62P6
-	2AwVetnL0RnJBp5SeZuMNVoaC3jrgcWLUmylTtWzUivtTphV+gjLPApWwmv3Q24gTPzpQm
-	h0I8o23zo+jhAk/Bd7wi2t/gn8W+fQiV+yJGj9Pkvpm7U51hodYioEoE1j+O4Q==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797240234; a=rsa-sha256;
-	cv=none;
-	b=cUlxJjqSEbj8zJGkaWmXjjgDav1TTeyi/MesGUA9EqzQfhpIKL1FS41vwAjSrpen6zzVtk
-	Z8KVkWp4iYhPbeREhmejFJ/FPMMuONXbapcIF2hx4S04IJBUv3qciO1nMtYJ738fHM/tvG
-	5R4HAFzLkvzIHFG2Cl7GlBWrPMVGvcVO3uExvfi0Hz3o1GsJFZqUpSmE2s0mA+wqkxvp3z
-	GWVk2msQ+GyiqmANjcUU8TL3upssmtCKwj+FHDnypf2Ft9qz5SSo/za/Dnnoamsk/vx/PI
-	e9QvEwp3veLKi4sMDyp/45LfcVkx0nj/OC122r9ekBIUg1o7Ba7l74FSMrGqEg==
-Date: Mon, 14 Dec 2026 10:23:54 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
-	kernel@pengutronix.de
-Subject: Re: [PATCH net-next 07/15] can: gs_usb:
- gs_usb_host_frame_header_valid(): drop invalid CAN error frames
-Message-ID: <20261214-pearl-urchin-of-enterprise-49eb60-mkl@pengutronix.de>
-References: <20261211164003.4117333-8-mkl@pengutronix.de>
- <179709380574.3148.15025937306719011413@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=E3dpKzUN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797240234; bh=RW6aCw0nLc8hOYyuUn1Xo5yWjOw8TOfH63krSt4OKus=;
+	h=From:To:Cc:Subject:In-Reply-To:References;
+	b=E3dpKzUNcZfLX8ijhsBplIymT5faLQblp9X9Vn260dDBtDnUKgqPlruIc2Qx8DgpV
+	 wfzzA2m3abf2jsMmULJe3uUlvb8F0KVDQko3pI/+Mblfni2+7wpe0r2hrOC+PjSe5s
+	 VXugOGUTI8lEACT4jgSa001F1rdGenSXg68sGpUk=
+Received: from kyz.lan ([202.108.31.47])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 5F4B0E7B; Mon, 14 Dec 2026 17:23:52 +0800
+X-QQ-mid: xmsmtpt1797240232tahoxy3q0
+Message-ID: <tencent_E373760B50688E2544E0D736C6B0FB71080A@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4AgPRsuGin6dEuigqn0jU8n5u8OzDfHyGNU6dTRYrfqomy6R3iJdA
+	 WibANpZ89O3ujyz+zBo3H3dOlXZ7lP8FmCgM3Y9xY/Z3o+l0UkK0apdbU+QyLbZGjQiZfS9s/wgt
+	 DKXUohvtkoFLhWtfU5S2ttczcdgLJYcjFoZHUrUsWHLWNjwhsoXxeuSecGY2KHcxNQN3HY6s4llv
+	 K+4yd18Rz96QRW00Qv5V0SgcVc+Br9oIznzcsYwJ5ypCyFnN8utPpi05sy3sl9IkBdTO8Y81ceYj
+	 l8OdYtBYeH9yg3Xi2TbknBGW8jOhgmcWQiQfaQKZ3rtnGa5I3Unxs2fSxapPxJeUfnixAAYxoY1n
+	 zSEnRRPSO8v762bYgR5BojM9d6YeNbdxpyGYu4f6Rqz8FNs5GA81wY0nmPCevCzkCMyAJU8p6nTm
+	 ihlqzXTd1PszCMPpGyXzWioW6GBuFUdBu2XkE/OKM+LAjkd+uB8SjTsiCE4QM4M0BPPwNsq0sKyI
+	 sLzG2wraVVZw5y1ZWW4LqdFnIyR444dQ/BD9YMRKU5hWg6GSq4T6MTW5LlGFhjJ5egMbV+MWooNM
+	 OJzay93J5ThYuV7YR7taW3J+pxzbpeLQ1yT0KuKxALu5vEWP/AOxqKBf/NhB+GLCXrrSx6E2pC16
+	 R8KhThmqhjc8Br2I3AHdo2jAYpJpBpN1CBw96UcFV/xpIwpcX34zf0uHW6eN59MqrkrEbOkuiNz9
+	 OE0wY0kW/ruq6h1SBME9tOyHeh2Zg+DyI56l1bJBUSFb9CE8uPmOqqG1pE6TAAeRAF2BXffc+/rW
+	 gJslPSGba4kOpryQZfoI8P2tKY8XgVeohODAgmCavnRlxbicly7boggJlB+Ks+q4x9qoiTfmFnQE
+	 HbnBob1Uz7PfueJyjoNuSfBUuQiA1MeCaQaWEFCjoqoKUZcFHki0dSVK+pW9/j3mPeyjjsXiOFoS
+	 tvafdr+b8fuyXGt4zb2DNCfBYTZlL0XYIVm+u+TNZYBWu4uem1TrhXjAKNtGgNgtwz4kXNS+JTvm
+	 GKa74bHZoc15kxzMlm9Cm9Js1DBDcGWmqK9hhPRA==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Yunzhi Ke <1578597627@qq.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: andrea.mayer@uniroma2.it, netdev@vger.kernel.org, dsahern@kernel.org,
+ idosch@nvidia.com
+Subject:
+ Re: [PATCH net 0/2] ipv6: sr: fix RFC 8754 receiver validation for SRH HMAC
+In-Reply-To: <179723986894.3294.15171236082036519976@kernel.org>
+References: <tencent_7B028D9CEC2D1C8B9C2602669A010947F808@qq.com>
+ <179723986894.3294.15171236082036519976@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,58 +79,32 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hks62ynb7mmkmjxo"
-Content-Disposition: inline
-In-Reply-To: <179709380574.3148.15025937306719011413@kernel.org>
 
+Hi,
 
---hks62ynb7mmkmjxo
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 07/15] can: gs_usb:
- gs_usb_host_frame_header_valid(): drop invalid CAN error frames
-MIME-Version: 1.0
+The issue was found by AI-assisted manual source review: an LLM-assisted
+review of the SRv6 receive path against RFC 8754, not from production,
+syzbot, or a runtime fuzzer.  The patch commit messages carry
+Assisted-by: LLM.
 
-On 12.12.2026 16:43:25, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] In drivers/net/can/usb/gs_usb.c,
->   gs_usb_host_frame_header_valid() now rejects every RX error frame=E2=80=
-=A6
+It is not theoretical: a reproducer was built and run against v7.4-rc6
+and v7.4-rc7.  On the unpatched kernels it triggered:
 
+  - B: a signed SRH with Segments Left outside the segment list was
+    forwarded to an address taken from the TLV area;
+  - C: a replayed HMAC TLV with a different destination address was
+    locally delivered;
+  - E: an End.DT6 packet with a different destination address was
+    decapsulated and the inner packet delivered.
 
-Will fix that.
+After the two patches, B/C/E are rejected while controls A/D are unchanged.
+The reproducer and logs were sent privately to the maintainers; the SRv6
+selftests pass and sparse is clean.
 
-pr-bot: cr
+The patches also carry Fixes tags and Cc: stable.  I am not reposting the
+series for this; please take this reply as the discovery and verification
+information.
 
-Marc
+Thanks,
+Yunzhi Ke <1578597627@qq.com>
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---hks62ynb7mmkmjxo
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCax+1qAAKCRDMOmT6rpmt
-0qknAP9Vccz+MDi8hput6UHltyKEumf2oI4Yv2Axql8RcyhwHQEA4ivcSJ81dnjg
-9L53f1gFzgV+PNnvjkozIIgju35KyAY=
-=9DuI
------END PGP SIGNATURE-----
-
---hks62ynb7mmkmjxo--
