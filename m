@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242050;
-	b=bJn6ccH8Z34ndAS5oGl0rPXsU308KiVTbih//ItChOi/XfKBDT3HtXL/uqHmGGUvXXML
-	 Z4WTl7QcAFyrAeWmvZMhD33ydEXOoOdX7WKn2Yj5K7MDvdnO6dPC28kDLW4c5b+STkib7
-	 BoB8rZJO9nDBzQiNTmltPS++sEE60OgnP3/BWQvmtkfDGhewTt6RO9MwGzmLzch1GJgPP
-	 osQHhtoEzc4YBmdrFkLl+0gCK4fARXxafkkOlNWUCHcM0XNyo5O9iGyIug5nXkqmdf0oC
-	 ZQBm83QzbNAz0midAo/Hm6x8fCdp6aqc661p9AoKPcZlyfCI+NfL8b7kFXej1vgKBSA==
+	t=1797242206;
+	b=ODE5AeuijdwWdsVL20C1aapZeVn5KhPj53rUyLUNOnxc2NMKwlwQGynWqa2PODcE6i7C
+	 QKcupAczH3fYSTmPGkgk0DkYYx+9crHEEprXytLds+DNpxBbRm7ogmh0eVi2YKUjv756V
+	 IUbWVJL2yedzUAXht/aghy58QFXRx7wa5P21+DPTSNNuoI6cu/0qkGn6erHc86SLdtwI4
+	 VEqPPKO+G5l73Ep4Id2GBuLEGNAfYM5NAAmglGJkDOdSEJCu4slEX4c3gyyfHsl8rM6BV
+	 CCElxOUsKKhVG6lvtYZbrLbXekFyLYFovbt1csxRmrw7Qo1UzOKnkjA5flgyx1Q7/ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242206;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JX3XOs0Gq1LRnqOrmR2lYXvtYYY+ehYwTpZVozFfYbQ=;
-	b=VgVnPXA+ezIaPEQGZebe8xcxJmYwM+7YzTlOexFJ3YC5ajge7l9rxojceNow6RZsfis8
-	 Pn4uUtdHXA45F20y7u9QJVXAYEv98vkvQm66/xEpRFZmkI0VFMCKNT5mNGhQk/eWmzB4+
-	 TW3F8/2xeGsVJdREcRN2VkyWqmjsYDn+OOTqzKJlRMYmVrKvg8nKO1xP06otg5YBik0wf
-	 jeFBDNWqODhBmMfz2vnk/rKXUjLq6Efd14Lh4LiQUQgGtxYPvlzKIBB9iRVvjxgoexBtO
-	 somQ2lcUDWUy4xtoLWNTj+hI8OTbGCLAxmRZ3vdk49mkKlHcqkCKK5bEi+a/YE7zY7A==
+	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
+	b=B30hrGK+s9oM+Sy/CWmj9t94zMbaTcUzPhMVXCbAUtmoPv2J61vjQRs89fazHcsdM9e5
+	 +ggWC1AqKGMWTC0zFfWyAcYvpKDOXGbJ5oJMuFZmEuk1O9GQmEWLg5qJWmUvH0pqDePf9
+	 yP3uWPEvInmKgGbKRpe8oZbghdtnIdkr8EboDa6tLIJJZOrmFzQJmQoJwyHfNHTBi4Iud
+	 kHWktetXE2z0zDby3VRjcfVhlFvd5C5wYjL9MFBaXhRQPvi3CLjw0yvVWcYSr7PGU7Woz
+	 uKiuU+nw40UNg6bjsPCmQ/Ab67sNQtgb0ZnSn2Nhwpvv2o6ZkrUchEISn7F2Yzti8tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q44DzWq7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DAF606A682;
-	Mon, 14 Dec 2026 09:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64540606A31D;
+	Mon, 14 Dec 2026 09:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q44DzWq7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25171F00936;
-	Mon, 14 Dec 2026 09:54:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57FA1F00936;
+	Mon, 14 Dec 2026 09:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242050;
-	bh=JX3XOs0Gq1LRnqOrmR2lYXvtYYY+ehYwTpZVozFfYbQ=;
+	s=k20260515; t=1797242206;
+	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Q44DzWq7s8u/B0vqKk8Z3FehX8foRcC3o1gnjzPqg/jPe7zEWqekZL3vJgSQiw+4U
-	 YaaRPuYBVSOW27/XYCHCSMIY3fqKYDyTDfWDUuVE1ugTvFy53/cM3QJM57avzkjSE4
-	 AOQmZnUaHehfvwxOPr+Pe2332iaJex78YcQK5Q+twvYQoASueCBsrXX/k1FmdPK+Is
-	 V7rOlDSgwSveDN9CtpQoblmWFuuNtpIf0iYCh17QOwnVXF1oi9p51MWApYClhvrsyZ
-	 t2kRxO/NTX9bMema0c9l5TppDsN1rezq1G/t/mK3SAjTpxaXRnBXzggDnamIoW6S9y
-	 mn0y0xBvBI+Jg==
-Message-ID: <c430ccf4-f8e5-4994-a49d-4536b8b5384c@kernel.org>
-Date: Mon, 14 Dec 2026 10:54:02 +0100
+	b=J12ZoALqOQtJ66Idl7yQwZqRR1bWOTgwlbtPA+nBPYMgttsWh1TBZGXWeXLQj0uRd
+	 2dsEeIXZzOxcmP+QN2zUJ73wyqseSGownwFHVlXyOgJGIVEnZCJoxesv9wdaeIsp+6
+	 ZuGd+otR6WSNU0I0V7n+NeDJ8GpNuQUgg3Caks3S8/LYfquWpkBjLUzsSTDwHpnePs
+	 lL8wABAiMs91DIvVdfjQ1qJnksHno+8XiPqYZoUL4tQ4kCtwqnHvYXmLlMutyON+0r
+	 BQloaMyrLGT7JUp773ynoL/skOsxrZ9lNWPjFWOC6FEoEVllyZkxr5GPjdxeG+AK0o
+	 c0APZDtg3lSKQ==
+Message-ID: <457550bc-0a19-4250-a58b-69c8b07daa45@kernel.org>
+Date: Mon, 14 Dec 2026 10:56:32 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,19 +52,34 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net v5] tls: charge decrypted records held on rx_list to
- the socket
+Subject: Re: [PATCH net-next v2 1/6] tcp: avoid a stack canary in
+ __tcp_select_window()
 Content-Language: fr
-To: Dickson Wu <dickson.wu@certik.com>
-Cc: netdev@vger.kernel.org, John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, Vakul Garg <vakul.garg@nxp.com>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- security@kernel.org
-References: <20261211-tls-rxlist-rmem-v5-1-eae844a31dff@certik.com>
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
+ David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Mat Martineau
+ <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+ <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -110,36 +125,33 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261211-tls-rxlist-rmem-v5-1-eae844a31dff@certik.com>
+In-Reply-To: <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Dickson Wu,
+Hi Xuanqiang,
 
-On 11/12/2026 20:07, Dickson Wu via B4 Relay wrote:
-> From: Dickson Wu <dickson.wu@certik.com>
+On 14/12/2026 03:01, Xuanqiang Luo wrote:
+> __tcp_select_window() passes the address of two locals to
+> mptcp_space(), but only for MPTCP subflows.
 > 
-> MSG_PEEK can leave decrypted records on rx_list after TLS has consumed
-> their encrypted TCP skbs. The cleartext skbs have no socket owner, so
-> the memory they hold is not charged to the socket, the TCP memory
-> counters or the reader's memcg. A single peek with a large length keeps
-> decrypting and pinning records while TCP reopens the window for more,
-> which can drive a global OOM that kills processes in other cgroups.
+> With CONFIG_STACKPROTECTOR_STRONG=y, this forces a stack canary in
+> __tcp_select_window() for all TCP sockets.
+> 
+> Return both values in a small structure instead, following commit
+> 7a4cd71fa451 ("net: add vlan_get_protocol_offset_inline() helper"). On
+> ABIs that do not return 8-byte structures in registers, the compiler
+> uses a hidden stack return slot instead of passing two out-pointers.
+> 
+> While we are at it, do not compute tcp_space() and tcp_full_space()
+> for MPTCP subflows, their values were overwritten.
 
-(...)
+Thank you for looking at that!
 
->  tools/testing/selftests/net/tls.c | 100 ++++++++++++++++++++
-
-It looks like the new tests are quite unstable when using a debug kernel:
-
-https://netdev.bots.linux.dev/contest.html?remote=virt-net-dbg&test=tls
-
-It looks like the new peek_window_update test is a borderline timing
-check: 250ms wait hit exactly the 250ms limit.
-
-Can you fix that please?
-
-pw-bot: cr
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
 Cheers,
 Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
