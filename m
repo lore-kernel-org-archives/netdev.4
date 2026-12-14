@@ -1,101 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797288858;
-	b=40NxYjyZedcFqNWWovaoVv1M+UO5JY4rJ25z19J5oFFFdwnrO6WwpYLiT2lwobZfSQM8
-	 2KYeL/2QiKnYalniXKkKG1d0uoGLH+9+W8WsXEBJ60rKEFOHeWE8jQNtkDEKez7UUWqFf
-	 JSViwouN+hqWrQKhL1g+NZfaTCFQOOSBu5LoWznKldTSumczAd/QlxfuTyrvcg0BIpmnl
-	 /vcmECzfgQA+a7qHD0uf6i0rKHOvakTNdQ/f00WjsTqMbvgqaWxe38SX4ADfcZhO2/prJ
-	 so8BYH+GouIayTX7RFfUUBc56wS48a8etyA9dBrqF41Ieekilh+aoIkgrlQ4cZ6Lx+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288858;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hj34If+Qt/JEBzXS7WHyVlc4lHx24BPlTq6FiYRA1m4=;
-	b=SpKKKWt9NvgXQS9qLGH0xsboXMgpLT8b2tcVguMhj/Jm3OdZdERuE6K7hhWVVIDooosZ
-	 +qO1P+4hhsc6vAykFWxsUkRF6droejVH/CMBvwFcHXGDKoG8nlR47hq7xNKZ6+HUtjXsI
-	 ivDyhP7rE+YlVZxI0lBX/4gEjmtsCrn93KxYAbw0HY5KR9R/a+u56BqldSLja4OguZ+Uu
-	 NZzWTgzAF1hx9eQSf16jBR8FjLltvmo2WMGL0aKFXyFxPB8nGtfh0N5YlqNuxIkWP5Lq0
-	 TVxU/Ml8LovcqCCVno0jgCi8KTeC0bO9TiXaSSossXNPSYp8tHBX9JKJSyetgmV+yoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JvG6g6GC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BCA606A31F
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 22:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10BCA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JvG6g6GC
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso50931f8f.2
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:54:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797288855; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AIV/0jiL7EQ3pD7EH6C1eec7PcDTu9AXXqL95YGTK7yVxunnjtyCGZy/s6eoG2O5BA
-         cf7QqbbkCacPsAPDQJZhbXZm5RGPctMXUX95HMhFbk5RrY9lQjtw2Z9DSM34uQjcjxcc
-         io3linjqIRymK5JMCCm6iEr1e2Mmy4YD5LDXy+iecJD4od0AtNMtqFlDHDNVziRcoiiU
-         wbLg+Rf7W1E3sOKZ2OkIzuvXXw/5nE5ftO24Z+eo67L+MLs0w2dhs2KtCZtcRKNjUOxS
-         sGJeK6I6XOAjL9I25HuEP5Bks9AKuf6VJiAVA/g+0/JaAuE9rA1eSjG6DsgddocrqFWD
-         UoWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hj34If+Qt/JEBzXS7WHyVlc4lHx24BPlTq6FiYRA1m4=;
-        fh=aFCS9tS3FFGC8IY1h05aXLqzYF0AcLOAHLmWj8p148Y=;
-        b=eAR3FcgwCXW38B2+967FbAMPmUo880lSF8yew3sdAY63x5a9c9ZjWAOIF41xuqO0uJ
-         8NBJ4BRmmFB9Ylt5QsC7+PkdmjZs92+pNIqA3wVLCPf4rerEBipAirXBG91PmLxwjZR/
-         fzhJIbXkEXBHTo+KrmUooAcaIG9nqnAQ6S3RZHh1MZaN0rL8pO3OegNrUHUR57kH2Sr1
-         bYlZqq9noP9vEREfne/HfQ/jto1FXstZ3GABJERoaLTYUp7PzHIDRV/odFJ2wwWlEzRe
-         vWaA850ha7TF9+1HluUxBfw81HzHYfFYwyvdr4JLsLP+8KAYFNlC7ARG/3T0d6rhFFXs
-         kKXQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797288855; x=1797893655; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hj34If+Qt/JEBzXS7WHyVlc4lHx24BPlTq6FiYRA1m4=;
-        b=JvG6g6GCEC8kp5cxd3Kz/ikcVzSkBtb9oF2pmu5AErgk19TfUiwD7GI200S8k5FDgh
-         PtTRfdp7WXdD/C+YpQkHx1BYhsQjN5eCb5ApEA7bnqQIKhcHrAcluMP9YTUWO7UBw46a
-         lC9VuXzpmoOV6WMLNHxQSz8+0Tt0fZgVra88bpfzWSUqO2AsNxSuviwiF2tfqNAEsojr
-         fEjwZewQloW0k6GJfrCVz56TzmCLF6S7olFPSRvpQUBbkPZWaxDoreD2UgeKfSBzhM1u
-         dCQAz0kX7IfZHs5mEzXCIIjA1qW6Uqu/Q7aIWmAQ8Mg5qUtwTvy3JwaNPLYAGJa7GdKZ
-         BjJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288855; x=1797893655;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hj34If+Qt/JEBzXS7WHyVlc4lHx24BPlTq6FiYRA1m4=;
-        b=ze28NCxYW/n6P8YV1l+nAhTusu7jZ1DDIQUghXLU09Hsh8SV1I/Qf5OMjZ8BdZu+U6
-         uOMxi4SOypPkROk+hzNYe3i0BPDUFPFW7U99dkpazoJD+PsxgIvk0fWGYLFGXczG8faB
-         6OA3/G7q3ayr3CagEfs8yQSQMhk4A3iodNln7J9itFLAE0KjNkM/X2xkLTEchQRaNpgY
-         S51iQJfQa14Fd14nWGisZURHXVYHcpneC0AZ0osmyHnnlU8S9UcYM5m3Ee2bI/wASURy
-         AP4XHUjH09G4IPa2sZQ6gHJhG4B14scB7AFr6zvOpmCY0dGwqCbqCJRAd/qvKCaSQh//
-         RPmg==
-X-Forwarded-Encrypted: i=1; AL+hErHxzVMiLSTTqUqHtef9QqfGP0pXKjc2akzuXJTdWqa5ALxDktl8xQH1OXCEtuylgmy5UdDnqr0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQ0lW9ojWaO0XOktXSVEUMPWu9vP9pgjSCccotpRNnJ9YeGYNj
-	Jqi7MdHzOqp2AKfnPH1oR3dPA7vbWp8x+jOXmFXPhqhq3B7isqTIobvjRq0E+DreJNtmpdKg7q2
-	mqZoBuqkbpFSY7DeVH7zmPZRfK8pEZ7+g28T8fCwl
-X-Gm-Gg: AZFdTZc9tduoxMVQmVrw90FKX0rLmilP1xlPIxTkLluVgUPV5P5Xny72jqJdBcfy6z9
-	JtKAJ4yPKVT6WibvY3zhvFSIszvjansZDAnfog3lHDsrUnjDNowyk6jI3u8yBG+9p5QMBADvPGY
-	QjrvRGuQWtY14zRVkWRS50Zee+o6x03ilpk96ngEzuqNU3KGJiSAOABwUCm1Fnoq3f2Abe6EtTC
-	g0jjeTPT2m+/6Bzzpe80XiXibfjlm3DHEfLf4ArTR8kZl3c+mNt/8/5SajgPLK2Ui6o8nN6hHIB
-	1OihvFCDIpM0mWSPxHT8voVp59hT00qZbwQLaydUgM47Ff1+oubQ+88WFcBFLp67NHQlV2nU795
-	+7J+VvEPFQmHvI5PNnqNHph8yNV5BsjdUQSJuf5TBB0I58Hbeuig/CUuyRx7aRH4J3EVS5Wei7j
-	zvA4lTXPMX9i/Mo5ExX+qOkAqtdeIdrs6bH7rWO51mjGzyfrPa7+u7wJ8=
-X-Received: by 2002:a05:6000:22c9:b0:4a6:4f35:336b with SMTP id
- ffacd0b85a97d-4e921f24cdfmr247047f8f.5.1797288855131; Mon, 14 Dec 2026
- 14:54:15 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.133.224.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797289127;
+	b=oOKBKmcymbdBFCxyYt2odK3uPolvI7X/q2fypiRb5gjlxoK0SBAHRAuxmOILPxAY2C7U
+	 OTT9fSPUuwtbCPILjP/ChCTEgK0CFAsl7jyuPdFxuMadricjFrSxfk8br3bvpvOwTTlFC
+	 lGDDAaB2VvVpPHvWw1OORphSp5IhvJrf4rzPFcMHApNden33ot5Cr8qw9zlop2wTr+oYs
+	 qI2gsZ/IW/+Tbrcm1oWahZDxQcpWf+K9f2PMYla4Ql6zKrmbW7ffwdzeJvNcf4TWRpQmc
+	 KJayzsxKbfCNsdWZHu0/VDKJGIjo7QQw3Kz52j+6jvmKy2CXxg5myx5zU+57Cnvglkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289127;
+	h=DMARC-Filter:Received:Received:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:User-Agent:MIME-Version:Content-Type;
+	bh=0+u0J0e9WD6XOPD254Lepc5iJSgIk4kMdyApmyQuqAQ=;
+	b=KE5WuNDrNauCL8I9eHNSkv346YyTbMvXGvWdIKKRVP4eDQdzfNjeiwRspV9zvMTeYX36
+	 cfqdNASuErjRkUF8u7+HYnGlsyObudRIbiz8DZoKfiKjZ7ogJBbg9mry/lmV5XSQBCnDA
+	 ocuEfrwyFNn3Cm3u9pfSzA5M6EobW1lTlyePVV67+u3NMJuJCdt6jN9fXsQ32SGBeJVzh
+	 UQ60PrbW9e/nE4vHlZy4+1bkM7iGGZFUOgmH27Kj8esiy1aLalLp/B9+hjSOZbTh7XO6q
+	 a9Anr8v7AX0ZuAVzZw8Kki2EKo9gWi9HGvYC2wEkg89DCUu3fOoa+vyPJ8+PhPQvbhA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=orcam.me.uk;
+	spf=none smtp.mailfrom=orcam.me.uk;
+	arc=none smtp.remote-ip=78.133.224.34
+Received: from angie.orcam.me.uk (angie.orcam.me.uk [78.133.224.34])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B6B4606A31D;
+	Mon, 14 Dec 2026 22:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B6B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=orcam.me.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=orcam.me.uk
+Received: by angie.orcam.me.uk (Postfix, from userid 500)
+	id 4BB1892009C; Mon, 14 Dec 2026 23:58:44 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by angie.orcam.me.uk (Postfix) with ESMTP id 4468792009B;
+	Mon, 14 Dec 2026 22:58:44 +0000 (GMT)
+Date: Mon, 14 Dec 2026 22:58:44 +0000 (GMT)
+From: "Maciej W. Rozycki" <macro@orcam.me.uk>
+To: Andrew Lunn <andrew@lunn.ch>
+cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S . Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+    Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH net] FDDI: defza: Initialise ring_rmc_tx_size before
+ requesting the IRQ
+In-Reply-To: <7a8377d9-41c3-427b-8020-d0c9bce2b334@lunn.ch>
+Message-ID: <alpine.DEB.2.21.2612142241410.3365@angie.orcam.me.uk>
+References: <20261212044326.2938711-1-yuanfuxie@stu.pku.edu.cn> <7a8377d9-41c3-427b-8020-d0c9bce2b334@lunn.ch>
+User-Agent: Alpine 2.21 (DEB 202 2017-01-01)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,88 +54,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213001621.353-1-kylesonfon@gmail.com> <8f21e385-6aef-4177-8020-e69844b992f1@lunn.ch>
-In-Reply-To: <8f21e385-6aef-4177-8020-e69844b992f1@lunn.ch>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Mon, 14 Dec 2026 23:54:02 +0100
-X-Gm-Features: Aa3M54rvMzv1pgliM-Kxt0O4k6_uc16LOvma5HKOXOjMhK1Xsi0OCk3Ip2qEyJQ
-Message-ID: <CAH5fLgh4KLsRCXBZmgQbfbuJtStThjVDag3fFyi6oLOProrF3w@mail.gmail.com>
-Subject: Re: [PATCH net-next] rust: net: phy: mark trivial C wrappers as inline
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Kyle Stanfield <kylesonfon@gmail.com>, FUJITA Tomonori <fujita.tomonori@gmail.com>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	Trevor Gross <tmgross@umich.edu>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 
-On Mon, Dec 14, 2026 at 11:04=E2=80=AFPM Andrew Lunn <andrew@lunn.ch> wrote=
-:
->
-> On Sat, Dec 12, 2026 at 04:16:21PM -0800, Kyle Stanfield wrote:
-> > When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=3Dy, the following
-> > trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
-> > vmlinux:
-> >
-> >   T <kernel::net::phy::Device>::read_paged
-> >   T <kernel::net::phy::Device>::resolve_aneg_linkmode
-> >   T <kernel::net::phy::Device>::genphy_soft_reset
-> >   T <kernel::net::phy::Device>::init_hw
-> >   T <kernel::net::phy::Device>::start_aneg
-> >   T <kernel::net::phy::Device>::genphy_resume
-> >   T <kernel::net::phy::Device>::genphy_suspend
-> >   T <kernel::net::phy::Device>::genphy_update_link
-> >   T <kernel::net::phy::Device>::genphy_read_lpa
-> >   T <kernel::net::phy::Device>::genphy_read_abilities
-> >   T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
-> >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::re=
-ad
-> >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::wr=
-ite
-> >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::re=
-ad_status
-> >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::re=
-ad
-> >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::wr=
-ite
-> >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::re=
-ad_status
-> >
-> > These methods are simple wrappers around C phylib / mdiobus functions.
-> > Mark them #[inline] so callers invoke the C function directly.
-> >
-> > After this change, none of these symbols are emitted when running
-> > `nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
-> >
-> > Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> > Link: https://github.com/Rust-for-Linux/linux/issues/1145
-> > Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
->
-> I don't know much about the Rust compiler, but for a C compiler, it is
-> considered bad practice to mark functions as inline, since it takes
-> the choice away from the compiler, and the compiler is generally
-> better at deciding than a human.
->
-> Could this cause us problems in the future when the Rust compiler gets
-> better at inlining?
+On Mon, 14 Dec 2026, Andrew Lunn wrote:
 
-The reason it matters here is because the symbol's user is in another
-compilation unit.
+> > Fixes: 61414f5ec983 ("FDDI: defza: Add support for DEC FDDIcontroller 700 TURBOchannel adapter")
+> > Cc: stable@vger.kernel.org
+> 
+> When did you last see an FDDI controller? Was it in a museum?
 
-The symbols absolutely can and do get inlined without #[inline], but
-without the annotation, Rust creates the symbols *just in case* a
-downstream kernel module wants to call it without inlining.
+ I'm fairly sure it's still in use in military and scientific deployments, 
+I had reports from users over the years switching to Linux from whatever 
+legacy control systems they used to use for their dedicated equipment 
+wired over FDDI.  I have my intranet LAN all on FDDI, rock-solid, except 
+for power supplies for some networking equipment that I had to rework due 
+to ageing parts (but that's the case with any SMPS gear there's no drop-in 
+modern replacement for).
 
-As an analogy to C, this is more like choosing whether the function
-should be a `static inline` function in a header file, or whether it
-should have a forward declaration and be defined in a .c file.
+> Please do not submit any patches for -net, and stable in general,
+> unless you have a bug report from somebody who has reported it. And
+> consider if it is worth wasting Maintainer time for museum hardware.
 
-Alice
+ FAOD I'm fine handling this stuff as long as it addresses a real issue.
+
+ (Of course the submitter may have had no clue in this case, but please 
+consider this my maintainer's stance on future FDDI driver submissions.)
+
+  Maciej
