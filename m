@@ -1,60 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255131;
-	b=MVOxzFGGKlJFnayamLHzc3Ra7gELMI8G/GLQsFW6w8Pfb5Sf2r/miw8alHe+6agAoQXC
-	 BpcYwSbGTtZ0jp3fNDD6AjPjZvDcGG/5WSk166FhWkIjijDCS4gNbjhZ9woHL/vCHcNuW
-	 EENG/bLgaOsbsj5hNvaZ7PzIlktaa0+ZcZs6/ipMbqyJ8YIZoFO7UA1P/WQzgqTqS3v6A
-	 Fmb9TQAh+OcOdlZjfd9/S2/FvJ8aqvZEY6RJHL1gHHmotj+9DQwzZXxTjytUm4Z7M9g+y
-	 EDYolpe0SIx8K2/58Iemss/dx7Elk2TnXuYZkJvRXNmU5K/hexyiXRny4aVO3TY/q3Q==
+	t=1797255268;
+	b=pfnTwpA89u3v54fEWVjNoxP8v4UCJ9YVHpSMbSKVUWewYmiIo46Pe2NW9Bf4qv4QYFeR
+	 RIVaNHypZAKtyxfpmvczA+6xOviV4yzCA9CDP8U4WDBNUFLDRHGTjqPDrxVJIZwOBZqTT
+	 UqEwgJ204iBkWhbdqDKV8RlvC1kSbEZb9TDBxkJN7mXeeKkJilZIUc5PljUmETv7f6fVM
+	 BaV0nY4wPU5m/iXcrXrVx54qS4QfX2c3ya9228y8qHf8U0j8ixEL93/PIgqPf8dQN7+b6
+	 dYRnzkHB2Z9cIlFxud54vC7py+oNmOqAr6R2jln59JED843GIATi6WO6ZGzjtFSZ/gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255131;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=BrxcBfGMcK55BtWokeZXH5oFie9U6G9C76dZOIq3G6laiNEYU2mH3XrrFMi3IJO86bXu
-	 itTyFz7Zov5tW9lDRYtPJT0OSAYXE4chOHNgpUPy7t8qvTQpo8ngTucNy6cXeHoJUYUa3
-	 8Db+iC/Dq0A66w33urTAKcXKB1ILg0TZjGk1luF6/CG/bxz0DPCFV8om2mHFHiHytV6B9
-	 KNhJPPyXGIv9xs6o30PdKEnt5xW1lnNLoaBGn/+pRQu+40fWQ2UQDzUKkNEGv60br7kxz
-	 pfE8X1xGxCg7YSK6kN5jllbbOxH9jaLnzATYZGgeNRGPJhmv7IouYuLIicYaw9dgoPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=oVUiQ6hvRlKn9pNEHTqfMpQ9SSQuELSCh3CZD/T2HII=;
+	b=JIvD2w08HtYEYZ4rryWtz2nqOmnz6Nlv1+c3gUb566oFofz5bxxQeGh17UQ9i2TKmxzI
+	 R7hqxyO6c2kwq7/dlSXqT437oS4Sbrx1vgB49xv7Aq17JL6KF8q1/BEm4priOhBMYPwgV
+	 aBhemc8WEBVVGanNaPBoGtFnvH+OK3Lyxo+0MgXMLLVlwBMNjduQcTd/tCu0jknNPpHeV
+	 N2eTkRGWNHkWjkVyzw+F/9Cm5DGDUJo3FpfvVaBVFwt7ie6jcmf7XApkjRDjRteYFHVoX
+	 +gx0cYKWoOy//Zwodog10E2fGOIvYiLJOEfrdfLeY/z7HHkMLC83IGuBkuGwApraOWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvzP4ogr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZTGiaxM;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF46B606A31D;
-	Mon, 14 Dec 2026 13:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB304606A32E
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB304606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvzP4ogr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5221F01568;
-	Mon, 14 Dec 2026 13:32:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255131;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mvzP4ogrRU2jCzx8bARvjTyp87VoGL5qGClREGF9V0vr2MDk4UGrTm05YnUAy87Px
-	 DLHRpQJhBRRpDRJXVakbPNpmFkfXENP5/TEglCRfJ6t+CLmoMNxoqgNtJw23ueNWav
-	 tzPqtNvmVRb91r7y/Y64QdHj0g5wXvTSShJQuP/1pAStEdo+Qc1EEbhonYJrXE5Llm
-	 nTHv1UjsDQU6PPNAUvdjy3z7OjRQL5nEWoDq59oHqmczmKc/oivDbhXnUZK0MXoInu
-	 eMglFCPaiqRS6cUDrrUHFmqTovM49XM3MJK3w5ntrNZ3RnvXtqNaFT8Ho1O+1XTZJS
-	 YJ1YdDvzDbe2w==
-From: netdev-bot+sinfo@kernel.org
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Raju Rangoju <Raju.Rangoju@amd.com>,
- Prashanth Kumar K R <PrashanthKumar.K.R@amd.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: 
- Re: [PATCH net v2] net: amd-xgbe: clear skb after freeing on RX error path
-Date: Mon, 14 Dec 2026 13:32:10 +0000
-Message-ID: <179725513041.3294.3828997969619151689@kernel.org>
-In-Reply-To: <20261214132926.228160-1-zihengw03@163.com>
-References: <20261214132926.228160-1-zihengw03@163.com>
-Auto-Submitted: auto-generated
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZTGiaxM
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55fd54d5d91so12594131cf.2
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:34:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797255267; x=1797860067; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oVUiQ6hvRlKn9pNEHTqfMpQ9SSQuELSCh3CZD/T2HII=;
+        b=sZTGiaxMJb/WgALbnFklLuwxvf/GRvPgeAfsGhxxMnjtLbG3Dnspfr0R+Nt3wZ2/qD
+         MKQbPdOTJDpJjNkd5Tmpj8dWogDeQOpPLOgSfuKoYjWrGIldSpc1uJ6BkhkQPyotmA04
+         vBwBxrjqLGZW96qiZgyEmzzg6kDmyhgwHXpV6EN4WhWMrQIvAi/aF1xZpTEviKRAkGti
+         eEq7i6hLkQbG+9OvK0NODBYOIjYm4z8mJFXX1smSfm0i9l12uELHoKURAe4woce7ndyy
+         +XG2KSblfE9sBo9X3rPzXxtb2AbmR2OTmo0zqvB1d4kyTC8PK7OdUS6+kDmriZ8BfRIc
+         DC5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797255267; x=1797860067;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oVUiQ6hvRlKn9pNEHTqfMpQ9SSQuELSCh3CZD/T2HII=;
+        b=SuRL6xl8jcxTtoVRCl9rVncWM5Fm439hiaYv06QTU2CCQS6uRj9ChutuUzWJw9ME0L
+         8ld3FcrvPFuSfaOOBr1o+kWrmE1L8FLSB6TFNGYP+2uHY1RjcXjRCtrE/M3jnEpqMwYH
+         KwH1+N1PK5tbpYNzZNR2EGMY2HAFuO1Eyptoc+Zk1CdCy1xGlsG2sfsP/vlVpjYzwSB7
+         HEDnabV6Va9AmNBtRXr7lSFNxvbwWdVU5rSC7g8dw/DXftbyNfvuckOdawz4k0cqaBO+
+         uDZBVV7oGDWrGyQj94Sa5IUBmsriRDocHhWwJyVbDE/fHDN7FnBKHt+hCoQ+sullWdIB
+         3TQg==
+X-Gm-Message-State: APuU4Z+MOLUMfjMa+2ncXt7zc6u0tOldA0m08PaM/NusiNUgQahaCgCv
+	TS1CIhTeTWzqsyFoGu/Cqpv6Xh7CHLQZFYVD8mScx53wpw/HbJyTZ5QW1ssF+2h68Bc=
+X-Gm-Gg: AZFdTZejHhmr9amelD0VpX06qsf+ZOVIngosLx2HkFEquxXswwI9pC9RCo4fWizafg7
+	cK/0y0h6EYwcjkoY2XTpeuoPYADO+T6W2Q2ugZlaCFPYU/T+oaSg7KvrzkvHohG0hXo1dM3MQbX
+	9FC9DkFfJ1rtYuReHuY8YqOT5skYmy3mMU23lIWuXVmQBGvFFBjg6dSDtGKnofJ62LugDB7Z9PV
+	Vjo7Ss/QSuA6ZDw4fISXZqgwM++728bGy2PyJGt4xNcVph78OkOOISlfPwjt9xESirsMsVxb+Jn
+	I6kild3Ji1C15m3NoEH5/KGoojrLOGVoFrrTq7uTMQOyo8YVAsB3O3Doael2xCCtSeHtHVFg4Zq
+	zreexuie2i2V9jOUsF71Chqdjj51f7qftCGS7jGQ0fFWLw7/avSxBdC/TZRbqM6JkmdY+48FKjW
+	OFLU5phKy1j+OZ5G83E0uQZOP0/Pez7DUphMYRD/1yvWSrUoENnNfl1lBLiStXG/BjCnO+ieIVO
+	W3ga1M0SQ1docBjXamBNlIx+Q0wQvEnHL3kX3vE8W8X0SHJ8LKfzzael5iS+Vo5Vr355CIpoWaV
+	MFxNPtZFVL3/uiBut/5ny64JnWTbiiCZ2pEDfGCr7Hhfrmv+puQyyd3bK7YrWsRYD7sJ0Mkbb3+
+	6dLfhT8drEEDpEw695YNee/U7ggcWpRLDJeSKMyRJIwtC1XrR2b1i5dIcsoVCUkKAgL77SLoIij
+	stE3knYrOZ2J6atpPva+BguVY4XDn/igh/wgMcXBUjrDTzYsMxGQUVrf8YAFZXb7szonI08aC2y
+	NMK
+X-Received: by 2002:a05:622a:a883:b0:55e:afcc:1385 with SMTP id d75a77b69052e-55eafcc1589mr112532951cf.68.1797255266564;
+        Mon, 14 Dec 2026 05:34:26 -0800 (PST)
+Received: from ip-10-0-138-243.ec2.internal (ec2-100-62-132-232.compute-1.amazonaws.com. [100.62.132.232])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd49a91sm41040611cf.13.2026.12.14.05.34.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 05:34:26 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject:
+ [PATCH net] net/ncsi: fix use-after-free in generic netlink query path
+Date: Mon, 14 Dec 2026 13:34:25 +0000
+Message-ID: <20261214133406.1001-1-ylh440104@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Samuel Mendoza-Jonas <sam@mendozajonas.com>,
+ Paul Fertser <fercerpav@gmail.com>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,21 +99,333 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi!
+The NCSI generic netlink handlers obtain a struct ncsi_dev_priv pointer
+from ndp_from_ifindex(), which drops the net_device reference and returns
+the pointer without taking a reference of its own:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+	dev = dev_get_by_index(net, ifindex);
+	...
+	nd = ncsi_find_dev(dev);
+	ndp = nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
+	dev_put(dev);
+	return ndp;
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+The handlers then use ndp (and the packages/channels behind it) while a
+concurrent ncsi_unregister_dev() can remove the object from ncsi_dev_list
+and free it with kfree(), which leads to a use-after-free read.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+NCSI_CMD_PKG_INFO has .flags = 0, so the query can be issued by any local
+user. The teardown comes from a driver removal path (for example
+ftgmac100 remove or probe rollback). With KASAN enabled and a test driver
+that unregisters the NCSI device concurrently, the following is observed:
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+  BUG: KASAN: use-after-free in ncsi_write_package_info+0xc62/0xdf0
+  Read of size 4 at addr ffff8881037d80a8 by task ncsi_unpriv_pro/457
+  CPU: 1 UID: 65534 PID: 457 Comm: ncsi_unpriv_pro ...
+  Kernel panic - not syncing: Fatal exception
+
+Fix this by giving struct ncsi_dev_priv a reference count and freeing it
+with kfree_rcu() once the last user is gone:
+
+ - ndp_from_ifindex() takes a reference while holding rcu_read_lock() and
+   uses kref_get_unless_zero(), bailing out if unregistration already
+   removed the object;
+ - all netlink handlers release the reference on every exit path;
+ - ncsi_unregister_dev() sets NCSI_DEV_UNREGISTERED before list_del_rcu()
+   so a handler that still holds a reference cannot re-arm the work or
+   the reset path after unregistration has started;
+ - the release path cancels pending request timers, disables the work,
+   removes the packages and finally kfree_rcu()s the object.
+
+Fixes: 955dc68cb9b2 ("net/ncsi: Add generic netlink family")
+Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+---
+Tested with KASAN=y on commit 09a36f381 (v7.4-rc6 based mainline) in
+QEMU/KVM:
+ - unpatched: KASAN use-after-free in ncsi_write_package_info from a
+   UID 65534 query thread concurrent with device unregistration, then
+   panic;
+ - patched: the same script completes with no KASAN report.
+
+ net/ncsi/internal.h     |  7 +++++++
+ net/ncsi/ncsi-manage.c  | 37 +++++++++++++++++++++++-------
+ net/ncsi/ncsi-netlink.c | 29 +++++++++++++++++++-----
+ 3 files changed, 73 insertions(+), 15 deletions(-)
+
+--- a/net/ncsi/internal.h
++++ b/net/ncsi/internal.h
+@@ -6,6 +6,9 @@
+ #ifndef __NCSI_INTERNAL_H__
+ #define __NCSI_INTERNAL_H__
+ 
++#include <linux/kref.h>
++#include <linux/rcupdate.h>
++
+ enum {
+ 	NCSI_CAP_BASE		= 0,
+ 	NCSI_CAP_GENERIC	= 0,
+@@ -202,6 +205,7 @@
+ };
+ 
+ struct ncsi_dev_priv;
++void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp);
+ struct ncsi_package;
+ 
+ #define NCSI_PACKAGE_SHIFT	5
+@@ -317,11 +321,14 @@
+ 
+ struct ncsi_dev_priv {
+ 	struct ncsi_dev     ndev;            /* Associated NCSI device     */
++	struct kref         ref;             /* Reference count            */
++	struct rcu_head     rcu;             /* Deferred free              */
+ 	unsigned int        flags;           /* NCSI device flags          */
+ #define NCSI_DEV_PROBED		1            /* Finalized NCSI topology    */
+ #define NCSI_DEV_HWA		2            /* Enabled HW arbitration     */
+ #define NCSI_DEV_RESHUFFLE	4
+ #define NCSI_DEV_RESET		8            /* Reset state of NC          */
++#define NCSI_DEV_UNREGISTERED	16           /* Device is being unregistered */
+ 	unsigned int        gma_flag;        /* OEM GMA flag               */
+ 	struct sockaddr_storage pending_mac; /* MAC address received from GMA */
+ 	spinlock_t          lock;            /* Protect the NCSI device    */
+--- a/net/ncsi/ncsi-manage.c
++++ b/net/ncsi/ncsi-manage.c
+@@ -1537,6 +1537,9 @@
+ 			struct ncsi_dev_priv, work);
+ 	struct ncsi_dev *nd = &ndp->ndev;
+ 
++	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
++		return;
++
+ 	switch (nd->state & ncsi_dev_state_major) {
+ 	case ncsi_dev_state_probe:
+ 		ncsi_probe_channel(ndp);
+@@ -1772,6 +1775,7 @@
+ 		return NULL;
+ 
+ 	nd = &ndp->ndev;
++	kref_init(&ndp->ref);
+ 	nd->state = ncsi_dev_state_registered;
+ 	nd->dev = dev;
+ 	nd->handler = handler;
+@@ -1875,6 +1879,10 @@
+ 
+ 	spin_lock_irqsave(&ndp->lock, flags);
+ 
++	if (ndp->flags & NCSI_DEV_UNREGISTERED) {
++		spin_unlock_irqrestore(&ndp->lock, flags);
++		return -ENODEV;
++	}
+ 	if (!(ndp->flags & NCSI_DEV_RESET)) {
+ 		/* Haven't been called yet, check states */
+ 		switch (nd->state & ncsi_dev_state_major) {
+@@ -1952,23 +1960,44 @@
+ 	return 0;
+ }
+ 
+-void ncsi_unregister_dev(struct ncsi_dev *nd)
++static void ncsi_dev_priv_release(struct kref *ref)
+ {
+-	struct ncsi_dev_priv *ndp = TO_NCSI_DEV_PRIV(nd);
++	struct ncsi_dev_priv *ndp = container_of(ref, struct ncsi_dev_priv, ref);
+ 	struct ncsi_package *np, *tmp;
+-	unsigned long flags;
+-
+-	dev_remove_pack(&ndp->ptype);
++	struct ncsi_request *nr;
++	int i;
+ 
++	for (i = 0; i < ARRAY_SIZE(ndp->requests); i++) {
++		nr = &ndp->requests[i];
++		if (nr->enabled) {
++			nr->enabled = false;
++			timer_delete_sync(&nr->timer);
++		}
++	}
++	disable_work_sync(&ndp->work);
+ 	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
+ 		ncsi_remove_package(np);
++	kfree_rcu(ndp, rcu);
++}
+ 
++void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp)
++{
++	kref_put(&ndp->ref, ncsi_dev_priv_release);
++}
++
++void ncsi_unregister_dev(struct ncsi_dev *nd)
++{
++	struct ncsi_dev_priv *ndp = TO_NCSI_DEV_PRIV(nd);
++	unsigned long flags;
++
++	dev_remove_pack(&ndp->ptype);
++	spin_lock_irqsave(&ndp->lock, flags);
++	ndp->flags |= NCSI_DEV_UNREGISTERED;
++	spin_unlock_irqrestore(&ndp->lock, flags);
+ 	spin_lock_irqsave(&ncsi_dev_lock, flags);
+ 	list_del_rcu(&ndp->node);
+ 	spin_unlock_irqrestore(&ncsi_dev_lock, flags);
+-
+ 	disable_work_sync(&ndp->work);
+-
+-	kfree(ndp);
++	ncsi_dev_priv_put(ndp);
+ }
+ EXPORT_SYMBOL_GPL(ncsi_unregister_dev);
+--- a/net/ncsi/ncsi-netlink.c
++++ b/net/ncsi/ncsi-netlink.c
+@@ -47,8 +47,12 @@
+ 		return NULL;
+ 	}
+ 
++	rcu_read_lock();
+ 	nd = ncsi_find_dev(dev);
+ 	ndp = nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
++	if (ndp && !kref_get_unless_zero(&ndp->ref))
++		ndp = NULL;
++	rcu_read_unlock();
+ 
+ 	dev_put(dev);
+ 	return ndp;
+@@ -175,13 +179,15 @@
+ 		return -ENODEV;
+ 
+ 	skb = genlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
+-	if (!skb)
++	if (!skb) {
++		ncsi_dev_priv_put(ndp);
+ 		return -ENOMEM;
+-
++	}
+ 	hdr = genlmsg_put(skb, info->snd_portid, info->snd_seq,
+ 			  &ncsi_genl_family, 0, NCSI_CMD_PKG_INFO);
+ 	if (!hdr) {
+ 		kfree_skb(skb);
++		ncsi_dev_priv_put(ndp);
+ 		return -EMSGSIZE;
+ 	}
+ 
+@@ -190,6 +196,7 @@
+ 	attr = nla_nest_start_noflag(skb, NCSI_ATTR_PACKAGE_LIST);
+ 	if (!attr) {
+ 		kfree_skb(skb);
++		ncsi_dev_priv_put(ndp);
+ 		return -EMSGSIZE;
+ 	}
+ 	rc = ncsi_write_package_info(skb, ndp, package_id);
+@@ -202,10 +209,13 @@
+ 	nla_nest_end(skb, attr);
+ 
+ 	genlmsg_end(skb, hdr);
+-	return genlmsg_reply(skb, info);
++	rc = genlmsg_reply(skb, info);
++	ncsi_dev_priv_put(ndp);
++	return rc;
+ 
+ err:
+ 	kfree_skb(skb);
++	ncsi_dev_priv_put(ndp);
+ 	return rc;
+ }
+ 
+@@ -240,9 +250,10 @@
+ 		if (np->id == package_id)
+ 			package = np;
+ 
+-	if (!package)
++	if (!package) {
++		ncsi_dev_priv_put(ndp);
+ 		return 0; /* done */
+-
++	}
+ 	hdr = genlmsg_put(skb, NETLINK_CB(cb->skb).portid, cb->nlh->nlmsg_seq,
+ 			  &ncsi_genl_family, NLM_F_MULTI,  NCSI_CMD_PKG_INFO);
+ 	if (!hdr) {
+@@ -266,9 +277,11 @@
+ 
+ 	cb->args[0] = package_id + 1;
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return skb->len;
+ err:
+ 	genlmsg_cancel(skb, hdr);
++	ncsi_dev_priv_put(ndp);
+ 	return rc;
+ }
+ 
+@@ -302,6 +315,7 @@
+ 			package = np;
+ 	if (!package) {
+ 		/* The user has set a package that does not exist */
++		ncsi_dev_priv_put(ndp);
+ 		return -ERANGE;
+ 	}
+ 
+@@ -317,6 +331,7 @@
+ 			netdev_info(ndp->ndev.dev,
+ 				    "NCSI: Channel %u does not exist!\n",
+ 				    channel_id);
++			ncsi_dev_priv_put(ndp);
+ 			return -ERANGE;
+ 		}
+ 	}
+@@ -350,6 +365,7 @@
+ 	if (!(ndp->flags & NCSI_DEV_RESET))
+ 		ncsi_reset_dev(&ndp->ndev);
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return 0;
+ }
+ 
+@@ -389,6 +405,7 @@
+ 	if (!(ndp->flags & NCSI_DEV_RESET))
+ 		ncsi_reset_dev(&ndp->ndev);
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return 0;
+ }
+ 
+@@ -479,6 +496,7 @@
+ 				      info->nlhdr,
+ 				      ret);
+ 	}
++	ncsi_dev_priv_put(ndp);
+ out:
+ 	return ret;
+ }
+@@ -639,6 +657,7 @@
+ 			ncsi_reset_dev(&ndp->ndev);
+ 	}
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return rc;
+ }
+ 
+@@ -675,9 +694,10 @@
+ 			package = np;
+ 			break;
+ 		}
+-	if (!package)
++	if (!package) {
++		ncsi_dev_priv_put(ndp);
+ 		return -ERANGE;
+-
++	}
+ 	spin_lock_irqsave(&package->lock, flags);
+ 
+ 	channel = NULL;
+@@ -690,6 +710,7 @@
+ 			}
+ 		if (!channel) {
+ 			spin_unlock_irqrestore(&package->lock, flags);
++			ncsi_dev_priv_put(ndp);
+ 			return -ERANGE;
+ 		}
+ 		netdev_dbg(ndp->ndev.dev,
+@@ -721,6 +742,7 @@
+ 	if (!(ndp->flags & NCSI_DEV_RESET))
+ 		ncsi_reset_dev(&ndp->ndev);
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return 0;
+ }
+ 
