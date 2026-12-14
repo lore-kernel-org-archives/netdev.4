@@ -1,49 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249608;
-	b=fg44Ou8X3kKhB2UV7t1iADRzuCKvmhu9fHGEwyS0oPOu89xP5osH4UuF7a2J3gzHyz0T
-	 d3s13zvDQhnPyaX45fT1hj9v4bz+UuI1soviFkzhIowkeIaV+r6l56IRjGt7eHJSlFcVV
-	 m+YkkQPhbQEuDfLrUb+2iEgIbw1X52ODp1Af0nETCueyfDI/XhXL6tHRQC2czyhJ3Qt6w
-	 Rxs0LNeoF1CiP6icgmJ+bim062Yo4gMmcsGAhBx2plKby/B8kP/NcomFAcGOa23HpM+m2
-	 iFb0AFysNgN02/V3hu9FNRJD53rgxIeus6Lighb8350AKigRjNy5OJTu/JqRVtkU3CA==
+	t=1797249778;
+	b=jKRbEBhl5QRpqMxRmGKU/AE2LlfIEvOsbIAXpZiXsSISLi64RL2w9LGK7bzUhC5piJi7
+	 zhfirl32kA6cPzXFcxhWKEoBoXbWO2shvPLB7oVxJl3EP2cUQQJ+Bo3DE0IndaOF0Ht/n
+	 lJ6v7UCCa6VjkCW7TgMqt8JbYMFU5nhQ/wqp2roie/CVaIvSo71RPoga3F+epwL/WSRtS
+	 +w00pfDXJrKyXt+0VSjsDfx9qaUg+UhnfIer3iKBox7p4xqXenx02ItxidcIxW4qYmQLa
+	 DexK7XIC2hR8z5VNxHgLezjHGV/kc+HdVP4HholT3MHkki/6hu/x8vy4YJhIkPIaPXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249608;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=c0hAX+ItKQW5PuZgBK1+Ihol24ENE2P32F+B2n7Nk38=;
-	b=HB/4QYO9OCWcxW7oZh0aMHsDGqeTFw9GHsI6mZtM6Pkx5fl5BeNl6v34Uj+9A7x4UmsN
-	 h4pEz6MYex7fqphyCQePJCoUcSVJ8c0RMjYXmEA8MdL7hvISXkHiMphKbvrH/nIXXXyAJ
-	 lhMOwE5xY9IJLVZHzJlNbtt/derHTXgWsb+w2DM8OyvO2gPOgkgxQVXBcldVXLvMKi3LK
-	 ltIZFtodYYb6B2poJiNUTBlL8vAWV1oXJuZANDJSU7VO73Q20hB4GYB0q1jtA2DhAk8L6
-	 u/mhbfgNQ3yeA7G/FqBmM6kHj5NV3jdJcZTTu8NBcdIGAwy6EYZNC2lwSRZdOF3OHuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249778;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gekhJDhrd2F6eIW1mJXUN3+3YIAnVZDfVQiryNVylHo=;
+	b=uFqz1wWyJiaiaIty10YKjv/mM+f6C3U/vitA6hgRWRWM6n9JrD1fowQnIWoTObjfs5m7
+	 9hp/xGajD570w8dKTjXvcNky1F+j4GNcu21AwyudQ+DF8ZFZBmaUUKfakumxbfgcodRiB
+	 Spz2La0ukUV2lgdF+UxY3fmGuNzhKPUE4JwX1BYjjLUBHwe5qK2TmeGbZo+C1frM+lXb4
+	 lbQgTijETdV6difgHbsbUen/yWieHI+5rPA80fS7AvsVlYjwsorf6o8XREvmXFfMhiQd+
+	 4YKk0kQRHw78j1ha/Kpvf5enR1B6A/3uM00jaC34mU0hcTgPwBiSyndhtRwWuHKbHiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UUb4/yr8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Dwr/GqFs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BE3606A336;
-	Mon, 14 Dec 2026 12:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A47606A31D;
+	Mon, 14 Dec 2026 12:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUb4/yr8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3E5B1F01563;
-	Mon, 14 Dec 2026 12:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dwr/GqFs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D541F01563;
+	Mon, 14 Dec 2026 12:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249607;
-	bh=c0hAX+ItKQW5PuZgBK1+Ihol24ENE2P32F+B2n7Nk38=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UUb4/yr8VDh2DdSAX6rt6fd3znahHUaBJ0cZYLcb4o3qkIAUn4/Od8Mfj5bgRreSa
-	 P0+VkpnforQComXFKqGIZHp7jD/fIEi+LfQuTHZf6Qoe59e9FcUZcXpZYqSHs0biyN
-	 9/Tp/GGiWaq3cMtu+RfzVqcuuf9LLjKcqi0o+qubLz8rzyqEx6N2fcmjmUwR3IrSmN
-	 P6UMsrBkb3HhpPnht2X4uo+ebpD62QT+t1Arvd9imxnpvPeLiLNbvmyMt5LEuyfvmN
-	 Jv1PjPWPbO/jFYrQ8mF7UTtiL4444O+2pyz5DEKy8ewbFEg2mVpv///HnZMf1w1DlM
-	 gWk9juewBhIMg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B173808236;
-	Mon, 14 Dec 2026 12:00:07 +0000 (UTC)
+	s=k20260515; t=1797249778;
+	bh=gekhJDhrd2F6eIW1mJXUN3+3YIAnVZDfVQiryNVylHo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Dwr/GqFsNChyRmgTefRnbtBvBCFtcm04ilPs36SWmsSq4frsFHED8t/HsCJ25xrIM
+	 zmyfP2v3NemJbuCOn61RNROt+r4OFoNEYhtqoEFCG5oVTqjptJ+Mqf1zpV+0wVtVjU
+	 by6A9DGywdpsuu90E1SltrgZmkigP6ZOjc4TrtNZeS+3R66gNwFiQI2vZM9s7IXjDw
+	 40y5UY9U3oTY2IALDZd6Lg9H7X9ppJp9U9dSxUdoevtQJUlc+rsfehHwVqDSJaImlb
+	 +fyi6l5Igrv10nkXbwQpdmkR99NWfYbaNMn9zV6cfbmxGLj231sAkR5W1ROqJ9ycKx
+	 e9nbfE4AWYjBA==
+Subject: Re: [PATCH net-next v3] ip_tunnel: handle a tunnel MTU below
+ IPV6_MIN_MTU like sit
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
+Date: Mon, 14 Dec 2026 12:02:57 +0000
+Message-ID: <179724977732.3136.1282112388760079825@kernel.org>
+In-Reply-To: <20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00@jamessawyer.co.uk>
+References: <20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00@jamessawyer.co.uk>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,45 +63,153 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 1/2] can: gw: reject frame format changes in UID
- updates
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179724960640.2874686.11372505102645840963.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 12:00:06 +0000
-References: <20261211183209.55813-2-mkl@pengutronix.de>
-In-Reply-To: <20261211183209.55813-2-mkl@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de, dennylin0707@gmail.com, stable@vger.kernel.org
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This series was applied to netdev/net.git (main)
-by Marc Kleine-Budde <mkl@pengutronix.de>:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-On Fri, 11 Dec 2026 19:28:34 +0100 you wrote:
-> From: Hungyu Lin <dennylin0707@gmail.com>
-> 
-> UID updates replace only the modification rules of an existing gateway
-> job. The job keeps its original flags and hop limit, while cgw_parse_attr()
-> selects modification functions using the flags supplied with the update.
-> A request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
-> operations on a Classical CAN job.
-> 
-> [...]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Here is the summary with links:
-  - [net,1/2] can: gw: reject frame format changes in UID updates
-    https://git.kernel.org/netdev/net/c/0fba90969c68
-  - [net,2/2] can: j1939: fix "struct j1939_ecu" refcount leak
-    https://git.kernel.org/netdev/net/c/9b66149381eb
+- [Medium] The patch forces mtu = IPV6_MIN_MTU (1280) whenever the outer
+  path MTU leaves less than 1280.
+- [Low] The commit message says that for underlay PMTU values below 552
+  the route is "stored locked and iptunnel_xmit() already clears DF…
 
-You are awesome, thank you!
+--
+
+ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+
+On non-collect-md tunnels carrying IPv6, this patch changes
+tnl_update_pmtu() so that when the outer path MTU leaves less than
+IPV6_MIN_MTU, the computed MTU is raised to 1280 and the outer DF bit is
+cleared. This copies what ipip6_tunnel_xmit() does in sit.
+tnl_update_pmtu() now takes df by reference, so the callers see the
+cleared bit.
+
+> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
+> index c73a53df07dce..e247bcd152543 100644
+> --- a/net/ipv4/ip_tunnel.c
+> +++ b/net/ipv4/ip_tunnel.c
+
+[ ... ]
+
+> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
+>  	pkt_size = skb->len - tunnel_hlen;
+>  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+>  
+> -	if (df) {
+> +	if (*df) {
+>  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
+>  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
+> +		    mtu < IPV6_MIN_MTU) {
+> +			mtu = IPV6_MIN_MTU;
+> +			*df = 0;
+> +		}
+
+[Severity: Low]
+
+The commit message says:
+
+  values below 552 are stored locked and iptunnel_xmit() already clears
+  DF then.
+
+Does this clamp change behaviour in that locked case too? There is no
+ip_mtu_locked() check here. Suppose __ip_rt_update_pmtu() has stored the
+552 floor as locked, or an admin has set a locked route mtu below 1304.
+For plain GRE, mtu is then 528, and this clamp raises it to 1280.
+
+Before this patch, with mtu at 528, __ip6_rt_update_pmtu() ignored it and
+the Packet Too Big branch was skipped. iptunnel_xmit() then cleared DF:
+
+net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
+    ...
+	iph->frag_off	=	ip_mtu_locked(&rt->dst) ? 0 : df;
+    ...
+}
+
+So IPv6 packets up to dev->mtu were delivered, with the outer packet
+fragmented.
+
+With mtu now at 1280, this later branch in tnl_update_pmtu() is reached:
+
+	if (!skb_is_gso(skb) && mtu >= IPV6_MIN_MTU &&
+				mtu < pkt_size) {
+		icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
+		return -E2BIG;
+	}
+
+Non-GSO IPv6 packets from 1281 bytes up to dev->mtu, which used to be
+delivered, are now dropped with a PTB(1280).
+
+This matches ipip6_tunnel_xmit() in sit, so the new behaviour may be
+intended. Could the commit message say that the locked case changes as
+well, instead of describing it as already handled?
+
+[Severity: Medium]
+
+With mtu raised to 1280 here, does the rt6 metric write further down in
+tnl_update_pmtu() now run for underlay PMTUs from 552 to 1303?
+
+	if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
+		   mtu >= IPV6_MIN_MTU) {
+		if ((daddr && !ipv4_is_multicast(daddr)) ||
+		    rt6->rt6i_dst.plen == 128) {
+			rt6->rt6i_flags |= RTF_MODIFIED;
+			dst_metric_set(skb_dst(skb), RTAX_MTU, mtu);
+		}
+	}
+
+Before this patch, the mtu >= IPV6_MIN_MTU check kept this from running in
+that range. Now, for point-to-point tunnels or /128 inner routes, it
+writes RTAX_MTU=1280 into the metrics of the skb's inner rt6_info. That is
+the per-cpu copy of the forwarding route, and the metric does not expire.
+
+Once the underlay PMTU recovers after ip_rt_mtu_expires,
+tnl_update_pmtu() computes a larger mtu again, for example 1476.
+__ip6_rt_update_pmtu() then returns early:
+
+	if (mtu >= dst6_mtu(dst))
+		return;
+
+The rt6 block above is skipped as well, because
+mtu < dst_mtu(skb_dst(skb)) is false.
+
+Would the inner IPv6 route on that CPU then stay at 1280 until a fib6
+change, with "ip -6 route flush cache" unable to clear it?
+
+The commit message says "the existing paths behave as in sit". However,
+ipip6_tunnel_xmit() only calls skb_dst_update_pmtu_no_confirm(), which
+creates an exception that expires, and it never writes RTAX_MTU:
+
+net/ipv6/sit.c:ipip6_tunnel_xmit() {
+    ...
+		if (mtu < IPV6_MIN_MTU) {
+			mtu = IPV6_MIN_MTU;
+			df = 0;
+		}
+
+		if (parms->iph.daddr)
+			skb_dst_update_pmtu_no_confirm(skb, mtu);
+    ...
+}
+
+The notes below the cut line acknowledge the metric write and plan a
+follow-up to remove it, as Ido suggested. This patch widens the range in
+which a sticky 1280 can be stored. Could the metric write be removed first
+or in the same series? Failing that, could the commit log describe this
+side effect?
+
+>  	} else {
+>  		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
+>  	}
+
+[ ... ]
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00%40jamessawyer.co.uk
