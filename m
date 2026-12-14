@@ -1,80 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283656;
-	b=pzNpYgkx6onb96clqwQhtIvBvuUR9FeVfD1K7tmFiYluUpHXHNjwNvchDThQKXGmv0+R
-	 lHODXdWNDiKBjyZr9ZyjV5/0eD4bVfSDG80ZWSKqR/H5cIIkgV+TAOt8cE4585S9sXvoX
-	 U2cqZTDRHVT86gHUjFPS+2rF3VE0Fl4q+k4mRfnOsDvBJz7s+E0Q1+jJMOTYG+BIIEh6r
-	 SferazdXBVhWUQka8az5uLkCI1JBdcqI+LdThmGy4GA0FUpqlSFpZL1CGhia73YnGq00K
-	 Sf8Yv8m7rly5E9Tc9v9r0XErTXVvcsfsfMDEk5dVg+aBiBRM93QQPOXhv+BDW71xFKg==
+	t=1797283833;
+	b=knqqj2CGp+hETGqdSmEJOwdpNFi8uVtBR5GpfKEdtYTtI2IqSvzSOKIpdUVkXZa2hf9q
+	 mLrNvsVSk4OOiF6XljVY44lDR45ZE8RKFF6o9CfSskPUUXCO1VxEJdv9LFa+b/56KfdFu
+	 ztD+itmg/C25/7kQ+uWftvZGyFOjd2lSzDGW8suS8PUuSbXdtzmVXz4oM3nGUTMU5N4pM
+	 gxMrtgnC8kks7ncKwu7pB5YDo4DgmGXPi8XHrTOh4TrGOFn/XO26f93qz3OtGhObooiAl
+	 vR8Np6gRxFqinOlakPLPwTC4D7imxlENV5PNCuds8+A5wwOojddA5VIue1j5OvWQeUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283656;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=FLGDMq1XGgefNu8ogwck1jVyxyAtE52H2YwKb2bJC90=;
-	b=nnn4SPzRF60r5thsHZcLE3BNTEwSrHWUx9eCgfWi6TsdHsKpD6DqmzphebAhyMDVv2jO
-	 06WRK4Gg6GETJV7dikns0aSZO6slYxb2ZRmzFsNx+pFFBjkDs+7prBPtBNjhn5GL3sNN5
-	 2ildsS/pO5N+KlMt/hxhIEbfHa6XcomNPdkIvpOPPZy/Z8J+PMLFYFMV7eGJOfc1+AD35
-	 UHwdeMS40X2rz+s3yEufmfDLVITViC3jTWvzCdQM2fd97Lw+l9DtLU/6ruhZL17fXX6ML
-	 n6ETyg7dgqiPEw5s/WI6n9RF9tQ0tcx9L9WrJ/6/rvfc9ge2m/CuTsQOq9+3yvjmuNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283833;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
+	b=MNzKpULeNerIwZwsa3C/DhpAPikyagA7aLwMYZlZ/dymUqp92fO5R9ZZQVYm+SlHDO7+
+	 9+vn1MSuq+kKwBX+RWplIfO5N0iQPHnuf3RFXfkxFNy0jxF6r9qq8n9ylX8Mx3CUg1qsA
+	 L4Dtnu8ri1oq5M9dN4kWnOcJ57et02mVOqXS/MEJLYf91HHaSa/jbBDq6MJDeTUGXcviv
+	 qxWdA2P0H3cZDmCy23S9yidixnP8vMjJ3buN0HbP4oosm609Ab2/Vn33Kzgzsc57Tfr1p
+	 CCFTReJImC0O2Hh/KREurgXyAvzvmga5fy0NoOATSU/k5JaME83nrSAGevI07UMpTyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=VhX0zTDR;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B606B606A32E;
-	Mon, 14 Dec 2026 21:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B606B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D3E606A31F;
+	Mon, 14 Dec 2026 21:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=VhX0zTDR
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 0CE4720F8C;
-	Mon, 14 Dec 2026 23:27:32 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=FLGDMq1XGgefNu8ogwck1jVyxyAtE52H2YwKb2bJC90=; b=VhX0zTDRE4jE
-	PeMKJuFtrYMPWvt4i5mLYhPI2uhwp660+s+soGwmKh+s4zNkzg/VoxD98iu4dxWL
-	wEDq9qWSdNEQ9LpOy5OC7Nnx+Ml9umBzvIltqiWcRNH+5I9Dck7Y8lZ5QPg5VKVE
-	gb0hTTcP8S7PEIDFLHoj8RqpjrNTP8bvdV+80PbdJufCw0IRUkP+QIlRsb5SRG+m
-	QxPSHJZ678cXxGzLKb1ewuEb6yVQ6GAyvpeNYggAbSVAKIWdMY/9BnT6NC9sbBtd
-	C9S8csILz+PXIgrKuo+IdLsID4dYDbvag4jH2BN6j9oEYfkom+MfPmZ/mNeqjlpK
-	4V13cXqlmuzXM2BxVLtFHEtzVjULoGgx7Szms3zaHFTDsYGmR25FwQ4kMqaGtybn
-	lCQItIubSu95ZgIXMvtlU48hC61AAZD/3uDUkv9rs7sIUB/i5TUdyyFhBRO7fCY/
-	5CBUqVCz8/W+f0tREvzgrmQVsFFTj+dSTiPsnv2OIeaY8+FamBiSJqaPU0Kqf6sX
-	6H765q0mTo/NI0Ww4Sv5pmu2jmwDvZh69v47W9QkL04YLUQjo8g46K/VLGtnxrb9
-	DxJ8PR04ieKRBYRJj+HdGHL8Gx4ZccC+KymN3xlq6xa8NDcCCIgUJmHHUy6WQjaF
-	ASTgTgX/04WH3xr6mU4za2RY6pjboYo=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Mon, 14 Dec 2026 23:27:31 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id 6E2AD60A46;
-	Mon, 14 Dec 2026 23:27:31 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BELRTkh114353;
-	Mon, 14 Dec 2026 23:27:29 +0200
-Date: Mon, 14 Dec 2026 23:27:29 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: James Sawyer <jamessawyer@protonmail.com>
-cc: James Sawyer <james@jamessawyer.co.uk>, David Ahern <dsahern@kernel.org>,
-        Ido Schimmel <idosch@nvidia.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-        lvs-devel@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates
- for local routes
-In-Reply-To: <1KbisKAd2uOBP9U5On8tBgTxhlbvcdom-2qwzVmL2-EGjeKm4BvNiO8e7KYsDHUHT0pMvGeSC89QnXgjvhETAwl1RgsYBr_EkTJTd_W4dJI=@protonmail.com>
-Message-ID: <ea612267-7b71-7b19-1f73-1e7a837ed7a5@ssi.bg>
-References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk> <9c594deb-86c2-bbb4-67c4-8e6a87a7dd07@ssi.bg> <1KbisKAd2uOBP9U5On8tBgTxhlbvcdom-2qwzVmL2-EGjeKm4BvNiO8e7KYsDHUHT0pMvGeSC89QnXgjvhETAwl1RgsYBr_EkTJTd_W4dJI=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205D71F00936;
+	Mon, 14 Dec 2026 21:30:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797283832;
+	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YkWHuwu2Hb4tu2FgvKQ56TPiU5ucmxL51ooLofJzijuCx4ScKcttwM9uquUvR8KBO
+	 A7J0XlbP95Xv/FQ1YvmHch+DqaCrJ/XWxbaCWHuFhCcl690MMKBT/qtWMpTxyBgt6r
+	 142gCCJCpa5MoyJJPvpv8zKybCawQ181IbZScFF/xcvdu041OBsBhFOPjFaasF4kjs
+	 sASJONMWLGohL5ZwMfGTbQuNp0epJrH59nDgl2lxAItNEttd6ZtPnhwIuqaFbd8oMy
+	 h3uwQmcnSHB7WbzWpU2p8JeK8a0cbhal0PIJpJ+bnGKn7BvdC6job5LRWoiZ97kJLK
+	 gDuY7NyUpFsSQ==
+Subject: Re: [PATCH net-next V6 RESEND 3/7] net/mlx5e: SHAMPO: Flush session
+ on PSP mismatch
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
+ bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
+ narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
+ sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
+ witu@nvidia.com
+Date: Mon, 14 Dec 2026 21:30:30 +0000
+Message-ID: <179728383064.3136.4703103439390622466@kernel.org>
+In-Reply-To: <20261210195717.2766996-4-tariqt@nvidia.com>
+References: <20261210195717.2766996-4-tariqt@nvidia.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,80 +71,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-	Hi James,
+Low priority / nit picks for your consideration:
 
-On Mon, 14 Dec 2026, James Sawyer wrote:
-
-> Hi Julian,
-> 
-> On Fri, 11 Dec 2026, Julian Anastasov wrote:
-> > For the remaining dsts they will get ICMP messages sent
-> > from ensure_mtu_is_adequate(), so ip6_update_pmtu() still can be
-> > called by udpv6_err_update_exception():
-> 
-> You're right, and thanks for the pointer. I reproduced it on net-next
-> 71a58f7ebc7c with your "ipvs: pass correct sk to update_pmtu and on
-> tunneling" v6 applied: an unconnected UDP local client sends 1400-byte
-> DONTFRAG datagrams to a VIP that IPVS tunnels to a real server with a
-> 1360-byte tunnel MTU. Without 2/2, the Packet Too Big from
-> ensure_mtu_is_adequate() puts "mtu 1360" on the VIP route and the
-> client's second send fails with EMSGSIZE. With 2/2 no exception is
-> created and the second send goes out at 1400 again. IPv4 still worked
-> with 1/2, but only because udp_err() also calls ipv4_sk_update_pmtu(),
-> which 1/2 did not change.
-> 
-> That exposed a hole in 1/2. A forged error whose quoted source port
-> matches any unconnected UDP socket on the host (0.0.0.0:5353 in my test)
-> still puts "mtu 600" on 127.0.0.1 through ipv4_sk_update_pmtu().
-> 
-> For v2 I would accept an update on a local route only when the ICMP
-> error arrived on a loopback device. The check would go in
-> ipv4_update_pmtu(), __ipv4_sk_update_pmtu(), ipv4_sk_update_pmtu() and
-> ip6_update_pmtu(), which ip6_sk_update_pmtu() also calls. Errors the
-> host generates for itself, including the ones from IPVS, are delivered
-> on lo. An error from another host cannot be about a packet to a local
-> address, because such a packet never leaves the host:
-> 
-> static bool ip6_rt_pmtu_ignore_local(const struct dst_entry *dst,
-> 				     const struct sk_buff *skb)
-> {
-> 	return (dst_rt6_info(dst)->rt6i_flags & RTF_LOCAL) &&
-> 	       !(skb->dev->flags & IFF_LOOPBACK);
-> }
-> 
-> and the same with rt->rt_type == RTN_LOCAL for IPv4.
-> 
-> Tested in network namespaces on net-next 71a58f7ebc7c plus your v6,
-> with KASAN, comparing the base kernel, + v1 and + v2:
-> 
->   IPVS local client, unconnected UDP, IPv4  learns 1380 on all three
->   IPVS local client, unconnected UDP, IPv6  learns 1360 on base and v2;
->                                             never learns with v1
->   forged error via the UDP socket path,     mtu 600 on base and v1;
->   quoting 127.0.0.1                         none with v2
->   forged errors quoting 127.0.0.1, a VIP    exception on base;
->   on lo, or an own IPv6 address             none with v1 and v2
->   forged errors quoting a remote address    exception on all three
->   IPVS TCP local client over IPIP           works on all three
-> 
-> KASAN, lockdep and WARN reported nothing.
-> 
-> One case I have not tested is VRF. As far as I can tell, an error that
-> the host generates for itself inside a VRF is delivered on the VRF
-> device rather than lo, so with v2 an IPVS local client in a VRF would
-> no longer get these updates. Is that a setup IPVS needs to support?
-
-	Not sure.
-
-> If this direction looks right to you, I'll send it as v2.
-
-	Sounds good...
-
-Regards
+- [Low] Concern: the commit message frames the patch as adding flush
+  conditions ("Flush SHAMPO session on PSP status change ... or on…
 
 --
-Julian Anastasov <ja@ssi.bg>
 
+net/mlx5e: SHAMPO: Flush session on PSP mismatch
+
+This commit flushes the current SHAMPO HW-GRO session when a packet's
+PSP status changes, or when its SPI or version differs from the
+session's. PSP packets that HW did not decapsulate are now flagged by
+mlx5e_accel_shampo_must_flush(). mlx5e_handle_rx_cqe_mpwrq_shampo()
+then flushes them instead of merging them.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> index c974cd73644f3..f8d4b5ed9d37c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> @@ -106,8 +106,19 @@ static inline __be32 mlx5e_psp_get_spi(struct mlx5_cqe64 *cqe)
+>  static inline bool
+>  mlx5e_psp_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
+>  {
+> -	/* PSP packets cannot be merged. */
+> -	return !skb_ext_exist(skb, SKB_EXT_PSP) && !mlx5e_psp_is_rx_flow(cqe);
+> +	struct psp_skb_ext *pse = skb_ext_find(skb, SKB_EXT_PSP);
+> +	bool is_psp = mlx5e_psp_is_rx_flow(cqe);
+> +
+> +	if (likely(!is_psp && !pse))
+> +		return true;
+> +
+> +	/* No match on PSP status change (no crypto -> crypto or vice-versa). */
+> +	if (unlikely(is_psp != !!pse))
+> +		return false;
+> +
+> +	/* No match on security parameters change. */
+> +	return pse->spi == mlx5e_psp_get_spi(cqe) &&
+> +		pse->version == mlx5e_psp_get_version(cqe);
+>  }
+
+[Severity: Low]
+This isn't a bug, but could the commit message say more directly that
+mlx5e_psp_shampo_can_merge() no longer follows the "PSP packets cannot
+be merged" rule?
+
+With this hunk, two PSP CQEs with the same SPI and version can merge.
+The commit message describes the change like this:
+
+  Flush SHAMPO session on PSP status change (no PSP -> PSP or vice-versa)
+  or on SPI/version mismatch.
+
+That reads mostly as adding flush conditions. The fact that PSP packets
+can now be aggregated only comes through indirectly, in "sessions must
+be terminated when security parameters change".
+
+As far as I can tell, nothing changes at runtime with this commit.
+psp.c only programs MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, so
+mlx5e_psp_is_decap() is never true. That means
+mlx5e_accel_shampo_must_flush() returns true for every PSP CQE.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 6362a4e352232..b35121ccc82a1 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -2263,7 +2263,8 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
+>  
+>  	data_offset = wqe_offset & (page_size - 1);
+>  	page_idx = wqe_offset >> rq->mpwqe.page_shift;
+> -	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN)) {
+> +	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN ||
+> +		     mlx5e_accel_shampo_must_flush(cqe))) {
+>  		match = false;
+>  		flush = true;
+>  	}
+
+Here match is set to false, so the match check is short-circuited and
+mlx5e_accel_shampo_can_merge() is never called for PSP packets:
+
+	if (*skb &&
+	    !(match &&
+	      mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt, page_size) &&
+	      mlx5e_accel_shampo_can_merge(*skb, cqe))) {
+
+PSP merging only seems to start with the later patch "net/mlx5e: psp:
+Decapsulate RX PSP packets in HW".
+
+A smaller wording point is "they flush the current session and don't
+open a new one". In practice, the packet is still placed in
+rq->hw_gro_data->skb, and it is flushed at the end of the same
+mlx5e_handle_rx_cqe_mpwrq_shampo() call:
+
+	if (flush && rq->hw_gro_data->skb)
+		mlx5e_shampo_flush_skb(rq, cqe, match);
+
+So no later CQE can join it, and the statement holds in effect. Would
+it help to make both of these points explicit in the commit message?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210195717.2766996-1-tariqt%40nvidia.com
