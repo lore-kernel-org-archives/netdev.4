@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256929;
-	b=SStnx5TX1yQd/UBIKsyEHUlGbwtUpkGyh85DLXTimERKxF5HYGcNUxt0WNTxmiQPBZEj
-	 S9H4B4jyXc5DW4X81y0v6eKZUF7fHj2nqACllAzCjB2yvl4gPqgxoplnWtqy2TKEv60h3
-	 0y2W7WI46V2rbbV/Bgph1xJOWBoZRQrS7GbeKnKPlvIWGHPYDzr/4XzRW6pk6VJf1HDVN
-	 FbZKwZsyytiLxyeEiG/xE/z8evfS5MnmbSYIe63qM2Bd4UGm3q31Yis+/DzRZ5JEa3eqS
-	 iASUI+Rm3bIlQhznl70M27hXjRbPC+beWW28GYedLweAAb2Xtl6BE7O+pFdy190xeiQ==
+	t=1797257162;
+	b=Zisz0A8w0YgkpawGdTny/ikT4iXxrIN+KI2EKqJLf+KAB5oRKVm6zZn61bFnOdjyP/GU
+	 e14YoHifpaaBajShPwkmmqFEQuCM85i73SfUPDflk7ali8ty3jDK8CEoFNrshdEQo0Jel
+	 r26dtV4VSDIsmt91Rcgi5UbRkrrf/b9G7AdQrng+Y8+4CKxu+A1Yuzrux9kVpnHg8OBom
+	 0ZkqeSclDhQnrt3IV8kAo//ctUVfou6E37i96j5NdkqGeI90nxRvLNGnIRrbOiok4XBd7
+	 bEwNqyVtWb9H+lXhfphigKBj6vO1lqmEs27d0n34ZRxToqQ7Na19D/xTBgqkSIU0R9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256929;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=QLkmAGvfCpiFvqMDV+EplMb3HNVx7wtHCqomQDyna+Ui0KOoMuIG1+4zCemZiWVph3S6
-	 HdgIl9JVD5pxmGC73j7zl14laav7WTUu6E/PXTH/lzYepR5g6ZCWY2sPg48WpH4PS45He
-	 2UFa+cwF3KZpOuvmBg3kCGpruDaTI+IMB8AHD42XwyDDmUj0j5rIMJlkFcYajOW3qudDc
-	 ySDcgYbnStIF8jP72QNVWxPV1as0wL1enrz3LeSjr04aMJBZNCnCqhqiFoEE2+rxoRwjv
-	 1Jdv6y6qVO8v8Si6ol6hUvyyICMmCeQ/Raf5dKYBbs84dyoQmEY/6D3Em0B5R+diLUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257162;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=PEIn9RuJVUDQz7wGjdlgGOlk/O8JJcv0Ov1k0A9GVlY=;
+	b=JPM6tTZkJnItkwqeMkfMVe3jxVV7ZXvcEQ4njG5rkE0l7VnypF06I6weTcLxzP+4qYD1
+	 135wLo8YFOl525NXxOxl5zePdC5PyNLBPg3LZCVUVjXiCRqobxXEIbk9XtcW1BfMm23mQ
+	 3ypKa931RJQvQKfzCiZMmNx0oOGEvOVrEufLYXCz6dVsRceTgAet9QC/8hTfnzM7Y5iIS
+	 UyYfpaFNKFOC+qo0qGAQ8Z576pt2z+197Wjz8wtGBnpe0bVBQTNVrcFEjBubRg+FsklaA
+	 aX+arMhwaA/jDUA3aoL+r+8xCxV0Aq0dwujBq4vLacZiTxqZ2bmkol2n1cFiYWn5TWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H980YtOz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AfpVZRoe;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2869C606A31D;
-	Mon, 14 Dec 2026 14:02:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B07606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:06:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57B07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H980YtOz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156221F01563;
-	Mon, 14 Dec 2026 14:02:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797256928;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H980YtOzNlLNyXvwIsNVy0MQoeyxKiRgy/XtWvMR14Aikqj4VToWzGGTb2yoL731j
-	 5dEQqKs+st01wBTLzaDYLVFbFwMLjz1S0ZToriwLK1tOaFCUTJ+AKrAcBEx64A8ewV
-	 kNAXcnN/EJMy3mD10da7y+YNhMbGlwOsrHeveKhOhYArZp/NCsKNX/YlFQf8qKVQ0p
-	 dBpklNZx3uVyJPOSeF8MGkat5T6i4BFXJJ1R0GbiZbiIXG2IxCIaMdMOD4oQ0Qx2/w
-	 N0K9C+MA1dP9DiXURvSHEHLNO13jVQIjHtBVTafyy+oMUV+a0P16bNWh8ECBb5+j8Z
-	 PEhJufJtO024g==
-From: netdev-bot+sinfo@kernel.org
-To: Antonio Quartulli <antonio@openvpn.net>
-Cc: netdev@vger.kernel.org, Sabrina Dubroca <sd@queasysnail.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Ralf Lici <ralf@mandelbit.com>,
- stable@vger.kernel.org, Ji WANG <jiwangcdi@gmail.com>,
- Bernhard Schmidt <berni@birkenwald.de>
-Subject: Re: [PATCH net 1/4] ovpn: avoid nesting TCP transport socket locks
-Date: Mon, 14 Dec 2026 14:02:07 +0000
-Message-ID: <179725692758.3294.8815172479724182781@kernel.org>
-In-Reply-To: <20261214135827.1480856-2-antonio@openvpn.net>
-References: <20261214135827.1480856-1-antonio@openvpn.net>
- <20261214135827.1480856-2-antonio@openvpn.net>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AfpVZRoe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797257160;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PEIn9RuJVUDQz7wGjdlgGOlk/O8JJcv0Ov1k0A9GVlY=;
+	b=AfpVZRoekF/IvxQK2y+uJdh0mrQ4keJjX4H+9TrsdQwOwANI7Lqxtbhcq4uOW9uoAACfhf
+	joP58uwtkktOaNQlAo0MBSq7zVcp4KtKys2IciL67YD1dOJnoevsiNLsZi8lR8sfjsAE+i
+	6XJVgB4f5QLke0fPisdcj9yXL+28y0A=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-558-USOz-ykYOdCZt0fR09wvpQ-1; Mon,
+ 14 Dec 2026 14:05:51 +0000
+X-MC-Unique: USOz-ykYOdCZt0fR09wvpQ-1
+X-Mimecast-MFC-AGG-ID: USOz-ykYOdCZt0fR09wvpQ_1797257150
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 40F411955E93;
+	Mon, 14 Dec 2026 14:05:49 +0000 (UTC)
+Received: from sstamou-thinkpadp1gen8.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 2620F180047A;
+	Mon, 14 Dec 2026 14:05:44 +0000 (UTC)
+From: Stella Stamou <sstamou@redhat.com>
+To: sstamou@redhat.com
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	kuba@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	willemb@google.com,
+	hangbin.liu@linux.dev
+Subject: [PATCH net-next v2] selftests: net: nat6to4.sh: clean up network namespace on exit
+Date: Mon, 14 Dec 2026 15:05:18 +0100
+Message-ID: <20261214140518.72466-1-sstamou@redhat.com>
+In-Reply-To: <20261211170758.91995-1-sstamou@redhat.com>
+References: <20261211170758.91995-1-sstamou@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +86,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Hi!
+tools/testing/selftests/net/nat6to4.sh does not clean up the
+created namespace on exit. This was verified by executing:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+ip netns list
+./nat6to4.sh
+ip netns list
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Fix this by adding a trap on EXIT that deletes "${NS}", without
+overwriting the test's exit status.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Signed-off-by: Stella Stamou <sstamou@redhat.com>
+---
+v2: Clean up the network namespace inside an EXIT trap instead of
+directly after the main test body.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+ tools/testing/selftests/net/nat6to4.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
+index 0ee859b622a4..f22c608c950b 100755
+--- a/tools/testing/selftests/net/nat6to4.sh
++++ b/tools/testing/selftests/net/nat6to4.sh
+@@ -1,8 +1,14 @@
+ #!/bin/bash
+ # SPDX-License-Identifier: GPL-2.0
+ 
++cleanup() {
++   ip netns delete "${NS}"
++}
++
+ NS="ns-peer-$(mktemp -u XXXXXX)"
+ 
++trap cleanup EXIT
++
+ ip netns add "${NS}"
+ ip -netns "${NS}" link set lo up
+ ip -netns "${NS}" route add default via 127.0.0.2 dev lo
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1
+
