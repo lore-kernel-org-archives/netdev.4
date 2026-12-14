@@ -1,60 +1,150 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260486;
-	b=FzIcupRd+j2f7QDwAWumR8y3iJJ3UWJP4ID4IaRy9qfz36qbdDxd4YwK8hQjyRvKb2TX
-	 8hGKAs/jdRDunWiZNqbEvmzH8mDGh5+nILBNqQ9VW2meGzqTF6OjgHioxGAKpdLTl0fg9
-	 XbItFCQfQdfrvT/ZTVFyp6gLsn2Up8MGFsVokmXTXGP3CwNti6IgRr477b+PJy/plWXgR
-	 ICYmpZY9NAdqBNMG4y6HxosId1h3rGktP1h3+qFpf9e+8ydEUxUqrejtcf6xu9X/ou670
-	 hmJLp6K5skm89tkrhVh28epdyWBSYz3qzDij65HWTX5hiRitO9EOhocMFpjGeHJYphw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260486;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Or1dZtUDDqwy32//xf6/AOUq8KWj4SsEl5aVi4tQE00=;
-	b=ny3BJoHMJjK57KuibRdG8EeWL+Jq9cflz2sWRgMTniZJFxz/mOpiUfG2yQWsGs88W20M
-	 2SGMLE6uuHBnfcB60yTVV2TMSaa9+Ke5yWL8QwuFbpVm9V2ENmVVPQGb28ZUDL2Et31YQ
-	 PmIQ1MNSGid/RWXZ/ShmNkYifRpDnYB7e+bmvVS2fcYDwonrLSBP9zEFIA6X2CkNztqZY
-	 FHcAJREDqi24OVs5xdMoeol6NXWVU9hdzE2fLpJCFfoQZXikxKVCx9IRa5MBhJ8oMmNKj
-	 q/zw+DoCVKBmu0QQKh1PwWfZxYmnDdfx0oo5B2IzDS97wPsgVVwaqWmsDhsh1Ve3OoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRyYyblB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797260854;
+	b=smlzs7EIwkKahMxjDKanexYp95w6EjVnTwdwUvd2TFAROIZyD6oGZ2pY91Ahsq9pjqsj
+	 mhAySphAy2Lm0IRgcO/xbiDUKJ6d8pRfhydpcUw2DGCwdVyMlbJ7BKwCwVfSplJ358BCK
+	 yvL8TbUkOlXXxAZj+XvHIg91ueRyvn2OBBywnzwZyLdm2GdwSn5ij3AnrdiktdRhUIftP
+	 SG1vZ9ZO0vb3yB7xEECcaQrzAzaPS7sO93rYMpVT3nb9TvpgxNQicXn1PuDXGy1ECdk4n
+	 KOMRJXQ+Zcv3D+LsjbTV+u6Qhi24wVNHvnf5UXAinoTFNBst1QyxVdaT4N0iCNrpIgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260854;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Jqa9scY/DTpl8Yaomw0XNW9fULDJXvP4C7nhERqyTDI=;
+	b=Q9kypHn6aToPLNCANiuD5wZyLbHp4xeR/zHbAWndrrBqDFUXMmZ7D10M8pvL9V+zHbOG
+	 OEuWW8ALAgVqVPlXGRQbvcqwzisEC+UZbeOTX7dj5Y+s1PcztU0DeN1EeJ1/27/FAmzgh
+	 DFb0OTMv4XDHjXCSpwi333ZwPbOHXJbloOt+Z1zVRsh+50dkw8IYlQXiIg1xQRyvnZkJ5
+	 ZGzXu/Te3zWIXvHBM87xhQdzWTf5O2kfWewukHCb8UPYL0l2QN14q5wL6QRp44l3p3eyo
+	 26YNybsiqv8MDp4aQBXmKUMi/HJfnHQ28mVUn7g2pieNQUXoAwgPQIjHeIM7Obu5/7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=est.tech;
+	spf=pass smtp.mailfrom=est.tech;
+	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b="DNPv/yyb";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.19
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010019.outbound.protection.outlook.com [52.101.84.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FC3606A31D;
-	Mon, 14 Dec 2026 15:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5BE606A32F;
+	Mon, 14 Dec 2026 15:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE5BE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRyYyblB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 515C61F01563;
-	Mon, 14 Dec 2026 15:01:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260486;
-	bh=Or1dZtUDDqwy32//xf6/AOUq8KWj4SsEl5aVi4tQE00=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HRyYyblBcScHTgl1BYOtycnyfXB6lmWCM1sy1zkSXaKHx3mie9KVvPTtgOjTxR1Yw
-	 gLP8qVNPXP9pHzqXJTIh/TMZ27NEqs9nBCGzheHlovalFkX4Klc47qY9XHr5vGVCUx
-	 lXEakNpjHuXGLlQo4ej4wSx3wFzv0VTT8jOVKt2asKDf56GzkLm4dkUlxQ4DIjC79z
-	 ORskFJTRFv1G2XUA9a8aKl5Y5oj2flAf7BCGdodTbssZU5hg5XxJys/IDTZuufMVlw
-	 VYBexcYrbMXTnfieYGJ/BCWM7dmdhOkaUfc7TvB3Kk1RtHNpCGMhT3bQdIRt09duq+
-	 GfFczasHjZzdQ==
-Subject: Re: [PATCH net-next v4] net: dsa: b53: mirror CPU-bound frames to
- port 5 when port 8 is unused
-From: netdev-bot+sashiko@kernel.org
-To: joseph@telaak.dev
-Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, f.fainelli@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 15:01:24 +0000
-Message-ID: <179726048481.3136.10039476545996246912@kernel.org>
-In-Reply-To: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
-References: <20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=DNPv/yyb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rdoFMtCeuzjsLJ7fJRS5CzVIBOSK4KIUpKTJZThPPrtBXrLkOofs94E7o3PCIILnVdzMVI1ehkbCBKQm+0lixP5LlMqXlvwQKboQM4eqwLVBXWCaBvSVPOprUAQQEzBxd3lS4VFQqAvcLwYkSnsW3kFLUDPOynsswnJiei0/QCNhuSWpF+XNCVN1t/0B3lNd+rVWCTJQxUnJe5nzwG/bzTSWt4cQJ2EJMM3wFmbMQUX2G0GO+UY6cR0iP9czR/V7b/KJyjAW/7g2sOeeh4Qe8RFWia7B58BqZMg02SKFN3ghD9AnDVWv8iU8Ivxs/OeF8DPHdbcGJZ2lvlq5BRqX9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Jqa9scY/DTpl8Yaomw0XNW9fULDJXvP4C7nhERqyTDI=;
+ b=Udrl2wmKTQkv4d2z0hLJjhsAV7CLXhen7U2m6cx8zU9lLHE3k6zOhJz6Ij/tQ7MybRqmzBhdR2StkX2wgC5osl1ouQmzjR2CsBAFbZ6+kANH95k02hrw3B2B2gHMArYRNeKBsHsbutRCkAegs7O0Z17x5okc8G4w5hTEP0B8Tkm1wGctEdM90bffIFCesMj1P/PZqXF1MY5VcWsggsv/6bX9CGA/X6JJuTIKTXMBPcOEhIJZ6QIvbwdfpLS3H3mxzOTL9UmQkQYECAtTmpJ2G1rgsXGeEz7/DKVoAhI9Qp775TTGuL7YGEABptIhPTF5E60JxPydIwGGEMWrhEcV4A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Jqa9scY/DTpl8Yaomw0XNW9fULDJXvP4C7nhERqyTDI=;
+ b=DNPv/yybyLMK+F435QPfpDHd7KmXCAPOysOJ4jlsixcZe+1Vek0k3xDNRlZqlU73Q73G76ac7zp45MzcVk673r+WrD9zPyy4t1X0nuUZl87jBqcA20/Y51zZuQyXY8wcFq5/3/OIoxEaLO2tWKV1lLK7bK3pTGwva1J9zjK/5aZd0Hlikx4kTt/wQhQO5y1BtvP4Fh8Oga7UbFxssVHAglhHYJj14tMNBffRcEYz34rvl8Yo0fI3DqqkWd1HWryDaJrX6cCwYw60u+uBjjdi7CqOYYg0g07ND9sHwbVYqn0ixLhJiNVUH08TKOgP0MfD435XE72eqHRHOqm21aA1rQ==
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
+ MARP189MB890107.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 14 Dec 2026
+ 15:07:30 +0000
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
+ 15:07:30 +0000
+From: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+To: =?iso-8859-1?Q?J=E9r=E9my_Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
+CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+	<horms@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"tipc-discussion@lists.sourceforge.net"
+	<tipc-discussion@lists.sourceforge.net>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>, Jon Maloy <jmaloy@redhat.com>
+Subject: RE: [PATCH net] tipc: reject plaintext packets while crypto is active
+Thread-Topic: [PATCH net] tipc: reject plaintext packets while crypto is
+ active
+Thread-Index: AQHdi0ko4eclean6PE+L4FQSUgwGabdcW27A
+Date: Mon, 14 Dec 2026 15:07:30 +0000
+Message-ID:
+ <DU0P189MB236995F58D9A40F7F5F2E10FC6502@DU0P189MB2369.EURP189.PROD.OUTLOOK.COM>
+References: <20261213211923.160233-2-Jeremy.Jean@oss.cyber.gouv.fr>
+In-Reply-To: <20261213211923.160233-2-Jeremy.Jean@oss.cyber.gouv.fr>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+x-ms-traffictypediagnostic: DU0P189MB2369:EE_|MARP189MB890107:EE_
+x-ms-publictraffictype: Email
+client-request-id: a0b44e2c-981a-4569-86db-13da8031f9a8
+request-id: 973ab803-229a-47fb-85b6-08df59f3f949
+x-ms-office365-filtering-correlation-id: 973ab803-229a-47fb-85b6-08df59f3f949
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10070799003|18002099003|22082099003|38070700021|10067099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261028144727099003|261026140227099003|261009223027099003|261009221227099003|261009220027099003|261009221727099003|261009223327099003|56012099006|11063799006;
+x-microsoft-antispam-message-info:
+ QLTatrOoERBddOfhzqZIZ1IMkKI48NmteXJXU93clg/FWWDbbueA2Ex15sBRZXUXENTTzloc/W9TS8ig+TiT6Vs4I3bjj6TbAwlW1DNVGt9qrNvO9u+MVuLbxk7Ydcx70QY92Vday5vHzLMEVauz6adHa4j0dm8zsDeqpnXkjWZfP99Hqphq7OTYbmPd1+JHk8TaSbWWy8bjVnITijwz+DgIKFl+kdMou4D1L7CCkpLxvvOW/jVVsf9Wncty3UC+an5SKyBUkmt7dlc2TFR0nw90dHqCNWBQet2asMDDejFMAn52DITCIGoxns6svlYxeJsMwwmDVIDw2O/IuwsbC1dGHtLw/bohlBdKHBT52GObP4Vw4M9mi0F9D/lSU9rCOJSf1fzHkxnJUcNwTvDFu+tFw5julcMymFrg9lOwbKPgc6biCa5o2yP0B9ra3K3LRv6r/ag41533B4Xpx29jGUlFos2QqHQOV7/Z1OgGnIy5sWqFBC6GOK1/KxtIvDeVh5TI+aTt/mdQdeoUM+Rhlxwjn1TlmjpkMALLvGzT7w5lms13xM3Yc5b1K4l88ZDMbzaTeTvjsjLmVSTHNO7+Cg+8qcUo3RpKjKC4q0SA73g4xxMoOCLVM9RD+9us2PxTar4H/M/Gh0UxHLhrkFzVTd3hBob9CrdaQhimDAF6wHIuCN9aFzLS/itUUmDAjRAIt1aV9O38r60Tm9z9qc2Xff+z5jUW7BDJHf0SK21XoEk=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10070799003)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261028144727099003)(261026140227099003)(261009223027099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223327099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?BGycxt73vNO4MDmKsMe8tUQkuTi3gl4PeKdhDWK0ZMsYpifnPRRISEeh8U?=
+ =?iso-8859-1?Q?mIj059iFAEuY74LnQorbEaeedykvSxhTtNPxjdJBeRXAPgqsGaplBD2FrA?=
+ =?iso-8859-1?Q?9A0yPtFVwMfJT99UxPohYijbmqYywt07hhCxIsCaQidS+y/wTtWTIr6r12?=
+ =?iso-8859-1?Q?o1nJTtk1o7PfjkJgEhx6HrVF/UnkQPc9Q94jRi0GonyLj3f3rNRyOC7Bmh?=
+ =?iso-8859-1?Q?h1YTCN69CWO9MsoeXgFiCZAqdQRPqNXPXoRBAKAwU0c9/zfq4KAMPd+poX?=
+ =?iso-8859-1?Q?D1Ik5N7Ybdyk7JpTXRpEQqgc5nR5LEg98EByJs6LK/N1LYFILsLDA8COKm?=
+ =?iso-8859-1?Q?bdBc9vjsZCoDWaQzoCqzefB0q/p512PKZ+7GFbSY7JiePtANC5kBhCKRfL?=
+ =?iso-8859-1?Q?/yufiSHwj+apsD8NVbRh7jSVJUni7YfvDPj4UW/0nfR+fPoEKXolPPZkO6?=
+ =?iso-8859-1?Q?6R8FvjN5VZfyRguIuLWgFRw/KKUk0DvotSeMeggcjADOriBvW5P/nU5J1M?=
+ =?iso-8859-1?Q?VN359ipkjJnY+/mMtRlA1DBR9Wmrtu+P3L+meo8ib4RTbCs0T+2JUrQz4P?=
+ =?iso-8859-1?Q?deluuPTWBLouXogfPuGOqyvaL/W7Lyu15Hj3l3w2tUmPEOT/mRgq7ZZsnX?=
+ =?iso-8859-1?Q?KVqszpWE8Rj6UrX4vKuh/jnlk0v1cGzyQQvVrMGN2eiMDN5vnZA+oj5ZYz?=
+ =?iso-8859-1?Q?YLzpnf04ddmp8edd8s7/qGVqcy6NbL0pLIxXEL7MVZYgSJu3tT/k8sccw6?=
+ =?iso-8859-1?Q?KO2G0WH/q9UGUGaqynroZHAE5nb1emdoQWV7rMmUZZxgt7JQ2/BUEwT5Yo?=
+ =?iso-8859-1?Q?9xSQFoeAudwDNGKLKUHDZQNEHf/+5jBgzz044qAO6nfkvZAghrE9Em4r7W?=
+ =?iso-8859-1?Q?Q1RPB5ZUTRbJw/0u/2qGxY9CQrSSGNLdM32YAt+Sj3vJnIH7lvc3AuXsC6?=
+ =?iso-8859-1?Q?QcvDJBhGNCL0/4dsVHm0/8AT+LrKjm+gGsGpw3It05pEBS+yRz/vKPqyz/?=
+ =?iso-8859-1?Q?735JUqlxfb9ewZLoNbPf6iuHd4wOCayNmPxpExZVpz3K/JlmD7JP2NQ3cn?=
+ =?iso-8859-1?Q?NB34uBiihlb+st7LwI4FSTxoFM0O1umwCmkxb0pu3IRZPktFNo19TQuHyB?=
+ =?iso-8859-1?Q?Klr4avRKhSaeQyOX76/bOlR1AroXs9+kOy2d3WY2kuseWk4bPDhUGcYeNg?=
+ =?iso-8859-1?Q?B55dihSJ31T5+zdLPhrlgqJXAtnvv+WIe8Hap2Q7ytNkLICvKNW6E/AiCg?=
+ =?iso-8859-1?Q?mSPlL3uSpirf0Tx65KDt4Wtp0zSBgtnusk8ecgKs7EWdvUqFIkMZcaNUm1?=
+ =?iso-8859-1?Q?xD75oqSJwwDW8hiLcUC65MmUCRmLIsYn4EYzUwzgaS+0VwbJ1QMsFjaSpc?=
+ =?iso-8859-1?Q?jf8pV4rzZba8woxk92qoibLFab4DGCbHVFzQlJkcWgaaJuE6v64Q19lNIr?=
+ =?iso-8859-1?Q?zWPSO/WKWbFgn/BabTr3z1zCJJ4LUtYPeCbYnvd8XkCklDcYAabw72zU+2?=
+ =?iso-8859-1?Q?tCSoEozkipqjDMxsBaoUn5yfY9q4ZdpaR2LoJzfxp7z7jFALY69Je7NcDj?=
+ =?iso-8859-1?Q?DmnJXX9N6Lv4vHNLRwO9ONfr3iqQZTuHKnZz2oLwhN/0ZFGLDesZuXA11W?=
+ =?iso-8859-1?Q?oQjqi3Q0HhrhiAlgp3ZrXsQokOt7rkES/hg09rr6wogXx8w5LYCycKobKs?=
+ =?iso-8859-1?Q?weJfuN8zRHpcLQtnrCUpK4lz6754tcOxfMxJ/Ygr7OWpnkNC6MACjahMqQ?=
+ =?iso-8859-1?Q?wrKDFLawz2/VNI3JkgvDIIN8bELrQ5uGk9455gKAa/+LLqCvt1vm0jzhLk?=
+ =?iso-8859-1?Q?jO+/NcW9A3A+8j19i+YnPRKd6EjSpQgkbh+aTePyj/p7JUUiuRrlgU9ph3?=
+ =?iso-8859-1?Q?q4?=
+x-ms-exchange-antispam-messagedata-1: 92vKeAl/8nk41Q==
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,196 +154,253 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 973ab803-229a-47fb-85b6-08df59f3f949
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 15:07:30.3445
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: jBQ61Oyv+xpINKObzSDtMred+3AJjl5Ja9K1bBkGGxv5ReQ9rMASDmHOrJIWc8Gu1t0jz7gYYi+FULRAvwx9HHlw/0EPnM+mIStNWysJvzI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MARP189MB890107
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 3 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The comment above b53_setup_cpu_mirror() says that, apart from
-  frames to the bridge group address, everything the switch traps for…
-- [Medium] When the DT marks port 8 unused, b53_setup_cpu_mirror() turns
-  on its transmitter: it writes PORT_CTRL(8) = RX_DISABLE | DIS_STATE,…
-- [Medium] For bridged ports, the port 8 egress mirror only delivers
-  frames the switch actually sends out of port 8, and port 8 is not a…
-- [Low] Two Fixes: tags make this net-next patch a stable candidate, but
-  it removes tc mirror offload.
-
---
-
-net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
-
-This patch covers 531x5 switches that use port 5 as the CPU port with
-Broadcom tags while port 8 is unused. In that dual-IMP setup, frames
-trapped for the CPU go to port 8. The patch enables Tx on port 8 with a
-forced link and mirrors its egress to port 5. It also adds an ingress DA
-mirror for the bridge group address and refuses tc mirror offload.
-
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index ee2d27732c0c8..c341f86da97a9 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
-
-[ ... ]
-
-> @@ -1326,6 +1330,68 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
->  }
->  EXPORT_SYMBOL(b53_setup_devlink_resources);
->
-> +/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
-> + * mode and still traps frames for the CPU from the user ports to port 8.
-> + * Mirror them to port 5: frames to the bridge group address as they enter a
-> + * user port, everything else as it leaves port 8, which needs Tx enabled and
-> + * its link forced up for that, so b53_disable_port() leaves it alone.
-> + * This takes the switch's only mirror.
-> + */
-
-[Severity: Medium]
-Is this comment accurate for bridged ports? It says that everything except
-frames to the bridge group address reaches port 5 as it leaves port 8.
-
-However, the patch needs a separate ingress DA mirror for
-01:80:c2:00:00:00 because the port 8 egress mirror does not deliver BPDUs
-from a bridged port. The commit message also says that frames to
-01:80:c2:00:00:02, 03 and 0d still do not reach the CPU from a bridged
-port.
-
-One possible cause is visible in b53_br_join(). It sets the PVLAN mask of
-a bridged port to the bridge members, with CPU port 5 already added and
-port 8 never included. It also switches the port to EAP_MODE_BASIC.
-Standalone ports stay in EAP_MODE_SIMPLIFIED, which redirects frames to
-the IMP.
-
-b53_enable_mcast_snooping() runs right after b53_setup_cpu_mirror() and
-enables HL_PRTC copy-to-CPU for IGMP/MLD. In dual-IMP mode those copies
-go to port 8, and they matter mostly on bridged ports. The only
-B53_IG_MIR_MAC filter is already used for eth_stp_addr, so the ingress
-mirror cannot cover them.
-
-Can IGMP/MLD copies from a bridged port reach port 5 at all? If they take
-the same path as the 02/03/0d frames, the bridge would still miss reports
-once a group is offloaded. The commit message notes that the IGMP/MLD
-copies were not tested.
-
-> +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
-> +{
-
-[ ... ]
-
-> +	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
-> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
-> +			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
-> +			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
-> +			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-This turns on the transmitter of a port that the DT marks unused and
-forces its link up at 1000/full. The new early return in
-b53_disable_port() means that the later dsa_port_setup() ->
-dsa_port_disable() call for the unused port no longer sets
-PORT_CTRL_TX_DISABLE either.
-
-Before this patch, b53_disable_port() set RX_DISABLE | TX_DISABLE on
-port 8, so no frames left that port. Now port 8 sends out everything the
-switch traps or redirects to the CPU: BPDUs, IGMP/MLD copies, and all
-standalone-port traffic via EAP_MODE_SIMPLIFIED. BRCM_HDR_P8_EN is not
-set, so these frames probably leave without a Broadcom tag.
-
-The v4 changelog keeps RX_DISABLE because a MAC can be wired to port 8
-but left out of the DT. What about the Tx direction for such a board?
-Would a host MAC or a second processor wired to port 8 now receive copies
-of host-bound traffic, including standalone-port unicast, that it did not
-receive before?
-
-[ ... ]
-
-> +	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL,
-> +			  BIT(B53_CPU_PORT));
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Does the switch actually send CPU-bound frames in bridge VLANs to port 8,
-so that this egress mirror can copy them?
-
-Port 8 is a member only of the default VLAN that b53_setup() creates.
-b53_vlan_add() adds only the port that DSA passes in:
-
-    vl->members |= BIT(port);
-
-DSA never calls it for the unused port 8, so port 8 is outside every
-bridge VLAN.
-
-b53 sets ds->vlan_filtering_is_global, so with a VLAN-aware bridge the
-whole switch runs in 802.1Q mode. CPU-bound copies in a bridge VID, such
-as the HL_PRTC IGMP/MLD copies from b53_enable_mcast_snooping(), would
-then reach port 8 only if the switch ignores VLAN membership for them.
-Even if they do reach it, their egress tagging would follow port 8's VLAN
-entry rather than port 5's forced-tagged one.
-
-The driver did not depend on this before, because the IMP port was always
-the CPU port and DSA added it to every VLAN. None of the tested bridged
-traffic goes through port 8. BPDUs use the ingress DA mirror, and
-broadcast and flooded multicast reach port 5 through the flood masks.
-
-On a VLAN-aware bridge, could IGMP/MLD copies be dropped before they
-reach port 8, or arrive on port 5 with unexpected tagging?
-
-[ ... ]
-
-> @@ -2688,6 +2758,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
->  	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
->  	int ret;
->
-> +	if (dev->cpu_mirror) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "The mirror carries CPU traffic to port 5");
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-
-[Severity: Low]
-The commit carries two Fixes: tags:
-
-    Fixes: 8fab459e69ab ("net: dsa: b53: Enable Broadcom tags for 531x5/539x families")
-    Fixes: 4227ea91e265 ("net: dsa: b53: prevent standalone from trying to forward to other ports")
-
-These make it a candidate for stable tooling. The note saying it is meant
-only for net-next sits below the '---' line and is dropped when the patch
-is applied.
-
-On qualifying BCM53115/53125/53128/53134 boards (port 5 as the CPU port,
-Broadcom tags, port 8 left out of the DT), b53_setup_cpu_mirror() always
-takes the mirror. Every later b53_mirror_add() then returns -EOPNOTSUPP,
-and there is no way to opt out.
-
-A matchall mirred filter with skip_sw would then fail. Without skip_sw it
-falls back to software mirroring, which only sees traffic that reaches
-the CPU. Would a stable backport count as a user-visible regression for
-tc hardware mirroring on these boards?
-
-The hunks also depend on recent code that the commit message does not
-mention: b53_mirror_init(), the cap_mask/cap_port rework in
-b53_mirror_add(), and b53_enable_mcast_snooping(). Should the commit
-message list these prerequisites, or should the Fixes: tags be
-reconsidered, given that the patch is meant for net-next?
-
->  	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
->  	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-b53-bpdu-mirror-v4-1-5ee022627b10%40telaak.dev
+>Subject: [PATCH net] tipc: reject plaintext packets while crypto is active=
+=0A=
+>=0A=
+>TIPC crypto accepts a packet as plaintext whenever it lacks a valid encryp=
+tion=0A=
+>envelope. This lets an unauthenticated peer bypass an installed cluster or=
+=0A=
+>master key.=0A=
+>=0A=
+>Once a key activates TIPC crypto, reject every packet that did not success=
+fully=0A=
+>enter the authenticated-decryption path. Keep the working flag in struct=
+=0A=
+>tipc_crypto separate from the other flags so concurrent updates cannot cle=
+ar=0A=
+>it. Add a call to synchronize_net() to ensure packets already accepted as=
+=0A=
+>plaintext get processed before key installation returns.=0A=
+>=0A=
+>Fixes: fc1b6d6de220 ("tipc: introduce TIPC encryption & authentication")=
+=0A=
+>Cc: stable@vger.kernel.org=0A=
+>Signed-off-by: J=E9r=E9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>=0A=
+>---=0A=
+> net/tipc/crypto.c | 31 +++++++++++++++++++------------  net/tipc/crypto.h=
+ |  2=0A=
+>+-=0A=
+> net/tipc/node.c   | 15 ++++++++++++++-=0A=
+> 3 files changed, 34 insertions(+), 14 deletions(-)=0A=
+>=0A=
+>diff --git a/net/tipc/crypto.c b/net/tipc/crypto.c index ef08524ce..52f201=
+83e=0A=
+>100644=0A=
+>--- a/net/tipc/crypto.c=0A=
+>+++ b/net/tipc/crypto.c=0A=
+>@@ -220,9 +220,9 @@ struct tipc_crypto {=0A=
+>=0A=
+> 	unsigned long timer1;=0A=
+> 	unsigned long timer2;=0A=
+>+	bool working;=0A=
+> 	union {=0A=
+> 		struct {=0A=
+>-			u8 working:1;=0A=
+> 			u8 key_master:1;=0A=
+> 			u8 legacy_user:1;=0A=
+> 			u8 nokey: 1;=0A=
+>@@ -999,29 +999,35 @@ static inline int tipc_ehdr_size(struct tipc_ehdr=0A=
+>*ehdr)  }=0A=
+>=0A=
+> /**=0A=
+>- * tipc_ehdr_validate - Validate an encryption message=0A=
+>+ * tipc_ehdr_validate - Check whether an incoming message needs=0A=
+>+ decryption=0A=
+>+ * @net: receiving network namespace=0A=
+>  * @skb: the message buffer=0A=
+>  *=0A=
+>- * Return: "true" if this is a valid encryption message, otherwise "false=
+"=0A=
+>+ * Return: The encryption header size, zero for permitted plaintext, or=
+=0A=
+>+ * a negative error code if the packet must be dropped.=0A=
+>  */=0A=
+>-bool tipc_ehdr_validate(struct sk_buff *skb)=0A=
+>+int tipc_ehdr_validate(struct net *net, struct sk_buff *skb)=0A=
+> {=0A=
+> 	struct tipc_ehdr *ehdr;=0A=
+> 	int ehsz;=0A=
+>=0A=
+> 	if (unlikely(!pskb_may_pull(skb, EHDR_MIN_SIZE)))=0A=
+>-		return false;=0A=
+>+		return -EINVAL;=0A=
+>=0A=
+> 	ehdr =3D (struct tipc_ehdr *)skb->data;=0A=
+>-	if (unlikely(ehdr->version !=3D TIPC_EVERSION))=0A=
+>-		return false;=0A=
+>+	if (unlikely(ehdr->version !=3D TIPC_EVERSION)) {=0A=
+>+		if (READ_ONCE(tipc_net(net)->crypto_tx->working))=0A=
+>+			return -EACCES;=0A=
+>+		return 0;=0A=
+>+	}=0A=
+>+=0A=
+> 	ehsz =3D tipc_ehdr_size(ehdr);=0A=
+> 	if (unlikely(!pskb_may_pull(skb, ehsz)))=0A=
+>-		return false;=0A=
+>+		return -EINVAL;=0A=
+> 	if (unlikely(skb->len <=3D ehsz + TIPC_AES_GCM_TAG_SIZE))=0A=
+>-		return false;=0A=
+>+		return -EINVAL;=0A=
+>=0A=
+>-	return true;=0A=
+>+	return ehsz;=0A=
+> }=0A=
+=0A=
+Please make it simpler, something like this:=0A=
+bool tipc_ehdr_validate(struct sk_buff *skb, bool *non_encrypted)=0A=
+{=0A=
+...=0A=
+if (unlikely(ehdr->version !=3D TIPC_EVERSION)) {=0A=
+    *non_encrypted =3D true;=0A=
+    return false;=0A=
+}=0A=
+...=0A=
+}=0A=
+=0A=
+>=0A=
+> /**=0A=
+>@@ -1193,9 +1199,9 @@ static int tipc_crypto_key_attach(struct tipc_crypto=
+=0A=
+>*c,=0A=
+> 	if (likely(c->key.keys !=3D key.keys))=0A=
+> 		tipc_crypto_key_set_state(c, key.passive, key.active,=0A=
+> 					  key.pending);=0A=
+>-	c->working =3D 1;=0A=
+> 	c->nokey =3D 0;=0A=
+> 	c->key_master |=3D master_key;=0A=
+>+	WRITE_ONCE(c->working, true);=0A=
+> 	rc =3D new_key;=0A=
+>=0A=
+> exit:=0A=
+>@@ -1228,6 +1234,7 @@ void tipc_crypto_key_flush(struct tipc_crypto *c)=0A=
+> 		}=0A=
+> 	}=0A=
+>=0A=
+>+	WRITE_ONCE(c->working, false);=0A=
+> 	c->flags =3D 0;=0A=
+> 	tipc_crypto_key_set_state(c, 0, 0, 0);=0A=
+> 	for (k =3D KEY_MIN; k <=3D KEY_MAX; k++)=0A=
+>@@ -1692,7 +1699,7 @@ int tipc_crypto_xmit(struct net *net, struct sk_buff=
+=0A=
+>**skb,=0A=
+> 	u8 tx_key =3D 0;=0A=
+>=0A=
+> 	/* No encryption? */=0A=
+>-	if (!tx->working)=0A=
+>+	if (!READ_ONCE(tx->working))=0A=
+> 		return 0;=0A=
+>=0A=
+> 	/* Pending key if peer has active on it or probing time */ diff --git=0A=
+>a/net/tipc/crypto.h b/net/tipc/crypto.h index ce7d4cc8a..8ebb2606d 100644=
+=0A=
+>--- a/net/tipc/crypto.h=0A=
+>+++ b/net/tipc/crypto.h=0A=
+>@@ -174,7 +174,7 @@ void tipc_crypto_msg_rcv(struct net *net, struct=0A=
+>sk_buff *skb);  void tipc_crypto_rekeying_sched(struct tipc_crypto *tx, bo=
+ol=0A=
+>changed,=0A=
+> 				u32 new_intv);=0A=
+> int tipc_aead_key_validate(struct tipc_aead_key *ukey, struct genl_info *=
+info);=0A=
+>-bool tipc_ehdr_validate(struct sk_buff *skb);=0A=
+>+int tipc_ehdr_validate(struct net *net, struct sk_buff *skb);=0A=
+>=0A=
+> static inline u32 msg_key_gen(struct tipc_msg *m)  { diff --git a/net/tip=
+c/node.c=0A=
+>b/net/tipc/node.c index 53b0993c2..55bd6d20a 100644=0A=
+>--- a/net/tipc/node.c=0A=
+>+++ b/net/tipc/node.c=0A=
+>@@ -2102,9 +2102,16 @@ void tipc_rcv(struct net *net, struct sk_buff *skb,=
+=0A=
+>struct tipc_bearer *b)=0A=
+> 	u16 bc_ack;=0A=
+> #ifdef CONFIG_TIPC_CRYPTO=0A=
+> 	struct tipc_ehdr *ehdr;=0A=
+>+	int ehsz;=0A=
+>=0A=
+> 	/* Check if message must be decrypted first */=0A=
+>-	if (TIPC_SKB_CB(skb)->decrypted || !tipc_ehdr_validate(skb))=0A=
+>+	if (TIPC_SKB_CB(skb)->decrypted)=0A=
+>+		goto rcv;=0A=
+>+=0A=
+>+	ehsz =3D tipc_ehdr_validate(net, skb);=0A=
+>+	if (unlikely(ehsz < 0))=0A=
+>+		goto discard;=0A=
+>+	if (!ehsz)=0A=
+=0A=
+Those change the original behavior of tipc_ehdr_validate() and tipc_rcv().=
+=0A=
+Please make it simpler, something like this:=0A=
+@@ -2101,12 +2101,25 @@ void tipc_rcv(struct net *net, struct sk_buff *skb,=
+ struct tipc_bearer *b)=0A=
+        int usr, rc =3D 0;=0A=
+        u16 bc_ack;=0A=
+ #ifdef CONFIG_TIPC_CRYPTO=0A=
++       bool non_encrypted =3D false;=0A=
+        struct tipc_ehdr *ehdr;=0A=
++       bool valid =3D false;=0A=
+ =0A=
+        /* Check if message must be decrypted first */=0A=
+-       if (TIPC_SKB_CB(skb)->decrypted || !tipc_ehdr_validate(skb))=0A=
++       if (TIPC_SKB_CB(skb)->decrypted)=0A=
+                goto rcv;=0A=
+ =0A=
++       valid =3D tipc_ehdr_validate(skb, &non_encrypted);=0A=
++       if (READ_ONCE(tipc_net(net)->crypto_tx->working) {=0A=
++               if (non_encrypted)=0A=
++                       goto discard;=0A=
++=0A=
++       } else if (valid) {=0A=
++               goto discard;   =0A=
++       } else {=0A=
++               goto rcv;=0A=
++       }=0A=
++=0A=
+> 		goto rcv;=0A=
+>=0A=
+> 	ehdr =3D (struct tipc_ehdr *)skb->data;=0A=
+>@@ -3057,6 +3064,7 @@ static int __tipc_nl_node_set_key(struct sk_buff=0A=
+>*skb, struct genl_info *info)=0A=
+> rekeying:=0A=
+> 		/* Schedule TX rekeying if needed */=0A=
+> 		tipc_crypto_rekeying_sched(tx, rekeying, intv);=0A=
+>+		return rc !=3D -ENODATA;=0A=
+=0A=
+What is the purpose of this change ? Does it relate to current reported iss=
+ue ? If not, please submit another patch.=0A=
+> 	}=0A=
+>=0A=
+> 	return 0;=0A=
+>@@ -3069,6 +3077,11 @@ int tipc_nl_node_set_key(struct sk_buff *skb, struc=
+t=0A=
+>genl_info *info)=0A=
+> 	rtnl_lock();=0A=
+> 	err =3D __tipc_nl_node_set_key(skb, info);=0A=
+> 	rtnl_unlock();=0A=
+>+	if (err > 0) {=0A=
+>+		/* Drain plaintext packets admitted before key activation */=0A=
+>+		synchronize_net();=0A=
+>+		err =3D 0;=0A=
+=0A=
+What is the purpose of this change ? Does it relate to current reported iss=
+ue ? If not, please submit another patch.=0A=
+>+	}=0A=
+>=0A=
+> 	return err;=0A=
+> }=0A=
+>--=0A=
+>2.47.3=0A=
+=0A=
