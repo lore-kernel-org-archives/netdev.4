@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239276;
-	b=XAgNSng3vKHNGRtJvei9ZzHx1g93nv4HNhzCGY20fgO1aEWsnbqQ610zajyTIoZeTNFn
-	 pawJ7oSG4bDPjfYodCojxAGyinSs6bhEAw3UL/ap0IE42+4SFOXrno1/5+mfccts46xyJ
-	 fu0ZgP424xHR3+/qCiwBlNnn+aOkDXrl8Y0Pnp72tRRSZQ9o7ZxagmNS3W3mOy1PgOo1G
-	 qNLg8qSFis8u8aRTDDeAqjdPxECFwgsqdJ+rjCpXP/H8ErhWvjWsHatzYRMteQdiY2VJm
-	 q+3DJxAzSRQqB+AaXhQCHhnxqKofy8UXVjJui/wKWKPk11U1VYSAhTO1os/oIrmxlWQ==
+	b=SQphRoI8aUgPs7aOpeAb3leKpasqXSPPDAT3pvD/mWxyK/uPVPuSfPHJkOymADO5WT69
+	 njA5fcDPPND2CNr2oIAdbTxgaoJag9T2KV69r/6C5QlGTVVoG6GArEA3Z7M/lO7XHFOrG
+	 4GNzarkH+RIQiRG3s/hNbE84OS53HO++J97Kvh9G9eAR5BK74qJIvL3RTJaHva5fteMr7
+	 NRahOaSt84mew1GigqBtjcRI6jBs3nzvHwZZIGI5IzAdMF2+3RSX6Io9Av1W105DGT8A5
+	 l5D97QNF3R/VkFkur8w4cVW4sEWzXHG0GN6EirYOXwHV7lwIs/dAOSe9QwPeTMiX3RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=86iBv2S7b5VAXYPAnvGTRjIgM4APu5PXt+I+hzcoz6Q=;
-	b=YVtKU5WfTNflw588AWW9aNrDCol+9LcszqKyLxoyC72yoB/O9UCe9aebhijtkbz2kjZo
-	 eNxSh93GMtd/mNtgJ4y8yVSuuiJcM0DTXsE2ERn2Vdv6fhE/PL+IHha155daOXmPnnIp2
-	 Y6weGx6VJi5iQvNO8cV1IgWlFBSyptoyfUdgZ7pYZDaOFGio+/qiIb5e+3gpUrJ5J8bzB
-	 bxjbdp33pgprDWHjbaOI6dvIjbSb9dFkUy33ncajYUU6HvY0SDMW7//B4b+uxG452oDAr
-	 K7H/si/OuQfV3IRtsJhuasVChfXDmK+jMUG0d0UN0Bj4I4wRnNDVcnIJv4HExm5qgXw==
+	bh=24PTk77fyl9Z3BU4nvdIoIPL56s6fainafBsynTQKcw=;
+	b=V0Kx/tkz/+INroZMQbamRfxdjZ978wyh7Z0qERKLVdPV4Ad+Kzu4WnEqVOVlfhyupKvX
+	 vCve8DWjHvTukD0Ee9cCzTW0IQF/BltGiDtvfF0Ezbl+oM/46ep19uLR1XzhkIwCFaltU
+	 46phiYHf9/9fCcRatU8SgOMG0fE6h50UrJCvXNrWvgiYetCaR7EKbtzfkymzg1HQWaKhF
+	 UUlmBODIkLscWsrAwXSlQ20OU8WqCDhRbxNDVerxGZIDSFp/91VJ6s52Ob+doY+ZRmg+0
+	 +bruJY3Db5SHM5fQGSozmGM4iGziRJ1tI4Lf8MucSTnWCkrBsimS9guMPA1PqL9aAFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrOJ9jsu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTcWAHg4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C7E606BF49;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D14606BF4E
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrOJ9jsu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E981F0180C;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTcWAHg4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AF41F01809;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239276;
-	bh=86iBv2S7b5VAXYPAnvGTRjIgM4APu5PXt+I+hzcoz6Q=;
+	bh=24PTk77fyl9Z3BU4nvdIoIPL56s6fainafBsynTQKcw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VrOJ9jsu+IJN9lRXNvRhJqB/3UfAd7c/iePGRTTTkAyoziesFOq0IKZclAnWKHatZ
-	 zovFHw5SzYXFzalU3QqtIRYXwupSp4lrPW/8byAULcKAWQLd3ZxMh4xAZ0xxJ2DXGP
-	 I2K/NJTRzBvnKDTM7VTT1rPHH0Q1SlktqnSVGPCBxgAtzwP34jsVky4MMP1ISrwV+2
-	 /L29pO59ptF6oq6E6GygzNzmV4S+6+1pnGqgVR/0nU+uMoBniaMIBZtgkvRma18KoW
-	 UZhXmGWWGs2frNx9alzg5FPWRs5BUnV5ahe7WBC215bE2b8vUQZTbRxDFIxyoZEBpk
-	 z5LxII+gP3kHw==
+	b=dTcWAHg4Bko9Fpszsal2o/T54LFgrfU16KLOUUwRfF7wFdHa/agXK/NpJcgVpdK9M
+	 BSFwKlIY0vDfhCYglNENEWod/nVOSlNZsATXKC73WYdvQrVY/ccUa3mE1MQsKThgJp
+	 cy+pgiw4fPgPh+eSjAZb8gY+Lx31YvMQ86IsRj0eZG4bs+ZCwo3+wHHg1yjikQYSWR
+	 MMnqBn0O7XEknCUwVJIvx1OiIieDOvkD6ARCbTc8tE14wRBxdmHdWtu9f0BKIBG0mb
+	 nIIfe7KS98iDJst2Rls7jvg0lKRrOraL/plfJsDrTMNoDk+At+AB5scGm/k2PoekuL
+	 yWYXbiomL4bOA==
 Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>, 
-	Eric Dumazet <edumazet@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-parisc@vger.kernel.org
-Subject: Re: [PATCH net] net: tulip: fix NULL deref on early open during probe
-Message-ID: <20261214-organic-amorphous-echidna-9f1aac@quoll>
-References: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+Cc: sukhdeeps@marvell.com, netdev@vger.kernel.org, pabeni@redhat.com, 
+	davem@davemloft.net, richardcochran@gmail.com, andrew+netdev@lunn.ch, kuba@kernel.org, 
+	edumazet@kernel.org
+Subject: Re: [PATCH net] net: atlantic: initialize poll_sync before
+ registering PTP clock
+Message-ID: <20261214-quick-avocet-from-arcadia-2d209c@quoll>
+References: <20261212073457.3132142-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,94 +60,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212073457.3132142-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:41:41 +0800, Yuanfu Xie wrote:
-> tulip_init_one() registers the net device before it has stored itself in
-> the PCI device, and before it has selected the link-change handler:
+On Sat, 12 Dec 2026 15:34:56 +0800, Yuanfu Xie wrote:
+> aq_ptp_init() publishes /dev/ptpN with ptp_clock_register() and only
+> afterwards runs INIT_DELAYED_WORK() on aq_ptp->poll_sync.  aq_ptp is
+> kzalloc'ed, so in between the two calls poll_sync is an all-zero
+> delayed_work, and nothing serializes the two steps against the PTP
+> chardev: ptp_clock_register() returns only after cdev_device_add() has
+> made the device node usable, and the EXTTS enable path takes only the
+> per-clock pincfg_mux.
 > 
-> 	i = register_netdev(dev);		/* :1693 */
-> 	if (i)
-> 		return i;
+> An ioctl(PTP_EXTTS_REQUEST) issued in that window reaches
+> aq_ptp_extts_pin_configure(), which calls cancel_delayed_work_sync()
+> and schedule_delayed_work() on the zeroed work.  That trips the
+> unconditional WARN_ON_ONCE() checks in __queue_delayed_work()
+> (timer->function != delayed_work_timer_fn, !list_empty(&work->entry))
+> and the WARN_ON(!work->func) in __flush_work(), plus, with
+> CONFIG_DEBUG_OBJECTS_TIMERS=y, an ODEBUG assert_init warning on the
+> uninitialized timer.  On kernels without debugobjects the queued timer
+> is silently dropped by __mod_timer() (by inspection) because
+> timer->function is NULL, so each ioctl in the window leaves a WARN with
+> a stack trace from the driver's own ->enable callback:
 > 
-> 	pci_set_drvdata(pdev, dev);		/* :1697 */
-> 	...
-> 		tp->link_change = ...;		/* :1710-1715 */
+>   ODEBUG: assert_init not available (active state 0) object: ...
+>   WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, CPU#1: repro/103
+>   Call Trace:
+>    <TASK>
+>    debug_object_assert_init+0x1c2/0x250
+>    __timer_delete+0x6d/0x130
+>    try_to_grab_pending+0x48/0x3f0
+>    cancel_delayed_work_sync+0x19/0xa0
+>    aq_ptp_gpio_feature_enable+0x46b/0x4e0 [atlantic]
+>    </TASK>
 > 
-> register_netdev() takes RTNL, calls register_netdevice(), which adds the
-> device to dev_base_head (net/core/dev.c:11789), and drops RTNL again
-> before returning (dev.c:11883).  The probe path itself holds no RTNL, so
-> from the moment register_netdev() returns the device is visible to user
-> space while the two lines above have not run yet.  Bringing it up needs
-> CAP_NET_ADMIN; the probe itself runs when the module is loaded or the
-> device is bound.
+>   WARNING: kernel/workqueue.c:4409 at __flush_work+0x6be/0x6e0, CPU#1: repro/103
+>   Call Trace:
+>    <TASK>
+>    cancel_delayed_work_sync+0x81/0xa0
+>    aq_ptp_gpio_feature_enable+0x46b/0x4e0 [atlantic]
+>    </TASK>
 > 
-> Opening it goes through SIOCSIFFLAGS -> devinet_ioctl()
-> (net/ipv4/devinet.c:1199 in the v7.3 test kernel) -> dev_change_flags()
-> -> netif_change_flags() -> __dev_change_flags() -> __dev_open() ->
-> ndo_open, which is tulip_open().  tulip_open() calls tulip_up()
-> (tulip_core.c:514) without any state check, and tulip_up() calls
+>   WARNING: kernel/workqueue.c:2606 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: repro/103
+>   Call Trace:
+>    <TASK>
+>    queue_delayed_work_on+0x80/0x90
+>    aq_ptp_gpio_feature_enable+0x4a4/0x4e0 [atlantic]
+>    ptp_ioctl+0x8a7/0xef0
+>    </TASK>
 > 
-> 	tulip_set_wolopts(tp->pdev, 0);		/* :300 */
+>   WARNING: kernel/workqueue.c:2608 at __queue_delayed_work+0x1cf/0x1f0, CPU#1: repro/103
 > 
-> unconditionally.  tulip_set_wolopts() starts with
-> dev = pci_get_drvdata(pdev) (:1776), which returns NULL in this window,
-> so netdev_priv(dev) evaluates to NULL + offsetof(struct net_device, priv)
-> and the following read of tp->flags (:1780) dereferences the resulting
-> address.  The thread that opened the interface faults and is killed by
-> the Oops:
+> Move INIT_DELAYED_WORK() to before ptp_clock_register() so the work is
+> fully initialized before the clock device is usable.  The sync1588 work
+> can also run before aq_ptp->ptp_clock is assigned, and after
+> aq_ptp_unregister() has cleared it (which the old order already
+> allowed), so guard the ptp_clock_event() call in aq_ptp_check_sync1588()
+> with a NULL check; the event is dropped instead of dereferencing a NULL
+> clock.
 > 
->  BUG: KASAN: user-memory-access in tulip_set_wolopts+0x2d/0xb0 [tulip]
->  Read of size 4 at addr 00000000000018b8 by task busybox/209
->  Call Trace:
->   <TASK>
->   tulip_set_wolopts+0x2d/0xb0 [tulip]
->   tulip_up+0x106/0x1040 [tulip]
->   tulip_open+0x489/0x4f0 [tulip]
->   __dev_open+0x231/0x460
->   __dev_change_flags+0x2e9/0x390
->   netif_change_flags+0x5e/0xc0
->   dev_change_flags+0x64/0x110
->   devinet_ioctl+0x959/0xbe0
->   __x64_sys_ioctl+0xc6/0x110
->   </TASK>
->  BUG: unable to handle page fault for address: 00000000000018ba
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> Found by static analysis of the PTP setup ordering in this driver.
 > 
-> 0x18b8 is offsetof(struct net_device, priv) (0xdc0 in this build) plus
-> offsetof(struct tulip_private, flags) (0xaf8); 0x18ba is the third byte
-> of that int, which is what the generated testb reads.
-> 
-> Store the driver data and pick the link-change handler before
-> register_netdev() instead, so everything the open path touches is in
-> place before the device becomes visible.  Both depend only on pdev, dev,
-> tp->chip_id and tp->flags, all of which are set earlier in the probe.
-> The failure path keeps its behaviour: pci_set_drvdata() cannot fail, the
-> link-change selection is a plain assignment, and a failing
-> register_netdev() still returns before the device is usable.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Fixes: db6f30078dcb ("tulip: implement wake-on-lan support")
-> Cc: stable@vger.kernel.org
+> Fixes: 9c477032f7d0 ("net: aquantia: add support for PIN funcs")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/dec/tulip/tulip_core.c | 18 +++++++++---------
->  1 file changed, 9 insertions(+), 9 deletions(-)
+>  drivers/net/ethernet/aquantia/atlantic/aq_ptp.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, on the
-> guest's tulip PCI device (QEMU -device tulip, 1011:0019), with the
-> tulip module built out of tree from unmodified v7.3 sources.  The window
-> is a few instructions wide there; a kretprobe held register_netdev() for
-> 3 s so that a second CPU could open eth0 inside it, which gave the
-> report above in four complete runs out of five (the remaining run was
-> cut short after the Oops).  With this patch applied the same setup gave
-> no report in 2/2 runs and the interface came up.  The diff is clean
-> under checkpatch --strict, and tulip_init_one() is unchanged on master
-> b3b75d4f18c4, where this patch applies.
-> 
-> A reproducer is available privately on request.
+> Tested on a forensic kernel (Linux 7.3.0, x86_64, KASAN + LOCKDEP +
+> CONFIG_DEBUG_OBJECTS_TIMERS=y) with an emulated PCI device bound to the
+> unmodified atlantic module.  The registration window was widened to 3 s
+> with an out-of-tree kprobe module to make the race deterministic; the
+> natural window width was not measured.  With the unpatched module, an
+> ioctl(PTP_EXTTS_REQUEST) issued inside the window produced the warnings
+> above in 3/3 runs; the workqueue WARNs are unconditional and do not need
+> the debug options.  In a separate run with this patch applied,
+> aq_ptp_init() completed, the same in-window ioctl returned 0, and no
+> workqueue or ODEBUG warning appeared.  No request was sent after
+> initialization completed, so normal PTP operation after probe was not
+> exercised.  On master only git am and checkpatch were run.
+> A reproducer package is available on request.
 > 
 
 You sent multiple independent patches, to multiple independent
