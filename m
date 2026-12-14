@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797225924;
-	b=OtrHMkn9whMwozFxNsFfYVAyWudyX3cWhpk8SeO7X1c02JRY+Eas2KnRbVkZ9CD1/Nf5
-	 WJ7AFtnta+guyZB353Gi4hAtYM+QY31OYwyZNrpppy7JKO023uHoqpBt3aKG0E7inebLR
-	 HVceGqfw4Ntc21gUk5S7ieSIIv9EyQPIL5myyUyIdhW7pdcW43W7i2rqSK2h1CjEDJPA1
-	 iXZ0w02M4Pn1FGDD4m6EBeMrHzUj9tpbOU4L3IhiRCzbm4+cRpy+KiLPnP/AUwSjhBruk
-	 lId6bgEpc4wG7ksTA+Je6grpC8Dj9zprjH5lxpSEL02jsczIhnyZgwiCPSMdhrUU0lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225924;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797226084;
+	b=zZBeToEgSuI2LI14LC6R1FmR3Ocg9B00gnAnGQqLAFrtKcbs7ImRINb51gOwIzonao/Y
+	 5lzHqIf6pV/LGGRoi1C5ZprOf1p3b1DLTguxD+DGpyD4zx653E0/pcWpnI9Rjtm46bEp8
+	 mUfcKKdgYkaSwHhgFT08frLKAj5dECjJepAjDe2oVbE+ZfCMySAvg6uqiYtjOOpfWG3AL
+	 j+gtd3+N/VpqV76Pi3MeUluOyWCoO2PyMLITPJG/McVcUz+DrmuZ3nDLLZaix9Qn2bASm
+	 k6kFCYnFp5q//t60SXDi55J4kan6bnXQ/1KLXY7vVVuXRN+25LPqeNMbnWcQ0DZK3LQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797226084;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=IPzkwJ7RqciB3V7T7L+9EsUzEX7oPvCwoQRLks8SZ/c=;
-	b=JZFYia89crwwWVi7Wqvv5BfGR0Z94CjRtdvv9aVAqdruLlooTbEF40N1LlCtG43vmYJ0
-	 qcw6LjXFUC/GUY1YvDQWfyhEao4Ns9F9TeEw6H/TksGZ3eEwkcS4fgvonNS8A3loAyipH
-	 qLZYziAkPMmr/DzgxtNgVFvNurPLdxPi5x5CSU3UrfybhYmp82N9cpGj1yrP+Q0o/nNLX
-	 RISYGuvu5JXvUUUzVaqZ/vneXteIr8sGnQPpDJG8lLhQCrcNsWETgvUOejjhW1FAVze9i
-	 6eTo2K6rNn56/d4uy4kWdhutoWs8tyw9J4adap0fFMsZP3dP8rwiDy7Ieg7xCw+Gk9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
+	b=TNxaNwJ5a+JX1YcB/q7QwnKbmDonoBOttGYcpD4DjV2oJ0bTz1iYwTFz9fS0LWPpGGFs
+	 ruj0Aft43v6WfU6NkvWpaCCxLy/Xh2kWdXZHVz+dLlU7b56nD6/WWJ6+j446yA+AnhVM8
+	 9JGHAFAM1Y2zpnMRzQSLPyP3oXUPjTSkKWBgjFreEeP7mWvsxs/alP/eF+rtTRwk3VH88
+	 Ll9Fjg//nGjKczI0j9YZKcc/7w1DLHPeI5pQKDnk+Mn5DBltN0YBod1+9J5/uVKFeYJ/n
+	 BvGUHInT5+A+wtj02HVuDX5NuFShcIMJDVU+w5UYNvNTBOpuLEdk9ZcuO9W+yN0xTxg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k/O/53wU";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cozIflZM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D2C606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:25:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D2C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FD4606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:28:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58FD4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/O/53wU
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5058906c88.1
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:25:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cozIflZM
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ffcf1681so3617780c88.1
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:28:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797226083; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QNjfccIThQvc07XqPQbutoWyf5FbMQpd3kyUP1q0xgpxFWLoamApuXdfGpItwsU4Bj
+         mrzZeoeQ7HGXMt7J/SDg05L7aPg7+qV4vIIbYorFNOxUYT803yVodZ2g0lr5i+ue54RI
+         J0vhFyCbqIUp84bZQfruN4ghFxtAxHUUU178MtDWxb/lg7BkyrnJBEy5/vR/uJVCXyDm
+         0zr2FLzCqUB0GFhC3kB1JHXJoy2FpoY1xpA42XYt3GfJx0Q4EPyTMrmXCyR6tYOaAf2A
+         2+0EIsZMaCNlrWhRzHvIxS7QJXB4UwYdjcx+DiNdGxaLIVmhXWVB5ajQy0htsV17rZo7
+         9xUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
+        fh=SG3rzaV2uBA0YhZnmxpnb9l6pqjhjsT43QL806qQOQ0=;
+        b=be5osVlBTh8gRDjYbC+NUepga5Y5mNZlqW4xmawJbI5wjjCqgRa3jEjsqpv9+Cn2D1
+         fmn33J7PZfWt5Ia6wgKPWbKwM9QIAUFv3NvbYiM3hLWo6l4EBjLxA9uedIXbVG1ek4vS
+         GhiJ8A/skxCxZqv1FcNA40JLjalgsuol9IXDVqIRyqKFB4LRhJh7JzL1hkWKwvPns4Gy
+         X6+7pvmZelqbBaoGubPKBXIXCr0eVSslsF6ptHNd1kMYiBHTXFE3B7cpXyd5qvwvK/lP
+         FcRR5bDJJ2UOn0bVm5KtT6dR+EqCSyYtEggzQrtF5dy2OM7Iw3nEDlMuNDNKmpE2GpA3
+         a7SQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797225923; x=1797830723; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IPzkwJ7RqciB3V7T7L+9EsUzEX7oPvCwoQRLks8SZ/c=;
-        b=k/O/53wUjQBqVqf2TYRbZ0/xC6RjBVAu/wO6Lp0/KtZIz7LdBZhe93xAjQ9THhA/Ue
-         o+5ohxA2DXnsR+uj+moBnACw109ln6VuJmbxHiz/kwmYdAMGhrzmLeHVGLnq++OuV4AR
-         qpeUTvYIa5op0Il61ym21GM/rmASwTqJT/5VOkgnIRCCMFZU5ASarUiZq65BvRrcJvqy
-         tqOb1bTLQpeTP32iGr6mwTeRov0lZW2Lv+u4y3Sgu6XNTWeICQDmPces12P2G/higi+h
-         93dVU2VnJgkm6affzImAlaqIjMZHf4QEqttY/n2Bo8EfrsECHCOl/y2hGPsCEPYr/snc
-         LY7Q==
+        d=gmail.com; s=20260707; t=1797226083; x=1797830883; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
+        b=cozIflZMOAWttKPzjzkC/mrQaI/KgAnjg6H7tp0Pfp504o5D+IlfvtRmpCxoOactod
+         c88yePDym4lFIZT2+thk0XalWD+V99LmKTnWrlc0DSt9mAnBixmSp7U9oci8bPeg2oNe
+         fg1oLSNgOlSCYjwZ8/CQP2r8+WT05nkXsLIpjBstj75JkkVH+6+b++S7QReWvIYXYdTB
+         sS9ZkKJDTHpbTzvsxYa0B7qYuGFt+LRw7vgA5TrtRC5JrJI6lVjf2KvHGadVQiAZnUWz
+         JSn/UfSNthvyn5o06WhEdUE9ZgKpBwdnwVcPkLnZl9hxrBxEp+IzoVvQGBjbdhyjbNRB
+         LPNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797225923; x=1797830723;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IPzkwJ7RqciB3V7T7L+9EsUzEX7oPvCwoQRLks8SZ/c=;
-        b=F0wzVJSkMeEHEU1Q8bOdOgcrOI3+B5nkfh3exN4i3Hrs8vPgHmiHuPUuY6cxJNe6sH
-         EMQmN2wsb5isceS9dYFN/MII2Wh44Cmq+/e7lm1XRMTIozrV7F8eNGF6LAJeIR7GrUNd
-         Kl2qbeXW6Q1U5bdjWkMjtALVPSmFwp84amxFyr0d/fmSsVwAl3qtqGwcGWBOS7MZxKpf
-         p7UdO7+R+BA25vUqZBn0HR5C3ep1O0E9iZXOZs3QRP700HzXjtEHNgbVLr57XTykTHdE
-         AgZxplDMJF2zS/fdQzhFWEUVVUndE6KYvWLJCoFYhCfuU90b7TIrBYZvNRPK/O+dFS3m
-         R3Tg==
-X-Gm-Message-State: APuU4Z8JVRjEDOLfc1TetwzUrEbSKsdxBn0boDqlQLOKndOBAB/dPqK/
-	nM9jAcqixxTmLZs7FVAeN0RIkWt+PpxOZlvbeGalVstlB2R4Vhl5LZ1j
-X-Gm-Gg: AZFdTZfKMo1ZreBY3MgeRTlLANv4WPgkHb73FqWQsCEDITBLRUdKgeMQKj3z43XTg8x
-	Mu/xpCsKD9T6dLuqny+ZtP5Ovouo7TB8q84jIapTx7dTdgOngof/2S5CB5b8TKA11P77PLuN3+J
-	r2AZDi0qUrKmEayzsppSrBBR7g5vryGTSZdpNDeywN4hkC/31o75EIOLhQ71B8dqCnwfZ/KNLrF
-	Lt1NqXqPIN0dvkrv9QF25/EBOs5KKMYvgsNWGsnPY6ug+excCAMj4CVD2CVjdVMegwqj/baEC4h
-	SPv8GoAHWBUgowleHN9Yoa356dw76KF6IvCqzy77xE7F/yAuAm/tEmas0wVxXg9wO/7g2+3jOCk
-	YyFNR+d1sz24/tMZzP0ZbxFhoKRkthp/lHlofLOKhSUKuYf/LmsfAzxe4fenLkfE48xCYnF+VBU
-	1eyLDlE0Uzcm51aehFXbP4xpk83NRC28VPOcA/G95M5k1k4YfK9K22FkgJyh7HVvoywpA4ScYZw
-	UUlHF5O52J+MbD9/p1lmeOKKhVCd20tkkomYsJ7urkc+MmDTUtXEayHMd+t77nRHHOV0kr6pBtP
-	Gt8C1Z4fJXJrsC6eBQyeEmUQfd61SV9ErPOY6JlRBdDI1U6bSqg=
-X-Received: by 2002:a05:701b:4582:20b0:1b6:21ea:e5b4 with SMTP id a92af1059eb24-1b6252f0297mr3236642c88.40.1797225923273;
-        Sun, 13 Dec 2026 21:25:23 -0800 (PST)
-Received: from gmail.com ([2a03:2880:9ff:40::])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm2874360c88.12.2026.12.13.21.25.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:25:22 -0800 (PST)
-Date: Sun, 13 Dec 2026 21:25:10 -0800
-From: Narcisa Vasile <narcisav.kernel@gmail.com>
-To: David Yang <mmyangfl@gmail.com>
-Cc: netdev@vger.kernel.org, Vikas Gupta <vikas.gupta@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>,
-	Rajashekar Hudumula <rajashekar.hudumula@broadcom.com>,
-	Bhargava Marreddy <bhargava.marreddy@broadcom.com>,
-	Ajit Kumar Khaparde <ajit.khaparde@broadcom.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jason Xing <kerneljasonxing@gmail.com>
-Subject: Re: [PATCH net 1/2] bng_en: Linearize TX SKB if the fragments exceed
- the max
-Message-ID: <ax99trV7tZfYUJWB@gmail.com>
-References: <20261211080403.1140438-1-mmyangfl@gmail.com>
- <20261211080403.1140438-2-mmyangfl@gmail.com>
+        d=1e100.net; s=20260707; t=1797226083; x=1797830883;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
+        b=PVJl8Po3SCQcdYYwntGQ+eWF9BEjZyC7fdvCP64OX0upKV+bHMYNiSUJ/WXfU7rABo
+         gQRC+rBZTLE52lRhNb36zg9TB2kcd90t8SAiqOW4zSD1iJ+DyjHah7IbfPKOOBC6HRZu
+         iQNOXUSyNY9bZB6l44JdZ9Le0HQc3y2yDfQyGSzveVjxsLok+kl1/sO6SMMPfdbU9YGM
+         6neTYYbJMOPdYYjFnqwOyUYMfOlHBOZlsRqVi9F4pv0vOcnADC9fUwzjS4FYn4vJauec
+         P/2Fi8Lx8I3ow6ssHzXBdmfJYqUYKufaIbJWH19aa7fMV1r4KXwn2fj3R8en8YuxeDsY
+         6r+A==
+X-Gm-Message-State: APuU4Z9bd36bZtfqtwn9DNFQrGOCYwXp8rQBYc24FlXlXk796q9ccYkm
+	reJ72CEVI3dyoEY7QxOPNLkYEa+q0b9+f5ZetxKS+lEMlRFrVPfuCtR3szCzFjKIzgGdo1GFUOE
+	wKemnnilSruCspqvlMaxd8sGlIExdFr2ymlqVCQ4=
+X-Gm-Gg: AZFdTZeuDtklEYOce7E+i3Ue/lO+rnDjoXkcBjzzt2WeTExHy8+GSQGiBQi0dHHhRzG
+	rfTbiEsSZO8Vp5X7IjJawzOuCYzXwEbDL+7wB5emxcjy/TLEqomz8LSzWsamYzriBO6yZwdGWS3
+	oUBFp5WjVCGDBy2R8NtuaWppw5uaxIl2EWTRmNwDXeIQfhbohtMyz8CWz1cv1ZtHLHshRrIZVEq
+	9mW0JRu8rMwU1oqwz591oeAvC7GvWYaEvL1/SF0jqf88ar925kwnaESL4mZxxFlv+4WdnDpcyPP
+	y13WElphHrCgUwsJ3WH/JUMmB8p98oSl6FBiG/XHQvwk+P7LDlrcpGXPI5VCT3+rsqmvqf7jF58
+	CG52MofPA3FzyXvI1aefit1K/2VypCFvEM5yH77jG7dnv42XGqPaDud+SrvUbKMHDll3Em6O6nz
+	NNvEM7
+X-Received: by 2002:a05:7022:b1a2:20b0:1b6:2f81:a99f with SMTP id
+ a92af1059eb24-1b62f81b010mr2469320c88.12.1797226083262; Sun, 13 Dec 2026
+ 21:28:03 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 13 Dec 2026 23:28:02 -0600
+From: Uphold Justice <justiceupholdyqm@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,78 +103,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211080403.1140438-2-mmyangfl@gmail.com>
+Date: Sun, 13 Dec 2026 23:28:02 -0600
+X-Gm-Features: Aa3M54r2gzDEJVr0BZ7tNpX1wQ8OfBnPmIK3QSmHC44tx2-kdFKC-ptCnQSopMU
+Message-ID: <CA+TLk-6Gx0Wwty2qHvGSmtnmMFZhPev11PCHaqJLVA8rx3jWeg@mail.gmail.com>
+Subject: [PATCH net] cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
+To: netdev@vger.kernel.org
+Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 11, 2026 at 04:03:53PM +0800, David Yang wrote:
-> ndo_features_check is not called for every skb that reaches
-> ndo_start_xmit. Direct transmitters such as pktgen and netpoll call
-> ndo_start_xmit without passing through validate_xmit_skb(), and skbs
-> produced by software GSO segmentation are not checked again. A skb with
-> more than TX_MAX_FRAGS is silently truncated modulo 32, so the chip
-> consumes fewer descriptors than the driver recorded and the completion
-> accounting diverges.
-> 
-> Mirror commit b91e82129400 ("bnxt_en: Linearize TX SKB if the fragments
-> exceed the max"): If skb_shinfo(skb)->nr_frags exceeds what the chip can
-> support, linearize the SKB and warn once to let the user know. Drop the
-> SG check in ndo_features_check() as ndo_start_xmit covers everything.
-> 
-> Fixes: 4d6a60057c34 ("bng_en: Add RX support")
-> Signed-off-by: David Yang <mmyangfl@gmail.com>
-> ---
->  drivers/net/ethernet/broadcom/bnge/bnge_txrx.c | 13 +++++++++----
->  1 file changed, 9 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-> index 472b02cc43b3..a97039b5507d 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
-> @@ -1479,6 +1479,15 @@ netdev_tx_t bnge_start_xmit(struct sk_buff *skb, struct net_device *dev)
->  	txr = &bn->tx_ring[bn->tx_ring_map[i]];
->  	prod = txr->tx_prod;
->  
-> +#if (MAX_SKB_FRAGS > TX_MAX_FRAGS)
-> +	if (skb_shinfo(skb)->nr_frags > TX_MAX_FRAGS) {
-> +		netdev_warn_once(dev, "SKB has too many (%d) fragments, max supported is %d.  SKB will be linearized.\n",
-> +				 skb_shinfo(skb)->nr_frags, TX_MAX_FRAGS);
-> +		if (skb_linearize(skb))
-> +			goto tx_free;
-> +	}
-> +#endif
+get_rxnfc() collects ETHTOOL_GRXCLSRLALL locations until the
+caller-provided array is full.  rule_cnt is the array capacity on
+entry, not the number of filters installed in the device.
 
-Hi David, thanks for the patch!
-I noticed that bnge has the same 16-bit TX BD length problem that was fixed in
-bnxt in [1]. A buffer larger than 64KB can't fit in a single BD,
-and bnge can get such skbs once BIG TCP is enabled, because it sets
-tso_max_size to GSO_MAX_SIZE.
+A caller that asks for more locations than the port has filters can
+keep the loop running with RTNL held: cxgb4_ntuple_get_filter()
+returns -ERANGE past the filter table, and the loop ignores the error
+while the index wraps around.  The command is available to unprivileged
+users, so this is a local denial of service on cxgb4 ports.
 
-The skb_linearize() added here can produce a head larger than 64KB from
-a big GSO skb. That's a pre-existing issue though, since the
-NETIF_F_SG check in ndo_features_check() made the core do the same
-linearize before this patch. Up to you whether you want to fix this.
-I thought I'd mention it since this patch touches that area of code.
+Walk the filter table once, bounded by nentries, and stop when the
+caller's buffer is full.  Return the number of locations found, and
+do not dereference a filter table that failed to initialize.
 
-Maybe a small partial fix could be to also clear NETIF_F_GSO_MASK
-for these skbs in ndo_features_check(), as bnxt does, so the stack segments
-them instead of linearizing them. However, an skb frag that is 64KB or larger
-on its own would still need the BD splitting from [1].
+Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
 
-[1] https://lore.kernel.org/netdev/20261208054141.95947-1-narcisav.kernel@gmail.com
+---
+Compile-tested cxgb4_ethtool.o with GCC 11.4 on a v5.15 source tree.
+The patch applies cleanly to net 3caa9b7e43fc and net-next
+a53bed0517b2 as of 2026-12-14.  No cxgb4 hardware is available here,
+so the hang was verified by code inspection only; hardware validation
+is pending.
 
-> +
->  	free_size = bnge_tx_avail(bn, txr);
->  	if (unlikely(free_size < skb_shinfo(skb)->nr_frags + 2)) {
->  		/* We must have raced with NAPI cleanup */
-> @@ -1651,10 +1660,6 @@ netdev_features_t bnge_features_check(struct sk_buff *skb,
->  	u32 len;
->  
->  	features = vlan_features_check(skb, features);
-> -#if (MAX_SKB_FRAGS > TX_MAX_FRAGS)
-> -	if (skb_shinfo(skb)->nr_frags > TX_MAX_FRAGS)
-> -		features &= ~NETIF_F_SG;
-> -#endif
->  
->  	if (skb_is_gso(skb))
->  		len = bnge_get_gso_hdr_len(skb) + skb_shinfo(skb)->gso_size;
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -1801,19 +1801,24 @@
+
+ 	switch (info->cmd) {
+ 	case ETHTOOL_GRXCLSRLCNT:
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->rule_cnt =
+ 		       adap->ethtool_filters->port[pi->port_id].in_use;
+ 		return 0;
+ 	case ETHTOOL_GRXCLSRULE:
+ 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
+ 	case ETHTOOL_GRXCLSRLALL:
++		if (!adap->ethtool_filters)
++			return -EOPNOTSUPP;
+ 		info->data = adap->ethtool_filters->nentries;
+-		while (count < info->rule_cnt) {
++		for (index = 0; index < adap->ethtool_filters->nentries &&
++		     count < info->rule_cnt; index++) {
+ 			ret = cxgb4_ntuple_get_filter(dev, info, index);
+ 			if (!ret)
+ 				rules[count++] = index;
+-			index++;
+ 		}
++		info->rule_cnt = count;
+ 		return 0;
+ 	}
