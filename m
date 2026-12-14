@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267188;
-	b=PVp4tzO892HO6YbHGuSBe2cfIj+6bR+COoeEK3ZGsTxEosY8l43h7IlHoXHjl960ZMyR
-	 I6Ks//lSN12yQuAmhU9MlTZ4DQq3g0wG2l0g67WVnb0vUNQsX/4WC6Kav+HlJJBHkBcBp
-	 Ob3NBKsb/UYW0PhZUC6FGMSUbBiKcBp1+bRf9wMFbGiHMhmdoFijJK+pDIo0lVcQy4ZId
-	 5u7JRVLmm6qmigB08q1TYO13/o/66mpU5D2jjw+ynHMBZFCExES7stkTNYlb2BMTUJpYA
-	 rzBvzPAAzfGpNT1pR9HFE5X7xX3+gHP7gkF2DDQ12305Hx1d/wK5hq1Q29sVcYPu8Zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267188;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aLUy3Z/dLe+Sq7b2hpolaTAjbFV2KWaDJLFSr/RMh3I=;
-	b=WgUW/G3Dg3sralNr8um4U1jjJ1PilHsUhlbKgccw8atF0jiDmvFUd5NLBQQ/K1Cv8Lf9
-	 Plrdua6CqCV6dqFPdM++GQgFjLNWG+8BMmVYZ4XEZCDBJCRWNt/0x+M3kAyzB9pq6F0WJ
-	 erWScSzmkiUSUB0bRVefG81WUKbUY7NqBfwR9mBNxW8bu2w9x4kjEsIpyb4VObPPHEZnI
-	 udvDm8TJBH//xtxouVEFI5oUnA2i3kXZqOUvWNBXPLk1dvDUopRI9Mc8Iu4E1RHPETdmP
-	 noSdXlvI2zCgUmToGfiqJCYl1b3j62h7ywsLayUAqbkp781pDo47fRyvRYnTVp8BWtg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=J385JG2y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.32
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010032.outbound.protection.outlook.com [52.101.84.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797267190;
+	b=x4o6WN1cdU7i6vRriUeAumEYiAFh4kFeSd/sP4QpCD2bdieH7QSGV798zh+KbvgTMX3a
+	 seeBTVJAmnTlJwWoUFFQIoKgRwAvBbrr+LgWgCvzbzUt74tOrUCDSh3CzU7GDYgyJRpOs
+	 YIbm+O79vOHn2muMEAf5RExJTKnNpaZFNZd//ea2ioYNvbj900VU5Cxx+t/cz58eDkjn1
+	 XZ57uZXah7ZTgRTg3v1zqtE1NzPbFw14hVWIQm+pOB/tro8I6iDDH7vuU/bV6Xw1aanBc
+	 7qksfuwt90KJebKuEEAwWYSunw9TXEVwfocwOwKoHgtcfPxwmQ4VAfxwD5G1+dgCerg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267190;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mruMKIUupt8nBBTvqKOJmJIOk1w19f/l8dDrVmsUI8A=;
+	b=Nnx9BQRh6PFKCGH0vAUqcvf+I0wEIPiCdYkWEtED/DDpoHNGEzNwSnEZ97e4W+Rsm+S3
+	 TU9qpbyMnrdYLAbuE5Nanj7YvkeyLVbjhTvnwguDjtw3rhl6mqrnKhb9qIhLZXPg6x9KM
+	 igNcu4E0lOfTVMfD75wxnUPhFsfJ34IJn2V4xYbW11DCEobgI4pufynlc6r+l408b1WZm
+	 qT+toH8P3mZu1o9g/2v+z4cAnIJzHp4ejJRPjEFduB66H9jfm2tkhixEqMrWMWft+XswN
+	 lTK4VBabTH/GGb6bp5tZa/Yt8WRJwHPwddKtV0M0ZT52uZKSLUFZHtRS9CsCTab/4ww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VH842iJd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4AE606A32D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 16:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4AE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A4F606A31D;
+	Mon, 14 Dec 2026 16:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=J385JG2y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=G7DXWWetfujHrFMHlXmWvTiCvwH9Ps2W51B/dNgf7GPJ/sPxLGtJPUmPDRQGC58Vbvp7qtPC2/ecsvxOkyQ1gVu9152Gf0GVrm7dydmgt9XesnkNjmpKBncscnfz6T7sJ4mLl3bHgdAYG1t77K8oPb656heSl1W51KjihIP/GQXP1r4P/yn6TTrBR6ESFhNM4MkUWpSE+ZgrYER7NOeuWzRbcQ2m+7VIFZu02V7R1g3y5tnzEK60a9zzvd18W5SG/q7yvKmm+upBVwkBK1p240dO9ZNtzRT3ZAKTBxSGS4peM3XDVQ/FWJgRRaN2h+2b9MnlSqRUcZw8T27msQs4ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aLUy3Z/dLe+Sq7b2hpolaTAjbFV2KWaDJLFSr/RMh3I=;
- b=FW9S0+httREWgEziN/DeKeJiP6r20KqbiJ2NCWdR+8E/r+OY2xoBBzoFtPEf6HKxpzsKOQGLdMmQZVwLUFw14hU5V626zFmkhFwiW42yGmXqyO4vgoNydL0y8asL3L2kqKY4MBFGUjW4jtlM+jN6pn8eFVVGN+JajvSloe6SXPC2piOXwqxhkgDY+yZum1mPGw8+DOGZeKAjzl04nQQeiTsFirRINAHzo1KLGdFDh5vEB3a0fZHAkqWeX4EKYMykQlwhoHN0AqLqVyvTVk5+EzI6OZezpt55zuNSruKuULOP+oGRsgPpODp3hQO2UqONnlB+Api6RN7Rgeu0VUveWg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aLUy3Z/dLe+Sq7b2hpolaTAjbFV2KWaDJLFSr/RMh3I=;
- b=J385JG2ymhfXhSgM4feaTBKL8ZZrmznBOwBgnpmXSTsrooBIFQxq1WPhE/o3cG+9EaU3pxtRmEMfjKUcAAlbJsiQltYyjmxmxuDxgJwDhCjPyU5xbI+5tTD97OZhxjG1xVrrKn2aSiUPxAtU5HZ4dcT5jI0/sz8m8IRBxjU01Kog8jp332OhVKNdBln6jDhiNPAFwUqMPlR0Drd/2XwGHY34e6dAvty4AHlA6vJipdT784xUbkLlkpSXccCH/R3sh2hSnZgw7M1Fm/DZ8EKowcfwF9clZFIAD5o+Rdeg8qC5ue15bnB03TaXY4UcovyPcz2f8y21rRldVese4RJmfw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17) by GV1PR04MB9135.eurprd04.prod.outlook.com with HTTP
- via P2P; Mon, 14 Dec 2026 16:53:05 +0000
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8]) by MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 16:53:05 +0000
-From: Ioana Ciornei <ioana.ciornei@nxp.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	davem@davemloft.net,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Cc: chleroy@kernel.org,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH net 3/3] dpaa2-eth: increase the timeouts for QBMan software portal commands
-Date: Mon, 14 Dec 2026 18:52:46 +0200
-Message-Id: <20261214165246.4117056-4-ioana.ciornei@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214165246.4117056-1-ioana.ciornei@nxp.com>
-References: <20261214165246.4117056-1-ioana.ciornei@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VH842iJd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7D981F01568;
+	Mon, 14 Dec 2026 16:53:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267190;
+	bh=mruMKIUupt8nBBTvqKOJmJIOk1w19f/l8dDrVmsUI8A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VH842iJdSDWBKZW5ILN1SrZg0yOzMX2fKAvjK1ci6WiEYWAwNNFpi0v4ME7RQSZl8
+	 xqdbCbxUDpmZrsfhsClR5vC86m1OGlTGF70aVmnTZ37XDEgmXBmCRRTM2WGUTxdFpd
+	 noAxfLTxKVa2Bygc/THLBk3INFpsuemBERQG27/+KL6bCv64YyN3Oce3zIsbkjFfvT
+	 rtZKsnFi+wVjZ6Z+RlolCrW3+9Tp9F8ESZTP9UXar/qH/xnEIaBtS53rhtyv90d2VS
+	 icnUjAYfWoyJA7WRo90IRTkx7ecb2Xc4V2pnv6L11kR5sQDHsC+wZCdl5rLzD3iaCL
+	 tR1gCL8NAGVbw==
+Subject: Re: [PATCH net-next v2] net: phy: micrel: Unregister the shared PHC
+ on last port removal
+From: netdev-bot+sashiko@kernel.org
+To: liguangshuo@mail.sdu.edu.cn
+Cc: andrew@lunn.ch, netdev@vger.kernel.org, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
+ Divya.Koppera@microchip.com, linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:53:09 +0000
+Message-ID: <179726718943.3136.1127859139001539618@kernel.org>
+In-Reply-To: <20261210130948.212574-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210130948.212574-1-liguangshuo@mail.sdu.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AM9P193CA0006.EURP193.PROD.OUTLOOK.COM
- (2603:10a6:20b:21e::11) To MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,122 +64,270 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB019273:EE_|GV1PR04MB9135:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3677b58a-d39d-4c3f-a6d8-dcdfa561918a
-request-id: 16041106-98b6-4374-58e4-08df5a02b933
-X-MS-Office365-Filtering-Correlation-Id: 16041106-98b6-4374-58e4-08df5a02b933
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|56012099006|11063799006|261009223027099003|6133799003|3023799007|18002099003|22082099003|261022075727099003|261022105027099003|261022113327099003|261028144727099003|261102123227099003|261021123027099003|261026130827099003|261026121527099003|261021130227099003|261021135927099003|261022115727099003|261021121427099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	kHJoPNP8BIhXAso33WCKV9rPRd7GZgLrajlZWmYiXYrHFAcN5/+RQ0aXWtBTKfakFAhYeRpU/JeJfluAxfv/lWkFHrzSJ5Q/LPAu0CHjXwJDIkXMFwAVH4a3gyWiAn7dz6bjtw2H82WqTQdNyruvLGEfZmO2qirhkcpNYJj1TjkOSiYvkcBTYGS8NGjhY7fX1Z1WwmqKDJItVFkeO1goM20pT8l/RlSfSAFiC7jkajZtBSu5lay3o4P1V4GOoP8nUe69YmKHMDmcK8QCKGXpcI9JuefhavsdsiFQuT0YIEiL7GFkJpSeqFt0dDN2G9U2gkucnd7axMH8G6m4/UCArjx2igA2Ku0qk9rqHL3XmljG8oktrod1pTPciEscoIel7ZcQ5eCzB1mwA+YGzpOLzIw0dMFAwF9xkvKDQWbY5LZn6KXl4LpaAMf19Dvq3ieLZucejFN2/4uPF+0BfZavqVsyd17zyXg9IpMw4KbRXPwLcDsD5mtbRH84DV+nZw+2UNX2m0IytubOus9hlbbWOQhi0krQltdAm0Jjk5EKFwTTZss4a/2AmZYc3pn9ziNY+5YSpKsd8AdMRspJWO3Pl5upyLeFqaLv1TqkNkWOh73IHjRbBxJQuiQBXY7VQ6pt4cPLNDbJ0njm+99feajBrgYJcz4FV+jlKbmBTPKnM84=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261022113327099003)(261028144727099003)(261102123227099003)(261021123027099003)(261026130827099003)(261026121527099003)(261021130227099003)(261021135927099003)(261022115727099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?iZJLT5XN3m5+miKYattDUprZcxPr0KsioTIj006hGmhZjXPssy2fq38bVhAa?=
- =?us-ascii?Q?3zVZoNtmIqZRBP9qBcoB1Ac/P7KF0rhV0+r9mimdjk08XZxvZik3UKoQI10Q?=
- =?us-ascii?Q?+9Sg6RCg3rYiqHRp5KACKP+3Y0vZH/7aYBTQFrwCJrlgGYaDVeGJrIOEpY1s?=
- =?us-ascii?Q?5RmztVIMiijYh9KFCTVokTLeqU2ASyyYgcVmphUlgfwtj/w6u2JMwDYciAZV?=
- =?us-ascii?Q?sRhnSWsiSwjtB+dUE2pPbgvvkMVVdRiCpPAMtrU+zMzACHGd+3mnKeNs88R0?=
- =?us-ascii?Q?fBLXDjq+ObLfWE9Ot92QZgVoAk6h0viA9Dmvkn7MmH+gOU+gYaJzEPlBRuAD?=
- =?us-ascii?Q?x0xb1gtuoZqEZjV3QqthBdq7BVGU0KcpojZRB/Tikyl6M2bGXaAOjRZDH5y0?=
- =?us-ascii?Q?mX//X2rQD3Q3MSUTjtFxnRRqlKbnqM3TNIyjEbX1P9fegkGMU+0HiP4RJbNI?=
- =?us-ascii?Q?kkmxdPvWaAqJCUePYyjxxfgLLxi/+MTrez3MKES4EnwB5fg/rtdqxr+wtatD?=
- =?us-ascii?Q?kO80aLvKKP6A98GNdSU1fwL1uqZ3lXAGTrIJeTOne6nXdxDZpzpJKlb3OHJq?=
- =?us-ascii?Q?+V8v7uOZsnP+ZbE3wG2onvMqqPki6INoJCkjQ8amW3QclxSpX+rcvxHUuMuO?=
- =?us-ascii?Q?RrGyfM530fPvXOh6JjpVxeflPKX3gUZ9AgS+hmHtwcNlBgt9/RwylkjtnjsQ?=
- =?us-ascii?Q?34vSZFHcBSvR49FETGtvC16EVz0Yj4uISKHEAYG0X8qo1YrONBxeN2nDqHFs?=
- =?us-ascii?Q?G2deza9wfgjY1cQEA9s+nP1E2z5Q/VOWuUNM0f01QkCk2Gj65HDEc9JmfV5V?=
- =?us-ascii?Q?BOl/u/0h44rfocphXwd+8u2IJJyiji5FuPC7E2NNg83juaHygRCZTmHYEKhS?=
- =?us-ascii?Q?BnZSPyLif7Lb+nudB+3uF2MK9dEJwRUIq/Q47oVcAXO7heOPQTAVadqWf5hO?=
- =?us-ascii?Q?jxY1h5ar4Xkm9T4Mpbl4lK8inH0gqjSeVpiWIvTqbdgQU87YUG8JxENFR/Sk?=
- =?us-ascii?Q?Y+g+2lBcFVNSVjt/7qu9p7mtr36jkyn5Nn053okjMnLxLQYvR/b+qziKRHoc?=
- =?us-ascii?Q?qOrMjNjSE8iG/r2lxvP7/MAVbIAdGHISBAp/uN3LWcVpiP0g0JcAtmPN+Qri?=
- =?us-ascii?Q?p9MYJFD/8n18zvCKergyRuIXDqoTzJYTJV5UDLLdZhnp0tqGoA09YMPmrmu+?=
- =?us-ascii?Q?ZpfT0zygYO2fqNeHqU47QyTE3qcTto7kUMAYPO1vGLWtpWC4NO76U4O7x6y9?=
- =?us-ascii?Q?49aewNKJQFAMuZPZ4z4lU2/u4I8C/G5zQ6R7hqlYkYALNLggODbDlepw82EA?=
- =?us-ascii?Q?wvT7gRoxnBMuvflJ9YtStKfxWdEHLxUI34O6lUqpq93cbQxe7QxPpGu4EGAt?=
- =?us-ascii?Q?s/KOZ+wVuXFk+E5FjlI/udN9hEDbfmBj9AzhoAJJuloqlbzxv/w/rvTyvxez?=
- =?us-ascii?Q?Qf2DxcrKzPKvPsOcf7psr/d8VQubrnIHOPewEYew3qMOh14qDz0JzU0cB6nO?=
- =?us-ascii?Q?4Uw6lJtzIQBAi5pYsv82dKCBacRAM97GxaPyBBlLf+NKnvKG7/UcKI+EYQP9?=
- =?us-ascii?Q?zrrPDN+EJwC+jGa1O+LjUNc627CUINDi9qdz8hnHTfIyaX9vraY9jPrTilWP?=
- =?us-ascii?Q?sE1uD7UsqTYARlrhA3J/t4XwqqsMzfwoOftbm7KuuKTLGWqa1QDaJUGENGjH?=
- =?us-ascii?Q?f6PL/POj1Ar6N586EAMpHeb6qQADpljyw8tBBSTHor1PRmjL7nydfRl2wJ6P?=
- =?us-ascii?Q?/nQQd/yWTg=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16041106-98b6-4374-58e4-08df5a02b933
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB019273.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:53:05.4385
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: i81xlIUn4pWsJbyqQXX3CjF/sz4apTUsBPi4lUqr5ji1FXjNcluU+r5/CmbeKczx4r3wnv1QQzpeXOKxsJ84bA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB9135
 
-On LX2160A, the QBMan software portals are reached through the same
-interconnect path as the FlexSPI memory-mapped region. FlexSPI accesses
-are split into 8 byte transactions, so a wide read from the FlexSPI
-region results in multiple transactions which can occupy the shared
-path for long enough that accesses to the QBMan portals are stalled.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-In rare cases, this leads to a complete stop of the network traffic
-while a flash device connected to FlexSPI is being read. The QBMan
-portal commands can time out in two places:
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 3
 
-- qbman_swp_mc_complete() gives up polling for the command result
-  after 2000 iterations and the command is reported as failed. For the
-  command issued by dpaa2_io_service_rearm(), this means that the data
-  availability notifications of the channel are not re-enabled and the
-  dpaa2-eth driver never processes that channel again.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- The portal operations retried by the dpaa2-eth driver while -EBUSY
-  is returned (re-arming the channel notifications, waiting for a valid
-  dequeue response, releasing and acquiring buffers) can exceed the
-  DPAA2_ETH_SWP_BUSY_RETRIES limit of 1000. The driver then gives up
-  even though the portal would have become available shortly after.
+- [Medium] net: phy: micrel: stale ptp_clock_info.getcycles64 on PHC re-
+  registration
+- [Low] The commit message describes only the LAN8814 multi-port package
+  case, but the patch also changes LAN8842.
+- [Low] The shared PHC is still registered with the first probing port's
+  device as its parent: __lan8814_ptp_probe_once() calls…
+- [Low] No single lock covers every access to shared->phydev and
+  shared->ptp_clock in the last-port teardown.
 
-Increase both limits to 10000, which was enough to avoid the issue in
-our tests.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same
+  driver has the same PHC lifetime bug for LAN8841, and the patch leaves…
 
-Fixes: 321eecb06bfb ("bus: fsl-mc: dpio: add QBMan portal APIs for DPAA2")
-Fixes: ef17bd7cc0c8 ("dpaa2-eth: Avoid unbounded while loops")
-Signed-off-by: Ioana Ciornei <ioana.ciornei@nxp.com>
----
- drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h | 2 +-
- drivers/soc/fsl/dpio/qbman-portal.h              | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+--
 
-diff --git a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
-index 3e0acd15549e..8f6db8f69d43 100644
---- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
-+++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.h
-@@ -371,7 +371,7 @@ static inline struct dpaa2_faead *dpaa2_get_faead(void *buf_addr, bool swa)
-  * hardware becomes unresponsive, but not give up too easily if
-  * the portal really is busy for valid reasons
-  */
--#define DPAA2_ETH_SWP_BUSY_RETRIES	1000
-+#define DPAA2_ETH_SWP_BUSY_RETRIES	10000
- 
- /* Driver statistics, other than those in struct rtnl_link_stats64.
-  * These are usually collected per-CPU and aggregated by ethtool.
-diff --git a/drivers/soc/fsl/dpio/qbman-portal.h b/drivers/soc/fsl/dpio/qbman-portal.h
-index b23883dd2725..7af5bd00c2a4 100644
---- a/drivers/soc/fsl/dpio/qbman-portal.h
-+++ b/drivers/soc/fsl/dpio/qbman-portal.h
-@@ -539,7 +539,7 @@ static inline int qbman_swp_CDAN_set_context_enable(struct qbman_swp *s,
- static inline void *qbman_swp_mc_complete(struct qbman_swp *swp, void *cmd,
- 					  u8 cmd_verb)
- {
--	int loopvar = 2000;
-+	int loopvar = 10000;
- 
- 	qbman_swp_mc_submit(swp, cmd, cmd_verb);
- 
+net: phy: micrel: Unregister the shared PHC on last port removal
+
+This patch moves the PTP pin array into the shared package data. It also
+tracks which ports have completed probe in a mask. The PHC is registered
+on the first probe and unregistered on the last remove, and the MDIO
+accessor moves to another port if the current one leaves first.
+
+> diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
+> index ac3a12d0e088b..d24d6be7fe452 100644
+> --- a/drivers/net/phy/micrel.c
+> +++ b/drivers/net/phy/micrel.c
+
+[ ... ]
+
+> @@ -4742,8 +4746,36 @@ static void lan8814_update_meas_time(struct phy_device *phydev)
+>  			       LAN8814_PD_CONTROLS_PD_MEAS_TIME_VAL);
+>  }
+>  
+> +static void lan8814_remove(struct phy_device *phydev)
+> +{
+> +	struct lan8814_shared_priv *shared;
+> +
+> +	/* LAN8832 skips package setup. */
+> +	if (!phydev->shared)
+> +		return;
+> +
+> +	shared = phy_package_get_priv(phydev);
+> +	phy_package_lock(phydev);
+> +	shared->ports &= ~BIT(phydev->mdio.addr);
+> +	if (!shared->ports) {
+> +		/* Unregister can call back into the clock operations. */
+> +		if (shared->ptp_clock)
+> +			ptp_clock_unregister(shared->ptp_clock);
+> +		shared->ptp_clock = NULL;
+> +		shared->phydev = NULL;
+
+[Severity: Medium]
+Can __lan8814_ptp_probe_once() now run twice on the same
+lan8814_shared_priv? If it can, does it fully reinitialize
+ptp_clock_info?
+
+Before this patch, phy_package_probe_once() limited it to one run per
+package allocation. The new !shared->ports gate does not.
+
+The package priv is only freed when shared->refcnt drops to zero in
+phy_package_leave(). devm_phy_package_join() takes that reference
+before phy_package_lock() is acquired. Consider a second port that has
+joined but not yet taken the lock, while the first port either:
+
+  - fails inside ptp_clock_register(), for example in
+    posix_clock_register(), or
+  - is unbound, so lan8814_remove() clears the last bit and
+    unregisters the PHC.
+
+The second port then sees ports == 0 and registers a new PHC on the
+old struct.
+
+ptp_clock_register() writes into the caller's info. When neither
+getcycles64 nor getcyclesx64 is provided, it sets
+info->getcycles64 = ptp_getcycles64. When either one is already set,
+it sets ptp->has_cycles = true.
+
+__lan8814_ptp_probe_once() fills in shared->ptp_clock_info field by
+field and never clears getcycles64. On the second registration it
+still holds ptp_getcycles64 from the first call, so the new clock
+gets has_cycles = true.
+
+ptp_clock_freerun() then returns false even while virtual clocks are
+in use. The settime, adjtime and adjfine paths no longer return -EBUSY
+for the physical clock, and userspace can step or slew it under the
+vclocks.
+
+The trigger needs a probe/unbind overlap or a failed registration,
+but this patch adds the re-run path. Would it be better to clear
+shared->ptp_clock_info before filling it in? Another option is to copy
+it from a static const template, as lan8841_probe() does with
+lan8841_ptp_clock_info. Or should a package whose PHC was torn down
+not be reused for a new registration at all?
+
+[Severity: Low]
+Can the PHY interrupt thread race with this last-port teardown?
+
+This branch frees the ptp_clock and clears shared->ptp_clock and
+shared->phydev while holding only phy_package_lock(), which is
+bus->shared_lock. The IRQ consumer holds only shared->shared_lock:
+
+lan8814_handle_interrupt()
+  lan8814_handle_gpio_interrupt()
+    mutex_lock(&shared->shared_lock);
+    lan8814_gpio_process_cap(shared)
+      phydev = shared->phydev;
+      lanphy_modify_page_reg(phydev, ...);
+      ...
+      ptp_clock_event(shared->ptp_clock, &ptp_event);
+
+On a PTP-capable SKU, lan8814_handle_interrupt() calls
+lan8814_handle_gpio_interrupt() on every interrupt, so a plain link
+interrupt gets here. phy_remove() calls drv->remove but does not free the
+PHY IRQ. If the PHY is still attached during a sysfs unbind, the removing
+port's threaded IRQ can run while this code runs.
+
+If the IRQ runs between ptp_clock_unregister() and the NULL stores,
+ptp_clock_event() touches a freed ptp_clock. If it runs after the stores
+but before phy_remove() clears phydev->drv, lanphy_modify_page_reg() gets
+a NULL phydev.
+
+The commit message says the switch happens "under the same lock used by
+clock operations", but that holds only for the else-if branch below.
+
+The IRQ outliving drv->remove is an older phylib weakness. Before this
+patch, the package priv was already freed under a live IRQ. This patch
+opens a new variant of that window. Should the IRQ path be excluded here
+as well?
+
+> +	} else if (shared->phydev == phydev) {
+> +		/* All ports can access the common registers. */
+> +		mutex_lock(&shared->shared_lock);
+> +		shared->phydev = mdiobus_get_phy(phydev->mdio.bus,
+> +						 __ffs(shared->ports));
+> +		mutex_unlock(&shared->shared_lock);
+> +	}
+
+[Severity: Low]
+The PHC is still registered with the first probing port as its parent,
+in __lan8814_ptp_probe_once():
+
+	shared->ptp_clock = ptp_clock_register(&shared->ptp_clock_info,
+					       &phydev->mdio.dev);
+
+ptp_clock_register() then sets ptp->dev.parent = parent.
+
+When that port leaves first, this branch only moves shared->phydev to
+another port. The ptpN device remains a child of the departing port's
+device.
+
+mdiobus_unregister() removes devices in address order. The owning port,
+usually the lowest address, goes through device_del() while ptpN is
+still registered. Removing the parent's sysfs directory also removes the
+ptpN node, including the pins group and the /sys/class/ptp/ptpN target,
+even though the PHC is still registered. The KOBJ_REMOVE uevent that the
+last port's ptp_clock_unregister() sends later then has a truncated
+DEVPATH.
+
+There is no use-after-free here, because device_add() holds a reference
+on the parent. Still, is this leftover tie between the PHC and the first
+port intended, given that the pins and the MDIO accessor were moved off
+that port?
+
+> +	phy_package_unlock(phydev);
+> +}
+
+[ ... ]
+
+> @@ -6210,11 +6252,15 @@ static int lan8842_probe(struct phy_device *phydev)
+>  	if (ret)
+>  		return ret;
+>  
+> -	if (phy_package_init_once(phydev)) {
+> +	shared = phy_package_get_priv(phydev);
+> +	phy_package_lock(phydev);
+> +	if (!shared->ports)
+>  		ret = lan8842_ptp_probe_once(phydev);
+> -		if (ret)
+> -			return ret;
+> -	}
+> +	if (!ret)
+> +		shared->ports |= BIT(phydev->mdio.addr);
+> +	phy_package_unlock(phydev);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Low]
+This isn't a bug, but the commit message only describes the multi-port
+LAN8814 package. This hunk, plus the .remove added to the LAN8842
+ksphy_driver[] entry, also changes LAN8842.
+
+Before this patch the LAN8842 PHC was never unregistered either. That
+behaviour came from 13d8f54d92a9 ("net: phy: micrel: Add PTP support for
+lan8842"), which the commit message doesn't mention.
+
+lan8814_probe() also now returns errors from lanphy_read_page_reg() and
+devm_phy_package_join(), which it used to ignore.
+
+Stable backports are not affected, since ece19502834d predates
+13d8f54d92a9. Could the commit message still mention LAN8842, the second
+originating commit, and the new error handling in lan8814_probe()?
+
+[ ... ]
+
+> @@ -6952,6 +6998,7 @@ static struct phy_driver ksphy_driver[] = {
+>  	.config_init	= lan8814_config_init,
+>  	.driver_data	= &lan8814_type,
+>  	.probe		= lan8814_probe,
+> +	.remove		= lan8814_remove,
+>  	.soft_reset	= genphy_soft_reset,
+>  	.read_status	= ksz9031_read_status,
+>  	.get_sset_count	= kszphy_get_sset_count,
+
+[ ... ]
+
+> @@ -7003,6 +7050,7 @@ static struct phy_driver ksphy_driver[] = {
+>  	.flags		= PHY_POLL_CABLE_TEST,
+>  	.driver_data	= &lan8814_type,
+>  	.probe		= lan8842_probe,
+> +	.remove		= lan8814_remove,
+>  	.config_init	= lan8842_config_init,
+>  	.config_intr	= lan8842_config_intr,
+>  	.inband_caps	= lan8842_inband_caps,
+
+[Severity: High]
+This is a pre-existing issue that this patch didn't introduce, but the
+LAN8841 entry between these two has the same PHC lifetime problem, and
+this patch doesn't change it. lan8841_probe() registers a PHC backed by
+devm memory:
+
+lan8841_probe() {
+    ...
+	ptp_priv->pin_config = devm_kzalloc_objs(&phydev->mdio.dev,
+						 *ptp_priv->pin_config,
+						 LAN8841_PTP_GPIO_NUM);
+    ...
+	ptp_priv->ptp_clock_info = lan8841_ptp_clock_info;
+	ptp_priv->ptp_clock_info.pin_config = ptp_priv->pin_config;
+	ptp_priv->ptp_clock = ptp_clock_register(&ptp_priv->ptp_clock_info,
+						 &phydev->mdio.dev);
+    ...
+}
+
+ptp_priv is embedded in kszphy_priv, which kszphy_probe() allocates with
+devm_kzalloc_obj(). The LAN8841 ksphy_driver[] entry has no .remove.
+After this patch, the only ptp_clock_unregister() in micrel.c is in
+lan8814_remove(), which is wired only to the LAN8814 and LAN8842 entries.
+
+When a LAN8841 is unbound through sysfs or by rmmod micrel, devres frees
+kszphy_priv and pin_config while the PHC stays registered. Wouldn't a
+later clock_gettime(), clock_adjtime() or ioctl on /dev/ptpN then
+dereference the freed ptp->info and ptp->info->pin_config?
+
 -- 
-2.25.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210130948.212574-1-liguangshuo%40mail.sdu.edu.cn
