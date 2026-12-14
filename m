@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259162;
-	b=x6yaHJ/CGHubRXROAuQKXXCVXGebJE+ac4Km1kIvygqzBSTC50KUm7lY2oAKrE1ZRsdy
-	 gJ2qMLaeauyeYAWVJeg2wOTXhcoqxhmZZAHd3imU05vKA/vxttVFSlc12zNuZv1UGP4mf
-	 jl8ID7rXu2R+Qp4n6mhqdiafQuNOPWfS0sdrxK1cE+y9EzRSl2Rjnmre83yvFw1TjmNIT
-	 LjGSbCaoVxHPKtzyP99SS5CfJ8sOOKKlteFE6/KT07hs0sz935jS7VjR30CDxDCNNwuJl
-	 oBPa31aH5LZdpJ85yLphxTe2fs5CYJJ7RoyY1P+ICnWOYjCWhH4XXToH3aja0ovWg1w==
+	t=1797259195;
+	b=Jag6YCs3DfbDi0lrQuOSp0x3slSFc5bYQiKcEpSR8dkCPqO8fZuFyhbXkMA3Tk7N8eJ7
+	 Ur6GS9LH0IS0wCJiZugiDanpb3WwmRJXjr5Ncdnt1sPk3J6NbDrqFxmjHpJhQ2uGCTKw2
+	 +iWN0C9na2onEa0kEkw404QoqbQsnqoDt/lCQaxkstD2d5WpqAr/Kk3mX39m4myPCs4Wt
+	 dFNcOhDGxvoq/oCtvd+ne4EOvuNtGKtoRjpsGjaNsWQT15gyaIKSvQ0hIf/+5IZGjcDqb
+	 89osdsthYLeWcJ43uiv63eQ5+iS+jkX0q8W354ufGm+rVXZRxx/vY2de+L3R5D2LjPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259162;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oBH5K+BuN8DV9tx9LZuVfe6s7Ozfr2i1eOFB2bfVEak=;
-	b=IhwVxCgkgNgN1cJ0PckxsrzRmzn7d0Xcx9NMXVqyyK/J/uusoMDs7a/kcEH9ZJcodD+a
-	 RVcdRmus3p3j8KIg7+6KIz6ArShWVIKLtVZbf9a8crriFqZfXpons+ouMCpjIlplolnnI
-	 tdQogrb+QmlWazJuA27psdvQM32o0h6qo7CnTllZulrt/ODGMZGTkf4IvnBUUokRGt8q/
-	 75+oAlU2glemvXL4/pVGKWT/MGxv3KfPeHYj6WechOaFCYcbIODtEqID8/a1BUs1nQs/I
-	 UmSUgsIsYYDB7oyiH0tz1kpjdsRkm+OEV7UwC/G1kavHWfDj2iNcEWlFLZhwG4ECbIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259195;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vzeXMx6K8itA2hnA78Btnf20QaUxJv8TrgsGmnVsLPA=;
+	b=Ify051xyOdBBOaOthrjF2cS58JMk/CTpsafpu/ZVopIYQu/jdXPHwgR4KnKmGMumZcnx
+	 nOAFodxfvl+onSbnGJjX3Z3GXzL6Sdimw+MNjYv3HRaqVTLA6Eyrn6V0TkeuGvR/5kJY4
+	 lCTLHUrTb4Mvn57IZmn/XKXJxYMC6nw7jIJbVLK/ZGa4twraoBP4anbakGaX8hkcwpEZU
+	 JV41liRcHrDumIAdiDKX65fN7p+z3zgLpzd886X0c1mn4yuPuxBR8jdR8gbcPfRPteNoX
+	 r4xN5p+Xw5aEigjoBbOwB/BJXcXpBFpa83zwiM3TQwAjvkzd+ybtkCRa3G4MFWQljqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb4RLQvo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKAsBtal;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9503606BB70;
-	Mon, 14 Dec 2026 14:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E286E606A334
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb4RLQvo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E43B1F01566;
-	Mon, 14 Dec 2026 14:39:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKAsBtal
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056401F01564;
+	Mon, 14 Dec 2026 14:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259162;
-	bh=oBH5K+BuN8DV9tx9LZuVfe6s7Ozfr2i1eOFB2bfVEak=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Zb4RLQvoMYxFCaWHlMLNDZhZcK8uWNM16hsbjGYmjnUoRI8rWuZSGZHfZ3t6SbXnY
-	 WujcmeJXaWvcql4ccSHwoaEQdGXf1yD8NR4OkHV8IuIE3Gg8JCF0SWCfdeWAEUJopl
-	 6TQoNhJ/RwHFd5MtwOdJ4a/9TkkfN6zWtEmTvetuVw9um27nnmH0YkR+XhHjw8lxlw
-	 BkEhVuqEwacQQ1+nHiF+7Nw7M6hxwgKaFzS8PEbGvzsbl0geA+wGpeOUG3TH1asOt/
-	 sdwysC5AwwcA/CGc0WE9J+qUODFUTHMbj87n/sxwaQCZLU3KxVkQnLJIWEBjSgNacE
-	 SzoGb3eiOWp8w==
-Subject:
- Re: [PATCH net-next v6] selftests: net: add tests for the QRTR socket family
-From: netdev-bot+sashiko@kernel.org
-To: muralikrishna2444b@gmail.com
-Cc: mani@kernel.org, shuah@kernel.org, hangbin.liu@linux.dev,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 14:39:21 +0000
-Message-ID: <179725916162.3136.2291633406072185535@kernel.org>
-In-Reply-To: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
-References: <20261210114029.32352-1-muralikrishna2444b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797259194;
+	bh=vzeXMx6K8itA2hnA78Btnf20QaUxJv8TrgsGmnVsLPA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=CKAsBtal8Z92n3BW8WNhHRfT4ar1id290rOOgwMaE8jCmP4TizXrcQQMr+/jYRmQn
+	 yYTvbtMlfB8Y6cMX2M3BNZuE6Wjbo+QNghgPlqKSpbW91ipMt4XxPGWdHxZCFHBFBc
+	 frzZgrFzuhk1Ta/9c5bHoty02tKHLE3NS6MjzS8xmBoRSzxI8V2vb7cnBBJtcYszp1
+	 Qp9sztjPuzNpAdl74dbgRV0QxrMIIaHqFtr0nrfcg+LZbUCHr2/7pHwJJCmz/b4UBt
+	 Cs8N6Vc2EfKYrDejmldd+sx/fyWAMX0qrDkryUs7OFE46QKy2QvdlyW39kgFFIn4bn
+	 Wo/OLINSAYU9Q==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@gmail.com>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, netdev@vger.kernel.org,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kerneljasonxing@gmail.com, intel-wired-lan@lists.osuosl.org,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ jacob.e.keller@intel.com
+Subject: Re: [PATCH net-next v2 02/11] xsk: add USO support for zero-copy
+ drivers
+In-Reply-To: <CAJ8uoz1-5g_32162dADFYSJyYyPfJXXXmjFRErMdSPT+Hvi8gg@mail.gmail.com>
+References: <20261208120959.1194255-1-magnus.karlsson@intel.com>
+ <20261208120959.1194255-3-magnus.karlsson@intel.com>
+ <87qzfpumxm.fsf@all.your.base.are.belong.to.us>
+ <CAJ8uoz2PqPUSH5AACY9rjV8ALwhaLYe9qNbdPwcsF=OeRoBxEQ@mail.gmail.com>
+ <878q1wt734.fsf@all.your.base.are.belong.to.us>
+ <CAJ8uoz1-5g_32162dADFYSJyYyPfJXXXmjFRErMdSPT+Hvi8gg@mail.gmail.com>
+Date: Mon, 14 Dec 2026 15:39:51 +0100
+Message-ID: <87o6aorknc.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,94 +67,175 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Magnus Karlsson <magnus.karlsson@gmail.com> writes:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> On Fri, 11 Dec 2026 at 12:00, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wr=
+ote:
+>>
+>> Magnus Karlsson <magnus.karlsson@gmail.com> writes:
+>>
+>> > On Thu, 10 Dec 2026 at 17:20, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>=
+ wrote:
+>> >>
+>> >> Magnus Karlsson <magnus.karlsson@intel.com> writes:
+>> >>
+>> >> > Let zero-copy drivers offer the UDP Segmentation Offload (USO) that=
+ the
+>> >> > previous patch added for copy mode. Drivers advertise support with
+>> >> > tmo_supports_uso in their xsk_tx_metadata_ops, which is reported to
+>> >> > user space as the new tx-uso-zc netdev XSK feature. A pool bound in
+>> >> > zero-copy mode keeps tx_uso_supported only on such drivers. Drivers
+>> >> > without tmo_supports_uso keep handling a USO request as invalid
+>> >> > metadata, so xsk_tx_metadata_request() ignores the packet's metadat=
+a, as
+>> >> > before.
+>> >> >
+>> >> > The core exports xsk_tx_uso_validate() from the previous patch and =
+three
+>> >> > new helpers for drivers. xsk_tx_uso_parse() snapshots the Tx metada=
+ta of
+>> >> > a packet, copies its header into kernel-owned memory supplied by the
+>> >> > driver and validates it with the validator from the previous patch,=
+ so
+>> >> > that user space cannot change the header after it has been validate=
+d. As
+>> >> > in copy mode, requests that produce more than one datagram also need
+>> >> > NETIF_F_GSO_UDP_L4 on the device and must be within its GSO limits,
+>> >> > gso_max_segs and gso_max_size or gso_ipv4_max_size, or the request =
+is
+>> >> > dropped. Launch time is not supported
+>> >> > in zero-copy mode. xsk_tx_uso_prepare_headers() prepares the copied
+>> >> > header for hardware segmentation, by clearing the IP length and che=
+cksum
+>> >> > fields and removing the aggregate length from the UDP checksum seed.
+>> >> > xsk_tx_invalid_descs() lets a driver count dropped requests in
+>> >> > tx_invalid_descs. With a shared UMEM the owning socket is unknown, =
+so
+>> >> > they are then only counted when a single socket transmits on the po=
+ol.
+>> >>
+>> >> Sorry for the slow turnaround, Magnus! This patch had me thinking abo=
+ut
+>> >> userland discoverability/feature support, and default behavior. More
+>> >> later...
+>> >
+>> > No worries and thanks for the review.
+>> >
+>> >> [...]
+>> >>
+>> >> > diff --git a/Documentation/networking/xsk-tx-metadata.rst b/Documen=
+tation/networking/xsk-tx-metadata.rst
+>> >> > index 5a002ddbb1af..984618fe8b42 100644
+>> >> > --- a/Documentation/networking/xsk-tx-metadata.rst
+>> >> > +++ b/Documentation/networking/xsk-tx-metadata.rst
+>> >>
+>> >> > @@ -237,6 +259,13 @@ Query the ``xsk-features`` attribute in
+>> >> >  - ``tx-timestamp``: device supports ``XDP_TXMD_FLAGS_TIMESTAMP``
+>> >> >  - ``tx-checksum``: device supports ``XDP_TXMD_FLAGS_CHECKSUM``
+>> >> >  - ``tx-launch-time-fifo``: device supports ``XDP_TXMD_FLAGS_LAUNCH=
+_TIME``
+>> >> > +- ``tx-uso-zc``: driver supports ``XDP_TXMD_FLAGS_USO`` in zero-co=
+py mode
+>> >> > +
+>> >> > +``tx-uso-zc`` reports driver capability. In both modes, segmentati=
+on is
+>> >> > +also switched by the device's ``tx-udp-segmentation`` feature, sub=
+ject to
+>> >> > +the limits described in the UDP Segmentation section. A driver may=
+ also be
+>> >> > +unable to offer USO in some configurations and then ignores USO re=
+quests,
+>> >> > +as drivers without ``tx-uso-zc`` do.
+>> >>
+>> >> With timestamps we can lose the timestamp but still send a valid pack=
+et.
+>> >> With launch time, it can go out at the wrong time. And with checksums,
+>> >> we can send a packet with a bad checksum if the driver doesn't do the
+>> >> offload. So our TX metadata already has some loose semantics.
+>> >>
+>> >> For the sake of discussion: I wonder if we really want another footgu=
+n?
+>> >> With USO, ignoring the request changes the packet layout itself. I me=
+an,
+>> >> we can end up with unsegmented packet w/o checksum?
+>> >
+>> > Yes, and you are right we do not want this. We want the same semantics
+>> > as in copy-mode: a request is either segmented by the device or
+>> > dropped and counted. So strict semantics it is.
+>> >
+>> >> Could the feature bit reflect the actual configuration instead? Or wo=
+uld
+>> >> that need a per-queue configuration, which maybe hints for a need of a
+>> >> query/validate interface on the socket layer?
+>> >
+>> > I do not think a feature bit would be reliable as conditions can
+>> > change after binding. A per-queue bit could be stale by the time an
+>> > application reads it due to device changes.
+>>
+>> Right... maybe just keep it for discovery, and let bind check whether
+>> the queue can actually do what the app needs.
+>>
+>> >> Also, could we drop and count requests that can't be fulfilled? For m=
+e,
+>> >> if a user requests an offload, and gets something else. That's...
+>> >> run-time debugging no one wants. I'd rather have a fail, and the app =
+can
+>> >> do the splitting itself if bind fails.
+>> >
+>> > Agreed. How about something like this for a v3:
+>> >
+>> > * USO becomes opt-in with a new bind flag, e.g., XDP_USE_USO or just
+>> > XDP_USO. Reserving Tx metadata space no longer implies USO, which
+>> > should answer your question for patch 4.
+>> >
+>> > * A zero copy bind fails if the driver cannot offer USO on that queue.
+>> > The application then finds this out by bind time and can segment the
+>> > packet itself.
+>> >
+>> > * After bind, a USO request that cannot be segmented is dropped and
+>> > counted, never sent as is.
+>> >
+>> > With this, I think your table below should have no "silently ignored"
+>> > rows left and zero-copy behaves like copy mode.
+>>
+>> Instead of XDP_USE_USO, maybe have one pre-bind socket option with a
+>> mask of required TX offloads? USO can be the only bit we support for
+>> now. Then, reserving metadata space wouldn't opt in. The mask says what
+>> the bind must support; the TX metadata still says what to do for each
+>> packet.
+>
+> Sounds better. How about reusing the XDP_TXMD_* flags for this
+> setsockopt? Only USO will have an effect at the moment, but others
+> might want to have this "strict" feature in the future.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Exactly -- that was what I was thinking.
 
-- [Medium] Running the new qrtr_endpoint selftest on a board with an IPA
-  modem resets IPA's record of the modem's QMI state, and the patch puts…
+>> If the queue can't provide USO, fail the bind so the app can split the
+>> packets itself. If support goes away after bind, drop the request and
+>> return its buffers. Don't send it unsplit...
+>>
+>> Makes sense?
+>
+> Another question is the tx_offload_dropped counter. Should it count
+> dropped descriptors or packets? The first is always well defined even
+> when packets are messed up and the other counters on the Tx side are
+> also per descriptor. Counting packets though makes more sense from an
+> application point of view. Both units are already used for counters,
+> for example rx_invalid_descs (descriptors) and rx_dropped (packets).
+> What do you think?
 
---
+Hmm... I'd count failed offload requests, i.e. packets before
+segmentation. If I change my UMEM chunk size, I'd rather not see a
+different number of offload failures for the same workload.
 
-selftests: net: add tests for the QRTR socket family
+For messed up descriptor chains we already have tx_invalid_descs. Once
+we've identified an offload request and can't fulfill it, I'd bump
+tx_offload_dropped by one. Wdyt?
 
-This adds tools/testing/selftests/net/qrtr with two programs. qrtr_sock
-covers the AF_QIPCRTR socket contract. qrtr_endpoint writes crafted frames
-to /dev/qrtr-tun to exercise frame validation in qrtr_endpoint_post(). A
-qrtr.sh wrapper loads the modules and runs both programs, and net/qrtr is
-added to the default kselftest TARGETS.
+Still think pool-level accounting makes sense here!
 
-Link: https://lore.kernel.org/r/20261209095540.13069-1-muralikrishna2444b@gmail.com [1]
 
-> diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
-> index c55d7792b27c4..3d0916b60f450 100644
-> --- a/tools/testing/selftests/Makefile
-> +++ b/tools/testing/selftests/Makefile
-> @@ -97,6 +97,7 @@ TARGETS += net/openvswitch
->  TARGETS += net/ovpn
->  TARGETS += net/packetdrill
->  TARGETS += net/ppp
-> +TARGETS += net/qrtr
-
-[Severity: Medium]
-With net/qrtr in the default TARGETS, a plain kselftest run also runs
-qrtr_endpoint. On a board with an IPA modem, could that reset IPA's modem
-QMI state while the modem is still running?
-
-Five tests get a frame accepted: valid_hello, legacy_control_port,
-valid_v2_hello, data_to_normal_port and resume_tx_to_normal_port. For each
-of them, qrtr_endpoint_post() calls qrtr_node_assign() for node 0xfff0.
-
-FIXTURE_TEARDOWN(tun) then closes /dev/qrtr-tun, and the BYE goes out like
-this:
-
-qrtr_endpoint_unregister()
-  qrtr_local_enqueue(NULL, skb, QRTR_TYPE_BYE, &src, &dst)
-    (src.sq_node = 0xfff0, delivered to the name server)
-ctrl_cmd_bye() in net/qrtr/ns.c
-  forwards a BYE with client.node = 0xfff0 to every local server
-qmi_recv_bye()
-  ops->bye() -> ipa_server_bye()
-
-ipa_server_bye() in drivers/net/ipa/ipa_qmi.c never checks node:
-
-static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
-{
-	...
-	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
-	...
-	ipa_qmi->modem_ready = false;
-	ipa_qmi->indication_requested = false;
-	ipa_qmi->indication_sent = false;
-}
-
-The modem does not repeat the handshake by itself, so this state stays
-wrong until the modem really restarts.
-
-If the run overlaps the boot handshake, after INIT_DRIVER succeeded but
-before DRIVER_INIT_COMPLETE, clearing modem_ready makes ipa_qmi_ready()
-return early. Wouldn't ipa_modem_start() then never be called?
-
-The commit message describes this case: "A fix for ipa_qmi.c has been
-posted [1]. Until it is applied, running qrtr_endpoint on such a board
-resets that state." That fix is not in this tree, and this patch does not
-depend on it. There is no series ordering and no opt-in. There is also no
-skip guard, such as skipping when a real remote QRTR node or an IPA QMI
-service is present.
-
-Could this patch be ordered after the ipa_qmi.c fix? If not, could
-qrtr_endpoint stay out of default runs until the fix is merged?
-
-For comparison, qmi_bye_cb() in sound/usb/qcom/qc_audio_offload.c is the
-only other in-tree .bye handler, and it does check the node.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210114029.32352-1-muralikrishna2444b%40gmail.com
+Bj=C3=B6rn
