@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797274578;
-	b=frRpyN7rP45g7AthuKtHTIy8qzghhJlca+StrodM4bKfaglP3X5iXHkzh7/wV5oBeHPd
-	 YBj4e3Cou318HC4S10gToGy6AW4VHqnZBcT37LP0tyWw+Mgcza+DXtqgWjMa41ITj11u0
-	 ++8EiGw3Y9Rejn3UGjBsb3IywLyFKqo1yTsieeyIjBHWFQ0tsQFTp6QlfkTiY0ZgFePeM
-	 LLIm+qlhnVxA8lz+sfr6gm8QTeEQq+5naj8WCEJm7LWJ95l6B+FeMpix6jUWf8R0g+xoG
-	 dS93EPV8iJcTvpRqrYOMbhlzhNrFbOkDTzb/ouCb7zlY6l0iM2MhHbOsdXnpBbk7FfA==
+	t=1797274591;
+	b=SnovIH+K0/WDQTBh2mBUa0AePd/Vexpvs3OpvyRmRVaL4nn7fmqDtsTixIgJKk/lUkQU
+	 nYo1oMVq7JWcuqP1fD5QO3zvafLNEd57xVaG1N7PnE5EJQ4DizMQa2uBrLj2cLr8K5wYS
+	 6CnXrbJeKiv2R+kHXowEgKTb0PzvCd1c9BX6OhaFyxCua5WvQ4fbRqcr38n9mzhJA2oCt
+	 4z+nTQJBnhfnQqjahMj58YQSlDIfuIBqRh2T1I31hKaCj6tc0MI+aDoepkG+/9bXNQJ66
+	 xOqe9YGjf9UkmzwGOUX84nrssRZgeWAlwc49t00lcIipa+xY4z8S+dhl3UiI1B9ELVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274591;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=00DVMcBfCdgEqvJ73h4cr8yRuGLk08Fx5twNKXhdyWM=;
-	b=iOVU1vLL+cPbAv115HDfz7DlOHKMc4zRAsat7wjBW6u7ywem6EQFwry6GNAT4TzeXfNY
-	 yLTLCU8frQHLS6L71qbXi5BBoewnv/rev/YvxK8dh6x637LidOIcObK/pbf4OH/5mfk8q
-	 5u4Ptya+uanGINiPqXZ7eUGoPbl9MBt3s8XU7jFZ+sWkCf3xlyV8mEJeSzMAkqFmTKCXO
-	 9l/wYFSSUb1sbUpnZOSvBrD8ex/2EO5UQXA5l2MiDzXvUjP4Ttrb7vZvAbkuaXcFSHBBQ
-	 0G+4buuZQIIb+asCYEOgmdLtaVMqw5zaGOS3BxM3rTcFj5qu4H7BqIZo5bjowAoRbRQ==
+	bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
+	b=ls502Wa0VJLKGkcP/RM+cHb47Rk+KJ5+RVcp739VJHTZohS3FeNpL2EPocruYhcq4cW/
+	 PDPcjUqdcKV+dqbA3bbZW5MpFsIsonK5lU9QAoTb0ZCFUxobKEOm+d7BnI3FPbwvcWM4L
+	 IZ69MYevnnNYhvpr3+kSkNDBOeLKnsj7ifaNunUyrLfIAZ17ccK1alaiKQrNkcRVO5YPI
+	 Gz5pk11AxVbzbcck7xT4stDVBtGghJ9XbCR27SQCsiF+3yxTBjP+PIMKa0m5cuE8VkblB
+	 tfau5C78DfGqniJhcHxo+ozcaMDBjERyouNAeXlwJpVnJfcQLSs7Azy4E6hNqwCJFYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PkXEbNt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QW4F8EHp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B368606A680
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B368606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5F1606A68B
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5F1606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PkXEbNt
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4fb36a88fso1627597b3.3
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:56:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797274576; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QW4F8EHp
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67e722a6200so201d50.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:56:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797274589; cv=none;
         d=google.com; s=arc-20260327;
-        b=BIwTWp35ptiMSCJIZQur89CPp3IDlRLt4tYVJZtQxQ5NDKT8FBh5puzdm2Qr53cz+U
-         xJWdzY06zXpsmb/+4CBkqBe+wMZ8i2V/iYsyBSwVrTS7PZyrVg1k9f0iVYrULFEi4lvA
-         zaDGJKgN0gAGq6muLx7MRP6Efq+9RErWUSDHg4Iomo0Uzo4qbXIrzjcFSLG2Wp20vBJ+
-         PFacyN231fLBd5s9X/iqgbvJfDg31Qjq5bIYkRfig+nwl7nGoKaPzB75zOcSolcPWdHG
-         x1e4bAOj8sUglr5zv/ouDsFGNwtwuQD/2+XojbEH+3zSRGpfHXrRUX4sFJJOJAfw26LA
-         WLZg==
+        b=CTm8Tb7v2rQao4Sgc1FHajzt/p/jZpOHGajY2OwewXlkZfYFxisBPeSqNOTuSGS3BX
+         EA6Sef2QFTPW8mBZvrZeBKaj0uIkX2TIsbQbTQ/6/wEPSK5hQs7fjZRoUCZlJMLTB6p3
+         b5mve9vv+UlhLplRx+WNU0Wz6PNzcHZNnL6t2uY/st9BXNY2Ku/zEXDHZsxAI1a4ZkF6
+         KX1UEiaO3pKlBHmPJwG1bxQoTYUN7SGDHlO7D89wSATzk6z/7FgHn8nC0eEuzh8J6piB
+         pKiwGEVtlVlfchN6ycNtbCfQcCG/8aw6lcyGYTGBvz9sua5i+OacfsTr5x9mg0DI5Af0
+         iJTw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
          :from:dkim-signature;
-        bh=00DVMcBfCdgEqvJ73h4cr8yRuGLk08Fx5twNKXhdyWM=;
-        fh=gwKVM7tVNb/q24SDfzcDin33KqqRlW9EIM38GJ9sxA4=;
-        b=HWTj0tEJ/j0JmYdCQ7rsPs7yFA45zfv5hAK/7vkkH7vhOfiAGUMH1Mx+5+2KrkaKvP
-         toRmfcGX/mS+LKklXkMY8rbk2+eIpRFV1pAVhRgdaUuXcMJxa/+sZvDgAgxmUMgebKpe
-         4bklHOR2VVKSHNqLnFSHvG//OyhKkD2xbRB0k0601Hvbt6YXqzDYlNiIOcBJqgPT5sTW
-         YULphYBX3jp5kIUsrSA1w7TIgKNTAQIruFRh7RBfaMthFVa28WaBMRQqHVdVgZCkokkZ
-         Itlyj/iAEYfJ5HK77e3olfyzj2CeRDGw1BosAO7JtU5t2OQH5/6H2yDC1z1anDbN8sse
-         K3zg==;
+        bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
+        fh=9nzhcKLrQQTqJEDDHmMTIz1iXuIresfP/7C3G3HIrRk=;
+        b=bIeRqqyW35IXvsCsQFZiLiXcfXc9lZhNbVSLypaWfAsiiG3b/CBW7+UCjv9Ej1sMpy
+         PoYXxIMlQsd7vTiJVnZPpdUJUcGmWqEu0HW3wbf7+eyiasLHrXeMopjP7BV91ULPLRFP
+         Z3OODDjVxx26Hc38m5InKy/LPGYC33oNiME2JXeuyu/aMUjRXpRgxY4coEfi2Op8kd0B
+         f/iRZf43jJHZcr/vCiRY0im6CfRcm5xbw9DOXI65ZexShOPf3EIL7ykvXeU1F8Cx/nZU
+         XZOWAxH+UovAyUjrwsqVIuwh1WL+2sUSX09uBjtlsueN742pTvn+z0xqjBuws3X7t9FZ
+         nhBQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797274576; x=1797879376; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797274589; x=1797879389; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=00DVMcBfCdgEqvJ73h4cr8yRuGLk08Fx5twNKXhdyWM=;
-        b=0PkXEbNtxnKpCYi2d5tPCF+J0D6KlQkE1wB727U94EoDUn4evhKMVbeERAv7TGF+WN
-         2RI+6haUoFxWi2VaAlgQzxwZnNWgyiCvicBJvi4oQBWrKsR+cmSNcGHNZ+NJ5NwvMZsI
-         RY++3j3zK+1LriwIPTF+QlTO4bdpyPQmCuEP/L4oNpTOZoLHO9b1olQ5MXnmxGGlKi/J
-         W7l9CPHnLNrCYGjl4wLXwoQNkV2N2PbLo+NteosfaHIF97XA0e7RHH23Y4r+9x0VMKcR
-         Ii61NNIdZ2FtrPvxkyKVVRE+RrUoYOLseQ99ZsSlwEgXKBcIog6fedmVP6vTM3FGlFag
-         ucfQ==
+        bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
+        b=QW4F8EHprh6uyWJcKORGorxEUKm/GG5UuuHPqVEZSJZach8BqY2sVKT8BKm73IyYPC
+         4bB64DPnyb/oQHO0cwu26lr0CE6UX38G0i9XsY321IFbyMsHbPAiJTnuFIvxxfv7qj4+
+         SiVe75OjyyZU7CMwbdzgCx4+gNs2ddkMaxASg6YIXXyFx6evpPnolJn/goB8kVClcvxM
+         UFGf+eZN5Dxel+jcpXhhgwHo7xrRBN1JtFeYozfeZiH391YCkiiUDG9hqvCXQ4O9qbTr
+         yJIymutat1uCGbQgoxecLL27m2boZD05M4j3iyQWYq8w000AkGxAOQKEpKeqUkipvk31
+         VGaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797274576; x=1797879376;
+        d=1e100.net; s=20260707; t=1797274589; x=1797879389;
         h=content-type:cc:to:subject:message-id:date:mime-version:references
          :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=00DVMcBfCdgEqvJ73h4cr8yRuGLk08Fx5twNKXhdyWM=;
-        b=sLnGN+0KPv9yClz3ogfjHJCUrdnCbGm/3WCISYFZSThFtC68X1aoOA7oO3q8BSFFLE
-         u0CdxNCXlR174vbnxaZmjUy5sjn/KgnpCXCS8Sw3+9wOT3Tc9UPSTg/1BqHrjuykg7o7
-         AS3Mehw/sMyyuU2lGLGEsf4wENX3ZdtWsUFz1eDD9GU/crUfwWx+LWLcVSVhU2yxp7u3
-         12PHjVuFoW6g/D6sQE+mz/FYrsAijUoPHARfej1zE3Vdb3xI7c37xa7Xv6LK0aVvdBkj
-         Umy6Ms5dvE6qsRfZvpKZnwo/97QFZ/+K93ma2YBy3Y0128n6ZqE1gmEVOBx/QHon6XBS
-         b76Q==
-X-Forwarded-Encrypted: i=1; AL+hErHSrStQls9mZD8ltGcwkzokHCv9XVwTxf2Z3kGOPx6XPpDbZGt+Z7PGp+szeWYKUVGPFH3CPGg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZBPYrckUhFGg43F/o0Knl3oCkKMwHegC753KajcIo2qpXaTxQ
-	yjYgjJvYLI5Lnq0CHOgQArXcJlii8XbUtfm4V9EkmX+8XfePl7IyPJhbFpVURjIjDulb3UUmLxJ
-	RhPH5vkxk2FplZudnb8SbkIrqQuP8SZg=
-X-Gm-Gg: AZFdTZdVOUdEZC4VlU2kZe7p+jS33BQmupXkzfnDnZknhzyligmJKqFXKsDu984NsG2
-	eocjLGY/GVoRuRbXbW5hDPxCMlpDO7VAeb/EHWQXLzKDpSwcujkqAm+Udei5VEavG5Iq2v6Ke7T
-	eSKuZuCR2Pj7RXWQPQXQn6PrLu829siaVX9zX6PU/ALBoibHninWwGM5xUG4d7992oE/ZLkrh/1
-	YVDEjfUNY7LbM1bLdhYsd0mNrsl4gpvDqQulO61Lf73ZeK6J9nIb99RTvvxIDsg9JpSuNfnafC6
-	2PVulVLJcNFIwzf8DCRjeMQG9wWn9TsWGc19sIfBRSxy9c9iRs95zzqROhTWRkIrc/8raDRFGP2
-	tbvjy8prrDvlQT+S/rgIVtYOcw42vXJllmBpB6nnHMmcinVFoClTAQSmd
-X-Received: by 2002:a05:690e:12cd:b0:67d:a798:40af with SMTP id
- 956f58d0204a3-6805e8e2d7bmr7642148d50.4.1797274576460; Mon, 14 Dec 2026
- 10:56:16 -0800 (PST)
+        bh=AWcunZgChqP/+SyckaAS0t1T5WnSWxhgXTzdrtmh8dY=;
+        b=ANnvpEor2qRrKUo8AQGD1P70AEqJvCNYD1Nra4ucAsIn63U/tZIp0WCf3JEoDcXOwS
+         Ik0CCwa+WpQRZejct2AWosY9qo3DPEl+TEziPSSCRbYrydOb09aIllIfVzjs0ki3ywck
+         tkHW3edVJBsbkvl24h1JAV+CheGI5i+/rxQZDDZCXSp0126IfwVYdK0vpxj/xKKQX3+N
+         AK1m7JeKjnMi4I7fNlX0yucAYV4oXH+4wjDv9eHbh4ySLTQxjQlILj/yxQ27aJhW3fvY
+         XBd31sKcqu3JDV2y7ZPoK2921GFk95KLgZmNKlXzdGj03DGP0dVL/7O8sPbsXQY8a+6e
+         mIXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlnEj3kX2Hl2CUl2pSL2HpMn7LVDKnvDv/1Gd7QGD5762GMWOPckCFPnFyuqShkN+d/2xNU9k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi16DJZuzNIe5QasRMxJzRbUrdm84SUujsm2jbPaGdXz72iRSk
+	PtXnF7xjsdgYgRp7NXg3uWoy6KD+siJdi/54rFo8SSWG1A88yeur74vSVAPqYogV5Xz7MVI9jkT
+	1CuayHz2BY4y3bPpyBIkRhOPrRj7Qfls=
+X-Gm-Gg: AZFdTZf6mJjlRF2LUYlRr3Eyv/+DzSL31wXrP8Q2wzX80eShg7XdG5yTTHle/zM7a4g
+	Ay8eFh+p2UMLosQLT5N00a+4t2yrAXgBvrm56j3QO9Kl3H+hNQeDejJh2STjGN60ksYfWgjTrBS
+	aJqActM5eiBeg7rRCLmZIX/CARhwm5BIwiLOSnQbd+P7kcFKZF372pEsQcJJgsUbzUjDZ3x6s+j
+	Ko7LBQMlOP1YER1DdXyg0opHZKLvJggNMcVxaBeehyZeuoJHvD3swaVpGPdRcPsOV7EyNfrBl4p
+	phFYSgJvN7jnhJDajZOhDtSd7A6yyOxOo1sPu6WGpSqlPSFRAXLVMMibuLapIvKdEgkA6FKcAgG
+	lEyl5VEkdwnAw3QpS961SLn2wrfn0uwUQrRJh8f2IpRmBGZkOEVixIgqhOQ==
+X-Received: by 2002:a05:690e:bc2:b0:67e:47eb:8f80 with SMTP id
+ 956f58d0204a3-6805e9607c9mr7487332d50.5.1797274589346; Mon, 14 Dec 2026
+ 10:56:29 -0800 (PST)
 Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 10:56:15 -0800
+ Mon, 14 Dec 2026 10:56:28 -0800
 From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-In-Reply-To: <20261211002027.1385448-2-jeffxu@chromium.org>
-References: <20261211002027.1385448-1-jeffxu@chromium.org> <20261211002027.1385448-2-jeffxu@chromium.org>
+In-Reply-To: <20261211002027.1385448-3-jeffxu@chromium.org>
+References: <20261211002027.1385448-1-jeffxu@chromium.org> <20261211002027.1385448-3-jeffxu@chromium.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,10 +108,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:56:15 -0800
-X-Gm-Features: Aa3M54pmmB64jaw7QtmlDkni1TNsxGezhpAc15IBuPKS9tP0HRr4SAGS6zLVZco
-Message-ID: <CAPAsAGzhyOjUVRqAOCs3tB=+LKY3NVt8jD1KQ5UnKEF4jSY0Cg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
+Date: Mon, 14 Dec 2026 10:56:28 -0800
+X-Gm-Features: Aa3M54ottWS4ln7uNnKfaxbNYfScjK14xgZzL7w5X2EacduPwBbG7hHt0cdHwTg
+Message-ID: <CAPAsAGxRY=DWhN4aNE_WVrO0N583VMd8QNFuNXgTkvZ9WQCbTw@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] mm/kasan/kunit: add page_alloc_skip_kasan test
 To: Jeff Xu <jeffxu@chromium.org>, Andrew Morton <akpm@linux-foundation.org>, 
 	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
 	Johannes Weiner <hannes@cmpxchg.org>
@@ -136,45 +136,22 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, M
 	linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
 	fuse-devel@lists.linux.dev, kexec@lists.infradead.org, netdev@vger.kernel.org, 
 	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 Jeff Xu <jeffxu@chromium.org> writes:
 
-> Move __GFP_SKIP_KASAN from GFP_HIGHUSER_MOVABLE to GFP_HIGHUSER so
-> non-movable user pages also skip tagging on allocation and poisoning on
-> free under CONFIG_KASAN_HW_TAGS.
+> Add a KUnit test (page_alloc_skip_kasan) to verify that multi-page
+> allocations using __GFP_SKIP_KASAN (GFP_KERNEL | __GFP_SKIP_KASAN,
+> GFP_HIGHUSER, and GFP_HIGHUSER_MOVABLE) under CONFIG_KASAN_HW_TAGS:
 >
-> Pages that userspace can map with PROT_MTE must not carry an in-kernel
-> KASAN tag. Otherwise, tags cleared or written for userspace mismatch
-> page->flags and trigger false positives when the kernel accesses the
-> page through page_address().
+> 1. Reset page_kasan_tag() to KASAN_TAG_KERNEL (0xff) across all sub-pages,
+>    and
+> 2. Return a match-all (0xff) linear-map pointer from page_address().
 >
-> GFP_HIGHUSER_MOVABLE already sets __GFP_SKIP_KASAN, and arm64's PROT_MTE
-> paths rely on it. However, since commit 25c17c4b55de ("hugetlb: arm64:
-> add mte support"), HugeTLB pages can also be mapped with PROT_MTE while
-> htlb_alloc_mask() still uses GFP_HIGHUSER for non-movable hugepages
-> (runtime gigantic hugepages by default, or any buddy hugepage when
-> CONFIG_MIGRATION=n). Moving __GFP_SKIP_KASAN to GFP_HIGHUSER fixes those
-> false positives, as well as the same mismatch on GFP_HIGHUSER shmem
-> mappings.
+> Tested on arm64 with CONFIG_KASAN_HW_TAGS under QEMU (virt,mte=on) with
+> kasan.mode=sync, async and asymm.
 >
-> This also speeds up non-movable user buffers such as DMA-BUF and DRM/GPU
-> allocations by skipping per-granule tagging and poisoning. On an
-> Armv9.2-A device (6.12 kernel, kasan.mode=sync), 32 MB
-> /dev/dma_heap/system alloc+free latency drops by ~80% (~59% alloc, ~98%
-> close), and an app-loading OpenGL benchmark improves by 15-23%.
->
-> Trade-off: callers that access GFP_HIGHUSER pages through
-> kmap_local_page() or page_address() (such as ramfs, pipe/FUSE buffers,
-> kexec, and RDS) lose HW_TAGS checking on those pages. None store kernel
-> structs there, matching the existing trade-off for GFP_HIGHUSER_MOVABLE.
-> Generic and SW_TAGS KASAN are unaffected.
->
-> Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Ryan Roberts <ryan.roberts@arm.com>
 > Signed-off-by: Jeff Xu <jeffxu@chromium.org>
-> ---
 
 Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
