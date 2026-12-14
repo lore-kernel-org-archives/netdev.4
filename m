@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.77.167.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238106;
-	b=Pm8zdQIxuMZ40BK1xEmzqUv5eYdpS6z3BlMUOJKUUvM9NWhyAbeeU1uOwp3Cry80WUE4
-	 sIXE4eGLY9E3i7fTIF5k0CJ/qB0BAeP1eXdh/j8Q3azPNGXDPm4cSZM/ungovJbavZZ9A
-	 oyYjhn4oYo9id+tPzwDdWWYz7bELXlLNDoXNZh7lWVin3XFUKeFuU5rwuFUw4jWUpweHn
-	 KaQoXPCVBbtJRCDj0w9Vw3xNrswaNHu/xwlBwarksHb6T+pwvugFiPHiGuyZrxv0b+M87
-	 DqHTOV5Ezxallk3Sk7ZtLlSnHqxCXnkYWPDGBEEUjw4xRKgwLWXJ/3QkHDGRw7gzkPg==
+	t=1797238533;
+	b=BdwZGnvmriqScX9bIomiOiaBjiYGn9cFhLYe7NnrfR4hGqxmhqD9FcajXyP1kAsVhh3k
+	 0TereulW1E0h4SSO8uudZgZMGhgrrpGq7HhMNwvRQsr4D16SGVoZnkHss3ZJ88BjLk9IO
+	 9Zx2k4zBFJx4rSE5Uz1rs/2GluxJLQgxulpVYOBFcRD7H+pfK+o+e1yDejxSwb4mwL4pX
+	 AKPVGoGX4reHWTukOe6dDMJU9gIzRsAvDpQye2M90Cd1RL8kA3xncxqMUoWsQ7VMPleil
+	 Q8SFiK9VUE3f+qyvr53ZghNXsmpfFsB96T1z46xnHdK89e1knDZaA/jO2O2Y+08AKaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238106;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=C28xn7XE+qo716lrUd8/DCQGHdAYN9FKma+ZyAxJiLY=;
-	b=r/uv2t6Jf3VpmOuiujqncbYZF4ogZtXez5T1zcTY2ocp7ASfABsa5m/Wrn9INKt07WKQ
-	 yyxxIymdoxbnPm8IdhF6xZoEoaTQEjA1BCHh9O2qysReVrNybCnb4WeqZ+Y0Jj/rgprCW
-	 HwR+SXxEsPDnVcRZOTkwVXYvIqdd8LCHZ47UqFG8fvdgDHtqlMwKi5dmAVTc/KptCFio+
-	 sx2ZFbPfWEtRbknptggr5JtJG9c+VuBKcyqbSo80+5TwXghDOPxCPVr+MEm6FojtSkpHc
-	 38aeecPodpxEHloCkDGyyzUNT5jknmbJnDM7IBRTTqzJj0A2MhpryJVqB1urTfx0n/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+	b=f1yXbCpqDochHinm46arwqPFijftoE1+nNVvjpbXaKy9YOdlyIC6vA5zC1EfpBjdjbwj
+	 7y5ElUj8K4dZQ9bV9ti1MXfwMRP94qDPiL0a47K/cGqowp8HvrQfINOHBxEh1UrUYSLGX
+	 wEx4dDiJKS7yhtI4ZQSa0PFFICPTTy7VZ+azUUfBhIUj1082BsC74HhbBSIP8U2mFE7UM
+	 srcBiIrmpJd/v8X8IHfAkeGLPi4Xid7n5LOgz1+wLwV9Jd4jU9IFHjlHfoyCZVCSphoHq
+	 JqownSmE2spp+TQmk/4+S1Epfwqxv2iJEzqGxYcGsFa7YhhvKQpQ3dzhv+VCxpbNt7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ens-lyon.fr;
-	spf=pass smtp.mailfrom=ens-lyon.fr;
-	dkim=pass header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=AcdYp1Xq;
-	arc=none smtp.remote-ip=140.77.167.80
-Received: from lxc-smtp1.ens-lyon.fr (lxc-smtp1.ens-lyon.fr [140.77.167.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWrTlH1Q;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F09606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 08:48:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F09606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ens-lyon.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ens-lyon.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE14606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 08:55:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FE14606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=AcdYp1Xq
-Received: from localhost (localhost [127.0.0.1])
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 6043122063B;
-	Mon, 14 Dec 2026 09:48:17 +0100 (CET)
-X-Virus-Scanned: by amavis-2.13.0 (20230106) (Debian) at ens-lyon.fr
-Received: from lxc-smtp1.ens-lyon.fr ([127.0.0.1])
- by localhost (lxc-smtp1.ens-lyon.fr [127.0.0.1]) (amavis, port 10024)
- with ESMTP id 56sTSS_QNji1; Mon, 14 Dec 2026 09:48:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ens-lyon.fr; s=2024;
-	t=1797238097; bh=C28xn7XE+qo716lrUd8/DCQGHdAYN9FKma+ZyAxJiLY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=AcdYp1Xqo4eGffGMvtESiCBufGPSZGdarLsVDw3YXfnp7hQPoD7ldASaW6eMKKcrz
-	 EwHRywta70bi8rK3AMxwH8XkxsyScPha3wcrEPolVLGS901+L2Js4eZhoWdWqcIuCJ
-	 O+zRGPP05e1+qscsdUnYa8SMWfFpmTXcEbjMrbuVFrSr/M+sfBa51trzzZ1FUKw3CR
-	 wiZJTp+YIAQparJb9rdvjC84ALve5Su30CtKZpwsMDTJZY+Uqlgj3PSkklSdc/8ldt
-	 YV+oLOmTxlhvzoF4JWYwSlstmYaK0CNIGJ/7AhgFUcDuIjjXfRMwNYz5KionvinYmL
-	 scLF2tPC2CjYg==
-Received: from fq-codel-lab.lip.ens-lyon.fr (dhcp-13-199.lip.ens-lyon.fr [140.77.13.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTPSA id 6E2772202A6;
-	Mon, 14 Dec 2026 09:48:16 +0100 (CET)
-From: carina.deaconu@ens-lyon.fr
-To: netdev@vger.kernel.org
-Cc: thomas.begin@ens-lyon.fr,
-	jhs@mojatatu.com,
-	jiri@resnulli.us,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: [PATCH net-next v2] net/sched: fq_codel: choose random fat flow to drop from, if multiple are equal
-Date: Fri, 11 Dec 2026 19:10:54 +0100
-Message-ID: <20261211181054.3255-1-carina.deaconu@ens-lyon.fr>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWrTlH1Q
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f49818eabfso20929085ad.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 00:55:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797238532; x=1797843332; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+        b=UWrTlH1QNuPvM1knWiPRM67eOUsc3T8tmh3j+ep+3O4IOthLW4BBlGnAirkfcuGrLK
+         P2gQYJ49JsfLuAPswUgUcLZqBRhAFesABWHq/yyYjsQcRGFzAa8CdOt8isVhzgdGkQes
+         JOZYcKH0lk4S6rDLgDuOsbPU7q3PY1FL6xKaQSbNcNbTBoiIa8qVvZOJST07QeoYI3fv
+         NbNo4PGc95TAQWn+0ILloSUXymYYYNRhJncVJuzGgkVjNnWDz6u/Nda1irj4c/bBLiEQ
+         dH6gYwlk0wuS7oGUgcNnfe18waX+syx29DJjoSLKWYMbAdiZWsl1YfnUsPcb3aOhu+VO
+         ddVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238532; x=1797843332;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+        b=pHgS056bx4cTkO7HqO3MplVVCWlovnubWE21FFHGbvQAo1Vcm6RTE7992ktx5kENG7
+         LaotydhmIEMDK/RN5l9A3X1jkbFMt3OmybxemayA6QBDeaebR2bBKpl0lZGPo0Cx6EBb
+         cKdozOnVttHU28d/ZhC+F62eo09kTKXwW2hoMAIPxkmBkTFB96q6Fwx2mFP/Q4e+segk
+         hGTMS7Lv7hYwqRYrHoTruhh+u5DZud1+UD2cjLu2YPmFozV3/YZ/Y0NcIBtVpRVTtzJH
+         KM1LzITmL5SOoGnOEOjzrs6lzvFlSgS5xTmN1gqpe0yRqqoWEvm9PZBBWWyOyYHDRV1n
+         /fkQ==
+X-Gm-Message-State: AB4q+uHRn4T19gDVXz3HlPA6NlqsjVJd+aJ86GCXRT+gLhTQJfSDVrvm
+	MYhBVfh5PaWTv0ncaAJ2r6cQ6zetX3+P4WY7iU4AV6rN5VPul6dm7B1B
+X-Gm-Gg: AZFdTZdFKVdSUizoleISb7q4we2tMI0+WWeORpWYz0HqqaMx/Y998axNLltDEGTQ/Er
+	OtqrHBongZSlyIdK52DM25felGSvpc/3F5wPD5EwKVCsY71XFU+0BW1osjX+HVh/g8bTErvq5gd
+	du3LobGA6FsqLZLgth0o9+WFY+xltJnzRB3ePXhuqQe1X4W2FhoKB/o+ITT7B0iyiEcNi+nFDIn
+	CIu6QIaLtGHt7t1e8FTNoY2oLxfqtrf2GYwU8iRMwa/39eo47P6xj/5qkk5CKQTcPfXJgDA4FQu
+	xA9U4eafVrYBxdmJqhuNuACkytVGJ9gTb9EwfPksxCvgK+7gTxa/W9qGuBJ81pvYc18KvBJmwBF
+	XlvYTZ0LCS6vlZcsbLyYJqAspNMk6V0DesUppjqJWh2rrF9966BfKTvjl89HkOqsNgPOvo/Cd7B
+	emnRG6jpH4dUfpMlph9SK43LpDlcObknacYNq//lGNtWgmoKDUsoe2VDlmyuLwYTaaZIbdeaYUI
+	365f7W0l5VyfkBWd5qh6gLzISeCo45yuvhyGHa240BbFdaKEcWJ1D9ijrSq8GP3VJOddV04jBwq
+	d79iAfHBz+WF/LXhztnAtPzpHldqVf9hTGESFKiH86YH/77jytZVgYYEtFWC5vlfvxk+tsSH7/G
+	odMVNEhb0VdFYyg==
+X-Received: by 2002:a17:90b:3f8f:b0:3ad:6090:a190 with SMTP id 98e67ed59e1d1-3b8ea0198a7mr4898592a91.41.1797238531826;
+        Mon, 14 Dec 2026 00:55:31 -0800 (PST)
+Received: from ping1137.eml (n058152022233.netvigator.com. [58.152.22.233])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f1f9sm16321385a91.14.2026.12.14.00.55.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:55:31 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+ Simon Horman <horms@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, stable@vger.kernel.org,
+ Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
+Subject:
+ Re: [PATCH net 1/1] nfc: llcp: fix use-after-free when purging local tx_queue
+Date: Mon, 14 Dec 2026 16:54:52 +0800
+Message-ID: <20261214165452.342750-ping-xuyuqiabc@gmail.com>
+In-Reply-To: <1792999447.107874-1-xuyuqiabc@gmail.com>
+References: <cover.1791171477.git.xuyuqiabc@gmail.com>
+ <1792999447.107874-1-xuyuqiabc@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,106 +104,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+Hi David,
 
-Original bias: When the FQ Codel queue capacity is reached and we proceed
-in fq_codel_drop() to drop packets from the "fat flow" (the flow with
-the biggest size), if there are two or more equal "fat flows", we always
-drop from the first flow found (the flow with the lowest index).
+A gentle ping on this one.
 
-Fix: When searching for the "fat flow", keep a candidate count and, if
-there is more than one candidate, choose a random one to drop from.
+  [PATCH net 1/1] nfc: llcp: fix use-after-free when purging local tx_queue
+  https://lore.kernel.org/all/1792999447.107874-1-xuyuqiabc@gmail.com/
 
-Reported-by: Thomas Begin <thomas.begin@ens-lyon.fr>
-Reported-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
-Signed-off-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
----
-Changes in v2:
-- Remember first_idx in the first pass and use it directly if ties<=1
-- Start the second pass from first_idx (only if ties>1)
-- Use get_random_u32_below(ties) instead of modulo
-- Improve variable names
-- v1: https://lore.kernel.org/netdev/7336ca91af4536c2a1a96ca60700a815@ens-lyon.fr/
+It holds Reviewed-by from Simon, and the two AI reviews (Sashiko and
+Clashiko) came back without findings. Patchwork still shows it as
+"awaiting upstream", and it has not appeared in net.git or in the NFC
+tree, so I wanted to check whether it is in your queue or whether
+something is missing from my side.
 
- net/sched/sch_fq_codel.c | 31 +++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
+If it needs a rebase or a different subject prefix for the NFC tree, say
+so and I will repost it.
 
-diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
-index e0fcda26f..4e05ca5ee 100644
---- a/net/sched/sch_fq_codel.c
-+++ b/net/sched/sch_fq_codel.c
-@@ -13,6 +13,7 @@
- #include <linux/in.h>
- #include <linux/errno.h>
- #include <linux/init.h>
-+#include <linux/random.h>
- #include <linux/skbuff.h>
- #include <linux/slab.h>
- #include <linux/vmalloc.h>
-@@ -139,9 +140,9 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
- {
- 	struct fq_codel_sched_data *q = qdisc_priv(sch);
- 	struct sk_buff *skb;
--	unsigned int maxbacklog = 0, idx = 0, i, len;
- 	struct fq_codel_flow *flow;
--	unsigned int threshold;
-+	unsigned int maxbacklog = 0, first_idx = 0, ties = 0, pos = 0;
-+	unsigned int pick, drop_idx, i, threshold, len;
- 	unsigned int mem = 0;
- 
- 	/* Queue is full! Find the fat flow and drop packet(s) from it.
-@@ -154,14 +155,32 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
- 	for (i = 0; i < q->flows_cnt; i++) {
- 		if (q->backlogs[i] > maxbacklog) {
- 			maxbacklog = q->backlogs[i];
--			idx = i;
-+			first_idx = i;
-+			ties = 1;
-+		} else if (maxbacklog > 0 && q->backlogs[i] == maxbacklog) {
-+			ties++;
-+		}
-+	}
-+
-+	if (ties <= 1) {
-+		drop_idx = first_idx;
-+	} else {
-+		pick = get_random_u32_below(ties);
-+		for (i = first_idx; i < q->flows_cnt; i++) {
-+			if (q->backlogs[i] == maxbacklog) {
-+				if (pos == pick) {
-+					drop_idx = i;
-+					break;
-+				}
-+				pos++;
-+			}
- 		}
- 	}
- 
- 	/* Our goal is to drop half of this fat flow backlog */
- 	threshold = maxbacklog >> 1;
- 
--	flow = &q->flows[idx];
-+	flow = &q->flows[drop_idx];
- 	len = 0;
- 	i = 0;
- 	do {
-@@ -174,12 +193,12 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
- 
- 	/* Tell codel to increase its signal strength also */
- 	WRITE_ONCE(flow->cvars.count, flow->cvars.count + i);
--	WRITE_ONCE(q->backlogs[idx], q->backlogs[idx] - len);
-+	WRITE_ONCE(q->backlogs[drop_idx], q->backlogs[drop_idx] - len);
- 	q->memory_usage -= mem;
- 	__qdisc_qstats_drop(sch, i);
- 	qstats_backlog_sub(sch, len);
- 	WRITE_ONCE(sch->q.qlen, sch->q.qlen - i);
--	return idx;
-+	return drop_idx;
- }
- 
- static int fq_codel_enqueue(struct sk_buff *skb, struct Qdisc *sch,
--- 
-2.53.0
+Thanks,
+Yuqi Xu
 
