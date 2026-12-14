@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218173;
-	b=EV4Hg9Uhtm4zfijhWFmkBki9ZZEe6f7RSnRpw79kPCW3U2DgbUd1g42Midhhn6pBpwDO
-	 45OucSWJ6zyQhzwA+GdfsrKqozKSX+zv80DeZYE0J7wuO17Zoq5T9XntAspMMjRrnyWc/
-	 6M1f6P42OQBLpmnwryZL2e9XVl86IrXlffxypfkq076gkbMslb+n5n4CQVbmqtDQypCmo
-	 eEfR9NDb6noUCla2k8k4OLHipNIrzO/5ImBCwBN9p/CEdWbLm7MFG4OFy69L1/HfZ8Fjx
-	 aCNXmNENGaSSVEATiMZ4GcPD444c4kCHLt/sabcuJWWiPPNVcgEP8Z0S7CQSrOcan/g==
+	t=1797218466;
+	b=5JYvftdqCSDVJmJHZjnlDK2ALmtFrHj56R2/BC5ueuZ4/TIhgZ/EQiU1Ux1EPuNRQ/Vg
+	 7HNfIPDQZ2RjnJI9Z/7hHIxwaDmBo/ZJb9VUPrHSxJIO7R2nAJekWWwyx5s3KOD2xTnFs
+	 aTBp9oj/BNI/You4aYZ/NUslA1kC5jyC0MlpYWVeNGB8wXLCS6DLjyukSDwZliViAtfnN
+	 Mc6FTfaxzPEdJzwz4uYveAhBzSUzrLe7ZWMemUOH7yFSei1gFcBNhbjDCJB3EY8ZN/NOt
+	 LG6vXnhwKtzb+C3JpbNZshfSz5De1r296cx4xoRiuVU2BMCUVp1B+o3/79LbQG7tlPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218466;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eR2IFdiD53kAqVM9FpEaprkCa0GTrLQ4aFm0Mc5ml+E=;
-	b=Lj+dVzKm/My53r5estO1XMW0tbCeLTu5IK/gjjKAB5Qc08jSx8iGfAv4Gj7+daLPIn/7
-	 s5Yp9zU1i49jXnae2ywFho2M1E5GlzASnJU7ioHlYFW84vVghSl4Oey2GOiFxpkEmMa9T
-	 qPcjT+ieuEY/RJohq+/ilAgWTpQNp/RrPlwy8Np9ol918R0LP/kUZQsLL/k5dE1cfl78X
-	 NuZ+MV3WS3lf9EgeLL6ySMFyMJVyhAb3pwO+mFUPSyeNltFj/6A7FbVjO1oJQMoE/Q8HB
-	 82yISOO/jQ4bsnIBq45bvdJ/iDASY6RhDh/MR04XuBom6e0iuRzDGUzJi3K+5Inmbzw==
+	bh=CbpjrEk69Ody96nKxcxPvjDKuiEC2DiY2QTZfELU4q4=;
+	b=NFe5mGONN4ZajofNGTUbGnDXv5faxwmH2U83e1LpHH20JIhYhKgCZgBLBof/v4S73Wa0
+	 ALCcSjCoMZ+3HqmKGFvZ55C//n2AFIUeECpcSmQOjveQzq4mKDpyLJd8MNkThNSbFoBq6
+	 x958whWyJG1X0c2t7gv/LbdwRPM0CQ4ZGGsO3+xpcPZUW1578yrOBVbSQamnJrAwfs2ZW
+	 EwXObix6uwhsTugDRcXlUaFKxRPeDqoU8EYIS9iVBAd8mSUez+ZnWlHkb0h3agjDV2ii6
+	 X1gLGqIAzZq0hSxzm20m+PpxExsFTMD+wjmuPtZkeU9p2ZWZmc2o30dldO+CCkGs2Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SkhHwq3p;
-	arc=none smtp.remote-ip=95.215.58.138
-Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gy0Q97vd;
+	arc=none smtp.remote-ip=95.215.58.189
+Received: from mta1.migadu.com (out-189.mta1.migadu.com [95.215.58.189])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51541606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51541606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E46606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:21:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E46606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SkhHwq3p
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gy0Q97vd
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=HjdBFCw+jTTpipoMnnu3TBMSp/3WZ/ftF+bftPIUMZ8=;
+DKIM-Signature: a=rsa-sha256; bh=9ilpI+1/PaaSN8EsjwCAFmlKSKCe+vS5aPO08PyvZiA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797218170; v=1; x=1797822970;
- b=SkhHwq3pxbWmHf6YyHleHRQC8Nmh8VekETSfkeZOz2hAol7Pgl2YtfEbaYJIFhhKms1xz2Um
- Fu9vjzExZH4oj4yYQB3i8MxAQ4CP6RlSVawBPw4c349qCo5OuRHP6r2jklamLHhnxxsPvggzR9i
- O6ec8f3fJG81BMZ5E8olPnnE=
+ t=1797218462; v=1; x=1797823262;
+ b=Gy0Q97vdmS3BB3ync3GljdnmW6n413Mpd/vC+Ct4g1bTMl99AzMKXb1w+ujuahzUvxR3+umG
+ j5recPWjBjucBS+uzjZFdfYzZlo2Ioe8PyJcj+LKodN0K73j7rlOahmsV4LxJFM7L8v/56RTAwh
+ P6rhpfJ7kAcr3yvBr70HX3i8=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 3d3bfcff2ba2c960;
-	Mon, 14 Dec 2026 03:16:10 +0000
-X-Mizu-Trace-ID: 3d3bfcff2ba2c960
+Received: by mta12.migadu.com with ESMTPS id 63d80672103f3d9b;
+	Mon, 14 Dec 2026 03:21:02 +0000
+X-Mizu-Trace-ID: 63d80672103f3d9b
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 11:16:02 +0800
+Date: Mon, 14 Dec 2026 11:20:56 +0800
 From: Hangbin Liu <hangbin.liu@linux.dev>
 To: Dave Seddon <dave.seddon.ca@gmail.com>
 Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: Re: [PATCH iproute2-next 01/15] ip: seg6: reject an invalid hmac key
- id
-Message-ID: <ax9fcpYFE9Bf6J0X@fedora>
+Subject: Re: [PATCH iproute2-next 02/15] ip: vti: keep the tunnel's device on
+ change
+Message-ID: <ax9gmPidlK5LSDKZ@fedora>
 References: <20261213230529.2107201-1-dave.seddon.ca@gmail.com>
- <20261213230529.2107201-2-dave.seddon.ca@gmail.com>
+ <20261213230529.2107201-3-dave.seddon.ca@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,62 +67,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213230529.2107201-2-dave.seddon.ca@gmail.com>
+In-Reply-To: <20261213230529.2107201-3-dave.seddon.ca@gmail.com>
 
-On Sun, Dec 13, 2026 at 03:05:15PM -0800, Dave Seddon wrote:
-> The seg6 and seg6local parsers ignore the result of get_u32() for
-> "hmac", so an invalid key id is ignored. The id stays 0, which means no
-> HMAC, and the route is installed without one:
+On Sun, Dec 13, 2026 at 03:05:16PM -0800, Dave Seddon wrote:
+> "ip link change ... type vti" reads the tunnel's current options first,
+> and reads the bound device's ifindex with rta_getattr_u8(). An ifindex
+> above 255 is truncated and sent back, so a change of any other option
+> moves the tunnel to another device, or to none:
 > 
->   # ip -6 route add 2001:db8:5::/64 dev lo encap seg6 mode encap \
->       segs 2001:db8::1 hmac x
+>   # ip link add d0 index 257 type dummy
+>   # ip link add v0 type vti local 192.0.2.1 remote 192.0.2.2 key 5 dev d0
+>   # ip link change v0 type vti ikey 6
+>   # ip -d link show v0
 > 
-> Reject the value instead. "hmac 0" is unchanged: it still installs the
-> route without HMAC.
+> The tunnel is now bound to lo (ifindex 1). vti6 does the same.
+> 
+> IFLA_VTI_LINK is a u32. Read it as one.
 
-Fixes: e8493916a8ed ("iproute: add support for SR-IPv6 lwtunnel encapsulation")
-Fixes: 8db158b9caac ("iproute: add support for SRv6 local segment processing")
+Maybe add
+
+Fixes: 735793390700 ("iproute2: VTI support for ip link command.")
+Fixes: 2f7fbec2eb0e ("iproute2: VTI6 support for ip -6 link command.")
 
 > 
 > Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 > ---
-> Tested on x86-64 with seg6 and seg6local End.B6. Before, "hmac"
-> followed by x, 5x, an empty word or 4294967296 exits 0 and installs the
-> route with no hmac. Now each is refused. 0, 5, 0x10 and 4294967295 work
-> as before.
+> Before, with the device at ifindex 256 or 65536 the tunnel is left with
+> no device, at 257 it moves to lo, and at 2147483647 it is shown as
+> "dev if255". Now it stays where it was. An ifindex up to 255, a tunnel
+> with no device and "change ... dev OTHER" work as before.
 > 
-> While testing I found that get_u32() takes some negative numbers:
-> strtoul() negates them, so "hmac -18446744073709551611" installs key 5.
-> That is in the helper and changes every caller, so I will send it
-> separately.
+>  ip/link_vti.c  | 2 +-
+>  ip/link_vti6.c | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
 > 
->  ip/iproute_lwtunnel.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/ip/iproute_lwtunnel.c b/ip/iproute_lwtunnel.c
-> index b8454c7d..91cc772e 100644
-> --- a/ip/iproute_lwtunnel.c
-> +++ b/ip/iproute_lwtunnel.c
-> @@ -1013,7 +1013,8 @@ static int parse_encap_seg6(struct rtattr *rta, size_t len, int *argcp,
->  			NEXT_ARG();
->  			if (hmac_ok++)
->  				duparg2("hmac", *argv);
-> -			get_u32(&hmac, *argv, 0);
-> +			if (get_u32(&hmac, *argv, 0))
-> +				invarg("\"hmac\" value is invalid\n", *argv);
->  		} else if (strcmp(*argv, "lookup") == 0) {
->  			NEXT_ARG();
->  			if (lookup_ok++)
-> @@ -1569,7 +1570,8 @@ static int parse_encap_seg6local(struct rtattr *rta, size_t len, int *argcp,
->  				NEXT_ARG();
->  				if (hmac_ok++)
->  					duparg2("hmac", *argv);
-> -				get_u32(&hmac, *argv, 0);
-> +				if (get_u32(&hmac, *argv, 0))
-> +					invarg("\"hmac\" value is invalid\n", *argv);
->  			} else {
->  				continue;
->  			}
+> diff --git a/ip/link_vti.c b/ip/link_vti.c
+> index 2106a9d2..c596e664 100644
+> --- a/ip/link_vti.c
+> +++ b/ip/link_vti.c
+> @@ -101,7 +101,7 @@ static int vti_parse_opt(struct link_util *lu, int argc, char **argv,
+>  			okey = rta_getattr_u32(vtiinfo[IFLA_VTI_OKEY]);
+>  
+>  		if (vtiinfo[IFLA_VTI_LINK])
+> -			link = rta_getattr_u8(vtiinfo[IFLA_VTI_LINK]);
+> +			link = rta_getattr_u32(vtiinfo[IFLA_VTI_LINK]);
+>  
+>  		if (vtiinfo[IFLA_VTI_FWMARK])
+>  			fwmark = rta_getattr_u32(vtiinfo[IFLA_VTI_FWMARK]);
+> diff --git a/ip/link_vti6.c b/ip/link_vti6.c
+> index 7362f336..f2124737 100644
+> --- a/ip/link_vti6.c
+> +++ b/ip/link_vti6.c
+> @@ -103,7 +103,7 @@ static int vti6_parse_opt(struct link_util *lu, int argc, char **argv,
+>  			okey = rta_getattr_u32(vtiinfo[IFLA_VTI_OKEY]);
+>  
+>  		if (vtiinfo[IFLA_VTI_LINK])
+> -			link = rta_getattr_u8(vtiinfo[IFLA_VTI_LINK]);
+> +			link = rta_getattr_u32(vtiinfo[IFLA_VTI_LINK]);
+>  
+>  		if (vtiinfo[IFLA_VTI_FWMARK])
+>  			fwmark = rta_getattr_u32(vtiinfo[IFLA_VTI_FWMARK]);
 > -- 
 > 2.56.0
 > 
