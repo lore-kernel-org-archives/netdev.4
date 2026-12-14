@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213743;
-	b=A2kIlrLgB23cM5ybv2j9MHLxAvCJ3ajhsF+D3Hw2TsWiqts7etunbEtvsyPA/oQrB2QU
-	 OkCi8gwlka9s75KSlbvQA3/PoVSpFwFFAyU5EE5xQXskACxQ48Yai6moWDXNH2rMl51Zs
-	 weL/E7mf++IHmMZEgAgsySWu0kLwuE7GYVWpVrEES8NSd7jDtcftl6+tCq63qd/gzg8PI
-	 AoUTWiw+FXCwKm6sz5auXiz+bWAXVuhgHP5F5NW7vLMWhQtnHkgfLbg2zXZPEvng+VIvU
-	 RH7XBCE41NgSw0d8Jx1dKzH00mYC2oAQl6gPUo++Y3wNaveX2DFURMIAizFkr9YP+lQ==
+	t=1797213766;
+	b=RKeIFBUQwuspJOlRsuslrTJw6WXaUj9R68QQjepWDdv+JXPXuNn9VDyKeKkBtx/UAqva
+	 d+9eXzyTQhhBp7+vItP5pQgGLK+UxeMAb+uerOQ0ELgIokz3iVovvOfAUEPe39GGEjmO8
+	 m9UPOTxFLvjFt61ah1D11VKzrRSL0/nwCuFDEczIO7ilafqzu67TzI+rWqzFmUmoZMh/x
+	 qpupAPqih1oHb1HBN+C3rMEPRjG9NI719J1DbKqnIBmqrbzuct9P6viZXXN0obRsK2k3W
+	 hjD9KcrLQC+IS8jQLEVUSHz6g8dHXBwIzfu317dER3xj/FkAE508HcL0L9lwsOuqH8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213766;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=rvWvB425bll8LxgRqLd2wJiHaiCMOZ++G3djFdoJ2jM=;
-	b=1dUHT7bT+oLwwKkkI/dtBAKIzopeHFORvnXDJxDHOVJVbOf0Vkwo+ZkGKO6aMIHWP6dk
-	 lvIJOLV55jb5asSLfrmcJzM+in+p/sUZwILONIXq7/k5Mpvk3FhkBT64xeT7K1/TFXvPz
-	 Bhd9YpJAnnK3sMH/8+87C9mVrscvVecGRD3ibVdtzuGgg72HwmMO3dVU5DY/eIkWjoSpA
-	 L15a7brkW4NscfsdcSPF7lg7FQhrP/rRNdgtzcKx4SXvufy8gxW4QQhm1xblHVhBA4nit
-	 lA+mo3GPX9TLvuAISdkRujUMCwPa5yfGu0EsU9aI0v9dn6NoxWbr/2DJAesrfWkl5jw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=h0Eh21NDCSjsEF6fuJgFZbgY6pNsFCyyqfn2dZwpLsw=;
+	b=KkdsRa0KPgf16H5jDl2fL9RQWRpOCl06HIW8TNTihwVvwVM1yeaMhZduR/MwRydF0hxe
+	 zF7Bds11kzayGsl6Yni7AX2iGgtfi9WMgs/ya1DozjOK/FAmACrrJ1p2mWdCWXA0WAL5D
+	 PbCANg+0JAqJ49vANF+yfcGJFgGdtZzWKuoLpHJ2nbHhGc2oRCS6G86s+SBokhe6r0qQa
+	 meTd9bLoeGnoVIUX4uPSqE9Ju3laeR9XIcAUJZt7DBCM1ocYDb47wjmHFE4vRw/ZZGjUm
+	 rtgfXg4WoGPo9wGoy5rm70/9dHZ2XApun0cD3z/VeCkeoVlXgiE62JQnB902mRWUq+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG;
-	arc=none smtp.remote-ip=91.218.175.143
-Received: from mta0.migadu.com (out-143.mta0.migadu.com [91.218.175.143])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q6SNevbK;
+	arc=none smtp.remote-ip=91.218.175.161
+Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9359C606A329
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9359C606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9622B606A327
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9622B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q6SNevbK
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=H4fV5prBW4flYJKuUoGb87Zw2kPFJBnlOsi8+qmlgVY=;
+DKIM-Signature: a=rsa-sha256; bh=+rp/9INGF1reJ0v5PleWDKIc2KSGBcfurAz3dJHbFZM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797213740; v=1; x=1797818540;
- b=W2aA0RqGUOJHCanmc+qNHVSAS6JR8s3ld/JHDYLOXRw0WxcZoVRaA1lCpiJLOSikel2sW3cx
- jOEJlHcuHSpy2n8l42kfSmiRkHGMKiDbw4dpsxwc23hJ6vo1bgYpycBuSCj4bRJFi1sKblUUZrL
- zM0zG97Y7W3U3AsZZRJYDYWk=
+ t=1797213763; v=1; x=1797818563;
+ b=q6SNevbKlUpZgQsMWL7oqoJgvqokauUH18iJcUpn8ELOEw9FW75Ln4QWNhPYCh3isSl2Zqle
+ J6sW6Nc9Q39+YZjrFWJzGcPUIm4NXSf8kDUc6y5s3B9Gj10oc1LwDCZ0mRJTDY/CrL1VxcoEOri
+ 1DLGYzxzSjM4U5Qax3ylw9ME=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e2e2d4ae04c0b63e;
-	Mon, 14 Dec 2026 02:02:20 +0000
-X-Mizu-Trace-ID: e2e2d4ae04c0b63e
+Received: by smtp.migadu.com with ESMTPS id e069bb19d24c382b;
+	Mon, 14 Dec 2026 02:02:43 +0000
+X-Mizu-Trace-ID: e069bb19d24c382b
 X-Migadu-Flow: FLOW_OUT
 From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
 To: netdev@vger.kernel.org,
@@ -84,10 +85,12 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org,
 	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net-next v2 0/6] net: avoid stack canaries in TCP/IPv4 fast paths
-Date: Mon, 14 Dec 2026 11:01:37 +0900
-Message-ID: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+Subject: [PATCH net-next v2 1/6] tcp: avoid a stack canary in __tcp_select_window()
+Date: Mon, 14 Dec 2026 11:01:38 +0900
+Message-ID: <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,102 +104,125 @@ Content-Transfer-Encoding: 8bit
 
 From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
-passes the address of one of its locals to another function needs a stack
-canary. The canary is set up and checked on every call, also when the
-local is only used on a path that almost never runs.
+__tcp_select_window() passes the address of two locals to
+mptcp_space(), but only for MPTCP subflows.
 
-This series removes the canary from functions of the TCP/IPv4 fast paths,
-by returning results by value, by using storage that is not on the stack,
-or by not calling a function that has nothing to do.
+With CONFIG_STACKPROTECTOR_STRONG=y, this forces a stack canary in
+__tcp_select_window() for all TCP sockets.
 
-Patch 1 returns the two mptcp_space() values in a structure, so that
-__tcp_select_window() no longer needs a canary.
+Return both values in a small structure instead, following commit
+7a4cd71fa451 ("net: add vlan_get_protocol_offset_inline() helper"). On
+ABIs that do not return 8-byte structures in registers, the compiler
+uses a hidden stack return slot instead of passing two out-pointers.
 
-Patch 2 changes ip_neigh_gw4() to take a pointer to the address, like
-ip_neigh_gw6(), so that ip_finish_output2() no longer needs a canary.
+While we are at it, do not compute tcp_space() and tcp_full_space()
+for MPTCP subflows, their values were overwritten.
 
-Patch 3 uses pskb_may_pull() in icmp_filter(), so that
-raw_local_deliver() no longer needs a canary.
+$ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
+add/remove: 0/0 grow/shrink: 0/3 up/down: 0/-51 (-51)
+Function                                     old     new   delta
+mptcp_space                                   87      86      -1
+tcp_connect                                 5892    5876     -16
+__tcp_select_window                          706     672     -34
+Total: Before=24077707, After=24077656, chg -0.00%
 
-Patch 4 turns skb_try_coalesce() into an inline wrapper over a function
-returning its results by value, so that its callers no longer need a
-canary because of it.
-
-Patch 5 returns the result of the TCP receive coalescing by value, so
-that tcp_rcv_established() and tcp_data_queue() no longer need a canary.
-
-Patch 6 calls bpf_skops_write_hdr_opt(), which needs a canary, only if a
-BPF program reserved room for TCP options.
-
-The bloat-o-meter numbers are from gcc 16.2 on x86_64. The functions
-named in patches 1 to 5 also lose their canary with clang 23.1.6 on
-x86_64, with and without ThinLTO, and on arm64.
-
-On v1 (x86_64, gcc 12.3, CONFIG_STACKPROTECTOR_STRONG=y), single-CPU
-loopback 1-byte TCP_RR showed -151.8 instructions:k/tx (-0.45%, CV 0.01%)
-and -23.5 branches:k/tx (-0.31%), with bpf_skops_write_hdr_opt() dropping
-from 0.04-0.12% to 0.00% in perf profiles; wall-clock tps/cycles (~0.5%)
-were within code-alignment noise (details in the v1 thread).
-
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 ---
-Changes:
-v2:
-  - Rebase onto latest net-next and refresh bloat-o-meter numbers.
-  - Collect Reviewed-by from Simon Horman for the series.
-  - Summarize the v1 runtime perf measurements in the cover letter.
-    (Gang Yan)
+ include/net/mptcp.h   | 13 +++++++++++--
+ net/ipv4/tcp_output.c | 14 ++++++++++----
+ net/mptcp/subflow.c   |  9 ++++++---
+ 3 files changed, 27 insertions(+), 9 deletions(-)
 
-  Patch 1:
-  - Document the ABI trade-off on architectures that return 8-byte
-    structures via a hidden stack return slot instead of registers.
-    (David Laight)
-
-  Patch 2:
-  - Pass a static const __be32 holding INADDR_ANY to the new
-    ip_neigh_gw4() call in bpf_out_neigh_v4() introduced by commit
-    c1b5decc7314 ("bpf: Take a neighbour of the L3 master in
-    bpf_redirect_neigh()"), and note static storage in the commit
-    message.
-
-  Patch 3:
-  - Move const struct iphdr *iph into the sk_for_each_rcu() loop scope
-    in raw_v4_input() to preserve reverse Christmas tree ordering.
-    (Simon Horman)
-
-  Patch 4:
-  - Adapt __skb_try_coalesce() to commit c4c0e59c6b75 ("net: skbuff:
-    limit folio refcount when rearranging skb frags").
-  - Document the ABI trade-off on architectures that return 8-byte
-    structures via a hidden stack return slot instead of registers.
-    (David Laight)
-
-v1: https://lore.kernel.org/all/20261124130631.1886963-1-xuanqiang.luo@linux.dev/
-
-Xuanqiang Luo (6):
-  tcp: avoid a stack canary in __tcp_select_window()
-  ipv4: avoid a stack canary in ip_finish_output2()
-  ipv4: raw: do not use skb_header_pointer() in icmp_filter()
-  net: avoid stack canaries in skb_try_coalesce() callers
-  tcp: avoid a stack canary in tcp_rcv_established()
-  tcp: do not call bpf_skops_write_hdr_opt() unless needed
-
- include/linux/filter.h           |  2 +-
- include/linux/skbuff.h           | 35 ++++++++++-
- include/net/mptcp.h              | 13 ++++-
- include/net/route.h              | 16 +++---
- net/core/filter.c                |  6 +-
- net/core/skbuff.c                | 52 +++++++++--------
- net/ipv4/raw.c                   | 25 ++++----
- net/ipv4/route.c                 | 15 +++--
- net/ipv4/tcp_input.c             | 99 +++++++++++++++++---------------
- net/ipv4/tcp_output.c            | 25 ++++----
- net/mptcp/subflow.c              |  9 ++-
- net/netfilter/nf_flow_table_ip.c |  4 +-
- 12 files changed, 182 insertions(+), 119 deletions(-)
-
-
-base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
+diff --git a/include/net/mptcp.h b/include/net/mptcp.h
+index 53ec88673368..da725f3760cd 100644
+--- a/include/net/mptcp.h
++++ b/include/net/mptcp.h
+@@ -126,6 +126,12 @@ struct mptcp_pm_ops {
+ 	void (*release)(struct mptcp_sock *msk);
+ } ____cacheline_aligned_in_smp;
+ 
++/* Result of mptcp_space(). */
++struct mptcp_space_info {
++	int space;
++	int full_space;
++};
++
+ #ifdef CONFIG_MPTCP
+ void mptcp_init(void);
+ 
+@@ -151,7 +157,7 @@ static inline bool msk_is_mptcp(const struct sock *sk)
+ 	       sk->sk_protocol == IPPROTO_MPTCP;
+ }
+ 
+-void mptcp_space(const struct sock *ssk, int *space, int *full_space);
++struct mptcp_space_info mptcp_space(const struct sock *ssk);
+ bool mptcp_syn_options(struct sock *sk, const struct sk_buff *skb,
+ 		       unsigned int *size, struct mptcp_out_options *opts);
+ bool mptcp_synack_options(const struct request_sock *req, unsigned int *size,
+@@ -303,7 +309,10 @@ static inline bool mptcp_skb_can_collapse(const struct sk_buff *to,
+ 	return true;
+ }
+ 
+-static inline void mptcp_space(const struct sock *ssk, int *s, int *fs) { }
++static inline struct mptcp_space_info mptcp_space(const struct sock *ssk)
++{
++	return (struct mptcp_space_info){ };
++}
+ static inline void mptcp_seq_show(struct seq_file *seq) { }
+ 
+ static inline int mptcp_subflow_init_cookie_req(struct request_sock *req,
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index a2aca5f3fb67..fda3a25f540c 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -3393,12 +3393,18 @@ u32 __tcp_select_window(struct sock *sk)
+ 	 * fluctuations.  --SAW  1998/11/1
+ 	 */
+ 	int mss = icsk->icsk_ack.rcv_mss;
+-	int free_space = tcp_space(sk);
+-	int allowed_space = tcp_full_space(sk);
++	int free_space, allowed_space;
+ 	int full_space, window;
+ 
+-	if (sk_is_mptcp(sk))
+-		mptcp_space(sk, &free_space, &allowed_space);
++	if (sk_is_mptcp(sk)) {
++		struct mptcp_space_info info = mptcp_space(sk);
++
++		free_space = info.space;
++		allowed_space = info.full_space;
++	} else {
++		free_space = tcp_space(sk);
++		allowed_space = tcp_full_space(sk);
++	}
+ 
+ 	full_space = min_t(int, tp->window_clamp, allowed_space);
+ 
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 3c2aff563575..2df8bedb2f27 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1557,13 +1557,16 @@ bool mptcp_subflow_data_available(struct sock *sk)
+  * as far as mptcp peer is concerned that data is still inflight.
+  * DSS ACK is updated when skb is moved to the mptcp rx queue.
+  */
+-void mptcp_space(const struct sock *ssk, int *space, int *full_space)
++struct mptcp_space_info mptcp_space(const struct sock *ssk)
+ {
+ 	const struct mptcp_subflow_context *subflow = mptcp_subflow_ctx(ssk);
+ 	const struct sock *sk = subflow->conn;
++	struct mptcp_space_info info;
+ 
+-	*space = __mptcp_space(sk);
+-	*full_space = mptcp_win_from_space(sk, READ_ONCE(sk->sk_rcvbuf));
++	info.space = __mptcp_space(sk);
++	info.full_space = mptcp_win_from_space(sk, READ_ONCE(sk->sk_rcvbuf));
++
++	return info;
+ }
+ 
+ static void subflow_error_report(struct sock *ssk)
 -- 
 2.43.0
 
