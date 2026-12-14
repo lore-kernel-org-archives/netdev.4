@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797278073;
-	b=B/YDABINR/T+HOOXedUjYKDrAtuKr5SUK6tYqNPLl5415xs/UTcsPS0Hd+y605Olp5FJ
-	 L/EQ/K1/kCqq31TcuHCQ2oHNCPjKT3AK1vVwm5lZkiOajASyyMH+MI2bmv4NAO+KOr77w
-	 DM/uGlR14J7Cd0OWLJUWuGqm8GLffO37TSAaQ+qHySo5mwtMcLfiDenEbIPPVM55HKxle
-	 +nZt7Sg5vxunBMct+ciekV7Z+53csA1oc9hMIdAOl/AOpde2ZxcO1i0kRAxzBhynzi4bd
-	 bhfUXbhY+2nIw6zxn0JNjgA93mdPYGMbmm94MSTz2zLMi8lXVOIyptMVMyTNfDY5jdg==
+	b=U7LV5wTvbePfFNAqFnMBfm4yM9em6Rg0c7fR1scPUX73sJ6pc/Bt8XkNbiIgiNlAJshJ
+	 BL3EGZkzj5J7uTpACHKUAooeQwM38adY+FIq/v0mh7s3unWetkIGuqPMes9GD69+j7VSt
+	 QeN5XlbZc9aaQ8Ha84a0YWq7ge/WdV+/XtPmn+LrFufsqH/79z9X8vWXe4rbGEajGE8ul
+	 QvH1tNGO3rerSP8/WzhHmxUm2NfFKdss7a6eIA9Mhx/BJYrL5i9U5dPpuypF30808IjSA
+	 dTefgIts1CygWl4j4pZkI6mmpvnKjN9A9plYHaISWLDLKtltYwnyA/djYAQjA6zDgSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797278073;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=nMNOGcyrlyuje+r89UXK95UMv7/ZI0Rnhd6/ziEMt6I=;
-	b=WUs6VxfXfdw8UtW5CX/WL4E8HDjGcipQ/ziOUIdVBAomelKtCu7+sBgRD5wSAKNLTmrC
-	 u8YFNExTOUh22MbKyeYNGQP78h6EUqnAuUbbwaGw6BPV4KefNkTtyNSeeopeRUW43o212
-	 UEaBLZlUabpqj4fHNfqLVxcxMY/Mdk9eQU0RKm5qGSIaQibH+1cIvHaxxUFHa08Btz2Pu
-	 gsf1+3Ouvis7P6Q1kxFZuNzOnVTcog/k/A8lchznagaxsJQibC6Pc//lrBap4l3ZaFhSS
-	 OfBR/jZJqnqTBL3VCpxPzRF09IA0HKxSnDyVtN6BVV5zHq19Ul3pC+ZocquIelUgFLg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=c8NgpR0edXcuexq8zQ4I7dlE7Wh6Q3hEnIQMANzmEig=;
+	b=nJDhd39fYbnwHTJAyiTPQz9jVpNhjOYcYTy0QI/kfCbRKIyQwvWQZklzwWfH1YG53b4H
+	 B0Id36pFEliMqACIIwGc+4gsXfDQV2xY6foNbUpwl7KBWpxht86RT6XJ63EMebO2KYdwj
+	 mtB+ZhRHCFp/Nc55y9zKCXxExUwxFdwnW2nEDALy9gV3toVAvkaqWjHuwRl63Ycj/YOGX
+	 3ylGTgWMrX/VYXfvfhd+jpSWktp5EY+J+x1jc6s58RdbVeeWswvxqlcya4hZApgy27pnH
+	 0tR2IIxbjd3CYG+Lo8Fu6qWRMkYoHgXpnJ4+GeIEiyq8DgL7RlNUJIBpAZVB5GrjG3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=jEGTzFvx;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=SxrrrV4P;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1760A606A327;
-	Mon, 14 Dec 2026 19:54:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1760A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE626606A321;
+	Mon, 14 Dec 2026 19:54:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE626606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=jEGTzFvx
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=SxrrrV4P
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797278069; bh=I8+KRCpOmP+Kh1jezuYt5KX5+W6RO/pLthbiaVqd84E=;
-	h=From:To:Cc:Subject:Date:From;
-	b=jEGTzFvxMBvSj8paxCayxo1A2hjUzK0mcpA6Nak/M24ApZTfrCSkQhXgLmvnEs9OT
-	 3REfvzMCPmRrUgjAdAvWoXoB+7ImXkd6hqYEjRTMjeV4d8lemi6cxZV2KB3aN2P7Rv
-	 xX2VX+dpBj7wY9er9Xba6s82ssEvrNST6r93UjDgPk0v0gWBZ+H2J9DzSJX4ptaVcz
-	 4yP031Iu00GfUN2TXw3fyapePrcdzwJNiENQJVPSSdoCbfB6kfq0X9uibSyLdoVMif
-	 1Dh1cAEQBU7eUSmpgZnAZv0Pksswy4urtjhC58V5JZn+Mds+ZiEAkvh/tbxWCXK3v2
-	 VcnPWoalt8gUw==
+	t=1797278071; bh=meo60nCI5QQ01wWhVlb3HA44ajWp1UG2bQRNvywyZR4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=SxrrrV4P+s59xJlqVlwlH+TwVxOvN8PgRlYFScbOLJ+noxh5kBzyz4U0wZQjV867h
+	 fbP4uG2kbm9ExcDbI/467TF1En8Na7JMj4r1fqNVQWagBCH96BvXncVSeEjo6NxD46
+	 myz42hpBy973iy5zK8drbA/yYO0lRt03RFhahMqBUrBUNfAqihd7tu/yK20snDFKX7
+	 FlMNbARfmI1elsZBhc8imFT80LM4ptm8bqEEKX7rftE2Wi6ZyTjLwwHM4w8Xk1T0je
+	 uRc/Ntajj0ckdatWzAripLYjFpcDa9tYDqnlE3KWRq4uPU6SggbgUQjH5qQfbY3Ip9
+	 KriLcF6dQP8kw==
 Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 632C044C0551;
-	Mon, 14 Dec 2026 20:54:29 +0100 (CET)
+	by rcs.proxad.net (Postfix) with ESMTPSA id D4CDF44C082F;
+	Mon, 14 Dec 2026 20:54:30 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
@@ -68,10 +69,12 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 0/4] net/mlx5e: TC offload with IPsec packet offload in NIC mode
-Date: Mon, 14 Dec 2026 20:54:14 +0100
-Message-ID: <20261214195423.1399212-1-acassen@corp.free.fr>
+Subject: [PATCH net-next 3/4] net/mlx5: E-Switch, block only mode changes for postdecrypt_chain
+Date: Mon, 14 Dec 2026 20:54:17 +0100
+Message-ID: <20261214195423.1399212-4-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214195423.1399212-1-acassen@corp.free.fr>
+References: <20261214195423.1399212-1-acassen@corp.free.fr>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,59 +86,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TC offload and IPsec offload are mutually exclusive on a mlx5 netdev.
-In NIC mode, this series lets TC filters run with IPsec packet offload.
-They match the packet after decryption. In switchdev mode, TC offload
-and IPsec packet offload stay mutually exclusive.
+Each offloaded TC filter holds the eswitch user_count. This counter
+blocks an eswitch mode change and the creation of the IPsec tables. The
+filters of postdecrypt_chain have to coexist with IPsec packet offload.
 
-Example, in NIC mode, of a filter of one TC chain that a devlink param
-selects:
+Count them in mode_user_count. This counter only blocks the mode
+change.
 
-  devlink dev param set pci/0000:31:00.0 name postdecrypt_chain \
-      value 5 cmode driverinit
-  devlink dev reload pci/0000:31:00.0
-  tc filter add dev p0 ingress chain 5 pref 1 protocol ip flower \
-      skip_sw dst_ip 198.51.100.50 action mirred egress redirect dev p1
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+---
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.c   |  6 +++---
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.c | 15 +++++++++++----
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.h |  6 ++++--
+ .../mellanox/mlx5/core/eswitch_offloads.c         |  7 +++++++
+ 4 files changed, 25 insertions(+), 9 deletions(-)
 
-. Patch 1 adds a TC chain for IPsec decrypted packets and its devlink
-  param.
-. Patch 2 offloads the ingress filters of that chain index to this chain.
-  This does not depend on skip_sw (Cosmin req [1])
-. Patches 3 and 4 let these filters coexist with the IPsec packet offload
-  SA and policies.
-
-In software, a filter of postdecrypt_chain is only reached through a
-goto action. In HW, decrypted packets enter the chain without one.
-
-Tested on ConnectX-7 with firmware 28.48.1000. In NIC mode, inbound
-traffic of packet offload SA ran with drop, mark and redirect
-filters in tunnel mode. Transport mode ran with drop and redirect
-filters. Outbound traffic, IPv6, ESP in UDP, ESN and PSP did not run.
-
-[1] https://lore.kernel.org/netdev/64935ec449f56b584c3c0a968b13fd019291b51c.camel@nvidia.com/
-
-Alexandre Cassen (4):
-  net/mlx5e: TC, add a chain for IPsec decrypted packets
-  net/mlx5e: TC, match IPsec decrypted packets in postdecrypt_chain
-  net/mlx5: E-Switch, block only mode changes for postdecrypt_chain
-  net/mlx5e: TC, allow postdecrypt_chain with IPsec packet offload
-
- Documentation/networking/devlink/mlx5.rst     |  16 ++
- .../net/ethernet/mellanox/mlx5/core/devlink.c |  24 +++
- .../net/ethernet/mellanox/mlx5/core/devlink.h |   1 +
- .../net/ethernet/mellanox/mlx5/core/en/fs.h   |   1 +
- .../mellanox/mlx5/core/en/tc/act/ct.c         |   6 +
- .../mellanox/mlx5/core/en/tc/act/goto.c       |   8 +
- .../mellanox/mlx5/core/en_accel/en_accel.h    |  34 ++-
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    |  40 +++-
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 201 ++++++++++++++++--
- .../net/ethernet/mellanox/mlx5/core/en_tc.h   |   7 +
- .../net/ethernet/mellanox/mlx5/core/eswitch.c |  15 +-
- .../net/ethernet/mellanox/mlx5/core/eswitch.h |   6 +-
- .../mellanox/mlx5/core/eswitch_offloads.c     |   7 +
- include/linux/mlx5/driver.h                   |  11 +-
- 14 files changed, 336 insertions(+), 41 deletions(-)
-
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 395702bb751f..ea808987e097 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -5045,7 +5045,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
+ 	if (err)
+ 		goto esw_release;
+ 
+-	mlx5_esw_get(priv->mdev);
++	mlx5_esw_get(priv->mdev, is_postdecrypt_chain_filter(priv, f));
+ 
+ 	rcu_read_lock();
+ 	flow = rhashtable_lookup(tc_ht, &f->cookie, tc_ht_params);
+@@ -5091,7 +5091,7 @@ int mlx5e_configure_flower(struct net_device *dev, struct mlx5e_priv *priv,
+ 	mlx5e_flow_put(priv, flow);
+ out:
+ 	mlx5e_tc_unblock_accel_offload(dev, priv);
+-	mlx5_esw_put(priv->mdev);
++	mlx5_esw_put(priv->mdev, is_postdecrypt_chain_filter(priv, f));
+ esw_release:
+ 	mlx5_esw_release(priv->mdev);
+ 	return err;
+@@ -5134,7 +5134,7 @@ int mlx5e_delete_flower(struct net_device *dev, struct mlx5e_priv *priv,
+ 	mlx5e_flow_put(priv, flow);
+ 
+ 	mlx5e_tc_unblock_accel_offload(dev, priv);
+-	mlx5_esw_put(priv->mdev);
++	mlx5_esw_put(priv->mdev, is_postdecrypt_chain_filter(priv, f));
+ 	return 0;
+ 
+ errout:
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+index 174197f69888..cb7e9fa1689f 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
+@@ -2991,28 +2991,35 @@ void mlx5_esw_release(struct mlx5_core_dev *mdev)
+ 		up_read(&esw->mode_lock);
+ }
+ 
++static atomic64_t *esw_user_count(struct mlx5_eswitch *esw, bool mode_only)
++{
++	return mode_only ? &esw->mode_user_count : &esw->user_count;
++}
++
+ /**
+  * mlx5_esw_get() - Increase esw user count.
+  * @mdev: mlx5 core device.
++ * @mode_only: the user only blocks the eswitch mode change.
+  */
+-void mlx5_esw_get(struct mlx5_core_dev *mdev)
++void mlx5_esw_get(struct mlx5_core_dev *mdev, bool mode_only)
+ {
+ 	struct mlx5_eswitch *esw = mdev->priv.eswitch;
+ 
+ 	if (mlx5_esw_allowed(esw))
+-		atomic64_inc(&esw->user_count);
++		atomic64_inc(esw_user_count(esw, mode_only));
+ }
+ 
+ /**
+  * mlx5_esw_put() - Decrease esw user count.
+  * @mdev: mlx5 core device.
++ * @mode_only: the user only blocks the eswitch mode change.
+  */
+-void mlx5_esw_put(struct mlx5_core_dev *mdev)
++void mlx5_esw_put(struct mlx5_core_dev *mdev, bool mode_only)
+ {
+ 	struct mlx5_eswitch *esw = mdev->priv.eswitch;
+ 
+ 	if (mlx5_esw_allowed(esw))
+-		atomic64_dec_if_positive(&esw->user_count);
++		atomic64_dec_if_positive(esw_user_count(esw, mode_only));
+ }
+ 
+ /**
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
+index bcf053b0a38d..04ff17bcfa7e 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
+@@ -411,6 +411,8 @@ struct mlx5_eswitch {
+ 	 */
+ 	struct rw_semaphore mode_lock;
+ 	atomic64_t user_count;
++	/* Users that only block the eswitch mode change */
++	atomic64_t mode_user_count;
+ 	wait_queue_head_t work_queue_wait;
+ 
+ 	/* QoS changes are serialized by either the shared devlink (dev->shd)
+@@ -944,8 +946,8 @@ void mlx5_esw_event_notifier_unregister(struct mlx5_core_dev *dev,
+ 
+ bool mlx5_esw_hold(struct mlx5_core_dev *dev);
+ void mlx5_esw_release(struct mlx5_core_dev *dev);
+-void mlx5_esw_get(struct mlx5_core_dev *dev);
+-void mlx5_esw_put(struct mlx5_core_dev *dev);
++void mlx5_esw_get(struct mlx5_core_dev *dev, bool mode_only);
++void mlx5_esw_put(struct mlx5_core_dev *dev, bool mode_only);
+ int mlx5_esw_try_lock(struct mlx5_eswitch *esw);
+ int mlx5_esw_lock(struct mlx5_eswitch *esw);
+ void mlx5_esw_lock_wait(struct mlx5_eswitch *esw);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+index 22a8ddb64426..841895da5b0a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+@@ -4636,6 +4636,13 @@ int mlx5_devlink_eswitch_mode_set(struct devlink *devlink, u16 mode,
+ 	if (cur_mlx5_mode == mlx5_mode)
+ 		goto unlock;
+ 
++	if (atomic64_read(&esw->mode_user_count) > 0) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Can't change mode, E-Switch is busy");
++		err = -EBUSY;
++		goto unlock;
++	}
++
+ 	if (esw->offloads.num_block_mode) {
+ 		NL_SET_ERR_MSG_MOD(extack,
+ 				   "Can't change eswitch mode when IPsec SA and/or policies are configured");
 -- 
 2.43.0
 
