@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237814;
-	b=MKPNnVVAPcE08MDi/3FDkIm8z8yBntjHykhKjP//0P3dUxeDjXcNEKv0jZhnK50L/Q26
-	 fKAOkAsfU3h7+sY3IWuP3Q9wT+SGZ3ltyXHiZHL5VBJ/LLzd9BZcjEXGbd0YXSvXm3CaT
-	 ywUhywaVC1VpbW3GexXMhUMZQQ4HN4nNgd5rFZbBNV/ShCDqMsErgxbja5mUScTtQQgwl
-	 VrgXzCh3RHTOn0Wlslxa0tY0B+XLntCz0nANb897DtugGJrJfZw5LuFb+j5cm8agBQMJj
-	 L/Fh3C3yhHrlV80bloyluvtNE3+uEHbwD7oAIznCyyQ7NETUFbOnoG+e8+S2XlThwgw==
+	t=1797237983;
+	b=s0w2bfJ/nDEoPjeoJr1BrYNOX+rIjMm9NDvil+1h/LWboIDTGmSKP84EreeIb5BXJA1I
+	 QfXonMi89RTxMOXqfzk+nNTYBOE5FvMc809HGVLpkRxeNZ51ZJEB83i83oQj7JbhsVnmL
+	 MwjniXPlKcaU5dvgiyi3LZNajXeodTJjzW8s5mSV7IFI24bGnkaKUoNd3JFen78IO8SbS
+	 xNCriVd2bQ8nX9ELkkj8ukkYSyiAZ50RXVfw9h401vauG1kkGhOm8/CXBpFwSc5FvsTBb
+	 5omhls9CEQRKT1hy1ZH4KhUWsw+NNfqJY7hisNOOKCwl7Q6+FOtLhu9GWlmZ0Z8s04w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237814;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qqEtTdXMODyjv1wyhRIwFDYQfjRKJhd69+BBDesUzJE=;
-	b=RLJCfRgoVawpk2vUWFY2cd1N5xDKcGPDFdoiTWbzmw72sP2Y1uOorIKECq92iGwGCVpf
-	 /0HsPNRw0RLeg35XCTpz3pMdTMMtF1Y8z5N4sGflWDDClk9H/slN9u8/JjBNWpjddZuHU
-	 6P5daoBxu5+YBoBQ48+qkTStsANEx6qe6brlaBBKYTrOt5mCkb18NkizWZsK77xyioRHO
-	 YmruAN1UIHSla32D4fxs/ijEXiMzeJs/bYhDWYjDQtWtpWM/0CuUiObYLZk9Ju8Q4xiVn
-	 7pDqMS0SbGzcgc+8S9X0se4w2Y5D0vwsi/CAQzl0Ck63Bi1h9nT4jjVvFLYPA57nbxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237983;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=p2pZPZLOkxsMEAKqQ4lhWm5tM6TMPWAZ1NkwZGoi9g4=;
+	b=kl8wsOz2bZOPDkSysU6s6/KSVucZQ6zqEUcpxkfLDSvM6lAMbG8KfFQwwfkO1U/TAz+S
+	 WXKriPBWnFmtJI8DdIktKm4EaRBMX1Jb7k3l2S7Hpqml9bjwZO1srK8eMbp4WuXqmGv0l
+	 xOVYf0gfW9+MsrXPlCkJ2W0kdwFnWBFe8WF2hBszr7uv90D5MxwNyqzmt4kixb9v/Hqme
+	 3M+j96kMLntMOmZkfdEqK/HpJAiDnz9BAlEZWAS61/ldxWw4w1kpdS64WbqHTD2B7zMus
+	 z+Ev7VNbrqMA0ePk/KofKrD25EglsyyCeSRIHM0tpKVq1vTiRMpQr0s68E5S+6xHYeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14319606A334;
-	Mon, 14 Dec 2026 08:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14319606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qqEtTdXMOD
-	yjv1wyhRIwFDYQfjRKJhd69+BBDesUzJE=; b=S+AZhaRh1UapgwjcKtLaPxZTpU
-	A2vtdnMnMdHkoNzYLDaShPIy3UuipU8lxOS6vpb7N+psx2MObcvuDaryr3qWsubF
-	6uQN6zas/n8ZUD72i5pVqofDXu019yQ2PCvkv7fu+ZlNjpEHOxPz8d+L+DD50ki5
-	w3f2htQifvRv1Iqy8=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkA2_cYqrB9rel8_AA--.59870S2;
-	Mon, 14 Dec 2026 16:43:23 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH net] net: natsemi: fix slab-out-of-bounds in dspcfg_workaround
-Date: Mon, 14 Dec 2026 16:43:20 +0800
-Message-Id: <20261214084320.519512-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="Lq/D6aW3";
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F0E606A31D;
+	Mon, 14 Dec 2026 08:46:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8F0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Lq/D6aW3
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE8jkYM32941971, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797237946; bh=p2pZPZLOkxsMEAKqQ4lhWm5tM6TMPWAZ1NkwZGoi9g4=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Lq/D6aW3yVqSmaYu7Wk2iQIy/oa+99dYwdvxihHfj8lIZZ2JKgtGCQKHi4M1qHRZO
+	 Hd9o07mjyvMsAlWSHvLEaWG0M716Bch8MJ1FHXWLJUlK00mnWT2+UAvA0KgwjS61jJ
+	 UzMzU0kQxCMGre+mQ8spDGVqMB+76bUXNQhdCEHEeNxc2xxI5rNLyRqmm53ofDa8SW
+	 J5v+rfTNt1xgnmqkDo6AoJJ59kHjZW1UVUFQC+zVgocsafJ8v6VSVcYavar6o36Kse
+	 BjBIAEtKaqs57ikC7oPydB8sWhUB73TfiJ+cwctEP6Tfz0D1Yaq4v+mFxsq8UK+DJD
+	 WLwmJuHMhZV0w==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE8jkYM32941971
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 14 Dec 2026 16:45:46 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 16:45:45 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Mon, 14 Dec 2026 16:45:45 +0800
+From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
+	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
+	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
+	<mail@birger-koblitz.de>
+Subject: RE: [PATCH net-next v11 04/12] r8152: fix flow control for
+ RTL8156/RTL8156B/RTL8157/RTL8159
+Thread-Topic: [PATCH net-next v11 04/12] r8152: fix flow control for
+ RTL8156/RTL8156B/RTL8157/RTL8159
+Thread-Index: AQHdhuUSytCADjeF1EeyDnDABKyjubdYmJaAgAOnttA=
+Date: Mon, 14 Dec 2026 08:45:45 +0000
+Message-ID: <97c1570d1edc41c2a7493528a9e19da6@realtek.com>
+References: <20261208072343.2411-5-nic_swsd@realtek.com>
+ <179706560378.3148.14227234412715073355@kernel.org>
+In-Reply-To: <179706560378.3148.14227234412715073355@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,86 +89,102 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkA2_cYqrB9rel8_AA--.59870S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXw48Xr4UWr48Gr1xGw1UGFg_yoW5GF4rp3
-	Z8XayqkrWxtrn7Krn8A3yUu34Y9r1rKay3WFn3Kw1Y9w15Wr1kC347KFyjkFnxKFWrCry3
-	AFs7ZFy7KFs5AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU86pB7UUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUHBWseseBhHAABsd
 
-The dspcfg_workaround sysfs attribute is attached to the PCI device via
-NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
-passed to natsemi_show_dspcfg_workaround() and
-natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
-Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
-struct pci_dev as a struct net_device and triggering KASAN
-slab-out-of-bounds accesses:
-
-  BUG: KASAN: slab-out-of-bounds in natsemi_show_dspcfg_workaround+0x86/0x90
-  Read of size 4 at addr ffff88800d32cdf8
-  Call Trace:
-   natsemi_show_dspcfg_workaround+0x86/0x90 [natsemi]
-   dev_attr_show+0x5b/0xe0
-   sysfs_kf_seq_show+0x1fa/0x410
-
-  BUG: KASAN: slab-out-of-bounds in _raw_spin_lock_irqsave+0x4b/0x70
-  Read of size 1 at addr ffff88800d0f8e20
-  Call Trace:
-   _raw_spin_lock_irqsave+0x4b/0x70
-   natsemi_set_dspcfg_workaround+0x8d/0x150 [natsemi]
-   dev_attr_store+0x5c/0x90
-
-Use dev_get_drvdata(dev) to retrieve the struct net_device stored via
-pci_set_drvdata() in natsemi_probe1() before calling netdev_priv().
-
-Observed via KASAN reports on reading and writing dspcfg_workaround and
-confirmed by code inspection; compile-tested (W=1) without physical
-hardware.
-
-Fixes: 1a1478096088 ("Subject: natsemi: Allow users to disable workaround for DspCfg reset")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/net/ethernet/natsemi/natsemi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/natsemi/natsemi.c b/drivers/net/ethernet/natsemi/natsemi.c
-index 35a63b788..c6bddd26f 100644
---- a/drivers/net/ethernet/natsemi/natsemi.c
-+++ b/drivers/net/ethernet/natsemi/natsemi.c
-@@ -669,7 +669,7 @@ static ssize_t natsemi_show_dspcfg_workaround(struct device *dev,
- 				  	      struct device_attribute *attr,
- 					      char *buf)
- {
--	struct netdev_private *np = netdev_priv(to_net_dev(dev));
-+	struct netdev_private *np = netdev_priv(dev_get_drvdata(dev));
- 
- 	return sprintf(buf, "%s\n", np->dspcfg_workaround ? "on" : "off");
- }
-@@ -678,7 +678,7 @@ static ssize_t natsemi_set_dspcfg_workaround(struct device *dev,
- 					     struct device_attribute *attr,
- 					     const char *buf, size_t count)
- {
--	struct netdev_private *np = netdev_priv(to_net_dev(dev));
-+	struct netdev_private *np = netdev_priv(dev_get_drvdata(dev));
- 	int new_setting;
- 	unsigned long flags;
- 
--- 
-2.34.1
-
+PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
+ZCAxIHBvdGVudGlhbA0KPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCj4gDQo+IENyaXRpY2FsOiAw
+IMK3IEhpZ2g6IDAgwrcgTWVkaXVtOiAxIMK3IExvdzogMA0KPiANCj4gSWYgeW91IGJlbGlldmUg
+bm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBp
+c3N1ZSBvZg0KPiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
+QUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFyZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxh
+biB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3JrIGtub3cNCj4gYnkgaW5jbHVkaW5nICJw
+dy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChv
+bmUgc3VjaA0KPiByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+IA0KPiAtIFtNZWRpdW1d
+IE9uIFJUTDgxNTcvUlRMODE1OSwgYHJ0bF9mY19wYXVzZV9wa3RfZW4oKWANCj4gICAoZHJpdmVy
+cy9uZXQvdXNiL3I4MTUyLmMsIGNhc2UgUlRMX1ZFUl8xNi9SVExfVkVSXzE3KSBjbGVhcnMgU0xP
+VF9FTuKApg0KPiANCj4gLS0NCj4gDQo+IHI4MTUyOiBmaXggZmxvdyBjb250cm9sIGZvciBSVEw4
+MTU2L1JUTDgxNTZCL1JUTDgxNTcvUlRMODE1OQ0KPiANCj4gVGhpcyBjb21taXQgbW92ZXMgdGhl
+IHBlci1jaGlwIGZsb3cgY29udHJvbCBzZXR1cCBpbnRvIGEgbmV3IGhlbHBlciwNCj4gcnRsX2Zj
+X3BhdXNlX3BrdF9lbigpLiBWRVJfMTAvMTEgbm93IGdldCB0aGUgRkMgdGltZXIgYW5kDQo+IEZM
+T1dfQ1RSTF9QQVRDSF9PUFQgc2V0dXAuIFZFUl8xNi8xNyBnZXQgYSBwZXItc3BlZWQgcGF1c2Ug
+cGFja2V0IGxpbWl0DQo+IHRocm91Z2ggdGhlIG5ldyBQTEFfUEFVU0VfTElNSVQgcmVnaXN0ZXIs
+IHByb2dyYW1tZWQgZnJvbQ0KPiBydGw4MTU2X2VuYWJsZSgpLCBhbmQgU0xPVF9FTiBpbiBQTEFf
+UkNSIGlzIG5vdyBjbGVhcmVkIGZvciB0aGVtIGFzIHdlbGwuDQo+IA0KPiA+IGRpZmYgLS1naXQg
+YS9kcml2ZXJzL25ldC91c2IvcjgxNTIuYyBiL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jIGluZGV4
+DQo+ID4gMTUxNzc1M2Y4NDNlZi4uZTU4YjAxMGM3MzRhZCAxMDA2NDQNCj4gPiAtLS0gYS9kcml2
+ZXJzL25ldC91c2IvcjgxNTIuYw0KPiA+ICsrKyBiL2RyaXZlcnMvbmV0L3VzYi9yODE1Mi5jDQo+
+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC01OTYxLDYgKzU5NjYsMTA1IEBAIHN0YXRpYyB2b2lk
+IHI4MTUyYl9lbnRlcl9vb2Ioc3RydWN0IHI4MTUyICp0cCkNCj4gPiAgICAgICAgICAgICAgICAg
+ICAgICAgICAgUkNSX0FQTSB8IFJDUl9BTSB8IFJDUl9BQik7ICB9DQo+ID4NCj4gPiArc3RhdGlj
+IHZvaWQgcnRsX2ZjX3BhdXNlX3BrdF9lbihzdHJ1Y3QgcjgxNTIgKnRwLCB1MTYgc3BlZWQpIHsN
+Cj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gKyAgICAgY2FzZSBSVExfVkVSXzE2Og0KPiA+ICsgICAg
+IGNhc2UgUlRMX1ZFUl8xNzoNCj4gPiArICAgICAgICAgICAgIG9jcF93b3JkX2Nscl9iaXRzKHRw
+LCBNQ1VfVFlQRV9QTEEsIFBMQV9SQ1IsIFNMT1RfRU4pOw0KPiA+ICsNCj4gPiArICAgICAgICAg
+ICAgIG51bV9wYXVzZV9wa3RzID0gMHhhOw0KPiA+ICsgICAgICAgICAgICAgcmF0aW8gPSAxMDAw
+MDsNCj4gPiArDQo+ID4gKyAgICAgICAgICAgICBpZiAoc3BlZWQgJiBfMTBicHMpIHsNCj4gPiAr
+ICAgICAgICAgICAgICAgICAgICAgcmF0aW8gLz0gMTA7DQo+ID4gKyAgICAgICAgICAgICB9IGVs
+c2UgaWYgKHNwZWVkICYgXzEwMGJwcykgew0KPiA+ICsgICAgICAgICAgICAgICAgICAgICByYXRp
+byAvPSAxMDA7DQo+ID4gKyAgICAgICAgICAgICB9IGVsc2UgaWYgKHNwZWVkICYgXzEwMDBicHMp
+IHsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgcmF0aW8gLz0gMTAwMDsNCj4gPiArICAgICAg
+ICAgICAgIH0gZWxzZSBpZiAoc3BlZWQgJiBfMjUwMGJwcykgew0KPiA+ICsgICAgICAgICAgICAg
+ICAgICAgICByYXRpbyAvPSAyNTAwOw0KPiA+ICsgICAgICAgICAgICAgfSBlbHNlIGlmIChzcGVl
+ZCAmIF81MDAwYnBzKSB7DQo+ID4gKyAgICAgICAgICAgICAgICAgICAgIHJhdGlvIC89IDUwMDA7
+DQo+ID4gKyAgICAgICAgICAgICB9IGVsc2UgaWYgKHNwZWVkICYgXzEwMDAwYnBzKSB7DQo+ID4g
+KyAgICAgICAgICAgICAgICAgICAgIHJhdGlvIC89IDEwMDAwOw0KPiA+ICsgICAgICAgICAgICAg
+fSBlbHNlIHsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgLyogTGluayBkb3duLCBvciBhIHJh
+dGUgdGhlIGRyaXZlciBkb2VzIG5vdA0KPiBhZHZlcnRpc2UNCj4gPiArICAgICAgICAgICAgICAg
+ICAgICAgICogKDUwMCBvciAxMjUwIE1iaXQvcykuIERpc2FibGUgdGhlIGxpbWl0OyB0aGUgbmV4
+dA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgKiBsaW5rIHVwIHByb2dyYW1zIGl0IGFnYWlu
+Lg0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgKi8NCj4gPiArICAgICAgICAgICAgICAgICAg
+ICAgZGV2X2RiZygmdHAtPmludGYtPmRldiwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAiTm8ga25vd24gbGluayBzcGVlZCAoMHglMDR4KSwgcGF1c2UNCj4gbGltaXQgZGlzYWJs
+ZWRcbiIsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3BlZWQpOw0KPiA+ICsg
+ICAgICAgICAgICAgICAgICAgICBvY3Bfd29yZF9jbHJfYml0cyh0cCwgTUNVX1RZUEVfUExBLA0K
+PiBQTEFfUEFVU0VfTElNSVQsDQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgIFBBVVNFX0xJTUlUX0VOKTsNCj4gPiArICAgICAgICAgICAgICAgICAgICAgYnJlYWs7
+DQo+ID4gKyAgICAgICAgICAgICB9DQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gRG9lcyB0
+aGlzIGZhbGxiYWNrIGJyYW5jaCBsZWF2ZSB0aGUgZGV2aWNlIHdpdGggU0xPVF9FTiBjbGVhcmVk
+IGFuZCBubyBwYXVzZQ0KPiBsaW1pdD8NCj4gDQo+IFRoZSBSVExfVkVSXzE2L1JUTF9WRVJfMTcg
+Y2FzZSBjbGVhcnMgU0xPVF9FTiBpbiBQTEFfUkNSIGJlZm9yZSB0aGUNCj4gc3BlZWQgZGVjb2Rl
+LCB3aGF0ZXZlciB0aGUgc3BlZWQuIElmIG5vbmUgb2YgdGhlIF8xMGJwcyB0byBfMTAwMDBicHMg
+Yml0cyBpcw0KPiBzZXQsIHRoaXMgYnJhbmNoIGNsZWFycyBQQVVTRV9MSU1JVF9FTiBhbmQgYnJl
+YWtzLiBTTE9UX0VOIHN0YXlzIGNsZWFyZWQuDQo+IA0KPiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5
+cyB0aGF0IHdpdGggU0xPVF9FTiBjbGVhciAiYSBwYXVzZSBmcmFtZSBpcyBzZW50IGVhY2gNCj4g
+dGltZSB0aGUgcGF1c2UgdGltZXIgZXhwaXJlcyIuIElmIFBBVVNFX0xJTUlUX0VOIGlzIG9mZiB0
+b28sIGRvZXMgYW55dGhpbmcgc3RpbGwNCj4gY2FwIHRoZSBudW1iZXIgb2YgcGF1c2UgZnJhbWVz
+PyBUaGlzIGxvb2tzIGxpa2UgdGhlICJrZWVwIHNlbmRpbmcgcGF1c2UNCj4gZnJhbWVzIGluZGVm
+aW5pdGVseSIgY29uZGl0aW9uIHRoZSBwYXRjaCBpcyBtZWFudCB0byBmaXguDQo+IEJlZm9yZSB0
+aGlzIHBhdGNoLCBWRVJfMTYvMTcgbmV2ZXIgY2xlYXJlZCBTTE9UX0VOLiBUaGUgb25seSB3cml0
+ZXIgd2FzIHRoZQ0KPiBWRVJfMTIuLlZFUl8xNSBibG9jayBpbiByODE1Nl9pbml0KCkuDQo+IA0K
+PiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyB0aGlzIGNhc2UgZGlzYWJsZXMgdGhlIGxpbWl0ICJy
+YXRoZXIgdGhhbiBwcm9ncmFtbWVkDQo+IGZyb20gYSBndWVzc2VkIHNwZWVkIi4gSXQgZG9lc24n
+dCBtZW50aW9uIHRoYXQgU0xPVF9FTiBzdGF5cyBjbGVhcmVkLg0KPiANCj4gVGhpcyBpcyB0aGUg
+b25seSBwbGFjZSB0aGUgVkVSXzE2LzE3IGxpbWl0IGlzIHNldC4gcnRsODE1Nl9lbmFibGUoKSBw
+YXNzZXMgdGhlDQo+IHJhdyBQTEFfUEhZU1RBVFVTIHZhbHVlIGFuZCBkb2VzIG5vdCBjaGVjayBM
+SU5LX1NUQVRVUyBvciB3aGV0aGVyIGFueQ0KPiByYXRlIGJpdCBpcyBzZXQ6DQo+IA0KPiAgICAg
+c3BlZWQgPSBydGw4MTUyX2dldF9zcGVlZCh0cCk7DQo+IA0KPiAgICAgaWYgKHRwLT52ZXJzaW9u
+ID49IFJUTF9WRVJfMTYpDQo+ICAgICAgICAgcnRsX2ZjX3BhdXNlX3BrdF9lbih0cCwgc3BlZWQp
+Ow0KPiANCj4gVGhlIGNhbGxlcnMgb2YgZW5hYmxlIGdldCBsaW5rIHN0YXRlIGZyb20gb3RoZXIg
+c291cmNlcy4gc2V0X2NhcnJpZXIoKSByZWFkcw0KPiBNSUlfQk1TUiBhbmQgY2FsbHMgZW5hYmxl
+IG9ubHkgb24gYSBjYXJyaWVyLW9uIHRyYW5zaXRpb246DQo+IA0KPiAgICAgaWYgKHI4MTUyX21k
+aW9fcmVhZCh0cCwgTUlJX0JNU1IpICYgQk1TUl9MU1RBVFVTKSB7DQo+ICAgICAgICAgaWYgKCFu
+ZXRpZl9jYXJyaWVyX29rKG5ldGRldikpIHsNCj4gICAgICAgICAgICAgdHAtPnJ0bF9vcHMuZW5h
+YmxlKHRwKTsNCj4gDQo+IHJ0bDgxNTJfcG9zdF9yZXNldCgpIGFuZCB0aGUgY29hbGVzY2UgYW5k
+IE1UVSBkaXNhYmxlL2VuYWJsZSBwYXRocyBvbmx5IGNoZWNrDQo+IHRoZSBjYWNoZWQgY2Fycmll
+ciBzdGF0ZToNCj4gDQo+ICAgICBpZiAobmV0aWZfY2Fycmllcl9vayhuZXRkZXYpKSB7DQo+ICAg
+ICAgICAgbXV0ZXhfbG9jaygmdHAtPmNvbnRyb2wpOw0KPiAgICAgICAgIHRwLT5ydGxfb3BzLmVu
+YWJsZSh0cCk7DQo+IA0KPiBTdXBwb3NlIGVuYWJsZSBydW5zIHdoaWxlIFBMQV9QSFlTVEFUVVMg
+c2hvd3Mgbm8ga25vd24gcmF0ZSBiaXQgYnV0IHRoZQ0KPiBsaW5rIGlzIHVwLCBvciB0aGUgbGlu
+ayBpcyBhdCA1MDAgb3IgMTI1MCBNYml0L3MuIFRoZSBkZXZpY2Ugd291bGQgdGhlbiBrZWVwDQo+
+IFNMT1RfRU4gY2xlYXJlZCB3aXRoIFBBVVNFX0xJTUlUX0VOIG9mZiB1bnRpbCB0aGUgbmV4dCBj
+YXJyaWVyIG9mZi9vbg0KPiB0cmFuc2l0aW9uLiBUaGUgc2FtZSBsb2dpYyBpcyBzdGlsbCBpbiBw
+bGFjZSBhdCB0aGUgZW5kIG9mIHRoZSBzZXJpZXMsIHdoZXJlDQo+IHJ0bF9mY19wYXVzZV9wa3Rf
+ZW4oKSBpcyBjYWxsZWQgZnJvbSBydGw4MTU3X2VuYWJsZSgpLg0KPiANCj4gV291bGQgaXQgYmUg
+YmV0dGVyIHRvIGNsZWFyIFNMT1RfRU4gb25seSBvbiB0aGUgcGF0aCB0aGF0IHByb2dyYW1zDQo+
+IFBMQV9QQVVTRV9MSU1JVCwgb3IgdG8gcmVzdG9yZSBTTE9UX0VOIGluIHRoaXMgYnJhbmNoPw0K
+DQpJJ2xsIG1vdmUgdGhlIFNMT1RfRU4gY2xlYXIgdG8gcmlnaHQgYmVmb3JlIFBMQV9QQVVTRV9M
+SU1JVCBpcyBwcm9ncmFtbWVkLg0KDQo+IA0KPiA+ICsNCj4gPiArICAgICAgICAgICAgIGxvZzJf
+cmF0aW8gPSBpbG9nMihyYXRpbyk7DQo+ID4gKyAgICAgICAgICAgICBudW1fcGF1c2VfcGt0cyAt
+PSBsb2cyX3JhdGlvOw0KPiANCj4gWyAuLi4gXQ0KPiANCj4gLS0NCj4gU2FzaGlrbyBBSSByZXZp
+ZXcgwrcNCj4gaHR0cHM6Ly9uZXRkZXYtYWkuYm90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNo
+c2V0LzIwMjYxMjA4MDcyMzQzLjI0MTEtMS0NCj4gbmljX3N3c2QlNDByZWFsdGVrLmNvbQ0KDQpC
+ZXN0IFJlZ2FyZHMsDQpDaGloLUthaQ0K
