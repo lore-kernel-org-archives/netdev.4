@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256716;
-	b=47pTqruLx+BmYUMkDlEQd76o6rM5pFvYC7/GP3qtYJzIB6YG0k8tbj8jptWfR8C6yKmW
-	 47Snoy5exqlOHCcQT01Q5hbl7OugI8jP6lXmY07WGUUlufaz8L3vrgafTJqdTFRAwu3ht
-	 yNOQACLcehF3V4HwVLVAn6+f4DHhqJFwhDzAdTpK2s4YeouccAY4mevwDEMX5GRp5Vvry
-	 W6ZX5mDV14KngDbg6S/27+OR9TjH6WVb/9xCxGtiQmiqS/A3/lud/MnpcDCTa8HHPoWtB
-	 og8oiwsevZxjlBKgLrPoYgYnsKgn7SSplfYt3zZR1oK0EQsxAOgcHHBpqUc286Wcwig==
+	t=1797256718;
+	b=Fp+0VsB93f/783kS5jl+zJ6PyMkUzP3r6PdW34+q20hSjjs9q+dIRPFacZJ3p6/0n380
+	 jp1aPIF64kGtajW8aNJMWjnmqqBpUM7CzHfdiv84VKKJbRZcvK3qiuxn6SV3U70pKD0xb
+	 Ilb4edBEebO0x4xDyAntnIz5YYApzggYBumJbhTj1E8jAWd65qB3krRUIdhUG1gY32Smn
+	 9zRhR3RFqvx4OeQ8kufdqF0a3UZBJwOJQGcLt2NPcZDaBbNQ0n+JvrrWr8YBHcC1zrfen
+	 FYVQ5hg2TBGE0Ur7QPNaBnsUMaQkWkKpy62xpjbKijHg6WE0j++BU17gbWl2K5mm1fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CJJOVKpy6XBaXOuqnqDJu81SWuhL2h9qN5HE+sXgt74=;
-	b=CrQkYqmtQDJ1c2Iar5n8pH2FrBFKqplsV5G1mjNiAGuX0VvJlRD3i3Ii5SvAg7wS4leZ
-	 oi1OoblCdld36hra5gk9qSsgA4qcJ+6ZoEdIrYlnhjukosgA4RxQB2kDf2akIemOS44e2
-	 ScU30oc2APxnXiFz/w6vEqD2Xsm7NN+dfYzwisW4LExvKhjTIoAqYuKrD2JuwI9stsAGl
-	 kQHutkghmKULTwEqzcuZ9WjCZGkYvVGQreUz8LYks3yM9eUc+HeXbvAJKgevBGZzB1tKi
-	 D2Far11PSPUZiT6mStSFXRx4zkVtoU4Em2h7CamcA9tsKZ/0yaSb65zH8aLmnoOqvyQ==
+	bh=ZWo4IUYrnpWOqTA0IF64NQ3uvuCM5oX+j5TRUakJEMQ=;
+	b=LyG6YpB1618GH7ocuGX9I66k1U6vbwgT5J90a5UbsrnsnsjGSjPJIPpmlBC8CwgqLojw
+	 aSW6C7+uORWc7ENzlJGz6xddz5SHmrG/Unca8XaSe1rUoLlkYC82xw0mgMM2m8nsn0gEy
+	 pq2amUZGndFbeyM7rI3MsGqAGp0Gt+YAuvWcxgEhsZNSlu0aoTRzDEWy8ovNG4KtC1K88
+	 Q5LTmxuA6kz5sJHtDP/dB74TBEakebjpwPGGedcoXydkzAsZeuWMAS4IEGrRlk6f7f6HK
+	 O7VjMcddCrz20DGz19cq0OS33XmFequxjfrMEqdpHre3DcWKINvKdDJFAEvXCMvVnJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=openvpn.net;
 	spf=pass smtp.mailfrom=openvpn.com;
-	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=DOqKVV0E;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b="E6zFweG/";
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A874F606A32C
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A874F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7D7606A32C
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB7D7606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=DOqKVV0E
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e47347279so2080264f8f.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:58:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=E6zFweG/
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492690dd5daso2589409f8f.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:58:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvpn.net; s=google; t=1797256714; x=1797861514; darn=vger.kernel.org;
+        d=openvpn.net; s=google; t=1797256716; x=1797861516; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CJJOVKpy6XBaXOuqnqDJu81SWuhL2h9qN5HE+sXgt74=;
-        b=DOqKVV0E1hW/IJBF1i/v2wcoANWvt+BbjcXWaPCEFt3NfXVBsEYO7eYnSpCJJeYMtp
-         DAXYhPlECiDm1ZyU4oxoJxV1k42m5THolSLwjkh4ZBqBqv7znsz9/A4wdoLB/07G9r57
-         PP2A1T6O/Cc3rR5kGHcTYqoT9krRZFXf3jTjFvwaZ/DmRi/Qf8RNSHRDu1qUlyti+72z
-         KjvMgZ6ifpjCnAc2lLiBVH38F/7LtZEUPYranXqx5vZNTQIg8sl6V7eTJFMTZy0ElDoi
-         /KNqODAscer8/YD3s3SoZaT5lnloVpRbRCx281ORyaq6crNV7ZCeLO151ZvUArkv3AN4
-         ct2w==
+        bh=ZWo4IUYrnpWOqTA0IF64NQ3uvuCM5oX+j5TRUakJEMQ=;
+        b=E6zFweG/4UzHiC5mkh2aNIW+aBaCVjwb7p94NNiaFtmWdwBsETQ8AfvvtvprgHNf4a
+         qXQ9lXInWrbGLH2xnVo1EaAI1MSSFrAPI0aVAGIXyshml6BQGQTUt7VMpMbQyvcodvNc
+         Ry9fC9m5VeuYwag0ykrXAVHXG3AZ2ydFJj/J6F/p/qJuD0eKY/RHNyteE53wi8PVXWAr
+         M+vxmIYdAjh98nb4WXuUQLH6GnWZlP1NS0+OMeknH/rnKYP0tZIRErmKRbKmozhJgY71
+         JtqIHu00oMz2jvD+hyW1m7fbJOwA4M3EbcvX5Bvw8UXVMFZDdUuoBmqDa0M+vQvAzP00
+         VEKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256714; x=1797861514;
+        d=1e100.net; s=20260707; t=1797256716; x=1797861516;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CJJOVKpy6XBaXOuqnqDJu81SWuhL2h9qN5HE+sXgt74=;
-        b=nXJtQHm3rvfo7sG1mREWsjm6thF+8goS+8o1aQTD1uyco98Dszc8gkY9ew9yFNcCfc
-         pg5jdBNthcL9A0QvuDMd9Mca/5O8qq7koYZBPz9T7R0ji8ahkn9qk3COcJarhTBb+cln
-         a1TMzxBjJEggCvVzShRphCUaYqDND8XiOeu25dp+drKeojYnYVCFjciXDfQ4Y0iPswmH
-         V6DZFN+V1ttYyq6N6iBLOAnDCptE6szJAnzpC6P5qN9VM9hAdHYBsE5KFmG0ahaSi03u
-         7A6FtSyfjcmdKY0JEYXtioXYPcc8IOVjRR1ejRDrhgbymVxADN/DfzsUPRFzG81H4ey3
-         WtWQ==
-X-Gm-Message-State: AB4q+uFpevfYqhywSIHJs7oUpZmV4C8BFRObrf5O2Ciz1YdbhUlq7jQp
-	pszqe4peGgN0ZB3NCr0N6H0tmZxgshiln9pKTfa1T0IG+eOOESQEwBZOAISpsBAY7fDkd5QncMI
-	jGqJC65BwmLuQa2hbMBsNdVgPB6r3GFota0l0QPDkj9q6+6YLe+0KF6Syf6iiqgFp
-X-Gm-Gg: AZFdTZeDjerbwxV/81mR1lTcppUGlhoX9LxEzmszjxr5a3JJhcQwXSSzIWOJ0FEkaty
-	EpodUEchIWTvuxuY5qNgAGHXUD1kRDXVTqcKlxaVz94JAihVAtsUnJU+NSrJkImXmdBnAW2DcVu
-	WKctUqWWuMG/8/at1bRuYJLtBx9b0bDE2mFWcOwP3gX9bgH6BRBywd+pi0NRsIyaYwg389ZbtMo
-	8R8nxnyGIbgIffg85W/ZS/MJ+DmOUoT3VBnP8tYVGyYCHs5mBhPfACa2R/khB3uMsTCPvxSjOC5
-	R90BiHHSvVaTwUSvTrNSSOQ+KEDbA+K6IAcZX7PgLiidLyZTsWzLD5fP2s14IF0UTIeraYRAMNC
-	+WMLlisluI47mEX0ZrTJXrL5lSa1tjLSvVpT42LqpriTeG7QWOkgEanLJTma3MESLmniXV7rIqK
-	H0m8t6AcYYCRxjyA6Qv4JAQluabZnL8KcEiems0y5U5R+CYu+wFkAUlUIzxlLDovgLrBDnjO4eZ
-	S1RewTGrhi/c7Mskcu2P5uvW7Yo6+5tWuC6tOSkRXmxRyw0opSkLQne+tEE9Czwa//f0lm2m2SH
-	PbyQjy3D24UqXAfR7faYE/PZMByI3K9h7KkJd8TMpYyVXDYq9gvBsxf/GIxUzPxNnNIhLc9PXA=
-	=
-X-Received: by 2002:a05:6000:1acb:b0:4b7:6dcb:e92f with SMTP id ffacd0b85a97d-4e55ad99808mr10553717f8f.21.1797256713955;
-        Mon, 14 Dec 2026 05:58:33 -0800 (PST)
+        bh=ZWo4IUYrnpWOqTA0IF64NQ3uvuCM5oX+j5TRUakJEMQ=;
+        b=n0Sbz1RjdvJ52CaXjHG7l0klEH9mFlv5kZYCxqmPPg9oBEkF7HRZ5SJ6uOoeewDRnG
+         5Jb8ZAf75h2r9hIKcWl0mhqJHthVBcpaGKojxDZ6zUKSgyyO8MA4SSdsrlL8Vs5Y/0DA
+         jLqXpO4aKFGw34IG2ai+UxjvKGQgAZug1q8k6xf4xxkCa6Ug8uMHBgCSJSA7Gk/ILggz
+         k9POVaMes3GGgcaVbUYVnZnKYcKiVFr1cUwSLWd+hGtQ3jcNZ3AxX9Wl6+E52exXxbw2
+         itga5xGo1OwNJVZAzlaJjsjn4VZtO9xf3O/TyYAL35a3gK83uD5boLXcYpKQdoWO/NZk
+         Qbcw==
+X-Gm-Message-State: AB4q+uFtckGUK1s5mhvO+zKuevi1O+urhvU2lF+IgWSI5209cKRIMlPm
+	iUxKbCNGs/JAHjd3TzsUxYG6Qaw312gQyvw0B8+Ql4YXErC0U2FSgIyfZkPpV7kkQHTnIXryUmo
+	HBP3IuBSHojAOVZfRy4iNPUCliSokbknTptIvxTCRiAMmXeDGUhb4p+KedFt/ApUU
+X-Gm-Gg: AZFdTZci5acVTgGgvi1nNhQz4CpRmH+tKhhajdWXbNEvtzDse9jhkl+g8hCgyRnLmui
+	OxOlKgZRofoIrWfHOddnUAKbeRbOaLqYSoH+4U8oPa2q7JSrwVBlb9USdS7/9RGcgsmteJF4XY0
+	msuN47CTZr+fMyrRxYXQ2S2T8UQEz5BD1GmFY1osqSZlPq/1/akoMsiLihDRPFrP8tQcF4M8EY4
+	iva+NK/5+JBtD/MFYR+PSz/9+fXjNV00L2J+vLJPuGckqNECPemPmQOwWfGhMS5rtYlNS2IpypX
+	OVDmf+B8Fepz3tdL/cVzdJ6j6J6EdiK8i6+SPU/HVwWF5ZBSXWL3HKcIbcGmYoGmSqDhTUlEqb5
+	jC/SsVeMiWj7ws71bkuOSta1N4Nl1eLCkwkCj4q436VrropWL5YiNvZlYASL0i6fYXucW7iR3Mc
+	TWlx6XoomdlD16koIvCIxdi0YgrgzHAoGIXyLK67LntRuspWCOomoMQfUy7gxCWlGTyUyUMjhyn
+	47CFbHang5xm9X43x587F0OfKfmRzlhqtGBlkjOtaN1ny4Vcig+FijOnJK3guVkxpji4iI3UZLJ
+	OPnGRa4OHAFv8a9wV6OMoOFLN1pFnM28myvBZJV3M0yMvRN47MN9v4AIhWykmRgBnfokUv+uKQe
+	zDBCEhIdKrDiLX0b+7TU=
+X-Received: by 2002:a5d:5f86:0:b0:4dc:87ee:2aa8 with SMTP id ffacd0b85a97d-4e5587fe354mr10002028f8f.21.1797256715170;
+        Mon, 14 Dec 2026 05:58:35 -0800 (PST)
 Received: from inifinity.homelan.mandelbit.com ([2001:67c:2fbc:1:4624:8675:7d6b:bd66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091f7sm10022283f8f.18.2026.12.14.05.58.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091f7sm10022283f8f.18.2026.12.14.05.58.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:58:33 -0800 (PST)
+        Mon, 14 Dec 2026 05:58:34 -0800 (PST)
 From: Antonio Quartulli <antonio@openvpn.net>
 To: netdev@vger.kernel.org
 Cc: Sabrina Dubroca <sd@queasysnail.net>,
@@ -90,9 +90,9 @@ Cc: Sabrina Dubroca <sd@queasysnail.net>,
 	Ralf Lici <ralf@mandelbit.com>,
 	stable@vger.kernel.org,
 	Antonio Quartulli <antonio@openvpn.net>
-Subject: [PATCH net 3/4] ovpn: reject UDP remotes incompatible with socket family
-Date: Mon, 14 Dec 2026 14:58:26 +0100
-Message-ID: <20261214135827.1480856-4-antonio@openvpn.net>
+Subject: [PATCH net 4/4] ovpn: recheck UDP socket family before transmit
+Date: Mon, 14 Dec 2026 14:58:27 +0100
+Message-ID: <20261214135827.1480856-5-antonio@openvpn.net>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214135827.1480856-1-antonio@openvpn.net>
 References: <20261214135827.1480856-1-antonio@openvpn.net>
@@ -109,70 +109,243 @@ Content-Transfer-Encoding: 8bit
 
 From: Ralf Lici <ralf@mandelbit.com>
 
-ovpn accepts a userspace-provided socket and a peer remote endpoint
-through netlink. For UDP peers, the remote endpoint family selects the
-transmit path used later by ovpn_udp_output.
+ovpn validates UDP peer remotes against the socket family when the
+remote endpoint is configured through netlink. That is not enough, as
+both the remote of a peer and the state of its socket can change after
+the peer was configured.
 
-Accepting an IPv6 remote on an AF_INET socket is unsafe. On TX,
-ovpn_udp6_output() hands the socket to ip6_dst_lookup_flow(), which
-dereferences inet6_sk(sk), e.g. to read srcprefs in
-ip6_route_output_flags() when no local address is set. inet6_sk() is
-NULL for AF_INET sockets, therefore the first packet sent to such a
-peer triggers a NULL pointer dereference.
+The remote changes on RX when a peer floats. ovpn looks up the peer by
+its peer ID without checking that the packet was received on the peer's
+own socket, and takes the new remote family from the outer packet. If
+the instance has UDP sockets of different families attached, a peer
+using an AF_INET socket can therefore float to an IPv6 remote when a
+valid packet for it arrives over IPv6 on another socket. Likewise, a
+peer using an IPv6-only socket can float to an IPv4 remote.
 
-When a remote is configured through peer new or peer set, reject it if
-the socket cannot send to it: an IPv6 remote on a non-AF_INET6 socket,
-or an IPv4 remote on an IPv6-only socket. This gives userspace a clear
-extack instead of installing a peer that cannot work.
+The socket itself also remains owned by userspace. IPV6_V6ONLY can still
+be set after the socket was attached, as long as it is not bound yet,
+which leaves a dual-stack AF_INET6 socket unable to send to an IPv4
+remote.
 
-The socket remains owned by userspace after it is attached to ovpn, so
-this only covers the socket state visible while the netlink request is
-handled. The transmit path still has to re-check socket/remote
-compatibility before sending.
+The IPv6 TX path relies on the socket carrying IPv6 state, as
+ip6_dst_lookup_flow() dereferences inet6_sk(sk), which is NULL for
+native AF_INET sockets. Checking the family at transmit time
+guarantees that ovpn_udp6_output() is only reached with a socket that
+has valid IPv6 state, regardless of how the peer remote was installed.
 
-Fixes: 1d36a36f6d53 ("ovpn: implement peer add/get/dump/delete via netlink")
+Recheck the socket family in ovpn_udp_output before selecting the UDP
+transmit path. When the peer remote family no longer matches the socket
+state, emit a ratelimited warning, drop the packet with -EAFNOSUPPORT
+and delete the peer with TRANSPORT_ERROR.
+
+Peer deletion is deferred through a common transport-error work item,
+because the UDP transmit path can run from non-sleepable contexts while
+ovpn_peer_del may release sockets and sleep. Use the same helper for TCP
+transport errors instead of keeping a TCP-only deferred delete work
+item.
+
+Fixes: 08857b5ec5d9 ("ovpn: implement basic TX path (UDP)")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 Signed-off-by: Antonio Quartulli <antonio@openvpn.net>
 ---
- drivers/net/ovpn/netlink.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/net/ovpn/peer.c | 19 +++++++++++++++++++
+ drivers/net/ovpn/peer.h |  5 +++--
+ drivers/net/ovpn/tcp.c  | 23 +++--------------------
+ drivers/net/ovpn/udp.c  | 28 +++++++++++++++++++++++++---
+ 4 files changed, 50 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/net/ovpn/netlink.c b/drivers/net/ovpn/netlink.c
-index 1af7e0e624ba..0dfafcdb025b 100644
---- a/drivers/net/ovpn/netlink.c
-+++ b/drivers/net/ovpn/netlink.c
-@@ -319,6 +319,7 @@ static int ovpn_nl_peer_modify(struct ovpn_peer *peer, struct genl_info *info,
- 			       struct nlattr **attrs)
- {
- 	struct sockaddr_storage ss = {};
-+	struct ovpn_socket *sock;
- 	void *local_ip = NULL;
- 	u32 interv, timeout;
- 	bool rehash = false;
-@@ -327,6 +328,22 @@ static int ovpn_nl_peer_modify(struct ovpn_peer *peer, struct genl_info *info,
- 	spin_lock_bh(&peer->lock);
+diff --git a/drivers/net/ovpn/peer.c b/drivers/net/ovpn/peer.c
+index 2067825bb5b6..5e22015351eb 100644
+--- a/drivers/net/ovpn/peer.c
++++ b/drivers/net/ovpn/peer.c
+@@ -83,6 +83,24 @@ static void ovpn_peer_keepalive_send(struct work_struct *work)
+ 	local_bh_enable();
+ }
  
- 	if (ovpn_nl_attr_sockaddr_remote(attrs, &ss)) {
-+		/* The socket is owned by userspace: make sure it can reach the
-+		 * remote. An IPv6 remote on a socket without IPv6 state would
-+		 * crash the TX path in ip6_dst_lookup_flow.
++static void ovpn_peer_transport_error_work(struct work_struct *work)
++{
++	struct ovpn_peer *peer = container_of(work, struct ovpn_peer,
++					      transport_error_work);
++
++	ovpn_peer_del(peer, OVPN_DEL_PEER_REASON_TRANSPORT_ERROR);
++	ovpn_peer_put(peer);
++}
++
++void ovpn_peer_del_transport_error(struct ovpn_peer *peer)
++{
++	if (WARN_ON(!ovpn_peer_hold(peer)))
++		return;
++
++	if (!queue_work(ovpn_wq, &peer->transport_error_work))
++		ovpn_peer_put(peer);
++}
++
+ /**
+  * ovpn_peer_new - allocate and initialize a new peer object
+  * @ovpn: the openvpn instance inside which the peer should be created
+@@ -117,6 +135,7 @@ struct ovpn_peer *ovpn_peer_new(struct ovpn_priv *ovpn, u32 id)
+ 	kref_init(&peer->refcount);
+ 	ovpn_peer_stats_init(&peer->vpn_stats);
+ 	ovpn_peer_stats_init(&peer->link_stats);
++	INIT_WORK(&peer->transport_error_work, ovpn_peer_transport_error_work);
+ 	INIT_WORK(&peer->keepalive_work, ovpn_peer_keepalive_send);
+ 
+ 	ret = dst_cache_init(&peer->dst_cache, GFP_KERNEL);
+diff --git a/drivers/net/ovpn/peer.h b/drivers/net/ovpn/peer.h
+index 8256c628f769..de3222a9a232 100644
+--- a/drivers/net/ovpn/peer.h
++++ b/drivers/net/ovpn/peer.h
+@@ -72,6 +72,7 @@ struct ovpn_route_key {
+  * @refcount: reference counter
+  * @rcu: used to free peer in an RCU safe way
+  * @release_entry: entry for the socket release list
++ * @transport_error_work: work used to delete peer on transport error
+  * @keepalive_work: used to schedule keepalive sending
+  */
+ struct ovpn_peer {
+@@ -107,8 +108,6 @@ struct ovpn_peer {
+ 			struct proto *prot;
+ 			const struct proto_ops *ops;
+ 		} sk_cb;
+-
+-		struct work_struct defer_del_work;
+ 	} tcp;
+ 	struct ovpn_crypto_state crypto;
+ 	struct dst_cache dst_cache;
+@@ -128,6 +127,7 @@ struct ovpn_peer {
+ 	struct kref refcount;
+ 	struct rcu_head rcu;
+ 	struct llist_node release_entry;
++	struct work_struct transport_error_work;
+ 	struct work_struct keepalive_work;
+ };
+ 
+@@ -156,6 +156,7 @@ static inline void ovpn_peer_put(struct ovpn_peer *peer)
+ struct ovpn_peer *ovpn_peer_new(struct ovpn_priv *ovpn, u32 id);
+ int ovpn_peer_add(struct ovpn_priv *ovpn, struct ovpn_peer *peer);
+ int ovpn_peer_del(struct ovpn_peer *peer, enum ovpn_del_peer_reason reason);
++void ovpn_peer_del_transport_error(struct ovpn_peer *peer);
+ void ovpn_peers_free(struct ovpn_priv *ovpn, struct sock *sock,
+ 		     enum ovpn_del_peer_reason reason);
+ 
+diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
+index 36f3ff237990..f6a64e04d9af 100644
+--- a/drivers/net/ovpn/tcp.c
++++ b/drivers/net/ovpn/tcp.c
+@@ -143,11 +143,7 @@ static void ovpn_tcp_rcv(struct strparser *strp, struct sk_buff *skb)
+ 	ovpn_recv(peer, skb);
+ 	return;
+ err:
+-	/* take reference for deferred peer deletion. should never fail */
+-	if (WARN_ON(!ovpn_peer_hold(peer)))
+-		goto err_nopeer;
+-	if (!queue_work(ovpn_wq, &peer->tcp.defer_del_work))
+-		ovpn_peer_put(peer);
++	ovpn_peer_del_transport_error(peer);
+ 	ovpn_dev_dstats_rx_dropped(peer->ovpn->dev);
+ err_nopeer:
+ 	kfree_skb(skb);
+@@ -235,7 +231,7 @@ void ovpn_tcp_socket_wait_finish(struct ovpn_socket *sock)
+ {
+ 	struct ovpn_peer *peer = sock->peer;
+ 
+-	/* NOTE: we don't wait for peer->tcp.defer_del_work to finish:
++	/* NOTE: we don't wait for peer->transport_error_work to finish:
+ 	 * either the worker is not running or this function
+ 	 * was invoked by that worker.
+ 	 */
+@@ -278,9 +274,7 @@ static void ovpn_tcp_send_sock(struct ovpn_peer *peer, struct sock *sk)
+ 			/* in case of TCP error we can't recover the VPN
+ 			 * stream therefore we abort the connection
+ 			 */
+-			ovpn_peer_hold(peer);
+-			if (!queue_work(ovpn_wq, &peer->tcp.defer_del_work))
+-				ovpn_peer_put(peer);
++			ovpn_peer_del_transport_error(peer);
+ 
+ 			/* we bail out immediately and keep tx_in_progress set
+ 			 * to true. This way we prevent more TX attempts
+@@ -550,15 +544,6 @@ static void ovpn_tcp_build_protos(struct proto *new_prot,
+ 				  const struct proto *orig_prot,
+ 				  const struct proto_ops *orig_ops);
+ 
+-static void ovpn_tcp_peer_del_work(struct work_struct *work)
+-{
+-	struct ovpn_peer *peer = container_of(work, struct ovpn_peer,
+-					      tcp.defer_del_work);
+-
+-	ovpn_peer_del(peer, OVPN_DEL_PEER_REASON_TRANSPORT_ERROR);
+-	ovpn_peer_put(peer);
+-}
+-
+ /* Set TCP encapsulation callbacks */
+ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+ 			   struct ovpn_peer *peer)
+@@ -591,8 +576,6 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+ 		goto err;
+ 	}
+ 
+-	INIT_WORK(&peer->tcp.defer_del_work, ovpn_tcp_peer_del_work);
+-
+ 	__sk_dst_reset(ovpn_sock->sk);
+ 	skb_queue_head_init(&peer->tcp.user_queue);
+ 	skb_queue_head_init(&peer->tcp.out_queue);
+diff --git a/drivers/net/ovpn/udp.c b/drivers/net/ovpn/udp.c
+index 055cdb1bee13..b61df8945391 100644
+--- a/drivers/net/ovpn/udp.c
++++ b/drivers/net/ovpn/udp.c
+@@ -415,6 +415,7 @@ static int ovpn_udp_output(struct ovpn_peer *peer, struct dst_cache *cache,
+ 			   struct sock *sk, struct sk_buff *skb,
+ 			   struct ovpn_route_key *key)
+ {
++	unsigned short sock_family;
+ 	struct ovpn_bind *bind;
+ 	int ret;
+ 
+@@ -431,18 +432,39 @@ static int ovpn_udp_output(struct ovpn_peer *peer, struct dst_cache *cache,
+ 		goto out;
+ 	}
+ 
++	sock_family = READ_ONCE(sk->sk_family);
++	ret = -EAFNOSUPPORT;
+ 	switch (bind->remote.in4.sin_family) {
+ 	case AF_INET:
++		/* IPv4 remote on an IPv6-only socket: either IPV6_V6ONLY was
++		 * set after attach or the peer floated here via another socket
 +		 */
-+		sock = rcu_dereference_bh(peer->sock);
-+		if (sock && ((ss.ss_family == AF_INET6 &&
-+			      sock->sk->sk_family != AF_INET6) ||
-+			     (ss.ss_family == AF_INET &&
-+			      sock->sk->sk_family == AF_INET6 &&
-+			      ipv6_only_sock(sock->sk)))) {
-+			NL_SET_ERR_MSG_MOD(info->extack,
-+					   "remote address family not supported by socket");
-+			ret = -EAFNOSUPPORT;
-+			goto err_unlock;
++		if (unlikely(sock_family == AF_INET6 && ipv6_only_sock(sk))) {
++			net_warn_ratelimited("%s: peer %u: IPv4 remote, IPv6-only socket\n",
++					     netdev_name(peer->ovpn->dev),
++					     peer->id);
++			ovpn_peer_del_transport_error(peer);
++			break;
 +		}
 +
- 		/* we carry the local IP in a generic container.
- 		 * ovpn_peer_reset_sockaddr() will properly interpret it
- 		 * based on ss.ss_family
+ 		ret = ovpn_udp4_output(peer, bind, cache, sk, skb, key);
+ 		break;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	case AF_INET6:
++		/* IPv6 remote on an AF_INET socket: the peer floated here via
++		 * another socket
++		 */
++		if (unlikely(sock_family != AF_INET6)) {
++			net_warn_ratelimited("%s: peer %u: IPv6 remote, IPv4 socket\n",
++					     netdev_name(peer->ovpn->dev),
++					     peer->id);
++			ovpn_peer_del_transport_error(peer);
++			break;
++		}
++
+ 		ret = ovpn_udp6_output(peer, bind, cache, sk, skb, key);
+ 		break;
+ #endif
+-	default:
+-		ret = -EAFNOSUPPORT;
+-		break;
+ 	}
+ 
+ out:
 -- 
 2.56.1
 
