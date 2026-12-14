@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269360;
-	b=g0If6obJm0o0qp3t+kgA6kUPKsn/jZxb3IS+bLQDETEeM5vueRmpn+C0qQakyR04dGWe
-	 7SPr1sG7MGde/yB/+cnFIf8OJk7rnjG9ArmAiYMrKB70pq+tW8ztVYuOteI9C3EfLuGnX
-	 5q5muU33jvDXBSp56h2mePbYqde1delgWC+4dxS2uZpyWaM+u3tv2B0tyqdzrMHZ9WdHN
-	 /N+MPF0NbVsPYJ1T65apRQyD1n0M1FWgqFUEBXkJDCqiQIdXE0Od9xdRzNSSPu/unD/2V
-	 nlSrmQxrnEVbkawrCilB+0OtDTzkQOMl0hwkZYhI3syDjm0kfNpevDNsiZdOH/yy6bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269360;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797269642;
+	b=OqWAFc9uUFCvW7LC5cxP2xN64X3lXAx7tMiFBT7qiRDjI9UY1xFbUPhWprg/6kZGvgac
+	 ZTuykjtM7fC4M03ICwsI/9O+cdBqKPp8BeKDrZTwqRo8/Ryyh51ZxfGPXkpBJDx7YgcJs
+	 ij3FziwYhFYd6xuQdkjiikJ73GXL7s1NLCb8svmliR4prvhA6kukXOo5ySB/+j6lnkmTL
+	 cP25xNqfNPGYqs3xl8uTY1ylaHfN0rK76uJrOsSsdzdAxTo33pLpki6ealNiDvdQ3gC32
+	 fJMXDRha+jL1tZ8ruSrMHEBV1Zksuko4pJwSQFcoJ0G7GTWuDv0sFQLZRB8fc7uxQAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269642;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=l2ewSeDSR2ewxgQzZCBYAMzUEOozDwfbDs6P/OemqGY=;
-	b=ojVpPswGr97wVE2nIVQkRTYE8hFHfXlfGV1iSbkmzl4x91iA544WuEqHRbCAUv8TFHYB
-	 yJFpO9nurb3+LZUIDVCnkb08NfttwR8/wqnE32WidAw1eM6pLLBwHI2Hh8rWBGvgXgaD8
-	 cLdLn/sk7IJLlVaNR/QOQwlrif8gouM7k4biVDtAcdYsENuYjUyKBuRZ3kQcb/OH54l7B
-	 TaLuFtKJuedr1Su6F51Ydv2rnSnmIBI0v0TugCZ+72uKhdZWwjViN3pJ8jPxWHVeBCC03
-	 LBzTSPrreLge/Yve/sUo+9u3olcrDjITpLw/DheGWCj1k24u/BS7j5GZV8j+fna3cNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBlJKhku;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Q9Ihl8106v7tAuHL+DG3yt8uBWgJjPrR6ZbLG9SMIvA=;
+	b=1c01DFnzlwCKjn0BCSz7f7ATwpuGY1b7LkQk67ScypCcF+RrzN8pU/BBICISa2mc0OxM
+	 XF+1EwD5X1IFOhYBROfCg+8l3CjwdhTCyYax9UlwWCJdnZim/bP4BGddzWV+26PmNDRDn
+	 DN9rEfLSFXw4g9MhLDiAO1g72o6xaRwXJo58diJYzvVgYfpF+cAFZP9AhqVjqmER5QRUK
+	 noDY59uDYCTDAiIm3lgSjzSkhTsJoD42OkxPv5d4ICRvPRcA5UiF1zShRMu/VAYr5/u86
+	 CunjfLdAsGbZu9KAyJN5i/K/zO5I8Z/bym60NQBLCTU9iP11SHdDXrT8OJx/YMSGliw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P03xDhB0;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF50606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 17:29:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF50606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDCF606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 17:34:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDCF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBlJKhku
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e647b688a3so174448b3a.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:29:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797269359; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ikcad9NrRUFqvDGbfKSVzCueujBMbW1brT3ZP5qX201kOigMDvHaAT4qE/YBIioEMA
-         IRzVMJMtrHjsNVIfNGKzfIdOVpzpt5GA3ql7F6snZQV3X423GJDQUqpYmZYVqKxNVnM6
-         UuLiErw9tgZfUiGKfhtnSt3WTEICylV5TETR9qJLQp6lZI/ZOdbFaOo2gJ56LsjbhWTd
-         xql/IkW0u+KjkOktZDuMFgX/NUfdo2ab4uuMDsu2wuMcMplFUtQBX8wXYRnAaft25oTt
-         f4qZnZM5lHdb30kzx27ug5KQMSk6654T/1s36k2CjhkF+XP4kqFny0/hDON7DTYkrIue
-         +K5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=l2ewSeDSR2ewxgQzZCBYAMzUEOozDwfbDs6P/OemqGY=;
-        fh=WXwPp8nvJhpNvNLo0CcVjSCkZH4XIFTKJBpSYSoRtJQ=;
-        b=VA1KWNTmvUhHCnXwMFGuK2UuJ6pX1MSvILlNVKv9rjGLCc2ig5PhIamlT4e5EmBotK
-         KSxC9Tz1KRBLVfbvdjVJmb/nZ1cuN0CuAEXaMYhhvX7rQDP0+EAt10Ys1owge8vsnQr4
-         2x+SpIMv6hGl0GVaeYIMK/rfzcz3znos0vppsscN2Z9QwPre7Cxeb4qdnRSVvpU18Kox
-         68suDsIta6htm/e+98KB4EX+chzxakYWy8HED8Jg5tRcFeNPE0fpMgpF3lAs0Fv6CNWS
-         +ZTTltJDpmZd8dri1mRtbWlpoR0KdWocND8AKR5NCZwY8r3S+5FJEUnSatkFS3HJRs9y
-         QyCg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P03xDhB0
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921e7e4b493so51679676d6.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:34:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269359; x=1797874159; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=l2ewSeDSR2ewxgQzZCBYAMzUEOozDwfbDs6P/OemqGY=;
-        b=bBlJKhkud0b3IIxMeGmdCanItw9HsKnJFa2UEsvOx0HgyYUOH7AEGkeaZRU0aPYmp/
-         W3lUSEn5nImCvKfBdsF091NxaehuIrjBB48NyGob8LgmulOclXLO09EmXu0h+ISGjO/h
-         yXqrKD218TONsg5ad2sEcOZYdMBzbu8LmtZn0Xr1UKHCS+jQyESyd3pqhoJYsdvnMHyk
-         KWOJcraILwXEsHVgMVn8VCidDRcZVViOk+uTjFrsuuKX7EuqVdId6vhxqOP8bjlQmo7T
-         9/ItQR+oKh3NPLaKH24BPBR1DKq/h4Bg8RKKb10rRMSx/lZ4bbRNSlj/5B1iug86dJYJ
-         RAwA==
+        d=mojatatu.com; s=google; t=1797269641; x=1797874441; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q9Ihl8106v7tAuHL+DG3yt8uBWgJjPrR6ZbLG9SMIvA=;
+        b=P03xDhB0c2s3mc4mQOMIhic2nu0d5AgRSZDzymSk45WE8D13ouuB0Eip5uTOBIdteG
+         BLRi4UQRCJzvHVhHTBDuSCzMzFsNiKts14j/d8HVWi87caccAfb6tJ5d/4tT5jTDjo0i
+         EXhApL252rgo/f8lUAuuqeAmpnoBskjx/ASuI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269359; x=1797874159;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l2ewSeDSR2ewxgQzZCBYAMzUEOozDwfbDs6P/OemqGY=;
-        b=dVPdR33nR2i4WHsN0EPXx59pW5PBT9KXGuO95t633+ck+XqX8k8q1f319QZlRONpdN
-         JIIcCERrx19DXzP4V5w6z+cxzrtZvPKCpKTxHLuPLtnMOWK7tfJo7yKQ2BlPTZgvyfrw
-         GT+o+qrgdYDQsy19uxowntBk8nT+1jsR3VtiD6IPzQpwmAOhBtU1nY1nCadyXrv+7KIs
-         ngxwwqa5HYdzA+OPJouF8eHmcUfeAAHlBSNyvaP4RIf7H3kDDzFp1y6fJStHnRlCN7oj
-         LaN4pY5J/P4Pjtfn5Bjcz1SmBufmCbqlNiORrS7FAduNA9C2Z/ak2oVNmckgreLQjcmo
-         c3Sg==
-X-Forwarded-Encrypted: i=1; AL+hErGIFRHubyEWbLbYvhf9/7INWHZLDuwSh6OF+MUnlocANDyjmsXMQcJ7SB9j2drz/7OCjVhc7So=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUDlArfeXZNaoH0YGFTy8+nAl9mzjCKPa2yPlhIcebjcFiZr1d
-	5k44Y7LODi+3TfGlcU4wQUk78nSmKMNFxkTVYCT0a4Wd2sRcNtGdzQPyErb2/R5OSimt5eDB9BV
-	4tiw8UA7uc3bIcRuksBiWOqy6h4jpLZo=
-X-Gm-Gg: AZFdTZcJnFQpBm215HvjkBOrvreHSOLr77mwkFFSyYaeQUQv2ARFK3OSOFmwoCV4une
-	TTLhsbK+2ogW5NA7va/Z1pz60vpFJhqB5uNNn+M0HrtwFdHScTVAmirt9Vjxbee4TaMLpDqOCJB
-	lDPrh6tU8s8iOd+eorxn8XW8wEmTZHDjG5e0R92Q7y2rN4zKn5G+vHgSKANY7x3gaiobSolUQF/
-	O/59TdkpdHVKASC9qRAH9/oF8TqrhWFEXcJsYBGe2GqQo64ahIT1I8bJiMrTLXiRJC171WXQVtM
-	O3ywup1ZD9jk5lSLNdTo9CzBaVA9+t26UYWEhj7rv40sn9/+krD3v+zJl0vDFJOHTPr1lj09nHM
-	CldR+hzNrDTGnu7VqGbKoh9L2H3/jlx6rV1PfZlB3+F+AvgO5P7Tu4aBlKg==
-X-Received: by 2002:a17:90b:1b0d:b0:3ac:3cdc:49c3 with SMTP id
- 98e67ed59e1d1-3b92b48e9f6mr561678a91.21.1797269359181; Mon, 14 Dec 2026
- 09:29:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797269641; x=1797874441;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q9Ihl8106v7tAuHL+DG3yt8uBWgJjPrR6ZbLG9SMIvA=;
+        b=uAhny8Xp+/3UzPzTEgn+8gMfwycfkpeHa1LTXIwwDLYrZXQilS9fMn4xTQEFr0ySUE
+         BArDjSAdXNeJYybUZzshWjZyVdmHVr0yv4qW2PtEokuMfgqDfjJVDkwpfgEId6fWiPsq
+         TZTOnsDZQI8IEpRHkzWmzvC3z73BstC68g4Z0IvaSYDLxzGhjAxsEu5Cw4MSMiaKspj3
+         Oq6w3HNCnuQ7GehvFUjLVSnSCGi5P8FiFptnETSgePLQsJptVGBmbWzGGAP+Cp86tVjV
+         ELy77aqxBb47P70JCH4nren9oDkSHFevxFzKBVtAbGI2e10Q+kwTdVmxsMLRpT64bgsd
+         tVaQ==
+X-Gm-Message-State: AB4q+uHxM6yzWXt7sRZhdDOje7eFpj3pOQNWQKsJ/zyZY7VcPRP8uCGK
+	RwVb6lJBqZLwbHXLNXx/QLqQPCdwuq9twg5VFqEMqkSNaoeYEPhaTht1bZOo4V3sSgXxba6hbBw
+	WMOE75w==
+X-Gm-Gg: AZFdTZd3HijdzzUze8aKtKOUT1q8T0F9+zv0ow8GSJoRslOCp/5dQL/eYhURJBPpJlD
+	kIooIgyh6QUYsX34CJqhi0a01eXN+YJVjtef3045mQaj33L3dD0qaJm5cJhvP1dNq9z6Gn63N8l
+	bXDZP/d4JSmQ6Nritz0VUNOIiR/WKtw++jMoWp7w/Nki/tEJCndu0lxHoIl+d0Pi8uTjIGjipY9
+	0J2wji96ZU1xXkpqyvC0jeGLdPCIBydH3w5qxH40LCIKlWGBdwseNVjW2335kBnIrTPExiFw2zg
+	ZFCna8/LvSz51MqUmjU8rUFbr68P3erX8auzc+V8FmzQ+7YKW3qZus1nGkSHjXNVm6iAv0aXJtZ
+	Y1FpJ4nXXJPzowqIgIpvcSJlmyfgh7bRiXZCkYf8UfCeVfxMaoXgYTby8wPRGN3gf0g+Xv51OUQ
+	gt/sxyp4tg1sAJjJXQNg1OhvwLyDbwMkfXF8x6Lj9/lBeJltnkIKKmDo8PdlnxkQvZYaKf55j2w
+	D1jDkXrwRTMqx8vitkZeU9svFFXBB9GWoxyVyANhzndEC0TvNBcKJ551DI/V8W1hsGxpvL1km8r
+	x6/cPxJawYGQM9YeJUnol/VjneZ6h5BIV1eq0YCSB+YUiIm7MgKC0jEvzDBjTCOp/JoMc0DPzko
+	G8eDR3EEAVTZ99E0n/bG6tVY5KbykNUY8T7glegPEqDuYxuc3+5jefCnyZnmcEq1AZ4J6vEY7mm
+	G1
+X-Received: by 2002:a05:6214:27ec:b0:920:ee20:af2f with SMTP id 6a1803df08f44-923fbf319camr147848586d6.6.1797269640780;
+        Mon, 14 Dec 2026 09:34:00 -0800 (PST)
+Received: from tg.tail33bf8.ts.net ([174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407c9fceasm39924416d6.42.2026.12.14.09.33.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:34:00 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	stable@vger.kernel.org,
+	Victor Nogueira <victor@mojatatu.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net v3] net/sched: sch_frag: keep the fragment state off the per-CPU lock
+Date: Mon, 14 Dec 2026 12:33:14 -0500
+Message-ID: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,307 +105,259 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com> <179726568202.3136.2282152950229257696@kernel.org>
-In-Reply-To: <179726568202.3136.2282152950229257696@kernel.org>
-From: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
-Date: Mon, 14 Dec 2026 18:29:06 +0100
-X-Gm-Features: Aa3M54qp4b5jqaVlTMCmrD46hl0GUrMotXDuhmQejg30h1Fh_da8yY9ztiazOqo
-Message-ID: <CAMUy8CRc3mGLiYRO5f14DsFkn54mGu6xASDx3kWF9BGr7eVUcg@mail.gmail.com>
-Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
- the CN9K refill
-To: netdev-bot+sashiko@kernel.org
-Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com, 
-	sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, sumang@marvell.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+This is a followup of commit 975b5b067f52 ("ipv6: sr: restore network
+header before routing and forwarding") as reported by Sashiko. That change
+fixed the negative L2 length that could reach sch_fragment(); this patch
+addresses a separate pre-existing bug in the same fragment path.
 
-Thanks for the detailed review.
+The issue:
+sch_fragment() stores the per-packet fragment state in one per-CPU
+sch_frag_data and protects it with a per-CPU local_lock_nested_bh() held
+across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
+calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirred
+redirect and can re-enter TC egress on the same CPU:
 
-On the identity assumption ( pool->xdp[--xdp_top] ): agreed that it is
-pre-existing, not introduced here. The stack exists because the NPA
-pool is LIFO ( otx2_pf.c:3299 : "NPA's pool is a stack"), and tracking
-buffers that way is shared across otx2_rq_aura_pool_init(), CN9K and
-CN10K. Replacing that driver-wide tracking with a  cqe->sg.seg_addr
-lookup is a separate change; this patch is intentionally scoped to
-removing the spurious  + OTX2_HEAD_ROOM  offset in the CN9K refill
-path so it matches init and CN10K.
+- the same task re-enters and, on PREEMPT_RT, takes the same spinlock
+  again: a self-deadlock (a recursive-locking report on non-RT);
+- another task that reaches sch_fragment() on that CPU waits for the lock,
+  which can already hold the redirect target's qdisc root_lock, while the
+  first task waits for that same root_lock inside dev_queue_xmit();
+- on non-RT the nested call overwrites the shared state, so the outer
+  fragment loop resumes with the inner call's dst, cb and L2 header.
 
-On the commit message: agreed that the pre-fix DMA window started 128
-bytes deeper in the UMEM chunk and could run past the chunk end when
-combined with UMEM headroom; this patch removes that 128-byte shift,
-while bounding  lpb_sizem1  by the XSK frame size is a separate issue.
+The Fix:
+Keep the state with the skb: sch_fragment() puts a sch_frag_state on its
+own stack, installs its embedded dst as the fake dst the fragment loop
+already uses, and sch_frag_xmit() recovers it from skb_dst() with
+container_of().  Nothing is shared, so re-entry and another task on the
+same CPU both work, and no lock is held across dev_queue_xmit().
 
-On the pre-existing issues on the same path: I agree they are real,
-and they matter more than the offset this patch removes. This fix is
-simple and self-contained, whereas the zero-copy verdict bugs
-(uninitialised  xdp , missing copy on  XDP_PASS , unconverted frame on
- XDP_TX , and missing  xsk_buff_free()  on a failed  XDP_REDIRECT )
-are more involved and belong in a dedicated 3-patch series. I have
-that series ready and will send it next; like this one, it is not
-tested on hardware, only by reading the code and with the userspace
-model. If you would rather review everything together, I will repost
-this patch and those three as one series of four.
+Some context:
+The fake dst has always been per call; only the bookkeeping attached to it
+was per CPU.  The scratch and the re-entry path came with the fragment
+support, so they predate the anchor; the nested-BH locking change turns the
+re-entry into the recursive-lock report and the RT deadlock, and is where
+the root_lock inversion enters.
 
-Reachability: confirmed, and thank you for checking it.  otx2_probe()
-advertises  NETDEV_XDP_ACT_XSK_ZEROCOPY  on every device and the CN9K
-ops table routes refills to  otx2_refill_pool_ptrs , so CN9K can reach
-the code this patch changes.
+Conditions to recreate the bug:
+  # Minimum privilege: CAP_NET_ADMIN in a user-owned network namespace,
+  #   e.g. via `unshare -Urn`; nothing outside that namespace is required.
+  # Build with CONFIG_DEBUG_LOCK_ALLOC=y for the recursive-lock splat;
+  # on PREEMPT_RT the same recursion is a hard self-deadlock instead.
+  ip link add vetha type veth peer name vethb
+  ip link add vethc type veth peer name vethd
+  ip link add vethe type veth peer name vethf
+  for i in a b c d e f; do ip link set veth$i up; done
 
-Thanks,
-Pierpaolo
+  # outer: reassemble the fragments on ingress, then redirect to vethc
+  tc qdisc add dev vetha clsact
+  tc filter add dev vetha ingress matchall action ct zone 1 \
+      action mirred egress redirect dev vethc
 
-Il giorno lun 14 dic 2026 alle ore 17:28
-<netdev-bot+sashiko@kernel.org> ha scritto:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 (1) =C2=B7 High: 1 (2) =C2=B7 Medium: 0 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The fix assumes the xdp_buff popped from the software stack
->   (`pool->xdp[--xdp_top]`, otx2_txrx.c:1518) is the buffer the NIX=E2=80=
-=A6
-> - [Low] The commit message understates what the CN9K bug did.
->
-> Pre-existing issues:
-> - [Critical] In otx2_xdp_rcv_pkt_handler() (otx2_txrx.c), `struct
->   xdp_buff xdp` is declared with no initializer (line 1505).
-> - [High] Teardown frees stale XSK buffer slots.
-> - [High] The NIX write window is not limited to the AF_XDP frame.
->
-> --
->
-> octeontx2-pf: Do not add headroom to XSK buffers in the CN9K refill
->
-> When the RQ is backed by an xsk pool, this patch makes
-> otx2_refill_pool_ptrs() push the raw XSK buffer address into the aura
-> instead of bufptr + OTX2_HEAD_ROOM. This matches cn10k_refill_pool_ptrs()
-> and otx2_rq_aura_pool_init(). The aim is for the CN9K zero-copy receive
-> path to read packets from the address the hardware wrote to.
->
-> > The zero-copy receive path ignores cqe->sg.seg_addr and uses xdp->data =
-as
-> > the start of the packet, so on CN9K every packet received after the fir=
-st
-> > refill is read 128 bytes before the address the hardware wrote to: the
-> > program sees stale UMEM content at the front of the packet and data_end
-> > cuts off the tail.
->
-> [Severity: Low]
-> Does this description leave out part of the pre-fix impact?
->
-> Before this patch the NIX was handed xdp->data + 128. Separately,
-> otx2_rq_init() tells the hardware each buffer holds DMA_BUFFER_LEN(rbsize=
-)
-> bytes, whatever the XSK frame size is:
->
-> otx2_rq_init() {
->     ...
->         aq->rq.lpb_sizem1 =3D (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
->     ...
-> }
->
-> Take a 2048-byte aligned chunk with any non-zero UMEM headroom. xdp->data
-> is then at chunk + 384 or later, so the pre-fix write started at
-> chunk + 512 or later.
->
-> A full-size XDP frame is around 1530 bytes: MAX_XDP_MTU plus
-> OTX2_ETH_HLEN, plus an 8-byte timestamp when enabled. So the device write
-> could run past the end of the chunk into the next one.
->
-> Jumbo MTUs don't trigger this, because otx2_xdp_setup() and
-> otx2_change_mtu() cap the MTU at MAX_XDP_MTU while XDP is attached. The
-> trigger is UMEM headroom.
->
-> Could the commit message mention that the bug also caused device writes
-> outside the UMEM chunk? It could also say that this patch reduces that
-> overrun by 128 bytes rather than removing it. That would help stable
-> triage.
->
-> > diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/d=
-rivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> > index 90af9b9044aa0..e0eca3e9126dd 100644
-> > --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> > +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> > @@ -442,7 +442,9 @@ int otx2_refill_pool_ptrs(void *dev, struct otx2_cq=
-_queue *cq)
-> >       while (cq->pool_ptrs) {
-> >               if (otx2_alloc_buffer(pfvf, cq, &bufptr))
-> >                       break;
-> > -             otx2_aura_freeptr(pfvf, cq->cq_idx, bufptr + OTX2_HEAD_RO=
-OM);
-> > +             otx2_aura_freeptr(pfvf, cq->cq_idx,
-> > +                               cq->rbpool->xsk_pool ? bufptr :
-> > +                               bufptr + OTX2_HEAD_ROOM);
->
-> [Severity: High]
-> Does this fully fix packets being read from the wrong address? The ZC
-> receive path still picks the buffer by popping the software stack, not
-> by looking at cqe->sg.seg_addr:
->
-> otx2_xdp_rcv_pkt_handler() {
->     ...
->         if (pool->xsk_pool) {
->                 xsk_buff =3D pool->xdp[--cq->rbpool->xdp_top];
->     ...
-> }
->
-> otx2_xsk_pool_alloc_buf() tracks buffers only by their position on the
-> stack:
->
->         pool->xdp[pool->xdp_top++] =3D xdp;
->
-> The two only stay in step if the hardware consumes aura pointers in
-> exactly the order software pops them.
->
-> otx2_napi_handler() handles the pend_cqe count that
-> otx2_nix_cq_op_status() snapshotted, and only then refills:
->
->         if (rx_cq && rx_cq->pool_ptrs)
->                 filled_cnt =3D pfvf->hw_ops->refill_pool_ptrs(pfvf, rx_cq=
-);
->
-> Suppose a packet arrives after the snapshot but before the refill. With
-> the same LIFO aura model the test harness uses:
->
->   software stack [A,B,C], aura [A,B,C]
->   pkt1: hardware takes C, NAPI pops C
->   pkt2 arrives after the snapshot: hardware takes B, aura is [A]
->   refill allocates D: software [A,B,D], aura [A,D]
->   next poll: pkt2's CQE pops D, but pkt2 was written into B
->
-> D then delivers stale UMEM content to the socket. Its DMA address is
-> still posted in the aura, so the NIC can later write into a frame that
-> userspace owns. If userspace reposts D through the fill ring, can it end
-> up in the aura twice?
->
-> Would looking up the xdp_buff from cqe->sg.seg_addr be more robust here?
-> After this patch this applies to CN9K as well as CN10K.
->
-> [Severity: High]
-> This isn't a bug introduced by this patch. Now that CN9K also hands the
-> hardware xdp->data directly, is the NIX write window bounded by the XSK
-> frame size on either chip?
->
-> otx2_rq_init() programs:
->
->         aq->rq.lpb_sizem1 =3D (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
->
-> otx2_get_rbuf_size() returns either ALIGN(rbuf_size, 2048) or
-> rx-buf-len + 128. So the hardware assumes at least 1920 bytes per buffer,
-> and xsk_pool_get_rx_frame_size() is never consulted.
->
-> otx2_xsk_pool_alloc_buf() also rounds the start address up by as much as
-> 127 bytes:
->
->         *dma =3D OTX2_DATA_ALIGN(xsk_buff_xdp_get_dma(xdp));
->
-> xdp_umem_reg() allows UMEM headroom up to roughly 1344 bytes for
-> 2048-byte chunks. With a headroom of 300, xdp->data lands at chunk + 640,
-> which leaves 1408 bytes. A full-size XDP frame is around 1530 bytes.
->
-> Can the NIC then DMA past the end of the chunk into the next chunk, or
-> past the end of the page or the UMEM? Without an IOMMU that would land in
-> an unrelated physical page.
->
-> The ZC path also doesn't clamp data_end to the frame:
->
->         xsk_buff->data_end =3D xsk_buff->data + cqe->sg.seg_size;
->
-> Could a BPF program then access memory up to data_end beyond the frame,
-> possibly past the end of the UMEM vmap?
->
-> [Severity: Critical]
-> This is a pre-existing issue on the same ZC receive path. The XSK branch
-> of otx2_xdp_rcv_pkt_handler() never initializes the local xdp:
->
->         struct xdp_buff xdp, *xsk_buff =3D NULL;
->         ...
->         if (pool->xsk_pool) {
->                 xsk_buff =3D pool->xdp[--cq->rbpool->xdp_top];
->                 ...
->                 act =3D bpf_prog_run_xdp(prog, xsk_buff);
->                 goto handle_xdp_verdict;
->         }
->
-> The verdict code then uses xdp instead of xsk_buff:
->
->         case XDP_PASS:
->                 *metasize =3D xdp.data - xdp.data_meta;
->                 break;
->         case XDP_TX:
->                 ...
->                 xdpf =3D xdp_convert_buff_to_frame(&xdp);
->
-> For XDP_TX, xdp_convert_buff_to_frame() dereferences xdp.rxq and writes
-> an xdp_frame at xdp.data_hard_start. Both are uninitialized stack. Can
-> this oops, or write to arbitrary kernel memory?
->
-> XDP_PASS returns false, and so does a failed xdp_do_redirect() on
-> xsk_buff. In both cases otx2_rcv_pkt_handler() goes on to build an skb
-> from the UMEM page:
->
->   - otx2_skb_add_frag() calls skb_add_rx_frag() on that page without
->     get_page().
->   - The skb is marked for recycle.
->   - skb_metadata_set() gets the garbage metasize.
->
-> The UMEM page isn't a page_pool page, so freeing the skb drops a page
-> reference the driver never took. Can repeated XDP_PASS packets underflow
-> the refcount of a pinned user page and free it while it is still mapped?
->
-> The popped xsk_buff is also never freed or returned, so the UMEM frame
-> appears to leak.
->
-> XDP_PASS is the usual fallback in AF_XDP programs, for example
-> bpf_redirect_map(&xsks_map, idx, XDP_PASS). So once a ZC socket is bound,
-> ordinary remote traffic looks able to reach this.
->
-> [Severity: High]
-> This is also a pre-existing issue. Can teardown free XSK buffers that the
-> driver no longer owns? The receive path pops a buffer without clearing
-> its slot:
->
->         xsk_buff =3D pool->xdp[--cq->rbpool->xdp_top];
->
-> otx2_free_aura_ptr() then frees every non-NULL slot up to xdp_cnt:
->
->         for (idx =3D 0 ; idx < pool->xdp_cnt; idx++) {
->                 if (!pool->xdp[idx])
->                         continue;
->
->                 xsk_buff_free(pool->xdp[idx]);
->         }
->
-> Slots above xdp_top still point at buffers that were already redirected
-> to the AF_XDP socket, or already freed. For a redirected buffer,
-> xp_free() puts it back on pool->free_list.
->
-> The XSK pool stays bound across ifdown/ifup, ethtool -G/-L and MTU
-> changes. That gives this sequence:
->
->   otx2_stop()->otx2_free_hw_resources()->otx2_free_aura_ptr()
->   otx2_open()->otx2_rq_aura_pool_init()->xsk_buff_alloc()
->
-> which can hand a user-owned chunk back to the NIC. Could the NIC then DMA
-> into a frame that userspace is still reading? And if userspace also
-> reposts that frame through the fill ring, could it be posted twice?
->
-> In unaligned mode the same head might also be handed out twice. Releasing
-> it twice could then push free_heads_cnt past the end of free_heads.
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261210155502.270174-1-pierpaoloiannelli18%40gmail.com
+  # inner: the refragmented egress re-enters sch_fragment() on the same
+  # CPU while the outer call still holds the per-CPU lock
+  tc qdisc add dev vethc clsact
+  tc filter add dev vethc egress matchall action ct zone 2 \
+      action mirred egress redirect dev vethe
+
+  # then send a multi-fragment IPv6/UDP datagram out vethb (the zone-1
+  #   ct reassembly sets cb.mru so the redirect enters sch_fragment()).
+
+Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_storage")
+Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260827092345.2301937-1-fouriezhang@tencent.com
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v2.r0.20261210030600-1%40mojatatu.com
+Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
+Link: https://lore.kernel.org/netdev/179724002276.3136.13136276041353052247@kernel.org/
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+
+---
+v3:
+- Keep the fragment state with the skb's fake dst instead of on the CPU:
+  no per-CPU scratch and no lock held across dev_queue_xmit(), so the same
+  task, another task on the same CPU, and the qdisc root_lock ordering are
+  all safe. Considered comments from Sashiko (gemini and nipa) on the
+  previous postings.
+---
+ net/sched/sch_frag.c | 112 ++++++++++++++++++++++---------------------
+ 1 file changed, 57 insertions(+), 55 deletions(-)
+
+diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
+index 75ee52750919..d4ce1e4961e3 100644
+--- a/net/sched/sch_frag.c
++++ b/net/sched/sch_frag.c
+@@ -8,68 +8,77 @@
+ #include <net/ip6_fib.h>
+ #include <net/ip6_route.h>
+ 
+-struct sch_frag_data {
+-	unsigned long dst;
++/* The state is embedded with the fake dst installed on the skb, so
++ * sch_frag_xmit() can recover it from skb_dst().  The dst sits in a full
++ * rtable or rt6_info because the fragment code casts it to one; dst_entry is
++ * first in both, and the union is the first member.
++ */
++struct sch_frag_state {
++	union {
++		struct rt6_info rt6;
++		struct rtable rt;
++	} u;
++	int (*xmit)(struct sk_buff *skb);
++	u8 l2_data[VLAN_ETH_HLEN];
+ 	struct qdisc_skb_cb cb;
++	unsigned long orig_dst;
+ 	__be16 inner_protocol;
+-	u16 vlan_tci;
+-	__be16 vlan_proto;
+ 	unsigned int l2_len;
+-	u8 l2_data[VLAN_ETH_HLEN];
+-	int (*xmit)(struct sk_buff *skb);
+-	local_lock_t bh_lock;
++	__be16 vlan_proto;
++	u16 vlan_tci;
+ };
+ 
+-static DEFINE_PER_CPU(struct sch_frag_data, sch_frag_data_storage) = {
+-	.bh_lock = INIT_LOCAL_LOCK(bh_lock),
+-};
++/* sch_frag_xmit() recovers the state from skb_dst(), so the dst must be the
++ * first byte of either embedded route.
++ */
++static_assert(offsetof(struct rt6_info, dst) == 0);
++static_assert(offsetof(struct rtable, dst) == 0);
+ 
+ static int sch_frag_xmit(struct net *net, struct sock *sk, struct sk_buff *skb)
+ {
+-	struct sch_frag_data *data = this_cpu_ptr(&sch_frag_data_storage);
++	struct sch_frag_state *st = container_of((void *)skb_dst(skb),
++						 struct sch_frag_state, u);
+ 
+-	lockdep_assert_held(&data->bh_lock);
+-	if (skb_cow_head(skb, data->l2_len) < 0) {
++	if (skb_cow_head(skb, st->l2_len) < 0) {
+ 		kfree_skb(skb);
+ 		return -ENOMEM;
+ 	}
+ 
+-	__skb_dst_copy(skb, data->dst);
+-	*qdisc_skb_cb(skb) = data->cb;
+-	skb->inner_protocol = data->inner_protocol;
+-	if (data->vlan_tci & VLAN_CFI_MASK)
+-		__vlan_hwaccel_put_tag(skb, data->vlan_proto,
+-				       data->vlan_tci & ~VLAN_CFI_MASK);
++	__skb_dst_copy(skb, st->orig_dst);
++	*qdisc_skb_cb(skb) = st->cb;
++	skb->inner_protocol = st->inner_protocol;
++	if (st->vlan_tci & VLAN_CFI_MASK)
++		__vlan_hwaccel_put_tag(skb, st->vlan_proto,
++				       st->vlan_tci & ~VLAN_CFI_MASK);
+ 	else
+ 		__vlan_hwaccel_clear_tag(skb);
+ 
+ 	/* Reconstruct the MAC header.  */
+-	skb_push(skb, data->l2_len);
+-	memcpy(skb->data, &data->l2_data, data->l2_len);
+-	skb_postpush_rcsum(skb, skb->data, data->l2_len);
++	skb_push(skb, st->l2_len);
++	memcpy(skb->data, &st->l2_data, st->l2_len);
++	skb_postpush_rcsum(skb, skb->data, st->l2_len);
+ 	skb_reset_mac_header(skb);
+ 
+-	return data->xmit(skb);
++	return st->xmit(skb);
+ }
+ 
+ static void sch_frag_prepare_frag(struct sk_buff *skb,
++				  struct sch_frag_state *st,
+ 				  int (*xmit)(struct sk_buff *skb))
+ {
+ 	unsigned int hlen = skb_network_offset(skb);
+-	struct sch_frag_data *data;
+ 
+-	data = this_cpu_ptr(&sch_frag_data_storage);
+-	data->dst = skb->_skb_refdst;
+-	data->cb = *qdisc_skb_cb(skb);
+-	data->xmit = xmit;
+-	data->inner_protocol = skb->inner_protocol;
++	st->orig_dst = skb->_skb_refdst;
++	st->cb = *qdisc_skb_cb(skb);
++	st->xmit = xmit;
++	st->inner_protocol = skb->inner_protocol;
+ 	if (skb_vlan_tag_present(skb))
+-		data->vlan_tci = skb_vlan_tag_get(skb) | VLAN_CFI_MASK;
++		st->vlan_tci = skb_vlan_tag_get(skb) | VLAN_CFI_MASK;
+ 	else
+-		data->vlan_tci = 0;
+-	data->vlan_proto = skb->vlan_proto;
+-	data->l2_len = hlen;
+-	memcpy(&data->l2_data, skb->data, hlen);
++		st->vlan_tci = 0;
++	st->vlan_proto = skb->vlan_proto;
++	st->l2_len = hlen;
++	memcpy(&st->l2_data, skb->data, hlen);
+ 
+ 	memset(IPCB(skb), 0, sizeof(struct inet_skb_parm));
+ 	skb_pull(skb, hlen);
+@@ -97,40 +106,33 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
+ 	}
+ 
+ 	if (skb_protocol(skb, true) == htons(ETH_P_IP)) {
+-		struct rtable sch_frag_rt = { 0 };
+-		unsigned long orig_dst;
++		struct sch_frag_state st = { };
++		struct dst_entry *dst = &st.u.rt.dst;
+ 
+-		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
+-		sch_frag_prepare_frag(skb, xmit);
+-		dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
++		sch_frag_prepare_frag(skb, &st, xmit);
++		dst_init(dst, &sch_frag_dst_ops, NULL,
+ 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
+-		sch_frag_rt.dst.dev = skb->dev;
++		dst->dev = skb->dev;
+ 
+-		orig_dst = skb->_skb_refdst;
+-		skb_dst_set_noref(skb, &sch_frag_rt.dst);
++		skb_dst_set_noref(skb, dst);
+ 		IPCB(skb)->frag_max_size = mru;
+ 
+ 		ret = ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
+-		local_unlock_nested_bh(&sch_frag_data_storage.bh_lock);
+-		refdst_drop(orig_dst);
++		refdst_drop(st.orig_dst);
+ 	} else if (skb_protocol(skb, true) == htons(ETH_P_IPV6)) {
+-		unsigned long orig_dst;
+-		struct rt6_info sch_frag_rt;
++		struct sch_frag_state st = { };
++		struct dst_entry *dst = &st.u.rt6.dst;
+ 
+-		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
+-		sch_frag_prepare_frag(skb, xmit);
+-		memset(&sch_frag_rt, 0, sizeof(sch_frag_rt));
+-		dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
++		sch_frag_prepare_frag(skb, &st, xmit);
++		dst_init(dst, &sch_frag_dst_ops, NULL,
+ 			 DST_OBSOLETE_NONE, DST_NOCOUNT);
+-		sch_frag_rt.dst.dev = skb->dev;
++		dst->dev = skb->dev;
+ 
+-		orig_dst = skb->_skb_refdst;
+-		skb_dst_set_noref(skb, &sch_frag_rt.dst);
++		skb_dst_set_noref(skb, dst);
+ 		IP6CB(skb)->frag_max_size = mru;
+ 
+ 		ret = ip6_fragment(net, skb->sk, skb, sch_frag_xmit);
+-		local_unlock_nested_bh(&sch_frag_data_storage.bh_lock);
+-		refdst_drop(orig_dst);
++		refdst_drop(st.orig_dst);
+ 	} else {
+ 		net_warn_ratelimited("Fail frag %s: eth=%x, MRU=%d, MTU=%d\n",
+ 				     netdev_name(skb->dev),
+-- 
+2.43.0
+
