@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297610;
-	b=gpTm5oIBF1PpbIa/pNL5OZrmtmw4bB4+azgOROZkps2oilBcen89gp5pdw9eIvgLFdcV
-	 FtkAqvZpvigbkBVICDC8neTyCvShs+B5W77GNpSTWTFuIUPB3kDrHHeM4Msaa0LuL9Oai
-	 FZ4zdAG1Ch+e1zBDZNffiRj3u9WprIlMZypFOosoaaDyXDS6UrD9ivgtV9VsAMBWQI2Z8
-	 xx8wT2fjW8H8HlQvIdrEgsBI18T/PGUQekmjTiVWNKhHqtnm2sGrni+L36mC9xYy6i0pY
-	 gBUOFMV1TnkLsPTYp0CHdHFz06C0d6zXAlzQE+V9d7/IS+1Vz+4ns5XvIS8xdTvoQDQ==
+	t=1797297695;
+	b=p4FEWjoHa6mKWZdX6HwhdbAJlq5bd6Oo9NW+Lru0k3E5zhpLfQmu38ug1pdsPoA+9cbp
+	 t1DeBED6m+XT5bfjzHKWQ3VHSmju8HYtyVEubMRGr1fukNOhAzHf+2qomvDluG2BOUh3A
+	 TcbUBGwrPn90kXnHyEIcQ0xN2Iv+Gn/pLyJ81RODUISz7DYUVSXawpV47Lfe8cifmKEQh
+	 GCMg68fl8eGobxbMVxxDuQqcWIaiZOOSeIjjx3Xq6FJDLzgwPHn9RNUVIeuzvmn2toFMU
+	 oAFDNzlUS5aPGl6Zz46pmnuvTg3iXTqDVJQ1+l0LhCu+i0fXlTQ7QI97Eewn7yjl+Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297610;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=RRemq4b454LKoyrVu9PCVCl7o107/mawypjNRl7dwM8=;
-	b=3yBmsLX9PLh/rOzFt4PK9Wem4V3UdOF11xXXji5oKH8Jy03awcXCmilCEUrG/RuuA5pU
-	 SQEsFRciTP5jfmBOWKniccgf5OLzDHroNgVvC87ydjj5AzsphlzXpaurtMzE7uBXrkQRn
-	 MzeBFKssaNydWxoeQb22hLjuGgLgCLP9dIFZsseifNwLdlx0pL8Wy/cF8hgs3BlOrXvAz
-	 ekYGscC9+JV2/jVuInuPxjG0Yv8p02MsK7Djm+bRbi2+4RLL81BnSa8AOWWmUKA6uSTx/
-	 hAO/MNhQ8Zhfb0OQBFQl4dIVeq23LdV6wOw175kQ0La7EzQkGPtl/mQ+GBcMLYx7fxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297695;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=98+BF6bRvb4J915mn2mukbBFrApw6DzJFoZBYuy9Z38=;
+	b=oUBsZKTxMBG0ojVC6ILVvuyokAucyVLgvSQQKeXoFieXUYqx8BQU15EGrqp0AknTgHLS
+	 +kZvUtQtFwzFFFqztxL2r+lLNu8XvqRjq2odReKWidEJOJ/+5W8ZjD5hzX1VcCSu528R3
+	 CsQNH0LPqcGlvxPsMWeXpk9rzV4agpLW5aVSJT0E0flvJaSSGCAWjVOglFjqL9Cxugifz
+	 B0yih4HQnEQuAjYyLwVlD+JenJQhvRswhtAIDt7btxmlSwXxYJ3otT/AXYjBJ4hVa6Lq5
+	 2JjSflZsNcsx30PlDydUraQDwoJjzsFh8IMxFvshzDb5KVLvtNfQM2tgS4+uDe0hkzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOkFOpz+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F93C606A331;
-	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DD0pa85I;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A32F606A31D;
+	Tue, 15 Dec 2026 01:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A32F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOkFOpz+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2736C1F01565;
-	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297610;
-	bh=RRemq4b454LKoyrVu9PCVCl7o107/mawypjNRl7dwM8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jOkFOpz+tnvh+ThBhkp8gj5u+zOQm4Gss4Zfc1nhFeg6nqqTIqo+ZyLW9KBivIfc6
-	 6Fy+cDAx3sF84OkHYlXFXpFBmtcLZdE8ptf2JuHOQCUSFK5G5JVK70IecclECZvJNs
-	 FNqi5LNP+oJelYYsmJmixLQKIIhSQIqTTEDRijFI3OATc+HqZ/0LYxux9P5OVkk7kC
-	 xGz2Bcw8eCAhOxk5dz1Xeb6dk1dAFm4Wfl38cXsGR4bifUen770R6lmwtmbvoZlFa8
-	 oGo68KKvrQIR5Yf6l93JLcy8v9knxYvjEKFtoCUfz7F1BUJY8FeuDrooSXlxm7x6Xc
-	 KSjgSyzH3q62g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA503805DAD;
-	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=DD0pa85I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=DD0pa85I/uWU9iaAczHjtdbEDeOPeoBZFQX7Tqm8IiYiSkX8/UmhRURbznebtFa9RE7dv7h29PBok
+	 +N62b2mCalB2BX/CuoQEQaHA7a4gH3DMp+/3cRJAJmWs3D0PL36ji++LlluBldSf0xtEOODRvOq1tQ
+	 osEQ0sIHf827yYgw=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b209615b19-ccb7d;
+	Tue, 15 Dec 2026 09:21:26 +0800 (CST)
+X-RM-TRANSID:2ee36b209615b19-ccb7d
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b20960ddcd-f4e9b;
+	Tue, 15 Dec 2026 09:21:25 +0800 (CST)
+X-RM-TRANSID:2ee46b20960ddcd-f4e9b
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
+	lvjunyu@cmss.chinamobile.com
+Subject: Re: [PATCH] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
+Date: Mon, 14 Dec 2026 19:42:35 +0800
+Message-ID: <20261214114235.107717-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207101558.342980-1-lvjunyu@cmss.chinamobile.com>
+References: <20261207101558.342980-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,62 +75,50 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc8
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179729760890.3778592.2981695070424103942.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 01:20:08 +0000
-References: 
- <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-In-Reply-To: 
- <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-To: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
 
-Hello:
+Thank you for the review.  Both findings are legitimate and will
+be addressed in a v2.
 
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+On the Medium (trigger condition): you are right, I got the
+domain story wrong.  jiffies_64 starts 300*HZ below 2^32
+(INITIAL_JIFFIES), so it crosses 2^32 about 300 seconds after
+boot on 64-bit, not after 49.7 days.  From boot+300s on, the
+zero-extended u32 flow->timeout is always smaller than the
+64-bit lastused term, so the max_t() degenerates for every
+64-bit host, and the damage only needs a stale hardware
+lastused.  On 32-bit both operands are zero-extended u32 values
+and the failure is the plain u32 wrap.  The v2 commit message
+describes these conditions as they are.
 
-On Wed, 09 Dec 2026 13:28:46 +0100 you wrote:
-> Here are some unrelated fixes:
-> 
-> - Patch 1: in a memory shortage, retry pushing the data left unsent, not
->   to stall an idle connection. A fix for a fix introduced in v6.19 and
->   backported to v6.1.
-> 
-> - Patch 2: after a fallback to TCP, send a reset when closing with
->   unread data, as TCP does: the peer got a truncated stream, followed by
->   EOF. A fix for a fix introduced in v6.18 and backported to v6.1.
-> 
-> [...]
+On the High (zero lastused): also correct, and a worse failure
+mode than the one the patch set out to fix.  Verified in the
+source:
 
-Here is the summary with links:
-  - [net,1/9] mptcp: arm the rtx timer if a push leaves data behind
-    https://git.kernel.org/netdev/net/c/29a4a1f948e9
-  - [net,2/9] mptcp: reset the subflow on abort after fallback
-    https://git.kernel.org/netdev/net/c/595c602643cd
-  - [net,3/9] mptcp: start close timeout on initial sf shutdown
-    https://git.kernel.org/netdev/net/c/7ec9d7df2f8c
-  - [net,4/9] mptcp: drop non-MP_JOIN cookie ACKs on PM listeners
-    https://git.kernel.org/netdev/net/c/7655122a008a
-  - [net,5/9] mptcp: close a subflow reset for a bad mapping
-    https://git.kernel.org/netdev/net/c/41cded202ca5
-  - [net,6/9] mptcp: send the infinite map in a single segment
-    https://git.kernel.org/netdev/net/c/b1be7850ce93
-  - [net,7/9] mptcp: do not fallback while old data is in flight
-    https://git.kernel.org/netdev/net/c/a153469511b7
-  - [net,8/9] mptcp: stop resending data to a peer that fell back
-    https://git.kernel.org/netdev/net/c/95c616c962fb
-  - [net,9/9] mptcp: don't resend data acked without MPTCP opts
-    https://git.kernel.org/netdev/net/c/2bf5f1f400fa
+- nf_flow_offload_tuple() zero-initializes cls_flow and still
+  memcpy()s the stats out when every callback fails, and the
+  success count is discarded by flow_offload_tuple_stats(), so
+  flow_offload_work_stats() cannot tell a failed query from a
+  real report;
+- the mtk/airoha/mlx5 stats callbacks return -ENOENT (mlx5
+  also -EINVAL) before touching the stats, so any flow whose
+  entry is not in the device table delivers lastused == 0, and
+  flow_offload_work_add() leaves NF_FLOW_HW set when the
+  install fails, so such flows keep getting stats queries;
+- with lastused == 0, the v1 comparison passes whenever
+  (u32)jiffies sits above 2^31 + T (half of every u32 cycle,
+  plus the first 300 seconds after boot), pushing the expiry up
+  to ~2^31 jiffies ahead; the 0.9*T stats gate then never
+  reopens, so nothing corrects the value and an idle flow and
+  its conntrack entry can stay pinned for weeks.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+The v2 keeps the software expiry when the hardware stats are
+missing altogether (lastused == 0).  Zero is never a real
+jiffies timestamp on 64-bit; on 32-bit it can only occur at
+the exact u32 wrap tick, where skipping the single update is
+harmless.  The per-direction max already ensures one real
+report from either direction is enough, so no return-value
+plumbing is needed.
+
+pw-bot: cr
 
 
