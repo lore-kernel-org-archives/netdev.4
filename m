@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216081;
-	b=pv8OgIsEgoqlTqRjKcCD4Qat9gL3M4A+aczrtJ1iFkKGFr+hk9RNW4zcVgPb0AKPCX1F
-	 fttDICWpy9vt+WS5Cn9sR+DEDAS0GosmtmSphwhnuCJxG2R2ddU+T7geAEgHktVnZopWa
-	 Fi/SmTPthSNlO2CxzSIn3ZeROCvdfWjx9+Z4dCoHrlQy6Zp71km8ODoRdl8PyZef/KotX
-	 77oz6kXWsc+9PeDRWRp9JnaVMtk437V7K6KZ8QGEWuc/+pkaQi7tCXcx9XulQmBPeWwA5
-	 IVCGiS6UCO1IFCm3yrLtwAAbpc8alQsGWPJR3Hqtfx84f2cE63oFkOWuyfspfEBqgwg==
+	t=1797216475;
+	b=IreWA4iYYL0BwSUVRleTN6uRCTjHI0KVnpypKy6Xt9JRo/+gc2S9pikJQx/FcaOLeJxQ
+	 s4RmK66e2aYhg+pDD8meI20irQ1b9N1KvIV9TroWRMM1KVdyA46qtFqQzLfHOcSgyeUCZ
+	 rWrbfSCNrW4ejDUcPr1416jLbppnBF172FKiR5JEW69bp7CixBaFO6GwFywNK3QRrm6fp
+	 3H7mvMtT2MkS15EO0RW0nWJmhRkszQ1klplFClunzDUZjZ8xOmOouCfhge90icWZ9TPNV
+	 pvetCCIVA1wMz5WJoDS+KyRbhVgspSH5XeOr7IALJmIJfmvga0aZG0oOxfKAQfwWgvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216081;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xIGxC/1c7IoqidkAcl02Et4TsOA/0dbyHv4d0/brB3c=;
-	b=cOOAMQZr8qKnHPLaLLq0Gen4zE4bhFvkGWj/4c1FWP0pBCLvuTV9idLON6m+QtoAXptW
-	 NILtXCeYh+wrNXTw7iX+6pAzujxBAafvseEPnDpKSFbADXAu4kKaGu1SDum6wbWG8RU+T
-	 XewOZKPDxrHshXOP3CCWDegYanD8zou+/4QW9u9Snx3upyKjEJT6rE8fhVCAkJbf9xWRq
-	 zL3pyIBvgTvYZSinvrxEZrsYVsxtvYwpaMxNmkaSvpMuoyKkVrQak054uLw8C7JeQ2q73
-	 i74Vf3vvK+ipigIpzd7x0/N3Gd989SuxWP1uOsSjMdhnAR0Z3dH3JjDmKHJq7bFoqXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216475;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=Pl9upKU7cgXu+1HiHIvXLuTI+sz9h8UqvoxR8aQy0L4=;
+	b=TXaPTJw8GEnN185A4WybT3Mv/0FU6dcme5asuVBwIv7gtOa/+5SuzO2hgBxMGoHBr+Od
+	 59UgpZSwAN0y8e2loJSuHloXUk3vLOApI6rAs51DzOH3Fpvz+XwsuZLSZCDraVFuXm9sr
+	 jfYhbKQeP51IpzCT4Ca46XFQ2UqNqJTj32kfhToM4mIMpeFPnIEv14J5FCIlJH8rNhxy0
+	 CxMO3FEWOAA1QRinR3QrvGxQ0An8oD0OvsSlP2pbx3ksTk6dP3NAx4ZI7xYHlZ3I0lVDL
+	 AmOgXo426q5t07jKdLQxpUE1pS/93JXIGL2lnoKc2JMyZ3Bd5Zl6RHS/kWVDMjZsZHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiszA65A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UHqw88mr;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89E8606A31D;
-	Mon, 14 Dec 2026 02:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107EE606A31D;
+	Mon, 14 Dec 2026 02:47:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107EE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiszA65A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45BC1F00936;
-	Mon, 14 Dec 2026 02:41:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797216080;
-	bh=xIGxC/1c7IoqidkAcl02Et4TsOA/0dbyHv4d0/brB3c=;
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=UHqw88mr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1797216467;
+	bh=Pl9upKU7cgXu+1HiHIvXLuTI+sz9h8UqvoxR8aQy0L4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DiszA65AHCiTOy/5sNVgAePfDMxootCUC+qRovTEvTrUQ3nV9r194nixJq3FH8Fny
-	 CAUkNHmE+t83CD5Hg1CgjgglFWMLcS6wK7li2WO1GIYSvuPPL5ieotP2KIFL84B4WR
-	 La+BbVL2z67QIzMwENZlju/Xi9uNyhN+jCYtYrNTub8cKkPZWWYKRHD/fCX9f/Ai7V
-	 /0DzjEjmQiAMqLXEW8/xslvbb+RLaFjPy4MnPBEA73Iie3BR26WOQJZuOcKR90tCd/
-	 +ROiOJvIjMXH8lkaCvRpp5ARo2ittKpekY8gLrkv4fbwNW1YU9GRc4P2axhqVqXIzw
-	 M4iavoNR8Dn2w==
-Subject: Re: [PATCH net-next v1] r8169: use new Tx descriptor format for TSO
- on RTL8127A
-From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 02:41:19 +0000
-Message-ID: <179721607936.3136.11540311377688024527@kernel.org>
-In-Reply-To: <20261210020726.607-1-javen_xu@realsil.com.cn>
-References: <20261210020726.607-1-javen_xu@realsil.com.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	b=UHqw88mrVJwpXcQqHD3qHy17y9BwtyCGzFgGU4sVEcc37X/sRtRiHARIgdaM/Uozd
+	 Yv1pfM5WdZpOwdfnuO889ke9/gw7nqpmq+0cifm0CrdpqzyF0D4sPGMF2OI7fN5IlH
+	 4mwTfPzOEJSp6vh5JUo6GeBaeZO0oLlXWv9GhKyPVLTPKbPNVx/62ZlzT1A/2pURdm
+	 18Se/AzKw/za88uAE1TYL8rH2vtLHjii+RRld4LcqQN0FSrwHiIr3/MuFlthA4Zgxt
+	 XfYGHatO7kCxXO2HOatpZpGubaPUZN7sHRwZTdD/T15Io+hPAtAx1zr5UVj9b+tzoW
+	 6PAd0mi0ZoKBg==
+Received: from [192.168.72.161] (210-10-213-150.per.static-ipl.aapt.com.au [210.10.213.150])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B78B2604F4;
+	Mon, 14 Dec 2026 10:47:45 +0800 (AWST)
+Message-ID: <4167d70466bd361bdd7a462d3df0f25e320d4a2f.camel@codeconstruct.com.au>
+Subject: Re: [PATCH net-next v2 2/2] net: mctp: test: add KUnit test for
+ mctp_register_netdevice() rollback
+From: Jeremy Kerr <jk@codeconstruct.com.au>
+To: felixmarti@microsoft.com, Matt Johnston <matt@codeconstruct.com.au>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Andrew Stellman <bugs@stellman-greene.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 10:47:45 +0800
+In-Reply-To: <20261213-net-mctp-core-v2-2-227981335444@microsoft.com>
+References: <20261213-net-mctp-core-v2-0-227981335444@microsoft.com>
+	 <20261213-net-mctp-core-v2-2-227981335444@microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,146 +74,63 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi Felix,
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Thanks for the contribution, just a note on the fixup though:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> Add an mctp-device KUnit suite, built into device.c in the same way as
+> the route and socket tests, so that it can call
+> mctp_register_netdevice() and mctp_unregister() directly.
+>=20
+> The test gives a new MCTP netdev the name of the init_net loopback
+> device. register_netdevice() then fails with -EEXIST before the
+> NETDEV_REGISTER notifiers run, and the test checks that dev->mctp_ptr
+> has been cleared and that the netdev reference taken by mctp_add_dev()
+> has been dropped. RTNL is held from copying the name through to
+> registration, so the name cannot change in between, and loopback
+> cannot move to another namespace.
+>=20
+> After the checks the test calls mctp_unregister(). That does nothing if
+> the rollback worked; otherwise it releases the leftover state so that
+> free_netdev() is safe. If registration unexpectedly succeeds, the test
+> unregisters the device before freeing it.
 
-- [Medium] The commit message says that on RTL8127A, TSO traffic "may
-  hang the chip" with the legacy Tx descriptor format.
-- [Medium] For TCPv6 GSO packets, rtl8169_tso_csum_v3()
-  (drivers/net/ethernet/realtek/r8169_main.c) puts no IP-version…
-- [Low] After this patch the in-tree descriptions of MAC OCP register
-  0xeb58 contradict each other for RTL8127A.
+[...]
 
---
-
-r8169: use new Tx descriptor format for TSO on RTL8127A
-
-This patch moves RTL8127A (RTL_GIGA_MAC_VER_80) to a new Tx descriptor
-layout in which the GiantSend (TSO) flags are carried in opts2. It adds
-rtl8169_tso_csum_v3() for that chip, and rtl_hw_start_8127a() now programs
-MAC OCP register 0xeb58 to select the new layout.
-
-> RTL8127A should be used with the new Tx descriptor format, where the
-> GiantSend (TSO) flags live in opts2. With the legacy format, TSO
-> traffic may hang the chip.
-
-[Severity: Medium]
-The commit message describes a chip hang that users can hit today. Should
-the patch carry a Fixes: tag and Cc: stable?
-
-RTL_GIGA_MAC_VER_80 has gone through rtl8169_tso_csum_v2() since the chip
-was added. That path puts TD1_GTSENV4/TD1_GTSENV6 in opts1. The chip was
-added in:
-
-Fixes: f24f7b2f3af9 ("r8169: add support for RTL8127A")
-
-rtl_init_one() also enables TSO/TSO6 by default for this chip:
-
-	if (tp->mac_version >= RTL_GIGA_MAC_VER_46 &&
-	    tp->mac_version != RTL_GIGA_MAC_VER_61)
-		dev->features |= dev->hw_features;
-
-Without the tag, stable trees that support RTL8127A would not pick up this
-fix.
-
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index 1da64c6e39e26..011ce0d57ecb2 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-
-[ ... ]
-
-> @@ -4365,6 +4373,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private *tp)
->  {
->  	rtl_set_def_aspm_entry_latency(tp);
->  	rtl_hw_start_8125_common(tp);
-> +
-> +	/* enable new TSO descriptor layout */
-> +	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
->  }
-
-[Severity: Low]
-rtl_hw_start_8125_common() also runs for RTL_GIGA_MAC_VER_80, and it
-already does this:
-
-	/* disable new tx descriptor format */
-	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
-
-The commit subject says the chip should use "the new Tx descriptor format".
-The tree uses that same name for bit 0 of 0xeb58. Here, though, bit 0 is
-cleared again and bit 1 is set instead, under a different name ("new TSO
-descriptor layout").
-
-Are bits 1:0 of 0xeb58 a 2-bit format field, where value 2 selects the
-layout that rtl8169_tso_csum_v3() produces? If so, could the comment in
-rtl_hw_start_8125_common() and the commit message be reworded so they
-agree? If not, is this the right bit to select the new layout?
-
-[ ... ]
-
-> @@ -5049,6 +5060,33 @@ static bool rtl8169_tso_csum_v2(struct rtl8169_private *tp,
->  	return true;
->  }
->  
-> +static bool rtl8169_tso_csum_v3(struct rtl8169_private *tp,
-> +				struct sk_buff *skb, u32 *opts)
+> +/* Registering a duplicate name fails in register_netdevice() before the
+> + * NETDEV_REGISTER notifiers run, so mctp_register_netdevice() has to un=
+do
+> + * mctp_add_dev() itself.
+> + */
+> +static void mctp_test_register_dup_name(struct kunit *test)
 > +{
-> +	struct skb_shared_info *shinfo = skb_shinfo(skb);
-> +	u32 mss = shinfo->gso_size;
+> +	struct net_device *dup;
+> +	int init_refs, rc;
 > +
-> +	/* Only the TSO bits differ from v2 */
-> +	if (!mss)
-> +		return rtl8169_tso_csum_v2(tp, skb, opts);
+> +	dup =3D alloc_netdev(0, "mctpdup", NET_NAME_PREDICTABLE,
+> +			=C2=A0=C2=A0 mctp_test_dup_setup);
+> +	KUNIT_ASSERT_NOT_NULL(test, dup);
+> +	init_refs =3D netdev_refcnt_read(dup);
 > +
-> +	if (shinfo->gso_type & SKB_GSO_TCPV4) {
-> +		opts[1] |= TD2_GTSENV4;
-> +	} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
-> +		if (skb_cow_head(skb, 0))
-> +			return false;
-> +
-> +		tcp_v6_gso_csum_prep(skb);
-> +	} else {
-> +		WARN_ON_ONCE(1);
-> +	}
-> +
-> +	opts[0] |= skb_transport_offset(skb) << GTTCPHO_SHIFT;
-> +	opts[1] |= TD2_LSO | TD2_GTSTCP | mss << TD1_MSS_SHIFT;
+> +	/* RTNL stops a rename, and loopback cannot leave init_net */
+> +	rtnl_lock();
+> +	netdev_copy_name(init_net.loopback_dev, dup->name);
+> +	rc =3D mctp_register_netdevice(dup, NULL, MCTP_PHYS_BINDING_SMBUS);
+> +	KUNIT_EXPECT_EQ(test, rc, -EEXIST);
+> +	if (rc) {
+> +		KUNIT_EXPECT_NULL(test, rcu_access_pointer(dup->mctp_ptr));
+> +		KUNIT_EXPECT_EQ(test, netdev_refcnt_read(dup), init_refs);
+> +		/* Releases anything left behind if the rollback is missing */
+> +		mctp_unregister(dup);
 
-[Severity: Medium]
-For TCPv6 GSO packets, neither descriptor word gets an IP version bit. The
-IPv4 branch sets TD2_GTSENV4 in opts2. The TCPV6 branch sets neither the
-legacy TD1_GTSENV6 in opts1 nor any opts2 bit. enum rtl_tx_desc_bit_2 also
-defines no IPv6 Giant Send bit.
+This is a bit odd; we're attempting to mitigate a specific failure path
+here (that we know has now been fixed!). The test failure itself should
+be sufficient, it's not really the test's responsibility to clean up
+external code.
 
-Both existing layouts mark IPv6 explicitly: TD1_GTSENV6 for TSO and
-TD1_IPv6_CS for checksum offload. NETIF_F_TSO6 is advertised and enabled
-by default for RTL_GIGA_MAC_VER_80. So TCPv6 GSO skbs reach this branch
-through rtl8169_start_xmit()->rtl8169_tso_csum_v3().
+Other than that, the test case looks good.
 
-Does the hardware treat a packet as IPv6 whenever TD2_GTSENV4 is clear? The
-rest of opts2 looks fully used, which would fit that design:
+Cheers,
 
-  bits 0-17   VLAN and LSO
-  bits 18-28  MSS
-  bits 29-31  IPv4, TCP, UDP
 
-If the new layout does need an explicit IPv6 indicator, could IPv6 TSO
-frames be segmented as IPv4, or hang the Tx engine? In either case, could
-a short comment here document the intended behavior?
-
-> +
-> +	return true;
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210020726.607-1-javen_xu%40realsil.com.cn
+Jeremy
