@@ -1,73 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229287;
-	b=SWufVFPcOm9SMitLQDojDp+BL63bvETXZqroDz+tr+I5o00p0Gu0Og7MivUUUdvaixR3
-	 wr6D9LOkZqTcz3hn8mCf7/D50UG75VHkzA64biADzhIq4p7blBOkgRG3xK8yjHFFvdgG1
-	 28jEqvvnVgC8+EGj+le6r4PkT4uh35vBUs1pHP9F/YJzQqd7Am3KhkbaVHiBgJ6CABa4y
-	 ENQlw9Bxrmx22JJ9vtq29LJfwIebx56bqACYL3xtr5wIXkbHQdrJehYmsu/gqRmIoegmu
-	 pB60jt4P8bw9v8Z08A/ZbEQswVptG/0gZdJaMhx+jJhsj6beqzn32L2Jtd8630K3E2w==
+	t=1797229673;
+	b=YJ/p7A+ToB2zjupwKnrDsvc87hH29qlKzVLIq15hzuqKH0zbsrgrUp++7rOWgMAy3dWl
+	 VBKvqHmFA9hrCyJ+XIpZn+Pkpjyyc+OTwCM1pp0qN+BYH5LPMj4wipxxKxtoA0XIzyiEz
+	 Alkeper+wNPJ5/kT4EKX7mEX8Bl3FaR0uyZcXUZeoVrVkRYA1VP5RwirQNp5rWRSbtQcq
+	 OyMlsJqwnPVNLFZI1WLUvuNCdT7YQQt+0+9McjqEUIaBFvuZMq6UBar38Cg8RFBEJyky7
+	 8t1JrNdgqjWertUHqulGtXitnoxNiuzknjjurTC0JOnbS563Y+BwYtAaGT527cPJgLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229287;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pnbwClsNSXQRBBEb5RllHJ5x7+/zODRsWrPBgsnqSUY=;
-	b=e43L3pG5z78+6l/HwGlj6gRVeW8JxwzUIK43lnFczYY8IH6vjOqzD06PWvqedkdyv6oe
-	 kwTeDtIw2HU+oolFsRLV03UepnnUUJoGxVNwCboimxS2Tmd/4kYToBDm4CSNIpuxP2wRA
-	 gW1Yty67IuFvadWSiHGFg1qZcINgcWz6KWVJLByx+yWIHq/vwAoiksfYrGhxlF7OUTJp1
-	 NiZht1EyXVHJU5A9QD6zt806k1Bup/S6vV34T1TyiM6Qt9QT2D0BVPGCXC+vx55O4Nk+a
-	 57zF9Yx0QkwnBlwhEBcYsQzcxVz9/ge9SLc0NV4AQK4aulUGgn8Rmjm4XmUo1nVe9Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229673;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EgR3iqIdbePNczcEDmmg8ClClK38koxCuLjDgEGmIf4=;
+	b=ppgDISkagOs4hxoqfajRgZ0ZgLRxZn1lSInffivC0QU1ueuFLl2pl0eB2VK6+1UatdzS
+	 ngbaFFnKMh3KCAYy9CzG/N0Cnyq3Vxv/grwloKsf0KAAsXLbRTaW8DCEAUMn7WZjgK7Nh
+	 sEoX/+bzdih3GoFWw/doXBUMvh3O04J3qAl2dd0PNgCK2C2Ov0mouasCzJiRBPyJGHGYr
+	 6/ngU+NEnFpyBa6IcKZI69uiQfifSRYpGp5O+HXrXIXCZVOsjMk8id4ixjZazEDt7LLd+
+	 r9H1TojodLoesehWUmoNHKdXZ0pdkGS/7ajXU8RK/Z71BX51zK7dAJYt/Rq5uvJyU7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKcK0utr;
-	arc=none smtp.remote-ip=95.215.58.130
-Received: from mta1.migadu.com (out-130.mta1.migadu.com [95.215.58.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqpzOt5A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39EAC606A327
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39EAC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E737606A32F
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKcK0utr
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KvjNX55WnOCeGivnwWWCqQXlpy+k5QF8AX8binvlkxQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797229285; v=1; x=1797834085;
- b=tKcK0utrfVx4EUJffOs3q8j2FUXVtRBuENn85iZFd3oUBMnfRkgdGWRtGmPm7XUXhGckBvOu
- 3TBDtErVTe12N01ZKE2z8aqAieqrEPLM5P3IWk31eCDYsPPcMFSz722m8wn84y2MxVEao3oR3L1
- jgpsGTlOOwySnTQ0BC7+i4kI=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 23b054a8e634eeea;
-	Mon, 14 Dec 2026 06:21:25 +0000
-X-Mizu-Trace-ID: 23b054a8e634eeea
-X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: netdev@vger.kernel.org,
-	Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net v2 2/2] selftests: net: packetdrill: add test for post-FIN segments
-Date: Mon, 14 Dec 2026 15:20:28 +0900
-Message-ID: <20261214062028.1840087-2-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
-References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqpzOt5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CF9B1F01565;
+	Mon, 14 Dec 2026 06:27:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797229673;
+	bh=EgR3iqIdbePNczcEDmmg8ClClK38koxCuLjDgEGmIf4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iqpzOt5AzKbH+dTQZPBbJA63VC0rPDXHwd2q4toHY1zfDeez4Xrobtc9L2FbN1Ssv
+	 h2NMe1kXimlD9y6Kn4pOSb+nvSR4xoXGXK3anP7IcwoemWZIeBLk01W2uxAhMVV7eO
+	 So+WMiMhQO3M+sRH6SevtlhqVmgVgIqG1+U6Alsl0/tu/fZNVnrhh1DNvzVUaBY1J7
+	 R4CZXX8oaHrYyGvMMP1sK6hcDS8zDRzdfRQJda2g3rfntRVpgFCoZVxfsQ3OeUW1jo
+	 kRQcOx6mDIkR1HMSgKXdawb6tQ0YGcHc/uWMgF5ksfrmrl44lGSPJCt/ZsJ26D8Ah6
+	 Xc/1H1FVjndcQ==
+Subject: Re: [PATCH net-next v17 1/4] net/sched: cake: return the classifier
+ result to the caller
+From: netdev-bot+sashiko@kernel.org
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ jiri@resnulli.us, stephen@networkplumber.org, vinicius.gomes@intel.com,
+ toke@toke.dk, victor@mojatatu.com, bjorn@kernel.org, sashiko-bot@kernel.org
+Date: Mon, 14 Dec 2026 06:27:51 +0000
+Message-ID: <179722967182.3136.14993566487788774@kernel.org>
+In-Reply-To: <QDISC-BA27.v17.r0.20261210000809-1@mojatatu.com>
+References: <QDISC-BA27.v17.r0.20261210000809-1@mojatatu.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,206 +64,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Add a packetdrill regression test covering post-FIN segment handling in
-TCP_CLOSE_WAIT, TCP_LAST_ACK, and TCP_CLOSING:
+Low priority / nit picks for your consideration:
 
-- Overlapping segments with after(end_seq, tp->rcv_nxt), with or without
-  FIN, are ignored without advancing tp->rcv_nxt or SIOCINQ and without
-  sending an RST.
-- Pure retransmitted FINs (seq < tp->rcv_nxt && end_seq == tp->rcv_nxt)
-  still trigger D-SACK and an immediate ACK.
-- TCP_FIN_WAIT2 with RCV_SHUTDOWN set still accepts an overlapping
-  retransmission carrying the peer's initial FIN.
+- [Low] The comment above cake_tcf_classify() in net/sched/sch_cake.c
+  says that a true return means "a terminal TC action wants the packet…
 
-The test fails without the fix (the post-FIN segments advance tp->rcv_nxt
-and SIOCINQ) and passes with it via ksft_runner.sh across IPv4, IPv6,
-and IPv4-mapped IPv6.
+--
 
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
----
-Changes:
-v2:
-  - Send a second overlapping post-FIN segment in TCP_LAST_ACK so an
-    unfixed kernel advances SIOCINQ past the SOCK_DONE adjustment.
-    (Sashiko)
-  - Clarify the TCP_CLOSE_WAIT comment describing the second segment.
-    (Sashiko)
+net/sched: cake: return the classifier result to the caller
 
-v1: https://lore.kernel.org/all/20261208085242.826100-2-xuanqiang.luo@linux.dev/
+This patch splits cake_classify() so that a new helper,
+cake_tcf_classify(), only runs the optional external classifier. It
+returns the filter's flow and host overrides to the caller. cake_enqueue()
+then selects the tin and computes the flow hash itself, to prepare for
+later accounting changes.
 
- .../net/packetdrill/tcp_rcv_post_fin.pkt      | 159 ++++++++++++++++++
- 1 file changed, 159 insertions(+)
- create mode 100644 tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
+Link: https://lore.kernel.org/netdev/179269577009.3135.5221412623031392098@kernel.org/
 
-diff --git a/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-new file mode 100644
-index 000000000000..1ab9cb426cef
---- /dev/null
-+++ b/tools/testing/selftests/net/packetdrill/tcp_rcv_post_fin.pkt
-@@ -0,0 +1,159 @@
-+// SPDX-License-Identifier: GPL-2.0
-+//
-+// Verify that TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK ignore
-+// overlapping segments extending past tp->rcv_nxt (RFC 9293 section 3.10.7.4),
-+// while pure retransmissions up to tp->rcv_nxt still trigger D-SACK and an
-+// immediate ACK, and TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts an
-+// overlapping retransmission carrying the peer's initial FIN.
-+
-+`./defaults.sh`
-+
-+// ------------------------------------------------------------------
-+// Test 1: TCP_CLOSE_WAIT and TCP_LAST_ACK
-+// ------------------------------------------------------------------
-+   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+// Peer sends 5 bytes + FIN; server enters TCP_CLOSE_WAIT with rcv_nxt = 7.
-+  +0 < F. 1:6(5) ack 1 win 32792
-+   * > . 1:1(0) ack 7
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping 1-byte payload + FIN (seq = rcv_nxt - 1, end_seq = rcv_nxt + 1)
-+// must be ignored: rcv_nxt and SIOCINQ must not advance. Follow up with a
-+// second segment at seq == 7 to exercise repeated post-FIN injection on an
-+// unfixed kernel (where the first segment advances rcv_nxt to 8) and the
-+// seq >= rcv_nxt check on a fixed kernel.
-++.01 < F. 6:7(1) ack 1 win 32792
-++.01 < F. 7:8(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping multi-byte payload + FIN ending at rcv_nxt + 1 must be ignored.
-++.01 < F. 2:7(5) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Overlapping post-FIN payload without FIN must also be ignored (no RST).
-++.01 < P. 6:8(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE_WAIT, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Pure retransmitted FIN (seq < rcv_nxt, end_seq == rcv_nxt) must still
-+// trigger D-SACK and an immediate ACK.
-++.01 < F. 6:6(0) ack 1 win 32792
-+  +0 > . 1:1(0) ack 7 <nop,nop,sack 6:7>
-+  +0 ioctl(4, SIOCINQ, [5]) = 0
-+
-+// Drain the 5 bytes and verify clean EOF with SIOCINQ == 0.
-+  +0 read(4, ..., 100) = 5
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+  +0 read(4, ..., 100) = 0
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-+// Transition to TCP_LAST_ACK and repeat post-FIN checks. After EOF
-+// (copied_seq == rcv_nxt == 7) with SOCK_DONE set, tcp_inq() subtracts 1
-+// when answ > 0, so a single 1-byte advance is masked; send two segments so
-+// an unfixed kernel advances rcv_nxt to 9 and SIOCINQ becomes non-zero.
-+  +0 shutdown(4, SHUT_WR) = 0
-+  +0 > F. 1:1(0) ack 7
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+
-++.01 < F. 6:7(1) ack 1 win 32792
-++.01 < F. 7:8(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-++.01 < P. 6:8(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_LAST_ACK, tcpi_state }%
-+
-+// Pure retransmitted FIN in TCP_LAST_ACK still gets D-SACK and ACK.
-++.01 < F. 6:6(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 7 <nop,nop,sack 6:7>
-+
-+// Final ACK completes TCP_LAST_ACK -> TCP_CLOSE.
-++.01 < . 7:7(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
-+
-+// ------------------------------------------------------------------
-+// Test 2: TCP_CLOSING (simultaneous close)
-+// ------------------------------------------------------------------
-+  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+  +0 shutdown(4, SHUT_WR) = 0
-+  +0 > F. 1:1(0) ack 1
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
-+
-+// Simultaneous FIN from peer transitions server to TCP_CLOSING (rcv_nxt = 2).
-++.01 < F. 1:1(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 2
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+
-+// Overlapping post-FIN segments in TCP_CLOSING must be ignored.
-++.01 < F. 1:2(1) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+  +0 ioctl(4, SIOCINQ, [0]) = 0
-+
-++.01 < P. 1:3(2) ack 1 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSING, tcpi_state }%
-+
-+// Pure retransmitted FIN in TCP_CLOSING still gets D-SACK and ACK.
-++.01 < F. 1:1(0) ack 1 win 32792
-+  +0 > . 2:2(0) ack 2 <nop,nop,sack 1:2>
-+
-+// Final ACK transitions TCP_CLOSING -> TCP_TIME_WAIT (socket closes).
-++.01 < . 2:2(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
-+
-+// ------------------------------------------------------------------
-+// Test 3: TCP_FIN_WAIT2 with RCV_SHUTDOWN still accepts overlapping
-+// retransmission carrying the peer's initial FIN.
-+// ------------------------------------------------------------------
-+  +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-+  +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-+  +0 bind(3, ..., ...) = 0
-+  +0 listen(3, 1) = 0
-+
-+  +0 < S 0:0(0) win 32792 <mss 1000,sackOK,nop,nop>
-+  +0 > S. 0:0(0) ack 1 <...>
-++.01 < . 1:1(0) ack 1 win 32792
-+  +0 accept(3, ..., ...) = 4
-+
-+  +0 < P. 1:11(10) ack 1 win 32792
-+   * > . 1:1(0) ack 11
-+  +0 read(4, ..., 100) = 10
-+
-+  +0 shutdown(4, SHUT_RDWR) = 0
-+  +0 > F. 1:1(0) ack 11
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT1, tcpi_state }%
-+
-++.01 < . 11:11(0) ack 2 win 32792
-+  +0 %{ assert tcpi_state == TCP_FIN_WAIT2, tcpi_state }%
-+
-+// Retransmitted last byte + initial FIN (end_seq - fin == rcv_nxt) must be
-+// accepted without RST and move to TIME_WAIT.
-++.01 < F. 10:11(1) ack 2 win 32792
-+  +0 > . 2:2(0) ack 12 <nop,nop,sack 10:11>
-+  +0 %{ assert tcpi_state == TCP_CLOSE, tcpi_state }%
-+  +0 close(4) = 0
-+  +0 close(3) = 0
+> diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+> index af8d820053962..2eed13ece6c88 100644
+> --- a/net/sched/sch_cake.c
+> +++ b/net/sched/sch_cake.c
+> @@ -1717,18 +1717,25 @@ static struct cake_tin_data *cake_select_tin(struct Qdisc *sch,
+>  	return &qd->tins[tin];
+>  }
+>  
+> -static u32 cake_classify(struct Qdisc *sch, struct cake_tin_data **t,
+> -			 struct sk_buff *skb, int flow_mode, int *qerr)
+> +/* Run the qdisc's optional external classifier. Returns true when a
+> + * terminal TC action wants the packet dropped, with the reason in *qerr;
+> + * the caller must drop the skb. Otherwise *flow and *host hold the
+> + * filter's overrides (0 if none).
+> + */
+
+[Severity: Low]
+This isn't a bug, but is this comment accurate for every true return?
+
+cake_tcf_classify() also returns true for TC_ACT_STOLEN, TC_ACT_QUEUED
+and TC_ACT_TRAP:
+
+	case TC_ACT_STOLEN:
+	case TC_ACT_QUEUED:
+	case TC_ACT_TRAP:
+		*qerr = NET_XMIT_SUCCESS | __NET_XMIT_STOLEN;
+		fallthrough;
+	case TC_ACT_SHOT:
+		return true;
+
+In those cases no action asked for a drop. An action took the packet. Only
+TC_ACT_SHOT leaves *qerr as NET_XMIT_SUCCESS | __NET_XMIT_BYPASS.
+
+Also, *qerr holds a NET_XMIT return code, not a drop reason. Later patches
+in this series use real qdisc drop reasons (qdisc_drop_reason(),
+tcf_set_qdisc_drop_reason(), QDISC_DROP_*), so the two could be mixed up.
+
+cake_enqueue() already treats the two cases differently. It counts a drop
+only when __NET_XMIT_BYPASS is set:
+
+	if (ret & __NET_XMIT_BYPASS)
+		qdisc_qstats_drop(sch);
+	__qdisc_drop(skb, to_free);
+
+The code is correct, but a later change that follows the comment could
+count stolen packets as drops.
+
+The same wording is still there at the end of the series.
+"net/sched: cake: resolve the flow only after the split is admitted"
+rewords it to "true means a terminal drop with the reason in *qerr".
+
+Could the comment say that true means the packet must not be enqueued,
+either because it was shot or because an action stole or queued it, and
+that *qerr holds the NET_XMIT return value?
+
+> +static bool cake_tcf_classify(struct Qdisc *sch, struct sk_buff *skb,
+> +			      u16 *flow, u16 *host, int *qerr)
+>  {
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-BA27.v17.r0.20261210000809%40mojatatu.com
