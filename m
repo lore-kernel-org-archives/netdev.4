@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239273;
-	b=xusc4YJj5o2YhQcbiuulhPMisjq1ObshETalh6LoS8axmRH3L8lcircumo9N0XI9WZMM
-	 ayurdoTAr9gAK3CZHPbWKv//Wm+F2TQJUAZBZhs9FWCD4rUaBhNLOEi1PGw7jr/+uzD0K
-	 yxK57QuT+9oyxYxaEA2kX5DAYaPg9LM6wsZ8Ph4HDOagybtMmF0isEyc1l8HI9n07SPRy
-	 Js/igVrLV6K5el5116QKCbl870FXu40wYhkNTXNgLVdMg8mQcmMYXBGjzuaxR5xGrew6F
-	 p2I60vaet4OBEYw5+vX7Efg7SSpk76htvMhv4wgkJAhl9+uldm/Fps25vA5DvYRyiWA==
+	t=1797239276;
+	b=G1trZrv52XwCvyNiyS0EDoe1bZUQvZhwN25Hcdz6DFlpVxeCgjFTIh1ZexzBj3Vb7iip
+	 SM7J8qO9wgmXmMi6To/YROKaqglrQiPxVr5Qfodt9aIMDMxCiOdDz0OvqNATdjhlovqLn
+	 FXgdg2kQoMu80dz8ntRHnRd+XVaGuBAP/rPvGvEqKVlOTLd7hUzB5hHOksUsBgmSSES1O
+	 mQZXxZDeuSrc7xC6a6L3tqBnv/uoOpDi3uPxiIJ4HqrB7GIFMkKgONBoCCLdjQsqfB3X2
+	 D1KuY8dZ0b8SLIr72ElPBPU6OjeEb65CLvdrrQGOKQNM9ZaCsF+vUkZuwCo7GLHwEhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XlwecOTUxWhTRkmlGEZMQHzEwHE4maCnGDTBh1HYMMY=;
-	b=ARPj0rhucZ+2tR3U6uAokMFKX5F9XpUZWXLhOg2PBe8uLE7NXli53w1KKNWaaQ68/83k
-	 D9XcQqzxiQCOCCquLg3iMFvGzT/0673KLyb0kzVdT3kDyvfFOEkywQQVj+HcCZYSRxv7M
-	 J8uBMtlx9+blJVmDJiqpCwct5XQJW6dd/mti92WiCnLZPR8SlT31YrUlliAa5ktpzw1A+
-	 UHzEpnVjlFz3Ds1LxwWWb6CQWKzh0MpFJHv0bYezAnJugPiXigKHx1sPJ/N8azoVATO0U
-	 Q56m1Vf8CjuGoptuMFzy3lt+pfb2EYXzkTTb4o3XHPntealNkxCKTJAg6PiJLg+Rhtg==
+	bh=wLjjp0Lfw6cP67fANM9/WMA+DHvKmv51SqH30yOBrQ8=;
+	b=jruPkyIBnXwVhAsnyC11wk4KGo6CI2nKHzmSJhfwLT0gDDS8Je/YQYH9bdyCjIpguPQG
+	 42VhdeKBJ8AxzOBRCKRkTjYV0OJp/W6oqMqjwDDE3wdxGFM7F615dY805N6oh/KA7E0bt
+	 8esGynCdwxxqh4mlOth9dpeet9jtsnhNTARMTIBXaHsCsSLLXD2IGblVPJMlXUqTWaBeu
+	 HZVkZXuVWROVz6Buv5nfzic7lR31x4b6vdddA8ZaEBjcaeKc7hVeKb62UoAoQFpHg1O13
+	 r+OYoIkgM5CrgNsmuKYoZxswChCMfg7Y3zt9MX50I6Hcb3WAp3YSFksRMpNwXMWNVXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEZWbkAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lxw6/tPA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CF960A3817;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DB7606A6AE;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEZWbkAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A71AB1F01579;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lxw6/tPA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B14051F01577;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239273;
-	bh=XlwecOTUxWhTRkmlGEZMQHzEwHE4maCnGDTBh1HYMMY=;
+	s=k20260515; t=1797239276;
+	bh=wLjjp0Lfw6cP67fANM9/WMA+DHvKmv51SqH30yOBrQ8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AEZWbkAvNQQ9LSqj7+2/8nVR0FEdLzzp6LicnPAw95Hw4ypX9em6SJCyfPgaaJZvC
-	 wBfv2ogavDD2/q7Yov9cbpU0fJpXtjLG7uF0QrOfCSBPv+yfXobwAX3odfDfDSAR9I
-	 TZp3YfEtubZgNcx8a8OAga0HioZO/5itN+BBT0Dyb1cxO2hDf+X7CoYoZgFg65GUSy
-	 jHYJbR7ZbdXQz8FMy2gzWZ5P/GOzZcdARy8sd/NX44bMiojeotm8z1d+AIo6Do9Dki
-	 zL7mnXATqQBTtCzgdUwyGKNwAoLaRE0CxlodXvnpCpdJxB+KmyHj5v34VY/7Gnqefz
-	 LGMyxGDHy3UqA==
-Date: Mon, 14 Dec 2026 10:07:50 +0100
+	b=Lxw6/tPAhQrymh1PDs0GDjSYjzHKIN/igMBpQ99HjF//PgmgYpeB++gDIPXSYq8e5
+	 cSGZFwqKFvUtZufk0b4iTFZONCOkzaisLaULg3a7sMZwK9ej7fwdSjBowkLQHb9xPj
+	 QVe4Gl5Kmh6218DP8ACqRTmnqhR5yYhKeS1AMVn0Mn6iX6NKBz5w124b0imSW2mJ2E
+	 pmOGb3K5WZV1WrFpghkI5hcUtS7Yf6BDt0gVRQKPMf9bI1Tqh+XadQOCzkWWKpLa3C
+	 YzuWLU7mwS3r/gWyXH3UMfvqfr6+IklaVUWyMRouuhUFtn+AN/rA8XzloNW8pceeib
+	 pDINgv1SIwp2Q==
+Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Paul Barker <paul@pbarker.dev>, linux-renesas-soc@vger.kernel.org, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Jacob Keller <jacob.e.keller@intel.com>, stable@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	Sergey Shtylyov <s.shtylyov@omp.ru>, Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org, 
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: Re: [PATCH net v3] net: ravb: request the IRQ after driver state is
- ready
-Message-ID: <20261214-magnetic-yellow-piculet-e5da94@quoll>
-References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
+Cc: netdev@vger.kernel.org, Steen.Hegelund@microchip.com, 
+	quentin@q-lab.dev, edumazet@kernel.org, UNGLinuxDriver@microchip.com, 
+	linux-arm-kernel@lists.infradead.org, pabeni@redhat.com, stable@vger.kernel.org, andrew+netdev@lunn.ch, 
+	kuba@kernel.org, davem@davemloft.net, daniel.machon@microchip.com, 
+	horms@kernel.org, richardcochran@gmail.com
+Subject: Re: [PATCH net] net: sparx5: init PHC state before registering clocks
+Message-ID: <20261214-amusing-resourceful-hippogriff-c036ee@quoll>
+References: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,53 +61,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
+In-Reply-To: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 15:33:57 +0800, Yuanfu Xie wrote:
-> ravb_setup_irqs() registers ravb_interrupt() with IRQF_SHARED before
-> priv->addr, priv->lock and priv->ts_skb_list are initialized.  An
-> interrupt on the shared line can therefore run the handler with NULL or
-> uninitialized state:
+On Sat, 12 Dec 2026 15:39:20 +0800, Yuanfu Xie wrote:
+> sparx5_ptp_phc_init() publishes the PTP hardware clock to user space
+> with ptp_clock_register() before the per-PHC state is set up:
+> phc->index and phc->sparx5 are only assigned after registration
+> returns, and the container is zero-initialised, so phc->sparx5 is NULL
+> while the clock is already reachable. The three PTP locks
+> (ptp_clock_lock, ptp_ts_id_lock, ptp_lock) are likewise initialised
+> only in sparx5_ptp_init() after all PHCs have been registered.
 > 
->   BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->   Read of size 8 at addr 0000000000000000 by task repro/82
+> ptp_clock_register() exposes /dev/ptpN to user space during
+> registration, before it returns, so a clock_gettime() on the new clock
+> within that window reaches sparx5_ptp_gettime64(), which dereferences
+> the NULL phc->sparx5 (read at offsetof(struct sparx5, data)) and
+> crashes the kernel.
+> 
+> KASAN report on Linux 7.3.0:
+> 
+>   BUG: KASAN: user-memory-access in sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
+>   Read of size 8 at addr 0000000000014940 by task trigger/89
 >   Call Trace:
->    <IRQ>
->    ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->    ravb_interrupt+0x13b/0x1e0 [ravb]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    handle_simple_irq+0xdf/0x100
->    </IRQ>
->   BUG: kernel NULL pointer dereference, address: 0000000000000000
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+>    <TASK>
+>    sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
+>    pc_clock_gettime+0x99/0xf0
+>    __x64_sys_clock_gettime+0xda/0x160
+>    do_syscall_64+0x116/0x5f0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
 > 
-> Found by static analysis of the probe() ordering and reproduced with an
-> unmodified driver on a KASAN-enabled kernel.
+> Assign phc->index and phc->sparx5 before registering the clock, and
+> move the three lock initialisations ahead of the PHC loop. Both only
+> depend on the sparx5 pointer and the loop index, and no failure path
+> needs additional rollback.
 > 
-> Move ravb_setup_irqs() after netif_napi_add() and before
-> register_netdev(), so the driver state and NAPI instances are ready
-> before the handler can run.  Use out_napi_del for the new error path.
-> 
-> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+> Fixes: 0933bd04047c ("net: sparx5: Add support for ptp clocks")
 > Cc: stable@vger.kernel.org
-> Reviewed-by: Jacob Keller <jacob.e.keller@intel.com>
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v3:
-> - Dropped the INIT_LIST_HEAD() move as requested; it can be sent separately
->   against net-next.
-> - Restored the BUG signature and the IRQ call trace.
-> - Removed the sentence after the tearline.
-> - Kept Jacob's Reviewed-by from v1 as the core IRQ ordering fix is unchanged
->   (only dropped the unrelated INIT_LIST_HEAD() move); CC'd for confirmation.
+>  drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
 > 
-> Link: https://lore.kernel.org/r/20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn
-> ---
->  drivers/net/ethernet/renesas/ravb_main.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
+> Found by a static analysis of probe ordering in network drivers.
+> Tested on Linux v7.3 (KASAN) in an out-of-tree stub environment; the window
+> after ptp_clock_register() was widened to make the race deterministic, i.e.
+> the kernel under test was modified for reproduction. Without the patch the
+> crash reproduced in 3/3 runs; with only this change applied it did not occur.
+> The patched driver builds with W=1 and no new warnings; on master this change
+> was only git am'd and run through checkpatch. A reproducer is available on
+> request.
 > 
 
 You sent multiple independent patches, to multiple independent
