@@ -1,49 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247807;
-	b=rAv3g0mnl6Eyj6ZgDvgLChgBmn29K8i8/RrR1tE5Zm0cZsrAwZyke77OJv0X2nJftA1K
-	 cEss4afg9M4nEAuyyxqmpQTq2KFWcQq3zp4J1obXkSd4zbfVgck6uly88YPv1i6l1JrLO
-	 HWxJbpJlPI3Hi3R+tqOG2jX09T33bdbpTrOSFtdo3pUW5OIvBjodX0S4XJlPd/5HrYc0H
-	 O0A4m0uTq7kDSnVf8/NuhFbRyMxgK/91m37f5hKAxVErAVOB8Qui9u3mm52vBGx5sMzH0
-	 m/rYM87FW0sqg73kFyUy6oXiFyak4WpIl2VfphUcy/TOL3651HvyX8a5Nl9SyQTRdcQ==
+	t=1797247977;
+	b=tU5ZPnVe+SRcVc1rs8GesvFHeGLsWXT738hu/DdjgVispUQhDby1FDAjUnOSi9I38o/9
+	 gpR/OXU9OB3O4RWXaOGmSAP4Vx7IU1uAFGWhY2dfP8Pwf+vz5Y2bZLs7+WMhi9SmAr41z
+	 8dnZRUqxMRHkVvUn9YiqiP+H9WlMG769TMkhfSpqNA5wYZJErKdLBBPc5NzudOOnPG/sL
+	 zpuuM9hC8y24YL1np8yhM7FGxJtBNQlhJefJWkelcVvMvzGM28gPAUr9E0GZorEZCD2eV
+	 +aiKTU3TrFZJFXBf61eD9QCB6t60WKDOHOTBVpeAG6nvqW7v/u6T3Yi3/Iw645ur4AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247807;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=qdSDuBKSUfTCsUQJWAEpm4wlBbfW7KTYTw8o0+yTTQw=;
-	b=wouR8xKnw2WK0t+545PhAGKwHFK6rRaZEmd/m5qmmQy4vrCW/4CzQK9TCQgiOmaGgsIx
-	 pPQ7wmMxY1dTxyjqPWZNB2w/XKDnNxW15WXj9vHu5jXK2maTS2RA0lqihnUKuy9t9+UII
-	 AWIUQK7JRatapIKshpu0HtG6Sg0rEELQ19m9NfswmFBatyrmfW+/sYXC0hbypPeA4YSMT
-	 dcDFHB8NRxBh1dKht62jMsRN+Uq/7uJbiC2wjzu1xSxWrfs+qbYD8XiRXoy+A1H2a5ded
-	 BgjUZOAi6FK79WHeL6ZPMCVNxZ3b1H5sOcs2SUw7f6XXUg1+33uNEJnF7hMydMo6isQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247977;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=PbcWVfFrLLaMOx8iRRTPlMK7zwN7adnPxFWp5B+SR6k=;
+	b=HDVXeNp9nKjELmz6jnR+L1eCdVJfdxekRCD1nWLoRcWYKTSgZyZEQbhn7OnDR2spfa6i
+	 unV+9esxxtoP+U3lYdMazreqBInxcAOsJLuVkA9XIcvQxbbHIYWqJsCH9YJENlZ9JHT8t
+	 3myhQptfEHD7Jc+cqELjH/laBEHEYs8pZw/Oc45+f5cQh4RONWZI/eoqVK/ScitIgwjiD
+	 CLcOyW4JUgOh2W48hkKjQ5aoK2YvYHhnzATTao1EdypN0KR+5fMh2H8hHH+6q0Uwp72Ls
+	 8nRsUOpII+nh1HnP4sO/zdoW5uQaqTTQrXFy/Dy9zN/1NNuDUN4HtHj7Iglcn9Lu7cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqCG6SQ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZxSBBj97;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66253606A68C;
-	Mon, 14 Dec 2026 11:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6627606A32F
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6627606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqCG6SQ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6411F01565;
-	Mon, 14 Dec 2026 11:30:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247806;
-	bh=qdSDuBKSUfTCsUQJWAEpm4wlBbfW7KTYTw8o0+yTTQw=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IqCG6SQ5+DFUa1bo97H9ypD1BJRYU4tR1vNbxtTVL0UDue9JEffKZZz3IOHbWUHyp
-	 UYM48pNUZvF7wyzdUPa65Iv0nANQJtsEV4heOnN3T2cdH6iwRaqX2gngD8cNE8X0L6
-	 gBj+sYZiX7mQoCT8VoZpnL/FtWbD4SD5+CYPfBWYF5uhw/rbsz8QJqfhtckJ4NBo3e
-	 vq5CC/x3NGb6y/i/scZ05dKB90SR8dI4Fwz3iHe1UfAqXUtuHT1hyxnyt3m2myfOIv
-	 72VsAP7iycWkyGqpBym+KPLDGzBdPzbb0MHEk1k97GrLHeZHC2Y5yOsCZZ++8KdrGv
-	 kyJ4OkyQ9s+BA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B983808236;
-	Mon, 14 Dec 2026 11:30:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZxSBBj97
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so2008740a91.3
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:32:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797247976; x=1797852776;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PbcWVfFrLLaMOx8iRRTPlMK7zwN7adnPxFWp5B+SR6k=;
+        b=ZrP3cCMZL4XhxRVWcPKGCi90PpfTx1pma45el/snoxSC7RpvgdXTa5Wf2EWRIUn3fa
+         6w8EeAc2fd2XoohxNgCvCgFpB+Y4n+w74/OOgmEOEc0Wfwt3qrLD+goemITNL3AJaJ2M
+         B7/QzvXxkofr8f6yJN0+qYcjVR0Tl7IQ8Z8X4GGHPRFw+6hskMFlXvaJ2wGUMwNSC8Xk
+         SldPH/rR5BCesksL1qcBVl2HEDM01yRx2oYGdww3G6NLayK9avw5bLbVmEhdRMZv/B6F
+         FMw/dT+bN92p3dDQHwGf88kf85rn3OVPoxqS1tPFUQ2YIkjVUMv6NTZcb68DoFLvegh/
+         CXMg==
+X-Gm-Message-State: AB4q+uEbwMOclw4IcsNWNsFyHKPDOFn5Gyn2j5DclhGz7+4Isw1WVztR
+	ZsQFj4iy+bsuJBJ6c76VgJ1EnsWIDpwwjNIrg5U35c6THxKtWWCJpYYPpyckbtXDiHi0gbTaDpx
+	sETR/R7sJIUKWfRSSt5eMkcSucFVtfCBnWS+JzxD56j9oejBTCEkof6au92uN+YNUaftphPhBFc
+	by5kCyOFz+2mmEtb5tC1PpK/oTpX5UX0Ul0bxA6fJb7iZp4+S89JNNQNzJV1UTj+wYMCkmy5AMI
+	kCJ9Bsmr8Q=
+X-Gm-Gg: AZFdTZfYZ5S+pJU/jP6YvKLj4/STcGymLFnb9fSESVvjA8KnFqgHlQUXvRoLrc9EdUK
+	psl70TjcblFL8o9aecSjIJ33rv4/awYHikxnN3LBOzrFIbq9dMe/WAjAlt68AeHsFEFIH6KcLHS
+	qveLZhvDogBeShue3qTYz0kdwKJt71cPc8OLfjz2Ux002SVLE/OiMXexW5SnX/l8rhywSu0wCH8
+	DiKVWdVl41OphKno0DfgeuNRXEc1dPDzdgkLp58ZI4UQyfUinlMoUkXj+G+PuLctETmDtoU+Hi1
+	d9hP+Go58SVV1qx9WBO2QtUvOKU8FtPuno/5m09hFN5tXnOz4HL/27iMVTSaOORI3Uaxjz37/GG
+	Snz30wfd77yD0UpOKtfp1v/fbe3xLoKF9DJycXc2KK22MPUElYTggF6QwUo7WAto+oxlMCQMQo3
+	4xuitWbhIs1OBC/SLI8113vURhDs84JmIo
+X-Received: by 2002:a17:90a:c884:b0:3a4:f75d:d194 with SMTP id 98e67ed59e1d1-3b8ea003981mr4137363a91.36.1797247976055;
+        Mon, 14 Dec 2026 03:32:56 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc3e925asm2871632a91.2.2026.12.14.03.32.55
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:32:56 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38355b03cb8so4251089eec.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:32:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797247974; x=1797852774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PbcWVfFrLLaMOx8iRRTPlMK7zwN7adnPxFWp5B+SR6k=;
+        b=ZxSBBj97g5cPvYcKWWkLzPabVS/vJtdJvwA6BIEp2aLNSqS4LlEhFtM1MSAT9zyOyV
+         T/fSifI9RfuH1dhW7q0xyFkHygSDnj4Zw5mk5VUJYvvGV75AirXYP6xNDP1k2X0rFvvg
+         2mGLzZ0O5LhE05gUS4Ekts6hFNYzInIcRKUgg=
+X-Received: by 2002:a05:7300:80ca:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-389fc92e35dmr6975832eec.13.1797247974063;
+        Mon, 14 Dec 2026 03:32:54 -0800 (PST)
+X-Received: by 2002:a05:7300:80ca:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-389fc92e35dmr6975804eec.13.1797247973276;
+        Mon, 14 Dec 2026 03:32:53 -0800 (PST)
+Received: from lvnvda3289.lvn.broadcom.net ([192.19.161.250])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm28512116eec.25.2026.12.14.03.32.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:32:52 -0800 (PST)
+From: Michael Chan <michael.chan@broadcom.com>
+To: davem@davemloft.net
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	pavan.chebbi@broadcom.com,
+	andrew.gospodarek@broadcom.com
+Subject: [PATCH net-next v7 02/13] bnxt_en: Clear bp->total_irqs when disabling IRQs
+Date: Mon, 14 Dec 2026 03:31:52 -0800
+Message-ID: <20261214113203.3711275-3-michael.chan@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214113203.3711275-1-michael.chan@broadcom.com>
+References: <20261214113203.3711275-1-michael.chan@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,46 +115,184 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v8 0/2] net: dsa: sja1105: preserve the PTP_CLK pin
- function on disable
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179724780565.2857207.2239900182775107627.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 11:30:05 +0000
-References: <20261208002852.27463-1-ahmadexp@gmail.com>
-In-Reply-To: <20261208002852.27463-1-ahmadexp@gmail.com>
-To: Ahmad Byagowi <ahmadexp@gmail.com>
-Cc: netdev@vger.kernel.org, richardcochran@gmail.com, horms@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- olteanv@gmail.com, andrew@lunn.ch, linux-kernel@vger.kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Hello:
+bnxt_init_int_mode() and bnxt_clear_int_mode() will free bp->irq_tbl
+but bp->total_irqs retains the old value.  If a subsequent
+reinitialization happens, bnxt_reserve_rings() may see that
+bp->total_irqs does not match a new irqs_required.  It will then
+try to adjust if dynamic MSI-X is supported and call
+bnxt_change_msix().  It will then crash when dereferencing the NULL
+bp->irq_tbl.
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+Fix it by clearing bp->total_irqs when freeing bp->irq_tbl.  Dynamic
+MSI-X adjustments should only proceed if bp->irq_tbl is valid which
+means that MSI-X has been initialized and can be adjusted.
 
-On Mon,  7 Dec 2026 16:28:50 -0800 you wrote:
-> The EXTTS and PEROUT callbacks share the PTP_CLK pin. Disabling one
-> function must not switch a pin still used by the other function.
-> Keep disable behavior independent of the mux selection.
-> 
-> Changes since the mixed v7 series:
-> - Split out driver patches 1 and 2 as suggested by Simon Horman.
-> - Keep the EXTTS code unchanged and carry its Reviewed-by.
-> - In PEROUT, select the pin only after validating and programming
->   the timing registers. Do not add rollback after the start command.
-> 
-> [...]
+Add a bp->irq_tbl_size to prevent OOB bp->irq_tbl[] array access in
+case MSI-X capabilities change during re-init.  For dynamic MSI-X,
+allocate the biggest bp->irq_tbl that is configured in the NVRAM
+without clamping it with maximum CP/NQ rings to allow dynamic MSI-X
+to grow to the max.
 
-Here is the summary with links:
-  - [net,v8,1/2] net: dsa: sja1105: keep pin function on EXTTS disable
-    https://git.kernel.org/netdev/net-next/c/b5f4d93760bf
-  - [net,v8,2/2] net: dsa: sja1105: keep pin function on PEROUT disable
-    https://git.kernel.org/netdev/net-next/c/ee48742f2fc5
+In the AER path, bnxt_io_slot_reset() calls bnxt_clear_int_mode() and
+bnxt_clear_reservations().  Now that bnxt_clear_int_mode() also clears
+bp->total_irqs, bnxt_reserve_rings() called from bnxt_io_resume() will
+always re-initialize MSI-X on NEW_RM firmware.  Add a bp->irq_tbl check
+in bnxt_io_resume() so that bnxt_init_int_mode() is not called a second
+time.
 
-You are awesome, thank you!
+Fixes: e68256c8a73c ("bnxt_en: Support dynamic MSIX")
+Fixes: c2d20a3814d1 ("bnxt_en: delay pci_alloc_irq_vectors() in the AER path")
+Reviewed-by: Andy Gospodarek <andrew.gospodarek@broadcom.com>
+Signed-off-by: Michael Chan <michael.chan@broadcom.com>
+---
+v7:
+Do not call ulp_stop if irq_tbl is NULL in bnxt_reserve_rings().
+
+v6:
+ULP fixes now moved to patch #1.
+
+https://lore.kernel.org/netdev/20261210003552.3501459-3-michael.chan@broadcom.com/
+
+v5:
+Fix a Sashiko issue: possible NULL bp->irq_tbl issue in bnxt_ulp_start().
+
+https://lore.kernel.org/netdev/20261120012921.2537903-2-michael.chan@broadcom.com/
+
+v4:
+Clear bp->total_irqs in bnxt_clear_int_mode() to fix a possible NULL
+bp->irq_tbl issue reported by Sashiko and Gregory Price on patch #9.
+
+https://lore.kernel.org/netdev/20261016064427.496944-2-michael.chan@broadcom.com/
+
+v3:
+Added an additional Fixes tag.
+
+https://lore.kernel.org/netdev/20261012220827.340998-2-michael.chan@broadcom.com/
+
+v2:
+https://lore.kernel.org/netdev/20260928041712.3467803-2-michael.chan@broadcom.com/
+---
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 25 +++++++++++++++++------
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h |  6 ++++--
+ 2 files changed, 23 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 5da8e2e2af14..5d44b955f362 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -11704,6 +11704,9 @@ static int bnxt_change_msix(struct bnxt *bp, int total)
+ 
+ 	mutex_lock(&bp->irq_tbl_lock);
+ 
++	if (!bp->irq_tbl || total > bp->irq_tbl_size)
++		goto msix_done;
++
+ 	/* add MSIX to the end if needed */
+ 	for (i = bp->total_irqs; i < total; i++) {
+ 		map = pci_msix_alloc_irq_at(bp->pdev, i, NULL);
+@@ -11860,7 +11863,7 @@ static int bnxt_init_int_mode(struct bnxt *bp)
+ 
+ 	tbl_size = total_vecs;
+ 	if (pci_msix_can_alloc_dyn(bp->pdev))
+-		tbl_size = max;
++		tbl_size = bp->max_irqs;
+ 	irq_tbl = kzalloc_objs(*bp->irq_tbl, tbl_size);
+ 	if (!irq_tbl) {
+ 		rc = -ENOMEM;
+@@ -11884,12 +11887,17 @@ static int bnxt_init_int_mode(struct bnxt *bp)
+ 
+ 	mutex_lock(&bp->irq_tbl_lock);
+ 	bp->irq_tbl = irq_tbl;
++	bp->irq_tbl_size = tbl_size;
+ 	mutex_unlock(&bp->irq_tbl_lock);
+ 	return 0;
+ 
+ msix_setup_exit:
+ 	netdev_err(bp->dev, "bnxt_init_int_mode err: %x\n", rc);
+ 	kfree(irq_tbl);
++	mutex_lock(&bp->irq_tbl_lock);
++	bp->total_irqs = 0;
++	bp->irq_tbl_size = 0;
++	mutex_unlock(&bp->irq_tbl_lock);
+ 	pci_free_irq_vectors(bp->pdev);
+ 	return rc;
+ }
+@@ -11901,6 +11909,8 @@ static void bnxt_clear_int_mode(struct bnxt *bp)
+ 
+ 	kfree(bp->irq_tbl);
+ 	bp->irq_tbl = NULL;
++	bp->total_irqs = 0;
++	bp->irq_tbl_size = 0;
+ 	mutex_unlock(&bp->irq_tbl_lock);
+ }
+ 
+@@ -11943,8 +11953,9 @@ int bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
+ 
+ 	if (irq_re_init && BNXT_NEW_RM(bp) && irqs_required != bp->total_irqs) {
+ 		irq_change = true;
+-		if (!pci_msix_can_alloc_dyn(bp->pdev)) {
+-			bnxt_ulp_irq_stop(bp);
++		if (!pci_msix_can_alloc_dyn(bp->pdev) || !bp->irq_tbl) {
++			if (bp->irq_tbl)
++				bnxt_ulp_irq_stop(bp);
+ 			bnxt_clear_int_mode(bp);
+ 			irq_cleared = true;
+ 		}
+@@ -13150,7 +13161,9 @@ static int bnxt_hwrm_if_change(struct bnxt *bp, bool up)
+ 				set_bit(BNXT_STATE_ABORT_ERR, &bp->state);
+ 				return rc;
+ 			}
+-			/* IRQ will be initialized later in bnxt_request_irq()*/
++			/* IRQ will be initialized later in bnxt_request_irq()
++			 * or bnxt_reserve_rings().
++			 */
+ 			bnxt_clear_int_mode(bp);
+ 		}
+ 		rc = bnxt_cancel_reservations(bp, fw_reset);
+@@ -15362,7 +15375,7 @@ int bnxt_check_rings(struct bnxt *bp, int tx, int rx, bool sh, int tcs,
+ 			hwr.cp += bnxt_get_ulp_msix_num(bp);
+ 			hwr.cp = min_t(int, hwr.cp, bnxt_get_max_func_irqs(bp));
+ 		}
+-		if (hwr.cp > bp->total_irqs) {
++		if (bp->irq_tbl && hwr.cp > bp->total_irqs) {
+ 			int old_total = bp->total_irqs;
+ 			int total_msix = bnxt_change_msix(bp, hwr.cp);
+ 
+@@ -18079,7 +18092,7 @@ static void bnxt_io_resume(struct pci_dev *pdev)
+ 			err = bnxt_open(netdev);
+ 		} else {
+ 			err = bnxt_reserve_rings(bp, true);
+-			if (!err)
++			if (!err && !bp->irq_tbl)
+ 				err = bnxt_init_int_mode(bp);
+ 		}
+ 	}
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+index 873932d825a3..d0b640252dad 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+@@ -2501,8 +2501,9 @@ struct bnxt {
+ 	 pci_channel_offline((bp)->pdev))
+ 
+ 	struct bnxt_irq	*irq_tbl;
+-	/* Protects irq_tbl and the vector number entries.  Writers hold
+-	 * netdev_lock and irq_tbl_lock during run-time.  Readers hold either.
++	/* Protects irq_tbl, the vector number entries, and irq_tbl_size.
++	 * Writers hold netdev_lock and irq_tbl_lock during run-time.  Readers
++	 * hold either.
+ 	 */
+ 	struct mutex	irq_tbl_lock;
+ 
+@@ -2515,6 +2516,7 @@ struct bnxt {
+ 	 */
+ 	unsigned long		*ring_affinity_set;
+ 	int			max_irqs;
++	int			irq_tbl_size;
+ 	int			total_irqs;
+ 	int			ulp_num_msix_want;
+ 	u8			mac_addr[ETH_ALEN];
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.51.0
 
