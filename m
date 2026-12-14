@@ -1,54 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.161
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256417;
-	b=btS9hxW6Ev1D6AVQ9/gu6pVsM1HrD1yzx2StYM2K1Jos9JgL+k5+5/Z6xYrv+IVjqnEf
-	 zunGf6LUKx/NHV9qa3lZrIdTKjjBw8jHoRoFhvbL+vhwOAL1R7bOlFfJA+zu+MGWwN1My
-	 NXEtpYe0NPXAqycx6cEEUARPeXhAULthmEFghULgeQ3nDuP8imJO1dVVPxhdMvKD1FTE7
-	 s9+iEcBQBCnvB/BV0rYCidHLWamAf9HUhAv0Ex8MgK23cVRifKgSK545XDGKUYO01NLuR
-	 rs5GB2y3N8ulUdlpqbIRcl+CJgElmaJWUZ1iKECbFsEtnoLe1zDBYJBFJSjIWH3D3rw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256417;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Xc5sIa2wxDee2tN0cXNp1dvAvcThmVAW/lRSjPGzVcE=;
-	b=4SPFAsGRSU8uh4M1ZYm+YNI3iIuiOq1Z1whUtrjspzFxFE7WCQUJ3Yv8pVriKILNy538
-	 1M2Q9UaKiAcawojfFRLtU0TvWTZJMkQ5HYYu9dIUOZBflPUgexSDtPN94niFwZHdg+9ka
-	 NoougJaElTZzJqtLw9m0ty6Cwe+NAjbMlMoBK8eBrMQR8o8iwTsfLsODQa7cJubpurmsu
-	 xdGJ32Z+Lbim7eDbDM6qtMWJLY2fk6G81qXf6Qqx9GLnPitXJE3pBkhOsLOR7XUl1Vmzr
-	 AVQhP53o3L7vdvGWpBvmz3CvyQhn/W4ppd37HpM1w5w9ATljSIMv60NDeB6dou/zLpQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xdcbEbC1;
-	arc=none smtp.remote-ip=95.215.58.161
-Received: from mta1.migadu.com (out-161.mta1.migadu.com [95.215.58.161])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797256474;
+	b=NWNw0dP4lDwvI9GJuIkzGIPrE6sV1xEsAERb00HVNrAeUFnpxwEaHRwfP9R6vdIfcjAK
+	 VLVy4+PxLcQGFlUCOjl0wwzN9fzIDS4CwT5eGzQbVCpUbQSjbZY2PGQ5WrCY18ZyOAaf2
+	 syHoyaxAqosn7Nd5uAc4j0/7oGPByf9/wCOO6llhQkuq9LZk4qPVS0vk4zdJQc1A0d30u
+	 5uMQG1xAcJKJf0WOeV9qydBRyDF4196iPJSnK3ID9z4BmYedsARe6ZYZS2VEdsfm2gpAx
+	 rvesJbfVNyqM6mXh7Mj9Ah7M5xfoFR8C+ilacg2lMwaQvKAEu8k0K3V3LchoO/fqXUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256474;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+	b=damE0TWzD5eNZeRBMRRcM1XcuJw9wzrtQoQ1tdFanrSsxTXFBdpzOG6Ut8jL9WpEBmAl
+	 wH64Wawh++Uov1vIdsEW94Z7geq1qpHyVlEkcTzKCmeFNBcz88VXnZDxsRiY0SUD5Sm7q
+	 tNfpSmIqIBV8MJuPjUBPD+eLqAko13COlD3ofNsLk9W4VGBIAEbYzjCc3u1U7AO/k4Gwz
+	 RKgh5mMhJV7X1Pdaf4VAWo4VHOl4MpIHTAvScqtYR3sDplPMj+vxtNvbS99LvVqEFeaCn
+	 I/InGmRwKQh7ugd6O0uAyw98pOLWcPoL34NYi4FMxFsvEkudqrNHZAClPRrB1Amloaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SkNn2azF;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jyy7GWz2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D472C606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D472C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7713A606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7713A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xdcbEbC1
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VrOxyY2B7WhgpXiObvzw1d72W6irtGCWVNLOxuWd4yY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797256414; v=1; x=1797861214;
- b=xdcbEbC12Vd3Uo4O24YWGQX8z+47qcc2SCsqrYdaZd51h/ciW+hNYTEHee0gux6rO7Z9bx4K
- rLoBvuXgxEJKDlmXoOyvkki9bIFxeACkplanKYZPDoJfumAk2m3kSJ9VUepdm1l91yEt2kSdYK9
- YCBw6tFFdubx4E+k7AMpmuiA=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5402331b5605297d;
-	Mon, 14 Dec 2026 13:53:34 +0000
-X-Mizu-Trace-ID: 5402331b5605297d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <49ede6c0-3969-4d62-9d71-e7bee27e572b@linux.dev>
-Date: Mon, 14 Dec 2026 13:53:33 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SkNn2azF;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jyy7GWz2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797256472;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+	b=SkNn2azFxswP5albSaZ+hEIfFzB40PsJU+SEFxPSOblz5u8GjmZx8XJNGdqecnKtxf2mU9
+	Gv+bENp3W5S6SFusjGol6Sow3NqCY7LV9+Iie6kTXsjPmll3xn1ZpLan6VpWIYnTYqhCWb
+	XkNQOz4NSJocR8ecUSJz8vSnyonKweo=
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-605-X8PKudifNaO-kthttTcrSQ-1; Mon, 14 Dec 2026 13:54:30 +0000
+X-MC-Unique: X8PKudifNaO-kthttTcrSQ-1
+X-Mimecast-MFC-AGG-ID: X8PKudifNaO-kthttTcrSQ_1797256470
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921df409d6cso2085046d6.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:54:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797256470; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JZFw8NH0la3xmfntM43/u/72ETXHb9sOYxZlufqn7+t6ae7uqZ8UaseBSViglxHWgg
+         +0q6nH+rlCTsWX1DtLeMFCG5i6crlQ2QWe+L47wNR+PYBAif6AcNTaxCqbCL7bbDGwlD
+         IwysKwdGloXqX8qL/AQaZ7TWfzOkg8lBXy0ekvDz4abSyDAyDtizxiwUKUySOeIoJ633
+         j6Pv78xDIVb09Nc4EZEvJaYHKbNk2UiGGjSkNS77bRS6zeYeMhUrHOsRO4FcPGFEvyPE
+         RpdUZwdvqIYIA+3p6UTOTTs9KMWTCwc6IMvLTwnPZYN+NCs0mipfsGswCqmbD332DMrF
+         P15g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+        fh=DhgQK5sO+T5s/tNF8jmBBNHy/KENhFv60rYc5OvLL5Q=;
+        b=sZp9sEqfRRL08p4YQmAODX1bgJw/XxSc65pNtsKpyn/kSExgNmDbJ+R1mWsTHo61D2
+         S4mYTn0dAkgPUu+D7Ej8mLuOTG4SkNANssakMRPvEJCky4JKXDHnyT7t9993gIah6zij
+         evZ00p8hdQh1BfVhaMngHJgWRsx44xmOHtQl4Q27XFQPyzyXU7pF3pi+ovBVhLPYCOGG
+         kz7q2UfkxuayPIK4C1W9NaWO1dqfFANBkJpzxDNx2tPOgqC7srS9IZ1JWp4z5LMSTTec
+         HK0sGiw2/VuVsc4qm20vHvyiDoZ3ticpHa/xnDch8YlYpq5S2ingV9FkcSda/8inhfPO
+         ohhw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797256470; x=1797861270; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+        b=jyy7GWz2KQCFBNU0Bzsatj7UxL1oI2vSd3FIaHKCLK6jQ4PSlVgtthY3uQEpI5lYd2
+         LXAZ3074kZlYs1XCD6hqSc4vniSaVyzKGeDJs9hAzbLaj3I9xuwJ0LvUTIYJj0QAd3Du
+         HFod/yKNLInmK2GNIbBMr1u8CWfUpVXuShVmc1/kOYFArlN0vXn9PCPixiiUXSneJZ6g
+         9DOnCFQtnFwSlNnHGr/+IuR75BooNwlSoz2BhsJeGY6v9oYQvNOGGMyoSC012THUF04C
+         oAGt5BT/BDPKFSJrRcBskBr26+LcZbNC+8CreHLYC3ycrSI0UAPid+pUg7EHT8zp/cp3
+         Gf4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797256470; x=1797861270;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+        b=edGYrQANRxEiNQ6uGAGfutt1s2WEwvDWPp4K78FmYNdg/Vfl057TgDl779pvFQl8f8
+         lrUIqwt4ypexQvVZGKvekW7IfYC07vdbkNUD9hJ4GAueAnYGo7smiUhtrlX4qIqV1yDy
+         vk9QnIPr4hqXQZ+HYAftMm58Kr9cbC/ABI4VCASlBkLc0jACAtpAwKIqZyTUWBTU+t8V
+         /g8voMZiNPR0hK7nTmii1yTZyvqik6MicAM6tJaH8bAFQHjTcCAhN71PtG7wTAgpPEYC
+         VoO+CeOPU0JP2Va3hh5QK1c+lnt7zPSlC6wBFr5NAUF9r8ODv6nMpd4gSFiR3aTbNV0I
+         2EyQ==
+X-Gm-Message-State: AB4q+uEfWVTbd3hni1Bd/yxb/9ACNlQOtBrPJ4ZEfLivhmzoStrmg6QE
+	2O88aUhHnmWeY6x8qOY0DDpDY2PwDX/346f/9WNPv+r8oD6elEcsHv1N+5HrElPIB0kbPAf8HuN
+	PYca1tr5UZYbe7Ba7KjfE5Iatlg6kGPCbqQkj35yeKszQyGqqY25gqwO1A8MUsYxlFl++iwu7zk
+	KaXbT9WqGQLp0hJ3x8/KWN0KASP7KbkXGr
+X-Gm-Gg: AZFdTZcNNHZTRdJxmxjYpzFFlo27jmXUg67sUMMASk+k6UMf27YU+hXd6pDnGVr2Szs
+	hIe9Jsqg1b0kMyMh+CENei9ZlpHAQkp2mfvWbLjEr7w2/V8sBEcx/67XQuGXB1HwSuN+3gWvNDH
+	z9IpS3E8Ym+AGsSsH/qIPwAPiB+thOkMvFj/pbuK7vr8swAsqIyM/2KdbA
+X-Received: by 2002:a05:6214:27ea:b0:921:223a:fb7c with SMTP id 6a1803df08f44-923f3b76336mr211462216d6.0.1797256470044;
+        Mon, 14 Dec 2026 05:54:30 -0800 (PST)
+X-Received: by 2002:a05:6214:27ea:b0:921:223a:fb7c with SMTP id
+ 6a1803df08f44-923f3b76336mr211461686d6.0.1797256469535; Mon, 14 Dec 2026
+ 05:54:29 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,116 +122,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3] ptp: ocp: add support for the ADVA TimeCard
- X2
-To: Sagi Maimon <maimon.sagi@gmail.com>, netdev@vger.kernel.org
-Cc: richardcochran@gmail.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261210145804.58126-1-maimon.sagi@gmail.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261210145804.58126-1-maimon.sagi@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261211170758.91995-1-sstamou@redhat.com> <ax9Q7k5wct7X77wY@fedora>
+In-Reply-To: <ax9Q7k5wct7X77wY@fedora>
+From: Stella Stamou <sstamou@redhat.com>
+Date: Mon, 14 Dec 2026 14:54:18 +0100
+X-Gm-Features: Aa3M54o6R9nWFaXLrBu06rZEq5xQnIVURG5czJzqoASGxPosQbq933oyrI9k1n8
+Message-ID: <CANf_8NFWDRGfnOWAKoAyAQGWk0Qnc8xhjCvDAPK--MSP=q0c6g@mail.gmail.com>
+Subject: Re: [PATCH net-next] selftests: net: nat6to4.sh: clean up network
+ namespace on exit
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, shuah@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 10/12/2026 14:58, Sagi Maimon wrote:
-> The ADVA TimeCard X2 (PCI ID ad5a:0420) keeps the PPS timestamper, the
-> I2C controller with the board EEPROMs and the TAP CPLD of the X1, and
-> adds an NMEA serial port.  It has no signal generators or frequency
-> counters, its firmware rather than the host keeps the clock's time of
-> day on GNSS, its FPGA image is not updated from the host, and its two
-> SMA connectors are internal to the card, out of the user's reach.
-> 
-> Add a resource table for it on top of ptp_ocp_adva_board_init(), with:
-> 
->   - no TOD block, since the firmware sets the time of day;
->   - no SMA op, since there are no connectors to configure;
->   - no SPI flash, since there is no FPGA image to write;
->   - a reduced attribute group: serial number, GNSS sync and CPLD status;
->   - has_cpld set, so the CPLD is identified and can be flashed through
->     devlink as on the X1.
->   - osa_version set: the image version register follows the layout of
->     the card's OSA software instead of the X1's - bit 31 marks the
->     loader and bits 15:0 hold the build - and devlink reports it as
->     4.<build>, the fixed tag 4 marking the new board.
-> 
-> The X2 is the first board whose init path calls ptp_ocp_tod_init()
-> without a TOD block, and the first without SMA ops or an SPI flash, so
-> allow all three to be absent.  ptp_ocp_tod_init() dereferenced bp->tod
-> unconditionally; it now returns early when there is no TOD block.  When
-> sma_op is unset, ptp_ocp_adva_board_init() sets up no PTP pins and no
-> SMA state, probe registers the dpll device without pins, and the
-> debugfs summary neither prints SMA lines nor decodes the PPS1 source:
-> the X2 maps the gpio_reg window only for the CPLD I2C bus handshake.
-> 
-> ptp_ocp_adva_board_init() also derives the signal and frequency
-> capabilities from signals_nr and freq_in_nr instead of setting them
-> unconditionally, and a board without signal generators registers its
-> PTP clock with no periodic outputs, so the X2 advertises neither.
-> 
-> When there is no SPI flash, a devlink flash update without a component
-> fails with -EOPNOTSUPP, rather than letting ptp_ocp_find_flash() walk
-> the children of an invalid pointer derived from the NULL spi_flash.
-> The same check covers existing boards whose probe was granted too few
-> interrupt vectors to register the SPI controller, which crashed the
-> same way.  The CPLD component is unaffected.  Boards that have a TOD
-> block, SMA ops and an SPI flash behave as before.
-> 
-> Update the documentation to match: the CPLD versions, the fw.cpld
-> component and the cpld_status attribute now apply to the X2 as well, a
-> flash update without a component is not supported there, and the fw
-> version is 4.<build>.
-> 
-> The card also carries an AXI Ethernet MAC, which is added separately.
-> 
-> Tested on an ADVA TimeCard X2 with FPGA image 136.1089: the card
-> probes, devlink reports the board, firmware and CPLD versions, read
-> from the EEPROMs and the CPLD, and phc2sys tracks its PTP clock.
-> 
-> Assisted-by: LLM sparse
-> Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
-> ---
-> 
-> Notes:
->      The hardware test in the commit message was run on v1; the v2 and v3
->      changes are build-tested only (W=1). A retest on the X2 will follow.
->      
->      v3:
->       - Commit message: the NMEA port is new on the X2 (the X1 has none);
->         the X2 is the first board to reach ptp_ocp_tod_init() without a TOD
->         block (ART has none but never calls it); the missing-SPI-flash check
->         also covers existing boards whose SPI controller was skipped for
->         lack of interrupt vectors. (Sashiko)
->       - Use a neutral extack, "No FPGA flash to update", since it also
->         applies to boards that have a flash but did not register it.
->         (Sashiko)
->       - Register the PTP clock with no periodic outputs on boards without
->         signal generators. (Sashiko)
->       - Decode the PPS1 source in the debugfs summary only on boards with
->         SMA ops; the X2 maps the gpio_reg window only for the CPLD bus
->         handshake. (Sashiko)
->       - Update the stale X1-only CPLD comments and the cpld_status ABI
->         entry to cover the X2. (Sashiko)
->       - Rebased on net-next.
->      
->      v2: https://lore.kernel.org/netdev/20261203122416.425770-1-maimon.sagi@gmail.com/
->       - Keep fw_tag static: 4 for the X2, so devlink reports 4.<build>.
->         (Vadim)
->       - Advertise OCP_CAP_SIGNAL and OCP_CAP_FREQ only when the board has
->         signal generators and frequency inputs. (Vadim)
->       - Check sma_op once before the SMA loops, and move the dpll pin
->         registration into ptp_ocp_dpll_pins_register(). (Vadim)
->      
->      v1: https://lore.kernel.org/netdev/20261130143150.326311-1-maimon.sagi@gmail.com/
-> 
->   Documentation/ABI/testing/sysfs-timecard     |   4 +-
->   Documentation/networking/devlink/ptp_ocp.rst |  30 ++-
->   drivers/ptp/ptp_ocp.c                        | 264 +++++++++++++++----
->   3 files changed, 232 insertions(+), 66 deletions(-)
+Hi,
+
+Thank you for your review. I will update the patch to clean up the
+namespace inside an EXIT trap. This should preserve the test's exit
+status.
+
+Best regards,
+Stella
 
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+On Mon, Dec 14, 2026 at 3:15=E2=80=AFAM Hangbin Liu <hangbin.liu@linux.dev>=
+ wrote:
+>
+> Hi Stella,
+> On Fri, Dec 11, 2026 at 06:07:58PM +0100, Stella Stamou wrote:
+> > tools/testing/selftests/net/nat6to4.sh does not clean up the
+> > created namespace on exit. This was verified by executing:
+> >
+> > ip netns list
+> > ./nat6to4.sh
+> > ip netns list
+> >
+> > Fix this by adding:
+> > ip netns delete "${NS}"
+> > at the end of the script.
+> >
+> > Signed-off-by: Stella Stamou <sstamou@redhat.com>
+> > ---
+> >  tools/testing/selftests/net/nat6to4.sh | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/sel=
+ftests/net/nat6to4.sh
+> > index 0ee859b622a4..e0e10a8a7e42 100755
+> > --- a/tools/testing/selftests/net/nat6to4.sh
+> > +++ b/tools/testing/selftests/net/nat6to4.sh
+> > @@ -13,3 +13,5 @@ tc -n "${NS}" filter add dev lo ingress prio 4 protoc=
+ol ip \
+> >
+> >  ip netns exec "${NS}" \
+> >     bash -c 'echo 01234567890123456789012345678901234567890123456789012=
+3456789012345678901234567890123456789012345678901234567890123456789abc | so=
+cat - UDP4-DATAGRAM:224.1.0.1:6666,ip-multicast-loop=3D1'
+> > +
+> > +ip netns delete "${NS}"
+> > --
+> > 2.56.1
+> >
+>
+> With this cleanup, the test return value will be overwritten.
+>
+> Thanks
+> Hangbin
+>
