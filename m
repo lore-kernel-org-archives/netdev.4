@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239287;
-	b=rbC5puGohhhtB3xKrv/3kwgal3meUTsWB+eMEFdG0FjKu80nvzG6bQMAZLHgcAAZ10Dv
-	 X6sa2LFlu9cckC/kAhnuONuqDJU91T0JqCywRkGF6Z7DJ1q2tw63FVGBUYGqC3dQjm0KJ
-	 1DxDSJwmk2V21j578d9BS3BLud8APQFZ2N5obU/fexw+Ywp5f7h5/3MZ0en0ddVFgSZ3/
-	 Q6G29o25nrS7Q4OWO2S8J1/Smot+vY2q+HZw3uLh93pQDFKuoXp69MaY8O43DoX5wS2GJ
-	 7UShT+mJSYV7kpME8raVKMqlBd4YmgR8YUoxFAdYGoaW9/PNGXXOVpKga8P6qOL5uHQ==
+	b=KydXifCHubPmQLdD2pTs+EDwMUE5rkgQQfAiQEBlCkICWkTCnZG/o81+Q6iheT29O9JF
+	 N/9pOFjyQwMKPb0QuPOd0BLJkDwZryBZ89Km1ftiUzvVfcoCwpMvA/gSylTlmRavyS3BF
+	 nFLZPw7O8+1vcua2lh7nzceoZTHm34KitVQXIU9FmZSfazIURs+Dt/l8f2D4vLAM34u5J
+	 KWepVxkR7VpECO+3MczuFAlkZj+m9qk/BB0nva2jg3m7RAl0xksfTYWOGhPtmnxnhcN/h
+	 rjH2lu8piRyoQaVwdc5Dgvm9bXAKH/DhcnYhkuQ+DpnIQ7+RK/wZSbcMsMBPRysPcsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GpdNIautbIXGcAmxwZ+MKSHHo+AzGKiL1RmMp+djueg=;
-	b=BiNUN9cZfpKaiNiX0zvESuJIy1Sg+DR3CKvxtQrmZjKX2aaQws0MTZATfZ2vaPUvO2Nk
-	 I4MShZhN8m4aF3UsBeAn5iVOOyLZfwxixSqnh7XA2TU1BGzq68SJ35wnwOGGrCOwNk+BK
-	 AaW7SrWoL4Lv1bAHB6bCEqgfaUcGWU0Hu5/I+dvaUE3XfTBQfKUiyO4VS1KQjkqfbNoum
-	 EuJUBRGplt9me6e3NOFuFilY1+UMDFT9G2whbb7xlaPNCYVgJ51JhPENTLZBBQEPKOoCv
-	 LW0q9SCMbsT3H8ib2x66B+/955r/kfmdU8/JO9BbjuxiY5chqPJS54+q0X1HE23qwIg==
+	bh=TG2XM2VQA69MNm047Ml05AQ9G4yuFd3C3nQZ02hAnvQ=;
+	b=sTPdLbwjwge2zqItH22qAkD+Bk09xMFr3nuxcOL82kB3yvUqiMDxuVPPcCkYOagON/R4
+	 w8RMNBX1ck6pq8x1yj1dEu6fcez6MC4eyyuWB64xR5MICR9VrECjDcNPRuPWo3weIWHvj
+	 0cOcN6Ux6PsDfHipvZO7EoHd9pDIBM3LrjhM5teNiD18FfiRaaoVYXr/SOszHJAxeI6gL
+	 r/8LqxpFcuY0zH4/Rg9gd53c9M9pSkwMQd4ZkQu3d6H5TpRDbFbwjW7ld8II/ByQ/cph7
+	 cDLAwhuUN3OnDgFVZqhPBa30zw/ekhLEUocnmpoQbe+XKCxVIyG9ogbQQAopl1dRvBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vif2xabR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMxc1Jac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059D860753D2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C81860753D3;
 	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vif2xabR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 472FF1F01D69;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMxc1Jac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A20A1F02810;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239286;
-	bh=GpdNIautbIXGcAmxwZ+MKSHHo+AzGKiL1RmMp+djueg=;
+	bh=TG2XM2VQA69MNm047Ml05AQ9G4yuFd3C3nQZ02hAnvQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vif2xabRRVDFlzgeg/vfjtxOhRcULp0rbdvQvXLjccgJOJ2sXB4EfCC4Bft4oLonm
-	 IA8x9ox35ZRe/6dWIIfo6pFh0MhHgHjlurJf8lFW2yRQhuUWBDt4xE5nu92ezv92mP
-	 mMLsVXmSLMotQCSP7z+SGvFIzJuqbKAp4AwOEZJ1yIqtqfuueFXYVpa8XzswIrveA4
-	 Nx1fQAxuxB4qRGvy+Sc/qXRdlaDYQvWqIKCkfyDqqMOUmbqMeQa6zCsZ45w51iFPTu
-	 OiCMxIa2IPPjCM/YXAcZN1YVkgZsjpq9kjMqWdOfYzrw0fsEtzaWe6uMf/5lEWmFnM
-	 0Aua475OUY8JA==
+	b=JMxc1JacxDmFyqNSXqfNIcOHkgsvyZW3y2XDGfMLQmmzPiVZ6prcsOKEHyVehAuFw
+	 H6Sl3Ik81hC09U/4bH6JBeeiEPU+SjtOND7ffqgZ0KQ+YBmxAA83lhOx65S6kohSVG
+	 B5e7sgOLKXm1Fvu87/Kywr/im8MUhQNTLq5kQcriR4GdHPrEgbpl+rT9k/pnMejM8S
+	 pLbdn0X2XU0tgFU0PlFZHuQxE2Zvx75WbBS8HHfIE9Qo7b+556cIQY/iSBOzPmAvSb
+	 4wL0x4aWGUHE8GXaoMsmduewHjHP2ze7aIoXhnaUCY3sHWjEFUVlpwOKQno1d9XyTi
+	 t0Dav47T3P86g==
 Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vladimir Oltean <olteanv@gmail.com>, linux-kernel@vger.kernel.org, 
-	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, "David S. Miller" <davem@davemloft.net>, 
-	Kees Cook <kees+treewide@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Vivien Didelot <vivien.didelot@gmail.com>
-Subject: Re: [PATCH net] net: dsa: ar9331: free parent IRQ before removing
- IRQ domain
-Message-ID: <20261214-shiny-fascinating-goat-b7741e@quoll>
-References: <20261210080153.4191709-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	Scott Bardone <sbardone@chelsio.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Andrew Morton <akpm@osdl.org>, netdev@vger.kernel.org, Christoph Lameter <christoph@graphe.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Tina Yang <tinay@chelsio.com>
+Subject: Re: [PATCH net] cxgb: cancel MAC statistics delayed work
+ synchronously
+Message-ID: <20261214-stalwart-nice-kingfisher-23deab@quoll>
+References: <20261210080415.5032-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,108 +62,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210080153.4191709-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261210080415.5032-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 16:01:51 +0800, Yuanfu Xie wrote:
-> ar9331_sw_irq_init() requests the threaded interrupt ar9331_sw_irq with
-> devm_request_threaded_irq() and only afterwards creates priv->irqdomain.
-> Both teardown paths, ar9331_sw_remove() and the err_remove_irq rollback
-> of ar9331_sw_probe(), call irq_domain_remove(priv->irqdomain) while the
-> parent interrupt is still armed: the devm action that frees it runs only
-> after probe/remove returns, in devres_release_all(). irq_domain_remove()
-> frees the irq_domain object, so from that call until the driver is fully
-> torn down the handler can run against freed memory.
+On Thu, 10 Dec 2026 16:04:14 +0800, Yuanfu Xie wrote:
+> mac_stats_task() calls p->mac->ops->statistics_update() and reads
+> adapter->regs while running outside adapter->work_lock; it only takes
+> work_lock afterwards to decide whether to reschedule itself.
+> cxgb_close() clears open_device_map, locks and immediately unlocks
+> work_lock "to sync with update task", and then calls
+> cancel_mac_stats_update(), which uses the non-synchronous
+> cancel_delayed_work(). Neither the brief lock nor the non-synchronous
+> cancel waits for a mac_stats_task() that is already running.
 > 
-> When the parent interrupt fires in that window, ar9331_sw_irq() reads
-> the switch interrupt status and then calls
-> irq_find_mapping(priv->irqdomain, 0), which reads the revmap_size field
-> of the already freed domain. With a KASAN kernel this reports a
-> slab-use-after-free: a 4-byte read of the kmalloc-512 irq_domain object
-> freed through irq_domain_remove().
+> Removing the device reaches this path through remove_one(), which
+> calls unregister_netdev() on each registered port and thereby
+> cxgb_close(), and then goes on to free the software state with
+> t1_free_sw_modules(), unmap adapter->regs with iounmap(), and release
+> the net devices with free_netdev(). A statistics task that was already
+> running when the last open port closed keeps dereferencing the freed
+> objects: KASAN reports a slab-use-after-free in the work, followed by
+> an oops from a page fault on the already unmapped adapter->regs in
+> __t1_tpi_read().
 > 
 > Found by a static analysis of remove() ordering in network drivers.
 > 
-> Reproducing this needed error injection and a widened window: with an
-> out-of-tree stub MDIO bus, dsa_register_switch() made to fail, and a
-> 3 s delay after the return from irq_domain_remove(), a KASAN kernel
-> under QEMU reports the use-after-free in 3 of 3 runs. With this patch
-> the same run no longer does. Not exercised on hardware with DSA
-> registered.
+> Confirmed in QEMU on a KASAN kernel with the unmodified driver bound
+> to an emulated PCI device. Reproducing it required a kprobe stalling
+> the statistics work in t1_tpi_read() for 10 seconds to widen the
+> window; the kernel and the driver sources were not modified.
 > 
->   BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x64/0x210
->   Read of size 4 at addr ffff888007e90108 by task irq/26-ar9331_s/83
+>   BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x31/0x40
+>   Read of size 1 at addr ffff888008a812d8 by task kworker/0:0/10
+>   Workqueue: events mac_stats_task [cxgb]
 >   Call Trace:
->    __irq_resolve_mapping+0x64/0x210
->    ar9331_sw_irq+0x137/0x180 [ar9331]
->    irq_thread_fn+0x45/0xb0
->    irq_thread+0x28f/0x4b0
->   ...
->   Allocated by task 82:
->    irq_domain_create_linear.constprop.0+0x9f/0xe0 [ar9331]
->    ar9331_sw_probe+0x16d/0x450 [ar9331]
->   Freed by task 82:
+>    t1_tpi_read+0x28/0x50 [cxgb]
+>    pm3393_update_statistics+0x12ec/0x13e0 [cxgb]
+>    mac_stats_task+0xd6/0x170 [cxgb]
+>    process_one_work+0x5a7/0xcf0
+> 	...
+>   Freed by task 114:
 >    kfree+0x324/0x510
->    ar9331_sw_probe+0x3ec/0x450 [ar9331]
->   The buggy address belongs to the object at ffff888007e90000
+>    device_release+0x75/0x100
+>    kobject_put+0xad/0x120
+>    remove_one+0x111/0x180 [cxgb]
+>    unbind_store+0xb1/0xc0
 > 
-> Create the IRQ domain before requesting the interrupt and store the
-> parent IRQ number in priv->irq. In ar9331_sw_remove(), unregister the
-> switch first, quiesce the MIB delayed work with
-> disable_delayed_work_sync() instead of cancel_delayed_work_sync() so
-> the work can no longer be re-armed, then devm_free_irq() the parent
-> interrupt, and remove the IRQ domain last. The err_remove_irq rollback
-> path frees the IRQ the same way before removing the domain. Apart from
-> that, only the teardown order changes.
+> Use cancel_delayed_work_sync() in cancel_mac_stats_update() so that
+> close waits for an in-flight statistics task before remove_one() frees
+> what the task touches. The only caller runs in process context in
+> cxgb_close(), so sleeping there is fine. No other behavior changes.
 > 
-> Fixes: ec6698c272de ("net: dsa: add support for Atheros AR9331 built-in switch")
+> Fixes: 8199d3a79c22 ("[PATCH] A new 10GB Ethernet Driver by Chelsio Communications")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU on x86_64 with a
-> KASAN-enabled debug kernel that does not build CONFIG_NET_DSA. The
-> ar9331 driver was compiled unchanged from the tree; an out-of-tree
-> stub MDIO bus driver registered an mdio_device so that
-> ar9331_sw_probe() ran, and dsa_register_switch() was made to return an
-> error there so the probe took the err_remove_irq rollback path. An
-> out-of-tree device-tree stub fired the parent interrupt line every
-> 5 ms, the MDIO stub reported a pending PHY interrupt on every status
-> read, and a debug module delayed the return from irq_domain_remove()
-> by 3 s to widen the window. Before the patch, this run hit the KASAN
-> slab-use-after-free below in 3 of 3 runs. After the patch, with the
-> ar9331 module as the only change, the same run showed no KASAN or
-> warning output; probe still failed at dsa_register_switch() as before
-> and teardown completed. Normal operation of the driver with a working
-> DSA registration was not exercised, because the test kernel does not
-> build CONFIG_NET_DSA. The patched driver builds, and checkpatch
-> --strict reports no issues on the patch. The kernel selftests were not
-> run.
+> Tested on Linux 7.4-rc6 (292ac9b693fa) in QEMU with a KASAN and
+> lockdep enabled kernel. The cxgb driver was built unmodified
+> out-of-tree from the in-tree sources. A usb-ehci PCI device serves as
+> the stand-in device and is bound to cxgb via driver_override. A stub
+> module supplies the probe-time environment the stand-in lacks (board
+> revision and VPD EEPROM reads) and installs kprobes: one clears the
+> 900-second statistics reschedule delay so the work actually runs
+> during the test, and one on t1_tpi_read() stalls each statistics
+> iteration mid-flight for 10 seconds to widen the removal window.
+> 
+> With the unpatched module, unbinding the device during an in-flight
+> statistics iteration reproduced the bug in 3 of 5 runs with the same
+> script and module; in the other 2 runs no crash signature appeared.
+> In the hits, KASAN reports a slab-use-after-free in mac_stats_task,
+> followed by an oops from a page fault on the unmapped adapter->regs
+> in __t1_tpi_read; the excerpt below is from one of those runs. In one
+> complete run with the patched module and the same test script, the
+> run finished with no KASAN, BUG or Oops signature:
+> cancel_delayed_work_sync() waits for the in-flight worker inside
+> close. Probe, bringing the interface up, statistics iterations and
+> unbind all proceed as before. No real Chelsio hardware was involved
+> and the kernel selftests were not run. The patch applies cleanly and
+> checkpatch.pl --strict reports no errors or warnings.
 > 
 > A reproducer is available privately on request.
 > 
-> [   17.149443] BUG: KASAN: slab-use-after-free in __irq_resolve_mapping+0x64/0x210
-> [   17.149454] Read of size 4 at addr ffff888007e90108 by task irq/26-ar9331_s/83
+> [   31.760716] BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x31/0x40
+> [   31.760726] Read of size 1 at addr ffff888008a812d8 by task kworker/0:0/10
+> [   31.760750] Workqueue: events mac_stats_task [cxgb]
+> [   31.760772] Call Trace:
+> [   31.760868]  t1_tpi_read+0x28/0x50 [cxgb]
+> [   31.760889]  pm3393_update_statistics+0x12ec/0x13e0 [cxgb]
+> [   31.760945]  mac_stats_task+0xd6/0x170 [cxgb]
+> [   31.760964]  process_one_work+0x5a7/0xcf0
 > 	...
-> [   17.149483] Call Trace:
-> [   17.149550]  __irq_resolve_mapping+0x64/0x210
-> [   17.149560]  ar9331_sw_irq+0x137/0x180 [ar9331]
-> [   17.149613]  irq_thread_fn+0x45/0xb0
-> [   17.149631]  irq_thread+0x28f/0x4b0
+> [   31.761218] Freed by task 114:
+> [   31.761238]  kfree+0x324/0x510
+> [   31.761243]  device_release+0x75/0x100
+> [   31.761249]  kobject_put+0xad/0x120
+> [   31.761254]  remove_one+0x111/0x180 [cxgb]
+> [   31.761279]  unbind_store+0xb1/0xc0
 > 	...
-> [   17.149768] Allocated by task 82:
-> [   17.149809]  irq_domain_create_linear.constprop.0+0x9f/0xe0 [ar9331]
-> [   17.149820]  ar9331_sw_probe+0x16d/0x450 [ar9331]
-> 	...
-> [   17.150058] Freed by task 82:
-> [   17.150087]  kfree+0x324/0x510
-> [   17.150093]  ar9331_sw_probe+0x3ec/0x450 [ar9331]
-> 	...
-> [   17.150317] The buggy address belongs to the object at ffff888007e90000
-> [   17.150317]  which belongs to the cache kmalloc-512 of size 512
-> [   17.150322] The buggy address is located 264 bytes inside of
-> [   17.150322]  freed 512-byte region [ffff888007e90000, ffff888007e90200)
+> [   31.761538] BUG: unable to handle page fault for address: ffffc900000b1280
+> [   31.948288] #PF: supervisor write access in kernel mode
+> [   31.953015] Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+> [   31.963147] RIP: 0010:__t1_tpi_read+0x20/0xd0 [cxgb]
 > ---
->  drivers/net/dsa/qca/ar9331.c | 28 ++++++++++++++++++----------
->  1 file changed, 18 insertions(+), 10 deletions(-)
+>  drivers/net/ethernet/chelsio/cxgb/cxgb2.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
