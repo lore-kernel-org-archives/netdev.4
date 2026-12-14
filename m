@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220981;
-	b=Z+c993pOu8u+uHGwiPktRP8ScLYZlFsdPd8W8CfYPwY/Ybm7fQlODc0Y9eqLa52Fa/X1
-	 Sl0RpDCaC7cxcwGgCmCbE5SIshG/Ql8+QqvUWE/iubHz365FYmZZX0XU28uVfNKhiCgG1
-	 tE3+e+IGh7ShP9za3/1rqunmH2DTTrCaQe9qq7dCwk4o1yXL5ZStJuD2MdfSl0SV4TcnI
-	 Sa+oDddhipBKwmZ7sVKaMqaIHNS9yW36qJK8/mV9E66kJmgANQnrd3W0SOqwQXmiDH+WW
-	 +ootA1bAvjZnUMyp9V2KnAJ6TNXL+nSfnpkf4dGsbeI+lG+Bp4h54p2UdaBjxVNIaCA==
+	t=1797221099;
+	b=HwFwruGEQYYBiRKscUEgxL0YpYezCVh9gYWv+U9rbiQGzsYE1KwWJAm68iea4Ck8GZBa
+	 OdgxXDsdCmOF+tj9ACm7kvB/5y77Lo2u3IZ8J9+098NJTTCM+oSOLhDusVvhWIlGAipN0
+	 098XR5kn3jdQD1NTf8pA3V1xQBn+JsAYW/rv8vb71qhW5CGJGupr0ynD+dFrAx/4v8hl8
+	 iyZnLWTtGBJdaTpu+opfGPYmPPwfhMJIFrYmHKnvWG9mk6SmVnCITOe+5N6tfMYS0nqbM
+	 CSv6+WTjkHuXYoILtmodaOpZxZ77gqlfbQLa9x9OSItebjV4KilbQ7D8XrNpXmiIC9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220981;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:CC:Subject:To:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=dByYJ8F1zPbSMorJyOtZzYCmFmMqOBHH1jx0tdXXx54=;
-	b=xJ9si3GL9CGGu+sxmIcmVEr1GCA7412GIKtfawR0eHLw+lNS48WzsDdP334NdKfyQ9ed
-	 Jctgj+L0mjcwg7lzB0AkQF+dtrx06JNjVB+CUsE8jDBzk5VJBjFHDtssAIYXqUeE8yKCo
-	 i4pivQUn9Xo2n7G7KHBfiow62HSNrryyDb+QPl8T5DwsuiEzVf4cDZ5b9dVLrAF649ExM
-	 IHTP9xduilfh3JdsF2xl/fvy4mUOzWJEh0551YND8IHwrJ4T1wEmlXS8bpCHuc+jTzCYw
-	 2Xq/9XXw6WGc1qOwD0OTgSZp/ll7jiQrMDN2IucZZYUPbJlCDZNbeQ7HvsRidmaEsVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221099;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BC9tfXvgjAIUZZgzSs+vPjZ0cKxlDtz1iPL6TsofuD4=;
+	b=EJpAs10MuGtlqcCmiBmcdiyQTmzLDHqAwBTkI09NfksIT59jaz0ipt6G75bQkn2GWkLo
+	 elZniQYh1S/Gi5d9Q5EpYfFzzmkYZ4GD8Fe3kGK3MnDxsNS/g8b9YmNmmEwacEjkUw01f
+	 NUzifs+qzu2aAVv9uw3rrpBcZgeVajBuOjiM+n/0fyXez+v/tLzVXXGPpZy88W40tRg8N
+	 Wh5tKkv3u8SNNEuNn6PcDmkFwoSf62QOIzFfV7qJ69NNFxF5rt9XdRaoFCtVCZ6IpG5DS
+	 ErDFhXLDuXNwfOuvqeUerrx3QPaqqpZh+w8Ddqik0l36SX1f/zTlGuUk0sjOdkuOKSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QXL3ETvr;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWuiwvY7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F5D606A31D;
-	Mon, 14 Dec 2026 04:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F5D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D164606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 04:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=QXL3ETvr
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=dByYJ8F1zPbSMorJyOtZzYCmFmMqOBHH1jx0tdXXx54=;
-	b=QXL3ETvrZZZhSeLG24Bbu+O4lmYkpsbbMzKXHM3F2h2kOg1rEoS4zYoiN67PuhwinHXMaSyOD
-	yriGeV8EOD8WBUXSI8G9SkcjbpY4I5Y2fu6xb7324Pm5Uj4FyIEgd8BmhGzwok9as/KWXdBrGYK
-	q/Cma7YRkSyON9rCkjZ5XXc=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jnmgy0XD3zLlTP;
-	Mon, 14 Dec 2026 12:01:18 +0800 (CST)
-Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id 875CA40563;
-	Mon, 14 Dec 2026 12:02:55 +0800 (CST)
-Received: from [10.67.121.233] (10.67.121.233) by
- kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 12:02:54 +0800
-Message-ID: <60fff1cd-1cbe-4b1b-8a76-a8f6703c6eaf@huawei.com>
-Date: Mon, 14 Dec 2026 12:02:53 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWuiwvY7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8D71F00936;
+	Mon, 14 Dec 2026 04:04:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797221099;
+	bh=BC9tfXvgjAIUZZgzSs+vPjZ0cKxlDtz1iPL6TsofuD4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JWuiwvY7Rif+RHmH7wp9A8TQSn+FpzfJQ1T6kFBkRn7S/twiNckSn6SY65hriBXEB
+	 cJWLSzmlVMB9Ln3xAUpXlttphdNqkTDayjyXdpsWZ57z18cNmGOPc+UOLzY7qnKQke
+	 OYjYumk+vQU9r/3JM09BEUnXM1HedtO535rzLBV5qn56smfKWLr6gMySSB4ThDL8Wb
+	 fxTU7Zv4HNFWWW1UKzuaZaCWNyHt1G7702B6oB+Vley8SdzzPVsiaKihEhh17khGpg
+	 hwayBDIOlxYZgBfDog4Qw6TIJl6bhQlbFSzt88vt50DxuAjC/6YusMi6NaJNQUNJfa
+	 akbTCR30Ci3Ng==
+Subject: Re: [PATCH net v2] net/sched: taprio: check the usable txtime window
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com,
+ jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ vedang.patel@intel.com
+Date: Mon, 14 Dec 2026 04:04:58 +0000
+Message-ID: <179722109831.3136.2747485702843712928@kernel.org>
+In-Reply-To: <20261210-sched-taprio-v2c-v2-1-7042eb1abe72@certik.com>
+References: <20261210-sched-taprio-v2c-v2-1-7042eb1abe72@certik.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,145 +63,221 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-CC: <shaojijie@huawei.com>, <linux-kernel@vger.kernel.org>, Shuaisong Yang
-	<yangshuaisong@h-partners.com>, Kees Cook <kees+treewide@kernel.org>, Hao
- Chen <chenhao418@huawei.com>, Huazhong Tan <tanhuazhong@huawei.com>, Yunsheng
- Lin <linyunsheng@huawei.com>, Peng Li <lipeng321@huawei.com>
-Subject: Re: [PATCH net] net: hns3: shut down timer and work in
- hclge_state_uninit
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Jian Shen <shenjian15@huawei.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, <netdev@vger.kernel.org>
-References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
-From: Jijie Shao <shaojijie@huawei.com>
-In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo500018.china.huawei.com (7.202.195.199)
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-on 2026/12/10 16:02, Yuanfu Xie wrote:
-> hclge_uninit_ae_dev() calls hclge_state_uninit(), which sets
-> HCLGE_STATE_REMOVING and then drains hdev->reset_timer and
-> hdev->service_task with timer_delete_sync() and
-> cancel_delayed_work_sync().  The misc vector interrupt is only disabled
-> later in hclge_uninit_ae_dev(), so an in-flight hclge_misc_irq_handle()
-> can still run while this is going on.  On the HCLGE_VECTOR0_EVENT_RST
-> path it calls hclge_reset_task_schedule(), which passes its unlocked
-> !test_bit(HCLGE_STATE_REMOVING) check and then re-queues the work with
-> mod_delayed_work(hclge_wq, &hdev->service_task, 0).  Nothing stops that
-> rearm once cancel_delayed_work_sync() has already returned, so the
-> cancelled work is queued again.
->
-> The requeued hclge_service_task then runs while hclge_uninit_ae_dev() is
-> unmapping the device registers and destroying hdev->vport_lock, or after
-> hdev has been freed, and faults in hclge_get_reset_level():
->
->    BUG: kernel NULL pointer dereference, address: 0000000000000070
->    Workqueue: hclge hclge_service_task [hclge]
->    Call Trace:
->      hclge_reset_service_task+0xff/0x760 [hclge]
->      hclge_service_task+0x5d/0xb70 [hclge]
->      process_one_work+0x5a7/0xcf0
->
-> Found by a static analysis of remove() ordering in network drivers.
-> Reproduced in QEMU on a stand-in PCI device with stub modules that fake
-> the device register page and firmware responses, pausing
-> hclge_reset_task_schedule() in a kprobe to widen the window.
->
-> Fix this by using the shutdown variants in hclge_state_uninit():
-> timer_shutdown_sync() for hdev->reset_timer and
-> disable_delayed_work_sync() for hdev->service_task.  Both mark the
-> object so that any later attempt to start the timer or re-queue the work
-> is ignored, which closes the window without reordering the interrupt
-> shutdown.  hdev->reset_timer has a second unguarded rearm path that gets
-> the same treatment: hclge_reset_event(), wired up as .reset_event,
-> re-arms it with mod_timer() and no HCLGE_STATE_REMOVING check.
-> hclge_state_uninit() has a single caller (hclge_uninit_ae_dev), so the
-> change covers all remove paths; probe failure paths do not go through
-> it.  The VF driver has the same pattern, with
-> hclgevf_state_uninit() still using cancel_delayed_work_sync(); this
-> patch does not change the VF driver.
->
-> Fixes: 7be1b9f3e99f ("net: hns3: make hclge_service use delayed workqueue")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
+- [Medium] The new remainder normalisation in get_cycle_time_elapsed()
+  (net/sched/sch_taprio.c:238-239) changes SO_TXTIME validation in every…
+- [Medium] In txtime-assist mode, when a future admin schedule is pending
+  (installed via rcu_replace_pointer(q->admin_sched, new_admin) in…
+- [Medium] net/sched: taprio: get_packet_txtime() retries expired oper
+  past admin base
 
-For VF, you can send another patch to make the changes, or I can send a patch from my side.
+--
 
-Reviewed-by: Jijie Shao <shaojijie@huawei.com>
-Tested-by: Jijie Shao <shaojijie@huawei.com>
+net/sched: taprio: check the usable txtime window
 
+In txtime-assist mode, find_entry_to_transmit() now compares the packet
+duration against the cycle-clipped window instead of entry->interval. It
+also stops the search at the cycle boundary and takes one packet duration
+from the caller. The patch normalises the cycle remainder in
+get_cycle_time_elapsed() and clamps the admin search to admin->base_time.
 
-> ---
-> Environment: Linux 7.4-rc6 (292ac9b693fa) in QEMU with a debug kernel
-> config (KASAN, lockdep, CONFIG_DEBUG_OBJECTS).  hnae3, hclge_common,
-> hclge and hns3 were built unchanged as modules from that tree.  No hns3
-> hardware is present, so the PCI device is a virtio-net-pci stand-in
-> bound to hns3 through driver_override.  Three stub modules provide the
-> rest: one fakes the pci_match_id result for the stand-in, the device
-> register page, firmware command responses and the interrupt status bits
-> so hclge_init_ae_dev() completes; one kprobes
-> hclge_reset_task_schedule() and pauses there (2.5 s or 5 s) to widen
-> the race window; one invokes hclge_misc_irq_handle() directly in
-> process context.
->
-> Before: with the unmodified hclge.ko, the failure appeared in 4 of 6
-> runs with the pause in hclge_reset_task_schedule() (2.5 s or 5 s):
-> ODEBUG warnings on the service_task objects, the workqueue warning in
-> __queue_delayed_work(), and the NULL pointer dereference in
-> hclge_get_reset_level() from hclge_service_task (excerpt below, from a
-> 5-second run).
->
-> After: with only hclge.ko rebuilt with this change and the same
-> procedure otherwise, hclge_service_task no longer ran; the ODEBUG
-> deactivate warning, the workqueue warning and the oops disappeared.
-> Two reports remain in that run and belong to the stubbed timing: a
-> caller-side KASAN use-after-free in hclge_reset_task_schedule() and one
-> ODEBUG assert_init warning, because the artificial 5-second pause
-> pushes the rearm call past the hdev free, where it writes freed memory;
-> under real interrupt timing the misc vector is disabled before hdev is
-> freed.  Driver probe and unbind completed normally in the patched run.
->
-> The patched module builds and loads; checkpatch.pl --strict is clean.
-> The fix was not tested against kernel selftests.
->
-> A reproducer is available privately on request.
->
-> 	...
-> [   17.755136] ODEBUG: assert_init not available (active state 0) object: 00000000637475e2 object type: timer_list hint: hclge_service_task+0x0/0xb70 [hclge]
-> [   17.808787] WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: insmod/111
-> [   17.862062] ODEBUG: deactivate not available (active state 0) object: 00000000bdcfd6e2 object type: work_struct hint: hclge_service_task+0x0/0xb70 [hclge]
-> 	...
-> [   17.880204] BUG: kernel NULL pointer dereference, address: 0000000000000070
-> [   17.883676] Workqueue: hclge hclge_service_task [hclge]
-> [   17.889122] Call Trace:
-> [   17.889272]  <TASK>
-> [   17.889404]  hclge_reset_service_task+0xff/0x760 [hclge]
-> [   17.890025]  hclge_service_task+0x5d/0xb70 [hclge]
-> [   17.890329]  process_one_work+0x5a7/0xcf0
-> ---
->   drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> index 67327ae6cd3c..64ed14297f05 100644
-> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> @@ -9220,9 +9220,9 @@ static void hclge_state_uninit(struct hclge_dev *hdev)
->   	set_bit(HCLGE_STATE_REMOVING, &hdev->state);
->   
->   	if (hdev->reset_timer.function)
-> -		timer_delete_sync(&hdev->reset_timer);
-> +		timer_shutdown_sync(&hdev->reset_timer);
->   	if (hdev->service_task.work.func)
-> -		cancel_delayed_work_sync(&hdev->service_task);
-> +		disable_delayed_work_sync(&hdev->service_task);
->   }
->   
->   static void hclge_reset_prepare_general(struct hnae3_ae_dev *ae_dev,
+> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+> index 4f69ef3d847a6..50edeaa3c0391 100644
+> --- a/net/sched/sch_taprio.c
+> +++ b/net/sched/sch_taprio.c
+> @@ -228,13 +228,15 @@ static void switch_schedules(struct taprio_sched *q,
+>  }
+>  
+>  /* Get how much time has been already elapsed in the current cycle. */
+> -static s32 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
+> +static s64 get_cycle_time_elapsed(struct sched_gate_list *sched, ktime_t time)
+>  {
+>  	ktime_t time_since_sched_start;
+> -	s32 time_elapsed;
+> +	s64 time_elapsed;
+>  
+>  	time_since_sched_start = ktime_sub(time, sched->base_time);
+> -	div_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
+> +	div64_s64_rem(time_since_sched_start, sched->cycle_time, &time_elapsed);
+> +	if (time_elapsed < 0)
+> +		time_elapsed += sched->cycle_time;
+
+[Severity: Medium]
+
+Does this normalisation also change SO_TXTIME validation outside
+txtime-assist mode?
+
+taprio_enqueue_one() calls is_valid_interval() for any full socket with
+SOCK_TXTIME, whatever the taprio flags are:
+
+	if (skb->sk && sk_fullsock(skb->sk) && sock_flag(skb->sk, SOCK_TXTIME)) {
+		if (!is_valid_interval(skb, sch))
+			return qdisc_drop(skb, sch, to_free);
+
+is_valid_interval() then passes the raw skb->tstamp to
+find_entry_to_transmit(). It never clamps it to sched->base_time.
+
+Before the patch, if tstamp < oper->base_time, div_s64_rem() truncated
+toward zero, so the remainder was in (-cycle, 0]. That made curr_intv_end
+= tstamp - r >= tstamp. Every walked interval started at or after tstamp,
+and the ktime_before(curr_intv_start, time) test in the validate branch
+never matched. Those packets were always dropped.
+
+After the patch the remainder is in [0, cycle). The walk now covers a
+cycle before base_time that the schedule never runs. The packet is
+accepted whenever (tstamp - base) mod cycle falls in an open gate window
+for its TC.
+
+This covers an SO_TXTIME socket that sends without SCM_TXTIME.
+sockcm_init() leaves transmit_time = 0, so skb->tstamp == 0. It also
+covers SO_TXTIME sockets that use a different clock from the qdisc.
+
+In get_packet_txtime() the search time is already >= sched->base_time.
+The oper schedule returns early, and the admin schedule gets the new
+max_t() clamp. That leaves is_valid_interval() as the only caller that
+reaches the new negative-remainder branch.
+
+Was this change intended? The old rule (always drop) and the new one
+(phase of a cycle that never runs) both differ from the "Until the
+schedule starts, all the queues are open" rule in get_packet_txtime() and
+taprio_dequeue().
+
+If it is intended, could the commit message say that it affects SO_TXTIME
+validation in every non-offloaded mode, not only txtime-assist?
+
+>  
+>  	return time_elapsed;
+>  }
+
+[ ... ]
+
+> @@ -364,11 +361,11 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+>  		curr_intv_end = get_interval_end_time(sched, admin, entry,
+>  						      curr_intv_start);
+>  
+> -		if (ktime_after(curr_intv_start, cycle_end))
+> +		if (!ktime_before(curr_intv_start, cycle_end))
+>  			break;
+>  
+>  		if (!(entry->gate_mask & BIT(tc)) ||
+> -		    packet_transmit_time > entry->interval)
+> +		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
+>  			continue;
+
+[Severity: Medium]
+Can the retry loop in get_packet_txtime() now drop a packet that the
+oper schedule could only fit by using cycle_time_extension?
+
+When the first pass places the packet on oper before admin->base_time
+but transmit_end_time runs past interval_end, the loop sets
+minimum_time to transmit_end_time and searches oper again. Nothing
+checks whether minimum_time has already reached admin->base_time.
+
+Before the patch this was harmless. An oper entry whose
+entry->interval was big enough was still returned. Its txtime was
+then >= minimum_time >= admin->base_time, and the loop switched to
+admin.
+
+With the window check, the oper cycle that follows admin->base_time
+is no longer extended. get_interval_end_time() only extends an
+interval to admin->base_time when the base lies after cycle_end, so
+the usable window drops back to the plain cycle clip.
+
+If the packet only fit thanks to the extension, every oper entry is
+skipped and find_entry_to_transmit() returns NULL. The packet then
+goes down the txtime = 0 drop path before the switch to admin is
+reached.
+
+For example, take this oper schedule:
+
+  - base_time 0, cycle_time 10000ns
+  - cycle_time_extension 5000ns
+  - E0: 8000ns, no gates open
+  - E1: 8000ns, opens TC0
+
+Admin has base_time 14000ns and a single 10000ns entry opening TC0.
+E1 is clipped to 2000ns in the first cycle but extended to [8000,
+14000). At 1Gbps a 500-byte packet needs 4000ns.
+
+A first packet at minimum_time 8001 fits and moves E1->next_txtime
+to 12001. A second packet at 8002 gets txtime 12001 and would end at
+16001, which is past interval_end. The loop retries with minimum_time
+16001.
+
+In the unextended oper cycle [10000, 20000), E1 only has [18000,
+20000), which is 2000ns. The search returns NULL and the packet is
+dropped. Before the patch, E1 was returned with txtime 18000, the
+loop switched to admin, and the packet was sent on admin.
+
+This needs cycle_time_extension to be configured, and a packet that
+fits the extended window but not the clipped one. It is a spurious
+drop rather than a lockup, but it is a regression for schedule
+changes that rely on the extension.
+
+Would it be better to move sched to admin at the top of the loop,
+before calling find_entry_to_transmit(), whenever admin != sched and
+minimum_time is no longer before admin->base_time? That seems related
+to the missing admin fallback when the oper search returns NULL, so
+perhaps one change could cover both.
+
+[Severity: Medium]
+
+Can this drop packets during an oper-to-admin transition that used to be
+scheduled into the pending admin schedule?
+
+If entry->interval is long enough for the packet but the clipped window
+is not, the entry is now skipped. When those entries were the only
+candidates for the TC, find_entry_to_transmit() returns NULL. Then
+get_packet_txtime() takes the drop path:
+
+		if (!entry) {
+			txtime = 0;
+			goto done;
+		}
+
+The admin schedule is only checked after an oper entry has been found:
+
+		if (admin && admin != sched &&
+		    !ktime_before(txtime, admin->base_time)) {
+			sched = admin;
+			minimum_time = max_t(ktime_t, minimum_time, admin->base_time);
+
+So when the oper search returns NULL, there is no fallback to a pending
+admin schedule installed by taprio_change().
+
+For example, take an oper schedule with an explicit cycle_time of 1000us.
+parse_taprio_schedule() allows a value below the sum of the intervals. E0
+opens TC0 for 500us and E1 opens TC1 for 600us, so E1's window is clipped
+to 500us. A TC1 packet needs 550us, and a future admin base_time is close.
+
+Before the patch, E1 was selected. The loop moved forward one cycle per
+iteration until txtime >= admin->base_time, then switched to admin and
+scheduled the packet there. After the patch, the packet is dropped
+straight away.
+
+The commit message says "A packet that fits no active entry takes the
+existing drop path". During a transition, though, these packets never
+reach the new admin clamp.
+
+The missing admin fallback already existed for packets larger than every
+oper entry->interval. This patch extends it to packets that were
+previously deferred, and they are now dropped.
+
+Should a NULL result from the oper search fall back to searching admin
+when an admin schedule is pending?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-sched-taprio-v2c-v2-1-7042eb1abe72%40certik.com
