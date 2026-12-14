@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268139;
-	b=OCcP9jqoeTu8tRp2dLSDHyv/VwQtX/CkHOZsAX4xrfqAYJizsKUa2M/qOjb9abCFsacT
-	 OMCZh8Fk3QN/c7MtDn9Fo1WxJ00Lo2XwLIQ78wUn0suD07vI5vFt2723DSVJ39pnE/l/U
-	 hjVIPxu9WfhC4JfRHN10KQZ09Md4rwcISesqSjnett23zxVTaCG4zHjAY+kxNOn0iwLC8
-	 4ey+G20+f9MHwe7PwH8uB1gaObS+2OxP1bEqJet1M7nsnkahK75KlQVu4/+hVTec+mWjL
-	 7/bbZ2C+vKUZ1u8xw+vmxprY+yH4IJdD5uknaV5CAVf63XoU218JJDEViS59+qQSSrA==
+	t=1797268140;
+	b=HQtXo4Q9u4GDyKifcxO4IjBoDY+t1GqvFR8hHjQ8k0pV69T6Vw5/h3KjxYr3dLCs8Ccc
+	 onhNPB3SjdOpSgFlDvkkXN5PvECPJmy9geDVnOU+pmIrMN807xVxFrDVFA+XU+jK/tHeT
+	 wknVXVTFdBcsXqIJYUaKnsVeuuiOr9PvgRSuiYIjuFWQh/IYBnNX6AGFqPeQ9v3HD+aum
+	 BS3/d9tCMR5qYRF73t65LMWtuyeSnUaS4lQd6XQ+EdcH9R0EhevpCfJOzJ2eHidXF3dqP
+	 r8RzKhIYZ2C+IIGjXlSHybStmsX7ytzD/uiD0FClGG34H7Ha0m2YAsJnz1b+IWmp2Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268140;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/4E0pnoTGHY0LTut9bhxxV7MYuW6sRBvpc2AJQ1leYQ=;
-	b=2IAF1u+UXZBfHrPWWFZvW409gBUA5SqL+hrUKEnN/lO0HJy9QtPmVxjkeErpUMkgIYki
-	 RK7S5GjNq1eXtRoHBKg8Leiua0F8GSDIepcLRTA8Rbsjnrqx7bpViZos54tOSSe/TN//W
-	 A3T5L88u3dY3XGaGR6WB8iyUd/y80cVLZ/0nn4c7ppi4Zhzj2nYGkxUr/D/Gl0mqQtfgF
-	 /uo73ZVipRoBiBG6GoaYbOOWmrCttKEmS6yV1HLzCgKjrzOUxE0x+rdK7RRgd8wsEyUx6
-	 3uVe1/QzLiZ2TIr4wbyI57RfOHmrGeNEd3b3ltX5LzK8zuYOAbMdHoirdk/A39SmHMg==
+	bh=xD0qnm6/imzudNSWy20q82BE1rrdsUm6CnUVU1CGKYc=;
+	b=aqPTeBg0e6OWbHujPteYjHFemC2JE4Qq8mdSRJ1Y3fhgiHmIb/zqXfZtzsjIYf1zb/f/
+	 sfo8xirB7S7i+ZClSDL4/zZGkGPmcJza2SPC+2Y+7i+MtBz0NKV19goPcQzGNa5EVjV19
+	 2JhOXZiFNApg3cZVKPZbX3HORBXeejfhsrC/5hhWQCLU8gYMrKTgk6hdIEIobj5m5dDhB
+	 ojdcdZbjT9nMG+dqkwadY321OK4z+5mRfBBEV/k/4EyVToY3NosIqgf98A+87fwIdHFjl
+	 lx3lDXUqJbCKPU+MhHGvrmqh80YGNJjkrhIHzB6HfzvCddwNK7tYHYGqimSLzuL7FWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKss6G5a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOGpqi8+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E27606A32E
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 17:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44C5606A327
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 17:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKss6G5a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3FE1F01568;
-	Mon, 14 Dec 2026 17:08:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOGpqi8+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1201F00936;
+	Mon, 14 Dec 2026 17:08:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797268139;
-	bh=/4E0pnoTGHY0LTut9bhxxV7MYuW6sRBvpc2AJQ1leYQ=;
+	s=k20260515; t=1797268140;
+	bh=xD0qnm6/imzudNSWy20q82BE1rrdsUm6CnUVU1CGKYc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MKss6G5adjUfxDTWa+G4cL8LyRlLZTtb1X+sS8x44h2t4B/qdZcl+ezXkggbus+YF
-	 ZwYWdMmhZq8JgRi+PeBo9cIG86438DeQe0PbUyKM2hXiO3NcMmk3Dl9IpiUmWIR1Xl
-	 idmkXPgyPgm5ktpbURf+X4Pwc1g1DRz/vbxR0Ifzqcr0mtWEZLSWX8ezVoMuFzqctB
-	 J4Va9H30oqcvzwugHmHz48DxR1LbNLRGi3E3EYDGgi7YACAfF6LffXbcO8ekpZeEQv
-	 ibEpp6LRfJ8hHNzWY7JiIPzNLQcm8i3lI9KOpymOhuTN2drxRo/YMwuKR6Whn86Pk5
-	 /U2E43jy8GKeA==
-Subject: Re: [PATCH net v9 4/8] ptp: ocp: preserve auxiliary SMA routes on
- DPLL changes
+	b=oOGpqi8+4crCtCVPrpuI0MsCkNHxHzI/2md+VjGVuQuF/qg4soeaLJkaSltSpPeF5
+	 9Nd8tSNSE7mbbBDkC7rmi1ZZX1i8wmZHym2zCttVkgzAP7uhXXmvTQawnHi4mJ+3RY
+	 XeWBJpmoD7wDzQoilu2y9V7MdhAzr3eiASLLJuVV/jvQ4AwlKAaqj1VrhdXoGmVlOr
+	 aJZHJRS3AxVmG3HOaDjaQzFTDkvJH2Gfia3YEyCdmr/JKb+LZOB+002QOzyQGAhefA
+	 QPF6tGoxj9/zNlI76BUTDuwHaKsfBozpLwKQ2TH+aYyAb1Q6euyqljgAerygw/ChEb
+	 vkSWlw49tyl8A==
+Subject: Re: [PATCH net v9 5/8] ptp: ocp: recover SMA direction from both
+ enable bits on bind
 From: netdev-bot+sashiko@kernel.org
 To: ahmadexp@gmail.com
 Cc: netdev@vger.kernel.org, richardcochran@gmail.com,
  vadim.fedorenko@linux.dev, andrew+netdev@lunn.ch, horms@kernel.org,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  jiri@resnulli.us, arkadiusz.kubalewski@intel.com, milena.olech@intel.com
-Date: Mon, 14 Dec 2026 17:08:58 +0000
-Message-ID: <179726813809.3136.12431593508751972760@kernel.org>
-In-Reply-To: <20261210170758.5783-5-ahmadexp@gmail.com>
-References: <20261210170758.5783-5-ahmadexp@gmail.com>
+Date: Mon, 14 Dec 2026 17:08:59 +0000
+Message-ID: <179726813932.3136.14773108924633701510@kernel.org>
+In-Reply-To: <20261210170758.5783-6-ahmadexp@gmail.com>
+References: <20261210170758.5783-6-ahmadexp@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,110 +76,94 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This commit's subject promises to "preserve auxiliary SMA
-  routes on DPLL changes", but only ptp_ocp_dpll_frequency_set() learned…
+- [Medium] In drivers/ptp/ptp_ocp.c, the new decode in
+  ptp_ocp_sma_fb_init() still loses the 'IN: None' state for SMA1/SMA2…
 
 --
 
-ptp: ocp: preserve auxiliary SMA routes on DPLL changes
+ptp: ocp: recover SMA direction from both enable bits on bind
 
-With this change, a DPLL frequency set on an SMA input keeps the
-timestamp and frequency-counter routes that were set through sysfs, and
-replaces only the source that carries a frequency. If an auxiliary
-route is active, a request for zero-encoded 10 MHz is rejected with
-EBUSY.
+This commit changes ptp_ocp_sma_fb_init() so that, on bind, the SMA
+direction and disabled state are read from both the input and output
+enable bits. If both bits are clear, the connector is reported as
+disabled (IN: None). If both bits are set, the existing per-connector
+default direction is kept.
 
-Link: https://patchwork.kernel.org/comment/27456768/
+Link: https://lore.kernel.org/r/179579808276.3135.5382400825629748441@kernel.org
 
 > diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-> index 14e4aca87954f..0fcfbb5864179 100644
+> index 0fcfbb5864179..12b0bd35a19eb 100644
 > --- a/drivers/ptp/ptp_ocp.c
 > +++ b/drivers/ptp/ptp_ocp.c
+> @@ -2926,13 +2926,22 @@ ptp_ocp_sma_fb_init(struct ptp_ocp *bp)
 
 [ ... ]
 
-> @@ -5916,10 +5917,28 @@ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
->  	for (i = 0; tbl[i].name; i++) {
->  		if (tbl[i].frequency != frequency)
->  			continue;
-> -		if (!tbl[i].value && sma->mode == SMA_MODE_IN &&
-> -		    !ptp_ocp_sma_has_default_input(tbl, sma_nr + 1))
-> -			continue;
-> -		err = ptp_ocp_sma_store_val(bp, tbl[i].value, sma->mode,
+> +		for (i = 0; i < OCP_SMA_NUM; i++) {
+> +			u32 mask = SMA_ENABLE << (16 * (i & 1));
+> +			bool input = inputs[i / 2] & mask;
+> +			bool output = outputs[i / 2] & mask;
 > +
-> +		if (sma->mode == SMA_MODE_IN) {
-> +			if (!tbl[i].value &&
-> +			    !ptp_ocp_sma_has_default_input(tbl, sma_nr + 1))
-> +				continue;
-> +
-> +			if (!sma->disabled) {
-> +				val = bp->sma_op->get(bp, sma_nr + 1);
-> +				val &= SMA_SELECT_MASK;
-> +				for (j = 0; tbl[j].name; j++)
-> +					if (!tbl[j].frequency)
-> +						aux |= val & tbl[j].value;
-> +			}
-> +
-> +			/* Zero-encoded 10 MHz cannot share the selector. */
-> +			if (!tbl[i].value && aux) {
-> +				err = -EBUSY;
-> +				goto unlock;
-> +			}
+> +			bp->sma[i].disabled = !input && !output;
+> +			/* If both are active, retain the default. */
+> +			if (!output)
+> +				bp->sma[i].mode = SMA_MODE_IN;
+> +			else if (!input)
+> +				bp->sma[i].mode = SMA_MODE_OUT;
 > +		}
-> +
-> +		err = ptp_ocp_sma_store_val(bp, tbl[i].value | aux, sma->mode,
->  					    sma_nr + 1);
 
 [Severity: Medium]
-Should ptp_ocp_dpll_direction_set() keep the auxiliary routes as well?
-It is the other op in the same dpll_pins_ops table that writes this
-selector. It still writes a zero selector on every request, including
-one that asks for the direction the pin already has:
+Can SMA1/SMA2 still lose the IN: None state across a rebind when both
+enable bits are set at bind time?
 
-drivers/ptp/ptp_ocp.c:ptp_ocp_dpll_direction_set() {
-    ...
-	mode = direction == DPLL_PIN_DIRECTION_INPUT ?
-			    SMA_MODE_IN : SMA_MODE_OUT;
-	err = ptp_ocp_sma_store_val(bp, 0, mode, sma_nr + 1);
-    ...
-}
+In that case this loop keeps the default mode, which is SMA_MODE_IN for
+SMA1/SMA2. The stale output enable in sma_map2->gpio2 (bit 15 for SMA1,
+bit 31 for SMA2) is left set, since probe does not rewrite the mux.
 
-When the pin is already an input, ptp_ocp_sma_store_val() skips the
-mode switch, adds SMA_ENABLE and calls
-ptp_ocp_sma_set_inputs(bp, sma_nr, SMA_ENABLE). That replaces the whole
-input selector. The TS1-4 and FREQ1-4 routes set through sysfs are
-lost, along with the frequency source.
+A later IN: None write does not clear that bit either. In
+ptp_ocp_sma_store_val(), the opposite-direction register is cleared
+only when the direction changes:
 
-SMA1 then falls back to 10 MHz. SMA2-4 have no zero-encoded default,
-because ptp_ocp_sma_has_default_input() is true only for sma_nr == 1.
-Those pins end up with no source at all.
+	if (mode != sma->mode) {
+		if (mode == SMA_MODE_IN)
+			ptp_ocp_sma_set_output(bp, sma_nr, 0);
+		else
+			ptp_ocp_sma_set_inputs(bp, sma_nr, 0);
+		sma->mode = mode;
+	}
+	...
+	if (sma->disabled)
+		val = 0;
 
-The DPLL core doesn't filter same-direction requests. This is the call
-chain:
+	if (mode == SMA_MODE_IN)
+		val = ptp_ocp_sma_set_inputs(bp, sma_nr, val);
 
-dpll_pin_set_from_nlattr()
-  dpll_pin_parent_device_set()
-    dpll_pin_direction_set()
-      ptp_ocp_dpll_direction_set()
-        ptp_ocp_sma_store_val(bp, 0, SMA_MODE_IN, n)
-          ptp_ocp_sma_set_inputs(bp, n, SMA_ENABLE)
+Because the mode stays IN, only the input register gets zeroed. The
+register pair ends up as input=0, output=1.
 
-dpll_pin_direction_set() only checks
-DPLL_PIN_CAPABILITIES_DIRECTION_CAN_CHANGE. That capability is set for
-configurable pins on FB and ADVA boards. It then calls
-ops->direction_set without comparing against the current direction.
+On the next bind, this loop sees input=false and output=true. It then
+sets disabled = false and mode = SMA_MODE_OUT. So the connector the user
+disabled comes back as an enabled output. Isn't that the symptom the
+commit message describes fixing?
 
-dpll_pin_set_from_nlattr() handles attributes in message order. In a
-single PIN_SET, DPLL_A_PIN_FREQUENCY can be followed by a parent-device
-nest with direction=input. Wouldn't the direction handler then undo the
-route preservation that ptp_ocp_dpll_frequency_set() just did?
+Until the user changes direction, the both-set state also means sysfs
+and DPLL report a single direction while the FPGA has both the input
+and output routes enabled.
 
-The subject says routes are preserved "on DPLL changes". However,
-direction_set is still a DPLL request path that drops the sysfs-set
-routes.
+SMA3/SMA4 avoid the rebind loss. Their default is OUT, so IN: None goes
+through the mode-change branch and zeroes the output register.
 
->  		break;
->  	}
+Nothing in the driver's own store path creates the both-set state. It
+would have to come from FPGA reset defaults or from another agent. This
+patch does handle that state explicitly, though.
+
+Would it make sense to normalise the mux in ptp_ocp_sma_fb_init() when
+both bits are set? Another option is to clear the opposite-direction
+enable in ptp_ocp_sma_store_val() when disabling.
+
+The remaining patches in the series don't touch ptp_ocp_sma_fb_init()
+or ptp_ocp_sma_store_val(). They only change the DCF/ART frequency
+tables and the ART freq_supported.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210170758.5783-1-ahmadexp%40gmail.com
