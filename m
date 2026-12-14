@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229676;
-	b=wq6M/gAAMu7M6BB8W591qUrOJmx+kgeXNbxuMLx0mKKkTegpEcvWzVq8afyml1dhT0+b
-	 1QrEabQHLbMlVwBuocWOC5I1mP0kHMhVhVb/hfjHgqnVlSHRsH7eKyA0Bo9npinONudZM
-	 2bOoArmWmcvOZSGvAo6RyXRqPqCNCar8jZLRRV+w+NzqDUNkxQCbqIGN2v+jcxV9sHm+8
-	 JbsBLeMjWdXa0julWRXwUlpFKOBvcwdNS9EBSnPfYzybDcFdKVC7yq8oKdrxDdxTMxIBl
-	 4UnhNSNE84TwZ1U26VJ7aIiGjS6n+dDUNRJI4fpDRDI1eWfjg07kIXbycdTXAnS6+pg==
+	t=1797229677;
+	b=V6nPuVjPE7LHpQ21C7A2jkap86wroxXeDPgOBAfh8nNfwy2UqeH23BawG6Wwk1Jn+PGH
+	 09I/UyRpJ3i90IV1R1qwADybRhffkLUa+6jn5f+6r1wMJn0kWZj/WSkfuCDkkCjDIk9Dr
+	 8x0FisTqOSjljG8Si2xTnsDQJiGL01r1O80lzwdRNq128UpKq5mh7pS/fIQ12UKimM9ct
+	 yStJR9SJnWbjrLv8g0cnhHeslqtkdo4iECd7iuUEIaSz86IibdEunhrwht3UL8QoMx0oB
+	 Vowp1U/eIhXh9DldLG4mW/itRsZHjvGqEQciowEucYIpw53ASWDOonug5APK1asFO4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229677;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=z/g3MgvLaXiFbgNn7c069VganudTcNzPgMOHcWLC7NU=;
-	b=G4K9Jx4eA3Eqz4/vO7T0532r5WcixfOFFReTVGeEwkgAyWgYWgUML9btLbI9Ap/+Herq
-	 8Xc5TYrNOF/PNqaK6wzq7RhZu1F97iO3gqan9ZTVHF5S9104y4iIbhVwCdYkkP5QVM6+F
-	 0we7mvxC7vpfdXR6kMsp0OXYpKlmxQRS8Gp/AhPVimhUAOIBIwJ+zzBP3Zvw7azVz0ofO
-	 qf5lkj3anbxf9ulhsu2VUb/e+C1MLmvX8gg8jhWorMdTKVQmsxFEX9iJr2ctbj+4QTENd
-	 3OE45ePhbJHTWyWij0nT9uhiyn6ZK0JgYMeB8jLfqwJA0WMm2OcYDssTC26TQ23Zksw==
+	bh=/G0X0zFKuiRPriEEY7XCtbF8Xe9T4p2uY9ieNzH915k=;
+	b=3m5N5faNUxVcLRBN0TYN87GnQktB6LfLazgcWGnBO0sUQbaVgco8EYmzLkieVNN7rG/e
+	 jhkH/oj6XO0Wi9XECMIAgpy7Umrjhorzq2OmTZitUCzSEcO67Y8LFVYzqHG4jCPAlt6U0
+	 v+sQpkiXkyp9Gxi0JJ9VBpocfW9oyamRk4KvDxTizasOJatfsppWjUqnATWqxvo7xR/of
+	 /wktPO+c7Asmv5Xd45bYnB70FxmiyRwq5VzWjG8woWKZWqbmPI21dk7VxIE4MxtZn/k56
+	 QuRGywrOtV+mO4uB2q1Zd51kXaWncNpA5jLthRAKPuxgJmnG+E8yzjko0iqqxuxYpdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0q2xNtt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjldmOPU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E179606A33B
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01AF606A331;
+	Mon, 14 Dec 2026 06:27:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0q2xNtt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA7D1F00936;
-	Mon, 14 Dec 2026 06:27:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjldmOPU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EC981F01564;
+	Mon, 14 Dec 2026 06:27:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797229676;
-	bh=z/g3MgvLaXiFbgNn7c069VganudTcNzPgMOHcWLC7NU=;
+	s=k20260515; t=1797229677;
+	bh=/G0X0zFKuiRPriEEY7XCtbF8Xe9T4p2uY9ieNzH915k=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=o0q2xNttFM9IbRzGYxrAr2V5Qy0/f1fS8iLff56N4moWVxpCNKhmtIAeJXxxpSInZ
-	 1zzhZLELyVszzVwS+pnRLy9+QdahTYkyoQnpD5BZJ6Uiy01lfS81S31t9agueVb18N
-	 +bWLQcJMFpnzEZ8HV62rUQ/kxcOZTGmdXrzHefccc9fvGLi+2fLjCK3ghjBHdqqjAB
-	 mE14XePe/J+VQHf1jj6418HGZwO0SzIXUTwHXQ7ei0PnC49WyJdufAiijUL8gFCbs8
-	 44WJLPSV6+jvLdlNjWERxqsw6/EwKNhMnm/ZDm/fOWlCdW975eOYd7Zra7argne6lP
-	 kU913nXs6nhHg==
-Subject: Re: [PATCH net-next v17 4/4] net/sched: cake: resolve the flow only
- after the split is admitted
+	b=IjldmOPUIE634FslkrO6NBu662LNBTMwO9boUYCFatWgZtFGJPq2nJ23YE90sZuB4
+	 sluRFZyD/Ud1cXh+DXsu6DHkO69HTmX5kVSd6VS0mwiycdIYPdQnhTFBLWathQvGvy
+	 /4N59tdYe6Kh2Z7lFq7OHkMA2CO2AoW6UIVuPgWq6Rku6Vzk0zCgSaMPp+amHcw0Vv
+	 Y8UZAtk8DRe5Gt3ne1ZePePGtZKzv4WNl6xWRJTpYQOiqvtsMAQT5sHNJdeNvC6axz
+	 78ctRaOFqmUQjWrOwCRQiXJUR9qEw6PRg3CRPOBTAQjicjT3oIPW+OwQbwk+CBBQ7U
+	 LDOdtkGmBG+nQ==
+Subject: Re: [PATCH net] net: phy: avoid synchronous request_module() from
+ async probe context
 From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- jiri@resnulli.us, stephen@networkplumber.org, vinicius.gomes@intel.com,
- toke@toke.dk, victor@mojatatu.com, bjorn@kernel.org, sashiko-bot@kernel.org
-Date: Mon, 14 Dec 2026 06:27:54 +0000
-Message-ID: <179722967485.3136.10181528787450072505@kernel.org>
-In-Reply-To: <QDISC-BA27.v17.r0.20261210000809-4@mojatatu.com>
-References: <QDISC-BA27.v17.r0.20261210000809-4@mojatatu.com>
-X-sashiko-severity: Low
+To: NicoleBarnes6102@outlook.com
+Cc: netdev@vger.kernel.org, pabeni@redhat.com, kuba@kernel.org,
+ edumazet@kernel.org, davem@davemloft.net, hkallweit1@gmail.com,
+ andrew@lunn.ch, linux-kernel@vger.kernel.org, uwu@icenowy.me,
+ linux@armlinux.org.uk
+Date: Mon, 14 Dec 2026 06:27:56 +0000
+Message-ID: <179722967664.3136.12158394781735363385@kernel.org>
+In-Reply-To: <DM5PR20MB2134A252A54520D0D7EC7A77D2542@DM5PR20MB2134.namprd20.prod.outlook.com>
+References: <DM5PR20MB2134A252A54520D0D7EC7A77D2542@DM5PR20MB2134.namprd20.prod.outlook.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,165 +65,370 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 2 · Medium: 3 · Low: 1
 
-- [Low] In net/sched/sch_cake.c, cake_enqueue(), this patch adds cake's
-  split-GSO admission check: `reserve = 2 * max(slen, len)` tested…
-- [Low] The commit message's "Conditions to recreate the bug" section
-  does not reproduce a bug, and the prose does not fully describe the…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete: the deadlock it claims to close is still
+  reachable on the PCI path the commit message uses as its example…
+- [High] The patch makes it routine, in async probe, for the PHY module
+  to load (and its driver to bind) at the same time as the MAC attaches…
+- [Medium] In async probe the vendor PHY driver often ends up permanently
+  replaced by genphy, and the commit message does not disclose that the…
+- [Medium] The commit message gives the wrong reason why PHY modules call
+  async_synchronize_full().
+- [Medium] net: phy: async PHY probe overwrites DT mii_timestamper and
+  leaks its ref
+- [Low] The reasons given for the new Clause-45 ID dedup in
+  phy_device_create() are inaccurate.
 
 --
 
-net/sched: cake: resolve the flow only after the split is admitted
+net: phy: avoid synchronous request_module() from async probe context
 
-This commit splits cake_hash() into cake_hash_keys(), which has no side
-effects, and cake_hash_resolve(). GSO segmentation now runs before the
-set-associative table is updated.
+When current_is_async() is true, this patch makes
+phy_request_driver_module() call request_module_nowait() instead of
+request_module(). The goal is to avoid the __request_module() WARN and the
+deadlock against async_synchronize_full() in do_init_module(). It also
+skips duplicate Clause-45 device IDs in phy_device_create() before
+requesting modules.
 
-It also refuses a split-GSO list when a reservation of
-2 * max(segment sum, original length) would push cake's own backlog past
-U32_MAX or an ancestor past QDISC_MAX_BACKLOG. A refused list is dropped
-via qdisc_drop_all(), with every segment tagged QDISC_DROP_OVERLIMIT.
+> Calling synchronous request_module() (wait = true / UMH_WAIT_PROC) from
+> an async worker triggers WARN_ON_ONCE(wait && current_is_async()) in
+> __request_module() and causes a deterministic deadlock when loading PHY
+> drivers: at the end of do_init_module(), modules without
+> async_probe_requested (including all PHY drivers, because
+> phy_driver_register() forces PROBE_FORCE_SYNCHRONOUS) call
+> async_synchronize_full(), which waits for the calling
+> async_run_entry_fn() worker to return.
 
-Link: https://lore.kernel.org/netdev/179231933068.3135.80340792633077986@kernel.org/
-Link: https://lore.kernel.org/netdev/179269577270.3135.16072065138845192450@kernel.org/
+[Severity: Medium]
+Is PROBE_FORCE_SYNCHRONOUS the right reason here? As far as I can tell,
+mod->async_probe_requested does not come from driver.probe_type. It comes
+from the module.async_probe parameter or a per-module async_probe= option:
 
-> The Fix: 3/4 bounds cake at enqueue, but a split can still grow the
-> ancestors by the headers replicated per segment without passing their
-> enqueue guard, so refuse such a split here.
+kernel/module/main.c:load_module() {
+    ...
+	mod->async_probe_requested = async_probe;
+    ...
+}
+
+kernel/module/main.c:unknown_module_param_cb() {
+    ...
+	if (strcmp(param, "async_probe") == 0) {
+		if (kstrtobool(val, &mod->async_probe_requested))
+			mod->async_probe_requested = true;
+		return 0;
+	}
+    ...
+}
+
+phy_driver_register() setting PROBE_FORCE_SYNCHRONOUS only affects how the
+driver core schedules probes.
+
+With module.async_probe=1, do_init_module() skips async_synchronize_full().
+In that setup the old synchronous request_module() from an async worker
+only hit the WARN_ON_ONCE. It still loaded the vendor PHY driver before
+phy_device_register().
+
+With this patch those systems also go through request_module_nowait(), so
+timing now decides whether the vendor driver or genphy binds.
+
+Should the commit message correct the PROBE_FORCE_SYNCHRONOUS reasoning and
+mention this behaviour change?
+
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index b39e945cebd73..83e43e2437f4d 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
 
 [ ... ]
 
-> Link: https://lore.kernel.org/netdev/179231933068.3135.80340792633077986@kernel.org/
-> Link: https://lore.kernel.org/netdev/179269577270.3135.16072065138845192450@kernel.org/
-> Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-> Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-
-[Severity: Low]
-"The Fix: 3/4" won't mean anything once the series is merged. Could it
-name the patch this one completes instead, "net/sched: cap the accounted
-backlog before it can wrap"?
-
-That earlier patch has Fixes: 175f9c1bba9b and says:
-
-  "The ancestor-room check covers a split whose segments would grow an
-  ancestor past the room: tbf, dualpi2 and netem's corrupt split here;
-  cake gets it in the next patch."
-
-This commit has no Fixes: tag and no stable marker. Tooling that selects
-by Fixes: would take the earlier patch and skip this one.
-
-The earlier patch's cake hunk only adds qdisc_backlog_overflow() before
-cake_select_tin(). So in such a backport, cake would be the only
-split-GSO qdisc in the series without the ancestor-room reservation.
-
-The backport would also keep the old behaviour where cake_hash() updates
-the set-associative tags, host tags and way_* counters before a failed
-skb_gso_segment().
-
-Would it make sense to add the same Fixes: tag as the earlier patch so
-the two are backported together?
-
-> diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-> index c555d51fd4ce1..6c96f19a2adc7 100644
-> --- a/net/sched/sch_cake.c
-> +++ b/net/sched/sch_cake.c
-
-[ ... ]
-
-> @@ -1790,12 +1816,51 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
->  					 QDISC_DROP_OVERLIMIT);
->  	}
+> @@ -639,8 +640,16 @@ static int phy_request_driver_module(struct phy_device *dev, u32 phy_id)
+>  {
+>  	int ret;
 >  
-> -	/* choose flow to insert into */
-> +	/* Select the tin and extract the keys before segmenting:
-> +	 * skb_gso_segment() rewrites encapsulated headers, which
-> +	 * changes the keys.
+> -	ret = request_module(MDIO_MODULE_PREFIX MDIO_ID_FMT,
+> -			     MDIO_ID_ARGS(phy_id));
+> +	/* Synchronous request_module() from an async probe worker triggers
+> +	 * WARN_ON_ONCE(wait && current_is_async()) and can deadlock against
+> +	 * do_init_module()'s async_synchronize_full().
 > +	 */
->  	b = cake_select_tin(sch, skb);
-> -	idx = cake_hash(b, skb, q->config->flow_mode, flow_override,
-> -			host_override) + 1;
-> +	cake_hash_keys(skb, flow_mode, flow_override, host_override, &keys);
-> +
-> +	if (qdisc_pkt_segs(skb) > 1 &&
-> +	    q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
-> +		netdev_features_t features = netif_skb_features(skb);
-> +		struct sk_buff *nskb, *seg;
-> +
-> +		segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
-> +		if (IS_ERR_OR_NULL(segs))
-> +			return qdisc_drop_reason(skb, sch, to_free,
-> +						 QDISC_DROP_GENERIC);
+> +	if (current_is_async())
+> +		ret = request_module_nowait(MDIO_MODULE_PREFIX MDIO_ID_FMT,
+> +					    MDIO_ID_ARGS(phy_id));
+> +	else
+> +		ret = request_module(MDIO_MODULE_PREFIX MDIO_ID_FMT,
+> +				     MDIO_ID_ARGS(phy_id));
+
+[Severity: Medium]
+Does this break the ordering that fwnode_mdiobus_register_phy() relies
+on for device-tree timestampers?
+
+fwnode_mdiobus_register_phy() calls fwnode_find_mii_timestamper()
+before get_phy_device(). register_mii_timestamper() probes a channel,
+sets mii_ts->device = desc->device and takes get_device(desc->device).
+After phy_device_register() it then does:
+
+drivers/net/mdio/fwnode_mdio.c:fwnode_mdiobus_register_phy() {
+    ...
+	/* phy->mii_ts may already be defined by the PHY driver. A
+	 * mii_timestamper probed via the device tree will still have
+	 * precedence.
+	 */
+	if (mii_ts)
+		phy->mii_ts = mii_ts;
+    ...
+}
+
+That only gives the DT timestamper precedence if the PHY driver has
+already probed by this point. With the synchronous request_module(),
+the module was loaded before phy_device_register(). The vendor driver
+therefore bound during device_add(), and the assignment above
+overwrote the driver's own mii_ts as intended.
+
+With request_module_nowait() from an async worker, a modular
+PTP-capable PHY driver can finish loading after this assignment. Its
+probe then overwrites the pointer unconditionally, for example:
+
+drivers/net/phy/dp83640.c:dp83640_probe() {
+    ...
+	phydev->mii_ts = &dp83640->mii_ts;
+    ...
+}
+
+bcm-phy-ptp, micrel, microchip_rds_ptp, nxp-c45-tja11xx and mscc_ptp
+do the same thing in their probe paths.
+
+The embedded mii_ts has device == NULL. When phy_device_remove() calls
+unregister_mii_timestamper(phydev->mii_ts), it returns early:
+
+drivers/net/phy/mii_timestamper.c:unregister_mii_timestamper() {
+    ...
+	if (!mii_ts->device)
+		return;
+    ...
+}
+
+So desc->ctrl->release_channel() is never called for the DT
+timestamper channel, and the reference taken on desc->device is never
+dropped. The documented precedence is also reversed: the PHY's
+internal timestamper is used instead of the one the board describes.
+
+The trigger needs an async-probed DT MDIO bus, a timestamper property
+on the PHY node, and a PTP PHY driver built as a module. That is not
+common, but it leaks one channel and one device reference per
+affected PHY, and timestamping silently uses the wrong hardware.
+
+How do you intend to keep this ordering? One option would be to
+reapply the DT timestamper after the PHY driver probes. Another would
+be to stop PHY drivers from overwriting a phydev->mii_ts that is
+already set. Or is falling back to the synchronous path required when
+the PHY node has a timestamper property?
+
+[Severity: High]
+Does this cover every case of the r8169 path in the commit message?
+pci_call_probe() does not always probe inline. If the device has a valid,
+online NUMA node, it moves the probe to a pci_probe_wq worker and waits
+for it:
+
+drivers/pci/pci-driver.c:pci_call_probe() {
+    ...
+	if (node < 0 || node >= MAX_NUMNODES || !node_online(node) ||
+	    pci_physfn_is_probed(dev)) {
+		error = local_pci_probe(&ddi);
+	} else {
+		...
+			queue_work_on(cpu, wq, &arg.work);
+			rcu_read_unlock();
+			flush_work(&arg.work);
+    ...
+}
+
+In that case rtl_init_one()->...->phy_request_driver_module() runs in a
+kworker whose current_func is local_pci_probe_callback.
+current_is_async() returns false there, so the synchronous
+request_module() is still used. That gives this cycle:
+
+async_run_entry_fn() worker
+  host bridge probe
+    pci_call_probe()
+      flush_work()                <- waits for pci_probe_wq worker
+
+pci_probe_wq worker
+  rtl_init_one()
+    ...
+      request_module()            <- waits for modprobe to exit
+
+modprobe
+  do_init_module()
+    async_synchronize_full()      <- waits for the async entry above
+
+Can this still hang boot? The conditions would be an async-probed host
+bridge driver (pcie-spacemit-k1, pcie-qcom, pci-imx6, pci-hyperv and
+others), CONFIG_NUMA with a valid node on the PCI device, and a modular
+PHY driver that is not loaded yet.
+
+The WARN_ON_ONCE in __request_module() would not fire here either, because
+the task calling request_module() is not the async worker.
+
+current_is_async() seems to catch only the case where the async entry is
+the current task. It misses an async entry that is waiting on the current
+task.
+
+[Severity: High]
+With request_module_nowait(), can the PHY driver bind at the same moment
+the MAC attaches the PHY?
+
+Before this patch, request_module() returned only after modprobe exited.
+module_init() and driver_attach() had therefore finished before
+phy_device_register(). Now the vendor module's driver_attach() can overlap
+with phy_connect()->phy_attach_direct().
+
+The driver core binds under device_lock() and sets dev->driver before it
+calls probe:
+
+drivers/base/dd.c:really_probe() {
+    ...
+re_probe:
+	device_set_driver(dev, drv);
+    ...
+	ret = call_driver_probe(dev, drv);
+    ...
+}
+
+phy_attach_direct() checks and assigns d->driver without device_lock():
+
+drivers/net/phy/phy_device.c:phy_attach_direct() {
+    ...
+	if (!d->driver) {
+		if (phydev->is_c45)
+			d->driver = &genphy_c45_driver.mdiodrv.driver;
+		else
+			d->driver = &genphy_driver.mdiodrv.driver;
+
+		phydev->is_genphy_driven = 1;
+    ...
+	if (!phy_drv_supports_irq(phydev->drv) && phy_interrupt_is_valid(phydev))
+		phydev->irq = PHY_POLL;
+    ...
+}
+
+Suppose really_probe() has set dev->driver but phy_probe() has not yet set
+phydev->drv. phy_attach_direct() then skips genphy and calls
+phy_drv_supports_irq(NULL). Would that oops?
+
+If both sides see d->driver == NULL, could genphy and the vendor driver
+both run phy_probe() on the same phydev at once? The error paths
+(error_module_put clearing d->driver, or device_unbind_cleanup()) could
+then leave the binding state inconsistent.
 
 [ ... ]
 
-> +		skb_list_walk_safe(segs, seg, nskb)
-> +			slen += seg->len;
+> @@ -721,18 +730,35 @@ struct phy_device *phy_device_create(struct mii_bus *bus, int addr, u32 phy_id,
+>  	 * -- because it relies on the device staying around for long
+>  	 * enough for the driver to get loaded. With MDIO, the NIC
+>  	 * driver will get bored and give up as soon as it finds that
+> -	 * there's no driver _already_ loaded.
+> +	 * there's no driver _already_ loaded. When called from async
+> +	 * probe context, phy_request_driver_module() falls back to
+> +	 * request_module_nowait() because waiting for modprobe there
+> +	 * can deadlock against async_synchronize_full(), so drivers
+> +	 * probed asynchronously must ensure any required PHY driver is
+> +	 * built-in or preloaded.
+>  	 */
+
+[Severity: Medium]
+If the vendor PHY module finishes loading after the MAC has attached the
+PHY, does the vendor driver ever get to bind?
+
+MAC drivers that attach in probe right after mdiobus_register() will
+usually reach phy_attach_direct() first and bind genphy_driver or
+genphy_c45_driver. The vendor module's later driver_attach() then gets
+-EBUSY in __driver_probe_device(), because dev->driver is already set.
+
+On detach, phy_detach_internal() only releases genphy:
+
+drivers/net/phy/phy_device.c:phy_detach_internal() {
+    ...
+	if (phydev->is_genphy_driven) {
+		/* The release below lets phy_probe() write this field. */
+		phydev->irq = phydev->mdio.bus->irq[phydev->mdio.addr];
+		device_release_driver(&phydev->mdio.dev);
+		phydev->is_genphy_driven = 0;
+	}
+    ...
+}
+
+Nothing triggers a reprobe, so the next phy_attach_direct() sees
+d->driver == NULL and binds genphy again. The fallback then lasts until a
+manual unbind/bind or a reboot. During that time vendor setup such as
+RGMII delays, errata writes and C45 firmware/SerDes init never runs.
+
+The commit message says phy_attach_direct() "may fall back to
+genphy_driver". It does not say that the fallback is permanent or that
+nothing warns about it.
+
+Should this be documented, or warned about at runtime? Clause-45 PHYs are
+also listed as untested.
+
+>  	if (is_c45 && c45_ids) {
+>  		const int num_ids = ARRAY_SIZE(c45_ids->device_ids);
+> -		int i;
+> +		int i, j;
+>  
+>  		for (i = 1; i < num_ids; i++) {
+> -			if (c45_ids->device_ids[i] == 0xffffffff)
+> +			u32 id = c45_ids->device_ids[i];
 > +
-> +		reserve = 2 * max_t(u64, slen, len);
-> +		if (unlikely((u64)sch->qstats.backlog + reserve > U32_MAX ||
-> +			     !qdisc_ancestors_backlog_room(sch, reserve))) {
+> +			if (id == 0xffffffff)
+> +				continue;
+> +
+> +			/* Skip duplicate MMD IDs so request_module_nowait()
+> +			 * does not spawn redundant concurrent modprobes when
+> +			 * kmod duplicate tracking is bypassed.
+> +			 */
+> +			for (j = 1; j < i; j++) {
+> +				if (c45_ids->device_ids[j] == id)
+> +					break;
+> +			}
+> +			if (j < i)
+>  				continue;
 
 [Severity: Low]
-Does the "Conditions to recreate the bug" section show any difference
-between the old and new kernels? Using the message's own numbers:
+This isn't a bug, but are this comment and the commit message accurate?
+The commit message says:
 
-  QDISC_MAX_BACKLOG = U32_MAX - 2 * BIT(20) = 4292870143
-  backlog after 4094 frames = 4094 * 1048560 = 4292804640
-  reserve = 2 * max(66316, 1048576) = 2097152
-  4292804640 + 2097152 = 4294901792 <= U32_MAX
+  kmod_dup_request_exists_wait() skips duplicate suppression when !wait.
 
-That means the UDP_SEGMENT send is admitted both before and after this
-patch. The message itself says "A refusal needs a segment sum above
-1081327 bytes" and calls the clause "a defensive bound, not a proven
-one".
+Without CONFIG_MODULE_DEBUG_AUTOLOAD_DUPS, which is a debug option,
+kmod_dup_request_exists_wait() is a stub that always returns false:
 
-The recipe also attaches cake as root. qdisc_ancestors_backlog_room()
-then returns true right away because the parent is TC_H_ROOT. Only the
-sch->qstats.backlog + reserve > U32_MAX clause is reachable that way,
-and the prose only explains the change in terms of ancestors.
+kernel/module/internal.h:
+static inline bool kmod_dup_request_exists_wait(char *module_name, bool wait, int *dup_ret)
+{
+	return false;
+}
 
-The prose also implies that only a split which would grow an ancestor
-is refused:
+So normal kernels never suppress duplicate requests, whether wait is set
+or not. The !wait bypass exists only in kernel/module/dups.c. What nowait
+actually changes is that the per-MMD requests now run concurrently instead
+of one after another.
 
-  "A split an ancestor cannot absorb is refused, because
-  qdisc_tree_reduce_backlog() would grow it without its enqueue guard
-  seeing the sum."
+The dedup also only looks at one PHY's device_ids[]. mdiobus_scan() can
+walk a multi-port package where every address reports the same ID, and
+the async worker would still start several modprobes for the same alias.
 
-The check above actually refuses whenever ancestor backlog +
-2 * max(slen, len) exceeds QDISC_MAX_BACKLOG. That includes the common
-case where slen < len. Each segment's pkt_len is set to seg->len with no
-stab overhead, so qdisc_tree_reduce_backlog() with
-(s64)len - (s64)slen shrinks the ancestors.
-
-Take an ancestor whose backlog is in
-[QDISC_MAX_BACKLOG - 2 * len, QDISC_MAX_BACKLOG). It has already
-admitted the GSO skb through its own guard. Cake then drops the whole
-segment list via qdisc_drop_all(), although the unsplit packet would
-have been accepted and the reconciliation would have lowered that
-ancestor's backlog.
-
-Could the commit message describe this conservative refusal? Could the
-recipe either be changed to one that actually reaches the refusal, or
-be marked as illustrative only?
-
-> +			qdisc_qstats_overlimit(sch);
-> +			/* __skb_gso_segment() leaves SKB_GSO_CB over
-> +			 * tc_skb_cb.drop_reason; tag every segment.
-> +			 */
-> +			skb_list_walk_safe(segs, seg, nskb)
-> +				tcf_set_qdisc_drop_reason(seg,
-> +							  QDISC_DROP_OVERLIMIT);
-> +
-> +			return qdisc_drop_all(segs, sch, to_free);
-> +		}
-> +	}
+Could the comment and changelog be reworded to reflect this?
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-BA27.v17.r0.20261210000809%40mojatatu.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/DM5PR20MB2134A252A54520D0D7EC7A77D2542%40DM5PR20MB2134.namprd20.prod.outlook.com
