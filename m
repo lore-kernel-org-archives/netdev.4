@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.160
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215613;
-	b=36wjqaJKmp1/5qj+K7LVFPntWYmtYWktV111a64PMR7qLkXzai97bBrm1JayrDI6POG4
-	 M+LxD6vuztVkk9hXCpgOqMNGN2zW/TltvgnyUhcA3tTt+DyWQOXpECM0G2FpuYPUEaA7S
-	 NPMlWvLPAIF5txUDCF0x5HKDLy2+1SGqrPIuTcy8A12OmhKmvkS4JOMnZJgmPZZDMhrTW
-	 k4zEDvY2MOapBHN/u20sXU3ub0BB3fBQ71b37U7SLbw8UjwVwjOmvRfTCciSteF0P1Wh/
-	 gwM03CtADaMNOBQSBle452FBzFmLYnxyrJ3ter6YQ9oG7o/cxk65f1tcL4CUNx1TYIA==
+	t=1797216081;
+	b=pv8OgIsEgoqlTqRjKcCD4Qat9gL3M4A+aczrtJ1iFkKGFr+hk9RNW4zcVgPb0AKPCX1F
+	 fttDICWpy9vt+WS5Cn9sR+DEDAS0GosmtmSphwhnuCJxG2R2ddU+T7geAEgHktVnZopWa
+	 Fi/SmTPthSNlO2CxzSIn3ZeROCvdfWjx9+Z4dCoHrlQy6Zp71km8ODoRdl8PyZef/KotX
+	 77oz6kXWsc+9PeDRWRp9JnaVMtk437V7K6KZ8QGEWuc/+pkaQi7tCXcx9XulQmBPeWwA5
+	 IVCGiS6UCO1IFCm3yrLtwAAbpc8alQsGWPJR3Hqtfx84f2cE63oFkOWuyfspfEBqgwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215613;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lLoSCH8Xmg+TqURtv4zW6ezrpYoT2A0Wfh82pESyegU=;
-	b=H7hQzV7fo9V5876d9M7PpRNxa5XiRIhkWou376TGTHyBecd6DB3SCKTdGywy57CI9YqE
-	 rOeYnwu1/HuUJAZsQ6906Pt4H9pgoivHoiXQ1b5oZ+7Fk+MpkkjTgrRVvavyJNZ0cG/VJ
-	 9TKZq2B3LkCj5blAA+3CjbHTxTvcD+1yCKVpCIzQ0qtfbi55wreF3nMSXTsSPlQGU/lxc
-	 CD2/OsI8bKxsg6KiF/OU6lTTVNWjV4lVc231i2OlaQZr+4g+9slISw9tTxcXHJoIABxtG
-	 QpF91tLEMNv6UIoEIXIc1ibAhBgFbjE2e7/E9F0O3vqyDpwIohLIKiRiu6bNnofMyIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216081;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xIGxC/1c7IoqidkAcl02Et4TsOA/0dbyHv4d0/brB3c=;
+	b=cOOAMQZr8qKnHPLaLLq0Gen4zE4bhFvkGWj/4c1FWP0pBCLvuTV9idLON6m+QtoAXptW
+	 NILtXCeYh+wrNXTw7iX+6pAzujxBAafvseEPnDpKSFbADXAu4kKaGu1SDum6wbWG8RU+T
+	 XewOZKPDxrHshXOP3CCWDegYanD8zou+/4QW9u9Snx3upyKjEJT6rE8fhVCAkJbf9xWRq
+	 zL3pyIBvgTvYZSinvrxEZrsYVsxtvYwpaMxNmkaSvpMuoyKkVrQak054uLw8C7JeQ2q73
+	 i74Vf3vvK+ipigIpzd7x0/N3Gd989SuxWP1uOsSjMdhnAR0Z3dH3JjDmKHJq7bFoqXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQqCdWvK;
-	arc=none smtp.remote-ip=91.218.175.160
-Received: from mta0.migadu.com (out-160.mta0.migadu.com [91.218.175.160])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiszA65A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395E8606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89E8606A31D;
+	Mon, 14 Dec 2026 02:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQqCdWvK
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=K61XHvyFCVVim+tKOcJLr+yaT7GCiAg/vBz0wCTqL9s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797215609; v=1; x=1797820409;
- b=NQqCdWvKWQFbprfWxM6RTdUxXwvhE88rk5Hre1x2ShlvQdrOmTy6lpursMKQU+3zkj6T183f
- L3Ye1jTJgCuRBovSuC/cvv4wk7HeMg/IQT8cTEGEaY1n3lmvOOMbNw/Z/eBr8IaKgNPgIaaOA5X
- 0zd2eXC9s06JKeVipzD9voDQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0e3aef6dac5e747e;
-	Mon, 14 Dec 2026 02:33:29 +0000
-X-Mizu-Trace-ID: 0e3aef6dac5e747e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <bad2aab2-40e1-452e-90e0-88b60105c483@linux.dev>
-Date: Mon, 14 Dec 2026 10:33:22 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DiszA65A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45BC1F00936;
+	Mon, 14 Dec 2026 02:41:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797216080;
+	bh=xIGxC/1c7IoqidkAcl02Et4TsOA/0dbyHv4d0/brB3c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DiszA65AHCiTOy/5sNVgAePfDMxootCUC+qRovTEvTrUQ3nV9r194nixJq3FH8Fny
+	 CAUkNHmE+t83CD5Hg1CgjgglFWMLcS6wK7li2WO1GIYSvuPPL5ieotP2KIFL84B4WR
+	 La+BbVL2z67QIzMwENZlju/Xi9uNyhN+jCYtYrNTub8cKkPZWWYKRHD/fCX9f/Ai7V
+	 /0DzjEjmQiAMqLXEW8/xslvbb+RLaFjPy4MnPBEA73Iie3BR26WOQJZuOcKR90tCd/
+	 +ROiOJvIjMXH8lkaCvRpp5ARo2ittKpekY8gLrkv4fbwNW1YU9GRc4P2axhqVqXIzw
+	 M4iavoNR8Dn2w==
+Subject: Re: [PATCH net-next v1] r8169: use new Tx descriptor format for TSO
+ on RTL8127A
+From: netdev-bot+sashiko@kernel.org
+To: javen_xu@realsil.com.cn
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 02:41:19 +0000
+Message-ID: <179721607936.3136.11540311377688024527@kernel.org>
+In-Reply-To: <20261210020726.607-1-javen_xu@realsil.com.cn>
+References: <20261210020726.607-1-javen_xu@realsil.com.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,196 +63,147 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 net 2/2] tcp: Use icsk_bind_hash->l3mdev in
- __inet_bhash2_update_saddr() and __inet_inherit_port().
-To: Kuniyuki Iwashima <kuniyu@google.com>, Eric Dumazet
- <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, Joanne Koong <joannelkoong@gmail.com>,
- Robert Shearman <rshearma@vyatta.att-mail.com>,
- Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
-References: <20261209114629.3120399-1-kuniyu@google.com>
- <20261209114629.3120399-3-kuniyu@google.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261209114629.3120399-3-kuniyu@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-On 12/9/26 7:45 PM, Kuniyuki Iwashima wrote:
-> __inet_bhash2_update_saddr() is called when a socket bind()ed
-> to a wildcard address connect()s to a destination.
-> 
-> It finds a new bhash2 bucket with inet_bind2_bucket_find() and
-> sets inet_csk(sk)->icsk_bind2_hash to it.
-> 
-> However, it uses inet_sk_bound_l3mdev(), and the effective
-> l3mdev could change between bind() and connect(), as mentioned
-> in the previous patch.
-> 
-> Then, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong
-> one which does not correspond to inet_csk(sk)->icsk_bind_hash,
-> leading to UAF and general protection fault below. [0]
-> 
-> Also, __inet_inherit_port() has the same problem.
-> 
-> While the previous patch returns an error, we should not do
-> that in both functions.
-> 
-> __inet_bhash2_update_saddr() is called from failure paths, and
-> changing net.ipv4.tcp_l3mdev_accept would drop all new connection
-> requests for a VRF listener in __inet_inherit_port().
-> 
-> So, let's use inet_csk(sk)->icsk_bind_hash->l3mdev in
-> __inet_bhash2_update_saddr() and __inet_inherit_port().
-> 
-> [0]:
-> BUG: KASAN: slab-use-after-free in inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
-> Read of size 8 at addr ffff88810e83c7c0 by task python3/964
-> 
-> CPU: 39 UID: 0 PID: 964 Comm: python3 Not tainted 7.4.0-rc5-00375-g06fe740f7bec #17 PREEMPT(lazy)
-> Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
-> Call Trace:
->  <TASK>
->  dump_stack_lvl (lib/dump_stack.c:120)
->  print_address_description (mm/kasan/report.c:378)
->  print_report (mm/kasan/report.c:482)
->  kasan_report (mm/kasan/report.c:595)
->  inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
->  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
->  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
->  __tcp_close (net/ipv4/tcp.c:3311)
->  tcp_close (net/ipv4/tcp.c:3323)
->  inet_release (net/ipv4/af_inet.c:443)
->  __sock_release (net/socket.c:735)
->  sock_close (net/socket.c:1529)
->  __fput (fs/file_table.c:512)
->  fput_close_sync (fs/file_table.c:618)
->  __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
->  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
->  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> RIP: 0033:0x7fa746ec50ee
-> Code: 4d 89 d8 e8 94 bd 00 00 4c 8b 5d f8 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 11 c9 c3 0f 1f 80 00 00 00 00 48 8b 45 10 0f 05 <c9> c3 83 e2 39 83 fa 08 75 e7 e8 03 ff ff ff 0f 1f 00 f3 0f 1e fa
-> RSP: 002b:00007ffecc397970 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-> RAX: ffffffffffffffda RBX: 00007fa746ac5b70 RCX: 00007fa746ec50ee
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
-> RBP: 00007ffecc397980 R08: 0000000000000000 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-> R13: 00007fa74768f528 R14: 00007fa746b2c130 R15: 00007ffecc397bf8
->  </TASK>
-> 
-> Allocated by task 964:
->  kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
->  __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
->  kmem_cache_alloc_noprof (./include/linux/kasan.h:257 mm/slub.c:4720 mm/slub.c:5033 mm/slub.c:5047)
->  inet_bind_bucket_create (net/ipv4/inet_hashtables.c:84)
->  inet_csk_get_port (net/ipv4/inet_connection_sock.c:546)
->  __inet_bind (net/ipv4/af_inet.c:544)
->  __sys_bind (net/socket.c:1947 net/socket.c:1978)
->  __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
->  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
->  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> 
-> Freed by task 0:
->  kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
->  kasan_save_free_info (mm/kasan/generic.c:599)
->  __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
->  __rcu_free_sheaf_prepare (./include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:3041)
->  rcu_free_sheaf (mm/slub.c:6182)
->  rcu_core (kernel/rcu/tree.c:2650)
->  handle_softirqs (kernel/softirq.c:669)
->  __irq_exit_rcu (kernel/softirq.c:703 kernel/softirq.c:542 kernel/softirq.c:786)
->  sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
->  asm_sysvec_apic_timer_interrupt (./arch/x86/include/asm/idtentry.h:674)
-> 
-> Last potentially related work creation:
->  kasan_save_stack (mm/kasan/common.c:57)
->  kasan_mark_rcu_free_pending (mm/kasan/generic.c:561 mm/kasan/generic.c:571)
->  __kfree_rcu_sheaf (mm/slub.c:6306)
->  kvfree_call_rcu (mm/slab_common.c:1693 mm/slab_common.c:2048)
->  inet_put_port (net/ipv4/inet_hashtables.c:107)
->  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
->  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
->  __tcp_close (net/ipv4/tcp.c:3311)
->  tcp_close (net/ipv4/tcp.c:3323)
->  inet_release (net/ipv4/af_inet.c:443)
->  __sock_release (net/socket.c:735)
->  sock_close (net/socket.c:1529)
->  __fput (fs/file_table.c:512)
->  fput_close_sync (fs/file_table.c:618)
->  __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
->  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
->  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> 
-> The buggy address belongs to the object at ffff88810e83c780
->  which belongs to the cache tcp_bind_bucket of size 88
-> The buggy address is located 64 bytes inside of
->  freed 88-byte region [ffff88810e83c780, ffff88810e83c7d8)
-> ...
-> Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] SMP KASAN NOPTI
-> KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
-> 
-> Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
-> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
->  net/ipv4/inet_hashtables.c | 12 +++++-------
->  1 file changed, 5 insertions(+), 7 deletions(-)
-> 
-> diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-> index 59507d78b42f..95b8cb300284 100644
-> --- a/net/ipv4/inet_hashtables.c
-> +++ b/net/ipv4/inet_hashtables.c
-> @@ -263,7 +263,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
->  	bool update_fastreuse = false;
->  	struct inet_bind2_bucket *tb2;
->  	struct inet_bind_bucket *tb;
-> -	int bhash, l3mdev;
-> +	int bhash;
+- [Medium] The commit message says that on RTL8127A, TSO traffic "may
+  hang the chip" with the legacy Tx descriptor format.
+- [Medium] For TCPv6 GSO packets, rtl8169_tso_csum_v3()
+  (drivers/net/ethernet/realtek/r8169_main.c) puts no IP-version…
+- [Low] After this patch the in-tree descriptions of MAC OCP register
+  0xeb58 contradict each other for RTL8127A.
+
+--
+
+r8169: use new Tx descriptor format for TSO on RTL8127A
+
+This patch moves RTL8127A (RTL_GIGA_MAC_VER_80) to a new Tx descriptor
+layout in which the GiantSend (TSO) flags are carried in opts2. It adds
+rtl8169_tso_csum_v3() for that chip, and rtl_hw_start_8127a() now programs
+MAC OCP register 0xeb58 to select the new layout.
+
+> RTL8127A should be used with the new Tx descriptor format, where the
+> GiantSend (TSO) flags live in opts2. With the legacy format, TSO
+> traffic may hang the chip.
+
+[Severity: Medium]
+The commit message describes a chip hang that users can hit today. Should
+the patch carry a Fixes: tag and Cc: stable?
+
+RTL_GIGA_MAC_VER_80 has gone through rtl8169_tso_csum_v2() since the chip
+was added. That path puts TD1_GTSENV4/TD1_GTSENV6 in opts1. The chip was
+added in:
+
+Fixes: f24f7b2f3af9 ("r8169: add support for RTL8127A")
+
+rtl_init_one() also enables TSO/TSO6 by default for this chip:
+
+	if (tp->mac_version >= RTL_GIGA_MAC_VER_46 &&
+	    tp->mac_version != RTL_GIGA_MAC_VER_61)
+		dev->features |= dev->hw_features;
+
+Without the tag, stable trees that support RTL8127A would not pick up this
+fix.
+
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index 1da64c6e39e26..011ce0d57ecb2 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+
+[ ... ]
+
+> @@ -4365,6 +4373,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private *tp)
+>  {
+>  	rtl_set_def_aspm_entry_latency(tp);
+>  	rtl_hw_start_8125_common(tp);
+> +
+> +	/* enable new TSO descriptor layout */
+> +	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
+>  }
+
+[Severity: Low]
+rtl_hw_start_8125_common() also runs for RTL_GIGA_MAC_VER_80, and it
+already does this:
+
+	/* disable new tx descriptor format */
+	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
+
+The commit subject says the chip should use "the new Tx descriptor format".
+The tree uses that same name for bit 0 of 0xeb58. Here, though, bit 0 is
+cleared again and bit 1 is set instead, under a different name ("new TSO
+descriptor layout").
+
+Are bits 1:0 of 0xeb58 a 2-bit format field, where value 2 selects the
+layout that rtl8169_tso_csum_v3() produces? If so, could the comment in
+rtl_hw_start_8125_common() and the commit message be reworded so they
+agree? If not, is this the right bit to select the new layout?
+
+[ ... ]
+
+> @@ -5049,6 +5060,33 @@ static bool rtl8169_tso_csum_v2(struct rtl8169_private *tp,
+>  	return true;
+>  }
 >  
->  	bhash = inet_bhashfn(net, port, table->bhash_size);
->  	head = &table->bhash[bhash];
-> @@ -279,7 +279,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
->  		return -ENOENT;
->  	}
->  	if (tb->port != port) {
-> -		l3mdev = inet_sk_bound_l3mdev(sk);
-> +		int l3mdev = tb->l3mdev;
->  
->  		/* NOTE: using tproxy and redirecting skbs to a proxy
->  		 * on a different listener port breaks the assumption
-> @@ -304,10 +304,8 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
->  
->  		goto bhash2_find;
->  	} else if (!inet_bind2_bucket_addr_match(tb2, child)) {
-> -		l3mdev = inet_sk_bound_l3mdev(sk);
-> -
->  bhash2_find:
-> -		tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, child);
-> +		tb2 = inet_bind2_bucket_find(head2, net, port, tb->l3mdev, child);
->  		if (!tb2) {
->  			tb2 = inet_bind2_bucket_create(table->bind2_bucket_cachep,
->  						       net, head2, tb, child);
-> @@ -945,7 +943,6 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
->  	struct inet_hashinfo *hinfo = tcp_get_hashinfo(sk);
->  	struct inet_bind_hashbucket *head, *head2;
->  	struct inet_bind2_bucket *tb2, *new_tb2;
-> -	int l3mdev = inet_sk_bound_l3mdev(sk);
->  	int port = inet_sk(sk)->inet_num;
->  	struct net *net = sock_net(sk);
->  	int bhash;
-> @@ -1001,7 +998,8 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
->  	head2 = inet_bhashfn_portaddr(hinfo, sk, net, port);
->  
->  	spin_lock(&head2->lock);
-> -	tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, sk);
-> +	tb2 = inet_bind2_bucket_find(head2, net, port,
-> +				     inet_csk(sk)->icsk_bind_hash->l3mdev, sk);
->  	if (!tb2) {
->  		tb2 = new_tb2;
->  		inet_bind2_bucket_init(tb2, net, head2, inet_csk(sk)->icsk_bind_hash, sk);
+> +static bool rtl8169_tso_csum_v3(struct rtl8169_private *tp,
+> +				struct sk_buff *skb, u32 *opts)
+> +{
+> +	struct skb_shared_info *shinfo = skb_shinfo(skb);
+> +	u32 mss = shinfo->gso_size;
+> +
+> +	/* Only the TSO bits differ from v2 */
+> +	if (!mss)
+> +		return rtl8169_tso_csum_v2(tp, skb, opts);
+> +
+> +	if (shinfo->gso_type & SKB_GSO_TCPV4) {
+> +		opts[1] |= TD2_GTSENV4;
+> +	} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
+> +		if (skb_cow_head(skb, 0))
+> +			return false;
+> +
+> +		tcp_v6_gso_csum_prep(skb);
+> +	} else {
+> +		WARN_ON_ONCE(1);
+> +	}
+> +
+> +	opts[0] |= skb_transport_offset(skb) << GTTCPHO_SHIFT;
+> +	opts[1] |= TD2_LSO | TD2_GTSTCP | mss << TD1_MSS_SHIFT;
 
+[Severity: Medium]
+For TCPv6 GSO packets, neither descriptor word gets an IP version bit. The
+IPv4 branch sets TD2_GTSENV4 in opts2. The TCPV6 branch sets neither the
+legacy TD1_GTSENV6 in opts1 nor any opts2 bit. enum rtl_tx_desc_bit_2 also
+defines no IPv6 Giant Send bit.
+
+Both existing layouts mark IPv6 explicitly: TD1_GTSENV6 for TSO and
+TD1_IPv6_CS for checksum offload. NETIF_F_TSO6 is advertised and enabled
+by default for RTL_GIGA_MAC_VER_80. So TCPv6 GSO skbs reach this branch
+through rtl8169_start_xmit()->rtl8169_tso_csum_v3().
+
+Does the hardware treat a packet as IPv6 whenever TD2_GTSENV4 is clear? The
+rest of opts2 looks fully used, which would fit that design:
+
+  bits 0-17   VLAN and LSO
+  bits 18-28  MSS
+  bits 29-31  IPv4, TCP, UDP
+
+If the new layout does need an explicit IPv6 indicator, could IPv6 TSO
+frames be segmented as IPv4, or hang the Tx engine? In either case, could
+a short comment here document the intended behavior?
+
+> +
+> +	return true;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210020726.607-1-javen_xu%40realsil.com.cn
