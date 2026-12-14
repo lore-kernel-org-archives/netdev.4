@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241337;
-	b=ODGothSL94xG5VsP6zB6khNxalPQOrPNPO7XkXqRrXQwSjpozj6KhLfHZkLyGGaNEYOh
-	 0wOiNPs50GsmpsVAYKgGaDPfMJESLb+2bgMjvGKJP1pTPswC/yN4QzmJuPaoNMemAXv0K
-	 61UtiGuiY9VGx+yeDEMJHzAWxpQnwnSmwz3+iGUk7dDqwCx//OU2hXW6UM6dPftm994Am
-	 Zrr8ot39dCXfCSGMbDGZDlbXn2wxnOpGPGiy8YaCpFTECY90prnpNj10u1SA3jT20E6Wd
-	 X7r4kq91XxH945PCffmD2IE2yRz8VVFzJO8qUV0mk261Ot97Kch6OWEErJ9Zr3gpKlA==
+	t=1797241339;
+	b=Vth6zYU2Zuq7eQ9LP2bX/zlsVe7jxzEFe2nXpWeCWjEtMacgRDQnoYrK/WIMTM4RoQE2
+	 NAuwVHXOHe7N50e9/a5o9Ap+zToBISpPPmA6AMGP8/9U8+f7C3evg/4dgH3B32uLkfv8n
+	 OFSAhQ4Y4nc4v/mXvoLPS9RhAxKoIXlGSyvIsiFBRH2mWBU8MVWkfcEisApxkeo5uMzps
+	 pVJTa741WOoE2M/x6uVBlu7B0SLPf1WSwP3kjXx1PuL871SZRVk6XLlyn6P/amBsckfRa
+	 V/t2Fj9OZl/pQacuq65GfCDaN6ciF7sooKtSOB46ZMge6tkUiX5zwdipu65YCsajQhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241339;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CeOL+OKyc1zsasIiOpZpD0wKI8o3TfWz775xN+PoowQ=;
-	b=TtjWjwEfdvucE4at4NGrM35RT05BrHluRcXdNteN2OhDL9C5uZFPv/kJ7fLp9Stf1oVT
-	 ZPxODGtnBafVBfQ8k7eTk+sXVcTfthhNel/7/GyyYivRlEFER7hNOEBEqf8QvkjohSQ9l
-	 /ZwWh8Kdug7+/oY3yJ+2th4Kawj8Lb0vzRjQPyQep+7cYDgBlK89fQhgmFgdewT9uaZUB
-	 0gjlDWklEItz3+LqytHmJWc+VcCSpQLoiQUDLZc7GsYqrhAhrUYJFX2eFJF+CIeF3BymL
-	 I5B2V9nk5Hd0MNcl3OqI153q5Urrbg2rVLmc4ROwXAPgXyNKLWkhoqwCJj8oeVu3Ldw==
+	bh=CEFHzUa3Pb0+eDye4ZoiAQtpWpbgdGmNoV0dalufZmI=;
+	b=oGbkqOIkbmu1EUS7myuMvXvB9kr3SZ8jywPVpfvhuiHmIuVAUzDHd8pT/2+Vy7aZSgps
+	 kTUcRcB/RMkYbMIVlyKvFNyhwtJYx5lU+M+Beur8QItjInoA77h1QgaluazRyv1OCsGM0
+	 ayvgc61TGpA3AKaNDCYqIyO03zrwoDZGS4OxyKGu9bB2D3FIE2e0a4TcY1WaxH0iP2bfr
+	 6yBHxUl8xKsPU5kMvAJ9Y/s+1H2iooVryWi4WXwP2ujQXoTdI0wmCWNP9SspNdokpWxSW
+	 r+BQXwa8LZHoYI+4ljNlvvg+piIRIEbbTaMnHNP8DOR++s+wPS88J/7XmQ4DM2uM04Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xoyrm83D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0On4AyL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CD3606A329
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C509606A680
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xoyrm83D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D051F00936;
-	Mon, 14 Dec 2026 09:42:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0On4AyL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16F641F00936;
+	Mon, 14 Dec 2026 09:42:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241337;
-	bh=CeOL+OKyc1zsasIiOpZpD0wKI8o3TfWz775xN+PoowQ=;
+	s=k20260515; t=1797241338;
+	bh=CEFHzUa3Pb0+eDye4ZoiAQtpWpbgdGmNoV0dalufZmI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Xoyrm83DZqXFW5aN2DxEBC9jMshvuU/SxpXbaR9hZAFBHn9NTgEFw+MR6SQUOA/HF
-	 W9nYIu/8viwHFqRdmZOjN4mYZU8BPmp5c/dF6Z7pBurpue8wNxUe9MJE1pS1qyhzSj
-	 2LxT254XetMHl3T+5Ko+oMREWFVP3aZW1fhxQPPXvXflT0WVr19wx+x8QqzNCdFVVF
-	 wVgmJ5fVKORaipmxIbaCmfjnhfqy5ncuHPkrMejpy9gSYF0HXhHVZEgVMS+MgpUW03
-	 lf20Udw1pgfAwAXaDNR99xm5G0wFbJTRRoYfnBQkcqIbJYu7nG3idVftUE/Aa9NWe1
-	 LJFnZGUvARiBA==
-Subject: Re: [PATCH net-next 7/8 repost1] net/sched: taprio: commit per-TC
- max-sdu and fp only with the schedule
+	b=Z0On4AyLYGdPnZSOxgAcNHVImxHaWsU7tLt7baMyD9BbUkBLZB1Q8ZORJZCnjd1uh
+	 IXzxfQoKuQiIkF4WkXiXPWdTgXai04+GgmHli9SzYRswQZ91xgZYM9PONsViNlIYGo
+	 9fSsaJJ/0jGiYysYxNFb9nePHhLxI3YbUQc7C7JXD4bP32nrDbjOb5nt4BGm+rwPTc
+	 +RlOCFJEEpVxvZwxdNlb9Q68kQP1jHc9eJKmMwxqpbdEHjhtSNTqdoJWObF+gZtuOS
+	 vajkkVo9BTi5uEBHXbgRyHllXzzlW4sNjv3OmwpXmrlIIf8Y7fxt1Ry0hUupRTwQm4
+	 6lgeR9zDjir2g==
+Subject: Re: [PATCH net-next 8/8 repost1] selftests: tc-testing: cover failed
+ changes that must not commit
 From: netdev-bot+sashiko@kernel.org
 To: jhs@mojatatu.com
 Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jiri@resnulli.us,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, fejes@inf.elte.hu,
  vladimir.oltean@nxp.com, shawnq1@163.com, victor@mojatatu.com
-Date: Mon, 14 Dec 2026 09:42:16 +0000
-Message-ID: <179724133635.3136.1704584153445259954@kernel.org>
-In-Reply-To: <SER-FAOP.v1.r1.20261210035509-7@mojatatu.com>
-References: <SER-FAOP.v1.r1.20261210035509-7@mojatatu.com>
-X-sashiko-severity: Medium
+Date: Mon, 14 Dec 2026 09:42:17 +0000
+Message-ID: <179724133765.3136.10637596412566132695@kernel.org>
+In-Reply-To: <SER-FAOP.v1.r1.20261210035509-8@mojatatu.com>
+References: <SER-FAOP.v1.r1.20261210035509-8@mojatatu.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,157 +65,134 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In full-offload mode, taprio_change() programs the NIC with
-  the new per-TC queueMaxSDU and frame-preemption settings before the…
-- [Low] The comment above taprio_update_queue_max_sdu() in
-  net/sched/sch_taprio.c (lines 294-297) still says the function takes…
+- [Low] Test 9c28 in tools/testing/selftests/tc-testing/tc-
+  tests/qdiscs/fq.json is named "Change FQ with an invalid bucket log…
+- [Low] Test 244e in tools/testing/selftests/tc-testing/tc-
+  tests/qdiscs/fq_pie.json is named "Change FQ-PIE with an invalid flow…
 
 --
 
-net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
+selftests: tc-testing: cover failed changes that must not commit
 
-Before this patch, taprio_parse_tc_entries() wrote the parsed per-TC
-max-sdu and fp values into the qdisc before taprio_change() had finished
-validating the request. With this patch the parser fills caller-owned
-arrays, and the arrays are passed to taprio_update_queue_max_sdu() and
-taprio_enable_offload(). The values are committed to q->max_sdu[] and
-q->fp[] only after the start time has been validated.
+This adds tdc cases for the fq, fq-pie, htb and fw change paths. Each case
+sends a request the kernel has to reject and then checks that the live
+state did not change. The cases are meant to fail on an unpatched kernel
+and pass once the series' fixes are applied.
 
-Link: https://lore.kernel.org/netdev/20261022144820.66976-1-shawnq1@163.com/
-
-> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-> index 5a1dca9d5e9de..da1558965ae1e 100644
-> --- a/net/sched/sch_taprio.c
-> +++ b/net/sched/sch_taprio.c
-> @@ -297,7 +297,8 @@ static int duration_to_length(struct taprio_sched *q, u64 duration)
->   */
->  static void taprio_update_queue_max_sdu(struct taprio_sched *q,
->  					struct sched_gate_list *sched,
-> -					struct qdisc_size_table *stab)
-> +					struct qdisc_size_table *stab,
-> +					const u32 *user_max_sdu)
->  {
->  	struct net_device *dev = qdisc_dev(q->root);
->  	int num_tc = netdev_get_num_tc(dev);
-> @@ -307,7 +308,7 @@ static void taprio_update_queue_max_sdu(struct taprio_sched *q,
->  	int tc;
->  
->  	for (tc = 0; tc < num_tc; tc++) {
-> -		max_sdu_from_user = q->max_sdu[tc] ?: U32_MAX;
-> +		max_sdu_from_user = user_max_sdu[tc] ?: U32_MAX;
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+> index 24faf4e12dfa0..9850915e8034a 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+> @@ -399,5 +399,20 @@
+>          "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 1p",
+>          "matchCount": "1",
+>          "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
+> +    },
+> +    {
+> +        "id": "9c28",
+> +        "name": "Change FQ with an invalid bucket log keeps the limits unchanged",
+> +        "category": ["qdisc", "fq"],
+> +        "plugins": {"requires": "nsPlugin"},
+> +        "setup": [
+> +            "$TC qdisc add dev $DUMMY handle 1: root fq limit 10000 flow_limit 100"
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq limit 5555 flow_limit 6666 buckets 1",
+> +        "expExitCode": "2",
+> +        "verifyCmd": "$TC qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p",
 
 [Severity: Low]
-This isn't a bug, but the comment above taprio_update_queue_max_sdu()
-still describes the old input:
+The test name says "limits", and both the setup and the rejected change
+set flow_limit. The matchPattern only checks limit, though. Should it also
+check that flow_limit is still 100p?
 
-/* Sets sched->max_sdu[] and sched->max_frm_len[] to the minimum between the
- * q->max_sdu[] requested by the user and the max_sdu dynamically determined by
- * the maximum open gate durations at the given link speed.
- */
+In fq_change(), sch->limit and q->flow_plimit are committed by two
+separate writes:
 
-The function now reads user_max_sdu[], and taprio_change() passes an
-uncommitted stack copy there. Should the comment be updated to name the
-new parameter?
+net/sched/sch_fq.c:fq_change() {
+    ...
+	if (tb[TCA_FQ_FLOW_PLIMIT])
+		WRITE_ONCE(q->flow_plimit,
+			   nla_get_u32(tb[TCA_FQ_FLOW_PLIMIT]));
+    ...
+}
 
-[ ... ]
+Suppose a later change commits q->flow_plimit before the BUCKETS_LOG check
+returns -EINVAL, while sch->limit is still protected. This test would keep
+passing.
 
-> @@ -1983,6 +1975,7 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
->  			 struct netlink_ext_ack *extack)
->  {
->  	struct qdisc_size_table *stab = rtnl_dereference(sch->stab);
-> +	u32 max_sdu[TC_QOPT_MAX_QUEUE], fp[TC_QOPT_MAX_QUEUE];
->  	struct nlattr *tb[TCA_TAPRIO_ATTR_MAX + 1] = { };
->  	struct sched_gate_list *oper, *admin, *new_admin;
->  	struct taprio_sched *q = qdisc_priv(sch);
+Other tests in this file already match the longer form:
 
-[ ... ]
+        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p flow_limit 100p",
 
-> @@ -2088,10 +2086,10 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
->  	if (err < 0)
->  		goto free_sched;
->  
-> -	taprio_update_queue_max_sdu(q, new_admin, stab);
-> +	taprio_update_queue_max_sdu(q, new_admin, stab, max_sdu);
->  
->  	if (FULL_OFFLOAD_IS_ENABLED(q->flags))
-> -		err = taprio_enable_offload(dev, q, new_admin, extack);
-> +		err = taprio_enable_offload(dev, q, new_admin, max_sdu, fp, extack);
->  	else
->  		err = taprio_disable_offload(dev, q, extack);
->  	if (err)
-> @@ -2127,6 +2125,11 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
->  	if (err)
->  		goto unlock;
->  
-> +	for (i = 0; i < TC_QOPT_MAX_QUEUE; i++) {
-> +		WRITE_ONCE(q->max_sdu[i], max_sdu[i]);
-> +		WRITE_ONCE(q->fp[i], fp[i]);
-> +	}
-> +
+Could 9c28 use the same pattern?
 
-[Severity: Medium]
-In full-offload mode, can this leave q->fp[] and q->max_sdu[] out of sync
-with what the device was just programmed with?
+> +        "matchCount": "1",
+> +        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+>      }
+>  ]
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+> index 229fe1bf4a906..74462ee716038 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+> @@ -40,5 +40,20 @@
+>          "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 1p",
+>          "matchCount": "1",
+>          "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
+> +    },
+> +    {
+> +        "id": "244e",
+> +        "name": "Change FQ-PIE with an invalid flow count keeps the limit unchanged",
+> +        "category": ["qdisc", "fq_pie"],
+> +        "plugins": {"requires": "nsPlugin"},
+> +        "setup": [
+> +            "$TC qdisc add dev $DUMMY handle 1: root fq_pie limit 10240 flows 1024"
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq_pie limit 123 flows 1",
 
-taprio_enable_offload() sends the local fp[] and max_sdu[] to the driver
-through ndo_setup_tc(TC_SETUP_QDISC_TAPRIO), as
-offload->mqprio.preemptible_tcs and offload->max_sdu[]. After that, the
-checks below can still jump to unlock and skip this commit loop:
+[Severity: Low]
+Is "invalid flow count" the right name for this test? The value used here,
+flows 1, is inside the valid range [1..65536].
 
-	if (tb[TCA_TAPRIO_ATTR_TXTIME_DELAY]) {
-		if (!TXTIME_ASSIST_IS_ENABLED(q->flags)) {
-			...
-			err = -EINVAL;
-			goto unlock;
+In fq_pie_change(), the immutability check comes before the range check:
+
+net/sched/sch_fq_pie.c:fq_pie_change() {
+    ...
+		if (q->flows) {
+			NL_SET_ERR_MSG_MOD(extack,
+					   "Number of flows cannot be changed");
+			goto flow_error;
 		}
-	...
-	err = taprio_get_start_time(sch, new_admin, &start);
-	if (err < 0) {
-		...
-		goto unlock;
-	}
+		if (!flows || flows > 65536) {
+    ...
+}
 
-The txtime-delay check fails every time on a full-offload qdisc, because
-full offload and txtime-assist are mutually exclusive. So a change on a
-full-offload qdisc that carries TCA_TAPRIO_ATTR_TXTIME_DELAY along with
-new TC entries reprograms the device and then returns -EINVAL. When that
-happens, the hardware has the new preemptible TC mask and per-queue
-max-sdu, while q->fp[] and q->max_sdu[] keep the old values.
+On a change, q->flows is already allocated. That means only the "Number of
+flows cannot be changed" branch runs, and the range check is never reached.
 
-taprio_dump_tc_entries() reports READ_ONCE(q->fp[tc]). User space would
-then see a TC as express while the MAC is preempting it.
+The commit message calls this "an immutable flow count", which fits what
+the test does. In 9c28 in the same patch, though, "invalid" means out of
+range (buckets 1).
 
-Before this patch, q->fp[] and q->max_sdu[] were written in
-taprio_parse_tc_entries(), before the offload. In this failure case they
-therefore matched the device.
+Would it be clearer to rename this test, for example to "immutable flow
+count"? If out-of-range coverage is also wanted, it could go in a separate
+case.
 
-The commit message says:
+> +        "expExitCode": "2",
+> +        "verifyCmd": "$TC qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 10240p",
+> +        "matchCount": "1",
+> +        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+>      }
+>  ]
 
-  "In full-offload mode the device is still programmed before the
-  last two checks, so a rejection from either of them leaves the device
-  running the new schedule; that rollback is tracked separately."
-
-The missing hardware rollback is not new. The software and hardware split
-of fp/max_sdu does come from moving the commit point, though.
-
-Could the txtime-delay check move ahead of taprio_enable_offload(), since
-it only validates configuration? Alternatively, could fp/max_sdu be
-committed right after a successful offload?
-
->  	setup_txtime(q, new_admin, start);
->  
->  	if (TXTIME_ASSIST_IS_ENABLED(q->flags)) {
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v1.r1.20261210035509%40mojatatu.com
