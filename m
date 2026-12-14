@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797291529;
-	b=riQ1oD6EkByvK+zIGJNeTSDYstpUglENUkXEdmTGDoEXNZjD+KglY7B/5uZkZhHbZRrk
-	 tJT+vvjELd3VmLB1rZYsR31ukmGBMETj8V0OuLU1CAARufWOJ0LqQ6SHIeTxTeFiR42OO
-	 AZ725ruDiyCvhDk9NzqdFbRcnTEGEoMruQTZunpU5tYM8d3SgWRU/904hVKZHeae74hAn
-	 Ye0EOBX9R1tTo5iOHsaWBxU++gKc+8Q37I4N3QDlYXiPVNPZ+hG5jRvvxwyW3o4OWkmqz
-	 5zO408lQC5RQYShXu46Eo9fGHeZwkVerogKxdSZtlstX1I1wi31XOU8KNqCm67BgFRw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797291520;
+	b=pju3NG/IGEMEelX0zFO6UJzTr9aoNnj/DBvaCFCS3jf3cfy/J9Z6SihytjeNP8hSQVWk
+	 4OM0biQEMk6YJTfv9MjqaKyq6JKuhNHZvHLqbivs6u8316Dn7DFbGeRQnSLW4f7X39Sz2
+	 jI66JGIqNVq5gmfge4IBHA6bjM3GHq2fm9/LTjzo/LE/glb4NhxlQZr4yKqWRxh7Lylqm
+	 jSa2E1GNEV6/f1RWiveHq9nbvxvJ2kB8eC4E1wGwDHorlo710bLAd/xLmh1GmfXqYwcSO
+	 /D4piLZi1xdm5mya0cG9BdDbgbQh1+hgaeJCRbEs3HjwnFfBIROut0t0AczcaSQcH5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291529;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cpfiKIsL22Q3l3RLaHKS0sh4nCtAxxAW1QjiBK0+yTY=;
-	b=fVu68ntZOIyW0E+bDcmC9kREveuQcswo0DGbsInTMlFOIob1vbiypI9ANs5GD5IlACpl
-	 2t8QLKAXvn/oas8ofntMUzE5rbVRsaFqtE7kdEiqTH2CIezBZHPEnO9WyTK4H10eizUIy
-	 pD72zkFW5soH5oR3d8Z38IHvyODPVy45R6yyR23rGAU5k81HL9X/Ebw53ryd484pTvcKj
-	 Znieg/mZSYmLuOYhjyzyQVA7ZVRZbbZPkqNAhlcFRzhx6Jr00ikw/ek67pbyRvAlPM2lI
-	 R/EuaTFzmWFS6l8seiDv+lvuWueTi1xPlvKuAjtRsZzfYJZVoEaXfcRNdqNKhxBq8Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291520;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=x3VuSvx+mk9PW6EvpIYo5ndtIOvGtROdKo/624a8pZE=;
+	b=ioq6yr+KIqhQVla6CRJnWWrn02QYYK9Wzaa5Ylt1d1NrHwh8b3HOPYq+Km/kFNgybA6D
+	 dbIbaKiRHPwG4gedMkSRg0K1KteIrmQKpIfXy7Z4cGcPIZtVMBoi2Zp6+N29Fd1hZPS7F
+	 SMrdOt3O5M4x8xkJDRW6cgIlYKPDiLAbmtoC/PuT/IIa5E1xwAfZx2FAypDUC2Dc/SOn5
+	 SXmnf4oQRBr8fDiBzlQ4SI8zt+IlOgqYfFgm1IVQaN7O6AKCIV3H/oerd7Evbhq2EYaHY
+	 ZzkL+OXDV+5efdXw+WUmD07efd9PSiPVvT996JT1Fzc3s6qXELgLZSludf6pVP9ZXog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiWlsC88;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKLUuihR;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D133060A3822;
-	Mon, 14 Dec 2026 23:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FC9606A331;
+	Mon, 14 Dec 2026 23:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiWlsC88
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKLUuihR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797291529;
-	b=i4rXfmrsZVmJkTMB0vWTPGDVOGhjKpotKQC7ZJjvEBDCMY81juyOIANSvjASThYVgr2x
-	 VRLLEKEv5dMAsvZNXkt+H5aAQqBy7vYS6NanMOmjWmVGoz7vJO8wO5ZhWHuXcj8q9AUOa
-	 WcOKu2bnTh9FfAw7OPqtbmYzz8+0BVNo06yx089qzcamsDogyqY5KD2KJ88K+B6bdNVcE
-	 gWK1tNx/aXbYh/8oD+PTCnC6zlL96OaxMLwPnnRJJe9r0q27kUT7SvfabmH4drxPb8MNH
-	 RsPPjLsQhWT8Y5aZsX3fA9AE9x2GdmQxW7pdbG6zalA7HbWh4uEYO26wbYF+X47UBXg==
+	t=1797291520;
+	b=KiqCWBc82cbJa1kfm/Bhm0lYRwFPVQmvLSBO5qhkDp3qYOU4nYJJpUR21GdJ/hb3PNoY
+	 ean+2aO3yOWXeSQJbcfQKq0CafVzQObrGpt/iuAOP+3nWJmRw7ganpEtKADiXmH6vh/s+
+	 LXDbWgvg6iSgSxryhcJGRn3ckAbiN0wbpEBCGRLemNrD52c0w3CQOttqsekGpgUYrCdqk
+	 dt3IYKXnQkUc7QrlpDa9mq7HaBt09Hol9M7JTn/l1g/pGocrWO+2LGcgLusFcNsnxzDON
+	 PfpJJid2OAz5G+3H8Uc9PqKljjvognudXwus8Fd22Z2ZO5j7b42flCC6aFx5LqiCogQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797291529;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1797291520;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cpfiKIsL22Q3l3RLaHKS0sh4nCtAxxAW1QjiBK0+yTY=;
-	b=cwgGP1/+mySiBafzm7fxDdOIZkmF5pvpsYh37GmmBIriCjKk9ZOYP3mTX99HK/geE3Lv
-	 ogucUixKBKisrbNBZ+m5SVwfLnsrprSp2DKlWovNgMvf/tu1PhOlgp8HBFW+Sra7zApDb
-	 4bHNo3B86ZLo0fXmJYSRS/qtQMMw5oWpExmmxS4M3L/wRFcLdtT1Ud1dL6u5ik+CS3rbm
-	 hITvQcSlCiYtbPLKlBDPx2UQfUdy00mf/sXzFV94xm5PpAwqhyJtqYW/hfKT1drYIXzXm
-	 bRfAJIKNakQ3rNkNOfGgT0d9AmBQHeqVyohPNPkFiRY7MNapM0jvBXyf3beuyBqccFA==
+	 X-Original-From:Reply-To;
+	bh=x3VuSvx+mk9PW6EvpIYo5ndtIOvGtROdKo/624a8pZE=;
+	b=nuAeBqUQWEBRpB+PCd6jomAf0bFVmAem4SSOiIeG53DIg2r8Ig/42AsPlSVGPHxGLnK+
+	 Ur7VVr3i9hCiKgSnZElm0R0dH/9/G3EkqhYaBgW1xLsAp8yhfe1LqXxxy04D6+9zmMaah
+	 AADVIpvSsS+ecU7yl7LQES1H2c29zigmdjwpOvezYfUs5dYmlhQt9UtKlCE5O1ZAOcwzi
+	 8jR/XIcbiCxn7QE9bUQ/FmLrLyPugMuRSXRFcKgrFrJroe3REjy9tx5ONRSLEWhaApzxX
+	 t+5jeqU52uH929xJONv/mvZ0A5C+6klDlPV45VObXoKP83tDxA/ddqFDZPaZ/CuniWA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CDCC61F0156C;
-	Mon, 14 Dec 2026 23:38:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E28151F00936;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291529;
-	bh=cpfiKIsL22Q3l3RLaHKS0sh4nCtAxxAW1QjiBK0+yTY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XiWlsC881YfTAIH5O42RUptOKXDsVNDnLFna7xdMhKzbZOdeoIClGXwTj7L0od7mi
-	 /eSeLLJngAD9Vo5q2q+lFAy11a9DGlNvb9KyH+qMVvKjCrqnH7ZVa13yNiv9z5EF1H
-	 jdqzu/5oxv7B6r5uhj/ImgB8CiQuK09ydWcT0Whf7sJDqY5UCjbVAgWccnOtlEDKwm
-	 X7SKLXvHTp2CJUAt+mCxb5pGqnt/JAQiuL308ApCk6ltuSYwT7VpAwUEa9AZuc6naq
-	 vfNg/GF4kXIaaCUin6p+ligqHSwg2PW4yHlCCicbiht6fGrYmnYr10kAxxNDmTDjej
-	 R0ry7kjWkoVGg==
+	s=k20260515; t=1797291520;
+	bh=x3VuSvx+mk9PW6EvpIYo5ndtIOvGtROdKo/624a8pZE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YKLUuihR8rYsZZEDlvy0obHiX1659lid93CT0BcM5WrWEKmSf66VeQHflzk/kkyiV
+	 2vx2YRXLuYU3EqN4a7T5bCVe1Sd/TLOrfqhN3IRt4p1UB+pht6XA/CaSavJBwzBXz2
+	 l3qJJx0SjhDFsBZx/jkAYEK1STkQ+AhzBjiBXfg2WbLVHetz8jrzdwueqrcSJ74Ju4
+	 rsnz5to4kKVVV9Elx0RprO3+/65nih1tM6PJJuYSxuPUGu9NV7QbcpbQknwn9R6nvg
+	 wRaaELk56SOJPG7SxhUsRLaS0Q6iXyKVl31q81irKLNepCogqmxyH3OQK0xjKBqiim
+	 nyWOQPFIShVyg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D3B7D53DEC;
-	Mon, 14 Dec 2026 23:38:38 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 33CC053DD4;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
 From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Mon, 14 Dec 2026 15:38:06 -0800
-Subject: [PATCH net-next v14 07/15] net: ethernet: oa_tc6: Support for
- hardware timestamp
+Subject: [PATCH net-next v14 00/15] Support for onsemi's S2500 10BASE-T1S
+ MAC-PHY
+Date: Mon, 14 Dec 2026 15:37:59 -0800
+Message-Id: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,9 +85,14 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-s2500-mac-phy-support-v14-7-75475944266b@onsemi.com>
-References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANh9IGsC/3XRzW7DIAwA4FeZOI/JhvC3095j2gEIrJnUJApp1
+ Krqu49k05IJcUHix5+NfScpTF1I5PXpTqawdKkb+rzB5vmJ+JPtPwPt2nxAGDAJEpAmJgDo2Xo
+ 6nm40XcZxmGbaRG6DYRCd4iTHjlOI3XWD30kfZtqH60w+fm7SxX0FP6/s+vbUpXmYblsNS7NF/
+ GYTlWxLQ4G2IWfzyL1s9dvQp3DuXvxw3pIs4sBgU2NEZrTRqnGKRcVEwcgDw0yNkZlB7YMy+Zo
+ rLBi1Mwp0jVGZaZT2Wilr0ZqC0TtjWJXRmVEBEK31nkPJmD8GAaqfMmuLfYgBW3AR2oJB2B0EW
+ XMQMsTRCSuN08KpEsIDhLwK4foxizoPFI1gvoTYAWLVqSNbKxJKaCFaY2LZIeQ7lJcqxDNkmQE
+ dbcuk4f+gx+PxDfAhWf9fAwAA
 To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
@@ -106,1371 +112,245 @@ Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>,
  netdev@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
  Jerry Ray <jerry.ray@microchip.com>, 
- Ciprian Regus <ciprian.regus@analog.com>
+ Ciprian Regus <ciprian.regus@analog.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=45120;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797291488; l=10999;
  i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=tFm+vbFsPO325ygGNrQ8XmsqjzDMibbgXCO4mbaAKxQ=;
- b=oY8B40UQXviNnysUCFTU2hyWM5IsCgl40yzXao+tG8WzGyRyB2SqCJ+LIBIRZ9KRU4Yfj7C5h
- 6y6c/Eh893CBnRPQljVlRMOuowA9+n5QsG3bYB4AZuDXDSVSE8YSAa2
+ bh=yMynYzIz5U2kh4UAVaF7Zr1s+dIO6tG6YeHnCdAU8h8=;
+ b=M1mC8T11zvKCeKedxNJBi98vmC4aNAC+codLRSesDwIA0sC/l2Dczf8R7kQQMatS+GrdHRtf4
+ k6foYv0W7rDDQ9Dxs9oT6SGZfHMgVy8WXuH+2EQWqd+4lOIZIuBHQqE
 X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
  pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
 X-Endpoint-Received: by B4 Relay for
  Selvamani.Rajagopal@onsemi.com/20260531 with auth_id=803
 X-Original-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 Reply-To: Selvamani.Rajagopal@onsemi.com
-Content-Transfer-Encoding: 7bit
 
-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+This patch series brings support for onsemi's S2500, an
+IEEE 802.3cg compliant 10BASE-T1S Ethernet transceiver with an
+integrated Media Access Controller (MAC-PHY).
 
-PTP register/unregister calls are implemented in oa_tc6_ptp.c. The
-PTP clock operations are provided by the vendor driver, as the PHC
-registers are vendor specific.
+The driver works with the OA TC6 framework that is already
+present, and supports hardware timestamping. The framework gets
+hardware timestamp support, a quirk to map MDIO_MMD_VEND1 to a
+vendor MMS, an API to set the TX credit threshold, an RX
+cut-through quirk and handling of the frame drop (FD) bit. It
+also moves to its own directory. A device tree binding is added
+and the framework documentation is updated.
 
-Export helpers for the vendor driver's ndo_hwtstamp_set/get and
-ethtool get_ts_info/get_ts_stats callbacks to support the hardware
-timestamp feature.
+Through ethtool, the driver provides a register dump, MAC, PHY
+and RMON statistics, timestamp statistics and self-test,
+including PHY loopback.
 
-Hardware timestamp functions that handle the traffic are generally
-placed in oa_tc6_main.c. Rest of the timestamp functionalities,
-mostly helper functions are in oa_tc6_tstamp.c.
+As S2500 has an internal PHY, onsemi's PHY driver is extended to
+support it. A new PHY core helper, genphy_loopback_no_speed(), is
+added for its loopback and is also used by the dp83867 driver.
 
-If the next timestamp capture register is still in use, the frame is
-sent without a timestamp request and the TX timestamp error counter
-is incremented. Normal traffic without timestamp request is not
-affected.
+Changes to the current behavior:
+- NCN26000: enhanced noise immunity (ENI) is now enabled and
+  disabled together with PLCA.
+- OA TC6 framework users: frames flagged with FD are dropped,
+  received frames shorter than an Ethernet header are dropped,
+  and drivers selecting OA_TC6 now depend on PTP_1588_CLOCK_OPTIONAL
 
-Practically, an application using hardware timestamp is not
-expected to hit this scenario as three timestamp capture registers
-are plenty considering the amount of traffic expected in such
-applications.
-
-When timestamping is enabled, the MAC-PHY prepends an 8-byte timestamp
-to received frames. The RX skb is now OA_TC6_TSTAMP_SZ bytes larger,
-so a full-MTU frame is not dropped for lack of tailroom. RX frame
-shorter than ETH_HLEN (plus 8 bytes when timestamp is present) is
-dropped now and counted in rx_length_errors and rx_errors.
-
-TX timestamps are reported to the stack with skb_tstamp_tx() once the
-MAC-PHY signals the capture. For RX, the prepended timestamp is parsed
-into the skb's hardware timestamp.
-
-A netdevice notifier registered in oa_tc6_init() releases the skbs
-waiting for a TX timestamp when the interface goes down.
-
-With timestamp support, the OA_TC6 framework depends on
-PTP_1588_CLOCK_OPTIONAL. Drivers selecting OA_TC6 must add this
-dependency to avoid a link failure when PTP_1588_CLOCK is built as a
-module.
-
-The hardware timestamp configuration is applied by the threaded IRQ
-handler. hwtstamp_set() waits up to 100 ms for the threaded IRQ handler
-to pick up the request and returns -ETIMEDOUT if the wait times out.
-
+To: Andrew Lunn <andrew@lunn.ch>
+To: Heiner Kallweit <hkallweit1@gmail.com>
+To: Russell King <linux@armlinux.org.uk>
+To: David S. Miller <davem@davemloft.net>
+To: Eric Dumazet <edumazet@google.com>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
+To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>
+To: Richard Cochran <richardcochran@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Simon Horman <horms@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Piergiorgio Beruto <piergiorgio.beruto@gmail.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: Jerry Ray <jerry.ray@microchip.com>
+Cc: Ciprian Regus <ciprian.regus@analog.com>
 Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
----
-changes in v14
-  - Restore CONFIG0 register with its original value, if update to
-    CONFIG0 fails, on best effort basis.
-changes in v13
-  - Drop the queued TX frame on interface down.
-  - Remove the unchanged timestamp configuration shortcut.
-changes in v12
-  - Netdev notifier added to clean up waiting skbs.
-  - Moved hardware timestamp set operation to threaded IRQ handler.
-  - Improved the comments section of oa_tc6_get_ts_info
-  - Updated commit message for the recent changes
-  - Timestamp-requested TX frame is sent without timestamp when no
-    capture register is free.
-changes in v11
-  - Changed oa_tc6.c to oa_tc6_main.c in commit message. Also
-    added skb size change in the commit message.
-  - Fixed the issue of accidentally enabling software timestamping
-    when PTP clock is not registered in oa_tc6_get_ts_info callback
-  - Reference to ioctl in commit message is dropped as the helper is
-    removed
-changes in v10
-  - Added protection to skb queue handling when timestamp
-    feature is enabled/disabled.
-changes in v9
-  - Moved the vend1_mms initialization to the correct patch
-  - Fixed the confusing goto statements to return true or false
-  - Changed the magic number offset to index into array of names.
-  - Checking valid tsc instead of relying on SKBTX_IN_PROGRESS
-    as life of this flag may not be 100% internal to the driver
-changes in v8
-  - Moved few timestamp definitions to header file from source file.
-  - Improved logic in handling timestamp capture register events.
-  - timestamp skb queue is protected inside spinlock
-  - Removed unnecessary ioctl callback
-changes in v7
-  - Fixed the parameter name mismatch in function prototype and
-    definition
-  - CONFIG0 is set with 64 bit timestamp support by default.
-  - Added information about return value for API documentation.
-changes in v6
-  - Fixed the issue of function parameter in oa_tc6_get_ts_stats
-    not described in comments section for documentation.
-  - Avoided typecasting __be32 as u32
-changes in v5
-  - As subtracting skb len by FCS size is considered bug, changes
-    are removed. Will be fixed in stable branch (net repo)
-changes in v4
-  - Fixed the condition check for subtracting the FCS size
-    from skb len.
-changes in v3
-  - Replaced warning printk with ratelimited printk
-  - Checking the hardware register before enabling hardware
-    timestamp
-changes in v1
-  - Added hardware timestamp support to the OA TC6 framework.
----
- MAINTAINERS                                  |   1 +
- drivers/net/ethernet/oa_tc6/Kconfig          |   1 +
- drivers/net/ethernet/oa_tc6/Makefile         |   2 +-
- drivers/net/ethernet/oa_tc6/oa_tc6_main.c    | 368 +++++++++++++++++++++++++--
- drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c     |  67 +++++
- drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h |  57 +++++
- drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c  | 320 +++++++++++++++++++++++
- include/linux/oa_tc6.h                       |  25 ++
- 8 files changed, 823 insertions(+), 18 deletions(-)
+Changes in v14:
+- Added a best effort logic to restore previous unicast MAC
+  filter settings, in case update to unicast MAC filter settings
+  fails.  This helps if the failure is due to occassional,
+  transient SPI errors
+- Similar best effort logic is added to OA TC6 frame work when
+  update to CONFIG0 register fails.
+- Link to v13: https://lore.kernel.org/r/20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c115ace538a8..653532088bd9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -21039,6 +21039,7 @@ F:	drivers/rtc/rtc-optee.c
- 
- OPEN ALLIANCE 10BASE-T1S MACPHY SERIAL INTERFACE FRAMEWORK
- M:	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
-+M:	Selvamani Rajagopal <selvamani.rajagopal@onsemi.com> (timestamp support)
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/networking/oa-tc6-framework.rst
-diff --git a/drivers/net/ethernet/oa_tc6/Kconfig b/drivers/net/ethernet/oa_tc6/Kconfig
-index ec2787eae4b1..904366a5c339 100644
---- a/drivers/net/ethernet/oa_tc6/Kconfig
-+++ b/drivers/net/ethernet/oa_tc6/Kconfig
-@@ -6,6 +6,7 @@
- config OA_TC6
- 	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
- 	depends on SPI
-+	depends on PTP_1588_CLOCK_OPTIONAL
- 	select PHYLIB
- 	help
- 	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
-diff --git a/drivers/net/ethernet/oa_tc6/Makefile b/drivers/net/ethernet/oa_tc6/Makefile
-index c51621fae8be..a645584bdca0 100644
---- a/drivers/net/ethernet/oa_tc6/Makefile
-+++ b/drivers/net/ethernet/oa_tc6/Makefile
-@@ -4,4 +4,4 @@
- #
- 
- obj-$(CONFIG_OA_TC6) += oa_tc6.o
--oa_tc6-objs := oa_tc6_main.o
-+oa_tc6-objs := oa_tc6_main.o oa_tc6_ptp.o oa_tc6_tstamp.o
-diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-index 341d13c97f91..3bb274d0f647 100644
---- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-+++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-@@ -12,9 +12,22 @@
- #include <linux/interrupt.h>
- #include <linux/mdio.h>
- #include <linux/phy.h>
-+#include <linux/bitops.h>
-+#include <linux/net_tstamp.h>
-+#include <linux/timekeeping.h>
- 
- #include "oa_tc6_std_def.h"
- 
-+struct oa_tc6_ts_info_rx {
-+	bool rtsa;
-+	bool rtsp;
-+};
-+
-+struct oa_tc6_ts_info_tx {
-+	ktime_t hwtstamp;
-+	u8 tsc;
-+};
-+
- static int oa_tc6_spi_transfer(struct oa_tc6 *tc6,
- 			       enum oa_tc6_header_type header_type, u16 length)
- {
-@@ -49,6 +62,222 @@ static int oa_tc6_get_parity(u32 p)
- 	return !((p >> 28) & 1);
- }
- 
-+static struct oa_tc6_ts_info_tx *oa_tc6_tsinfo_tx(struct sk_buff *skb)
-+{
-+	return (struct oa_tc6_ts_info_tx *)(skb->cb);
-+}
-+
-+static struct oa_tc6_ts_info_rx *oa_tc6_tsinfo_rx(struct sk_buff *skb)
-+{
-+	return (struct oa_tc6_ts_info_rx *)(skb->cb);
-+}
-+
-+static u8 oa_tc6_next_tsc(u8 tsc)
-+{
-+	return tsc < OA_TC6_TTSCC_REG_ID ? tsc + 1 : OA_TC6_TTSCA_REG_ID;
-+}
-+
-+/* Pause new timestamp requests while an off request is pending. */
-+static void oa_tc6_req_tx_hwtstamp(struct oa_tc6 *tc6, struct sk_buff *skb)
-+{
-+	u8 tsc;
-+
-+	lockdep_assert_held(&tc6->tx_skb_lock);
-+
-+	if (!skb || !(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP))
-+		return;
-+
-+	if (tc6->ts_cfg.tx_type != HWTSTAMP_TX_ON ||
-+	    (tc6->ts_cfg_req &&
-+	     tc6->ts_cfg_new.tx_type != HWTSTAMP_TX_ON))
-+		return;
-+
-+	tsc = tc6->ttsc_current_id;
-+	if ((tc6->ttsc_pending | tc6->ttsc_held) &
-+	    BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
-+		tc6->tx_hwtstamp_err++;
-+		return;
-+	}
-+
-+	tc6->ttsc_pending |= BIT(tsc - OA_TC6_TTSCA_REG_ID);
-+	tc6->ttsc_current_id = oa_tc6_next_tsc(tsc);
-+	oa_tc6_tsinfo_tx(skb)->tsc = tsc;
-+	skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
-+}
-+
-+/* Hand a fully sent frame over to wait for its timestamp event. */
-+static void oa_tc6_queue_tx_tstamp_skb(struct oa_tc6 *tc6,
-+				       struct sk_buff *skb)
-+{
-+	u8 tsc = oa_tc6_tsinfo_tx(skb)->tsc;
-+
-+	spin_lock_bh(&tc6->tx_skb_lock);
-+
-+	if (tc6->ttsc_pending & BIT(tsc - OA_TC6_TTSCA_REG_ID)) {
-+		list_add_tail(&skb->list, &tc6->ttsc_skb_list);
-+		spin_unlock_bh(&tc6->tx_skb_lock);
-+		return;
-+	}
-+
-+	/* The timestamp request may be abandoned. */
-+	tc6->tx_hwtstamp_lost++;
-+	spin_unlock_bh(&tc6->tx_skb_lock);
-+	dev_kfree_skb(skb);
-+}
-+
-+static void oa_tc6_events_handle(struct oa_tc6 *tc6, u32 val, const u32 *ts)
-+{
-+	struct skb_shared_hwtstamps tstamp;
-+	struct oa_tc6_ts_info_tx *ski;
-+	u8 ttsc_available, ttsc_held;
-+	struct sk_buff *skb, *tmp;
-+	LIST_HEAD(deliver);
-+	LIST_HEAD(drop);
-+	u32 handled = 0;
-+	u8 tsc, bit_num;
-+	u32 spurious;
-+	u32 event;
-+
-+	spin_lock_bh(&tc6->tx_skb_lock);
-+	ttsc_available = FIELD_GET(OA_TC6_STATUS0_TTSCA_MASK, val);
-+	ttsc_held = ttsc_available & tc6->ttsc_held;
-+	list_for_each_entry_safe(skb, tmp, &tc6->ttsc_skb_list, list) {
-+		ski = oa_tc6_tsinfo_tx(skb);
-+		tsc = ski->tsc;
-+		bit_num = tsc - OA_TC6_TTSCA_REG_ID;
-+		event = OA_TC6_STATUS0_TTSCAA << bit_num;
-+		if (!(val & event))
-+			continue;
-+		if (handled & event) {
-+			dev_warn_ratelimited(&tc6->spi->dev,
-+					     "Multiple skbs\n");
-+			tc6->tx_hwtstamp_err++;
-+			list_move_tail(&skb->list, &drop);
-+			continue;
-+		}
-+
-+		handled |= event;
-+		tc6->ttsc_pending &= ~BIT(bit_num);
-+
-+		ski->hwtstamp = ktime_set(ts[2 * bit_num],
-+					  ts[2 * bit_num + 1]);
-+		tc6->tx_hwtstamp_pkts++;
-+		list_move_tail(&skb->list, &deliver);
-+	}
-+	spurious = val & ~handled &
-+		~FIELD_PREP(OA_TC6_STATUS0_TTSCA_MASK, ttsc_held);
-+	/* A spurious capture for the frame still being transferred is
-+	 * counted as an error. Don't queue its skb or count it as lost.
-+	 */
-+	if (spurious && tc6->ongoing_tx_skb) {
-+		ski = oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb);
-+		tsc = ski->tsc;
-+		if (tsc && (spurious & (OA_TC6_STATUS0_TTSCAA <<
-+					(tsc - OA_TC6_TTSCA_REG_ID))))
-+			ski->tsc = 0;
-+	}
-+	tc6->ttsc_held &= ~ttsc_held;
-+	tc6->ttsc_pending &= ~FIELD_GET(OA_TC6_STATUS0_TTSCA_MASK, spurious);
-+	if (spurious)
-+		tc6->tx_hwtstamp_err += hweight32(spurious);
-+	spin_unlock_bh(&tc6->tx_skb_lock);
-+
-+	/* skb_tstamp_tx() clones the skb and wakes the owning socket, so keep
-+	 * it out of the lock that oa_tc6_start_xmit() takes.
-+	 */
-+	list_for_each_entry_safe(skb, tmp, &deliver, list) {
-+		list_del(&skb->list);
-+		memset(&tstamp, 0, sizeof(tstamp));
-+		tstamp.hwtstamp = oa_tc6_tsinfo_tx(skb)->hwtstamp;
-+		skb_tstamp_tx(skb, &tstamp);
-+		dev_kfree_skb(skb);
-+	}
-+
-+	list_for_each_entry_safe(skb, tmp, &drop, list) {
-+		list_del(&skb->list);
-+		dev_kfree_skb(skb);
-+	}
-+
-+	if (spurious)
-+		dev_warn_ratelimited(&tc6->spi->dev,
-+				     "Unexpected event: 0x%x\n", spurious);
-+}
-+
-+static void oa_tc6_cleanup_tx_tstamp_skbs(struct oa_tc6 *tc6, bool hold)
-+{
-+	struct sk_buff *skb, *tmp;
-+
-+	spin_lock_bh(&tc6->tx_skb_lock);
-+	list_for_each_entry_safe(skb, tmp, &tc6->ttsc_skb_list, list) {
-+		list_del(&skb->list);
-+		dev_kfree_skb(skb);
-+
-+		/* The frame was transmitted, only its timestamp is lost. */
-+		tc6->tx_hwtstamp_lost++;
-+	}
-+
-+	/* A frame still being sent can also produce a capture after close. */
-+	if (hold)
-+		tc6->ttsc_held |= tc6->ttsc_pending;
-+	tc6->ttsc_pending = 0;
-+	spin_unlock_bh(&tc6->tx_skb_lock);
-+}
-+
-+static int oa_tc6_update_ts_in_rx_skb(struct oa_tc6 *tc6)
-+{
-+	unsigned int expected_len = ETH_HLEN;
-+	struct sk_buff *skb = tc6->rx_skb;
-+	struct oa_tc6_ts_info_rx *ski;
-+	__be32 ts_val[2];
-+	u32 ts[2];
-+
-+	ski = oa_tc6_tsinfo_rx(skb);
-+	if (ski->rtsa)
-+		expected_len += OA_TC6_TSTAMP_SZ;
-+
-+	if (skb->len < expected_len) {
-+		tc6->netdev->stats.rx_length_errors++;
-+		tc6->netdev->stats.rx_errors++;
-+		return -EINVAL;
-+	}
-+
-+	if (!ski->rtsa)
-+		return 0;
-+
-+	memcpy(&ts_val[0], skb->data, 4);
-+	memcpy(&ts_val[1], (u32 *)skb->data + 1, 4);
-+
-+	ts[0] = be32_to_cpu(ts_val[0]);
-+	ts[1] = be32_to_cpu(ts_val[1]);
-+
-+	/* Check parity */
-+	if ((oa_tc6_get_parity(ts[0]) ^ oa_tc6_get_parity(ts[1])) ==
-+	    !ski->rtsp) {
-+		struct skb_shared_hwtstamps *hw_ts;
-+
-+		/* Report timestamp to the upper layers */
-+		hw_ts = skb_hwtstamps(skb);
-+		memset(hw_ts, 0, sizeof(*hw_ts));
-+		hw_ts->hwtstamp = ktime_set(ts[0], ts[1]);
-+	}
-+	skb_pull(skb, sizeof(ts));
-+
-+	return 0;
-+}
-+
-+static int oa_tc6_update_standard_capability(struct oa_tc6 *tc6)
-+{
-+	u32 regval = 0;
-+	int ret;
-+
-+	ret = oa_tc6_read_register(tc6, OA_TC6_REG_STDCAP, &regval);
-+	if (ret)
-+		return ret;
-+	if (regval & OA_TC6_STDCAP_FTSC_CAPABILITY) /* Timestamp */
-+		tc6->ftsc_capable = true;
-+	return 0;
-+}
-+
- static __be32 oa_tc6_prepare_ctrl_header(u32 addr, u8 length,
- 					 enum oa_tc6_register_op reg_op)
- {
-@@ -593,6 +822,13 @@ static int oa_tc6_enable_data_transfer(struct oa_tc6 *tc6)
- 	return oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, value);
- }
- 
-+/* The caller must ensure rx_skb is valid and update the statistics. */
-+static void oa_tc6_free_rx_skb(struct oa_tc6 *tc6)
-+{
-+	dev_kfree_skb_any(tc6->rx_skb);
-+	tc6->rx_skb = NULL;
-+}
-+
- /* Called when a frame that is meant to be transmitted, is dropped. */
- static void oa_tc6_drop_tx_skb(struct oa_tc6 *tc6, struct sk_buff *skb)
- {
-@@ -624,6 +860,14 @@ static void oa_tc6_cleanup_ongoing_rx_skb(struct oa_tc6 *tc6)
- 
- static void oa_tc6_cleanup_ongoing_tx_skb(struct oa_tc6 *tc6)
- {
-+	if (tc6->ongoing_tx_skb &&
-+	    oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc) {
-+		u8 tsc = oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc;
-+
-+		spin_lock_bh(&tc6->tx_skb_lock);
-+		tc6->ttsc_pending &= ~BIT(tsc - OA_TC6_TTSCA_REG_ID);
-+		spin_unlock_bh(&tc6->tx_skb_lock);
-+	}
- 	oa_tc6_drop_tx_skb(tc6, tc6->ongoing_tx_skb);
- 	tc6->ongoing_tx_skb = NULL;
- }
-@@ -649,6 +893,26 @@ static void oa_tc6_free_pending_skbs(struct oa_tc6 *tc6)
- {
- 	oa_tc6_free_ongoing_skbs(tc6);
- 	oa_tc6_cleanup_waiting_tx_skb(tc6);
-+	oa_tc6_cleanup_tx_tstamp_skbs(tc6, false);
-+}
-+
-+/* Drop the queued frame and release timestamp skbs on down, but keep the
-+ * capture registers unavailable until the corresponding TTSC events are
-+ * acknowledged. Dropping the queued frame first ensures no new capture
-+ * register is claimed after the cleanup.
-+ */
-+static int oa_tc6_netdev_event(struct notifier_block *nb, unsigned long event,
-+			       void *ptr)
-+{
-+	struct oa_tc6 *tc6 = container_of(nb, struct oa_tc6, netdev_nb);
-+
-+	if (event == NETDEV_DOWN &&
-+	    netdev_notifier_info_to_dev(ptr) == tc6->netdev) {
-+		oa_tc6_cleanup_waiting_tx_skb(tc6);
-+		oa_tc6_cleanup_tx_tstamp_skbs(tc6, true);
-+	}
-+
-+	return NOTIFY_DONE;
- }
- 
- static void oa_tc6_look_for_new_frame(struct oa_tc6 *tc6)
-@@ -669,6 +933,7 @@ static void oa_tc6_disable_traffic(struct oa_tc6 *tc6)
- 	spin_lock_bh(&tc6->tx_skb_lock);
- 	tc6->disable_traffic = true;
- 	skb = oa_tc6_detach_waiting_tx_skb(tc6);
-+	oa_tc6_hwtstamp_req_abort(tc6);
- 	spin_unlock_bh(&tc6->tx_skb_lock);
- 
- 	/* disable_traffic, when set, is a point of no return to
-@@ -677,6 +942,8 @@ static void oa_tc6_disable_traffic(struct oa_tc6 *tc6)
- 	netif_tx_disable(tc6->netdev);
- 	oa_tc6_drop_tx_skb(tc6, skb);
- 	oa_tc6_free_ongoing_skbs(tc6);
-+	oa_tc6_cleanup_tx_tstamp_skbs(tc6, false);
-+
- 	oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
- 	oa_tc6_read_register(tc6, OA_TC6_REG_STATUS0, &regval);
- 	oa_tc6_write_register(tc6, OA_TC6_REG_STATUS0, regval);
-@@ -685,15 +952,25 @@ static void oa_tc6_disable_traffic(struct oa_tc6 *tc6)
- 
- static int oa_tc6_process_extended_status(struct oa_tc6 *tc6)
- {
-+	u32 regs[OA_TC6_STATUS0_TTSC_REG_COUNT];
-+	bool ts_valid = !!tc6->ptp_clock;
- 	u32 value;
- 	int ret;
- 
--	ret = oa_tc6_read_register(tc6, OA_TC6_REG_STATUS0, &value);
-+	/* Only STATUS0 is read without a PTP clock. With a PTP clock, the
-+	 * registers up to TTSCC_LOW are read in the same transaction. That
-+	 * is cheaper than a second SPI transaction when a capture is pending,
-+	 * and costs extra register reads otherwise.
-+	 */
-+	ret = oa_tc6_read_registers(tc6, OA_TC6_REG_STATUS0, regs,
-+				    ts_valid ?
-+				    OA_TC6_STATUS0_TTSC_REG_COUNT : 1);
- 	if (ret) {
- 		netdev_err(tc6->netdev, "STATUS0 register read failed: %d\n",
- 			   ret);
- 		return ret;
- 	}
-+	value = regs[0];
- 
- 	/* This function is called for each chunk received in a given SPI
- 	 * transaction. In case, extended status bit is set in more than
-@@ -702,6 +979,11 @@ static int oa_tc6_process_extended_status(struct oa_tc6 *tc6)
- 	if (!value)
- 		return 0;
- 
-+	/* Without ts_valid the TTSC registers were not read. */
-+	if (ts_valid && (value & OA_TC6_STATUS0_TTSCA_MASK) != 0)
-+		oa_tc6_events_handle(tc6, value & OA_TC6_STATUS0_TTSCA_MASK,
-+				     &regs[OA_TC6_TTSC_REG_OFFSET]);
-+
- 	/* Clear the error interrupts status */
- 	ret = oa_tc6_write_register(tc6, OA_TC6_REG_STATUS0, value);
- 	if (ret) {
-@@ -787,6 +1069,11 @@ static void oa_tc6_submit_rx_skb(struct oa_tc6 *tc6)
- 	    tc6->rx_skb->len > ETH_FCS_LEN)
- 		skb_trim(tc6->rx_skb, tc6->rx_skb->len - ETH_FCS_LEN);
- 
-+	if (oa_tc6_update_ts_in_rx_skb(tc6)) {
-+		oa_tc6_free_rx_skb(tc6);
-+		return;
-+	}
-+
- 	tc6->rx_skb->protocol = eth_type_trans(tc6->rx_skb, tc6->netdev);
- 	tc6->netdev->stats.rx_packets++;
- 	tc6->netdev->stats.rx_bytes += tc6->rx_skb->len;
-@@ -822,25 +1109,32 @@ static int oa_tc6_update_rx_skb(struct oa_tc6 *tc6, u8 *payload, u8 length)
-  * buffer pointer. We should release, if a valid pointer is found before
-  * allocating a new one.
-  */
--static int oa_tc6_allocate_rx_skb(struct oa_tc6 *tc6)
-+static int oa_tc6_allocate_rx_skb(struct oa_tc6 *tc6, u32 footer)
- {
-+	struct oa_tc6_ts_info_rx *ski;
-+
- 	oa_tc6_cleanup_ongoing_rx_skb(tc6);
--	tc6->rx_skb = netdev_alloc_skb_ip_align(tc6->netdev, tc6->netdev->mtu +
--						ETH_HLEN + ETH_FCS_LEN);
-+	tc6->rx_skb = netdev_alloc_skb_ip_align(tc6->netdev,
-+						tc6->netdev->mtu +
-+						ETH_HLEN + ETH_FCS_LEN +
-+						OA_TC6_TSTAMP_SZ);
- 	if (!tc6->rx_skb) {
- 		tc6->netdev->stats.rx_dropped++;
- 		return -ENOMEM;
- 	}
- 
-+	ski = oa_tc6_tsinfo_rx(tc6->rx_skb);
-+	ski->rtsa = FIELD_GET(OA_TC6_DATA_FOOTER_RTSA_VALID, footer);
-+	ski->rtsp = FIELD_GET(OA_TC6_DATA_FOOTER_RTSP_VALID, footer);
- 	return 0;
- }
- 
- static int oa_tc6_prcs_complete_rx_frame(struct oa_tc6 *tc6, u8 *payload,
--					 u16 size)
-+					 u16 size, u32 footer)
- {
- 	int ret;
- 
--	ret = oa_tc6_allocate_rx_skb(tc6);
-+	ret = oa_tc6_allocate_rx_skb(tc6, footer);
- 	if (ret)
- 		return ret;
- 
-@@ -853,11 +1147,12 @@ static int oa_tc6_prcs_complete_rx_frame(struct oa_tc6 *tc6, u8 *payload,
- 	return 0;
- }
- 
--static int oa_tc6_prcs_rx_frame_start(struct oa_tc6 *tc6, u8 *payload, u16 size)
-+static int oa_tc6_prcs_rx_frame_start(struct oa_tc6 *tc6, u8 *payload,
-+				      u16 size, u32 footer)
- {
- 	int ret;
- 
--	ret = oa_tc6_allocate_rx_skb(tc6);
-+	ret = oa_tc6_allocate_rx_skb(tc6, footer);
- 	if (ret)
- 		return ret;
- 
-@@ -904,7 +1199,7 @@ static int oa_tc6_prcs_rx_chunk_payload(struct oa_tc6 *tc6, u8 *data,
- 		size = end_byte_offset + 1 - start_byte_offset;
- 		return oa_tc6_prcs_complete_rx_frame(tc6,
- 						     &data[start_byte_offset],
--						     size);
-+						     size, footer);
- 	}
- 
- 	/* Process the chunk with only rx frame start */
-@@ -912,7 +1207,7 @@ static int oa_tc6_prcs_rx_chunk_payload(struct oa_tc6 *tc6, u8 *data,
- 		size = OA_TC6_CHUNK_PAYLOAD_SIZE - start_byte_offset;
- 		return oa_tc6_prcs_rx_frame_start(tc6,
- 						  &data[start_byte_offset],
--						  size);
-+						  size, footer);
- 	}
- 
- 	/* Process the chunk with only rx frame end */
-@@ -945,7 +1240,7 @@ static int oa_tc6_prcs_rx_chunk_payload(struct oa_tc6 *tc6, u8 *data,
- 		size = OA_TC6_CHUNK_PAYLOAD_SIZE - start_byte_offset;
- 		return oa_tc6_prcs_rx_frame_start(tc6,
- 						  &data[start_byte_offset],
--						  size);
-+						  size, footer);
- 	}
- 
- 	/* Process the chunk with ongoing rx frame data */
-@@ -1024,13 +1319,15 @@ static int oa_tc6_process_spi_data_rx_buf(struct oa_tc6 *tc6, u16 length)
- }
- 
- static __be32 oa_tc6_prepare_data_header(bool data_valid, bool start_valid,
--					 bool end_valid, u8 end_byte_offset)
-+					 bool end_valid, u8 end_byte_offset,
-+					 u8 tsc)
- {
- 	u32 header = FIELD_PREP(OA_TC6_DATA_HEADER_DATA_NOT_CTRL,
- 				OA_TC6_DATA_HEADER) |
- 		     FIELD_PREP(OA_TC6_DATA_HEADER_DATA_VALID, data_valid) |
- 		     FIELD_PREP(OA_TC6_DATA_HEADER_START_VALID, start_valid) |
- 		     FIELD_PREP(OA_TC6_DATA_HEADER_END_VALID, end_valid) |
-+		     FIELD_PREP(OA_TC6_DATA_HEADER_TSC, tsc) |
- 		     FIELD_PREP(OA_TC6_DATA_HEADER_END_BYTE_OFFSET,
- 				end_byte_offset);
- 
-@@ -1049,6 +1346,7 @@ static void oa_tc6_add_tx_skb_to_spi_buf(struct oa_tc6 *tc6)
- 	enum oa_tc6_data_start_valid_info start_valid;
- 	u8 end_byte_offset = 0;
- 	u16 length_to_copy;
-+	u8 tsc = 0;
- 
- 	/* Initial value is assigned here to avoid more than 80 characters in
- 	 * the declaration place.
-@@ -1058,8 +1356,10 @@ static void oa_tc6_add_tx_skb_to_spi_buf(struct oa_tc6 *tc6)
- 	/* Set start valid if the current tx chunk contains the start of the tx
- 	 * ethernet frame.
- 	 */
--	if (!tc6->tx_skb_offset)
-+	if (!tc6->tx_skb_offset) {
- 		start_valid = OA_TC6_DATA_START_VALID;
-+		tsc = oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc;
-+	}
- 
- 	/* If the remaining tx skb length is more than the chunk payload size of
- 	 * 64 bytes then copy only 64 bytes and leave the ongoing tx skb for
-@@ -1080,12 +1380,19 @@ static void oa_tc6_add_tx_skb_to_spi_buf(struct oa_tc6 *tc6)
- 		tc6->tx_skb_offset = 0;
- 		tc6->netdev->stats.tx_bytes += tc6->ongoing_tx_skb->len;
- 		tc6->netdev->stats.tx_packets++;
--		kfree_skb(tc6->ongoing_tx_skb);
-+
-+		/* Free the ones that are not saved for later processing,
-+		 * like timestamping.
-+		 */
-+		if (!oa_tc6_tsinfo_tx(tc6->ongoing_tx_skb)->tsc)
-+			kfree_skb(tc6->ongoing_tx_skb);
-+		else
-+			oa_tc6_queue_tx_tstamp_skb(tc6, tc6->ongoing_tx_skb);
- 		tc6->ongoing_tx_skb = NULL;
- 	}
- 
- 	*tx_buf = oa_tc6_prepare_data_header(OA_TC6_DATA_VALID, start_valid,
--					     end_valid, end_byte_offset);
-+					     end_valid, end_byte_offset, tsc);
- 	tc6->spi_data_tx_buf_offset += OA_TC6_CHUNK_SIZE;
- }
- 
-@@ -1102,6 +1409,7 @@ static u16 oa_tc6_prepare_spi_tx_buf_for_tx_skbs(struct oa_tc6 *tc6)
- 			spin_lock_bh(&tc6->tx_skb_lock);
- 			tc6->ongoing_tx_skb = tc6->waiting_tx_skb;
- 			tc6->waiting_tx_skb = NULL;
-+			oa_tc6_req_tx_hwtstamp(tc6, tc6->ongoing_tx_skb);
- 			spin_unlock_bh(&tc6->tx_skb_lock);
- 		}
- 		if (!tc6->ongoing_tx_skb)
-@@ -1119,7 +1427,7 @@ static void oa_tc6_add_empty_chunks_to_spi_buf(struct oa_tc6 *tc6,
- 
- 	header = oa_tc6_prepare_data_header(OA_TC6_DATA_INVALID,
- 					    OA_TC6_DATA_START_INVALID,
--					    OA_TC6_DATA_END_INVALID, 0);
-+					    OA_TC6_DATA_END_INVALID, 0, 0);
- 
- 	while (needed_empty_chunks--) {
- 		__be32 *tx_buf = tc6->spi_data_tx_buf +
-@@ -1156,6 +1464,8 @@ static int oa_tc6_try_spi_transfer(struct oa_tc6 *tc6)
- 	while (true) {
- 		u16 spi_len = 0;
- 
-+		/* Do not let a busy link delay a configuration request. */
-+		oa_tc6_hwtstamp_req_process(tc6);
- 		tc6->spi_data_tx_buf_offset = 0;
- 
- 		if (tc6->ongoing_tx_skb || tc6->waiting_tx_skb)
-@@ -1213,6 +1523,8 @@ static irqreturn_t oa_tc6_macphy_threaded_irq(int irq, void *data)
- 	}
- 	spin_unlock_bh(&tc6->tx_skb_lock);
- 
-+	oa_tc6_hwtstamp_req_process(tc6);
-+
- 	while (tc6->int_flag ||
- 	       (tc6->waiting_tx_skb && tc6->tx_credits)) {
- 		ret = oa_tc6_try_spi_transfer(tc6);
-@@ -1311,6 +1623,7 @@ netdev_tx_t oa_tc6_start_xmit(struct oa_tc6 *tc6, struct sk_buff *skb)
- 		return NETDEV_TX_OK;
- 	}
- 
-+	oa_tc6_tsinfo_tx(skb)->tsc = 0;
- 	spin_lock_bh(&tc6->tx_skb_lock);
- 	if (tc6->waiting_tx_skb) {
- 		netif_stop_queue(tc6->netdev);
-@@ -1370,6 +1683,9 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
- 	SET_NETDEV_DEV(netdev, &spi->dev);
- 	mutex_init(&tc6->spi_ctrl_lock);
- 	spin_lock_init(&tc6->tx_skb_lock);
-+	tc6->ttsc_current_id = OA_TC6_TTSCA_REG_ID;
-+	INIT_LIST_HEAD(&tc6->ttsc_skb_list);
-+	init_completion(&tc6->ts_cfg_done);
- 
- 	if (quirks)
- 		tc6->quirk_flags = quirks->quirk_flags;
-@@ -1435,6 +1751,12 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
- 		return ERR_PTR(ret);
- 	}
- 
-+	ret = oa_tc6_update_standard_capability(tc6);
-+	if (ret) {
-+		dev_err(&tc6->spi->dev, "Failed to read capability\n");
-+		return ERR_PTR(ret);
-+	}
-+
- 	ret = oa_tc6_unmask_macphy_error_interrupts(tc6);
- 	if (ret) {
- 		dev_err(&tc6->spi->dev,
-@@ -1463,6 +1785,14 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
- 		goto phy_exit;
- 	}
- 
-+	tc6->netdev_nb.notifier_call = oa_tc6_netdev_event;
-+	ret = register_netdevice_notifier(&tc6->netdev_nb);
-+	if (ret) {
-+		dev_err(&tc6->spi->dev,
-+			"Failed to register netdev notifier: %d\n", ret);
-+		goto phy_exit;
-+	}
-+
- 	ret = devm_request_threaded_irq(&tc6->spi->dev, tc6->spi->irq,
- 					oa_tc6_macphy_isr,
- 					oa_tc6_macphy_threaded_irq,
-@@ -1471,7 +1801,7 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
- 	if (ret) {
- 		dev_err(&tc6->spi->dev, "Failed to request macphy isr %d\n",
- 			ret);
--		goto phy_exit;
-+		goto unregister_nb;
- 	}
- 
- 	/* oa_tc6_sw_reset_macphy() function resets and clears the MAC-PHY reset
-@@ -1485,6 +1815,8 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
- 
- 	return tc6;
- 
-+unregister_nb:
-+	unregister_netdevice_notifier(&tc6->netdev_nb);
- phy_exit:
- 	oa_tc6_phy_exit(tc6);
- 	return ERR_PTR(ret);
-@@ -1497,9 +1829,11 @@ EXPORT_SYMBOL_GPL(oa_tc6_init);
-  */
- void oa_tc6_exit(struct oa_tc6 *tc6)
- {
-+	unregister_netdevice_notifier(&tc6->netdev_nb);
- 	disable_irq(tc6->spi->irq);
- 	spin_lock_bh(&tc6->tx_skb_lock);
- 	tc6->disable_traffic = true;
-+	oa_tc6_hwtstamp_req_abort(tc6);
- 	spin_unlock_bh(&tc6->tx_skb_lock);
- 	oa_tc6_phy_exit(tc6);
- 	oa_tc6_free_pending_skbs(tc6);
-diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c b/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c
-new file mode 100644
-index 000000000000..6b6f2205a061
---- /dev/null
-+++ b/drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Support for hardware timestamping feature for OPEN Alliance
-+ * 10BASE-T1x MAC-PHY Serial Interface framework
-+ *
-+ * Author: Selvamani Rajagopal <selvamani.rajagopal@onsemi.com>
-+ */
-+
-+#include <linux/kernel.h>
-+#include <linux/spi/spi.h>
-+#include <linux/ptp_clock_kernel.h>
-+#include <linux/ethtool.h>
-+#include <linux/phy.h>
-+
-+#include "oa_tc6_std_def.h"
-+
-+/**
-+ * oa_tc6_ptp_register - Registers the PTP clock
-+ * @tc6: oa_tc6 struct.
-+ * @info: Describes a PTP hardware clock
-+ *
-+ * Description: Vendors are expected to set the PTP clock operations
-+ * in @info before calling this function. This function returns
-+ * immediately if the MAC-PHY does not support hardware timestamp.
-+ * Otherwise it sets @info->name and registers the clock.
-+ *
-+ * Return: 0 on success or when hardware timestamp is not supported,
-+ * otherwise a negative error code.
-+ */
-+int oa_tc6_ptp_register(struct oa_tc6 *tc6, struct ptp_clock_info *info)
-+{
-+	int ret;
-+
-+	/* Not supporting hardware timestamp isn't an error */
-+	if (!tc6->ftsc_capable)
-+		return 0;
-+
-+	snprintf(info->name, sizeof(info->name), "OA TC6 PTP %s",
-+		 dev_name(&tc6->spi->dev));
-+	tc6->ptp_clock = ptp_clock_register(info, &tc6->spi->dev);
-+	if (IS_ERR(tc6->ptp_clock)) {
-+		ret = PTR_ERR(tc6->ptp_clock);
-+		tc6->ptp_clock = NULL;
-+		dev_err(&tc6->spi->dev, "Registration of %s failed\n",
-+			info->name);
-+		return ret;
-+	}
-+
-+	if (tc6->ptp_clock)
-+		dev_info(&tc6->spi->dev, "%s registered. index %d\n",
-+			 info->name, ptp_clock_index(tc6->ptp_clock));
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(oa_tc6_ptp_register);
-+
-+/**
-+ * oa_tc6_ptp_unregister - Unregisters the PTP clock
-+ * @tc6: oa_tc6 struct.
-+ */
-+void oa_tc6_ptp_unregister(struct oa_tc6 *tc6)
-+{
-+	if (tc6->ptp_clock) {
-+		ptp_clock_unregister(tc6->ptp_clock);
-+		tc6->ptp_clock = NULL;
-+	}
-+}
-+EXPORT_SYMBOL_GPL(oa_tc6_ptp_unregister);
-diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-index 6d3e70afca7a..3edc3834f7b4 100644
---- a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-+++ b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-@@ -10,6 +10,10 @@
- #include <linux/bits.h>
- #include <linux/ptp_clock_kernel.h>
- #include <linux/net_tstamp.h>
-+#include <linux/completion.h>
-+#include <linux/spinlock.h>
-+#include <linux/ethtool.h>
-+#include <linux/mutex.h>
- #include <linux/netdevice.h>
- #include <linux/spi/spi.h>
- #include <linux/skbuff.h>
-@@ -17,6 +21,9 @@
- #include <linux/wait.h>
- #include <linux/oa_tc6.h>
- 
-+/* Tx timestamp capture register A (high) */
-+#define OA_TC6_REG_TTSCA_HIGH			(0x10)
-+
- /* Control command header */
- #define OA_TC6_CTRL_HEADER_DATA_NOT_CTRL	BIT(31)
- #define OA_TC6_CTRL_HEADER_WRITE_NOT_READ	BIT(29)
-@@ -32,6 +39,7 @@
- #define OA_TC6_DATA_HEADER_START_WORD_OFFSET	GENMASK(19, 16)
- #define OA_TC6_DATA_HEADER_END_VALID		BIT(14)
- #define OA_TC6_DATA_HEADER_END_BYTE_OFFSET	GENMASK(13, 8)
-+#define OA_TC6_DATA_HEADER_TSC			GENMASK(7, 6)
- #define OA_TC6_DATA_HEADER_PARITY		BIT(0)
- 
- /* Data footer */
-@@ -43,6 +51,8 @@
- #define OA_TC6_DATA_FOOTER_START_VALID		BIT(20)
- #define OA_TC6_DATA_FOOTER_START_WORD_OFFSET	GENMASK(19, 16)
- #define OA_TC6_DATA_FOOTER_END_VALID		BIT(14)
-+#define OA_TC6_DATA_FOOTER_RTSA_VALID		BIT(7)
-+#define OA_TC6_DATA_FOOTER_RTSP_VALID		BIT(6)
- #define OA_TC6_DATA_FOOTER_END_BYTE_OFFSET	GENMASK(13, 8)
- #define OA_TC6_DATA_FOOTER_TX_CREDITS		GENMASK(5, 1)
- 
-@@ -69,6 +79,34 @@
- 
- #define OA_TC6_REG_MMS_MASK		GENMASK(19, 16)
- 
-+#define OA_TC6_TSTAMP_SZ			8
-+
-+#define OA_TC6_TTSCA_REG_ID			1
-+#define OA_TC6_TTSCB_REG_ID			2
-+#define OA_TC6_TTSCC_REG_ID			3
-+
-+/* OA TC6 register addresses count 32-bit registers, not bytes. The difference
-+ * of two addresses is therefore the index into a u32 array that was read
-+ * starting at the first address, so the OFFSET macros below are array
-+ * indices.
-+ */
-+#define OA_TC6_TTSC_REG_OFFSET		(OA_TC6_REG_TTSCA_HIGH - \
-+					 OA_TC6_REG_STATUS0)
-+#define OA_TC6_TTSC_REG_COUNT		(2 * OA_TC6_TTSCC_REG_ID)
-+#define OA_TC6_STATUS0_TTSC_REG_COUNT	(OA_TC6_TTSC_REG_OFFSET + \
-+					 OA_TC6_TTSC_REG_COUNT)
-+
-+/* Useful for reading all the registers between CONFIG0 and INT_MASK0
-+ * in a single SPI transaction
-+ */
-+#define OA_TC6_CFG0_TO_IMASK0_REG_COUNT	(OA_TC6_REG_INT_MASK0 - \
-+					 OA_TC6_REG_CONFIG0 + 1)
-+#define OA_TC6_CFG0_VAL_OFFSET		(0)
-+#define OA_TC6_STATUS0_VAL_OFFSET	(OA_TC6_REG_STATUS0 - \
-+					 OA_TC6_REG_CONFIG0)
-+#define OA_TC6_IRQM_VAL_OFFSET		(OA_TC6_REG_INT_MASK0 - \
-+					 OA_TC6_REG_CONFIG0)
-+
- /* Internal structure for MAC-PHY drivers */
- struct oa_tc6 {
- 	struct net_device *netdev;
-@@ -94,6 +132,21 @@ struct oa_tc6 {
- 	bool prot_ctrl;
- 	enum oa_tc6_quirk_flag quirk_flags;
- 	struct gpio_desc *reset_gpio;
-+	struct list_head ttsc_skb_list;
-+	struct ptp_clock *ptp_clock;
-+	bool ftsc_capable; /* Timestamp capability */
-+	u64 tx_hwtstamp_pkts;
-+	u64 tx_hwtstamp_lost;
-+	u64 tx_hwtstamp_err;
-+	u8 ttsc_pending;
-+	u8 ttsc_held; /* Holds TTSC bits until acknowledgment */
-+	u8 ttsc_current_id;
-+	bool ts_cfg_req; /* Config posted for IRQ thread */
-+	struct hwtstamp_config ts_cfg;
-+	struct hwtstamp_config ts_cfg_new; /* Valid if ts_cfg_req is set */
-+	struct completion ts_cfg_done; /* Signals when config is done */
-+	int ts_cfg_ret; /* Result of applying ts_cfg_new */
-+	struct notifier_block netdev_nb; /* To clean up TX on DOWN */
- };
- 
- enum oa_tc6_header_type {
-@@ -120,4 +173,8 @@ enum oa_tc6_data_end_valid_info {
- 	OA_TC6_DATA_END_INVALID,
- 	OA_TC6_DATA_END_VALID,
- };
-+
-+void oa_tc6_hwtstamp_req_process(struct oa_tc6 *tc6);
-+void oa_tc6_hwtstamp_req_abort(struct oa_tc6 *tc6);
-+
- #endif /* OA_TC6_STD_DEF_H */
-diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
-new file mode 100644
-index 000000000000..8ad9767df87e
---- /dev/null
-+++ b/drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c
-@@ -0,0 +1,320 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * OPEN Alliance 10BASE-T1x MAC-PHY Serial Interface framework
-+ *
-+ * Author: Selvamani Rajagopal <selvamani.rajagopal@onsemi.com>
-+ */
-+
-+#include <linux/interrupt.h>
-+
-+#include "oa_tc6_std_def.h"
-+
-+/* Duration in milliseconds the ioctl waits for the IRQ thread to claim
-+ * a config request before it times out.
-+ */
-+#define OA_TC6_TS_CFG_WAIT_MS	100
-+
-+static int oa_tc6_set_hwtstamp_settings(struct oa_tc6 *tc6,
-+					const struct hwtstamp_config *ts_cfg)
-+{
-+	u32 regs[OA_TC6_CFG0_TO_IMASK0_REG_COUNT];
-+	u32 cfg0, irqm, status0;
-+	int ret, restore_ret;
-+
-+	/* CONFIG0, STATUS0 and INT_MASK0 span one register block, so a
-+	 * single control transaction covers all three.
-+	 */
-+	ret = oa_tc6_read_registers(tc6, OA_TC6_REG_CONFIG0, regs,
-+				    ARRAY_SIZE(regs));
-+	if (ret) {
-+		dev_err(&tc6->spi->dev, "Failed to read CFG0 block\n");
-+		return ret;
-+	}
-+
-+	cfg0 = regs[OA_TC6_CFG0_VAL_OFFSET];
-+	status0 = regs[OA_TC6_STATUS0_VAL_OFFSET];
-+	irqm = regs[OA_TC6_IRQM_VAL_OFFSET];
-+
-+	/* Hardware timestamp feature supports 64-bit timestamp only */
-+	if (ts_cfg->tx_type == HWTSTAMP_TX_ON ||
-+	    ts_cfg->rx_filter == HWTSTAMP_FILTER_ALL)
-+		cfg0 |= (OA_TC6_CONFIG0_FTSE_ENABLE |
-+			 OA_TC6_CONFIG0_FTSS_64BIT_TSTAMP);
-+	else
-+		cfg0 &= ~OA_TC6_CONFIG0_FTSE_ENABLE;
-+
-+	if (ts_cfg->tx_type == HWTSTAMP_TX_ON)
-+		irqm &= ~OA_TC6_INT_MASK0_TTSCA_MASK;
-+	else
-+		irqm |= OA_TC6_INT_MASK0_TTSCA_MASK;
-+
-+	/* STATUS0 is write-one-to-clear, so this acknowledges a capture
-+	 * without delivering its timestamp. Skip it while TX timestamping
-+	 * stays enabled, where a capture may still be outstanding.
-+	 */
-+	status0 &= OA_TC6_STATUS0_TTSCA_MASK;
-+	if (status0 && (tc6->ts_cfg.tx_type != HWTSTAMP_TX_ON ||
-+			ts_cfg->tx_type != HWTSTAMP_TX_ON)) {
-+		ret = oa_tc6_write_register(tc6, OA_TC6_REG_STATUS0,
-+					    status0);
-+		if (ret) {
-+			dev_err(&tc6->spi->dev,
-+				"failed to write STATUS0 register\n");
-+			return ret;
-+		}
-+	}
-+
-+	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, irqm);
-+	if (!ret) {
-+		ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, cfg0);
-+		if (!ret) {
-+			spin_lock_bh(&tc6->tx_skb_lock);
-+			tc6->ts_cfg = *ts_cfg;
-+			spin_unlock_bh(&tc6->tx_skb_lock);
-+
-+			return 0;
-+		}
-+
-+		dev_err(&tc6->spi->dev, "Failed to write CONFIG0\n");
-+
-+		cfg0 = regs[OA_TC6_CFG0_VAL_OFFSET];
-+		restore_ret = oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0,
-+						    cfg0);
-+		if (restore_ret) {
-+			dev_err(&tc6->spi->dev,
-+				"Failed to restore CONFIG0: %d\n",
-+				restore_ret);
-+			return ret;
-+		}
-+	} else {
-+		dev_err(&tc6->spi->dev, "Failed to write INT_MASK0\n");
-+	}
-+
-+	irqm = regs[OA_TC6_IRQM_VAL_OFFSET];
-+	restore_ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0,
-+					    irqm);
-+	if (restore_ret)
-+		dev_err(&tc6->spi->dev, "Failed to restore INT_MASK0: %d\n",
-+			restore_ret);
-+
-+	return ret;
-+}
-+
-+/* Called by the threaded IRQ handler. New TX timestamp requests are
-+ * suppressed while TX timestamping is being turned off. Wait for TTSC
-+ * events for pending and abandoned requests to be acknowledged before
-+ * applying the config. The ioctl cancels an unclaimed request if the
-+ * wait expires.
-+ */
-+void oa_tc6_hwtstamp_req_process(struct oa_tc6 *tc6)
-+{
-+	struct hwtstamp_config cfg;
-+	bool ready = false;
-+
-+	if (!READ_ONCE(tc6->ts_cfg_req))
-+		return;
-+
-+	spin_lock_bh(&tc6->tx_skb_lock);
-+	if (tc6->ts_cfg_req) {
-+		if (tc6->ts_cfg_new.tx_type == HWTSTAMP_TX_ON ||
-+		    !(tc6->ttsc_pending | tc6->ttsc_held)) {
-+			cfg = tc6->ts_cfg_new;
-+			tc6->ts_cfg_req = false;
-+			ready = true;
-+		}
-+	}
-+	spin_unlock_bh(&tc6->tx_skb_lock);
-+
-+	if (ready) {
-+		tc6->ts_cfg_ret = oa_tc6_set_hwtstamp_settings(tc6, &cfg);
-+		complete(&tc6->ts_cfg_done);
-+	}
-+}
-+
-+/* Called with tx_skb_lock held, right after disable_traffic is set, when the
-+ * threaded IRQ handler stops handling requests.
-+ */
-+void oa_tc6_hwtstamp_req_abort(struct oa_tc6 *tc6)
-+{
-+	lockdep_assert_held(&tc6->tx_skb_lock);
-+
-+	if (!tc6->ts_cfg_req)
-+		return;
-+
-+	tc6->ts_cfg_req = false;
-+	tc6->ts_cfg_ret = -EIO;
-+	complete(&tc6->ts_cfg_done);
-+}
-+
-+/* Post the config to the threaded IRQ handler and wait for the result.
-+ * The caller holds RTNL, so there is one request at a time.
-+ */
-+static int oa_tc6_hwtstamp_post(struct oa_tc6 *tc6,
-+				const struct hwtstamp_config *ts_cfg)
-+{
-+	unsigned long wait = msecs_to_jiffies(OA_TC6_TS_CFG_WAIT_MS);
-+
-+	spin_lock_bh(&tc6->tx_skb_lock);
-+	if (tc6->disable_traffic) {
-+		spin_unlock_bh(&tc6->tx_skb_lock);
-+		return -EIO;
-+	}
-+
-+	tc6->ts_cfg_new = *ts_cfg;
-+	tc6->ts_cfg_req = true;
-+	spin_unlock_bh(&tc6->tx_skb_lock);
-+	irq_wake_thread(tc6->spi->irq, tc6);
-+
-+	if (!wait_for_completion_timeout(&tc6->ts_cfg_done, wait)) {
-+		spin_lock_bh(&tc6->tx_skb_lock);
-+		if (tc6->ts_cfg_req) {
-+			tc6->ts_cfg_req = false;
-+			spin_unlock_bh(&tc6->tx_skb_lock);
-+			return -ETIMEDOUT;
-+		}
-+		spin_unlock_bh(&tc6->tx_skb_lock);
-+
-+		/* Already claimed or request aborted. */
-+		wait_for_completion(&tc6->ts_cfg_done);
-+	}
-+
-+	return tc6->ts_cfg_ret;
-+}
-+
-+/**
-+ * oa_tc6_hwtstamp_get - gets hardware timestamp config
-+ * @tc6: oa_tc6 struct.
-+ * @cfg: kernel copy of hardware timestamp config
-+ *
-+ * Returns the last successfully applied configuration, or the initial
-+ * default.
-+ */
-+void oa_tc6_hwtstamp_get(struct oa_tc6 *tc6,
-+			 struct kernel_hwtstamp_config *cfg)
-+{
-+	hwtstamp_config_to_kernel(cfg, &tc6->ts_cfg);
-+}
-+EXPORT_SYMBOL_GPL(oa_tc6_hwtstamp_get);
-+
-+/**
-+ * oa_tc6_hwtstamp_set - sets hardware timestamp config
-+ * @tc6: oa_tc6 struct.
-+ * @cfg: kernel copy of hardware timestamp config. Its rx_filter is updated
-+ *	with the filter that was programmed.
-+ *
-+ * All received frames are timestamped, so any @cfg->rx_filter other than
-+ * HWTSTAMP_FILTER_NONE, or @cfg->tx_type HWTSTAMP_TX_ON, results in
-+ * HWTSTAMP_FILTER_ALL. Setting TX timestamping to off may wait for
-+ * outstanding TX timestamps.
-+ *
-+ * Return: 0 on success, -EOPNOTSUPP if no PTP clock is registered, -EIO if
-+ * the interface is down or traffic handling has stopped, -ERANGE if
-+ * @cfg->tx_type or @cfg->rx_filter is not supported, -ETIMEDOUT if the
-+ * request is not picked up within 100 ms, otherwise a negative error code
-+ * from the register access.
-+ */
-+int oa_tc6_hwtstamp_set(struct oa_tc6 *tc6,
-+			struct kernel_hwtstamp_config *cfg)
-+{
-+	struct hwtstamp_config ts_cfg;
-+	int ret;
-+
-+	/* Set only when STDCAP advertised the capability and the PHC
-+	 * registered, which is what ethtool -T reports.
-+	 */
-+	if (!tc6->ptp_clock)
-+		return -EOPNOTSUPP;
-+
-+	if (!netif_running(tc6->netdev))
-+		return -EIO;
-+
-+	switch (cfg->tx_type) {
-+	case HWTSTAMP_TX_OFF:
-+	case HWTSTAMP_TX_ON:
-+		break;
-+	default:
-+		return -ERANGE;
-+	}
-+
-+	switch (cfg->rx_filter) {
-+	case HWTSTAMP_FILTER_NONE:
-+	case HWTSTAMP_FILTER_ALL:
-+	case HWTSTAMP_FILTER_SOME:
-+	case HWTSTAMP_FILTER_PTP_V1_L4_EVENT:
-+	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
-+	case HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ:
-+	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
-+	case HWTSTAMP_FILTER_PTP_V2_L4_SYNC:
-+	case HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ:
-+	case HWTSTAMP_FILTER_PTP_V2_L2_EVENT:
-+	case HWTSTAMP_FILTER_PTP_V2_L2_SYNC:
-+	case HWTSTAMP_FILTER_PTP_V2_L2_DELAY_REQ:
-+	case HWTSTAMP_FILTER_PTP_V2_EVENT:
-+	case HWTSTAMP_FILTER_PTP_V2_SYNC:
-+	case HWTSTAMP_FILTER_PTP_V2_DELAY_REQ:
-+	case HWTSTAMP_FILTER_NTP_ALL:
-+		break;
-+	default:
-+		return -ERANGE;
-+	}
-+
-+	hwtstamp_config_from_kernel(&ts_cfg, cfg);
-+
-+	/* Supports timestamping all traffic */
-+	if (cfg->rx_filter != HWTSTAMP_FILTER_NONE ||
-+	    cfg->tx_type == HWTSTAMP_TX_ON)
-+		ts_cfg.rx_filter = HWTSTAMP_FILTER_ALL;
-+
-+	ret = oa_tc6_hwtstamp_post(tc6, &ts_cfg);
-+	if (ret)
-+		return ret;
-+
-+	/* Report what was programmed, not what was requested */
-+	cfg->rx_filter = ts_cfg.rx_filter;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(oa_tc6_hwtstamp_set);
-+
-+/**
-+ * oa_tc6_get_ts_stats - Provides timestamping stats
-+ * @tc6: oa_tc6 struct.
-+ * @stats: ethtool data structure to fill in
-+ */
-+void oa_tc6_get_ts_stats(struct oa_tc6 *tc6,
-+			 struct ethtool_ts_stats *stats)
-+{
-+	spin_lock_bh(&tc6->tx_skb_lock);
-+	stats->pkts = tc6->tx_hwtstamp_pkts;
-+	stats->err = tc6->tx_hwtstamp_err;
-+	stats->lost = tc6->tx_hwtstamp_lost;
-+	spin_unlock_bh(&tc6->tx_skb_lock);
-+}
-+EXPORT_SYMBOL_GPL(oa_tc6_get_ts_stats);
-+
-+/**
-+ * oa_tc6_get_ts_info - Provides timestamp info for ethtool
-+ * @tc6: oa_tc6 struct.
-+ * @info: ethtool timestamping info structure
-+ *
-+ * Reports the timestamping capabilities and PHC index to ethtool when the
-+ * PTP clock is registered. Otherwise, leaves @info unchanged.
-+ *
-+ * Return: 0 (success).
-+ */
-+int oa_tc6_get_ts_info(struct oa_tc6 *tc6,
-+		       struct kernel_ethtool_ts_info *info)
-+{
-+	if (!tc6->ptp_clock)
-+		return 0;
-+
-+	info->so_timestamping = SOF_TIMESTAMPING_RAW_HARDWARE |
-+				SOF_TIMESTAMPING_TX_HARDWARE |
-+				SOF_TIMESTAMPING_RX_HARDWARE;
-+	info->phc_index = ptp_clock_index(tc6->ptp_clock);
-+	info->tx_types = BIT(HWTSTAMP_TX_OFF) | BIT(HWTSTAMP_TX_ON);
-+	info->rx_filters = BIT(HWTSTAMP_FILTER_NONE) |
-+			   BIT(HWTSTAMP_FILTER_ALL);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(oa_tc6_get_ts_info);
-diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
-index 27f652d4920b..32c25b5e2aa3 100644
---- a/include/linux/oa_tc6.h
-+++ b/include/linux/oa_tc6.h
-@@ -7,13 +7,20 @@
-  * Author: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
-  */
- 
-+#ifndef _LINUX_OA_TC6_H
-+#define _LINUX_OA_TC6_H
-+
- #include <linux/etherdevice.h>
- #include <linux/spi/spi.h>
-+#include <linux/ethtool.h>
-+#include <linux/phy.h>
-+#include <linux/ptp_clock_kernel.h>
- 
- /* OPEN Alliance TC6 registers */
- /* Standard Capabilities Register */
- #define OA_TC6_REG_STDCAP			0x0002
- #define OA_TC6_STDCAP_DIRECT_PHY_REG_ACCESS	BIT(8)
-+#define OA_TC6_STDCAP_FTSC_CAPABILITY		BIT(6)
- 
- /* Reset Control and Status Register */
- #define OA_TC6_REG_RESET			0x0003
-@@ -23,6 +30,8 @@
- #define OA_TC6_REG_CONFIG0			0x0004
- #define OA_TC6_CONFIG0_SYNC			BIT(15)
- #define OA_TC6_CONFIG0_ZARFE_ENABLE		BIT(12)
-+#define OA_TC6_CONFIG0_FTSE_ENABLE		BIT(7)
-+#define OA_TC6_CONFIG0_FTSS_64BIT_TSTAMP	BIT(6)
- #define OA_TC6_CONFIG0_PROTE			BIT(5)
- 
- /* Configuration Register #2 */
-@@ -30,6 +39,10 @@
- 
- /* Status Register #0 */
- #define OA_TC6_REG_STATUS0			0x0008
-+#define OA_TC6_STATUS0_TTSCAC			BIT(10)
-+#define OA_TC6_STATUS0_TTSCAB			BIT(9)
-+#define OA_TC6_STATUS0_TTSCAA			BIT(8)
-+#define OA_TC6_STATUS0_TTSCA_MASK		GENMASK(10, 8)
- #define OA_TC6_STATUS0_RESETC			BIT(6)	/* Reset Complete */
- #define OA_TC6_STATUS0_HEADER_ERROR		BIT(5)
- #define OA_TC6_STATUS0_LOSS_OF_FRAME_ERROR	BIT(4)
-@@ -43,6 +56,7 @@
- 
- /* Interrupt Mask Register #0 */
- #define OA_TC6_REG_INT_MASK0				0x000C
-+#define OA_TC6_INT_MASK0_TTSCA_MASK			GENMASK(10, 8)
- #define OA_TC6_INT_MASK0_HEADER_ERR_MASK		BIT(5)
- #define OA_TC6_INT_MASK0_LOSS_OF_FRAME_ERR_MASK		BIT(4)
- #define OA_TC6_INT_MASK0_RX_BUFFER_OVERFLOW_ERR_MASK	BIT(3)
-@@ -93,3 +107,14 @@ int oa_tc6_mdiobus_read_c45(struct mii_bus *bus, int addr, int devnum,
- 			    int regnum);
- int oa_tc6_mdiobus_write_c45(struct mii_bus *bus, int addr, int devnum,
- 			     int regnum, u16 val);
-+int oa_tc6_ptp_register(struct oa_tc6 *tc6, struct ptp_clock_info *info);
-+int oa_tc6_get_ts_info(struct oa_tc6 *tc6,
-+		       struct kernel_ethtool_ts_info *info);
-+void oa_tc6_hwtstamp_get(struct oa_tc6 *tc6,
-+			 struct kernel_hwtstamp_config *cfg);
-+void oa_tc6_get_ts_stats(struct oa_tc6 *tc6,
-+			 struct ethtool_ts_stats *stats);
-+int oa_tc6_hwtstamp_set(struct oa_tc6 *tc6,
-+			struct kernel_hwtstamp_config *cfg);
-+void oa_tc6_ptp_unregister(struct oa_tc6 *tc6);
-+#endif /* _LINUX_OA_TC6_H */
+Changes in v13:
+- Serialize statistics refresh.
+- Drop the queued TX frame on interface down.
+- Remove the unchanged timestamp configuration shortcut.
+- Link to v12: https://lore.kernel.org/r/20261124-s2500-mac-phy-support-v12-0-3575855d99f9@onsemi.com
 
+Changes in v12:
+- Map MDIO_MMD_VEND1 to vendor MMS through a quirk parameter in oa_tc6_init
+- Do not drop a TX frame when no timestamp capture register is free, send
+  it without a timestamp and count an error
+- Fix races in timestamp configuration and in interface down handling
+- Link to v11: https://lore.kernel.org/r/20261113-s2500-mac-phy-support-v11-0-7a186141952c@onsemi.com
+
+Changes in v11:
+- Create new patches to move vendor changes to its own patch
+- Improve commit message to be more informative of the changes
+- Add clarity to kernel documentation in oa-tc6-framework.rst
+- Fix issues potential Oops issue in S2500 driver.
+- Add logic to take care of frame drop bit from MAC-PHY 
+- Link to v10: https://lore.kernel.org/r/20261106-s2500-mac-phy-support-v10-0-31b5a69b85b7@onsemi.com
+
+Changes in v10:
+ - Removed config_intr callback in S2500 PHY driver
+ - Removed writing status0/config0 from s2500 driver
+ - Implemented API to set tx credit threshold and 
+   to enable RX cut-through mode
+ - Drop the frame when frame drop bit in footer is set
+ - Module name restored back to oa_tc6.ko from oa_tc6_mod.ko
+- Link to v9: https://lore.kernel.org/r/20261009-s2500-mac-phy-support-v9-0-dcefe1d0bf0d@onsemi.com
+
+Changes in v9:
+- Renamed the new phy API from having "fixed_speed" to "no_speed"
+- Fixed compilation issue due to having changes in the wrong patch
+- Added the MAINTAINERS changes to where files were introduced.
+- Fixed coding style issues reported.
+- Moved the order of patches so that selftest changes goes after
+  s2500 support.
+- Made Pier's email ID consistent across to be consistent across 
+  the codebase.
+
+- Link to v8: https://lore.kernel.org/r/20260928-s2500-mac-phy-support-v8-0-7e011aacc309@onsemi.com
+
+Changes in v8:
+- Modified to use newer MMD based read/write APIs
+- clean up by removing unused definitions/initializations
+- Better handling of timestamp capture events by using
+  bit fields so that we don't lose any event
+- timestamp skb queue is protected with spinlock
+- added reset-gpio in YAML file as support is recently added
+- removed ioctl from OA TC6 framework as it is not needed.
+
+- Link to v7: https://lore.kernel.org/all/20260708-s2500-mac-phy-support-v7-0-478c877aa1a9@onsemi.com
+
+Changes in v7:
+- Fixed compiler warning due to prototype mismatch
+- Moved the order of patches to ensure dt-bindings comes first
+  before it is being used
+- Added missing review tag
+- Added missing MODULE_DEVICE_TABLE
+- OA_TC6 framework enables 64 bit timestamping mode by default.
+
+- Compiler related warnings fixed.
+- Link to v6: https://lore.kernel.org/r/20260629-s2500-mac-phy-support-v6-0-18ce79500371@onsemi.com
+
+Changes in v6:
+- Changes to ensure onsemi code stay within 80 columns.
+- Fixed the error of "not described in comments section"
+  in comments section.
+
+- Fixed compiler warnings.
+- Link to v5: https://patch.msgid.link/20260614-s2500-mac-phy-support-v5-0-89874b72f725@onsemi.com
+
+Changes in v5:
+ - kernel doc related changes in oa_tc.c, onsemi driver files and
+  oa tc6 rst file
+- Link to v4: https://lore.kernel.org/r/20260605-s2500-mac-phy-support-v4-0-de0fbc13c6d8@onsemi.com
+
+Changes in v4:
+ - Added return value comment for genphy_read/write_phy_mmd functions
+ - Added genphy_loopback_fixed_speed helper function to be used in
+   set_loopback callbacks
+ - Updated networking documentation for OA TC6 framework to elaborate
+   on what is expected in the ptp_clock_info structure for registration.
+ - added spi-max-frequency in YAML file based on alert from sashiko-bot
+ - Removed model/version from the onsemi driver's private structure as
+   they were useful as "information-only" data.
+ - Replaced the non-standard selftest with Linux's standard selftest
+   and made it as a separate patch
+ - Changed bit manipulation, shift operations to use macros so that
+   it is clean and readable.
+ - added new read_register and write_register apis with _mms postfix
+   so that MMS (memory map selector) can be given as a parameter.
+ - Fixed the wrong condition check with NETIF_F_RXFCS to subtract
+   FCS size from the length of the frame.
+ - Link to v3: https://lore.kernel.org/r/CY8PR02MB92499C9080614FA3CEB8CD0483162@CY8PR02MB9249.namprd02.prod.outlook.com
+
+Changes in v3:
+ - Moved OA TC6 framework to its own directory.
+ - Split changes to smaller patches based on feedback.
+ - Added PHY loopback support as a separate patch.
+ - New, read and write register APIs with extra parameter MMS
+ - Link to v2: https://lore.kernel.org/r/CY8PR02MB924920C8825C7AE5D22EFA4483382@CY8PR02MB9249.namprd02.prod.outlook.com
+
+Changes in v2:
+ - API to add vendor specific MMS to mdio device map.
+ - Link to v1: https://lore.kernel.org/r/CY8PR02MB9249D083B637477C254F9B0583322@CY8PR02MB9249.namprd02.prod.outlook.com
+
+---
+Selvamani Rajagopal (15):
+      dt-bindings: net: add onsemi's S2500
+      Documentation: networking: Add timestamp related APIs to OA TC6 framework
+      net: ethernet: oa_tc6: Move oa_tc6.c to its own directory
+      net: ethernet: oa_tc6: Move constant definitions to header file
+      net: ethernet: microchip: lan865x: Depends on PTP_1588_CLOCK_OPTIONAL
+      net: ethernet: adi: adin1140: Depends on PTP_1588_CLOCK_OPTIONAL
+      net: ethernet: oa_tc6: Support for hardware timestamp
+      net: ethernet: oa_tc6: Drop frames if footer has FD bit set
+      net: ethernet: oa_tc6: Support for vendor specific MMS
+      net: ethernet: oa_tc6: APIs to customize CONFIG0 settings
+      net: phy: ncn26000: Enable enhanced noise immunity
+      net: phy: Add helper to modify only the PHY loopback bit
+      net: phy: ncn26000: Support for onsemi's S2500 internal phy
+      net: phy: dp83867: Use genphy_loopback_no_speed()
+      net: ethernet: onsemi: s2500: Add driver support for S2500
+
+ .../devicetree/bindings/net/onnn,s2500.yaml        |  71 +++
+ Documentation/networking/oa-tc6-framework.rst      | 114 +++-
+ MAINTAINERS                                        |  11 +-
+ drivers/net/ethernet/Kconfig                       |  13 +-
+ drivers/net/ethernet/Makefile                      |   3 +-
+ drivers/net/ethernet/adi/Kconfig                   |   1 +
+ drivers/net/ethernet/microchip/lan865x/Kconfig     |   1 +
+ drivers/net/ethernet/oa_tc6/Kconfig                |  16 +
+ drivers/net/ethernet/oa_tc6/Makefile               |   7 +
+ .../ethernet/{oa_tc6.c => oa_tc6/oa_tc6_main.c}    | 573 ++++++++++++++++-----
+ drivers/net/ethernet/oa_tc6/oa_tc6_ptp.c           |  67 +++
+ drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h       | 186 +++++++
+ drivers/net/ethernet/oa_tc6/oa_tc6_tstamp.c        | 320 ++++++++++++
+ drivers/net/ethernet/onsemi/Kconfig                |  21 +
+ drivers/net/ethernet/onsemi/Makefile               |   6 +
+ drivers/net/ethernet/onsemi/s2500/Kconfig          |  20 +
+ drivers/net/ethernet/onsemi/s2500/Makefile         |   6 +
+ drivers/net/ethernet/onsemi/s2500/s2500_ethtool.c  | 392 ++++++++++++++
+ drivers/net/ethernet/onsemi/s2500/s2500_hw_def.h   | 167 ++++++
+ drivers/net/ethernet/onsemi/s2500/s2500_main.c     | 551 ++++++++++++++++++++
+ drivers/net/ethernet/onsemi/s2500/s2500_ptp.c      | 156 ++++++
+ drivers/net/phy/Kconfig                            |   2 +-
+ drivers/net/phy/dp83867.c                          |  11 +-
+ drivers/net/phy/ncn26000.c                         |  68 ++-
+ drivers/net/phy/phy_device.c                       |  24 +
+ include/linux/oa_tc6.h                             |  33 ++
+ include/linux/phy.h                                |   2 +
+ 27 files changed, 2690 insertions(+), 152 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20260601-s2500-mac-phy-support-4f3ae920fb73
+
+Best regards,
 -- 
-2.43.0
+Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
 
