@@ -1,61 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259931;
-	b=O1xI4e+D5TRc+jOiUT/C/sfFRP9CU0xTwxuYXB81JbgEd6A32/fieJlCRB/5uhqzzY4b
-	 Ru1VOZzJYNCuJdMDgAKxCfJICs0ouN9XsdW6q2Ot3wp8vRdcnumWI5y2idVA/5u4wEahV
-	 i1Dezb5DsVoeVC5a+c13QmkYu6yk1BwM9uLkd9Zf3Aa3pLnvRapK/wM8Ppj14ssG1MDs9
-	 YsntG2+t2iLANrDkcFs2J+y3oUM0g1C/nIy4LVfjTYSdybfEtAQ9U/bUq2sx4gbQ9J4ra
-	 gZq6ZyMLS4GCwR91ASUASimXTAW5YqNGRVBJ6E5MzdIu06BqLDXumaQOKT026kfhyBw==
+	t=1797260009;
+	b=UNwlEWHQm0ARNUc+UYkJyImFjAKvIghqSdRaWGOXckQ4SyeVDhMnkeXQD4LtJKHYr7Ib
+	 6VXlyJ+aHnvrZiwWhPlr2Ri7AdVMy0PLULI37/+FekLoszfxIFU9fELQFECLuL9tmsKDH
+	 gl7hBjIOPKImUo1kP24RUyQLdOGu2pVwbuGUuNVIZNkDJrO9hn0q5dInuba1u9Lko1k+/
+	 C5QxPp4sEcpALMxDCWaVbnsHlRLInsG0oAydY21sSR2BDx3zpF61WjiYLvRDRMQ6gB37R
+	 J61DphZBXBkPH4ivU5hiCf6G0HlqAmUjmroVP754elB2FEKHeUkuA5e7lkIv312DHkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259931;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=dTKn52Hg394Cz2TiQVDuwwYnz5Of4ABIEfGkpLZWQTiufcIohDynqc22XhDITlvUwj75
-	 fuP7UtKHh6XVvcjhn+W6t35saV5eqsBKwl+esA47pJ5fTuk5f0NSKFs56lLKULZ8l6O3S
-	 QIPGNibDUmuQXoNpxtN9vqXDAGn8B24ZlZBZ/Llial9CpKplq3bD0IH8uk9hji7siPqQD
-	 TaIGfB37A9PeyHV1+1PBjeSb1s0Q2/6TvEqKyYya98TKtff72iXzkC7t625b56Ld7fK/F
-	 48GwnByH6IAo+OWNd1+ThtUP4WcG6wGFYm+4GWI3LXOxWvCbV+T2wFCsspkUYNv/dbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260009;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=j0KdSCjlwPfDu6biGRu+U72xWKGZOmVopv6V6zMXQpw=;
+	b=ZNqnkJ7nz0ZYi/VNS1dlmCh29CeEzNtQQ57wH9RU4CBfQr428n1j/CLbXsKKced5dMnQ
+	 Lvxil1FOPPmOUuiLZLS7g3ckRS643oPFQZs733lK/RqscJ6CbHh7qhBk8OHd0ofb2/c0E
+	 /j/inDptvXR6uX+c+1B0RBR8veaojqY2/8BUtnAYE5qmsklb9afR7vWjpBdRBQrpvUOjx
+	 xIfIudtOsyW7J7JGngxa6abEfsVmZ/eujZMpItVvbdzGPPYZAklLOrtxuGtmlGSuCh8Yi
+	 kXYIIxMm7iBVKnmZM+5DyHoUuDy532/RfX9ME2+ezn9keKg8eUyWbX0EwxXvxcump1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdkMoLmj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYvcmHEa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CV9Gjdo6;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E13606A32F;
-	Mon, 14 Dec 2026 14:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA959606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA959606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdkMoLmj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91B9A1F00936;
-	Mon, 14 Dec 2026 14:52:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259931;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MdkMoLmjK8LPR4Ct+nmOa607z/nFJfbHbWl2fbf4gCjQzJEiGBgANXrlDUV/wISrG
-	 MQ0NJfOnrYbWsuCASSUhPATnwZI2qLsJs4zf7NdDpYjPrwM6PVB1sTC0yr+ov7ZSNh
-	 0CKD7sruC8HqihsDtwFRv+1Q3DXZHUV+Xkcx5dJafr3kU5x2PtpLuqgklKRTdERqqU
-	 8PVQ0fQsvlstKR8nDpCBcbm1uFkuhU7HogSbqALZ2WoQwKrvzk8atK0GNp/3nNnXKf
-	 AohQnxPGI22aQcllhhyAmsUyeLT5WmihvI4HBxbCRCdygIsnjG12KLLnQtm0Zlljif
-	 JQ4Nio8OLg1vg==
-From: netdev-bot+sinfo@kernel.org
-To: Srinivas Neeli <srinivas.neeli@amd.com>
-Cc: radhey.shyam.pandey@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
- horms@kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- git@amd.com
-Subject: Re: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length
- from residue in dmaengine path
-Date: Mon, 14 Dec 2026 14:52:10 +0000
-Message-ID: <179725993010.3294.10975552717332215223@kernel.org>
-In-Reply-To: <20261214144754.501532-1-srinivas.neeli@amd.com>
-References: <20261214144754.501532-1-srinivas.neeli@amd.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYvcmHEa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CV9Gjdo6
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDkJWv1531235
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:53:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=j0KdSCjlwPfDu6biGRu+U7
+	2xWKGZOmVopv6V6zMXQpw=; b=ZYvcmHEaRv8s0NN0xDCH1Gvd0F0dSORxta7Nqf
+	79CGySgBMTdf5Ef7HvGDS2BP/E6r7teydVRGsigCGLxhBYF4L2cSOUj6KnsjGwUr
+	LtFX0ltp7E2uaKeIlle5wlujlN4nULbh18WvlCXn3UKW6vVesNxCmX59PxqELXb9
+	HP5bqZ6CIBtXwEVy6GbwTDI9CrP6S3sspOoV5PYqXGxFrzQnZVOJlqdyOEi73bo5
+	ktgOHPSHJE8+9G+8k5XK5/OekjjrJHrq9+F5hmuuKaM2pOKU0p83lSZHZW81NgRd
+	Gd0FnHY0XJZqBEjHNHbZYURuO3EspUjekEkCoCBasFxMonVQ==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf9f8t09-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 14:53:27 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso2205832b3a.3
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:53:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797260006; x=1797864806; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=j0KdSCjlwPfDu6biGRu+U72xWKGZOmVopv6V6zMXQpw=;
+        b=CV9Gjdo6bDOBMLedR16dtCDEV5UdX3JI0Xw+2YigsHKgTEM2jImNS97W/zujo4zHPB
+         AwvYCbrHp2VOmaDxw/0DJjFqfRlHUh1qft+IMZGhNT26/BXrbokqLdaUTyzxMbpj7Sga
+         cRHPPBv39XkHopMaXlDGumIysut8QJnGCw11CF+lnoPB2sVLMIjjS4H4jd0vM3OroTHi
+         15rMMthwG5iG63VMxPpL9fkM59YlPlT9PGNqTGrlnp305nlcvoLL0TVKLB7NNvae+bDi
+         nsQjPc7ES1gpZnJhVLXSY35g+dQTLuZowNLAoJS8Jm2b1Lf8qP0IlbDEPMEs6eAko8jb
+         hJeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797260006; x=1797864806;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=j0KdSCjlwPfDu6biGRu+U72xWKGZOmVopv6V6zMXQpw=;
+        b=XNaEgSfj9N3zijh9TDGmwQ40Mr+pv7BQSPu2faaq6XaH+uVQIHY5aobyBdVDIsNX5h
+         /slIdffQvpIQPCAweaoBpI6xeBIz148SL4g+pupX6cg+45vBTEOLzjFA6IA5pXDy7eKg
+         fBDZ316iKRXVYwuo5Bi9+IA9eYLvi/rsGXxGCNqAGrom/dxNt+Fd4IrF1Gcs4yMVPTHQ
+         S2Fgu1puBz7wDqlXwrNLImOt4WVKBLXSMPlglBosrtcQTa5TPjGZ85o8yadKzyo8SNc9
+         munkJZVYzro58eFjhYkt7nJT+WfKJlVK8nYDneUtLavRGnmEYzPUTdsRZxBJGw/QVeuD
+         DGCw==
+X-Gm-Message-State: AB4q+uEH1J3BiIqpl2XvqsnchTGtzr62M+XeW/yJFJgBzM/PKC8cnSJx
+	uMunrJqUjY1VYyDepjiXp5mqjIH6PO5bcyIMZuVywkxkrmYWp47PWa4vNDfLS58kgu1/hlPLcUg
+	qscNmrTAaVkmCih1O5u44R8+DuiICs1X60RuN3ZkjEg5AIuRT4DfPbsHTkYE=
+X-Gm-Gg: AZFdTZf33V5Y5hcdh0BIc50tW5+mjs+gzypXTHx3C8ediBHu+R/rY1Fejhrq1JhXWrO
+	REDD6yEvfiSbYMaseDEZMju87KhhawzbnGkiMShvCWN/2YIxujdl/wXzYoFPEc6QkZhOJZjzKxR
+	hsBHpEHgs1tjl/m0BbWh00t9jq73j/qsuMZCRVy6YZZyhb004871RVYxvs/G1/pUwghUOZlcYcf
+	Shos18ke4XNiWkl7st61Gjq21Dr70ajjZxpO/lMm5xCdB329H6q+QnvUmIDxGygPWJ3NWcsfATa
+	FKsHnyWj3tUY4r8qT4UTr94NmK8JgOvbNvg5XkdsCelqeck5PqIQvc/dRGRt0Owzl4bhCBqTl8p
+	CWNHhy2P72qDNwb8iw+BpFg+rgQuX2d/D+e4gbtSIJo25etJl9XuGZKUQ5UyJwkDslmMWgw+P8D
+	3ZbPU=
+X-Received: by 2002:a17:90b:54d0:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b8e07529b4mr5991846a91.63.1797260006238;
+        Mon, 14 Dec 2026 06:53:26 -0800 (PST)
+X-Received: by 2002:a17:90b:54d0:b0:3b5:5c8a:985e with SMTP id 98e67ed59e1d1-3b8e07529b4mr5991779a91.63.1797260005585;
+        Mon, 14 Dec 2026 06:53:25 -0800 (PST)
+Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b57f84bsm320236a91.11.2026.12.14.06.53.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:53:25 -0800 (PST)
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Subject: [PATCH net-next v5 00/10] net: stmmac: qcom-ethqos: add Shikra
+ EMAC support
+Date: Mon, 14 Dec 2026 20:23:07 +0530
+Message-Id: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,30 +114,220 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANMCIGsC/3XN0QqCMBQG4FeRXTc5m5u6rnqPiJh6zFHO2kwM8
+ d1bEhFYNwd+/nO+MxGPzqAn22giDgfjTWdDkJuIlI22J6SmCplw4CkoSKhvzNnpI/YNOos91Zg
+ ViBJzEEjC1dVhbcZF3JPXgsWxJ4fQNMb3nXssrwa29G9VrNSBUaBaQpZKpVJI5K7zPr7d9aXs2
+ jYOYyEH/s3ka4YHpigwSXJVQSr5H0Z8GMZYtmZEYErBFHCUNa/1D2ae5yfap8qATQEAAA==
+X-Change-ID: 20260903-shikra_ethernet-ae7bee5e804e
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
+        Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259997; l=7916;
+ i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
+ bh=kh+2TK6E2XIfL+kU/Nyyn/NeW2ASVIh9TE+t8/s7o1k=;
+ b=xr6ze7TlTDKMjviWaztd7+uXdwEKNSjvOtUum42vAcH2BnqjG/k97Rtjfp7Tcu9cENgR3xj+U
+ 8vJX8/H4/ooCSjNJ0vAqPJvGc5NI4FeqxYZB2MEw9B8ZbKitglvpIl1
+X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
+ pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX3lXq9WixxHUb
+ VEBNSrDCVENGQHlnX8BwvFzFquET2hw5/TfO/9/hAdQXsFYqyqUf16qoxjaoAsAefyInLdFuagW
+ 9Bws2AQdpPk4s08OxHeAwiaknRGV1cWK8pQLSVXWKBgwvXgGFif4fzF79d64jOBSp3HEaxUdSQb
+ gWQqxDHOM0xqofI0Xhu2EVAhfiNsKFWYVIQl8jtp2yZVN6HP/LlKuS7aKH68E9Xqww2HmwuJHU9
+ wXUgKIZ/5h5X8taS/avIZh+6x3/FjgAm1fSQJSFPfu4sj+EPmoxAnZUELpof9u/88+5yBzh5Vh5
+ zeJI4h4R9v4VMSkdYTXfwFcj6wQjYYceVMiXpzF4ky+NPClNhpVTfwmGVhotNp131AHn1sSh6xo
+ jG1drELZg3+UZxk54Fednet4l6IuoyBQY8//HqZnBfEaPahByOn2H/gPqhgXk5YbhNMxKAMAL7b
+ VLbYRR4UxsAbC7xZW4A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OSBTYWx0ZWRfX0izbT+CHyxDb
+ L792Uiyx1a4VHOaE9r/HIjgVs90rcdsxLqv4strs6izAjw244x/sU7gIatQxH8Sv0f8GQkSo4kT
+ gecl9BGACC7JV4sCICsqpkvmJ0pWsl4=
+X-Proofpoint-ORIG-GUID: zdJcfUx-4S88g0sEXr1Y5067N3uL3E9k
+X-Authority-Analysis: v=2.4 cv=Ds7Da2/+ c=1 sm=1 tr=0 ts=6b2002e7 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=ee_2aqc6AAAA:8 a=EUspDBNiAAAA:8 a=kesbREgcq9udjDExbegA:9
+ a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22 a=VOpmJXOdbJOWo2YY3GeN:22
+X-Proofpoint-GUID: zdJcfUx-4S88g0sEXr1Y5067N3uL3E9k
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 lowpriorityscore=0 impostorscore=0
+ suspectscore=0 bulkscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140059
 
-Hi!
+This series incorporates feedback from the RFC and adds the dt-bindings
+and driver changes required to enable Gigabit Ethernet support on the
+Qualcomm Shikra SoC. DTS changes will be sent out separately.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+The series has grown from the RFC and can be broadly divided into three
+areas: PHY power supply management, proper support for RGMII ID mode in
+the Qualcomm ETHQOS driver, and Shikra specific clock dependencies
+required for NOC access.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+1. Shikra EVK boards use a GPIO-gated regulator for the DP83867 PHY
+power supply. Patches 1 and 2 add supply management to the DP83867
+driver so the PHY driver holds the regulator vote at probe. These
+changes are largely inspired by similar work done for the QCA8081 PHY:
+https://lore.kernel.org/netdev/20261015143849.483339-1-elder@riscstar.com/
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+2. The generic RGMII fixes from the RFC remain. As suggested, the new
+flow to use phy managed delays is protected by a platform specific
+boolean to ensure that it affects only tested hardware. Legacy boards
+will remain unaffected. Some other optimizations are carried forward
+(initial link clock to SPEED_10, common structure for custom
+dwmac4_addrs).
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+3. NOC clock voting (patch 8) now uses dev_pm_opp_set_opp() so the
+required VDD_CX performance state can be propagated through the clock
+controller. The Shikra binding (patch 3) is updated accordingly: an
+if/else block constrains Shikra to exactly six clocks and requires
+operating-points-v2 and power-domains.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Testing:
+The following boards were tested with the PHY-managed RGMII ID
+sequence in earlier revisions:
+  - Shikra CQ/IQ variants (with the TI DP83867 PHY)
+  - QCS615 Ride (with the Micrel KSZ9031 PHY)
+  - Talos EVK (again with the Micrel KSZ9031 PHY)
+  - Talos Lyra EVK (TI DP83867 PHY, this board also has a GPIO-gated
+    regulator for the PHY power supply)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Changes in v5:
+ - Collect Rob and Lorenzo's Reviewed-by tags.
+ - In the dp83867 driver change, clarify PHY discovery and
+   supply-enable delay in the commit message -- Sashiko.
+ - Simplify the Shikra clock-name constraints and retain the four-clock
+   limits for existing compatibles -- Rob.
+ - Clarify Shikra's RGMII-only hardware support and explain that the
+   EMAC RCG clocks gate DMA NOC access outside interconnect-provider
+   control -- Rob, Sashiko.
+ - Guard the reduced 100M/10M clock rates with phy_managed_delays to
+   preserve the existing clock requests on legacy platforms -- Sashiko.
+ - Add a probe warning for other RGMII modes on flagged platforms and
+   clarify the bypassed delay fields -- Sashiko.
+ - Pass the requested frequency into qcom_ethqos_set_opp() -- Lorenzo.
+ - Describe the OPP sequence in detail and clarify the implemented
+   RGMII_ID support and QCS615 POR omission -- Sashiko.
+ - Link to v4: https://lore.kernel.org/netdev/20261117-shikra_ethernet-v4-0-c41902e5f2fa@oss.qualcomm.com/
+
+Changes in v4:
+ - Re-added the bindings patch for DP83867 PHY regulators which was
+   accidentally dropped in v3.
+ - Skip dp83867_power_on() if CONFIG_REGULATOR is disabled to avoid
+   unintentional delay due to its code stub: Sashiko.
+ - Moved operating-points description to the top-level of ethqos
+   bindings: Krzysztof.
+ - Added power-domains as a required property for Shikra due to its OPP
+   dependency: Sashiko.
+ - Protect the phy-managed delay sequence with a platform specific
+   boolean to avoid impact on legacy hardware: Andrew.
+ - Dropped "net: stmmac: qcom-ethqos: warn about legacy RGMII PHY modes"
+   since only Shikra and QCS615 are going to use the RGMII-ID mode.
+ - Added additional details to some commit messages to clarify Sashiko
+   queries.
+ - Since QCS615/Talos was also tested, a new patch adds its platform
+   descriptor with phy_managed_delays set to true.
+ - Link to v3: https://lore.kernel.org/netdev/20261017-shikra_ethernet-v3-0-26a8beb44b8f@oss.qualcomm.com/
+
+Changes in v3:
+ - Remove #ifdef CONFIG_OF from the dp83867_power_on() function. This is
+   a result of the recent discussion regarding similar handling in the
+   qca808x driver:
+   https://lore.kernel.org/netdev/atCSWZQAyqvz62_K@aspen.lan/
+ - Clean up the -ENODEV handling in dp83867_power_on() and use a boolean
+   to identify if supplies are provided -- Lorenzo.
+ - Patch 7's commit message now says set_clk_tx_rate instead of
+   fix_mac_speed -- Sashiko.
+ - Add a new patch to abstract away the common dwma4_addrs for different
+   versions of ethqos rather than duplicating them -- Lorenzo.
+ - Use OPP table to set both the required clock rates and power state,
+   update ethqos bindings accordingly to specify how the clock rates are
+   described in DTS -- Konrad, Lorenzo.
+ - Link to v2: https://lore.kernel.org/r/20260908-shikra_ethernet-v2-0-bbe3389d0652@oss.qualcomm.com
+
+Changes in v2:
+  - Collected Maxime's Reviewed-by tags.
+  - Updated Patch 9's commit message to explain the double enable vote
+    on the "stmmaceth" clock. Open to discussion on how best to handle
+    this.
+  - Wrapped regulator vote for dp83867 inside an #ifdef CONFIG_OF check
+    to avoid adding an unnecessary 200 ms delay on systems where
+    devm_regulator_get_enable_optional() would return 0. The change now
+    mirrors the QCA8081 patch -- Sashiko.
+  - Fixed ethqos_set_clk_tx_rate() to double the rate for all PHY modes
+    other than RGMII-ID -- Sashiko.
+  - Moved warning about the use of non RGMII-ID mode to probe instead
+    of fix_mac_speed to avoid spamming during each link up event --
+    Sashiko.
+  - Fixed error unwind drops OPP before stopping link_clk -- Sashiko.
+  - Fixed OPP vote set in probe not cleaned up on error -- Sashiko.
+  - Link to v1: https://lore.kernel.org/netdev/20260904-shikra_ethernet-v1-0-a50765996035@oss.qualcomm.com/#t
+
+Changes since RFC:
+  - Two new patches add supply management for the DP83867, replacing
+    the gpio-hog approach for PHY power -- Konrad, Andrew.
+  - Use dev_pm_opp_set_rate() for the NOC AXI clock and require
+    operating-points-v2 for Shikra -- Konrad.
+  - Warn on legacy "rgmii"/"rgmii-txid" to encourage DTB migration --
+    Andrew, Maxime.
+  - Updated binding document for qcom,ethqos and snps,dwmac.
+  - Drop the duplicate "axi" clock from Shikra's DT; use "axi-noc" and
+    "pcie-tile-axi-noc" as the only additional clock-names.
+  - Initialise RGMII link clock at SPEED_10 rather than SPEED_1000 on
+    probe.
+  - Link to RFC: https://lore.kernel.org/netdev/20260612-shikra_ethernet-v1-0-f0f4a1d19929@oss.qualcomm.com/
+
+Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+---
+Mohd Ayaan Anwar (10):
+      dt-bindings: net: ti,dp83867: add supply properties
+      net: phy: dp83867: add regulator supply management
+      dt-bindings: net: qcom,ethqos: add qcom,shikra-ethqos compatible
+      net: stmmac: qcom-ethqos: convert ethqos_rgmii_macro_init() to void
+      net: stmmac: qcom-ethqos: add DLL-bypass for PHY-managed RGMII delays
+      net: stmmac: qcom-ethqos: set initial RGMII link clock to lowest speed
+      net: stmmac: qcom-ethqos: share common GMAC4 address table
+      net: stmmac: qcom-ethqos: add per-platform NOC clock voting
+      net: stmmac: qcom-ethqos: add Shikra EMAC support
+      net: stmmac: qcom-ethqos: add QCS615 EMAC support
+
+ .../devicetree/bindings/net/qcom,ethqos.yaml       |  44 ++-
+ .../devicetree/bindings/net/snps,dwmac.yaml        |   2 +
+ .../devicetree/bindings/net/ti,dp83867.yaml        |  14 +
+ drivers/net/ethernet/stmicro/stmmac/Kconfig        |   1 +
+ .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 294 ++++++++++++++++-----
+ drivers/net/phy/dp83867.c                          |  35 +++
+ 6 files changed, 325 insertions(+), 65 deletions(-)
+---
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
+change-id: 20260903-shikra_ethernet-ae7bee5e804e
+
+Best regards,
+--  
+Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+
