@@ -1,107 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248800;
-	b=5kZT/4udE+IRBAwJC2HhHiv0yqPvDiXTDoTCm20rOei9AlOqQU+pq3D0t5F7nOFBoj66
-	 CxCBUAlK8/480IQKb4guftvrF2MKqp5nGK9HTBoU7BQ/y2KMxo42bpwVcu1x/u2y7aUVQ
-	 MpjQS2MUqCVXqLwYhugLLLYPwvfFoV8Tfn4scfGY0kDkquoJOAjGFd4x26U3u47pXyUOl
-	 CgnE8lQ+2kF+PlXoUz3thpS3JNhG4UYkNzwgKVawCNr7IpqK9WWwTLzjXRIDewXN70cIa
-	 /eKSc9zA5zJr0amI2qsvTGEaX5W7UmaJu9+Nalcu2MzQNUHMDSRno7gRcG+tKEZpxJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248800;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797248873;
+	b=jiXZf5l9Rfl17OAOzyQr/5gZJEEph3f7zhbUL0WVOmgpiriUSf6GxpVn7X0dQuefvDVQ
+	 +QUbR7upU9bMhyad6R26Qv6CTO2c4pOsgtSkbRiYtKxYJDx+lmxpZ9OaFbgPMvUahhZVS
+	 y8hw4TeEF83G9pi2aNiIUuotGmhpskEC4vUe9x+4upmJVbSpeYCtL9ShwEd0B2DFmdjrm
+	 kg134JQBGao/OIZRRJGPju/1Bod0aNNaOjs4ncYwe0PLoVhO6k+wZR0+DF2xraEVJT3H+
+	 YboYhjZ1X5wgHV2KCL+m6j2U8/vX3OeA+XUZpkHtkOyHs059x0cnHWi9jzOyimjvGXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248873;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
-	b=oqydSZIKeHQQPRtPaanOkXW5z5F8h5OxN7eCMHLmH+IUKdp/Qh6LNL6CU1K+O/2HafzQ
-	 Kj8pirDP5vzEfVFvPqcwtxWj7jfJOX09/NsmrNKGSTSrowZzU0VNIQnAmsYQo9DUJqfdS
-	 qj3T8IVdVAfC340rVCfRb/lmSypxgugBsEknMgF2evjNKr6WVSLn3GKqbYctROKG3LCa9
-	 Gt1b3hpkCHYiPYi7HHidR0nF9b9Laf5wtLC9+2wMkejlASq3hkN2tIjOBLUdrGBbl0gju
-	 qvbZEUkoSmuLGrSsSEQushoNNIHIKxBG6sGVE0DxVWsk1/1YOehDbHsUQMyt9Mj56iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aGOMgFwi;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rzR+9Wtl;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=T9a4XWgHn2zAuxCxx6cPtb6Vu8hsbODU5QhccXF5fV4=;
+	b=QOjNWKC5vhQj6qHlqa02eMpVZ797zCSJWtvED5wyJQN4V2s2Vi4CmqfC2CJiDYskd8wl
+	 Xx1+RXLdmtkFWqgiDDKIgrU1uq/9CUFaQyMoNvV5QyzXahAzZGPHGTLrWDnyhg+GgRSq+
+	 6jzN3LhwIljtiW2jwfBDDsiAh7p+gkBorToeMW6VX9ckTKCc9K34pryGCXwn7yEr+SEKo
+	 uPcsIrH8owIGG6Dv/6TOkirYX9Q2jowSvfZzCYNf/YoQp5lbiaKWMaliQ7/AK9ukzBHMc
+	 NH7mHj2qLVgEqncZ72G20w7gcxARtEA2lvEB3+0B9QM8kiWFFsUYJf8HvvV3w9eVX1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=imNbSL5h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E655606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E655606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C218606A327
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C218606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aGOMgFwi;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rzR+9Wtl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797248799;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
-	b=aGOMgFwi4ILqEIl5c+0vYZ+aE6A+pEQQOTIG4dq7OOAWPGwKfuSryDPK5nXDVJBlBE7M3G
-	OmGTPfvB4N+8OefFGGxCT2sJ3uNSbDfd1WQqnakGm7HXAWdjQs4Pt5xLkFQQuDaTh673Kh
-	MTKq0TSZxczDgJBbuwjY6XOVrzQ7mmA=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-643-2LUp8po9OLyDdql5WQ3o0w-1; Mon, 14 Dec 2026 11:46:37 +0000
-X-MC-Unique: 2LUp8po9OLyDdql5WQ3o0w-1
-X-Mimecast-MFC-AGG-ID: 2LUp8po9OLyDdql5WQ3o0w_1797248796
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc0743d26bso29085225e9.3
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:46:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=imNbSL5h
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f9938cso2223748c88.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:47:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797248872; cv=none;
+        d=google.com; s=arc-20260327;
+        b=S5IHvJ0nT/h+fDTMfd+7zYew2sDWSGHzatHwdC6FsPi+hlchMBPAx4ymzC1dCjsd/7
+         FDf67qXQdrkPTg1+vRypWwleyVDvhIxnheW8PausszdAkKlfGiO/YK4R/hqRYB2Cd6aE
+         d+q7ge14dqrdTVLmnQ/I+6pgfIhI0ntnaGTOWKFgfn2VHp/nXovLMmz/k5tuuf5d0Pws
+         8eDvoVzzx/D1/azq3xYv+1nNHUBvQqYUzJbi/SiH6o0l6YxtstJLO/tlNi7De0Yd+5oK
+         Z09F/c4YApvaAW+VmA5EVotk9AA4Gbi12oS3kj8jipLJh2w3NxgU4DyFCUbJ0RZXhAjL
+         MGww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=T9a4XWgHn2zAuxCxx6cPtb6Vu8hsbODU5QhccXF5fV4=;
+        fh=jlV1n7CI88jIm3m2xY8dvTKXkbg8X5rDM2WaPKLlRhw=;
+        b=QHIZMsTxpby6bMAf1G8pY4eUME0mg++8xqhJaujLk5GKvW4HU5JKIt++fk2GhKLKIF
+         m8u6+oNlizKRUD2fpdUxfLVDHhKXJsBllRSbf4Y0woGsZmZY/9l7RWvO3slgPCv8z5ba
+         G8hQz+ilYdWMUoTg27GtkUKsxbTwlLLQL55PFUaSEq9naixDQeC9+cxufm2aEyqanb1j
+         z9GmfY3HvZj34i6m/ZQwCqlm5D9lw4AECjhWzeGeydg0dAH9L5qJIhJYMIZ6EUgj7UYy
+         gT5sBIQHtQiaFI6jGwgQXLnE8tvZKLBhA9bAPNAH3pxZ4olQ3iHM1q4mJEd2qumiOOCT
+         Ic2Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797248796; x=1797853596; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
-        b=rzR+9Wtlb7ADERScN1LwLy10doIpXAcu1tIVU3HdSmJ/6J1hHPXTxpFAKXhb2/Bwm8
-         vm36O4Dz+E/vIEeNSm/EHMNfta7SdS3Fmw/1FqYicDkvAnTqZyjg9M5KKYIfUnQPZNl2
-         KaEJzJphjfPbz76NWj0rZYJ5Qzh+5RGsee5r5ostutALcKaHiB7w5VFt2WxYkCoOypG3
-         3TQWNlqXYR0CckwyfGk06sgj5xeLNmjFkmdhPMX5eALnQzaMYqUoCiEenf5f8Cuc271g
-         cXu8tJ9z5j5AqT2miAPmVsVfrHk5F4r+AWhdVYy4SZ6rw5A1pNbm52dtqnoLQem2Tf7E
-         iYaQ==
+        d=google.com; s=20260707; t=1797248872; x=1797853672; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=T9a4XWgHn2zAuxCxx6cPtb6Vu8hsbODU5QhccXF5fV4=;
+        b=imNbSL5hXnfy7XQxgP55jItRr5NNNa3IoLlzIvcKg4UK1L4txB4rtJDh3am0Z0boRT
+         QxL3ONMTqA8zRt0Eavm5hrhTzoCGRIjiam+/itcZf8oGZZEz1aGdZMEKXGNZwglV5Z+F
+         l9O6M1P8ZjxCLNosG1pYyKhCYIXMXZI6UnLfO0xs3WVbAycYq6JSuG3CgW6p/ou/UFrH
+         kbjQOGxWt/j0f659beZRf7CkjpRrn2u8OdhCqjypNacCVGneih+fmn/RNrDm6OI4XLc6
+         bXCqtxLF4HWgiHvYXa/e/HwYtO1FFqC4GemZn0KjOpT8DFuw4krrwTyKfvdl/J0yWPa1
+         U1hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797248796; x=1797853596;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CygS1g8ZJISEWFtFl20MQ1pGtyPCxsTwTQJ77vsKqVY=;
-        b=SX0z9NB1E0F4WSMUYlax3VndutHnEiwhnr9O0TYjUhFKqopsQjXepC6xfwITOeKW4n
-         kosi/0DQ14XXnPthS9LUNCBCVUQOhFVybzUEqckdAh+lz2dEeqFsNc83R5yby42VNDB+
-         itQd/PnTZdo9NCkauuOKd3KQNW1iakms58EJUSloCb/ahA7wSflCkwW6MoMaw6rXCuPL
-         ed4ZvKDLaPQb8XXzwIltsvVjJiTIB5QrqqRjGxsNwxqCA6G1m9iP3XQtyXrY0ANCFB8A
-         jx/L+v9C4mQk6E49iW8yflSx8tjAImWVYbHugmQUKXMGb2fzoO1K7QMv81Peq0c1Lrtg
-         8cRQ==
-X-Forwarded-Encrypted: i=1; AL+hErHlnoIYC2F23xeV5//KMFeCGTPk0fNej6y50otTYkevdsa+Po9dyCfwo6iOagTnSBtuFCP35KE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Pm2hdPt7trJyP5nltpPSP813PRLuqGff2tTu5FTXUgMatWQXm
-	smFExjYkcQgvmC4qOvMRaawRnBtuLDrsYcUPKK26QbXb8otBheobhdQr23RYoIKis0f8WgBc3AC
-	Br3SquQNSBm8SrKe1hoYwZZ8Q8CPzU/fN7iNwKr/dZHF2T8VYnpB1hUx4xg==
-X-Gm-Gg: AZFdTZcGwCppOL2x0EtpSkvYLRmNZVfUOIcaNu1E0Bn7X2+rVjVGiUms1DSTlAoyZk1
-	Mg353AvU3Sx+Ldxto41MfwFLXqWHTHDXRK0cZR77HbGChgJ45xue6teqi/FiaNW7k8uJNAVC4PP
-	mTlVXgaiPrTN+/thLUEPSmy/8sKAN72AN7ZKnzCo87JMcTLMWcf8tY9RI2efZqiMKn+iY0WCrh4
-	F1S7p/0CR0CPsYjg5WbxB1ajfcRL4mCY2PanaTqhXNJmdjWjH5INSdDJRuVNi4S20Ht8uMCF+JE
-	KopV6CKGlym24LHU3BuWTPOx2oxEPy+M/o3wplAkpetbOIsCqBcd6hKp/wZd7AZ7XM95ZPWsmyK
-	SWiXpuCuG9jQz2qQL238IaPSoijqvggqJ+2i1D94S6LFb8MMrIQhYSg65381LIdM0WI6+FVtbcc
-	HASWFJjqOnWD2VCZlJ04+URHPsAix/72ndnY/CrzcJ+2s6
-X-Received: by 2002:a05:600c:3488:b0:4bc:3509:a3b8 with SMTP id 5b1f17b1804b1-4bc368bb5e0mr98149775e9.22.1797248796008;
-        Mon, 14 Dec 2026 03:46:36 -0800 (PST)
-X-Received: by 2002:a05:600c:3488:b0:4bc:3509:a3b8 with SMTP id 5b1f17b1804b1-4bc368bb5e0mr98149055e9.22.1797248795404;
-        Mon, 14 Dec 2026 03:46:35 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd83021f3bsm71483145e9.1.2026.12.14.03.46.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:46:34 -0800 (PST)
-Message-ID: <b2e1c364-c5a5-4bc5-aa2f-21b223b5d9fa@redhat.com>
-Date: Mon, 14 Dec 2026 12:46:33 +0100
+        d=1e100.net; s=20260707; t=1797248872; x=1797853672;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T9a4XWgHn2zAuxCxx6cPtb6Vu8hsbODU5QhccXF5fV4=;
+        b=vnBQIMY2v1I8u5friP35Krw9H7i9QdGtNG3Nl2Wi6IZEcK0Ij4rbCnJUah+CSiA0PO
+         iArkp2mc+hRv10y0E0h38q6uptTz+RxRNBDtXiZkU02cWBZQb6KGChFP7QIZ+8Q86Mud
+         p4NUjllnoODB1kHdmQJ2tQXWmCu2QVD2algj3RDB/TF7x5EbvVna5DHM+KYKHJgIRwwk
+         DVPvJW1GCN5swkHY4KJYbL6W2Ns9Wl6ieLmi3Wiw7BBAD6yjcP1MeMr9Ajfq/GH0ZEAm
+         CmBqbrJGESF644bqBF826az506K8rJXA25IvbWb6yWEw/le2EmppiXZT/TQQG3UY80Rt
+         VVLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFotMDUtIcjYAAMw/Sqw81q2vP5OV/NgLWEnulXqtg/14SW5BS51bywZesMhaGg8OCBGAzLHcw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/as6/ejH9h5yKVVNj4MRO+VIic31akj6kH1en/6FML0phBk+dN
+	F9hfT3c3QCw53XwPiCh7ueB751qNfMDoVB1CJT+nZqDxOtDvYPdkaFoHBBTDG19dRTL/gG200zS
+	77Y3DSVSiePGdgo8zPElMr8l33UJikI/XEzvwZIE/
+X-Gm-Gg: AZFdTZcoyRmvOwOGtKiRYyMu9nspVmSBlMnKFU9SKYP2mcKp/SEPGWuFkXZo7jSAVxt
+	OpX4PSPKWSE/rsZfCoSxEM/BUBPdFb1rn+jn6m+EAjKM9JOjlj74N0fxEVHBTUTsyb3N/8ADh4x
+	gwS/5FDbOl7c2EdJrcCdIY/gipAQNZCotyHV8WSKFlmKbM9+qIykF+ysyWLK7K5B4yGMjSy1QFn
+	q98A472DVsZt6y6b+jYQn4B0m9tyIpCByB0CPt7kBS0dEaEd/YsRHevAW7ImutVK0NdNPmEHQli
+	iYwe3PIsWcqVpXnervK8JqYBPaVCIlj77cQ4aE3Tv9hJuCQnL8c7L9xeyVzl/2qbITRDCYlpcNK
+	WqSqZnSlwl/mIRwoYHnX99wGt0dUYJWi2JkWl5CAEJGSyPFEEaxCbbunr/0LXz0xhDdMaat1Zly
+	4aWsI2ZqiOZtyy5JO0S8W3MPtXa5nvZdEa1W7IOUnSXkgohx7SnhFvjWiDXEwClEeioQfnGzE=
+X-Received: by 2002:a05:7023:c9dc:20b0:15e:9126:c60f with SMTP id
+ a92af1059eb24-1b621b8f8c6mr5107055c88.29.1797248871832; Mon, 14 Dec 2026
+ 03:47:51 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,211 +105,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v25 00/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
-To: Mieczyslaw Nalewaj <namiltd@yahoo.com>, linusw@kernel.org,
- andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net,
- edumazet@google.com, linux@armlinux.org.uk, luizluca@gmail.com,
- maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com,
- kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com,
- contact@c127.dev, o.rempel@pengutronix.de
-References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53.ref@yahoo.com>
- <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261211-tls-rxlist-rmem-v5-1-eae844a31dff@certik.com> <c430ccf4-f8e5-4994-a49d-4536b8b5384c@kernel.org>
+In-Reply-To: <c430ccf4-f8e5-4994-a49d-4536b8b5384c@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Mon, 14 Dec 2026 03:47:37 -0800
+X-Gm-Features: Aa3M54orW6iQj-rhcqjnXdXrSZvaUbbMzMQ1rSebZDnj1hJAeWEcH77hR_104QE
+Message-ID: <CAAVpQUCOxsSQNjsBVkK9LfeyRavNPSVvAdGv2DfTHoi_c1bxtw@mail.gmail.com>
+Subject: Re: [PATCH net v5] tls: charge decrypted records held on rx_list to
+ the socket
+To: Dickson Wu <dickson.wu@certik.com>
+Cc: Matthieu Baerts <matttbe@kernel.org>, netdev@vger.kernel.org, 
+	John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Sabrina Dubroca <sd@queasysnail.net>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Neal Cardwell <ncardwell@google.com>, Vakul Garg <vakul.garg@nxp.com>, Shuah Khan <shuah@kernel.org>, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/13/26 17:21, Mieczyslaw Nalewaj wrote:
-> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
-> rtl8365mb driver. The chip belongs to a new "family D" that differs from
-> the existing family C in its VLAN and L2 table layouts, speed/RGMII
-> configuration, SerDes (SDS13) and untagged PCP handling.
-> 
-> Patch 1 documents the chip in the devicetree binding.
-> Patch 2 adds the chip family infrastructure, with the per-family data
-> (init jam table, with the common jam table folded into family C) in
-> struct rtl8365mb_family_info (no functional change).
-> Patch 3 moves the external interface force-mode configuration behind
-> the family info (no functional change).
-> Patches 4-5 add the port speed and RGMII mode configuration for family D.
-> Patch 5 also programs the EXT1 RGMII pad controls explicitly, including
-> the pin drive and slew controls, the DN=7 and DP=5 values prescribed by
-> the RTL8367D port API, and SEL33_EXT1. The vendor headers name SEL33_EXT1
-> but do not document its electrical meaning.
-> Patch 6 moves the VLAN 4k table accessors behind the family info (no
-> functional change).
-> Patch 7 adds the VLAN 4k table access and tracks the last successfully
-> programmed switch-wide IVL learning mode for family D. It makes L2 flush
-> failures visible, rolls the VLAN table back after a failed transition and
-> invalidates the cache so the next operation retries both the scan and the
-> flush. Ordinary VLAN membership writes also restore the complete old entry
-> if a reported write error may have reached the chip. If the IVL refresh
-> fails, the previous VLAN egress mode is restored before unwinding the
-> frame-filter and transparent-VLAN changes.
-> Patch 8 refactors the PVID handling behind the family info (no functional
-> change).
-> Patch 9 adds the raw-VID PVID handling for family D, skips redundant
-> PVID clears and uses a shared, vlan_lock-protected VLAN helper to verify
-> membership before restoring the PVID after a failed deletion. It keeps
-> the VLAN 4K entry representation private to the VLAN implementation,
-> uses one raw-PVID write helper and reports rollback failures.
-> Patch 10 adds SDS13 PCS support and shares the external-interface
-> metadata scan between families C and D. It serializes each complete
-> SDS_INDACS transaction so accesses to the shared data, address and command
-> registers cannot interleave.
-> Patch 11 refactors the family C L2 MAC handling by introducing shared
-> pack/unpack helpers and reaching the family C serializers through
-> function pointers in the family info (no functional change).
-> Patch 12 makes the L2 (FDB/MDB) table access work on family D, which
-> has a 5-word entry layout, narrower table access fields and no EFID,
-> where a VLAN-unaware bridge (VID 0) is isolated in FID 1 using
-> port-based FID, and where LUT hits outside the ingress isolation mask
-> fall back to flooding within the isolation mask (0x0A10 bit 0) with
-> each port included in its own mask.
-> It also centralizes the ordered PBFID/PBFIDEN updates in a shared family
-> D helper, checks the fast-age operation after a PBFID change, and restores
-> the saved state and fast-ages the port again on error. Reported write
-> errors in VLAN filtering and bridge join are treated as potentially
-> committed: the current write is included in rollback, isolation updates are
-> read back and retried, and rollback failures are reported. The identical
-> isolation add and remove readback/retry sequences share one update helper.
-> Patch 13 refactors the QoS priority handling: the conversion between
-> the traffic types of the shared QoS layer and the chip's priorities, and
-> the programming of the PCP of untagged frames, move behind hooks in the
-> family info (no functional change).
-> Patch 14 numbers the internal priorities like PCP values on family D, as
-> the vendor API does, so that with the default priority untagged frames
-> keep PCP 0 and the PCP, DSCP and port priority tables stay consistent
-> with the traffic type numbering of the shared QoS layer. Family D has no
-> separate untagged-PCP register (0x0851-0x0852), and its PVID registers
-> contain only the VID.
-> Consequently, PCP trust requests are rejected with -EOPNOTSUPP on
-> family D, because untagged frames could not be assigned the requested
-> PCP before 802.1Q priority classification. Port-based default priority
-> and DSCP trust remain supported.
-> Patch 15 adds the RTL8367S-VB chip table entry. It comes last, so that
-> no intermediate commit exposes a family D chip with incomplete
-> handling and the series stays bisectable.
-> 
-> Family C's functional behaviour is unchanged. The L2 table access and
-> FDB/MDB code is shared; the family D handling is selected at runtime
-> through the family info and rtl8365mb_is_d() (patch 12), and the QoS
-> handling through family info hooks only (patches 13 and 14). The
-> RTL8367S-VB exposes seven ports, numbered 0-4, 6 and 7, as described by
-> port_mask in its chip info (patch 15). On family D, FDB/MDB offload is
-> available, but there is no per-bridge EFID.
-> Instead, port-based FID (FID 1) isolates the offloaded VLAN-unaware
-> bridge from standalone and software-bridged ports in FID 0, and 0x0A10
-> bit 0 (with self-bits in the port isolation masks) ensures tagged frames
-> on standalone ports matching an IVL bridge VLAN flood to the CPU instead
-> of dropping. max_num_bridges = 1 limits this switch to allocating one new
-> bridge number, and rtl8365mb_port_set_efid() rejects any bridge number
-> other than 1 with -EOPNOTSUPP so any other bridge falls back to software
-> forwarding instead of sharing FID 1. Bridges that DSA cannot offload
-> are isolated by the port isolation masks (patch 12).
-> 
-> Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port 6 over
-> HSGMII (2500base-x) to an IPQ5018, with the UNIPHY mode sequence run
-> at GMAC probe) with bridge VLAN filtering and per-port PVIDs, and in
-> a reboot loop (16 boots, none broken, with traffic through the CPU
-> port and no FCS or symbol errors), by Oleg Gavrilov.
-> 
-> Tested on family D by Gustavo Foletto Mora on a TP-Link EX511 v2
-> (RTL8367S-VB, CPU port 6 over 1G SGMII to an IPQ5018) on a live network,
-> with a VLAN-aware bridge (tagged trunk with VIDs 10-40, access ports on
-> VIDs 10 and 20) and a VLAN-unaware one: VLAN table and PVIDs, tagged and
-> untagged traffic through the CPU port, VLAN isolation, FDB and MDB
-> entries, VLAN add/delete churn, moving a port to a second bridge,
-> traffic in the switch and through the CPU port, a conduit down/up and
-> reboots, with no FCS, symbol, drop, fragment or jabber errors on the
-> checked ports. A further run of 66 tests passed without failures, with
-> the same results as before, and the SerDes CPU port came up at 1G as
-> before.
-> 
-> Gustavo Foletto Mora tested the L2/LUT handling with port-based FID
-> isolation (register readback across live vlan_filtering toggles and
-> bridge leave, unicast between standalone ports through a VLAN-unaware
-> bridge) and the lookup-hit isolation fallback (0x0A10) with self-port
-> isolation masks.
-> 
-> Gustavo Foletto Mora also tested the family D init without the jam
-> table: 20 of the 26 jam registers read differently than on an image
-> that still writes it, and everything passes the same. Reading back right
-> after each VLAN filtering toggle showed no learned rows left under the
-> old key (lan2:0 after off, lan2:100 after on).
-> 
-> Jumbo frames also passed at 1G on the EX511 v2 with the MTU at 8992, the
-> largest that its conduit accepts. 0x088C reads 0x2336 (9014) while 0x0883
-> (0) and 0x088D stay unchanged, and ping -s 8964 passed 20/20 between
-> standalone ports, with VID 100 and through a VLAN-unaware bridge, with no
-> drops in the counters. 0x03FA reads 0x0007 right after boot without the
-> jam table.
-> 
-> Tested on family D by tutzulyk on a TP-Link Archer AX53 v1 (RTL8367S-VB,
-> CPU port 6 over HSGMII to an IPQ5018) with a bridge (br-lan, with a
-> VLAN 99 interface on top) over LAN ports 1 and 4, with several gigabytes
-> of traffic through the CPU port and no RX/TX errors on the checked ports.
-> 
-> Regression-tested on family C by Stanislaw Pal on a TP-Link Archer AX55
-> v1 (RTL8367S, CPU port 6 over a 2500base-x fixed link to an IPQ5018),
-> on a tree that also carries an 802.1Q-based tagger for this switch:
-> three boots (after sysupgrade, a reboot and a cold start), a further run
-> of 23 boots (20 reboots, 3 power cycles, none broken, with the UNIPHY
-> mode sequence run at GMAC probe), and traffic between a LAN client and
-> an 802.11s mesh in both directions, with no FCS errors, drops or driver
-> warnings. Family D paths are not exercised on that chip.
-> 
-> Not covered: the family D RGMII path on hardware, real Wi-Fi stations,
-> flow control on the family D SerDes port, DCB DSCP trust on family D and
-> the rejection of PCP trust on family D (the tested images have no
-> CONFIG_DCB), which is intentional because the chip cannot assign a
-> configurable PCP to untagged ingress frames. The EXT0 field of
-> DIGITAL_INTERFACE_SELECT is not programmed for the SerDes on family D and
-> keeps its power-on or strap default. The vendor RTL8367D API (TP-Link
-> ER7212PC v2 GPL release 2.2.3) does not write it for the SerDes either,
-> and the link came up on all tested boards.
-> The error paths in 7/15, 9/15 and 12/15 (including VLAN-entry and PVID
-> rollback, L2 flush failures, IVL_EN rollback, VLAN-filtering rollback,
-> isolation retry, EFID and learning rollback on bridge join,
-> PBFID/PBFIDEN restore and rollback fast-age), as well as
-> rejecting a second offloaded bridge in 12/15, were not exercised either.
-> The QoS refactor in 13/15 was retested on family D, but not on family C
-> hardware. The successful data paths as of v23
-> were retested on family D by Gustavo Foletto Mora (all 68 tests passed on
-> the EX511 v2, with no regressions against v15:
-> https://github.com/gusfm/ex511-hwtest). The SDS indirect-access
-> serialization added in 10/15 was tested on family D by Gustavo Foletto
-> Mora; it preserves the register sequence while holding the existing map
-> lock across the complete transaction.
-> 
-> Throughput above 1 Gbps on the family D SerDes port was not tested; the
-> HSGMII link was only verified to come up and carry traffic.
-> 
-> A cold boot without prior firmware/bootloader SerDes initialization has
-> not been tested on family D.
-> 
-> Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-> ---
-> v25:
->    - Resend with a fixed cover letter subject line prefix (PATCH instead
->      of [PATCH) so automated review and CI bots (Patchwork/Sashiko) properly
->      pick up the series. No code changes since v24.
-Sadly you reposted this large series well within the 24h grace period, with
-no maintainer nor reviewer asking for it.
+-security
 
-This grossly violates the netdev policies:
+On Mon, Dec 14, 2026 at 1:54=E2=80=AFAM Matthieu Baerts <matttbe@kernel.org=
+> wrote:
+>
+> Hi Dickson Wu,
+>
+> On 11/12/2026 20:07, Dickson Wu via B4 Relay wrote:
+> > From: Dickson Wu <dickson.wu@certik.com>
+> >
+> > MSG_PEEK can leave decrypted records on rx_list after TLS has consumed
+> > their encrypted TCP skbs. The cleartext skbs have no socket owner, so
+> > the memory they hold is not charged to the socket, the TCP memory
+> > counters or the reader's memcg. A single peek with a large length keeps
+> > decrypting and pinning records while TCP reopens the window for more,
+> > which can drive a global OOM that kills processes in other cgroups.
+>
+> (...)
+>
+> >  tools/testing/selftests/net/tls.c | 100 ++++++++++++++++++++
+>
+> It looks like the new tests are quite unstable when using a debug kernel:
+>
+> https://netdev.bots.linux.dev/contest.html?remote=3Dvirt-net-dbg&test=3Dt=
+ls
+>
+> It looks like the new peek_window_update test is a borderline timing
+> check: 250ms wait hit exactly the 250ms limit.
+>
+> Can you fix that please?
 
-https://elixir.bootlin.com/linux/v7.4-rc4/source/Documentation/process/maintainer-netdev.rst#L15
+Also please do not CC security@ for a public patch.
 
-Additionally this series is threaded to some lore-unknown message. That in
-turn has a good chance of breaking the nipa tools.
+Thanks
 
-I'm setting this series to 'changes requested'. Do not repost before upcoming
-merge window completes.
-
-Paolo
-
+>
+> pw-bot: cr
+>
+> Cheers,
+> Matt
