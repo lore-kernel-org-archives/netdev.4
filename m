@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797265683;
-	b=ihXnLIcYGE4zbQHA0mcQWkfh+1ZycyOONYGRBA73ykKAdwsge4kOLd/aHBsV8L+kPlHQ
-	 EuBXJmGHXs7Q2EqvMv35TWIDjakL1IQ8XlsC5+WtXz7kJrht0uQV0++iTj6vsUbKTuxtz
-	 Gi0txap72s7cHUEngcYYQIOu+gRAS9Y3+8NHz8euRHKnSL6D06RSPTND+zYAvSkypd9+y
-	 rBX1KkDm697ImaDVI65oEzh7r1m8GsPetgtpMoqnIn2QqyfzRuNCLEZAUTcLPDy69hwaY
-	 z8sn0mf79a3ZCA3K2eMfRnjkfTVEw+kgBkZrX6kpdllPJL4/Tp9u1y1dwp/1p/R2DxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265683;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PsgamPUDLdOUg4fSHcbp5f7IfeDWzVduB68DSfYltXk=;
-	b=s8l51jAIunhBUH+bbTz3q09ZtzdHbBOMXLYz+oQrBB64BZyoiVrDDNKopceZex9fQHvI
-	 fT7qTSE/q5FWE5AH1MQ/kwdZ6MHa33bERmwXeQfLQT0BMs0IaRlhZtcae57KbzEgK9Ufc
-	 /2VQhAj4XOE15h3NH7LzpJK8UoluVbx/on7QAIWZu4n35XbYZm3J24Z02gDwohYwOwSNO
-	 05YseGCmy+y/XCgQxmCX7vYWQc50jWJ6gmK5Jd4yy427Yl+gGcabDF4hibIIthKRsDBST
-	 bcCWENQlJEC32xrLklP/m93afQx8P8t3JNtIiGu1WV8ov3Xr40WiZ17Sl2RolbPmivg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWPjcpyq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797265692;
+	b=KgJWBORnYOWe13IEDNlcUSqy7PFnji2nzOSvRqGA5DUTiDC7cIbGIhFmXX7eXNpS/LHO
+	 ukVTeLdqTufk7NFl3BBU3vOwIp8IGctfKJykie0Hmf3xMdBnM/LjOusXyfXSnYUhcblfT
+	 cvSIUEEJcDc+JKByeZbCLduXFJVDQDMw3GOVigqxcDcHZt8yHdFs/fHRkKmmla9wuIbMj
+	 1ufIq+fhh3cx6wdqT9SIATpbzibQAg73cXVYYCudpTn1ZfuaIrkkbDnxavYcnZ171KG9C
+	 d6U5lH+GO4UtchlsZ5U7FMjB+Wo6K1pT+dJHbZr8OqmTkgiaiC0Z9OJ8+oU60JjtvxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265692;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=;
+	b=1pGWAHBXIkjoE8yRDCk9P3BkGkmQTdhAvZfn0t2dI0vvEj25B2vqZY3oCakfdPjceURF
+	 MxhKJDIiEVv2W7sDjZRw2V6VisCdiyaFDxpDgpO16n8vTrtMuvF6TaNlGpMbPYk9KTkKv
+	 y+R4Ytsphq8CHvghYBxUBGUCyKGz66dXv6lnf2CbEd59QB1HlT3MWju2expwS7fRaolyT
+	 xbRbsMwQf8k8KjKSyuwz5VtI22V8Pi0qY3MZVFrGg1UxXd7qcjjXspEbBkAbTdjuNAF/m
+	 5MVre22rDcP/IdXNzb/LVj9gc4mvek+lOY4C8VvckjTdY3HE1YA+Ync4xXtYpr3X/Hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=m2AOaFxN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.65
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013065.outbound.protection.outlook.com [52.101.83.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54246606A33E;
-	Mon, 14 Dec 2026 16:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38879606A327;
+	Mon, 14 Dec 2026 16:28:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38879606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWPjcpyq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C60D1F01564;
-	Mon, 14 Dec 2026 16:28:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797265683;
-	bh=PsgamPUDLdOUg4fSHcbp5f7IfeDWzVduB68DSfYltXk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cWPjcpyqOT+8C/UR1orBam/8Zxx+rS8ybcC/YCe8xKvtsly/DyuVNCVrN4+/4XcJl
-	 Oj9twwB0f91Ncjex3MqrI9M/Yof07TVxkFJksxtrOzcZArzOZ0OCcBsJWEuQGYs4xg
-	 k67OJObnNz8jLgPjbQdJFN68qLFOFKTOyJTr3xjLSNe3OlJgpq2vdABXRs5ohQ6I2s
-	 l/DiomQscvXdqG0T5ZwtkGnWy5oA0RSNRGlsZ9IOgGDWhaPrrtK0P1zhXUW92UBT/w
-	 E/BxdAfYqZwJLsy/fYzhKG+oIQn7AnOF/nAwdfGuMJTWLmV54v0+yXZj/2ALPeoWO+
-	 G4RwrfnBqEH5Q==
-Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
- the CN9K refill
-From: netdev-bot+sashiko@kernel.org
-To: pierpaoloiannelli18@gmail.com
-Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
- sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, sumang@marvell.com, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:28:02 +0000
-Message-ID: <179726568202.3136.2282152950229257696@kernel.org>
-In-Reply-To: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
-References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=m2AOaFxN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=INwde6QdZ77NT3v1v4/FwzSUhZQ8YS9N4f8xYUR5kqmIqEALYUiuKfbBpFC87LiR6ki9q1YEoxNXAG4ojc89dUjFbcasqyH49qTvyk7K2n0BJAU30FW1nhMTiRpivFj2SMsYJCeoUGlVFOh20aCY47ZImge3PxXWjVlzh6jV4+AQ0Q6t+yxpyhC0kqPAXZU4FTWdBSly3nNX6PfswHROtiau+eS0g6WxmYSvJ1CHVb3LeOzmauQqY6vq/a1IAgNcrgzYtHe22iFOiBSwdm7kSMgMf7ck2dRdixJaYBvxXQQnnWgdxAcXo4oFiMaHUuwko8lOVADPUP0QX/geyRZHhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=;
+ b=VI5257HwUkV2g1VchxMrYXUIuqSKGoZyoB1n1aemenTUoRmHv+R8VtdXeE0Gt1L9M+UFAPhJheNpmvRrBk0SJJZ1myOjCJE3IvtpIIv5utH6Kpzvm6moMfxJtejA7vSH5iV1EKYel+3msCeXij9NYpLZsULRIjWQhlurnCvqvAS1l+D4MBQzO6yd9+AmQk0lzBofF3FmK2WKY5jzKWQwfx/ULyHnTo+/RThY2PiAUENpuQhJWcLkB0Sx2MAiLizw3PbZVKspx/GEg1jLNSYopFF+lbsWtiiZTRNoZ0ICqDeJSfi3DlewMRYXd9OP8Hh5DskI6Pu8oMWJJpN/iMwh4Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=w3BmRbaUYNcTmRQswmaeB+BhRmEpEKwFT7jT59Ywarw=;
+ b=m2AOaFxNlYAtSnQbrUaoUjp5L8/hjhSvngJzH9YVOnF+Zj5JoF+sznq2NQOfWazH7z7lL7zHSLVPzAmA1pu6JsTOd1YgPGAcBYGGa8d2CDSuHBYo7yWsStxEsVh+GC5aG+xcV8Knoa8ReZot+jCRTNLNJoHQGKocIRi7UaDNIttL3sYxBm40BwnhGEUjz2JCBu+BMyjC/a2C9rsNlz0FydmYPzigZGbVLwwSzg7uLfC5NDTcrFBJL1wCO8bCRCkosZkfsihdukDDqjvDIxNXfMzkHtHiMotER0BfTyeANtnt/eRMX4Kx4Nmyj5O5AriVtQva6xo/AcqB9+ztSXWiEQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
+ by DB9PR04MB8155.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 16:28:07 +0000
+Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
+ ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
+ ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 16:28:07 +0000
+Date: Mon, 14 Dec 2026 18:28:02 +0200
+From: Vladimir Oltean <vladimir.oltean@nxp.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Gregory Clement <gregory.clement@bootlin.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, 
+	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Christophe Leroy <christophe.leroy@csgroup.eu>, 
+	Herve Codina <herve.codina@bootlin.com>, Florian Fainelli <f.fainelli@gmail.com>, 
+	=?utf-8?B?S8O2cnk=?= Maincent <kory.maincent@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	=?utf-8?Q?Nicol=C3=B2?= Veronese <nicveronese@gmail.com>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
+	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
+	Aleksei Sviridkin <f@lex.la>
+Subject: Re: [PATCH net-next 02/12] net: phy: Introduce phy_mux, a MII
+ multiplexer representation
+Message-ID: <ayAX7Ez3dl1UGSiH@lxl00025.wbi.nxp.com>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+ <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+X-ClientProxiedBy: AS4P189CA0055.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:659::22) To AM0PR04MB6900.eurprd04.prod.outlook.com
+ (2603:10a6:208:17d::10)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,241 +110,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|DB9PR04MB8155:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: e19b5fa0-914f-4d3c-bf9f-8987b9a43813
+request-id: fead9200-3fff-4979-fad3-08df59ff3c5b
+X-MS-Office365-Filtering-Correlation-Id: fead9200-3fff-4979-fad3-08df59ff3c5b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|7416014|376014|5023799004|56012099006|11063799006|4143699003|3023799007|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	48Hx+I7EadtXNpBJ+m7BGMUVW+3GLA3IiobtwHTvsrFY2Yq7wOzwEo2y5YpdeHXoUV+B2eKkxweuKdGbsaghB5jkVG/O6fS9r3tWmZx89EfFH9x9T+nfrQz2602zZkwxi7Wd/8/7mPcz1JZDdXmCGOa03Lc+P1viT0NAS3sNDiR9I/qiTf/iJSp3nbkN3Q9CQKbdmio0+Q61ZRSIjJHuRXGjaCL2n9kgS9OuDBlU9WdEIBy6ZabUgzClJEKZ2vA4yyl92fwiKFSRZl5gDfWofXfJz1FpIJ2Z9SOPil4h1MSdKo5f+YJJI4ovNq51VNX87qwE2aEQ7jPSXLzwX2ZKhpbzy+CHaZcaq3aTbWCTJFQoVv9VWtQap4HWQlCLQk8a6Eglcfc+O/VnUeaYyaZIL46Pu5eWwVkcPiMo6DrfkBbwiFSiEiT71Xi+doJUAb4qcHtg6DPr9Jfu8KtodPqWaXszWX3978VcZ2mcGJFngKXVsu2xJLlpETpcUu3/US4Mr6xJgMI0VnGdRA7aRlI/b8jHpFFWJrchOEVXq/ryr+8l6Qe7T36l6HOl7UlsU3c77+vaBCYg1p9z8+2gZOpCzFGpS4Y1hN6z/98XVhtbXQtCNjhC/Tfo3hkXKu4Fmjwc5jGqBARiWhDj3WhLDBOo6hsMkZduau+tGH1plIAH+lI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(7416014)(376014)(5023799004)(56012099006)(11063799006)(4143699003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?iKw+VAVYs3F8yeBYBnBazO3I1ISNmanWv+yPqjaAsJhUfMG4MGISXZpn/VFw?=
+ =?us-ascii?Q?LBD1swQdzloPIKH5pc9d03DWhFgSrsgixZVy+uvSOc9fq9qfrPwk1sihy0kJ?=
+ =?us-ascii?Q?YCw3LN6fk110D/8CIrYn8N1R7cqXO0h0T3b/Re4TC48aAb2lscIG9UWnaBVn?=
+ =?us-ascii?Q?W5Q/YI0jQ3RkwoF4CJZk177Coe8QFfooH0NjdYZcCF30zvoNl8TGKY2qhqhe?=
+ =?us-ascii?Q?DNtI5ZCGeee8XL5gMDcSEXv10dXp/KwkNVu9mxmpy92FYZdRyEfZj2JRMMoI?=
+ =?us-ascii?Q?DsmaCGk60yrSr1dQy78ycakO6cvSIk60odvxf/dq5cvTT2SYwtnn7XBAEnXJ?=
+ =?us-ascii?Q?n8ubxZdHqTVMxznzE7MLvD/JTjpg+foH6HQLmw7F+BPOv4hGgF53lTVpc3qU?=
+ =?us-ascii?Q?YnWRsbicavFt1ucHengKm6bh1TUpZ94sdcsQvwAWEP/nqP3mPfnVKQWxMGob?=
+ =?us-ascii?Q?imAIab1/Yi9V3BSWK/ZStgxgRrfNR5XnUBX2Yx7YZLMgY2u6WQK1sE5efWPe?=
+ =?us-ascii?Q?OlARF1KtBWC4cMEtXKD6UCnbPzdWEmVn+GEuqm44VmD4wq7UI+0Kw6KpPxMf?=
+ =?us-ascii?Q?wcsBZf1PYOvXqelrV1V8qGB08uIkmQM8ObzjSqOdrRs1IC6kGMC1jULSb8/v?=
+ =?us-ascii?Q?ltMKIAljiA3HzYt3JrJp2ovIBbTQo0gPtQGIW1Wvppl9qtC1C49bL/IFnZTr?=
+ =?us-ascii?Q?qU2yeX85hgbjt5nY7ibxQrSW8eD7dmQFdJb1OW7ymd4ih+liaOGuPR3tKZED?=
+ =?us-ascii?Q?xyL1cL+MWGotaNwQvRsWNd4Xx58ziEh/kv1srkgNCyHTeaesw52yIVp3J5rs?=
+ =?us-ascii?Q?A1EVl1Dh+Q9pErZyIKXf4FW3JPllMFDJxSbyWxV7c62VIg6gQuhuJwA14Plt?=
+ =?us-ascii?Q?1JG2tO4xVo5B2wyJ4w7XnGT1nHZ9WClGnu1UktNT6dDkUwB6c9sCyF2bLzXF?=
+ =?us-ascii?Q?j+6BZjDe1rIwuLYUqUslOd+mmjI8MVLvbB7suiW8+R3K7SGpEfcgUt4l8C7T?=
+ =?us-ascii?Q?sT62WW17xxy4oSSBlwVpUVgS03AsC3V5fWVALZgAzIUh7gGmGrh9lPEXfnJO?=
+ =?us-ascii?Q?fqnOON587fP7PfZznRO2bulSluQ6/nk3TKyu3QfPkgLlN3WxRjKja+IkXGvv?=
+ =?us-ascii?Q?wFwIEPLBrBbMnvSysmzEGuz9JoScRjYHb+KkmKsxuuebttNZav0bpyEdebDA?=
+ =?us-ascii?Q?DT0LnVqID8Z03F/00SBzbfZ316bAWd4QPuhfJLnaFb7dZY5n/oM8kdM3x2YB?=
+ =?us-ascii?Q?GYFQYi6nVev4h2OEwPdPSEC5cdji/zdzo2evvVkVsgRTz5T9X8KBn1PBGNP+?=
+ =?us-ascii?Q?hBpnHMR4II4p90Wqs5pjJCoYSRS1tgEL1avtjS+pePaFP/RbDfRHpUqhWOnd?=
+ =?us-ascii?Q?QlNF5F24haEawAjuhKjXpHHzqu1HuaoXQ8q+H7eDnKjJuTsuLCOJlgEdQ/vr?=
+ =?us-ascii?Q?m4Uq2iS2NJa16/c+yrEPd1P8IDqQYqAuSXsf1StAyAZLZIXDqNM6jxKkrNSz?=
+ =?us-ascii?Q?fTuj+Beirwi2ufVKfZlH/I3hO1nNNOnhgTFXieJeuI74VXepSZScNHJpEEIs?=
+ =?us-ascii?Q?4qq4FoSd7Hh1qASa7su+Fg50QdFR1/OVLTtflEBWhMSRE33POGDXYjCUNjBs?=
+ =?us-ascii?Q?3XaNiWbAkpbm/6Jm9/voq4q15rLQN8PRINLmFpXFUqiSz6rwnVqfZmUZF8vO?=
+ =?us-ascii?Q?/ZOGvG+dSzppsCs3HwSPY42XHkTAtfruTR4f2wlmn3sRf6I6yqhzjrlTCBAK?=
+ =?us-ascii?Q?7cKuCfJ+oA=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fead9200-3fff-4979-fad3-08df59ff3c5b
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:28:07.6338
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: y25Wix7fT+hxcd1sz3DfxJ6cZ93axLy5TA3Q9sqzQPzTdRiRZtNnNcjQ9O34rSv5GDvcAWU5vuJPZA5VGF/BuQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8155
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Maxime,
 
-Critical: 0 (1) · High: 1 (2) · Medium: 0 · Low: 1
+On Fri, Dec 04, 2026 at 12:06:11PM +0100, Maxime Chevallier wrote:
+> The implementation of combo-port and multi-PHY interfaces can be done
+> either by having the MAC's MII interface muxed to 2 different
+> destinations, or by having a PHY with 2 outputs.
+> 
+> Let's introduce a framework to deal with the first case: muxing the MII
+> bus. Here again, we can mux it with different techniques:
+> 
+>  - A Mux block in the SoC, after the MAC, MMIO-mapped like we have on
+>    banana Pi R4 for example
+> 
+>  - A gpio-driven Mux, can be some high speed analog switch for example.
+>    Here again, we have 2 options:
+>     - The switch can be controlled by Linux
+>     - The switch is controlled through another means, that's the case
+>       for Turris Omnia for example, the control pin is tied to the SFP
+>       cage's mod_def0 pin that indicates if a module is present
+> 
+>  - No mux at all, the mux is just the MII going to 2 PHYs, one of them
+>    needing to isolate its MII.
+> 
+> The plan is to support all these cases, with the uAPI interface being
+> phy_port as it'll also allow supporting phy-driven muxes.
+> 
+> Introduce the framework for the muxes, named phy_mux, for now without
+> users, they'll be added in the next commits.
+> 
+> The mux is represented in DT, and is parsed using the fwnode logic.
+> 
+> A mux has multiple "ports" represented by "struct phy_mux_port", that
+> correspond to the PHY-side MII busses, only one of these can be active
+> at any given time.
+> 
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> ---
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This isn't really a comment about the code, but I'm preemptively worried
+about a naming clash with the Generic PHY subsystem. A problem which,
+AFAIK, exists there, is that a Generic PHY (like SerDes lane) can be
+connected to one of several consumers in the same SoC. When that is
+addressed, I suspect the "phy_mux" name will also come up there :)
 
-- [High] The fix assumes the xdp_buff popped from the software stack
-  (`pool->xdp[--xdp_top]`, otx2_txrx.c:1518) is the buffer the NIX…
-- [Low] The commit message understates what the CN9K bug did.
-
-Pre-existing issues:
-- [Critical] In otx2_xdp_rcv_pkt_handler() (otx2_txrx.c), `struct
-  xdp_buff xdp` is declared with no initializer (line 1505).
-- [High] Teardown frees stale XSK buffer slots.
-- [High] The NIX write window is not limited to the AF_XDP frame.
-
---
-
-octeontx2-pf: Do not add headroom to XSK buffers in the CN9K refill
-
-When the RQ is backed by an xsk pool, this patch makes
-otx2_refill_pool_ptrs() push the raw XSK buffer address into the aura
-instead of bufptr + OTX2_HEAD_ROOM. This matches cn10k_refill_pool_ptrs()
-and otx2_rq_aura_pool_init(). The aim is for the CN9K zero-copy receive
-path to read packets from the address the hardware wrote to.
-
-> The zero-copy receive path ignores cqe->sg.seg_addr and uses xdp->data as
-> the start of the packet, so on CN9K every packet received after the first
-> refill is read 128 bytes before the address the hardware wrote to: the
-> program sees stale UMEM content at the front of the packet and data_end
-> cuts off the tail.
-
-[Severity: Low]
-Does this description leave out part of the pre-fix impact?
-
-Before this patch the NIX was handed xdp->data + 128. Separately,
-otx2_rq_init() tells the hardware each buffer holds DMA_BUFFER_LEN(rbsize)
-bytes, whatever the XSK frame size is:
-
-otx2_rq_init() {
-    ...
-	aq->rq.lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
-    ...
-}
-
-Take a 2048-byte aligned chunk with any non-zero UMEM headroom. xdp->data
-is then at chunk + 384 or later, so the pre-fix write started at
-chunk + 512 or later.
-
-A full-size XDP frame is around 1530 bytes: MAX_XDP_MTU plus
-OTX2_ETH_HLEN, plus an 8-byte timestamp when enabled. So the device write
-could run past the end of the chunk into the next one.
-
-Jumbo MTUs don't trigger this, because otx2_xdp_setup() and
-otx2_change_mtu() cap the MTU at MAX_XDP_MTU while XDP is attached. The
-trigger is UMEM headroom.
-
-Could the commit message mention that the bug also caused device writes
-outside the UMEM chunk? It could also say that this patch reduces that
-overrun by 128 bytes rather than removing it. That would help stable
-triage.
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> index 90af9b9044aa0..e0eca3e9126dd 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> @@ -442,7 +442,9 @@ int otx2_refill_pool_ptrs(void *dev, struct otx2_cq_queue *cq)
->  	while (cq->pool_ptrs) {
->  		if (otx2_alloc_buffer(pfvf, cq, &bufptr))
->  			break;
-> -		otx2_aura_freeptr(pfvf, cq->cq_idx, bufptr + OTX2_HEAD_ROOM);
-> +		otx2_aura_freeptr(pfvf, cq->cq_idx,
-> +				  cq->rbpool->xsk_pool ? bufptr :
-> +				  bufptr + OTX2_HEAD_ROOM);
-
-[Severity: High]
-Does this fully fix packets being read from the wrong address? The ZC
-receive path still picks the buffer by popping the software stack, not
-by looking at cqe->sg.seg_addr:
-
-otx2_xdp_rcv_pkt_handler() {
-    ...
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-    ...
-}
-
-otx2_xsk_pool_alloc_buf() tracks buffers only by their position on the
-stack:
-
-	pool->xdp[pool->xdp_top++] = xdp;
-
-The two only stay in step if the hardware consumes aura pointers in
-exactly the order software pops them.
-
-otx2_napi_handler() handles the pend_cqe count that
-otx2_nix_cq_op_status() snapshotted, and only then refills:
-
-	if (rx_cq && rx_cq->pool_ptrs)
-		filled_cnt = pfvf->hw_ops->refill_pool_ptrs(pfvf, rx_cq);
-
-Suppose a packet arrives after the snapshot but before the refill. With
-the same LIFO aura model the test harness uses:
-
-  software stack [A,B,C], aura [A,B,C]
-  pkt1: hardware takes C, NAPI pops C
-  pkt2 arrives after the snapshot: hardware takes B, aura is [A]
-  refill allocates D: software [A,B,D], aura [A,D]
-  next poll: pkt2's CQE pops D, but pkt2 was written into B
-
-D then delivers stale UMEM content to the socket. Its DMA address is
-still posted in the aura, so the NIC can later write into a frame that
-userspace owns. If userspace reposts D through the fill ring, can it end
-up in the aura twice?
-
-Would looking up the xdp_buff from cqe->sg.seg_addr be more robust here?
-After this patch this applies to CN9K as well as CN10K.
-
-[Severity: High]
-This isn't a bug introduced by this patch. Now that CN9K also hands the
-hardware xdp->data directly, is the NIX write window bounded by the XSK
-frame size on either chip?
-
-otx2_rq_init() programs:
-
-	aq->rq.lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
-
-otx2_get_rbuf_size() returns either ALIGN(rbuf_size, 2048) or
-rx-buf-len + 128. So the hardware assumes at least 1920 bytes per buffer,
-and xsk_pool_get_rx_frame_size() is never consulted.
-
-otx2_xsk_pool_alloc_buf() also rounds the start address up by as much as
-127 bytes:
-
-	*dma = OTX2_DATA_ALIGN(xsk_buff_xdp_get_dma(xdp));
-
-xdp_umem_reg() allows UMEM headroom up to roughly 1344 bytes for
-2048-byte chunks. With a headroom of 300, xdp->data lands at chunk + 640,
-which leaves 1408 bytes. A full-size XDP frame is around 1530 bytes.
-
-Can the NIC then DMA past the end of the chunk into the next chunk, or
-past the end of the page or the UMEM? Without an IOMMU that would land in
-an unrelated physical page.
-
-The ZC path also doesn't clamp data_end to the frame:
-
-	xsk_buff->data_end = xsk_buff->data + cqe->sg.seg_size;
-
-Could a BPF program then access memory up to data_end beyond the frame,
-possibly past the end of the UMEM vmap?
-
-[Severity: Critical]
-This is a pre-existing issue on the same ZC receive path. The XSK branch
-of otx2_xdp_rcv_pkt_handler() never initializes the local xdp:
-
-	struct xdp_buff xdp, *xsk_buff = NULL;
-	...
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-		...
-		act = bpf_prog_run_xdp(prog, xsk_buff);
-		goto handle_xdp_verdict;
-	}
-
-The verdict code then uses xdp instead of xsk_buff:
-
-	case XDP_PASS:
-		*metasize = xdp.data - xdp.data_meta;
-		break;
-	case XDP_TX:
-		...
-		xdpf = xdp_convert_buff_to_frame(&xdp);
-
-For XDP_TX, xdp_convert_buff_to_frame() dereferences xdp.rxq and writes
-an xdp_frame at xdp.data_hard_start. Both are uninitialized stack. Can
-this oops, or write to arbitrary kernel memory?
-
-XDP_PASS returns false, and so does a failed xdp_do_redirect() on
-xsk_buff. In both cases otx2_rcv_pkt_handler() goes on to build an skb
-from the UMEM page:
-
-  - otx2_skb_add_frag() calls skb_add_rx_frag() on that page without
-    get_page().
-  - The skb is marked for recycle.
-  - skb_metadata_set() gets the garbage metasize.
-
-The UMEM page isn't a page_pool page, so freeing the skb drops a page
-reference the driver never took. Can repeated XDP_PASS packets underflow
-the refcount of a pinned user page and free it while it is still mapped?
-
-The popped xsk_buff is also never freed or returned, so the UMEM frame
-appears to leak.
-
-XDP_PASS is the usual fallback in AF_XDP programs, for example
-bpf_redirect_map(&xsks_map, idx, XDP_PASS). So once a ZC socket is bound,
-ordinary remote traffic looks able to reach this.
-
-[Severity: High]
-This is also a pre-existing issue. Can teardown free XSK buffers that the
-driver no longer owns? The receive path pops a buffer without clearing
-its slot:
-
-	xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-
-otx2_free_aura_ptr() then frees every non-NULL slot up to xdp_cnt:
-
-	for (idx = 0 ; idx < pool->xdp_cnt; idx++) {
-		if (!pool->xdp[idx])
-			continue;
-
-		xsk_buff_free(pool->xdp[idx]);
-	}
-
-Slots above xdp_top still point at buffers that were already redirected
-to the AF_XDP socket, or already freed. For a redirected buffer,
-xp_free() puts it back on pool->free_list.
-
-The XSK pool stays bound across ifdown/ifup, ethtool -G/-L and MTU
-changes. That gives this sequence:
-
-  otx2_stop()->otx2_free_hw_resources()->otx2_free_aura_ptr()
-  otx2_open()->otx2_rq_aura_pool_init()->xsk_buff_alloc()
-
-which can hand a user-owned chunk back to the NIC. Could the NIC then DMA
-into a frame that userspace is still reading? And if userspace also
-reposts that frame through the fill ring, could it be posted twice?
-
-In unaligned mode the same head might also be handed out twice. Releasing
-it twice could then push free_heads_cnt past the end of free_heads.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210155502.270174-1-pierpaoloiannelli18%40gmail.com
+Could your data structure be renamed mii_mux without losing any of its
+intended scope?
