@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.160
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215582;
-	b=qDG1wrTrJI8Bx7md/lWio+ygwuUNnIu0FXrq7py/FxbrzL5sFuNeddQd9tWZXMCTaYqg
-	 fqDF5ICRjePLNZjkPdlTWoix+3sdEG1V0AWtkOsj1zfhFLTrxfVG0LN9gkQEnes/wBj6A
-	 jm/B6POhDcuk8xsMznA5zVUePsYrOuEj9y6i2EPzbEaIGEpxQG6+XsScgsyD3bcsVlrAt
-	 8hi4qq8DSqgQ3CqN7NfjRLaptZtXErO7sPjSv0D7dMb2efFBUIyDLxYV+A/elOdMz+cqP
-	 R+JR5U8PQEvsopPzmc27tV4PfFzG6nYBt+Nb1Hu5OHnVf5xe8tmW9Imi7W+jwb0hpdA==
+	t=1797215613;
+	b=36wjqaJKmp1/5qj+K7LVFPntWYmtYWktV111a64PMR7qLkXzai97bBrm1JayrDI6POG4
+	 M+LxD6vuztVkk9hXCpgOqMNGN2zW/TltvgnyUhcA3tTt+DyWQOXpECM0G2FpuYPUEaA7S
+	 NPMlWvLPAIF5txUDCF0x5HKDLy2+1SGqrPIuTcy8A12OmhKmvkS4JOMnZJgmPZZDMhrTW
+	 k4zEDvY2MOapBHN/u20sXU3ub0BB3fBQ71b37U7SLbw8UjwVwjOmvRfTCciSteF0P1Wh/
+	 gwM03CtADaMNOBQSBle452FBzFmLYnxyrJ3ter6YQ9oG7o/cxk65f1tcL4CUNx1TYIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215613;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VtojBKqXRAaOBTHZAs6EiWiJsxQSbGfo46JWyHE/nNc=;
-	b=nVpSWgG8jlq3hnWblNsIQiKeBhStdaWKk4WVfbCJdSYbjSQEXGTTyH+hUHMyf2XFGPrh
-	 uOR3kXzG/WjT6Kx8bY8j2eCetacmRYLwhXzV/dRFCX2zvbCNzlgnWWDf42uLirzEp5Bpm
-	 1duhm5x0EbQhf4+VBLS16W0/7Fs3iFLfJWr9IMW4gyWIju8uiSJXDTsTbSzIl4qDGpgv/
-	 G4skOITIi+gJL63nhPvvITsJQh1ScbS/CncTsALjMOp//Ym+GYiz3EvoVWypYu08t3RbK
-	 gC27pYZxMjUP99HDyxCGwf2oHwd4KgtQbQ4AojfvOkrS8ObpN6kmQAymqNA6eFcJIAg==
+	bh=lLoSCH8Xmg+TqURtv4zW6ezrpYoT2A0Wfh82pESyegU=;
+	b=H7hQzV7fo9V5876d9M7PpRNxa5XiRIhkWou376TGTHyBecd6DB3SCKTdGywy57CI9YqE
+	 rOeYnwu1/HuUJAZsQ6906Pt4H9pgoivHoiXQ1b5oZ+7Fk+MpkkjTgrRVvavyJNZ0cG/VJ
+	 9TKZq2B3LkCj5blAA+3CjbHTxTvcD+1yCKVpCIzQ0qtfbi55wreF3nMSXTsSPlQGU/lxc
+	 CD2/OsI8bKxsg6KiF/OU6lTTVNWjV4lVc231i2OlaQZr+4g+9slISw9tTxcXHJoIABxtG
+	 QpF91tLEMNv6UIoEIXIc1ibAhBgFbjE2e7/E9F0O3vqyDpwIohLIKiRiu6bNnofMyIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bkuWrAsL;
-	arc=none smtp.remote-ip=95.215.58.62
-Received: from mta1.migadu.com (out-62.mta1.migadu.com [95.215.58.62])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQqCdWvK;
+	arc=none smtp.remote-ip=91.218.175.160
+Received: from mta0.migadu.com (out-160.mta0.migadu.com [91.218.175.160])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85D0606A327
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C85D0606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395E8606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395E8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bkuWrAsL
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NQqCdWvK
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Vh+S+Hi8+tbAzn49GFfUJ9Z7of5jcB/QTswnYJedpm0=;
+DKIM-Signature: a=rsa-sha256; bh=K61XHvyFCVVim+tKOcJLr+yaT7GCiAg/vBz0wCTqL9s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797215578; v=1; x=1797820378;
- b=bkuWrAsLXBvoiUCFHLbvSKRbiyt55/rT47xI9dH+auv+Q6dlDLfLS53Hf1Wcq5u8ZawyNhFa
- E8ANgGjI99UU1gjIwzu9Jp4Qq4Y5ouIoW0R+Ksdf8mcxLkFHmFniDcKL+YvK5yssi9mGQiUor2c
- Vc0XAfbBxIb1SARF0xh26rlw=
+ t=1797215609; v=1; x=1797820409;
+ b=NQqCdWvKWQFbprfWxM6RTdUxXwvhE88rk5Hre1x2ShlvQdrOmTy6lpursMKQU+3zkj6T183f
+ L3Ye1jTJgCuRBovSuC/cvv4wk7HeMg/IQT8cTEGEaY1n3lmvOOMbNw/Z/eBr8IaKgNPgIaaOA5X
+ 0zd2eXC9s06JKeVipzD9voDQ=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e156c16ba5560c5f;
-	Mon, 14 Dec 2026 02:32:58 +0000
-X-Mizu-Trace-ID: e156c16ba5560c5f
+Received: by smtp.migadu.com with ESMTPS id 0e3aef6dac5e747e;
+	Mon, 14 Dec 2026 02:33:29 +0000
+X-Mizu-Trace-ID: 0e3aef6dac5e747e
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <54775e0b-f3f1-435e-b951-343b07bbe915@linux.dev>
-Date: Mon, 14 Dec 2026 10:32:51 +0800
+Message-ID: <bad2aab2-40e1-452e-90e0-88b60105c483@linux.dev>
+Date: Mon, 14 Dec 2026 10:33:22 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,141 +59,195 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 net 1/2] tcp: Don't allow changing l3mdev between
- bind() and listen().
+Subject: Re: [PATCH v1 net 2/2] tcp: Use icsk_bind_hash->l3mdev in
+ __inet_bhash2_update_saddr() and __inet_inherit_port().
 To: Kuniyuki Iwashima <kuniyu@google.com>, Eric Dumazet
  <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
  "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
 Cc: Simon Horman <horms@kernel.org>, Joanne Koong <joannelkoong@gmail.com>,
  Robert Shearman <rshearma@vyatta.att-mail.com>,
- Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org,
- syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com
+ Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
 References: <20261209114629.3120399-1-kuniyu@google.com>
- <20261209114629.3120399-2-kuniyu@google.com>
+ <20261209114629.3120399-3-kuniyu@google.com>
 From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261209114629.3120399-2-kuniyu@google.com>
+In-Reply-To: <20261209114629.3120399-3-kuniyu@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/9/26 7:45 PM, Kuniyuki Iwashima wrote:
-> syzbot reported the splat below. [0]
+> __inet_bhash2_update_saddr() is called when a socket bind()ed
+> to a wildcard address connect()s to a destination.
 > 
-> This can be triggered if SO_BINDTODEVICE or SO_BINDTOIFINDEX
-> is changed between bind() and listen().
+> It finds a new bhash2 bucket with inet_bind2_bucket_find() and
+> sets inet_csk(sk)->icsk_bind2_hash to it.
 > 
->   import os
->   from socket import *
->   s = socket()
->   s.bind(('', 0))
->   os.system('ip link add vrf1 type vrf table 1')
->   s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'vrf1')
->   s.listen()
->   [  214.449820] WARNING: net/ipv4/inet_connection_sock.c:579 at inet_csk_get_port+0x7dc/0x7f0, CPU#55: python3/1118
+> However, it uses inet_sk_bound_l3mdev(), and the effective
+> l3mdev could change between bind() and connect(), as mentioned
+> in the previous patch.
 > 
-> Also, the same warning can be triggered in two other ways by
-> changing the effective l3mdev between bind() and listen():
+> Then, inet_csk(sk)->icsk_bind2_hash is overwritten with a wrong
+> one which does not correspond to inet_csk(sk)->icsk_bind_hash,
+> leading to UAF and general protection fault below. [0]
 > 
->   by changing master:
+> Also, __inet_inherit_port() has the same problem.
 > 
->   os.system('ip link add dummy0 type dummy')
->   os.system('ip link add vrf1 type vrf table 1')
->   s = socket()
->   s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'dummy0')
->   s.bind(('', 0))
->   os.system('ip link set dummy0 master vrf1')
->   s.listen()
->   [  333.460375] WARNING: net/ipv4/inet_connection_sock.c:590 at inet_csk_get_port+0x10da/0x1440, CPU#14: python3/1113
+> While the previous patch returns an error, we should not do
+> that in both functions.
 > 
->   by changing net.ipv4.tcp_l3mdev_accept:
+> __inet_bhash2_update_saddr() is called from failure paths, and
+> changing net.ipv4.tcp_l3mdev_accept would drop all new connection
+> requests for a VRF listener in __inet_inherit_port().
 > 
->   os.system('ip link add vrf1 type vrf table 1')
->   os.system('sysctl -w net.ipv4.tcp_l3mdev_accept=0')
->   s = socket()
->   s.setsockopt(SOL_SOCKET, SO_BINDTODEVICE, b'vrf1')
->   s.bind(('', 0))
->   os.system('sysctl -w net.ipv4.tcp_l3mdev_accept=1')
->   s.listen()
->   [  281.368280] WARNING: net/ipv4/inet_connection_sock.c:590 at inet_csk_get_port+0x10da/0x1440, CPU#37: python3/975
-> 
-> So, this cannot be prevented by simply forbidding SO_BINDTODEVICE
-> and SO_BINDTOIFINDEX after bind().
-> 
-> Once this happens, the newly allocated bhash/bhash2 buckets
-> are leaked, the socket bypasses the conflict check, and
-> reuseport grouping gets broken.
-> 
-> Since no one has hit this for 8 years, there is no such use cases.
-> 
-> Let's return an error in inet_csk_get_port() when the buggy
-> l3mdev change happens.
+> So, let's use inet_csk(sk)->icsk_bind_hash->l3mdev in
+> __inet_bhash2_update_saddr() and __inet_inherit_port().
 > 
 > [0]:
-> inet_csk(sk)->icsk_bind_hash != tb
-> WARNING: net/ipv4/inet_connection_sock.c:580 at inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580, CPU#0: syz-executor329/5951
-> Modules linked in:
-> CPU: 0 UID: 0 PID: 5951 Comm: syz-executor329 Not tainted syzkaller #0 PREEMPT(full)
-> Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 10/07/2026
-> RIP: 0010:inet_csk_get_port+0x14eb/0x1740 net/ipv4/inet_connection_sock.c:580
-> Code: fe ff ff e8 c7 29 7c f7 4c 8b 64 24 08 e9 01 f8 ff ff e8 b8 29 7c f7 c7 44 24 28 00 00 00 00 e9 c1 fb ff ff e8 a6 29 7c f7 90 <0f> 0b 90 e9 8a fc ff ff e8 98 29 7c f7 90 0f 0b 90 e9 a7 fc ff ff
-> RSP: 0018:ffffc9000351fc10 EFLAGS: 00010293
-> RAX: ffffffff8a4be6da RBX: ffff88807715ae00 RCX: ffff8880286f8000
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-> RBP: ffffc900018184a8 R08: ffffffff8a4bf580 R09: 0000000000000000
-> R10: ffff88807715ae00 R11: fffffbfff22f4e90 R12: 1ffff1100f039286
-> R13: dffffc0000000000 R14: ffff8880781c8d00 R15: ffff8880781c9430
-> FS:  0000555577589400(0000) GS:ffff888123abf000(0000) knlGS:0000000000000000
-> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-> CR2: 00007ffea795aedc CR3: 000000007a876000 CR4: 00000000003526f0
+> BUG: KASAN: slab-use-after-free in inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
+> Read of size 8 at addr ffff88810e83c7c0 by task python3/964
+> 
+> CPU: 39 UID: 0 PID: 964 Comm: python3 Not tainted 7.4.0-rc5-00375-g06fe740f7bec #17 PREEMPT(lazy)
+> Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
 > Call Trace:
 >  <TASK>
->  inet_csk_listen_start+0x17c/0x380 net/ipv4/inet_connection_sock.c:1358
->  __inet_listen_sk+0x2d3/0x5c0 net/ipv4/af_inet.c:225
->  inet_listen+0xa5/0x110 net/ipv4/af_inet.c:247
->  __sys_listen_socket net/socket.c:1999 [inline]
->  __sys_listen net/socket.c:2014 [inline]
->  __do_sys_listen net/socket.c:2019 [inline]
->  __se_sys_listen net/socket.c:2017 [inline]
->  __x64_sys_listen+0x1c7/0x240 net/socket.c:2017
->  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
->  do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
->  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> RIP: 0033:0x7f978c41ca97
-> Code: 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 32 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
-> RSP: 002b:00007ffea795c108 EFLAGS: 00000202 ORIG_RAX: 0000000000000032
-> RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 00007f978c41ca97
-> RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
-> RBP: 00007f978c479224 R08: 0000000000000000 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000202 R12: 00007ffea795c160
-> R13: 0000000000000002 R14: 00007f978c479240 R15: 0000000000000002
+>  dump_stack_lvl (lib/dump_stack.c:120)
+>  print_address_description (mm/kasan/report.c:378)
+>  print_report (mm/kasan/report.c:482)
+>  kasan_report (mm/kasan/report.c:595)
+>  inet_put_port (./include/linux/list.h:1037 net/ipv4/inet_hashtables.c:105 net/ipv4/inet_hashtables.c:245 net/ipv4/inet_hashtables.c:252)
+>  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
+>  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
+>  __tcp_close (net/ipv4/tcp.c:3311)
+>  tcp_close (net/ipv4/tcp.c:3323)
+>  inet_release (net/ipv4/af_inet.c:443)
+>  __sock_release (net/socket.c:735)
+>  sock_close (net/socket.c:1529)
+>  __fput (fs/file_table.c:512)
+>  fput_close_sync (fs/file_table.c:618)
+>  __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
+>  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+>  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> RIP: 0033:0x7fa746ec50ee
+> Code: 4d 89 d8 e8 94 bd 00 00 4c 8b 5d f8 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 11 c9 c3 0f 1f 80 00 00 00 00 48 8b 45 10 0f 05 <c9> c3 83 e2 39 83 fa 08 75 e7 e8 03 ff ff ff 0f 1f 00 f3 0f 1e fa
+> RSP: 002b:00007ffecc397970 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
+> RAX: ffffffffffffffda RBX: 00007fa746ac5b70 RCX: 00007fa746ec50ee
+> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000003
+> RBP: 00007ffecc397980 R08: 0000000000000000 R09: 0000000000000000
+> R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
+> R13: 00007fa74768f528 R14: 00007fa746b2c130 R15: 00007ffecc397bf8
 >  </TASK>
 > 
-> Fixes: 3c82a21f4320 ("net: allow binding socket in a VRF when there's an unbound socket")
-> Reported-by: syzbot+9e2979f57ea95c9dd682@syzkaller.appspotmail.com
-> Closes: https://lore.kernel.org/netdev/6b193e69.032c4f57.1554a0.0000.GAE@google.com/
+> Allocated by task 964:
+>  kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
+>  __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
+>  kmem_cache_alloc_noprof (./include/linux/kasan.h:257 mm/slub.c:4720 mm/slub.c:5033 mm/slub.c:5047)
+>  inet_bind_bucket_create (net/ipv4/inet_hashtables.c:84)
+>  inet_csk_get_port (net/ipv4/inet_connection_sock.c:546)
+>  __inet_bind (net/ipv4/af_inet.c:544)
+>  __sys_bind (net/socket.c:1947 net/socket.c:1978)
+>  __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
+>  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+>  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> 
+> Freed by task 0:
+>  kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
+>  kasan_save_free_info (mm/kasan/generic.c:599)
+>  __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
+>  __rcu_free_sheaf_prepare (./include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:3041)
+>  rcu_free_sheaf (mm/slub.c:6182)
+>  rcu_core (kernel/rcu/tree.c:2650)
+>  handle_softirqs (kernel/softirq.c:669)
+>  __irq_exit_rcu (kernel/softirq.c:703 kernel/softirq.c:542 kernel/softirq.c:786)
+>  sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)
+>  asm_sysvec_apic_timer_interrupt (./arch/x86/include/asm/idtentry.h:674)
+> 
+> Last potentially related work creation:
+>  kasan_save_stack (mm/kasan/common.c:57)
+>  kasan_mark_rcu_free_pending (mm/kasan/generic.c:561 mm/kasan/generic.c:571)
+>  __kfree_rcu_sheaf (mm/slub.c:6306)
+>  kvfree_call_rcu (mm/slab_common.c:1693 mm/slab_common.c:2048)
+>  inet_put_port (net/ipv4/inet_hashtables.c:107)
+>  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2471)
+>  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1302)
+>  __tcp_close (net/ipv4/tcp.c:3311)
+>  tcp_close (net/ipv4/tcp.c:3323)
+>  inet_release (net/ipv4/af_inet.c:443)
+>  __sock_release (net/socket.c:735)
+>  sock_close (net/socket.c:1529)
+>  __fput (fs/file_table.c:512)
+>  fput_close_sync (fs/file_table.c:618)
+>  __x64_sys_close (fs/open.c:1574 fs/open.c:1597 fs/open.c:1584 fs/open.c:1584)
+>  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+>  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+> 
+> The buggy address belongs to the object at ffff88810e83c780
+>  which belongs to the cache tcp_bind_bucket of size 88
+> The buggy address is located 64 bytes inside of
+>  freed 88-byte region [ffff88810e83c780, ffff88810e83c7d8)
+> ...
+> Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] SMP KASAN NOPTI
+> KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
+> 
+> Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
 > Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 
-
 Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-
 > ---
->  net/ipv4/inet_connection_sock.c | 3 +++
->  1 file changed, 3 insertions(+)
+>  net/ipv4/inet_hashtables.c | 12 +++++-------
+>  1 file changed, 5 insertions(+), 7 deletions(-)
 > 
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 1b4cd5a968a7..1404f2132e84 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-> @@ -522,6 +522,9 @@ int inet_csk_get_port(struct sock *sk, unsigned short snum)
+> diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+> index 59507d78b42f..95b8cb300284 100644
+> --- a/net/ipv4/inet_hashtables.c
+> +++ b/net/ipv4/inet_hashtables.c
+> @@ -263,7 +263,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
+>  	bool update_fastreuse = false;
+>  	struct inet_bind2_bucket *tb2;
+>  	struct inet_bind_bucket *tb;
+> -	int bhash, l3mdev;
+> +	int bhash;
+>  
+>  	bhash = inet_bhashfn(net, port, table->bhash_size);
+>  	head = &table->bhash[bhash];
+> @@ -279,7 +279,7 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
+>  		return -ENOENT;
+>  	}
+>  	if (tb->port != port) {
+> -		l3mdev = inet_sk_bound_l3mdev(sk);
+> +		int l3mdev = tb->l3mdev;
+>  
+>  		/* NOTE: using tproxy and redirecting skbs to a proxy
+>  		 * on a different listener port breaks the assumption
+> @@ -304,10 +304,8 @@ int __inet_inherit_port(const struct sock *sk, struct sock *child)
+>  
+>  		goto bhash2_find;
+>  	} else if (!inet_bind2_bucket_addr_match(tb2, child)) {
+> -		l3mdev = inet_sk_bound_l3mdev(sk);
+> -
+>  bhash2_find:
+> -		tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, child);
+> +		tb2 = inet_bind2_bucket_find(head2, net, port, tb->l3mdev, child);
+>  		if (!tb2) {
+>  			tb2 = inet_bind2_bucket_create(table->bind2_bucket_cachep,
+>  						       net, head2, tb, child);
+> @@ -945,7 +943,6 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
+>  	struct inet_hashinfo *hinfo = tcp_get_hashinfo(sk);
+>  	struct inet_bind_hashbucket *head, *head2;
+>  	struct inet_bind2_bucket *tb2, *new_tb2;
+> -	int l3mdev = inet_sk_bound_l3mdev(sk);
+>  	int port = inet_sk(sk)->inet_num;
 >  	struct net *net = sock_net(sk);
+>  	int bhash;
+> @@ -1001,7 +998,8 @@ static int __inet_bhash2_update_saddr(struct sock *sk, void *saddr, int family,
+>  	head2 = inet_bhashfn_portaddr(hinfo, sk, net, port);
 >  
->  	l3mdev = inet_sk_bound_l3mdev(sk);
-> +	if (inet_csk(sk)->icsk_bind_hash &&
-> +	    inet_csk(sk)->icsk_bind_hash->l3mdev != l3mdev)
-> +		return -EINVAL;
->  
->  	if (!port) {
->  		head = inet_csk_find_open_port(sk, &tb, &tb2, &head2, &port);
+>  	spin_lock(&head2->lock);
+> -	tb2 = inet_bind2_bucket_find(head2, net, port, l3mdev, sk);
+> +	tb2 = inet_bind2_bucket_find(head2, net, port,
+> +				     inet_csk(sk)->icsk_bind_hash->l3mdev, sk);
+>  	if (!tb2) {
+>  		tb2 = new_tb2;
+>  		inet_bind2_bucket_init(tb2, net, head2, inet_csk(sk)->icsk_bind_hash, sk);
 
