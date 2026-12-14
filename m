@@ -1,52 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254544;
-	b=eQ8d2OQI1LraTwl01PFLJR0zVMv9EYaJAfAgvcn1evXHQkifkGE8eYaHKtTZTGKfvu7C
-	 ln+aYp2uP2HfqDnIinzMaiu7hw4Dy8c+W6oOmOvMe0Ekg19e+JMX+b7WEdbxnevWTf9sb
-	 0WrD1FUh8eE4Do2j9E/HMRM5sagBWfogtfcOhOcb1p/98BXPwSb3yykBGePkJqAg84hmP
-	 nzJb+0/OkOW2+imKyZzyOxx7J+ag++gjaS6u6uUsy7LWw0a15WPgfSZVCO77ysH3zQORK
-	 2LG/CVUjRe3G9NSspNc9K0L32fWyum2jWE+QHrRjaOtOaPMzAwn83h4asBH/40xusNA==
+	t=1797254837;
+	b=XShHlkPuOO4zrKYZ8qWwsJzf3yyZZnrbUMvQDmzkWgSOTJ9bPp1j2a7GWRmaamj6JJks
+	 PL35iry9l0J6IQL8VBpMu/CJZtiNDZfBJiTvx40Wb97E33dR6ODknfDMXE+50dFO1IhH0
+	 qQNWB9Wn+95ysfrBNyvxHT5agLdiXkmB/DBqfasjpIOXTYAY6LzrC5UyekRdIIR3+kOyl
+	 diHP8wqH+IGfZ0XF5M77U3YP0p3VprM5YwsOzywB9r0INOv+dAN0/qBAlvqUlz1BdNLms
+	 n5g2sQ5tFe25ldn6kQyQCUZpQad2Hms26vr2XOUOBdZ3w2t9/v0qm47jfvkaG711e4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254544;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wmY/2IYHhEnRettr7ltqx0FPNcVqdmpIDwG/GxLucQM=;
-	b=mjJBbiDwsdjeBKfkvibotbMhxnfdABFdtq4B6MTxDN6yzmZL72lDB4dEzOs/7URTaX3P
-	 sN+oVdBW+LWnmdut1Dc3IJVkpZZz+ZVMKlq0vx4ZieOpIsApCMEwL7U1k/dPLn6v5b0l6
-	 IDwzCguXSlOOIIbs0DMUafhYz2HjfVP/XK03hWr+5qeh486OSZvmss6UxAtD/d12m1OF/
-	 +lkJxX2GbNUYW7goQA/idN/Nc5ohW5zjoq52MHRCrZpH/M2Ypmj0DzQqSQQxot/q3kyGp
-	 Wn/P+//E3tHud6cOuIohyPFm2tXEgPAGX76b9KjV6NAMRS2SomAc3ULrQEDMAWhvivQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254837;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QqCLwlFYpuNb1lIg0U88LLkIEKesjHOhMKWKyfJLLXc=;
+	b=Z1fRbO+yfFpbUbe7q3NWpB+IL0OsQ2qkM3m8LzkLv8CFtxuJ92iZ7QOolYdUpeSoYnFV
+	 vYQqjCMTkl2brYKP2yK6zohq/S44fHkHtHkE4d34NgcvyPUByHR/9sV01hJKdYly4L3+B
+	 MQ893Qa9KnEAYhwfF7UEtNj7HFeg/7e950UqOmUS4U26GjrGxbXcGEyjjCGomtXhHU73U
+	 P7Ita27JtCHqnPIvdokTUSaaMAt1wu1QIpLVcgyxL17clNgp/so1KWd3Fzz5GCOAp4X+N
+	 KWB6WR3SZKdMS84wMV2gMNs6qMpaRJ2akHNC1S0IQqtqV+3Vpl+O56xc3ub6IsYVHag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=EHFDJEXt;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JXtD1IsS;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A50F606A31D;
-	Mon, 14 Dec 2026 13:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A50F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B36606A31D;
+	Mon, 14 Dec 2026 13:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B36606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=EHFDJEXt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1797254495;
-	bh=wmY/2IYHhEnRettr7ltqx0FPNcVqdmpIDwG/GxLucQM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EHFDJEXtkfbhpBiWnLYeAV3YdFJpcFoK5xiOgIwI2FvWUMgA3DatRcvPXvB3ivJSw
-	 QG3bpucSUqTypqEPqdugzFH51sd0twNPw/Xo4eEah/OJAxvbisdK3NbeT1ba0ow9Zu
-	 zL/1DE2/vD3BYT6xPfemgogelsM9C+Felu4EjTQY=
-Received: from [129.217.186.248] ([129.217.186.248])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BEDLWnx009691
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 14:21:32 +0100 (CET)
-Message-ID: <3da7329e-b968-4214-9f9e-803e412335a2@tu-dortmund.de>
-Date: Mon, 14 Dec 2026 14:21:32 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JXtD1IsS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qq
+	CLwlFYpuNb1lIg0U88LLkIEKesjHOhMKWKyfJLLXc=; b=JXtD1IsSfIMCrtDz2l
+	oZYWQ/r1edHBoihKkJejPPQ/tw7p9BYs49u43WqAMPoHcEP4C0JXHTEbXPXaxipr
+	OxEGEt6pEsSZMS5AyDufp2/r8/EQ8GJoQsE5Wk+ns6TH9O5f3Uh3s3d7a23V9bgU
+	DUQyRyRA6lWx8bVH2RHO72wEE=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wC3lhJ97h9riGGlOg--.8191S2;
+	Mon, 14 Dec 2026 21:26:22 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] e1000e: clear buffer_info on ring setup failure and guard ring free
+Date: Mon, 14 Dec 2026 21:26:21 +0800
+Message-ID: <20261214132621.227871-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,59 +66,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v9 0/4] veth: add Byte Queue Limits (BQL) support
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
-        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-References: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
-Content-Language: en-US
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-In-Reply-To: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wC3lhJ97h9riGGlOg--.8191S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1xWw4Dur43GF1rKF43Awb_yoW5ury7pr
+	WFgrWUJw10vrnrGrsrGFWrAFn5Aa15A3s5WFy2ywna9rWfAFy0qFyDAryj9ryUurn7W348
+	tr15Zw1xCFyDWwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGhFxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h59zWsf7n6GOgAA3Y
 
-On 12/13/26 11:30, Simon Schippers wrote:
-> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-> latency by dynamically limiting in-flight packets in the ptr_ring and
-> moving buffering into the qdisc where AQM algorithms can act on it.
+In e1000e_setup_tx_resources() and e1000e_setup_rx_resources(), the
+err path vfree()s ring->buffer_info without clearing the pointer to NULL.
+The ethtool offline self-test calls e1000e_open() without checking its
+return value and later calls e1000e_close(), which invokes
+e1000e_free_tx_resources() and e1000e_free_rx_resources(), causing
+use-after-free accesses and a double vfree() on buffer_info (or NULL
+dereference if guarded without checking buffer_info/desc).
 
-Hi,
+Set buffer_info to NULL after vfree() in both setup error paths, and
+guard buffer_info and desc cleanup in e1000e_free_tx_resources() and
+e1000e_free_rx_resources().
 
-I looked into the Gemini Sashiko review [1], these are my thoughts about
-it:
+Compile-tested only on x86_64.
 
-Valid, all patch 1:
-- Skip the coal_step_shift store when the step is unchanged, and the
-  smp_mb() when it is 0.
-- Load jiffies only when the step is 0.
-- Only move last_reap forward, and only while stall_thrs is set, so
-  that the hold path cannot undo the last_reap of bql_set_stall_thrs().
+Fixes: bc7f75fa9788 ("[E1000E]: New pci-express e1000 driver (currently for ICH9 devices only)")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/net/ethernet/intel/e1000e/netdev.c | 39 ++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
 
-Not valid:
-- Unlocked read of dev->bql_coal: it is only set before
-  register_netdevice() and never changes after that.
-- No CAP_NET_ADMIN check on coal_usecs: no other byte_queue_limits
-  store has one either.
-- Packets instead of bytes: discussed in v8, and explained in the
-  commit message of patch 4 and its ABI entry.
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..36714aea8f6b 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
+ 	return 0;
+ err:
+ 	vfree(tx_ring->buffer_info);
++	tx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
+ 	return err;
+ }
+@@ -2422,6 +2423,7 @@ err_pages:
+ 	}
+ err:
+ 	vfree(rx_ring->buffer_info);
++	rx_ring->buffer_info = NULL;
+ 	e_err("Unable to allocate memory for the receive descriptor ring\n");
+ 	return err;
+ }
+@@ -2463,14 +2465,17 @@ void e1000e_free_tx_resources(struct e1000_ring *tx_ring)
+ 	struct e1000_adapter *adapter = tx_ring->adapter;
+ 	struct pci_dev *pdev = adapter->pdev;
+ 
+-	e1000_clean_tx_ring(tx_ring);
+-
+-	vfree(tx_ring->buffer_info);
+-	tx_ring->buffer_info = NULL;
++	if (tx_ring->buffer_info) {
++		e1000_clean_tx_ring(tx_ring);
++		vfree(tx_ring->buffer_info);
++		tx_ring->buffer_info = NULL;
++	}
+ 
+-	dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
+-			  tx_ring->dma);
+-	tx_ring->desc = NULL;
++	if (tx_ring->desc) {
++		dma_free_coherent(&pdev->dev, tx_ring->size, tx_ring->desc,
++				  tx_ring->dma);
++		tx_ring->desc = NULL;
++	}
+ }
+ 
+ /**
+@@ -2485,17 +2490,21 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
+ 	struct pci_dev *pdev = adapter->pdev;
+ 	int i;
+ 
+-	e1000_clean_rx_ring(rx_ring);
++	if (rx_ring->buffer_info) {
++		e1000_clean_rx_ring(rx_ring);
+ 
+-	for (i = 0; i < rx_ring->count; i++)
+-		kfree(rx_ring->buffer_info[i].ps_pages);
++		for (i = 0; i < rx_ring->count; i++)
++			kfree(rx_ring->buffer_info[i].ps_pages);
+ 
+-	vfree(rx_ring->buffer_info);
+-	rx_ring->buffer_info = NULL;
++		vfree(rx_ring->buffer_info);
++		rx_ring->buffer_info = NULL;
++	}
+ 
+-	dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
+-			  rx_ring->dma);
+-	rx_ring->desc = NULL;
++	if (rx_ring->desc) {
++		dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
++				  rx_ring->dma);
++		rx_ring->desc = NULL;
++	}
+ }
+ 
+ /**
+-- 
+2.43.0
 
-Since 24h have passed, I will run the benchmarks again and post v10 with
-these fixes soon, without waiting the 3 more days for the other Sashiko
-review.
+base-commit: 45bacdddb52a72fa32f4e46eb00b5f4219c46d97
 
-[1] https://sashiko.dev/#/patchset/20261213103051.48342-1-simon.schippers%40tu-dortmund.de
-
-Thanks,
-Simon
