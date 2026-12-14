@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797272618;
-	b=fhD07ZtL5fFfBvwfrAecroEVpKjrMpg42wBPL81CyRoGcM6gfByOlGu0Pm0I3kzUNUFa
-	 3I7HHBMhik73h7YiwXz2KwEomv0exTHsFefWF2Q1qHE9kELRKYfcy7ti7kdNN9qYRrX0E
-	 N0guB3/+j5KyH86RMPk0Yba9TrbF2jLVtmhNzP+tulTN9wV0xsoHargQ6dg5Nb7e+cw4F
-	 VnV2EcchWwjASnpGyeBgZIr6GRgEUezECJmlP2vhr2oUu4peEY8wYvXFNcJYbmB6wJBkw
-	 P0DeShrEYdjiOU01CAQw+CDBYPem0iiL2RGQFhfHTmSy075J9uZDo9mN03Itq9EkIvg==
+	t=1797272641;
+	b=RG29b6QQ0do6q4ldngDxklYgaF2UR5GNbczevC0gX7HNkZiojhG/6eFJcg4Eo90f7qzP
+	 yXKgn6Vh7ZYBu5Jz+JQLbn3LAdgiO7gQfKLywr4FMx0r5XgA0SHz/SLvJJXrXCkt4Z/D5
+	 9lvRYiHNng/zENTkgtU8CJO3FZc5XTVoNocgnF7qQH46UfYs2fhbwZ3kDJSGsFbPmbYvm
+	 czMw4mudX0BZ7Y/OCyiaPldKMAowDw7ZUB+3abnQHmexeF7jc+8RGp9P4OAcoWiYyAubV
+	 B3Ffy+1iQdiOGG19RNHrNYmY6BDzOcilDmzRfOAlpCS3zayX4muGEvfHpGuav+hjCRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-	b=wFoMVNh+sakyLh4agjCOEotWK+qPZuPie8MZqNz2keCch0tdyjwd0aQ8RhDe7x2gRlWk
-	 1ije0uPqxgXmC4S+NVawpaQ9idZhQVNM7j0tqObr2PR8t7MoKjLTOJSlIz/hYz6aixcp+
-	 cz0RHnJEtOeYgHtoHvJNCsv49nrVlVTVCke/aXHun5kF/2T3cx4S221hpGTdeqYVyhf0L
-	 iSvMBHJcI45VONeGr2bX+cpDhmrMlysVxA1OpuBGUAdw0Eo8Sld5YENDzEdLlm4hZ1MBw
-	 JLKXRB+01mKDu61wMFVOVvMZbZM3k/n0PuouaZCGZ6MyiPQZhD8Fo0njQMPSNeMmPCg==
+	bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+	b=loy9dVfDXix7dB9L839OhiLRNnbPEF1DKossqdjXpxIPxgNt4ixnqwqlOpUCOQw05Jed
+	 WbpWN37vsEFfM0pvtO5nEHz2C8jIv1+44RC9N2L5ynRgk0yeB0vHFqYR3dBIp4bwCmwhA
+	 kfYQ4LSaEpY2qQua3L0TuqKdBaSfeJL2OOHjVRfVJRs+QwuhBc2Ue9hD2miQwrxK+6XC1
+	 lU1HRnNWqeWp0LFXPxse/1xoSqAZmgy2+aTml4M19xkdxmldnT2A4qa9JXr6FITcxqtLE
+	 RHjgfExnGI15bi5fc1qNBktxBxFh45Wq8maZbsn7s/dTqQV9ojIlPDzYC0WsjwYRhqA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KBQ6mZtZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6NuWnXi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8B4606A324
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF8B4606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62476606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62476606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KBQ6mZtZ
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a018493d57so11295e9.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:23:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797272616; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6NuWnXi
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-91e7fc8265aso43298276d6.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 10:24:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797272640; cv=none;
         d=google.com; s=arc-20260327;
-        b=GaMC41M90ChLDUw4/m+U5n0cC3UqTQfJgXRFaAYIeth5Zew0mnV7O63snyhthaJn4S
-         DyHsz++YbH6hn3NDbM/E0Zav1uh7Avp3105EC7fAWdz6XM14cx4sbG97VUCKAy4WHUtt
-         3nNsaDuamsCv/A39o0xdQUTa1No5xq9wuf6QSnFp56l3ufaDxQESBQzzrFGrYDirEoll
-         ue+AZGLBkf11vPjgb/NUgfUwA0Ty6/DpqoIxF0x0Gp3+cYYAZbjevSfhO/6JygUWKSmb
-         TGq0mvPPUy85FbSZ6Mnj5hvMyIZq6PlWCSYExn1Sp//nz2yUwRl05nrBI25VPTPKXTn5
-         +hWA==
+        b=gyO39tcX7GEDMYFDwZ7J44VnonMcv2/11ojDSVOtepod9Z+Z1NuwkL23N/un0okOQB
+         75x5Ve5EYYPatUSB2gDrZ2d1u594SHkFRZTryhl7wm4Wm+Afv1Yve0uwqfw0/5xO/70S
+         9cFJrp2fodnj55aDgWVhc7v9wDIcLZsEF0x2Fq+fjVQp95cfXgqGZhb7KPIlhF1kyyS/
+         hkhQnGMJIVwXhnlRf55xEEC8G5AkjN7vEvER1b/EfXwgKoqinEWIZFxeBfdVDrYl9cow
+         vIGfyNxDiWTZasvu/4D0ACg44VHqZZiIaS+/KWKRjiwK7gC84OuiG6tWtin1kgglG4Mt
+         CDXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-        fh=v3awoFwsOGbWioYlJbM2I1YavW5mlmgT7RZNf4+AkWE=;
-        b=XVfpbTtKc6cLKY2oczz46p17I89jihVneqWkuSvwwgbgXzt2kOsicir0GeNqPK5uE1
-         BPCVWMm9BduLlVfSuO43rZ9mVp2GNZWhbG49iBbEs6XqxTVVYWQWT+iDAeSV5ZVqgmGo
-         Qwq1UWo6QeOA34V2Dd9Nc+yrLQ8xWYC12utmEp2ZOiPljr8ist4Q812kLVYRnhgEHvIw
-         p67E3BiylGbYBmmV6LkdizAOOzHQVNB4xJektEgm727CPwhtldnwXcwqqzgmtZRSNDB3
-         LtKST7vC55LmAs8FAPtVL+MRTqRFpyboE0+uqqXrPuoyiZn1M+rAhFS10MExqSNQUUgv
-         yBag==;
+        bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+        fh=mQQx3Px+Kq/cnrw41Yf9L1tL+AtCraVEtzkDReAM/RY=;
+        b=TRna5v6/OdDqlQKszkp6z9ndj7IphJneNq3ygc5LbcLobIAcmhutj8GVtvuo89KW3z
+         uK0iYQWlQLcwaH+EWSBRyiCMH4f9+XbPIxKrPX9wFnqGQL3FYZGRqmvCesHPM+jh0PJW
+         V1TloHaUIvGp4DY+crKOhJ0Z/yclJJX62QKXkULgocspVkRNWVIF45gZUFLIaY3yU2rT
+         yMgfY2/sr0DoVuYjsdXKPG7U1Vd4v6vnxqpHM1hWDsKMlDpHHcVuErhM1Z4RSrN7xX2u
+         j59DoHCkVzdhWGW8Rb4VWuBVrsLR6lRZwx6zDAWLUM3Er/p17YTRWMmLkHOR/7YBe6QJ
+         bmEg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272616; x=1797877416; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797272640; x=1797877440; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-        b=KBQ6mZtZWUu+3Uzx+EPJY9FozW84MWSZ5LY8sXuc06NYbXcuGn56oVDVa6v6NhiMAl
-         OHbggBl4+srYuNzNn8i8oiDSw6zGOStMYiiY4zb5tSlAYKRHf4ShVKofvuEnCbUrMf/U
-         L2yTswjUO430KlFJrJTWEe36WzMCsWky1Fqie4TWkC4WGEseAsH9wuqMOI+3ZoelboIU
-         w4I1FHETdOT+EQ/n8LRCaiLk5Am78iEElBJ5x/uwb53lGRKSahu6lNEEFqKwx19/6n52
-         oClLsN91v+UKBjl9jYI6szeB8zQ63DhHpcIoXC62bXPisSkfOJzK0PikZByzrgvXbRb0
-         kyEQ==
+        bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+        b=d6NuWnXijGzlXwFAMm463HfMfq8SjX1IYsUGVrULlaMJiaioDODS53+qwp3WxGLlK0
+         B9/g943VlKzQhT66myaFqsMbDZBiCEyALa9McjzlFJgOL/KT/Hdz3m1VZ1IFLfQORpnl
+         0R+kmjgba/yed5J0RcjeFm2K0Mttfrezi/MQ3V+bOGpThmSOnjIWNz/u3l9MV92y3BTl
+         sfVdFZhOIhrhvudzzVNolJrYcYBGludCtej66f3kXJwEiebe9zb5NksyRheGxSBxXcT/
+         z5BPysKlK3y33GIjiKeW2OWLLB8zgLN7wg5/6yt32n3/3U4Dd3rTkU4RuA8MMp0vB3+g
+         qrng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272616; x=1797877416;
+        d=1e100.net; s=20260707; t=1797272640; x=1797877440;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4d/whmypn9sePM/WcbR5lXRuveSkmKJzad2pDCa8ZqE=;
-        b=WDdac15jkSDuDVB/YP15nh7lzBwGbMPaVWOOrWrOEe+PWpzIWhedYh246ZzKvMXq8C
-         ICJmT+N+/V69Lpc8abIKduSra5pDsbg0JOwaJ9WbU5r2YJ1HnbJsoLUmV01GWYZQFkCb
-         AVMZ6cEtlI0BMkImsUEbk4gX3+7VZMy+uMTHDeImAKTAtQZsSyY5IusaAgv45E0EJ+iu
-         NZINpFzqPzprE3/JKIRlZbATBdBlN0mq1WR6/3MjsChETpPBvsP3mAE9zd3p/eDxFNfc
-         UKkqtNbPQ7EcBz32ScFc8Fj6wDJDGzRQtufg0OeagP+wafcn4aquNfUXQHG8W21dRXz4
-         skjA==
-X-Forwarded-Encrypted: i=1; AL+hErHbyylSvw3GHosvX6suHq2xNhWwMm2ht6sHLtMR/bU8/QXYIiMIcTroFBwmYuNSEkettmD+4Vg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Coh7PkacUifyMdcuoYs7u9aeHcXqTjKcTTK6sbd89GJ3KcVN9
-	a/pTIbEfhjWiEUKN8XjhSmbvcyrEF4NFLiqZHMFXmo3hkGswccPpU5ilG8ntr0KMUtslyu3qTmg
-	wKJSaqQDAK4N2HpqWzi9V/1CHBwa8dOhBks4LLjHZPblU1S2nnYAFNdbq
-X-Gm-Gg: AZFdTZdtafVWr8yD1DdWyu9N9JIy1JRGNnj0w0yKBR/nhsmAWonO+DE/+droOLW5HD9
-	4f5CruMYABlPhhJBDf245fHPWzXWardMzt/UGjWpL30svTGuHepOPW0SZ7V5ktKaebj0rSpUDZV
-	fJKivO6mnls9xBI+oqclQNxmHZJ2nJX+JJXDIlQmpnlgFinwiSdbPsnrVnn+fyWIE0uPmfSj55W
-	0Uk7JWaAEYlKxyghqAsn9vGhlCMdyiJO+Hr2nx3PvBYrnvgdxEh6ttOk0ISEF6o59XtVjsG44Lm
-	+I20aAd/aOQHKceE/gs9gqynw6GI4UqcjbOzprdWFKquXPz/4vpcD3kCXXYCfmXZZVohjrf71yn
-	Es4MS3zPGx2pVl9hADXL24QJOXHN+tIqyiq8aE4rdtJzhw74rF6GRTLf2n6tpKnibnVdwyCZL98
-	dcm5YQal7Vp2hvBw==
-X-Received: by 2002:a05:600c:34c6:b0:4a1:fb0b:1c9c with SMTP id
- 5b1f17b1804b1-4bd8aed1993mr8305e9.10.1797272615585; Mon, 14 Dec 2026 10:23:35
- -0800 (PST)
+        bh=nTxOM1bWQ+7KrYMjkMJghBnLcTw3pKi6YZCCIN9L8G0=;
+        b=ArF2ghcBquo5TAfTMWVGPCrtQsk/iu8ofnQUtmolpYGJvx7TiOCYjUW6n0FJ+uHIop
+         heWsxwmvj9JqLEsYgcwp35eHZoCOddnmCh65+r+MKXQcsnLjuBGhWcLMDRmuPSm9EV0B
+         Jl60tzVlNKRv0k5IPco21ooQkIc6pm6m3v7qR5kx6B7T1pbICjmrB50diQAGlxCirp1c
+         PvGBMeAVkAgdMJfl8sCVhXAQrleJ/1Pbr9FakhUZNiVdcBz99w7aOqsdeo/p2I8Vh7AM
+         x20QleXBCKH6IhVViiiIJNvEeF21iJ6W6N1emPc/qi5Sd6kM7kCttQhpt2wwK+Q8Inii
+         MNGg==
+X-Forwarded-Encrypted: i=1; AL+hErFri7nkY82Hg65DQcFXWpX4JSc82WPyreeCW/57ARssQEXjdmpLh1+wqlEEAnnRwsGMJoJxIwA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsfcGNDUmLTq8iauUU/E69it9ATuFMXjEqxni/dZne7mtqQDDp
+	yCVOym0RMISUCaQdiQ1/fCg7sNWfF0ywL1RoYX1S/ilGsNSWnniQY0MerBm6Hfdyc3x3FpO6ET2
+	bWe/4ExEIEo6ag2P72x4HkCkKIXt9VBU=
+X-Gm-Gg: AZFdTZf73QaIOLfJNd7O4oSuDcTjgeN3oi+Ecr6F4w86DSQzkx9RE35omQTLwVDglvB
+	9mKliUAqAjPVC0rznKMbDbg1ltsXLbH5EtdjkFZGOoPezPgDoyJ9ZjeRtyubjMl9M+bDnIS97Lu
+	4uFexYrrMOXrRplHhIs+a0ygRxnD5P6hZUsuIkU0R3JQTBcevKcMSdbIShERL37JTMz7gP03L7u
+	hFQ7bS2aieY39w3tdTXZv1De/K/42PupTIx1POX/mUrzprSJJUWMMz4uv0P9HkkEaKvPD+JvZ4y
+	zs7DgR9EmdWDAct9wF9LKGPAkB/UYKgByg03MgedLGDscwUtSYx6vKet4/VD4Yy3jBDgKq3lqxu
+	xj0vU2fBQRprw8SfD5nTUSoA521NOqyTeLhqVeIaCigG+gyuseu2zhOabDCAWUdRaEQM=
+X-Received: by 2002:ad4:5d49:0:b0:921:d99b:d94a with SMTP id
+ 6a1803df08f44-923f5eabcc0mr160553156d6.44.1797272640225; Mon, 14 Dec 2026
+ 10:24:00 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,204 +104,180 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210010619.2951903-1-namangulati@google.com> <willemb.287ec29690adc@google.com>
-In-Reply-To: <willemb.287ec29690adc@google.com>
-From: Naman Gulati <namangulati@google.com>
-Date: Mon, 14 Dec 2026 10:23:22 -0800
-X-Gm-Features: Aa3M54pCvhXwKC_bonbogaYn91oEleUfAoGOLdiVPnKbfrS36ixYMHiKPoIYIzc
-Message-ID: <CAMP57yWXydRMGrbr3iACjOK6B+By0_GVcJR1Dv9z_dchWsEf4g@mail.gmail.com>
-Subject: Re: [PATCH net] veth: check NETIF_F_GRO in dev->features instead of wanted_features
-To: Willem de Bruijn <willemb@google.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
+References: <20261206174843.34371-1-tomasz.figa@gmail.com> <179683144895.3148.8337214551887910303@kernel.org>
+ <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com>
+ <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com> <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+In-Reply-To: <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+From: "Christian Marangi (Ansuel)" <ansuelsmth@gmail.com>
+Date: Mon, 14 Dec 2026 19:23:46 +0100
+X-Gm-Features: Aa3M54rRmFj_AYPHfrfUdvBvuZA9OLXJKNJz9d8BovjW-hkz717segl9OreX4bQ
+Message-ID: <CA+_ehUx6_GWt9Sva8ZacqY+wUyPSjpo6moPnrk3JxH1JDrZw5Q@mail.gmail.com>
+Subject: Re: [PATCH] net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+To: Tomasz Figa <tomasz.figa@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, netdev-bot+sashiko@kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, andrew@lunn.ch, 
+	olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 8:02=E2=80=AFPM Willem de Bruijn <willemb@google.co=
-m> wrote:
+Il giorno lun 14 dic 2026 alle ore 17:42 Tomasz Figa
+<tomasz.figa@gmail.com> ha scritto:
 >
-> Naman Gulati wrote:
-> > veth_gro_requested() checks dev->wanted_features & NETIF_F_GRO instead
-> > of dev->features & NETIF_F_GRO. It originally inspected wanted_features
-> > in commit d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-> > because attaching an XDP program used to force NETIF_F_GRO into
-> > dev->features. Commit d7db7775ea2e ("net: veth: do not manipulate GRO
-> > when using XDP") removed that manipulation, and per the documentation
-> > dev->wanted_features should never be referenced in drivers.
+> 2026=E5=B9=B412=E6=9C=8814=E6=97=A5(=E6=9C=88) 21:04 Paolo Abeni <pabeni@=
+redhat.com>:
 > >
-> > When userspace enables NETIF_F_GRO via ethtool on an IFF_UP veth device=
-,
-> > ethtool sets NETIF_F_GRO in dev->wanted_features before calling
-> > __netdev_update_features() and leaves it set even if ndo_set_features
-> > fails and the napi was never enabled, yet still causing
-> > veth_gro_requested() to return true.
->
-> This part is correct: the user requested the feature, so it should stay
-> in wanted_features.
->
-> This driver has a weird history of (ab)using wanted_features to learn
-> whether the feature was set or arrived at with XDP.
->
-> > Subsequent paths that use veth_gro_requested() to infer whether GRO NAP=
-I
-> > is active then operate on uninitialized or deleted NAPI state:
->
-> This is the issue, and indeed renaming to veth_gro_enabled() and testing
-> dev->features is correct.
->
-> > - veth_close() calls veth_napi_del() -> napi_disable(&rq->xdp_napi) on
-> >   a NAPI instance that was never enabled. On error rollback,
-> >   netif_napi_del() leaves NAPI_STATE_SCHED | NAPI_STATE_NPSVC set, so
-> >   napi_disable_locked() loops forever in usleep_range() while holding
-> >   rtnl_lock() and netdev_lock().
+> > On 12/13/26 07:15, Tomasz Figa wrote:
+> > > 2026=E5=B9=B412=E6=9C=8810=E6=97=A5(=E6=9C=A8) 0:50 <netdev-bot+sashi=
+ko@kernel.org>:
+> > >>
+> > >> Thank you for your contribution! Sashiko AI review found 2 potential
+> > >> issue(s) to consider.
+> > >>
+> > >> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> > >>
+> > >> If you believe none of the issues are legitimate, please reply to ea=
+ch
+> > >> issue of Medium severity or higher and explain why the AI is wrong.
+> > >> If any of them are legitimate and you plan to respin, please let pat=
+chwork
+> > >> know by including "pw-bot: cr" as a separate line at the end of your=
+ reply
+> > >> (one such reply per series is enough).
+> > >>
+> > >> - [Medium] The new macro BIT(2 + (_i) * 2) has no port range limit.
+> > >> - [Low] The patch fixes a long-standing, user-visible bug, but the c=
+ommit
+> > >>    message has no Fixes: tag and no stable Cc.
+> > >>
+> > >> --
+> > >>
+> > >> net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+> > >>
+> > >> This patch turns QCA8K_REG_EEE_CTRL_LPI_EN() from a bit index into a
+> > >> BIT() mask, because qca8k_set_mac_eee() uses the result directly as =
+a
+> > >> mask. It also moves the fixed offset of 2 out of the argument expres=
+sion
+> > >> to address a checkpatch warning.
+> > >>
+> > >>> diff --git a/drivers/net/dsa/qca/qca8k.h b/drivers/net/dsa/qca/qca8=
+k.h
+> > >>> index 9563388930325..c33871f63cb28 100644
+> > >>> --- a/drivers/net/dsa/qca/qca8k.h
+> > >>> +++ b/drivers/net/dsa/qca/qca8k.h
+> > >>> @@ -174,7 +174,7 @@
+> > >>>
+> > >>>   /* EEE control registers */
+> > >>>   #define QCA8K_REG_EEE_CTRL                           0x100
+> > >>> -#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       ((_i =
++ 1) * 2)
+> > >>> +#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       BIT(2=
+ + (_i) * 2)
+> > >>
+> > >> [Severity: Low]
+> > >> Should this patch have a Fixes: tag and go to net?
+> > >>
+> > >> The old definition has not changed since the driver was first added:
+> > >>
+> > >> Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx fami=
+ly")
+> > >>
+> > >> qca8k_set_mac_eee() uses the macro value directly as a mask:
+> > >>
+> > >>          u32 lpi_en =3D QCA8K_REG_EEE_CTRL_LPI_EN(port);
+> > >>          ...
+> > >>          if (eee->eee_enabled)
+> > >>                  reg |=3D lpi_en;
+> > >>          else
+> > >>                  reg &=3D ~lpi_en;
+> > >>
+> > >> With the old macro, port 1 gives 0x4, port 2 gives 0x6, and so on. N=
+one
+> > >> of these masks reach the per-port bits BIT(4)..BIT(12). So ethtool
+> > >> --set-eee has never set the real per-port LPI bits on any kernel tha=
+t has
+> > >> this driver.
+> > >>
+> > >> Without a Fixes: tag, stable trees may not pick up the fix.
+> > >
+> > > Fair enough, happy to resend with a Fixes: tag if needed.
 > >
-> > - veth_enable_xdp() sees napi_already_on =3D=3D true, skips NAPI setup,=
+> > Since this was broken from day-1, the patch basically enables a feature=
  and
-> >   publishes an uninitialized rq->napi pointer.
+> > is IMHO net-next material. Tag not needed.
+>
+> That works for me too.
+>
 > >
-> > - veth_disable_xdp(), veth_enable_range_safe(),
-> >   veth_disable_range_safe(), and veth_set_xdp_features() similarly
-> >   become inconsistent with the active NAPI state.
-> >
-> > Check dev->features & NETIF_F_GRO instead and rename
-> > veth_gro_requested() to veth_gro_enabled() for clarity.
-> >
-> > To properly guard the code against future bugs, will attempt a broader
-> > follow-up cleanup on net-next in veth to not infer napi registration by
-> > NETIF_F_GRO alone.
+> > >>
+> > >> [Severity: Medium]
+> > >> What happens with this macro for port 0 and port 6?
+> > >>
+> > >> The macro has no range limit. Port 0 maps to BIT(2) of QCA8K_REG_EEE=
+_CTRL
+> > >> and port 6 maps to BIT(14). Ports 0 and 6 are MAC-only CPU/SerDes po=
+rts
+> > >> with no internal PHY.
+> > >>
+> > >> The vendor layout appears to define per-PHY-port LPI bits only for p=
+orts
+> > >> 1-5 (bits 4, 6, 8, 10 and 12). Nothing in the tree documents BIT(2) =
+or
+> > >> BIT(14) as LPI enables.
+> > >>
+> > >> These ports can reach this path. qca8k_switch_ops sets:
+> > >>
+> > >>          .support_eee            =3D dsa_supports_eee,
+> > >>          .set_mac_eee            =3D qca8k_set_mac_eee,
+> > >>
+> > >> dsa_supports_eee() returns true for every port. qca8k_phylink_mac_op=
+s
+> > >> does not implement mac_enable_tx_lpi, so the only thing
+> > >> dsa_user_set_eee() checks before calling set_mac_eee is whether the =
+port
+> > >> has a phydev:
+> > >>
+> > >> net/dsa/user.c:dsa_user_set_eee() {
+> > >>          ...
+> > >>          if (!phylink_mac_implements_lpi(ds->phylink_mac_ops)) {
+> > >>                  /* Port's PHY and MAC both need to be EEE capable *=
+/
+> > >>                  if (!dev->phydev)
+> > >>                          return -ENODEV;
+> > >>                  ...
+> > >>                  ret =3D ds->ops->set_mac_eee(ds, dp->index, e);
+> > >>          ...
+> > >> }
+> > >>
+> > >> Take a user port on port 6 (or port 0) that has an external SGMII/RG=
+MII
+> > >
+> > > Given that those are CPU ports, is that even possible?
+> > >
+> > > In any case, I think that should be a separate patch adding a bound
+> > > check to qca8k_set_mac_eee(), if really necessary.
+> > I agree that should be a separate patch.
 >
-> How much broader a change is needed?
+> If I'm reading the code correctly, port 0 is always a CPU port, but
+> port 6 could indeed be paired with an external PHY. Do you want me to
+> send a follow-up patch to address that? I wouldn't be able to test it
+> because both are CPU ports on my device.
 >
-> Can it just use
+> Given that the QCA8K_REG_EEE_CTRL register seems to actually configure
+> the internal PHY behavior, I suppose the right implementation would be
+> to:
+>  - implement .support_eee() to return dsa_port_is_user()
+>  - change .set_mac_eee() to bail out without an error for ports 0 and >=
+=3D 6.
 >
-> while running: rtnl_dereference(rq->napi)
->
-> to enable: priv->_xdp_prog || veth_gro_enabled(dev)
->
-> (also, move such statements below the ---)
+> Although it would be good if someone more familiar with this switch
+> than I could comment.
 >
 
-Yes that's exactly the change I was thinking of making. Figured that
-can go separately on net-next.
+It's more of a testing thing... The thing is described as supported on 8337
+documentation but I have never seen any device doing that.
 
-> > Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-> > Reported-by: syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com
-> > Closes: https://lore.kernel.org/netdev/6b19f674.032c4f57.1554a0.0007.GA=
-E@google.com/
-> > Signed-off-by: Naman Gulati <namangulati@google.com>
-> > ---
-> >  drivers/net/veth.c | 20 ++++++++++----------
-> >  1 file changed, 10 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> > index faa837acea7b7..5e6260e66fda6 100644
-> > --- a/drivers/net/veth.c
-> > +++ b/drivers/net/veth.c
-> > @@ -1124,9 +1124,9 @@ static void veth_napi_del(struct net_device *dev)
-> >       veth_napi_del_range(dev, 0, dev->real_num_rx_queues);
-> >  }
-> >
-> > -static bool veth_gro_requested(const struct net_device *dev)
-> > +static bool veth_gro_enabled(const struct net_device *dev)
-> >  {
-> > -     return !!(dev->wanted_features & NETIF_F_GRO);
-> > +     return !!(dev->features & NETIF_F_GRO);
->
-> nit: the double negation is not needed
+On my ipq806x devices, port6 was always a CPU port. On ipq40xx it's
+absent and on ipq807x and new it seems used back as CPU port.
 
-Will fix and respin.
-
->
-> >  }
-> >
-> >  static int veth_enable_xdp_range(struct net_device *dev, int start, in=
-t end,
-> > @@ -1190,7 +1190,7 @@ static void veth_disable_xdp_range(struct net_dev=
-ice *dev, int start, int end,
-> >
-> >  static int veth_enable_xdp(struct net_device *dev)
-> >  {
-> > -     bool napi_already_on =3D veth_gro_requested(dev) && (dev->flags &=
- IFF_UP);
-> > +     bool napi_already_on =3D veth_gro_enabled(dev) && (dev->flags & I=
-FF_UP);
-> >       struct veth_priv *priv =3D netdev_priv(dev);
-> >       int err, i;
-> >
-> > @@ -1224,7 +1224,7 @@ static void veth_disable_xdp(struct net_device *d=
-ev)
-> >       for (i =3D 0; i < dev->real_num_rx_queues; i++)
-> >               rcu_assign_pointer(priv->rq[i].xdp_prog, NULL);
-> >
-> > -     if (!netif_running(dev) || !veth_gro_requested(dev))
-> > +     if (!netif_running(dev) || !veth_gro_enabled(dev))
-> >               veth_napi_del(dev);
-> >
-> >       veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
-> > @@ -1268,7 +1268,7 @@ static void veth_disable_range_safe(struct net_de=
-vice *dev, int start, int end)
-> >       if (priv->_xdp_prog) {
-> >               veth_napi_del_range(dev, start, end);
-> >               veth_disable_xdp_range(dev, start, end, false);
-> > -     } else if (veth_gro_requested(dev)) {
-> > +     } else if (veth_gro_enabled(dev)) {
-> >               veth_napi_del_range(dev, start, end);
-> >       }
-> >  }
-> > @@ -1295,7 +1295,7 @@ static int veth_enable_range_safe(struct net_devi=
-ce *dev, int start, int end)
-> >                       veth_disable_xdp_range(dev, start, end, true);
-> >                       return err;
-> >               }
-> > -     } else if (veth_gro_requested(dev)) {
-> > +     } else if (veth_gro_enabled(dev)) {
-> >               return veth_napi_enable_range(dev, start, end);
-> >       }
-> >       return 0;
-> > @@ -1313,7 +1313,7 @@ static void veth_set_xdp_features(struct net_devi=
-ce *dev)
-> >                                    NETDEV_XDP_ACT_REDIRECT |
-> >                                    NETDEV_XDP_ACT_RX_SG;
-> >
-> > -             if (priv_peer->_xdp_prog || veth_gro_requested(peer))
-> > +             if (priv_peer->_xdp_prog || veth_gro_enabled(peer))
-> >                       val |=3D NETDEV_XDP_ACT_NDO_XMIT |
-> >                              NETDEV_XDP_ACT_NDO_XMIT_SG;
-> >               xdp_set_features_flag(dev, val);
-> > @@ -1416,7 +1416,7 @@ static int veth_open(struct net_device *dev)
-> >               err =3D veth_enable_xdp(dev);
-> >               if (err)
-> >                       return err;
-> > -     } else if (veth_gro_requested(dev)) {
-> > +     } else if (veth_gro_enabled(dev)) {
-> >               err =3D veth_napi_enable(dev);
-> >               if (err)
-> >                       return err;
-> > @@ -1444,7 +1444,7 @@ static int veth_close(struct net_device *dev)
-> >
-> >       if (priv->_xdp_prog)
-> >               veth_disable_xdp(dev);
-> > -     else if (veth_gro_requested(dev))
-> > +     else if (veth_gro_enabled(dev))
-> >               veth_napi_del(dev);
-> >
-> >       return 0;
-> > @@ -1644,7 +1644,7 @@ static int veth_xdp_set(struct net_device *dev, s=
-truct bpf_prog *prog,
-> >
-> >       if (old_prog) {
-> >               if (!prog) {
-> > -                     if (peer && !veth_gro_requested(dev))
-> > +                     if (peer && !veth_gro_enabled(dev))
-> >                               xdp_features_clear_redirect_target(peer);
-> >
-> >                       if (dev->flags & IFF_UP)
-> >
-> > base-commit: 39938b43216c6b673630304413616042d6cced3f
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
->
->
+I'm not even sure the port gets correctly configured as PHY mode
