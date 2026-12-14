@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247989;
-	b=2DYj8j3lLBOUTW2s4gyiCkvKHfc30gGkvwa/pB5XyD+MevSJDzYkDUmv6aDVxZlImH6m
-	 i0rBAcRtgCcwX5u5EeyWEkGIs/PkL2R6C/65X+wcRSzfWbuzQ0ECHbIs3T/BqSBc8ccSd
-	 aO1da1HSFPla5YmBy4m45JVEi+/toR20ic37I9S8pkdaRsUDkPK9ytNB0RIFD/PbsIpqB
-	 aKUyzTl+J54dbcuqXoyvyto8EK3JAdfCeXOuGx/LnA8DUOthQLuD5YAWvls7Rt5Q8e1BC
-	 0MQLgu5QGQHfwlRdKhJfPfPm3t+2pE3GZq60LnJXjOwI4M6JkQrRnmJtMIhY3/iefKg==
+	t=1797247990;
+	b=2k9umn1SCk4P8kM/xVlpww1XLjRBFIUtpApG1dLj/K+nj+6IxBEltbGDEI4DCAfbznGv
+	 oFhJYV2JO5cvR6+XNOCPd9NT1A1ZAPDtUngwUQO/uuuU21KpmdA1LN3KcIzeYodt5vojg
+	 ePUA0QvB6UHjpP4p0RZd/bpzS3GFvsCzdAVV0HIEaxt1FMyQEvMPYXiDqSRDUv5I8ktx+
+	 ewl3NNoig3heiSgbE05Ly2uZfdAF8HA0MWdRNtINguUFwcrczoy5T+q5SMMoSwzvv+Fpm
+	 ssHS1+nvJsg8DCdl1SqiSmeZrx3a59xaZZNbTMMIgVWxqIAmZVf3SxQl/TJtGc4RElA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247990;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=EyINlUiFrWOlnz3Zpq9Wimc7L7aUuzuFqfU8s3pTtHM=;
-	b=o3Rv5muo4ReshhT7HndP18VPKp01D8FKH7QO8Z7USoDu786DfJMghhY+C37T2vPWNwix
-	 CozxDA/d+bi1e/cf3STsAZc1LpE+SCygn8rKlDHxjAkGGEiJ5z+fu27hjcYByO014jQjZ
-	 nOKnQZ0RR/LPRV05qjNViGojB5Khy3+PVjasU1V/W92UJF9URJYy9etz2WmuSYJg5qkRI
-	 zbAgajNjSlHgupSZLW2z9IJtruddezI47H1VtYzJsdxLjEOZqkbpcmndrjKYuUcrAEITV
-	 32dcnpMhH2XRJNZbP+EChYPdTw6/FIBP+fR4ePrRV9NOUWB/C7cgNaUPUxWlBz5ji/Q==
+	bh=WpydJ8cwFrcuZswe7xwjVHLjdFeQioy9HrgXTdN2cKM=;
+	b=yb1IFcc499yVrHXwlYBDx6OnkmDuX2O0p8SaQ40s3P+T3oZN1BbjJcTcj1URLmoyhw8j
+	 pt/5siQPkQyqosNvV7yhucwFHLzW8YfeKSREz2+HVLA1kQoDsiJI9ogyin0IE18bdaQgR
+	 fBrbUyxlUxq+BPUg0+2BTQZBioRqIg9ZzA9AKi7ilVTFw50QLpg34nX4z6+x+1C2+Sw/a
+	 5GJcIBMZ4LWLpWGYY9PI5aa6MjnrIgM8c8yHqANyYm5Z5RHTaCASzTC7qG+31PVxUL472
+	 YMiatUCjAmzgSUI4N9i+RrAganMnRDk2kgBC+v0cVh8eH30NYt4dtKVWL2yT/1zCUdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FCk0CU1j;
-	arc=none smtp.remote-ip=209.85.215.225
-Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Q5tNa5lI;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED32606A6A7
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED32606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9865E606A33B
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 11:33:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9865E606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FCk0CU1j
-Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-ce1b586179dso622372a12.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:04 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Q5tNa5lI
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b877050391so1624931a91.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:07 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247984; x=1797852784;
+        d=1e100.net; s=20260707; t=1797247987; x=1797852787;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EyINlUiFrWOlnz3Zpq9Wimc7L7aUuzuFqfU8s3pTtHM=;
-        b=D3Z40d1rtLpaVQ0DKpz/REJw0TJLVDwMx8h4Lt0SPLww9IXODqteE4UbFjYziV1qLy
-         JzVVzKs12reCzZaowgFob391i7l7Rx6K+g9Y6HJjcaj5t5GE8BqxNvIgBPR9/yjPVDNP
-         sSTTDl9HLUixjtbuRH6dc1au2Inmrg7NC1k5MyemZyIrlregzCjTQvySuMwlEkri6qBk
-         DYFFY95Ns1vtjtpcyKbdB0FvFjhp/2zcbAloUfXntwfcpq5Bi3ErSgzT0zOtV1ZgzDYL
-         DcyKa79XPePS4H1vWB1CWwEOxYnNeWKXgZRJKqCn5uJlkoAR4CsxQtbRoELhluMRRACa
-         9W1Q==
-X-Gm-Message-State: AB4q+uGFsd3BVhzSbJlNq7U6MSX8LnIERkhG6puw4zQXfT8ZEidbA2nD
-	0clciJeB0z5OEeJ4IKBTkCFtE+D0jSimU6cfB/ITcB6NsZ7r9wrSel6gG/Em73vhjmkfeW2Utpo
-	BQRvLVoZKsWEplz2c7ruJjLds4vRBauAS0Hh8mlL62fSlSaIzpH/V8428sXsRKwvp36CkZtFGeF
-	iU1gTOwtXNKCQ07s6yskCs1KRFSyO9hwzu4+nbaF2Rc1+Xhej4FC0zgiFyC0ptOgEhDz9QHxjmV
-	YW7RJDH+8I=
-X-Gm-Gg: AZFdTZfKGBZeafm4V/jJZxZ3rul415oIjf5UXrYtxJSsoJ3QgrYO1X8nPtgSHgKHAOy
-	1NhX1XAmESmQCR4YltZUp320LByUrl/hFAQgMVjExAGYFDB3DL/hs9+lZi/xgV6Waazpxj5uHfz
-	oMcPupwGU5JlnTmvTbOOBUYqmbogbgFT60FbiCeJsgw+Rapl2Al8zp/CaK4vct4q4IrOFhtuiJx
-	+joDncFeeXSI88bzxq4SNanSa3vDHcrFqYQVIA8hu2XZykjgpu/DoiNQxmuUzKnxkL3nfwis1rt
-	io7SjUkjHLvVut1L4lTMGX0m7NYvXE1xIcyIE0SD6bH8p4zqv5viryHgKkrvlZx9AywFosaQx1T
-	AIc3hXmQVXAv7CA02dAVTGhB9IotMdyWy/+SnNE/Ej47ydwYmwATlgOA9dyGZvharM4aVqYwOBd
-	bMYAYZyv/Jg1iG8BSCraMom7zpsant3llR
-X-Received: by 2002:a17:90b:1fc5:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b8dd5e4486mr3845936a91.2.1797247984257;
-        Mon, 14 Dec 2026 03:33:04 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bc3e4808sm3304375a91.4.2026.12.14.03.33.03
+        bh=WpydJ8cwFrcuZswe7xwjVHLjdFeQioy9HrgXTdN2cKM=;
+        b=iwEv96zg1N7OD5U8cJ27FYiHHCHvaZJ65kHQGMaBNbBgrQ7pyOQR733Ky0KFDU4cRx
+         mDbFH/WO3vdsYUfeaxW+iXgoJsRXgkd3EsV1G1BcyRraLujD/hTZ5UDP5B2UDo6TcLfy
+         9xiKcztpd2VaU4KESg/TPSYduZykx8unYE+aWzZVwwET5ba8Ap+2o1K/QpBn5TjJZZbL
+         HX0m7Po9hrQvtJKU1uCojSYR5MrOqIBjTLPX2Zk9GNY5S4y1oshQp1uwU6e0kZbRasFC
+         3A6q1jPBhutETEPvGBZDopQxoEMpkOnQQ0LJtAqcsJC5sjTsoFAghbCvTy6hPM699ikT
+         ++Wg==
+X-Gm-Message-State: AB4q+uG2V+IVMyCi60kaZOxDSmCQz88glKnEXL/gGkgVmurpCHemH1tS
+	khI8nFvfhiP7OhSPCdrvJapd3oA9ztmaRedE8Wj4OvZK7tI9/+CBHBhYCZK7/uFj5+TB6g6sqH/
+	RAx82mIM/rWaYYLFQqftN2shJhLmuI7bJH+MJP3DH1LlJqEBz/efsbRR+iPMtgp5uMAh14OYzsV
+	aPVxD+HVUKfVNiDnO2TNuekBe4lYlXgSJGZbe17lAHog3Lnic0grp/+F6jjx45U0tPbxGPUXnIf
+	VPH0RMwnT4=
+X-Gm-Gg: AZFdTZfOGnQ0tKPbtsMyFpoDeBZfIc32H5+nyPdJT4iSwaFv+mmNn7jekdDyQDp61zV
+	e9TQy31YB8bx06fSbn+ZTaGrnTo5n4COZoZPLH8mp/mj3JtPgQHpYsD+NV8Cviy6wpghzLgJhxn
+	wLr353u1jPtrTKucrCuaehhizTgh33mD3yBugACPp3S38L+mShmF+In3zn3CGnEw6600KadsFpp
+	jkTPXreNzhNlRKIMq+9PJrnDGvlzH5LizY4GDajuv6OTk2yYy4+rGyMLdK1Ws06JA99gb+jgTts
+	Ok/P9vgtGf89byrBfCKLrNTnIpDdJ0UXTm7Il6LRonIX9gHinb/X09O0QMk9WVrRSbtHbpUa5l1
+	aP93TUYCTcj+keDH37meq1VWqgj+tMlfYmzQ6aOKEa+uWpl9KLDnEcXcMSJYSoBJOC1okyPAmNf
+	gguHgU+K4RTa2oZBDChV0Cexbrd/6uaulKCho=
+X-Received: by 2002:a17:90b:558c:b0:3b0:9409:6969 with SMTP id 98e67ed59e1d1-3b8dd75ad70mr3835487a91.19.1797247986962;
+        Mon, 14 Dec 2026 03:33:06 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf08dfdcsm5403167a91.8.2026.12.14.03.33.06
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:33:04 -0800 (PST)
+        Mon, 14 Dec 2026 03:33:06 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-375bac6bd21so4032295eec.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:03 -0800 (PST)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so4032350eec.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 03:33:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797247982; x=1797852782; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797247985; x=1797852785; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EyINlUiFrWOlnz3Zpq9Wimc7L7aUuzuFqfU8s3pTtHM=;
-        b=FCk0CU1jQdSBZHdUMVRJXl7ZVZVmvQDJ8YwbXHbRX17Lt7CVr1TfbsyOcdWBGKrhdw
-         QE7EvoA4VoIK+HqmEX5vjYxWRVTs8NwqZat6ceWZOGeTFEIYMTHN0dvbC4fGqKrUFpug
-         fllrKFQrGX/gU6fCaglpau3JCZ/ifMDGBiXjY=
-X-Received: by 2002:a05:7300:d706:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-389f4bf0131mr9367164eec.3.1797247982230;
-        Mon, 14 Dec 2026 03:33:02 -0800 (PST)
-X-Received: by 2002:a05:7300:d706:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-389f4bf0131mr9367119eec.3.1797247981496;
-        Mon, 14 Dec 2026 03:33:01 -0800 (PST)
+        bh=WpydJ8cwFrcuZswe7xwjVHLjdFeQioy9HrgXTdN2cKM=;
+        b=Q5tNa5lIBe8c34kx+fcXbtYGmtbvPIpqEcnWNHtK+6qRuarfd99z0bogvvaWp3IW5Q
+         lwhMs3mUTEg0FzOXzQg72G73ml+xZMAZ2CNE0sFBFjHiUaxTeSzbNtJC3Bk3EI5ygE2r
+         luFPeo5ed8FlXkNTfnvclzlKeVqk+b2T8tA+I=
+X-Received: by 2002:a05:7300:fe45:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-389f48c53aamr6518678eec.13.1797247984730;
+        Mon, 14 Dec 2026 03:33:04 -0800 (PST)
+X-Received: by 2002:a05:7300:fe45:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-389f48c53aamr6518644eec.13.1797247984093;
+        Mon, 14 Dec 2026 03:33:04 -0800 (PST)
 Received: from lvnvda3289.lvn.broadcom.net ([192.19.161.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm28512116eec.25.2026.12.14.03.32.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm28512116eec.25.2026.12.14.03.33.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:33:00 -0800 (PST)
+        Mon, 14 Dec 2026 03:33:03 -0800 (PST)
 From: Michael Chan <michael.chan@broadcom.com>
 To: davem@davemloft.net
 Cc: netdev@vger.kernel.org,
@@ -99,9 +99,9 @@ Cc: netdev@vger.kernel.org,
 	andrew+netdev@lunn.ch,
 	pavan.chebbi@broadcom.com,
 	andrew.gospodarek@broadcom.com
-Subject: [PATCH net-next v7 07/13] bnxt_en: Reinit IRQ when configuring LRO/GRO/HDS
-Date: Mon, 14 Dec 2026 03:31:57 -0800
-Message-ID: <20261214113203.3711275-8-michael.chan@broadcom.com>
+Subject: [PATCH net-next v7 09/13] bnxt_en: Rebuild the default RSS table in the reservation path
+Date: Mon, 14 Dec 2026 03:31:59 -0800
+Message-ID: <20261214113203.3711275-10-michael.chan@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214113203.3711275-1-michael.chan@broadcom.com>
 References: <20261214113203.3711275-1-michael.chan@broadcom.com>
@@ -117,100 +117,121 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-When configuring LRO/GRO/HDS, a new set of RX Aggregation rings may be
-required.  It is possible that the FW cannot grant the desired number
-of Agg rings, causing the driver to reduce the number of ethtool
-channels to adjust.  This means that the number of IRQs/NAPIs may
-change and we must set irq_re_init to true to make that work.  Without
-this patch, when the driver is eventually shutdown, some unused NAPIs
-and IRQs may not be properly unregistered before we free the memory
-block if the rings have shrunk.
+In the current reservation path, whether the equal-weight (default)
+indirection table of the default RSS context is still valid is
+inferred from the reserved RX rings changing.  bnxt_trim_rings() can
+clamp the RX rings below the reserved value when CP rings run short.
+The RSS table is then built for the trimmed count while the reserved
+value is unchanged.  Later, when bp->rx_nr_rings grows back, the RSS
+table is not rebuilt when the driver sees that the reserved value is
+unchanged.  On older FW (!BNXT_NEW_RM()), bnxt_check_rss_tbl_no_rmgr()
+records the RX rings before they are trimmed, so it has the same
+problem.
 
-Fixes: 87c8f8496a05 ("bnxt_en: add support for tcp-data-split ethtool command")
-Fixes: 674f50a5b026 ("bnxt_en: Implement new method to reserve rings.")
-Reviewed-by: Andy Gospodarek <andrew.gospodarek@broadcom.com>
+Fix it by always rebuilding the default RSS table in the reservation
+path if it is not user configured.  Updating hw_resc->resv_rx_rings
+for !BNXT_NEW_RM() is not needed because it is only read when
+BNXT_NEW_RM() is true.
+
+The issue was found by Sashiko while reviewing patch 12 of this series.
+
+Link: https://lore.kernel.org/netdev/179695143117.3148.10354525482046178138@kernel.org/#t
+Fixes: b43b9f53fbb0 ("bnxt_en: Setup default RSS map in all scenarios.")
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c         | 11 ++++++++---
- drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c | 10 ++++++++--
- 2 files changed, 16 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 38 +++++++----------------
+ 1 file changed, 11 insertions(+), 27 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index e6485f1e49d9..acfe4b747584 100644
+index 86a416584b69..f6ec9c088205 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -14377,10 +14377,11 @@ static int bnxt_set_features(struct net_device *dev, netdev_features_t features)
+@@ -8120,19 +8120,11 @@ static int bnxt_get_total_rss_ctxs(struct bnxt *bp, struct bnxt_hw_rings *hwr)
+ 	return 1;
+ }
+ 
+-/* Check if a default RSS map needs to be setup.  This function is only
+- * used on older firmware that does not require reserving RX rings.
+- */
+-static void bnxt_check_rss_tbl_no_rmgr(struct bnxt *bp)
++/* Rebuild the default RSS indirection table if it is not user configured */
++static void bnxt_reset_dflt_rss_tbl(struct bnxt *bp)
  {
- 	bool update_tpa = false, update_ntuple = false;
- 	struct bnxt *bp = netdev_priv(dev);
-+	bool irq_re_init = false;
- 	u32 flags = bp->flags;
-+	bool re_init = false;
- 	u32 changes;
- 	int rc = 0;
--	bool re_init = false;
+-	struct bnxt_hw_resc *hw_resc = &bp->hw_resc;
+-
+-	/* The RSS map is valid for RX rings set to resv_rx_rings */
+-	if (hw_resc->resv_rx_rings != bp->rx_nr_rings) {
+-		hw_resc->resv_rx_rings = bp->rx_nr_rings;
+-		if (!netif_is_rxfh_configured(bp->dev))
+-			bnxt_set_dflt_rss_indir_tbl(bp, NULL);
+-	}
++	if (!netif_is_rxfh_configured(bp->dev))
++		bnxt_set_dflt_rss_indir_tbl(bp, NULL);
+ }
  
- 	bp->tx_wake_thresh = max_t(int, bp->tx_ring_size / 2,
- 				   bnxt_min_tx_desc_cnt(bp, features));
-@@ -14407,8 +14408,12 @@ static int bnxt_set_features(struct net_device *dev, netdev_features_t features)
- 		update_tpa = true;
- 		if ((bp->flags & BNXT_FLAG_TPA) == 0 ||
- 		    (flags & BNXT_FLAG_TPA) == 0 ||
--		    (bp->flags & BNXT_FLAG_CHIP_P5_PLUS))
-+		    (bp->flags & BNXT_FLAG_CHIP_P5_PLUS)) {
- 			re_init = true;
-+			if (!(bp->flags & BNXT_FLAG_AGG_RINGS) &&
-+			    (flags & BNXT_FLAG_AGG_RINGS))
-+				irq_re_init = true;
-+		}
- 	}
+ static int bnxt_get_total_vnics(struct bnxt *bp, int rx_rings)
+@@ -8169,14 +8161,6 @@ static bool bnxt_need_reserve_rings(struct bnxt *bp)
  
- 	if (changes & ~BNXT_FLAG_TPA)
-@@ -14431,7 +14436,7 @@ static int bnxt_set_features(struct net_device *dev, netdev_features_t features)
- 			return bnxt_reinit_features(bp, true, false, flags, update_tpa);
+ 	bnxt_get_total_resources(bp, &hwr);
  
- 		if (re_init)
--			return bnxt_reinit_features(bp, false, false, flags, update_tpa);
-+			return bnxt_reinit_features(bp, irq_re_init, false, flags, update_tpa);
+-	/* Old firmware does not need RX ring reservations but we still
+-	 * need to setup a default RSS map when needed.  With new firmware
+-	 * we go through RX ring reservations first and then set up the
+-	 * RSS map for the successfully reserved RX rings when needed.
+-	 */
+-	if (!BNXT_NEW_RM(bp))
+-		bnxt_check_rss_tbl_no_rmgr(bp);
+-
+ 	if (hw_resc->resv_tx_rings != hwr.tx && bp->hwrm_spec_code >= 0x10601)
+ 		return true;
  
- 		if (update_tpa) {
- 			bp->flags = flags;
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-index ef4bea4a0f8c..0739cd80a966 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c
-@@ -853,6 +853,7 @@ static int bnxt_set_ringparam(struct net_device *dev,
+@@ -8245,14 +8229,15 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
  {
- 	u8 tcp_data_split = kernel_ering->tcp_data_split;
- 	struct bnxt *bp = netdev_priv(dev);
-+	bool irq_re_init = false;
- 	u8 hds_config_mod;
+ 	struct bnxt_en_dev *edev = bp->edev[BNXT_AUXDEV_RDMA];
+ 	struct bnxt_hw_rings hwr = {0};
+-	int rx_rings, old_rx_rings, rc;
+ 	int cp = bp->cp_nr_rings;
++	int rx_rings, tx_cp, rc;
+ 	int ulp_msix = 0;
+ 	bool sh = false;
+-	int tx_cp;
+ 
+-	if (!bnxt_need_reserve_rings(bp))
++	if (!bnxt_need_reserve_rings(bp)) {
++		bnxt_reset_dflt_rss_tbl(bp);
+ 		return 0;
++	}
+ 
+ 	if (BNXT_NEW_RM(bp) && !bnxt_ulp_registered(edev) && irq_re_init) {
+ 		ulp_msix = bnxt_get_avail_msix(bp, bp->ulp_num_msix_want);
+@@ -8282,7 +8267,6 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
+ 	hwr.grp = bp->rx_nr_rings;
+ 	hwr.rss_ctx = bnxt_get_total_rss_ctxs(bp, &hwr);
+ 	hwr.stat = bnxt_get_func_stat_ctxs(bp);
+-	old_rx_rings = bp->hw_resc.resv_rx_rings;
+ 
+ 	rc = bnxt_hwrm_reserve_rings(bp, &hwr);
+ 	if (rc)
+@@ -8341,9 +8325,7 @@ static int __bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
+ 	if (!bnxt_rings_ok(bp, &hwr))
+ 		return -ENOMEM;
+ 
+-	if (old_rx_rings != bp->hw_resc.resv_rx_rings &&
+-	    !netif_is_rxfh_configured(bp->dev))
+-		bnxt_set_dflt_rss_indir_tbl(bp, NULL);
++	bnxt_reset_dflt_rss_tbl(bp);
+ 
+ 	if (!bnxt_ulp_registered(edev) && BNXT_NEW_RM(bp)) {
+ 		int resv_msix, resv_ctx, ulp_ctxs;
+@@ -11799,6 +11781,8 @@ int bnxt_reserve_rings(struct bnxt *bp, bool irq_re_init)
  	int rc;
  
-@@ -876,8 +877,13 @@ static int bnxt_set_ringparam(struct net_device *dev,
- 		return -EINVAL;
- 	}
- 
-+	if (hds_config_mod &&
-+	    tcp_data_split == ETHTOOL_TCP_DATA_SPLIT_ENABLED &&
-+	    !(bp->flags & BNXT_FLAG_AGG_RINGS))
-+		irq_re_init = true;
+ 	if (!bnxt_need_reserve_rings(bp)) {
++		bnxt_reset_dflt_rss_tbl(bp);
 +
- 	if (netif_running(dev))
--		bnxt_close_nic(bp, false, false);
-+		bnxt_close_nic(bp, irq_re_init, false);
- 
- 	if (hds_config_mod) {
- 		if (tcp_data_split == ETHTOOL_TCP_DATA_SPLIT_ENABLED)
-@@ -891,7 +897,7 @@ static int bnxt_set_ringparam(struct net_device *dev,
- 	bnxt_set_ring_params(bp);
- 
- 	if (netif_running(dev)) {
--		rc = bnxt_open_nic(bp, false, false);
-+		rc = bnxt_open_nic(bp, irq_re_init, false);
- 		if (rc)
- 			return rc;
- 	}
+ 		/* FW may already hold the reservation from an earlier
+ 		 * reservation that was not followed by growing the dynamic
+ 		 * MSI-X vectors, e.g. because the allocation failed.
 -- 
 2.51.0
 
