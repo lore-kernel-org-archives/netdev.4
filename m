@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263976;
-	b=mNmPDQdvOobOLqKH/xwW6y7DJ297bb+xxsOW6dKmn1YLDWjfjLWoa2Uh10bLM4104YZk
-	 DBYr8PNqw4UofaX4WSR0cEuajM6cgRCE+6Ta/Z7I5oDpbT67ZEY+9fRj5/cFW5BTAaM2m
-	 gXVuBnzo+VtNYpPIG2oJ2JAG69uu5Pkt9kxMBdzrfDXUFiinM1cU0DZvXzb/mH/Oo1omO
-	 EhHIQNZnf7+eQAmavCg59EF3ANO7kjMMnqLGlp8jHorqn0GlZ26NsIHVPiPvikQm0nnTU
-	 CWQduY6Ao0nFZeTCWf2iNohQEKo0y2yW8dKrBN+e/ZUCFzj4CPHeixIa+G0PXQ70sDA==
+	t=1797263980;
+	b=OGSAt3qY0lR5PrlpCBV1xjt64XEyBhApQKvjEIxwudA4MnVKaEZZEbl6/b56GdwrQIYw
+	 5XwdAMwDRxgAYwhmUYs5iwDFYyCFQPrt3v0G2I/DWtPCqMPCo+y4FtebLufPOsbtdDoxO
+	 BpVF5YO5SGpBY6dfqOcVN7n+IUun8R9IJfUAI5iWwvAi5JLRCwzMYvV3YIXCRSRNFtL2M
+	 NhFx60g1+yWtFhNc4wr7YqsXPrZ5RNcIecqnTfU0cTsFHXzHcRe8Abpd/dhIN2LEHKeN8
+	 olPz/rFMAdw0xaPnAiqmnWIPT4I5/0Ocn2ND0+coVdOPx/Dal9Vaaj2e9X9RQtMq7qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N4uGlfing0cpmieaZYn0l9Brl1DyQbsLw0DZrYTDRk4=;
-	b=GkzotcR6N0CTgu/KToZhP9el4WlNZouLnRcXv+8hN7SSjbzMUPwc8UYjfVKDSThV6c1o
-	 hrqXjFzKeg7eFWIqgy0DjjWiIhHshGmoQcRabBMt/gDxWhdF117fRstnRoNOltahXEKAD
-	 Vq4fCHt1nMJjpQD5W4ckS3suubWJUb+Aa0VVq31Vd+P8V/UI1O+9vO5NwQKMuhYvKvDTx
-	 UKEfQpwh1yJqmR064oZ6syNjfGGK5SryVC+OSOiHrfwVkjSNw5FDbD4nMvkySHHXr4fun
-	 jwInVr10Q2UdzTIiGT8yI4NKmqwyyhc6s3bXXyLLGh3IgPNYo3UX53nbYDqn3j8VxgQ==
+	bh=H4CWlyOBH5xk/G4XhinCJpEcMpAcXnN3KdFgHAQjnOM=;
+	b=MsW257tEVFhJIk/cuToHQlWFR5td54TOegSNFVRoT8azexWSbRxC6tsljY86Xvns+rbs
+	 hBsOUUlBcEhZRizARwbWm0Soh/emUPVAEc/zDkTga2fgH18oO9VM0zfJsFn4oENILGeuG
+	 XgiWP1NF6QNdHWya7TrohDxKdS8P+1+RjTzmASKxsysqxae6SBDYjW0YDQ9Ih+tpYAg99
+	 cjNYjp/KfUM//J7kFMM/1IYvl+FF1dBEuMa6DcGipENljqnfvuJ8+aFroHp1ZcWxZdxya
+	 l5Nvc2uLw61z+JPobA5BrwD9xzsEAiMVvLZLz98SLOzQLGIJfSPTFQ3D1omFohNQr4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=V2bcwnxj;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=rcucMgLQ;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C542606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C542606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49F5606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 15:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A49F5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=V2bcwnxj
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ffcf160dso2982167c88.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 07:59:36 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=rcucMgLQ
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-385c497bf94so8579467eec.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 07:59:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797263976; x=1797868776; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1797263979; x=1797868779; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N4uGlfing0cpmieaZYn0l9Brl1DyQbsLw0DZrYTDRk4=;
-        b=V2bcwnxjwDHj91Lb+gOrnpjOFoTWO9zDJGHFxuXKozfLMkkvbP9OUuTLfMAZ0qEwpk
-         iWas50y3UvIJ4uFsLACRecYRCXj7rM+5+juLlCohrNIfT/6YK/+U1Jfe0xSoKJQNvNri
-         si62gUpAk7fSmgMy71ZfkYjg/qWB/soyNRrhk=
+        bh=H4CWlyOBH5xk/G4XhinCJpEcMpAcXnN3KdFgHAQjnOM=;
+        b=rcucMgLQzFA5gjw4oXbjNAlnbNXOMxDYbF6Cl+V7cgpqYZFZ3LJya2D9WWmy96V1Ip
+         nRAqVVw+oorR8xJY2TaE80W1OLqCedarCOl5jM9mWdceyYhE3ArI0+uUb1CsOWVqlOb9
+         2Jk+c/LJuEdq/67XsAw1ggf2YleXGMIshHS80=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263976; x=1797868776;
+        d=1e100.net; s=20260707; t=1797263979; x=1797868779;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N4uGlfing0cpmieaZYn0l9Brl1DyQbsLw0DZrYTDRk4=;
-        b=mnIq7YKJjvy6Uty32LbNVpbPiR8DD5Fa9HjuhFGdw4xN8qLMLhbKU9b/IWzXMb8tX9
-         phxmgnsgkbiGHbH2oxYr27b52jErUQJM7u/biBMAfaAKaS3YeRcxg5ee2lsJzzEGnIBe
-         Y/p36mrHhyPkb88Hqcql7Z/kmf0t8i30dphGnDHi5KT1jYke6p1WTUhMvl5fxbJfHazE
-         W08tOSe38MasbT3HOBAr1S4J8kfY4EU+WQgEj3bhDZ3bBa4xf3d2VG4/Zc8WxFiEaRV6
-         /PiDwJ5vCZh+givqSV7yHWd6MDk4iGDllOZdgmjNT2oiwn3hXMASlbgJmR+ey81IysuA
-         qJ/A==
-X-Gm-Message-State: APuU4Z8k9SjSNkuaIyxiYvBUX2uvsuBfPSI04JMwfJiUF1wgNnwPVwvH
-	K8fLnEy/LVOXGb78s+07hydnqWMmIMbji33uF9Oh90n4CiOw7/9a7/qYLbqceiwaamRbNtowCI+
-	lasKYJQ==
-X-Gm-Gg: AZFdTZcaLk3fdYUsRP7xxDVdyXkfFy42ZfwHL0f42h0JzFHTyM4YUE3atdggT49DxHC
-	q5rx3sE7OiYFks1lRu3slGj4NMlaw8TYD8GxXcPMfR+VMp0DgAvjLX+QT+htE8PiD0CPIgFKAkX
-	XEUbPhtGn/8rCvW9fjmdwyLI45P6RfdHEVXTbf76686FC52zAJMVgckPJVFViV6LCf5FTrNW5Do
-	G7WgxneKJb38S10EWnYbTVMigraXq+aVvaGG1FvzFI2/4d0tafZy0cu/HYZuexS7/zkYe6Q9g44
-	TOuGps9FlyhXT9lSgbdsJ6hWceX7VlSvu8h/L/s2JIVqRVHItxBXF4AN6mO+On/0QdSgImL3k3I
-	53CfFUg9E9diqBTnn7E6rAm3syb+MguQ1JEwEpG22+du/oLcoU1U1THkaNWeaiV0tucz4JYKC4L
-	FZzXCZ5c0hrB2AHpSE8QQ6gviY/IFTClzPwFPMCv64i1JhciQ+cURvIYEU7Yhq9zMZ07t8uWBVR
-	EFoeJGVf6rAK1I46MdWayImPi/Hx/R2J8r85VKsa/wGZy5GnBuu3rQDhwfQyvvfGLKmtWvHJqFU
-	+h1C5oak3OBijm/GNX1UEHsZ7WMkHQqzx9ddft/3C0Q2Mg6jEjmcr2ldUWB9eXUFg8aW5bvPjy/
-	6YA==
-X-Received: by 2002:a05:701a:6982:10b0:1b7:7bba:4245 with SMTP id a92af1059eb24-1b77bba43a5mr812032c88.4.1797263975551;
-        Mon, 14 Dec 2026 07:59:35 -0800 (PST)
+        bh=H4CWlyOBH5xk/G4XhinCJpEcMpAcXnN3KdFgHAQjnOM=;
+        b=Q7mKHW85gYxZm+4JyzwHHyaZTATY8sxapZVxQNeR25LxqlWXb0GoG/wnujfRmmNiPJ
+         jxVhAzekweGReA9iC8McdUPGDoK3CHlrG0JVMju5AUlsqy/a/dXyi3HROEB009h8CtG3
+         uN/OyuL+x5yG2BQBi2s7Nfhf0fS0DS/sSqaE2M54uJ+PlKOfwLuogsMrx/2shvdaDVfT
+         tlpodsFmnODKPCCw17KOO3F2ZuGguZbHMCMBWC4n+QV2COgl5FN8Luys4LzcjL1ZirPX
+         3XjDJVXaN/nmSiwfuJzdRw1JH/2fb+kPIhXcxOKbeWH30oJ/Vkng/Qs0NTg/rumd5U/Y
+         U/hA==
+X-Gm-Message-State: AB4q+uFNAUN7ih9wgs1tvpdwX93rCAFFrUZ/fZomkgHstyZXc4TUMLCY
+	SbOCJ4HKJ29VVE1EhY8VbQUmTsY7JPCOlpBXVvM6m09HcpI1ZRXqcZaxt4loPPWWAXL55fhw2Qg
+	YMt4nJA==
+X-Gm-Gg: AZFdTZddr4INmdtF3ryMsFkDPjMVeB5Wrv0R+3dtNlx6rWxadGuY5D3MlyF5TTMzpzc
+	+zyWxCthr2S3diX2tvHhH6ejwBu2ih7Pn8TyiecxsDYKZ0uNUdkO22iPg5DIh8dsBqUFnoaS56f
+	s+0FwkJF4WsBjjP0q6JCHsjBzgcwuccbrG4R2nvg+W3blkawIJBsnIxBywjvJNDnKTnHhAblT05
+	y70ArSPmp8lwswpZwidBKr/WnHUjgbudCIn/MC69xmPojJ4HLk/GlAXwPoY9DuR7qMDahI0QiLi
+	/Fyxf7dkqjNYPUdI7DT62ZXEvN1oW3ppx8zDuRogeGRFlP/9AwjIXBhvAsMETFPSwOrPNvk3TGn
+	+0BuiRt3H/dUHk4T4U173Y6Zl+3Xj4H1Vl8PKE+tvahd2p0uSmxMiuGhbaxJFdsuaLJu2qv1usd
+	HjCcV6hj+Xe8RWMzfzVcX17BZMSE/of2ZcA5xZN+rKl1DpwiKWQllc7NTCYj1TszrLN4WoB16Wb
+	SzilmSZI+CLdoVdV2pF/MQ7st8lV/S2SZmKNVR3sHRqNZExnr7qwmAQyYiOSmb6zJY+U/L/tH0G
+	k9EzUQYxslMr58AT8UttR0NREoXFRG0UGL147FXp8Y4nwoL9XsWpsQ4s
+X-Received: by 2002:a05:7300:818c:b0:389:ef33:6483 with SMTP id 5a478bee46e88-389f63a851dmr8657423eec.26.1797263978524;
+        Mon, 14 Dec 2026 07:59:38 -0800 (PST)
 Received: from exu-caveira.tail33bf8.ts.net ([2804:14d:5c54:4d67::1c9d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm22276067c88.15.2026.12.14.07.59.32
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm22276067c88.15.2026.12.14.07.59.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:59:35 -0800 (PST)
+        Mon, 14 Dec 2026 07:59:38 -0800 (PST)
 From: Victor Nogueira <victor@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jiri Pirko <jiri@resnulli.us>,
@@ -87,9 +86,9 @@ Cc: Jiri Pirko <jiri@resnulli.us>,
 	Simon Horman <horms@kernel.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>,
 	sashiko-bot <sashiko-bot@kernel.org>
-Subject: [PATCH net-next v4 4/6] net/sched: drr: skip empty rounds in the deficit refill loop
-Date: Mon, 14 Dec 2026 12:59:15 -0300
-Message-ID: <QDISC-TIAE.v4.r0.20261214094809-4@mojatatu.com>
+Subject: [PATCH net-next v4 5/6] net/sched: sfq: skip empty rounds in the deficit refill loop
+Date: Mon, 14 Dec 2026 12:59:16 -0300
+Message-ID: <QDISC-TIAE.v4.r0.20261214094809-5@mojatatu.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <QDISC-TIAE.v4.r0.20261214094809@mojatatu.com>
 References: <QDISC-TIAE.v4.r0.20261214094809@mojatatu.com>
@@ -107,39 +106,33 @@ Content-Transfer-Encoding: 8bit
 This is a followup of commit 8f735d64382d ("net/sched: bound qdisc_pkt_len
 to prevent qdisc soft lockup") as reported by Sashiko.
 
-The issue: drr_dequeue() refills the head class one quantum per iteration
-until its packet fits the deficit. With a quantum of 256 and a size table
-that inflates the packet length to QDISC_PKT_LEN_MAX (1 MiB), one dequeue
-over 16384 backlogged classes spins under the qdisc lock with BH disabled
-for about a second.
+The issue: sfq_dequeue() refills the head slot one quantum per iteration
+until its allot is positive. A size table that inflates the packet length
+to QDISC_PKT_LEN_MAX (1 MiB) with a quantum of 256 makes every packet
+after the first in a slot pay ~4096 refills, so one dequeue over N slots
+can spin N * 4096 times under the qdisc lock with BH disabled.
 
-The Fix: while no class of the active list can be served, a round gives
-every class one of its own quanta and leaves the list order unchanged, so
-the rounds still owed can be computed from the current head and added to
-every class in one pass. drr_skip_rounds() does that once this dequeue
-call has refilled the head class DRR_SKIP_ROUNDS_THRESH times.
+The Fix: while no slot of the round can be served, a round gives every
+slot one quantum and leaves the round robin order unchanged, so the
+rounds still owed can be computed from the current head and added to
+every slot in one pass. sfq_skip_rounds() does that once this dequeue
+call has refilled the head slot SFQ_SKIP_ROUNDS_THRESH times.
 
-A class can have its own quantum, so the scan derives the rounds for each
-class with one divide and keeps the smallest. It stops at the first class
-that can already be served, and at the first class whose child returns
-NULL from peek(); drr_dequeue() already handles that case on its own.
+A slot is unlinked from the ring as soon as its last packet is dequeued,
+so every slot in the ring has a packet and no empty case needs handling.
+The scan stops at the first slot that can already be served.
 
-After a bulk refill the head class is re-examined once before the loop
-falls back to one-quantum refills, so a child that exposes a longer head
-once its deficit is positive costs one more pass, not N * 4096.
-
-Some context: a class quantum is changed under the tree lock, the same
-lock the dequeue path holds, so the rounds and the refill come from one
-snapshot. With 8192 classes held behind the root tbf, the longest
-dequeue goes from 538 ms to 0.75 ms (541 ms to 3.9 ms in total).
+Some context: all slots share the same quantum, so a scan needs a single
+divide. Nothing can change a slot's allot while the dequeue runs, so the
+scan is not repeated after a bulk refill.
 
 Conditions to recreate the bug:
 - root: stab mtu 2048 tsize 0 overhead 1048576 tbf rate 100kbit \
     burst 2mb limit 1000000
-- child: drr
-- 8192 classes with quantum 256, one packet in each (sent with
-  SO_PRIORITY set to the classid), plus one catch-all u32 filter so ARP
-  is not dropped; raise the tbf rate to release them
+- child: sfq quantum 256 flows 65408 divisor 65536 limit 65535 depth 127
+- put two inflated packets in each slot of the round, then raise the tbf
+  rate to release them; the first packet of a slot is served from its
+  initial allot, only the second pays the ~4096 refills
 - CAP_NET_ADMIN (unshare -Urn is enough)
 
 Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
@@ -152,117 +145,107 @@ Signed-off-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
 v3 -> v4:
-- one patch per qdisc. This is the drr part of the combined patch; the
-  ets part is dropped (see the cover letter).
-- the `first` tracking and its fix-ups are gone: the rounds are derived
-  from the current head and added to every class in one pass.
-- the scan aborts on a class whose child returns NULL from peek(), since
-  drr_dequeue() handles that case itself, instead of skipping the entry
-  and walking on.
-- the scan is bounded by a dequeue-local refill counter instead of a
-  repeat after every bulk refill.
+- one patch per qdisc; this is the sfq part of the combined patch, with
+  the fix reworked to the current-head shape.
+- the scan is bounded by a dequeue-local refill counter. A slot's allot
+  cannot change while the dequeue runs, so the scan is not repeated after
+  a bulk refill.
 
- net/sched/sch_drr.c | 69 ++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 68 insertions(+), 1 deletion(-)
+ net/sched/sch_sfq.c | 68 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 67 insertions(+), 1 deletion(-)
 
-diff --git a/net/sched/sch_drr.c b/net/sched/sch_drr.c
-index 8621d057edd9..af2c99992a7f 100644
---- a/net/sched/sch_drr.c
-+++ b/net/sched/sch_drr.c
-@@ -98,8 +98,15 @@ static int drr_change_class(struct Qdisc *sch, u32 classid, u32 parentid,
- 			}
- 		}
- 
--		if (tb[TCA_DRR_QUANTUM])
-+		if (tb[TCA_DRR_QUANTUM]) {
-+			/* The dequeue path reads the quantum under the tree
-+			 * lock; take it here so that a bulk refill uses one
-+			 * quantum for the class.
-+			 */
-+			sch_tree_lock(sch);
- 			WRITE_ONCE(cl->quantum, quantum);
-+			sch_tree_unlock(sch);
-+		}
- 
- 		return 0;
- 	}
-@@ -369,9 +376,59 @@ static int drr_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- 	return err;
+diff --git a/net/sched/sch_sfq.c b/net/sched/sch_sfq.c
+index 8bbcfc9e85d9..2514930e4362 100644
+--- a/net/sched/sch_sfq.c
++++ b/net/sched/sch_sfq.c
+@@ -475,13 +475,70 @@ sfq_enqueue(struct sk_buff *skb, struct Qdisc *sch, struct sk_buff **to_free)
+ 	return NET_XMIT_SUCCESS;
  }
  
-+/* Called from drr_dequeue() when the first class of the active list cannot
-+ * serve its head packet.
++/* Called from sfq_dequeue() when the first slot of the round has no allot.
 + *
-+ * As long as no class can be served, each round gives every class one of its
-+ * own quanta and leaves the active list order unchanged. When packets are
-+ * much bigger than the quantum (for example inflated by a size table),
-+ * thousands of such rounds can be needed. Add them all at once.
++ * As long as no slot can be served, each round gives one quantum to every
++ * slot and leaves the round robin order unchanged. When packets are much
++ * bigger than the quantum (for example inflated by a size table), thousands
++ * of such rounds can be needed. Add them all at once.
 + *
-+ * Returns true if the deficits changed, and the number of classes looked at
-+ * in *scanned.
++ * A slot is unlinked from the ring as soon as its last packet is dequeued,
++ * so every slot in the ring has a packet.
++ *
++ * Returns true if the allots changed, and the number of slots looked at in
++ * *scanned.
 + */
-+static bool drr_skip_rounds(struct drr_sched *q, unsigned int *scanned)
++static bool sfq_skip_rounds(struct sfq_sched_data *q, unsigned int *scanned)
 +{
-+	unsigned int rounds = UINT_MAX;
++	sfq_index a = q->tail->next;
++	int max_allot = INT_MIN;
 +	bool changed = false;
-+	struct drr_class *cl;
 +	unsigned int n = 0;
++	u32 add;
 +
-+	list_for_each_entry(cl, &q->active, alist) {
-+		unsigned int pkt_len;
-+		struct sk_buff *skb;
++	do {
++		struct sfq_slot *slot = &q->slots[a];
 +
 +		n++;
-+		skb = cl->qdisc->ops->peek(cl->qdisc);
-+		if (!skb)
++		/* A slot that can already be served means no round is owed. */
++		if (slot->allot > 0)
 +			goto out;
-+		pkt_len = qdisc_pkt_len(skb);
-+		/* A class that can already be served means no round is owed. */
-+		if (pkt_len <= cl->deficit)
-+			goto out;
-+		rounds = min(rounds, DIV_ROUND_UP(pkt_len - cl->deficit,
-+						  READ_ONCE(cl->quantum)));
-+	}
++		max_allot = max(max_allot, slot->allot);
++		a = slot->next;
++	} while (a != q->tail->next);
 +
-+	list_for_each_entry(cl, &q->active, alist)
-+		WRITE_ONCE(cl->deficit, cl->deficit +
-+			   rounds * READ_ONCE(cl->quantum));
++	/* All slots have the same quantum: the slot with the highest allot
++	 * is the first one to get credit.
++	 */
++	add = DIV_ROUND_UP(1U - (u32)max_allot, q->quantum) * q->quantum;
++
++	a = q->tail->next;
++	do {
++		struct sfq_slot *slot = &q->slots[a];
++
++		WRITE_ONCE(slot->allot, slot->allot + add);
++		a = slot->next;
++	} while (a != q->tail->next);
 +	changed = true;
 +out:
 +	*scanned = n;
 +	return changed;
 +}
 +
-+/* Number of one-quantum refills in drr_dequeue() before drr_skip_rounds()
++/* Number of one-quantum refills in sfq_dequeue() before sfq_skip_rounds()
 + * is tried.
 + */
-+#define DRR_SKIP_ROUNDS_THRESH  8
++#define SFQ_SKIP_ROUNDS_THRESH  8
 +
- static struct sk_buff *drr_dequeue(struct Qdisc *sch)
+ static struct sk_buff *
+ sfq_dequeue(struct Qdisc *sch)
  {
-+	unsigned int next_skip = DRR_SKIP_ROUNDS_THRESH;
- 	struct drr_sched *q = qdisc_priv(sch);
++	unsigned int next_skip = SFQ_SKIP_ROUNDS_THRESH;
+ 	struct sfq_sched_data *q = qdisc_priv(sch);
 +	unsigned int refills = 0;
- 	struct drr_class *cl;
++	struct sfq_slot *slot;
  	struct sk_buff *skb;
- 	unsigned int len;
-@@ -402,6 +459,16 @@ static struct sk_buff *drr_dequeue(struct Qdisc *sch)
- 			return skb;
- 		}
+ 	sfq_index a, next_a;
+-	struct sfq_slot *slot;
  
+ 	/* No active slots */
+ 	if (q->tail == NULL)
+@@ -491,6 +548,15 @@ sfq_dequeue(struct Qdisc *sch)
+ 	a = q->tail->next;
+ 	slot = &q->slots[a];
+ 	if (slot->allot <= 0) {
 +		if (unlikely(++refills >= next_skip)) {
 +			unsigned int scanned;
-+			bool skipped = drr_skip_rounds(q, &scanned);
++			bool skipped = sfq_skip_rounds(q, &scanned);
 +
 +			/* Bound the cost of scans to the number of refills. */
 +			next_skip = refills + scanned;
 +			if (skipped)
-+				continue;
++				goto next_slot;
 +		}
-+
- 		WRITE_ONCE(cl->deficit, cl->deficit + READ_ONCE(cl->quantum));
- 		list_move_tail(&cl->alist, &q->active);
- 	}
+ 		q->tail = slot;
+ 		WRITE_ONCE(slot->allot, slot->allot + q->quantum);
+ 		goto next_slot;
 -- 
 2.43.0
 
