@@ -1,104 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236491;
-	b=lIXAqwoFk00bveId7Yu02LRhpbtCQpAVU8Pfu8xNBMyZ8C8ldBYZC/ThlgVTz0nI+2EU
-	 WdeY6oceNPh8jlX1alRWvc+KAzm1XY7IkDGVz5BLQ6m2Va+6gpcQVnPLuGV/TzkHLT7DJ
-	 lIS3Phze3OaEuXV7HL090Pd/iix4141BMUBC3bRzb+U/04zYmqxVyME6YhsNOynPgU74n
-	 KUmsVuyOAr112H7Y/t1TQUAabgIEOx8HA4hR/oBj5imEjiuYdpH/MTn21B6TSSQvEaeuo
-	 jrFSERIwOV/Ua9O9Ipij7WMG1c1GnVHWc+iOBLqCPortSPUZeSjCgk8cIKOW3b7xkpg==
+	t=1797236571;
+	b=cUZN2A3kyDYBO1W56UYBA8NOd7/C7ELqdknaDcTsL6h6fPNV/0E7fznBWQq1RlhAW9wy
+	 +RNAf5iQIWIFWI+ZihYaYm2KTFp7ncCMd/BQLz9VP9N9pt0mp5Ml1Tw46wucdiVeN50JQ
+	 qGBV8Gz4xtMnmlSLEeAi8SNr0S818w1O3Ves8nRjz8gXva7C1tLw9tpcgSO6TZA5Z8WaB
+	 LeT+AqY5RsiI91hFMqFdsgB8tMKEbt2JSIuoEbVz6BdTONPQ/5lnxsmPiZUMCgiijmHww
+	 NPc225p2agHBzg9fi1KdUqKpeBW3xrX83j1hA38Gk42ogyXOn2JdU4ZBGXjB/yCngNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236491;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j71uP0PI1Wcu8uqaR9oDxwOy8SqVnTBBj9la0Pc/vOE=;
-	b=lQ7P3fG25FUEP0bLdEdp/GS3ECoL3SrLcaVEZi59RcNzSMxsahbfdN/OhWAxxgj6TlUx
-	 Cr4lPJVxDhmHarULSbcsPsiQEKxU/R/Eh/EDXMscF6FmAbSDimOaP9V9mVg1GqU+qoi7t
-	 sn4uGUqdgz5JML2NSmMiKZo3E5rJZtxC4n/md5f8jDHPxd3nHsc/Ku7ab8b+zHzRQD0VY
-	 owd0gmfejb+qxU7eCzNsDxS3E8DibUlfLDVJFqDuOvDxerVrCn/EQ5mJg86Dvgg1kSGmX
-	 XgPrwKpIrKRHdLx1/nxh0t64nFlpaB6hSBXRcpVF5bhJEXqqtA4QBU+qo5X4m87gOEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236571;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
+	b=uCycC74skao9bHkSmgVCDsKzt8HGprG2PYBjK/V08QqBkvhjwuqb+/NF5ehlA2kBQvE+
+	 jAB0sNvmYNxO/kN66Gb0bhLMpo0btUodroXbhkK539nxOb6WUpPah8LppvCyDeo5pQu/Y
+	 aiOkDmrszvaB+ettqumIrhzW73Xk/OLjL9ks7oEfQ1LH9QUNTfdKlTO5nwkb1Edw2aWa5
+	 TL2GtqutwfAjqq2UQvcEustMAOHlZgcLTkkECWlEQhFu0+4GyolHnU55ahUXf+VkS9gAw
+	 y2Vebjg+xiEVaPbSQXLKjyCkPDNgrrzLzemT1BmS4KvBoMqxl+ylTPcf9M7ZrT5pfKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p3CqOkz/";
-	arc=none smtp.remote-ip=74.125.229.136
-Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59EB606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 08:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59EB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2851660A2612;
+	Mon, 14 Dec 2026 08:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3CqOkz/
-Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so1320409c88.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 00:21:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797236490; x=1797841290; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j71uP0PI1Wcu8uqaR9oDxwOy8SqVnTBBj9la0Pc/vOE=;
-        b=p3CqOkz/AOPeqHn97DVbcafrGyJPAJcm5ObBiwfEBc0+axsBWe+Fboh9oykwNNXkha
-         L6w3CK/KnafTv1V9+Bw+GqTf/lhzQ4OEOrYfIE4wCL/phqO19Xghxu3jOQoGAVhI6Vmm
-         3+BmSQqNoa/rzQxVRUjxBSCkHD1yEtUsIqsPWyyLcWpDhJNsWLg9NGVxqLATl4ow8Ivr
-         8osa/+FxV+NEjYbxbviExKzdjPRJv1KGp8lfe98RfnyZs7slXXKSwwCEpBvYYWv85b3u
-         tFiSlZfN44szLR7kENATMlhm0+LeIuDtZwY9EPP3jlX77zkjI9DqghszzeEvVqRpbhdY
-         lPyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236490; x=1797841290;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j71uP0PI1Wcu8uqaR9oDxwOy8SqVnTBBj9la0Pc/vOE=;
-        b=zaQeOaKMIBnep2xb1uaTZv3cpDNt1MstAuSeUjy6SzMkDhkROqluR3anuJF0WMDu26
-         a68AFtrZKT7BRR4dQ1VF9h4/lKkOCHp6sTftwgCMWIDOgBmVdQqigtM7zEWLYbRD3sQq
-         QSnUBuQhECTlIoSies2zEY781nrK4NKIrhEMKDg9wjFKL0T79cw8WPKjb8OdCvFWxXYf
-         ttss5Fd0r1bz/2yvKYr3YOgW5wyREydXmV7XHBK5kb9Saajf5SgaVfk3k0MVI1HWlTXL
-         +DotOxhvY8HFqwprgPY1LjBI9dRTWO1vbEsZwh1ALHfv3LkHIOlysXScsRD6T3zdfZh8
-         sn9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFsGWyjRkuAFVjBct7oSfD22bma2OuBIGjEhcAMBkD/pFPEk1veL+1dt7wgqZb27cV6k0kKkfA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vCsHtp1yMKOrMwIFQiKiOYEvTe/fOhlxkw9OyPit14jfS/r0z
-	Pz7ui6lWrUUG6c9esQyDKkjLeLOl/cHugHTtWfc94w6FFEnC+KdlHO0a
-X-Gm-Gg: AZFdTZfT7jP5QFRHT7yEfpEFuYgmc8O4Sa6ULBg3T0BPuwW2EMaGD4tsGVEMyUGhapU
-	PzNX6PDM0DHSoDB2q/y0HkoJj80ypSz8eSjNs5pmaEr9TfltfyI9npqJymylYdggBbPuIKgqDhR
-	emGzYrBX5OLZkfjS2+4JaBZ7rnGj1P//Qh+Ps2GgzMOZHrpcRffS10+q3mwT6rWA/CgUYnfjZZJ
-	+s/kZcg6cy0a0wpH8xpczpS9ZiBxXXXPUdAhruHaVQHxWpIFDgJTl+AEbzpPWO2HBJ5DUv46H8g
-	HZQ/tE/SozTbfOMIR8OXjOeLa5Bdereg5MXzimxVU3nJpL/jt9HIvCFMuXC4S/1kQ9e5fspix1L
-	bcog8VHKbb8UQ2S+3TiO60QHEI0FAohYHDvk73Ymni/B5BtaMOpTHLB9wGJ9guqOj9RnZSWAhtl
-	Q+N/ILFbZh9IoSWlPvTY2fBT5f8jf8DFEmmexBei+WNTtjNWOd50gUXvFYI4jers+G4QMjwUtls
-	8V4UCC+P5Ykm25Zt/saAzddG0DUEjB/vO5lb1mf9IYF/tLw4FqmgfzkYqXckLYLehNr4JkX8jW4
-	wWUqeNgO9ZrOTw4ISORFwTy2bWabxCdJvvmuIT/ASw==
-X-Received: by 2002:a05:701b:4586:10b0:1b6:137f:e2d3 with SMTP id a92af1059eb24-1b6252f7d13mr4008762c88.41.1797236488354;
-        Mon, 14 Dec 2026 00:21:28 -0800 (PST)
-Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622149410sm20385037c88.10.2026.12.14.00.21.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:21:27 -0800 (PST)
-From: Yingjie Wang <flashhhhha@gmail.com>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] SUNRPC: fix out-of-bounds write in rpc_sysfs_xprt_dstaddr_show()
-Date: Mon, 14 Dec 2026 16:21:21 +0800
-Message-ID: <20261214082121.2819813-1-flashhhhha@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B59B1F01571;
+	Mon, 14 Dec 2026 08:22:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797236571;
+	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i9+pRMgzU5MuChuTafMP7xoFWuADiFlRopIOCZP5nn4D6toIX282VuxFWAabJtIa5
+	 uSTft24xRRyiCWOvIkuGnWhEnABydXLZod3KBbv38ywcAXodSwKnMJ1mkniFE3rhqO
+	 wsn/lT/Kv7GDPXRXlWlf1cdD45W/m483MxNBu+t2AuU2FJB56p1jxeId1TcIar3Fk8
+	 Hxn554a+fNojyLjKV3WCpEB0gNWmx6qoyOsg1UVR4uZmDkshoFzWAGsiVLsz2kGAbc
+	 LRSPqUbpT0TECcetx7pzZqdSMgAAUKJ+BNnjbddrMXBWC/kbPPhr4EJzpzy1sygk7B
+	 ciI3xpcQ+tYHg==
+Subject: Re: [PATCH ipsec] xfrm: iptfs: fix KASAN slab-out-of-bounds write of
+ the mac header
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, netdev@vger.kernel.org, ipsec@lists.linux.dev,
+ horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
+ chopps@labn.net
+Date: Mon, 14 Dec 2026 08:22:49 +0000
+Message-ID: <179723656975.3136.12052041456083879025@kernel.org>
+In-Reply-To: <20261210075114.2258219-1-piyus@iiitd.ac.in>
+References: <20261210075114.2258219-1-piyus@iiitd.ac.in>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,89 +65,141 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-rpc_sysfs_xprt_dstaddr_store() keeps whatever is written to the dstaddr
-file of a transport as its display address. It only stops at the first
-newline, so up to PAGE_SIZE bytes are kept, whether or not rpc_pton()
-can parse them. rpc_sysfs_xprt_dstaddr_show() then prints the string
-with sprintf() into the PAGE_SIZE sysfs buffer. After a write of 4096
-bytes, a read of the file writes the string, a newline and the
-terminating NUL, two bytes past the end of the buffer:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  BUG: KASAN: slab-out-of-bounds in vsnprintf+0x74e/0x12a0
-  Write of size 1 at addr ffff88810b50d000 by task dstaddr_test-st/303
-  Call Trace:
-   ...
-   sprintf+0xcc/0x100
-   rpc_sysfs_xprt_dstaddr_show+0x7a/0xe0
-   kobj_attr_show+0x50/0x80
-   sysfs_kf_seq_show+0x217/0x3f0
-   seq_read_iter+0x508/0x12d0
-   kernfs_fop_read_iter+0x407/0x570
-   vfs_read+0x8dc/0xd00
-   ...
-  The buggy address belongs to the object at ffff88810b50c000
-   which belongs to the cache kmalloc-cg-4k of size 4096
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-Use sysfs_emit(), which does not write past the end of the page.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The string is also read without rcu_read_lock(), although the store
-side replaces it with rcu_assign_pointer() and frees the old one with
-call_rcu(). Read it under the RCU read lock, which rpc_peeraddr2str()
-also requires from its callers, so that a concurrent write cannot free
-it while it is printed. Load the pointer with rcu_dereference_raw(),
-as the store side does, since address_strings[] is not marked __rcu.
+- [Medium] The commit message describes a bug that the target tree has
+  already fixed, and the code it adds can never run.
 
-Fixes: 587bc7255d26 ("sunrpc: add dst_attr attributes to the sysfs xprt directory")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
----
-Tested on mainline 09a36f3815fa in a QEMU x86_64 guest with KASAN,
-lockdep and PROVE_RCU, with an NFSv4 mount left pending against a TCP
-listener that never answers, so that its transport stays in sysfs:
-- Before: writing 4096 bytes to dstaddr and reading it back gives the
-  KASAN report above and the "OOB write or bad count" warning from
-  sysfs_kf_seq_show().
-- After: the read returns the first 4095 bytes and nothing is reported.
-  Writing and reading back "127.0.0.1" works as before.
-- 20 seconds of concurrent writes (a valid address and a 4000 byte
-  string, alternately) and reads: no report. I did not reproduce the
-  use-after-free on the unpatched kernel; that part comes from reading
-  the code.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it sits on the
+  exact lines the patch changes.
 
-Limiting what the store side accepts would also avoid the overflow, but
-would change which writes succeed. This patch leaves the store side
-unchanged.
+--
 
- net/sunrpc/sysfs.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+xfrm: iptfs: fix KASAN slab-out-of-bounds write of the mac header
 
-diff --git a/net/sunrpc/sysfs.c b/net/sunrpc/sysfs.c
-index e638b92b7ad1..36cfcc8ad72f 100644
---- a/net/sunrpc/sysfs.c
-+++ b/net/sunrpc/sysfs.c
-@@ -147,13 +147,17 @@ static ssize_t rpc_sysfs_xprt_dstaddr_show(struct kobject *kobj,
- 					   char *buf)
- {
- 	struct rpc_xprt *xprt = rpc_sysfs_xprt_kobj_get_xprt(kobj);
-+	const char *addr;
- 	ssize_t ret;
- 
- 	if (!xprt) {
- 		ret = sprintf(buf, "<closed>\n");
- 		goto out;
- 	}
--	ret = sprintf(buf, "%s\n", xprt->address_strings[RPC_DISPLAY_ADDR]);
-+	rcu_read_lock();
-+	addr = rcu_dereference_raw(xprt->address_strings[RPC_DISPLAY_ADDR]);
-+	ret = sysfs_emit(buf, "%s\n", addr);
-+	rcu_read_unlock();
- 	xprt_put(xprt);
- out:
- 	return ret;
+This patch adds a skb_cow_head() call in __input_process_payload() before
+the outer mac header is copied in front of a newly allocated inner skb.
+If skb_cow_head() fails, the inner packet is dropped and
+LINUX_MIB_XFRMINBUFFERERROR is incremented. The goal is to stop the
+mac_header offset from wrapping when mac_len exceeds the skb headroom.
 
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 9c24849787396..b8cd47cefed2b 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
+> @@ -1162,6 +1162,13 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
+>  			skb->protocol = protocol;
+>  			if (old_mac) {
+>  				/* rebuild the mac header */
+> +				if (skb_cow_head(skb, first_skb->mac_len)) {
+> +					XFRM_INC_STATS(net,
+> +						       LINUX_MIB_XFRMINBUFFERERROR);
+> +					kfree_skb(skb);
+> +					data += capturelen;
+> +					continue;
+> +				}
+
+[Severity: Medium]
+Can this skb_cow_head() call ever fail here? The commit message says:
+
+  The new skb comes from iptfs_alloc_skb() with only
+  XFRM_IPTFS_MIN_L2HEADROOM bytes of headroom, 80 on x86-64.  Nothing
+  checks that the mac header fits, and it can be longer.
+
+The tree this applies to already has commit 818dce1fc13f ("xfrm: iptfs:
+reserve room for the outer MAC header in new inner skbs"). That commit has
+the same Fixes: tag and Cc: stable. It makes iptfs_alloc_skb() reserve
+room for the template's mac_len:
+
+net/xfrm/xfrm_iptfs.c:iptfs_alloc_skb() {
+    ...
+	if (!l3resv) {
+		resv = XFRM_IPTFS_MIN_L2HEADROOM;
+		...
+		if (unlikely(tpl->mac_len > resv))
+			resv += ALIGN(tpl->mac_len - resv, L1_CACHE_BYTES);
+    ...
+	skb_reserve(skb, resv);
+}
+
+Both allocators that reach this block use first_skb as the template:
+
+  iptfs_pskb_add_frags(first_skb, ...)
+    iptfs_alloc_skb(tpl, copy_len, false)
+
+  iptfs_pskb_extract_seq(...)
+    iptfs_alloc_skb(st->root_skb, skblen, false)
+
+Here st->root_skb is first_skb. The new skb is freshly allocated and not
+cloned, so skb_headroom(skb) >= first_skb->mac_len and __skb_cow() should
+return 0. If so, the XFRMINBUFFERERROR / kfree_skb() / continue branch
+can never run.
+
+The test base named below the cut line, d70570cf8003, does not appear to
+contain 818dce1fc13f. That would explain why KASAN reproduced there.
+
+Should this patch be dropped as superseded, or reworded as hardening on
+top of 818dce1fc13f? As written, the commit message describes an
+out-of-bounds write that a user in a user namespace can trigger. Together
+with the Cc: stable tag, it suggests the current tree is still affected.
+
+>  				skb_set_mac_header(skb, -first_skb->mac_len);
+>  				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
+>  				eth_hdr(skb)->h_proto = skb->protocol;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but it is on the lines being
+changed. Is this h_proto store safe when first_skb->mac_len is smaller
+than ETH_HLEN?
+
+old_mac only records whether a mac header was set, not how long it is:
+
+	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
+
+ESP can arrive on an L3 device with no link-layer header, such as tun in
+IFF_TUN mode, PPP/PPPoE, ipip/sit/ip6tnl or non-NBMA ipgre. Then the mac
+header is set but mac_len is 0. skb_set_mac_header(skb, 0) points at the
+inner IP header that was just copied in, and the eth_hdr(skb)->h_proto
+store overwrites bytes 12-13 of that header.
+
+For IPv4 this overwrites the first two bytes of saddr. After
+xfrm_input(skb, 0, 0, -2) re-injects the packet, the ip_fast_csum() check
+in ip_rcv_core() fails and the packet is dropped.
+
+For IPv6 it overwrites part of saddr. iptfs_complete_inner_skb() sets
+ip_summed to CHECKSUM_NONE, so the transport checksum either drops the
+packet or it is delivered with a corrupted source address. Any mac_len
+from 1 to 13 gives the same overwrite.
+
+The reuse path earlier in __input_process_payload() already guards the
+same store:
+
+	skb_mac_header_rebuild(skb);
+	if (skb->mac_len)
+		eth_hdr(skb)->h_proto = skb->protocol;
+
+xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() in
+net/xfrm/xfrm_input.c guard it the same way.
+
+This affects every inner packet that takes the new-skb path. That
+includes the second and later packets of each aggregated payload.
+
+Should this block be gated on first_skb->mac_len? Ideally the h_proto
+write would require mac_len >= ETH_HLEN.
+
+>  			}
+>  		}
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210075114.2258219-1-piyus%40iiitd.ac.in
