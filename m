@@ -1,86 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234669;
-	b=snyQ/7ntQgNsVhS8dFZr3xaxQ6h72wMnt+6OjRGQWHXibjBjvBAwZhHbJjAAWyaLahwD
-	 E80sgt0peJNO4PrpZMeeWNFFi9qTz1i1NARZ0/vawdQgwKiF21EBhrBVmlLygj0I6NfA5
-	 8hcX4DUQC81eq/EAtNzQ3DxG8V+jDS4kijnV2/2WI8eZ7FB0pWNxkWYXf8yTolgK0RYfF
-	 Og5iESZ3yYQA/VDQo1KwUvtbce62nFf1t8HNfPaqYgnBgb/Tt3K+NaGUPjbE9XCGE9hzS
-	 ol/5+5TxpXIJYnHFaJhRXtgMNmbqX/YAFmBFG9MpDoQ4XAbxUjnvbAOzzu7pOO3B47g==
+	t=1797234800;
+	b=SWtsLOk0ip3IMECN9h0W71DZYVeNYDZv+cxi0KeiODgapFJBGfHpboCCzps/Yw2+PY0V
+	 5wh10VMsUgzxc18pp7gvXk5ZY0gZKuRQ2dFEXVOl/d72GYlPCpd+Ud2iT+Me6kloiao5x
+	 QahCuOTf53/V2CgK+VRUcuWMKVd1hJ+DLtM9f/QrcCSFEkd1dV8QwdJX+Je+0KxHHTdYO
+	 T561gp11lMpCXDKJEgA+L0IOqzc+bv5i7gT2nMRxXCdnFco8PHsjax9ur1LgC5gukw0ev
+	 yVDhY30MGdSOwqlR/eLPGXEAzHKXD9eBYWOK5usk74GqMcL/S5tOH1DqCAU9Yl47soA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234669;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=f2WWmkSjWbzU5LloSO7+8xkLG357aOtLoUwJuDwDe/A=;
-	b=EHHCdxzIySvVyPMS4DtuSSV//Q1L+h/FaqlbAULfwnd7fypox7oEfywCgZ8Oztz+Qfo0
-	 5itMsHmF4SZuS2H/buIMLcrgLdbXfMe5l74CSjm4OewHKm193pvVoPkRnYxE+uQpPyXBu
-	 8Q4xGbnuJcvzZuy4o1w2UEaWtqgBGONINQVgCDLthF7FGfC7BlIsWQdpI7mHQDKYw0l96
-	 aG1xp0c2OUgXW3iCIYfpWQu9no+EGHuQkOMHybZfqjUbSiAShK4pqFYSaL7JIG3tao18A
-	 xcoIHLSXA00BxOCKEnR41inznlhx59sIlAjJui2c4AF3jaU+2BxuESUOiU/m4PdGfgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234800;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=hpWMQZDrEd6XzpRNwpXBUtf5+VJQoIJnz5f0GX6NkRI=;
+	b=vFVT37BM9WPbLkbFalyDe3SQRRi9hQUi/M8Mccbkfd1l6Bn9zibAsEmlDXk2ODti/TpC
+	 1pukpys6ttEBrqaYhXhqYQ2fcsp3xnlDCXjTCOY2M7lpdzHR+JiSTNVeDtFzcqhrphiDV
+	 otvlFB7JZX06ZaLUfJkLf6rX+2oZ5bXBPtkrz1PPu12SW5wiSev0xQEKcHL1MKo+Ulvfm
+	 CXl1fHwihEw6uIzpKKaQ7bp51x5kMpla9Yt8tPCk+u4bHsuoqhk2TEsv1WvkoryuoptLs
+	 jkgqzipHKzBvhKrXbHIRd/t8b3juL7NRQatvChsTkr/+ErT8yRl170ptYV8nciqQPog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=emuA4YND;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EhjhbEm0;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09C2606A31D;
-	Mon, 14 Dec 2026 07:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09C2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8E8606A329;
+	Mon, 14 Dec 2026 07:53:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8E8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=emuA4YND
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797234669; x=1828770669;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=spPt6GaAj8JiDJuqwGcQEkv/q96CuE4oaRm+G5s41Rk=;
-  b=emuA4YNDyRpEPr5FzwggfvOCY7AqB2GTvdHLlPIs/86H21KB9Fjuz8Uo
-   iRFWd7v/lA2Fu2jYfsn6M6fVlQGJp7Y57JDhqINN2x2St3EIkv0cZqBuf
-   Bo2AdRbgsSIByCEHBCPp3HVY2Lty7danPSbfEO+z4xxjBccA+xLZQtuZx
-   XXjperpULpnYjAUV4mHXToofeA8Xaf1h6s+XCb4YOIC+EoNNd3RoVChS3
-   r8q6S8Q5381b3g5RFYYsWwcAGPwtdmXMiyzuY6A996qN/pjbYqPaXbjvE
-   Y7cw1pnQ9yd7jd5Y0AwqaO7gt806hMfnQmbNEoLayPozlLqNTkZUd2qBL
-   w==;
-X-CSE-ConnectionGUID: XQWRuoEDTReCpFdB23lTkQ==
-X-CSE-MsgGUID: gzEbNttnSM+rKfb5Ac45Sw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="567619"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="567619"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:51:08 -0800
-X-CSE-ConnectionGUID: roNcXb8HSPSZnpHG2dYEdg==
-X-CSE-MsgGUID: RJCWh5hXRweux7CcR7OxaA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16313089"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 13 Dec 2026 23:51:05 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xd0pp-00000000GGB-3uEp;
-	Mon, 14 Dec 2026 07:51:01 +0000
-Date: Mon, 14 Dec 2026 15:50:50 +0800
-From: kernel test robot <lkp@intel.com>
-To: Tristram.Ha@microchip.com, Woojung Huh <woojung.huh@microchip.com>,
-	Dipinder Chhabra <dipinder_chhabra@dell.com>,
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Tristram Ha <tristram.ha@microchip.com>
-Subject: Re: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA
- transport
-Message-ID: <20261214154436.C0HtbFDI-lkp@intel.com>
-References: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EhjhbEm0
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UReu1042519;
+	Mon, 14 Dec 2026 07:53:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=hpWMQZDrEd6XzpRNwpXBUtf5+VJQoIJnz5f0GX6Nk
+	RI=; b=EhjhbEm0pirAnGwrWNkRd9Z7tUFFNghdNtQo/KeoXdAQr665C9z5/0dwh
+	tiyYtxX0rsCfAQsWYUGzV+edzE09YnLRLayPRlfu44B28T+8ByLBfakD0ZtY5Xr1
+	BiVmoxa2lONVacLtpYehk75ogejHsRvZQhIIlOdOboEr2jjQvQL06/XNaJxDQl3z
+	eI1sdp7+O61wcCvniCWYzUeir8NTXDZk/VB7xMVqs2Bb/744mV5yZKWQGkPI3k0Q
+	O9ixiORA7ScmNfjXc6n6GUuORb5KGQ4lttnrF8lVS+GvnS61ZRTSgFmjmRp813Qn
+	bHRHAcBHrE06cJOgXGDhw8Ic1Sd9A==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpcjyr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 07:53:15 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YGva569211;
+	Mon, 14 Dec 2026 07:53:14 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ybsdh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 07:53:14 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE7rBTk3343196
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 07:53:11 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7B03E58051;
+	Mon, 14 Dec 2026 07:53:11 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E0CC25805C;
+	Mon, 14 Dec 2026 07:53:04 +0000 (GMT)
+Received: from dhcp-9-123-8-4.bl1-in.ibm.com (unknown [9.123.8.4])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 07:53:04 +0000 (GMT)
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+To: "D. Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
+        Karsten Graul <kgraul@linux.ibm.com>, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
+        hidayath@linux.ibm.com, pasic@linux.ibm.com,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>, stable@vger.kernel.org
+Subject: [PATCH net v2] net/smc: kill the SMC-D receive tasklet when terminating a link group
+Date: Mon, 14 Dec 2026 13:23:04 +0530
+Message-ID: <20261214075303.39352-2-mjambigi@linux.ibm.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,119 +99,166 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211024928.12686-5-Tristram.Ha@microchip.com>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: HpwDXRp3DS46DIFTsRexR_Pk2TAu83aP
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b1fa06b cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=4EU2zI419xdqVbnCCxwA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyOSBTYWx0ZWRfX40+Cvq4IIKDg
+ TgWSEOH6KM/wJGoH8bd+19fNre6TQr/mEydPZkE2VoxknWqLj8JCJBK4b5hX8s8PtEzs4R6jm2g
+ K+EIsAZDO6neOKemS0eQELGxt4IyWo0=
+X-Proofpoint-ORIG-GUID: 0LmoSITbG4RsEAXEtpnUkaUhrtR4ZqN4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyOSBTYWx0ZWRfX37lmkSlulFWl
+ nUxer/VzUGR/PAdkTwdMW80FRnb0eNKjQjc3x5MN1B7jEnIlmEsqanL7j+UGvCg+JkLN+eCA8J+
+ 4GEuKQOroLYl+/bbu5zALAk8NCIg1LlbFHXKRCtrNOsI6EwWhvdZevidt8z43eD+m9uFAHBhi/V
+ C0aykBTXJtVU6LbPvtiNw7O2zHg3SZuXHkeF1t7PNp370HSkFYARusElAKO9rbXjdM44w3sTj0g
+ VL4oVdWkQaK3raFKAwXxoX8RXABdcibAk6ggd2vQGdiyy127DRy6mOdwpxlnFE/iAYTLolVpn1X
+ cBspW4Z1d6IIpZltVL5ZsgB2zdaFiRkCzCOi1S0lStP8k0LhnH1GJzCtVPoluCVGrS1pe+btl1e
+ Y+3AbEUoT13fGIeO7HgNkt88g017OqvYxmlIiq2azZAi9CQ+s2dIFvYdsQVn0X0it7pla0Q2h+Z
+ 5FIti6paKN8TvsAaFzw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140029
 
-Hi,
+smc_conn_kill() waits for the SMC-D receive tasklet with
+tasklet_unlock_wait() when a link group is terminated immediately, for
+example when an ISM device is removed. That only waits for a running
+tasklet and leaves a scheduled one pending. The connection is then
+unregistered, which clears alert_token_local, so the later
+smc_conn_free() on socket release skips tasklet_kill(). If the pending
+tasklet runs after the socket has been released, it reads conn->killed
+from freed memory.
 
-kernel test robot noticed the following build warnings:
+Use tasklet_kill() for the immediate termination as well. It runs in
+process context under the socket lock, and a tasklet that has not
+started yet returns immediately because conn->killed is already set. The
+soft flag selected only between the two tasklet calls, so drop it.
 
-[auto build test WARNING on net-next/main]
+Found by manual code inspection, not from a reported crash. The race was
+not reproduced at runtime and no selftest covers it.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Tristram-Ha-microchip-com/dt-bindings-net-dsa-add-Microchip-KSZ-IBA-transport/20261210-184918
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261211024928.12686-5-Tristram.Ha%40microchip.com
-patch subject: [PATCH net-next 04/11] net: dsa: microchip: add KSZ9897 IBA transport
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261214/20261214154436.C0HtbFDI-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214154436.C0HtbFDI-lkp@intel.com/reproduce)
+Fixes: 5421ec281df9 ("net/smc: abnormal termination of SMCD link groups")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+---
+Changes in v2:
+- Point Fixes: at 5421ec281df9, which introduced the
+  tasklet_unlock_wait() path, instead of 61f434b0280e.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214154436.C0HtbFDI-lkp@intel.com/
+ net/smc/smc_core.c | 28 +++++++++++-----------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-All warnings (new ones prefixed by >>):
-
->> drivers/net/dsa/microchip/ksz_iba.c:201:5: warning: no previous prototype for 'ksz_iba_encode' [-Wmissing-prototypes]
-     201 | u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-         |     ^~~~~~~~~~~~~~
->> drivers/net/dsa/microchip/ksz_iba.c:218:5: warning: no previous prototype for 'ksz_iba_decode' [-Wmissing-prototypes]
-     218 | u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-         |     ^~~~~~~~~~~~~~
->> drivers/net/dsa/microchip/ksz_iba.c:234:5: warning: no previous prototype for 'ksz_iba_command' [-Wmissing-prototypes]
-     234 | u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-         |     ^~~~~~~~~~~~~~~
->> drivers/net/dsa/microchip/ksz_iba.c:242:14: warning: no previous prototype for 'ksz_iba_attempts' [-Wmissing-prototypes]
-     242 | unsigned int ksz_iba_attempts(unsigned int operation)
-         |              ^~~~~~~~~~~~~~~~
->> drivers/net/dsa/microchip/ksz_iba.c:249:5: warning: no previous prototype for 'ksz_iba_validate_control' [-Wmissing-prototypes]
-     249 | int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-         |     ^~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/dsa/microchip/ksz_iba.c:442:6: warning: no previous prototype for 'ksz_iba_response_matches' [-Wmissing-prototypes]
-     442 | bool ksz_iba_response_matches(const u8 *frame, size_t frame_len,
-         |      ^~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/net/dsa/microchip/ksz_iba.c:752:6: warning: no previous prototype for 'ksz_iba_supplier_unbinding' [-Wmissing-prototypes]
-     752 | bool ksz_iba_supplier_unbinding(enum dl_dev_state state)
-         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/ksz_iba_encode +201 drivers/net/dsa/microchip/ksz_iba.c
-
-   199	
-   200	VISIBLE_IF_KUNIT
- > 201	u32 ksz_iba_encode(unsigned int width, u32 reg, u32 value)
-   202	{
-   203		switch (width) {
-   204		case 8:
-   205			return (value & 0xff) << ((3 - (reg & 3)) * 8);
-   206		case 16:
-   207			value &= 0xffff;
-   208			if (!(reg & 2))
-   209				value <<= (reg & 1) ? 8 : 16;
-   210			return value;
-   211		default:
-   212			return value;
-   213		}
-   214	}
-   215	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_encode);
-   216	
-   217	VISIBLE_IF_KUNIT
- > 218	u32 ksz_iba_decode(unsigned int width, u32 reg, u32 value)
-   219	{
-   220		switch (width) {
-   221		case 8:
-   222			return (value >> ((3 - (reg & 3)) * 8)) & 0xff;
-   223		case 16:
-   224			if (!(reg & 2))
-   225				value >>= (reg & 1) ? 8 : 16;
-   226			return value & 0xffff;
-   227		default:
-   228			return value;
-   229		}
-   230	}
-   231	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_decode);
-   232	
-   233	VISIBLE_IF_KUNIT
- > 234	u32 ksz_iba_command(unsigned int operation, unsigned int width, u32 reg)
-   235	{
-   236		return (operation << KSZ_IBA_CMD_SHIFT) |
-   237		       ksz_iba_size(width, reg) | (reg & KSZ_IBA_ADDR_MASK);
-   238	}
-   239	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_command);
-   240	
-   241	VISIBLE_IF_KUNIT
- > 242	unsigned int ksz_iba_attempts(unsigned int operation)
-   243	{
-   244		return operation == KSZ_IBA_CMD_READ ? KSZ_IBA_RETRIES : 1;
-   245	}
-   246	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_attempts);
-   247	
-   248	VISIBLE_IF_KUNIT
- > 249	int ksz_iba_validate_control(u32 control, unsigned int cpu_port)
-   250	{
-   251		if (!(control & SW_IBA_ENABLE))
-   252			return -ENODEV;
-   253	
-   254		if (((control >> SW_IBA_PORT_S) & SW_IBA_PORT_M) != cpu_port)
-   255			return -EINVAL;
-   256	
-   257		return 0;
-   258	}
-   259	EXPORT_SYMBOL_IF_KUNIT(ksz_iba_validate_control);
-   260	
-
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index a3164201c..9d880c53c 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -51,7 +51,7 @@ static DECLARE_WAIT_QUEUE_HEAD(lgrs_deleted);
+ 
+ static void smc_buf_free(struct smc_link_group *lgr, bool is_rmb,
+ 			 struct smc_buf_desc *buf_desc);
+-static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft);
++static void __smc_lgr_terminate(struct smc_link_group *lgr);
+ 
+ static void smc_link_down_work(struct work_struct *work);
+ 
+@@ -712,7 +712,7 @@ void smc_lgr_cleanup_early(struct smc_link_group *lgr)
+ {
+ 	if (!smc_lgr_claim(lgr))
+ 		return;	/* another context owns the termination */
+-	__smc_lgr_terminate(lgr, true);
++	__smc_lgr_terminate(lgr);
+ }
+ 
+ static void smcr_lgr_link_deactivate_all(struct smc_link_group *lgr)
+@@ -772,7 +772,7 @@ static void smc_lgr_terminate_work(struct work_struct *work)
+ 	struct smc_link_group *lgr = container_of(work, struct smc_link_group,
+ 						  terminate_work);
+ 
+-	__smc_lgr_terminate(lgr, true);
++	__smc_lgr_terminate(lgr);
+ }
+ 
+ /* return next unique link id for the lgr */
+@@ -1537,7 +1537,7 @@ static void smc_sk_wake_ups(struct smc_sock *smc)
+ }
+ 
+ /* kill a connection */
+-static void smc_conn_kill(struct smc_connection *conn, bool soft)
++static void smc_conn_kill(struct smc_connection *conn)
+ {
+ 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+ 
+@@ -1559,10 +1559,7 @@ static void smc_conn_kill(struct smc_connection *conn, bool soft)
+ 	smc_sk_wake_ups(smc);
+ 	if (conn->lgr->is_smcd) {
+ 		smc_ism_unset_conn(conn);
+-		if (soft)
+-			tasklet_kill(&conn->rx_tsklet);
+-		else
+-			tasklet_unlock_wait(&conn->rx_tsklet);
++		tasklet_kill(&conn->rx_tsklet);
+ 		if (smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
+ 			smc->sk.sk_prot->unhash(&smc->sk);
+ 			smcd_buf_detach(conn);
+@@ -1588,11 +1585,8 @@ static void smc_lgr_cleanup(struct smc_link_group *lgr)
+ 	}
+ }
+ 
+-/* terminate link group
+- * @soft: true if link group shutdown can take its time
+- *	  false if immediate link group shutdown is required
+- */
+-static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
++/* terminate link group */
++static void __smc_lgr_terminate(struct smc_link_group *lgr)
+ {
+ 	struct smc_connection *conn;
+ 	struct smc_sock *smc;
+@@ -1625,7 +1619,7 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
+ 		 * link group by a retried handshake in the meantime.
+ 		 */
+ 		if (conn->lgr == lgr)
+-			smc_conn_kill(conn, soft);
++			smc_conn_kill(conn);
+ 		release_sock(&smc->sk);
+ 		sock_put(&smc->sk); /* sock_hold above */
+ 		read_lock_bh(&lgr->conns_lock);
+@@ -1688,7 +1682,7 @@ void smc_smcd_terminate_all(struct smcd_dev *smcd)
+ 
+ 	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
+ 		list_del_init(&lgr->list);
+-		__smc_lgr_terminate(lgr, false);
++		__smc_lgr_terminate(lgr);
+ 	}
+ 
+ 	if (atomic_read(&smcd->lgr_cnt))
+@@ -1723,7 +1717,7 @@ void smc_smcr_terminate_all(struct smc_ib_device *smcibdev)
+ 	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
+ 		list_del_init(&lgr->list);
+ 		smc_llc_set_termination_rsn(lgr, SMC_LLC_DEL_OP_INIT_TERM);
+-		__smc_lgr_terminate(lgr, false);
++		__smc_lgr_terminate(lgr);
+ 	}
+ 
+ 	if (smcibdev) {
+@@ -1788,7 +1782,7 @@ static void smc_conn_abort_work(struct work_struct *work)
+ 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+ 
+ 	lock_sock(&smc->sk);
+-	smc_conn_kill(conn, true);
++	smc_conn_kill(conn);
+ 	release_sock(&smc->sk);
+ 	sock_put(&smc->sk); /* sock_hold done by schedulers of abort_work */
+ }
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.50.1 (Apple Git-155)
+
