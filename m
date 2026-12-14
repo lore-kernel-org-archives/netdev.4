@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797224933;
-	b=a22CK/uO6B0JmRjqK6NQmeadr4P8bSa46jtBER8bMFQCRk3P/8bgkyp7UdtHswstRtTC
-	 5RAF+1fVFs6mrwpgD6j1DXVB/y3lAx6zuxvyOERFf6y/B5/gfl08pJGvoodLg5bd1UKjX
-	 xvQ54ebG5yoj2PPyV/RIBOA0hYKipfM9yM2rkJJ8GTazaYDI62Rt5Yl0VTEv1rILC+lo2
-	 mPsMcXcmN7tEphH8XdtktN3thLgcYl5X/tpTAzguqhCbnZmj85g98zeKLVDClktIfdebu
-	 I4yP8QW/SQiFMJ1JUTIJTQaEjti+V3lxuulCWHflXfr+gMn++Q6E1y7IIG9hfUgt0RQ==
+	t=1797225588;
+	b=11NPEKU0/vgvJ1LE4YtzAtGvIMvVZ64m5kVN6AbbILa1hV8EhgKWSK4r8k7bi64pVWj3
+	 /ot+Nrtc328vGITEpjAVLbY6h+zviwNBukIqCCRaIktakM3utgKqCbxc9skS1HOTopIQe
+	 5Wgv9bwiWniI6nm9S4rW4befB3qMfjOn5/12bnReg0+yve9CmXA7ZPN9XyS8RNW+NgaDU
+	 BAXaIkz4jxlBmH51jGbyjkVYAYEOs7CatMgJBRKlw+HiZH6NyhE3aGl6n8vmvmOWhFu3/
+	 R5aSc4eKVVon11jr6BdaCHQpfm4SRUnkW7abLLMgHkn3oIdI006Cd99/sR1oQgvqm/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797224933;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=n6sSD8CIcyCAK2uJW2mGh84Y3IQiN7XdBtgFFsT93/g=;
-	b=SsfRSwxWcFc4J0XWknTmjA9ef0NXbbocMps6SenyDRQdiRgvA/6nMhY2Rk0iawzG/A7W
-	 vz0+aLVxOT5BJyp3paXwul176fwoTXlJFtmRtYiWcnMloezrNHaZ673FRM3xjp03RRGm7
-	 np12PSJkKg4Jy/5LA1o+KY7+jUSs6AoeCdALTqZFJrI8+vSTWtex9F7u6VU/tSgKVdaeL
-	 /1P4eujxZlyFtg6igpW5pDSVvMzvsfCiEcdBn2uoFnV//C1wx/mcmSPWWXVodXYXi0KeG
-	 9Tsz4pXLN1pwFUmeVxmZ4Dvt24bvOeGMarebV9NwvLP7krQPgHH7dzfUIFZY8sHWqDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225588;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=Zg2w9bhscY9FRm0e2GiP66mhiVBBpprSGpd7Jn4tlSw=;
+	b=b1I/y6oZrkVwdiXwxRL9xnePS4hxCsHWeoLvTUUjGidxmSal36WXdfQbJfZDCBVCG0TY
+	 wRi5pEE8PPfjp/SuDEgAf2o1/nRkZJrYr2L4I2/bynqgFZGUXpFP9zTaeXjkFX/qXmUjy
+	 sMGhfsU67RNRJjlyN5CI9Mop1wB7JuK3tL53rNfJuk1Hh7MK6XHUliqWTNzdni9x7qXFw
+	 xXkW/KJQc/VWZqtO/1ef+nPRHrBkaih1rtC2cwnbQtcXA/kXQZMVuoSiK2DI0m3Ve/5n4
+	 yDZbrlEZkSUPkCW19MV96IdDNkP8UpKc1va1gTN5n0qEXHCYfR/XCFd3CpF2Jvh/eYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YqPM0Z3S;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91610606A31D;
-	Mon, 14 Dec 2026 05:08:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91610606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b="VND/6OmO";
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D136E606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D136E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YqPM0Z3S
-Received: from [10.18.164.42] (unknown [167.220.238.10])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 7A49920B7167;
-	Sun, 13 Dec 2026 21:08:42 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7A49920B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797224926;
-	bh=n6sSD8CIcyCAK2uJW2mGh84Y3IQiN7XdBtgFFsT93/g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=YqPM0Z3SkTeP26KLV8s+x3bDfqGaQxl9OWrTbKbmXrg1sR3e4jtVhkDvFihYB7Cp9
-	 qB1miuemDltP2OdC4bUBZKkopgZfyhBBIN00vxXXsN/zKrsbQqL4jIm7RhvphRcPF8
-	 9w1xKuDN7BDusU5ujL/HcaK4gAnDojny4vhm2bto=
-Message-ID: <26221908-4d06-4e01-8e9e-0d2d7b0e14fc@linux.microsoft.com>
-Date: Mon, 14 Dec 2026 10:38:45 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=VND/6OmO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1797225585;
+	bh=Zg2w9bhscY9FRm0e2GiP66mhiVBBpprSGpd7Jn4tlSw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VND/6OmOVvWwuAGD23qPnpgXYzLCNE+j5+wrkBfFiSQCHF9lYEl6WO2WWAKpUxpgs
+	 S/dmAu9Dsiqd8esYJm1SjIs8xJcUhQpXUIwvMDWKq4MyMZ0yPbTkZJqySv1GaSVYXt
+	 4anEyJJqETSCA+cPwQNgJ231Ql/sPLvVe2bHaXv7WOmuMvS2a5IW3Vip4/C9hnFWPa
+	 Qds+0HT/zT0q5W401wQPWZKLF5LuDIfrMrOIFha2KJd8ewmIVKQZhEZ0S7v+3NkLil
+	 yAtrQrIS63wKsp82lqEir3wIb7ZoRn89ZlafYAU/W+ZBGZQVYQBwAhwpnhAr4HhG7K
+	 YkyZx6k+7E/6A==
+Received: from [192.168.72.161] (210-10-213-150.per.static-ipl.aapt.com.au [210.10.213.150])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 86B1461A53;
+	Mon, 14 Dec 2026 13:19:44 +0800 (AWST)
+Message-ID: <fe77c4fd19e0236a0d7bb50dfb2791967162e0e1.camel@codeconstruct.com.au>
+Subject: Re: [PATCH net 2/2] net: mctp: test: fix gateway output test
+ teardown
+From: Jeremy Kerr <jk@codeconstruct.com.au>
+To: felixmarti@microsoft.com, Matt Johnston <matt@codeconstruct.com.au>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	netdev@vger.kernel.org
+Date: Mon, 14 Dec 2026 13:19:44 +0800
+In-Reply-To: <20261213-net-mctp-test-fixes-v1-2-7e1c1cc87e23@microsoft.com>
+References: <20261213-net-mctp-test-fixes-v1-0-7e1c1cc87e23@microsoft.com>
+	 <20261213-net-mctp-test-fixes-v1-2-7e1c1cc87e23@microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,206 +72,190 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-To: netdev-bot+sashiko@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-References: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
- <179707553484.3148.12194289387799578494@kernel.org>
-Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <179707553484.3148.12194289387799578494@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 12-12-2026 17:08, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch marks 'not restored' by writing zeros into the live
->    RSS caches: ndev_ctx->rx_table and rndis_device->rss_key.
-> 
-> Pre-existing issues:
-> - [Medium] In rndis_set_subchannel() (drivers/net/hyperv/rndis_filter.c),
->    the new rebuild of the table for the granted channel count happens…
-> 
-> --
-> 
-> net: hv_netvsc: Preserve RSS indirection table across device recreation
-> 
-> This patch saves the user-configured RSS indirection table before the
-> RNDIS device is torn down. After subchannel negotiation it restores the
-> table if the table is still valid, and uses defaults otherwise. It also
-> carries the cached RSS key across recreation and clears the table and key
-> caches when RSS restoration fails.
-> 
-> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
-> 
->> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
->> index 1d43c73fd73f1..d2a1a38bd7441 100644
->> --- a/drivers/net/hyperv/netvsc_drv.c
->> +++ b/drivers/net/hyperv/netvsc_drv.c
-> 
-> [ ... ]
-> 
->> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->>   		if (ret) {
->>   			nvdev->max_chn = 1;
->>   			nvdev->num_chn = 1;
->> +		} else {
->> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
->> +		}
->> +
->> +		if (ret) {
->> +			netdev_err(ndev,
->> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
->> +				   ret);
->> +			/* Do not report the saved parameters as restored. */
->> +			memset(ndev_ctx->rx_table, 0,
->> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
->> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
->> +			rss_failed = true;
->>   		}
->>   	}
-> 
-> [Severity: Medium]
-> Can these zeroed caches later be programmed into the host?
-> 
-> Suppose rndis_set_subchannel() succeeds and the next
-> rndis_filter_set_rss_param() fails. That could be -ENOMEM from
-> get_rndis_request(), a send failure, or a non-success host status. In
-> that case num_chn stays above 1, and the real tx/rx queue counts were
-> already set inside rndis_set_subchannel(). The device stays multi-queue,
-> but ndev_ctx->rx_table and rndis_device->rss_key are now all zeros.
-> 
-> The driver reads both caches later as the live configuration. For a
-> partial ethtool -X, netvsc_set_rxfh() fills in the missing part from
-> them:
-> 
-> 	if (!key) {
-> 		if (!rxfh->indir)
-> 			return 0;
-> 
-> 		key = rndis_dev->rss_key;
-> 	}
-> 
-> 	return rndis_filter_set_rss_param(rndis_dev, key);
-> 
-> A key-only set does not touch ndc->rx_table. rndis_set_rss_param_msg()
-> copies that table straight into itab[], so every bucket maps to queue 0.
-> 
-> An indirection-only set, including ethtool -X equal N, uses the zero
-> key. A zero key hashes every packet to 0, which selects itab[0].
-> 
-> The zero key also carries over to the next recreation (MTU, ring or
-> channel change, or suspend/resume):
-> 
-> netvsc_devinfo_get()
->      memcpy(dev_info->rss_key, nvdev->extension->rss_key, ...)
-> rndis_filter_device_add()
->      memcpy(rndis_device->rss_key, device_info->rss_key, ...)
-> netvsc_attach()
->      rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key)
-> 
-> That last call succeeds, so rss_failed stays false and no notification
-> is sent. ethtool_rxfh_indir_lost() has already cleared
-> rss_indir_user_size, and it never fires for devices without a custom
-> table.
-> 
-> Doesn't this bring back the symptom the patch is meant to fix, with all
-> RX traffic on queue 0? netvsc_get_rxfh() would also report the zero key
-> and the zero table as active.
-> 
-> The out: fallback in rndis_filter_device_add() zeroes the key in the
-> same way, and netvsc_devinfo_get() carries it into later recreations:
-> 
-> 	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
-> 
-> Before this patch, a device without a user-configured table kept the
-> defaults computed in rndis_filter_device_add(), so a key-only set still
-> spread traffic. The zero key carrying over after a failed set is partly
-> older than this patch, because a newly allocated rndis_device never got
-> a key. The patch now writes the zero value on purpose and carries it
-> forward.
-> 
-> On failure, could the caches be reset to netvsc_hash_key and to
-> ethtool_rxfh_indir_default(i, nvdev->num_chn) instead? Nonzero netlink
-> retries would still go through, and an all-zero key or table would never
-> be programmed.
-> 
+Hi Felix,
 
-The caches are cleared deliberately: once RSS restoration fails,
-retaining the saved values would misleadingly report them as restored,
-and substituting defaults would be no more accurate and could suppress
-matching netlink retries before they reach the driver.
+Good find, but some comments on the change:
 
-The failure is logged with an instruction to reconfigure both the RSS
-hash key and the indirection table.
+> From: Felix Marti <felixmarti@microsoft.com>
+>=20
+> mctp_test_route_gw_output() creates a test device and points its
+> header_ops at a structure on the test's stack, but never destroys the
+> device. After the test returns, the device stays registered with
+> header_ops pointing at freed stack memory.
+>=20
+> The test also puts a neighbour that lives on its stack on the global
+> init_net neighbour list, without holding neigh_lock. While the entry is
+> listed, a concurrent neighbour removal (RTM_DELNEIGH or device
+> unregister) could unlink it and pass it to call_rcu() for kfree().
+> The test also returns without waiting for an RCU grace period after
+> list_del_rcu().
+>=20
+> Keep neigh_lock held while the stack neighbour is listed, which covers
+> the single mctp_dst_output() call. Neighbour lookups use RCU only, so
+> the output path does not take that lock. Wait for a grace period before
+> dropping the neighbour's device reference, and destroy the device
+> before the test returns.
+>=20
+> Check the skb allocation before taking the destination and neighbour
+> references. In the header_ops callback, return -EINVAL instead of
+> dereferencing a missing address: mctp_dst_output() passes no
+> destination address when the neighbour lookup fails, and AF_PACKET can
+> pass no source address. Also drop the callback's fatal assertion on
+> skb_push(), which cannot return NULL or an error pointer. A failed
+> lookup now fails the test without skipping its teardown.
+>=20
+> Found by an AI-assisted review (GitHub Copilot) of the previous patch.
+> GitHub Copilot helped draft the code and changelog, and I reviewed
+> them. On net, all 94 MCTP KUnit tests passed with this patch on ARM
+> with PROVE_LOCKING and on UML with KASAN and PROVE_LOCKING. A temporary
+> probe (not part of this patch) at the end of the test found one
+> mctptest netdev still registered without this patch, and none with it.
+> I did not reproduce the concurrent neighbour removal.
+>=20
+> Fixes: 48e1736e5dc1 ("net: mctp: test: Add tests for gateway routes")
+> Signed-off-by: Felix Marti <felixmarti@microsoft.com>
+> ---
+> =C2=A0net/mctp/test/route-test.c | 56 +++++++++++++++++++++++++++++++++--=
+-----------
+> =C2=A01 file changed, 40 insertions(+), 16 deletions(-)
+>=20
+> diff --git a/net/mctp/test/route-test.c b/net/mctp/test/route-test.c
+> index 105ff847547a..bebf81486f76 100644
+> --- a/net/mctp/test/route-test.c
+> +++ b/net/mctp/test/route-test.c
+> @@ -1332,11 +1332,13 @@ static int test_dev_header_create(struct sk_buff =
+*skb, struct net_device *dev,
+> =C2=A0				=C2=A0 unsigned short type, const void *daddr,
+> =C2=A0				=C2=A0 const void *saddr, unsigned int len)
+> =C2=A0{
+> -	struct kunit *test =3D current->kunit_test;
+> =C2=A0	struct mctp_test_llhdr *hdr;
+> =C2=A0
+> +	/* no daddr if the neighbour lookup fails; AF_PACKET may omit saddr */
+> +	if (!daddr || !saddr)
+> +		return -EINVAL;
+> +
+> =C2=A0	hdr =3D skb_push(skb, sizeof(*hdr));
+> -	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, hdr);
 
->> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
->> index 9622513275069..ea1e02f942fb0 100644
->> --- a/drivers/net/hyperv/rndis_filter.c
->> +++ b/drivers/net/hyperv/rndis_filter.c
-> 
-> [ ... ]
-> 
->> @@ -1332,11 +1333,23 @@ int rndis_set_subchannel(struct net_device *ndev,
->>   	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
->>   		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
->>   
->> -	/* ignore failures from setting rss parameters, still have channels */
->> -	if (dev_info)
->> -		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
->> -	else
->> +	if (dev_info) {
-> 
-> [ ... ]
-> 
->> +	} else {
->> +		/* Set initial RSS parameters; ignore failures to keep the channels. */
->>   		rndis_filter_set_rss_param(rdev, netvsc_hash_key);
->> +	}
-> 
-> [Severity: Medium]
-> This is a pre-existing issue and was not introduced by this patch. Should
-> the probe path also rebuild the table for the granted channel count?
-> 
-> netvsc_subchan_work() calls rndis_set_subchannel(rdev->ndev, nvdev,
-> NULL), so it takes this else branch. That branch programs the
-> ndc->rx_table that rndis_filter_device_add() filled in for the requested
-> channel count:
-> 
-> 	for (i = 0; i < ndc->rx_table_sz; i++)
-> 		ndc->rx_table[i] = ethtool_rxfh_indir_default(i, net_device->num_chn);
-> 
-> The host can grant fewer subchannels than were requested. The code sets
-> nvdev->num_chn = 1 + subchn_comp.num_subchannels and rejects only larger
-> grants. Can the programmed table then point at channels that were never
-> opened?
-> 
-> There is a second case. When rndis_set_subchannel() fails,
-> netvsc_subchan_work() forces num_chn to 1, but rx_table keeps its
-> multi-queue defaults. ethtool -x then reports entries beyond the number
-> of live queues.
-> 
-> Both branches programmed this stale table before the patch too, so the
-> behaviour has not changed.
-> 
+If you're concerned about processing arbitrary skbs (the AF_PACKET
+reference above), why remove this check?
 
-This is pre-existing and not changed by this patch; it can be addressed
-in a separate patch.
+Is it to preserve the cleanup paths? In which case, we may want to
+implement those via kunit_add_action(), which might save some logic in
+the test case too.
+
+> =C2=A0	skb_reset_mac_header(skb);
+> =C2=A0
+> =C2=A0	hdr->magic =3D mctp_test_llhdr_magic;
+> @@ -1369,6 +1371,17 @@ static void mctp_test_route_gw_output(struct kunit=
+ *test)
+> =C2=A0
+> =C2=A0	dev =3D mctp_test_create_dev_lladdr(sizeof(haddr_self), haddr_self=
+);
+> =C2=A0	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
+> +
+> +	/* construct enough for a future link-layer header, the provided
+> +	 * mctp header, and 4 bytes of data
+> +	 */
+> +	skb =3D alloc_skb(sizeof(*ll_hdr) + sizeof(hdr) + 4, GFP_KERNEL);
+> +	if (!skb) {
+> +		mctp_test_destroy_dev(dev);
+> +		KUNIT_FAIL(test, "alloc_skb() failed");
+> +		return;
+> +	}
+> +
+
+With mctp_test_destroy_dev() as a kunit action, this could be a simple
+KUNIT_ASSERT.
+
+> =C2=A0	dev->ndev->header_ops =3D &ops;
+> =C2=A0
+> =C2=A0	dst.dev =3D dev->mdev;
+> @@ -1379,21 +1392,16 @@ static void mctp_test_route_gw_output(struct kuni=
+t *test)
+> =C2=A0	/* simple mctp_neigh_add for the gateway (not dest!) endpoint */
+> =C2=A0	INIT_LIST_HEAD(&neigh.list);
+> =C2=A0	neigh.dev =3D dev->mdev;
+> -	mctp_dev_hold(dev->mdev);
+> +	mctp_dev_hold(neigh.dev);
+> =C2=A0	neigh.eid =3D 9;
+> =C2=A0	neigh.source =3D MCTP_NEIGH_STATIC;
+> =C2=A0	memcpy(neigh.ha, haddr_peer, sizeof(haddr_peer));
+> -	list_add_rcu(&neigh.list, &init_net.mctp.neighbours);
+> =C2=A0
+> =C2=A0	hdr.ver =3D 1;
+> =C2=A0	hdr.src =3D 8;
+> =C2=A0	hdr.dest =3D 10;
+> =C2=A0	hdr.flags_seq_tag =3D FL_S | FL_E | FL_TO;
+> =C2=A0
+> -	/* construct enough for a future link-layer header, the provided
+> -	 * mctp header, and 4 bytes of data
+> -	 */
+> -	skb =3D alloc_skb(sizeof(*ll_hdr) + sizeof(hdr) + 4, GFP_KERNEL);
+> =C2=A0	skb->dev =3D dev->ndev;
+> =C2=A0	__mctp_cb(skb);
+> =C2=A0
+> @@ -1407,19 +1415,35 @@ static void mctp_test_route_gw_output(struct kuni=
+t *test)
+> =C2=A0	/* extra ref over the dev_xmit */
+> =C2=A0	skb_get(skb);
+> =C2=A0
+> +	/* neigh is on our stack. Hold neigh_lock while it is listed, so that
+> +	 * no neighbour update can unlink and free it; lookups only use RCU.
+> +	 */
+> +	mutex_lock(&init_net.mctp.neigh_lock);
+
+I am not super enthusiastic about doing the entire test under the mutex
+here, it's not what happens in the actual dst_output path. Would using a
+non-stack neighbour make this better?
+
+> +	list_add_rcu(&neigh.list, &init_net.mctp.neighbours);
+> =C2=A0	rc =3D mctp_dst_output(&dst, skb);
+> -	KUNIT_EXPECT_EQ(test, rc, 0);
+> +	list_del_rcu(&neigh.list);
+> +	mutex_unlock(&init_net.mctp.neigh_lock);
+
+I'd prefer we keep the KUNIT_EXPECT_EQ() at the same site as the call it
+is checking, is there a particular reason for moving it?
+
+> =C2=A0
+> +	synchronize_rcu();
+> +	mctp_dev_put(neigh.dev);
+> =C2=A0	mctp_dst_release(&dst);
+> -	list_del_rcu(&neigh.list);
+> -	mctp_dev_put(dev->mdev);
+> =C2=A0
+> -	/* check that we have our header created with the correct neighbour */
+> -	ll_hdr =3D (void *)skb_mac_header(skb);
+> -	KUNIT_EXPECT_EQ(test, ll_hdr->magic, mctp_test_llhdr_magic);
+> -	KUNIT_EXPECT_MEMEQ(test, ll_hdr->src, haddr_self, sizeof(haddr_self));
+> -	KUNIT_EXPECT_MEMEQ(test, ll_hdr->dst, haddr_peer, sizeof(haddr_peer));
+> +	KUNIT_EXPECT_EQ(test, rc, 0);
+> +	if (!rc) {
+> +		/* check that we have our header created with the correct
+> +		 * neighbour
+> +		 */
+> +		ll_hdr =3D (void *)skb_mac_header(skb);
+> +		KUNIT_EXPECT_EQ(test, ll_hdr->magic, mctp_test_llhdr_magic);
+> +		KUNIT_EXPECT_MEMEQ(test, ll_hdr->src, haddr_self,
+> +				=C2=A0=C2=A0 sizeof(haddr_self));
+> +		KUNIT_EXPECT_MEMEQ(test, ll_hdr->dst, haddr_peer,
+> +				=C2=A0=C2=A0 sizeof(haddr_peer));
+> +	}
+> =C2=A0	kfree_skb(skb);
+> +
+> +	/* dev->ndev->header_ops points to ops on our stack */
+
+OK, but the important thing is that we're properly cleaning up the dev;
+this comment only makes full sense in the context of this particular
+change.
+
+> +	mctp_test_destroy_dev(dev);
+> =C2=A0}
+
+Cheers,
 
 
+Jeremy
