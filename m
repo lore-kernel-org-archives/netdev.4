@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227243;
-	b=GuZmkf8xmHX4j4dhpOkiF2QhgjdHCDIodmhKGgMVOPoWRTsv7PWLTHCNhlRatHLOMDfp
-	 jeHn1M9JoUJeqerJ9ZKusF9imdfbqJF1Bue3WDmj/NyGWIwapi/0glmC7DUfzVE3f2w1y
-	 fw6zJO8OstEMP/dAt+8wMhOE5myU2z8f7QpEn1mvfP8INKYRqyVLXNt33aMlNVZ9+IN/0
-	 +SMZd3ygbK2PQHZD6URig9w4rx7AHpHv8tPrT9bDk6G9el1mDBP+FzF5gMaZXyAOL+RF1
-	 e6cETYSnzRaPRh/MMeO0GqlwHDEZ9BXhvmJRx7Vm/fwiKwvA9SgBthRTPwxDmh7qwzg==
+	t=1797227330;
+	b=hVj639WhTI4opyzYbF/R++Xwzjt0RRYY0ozK0O5e6B3TAqmsEQi1FqGf8+9/657WCbj+
+	 1J7vTMcKs9wDN82UpArz/FtpDznFM6ZMUogk6KZXDTyNYdKWQDmmuD56l9FgN6KWaIsq/
+	 7602WAPdzUvRIeiJnVdgHIGGVJ7gKAtAep+lKBn9JLGXV0kAF1602tryHgsvEYRPP+aRI
+	 KJ7O35GfdyS3A/orvTWiUpTQg6ZHJWKlZFM7dd9zTbVqEWuWtLDsCvem7adSoP4hzgG3f
+	 0Fh3T0XZQqk3937SI2M4hPCScK9NHf8kvX4wOcyQnfoQD7e9bPF6pKaxSkgvXfyJitQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227330;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PiqUHvC8gssfrECjlQAqq56XninE6WRJs8daSpKzCBg=;
-	b=z+1mSmrW+1zzWGwHjeXfGDKaXnZ8NDSisTNGXv56QCQ/MJDcMl7F9dM5Sij4OZON0Eiv
-	 584Sq1GxBcVyG7xKjLqRZsWbLYHSt0Gpf8Cf7fcQ542b5mRrb+IPkypxoRwIa+ipf55pM
-	 PXz3AwyG37hDK1l+99kdrc/5eYJUST+1ou4Dsa6gb/HCCDEBbeff1qminheqaagXJtjjL
-	 H9nnoTOBonJtml0KqTb8UmBtYWw4bYR9lE7dlB6CYnLFCOXN/3E/yOzx7kguKOpF04vW4
-	 zc7uEpKHI8b94pS0nn+6LX5Rw7c7mNONgG52d+/KeAbZ75DHZV+eG4bKV18JGMrxtrg==
+	bh=//4jN+FbvOubFSy8dBxs13nfQ1/CuqRwn1/v2GG9GD0=;
+	b=iR0hUKIo5SBUQTH4N5Ii9EjeFKAhY0HPDrMXlMmUygMPGjbtLqINTF4ZlkTtyGTPYd7q
+	 uevnQSFP66x4q8JCIt64gL+wykBKgJqnJGZix/lxr6I7NcguCcRNUThrAd6AxoCwgjiEm
+	 XTy3B5xexWouvF6VQiCdtmcRf7qtpYbIVCahbSFJ0tGk1XW4R8ygLy3Bdec3E2eBZRlhX
+	 t0ff1ne8avQ7yKDjdcw2tT7AuAZZsqMDstc2QuOvfk2eaDo+tWrP5ANodZvF1tIGwaGeS
+	 A5PCfvfgnjgktFdPBnh8rXR7gNyVnQJJfQ5glGT9o2izOP9HgXEGlvdAvgSR8/YCd5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnUAycuW;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KcWrxktQ;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93861606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93861606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42366606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42366606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnUAycuW
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38692f62b22so5168377eec.0
-        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:47:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KcWrxktQ
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2477234c88.0
+        for <netdev@vger.kernel.org>; Sun, 13 Dec 2026 21:48:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797227242; x=1797832042; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797227329; x=1797832129; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PiqUHvC8gssfrECjlQAqq56XninE6WRJs8daSpKzCBg=;
-        b=jnUAycuW5li9bzKvV/aMqsljdLA3Vka8tf8KjAIiUcAhzr3NBt+iqKgiCd0qUgdsCz
-         bdRTHx942xLbIOKK4AsVPtaKRyR19h/AqWdgvNQlLb9IkxxY1jfJ5OkigngF3Y9/s8UE
-         3Hc1uhEm/sTkeyNx0SKlQSH8yFJLWgDibE5as4oilCmCJqXt57jdvZBbklO3mvlkycaj
-         ExP3FDGDdpw7xvwtRyEISWLFwZtdCj18wu5tXKuwDZWa3IFOl6mzJGHa0e8NO9KD6FFD
-         flosIkYTIZ5NtlFVHaczfGBOA57OhrBnW+8N7srHolMLPjMCninojWieA/viu6J+XI6K
-         rdBg==
+        bh=//4jN+FbvOubFSy8dBxs13nfQ1/CuqRwn1/v2GG9GD0=;
+        b=KcWrxktQmnotixd1SEUTAKQV4R7n+BMd7DYOJoC4HcEz+UtyfQrcUZ9aVIEi7tV/q4
+         OLKd0djji0QuOBeeWLtud5jpZ0gLcACd6/vChKHyzyCZQ4OJmkiskHVnjX1kcHSZTXlL
+         HhMY4wzO3wXPpV7uyyWLUFxZ/Hn6M18Dhy9N75l5u8H6OM1r8TFFTJKfmOLe5vAS9Gww
+         gEOiiZcywV2bEI+ZKEsBLRqLctEzOOXhZQWxVG7THGXDuKZF7+bFW5SJHJ/T3V7cTKT3
+         R7ik9st3i2w7GhfhdTRuFU1avVa12OYH2dDZPGzP6k9O4K6Bc5KfMXi2fC8wN++RdtZz
+         k8fQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797227242; x=1797832042;
+        d=1e100.net; s=20260707; t=1797227329; x=1797832129;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PiqUHvC8gssfrECjlQAqq56XninE6WRJs8daSpKzCBg=;
-        b=bYaF4KrpNA9nVmMIBpTF3CabIiUy+rOmuEvBE+NHiTdhi2dzy/XjMC49CrbG1r9xGR
-         3U856z1pElT1anrwdpdckVNC4WPkd7Bh6oyWw+tJ9jRuUD1pTwGTewaCWVn7zPTX+w24
-         MJ1KxuRmtp4iwaRQlCedqPnxph6F5CKQ+cZSDQmckL5EIEHB4059HFkymS7L02MORAP9
-         j8hJeTCmC4+NI2fIfeUKfC/DebTrLJaCdW0KSB+yHUhLeIxW2VOYYhNF/whkrVjviR6A
-         6ZW4zEIHGn7+SpYp4XBIXI5orsYqvEskxCY7fWpraZgiJSneNIoWuAOZWXvJWCvcx6UU
-         BlRQ==
-X-Gm-Message-State: AB4q+uHR8O5U7bVhww+69ELyx1a3/2A3/qj4IYhX0eUJycdkiO+YHNeB
-	g+xva/06QIOE01By12nOaA8P8dIuCan+TwtvLkVIQLWTA4322X/InfxTta/9kcssyT0=
-X-Gm-Gg: AZFdTZeV47OdL19kxIe/2AV0ZmIsvaH3aIscpoGwEwu+Sf6M1FXN0VhRE2QRUXE9l/9
-	er46VBbXXNBBmBCee3RuOawPQFYNo62/xWMOwgpMO96WzelBhmZGZIvH2aNZskHT48IaGUuAj43
-	92vMBK3ckVkUSir49jRWmIgH5tDtKiY6Ge3kQ3LiCAY4L8RERrb/1yPsfBUThGjuRDs4GHdCkQD
-	aS/jQqibzfled7jyVHLhoth+tLRWgykOFm0L5L+IYez6CVevMCJ9MdoZCyMUB3VN5biKPCAkLH0
-	j7qlMVmJ59sWJuu5yAqT7nP7Wd4LHeqooiwuzqd+R+hKhzcZtaxhjlSG6UA9EdaQqnA25ivAwNZ
-	uE+z0JtZta0YNM1puvNuZyM4qLau7wg55ys4MiBz7+4xrpk50G1JB+hEsT5rHGpipl1cYuRGITQ
-	gJAw9r+gd15rd8YkCaTcuYqLpvmFkWAtrHScGPC1Olp1uKC0RaOrRLtAmb+OvNMh0QuiGBR0eq3
-	KlAoDcY43/g3DtMCJSBbMxcfa4Z4bfYOvNFVePhAXQzN+Gaq3LuQGiWphF6fYV5zceRUVwEVMF0
-	dfC/uBnC0V8xxb8NW3nWlQm9CQI/OFfxTxwHsK/V9qvXWKYaFxyi9b2EZQyyCLjnALc30k0=
-X-Received: by 2002:a05:7300:231c:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-389f63aaa1amr7923395eec.27.1797227241490;
-        Sun, 13 Dec 2026 21:47:21 -0800 (PST)
-Received: from reply-sashiko.eml ([2a0b:f301:421:223a:bd34:6c2b:9c7b:8fdc])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d7677sm41981900eec.18.2026.12.13.21.47.16
+        bh=//4jN+FbvOubFSy8dBxs13nfQ1/CuqRwn1/v2GG9GD0=;
+        b=qihtly0V+rd6d0jJvTTKBBx36+yRtZkL2p/jsl55rwxs0lk6vB3FqD4H9HvJo0ndWg
+         Wn8+nJNxrvVGIDvwVIgB3cUW+UTytZvboxZkWy+GRStaC244QMkNyhbHuc6j8bPHP2BY
+         rQ7Y7FkuZeezecT6dx/OGsbNZpE5G72JGl+WGS67PC2F72SzWvl4lw18kwk8AbdO+mDq
+         yz8qzcYKaUmWYCzYMc2CRdCP/KXGTLZr7d31pvluDYHf/bHIO/mHAs4p3JiUcq29BniX
+         37BQB9e4jex0a5Qc7/hCe/7m3Qo1gJBhhxYsslDIyUy035KIyxI1eBeiAi3/dHobHbfE
+         PQyQ==
+X-Gm-Message-State: APuU4Z/e9tBDDz+ll8MuIYUQlphvG/n572F5jMznMiEHGABtDwShgZZr
+	VvvaMoX9viA6f/CnZoWY0eisxVE2o+oz1EpCoQ8SI6KDOMWkzE3RYxTP51RiD7U4m/8=
+X-Gm-Gg: AZFdTZcpn9/wKjLWItI4bt+PPxA5UJWMCafcMnmeGxIvc0+dZwArsBqNMqU5h5wpZXp
+	aHowo4SDKj4U8J9g7OFYM9bgoSNOVqyG0LvNNSOSm8CZ0UabrtUyDmw/MbgFqFWZy6L2tvYj1M2
+	z8NmKBvO1zV38/ADN362MrdrAzHTvh8ZBvG3NgfBMqOtKPeCXiDXxgavAQQZBc/bXne9vj8kHqY
+	530g9Q0C9i3qj/odwkCMXUD2iIYbUgv/rVm2gSy6viCiewva9cw/i/9yrZWQzEwk4xKeRHXzSNw
+	yUtStORb7W0tvvD1AOBZdsZVHppVZWKQ2c2cG1KAujDxvqaQY9wTV12/IVBnAyDjDWqJIwLEFFl
+	rChVedZ234b+ZFrS+kQrv9kXEVM8okQkig+jaq/jTDQaS/S5l/oEwuDR5HBGefhjkQHezLuD+Io
+	L8omfbU0+qGns2beA1Krd6ghrpr+I4DdN2oqkwYeiG4tts4LV//XPhxMDlDJZBtWdmyWJwrefWJ
+	N4T20R/OP706QdKwfr15VNCwv0DKiCg+424Pj9dCp4ElFsROXZH/Up5laWorSjW3GtoYDPDjXRl
+	aCoqJVNMPIW1t/Ip/A5Th5LZHffTTFOMycZ0QnGEbd0c4OoIONoVRzFKFbMHVUA+gJQ=
+X-Received: by 2002:a05:7023:a4c:b0:1b6:2693:9d1d with SMTP id a92af1059eb24-1b62693a184mr3660998c88.29.1797227329135;
+        Sun, 13 Dec 2026 21:48:49 -0800 (PST)
+Received: from reply-ilya2.eml ([2a0b:f301:421:223a:bd34:6c2b:9c7b:8fdc])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm19694745c88.1.2026.12.13.21.48.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:47:21 -0800 (PST)
+        Sun, 13 Dec 2026 21:48:48 -0800 (PST)
 From: Yuqi Xu <xuyuqiabc@gmail.com>
 To: netdev@vger.kernel.org
-Cc: dev@openvswitch.org, Aaron Conole <aconole@ovn.org>,
- Eelco Chaudron <echaudron@ovn.org>, Ilya Maximets <i.maximets@ovn.org>,
+Cc: Ilya Maximets <i.maximets@ovn.org>, dev@openvswitch.org,
+ Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>,
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
  Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
  Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
-Subject: Re: [PATCH net-next] openvswitch: give the CT limit exit helpers
- their real pointer type
-Date: Mon, 14 Dec 2026 13:47:00 +0800
-Message-ID: <20261214134700.279521-rreply-sashiko-xuyuqiabc@gmail.com>
-In-Reply-To: <179709719353.3148.14967153745102435017@kernel.org>
-References: <20261208223639.82501-1-xuyuqiabc@gmail.com>
- <179709719353.3148.14967153745102435017@kernel.org>
+Subject: Re: [PATCH net] openvswitch: keep CT limit pointer type in teardown
+Date: Mon, 14 Dec 2026 13:48:42 +0800
+Message-ID: <20261214134700.279521-rreply-ilya-xuyuqiabc@gmail.com>
+In-Reply-To: <1efb814c-9628-408e-a267-f5f22ec31c29@ovn.org>
+References: <20261208202112.54949-1-xuyuqiabc@gmail.com>
+ <1efb814c-9628-408e-a267-f5f22ec31c29@ovn.org>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,36 +104,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-pw-bot: cr
+Hi Ilya,
 
-Hi,
+A correction to my earlier reply in this thread, and to v2.
 
-> Does this change actually reach the construct the commit message blames?
-
-No. v2 changed the helper's return type, and the warning stayed on the same
-line, because `__tmp` is typed from the replacement argument:
-
-    typeof(ptr) __tmp = rcu_dereference_protected((rcu_ptr), (c));
-
-With a bare NULL that temporary is a `void *`, while the value read from
-the `__rcu` pointer is a `struct ovs_ct_limit_info *`.
+You asked why the other rcu_replace_pointer() users do not cast NULL. My
+answer was that the helper should return a typed pointer instead. That was
+wrong: v2 changed exactly that and the warning remained.
 
 I rebuilt sparse from the LKP report (v0.6.5-rc1-94-g0d159c10) and ran it on
-net-next a53bed05. Among the variants I tried:
+net-next a53bed05 with the OVS-enabled x86_64 config used for this tree:
 
-  - the call as it is in the tree                -> warning
-  - v2: typed return, bare NULL                  -> warning, same line
-  - NULL cast to struct ovs_ct_limit_info *       -> clean
-  - net/hsr/hsr_framereg.c:103, same pattern,
-    not touched by this series                   -> warning
+  - the CT limit call as it is in the tree        -> warning
+  - v2 (typed return), same call                  -> warning, same line
+  - the same call with NULL cast to
+    struct ovs_ct_limit_info *                    -> clean
+  - net/hsr/hsr_framereg.c:103, a further call
+    site that this series does not touch
+        old =3D rcu_replace_pointer(hsr->self_node, NULL,
+                                  lockdep_is_held(&hsr->list_lock));
+                                                  -> warning,
+                                                     "got struct hsr_self_nod=
+e *"
 
-So casting the NULL argument is what removes the diagnostic, and that is
-what v3 does. v3's commit message now blames the bare NULL argument, which
-is the line the diff changes, and quotes both the typeof() line and the
-diagnostic it produces.
+So the diagnostic is not caused by the way this file returns the value at
+all: an untouched caller with the same bare NULL produces it too. I only
+demonstrated the clean result for the CT limit call above; I did not patch
+the hsr one, so I cannot claim it is fixed there.
 
-v3 is posted in a separate thread:
-https://lore.kernel.org/all/20261214134531.279131-1-xuyuqiabc@gmail.com/
+Fixing the macro itself would change the temporary for every caller, which
+is a much larger change than this report asks for, so v3 casts the argument
+at the CT limit call site the report points at.
+
+Your second point: the series has been on net-next since v2, and v3 stays
+there.
+
+My earlier answer in this thread was simply wrong; sorry for the detour.
 
 Thanks,
 Yuqi
