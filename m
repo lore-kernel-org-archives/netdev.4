@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233864;
-	b=5E7JbRXsMeZno9DMRYHlPYBi7DLu1ObNcOdAEXhITKDfCeuPTixk4uLwEPgfyflsM7gW
-	 VLFchjGtygpDtQkR9AKMj3u1lu657kqdoAcV2GfnP+EcJDHxSIhNAX0nLIZNs/Go86pzf
-	 XCmGyYggjZI7g979wNo/Z9fBLRgaobxy3hMivFl3PeQ161M9IEVPpBCkx+UpkmP34KeDb
-	 5M0/x9QSoc6aduRJRv1jQLUDaWJbrVgsFCy+ovJh3UZfRmKJhWkaxmm+9c08C9HL7lhA+
-	 AGCKJyXVmIiXmpld7KdTUgPU0cbmdy/Z60vg1BoXEJds2nrUEAIUe2q2hwzIioSSS5A==
+	t=1797234240;
+	b=NuZYjJByYYucVqQv4skSHyPP/xzPFGtzVFGk2OouKD0ZJC3WpTWA94wnMGXMc+UDaLVT
+	 D7bjK/t97oAeQLP5s2kbcHhpuGD0KmId9UFlp3xjm9KvUwk3ANJYTEH3hG8a1FS4z7Xnq
+	 FQffiKbEfPK0931zAtX5i2VB0tk/i2GQ2QJbnfxQPACSc1wmZQZ+SvqXoPSe5PTdLKzuE
+	 XS2MgLf5zy4C33mmz0TSdEu942Ff1+QYXqpv+aZ3DPnN6PT1iqlPHj3pCnC3X6OmBC7fo
+	 8yPqHR5Pw2FzP0YgCvsAWuJJX2LGhvO8fIxJrWiSWYxEqbXROp4rcMWpbToUHMTLUvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233864;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=I8Q8O+Xpcfq+gl18EEJJzttCDmpshW3L6pOJdQwxerpM6GM7ph9dSkjji3ZEexTpeOo8
-	 3bgbZE07NXia044NlXmx8YZPXlyTN0QljL+0M5G/OMfC6QVph7YpXEuvutlfdNCVhP9ex
-	 mEf80Nh0mz618Ocg1ptZN3Hd932xJFbm9vAcFE36Wk7J8E2NOffsbAB/AmOof5nJKaoMP
-	 cqeahW8ulhz/vZqQXi1mOgvi/tDn/mfZ6yK9KSri1duzq8FRjbjBaOsbp865zanR+MuPM
-	 F956VwjEwSJpsTTuJupOXMSRIm5ZaTXKDjZ2xJHS5Flj2NA+CJlnLXUnbcBy8Vso80w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234240;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AE8ShWLix3Z+C68396OwyCvAtqgVG3ICGnotPOnzj2c=;
+	b=cysnKGSL3/ExTMBCEA5aFYfekpoFzIU9XsH7fVtxwHiGbjN06KOYT00eR1gwRlwYXWA+
+	 DCEvbFKUhzvIaIadq0Nom/JMs0OfP7+3U+zZTvYgu/jB4ohbGDuwCITeV44YsZdILFq+O
+	 FX37C3yAfwUWDFxuT/1i9LV80XAX5NtjclCXGpOmJ2zMp9OGHQ54941i0rlbpXxZ9LjLY
+	 VeMbUDZbu4NY1oNwlb634/iMBgPWhQe3cIKB+Fpww+Tlew7BD+CxBVGPwXc1VzEOR+SGA
+	 JxQ69HTZxiy/EIKknX4T+KtSZBPErUAtgFseuETmj8i/loNcnHgrROohypUgFknckWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/sYe4LX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LmS90gji;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D65606A31D;
-	Mon, 14 Dec 2026 07:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501C5606A31D;
+	Mon, 14 Dec 2026 07:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/sYe4LX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE371F01563;
-	Mon, 14 Dec 2026 07:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233864;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L/sYe4LXIyKtDoHKOLqalGxOoRynHbQ6hzbTdbSgUMjuZmSIE2C6co4l7NJXUMz6z
-	 hMpntGq86MyPBqgaDaMQKII3iu2usdN9lHYh2Punz+7UOxCCltfXk56QNRopNzB7tU
-	 Ja0rfXNRvGjL6wFfdAU+W7jM3y4s7ttiG6lrVs6gg9YMRhPX3Ry1Xt/+StX+CdJLBS
-	 OArsVPwq/JzuJ8uC+gzke/vrPlWfDdPWENYzrq/mVOvO+OgoFxWMNlINioXVZhoGMg
-	 3jolx9bHkjOR22BXjDttunP2FbJ2IvsrDuDxwqn+Jhx1927Vc5/yWngB59hRbLlgos
-	 v1J5+Hkc/gxFg==
-From: netdev-bot+sinfo@kernel.org
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Niklas =?utf-8?q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
- netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
- Sergey Shtylyov <s.shtylyov@omp.ru>, Jacob Keller <jacob.e.keller@intel.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: 
- Re: [PATCH net v3] net: ravb: request the IRQ after driver state is ready
-Date: Mon, 14 Dec 2026 07:37:42 +0000
-Message-ID: <179723386284.3294.7945701601118423206@kernel.org>
-In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LmS90gji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497EA1F00936;
+	Mon, 14 Dec 2026 07:43:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797234239;
+	bh=AE8ShWLix3Z+C68396OwyCvAtqgVG3ICGnotPOnzj2c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LmS90gji+lYdtQKG5iv+AY1RBBbY2Q5fwPHA8xW0Vx2eOTOPpMhFB3ZvJMerZ/vib
+	 7i+fNfDjvtO9tEvjA2SHCumXZOZt4pBG73fQMbkSFDU0M7SDGBtTpai/l7qiml9Yib
+	 MFw1LuKUN8SmOSmdqSZVmJVy9ZwkPBaDBPT5xR58=
+Date: Mon, 14 Dec 2026 08:39:24 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, bpf@vger.kernel.org,
+	netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com,
+	saeedm@nvidia.com, leonro@nvidia.com, tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+Message-ID: <2026121448-octagon-guide-d87e@gregkh>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
+ <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
+ <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
+ <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+ <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
+ <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,22 +63,31 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
 
-Hi!
+On Sun, Dec 13, 2026 at 06:17:07PM +0000, Alexei Starovoitov wrote:
+> > The point is, you need to show the framework is not specific to one
+> > class of device. A USB-dongle would show that message passing
+> > transports including I2C, SPI, etc are possible. These are seen in
+> > automotive networking.
+> 
+> No. The framework is generic. The ops are what every NIC driver does:
+> probe, open, close, configure, xmit, poll.
+> Rings, descriptors and buffers are up to the driver.
+> igb is programmed through registers, mlx5 through messages to the
+> firmware. Both run on the same ops.
+> 
+> This series has shim for PCI. USB or SPI would be similar shim and kfuncs.
+> That's just a bit more code, not a differenet design.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Side-note, I would _LOVE_ to see USB drivers in bpf, and/or in rust, and
+strongly support any efforts to do that going forward (and if you could
+write them in rust and compile to bpf, that's even better!).  Especially
+for USB nic drivers, there's been loads of issues with them over the
+years...
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+thanks,
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+greg k-h
