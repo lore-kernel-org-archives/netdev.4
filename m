@@ -1,106 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283326;
-	b=eEiYzq+lppTWdGKSgUFxW4OKJO3sRdLlMnJTj/unIVoK9jXHCWIiOF8BhMsoUNLaZWw0
-	 7V8Uq7twOl17rlfget8TnisIedm38TRiP9LDuoO0YxkBlAOVbPunGCsOEzAtLcLrHRRt/
-	 GBReJW/es/dkFLSXzUG/FdK3pSBB5H4XEW+ogCXAhUX4nqRxj0XAgG0ulrnI3Ye0yAlUF
-	 DvWRDiGMUqD4aMUswvbE6iVFe2teujZ218TBQ31QJh2ps+JMYVZL7zrS3Jh/jqmLaK6ip
-	 CBCyIlWktny9gvywVn7FOYLuOnAaK7afns8py0U7biwWxqDE78IgDzRB8PH/V7iXR8g==
+	t=1797283656;
+	b=pzNpYgkx6onb96clqwQhtIvBvuUR9FeVfD1K7tmFiYluUpHXHNjwNvchDThQKXGmv0+R
+	 lHODXdWNDiKBjyZr9ZyjV5/0eD4bVfSDG80ZWSKqR/H5cIIkgV+TAOt8cE4585S9sXvoX
+	 U2cqZTDRHVT86gHUjFPS+2rF3VE0Fl4q+k4mRfnOsDvBJz7s+E0Q1+jJMOTYG+BIIEh6r
+	 SferazdXBVhWUQka8az5uLkCI1JBdcqI+LdThmGy4GA0FUpqlSFpZL1CGhia73YnGq00K
+	 Sf8Yv8m7rly5E9Tc9v9r0XErTXVvcsfsfMDEk5dVg+aBiBRM93QQPOXhv+BDW71xFKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
-	b=vQkpU1O3PO178k/jzk/MV5hWpURGVzoe/m+pPOn5FXb+9JAkA68uIvmYWnHPUWVoE82o
-	 XQ33tHCQ7c3LwL1wdUN9IjizO6vx7vgikeEY6+4avmtuJh8hw7rhXIl7+d0tRSp+e/aEV
-	 MnV/2GSg7REH1UuBglrPONgysjjsbrzTzYzwoFHi3A+riQ8tTQevEzyTqMjCqvh8ivEwO
-	 y5A+p7GmHgGN9Vm7kU/K/WuR4mfCwqQE6riz5agPt84oMsf9N7+dW8gHhW6bt5WCvIHhC
-	 aOHKSuzuzFCKAkq4sNMbyUmlCZjmsWj0GuQNu6YPkpcOFJI5SrTt5ead7McfphtOYng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283656;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=FLGDMq1XGgefNu8ogwck1jVyxyAtE52H2YwKb2bJC90=;
+	b=nnn4SPzRF60r5thsHZcLE3BNTEwSrHWUx9eCgfWi6TsdHsKpD6DqmzphebAhyMDVv2jO
+	 06WRK4Gg6GETJV7dikns0aSZO6slYxb2ZRmzFsNx+pFFBjkDs+7prBPtBNjhn5GL3sNN5
+	 2ildsS/pO5N+KlMt/hxhIEbfHa6XcomNPdkIvpOPPZy/Z8J+PMLFYFMV7eGJOfc1+AD35
+	 UHwdeMS40X2rz+s3yEufmfDLVITViC3jTWvzCdQM2fd97Lw+l9DtLU/6ruhZL17fXX6ML
+	 n6ETyg7dgqiPEw5s/WI6n9RF9tQ0tcx9L9WrJ/6/rvfc9ge2m/CuTsQOq9+3yvjmuNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=Ls5zNjes;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=VhX0zTDR;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA1E606A329
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 21:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA1E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B606B606A32E;
+	Mon, 14 Dec 2026 21:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B606B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=Ls5zNjes
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so5567810eec.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:22:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1797283325; x=1797888125; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
-        b=Ls5zNjesloRHBbFUv8a/L+0o+mBUl5O4pTURV0+paBCPG48qE7sd1FbFFE2/EXfoOU
-         bPM8+ebZG6XGyioJUQ8zuYCn5OQjecKXHaNDeNJpV8mw3w2uFGshM7VQlKa9ug4gjJnv
-         vqqO1Hm1bb8C58u55S4gRYhfm+yGW0/Wh06n7liVH1R6yUhnpT/3VeG25eG7oe8KC8Ms
-         /x+ReEnRzmpf4o8QEZqdaiEnbOL+nM/ygLBuCsVL4suho2QD40yIHjGzaPanZQP4FTdd
-         yqnCbAYi+opA6yISMqPNnEvSbjKtWcHPnUklCOXZEpIhlZ9/57BMFg6daMsQ51gFGtoR
-         OYPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283325; x=1797888125;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
-        b=nSVQKAlzWC1aXQnXZUUVLRJroGwP+ig5NLg4Tx6tejfqHoz7weum9dEGv+VP8vHCyS
-         WrlkdoSjWvI5Firn1jqsa2E3qvqxgwFQ5PvSIC3c3AcE3XNZbRzoRp24SU0oa5twGHYm
-         4HvrQQguuSmXyjcWqsLiRUXxh0jBsxmhsUGEiPn6BYE9sb/E4k8AyK/Imy9Me+JNHSVb
-         EDE3N6O3Z0BoHaYRZGzYaBO8uvrElnLSEKbGNDY7UJoYeyTuBtDUmW1xEPO3yEyEbLfn
-         ojq2QagIFq2wDTXLG4knxj3fIW0kCDK2Hv3U0wtiR0gWfvkaqZOCdgD7roDmbgIh290I
-         iadQ==
-X-Forwarded-Encrypted: i=1; AL+hErEc5vJYcaxfFKijawUpTGc62H2kCLi7LD64tzQC7O51H1/RX6j0Oj/l5y1zW3Y9G9IyAxiQoOg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwjeZMQt8QACE0HDx3FPwyjEAWxlH2Fdes9NZlt0N3Gl4vFBMQ
-	rYWBV36lUbeGwj6pInOwO5yZiSQQiZRA7XskAGF9lsb9Hg04IjwYmr/7Z2MFRl2nu7A=
-X-Gm-Gg: AZFdTZdYR1kTXS9VDIXqSvRGi2aQ2DcqJD5hmQFh3nyrVVPm8ajLmYdU7DjwSmOO78N
-	Px4Q0buf/EFtYcyX5sW7gomFSUGrZWTz+1d2mKl9Mleg1XpTvRQniKu3+kRQaUd9b4A87JxXeaR
-	rApZae8RqlN1glNa1dlHqwTLgu36+O+KprEx1byjM371lFObeh9gMaqJYVFXEcClRVtCJQp+O67
-	Ievh7CPnDx6fl92zBdvXUFAnZ+EIj4O1D72xR8dwb1iYmBX/fDBLhpHuUR0HNUqtn2h+IBxaTPR
-	qLAFglPfjHM3ij/yCh7Cv0hFdloyLP16+Sih8n1TxqCuTs/hL7eOqIIODgIOoLbVguvZex5NV9C
-	45kvycCreiQ4/erg1nE9XySeuZZ0YoJmBNhmYW6b3s3R8gXLFbx9z6FFhpy9lpwK7Ich8piyfCv
-	vkLAsa6a6OuoVW+G05guNPRpfoH9sX+mMseo5nrCGY19LWMcXoE4Rw2JstUHmY3ACoWlPmye01C
-	rmxYs8iGVMmwMJaxfGF5IYNBiSEqHqF7/ZHc33pf/8fSpz5flYF0kgpQDa802yJG38BzSZiJwd0
-	jCo6nQoiD2cdDCVGXbFY5+wFID1r8qCsW1nRuVi50Jo1Li0NMsWjzNAAi2fDLN63R3J6swjZzsS
-	emhGto4ujctqx9G3w+uF/UBgwjcE=
-X-Received: by 2002:a05:7300:b505:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-389f63c86d1mr9909263eec.17.1797283324834;
-        Mon, 14 Dec 2026 13:22:04 -0800 (PST)
-Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm33359968eec.4.2026.12.14.13.22.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:22:04 -0800 (PST)
-From: Omar Ramadan <omar@blockcast.net>
-To: netdev-bot+sashiko@kernel.org
-Cc: ap420073@gmail.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	willemb@google.com
-Subject: Re: [PATCH net-next v6 07/12] amt: send the AMT gateway control plane over IPv6
-Date: Mon, 14 Dec 2026 21:22:01 +0000
-Message-ID: <20261214212202.1962680-1-omar@blockcast.net>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179627240022.3146.8274048803110548214@kernel.org>
-References: <20261202043200.286260-8-omar@blockcast.net> <179627240022.3146.8274048803110548214@kernel.org>
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=VhX0zTDR
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 0CE4720F8C;
+	Mon, 14 Dec 2026 23:27:32 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=FLGDMq1XGgefNu8ogwck1jVyxyAtE52H2YwKb2bJC90=; b=VhX0zTDRE4jE
+	PeMKJuFtrYMPWvt4i5mLYhPI2uhwp660+s+soGwmKh+s4zNkzg/VoxD98iu4dxWL
+	wEDq9qWSdNEQ9LpOy5OC7Nnx+Ml9umBzvIltqiWcRNH+5I9Dck7Y8lZ5QPg5VKVE
+	gb0hTTcP8S7PEIDFLHoj8RqpjrNTP8bvdV+80PbdJufCw0IRUkP+QIlRsb5SRG+m
+	QxPSHJZ678cXxGzLKb1ewuEb6yVQ6GAyvpeNYggAbSVAKIWdMY/9BnT6NC9sbBtd
+	C9S8csILz+PXIgrKuo+IdLsID4dYDbvag4jH2BN6j9oEYfkom+MfPmZ/mNeqjlpK
+	4V13cXqlmuzXM2BxVLtFHEtzVjULoGgx7Szms3zaHFTDsYGmR25FwQ4kMqaGtybn
+	lCQItIubSu95ZgIXMvtlU48hC61AAZD/3uDUkv9rs7sIUB/i5TUdyyFhBRO7fCY/
+	5CBUqVCz8/W+f0tREvzgrmQVsFFTj+dSTiPsnv2OIeaY8+FamBiSJqaPU0Kqf6sX
+	6H765q0mTo/NI0Ww4Sv5pmu2jmwDvZh69v47W9QkL04YLUQjo8g46K/VLGtnxrb9
+	DxJ8PR04ieKRBYRJj+HdGHL8Gx4ZccC+KymN3xlq6xa8NDcCCIgUJmHHUy6WQjaF
+	ASTgTgX/04WH3xr6mU4za2RY6pjboYo=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Mon, 14 Dec 2026 23:27:31 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id 6E2AD60A46;
+	Mon, 14 Dec 2026 23:27:31 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BELRTkh114353;
+	Mon, 14 Dec 2026 23:27:29 +0200
+Date: Mon, 14 Dec 2026 23:27:29 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: James Sawyer <jamessawyer@protonmail.com>
+cc: James Sawyer <james@jamessawyer.co.uk>, David Ahern <dsahern@kernel.org>,
+        Ido Schimmel <idosch@nvidia.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+        Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+        lvs-devel@vger.kernel.org
+Subject: Re: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates
+ for local routes
+In-Reply-To: <1KbisKAd2uOBP9U5On8tBgTxhlbvcdom-2qwzVmL2-EGjeKm4BvNiO8e7KYsDHUHT0pMvGeSC89QnXgjvhETAwl1RgsYBr_EkTJTd_W4dJI=@protonmail.com>
+Message-ID: <ea612267-7b71-7b19-1f73-1e7a837ed7a5@ssi.bg>
+References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk> <9c594deb-86c2-bbb4-67c4-8e6a87a7dd07@ssi.bg> <1KbisKAd2uOBP9U5On8tBgTxhlbvcdom-2qwzVmL2-EGjeKm4BvNiO8e7KYsDHUHT0pMvGeSC89QnXgjvhETAwl1RgsYBr_EkTJTd_W4dJI=@protonmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,16 +84,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 03 Dec 2026 04:33:20 +0000, netdev-bot+sashiko@kernel.org wrote:
 
-This is deliberate, and 2/12's message says so: control messages pass no
-netdev, so they stay out of tx_packets and tx_bytes as for IPv4, and a
-drop after the hand-off to IPv6 output is not counted in tx_errors.
-udp_tunnel6_xmit_skb() returns void, so amt_send_ctrl_v6() cannot count
-it itself; the only way is to pass amt->dev, which would also count every
-Discovery and Request as a transmitted packet. A lost Discovery or
-Request is retried, so I would leave it.
+	Hi James,
 
-v7 adds a comment at the call and no code change.
+On Mon, 14 Dec 2026, James Sawyer wrote:
+
+> Hi Julian,
+> 
+> On Fri, 11 Dec 2026, Julian Anastasov wrote:
+> > For the remaining dsts they will get ICMP messages sent
+> > from ensure_mtu_is_adequate(), so ip6_update_pmtu() still can be
+> > called by udpv6_err_update_exception():
+> 
+> You're right, and thanks for the pointer. I reproduced it on net-next
+> 71a58f7ebc7c with your "ipvs: pass correct sk to update_pmtu and on
+> tunneling" v6 applied: an unconnected UDP local client sends 1400-byte
+> DONTFRAG datagrams to a VIP that IPVS tunnels to a real server with a
+> 1360-byte tunnel MTU. Without 2/2, the Packet Too Big from
+> ensure_mtu_is_adequate() puts "mtu 1360" on the VIP route and the
+> client's second send fails with EMSGSIZE. With 2/2 no exception is
+> created and the second send goes out at 1400 again. IPv4 still worked
+> with 1/2, but only because udp_err() also calls ipv4_sk_update_pmtu(),
+> which 1/2 did not change.
+> 
+> That exposed a hole in 1/2. A forged error whose quoted source port
+> matches any unconnected UDP socket on the host (0.0.0.0:5353 in my test)
+> still puts "mtu 600" on 127.0.0.1 through ipv4_sk_update_pmtu().
+> 
+> For v2 I would accept an update on a local route only when the ICMP
+> error arrived on a loopback device. The check would go in
+> ipv4_update_pmtu(), __ipv4_sk_update_pmtu(), ipv4_sk_update_pmtu() and
+> ip6_update_pmtu(), which ip6_sk_update_pmtu() also calls. Errors the
+> host generates for itself, including the ones from IPVS, are delivered
+> on lo. An error from another host cannot be about a packet to a local
+> address, because such a packet never leaves the host:
+> 
+> static bool ip6_rt_pmtu_ignore_local(const struct dst_entry *dst,
+> 				     const struct sk_buff *skb)
+> {
+> 	return (dst_rt6_info(dst)->rt6i_flags & RTF_LOCAL) &&
+> 	       !(skb->dev->flags & IFF_LOOPBACK);
+> }
+> 
+> and the same with rt->rt_type == RTN_LOCAL for IPv4.
+> 
+> Tested in network namespaces on net-next 71a58f7ebc7c plus your v6,
+> with KASAN, comparing the base kernel, + v1 and + v2:
+> 
+>   IPVS local client, unconnected UDP, IPv4  learns 1380 on all three
+>   IPVS local client, unconnected UDP, IPv6  learns 1360 on base and v2;
+>                                             never learns with v1
+>   forged error via the UDP socket path,     mtu 600 on base and v1;
+>   quoting 127.0.0.1                         none with v2
+>   forged errors quoting 127.0.0.1, a VIP    exception on base;
+>   on lo, or an own IPv6 address             none with v1 and v2
+>   forged errors quoting a remote address    exception on all three
+>   IPVS TCP local client over IPIP           works on all three
+> 
+> KASAN, lockdep and WARN reported nothing.
+> 
+> One case I have not tested is VRF. As far as I can tell, an error that
+> the host generates for itself inside a VRF is delivered on the VRF
+> device rather than lo, so with v2 an IPVS local client in a VRF would
+> no longer get these updates. Is that a setup IPVS needs to support?
+
+	Not sure.
+
+> If this direction looks right to you, I'll send it as v2.
+
+	Sounds good...
+
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
+
