@@ -1,61 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266815;
-	b=30QZ05YORO9oQPxON+GBB9dkXlMUD1nGi7ISiplaayo6Ks4bsg7nj6tG9Vw9dbIFjYwp
-	 6pLhdTpdN9CKxeVEgdRNxJpH91jTD/gTBa31H23ps2H6RmoBA5FMVCW0HKso+SqlorZg+
-	 Y+pFuAcefaCT6nIMvtWwPiw44G9T5zhVRrROO88ypCOSExbmxiEB57oke2UI+ge58VCiF
-	 5/lx0OFKnc90YAn4HDAKUvZhFP8rhTbmYaF+sLPPAu6/x1oSCZPDNkUQJFeNFDJd/hwI9
-	 6ujXTx96X4MmjPJJCpXNaux0DqDlBC0TvVXYTZL/8HbwatJHdN8zmgZ6XUSh+bAxWTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266815;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=EUgC/iS760bFtZi50V/YkeJ45R4GRGfsaMQFrnstda8=;
-	b=mTF4t6eOFTri/q/jAqfOH7f4Fq3UFP0p9M5yTPylPDOBEgUVZ4oszK6WziNT+Umn3ifS
-	 A7PPr9pWkwr6EQBv4ftTSQ3M7FD1/IpOXjgS/fKSGUnlFVo5KWYqPZaSAaHARTUa0TLKB
-	 3D00+PfxPZp5DRpP4EGHumkTSyU5DFT9hv6bbCoWXdBN/+OtctwT5LZbbwLQrRggnXHkQ
-	 REqWuPCbfMR0xNPZpsDVMB/Xz8cJifHtpVrpYMDQne7Wgwc4EupWUBDDNTkgS6b6VXdQc
-	 QomnQBdTPKPa0A9cuwEIKnMmZjkjancnlkjJCL/AKG5fcaX6ruGM90Zz2dZbnz8Ax2w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYZmSTtp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797267029;
+	b=e8I+TUv4j86ICquQ2cQHuuSMIVhS7M59ppXnmIanOumMNJky8q+eU6s+/ird40WikzY4
+	 XKLz9xdXSe9rr3omb1xIiQGvMuduy8f6yD2GKS0JHfk/541vOctjgq4nkV0OM2afM74LI
+	 qkfBMFL+Khb8J84yJtnDuVnsRqct/HcUm3ZOtjEE1liVH1d4DLDHNZXQc6etPln0gfvum
+	 GcfINBpT+VyF3D5gmHCO8xXPY5NnpJJfoeZhfNsJlEUNTzqdCO51XFA5MaJkAqSrp4yAK
+	 MsbX7A8yqHRJtYzpBokgkUw8s4j5ve9gBjHrc1NP3U4/J9E16riyHYN4IK9YlXJZw+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267029;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5km7avTF64KDaesjDsvmDjWqMVEU9C54E/GUygbxfKY=;
+	b=o6nuaghjGX6bHtQziM9nheE3hKd85H/s3nzI1A0nFtYIydsxIIUQxz8aeM7fJPd4L6Hk
+	 v5ip5ImjHTBPZGI89XanheO6hH/78ewApC7y2Y4dmuE+OEl8jCE5UOtyMQG0FcOd0VQQn
+	 Mamju57/A20snbvJAdlDU06pqgoDYIwq9eXI5ICMzTPXg+L+a5/UaRMPWdffgfR6F7MTh
+	 CHMm5jMyCRespG6+2zklUbOS3/erYsZ6horzpXqGnk4iVbaFuUwHUc4Ru4eBM+4CJ9Dzj
+	 duRR49qa6W02Of0XdP0rKaPr6eZhr4UlXS8WRr75i/FC6aqpFWK2TXv1AhGZq42k9pg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microsoft.com;
+	spf=pass smtp.mailfrom=microsoft.com;
+	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=SREXdVy9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.137
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021137.outbound.protection.outlook.com [52.101.65.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCEE606A6A9;
-	Mon, 14 Dec 2026 16:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD902606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 16:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD902606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYZmSTtp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212A31F0156B;
-	Mon, 14 Dec 2026 16:46:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266814;
-	bh=EUgC/iS760bFtZi50V/YkeJ45R4GRGfsaMQFrnstda8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kYZmSTtpS+yW/5FLk1Nk4AjSbrdr98D594s2XOc12sH6GpFhjsK3+DcobL4q4oCaj
-	 /d6zYFofZ1MrSY/4kPwQEkGSeFD5f7ATYAaw0ondxte3hFJU2j9hJHAEE7O+zzLcGd
-	 TdwAJboDZnjmfZ3i7QezAt3RDLU1cqUnMobiP8AJSkp0oEIZHwezsH0PJ6B5RndO+I
-	 /QZfAlXdgZL0a5qzFiZ6vEkkM/sq9GEiNNGXAMGKhYBS9XaEE5tP9m6trf/dHoy4Xz
-	 szeh9O+XhMkDqF5RxK96t59DHfqyvAAOGwm5z6rg+W53DyrNWbr8XEnVc/J7IQemS/
-	 cPD52ByQQ/ZHA==
-Subject: Re: [PATCH net v6 4/4] octeontx2-af: Fix BPID allocation and release
- in NIX backpressure
-From: netdev-bot+sashiko@kernel.org
-To: nshettyj@marvell.com
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- rkudurumalla@marvell.com, sgoutham@marvell.com, rkannoth@marvell.com,
- gakula@marvell.com, sbhatta@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org
-Date: Mon, 14 Dec 2026 16:46:53 +0000
-Message-ID: <179726681366.3136.12755008164878815817@kernel.org>
-In-Reply-To: <20261210160712.2112829-5-nshettyj@marvell.com>
-References: <20261210160712.2112829-5-nshettyj@marvell.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=SREXdVy9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aof4+m25z04QaEVaZiBzmoXIqdwRmWjXz0iP0u6ZOnryK3VAB7zCgM78W90rb9GxiWOL+6SGvrSEnqIrv/AZcDXO17aDSiTmIfO3U47bYzYkHKMor4W1H1CACKre5zG+eMPGl14bxzejLRska5AGIgzYvY8y/0nn1RGT/6i0bXOx2RB+k70c6+IvsYUx4ApRWIvMIHY4ONObtqbTYR39uoWFFSujNsc1O4LBw5e0rUZZBcXWWSVBwe2oUfICbRzCUCkX3hCiSHmXsXTKfKJ694/pHUhWAMHvymDRsn5Hkm+sy35SLgk2UUHw5hv7jBzgF+NvPUvibqbzGYxYQIEhAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5km7avTF64KDaesjDsvmDjWqMVEU9C54E/GUygbxfKY=;
+ b=svSxPuxXCIfJn92Bc6G/dknDhgP6I3BQr5cq2MkHvduhSIjFkuX8txGqkibFNOMd+sp7EoJvEMpYdMpyfD2BgxhuGz/HH8eVQjQYt0h9cBLKl8+dE+9ek/Rpwy9vIgoaR+LkeYUoAI1MS5+YdUdfILLl4lq7K/W6PiUFx2PIZ44UychxlkPYAnjCZiKqiYMf3OzGiqigdNErdvLd4XlADKpnB0eLi8NS+u9C04ulCDQwgHxWKEoJGf8yXq5wLqcFxwNNKCPtuAxZwiLrZlV/DYkEhLHtiyvv2Jp7W6Pe1dK4nC0ZLj3mVHq1B4Rddhawk4j7A8UmnQdVWK3SSzf1GA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microsoft.com; dmarc=pass action=none
+ header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5km7avTF64KDaesjDsvmDjWqMVEU9C54E/GUygbxfKY=;
+ b=SREXdVy9u81UTFFOkTxp54+Gb74KtawYWucIh+A5zoZppV1IFUqXx7Hqaqi14xEvap55mrHaU6DncrebIdy1aPLCqd0a29CrfXPVyboAfnGvcPaCxdwMo8lR+fcK2X0/Sg8VB/l/RHiEEt804ICEGU0B0DaePmR+NePvxR//FXc=
+Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com (2603:10a6:800:212::5)
+ by PA2PR83MB0668.EURPRD83.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 16:50:23 +0000
+Received: from VI0PR83MB0590.EURPRD83.prod.outlook.com
+ ([fe80::245:55d0:d602:ba81]) by VI0PR83MB0590.EURPRD83.prod.outlook.com
+ ([fe80::245:55d0:d602:ba81%4]) with mapi id 15.21.0731.000; Mon, 14 Dec 2026
+ 16:50:23 +0000
+From: Felix Marti <felix.marti@microsoft.com>
+To: Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston
+	<matt@codeconstruct.com.au>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>
+CC: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Subject: Re: [PATCH net 2/2] net: mctp: test: fix gateway output test teardown
+Thread-Topic: [PATCH net 2/2] net: mctp: test: fix gateway output test
+ teardown
+Thread-Index: AQHdi+s2Fgtgq33SqkeXVNX77+Icbg==
+Date: Mon, 14 Dec 2026 16:50:23 +0000
+Message-ID:
+ <VI0PR83MB05908114FF2E3B74F23797ACF2502@VI0PR83MB0590.EURPRD83.prod.outlook.com>
+References: <20261213-net-mctp-test-fixes-v1-0-7e1c1cc87e23@microsoft.com>
+	 <20261213-net-mctp-test-fixes-v1-2-7e1c1cc87e23@microsoft.com>
+ <fe77c4fd19e0236a0d7bb50dfb2791967162e0e1.camel@codeconstruct.com.au>
+In-Reply-To:
+ <fe77c4fd19e0236a0d7bb50dfb2791967162e0e1.camel@codeconstruct.com.au>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microsoft.com;
+x-ms-traffictypediagnostic: VI0PR83MB0590:EE_|PA2PR83MB0668:EE_
+x-ms-publictraffictype: Email
+client-request-id: c089467b-0db3-4046-a12b-56f97f097a3d
+request-id: 7f934fe3-06e5-4c63-19f3-08df5a0258c9
+x-ms-office365-filtering-correlation-id: 7f934fe3-06e5-4c63-19f3-08df5a0258c9
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|56012099006|11063799006|4143699003|3023799007|38070700021|18002099003|22082099003|7146999003|261022105027099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|10067099003;
+x-microsoft-antispam-message-info:
+ lrsdz3tAQ6owp0hqXUo3fL3+2PvDeNBkD2s55X7yodiLcNbnzpTw7098Sq6gkek5IPTuzwClMBrD/glYmS5FkuCQ6Km/Q39F5j2Mye0awz+frPWEEKAmoLglZwofNrmfZTtZJ4lqGD16pq4OYKTHFNJuEWJH8EIPlK2GkAr5YjEGUhwil/QqzGbA/IX12S6n3KqOZyX9Pr+1YEI8bRBqbhq7DKciavec9xBOQzuqXKBglGkgkhZExd2kH9YnYulQcXOmcPgUxGonbTgthvnz0K03OguHdaUrjAZ6iFzF3ulRT13qIiHlvUTOAG2Tvu6GA5u5uwWomDkS0lZyI8+4k6iB6RU4ASfHaXWOs6urW0zSofHfNXu1ImPNXoHydmXvuv3Rx9BchAdeVWK2jT+6o3uDFvp3OoE+EeA13ZNQnOE2SiPfKn0ko20wmzKyRS0bLmFMSEQlTOoRSifIapapBif/MIzfSeEmU7em12KnPeGwWEbZXPVjasGRqjXbtqphsxqjdmkzNnWNC5esCPfxmb6qy7bI0oKkd0OMOGpZaQXGZJs0yz0K6hw0VLARGeUE9EENgIcCPtgpVq6J+A55GO0qCsbfhbKupZGSglTYfZwMfT42VqCkLHvN9D9O8giemfFBlcqeBQBIMVJ9YIZiJyEGYuimUJNojNzMVu+4LvIddTR+Fzk3VDcFiKk2MQeNjLLdA1Gbf/dqsaARsJiX9bLwxl0MuuZiXFsq965K7fo=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(56012099006)(11063799006)(4143699003)(3023799007)(38070700021)(18002099003)(22082099003)(7146999003)(261022105027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?l9yRfj0WH0imVIasF/cVSgBk8sq8z5wbemaOVQ3nAB5Z61ooaqtLwJGQCzsi?=
+ =?us-ascii?Q?jR0ajWxnqLCLlJAXRRJxuloRacTuJONuGSUPe7GY8ps4QC36cqxfYatUJ9mE?=
+ =?us-ascii?Q?CnOb2SLejPXPOfJBrcjj5sZxlgz59MSw/kKl8D91RLt2JrRMYgLGXHRNRg7S?=
+ =?us-ascii?Q?mKndw0TcMOpzd/6cKDD045gcTHgyxU9KIrtFlp2htoVuZ8uomYCyizUT5ajd?=
+ =?us-ascii?Q?DPwaf4cQecBA+1JxBJbx1LXIqGxKBqrxJHBiAmb/fgT20H/bHopfInXj9LID?=
+ =?us-ascii?Q?NM/cYSzxmPeV3vRGDSDGL9p/OC72EEQWAlw90PYqFThGe3lupXXsRAlRjf5X?=
+ =?us-ascii?Q?5sNZXK8Khg669rGxFgy4hJvtBsLIdS6qxcIhHrK4JSYsOHY+0h/IqgPpTdkv?=
+ =?us-ascii?Q?mJjdQedl0guygjjsYdX4azvktaQmM/jLA3ERn0OxYamMRY8VGpBjTnjUI8LC?=
+ =?us-ascii?Q?1x2IFqtfXEjSjZsJIdZqCQZ+YzaMQpMifYDvdBY60iHA5qkM9G8G7pZY7qtP?=
+ =?us-ascii?Q?ernnkaZni5a8YgwFevt3jlJDoJ/5e6dFjRvYD1lDzDK0n6jl9+mNIuTiBC9q?=
+ =?us-ascii?Q?leNe4OV4sH7lFAzwgPVc1V7R6WEUxjsyqOC5qIlAMi11ejX0uTSHPV7MT8c4?=
+ =?us-ascii?Q?yQyU9qrXLE/AHCGxClxSSyV27+0FNkk5PXbF5KqFzIIpmFURkJm18hzWE9wL?=
+ =?us-ascii?Q?MFycSZ/jy2Kf/HdOt3+wMlO3vt6ruiahZYoRvLIqX6DCDdGM7q4TPnevqURC?=
+ =?us-ascii?Q?rfzuR3nKcvB67o/UedAW9HPnjUguw7JTbGuPUBNZ8cHPYMI7Ap6R2fr+I4tp?=
+ =?us-ascii?Q?LqURDOJjY6AN77Qk0ACA9wZBRP1M3mUx3rgXw21IfHtjxPGwryytAj8ol86P?=
+ =?us-ascii?Q?FzRSa577z9waiLtVsc1jM3iuIidYjjuEynSLC1zrgAAep1hWb3MkVMDO7Jqg?=
+ =?us-ascii?Q?sQoIZ4Re5BrTMviy5EB3ehb96mmaCzhE+y5GkwJEFiE4Ts1XNWuV5gjmwZU7?=
+ =?us-ascii?Q?DnQeZQmy9BeFqL/nV4RFYtF2Vc/xeQpqhz6D0fT7BpN/BcEugFOWcwUlbkVE?=
+ =?us-ascii?Q?bH6sLstca2ilRc1AKuO4A0UUiXnQPMDZ4Rybp+Nqe/ALz8VQFAjtZmLmAC2y?=
+ =?us-ascii?Q?9oJiURZLdDC6KNtQsDnkc6tdcEn69XKE9oDkvUGgfIT+41yuttZIecXojb3C?=
+ =?us-ascii?Q?JxrrtfKK3GrE2X3YV2RXjlP6fDelJFxK0re7SvJBYl7ZElK4pEC9zmQJgdwL?=
+ =?us-ascii?Q?Mrwe/buFpQi8ctMsf6CvYU1UXMJdJBDrV0iYAPnmlJZliY1rxESYygtP6leV?=
+ =?us-ascii?Q?E6mikuenYNFSmLDLBRGTEd+rH8In1MtFzhsedbbAzFf8A8KVLRviJY9+SZZ7?=
+ =?us-ascii?Q?F/iFjPHbUq6B9vqiHC3PFNAiRzydhk/JST1juUjBbe4xKl+FcSpFq0PIrtDZ?=
+ =?us-ascii?Q?qU6nk45GCOiUMbQchvcxKuTS0xDupAYXRc3YyTXyvGZQZpYZMensHFQYxr6M?=
+ =?us-ascii?Q?XefV68NyEqkXKD9cppgmL+dMAwQQFQVcXGXbFbfxoET2srr6exw3mjH7A1/F?=
+ =?us-ascii?Q?S41+smjfNhqJpwLW/m0p/+KfWHkL0ND/olQ9hJb1JXDShzFJNVlXK2q1PP8/?=
+ =?us-ascii?Q?jDdsKT1a68EtB95W6d5ZMRQzJI5j4lSZqTYMo8bB6M18NpTvFemiIqzaBSm3?=
+ =?us-ascii?Q?uKieMQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,254 +150,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: microsoft.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: VI0PR83MB0590.EURPRD83.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7f934fe3-06e5-4c63-19f3-08df5a0258c9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 16:50:23.5836
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: SlD33p3zCvJGgUelY2Ue11ArR6YbPZZqkipGMHM5Y68nmyFuprN0KQYjvjDUaGT23g5WkQM2K96TaUQPMhBIhSz7trUyx5nzh7pAaR4zSWc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR83MB0668
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 · Medium: 0 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] nix_bp_enable() still leaks LBK BPIDs when it gets a
-  NIX_BP_ENABLE or NIX_CPT_BP_ENABLE for a channel that already has…
-- [High] The rewritten nix_bp_chan_disable() treats BIT(16) of
-  NIX_AF_RX_CHANX_CFG plus fn_map ownership as proof that the BPID in…
-- [Low] The commit message says the old out-of-bounds __clear_bit() in
-  nix_bp_disable() is something 'an LBK VF could trigger', which…
-
---
-
-octeontx2-af: Fix BPID allocation and release in NIX backpressure
-
-This commit changes nix_bp_enable() to allocate one BPID per channel
-before any channel register is written, and to report the BPID actually
-programmed on each channel. nix_bp_disable() now frees only the BPID it
-reads back from a channel, and only if backpressure is enabled there and
-the caller owns that BPID. The commit also snapshots the request fields
-with READ_ONCE() and treats chan_cnt == 0 as a no-op.
-
-> - In nix_bp_disable(), release only the BPID read back from the
->   channel. Release it only if backpressure was enabled on the channel
->   (BIT(16) set in NIX_AF_RX_CHANX_CFG), the BPID lies in the LBK free
->   pool and it is owned by the requesting pcifunc. Previously a BPID
->   below free_pool_base (e.g. the reset value 0) caused an out-of-bounds
->   __clear_bit() that an LBK VF could trigger, a redundant disable could
-
-[Severity: Low]
-
-Does "that an LBK VF could trigger" understate how this was reached
-before the patch? It reads as if a misbehaving VF were required. The
-in-tree otx2 driver looks like it hits it during normal interface
-bring-up.
-
-otx2_open() -> otx2_init_hw_resources() always sends the CPT disable,
-LBK VFs included:
-
-drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:otx2_init_hw_resources() {
-	...
-	/* Default disable backpressure on NIX-CPT */
-	otx2_nix_cpt_config_bp(pf, false);
-
-	/* Enable backpressure for CGX mapped PF/VFs */
-	if (!is_otx2_lbkvf(pf->pdev))
-		otx2_nix_config_bp(pf, true);
-	...
-}
-
-If hw->cpt_links is non-zero, nix_bp_disable() does not return early.
-The old code then called:
-
-	rvu_free_rsrc(&bp->bpids, bpid - bp->free_pool_base);
-
-for a CPT channel that was never enabled. Its BPID is the reset value,
-so the index is negative.
-
-The generic __clear_bit() turns that negative int into a huge unsigned
-long bit number. The write would then most likely land at a wild address
-and oops, rather than corrupt memory next to the bitmap.
-
-Could the commit message name this trigger, so stable backporters can
-judge urgency?
-
-  otx2vf_open() -> otx2_open() -> otx2_init_hw_resources()
-    -> otx2_nix_cpt_config_bp(pf, false)
-
-This depends on cpt_links being non-zero on the affected silicon and on
-the reset BPID being below free_pool_base. I have not confirmed either
-of those.
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> index 153a41ce791c0..0f74f114feb4f 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-
-[ ... ]
-
-> @@ -599,20 +600,61 @@ static u16 nix_get_channel(u16 chan, bool cpt_link)
->  	return cpt_link ? chan | BIT(11) : chan;
->  }
->  
-> +static void nix_bp_free_lbk_bpid(struct rvu *rvu, struct nix_bp *bp,
-> +				 u16 bpid, u16 pcifunc)
-> +{
-
-[ ... ]
-
-> +	/* Only release the bpid if it is owned by this function. */
-> +	mutex_lock(&rvu->rsrc_lock);
-> +	if (bp->fn_map[idx] == pcifunc) {
-> +		rvu_free_rsrc(&bp->bpids, idx);
-> +		bp->fn_map[idx] = 0;
-> +		bp->ref_cnt[idx] = 0;
-> +	}
-> +	mutex_unlock(&rvu->rsrc_lock);
-> +}
-> +
-> +static void nix_bp_chan_disable(struct rvu *rvu, struct nix_bp *bp,
-> +				int blkaddr, u16 chan, bool cpt_link,
-> +				int type, u16 pcifunc)
-> +{
-> +	u16 chan_v = nix_get_channel(chan, cpt_link);
-> +	u64 cfg;
-> +
-> +	cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
-> +	rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
-> +		    cfg & ~BIT_ULL(16));
-> +
-> +	if (type != NIX_INTF_TYPE_LBK || !(cfg & BIT_ULL(16)))
-> +		return;
-> +
-> +	nix_bp_free_lbk_bpid(rvu, bp, cfg & GENMASK_ULL(8, 0), pcifunc);
-> +}
-
-[Severity: High]
-
-Can BIT(16) in NIX_AF_RX_CHANX_CFG be stale here after an FLR?
-
-__rvu_flr_handler() calls rvu_nix_flr_free_bpids(). That returns every
-LBK BPID the VF owns to the bitmap and clears fn_map, but leaves the
-channel registers alone:
-
-rvu_nix_flr_free_bpids() {
-	...
-	for (bpid = 0; bpid < bp->bpids.max; bpid++) {
-		if (bp->fn_map[bpid] == pcifunc) {
-			bp->ref_cnt[bpid]--;
-			if (bp->ref_cnt[bpid])
-				continue;
-			rvu_free_rsrc(&bp->bpids, bpid);
-			bp->fn_map[bpid] = 0;
-		}
-	}
-	...
-}
-
-I could not find anything on the FLR or NIX LF teardown path that clears
-BIT(16) or the BPID field on the VF's link or CPT channels.
-
-Consider this sequence for an LBK VF:
-
-  before FLR: link channel holds BPID X (pool idx 0) with BIT(16) set,
-              CPT channel holds BPID Y
-  FLR:        rvu_nix_flr_free_bpids() frees X and Y, registers unchanged
-  re-attach:  NIX_CPT_BP_ENABLE
-                rvu_alloc_rsrc() returns idx 0 again, so X is now
-                programmed on the CPT channel with fn_map[X] == pcifunc
-  then:       NIX_BP_DISABLE for the link channel
-                nix_bp_chan_disable() reads stale cfg: BIT(16) set, BPID X
-                nix_bp_free_lbk_bpid() sees fn_map[X] == pcifunc, frees X
-
-X is now back in the free pool while the CPT channel still has it
-programmed with backpressure enabled. Another LBK VF can then be handed
-X. That VF's auras and CQs would throttle this VF's CPT channel.
-
-This looks like the case the commit message says is fixed ("a redundant
-disable could free a BPID still in use by another channel"). Ownership is
-checked per pcifunc, not per channel. That means a stale register value
-looks the same as a BPID the function currently has programmed on a
-different channel.
-
-Should the FLR path also clear backpressure on the function's channels?
-Or should BPID ownership be tracked per channel?
-
-[ ... ]
-
-> @@ -784,48 +820,56 @@ static int nix_bp_enable(struct rvu *rvu,
-
-[ ... ]
-
-> -	for (i = 0; i < req->chan_cnt; i++) {
-> -		chan = chan_base + i;
-> +	for (i = 0; i < req_cnt; i++) {
-> +		bpid = rvu_nix_get_bpid(rvu, pcifunc, type, req_base, req_cnt,
-> +					bpid_per_chan, i);
->  		if (bpid < 0) {
->  			dev_warn(rvu->dev, "Fail to enable backpressure\n");
-> +			if (type == NIX_INTF_TYPE_LBK)
-> +				while (i--)
-> +					nix_bp_free_lbk_bpid(rvu, bp,
-> +							     bpids[i], pcifunc);
->  			return -EINVAL;
->  		}
->  
-> +		bpids[i] = bpid & 0x3FF;
-> +		rsp->chan_bpid[i] = ((req_base + i) & 0x7F) << 10 |
-> +				    bpids[i];
-> +	}
-> +
-> +	for (i = 0; i < req_cnt; i++) {
-> +		chan = chan_base + i;
-> +		bpid = bpids[i];
->  		chan_v = nix_get_channel(chan, cpt_link);
->  
->  		cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
->  		cfg &= ~GENMASK_ULL(8, 0);
->  		rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
->  			    cfg | (bpid & GENMASK_ULL(8, 0)) | BIT_ULL(16));
-
-[Severity: High]
-
-Does this still leak LBK BPIDs when NIX_BP_ENABLE or NIX_CPT_BP_ENABLE
-arrives for a channel that already has backpressure enabled?
-
-For NIX_INTF_TYPE_LBK, rvu_nix_get_bpid() always takes a new entry from
-the free pool:
-
-	case NIX_INTF_TYPE_LBK:
-		/* Alloc bpid from the free pool */
-		mutex_lock(&rvu->rsrc_lock);
-		bpid = rvu_alloc_rsrc(&bp->bpids);
-		...
-		bp->fn_map[bpid] = pcifunc;
-		bp->ref_cnt[bpid]++;
-
-nix_bp_enable() never checks BIT(16) or the BPID already in
-NIX_AF_RX_CHANX_CFG. The second loop clears cfg[8:0] and writes the new
-BPID, so the old one is dropped without a call to
-nix_bp_free_lbk_bpid().
-
-nix_bp_chan_disable() only frees the BPID it reads back from the
-register. The overwritten BPID therefore stays set in the bitmap, with
-fn_map == pcifunc, until rvu_nix_flr_free_bpids() runs at FLR.
-
-Each repeated enable from an LBK VF (for example a guest or a VFIO/DPDK
-driver) would remove chan_cnt entries from the pool that all LBK VFs on
-the NIX block share. Once the pool is empty, rvu_nix_get_bpid() returns
-NIX_AF_ERR_INVALID_BPID to other LBK VFs and nix_bp_enable() returns
--EINVAL.
-
-The in-tree otx2 LBK VF never sends an enable. Still, the commit message
-says "Fix the leak by allocating one BPID per programmed channel", and
-this path leaks.
-
-Should the enable path reuse the BPID already programmed on the channel,
-or release it first?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210160712.2112829-1-nshettyj%40marvell.com
+Hi Jeremy,=0A=
+=0A=
+Thanks for the review. I'll send v2 to net-next, as you suggested on=0A=
+1/2.=0A=
+=0A=
+> If you're concerned about processing arbitrary skbs (the AF_PACKET=0A=
+> reference above), why remove this check?=0A=
+>=0A=
+> Is it to preserve the cleanup paths? In which case, we may want to=0A=
+> implement those via kunit_add_action(), which might save some logic in=0A=
+> the test case too.=0A=
+=0A=
+Yes, it was so that a fatal assertion couldn't skip the cleanup. v2=0A=
+destroys the device through a kunit action instead, so the assertion=0A=
+stays and the skb allocation check becomes a plain assertion.=0A=
+=0A=
+> I am not super enthusiastic about doing the entire test under the mutex=
+=0A=
+> here, it's not what happens in the actual dst_output path. Would using a=
+=0A=
+> non-stack neighbour make this better?=0A=
+=0A=
+Yes. v2 allocates the neighbour and adds it under neigh_lock, as=0A=
+mctp_neigh_add() does. Unregistering the device then removes and frees=0A=
+it, so the lock is only held for the insert.=0A=
+=0A=
+> I'd prefer we keep the KUNIT_EXPECT_EQ() at the same site as the call it=
+=0A=
+> is checking, is there a particular reason for moving it?=0A=
+=0A=
+No good reason; v2 puts it back.=0A=
+=0A=
+> OK, but the important thing is that we're properly cleaning up the dev;=
+=0A=
+> this comment only makes full sense in the context of this particular=0A=
+> change.=0A=
+=0A=
+With the header_ops now static and the device destroyed by the kunit=0A=
+action, that comment is gone.=0A=
+=0A=
+Thanks,=0A=
+Felix=0A=
