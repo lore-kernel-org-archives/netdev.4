@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239278;
-	b=ASDYsYayL99GDIN/H/2jx/4FVohE6zDVL4J3mP7xCc+fWRNRru1sSQEnEPjgK97rBYaO
-	 uzslt6fMNYSReWnc4E1JqV3SOjnwf43xVDt/VuQ1QyzJR15FO4hyqihLb6qCKWqUNemIs
-	 93At8K3phW+X8L/LhVQpb0Fr5jxkR8aNXMyGAzhQy/ApFmuCc1sBbmZTxd0gakr1YfwNc
-	 UoxHgXch4I0i09XfdQe63YfSChPskW1hJVuHJOQzRNy6tun0q0sOSAE3VSoKtHFjq+T+l
-	 DnDRT45jXNEBGxRRJebjKFABOYvnrzeQqTCaEqM8Drn8EHcJLLTlA+GJ4gF7cprbF1A==
+	t=1797239273;
+	b=xusc4YJj5o2YhQcbiuulhPMisjq1ObshETalh6LoS8axmRH3L8lcircumo9N0XI9WZMM
+	 ayurdoTAr9gAK3CZHPbWKv//Wm+F2TQJUAZBZhs9FWCD4rUaBhNLOEi1PGw7jr/+uzD0K
+	 yxK57QuT+9oyxYxaEA2kX5DAYaPg9LM6wsZ8Ph4HDOagybtMmF0isEyc1l8HI9n07SPRy
+	 Js/igVrLV6K5el5116QKCbl870FXu40wYhkNTXNgLVdMg8mQcmMYXBGjzuaxR5xGrew6F
+	 p2I60vaet4OBEYw5+vX7Efg7SSpk76htvMhv4wgkJAhl9+uldm/Fps25vA5DvYRyiWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nVil/05EhRO2WIroDuZrt1Ja9YJf6EskuTcOVvzJuKE=;
-	b=CN+TMrWhgVmCcBiyDAxZaGgJbHY1iCjyai01xDZhEA0MVLlqD/aM8zsuOhCskOiH5/RL
-	 30uULnN5Ugrodd9bGGeG1dt7liC32QHGUBeiHMkb8nMuww8CXIt3j6SnvBmdixmbBIeqM
-	 dJ/ndoEQ9eEgt5oaxN4gKS5FjMVrMD1teO1oRfMhKcKPnF2Zl2dl8aaHPMXIAMizFpxuH
-	 n6tXYIHzRb1W0ug4pOwYDI11CuK7Wj/6y+Y+Ekq3GC4/lAY/Igs9J5zYdZv/jZUCFkjtq
-	 lDjxHHJw93b6XWBAXrXKdJqWH/CC7cM3zJ4mfrca7y5zJZRUH61cM+EtYx087GoteeA==
+	bh=XlwecOTUxWhTRkmlGEZMQHzEwHE4maCnGDTBh1HYMMY=;
+	b=ARPj0rhucZ+2tR3U6uAokMFKX5F9XpUZWXLhOg2PBe8uLE7NXli53w1KKNWaaQ68/83k
+	 D9XcQqzxiQCOCCquLg3iMFvGzT/0673KLyb0kzVdT3kDyvfFOEkywQQVj+HcCZYSRxv7M
+	 J8uBMtlx9+blJVmDJiqpCwct5XQJW6dd/mti92WiCnLZPR8SlT31YrUlliAa5ktpzw1A+
+	 UHzEpnVjlFz3Ds1LxwWWb6CQWKzh0MpFJHv0bYezAnJugPiXigKHx1sPJ/N8azoVATO0U
+	 Q56m1Vf8CjuGoptuMFzy3lt+pfb2EYXzkTTb4o3XHPntealNkxCKTJAg6PiJLg+Rhtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy0xbJNU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEZWbkAv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C90606D21F;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CF960A3817;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sy0xbJNU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930A61F01D5D;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEZWbkAv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A71AB1F01579;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=nVil/05EhRO2WIroDuZrt1Ja9YJf6EskuTcOVvzJuKE=;
+	s=k20260515; t=1797239273;
+	bh=XlwecOTUxWhTRkmlGEZMQHzEwHE4maCnGDTBh1HYMMY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Sy0xbJNUN+KjQp9dK7HP2RtE+ivZ6uvt9SIMT5B9eUEx1JrdElvHUqJu9kVRk7FO8
-	 /ZHsBV86O59v5CchN1vzseL48mwn8zFLxMTdP9wcM9eeWcwsXvbcypKRkpOECPyrhY
-	 W1X1o6weLw93y1tiXApAE9QRdhgtXBE7LhahBYNhZ5WBkeSEc7P7hen8p8W2VagfuW
-	 85EiP2ftthFxf1y13h+ibzFp2SpuzvLXVpGaVh+YWkpVM16X4BDZxvLQQ0aOaJZO4H
-	 BCOg1wh4GPMXn6eGaNHVw+UqmNRQyrIJojqBHGtGyGqojugHePpS0Vqi0rCvVUtSnV
-	 hgQo4dcqU9cjQ==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
+	b=AEZWbkAvNQQ9LSqj7+2/8nVR0FEdLzzp6LicnPAw95Hw4ypX9em6SJCyfPgaaJZvC
+	 wBfv2ogavDD2/q7Yov9cbpU0fJpXtjLG7uF0QrOfCSBPv+yfXobwAX3odfDfDSAR9I
+	 TZp3YfEtubZgNcx8a8OAga0HioZO/5itN+BBT0Dyb1cxO2hDf+X7CoYoZgFg65GUSy
+	 jHYJbR7ZbdXQz8FMy2gzWZ5P/GOzZcdARy8sd/NX44bMiojeotm8z1d+AIo6Do9Dki
+	 zL7mnXATqQBTtCzgdUwyGKNwAoLaRE0CxlodXvnpCpdJxB+KmyHj5v34VY/7Gnqefz
+	 LGMyxGDHy3UqA==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
-	stable@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	Paul Barker <paul@pbarker.dev>, Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
+Cc: Paul Barker <paul@pbarker.dev>, linux-renesas-soc@vger.kernel.org, 
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Jacob Keller <jacob.e.keller@intel.com>, stable@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
 	Sergey Shtylyov <s.shtylyov@omp.ru>, Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, "David S. Miller" <davem@davemloft.net>, 
-	Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>
-Subject: Re: [PATCH net] net: ravb: request the IRQ after driver state is
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Subject: Re: [PATCH net v3] net: ravb: request the IRQ after driver state is
  ready
-Message-ID: <20261214-notorious-pumpkin-pig-b9a185@quoll>
-References: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-magnetic-yellow-piculet-e5da94@quoll>
+References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,30 +63,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:20:44 +0800, Yuanfu Xie wrote:
-> ravb_probe() calls ravb_setup_irqs() at
-> drivers/net/ethernet/renesas/ravb_main.c:3060.  That registers
-> ravb_interrupt() with IRQF_SHARED (:2940, :2948).  priv->addr is
-> assigned at :3091, priv->lock is initialized at :3100 and
-> priv->ts_skb_list at :3143, so an interrupt on the shared line can run
-> the handler before any of them is ready.  The natural window is only
-> the short interval between the IRQ request and those initializations;
-> the test widened that interval deliberately to make it deterministic.
-> 
-> The handler's early-out is !pm_runtime_active() (:1270).  A device
-> starts with disable_depth == 1 (drivers/base/power/runtime.c:1864) and
-> pm_runtime_active() is true while disable_depth is non-zero
-> (include/linux/pm_runtime.h:170-171), so the guard lets the handler
-> through.  The handler then takes the zeroed priv->lock (:1273) and reads
-> ISS through ravb_read() -> ioread32(priv->addr + ISS) with priv->addr
-> still NULL (ravb.h:1175).  In the test kernel below, which uses the
-> generic iomap path, that read warns and returns 0xffffffff; the
-> all-ones status then reaches ravb_timestamp_interrupt() (:1247) and
-> ravb_get_tx_tstamp() (:721), which walks the never initialized
-> priv->ts_skb_list (:741) and dereferences NULL:
+On Mon, 14 Dec 2026 15:33:57 +0800, Yuanfu Xie wrote:
+> ravb_setup_irqs() registers ravb_interrupt() with IRQF_SHARED before
+> priv->addr, priv->lock and priv->ts_skb_list are initialized.  An
+> interrupt on the shared line can therefore run the handler with NULL or
+> uninitialized state:
 > 
 >   BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
 >   Read of size 8 at addr 0000000000000000 by task repro/82
@@ -101,50 +85,31 @@ On Sat, 12 Dec 2026 03:20:44 +0800, Yuanfu Xie wrote:
 >   BUG: kernel NULL pointer dereference, address: 0000000000000000
 >   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 >   RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->   CR2: 0000000000000000
 > 
-> On R-Car hardware ioread32() is a direct read of priv->addr + ISS, so
-> the same path faults at that read.
-> 
-> Found by a static analysis of probe() ordering in this driver.  The
-> test used loadable modules and did not modify the driver or the rest of
-> the kernel.
+> Found by static analysis of the probe() ordering and reproduced with an
+> unmodified driver on a KASAN-enabled kernel.
 > 
 > Move ravb_setup_irqs() after netif_napi_add() and before
-> register_netdev(), so priv->addr, priv->lock, priv->ts_skb_list and both
-> NAPI instances are ready before the handler can run.  A failure now
-> goes to out_napi_del, which undoes the NAPI registrations, the MDIO bus
-> and the coherent descriptor memory exactly like the existing
-> register_netdev() failure path.  INIT_LIST_HEAD(&priv->ts_skb_list)
-> moves next to spin_lock_init() so the list is initialized with the
-> lock.
+> register_netdev(), so the driver state and NAPI instances are ready
+> before the handler can run.  Use out_napi_del for the new error path.
 > 
 > Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
 > Cc: stable@vger.kernel.org
+> Reviewed-by: Jacob Keller <jacob.e.keller@intel.com>
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN, lockdep and
-> DEBUG_SPINLOCK, using an unmodified out-of-tree build of ravb and the
-> fixed build.  The test used loadable modules and did not modify the
-> driver or the rest of the kernel:
+> Changes in v3:
+> - Dropped the INIT_LIST_HEAD() move as requested; it can be sent separately
+>   against net-next.
+> - Restored the BUG signature and the IRQ call trace.
+> - Removed the sentence after the tearline.
+> - Kept Jacob's Reviewed-by from v1 as the core IRQ ordering fix is unchanged
+>   (only dropped the unrelated INIT_LIST_HEAD() move); CC'd for confirmation.
 > 
-> - Unpatched: the report above appeared in 5 of 5 boots (19, 20 and the
->   earlier runs 07-09).
-> - Patched: no report in 1 of 1 boot (18), and probe completed and
->   printed the base address.
-> - Module build with W=1 and with default options: no new warnings.
->   checkpatch.pl --strict is clean apart from the expected Missing
->   Signed-off-by on this unsigned draft.  The patch applies to master
->   b3b75d4f18c4, and the ordering is unchanged from 7.4-rc6 to master.
-> - Normal traffic was not exercised: the test used a simulated device.
->   With CONFIG_DEBUG_SHIRQ the probe error path replays the handler after
->   free_netdev(); that is a separate pre-existing devres ordering problem,
->   and the negative control above covers only the success path.
-> 
-> A reproducer is available privately on request.
+> Link: https://lore.kernel.org/r/20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn
 > ---
->  drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
->  1 file changed, 5 insertions(+), 7 deletions(-)
+>  drivers/net/ethernet/renesas/ravb_main.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
