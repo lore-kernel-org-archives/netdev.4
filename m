@@ -1,86 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213570;
-	b=5opH5WxLV6K/9qp8V/NMoAJma2oMnNIl0K4mWeWvQkJPd4f35H+24YDN1/utNodkOuqo
-	 l04Xl52T42z9vM34aTAO5dnq41cP8FPytto0/1iQxumNSpNFv1JFDd07va7t5lRyYr/NK
-	 eBEmoFKdAeXpO2dwllJzbLgQ7+90Ada9bG8MD32xvvk2rIsg9Q49jk0tcQ5FSgqEYeYzm
-	 fSVRDmKhYdZhaQiN9bNQtu/RseH6Va+yu6UVjwkUHv07WG1HX1IuU3kmC7Ch7oX6hE1Xz
-	 n/Ew1xIvlZLYs+7ew/uOABR9d38POZuagMoC7iSpV+aPU2AyrGamLRAq+6EFQKdpkJQ==
+	t=1797213743;
+	b=A2kIlrLgB23cM5ybv2j9MHLxAvCJ3ajhsF+D3Hw2TsWiqts7etunbEtvsyPA/oQrB2QU
+	 OkCi8gwlka9s75KSlbvQA3/PoVSpFwFFAyU5EE5xQXskACxQ48Yai6moWDXNH2rMl51Zs
+	 weL/E7mf++IHmMZEgAgsySWu0kLwuE7GYVWpVrEES8NSd7jDtcftl6+tCq63qd/gzg8PI
+	 AoUTWiw+FXCwKm6sz5auXiz+bWAXVuhgHP5F5NW7vLMWhQtnHkgfLbg2zXZPEvng+VIvU
+	 RH7XBCE41NgSw0d8Jx1dKzH00mYC2oAQl6gPUo++Y3wNaveX2DFURMIAizFkr9YP+lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213570;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=rDhPtJQFCJH14Tc266oMjY9/y9VSWRjuAz+rc8GyxMw=;
-	b=3aUPW3/RVbsj9T5INUQVoIzTMpG335HJ4uYsloEiCRdJnRYwmDJQ1tL64dP04ZTQU2Pz
-	 ehQaWEJlvuKq+iimYybKMgx7nRdLW+vA3NJo5NzgV+ISjwT4GCl6go8NLANmX/3pzr+n9
-	 mbroMM+sTIy9AJCrZC0ZK8sjCRxge8IyWaZceqdzSx3x6W+BedPfcXyM1I/QNxaimF1OW
-	 mWrapB9YgcFaL1iVzdLtNrgnaOfo92J1O0eP5vrubORRBCMojGqUUTLj+2K7wzWv5QfZW
-	 PIMl7oCZNTOmxp4zshMM5g90F6fhbUIa0XM123VGcVATarA++s6O8Vm7kOfByeJQQtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213743;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rvWvB425bll8LxgRqLd2wJiHaiCMOZ++G3djFdoJ2jM=;
+	b=1dUHT7bT+oLwwKkkI/dtBAKIzopeHFORvnXDJxDHOVJVbOf0Vkwo+ZkGKO6aMIHWP6dk
+	 lvIJOLV55jb5asSLfrmcJzM+in+p/sUZwILONIXq7/k5Mpvk3FhkBT64xeT7K1/TFXvPz
+	 Bhd9YpJAnnK3sMH/8+87C9mVrscvVecGRD3ibVdtzuGgg72HwmMO3dVU5DY/eIkWjoSpA
+	 L15a7brkW4NscfsdcSPF7lg7FQhrP/rRNdgtzcKx4SXvufy8gxW4QQhm1xblHVhBA4nit
+	 lA+mo3GPX9TLvuAISdkRujUMCwPa5yfGu0EsU9aI0v9dn6NoxWbr/2DJAesrfWkl5jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=airoha.com;
-	spf=pass smtp.mailfrom=airoha.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hbLVJJm+;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG;
+	arc=none smtp.remote-ip=91.218.175.143
+Received: from mta0.migadu.com (out-143.mta0.migadu.com [91.218.175.143])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6863A606A329;
-	Mon, 14 Dec 2026 01:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6863A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=airoha.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airoha.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9359C606A329
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 02:02:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9359C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hbLVJJm+
-X-UUID: f805ddbef76111f1a7aecdb2598be72c-20261214
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=rDhPtJQFCJH14Tc266oMjY9/y9VSWRjuAz+rc8GyxMw=;
-	b=hbLVJJm+o+c43AqChhdQJt8o5d4wD9g6Y6G51sA//+wL7ZhB45lcGs8Q4DC1C8AC1va0pvtwI7cpxkltskArjQ9MPNcVHMW9r40ts2YHSxvlQz/IqYMaoQZ1noJeznCkcNSdMiIZRqfxSRbjd6y4zlE8Xnw5pDUwqBeUBk49udU=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:5d2c9752-ed80-4461-83d7-d8c28a13cae7,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:6273c465-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f805ddbef76111f1a7aecdb2598be72c-20261214
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
-	(envelope-from <ar702101@airoha.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 461195607; Mon, 14 Dec 2026 09:59:17 +0800
-Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 14 Dec 2026 09:59:15 +0800
-Received: from mediatek.com (172.18.153.125) by mtkmbs11n1.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 14 Dec 2026 09:59:15 +0800
-Received: by arhtenbupstream01.localdomain (Postfix, from userid 1007)
-	id C06D1140569; Mon, 14 Dec 2026 09:59:15 +0800 (CST)
-From: Weiting Lee <weiting.lee@airoha.com>
-To: <netdev@vger.kernel.org>
-CC: <andrew+netdev@lunn.ch>, <hkallweit1@gmail.com>, <linux@armlinux.org.uk>,
-	<davem@davemloft.net>, <kuba@kernel.org>, <edumazet@kernel.org>,
-	<pabeni@redhat.com>, <robh@kernel.org>, <krzk+dt@kernel.org>,
-	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <bjorn@mork.no>, <ericwouds@gmail.com>,
-	<frank-w@public-files.de>, <joseph.lin@airoha.com>,
-	<wenshin.chung@airoha.com>, <lucien.jheng@airoha.com>,
-	<albert-al.lee@airoha.com>, Weiting Lee <weiting.lee@airoha.com>
-Subject: [PATCH net-next 1/2] dt-bindings: net: airoha,en8811h: add AN8811HB and airoha,surge-5r
-Date: Mon, 14 Dec 2026 09:59:11 +0800
-Message-ID: <20261214015912.4000720-2-weiting.lee@airoha.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=H4fV5prBW4flYJKuUoGb87Zw2kPFJBnlOsi8+qmlgVY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797213740; v=1; x=1797818540;
+ b=W2aA0RqGUOJHCanmc+qNHVSAS6JR8s3ld/JHDYLOXRw0WxcZoVRaA1lCpiJLOSikel2sW3cx
+ jOEJlHcuHSpy2n8l42kfSmiRkHGMKiDbw4dpsxwc23hJ6vo1bgYpycBuSCj4bRJFi1sKblUUZrL
+ zM0zG97Y7W3U3AsZZRJYDYWk=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e2e2d4ae04c0b63e;
+	Mon, 14 Dec 2026 02:02:20 +0000
+X-Mizu-Trace-ID: e2e2d4ae04c0b63e
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: netdev@vger.kernel.org,
+	Simon Horman <horms@kernel.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	Gang Yan <gang.yan@linux.dev>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: [PATCH net-next v2 0/6] net: avoid stack canaries in TCP/IPv4 fast paths
+Date: Mon, 14 Dec 2026 11:01:37 +0900
+Message-ID: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214015912.4000720-1-weiting.lee@airoha.com>
-References: <20261214015912.4000720-1-weiting.lee@airoha.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,65 +98,105 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
-Add the AN8811HB PHY ID as a compatible and document the optional
-"airoha,surge-5r" property, which enables the 5R surge protection
-mode. The property is only valid for AN8811HB.
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Signed-off-by: Weiting Lee <weiting.lee@airoha.com>
+With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
+passes the address of one of its locals to another function needs a stack
+canary. The canary is set up and checked on every call, also when the
+local is only used on a path that almost never runs.
+
+This series removes the canary from functions of the TCP/IPv4 fast paths,
+by returning results by value, by using storage that is not on the stack,
+or by not calling a function that has nothing to do.
+
+Patch 1 returns the two mptcp_space() values in a structure, so that
+__tcp_select_window() no longer needs a canary.
+
+Patch 2 changes ip_neigh_gw4() to take a pointer to the address, like
+ip_neigh_gw6(), so that ip_finish_output2() no longer needs a canary.
+
+Patch 3 uses pskb_may_pull() in icmp_filter(), so that
+raw_local_deliver() no longer needs a canary.
+
+Patch 4 turns skb_try_coalesce() into an inline wrapper over a function
+returning its results by value, so that its callers no longer need a
+canary because of it.
+
+Patch 5 returns the result of the TCP receive coalescing by value, so
+that tcp_rcv_established() and tcp_data_queue() no longer need a canary.
+
+Patch 6 calls bpf_skops_write_hdr_opt(), which needs a canary, only if a
+BPF program reserved room for TCP options.
+
+The bloat-o-meter numbers are from gcc 16.2 on x86_64. The functions
+named in patches 1 to 5 also lose their canary with clang 23.1.6 on
+x86_64, with and without ThinLTO, and on arm64.
+
+On v1 (x86_64, gcc 12.3, CONFIG_STACKPROTECTOR_STRONG=y), single-CPU
+loopback 1-byte TCP_RR showed -151.8 instructions:k/tx (-0.45%, CV 0.01%)
+and -23.5 branches:k/tx (-0.31%), with bpf_skops_write_hdr_opt() dropping
+from 0.04-0.12% to 0.00% in perf profiles; wall-clock tps/cycles (~0.5%)
+were within code-alignment noise (details in the v1 thread).
+
 ---
- .../bindings/net/airoha,en8811h.yaml          | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Changes:
+v2:
+  - Rebase onto latest net-next and refresh bloat-o-meter numbers.
+  - Collect Reviewed-by from Simon Horman for the series.
+  - Summarize the v1 runtime perf measurements in the cover letter.
+    (Gang Yan)
 
-diff --git a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml b/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
-index 0de6e9284fbc..e5ecca0a8e6e 100644
---- a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
-+++ b/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
-@@ -17,11 +17,21 @@ description:
- allOf:
-   - $ref: ethernet-phy.yaml#
-   - $ref: /schemas/phy/phy-common-props.yaml#
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              const: ethernet-phy-idc0ff.04a0
-+    then:
-+      properties:
-+        airoha,surge-5r: false
- 
- properties:
-   compatible:
-     enum:
-       - ethernet-phy-id03a2.a411
-+      - ethernet-phy-idc0ff.04a0
- 
-   reg:
-     maxItems: 1
-@@ -44,6 +54,11 @@ properties:
-       Documentation/devicetree/bindings/phy/phy-common-props.yaml
-     deprecated: true
- 
-+  airoha,surge-5r:
-+    type: boolean
-+    description:
-+      Enable the 5R surge protection mode of the AN8811HB PHY.
-+
- required:
-   - reg
- 
-@@ -62,4 +77,9 @@ examples:
-             reg = <1>;
-             rx-polarity = <PHY_POL_INVERT>;
-         };
-+        ethernet-phy@2 {
-+            compatible = "ethernet-phy-idc0ff.04a0";
-+            reg = <2>;
-+            airoha,surge-5r;
-+        };
-     };
+  Patch 1:
+  - Document the ABI trade-off on architectures that return 8-byte
+    structures via a hidden stack return slot instead of registers.
+    (David Laight)
+
+  Patch 2:
+  - Pass a static const __be32 holding INADDR_ANY to the new
+    ip_neigh_gw4() call in bpf_out_neigh_v4() introduced by commit
+    c1b5decc7314 ("bpf: Take a neighbour of the L3 master in
+    bpf_redirect_neigh()"), and note static storage in the commit
+    message.
+
+  Patch 3:
+  - Move const struct iphdr *iph into the sk_for_each_rcu() loop scope
+    in raw_v4_input() to preserve reverse Christmas tree ordering.
+    (Simon Horman)
+
+  Patch 4:
+  - Adapt __skb_try_coalesce() to commit c4c0e59c6b75 ("net: skbuff:
+    limit folio refcount when rearranging skb frags").
+  - Document the ABI trade-off on architectures that return 8-byte
+    structures via a hidden stack return slot instead of registers.
+    (David Laight)
+
+v1: https://lore.kernel.org/all/20261124130631.1886963-1-xuanqiang.luo@linux.dev/
+
+Xuanqiang Luo (6):
+  tcp: avoid a stack canary in __tcp_select_window()
+  ipv4: avoid a stack canary in ip_finish_output2()
+  ipv4: raw: do not use skb_header_pointer() in icmp_filter()
+  net: avoid stack canaries in skb_try_coalesce() callers
+  tcp: avoid a stack canary in tcp_rcv_established()
+  tcp: do not call bpf_skops_write_hdr_opt() unless needed
+
+ include/linux/filter.h           |  2 +-
+ include/linux/skbuff.h           | 35 ++++++++++-
+ include/net/mptcp.h              | 13 ++++-
+ include/net/route.h              | 16 +++---
+ net/core/filter.c                |  6 +-
+ net/core/skbuff.c                | 52 +++++++++--------
+ net/ipv4/raw.c                   | 25 ++++----
+ net/ipv4/route.c                 | 15 +++--
+ net/ipv4/tcp_input.c             | 99 +++++++++++++++++---------------
+ net/ipv4/tcp_output.c            | 25 ++++----
+ net/mptcp/subflow.c              |  9 ++-
+ net/netfilter/nf_flow_table_ip.c |  4 +-
+ 12 files changed, 182 insertions(+), 119 deletions(-)
+
+
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
 -- 
 2.43.0
 
