@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266811;
-	b=jz6BBT5c1fjO6o/2ZUpnFoAx/yGbY1JPqKqXKkRidwVXBETfn2gNLsdoRajfeL5YZZmu
-	 kILaPiN8uJKTxK3tBSm9jZTRvwS5fyJ2qnvZYN0VNinflmbTTVjtSuxE7BVojU3NOgc29
-	 iglzFzDD4aFJksdUozh8qrl1OdjePE31Q3ng2XcMunCqTCact4Fig2XcdnLmlxxJzaeN6
-	 7fZyhvEncy8V7bKNcQlaVZOknPGZvLwPgKfJ2DfYnRyaI1nmhRo2R1Wob7/+0IBrhMW/z
-	 PlVGK7sbxoFeGniX1PuLKk/fE6CnuJUr/5gxRbJXh2bj/iBLBjXfZvWnC3w63nRQ9dw==
+	t=1797266812;
+	b=JsRYoFk2hasjv4ISFwqFzGuvui98lAnSQULSBMJqA7QaJods/C5EdYaTpQz/feJyoMUN
+	 YM0klimMRkIK+6+XbMjyBkNre0R9TTQhbS/FQyKqxn0cmiswagcSSLItTDwQayk+yTHKl
+	 im+ejI8xo90glSjG1vn1NeX2P8EoPGBw/kqopFmncjO24E3gV1bAoQUdXZR0iO08FWLe5
+	 iQTfqgayXjHw/wn9n7pTV3z5k5vGvCj4P/CSWP2qtAQEfDu4sUVw7it/OIf9F/SuWaWfY
+	 soIdEfSsTUOSCkaBHMl9c2eDmo4/kRehu80DOVHfAy+9YCHZYFwHpVb++vSftcLcQzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266812;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sxmUrbPqlHBLW3OsI8gKRi4Rm3rpGqMaL+M/V4b1h24=;
-	b=vlj3v/0xUdIknPvfeNcXuGM4uZZWJ0cm5kF2NYQIL46GpZSZEAK2vLj9kWUKWwkB3kif
-	 sqpwcmVNIIyrf/KlemSLgvS5/yxjUyDwdS61pyC1ais03s6WzpSpW+Z23bO46g1FhJ/gT
-	 V+nN2LrXXkdt2i6AsomZIIY7s7em5EeZHSLxbYZ2T91BOMdcYVjVnMcjHhsgpx0z9lqFt
-	 QqD2mXIWjfpTHJHAiHPjb81UTqZ2hVC6ae1p2brjB94Pi/14JOOkJNQA8Flrnge18HoPQ
-	 3Xj/vXx/nUSl+4Wr+ZexFCMJOpe+NKpZ0AGZxKRcK2LH/b4Ow/bFzio2KQXRmFZt9GQ==
+	bh=63VWdUiMTYJU1Q23vKz2HvFuyb1Ot5RtqBCEevojcaw=;
+	b=CSNAqjaHIZMaHURBVlgUpYbnTV38sPjnuid5mut7tROV3U2UdCFCDPQjgXiBrjXQOOBd
+	 Oq/N10ZW2fQQhZauSE+U3o6m31TEEPLw6M9X8Y9KeTEFIYySxeyAcYSorItbaiRvJDjNF
+	 jqLs0bitvWJw2NjIhSjlxLY9AGVU0TAeqmYqOqyYV+tHu8iNX4KRPDSMQMaEI3brJw0TT
+	 fxG+U9gEtBPTJjIYh3hYyqOSlX/p5VeNRwbN3W9alzVPoFs0jC7cx6HfGFqMcdAKk8HfL
+	 0LijsHoWXtfjX7e6tcXJGKqAMVs+CAlYG2YwfSSG3mT6cAqwRHkCVw6eB3ZgGi6+EHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSf+fB4M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfPirTCL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420AB606A686;
-	Mon, 14 Dec 2026 16:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC28606A691;
+	Mon, 14 Dec 2026 16:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSf+fB4M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DC031F00936;
-	Mon, 14 Dec 2026 16:46:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfPirTCL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B1B91F00936;
+	Mon, 14 Dec 2026 16:46:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266810;
-	bh=sxmUrbPqlHBLW3OsI8gKRi4Rm3rpGqMaL+M/V4b1h24=;
+	s=k20260515; t=1797266812;
+	bh=63VWdUiMTYJU1Q23vKz2HvFuyb1Ot5RtqBCEevojcaw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XSf+fB4MTpO76V3TNTR4jUuPEfOug7560FS9towiZaHWCHJkmba7f6aqTwUKuHO2y
-	 Acjygo8FJX/qY6wduqYUsytaGndUe0jfsWnTzEuw76fDMji34GIM2ftlR+3kcML4tu
-	 HKxlNkm9yl8NmIPHzYeDAnezkhs4UMB0YI3gLUBtYgdiXFH0db8DP/g7OJlYVhWyZC
-	 dpfR4Mf79tgp6bOtjYFOIgxovDtRGZ/60MhOGazQfIyTOKTCpv/l4WnrSNHKx8DUjp
-	 CRwY+Oc8T8Ly1eo62BzvrbXyZ4nMs84vAXu05MxPIDEcmhX2G3k5EVlYSjSem91gP8
-	 8NYAn2IUnbUsg==
-Subject: Re: [PATCH net v6 1/4] octeontx2-af: Check NIX block lookup in
- nix_bp_enable()
+	b=BfPirTCLNXpOv3XGuVsvuW85+4HYG/obEhQ230Ir7N3WSROxwshqiM+NkvGCkNMgF
+	 HTBgyOK9D+zzYVV6Y35EM9xC4d8qTP4WUgRpc/e4Km0qeLZCwtXTttSZuEj0u48pAV
+	 Jr5yynRxJMkVA6P+80C6soWqGMGZwiKBHEZLA2XQFJh8s+zRv/QaWoza0Wq0BwRCdx
+	 sjHXr59vwQutjG1AniIgcAZ29MTmnxVbEeEGqNaGZW62ZaA8B6+njDi6rDzUIMPnw6
+	 IzRPgVhAS8UL6/WL2DVE9wtpY9Br//vcwAbKOZELxAymFmsYEusfeGjmx3G1DCUUKk
+	 xtf4JW9Kp6fAw==
+Subject: Re: [PATCH net v6 2/4] octeontx2-af: Fix channel loop wrap in NIX
+ backpressure handlers
 From: netdev-bot+sashiko@kernel.org
 To: nshettyj@marvell.com
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  gakula@marvell.com, sbhatta@marvell.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  horms@kernel.org
-Date: Mon, 14 Dec 2026 16:46:49 +0000
-Message-ID: <179726680955.3136.15057036285059091399@kernel.org>
-In-Reply-To: <20261210160712.2112829-2-nshettyj@marvell.com>
-References: <20261210160712.2112829-2-nshettyj@marvell.com>
-X-sashiko-severity: Medium
+Date: Mon, 14 Dec 2026 16:46:50 +0000
+Message-ID: <179726681099.3136.6999481343310829334@kernel.org>
+In-Reply-To: <20261210160712.2112829-3-nshettyj@marvell.com>
+References: <20261210160712.2112829-3-nshettyj@marvell.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,86 +66,78 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message describes a bug that cannot be triggered in
-  the tree being patched.
+- [Low] The commit message of "octeontx2-af: Fix channel loop wrap in NIX
+  backpressure handlers" says both nix_bp_enable() and nix_bp_disable()…
 
 --
 
-octeontx2-af: Check NIX block lookup in nix_bp_enable()
+octeontx2-af: Fix channel loop wrap in NIX backpressure handlers
 
-This patch replaces the unchecked rvu_get_blkaddr() call in
-nix_bp_enable() with nix_get_struct_ptrs() and returns early if the
-lookup fails. The commit message says this stops a negative block
-address from being used for the NIX_AF_RX_CHANX_CFG register accesses.
+This commit changes the channel loops in nix_bp_enable() and
+nix_bp_disable() in rvu_nix.c. The loops now count from 0 to chan_cnt with
+an int and compute the u16 channel number from that count. This stops the
+u16 loop variable from wrapping when chan_base + chan_cnt crosses 0xFFFF.
 
-> nix_bp_enable() uses the result of rvu_get_blkaddr() without checking
-> it. If the function has no NIX LF attached, the negative error value
-> ends up being used as a block address for the NIX_AF_RX_CHANX_CFG
-> register accesses.
+> nix_bp_enable() and nix_bp_disable() iterate with a u16 channel number
+> up to chan_base + chan_cnt, where the bound is evaluated as an int.
+> When the channel range crosses 0xFFFF, the u16 loop variable wraps and
+> never reaches the bound, so the mailbox handler loops forever.
 
-[Severity: Medium]
-Is this description accurate for the tree being patched?
+[Severity: Low]
+Is "loops forever" accurate for nix_bp_enable()? Before this patch, only
+the loop in nix_bp_disable() appears to have no way out other than the
+wrapping bound.
 
-Before this patch, nix_bp_enable() already calls rvu_nix_get_bpid()
-before it touches any register. rvu_nix_get_bpid() starts with the same
-lookup this patch adds:
+The old loop in nix_bp_enable() calls rvu_nix_get_bpid() on every
+iteration and returns when that call fails:
 
-drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c:rvu_nix_get_bpid() {
-    ...
-	err = nix_get_struct_ptrs(rvu, req->hdr.pcifunc, &nix_hw, &blkaddr);
-	if (err)
-		return err;
-    ...
-}
+    for (chan = chan_base; chan < (chan_base + req->chan_cnt); chan++) {
+        if (bpid < 0) {
+            dev_warn(rvu->dev, "Fail to enable backpressure\n");
+            return -EINVAL;
+        }
+        ...
+        chan_id++;
+        bpid = rvu_nix_get_bpid(rvu, req, type, chan_id);
+    }
 
-nix_get_struct_ptrs() returns NIX_AF_ERR_AF_LF_INVALID when !pfvf->nixlf
-is true or blkaddr < 0. It returns NIX_AF_ERR_INVALID_NIXBLK when nix_hw
-is NULL. Both values are negative and fit in the s16 bpid.
+For CGX and SDP, rvu_nix_get_bpid() rejects any request where
+req->chan_base + req->chan_cnt is larger than NIX_BPIDS_PER_LMAC or
+bp->sdp_bpid_cnt. The channel range therefore stays inside the 4096
+channel space and cannot reach 0xFFFF.
 
-The channel loop then rejects a negative bpid before the first
-NIX_AF_RX_CHANX_CFG access:
+LBK has no range check, so the u16 counter can wrap. However, each
+iteration allocates a new BPID from a finite pool:
 
-drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c:nix_bp_enable() {
-    ...
-	for (chan = chan_base; chan < (chan_base + req->chan_cnt); chan++) {
-		if (bpid < 0) {
-			dev_warn(rvu->dev, "Fail to enable backpressure\n");
-			return -EINVAL;
-		}
-    ...
-}
+rvu_nix_get_bpid()->rvu_alloc_rsrc()
+    id = find_first_zero_bit(rsrc->bmap, rsrc->max);
+    if (id >= rsrc->max)
+        return -ENOSPC;
 
-Nothing between the old rvu_get_blkaddr() call and the loop uses
-blkaddr. So can a negative blkaddr actually reach rvu_read64() or
-rvu_write64() here?
+When the pool is empty, the bpid < 0 check returns -EINVAL and the loop
+ends.
 
-The check in rvu_nix_get_bpid() appears to come from commit d6212d2e41a0
-("octeontx2-af: Create BPIDs free pool"). Between 27150bc4286c and
-d6212d2e41a0, the unchecked access appears to have been the
-rvu_read64(rvu, blkaddr, NIX_AF_CONST) inside rvu_nix_get_bpid(), not
-NIX_AF_RX_CHANX_CFG.
+So with a single requester, a wrapping LBK request does not hang the old
+nix_bp_enable(). It seems to use up the shared LBK BPID pool instead. Before
+it fails, it also writes the BP enable and BPID bits into wrapped or
+foreign NIX_AF_RX_CHANX_CFG registers.
 
-The message also leaves out a visible behaviour change for a function
-with no NIX LF. The mbox reply changes from -EINVAL to
-NIX_AF_ERR_AF_LF_INVALID or NIX_AF_ERR_INVALID_NIXBLK, and the "Fail to
-enable backpressure" warning no longer prints.
+A second LBK VF calling the unchecked nix_bp_disable() at the same time
+could keep freeing pool entries and make the enable loop run longer.
+One requester on its own cannot make it loop forever.
 
-Could the commit message call this hardening instead? If it is meant
-for stable, could it point to the pre-d6212d2e41a0 trees and the access
-in rvu_nix_get_bpid()? With the Fixes: tag, the current wording reads as
-if current kernels still do a negative-blkaddr access at
-NIX_AF_RX_CHANX_CFG.
+The code change itself looks fine as hardening. Could the commit message
+say the infinite loop only happens in nix_bp_disable(), and describe what
+nix_bp_enable() actually did before this patch?
+
+The follow-up patch "octeontx2-af: Validate channel range in NIX
+backpressure requests" does not correct this description either.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210160712.2112829-1-nshettyj%40marvell.com
