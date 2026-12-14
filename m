@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240244;
-	b=nzsCa+wOhAFQAsQRpPcq2J3wn9KMHDLXzzlfha++vEZ0HOG6xxf8ZjJ5VKxM6H78S9SK
-	 eCkQWWy5k6GzO25TW/BT5KuHgx2k19l4P4LhJdy13F9hyJhhO3i9NdoNkBHKjwrfdBTba
-	 8ypiCEsGNIA1VePioX8N3S29sFf0vC2ATcLbkkeGxWG/6gDPXgCBGHQnHSnkQ+Y5TTFnv
-	 vspQJZJZyuZgO/Z/TEXGzejNHshvgjPyicijIJXb95K7T//By+ABzaq2N5/k1aTxfL67F
-	 TFCnW4s1nXnxrKKYXQ5d4lwH1s9w5j6SahOOsiWi990qa2EtBrQSxnnYmVj5jn1pZSQ==
+	t=1797240368;
+	b=KkXgo2k7aY52E7lETfWEG4BE2F9/GfsuQPqny7BFNoPsBX12mV4qPB62jwTtujsyB8u7
+	 dG4scAX6oD3SjFPfVZHM5TjeKbdEsDhw00e/aDvQ4tIxCDIKxzB6yJW9JEik642dk42yL
+	 sD0WNqYG1WYM2kcohwaOIG8cj9RdoF8qH/ap6/gp2MjX6yoDNm07dCuCKwKNtfo1b/DIZ
+	 B6zWs87YdDSlbtJQEkFXXdMf1dx1DrM8UceDXSjioNOSEPCIECCGKtcgSQJD/YYnO7IEm
+	 dXOoeJFLRGRDcFCel8ewodWIgVIYy3FgSkCsggGgSgF5ykdygtkN2cM4JgNcxo6/RUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240244;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=RW6aCw0nLc8hOYyuUn1Xo5yWjOw8TOfH63krSt4OKus=;
-	b=ir+6+QwdfU+jCduKeKj0QGfQdS1yI6LXfoI8gmwAuB+08xrAZWd7gCSBc2awNa4cq6MD
-	 1y0IA8ujW4yPCACyXcrzGyqP/MlYFlGjltoK5tpopVMS4/BLBQAiWXzEgj5e6NzkkpubZ
-	 umsVy+yXOlJcoVuKV8TFuaH3en3nnOiW7/DGhSvS7zeC0m2BTx6uTem4HSlrT0lTdUOJ1
-	 j1oH/4MMvVcZOvbqmdL65tFCOA2rsQ8ANHqoG5NqKW1SnqdV1W1p6N+GXZITPWgrttcSf
-	 5I6Qo3kLPUPBOagi+1+CoV4d0SalEik/7+AoxmLl08yHU6YIZUZnDBTNP8xW+YMPi0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240368;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bhad84xvL8/3a7rLVNj2rzaeJjYTtddbujaWsYTN0MQ=;
+	b=M3UuuDdao6xw0E/ADwcbGQktj+ctbRKvokODndHxnl5OBCHGE4VzaxI+0DtmJzhd1GFh
+	 EBVQ49uzr2k0axoH+7y+HTRJWVwntvht0HFKvpoepdgSuiWRYsIXbdqCUKh4RRAPbt8CI
+	 yFExK8WQWDTF327gpkZxD77q7waTpCQqnF7L4Jk71WRvllngL5/5MwCz/Sui3XgNiQL27
+	 BsqPWyRGDrfRNFIUbTOdHwIHB07WHymLvJlHor64OFLY3aKLeMSSt4DFbCm6CROqLQSNN
+	 G6Bk/XDD0bemU6whrGK0q2eu8qx9DPKu8tsPZkO+LKd4+0yjdAtoP2GWzIJbdF8LqQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=E3dpKzUN;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtzoAbW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC41F606A329
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 09:24:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC41F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120A5606A327;
+	Mon, 14 Dec 2026 09:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=E3dpKzUN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797240234; bh=RW6aCw0nLc8hOYyuUn1Xo5yWjOw8TOfH63krSt4OKus=;
-	h=From:To:Cc:Subject:In-Reply-To:References;
-	b=E3dpKzUNcZfLX8ijhsBplIymT5faLQblp9X9Vn260dDBtDnUKgqPlruIc2Qx8DgpV
-	 wfzzA2m3abf2jsMmULJe3uUlvb8F0KVDQko3pI/+Mblfni2+7wpe0r2hrOC+PjSe5s
-	 VXugOGUTI8lEACT4jgSa001F1rdGenSXg68sGpUk=
-Received: from kyz.lan ([202.108.31.47])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 5F4B0E7B; Mon, 14 Dec 2026 17:23:52 +0800
-X-QQ-mid: xmsmtpt1797240232tahoxy3q0
-Message-ID: <tencent_E373760B50688E2544E0D736C6B0FB71080A@qq.com>
-X-QQ-XMAILINFO: MZtEYADUG4AgPRsuGin6dEuigqn0jU8n5u8OzDfHyGNU6dTRYrfqomy6R3iJdA
-	 WibANpZ89O3ujyz+zBo3H3dOlXZ7lP8FmCgM3Y9xY/Z3o+l0UkK0apdbU+QyLbZGjQiZfS9s/wgt
-	 DKXUohvtkoFLhWtfU5S2ttczcdgLJYcjFoZHUrUsWHLWNjwhsoXxeuSecGY2KHcxNQN3HY6s4llv
-	 K+4yd18Rz96QRW00Qv5V0SgcVc+Br9oIznzcsYwJ5ypCyFnN8utPpi05sy3sl9IkBdTO8Y81ceYj
-	 l8OdYtBYeH9yg3Xi2TbknBGW8jOhgmcWQiQfaQKZ3rtnGa5I3Unxs2fSxapPxJeUfnixAAYxoY1n
-	 zSEnRRPSO8v762bYgR5BojM9d6YeNbdxpyGYu4f6Rqz8FNs5GA81wY0nmPCevCzkCMyAJU8p6nTm
-	 ihlqzXTd1PszCMPpGyXzWioW6GBuFUdBu2XkE/OKM+LAjkd+uB8SjTsiCE4QM4M0BPPwNsq0sKyI
-	 sLzG2wraVVZw5y1ZWW4LqdFnIyR444dQ/BD9YMRKU5hWg6GSq4T6MTW5LlGFhjJ5egMbV+MWooNM
-	 OJzay93J5ThYuV7YR7taW3J+pxzbpeLQ1yT0KuKxALu5vEWP/AOxqKBf/NhB+GLCXrrSx6E2pC16
-	 R8KhThmqhjc8Br2I3AHdo2jAYpJpBpN1CBw96UcFV/xpIwpcX34zf0uHW6eN59MqrkrEbOkuiNz9
-	 OE0wY0kW/ruq6h1SBME9tOyHeh2Zg+DyI56l1bJBUSFb9CE8uPmOqqG1pE6TAAeRAF2BXffc+/rW
-	 gJslPSGba4kOpryQZfoI8P2tKY8XgVeohODAgmCavnRlxbicly7boggJlB+Ks+q4x9qoiTfmFnQE
-	 HbnBob1Uz7PfueJyjoNuSfBUuQiA1MeCaQaWEFCjoqoKUZcFHki0dSVK+pW9/j3mPeyjjsXiOFoS
-	 tvafdr+b8fuyXGt4zb2DNCfBYTZlL0XYIVm+u+TNZYBWu4uem1TrhXjAKNtGgNgtwz4kXNS+JTvm
-	 GKa74bHZoc15kxzMlm9Cm9Js1DBDcGWmqK9hhPRA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Yunzhi Ke <1578597627@qq.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: andrea.mayer@uniroma2.it, netdev@vger.kernel.org, dsahern@kernel.org,
- idosch@nvidia.com
-Subject:
- Re: [PATCH net 0/2] ipv6: sr: fix RFC 8754 receiver validation for SRH HMAC
-In-Reply-To: <179723986894.3294.15171236082036519976@kernel.org>
-References: <tencent_7B028D9CEC2D1C8B9C2602669A010947F808@qq.com>
- <179723986894.3294.15171236082036519976@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtzoAbW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46991F00936;
+	Mon, 14 Dec 2026 09:26:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797240367;
+	bh=bhad84xvL8/3a7rLVNj2rzaeJjYTtddbujaWsYTN0MQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QrtzoAbWMPgupjJXYJuG05myL+iec5Qu70JEGXh63vwJrUolon6lWZHmoBFszGY4B
+	 9qWt7A/n4u1Z/N6i8AoWdzFHmfYpBBngekSh+LqxzLvLd86gAvUxf889jcThGBCzZO
+	 XVgAaEpSyKuxh2+DjLb1/bLNCmYg+HRannc8sblLE7wSytkOiOnmnRQcXacJmOHpgD
+	 +eOSSRjUNvlTx4PxICSlayrMeDZ/his987DJxKO021buNIuCu7Lr+045luHaUvngeM
+	 0FKUM/mAGM2M9ScldToK8/h9YfRZuKgaeg8dpxjp9xkNv8YCJq03bY2s8nzY/mJtpx
+	 FxC7t3v6SAH5w==
+Date: Mon, 14 Dec 2026 10:26:04 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Tristram.Ha@microchip.com
+Cc: Woojung Huh <woojung.huh@microchip.com>, 
+	Dipinder Chhabra <dipinder_chhabra@dell.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, UNGLinuxDriver@microchip.com, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next 01/11] dt-bindings: net: dsa: add Microchip KSZ
+ IBA transport
+Message-ID: <20261214-durable-strict-booby-01a6a5@quoll>
+References: <20261211024928.12686-1-Tristram.Ha@microchip.com>
+ <20261211024928.12686-2-Tristram.Ha@microchip.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,32 +63,119 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211024928.12686-2-Tristram.Ha@microchip.com>
 
-Hi,
+On Thu, Dec 10, 2026 at 06:49:18PM -0800, Tristram.Ha@microchip.com wrote:
+> From: Tristram Ha <tristram.ha@microchip.com>
+> 
+> Describe a KSZ9897 managed through Microchip in-band access frames on
+> its DSA CPU-port Ethernet conduit.  Require a single CPU-port phandle and
+> document the optional management destination address and security
+> constraints.
+> 
+> Assisted-by: Codex:gpt-5
 
-The issue was found by AI-assisted manual source review: an LLM-assisted
-review of the SRv6 receive path against RFC 8754, not from production,
-syzbot, or a runtime fuzzer.  The patch commit messages carry
-Assisted-by: LLM.
+Drop
 
-It is not theoretical: a reproducer was built and run against v7.4-rc6
-and v7.4-rc7.  On the unpatched kernels it triggered:
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
 
-  - B: a signed SRH with Segments Left outside the segment list was
-    forwarded to an address taken from the TLV area;
-  - C: a replayed HMAC TLV with a different destination address was
-    locally delivered;
-  - E: an End.DT6 packet with a different destination address was
-    decapsulated and the inner packet delivered.
+> Signed-off-by: Dipinder Chhabra <dipinder_chhabra@dell.com>
+> Signed-off-by: Tristram Ha <tristram.ha@microchip.com>
+> ---
+>  .../bindings/net/dsa/microchip,ksz-iba.yaml   | 100 ++++++++++++++++++
 
-After the two patches, B/C/E are rejected while controls A/D are unchanged.
-The reproducer and logs were sent privately to the maintainers; the SRv6
-selftests pass and sparse is clean.
+And please test your patches.
 
-The patches also carry Fixes tags and Cc: stable.  I am not reposting the
-series for this; please take this reply as the discovery and verification
-information.
+>  MAINTAINERS                                   |   1 +
+>  2 files changed, 101 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> new file mode 100644
+> index 000000000000..88f90f72d757
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/dsa/microchip,ksz-iba.yaml
+> @@ -0,0 +1,100 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/dsa/microchip,ksz-iba.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Microchip KSZ9897 Ethernet switch accessed using IBA
+> +
+> +maintainers:
+> +  - Woojung Huh <Woojung.Huh@microchip.com>
+> +
+> +description:
+> +  The Microchip KSZ9897 supports an in-band access (IBA) protocol carried by
+> +  Ethernet frames. The switch is a platform-described DSA device. Its CPU
+> +  port's standard ethernet phandle identifies the conduit net device. The
+> +  switch must describe exactly one CPU port and that port must contain the
+> +  ethernet phandle. The controller and switch must have a fixed,
+> +  non-hot-pluggable connection dedicated to IBA. Board straps or boot firmware
+> +  must select that DSA CPU port as the switch's hardware IBA ingress port. The
+> +  driver verifies the selection and rejects registration on a mismatch. IBA
 
-Thanks,
-Yunzhi Ke <1578597627@qq.com>
+You keep describing schema and drivers. Don't. Encode schema as schema
+and drop driver references.
+
+> +  does not authenticate commands or replies, so the selected CPU-port link
+> +  must not be exposed to untrusted peers.
+> +
+> +allOf:
+> +  - $ref: dsa.yaml#/$defs/ethernet-ports
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - microchip,ksz9897-iba
+> +      - microchip,ksz9896-iba
+> +      - microchip,ksz9567-iba
+> +      - microchip,ksz8567-iba
+> +      - microchip,ksz9477-iba
+> +      - microchip,ksz9563-iba
+> +      - microchip,ksz8563-iba
+> +
+> +  microchip,iba-destination-mac-address:
+> +    $ref: /schemas/types.yaml#/definitions/uint8-array
+> +    minItems: 6
+> +    maxItems: 6
+> +    description:
+> +      Valid unicast destination address used for IBA request frames. The
+> +      all-zero address and multicast addresses are invalid. If omitted, the
+> +      Microchip IBA default address 00:10:a1:ff:ff:ff is used.
+> +
+> +  mdio:
+> +    $ref: /schemas/net/mdio.yaml#
+> +
+> +required:
+> +  - compatible
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    usb_eth: usb-ethernet {
+> +        compatible = "usb424,7801";
+> +
+> +        fixed-link {
+> +            speed = <1000>;
+> +            full-duplex;
+> +        };
+> +
+> +    };
+
+Drop entire node, redundant.
+
+All this fails tests, so not doing further/full review.
+
+Best regards,
+Krzysztof
 
