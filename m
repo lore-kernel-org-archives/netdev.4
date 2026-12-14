@@ -1,82 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256520;
-	b=s8gV7K1cSBvdarHWmdhQWADhAGWYJvmonn3EBRegiFkY8Xt5FctseUYdGmvOx7cK+pt/
-	 htnMcPwWwP6B611FWb/PfwpG/NPb/6S+oDEWPKwBFw6gaCtFK7upFrtD8NhF6DLbsgs/x
-	 KmCTFflhU6wgXuyarrenpxV9QyKzYFNqiEc/BP5u675djxzPUXv3iEae8IRxtZGYD7eXk
-	 i+WdCqcFPJJ/bkPKf/oY8tbM9dS7vtSFfLls1BACw2QU9qmQxbRs8NZJjhwOrFrpiocCW
-	 7eguBvglssVED+bIbLx5RpvSrEdom2/QB2NAINlckmCKlhShbpIZVXUQ5aEQEFuzzfg==
+	t=1797256713;
+	b=ih/QoSmya50TWLcbqQDrq9gIrOn3IlbdNFoSNQdxZf62AOQ0h0CKB+pHgAgP0g2CUuv0
+	 TPZtUQZlhM6LHXLl9tQ6jY+E3tj3VJvri22zGBNPopPAP3UNc4HzCu4xNaAxhtePu0Fqc
+	 0ixZLgmo3Wo6d2TsX+akPzHXuW9foRldglz83E5cN2Emp07ubL1yWLPZfVhkRf4TUVMrr
+	 N8k56pLN+kKfUOGTt3NQcAyhZvT34gI4xigjPM5i6Td7RBN9scFIHYXWCQxy/TK+pjm3u
+	 wOgJE+oppBemB/ZWmieZvI7/E2eOnjIrPXCpKLf2+WoaffgEKXWf987/zlxtETGbKgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256520;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=O6aEsZ3UzGRczk7WeO6TMAMBkLAihOQBb69piC+12XU=;
-	b=GH6jhN21SOcrQZ+jHu+zBnDSI3fAUY6knONc/NkmyCbf8gTmxJYFg+lOQDnDjDM1maQY
-	 iSG/4I0KbmBYHd06ntqc1cks2QrTxfU6IS2W+Fl53kp+3lJzJR+b4elAt2MVshxolv102
-	 sd213VpyTog009FeAhBwm446Saj5OsoeHa1HQdk7eHRhZZjBqTM4cX09/zCYggyDHsjXt
-	 o9KEFzqGdF8kDqOWQ8nK3crxDLlu0a3dA5+OvIyJXbxYrWUvD86PSIO6QiDtEmjRuwjNt
-	 7UiKwU77n0T/BL3npyjTVrtm0rQXxYwV+L/c0D1dH5Fv6kXeMJ2+bpmdmSbT1k4Jk4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=N/nFKakEekSkbL/+n9qO9Mi2qW0wStLw8s+Fndus7Rw=;
+	b=szU56eaJ5e52mlrRZOTd/GsHw4jpXJmquRC7drE6UCEiCHhn3w9bYq9KulRtcw2MzBZE
+	 SRykHIht8nDkXw/F8ME/IkflBAWolqUIkahuSiNcSN/C24iICdPzeE23zU/TPvBfyx2qh
+	 7lQU3YOI9Q6GMBfVBa6hhIzdjeoulYs3HfcQSuhjxr8leVfFTuxIJDzcTrX1TlmjOAJxw
+	 Xyev8+/HaHnZzOuqwLxkOetBlaGQXTRlM8raPDCHtgNo/rO7Q/HDc9tP0HdSkFci1/6Fr
+	 utJ02ofDAmNwonFU7ptBYVuuykLGGDemyTnbhmgRgtq1vGUZc23kc1WSbqT2hId+EqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=t0okyHpD;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=openvpn.net;
+	spf=pass smtp.mailfrom=openvpn.com;
+	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=IdQTylQw;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B1A606A331;
-	Mon, 14 Dec 2026 13:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B1A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B518606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 13:58:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B518606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=t0okyHpD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=O6aEsZ3UzGRczk7WeO6TMAMBkLAihOQBb69piC+12XU=; b=t0okyHpDoEMIfRahdNWTjQ5Nos
-	Fw2MAY/7TfTRGwZEHYuz7L0DPAtICdLoNNF8a84h3AtgQdQ4qHRb7Uf9u1pGjYOmGBUJqTbJ57cH5
-	ypNw77Xeg2orjtMj1jjh599w5E9zANPRCcwejxEcd8wZXe6Qpvj6JFl3NiMas+ohfHxA=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xd6Vj-0055Vr-Gy; Mon, 14 Dec 2026 14:54:39 +0100
-Date: Mon, 14 Dec 2026 14:54:39 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: dormancygrace@gmail.com
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
+	dkim=pass (2048-bit key, unprotected) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=IdQTylQw
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dee593f18so2305184f8f.3
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 05:58:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=openvpn.net; s=google; t=1797256711; x=1797861511; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N/nFKakEekSkbL/+n9qO9Mi2qW0wStLw8s+Fndus7Rw=;
+        b=IdQTylQwsTNZxFdl6+igpL37uPL73zhAhOppV6rpRIiAH/4eVpbTi82JU3cOVVffxF
+         dZNG+VUuXJXal4HdQg6zjwPmSCdMKmKSKk+OuEeAltbjGeuvUTflaB84U1Ao2GgIwTMX
+         2pG+Bb0GxH+NHubuBJwTg1XfILCVjVF9aW5FzkDij/mxe81aVDoRWgsdQMAmrOMTYcO9
+         x9xEngAsotZ2BJfVtmGgyMVhsFU0zu5XJLnWCFs+zCPbDRBLMNJ3/bv2iBKVVAWO9nvp
+         ZYu4T8qcTnl0+PQ1cYFAaB9QxoxqeGGXVfDsEFPDIPaCvc84KmZEQJRxTFMdG5uIb+bK
+         TfIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797256711; x=1797861511;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N/nFKakEekSkbL/+n9qO9Mi2qW0wStLw8s+Fndus7Rw=;
+        b=WtqV5aYKLk/ClscleOHiByVT1KCgp4Gd8ojqpQAGyniO3pDX5r03Ch7Ii3X2zvSlCh
+         GjuuFi7CpmdaZbcni2Q88dLCeCEIffvkIBg9jzOeX2Ky3TWZ56LtMLhJEKsN2Pi97Lia
+         3NwddsPa35hja5KKu5WRcp2XFnQNwnBe52cU/3nUR1d7btAih7jshyZ7xwR+kYCpB5jj
+         yuh47ExLGUFUtc9BeQ/AV++2hU/TtA8VuJNtZv0EYdrQ01+MOeBHQysr8ajJ/vyo8mQ9
+         4oqp2BK9QFUU8jjx5IALqcQr3Tb5eD+ETD+x+VuG2FCZlZ+IFIjC46WuyTSHupY8TQid
+         CQ/A==
+X-Gm-Message-State: AB4q+uGeR9YXwZsIE7NJ6wGTe4m5Yb05BECSHWOnMc7bEX/luYfojBa6
+	C4iA2j2dPfyr+ijQxjd+KD9GJSlP1PaRVV0v4ZabR2viL+3N15xVuVFEG+kylcSR3rNFYcuvxng
+	bwj0GBoKQnCNv1rEWH2uAMpLpOFe9yxY/37YPK367+lDEPPVMfAyPYwnbDSmcRtrV
+X-Gm-Gg: AZFdTZcQqAYtxb7MKzVrpDlyGgLFlhZIjwpAyV8B0vFWdE0IuVIF6UJJZ4GLTjCbrf+
+	w2fyr8uj+G3tdyWNJtpZFDHuFS8NR8k908FSQQqDZ8yPEQj3jNrLE00sOJ7FZ4hNXunedqKvHGh
+	4SrqasNxD0HkHVpbRKWA+VTxWS7uzf2OsVKcmaQUV/DWzwOWh/zT1Gf3/ki5dkC0/69Gy+GciE3
+	lgzEhfn0wC6JUwKtlSt7N7OdAB5S1SbyfHaHlZZRB57KxGxQ95vjDHOHR1JWDeeQGRRvCosM66X
+	jVwDUF5NYnl5RrEQNFwDQeLwtfR4trD2DncgeCns6Q+QTvneRRCem+iw+YuSoBYNjp7trvlB/e9
+	fg8bz7kFmD3/vNJnrmROXyEg3wNzQwICSPhR30Rk2haoNXk8W5egxgxiR54iUvb9jJKUkM6sQsW
+	LqbCMOrUhGTcWlftByLlSl/TbKQGSTF9mKzr5PkrLYdGuivmg8Bfexral7UH/ku/Kv//sn6mfLf
+	G35sQl3JDblAMG9gPk2dcmINv5eHugCveV+QO0NenS7hifAQwvjmkaHLL6dKVcBNl29yeuiE44j
+	RBxd74L3Vlt6eE5SHY381lQ7scCJdiu/fBwgwZMr/DzMK55xgnaFzmoAD7i68dSY5xkFkkC+ug=
+	=
+X-Received: by 2002:a05:6000:1868:b0:4dd:46df:f17d with SMTP id ffacd0b85a97d-4e558ccac15mr10313216f8f.40.1797256710572;
+        Mon, 14 Dec 2026 05:58:30 -0800 (PST)
+Received: from inifinity.homelan.mandelbit.com ([2001:67c:2fbc:1:4624:8675:7d6b:bd66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2091f7sm10022283f8f.18.2026.12.14.05.58.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 05:58:30 -0800 (PST)
+From: Antonio Quartulli <antonio@openvpn.net>
+To: netdev@vger.kernel.org
+Cc: Sabrina Dubroca <sd@queasysnail.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	"Chester A. Unal" <chester.a.unal@arinc9.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
-	Landen Chao <Landen.Chao@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v5 1/8] net: phy: add a driver for the
- MT7620 embedded PHYs
-Message-ID: <af1e2928-07e2-4963-a326-8254076cd265@lunn.ch>
-References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
- <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com>
+	Eric Dumazet <edumazet@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Ralf Lici <ralf@mandelbit.com>,
+	Antonio Quartulli <antonio@openvpn.net>
+Subject: [PATCH net 0/4] pull request: fixes for ovpn 2026-12-14
+Date: Mon, 14 Dec 2026 14:58:23 +0100
+Message-ID: <20261214135827.1480856-1-antonio@openvpn.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,82 +100,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-mt7620-dsa-rfc-draft-20261208-v5-1-04f79bebed10@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 11:44:50PM +0000, Gleb Pesin via B4 Relay wrote:
-> From: Gleb Pesin <dormancygrace@gmail.com>
-> 
-> The five Fast Ethernet PHYs embedded in MT7620 need a set of analog
-> tuning values that depends on the SoC package, written partly to global
-> registers behind PHY address 1 and partly to each PHY.
+Hi all!
 
-This did not apply cleanly to net-next. As a result, none of the CI
-checks have been run.
+This PR replaces the one of 2026-12-10, which in turn replaced the one
+of 2026-11-24 keeping only the fixes that belong to net.
 
-       Andrew
-> +static int mt7620_ephy_config_init(struct phy_device *phydev)
-> +{
-> +	struct mt7620_ephy_shared *shared = phy_package_get_priv(phydev);
-> +	int addr = phydev->mdio.addr;
-> +	int ret = 0;
-> +
-> +	if (addr >= ARRAY_SIZE(mt7620_ephy_local))
-> +		return -EINVAL;
-> +
-> +	/* Leave shared tuning retryable after an MDIO error. */
-> +	phy_package_lock(phydev);
+Patch 1 fixes a deadlock recently discovered and reported by a user:
+when the outer packet of a TCP peer is routed into an ovpn interface,
+ovpn_tcp_send_skb() spins on a transport socket spinlock while the same
+one, or another peer's, is already held.
 
-Is this because of an LLM review? MDIO errors don't happen. If they
-do, they are generally fatal. Don't make the code more complex trying
-to recover when there is probably no recovery. Ignore the LLM.
+Compared to the previous PR, patch 1 has been replaced: the minimal fix
+that dropped such packets could still deadlock when a qdisc is attached
+to the ovpn device, and it dropped packets on ordinary lock contention,
+as pointed out by Sashiko. The socket lock is now only tried, and TX is
+deferred to the per-socket worker when it is busy.
 
+Patches 2-4 fix crashes reachable by a CAP_NET_ADMIN user:
 
-> +	if (!shared->init_done) {
-> +		ret = mt7620_ephy_init_shared(phydev);
-> +		if (!ret)
-> +			shared->init_done = true;
-> +	}
-> +	phy_package_unlock(phydev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
-> +}
-> +
-> +static const struct soc_device_attribute mt7620_ephy_soc_match[] = {
-> +	{ .family = "Ralink", .soc_id = "mt7620a", .data = (void *)1UL },
-> +	{ .family = "Ralink", .soc_id = "mt7620n" },
-> +	{ }
-> +};
-> +
-> +static int mt7620_ephy_probe(struct phy_device *phydev)
-> +{
-> +	const struct soc_device_attribute *soc;
-> +	struct mt7620_ephy_shared *shared;
-> +	int ret;
-> +
-> +	soc = soc_device_match(mt7620_ephy_soc_match);
-> +	if (!soc)
-> +		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
-> +				     "MT7620 SoC identification unavailable\n");
-> +
-> +	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
-> +				    sizeof(*shared));
-> +	if (ret)
-> +		return ret;
-> +
+* a raw socket with IPPROTO_UDP could be attached and used as a struct
+  udp_sock (patch 2);
 
-Generally, there is a call to phy_package_init_once() here, in order
-to initialise share registers.
+* a UDP peer could end up with an IPv6 remote on an AF_INET socket, and
+  ip6_dst_lookup_flow() then dereferences inet6_sk(sk), which is NULL.
+  Such remotes are now rejected via netlink (patch 3, slimmed down as
+  requested) and the socket family is rechecked on TX (patch 4), as a
+  peer can also float to such a remote via another socket of the same
+  instance.
 
+These issues came in as pre-existing Sashiko's findings.
+They were then confirmed with human code analysis and ultimately
+reproduced in our rig.
 
-    Andrew
+Previous PR: https://lore.kernel.org/netdev/20261210141027.1691668-1-antonio@mandelbit.com/
 
----
-pw-bot: cr
+Please pull or let me know of any issue!
+
+Thanks,
+	Antonio
+
+The following changes since commit 035e8551018552be3eb2fd78c886a0f09d24363e:
+
+  macvlan: reset conntrack on broadcast delivery (2026-12-11 17:54:37 +0100)
+
+are available in the Git repository at:
+
+  https://github.com/OpenVPN/ovpn-net-next.git tags/ovpn-net-20261214
+
+for you to fetch changes up to 369391d9f5ee192429626cc66d195e308cd71760:
+
+  ovpn: recheck UDP socket family before transmit (2026-12-12 01:05:07 +0100)
+
+----------------------------------------------------------------
+Included fixes:
+* recheck the UDP socket family on TX and tear the peer down on
+  mismatch, as a peer may float to a remote of the other family via
+  another socket of the instance, or userspace may set IPV6_V6ONLY after
+  attach, ensuring the IPv6 TX path never sees a socket without IPv6
+  state
+* reject UDP remotes incompatible with the socket family, fixing a NULL
+  pointer dereference on TX when an IPv6 remote is configured on an
+  IPv4 UDP socket
+* reject sockets that are not real UDP or TCP sockets, preventing e.g.
+  a raw socket with IPPROTO_UDP from being treated as a udp_sock and
+  accessed out of bounds
+* avoid nesting TCP transport socket locks, which deadlocks when the
+  outer packet of a TCP peer is routed into an ovpn interface, by only
+  trying the lock and deferring TX to the worker when it is busy
+
+----------------------------------------------------------------
+Antonio Quartulli (1):
+      ovpn: avoid nesting TCP transport socket locks
+
+Ralf Lici (3):
+      ovpn: validate sockets before attaching peer transports
+      ovpn: reject UDP remotes incompatible with socket family
+      ovpn: recheck UDP socket family before transmit
+
+ drivers/net/ovpn/io.c      |   2 +-
+ drivers/net/ovpn/netlink.c |  32 ++++++++++-
+ drivers/net/ovpn/peer.c    |  19 ++++++
+ drivers/net/ovpn/peer.h    |   7 ++-
+ drivers/net/ovpn/socket.c  |  16 +++---
+ drivers/net/ovpn/tcp.c     | 140 ++++++++++++++++++++++++++++-----------------
+ drivers/net/ovpn/tcp.h     |   2 +-
+ drivers/net/ovpn/udp.c     |  28 ++++++++-
+ 8 files changed, 177 insertions(+), 69 deletions(-)
