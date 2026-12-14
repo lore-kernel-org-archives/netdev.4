@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228797;
-	b=RCMV+Vm2WNnEjFp+/xwmrLLmU4SyQdwXVWefEvRGaojc5o9nIuq3+vBS1JrAou3PyzAz
-	 oVcxfElVUAUXziwck067pI7aElMBg6sdavcfD55QsTV0ty5PJ1l43Kesm3wOLq1+CSNYX
-	 ZWljJPFmA0qsKfRrkyuJlaf5efQP426kjdH5NUJFaP9Wi5aDWbjKjxvdWkKff7Kzs7xW2
-	 D784fitqh82Umct/LT/LSFQqMgrbt1TD3SA/CNxvowQrueUbkiZtCmEyhNtWHq/a1B7f1
-	 AayN1nr4aFaF+qNP/uSaXkOYFPBtQdTVuvLrpTb/dpdXBJY72bOdCzf//tNSEjYoDnA==
+	t=1797228806;
+	b=Z1pr4k8O1TWcO0N24ozqZPpZV+aiMVi/p9hOOBrg2zpZ467yBWO7McNVKYmUCM6Y0CsY
+	 G9NMSATmEdvbzSMhqMjlZRo9uz9lSTSaRqwnMCVIyuxsdcVtngq7ssMfEMj5hrCPQIAkA
+	 GgzweOg6AMgv6dbsSPf5AMW6EtYIHzvHX9Lo7BsfgVFbiBAoA6DDRqwzkBalu1M9Ljj4H
+	 qobGcOtnflSOiIDxjxaU5afUTJwu1cdAQ1YxKn4xRhJcS9N2VzT7J8YSHEOhrmTfRMber
+	 1R5wl0mUpJ+SuPPhIqzqthK3eS9FkDSOUNIDfU5ChhqDyYgsZukzg7QmaoKI++mLnDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228806;
 	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lrb6oyfHNrqADt5qUfNY/s06AU2rVPJTbWBos5Nc2/M=;
-	b=K73mm+3q+lnn83d57KDqq+AMxct1oy4aiKMlRuS/FByEupL9E3kMMQ907cdxahf45xBd
-	 rXp/oekKXM5bWMVce5oypE7/N/5PjM5oQEwNLaPG66vzsfO18hIc/cb+gSsAD2NGPI2rs
-	 dPpqg5MXFbpgEZgV/ebxQY5W0Y3a9fZHa5k6TxfL+dvjYNkiejXLhCvtz/RQamFdG7TdG
-	 2Zes6+XSYV/2GoNW1e8OSZgKbeWxGSHdJRXtrsS4IC6Yz2gVhzMoovBbsabABZ0UZ5Ls3
-	 ARJBqv4uB7FSZUu7ZHCCclntSrCV7eVkSmFlYJ/nY9I+FHh5b0HMw8haGXixCNNhpMA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=68xGRuihNRqycZENlNWvqpAgFVBLNtAZrHGHzGpUxkU=;
+	b=4Hn1sgMk/tRVbeNpvbsdtCZyPL05JzSqeUJy8saYPx55cZHmap3FxbA5YW9UpFiT1oY0
+	 SHnXDDICg58S+eKnYMPj3SUdlZYy4yCEqGAyAu+LKYObPcS1iSlwgP35/lvkJOyOh4LlR
+	 Qav9apBaCCPHFLR9tUp+phJhbaFUoHp9QRxAAEFLY59CWub2rEB9erR2rTnm4g+YBpJC3
+	 Hls0IAQ4SKOaJVFKW1Gk5v5PGoV6up5xvtIQEfvsOA1lNz9FD9qWGZv0WuEQw0AusJABN
+	 7UQ+PUP9yBMl8/jlRqxIcE7DLL8PDphQTZuMWDh6TbLJ9+MbfMUcDsxEgCFUhNBvZTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,12 +26,12 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4F4606A31D
-	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:13:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4F4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDCB606A31D
+	for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 06:13:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FDCB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 6ea54680f78511f19a56ed5b684f684d-20261214
+X-UUID: 73cd1d4af78511f19a56ed5b684f684d-20261214
 X-CTIC-Tags:
 	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
 	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_SJ_DIGIT_LEN
@@ -41,27 +41,27 @@ X-CTIC-Tags:
 	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF
 	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:ca8a94c0-2911-4b7a-afc9-0acd5c354c8c,IP:15,
+X-CID-O-INFO: VERSION:1.3.19,REQID:c6ac0059-2ba2-4020-8427-b7a754aa2658,IP:15,
 	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
 	N:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:ca8a94c0-2911-4b7a-afc9-0acd5c354c8c,IP:15,UR
+X-CID-INFO: VERSION:1.3.19,REQID:c6ac0059-2ba2-4020-8427-b7a754aa2658,IP:15,UR
 	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:ab7020c04b95ddd76b7d6f8a4792a5a3,BulkI
-	D:26121414131295BFHFFO,BulkQuantity:0,SF:10|38|66|78|102|123|127|865|898,T
-	C:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
+X-CID-META: VersionHash:7db8b62,CLOUDID:7d13877fefc89c6cf6aeab2b4ecf80ca,BulkI
+	D:2612141413217DWMRQAZ,BulkQuantity:0,SF:10|38|66|78|81|82|102|123|127|865
+	|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil
+	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
+	0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6ea54680f78511f19a56ed5b684f684d-20261214
+X-UUID: 73cd1d4af78511f19a56ed5b684f684d-20261214
 X-User: zhaoguohan@kylinos.cn
 Received: from ubuntu.. [(116.128.244.171)] by mailgw.kylinos.cn
 	(envelope-from <zhaoguohan@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1391828189; Mon, 14 Dec 2026 14:13:08 +0800
+	with ESMTP id 1853431723; Mon, 14 Dec 2026 14:13:17 +0800
 From: zhaoguohan@kylinos.cn
 To: sgarzare@redhat.com,
 	bobbyeshleman@meta.com
@@ -69,10 +69,12 @@ Cc: Khan Zhao <zhaoguohan@kylinos.cn>,
 	Arseniy Krasnov <avkrasnov@salutedevices.com>,
 	virtualization@lists.linux.dev,
 	netdev@vger.kernel.org
-Subject: [PATCH net 0/3] vsock/test: fix three bugs in vsock_io_uring_server()
-Date: Mon, 14 Dec 2026 14:12:27 +0800
-Message-ID: <20261214061241.84361-1-zhaoguohan@kylinos.cn>
+Subject: [PATCH net 1/3] vsock/test: fix buffer overflow
+Date: Mon, 14 Dec 2026 14:12:28 +0800
+Message-ID: <20261214061241.84361-2-zhaoguohan@kylinos.cn>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214061241.84361-1-zhaoguohan@kylinos.cn>
+References: <20261214061241.84361-1-zhaoguohan@kylinos.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,28 +88,31 @@ Content-Transfer-Encoding: 8bit
 
 From: Khan Zhao <zhaoguohan@kylinos.cn>
 
-vsock_io_uring_server() in tools/testing/vsock/vsock_uring_test.c has
-three bugs, all present since the io_uring tests were added:
+The receive loop reads into data + recv_len, but sets iov_len to
+data_len. After a short read, the next readv can write recv_len bytes
+past the end of the data buffer.
 
-1. After a short read, the iovec length is not reduced by what was
-   already received, so the next readv can write past the end of the
-   buffer.
-2. A negative or zero readv result is added to recv_len unchecked. A
-   negative result corrupts recv_len, and a zero result (peer closed
-   early) makes the loop spin forever.
-3. The accepted socket is never closed, so each call leaks one fd.
+Set iov_len to data_len - recv_len.
 
-The patches are independent fixes, but 1 and 2 change the same loop, so
-please apply them in order.
+Fixes: 8d211285c6d4 ("test/vsock: io_uring rx/tx tests")
+Signed-off-by: Khan Zhao <zhaoguohan@kylinos.cn>
+---
+ tools/testing/vsock/vsock_uring_test.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Khan Zhao (3):
-  vsock/test: fix buffer overflow
-  vsock/test: handle readv errors and EOF
-  vsock/test: close accepted socket in vsock_io_uring_server()
-
- tools/testing/vsock/vsock_uring_test.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
+diff --git a/tools/testing/vsock/vsock_uring_test.c b/tools/testing/vsock/vsock_uring_test.c
+index c6cc51db7adcf..45e55c2916869 100644
+--- a/tools/testing/vsock/vsock_uring_test.c
++++ b/tools/testing/vsock/vsock_uring_test.c
+@@ -153,7 +153,7 @@ static void vsock_io_uring_server(const struct test_opts *opts,
+ 
+ 		sqe = io_uring_get_sqe(&ring);
+ 		iovec.iov_base = data + recv_len;
+-		iovec.iov_len = data_len;
++		iovec.iov_len = data_len - recv_len;
+ 
+ 		io_uring_prep_readv(sqe, fd, &iovec, 1, 0);
+ 
 -- 
 2.43.0
 
