@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=STfX4xDVZxdLmWxGKhk84xyR79ikcUpBKgHUoQEbeQJ0g2owmbuItwk3y1cXpAYpdX/v
-	 y3FvR6vndPehyY43FTlTSDExY1fLki3uChAzYVBkYPNyXBRkn52M/wcbwg7HOGD2Mc9i5
-	 QT9I+8vdFXa+LVt21PUEZ7/SuCnY+Y6y4SG5WwdbrDRFuD8wp4Hi0jOKGpOfNgQHSN+Rb
-	 0AuVS/iKMeJxCJxEjBfg/Ql+eAsKenASjcvInJw5XCE261i/4d3mooRhfOq/yhKPaIaC1
-	 i/PBnmo7fO+ZV8NsYuJGlGv3aAOiuXXorro+dmMM2VxyLd0HrHYGRzXKmAVAuBBgqUQ==
+	t=1797239281;
+	b=HVLuWrQhRELoMEa2blmhutCI5jMqhlc6Oi+LcYBeiZAVIcc5j5PC+Whd6FcN2Gdl9tC/
+	 5jJn7SMv6pl5kbkwZDPDHSnKla641qzfIyn+NPA0xshQvZJafnkrP8/OXZztXsIVbtSRQ
+	 F+dIk1ebQhyQ20wvNm7Yq47jlmBMYunwRdxCXfF+M7kQMl1AgWUsDF3rOtXp+wg2PuQmI
+	 YiwazLlvDiZM3B3CskHzZ0nSOXyqNoBh1g0+aRZkLLzAs+cUZ6gJ4LIxOZ8PYVFueYVIQ
+	 oEfhOc37f5CTiZqY4LYm0JRyr6oqzpIK50dOsKnutA9SnxX0j4Lk5yOKDODH2cFGjnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
-	b=VKoEFqqz6VlxCMo7Q1U+Wjo6g/QBmF+ClMAKc/BeymubM/tEL7xX9GUYwRLfVGw9ZMVW
-	 KMc2Z4HmnpHkCed2UUcQeGxHuBvfxeoGn3XGaPaJZ8Dm8FqGC58a+BqCrZauOucytDWSc
-	 MwCYpZbFetLk2f3rXpXygMqQN0SVFnjWbSX/OeH/Icb69pmCiG4MhkJxPKoHrKY+gaE7Z
-	 O8QRYNQ20lNlvdRT1YqW9+EAu4Kani5tdN85fo5kTUxe/0uluMfxRW/2fZXX7Vff6/r8i
-	 /Zqzh9wzfTpnXEeZYFvxAhpW4yNqW2T+IKaA0TIIH5F1kM8c/IFrZZGUnszuU2kyC0A==
+	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
+	b=1mee+bd5YlTPrl6Ka4rcG0VT4jRS8UjR0j6OxoZleJnu/hi08QUuQA3hyzWwxxd5Xdgu
+	 q4AA4VdEYYLeQFgw2fCEy4YG9TqEEDBcmaHe0nr/OuqBGaqhiSsPJ068e360qIYBKfEax
+	 k4sxJQL3HwAmKo6/DAXMgEfpPDE+5bDrcMve7ZgyxuKOfLGKU/v6vjbkqM3CX8H1Qn1Vp
+	 zfHU/D0LO7OJwdtIb9sEfHwD3TiOq+hsWPp570y3eRwU5F92tDtOLfcSTtVwD8JpGQlE6
+	 yS95HDALOZ7gEqdqarSR2RuIkUS9yP+9wRdM2YW5jlAST0DfBKK20C2pHQNktCQicrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DC8607407E;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67266070409;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D981F01811;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QjKYIScN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A5D1F01579;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239285;
-	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
+	s=k20260515; t=1797239280;
+	bh=THObr/mg8dNXxXVfH9H64ZPRYK2CXsW3AR0e/pZId4Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VPLnNW95zmivwZf0h+bJAAkmI6onl1+b+47ykkxCwz7/nmJkXVvNcyMstwHCEGfZW
-	 Yt2BcjE2veJRPN8C8VdWl1PYEJJDgud9lEztTZOokRp3bC9rhbHVtB53qgXJEkF0EC
-	 b677uFx+MAvZ8itnjkpyexGRqfh61CSx8F+kQzFrEeI4JRPmro+pfuMD/rwo0vMH7m
-	 3tkQl06NP7TCxpGCSjCNDyRaESzF5V00Gp0UFA6cP7K+YIfxyH2VFzylK+VcEJr8hY
-	 +cVBy822pdTFlpSykVE0SOKWLdSt7XUCuMueSyxEzhE7N0k6y76beF8rPQOKPzUS9e
-	 HbEyqiZGu7oJA==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=QjKYIScNcApQV/FN7zTJ9+fe7acuEwX9dDSYX9XkUcb2/WlDJ1JiFU5NPGFFyP0wl
+	 /EZ7IVnYSGbECHsNtmTiMnj1KJRCYRFgPcxVIHFBJG6lXKTryz42nXgVM6Bp0+rOOk
+	 20fSPvk5a+TdMdAVwRxrhgWI4sItlkuk8P3siTa1xyPAc7W6j1muvm7EnuPhnMbhp6
+	 /7N31o89OT9hK5f0H981Kq7UCvNAgay51ctkk+fCX5baR9hJUznoR1EAzQ6EYOe++C
+	 9RNtrZUNyDnuTKANbWdUeDKsENJezcVci7Mu732X03Iy5kr1GjoXOSBj41K1NrSYmy
+	 wrRm5lDWtGpvg==
+Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: fealnx: initialize the timers before requesting
- the interrupt
-Message-ID: <20261214-essential-gaur-from-lemuria-e052cc@quoll>
-References: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, linux-omap@vger.kernel.org, 
+	netdev@vger.kernel.org, Roger Quadros <rogerq@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
+	linux-kernel@vger.kernel.org, Siddharth Vadapalli <s-vadapalli@ti.com>, 
+	Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH net] net: davinci_emac: unregister the netdev before DMA
+ teardown
+Message-ID: <20261214-furious-copperhead-of-wonder-d9eca4@quoll>
+References: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,54 +63,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212093129.2754599-1-haojiang@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:24:33 +0800, Yuanfu Xie wrote:
-> netdev_open() installs the shared interrupt handler with request_irq()
-> and enables the chip interrupts (iowrite32(np->imrvalue, IMR)) long
-> before timer_setup(&np->reset_timer, ...) runs at the end of the
-> function.
+On Sat, 12 Dec 2026 17:31:29 +0800, Hao Jiang wrote:
+> davinci_emac_remove() destroys priv->txchan and priv->rxchan, destroys the
+> CPDMA controller, and only then calls unregister_netdev().  The net device
+> is still registered and up while its DMA channels are gone, so a packet
+> transmitted in that window reaches emac_dev_xmit() (ndo_start_xmit) and
+> cpdma_chan_submit(priv->txchan) takes the lock of a freed struct
+> cpdma_chan.  priv->txchan is not cleared and cpdma_chan_destroy() frees the
+> channel immediately with devm_kfree(), so the access is a use-after-free.
 > 
-> The handler must be ready from the moment request_irq() returns: on a
-> shared line another device can raise an interrupt immediately.  If
-> intr_handler() then exhausts its work budget, it calls
-> add_timer(&np->reset_timer) on the zero-initialized timer.  With
-> CONFIG_DEBUG_OBJECTS_TIMERS the untracked timer triggers the ODEBUG
-> assert_init warning and is faked up with stub_timer; without it,
-> __mod_timer() silently drops the timer, so the "too much work" recovery
-> never restarts the queue.
+> The driver is only usable on DaVinci/OMAP3 ARM platforms
+> (CONFIG_COMPILE_TEST builds it elsewhere but does not run it), and the
+> window requires a transmit to overlap an unbind, so ordinary testing does
+> not hit it.  Found by a static analysis of device removal ordering in
+> network drivers and validated by reproducing the use-after-free in QEMU on
+> 7.4-rc6 with the unmodified driver.  The kernel is not modified: the driver
+> is bound to a fake platform device created by a loadable module, and the
+> remove path is held open after cpdma_ctlr_destroy() from the test
+> environment so that the network stack can transmit inside that window.
 > 
-> Move both timer_setup() calls and reset_timer_armed = 0 before
-> request_irq().
+> Call unregister_netdev() before the DMA channels and the controller are
+> destroyed.  unregister_netdev() closes the device synchronously:
+> dev_deactivate_many() stops the qdisc and synchronizes with outstanding
+> transmits, ndo_stop() stops the queues and frees the IRQs, and IFF_UP is
+> cleared before it returns.  After that no path can reach ndo_start_xmit()
+> and the channels can be destroyed.  The change only moves one statement,
+> adds no locking, and remove() runs in process context.
 > 
-> Found by a static analysis of initialization order in network drivers.
-> 
-> Trace (v7.3, handler invoked in the getlinkstatus() window):
-> 
->  ODEBUG: assert_init not available (active state 0) object type: timer_list
->  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120
->  Call Trace:
->   <TASK>
->   debug_object_assert_init
->   __mod_timer
->   intr_handler
->   </TASK>
-> 
-> Fixes: 8f1482080104 ("eth: fealnx: bring back this old driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Fixes: 3ef0fdb2342c ("net: davinci_emac: switch to new cpdma layer")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/fealnx.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_OBJECTS debug build) with a kick
-> module that calls the unmodified netdev_open() and invokes its registered
-> handler inside the getlinkstatus() window: before this change the log shows
-> ODEBUG assert_init + WARNING with intr_handler in the stack (3/3); after it
-> the same sequence arms and runs reset_timer() normally with no report.
-> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
+> Tested in QEMU on 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y) with a
+> fake davinci_emac platform device that supplies an MMIO window, a fixed
+> clock, one fake IRQ and a zero-descriptor CPDMA pool; the driver source and
+> the module under test were not changed, only the test environment was.  The
+> remove() path was held open after cpdma_ctlr_destroy() by a kretprobe in
+> the test environment only, and one packet was queued through
+> dev_queue_xmit() from another CPU inside that window.  Without this patch
+> the KASAN report below appears in 3 of 3 boots.  With the patch the same
+> run completes with no report in 2 of 2 boots: the netdev is already down
+> when the window opens (flags 0x1002) and dev_queue_xmit() returns
+> NET_XMIT_DROP without entering emac_dev_xmit().  A reproducer is available
+> privately on request.
 > 
+> Frames marked [test_env] in the reports below are from the test helper
+> module that models the missing hardware; they are not part of the driver
+> under test.
 > 
+> [    9.051143] BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3b/0x60
+> [    9.051161] Read of size 1 at addr ffff88800a6d6c90 by task repro/83
+> [...]
+> [    9.051430]  cpdma_chan_submit+0x97/0x120 [ti_cpsw_common]
+> [    9.051563]  emac_dev_xmit+0xde/0x2f0 [davinci_emac]
+> [    9.051587]  dev_hard_start_xmit+0xd0/0x3a0
+> [    9.051607]  sch_direct_xmit+0x199/0x490
+> [    9.051706]  __dev_queue_xmit+0xabc/0x1ce0
+> [    9.051944]  trigger_fn+0x327/0x350 [test_env]
+> [    9.052538]  cpdma_chan_destroy+0xa6/0x100 [ti_cpsw_common]
+> [    9.052566]  davinci_emac_remove+0x61/0xe0 [davinci_emac]
+> 
+>  drivers/net/ethernet/ti/davinci_emac.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
