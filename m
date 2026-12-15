@@ -1,70 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341182;
-	b=C8zNM9meajFnvShz4z5WgrLNOc7SGpqyN6DYN562fwL5HeijdIac2pIzhz8D7TRMO5lK
-	 16in03R8XWlrxHwTd+7IgM7JbwbXyyQzCxqXZQqHQg2AqlPeEDXdlltS3l2DyxwU9Wlg+
-	 KHUzE6OYaEElSXVqYAX7wd4XYiTI95nRuA22qOairLjmbV6tU1Hn2iInQPA9hLXTzvOcw
-	 5bSPfTXEQ5b5MXiEDlWkspfPJlOOIZ9Oiz9sqWjJueFk3C143Ix/I0TMfdHQGurtEz6tP
-	 vyyyx7JsqhgT9bpu2BcEDib3M3/n8kVKbmNG1gyF2CN2GLBNChjoMhif8uRHCD13PxQ==
+	t=1797341234;
+	b=pLbPBcURf6FrtcU+femJCWU/FTf63SNi3482nu38sBB+Syz/0zg0mmnkrcPKQxzMlPno
+	 RwGU6TSaMI1dsIS96c519hUDUzc6YoVTilV1doSD7CWWHdcmGKUvQTuyPKlY+ConI+/nB
+	 zkBfaEiDhittpa4/xETVrLa7fwrlkxogDjUcvNkfM/0Cu2xy2z0vEmUVXE2oS9gl4SVsW
+	 n6G4LzYMXOfeRAU52qm0+e6fOJJB8IPtJ/dTIrODfQlZ0A51ujC0uWkdIXbiz2uN5R5eq
+	 OPHInDEO+M3AHSxYTMVU5PeXgZK5OOETWko/N5PIAtOsRN+NuiprxDYR429+y5TOdIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341182;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ga9GMe/i/mxKkfJ70b/SlRs7AgZV38CcuUl0H/MLmek=;
-	b=NaaDG/WpzkFgxUW7anAmyzc+9KHZtFClQEWW9YCihjsuGzmEzH0JgHSqLJded7UNV7bf
-	 IQSaPg4VoCGKpyM5vrduYTGDniuEgoF7HblUAyqgWAA2c5vz7SOgpX5XjGKKCfrL/2mMl
-	 r2z4Tm7SDUDk2fCIpjfHV/Hby/KkeUlUucvS9E/pVgqU/4pZJ2toxO+/HticI7PQGiioU
-	 c8lqVQDDcgpsK6W0s8E6Z/hLNpkPEaWZRElX5JcmQJWTxNgFtmxxXE4T5IY3n7/l/3JOe
-	 QGfJoEnbw59IQXvusbr1uv8kqGWrHDoULvb+iUjo5HKmZT57+pmmsHfZGEJVfXFJ84A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341234;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=EHgiggUVwv5/z/H5m+P2m0u5XJLl6V/liSp9VO8AA/E=;
+	b=TrnAvqkvJvyX0VAXHtm+iN+Z2FmT/Hc2fCX3Ue1JbjBKETXA9gUnIcsS98P32D/y1/sY
+	 20ZcNQKSIza2OBdF78shDH4vfnUS0VIHnF3lLLCDcG2ep7TcdoZdDHf9YWYMJmfwTSpKe
+	 ixxL/Hz1M82RFPLYuz2FNkv9eUmEAgSbQAgl6gRzBmi+gjzqxR5p0zDTFzXrFxq4m56mG
+	 pgG1TgDhYSfEnS7s/o9DEBEF0AmvKAGuaIRCX2j3lscXFsTiWaLln1fYkSpF0nDN7h+/3
+	 vogbHHezDup3Tfa4vr7ThGwpDLxzneddKuTUnNlbXHG3bgva1+uS59Fy5zm0IUgKNiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLXt5bFO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80610606A326;
-	Tue, 15 Dec 2026 13:26:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLXt5bFO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E369E1F00936;
-	Tue, 15 Dec 2026 13:26:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341182;
-	bh=Ga9GMe/i/mxKkfJ70b/SlRs7AgZV38CcuUl0H/MLmek=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VLXt5bFObXgIf8LMN/hLe0h/7u8BIqfosJEb8wJmChw7d3rHsal/uZTH9GMGXwyrj
-	 t+PXyk6DSwyYBZDlRz4N5qUaVOv/6nCeN7KzIP2cIMCsl9exn0tpvgex+B9YWm9RlZ
-	 d5jioryaYpiFcGjpzej/to42j30vbnN6dUo7NwP+l8xtr1bSsZ29csjJpH5hkTXbZQ
-	 1nNCBNgbwmRgYXgYrK/Ja/mUW1UZrrc6T3J88smYfP5WsaVYXh93TDrZ64pFzsYeaO
-	 DAp9e669pDCYHrnPuw1Es+ByyYZ2GjWjG3o20M693VKDrrBDMyeEjJIS7X9F8Ch6n4
-	 GDW4O9CBHh8hg==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52492606A31D;
+	Tue, 15 Dec 2026 13:27:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52492606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=EHgiggUVwv
+	5/z/H5m+P2m0u5XJLl6V/liSp9VO8AA/E=; b=nBVWaQLggEK41ngy4hGKZEhrW5
+	c6olWKgFEDnrV14cD8Rm9C4Ok4WOE5nsBGGn50ZKRUotBiLyPW0+IaZRztWNa7I2
+	05VQ1EU5pNXQ51l7TsinF/8wAM+MQbZFRJtj/8UVVgVwyK9aasG6Z4ptckRDrnSR
+	lwv9HpYwuBPYZYe1Q=
+Received: from localhost.localdomain (unknown [113.200.174.117])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3ZPwPyFrCAZPAA--.61391S3;
+	Tue, 15 Dec 2026 21:26:58 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Elad Nachman <eladv6@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	richard.genoud@bootlin.com
-Subject: [PATCH net-next v8 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
-Date: Tue, 15 Dec 2026 21:05:41 +0800
-Message-ID: <20261215130541.17085-3-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215130541.17085-1-jszhang@kernel.org>
-References: <20261215130541.17085-1-jszhang@kernel.org>
+	Bin Yu <byu@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] net: marvell: prestera: Zero SDMA buffer arrays before ring setup
+Date: Tue, 15 Dec 2026 21:25:02 +0800
+Message-Id: <20261215132502.241580-2-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,259 +63,76 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkAW3ZPwPyFrCAZPAA--.61391S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7uF1DCw4rCw13Xw4Duw15urg_yoW8tFy5pF
+	WqkryYkFyktrsru3yDJa18ZF1rWay5urW0krWDAw1Svr45KrZaqryUXFnFgr17CFZ5ur10
+	yr4Yyw4fCF45Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUHY14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
+	x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
+	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
+	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
+	C7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5
+	GwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r
+	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij
+	64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr
+	0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
+	0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUwjjkUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUICWsgA2CqkQABsU
 
-Add a glue driver for the DesignWare-based GMAC controllers in the
-Synaptics SL2610 SoC. Configure the PHY interface mode and the routing
-of the shared MDC/MDIO signals through the system controller.
+QEMU fuzzing reported a fault in dma_pool_free() while unwinding RX
+ring setup. If descriptor or skb allocation fails, the cleanup loop
+visits uninitialized slots and can free invalid pointers. The TX
+descriptor allocation loop has the same problem.
 
-The two MACs have separate MDIO controllers but share one external MDIO
-bus. Require an explicit, enabled MDIO child node on the MAC providing
-that bus and disable the legacy MDIO auto-probe path. Describe all PHYs
-under that child; the other MAC references its PHY through phy-handle
-and omits or disables its MDIO child. Either MAC can provide the bus,
-including on boards using only one MAC.
+Zero both arrays so cleanup skips untouched slots. As in the TX path,
+check the RX descriptor pointer before freeing it since zero is a
+valid DMA address.
+AI assisted with review and drafting. Compile-tested on x86_64 only.
 
-Validate the Ethernet interface control offset for every MAC during
-probe. This offset also identifies the hardware instance used to select
-the MDIO controller, independently of DT aliases. Only the bus provider
-programs the shared routing selector, including when its init callback
-runs on resume.
-
-Reserve the shared bus with an atomic driver-wide claim because the MACs
-probe independently but control the same routing selector. Reject a
-second provider with -EINVAL to prevent it from redirecting the bus away
-from the first. This rejects the second MAC's probe as an invalid DT
-configuration. Release the claim on probe failure or driver removal,
-after any registered MDIO bus has been removed
-
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Fixes: 501ef3066c89 ("net: marvell: prestera: Add driver for Prestera family ASIC devices")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  14 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 175 ++++++++++++++++++
- 3 files changed, 190 insertions(+)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+ drivers/net/ethernet/marvell/prestera/prestera_rxtx.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-index c6559e749c0c..c3346b686999 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-+++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-@@ -310,6 +310,20 @@ config DWMAC_SUN55I
- 	  stmmac device driver. This driver is used for A523/T527
- 	  GMAC200 ethernet controller.
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
+index c4ea247d247032f446724ff3419830eb857ecd69..d86f92110917730084b6ae7a38b42ac199672e4e 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
+@@ -348,7 +348,7 @@ static void prestera_sdma_rx_fini(struct prestera_sdma *sdma)
+ 		for (b = 0; b < PRESTERA_SDMA_RX_DESC_PER_Q; b++) {
+ 			struct prestera_sdma_buf *buf = &ring->bufs[b];
  
-+config DWMAC_SYNA
-+	tristate "Synaptics SL2610 DWMAC support"
-+	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
-+	select MFD_SYSCON
-+	help
-+	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
-+	  This configures the PHY interface and selects the controller for
-+	  the shared external MDIO bus through the system controller. Only
-+	  one MAC may have an enabled MDIO child node; the other MAC uses
-+	  phy-handle to reference PHYs on that bus.
-+
-+	  To compile this driver as a module, choose M here. The module
-+	  will be called dwmac-syna.
-+
- config DWMAC_THEAD
- 	tristate "T-HEAD dwmac support"
- 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..d132353e9403 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
- obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
- obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
- obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
-+obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
- obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
- obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
- obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-new file mode 100644
-index 000000000000..07f60e152d44
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
-@@ -0,0 +1,175 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Synaptics DWMAC platform driver
-+ *
-+ * Copyright (C) 2026 Synaptics Incorporated
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ *
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/module.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/of_mdio.h>
-+#include <linux/of_net.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include "stmmac_platform.h"
-+
-+/* PHY interface selector occupies bits [4:1], but bit 4 is unused. */
-+#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
-+#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
-+#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
-+
-+#define SYNA_RGMII0_CTRL	0xa18
-+#define SYNA_RGMII1_CTRL	0xa3c
-+#define SYNA_TW_PORT_CTRL	0xa04
-+#define SYNA_MDIO_MASTER_SEL	BIT(4)
-+
-+struct syna_dwmac {
-+	struct plat_stmmacenet_data *plat;
-+	struct regmap *regmap;
-+	u32 rgmii_ctl;
-+	u32 mdio_sel;
-+	struct device *dev;
-+};
-+
-+/* Only one MAC can provide the shared external MDIO bus. */
-+static unsigned long syna_mdio_claimed;
-+
-+static void syna_dwmac_release_mdio(void *data)
-+{
-+	clear_bit(0, &syna_mdio_claimed);
-+}
-+
-+static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
-+{
-+	if (!dwmac->plat->mdio_bus_data)
-+		return 0;
-+
-+	if (test_and_set_bit(0, &syna_mdio_claimed))
-+		return dev_err_probe(dwmac->dev, -EINVAL,
-+				     "Shared MDIO bus already claimed\n");
-+
-+	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
-+}
-+
-+static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-+{
-+	struct syna_dwmac *dwmac = bsp_priv;
-+	u32 phyif;
-+
-+	switch (phy_intf_sel) {
-+	case PHY_INTF_SEL_RMII:
-+		phyif = CTL_PHY_INTF_RMII;
-+		break;
-+	case PHY_INTF_SEL_RGMII:
-+		phyif = CTL_PHY_INTF_RGMII;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-+}
-+
-+static int syna_dwmac_init(struct device *dev, void *priv)
-+{
-+	struct syna_dwmac *dwmac = priv;
-+
-+	/* Only the MAC providing the shared MDIO bus selects its master. */
-+	if (!dwmac->plat->mdio_bus_data)
-+		return 0;
-+
-+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
-+				  SYNA_MDIO_MASTER_SEL, dwmac->mdio_sel);
-+}
-+
-+static int syna_dwmac_probe(struct platform_device *pdev)
-+{
-+	struct stmmac_resources stmmac_res;
-+	struct plat_stmmacenet_data *plat;
-+	struct syna_dwmac *dwmac;
-+	int ret;
-+
-+	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret,
-+				     "failed to get resources\n");
-+
-+	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
-+	if (IS_ERR(plat))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
-+				     "dt configuration failed\n");
-+
-+	/* Require an explicit, enabled MDIO child; do not scan a legacy bus. */
-+	if (!of_device_is_available(plat->mdio_node)) {
-+		if (!plat->phy_node && !of_phy_is_fixed_link(pdev->dev.of_node))
-+			return dev_err_probe(&pdev->dev, -EINVAL,
-+					     "phy-handle or fixed-link required without an enabled MDIO node\n");
-+
-+		devm_kfree(&pdev->dev, plat->mdio_bus_data);
-+		plat->mdio_bus_data = NULL;
-+	}
-+
-+	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
-+	if (!dwmac)
-+		return -ENOMEM;
-+
-+	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
-+							     "syna,syscon", 1,
-+							     &dwmac->rgmii_ctl);
-+	if (IS_ERR(dwmac->regmap))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
-+				     "Failed to get syscon regmap\n");
-+
-+	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
-+	switch (dwmac->rgmii_ctl) {
-+	case SYNA_RGMII0_CTRL:
-+		dwmac->mdio_sel = 0;
-+		break;
-+	case SYNA_RGMII1_CTRL:
-+		dwmac->mdio_sel = SYNA_MDIO_MASTER_SEL;
-+		break;
-+	default:
-+		return dev_err_probe(&pdev->dev, -EINVAL,
-+				     "Unknown Ethernet interface register %#x\n",
-+				     dwmac->rgmii_ctl);
-+	}
-+
-+	dwmac->dev = &pdev->dev;
-+	dwmac->plat = plat;
-+	plat->bsp_priv = dwmac;
-+	plat->init = syna_dwmac_init;
-+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
-+
-+	ret = syna_dwmac_claim_mdio(dwmac);
-+	if (ret)
-+		return ret;
-+
-+	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
-+}
-+
-+static const struct of_device_id syna_dwmac_match[] = {
-+	{ .compatible = "syna,sl2610-dwmac" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, syna_dwmac_match);
-+
-+static struct platform_driver syna_dwmac_driver = {
-+	.probe = syna_dwmac_probe,
-+	.driver = {
-+		.name = "syna-dwmac",
-+		.pm = &stmmac_pltfr_pm_ops,
-+		.of_match_table = syna_dwmac_match,
-+	},
-+};
-+module_platform_driver(syna_dwmac_driver);
-+
-+MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-+MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
-+MODULE_LICENSE("GPL");
+-			if (buf->desc_dma)
++			if (buf->desc)
+ 				dma_pool_free(sdma->desc_pool, buf->desc,
+ 					      buf->desc_dma);
+ 
+@@ -379,7 +379,7 @@ static int prestera_sdma_rx_init(struct prestera_sdma *sdma)
+ 		struct prestera_sdma_buf *head, *tail, *next, *prev;
+ 		struct prestera_rx_ring *ring = &sdma->rx_ring[q];
+ 
+-		ring->bufs = kmalloc_objs(*head, bnum);
++		ring->bufs = kzalloc_objs(*head, bnum);
+ 		if (!ring->bufs)
+ 			return -ENOMEM;
+ 
+@@ -529,7 +529,7 @@ static int prestera_sdma_tx_init(struct prestera_sdma *sdma)
+ 	INIT_WORK(&sdma->tx_work, prestera_sdma_tx_recycle_work_fn);
+ 	spin_lock_init(&sdma->tx_lock);
+ 
+-	tx_ring->bufs = kmalloc_objs(*head, bnum);
++	tx_ring->bufs = kzalloc_objs(*head, bnum);
+ 	if (!tx_ring->bufs)
+ 		return -ENOMEM;
+ 
 -- 
-2.55.0
+2.34.1
 
