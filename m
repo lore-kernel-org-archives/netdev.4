@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797335610;
-	b=dT2jgQjEVXVBoqat80S/fcolg7Gl5CC68yEezc+aT5m2wRDJY96RDjnw19kvePDa4Wcs
-	 QPLSefrQOzMIceM8nQuGigKl6ntrDLmMQzXNZlc47UsVl0CpgwO6ZkF56BZ1gOhs09dx5
-	 1qET5iIxSXIiHQ0kkz7YyrbW5MgIJzdq1TWhM7dSrKpY30Z9D/FW82yweHYpCsp5b6cof
-	 mf74tFznbtpWBYg2LZu5/u3hjCbUfSnO/XNKvrejNVEHIOCm+CwnysWA6fEjznfiMe4Js
-	 lUSHZKI/vNsv7C3/ocOPP48vyLhoZDW8FBJe2lwQhAerao/WUvxGLwvitHqNGZoFHig==
+	t=1797335616;
+	b=v3R0RxOUELoJ1QQJFEHg0Qfd3FNl9dRF1tCZMzcVJHc2vVpmOTXTMFPlsKdj/OX30G68
+	 uzqiHQX7aCHYC7pLIOBr2KrVzUCkeLDvvlwOgGfm+5YNzxsvqfxNRPsCXx/pShg2CSORG
+	 FOnWnHHj1aPueOa1cHWdeAFpRkBL9Bkg8XOuZRVUO28kvLQUys9gvhZxlc1fmrT6RseY8
+	 TSEfPKIsGwVylUzmS1wuR2mZa2ePXInuhvlrtdOsLQC0wjC5UDLuNz63Em4iK9Ec/MCMi
+	 2409t4MYvAuHtOM+6WDG3AtogD0V5R1hDjUMJfmkynHV092lUGuIB2LD+LxVEoWDCpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335616;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rI3UXJR1JoDtWAQrj5XGKHy7o6uNeG6CoChuh/pwSyA=;
-	b=mBBkxlbKgcZXNRe0+2pb22E8b6ZM8tB6cTwupGqlp2+U7qxhIBbIqAKLfoE8tmYSc+RC
-	 F2EAg2tz5khhQsY2PVi7yZoAdqg0hkiGIz2sRO0H2FqaNg+i6fOp//Md/K6Pz0CEUt2s5
-	 L7+9QxkSh8thKuHdxl3PZYLODCUMOWklLL7Pp3ubilCoDaZpL7LywLKoE+BYBBfEATTxz
-	 x4KYHHnH5EYbk3gDlwqAAYUDEgqZh/2zyefu/fb8zQl1J6A1b94kP4/PuOVayGZLERtRb
-	 n0LC3rduv68UiiAwT467u/2ujKHXw5/dT+3+Zsj3HlMZTH4pvgvA0JRMRo9l3M2ZeTQ==
+	bh=9KMY2BobcLSlFm4jRr+ADKgJjrpoY7NAlMeJe5/qGHg=;
+	b=em7/TNu7+ei1BkP0Y40XjU54WcK0sbLxGafnzqBse/4Oxii7mVRIlT8QW/+OI0txjQRZ
+	 csgQtFcfEVQ4QCj9EJtBl0yO941nVKXRTveTpjODPJRnARTj22o57KRL+7YOxtBJcaE1M
+	 Fdf4EpRzKJ97jtPt5SsiOkvaoezG+Obu4+EWz9k5Va+A69lbehBDuazYL7eSOKjV3ovbZ
+	 e000+dzonTmjp/NhWSXZX/rLIocRhGGz4x2307EGIgBeZBVN4lJU54cRuRJ5dgElR3b4l
+	 Pwxk3gO0vd54WnLNI3uX7Jd4vz8NXrcY6zxmbhczzY/qCdKdjvsaznUejtrGSaulqSA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="ZoWj/CK1";
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aqSF1hKf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6BD606A695;
-	Tue, 15 Dec 2026 11:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC6BD606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA10606A68E;
+	Tue, 15 Dec 2026 11:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA10606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZoWj/CK1
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aqSF1hKf
 Received: from pengutronix.de (p20030102af17cb000aa232f5763dc5d2.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:aa2:32f5:763d:c5d2])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E4CCD205C79;
-	Tue, 15 Dec 2026 12:53:25 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BD0E1205CA6;
+	Tue, 15 Dec 2026 12:53:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797335606;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rI3UXJR1JoDtWAQrj5XGKHy7o6uNeG6CoChuh/pwSyA=;
-	b=ZoWj/CK1/EnQn8dO8gf6VvZioMi1CWb5NEPfVYhyn9D3eZ/xu0oMiHvQGrrTFWUXZlwnng
-	aXN7QEZpOP/pjIGFvI8a7PcVTTyADILDAaxTDbGOupUS647orm6U4pNLky2uo9TkAZUf7s
-	yYl8yoStmc9/E0vTf7Q9nLDyRTavL36bf5HPzH2qKod5ICkRi09vHqcI3iMov6dhF8HaLb
-	NW5LIasJfHQbV5HKgR83lghyYGskjgRW+D/o4fSAntZCnQ1bgsOyJHXSjjxKpCl5I02Sc6
-	ngR+NHckrb3JZyyZtKb6EZ7qXwmQA657+f4f5uNqtZHFioFPVAFYofV6Btoq6Q==
+	bh=9KMY2BobcLSlFm4jRr+ADKgJjrpoY7NAlMeJe5/qGHg=;
+	b=aqSF1hKfxv/fjDjLXJnBlbBWRSPWSX9tPDFuiML/Rt/tchhO7sR0/5ZswqF3JhHpXhLUWe
+	QtrYYts8SutbonAAGJqQwekk5tkasX3/6XVkiMlvI8jMbZc6RZ/yyTgDDyxI5rn1/OgvZm
+	psw5NgEH8PoDjfRJf4txjTvc2xk/F9p6Z+ikm2sgt4RwDLnodPlkBxCezLYEqti69ULgZc
+	Lv8yP5hsr2JzA2i52zud/9QWqDqwqrR1ZDxHfma0ymrYNRUFW3vijhd7NrEUgr2OlWahJq
+	+VLybi0vVfpjAb/WgHJ9HhKtbHGUMBCZlNOBQS0v2we76Utw4kr5DDRUUGeYgw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797335606;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rI3UXJR1JoDtWAQrj5XGKHy7o6uNeG6CoChuh/pwSyA=;
-	b=SBlUT5DthS16UoYNbmwO2d5RJL6iEjKmkJFGNSG7wep/G5moxDsAhoeGlbSgnJGQb3ZxJ5
-	r85sxBVQxiWWO+JPacQMM7JiiIE0umxGA/Os/VistNNVDBEikoQ4htGW5vYhhgvngij4gY
-	jc6YVDHgxdBL0Mwap9TOPfQNdd+D1n5Rij5pJjZIzjZkp7U1tNdnkkH+ITo1cYZB0jf4b4
-	psiXtHUb2fwbTIeUz5+Kg5MLEBsLimxsQWmCQE0aNS57y4IlZaYe0AX39ns+9kYWjcBR+q
-	T75u3+mgd1SA0YRenbBwQZG3JPLmU6KkdIX8T5Eh3R4Xp6Jd3vkzDasMuvVf3A==
+	bh=9KMY2BobcLSlFm4jRr+ADKgJjrpoY7NAlMeJe5/qGHg=;
+	b=e25+eGTzhMQ2tCv/qI1bgCZl90e/4Gyp6gCVjt7RYMWioUL2ZNZfN2V8uhL/HiHjheqRK0
+	6mfMiDFWEe96Hm7nwUB1mF+ljuEXiKDLW1q4pibpi9WqFbWG8fUeet4YQ+ohQFY2DeBfPn
+	cHbiMrkxihnuRceeog9P0TIiq0ZxfYDdwBpUXgI49sOeilbnzyaC7FXkXIi9lmI1baZ1OV
+	6uw7PIb6ceSBS4FJVgEEBlnx0YuXAPNB3phWoFlKJMmMXjbnIkDObJBKgiyfJSp0oGeMHo
+	t1fqPPLq0m8i4JHv0YludqUjUwKxdcs71YRHsfkoCVU++YoE4PY2dQ90E0j4TA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797335606; a=rsa-sha256;
 	cv=none;
-	b=OcgFeUTE1YpNjfA3nwDhkCIqdx4oCa8iuNEvsHq8c3IDkjzHBUYTbUK31isox9lgy2aFV0
-	CMgoJLNUER0XMdQvF+6JDliv2PBBEw9JcRyluyVoBSKFagXePJoVhIdAIEeD8WFLffP8uU
-	2P0yyQEKOx/g7aJ8S731sUB6FI0GeFlg6VE7doWwAXUg0nvIZa4oCqlD1W6bbL0xHQUNdJ
-	ROTkGDJniLW3z1WXo1Gxx3OImQrkJUj/On+NuFYzua8bcXiKxLpwBh1C+QReMMrIGeaGm1
-	DdizjdFGRtL9hgLmAfx8jdUqgFQAPmFiv1pcFW1vAa1C2kMxSBO8PEs6wku76A==
+	b=L0UDRIwZ1H8NORouElJFfPHIYww/OV4vv39+IhB5fTPUmyr1mEgKoDBG4iryrB36T2oShg
+	go27KTSEfI9fZmczVKrLYev/JUBlZ46QRIWulkLhVG9/JY/oVKAg5pK7UVqxR1Q+OIpc2y
+	8HfX9Q2LAuu9/yYZBzvN+2DU0TRHfA2fB31G6j1gfzCisqrOsqLeMPukW7fnhCMuoAjvOX
+	X8jwWD0eoMg93googtIAej5nsDvxj16uEldi6EywIKZhsZM7oZeq2B5XysqhU0fOhYM1ge
+	AUb6odOg+NfSrYgQC9tF68JvbDQpm1c5VLOKeYcGSBUUZ6PcmBioz6dOc9yj1w==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 10/15] can: gs_usb: replace all GS_CAN_MODE_* by GS_CAN_FEATURE_*
-Date: Tue, 15 Dec 2026 12:49:41 +0100
-Message-ID: <20261215115321.429216-11-mkl@pengutronix.de>
+Subject: [PATCH net-next 14/15] can: gs_usb: gs_usb_receive_bulk_callback(): reduce scope of several variables
+Date: Tue, 15 Dec 2026 12:49:45 +0100
+Message-ID: <20261215115321.429216-15-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215115321.429216-1-mkl@pengutronix.de>
 References: <20261215115321.429216-1-mkl@pengutronix.de>
@@ -97,84 +97,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The values for the defines GS_CAN_MODE_* and GS_CAN_FEATURE_* are
-intentionally identical.
+To improve readability of the code, reduce the scope of the variables txc,
+cf and cfd and skb.
 
-The device signals its capabilities with GS_CAN_FEATURE_* in struct
-gs_device_bt_const::feature and the driver activates them with
-GS_CAN_MODE_* in struct gs_device_mode::flags.
-
-Standardize on GS_CAN_FEATURE_* to eliminate redundant macro definitions
-and align the driver with the candlelight firmware implementation (commit
-cdadf34281c7 ("gs_usb: replace all GS_CAN_MODE_xxx by GS_CAN_FEATURE_xxx").
-
-Link: https://github.com/candle-usb/candleLight_fw/commit/cdadf34281c777740229b152ce928ca9a819d727
-Link: https://patch.msgid.link/20261215-gs_usb-cleanups-and-fixes-v3-2-a090c9774d84@pengutronix.de
+Link: https://patch.msgid.link/20261215-gs_usb-cleanups-and-fixes-v3-6-a090c9774d84@pengutronix.de
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/gs_usb.c | 29 +++++++----------------------
- 1 file changed, 7 insertions(+), 22 deletions(-)
+ drivers/net/can/usb/gs_usb.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 26d8ae3410f4..1afd7da18b4a 100644
+index d7ddf84dc3bf..9f27006e4634 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -127,21 +127,6 @@ struct gs_device_config {
- 	__le32 hw_version;
- } __packed;
+@@ -749,10 +749,6 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 	struct net_device_stats *stats;
+ 	struct gs_host_frame *hf = urb->transfer_buffer;
+ 	struct net_device *netdev;
+-	struct gs_tx_context *txc;
+-	struct can_frame *cf;
+-	struct canfd_frame *cfd;
+-	struct sk_buff *skb;
+ 	int data_length;
  
--#define GS_CAN_MODE_LISTEN_ONLY BIT(0)
--#define GS_CAN_MODE_LOOP_BACK BIT(1)
--#define GS_CAN_MODE_TRIPLE_SAMPLE BIT(2)
--#define GS_CAN_MODE_ONE_SHOT BIT(3)
--#define GS_CAN_MODE_HW_TIMESTAMP BIT(4)
--/* GS_CAN_FEATURE_IDENTIFY BIT(5) */
--/* GS_CAN_FEATURE_USER_ID BIT(6) */
--#define GS_CAN_MODE_PAD_PKTS_TO_MAX_PKT_SIZE BIT(7)
--#define GS_CAN_MODE_FD BIT(8)
--/* GS_CAN_FEATURE_REQ_USB_QUIRK_LPC546XX BIT(9) */
--/* GS_CAN_FEATURE_BT_CONST_EXT BIT(10) */
--/* GS_CAN_FEATURE_TERMINATION BIT(11) */
--#define GS_CAN_MODE_BERR_REPORTING BIT(12)
--/* GS_CAN_FEATURE_GET_STATE BIT(13) */
--
- struct gs_device_mode {
- 	__le32 mode;
- 	__le32 flags;
-@@ -1175,26 +1160,26 @@ static int gs_can_open(struct net_device *netdev)
+ 	BUG_ON(!parent);
+@@ -783,7 +779,11 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 		goto resubmit_urb;
  
- 	/* flags */
- 	if (ctrlmode & CAN_CTRLMODE_LOOPBACK)
--		flags |= GS_CAN_MODE_LOOP_BACK;
-+		flags |= GS_CAN_FEATURE_LOOP_BACK;
+ 	if (hf->echo_id == GS_HOST_FRAME_ECHO_ID_RX) { /* normal rx */
++		struct sk_buff *skb;
++
+ 		if (hf->flags & GS_CAN_FLAG_FD) {
++			struct canfd_frame *cfd;
++
+ 			skb = alloc_canfd_skb(netdev, &cfd);
+ 			if (!skb) {
+ 				stats->rx_dropped++;
+@@ -800,6 +800,8 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
  
- 	if (ctrlmode & CAN_CTRLMODE_LISTENONLY)
--		flags |= GS_CAN_MODE_LISTEN_ONLY;
-+		flags |= GS_CAN_FEATURE_LISTEN_ONLY;
+ 			memcpy(cfd->data, hf->canfd->data, data_length);
+ 		} else {
++			struct can_frame *cf;
++
+ 			/* ERROR frames tell us information about the controller */
+ 			if (hf->can_id & cpu_to_le32(CAN_ERR_FLAG))
+ 				gs_update_state(dev, hf, data_length);
+@@ -819,6 +821,9 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
  
- 	if (ctrlmode & CAN_CTRLMODE_3_SAMPLES)
--		flags |= GS_CAN_MODE_TRIPLE_SAMPLE;
-+		flags |= GS_CAN_FEATURE_TRIPLE_SAMPLE;
+ 		gs_usb_rx_offload(dev, skb, hf);
+ 	} else { /* echo_id == hf->echo_id */
++		struct gs_tx_context *txc;
++		struct sk_buff *skb;
++
+ 		txc = gs_get_tx_context(dev, hf->echo_id);
  
- 	if (ctrlmode & CAN_CTRLMODE_ONE_SHOT)
--		flags |= GS_CAN_MODE_ONE_SHOT;
-+		flags |= GS_CAN_FEATURE_ONE_SHOT;
+ 		/* bad devices send bad echo_ids. */
+@@ -843,6 +848,9 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
  
- 	if (ctrlmode & CAN_CTRLMODE_BERR_REPORTING)
--		flags |= GS_CAN_MODE_BERR_REPORTING;
-+		flags |= GS_CAN_FEATURE_BERR_REPORTING;
+ check_overflow:
+ 	if (hf->flags & GS_CAN_FLAG_OVERFLOW) {
++		struct can_frame *cf;
++		struct sk_buff *skb;
++
+ 		stats->rx_over_errors++;
+ 		stats->rx_errors++;
  
- 	if (ctrlmode & CAN_CTRLMODE_FD)
--		flags |= GS_CAN_MODE_FD;
-+		flags |= GS_CAN_FEATURE_FD;
- 
- 	/* if hardware supports timestamps, enable it */
- 	if (dev->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
--		flags |= GS_CAN_MODE_HW_TIMESTAMP;
-+		flags |= GS_CAN_FEATURE_HW_TIMESTAMP;
- 
- 	rc = gs_usb_set_bittiming(dev);
- 	if (rc) {
 -- 
 2.53.0
 
