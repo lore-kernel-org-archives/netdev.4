@@ -1,72 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325877;
-	b=RkfBG1L9NdTXwvZG9W2yM9XAaTbtp3yqxMz2EjrcnuGnet82s0XEeUVCp5Hq5xhge3S2
-	 uHp+SlvmnTsZVA22SHvwrb+pA63skpBR0TcaQgt+09j5WI+wkaIi9U71GjIl/ng8zNXcF
-	 ebF4+7HYG35guZ91eVYv7lgyRgM+Fr3+YwupMeZiAuDh9EfKGySpd7J7zqkCuv3KI21NP
-	 cVjI6nqH9VwlGgz2VJjDZtIQ4VDFoBKEutr4Tc9YT+OtPJ/8MTq+zmhi38qX90JTGeh3P
-	 MkIBzUO6YtegXnd84pyIjDFthLdTDqUOilxcx6WRTjzBzqLr8SvtMXNVkk+S281lZOQ==
+	t=1797325924;
+	b=oifJ+Mi1gbrv2wTUaE2QlqgllfvJaneSJN8dAg/1I8YMNeIUphekfA3DqO7LqmwUEchq
+	 9PmB9uYC/PcO+CSM5IyvEPznLmMdpk3dsZGlLBMUSvzvJHh1EaeNRrSankTHzd4416nd5
+	 s+A/qGsN5qN3whznEFx8vu2namOErvG6a1h0/eKIKPG+Mz4aMyikasv6JSiVVosZSckrL
+	 lN38u7cYja9U0oc1fVihVyVFkSJS78jebEH8jCp54P+qvv539DdL9Cl8U7PQcd15B7V6h
+	 04J3gEEr1v5rEm0SgEyhTdI1vzay+qwGSJLZ6XLotWX3/3u8F9+C6iwNKfddJGgb8Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325877;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=WNciJJURor0SvfoIwxxMSIDeKrvUQhpDBNu9EYYNHHY=;
-	b=KLkc6xmDd3ResiAqiXlo7mQr4OMMOXcEfy+IjkBw0gVcKfBovmaQ2ye978cVWsu5Sbxd
-	 +5M1V/S5spa2niPZ1/FiDpMSo0xpuj7Lfm6/gMlxWl+DDKVuOgwN2L9vdBoSgYKAj03q/
-	 P0i6ucOTAq5ZINmkaCFTlcnl9WYqm/ixoVpE95kbk6vIX6a5othrRBgynEFmsI8Oo5hAq
-	 tim/JsdvvdUHwpZ2iSpZ3SByvzwqL2RE66RXWhmgR8aaCke8SdyRc0WnRcznY6rZHBqzk
-	 0WIeydwxvYSl/ArXDLm28TVME9p3ad94a4xX+4Z1Txayb+OAWNqVIY9LtHGi+tD6qhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325924;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=SX4T2VFuW77vmdonK0A/T/oTcaaNxYpqxLG5qiEPkYU=;
+	b=R6wopvbBX8Uj5lhJNyN9zZc/E0DwQ/GCdPAw88kP6T1zBUGpk2jg3DM0sgjiQ7W7lZAe
+	 t86BbdFDrJm1buPdZsiBhVMI4Z6PJo+hPYTptmlem6dVNiLzn/47R81+ZNiiW8KwbWOhW
+	 jJ13bXp4rTIryzgJOAvP289OrqVSZD8GtJkTge3peHLBVIuHz0m/xOuoa19ye1M3Hw8Y8
+	 hiAxIvsBXqXBYwdqYeFJLCsdmlg4K32WcrrB2efOhcb+TO/8QxkJX175kBnDbV5CnfdvE
+	 3VRDEm0w4JYm48n068l29MJFQyWLW0kbrDp4gcQyM79SnLV5yWWUTMYRkylomR9roWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1bYzgxxw;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVyfDFgr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aBgZnu0S;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B2B8606A322
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B2B8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E7D606A32E
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E7D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=1bYzgxxw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797325876; x=1828861876;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=oWYOUSUJDdTb8eO43dA2MVul0QBu2Ez0R2+W5VPh744=;
-  b=1bYzgxxwnNlIcPbitCn08qhgPmG+YM0xSbe/ge7X855V3KYBGQv6o5Rk
-   RHft0RorIt6TMTUVW4wF4nh3yPzY/ZU1INpavLYh9ZZORtsfeze2xwEBw
-   8eWYfLjGtoH6nXPUTc7Nm9M4ZtQ3epYzBeArefBmaXT+uVhZGndi46XSM
-   85r/cHflydzQeN634HqRJMMW5DCbtpZmQpfftHILa8JrtCiK5L2RINPoe
-   ZeoiZf/ckul/I2LCURofAri9fgx9XsllZeYl7sxJO4lAYTxKMX/JeR9QJ
-   lMCBAdRvh/UJRCfV7FW76M3JxK27J9j8ZSCsHu74aOAWX3KKSktPYYSNd
-   Q==;
-X-CSE-ConnectionGUID: vcSDbZ19Shq/3q6WFE/sIw==
-X-CSE-MsgGUID: In/IxPq7QsqS/V8UFAH3Tw==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="66916849"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 02:11:15 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Tue, 15 Dec 2026 02:11:15 -0700
-Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 02:11:13 -0700
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Date: Tue, 15 Dec 2026 10:10:11 +0100
-Subject: [PATCH net-next v3 10/10] net: sparx5: report the offload state of
- trapped routes
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nVyfDFgr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aBgZnu0S
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF5Y63Z4029741
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:12:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=SX4T2VFuW77vmdonK0A/T/oT
+	caaNxYpqxLG5qiEPkYU=; b=nVyfDFgrif4W2aMAsnT6CiRzznF4f/eWCd0P35ka
+	VKhYc1qE2Peyp/X0OUlstUcU8IPMOsJ/8k3THOC0oqa8NZhv+pv5eTCZ2Q8DaU+s
+	BFJDZ8Yd3xqksXQQxZD0H8trpOWERzIlrz6RjGE73LQ2PkOGg4Q3kIYWBG6xUxwS
+	SgqSsA+6wVlINuKq/ObTUD8DLUavf04/6OC7cl8AjoEeB2UTYmkH0l9p1AYSiaGJ
+	N8B/MWTND/Y4xO18Sopj6li6N6jKU/+6Hz1/6COb667U9HeWtJGJzpJXv4tjYmPP
+	90D0nu9+ZqBnR3p7tA1Wa+ItJwvgZqa0WMbTWbjct8kS+Q==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh08u9v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:12:03 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53639e47be2so7313991cf.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:12:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797325922; x=1797930722; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SX4T2VFuW77vmdonK0A/T/oTcaaNxYpqxLG5qiEPkYU=;
+        b=aBgZnu0SgUybkBv+A+8qCHsuMAdxCjqni3CI7LcwVHeh8gR7c4x2DSKP8HqHSO3p0M
+         wqHrRdXVIeGQIRbXj2/+FR3LIO8TNSVvW7vLbnHISLMZWMyF3PQU4Wk2SNBu4LUPWkjO
+         3J5/fxAjX+/7I9JRKHBbg5nmt38v3hrXVRamNUBdWq2LwbjIp1EYiT91W/cPyu8j+HF1
+         +jbzMtD8dUoySDXjAnoCJD9dTNNi6UowTDFT86WFprVQy1Xa/b2xO5tJrJ8M92SHU/13
+         XkYI+aTK5P0lOPyuQ5lOPtyooHd3WjFnZaI0jhQ+rKjlwHPIDd6JVLVbJcvC5EWkwc27
+         jpTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797325922; x=1797930722;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SX4T2VFuW77vmdonK0A/T/oTcaaNxYpqxLG5qiEPkYU=;
+        b=M5pmXNHZXM+jLfzol4OcgWCySLafVqL6fHCyrAP8CdGf+5NcsSfA2e4bDRtypf/UQU
+         VglTYVKwGgbyff/SgevnDX9NvyAZvOauX69G33z2ZOtkHbdpZmRoe4H4J3O72AZi0E2e
+         RJ+GPWZet8zi36KXYTk57gdCh5h1X8RZc61FQkSXuoWP/tjKdLRFOJYNCovzb1NaudBr
+         8ekIJJQ4Llb8pN8YxseVwyqEsAi/zrnQxoqV8GAK1RiBHcykNf3hF6iXNGldAwrVB1PG
+         6wSW4gprWTFY0/U/Kc3HUM8FNAvOvrLOrZJCFvUVPx3Wt+n5vjPb+gm8M+4Bq3VRmTUQ
+         4pXA==
+X-Forwarded-Encrypted: i=1; AL+hErG/fNJSCZrMtkoYZSv/CunsYsi6uTgcRojk/ibWbV+po9IFD9ehH1iBWvdO56bi52lBC+aneWM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/qmNarllOuA2Co+ORS8xFMlrTqPRU1Vvk5yp4k2XT3gQUe4fPf
+	7g1c2n0VI//MsJLu9hLj5RrjtFb3ZViz3lX1Q3db/3AAxJhC7wpq+C8XgPUFBwuELUrkV8ehpEn
+	cESijGtwXtzdSaQVOxU2iR9isc09+g8fpBqI0/e5Mc2oiLISImWAdPsrtjdo=
+X-Gm-Gg: AZFdTZd40vbe5we+xYla1lzP7waK0tEfKtv72cf1YqX9ZiBYpwiZaMunLf7koWR0NwW
+	fSaiMXPyGub1ULZDbaXM9tPejQEyMQDqowBu+XVB9ebXCr+eFDMQIDS9Vgkmew/ZmLaoMH0Nso+
+	fhvoEUX0UqtmN8V87GV46ooLMkrjOrj+Be6OZYoI5Li/PcymBgu7F9baQwa01omhRnC3ys0+B04
+	opXRYRh2A0I29mvTKJfytOeqSvwJM3u5XaNlgIxXkh5fwxX+giIUz3X213F1hJkBU5OOf2oUSVq
+	w4GYMPYyNSY2cUS3/Ka19wCX+EgNkjoNRnghS/PJ5lBw7YQT5wwZjKf9FqhB4/b8L4JjoObPaJ/
+	pejduTfmXrwe2IJq5t19VEbEeh8ZbKIKBAXq8pHgvDxbY6osluB/5ckdSFHfMg4lBeqjDaX11f1
+	Q=
+X-Received: by 2002:ac8:5fd6:0:b0:560:2999:ed66 with SMTP id d75a77b69052e-5602999f18cmr69362741cf.61.1797325922399;
+        Tue, 15 Dec 2026 01:12:02 -0800 (PST)
+X-Received: by 2002:ac8:5fd6:0:b0:560:2999:ed66 with SMTP id d75a77b69052e-5602999f18cmr69362051cf.61.1797325921715;
+        Tue, 15 Dec 2026 01:12:01 -0800 (PST)
+Received: from localhost ([130.25.106.143])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd867866a0sm50502815e9.1.2026.12.15.01.11.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 01:11:59 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:11:59 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Ong Boon Leong <boon.leong.ong@intel.com>, netdev@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net v3] net: stmmac: bound XDP TX buffers to the
+ descriptor length limits
+Message-ID: <ayEEX-6Dr-4Mw2F_@lore-desk>
+References: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
+ <179732471391.3294.17878501813801075374@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,258 +133,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261215-sparx5-l3-fib-tracking-v3-10-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
-	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Horatiu Vultur
-	<horatiu.vultur@microchip.com>
-CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: b4 0.15-dev
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MbVUUlUnmfHeNY1U"
+Content-Disposition: inline
+In-Reply-To: <179732471391.3294.17878501813801075374@kernel.org>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNiBTYWx0ZWRfXwHNvwsHmov78
+ DruQapZnUkUvA7z80rGMvAKPuXnm+URbw5gK2wiajxh0k948qiVGI0I3t0yNbocBaqukYvH/iaG
+ f/QYukP9KK/rnCLArW6LUw8VqQzLPSmAj04m44CHKDk9NlrH1YHm+1mC1YOj2JHOsJ717qEUY1W
+ KL351LrXtI+LRSlt89jrqxMNcA4g9wtlZQW3jocIia6fpAr03oMEKHriIS/2DcY4odraXhInu0b
+ FEm2fUK0/D+5Pvk+MdmhMmB6mnOjo++DF+ZhTKCV+4jh3MpRmihujCVPlc+liXI85VxUj8xhTMI
+ ZvGJYAA14zzzN5vBCDbT5lzW0aRWWDH9PcCfMq2uPGER84moTJUntCCBwFE1iL52Ex6s+AoaRR0
+ V/wXaRAPAsWpsepz60uymT7kLIyDWfoQOiyhA9IyCwg2UJKl/33zUwPTQ04e22XOnhfQQY+Xvy5
+ BSq3hTqkbJ7fgw1cQbA==
+X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b210463 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=jeKYxtEjmYGD5WCmXysA:9
+ a=CjuIK1q_8ugA:10 a=aIZG6MNf4ZqybCMPAnQA:9 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNiBTYWx0ZWRfX+894Oys27kQh
+ pkuX/i2sxwHSyfHUaV8QvDX15Gyg7ugqgqlGHU0Y911EeP9VEKXwM4KTz4DthsjpkFpcRdtSwS3
+ LwxjwHo/IZPzOFfpWgFmp043bX6Wtlw=
+X-Proofpoint-ORIG-GUID: Yo_mOKW2w0ghUKeWVrSm8lXkJsuaxMKw
+X-Proofpoint-GUID: Yo_mOKW2w0ghUKeWVrSm8lXkJsuaxMKw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150036
 
-Set the route hardware flags from the driver state for each tracked
-FIB entry. Every rule the driver programs traps to the CPU, so a route
-with an installed rule is reported as trap.
+--MbVUUlUnmfHeNY1U
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-A route the driver tried and failed to hold, because its rule or its
-tracking state could not be created, is reported offload_failed.
-For an IPv6 append the incoming siblings are marked on their own, since
-the entry does not hold them. That includes an append to a prefix whose
-entry was never created or was dropped, as mlxsw does.
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 
-Before the driver drops its reference to a route, it clears the flags
-of that route, so a route that stays in the FIB without the driver is
-not left marked as trapped. A replace is one such case: the replaced
-route stays in the FIB when the new route only has a better metric. The
-entry keeps its rule across the replace, so the new route is reported
-as trap.
+The issue has been reported by sashiko
 
-An IPv6 source-specific route in a table the driver offloads, which the
-driver ignores, is reported offload_failed, as mlxsw does, so userspace
-can see that the hardware does not hold it.
+>=20
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
----
- .../net/ethernet/microchip/sparx5/sparx5_router.c  | 126 +++++++++++++++++++--
- 1 file changed, 117 insertions(+), 9 deletions(-)
+This is a real issue reported by sashiko
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-index e204e8a0f255..63fd68758a72 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-@@ -127,6 +127,7 @@ struct sparx5_rr_fib_entry {
- 	struct list_head fib_node; /* Router member, all fib entries */
- 	struct sparx5_rr_hw_route hw_route;
- 	struct sparx5_rr_fib_info fi;
-+	bool offload_fail;
- };
- 
- static void sparx5_rr_schedule_work(struct sparx5 *sparx5,
-@@ -546,6 +547,80 @@ sparx5_rr_fib_entry_create(struct sparx5 *sparx5, struct sparx5_rr_fib_key *key,
- 	return ERR_PTR(err);
- }
- 
-+#if IS_ENABLED(CONFIG_IPV6)
-+static void
-+sparx5_rr_fib6_entry_offload_mark(struct sparx5_rr_fib6_entry_info *fen6_info,
-+				  bool offload,
-+				  bool trap,
-+				  bool offload_failed)
-+{
-+	for (int i = 0; i < fen6_info->nrt6; i++)
-+		fib6_info_hw_flags_set(&init_net, fen6_info->rt_arr[i], offload,
-+				       trap, offload_failed);
-+}
-+#else
-+static void
-+sparx5_rr_fib6_entry_offload_mark(struct sparx5_rr_fib6_entry_info *fen6_info,
-+				  bool offload,
-+				  bool trap,
-+				  bool offload_failed)
-+{
-+}
-+#endif
-+
-+static void
-+sparx5_rr_fib4_entry_offload_mark(struct fib_entry_notifier_info *fen4_info,
-+				  bool offload,
-+				  bool trap,
-+				  bool offload_failed)
-+{
-+	struct fib_rt_info fri;
-+
-+	fri.fi = fen4_info->fi;
-+	fri.tb_id = fen4_info->tb_id;
-+	fri.dst = cpu_to_be32(fen4_info->dst);
-+	fri.dst_len = fen4_info->dst_len;
-+	fri.dscp = fen4_info->dscp;
-+	fri.type = fen4_info->type;
-+	fri.offload = offload;
-+	fri.trap = trap;
-+	fri.offload_failed = offload_failed;
-+
-+	fib_alias_hw_flags_set(&init_net, &fri);
-+}
-+
-+static void sparx5_rr_fib_info_offload_mark(struct sparx5_rr_fib_info *fi,
-+					    bool offload, bool trap,
-+					    bool offload_failed)
-+{
-+	switch (fi->version) {
-+	case SPARX5_IPV4:
-+		sparx5_rr_fib4_entry_offload_mark(&fi->fen4_info, offload, trap,
-+						  offload_failed);
-+		break;
-+	case SPARX5_IPV6:
-+		sparx5_rr_fib6_entry_offload_mark(&fi->fe6_info, offload, trap,
-+						  offload_failed);
-+		break;
-+	}
-+}
-+
-+static void sparx5_rr_fib_info_src_mark(struct sparx5_rr_fib_info *fi)
-+{
-+	if (fi->version == SPARX5_IPV6 && fi->fe6_info.rt_arr[0]->fib6_src.plen)
-+		sparx5_rr_fib_info_offload_mark(fi, false, false, true);
-+}
-+
-+static void
-+sparx5_rr_fib_entry_offload_mark(struct sparx5_rr_fib_entry *fib_entry)
-+{
-+	/* Every rule the driver programs traps to the CPU. */
-+	sparx5_rr_fib_info_offload_mark(&fib_entry->fi, false,
-+					fib_entry->hw_route.vrule_id_valid &&
-+					!fib_entry->offload_fail,
-+					fib_entry->offload_fail);
-+}
-+
- static int
- sparx5_rr_lpm_arp_entry_create(struct sparx5 *sparx5,
- 			       struct sparx5_iaddr *addr,
-@@ -650,6 +725,11 @@ static void sparx5_rr_fib_entry_destroy(struct sparx5 *sparx5,
- 	if (fib_entry->hw_route.vrule_id_valid)
- 		sparx5_rr_lpm_rule_del(sparx5, fib_entry->hw_route.vrule_id,
- 				       "route");
-+	/* Clear the flags before dropping the references, the route may
-+	 * outlive the offload.
-+	 */
-+	sparx5_rr_fib_info_offload_mark(&fib_entry->fi, false, false,
-+					fib_entry->offload_fail);
- 	sparx5_rr_fib_info_put(&fib_entry->fi);
- 	kfree(fib_entry);
- }
-@@ -664,6 +744,7 @@ sparx5_rr_fib_entry_fi_replace(struct sparx5_rr_fib_entry *fib_entry,
- 	fib_entry->fi = *fi;
- 	sparx5_rr_fib_info_init(fi, fi->version);
- 
-+	sparx5_rr_fib_info_offload_mark(&old_fi, false, false, false);
- 	sparx5_rr_fib_info_put(&old_fi);
- 
- 	fib_entry->type = sparx5_rr_fib_info_fib_type(&fib_entry->fi);
-@@ -1007,29 +1088,37 @@ static int sparx5_rr_fib_replace(struct sparx5 *sparx5,
- 	struct sparx5_rr_fib_key key;
- 	int err;
- 
--	if (sparx5_rr_fib_info_should_ignore(fi))
--		return 0;
--
- 	if (!sparx5_rr_fib_info_should_track(fi))
- 		return 0;
- 
-+	if (sparx5_rr_fib_info_should_ignore(fi)) {
-+		sparx5_rr_fib_info_src_mark(fi);
-+		return 0;
-+	}
-+
- 	sparx5_rr_fib_info_to_fib_key(fi, &key);
- 
- 	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
- 	if (fib_entry) {
- 		sparx5_rr_fib_entry_fi_replace(fib_entry, fi);
-+		sparx5_rr_fib_entry_offload_mark(fib_entry);
- 		return 0;
- 	}
- 
- 	/* Holds refs to kernel fib_info */
- 	fib_entry = sparx5_rr_fib_entry_create(sparx5, &key, fi);
--	if (IS_ERR(fib_entry))
-+	if (IS_ERR(fib_entry)) {
-+		sparx5_rr_fib_info_offload_mark(fi, false, false, true);
- 		return PTR_ERR(fib_entry);
-+	}
- 
- 	/* The kernel routes whatever the hardware does not hold. */
- 	err = sparx5_rr_fib_entry_hw_apply(sparx5, fib_entry);
-+	fib_entry->offload_fail = !!err;
- 	if (err)
- 		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-+	else
-+		sparx5_rr_fib_entry_offload_mark(fib_entry);
- 
- 	return err;
- }
-@@ -1074,20 +1163,36 @@ static int sparx5_rr_fib6_append(struct sparx5 *sparx5,
- 	struct sparx5_rr_fib_key key;
- 	int err;
- 
--	if (sparx5_rr_fib_info_should_ignore(fi))
-+	if (sparx5_rr_fib_info_should_ignore(fi)) {
-+		if (sparx5_rr_fib_info_should_track(fi))
-+			sparx5_rr_fib_info_src_mark(fi);
- 		return 0;
-+	}
- 
- 	sparx5_rr_fib_info_to_fib_key(fi, &key);
- 
- 	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
--	if (!fib_entry)
-+	if (!fib_entry) {
-+		if (sparx5_rr_fib_info_should_track(fi))
-+			sparx5_rr_fib_info_offload_mark(fi, false, false, true);
- 		return 0;
-+	}
- 
- 	err = sparx5_rr_fib_entry_fib_info_add(fib_entry, fi);
--	if (err)
-+	if (err) {
-+		/* The appended siblings are not in fib_entry->fi, so mark
-+		 * them on their own.
-+		 */
-+		sparx5_rr_fib_info_offload_mark(fi, false, false, true);
-+		fib_entry->offload_fail = true;
- 		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-+		return err;
-+	}
- 
--	return err;
-+	/* The rule already traps the prefix, the new siblings included. */
-+	sparx5_rr_fib_entry_offload_mark(fib_entry);
-+
-+	return 0;
- }
- 
- static bool sparx5_rr_fib6_rt_exists(struct sparx5_rr_fib6_entry_info *f6i,
-@@ -1682,8 +1787,11 @@ static void sparx5_rr_fib_flush(struct sparx5 *sparx5)
- 	struct sparx5_rr_fib_entry *fib_entry, *tmp;
- 
- 	list_for_each_entry_safe(fib_entry, tmp, &sparx5->router->fib_list,
--				 fib_node)
-+				 fib_node) {
-+		/* Nothing offloads the tracked routes now, clear the flags. */
-+		fib_entry->offload_fail = false;
- 		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-+	}
- }
- 
- /* Called when the initial fib dump has to be retried. */
+>=20
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
 
--- 
-2.52.0
+I tested this patch on a Qualcomm rb3-gen2 board
 
+Regards,
+Lorenzo
+
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --=20
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+
+--MbVUUlUnmfHeNY1U
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayEEXwAKCRA6cBh0uS2t
+rDaPAP0ZzQpvgpMsjLd8RKzWK1O4QiK9vztD07ywSztXZy0ftAD+PloLeC66Kssu
+QAqmzyZ1swgPSS+5T/5q/uNNBRdohQA=
+=b/Mq
+-----END PGP SIGNATURE-----
+
+--MbVUUlUnmfHeNY1U--
