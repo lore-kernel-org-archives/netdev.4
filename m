@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359462;
-	b=YCbHd0fHH8OvqUMwuR2+SI4hsSyGVGvIix9PK6SPZlsdYb1gpbum9ysG8v7UMS2dGDH0
-	 PnovplWmmSuJmpU73ITlTeLplUnNJ9kZ2p6anLWpt2fR22T/OpW34aBlFTwOX+MQZqVVF
-	 9gs7ybtJxKSmRdVhGXa7MiF0MtiJU+fn79Fh41njiHGGpT3aYs3inUGWeOC+YrelpT9i8
-	 I2GuWlmcj1pSwwBYWZ1AbAIns+Pls3OXUGdeTRjA1lp8DYqy1ZcDDCAFVOU7HeRQKI2Gt
-	 ZSdk/t27QX5kg+ZVqGis5o9RVZdKd7VqGkW+FoCzLxFdEKKG8Cjib7BgFFQ59olSQKg==
+	t=1797359468;
+	b=GUlTdYfDcHdl++AqJJRESc2MIvBziDhvE8y3yJA4JgMe8eazGDFLCMtnhWFBnn6nqqC/
+	 IhWaH81KWamkaycN1wHZ+CH94UDNugnqAkxjhptls14wkJ+Etltmu3GHK8r6J/WWMeDox
+	 uCdpPGxNikZcQddS2Zx5IF8Fe8YAgzW1vX8fLdGEteyCyQJW5YE0Ayuc7W3L6TDebF4zY
+	 f0N+3svtE0H/p9ASVxCCntuRD0BNF4L/WPeN54uQkkjTh7JHh7qmOXlR3Qaj6uJYjiGK0
+	 i7onW4j885Te5KmO+z6RIJkZRcz6lL23jv5UIYcatGEuo0akviZJix0k6QfQ6dekhWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359468;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=aavWcRwa0OGRMWXJkvPbq5Y459DBl0+o/VP6Wj0b+hc=;
-	b=0orYsqQAIkGUj+DJ4Vw2RXKzV4WDO+z+vv28Qo3oihZwppt0kdGwELlswD3uB2qwvZ9I
-	 icXcSLDThHETAxbyYkxIZeIP8XrNkPgryBUdjNsiudhdLnjQYhvxmyJKogutKEpMF3OFW
-	 hNMwryHQkgYlMTFDTZ26Su5OoUoJhV5UaAucu3RbDqmHutya2f9BNDl8eDB26s+Km44fZ
-	 J8MIF9HaXquBdCtPVF41zn7riKJkRyRD3QTg6SfVECEVpmEwOJLgaFpEdOMSXpxXbLAhF
-	 hrk9sBlUjJKTdt08v+buGoQFcWFe8e9eZsmw2TiuI4uOqkRbvFbVNdfFcXeS1vfYOQg==
+	bh=AtEOnr0G852F+RXeroDK6eIfDTAIdoM4MUdmwG1+USc=;
+	b=EXhQaFdtLWZfGv9H6a742lN3fVVQDu3mTTyS+fmg9j+aszxDxN2o0dgo8ODxWMFHvMkC
+	 uq/ZJUszlCoJwl/4VrtVVmlI199CMYKbd/v5h8iR1LQND4xoRt+feobjzHhjbpkcNT/Vt
+	 4lkK72NoAMfSRcp08sM2TMesW9bESQ5Xv7hNtwsciSg0vhZNJSF4rmixIU2rW1+dxgK/H
+	 tnxVaNR7QaqSnSqrZzRi3hGC4I1dCp0SGHA2OsTwrSnDZ6WcnNtJq2vTprr7MJOL+dEV2
+	 J3NPqd3esSF0KfMz1MPGsckPzHC6BqKhorExTS6BVtIo/JKgB70Dm7sjfUO4V2p0dIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="whyk/HXw";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=noorZWfk;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DF9606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:31:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79DF9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E79D606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E79D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=whyk/HXw
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=noorZWfk
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 91D43C08CBF;
-	Tue, 15 Dec 2026 18:31:16 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D11994E41899;
+	Tue, 15 Dec 2026 18:31:06 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BFDE260498;
-	Tue, 15 Dec 2026 18:30:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ED500103C116C;
-	Tue, 15 Dec 2026 19:30:52 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9E82960498;
+	Tue, 15 Dec 2026 18:31:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 36909103C1116;
+	Tue, 15 Dec 2026 19:30:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797359454; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1797359461; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=aavWcRwa0OGRMWXJkvPbq5Y459DBl0+o/VP6Wj0b+hc=;
-	b=whyk/HXwzHBm8/2MbLBYPYobPYqhI0coxIlO2QXvVjlLWTK1aBs7ExX7C7CLq1gvc3D/Hs
-	mLLwxzPZ5ir1Bkqdrj7nw+2+e4gqF8skEUTbW/jPfTDk9DK9s0uFPtKlAR6fqzaZmGYXlS
-	YwfWOlhzlqEP4u9s68tXIPDENMakCljXp+COpKzbTzk2K3eX2gx1ZCdu9yQeaO+aWqFtcz
-	syaVN0HSvjb+pcg0BJ/zbZO+JjaORTAE8VVwtj8N0Z2q5NGQmk1Mvn1GnwD04MlP0N9Hwy
-	EgwDHwB81VB/49H+baC7Y1JpdDQ+B29VBxQD98aIOqj2RVt658qmmMgdSSLX0Q==
+	bh=AtEOnr0G852F+RXeroDK6eIfDTAIdoM4MUdmwG1+USc=;
+	b=noorZWfkpVCLfYj/7XsHC3/pgNNpxgizE6W8UrqPJCY6t/voDBIeWtYMXZAdiM/AyvTWGI
+	Rq0mKJsGmSVm0R1ERX0A9XfNBoc6tC9ENd1Ry9mhKUFTOB01cevE0LW3QAnld/KOzXiAXw
+	vA0N+aPW9Apf93IuvvbzvsRzcdEhZAy3JQQT5pnbYyGmfgkScu9EiU8zPCNHBMZq1uAqOI
+	FZdS7suCj/ZeAhzI+TRPkd6/9KwnrL/Vcp7Vw9+ZeUlSnhtFrrJy2TdtNgVftb5O7vtmWe
+	VvonoRGzxMm6C9MhkO8L02xMYSia90SsNruuNFcFt8/GAG8atjp4deVQcTg3Aw==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>
@@ -64,9 +64,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	intel-wired-lan@lists.osuosl.org,
 	netdev@vger.kernel.org,
 	thomas.petazzoni@bootlin.com
-Subject: [PATCH iwl-next v3 1/3] igb: set up flow control even when the PHY reset is blocked
-Date: Tue, 15 Dec 2026 19:30:37 +0100
-Message-ID: <20261215183039.529753-2-maxime.chevallier@bootlin.com>
+Subject: [PATCH iwl-next v3 2/3] igb: report asymmetric pause as supported
+Date: Tue, 15 Dec 2026 19:30:38 +0100
+Message-ID: <20261215183039.529753-3-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215183039.529753-1-maxime.chevallier@bootlin.com>
 References: <20261215183039.529753-1-maxime.chevallier@bootlin.com>
@@ -82,64 +82,38 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-When the PHY reset is blocked, the current code skips reading the
-default flow-control from the onboard EEPROM. This leaves the requested_mode
-at its default 0xff value.
-
-Let's populate it with the EEPROM settings, so that it's in sync with
-what the hardware is currently using as its pause setting when the
-device is setup.
-
-This will allow keeping the .get_pauseparams consistent with the
-hardware settings.
-
-This hasn't been tested, it was found following a LLM review and
-investigating the code.
+igb currently advertises Asym pause, but doesn't set it as supported.
+Let's add it, the HW supports both Sym and Asym pause.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- drivers/net/ethernet/intel/igb/e1000_mac.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/intel/igb/igb_ethtool.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/igb/e1000_mac.c b/drivers/net/ethernet/intel/igb/e1000_mac.c
-index 2bcce6eef0c7..02d3032812f8 100644
---- a/drivers/net/ethernet/intel/igb/e1000_mac.c
-+++ b/drivers/net/ethernet/intel/igb/e1000_mac.c
-@@ -679,12 +679,6 @@ s32 igb_setup_link(struct e1000_hw *hw)
- {
- 	s32 ret_val = 0;
+diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
+index d959007bbc32..178807a89c36 100644
+--- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
++++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
+@@ -156,7 +156,8 @@ static int igb_get_link_ksettings(struct net_device *netdev,
+ 			     SUPPORTED_1000baseT_Full|
+ 			     SUPPORTED_Autoneg |
+ 			     SUPPORTED_TP |
+-			     SUPPORTED_Pause);
++			     SUPPORTED_Pause |
++			     SUPPORTED_Asym_Pause);
+ 		advertising = ADVERTISED_TP;
  
--	/* In the case of the phy reset being blocked, we already have a link.
--	 * We do not need to set it up again.
--	 */
--	if (igb_check_reset_block(hw))
--		goto out;
--
- 	/* If requested flow control is set to default, set flow control
- 	 * based on the EEPROM flow control settings.
- 	 */
-@@ -702,10 +696,17 @@ s32 igb_setup_link(struct e1000_hw *hw)
- 
- 	hw_dbg("After fix-ups FlowControl is now = %x\n", hw->fc.current_mode);
- 
--	/* Call the necessary media_type subroutine to configure the link. */
--	ret_val = hw->mac.ops.setup_physical_interface(hw);
--	if (ret_val)
--		goto out;
-+	/* In the case of the phy reset being blocked, we already have a link.
-+	 * We do not need to set it up again.
-+	 */
-+	if (!igb_check_reset_block(hw)) {
-+		/* Call the necessary media_type subroutine to configure the
-+		 * link.
-+		 */
-+		ret_val = hw->mac.ops.setup_physical_interface(hw);
-+		if (ret_val)
-+			goto out;
-+	}
- 
- 	/* Initialize the flow control address, type, and PAUSE timer
- 	 * registers to their default values.  This is done even if flow
+ 		if (hw->mac.autoneg == 1) {
+@@ -171,7 +172,8 @@ static int igb_get_link_ksettings(struct net_device *netdev,
+ 		supported = (SUPPORTED_FIBRE |
+ 			     SUPPORTED_1000baseKX_Full |
+ 			     SUPPORTED_Autoneg |
+-			     SUPPORTED_Pause);
++			     SUPPORTED_Pause |
++			     SUPPORTED_Asym_Pause);
+ 		advertising = (ADVERTISED_FIBRE |
+ 			       ADVERTISED_1000baseKX_Full);
+ 		if (hw->mac.type == e1000_i354) {
 -- 
 2.56.1
 
