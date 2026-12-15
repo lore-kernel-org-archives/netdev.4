@@ -1,95 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797319427;
-	b=Vs73w/UT4WV1RdULAR7gFAh667Ay4Fxt4jkmTOHuqZnuwKdCZUWVJWvTRYeL3u0TImTf
-	 +owllhF/DFjyBAIXrRIbJC3wddY1CWD3Z5NXmwWiu5uC0BgJxrCVhNmFHIEhsj8U5Kvqw
-	 LMYjySCAdCnhsOUlq7C3VuzsJeQMqwz+Rfkii1C19+gN8VtZooNjiJk2L83SJX8HIZzYZ
-	 KY89xP0aQFqIE+QnkKvi20+fzxXD3G0anIAJ/TSQkRP+Mm1E/SRnsyzmDGR9hNFluEkaN
-	 QxxpkU/i8wG4686TaVtTVcTQHCCbMRYhVqN1T6osHtV3wPKnz8Nsj7wlNc65iI00ysA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319427;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2iWuRP0NFH8Jdbq7epiCATgQCG5f9gitOhSiZHAaxD8=;
-	b=AcPdewF8Q3UO+sY6fcCoTR9Rorz4foJ06jXUX3XUox9Nc7ENYrEeuRZeN7mN1DomQEMh
-	 N7E1vCSlGPNtdGBvOtBvO+8h4KZxwB55YskA3AvrkBNRE8vhhkSvCLpTlDyzANWLzSN6e
-	 j7Gw0gpiteYWKjDhaw8/GLAWWGzyp7atvG2AU+fFrRIfEf1UuzMyiqQF6kmfmjM7Bk0Tu
-	 /Qa2UQWRM+7A3PiAQnbrWhhqr3bUau2CKE+g3zA5728QzJ/zhf73zmg3rvMygJSPUXgBm
-	 QtydlqpleV8jFqMykmtOpfMlIbUwXIT1xNZucBs/icPxZuRsIJ/NPLzjSPi8+ttPt9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=est.tech;
-	spf=pass smtp.mailfrom=est.tech;
-	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=SKdyPpcL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.18
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013018.outbound.protection.outlook.com [52.101.83.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797319589;
+	b=S0R5+9w0mE9b4htkjBZv0zeR1NCYSbc8cBnRv2+T3Iwj6WSevvzRiCkCjWRsXt7L7ayg
+	 sqUj06UTPYWhMtUliaNCNbRgXsLWh+nmJ/rGsHEA0XlaxzISj0SQmPXeIixrhNpbZ5kYE
+	 hsXhbhGcBIiou9ln/eaCRlflk0HIYD1kgsmnvKvY1qgFBNY74tNtdTucz1iTN4hjBzF3s
+	 vWYcoNreQ/yYrL+o4Hza5gb8hGoHCZRI4elxzkTcP5ZhiqKjcds/eWwIYn5GP0d+DmWx5
+	 R9XZNdRDeNUzHsyNaT1ZSwCPeSe6eHitE0zUDcPqTCmWGHQhTTE1J1xQmgGb3CKcyNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319589;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+	b=C44vY2dzV6JyT+itgz2W5Emvfyd3qdxIgnZoSi98r6u+jxrXpDRWKPUL3Lo1jdhwBc3D
+	 XsRs8Ji1dTMa85kFOmg+AkoEtJmlyJ6jEN+NqQuv4V9O1K72ujsdNsz7OVCW+R9agYvaK
+	 ASvAyWrStEcQ4AkSNjHt2WNX7BXD9ywPBaUXEpUoLTUqTQKJ80M1pZz+8U+0yAsuITK4S
+	 dng9jw1AiPk5kyia0so0+FWJZx2jmp94KtgnmFWryUMdRlF2eLFLYJLz27fSMTlTypZS2
+	 q9r6vD16FWsSCrzvXbxh5F75pycNNJ5BOs+PcXKz6RpuW1pkem/u60vUd9h7ban9HvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hW8jeTYF;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Jc5R299W;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D368606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D368606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1955606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1955606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=SKdyPpcL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JQlTdZ8S2nRFloL5zJfXSJWmhHpWTVgndKdwXifEJlrQJM5ZWeaF1lIpMl2nsdXMhm5X/yAa8ZNLORTmvHcFdNDntwsvRUUb5dWWAnt02Na8kJi2AvRuyYLnAe13PI3v444JJqIxYmAXOSGGl/IeI9kPAJRay2LSB4k6D89fDokJB7d6CqstW2jHzVCIOLmHOEDKC3MSyMwrmgQc2pcSBrF47tPorCL7an1A5yLhty67q9J34RS3xM7Ojb1di/QoAMaS3EVfwT9Rs7Nc3hWxO12DCYe4zAFBHhaknu6CeDaXfvgyY//dDbZwTBqQm4cOC/anrfOLeAL/QDFwGzjaig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2iWuRP0NFH8Jdbq7epiCATgQCG5f9gitOhSiZHAaxD8=;
- b=tsUeEGpmdt9L25aVVgR0mMbC1E7EQDWFV7Qw8waaidtBSu6DR03r2nHUmGcN2AYAouV+W/vrGidj2fZUuoRvl6jplR7E2eXpoSWHzQROvpU/S4dWWxK+/fFBWlIYoQfJ7Yg9XslHgR8Z8AqnpS/jW5D8vR1uthkrhKIo42P6iOpLslUHKsA3wUVJLNzlZs9gf5FiQ5S0AjHaKgU5HQ8eHqT6k+1QSjKCsNJqZ/NZIg6yU8HkLYUH+zhUb3S30ZMzW5y3s3n4gwLeRXoyzGBd2nGBr9JK18Ocw9xAYB0CGZ0kTKsaJ13PpMXEZ42C/dAtnSIgojcQXfiQGERaCncv2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2iWuRP0NFH8Jdbq7epiCATgQCG5f9gitOhSiZHAaxD8=;
- b=SKdyPpcLOqiJxndHMicgWZeGB+PiCqhgrHacEyYxOa/jr+11j8p7PBVjK3K9oR2Tn41GKyv10pdDDfIsA7pyDPuyivRO3xxeXwcgVULlwyGl1olv6agYqZL54HeTLlGwZkjq1lP5c/uV+Zp1MA0DUSL27BOm44CeV6m3B02ylj9dATTfwpiBhZdG3sYBQUxlSi1NELhsEK0SsiTG8xjtZIbhssa+3CMUGbfFNRJ4Xn9E4ps+6MeMWgwfeVwwUOlaRO1AIojSr4EOQ1xfg74sTnlKCEgQ4QkN15bihUjKAnvj/L8tKZiQkcvLOKTFj8r63ZzhkA2lTDS6ssL67qi2MA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
- GVXP189MB3427.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 15 Dec 2026
- 07:23:41 +0000
-Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
- ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
- ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 07:23:41 +0000
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	jmaloy@redhat.com,
-	horms@kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	willemb@google.com,
-	Tung Nguyen <tung.quang.nguyen@est.tech>
-Subject: [PATCH net v2] tipc: fix memory leak in tipc_node_xmit()
-Date: Tue, 15 Dec 2026 14:23:08 +0700
-Message-ID: <20261215072335.137323-1-tung.quang.nguyen@est.tech>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI1PR02CA0012.apcprd02.prod.outlook.com
- (2603:1096:4:1f7::8) To DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:10:472::8)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hW8jeTYF;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Jc5R299W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797319587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+	b=hW8jeTYFlTQK4w7gD6idcQkZCGjHqNb9kgpitlpmEWu7ddn81uPkUnUOkuCJC1YmVzUiQr
+	YnBXcpUWcOnmO3a8TDSxnoz5SmSRue1p1sbd/T9Wtr0mFMQaYZHf0UyEX/vZgZce5lvGSS
+	wAYJebqQwbYCvvuxHpTuszUJsDtuwmQ=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-635-ppX-idHiOUuF1IPkLrbnvw-1; Tue, 15 Dec 2026 07:26:25 +0000
+X-MC-Unique: ppX-idHiOUuF1IPkLrbnvw-1
+X-Mimecast-MFC-AGG-ID: ppX-idHiOUuF1IPkLrbnvw_1797319585
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-499ca65ae87so292676f8f.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:26:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797319585; x=1797924385; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+        b=Jc5R299W6fPrUDiL1qyVlTPKZsPWadN9IxM3T/nSm5FMjipJh51DqxNoz3JofLyMv9
+         C3l12VSjKbwSmF2R6CjMls01Gt/OfUNXKJoPRKV21CTe5L9Zr5m/v4CVn6R4IRXFr6DU
+         x6JCBpJRRIG/LRqMrKX8fkURjERS9Z0W9aNPupLW6GdhPXQ/AqoEP1CYwXRl0EVFlpWS
+         BPcx6E2x0ItijRWAd9d9BmZlWi2Bg7oCEwFq0OibQAFDIC6HJBUEZsWfdv6VGwiziX+S
+         wUgdOCY1SUZBOju2EtjE+f9Mby+wL+MwLOSMglRDySLhlqvcZeFNhAciwIZFQeUzkklB
+         TBVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797319585; x=1797924385;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+        b=WYf3+vE4h6kXbmAOFOx+UYEJr/lYuFMoMajKHs0clAtqnMDYT/K3VThXpniRQSfmi/
+         j+L1Of5y8PrzT+QMSsQfIxyfoXpGQLsBMTZJcVRBY/xclHcOs0JDdBkIfyryi4ozcLOz
+         BKLLNMB5WKfdjn+n3/G14QzNa/vaWlDeUfez0ASMAGFWuMrwOQ1Z+CSW19DuPQMScPC/
+         JZCOYqywkH9HRj+crgptvfiliQ/eZJIlZ7DA7BbqjVvawwTMLchADTi8tORate1IKScL
+         F64tc/aB56umIa/DhvHYEgg7aAZczyfWu0j+qG+/vdnm4cvchguY0r7HZWnIyqNE2xSU
+         ljwg==
+X-Forwarded-Encrypted: i=1; AL+hErFsg/9mda7pUfqnsi2WZgB8zgFOg3V7dxv3Cv6y17ptVoTLn732Bzn3diLV84WcB0slhcY7QQw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSMjrQ2JJzP4lbqU3IYjq4g+5Ve/hTVgbryW/aVoDudM0WmJFP
+	8tGy14MuGPf6wHtJBTCY/4cviPejdjAcDbfgs4d5nHh0H1qekf4YU6mYJDrf8IhN0EH90wWQ9xK
+	8n0/dpkPDnRCIafhSm3gdSUO3gS0aTuTSA/SuR2/HzoO0B5vJuttiKGPwS7h/8dE1xg==
+X-Gm-Gg: AZFdTZdBVvDVn7QtGkkhrOmYeLomGrj03wh2jCuOYLxBEjy51rPvef/xPKTpMHVqc5L
+	/lkxn5PzMaL1IDZjqSzTSGdwfSSBQtoBdxipFUMbKc9BA1yi/StnSiVC5Q74DVuaucUCEUjewx7
+	9cPmdQd0dEf+XBWZAerxDV61YkJiHTeQ6bHqUi5+JEcEm7HODIg+CbRZ3eQVX1X9PXDlElha+qf
+	DhIQXX3PeWzl8i3IS1UL3ZQqnV+iZ1DAzsvcYka5DsBg8rIrOCUV74NbPg0nxv7ZtPdehWYdaaa
+	RvSSoDXC7tcDwIZ01r/3E6zb9IcCn+FiLru6KEn56OG7RLzUhkHWiTgPfhx4oxK3EOpWnSmBzQE
+	lY/s7S25+BAU7iUvIdDKcdL+kAOoR5ENH8Fe7wXgEQvgwctYdXrN+LS+QEdWQ4WwnUWvbdPJGdt
+	Fd+txyUatIEm/b/MWeTL/fUWaXRWaK/aZZwjpBakCBObckb0lVqaA9CSk=
+X-Received: by 2002:a05:6000:2312:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4e90b7ef5c1mr2382417f8f.18.1797319584639;
+        Mon, 14 Dec 2026 23:26:24 -0800 (PST)
+X-Received: by 2002:a05:6000:2312:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4e90b7ef5c1mr2382366f8f.18.1797319584119;
+        Mon, 14 Dec 2026 23:26:24 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b07sm1643432f8f.19.2026.12.14.23.26.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 23:26:23 -0800 (PST)
+Message-ID: <f5e474bc-e0c9-433e-b19a-9a61e97ce924@redhat.com>
+Date: Tue, 15 Dec 2026 08:26:22 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,113 +112,149 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DU0P189MB2369:EE_|GVXP189MB3427:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: ab71fcde-cbfc-49b5-b0fe-473a4a354f76
-request-id: 09a79ff4-7dc7-4151-e9cb-08df5a7c57ff
-X-MS-Office365-Filtering-Correlation-Id: 09a79ff4-7dc7-4151-e9cb-08df5a7c57ff
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|376014|18002099003|261022075727099003|261021123027099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	iuOgvIHA3+QcIKTT4hbyo5EEhB27tVoiJVFB1CFWyQ8D0f/wgazOy2o/qkhOqlZED0QKcDMHmDcnkI+00QJKLfbLoY8po4uYpB152wVKLEciDZ8BvO3L6a1AqVkk7ObCDS0gm3TM6ZyJudTcJwWpVfNJWvABW4fK0I1dqDsTPEpuDDT/Z+Mtp/eXs/9vbrAKpyVczgEDRfCOXYvbOanzoTcr5Q0rpdbJEXiUKWE+DquhStX/qASL+12wGiKuqmB4uLb15/NX4wTAbMb20zglOHMWuucw5eSQ5DiJkqGQ8epJMy5i48YKgzJk+/zCuDaDe/iyCKboCtY0xcHRbia5TgbulRxxdg4dZmNFAV/+dMJmYAc5pAz2mwg8la4S/eKeGmqxw4Nfa3lFdEFCyGBtThJG0ea3+fTIiSDC0CpgP8VeD7aguGFPKZ7iJW9Hn39BwG+jCYEWGeUe9Cusvml+MFbGNxxq9UGLN3AhkbHIpWAH62Kn24NGrgGjNjaoD2GSn+DBPXd5RGZfAxaO3HKpb1QY7RwruQytafhMKyCYEsC9QlEaeWqb8IjNi3q2Ze4NA5UKylGqghN9h/K0tivLk7C8SYhyBnPAlmGRvGWWCm+ZFjVzVlfVu4uqH0tqrXor
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(18002099003)(261022075727099003)(261021123027099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?cJ4o+wwsk0C8oKVW9bPrkC0sH47BnOQ68aoE4EmSCsQICA/xzTmwPbkZN/ST?=
- =?us-ascii?Q?oH+G+h7mu+M3ivpqgJ9jkLZy2WWXuKwI22BYSK9KgzukZGs7oDYpnEhlz+pn?=
- =?us-ascii?Q?mmxcZgpZwCB3s1kPrdIcaBUmPOdVXLKCIcb6lH1uVZ88I1Qsv7DKOOopEary?=
- =?us-ascii?Q?igaBM3NzApo8smMdVrw5NRPq/D1ICrY5JsOqv5p4tFf2u6diyzRS20pD1fwF?=
- =?us-ascii?Q?P4KHnCe0p3jNZ9Ico2ReeVbBd7JWVRr5JgiDby1/NgpoCTdRW+ntecU2h0bz?=
- =?us-ascii?Q?n7J/eqLWWDHCoy+Za2AwvOvFDQJcfTb0HVKoaMMwGHhd3INpgkSBBpJqmv4p?=
- =?us-ascii?Q?EqRYcJUfo/6MW/D1OqaaE+TrRFD9WTnTJITKXjmXMd0oya916DTZBaGodjji?=
- =?us-ascii?Q?GnSXwwx5xY6QRoyr9baxmbYFnbBcPK/YGtYLPe7Pg8zLvguRgD/DYgwbxAm/?=
- =?us-ascii?Q?+Xf1eI5ZpvDQizq3OdNqHjNPlvf2oD8m3EU0XavDkDwNSIYQvyJvYi0Mjl12?=
- =?us-ascii?Q?FxaIefGKjdXCK5MOTxcU93oUC2UwnfU3AhUQasLwvy196MSKWKW6amxqwt6O?=
- =?us-ascii?Q?hrHC1KXy4SS8iBxYb7MBw3docXn9fI0DOR1TrIDnZ1FZric0HB5pACkwfbyL?=
- =?us-ascii?Q?7vigFKCM1Ite/40E1KJ9urAv9GJDO5ZIgeBuy8KPr1GCYuJuALxB8u0irdJd?=
- =?us-ascii?Q?RstJC7AiQD2TBSt/g0uOg/oA+Xnm2fuhPc8Zv+AjoYXzvPeIK4bMz0KyVF2/?=
- =?us-ascii?Q?2k+bNVomMy4lTlemeWJrJui2cGxaIuUAlbldupUv5nqFzoF0LGkRXJDnw0tb?=
- =?us-ascii?Q?MSMUYA48FTdiiN/SaFc/nlsdQuZQDCmz5jfXB4XNNMln5JpAzQYjvw+2qIvs?=
- =?us-ascii?Q?fxeVRoWC+/gatFNRcGqKrEgZtCdxHZmQ7F1pPDZpqoHHzSKjsiv1P0T0w1qz?=
- =?us-ascii?Q?Uxxk+dmGhv8bEMXQcwGxUrg07mm7ZRiDXTMJnTBGcBPEKjJ2Zf0pxEZLAmVL?=
- =?us-ascii?Q?jm9Jsv6h2OWRpENBEEg7VYCTRi95VwXR60y//jxxwWSN3TzNbtEG7G4Isev+?=
- =?us-ascii?Q?Oes/NwtsHhFifOEeoB84+uCP9a4q7ob1MR6ydk7deksXd+/sh2bfAOswo3jb?=
- =?us-ascii?Q?DarOKn/obD14kLpr076s6rv3tn0ZNE8Yt4zMa1XuL3gLIOwJTO7uvcUm4l3+?=
- =?us-ascii?Q?FAygU9RcuwzSArLUg3AqAcv/DAP1j5X5TAhq6Uwmg4Madtv/colGAx3cqWTc?=
- =?us-ascii?Q?+UqZdYM0EvljnwufVe3DN00TuRlXFnVRHJfAzbNFjVoyWd4YZ9a7nIhKwGd5?=
- =?us-ascii?Q?vCE8rvSB7Gyqz/R1tyAp616Kc4dRWhJnSAvtAVi7C8YNyzuwTc/CGd5h8NY3?=
- =?us-ascii?Q?vw127eCcEdrtJr6Afzdb5AjZP4V6y6c2NqN4h7odvV+r95VUG5+el/jImZ0v?=
- =?us-ascii?Q?+liPJK2Bc24XOkd5NxrOFo5WRhsDkUt6EimKeraI2ynpyaNZQ+kcSSgYATm8?=
- =?us-ascii?Q?PkiuyiEhCE4N1W8plOszIpbS3xbsoRlr/Rl2WJy69Afwneb0EKjhDMMLkrgb?=
- =?us-ascii?Q?b+rkkTPP+bJUpXZv2616UOHbE09Z6kXb1MD3CM5dwi3HulbxxGbgeCT6jy4l?=
- =?us-ascii?Q?O6SUNC4wkyIvMN4bFvPlB0znd5cpxH6C2NOrzSlr8xaf7sWyjMqsBe9FFWvg?=
- =?us-ascii?Q?d0H35u1y3pCoRuRJ1YR9Obd/dT4GV3kYqTfO3rzoBisqj3gFZ75aevsqwvID?=
- =?us-ascii?Q?+h691sSbnFz2zcSk3Q5n9np2XsE0rGmv0h/CG1hXcIkbXUqWsu9M5vbIm3hj?=
-X-MS-Exchange-AntiSpam-MessageData-1: L8+ksDAer1PLtMz6QbsLEw7d9NIvCOB7+rI=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09a79ff4-7dc7-4151-e9cb-08df5a7c57ff
-X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:23:41.1124
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: oRcOM4GGRsANawt7V1eVZnHrsbNl8JNH70zP/XiTyNlLQANxeqdYp7BA/dFg2zaF/Mnn7oT88H+6oSxkp4CjA5WFEtkHfY5x/DQLWnFNGg8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP189MB3427
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+To: Tomasz Figa <tomasz.figa@gmail.com>, ansuelsmth@gmail.com
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org
+References: <20261206174843.34371-1-tomasz.figa@gmail.com>
+ <179683144895.3148.8337214551887910303@kernel.org>
+ <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com>
+ <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com>
+ <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-The following memory leak can occur, as identified during code inspection:
+On 12/14/26 17:42, Tomasz Figa wrote:
+> 2026年12月14日(月) 21:04 Paolo Abeni <pabeni@redhat.com>:
+>> On 12/13/26 07:15, Tomasz Figa wrote:
+>>> 2026年12月10日(木) 0:50 <netdev-bot+sashiko@kernel.org>:
+>>>>
+>>>> Thank you for your contribution! Sashiko AI review found 2 potential
+>>>> issue(s) to consider.
+>>>>
+>>>> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+>>>>
+>>>> If you believe none of the issues are legitimate, please reply to each
+>>>> issue of Medium severity or higher and explain why the AI is wrong.
+>>>> If any of them are legitimate and you plan to respin, please let patchwork
+>>>> know by including "pw-bot: cr" as a separate line at the end of your reply
+>>>> (one such reply per series is enough).
+>>>>
+>>>> - [Medium] The new macro BIT(2 + (_i) * 2) has no port range limit.
+>>>> - [Low] The patch fixes a long-standing, user-visible bug, but the commit
+>>>>     message has no Fixes: tag and no stable Cc.
+>>>>
+>>>> --
+>>>>
+>>>> net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+>>>>
+>>>> This patch turns QCA8K_REG_EEE_CTRL_LPI_EN() from a bit index into a
+>>>> BIT() mask, because qca8k_set_mac_eee() uses the result directly as a
+>>>> mask. It also moves the fixed offset of 2 out of the argument expression
+>>>> to address a checkpatch warning.
+>>>>
+>>>>> diff --git a/drivers/net/dsa/qca/qca8k.h b/drivers/net/dsa/qca/qca8k.h
+>>>>> index 9563388930325..c33871f63cb28 100644
+>>>>> --- a/drivers/net/dsa/qca/qca8k.h
+>>>>> +++ b/drivers/net/dsa/qca/qca8k.h
+>>>>> @@ -174,7 +174,7 @@
+>>>>>
+>>>>>    /* EEE control registers */
+>>>>>    #define QCA8K_REG_EEE_CTRL                           0x100
+>>>>> -#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       ((_i + 1) * 2)
+>>>>> +#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       BIT(2 + (_i) * 2)
+>>>>
+>>>> [Severity: Low]
+>>>> Should this patch have a Fixes: tag and go to net?
+>>>>
+>>>> The old definition has not changed since the driver was first added:
+>>>>
+>>>> Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx family")
+>>>>
+>>>> qca8k_set_mac_eee() uses the macro value directly as a mask:
+>>>>
+>>>>           u32 lpi_en = QCA8K_REG_EEE_CTRL_LPI_EN(port);
+>>>>           ...
+>>>>           if (eee->eee_enabled)
+>>>>                   reg |= lpi_en;
+>>>>           else
+>>>>                   reg &= ~lpi_en;
+>>>>
+>>>> With the old macro, port 1 gives 0x4, port 2 gives 0x6, and so on. None
+>>>> of these masks reach the per-port bits BIT(4)..BIT(12). So ethtool
+>>>> --set-eee has never set the real per-port LPI bits on any kernel that has
+>>>> this driver.
+>>>>
+>>>> Without a Fixes: tag, stable trees may not pick up the fix.
+>>>
+>>> Fair enough, happy to resend with a Fixes: tag if needed.
+>>
+>> Since this was broken from day-1, the patch basically enables a feature and
+>> is IMHO net-next material. Tag not needed.
+> 
+> That works for me too.
+> 
+>>
+>>>>
+>>>> [Severity: Medium]
+>>>> What happens with this macro for port 0 and port 6?
+>>>>
+>>>> The macro has no range limit. Port 0 maps to BIT(2) of QCA8K_REG_EEE_CTRL
+>>>> and port 6 maps to BIT(14). Ports 0 and 6 are MAC-only CPU/SerDes ports
+>>>> with no internal PHY.
+>>>>
+>>>> The vendor layout appears to define per-PHY-port LPI bits only for ports
+>>>> 1-5 (bits 4, 6, 8, 10 and 12). Nothing in the tree documents BIT(2) or
+>>>> BIT(14) as LPI enables.
+>>>>
+>>>> These ports can reach this path. qca8k_switch_ops sets:
+>>>>
+>>>>           .support_eee            = dsa_supports_eee,
+>>>>           .set_mac_eee            = qca8k_set_mac_eee,
+>>>>
+>>>> dsa_supports_eee() returns true for every port. qca8k_phylink_mac_ops
+>>>> does not implement mac_enable_tx_lpi, so the only thing
+>>>> dsa_user_set_eee() checks before calling set_mac_eee is whether the port
+>>>> has a phydev:
+>>>>
+>>>> net/dsa/user.c:dsa_user_set_eee() {
+>>>>           ...
+>>>>           if (!phylink_mac_implements_lpi(ds->phylink_mac_ops)) {
+>>>>                   /* Port's PHY and MAC both need to be EEE capable */
+>>>>                   if (!dev->phydev)
+>>>>                           return -ENODEV;
+>>>>                   ...
+>>>>                   ret = ds->ops->set_mac_eee(ds, dp->index, e);
+>>>>           ...
+>>>> }
+>>>>
+>>>> Take a user port on port 6 (or port 0) that has an external SGMII/RGMII
+>>>
+>>> Given that those are CPU ports, is that even possible?
+>>>
+>>> In any case, I think that should be a separate patch adding a bound
+>>> check to qca8k_set_mac_eee(), if really necessary.
+>> I agree that should be a separate patch.
+> 
+> If I'm reading the code correctly, port 0 is always a CPU port, but
+> port 6 could indeed be paired with an external PHY. Do you want me to
+> send a follow-up patch to address that? I wouldn't be able to test it
+> because both are CPU ports on my device.
+> 
+> Given that the QCA8K_REG_EEE_CTRL register seems to actually configure
+> the internal PHY behavior, I suppose the right implementation would be
+> to:
+>   - implement .support_eee() to return dsa_port_is_user()
+>   - change .set_mac_eee() to bail out without an error for ports 0 and >= 6.
+> 
+> Although it would be good if someone more familiar with this switch
+> than I could comment.
+Christian, WDYT?
 
-tipc_node_xmit()
- tipc_link_xmit(le->link, list, &xmitq)
-  ...
-  _skb = skb_clone(skb, GFP_ATOMIC);
-  if (!_skb) {
-   ...
-   __skb_queue_purge(list);
-   return -ENOBUFS;
-  }
-
-tipc_link_xmit() purges list but does not purge xmitq. tipc_node_xmit() does not
-purge xmitq either, resulting in a memory leak.
-
-Fix this issue by purging xmitq in tipc_node_xmit() when tipc_link_xmit()
-returns -ENOBUFS.
-
-Fixes: af9b028e270f ("tipc: make media xmit call outside node spinlock context")
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
----
-v2:
-- correct the code path that actually returns -ENOBUFS in the changelog.
-- correct the Fixes tag. 
-v1: https://lore.kernel.org/netdev/20261214015205.77985-1-tung.quang.nguyen@est.tech/
-
- net/tipc/node.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/net/tipc/node.c b/net/tipc/node.c
-index 53b0993c2c23..d84b0274fefc 100644
---- a/net/tipc/node.c
-+++ b/net/tipc/node.c
-@@ -1747,10 +1747,13 @@ int tipc_node_xmit(struct net *net, struct sk_buff_head *list,
- 	spin_unlock_bh(&le->lock);
- 	tipc_node_read_unlock(n);
- 
--	if (unlikely(rc == -ENOBUFS))
-+	if (unlikely(rc == -ENOBUFS)) {
-+		if (!skb_queue_empty(&xmitq))
-+			__skb_queue_purge(&xmitq);
- 		tipc_node_link_down(n, bearer_id, false);
--	else
-+	} else {
- 		tipc_bearer_xmit(net, bearer_id, &xmitq, &le->maddr, n);
-+	}
- 
- 	tipc_node_put(n);
- 
--- 
-2.53.0
+/P
 
