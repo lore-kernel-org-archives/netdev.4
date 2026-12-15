@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327510;
-	b=KG+QMJoS0nyJhaA1vX6FwsQvmPLzFIEMtSFlWOz5W5pVBNBu9d8deQ6cyFf+wusJyMEp
-	 iTvErMTIEhe7xaEmpk+3q22YUBFEVyyojiNqxWl9454ja6s6SL0/iRmVjdmTyZL0UKkLn
-	 xVkTwyvO9b9afqYYDP/7/pnit4cZAnkfL6gyUEXd4fjpV0KDuGpGnX00zfPEmQKoHAAjM
-	 x3Pg7mzZAT92ht56Ny6jUQbu/FilgvD0mCunsbyGfavDofTOwcwbaBVC41Ye7POSMLNWy
-	 zK8sUZBULyOVkC+0FxCTAwRpyKZ3ksi+FhE8uDKIeiau7YA7jHLEghAHonyDk/ZtAxg==
+	t=1797327516;
+	b=uPPRNPaRcwCHHmTfBOuyTCJBCyrLV7OlBXi/plYXVJzd+6MQ9oQO1r+hdBXg+l2ZvTs6
+	 uie0pCFf272NLxZHNwWyUVTL9Nv0QDOQFZNZofCpMWD8az9rkQxSh1M1KhUbdq0TyEoqy
+	 hl/l5YbLIHzDoP/AMGy9xM0weI+GQCQQRO5ZkSlsEnNoGqKOonWZUaPTtuIpusQna8uzb
+	 vGrTkoPHo7BptWD8PLhF9YY7HKdBlkKSS+brElu1+304cchT/0E9PK9Cy7WVmn9YCDz1v
+	 6Bi1Uqaj3e1onxRNvNKBAxHnu2ZVS6KxtLDDm6EI19vIl3Om0CLxggTr4tKw+2wy+8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327510;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WxeVNkrxnvhXUidr+dwHd/UEiTgX3ZwXlaERYXKLwoo=;
-	b=4uy7OIUp5MqDV29aSUoPfPNgphVhJO5zPFmQ01+48PW7cP3wk7ATDiAZvWfnfmuQnAJS
-	 2y2yjigOrv+97GceVEhe31wMa63CEIbpDnp/nIf0sMP6OYCfq2zn/86QNwge+QRDUoZfp
-	 dyFfTUbDSWcfTewG89UMT0puQBz1z3aNxDKJNj6p6DRQp8fW+OPf28utRZIhFRuKSGAA6
-	 ZgorFloYfdY1eKd6tBgiX5UqBMix/JdcJ4aElxmsRI0tYwHGINw/ufCL4dBw5EX33u0Yx
-	 WWu+1Mb5G5mx+Xkach6sXgJHduWsysXycwwiIFwDRDk1Ls74RDEzmhfDoclFKIS200Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327516;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=HtK8A1fSdZcjOsPp25tyuZjdSLu9lSoPdGdsZtEHJZw=;
+	b=OspMuVP7oaC4Gx2Ea/lpQPeubgk3uyHU20vwWomq6vrCaOO6yJ1MgND40RD85iEG0zbw
+	 DJLHHN6NLA4ms1yEWOnuKqwVsJHnG2gPbX4rslfbB35u+gSGvrSljmo7VefaC1VnevuMe
+	 1trHXMGhQWAtwjeuulV3Stlh0VORPAUOHfOLJ7MTrqnN/dsgC35bCLuWqEt7kxr8l5fxW
+	 9GgtQjgu6JxsQRu2puVR/DX81PtieGpbSAuF+L6XacnxHhS7j9mST1Rdx8ruE/zdcafJM
+	 11upxyAErL5JkI8p1tY6YkMZfMa0m2wMFz6CGC8sK6gAF/w+wScioCfFJZU5SeM4lcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K80UQ5D4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=Bd5WA5HY;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6E3606A32E;
-	Tue, 15 Dec 2026 09:38:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K80UQ5D4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5AE31F01564;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC33A606A688;
 	Tue, 15 Dec 2026 09:38:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797327510;
-	bh=WxeVNkrxnvhXUidr+dwHd/UEiTgX3ZwXlaERYXKLwoo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=K80UQ5D43Kggskvnt8ezaqKeW3dCoS8ycVCTH+K5ivgojadAg9VDkCYo2VMY+qHGf
-	 LwvzRMDytn7D7ccPWa+UnaY+K3LOLRnt7ZhmizCRusGLD6h+r2CBuzsTnf3kvbK9Rb
-	 Nu6bAYRO34QV7Vm0/UxD3iGyAwxBABOTSZvPsx5lQeU/IutZl/wvzkj5POmJFZr+Vm
-	 T5BmXBPSCcuqUR7KLBdKGH7zU1yW5WDa5c5Luzq8izGQz4gTYO0pDL9bqpxyNwrxc+
-	 9ZexCoJv6g/POpq++nOeUCN2mk+94pyFaBjpcrplpiUETnpocOuhijcnxzBXXz5Paj
-	 UuV2Jlux5W6gQ==
-Message-ID: <ce58ccb6-e173-4f3c-9075-808f887f061a@kernel.org>
-Date: Tue, 15 Dec 2026 10:38:23 +0100
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC33A606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=Bd5WA5HY
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 318DFA1628;
+	Tue, 15 Dec 2026 10:38:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1797327503; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=HtK8A1fSdZcjOsPp25tyuZjdSLu9lSoPdGdsZtEHJZw=;
+	b=Bd5WA5HYlhLSuazhRA3blGGt1pn6qDF31clmrbPBd0nCJKUT5bu1QUTTLHw1vNlxFgOYB0
+	P6vABOAu0ewlTKwjop142Bsoz2MFl1kZaZWhDqha9VN1vsF+LzMLZ7f4dUvDW3zzoxMnO3
+	jyO+E53dBDNwt4YqxsC37+eVGDAoHybYmvTQCGxH7Z3meQkNbnrnbJfUuYktFKQmGFlbCO
+	2Fmn8zGoSFtGnA3kq2fDovM5fEnQCltLjkuTclxb2NhXdLi9FhsPzw1keFh/tQNfqzvsgE
+	NrBXFQVF9LPpqplbWEXJPNId08YsKgbhWOKAQBaLbFKMKFad4P2aYPG5IafMjw==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,101 +53,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net v6] tls: charge decrypted records held on rx_list to
- the socket
-Content-Language: fr
-To: Dickson Wu <dickson.wu@certik.com>
-Cc: netdev@vger.kernel.org, John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, Vakul Garg <vakul.garg@nxp.com>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-References: <20261215-tls-peek-rmem-v6-1-7fa5151a02c1@certik.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261215-tls-peek-rmem-v6-1-7fa5151a02c1@certik.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 10:38:21 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Cc: Conor Dooley <conor.dooley@microchip.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>, Simon Horman
+ <horms@kernel.org>, Kevin Hao <haokexin@gmail.com>, Richard Cochran
+ <richardcochran@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Paolo Valerio <pvalerio@redhat.com>, Vladimir
+ Kondratiev <vladimir.kondratiev@mobileye.com>, Gregory CLEMENT
+ <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?=
+ <benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Vineeth Karumanchi
+ <vineeth.karumanchi@amd.com>, stable+noautosel@kernel.org
+Subject: Re: [PATCH net-next v10 0/7] net: macb: implement ethtool set
+ channels count operation
+In-Reply-To: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+Message-ID: <5d99d255fcf5b929aba179020a1d19e2@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Dickson Wu,
+Hi Théo
 
-On 15/12/2026 03:41, Dickson Wu via B4 Relay wrote:
+On 11.12.2026 18:12, Théo Lebrun wrote:
+> Add support for changing the active number of queues.
+> Tested on Mobileye EyeQ5.
+> 
+> If the interface is running, use context swapping to realloc rings on
+> the fly. To avoid introducing bugs with stale ENST config, we first fix
+> how ENST config gets applied.
+> 
+> The series starts with fixes to the Tx ring shuffle done at link-up.
+> The set_channels context swap also shuffles the Tx rings if it fails,
+> which is how those bugs got noticed.
+> 
+> One pretty significant change to our context swapping implementation:
+> the set_channels callback needs to be able to fail in the context
+> swapping window. If it failed, then we keep using the old context and
+> don't reconfigure HW. From its standpoint, it got disabled then
+> re-enabled with no change to its rings.
+> 
+> I tried *not fixing* TAPRIO/ENST but that was hard, so instead
+> set_channels is prefaced with a commit reworking how ENST works. We now
+> handle close/open and refuse set_channels if a queue-to-be-disabled had
+> an ENST schedule attached.
+> 
+> Same thing for shuffling: we use it for context swap failure so we 
+> start
+> by fixing some bugs. They are sent here (in net-next) because they have
+> not been reported or reproduced by anyone.
+> 
+> Have a nice day,
+> Thanks,
+> Théo
 
-> MSG_PEEK can leave decrypted records on rx_list after TLS has consumed
-> their encrypted TCP skbs. The cleartext skbs have no socket owner, so the
-> memory they hold is not charged to the socket, the TCP memory counters or
-> the reader's memcg. A single peek with a large length keeps decrypting and
-> pinning records while TCP reopens the window for more, which can drive a
-> global OOM that kills processes in other cgroups.
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 
-(...)
-
-> Changes in v6:
-> - Address Sashiko's five findings on v4.
-> - selftests: raise the requested SO_RCVBUF to 262144, size the seed
->   from the effective buffer and bound nonblocking setup sends.
-> - selftests: wait for a fresh zero-window probe reply after backoff
->   two, then poll up to 500 ms for an open window or new ACKed data.
->   This avoids the debug-kernel timing failure reported by Matthieu Baerts.
-
-It looks like there are still some issues:
-
-  #  RUN           global.tls_peek_blocking_window ...
-  # tls.c:1148:tls_peek_blocking_window:peek=1507328 elapsed=121 rmem=2099350 rcvbuf=2097152 wnd=0 ns=968705
-  # tls.c:1154:tls_peek_blocking_window:Expected get_rmem(_metadata, cfd) (2099350) < (__u32)rcvbuf (2097152)
-  # tls_peek_blocking_window: Test failed
-  #          FAIL  global.tls_peek_blocking_window
-not ok 1 global.tls_peek_blocking_window
-
-https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-dbg/results/955249/16-tls/
-
-pw-bot: cr
-
-Cheers,
-Matt
+Thanks,
+Nicolai
