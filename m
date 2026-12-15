@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332616;
-	b=qjdq2mo1bEz5iFjHpMW02jiQzrARrQgHlxZmozvOxPpiYwzPr1br7yDIyM7VhJSqGjjB
-	 czzhnfxqCObonZksKXcBFxWX3FQ1Md0eq3YHpzVL1oU8eq9ZBffnQmu6X4CH7GQW6CvqW
-	 /7WDdXmGzShvy2bW0qXw0Ok0FYIxwioEYhEG/DXJhC4Vcg4mXEJjFWn70Og1fzLXfw6wp
-	 XJJXgqWewhHKZwXSUtzYZL6Q0rZ40Gkl36i7+pkPWrcFuPGSl7mZdr9ruPl7CqcWhkriD
-	 WPH+cWj1yvPbJyYcAyIuel5iZRX24o1VADbX+K5lBA2xXP5lg3WXhianF2sJewDR4oA==
+	t=1797332722;
+	b=g/fBQIFrsQBA46pO26yw58o+3r96sHidz7E4UlkvpGbEOXygMFQjHgBEzhr8RReJzxs0
+	 MTUGu5pyeqN5owuGfQc0cDM/47QzNs6Xx0maxXy/EBwCl7GESCgsnjcVJzvoyZ6ADc6vo
+	 WoLaU8gpw0/NQlmM8ar3XlHIlP5+xoYOGizgPywMpB/2+YUXn9Rt615henW65sEOl92rF
+	 uWXqddoDbiWeMsYZKDgdEWe1gqAP91sVce4r23GLieZEAFMpDg/poPtj6tlt9pNbUqX63
+	 WiABSOz/XElcFg8TOZyBtHfZSaP947/60w8MFxGo3GPHrQ2qoHk6CkLcDYD1tk0I6Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332722;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=ctnmlic3vRH4lHyb9+QZSfx1+hCXB+PK4S3qRnxm9V4=;
-	b=idK3WIXVVYirOIkXBmMs5yrLTcs7z8eoHtVugAon9dqZyc+0wMAZk0kXryugZQYlC1uX
-	 KgXmDvDitt2AiAC9UWJCuG4iv+rp/8ZuwcLoxu8u9HsWWUTuxlFLGjpMpyX8shNBmjm5K
-	 VZQ5KCINH4Hv0wN5X545kfQWh+BqgJAv9fdGrDAjCg2Uo5HzKq5wVEmDrX08RvWRD4NOr
-	 9lqDMuVPyLHk1DvhlIRwa6QAHJbWyNHr9KnMZjBzxXMumgCpDehk/rTaFV181MaRkK+g2
-	 9JOUKS9fFFNflvnsVnoK6kI3e4vbFdIjhiTGuXqFLoUOR6V+lpO8cCDO5ptoC1EAjbg==
+	bh=fsTuyHSZUs7VdYjp5f/zUi7p/ZjCFo2E9PwhgpWWrPw=;
+	b=v8H/j+5XHuEENz49HEiQpwXi5WCVhuJb/fCmg+5fDYHw51N+PuWcOss8tq69JLx49hB9
+	 hZKD6nEIsGaR17g46vtwZZzEhagyUB59CJwoBCWDVda6qDFjVS+d4CnkG+E0ybETi1Qs9
+	 a1VbuWxXgteCW7uXrGaf5xxR2huP7uYlzMzQvawbwHqJeMZwGbXJnkFi2WN8k9fNAXj5X
+	 /CJsTKdFGP7Wzqj7FqYWKjPpz9iMeUncP4BWLqI2CFir1GTfCy6YIV85zZn19ujbLhz4y
+	 dIaSU14t6jRvzZJ7HVL7+98CX++Y7RiACEDe8cWAAf8JczKWLFIywULnvM1mt5WrWJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="FbedpLE/";
-	arc=none smtp.remote-ip=195.10.208.52
-Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wQcjfiYK;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA885606A322;
-	Tue, 15 Dec 2026 11:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA885606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947C6606A336;
+	Tue, 15 Dec 2026 11:05:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947C6606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=FbedpLE/
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wQcjfiYK
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jpZ0Y38TszLm4m;
-	Tue, 15 Dec 2026 12:03:25 +0100 (CET)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jpZ2c64JDz3wrL;
+	Tue, 15 Dec 2026 12:05:12 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797332605;
+	s=MBO0001; t=1797332712;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ctnmlic3vRH4lHyb9+QZSfx1+hCXB+PK4S3qRnxm9V4=;
-	b=FbedpLE//kDXFLmPoez/BDyskakNW3f/g9COl4HBB4KsEowdRmda3EDhxD5nZD6wEoxCr2
-	BXb1ekQj0CjV4GHR5CgHR166LSSklA/tIHAoo6dkJ2C3F2KX8GMBQI5ci8OBFx1RXFAuXi
-	/fY0eLilBdQa92MxQf6xCt/ZMA4Ob7ELHsdm5qw1RKG7C6aeCpfF6Z0SnbHwKZJr03aWWS
-	ki2KZOA3GXeLNR1xYAshd7NBbqPlPfYm+1BdWndXbh+Tpg2uAkBUkamqzlFpvB/5whDC02
-	zmgvtGkZjhOdgXkaxBzdYwi1gqWgxVprNc2TcEXqDZIzlOeKfu1ndZN9GiWr0w==
+	bh=fsTuyHSZUs7VdYjp5f/zUi7p/ZjCFo2E9PwhgpWWrPw=;
+	b=wQcjfiYKNl3/ZdlXpGPHwEB0cVmEJwqSGojm0EzsqBsVRutt9aJcYlhHf9IPqp8n6wfM+A
+	FquaUnsHKFSfS3grQza0qWWunxze2vhYMSPtW0tFpYBab2iq/HTiYEDYk/EQwviFSV9U3/
+	myZZ0hCQSDsy6i4oRewU1bGf/DznIsKx7+lE7ASusKCEMjxP4DmPTkXN5Koe4huZG6lw+E
+	Qk8drYk5QKAyvHyUGWJRn+lz1cR+OGLkBNruKv1mIIwvL3jba8zAJhnZQ0y+kYMoB0eKtw
+	ZN5qsnj+C2KKOhC44PeW7p8jl6/buItk2S+XDEEU7JzEkdjoNRz79KZ3RDGflA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org,
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
 	dsahern@kernel.org,
+	idosch@nvidia.com,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
@@ -69,12 +69,12 @@ Cc: netdev-bot+sashiko@kernel.org,
 	antonio@mandelbit.com,
 	dahern@nvidia.com,
 	andrea.mayer@uniroma2.it
-Subject: Re: [PATCH net-next v3 2/4] ipv6: check nexthop-object dsts under RCU and require their route
-Date: Tue, 15 Dec 2026 12:03:12 +0100
-Message-ID: <20261215110312.489148-1-ralf@mandelbit.com>
+Subject: Re: [PATCH net-next v3 3/4] net: dst: release a bundle's route child after a grace period
+Date: Tue, 15 Dec 2026 12:05:02 +0100
+Message-ID: <20261215110503.492354-1-ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215085143.GA1449774@shredder>
-References: <369e06d51f803dcc77718bd6c298ab4edc1a0c7c.1796977900.git.ralf@mandelbit.com> <179732189987.3136.11351427959124798865@kernel.org> <20261215085143.GA1449774@shredder>
+In-Reply-To: <179732190138.3136.8969776405552445206@kernel.org>
+References: <05b3dfa92fc5e81e8754161b6de9376e3e42b941.1796977900.git.ralf@mandelbit.com> <179732190138.3136.8969776405552445206@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,34 +85,24 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jpZ0Y38TszLm4m
+X-Rspamd-Queue-Id: 4jpZ2c64JDz3wrL
 
-On Tue, 15 Dec 2026 10:51:43 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
-> Ralf, please look into submitting something like the below as a
-> follow-up:
->
-> diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-> index 7a13e813ea44..9215faf5f8c8 100644
-> --- a/net/ipv6/ip6_fib.c
-> +++ b/net/ipv6/ip6_fib.c
-> @@ -2079,6 +2079,9 @@ static void fib6_del_route(struct fib6_table *table, struct fib6_node *fn,
->  		fn = fib6_repair_tree(net, table, fn);
->  	}
->  
-> +	if (rt->nh)
-> +		fib6_new_sernum(net);
-> +
->  	fib6_purge_rt(rt, fn, net);
->  
->  	if (!info->skip_notify_kernel) {
->
->
+On Tue, 15 Dec 2026 08:05:01 +0000, netdev-bot+sashiko@kernel.org wrote:
+> This seems to fix a use-after-free that can already happen before this
+> series. Should it carry a Fixes: tag and Cc: stable?
 
-Will do, and thanks for answering the bot, you beat me to it. I'll send
-it once this series is merged, together with the comment updates you and
-Sashiko pointed out, and with Sashiko's suggestion to take the netns
-from dst->ops in rt6_is_valid, so that it no longer depends on dst->dev
-while the dst is moved to blackhole_netdev.
+As for the rest of the series, the cover letter explains why it carries
+no Fixes tags.
+
+> Is dst_xfrm(child) a reliable way to tell the bundle's own xfrm_dst
+> entries apart from the final route?
+
+Not entirely because a partly built xfrm_dst left by a failed
+xfrm_bundle_create also has a NULL xfrm, so it is released after a grace
+period as well, which only delays its free.
+
+The series has Ido's review and net-next closes soon, so rather than
+respinning for the wording, I'll fix it in a follow-up.
 
 -- 
 Ralf Lici
