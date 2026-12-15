@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358392;
-	b=NLI+fSr9ZkIlxwa9CyVK6cNRXrsJlpdSdBLxY3PcRYn0IiXVNtzZS0t73FnyLglO4PVj
-	 p24F7GDYGBqOke4zaJrP/fxAFbM4Z/yHOjxsgjl4VkwXhVsAfNA33NNX0wvJvbulFIz1m
-	 RfEEoPKqT8w7iatMGiu0tjPvzkYgQu0h1O2N+V738DBYSvmc/6o1sSmIbBFlQlYriKc8Z
-	 GYeu1EdDAmQWi4AFo+ESCtH2r+RPtCIRyGdLz+Ocq+ABBn3drtQTPf+JpwD5bAzbsWSLC
-	 j3S3MsNqUe8rZOl9gJ8F1lBTu7mp2gQloYPePPaahmHvNmNOhJ4EalXIJdnHKQ6TTCg==
+	t=1797358665;
+	b=busW2iEI9RfYowNbgsEeR34mXOm1fy2txFx8aZTMVaXe7WmeAGJdMeNG/llSQSRTZ27e
+	 ai9q2N+vncY7XwGu6Ucr+PEm2MrzCnDoETrzcYBB5ZVGUR22Ard7tB5Jwe2XPzGiclgeh
+	 R6EwkCD+BJrEw8oG5pr1tEkLjThwegZNb6RvDNr9Q25q3RgU3qXVTEOXhtLaonwxe54WI
+	 HS8IXzHLXEZLqV4QRYJRg5O225udu5TbIxIrYPxE5Cn8nhPfCegHot9fZAoGw6ixNP/wF
+	 D4p0HnNWfdVnXK/hvPEfX/k40FvnML6DU2tunhFx4ZZxR+U2UeC/8hs5B4UkPWj4uEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358665;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzHm7vIxAMs4=;
-	b=zic34sUW1fgTCr48w6I7xCOA2hm5sNB+XsABDWFDBYkyJ7VON8AqggYE7U4naXOruBxY
-	 Wtp4R6ZyxSumv1Eez3oTP1woaDhOOoKXysf0kO2jqEOJeX4gjbRRHkteLzN6vzbKnXWtD
-	 teaxKRMyEz/VREkNYqZI6pKjlViH1gd2dGoTc0E1kXfVhYsaJ7v8jyUygFEcF/LLRWD1o
-	 2JWjvgNWVRaZ1BCoRBznX2xn4YmDB3PXhmvqPrjvIH2QMUnQy/qWD5vq/cMRTSR+SuR2T
-	 bw9Pd/yIVeDHhnWMqu6PdlIzCJjdNWUNfOd3nlKnrrRN2KRQiToXFy1arU24qVrl9iA==
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=ip7LgcUz5fy/CgbUunY3HuvthThX+j98QQH1eFn/9bQ=;
+	b=slvA5uWTQ664Zy0p07tq30xrb2uTm/GweOa59HqovfrsrFHCbMelvRDI8QoEQ5yjpc6m
+	 kc7Yt+//HhR0AUQhqIFtF4QPBCR3eifbBq3POTRrsyIzNQWUb0PzumO65i8P4XDIA7qxr
+	 gavjJYHipDRoCQLQOJRycIHu3UDzJhPKGlp1SdB4qcEFASr0yL7iuO0eG3QeQ4voV6HpT
+	 u8byQu9/5vd7ZkxTey3pmAZx5Oow/Y9b45osWigy+7mtt90E/2Hnd8DugSJ3bAMK5mhup
+	 k35WjCE0X56PiAyCWPX2kzQW5upgoIVZuNEPlOw1PU9F+UdsHvJ1jZfPpVSvn7K5eRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D240F606A31D;
-	Tue, 15 Dec 2026 18:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D240F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=TGfSN1kx;
+	arc=none smtp.remote-ip=117.135.210.8
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E4C606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E4C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzH
-	m7vIxAMs4=; b=Z0NO6fpeRZHYLKbJqWRgnR5nq5Y2x5BH5rv4fRImZTXxU2f4nN
-	qJBLDoxnsgxb+cCipArcNzclztL5/I8re58OP7UKMBZC3a1MFPTPMccaIJVKStX9
-	jBDnXZqfXkJM5NEUYxHvkph8dUSvRV0bsVzWj9USB8jjzdaMRuN//TIGU=
-Received: from jbt.. (unknown [59.66.223.33])
-	by web2 (Coremail) with SMTP id yQQGZQDXAGUYgyFrjnu0AQ--.44898S2;
-	Wed, 16 Dec 2026 02:12:50 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=TGfSN1kx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ip
+	7LgcUz5fy/CgbUunY3HuvthThX+j98QQH1eFn/9bQ=; b=TGfSN1kxH9EuSooEdN
+	uhNx6ZIUw3tqbEW3Ag9I/YLxL1nraK2ef36bgLQ0IEVCEQAAxNEQe8xESfcilg6m
+	AwIVbF/0XdByEIuQ4uZB61XcaLzDP5V9rU6Pg0d4z8OvE/OK+4BBlLXL8K1iGFLN
+	Et8omp1oFuZrkLpX6+E+769yM=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3p1EahCFr+nMBEQ--.62268S2;
+	Wed, 16 Dec 2026 02:16:59 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: David Ahern <dsahern@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>,
-	netdev@vger.kernel.org,
-	Moritz Fischer <mdf@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] net: nixge: fix ring release UAF and TX buffer leak
-Date: Wed, 16 Dec 2026 02:12:38 +0800
-Message-ID: <20261215181238.3502693-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
+Cc: netdev@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: Re: [PATCH net] vrf: unshare skb head before pushing Ethernet header in vrf_finish_direct()
+Date: Wed, 16 Dec 2026 02:16:58 +0800
+Message-Id: <20261215181658.2232486-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212083208.1279467-1-pointerliu@126.com>
+References: <20261212083208.1279467-1-pointerliu@126.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,34 +68,26 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQDXAGUYgyFrjnu0AQ--.44898S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYX7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87
-	Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
-	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
-	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwAC
-	jI8F5VA0II8E6IAqYI8I648v4I1lc2xSY4AK67AK6ryl42xK82IYc2Ij64vIr41l4c8EcI
-	0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
-	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
-	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
-	6r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
-	CI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUrpnPUUUUU
-	=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgECDGshAaW7CwAAsT
+X-CM-TRANSID:_____wD3p1EahCFr+nMBEQ--.62268S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrXry8Kr15WF48ury7tF1UKFg_yoWxWFb_Zr
+	y8Zw47Cw45Xr1qgw4ayFWrtFWxKryFqrn09rW3XFyqvryrAws5uFWxAwn8Z3W8WayfKFnx
+	Wrn5Wa18Zrn8ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRKD737UUUUU==
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlxtK0WshhBs6EwAA3r
 
-Sorry for the noise, please ignore and drop this series.
+On Sat, 12 Dec 2026 16:32:08 +0800, Zizhen Liu wrote:
+> Currently, vrf_finish_direct() checks only skb_headroom(skb) >= ETH_HLEN
+> before calling skb_push(skb, ETH_HLEN) and writing the 14-byte Ethernet
+> header in place. If the skb was cloned prior to vrf_finish_direct() (for
+> example by a netfilter or BPF egress hook), writing into the headroom
+> corrupts the shared linear buffer of sibling clones, and valid packets
+> with less than ETH_HLEN headroom are silently omitted from VRF packet
+> captures.
 
-As the Sashiko review [1] pointed out, nixge_stop() does not wait for
-the AXI DMA engine to halt or reset before releasing buffers, so freeing
-in-flight TX skbs there is unsafe without fixing nixge_stop() first.
-Fixing the teardown and error paths properly involves several coupled
-issues in this driver and is not straightforward to do safely without
-NI XGE hardware for testing, so I am withdrawing this series.
+Please drop this patch. On re-review, the trigger described is not reachable.
 
-[1] https://sashiko.dev/#/patchset/20261214174123.3822696-1-jbt24%40mails.tsinghua.edu.cn
+Sorry for the noise,
+Zizhen Liu
 
 pw-bot: rejected
 
