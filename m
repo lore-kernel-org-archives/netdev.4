@@ -1,52 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352508;
-	b=mJNcUvT0KB8EEBbTKLvZ/ELkC8LX82mGIdzjjjhCncTyP4BViqvB+bWmDUZPuiGjMBG+
-	 nDzy0Rjl7KBs/lvaqv7WmwWsuQUa3pD0fDCUHbkcCaBYfmbAPIrlGg1SBPr2D3wpjxEfH
-	 Kh8I2RUz4arbbRurwlab75aq+D8Q8tK/tusV+5n9rf3ShdziSuS+69RFyI9GBzSCUy7Ke
-	 emVrB8wchPw1oYAHn3XtO9nhuiA6G1r8a5jRg5ULQ3gE7qR+MPNgszXCmvZd4ybQOpoRi
-	 p/AaFwOr7Q99mGfJKbYaZwmDJLZHtbbZnJ/csG1+D3zqX7Nie3NJm5LA/fsYJ2apdqg==
+	t=1797352557;
+	b=IobgGOV9w6dxD+OvYFnM9iATBdkX1ZFAI2bpGY6EADMIudm9A4IgLTetFjH3bXLT/m77
+	 8D0L+yX3P/qSzujRGlS1jmuUY/XnqkPVbQRG1X3z8/7HCHg7hT+lCANAM6YXqZm2jb63k
+	 cZBh/5ESA9GOW25CLBHBQ5IQjITMcMSWUSOEgYksbZFdeBqJLUq4/FxO/go2SITTDqWk5
+	 6zzxQlK/gqsTUIcrMHVh4LHsPU8y45FFAwOsDUJO78Qk4vt0VcLCwv1YA0GMt+gsQz5bH
+	 1ynthImQIPl5PR+QlHTxBE2xY4vD60VqfNUMn6WcVSfuCJRpMc9Dn2COvXXi945RoGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352508;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=D+q90Xjk/6L8Mh5LmFpu3g0ApFTMlbsP/ER1dq6dR50=;
-	b=P5IZSeEvbdNGj3QNluVPeIHKW8E9hhn3bpKnWxoXPwM1I9jyGhu+SLb8Vnw/AQWbxdfE
-	 a7NwfnnsLErf7cKPVjVHbdtx/1DBAzL7+qZzBw3kOIyBYk/xTJzURsyOg5yH43vwJ8lqj
-	 1AyAJPCSqyKRoZsY3CYdrq89/9l679i5m935zQNIrJn9G3VNBCI1hvoAf5zG53nYwLN+h
-	 iigRaqRU4hAzTJ+L1PwPKU+Ko0oXa3H3nJ03pfrFpIfgY6nXN29W9l+8+suCT9fyGyyo4
-	 suvMAndRUsfdGdpJTKxqdCzmyi+Q1tjBUpJKkeqMTUIAi3B3NuxlFCqUxmUPuE+5E8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352557;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Q+VMgQhFLyzHAObGIyC/QUuoCD6SLvhQ6MGpaiehvwM=;
+	b=Q4LNU+F13wVV8k9DTc2EMhhUew+TZ/aMLUMFz1LJo0UlMnymueUEJ2qBK/4aGIApB2yQ
+	 QU2/gvWua9FGGgo9HkGx2AEcKKUh0N8QuSL15qSSvdgnmZtQM/km5d9hKz33q7uLqUw/P
+	 NESq/jxfGh7K8LzzHFy8P+FoRkh9IqRiOx8H8/ScQiuMQ87xV+l1DacgdcqBd2RGnWZyt
+	 aJ8kNMsEMvO9kqnixeeatqPfDHyxH9DcdaqPR//ke21d7U8FYyWhuMHZDSsQuvJvWAEcx
+	 h56LUTeXRqE3HrULYbqebrwVRpQNwNP3p7dicHhkCEenbUQjDT4M9zjl6wWOx0aqGwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZjiB0tvZ;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=RqSvC7Ha;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B534C606A31D;
-	Tue, 15 Dec 2026 16:35:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B534C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687AF606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 687AF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZjiB0tvZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797352499; bh=tYeuqsPoULi3ST0TrWHorIdEfzqhdopgi+D664mCC4w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZjiB0tvZGeo7Pav8wHOpDshmfXpEWPCVitbQP5gQS4A9Wy2ZIqnWSRItfVc6bcUKX
-	 IJkK2gTRAKYLlsaBFEjPZPugMlFqa9R3GRXqe7ylbdVr6Uh64ufRnTttwv6BKyVh24
-	 d1VXiyKbRk7C+CAWOHfOGhcFLm2Y3oX47qIMPpGLlP/gWm0VfCHw/uUIyfnP7RdUWN
-	 WB7dhq4uUgAs/UNhGRxW/9MrmeEGEjaLXoHgJNc6aoBqjtOpskBA7GH8vr0XL0ZRKW
-	 xtRn3spSDQHrqmmxNTdJhGoJl3mLN+hjLvAA/jYeSdDINm3vbDtZ31Zqysf9mZ/7fQ
-	 +qADECbmne2hw==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 667A144C75EE;
-	Tue, 15 Dec 2026 17:34:57 +0100 (CET)
-Message-ID: <b45886b1-92dd-43ac-a81f-c9256af79863@corp.free.fr>
-Date: Tue, 15 Dec 2026 17:34:56 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=RqSvC7Ha
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a43c0b706so1377663eec.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:35:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ikotaslabs.com; s=google; t=1797352555; x=1797957355; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q+VMgQhFLyzHAObGIyC/QUuoCD6SLvhQ6MGpaiehvwM=;
+        b=RqSvC7HaFGLJb/VaD6KEsOTHx0htFaM3mdL5vp0/fiKrQo0EgIwUGOPNy5Yv/9GjLc
+         nNm/DpBCndleHJ5l/Zt2z6shmcMkLqE+IRKFxaNHVwqBJ6I1SgTktKu6WWwVZOjn8hGw
+         mQsT2BM1Szg+wvsIJGb+6yUdzdDAzW8M1MoP5Pb1SOthkC3ouo1dQVZYdyv7/ENccJDf
+         ATs7Ccx7w+hCs8uvWr+ZjoMe/pr/1Pm5e3tM5nfVgXspne6qND+5UuoFcY9/zyD1ec7P
+         pxn6CPiEAyuGFtOiyBIpHcgsFYVqYivIxGlPq5dDkzkTburtE92821pVIiJFA2OaJbfI
+         nDug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797352555; x=1797957355;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q+VMgQhFLyzHAObGIyC/QUuoCD6SLvhQ6MGpaiehvwM=;
+        b=v4/R9bzjF8iZOxcJprUC+9r5tG2Icd2q+J7sbtcAnDWV/NH+YhXAyBXJvch270vTnG
+         AEcoIW8zHIodXW9keNmv3OG0NdFMEjEUlCWzU725jUOzOR0R2q03sc5Pd7NfigM1yPJe
+         n+DudI59FiOBRPrgOce03AVacWqd3mHG280X6h09KhG4seOIbBoCIYFaK8bugYIkrz1N
+         7cSayJYbujgBMWmTLoQbN5IGA11ojMUGh2U+xGUDQwA9mTibSqgH/1YsLm8vN6dNDQLB
+         5X/fAb5CuS0oibFMYiDZD5WQ7nKFaBJVAn7Nd73zcojd0ltOwpFvgkFPZark4FQkbiJN
+         Mhcw==
+X-Forwarded-Encrypted: i=1; AL+hErGEldWnbMhThMTJQQ1k5BZxneykZmIJXAUU/iqwf71LAuE/VZ0rTYlSRnqqqw/sXDj5cVeejAQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFT79LePtGbJPUu1gbllbOFk+P7p6dByBh0DfcFUneDQ7lvGBt
+	ntPRy2DKSXsFnyc//MvJBHS+now1i0TRp/g5RhgbCXm2L3tuWQ4p4WXF2olrTS1U94upbSP1Z3h
+	kiMCFBPg9
+X-Gm-Gg: AZFdTZe+GWLJCCJ6tdrr9Ayb3dSx+2FhVdi+bZ+CkECo4BlOlELUEtOB7mf7B273Nt8
+	yqMjnYCvMu9xzoFbd5ETpk4L9CF4WUjxXHQybsCTbq0mmLkFo3X+DL0HItd+T7le0mUuyGgk5tj
+	Uv24ugBv+DbHambW97iVQBDkqD/tcD6bwFHD2OMyPlQrrr1Mj/3lm+0pX0cJtbenQDk1hnKvNdk
+	C0UkIiQiakAnK7mamnbBMUstMm/rjU637xuqliw93RpV4/DqN/SvowRfRm7gfdjBcLjGNkJSdja
+	j3PH8dUCI/2OpMuz0wzEnvafFRbt1d0htpLP9captienuarL2B6RO2pfPSTQ/Snl5c82opVXHpr
+	4XSmTekzIMOoRnjMjDA1Qc8OkypcMQbzt/uIBOiSCNF1wi79GjdcKevKO7cm359fMnpe2YXJwcE
+	55FLR2h3FdW+mYCsPh0m6z5TYnEK26v3voSGzxl228gM7GQhEp2O9TPq0MIfFrhhlGakDHz54EQ
+	KG0Q1/XSCT3q2nTIL803ZH3pQUtl3kRdGxpCj3BEw1lsB3MQzmQtjqBPciq4fKKJ97H45feLM5q
+	ORBZCJzWSYpqqerJ+7fvtHlnZQyJtCysTVsqZ4xRVhxRoPCv2trXSbgyQ/oHpBmrUUvfnyxAHyG
+	0VF1ADZz7djadNetM2ue9BwPHxDUAs9/ua71bprm29bWrfANkiex9iWCja4zpjxpnFuOM0IfNHU
+	tq2uX3CJ5p3CTrwr6eszOeAf7EOjVmWN30dSp8Vqo=
+X-Received: by 2002:a05:7300:a986:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-389fc804f60mr11074703eec.3.1797352555112;
+        Tue, 15 Dec 2026 08:35:55 -0800 (PST)
+Received: from gx81.tail3ecf1.ts.net ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm5441096eec.7.2026.12.15.08.35.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:35:54 -0800 (PST)
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+To: marcelo.leitner@gmail.com,
+	lucien.xin@gmail.com
+Cc: linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net v2] sctp: preserve active associations on send errors
+Date: Wed, 16 Dec 2026 01:35:47 +0900
+Message-ID: <20261215163547.1009512-1-ryosuke@ikotaslabs.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,61 +104,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261214180145.1290933-1-acassen@corp.free.fr>
- <20261214180145.1290933-2-acassen@corp.free.fr>
- <5b2842a6-1f40-406a-9c62-20678d1844df@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <5b2842a6-1f40-406a-9c62-20678d1844df@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Jianbo,
+An addressed send can create an implicit association. While
+sctp_wait_for_sndbuf() sleeps with the socket lock dropped, another
+sender on the socket can find it via the peer transport, send data
+and establish it. If the creating send times out, it still frees
+that association. Holding a reference does not prevent this.
 
-On 12/15/26 10:37, Jianbo Liu wrote:
-> This rejects a separate "action drop" after queue_mapping, but what if 
-> "drop" is the control action of skbedit itself?
-> 
->    tc filter add dev eth2 ingress protocol ip flower skip_sw \
->        ip_proto udp dst_port 2152 \
->        action skbedit queue_mapping 1 drop skip_sw
-> 
-> tcf_skbedit_offload_act_setup() only passes FLOW_ACTION_RX_QUEUE_MAPPING 
-> to the driver, so mlx5e sees the same action for "drop" and "pipe". Can 
-> we reject unsupported control actions there for RX queue mapping?
+The return value alone cannot tell whether the association has
+left CLOSED. Replace the -ESRCH exception in sctp_sendmsg() with
+explicit checks. Only free the new association if it still belongs
+to this socket, is alive and remains in CLOSED.
 
+Once ASSOCIATE has started the handshake, even a lone send that
+fails with -EFAULT can now leave the association alive.
 
-reproduced here too...
+Codex helped identify the race and test the fix. An unprivileged
+loopback test filled the send buffer on a one-to-many socket, then
+allowed just enough space for a second, smaller send to succeed.
+No kernel modifications or fault injection were needed to reproduce
+the race. The established association survived the first send's
+timeout in all six runs with the fix and none of six without it.
+The IPv4 and IPv6 SCTP VRF selftests passed on x86-64 with KASAN
+and lockdep enabled.
 
-will add a new small act_skbedit patch to refuse offload unless the ctrl 
-action is pipe or pass (ice, hns3 & octeontx2 get the same check).
+Fixes: 4f0087812648 ("sctp: apply rhashtable api to send/recv path")
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+---
+v2:
+  - Limit the change to sctp_sendmsg() as suggested by Xin Long.
+    Drop the extra association tracking and leave the error paths
+    in sctp_sendmsg_to_asoc() and sctp_wait_for_sndbuf() unchanged.
+  - Two sends waiting for buffer space while the association is
+    still CLOSED remain outside the scope of this fix.
 
+v1: https://lore.kernel.org/netdev/20261207195516.1108605-1-ryosuke@ikotaslabs.com/
 
+Codex applied Xin's proposed condition and ran the tests. Codex,
+Claude and Gemini assisted with the commit message.
 
-> Zero is a valid TIR number. If FW assigns it to a direct TIR, we fall 
-> through to the VLAN flow table and ignore the queue mapping.
-> 
-> Can we add MLX5_ATTR_FLAG_RX_QUEUE to attr->flags, set it in 
-> tc_act_parse_rx_queue() and check it here instead of testing rx_tirn?
+ net/sctp/socket.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-ack
-
-
--- Alexandre
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index e97eb78e2..57e66edad 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -2093,7 +2093,8 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
+ 	/* Send msg to the asoc */
+ 	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
+ 	if (new) {
+-		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
++		if (err < 0 && asoc->base.sk == sk && !asoc->base.dead &&
++		    sctp_state(asoc, CLOSED))
+ 			sctp_association_free(asoc);
+ 		sctp_association_put(asoc);
+ 	}
