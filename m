@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797356650;
-	b=bjIVypQNCYijDY9VBMyV7rSEqUeJiCzj4FWEK522cJJnN4vpC2evdEUJUgr70ksXbKLo
-	 ePA8V019Ar3/CjoXjHcE3GWkxe5STt8Zl799wG6EwDOhKFfUoXIA2Icj7XxV1n9ETRo5t
-	 Y6i84sAYDJVhG593sGTZ40axyZNp1HsT7Am5364W5wTXIiShWg2w7UYYg+4fPuUcpIm5S
-	 YDC4g1QD95I/XhWYXXxHNU6SmRxGZYtTPL5gHygH+7dYK42qkVQwVzLKhvT2rHSY/+7b1
-	 3LFHftLhVzmret8duIzC98JMjnpZ1AT7yhZI8LaVN5AvGydp+pL2wPUxOwK+qek1/AA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356650;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lEKXK8qYgRwVw+g9UbwdsA66HU7eEhzysV+s/SMG65k=;
-	b=EtBW4THFdrzf4GYcofLXH2/PCfzqIwOtAmt8vzncKfbX+nTDc5t8i2axWC/BNW+GHuU5
-	 URHxmLqan4Fj8EW9EHxc0MUmkg1SdJ37A2SXt0MIbkT3DlV0KiyRrc5Jb2KyaBYMAx6bF
-	 kOTGvwHdttw7i4V50v7MvaTlgK7n+Oq0QiyGdbBhP+GbVflYw8i0hn3pUUuwxsPpWBBYL
-	 4UxZpywu0HgnOnkbXL3VITKKQdoQ9m2EWVqqfvXktCZ9sGc8gILyT2ydC1ox+43g7FLhu
-	 3umkszpR0bTuF2KZln40Nj/vDNI1M0B77wGf8UVxeAuPEKANxqogfavwnIbEST0dcxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=C+F34wud;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.204.218.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797356764;
+	b=K0dhbeLWyZLnJWbSeUw1ywD+PQvCs/m9bTid91gCWIUjtiu+bVQ9RzdyQeixGXCsawld
+	 9ySUaVerIbzoEB7LNecO7FajtttLFzGYHKr30CRPiIYhq7GpL5YbuAfc6h4TfaT7d+Uy9
+	 d8xKJ5uFuRfpKHAxqrsZKCaRpGnasyuGM3gy3iBmu8OcjsQzpAEXGVBN4V4l2CFMWzb8f
+	 D0SSikH6mDi84QM31Y3lPd6W+3WZW4w3EokeG1thvzt183i+z/CStgK5z/zTPLzdEYu30
+	 mkEIg9xk+1U0VcZz3AKXwN1Gz9B8wgxBDTPs019LTUf8K9MaqHv+zAY+vBtUaFuUvSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356764;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:
+	 Subject:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=oQWnEuzTh8HxXVUKxQMcLb9082l1qyLiMuNiY14pvAo=;
+	b=TGqfbe971EpT2PtGj28W+suD50+JduL8SisOh228C9fc4dP3Z7wl8Z4Q2wqTCdjGoMqt
+	 XDxmin06Bw95pahz55FIawFjYdSLLJHPkxUj5Ql7SnW6VOwgOiZzjRDpQeI0YuiS8T8W9
+	 ltM0f9ocCqeC6nzW9IWk/M48YksHQCZnz2OAoVvX5vb0N4sFFtnrZZywe6pLTG523aYQs
+	 6ED+7r1hINjnNy+MLSZ9UViLuMDv4YzXyRYe8SUyp6al/BuyxVVreAyAUTudubNB//ger
+	 kThKQpnV/rNNqSkJpp2bvPJYQlacYff4xjvg9zHxx7eDAM0bpgPIbyhyECVftzwFSLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ziggi.pl;
+	spf=pass smtp.mailfrom=ziggi.pl;
+	dkim=fail reason="signature verification failed" header.d=ziggi.pl header.i=@ziggi.pl header.a=rsa-sha256 header.s=x header.b=Em87XobG;
+	arc=none smtp.remote-ip=185.204.218.169
+Received: from s152b.cyber-folks.pl (s152b.cyber-folks.pl [185.204.218.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C60606A684;
-	Tue, 15 Dec 2026 17:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C60606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349DA606A322
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 349DA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ziggi.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziggi.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=C+F34wud
-ARC-Seal: i=1; a=rsa-sha256; t=1797356611; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=WVBgm/83mPL9V8BmKlIEDTWWpgIVAQRfQW6zRoRu9z3OoVuzI2/hB5sP3sLTJcgBERUNNr5t2ZXAx7D/papMcearUKPpyzHAxQP6aL3HlKW5f+a4pxK1FFIlFGJKypgk/6hlH5NuKRfYPetQCaHm1adipSzXIzw3Y+UY8/cwwx8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797356611; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=lEKXK8qYgRwVw+g9UbwdsA66HU7eEhzysV+s/SMG65k=; 
-	b=ZxM3s8wFvGsiMHxXofz/y9tECJNOUSAjzGm83kKG9XSSCQSnK6CSqt6VlvZkFKlnNBWNaWa4hvevDL7g99DcUFE3leTrOydEaHCEB80JmSyIsJbwzdztuJ6kchAmDgEZ7rwTdODhRnDG9xicWEdGUiI4YJbhyYFGqBDKnnC2RaE=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=C+F34wudXoF3a/aEPNnARXaZIlBANDyck0hT59JsAttrNLVYHLgGedQSiX8mg49ITanB/Z8iw6WYgVqozr5eGPvBqb9UmWZpB6tpXF0T3yNsWQHl3CHRJBr2CEduOIj1Xo12uUy7i36+d2254YOj/+d18jIMAtvlBBruzwd809g=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=lEKXK8qYgRwVw+g9UbwdsA66HU7eEhzysV+s/SMG65k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 179735660913333.94284642224193;
-	Tue, 15 Dec 2026 18:43:29 +0100 (CET)
-Date: Tue, 15 Dec 2026 19:43:27 +0200
-From: Igor Velkov <iav@iav.lv>
-To: netdev-bot+sashiko@kernel.org
-Cc: iav@iav.lv, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shenwei.wang@nxp.com, f.fainelli@gmail.com, kmehltretter@gmail.com, xiaoning.wang@nxp.com, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt enable on resume
-Message-ID: <20261215-194226-re-c732d033@iav.lv>
-In-Reply-To: <179734835269.3136.6403872952382996258@kernel.org>
-References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv> <179734835269.3136.6403872952382996258@kernel.org>
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=ziggi.pl header.i=@ziggi.pl header.a=rsa-sha256 header.s=x header.b=Em87XobG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=ziggi.pl;
+	s=x; h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:To:From:Date
+	:MIME-Version:Sender:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=oQWnEuzTh8HxXVUKxQMcLb9082l1qyLiMuNiY14pvAo=; b=Em87XobGzIvHqS0Kfg9113vMMw
+	F9V15jG7knRfJBLhjjBAIR/ui9yQdzOTr2uWnowma2S7QVFUT4QaNqOI7esZma5qq6Cjt0QsrEZpj
+	GP1UEaojzNHW7Q9XKdXb4WTECQOGdjTLx2Xr8110wQleTcOzxCTLFqjorWdCkRrFUd4TISozxWGdZ
+	gHaUQkb84X+jKUiQeABltR+VqbMCx4bsqIWQdr2jxHgOXQEIYsRiGloRqEEvQuj/EooS2HDvn1uMv
+	OLB6zZhmeSpZMqMHTKaytHGevAQ/NfCp1qo378mp/GO/06XeGrGNBNlCGNwJiR1Nr58ee4eqdOSpt
+	aTSgUrug==;
+Received: from [193.218.153.3] (helo=localhost)
+	by s152.cyber-folks.pl with esmtpa (Exim 4.100.3)
+	(envelope-from <z.szczesny@ziggi.pl>)
+	id 1xdWbB-00000000IYo-2Pj1
+	for netdev@vger.kernel.org;
+	Tue, 15 Dec 2026 18:46:01 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,21 +60,236 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 18:46:01 +0100
+From: z.szczesny@ziggi.pl
+To: netdev@vger.kernel.org
+Subject: [RFC] net: centralized network port allocation and ownership
+ management
+Message-ID: <3a984d65fa64265a7122d3f0bc683fd8@ziggi.pl>
+X-Sender: z.szczesny@ziggi.pl
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
 Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: z.szczesny@ziggi.pl
 
-On Tue, Dec 15, 2026 at 15:25 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Does RTL8211F-VD still lose INER the same way?
+Hello,
 
-Likely yes. I have no RTL8211F-VD board to test it on; the note after
---- offers the same write for VD to Karl and Clark.
+I would like to propose an architectural extension to the Linux 
+networking subsystem: a centralized Network Port Manager (NPM).
 
-> Does this patch fix the regression from that commit, or only one register
-> in one PHY driver?
+The motivation is a relatively simple observation: Linux already manages 
+network port allocation internally, but it does not provide a unified 
+mechanism for managing port ownership, application-level allocation 
+policies, and authorization.
 
-One register in one driver, on purpose. Re-running phy_init_hw() after
-the MAC resets the PHY would change resume for every PHY behind stmmac,
-and I can test that on one board only. The Fixes: tag names the commit
-after which this PHY stops getting INER back.
+Applications can independently request specific ports or rely on 
+automatic ephemeral port allocation. The kernel prevents allocation 
+conflicts, but administrators have no single authoritative interface for 
+managing these allocations, identifying their owners, and controlling 
+which applications are allowed to use them.
 
-Igor
+I believe this could be addressed by extending the existing kernel 
+allocation infrastructure rather than introducing a separate networking 
+stack.
+
+1) ‎Proposed functionality
+
+The proposed Network Port Manager would provide:
+
+A centralized registry of local network port allocations.
+Identification of the process and application requesting each 
+allocation.
+Authorization of explicit port allocation requests.
+Automatic allocation of available ports when an application requests an 
+arbitrary port.
+Registration of dynamically allocated ephemeral source ports.
+Application-specific port reservations.
+Prevention of unauthorized direct port allocation.
+A unified administrative interface for inspecting and managing 
+allocations.
+The fundamental requirement is that applications should not 
+independently acquire local network ports without going through a common 
+allocation and authorization mechanism.
+
+2) Allocation model
+
+The manager should support three allocation scenarios.
+
+A. Explicit allocation
+An application requests a specific port, for example TCP/8080.
+The manager checks availability and authorization, reserves the port 
+atomically, records the allocation and allows the application to 
+proceed.
+
+B. Dynamic allocation
+An application requests any available port.
+The manager selects an available port from the configured allocation 
+range, reserves it and returns the resulting socket to the application 
+through the existing socket API.
+
+C. Implicit allocation
+An application establishes an outgoing connection without explicitly 
+binding a local port.
+The kernel automatically selects an ephemeral source port. This 
+operation should also be integrated into the centralized allocation and 
+registration mechanism.
+
+The same principle should apply to UDP sockets acquiring local ports 
+implicitly.
+
+3) Ownership and registration
+
+Each allocation should be associated with structured ownership 
+information, including:
+
+Network namespace.
+Transport protocol.
+Address family.
+Local IP address.
+Local port.
+Process identity.
+User identity.
+Application or cgroup identity.
+Allocation type (explicit, dynamic or implicit).
+Allocation timestamp.
+Current status.
+Optional administrative description.
+
+The registry should distinguish persistent reservations from actual 
+socket allocations.
+It should also support multiple authorized owners where existing socket 
+sharing mechanisms permit this.
+
+4) Kernel enforcement
+
+This is the most important part of the proposal.
+A userspace monitoring utility would not be sufficient.
+The kernel must provide an enforcement mechanism ensuring that 
+applications cannot bypass the manager by directly invoking existing 
+socket allocation operations.
+This should cover:
+
+bind() with an explicitly specified port.
+bind() with port zero.
+Automatic source-port allocation during connect().
+Implicit UDP port allocation.
+IPv4 and IPv6.
+TCP and UDP.
+
+The existing socket API should remain available to applications. 
+Ideally, existing applications would require no modifications.
+
+The kernel should remain the authoritative source of allocation state 
+and perform allocation, conflict detection and reservation atomically.
+
+5) Proposed architecture
+
+A possible implementation would consist of two cooperating components.
+Kernel component:
+
+Integration with existing port allocation algorithms.
+Allocation and ownership registry.
+Authorization and policy enforcement.
+Atomic reservation and release.
+Event reporting.
+Userspace management daemon:
+Persistent allocation policies.
+Application-specific reservations.
+Administrative configuration.
+Monitoring and reporting.
+Ownership metadata.
+
+The daemon should communicate with the kernel through an appropriate 
+Netlink interface or an extension of an existing interface.
+
+Importantly, normal allocation operations should not require synchronous 
+communication with userspace. The kernel should enforce previously 
+registered policies directly.
+
+If the daemon terminates, existing allocations should remain valid and 
+the kernel should retain the last registered policy state.
+
+6) Relationship to existing Linux mechanisms
+
+I am aware that Linux already provides several relevant mechanisms:
+bind() and automatic ephemeral port allocation.
+ip_local_port_range and ip_local_reserved_ports.
+sock_diag and inet_diag.
+cgroup BPF socket address hooks.
+LSM security hooks.
+systemd socket activation.
+
+These mechanisms provide important parts of the required functionality.
+However, they do not provide a unified allocation authority combining 
+mandatory authorization, application ownership registration, dynamic 
+allocation and administrative management.
+
+The proposal is not intended to replace existing port allocation 
+algorithms, but to extend them with this missing management layer.
+
+7) Allocation scope and compatibility
+
+The implementation should account for the fact that port uniqueness is 
+determined by more than the numerical port value.
+Relevant dimensions include:
+Network namespaces.
+TCP versus UDP.
+IPv4 versus IPv6.
+Local addresses.
+Existing socket sharing semantics.
+SO_REUSEADDR and SO_REUSEPORT.
+Device and routing-domain bindings where applicable.
+
+The mechanism should also distinguish listening sockets from outgoing 
+connections and their automatically allocated local source ports.
+
+A gradual implementation would be preferable, initially providing 
+ownership registration and policy-based authorization, followed by 
+complete enforcement of all relevant allocation paths.
+
+8) Questions for discussion
+
+I would particularly appreciate feedback on the following points:
+Would it be reasonable to extend the existing Linux port allocation 
+infrastructure with a centralized ownership and authorization layer?
+
+Which existing kernel structures and allocation paths would be the most 
+appropriate integration points?
+Could the existing allocation algorithms be extended to register 
+ownership information atomically, without introducing significant 
+performance overhead?
+
+Would a kernel-maintained registry combined with a privileged userspace 
+policy daemon be an appropriate architecture?
+What would be the most effective way to enforce mandatory authorization 
+across both explicit and implicit port allocation paths?
+
+Could this functionality be introduced incrementally while preserving 
+the existing socket API and compatibility with legacy applications?
+
+9) Expected benefits
+
+Such a mechanism would provide:
+
+A single authoritative view of local network port allocations.
+Reliable identification of the applications using individual ports.
+Prevention of unauthorized port occupation.
+Consistent allocation of both explicitly requested and dynamically 
+selected ports.
+Application-specific reservations and policies.
+Simplified system administration and network diagnostics.
+Better security auditing and resource accountability.
+
+The central idea is to treat local network ports as explicitly managed 
+system resources rather than allowing applications to acquire them 
+independently of a unified management policy.
+
+I am submitting this as an initial architectural RFC, not as a patch. I 
+would welcome criticism of the concept, suggestions for an appropriate 
+kernel integration strategy, and an assessment of whether this 
+functionality would be a useful addition to Linux.
+
+Thank you for your time.
+Best regards
+Zbigniew P. Szczesny
+z.szczesny@ziggi.pl
