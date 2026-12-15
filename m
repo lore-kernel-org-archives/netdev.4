@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295207;
-	b=IWX4Dz+88FKOp/KXZ9ROJJsNKDAzY9x1wSjw2c6JIzl7fXkm5D1vdC+tWfu9yGo/mhXa
-	 GD23/5MvN3MbF5jj+Na4SCdLkYTk7TgcJPEZKzUSvNRhpQCQJsFVVIBxFdNlzgAJPshVI
-	 ZqnSUUn+eP8SjRNX80+SrAq7FiOfcFX7KsNpDRxKbJESBmYQZ3UHiVhrC4R6lGBJS2C/K
-	 icWMSvF8WmxW+ItdfzIqepb7JH0DTRlISm62lt//OQWkgQS76Le1dVLIhpumBsnWzx8ZI
-	 MApXPZ71MVJemWUfxnETmfXbhVWpBmrPjHQ244vUnX2UzlIJn6Csaa8q/e/c/vVkZbA==
+	t=1797295213;
+	b=NLkJyf5td7LwICjTeK9XGvRTF5JBp8clpSqI6SwvqMY5DP+xv14vf72YXNCOiHFTGNec
+	 luIPYQKwHpkYoy91FBioKmus4JyMJtaEKGAbtIkggEhYtYiwN2yHpJ5IAQGATSphQcpf/
+	 fQ3x3wJqsHecI0+1RWmnbYsWWQcpiL2mGbgUuJHB7o2Txq6xy5lKdcdFupL8jwJdX7akR
+	 xk3dKvlyYY7dgFVAws4c0l+5zisMXE7gGSoorLL9xazBdk4zXjjygmefh2MCkiQlf7sLd
+	 XN2/87w73vionibiel9XupUR8nuLKGnyblibP0kypvZdeUZG+8NNAQz5QZQjLUT3Ldw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295213;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=iSV3tc8lWQzh+rPEG2tL+torv2+Iqe9oeLrPl6ZBshs=;
-	b=JqJ4jt6aWoXHeEnVIcIoSc2zTan3B5r9g+1l9W/ZxuoHqG+OfsiXMuz5Tp87rwAZWlqA
-	 8F/VnnhkLxlrk44p6j3J3yAk+6z3HC/QldZROi8ejNQ6MkGg5uO29/DvwowDuejUy1iZL
-	 rN3rA4Lk8TBmrAsqWVoHNhnSG7xm6v+RDblSghUGFO4c2CB+qeejUvGV7U0sQXYku7DAx
-	 wdpmaHMpnAHTSr26PNvHlwdeNYTIuiVdhDvfjxUss3sMYSzERNyvInvRWKJaKkAQqqwJQ
-	 r9cdlxtdlEXpTmpIVJjIc5QAQpxLGcqMth127SZR3ohKcXwWoHP08UoKdaom2dHbptg==
+	bh=Cwbo1eRFkRQ6X1yYRq0reuu1x79sC95QOXcnlUpAOKs=;
+	b=Z6EbAOt4J9jNMiZyjk1KdY3xbB51VmT35i/k/cxn/KoM4bM5B50BF/iymMODlAIbVhMD
+	 RhuwUnhjsOXiZAzGyjHYQB9HKI/PYSIuIfdsb+zkr/ET+A9D4DcdjaSe9xZC76FKMlJuH
+	 K9uA4F0Bg1JJx3lQIjICqIyiJCawdw6ApKky5mIjB2OP/F4XNBAFFOjr6je7Rv0Yz/S55
+	 hpgIN4P/L5/urLrOUkoDqgSOQes0WZOzBHc1LTTgHXiHt7aBBhVcXrS8P3XG8rgiwJ5bH
+	 F5T12DPXVjeV3XEalifpH2fOA/KO7bOsMUy/9jLDo0mBaKmRTfN1pi+rmtWjE2QtIBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuoTbLf8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR8D5xjF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC971606A337;
-	Tue, 15 Dec 2026 00:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93751606A329;
+	Tue, 15 Dec 2026 00:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuoTbLf8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E951F01564;
-	Tue, 15 Dec 2026 00:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR8D5xjF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2658B1F00936;
+	Tue, 15 Dec 2026 00:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295207;
-	bh=iSV3tc8lWQzh+rPEG2tL+torv2+Iqe9oeLrPl6ZBshs=;
+	s=k20260515; t=1797295213;
+	bh=Cwbo1eRFkRQ6X1yYRq0reuu1x79sC95QOXcnlUpAOKs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HuoTbLf8v5HFstmKUSNRVYmfpfOBv5fOh0GZrtwsh40PSlQ1F10n9iXOi7y4N0rVL
-	 XSvw9c4VsmDmh1LHgHIq/zMxniB15KfM4Ov3FUra8ZOHRRK/JtLAy+N+ie/GsLqHYm
-	 8qMNAFbJG+BuFgHWcXyM0B+AQCcz4zGg0IqO2wJ1WpRuuV4dffR/5e6nmVBn4f7oYQ
-	 eqhTfiuNK8eXgSk4Fg2mcAVdEsfm0K5aRka3Ma9CfaPl8EtKj8MGpUfTyo/PSJO6pL
-	 ifGVhRndqZwbD+YvVFdnmxLyZ9eXzwwx/ktHGG1g40XvJheelvvz+rvpIk5lyKOKxs
-	 LniByBR6zC98A==
+	b=IR8D5xjFLiCBTXU1LkDP3OqyOpf6xyERkPQgztUc/+LP4ieAKPtWALLxYFKhZjbVZ
+	 43MHtWTA12TaiFtZDhGLq9+YL06CpF9td8G9/+sakBN4qmviK8l9dGDwTSZeBd1wdP
+	 hF2BeaAsoIrpMqI3/YpCGmSDCqxmOGqdfvTv0qbz965JvmwmI6gzuePCI98lZiwv8r
+	 9mJgOt4wO0H4T3o8VMr/YPRgF1CJY8gUw+ARzQWTbTmVBpd7NgJqctm4/kP+zrweYy
+	 4zuVYeTRxRTBi0gCL3WH8HYYd4kRGkDnuDvRQJidXW1s6OQxTJZrFw76MDIZwMPMuI
+	 W2HTe6OTDtErQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599FB3805DAD;
-	Tue, 15 Dec 2026 00:40:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA403805DAD;
+	Tue, 15 Dec 2026 00:40:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/sched: fix rate estimator use-after-free when
- clearing NOLOCK
+Subject: Re: [PATCH net v2 0/3] tcp: fix zerocopy leftover copy and mid-frag
+ recv_skip_hint
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179729520590.3760603.12359613187910213571.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 00:40:05 +0000
-References: <20261208171230.2285426-2-bestswngs@gmail.com>
-In-Reply-To: <20261208171230.2285426-2-bestswngs@gmail.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- cenzhang@linux.microsoft.com, xmei5@asu.edu, stable@vger.kernel.org
+ <179729521164.3760603.2163211152268661453.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 00:40:11 +0000
+References: <20261207215739.3458898-1-tavip@google.com>
+In-Reply-To: <20261207215739.3458898-1-tavip@google.com>
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, ncardwell@google.com,
+ kuniyu@google.com, horms@kernel.org, arjunroy@google.com, soheil@google.com,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  8 Dec 2026 09:12:31 -0800 you wrote:
-> qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
-> When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
-> attached under a locked classful parent, gen_new_estimator() saves
-> sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
-> qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
+On Mon,  7 Dec 2026 21:57:36 +0000 you wrote:
+> When TCP receive zerocopy is used with copybuf enabled on skbs larger
+> than the caller's mapping buffer (such as GRO, coalesced, or BIG TCP
+> skbs), two bugs in tcp_zerocopy_receive() cause sustained fallback from
+> zerocopy to copying:
 > 
-> Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
-> namespace:
+> 1. After the mapping loop fills zc->length while >= PAGE_SIZE bytes
+>    remain in the current skb, tcp_zc_handle_leftover() still runs using
+>    zc->recv_skip_hint (the remaining skb length) and copies copybuf_len
+>    bytes out of the next mappable page, misaligning copied_seq mid-frag.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net/sched: fix rate estimator use-after-free when clearing NOLOCK
-    https://git.kernel.org/netdev/net/c/870e839194ae
+  - [net,v2,1/3] tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
+    https://git.kernel.org/netdev/net-next/c/0c4c1066d3ed
+  - [net,v2,2/3] tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
+    https://git.kernel.org/netdev/net-next/c/7540dae3756d
+  - [net,v2,3/3] selftests: net: add TCP_ZEROCOPY_RECEIVE leftover and hint tests
+    https://git.kernel.org/netdev/net-next/c/475d23f4ca96
 
 You are awesome, thank you!
 -- 
