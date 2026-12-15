@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328106;
-	b=xpfcyNCIyqXiG2Xnc3ReHaCyfjvLPNRUaS5lJqOH0DxxaQvhV7kUSq3bkBeDWY/GM3bE
-	 xjba0z04FlN0LM7H2AQHoxZHYuYaMqVYnzTOAkxxc127fxOhjISJfKJQvDrBDaSQYl9o5
-	 sgY4XBCHbFZX7Knvq3PtB7/S8GXgpeDYUTvsF1q9O+DXzaKkWpg63DBdcmZZZG/lW25ZL
-	 c4CP5ZfEhVroQSeSapTwI7R55IdO/LCLe/3spcGheKvvlYJek9MzcKspMAqToFX4N6JLh
-	 KDVjpXLKCaEjGp7TTJq57cPRY9jOzX6sM8th3/lL36E+1WEQjyL6MGzj1lucW2aYO3A==
+	t=1797328108;
+	b=sQOTFSF9mXoUPHUVzbMbknF2oZMVJrqTwtpUSxm2H655uH3vXRdUdgTmyunS0vdxb30D
+	 fuGgIHampKLDbDihmrCYkbr8YwjSViHaoYm/vrvbeEESZQHf2IzILhfmJViXq/xe4beeR
+	 piaE/2k+GeXhy38ooFMKRqLDXckaTdoojqi4aIFR/KARuNOpGQki/VLh43DbbaT4h76kG
+	 jaWGMzXyc3T6hScOA7i+QRjpHS0FRogiilCzIxWr7xTgwcKufOgN4KdSxMA5jyF9YVBwL
+	 FVw/RpOLO58HuUJIES1AmKDIQLNJ2izLo+34HA/9J6qoifDJQjFH0P1HiT8870G73GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328108;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6F02VZCGdgLokRW8RSaibgPrb/xM17rpNNDdRgiDt70=;
-	b=yYA6t5oO27IqPaq2kLB3dr2xRsumlxVOD51PrPGsYf3BNzKtOEVHBdsfPXLtvB3QMLml
-	 rvNnBsQb3GigZsxbRZ25oH0Etad1BwMXLrkmmqaNibW1+pGs/GLQCifnPkLFPG4V6oo1C
-	 X6oAhT8jyEDrsUcvJ8T38gB2JzCchjbWtRI7s5xfzI5aT8HH/8bBhe2zflZP069Oa/H42
-	 fC4fWFPpp8a07O2uKB4EoktK3lTLBCot4pNlupa/5Lv2i81UZXmGT0YXzwG+7d09+2Ezi
-	 kPqKZirW8VqHjkNvi71Wh8Yi3obN9rG0A5MTQJewcylHRJU9jb+x2IDDr9s+0LiAKvA==
+	bh=lg4/E9gY8ep+7wG7zA/oI3yl84lSOnZNVLHsVWlmujE=;
+	b=Y8SISI9u+QXWkbn+ZTzQeTUvD0dREqQooZkEbKnJxilxA6jY5TZbiBnQwaMOvpUl4MDc
+	 tR9dQkiBbOkVDiHHcyGmgLFL3G602+BARoXI16BNiz1L+DmbrAkjw7wnvVG0mEjLnPFkB
+	 GZmcikfg4H0mLXka1IgPnI0zqziT5i5BPe5F3fi5ThMaQR44LH5K49XWY6eYYOtJF/NVU
+	 etzNrsBNmEqFJM+mRN7MuYyIPQDwj5HgLd67UIS9jrASpSaNcR8kpARNX4cAkOjkL3XoL
+	 FQPWUyZTfa60Fw+6rYg66XXezBDtyoNnsGZu7PjCegVywT4a7ujNX0Sr0xxksbWoITQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed+TT8qv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV4Na30p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE72606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E96606A339;
+	Tue, 15 Dec 2026 09:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed+TT8qv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B641F01564;
-	Tue, 15 Dec 2026 09:48:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV4Na30p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D20AB1F01566;
+	Tue, 15 Dec 2026 09:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797328105;
-	bh=6F02VZCGdgLokRW8RSaibgPrb/xM17rpNNDdRgiDt70=;
+	s=k20260515; t=1797328107;
+	bh=lg4/E9gY8ep+7wG7zA/oI3yl84lSOnZNVLHsVWlmujE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ed+TT8qvPXpS+5/hPAWrNKFT529vEnGiXx2Mtx6rT8RPFj0bbWgUcxiyq3pK5kyGY
-	 f0dQgAG008StFLUNALyZpPNp35MWEf4046InyK0HOqaH1V6eyCgyoPk2xLNjclbs7i
-	 ehhWIB/+9LUVodTdpQHLJiauC6AxyXgHyb+zYEP+ju3MIS++6fB1plJoC+Cq1jfyBW
-	 EgUV6KVY/PZb9YtekQiiWKxUsT1myb4xDpXQE40KLP+sCBQqreo2kzAC+NiZoIGjPk
-	 tsNRsTYXUUVOG3lMVJM9uArawZXBmYsFGqobSdibrSMxs4bHbGN8QnWYYhKv24BQ+X
-	 Fz6i0Hb1woL6g==
+	b=LV4Na30pWjTWhvj9FU8Q6FbXqCHSyWZ7QD9EY0Y06oJw8ZyeRE5BRcUrNHo1n/DC7
+	 +b2Ip8TLcO67IL8EFVQTFGO8iB4pF524nww5dGtnQ1XO50ddKigaNKTDvwdk3VUYdj
+	 0HKN310rWMJHcaLjUwkE7WcFMKvRiWXEIYVp9kUPHpFvIJJftPeAFUc99Id0D2B2cg
+	 NDGvvbWqAbV/m8IHUnL4GVgTF+5M5t4h+KVTVllMirPqV4GyawCNaysEaz4ITkLyPw
+	 JdHd550A0VVliaWN/ZWViC6sS1ptoo3L/wYrLaDr5sKt1vze1Xnt3GBCjaK6Ds7psE
+	 vn5Y4s9dpgr1w==
 Subject:
- Re: [PATCH net-next] ip6_tunnel: validate encap before updating tunnel state
+ Re: [PATCH net] igb: initialize PTP before publishing the clock device
 From: netdev-bot+sashiko@kernel.org
-To: yuehaibing@huawei.com
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, tom@herbertland.com, netdev@vger.kernel.org
-Date: Tue, 15 Dec 2026 09:48:24 +0000
-Message-ID: <179732810481.3136.17945044526939479159@kernel.org>
-In-Reply-To: <20261211092354.657467-1-yuehaibing@huawei.com>
-References: <20261211092354.657467-1-yuehaibing@huawei.com>
+To: yuanfuxie@stu.pku.edu.cn
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ andrew+netdev@lunn.ch, richardcochran@gmail.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 09:48:26 +0000
+Message-ID: <179732810639.3136.4803964593818924933@kernel.org>
+In-Reply-To: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,173 +77,170 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch fixes only one way a changelink can fail after
-  changing the tunnel: an ip6_encap_hlen() error.
-- [Medium] ip6_tnl_encap_setup() (net/ipv6/ip6_tunnel.c:1846) still runs
-  a plain memset(&t->encap, 0, sizeof(t->encap)) on the live tunnel.
+- [High] Use-after-free / page fault from ptp_overflow_work that is never
+  cancelled when CONFIG_PTP_1588_CLOCK=n.
+- [Medium] When no PHC is registered (ptp_clock_register() failed or
+  returned NULL), ptp_tx_work can now be scheduled but is never…
+- [Low] The 'added PHC on %s' message now logs the PCI device name
+  instead of the interface name.
 
 --
 
-ip6_tunnel: validate encap before updating tunnel state
+igb: initialize PTP before publishing the clock device
 
-This patch changes ip6_tnl_encap_setup() so ip6_encap_hlen() runs before
-the live tunnel's encap state is touched. This should stop a failed
-changelink from leaving encapsulation cleared. The stores are now done
-with WRITE_ONCE(), and the commit message says this matches IPv4's
-ip_tunnel_encap_setup().
+This commit moves igb_ptp_init() ahead of register_netdev() in igb_probe().
+Inside igb_ptp_init(), the lock, work items, timestamp config and
+igb_ptp_reset() now run before ptp_clock_register(). This closes a window
+where /dev/ptpN callbacks could see uninitialized state. The overflow work
+is now cancelled if registration fails, and igb_ptp_stop() is added to the
+err_register unwind path.
 
-> diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-> index d743904425f81..bbb21ab0e9fb9 100644
-> --- a/net/ipv6/ip6_tunnel.c
-> +++ b/net/ipv6/ip6_tunnel.c
-> @@ -1839,19 +1839,17 @@ int ip6_tnl_encap_setup(struct ip6_tnl *t,
->  {
->  	int hlen;
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 131df3e09ba14..4302aeb38380f 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -3535,6 +3535,9 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  	 */
+>  	igb_get_hw_control(adapter);
 >  
-> -	memset(&t->encap, 0, sizeof(t->encap));
-> -
->  	hlen = ip6_encap_hlen(ipencap);
->  	if (hlen < 0)
->  		return hlen;
+> +	/* do hw tstamp init after resetting */
+> +	igb_ptp_init(adapter);
+> +
+>  	strcpy(netdev->name, "eth%d");
+>  	err = register_netdev(netdev);
+
+[Severity: Low]
+This isn't a bug, but igb_ptp_init() now runs before the "eth%d" template
+is copied and before register_netdev() assigns the interface name. At this
+point netdev->name still holds the value set earlier in igb_probe():
+
+	strscpy(netdev->name, pci_name(pdev), sizeof(netdev->name));
+
+So the message in igb_ptp_init():
+
+	dev_info(&adapter->pdev->dev, "added PHC on %s\n",
+		 adapter->netdev->name);
+
+will print something like "added PHC on 0000:01:00.0" instead of
+"added PHC on eth0". On the new err_register path, the "removed PHC on %s"
+message in igb_ptp_stop() also prints the name of a netdev that was never
+registered.
+
+Could this message be printed after register_netdev(), or log the PHC
+index instead?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
+> index 638d8242b66bb..85b0df5b71d67 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_ptp.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
+> @@ -1378,27 +1378,29 @@ void igb_ptp_init(struct igb_adapter *adapter)
+>  		return;
+>  	}
 >  
-> -	t->encap.type = ipencap->type;
-> -	t->encap.sport = ipencap->sport;
-> -	t->encap.dport = ipencap->dport;
-> -	t->encap.flags = ipencap->flags;
-> -
-> -	t->encap_hlen = hlen;
-> -	t->hlen = t->encap_hlen + t->tun_hlen;
-> +	memset(&t->encap, 0, sizeof(t->encap));
-        ^^^^
-
-[Severity: Medium]
-Should this memset() be dropped instead of moved?
-
-It is a plain store to the live t->encap. During every successful
-changelink or newlink that carries IFLA_IPTUN_ENCAP_* attributes, the
-encap is briefly all zero: type == TUNNEL_ENCAP_NONE and sport, dport
-and flags are 0.
-
-The transmit path reads these fields without RTNL:
-
-ip6_tnl_start_xmit()->ip6_tnl_xmit()->ip6_tnl_encap()
-
-include/net/ip6_tunnel.h:ip6_tnl_encap() {
-    ...
-	if (t->encap.type == TUNNEL_ENCAP_NONE)
-		return 0;
-    ...
-		ret = ops->build_header(skb, &t->encap, protocol, fl6);
-    ...
-}
-
-If a reader sees the transient NONE type, the packet is sent without the
-configured FOU/GUE encapsulation. If it sees the new type before
-WRITE_ONCE(t->encap.dport, ...) has run, it can build a UDP header with
-port 0. ip6_tnl_fill_info() can also report the zeroed encap to user
-space. ip6gre and ip6erspan reach this code through
-ip6gre_changelink_common().
-
-The commit message says this matches ip_tunnel_encap_setup() and marks
-the stores "as IPv4 does". But the IPv4 version has no memset():
-
-net/ipv4/ip_tunnel.c:ip_tunnel_encap_setup() {
-    ...
-	hlen = ip_encap_hlen(ipencap);
-	if (hlen < 0)
-		return hlen;
-
-	WRITE_ONCE(t->encap.type, ipencap->type);
-    ...
-}
-
-Commit 88b84cae6b94 ("ip_tunnel: use WRITE_ONCE in ip_tunnel_encap_setup")
-removed it on purpose:
-
-    Also remove the unsafe memset() on t->encap which could cause
-    concurrent readers to transiently see zeroed fields.
-
-struct ip_tunnel_encap has four u16/__be16 members and no padding. All
-four are overwritten right after the memset(), so it doesn't seem to do
-anything except open the race.
-
-> +	WRITE_ONCE(t->encap.type, ipencap->type);
-> +	WRITE_ONCE(t->encap.sport, ipencap->sport);
-> +	WRITE_ONCE(t->encap.dport, ipencap->dport);
-> +	WRITE_ONCE(t->encap.flags, ipencap->flags);
-> +	WRITE_ONCE(t->encap_hlen, hlen);
-> +	WRITE_ONCE(t->hlen, hlen + t->tun_hlen);
->  
->  	return 0;
->  }
+> +	spin_lock_init(&adapter->tmreg_lock);
+> +	INIT_WORK(&adapter->ptp_tx_work, igb_ptp_tx_work);
+> +
+> +	if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
+> +		INIT_DELAYED_WORK(&adapter->ptp_overflow_work,
+> +				  igb_ptp_overflow_check);
+> +
+> +	adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
+> +	adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
+> +
+> +	igb_ptp_reset(adapter);
+> +
+>  	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
+>  						&adapter->pdev->dev);
+>  	if (IS_ERR(adapter->ptp_clock)) {
+>  		adapter->ptp_clock = NULL;
+>  		dev_err(&adapter->pdev->dev, "ptp_clock_register failed\n");
+> +		if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
+> +			cancel_delayed_work_sync(&adapter->ptp_overflow_work);
 
 [Severity: High]
-Can a changelink still fail after the encap has already been changed?
+What happens here when CONFIG_PTP_1588_CLOCK=n? IGB only depends on
+PTP_1588_CLOCK_OPTIONAL, and the stub in include/linux/ptp_clock_kernel.h
+returns NULL rather than an ERR_PTR:
 
-This patch covers the ip6_encap_hlen() failure. However, the callers
-commit the new encap, encap_hlen and hlen to the live tunnel before
-other checks that can still fail, and nothing rolls those writes back:
+static inline struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
+						   struct device *parent)
+{ return NULL; }
 
-net/ipv6/ip6_tunnel.c:ip6_tnl_changelink() {
-    ...
-	if (ip_tunnel_netlink_encap_parms(data, &ipencap)) {
-		int err = ip6_tnl_encap_setup(t, &ipencap);
-    ...
-	}
-	ip6_tnl_netlink_parms(data, &p);
-	if (p.collect_md)
-		return -EINVAL;
+On 82576/82580/i350/i354, IGB_PTP_OVERFLOW_CHECK is set. That means the
+igb_ptp_reset() call above has already done this:
 
-	t = ip6_tnl_locate(net, &p, 0);
-	if (!IS_ERR(t)) {
-		if (t->dev != dev)
-			return -EEXIST;
-    ...
-	ip6_tnl_update(t, &p);
-    ...
-}
+	if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
+		schedule_delayed_work(&adapter->ptp_overflow_work,
+				      IGB_SYSTIM_OVERFLOW_PERIOD);
 
-ip6gre_changelink_common() has the same ordering, which affects both
-ip6gre and ip6erspan:
+When the stub returns NULL, neither branch runs. The work is not cancelled
+and IGB_PTP_ENABLED is not set. igb_ptp_overflow_check() re-arms itself,
+and igb_ptp_suspend() returns early:
 
-net/ipv6/ip6_gre.c:ip6gre_changelink_common() {
-    ...
-	if (ip6gre_netlink_encap_parms(data, &ipencap)) {
-		int err = ip6_tnl_encap_setup(nt, &ipencap);
-    ...
-	}
-    ...
-		if (t->dev != dev)
-			return ERR_PTR(-EEXIST);
-    ...
-	if (ip6gre_tunnel_unregistering(t))
-		return ERR_PTR(-ENODEV);
-    ...
-}
+	if (!(adapter->ptp_flags & IGB_PTP_ENABLED))
+		return;
 
-On these error paths, ip6_tnl_update()->ip6_tnl_link_config() (or
-ip6gre_tnl_change() and ip6erspan_calc_hlen()) never runs. So
-dev->mtu, dev->needed_headroom and dev->hard_header_len keep the values
-computed from the old encap_hlen.
+As a result, none of these paths ever cancel the work:
 
-For example, an RTM_NEWLINK that asks for encap NONE plus a remote
-address that clashes with another ip6tnl device returns -EEXIST. By then
-encapsulation is already off and the MTU is stale. Adding
-IFLA_IPTUN_COLLECT_METADATA gives the same result with -EINVAL.
+  igb_remove()->igb_ptp_stop()
+  the new igb_ptp_stop() on the err_register path of igb_probe()
+  __igb_shutdown()
 
-Isn't this the case the commit message describes: "A failed changelink
-therefore silently disables encapsulation and leaves the MTU/headroom
-computed from a stale encap_hlen"?
+Can the work then fire after free_netdev() has freed the adapter (which
+embeds the delayed_work) and pci_iounmap() has unmapped hw_addr? That looks
+like the "Workqueue: events igb_ptp_overflow_check" oops that commit
+b888c510f7b3 fixed. Its message covers "If ptp_clock_register() fails or
+CONFIG_PTP isn't enabled", and only the first case is handled here.
 
-ip6erspan has one more problem. This helper sets t->hlen to
-hlen + t->tun_hlen. ip6erspan_calc_hlen() also adds
-erspan_hdr_len(tunnel->parms.erspan_ver), so on these error paths
-t->hlen stays too small.
+In this configuration the work also keeps running across runtime and system
+suspend. If a SYSTIM read in D3 returns all-ones, igb_rd32() clears
+hw->hw_addr, logs "PCIe link lost" and WARNs.
 
-Would it work to run every check that can fail (collect_md, locate/find,
-unregistering) before ip6_tnl_encap_setup()? Another option is to
-validate with ip6_encap_hlen() up front and commit the encap only on the
-success path.
+Would checking IS_ERR_OR_NULL(adapter->ptp_clock) fix this? Another option
+is to make igb_ptp_suspend()/igb_ptp_stop() cancel the work items whenever
+they were initialized.
+
+>  	} else if (adapter->ptp_clock) {
+>  		dev_info(&adapter->pdev->dev, "added PHC on %s\n",
+>  			 adapter->netdev->name);
+>  		adapter->ptp_flags |= IGB_PTP_ENABLED;
+
+[Severity: Medium]
+Can ptp_tx_work hit a similar problem when no PHC is registered, either
+because ptp_clock_register() failed or because it returned NULL?
+
+ptp_tx_work is now initialized whether or not registration succeeds. On
+82580/i350/i354/i210/i211, igb_ptp_reset() also programs TSIM with
+TSYNC_INTERRUPTS and unmasks E1000_IMS_TS in that case.
+
+igb_ptp_hwtstamp_set() has no IGB_PTP_ENABLED check, so HWTSTAMP_TX_ON can
+still be enabled without a PHC. After that, the work gets scheduled from:
+
+  82576:  igb_xmit_frame_ring()->schedule_work(&adapter->ptp_tx_work)
+  82580+: igb_tsync_interrupt()->schedule_work(&adapter->ptp_tx_work)
+
+igb_ptp_tx_work() re-schedules itself until the timestamp is valid or
+IGB_PTP_TX_TIMEOUT expires. On 82576 that can take seconds if the frame was
+dropped, for example when igb_down() cleans the TX rings during removal.
+
+Because igb_ptp_suspend() returns early without IGB_PTP_ENABLED,
+igb_remove()->igb_ptp_stop() and the new err_register path both skip this:
+
+	cancel_work_sync(&adapter->ptp_tx_work);
+	if (adapter->ptp_tx_skb) {
+		dev_kfree_skb_any(adapter->ptp_tx_skb);
+
+If the device is removed while a TX timestamp is pending, can the work keep
+running against the freed adapter, and is ptp_tx_skb leaked?
+
+Before this patch, the 82580+ TS interrupts were never unmasked without a
+PHC, and teardown was gated on the same condition as init. Making
+igb_ptp_suspend() cancel the work items whenever they were initialized
+would cover this as well as the overflow work.
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211092354.657467-1-yuehaibing%40huawei.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211092035.561022-1-yuanfuxie%40stu.pku.edu.cn
