@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321158;
-	b=SRv1/dLcsuAiQ8+9d5oIjLDrwLuhdGoxX5E9CLyd4ZBVC4LDCW0PpGNPtydp1Bo5bkTh
-	 6uU5lRLKy7iCxNWky9wuEVxGUjW/aCJN//OS49wFMGcIzRQe/8l9sJIKPKVwgt06N3Dk1
-	 BgC35L1ALZNg0lYTAF8cslpylC2q21PifzmJXNzgPVpGJx2Ep2gFSkzTNeuVkEAVpj4BK
-	 saB5Bnfz2aUaG5l53woLwSYky3/AZs5g10+4F/vuQJGo09mze5zShib1q/SuR9oYt+jRr
-	 JRp9Hxv2Afk/9cjQX2LkuU4JJYph7E+58j3GGOX9Ztt0Ic/iOjJFUOkrebS2/Ks1BbQ==
+	t=1797321524;
+	b=xvmLVF50Okq9tAftL9OPJK2OJFf46RMDHj6CjwuCR8zOSU1ARoKG8SoGwbcLvctPkk66
+	 eDluBNPUrtXzRGzQqBtvA58Pcf3GvHGkvC/9f8DpNXmPPa4OGmwZoo0k4AQUlVPHcoB+Z
+	 VjTcYGoRljCvcAVfDlDLp8+5rOklVhcRMjNHP9MqM3M6CUEucyuP3PBEKGR1jDtfgHvVo
+	 ztgQ8Q+hjf2URDvzeXO629I4V+MSbr4tVl3BsJOnxNHzFGMPyRSf/7kn4ge9AqX6Oc7ud
+	 fuusuCzgSKI+oXBMIjUFicQfirXQMAoZsnEkWX0glb5pGQbqpXzUEKoiUmtu2K3Mp6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xkltmk732nBzU/h77F8dlPHWfI0WMMY+i7oW/0cD5hY=;
-	b=uWbfpMWj874RpJDrT5G82TF2hLPwh/ieFW2TJhSdt4x1meO5dpb0aL0KjobzrYGNcsbL
-	 6PROntKkPyXxGtsIl7e1hOyLLwgie+bORHsuviMOANBWbJQCC8fs/3ic59XWDhsV92NJ/
-	 aKRrJjRPQ0WCM9YRJGjEORctNIIiY5Ky3Xd1wrciJli1D+NWLDh8WeSJ8+WDRxqzQ2RqD
-	 Ws9nXkvA7aqfL4+vuX608iT7HUwQOpaLt40xss9aiIDEg2/bTdnTsnvbPc30Rs9vmVBOM
-	 4RnJG3Yyl7iaUhEmBKvfjOVlNHVnTue1cbH+dat/BY+eWOK1K1gnLsY3EPFvIyA/WHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321524;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GLUjvWn8bIXKw7v7jpdwT4tF21EdZCVkgiHNWQre7vU=;
+	b=YgZDbNZwWm4c6o7DH+3S4pj5sNuUlENqR1by21UuhAfBd8e3uOG8KxGuNSzkZpxsTiuP
+	 kgiQ9b0tC3a5/9TRJ0LK2jajmB3hEF5zFbR00YXN6P0g6jkCQwfzQrkv73jztDuXs/Avq
+	 BcL7+TsjTKUb8+4Am60yg0iV8BU+W4guyh/nyxXL3eJDVIzMXjHnMXP0qERxNXKP2Ane4
+	 snpBJuLvkb0ib3KN7KuQN+qoO+u7UjU8txSSZhnsqUsENxbf2/4XtkVrm7gs+3HavwS+A
+	 qDVQWYD/EmXET8u7UCcdYqvszarC/daHAPZ9VaJ0WmnqvtdDZQoTWuPiKx8i9hTyPzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNRGCJQ1;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUvgPEjW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED71606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED71606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9763D606A31D;
+	Tue, 15 Dec 2026 07:58:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNRGCJQ1
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c50aaad19fbso54316966b.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:52:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797321156; x=1797925956; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xkltmk732nBzU/h77F8dlPHWfI0WMMY+i7oW/0cD5hY=;
-        b=vNRGCJQ1ZYDFKaQNCiGFJiBimhQRe5bOe7KygTYFTd+jPZ7IxQMPSpEAX/wRTge9ha
-         VVpAC9uSMhoEVDW89IEFz/Ucbjc9nwzrUh5TBzA5VqVfKvhsgDhKnDDKuLjFts1T72m+
-         V4WG2HNmIKVQa/6TUuyS/CfZ65xxjrPPpDI7UVeKsVBfSlfTwaccRKpDC+WwMlhRuPc6
-         ANwWCovAZkjlUTW0uJiGU5aQWVXPQw4cCwNVYrw2eyQ+4vtDJLmdNWDIF7+l9MFNBW7H
-         XNKA9CrtL1UDDrOdM7octYQpR6asXQMAwizQFZ7pvDJqMuRU2vIhyb57WX0fM1xiqtse
-         6GSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797321156; x=1797925956;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xkltmk732nBzU/h77F8dlPHWfI0WMMY+i7oW/0cD5hY=;
-        b=FyPelEudb8eXSdFKyUGG6SWOLq+I1c0TUEmYsYw5rjzjwXjVJWAlpxq9Aim/w625+7
-         d5tfSeFSgWJ3g4eMz1qkcgBVO97BaHd9gMHM2m/qLMTC0x3/d4kyote/SrP9jj0qFcHf
-         QAC8Q8OTk+3lEr+DRVoR/Yepz00ifnLZ/LvbFxfsXO7+ATPGScWys87GQbr9HGgEEF/L
-         5qKxTt3A4JxHh+LKr4xDuEqTY7h83r4MMxHjr/+Ynu0tKWNB9PX+YFTsXcFgGgJasysb
-         ACq5RGGzUg1R6EIBQwAIThlv8kyMXtTLLdrsXCOCgcxdGTAe2EKi4fCstxSWAnwzz+MQ
-         Jg9g==
-X-Forwarded-Encrypted: i=1; AL+hErHTxW62Du523t2sAr0ULdPOxQAeJBZnlQ0CNtakXDL5QKVxorZMiVPRQQRyEVKHdDybkFzfvj0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BN75zbP3iAjRuknx3ji21CA+MPye9uKWEyjJZxZTJRc8HomIU
-	5v/Slw6SGvp+SWQ7hxbglzRXuMydsHlYh1c2iuMDV914ycapE20SIaWz
-X-Gm-Gg: AZFdTZfTRUzhqcem7U8kFXFDIeQOU5NVx7HEgqXQ5/Jf9Tj6lAAh5cBFvtFpeb/UTqP
-	Nukw0lPDmr6Pim9BCOCZNFJDn1EXulJYwGnvDu7X3V4Kk+7U+/7fUj7hRN1WBvW+S/N43Xpcudc
-	4imwF4Vxbg6I51nAsJmltlrUAWohQF800hdg6ox0Y1ZxZ2DafSDrz+BJ2DQaXHDk8O4bXbI5mac
-	DZdbnlSp0Io9cCWc5H3761DuzqYmfJTCA9I790IxUpJs3Lqs6SY4yroRMWO9gK08HzFJp3kAXNU
-	1C6iO72/+9Wa8JlTR7RyLke3mwZvRUlnWtDYA+C7amI9AIuLAXH5OesRl2lBJBrrvkmg/3OrO4O
-	CVjTqbF5HW7Pgv/SOWbebrO6Mf6gvgPG0AgdWH0DSEprJnQ1Mvxa9eGITrcyeO3/BSvINdZH2pO
-	/g5H985ZHyY160jJUEZVlx5jq375cE4RnezUXoeW0RG5w+mde3jnUn9IZqA3Q0hgMeaHhFjiDck
-	lu0A8m/R19b57foUv1s6IYAuPPTxGniRjMQyj9u/u/7y+op+WFHCPJgbBAQhurvrQAY288QSK8J
-	IPnQ1X202UKZZEaCyPf7oBbQi8RiQJJZ00smsxev8H/hyMGp91eq59yCpZ0ICw==
-X-Received: by 2002:a17:907:2d09:b0:c55:8af2:d1d5 with SMTP id a640c23a62f3a-c564b8654b3mr88097966b.39.1797321156017;
-        Mon, 14 Dec 2026 23:52:36 -0800 (PST)
-Received: from theodors-laptop.. ([5.255.118.7])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565791edb3sm28636366b.87.2026.12.14.23.52.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:52:35 -0800 (PST)
-From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
-To: "Jason A . Donenfeld" <Jason@zx2c4.com>
-Cc: wireguard@lists.zx2c4.com,
-	netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
-Subject: [PATCH net v2] wireguard: device: wait for receive processing in wg_stop()
-Date: Tue, 15 Dec 2026 10:52:20 +0300
-Message-Id: <20261215075220.973519-1-theodorlarionov@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUvgPEjW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6DC91F00936;
+	Tue, 15 Dec 2026 07:58:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797321524;
+	bh=GLUjvWn8bIXKw7v7jpdwT4tF21EdZCVkgiHNWQre7vU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NUvgPEjWNdjEM+2bW1W5keOr5Qy3gaInlgmj8Y+BlloTiwIcKlujT5Ba3Eh8ZMPYI
+	 QH5fpEfvpSmjdhBc8lrvi7LN/fUIIIs+9ZKC/+iexcRftV0YuLDRV9mByQ5IC44hvO
+	 ktI1OgD3RPAXCBpJDDzHuueXpqH05Vm6ml1VsLL+hAholXIwdxqzMBco/++zRzqcn1
+	 4RjSZ3R/yJ11B3tzlsLSrkhCfx1pn0RFT+ASit+/rRwtvyfm99o/PImt6y2HpuPgQP
+	 sFLAhRXNPlxhI1ztKNSxF3bL9nNXC5Enau3DnqAHsISFZjCTr70k1DhIDWgCymY1RE
+	 imY4TobwEw7hA==
+Subject: Re: [PATCH net-next] net: dsa: b53: add LED support for BCM53125
+From: netdev-bot+sashiko@kernel.org
+To: joseph@telaak.dev
+Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, lee@kernel.org, linux-leds@vger.kernel.org
+Date: Tue, 15 Dec 2026 07:58:43 +0000
+Message-ID: <179732152323.3136.1066908171572098645@kernel.org>
+In-Reply-To: <20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev>
+References: <20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,108 +63,385 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Since commit db2952dfbdf1 ("wireguard: device: leverage core stats
-allocator"), netdev_run_todo() frees dev->tstats before it calls
-wg_destruct(). wg_stop() closes the sockets but does not wait for
-receive processing that is already running, so a handshake receive
-worker or a NAPI poll can call update_rx_stats() after the stats are
-freed. This use-after-free write corrupts the per-cpu object allocated
-there next. When that object is a fib6 route cache, route teardown
-crashes:
+Thank you for your contribution! Sashiko AI review found 8 potential
+issue(s) to consider.
 
-  KASAN: null-ptr-deref in range [0x0000000000000118-0x000000000000011f]
-  RIP: 0010:__fib6_drop_pcpu_from.part.0+0x103/0x310
+Critical: 0 · High: 0 · Medium: 4 · Low: 4
 
-After closing the sockets, wait for wg_receive() calls that are still
-running, drain the handshake queue and cancel the handshake receive
-workers, flush the crypt workqueue, and quiesce each peer's NAPI with
-napi_disable() and napi_enable().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-cancel_work_sync() waits only for a worker that is running. Work that
-the freezer holds back on the freezable handshake workqueue is
-cancelled, so wg_stop() never sleeps on it under RTNL. napi_disable()
-waits for a scheduled poll on !CONFIG_SMP as well, where
-napi_synchronize() returns immediately.
+- [Medium] Asking for the function an LED already shows can fail or cause
+  a rewrite.
+- [Medium] The choice of function word is made twice, in two separate
+  led_mutex critical sections.
+- [Medium] net: dsa: b53: UAF on dp->user in
+  b53_led_hw_control_get_device() on teardown
+- [Medium] net: dsa: b53: NULL deref on dp->user in
+  b53_led_hw_control_get_device()
+- [Low] b53_port_setup_leds() sets `dev->led_ports |= BIT(port)` (line
+  969) whenever the port has a `leds` child node.
+- [Low] b53_port_setup_leds() sets only
+  hw_control_is_supported/set/get/get_device, with no brightness_set,…
+- [Low] b53_led_hw_control_set() writes, in order, FUNC_CTL(plan.set) (if
+  rewrite), FUNC_MAP, MODE_MAP(0), MODE_MAP(1) and EN_MAP.
+- [Low] net: dsa: b53: per-port led_ports claim races with probe on
+  earlier ports
 
-Transmit needs no change: send4() and send6() return before updating
-the stats once the sockets are cleared, and wg_socket_reinit() waits
-for senders already past that check.
+--
 
-Fixes: db2952dfbdf1 ("wireguard: device: leverage core stats allocator")
-Suggested-by: Paolo Abeni <pabeni@redhat.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
----
-Found with a custom syzkaller-based fuzzer.
+net: dsa: b53: add LED support for BCM53125
 
-Changes in v2:
-- Drain the handshake queue and cancel the handshake receive workers;
-  v1 flushed the freezable handshake workqueue under RTNL.
-- Quiesce peer NAPI with napi_disable() and napi_enable();
-  napi_synchronize() returns immediately on !CONFIG_SMP.
-- Link to v1: https://lore.kernel.org/netdev/20261209100126.123746-1-theodorlarionov@gmail.com/
+This patch registers the port LEDs found under a user port's "leds" DT
+node as LED class devices that the netdev trigger can offload. Each port
+is given one of the two shared LED function words. A word used by another
+port with LED nodes is never rewritten. Only the BCM53125 is enabled.
 
-syzbot has reported crashes that fit this bug, closed as invalid or
-obsoleted:
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+> index ee2d27732c0c8..c287c6d7f6704 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
 
-  general protection fault in __fib6_drop_pcpu_from (6)
-  https://syzkaller.appspot.com/bug?extid=1e7754bbf472315fa1e2
-  general protection fault in __fib6_drop_pcpu_from (7)
-  https://syzkaller.appspot.com/bug?id=2faf8b62933cd4c2221c6e1babc5cc0a2f3c00b5
-  general protection fault in __fib6_drop_pcpu_from (8)
-  https://syzkaller.appspot.com/bug?id=720b4a284d4d0cd43e38c0b918c21038cf8b5b70
-  general protection fault in dst_dev_put (7)
-  https://syzkaller.appspot.com/bug?id=780f554e4d489bd0205400f9fcfcd4f3d7b4e5ea
-  general protection fault in dst_dev_put (8)
-  https://syzkaller.appspot.com/bug?id=ac1d140e92ae45461c3d66eae7bb4df980be0d7b
-  general protection fault in wg_packet_receive
-  https://syzkaller.appspot.com/bug?id=508816a33dbf17dd721533884e51359373912e81
-  general protection fault in wg_packet_send_staged_packets
-  https://syzkaller.appspot.com/bug?extid=74b619ee17a93629f02c
-  general protection fault in get_work_pool (2)
-  https://syzkaller.appspot.com/bug?id=de35c5142a1ab96aa894e0e461a74cff9ea38c5a
-  general protection fault in get_work_pool (3)
-  https://syzkaller.appspot.com/bug?extid=4e0017337d722bcb26a9
+[ ... ]
 
- drivers/net/wireguard/device.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+> @@ -664,6 +666,372 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
 
-diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
-index 67b07ee2d660..69faedee8009 100644
---- a/drivers/net/wireguard/device.c
-+++ b/drivers/net/wireguard/device.c
-@@ -117,6 +117,7 @@ static int wg_stop(struct net_device *dev)
- 	struct wg_device *wg = netdev_priv(dev);
- 	struct wg_peer *peer;
- 	struct sk_buff *skb;
-+	int cpu;
- 
- 	mutex_lock(&wg->device_update_lock);
- 	list_for_each_entry(peer, &wg->peer_list, peer_list) {
-@@ -127,10 +128,20 @@ static int wg_stop(struct net_device *dev)
- 		wg_noise_reset_last_sent_handshake(&peer->last_sent_handshake);
- 	}
- 	mutex_unlock(&wg->device_update_lock);
-+	wg_socket_reinit(wg, NULL, NULL);
-+	synchronize_net();
- 	while ((skb = ptr_ring_consume(&wg->handshake_queue.ring)) != NULL)
- 		kfree_skb(skb);
-+	for_each_possible_cpu(cpu)
-+		cancel_work_sync(&per_cpu_ptr(wg->handshake_queue.worker, cpu)->work);
- 	atomic_set(&wg->handshake_queue_len, 0);
--	wg_socket_reinit(wg, NULL, NULL);
-+	flush_workqueue(wg->packet_crypt_wq);
-+	mutex_lock(&wg->device_update_lock);
-+	list_for_each_entry(peer, &wg->peer_list, peer_list) {
-+		napi_disable(&peer->napi);
-+		napi_enable(&peer->napi);
-+	}
-+	mutex_unlock(&wg->device_update_lock);
- 	return 0;
- }
- 
+[ ... ]
+
+> +static int b53_led_plan(struct b53_led *led, unsigned long rules,
+> +			struct b53_led_plan *plan)
+> +{
+
+[ ... ]
+
+> +	/* The order of the LEDs fixes the order of the bits */
+> +	num_leds = dev->ports[led->port].num_leds;
+> +	plan->word = 0;
+> +	for (i = 0; i < num_leds; i++) {
+> +		u16 bit = i == led->index ? func :
+> +				b53_led_nth_func(word[cur], i);
+> +
+> +		if (!bit) {
+> +			if (i < led->index)
+> +				return -EOPNOTSUPP;
+> +			break;
+> +		}
+> +		if (prev && bit >= prev)
+> +			return -EOPNOTSUPP;
+> +		plan->word |= bit;
+> +		prev = bit;
+> +	}
+> +
+> +	all = (en | dev->led_ports) & ~BIT(led->port);
+> +	users[0] = all & ~map;
+> +	users[1] = all & map;
+> +	for (i = 0; i < 2; i++) {
+> +		led_users[i] = users[i] & dev->led_ports;
+> +		rank[i] = b53_led_word_rank(word[i], plan->word, users[i],
+> +					    led_users[i]);
+> +	}
+
+[Severity: Medium]
+Does this plan still work when the request is for the function the LED
+already shows?
+
+plan->word is cut down to num_leds functions, but b53_led_word_rank()
+only returns 0 when all 16 bits match:
+
+	if (word == new)
+		return 0;
+
+If the port's strap word has more functions set than the port has LED
+nodes, a request for the LED's current function never gets rank 0. It is
+handled as a request for a new word.
+
+b53_led_hw_control_get() reports the function from the full word.
+netdev_trig_activate() stores that as trigger_data->mode with hw_control
+set. On each NETDEV_UP, netdev_trig_notify() calls can_hw_control(),
+which comes back into b53_led_plan() with that same mode.
+
+Take ports A, B and C, each with one LED node, all on a strap word 0 with
+two or more functions. C offloads a different function and moves to the
+free word 1. On A's next link up:
+
+  word 0: used by B (LED port), differs from the cut word -> rank 3
+  word 1: used by C (LED port), differs from the cut word -> rank 3
+
+b53_led_hw_control_is_supported() then returns -EOPNOTSUPP and the
+trigger drops hw_control, even though the LED already shows that mode.
+b53_led_hw_control_set(), called from set_baseline_state() on netdev
+events, also fails here and logs the "not offloaded" warning.
+
+With only A and B, the same no-op request instead rewrites the free
+word 1 and moves A to it. That uses up the spare word and drops the
+extra functions from A's word without any need.
+
+Should rank 0 compare only the functions this port's LEDs actually show?
+
+[ ... ]
+
+> +static int b53_led_hw_control_set(struct led_classdev *ldev,
+> +				  unsigned long rules)
+> +{
+
+[ ... ]
+
+> +	mutex_lock(&dev->led_mutex);
+> +	ret = b53_led_plan(led, rules, &plan);
+> +	if (ret) {
+> +		dev_warn_ratelimited(dev->dev,
+> +				     "port %d LED %u: rules %#lx not offloaded\n",
+> +				     led->port, led->index, rules);
+> +		goto out;
+> +	}
+
+[Severity: Medium]
+Can this plan differ from the one b53_led_hw_control_is_supported()
+already approved?
+
+The netdev trigger calls hw_control_is_supported() through
+can_hw_control(). That takes led_mutex, plans and drops the lock. Later,
+set_baseline_state() calls hw_control_set(), which plans again from
+registers it reads fresh. LEDs on other ports can change FUNC_MAP and
+FUNC_CTL in between, because the trigger only serialises per LED.
+
+For example, with LED ports A, B and C on word 0 and word 1 free:
+
+  A: is_supported() sees word 1 free (rank 1) -> ok
+  B: is_supported() sees word 1 free (rank 1) -> ok
+  B: hw_control_set() takes word 1
+  A: hw_control_set() sees word 1 used by B, word 0 used by C
+     -> -EOPNOTSUPP
+
+set_baseline_state() ignores the return value:
+
+	led_cdev->hw_control_set(led_cdev, trigger_data->mode);
+
+The trigger then keeps hw_control and the new mode, while the hardware
+still shows the old function.
+
+Does this leave trigger_data->mode out of sync with what
+b53_led_hw_control_get() reports?
+
+> +
+> +	if (plan.rewrite) {
+> +		ret = b53_write16(dev, B53_CTRL_PAGE,
+> +				  B53_LED_FUNC_CTL(plan.set), plan.word);
+> +		if (ret)
+> +			goto out;
+> +	}
+> +	ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, plan.map);
+> +	if (ret)
+> +		goto out;
+> +
+> +	/* The mode is per port, not per LED: auto lets the function drive */
+> +	for (i = 0; i < 2; i++) {
+> +		ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i), &val);
+> +		if (ret)
+> +			goto out;
+> +		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i),
+> +				  val | BIT(led->port));
+> +		if (ret)
+> +			goto out;
+> +	}
+
+[Severity: Low]
+This isn't necessarily a bug, but nothing is rolled back if a bus error
+hits partway through these writes.
+
+If the MODE_MAP(1) write fails after MODE_MAP(0) succeeded, the port's
+2-bit mode is left at an intermediate value. FUNC_CTL(plan.set) may also
+have been rewritten already, under other ports that share that word.
+
+The error is returned to the caller, and a failing MDIO/SPI bus would
+probably make rollback writes fail too, so this may be fine as it is.
+
+[ ... ]
+
+> +static int b53_port_setup_leds(struct b53_device *dev, int port)
+> +{
+
+[ ... ]
+
+> +	for_each_available_child_of_node_scoped(leds, np) {
+> +		if (of_property_read_u32(np, "reg", &reg) ||
+> +		    reg >= B53_LEDS_PER_PORT || test_and_set_bit(reg, &seen)) {
+> +			dev_warn(dev->dev, "port %d: ignoring invalid LED %pOF\n",
+> +				 port, np);
+> +			continue;
+> +		}
+> +		num_leds = max_t(u8, num_leds, reg + 1);
+> +	}
+> +	p->num_leds = num_leds;
+> +
+> +	init_data.default_label = ":port";
+> +	init_data.devname_mandatory = true;
+> +
+> +	/* Claim the port's word before any of its LEDs can be offloaded */
+> +	mutex_lock(&dev->led_mutex);
+> +	dev->led_ports |= BIT(port);
+> +	mutex_unlock(&dev->led_mutex);
+
+[Severity: Low]
+Can one port's LEDs be offloaded before the later ports have claimed
+their bits in led_ports?
+
+dsa_tree_setup_ports() calls dsa_port_setup() on the user ports one
+at a time. For each port, that covers two steps: .port_setup, which
+registers the LEDs here, and dsa_user_create(), which registers the
+user netdev and can sleep in dsa_user_phy_setup(). Port 0's LEDs and
+netdev are therefore visible to userspace, and to udev rules reacting
+to their uevents, while the later user ports have not reached
+b53_port_setup_leds() yet.
+
+If port 0's LED is offloaded in that window, b53_led_plan() builds
+led_users[] without those later ports. A word that port 0 shares with
+a later port that has LED nodes then ranks 1 or 2 instead of 3, and
+b53_led_hw_control_set() can rewrite it in place. Once the later port
+is set up, its LEDs show port 0's functions. The commit message says
+a word used by another port with LED nodes is never rewritten.
+
+This needs root and a narrow probe-time window, so it is minor. Would
+it work to fill in led_ports for every user port with LED nodes from
+b53_setup()? That runs before dsa_tree_setup_ports(), and dp->type
+and dp->dn are already set for every port by then.
+
+[Severity: Low]
+Should this bit be set only when at least one LED is found?
+
+The port is added to led_ports whenever it has a leds child node, even
+when num_leds is 0. This happens with an empty leds {} node, with only
+disabled children, or with only children whose reg is missing or out of
+range. In those cases the second loop registers nothing, ret stays 0, and
+this cleanup is skipped:
+
+	if (ret)
+		b53_port_teardown_leds(dev, port);
+
+b53_led_plan() then treats the port as a protected LED user:
+
+	led_users[i] = users[i] & dev->led_ports;
+
+b53_led_word_rank() returns 3 for whichever word that port selects. Any
+offload request from a real LED port that needs that word fails with
+-EOPNOTSUPP.
+
+The led_ports field comment ("ports with LEDs") and the commit message
+say this protection is for ports with LEDs. A port with no leds node at
+all only gets rank 2.
+
+[ ... ]
+
+> +		led->dev = dev;
+> +		led->port = port;
+> +		led->index = reg;
+> +		led->cdev.max_brightness = 1;
+> +		led->cdev.hw_control_trigger = "netdev";
+> +		led->cdev.hw_control_is_supported =
+> +					b53_led_hw_control_is_supported;
+> +		led->cdev.hw_control_set = b53_led_hw_control_set;
+> +		led->cdev.hw_control_get = b53_led_hw_control_get;
+> +		led->cdev.hw_control_get_device = b53_led_hw_control_get_device;
+
+[Severity: Low]
+This isn't a bug, and the commit message documents it, but these LEDs
+have no brightness_set, brightness_set_blocking or blink_set callbacks.
+
+The hw_control_set documentation in include/linux/leds.h says hardware
+control is turned off by setting LED_OFF through brightness_set(). So
+these LEDs never leave hardware control. When the trigger is removed,
+FUNC_CTL, EN_MAP and MODE_MAP keep their values.
+
+b53_led_hw_control_is_supported() also only returns -EOPNOTSUPP for
+unsupported modes. The mode stored by the netdev trigger can then differ
+from what the LED shows.
+
+ledtrig-netdev.c does handle LEDs without brightness ops, and the
+per-port mode maps rule out per-LED off and blink, so this looks
+deliberate. Could a short comment near this setup say so?
+
+[ ... ]
+
+> @@ -693,10 +1061,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
+>  		b53_write8(dev, B53_CTRL_PAGE, B53_PD_MODE_CTRL_25, reg);
+>  	}
+>  
+> +	if (dsa_is_user_port(ds, port))
+> +		return b53_port_setup_leds(dev, port);
+> +
+>  	return 0;
+>  }
+>  EXPORT_SYMBOL(b53_setup_port);
+>  
+> +static void b53_teardown_port(struct dsa_switch *ds, int port)
+> +{
+> +	b53_port_teardown_leds(ds->priv, port);
+> +}
+> +
+>  int b53_enable_port(struct dsa_switch *ds, int port, struct phy_device *phy)
+>  {
+>  	struct b53_device *dev = ds->priv;
+
+[Severity: Medium]
+Can this hand the netdev trigger a net_device that has no name yet?
+
+The LEDs are registered from .port_setup, which dsa_port_setup()
+calls through dsa_port_devlink_setup() before dsa_user_create().
+dsa_user_create() sets port->user early, before dsa_user_phy_setup(),
+which can sleep, and before rtnl_lock() and register_netdevice().
+Until register_netdevice() reaches netdev_register_kobject() and
+calls dev_set_name(), dev_name() of &user_dev->dev is NULL.
+
+The LEDs are already in sysfs and have sent their uevents by then, so
+an admin or a udev rule can write netdev to the trigger attribute in
+that window. netdev_trig_activate() gets a non-NULL device back from
+b53_led_hw_control_get_device() and takes dev_name() of it. It then
+passes the NULL straight to strlen(), which oopses.
+
+A non-NULL dp->user doesn't mean the netdev is registered. Would it be
+better to register the LEDs only once the user netdev exists, or to
+also check the netdev's registration state here? I'm not sure the
+second is enough without rtnl_lock, so how would you order this?
+
+[Severity: Medium]
+Can the netdev trigger reach a freed net_device through
+b53_led_hw_control_get_device() during teardown?
+
+dsa_port_teardown() destroys the user netdev first. Only then does it
+call dsa_port_devlink_teardown(), which is what reaches
+.port_teardown:
+
+  dsa_port_teardown()
+    dsa_user_destroy(dp->user)
+      unregister_netdevice()
+      free_netdev()
+    dp->user = NULL
+    dsa_port_devlink_teardown()
+      b53_teardown_port()
+        b53_port_teardown_leds()
+          led_classdev_unregister()
+
+The LED class devices stay in sysfs through all of this. If netdev is
+written to an LED's trigger attribute after free_netdev() but before
+dp->user is cleared, netdev_trig_activate() calls
+b53_led_hw_control_get_device(). That reads dp->user without a lock
+or a reference and returns &dp->user->dev. netdev_trig_activate()
+then runs dev_name() and strlen() on the freed device. The error path
+of dsa_user_create() has the same order: free_netdev() runs before
+port->user is cleared, and the LEDs are only unregistered afterwards
+from dsa_port_devlink_teardown().
+
+The trigger path only holds the LED's own locks, not rtnl_lock or
+dsa2_mutex, so nothing on the DSA side keeps it out.
+
+Unbinding the switch needs root, but this is still a use-after-free.
+Could the LEDs be unregistered before the user netdev is destroyed,
+or could the callback pin the netdev somehow? I'm not sure where in
+DSA that ordering is best fixed, so I'd like to hear what you think.
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b53-leds-v1-1-7570fd4b1a87%40telaak.dev
