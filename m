@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319911;
-	b=hg51rgkwz7zDIeqE035W+GCREd1q3MafkZ86OKAToeE0O06Vbb64Yx0hOpzRm0w9x1Wu
-	 /OBUlcZbE9dx5FDKJMrR8HD0+s20rjLiliF4GE2mhUMJYUxrmI3JEbB462MBhWtBvz/8J
-	 m/NlFVO8igrVg15uxknrouG9rrHHdPv/0HgxSTiTbybzyDoDVHW/5m/1Yald4qtrAwnHx
-	 az0wudLZiUw9NueMJuyBXc4YQ2f4uwbtCdfjOvfBthiGLIaFZy6dXBAV+3cCZcfp6PqCy
-	 81Hr93mj/RtFli8o7TLa7+wBux00VSWiauWyhCqGXSyjbjLbE/qn87afQM42iLE4QcA==
+	t=1797319919;
+	b=kFRdbw/HAuKq6oJWzsmkeYF0dXLgyKaAGNRRyOATAGWVQWDvu3nbw5DEwEB+Y/5Z4wI/
+	 5EsP2o0J9JnunugDaL8uGhKsVZDGwQexCW6JNmLeeb4Nk25CZE2cxOjXZEET9b7bcFu1P
+	 vutwF51sWZnDMCBJSEcR0qhpG++62lhWNuMhCu2Jy7MRRC+pMC1SQmm9CSAMNSa4BhGOI
+	 Brl0Sr1OZ0Suslr8SgoJOnu5Z9Sk0xWanJ2S+M+/fU7G+kJHtxBETzOTKXnOvPU8oCn6s
+	 Ry/cy2+b4WMCUeamI2FVdeQz87Q4CTeAu98zJIsK7puwiTgOj+tLEiTv8BYy+xgH8hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319911;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=yaipk6EutRiUGXFosxpfR73P7N3Y01yww6Nc+plaMbyGMf660ecL+02Z5UDDoXl7C53u
-	 lq/oAEi9FquO258LqdeTKbCtJ28nQ/c8ABzS9960lT+VpmNHV/1izSvEufAGAZY5IGOLO
-	 6JnGTp4GDSJ3SwK5GqYASLEtheR2DPyt05YwWaIpU+MEzWk8IymGGita6qcbvTpl2d94L
-	 foP+c4ohlSvOgdagunOK48ZmNAZHjq/E0iUS5Y2lwXYl4ouM1bIxQe6y6gTEN93HmNH0Z
-	 QUvK2YVcMjhQ2FYs1ULVNG8exRcJBzebh/GjYRGyVaWhaOrIjqiw2eZ4Oc9+3m1SMqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319919;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=hK/Vvc65FWWhl6X7F/hT4Swqi9M5TKg77kQOFNq/AcQ=;
+	b=TKkL4fphG4KLSsh2mCuwOB4VS8HEK3mzIbNacrDzAE0MbLFMWHgtB2YuGqUge/rbPab0
+	 Mspk4/3M1yPagY6t1VJQ/uaB1nYBOl6DHTMKciOWz5cMABHCobBn4aADbph5D0VZxOyPU
+	 +CrYZJdQpaaZrww0brBjQ0Jdhe68yOP5VPvL7ffr7RuPeXAv45/umLrK5/Mle0BIrFf2Q
+	 h8k/yG/pvFZGMFb8K2uHe5J3dwkJP6cBQql9j++yNkfg34PuXiNQVHn2NTjB/gw5/ijot
+	 23xrMG7y17Wt/bWqnlk5lH0JGM0NdLEAzHSEjYOizP/YgRNdZdCwxFgu79l7ZR2yjBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=milUyJen;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xsNRDxZw;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 646F9606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:31:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EEB606A321;
+	Tue, 15 Dec 2026 07:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EEB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=milUyJen
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69F181F00936;
-	Tue, 15 Dec 2026 07:31:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797319910;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=milUyJenC6nq3WBHAEO/KNYs8kFU1z3TYQk5XDb5FBiiKZLPclGsMoIixaU8rQziR
-	 1v5b+ExNLbNeWqDAW55vUZ3jZH+I/c2KMTUMi+IBgTPCVKbIeZw3t/KPiUygSwl1Fd
-	 tN0CRkRUKItGq/ReWUrfK2xUgMXyaivMYF1SCk6UCrMdWNsk9J8drAfKOiChEJj+pb
-	 Y7ggzku+oPnZ1/bsgKYdXOdfAINN3HP3wcJ9AYQmUhLReQUYKm/CBoq/QGuqSnGDGN
-	 6NyHBJzjgSastsMZ1VOXRUHkXWF4LhilMJIspDh6P9R6yMwRSzSA7k6A/xyqjcLw7u
-	 gU8GuStpMuRGg==
-From: netdev-bot+sinfo@kernel.org
-To: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.com>
-Cc: netdev@vger.kernel.org, hauke@hauke-m.de, andrew@lunn.ch,
- olteanv@gmail.com, daniel@makrotopia.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Subject: Re: [PATCH net] net: dsa: lantiq_gswip: use the PVID of the port, not
- of the bridge
-Date: Tue, 15 Dec 2026 07:31:49 +0000
-Message-ID: <179731990996.3294.17173285868362462768@kernel.org>
-In-Reply-To: <20261215072830.974227-1-quan.nn24022000@gmail.com>
-References: <20261215072830.974227-1-quan.nn24022000@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xsNRDxZw
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 66A894E41953;
+	Tue, 15 Dec 2026 07:31:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3280B60080;
+	Tue, 15 Dec 2026 07:31:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7B502103C1C47;
+	Tue, 15 Dec 2026 08:31:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797319914; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=hK/Vvc65FWWhl6X7F/hT4Swqi9M5TKg77kQOFNq/AcQ=;
+	b=xsNRDxZwmvfgEHs4FvEhM3nJZF+A7xIqZTsF3bQQckkYRWrDKyXU4HFa5zOg504Za3FxyZ
+	39HAEC8dAVYnbvzReKQRk1gkWi0WgIGcJs/dcthTIL4WuQPD+9Rnh/Jo1uQnV/Lt0KpWlj
+	mLoSnamozC63vFGVlReol7fNqzk1Lx29fXOz8B+1d0QUMyJwpH1e15w8wlBOZlt6NsbGmj
+	ek1c5/W9lh21NMjX2U5iKtV0amCasjRyfpRbKkVzHISJ6qfUmdBYF1aTvQywArfPTYeqyy
+	NkTvyrLhzc7OWsSDSVxw7J/Ucxt9n5uUJmvCMQ7WuR9yNIfpl1VZfrTSo/8UXQ==
+Message-ID: <1c679763-0a5f-4241-b100-d0c8c777ee04@bootlin.com>
+Date: Tue, 15 Dec 2026 08:31:44 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,22 +62,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
+To: Willem de Bruijn <willemb@google.com>, Andrew Lunn <andrew@lunn.ch>,
+ Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <willemb.b28a4a925e08@google.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <willemb.b28a4a925e08@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi!
+Hi Willem,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+> 
+> This series failed to apply on current net-next; please rebase and repost
+> as v2.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Yes it depends on this patch :
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+https://lore.kernel.org/netdev/b8b7363f-31de-459b-9afb-8d0055996709@bootlin.com/
+
+I thought it was applied, but no, I'll resend.
+
+Maxime
+
+> pw-bot: cr
+
