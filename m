@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797364680;
-	b=IkMhxgg/gn3ulmo+TXTJuGgBrziikaH7EEkfRnwvA4oX6h8Ana+jBv3vdwZ284sdIQlp
-	 HgqgH906JpKfzPm+j4IJ/kDDO2T/NXSSH9vCGog4vlGukBYNiICIZBZnVqcuFrRiYZ2Rv
-	 c7EOOx5QtlbfQwO0JVP/8ul883p4wqrW6xK+cbOH0M5/hLx7w+opZf4Lh9G4qYCGbfS4+
-	 prFtn42g0tao5kdUnLo09Pk10ZKdbSAMWdjQckptBsCKmWE2L6tFVOnrit8kRQ48ipjpA
-	 H2p3LG9Js66ETIexVigcA3YUJ668h35fVymQHncxMk6fso4QB/U6UhkURENtu4M33dw==
+	t=1797364802;
+	b=KHBaD5+vjeqXEV4yKyelwhsJyMT0sywjpEgxg7mV01m10V08Wi67Ew7OOugd7eTydJcs
+	 x0nZ/uuBfW9/rubT5wrkR7J7p9QIUYnSdkbAADVoTrJVsjduDkZiS6ZOfIL3DyM+CVdJY
+	 nwBPx9QScE24VJWvWFLSDExLL48abW9Jihzv4aUMuOZWU6vD/IF3Pe6L+RcyLKlBsWgOm
+	 1BivbYQ750ghaG0o+K0r+Fd+K+NFdVmbWDny2TrWfDfMpYf3XFH6pGkk16jNHUlkkmSDs
+	 lxKflCrit/CBe+2rZ3/VmEEZR4qQ291ze0aDLxtL+DFQByx7o1/Vjh5nIFuG0qeHZCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-	b=4+bphLzI6r9G+gPPu/hCYZnIcUkzPcE93IE9BCuTusifco/rhvhZ9r+8IIs8IKAmQTJC
-	 SagQdb8h/ZukQxxKHzaL2+FDawHMsHYdIT631dYfSU1ffTvIDvcLsu5Li8Rg+43NcH6PK
-	 Nqgt9DLOBD7jopWLJ0NtnwWf8WkWdIMjQyyThLioLWVexSbS6kl5JZvQYr7jaJHNOTMAo
-	 XKmWZ6rDgnFUNaPq7xhdzjkUCS2QarAzYUftwAL7jnE3Bd4mG08Sr+kizRtehJUHVDYy1
-	 hR6J6xh9zqGDlPDcKl+qNqAVpHT/RQoepOdj04mMylwyd5Ljmqezl354coqDZn+elwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364802;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S9fqqwZaUWPUvkqM02k03mu7736fEOiTSOZJriMLJpw=;
+	b=tpuvNWobYnEQvoAiMnL/NyLbpca2h3rk3nDWfjfi0fCCSBIFTaDPLoX57z1dOAq3GWll
+	 9ZYPhLXCpKtQIwz4QNaYx+7lvsPBZkHUfK6cuzgaNFi8ic7CWUj84oyk6S9TckU5T9f+d
+	 hAk02YpH0eEPpQiVZoB/kwJEqko6DP1YQOBIw5QRvj90NY6XmzWPaMztkSB/Ihfp3Nz+b
+	 0U/wrzcAV5PAGwhpl+tmm7z8KjQbTcd2p4HBf/6to640aPZN+u6YrUy49ebgczVXLlKXp
+	 s8I19MuoauNMLIT0/q+qLU1J5j0iSc6iEJ46e/rNOEmuezudJ+jUajBWmOJIFiOJn9g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=VeUf6DWZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YR0lA/MW";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB17606A339
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:00:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YR0lA/MW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797364802;
+	b=s5+YCisKyy+r+8Be3LRctlldSzsENPGz2YAzoEQo2FVjbsub9Mg3yq19TMzppspfdx3t
+	 MHA9paWrPuffizLgMhnh3fGEQEKCppMpOoMq7uU30TaJv1u7oxm1zqUFHWjSjSAVqAwA4
+	 4Jvf3QN9YOUElOTWudoGs+Ku9Jd4ipfBSGVT4/oBxdJ77ZZaWhmTmY7i4X6qttcNVA5a1
+	 8rjEDP2nKUyo3LektmM69ETUYT3weNzv7DsAd/mXjCozB/DIFLbTfPnuv2A+ceMMBpXUW
+	 r72/vWk88Ztfkeu/pjbFdYi7IJomM2VJT35HADCg4kK3RquvOIQJbJPbF1RKajD9iVQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797364802;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S9fqqwZaUWPUvkqM02k03mu7736fEOiTSOZJriMLJpw=;
+	b=AsYrY2gDn/yt/XwWMX9Q8vBNrq749sYTNmMNJDV7p1/R3Ih8dHTTTT5Hwjo7ozTSH44w
+	 MIDJIa022evGBj4cbBFBfUjYBVPvUoUt0cw/BC5YJTD6+LoKmfR4Q6xjT5zxXe2UbY1EL
+	 XYEoYbkhtgSM4/1/cjv8/dAN7opSDMcQEA/R6/9P6pUwp6S5z4QYWWU2Ohsn4citn3BH0
+	 sCIN1OoBTirmMNF9ebMDcRlxF/JFjJLw5/Q03PD2TWsr41Fm2VjB4Wvp5Bbh1lhk5wFuE
+	 D8HUVAbnWMAGxmm5hK6I8QdTQVrVsKyxcAwCLcR+dlbH6mP7JdBOtC4sAotYJoEAyVA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C100606A321
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C100606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=VeUf6DWZ
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so561528b3a.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:57:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797364679; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UO7dz57oQrcCoht2Zjysix99JKcsU67NROHE/UWgEFr7afXMRIg3MV71AheOzsZrpf
-         HTFoN0mK9YeuOUUIHyK5mPAiv9zHiAdQQDQinHmhc2jzpuWNAu+djMMaomVmlpOsjIDC
-         +1kVPkjR1ixtU7+GQ/T/cJDlWrdcn/p/ieXsgTbmuRI2lLF8/0iWaiu/8KcSxFReS0Oi
-         P8rB5Do2T3phb7hok+N4+asZKr9FZxcMIo53ct4pF5z4LNtxW9RQ+rOBaFnQXtUcArty
-         qkVfjlDvl2/clNlQGX9KfI7pWtu/LxGngAMdcm3S6fg2xuE4eWD77mVh6SZCs4mIxg4N
-         Ty0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-        fh=LKz6V3w5++odm+sGqqX+yXEuNrtQ1rj5ZfQmxa/UCZY=;
-        b=GA/BB2ajGIYHOAAfcenZ4HbNpup+uPYjNUhyxLVKmRPVJyXzDSwAww8mPxccAOmQxE
-         P20P86ZT+awY8OBIDNnRFUjaWeBWNIohmBBRRehQE0UL6I47kqsL9Nw8Mw3dPXLxkoAj
-         KhlSIBoYbVS5px/eqgFMUt488lu8SL3FKhNy0CHIN2whzUosVqoe5W8L0+u60of/kCBA
-         S6xvIgPuxc2FXEyn+Ea18Ebvg5GJrQAIKD1kCnogJNo3pt1XLqm4EJHq3+egzwNie/Na
-         QRmAjE2UJuCte9uE8WhNwfkmKonz+SPGsdYacUURGHfAUfDeTmn+SeSgiuBIbJ08PPZ5
-         3xMQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797364679; x=1797969479; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-        b=VeUf6DWZmVDRZC5OlWz8PCsUc6TfwvqhIDhPtDBIdIdl68Pg/l9DB32Df4pizF0Vmy
-         pwCK6uwSQpJDVEKOVn5UHosz62aAo4+zsbSgLpY+tGDjYkIlVrKVI/7ZNinh82mK7k8U
-         eKXCiAwWYVZpbMCsh6LC6XEO8Dck/R5dc9pnY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797364679; x=1797969479;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oysot4U2RoevpNhNwpFn69oFEieXgrgFnMiUIMDYOlc=;
-        b=Q9SCu57ovVv6q1XmG6UlKUUVw1AVdi9OOhKdbKgx0vj17wScwcyhMDiueSmtJxAZC9
-         QS6aQsLBRiOos6WJrLsV0yhTHN3SdAKpL+WkI8LcwiyN3EFYJ44Q1OBS7czQehPfcoin
-         UNKlp/F+U3qNrNVFiEqLhu4pAlJDcSv3RQQKg8QKzP0uGjILlp0y7aWkAzGahkEGMnS9
-         dyyFdpvwUEYDlfz2PabG4pSApDdBwIE85fAzVBWYlItHThwEoj9ZHd7+rj8q/IYq1ID1
-         lrYBO98qpfSO+/riuugwYjIXBhc3I1UeBZIO45cBLyE4NdAbCenI498bk7ET6nAZPBvq
-         pTvw==
-X-Gm-Message-State: AB4q+uF4Rlhb722DWHpCnFhLesq3cL1PYBdsLfnnwMnHXsLGK9mp9Qw7
-	p1VtC9MrUL/vK7wxlhlp3R6kol1WXhdWbkko2Jp4KQVUFGbchaI9GqwLiSG8ysXLBHo5wyMWy+K
-	GWgxuAaU8vunHSWHEWrjRBsFAXG+PolkeXnebaXW8
-X-Gm-Gg: AZFdTZfvJgVNmzTuMVLg48e4O8wUdFLPfn+cDj3HDruEoC2UI5LKcTACWSb2SVtiq37
-	8NRQc1LqS5RItqIqqA04xUKi1BTuZBnpi+xfFSo4U/NaoENPbb/H2yOoFnEI3wY20jbYdam5Hjk
-	GQKdlTyn48Mapax8lNVQ9Ew+Z+/2UKDVAn73KwBVemyPB0qQhcWBzJ69GM2anzGyzq8VxtD9t+9
-	qcwZOHqB8TfFoUV+85wFRcW6wDpLJGNLDpNRZT2cU7B4KJqoO+T4ji+QTtp/+a4qxyjY4+BOsNQ
-	6GnDnShN3QEfqsJgE5ZS6QiSMWnW6O43s0Zfzop1c25B11iIgdvuPeeWgRsFq7Ixi7cPE72C+2O
-	cFmwlQwgBE48j3DtYunu3oKjgJTAr/LTOTNdB265deNHgFbcvw72cHh1+NidaAe1/28woK/MOP1
-	A7WMe9hm3MeEpBXJDP3QI8QTxSIVH+lOY+b7mNqe6fBsNsblq/RBhwxBFQfJydZ5unf3NW0qrxf
-	PyWu7k=
-X-Received: by 2002:a05:6a00:9084:b0:881:8b53:f64 with SMTP id
- d2e1a72fcca58-8f08e0786cdmr84973b3a.59.1797364679395; Tue, 15 Dec 2026
- 11:57:59 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F0AF1F00936;
+	Tue, 15 Dec 2026 20:00:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797364802;
+	bh=S9fqqwZaUWPUvkqM02k03mu7736fEOiTSOZJriMLJpw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YR0lA/MWID0lJDSl3mtnaVZFD9ovshlX2zEMv5x8hfli3fEAqOxYXVHHjwA0ZzEfb
+	 +FXNhmbCgz4t7qJYdSaQ57QtD+wlVvyvIsVgYvsjyPTJ90uY0dfrlwaIRvXmz7BUFt
+	 a4eQIPrWxenU9OdgbaSs+N9JBo0zYo305scZWFvSrH2OMpCwtyRobqE1Xm/I4wLA9w
+	 dszjW31ygNKsB13YAaZ4tlWokKtFabNb3pQ3O2Syc3Zi1FQjFIQgWt3DVzUe5ndI7m
+	 yqet9GGEBbFfKgvRxc79dT54OBlf8GLd/s/knWRhGY3Ijl/FmcSO9f3ssq/TuHadez
+	 h0USAlMLffRAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 54C4A5430E;
+	Tue, 15 Dec 2026 20:00:00 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 13:59:56 -0600
+Subject: [PATCH net] net: mvpp2: cancel stats_work before freeing the port
+ on remove
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,70 +83,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
- <20261215180733.ntXzcWsr@linutronix.de> <CAM0EoM=ftT_3kgc3ju7G3kDweckbncciG00UbXnVted31qaLow@mail.gmail.com>
- <20261215192719.FnJszyqC@linutronix.de>
-In-Reply-To: <20261215192719.FnJszyqC@linutronix.de>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Tue, 15 Dec 2026 14:57:46 -0500
-X-Gm-Features: Aa3M54oCbt__hgBCCskI_9q9YQQYiLVX_wJgKwtN-JyKB0YPnWnkpqTiTPoQCwY
-Message-ID: <CAM0EoMkjgj6vii56BTSh8SOSKxr=NNXG4P9Uh6SA+Of3cA+q3A@mail.gmail.com>
-Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
- the per-CPU lock
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org, 
-	Victor Nogueira <victor@mojatatu.com>, Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l2870-v1-1-f77cd00a4b0d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADycIWsC/yWMQQqDMBQFryJv3YBJsBWvIi40/2t/lSiJloJ4d
+ 6NdzsDMjshBOKLKdgT+SpTZJ9CPDO7d+oGVUGKY3Dy10YUau21QkylfuXKWmLQtybaEFCyBe/n
+ dsxqeVzR/Gbfuw269NjiOE7GVyi9zAAAA
+X-Change-ID: 20261215-kbug-l2870-c3ded138d3ad
+To: Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, netdev@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797364800; l=2187;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=1lgSJCKVAulLL8UBAsKT/CH57Dapd6i5Q1h0oEUMLLY=;
+ b=kL0EL1YEqdmtAA7FAOzXolyuiGz1QiBEwPig2qRmNJA2qdBM7sliT9IK+SYXce/Ntg4tjqLVK
+ BUMk/mUsSMHCSL5spDEIxkMBvnoTtjk2e9edOC/kgYuX9wLqnn3TkAr
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 2:27=E2=80=AFPM Sebastian Andrzej Siewior
-<bigeasy@linutronix.de> wrote:
->
-> On 2026-12-15 14:07:55 [-0500], Jamal Hadi Salim wrote:
-> > On Tue, Dec 15, 2026 at 1:07=E2=80=AFPM Sebastian Andrzej Siewior
-> > <bigeasy@linutronix.de> wrote:
-> > >
-> > > On 2026-12-14 12:33:14 [-0500], Jamal Hadi Salim wrote:
-> > > =E2=80=A6
-> > > > across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callb=
-ack
-> > > > calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mi=
-rred
-> > > > redirect and can re-enter TC egress on the same CPU:
-> > > =E2=80=A6
-> > > > - on non-RT the nested call overwrites the shared state, so the out=
-er
-> > > >   fragment loop resumes with the inner call's dst, cb and L2 header=
-.
-> > >
-> > > Is this also an issue for non-RT? It overwrites the shared state, so
-> > > matters or no?
-> >
-> > It is real on non-RT too, but the ordering decides whether it bites =E2=
-=80=A6
-> > v3 removes the shared slot, so both cases are gone; i.e it was never
-> > an RT-only concern.
->
-> Okay. I was double checking because Fixes said
-> | Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_dat=
-a_storage")
->
-> Which is the commit where I introduced the RT-locking. If it is not
-> RT-only then it existed before that commit so Fixes should point
-> somewhere earlier.
->
+From: Zijie Zhao <zzjas98@gmail.com>
 
-True, c129412f74e9 introduced the feature, but re-entrancy into that
-path was never safe; the shared scratch was clobbered from the start.
-20d677d389e7 is where re-entry became fatal (RT deadlock, non-RT
-recursive-lock splat) and where the bh_lock/root_lock inversion
-enters, so that's the regression that earns "net" designation. The
-Some context: paragraph tries to explain this.
+mvpp2_ethtool_get_stats() starts the self-rearming stats_work even
+when the interface is down, and only mvpp2_stop() cancels it. If the
+port is down when the device is removed, mvpp2_port_remove() frees the
+net_device, which embeds the port and its stats_work, while the work
+is still pending, leading to a use-after-free when it runs.
 
-cheers,
-jamal
+Cancel the work after unregister_netdev() in mvpp2_port_remove(), and
+destroy gather_stats_lock only after that, once it has no users left.
+
+Found by a static analysis tool.
+
+Fixes: e5c500eb298a ("net: mvpp2: fix GOP statistics loop start and stop conditions")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/net/ethernet/marvell/mvpp2/mvpp2_main.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
+index 35adcee9aa24..d09a7f1e2660 100644
+--- a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
++++ b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
+@@ -7203,6 +7203,8 @@ static void mvpp2_port_remove(struct mvpp2_port *port)
+ 	int i;
+ 
+ 	unregister_netdev(port->dev);
++	cancel_delayed_work_sync(&port->stats_work);
++	mutex_destroy(&port->gather_stats_lock);
+ 	if (port->phylink)
+ 		phylink_destroy(port->phylink);
+ 	free_percpu(port->pcpu);
+@@ -7830,10 +7832,8 @@ static void mvpp2_remove(struct platform_device *pdev)
+ 
+ 	mvpp2_dbgfs_cleanup(priv);
+ 
+-	for (i = 0; i < priv->port_count; i++) {
+-		mutex_destroy(&priv->port_list[i]->gather_stats_lock);
++	for (i = 0; i < priv->port_count; i++)
+ 		mvpp2_port_remove(priv->port_list[i]);
+-	}
+ 
+ 	destroy_workqueue(priv->stats_queue);
+ 
+
+---
+base-commit: a6beb9999c18f98613e49465ff52132969d5f5e1
+change-id: 20261215-kbug-l2870-c3ded138d3ad
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
