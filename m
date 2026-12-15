@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359011;
-	b=NwPFVx6FEW5D8N8BN+9gG6UDoI30JwHAz2PldmlP6QHywF9pN+oKNcXWyTOyKquJIg93
-	 9fKaIv4EWkHm80WsYKIVyH868OufSPSIVW6/YRvlzicdWJJcFn4La0DkYAsReILOmsbm2
-	 mPI/JNnmiKGFE4kkFauIsB+Cy7m3+dVn160ZlUldn3V2m/LwkOKKTAyX0/0bBSGpV4YPy
-	 WFAVTOrK2nOpkmiAm7hCK/IRE41p/LuuzJS7O00dO1DN6W2M5r+pUa6O/+ZLBDcjZ5kNW
-	 J5lZUn+RoB6IFRgt524C10p9e4G+kvHZ1tX48cZ65uB3e8PrZ+pqW+BiIb6LtwjG7Rg==
+	t=1797359135;
+	b=hHh1oMw3NRGt8Ueie495MXWp+2872kIWPdJUymoJ2lPCSGO46J9i2WX9aISYCuQrk8y+
+	 ZnsqDY+VYEYeFVSX2Ezs6/gBE2d82gxVQVQYi+fjrKhiNkQtkmFDOhteFrAFjnzghRt7v
+	 JIE2ls2IvqEYBLLdiXzLG+UjPW1s2PiPewEt1NqAfp4R42J8dS9eTE6p1+JuKG4QtBbn0
+	 1UTmWoczgArllB3Ldo6EoxO4OrcpJKHacX/IW0/ob7np6yOlM4v/7DDXvP1foVrgErzBK
+	 pAKvyqyGtHFXkNPKqOB7pCB8dBakHcIxRaUy6M1Y3WZlTS8v0KtUKrYfjyWojKHcPRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359011;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D05rV5vK4xKdx8QBaJfdvfr7Xeypy+JApvWmPQVPpyk=;
-	b=qk8XEJtrKDzbPC8qi0VUWpv6ppphBMC59hOO+PiZ603I+K0wR/D6AKypLrbRKcMFw7YG
-	 mugufSk3ORi/jRxCr/eqvzYY95NFr+B6xhdffVElOWi8Gm8SxPFvyOUW2B6bkoJDUS/zz
-	 m9Gr89YqRVvGXgdoneZxyCPWCS8mvNGjwUSQRD/gD2WickzgfGBQUxmXKrb8DbzPSz0/w
-	 ZRTnHlHI37dKErTurbRgSO+X54kSmFEHprmtu4M9gMJOM1HELGLn7o/QvAwVJQ4JJkTSc
-	 MPq6UrUYIx4ZEeLbv8n9jjr6YWmVD/BtXr7ERnMqAz7MG5rucBS/OsZ+auf8XGHo66w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359135;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=ecx9MXq/iX2GXiPpAGzzCaUSZArCMsuW78rfzy7qA5k=;
+	b=08KK1n0I2RzAuFk2hNnb8D+ig4+Qhye6BMDzBucPl8DTweD4UFjTrniD6ajIZDnlX5h2
+	 MDYRwKjO1j6Aru4Eb6U5LS7bjQ19nUaiIhWiD0kbBuq7X7saBmnzUhrJH+R1dsmfWGA3B
+	 mT4EgxH+cUrtcKyOMiXopDNt9XBlqVriXX+aq/JlIG08CR6njjq2D9LQzlDbCvIz6R3yZ
+	 nWzmwgXLLKUPNfAC0bROj0KTbvL2tQ4hPE6390bSCg6gqwK1634PnK3/jByMMmXe7iIfc
+	 4g3xyXBFRLKKl6xwb3fnVfEvhzWtBr9H9tO2CEA8oWILGA0LCrCh01XqukUzSm60Jxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa5s6fT+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nQTBJKSX;
+	arc=none smtp.remote-ip=117.135.210.9
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDEB606A324
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A18606A31D;
+	Tue, 15 Dec 2026 18:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A18606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa5s6fT+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 327741F0156B
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:23:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359011;
-	bh=D05rV5vK4xKdx8QBaJfdvfr7Xeypy+JApvWmPQVPpyk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aa5s6fT+3jNdv8T8J3khRwGRbFanEm5h42qvSIniYoaOcoK+OIsOEblXSbK2mFeEH
-	 Grm53FupVfEGOX1wKkjGgYg1enrCy6o13SO6eXzT9lePYj0vc8nfHrjLwySui5NIEO
-	 6h4xOKpLObNUyKFKv9ipA2DON/Si9M6dvqUbWmXWFYENrqTZjsMviGUiL8VrqpHK+1
-	 NkrNpMV6PTRkR3rOHTY92G/IAPx4ZzK64pnv4CaxFd5gWVeR61SqxX3SO82vzZOLlI
-	 7M7U2U6Si6CskJoel4t3QkFD0YeoQifMJsEiJ7H7oJr499jyhZywcRyDGfwd4FlByg
-	 OXYMbHZOFsUVw==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so10922071fa.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:23:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFfjYfsP9Lrdhsl+MNnAA3L3qU1ZIx0VVUBBMBahdhMcJh8AhGhFaQmTarLt99KfPPQU8rcTq4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtny3r+REZpjcB/Vaq3JxspRv7QevK8M0VTrC4m2SLhs94Ohdk
-	lOcLZDBD+WFRl1klhHslkMMkghyvhUb8yUeXjJw6v7IJdFr10T/UKT99Wz+T2WuXI0btiWdhR63
-	6r2eOWQ+SLCy+xADSLJUJXlkiZXvG2qLw54GWPV/G
-X-Received: by 2002:a05:6512:3d8b:b0:5bf:f1fe:6c0e with SMTP id
- 2adb3069b0e04-5c51892208fmr3611703e87.30.1797359009561; Tue, 15 Dec 2026
- 10:23:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nQTBJKSX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ec
+	x9MXq/iX2GXiPpAGzzCaUSZArCMsuW78rfzy7qA5k=; b=nQTBJKSXJHvSUcEKXR
+	f5tTPzpTklm8fQ5eVBJCjrNpDT841RhRyjsmxAz5ui2lMi5SknA4UiUC+ZSHQTWr
+	2MGvwKHP52z8yj4lMj08a90MDMBbwVvrlUDI5kRfTo1WnA0cZP7/QaUA2VAPZ1TO
+	F6La+Ifv2YpDe1RdqyFE1hkVI=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3F07jhSFrxRojEg--.31608S2;
+	Wed, 16 Dec 2026 02:24:37 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Jianbo Liu <jianbol@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: Re: [PATCH net] bonding: wait for an RCU grace period before freeing slave SA state
+Date: Wed, 16 Dec 2026 02:24:29 +0800
+Message-Id: <20261215182429.2291667-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212101552.1371904-1-pointerliu@126.com>
+References: <20261212101552.1371904-1-pointerliu@126.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,94 +69,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com> <1797358464.571a96e4613e0f53@bacik.io>
-In-Reply-To: <1797358464.571a96e4613e0f53@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 15 Dec 2026 10:23:15 -0800
-X-Gmail-Original-Message-ID: <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
-X-Gm-Features: Aa3M54ouitX7TZbrAoDiPFUzh6mJ6AYq3zJHUidXlMZBIyukaVbPTYx0M0vhiko
-Message-ID: <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <eric.dumazet@gmail.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3F07jhSFrxRojEg--.31608S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRsYFZUUUUU
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlwW9RWshheVGeAAA3+
 
-On Tue, Dec 15, 2026 at 10:20=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
-:
->
-> On Tue, Dec 15, 2026 at 09:26:46AM -0800, Andy Lutomirski wrote:
-> > I've actually thought about this quite a lot, and I like the concept.
-> > Sadly I think the formulation you gave has a big hole in it that will
-> > either make it have quite limited utility with normal software or will
-> > make it unsound: non-OFD paths.  The big obvious ones are cwd and
-> > root.  If you have an F_OFD_SEAL_WRITE OFD to a directory (did you
-> > really mean to omit that from the list?) and you fchdir to it, then
-> > you have just exposed the struct path without the associated struct
-> > file.
->
-> It's the first one.  A sealed directory always has F_OFD_SEAL_BENEATH, an=
-d
-> then fchdir(), fchroot(), open_tree() and everything else that turns the =
-file
-> into a path fails.  That's in patch 7, I should've put it in the cover le=
-tter
-> too.
+On Sat, 12 Dec 2026 18:15:52 +0800, Zizhen Liu wrote:
+> Move deleted SAs onto a temporary list in the first pass, call
+> synchronize_rcu() once if any deleted SA requires xdo_dev_state_free(), and
+> then restore the entries to bond->ipsec_list and free their driver state.
 
-Oh, so "BENEATH" doesn't mean that openat is restricted to only
-operating beneath?  It means that you can't use it for resolution at
-all?
+Please drop this patch. It misses the symmetric
+XFRM_STATE_DEAD delete path in bond_ipsec_add_sa_all() and calls
+synchronize_rcu() under RTNL.
 
->
-> So you can use it as a dirfd, but not as the cwd or root of normal softwa=
-re.
-> That's enough for what I want it for, and FreeBSD doesn't allow fchdir() =
-with
-> FD_RESOLVE_BENEATH either.  If somebody needs more than that, we can put =
-the
-> seals into fs_struct like you say, and then fchdir() can keep them instea=
-d of
-> failing.
->
-> > Less insurmountably, there are whole lot of code paths that use
-> > struct path and forget the association with the struct file
-> > internally.  And there is even code that never has a struct file to
-> > begin with, including basically every *at API that doesn't actually
-> > open the result.
->
-> That's why I left out F_OFD_SEAL_WRITE.  For a directory you'd have to ch=
-eck
-> it in all of those places, and for a file you can just open it read-only =
-and
-> add F_OFD_SEAL_REOPEN.  F_OFD_SEAL_BENEATH doesn't have that problem, bec=
-ause
-> it's only about the lookup, and that has the file.
->
-> If you want to pass a read-only directory, you can clone the mount with
-> open_tree(), make that read-only and seal it.  In v2, mount_setattr() is =
-going
-> to fail for a sealed directory too.  But you need CAP_SYS_ADMIN to clone =
-it,
-> so it's not as nice as what you describe in your brain dump.
+Sorry for the noise,
+Zizhen Liu
 
-Hmm.
+pw-bot: rejected
 
-How would this interact with my brain dump if someone were to
-implement the latter?  I think my brain dump is both prettier and more
-generally useful :)
-
---Andy
