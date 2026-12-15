@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303606;
-	b=PLuaUy9uf8dzagLt7fDqVmvACt3btiv+DdiCR28YJgqtIyS8B1rcIparcEFnVpxJe8rw
-	 xyFfzgNFmA+d5MVN4UnMmYkp0sqiBbVv0jpQg9gybenVMdcp4DvH42w2+dMtu+jwuFARq
-	 S9jmeimxBaaVwt43s0nBuqTiB4xbmB2yENbbUw3OCv57fY7E5h8FAOlchntR5pvSc5Rv1
-	 bg5hzTKLNarqB8PPQ8N9T83I+1z069+hJfoXIBVOxj0e0SAGWDoPlOoXleBB12gFYwIfw
-	 diFDh3VxF81i7wboc674ObTB5KNRzGr5F0Jb8yDC6Xhhs8TGLzltgkvX+vZjXVG5DBA==
+	t=1797303609;
+	b=BbA3Y7YpUtiIl46VcXCTw85laTSsBy7znmwPH4XnuElGDPd8ZkEpd/0FHNnDvf8H410U
+	 C+kHEsap3DEDUe96FWtuzq4QbCS/pbbvrcl1ltxT995cNdkvXJb9hBHQ1kWvAL4FI0gt0
+	 zsS022pnLfrUd/M49jHHfbUXX0kcMEhUad2NuZuVqGXV/o3KPRE87J2C0PfKGd+dR8l7Z
+	 ZadLAZXHvTASdCQGE3hsisnLe+pr7L2r4ASReSPNRnBnp0pDfug4XP21y5RgYNq+QxKh3
+	 NbtR2BnKIvxmv7gBpT/3/6etdXiCdbS4jbfPBHucao6ofY+EWKDnMvNpseZDeawVRIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303609;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=8+r8SdFixeXUU00NEx5N+CFeAEUVlr4VViqZpJZloSM=;
-	b=w4DiyyazJSo12sy+R0uOBzNIxb10Oi0ujqmd3xLL6dZ54xNiOTIN7DeRpvaSRIs/6JA0
-	 DMH7XlEsrdqEG+0RBWXQRKPR0C/sLbc4M+RNCrbxOlhYfzKbrf4feqbmaekkaTurHFeQ4
-	 CcqTmLQi6j5PARAKttyOpt3IPoojfB7jyfwD0i1djdxBwz0STP2R6qFVWi4DH5sTgCmHY
-	 2x6V14T4rjx44NvcD0pL56Hwu4qGP+RXhtkdAVAfjRO4MWHqFOIMA4NvW5n8k00Wge+9Q
-	 yT4sgCqn/3krck6Ya2GOHllWJD4QwsNLOI1HP67N0JULsXu9D4ZRNgcfKrhBzxwd6ng==
+	bh=clwsBXe8At8CET+pOQ7JH782k/ibSYfUzmTZjFw/ph4=;
+	b=tDFk2Zc96TC12p3CpmWLZBh1+iCeNpTIce26pwpnyp8nKlxenGOZY6D1i16R7auBw9nv
+	 bth1EcQR3bwhqWwwdIgpU9WGVvAMK1ithr6vmu+h4Rbf9RqTfxmRMCvVd23VZzTdpHrMT
+	 KJKOQ08zuATqrXkKJQPDfSpad31sFj/EQHadMffL4kyLqQZ7ClkXySkygjaqcwIRoR0iU
+	 eAblyWleqW9kfGMwyj1yeVkKZ9+cAG/EMf9zmvJbzFoiYM7YDbs5PRKicPGz1QKNHTmEB
+	 i96FgwjRUDFucsl+pLqNotAXNtWH2fRD+rV/LWtrFpAAKC9JvC3rCjwdOs3AdgIoThQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8hEYJXw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U8//WgBn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D171F606A31F;
-	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5738606A32F;
+	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8hEYJXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6358D1F00936;
-	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8//WgBn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292681F01566;
+	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303606;
-	bh=8+r8SdFixeXUU00NEx5N+CFeAEUVlr4VViqZpJZloSM=;
+	s=k20260515; t=1797303609;
+	bh=clwsBXe8At8CET+pOQ7JH782k/ibSYfUzmTZjFw/ph4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=j8hEYJXwCuVac8yUKL0u2pZwBnFR4POo/3PqzbmkHQVn1r4gNtnC1KGXWRbwM7SVD
-	 Cypvz5OgcgtY/ZHt7Ry2jGQFHDGTMNT56koExmwPw0F0l89eevDCHIVHwopB3MmkJN
-	 1MKZa+CoDhht/juimywInIuzYqsBnWhZSEx8InygE3RkdgXspUrPKNvz50VBDUXCCy
-	 w6eBzl2HmKQ6MEba17uF80BFchNeaUZ+AsM0rxkLR3EePAZAGwd67BkVjJJ6lVXhu0
-	 FwOKpTiHVUXIKUfs12NtZrAoFSutPvLUq/9Swr8csock5cjyVUb+W48zIs98C9bWf4
-	 hrKPP4/J2KzYA==
+	b=U8//WgBnrPwTIng/rEZfWjBlPbxkbPyjbsC4lvAA/hlw5TC18i523fql/wdPmpDoG
+	 5AFWf3DP0gsIlnw/csjWIDNmme/AQvQ0mFm+zrB3hMeqy/mVkpV1fAf9GN7I73C3/w
+	 bWdfl91fGyVuGsRZ+jPmXs5V5eThvOkK0r30lqqvHmdFVEI5SCuBh9JjrvV5apaGOP
+	 HjrwOIuu/rNt3Qrka7PytNOc+fPdpMCoaOHUHLK4GtYImykeMjx3mBK2u/6/lWkaby
+	 2Mkh5RyCbMEsdCx0sRgDxCByXS8ky8U9J/kcf/n4TebviJJUZauBigXesx9n1uPS0/
+	 0/yDRf5P7yfQQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BB13805CDB;
-	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA983805CDB;
+	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
+Subject: Re: [PATCH net V2] net/mlx5e: Drain old TX SQs before activating new
+ channels
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730360490.3819725.4145613117681542899.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 03:00:04 +0000
-References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-In-Reply-To: 
- <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-To: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard_=3Cjensemil=2Eschulzostergaard=40?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	=?utf-8?q?microchip=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: UNGLinuxDriver@microchip.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+ <179730360765.3819725.17417643639662401715.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 03:00:07 +0000
+References: <20261210091312.2494124-1-tariqt@nvidia.com>
+In-Reply-To: <20261210091312.2494124-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ dtatulea@nvidia.com, gal@nvidia.com, jacob.e.keller@intel.com,
+ leon@kernel.org, linux-rdma@vger.kernel.org, lirongqing@baidu.com,
+ mbloch@nvidia.com, richardcochran@gmail.com, rjethwani@everpuredata.com,
+ saeedm@nvidia.com, horms@kernel.org, vadim.fedorenko@linux.dev
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 8 Dec 2026 15:21:17 +0100 you wrote:
-> Add support for the port counters. The chip counters are 32 bit wide,
-> so the driver keeps a 64 bit software copy of each counter, and a
-> delayed work reads the counters of all used ports every 3 seconds to
-> catch the wraps. The fastest wrapping counters are the octet counters,
-> which wrap in 13.7 seconds at 2.5 Gbps.
+On Thu, 10 Dec 2026 11:13:12 +0200 you wrote:
+> On devices with tis_tir_td_order, the old channels are closed only
+> after the new ones are activated. A flow's WQEs still pending on an old
+> SQ can then execute after its newer ones on a new SQ, reordering its
+> packets and corrupting kTLS TX records.
 > 
-> The counters are reported through the standard ethtool MAC, PHY, MAC
-> control, pause and RMON statistics and through get_stats64. Counters
-> that have no standard place, such as the drop and per priority
-> counters, are reported through ethtool -S.
+> Drain the old TX SQs before activating the new channels. On timeout,
+> close the old channels first, as before the deferred closure.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] net: dsa: lan9645x: add port statistics
-    https://git.kernel.org/netdev/net-next/c/7a02f53f22e1
+  - [net,V2] net/mlx5e: Drain old TX SQs before activating new channels
+    https://git.kernel.org/netdev/net-next/c/26db42b8baeb
 
 You are awesome, thank you!
 -- 
