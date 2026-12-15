@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=171.64.64.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797371233;
-	b=S+54pXK3GSexWAT2x7iDO/omBtS7piJq5QvwhJqvFqV65bCdL53MknSK+NXkAakY2HpV
-	 UTeKZorypihUGinzjCW7q5SvIgZby72k/5u7TtVVVYp0WL3vmJE7w2WuTo1bf+RklpAe+
-	 anVGI7IV8o33eMStu7weWie6GfnMcAj1RP+Cu3+JjPKrCAwAQp7NiR82DB94c4OfE6Xpc
-	 aHECw3gBqxzy1/WdJMuHyBA7V4g1d3KKx4W5d722DRCSVDKKiQqFtey0OIEgn1CTz6MFZ
-	 TJW9oCEfSmz2EtEYwhQq1r69D3wLNNLwnMyAqAbBqzC7T9u+QB8YbvMdv9g1O03b2Iw==
+	b=pLcCtnmy/ROgkTrs72TEtniI3FGr57OqFdvIB7i9iNYMXg7qelpgri+sROp6c1vMrIL5
+	 2vq+01Gbka4a3hWrU+cOuPWAv31juZQh/wS21za+xweHtUCmz7MoFyII0HjjslsQXwAg6
+	 WIbz+gv+1VCKhQQSM5dM2uhae4i36W82fNgdw3hK8ewmYlFNJo7V5YGDGohfrbJJD8St+
+	 8ozLduItNE8x6xDRe2bESqE7aSYgNS6cENO2TROFk89KLIxEHyv+6Xzh1UlfEf1QZirFD
+	 kXmlLf/utQoWnC/1MODmKJVizICN0LCj9HyW72tyhhJwngxaUeVOGvwZuQMChnkn6LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797371233;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Score:X-Spam-Checker-Version:
 	 X-Scan-Signature;
-	bh=W5BMaOWLOhZudFO5twQl0Z1VFOYYxV5QEgB3ev6G/Kc=;
-	b=SrsNs9QCaDMOtUPoKltT6w5tzWEaWkzfvuugkqk1esBF01IrBSTbIgGksaRQakFErj0g
-	 Hnpe05uNuKeJE6nENHq4QvrznXiJo22KmbLI9ISwXy1W8C6YzqxVT9RT8raBo5nnqFxMC
-	 KJWW/tyUBOpLdw8YWohRrp0gEZj1+pEJumoxnlcdo0eAHOIIwmxte5eyDJLKLCpMrJlFi
-	 djoIIjIej76uKNW+ZVSu+58yuZ1OFnJLhdIgrL+F+e912Ba2+0yKhITIf8I8QpcEbWt09
-	 CWhCSQk+LHqnPtaTheM7Kpg/ZMkm4SJ+TkA3Qen4v3gQ31BYKtOM97cFjM4/MI4q1dw==
+	bh=DT0Q3bZgykRmdUb8nNCHFt4kIGRAA7JySmVV6RFRSnc=;
+	b=mjPTe4+7lDB7i+5SgPAwg58PPByDLlIXTiJ0Dg092LYjFgzxIh4SzztTjAMfeFZAEeKt
+	 IaH1SIICAulxHvKWPIxVocmW5u0wU2qYbC2CNqDEclvHQVNICfJYL3mT3taMNrF61divz
+	 OiegAS5lk+gUhM3SYj4/e1EK3mRnPsU1vpoEORt7/pJNq4N0cRvSJq6VSgPbmrzRaLXZn
+	 kWwcCOzlUkdfRfeQCTrYTtWokQisT6E4ZxwzdMcmciK7sAqQx44Ag+Mne6dCPiJ7tWp1k
+	 UOt5C99wHJZ/A3T50+LosDEJ3SwUEzlyggrKp0Mes365D/CIye0ghfu6RxSmMtlRQgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cs.stanford.edu;
 	spf=pass smtp.mailfrom=cs.stanford.edu;
-	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=XzT8v7SX;
+	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=IHHdTv8a;
 	arc=none smtp.remote-ip=171.64.64.25
 Received: from smtp1.cs.Stanford.EDU (smtp1.cs.stanford.edu [171.64.64.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A9D606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6FC606A327
 	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 21:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A9D606A326
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB6FC606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=XzT8v7SX
+	dkim=pass (2048-bit key) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=IHHdTv8a
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=cs.stanford.edu; s=cs2308; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=W5BMaOWLOhZudFO5twQl0Z1VFOYYxV5QEgB3ev6G/Kc=; t=1797371232; x=1798235232; 
-	b=XzT8v7SXeHtV8ISC90cuHFw9A4k2y5nMcdb0XWaoaqHif5ceIPMi9jt5WNvarci8lsIhzjrxr3A
-	NWqSLfkZRRcut5MCD6TYzXu9CZ3+k7oFjZSaKFqU3WmsbXar/4hntJNsmFmec886CoaHUfyhJhC/P
-	kjnmc2a9/rvdEBh8cqIEAVo6VHxgpN5xNsGsXItGZL6eay4hVRj6huJ5h3yVAodXjqozJDpvM6lY3
-	dGCvU97PDQAiAoSFCu5+bFT6Prs/TU4tOPOqf5XQcJR7VXjzh716yn3+bdb/oTiEIRZ+va+147Y5g
-	KHqZMYhsMXfF37EH4kE/a8+sH6XlzwY/1CMA==;
+	bh=DT0Q3bZgykRmdUb8nNCHFt4kIGRAA7JySmVV6RFRSnc=; t=1797371232; x=1798235232; 
+	b=IHHdTv8asQHwNWZH8qPxMcX6DWZKJ0FCHUAOtZDyG/j8VPSqW/iHu0b6XXNHJnQsn0Z1L8vTaFa
+	6GzlScBB/LAD2ameSSK0HINRjz+Ny1G+EjReQAsd5mpep51mad+AdeMfFVz1ibMIzeFEzPkCJaDn2
+	JsjChrepseyhHL64Ls+kkaSD2DXM2A1AM4FGoPPs5b3jta1M2MKXuZ/IXB01fzaMBj3rAXAzUV2cE
+	fNgZhXcNwndGeDuWpuUhhJxVNZE4u3wmPrJX3qxUwCHLVLDcxQE+BcAecQe2OWMM00telxWPXeg93
+	hSN3qYUcfqfgzeZoj1zLo1itDnnMQG9L6clg==;
 Received: from gnat-2.stanford.edu ([171.64.77.62]:60462 helo=cs.stanford.edu)
 	by smtp1.cs.Stanford.EDU with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.94.2)
 	(envelope-from <ouster@cs.stanford.edu>)
-	id 1xdaMS-0001NT-Sm; Tue, 15 Dec 2026 13:47:06 -0800
+	id 1xdaMY-0001NT-6o; Tue, 15 Dec 2026 13:47:12 -0800
 From: John Ousterhout <ouster@cs.stanford.edu>
 To: netdev@vger.kernel.org
 Cc: pabeni@redhat.com,
@@ -61,9 +61,9 @@ Cc: pabeni@redhat.com,
 	linux-doc@vger.kernel.org,
 	corbet@lwn.net,
 	John Ousterhout <ouster@cs.stanford.edu>
-Subject: [PATCH net-next v21 01/15] net: homa: define user-visible API for Homa
-Date: Tue, 15 Dec 2026 13:46:21 -0800
-Message-ID: <20261215214635.67984-2-ouster@cs.stanford.edu>
+Subject: [PATCH net-next v21 04/15] net: homa: create homa_tx_pool.h and homa_tx_pool.c
+Date: Tue, 15 Dec 2026 13:46:24 -0800
+Message-ID: <20261215214635.67984-5-ouster@cs.stanford.edu>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215214635.67984-1-ouster@cs.stanford.edu>
 References: <20261215214635.67984-1-ouster@cs.stanford.edu>
@@ -78,389 +78,773 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Spam-Score: -101.0
-X-Scan-Signature: afbb6022ebcf875afa433248af97014c
+X-Scan-Signature: 933f0e569ec7d209f86871474e527b56
 
-Note: for man pages, see the Homa Wiki at:
-https://homa-transport.atlassian.net/wiki/spaces/HOMA/overview
+These files manage reusable pools of pages (one per NUMA node), which
+are used to hold the data of outgoing Homa messages.
 
 Signed-off-by: John Ousterhout <ouster@cs.stanford.edu>
 
 ---
 Changes for v21:
-* Restructure sendmsg API to use the control buffer in a more traditional
-  fashion.
-* Add HOMAIOCRELEASE ioctl to release receive buffers without invoking
-  recvmsg.q
-
-Changes for v20:
-* Fix bug in ioctl number reservation in ioctl_number.rst (negative range).
-* Ensure that homa_info has the same size on 32- and 64-bit machines.
-
-Changes for v19:
-* Change ioctl numbers to use numbers not currently in use.
-
-Changes for v18:
-* Fix types to conform to Linux standards (e.g. __u64 instead of size_t)
-
-Changes for v16:
-* Implement HOMAIOCINFO ioctl.
-
-Changes for v14:
-* Add "WITH Linux-syscall-note" SPDX license note
-
-Changes for v11:
-* Add explicit padding to struct homa_recvmsg_args to fix problems compiling
-  on 32-bit machines.
-
-Changes for v9:
-* Eliminate use of _Static_assert
-* Remove declarations related to now-defunct homa_api.c
-
-Changes for v7:
-* Add HOMA_SENDMSG_NONBLOCKING flag for sendmsg
-* API changes for new mechanism for waiting for incoming messages
-* Add setsockopt SO_HOMA_SERVER (enable incoming requests)
-* Use u64 and __u64 properly
+* Fix arithmetic and pointer-related bugs.
+* Create tx_page_pools for every NUMA node, not just those with
+  associated cores.
+* Add support for memoryless nodes.
+* Improve support for hotplugging.
+* Use kvfree instead of kfree where appropriate.
+* Add support for PREEMPT_RT (use local locks for core-specific data).
 ---
- .../userspace-api/ioctl/ioctl-number.rst      |   1 +
- MAINTAINERS                                   |   7 +
- include/uapi/linux/homa.h                     | 297 ++++++++++++++++++
- 3 files changed, 305 insertions(+)
- create mode 100644 include/uapi/linux/homa.h
+ net/homa/homa_tx_pool.c | 583 ++++++++++++++++++++++++++++++++++++++++
+ net/homa/homa_tx_pool.h | 149 ++++++++++
+ 2 files changed, 732 insertions(+)
+ create mode 100644 net/homa/homa_tx_pool.c
+ create mode 100644 net/homa/homa_tx_pool.h
 
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-index dbe46204099..e41852da6d6 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -256,6 +256,7 @@ Code  Seq#    Include File                                             Comments
-                                                                        <mailto:zapman@interlan.net>
- 'h'   00-1F  linux/hpet.h                                              conflict!
- 'h'   80-8F  fs/hfsplus/ioctl.c
-+'h'   90-9F  uapi/linux/homa.h
- 'i'   00-3F  linux/i2o-dev.h                                           conflict!
- 'i'   0B-1F  linux/ipmi.h                                              conflict!
- 'i'   80-8F  linux/i8k.h
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0675dbf094a..7d93aee8163 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12234,6 +12234,13 @@ F:	lib/test_hmm*
- F:	mm/hmm*
- F:	tools/testing/selftests/mm/*hmm*
- 
-+HOMA TRANSPORT PROTOCOL
-+M:	John Ousterhout <ouster@cs.stanford.edu>
-+S:	Maintained
-+W:	https://homa-transport.atlassian.net/wiki/spaces/HOMA
-+F:	include/uapi/linux/homa.h
-+F:	net/homa/
-+
- HONEYWELL ABP2030PA PRESSURE SENSOR SERIES IIO DRIVER
- M:	Petre Rodan <petre.rodan@subdimension.ro>
- L:	linux-iio@vger.kernel.org
-diff --git a/include/uapi/linux/homa.h b/include/uapi/linux/homa.h
+diff --git a/net/homa/homa_tx_pool.c b/net/homa/homa_tx_pool.c
 new file mode 100644
-index 00000000000..05e0816372d
+index 00000000000..763272093fe
 --- /dev/null
-+++ b/include/uapi/linux/homa.h
-@@ -0,0 +1,297 @@
-+/* SPDX-License-Identifier: BSD-2-Clause OR GPL-2.0+ WITH Linux-syscall-note */
++++ b/net/homa/homa_tx_pool.c
+@@ -0,0 +1,583 @@
++// SPDX-License-Identifier: BSD-2-Clause OR GPL-2.0+
 +
-+/* This file defines the kernel call interface for the Homa
-+ * transport protocol.
++/* This file manages a reusable pools of pages (one per NUMA node), that
++ * are used to hold the data of outgoing Homa messages. Homa uses these
++ * custom pools rather than, say, page_pools because Homa can free pages
++ * from its pools more aggressively than in page_pool. And, this module
++ * also implements a one-page cache page per core to use for allocating
++ * smaller chunks of tx memory.
 + */
 +
-+#ifndef _UAPI_LINUX_HOMA_H
-+#define _UAPI_LINUX_HOMA_H
++#include "homa_impl.h"
++#include "homa_tx_pool.h"
 +
-+#include <linux/in.h>
-+#include <linux/in6.h>
-+#include <linux/socket.h>
-+#include <linux/types.h>
++DEFINE_PER_CPU(struct homa_tx_pool_core, homa_tx_pool_core);
 +
-+/* IANA-assigned Internet Protocol number for Homa. */
-+#define IPPROTO_HOMA 146
++static void frag_page_set(skb_frag_t *frag, struct page *page)
++{
++	frag->netmem = page_to_netmem(page);
++}
 +
 +/**
-+ * define HOMA_MAX_MESSAGE_LENGTH - Maximum bytes of payload in a Homa
-+ * request or response message.
++ * homa_tx_pool_init() - Invoked when a struct homa is created; initializes
++ * information related to this module.
++ * @homa:        Shared information about the Homa transport; pool-related
++ *               fields are assumed to have been initialized to zero.
++ * Return:       0 for success, negative errno on error
 + */
-+#define HOMA_MAX_MESSAGE_LENGTH 1000000
++int homa_tx_pool_init(struct homa *homa)
++{
++	u64 min_kb;
++	int i, nid;
++
++	min_kb = 3 * HOMA_MAX_MESSAGE_LENGTH;
++	do_div(min_kb, 1000);
++	homa->tx_page_pool_min_kb = min_kb;
++
++	/* Create a page pool for each NUMA node. */
++	homa->max_numa = -1;
++	for_each_node(nid) {
++		struct homa_tx_pool *pool;
++
++		pool = kzalloc_obj(*pool, GFP_KERNEL);
++		if (!pool)
++			goto error;
++		spin_lock_init(&pool->mutex);
++		homa->tx_pools[nid] = pool;
++		homa->max_numa = nid;
++	}
++
++	/* Associate each core with the appropriate NUMA node. */
++	for_each_possible_cpu(i) {
++		struct homa_tx_pool_core *tx_core;
++		int nid;
++
++		nid = homa_tx_pool_mem_nid(i);
++		tx_core = &per_cpu(homa_tx_pool_core, i);
++		local_lock_init(&tx_core->preempt_lock);
++		tx_core->nid = nid;
++	}
++	pr_notice("%s found max NUMA node %d\n", __func__, homa->max_numa);
++	return 0;
++
++error:
++	homa_tx_pool_cleanup(homa);
++	return -ENOMEM;
++}
 +
 +/**
-+ * define HOMA_BPAGE_SIZE - Number of bytes in pages used for receive
-+ * buffers. Must be power of two.
++ * homa_tx_pool_mem_nid() - Given a core number, return the NUMA node id
++ * that will be used by default for allocating memory on that core. This may
++ * be different from core's NUMA node if core's NUMA node is memoryless.
++ * @core:   Core whose memory NUMA node is needed.
++ * Return:  See above.
 + */
-+#define HOMA_BPAGE_SIZE (1 << HOMA_BPAGE_SHIFT)
-+#define HOMA_BPAGE_SHIFT 16
-+
-+/**
-+ * define HOMA_MAX_BPAGES - The largest number of bpages that will be required
-+ * to store an incoming message.
-+ */
-+#define HOMA_MAX_BPAGES ((HOMA_MAX_MESSAGE_LENGTH + HOMA_BPAGE_SIZE - 1) >> \
-+		HOMA_BPAGE_SHIFT)
-+
-+/**
-+ * define HOMA_MIN_DEFAULT_PORT - The 16 bit port space is divided into
-+ * two nonoverlapping regions. Ports 1-32767 are reserved exclusively
-+ * for well-defined server ports. The remaining ports are used for client
-+ * ports; these are allocated automatically by Homa. Port 0 is reserved.
-+ */
-+#define HOMA_MIN_DEFAULT_PORT 0x8000
-+#define HOMA_NUM_DEFAULT_PORTS (0x10000 - HOMA_MIN_DEFAULT_PORT)
-+
-+/**
-+ * struct homa_sendmsg_args - Provides information needed by Homa's
-+ * sendmsg; passed to sendmsg using the msg_control field.
-+ */
-+struct homa_sendmsg_args {
-+	/**
-+	 * @id: 0 means a new request is being sent; nonzero means the
-+	 * message is a reply to the given id.
++int homa_tx_pool_mem_nid(int core)
++{
++	/* This function regrettably duplicates code from __next_zones_zonelist,
++	 * which isn't exported for modules.
 +	 */
-+	__u64 id;
++	enum zone_type highest = gfp_zone(GFP_ATOMIC);
++	int nid = cpu_to_node(core);
++	struct zoneref *z;
++
++	if (nid >= 0 && nid < MAX_NUMNODES) {
++		for (z = node_zonelist(nid, GFP_ATOMIC)->_zonerefs;
++		z->zone; z++) {
++			if (zonelist_zone_idx(z) <= highest)
++				return zone_to_nid(z->zone);
++		}
++	}
++
++	/* Shouldn't ever get here; fall back to some node with memory
++	 * (only impact will be poor caching of pages).
++	 */
++	return first_node(node_states[N_MEMORY]);
++}
++
++/**
++ * homa_tx_pool_cleanup() - Invoked when a struct homa is deleted; cleans
++ * up information related to this module.
++ * @homa:  Overall information about the Homa transport. Once this module
++ *         returns, the APIs in this file must not be used with @homa.
++ */
++void homa_tx_pool_cleanup(struct homa *homa)
++{
++	int i, j;
++
++	for_each_possible_cpu(i) {
++		struct homa_tx_pool_core *tx_core;
++
++		tx_core = &per_cpu(homa_tx_pool_core, i);
++		if (tx_core->page) {
++			put_page(tx_core->page);
++			tx_core->page = NULL;
++			tx_core->page_size = 0;
++			tx_core->allocated = 0;
++		}
++	}
++
++	for_each_node(i) {
++		struct homa_tx_pool *pool = homa->tx_pools[i];
++
++		if (!pool)
++			continue;
++		for (j = pool->avail - 1; j >= 0; j--)
++			put_page(pool->pages[j]);
++		pool->avail = 0;
++		kfree(pool);
++		homa->tx_pools[i] = NULL;
++	}
++
++	kfree(homa->tx_pages_to_free);
++	homa->tx_pages_to_free = NULL;
++	homa->tx_pages_to_free_slots = 0;
++}
++
++/**
++ * homa_tx_pool_alloc() - Allocate a block of memory in one or more
++ * fragments.
++ * @homa:        Shared information about the Homa transport.
++ * @length:      Total number of bytes to allocate.
++ * @num_frags:   Number of fragments of storage initially available at **frags;
++ *               modified to hold the total number of fragments
++ *               allocated.
++ * @frags:       Pointer to pointer to space in which to store fragments;
++ *               if this initial space is insufficient to hold all of the
++ *               fragments needed, will be overwritten with a block
++ *               dynamically allocated with kvmalloc.
++ * Return:       On success, returns the NUMA node id on whose behalf the
++ *               memory was allocated; this should be passed into
++ *               homa_tx_pool_free when freeing the frags. On error, returns
++ *               a negative errno.
++ */
++int homa_tx_pool_alloc(struct homa *homa, int length, int *num_frags,
++		       skb_frag_t **frags)
++{
++	struct homa_tx_pool_core *tx_core;
++	struct homa_tx_pool *tx_pool;
++	skb_frag_t *cur_frags = *frags;
++	int max_frags = *num_frags;
++	int bytes_left = length;
++	int frags_allocated = 0;
++	skb_frag_t *frag;
++	int nid;
++	int err;
++
++	/* Asssure atomicity with respect to SoftIRQ invocations or
++	 * task preemption (so we can access per-core info without races).
++	 */
++	local_bh_disable();
++	local_lock_nested_bh(&homa_tx_pool_core.preempt_lock);
++	tx_core = &per_cpu(homa_tx_pool_core, smp_processor_id());
++	nid = READ_ONCE(tx_core->nid);
++	tx_pool = homa->tx_pools[nid];
++
++	while (bytes_left  > 0) {
++		/* Expand the frag array if needed. */
++		if (frags_allocated == max_frags) {
++			skb_frag_t *new_frags;
++			int num_new, order;
++
++			/* If this is the first time we've expanded the array,
++			 * get enough space to meet all our needs with
++			 * high-order pages. If it's the second time, we must
++			 * not have been able to allocate high-order pages, so
++			 * assume fragments will only hold a single page.
++			 */
++			if (cur_frags == *frags)
++				order = HOMA_TX_PAGE_ORDER;
++			else
++				order = 0;
++			num_new = ((bytes_left + (PAGE_SIZE << order) - 1) >>
++				   (PAGE_SHIFT + order)) + frags_allocated;
++			new_frags = kvmalloc_array(num_new, sizeof(*new_frags),
++						   GFP_ATOMIC);
++			if (!new_frags) {
++				err = -ENOMEM;
++				goto error;
++			}
++			memcpy(new_frags, cur_frags,
++			       frags_allocated * sizeof(*new_frags));
++			if (cur_frags != *frags)
++				kvfree(cur_frags);
++			cur_frags = new_frags;
++			max_frags = num_new;
++		}
++
++		frag = &cur_frags[frags_allocated];
++		err = __homa_tx_pool_alloc_frag(tx_core, tx_pool, bytes_left,
++						frag);
++		if (err != 0)
++			goto error;
++		frags_allocated++;
++		bytes_left -= skb_frag_size(frag);
++	}
++	local_unlock_nested_bh(&homa_tx_pool_core.preempt_lock);
++	local_bh_enable();
++	*frags  = cur_frags;
++	*num_frags = frags_allocated;
++	return nid;
++
++error:
++	homa_tx_pool_free(homa, nid, frags_allocated, cur_frags);
++	if (cur_frags != *frags)
++		kvfree(cur_frags);
++	*num_frags = 0;
++	local_unlock_nested_bh(&homa_tx_pool_core.preempt_lock);
++	local_bh_enable();
++	return err;
++}
++
++/**
++ * __homa_tx_pool_alloc_frag() - Allocate space for a single fragment.
++ * Caller must have disabled interrupts.
++ * @tx_core:   Core-specific information to use for the allocation.
++ * @pool:     NUMA-specific page pool to use for allocation, if needed.
++ * @length:    Desired length: actual length of fragment may be less
++ *             than this.
++ * @frag:      Store information about the allocated fragment here. Its
++ *             length may be less than @length. A reference will be taken
++ *             on its page.
++ * Return:     0 for success, otherwise a negative errno.
++ */
++int __homa_tx_pool_alloc_frag(struct homa_tx_pool_core *tx_core,
++			      struct homa_tx_pool *pool, int length,
++			      skb_frag_t *frag)
++{
++	struct page *page;
++	int page_size;
++
++	/* See if the allocation can be handled with the core's cached page. */
++	if (tx_core->page_size - tx_core->allocated >= length) {
++		get_page(tx_core->page);
++		frag_page_set(frag, tx_core->page);
++		frag->offset = tx_core->allocated;
++		skb_frag_size_set(frag, length);
++		tx_core->allocated += length;
++		if (tx_core->allocated == tx_core->page_size) {
++			put_page(tx_core->page);
++			tx_core->page = NULL;
++			tx_core->page_size = 0;
++			tx_core->allocated = 0;
++		}
++		return 0;
++	}
++
++	/* Must allocate a new page. */
++	page = homa_tx_pool_alloc_page(tx_core, pool, &page_size);
++	if (!page)
++		return -ENOMEM;
++	frag_page_set(frag, page);
++	frag->offset = 0;
++	skb_frag_size_set(frag, min(page_size, length));
++
++	/* Retain the leftover part of the page as the core's cached page,
++	 * if it has more space available than the current cached page.
++	 */
++	if (tx_core->page_size - tx_core->allocated <
++	    page_size - skb_frag_size(frag)) {
++		if (tx_core->page)
++			put_page(tx_core->page);
++		get_page(page);
++		tx_core->page = page;
++		tx_core->page_size = page_size;
++		tx_core->allocated = skb_frag_size(frag);
++	}
++	return 0;
++}
++
++/**
++ * homa_tx_pool_alloc_page() - Allocate a new page for skb allocation for a
++ * given core. Any existing page is released.
++ * @tx_core:    Core-specific info; the page will be allocated using the pool
++ *              for this core.
++ * @pool:      NUMA-specific page pool to use for allocation, if needed.
++ * @length:     The length of the allocated page (if any) will be stored here.
++ * Return:      The allocated page (with reference count 1) or NULL if
++ *              no page could be allocated.
++ */
++struct page *homa_tx_pool_alloc_page(struct homa_tx_pool_core *tx_core,
++				     struct homa_tx_pool *pool, int *length)
++{
++	struct page *page;
++
++	/* Step 1: can we reuse the core's cached page? */
++	page = tx_core->page;
++	if (page && page_ref_count(page) == 1) {
++		*length = tx_core->page_size;
++		tx_core->page = NULL;
++		tx_core->page_size = 0;
++		tx_core->allocated = 0;
++		return page;
++	}
++
++	/* Step 2: can we retrieve a page from the pool for this NUMA node? */
++	if (pool->avail) {
++		spin_lock_bh(&pool->mutex);
++
++		/* Must recheck: could have changed before locked. */
++		if (pool->avail) {
++			pool->avail--;
++			if (pool->avail < pool->low_mark)
++				pool->low_mark = pool->avail;
++			page = pool->pages[pool->avail];
++			spin_unlock_bh(&pool->mutex);
++			*length = HOMA_TX_PAGE_SIZE;
++			return page;
++		}
++		spin_unlock_bh(&pool->mutex);
++	}
++
++	/* Step 3: can we allocate a big page? */
++	page = alloc_pages(GFP_ATOMIC | __GFP_COMP | __GFP_NOWARN |
++			   __GFP_NORETRY, HOMA_TX_PAGE_ORDER);
++	if (likely(page)) {
++		*length = HOMA_TX_PAGE_SIZE;
++		return page;
++	}
++
++	/* Step 4: can we allocate a normal page? */
++	page = alloc_page(GFP_ATOMIC);
++	if (likely(page)) {
++		*length = PAGE_SIZE;
++		return page;
++	}
++	return NULL;
++}
++
++/**
++ * homa_tx_pool_free() - Release one or more fragments previously allocated
++ * by homa_tx_pool_alloc.
++ * @homa:        Shared information about the Homa transport.
++ * @nid:         NUMA node used to allocate the fragments (returned by
++ *               homa_tx_pool_alloc); used to cache fragments with that
++ *               node instead of freeing.
++ * @num_frags:   Number of fragments at *frags.
++ * @frags:       Pointer to array of fragments to free; must not be used
++ *               after this function returns.
++ */
++void homa_tx_pool_free(struct homa *homa, int nid, int num_frags,
++		       skb_frag_t *frags)
++{
++	struct homa_tx_pool *pool;
++	int i;
++
++	if (num_frags <= 0)
++		return;
++
++	pool = homa->tx_pools[nid];
++	spin_lock_bh(&pool->mutex);
++	for (i = 0; i < num_frags; i++) {
++		struct page *page = skb_frag_page(&frags[i]);
++
++		/* Don't save this page for future use unless it is "full
++		 * size". Also, if the page doesn't actually live on the
++		 * given NUMA node (perhaps that node ran out of space so the
++		 * page was allocated on another node) then don't cache it;
++		 * hopefully there will be space on the NUMA node available
++		 * in the future.
++		 */
++		if (compound_order(page) == HOMA_TX_PAGE_ORDER &&
++		    page_to_nid(page) == nid &&
++		    page_ref_count(page) == 1 &&
++		    pool->avail < HOMA_TX_POOL_LIMIT) {
++			pool->pages[pool->avail] = page;
++			pool->avail++;
++		} else {
++			put_page(page);
++		}
++	}
++	spin_unlock_bh(&pool->mutex);
++}
++
++/**
++ * homa_tx_pool_gc() - This function is invoked occasionally; its
++ * job is to gradually release pages from the page pools back to
++ * Linux, based on sysctl parameters such as tx_page_frees_per_sec.
++ * It also updates NUMA hints for cores.
++ * @homa:  Overall information about the Homa transport.
++ */
++void homa_tx_pool_gc(struct homa *homa)
++{
++	int i, max_low_mark, min_pages, release, release_max;
++	struct homa_tx_pool *max_pool;
++	u64 now = homa_clock();
++
++	if (now < homa->tx_page_free_time)
++		return;
++
++	/* Free pages every 0.5 second. */
++	homa->tx_page_free_time = now + (500 * homa_clock_khz());
++
++	/* Make sure we have space in which to collect pages to free. */
++	release_max = homa->tx_page_frees_per_sec / 2;
++	if (homa->tx_pages_to_free_slots < release_max) {
++		struct page **old = homa->tx_pages_to_free;
++
++		homa->tx_pages_to_free = kmalloc_array(release_max,
++						       sizeof(struct page *),
++						       GFP_ATOMIC);
++		if (homa->tx_pages_to_free) {
++			kfree(old);
++			homa->tx_pages_to_free_slots = release_max;
++		} else {
++			/* Couldn't allocate space; reuse existing space
++			 * and reduce how many pages we'll free.
++			 */
++			homa->tx_pages_to_free = old;
++			release_max = homa->tx_pages_to_free_slots;
++		}
++	}
++
++	/* Find the pool with the largest number of pages that haven't
++	 * been used recently.
++	 */
++	max_low_mark = -1;
++	for (i = 0; i <= homa->max_numa; i++) {
++		struct homa_tx_pool *pool = homa->tx_pools[i];
++
++		if (!pool)
++			continue;
++		spin_lock_bh(&pool->mutex);
++		if (pool->low_mark > max_low_mark) {
++			max_low_mark = pool->low_mark;
++			max_pool = pool;
++		}
++		pool->low_mark = pool->avail;
++		spin_unlock_bh(&pool->mutex);
++	}
++
++	/* Collect pages to free (but don't free them until after
++	 * releasing the lock, since freeing is expensive).
++	 */
++	spin_lock_bh(&max_pool->mutex);
++	min_pages = (int)((((u64)homa->tx_page_pool_min_kb * 1000) +
++			   (HOMA_TX_PAGE_SIZE - 1)) >> HOMA_TX_PAGE_SHIFT);
++
++	/* Note: may need to adjust max_low_mark to reflect changes made
++	 * while lock wasn't held.
++	 */
++	if (max_low_mark > max_pool->low_mark)
++		max_low_mark = max_pool->low_mark;
++	release = max_low_mark - min_pages;
++	if (release > release_max)
++		release = release_max;
++	for (i = 0; i < release; i++) {
++		max_pool->avail--;
++		homa->tx_pages_to_free[i] = max_pool->pages[max_pool->avail];
++	}
++	max_pool->low_mark = max_pool->avail;
++	spin_unlock_bh(&max_pool->mutex);
++
++	/* Free the pages that were collected. */
++	for (i = 0; i < release; i++) {
++		struct page *page = homa->tx_pages_to_free[i];
++
++		put_page(page);
++	}
++
++	/* Check each core to make sure its NUMA node is still correct
++	 * (the value will only change in the face of hotplug updates).
++	 */
++	for_each_possible_cpu(i) {
++		struct homa_tx_pool_core *tx_core;
++		int nid;
++
++		nid = homa_tx_pool_mem_nid(i);
++		tx_core = &per_cpu(homa_tx_pool_core, i);
++		if (READ_ONCE(tx_core->nid) != nid)
++			WRITE_ONCE(tx_core->nid, nid);
++	}
++}
++
++/**
++ * homa_copy_to_frags() - Copy a block of data into an array of fragments.
++ * @filler:    Describes the current position in the array of fragments;
++ *             will be updated to reflect the copied data.
++ * @src:       Copy bytes from here into the fragments.
++ * @num_bytes: Number of bytes to copy.
++ * Return:     0 for success; -EINVAL if there isn't enough room in the
++ *             fragments for the new bytes.
++ */
++int homa_copy_to_frags(struct homa_frag_filler *filler, void *src,
++		       int num_bytes)
++{
++	int p_off, copied, p_len;
++	int bytes_this_frag;
++	struct page *p;
++	u8 *src_cur;
++
++	src_cur = src;
++	while (num_bytes > 0) {
++		if (filler->offset >= skb_frag_size(filler->frag)) {
++			filler->frag++;
++			filler->num_frags--;
++			if (filler->num_frags <= 0)
++				return -EINVAL;
++			filler->offset = 0;
++		}
++		bytes_this_frag = min(num_bytes,
++				      skb_frag_size(filler->frag) -
++				      filler->offset);
++		skb_frag_foreach_page(filler->frag,
++				      skb_frag_off(filler->frag) +
++				      filler->offset, bytes_this_frag, p,
++				      p_off, p_len, copied) {
++			u8 *vaddr = kmap_local_page(p);
++
++			memcpy(vaddr + p_off, src_cur, p_len);
++			kunmap_local(vaddr);
++			src_cur += p_len;
++		}
++		filler->offset += bytes_this_frag;
++		num_bytes -= bytes_this_frag;
++	}
++	return 0;
++}
++
++/**
++ * homa_copy_iter_to_frags() - Copy data from an iterator (presumably
++ * referring to user-space data) into an array of fragments.
++ * @filler:    Describes the current position in the array of fragments;
++ *             will be updated to reflect the copied data.
++ * @iter:      Copy bytes from here into the fragments.
++ * @num_bytes: Number of bytesto copy.
++ * Return:     0 for success; -EINVAL if there isn't enough room in the
++ *             fragments for the new bytes.
++ */
++int homa_copy_iter_to_frags(struct homa_frag_filler *filler,
++			    struct iov_iter *iter, int num_bytes)
++{
++	int p_off, copied, p_len;
++	int bytes_this_frag;
++	struct page *p;
++
++	while (num_bytes > 0) {
++		if (filler->offset >= skb_frag_size(filler->frag)) {
++			filler->frag++;
++			filler->num_frags--;
++			if (filler->num_frags <= 0)
++				return -EINVAL;
++			filler->offset = 0;
++		}
++		bytes_this_frag = min(num_bytes,
++				      skb_frag_size(filler->frag) -
++				      filler->offset);
++		skb_frag_foreach_page(filler->frag,
++				      skb_frag_off(filler->frag) +
++				      filler->offset, bytes_this_frag, p,
++				      p_off, p_len, copied) {
++			int result;
++			u8 *vaddr = kmap_local_page(p);
++
++			result = copy_from_iter(vaddr + p_off, p_len, iter);
++			kunmap_local(vaddr);
++			if (result != p_len)
++				return -EFAULT;
++		}
++		filler->offset += bytes_this_frag;
++		num_bytes -= bytes_this_frag;
++	}
++	return 0;
++}
+diff --git a/net/homa/homa_tx_pool.h b/net/homa/homa_tx_pool.h
+new file mode 100644
+index 00000000000..93f170dc604
+--- /dev/null
++++ b/net/homa/homa_tx_pool.h
+@@ -0,0 +1,149 @@
++/* SPDX-License-Identifier: BSD-2-Clause OR GPL-2.0+ */
++
++/* This module manages a pool of memory pages used for outgoing sk_buffs. */
++
++#ifndef _HOMA_TX_POOL_H
++#define _HOMA_TX_POOL_H
++
++#include <linux/percpu-defs.h>
++
++/**
++ * define HOMA_TX_PAGE_ORDER - exponent (power of two) determining how
++ * many pages to allocate in a high-order page for skb pages (e.g.,
++ * 2 means allocate in units of 4 pages).
++ */
++#define HOMA_TX_PAGE_ORDER 4
++
++/**
++ * define HOMA_TX_PAGE_SIZE - number of bytes corresponding to HOMA_PAGE_ORDER.
++ */
++#define HOMA_TX_PAGE_SIZE (PAGE_SIZE << HOMA_TX_PAGE_ORDER)
++
++/**
++ * define HOMA_TX_PAGE_SHIFT: HOMA_PAGE_SIZE == 1 << HOMA_TX_PAGE_SHIFT
++ */
++#define HOMA_TX_PAGE_SHIFT (PAGE_SHIFT + HOMA_TX_PAGE_ORDER)
++
++/**
++ * struct homa_tx_pool - A cache of free pages available for use.
++ * Each page is of size HOMA_TX_PAGE_SIZE, and a given pool is dedicated for
++ * use by a single NUMA node.
++ */
++struct homa_tx_pool {
++	/** @mutex: Used to synchronize access to the fields in this struct. */
++	spinlock_t mutex;
++
++	/** @avail: Number of free pages currently in the pool. */
++	int avail;
 +
 +	/**
-+	 * @completion_cookie: Used only for request messages; will be
-+	 * returned by recvmsg when the RPC completes. Typically used to
-+	 * locate app-specific info about the RPC.
++	 * @low_mark: Low water mark: smallest value of avail since the
++	 * last time homa_tx_pool_gc reset it.
 +	 */
-+	__u64 completion_cookie;
++	int low_mark;
++
++#define HOMA_TX_POOL_LIMIT 1000
 +
 +	/**
-+	 * @id_out: Used only for request messages. If nonzero, it is
-+	 * the user-space address of a __u64; the id of the new RPC will be
-+	 * stored there.
++	 * @pages: Pointers to pages that are currently free; the ref count
++	 * is 1 in each of these pages.
 +	 */
-+	__u64 id_out;
-+
-+	/**
-+	 * @flags: OR-ed combination of bits that control the operation.
-+	 * See below for values.
-+	 */
-+	__u32 flags;
-+
-+	/** @reserved: Not currently used, must be 0. */
-+	__u32 reserved;
++	struct page *pages[HOMA_TX_POOL_LIMIT];
 +};
 +
-+/* Flag bits for homa_sendmsg_args.flags (see man page for documentation):
-+ */
-+#define HOMA_SENDMSG_PRIVATE       0x01
-+#define HOMA_SENDMSG_VALID_FLAGS   0x01
-+
 +/**
-+ * struct homa_recvmsg_args - Provides information needed by Homa's
-+ * recvmsg; passed to recvmsg using the msg_control field.
++ * struct homa_tx_pool_core - Stores core-specific information related to
++ * tx memory allocation. All values are assumed to be zero initially.
 + */
-+struct homa_recvmsg_args {
++struct homa_tx_pool_core {
 +	/**
-+	 * @id: (in/out) Initial value is 0 to wait for any shared RPC;
-+	 * nonzero means wait for that specific (private) RPC. Returns
-+	 * the id of the RPC received.
++	 * @preempt_lock: used to prevent preemption while accessing the
++	 * fields of this struct. Needed on PREEMPT_RT in addition to disabling
++	 * BHs, since with PREEMPT_RT another task can run on a core while BHs
++	 * are disabled.
 +	 */
-+	__u64 id;
++	local_lock_t preempt_lock;
 +
 +	/**
-+	 * @completion_cookie: (out) If the incoming message is a response,
-+	 * this will return the completion cookie specified when the
-+	 * request was sent. For requests this will always be zero.
++	 * @page: a page of data that is "owned" by this core and used for
++	 * allocation on this core (or NULL). This pointer is included in
++	 * the page's reference count.
 +	 */
-+	__u64 completion_cookie;
++	struct page *page;
 +
 +	/**
-+	 * @num_bpages: (in/out) Number of valid entries in @bpage_offsets.
-+	 * Passes in bpages from previous messages that can now be
-+	 * recycled; returns bpages from the new message.
++	 * @page_size: total number of bytes in @page (including any
++	 * already allocated).
 +	 */
-+	__u32 num_bpages;
-+
-+	/** @reserved: Not currently used, must be 0. */
-+	__u32 reserved;
++	int page_size;
 +
 +	/**
-+	 * @bpage_offsets: (in/out) Each entry is an offset into the buffer
-+	 * region for the socket pool. When returned from recvmsg, the
-+	 * offsets indicate where fragments of the new message are stored. All
-+	 * entries but the last refer to full buffer pages (HOMA_BPAGE_SIZE
-+	 * bytes) and are bpage-aligned. The last entry may refer to a bpage
-+	 * fragment and is not necessarily aligned. The application now owns
-+	 * these bpages and must eventually return them to Homa, using
-+	 * bpage_offsets in a future recvmsg invocation.
++	 * @allocated: number of (initial) bytes in @page that have already
++	 * been allocated for use.
 +	 */
-+	__u32 bpage_offsets[HOMA_MAX_BPAGES];
++	int allocated;
++
++	/**
++	 * @nid: The identifier for the preferred NUMA node that will be
++	 * used to allocate memory for this core (index of pool within
++	 * homa->tx_pools). This value only affects performance: if it is
++	 * incorrect then pages may not be cached for the core.
++	 */
++	int nid;
 +};
-+
-+/** define SO_HOMA_RCVBUF: setsockopt option for specifying buffer region. */
-+#define SO_HOMA_RCVBUF 10
++DECLARE_PER_CPU(struct homa_tx_pool_core, homa_tx_pool_core);
 +
 +/**
-+ * define SO_HOMA_SERVER: setsockopt option for specifying whether a
-+ * socket will act as server.
++ * struct homa_frag_filler - Used to iterate over an array of skb_frag_t's
++ * to copy data into them.
 + */
-+#define SO_HOMA_SERVER 11
-+
-+/** struct homa_rcvbuf_args - setsockopt argument for SO_HOMA_RCVBUF. */
-+struct homa_rcvbuf_args {
-+	/** @start: Address of first byte of buffer region in user space. */
-+	__u64 start;
-+
-+	/** @length: Total number of bytes available at @start. */
-+	__u64 length;
-+};
-+
-+/**
-+ * struct homa_rpc_info - Used by HOMAIOCINFO to return information about
-+ * a specific RPC.
-+ */
-+struct homa_rpc_info {
-+	/**
-+	 * @id: Identifier for the RPC, unique among all RPCs sent by the
-+	 * client node. If the low-order bit is 1, this node is the server
-+	 * for the RPC; 0 means we are the client.
-+	 */
-+	__u64 id;
-+
-+	/** @peer: Address of the peer socket for this RPC. */
-+	union {
-+		struct __kernel_sockaddr_storage storage;
-+		struct sockaddr_in in4;
-+		struct sockaddr_in6 in6;
-+	} peer;
++struct homa_frag_filler {
++	/** @frag: Fragment currently being filled (in an array of frags). */
++	skb_frag_t *frag;
 +
 +	/**
-+	 * @completion_cookie: For client-side RPCs this gives the completion
-+	 * cookie specified when the RPC was initiated. For server-side RPCs
-+	 * this is zero.
++	 * @offset: Offset within @frag where the next byte of data should be
++	 * stored.
 +	 */
-+	__u64 completion_cookie;
++	int offset;
 +
 +	/**
-+	 * @tx_length: Length of the outgoing message in bytes, or -1 if
-+	 * the sendmsg hasn't yet been called.
++	 * @num_frags: Number of fragments in the array including @frag:
++	 * if this reaches zero then we have run out of space.
 +	 */
-+	__s32 tx_length;
-+
-+	/**
-+	 * @tx_sent: Number of bytes of the outgoing message that have been
-+	 * transmitted at least once.
-+	 */
-+	__u32 tx_sent;
-+
-+	/**
-+	 * @tx_granted: Number of bytes of the outgoing message that the
-+	 * receiver has authorized us to transmit (includes unscheduled
-+	 * bytes).
-+	 */
-+	__u32 tx_granted;
-+
-+	/** @reserved: Reserved for future use. */
-+	__u32 reserved;
-+
-+	/**
-+	 * @rx_length: Length of the incoming message, in bytes. -1 means
-+	 * the length is not yet known (this is a client-side RPC and
-+	 * no packets have been received).
-+	 */
-+	__s32 rx_length;
-+
-+	/**
-+	 * @rx_remaining: Number of bytes in the incoming message that have
-+	 * not yet been received.
-+	 */
-+	__u32 rx_remaining;
-+
-+	/**
-+	 * @rx_gaps: The number of gaps in the incoming message. A gap is
-+	 * a range of bytes that have not been received yet, but bytes after
-+	 * the gap have been received.
-+	 */
-+	__u32 rx_gaps;
-+
-+	/**
-+	 * @rx_gap_bytes: The total number of bytes in gaps in the incoming
-+	 * message.
-+	 */
-+	__u32 rx_gap_bytes;
-+
-+	/**
-+	 * @rx_granted: The number of bytes in the message that the sender
-+	 * is authorized to transmit (includes unscheduled bytes).
-+	 */
-+	__u32 rx_granted;
-+
-+	/**
-+	 * @flags: Various single-bit values associated with the RPC:
-+	 * HOMA_RPC_BUF_STALL:  The incoming message is currently stalled
-+	 *                      because there is insufficient receiver buffer
-+	 *                      space.
-+	 * HOMA_RPC_PRIVATE:    The RPC has been created as "private"; set
-+	 *                      only on the client side.
-+	 * HOMA_RPC_RX_READY:   The incoming message is complete and has
-+	 *                      been queued waiting for a thread to call
-+	 *                      recvmsg.
-+	 * HOMA_RPC_RX_COPY:    There are packets that have been received,
-+	 *                      whose data has not yet been copied from
-+	 *                      packet buffers to user space.
-+	 */
-+	__u16 flags;
-+#define HOMA_RPC_BUF_STALL    1
-+#define HOMA_RPC_PRIVATE      2
-+#define HOMA_RPC_RX_READY     4
-+#define HOMA_RPC_RX_COPY      8
++	int num_frags;
 +};
 +
 +/**
-+ * struct homa_info - In/out argument passed to HOMAIOCINFO. Fields labeled
-+ * as "in" must be set by the application; other fields are returned to the
-+ * application from the kernel.
++ * homa_frag_filler_init() - Initialize a frag filler.
++ * @filler:     Struct to initialize.
++ * @num_frags:  Number of fragments available to fill.
++ * @frags:      First in array of @num_frags fragments.
 + */
-+struct homa_info {
-+	/**
-+	 * @rpc_info: (in) Address of memory region in which to store
-+	 * information about individual RPCs. Actual type is
-+	 * "struct homa_rpc_info *".
-+	 */
-+	__u64 rpc_info;
++static inline void homa_frag_filler_init(struct homa_frag_filler *filler,
++					 int num_frags, skb_frag_t *frags)
++{
++	filler->frag = frags;
++	filler->offset = 0;
++	filler->num_frags = num_frags;
++}
 +
-+	/**
-+	 * @rpc_info_length: (in) Number of bytes of storage available at
-+	 * rpc_info.
-+	 */
-+	__u64 rpc_info_length;
++int          homa_copy_iter_to_frags(struct homa_frag_filler *filler,
++				     struct iov_iter *iter, int num_bytes);
++int          homa_copy_to_frags(struct homa_frag_filler *filler, void *src,
++				int num_bytes);
++int          homa_tx_pool_alloc(struct homa *homa, int length, int *num_frags,
++				skb_frag_t **frags);
++int          __homa_tx_pool_alloc_frag(struct homa_tx_pool_core *tx_core,
++				       struct homa_tx_pool *pool, int length,
++				       skb_frag_t *frag);
++struct page *homa_tx_pool_alloc_page(struct homa_tx_pool_core *tx_core,
++				     struct homa_tx_pool *pool, int *length);
++void         homa_tx_pool_cleanup(struct homa *homa);
++void         homa_tx_pool_free(struct homa *homa, int nid, int num_frags,
++			       skb_frag_t *frags);
++void         homa_tx_pool_gc(struct homa *homa);
++int          homa_tx_pool_init(struct homa *homa);
++int          homa_tx_pool_mem_nid(int core);
 +
-+	/**
-+	 * @bpool_avail_bytes: Number of bytes in the buffer pool for incoming
-+	 * messages that is currently available for new messages.
-+	 */
-+	__u64 bpool_avail_bytes;
-+
-+	/** @port: Port number handled by this socket. */
-+	__u32 port;
-+
-+	/**
-+	 * @num_rpcs: Total number of active RPCs (both server and client) for
-+	 * this socket. The number stored at @rpc_info will be less than this
-+	 * if @rpc_info_length is too small.
-+	 */
-+	__u32 num_rpcs;
-+
-+	/**
-+	 * @error_msg: Provides additional information about the last error
-+	 * returned by a Homa-related kernel call such as sendmsg, recvmsg,
-+	 * or ioctl. Not updated for some obvious return values such as EINTR
-+	 * or EWOULDBLOCK.
-+	 */
-+#define HOMA_ERROR_MSG_SIZE 104
-+	char error_msg[HOMA_ERROR_MSG_SIZE];
-+};
-+
-+/* I/O control calls on Homa sockets.*/
-+#define HOMAIOCINFO  _IOWR('h', 0x90, struct homa_info)
-+#define HOMAIOCRELEASE _IOW('h', 0x91, struct homa_recvmsg_args)
-+
-+#endif /* _UAPI_LINUX_HOMA_H */
++#endif /* _HOMA_TX_POOL_H */
 -- 
 2.53.0
 
