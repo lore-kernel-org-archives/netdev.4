@@ -1,47 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328061;
-	b=HHOgCAfehuPsNQMvB48H+2Lhg866MbYgAa/qNXPrSUhlOOEWc36jRJy+3T8OyuppTXQA
-	 OKR9U38xsJCgn5ZdRzKQvCb8Elgre5IswZraU5iejtepZY8ZNwOv0X2w++QJPVUUkMNvd
-	 C4zmTcfyponTES5tQ1jT1fQlPtiZsoJQMrYlfaQz4oEMPVUCTqN6Cr4fKN8ZARnOMk0tP
-	 iXWFQLrfQ/7L3NZkvAn+7K+exba5QGARwwRLiXHBlWpBr/fUsMwjTx8cPKCb2C2Dm7Bms
-	 w0yPsGvh5I6x1NF1Gbx9UVFvoKdUTNo5XvMCdz7ncjnBDQb+49Tc7+chRVdiyn/kF7w==
+	t=1797328106;
+	b=xpfcyNCIyqXiG2Xnc3ReHaCyfjvLPNRUaS5lJqOH0DxxaQvhV7kUSq3bkBeDWY/GM3bE
+	 xjba0z04FlN0LM7H2AQHoxZHYuYaMqVYnzTOAkxxc127fxOhjISJfKJQvDrBDaSQYl9o5
+	 sgY4XBCHbFZX7Knvq3PtB7/S8GXgpeDYUTvsF1q9O+DXzaKkWpg63DBdcmZZZG/lW25ZL
+	 c4CP5ZfEhVroQSeSapTwI7R55IdO/LCLe/3spcGheKvvlYJek9MzcKspMAqToFX4N6JLh
+	 KDVjpXLKCaEjGp7TTJq57cPRY9jOzX6sM8th3/lL36E+1WEQjyL6MGzj1lucW2aYO3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328061;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WLNgLCcUNuvWrVBaqGL+LP+6veUqe5ihHccdCLTUhnw=;
-	b=I8p1Sov63q8AhY2Zk3aWAdHruG7RBV2+E3k9oC9ogY8VJO/plWy7lXhTYJLheyIe59J5
-	 m8kmVXs8jxtyWHm/C0RuTSQxj+0UliWF2zR8BjAaLDtq66T3aJkRJ9qxQJ/C3sbwcJXzu
-	 H+BXf+mq4sEq4QwsAePtek9PyZCc+IglIjQ773mWNkMgejULLimsMzGFiRL1w6nHRYSY3
-	 D+AjAV10GXu5KarwEAcPKa8Uhl0YOhQzHylR362hkb1YPrEUgVFCYjWeO269Rdvx4w+L8
-	 CgZUCTNWgWVh62zio205bSiBKPcpjLcfACfk1KGLy4x84MJfoAXGZHikvsTtq4bwbAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328106;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=6F02VZCGdgLokRW8RSaibgPrb/xM17rpNNDdRgiDt70=;
+	b=yYA6t5oO27IqPaq2kLB3dr2xRsumlxVOD51PrPGsYf3BNzKtOEVHBdsfPXLtvB3QMLml
+	 rvNnBsQb3GigZsxbRZ25oH0Etad1BwMXLrkmmqaNibW1+pGs/GLQCifnPkLFPG4V6oo1C
+	 X6oAhT8jyEDrsUcvJ8T38gB2JzCchjbWtRI7s5xfzI5aT8HH/8bBhe2zflZP069Oa/H42
+	 fC4fWFPpp8a07O2uKB4EoktK3lTLBCot4pNlupa/5Lv2i81UZXmGT0YXzwG+7d09+2Ezi
+	 kPqKZirW8VqHjkNvi71Wh8Yi3obN9rG0A5MTQJewcylHRJU9jb+x2IDDr9s+0LiAKvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jg74WFWJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed+TT8qv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE9A606A31F;
-	Tue, 15 Dec 2026 09:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE72606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jg74WFWJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC2411F00936;
-	Tue, 15 Dec 2026 09:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ed+TT8qv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B641F01564;
+	Tue, 15 Dec 2026 09:48:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797328061;
-	bh=WLNgLCcUNuvWrVBaqGL+LP+6veUqe5ihHccdCLTUhnw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jg74WFWJA1EN1el5iiBWtvCKQit8+jxsygc2ZSW4EPKvLbg9hp6PD6wwtd5POAmcF
-	 0GXd0UUUMC8QQnXb0S7Gm5eyYkOgKD+6HPnWnaADav6ToKrdeCS99yJMoK5m/FKSK3
-	 GuNFIdtKG0dcwr6waBGUa6aQAE+spAdEcSVgxzQhjYGtklYu48Q4yQXYUjaDFnCxuL
-	 nbks3y2ROtjBIFKbJwvZiWXxkykeZ3yvMAzfHrvdX/Jdm9sUj5BNPSmj5w1dxIvD+Z
-	 XM4+SrIr8W9KJwhqbze2Zbp1+4O8Wwb8g2pfPaBHTqJvE0sNdygqkPEzQerlPruBwo
-	 ILq1PAqIBo+UQ==
-Message-ID: <0b1bb43a-56f3-4091-a70b-97d1ca829a02@kernel.org>
-Date: Tue, 15 Dec 2026 10:47:34 +0100
+	s=k20260515; t=1797328105;
+	bh=6F02VZCGdgLokRW8RSaibgPrb/xM17rpNNDdRgiDt70=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Ed+TT8qvPXpS+5/hPAWrNKFT529vEnGiXx2Mtx6rT8RPFj0bbWgUcxiyq3pK5kyGY
+	 f0dQgAG008StFLUNALyZpPNp35MWEf4046InyK0HOqaH1V6eyCgyoPk2xLNjclbs7i
+	 ehhWIB/+9LUVodTdpQHLJiauC6AxyXgHyb+zYEP+ju3MIS++6fB1plJoC+Cq1jfyBW
+	 EgUV6KVY/PZb9YtekQiiWKxUsT1myb4xDpXQE40KLP+sCBQqreo2kzAC+NiZoIGjPk
+	 tsNRsTYXUUVOG3lMVJM9uArawZXBmYsFGqobSdibrSMxs4bHbGN8QnWYYhKv24BQ+X
+	 Fz6i0Hb1woL6g==
+Subject:
+ Re: [PATCH net-next] ip6_tunnel: validate encap before updating tunnel state
+From: netdev-bot+sashiko@kernel.org
+To: yuehaibing@huawei.com
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, tom@herbertland.com, netdev@vger.kernel.org
+Date: Tue, 15 Dec 2026 09:48:24 +0000
+Message-ID: <179732810481.3136.17945044526939479159@kernel.org>
+In-Reply-To: <20261211092354.657467-1-yuehaibing@huawei.com>
+References: <20261211092354.657467-1-yuehaibing@huawei.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,93 +63,185 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next 00/13] mptcp: misc non-urgent fixes for v7.5
-Content-Language: fr
-To: netdev-bot+sinfo@kernel.org
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Florian Westphal <fw@strlen.de>, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, Josef Bacik <josef@toxicpanda.com>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- Lin Lei <llleigoing@gmail.com>, Zqiang <qiang.zhang@linux.dev>
-References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
- <179727434522.3294.9541786085528612837@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <179727434522.3294.9541786085528612837@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On 14/12/2026 19:52, netdev-bot+sinfo@kernel.org wrote:
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-It is not clear to me which ones needs more details but probably:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- 09/13: a selftest linked to the previous patch (found with the help of
-  an LLM, initially with another reproducer).
+- [High] The patch fixes only one way a changelink can fail after
+  changing the tunnel: an ip6_encap_hlen() error.
+- [Medium] ip6_tnl_encap_setup() (net/ipv6/ip6_tunnel.c:1846) still runs
+  a plain memset(&t->encap, 0, sizeof(t->encap)) on the live tunnel.
 
-- 10, 12, 13/13: Geliang didn't mention it, but I guess these issues
-  have been reported by Clashiko when working on reducing the
-  differences between TCP and MPTCP to support in-kernel MPTCP sockets.
+--
 
-These non-urgent fixes make sense to fix (real) corner cases and to be
-consistent with TCP.
+ip6_tunnel: validate encap before updating tunnel state
 
-Cheers,
-Matt
+This patch changes ip6_tnl_encap_setup() so ip6_encap_hlen() runs before
+the live tunnel's encap state is touched. This should stop a failed
+changelink from leaving encapsulation cleared. The stores are now done
+with WRITE_ONCE(), and the commit message says this matches IPv4's
+ip_tunnel_encap_setup().
+
+> diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+> index d743904425f81..bbb21ab0e9fb9 100644
+> --- a/net/ipv6/ip6_tunnel.c
+> +++ b/net/ipv6/ip6_tunnel.c
+> @@ -1839,19 +1839,17 @@ int ip6_tnl_encap_setup(struct ip6_tnl *t,
+>  {
+>  	int hlen;
+>  
+> -	memset(&t->encap, 0, sizeof(t->encap));
+> -
+>  	hlen = ip6_encap_hlen(ipencap);
+>  	if (hlen < 0)
+>  		return hlen;
+>  
+> -	t->encap.type = ipencap->type;
+> -	t->encap.sport = ipencap->sport;
+> -	t->encap.dport = ipencap->dport;
+> -	t->encap.flags = ipencap->flags;
+> -
+> -	t->encap_hlen = hlen;
+> -	t->hlen = t->encap_hlen + t->tun_hlen;
+> +	memset(&t->encap, 0, sizeof(t->encap));
+        ^^^^
+
+[Severity: Medium]
+Should this memset() be dropped instead of moved?
+
+It is a plain store to the live t->encap. During every successful
+changelink or newlink that carries IFLA_IPTUN_ENCAP_* attributes, the
+encap is briefly all zero: type == TUNNEL_ENCAP_NONE and sport, dport
+and flags are 0.
+
+The transmit path reads these fields without RTNL:
+
+ip6_tnl_start_xmit()->ip6_tnl_xmit()->ip6_tnl_encap()
+
+include/net/ip6_tunnel.h:ip6_tnl_encap() {
+    ...
+	if (t->encap.type == TUNNEL_ENCAP_NONE)
+		return 0;
+    ...
+		ret = ops->build_header(skb, &t->encap, protocol, fl6);
+    ...
+}
+
+If a reader sees the transient NONE type, the packet is sent without the
+configured FOU/GUE encapsulation. If it sees the new type before
+WRITE_ONCE(t->encap.dport, ...) has run, it can build a UDP header with
+port 0. ip6_tnl_fill_info() can also report the zeroed encap to user
+space. ip6gre and ip6erspan reach this code through
+ip6gre_changelink_common().
+
+The commit message says this matches ip_tunnel_encap_setup() and marks
+the stores "as IPv4 does". But the IPv4 version has no memset():
+
+net/ipv4/ip_tunnel.c:ip_tunnel_encap_setup() {
+    ...
+	hlen = ip_encap_hlen(ipencap);
+	if (hlen < 0)
+		return hlen;
+
+	WRITE_ONCE(t->encap.type, ipencap->type);
+    ...
+}
+
+Commit 88b84cae6b94 ("ip_tunnel: use WRITE_ONCE in ip_tunnel_encap_setup")
+removed it on purpose:
+
+    Also remove the unsafe memset() on t->encap which could cause
+    concurrent readers to transiently see zeroed fields.
+
+struct ip_tunnel_encap has four u16/__be16 members and no padding. All
+four are overwritten right after the memset(), so it doesn't seem to do
+anything except open the race.
+
+> +	WRITE_ONCE(t->encap.type, ipencap->type);
+> +	WRITE_ONCE(t->encap.sport, ipencap->sport);
+> +	WRITE_ONCE(t->encap.dport, ipencap->dport);
+> +	WRITE_ONCE(t->encap.flags, ipencap->flags);
+> +	WRITE_ONCE(t->encap_hlen, hlen);
+> +	WRITE_ONCE(t->hlen, hlen + t->tun_hlen);
+>  
+>  	return 0;
+>  }
+
+[Severity: High]
+Can a changelink still fail after the encap has already been changed?
+
+This patch covers the ip6_encap_hlen() failure. However, the callers
+commit the new encap, encap_hlen and hlen to the live tunnel before
+other checks that can still fail, and nothing rolls those writes back:
+
+net/ipv6/ip6_tunnel.c:ip6_tnl_changelink() {
+    ...
+	if (ip_tunnel_netlink_encap_parms(data, &ipencap)) {
+		int err = ip6_tnl_encap_setup(t, &ipencap);
+    ...
+	}
+	ip6_tnl_netlink_parms(data, &p);
+	if (p.collect_md)
+		return -EINVAL;
+
+	t = ip6_tnl_locate(net, &p, 0);
+	if (!IS_ERR(t)) {
+		if (t->dev != dev)
+			return -EEXIST;
+    ...
+	ip6_tnl_update(t, &p);
+    ...
+}
+
+ip6gre_changelink_common() has the same ordering, which affects both
+ip6gre and ip6erspan:
+
+net/ipv6/ip6_gre.c:ip6gre_changelink_common() {
+    ...
+	if (ip6gre_netlink_encap_parms(data, &ipencap)) {
+		int err = ip6_tnl_encap_setup(nt, &ipencap);
+    ...
+	}
+    ...
+		if (t->dev != dev)
+			return ERR_PTR(-EEXIST);
+    ...
+	if (ip6gre_tunnel_unregistering(t))
+		return ERR_PTR(-ENODEV);
+    ...
+}
+
+On these error paths, ip6_tnl_update()->ip6_tnl_link_config() (or
+ip6gre_tnl_change() and ip6erspan_calc_hlen()) never runs. So
+dev->mtu, dev->needed_headroom and dev->hard_header_len keep the values
+computed from the old encap_hlen.
+
+For example, an RTM_NEWLINK that asks for encap NONE plus a remote
+address that clashes with another ip6tnl device returns -EEXIST. By then
+encapsulation is already off and the MTU is stale. Adding
+IFLA_IPTUN_COLLECT_METADATA gives the same result with -EINVAL.
+
+Isn't this the case the commit message describes: "A failed changelink
+therefore silently disables encapsulation and leaves the MTU/headroom
+computed from a stale encap_hlen"?
+
+ip6erspan has one more problem. This helper sets t->hlen to
+hlen + t->tun_hlen. ip6erspan_calc_hlen() also adds
+erspan_hdr_len(tunnel->parms.erspan_ver), so on these error paths
+t->hlen stays too small.
+
+Would it work to run every check that can fail (collect_md, locate/find,
+unregistering) before ip6_tnl_encap_setup()? Another option is to
+validate with ip6_encap_hlen() up front and commit the encap only on the
+success path.
+
 -- 
-Sponsored by the NGI0 Core fund.
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211092354.657467-1-yuehaibing%40huawei.com
