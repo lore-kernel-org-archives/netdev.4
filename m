@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797369689;
-	b=R49YRfJzPPZM17WWU3x2mKS7+r3b8mEmAA6RZYtegP3zy507k6xxriuuXYTPb1x3gNqj
-	 pK+nFvrVT7yR3sGNG5LwEBfp6Xk0Cp9c1oJqYiJqAe0ovhI2oyzlxBLxlH4WsjX0pfiSV
-	 AIRfGsUFHyRVrStKXv3jsJqIiQQeQCwygARbTVhfaJyJPW5dIqVZ5R2tqp4B2AB2qNgG2
-	 OUOHa6LQMxn+HNXvbMlzjZLUTOdeW8xmSsLDOSCTxtCy7ll7cvekEGXg346pbSPzxpvML
-	 IeQkmeaRF/x+k4F7582SNHIGd3SyYqvWPt+9bc6Xl6zpGLtqM3zXNt3lvPkavJNWWPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
-	b=DXjvlkAJheJ417Me+qRO1i70TtVMVagwPjepzTzMPDE084I/KEpxrEVxdWYUUsD9A6x8
-	 g60WqOKaGQzfO3LfF0Xkz72ocJZJvYsm5ZYzSVNyJp4oyns+LiOenfpUJ4K5CNHzOQHhn
-	 sQc6kdhuKCRGbRwFdynXOBvDu0mYmT4BELSYHkzPxrmmcPajl2weP4pz14o8JNKQnDzB6
-	 ds8oTLFA280/OQewr2qkQQiIcoa3Z2EBkxiXb88yCVm3cgkTzhrl3yVAUVUAWmDDv0AkU
-	 kMHeC1Gb/fC5Q90UtOtcC9XL0Cxm8qqgVTeuze6FfuM9PHJUWLG/w+VOe4o59+14Nqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=evGbWYfg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=171.64.64.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797371232;
+	b=NRT+XLR9R3nI6MEWGPC3DUboljG0DYWjdzSs8oyvYKIrhkT+9LoXpeeXcWKK4yRUYaCW
+	 Oan7J+JDKMJi4WcJvUQow+4piobMXlqu9rFO70Re0+4nSrnjXDNCt7XQinovonEwqI7QZ
+	 s8FUD1afoIQgVEdjVGWProrA3bAxm0yLeuHarkZ7nzsIdMqpnQtCGumqB/Tclb/9tKEm9
+	 LJSZs60akawN8ZNJiihU/dPRzQUn/EBNnGn//bW8HmDCN2gFV08lzS1X/vCf3UxC1fMOu
+	 ekmLNtGRrOQSXTDRkFh51vX4qeBr2ag/bISglQxWXrrK9vGE76e95WhWx5ghlLdqNXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371232;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Score:X-Spam-Checker-Version:X-Scan-Signature;
+	bh=6lB1VCJvfDcdOBZUBdFvC6ywU1bCj8bjT+9f7d+lr+U=;
+	b=L7dTL/sfPK+d8uv79T8lb+eHKlbnPfMQbk+2saodBY+cZbpMoh9JcBFbs2upuXGr4hU6
+	 EmEozu/HeB6Sw7KAmbNQ3fqWElTGaJwbr4uPTlQsjX0+ohRosOlrMn0wG1vIuPyoVyB6j
+	 cwCkgr5FVmAenk7+Ccuaw/5CXuxA2dLS7O6+S1WAdQYBwzmKnJTckEyvg0fKK8Tw3ZkwE
+	 C9rxhQkQtbu08K2BiIHbxE1kLnps7t1qPNuqRH1Krym+uqzCOQv7+sJg/vE8H4zefekYm
+	 TRbr4iAMjz8aNWObWW23HKhtSTEAUJNA6H/tZqCce0J+jkpJc7LJAcPT/b0mPcNIfqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cs.stanford.edu;
+	spf=pass smtp.mailfrom=cs.stanford.edu;
+	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=imKcS0eS;
+	arc=none smtp.remote-ip=171.64.64.25
+Received: from smtp1.cs.Stanford.EDU (smtp1.cs.stanford.edu [171.64.64.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA18606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 21:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA18606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9647F606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 21:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9647F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.stanford.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=evGbWYfg
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so11271307b3.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 13:21:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797369688; cv=none;
-        d=google.com; s=arc-20260327;
-        b=c3+WkQCUebQdiFy0iHD8iZOCIqEHKtdSP6+ObE4pFJpF7Cynjfhq2XCSMwqjJIN/+L
-         r5ODBG0N+d8tgh+bKrQoIzpQ02blb9HGuiLDoEC0sk9wMDGKQS5WYxi15mKxtwuWDakP
-         SJi6WOH+8hMEeb8e3/a9JIrKoZfWnO/o+KaFG4w4QLkQIlljAcsfPJaakdDmq03wKchq
-         d1lZLfJ5iaP1i1DVFMH3kUDTrd9jQPiuC7KanXlXphNYizAJ7NQ5wDupYk213i01YcuN
-         CAhnaB/8qn07YXm1RC9xA7MDK/ppX8GzVXK1PvLG2BSOg5S8zrYeuOA6tU4ZEJGJim+U
-         BFmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
-        fh=NsY6Hv7B40xZSJ/Bh48oEkfbGx64Z7vmp7bflDPLmE8=;
-        b=WQqYd4yvl6qiZrjE6JoyAAAkQl3r9wRLO0JBNEf+sYaC7YEvrRXnROhsg2JO3ty2Hh
-         rP32kOUyGaMKXKRBHG1llP0Msk9xcXpuTT64gSUJ1m8E2lcceRTL3t1NqkrCT3vyUICb
-         ke1sxKk8tcSteMU84anotZgaM28u1Q0CW4Evz+EpztaTep3UPqKf+ETNRmeLfeMx44SC
-         Vz6LeE6lLq5IIRl1v1KtP6ZTmYeowNnnzWMisJvEphj0VgzNjOLBUB1JD9awpl58E0/N
-         xTnjuPl67gy2EXnlI6xLcrYB/FSH+dQ3OtBbB+PutC1ttoDuzpBvEGu36E5RDSpxeaJ8
-         Bg5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1797369688; x=1797974488; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
-        b=evGbWYfg9hbi5jkwizaK/GBZOewWmG4fl+TpHD7Dhvh4bwzaw4lfo4S37oGS1Op5kQ
-         drVuFLUGmu8g6u4ts/vgjsy2eCVD7JrbhAZkkz1YmCjE+TkLpvLjkz66E0IugobKhEr6
-         IasPT86OWHPwPf95VswHr1R6Ew+Vju9WPm2yM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797369688; x=1797974488;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
-        b=v+EbNYobo1JeXXlNHfzWwEpDxnORMddjSl0ZiE0dvwDAdNcFMRDzvoX0JnAc70U6Kq
-         ZQT2cv3Em60qTzC56DcHjoznCk3Xjgvcc9cXRNldwAj17M5t5zwcYCwkmiD1CCJfU2wH
-         X1M2vYlm3zK+PiaIHfH10YSHW5DzMoI4F5sEsrU/eIeRIWKTowTOsDLEPX+LGA3J7Yls
-         0uxsqI64Afqe27cfMIHieVjcUNnPSDWdwrL268t7E8NFZTLsNym1Onyro1KSWOZwS6xN
-         rV5iYbbKhKCVdHCPCxUw0jt2kIiuJNH7U3sQxr995zv94XrGkobpMD8P4wtQf60zqhko
-         PPMQ==
-X-Gm-Message-State: AB4q+uFHh787R+0o8vT/CHMWAaTg9BGCHSPQ0J3+gJ4Q4WEbxgcBHbzL
-	nWRDnI7VUVb+p0NzX2p7o8DdCan4IGHNABMeuLVORlkEVdFZsmN195Edoy1rKGNQ/iGbNiHnKEX
-	+v6netWWIoPs/iaWoycj4uQZmTZsknSUqn6nmzqujAA==
-X-Gm-Gg: AZFdTZcnnrt7xywXyJKt4lMDJuHCc6MOingEZIxmaSJba/QCH4vnEUS247qgFkEQKIw
-	S+nAJpsJnO7D4ZrPiYTx3fhSdRXhjP0H82iZOEKQSH0o2fVxwMagJmzaMLMmZSVheAGci1Lsb46
-	xxo4VV6N6rhSMIq6pmPNLr6a5kLlrE3IYVk6HN6k1dLUIGaSXGnjpe7/9o2wG1psw6BdiGF1fD8
-	yFgE1bQpQYunZue+5fYuJ+KqeeL1TvVKSCYF1ppL7nVK2/pcY/SMoJkvk4zPlS6Udl8OnkI4nYQ
-	95Z0ZmnFkKG2pJ/FvWRtDOdHfmwTZsA8yWsQFKUf/Sh+NZ6EGrcgs1qnFbr5ULjjVlMhULtWowO
-	mH3oZa1vSRs9GZ4dXROOd3dTGqGRBdp7X2qx/Vh792dyM9IgAI62CiauUQnFJNfuYUmsTpfMEQx
-	kWj1oDqBwwPVD7sNsCnSParA/Q+sxbm1XY8EGrrITHkmXdjPnVGkq2gbD9WEsBzNjiFbyJeInef
-	4vxd9WgOm3txvrQxk+L7nOIu9YmmlHZSBvGtrRrDwy3rhAd/q+8cknxRg==
-X-Received: by 2002:a05:690e:4085:b0:67d:c638:4a0e with SMTP id
- 956f58d0204a3-680a3e3212emr183354d50.2.1797369688497; Tue, 15 Dec 2026
- 13:21:28 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 15 Dec 2026 13:21:28 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 15 Dec 2026 13:21:21 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=imKcS0eS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=cs.stanford.edu; s=cs2308; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=6lB1VCJvfDcdOBZUBdFvC6ywU1bCj8bjT+9f7d+lr+U=; t=1797371231; x=1798235231; 
+	b=imKcS0eSl3aS+54U2NsxVTrwpL36ZKlZhqZeff/oj665Br+RFq6v9ateNG/B6YCvz3JKZvmFsAs
+	iMXfXRcAMtIhPVid3lc9YY2v0w4mxmKCcgmqtIbJQLsw6BInXw8A9Saz9PGGo4SCgY+BselafNaIu
+	S+yPfX1w7PySFBsDAe2/JJFbTmHoJjrzJjBWLj1kDvIXfSlQaO21qaVznksHabmvwbyV/eVO5HkI8
+	2UYfje/F6U51iP8EJNFiI9YIuhx6EkwpkJTYI3mE973SuBx15SNIQpvvjhWFUk1oZXaFg7KVCPmRK
+	m0fx8YbYzQNHCETClwJ+oDCJ7nKsiAPJ7zxg==;
+Received: from gnat-2.stanford.edu ([171.64.77.62]:60462 helo=cs.stanford.edu)
+	by smtp1.cs.Stanford.EDU with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.94.2)
+	(envelope-from <ouster@cs.stanford.edu>)
+	id 1xdaMQ-0001NT-Ow; Tue, 15 Dec 2026 13:47:04 -0800
+From: John Ousterhout <ouster@cs.stanford.edu>
+To: netdev@vger.kernel.org
+Cc: pabeni@redhat.com,
+	edumazet@google.com,
+	horms@kernel.org,
+	kuba@kernel.org,
+	skhan@linuxfoundation.org,
+	bagasdotme@gmail.com,
+	linux-doc@vger.kernel.org,
+	corbet@lwn.net,
+	John Ousterhout <ouster@cs.stanford.edu>
+Subject: [PATCH net-next v21 00/15] Begin upstreaming Homa transport protocol
+Date: Tue, 15 Dec 2026 13:46:20 -0800
+Message-ID: <20261215214635.67984-1-ouster@cs.stanford.edu>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,35 +73,386 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Tue, 15 Dec 2026 13:20:58 -0800
-In-Reply-To: <179735520752.3136.7988930761694782830@kernel.org>
-References: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com> <179735520752.3136.7988930761694782830@kernel.org>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Tue, 15 Dec 2026 13:21:28 -0800
-X-Gm-Features: Aa3M54o9pCF81QovAcrrfQQPRFpxxcwPFTKObgAk_3waYxDVWaLnIzckvnjsTKI
-Message-ID: <CAFaZ9eresdPmsQR9GvQ8s1_-HwjAq1E-0x2jhZx3rhcoWu_PiQ@mail.gmail.com>
-Subject: Re: [PATCH net v4] ipv6: bound routing header recursion
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be, 
-	alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org, 
-	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Spam-Score: -96.8
+X-Scan-Signature: 5322332821d6683a2a13563b9ef3353e
 
-On Tue, 15 Dec 2026 17:20:07 +0000, Sashiko AI review wrote:
-> - [Medium] ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c uses the shared
->   transmit recursion counter as an input-side budget.
+This patch series begins the process of upstreaming the Homa transport
+protocol. Homa is an alternative to TCP for use in datacenter
+environments. It provides 10-100x reductions in tail latency for short
+messages relative to TCP. Its benefits are greatest for mixed workloads
+containing both short and long messages running under high network loads.
+Homa is not API-compatible with TCP: it is connectionless and message-
+oriented (but still reliable and flow-controlled). Homa's new API not
+only contributes to its performance gains, but it also eliminates the
+massive amount of connection state required by TCP for highly connected
+datacenter workloads (Homa uses ~ 1 socket per application, whereas
+TCP requires a separate socket for each peer).
 
-Agreed on all three. v5 keeps a task-local routing header depth instead
-of raising the transmit counter, checks the combined depth in
-lwtunnel_input() too, and rewords the drop reason:
+For more details on Homa, please consult the Homa Wiki:
+https://homa-transport.atlassian.net/wiki/spaces/HOMA/overview
+The Wiki has pointers to two papers on Homa (one of which describes
+this implementation) as well as man pages describing the application
+API and other information.
 
-https://lore.kernel.org/r/20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com
+There is also a GitHub repo for Homa:
+https://github.com/PlatformLab/HomaModule
+The GitHub repo contains a superset of this patch set, including:
+* Additional source code that will eventually be upstreamed
+* Extensive unit tests (which will also be upstreamed eventually)
+* Application-level library functions (which need to go in glibc?)
+* Man pages (which need to be upstreamed as well)
+* Benchmarking and instrumentation code
 
-pw-bot: cr
+For this patch series, Homa has been stripped down to the bare minimum
+functionality capable of actually executing remote procedure calls. (about
+8000 lines of source code, compared to 20000 lines in the complete Homa).
+The remaining code will be upstreamed in smaller batches once this patch
+series has been accepted. Note: the code in this patch series is
+functional but its performance is not very interesting (about the same
+as TCP).
 
-Best,
-Dickson
+The patch series is arranged to introduce the major functional components
+of Homa. Until the last patch has been applied, the code is inert (it
+will not be compiled).
+
+Note: this implementation of Homa supports both IPv4 and IPv6.
+
+Major changes for v21:
+* Note: this revision has a large number of changes, many significant,
+  most of which are responses to comments from Sashiko.
+* Restructure sendmsg API to use the control buffer in a more traditional
+  fashion.
+* Add HOMAIOCRELEASE ioctl to release receive buffers without invoking
+  recvmsg.
+* Split socket locks into two locks to reduce contention: new "recv_lock"
+  is used for managing ready RPCs, existing lock handles everything else.
+* Eliminate homa_skb_info struct (wasn't safe w.r.t. packet reallocations).
+* Improve memory accounting (e.g. use GFP_KERNEL_ACCOUNT).
+* Fix various synchronization errors.
+* Refactor NUMA node management in homa_tx_pool.c.
+* Use kvfree instead of kfree where required.
+* Add support for PREEMPT_RT (use local locks for core-specific data).
+* Introduce homa_sock_set_msg for (safely) setting the Homa-specific
+  error mesages storedd in sockets.
+* Associate pending acknowledgments with routes, not peers.
+* Clamp sysctl values to prevent invalid configurations.
+
+Major changes for v20:
+* Note: this revision has extensive changes, mostly motivated by suggestions
+  from Sashiko.
+* Separate routing information (flows and dst_entry's) from the homa_peer
+  struct: there can be multiple routes to a single peer.
+* Refactor outbound message management:
+  * Add new files homa_tx_pool.c and homa_tx_pool.h.
+  * Outbound message data is now buffered in kernel pages that are
+    independent of skbs; skbs are then created "just in time" that
+    share access to those pages.
+  * This eliminates the need for Homa to retain references to skb's
+    after they have been passed to ip*xmit.
+* Add cgroup memory accounting (__GFP_ACCOUNT).
+* Don't hold locks while transmitting packets.
+* Make handling of dead RPCs more robust: it's now OK to continue
+  manipulating dead RPCs as if they were still alive, except for code
+  that could potentially make a dead RPC visible again. This eliminates
+  many (fragile) error checks.
+* Do not attempt to use skb_attempt_defer_free for incoming skbs:
+  Sashiko raised multiple serious issues with this approach. Revert to
+  consume_skb.
+* Fix many bugs related to RCU, synchronization, memory barriers, and
+  reference counting.
+* Use "OR" instead of "or" in all SPDX license messages
+
+Major changes for v19:
+* Change ioctl numbers to use numbers not currently in use.
+* Fix several bugs found by AI review.
+
+Major changes for v18:
+* Fix 2 synchronization issues in homa_peer.c related to reclamation.
+* Make sure unused fields of outgoing packets are zeroes.
+* Fix types to conform to Linux standards (e.g. __u64 instead of size_t).
+* Use functions like kzalloc_obj instead of kzalloc.
+* Use skb_attempt_defer_free for incoming skbs instead of consume_skb.
+
+Changes for v17:
+* This revision contains only minor changes to reflect changes elsewhere
+  in the kernel, such as the addition of kmalloc_obj and
+  struct sockaddr_unsized.
+
+Major changes for v16 (see individual patches for additional details):
+* Remove homa_pacer.c
+* Refactor homa_peer.c to simplify and clean up reference counting
+* Implement HOMAIOCINFO ioctl.
+* Use refcount_t instead of atomic_t for reference counts
+* Use consume_skb and kfree_skb_reason instead of kfree_skb
+* Use set_bit, clear_bit, etc. for flag bits
+
+Changes for v15:
+* This series is a resubmit of the v14 series to repair broken Author
+  email addresses in the commits. There are no other changes.
+
+Changes for v14:
+* There were no comments on the v13 patch series.
+* Fix a couple of bugs and clean up a few APIs (see individual patches for
+  details).
+
+Changes for v13:
+* Modify all files to include GPL-2.0+ as an option in the SPDX license line
+* Fix a couple of bugs in homa_outgoing.c and one bug in homa_plumbing.c
+
+Major changes for v12:
+* There were no comments on the v11 patch series, so there are no major
+  changes in this version. See individual patch files for a few small
+  local changes.
+
+Major changes for v11 (see individual patches for additional details):
+* There were no comments on the v10 patch series, so there are not many
+  changes in this version
+* Rework the mechanism for waking up RPCs that stalled waiting for
+  buffer pool space (the old approach deprioritized waking RPCs, which
+  led to starvation and server overload).
+* Cleanup and simplify use of RPC reference counts. Before, references were
+  only acquired to bridge gaps in lock ownership; this was complicated and
+  error-prone. Now, reference counts are acquired at the "top level" when
+  an RPC is selected for working on. Any function that receives a homa_rpc as
+  argument can assume it is protected with a reference.
+* Clean up sparse annotations (use name of lock variable, not address)
+
+Major changes for v10 (see individual patches for additional details):
+- Refactor resend mechanism: consolidate code for sending RESEND packets
+  in new function homa_request_retrans (simplifies homa_timer.c); a few
+  bug fixes (updating "granted" field in homa_resend_pkt, etc.)
+- Revise sparse annotations to eliminate __context__ definition
+- Use the destroy function from struct proto properly (fixes races in
+  socket cleanup)
+
+Major changes for v9 (see individual patches for additional details):
+- Introduce homa_net objects; there is now a single global struct homa
+  shared by all network namespaces, with one homa_net per network namespace
+  with netns-specific information. Most info, including socket table and
+  peer table, is stored in the struct homa.
+- Introduce homa_clock as an abstraction layer for the fine-grain clock.
+- Implement limits on the number of active homa_peer objects. This includes
+  adding reference counts in homa_peers and adding code to release peers
+  where there are too many.
+- Switch to using rhashtable to store homa_peers; the table is shared
+  across all network namespaces, though individual peers are namespace-
+  specific.
+
+v8 changes:
+- There were no reviews of the v7 patch series, so there are not many changes
+  in this version
+- Pull out pacer code into separate files pacer.h and pacer.c
+- Refactor homa_pool APIs (move allocation/deallocation into homa_pool.c,
+  move locking responsibility out)
+- Fix various problems from sparse, checkpatch, and kernel-doc
+
+v7 changes:
+- Add documentation files reap.txt and sync.txt.
+- Replace __u64 with _u64 (and __s64 with s64) in non-uapi settings.
+- Replace '__aligned(L1_CACHE_BYTES)' with '____cacheline_aligned_in_smp'.
+- Use alloc_percpu_gfp for homa_pool::cores.
+- Extract bool homa_bpage_available from homa_pool_get_pages.
+- Rename homa_rpc_free to homa_rpc_end.
+- Use skb_queue_purge in homa_rpc_reap instead of hand-coding.
+- Clean up RCU usage in several places:
+  - Eliminate unnecessary use of RCU for homa_sock::dead_rpcs.
+  - Eliminate use of RCU for homa::throttled_rpcs (unnecessary, unclear
+    that it would have worked). Added return value from homa_pacer_xmit.
+  - Call rcu_read_lock/unlock in homa_peer_find (just to be safe; probably
+    isn't necessary)
+  - Eliminate extraneous use of RCU in homa_pool_allocate.
+  - Cleaned up RCU usage around homa_sock::active_rpcs.
+  - Change homa_sock_find to take a reference on the returned socket;
+    caller no longer has to worry about RCU issues.
+- Remove "locker" arguments from homa_lock_rpc, homa_lock_sock,
+  homa_rpc_try_lock, and homa_bucket_lock (shouldn't be needed, given
+  CONFIG_PROVE_LOCKING).
+- Use __GFP_ZERO in *alloc calls instead of initializing individual
+  struct fields to zero.
+- Don't use raw_smp_processor_id; use smp_processor_id instead.
+- Remove homa_peertab_get_peers from this patch series (and also fix
+  problems in it related to RCU usage).
+- Add annotation to homa_peertab_gc_dsts requiring write_lock.
+- Remove "lock_slow" functions, which don't add functionality in this patch
+  series.
+- Remove unused fields from homa_peer structs.
+- Reorder fields in homa_rpc_bucket to squeeze out padding.
+- Refactor homa_sock_start_scan etc.
+  - Take a reference on the current socket to keep it from being freed.
+  - No need now for homa_socktab::active_scans or struct homa_socktab_links.
+  - rcu_read_lock/unlock is now entirely in the homa_sock scan methods;
+    no need for callers to worry about this.
+- Add homa_rpc_hold and homa_rpc_put. Replaces several ad-hoc mechanisms,
+  such as RPC_COPYING_FROM_USER and RPC_COPYING_TO_USER, with a single
+  general-purpose mechanism.
+- Use __skb_queue_purge instead of skb_queue_purge (locking isn't needed
+  because Homa has its own locks).
+- Rename UNKNOWN packet type to RPC_UNKNOWN.
+- Add hsk->is_server plus SO_HOMA_SERVER setsockopt: by default, sockets
+  will not accept incoming RPCs unless they have been bound.
+- Refactor waiting mechanism for incoming packets: simplify wait
+  criteria and use standard mechanisms (wait_event_*) for blocking
+  threads. Create homa_interest.c and homa_interest.h.
+* Add memory accounting for outbound messages (e.g. new sysctl value
+  wmem_max); senders now block when memory limit is exceeded.
+* Made Homa a pernet subsystem (a separate Homa transport for each
+  network namespace).
+
+v6 changes:
+- Make hrtimer variable in homa_timer_main static instead of stack-allocated
+  (avoids complaints when in debug mode).
+- Remove unnecessary cast in homa_dst_refresh.
+- Replace erroneous uses of GFP_KERNEL with GFP_ATOMIC.
+- Check for "all ports in use" in homa_sock_init.
+- Refactor API for homa_rpc_reap to incorporate "reap all" feature,
+  eliminate need for callers to specify exact amount of work to do
+  when in "reap a few" mode.
+- Fix bug in homa_rpc_reap (wasn't resetting rx_frees for each iteration
+  of outer loop).
+
+v5 changes:
+- Change type of start in struct homa_rcvbuf_args from void* to __u64;
+  also add more __user annotations.
+- Refactor homa_interest: replace awkward ready_rpc field with two
+  fields: rpc and rpc_ready. Added new functions homa_interest_get_rpc
+  and homa_interest_set_rpc to encapsulate/clarify access to
+  interest->rpc_ready.
+- Eliminate use of LIST_POISON1 etc. in homa_interests (use list_del_init
+  instead of list_del).
+- Remove homa_next_skb function, which is obsolete, unused, and incorrect
+- Eliminate ipv4_to_ipv6 function (use ipv6_addr_set_v4mapped instead)
+- Eliminate is_mapped_ipv4 function (use ipv6_addr_v4mapped instead)
+- Use __u64 instead of uint64_t in homa.h
+- Remove 'extern "C"' from homa.h
+- Various fixes from patchwork checks (checkpatch.pl, etc.)
+- A few improvements to comments
+
+v4 changes:
+- Remove sport argument for homa_find_server_rpc (unneeded). Also
+  remove client_port field from struct homa_ack
+- Refactor ICMP packet handling (v6 was incorrect)
+- Check for socket shutdown in homa_poll
+- Fix potential for memory garbling in homa_symbol_for_type
+- Remove unused ETHERNET_MAX_PAYLOAD declaration
+- Rename classes in homa_wire.h so they all have "homa_" prefixes
+- Various fixes from patchwork checks (checkpatch.pl, etc.)
+- A few improvements to comments
+
+v3 changes:
+- Fix formatting in Kconfig
+- Set ipv6_pinfo_offset in struct proto
+- Check return value of inet6_register_protosw
+- In homa_load cleanup, don't cleanup things that haven't been
+  initialized
+- Add MODULE_ALIAS_NET_PF_PROTO_TYPE to auto-load module
+- Check return value from kzalloc call in homa_sock_init
+- Change SO_HOMA_SET_BUF to SO_HOMA_RCVBUF
+- Change struct homa_set_buf_args to struct homa_rcvbuf_args
+- Implement getsockopt for SO_HOMA_RCVBUF
+- Return ENOPROTOOPT instead of EINVAL where appropriate in
+  setsockopt and getsockopt
+- Fix crash in homa_pool_check_waiting if pool has no region yet
+- Check for NULL msg->msg_name in homa_sendmsg
+- Change addr->in6.sin6_family to addr->sa.sa_family in homa_sendmsg
+  for clarity
+- For some errors in homa_recvmsg, return directly rather than "goto done"
+- Return error from recvmsg if offsets of returned read buffers are bogus
+- Added comments to clarify lock-unlock pairs for RPCs
+- Renamed homa_try_bucket_lock to homa_try_rpc_lock
+- Fix issues found by test robot and checkpatch.pl
+- Ensure first argument to do_div is 64 bits
+- Remove C++ style comments
+- Removed some code that will only be relevant in future patches that
+  fill in missing Homa functionality
+
+v2 changes:
+- Remove sockaddr_in_union declaration from public API in homa.h
+- Remove kernel wrapper functions (homa_send, etc.) from homa.h
+- Fix many sparse warnings (still more work to do here) and other issues
+  uncovered by test robot
+- Fix checkpatch.pl issues
+- Remove residual code related to unit tests
+- Remove references to tt_record from comments
+- Make it safe to delete sockets during homa_socktab scans
+- Use uintptr_t for portability fo 32-bit platforms
+- Use do_div instead of "/" for portability
+- Remove homa->busy_usecs and homa->gro_busy_usecs (not needed in
+  this stripped down version of Homa)
+- Eliminate usage of cpu_khz, use sched_clock instead of get_cycles
+- Add missing checks of kmalloc return values
+- Remove "inline" qualifier from functions in .c files
+- Document that pad fields must be zero
+- Use more precise type "uint32_t" rather than "int"
+- Remove unneeded #include of linux/version.h
+
+John Ousterhout (15):
+  net: homa: define user-visible API for Homa
+  net: homa: create homa_wire.h
+  net: homa: create homa_impl.h
+  net: homa: create homa_tx_pool.h and homa_tx_pool.c
+  net: homa: create homa_peer.h and homa_peer.c
+  net: homa: create homa_pool.h and homa_pool.c
+  net: homa: create homa_sock.h and homa_sock.c
+  net: homa: create homa_interest.h and homa_interest.c
+  net: homa: create homa_rpc.h and homa_rpc.c
+  net: homa: create homa_outgoing.c
+  net: homa: create homa_utils.c
+  net: homa: create homa_incoming.c
+  net: homa: create homa_timer.c
+  net: homa: create homa_plumbing.c
+  net: homa: create Makefile and Kconfig
+
+ .../userspace-api/ioctl/ioctl-number.rst      |    1 +
+ MAINTAINERS                                   |    7 +
+ include/uapi/linux/homa.h                     |  297 ++++
+ net/Kconfig                                   |    1 +
+ net/Makefile                                  |    1 +
+ net/homa/Kconfig                              |   21 +
+ net/homa/Makefile                             |   16 +
+ net/homa/homa_impl.h                          |  568 +++++++
+ net/homa/homa_incoming.c                      |  928 +++++++++++
+ net/homa/homa_interest.c                      |  192 +++
+ net/homa/homa_interest.h                      |   92 ++
+ net/homa/homa_outgoing.c                      |  562 +++++++
+ net/homa/homa_peer.c                          |  699 +++++++++
+ net/homa/homa_peer.h                          |  465 ++++++
+ net/homa/homa_plumbing.c                      | 1386 +++++++++++++++++
+ net/homa/homa_pool.c                          |  523 +++++++
+ net/homa/homa_pool.h                          |  245 +++
+ net/homa/homa_rpc.c                           |  737 +++++++++
+ net/homa/homa_rpc.h                           |  597 +++++++
+ net/homa/homa_sock.c                          |  628 ++++++++
+ net/homa/homa_sock.h                          |  564 +++++++
+ net/homa/homa_timer.c                         |  217 +++
+ net/homa/homa_tx_pool.c                       |  583 +++++++
+ net/homa/homa_tx_pool.h                       |  149 ++
+ net/homa/homa_utils.c                         |  147 ++
+ net/homa/homa_wire.h                          |  371 +++++
+ 26 files changed, 9997 insertions(+)
+ create mode 100644 include/uapi/linux/homa.h
+ create mode 100644 net/homa/Kconfig
+ create mode 100644 net/homa/Makefile
+ create mode 100644 net/homa/homa_impl.h
+ create mode 100644 net/homa/homa_incoming.c
+ create mode 100644 net/homa/homa_interest.c
+ create mode 100644 net/homa/homa_interest.h
+ create mode 100644 net/homa/homa_outgoing.c
+ create mode 100644 net/homa/homa_peer.c
+ create mode 100644 net/homa/homa_peer.h
+ create mode 100644 net/homa/homa_plumbing.c
+ create mode 100644 net/homa/homa_pool.c
+ create mode 100644 net/homa/homa_pool.h
+ create mode 100644 net/homa/homa_rpc.c
+ create mode 100644 net/homa/homa_rpc.h
+ create mode 100644 net/homa/homa_sock.c
+ create mode 100644 net/homa/homa_sock.h
+ create mode 100644 net/homa/homa_timer.c
+ create mode 100644 net/homa/homa_tx_pool.c
+ create mode 100644 net/homa/homa_tx_pool.h
+ create mode 100644 net/homa/homa_utils.c
+ create mode 100644 net/homa/homa_wire.h
+
+--
+2.53.0
+
