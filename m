@@ -1,67 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325464;
-	b=ZaE0744EU7B3bSFu4hBNE7nskKeq2+vKDK9zGNG18aI9/2JVKZ/YsDDGk4+aW6/OBdzM
-	 xy62+U4v2hPLsmS6GqK9HRyYmndw30I6cafZkfFTb9HHXTINQ7yeZKmMRjTfP9peax5/m
-	 g0b3iYi5upDUBD8EDOFfOdPewcBzD2907CfqjiS79sTeF/qsmaz4a8m11/V/YQ+ITtT3U
-	 pjlXz2Txk8EVxP9L1fDiUwBBatVBO3WFDfbg26GPkgBN8XKcZrsjhvAAVWUYAG5cAyt3Q
-	 M/6vG8cBPmyGSlXkEza8RcnhdaSf1oQXY3ijXBiI4zfp06V9uTzM8raTBnez6+zDGvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325464;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=T5bmAkLuiI+S9+9/Z/WzXS2H0Nr3f42KxiQt1EBxNPk=;
-	b=apmnA4wcEDjr80ZEr7az9nBROqgMq4qTCUJeMfT8w/hxnd55ixzXHt7S2g8+VbSL8zT6
-	 BvH3lMr95Qi2AOAHYPHh6KOXs5zG9rd5a/fmOJcy8hWIrcbyEf5+pxzcMD91Aot0th9gF
-	 3yTDmfRhrYbqq3nCDTsvVSDvW7NbAYs008q3ZZtV3OZAQPyJ81UBKGx/xcI932TLkEB+Y
-	 Ot438FHJX1DEYmv+nZBNnmXPc7BuKOrAOhPKNDNU/3zkgZCnE5oLF2ktNpebbqP2RHnYr
-	 p/8Rxd0LuLHh7QtyJ8iO9YwevMja9ngWTzH56upHNmPbxSiOPN9T7P0kzJrRT/64w7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=T3f3pofQ;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797325705;
+	b=pobgmkjyqteA1OI5eqCwesQHRcBH5xz24emASmh2RBZod3MxeWvhxe6vcosJlA4BSePt
+	 budvWchzafqNK+/eOTeNPkDgQDXlqdEHS21js0Fel5w0EtznrT5gfVD1kxvfcW4D7fx5A
+	 4yHtJp4ZLrsHvlz5F7v9obH9XdYhBVeLCwXRAiDI1SzaZRjztyqA57IJG7HaO+2yqkHQO
+	 m7Ktw1erZn6HG+ZpKkq41lvtyw7tdWtAAOphIA/7iG4SNe6MHT/rPOu3h3t+U2shz91Q9
+	 eo20PMF2w/L5oRRYr1Hg/Fp6ZDm0go3M8JaxP4Z9j3PCMqhZr4OsTShSuxIuO/eg1fA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325705;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+	b=QRxrXCNlCFfOv8hiuLI4Uzyy7dAB1pp6NBx8vzgzWoQ7QahTMhvGcmjuu3vni7tdJ9Uu
+	 /Seq6fwuyswUgT4GaeQIqVBFdoXwjVLg0UNFYga0mBYQl1Bng20CqnAoMlyf2J1KCAAYZ
+	 ELZfblKbpOqDDWjgSWWagb4UDeuKUwQC5Ytkfv3B6wpO0Ix1xREOLq6/j2MeQCA50H2l7
+	 wrswHvMrmBuR7OG+nt5+Ox5z3bZMfil8Ct6J25gOBFD0xYPJY/Syi3ViaGk6xgMIAzb7K
+	 BDWjgZwTSArrP/lY2yFiWDeY9G4wucbCDG+f0TcCuuB2x9npnwpoxcAaeT5L5xwqV7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YiDlYv4J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012051.outbound.protection.outlook.com [52.101.53.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C7A606A327
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C7A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CEC606A31D;
+	Tue, 15 Dec 2026 09:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93CEC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=T3f3pofQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797325464; x=1828861464;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   subject:cc:from:to:references:in-reply-to;
-  bh=QCjrVuGQ6jD8UlJ6AroKfqomJUXsrdR120PgGkb+hIU=;
-  b=T3f3pofQQVDRorXDJm9FLF1WkTEWDduS4z/M4Qcw08gcEhv3Z3e5UAGx
-   8RNIkL3QQI/XkIrPMRkRmpEEh5mp8rTeup5z2HoN6mhehHzkgWlmKmsNZ
-   dS8u3tJXlnf/AljpcV4+aOIhQv0KeQamIF1xJY8F9uJHloCbTLivsucl8
-   piBa2qWUUL0mS59+Ceo8pVvX78yDidsoYsymsygC0FaYaAqtX1mpyw77E
-   TukPqkudX5PdG5LyumF/mv6RsTV3kvaSd2uWqVUw0j0BJ43pmWRXd2XVO
-   hG7xqJn8Aq2DsT/jvqvQF7GLmxDoltd1XlGbCc+aS8D8+7qEFS1j3fS/q
-   A==;
-X-CSE-ConnectionGUID: B5exKbSDQruoQgnVmc8L2A==
-X-CSE-MsgGUID: dxkJW9ltQh6NJJ6rhbKm6Q==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="68129408"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 02:04:17 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Tue, 15 Dec 2026 02:04:16 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex01.mchp-main.com
- (10.10.85.143) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 02:04:16 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YiDlYv4J
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lCZ4qVDSX3cLXeaygLKF/Ynqwl2vc5dbkmtTTnU4Sr+fKoWRVF3cguYovvMOluMi/DpGxawqQD5xX2hNaEZ0+4xNhhWmdh5SIxuESp8YAO7I8sqQg3/XGZFGLQnaK45j896WUrs1hpLKeUcWh8VzvWZmtia2pEjlfHbNHh7CD6R60OHlGsUYWO3bU3seaYo2xr3ZojD5PAUeElp8uddF1e6CqVn7+aCScKej1gLAes4sHXxwF9UlSrSMpMoWkSSVr1fwFvojXOD/r0sDlHZnyLtCslHxWX3OMXiSoRhdRv3MsLdf/FoBDnx0DpcrbaJEwVV/C0zR+AlxO0rUoh89Jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+ b=E4EAst96Wt5zT2po5CAQIBU6/rYrb03dumWbakk5WIsHPzYz6+HdGXVJZ41x1mdWhlr7+JAZj9qOiGadGu63CL21cp/R1Fx8tYQltJ1odTgKY8BtgQFDA7ZLEh3uXwszFiBHPs9LQfIj3ryIp/Vn6/xb1fW4B04YAAGQOflpUgtDcCXIe0UX0Laan29cW0sTLW8GROq+SnK9rbFpVeSETckm6dWmPaC0LVSaIqrsEq5VsnBSfwzpTZelhwxXEvi11n7OfuZrfWBQjdgpOsHlchwv7XI0y4c7Uu4TlNYcq4YfFY4t9t79CsPSnXT9MduTloK8qGFu5SWdks+0nZekrA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+ b=YiDlYv4JoZ21GZVKqRn9HDOXsnUel+Cuykf+x6LLXy1Z/L7UzC0cgEG+I/FO3ySNhEjj5AqRIJiD4/qJK0Tsicugt0HGoTtEkSc9iCf++C6gZ3Yqt3MgoOW38BWX+8TG31Eoi1PMPHvsaGh0gcEFfLnAsZsfexSsRWdd//vFFcEd0DcGj1ePmzzhZDONhK5pXrx/Pj5VZtqDCKpU/OevhbQZTLPdkhDF+LKYFpfHWFgwWmi1JWbg1fA3xd3Jw3tLUEH5RlDVDqHC8dlBz79A7vBHdEJZeg0/Cw0uD7XdhDb6P2AH23Uoe4Rhi99sAz5kzLz/J4XMnqT/3MOJSb8Z5Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15) by IA1PR12MB8335.namprd12.prod.outlook.com
+ (2603:10b6:208:3fa::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
+ 2026 09:08:16 +0000
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 09:08:16 +0000
+Message-ID: <e7cbf3cc-96a3-482b-950c-37bfca70e724@nvidia.com>
+Date: Tue, 15 Dec 2026 11:08:12 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 0/2] net/mlx5e: Count frags freed by XDP on every path
+To: Paolo Abeni <pabeni@redhat.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Dragos Tatulea <dtatulea@nvidia.com>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org
+Cc: Stanislav Fomichev <sdf@fomichev.me>, linux-rdma@vger.kernel.org
+References: <20261210192746.3190572-1-bjorn@kernel.org>
+ <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
+Content-Language: en-US
+From: Tariq Toukan <tariqt@nvidia.com>
+In-Reply-To: <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0020.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::9)
+ To IA4PR12MB932075.namprd12.prod.outlook.com (2603:10b6:207:12d::15)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,166 +106,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Tue, 15 Dec 2026 10:04:14 +0100
-Message-ID: <DNL6P7AHHBDN.1RGC5OOVO8ESZ@microchip.com>
-Subject: Re: [PATCH net-next v2 08/10] net: sparx5: track IPv4 and IPv6 FIB
- entries
-CC: <Steen.Hegelund@microchip.com>, <daniel.machon@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>, <horatiu.vultur@microchip.com>,
-	<linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261210-sparx5-l3-fib-tracking-v2-8-a267d9b3606a@microchip.com> <179727177459.3136.8123136841479067953@kernel.org>
-In-Reply-To: <179727177459.3136.8123136841479067953@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|IA1PR12MB8335:EE_
+X-MS-Office365-Filtering-Correlation-Id: b2db1b55-db96-4dad-f772-08df5a8af49e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|261021135927099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|921020|18002099003|22082099003|56012099006|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	RTjaJIF0Qvi29iMClq+EVe3bprxc7J91zIUN23ODhAf/VlSDGVI6e42lQLIYVW9RLanFGk0IkCv3Suia0QgBnAV9wcchx8vCi0t2JpWrwHiKKss7d/HMnFQnJOyBnrQgrSMCFjaSMVTFaeIeiKdA4wkg2hC6yfZlLZEV1VGXY8acm15oCgYBXue2okI8TXvBnsA880f8HeewfvC2cNZaRF0uMuwCXOsvEQGsIirD4F/uCCQEd8XiK9NrDthqWF0JQ8z8AiZddXcg3JA/7ZWUKMqncjcSQ9zyjmigkrr0hnDQUKmTi+icAIkirE7SUTL6iD9lqDZ3eRitScyLD7AljWVeAb+Y87/7bs2BbyNn/qMvWJIPulNxnO6nsKOxbbzXqifxFSbHKzVqfL5/XEgeHOLNLPck9mjT1+lYq7odUeSVCYl38xdsUxMHj2PiOx4Lny4nThx6YnTwK3w5HiwtrDuNPC0w4LdexzR9kAyPXBBeQzJKXIHRsLraTPTULlz43FtoToCtckaUcRmNFdXMHzEKLm3sljyoZ1LClSAXb14q2yko8qqmoLVgKRFTV6FRx8SbZrXq9OvfYpPqkMq4n5wzppLS1uEAO+TP3/yLxp0C0AsEM8CByI26wQGWsX/wEo+0i5hojE2txXGEfzCjmgQdHpqv1KYegd7hUHQRS4/ldMa771J1jol/LlwseWFCAb3YSIn57ODfxuyHuE51Og==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261021135927099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R3YyNDVwSlMwUkJ2MnloMWloTDBqTG82cHdUb2xGY0Q5SU4vdWRCNUUzejFS?=
+ =?utf-8?B?Q2NrV1QzVnFwZ1NlR1dEVWZmNGtVWUhLU0ZXbWNYVHVTTGtyaTN1S0JtRFd6?=
+ =?utf-8?B?YnlVUFg0MnRDc1FyRVFQSFVQZkRacXh4ekJFNzdNczBTM3RUeWJxcU12bjFO?=
+ =?utf-8?B?QlhwbC9WRFoyVEs1N2FDdnIzaGpJTkh4anVnVFZUYlhCMGxOZk0yVXl6S21N?=
+ =?utf-8?B?emhPTjJmZzVJam56QmhsYlVxd2ZRd0VlNWpFc1VGKzdoUWVKdm1USTM1RmZu?=
+ =?utf-8?B?SWo5VlV5cnNCV05SbHFZQTh2cjFpN0N6L09qdnQrR3ZVVXVYM1NvQkZEbU5Q?=
+ =?utf-8?B?RDA3Y2NXSDU5eEVwVjNxQmx0TFFRcFVBNVkzVjR5N1pGMDQ5enFBVjZYUzRO?=
+ =?utf-8?B?OWQzdXBNTWxsOC9MOGQwT1Q0anRTbEU0dGZMbW9xbGQ2M1RIUXN1RCtkTGRi?=
+ =?utf-8?B?RXlDTUpUR2lzOU8xU3lqM3JacXpPMm9LVnVxaStQYkZodUxaYS9kRUVNS2JR?=
+ =?utf-8?B?WXFZU1I0VllIOG12T0pWTHZ6YmZVK2FqejhpOW5rSC9lNXlVem5JZEUwWnI1?=
+ =?utf-8?B?WWJSZ2VIMnErTWpnU0RWdmFLRmR3WTFmdGZHNHpUcHI3cVFNRE1QSDgvaTlt?=
+ =?utf-8?B?Y3dscDhBeG5XUXIzZFp2d0hWNmVTRlFOV3pXVE9kZE5PTlAzYnlpVFFhU2JB?=
+ =?utf-8?B?UHJkUmZGeUtka2FmaVNEVlVkNG9VTEJEVlBxNWt1TDBVbUJHNlBFckUzUk42?=
+ =?utf-8?B?UEVRWElEaWJjR1RVbXgvMC9TbVVJRmF1TG9heWlHWHJVZVhEM0xISDhCeS81?=
+ =?utf-8?B?UFgyVi9xQmJRY2VudGRhVnptMnJpNUUvRHFDa0JnM0pTUXpvaGthNUNsMFR2?=
+ =?utf-8?B?ZUdvMnJWSFBRTFZ6T2ZTR3hOcUtXa0Ftek9NZHYwS2xKTnI4aFo1eVA4L3RO?=
+ =?utf-8?B?VjlZU3QvdW5rbnhJTmRhQ1A2YllWN0ZuNFRZclN5ZGdQWCs2Uk1BeUFHK3Fq?=
+ =?utf-8?B?TThHWnN4TEE5K0tuaW1OL2l6cVhvdmVvNXBjRzNGczJHWjV1YUFwaUZVd0Y2?=
+ =?utf-8?B?VmlqcUZsVnJYUWxCM3hEODJTZGh0VnExS3ZNTTNOcURGY0VLMW1TRkxkTnVI?=
+ =?utf-8?B?U2ZrdWh1VmNOc3VOSFNnMnk3QnBPbnVMNlNsSFo0SFRKQldhRmFYOElveU95?=
+ =?utf-8?B?V3lTc2t0SkswWmgzWThwUlNObTJ0Y09BOXVzY0YxM1BNdElNR1RWc0xwd0JH?=
+ =?utf-8?B?dUxYbWowc1VvSllmU2h5a0RzTHFYQ0kyYk54YldoVzBSZEQ4WmZuNnhJbERz?=
+ =?utf-8?B?ZnA2eW52VHRkSldOR21YSDZJVS8zcG55TzR5NEs0RTVFNFR4ejIzcVNqTlpB?=
+ =?utf-8?B?SW8xT0dYOFRudDd0QUp3YldBR1dCQ3pIdk5nOVNNb1ZmR3VOYWUraHpGNkcr?=
+ =?utf-8?B?QTVGYWxNRnpSenkxc1BMTGd1SE92TUJndVJQS3hUUE1Pd2ZvLzhCc2FsMVN3?=
+ =?utf-8?B?RFBTaFlkQmJYRExzVjV5eVEzeVVoQVp3cVd5ODJpb2grMnZOT2xBcHBwdy9J?=
+ =?utf-8?B?VUh2bjFZb2RZekFWd0NJTkduRVh3azlvUTU2NDFhZk1WSWFDckFvdytNYU5C?=
+ =?utf-8?B?TjVFa01UVStUM0J5OTJGRk1rRFZkckcyVHJDZWtiUjF3ZEh0Z2Y2b0xncFI2?=
+ =?utf-8?B?R3NOV3ZoVVpYOTdlbWw4ZzdhUHd5eW9mcGtRWExiTDB1Qk5wZXhqcTNSUnZD?=
+ =?utf-8?B?ZEd2RHJMNGNBSHpUaXducndoWGJzcWxUTlJ3bVFRZGhSVW41VFgxajZiQVov?=
+ =?utf-8?B?aitlOUg2RUsxdjV2YjI4ZytlZnZrOFhQaTBhbU5oNE9SdGNIMkdpeWRDQ1lx?=
+ =?utf-8?B?bDRxWUNmODlHYytvWUx5VzlrMjhKRDZQMG5lR1Q5ajZsZVhUK3R3TXQzeVlw?=
+ =?utf-8?B?MjRXSzc2Rld5Q05IUGVCcVhQenQvU2ZtUzB0Qk1xRW9NazZpd3BUOEltVGNV?=
+ =?utf-8?B?K1dHenBob3NQOUdCcEQzU3BGblRnWlVmZFBJbGxuMURNT3g4UlVrL2Z1d2lM?=
+ =?utf-8?B?TnVjZnBpbVJ3Ni95ZXhZR2cyTVBOZk8vRUR2MXc2Z1RlT3ZZZUhmdmR2REtB?=
+ =?utf-8?B?M200eHBod1J5S0FpamxKN0RHWnBKZmc3KzZhbHRjN0RYem04QlcrRTJJVWJW?=
+ =?utf-8?B?UG40RmRXY2E1SEtoTm1mMGNtTjhXL0M5aTkrWG1rNnVRSG1oalY1TWtmN0Fp?=
+ =?utf-8?B?bUVqMVdrRFlJNWRvcS9oWGh4NDhwK283S0YwbmVoQmhMeHJwaUdjNWhCZzMv?=
+ =?utf-8?B?Y3hkeUt2SUNxZmJFTVhrWjBPMUtwR2JaT1ZoTlYrbm1odTBMak1TZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b2db1b55-db96-4dad-f772-08df5a8af49e
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:08:16.6648
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bhCzuJAEaacR4k/d6lWfqzh7H20n8PZb2kNXbIxeKPBzS9EEtbOqkTGmrZaryFhZ0E8vHiiocaWado8nlC1xyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8335
 
-On Mon Dec 14, 2026 at 7:09 PM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] Each tracked FIB entry keeps a long-lived reference on the
->   kernel route: fib_info_hold() in sparx5_rr_fib_entry_fib4_info_set(),=
-=E2=80=A6
-> - [Low] In sparx5_rr_fib_event()
->   (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), the new FIB=E2=
-=80=A6
-> - [Low] In struct sparx5_rr_fib_key
->   (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), the new tb_id=
-=E2=80=A6
->
-> --
->
-> net: sparx5: track IPv4 and IPv6 FIB entries
->
-> This patch registers a FIB notifier and keeps a software copy of every
-> route in the main and local tables, keyed by prefix, prefix length and
-> table. FIB events are deferred to the ordered router workqueue while a
-> reference on the fib_info or fib6_info is held. No LPM rule is programmed
-> yet.
->
->> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/dri=
-vers/net/ethernet/microchip/sparx5/sparx5_router.c
->> index 068bf8c71b78c..45d9c3afeb811 100644
->> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
->> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
->
-> [ ... ]
->
->> @@ -36,6 +71,27 @@ struct sparx5_rr_router_leg {
->>  	bool vlan_present;
->>  };
->> =20
->> +struct sparx5_iaddr {
->> +	union {
->> +		__be32 ipv4;
->> +		struct in6_addr ipv6;
->> +	};
->> +	enum sparx5_rr_l3_version version;
->> +};
->> +
->> +struct sparx5_rr_fib_key {
->> +	struct sparx5_iaddr addr;
->> +	u32 prefix_len;
->> +	u32 tb_id; /* Routing table type: RT_TABLE_* */
->
-> [Severity: Low]
-> This isn't a bug, but is "Routing table type" the right description for
-> this field?
->
-> sparx5_rr_to_fib4_key() and sparx5_rr_to_fib6_key() fill it from
-> fen_info->tb_id and rt->fib6_table->tb6_id. sparx5_rr_fib_info_should_tra=
-ck()
-> compares it with RT_TABLE_MAIN and RT_TABLE_LOCAL, which are table
-> identifiers. It can also hold any user table number.
->
-> Elsewhere in the driver, "type" means the RTN_* route type from
-> fib_entry_notifier_info::type, which later patches map to enum
-> sparx5_rr_fib_type. Would something like "Routing table id" be clearer?
-> The comment is still unchanged at the end of the series.
->
->> +};
->
-> [ ... ]
->
->> @@ -487,6 +1078,72 @@ static int sparx5_rr_inetaddr_event_handle(struct =
-sparx5 *sparx5,
->>  	return NOTIFY_DONE;
->>  }
->> =20
->> +/* Handle fib events. Called in atomic context, with rcu_read_lock(). *=
-/
->> +static int sparx5_rr_fib_event(struct notifier_block *nb, unsigned long=
- event,
->> +			       void *ptr)
->> +{
->
-> [ ... ]
->
->> +	router =3D container_of(nb, struct sparx5_router, fib_nb);
->> +
->> +	fib_work =3D kzalloc_obj(*fib_work, GFP_ATOMIC);
->> +	if (!fib_work)
->> +		return NOTIFY_BAD;
->
-> [Severity: Low]
-> Can this allocation failure block route inserts that the driver would
-> discard anyway?
->
-> NOTIFY_BAD is returned before any filtering is done. The
-> sparx5_rr_fib_info_should_track() and sparx5_rr_fib_info_should_ignore()
-> checks only run later, in the work item. The FIB core turns NOTIFY_BAD
-> into an errno and aborts the insert:
->
-> net/ipv4/fib_trie.c:fib_table_insert() {
->     ...
-> 		err =3D call_fib_entry_notifiers(net, fib_event, key, plen,
-> 					       new_fa, extack);
-> 		if (err)
-> 			goto out_remove_new_fa;
->     ...
-> }
->
-> fib6_add_rt2node() does the same with call_fib6_entry_notifiers(). A
-> GFP_ATOMIC failure here, or of the rt_arr allocation in
-> sparx5_rr_fib6_work_init() (via the err_free_work path), can therefore
-> make "ip route add" fail with -EPERM. That includes routes in user
-> tables such as "table 100", and IPv6 multicast, link-local and
-> source-specific routes.
->
-> If the same failure happens during the initial dump,
-> register_fib_notifier() fails. sparx5_rr_router_init() then fails as
-> well, so even the router legs that were offloaded before this patch are
-> lost.
->
-> The commit message describes the patch as software tracking only and
-> doesn't mention this. Could the table id and the IPv6 ignore conditions
-> be checked in the notifier before allocating, so that only routes the
-> driver actually tracks can be refused? mlxsw and prestera use the same
-> allocate-then-NOTIFY_BAD pattern. The difference here is that routes the
-> driver ignores can be refused too.
->
-> [Severity: Medium]
-> What happens if this allocation, or the rt_arr allocation in
-> sparx5_rr_fib6_work_init(), fails for a FIB_EVENT_ENTRY_DEL?
 
-Yes, until a later REPLACE of the same key or until the driver is
-unbound. It needs a GFP_ATOMIC failure on the DEL itself. mlxsw
-(mlxsw_sp_router_fib_event()) and prestera allocate their work item the
-same way and have the same behaviour on a lost DEL.
 
-[...]
+On 15/12/2026 10:53, Paolo Abeni wrote:
+> On 12/10/26 20:27, Björn Töpel wrote:
+>> An XDP program that frees frags of a multi-buffer packet, with
+>> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and then drops the
+>> packet or passes it without frags, makes mlx5 drain one page reference
+>> too many. This is a sibling of the bug that Dragos fixed for transmit,
+>> redirect and pass with frags left, in
+>>
+>>    commit db25c42c2e1f ("net/mlx5e: RX, Fix XDP multi-buf frag 
+>> counting for striding RQ")
+>>    commit a6413e6f6c9d ("net/mlx5e: RX, Fix XDP multi-buf frag 
+>> counting for legacy RQ")
+>>
+>> Patch 1 fixes the remaining cases for the striding RQ, patch 2 for the
+>> legacy RQ.
+>>
+>> On the legacy RQ the warning comes from NAPI, once per packet. On a
+>> host with a serial console, a burst of them stalled RCU into a panic.
+>>
+>> Both were reproduced and tested on ConnectX-7, at MTU 5000, with a
+>> program per case, on both RQ types.
+> Since both patches here address issues present since day 1, are entirely
+> sashiko driven, do not look critical, we are very late in the cycle, I'll
+> move this one to net-next.
+> 
+> /P
+
+Sure np.
+
+For the series:
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
