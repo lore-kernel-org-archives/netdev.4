@@ -1,85 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346705;
-	b=uOfLODnQVSKdbT2Jq16W6pTUZUDED6v3DEhHMTWG/TfZZt/WuDOqxgZUB1ezODXuKrxR
-	 N3PBGscfIapofTnEO648A61CyRhzR5OUC/3CE793M7CGCzMTPg6hqMI7rfDOVQVFLspvG
-	 ahINvAPbxQr1/DY4bo8KPLBGSk6YuOAjFuAVNwc6Z6ichTCaCpBtCEKTHop/wY+PkPOZZ
-	 IET4mjP644aDxh4vWMSwgJkQISg10B5V/5n0WZxXt4Izaq/L3EfM0Rqvbu2Ei0NdpnoWu
-	 y4X1b9f1lvDDUIewGRvn4+OdhmfZWfv6Mg5CKa4uYsPxyA/uJBaDhNHkYX0E8aiNjWQ==
+	t=1797346992;
+	b=Wv8ISWDaLSiyzXAkJjafsUWRFZ9WLSknOMkNEa7tOL4i9McWvlMmwz9TzTBB1Xg6Ov9k
+	 cr5Qk2mmjqvmCCR3ieiX8HPZXHnytIXFvLEqdpI8cfN1E961lZAQ1Lb7s1gbqor8D9Ncm
+	 ZBbKSavQWbZRdzDiMoKvKDfKjar+t6/nY34Og8NoGOdXh4EYWuqknWlGjgzrLONdVu4hw
+	 jag0APlajFJr95663rFiP3HszE+m54L0tDV/+uQAQxoUbUUqoAAMMeD7Di2n3bBI3OcLj
+	 XtmTMzs+w3ienpBJUdJI+bd8gd2vSq6pM46v3uD5VTck/q6B/1sopSTSvdbqshBNTdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346705;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
-	b=foeviWRFca/HMqx18Henrlw+/09pQwjmFXnBwvvIw4FjY3ELBh88SOGqBEsWeiWssHWw
-	 RlG5j769kNXcm4kNOMOa6nZSMghZPUrr+8T9AvM248+GFliumBLngIs/nUsUCLnq06uD0
-	 qVbt1rtRtmtw+Nr72Pbq5MImbtfdmPJWsyYFsBFhlByXPQISuLUJGaqqk8/5tgl5RD3Mv
-	 vZvKGTP145lAftYeysVAH0EFp4CPqOojPKOvHQ12DInnPUBUJf/LP9z3Gqb6/opY+ySmp
-	 Q7QWPe5nr/+bVqkhZYahDk2oIcsxL1AvvSj/eInx36tFQ7wNKJnYDKHmCOs2RCyaqyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346992;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=;
+	b=R5907OJpdKbFfiN3y8zA2yZ7USG/b7x8cR58NwObjke2i2id07slYhRlon6/cGdxD4AX
+	 G0p/sZOF4ObjZMnNcH+Nnh5FaLd+jODnnOws4yZgOrBcoQQtGAWhhKm/UQ2Fju6rJ0W3t
+	 OcwCOqA38/9RYdb3dYfFTbzKDZmoGU2YHeInhfq929zCPNfunht5uVY3ozULU9M55DcXl
+	 DwL9OOSse8QZAyxNvExJrQlS/I5c28UwYPkQIGqDrU/ro90NZTnfWqzX8L6DTWc9zLZW/
+	 xPECXoFZoGlaE9H3IuLE2EYqQC1O6gLsLJHAstX/JNV+Hqg7IJdRQoIB/FKG+n0tpfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330E4606A31F;
-	Tue, 15 Dec 2026 14:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25ECC606A322
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 15:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25ECC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797346705; x=1828882705;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
-  b=L3lpkD3bppF6chWYsfak04/v94iKJqO3VZFH/a0GCnNg0NHDDYgqpA+c
-   cqwzc51nB0SlhXTxK8JzSO1jD3gTR9yl3xfpoIidmOWqMdETfJbD9aZVW
-   fEs7c93jRZJU+hMWoEV1v8pHfvJbaSlpjchpQq02fSSs7V8bHX+2Y8XQF
-   t7LrOktu4NybwGIt7GlBIenb5C2TJgxUS7f3wWIbk34fw8gxIzBIQxs9i
-   5iHHj+rPLKTo1WBVzWD7EJhq1yXtPqTua00CzHCgvvD5p79Tw2yz2RIJX
-   Kye83atV946CwDeOUE3fnqqOY3xdZe/IJ7lHaPl966nIawBrtnEFmWcV0
-   A==;
-X-CSE-ConnectionGUID: 8s2J7vPCSJOSKCoIFOYZHw==
-X-CSE-MsgGUID: 09n7L4MtShSyvRNcSTh7Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6356231"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6356231"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:58:24 -0800
-X-CSE-ConnectionGUID: uCMSY5x/TzSgP2VbIH7ryQ==
-X-CSE-MsgGUID: 1MacUerMQrONMqZM3EmQGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18762527"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 15 Dec 2026 06:58:19 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdTyq-00000000JFD-1fi0;
-	Tue, 15 Dec 2026 14:58:16 +0000
-Date: Tue, 15 Dec 2026 22:57:17 +0800
-From: kernel test robot <lkp@intel.com>
-To: Kyle Switch <kyle.switch@motor-comm.com>, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
-	linux@armlinux.org.uk, Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com
-Subject: Re: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad
- 2.5GbE phy
-Message-ID: <20261215224433.cPSNiw6U-lkp@intel.com>
-References: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 49B7BEC02BC
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:03:10 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 10:03:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
+	 t=1797346990; x=1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWg
+	RqVqJYxjDvA=; b=gFdOXIuPBwUIB9CKbuNm2mr+/05xc8FD/rsg5LCJBfSTu+g7
+	5vTUeGvOSYU3KYaXkMkJHscpw524icru8ZTInCvT57HkBKyA0z7kbOfB7HwZvnd8
+	rJZdmzAzKxuvpduqd99xmbLt5gECTX5PhNss8qLD5HqmELHIQDsVYSW09cy/353t
+	u68hwWq+mcWpaZ70hHkW3FLTOr8la/Jy1TMs/hBEYn/l3o2A02+cyKE4YyRtxXGI
+	qV2hzZzg4GZNM8lBkdB6O6yAy9ZXyHiBZztRj5jCrcD5nDE96DLEUEnT1lHH7oXe
+	rGj+5tLwaWzYSK1LwM1UEmJRL+EMCCFjX27kZQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797346990; x=
+	1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=; b=M
+	MoUjlusUg20eSTdcqBV4ayuWse/2dqa5oqz0ekv0Aa0AHhT2WR1ZlMVcYe38xTd3
+	nB3hvpU+uLl5ryeTKHGH94CowNs4crqRavbcTC+D9mbASL25DWV4XJa45t+PkSg0
+	FEaMew3cglRFhOUChqMkXodjoTuPwC6vDAxikl0GygbCXhfk4igEEucuKgRvTqQI
+	E58zcc2Xaxa1gFlz5uCWZIM+Ad1GZj0dsnYvty99kB4sd06ALQP3ol48mOHBQf3D
+	t/HYhH2Hki3QSicJIYnYDiaixcov6EwrX9exw1Y8ZvavYgt1AruBXqX/gKcfXlmA
+	j1xKp18a2k7b5dJK4OUBA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797346990; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:x0cPHp3+I3ASup2Xx8F7DaDMMhwpVD26FCcvcik0IU4Hft9
+	1FaqyZQqyZFu3Tlh4twoQ2mn95/RefBuPm8FVHG5tj9ZvFDENN3WyEamLIO9UiHI
+	+rkXaQYbMjWRJvuPK8O4ZduQ/nRgUmopmAi7XrVZxhE83UaVtF9YnYeEKYL5hzjw
+	TxDFMGGv8niM/i73UqgzT8EuQ6YDVU1s83esnvqQMfk1f3LrY4ImAbUmpBp6MGdA
+	mwS5ETc/Q2oKvqdjvlrXtcpwvZzpmx8viHKYUlL+/osOAFgdCrjZ9kBMC9ZW1Ddn
+	+6hutfVJISAMY289471YD96Xqzjlrl6u1wuTuKg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SGj6K1ONNi3A2bwO6AJicQ9j/oNr1ETSJ/FwT/WDEXI=:2//ayNO96kSiLrZp3PxsJXUAjFrtIjOrAhbpkOoT1/8=;
+X-ME-Sender: <xms:rFYha-PZB-jqYrQ5nP8drMsXG3Rwe91DqWVDMFUx-AzK7NHr1InYQw>
+    <xme:rFYha941lsybUhtD0Rb7O9FkN7vEdzE7JG3S_HrrLXikx3IFnUG1niAjbr967SjvK
+    PG3FzbnXI000C2otTjD2OTjudxMNCnBS673vKlb2mR4isV9g3N8qydW>
+X-ME-Received: <xmr:rFYha1lprxtzdIGP-Xahwg1H-7UAAddRMKp7-KgdqTR75VpzXjqdyKAp9jU>
+X-ME-Proxy-Cause: dmFkZTFDaLRA61/Mdi/zhdLIlTCzfNz2EKHHYLJLyIaM5yw284wuwVIGjmRxLO7wLzyZfY
+    qHfNVK/NrkYQwyJ/fPXFeOxeTZWM7ykv3HGkkl0yHCCkUJ1jzd02hiUY30SOaFYOu8kUMC
+    Qf+Ofbb1YClpexvEf8BkeOqSygNS+2rCTWvhx9dxCHpD4oITN1vL5tGm00LpFA5utl6DOP
+    Mtlcr3L/2irc3nYPbjvmPH3WYKvMMITHTYDosKJj78Jkkjp3KhTZuwn5ucU9xBM31M0Pwz
+    foZnoJ2sJ25IKSh5cINJPhs2bu+LAzOxyFEecx/xN3W5gNEFrw5wLyMHe2gHy7/L/sJQXS
+    XhHCG4P9ECEgp8MGrvMtf+dStZPTOu2n2lzM5UA4RTaj7JjQbGIV8vEEymb4YrqEZF/FzF
+    r7RNyhU72yJxkNgEzRDa81cd645wusTj6aq+vPn+qux8o/WGwltTslSvr2huRxcmB33inl
+    j1Z+seoYcVGWqDmozukFdAR/ZuXZlY+MVKgXgyY1wKli9lzqX9SPmSTPOZwfGvoZzKDRC3
+    hlGNbI1Mn2lwoBhJ/evrqhHFQczgAAPQsazlL4bwfC1Z0EZW0zQEGrjh5vSi6SlYBGLkw7
+    N0ZyhfzAAXaTqBE9WMOR9OV/Tts4w46+Q9AsVEjcW7I6yKiaz20lF0PaEVqA
+X-ME-Proxy: <xmx:rFYha9Ka41uRlWda43tJpsgeeKHzfcfgT4bmzAvqcvLgbcLZS0EruA>
+    <xmx:rFYha9Q5jyxjMJVFgW9SOT2WSyDNLhz3s55gwSdzPKhKWdml8k9A7A>
+    <xmx:rFYhayvWpBdzAmOUY2JT4g8rbqSugVN8xivFmJ2H3jlXD-Mbgky-IQ>
+    <xmx:rFYha49uH6ar6qsBDeA-ebItAjv4k5Q6Qd2PXJqE0zm3ukaZCfUmCQ>
+    <xmx:rlYha_ilr98zwJl5UfnE_bj_Hgj1-zmiCLo2lrrJ6-c6UH1Ydv9_TR1h>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 10:03:07 -0500 (EST)
+Date: Tue, 15 Dec 2026 16:03:05 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
+ policies are removed
+Message-ID: <ayFWqb2CbFa7azzv@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,33 +136,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
 
-Hi Kyle,
+2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
+> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
+> route generations. Deleting, flushing or expiring a policy does not, so
+> a route that a socket cached while an allow policy without templates
+> matched its flow keeps validating after that policy is removed, and the
+> socket keeps sending in plaintext although a policy requiring IPsec now
+> matches. xfrm_policy_insert also advances the generation before
+> unlinking the policy that the new one replaces, which can still be
+> matched until then, since the new policy can be linked behind it.
+> 
+> Advance the generation once a policy is unlinked by a delete, once after
+> all policies are unlinked by a flush, and after the replaced policy is
+> unlinked by an insert. xfrm_policy_delete also runs from the policy
+> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> run once for each expiring policy, so leave it to a work item, which
+> coalesces the expiries into one walk in process context. Until the work
+> runs, an IPv6 socket can still send through a route cached while the
+> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
+> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
+> atomic_inc, so order the unlink before it. Socket policies
+> only apply to their own socket and are left out.
 
-kernel test robot noticed the following build warnings:
+This looks correct, but some comments:
 
-[auto build test WARNING on net-next/main]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Kyle-Switch/dt-bindings-net-Document-Motorcomm-YT8824-PHY-package/20261214-184252
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261214104254.2019202-4-kyle.switch%40motor-comm.com
-patch subject: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/reproduce)
+> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
+>  
+>  	__xfrm_policy_link(policy, dir);
+>  
+> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
+> -	if (policy->family == AF_INET)
+> -		rt_genid_bump_ipv4(net);
+> -	else
+> -		rt_genid_bump_ipv6(net);
+> -
+>  	if (delpol) {
+>  		xfrm_policy_requeue(delpol, policy);
+>  		__xfrm_policy_unlink(delpol, dir);
+>  	}
+> +
+> +	/* Advance the route generation only once the replaced policy is gone */
+> +	xfrm_policy_bump_rt_genid(net, policy->family);
+>  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
+>  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
+>  	policy->curlft.add_time = ktime_get_real_seconds();
+> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
+>  				return pol;
+>  			}
+>  			__xfrm_policy_unlink(pol, dir);
+> +			xfrm_policy_bump_rt_genid(net, pol->family);
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215224433.cPSNiw6U-lkp@intel.com/
+Depending on developers to add this every time they unlink a policy is
+pretty fragile. We can't simply move it inside __xfrm_policy_unlink
+(at least not in its current form), but we at least need something to
+prevent us from re-introducing the bug because "oops I forgot" (yeah,
+sashiko would probably catch it, but ¯\_(ツ)_/¯).
 
-All warnings (new ones prefixed by >>):
+It can be in a separate patch, but then there's a 50/50 chance that it
+never gets done.
 
->> Warning: drivers/net/phy/motorcomm.c:4175 expecting prototype for yt8521_write_page(). Prototype was for yt8824_soft_reset() instead
+
+> @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
+>  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
+>  #endif
+>  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
+> +	/* Before IPv6 goes away. A policy deleted by its timer before the
+
+I'm not sure what "before IPv6 goes away" means, and why we should
+care here. It's pretty obvious that we need to disable the work when
+we kill the netns, but this comment is just confusing.
+
+> +	 * flush queued the work under the policy lock.
+> +	 */
+> +	disable_work_sync(&net->xfrm.policy_genid_ipv6_work);
+>  }
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sabrina
