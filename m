@@ -1,134 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375248;
-	b=w/zOnxFLsGWi3z6+bp9zVE8VikQXBE2gTqvOp3EMGAta4pjljIDHSGaiQ6R+sPW/dg6a
-	 EWcvnZ9KB6BZ+8suPxGeSzqTBmPVr0ejP5J28O/WEOHWROUEBrCHPECofG5F8ym6uiQUp
-	 jYeINRepdzUqHZYcDqTE+4gL/0Cq5FeEf1ZoAB2UcK0Ue8N9jr++XcMXmhCqcpf/EqPII
-	 KIr+IlEMgI+AR5hvcOcfJZ8KUunxsyIEt2ZC9JK4oFAoIsyu+HI8w6vwOAN7juyAWFmWH
-	 UI922vZ9IMeNyKnF9qIcYEQKC6k0F3TfCwT/NoEonRCthJKb2PK8oQaZKeE54/BBpRg==
+	t=1797376093;
+	b=D+Kc0jXfMV7VBoA9aTCnFkQ++eukFHDBUbThvOCXcDBNmo5hMEJfloNxQWUYu0G+c3us
+	 xnWKlzf3MX23NYcypsNxcdOePeFKlwC+156MM7SHACgiR8FHy1b7z2TQbjbV6O+6LAUO9
+	 YUW6h6i2vc52d3Ukhdk777TTkDZMsoM99UwcpKCiVSHQIZTAmS2+PL9M0aw5IWem1t0Tb
+	 o5S5rbWoE1GQ1EjkRC6W/ANVSKDrFRcldpEkC1a6NpUctfNpfL21Jeh/xe0/MH4qirjKX
+	 y/lgekRj26LdNwKk2wM14H21RS4e7Zfqz25o0SerNGevBjEwrMGx5H7jrF1zsda/Tzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375248;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376093;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=hpfFl5HgyOOmiuwprvOkKHb8ILFisHxWr2bvDEzdLCI=;
-	b=abZw3e+5TigAViLxceyHp3JUASpfuBHLVDhqkZrgCVSQu+OMAIDutpQPg0fxqcyoZtBV
-	 CUO6h7DxeqY5KndJrKFwzeZTinIWQsD5XJQ/zahdfM9rvKLyHMpNvKr8cAymZwb5nvQpX
-	 ZLZue57nX/Er85NW0/EM9bS/KP57JTeGeJ9f1Kpb99Q95yULwcMOIS3EKVcZ0hb6gE0v+
-	 HlcFR0xySjK3AkL33PX7p25Za0xxDUkopNrAq2AAMhSmVVtGGkkbHfE++uzi+dGYFvi4E
-	 tkEZ5CTSPud1Vygc31EgoTGgdbMTTqtzuxcrDUnis45dU93/M8HDnexr9SAzQNaKK8Q==
+	bh=KSNJnIp3X7Puk/fZgZ6gZFlswCnGWRTc6YHxzLYpaXI=;
+	b=zipL+8YLymnCmwuu5gsC4rm0WaBGbfVqRCBjGJRt3XLsYfJvLMplq0/fuI//XpNw5GXt
+	 4BRaLAWjUxT9iDuAFxof9a6TLsUozZxTWOO/lavb689U4QKz8xi4nXqr0sSs+OdXTKRPu
+	 hFBxcsDfRWWoAWFOVOMkT09YKa944aCx1TUGQgzoa2k+Cy4hhjWiLgh44hhrUJkABvp0z
+	 FJ50re9SUlnZXjFfh1qTE/CHKqEDR/2OhR6rfzN558EoZ2flHnGnnTO4wBrGI14qDtecH
+	 Bbc8i0X0kf7vsmsq3Oj+JjbqKKt+T2AAlOjLGUxsHMe4fnrKJy3wuICmvA7MSNEgSMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=MXwAa5Qh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VYtrZEwI;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5WlP7iAn;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953D6606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 953D6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BFA606A31D;
+	Tue, 15 Dec 2026 23:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BFA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=MXwAa5Qh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VYtrZEwI
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0A54AEC0622
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:54:07 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 17:54:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1797375246; x=1797461646; bh=hpfFl5HgyOOmiuwprvOkKHb8ILFisHxW
-	r2bvDEzdLCI=; b=MXwAa5QhYWyjLMQCHVcmvDv4J3Lk5tsfdAw9ywqKmW3Rb1TU
-	Ws8RKWvCJ4KCS66GTigwQ3d+99XDEw6vpIrlEErU45sDZ9257Uz2/2rA3KnWB367
-	EXawlzJK/pipLkXQ7gDW/FoGDBJ4y3ID+ZfbI+V0Wx8shJQCHIsCOfJL/DTdXs4U
-	JSR+VlwaqhePH+qoWjQav8u5uOR8ixe2gfZ75zDtGUkXAMMdk3vX75BT40HUpyzZ
-	MCcDkUCHGZ5uvkdYShtpjZO/GJR692Gc+BpOihKmqwI3/51vM0qrQ+y2niIAGrt2
-	Pvm5EtkKDp8h+6PTcts+IVPJSmqxZk15JrU3wA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797375246; x=
-	1797461646; bh=hpfFl5HgyOOmiuwprvOkKHb8ILFisHxWr2bvDEzdLCI=; b=V
-	YtrZEwIXggRYHVzi/QSBHhG8Y8OIz3mAwVeyHLPN7273i7EKhVzwepm4pP6lSWPX
-	j7JD/qiklvC7YJNB+ERcSEBslkSsf8ffTRXZ/5OT6QP5Eoh88pCNbrHw8WUVhkSZ
-	EhDY7pxPlOw2l9hes9+Vzfe+f+py+DE72TaFAmdVxWCvj8YnVcfnOhITmFAOfrUt
-	lqFX1GDLb6Dt3A3xydj9L+cwrHJ2f4AKmYKNPP+7qjTXMvRX8+sylE3oWwaQUq/q
-	UAkyXsEWKM+0TpHkpralxaDMNAz1zzJhbMvR01fx8tttRbj0SDtHCdZAcSGAKZ2B
-	tMyOdfZMUGps2SAXEqS0A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797375246; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:0ZF8WpadJiNCaYzjVdDEHK5+KrHRm0wkCClyWb30siYIOzJ
-	QR6Kz5XPsIYiyqbiOe5binp7mhYr+tD2RpGDo5jwc7/M3FeRtPlwWdF3ZZoOk8z+
-	7laMoDu7QydozFDTcamTQnB+IcjA2IAORj2ZrwlhC/n4quv2sz4vjrv1JHJC9zmu
-	erv/h6oqUEqyKk1n6T0+6pBKiqh22+QBs4dh9Nr+uyxkcv9aDHIn5vhEwVubBB94
-	N3rephj8NuIoNuahjHUp3B830uGp+KMNGt6CDhNad1hxJq12ZEc8OXoCU3d3d9n3
-	6Hm7OJOoo+sZSwEy1RU+M3u0itVAhhwPmwZyhrA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:m2ulumeIuY6ZVBN5TVmX0K7IyXcIMMbtU1mt4X8ZN9g=:UbACChUAcBn6DJB9ofhLzL3IbZTg4X5CgJTWXwrrx50=;
-X-ME-Sender: <xms:DsUha2jvKNIMql2EhQhYAjkjSWqSfKP4czP2loslfN21YjSg6msP3A>
-    <xme:DsUha3_dnWIj7md7Qo-67tqktEJzSMjeOL06tQe2zQQDdbmWcmatpC_VxdIdfmVfa
-    8VgGy--4NzzrTNHC2U_mTvXqmOH2TjMm9iyFciGxFvWhZN7agXyqSMT>
-X-ME-Received: <xmr:DsUha-Zu-AOAMmSZpkV5m9johL6ZfcbCbFDcZzXbYZUFM82QLCm-1wtARmw>
-X-ME-Proxy-Cause: dmFkZTFQ3UoHWExpsODPPY3YacXXqZ/gnxGlgCjntIUoXRaTHMw3z7YBEToNRtHgny7cBY
-    PYjxUqkBuAIgpibrGWuh0Z28P3PD9kTJnUnVnT/tUEKVSrf/J2upJG0FZGJlTKtyEBnHHi
-    XZ+JD7waa5oRFRzKl922u/9bdvloQDH10JK7QBH/bUTiCqidIDbCGT7zngH9dXLMxWVmYy
-    qdMZSxpnazQ8BIqQlOEE9OrsTg95W2Rb7eYThcxUGIqejpx+Tp4cC+trKepKDmN2FjzjDD
-    J8EFxSrjjYzHF5gbT6I4Zed5tA3yRDxaFvINYU8ewUYX2dj42lCVnqnhc7mPHdrqY38afc
-    2PVBC+RcnbA4N7kRiO5j2Hy9fr3fLg/Rpf0pCQD5pwmWw5T5005TcnGAIhQQhpCP4Jd3Y7
-    QsUZGK5kSD471MPtLcyjUqSTR8q0ZEoM2InEgbhhwYpHEzPFFOLA6AtmNdOFy9s7pB4gYf
-    +u/19nCtL7ZJjQiDljp8FN0NLtInG0Q6DuNObVjdcZGv5AzgA//0iUd9Q49bBWY4NZhRti
-    UfPaG5Nc2PwVu2C2BItqqzot+6nlJHli8zJb9yaViX3a5Z9UrFiMdiQYXtWTnzy01r5Gip
-    jkzPxWuTc1T6EVACVfWvCYE/QWrWwXxzgl7TJTKZrtiLPjFY/Pp/4gnVXQmQ
-X-ME-Proxy: <xmx:DsUha9ul80FnX7SQYOo3KcubYRQ-Yq0v02LLVgqaXeDPgcmdHZYSmA>
-    <xmx:DsUha6kCmoVmJ8UXMcExW-KUsm90rf9rWxWdswHYQV20NAN0pWYwkg>
-    <xmx:DsUha9y2B4wFDK3jQKnvYPJwV3RAHpDKrtRTGq6fsGLDRNueo7aBRg>
-    <xmx:DsUha-wfRKsLzOMXCrpd3pUbISGVEUIUibX0c-DtctkGwJ40onePoA>
-    <xmx:DsUha0W9fbobd3VUEN0vnOmnEPVeHQzSsH_Os1sUUBLhE1MlAsUG-ARz>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 17:54:05 -0500 (EST)
-Date: Tue, 15 Dec 2026 23:54:04 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Cc: Ralf Lici <ralf@mandelbit.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5WlP7iAn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=KSNJnIp3X7Puk/fZgZ6gZFlswCnGWRTc6YHxzLYpaXI=; b=5WlP7iAnCLkeyEa2YsXOkSFOsC
+	Fm1q8O1FBO0Bl7hlulWeqj2GYxqX4weTFXeXHh9wsrmLvPjRYdRX3mebUJtz5XPItaTm54oNx9J66
+	eosjgCccPbPG58ChXztpMA1U94FlcCSEJgGX9bo6ui5FJUIWDrMZ+PGV6d16x6lygIYQ=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdbci-005Mek-LR; Wed, 16 Dec 2026 00:07:56 +0100
+Date: Wed, 16 Dec 2026 00:07:56 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org, ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
- policies are removed
-Message-ID: <ayHFDLZ5x4ILfdEN@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
- <ayFWqb2CbFa7azzv@krikkit>
- <4ebbea89-b7ea-4555-83f5-7d060961abb9@6wind.com>
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
+ for RTL9607C tag variant
+Message-ID: <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
+ <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+ <18f875f55868396d0849392ec30c5b47@disroot.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -138,83 +79,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4ebbea89-b7ea-4555-83f5-7d060961abb9@6wind.com>
+In-Reply-To: <18f875f55868396d0849392ec30c5b47@disroot.org>
 
-2026-12-15, 16:55:30 +0100, Nicolas Dichtel wrote:
-> Le 15/12/2026 à 16:03, Sabrina Dubroca a écrit :> 2026-12-09, 11:37:52 +0100,
-> Ralf Lici wrote:
-> >> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
-> >> route generations. Deleting, flushing or expiring a policy does not, so
-> >> a route that a socket cached while an allow policy without templates
-> >> matched its flow keeps validating after that policy is removed, and the
-> >> socket keeps sending in plaintext although a policy requiring IPsec now
-> >> matches. xfrm_policy_insert also advances the generation before
-> >> unlinking the policy that the new one replaces, which can still be
-> >> matched until then, since the new policy can be linked behind it.
-> >>
-> >> Advance the generation once a policy is unlinked by a delete, once after
-> >> all policies are unlinked by a flush, and after the replaced policy is
-> >> unlinked by an insert. xfrm_policy_delete also runs from the policy
-> >> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
-> >> run once for each expiring policy, so leave it to a work item, which
-> >> coalesces the expiries into one walk in process context. Until the work
-> >> runs, an IPv6 socket can still send through a route cached while the
-> >> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
-> >> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
-> >> atomic_inc, so order the unlink before it. Socket policies
-> >> only apply to their own socket and are left out.
-> > 
-> > This looks correct, but some comments:
-> > 
-> > 
-> >> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
-> >>  
-> >>  	__xfrm_policy_link(policy, dir);
-> >>  
-> >> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
-> >> -	if (policy->family == AF_INET)
-> >> -		rt_genid_bump_ipv4(net);
-> >> -	else
-> >> -		rt_genid_bump_ipv6(net);
-> >> -
-> >>  	if (delpol) {
-> >>  		xfrm_policy_requeue(delpol, policy);
-> >>  		__xfrm_policy_unlink(delpol, dir);
-> >>  	}
-> >> +
-> >> +	/* Advance the route generation only once the replaced policy is gone */
-> >> +	xfrm_policy_bump_rt_genid(net, policy->family);
-> >>  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
-> >>  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
-> >>  	policy->curlft.add_time = ktime_get_real_seconds();
-> >> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
-> >>  				return pol;
-> >>  			}
-> >>  			__xfrm_policy_unlink(pol, dir);
-> >> +			xfrm_policy_bump_rt_genid(net, pol->family);
-> > 
-> > Depending on developers to add this every time they unlink a policy is
-> > pretty fragile. We can't simply move it inside __xfrm_policy_unlink
-> > (at least not in its current form), but we at least need something to
-> > prevent us from re-introducing the bug because "oops I forgot" (yeah,
-> > sashiko would probably catch it, but ¯\_(ツ)_/¯).
-> > 
-> > It can be in a separate patch, but then there's a 50/50 chance that it
-> > never gets done.
-> I agree (I hesitated to say so).
-> 
-> Maybe a third arg (bool bump) to __xfrm_policy_unlink() would do the job, so at
-> least a new user has to ask himself which value should be put.
+> Oh yes... i found about this soon after from sashiko review. Clearly i
+> shouldn't have blindly trusted myself to spot all build issues without
+> compile testing it first. I spent some time yesterday trying to make
+> backporting this patch series work on OpenWrt so i can actually build
+> instead going back and forth with local files like it was originally.
 
-Not bad. And a big comment above __xfrm_policy_unlink() to help?
+Ideally, you should be testing net-next. Are there other things
+missing from the kernel which stops you running OpenWrt with net-next?
 
-Another idea could be something like unsafe_memcpy() [without quite
-calling it "unsafe" here, but some suffix that says "this is a special
-case"], and a dummy argument to explain why this case is special and
-doesn't need to call the "real" __xfrm_policy_unlink().
-
--- 
-Sabrina
+	Andrew
