@@ -1,74 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308298;
-	b=Da5MnU9c2qQWiVOsKIivuNAhnP8wh4mtE3mfiEVokI1oEXjbCOR18ONLMIlVphZYvT15
-	 MtXKPU2sSbv3WdiU8heLo9C5jGahBsYcnqcwRsulmCZJzjtQQGVoq595wyn/zZpEc3iBX
-	 tNJpwaTNh/JBSWdt+McSi6hzoU3sqTh8sCLh0gnsYwN5o4Ta0/sGP7TYuiG+X+cAIY1SZ
-	 WLXB8QJuG5lWYabhN1wYani+5wULZFEJQAlB8KqsmqFjDkZRhuWl6sHN5aKRwlkT0OSus
-	 QNbE+5pgKlmkf1Pq4QaVg6k5Pavr7BXB4LE2J3J8fyR1CS+6aPYxVVOiQgcPM5kGEiw==
+	t=1797308617;
+	b=Cq8I+CtnaHW8+rtuDPVKO+PBNyh9jS2No/qNrgpWvyq1MgKEmztO6quu5+Q9hxqx8bsh
+	 nf8zkzc674S4fZ7AxpIqmykXZqx6O9iV462BevLOObQw9NAmPvjReqJ8jqp2GU9OQYRvd
+	 WTem05lcyfBkcODJgE83PdSRNrV8lQL+j/b8aJ1fw/xNUNDVWolw6zDLN2phKczAA0uPl
+	 QxDTet0Ii4JzD8QDZgB4qA5VBFJF+vQM/lPePfeEzPMta6yaqWDlJNYazLJwvYrdJn7LX
+	 VSIyVvdadUmzuBHYaMfVLpP58XQ8ktW9GMElLDdHfsmLUJH7OW2/e1/c4kIab227Qfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308298;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
-	b=syiM96sptwSAliT/vAeSwSFsi6umrMdilcuO1tRcXGLCh/YlmR9RDHICwILDkAvkf/2X
-	 V202aVO45AKVFCJPH809cSnIH6du8h3DLTAoeLfNuFW/OkaeH96PIlrJsRAcupwdUZo4f
-	 Px9BAbzTFhQ+CdxR6pXPnukddUMwZ2uKzx/hr37IYZ+i6m3Lq+NeBGoq8EyAu5VU8kvKg
-	 MDQysLPUKkVJFw91ORwxfxKGwQQdHOhA5dwdN10fWxmxs2/PhrLjBavFoH0JeTVKskRZI
-	 MFQ10AysTwbw6OpSlVBTDZJHUkUU0RUavAtqfTASQ4kr4l+L0HfUH4W0kST7Y+WqVng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308617;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=efsY65qvxbXXIhRUP24l+QV/olyOhynUtB1eL2kBk10=;
+	b=PnFZBZKn3YGVZlt2jxItRxDDQZQg99Y+OsRAq6r7kx8PUkJ7v0vVm3ANnstG8bQbmQHC
+	 f8JXLsmQToxOEE7/Mb0wO7ihS7FUsbV+U0MXx1XHTp7lYRnkaFLiFIQJCRxCsD4kED2bZ
+	 i6Mo4EzPRzFX7zzpuyuc+mdUJEbn9RCAC7tQl4VEeHH0ef0s9FB6v5eS5ZVujWa41WED9
+	 Rh+CqwalRuT0rbzgNQgSpF5eUec2UKIFKKGrAwJzvQjLsifvNtXl62ZVjCFM0PKDUKAuc
+	 dKA6CdYbYvyodo5lfewyyL2EmvwiZaDI4VsLCh7JqGd4NQ4JoCWwB4G5Ujk1BDKc6qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oK/JPQHL";
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GfFxuAjd;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA02F606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 04:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA02F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD4C606A31D;
+	Tue, 15 Dec 2026 04:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD4C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oK/JPQHL
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92109408212so5560306d6.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 20:18:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GfFxuAjd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797308297; x=1797913097; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
-        b=oK/JPQHLNB3hC5oyYv7mfskuDzp5Hk1A9PPxkca9LFHVdDuACIuGw22pTbqOnjBz6b
-         Jiw/dMCHZQATZDA2/8tjpbjiZHLThcQv7jgAKMk6W7+e9FsbSpVtVd40RBDbFpIm8fhd
-         4Cz8YAtpds57fz1MYj+0WiTTdj5gzDrEzjNLzoNUTgyzGZ3BwjpT4YjclFj6abD0BXGU
-         7TEpgtarpfOTdgbXgxryQlYb4gtMGzk1lcqXYT2M0hwm7sRfHn5+57DBp1TzmtnBeyiE
-         9WGrDdX7YdIhu2WDOhtPOBUo0W60Kr8gIyTBEAM91FPvTJul/bahISMbwcc99VfaZxIg
-         k0DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797308297; x=1797913097;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
-        b=kc3S0gaChqJLgQbTLoUNM2HykInnShAbx6Yvfnpdr3ggaTg4eD01JzLn4wQN3f2l0s
-         5+TRVOPx91C8r2xWsH7DtGw/h9kCsRv32tjiCEfZrd7b3PKPKbUB1m5s/TwdFxixtDg+
-         dSwU8/QZ4HGamS4i2Dz/TpHVuvc4FHBMbNz/RP2TSdzxITx9fpwbXo8FhlirfoGvJlWu
-         nXbL++aMNX1uytqmBhw6YTT/KWQjkPh2VOt+dODtAL3CdVNY0bRWybE75uWYSfq9wZDV
-         U4eWGBIdynTKVdFGu7rUTGvBcSgJM4Ij1wUrzyCD9vql+IIbHrVlE+ZiofDYyk52V6LJ
-         sHBw==
-X-Forwarded-Encrypted: i=1; AL+hErHHAA25JmNQCbIOfrNoUTlsmyyAZYkf2AEylFQYkS7kzOOQGMquo7b2phsetKD/wlj2mMg2/0g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUhN/nZU3jlrUxIadrxyFOJ1UkeVgqd1SGvJ+SU3hL7CF1a3D8
-	/yyxdKaTjYKtD3+qpnIwFc9rRtCtY6euZ5agtFuXyrI/bDrWuVK0ih2m66ObMVKoGWx5Rb9+iez
-	shNUGMjjqeQ==
-X-Received: from qvh11.prod.google.com ([2002:a05:6214:d0b:b0:923:c140:a440])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:328a:b0:921:6595:a2c6
- with SMTP id 6a1803df08f44-92423bdb55cmr16073806d6.21.1797308296597; Mon, 14
- Dec 2026 20:18:16 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:18:15 -0500
-In-Reply-To: <cover.1796594604.git.chris@chrisdown.name>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797308617; x=1828844617;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=efsY65qvxbXXIhRUP24l+QV/olyOhynUtB1eL2kBk10=;
+  b=GfFxuAjdoAwkKzsIza/WjE7Dl6SkkIgfHARE5z0JvZXdZW1mrZhz7BqH
+   3GY+ZzfYyOIMEMolTUhToNwNDZ+MfNZdOEm/15KawiewrI69CF5nuUcom
+   mVdtqSB4sB12EccuFLJynp6DjBLNCq9XSF/tekMSnvFVO6TjSh8N8mOv1
+   LmrhcoSACNPgdyr4INQdMMlClsWy637He6a6ee0/1XM+WMuEkei+3M95q
+   aZjGGRnDHl20kCTJqRlTtmzw2VjBlpbo8dlJLIJWFcMa+b0hq+0TPS1DZ
+   XL/ykQn55bCwuSMQ1sJdtr9H6/GAy6A/EOfYaL8ef/9yjh441EbuVNT6W
+   A==;
+X-CSE-ConnectionGUID: omF0De2nQnuGfRcXKpfZqA==
+X-CSE-MsgGUID: Jghm5GaZQWC2NfwiRDcIRA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6471571"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="6471571"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 20:23:32 -0800
+X-CSE-ConnectionGUID: ViW3kuWyQt2aD2/v039xmg==
+X-CSE-MsgGUID: Ga90UrAXTvmFvSZy7McpZQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="16948721"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 20:23:28 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdK4T-00000000IHr-06yK;
+	Tue, 15 Dec 2026 04:23:25 +0000
+Date: Tue, 15 Dec 2026 12:23:01 +0800
+From: kernel test robot <lkp@intel.com>
+To: Birger Koblitz <mail@birger-koblitz.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Russell King <linux@armlinux.org.uk>
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Birger Koblitz <mail@birger-koblitz.de>,
+	Manuel Ebner <manuelebnerli@mailbox.org>
+Subject: Re: [PATCH net-next v3 2/3] net: usb: ax88179: Add PTP Implementation
+Message-ID: <20261215121317.sKIz1AT8-lkp@intel.com>
+References: <20261214-ptp-v3-2-6c4e3f343c31@birger-koblitz.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,79 +89,132 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1796594604.git.chris@chrisdown.name>
-Message-ID: <willemb.3797069e8d1fa@google.com>
-Subject: Re: [PATCH v2 0/2] netconsole: give the console of each target a
- unique name
-From: Willem de Bruijn <willemb@google.com>
-To: Chris Down <chris@chrisdown.name>, Breno Leitao <leitao@debian.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Gustavo Luiz Duarte <gustavold@gmail.com>, linux-kselftest@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com, 
-	john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com, 
-	Andy Shevchenko <andriy.shevchenko@intel.com>, sashiko-bot@kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-ptp-v3-2-6c4e3f343c31@birger-koblitz.de>
 
-Chris Down wrote:
-> 0d97bae9abbe ("netconsole: register one console per target") calls the
-> console of a target netcons_<target name>, but only 15 characters of
-> that fit and a target made through configfs always has index 0, so
-> targets whose names start with the same seven characters all register
-> a console with the same name and index. At the moment that only means
-> that /proc/consoles can't tell them apart, but with the per-console
-> loglevel series [0] applied on top, the second such target fails to get
-> its directory in /sys/class/console, and the replay trigger planned for
-> netconsole [1] would go by the same names.
-> 
-> Patch 1 gives a new target the lowest index which no other target with
-> the same console name has. Two such targets then become, say,
-> netcons_target_0 and netcons_target_1, and a target with a short name
-> like foo is still netcons_foo0.
-> 
-> Patch 2 adds a selftest which creates two such targets and checks that
-> /proc/consoles lists a different console for each, since no test looks
-> at the console names so far.
-> 
-> Breno, 0d97bae9abbe says that names can collide, so you may well have
-> your own plans for this already. Patch 1 keeps the names you chose and
-> only uses the index to tell them apart, but please do tell me if you'd
-> rather go about it another way.
-> 
-> This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
-> 
-> v2:
-> 
-> - Find the index in a single pass over the targets, and fail mkdir with
->   -ENOSPC once a console name has no index left (Sashiko)
-> - Use Link: tags for the references in patch 1 (Andy)
-> 
-> v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
-> 
-> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
-> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
-> 
-> Chris Down (2):
->   netconsole: give the console of each target a unique name
->   selftests: netconsole: check that targets get distinct console names
-> 
->  drivers/net/netconsole.c                      | 65 ++++++++++++++++-
->  .../selftests/drivers/net/netconsole/Makefile |  1 +
->  .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
->  3 files changed, 134 insertions(+), 2 deletions(-)
->  create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
-> 
-> 
-> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
-> -- 
-> 2.56.1
-> 
+Hi Birger,
 
-Please address the shellcheck failure in patch 2/2 (SC2154 on ksft_pass
-in netcons_console_name.sh), Sashiko's Medium finding in patch 1/2, and
-Gustavo's design feedback on Lore in v3 (with an explicit net/net-next
-prefix).
+kernel test robot noticed the following build warnings:
 
-pw-bot: cr
+[auto build test WARNING on eb6d6c80d35449c27471b1874f13066c09a8964d]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Birger-Koblitz/net-usb-ax88179-Add-PTP-data-structures-and-definitions/20261214-180848
+base:   eb6d6c80d35449c27471b1874f13066c09a8964d
+patch link:    https://lore.kernel.org/r/20261214-ptp-v3-2-6c4e3f343c31%40birger-koblitz.de
+patch subject: [PATCH net-next v3 2/3] net: usb: ax88179: Add PTP Implementation
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261215/20261215121317.sKIz1AT8-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215121317.sKIz1AT8-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215121317.sKIz1AT8-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   drivers/net/usb/ax88179a_ptp.c: In function 'ax88179a_ptp_config':
+>> drivers/net/usb/ax88179a_ptp.c:508:30: warning: variable 'ptp_data' set but not used [-Wunused-but-set-variable=]
+     508 |         struct ax88179a_ptp *ptp_data;
+         |                              ^~~~~~~~
+
+
+vim +/ptp_data +508 drivers/net/usb/ax88179a_ptp.c
+
+   503	
+   504	static int ax88179a_ptp_config(struct usbnet *dev, int speed)
+   505	{
+   506		struct ax88179_data *ax179_data = dev->driver_priv;
+   507		u32 new_addend_val = AX88179A_BASE_ADDEND;
+ > 508		struct ax88179a_ptp *ptp_data;
+   509		u8 ptp_tx_delay[5] = { 0 };
+   510		u8 ptp_rx_delay[5] = { 0 };
+   511		u32 timeout = 0;
+   512		u8 ptpset = 0;
+   513		u8 reg8 = 0;
+   514		int ret;
+   515	
+   516		if (!ax179_data->ptp)
+   517			return -EOPNOTSUPP;
+   518		ptp_data = ax179_data->ptp;
+   519	
+   520		ret = ax88179a_ptp_pps_ctrl(dev, true);
+   521		if (ret < 0)
+   522			return ret;
+   523	
+   524		ax88179_write_u32(dev, AX_PTP_OP, AX_SET_ADDEND, 0, new_addend_val);
+   525	
+   526		ret = ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_TIMER_PERIOD, 0, AX_PTP_PERIOD);
+   527		if (ret < 0)
+   528			return ret;
+   529	
+   530		ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_2, 0, 1, &reg8);
+   531		if (ret < 0)
+   532			return ret;
+   533		reg8 |= AX_PTP_CTRL_SET_PERIOD;
+   534		ret = ax88179_write_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_2, 0, 1, &reg8);
+   535		if (ret < 0)
+   536			return ret;
+   537	
+   538		ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_1, 0, 1, &ptpset);
+   539		if (ret < 0)
+   540			return ret;
+   541		ptpset |= AX_PTP_CTRL_L3_EN | AX_PTP_CTRL_EN | AX_PTP_TX_PLUS_DELAY |
+   542			  AX_PTP_TX_FILTER_GENERAL_MSG | AX_PTP_RX_FILTER_GENERAL_MSG;
+   543		ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_CTRL_1, 0, ptpset);
+   544		ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_SIZE, 0,
+   545				 sizeof(struct ptp_info_179a) * AX88179A_PTP_QUEUE_SIZE);
+   546	
+   547		do {
+   548			ax88179_write_u8(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_SET, 0, 0);
+   549			ret = ax88179_read_cmd(dev, AX_PTP_CMD, AX88179A_PTP_MEM_SEG_STATUS,
+   550					       0, 1, &reg8);
+   551			if (ret < 0)
+   552				return ret;
+   553			reg8 &= AX_PTP_MEM_SEG_MASK;
+   554	
+   555			if (timeout++ > 5)
+   556				break;
+   557		} while (reg8 != AX_PTP_MEM_SEG_0);
+   558	
+   559		ax88179_write_u32(dev, AX_PTP_OP, AX_SET_ACTIVE_TIME, 0, AX_PPS_ACTIVE_DEFAULT_TIME);
+   560	
+   561		switch (speed) {
+   562		case SPEED_10:
+   563			ptp_tx_delay[0] = 0xB7;
+   564			ptp_tx_delay[1] = 0x0F;
+   565			ptp_tx_delay[4] = ptpset;
+   566			ptp_rx_delay[0] = 0xAC;
+   567			ptp_rx_delay[1] = 0x0A;
+   568			ptp_rx_delay[4] = ptpset;
+   569			break;
+   570		case SPEED_100:
+   571			ptp_tx_delay[0] = 0x64;
+   572			ptp_tx_delay[4] = ptpset;
+   573			ptp_rx_delay[0] = 0x22;
+   574			ptp_rx_delay[1] = 0x01;
+   575			ptp_rx_delay[4] = ptpset;
+   576			break;
+   577		case SPEED_1000:
+   578		default:
+   579			ptp_tx_delay[0] = 0x6E;
+   580			ptp_tx_delay[4] = ptpset;
+   581			ptp_rx_delay[0] = 0xE4;
+   582			ptp_rx_delay[4] = ptpset;
+   583			break;
+   584		}
+   585	
+   586		ax88179_write_cmd(dev, AX_PTP_OP, AX_SET_TX_PHY_DELAY, 0,
+   587				  AX_SET_TX_PHY_DELAY_SIZE, ptp_tx_delay);
+   588		ax88179_write_cmd(dev, AX_PTP_OP, AX_SET_RX_PHY_DELAY, 0,
+   589				  AX_SET_RX_PHY_DELAY_SIZE, ptp_rx_delay);
+   590	
+   591		return 0;
+   592	}
+   593	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
