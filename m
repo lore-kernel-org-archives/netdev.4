@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323277;
-	b=4DrKw2GXAK1vPPxuPArrj6CwvJgl1e+7Hk0NV2fJ83aoO8h2WBBSSFN0B44dg+784v2O
-	 SrSzelpY2OWQxlsXzhgATIvo0lIKW/MKkGwTrGfuTeVpvEdPnbmMe30VhBDjAbIQMkrVC
-	 cfcInUTN5ne14JUxHldAljGSA6RX6cHxFs68emWIRMRKfVw2Un+0D0PZx+SCMlnHSmxSc
-	 xZ+LYdwUwZKD+dn/w/E1ykH79rhVCsn9SqXkxfFCVo9ItqM2ozmQ/9XyGYpGznqulI7tY
-	 5i3YE64NQMb1WyKMk8yOh7cNMP146xrJJiv6SZeXLHleW23U57PhITb37gfviY9+xdg==
+	t=1797323280;
+	b=NcalRaH0CLH/QACuH4+HTXuVrTAEW/A36aKHxb7SOD5r3ObD+6oWcLE3liOCwv0YoTOu
+	 hnbVraHUGHwJE1FkYnvrUeOvNroKxttCJvhrTdamrfjTd7+jtX0+e2S1RpqqD3Lh49K/N
+	 dJJpcQIvR00PdJrmI5z2kxoQx0rOxG3jKJNl6s8+tY9hBqLocUSa3atJ+/+isNLqPgLQ3
+	 1rZ62RD1wqDQv5gtMliV3cLEHTN7c9Ohi5xC+9Ss3JreVIvCg1fs5qxFD/bp/NzM7JrYh
+	 r2XFZ9BpR5bwRt6vLvTTjgpy3EZE5jf73KQMCV0rROxC/v++SLSptiSXrGi3Zr3Ei0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323280;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=E7Z9FHKpDmM3aOG7c3fXRG/qwhzv93BRisXHVFU65Vk=;
-	b=XX3DT9/Yck3/AU2bUw4m57g6YyNIVi046+Nqp8LmbZr+yzeLTKjUMcrM3nPHJU+A0Hqm
-	 5vlTOv5uX+s7HWbF9Dd92KwEnx9cwnAxnDa85HeVVTvhCJVaH9rKIzU+d3iNZkGh/Xci/
-	 Y0LbKQbLfb5L8xcdaVBib51H2esBfrDoQvhLXeuPpYMM0mwCS6s/Oj2AdbY8f6TSTMfsA
-	 LobY4PJizvlV2YPFISVUQnsglABGWGikj4XLt5MkdXKRXcbeLQBqg72oPkDhdkIBrZfTX
-	 /cYL3l2iTlWdFJIJLyu71fmrmy89lLzuDgg7RLXTjOx5om2nLQdNI9GQf2L5X055/MQ==
+	bh=f4a1Z1pcMdNrOsZVXT7TgaicI9/bb1q2LaWS3hL/eaU=;
+	b=qKKCo+dtiQJyzmKvMPnbOcE3F2Uf3IGXSBG4Izf22ZrDOgNst9qLA9dNK3ZBFF62iSx3
+	 hstImdbUcOwgaUKQ6+Tql4ixf9EfkZmGm+8dEC5zt/5d7AKpvrjHLfPuawjHrxz7G1AmN
+	 2/YZcqflBJcJsytfsiOzXTbrm72Jk9FqhwZma4/ewokAXcdOy1QTvUGzewWRav1X08CGX
+	 8H80CmEadDyapg+KBAaRd+lflCZR7vRaxUR5VPqdbXSJnTKrlzMbqMZ/39EL/KB4W/CGW
+	 b6clXanGEnoXv8CKrexmKe/nMAqwvO4fzVqdP1Iumc9HFGoZmMdIpBF/7pj1o+VPMDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="JxpZs/4T";
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="K/TCsCc1";
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF38E606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF38E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFB8606A324
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFB8606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JxpZs/4T
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so317058a91.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:27:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=K/TCsCc1
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso650882a91.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:28:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797323276; x=1797928076;
+        d=1e100.net; s=20260707; t=1797323280; x=1797928080;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=E7Z9FHKpDmM3aOG7c3fXRG/qwhzv93BRisXHVFU65Vk=;
-        b=gvnHAjIsfieCAmoZyRJvYOnTnbXN7q5oqnWN1pDUV8ZQ4rXIyY+wf6WrUspgvwcszC
-         N4Wl1USz7piUA5MAQhpz72s0yg8devyOlLJJnrVR5x6JGpCA8kK+VlC75WuwZAKXAIP8
-         d1Ew961bKgOLFjc5RDYPpn9ukgOPR+j1WRoGaU4Vh6hVDaJjKkbLr06u0ZT7mol7Cn2N
-         Ki67BbXlfdr3uCMJaUA9+IssSnu7AVzJctBjMCR119IU7rVjxN42B0jF+uIUQbOqF1ZO
-         kNAEeCBJ3HMeFAJwYdpyHwJpL93J8rit6F+a4+HDyoWlyhHoNATvCGOUD9ir0vNGjzsT
-         wO7A==
-X-Forwarded-Encrypted: i=1; AL+hErFYxym7aPJ2/Du+8ez4kVpglMHcpV/9aYbfuH2FjVB/wuOSSfGpxbYFTYun7SYKrNuecHjNTPY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGc+9UUcnfhbEmM6PVoV/+bkjCTJi1Ruz0AW75W8L6klx1YlyrQ
-	DADEDJo2O8o/CcMR0H2ZHjbQVTVn2GCK4a5gntz38Cj4w4pExFBgTNFIloWRqiyfRM6/IrvBVPU
-	En7wjSFRwmrqDGKz4rW7zn2SQoPFXZYPuyWIJiPaVCtjdTAZo2Lyp/V5l3PZuJFthU5S9ol0USO
-	5XF/YUlC1i7FlLSsXnFGQsUum1q01J4QclUExzT6bN+wBGYIxeBqq2UFHnekJGneBo0+hSxb0/v
-	JD7NPL4i0s=
-X-Gm-Gg: AZFdTZdzlKqcOfb16NkrWTUbUjLXLAM40QUe5AQlW8+gCcd6HlEadfBbdDb6/1hd9Rg
-	ysCndWLxTyU2jMkh9uVw9d6zmVtIQdXXKBpjInDuiI41M2AwiAvkRTf87OVc3/I0ZFO9HlPQSw9
-	l/9pgt4p5YZg8R4SMTSzhiLM+zjYx0oN0LnyIa+Yrq1oY9t0plfGkrhWtMVD7zbd0PkM6s6d7WQ
-	4FGT4PNYvGPwh1BZNR2Gg7RQCYRG3KxYWIObdZXwDNLWgcfPiwdjGahOGTMbcE+Mp5drxZfFMwh
-	/tb+pUyqQB5VA/EWgpEJYm1cFlyTebZ8xRlZ1pWpWx+pJjie0cPjpcn2oIFSWFU4zftRh7n9odi
-	OVbGEqUAfuYs+r6V2isiCmwwKT4uf3BUcgoEj3A8aCvej5UFGZowQc3eGDT3IGvqdDn2SWBaHOR
-	gbeZsUAGxpn15OwvBkQ3o8SHTqYzvRDtLrInqYfHCgm6TRpg==
-X-Received: by 2002:a17:90b:2e50:b0:3b5:c6b9:7de6 with SMTP id 98e67ed59e1d1-3b93134e0c2mr1439576a91.51.1797323276047;
-        Tue, 15 Dec 2026 00:27:56 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b934a18e4esm517018a91.2.2026.12.15.00.27.55
+        bh=f4a1Z1pcMdNrOsZVXT7TgaicI9/bb1q2LaWS3hL/eaU=;
+        b=Z6wA5gP0lHZmyat2YdtPCZKhCJkDCZQe3DRfmQ0Fgex0ZkmfTC7m48nx9hQ79uRjIC
+         u2ReZqxJbWmUpOz17XcMVNLK3BFRLjFuBe3cx42q4ootVz2H+YxuqeD009FVvg7SGY8m
+         xcWzPmXQttdAJbJ9G6FytrDz67pPymiiSxFvIhYznEFjhovqmQSWuIXvuIuqzOyuvRnm
+         l603BYuM0l/RezZBKEZCjQSNfF3wMT5fmirGKlBYzBcslFtzNdQx7TZxuFlpAFs+mBgk
+         MiHjIE5/mw0XmUGrXRGVWaNnuT+gGK9EzsdD5hV+eaWPL1xrGTG2nJDjFIL9Gv9gpg6P
+         nCGQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvuUa1w9yrUxIPTd1qPXstpdyptZVYuyV/pcBUgsnbJt8Gqh3qku3SK4xMezM1Sua6YdIxofM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAwy6jXN73d4M3wTnxtohqUJW+7h6PM85wVG5y1AgHilAixFt6
+	mowTIrPrdXVTQ35u1Q2LPLE3+tshTwLofBHK2WU5CzJeWlsPzABQF5ksHY12OzDcKANobJ8q08e
+	ShccnzMYGPEzOLlsSQmAbla+k1zZcVDBG/htL0gMKMECU7AxmzDEr2FfD3n64yIIhDmv0c5fDkI
+	mZOWh1GXaiLmD8VWHNkzH5wr+WgYFDzFN9dSsGQI8flPd/Ku+d/H+tDhcic2D+b3cyQ7tFaQ7eY
+	4Cj+kmdmwc=
+X-Gm-Gg: AZFdTZfg+W12GVi5xRZ7urONZDj9NX7kR6FmMZ1Dzi0HyzG6y7RVtIx3x9mX2a3TfBr
+	ypMrIzcsSGZtEQoasYOpj7aOU2TmJEq0z0TP2VTEAdfxmCxpJlduXImrchHDsi6C8lukfWxvjHM
+	fhipt2XZcdqDXbxBEtuoPJeA8f0lU0MaKWMimuKGMZpVZopE6HcRNcbhx/cJd3IFoVq7kDqxsOk
+	rRxUF11p7zTrd6ItAFONI6ANLXwx9o2ZIyifQJU4Tru1OQBzRHH54+YGWD9bBSs0N5nYeNwi/ih
+	+rGIaCf+VgYqtb0QPOivMVAtsKyIyjO9byRUU+/HPYCOfB+GIOmQtaVwzuQ42Dpv7IqTZtB16lV
+	vXLu/247TKt9s4QTodnYzxhsR7cn3SRg2ONNTGAP/v4zCGwf71bIR1W+5HtyAO3hmxCO9QQ==
+X-Received: by 2002:a17:90b:5586:b0:3b8:adaf:3cbd with SMTP id 98e67ed59e1d1-3b931d1d502mr906492a91.37.1797323279566;
+        Tue, 15 Dec 2026 00:27:59 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b934b93434sm501010a91.3.2026.12.15.00.27.59
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 00:27:56 -0800 (PST)
+        Tue, 15 Dec 2026 00:27:59 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so630626a91.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:27:55 -0800 (PST)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e798e36558so409972b3a.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:27:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797323274; x=1797928074; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797323278; x=1797928078; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E7Z9FHKpDmM3aOG7c3fXRG/qwhzv93BRisXHVFU65Vk=;
-        b=JxpZs/4TA5u3C78hOtLAzaJiTYKLIQKeS92xH5FW3jXgIENVLPiVyiEv4MQjUWFAaD
-         yT0P3XoSS8WtDi9FSqIl0VW09CEySgQdj3g3oOQ0xUAqqiWs1jReFtE/h7qKbI3WH5g+
-         6hpmqZH2IzonRxG4sfM4+J89+hiIWk4HdAeTk=
-X-Forwarded-Encrypted: i=1; AL+hErEkT55Q2zEmA67B4aimJ4Cw/Kmt6cLBaYvHDRldBuGd3BOedlg+/RobIpuTFdogpRcfooQ4q/M=@vger.kernel.org
-X-Received: by 2002:a17:90b:44:b0:3b8:b7c8:a863 with SMTP id 98e67ed59e1d1-3b93135911fmr1428296a91.53.1797323274356;
-        Tue, 15 Dec 2026 00:27:54 -0800 (PST)
-X-Received: by 2002:a17:90b:44:b0:3b8:b7c8:a863 with SMTP id 98e67ed59e1d1-3b93135911fmr1428266a91.53.1797323273796;
-        Tue, 15 Dec 2026 00:27:53 -0800 (PST)
+        bh=f4a1Z1pcMdNrOsZVXT7TgaicI9/bb1q2LaWS3hL/eaU=;
+        b=K/TCsCc1Srte53hiXXGChE3lR4Cz4IwLSQ+OMjMQ918zjXMWAqS98YR9LW9Aoe6DbV
+         eapQoYn7jv7ETITE5jRKa4A1E1DhFhzhKpXGnqwHMSPZKV+NIGFbSvx6ausOWBTtNbpz
+         8BHnJdoPb2P9wKYVIrxautcKSKyhyVhLP4+F0=
+X-Forwarded-Encrypted: i=1; AL+hErEgdnYvi6ZGkQrA4o9zTyg2kDr1RbZ00YtpsrkI+F/amJGi0lzCvnRqKLOeCvJ7J6XAVJkUrbI=@vger.kernel.org
+X-Received: by 2002:a05:6a00:414c:b0:8e0:e24c:85a9 with SMTP id d2e1a72fcca58-8ef3c885c04mr943000b3a.14.1797323277653;
+        Tue, 15 Dec 2026 00:27:57 -0800 (PST)
+X-Received: by 2002:a05:6a00:414c:b0:8e0:e24c:85a9 with SMTP id d2e1a72fcca58-8ef3c885c04mr942989b3a.14.1797323277176;
+        Tue, 15 Dec 2026 00:27:57 -0800 (PST)
 Received: from pc-hpe-top-git-sendmail-server.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c03asm1249430b3a.6.2026.12.15.00.27.50
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c03asm1249430b3a.6.2026.12.15.00.27.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:27:53 -0800 (PST)
+        Tue, 15 Dec 2026 00:27:56 -0800 (PST)
 From: Pavan Chebbi <pavan.chebbi@broadcom.com>
 To: michael.chan@broadcom.com,
 	kuba@kernel.org
@@ -103,9 +102,9 @@ Cc: andrew+netdev@lunn.ch,
 	netdev@vger.kernel.org,
 	pabeni@redhat.com,
 	Pavan Chebbi <pavan.chebbi@broadcom.com>
-Subject: [PATCH net v2 1/2] bnxt_en: Unwind queue start instead of closing the device
-Date: Tue, 15 Dec 2026 14:00:38 +0530
-Message-ID: <20261215083039.1804054-2-pavan.chebbi@broadcom.com>
+Subject: [PATCH net v2 2/2] bnxt_en: Propagate MRU update errors in queue stop and start
+Date: Tue, 15 Dec 2026 14:00:39 +0530
+Message-ID: <20261215083039.1804054-3-pavan.chebbi@broadcom.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261215083039.1804054-1-pavan.chebbi@broadcom.com>
 References: <20261215083039.1804054-1-pavan.chebbi@broadcom.com>
@@ -121,187 +120,211 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-If a VNIC update fails at the end of bnxt_queue_start(), the function
-returns with the new RX ring allocated, NAPI enabled and the doorbell
-armed. The core then calls ndo_queue_start() again with the old queue
-memory, without a ndo_queue_stop() in between. The ring is allocated a
-second time, and napi_enable_locked() hits its BUG_ON() because NAPI is
-already enabled.
+bnxt_set_vnic_mru_p5() discards the firmware status from VNIC_UPDATE.
+A failed clamp during queue stop therefore goes unnoticed and the queue
+is released while firmware may still steer packets to it. A failed
+restore during queue start brings the queue up with a stale MRU. Both
+were found by code inspection.
 
-An earlier HWRM failure calls netif_close(), which needs RTNL.
-netdev_rx_queue_reconfig() holds only the netdev instance lock, so a
-caller that binds a memory provider, such as devmem bind or io_uring
-zcrx, hits the RTNL assertion in __dev_close_many().
+Return the VNIC_UPDATE error and restore the cached MRU if an update
+fails. Skip VNICs that have no firmware VNIC, and replace
+bnxt_set_rss_ctx_vnic_mru() with bnxt_set_queue_vnics_mru(), which also
+covers the driver's VNIC array.
 
-Release the queue with bnxt_queue_stop() on any failure and return the
-error, so that the core restarts the saved queue. If the saved queue
-itself fails to start there is nothing left to restart. Keep the ring
-memory with the driver, clear the core's copy so that it is freed once,
-and schedule a reset. The reset closes and reopens the whole device.
-Until it runs, RX stays clamped on every VNIC that steers to the queue,
-and with shared rings its TX queue stays stopped.
+Queue stop still releases the queue when clamping fails, because a
+caller that is tearing down a memory provider unmaps its buffers as
+soon as ndo_queue_stop() returns and does not check the result. Log the
+failure and schedule a reset, which recovers the steering that firmware
+still has for the released ring.
 
-Post the buffers of the saved queue again before restarting it. It was
-stopped with its ring partly consumed, while the new hardware ring
-starts at index 0, so the first completion would not match the
-expected index.
+If an MRU update fails during queue start, use the unwind added by the
+previous patch.
 
-Enable direct page pool recycling only after the last VNIC update has
-succeeded, so that releasing a failed new queue does not disable
-recycling on a pool whose NAPI is running.
+The cached MRU of the first VNIC can stay non-zero, either because its
+clamp failed or because the queue is not in its RSS table and the clamp
+skips it. NAPI then still sees the VNIC as active and may schedule the
+DIM work after queue stop has cancelled it. Cancel the work again once
+NAPI is disabled, and mark the accesses to the cached MRU, which NAPI
+reads without a lock, including the store in bnxt_hwrm_vnic_cfg().
 
-Fixes: 5ac066b7b062 ("bnxt_en: Fix queue start to update vnic RSS table")
+Fixes: b9d2956e869c ("bnxt_en: stop packet flow during bnxt_queue_stop/start")
 Fixes: 5dacc94c6fe6 ("bnxt_en: Update MRU and RSS table of RSS contexts on queue reset")
-Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-Fixes: 325eb217e41f ("bnxt_en: bring back rtnl_lock() in the bnxt_open() path")
-Fixes: b6197b386677 ("Reapply "bnxt_en: bring back rtnl_lock() in the bnxt_open() path"")
 Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 58 ++++++++++++++++++++---
- drivers/net/ethernet/broadcom/bnxt/bnxt.h |  2 +
- 2 files changed, 54 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 88 ++++++++++++++---------
+ 1 file changed, 55 insertions(+), 33 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index a69c8eb94063..dbab1cae72bc 100644
+index dbab1cae72bc..b41aae1013ac 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -16556,6 +16556,7 @@ static int bnxt_queue_mem_alloc(struct net_device *dev,
- 	clone->rx_sw_agg_prod = 0;
- 	clone->rx_next_cons = 0;
- 	clone->need_head_pool = false;
-+	clone->saved_queue = false;
- 	clone->rx_page_size = qcfg->rx_page_size;
- 	clone->rx_agg_bmap = NULL;
- 	clone->rx_tpa = NULL;
-@@ -16637,6 +16638,12 @@ static void bnxt_queue_mem_free(struct net_device *dev, void *qmem)
- 	struct bnxt *bp = netdev_priv(dev);
- 	struct bnxt_ring_struct *ring;
- 
-+	/* A failed restart hands back a zeroed copy. The driver keeps that
-+	 * ring memory and the reset frees it.
-+	 */
-+	if (!rxr->page_pool)
-+		return;
-+
- 	bnxt_free_one_rx_ring_skbs(bp, rxr);
- 	bnxt_free_one_tpa_info(bp, rxr);
- 
-@@ -16714,6 +16721,8 @@ static void bnxt_copy_rx_ring(struct bnxt *bp,
- 	dst->rx_agg_bmap = src->rx_agg_bmap;
- }
- 
-+static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx);
-+
- static int bnxt_queue_start(struct net_device *dev,
- 			    struct netdev_queue_config *qcfg,
- 			    void *qmem, int idx)
-@@ -16723,6 +16732,7 @@ static int bnxt_queue_start(struct net_device *dev,
- 	struct bnxt_cp_ring_info *cpr;
- 	struct bnxt_vnic_info *vnic;
- 	struct bnxt_napi *bnapi;
-+	bool saved;
- 	int i, rc;
- 	u16 mru;
- 
-@@ -16745,6 +16755,21 @@ static int bnxt_queue_start(struct net_device *dev,
- 	bnapi = rxr->bnapi;
- 	cpr = &bnapi->cp_ring;
- 
-+	/* The saved queue was stopped with its ring partly consumed, but the
-+	 * new hardware ring starts at index 0. Post its buffers again from
-+	 * index 0, as bnxt_rx_ring_reset() does.
-+	 */
-+	if (clone->saved_queue) {
-+		bnxt_free_one_rx_ring_skbs(bp, rxr);
-+		rxr->rx_prod = 0;
-+		rxr->rx_agg_prod = 0;
-+		rxr->rx_sw_agg_prod = 0;
-+		rxr->rx_next_cons = 0;
-+		rc = bnxt_alloc_one_rx_ring(bp, idx);
-+		if (rc)
-+			goto err_reset;
-+	}
-+
- 	/* All rings have been reserved and previously allocated.
- 	 * Reallocating with the same parameters should never fail.
- 	 */
-@@ -16777,7 +16802,6 @@ static int bnxt_queue_start(struct net_device *dev,
- 			goto err_reset;
- 	}
- 
--	bnxt_enable_rx_page_pool(rxr);
- 	napi_enable_locked(&bnapi->napi);
- 	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
- 
-@@ -16787,21 +16811,42 @@ static int bnxt_queue_start(struct net_device *dev,
- 
- 		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, idx);
- 		if (rc)
--			return rc;
-+			goto err_release;
-+	}
-+	rc = bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
-+	if (!rc) {
-+		bnxt_enable_rx_page_pool(rxr);
-+		return 0;
- 	}
--	return bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
-+	goto err_release;
- 
- err_reset:
--	netdev_err(bp->dev, "Unexpected HWRM error during queue start rc: %d\n",
--		   rc);
- 	napi_enable_locked(&bnapi->napi);
- 	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
--	netif_close(dev);
-+err_release:
-+	saved = clone->saved_queue;
-+	bnxt_queue_stop(dev, qmem, idx);
-+	if (!saved) {
-+		netdev_err(bp->dev, "queue %d: start failed rc: %d, released the new queue\n",
-+			   idx, rc);
-+		return rc;
-+	}
-+	/* The core has no queue left to restart. The ring memory stays with
-+	 * the driver, so clear the core's copy to have the reset free it
-+	 * once. Enable NAPI again, as the reset disables it.
-+	 */
-+	memset(clone, 0, sizeof(*clone));
-+	napi_enable_locked(&bnapi->napi);
-+	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
-+	netdev_err(bp->dev, "queue %d: start failed rc: %d, scheduling reset\n",
-+		   idx, rc);
-+	bnxt_queue_sp_work(bp, BNXT_RESET_TASK_SP_EVENT);
- 	return rc;
- }
- 
- static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+@@ -3058,7 +3058,8 @@ static bool bnxt_vnic_is_active(struct bnxt *bp)
  {
-+	struct bnxt_rx_ring_info *clone = qmem;
+ 	struct bnxt_vnic_info *vnic = &bp->vnic_info[0];
+ 
+-	return vnic->fw_vnic_id != INVALID_HW_RING_ID && vnic->mru > 0;
++	return vnic->fw_vnic_id != INVALID_HW_RING_ID &&
++	       READ_ONCE(vnic->mru) > 0;
+ }
+ 
+ static irqreturn_t bnxt_msix(int irq, void *dev_instance)
+@@ -7053,7 +7054,7 @@ int bnxt_hwrm_vnic_cfg(struct bnxt *bp, struct bnxt_vnic_info *vnic)
+ 	req->dflt_ring_grp = cpu_to_le16(bp->grp_info[grp_idx].fw_grp_id);
+ 	req->lb_rule = cpu_to_le16(0xffff);
+ vnic_mru:
+-	vnic->mru = bp->dev->mtu + VLAN_ETH_HLEN;
++	WRITE_ONCE(vnic->mru, bp->dev->mtu + VLAN_ETH_HLEN);
+ 	req->mru = cpu_to_le16(vnic->mru);
+ 
+ 	req->vnic_id = cpu_to_le16(vnic->fw_vnic_id);
+@@ -11237,9 +11238,11 @@ static bool bnxt_vnic_has_rx_ring(struct bnxt *bp, struct bnxt_vnic_info *vnic,
+ static int bnxt_set_vnic_mru_p5(struct bnxt *bp, struct bnxt_vnic_info *vnic,
+ 				u16 mru, int rxr_id)
+ {
++	u16 old_mru = vnic->mru;
+ 	int rc;
+ 
+-	if (!bnxt_vnic_has_rx_ring(bp, vnic, rxr_id))
++	if (vnic->fw_vnic_id == INVALID_HW_RING_ID ||
++	    !bnxt_vnic_has_rx_ring(bp, vnic, rxr_id))
+ 		return 0;
+ 
+ 	if (mru) {
+@@ -11251,33 +11254,53 @@ static int bnxt_set_vnic_mru_p5(struct bnxt *bp, struct bnxt_vnic_info *vnic,
+ 		}
+ 		if (rxr_id == vnic->default_rx_ring) {
+ 			rc = bnxt_hwrm_vnic_cfg(bp, vnic);
+-			if (rc)
+-				return rc;
++			if (rc) {
++				netdev_err(bp->dev, "hwrm vnic %u cfg failure rc: %d\n",
++					   vnic->vnic_id, rc);
++				goto err_mru;
++			}
+ 		}
+ 	}
+-	vnic->mru = mru;
+-	bnxt_hwrm_vnic_update(bp, vnic,
+-			      VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
++	WRITE_ONCE(vnic->mru, mru);
++	rc = bnxt_hwrm_vnic_update(bp, vnic, VNIC_UPDATE_REQ_ENABLES_MRU_VALID);
++	if (!rc)
++		return 0;
+ 
+-	return 0;
++	netdev_err(bp->dev, "hwrm vnic %u set mru failure rc: %d\n",
++		   vnic->vnic_id, rc);
++err_mru:
++	WRITE_ONCE(vnic->mru, old_mru);
++	return rc;
+ }
+ 
+-static int bnxt_set_rss_ctx_vnic_mru(struct bnxt *bp, u16 mru, int rxr_id)
++static int bnxt_set_queue_vnics_mru(struct bnxt *bp, u16 mru, int rxr_id)
+ {
+ 	struct ethtool_rxfh_context *ctx;
+ 	unsigned long context;
+-	int rc;
++	int i, rc, err = 0;
++
++	for (i = 0; i < bp->nr_vnics; i++) {
++		rc = bnxt_set_vnic_mru_p5(bp, &bp->vnic_info[i], mru, rxr_id);
++		err = err ?: rc;
++		/* Stop at the first error when programming, as the caller
++		 * unwinds the queue. Keep clamping after an error, as the
++		 * queue is released either way.
++		 */
++		if (err && mru)
++			return err;
++	}
+ 
+ 	xa_for_each(&bp->dev->ethtool->rss_ctx, context, ctx) {
+ 		struct bnxt_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
+ 		struct bnxt_vnic_info *vnic = &rss_ctx->vnic;
+ 
+ 		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, rxr_id);
+-		if (rc)
+-			return rc;
++		err = err ?: rc;
++		if (err && mru)
++			return err;
+ 	}
+ 
+-	return 0;
++	return err;
+ }
+ 
+ static void bnxt_hwrm_realloc_rss_ctx_vnic(struct bnxt *bp)
+@@ -16730,11 +16753,9 @@ static int bnxt_queue_start(struct net_device *dev,
+ 	struct bnxt *bp = netdev_priv(dev);
+ 	struct bnxt_rx_ring_info *rxr, *clone;
+ 	struct bnxt_cp_ring_info *cpr;
+-	struct bnxt_vnic_info *vnic;
+ 	struct bnxt_napi *bnapi;
+ 	bool saved;
+-	int i, rc;
+-	u16 mru;
++	int rc;
+ 
+ 	rxr = &bp->rx_ring[idx];
+ 	clone = qmem;
+@@ -16805,15 +16826,7 @@ static int bnxt_queue_start(struct net_device *dev,
+ 	napi_enable_locked(&bnapi->napi);
+ 	bnxt_db_nq_arm(bp, &cpr->cp_db, cpr->cp_raw_cons);
+ 
+-	mru = bp->dev->mtu + VLAN_ETH_HLEN;
+-	for (i = 0; i < bp->nr_vnics; i++) {
+-		vnic = &bp->vnic_info[i];
+-
+-		rc = bnxt_set_vnic_mru_p5(bp, vnic, mru, idx);
+-		if (rc)
+-			goto err_release;
+-	}
+-	rc = bnxt_set_rss_ctx_vnic_mru(bp, mru, idx);
++	rc = bnxt_set_queue_vnics_mru(bp, dev->mtu + VLAN_ETH_HLEN, idx);
+ 	if (!rc) {
+ 		bnxt_enable_rx_page_pool(rxr);
+ 		return 0;
+@@ -16850,16 +16863,20 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
  	struct bnxt *bp = netdev_priv(dev);
  	struct bnxt_rx_ring_info *rxr;
  	struct bnxt_cp_ring_info *cpr;
-@@ -16844,6 +16889,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+-	struct bnxt_vnic_info *vnic;
+ 	struct bnxt_napi *bnapi;
+-	int i;
+-
+-	for (i = 0; i < bp->nr_vnics; i++) {
+-		vnic = &bp->vnic_info[i];
++	int rc;
  
- 	memcpy(qmem, rxr, sizeof(*rxr));
- 	bnxt_init_rx_ring_struct(bp, qmem);
-+	clone->saved_queue = true;
+-		bnxt_set_vnic_mru_p5(bp, vnic, 0, idx);
++	rc = bnxt_set_queue_vnics_mru(bp, 0, idx);
++	if (rc) {
++		/* Release the queue even so. A caller that is tearing down a
++		 * memory provider unmaps its buffers as soon as this returns,
++		 * so the ring must stop posting them. Firmware may still steer
++		 * to the released ring, which the reset recovers.
++		 */
++		netdev_err(bp->dev, "queue %d: MRU clamp failed rc: %d, releasing anyway and scheduling reset\n",
++			   idx, rc);
++		bnxt_queue_sp_work(bp, BNXT_RESET_TASK_SP_EVENT);
+ 	}
+-	bnxt_set_rss_ctx_vnic_mru(bp, 0, idx);
+ 	/* Make sure NAPI sees that the VNIC is disabled */
+ 	synchronize_net();
+ 	rxr = &bp->rx_ring[idx];
+@@ -16880,6 +16897,11 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
+ 	 * after seeing the completion.
+ 	 */
+ 	napi_disable_locked(&bnapi->napi);
++	/* The first VNIC can stay active, either because its clamp failed or
++	 * because the queue is not in its RSS table, so NAPI may have
++	 * scheduled the DIM work after the first cancel.
++	 */
++	cancel_work_sync(&cpr->dim.work);
  
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-index 50c024dd3c6c..dfd7114922f7 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-@@ -1124,6 +1124,8 @@ struct bnxt_rx_ring_info {
- 	u16			rx_agg_bmap_size;
- 	u32			rx_page_size;
- 	bool                    need_head_pool;
-+	/* Only meaningful in the queue API copy of this struct. */
-+	bool			saved_queue;
- 
- 	dma_addr_t		rx_desc_mapping[MAX_RX_PAGES];
- 	dma_addr_t		rx_agg_desc_mapping[MAX_RX_AGG_PAGES];
+ 	if (bp->tph_mode) {
+ 		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
 -- 
 2.52.0
 
