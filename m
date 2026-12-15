@@ -1,116 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797324065;
-	b=RfyLDe2Jrfci6fmeY8VKmC9v6+2knGOGurBddPRB0KHIucwAs88SB50I8RTe9t0u1GUB
-	 aNNJhRerW+IFf4xMmtmNsrA141HJVDLe4DYXOXe5clElqRwL4p12NAkuWqZcZU6TZwF8Y
-	 kUgT3s5rOTBOE1w6aOvBa3Y2WMbflNU9gGT8GdOC3PJZXwcHNMmsqbHoIrX/cFprcch9k
-	 uPow1eNrMI2FoeOTa2nnYtllsEZJRsWUHzt5myYNlrOqwjaz8z8wpggmeYWGWhY/hkcIX
-	 Ws87XafHiez6d/k8QPzq6kTlyGp7Df306uZnqg/f493KmlcCiU0O7H5IBZq9nE4hf1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324065;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MbtJxxS2WSxLmWbzQh+h8779DWjPBUk8ZE3ZvRVJFCM=;
-	b=4oT3UXPofwfcvVtV075BRo4su/fUsifX1NRjtQowwt1PIbD3gkxAbi55dJcvr9Xg8Ide
-	 481zOgulelBGadmKD5qG6PN0lJFTRe034U7pQ0HmVQE0M6lV71YnIRlNxeXcXoFI1Uewi
-	 Q9tDo3vpwu7Nb9WA/9VJjkt1QiXztF3lLWP6YCp7+dabR8kySD6nyqC4oBMw93sBYs3/+
-	 veE+SAeDV4cOVf8+pE8KWDdeTJyZ3iZZLhhx2xkK7T9pzIlBelcHyzxDQSCPHdhRl/dX4
-	 d41bxMREt+tqX4d5hc/8kr6rRbMsfRwFl+SQsxdzDGzMBHAF2aATPtNyz7fWvb4wIzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c7BQ2Lgs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.13
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010013.outbound.protection.outlook.com [52.101.46.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324070;
+	b=Wpnvxcv78exxPgSP3lFUP3y+kHZQwSrtGie8tWmjyQdgeeTCZHiRtDo9qMjDpSCHoPQo
+	 +Hy8Yw6IyNtGXFbjUveZ3Jpc5SPgCAicA9K54rRjqG8GLS8VGvLsDTs12pNKrD7/Kcf7G
+	 FlFSzGc9ZSq6ooPawg0Y/TL7PCbH3l+ChBP+rE5ucgcUFpW5XcDos2FSn+D1Sh0alvvOf
+	 Dc472z6LLjdrN+TR+58l1xNE4NloIweUoF9V4jAaT1TnSQt2ibriSgw50FiLZ+hi2oJBA
+	 odygf/nSjH17VpXrth6J+teRz4Hgh43QZNUkNLBrBAU8dg9xtclzVHVobTj4dpRoAPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324070;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
+	b=gX/Ig/tIgEGVK+jJqfIoyclayFREKWY1qxczTL9Og3T+WGzCIhBks3Q03blN5TmXT7H0
+	 96qz41cgxE6SLiySTo9dNx+/pB0KmIo0TiP/rEEOM2fpvAweqUuQ9Mdt47DXHivsy/fAu
+	 Wrc2OoYIRkBn6S7h3rikGaokCKbeFS2CjDlK/8uSouE2MnL7JihZWNrA9s/433vhnQ7p5
+	 Z5Bov4U9lgyx3ObPKyi0faNSvLv6ulR5W7Z/byWMbazr+nHVpRF3Pp/9oERSHZ2ZS/jJJ
+	 aaxMgdDfnhXLHiVjQ3KBoXwjI9NRZGZM6FojcFp7q8E2B/lWM+23iLvesGxqsa+Z3XA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7yFxmZ;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263ED606A321;
-	Tue, 15 Dec 2026 08:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263ED606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534ED606A322
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 534ED606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c7BQ2Lgs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZnhOn/DDD3gQFkdyqm2WkhfGMdngLB8mwei2gI+P08O+hTth5TZH2N92A8kVHNx2ovb/MPSFADwyEc89wSahfq3NXxBKiBAZ43SJOcswwT8AKSP4uqW7wMw/9P3Dhv1JCOdC4pU49BXyE1O3D2tYRRJqodQtVQLL/74Qg879QFP5lmrRoV0txAibc2vogRcdHEj0jpv7R5/2nH+mTNOoBok623FkP3x+9qtRG2R6AAzuwNApSL/Z+Hj88uuJkzG4mWhUHx8WIHA1TdUtSG3Ka/claCL+fKHJEVlczpBJzjGML/uAFZZmydGmkXbh3a3dWEqvRoke1AiHCcCXL2FQJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MbtJxxS2WSxLmWbzQh+h8779DWjPBUk8ZE3ZvRVJFCM=;
- b=Uv/i1ye/1PTsvd8ah5I85jfsAVlbYiBGTjI7ktMB0RLInUFd4tvMpAYZplj+x9OBaycwt/VhcUOxdUemPdVEkiS29TyEJTzi8JiSR3ClZS8iFOK0K4HQghOlNiBYOp9tDcpPBiTItghQlBKSiVS0831uOD50xVKagAZtAhj6C9bxG75Evjmjzzq9zd8i2WG+oF3bGNzxCcZoTmOnj2YiQD+o14Mzcl2SiTqCu1XniosBCSsFCOChn/QlxpblHqssTJaSIjZfcQS1pw3P8cICJLL+fSaHVvutPmIdlpznsI6WRpyxr+lZ/4fXxbFNnrnpxPx9VCroV//QSXYpWobFPg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.232) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MbtJxxS2WSxLmWbzQh+h8779DWjPBUk8ZE3ZvRVJFCM=;
- b=c7BQ2Lgs2bVIPfyqvjF16BZ6AZJU9G28IMTG59j4GyhBhl5iOLTfU2bWb8laH1+tpabY1OgicmSh9Tx3IJVRPw5+0BdFgXx33kgUWyNRq+/OEoPRQKWcwOfDKMhWLLKNi+2ovgY76fgPUmWSlDtmS+vhGYsz8JgoOJAg83lWkMFbU5fH1Ic6aAj75iMHBgmE4IviiUcRsjGZvW7wsceZYJHEylXqZ5Ti6hMA/7YLHA5obrPkpHV9I8On9us8lFDjjEoNhdnPYRqggXcfSb46Xt9luqQR1djFiFWZ2sw5n5HJc/Chj5rzdTibl55sMm/0wvBg6EGnqVwOvwGtof0fRg==
-Received: from CH5P223CA0011.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:1f3::20)
- by PH7PR12MB9150.namprd12.prod.outlook.com (2603:10b6:510:2eb::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
- 2026 08:40:59 +0000
-Received: from CH2PEPF000166C2.namprd04.prod.outlook.com
- (2603:10b6:610:1f3:cafe::97) by CH5P223CA0011.outlook.office365.com
- (2603:10b6:610:1f3::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 08:40:59 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.232 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.232) by
- CH2PEPF000166C2.mail.protection.outlook.com (10.167.244.228) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 08:40:58 +0000
-Received: from drhqmail203.nvidia.com (10.126.190.182) by mail.nvidia.com
- (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 00:40:44 -0800
-Received: from drhqmail202.nvidia.com (10.126.190.181) by
- drhqmail203.nvidia.com (10.126.190.182) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 00:40:43 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
- (10.126.190.181) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
- Transport; Tue, 15 Dec 2026 00:40:39 -0800
-From: Tariq Toukan <tariqt@nvidia.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-CC: Akiva Goldberger <agoldberger@nvidia.com>, Gal Pressman <gal@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>, <linux-rdma@vger.kernel.org>, Mark Bloch
-	<mbloch@nvidia.com>, Moshe Shemesh <moshe@nvidia.com>, Saeed Mahameed
-	<saeedm@nvidia.com>, Shay Drory <shayd@nvidia.com>, Tariq Toukan
-	<tariqt@nvidia.com>
-Subject: [PATCH net-next 2/4] net/mlx5: Allow other vHCA access with the uid of the object
-Date: Tue, 15 Dec 2026 10:40:09 +0200
-Message-ID: <20261215084011.817099-3-tariqt@nvidia.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <20261215084011.817099-1-tariqt@nvidia.com>
-References: <20261215084011.817099-1-tariqt@nvidia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7yFxmZ
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso368192f8f.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:41:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797324069; x=1797928869; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
+        b=Sk7yFxmZMZRa0+h3f4A9SamRGAqQr7XZC0LpRIybmzE8VJEw6cvzyCzZouqz6R0QPh
+         5id4vCloi/oGQHNKXTks/QItgyblnFFrFESW/6MpQQkl/H+HYMjheFujc9f5iSpAHToC
+         tH/TeHO/Zxiw5sBSMQDjtzAKq5afitO0izUdZbe02nB+HeVZhWypUscvd1BhcI3sa1Ss
+         3GrRn8r5Y/PEqErNQC39PTM6RR0/Nmoz/nxhTVunTBAK0nCfenekd+Y8aAP7Ykg+LSml
+         H3LKOT7U95jTmUxsHQIhauekENvxFUWUoEIB//8U4XhJh+mzZ9crDsIt7UrS51r7WxJe
+         iESQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324069; x=1797928869;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
+        b=NNRAyxpRwiYoxWSZ4PRZy4mz+NVkEl+j9mze50Cb9wRE7t8iKnjKp90C7zY4twjgo9
+         prpZCN9/kt1WI3Z+DNnsEUgz5ZlqEq5ngGVuuAwYDQENVVmDduGbfkt1Kccl/vu0TUcN
+         QrLGONCE1Ehq1nt/W+HiHWw69RqlhsiAK2ZR5X2Bh2n2WQ1GiwUNiCmRiHMLOPhHCbsX
+         a1d+AhX6o2XJq5T3NbhxL/JBKnhqkzoFhe+r8uAzC6dYW88i/8Z9H1xdsykaubiS7WFj
+         BVbatLQsMEsZnpD38E4wHMu5AFR1n8EigZhn5lIL769NKK0xL1/35DlyCOhfXdddpklh
+         R10A==
+X-Forwarded-Encrypted: i=1; AL+hErHrCkM1URyL3qOYWou0yLeKJsKVxCv3Cs/7Z5AsElLSQnBG74b3BTuNAUAD9fBaM+7QwrbX7HU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGS+kSAdjCiSY8rwvJXUngy3dl/DhAOEIN4Gq6rP9zG+HQy9e/5
+	TKOK5FLcM+IqQYd1o00k86qduExBfHfMffmG9Ef0Z0Lz0A+zwaZKm3UR
+X-Gm-Gg: AZFdTZeboD91cYYfu3K79drdN5GA9waqx4bQnLrq4lIGJqCm3fhDS25zRCBnA8uNCxV
+	Y5mSduNtsr+IN9jTVFSh8cF5/4xCwRHP2tk/xVEaKar9dmuVsOFGgsv+aGw39EqI62e5n20OiNX
+	TBlJ0wOwGhfHTWIXXJSydEcu4AXcsilIp5k4SwhdYyjR7CVoyFM/kmdoTiQPABA2WvPJD8rEIqR
+	Yk18Pips32A024K/skq8sU6OmedUweVXOx+yULo3EdKnunO6QhBprFJKcMiNvbenKc1EuFGosUh
+	xu87qkZ5QnzpbBifA3RnAic8gBLONrMZNjJp+c7CbMXQFrRRBMk2P/rRj+oCC5Bl6SbvPytfm8z
+	Ww6Q2Ls8b2Z7NDLF+O0CMBYAvlLba/Kj2aIH/ypOPCsDu63RzIK/VhFfJE8Y44WG3XWLWYlEfmq
+	8nfsNja6pVSHTQ74LTvZLTUXZWmVQs3P9X8fb0IWB5yTRXymodciaTYme91ZmkitgjQBiypOlYM
+	azGvuxLCNNFMHK4VnQWCsZGWDfHYeJ1+R7ydONFK2XCBEg1bUh6IELhylq9yKaAe2vng0p6fM7H
+	2YaELmRvdfCERybpjfiNp4ChiaLEaw5x/O5PCoJs06EEbnscGgyFRnDyTv4yOeaFO+eEMJYmg1i
+	Sqi0NH0ARoh0/Eq4KaiuTZnWOekkgTBRdNm6wdg==
+X-Received: by 2002:a05:6000:4285:b0:4a8:1b63:215d with SMTP id ffacd0b85a97d-4e5599705f4mr13804080f8f.27.1797324067838;
+        Tue, 15 Dec 2026 00:41:07 -0800 (PST)
+Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fde7sm2156824f8f.7.2026.12.15.00.41.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:41:07 -0800 (PST)
+Message-ID: <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
+X-Google-Original-Message-ID: <ayD9ILxU8_16T5GM@Ansuel-XPS.>
+Date: Tue, 15 Dec 2026 09:41:04 +0100
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for
+ AN7581/3
+References: <20261207013537.329845-1-ansuelsmth@gmail.com>
+ <willemb.16d57a3650fc6@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -120,103 +113,138 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166C2:EE_|PH7PR12MB9150:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6621ef06-5e71-46e9-b69e-08df5a87244b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|22082099003|18002099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261026121527099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	xtcoN6dtJWZ0DEY1a021TMruUouCSlal8dOY89sCmggXeFH7GrBmUkt731nSbospxvd32u8ZNCE8e9NJGZuCgY10UUINZF0dUt+nUyjJfQcgIvekCF3VXFpYUnw6sGYm+NeiRD0BlmEO+3RkzvqTbKyX+qEkauLDE2KvH0RriMUH7QZ8oO4av5/LfxraOeb+xRgDyQmRJKhZQo+g/hf3cwJdySnFBXhASLdmSsLG18wvxMvd6gj/fhyXyZJclN3vqziD5n20Xl71O7NeiKY1ySq8D/AN9RRyhpm4BtyQfBMYabdX1wE0p5rOkNvh83KWCkcLwHJmNAGXh9WBb79/SrbSGEpPRKboYxIKot637lxDuZ7p7Cg/2LyTGPQO5Q7XyZKeZQvJR5TsxdVhc7puSwLyoQ6Dsvs1E81Zuq53Ew1LBKkFZdwDlQ+gMDADwINFJhzMda75Ircu95fVXe7q8UgmiSLvRqtK6boDV5Fh4/UYxX2OgPE1h3zA3zxuQCLaz0+AVjmkVs0Hp1G3ghNPrs+eq8hhm7SDaKrkBXNQqwIc/49y8M1Yor/oF/ILrxQXntbQQ+WxbiRUn4jrGZk7td1sa/7fgl15EEjtqVvGRvzTA0HYskXeGisH5TgqryUlT7+kS1FC5qPzj1Hm3G7kUro9lj/pSQAMeX7N6uReuRz+qGlWDlXM+tQAbO3aqq4A5MCBg2yvYXK4lTr84wYOCg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026121527099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	bwEB+MvIM2DDp5SRsM8LkNUFKONxnhbUsRSi+AGBwuf4cPFOOxJlJC/qvohvgc4ZN6wUQVtf9mCYL0XePYz92WGK/gD3Mw7sFuexVK11+iiq7r+TZecRhkDpn1DZ/G2ITGOYYytxp68sjBT+P/JJna6jy85nomHskKdDlf6phIPPCrv0h0fq7USXtf0QKDp7LghHlxinIRlIgn88XCAnB01NQErNhVyMU9rbMVocafelorCgEk9p/KiyVcJ6abWWu9dPuMCsw84HIU2pVjXCA1ac9OutgX0vKi4zPdolKhnsN5VOOZJcZsYag/Z1Sm2MNvuGl8eTRenP5LXTbX6n8usSVFRH6TtYDLL+szsB7y+oIQXOqQeNACXK95nWDdzIa9r1OGTizBjUuPBO4WHLa+Uf45RaUlMOe1RK2bcJgjZ+5G2/aPbOTVDWIl5L/SsZ
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:40:58.4449
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6621ef06-5e71-46e9-b69e-08df5a87244b
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF000166C2.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9150
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <willemb.16d57a3650fc6@google.com>
 
-From: Akiva Goldberger <agoldberger@nvidia.com>
+On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
+> Christian Marangi wrote:
+> > This small series adds calibration support for Airoha AN7581 and
+> > AN7583 integrated PHYs.
+> > 
+> > The calibration logic is quite big so I decided to split
+> > the driver from the mediatek one to keep things organized.
+> > 
+> > Minor change were needed and just additional symbol to use what
+> > is common between mediatek and airoha PHYs.
+> > 
+> > I followed the naming pattern of mtk by calling the new source
+> > airoha-ge-soc and related config.
+> > 
+> > The calibration use lots of static table and software calibration
+> > at runtime instead of using efuse to calibrate.
+> > 
+> > There is one pecularity where some register and calibration needs
+> > to be done on port0 first and then with the related port.
+> > 
+> > This is O.K. as port0 presence is mandatory for the functionality
+> > of the integrated switch and it's assumed to be always present
+> > on the MDIO bus.
+> > 
+> > MAINTAINERS is updated to reflect the changed code.
+> > 
+> > (this was tested from a long time and also verified by Airoha for
+> > correct order of calibration)
+> > 
+> > Changes v7:
+> > - Readd missing patch for __mtk_tr_write
+> > - Better handle EEE
+> > - Better handle master-slave config
+> > - Better handle locking on trasformer selection
+> > 
+> > Changes v6:
+> > - Fix deadlock with phy_package
+> > - Lock the bus when using the MMD package OPs
+> > - Better clear and handle cross PHY register
+> > - Fix non negative offset in calib table
+> > - Add imply for Airoha SoC DSA driver
+> > - Fix wrong documentation description for function
+> > 
+> > Changes v5:
+> > - Add review tag
+> > - Add additional helper for phy package
+> > - Use __phy_package helper instead of phydev_p0
+> > - Better use lock and unlock for phy package
+> > - Configure base address for the phy package
+> > 
+> > Changes v4:
+> > - Fix typo in Kconfig
+> > - Prevent out-of-bounds for zcal_ctrl
+> > - Protect concurrent rext_sw_calib_done
+> > - Validate port 0 presence for calibration
+> > - Correctly set shared local variable
+> > - Use phy_package_init_once for shared tables
+> > - Better handle early exit restore
+> > - Better handle phy_select_page
+> > 
+> > Changes v3:
+> > - Address comments from sashiko bot
+> > - Apply review and suggested changes from Airoha
+> > - Rebase on top of net-next
+> > 
+> > Changes v2:
+> > - Split header register patch from cal_cycle part
+> > - Fix missing EXPORT_SYMBOL_GPL
+> > 
+> > Christian Marangi (7):
+> >   net: phy: mediatek: export __mtk_tr_write
+> >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
+> >     header
+> >   net: phy: add additional helper for PHY package
+> >   net: phy: mediatek: split Airoha code to dedicated source
+> >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+> >   net: phy: mediatek: add calibration logic for AN7581
+> >   net: phy: mediatek: add calibration logic for AN7583
+> > 
+> >  MAINTAINERS                              |    9 +
+> >  drivers/net/dsa/Kconfig                  |    1 +
+> >  drivers/net/phy/mediatek/Kconfig         |   23 +-
+> >  drivers/net/phy/mediatek/Makefile        |    1 +
+> >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
+> >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+> >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+> >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
+> >  drivers/net/phy/mediatek/mtk.h           |   16 +
+> >  drivers/net/phy/phy_package.c            |   59 +
+> >  drivers/net/phy/phylib.h                 |   78 +
+> >  11 files changed, 2686 insertions(+), 531 deletions(-)
+> >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+> >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> > 
+> > -- 
+> > 2.55.0
+> > 
+> 
+> Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
+> drivers/net/phy/phy_package.c (missing return value descriptions), which
+> failed the kdoc and contest gate checks, and repost as v8.
+>
 
-Firmware accepts ALLOW_OTHER_VHCA_ACCESS only with the uid that the
-object was created with. Keep the uid of a flow table in struct
-mlx5_flow_table, and let the caller of
-mlx5_cmd_allow_other_vhca_access() pass it, for flow tables created
-with a uid of their own, such as the tables of steering anchors. The
-existing callers pass no uid, so they keep using uid 0.
+Ok but it's getting quite annoying to post revision... sashiko signal a
+single medium problem... fix it and they magically become 14... and on
+other series you post patch, they are ok... then after 5 days magically
+"cross-review" and you have even more problems and you also have those
+review embargoed (for not a specific reason since the embargo is to prevent
+user from spamming net mailing list and wait for the 24h wait time, so you
+have to wait even more days to check what the bot imagined as an issue...)
 
-Signed-off-by: Akiva Goldberger <agoldberger@nvidia.com>
-Reviewed-by: Mark Bloch <mbloch@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
----
- drivers/net/ethernet/mellanox/mlx5/core/cmd.c       | 1 +
- drivers/net/ethernet/mellanox/mlx5/core/fs_core.c   | 1 +
- drivers/net/ethernet/mellanox/mlx5/core/fs_core.h   | 1 +
- drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h | 1 +
- 4 files changed, 4 insertions(+)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c b/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
-index 84583dc5eb1c..ff98f2dcd379 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/cmd.c
-@@ -2276,6 +2276,7 @@ int mlx5_cmd_allow_other_vhca_access(struct mlx5_core_dev *dev,
+This is personally not working out at all.
  
- 	MLX5_SET(allow_other_vhca_access_in,
- 		 in, opcode, MLX5_CMD_OP_ALLOW_OTHER_VHCA_ACCESS);
-+	MLX5_SET(allow_other_vhca_access_in, in, uid, attr->uid);
- 	MLX5_SET(allow_other_vhca_access_in,
- 		 in, object_type_to_be_accessed, attr->obj_type);
- 	MLX5_SET(allow_other_vhca_access_in,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-index 77985347e4f1..4a36c46f8912 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-@@ -964,6 +964,7 @@ alloc_flow_table(struct mlx5_flow_table_attr *ft_attr, u16 vport,
- 	ft->type = table_type;
- 	ft->vport = vport;
- 	ft->esw_owner_vhca_id = ft_attr->esw_owner_vhca_id;
-+	ft->uid = ft_attr->uid;
- 	ft->flags = ft_attr->flags;
- 	INIT_LIST_HEAD(&ft->fwd_rules);
- 	mutex_init(&ft->lock);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.h b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.h
-index 1ef4201e0c5b..e12884c717ef 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.h
-@@ -192,6 +192,7 @@ struct mlx5_flow_table {
- 	u32				id;
- 	u16				vport;
- 	u16				esw_owner_vhca_id;
-+	u16				uid;
- 	unsigned int			max_fte;
- 	unsigned int			level;
- 	enum fs_flow_table_type		type;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h b/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
-index d798e4e780f1..746deb950f1f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
-@@ -102,6 +102,7 @@ do {								\
- #define FT_ID_FT_TYPE_OFFSET 24
- 
- struct mlx5_cmd_allow_other_vhca_access_attr {
-+	u16 uid;
- 	u16 obj_type;
- 	u32 obj_id;
- 	u8 access_key[ACCESS_KEY_LEN];
+> Also, you have 22 outstanding patches on net-next, above the limit of 15.
+> 
+
+I'm greatly confused on this now. Considering the patch gets flagged as
+changes requested when sashiko found the minimal error, I'm not sure where
+the 22 outstanding patch are. To my count it's really 3 pending (actually 0
+due to cross-review) on net and they are some fix to phylink.
+
+Also "above the limit of 15. Did something change and now the 15 patch
+limit transitioned to "from each series" to "globally for each email?"
+
+Last time I checked the rule it was 15 patch max for series...
+Would really appreciate if you can clarify this to me...
+
+> pw-bot: cr
+
 -- 
-2.44.0
-
+	Ansuel
