@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363627;
-	b=SsB1EBGMdrF/xqloWvPtSzE8eH3aCB/hmQ0t9GcExlFKvHzUwa+N47mlXCBFG1qpu02w
-	 DOEmiOLF76wGTX4SjFJgj5ZMqZvQ9LajY/RThRB2vb1CCXcmu36PNLv8dGaRu5Brc+Xyw
-	 ONMt89a+hiDB8JRCN2BumIYaBtnHks/n1fWcDm7dmJbge77KTJaI2LCt6Xn9x2TX04tQD
-	 3gOIPhE3dfvFTVynhhfRqZr7xAbFkV3KTsUDnquka/7rcoZu0QkEBMlZL/ICi0e/lfkjd
-	 NtOEOevWHKIU838PGRbcE2AY0GhSYGeQsMAh6UXx0JgrMp9sqrg16HpuqrltuLip22g==
+	t=1797363648;
+	b=MmNN89gTZXIGL8OQIuyRxIIALaVQvjJXZYq8wxMnbci+aNOLzA9twcNrZZI0o+oM5sqV
+	 rb2If789DfbOt/YWMnUhhW8+q1XokHftx5d7Fc8PBse814MnmbfNpJrOrs5CiCGy3Bf53
+	 j6I5n2v28Tpd3iAX8icUW9M+k+xjFCJrlFiq/iIj8OiHeofyPyaaglmPi2r6XyDHN8VE7
+	 iy7wkxbp2OQkBfW8xEi+daeDC8A4kDUCFy5klvPv1KCknsipSKLcNmlxrMZy7BQY4qGxl
+	 PbvMEJFobbxU6LHJuooZ8qvz4lWgCtj+PQFTp90zS0IOmzSmBHSCrjaNW0PZbml282A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363648;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=z0tfFtT9YtXtP5KzGNgm4mShSbbBA4I+utUeqSk0xbw=;
-	b=pSF/o+jUymlmxLeP9JWD12GSL+Uv6I6B80Tt3vve6QLvUTlK+1MtNrjRTU82uvYY4/oI
-	 vEk1uYvBFrcJUeu/VFhXs0UW0OdMDEZt8nJtCtcmTWnrt7VyjHhpJcw3rRdLjNWD1lAjM
-	 4nENSqHEfPMcrYosOksYIjPC09EfPPeFPyEVvp7P7z9kcekyc6eKU4UxQZm2gdycy0kgG
-	 ZB++1WhuN8m/J0viiUs9G9UyTuAMo/DQy8mOlF2UKbNq8WfOHYp5sAS68v1BxtgNcPUNx
-	 TW9fH0oTZ/C9HymF1QScdxwKoyVw0NvZ7jN4PT9KiSxMVM18VFAKInyEqn6peJrDMCA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AM5l1GL010fgb2xAIfxPfxPbxOWH6HMyS3ESQKi9QKY=;
+	b=yJSGgyqO/J13Qp4A59WOQW+a4/rDhsAEzD210qJWFdTIREAqgyhypjmsVmEP6g8lYRwn
+	 HyhNeDEvO2bp04kaDFac/3mNbAZyR+XasKAQifwKtM+HqAnI4MIbaCbh67SnrCUBujBLP
+	 1vIyoC36KPgZpHhZHIITP8G85o/uBaSSCExXRv9Fkfewh3AuuNLnEwH74aEUfx0B5BIgQ
+	 xd9wHbPou7S+M48zbPCnc/wgEZRvVI3wOozoFYQpu6eup8M67MthX9/xwSzoNEZ1qwxb8
+	 D4qhNMzH/AlD4UDU9DDP9bk7qQxqACWffQfH4BVOXJp1FfolB0nIzOZh6vg34FX0rCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ikotaslabs.com;
 	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=eSAWKSfY;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b="MOYhy+H/";
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B092606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B092606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8A5606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:40:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D8A5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=eSAWKSfY
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so501836a91.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:40:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=MOYhy+H/
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so688249b3a.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:40:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797363626; x=1797968426; darn=vger.kernel.org;
+        d=ikotaslabs.com; s=google; t=1797363647; x=1797968447; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=z0tfFtT9YtXtP5KzGNgm4mShSbbBA4I+utUeqSk0xbw=;
-        b=eSAWKSfYZNLJ/uPbF7HSFZ0bf5fUqkBsaaYn/5m4DaCtcPc4bLLAcYae2mZp9GzM6n
-         /es4aOFp8pX/56ZFKA7wYauppvMwB1v7/zwFluCg6WRqYmH7zUPbdGyI3XNwUpqaRmaD
-         znPnz1LMoDXYU1FlNFk4nwHR+2JOU7SHGCNN3YjtwIa3ECNiligmrCdTVQQnb5zq6/EK
-         T+qqI79zjq0Nl/WlwzLAJosUwQ4PePkN6jFbtMdxOP9lF2eZHXqWy2LZsUFPQRGCK4WU
-         ORFA3qi0QgzoEhmIXrT2B+wHNrj6x7Gk316XoiREue9twZxyuY8z1Xptok1v1PD9zkys
-         9EeQ==
+        bh=AM5l1GL010fgb2xAIfxPfxPbxOWH6HMyS3ESQKi9QKY=;
+        b=MOYhy+H/S+rxnlxliupBbO1SQ/OfLqmjuAd+j8SPasL+YklBgwd06RoCKUSlVh5QWR
+         NSg1UqK/Lpv/5mXoXU3RBGDrWxqR4K6GnQPTDadqpsJ/rFh4w++Uq05N0Zkt0Br+UzzV
+         A8IhC+9A7pdxRr50WagpjWE6BXCl6IBo8OFX5nnp25ZPd+kH7AFkR2CDAARxeeaO8X9X
+         dhbQp8fCWlN5RVuhlh6wuO1J8yDRRPbVd+Ex3bIF70fZL0sjH/6RJhtMcgn2ZVgTiHCE
+         7Jrhf4udxUKe5M//8IJnzisUt6GjDyWwQkjIsolhrJO0sgWgj23f0PuFX7BAZysiMUX1
+         BtfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363626; x=1797968426;
+        d=1e100.net; s=20260707; t=1797363647; x=1797968447;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=z0tfFtT9YtXtP5KzGNgm4mShSbbBA4I+utUeqSk0xbw=;
-        b=i9d6FWOQF8kumpWtk/k3ZW+5v03syQv0+Qed56AqhMzMOJ6AX8cb5SoV28Zh2jJAfu
-         XzXl/4rKR1HkfqzxRMi1I061TJFWj2MwHUas/JLMiOBuc5+Y3JmHC8uv+ITPJFUA9rQQ
-         FkTqvYuuruiaunmzOXTVYlHAniW5Krs0gSKPyqxgdmJaA2V02n9iyr2G4DAaOHWRZHh2
-         dPVR8PYma2kZA3L74iIOJPFRDw+QwtMnLHveyVFm4fmEw5l18wzmgBYNEdqderQGInYi
-         QaLkqo0miEXk6nnnUDoF6c16shAaK+tUv6TndSuNywvpyv5B4AVTKWyufRVEKhnbRMpk
-         mbZg==
-X-Forwarded-Encrypted: i=1; AL+hErHpQ2y/U0HjKIInurHi/cbJGKaLIC7iO9XnQt/khm4q0tpyn11oybWCFq74pGIOWeCcVZU/4Dk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAd30kDRmIW8nK1ruKn2QgIbDhRse44KDHmbvLSndWlx0tkEhm
-	UzmcmFsAw0xbZeUf8giBA6oVwyE+EkwG1/i5uYFcIWlamPwDt4uNxWV3Ga4OzN8K35Dw
-X-Gm-Gg: AZFdTZfhwQD+s7nvKHrNZP7p73NDofDtx3DL3SxRkHmSuCYQOJugx1+ZGd3IaqGvc5P
-	pVFE5Dtvpz09WqINr6U2ooMKTnlRFR1kKH1ALpVMjK/XAIia/79mrgjoKfSG4YjdiCqbXJHejJ9
-	FmrBydiO/7pNJhi+0DtG6WW/vrPsOVCSEsHhFkgzTpKj+kNoWLnamerM3UF8oHMeSfypVKER6x4
-	9ws0LHpPFy1qomxRG62hoBLZJz7nlrVWWlCkJxMFwNCUO/GE8whlF8/uKdBPipXNZf1u3W6oonU
-	B3lXuPtzmFQEF2j36D0idBaUYhX9zLFJUw2pyETtB3Bf8Rjri3Vpk/zxwTXHzBCXNotf3WtSE0E
-	MAVbOh6MZo6XaGJy/nvWFGvxRCQkeXjJZfX0M4coUsdfVHO99q05NjgoZBij5lPAR9L2kImS+Hb
-	Bmjd2BtIKH6C/mnSzkLhrt4KqpM35sYCO08mJOW3jn3/tUztFCPI/xtsnvDkNGwF4J5JXGkJ78d
-	+lnkSIJpnX6xFPtnmneEQMyUumoE0YCGRFDrhWzzy9jO3ruKQInXZLbbGqYwUccEO5I6B8tXb7e
-	BjBmluczMgitynyR8pjBEhMSfP7GlteW6HNJdP9/WQlLFwcxCS2oyOox9ExyKW874RBcozliNzO
-	dPuzClPmcM1aG3FF20I9rZgnZLpsANAtqD9PoaYxsHVoIdq3uCfxq7jqhwjL/WgLTqhyzpbPGn7
-	SkBpNbg+7aoFc=
-X-Received: by 2002:a17:90b:2542:b0:3b3:fe22:273d with SMTP id 98e67ed59e1d1-3b945f1ac41mr503393a91.41.1797363626166;
-        Tue, 15 Dec 2026 11:40:26 -0800 (PST)
+        bh=AM5l1GL010fgb2xAIfxPfxPbxOWH6HMyS3ESQKi9QKY=;
+        b=K2SVCEHhx3ZYbOKKeFIMM3xnHhfEosGr6wi1XnrPVa27DFzcejkx7Kwr0BQKEgLs8S
+         aTZx4PQotqV3EPbWPPXdA2hG2WM+LlmdDEG7tuNPh7jzYjq9CYfuH6FeizTt5R49h7vk
+         OIyIr7BseyWpxBNeuGQycyfP+HwLQlDSNmfW6t6udCtx7ef1D9xc+6xst7OKuKwL1FPP
+         7cSBVdJRxDR/GXxFvTrOAFnJyp7ieId7LOZAVs4NOZdbl+hr8dLvAK9NYHgMgcEKWsRo
+         VRy4erqljQRcgUZz3VAOtbw5dvrTnAf7lHy/IPv2ke6bdkxoU4UEa6jyW2oQ/wryhMEK
+         CGjA==
+X-Gm-Message-State: AB4q+uGNS1nhPxUp1rAqkeAt1nStINzP3YNsw7cnojhELjb0nVvaJowH
+	O9e5JfMdrs01w5O660tx0RiePiMeb4G4kJS5FPcDWuTJmjbvqUtUiURsHaEoyaL/wvoG
+X-Gm-Gg: AZFdTZcZNlC8hTCKOMycp9JF08IhdQVlwAwKvzX/qn7MpibUgrQ1C5T3sYORtAYkvLM
+	RBhvvgRHha7Cwd+eeTq6z9YNhUjb/n7gieQjX9sZ1s3bBA/KfHMlCPAxE/TWf5JYNSgcQYufIKu
+	ZBnBp5GGm+be1l9ywgxZ/4YsfSPwIfoZ2mOtoq7kHpIaT1rc/Gu/129LcCwhUDLUgik3lv1Hg/X
+	3ny5nU+sWl5nUKKuLZn7IpGLceHwj7Qmt4UnQSJdTdAzPNg46/Xo2YAXW27zkYjtxFTNSQ8w0/V
+	d/XDDKWQZML1WfvkGV89TBYWhxX4L+Q8Olo0T9W/xVjxFBO3kXG39g1VyadFzuK/DP1G7JSIFwT
+	RUFGOvnkqT5olinsGGFcwtQ0ZrK5VF2PacJewDD9Mv5GPOQmB8WFYWGXKNAfzhWLC9uY03CiH4+
+	BgAmmPNHz4zLV5rUUOfA5xO36AyM6SZcjwNlZMRnxpS4PEV2yOM+uEt8iVWP/N8TyPHMjeAmB4r
+	SJ8PI1PqnaRpuKXjlpAG7Ey+jS+C4IHWzXal0GtGfpVmcshz/b+8YvHZHD/CmOS8h5UAiqRFd/4
+	IGomA4MvzA2FpZipnYQQeoX0IeCe/w3AeRDYM9yo+U3mfvaWD/8wPn0gHib8ALoj2nV5LK8Vhp7
+	5PwnGMznyFmbxr/EphfKw/GyjEdwMEzsGSZvAxuxDmCSkCr5c5LPKbBKHRy1Onzf8DGOaDfiVAX
+	1dFG9CJoucTZU=
+X-Received: by 2002:a17:90b:4a43:b0:3b3:b417:607e with SMTP id 98e67ed59e1d1-3b945f1b115mr432945a91.44.1797363646759;
+        Tue, 15 Dec 2026 11:40:46 -0800 (PST)
 Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351ee680sm5744014a91.9.2026.12.15.11.40.23
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e39sm26424835ad.23.2026.12.15.11.40.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:40:25 -0800 (PST)
+        Tue, 15 Dec 2026 11:40:46 -0800 (PST)
 From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 To: netdev-bot+sashiko@kernel.org
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com
-Subject: Re: [PATCH net 2/2] vsock/test: add test for SOCK_STREAM queues over INT_MAX
-Date: Wed, 16 Dec 2026 04:39:48 +0900
-Message-ID: <179736358890.694131.18116534031226532973@ikotaslabs.com>
-In-Reply-To: <179711415839.3136.9591195710436320360@kernel.org>
-References: <5de243819ed0eae06d089401198c894ed9d9ae73.1796693971.git.ryosuke@ikotaslabs.com> <179711415839.3136.9591195710436320360@kernel.org>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org
+Subject: Re: [PATCH net-next] net: validate interface names before requesting modules in dev_load()
+Date: Wed, 16 Dec 2026 04:39:55 +0900
+Message-ID: <179736359547.694130.9166008261746274632@ikotaslabs.com>
+In-Reply-To: <179715243683.3136.10765515966135469420@kernel.org>
+References: <179706591595.3321089.17649596030946817700.dev-load@ikotaslabs.com> <179715243683.3136.10765515966135469420@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,53 +100,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
-Thanks for the review. I checked each point in a 6 GiB x86-64 KVM
-guest. Results are inline, along with what I plan for v2.
+> If /x.ko or /netdev-x.ko exists, would modprobe load it as a file
+> instead of resolving the name as a module or alias?
 
-> Will this recv() succeed on a kernel that only has the SIOCINQ clamp?
+No. I checked insmod() in tools/modprobe.c of kmod 34.2 and
+module_new_from_any() in upstream commit 10e8668512e3. Both treat an
+argument as a file only when it starts with '/' or './'; otherwise they
+use kmod_module_new_from_lookup() for name/alias lookup, and file
+existence alone does not change that.
 
-No. With only the SIOCINQ fix, MSG_PEEK returned -2147483647. With only
-the STREAM fix, SIOCINQ reported -2147483647. With both, the test
-passed. The test as posted also failed at MSG_PEEK with only the
-SIOCINQ fix and passed with both.
+I also tested both implementations in an isolated root with cwd set to
+'/' and real files present, using "modprobe -n -v -C /dev/null --" as a
+dry run (no modules were loaded). "x.ko" and "netdev-x.ko" reported not
+found via name lookup, while "./x.ko" and "/x.ko" printed insmod with
+the path. Compressed formats took the same branch.
 
-> Could this patch be ordered after the receive readiness fix in the same
-> series, and could the commit message name that fix?
+> Should dev_load() also reject names that end in a kmod module extension?
+> Or should it stop passing the bare, unprefixed name to modprobe?
 
-Yes. The fix is "vsock: avoid narrowing the receive queue length to
-int", posted separately and not yet in net. My current plan for v2 is
-one series: that fix as 1/3, the SIOCINQ clamp as 2/3, and this test
-as 3/3 with a commit message that names both fixes.
+No. "x.ko" is a valid interface name, so there is no reason to reject
+names by extension, and for a respin the plan is to keep the existing
+fallback as is. dev_valid_name() already rejects '/'.
 
-> Should this test look at opts->peer_cid before running?
+> After this change, a privileged caller with a missing interface also
+> gets no module request when dev_valid_name() fails. Could the kernel-doc
+> mention this condition and the reason for it?
 
-Yes. I ran both processes in the same guest with --peer-cid 3. The test
-as posted reported a pass from its local run, without having to connect
-to any external peer.
-
-> Should test_stream_large_queue() skip unless opts->peer_cid is
-> VMADDR_CID_LOCAL? Or would you rather queue the data over the
-> transport selected by --peer-cid, with the memory checks done on the
-> receiving side?
-
-Skip. In my local rework the client sends SKIP when peer_cid is not
-VMADDR_CID_LOCAL, and with the same --peer-cid 3 setup both sides
-skipped. This was a single-guest check, not a guest-to-guest run. I
-plan to carry the skip into v2.
-
-> Is the control_readln() window long enough for one batch?
-
-Not when a batch is slow. As a diagnostic I added a 25 ms delay after
-each send_buf() in the first 32 MiB batch only. In the same guest, the
-test as posted then hit the server's 10 second limit and failed with
-"recv timed out".
-
-In my local rework the sender checks the monotonic clock as it sends
-and reports progress about every 3 seconds. With the same delay it
-passed, and the normal timeout is unchanged. I plan to carry this into
-v2.
-
-Thanks,
-Ryosuke
+Yes, that makes sense. For a respin, the plan is to update the
+kernel-doc to note the dev_valid_name() condition and why paths are not
+passed; I have already made that edit locally.
 
 pw-bot: cr
