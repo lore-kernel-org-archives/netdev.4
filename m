@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797309323;
-	b=W/iEhAMEyAosY3N7+A2BcWxjYl9vPyeVFPujm6Ff4c4918I515Im/5LixdjoSfxfMk/S
-	 N6vjtmY+Mfcg0+9fQZYmf16XB4QGQbOPhw4zd3bgs96ALoFRK9TfB3YqCQU3uLq/Ytzx7
-	 rPHAO/qyh8IQ0yjNv0sNoFvrv6+qPbvPw3AAtKozQwCuVecW9/+tjTWjxf96XK6/fmIym
-	 UZeBA4pUkGq2DpqINwRl03YAspefjFRFT2T6/nddASZ1csu96ksAHWBsW7liAyZ2DHIN3
-	 MJXpwckKFa5swahlVrt6Z3S3+QkQE5u9bVN8IlqvvPO+z2PAcYxHBhLbbom8ZaT5Htg==
+	t=1797309347;
+	b=WovLVUU0Ifgg5V+ty5Rv1uC81VG0yW3EZOpLGdiG0MJtxzFwKp2cZ4zqtSgs60rjY8a4
+	 cOaJg0awQYQyiPphESOF+29BFM5YNYw6CmXt/DfxSZKOu7V4CZgAkdeqHpcRw4cKELYnd
+	 u+Pl2HfgqcUJY15tbavcrwZlk6g7E7bime50LOFrqI6xRIVPkcJWCU/nMbc9e8hjwZv/H
+	 pNj7tv+2qDfKegWkDF++1GF0NQOvm7S84SzxCPywedrT3eW4KqpoZUY61fc/JRBrDDMHH
+	 900OkoEYVVNdHnrfd0i9iwpATxzGobWVyWfW5lNggiPso6NzU6cZiatrF9n2c3fCX1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309323;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q4AB2J/wy6UrpyPGYvwBXmp9MOKUW3ZBLs/ceB9zAJI=;
-	b=aKGyka5+rAhVuyBsAxHGGW9p+aZ4gJL7D9yxh/1CqFgeDFNgeK6NwCXGqxBLXsHOAAcW
-	 lb4uEqLaFOpe2lADvBGTJS02ZcVwJ+w5TFJ7n5K943nTF9lme74DuRmURwbDbXYYIF/4q
-	 nBg7fCqFN9odErehbBXHpjunmU03UHvfO+ZlNabg17fEN5B6RH1tGNYnvH4Sb2kvMvUwv
-	 A3JxSlaBY4qw7CM/gackrTchiJVV7JLhhRdpomEPasVUsbmetLtJ8Y6+eZWpgLUMu7tGd
-	 jAr6LWs4A+yvzUU+gAjVRLhVriZCm9x9T0xW+o4AwCU2rI8xs9NWW0Y1XieK/cMYnbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309347;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
+	b=sZZarNIFiTqsezYJ5lvO/st37nibI2oW0o3lR2hFmUAz5BmRuK276DI3B0N7WER7i1ne
+	 jISJIGhi+K7SHXZcE/nYdyHS3H0mk+y0KZoze6BMghtEY+uppclnrwGQg6vs01eKu2RHX
+	 ow1cyIr2Qz7x5ce3AAtAuD2m1fdGeRIQYBXjf5lFoZ/Wq/bogAN+Bd1KzTI8E3aMEbWI2
+	 IAxrCCGv7fuaYR42VKMt1S/L34brDnxm8ykhHL9gS4Y/D4cO2uYH4O067Rv/BU7P6ETLm
+	 ZfNbMojWFMgTV5iKYvHIqsWllkf7p55DidjJCTK+8GF0L8SpoXelXJcgl/bQRH97puw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKRXfPDU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30628606A31D;
-	Tue, 15 Dec 2026 04:35:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKRXfPDU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797309323;
-	b=n1qGJNe7bIzjxjeIblImNzkvl57yOCRnKKyaD6QnxZE/Wpd+cmsIzZOTgUbmdQD/qQD0
-	 Gzfk50XPSvwP/oTPETCnF5leChOY4CGVDmk85JwNsHL2Eu2SnwakSFL1PcPiJfRWZaI1P
-	 qI6tvEAvpjhE/55bH1IudwAgW9iHJdLXjQ2gj7AjHxLL47o5Lji6ft86FaL2x1WkOPIZd
-	 qtq1m8F0DoNznSy0jT52tMOig4thWRZxpaMo9Dirle3tyoeqQRoSr8IYw+atdsaEZLhLS
-	 fNuSIkc/KkrQs5FcayYRiGtdsS+6ueJGTnJLdZsjTW/ekb0p4SVvpkwg8rU3QTGiGHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797309323;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q4AB2J/wy6UrpyPGYvwBXmp9MOKUW3ZBLs/ceB9zAJI=;
-	b=mV9PEB5rWQB9WVkfR7ysmQSOqndlYrxKE6ixQr3qBtroAAlzgM6zxbi3jvq6Q0G84LnI
-	 pPq8Ne/6IoRmygzQxl89EdqNlIOuCYYZ2RbYFBTa4wS82kKCr3JSgRItox2XRPfG140Ly
-	 F+0y9Ekpn8yFwMZTAEBIVhFtEPEEYS6PefGuzL5nHr0UvT9MH/LDgvfTPkHS5OC8KbemA
-	 6yHVN4ieoZC312nkaakSc62KX+dYMa3fJ20kyM0ZVgwBTiUyWphT7Vv7WzkATnpOIfExt
-	 fRbXGWVy3aN+QdM675v+krpMaHoo/TlM99CzljWTU8RYfr9r0g0Sf6ZBHN7zo58ZhMg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9jovpBc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8B0A61F00936;
-	Tue, 15 Dec 2026 04:35:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309323;
-	bh=Q4AB2J/wy6UrpyPGYvwBXmp9MOKUW3ZBLs/ceB9zAJI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nKRXfPDUPg2EnRRqISFQlJ89S28zHx/IzuwgEsu55VlbUknjIVuT4eZqbvm4BuGnk
-	 G9QxDP9/wAHoO5uPTo0AW/dU09xxlcvkXKtzRHRQWDod/bZrWisUud2O9GI+Vc1FyF
-	 vPi19UNQlRvL2bJhNpbfJq6kbL8JP27ktR4GCSFmvEEVCMaW9GBVbfl9O0PbjVcuhK
-	 Cy5m0S+myoWgoH/xjVqFQjGM4Dq6IPIjgmasb8v+HZw3EgbsBfzuIcio3W34mN+AkZ
-	 3lfp1SygwpYS5CJpx2+WCffwKhJHQRMRZZ0DtpyniuMESQIwaOw/f4WRWBhZJCun3t
-	 l8k9OaeQUOynA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1BB8B53F73;
-	Tue, 15 Dec 2026 04:35:22 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Tue, 15 Dec 2026 04:35:21 +0000
-Subject: [PATCH net] net: bridge: switchdev: replay all MDB deletions of a
- leaving port
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E294A606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 04:35:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E294A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9jovpBc
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4cd576f2aso3223997b3.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 20:35:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797309346; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oQ59s9rMFiMq9gIoo/1m+XV7wSK7Ouk+YHxO7+CEzXVN8gH9MQYM2c6i/FV2hW9Qa5
+         ofvt+48BzowckLjgiNmyb62vnStiPdtxCpxiJYmKCOJcttWLzipG+rtFpR1P+swDrPJn
+         aIBpJmCiL1OZOx26e87E5uObuK7TLc+Sx6smZJ1A6sJWrPd5jz7pWGztXIv9zeAvXbgm
+         Z34O1QvUHUbX43BC9EJJpgDEfF61H13a/r8Dy6mPLdW+R1uTCAZYdX4QtAWrwrbCchL8
+         QmN3aNOBAziM5qoTnXsWDeA26qv2hTjMi3t9fyAdDNotT/sUBu6NNavK2rrGSSay8SYR
+         ibzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
+        fh=ADVBn+Ybe3IL+2yF24pvHXf3SSgXt3oQvYfEnN88dHg=;
+        b=N2POfh9zx/UqOhNku2HL+ZgKC5owutn2d5MIx1eYmVmAJgwmuf787AS8pPXz/d9kRS
+         pVqfkSvF4oxQSgF6xQuDf2i59rCDFpXTOF3w3GRUHef96+mf3o2eX2y0L5EdNbhBb3LE
+         Wd7mZOyb0EJ0Cu0IuIfvJ4VvXnj4Glg+7hLsKGNtCjb17vHLkoQPKP8cIAoQAiFlnAcZ
+         oXzJekLif/dECuagqMv54o5pzvvKkSADdPT8AEymteerYJY3134AlXDb6yWNBHYCufdB
+         +PDMuj1rpWZTVHuK+sDem57yJ7oXFxrRDvceV7A7YuXGMFmiysytVdke9b1bhg6zdOKS
+         LFYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797309346; x=1797914146; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
+        b=N9jovpBct71JQfVdqjbPzy51uAzCJ998IADNRnaSXEfuy6HuDXO9yaTAeGaZrQInRk
+         pVma/qMl0+895V+Jnil4ZGio60X7vi6oEKcWjOTw1k1atZZ2/N6djWq+uwmTFwZK6Rce
+         iqHonFWlsZKnPYzM85Km3E7KPM2M4wVIDdMnoZ5buqFhA5g5I1RxBcEBGL1DSO+2Cz9K
+         iDmN3DdZ2n+yT1Ce/7iQxi9J52vqkDr3EHU7v5zOrxIeaYEU1rLueZcg4VZpYjD9OnH+
+         EJQAWX2N2+6UIW72paMyFkfanhJhvpZr6+iGvYx6eFnGF20y4VOx8EP/+FinsH2rNGc6
+         oYIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797309346; x=1797914146;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
+        b=e5O2UUULTHXZGJvsqYrFq8zHg4KjkhKB9f4WeBsQEtB0XVxsW12nsb1jExGh/dBfGZ
+         F3E7iU+uVxfIa/yPtDwS1SH3jOoydsLs++eWsPAp2dn23G7hRt8l6mWiWXdth8ZAkitu
+         6jaHuBCfJ8VI0xrvfFuZ1rdEfwextCUmKVK+Z9GHwuDLEemvY0bmkbBj+FDbajC+ljlz
+         7ZtzbGh5j2j+keco4BGLmtjwtO39s05OrK7yS+vRktYqs4RhYQs7j9vvHKvbsoWmKJiV
+         C7lsMEGKB7R74RMNiyJ8b5oXjrSLqS1BRpP0L//B4laomLwA8qpmxj5CM0ZCki1QfN4x
+         7HbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEK4c2Z5QtZi4aciyoj3PI+LOJ69mYlLL1X3VC7vHwPEnAOYxzoM+CQWLmX+PdlQ2HUiVB3exE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3Ym7pvzXhaQsb9KDMTg9Kh39UUhfaKwVf+zfbcc55oDUbW5uq
+	jGgmOjgH3MFmNFhgEOpICQ01tUhwfUVoIDc3wMHnOjSAaUokn4weqO5Hq7B12vjArV7eCAiNikk
+	x0p4wuCwy4H5QOM384v9TJ7nKbdpgBu0=
+X-Gm-Gg: AZFdTZdeO+KfDlfj2yUF16f1pOY8RML13uvsvdbIItcNJk4dafM7Y6SHzC4XSC7Gtyy
+	PLaEwhx3/yQ2W45EYD+MExlhUE+1/tItvIKE7SKU8c6NbbRTxRK87tLkqQV0zdH+ybPq3quw7Ax
+	VDLovF2sAjoGpBtDzX3MPacFNn2MG8cPlLY5If/Ek06bKIs5T2UaSrBE8mfm7aQ5uk3H93lL4Al
+	gHblFYUzlMI6sohnn9u1skqyh/npMvw2Urwasp8CihArhNGXUMIJGeQ6uRTmiePOHPe8aLZMINS
+	6+rQdwYzpcoHPm2Ic5FZj7IT6Wso2nrC+19ma266eEJ5zBoblUX/QviJHx0uGkAaNkvwsMLl7c4
+	ShzpXrvvClKxpcPi67PE6D6YwNjrEZtkCFvfVjLrRCGs076sq9AsykSIMJ+wwcs168TPSl92g65
+	Q+ghSHs8ez/5sQhw==
+X-Received: by 2002:a05:690c:38b:b0:8a8:6a39:37e0 with SMTP id
+ 00721157ae682-8b777580053mr44494647b3.42.1797309345740; Mon, 14 Dec 2026
+ 20:35:45 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,87 +105,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mdb-del-replay-v1-1-70a5b248b604@wizle.tech>
-X-B4-Tracking: v=1; b=H4sIAIjDIGsC/yWM0QrCMBAEf6XcswcmkIr+iviQa7b2pI0laUUp/
- XcTfZxhdjfKSIpMl2ajhJdmfcYC5tBQN/h4B2soTPZoW2ON4ykIB4ycMI/+wycn5945CS0MldG
- c0Ov7d3iliIVuf5lXeaBb6lXNxGewJB+7oaoS8uQ10r5/AfFqeX+SAAAA
-X-Change-ID: 20261215-mdb-del-replay-75b9f55bd6e1
-To: Nikolay Aleksandrov <razor@blackwall.org>, 
- Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
- Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: bridge@lists.linux.dev, netdev@vger.kernel.org, 
- Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797309321; l=2141;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=zPgVoQVfPf0PLL7cY3LxbXnNSbqo91VVkWZZdXx+Azc=;
- b=wFZ2YixuJblyopWroLW0oFfPAl4Uz7fRkW+R2/TtmZbqWbgyLtGUEmMLkq5QY1F6+yK2MWr8N
- Y0yKxKX498vBTP+bCEkU7u/bbUAYXDQDaagIpv5CvqYUCpqhAl8PPVt
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
+References: <20261207171102.3101477-1-bestswngs@gmail.com> <179683635216.3148.3502435503695202801@kernel.org>
+ <willemb.2173878dbfddf@google.com>
+In-Reply-To: <willemb.2173878dbfddf@google.com>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Tue, 15 Dec 2026 12:35:09 +0800
+X-Gm-Features: Aa3M54pldJlrnQwomFzWcRhXoX0uAJP7bbsFkY2ReatRnAEJLuuLu_sKjCdb4Yg
+Message-ID: <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
+Subject: Re: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, kuniyu@google.com, 
+	ncardwell@google.com, matttbe@kernel.org, martineau@kernel.org, 
+	geliang@kernel.org, marcelo.leitner@gmail.com, lucien.xin@gmail.com, 
+	netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-sctp@vger.kernel.org, 
+	bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, xmei5@asu.edu
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+On Tue, Dec 15, 2026 at 10:02=E2=80=AFAM Willem de Bruijn <willemb@google.c=
+om> wrote:
+>
+> netdev-bot+sashiko@ wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue(s) to consider.
+> >
+> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+> >
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >
+> > - [High] The patch moves only the lsm/sk_clone_security call site.
+> >
+> > --
+> >
+> > net: move security_sk_clone() out of sock_copy()
+> >
+> > This patch takes the security_sk_clone() call out of sock_copy(). The
+> > call now happens once the new socket is initialized, in
+> > inet_csk_clone_lock(), mptcp_sk_clone_init() and sctp_clone_sock(). The
+> > goal is to stop a BPF LSM program from creating sk storage on a
+> > half-initialized clone, because sk_clone() later orphans that storage.
+> >
+> > > diff --git a/net/core/sock.c b/net/core/sock.c
+> > > index 5ed63d2d8976f..71096e2700317 100644
+> > > --- a/net/core/sock.c
+> > > +++ b/net/core/sock.c
+> > > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const s=
+truct sock *osk)
+> > >
+> > >  #ifdef CONFIG_SECURITY_NETWORK
+> > >     nsk->sk_security =3D sptr;
+> > > -   security_sk_clone(osk, nsk);
+> > >  #endif
+> > >  }
+> >
+> > [Severity: High]
+> > This moves the sk_clone_security hook. Can the same use-after-free stil=
+l
+> > be reached through lsm/sk_alloc_security on the clone path?
+>
+> Please respond to or address the sashiko finding.
 
-When a port stops offloading a bridge, br_switchdev_mdb_replay()
-replays the deletion of the port's MDB entries and stops at the first
-one that fails. The entries after it stay with the driver, and nothing
-deletes them later.
+Sorry for the late reply.
 
-A deletion has nothing to roll back, and the caller ignores the result
-of the deletion replay. Go on with the other deletions after a failure.
+In v2, Kuniyuki suggested dropping the sk_prot_alloc() changes and
+blocking bpf_sk_storage_get() from those hooks in the verifier instead:
+https://lore.kernel.org/netdev/CAAVpQUDdvhwZDaji2e8HgeBzC9Gwp0Gjs0g0nPjhpUk=
+FV0=3D1QQ@mail.gmail.com/
 
-Tested on dsa_loop, given test-only MDB operations whose first deletion
-fails, with three permanent groups on a port and the port then leaving
-the bridge: before, the driver got one deletion for the port and none
-for the host entries of the CPU port; with this, all three for the port
-and both for the CPU port.
+sk_alloc_security and sk_free_security are already in
+untrusted_lsm_hooks in kernel/bpf/bpf_lsm.c, so we can reject
+bpf_sk_storage_get/delete for untrusted LSM hooks in
+bpf_lsm_func_proto().  I can send a separate patch to bpf if needed.
 
-The change, this message and the test were written with an AI coding
-assistant (Claude Opus 5.5), which also ran the test.
-
-Fixes: 7e8c18586daf ("net: bridge: allow the switchdev replay functions to be called for deletion")
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
-Split out of "net: bridge, dsa: pair the MDB additions and deletions" v2,
-as Nikolay asked in its review:
-https://lore.kernel.org/r/f3c31a1f-b250-47a3-94c4-370bbb49277c@blackwall.org
-
-Unlike v2 of that series, the MDB is still not replayed with multicast
-snooping disabled; that part goes back to the series.
----
- net/bridge/br_switchdev.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-index 10f3aea6a1f8..40465d4a800a 100644
---- a/net/bridge/br_switchdev.c
-+++ b/net/bridge/br_switchdev.c
-@@ -767,7 +767,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
- 		err = br_switchdev_mdb_replay_one(nb, dev,
- 						  SWITCHDEV_OBJ_PORT_MDB(obj),
- 						  action, ctx, extack);
--		if (err == -EOPNOTSUPP)
-+		/* A deletion has nothing to roll back: go on with the others */
-+		if (err == -EOPNOTSUPP || !adding)
- 			err = 0;
- 		if (err)
- 			goto out_free_mdb;
-
----
-base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
-change-id: 20261215-mdb-del-replay-75b9f55bd6e1
-
-Best regards,
---  
-Anatoliy Oleinikov <admin@wizle.tech>
-
-
+Thanks,
+Weiming Shi
