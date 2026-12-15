@@ -1,69 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362147;
-	b=acGoMXoW6upjNhJcFfSo4g5nnrYXiNUNe8916Oo/JcTOH8rNfQQytD1svjRBaJzEC+kg
-	 8GmKcoW6GwASLcj0hgrPkCHBe9BoulQ81md45VJZyNVv/fCofpoA83/odZCVd44nNCLKV
-	 +jlur2Iolzs5z1qWYOb4YmNkmlnaIHEUCrtAWm/ASVavhryzF8fgZjRndy5eCXir/XM5S
-	 aFg0fw8vuxOyrq1GfKqJqq8taRd9XoJmJ1jhCgcl3gdw+PMD17zHtNaKSfTtCT/MJ6yax
-	 54xlfu8jPIgdHdYG5H4GXAAayo/I03m/XAbdMDOUbRPE8umSMw6To3sN2k5PO1+xxxw==
+	t=1797362392;
+	b=1I5tH0qInzM/k7pHUg2YnQNPl4Z0/y7lCjEUPOeZ1CDIDh+hQZErx1omcd6tJho7z/kS
+	 Ed9Ct9/49IayZGuGkBZbsSESHNMQVoUf+1lydtEJNweOJ9dDkjCXQ9eWSzT7LeWe0hDd8
+	 pPE8q8PwUfXKzYaGLq7FgND+n27s2nkkZzjpDb3YKdIor1IMdCLn0D1U/Fcu59/j6NSvg
+	 0TtOKUvIUwUi5bbUtTAVdgj6axrz/rBZ+96kGHWRUiHyqo780LaU7ua4MO7ukAAW5jHeY
+	 7f2Oy79MzIJMxNVpvzL9zKvS4yB+haVDyOoZcs9v3NlgtOEdMFDFarojMV7C95F19Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362147;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=6zQpXH5I+9JCx2Bz5XXBLf3l2pVTsH1phdROLrkDet4=;
-	b=aYdO4CShFYt21TRiQjly9w77ceh0xFBZDyy9xXF6p4atHIiB6bjRNjl8GM1ZmI88X6PX
-	 Pifu/LEA07EDu0bFMl61olSF68BWshRmNZ1eJkcepGzchK0Fpj23yEEFyEUCAnXkx2KE5
-	 ywOrhQyw8nhnSzAMqzAhfNQ6C7UwQzcK+ArvH1IJVaoE6eeYHryLG4O232pobUZ8LcUc4
-	 dHE39aJVfB3/8MPNsVI3uESVJHFUG/su7moO25t/75F6VLjyEOqV9C3+p/zF+CBjwU+7T
-	 5fPsZCUmIAOLQtPO0gdU+HU+m90r2werbc/WhvbXnbIUZ2GUYrC8hML0Ej89FfMdmqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362392;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GXX99WXrdn94q/9ie4V8FVffkV8v9pTEjFjed+HDJVI=;
+	b=cNNWe7HcpU+P7R8gbwc0Qp7k/7w03G+xSWmj8jciXhIMQjCVY+HXz7S2IsV13l0Bg+je
+	 1pOuyIdlNPAOiNlXo4ISQ4XkrYHZMty13NUlLChp5VSUs3qofHfWag6BO+LdKwZrgo2wj
+	 l13YWD1ybjG2xE2GjJyJtLU0UUuS0FpClww/4r1f75ehbGt9FQ17ilr4fzGkxQ7trqVKQ
+	 PHmdnDdSGQ1MJ2GL1avhwvFWYidlezNdZTbIGKISORhyOSIPBr8vL1EoTxProCnN2gpY/
+	 bZlcNwyMck08DEKP0Kh8KHix9ETn8FCVW3b0ZiFn5Piv2IO+cl0rnIV4mRZcn2cvTVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sDi1NKKF;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=KWs3lGnQ;
+	arc=none smtp.remote-ip=185.70.43.103
+Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A13E606A31D;
-	Tue, 15 Dec 2026 19:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A13E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 592C7606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 592C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sDi1NKKF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=6zQpXH5I+9JCx2Bz5XXBLf3l2pVTsH1phdROLrkDet4=; b=sDi1NKKFNsOSE4HXSL6Pai1/eg
-	6/mizMjrpV8e0MYgMfBs1zWlrYX/r/JrQl7uOkFpWTZZwej674APVTq3lHEM6IrMJ5oDV4XoH6qwI
-	gvcRiIZllaY3TGHIhuKVKDEsVNtEfJ87e1ceqnwL0AIJTuWxY0jYXe24+GcNnzqXFjxU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdXzp-005LMi-PL; Tue, 15 Dec 2026 20:15:33 +0100
-Date: Tue, 15 Dec 2026 20:15:33 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Tarun Maddipatla <tarun.maddipatlavenkatasaikrishna@amd.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, git@amd.com,
-	vineeth.karumanchi@amd.com
-Subject: Re: [PATCH net-next 3/3] net: macb: Add automatic IEEE 802.3 pause
- frame transmission support for GEM
-Message-ID: <2c83f753-3d0a-4c1d-8821-8ba9eddc4b81@lunn.ch>
-References: <20261215103115.3694808-1-tarun.maddipatlavenkatasaikrishna@amd.com>
- <20261215103115.3694808-4-tarun.maddipatlavenkatasaikrishna@amd.com>
- <a713c73d-bbb9-4d5b-ac6b-211dcd805229@lunn.ch>
- <20261215184047.700c7496@pumpkin>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=KWs3lGnQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797362389; x=1797621589;
+	bh=GXX99WXrdn94q/9ie4V8FVffkV8v9pTEjFjed+HDJVI=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=KWs3lGnQfhLpvGyt5aevVkxkd1INXO3bVLekidc5XIc1v/e6Cw8qcKaWrpaD/E8Ug
+	 nzVgKgmpIezbjJ6/jLEzLiEBGcybAzo8iRruI9i2XPx6mtkddTzJt7zQfkkKP4lU0p
+	 KSw1nGxxFan/o0NsNqhKZkDiweB+mU/lPCxpa3ItB/R2XEN24bSBX5/+QjAr7wvhQP
+	 bxentEfDTd3GGvOazGhtAAlOAA2qfZUCkdKddT0Fgo0+3QnH3DBKSvemEzrh3vEVBK
+	 isx0tJSP3PGLVpB3J1gyzsNOEtcpkdwkEokjc6Rft5fJhXfMDbeMGPLMrR88KQtJZn
+	 FZpF3RANHoD2g==
+Date: Tue, 15 Dec 2026 19:19:37 +0000
+To: "swing.chen" <swing.chen@ugreen.com>
+From: Richard DeFrese <richard.defrese@proton.me>
+Cc: netdev@vger.kernel.org, Hanson Wang <hanson.wang@ugreen.com>, Heiner Kallweit <hkallweit1@gmail.com>, nic_swsd@realtek.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vlad Banea <montrealtango@gmail.com>
+Subject: Re: [PATCH net v2] r8169: order TX completion reads after observing cur_tx
+Message-ID: <20261215191921.3253298-1-richard.defrese@proton.me>
+In-Reply-To: <20261215054141.1102872-1-swing.chen@ugreen.com>
+References: <20261215054141.1102872-1-swing.chen@ugreen.com>
+Feedback-ID: 216883557:user:proton
+X-Pm-Message-ID: 085a492182eab5912f9089c2a29415bba6a6d0c1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,52 +64,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215184047.700c7496@pumpkin>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 06:40:47PM +0000, David Laight wrote:
-> On Tue, 15 Dec 2026 15:50:20 +0100
-> Andrew Lunn <andrew@lunn.ch> wrote:
-> 
-> > On Tue, Dec 15, 2026 at 04:01:15PM +0530, Tarun Maddipatla wrote:
-> > > The driver does not support automatic transmission
-> > > of IEEE 802.3 pause frames for GEM. Some GEM platforms provide
-> > > an rx_water_mark register that triggers automatic generation of
-> > > IEEE 802.3 pause frames when the RX DPRAM fill level crosses
-> > > the thresholds programmed in rx_water_mark register.  
-> > 
-> > In patch #1 you unconditionally enable symmetric pause, yet here you
-> > say not all devices have the ability to generate pause frames?
-> > 
-> > What about acting on received pause frames?
-> 
-> Isn't that sometimes entirely broken because some ethernet switches
-> propagate received pause frames to their other ports.
-> If that happens one system sending pause frames can completely stop
-> transmissions.
-> 
-> But if a switch doesn't propagate them they are pretty pointless.
-> A switch can send them if it is overloaded, or change the discard point
-> when it receives them - but that is all unlikely to make a difference.
-> 
-> Pause frames can be useful on a point-to-point link, but not really
-> otherwise.
+On Tue, Dec 15, 2026 at 01:41:41PM +0800, swing.chen wrote:
+> Use smp_load_acquire() to read cur_tx in rtl_tx(). This pairs with
+> the existing smp_wmb() in rtl8169_start_xmit() and also orders the
+> subsequent reads of the skb and BQL state.
 
-A lot depends on the architecture. If you have multiple output queues
-with different QoS profiles, you at least get the dropping happening
-for the low priority frames, rather then the overloaded system
-dropping frames at random.
+This code change is the "rtl_tx() hunk only" variant from my reply to
+the RFC: the acquire load in rtl_tx() alone, with rtl8169_start_xmit()
+and the BQL accounting unchanged. Only the comment text differs.
 
-Some switches do propagate pause to other ports, but most don't
-because as you say, it can effect other flows.
+On the Orange Pi 5 Plus (RK3588, RTL8125B), Rockchip vendor 6.1
+kernel, with the load and settings described in the commit message:
+0 of 200 reads stalled with it, against 118 of 200 with the
+unmodified driver, interleaved in one boot. These are the runs from
+that reply, already quoted in the commit message; I have not rerun
+v2 itself, since its code is the same. This covers the TX stall
+only; I have never seen the DQL BUG on this board.
 
-There is also a completely different use for pause. It is not
-applicable here, but some multigigabit PHYs run their host side at a
-fixed speed, e.g. 10Gbps. The media side does autoneg and could be
-running at a lower speed. The PHY takes the bit stream from the MAC
-and reconstructs the frames and buffers them, before sending them out
-at media speed. It uses pause frames to slow down the MAC to the media
-speed to try to prevent its own buffers from overflowing.
+As in that reply, an AI coding agent ran the tests and drafted this
+mail at my request; I checked both.
 
-	Andrew
+Tested-by: Richard DeFrese <richard.defrese@proton.me>
+
