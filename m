@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294721;
-	b=EvPERN23f7CBvnYKD2/WhSWZucDXhRVlQ4VIPbpHCQkAA8IIsN9TR0OJfXxrxJZBP1c6
-	 pOCRvrBkMjcW+Zq2rFYSIL7nd0+4hgCPvLuLBZFPF5gbIWU5w1iy7bgZvz2O8433zhFkP
-	 72VllWWs5BunogCSn2N3N9ofud60b6oddynSRhWZMQoG5f8n+jNpZgluKD3QeklvHs4eQ
-	 W2QWGL516y8zF4k1jQ3k3j+WBNwc7yfzvJY7ddsJpbZaOnFRHiq6bNVIiOBwYe8/BaqzJ
-	 9kKrN2kJZf3aTf2DE65K5VcwdE5Gjk5eXqOsis7L6e0zMa4WZ+yktgejeSGQL62coiQ==
+	t=1797294718;
+	b=tE+8LjNGMxDKOqb9hJNP3goDOpns9s4mRgRjsuXpJzxqXzfIWJUrRSuKLNDqK9hKa87Y
+	 +oaCMOHsuVqSDOaslBqBo1s0reO2wVbNs2/CBAQwp6fynzeUajdjOzadFFpRnIzMwm46f
+	 qL6TnPugF++kLKqNX2GZpfS4jz6tOjT8iTgw3ypDVidS6Yoth9YcyROlz0Ph5MZhE85Uf
+	 CX1H1imBT5tNNGEyRUXn3/icRleSAmDueX0L+JPVIomyxbO4jPIM5uiO72Okn76y6L/83
+	 OI8AMy6aCWBfgvaOClXqET3WlCY3Ix06lIfCuitYU4nby735KxsEuZiVYT6Kv0wMIYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294718;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6RPODB/zsFMO5JUIrGEwG4+nmUDCwYYT9erdryJ9F00=;
-	b=E7igqIjaZNykOjgygmkrfAJaSCOluvR0XMZwUvz75uFY5ex94LbbCyR8x6EFg6N0gCSM
-	 em8ZX8pUMXO4AI5EXEF21fucIgSXFrEl9+rtLLqvMoH5ZD2aRq4U9rHQrSHxo45kLx28Z
-	 MzDMqT9oQyEwbbwVzBTjYdtvTyJNKkCHz2I0ZbWT1gUwTSW4X4YzerHqqSulOB5g4gEMz
-	 9VDhw1RLdHwTvViIucoKndSQnG2XO0YF6twYz4b3IS7K13KB/+PIgpEJKH7mF5700nYPQ
-	 lwoUroshkB6ClL89UVSFpv9DLI5mpuDRg1CyCkjv+f8gs14GFQfMrOnl/6/7O5S81Mg==
+	bh=YY/1TCG+bJe3KDUx06GK5K66KCxTEOm5EYKAd4fqClI=;
+	b=VWLjAfU106oK0PTOuIIIi27nfYJGodYQnQO3dmatGOs910lUZXE9NFw2A61Y01PkKW6U
+	 UhSZVxn1iq2U4T7cyop+KkUCe7bgufOWrt7qGzlJAKhT0PMe7SWB0cq9sYckR8q6RddOc
+	 MANecT7yz4PFJIQcDjkguw4avHKB553vctFswy9YfrYIb9IgO8vb0hrRqJBrDW6ZQEXxU
+	 7olmdP/cSJgGh9M26l+1oCDP5erwqZXwssaDWM2uH94p3ufN6CyoTPFdtg70qDVw6tjmW
+	 oyl/OZXSJrV4/+qMbj2IXI9UJjJF+6wUChAhx3YGeI1YJKzaoJCWTQIA9BM0vEoLP3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoJ3pFHN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGYZDgEy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B393C606A339;
-	Tue, 15 Dec 2026 00:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E54A606A31D;
+	Tue, 15 Dec 2026 00:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoJ3pFHN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760311F0156F;
-	Tue, 15 Dec 2026 00:32:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGYZDgEy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424C91F01564;
+	Tue, 15 Dec 2026 00:31:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294721;
-	bh=6RPODB/zsFMO5JUIrGEwG4+nmUDCwYYT9erdryJ9F00=;
+	s=k20260515; t=1797294718;
+	bh=YY/1TCG+bJe3KDUx06GK5K66KCxTEOm5EYKAd4fqClI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AoJ3pFHNuH01owier4QLLoqbbb93/CkvStgjLLRhqf/BGN6OFyJOFR4XA/Xsu6DbU
-	 RgvxwcqgIWUOMgMs+1bom6+CEhNOUPQgZtLJKtS+nsPTdFF4lSbaTBwL13ivyJZM2k
-	 eFbCPjDewoqSyZF0JW2+z2rGayw4HIVQpkDDOLgNgCAkMj2v8tnnqMImlg7j4S+AAf
-	 N0kOmJ1YCMZIZQyxwJO/1GkTAWBgLW2QB8+SyvpPu87Xh8h3PMkGgGLsLEKSB4bYZg
-	 SYpedZqmbR75/PJsrS5UDpKBXjkCAvH0kQ6oQ9flMezQau+3Hezb8StDnNZ1dJmNMj
-	 2fAg3DaTJwkQA==
-Subject: Re: [PATCH net-next v2 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
+	b=UGYZDgEyiW1hf/0pA3QJqAKBDM704fIjVIJr2r3LY+o5O3JtUlR8VO0vtST9yhtCL
+	 8xMkR5LdJnJ8IFPKvF+LIGqGgMd6qSQJYXuMKB1MYG5HAO5IVrS2du1pkEtf8GnQSy
+	 sSKRHqBCu8CXnMuWjucmKe0oyJTBwDiKKVp9h3U0g+RjGtiKrcO7Q646b35ROlwLOP
+	 kPbAdP3g1saKoglQofenqfWoudqJwKV8ST3Qv1dpT0uR7OYjm7FvEF9Pl3GmOJt2TU
+	 G0DlYiTO5KERAjHBv5+g9Sk0f5Q+U3ryLLuSwVjtBsP1U37EzLxJimJQvAqRpcPXYr
+	 x403lhzg5mIxA==
+Subject:
+ Re: [PATCH net-next v2 1/5] dt-bindings: reset: add HPE GXP reset controller
 From: netdev-bot+sashiko@kernel.org
 To: michal.gorlas@9elements.com
 Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
@@ -51,11 +51,11 @@ Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
  marcello.bauer@9elements.com, linux@armlinux.org.uk,
  tan.siewert@9elements.com, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Date: Tue, 15 Dec 2026 00:31:59 +0000
-Message-ID: <179729471997.3136.2198034614285024440@kernel.org>
-In-Reply-To: <20261210-umac-v2-3-a046cb62323c@9elements.com>
-References: <20261210-umac-v2-3-a046cb62323c@9elements.com>
-X-sashiko-severity: Medium
+Date: Tue, 15 Dec 2026 00:31:56 +0000
+Message-ID: <179729471678.3136.14065000410743646590@kernel.org>
+In-Reply-To: <20261210-umac-v2-1-a046cb62323c@9elements.com>
+References: <20261210-umac-v2-1-a046cb62323c@9elements.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,134 +68,132 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The binding sets up a dependency between the two UMACs but
-  never documents it, and the schema cannot describe every board that…
+- [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
+  reset.yaml describes one 32-bit register as a standalone device.
+- [Low] Claim: the binding file
+  Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml is never…
+- [Low] Claim: no driver or DT consumer uses 'hpe,gxp-reset', and the
+  `#reset-cells` specifier is an undocumented raw bit number with no…
 
 --
 
-dt-bindings: net: add HPE GXP UMAC Ethernet controller
+dt-bindings: reset: add HPE GXP reset controller
 
-This adds a YAML binding for the HPE GXP UMAC Ethernet controller and its
-MDIO bus, which is the BMC NIC in HPE ProLiant Gen10 and Gen11 servers. One
-UMAC uses an external SGMII PHY through an internal SGMII PCS. The other
-UMAC uses NC-SI.
+This adds a devicetree binding for the HPE GXP SoC reset controller. The
+controller is a single register with one reset line per bit. A line is
+asserted while its bit is set.
 
-> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
 > new file mode 100644
-> index 0000000000000..9cde099faaea9
+> index 0000000000000..715e26f8fe41a
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
-> @@ -0,0 +1,156 @@
+> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> @@ -0,0 +1,40 @@
 
 [ ... ]
 
-> +allOf:
-> +  - $ref: ethernet-controller.yaml#
-> +  - if:
-> +      required:
-> +        - use-ncsi
-> +    then:
-> +      properties:
-> +        phy-mode: false
-> +        phy-handle: false
-> +        pcs-handle: false
-> +    else:
-> +      required:
-> +        - phy-mode
-> +        - phy-handle
-> +        - pcs-handle
+> +maintainers:
+> +  - Michal Gorlas <michal.gorlas@9elements.com>
 
-[ ... ]
+[Severity: Low]
+This patch doesn't add the new file to MAINTAINERS. On its own,
+get_maintainer.pl would send changes to this binding only to the generic
+reset framework entry.
 
-> +  resets:
+A later patch in the series fixes this. "MAINTAINERS: Add HPE GXP UMAC
+entry" adds the file to a new HPE GXP UMAC DRIVER section, with Michal
+Gorlas as M:.
+
+Is it intended to list the file under the UMAC driver entry instead of the
+existing ARM/HPE GXP ARCHITECTURE entry?
+
+> +
+> +description: |
+> +  Reset controller of the HPE GXP SoC. The register holds one reset
+> +  line per bit. A line is asserted while the bit is set.
+> +
+> +properties:
+> +  compatible:
+> +    const: hpe,gxp-reset
+> +
+> +  reg:
 > +    maxItems: 1
-> +    description:
-> +      Reset line of the UMAC block. The line also includes UMAC's MDIO controller.
+> +
+> +  '#reset-cells':
+> +    const: 1
+> +    description: Bit number of the reset line.
 
-[Severity: Medium]
-Can this schema describe every board that the PCS layout in the example
-implies?
+[Severity: Low]
+This might not be a real problem, but the specifier is only documented as a
+raw bit number with no range. Could the description list the valid bits,
+or the ones that are actually wired to reset lines?
 
-In the example, the PHY-attached UMAC points at a PCS on the NC-SI UMAC's
-MDIO bus:
+Out-of-range values are already rejected at runtime. reset_simple_probe()
+in drivers/reset/reset-simple.c sets:
 
-    ethernet@c0004000 {
-        resets = <&gxp_rst 2>;
-        pcs-handle = <&int_pcs0>;
-        ...
-    ethernet@c0005000 {
-        resets = <&gxp_rst 7>;
-        use-ncsi;
-        mdio {
-            int_pcs0: ethernet-pcs@0 {
+    data->rcdev.nr_resets = resource_size(res) * BITS_PER_BYTE;
 
-The then branch sets pcs-handle: false, so the second UMAC never uses that
-PCS itself. It hosts the PCS MDIO bus for the first UMAC.
+That gives 32 for a 4 byte reg. fwnode_reset_simple_xlate() in
+drivers/reset/core.c then checks:
 
-The if/else only allows two shapes. A UMAC either has use-ncsi, or it has
-phy-mode, phy-handle and pcs-handle. How would a board without NC-SI wiring
-describe the second UMAC?
+    if (reset_spec->args[0] >= rcdev->nr_resets)
+        return -EINVAL;
 
-The use-ncsi description says the property must not be set in that case.
-So the node would have to be disabled, or it would need placeholder
-phy-handle and pcs-handle values.
+The compatible also gets a consumer later in the series:
 
-If the node is disabled, its MDIO bus is never registered. Then
-umac_setup_phy() in the driver added later in this series ("net: ethernet:
-add HPE GXP UMAC driver") would defer forever on the first UMAC:
+- "reset: simple: add HPE GXP support" adds it to reset_simple_dt_ids.
+- The UMAC driver gets the reset through
+  devm_reset_control_get_exclusive_deasserted().
+- The UMAC binding example uses resets = <&gxp_rst 2>.
 
-	umac->pcs_phy = of_mdio_find_device(pcs_np);
-	of_node_put(pcs_np);
-	if (!umac->pcs_phy)
-		return -EPROBE_DEFER;
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - '#reset-cells'
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    reset-controller@c00000c0 {
+> +        compatible = "hpe,gxp-reset";
+> +        reg = <0xc00000c0 0x4>;
 
-Could the binding allow a UMAC that only hosts the MDIO bus, or describe
-the PCS in some other way?
+[Severity: Low]
+Which hardware block does this register belong to? The binding describes
+one 32-bit word as a standalone device (reg: maxItems: 1). Neither the
+description nor the commit message names the block it sits in.
 
-On resets, the description says the reset line also covers the MDIO
-controller. If so, the first UMAC's PCS access depends on gxp_rst 7. With
-maxItems: 1, the first UMAC has no way to reference that line.
+In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 of the AHB window sits
+between small, tightly packed blocks:
 
-The driver asserts that line for 10-20ms in umac_drop_tx(). It is called
-from the NC-SI UMAC's open-failure, stop and TX-timeout paths:
+    st: timer@80 { compatible = "hpe,gxp-timer"; reg = <0x80 0x16>; ... }
+    uarta: serial@e0 { ... reg = <0xe0 0x8>; ... }
 
-	mutex_lock(&umac->reset_lock);
-	ret = reset_control_assert(umac->rst);
-	if (!ret) {
-		usleep_range(10000, 20000);
-		ret = reset_control_deassert(umac->rst);
-	}
-	mutex_unlock(&umac->reset_lock);
+There is already an hpe,gxp-sysreg syscon in
+Documentation/devicetree/bindings/mfd/syscon.yaml.
+dwcmshc_hpe_gsc_init() in drivers/mmc/host/sdhci-of-dwcmshc.c reaches a
+control register inside it by phandle plus offset.
 
-So "ip link set <ncsi-if> down" would reset the MDIO controller that the
-other netdev uses to reach its PCS. Should the binding document this reset
-coupling? It also doesn't say whether this reset clears the PCS registers.
+No in-tree DTS instantiates hpe,gxp-sysreg, so its address range couldn't
+be checked. If this word falls inside that area, two bindings would
+describe the same register with different owners. A one-register node
+also can't be extended later to cover neighbouring registers without a
+new compatible or a change that breaks existing DTBs.
 
-The ethernet-pcs pattern is also accepted under either UMAC's mdio node, so
-a DT that puts the PCS under the wrong bus still passes validation. Which
-bus actually reaches the PCS blocks? And how do PCS addresses 0 and 1 map
-to the UMAC instances? Nothing in the example references ethernet-pcs@1.
+Should this be a child of the hpe,gxp-sysreg syscon, or take a syscon
+phandle, rather than being its own node? If it really is a separate
+block, could the description say so?
 
-The commit message only says:
-
-    The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
-    accessed through a Clause 22 register on a UMAC MDIO bus.
-
-Could it say that this bus belongs to the other controller, and that the
-two controllers' resets are coupled?
-
-The binding file is not changed by any later patch in the series.
+> +        #reset-cells = <1>;
+> +    };
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-umac-v2-0-a046cb62323c%409elements.com
