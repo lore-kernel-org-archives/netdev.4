@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797358335;
-	b=tGE/N4S9UaHpt290fgnwApwIEq1SiRJ0nq80XN52j7fxs8+xYz9mqjpUdQjvdC/GVmzd
-	 yGPVRz3RyADynHmlbSEjBJsU3AEAAolV9VEZlu+0IoCE0dabDqSHixCYQeb12BKPuryIm
-	 FPxPgYcsnd0kUqxqALpK8wsjL1ZZx/dGADyqtaEezqV2SKuy/+FRCK5GPYfg+C7FJxFzF
-	 KGHUxlo/qsNr8370uKwmwDlpPTWA8uZHE8FLBPdOQJIGbCYQZeCVoj4XIJkVnp9pMbSnu
-	 hjg90sM01EdA2oE4FDC0GPrAzM1W38nhTjaJCL0k+sVuhNBGPKgzhtfVIqGXbFVfDsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358335;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Gvyce8BNIIk/qTen279LHNsmh99VZ5UClVvdnWAqeUI=;
-	b=WhnhdQh/IQd0+3Pz3h4lqW6EdBCXGDWG85vLs+p6DHfaiI7eHYe5z2TQ/OtwFLnqAKIi
-	 57fEVXvq+5IV2tyNa4ynRdxo34hmpK4otpF4nTqOUI5y/kcL3kYOY4vaYB9HJWdqllMaR
-	 YQAaggOSEGc5oTc87y+2J0zzAttH5HtFd1fJhS/Wx6Rx+26colCmSVIhjox5rEhjpW0RD
-	 vbyy3LnAG4zUnoYrl5D2FXVLri+bU20PqyhDOMO0GcN3OmJ+81EAmhbLw2H7g+eNESAbk
-	 saZDZTNBzpErgAWEZqimN7gtEL4HooDPbCZ/LG6GolMS+w4M7XBA8QKO+weabPEhmYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b="a001/8Vx";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0EE606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E0EE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797358392;
+	b=NLI+fSr9ZkIlxwa9CyVK6cNRXrsJlpdSdBLxY3PcRYn0IiXVNtzZS0t73FnyLglO4PVj
+	 p24F7GDYGBqOke4zaJrP/fxAFbM4Z/yHOjxsgjl4VkwXhVsAfNA33NNX0wvJvbulFIz1m
+	 RfEEoPKqT8w7iatMGiu0tjPvzkYgQu0h1O2N+V738DBYSvmc/6o1sSmIbBFlQlYriKc8Z
+	 GYeu1EdDAmQWi4AFo+ESCtH2r+RPtCIRyGdLz+Ocq+ABBn3drtQTPf+JpwD5bAzbsWSLC
+	 j3S3MsNqUe8rZOl9gJ8F1lBTu7mp2gQloYPePPaahmHvNmNOhJ4EalXIJdnHKQ6TTCg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358392;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzHm7vIxAMs4=;
+	b=zic34sUW1fgTCr48w6I7xCOA2hm5sNB+XsABDWFDBYkyJ7VON8AqggYE7U4naXOruBxY
+	 Wtp4R6ZyxSumv1Eez3oTP1woaDhOOoKXysf0kO2jqEOJeX4gjbRRHkteLzN6vzbKnXWtD
+	 teaxKRMyEz/VREkNYqZI6pKjlViH1gd2dGoTc0E1kXfVhYsaJ7v8jyUygFEcF/LLRWD1o
+	 2JWjvgNWVRaZ1BCoRBznX2xn4YmDB3PXhmvqPrjvIH2QMUnQy/qWD5vq/cMRTSR+SuR2T
+	 bw9Pd/yIVeDHhnWMqu6PdlIzCJjdNWUNfOd3nlKnrrRN2KRQiToXFy1arU24qVrl9iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D240F606A31D;
+	Tue, 15 Dec 2026 18:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D240F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=a001/8Vx
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f03983bc4cso382169e0c.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:12:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797358333; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LJZV4kwyDjPL8ZEjMDnvcBgJB7EVy1IzaTIddP+IK19mWfUsnAGy80NBa4qvMAWL+6
-         e0kGxYNcJpYBRHm/oubrumTxEE4c45x58lHb0ZL9Q30tGZmVMi0VmFAx/6kLm6fChSlQ
-         fvz0iPcssbo1z8q7k9ViMiyAaCjT4qQv0Ke82lRKMQZCyLV27XXwm4V/tRUq1ZoSFPnp
-         FmOcKyRo1f7Zwe9s6IVBEYNaTtgYBASi8V5h8ozKO6sB9o8lQCoZNRDuE5xjCH2FDk32
-         Cc+ylsM6/8af3U1JDbPravjKKqgwBzgq9kAfMrkgdKRWmmpuVKr5eAQExmizkXmv7nNz
-         69eg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gvyce8BNIIk/qTen279LHNsmh99VZ5UClVvdnWAqeUI=;
-        fh=w8A7i+fLV6zlTBSb7OFSqDfXg6XiwgyX2B2GEC+R39o=;
-        b=rerGqUKs/EG3mH/0xjt7JZzgN82YVIu45g4Squgkuw+gSn8IDy4u9z7vG9DiM2xpzg
-         l7mhcaATZ1RWSIY3+kDZeZO8tQ3Hrp+OYsi9jbLgmWKZNibIdrVvgYzHVAYPyJO582FY
-         eYdoXXmUBG9xUYjOQP++x8KTq2B5of5OREflj/Vnp+aoKKNKgPQrMwYiBGc8gTRRHAbE
-         qEbxFF+EehGBxX3qhh2jQ3CYXOPcB/BA/LLn+N3oXkEU7h9tLktWrROOGE4ZUCYFBoQA
-         ZMLnnpLA7dEWPxmyEIsDYgrzT61BKuK8OgHBKcZ6eHDt0DvoByGNnw43jvbVtjmtg7CH
-         KmRw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797358333; x=1797963133; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gvyce8BNIIk/qTen279LHNsmh99VZ5UClVvdnWAqeUI=;
-        b=a001/8Vx0JhCz6O/xxhM4DJVDeUq8tLCq8wF6KCE1kucqmhh/66gRwdJXwYlmSj5Ul
-         tgLtvbT0P7K40O8wGgrp3SAMdfBHDWwmBsz29svlWQ3bKLHGI7dnU5wczrMyk6np3vfN
-         45ZUCXl3Q8It+OESkSzbWlVXaEJfUJ+D4lE2aZblZYtHUtJg4Zch3LbKajM2/hDwhzx9
-         vm3d1lyUhCdhWOHNv/8thc4HbGGaZ61TDIcMpqXH2kwmlixV48fJQlEH6Ft0pQtUG9ft
-         oPm1o9N2rdZMTdfJSyXtO7isl5g1+M3GN9Zm9tTiGdAkAI734XK3AzXnE8hORYDzhje2
-         zsjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358333; x=1797963133;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gvyce8BNIIk/qTen279LHNsmh99VZ5UClVvdnWAqeUI=;
-        b=st2MaZcdfUubV01wkjakl6vrwAPqwehjLHhTZH+7cWX+i1aRXsFOkZgRtmfcjTYw/P
-         iHdQEHLeKab2CmHyC8OIDdcCV+aGGZiwJwgefLhvulB/zi780GmO8pD2GiftieouQjCU
-         mxEJyoYQVpxFQQk3UPdL0NeZypMdyn+ROobGev6ngbSW6dq7QdbzzytN0Z4sRiJyBcq7
-         XNSJhteRAjecp1fmvrO+eN8h733vgu+llA08JyzR5nES9Y2djT3YWZUGW5VpdBUkgxX6
-         RxjGs98ECnCgdERZuTiyInYI0kaQXdmHlj8+7trKmVsWwrPTmtGkT6yFUJ3Up7JA9lbE
-         TDQw==
-X-Forwarded-Encrypted: i=1; AL+hErFp+zqJVn2GWh+eWIPEZVkIuJ6bSTLfZY+rrZNW04LIqLZAcYlBBOnHJwnItpTQqYGRkiow6yE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzNmEb0sS/CQYuKLPKFBzbhdVzI6qzqlU9gaRKnpHeJHeQwbYa
-	CJKwhQz6bxXZUe45aSaAh51yRF9i5YstTr1oMz/g1PQ+HvHrz0FbOj/RFTQrKR9gW9BwV7bJHYV
-	06rcExwutz1SKBt4QA/QcRbvtXvW9snUeFvsoX5oI0Q==
-X-Gm-Gg: AZFdTZeQBP8Md2Ts1+2268YGhigkUBqeODITtfAfvFwGE06INabsFPvzKpPk3KQnF1a
-	bWkBVwlSHUaEs1fi0i3t3rNAsVP9UdS3+K37AVIoagGgCzctyitFBZl9y4QEObMm+2GsDF++oo4
-	Ja7vwwwEWhGNmPvfq1346DdqpAEH+BIwx8IYnQ3xORibOiPgjZZEjSBJNHakD4jrvWpf1fFRFhh
-	vIxqEqVKwGmL0nAd4yOC4+7gC0/Px/HLEWcNMscum+qSeGUL6AQEfB22ii5CwCSkaygPzzR5Mwv
-	wJxjv0C3NZm9Z5Yzk1WSNMi3XBRnXaacCxof3No5MB1NeQfHaVsZcVpXcLyB+nOscM0VBjhB0mn
-	D3U/PDEIqwcTMOAA20Xm2W2LG5tJ75JadjBlRF2sRRQPHNX2+IueAv0mO8cp+I8icIex4qt8+bs
-	lNoKJKmSqTf4Ortzkn8jvSMFBCaFPAJMYKZyuA8GCuoephFkOybL7W/ZZrz+GuNYUcwVtnu+HgM
-	oyGxkTFkwLaJ8wPxOxDfU+S+plT2Wn1DmsoZTjNgwlPaCSagrFBLl/wp55V7J+senQ=
-X-Received: by 2002:a05:6122:338c:b0:5f0:4b0b:d822 with SMTP id
- 71dfb90a1353d-5f1ab57323bmr396992e0c.4.1797358333016; Tue, 15 Dec 2026
- 10:12:13 -0800 (PST)
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzH
+	m7vIxAMs4=; b=Z0NO6fpeRZHYLKbJqWRgnR5nq5Y2x5BH5rv4fRImZTXxU2f4nN
+	qJBLDoxnsgxb+cCipArcNzclztL5/I8re58OP7UKMBZC3a1MFPTPMccaIJVKStX9
+	jBDnXZqfXkJM5NEUYxHvkph8dUSvRV0bsVzWj9USB8jjzdaMRuN//TIGU=
+Received: from jbt.. (unknown [59.66.223.33])
+	by web2 (Coremail) with SMTP id yQQGZQDXAGUYgyFrjnu0AQ--.44898S2;
+	Wed, 16 Dec 2026 02:12:50 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>,
+	netdev@vger.kernel.org,
+	Moritz Fischer <mdf@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/2] net: nixge: fix ring release UAF and TX buffer leak
+Date: Wed, 16 Dec 2026 02:12:38 +0800
+Message-ID: <20261215181238.3502693-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,73 +66,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210091312.2494124-1-tariqt@nvidia.com> <179730360765.3819725.17417643639662401715.git-patchwork-notify@kernel.org>
-In-Reply-To: <179730360765.3819725.17417643639662401715.git-patchwork-notify@kernel.org>
-From: Rishikesh Jethwani <rjethwani@everpuredata.com>
-Date: Tue, 15 Dec 2026 10:12:02 -0800
-X-Gm-Features: Aa3M54p8G0SxsrddO_SB44oOv64kE-EKdUYA-24NI82UlGcItens3FAreFOIScY
-Message-ID: <CAKaoeS3Wze-U7p-6GOS_0Q7_ZMYvXbbg3Xk=NiY5D=o09xRk=g@mail.gmail.com>
-Subject: Re: [PATCH net V2] net/mlx5e: Drain old TX SQs before activating new channels
-To: patchwork-bot+netdevbpf@kernel.org
-Cc: Tariq Toukan <tariqt@nvidia.com>, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, netdev@vger.kernel.org, 
-	pabeni@redhat.com, willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com, 
-	dtatulea@nvidia.com, gal@nvidia.com, jacob.e.keller@intel.com, 
-	leon@kernel.org, linux-rdma@vger.kernel.org, lirongqing@baidu.com, 
-	mbloch@nvidia.com, richardcochran@gmail.com, saeedm@nvidia.com, 
-	horms@kernel.org, vadim.fedorenko@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQDXAGUYgyFrjnu0AQ--.44898S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYX7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
+	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
+	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwAC
+	jI8F5VA0II8E6IAqYI8I648v4I1lc2xSY4AK67AK6ryl42xK82IYc2Ij64vIr41l4c8EcI
+	0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
+	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
+	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
+	6r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
+	CI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUrpnPUUUUU
+	=
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgECDGshAaW7CwAAsT
 
-On Mon, Dec 14, 2026 at 7:00=E2=80=AFPM <patchwork-bot+netdevbpf@kernel.org=
-> wrote:
->
-> Hello:
->
-> This patch was applied to netdev/net-next.git (main)
-> by Willem de Bruijn <willemb@google.com>:
->
-> On Thu, 10 Dec 2026 11:13:12 +0200 you wrote:
-> > On devices with tis_tir_td_order, the old channels are closed only
-> > after the new ones are activated. A flow's WQEs still pending on an old
-> > SQ can then execute after its newer ones on a new SQ, reordering its
-> > packets and corrupting kTLS TX records.
-> >
-> > Drain the old TX SQs before activating the new channels. On timeout,
-> > close the old channels first, as before the deferred closure.
-> >
-> > [...]
->
-> Here is the summary with links:
->   - [net,V2] net/mlx5e: Drain old TX SQs before activating new channels
->     https://git.kernel.org/netdev/net-next/c/26db42b8baeb
->
-> You are awesome, thank you!
-> --
-> Deet-doot-dot, I am a bot.
-> https://korg.docs.kernel.org/patchwork/pwbot.html
->
->
+Sorry for the noise, please ignore and drop this series.
 
-Hi Tariq,
+As the Sashiko review [1] pointed out, nixge_stop() does not wait for
+the AXI DMA engine to halt or reset before releasing buffers, so freeing
+in-flight TX skbs there is unsafe without fixing nixge_stop() first.
+Fixing the teardown and error paths properly involves several coupled
+issues in this driver and is not straightforward to do safely without
+NI XGE hardware for testing, so I am withdrawing this series.
 
-Thanks for V2, and for covering the PTP SQs.
+[1] https://sashiko.dev/#/patchset/20261214174123.3822696-1-jbt24%40mails.tsinghua.edu.cn
 
-It seems only this patch was applied, but TLS 1.3 TX rekey also needs
-the remaining patches from the V1 RFC [1]:
+pw-bot: rejected
 
-  1/7 net/mlx5e: kTLS, Hold a dropped skb until its posted WQEs complete
-  2/7 net/mlx5e: kTLS, Resync TX fully after its WQEs were lost
-  3/7 net/mlx5e: kTLS, Post TX context params only for skbs that use them
-  5/7 net: tls: keep the TX queue of a device-offloaded socket stable
-  6/7 net/mlx5e: kTLS, Keep the TX queue of an offloaded socket stable
-  7/7 net/mlx5e: kTLS, Keep a TX connection on one SQ at a time
-
-Do you plan to send V2 of these? For 7/7, the selection-time ownership
-fix from my reply to it is still needed.
-
-Thanks,
-Rishikesh
-
-[1] https://lore.kernel.org/netdev/20261109114734.2087878-1-tariqt@nvidia.c=
-om/
