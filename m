@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.67
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.26
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797353791;
-	b=JaTwnBbCNQra/dzrpOVz0SewqWp6+30R55uIX8ASgbUEFiMr+lK9g5VNHwGKXN+VzJrr
-	 yo0qYHIoKQBASqe1gDdBHFleBS4Mow1iYGnL7Tzwazh1LrATo3TzI5HRUNYK+WiMgdcI9
-	 P2yTVFL5x4UTn7sLD4QxVeOWZ2oSaljz5CalH1EO3bfzjXLZEZx5RgzUzGrX8B+B2+YvK
-	 5E3qXEppgbAGqQLRJZ4m/upeEzUNvFZBLzJaEqYMfyqcygKB7PDevsIdEGtb0OipP0TyC
-	 Zr7tX4JAt5WO4w2md3Pk6Hf5FBnuriM+Zhfash4ElR9qdYuHHD71xKHW+AJgCf4+GRQ==
+	t=1797353795;
+	b=dsTrNNRNJQuReibLiuRBEaoBI7qfJOSjcHv8oX4nCdb6LRfffq8nbxLKd9slNEhdr5t4
+	 4qSGMQDllAj8stE8EFtChFaCGtQu5TOTb0Lg2Q3XFyBTDRBq9GkgirC6V2geVnZvtL4+y
+	 zsbMIleVOLLYksRbyfOVmqdDaVhEtpx2Z59IjEy0u5NyDF4x8ALbkpVWkPudNoHAEEg0Y
+	 mmWIQEsfb2wftt87pLrzVRGo8ReyKDTDj54rEFDwV4kLRAXIxFo8OTj3X0VMFJniokRRA
+	 52/sun6Yjtev1feAAvIwGB7RCZGHtAcGPtTXgRGXD9m4nd+6oJkW3J56T12L2kQTheg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353795;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PRdQWswR0X8WXLGY8qP7e9sx/DFXqV2P8DKpBLPe7MM=;
-	b=zMvMRbOU5etMfDWEHo8z/lU/u8pi8/EsOn8qiuJsu4y8l8N0JpyAeQO8E8jMySgF4XsU
-	 1Peq18bBUCg02/lv7WBA5IEiTImDca0Bznh3Flq/PUrFOhC2HrOdDbKu3tp0TSNOLwiA5
-	 LNuqR+J9VZcvuGoMiYdUmdWsG4qHukoYgy/mukaPIDHqwPBGky5lLREYTw8a4IC0Z4j4i
-	 mk2Uonng2JuORWcdsY+IJrywW8bjttLgJjOZQ7zd3FDrMqe7mXpAyNwWPOCRX8O4KSPRM
-	 jBwG7ZsHNxMfB6y4b2y85qdK90Qejl+9lIWrPVrnMWther4+y1ayYVwengLlvsxXpCA==
+	bh=YW50vzPlPb0lJS9YaxBipQ5fVqZ3BqtbX8XC4riWxK8=;
+	b=UPcsUIR63VvhhcpKNlbnOZSs7d3lzVJmCpqxgqy9YAx1rLJXvALD6wRV5zG/auuX9vVS
+	 M184N8C/DWJ2PrvkJi4VuZAMFCRsP22lqXVSdjvwj1Acs6b7QECUVv5xKm0gdwzzsrYHn
+	 s7DvjdRPOjxB0ePJs5Z1b291kG06X1DWUX7C/xl62752YdKCWQjeoQ5wJHkKh54mkuHqz
+	 YsCGYhEQPXoBkWcgyo2m4nFHlAfI4w5TFYLC8cwCxa9zqQ6WDg2iGKvuTrTpTp/YZKcAj
+	 fkVFCaS6NoCwf+QZDpghOPJv0RhZmk/UfkDX3YLOuF0nbudRoJ33lFNpkYIdEws7g2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=clTc4lb6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.67
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013067.outbound.protection.outlook.com [40.93.196.67])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ByaFHWls;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.26
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010026.outbound.protection.outlook.com [52.101.56.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B284E606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B284E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B12606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:56:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B12606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=clTc4lb6
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ByaFHWls
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N5cnV+5bCgYhcgUlMmQdLp4+5CGToKi9dCAgcaPCF/hpmnvULuenQfLRJE6DFwi3RvC1S+uUEsxxEmIVxUgiY7/aJFfoY6dF3OT+8QAXQzp7uLH2mIhjs2XcyqIitr2NLrd2teIHM91b4a3dgrgaY2Ssj7PJj170AiftyFbxDeDL+mE9Mv3tzg7LwATdJ+VJYC0SGELeFqVha2v68gQCqWV7GAC0dEefncnNmBYdNOiQqsADp4OHI8/fUUgO6Si/ky/as8cjOPCRnKFt9eMbwD4rUOOrz5dIQI4DdC1htr9fPkGaT01xuv1Ao1klGqRtLS3V5KvTPQY1LTUsI9Hliw==
+ b=fACehJpMSTVnBVxzmBqTIkGCSdRs818ULJHAMC+zRn6A57Ic66VvRsTTaAIHCnuWznWAAZYHQB702lc9IcBgbzUVLcoCftfjZyDCBHb/R5fU4MTg3kV0t6u/zeSfTofRrLDY5zAlhIsd6HPRk8cLI+i8aokCKuHWy8GoIOMbzeKErqQB/bKj3e+yKC9JNfoFTc1s/IGJQUDTVvH1S5aErRPzKvHIbhNUAXKDTMeUf6hK2jm2ksLUf9RX7YSsiDcXcrjRTw7Gbg8dB5XHrPr5HqdXQ2J8Q28JjzNjuUom57KU7sEmZ6D2ia8pRI12vbOtvftvvJlDg+E0a5/0YllRhw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PRdQWswR0X8WXLGY8qP7e9sx/DFXqV2P8DKpBLPe7MM=;
- b=N3OsVIN/2VWdxKfOKaFH4Dg1uFwXnYalw+w0EVVd2kMFMQk6V/KvV8+HkFvBZbXGPJgZwuaMDTYHRGwwNTYbfRwNGRdMMI/x5DhVtqBRpT3R7MRVB3fqD67cur02iKwf6D8r26ZLYrBe4204a6FVbja3JXi6qCeNGywx6Lqhk1rh/6lsbiqTt08AzbSgl+5Cz05ano6hsMSS9kMKHgXxPQ4c7rNvMbmMCBvuj9/l1zYovPFzsPSqhrXueOHjmjvMuXJG0S/yCBAxvOHALbcR9UpjdoniVJOHDwAeDuFi+HRPi/I/NsDOdVGMhz2WPvqBddvnURMz6Ghwtu4mv+kWNg==
+ bh=YW50vzPlPb0lJS9YaxBipQ5fVqZ3BqtbX8XC4riWxK8=;
+ b=nX68WsId9YfciBNiPWn2SILLpCkLpMwocOoxYsyPC+TAN03bBprn5otfjnZteb9dghVJbVuKTGVJ+0jWl6MwXgdN6S6HF4uUVqHn0xmmfd0FlgBr0x8+0eCL5bFLuicdvgPrh3Uu/N3PSs2sfzylQnFo5k7f46GQDt0rcXg6JWt6k3nQEkM636DYAH6Cjy2Gy/WGPusljAqJclQ3Ol33LZ+T2Sz3/i4BCoRhJ7vEqkv2mF1bs078TFaMPJPMDTZiKigbqTXAVIqVTjrrCoJzlJL48XxKtwFOMBrf4lWpDYMK+JkGYW5GKamEc1VeAdFRBEo8ai6z2kZX4vsMEADPAw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PRdQWswR0X8WXLGY8qP7e9sx/DFXqV2P8DKpBLPe7MM=;
- b=clTc4lb6HXN9xWn9+EsSqeSOmrszs46gV9woKBP96+3CpnidTluPJxL/nNaiYytDzfmG4Gtb75uVzRZoG2wIwaZ012Buz0t5uLYx/zAA61bFS4pFLCSkYj4viFHHu6bf0UPWARb0TJzhU6gRJViJ1HOxIoduF0sjd4RsWDuz05dp+TzErZZS7oW3KiQzPD6YLPnhTsJ0ZpMX9Fx9o9zEw9W/tqHrqRkhFB+4Y0FhuGmEk3AbUEGagIDZ3VJPh+OBw9AgtkDRz0J9/dkis9GkoB/NPqdPF8yE/8wry5dwy+rh72FrkaCgljHuT/BxkKM1qsd6feDQhwyFsedy/hk5gg==
-Received: from PH8PR07CA0033.namprd07.prod.outlook.com (2603:10b6:510:2cf::20)
- by SN7PR12MB6714.namprd12.prod.outlook.com (2603:10b6:806:272::18) with
+ bh=YW50vzPlPb0lJS9YaxBipQ5fVqZ3BqtbX8XC4riWxK8=;
+ b=ByaFHWls1u7j0zpOiDE26Y7YV+ZndbP58yc8PcOny/GmP7yB33TAFs/Tv0MA/3b/3x01arZ2cRVSkvptzMOVtMyvbob0kyOSZ45d44gj1skJQciUkCzPeF4qhxTqDlNbhxP/czv3KPnPACeP9FdPd1okW4Pm3lWN8+g9AlgoUlzMewyA0oNO1a3c1fCdzswAQiR4hIeGjxnYXdGGDi8DyU5lqfiw6btL3ZbrS2A8EQmJ8/VkkQi9cmce6b9+p69Zme0cLwK1F92xnrUhPstSRqQTZKhW+pdfj5QGwFAHcZxzXUXKZDPXMUU02K5jWoO2vdAxubgAbj7Gx9vLUsiiyQ==
+Received: from PH8PR07CA0032.namprd07.prod.outlook.com (2603:10b6:510:2cf::6)
+ by LY0PR12MB025421.namprd12.prod.outlook.com (2603:10b6:404:205::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 16:56:23 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 16:56:31 +0000
 Received: from BY1PEPF0002695A.namprd05.prod.outlook.com
- (2603:10b6:510:2cf:cafe::69) by PH8PR07CA0033.outlook.office365.com
- (2603:10b6:510:2cf::20) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:510:2cf:cafe::16) by PH8PR07CA0032.outlook.office365.com
+ (2603:10b6:510:2cf::6) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 16:56:23 +0000
+ 15 Dec 2026 16:56:31 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -83,15 +83,15 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
 Received: from mail.nvidia.com (216.228.117.160) by
  BY1PEPF0002695A.mail.protection.outlook.com (10.167.244.171) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 16:56:23 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 16:56:31 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 08:55:55 -0800
+ 2026 08:56:04 -0800
 Received: from tholeiti.mtl.com (10.126.230.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 08:55:51 -0800
+ 2026 08:56:00 -0800
 From: Petr Machata <petrm@nvidia.com>
 To: <netdev@vger.kernel.org>
 CC: Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
@@ -100,9 +100,9 @@ CC: Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
 	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
 	<andrew+netdev@lunn.ch>, Richard Cochran <richardcochran@gmail.com>,
 	<mlxsw@nvidia.com>
-Subject: [PATCH net-next 08/10] mlxsw: spectrum_ptp: Do not roll back during teardown on Spectrum-2
-Date: Tue, 15 Dec 2026 17:54:54 +0100
-Message-ID: <1609fdce847c904ac1ec2ff8cf6734d1c06eadd7.1797352127.git.petrm@nvidia.com>
+Subject: [PATCH net-next 10/10] mlxsw: spectrum_ptp: Spectrum-1: Roll back on failure to reconfigure shaper
+Date: Tue, 15 Dec 2026 17:54:56 +0100
+Message-ID: <cc07939f4d2bbf99e207b1fa988f5d833c8ded1c.1797352127.git.petrm@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797352127.git.petrm@nvidia.com>
 References: <cover.1797352127.git.petrm@nvidia.com>
@@ -121,134 +121,100 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0002695A:EE_|SN7PR12MB6714:EE_
-X-MS-Office365-Filtering-Correlation-Id: d4df7f6f-d3e9-47a6-61be-08df5acc59c6
+X-MS-TrafficTypeDiagnostic: BY1PEPF0002695A:EE_|LY0PR12MB025421:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3bb0fca2-6814-49d4-3408-08df5acc5e4a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|36860700016|376014|82310400026|18002099003|22082099003|261026121527099003|10067099003|261021123027099003|261028144727099003|261021121427099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|6133799003|5023799004|11063799006|56012099006;
+	BCL:0;ARA:13230040|1800799024|376014|23010399003|36860700016|82310400026|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261009223027099003|261026140227099003|261021121427099003|261022075727099003|261026121527099003|261021123027099003|261022105027099003|6133799003|5023799004|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	6MDCtHKX6DcyVr+M0f8Cv25nitfZlff8losHZMJlXB7voDVuH+X1kV6kb5zhW+k3ibhCLd3POEC4jUIOeUFyG4w/INds8eqHspYpDIy0YD36StOE2hPEjdZ3piaXPkkjYCCkDznZyrTjILJlR9KG3jFg+Cr69+rYAr9hjfbF6X0OinwOXIjPmuVZKBA6ff7pA4M8BNVF+RTpVtUM2IcSEWMkr9YT0XPM5tGvx0eIUnF+c8lMCnRkJplqrz9mWBRvhwNXiY/PNIhJNpS7MylKx72kSGMALSBYFxAM2LMBxoCaCPtBN6ynAigvxzREskFzXkH77F6B7KVXZf7a/XuF/YqG93oj1T3HUVpCwgR+phtvcRcPPQTDjLrPANCqskszooInI8p438aLK/hKv6S+P2cpI3aGeyn7kt6DqIltmBIHYzD/zsMXCNjgYGgpiFXNHWMsYw0ZS8x6HGFAY4wYbmQWGYcgKaJV7hfnor1xVthPkkAC/F9kJ+hw6I3Y+gSL0bbmV6BTP8hl5OUy8ZqZIdh54nAwT3c/L5onZISlUGHspYyhOHBZW/fPle72PguKaBZVIhJNujEu6WL/lk0DWtjijsXgZVOuJRPJKkS8DV92AeSnJkw5+vNoOkT2Brhcj+Pjc2Pbq4ZoLAp9MZad8rIwVJFlZwWN//Z2tmKL1yKqTG/TfAvsVjE85R3HjAMexKXPQjece91ZWZwr+ScUaw==
+	WMrz4qSoQRp7U899K/SKWQuDnQ4HEeI+juUx4YBaFxekQSp/Kr5My41WrdAZe+z4sUEp/aJcQ9BaHAvlhT0FgbvnoyEbJ6kKPDN9Y/JXB0QSqgSyZSDQd0q3AN53pufIVf+ONug8fcOACjEWvFxc9u+7jHP8h3sQNSln9w8n7Bgp9RzqLQScbvNQGMPN0KFXZI/CUqJbeE1aow2WVp2ZXOfGeEwKQZfByzi8yQmuLMCLB7oEN4UT3LYtckMC7rjN/0rLQiyuPV7QDEb4stPva89QNTR/y50zPUNNArnX3P3hDPik8ABKETj7vu4X86Q1TZYapszvdUgy0zHM7hVNNPv0KEsG6Td3i76SRrMEML48zLEd9ozDf029xMebCsDONJXGydNcIjZdbWYTO9/haQYVMUqcLIug9/umDW/zyPIlkGoEQKA6dh5FbN6gaFu1QYVPvy+7VFTXL45EswMpUukPil+m2eV4pUx5I8WhXYyM0lwGbGeCT8RPyz6bt/UPoh0BeJogqWhanpF+jEXTB7nwQfiLbptEpWtvJIhRgdJ4Gl/qoT+sIJPfRDGuHa+zcLfDPcowgbjDUw/UZUC8BYhod4SDGYVadApaUgFAKMk6ljFOhg40qlWBLpM6DgTS2M5LHOuiZ5gLFTOMPHaHX1Ks7ubhpNhGGQkJyObX/C/sP+K3gd6s6OJsMPyqdx4e+DKP6UV1lkFXpidLcVNypQ==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(36860700016)(376014)(82310400026)(18002099003)(22082099003)(261026121527099003)(10067099003)(261021123027099003)(261028144727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(6133799003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(36860700016)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261009223027099003)(261026140227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261021123027099003)(261022105027099003)(6133799003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	TU0b/mGg5lZMa79zZq3cZu/i42UqwT9KfViNKhE8pYilPiBqqgIv3YC63QeDCT39jPsnA8/vcdEtyfAFg0+g7fHqCXwiKAtl1hmJNjbwXfO+wh/pBwevYS32+oD6g1nJnHSXwo/cPTshXTRJ2P/A+V2ZFCW9Aw1WDAU5o+1Ky40yBGvwc1UKQPYFJ6EzfDpFq4jXpzfS5xuOPlVz2Ene1D1Vzm+Xz8XAhZ6YWCsISPmPrXlBXFsPBW/8llVWYFC2LDyNaX/cKjhnlyun16XhlmzlwP69qKiZJmxpULYKXf6IiB0e63RJa6Wo4MCO2IrGwECXUzxPlY045CIyGQPMaXdbudn6p8C7e5j4H/r/x4LsE8Lp4WTw4aHLHbc6G1PeG8kWZwiFvVumaUqRt2liEH4oqFl0zCtQBKzmD9m7LJy/RogOmUYaPz9cqn9tFHC8
+	udWpyMA3zp7AgTM5fv4iAX53uqqIT+RpLZS0oGrCiJFMPndqokfcrhDyN1sB8FiZIT0EjgcVf2FXYgxkVMKs4JcHL7HBUxmkBqtf2ZfGfr1e0UYqsrSPiwAKTCVqvi60ICYwxkIeViEWnpQniLgtpNtdVNpYRQrkfrV92JrhJYauNGbg83q5f48oTh2a5IEXlJ4fok0S6EMLqVFNyeVWAmDnMld96mQqSakpeDznVdMM20kXgGM/ZaZP0Xb4A8echw7j5XvjreybyT0cBwAQDageTYicXt6tqRlc2JnOgZmnW3OlH1AkyJg4nSHZMLOGMBzTKwISdNsbBMLR4F0nkFWcOxNSQFPvK8J+cnzflGkgMnMx+YilO1DOwsiJ6LLCNPLCe0IaZD7xd+rprcfhTQi/IkQefcIBj0gohyJ8Re5IAkXbOmGiiro4Qb8eFK57
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:56:23.5577
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:56:31.1287
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d4df7f6f-d3e9-47a6-61be-08df5acc59c6
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3bb0fca2-6814-49d4-3408-08df5acc5e4a
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	BY1PEPF0002695A.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6714
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB025421
 
-On Spectrum-2 and later, ptp_port_enabled_ref counts the ports with
-timestamping enabled, and the last one to disable it also disables
-timestamping in HW. When that fails, mlxsw_sp2_ptp_deconfigure_port()
-restores the reference. The port thus stays enabled and the error is
-reported to the user.
+mlxsw_sp1_ptp_hwtstamp_set() commits the new timestamping configuration
+to the hardware and to the port, and only then sets up the port shaper.
+If that fails, the error is returned to the caller, but the new
+configuration stays in effect, even though the request was reported as
+failed.
 
-Port teardown reaches the same code through mlxsw_sp2_ptp_hwtstamp_clr(),
-which has no way of calling off the port destruction. The port is then
-gone, but the restored reference stays, with no port to own it. The count
-can never again drop to zero, and the HW is not reprogrammed by the next
-user of PTP, which sees timestamping as already enabled.
-
-Add to mlxsw_sp2_ptp_deconfigure_port() an argument to indicate whether it
-is being invoked in a teardown context. In that case, the reference stays
-dropped even when disabling timestamping in HW fails, so that the next user
-of PTP reprograms the HW. The failure is logged as an error, as the effect
-is global and is left behind by an error. The port's timestamping state is
-cleared as usual.
+Now that mlxsw_sp1_ptp_port_shaper_check() takes the state to configure
+as an argument, set up the shaper first. If that fails, nothing has
+changed. Only then reconfigure MTPPPC, which undoes its own changes on
+failure. If that fails, put the shaper back to match the unchanged
+port state. The port state is committed last, once everything has
+succeeded.
 
 Signed-off-by: Petr Machata <petrm@nvidia.com>
 Reviewed-by: Danielle Ratson <danieller@nvidia.com>
 ---
- .../ethernet/mellanox/mlxsw/spectrum_ptp.c    | 34 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ .../ethernet/mellanox/mlxsw/spectrum_ptp.c    | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c
-index 5113d55bea3a..ba89298d326d 100644
+index 1ab6a0c8cf44..0f259c90aa32 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c
-@@ -1694,8 +1694,10 @@ static int mlxsw_sp2_ptp_configure_port(struct mlxsw_sp_port *mlxsw_sp_port,
- 	return 0;
- }
- 
--static int mlxsw_sp2_ptp_deconfigure_port(struct mlxsw_sp_port *mlxsw_sp_port,
--					  struct kernel_hwtstamp_config new_config)
-+static int
-+mlxsw_sp2_ptp_deconfigure_port(struct mlxsw_sp_port *mlxsw_sp_port,
-+			       struct kernel_hwtstamp_config new_config,
-+			       bool teardown)
+@@ -1347,6 +1347,7 @@ int mlxsw_sp1_ptp_hwtstamp_set(struct mlxsw_sp_port *mlxsw_sp_port,
+ 			       struct netlink_ext_ack *extack)
  {
- 	struct mlxsw_sp2_ptp_state *ptp_state;
+ 	enum hwtstamp_rx_filters rx_filter;
++	bool orig_enabled;
+ 	u16 ing_types;
+ 	u16 egr_types;
  	int err;
-@@ -1706,8 +1708,14 @@ static int mlxsw_sp2_ptp_deconfigure_port(struct mlxsw_sp_port *mlxsw_sp_port,
- 		return 0;
+@@ -1358,23 +1359,31 @@ int mlxsw_sp1_ptp_hwtstamp_set(struct mlxsw_sp_port *mlxsw_sp_port,
  
- 	err = mlxsw_sp2_ptp_disable(mlxsw_sp_port->mlxsw_sp, new_config);
+ 	mutex_lock(&mlxsw_sp_port->ptp.shaper_lock);
+ 
++	orig_enabled = mlxsw_sp1_ptp_hwtstamp_enabled(mlxsw_sp_port);
++
++	err = mlxsw_sp1_ptp_port_shaper_check(mlxsw_sp_port,
++					      ing_types || egr_types);
++	if (err)
++		goto out_unlock;
++
+ 	err = mlxsw_sp1_ptp_mtpppc_update(mlxsw_sp_port, ing_types, egr_types,
+ 					  false);
+ 	if (err)
+-		goto out_unlock;
++		goto err_mtpppc_update;
+ 
+ 	mlxsw_sp_port->ptp.hwtstamp_config = *config;
+ 	mlxsw_sp_port->ptp.ing_types = ing_types;
+ 	mlxsw_sp_port->ptp.egr_types = egr_types;
+ 
+-	err = mlxsw_sp1_ptp_port_shaper_check(mlxsw_sp_port,
+-					      ing_types || egr_types);
 -	if (err)
-+	if (err) {
-+		if (teardown) {
-+			dev_err(mlxsw_sp_port->mlxsw_sp->bus_info->dev, "Failed to disable timestamping\n");
-+			return 0;
-+		}
+-		goto out_unlock;
+-
+ 	/* Notify the caller what we are actually timestamping. */
+ 	config->rx_filter = rx_filter;
+ 
++	goto out_unlock;
 +
- 		goto err_ptp_disable;
-+	}
- 
- 	return 0;
- 
-@@ -1716,9 +1724,10 @@ static int mlxsw_sp2_ptp_deconfigure_port(struct mlxsw_sp_port *mlxsw_sp_port,
++err_mtpppc_update:
++	/* The port state is still the old one, put the shaper back to match. */
++	if (mlxsw_sp1_ptp_port_shaper_check(mlxsw_sp_port, orig_enabled))
++		netdev_err(mlxsw_sp_port->dev, "Failed to roll back PTP shaper\n");
+ out_unlock:
+ 	mutex_unlock(&mlxsw_sp_port->ptp.shaper_lock);
  	return err;
- }
- 
--int mlxsw_sp2_ptp_hwtstamp_set(struct mlxsw_sp_port *mlxsw_sp_port,
--			       struct kernel_hwtstamp_config *config,
--			       struct netlink_ext_ack *extack)
-+static int __mlxsw_sp2_ptp_hwtstamp_set(struct mlxsw_sp_port *mlxsw_sp_port,
-+					struct kernel_hwtstamp_config *config,
-+					bool teardown,
-+					struct netlink_ext_ack *extack)
- {
- 	struct kernel_hwtstamp_config new_config = {};
- 	struct mlxsw_sp2_ptp_state *ptp_state;
-@@ -1748,7 +1757,8 @@ int mlxsw_sp2_ptp_hwtstamp_set(struct mlxsw_sp_port *mlxsw_sp_port,
- 		if (err)
- 			goto err_configure_port;
- 	} else if (!new_ing_types && !new_egr_types && ptp_enabled) {
--		err = mlxsw_sp2_ptp_deconfigure_port(mlxsw_sp_port, new_config);
-+		err = mlxsw_sp2_ptp_deconfigure_port(mlxsw_sp_port, new_config,
-+						     teardown);
- 		if (err)
- 			goto err_deconfigure_port;
- 	}
-@@ -1769,11 +1779,19 @@ int mlxsw_sp2_ptp_hwtstamp_set(struct mlxsw_sp_port *mlxsw_sp_port,
- 	return err;
- }
- 
-+int mlxsw_sp2_ptp_hwtstamp_set(struct mlxsw_sp_port *mlxsw_sp_port,
-+			       struct kernel_hwtstamp_config *config,
-+			       struct netlink_ext_ack *extack)
-+{
-+	return __mlxsw_sp2_ptp_hwtstamp_set(mlxsw_sp_port, config, false,
-+					    extack);
-+}
-+
- void mlxsw_sp2_ptp_hwtstamp_clr(struct mlxsw_sp_port *mlxsw_sp_port)
- {
- 	struct kernel_hwtstamp_config config = {};
- 
--	mlxsw_sp2_ptp_hwtstamp_set(mlxsw_sp_port, &config, NULL);
-+	__mlxsw_sp2_ptp_hwtstamp_set(mlxsw_sp_port, &config, true, NULL);
- }
- 
- int mlxsw_sp2_ptp_get_ts_info(struct mlxsw_sp *mlxsw_sp,
 -- 
 2.56.1
 
