@@ -1,72 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325868;
-	b=sMmrCVM3ZOWR935D8h1fgOQMYhtqYFxgEs7byqOv7ySxUD2ZswlJfjhXh4ei8PycUYRA
-	 NynHlYEE8S7CkwlEKPhA5sJq0qvKe3yAYYpzgyCW97ZL7p+E7x7cWKegs+IO56DNXhMFJ
-	 uSwxFj7iZ+ZGTesFSl8EDEMVblKOl/8IQlQKXmPN4z257o/R+6yk2xFz+t/791pXSFI88
-	 wqvYPRfSG5rO36iMPQwwC+0xg4JR6zukUwXXZ8fmcUmWsXl413uNUoBgaEdwueiWznM4n
-	 szR0ibLVr/56KOOxlYQwYFQ4ya/tvIPfhZa3yB+bOAw7q+t+nlKdqWWHKvsrkgzQDKA==
+	t=1797325872;
+	b=UzwveC78CpFBQxKSAVccQgaab3YJQCb+RUn/5ZUijMfjCpHWfsPEpwig1svOY7JWj4Zc
+	 D5rgyznpbeQOBXL0FoWgLEnINdhiDrumH/2N+xqkFuoEeUl4WSNx58StXxGnhRIolJjt/
+	 Zc+pxUgxN/s89UiiIeeKGdTVAWpVI9+bM5XG09sRC5UY2V3Lb4mD/z9TkGdpFqcXS+UBK
+	 CZQbxvaR94jLRdNUqncqYhb3QqgKoIdT6gx9TDkoOAU726wmjKrb5NjhZziWuIBFuQ+jj
+	 c05yXHBRvt/yYIn5BJsUJDV4zW2OwN4zN3mhJy3vcnTavW48/ulwGwKXO9EisKiCTKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325868;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=q+i+rT7XaCaQ5ltUI1YLzrVbnwRpFwXlbL/DzHp8qKg=;
-	b=Ld2kd4TDD3Wg6ZYG97fAg9PrYdUZfQYhbEWJVV/q9+l50jCjfbSka/DgpPXhpZjIjLp2
-	 HPKL7BowLggvDISECBmBSflRzdIoQWnhJVX0Me9r9EAsJyu9ORPEk5K6nr/8O8G4+p94l
-	 KsTKuC+JE6aX1NgSeTOaby8joKEGUvCl9BXa+3HQDkG54bL/dhQq8t5MMJshbMBkegQ8F
-	 DvbAaJJp6eanPyR2ISqTg/NfbHPz5rWTEXAYKUyQ1XRhljhZlaPNuHTK/PUbfc7U6/Y0Y
-	 dnbtxYvd6+ajllojJGThMU29A+9ykrO1oWEPJz8J/h0AUPu4PxZiPp75IcV9wshcqfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rFz+AXK6LkhWLU033Q4tN7zmu0AaKXhfn/lOnBZY6zw=;
+	b=ezkaJO2GkeYZG4F2CmGc1dAvA7gl/+YdV4IaVCqiro0eLfwvKEZrW+OaVIafqMW+AY9o
+	 2LlYptYAq5+zCqjUgw4ujPQ/LbgSvNPOUMMjAVl4J03GXrYEE8kA5uSFU6ZkKhTQq5t1S
+	 WFXxW1Yv2PgGVSeVMI/HhE5jRWRwUnGcgdhdBjFVUhNgtmxs2fYwOzp1zjzCHtyuQXgfz
+	 fHvqEk0YM0vajp7QDdA2+KakpbCNRdC3SFPBFwZLltcYSJv3ULcis5OFXaJzJM7eURZcL
+	 Sg3FMOAyazfhc0pvp9qaNDWOkuEl1Q25+HFvoc6c16jad1l2S23bgDA4wEHYqZL2KZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=gZPGkJ98;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=F0xvcMGG;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA44606A331
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:11:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA44606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04AE606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04AE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=gZPGkJ98
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797325868; x=1828861868;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=JcsoxKMPKbD7TOmB2OB45PwyYcEWw1zMrrOFcCt9tjU=;
-  b=gZPGkJ98W+llyF+QQTJ7MyruY0iS0G3N94SE2LunKBzOx7exiFhC7FgM
-   sJYDKx0TqjAEQ/OTh/S3++IpBe2QEljgy0FRtOTZFlN/8XX7ShfGEHm+D
-   EQ4jhJujCzPRBNzvJblQUuJcCrCA+MNlAALLhRTcA20avL5HDDkSlVZup
-   raE0bK1GEBDP9KsvPzXErD8euiXsTzy6DPO0zXlF9iWs/Za6MvVCmpawC
-   jo2YcuzObdXtgnY2fCZAA99yEQIYsFKAP5yS2Tr5Qlp9vgmVc9eFMf2ED
-   fisnx/LPnstmFRW1FPJpQzbyhv3jyX+IAkG9x3n6aMh+d1Z7GBsSRDlIf
-   Q==;
-X-CSE-ConnectionGUID: EAATEfGRQvO87/4exahqGQ==
-X-CSE-MsgGUID: njLqvbQdRUm95MVzdSxEYw==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="66916841"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:11:07 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Tue, 15 Dec 2026 02:11:07 -0700
-Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 02:11:05 -0700
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Date: Tue, 15 Dec 2026 10:10:08 +0100
-Subject: [PATCH net-next v3 07/10] net: sparx5: vcap: add lpm vcap
- implementation
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=F0xvcMGG
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso584859f8f.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:11:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1797325870; x=1797930670; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rFz+AXK6LkhWLU033Q4tN7zmu0AaKXhfn/lOnBZY6zw=;
+        b=F0xvcMGGp0i8/0zmOObf2viyi5PI76E9tXL37Sfiu7pG4HJkHeag+XM18pChgNSYZp
+         vyeyQQ4ev55Cf7zNCzbS6/uI/5MDJCRFFYj3WSUaDrdGzaT7S7RaFXlLJL2Wnts4Xwe8
+         D8dxY9Ije1h3o6vPLAGu//Evlcdg7uha00v58K8d14EKYGxyeYcHMx8aj/OSw/cPdj5U
+         JIusG6oZMctAF7msp4qwMXOFuFBQsnm0pDBjreMEoL3cSbvV9XeJRVqZbr9Uv8zL3iMY
+         6SiU7CZYptSUnBpIi1GD9U2WopOSir05zK66wkFXZUvzIrs15Ckgz2a0aFVxobE2PTvR
+         lh7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797325870; x=1797930670;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rFz+AXK6LkhWLU033Q4tN7zmu0AaKXhfn/lOnBZY6zw=;
+        b=h/nvFuiECocZqoScmBE6fhhv0bgGpCliOjFUJ8ZMnsm2fU03nsZ+rBwAd/ppvQMZOe
+         ddMaWSy1IYRU/QM5V6A3+apHdK1yBqjqdBYzAdP5RwEG9AYsBqbZse/NrkNcmZuQkaXD
+         IuNUXAldecdZgOglFPor3SASICkEjPEvCsGTFv4PfApFd2Gz5fMbDGu9txPE9VyzEXN7
+         fuRmAAGqYWiQVAM8yhkrG0mDMz5HE3VBVd5uDhVD6V1f9wUyTuFzOqXbjIGlPC8RWaCr
+         myHsioPb7B0s0CdxxumEtGNh3pUBnHTJRDz5lTawf7LGrD9liz0TDy/WmAMo866GA7eT
+         F5TQ==
+X-Forwarded-Encrypted: i=1; AL+hErF36Pzw6MNC77E99AhRehhUhPEqPwIjw8xVkYOr9dtcvA0hG+tvIp5wyxxdYAGCpwkY0yd2z3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGN8weMIhwpfbyYfzm4YhnZVMleDlMp7CNlKYMt8/HDRSHyy7xk
+	XIZS78VXIh3IbSrk6RxMT0RhonitSQMFM+iY5ouDaybA47cHksliLb5ZKDoPG1sC/WU=
+X-Gm-Gg: AZFdTZf74jYviXASD/9yqygxyLQfiN9Yf1PQ6z/oNW4DfR36AR98/cR9SWrdMTj+6RQ
+	Mo9VS2reIj/KXDIA1PnCeHD1cano4s60Vupd9hIHHrPvzQdIdycj+7FSM9O446fx3yw6/xo9lVb
+	zER59tY+Bn9s9WXQ48o5fyCa1EMFIu4zDa2pwv8huAbuYbchvyjUteAHe8xyIZUuwMTvjF/llMC
+	ZDda/qkAyE+OAJ7yed9omv3OqZxhL1hdK4cATJf84Fnz1lX5e0Zv27V7T7XqzbaZ/tuoQ2LGm77
+	0FPtQx7lVejDTq234Q+5aU0qurSVB9GsODeXRkqbZHyjB6iBwN13wzV5GLw90vAxKd+/EHg+K7i
+	fhni1Sv13SC/uVYjjmXeN1q1SrhK7cNrTUvgsk6oesc2Cui9tixWI/ZABGL99nlHDOwGi3N/qpD
+	a9wGxRu8MF/z21Bmosbz4u1ixcXBBNnS6O1rZnSI3o6N5G+AhcSrm7Zowg/1ZtDnU9P/y4fq5Vd
+	2HAko4A7dqzA7KmGKutroTwc+cM3rKTIHhv4doKrYiQJQ61z5p/ARGgzXKL79C3cMXrewTPlOJ+
+	HhEq0LNxWYy0waYIwsBowS1Rio3y0ObObuWeIjdZX10BC63oJv/E9SPU9wUf
+X-Received: by 2002:a05:6000:4b09:b0:4e5:3ff8:841c with SMTP id ffacd0b85a97d-4e906644783mr3576262f8f.31.1797325868705;
+        Tue, 15 Dec 2026 01:11:08 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b07sm2229986f8f.19.2026.12.15.01.11.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 01:11:08 -0800 (PST)
+Message-ID: <2c33deaf-a740-47e1-80ff-c175571ec39e@blackwall.org>
+Date: Tue, 15 Dec 2026 11:11:07 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,313 +91,97 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261215-sparx5-l3-fib-tracking-v3-7-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
-	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Horatiu Vultur
-	<horatiu.vultur@microchip.com>
-CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: b4 0.15-dev
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: bridge: switchdev: replay all MDB deletions of a
+ leaving port
+Content-Language: en-US, bg
+To: admin@wizle.tech, Ido Schimmel <idosch@nvidia.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Florian Fainelli <f.fainelli@gmail.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: bridge@lists.linux.dev, netdev@vger.kernel.org
+References: <20261215-mdb-del-replay-v1-1-70a5b248b604@wizle.tech>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261215-mdb-del-replay-v1-1-70a5b248b604@wizle.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add the implementation for the LPM VCAP for lan969x and sparx5. The LPM
-VCAP has a static keyset configuration, and a single lookup dedicated to
-LPM, so this is straight forward, and many functions can use existing
-functionality.
+On 15/12/2026 06:35, Anatoliy Oleinikov via B4 Relay wrote:
+> From: Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> When a port stops offloading a bridge, br_switchdev_mdb_replay()
+> replays the deletion of the port's MDB entries and stops at the first
+> one that fails. The entries after it stay with the driver, and nothing
+> deletes them later.
+> 
+> A deletion has nothing to roll back, and the caller ignores the result
+> of the deletion replay. Go on with the other deletions after a failure.
+> 
+> Tested on dsa_loop, given test-only MDB operations whose first deletion
+> fails, with three permanent groups on a port and the port then leaving
+> the bridge: before, the driver got one deletion for the port and none
+> for the host entries of the CPU port; with this, all three for the port
+> and both for the CPU port.
+> 
+> The change, this message and the test were written with an AI coding
+> assistant (Claude Opus 5.5), which also ran the test.
+> 
+> Fixes: 7e8c18586daf ("net: bridge: allow the switchdev replay functions to be called for deletion")
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+> ---
+> Split out of "net: bridge, dsa: pair the MDB additions and deletions" v2,
+> as Nikolay asked in its review:
+> https://lore.kernel.org/r/f3c31a1f-b250-47a3-94c4-370bbb49277c@blackwall.org
+> 
+> Unlike v2 of that series, the MDB is still not replayed with multicast
+> snooping disabled; that part goes back to the series.
+> ---
+>   net/bridge/br_switchdev.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 10f3aea6a1f8..40465d4a800a 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
+> @@ -767,7 +767,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>   		err = br_switchdev_mdb_replay_one(nb, dev,
+>   						  SWITCHDEV_OBJ_PORT_MDB(obj),
+>   						  action, ctx, extack);
+> -		if (err == -EOPNOTSUPP)
+> +		/* A deletion has nothing to roll back: go on with the others */
+> +		if (err == -EOPNOTSUPP || !adding)
+>   			err = 0;
+>   		if (err)
+>   			goto out_free_mdb;
+> 
+> ---
+> base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
+> change-id: 20261215-mdb-del-replay-75b9f55bd6e1
+> 
+> Best regards,
+> --
+> Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> 
 
-The LPM VCAP is allocated from the Super VCAP blocks, which are shared
-amongst different VCAPs. The two platforms differ in what is available:
+Hi,
+I said in my review of v2 that continuing after a failed deletion makes
+sense, but I missed that the deletion replay does not necessarily match
+earlier additions. The additions are skipped while multicast snooping
+is disabled and are not replayed when it is enabled again, yet the
+deletions are replayed when the port leaves with snooping enabled. In
+dsa, host MDB entries are refcounted on the cpu port and shared by all
+user ports of the bridge, so a deletion for an entry this port never
+added drops another port's ref (and its conduit dev_mc address).
 
- - sparx5 has 10 Super VCAP blocks and all of them were already
-   assigned, two per instance. We take one from the IS0 CLM-0
-   instance, which drops from two blocks to one. That halves the
-   address space available to chains 1000000-1199999, which is IS0
-   lookups 0 and 1, from 6144 to 3072 rule addresses. The CLM-1 and
-   CLM-2 instances are unchanged, so IS0 as a whole loses one of its
-   six blocks.
+Today the replay stops at the first unmatched deletion that fails
+(e.g. with -ENOENT) with this change it keeps going and can drop more
+shared references. The additions and deletions need to be paired
+first, without replaying additions while snooping is disabled and this
+should go together with that. It should target net-next anyway.
 
- - lan969x has 6 Super VCAP blocks and only used blocks 0-4, one per
-   instance. LPM takes the previously unassigned block 5, so no other
-   VCAP loses address space.
-
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
----
- .../microchip/sparx5/lan969x/lan969x_vcap_impl.c   | 12 +++++
- .../ethernet/microchip/sparx5/sparx5_tc_flower.c   |  7 ++-
- .../ethernet/microchip/sparx5/sparx5_tc_matchall.c | 18 ++++++++
- .../ethernet/microchip/sparx5/sparx5_vcap_impl.c   | 53 +++++++++++++++++++++-
- .../ethernet/microchip/sparx5/sparx5_vcap_impl.h   |  5 ++
- 5 files changed, 91 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_impl.c b/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_impl.c
-index 543a1f2bf6bd..6e6a1f833dea 100644
---- a/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_impl.c
-+++ b/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_impl.c
-@@ -82,4 +82,16 @@ const struct sparx5_vcap_inst lan969x_vcap_inst_cfg[] = {
- 		.count = 1024,
- 		.ingress = false,
- 	},
-+	{
-+		.vtype = VCAP_TYPE_LPM,
-+		.vinst = 0,
-+		.map_id = 6,
-+		.lookups = SPARX5_LPM_LOOKUPS,
-+		.lookups_per_instance = SPARX5_LPM_LOOKUPS,
-+		.first_cid = SPARX5_VCAP_CID_LPM_L0,
-+		.last_cid = SPARX5_VCAP_CID_LPM_MAX,
-+		.blockno = 5,
-+		.blocks = 1,
-+		.ingress = true,
-+	},
- };
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c
-index a17143953502..ad32894d1790 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_flower.c
-@@ -288,6 +288,7 @@ static int sparx5_tc_flower_action_check(struct vcap_control *vctrl,
- 	struct flow_rule *rule = flow_cls_offload_flow_rule(fco);
- 	struct flow_action_entry *actent, *last_actent = NULL;
- 	struct flow_action *act = &rule->action;
-+	struct vcap_admin *admin;
- 	u64 action_mask = 0;
- 	int idx;
- 
-@@ -314,8 +315,10 @@ static int sparx5_tc_flower_action_check(struct vcap_control *vctrl,
- 	 */
- 	if (last_actent->id == FLOW_ACTION_GOTO) {
- 		/* Check if the destination chain is in one of the VCAPs */
-+		admin = vcap_find_admin(vctrl, last_actent->chain_index);
- 		if (!vcap_is_next_lookup(vctrl, fco->common.chain_index,
--					 last_actent->chain_index)) {
-+					 last_actent->chain_index) ||
-+		    (admin && admin->vtype == VCAP_TYPE_LPM)) {
- 			NL_SET_ERR_MSG_MOD(fco->common.extack,
- 					   "Invalid goto chain");
- 			return -EINVAL;
-@@ -1569,7 +1572,7 @@ int sparx5_tc_flower(struct net_device *ndev, struct flow_cls_offload *fco,
- 	/* Get vcap instance from the chain id */
- 	vctrl = port->sparx5->vcap_ctrl;
- 	admin = vcap_find_admin(vctrl, fco->common.chain_index);
--	if (!admin) {
-+	if (!admin || admin->vtype == VCAP_TYPE_LPM) {
- 		NL_SET_ERR_MSG_MOD(fco->common.extack, "Invalid chain");
- 		return err;
- 	}
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c
-index 4961b49fe183..2d7f6f493a98 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_tc_matchall.c
-@@ -58,6 +58,7 @@ static int sparx5_tc_matchall_replace(struct net_device *ndev,
- 	struct sparx5_port *port = netdev_priv(ndev);
- 	struct sparx5_mall_entry *mall_entry;
- 	struct flow_action_entry *action;
-+	struct vcap_admin *admin;
- 	struct sparx5 *sparx5;
- 	int err;
- 
-@@ -68,6 +69,23 @@ static int sparx5_tc_matchall_replace(struct net_device *ndev,
- 	}
- 	action = &tmo->rule->action.entries[0];
- 
-+	if (action->id == FLOW_ACTION_GOTO) {
-+		admin = vcap_find_admin(port->sparx5->vcap_ctrl,
-+					tmo->common.chain_index);
-+		if (admin && admin->vtype == VCAP_TYPE_LPM) {
-+			NL_SET_ERR_MSG_MOD(tmo->common.extack, "Invalid chain");
-+			return -EINVAL;
-+		}
-+
-+		admin = vcap_find_admin(port->sparx5->vcap_ctrl,
-+					action->chain_index);
-+		if (admin && admin->vtype == VCAP_TYPE_LPM) {
-+			NL_SET_ERR_MSG_MOD(tmo->common.extack,
-+					   "Unsupported goto chain");
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+
- 	mall_entry = kzalloc_obj(*mall_entry);
- 	if (!mall_entry)
- 		return -ENOMEM;
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-index f9f2ec8e4b09..b5ea0b35ca4c 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-@@ -54,8 +54,8 @@ const struct sparx5_vcap_inst sparx5_vcap_inst_cfg[] = {
- 		.lookups_per_instance = SPARX5_IS0_LOOKUPS / 3,
- 		.first_cid = SPARX5_VCAP_CID_IS0_L0,
- 		.last_cid = SPARX5_VCAP_CID_IS0_L2 - 1,
--		.blockno = 8, /* Maps block 8-9 */
--		.blocks = 2,
-+		.blockno = 8, /* Maps block 8 */
-+		.blocks = 1,
- 		.ingress = true,
- 	},
- 	{
-@@ -124,6 +124,18 @@ const struct sparx5_vcap_inst sparx5_vcap_inst_cfg[] = {
- 		.count = 12288, /* Addresses according to datasheet */
- 		.ingress = false,
- 	},
-+	{
-+		.vtype = VCAP_TYPE_LPM,
-+		.vinst = 0,
-+		.map_id = 6,
-+		.lookups = SPARX5_LPM_LOOKUPS,
-+		.lookups_per_instance = SPARX5_LPM_LOOKUPS,
-+		.first_cid = SPARX5_VCAP_CID_LPM_L0,
-+		.last_cid = SPARX5_VCAP_CID_LPM_MAX,
-+		.blockno = 9,
-+		.blocks = 1,
-+		.ingress = true,
-+	},
- };
- 
- /* These protocols have dedicated keysets in IS0 and a TC dissector */
-@@ -195,6 +207,7 @@ static void _sparx5_vcap_range_init(struct sparx5 *sparx5,
- 	u32 size = count - 1;
- 
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
- 	case VCAP_TYPE_IS0:
- 	case VCAP_TYPE_IS2:
- 		spx5_wr(VCAP_SUPER_CFG_MV_NUM_POS_SET(0) |
-@@ -401,6 +414,25 @@ sparx5_vcap_is0_get_port_etype_keysets(struct vcap_keyset_list *keysetlist,
- 	}
- }
- 
-+static void
-+sparx5_vcap_lpm_get_port_keysets(struct vcap_keyset_list *keysetlist,
-+				 u16 l3_proto)
-+{
-+	/* LPM keysets are static. */
-+	if (l3_proto == ETH_P_ALL) {
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_DBL_IP4);
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_SGL_IP4);
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_DBL_IP6);
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_SGL_IP6);
-+	} else if (l3_proto == ETH_P_IP) {
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_DBL_IP4);
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_SGL_IP4);
-+	} else if (l3_proto == ETH_P_IPV6) {
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_DBL_IP6);
-+		vcap_keyset_list_add(keysetlist, VCAP_KFS_SGL_IP6);
-+	}
-+}
-+
- /* Return the list of keysets for the vcap port configuration */
- static int sparx5_vcap_is0_get_port_keysets(struct net_device *ndev,
- 					    int lookup,
-@@ -760,6 +792,9 @@ sparx5_vcap_validate_keyset(struct net_device *ndev,
- 
- 	/* Get a list of currently configured keysets in the lookups */
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
-+		sparx5_vcap_lpm_get_port_keysets(&keysetlist, l3_proto);
-+		break;
- 	case VCAP_TYPE_IS0:
- 		lookup = sparx5_vcap_is0_cid_to_lookup(rule->vcap_chain_id);
- 		sparx5_vcap_is0_get_port_keysets(ndev, lookup, &keysetlist,
-@@ -873,6 +908,9 @@ static void sparx5_vcap_add_default_fields(struct net_device *ndev,
- 
- 	/* add the lookup bit */
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
-+		/* LPM VCAP has no default fields */
-+		break;
- 	case VCAP_TYPE_IS0:
- 	case VCAP_TYPE_IS2:
- 		sparx5_vcap_ingress_add_default_fields(ndev, admin, rule);
-@@ -1094,6 +1132,7 @@ static void sparx5_vcap_cache_write(struct net_device *ndev,
- 	struct sparx5 *sparx5 = port->sparx5;
- 
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
- 	case VCAP_TYPE_IS0:
- 		sparx5_vcap_is0_cache_write(sparx5, admin, sel, start, count);
- 		break;
-@@ -1284,6 +1323,7 @@ static void sparx5_vcap_cache_read(struct net_device *ndev,
- 	struct sparx5 *sparx5 = port->sparx5;
- 
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
- 	case VCAP_TYPE_IS0:
- 		sparx5_vcap_is0_cache_read(sparx5, admin, sel, start, count);
- 		break;
-@@ -1379,6 +1419,7 @@ static void sparx5_vcap_update(struct net_device *ndev,
- 	struct sparx5 *sparx5 = port->sparx5;
- 
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
- 	case VCAP_TYPE_IS0:
- 	case VCAP_TYPE_IS2:
- 		sparx5_vcap_super_update(sparx5, cmd, sel, addr);
-@@ -1475,6 +1516,7 @@ static void sparx5_vcap_move(struct net_device *ndev, struct vcap_admin *admin,
- 	}
- 
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
- 	case VCAP_TYPE_IS0:
- 	case VCAP_TYPE_IS2:
- 		sparx5_vcap_super_move(sparx5, addr, cmd, mv_num_pos, mv_size);
-@@ -1879,6 +1921,9 @@ static void sparx5_vcap_port_key_selection(struct sparx5 *sparx5,
- 	case VCAP_TYPE_ES2:
- 		sparx5_vcap_es2_port_key_selection(sparx5, admin);
- 		break;
-+	case VCAP_TYPE_LPM:
-+		/* VCAP LPM key selection is static */
-+		break;
- 	default:
- 		sparx5_vcap_type_err(sparx5, admin, __func__);
- 		break;
-@@ -1920,6 +1965,9 @@ static void sparx5_vcap_port_key_deselection(struct sparx5 *sparx5,
- 					 sparx5,
- 					 EACL_VCAP_ES2_KEY_SEL(portno, lookup));
- 		break;
-+	case VCAP_TYPE_LPM:
-+		/* LPM key selection is static */
-+		break;
- 	default:
- 		sparx5_vcap_type_err(sparx5, admin, __func__);
- 		break;
-@@ -1979,6 +2027,7 @@ static void sparx5_vcap_block_alloc(struct sparx5 *sparx5,
- 	int idx, cores;
- 
- 	switch (admin->vtype) {
-+	case VCAP_TYPE_LPM:
- 	case VCAP_TYPE_IS0:
- 	case VCAP_TYPE_IS2:
- 		/* Super VCAP block mapping and address configuration. Block 0
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.h b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.h
-index d0a42406bf26..94c77a60e4f8 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.h
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.h
-@@ -20,6 +20,7 @@
- #define SPARX5_IS0_LOOKUPS 6
- #define SPARX5_ES0_LOOKUPS 1
- #define SPARX5_ES2_LOOKUPS 2
-+#define SPARX5_LPM_LOOKUPS 1
- 
- #define SPARX5_VCAP_CID_IS0_L0 VCAP_CID_INGRESS_L0 /* IS0/CLM lookup 0 */
- #define SPARX5_VCAP_CID_IS0_L1 VCAP_CID_INGRESS_L1 /* IS0/CLM lookup 1 */
-@@ -30,6 +31,10 @@
- #define SPARX5_VCAP_CID_IS0_MAX \
- 	(VCAP_CID_INGRESS_L5 + VCAP_CID_LOOKUP_SIZE - 1) /* IS0/CLM Max */
- 
-+#define SPARX5_VCAP_CID_LPM_L0 VCAP_CID_PREROUTING_L0 /* LPM lookup 0 */
-+#define SPARX5_VCAP_CID_LPM_MAX \
-+	(VCAP_CID_PREROUTING_L0 + VCAP_CID_LOOKUP_SIZE - 1) /* LPM Max */
-+
- #define SPARX5_VCAP_CID_IS2_L0 VCAP_CID_INGRESS_STAGE2_L0 /* IS2 lookup 0 */
- #define SPARX5_VCAP_CID_IS2_L1 VCAP_CID_INGRESS_STAGE2_L1 /* IS2 lookup 1 */
- #define SPARX5_VCAP_CID_IS2_L2 VCAP_CID_INGRESS_STAGE2_L2 /* IS2 lookup 2 */
-
--- 
-2.52.0
+Cheers,
+   Nik
 
