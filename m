@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357427;
-	b=y3v6yU6317FayNxyCtF6qV6t8W2x94Ig6oqWMPBTEHUIL8oeHVrqdV5yP5bCysI1e2dT
-	 ExNJWm1GbivMGTNFztmVy8OymE8IvqpEIeaGgDHnsIjSH9OsjyAY/zSSG6wNK8+bf6vU5
-	 uS7uw40PLVhsrJcDnnjTNbkN8FgXRW2ArTepe+i3GFLE8F4KXOapNQXI8QJkqOBhmLibl
-	 arJT7iHBcHNBFRIPXeJHBorjWcEVef5lcAoVyXyq890dkJIRpEMHD95WWVDK0gYA0U3tw
-	 Rs6PXJuWptCIZINIznp5pg3r69OenqJtMcj4lM4OacoFFka+Q3BVuna66MgmXlILiPA==
+	t=1797357559;
+	b=KPhy0uG28JfEZxftJScGUVQ0oplkZN76x8lDf62juLrkeolywcA+eoKY0SuSu4QRdsgJ
+	 kKMrkzoJacxfr1nszVwr5Ji2FM6DQmLqX8ZVZS2sc3gF9iMnm/WpadF2+JLBtFPiBxUkT
+	 k6dhcwiu9jf29S2pRGEwxGv2F9JQnTB01kBXSleVLmjKqASvtuyUlvWNmQndjmTe/g8fo
+	 K4Y6J6XFa+t2crun8Kq3XuzP+Wqbi8H4mosF5wFj0ckmn7T6ph1h3sEfX+FfyfVvYZ6z/
+	 THaWJQuCKIjo+7HuNoDXZuY7v43qNCQdLcVqlw3PqRRQDDsH/pNaYUonnNvJSP4mzTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357427;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+ryrjYMXjJ1sL+Xn55BPpxgypS1u2nmxedjqsZ39JoY=;
-	b=oS57xVCGJwh/B0XSZ0g00VZfMNC0I3fu9OkAkd1shvZEa+jjV0X3suYKfG9veUD3feZf
-	 UU914sfroL+PArJDIlqs5AI653Co6uZBgZFOqI3OW3JnbgLChovvoBQohQbOe2WKKtH9a
-	 FX+O1CtG4vDTHTOYNAbwOQLJ25Xi3hPxTNv4Avhoiy4BqQzxc9GeEDhuv5hC6CExFeCVQ
-	 TwvU6zGPxtr6QTCJ8weBGBEdWxk1aV8HKVmJ61Gwex9U0uAP0vBn57nM2xtFnwCwPM8jA
-	 Vy3zAjGfB2Xqv75jgNyTBDsITZNip/CJf+Xw7fIZEiJEhfE2zyVe2Z/+ci7jOA/3+GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357559;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=Cqh14tpfp1+yF94bCy+gQlIcwAd8DYM9jL2qPAMlcGE=;
+	b=NQq34IXOAnFAvPxlTWVeFoPeI94wI/VCXLKOiM1eVsoboxHOERv1OfuLAHT+NLcEoGWn
+	 nZf7LEX70NEO4M26bQxsJXDzocMlACmiRYLPEV9av7KewE08U09PIjx+6WxldBL/rD82n
+	 WMBXO1l97RY+tQk16lIwvBXYWjPcWy+D1gCQVCpa2dJfMFViDzEa+w6WES6oLlx1iHjJ0
+	 lEZvJWRziLEB+3RSPUxkFCQgsPZ2ebKYDibvMG1dl3tlm3Mb/Nqd9/Qjic8owUG86kd87
+	 bv0bAZHxksnPTTbUB9i8lRg8Cz4tNwpEug3lUHpSzUa99Xqpg3EDoTWp7zNUd8H8HpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D9PU58r9;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=BD1+nbYD;
+	arc=none smtp.remote-ip=195.10.208.52
+Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85926606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85926606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7383E606A31F;
+	Tue, 15 Dec 2026 17:59:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7383E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D9PU58r9
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94a7abed56aso104242185a.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:57:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797357426; x=1797962226; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+ryrjYMXjJ1sL+Xn55BPpxgypS1u2nmxedjqsZ39JoY=;
-        b=D9PU58r9tqpYBKn2qNeEJ5/YFtEw9n+eLkSyGgcH1ozV+xkH7nvJTOiL3zvoHJFgJ2
-         yC7swVAcbp9/tmvxJkJgNyaUhsw7wKiaS7HtNZbHofHdolXzTH6dS7UsIvgV6SEPQK0V
-         wv/BeRYyLZh3HipB+Zp/FDAdzscQlGNnvOFDR7Z0F8AggaPkjqf/4tFbsBpWfkOTXl+4
-         ihwcgQo8aTB60BrUNAyTXQqHhihT/VzRdknjK30uybYtwfDBr1AukZSwPh5ND8NcAp6j
-         lZ5nSQ9+jsVpfBtqqjpKY2aQJQCr3UrgntVlOXKa2nmqQSe3UjRSR0VlMgo2yDWrGM1o
-         jJng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797357426; x=1797962226;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ryrjYMXjJ1sL+Xn55BPpxgypS1u2nmxedjqsZ39JoY=;
-        b=FuJGld2NaGB/X5QBe7rkfGDRRJ5pI8OEVxIvysRk3/Vi9gSG45OFIQ+tKqdGGki0Zf
-         5/Ab9BvKWLa2DaO9o3XTr/hL5fEFV/lWb2y1WqdU7eLor+b/XbNF8z/y/FPzT0pzvp5w
-         ptSAoVjMX2OiyC6/8DOXVWaVxjV8cjI69BydWaAl64jMyeOgvramGtSsXNYX/p6tExhK
-         FaPSANMtPJGI5pPEontEXV+6jVXQsoZKHNLEPJGim7lxCYOdTDc430KLm3zUcLbjv6bw
-         KZxy3NADsanzypqW8gii5dXjTEcPebjwkvB29AJ2T2t/4i9NVSi64OkwRcoObeqVH/h8
-         8Lrg==
-X-Forwarded-Encrypted: i=1; AL+hErEbVUbQhX+4ctRxhb9yjhdUL8WQ6rYKDFPmYlukPH3Wp5SHC7MJC8A24l646Xi5608pHJL3A8s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYdaX3NKRpNXHfAsDUtQx+zWxbYS0oetfFO++ONRDSNsyBvT+Q
-	ZH5e/cSBsF/V8JRg5KOYHsjzwChGNePIuY4RmaOUwlvOKfDw/PjNKnBrSCgkU16Vztk=
-X-Gm-Gg: AZFdTZdtDNiCojtrT2L58/eY3ilCtHxCg9jlLnP1X2j/tHQ+VMvk78D9aFrLdbcs/83
-	YIJDuHHPnmS19lzb+H3CtaCviXDxBr9asnpgkFRV3v/Pz7+9coDXE/sAmdGENGQ+cXpVrZ1ub1Y
-	UMoKlijr9p0bfE0lqW+nOTBhohVOrDxmDlsw69Ln/nnO5Ihz3aZupcNMGGCoP1rGy2g4m4g5MQQ
-	Zlp+mQNTgaSRqLGOom8zl9+6tcXxF3v4NJseU1ZjcnBl1fnBzjiWo+MJz+M+3f27Ah851EC9prp
-	RUdqJm0uacpQOHcxt2bc51OJLAdJCTrammU69WAAgGPeYxEjiAVBl5fHPiqTqyn8Col6jK67ZFI
-	oKERqQpVL3CfgswJQU9ginUKdA6uQpItFuPSCv91sdZiJ4MT4I3u1ioPUMME19Cdus640UFbBzL
-	ZZjqjcL2maXgM5fqCsKol/xoj2X56YWfbHEr746IXqtdD9gC1uBpRmDVnSjMjFrlZM14bBFfLJ4
-	oyg5WKQSEr23PewQUwN5Lh/a3bSQGeNJtXfbFtw3c8YAQfXw7Fze0VIWgLlRrzZeQmlFpbWV6ba
-	QErsM8JMp4yLHiNat1N4XuhuK5IPE8yeXAoGQCU9yQ28zYvgcvLWFmltzztsbKW5PvPmqd8savm
-	M8gW/VmkogZPu43iejSNrvWwoqQ==
-X-Received: by 2002:a05:620a:bc7:b0:94d:713:da52 with SMTP id af79cd13be357-94d0713dae6mr131838285a.17.1797357426383;
-        Tue, 15 Dec 2026 09:57:06 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3aa7f5f8sm1217185a.1.2026.12.15.09.57.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:57:06 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:57:04 +0300
-Message-ID: <bb80d0e966cab3adfa06ced3d1e679d9.ndokutovich@gmail.com>
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Hyunjun Kim <rlaguswns901@gmail.com>
-Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net v3] net: mctp: propagate local route creation errors
-In-Reply-To: <CABuxg+htwhZ96R3KiEQuNFnpOAbx3RxDdjnHRvy3BE-oyZH5Dw@mail.gmail.com>
-References: <20261211140139.10887-1-rlaguswns901@gmail.com>
- <4b3aaa053f1de8dbae8bcaf1e4f00bbc.ndokutovich@gmail.com>
- <CABuxg+htwhZ96R3KiEQuNFnpOAbx3RxDdjnHRvy3BE-oyZH5Dw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=BD1+nbYD
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jplDK5kQmzLmCm;
+	Tue, 15 Dec 2026 18:59:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797357553;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Cqh14tpfp1+yF94bCy+gQlIcwAd8DYM9jL2qPAMlcGE=;
+	b=BD1+nbYDO1s28e3lFe1R0kO79qhNSM0T2sMt9tGKvrcSdyiym3npZBbzvxlm5/Eoy4aDe7
+	hx6Kme4G0U7M0xYEiRjsD4nDWZZMPLaNl//RJQmlz0vVmlkv+dvMTluIujfkZvLqiJF267
+	7MQUGEBXqDcDsHrGpGwfpy3z3ipC1h0ECZCDMcisDSPAvE4bLd3b4VF8+wrbxpDt/FiBAR
+	l+TKNpVdXd2Gb0FZP+e8xp/Vk5VYoY7m5vxvr/xSwaV+rXZTsOQBrFPXT/s0PGqwJ5hGoY
+	SbUaI9HeuIybrAkpsITriJKF/inbmSS8mvzyd7IOxyw/proo2pinOckwHS53kg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org,
+	David Ahern <dsahern@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	David Ahern <dahern@nvidia.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v3 0/4] ipv6: move superseded pcpu dsts to the uncached list
+Date: Tue, 15 Dec 2026 18:59:02 +0100
+Message-ID: <20261215175903.1255542-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215165036.GA1727776@shredder>
+References: <cover.1796977900.git.ralf@mandelbit.com> <20261214121908.GB1131791@shredder> <20261215111801.521144-1-ralf@mandelbit.com> <20261215165036.GA1727776@shredder>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,43 +83,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jplDK5kQmzLmCm
 
-Hi Hyunjun,
+On Tue, 15 Dec 2026 18:50:36 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
+> On Tue, Dec 15, 2026 at 12:18:01PM +0100, Ralf Lici wrote:
+> > On Mon, 14 Dec 2026 14:19:08 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
+> > > Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+> > 
+> > Thanks for the review!
+>
+> Sure. Please pay it forward and help with the review load. The time
+> consuming reviews are those of complex changes generated from LLM
+> reports, but most of the help goes to easy reviews, such as trivial
+> changes or patches from established contributors. IOW, people are gaming
+> the review score (Goodhart's law).
 
-On Wed, Dec 16, 2026 at 01:42:03AM +0900, Hyunjun Kim wrote:
-> I'd prefer to clarify this exception in the commit message and address
-> the route lifetime and RTN_UNICAST conflict issues in a separate
-> follow-up series.
-> Would that be reasonable, or would you prefer that I address them in this
-> patch?
+Absolutely! I've been meaning to do more reviews anyway, I just didn't
+feel confident enough outside ovpn, but lately I've found some
+interesting series that I'd like to look at.
 
-Splitting the shared-EID route lifetime/teardown work into a follow-up
-series makes sense to me. Given DSP0236 v1.4.0 Section 9.1.3 Figure 11(A)
-and the existing shared-local-EID UAPI behaviour, designing multi-device
-RTN_LOCAL ownership (RTM_DELADDR, device teardown, and IFLA_MCTP_NET moves)
-properly is out of scope for a minimal net fix.
+> > I started working on the main series and have a question on the ordered
+> > comparison for the respin. fn_sernum wraps from INT_MAX to 1, so
+> > comparing serials by age only works within a window of 2^30 advances.
+> > Besides a dst left unchecked for that long, a node that nobody touches,
+> > such as the default route's, keeps its serial while the rest of the
+> > netns advances the counter. After 2^30 advances, its serial compares as
+> > newer than every sample, so every lookup through it returns an uncached
+> > dst and every check fails, until another 2^30 advances pass. If my math
+> > is correct, at 1k changes per second that is about 12 days.
+> > 
+> > A 64-bit fn_sernum would avoid it, but with CONFIG_IPV6_SUBTREES
+> > fib6_node is exactly 64 bytes and its cache uses SLAB_HWCACHE_ALIGN, so
+> > nodes would double in size. What I have in mind instead:
+> > 
+> > - net->ipv6.fib6_sernum becomes an atomic64_t. Its low 31 bits are the
+> >   serial that nodes keep in fn_sernum, the upper bits count laps.
+> > - When the low bits wrap, a work item gives every node a fresh serial,
+> >   as fib6_flush_trees does, so node serials always come from the
+> >   current lap. Until it reaches a node, lookups through that node
+> >   return uncached dsts.
+> > - dsts store the full sample. A dst is valid if it was stamped in the
+> >   current lap and its serial is not older than its node's, so the
+> >   comparison is a plain one, and a dst left unchecked cannot validate
+> >   again. Nexthop-object dsts compare the full value for equality.
+> > 
+> > The cost is an atomic64_read per check and a full invalidation every
+> > 2^31 changes. Does that sound reasonable, or would you rather go another
+> > way?
+>
+> I think it's too complex and I don't like the work item that needs to
+> bump the serial number of each node in every table. Let's go back to v5
+> [1] with some changes.
+>
+> My main objection to v5 was the stamping part. A dst entry gets a stamp
+> of 0 whenever a FIB change (possibly unrelated) races with the lookup.
+> It is too coarse considering that this stamp forces a re-lookup later on
+> and invalidates an existing per-CPU dst entry which might still be
+> valid.
+>
+> We should take advantage of the per-node serial number instead of
+> stamping with 0 whenever the two global samples don't match.
+>
+> Let's assume we take the following samples (as in v5):
+>
+> G1 - Global serial number before the lookup
+> S - Chosen FIB node's serial number
+> G2 - Global serial number after reading S
+>
+> We should stamp with 0 only when the lookup raced with a FIB change that
+> affected it. IOW, when S is in (G1, G2]. The wraparound case can be
+> handled with:
+>
+> if (g1 <= g2)
+> 	return s > g1 && s <= g2
+>
+> return s > g1 || (s > 0 && s <= g2)
+>
+> It's possible that we will unnecessarily stamp with 0 (which isn't a
+> bug) when S wasn't updated in a long time while the global serial number
+> wrapped around so that now S falls between G1 and G2, but it's rare and
+> won't happen again in the next lookup.
 
-One distinction worth keeping clear is that the shared-local-EID
-rationale applies to an existing RTN_LOCAL route, not to a conflicting
-single-EID RTN_UNICAST route (which only hits -EEXIST because
-mctp_rt_compare_exact() ignores rt->type). Deferring that to the
-follow-up as well is still reasonable to keep this patch scoped to
-preserving existing -EEXIST semantics without changing duplicate-route
-matching yet; alternatively, rejecting a conflicting RTN_UNICAST route
-while tolerating an existing RTN_LOCAL route during local-route
-validation would close that gap here if the maintainers prefer.
+You're right, I overcomplicated it. This is much simpler and keeping the
+equality check avoids the wraparound problem altogether. I just checked
+that it also holds because writers only allocate the serial and stamp
+the nodes after the route is in the tree (bbd63f06d114, e87b5052271e).
 
-From my side the scope split is fine; Jeremy and Matt (and the netdev
-maintainers) will have the final say on whether they want it handled here
-or separately. If you respin v4 with the split, I'd suggest documenting
-the -EEXIST carve-out explicitly in the commit message (and a brief
-comment in mctp_rtm_newaddr()) as preserving pre-existing behaviour, with
-the follow-up plan noted below the '---' line. If you already know
-you'll send a v4, you may also want to reply on the thread with a
-standalone "pw-bot: cr" line (per Sashiko's note) so Patchwork marks v3
-as Changes Requested in the meantime.
+> Also, we should never cache a dst entry that we stamped with 0 since it
+> can never be re-used. Simply return an uncached one and don't touch the
+> per-CPU slot.
 
-Thanks,
-Nikolai
+Of course.
+
+> The validation and re-use parts can remain as in v5. A dst entry is
+> considered valid if its serial number is equal to that of its node. A
+> dst entry can be reused if its serial number is S.
+
+> > Also, so that a dst found in a table before a rule change cannot
+> > validate, I'd take the sample before the rules are evaluated and pass
+> > it to the table lookups, which adds an argument to pol_lookup_t. Any
+> > objection to that?
+>
+> Yes. I'm holding off on sending my patches because they conflict with
+> yours and this change will make it worse.
+>
+> I have a patchset that aligns the IPv6 route lookup APIs with IPv4 and
+> returns the matched FIB entry via a result argument instead of deriving
+> it from the dst entry. I explained the motivation in [2].
+>
+> As part of this work I'm adding a FIB result argument to pol_lookup_t,
+> which you could later extend to carry the sample.
+>
+> [1] https://lore.kernel.org/netdev/cover.1795537128.git.ralf@mandelbit.com/
+> [2] https://lore.kernel.org/netdev/20261203090236.GA2961542@shredder
+
+Works for me. I'll keep sampling per table lookup as in v5 and leave the
+rules for later, on top of your result argument.
+
+-- 
+Ralf Lici
+Mandelbit Srl
