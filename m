@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297842;
-	b=RgO1NyKW3XDmQ4oAnTh/SHgh+TxLWMtgfDw0VKvrgcfXke0uP0q57YFnsWhH4Wbjdei3
-	 MFE3ggGL9gta8EKrJbz/Z8yIr1WoG7zQKVfCZVxnrpcPvzWd0vyU1hKdh4DWchDnkckb+
-	 ySb3K6J/ihaExSTHUa/KLS/h+3aqhEPXarrUaYFVMESbhJlYC6U7h4vFV8ECbp93EQEMb
-	 2Y+S1ld9lX8KTdJzZQC/lrcrl9ds7Ob81/2DlkkmeiPQRNYurvLa/C/H8PfK2fAR3qn/m
-	 7VmJY4avPnBUqHPWhn+47YtGL2ngMZTJ+UkCj/RA5rtbZIh9MwIev6axRXc+Gu2nIkw==
+	t=1797298209;
+	b=bjUD69s1I4prPSfnmqxX32Kg+aOpljOKwtWo2kwKE7g+43QGC63W7uIFkhTe2RW95VN7
+	 IBtRCWZMmGCgJahRTCLsxI6QbFPrS6ZkSjcGN1HaIKWN4+nr9DQZM9DrsxO+6zwVsPWk9
+	 IRm7R7Q/vgmWDsFUk+u5HOj6fks+Ny+CgCW2Z7bUJBBCTIgEuu4WrvnSU5kZN/FqYQNyd
+	 Iq6LvxkFwjuFS2I6kLpkuIYIHfhbrm6qlXEtSsVZCrYvsJHxo2P9I6JnErN8ptJWlHjHj
+	 dunkuXshlnRqqYE8WTIJeReO+LCwjaIJGLiiTdltLMjZ1LAAE7fN7MMPNsoDlulnlVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297842;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UAJ5wDoj2LjqrBL23BOmarZl4+3GNYqUxOr+fEFcPss=;
-	b=45RImmsVjZ9pYohGehsDq9WsbWLsMqegwnzexSu/KbKbYpO+KK3CC7QaDhev2jPWIUbp
-	 xYBDJG7QbFR3OyR4F4UZkBA0/8AK7Y3rVeFjFF25NuwJ3njPY3nUsCJKhcxQ8w2o+5MsD
-	 yHa2mtGnepYr3x6r4FJZU1nbisSFaMKvnJ3nF9Do9GjUrxdQfQhZUsq8hRTbkpe2iZpbs
-	 uhCVOvWe1a/AfQ83vEMRzwL9YxMCJ6BNPDl3opvoRVW0MInWIk/VT0sZnpPkcxEm+7V9J
-	 K33WeZeSqNeHnK4sWKYomWhmtFZmRJD7METf40VPSH0w0TFNfUuufP86TbTjbGUyPWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298209;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=8OHCZLDnuH0QNw+2lLoIGccMnEnXjXcJ8/ODOtiH5W4=;
+	b=f3nD9hxIRjclGIDEcHoq2fhETy+0Vv9D/kqy1RsA3wn+l1fqSIt2NfrkDrGY4/hX57TO
+	 F+hncv5o5mTBAxe0xU9liNykiD7dFZ93jeCjXQiHj0TnUCSwI1KzAdeYox7eLMnt+lpNz
+	 K/dFuO5GaGQdVnndQJA3DXZJVPeeDrXgcONx22mVuAnZEtBJIIgo0ox1Xp5aYuqs/V9Og
+	 gEYSJqWBWJaHR0z/ejJ3ZX9JgXjKmoT1RGC/lb98syV+6ZLXOqdLPhACBkhI0n/vdEumL
+	 H/m95NOjS/JRb+WF/5SBsMDvAqPq5KCkE5mGe1QDzCmm06r4P66/W5eXUzDJXZSPXFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dybUntmm;
-	arc=none smtp.remote-ip=95.215.58.236
-Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1wcKVk5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFB7606A326
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:24:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFB7606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF01606A32E
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dybUntmm
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RJVkCYqrOFEn7efwJytHJOzowSQnUfFC4UW1VXU/1nI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797297839; v=1; x=1797902639;
- b=dybUntmmgx/4YYCICqH6uGkkJSP5iz9U/WqT4As5K0WgIYbeUSlCYuBjj60n9itfikII6bjV
- 2wGbTk9ZPA7GwxgUKltBFOGoAnBrt15C1qSqxXex4bqnETfergZP3yzTpS45OKwt8po1QTbfiTv
- 4MaIer12spUOJ+c1U1HYPYko=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 7781d002dd6693dc;
-	Tue, 15 Dec 2026 01:23:58 +0000
-X-Mizu-Trace-ID: 7781d002dd6693dc
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 09:23:44 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>,
-	Jiri Benc <jbenc@redhat.com>, Edward Cree <ecree@solarflare.com>,
-	Edward Cree <ecree.xilinx@gmail.com>,
-	Jesse Gross <jesse@kernel.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	David Lebrun <david.lebrun@uclouvain.be>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Nick Hudson <nhudson@akamai.com>,
-	Max Tottenham <mtottenh@akamai.com>,
-	Anna Glasgall <aglasgal@akamai.com>,
-	Mathieu Xhonneux <m.xhonneux@gmail.com>, netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net v3 4/5] ipv6: clear encapsulation metadata after SRH
- decapsulation
-Message-ID: <ayCWoKtToenIAVxk@fedora>
-References: <cover.1797260836.git.kyuwoncho18@gmail.com>
- <5394d52ad7a1d297db74fd491cc453578304ba2c.1797260836.git.kyuwoncho18@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1wcKVk5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4AF1F01564;
+	Tue, 15 Dec 2026 01:30:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797298209;
+	bh=8OHCZLDnuH0QNw+2lLoIGccMnEnXjXcJ8/ODOtiH5W4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=T1wcKVk5DXxWIwQtLJ+QT6X8CUUOYSoElRIEXgCsvFMHM5hXI55OvTcromoxWpkIs
+	 45CsrVz/5qktAPwdZ7czOvB9GUGJkr8PEqgm3xGk2FVkgOH0+zMeto1SUzNfJlj+k9
+	 7aWK9eKukCdKQbJBfdOhKihKlLhKET4hEbwdHiV2xCvZLgV90X/1y7C07dcGC0N2XQ
+	 U+nH7m/bmtnd6nvk5NoKJ0KIiIjbJA/RKOqJj5p3CR3ShzStmiInhkND2QxWH1o5a7
+	 Pr1XG7aCu5j6xn0udluwhnZycm+5Uiv5qnJikPgyHSwmMcdOVvw3K69+ZoV2uso98C
+	 K+sw9moa/ftMA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 710393805DAD;
+	Tue, 15 Dec 2026 01:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,54 +53,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5394d52ad7a1d297db74fd491cc453578304ba2c.1797260836.git.kyuwoncho18@gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v1 net 0/2] tcp: Fix VRF bugs for bhash.
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179729820814.3783616.14596726608837719475.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 01:30:08 +0000
+References: <20261209114629.3120399-1-kuniyu@google.com>
+In-Reply-To: <20261209114629.3120399-1-kuniyu@google.com>
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ joannelkoong@gmail.com, rshearma@vyatta.att-mail.com, kuni1840@gmail.com,
+ netdev@vger.kernel.org
 
-On Tue, Dec 15, 2026 at 01:13:01AM +0900, Kyuwon Cho wrote:
-> The SRv6 and RPL receive paths clear skb->encapsulation after removing an
-> encapsulating routing header, but leave the inner protocol record behind.
-> Nested encapsulation can therefore leave inner_network_header before
-> skb->data after the second decapsulation.
-> 
-> The stale record can later be reused by an MPLS push and reach
-> ovs_fragment() as a negative network offset.  Use skb_clear_encap() so
-> both routing-header receive paths invalidate all encapsulation metadata
-> when they expose the inner packet.
-> 
-> Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
-> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
-> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-> ---
->  net/ipv6/exthdrs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c0..ed4d45c6db1c 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -406,7 +406,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  
->  			skb_reset_network_header(skb);
->  			skb_reset_transport_header(skb);
-> -			skb->encapsulation = 0;
-> +			skb_clear_encap(skb);
->  			if (hdr->nexthdr == NEXTHDR_IPV4)
->  				skb->protocol = htons(ETH_P_IP);
->  			__skb_tunnel_rx(skb, skb->dev, net);
-> @@ -514,7 +514,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  
->  			skb_reset_network_header(skb);
->  			skb_reset_transport_header(skb);
-> -			skb->encapsulation = 0;
-> +			skb_clear_encap(skb);
->  
->  			__skb_tunnel_rx(skb, skb->dev, net);
->  
-> -- 
-> 2.43.0
-> 
+Hello:
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Wed,  9 Dec 2026 20:45:37 +0900 you wrote:
+> Patch 1 fixes a bug reported by syzbot, and Patch 2 fixes a sibling
+> bug found while fixing the first one.
+> 
+> This series is related to another series that I'll post to net-next
+> to forbid SO_BINDTODEVICE and SO_BINDTOIFINDEX after bind() / listen()
+> because it confuses SO_REUSEPORT logic.
+> 
+> [...]
+
+Here is the summary with links:
+  - [v1,net,1/2] tcp: Don't allow changing l3mdev between bind() and listen().
+    https://git.kernel.org/netdev/net/c/3626f6e14648
+  - [v1,net,2/2] tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().
+    https://git.kernel.org/netdev/net/c/c104c8e6afc3
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
