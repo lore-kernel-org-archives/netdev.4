@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365167;
-	b=fkBAxBAAx6/05ilStINH1l+NyeJTQtbNv6WpQ/KTX9+nHDZla3kIdwdulaWq9PhUyoib
-	 k9EEpvHkjxnu8LcSNuBRX1wVexBuNINJ6YOhW0Lyv3r7RRtdwhOwagSqE5lvGOf3alXAL
-	 MpmPQOyr8u0u9XC0gDY4gwhp15o2VaHsiycYykPbHst3By42qEJw4LKXHToGaLh566SP+
-	 zNkACiHRkaXjMlSW9QwymlOicLgJd45ft0r6VLU7P/BAicJ1OFfDPokowe4mPX2q6lVNR
-	 S4EFO2RRz5jTyeWVkAuzqhyekob5ioLni90/YXUEek1vBKiIASAigX+1rALSqiKDpmA==
+	t=1797365168;
+	b=C/CotoXGC8601Nw8T6o15Dw6nWjKI18yQFoxoR8he8+KZ50s0lM0zvY4nyBekjkgFyLi
+	 pCLEqxUOXOZiMDSeums3mivPmOnP2310sEVkdAyXZJqJY3zdu7bYRpEIKHzHSISOrUEhC
+	 LMXJP7wapcL6J4wDJLwE1y03utkXbtvfIo+2Ny2I2xyHy1HRGjKaVLbKItCV8rwB81k0s
+	 lHGv0AE+aPUVxSHZHzHyZQO9u3NjbbWxoepNq8UVRZXhGhc4oesevCxb6i569OeOuiZhB
+	 eeHtCvEB70XHsObBsWTzceGgFR62V4tNh4kGorCjMN/RN+7nnaeY5czLOXPMXfzc1eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365168;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sYJCLVTPujORMPsuRzW8IjneQl/ptjBc7KBB9X6JW9I=;
-	b=rFfNHb8tqaT7BFdLfbMBOOpF6Z9YsHhojnXQqowIgxOo915FvHPEQWeJtYARRr67mnsw
-	 jBTlT72XB903T3NIfvzfEtyfK5dNYYu0kXuH19ESv8VlziEpBHcHJ/B8hrAnr3CO4l8+V
-	 uyk/Fr2/t5W8imoSqVlZNRcGcdygxTYdfZqblYwEGx2bqt8bqlor26fOlAbYnZqcSBWx5
-	 5ahyMzPZbwYAjWAgQeRSN7OP7mDHaSERTZU7kyQcPElUlhv4y0cvVGgw20/pdJfcC9Hbk
-	 nEl3sTLPJNsLkbcuBCb2nYb5oOWH6Mp6EhY+t67PmMnaXadZYzPEEfLhDu1aVws/JpQ==
+	bh=t7VUugmM06OcG2P/hwCFTUyMAqJsCVr6tO0EbHZXjdE=;
+	b=kY1PifEYBMCAUWY9r+r1R1KVYVdcuEA20J4MsFZswjEM+ge9876Q79EhViUtBvZeBotf
+	 iuq/ckd/pyQZPFWHfL06RGmZpK5i/REGW1Jc2Ilt5Fj4EFP0S+AJBOJEk/QcaAbJPkDSq
+	 kD0LsWfKG97oP4oulDsW6LRSkGaVCLmQC+F7REG4fB8SH0AmtOeHoWsbN50zpxuRb8sBb
+	 CGBPwgm1CVA2axCegIdmun90wUQtJIS9dqUDZq9R4AOj7eoceL6xo9x2rZeSufluqimL4
+	 R++dgcEkYKuGCK9MgiLGH2eCGpFfcMl+wL1sX8t6AM0JkKA4d74nhP49l9UU/MkRESw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x/BBmEYU";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuV4Gxmy;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31FE606A339
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:06:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A31FE606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99050606A321
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99050606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x/BBmEYU
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a2a394335so1696199eec.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:06:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuV4Gxmy
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a456f1491so2901865eec.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:06:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365166; x=1797969966; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365167; x=1797969967; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sYJCLVTPujORMPsuRzW8IjneQl/ptjBc7KBB9X6JW9I=;
-        b=x/BBmEYU9fctjiOIFpttvbdt/1Jiaih7qOuiDfa6oFOEMkuXqG/8s9dY+0FimbmpUq
-         bl0ApTINX1iK+KI9bhkGTOwogowNBU4GqUOqKM8MB6f6MsB91N8IyV4CIis9e7RAPi8n
-         HdFputTb5cLMeSugp/kziaYRQSO/x95agnAIFpD1mOL9/cw5/SI8Ic6B9XeloGkeOGze
-         K57Ptzx7c0Hlk2teP/gwCsJbZDZqbFG+Bl5rWYDJDlMEVbjt+ETr3f6zXFhSKyVLLbxb
-         slp/Tr1RPuq72br9tR8R/INesaYgMONF9SZ9oFANkHjpX6r8uT07b8DU5GMUqTFS+yJB
-         Jqew==
+        bh=t7VUugmM06OcG2P/hwCFTUyMAqJsCVr6tO0EbHZXjdE=;
+        b=cuV4GxmyL2g5PouslK1Lzr3Hx6SeGZJcyFoASpLjTr5zkSjp0FKsVW2xEUD9EcxWY3
+         EeOrHFYZ5PtljIMrCFecctzo7T41cVbQFNVu9iZUMfvNA6f4MnD5VXl1fCpJjKpBUJSf
+         O51p+s8eoMoMBIEGd9Glk9jqBjQ6bZwgoZ+a+0HyRcgvxXeX6nIR9A6aDL1gIHs7MA9/
+         2IDX7jQ0/5mBvu0cjNDW9BiocZ1Ll6jN06jlnkk09HWWvl2Uenf9SY6KupGUJ1Q7d4lI
+         51vH41ii4pvKuQ2RaIzwWBPlHV6w8ZFEy0Rxj/SKergJqKSmAVaa0sDWdO8RYzBcU+h5
+         AAzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365166; x=1797969966;
+        d=1e100.net; s=20260707; t=1797365167; x=1797969967;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sYJCLVTPujORMPsuRzW8IjneQl/ptjBc7KBB9X6JW9I=;
-        b=tNfNnJnv5Hr/UY5YJ72HogNMsiS1c4VyTtJlrz2YLYc+uvIXBaB2kMylltW6uYynKe
-         dB916dNPDbyyzXFIpB4EiGG7bQ805Dyy5XalWPBcAOH4p+e7duqUJXEIIbFfX7aLYynf
-         WUN2X0wuA2VfYXvJJJFEfUKqTiCDwliZeefq7Y4H3pbLr8KA6gpkaUHVRKOe8lHbfeAY
-         TnXq2FBIAuEl8ljHHL0Ql6Hf24j2VsNZ8kS6ax2vLsM7POdmGo864BcvoY304k9CYspY
-         djnaSR0blmvLRJvpPaIbAoyQRBtCh74IqwsPmTCHVezDS/C8cN+FFyXSmVJJ+e41x9M0
-         +S/A==
-X-Gm-Message-State: AB4q+uExa0FBavfALaHQ/FSlCFCreJ8pSyx0Vwe8jljDDV8rZiB1v6gJ
-	WoaaQX5pnDD+nKIpy5nCd4MXYObQxUWhmB+fNKaF8YLVOAdpnk7PUiHfR3aQnw==
-X-Gm-Gg: AZFdTZf5xEyfg6WZ/2sz/GKMV7B7J738EdkFvouYJcDzPrvEgZ6YyzuJ0AIqhFNLFSV
-	MRPjUqN6kffvOQYfqkM0N8PdKG8U46iYE2oj9BCOsj+QmUFwF6YGV4xgqNW51soA71nw6bdEDQc
-	nSbjOKb4SQDjS77Sq2CzXniXyVXCdoV70IA7cqHEtzhqSdBQkoPVlJnnok9gneQnBXihm1/GdP9
-	opWdx3Ham6R1WCCPrFGy2HjKmtKK94+sEdduxfEMumiuSBlZYSXTp9CIR1pZqUo8bkca8wHar0l
-	e9ogawAMGy1yvAMhAYg2I+OZMiEB5tjbaebmG+cqsNGav2gS8lhJ9XFM35tq4dIiDjri2GSCGlV
-	dYmdGbh5xNhp6Gyr6b1Cu2qjUoZep9tscWbI+7rwi4Hr8kgGjWbDgbI1V15ldG7b0eG5rLRi4vI
-	uoSZ50pemTM44Ci73tEhXwVwGLBXExsKNbYsRqFM1AS2jOVgxqRq4KN3I3ENWIjVSNWxwf702yT
-	yCpu+BnRtqtFcOOWwNYMNnxAuf1Vz4la4bHDyf8CeWIuqAlBTXA+IHoFzt/LfzML8CNDPFfiYxR
-	xCSA9TibMwc6FcAPsexw9VtUJun6vBAxpw2PSWJjpTbVZ8TqWRwn9t6OSuN0jmXYiw30l4n+JX/
-	6XsqWPiqvkYLBEhPIjEboN0opDNDI0N8H6AggyK9S9FXL/g==
-X-Received: by 2002:a05:7300:2202:b0:386:a3fe:44de with SMTP id 5a478bee46e88-38a5446035emr551141eec.28.1797365165559;
-        Tue, 15 Dec 2026 12:06:05 -0800 (PST)
+        bh=t7VUugmM06OcG2P/hwCFTUyMAqJsCVr6tO0EbHZXjdE=;
+        b=HmKFtHqQw4SlEVE2f/hv/FI9j2MfnmE/7MNBYsTqQ3hglspmDGW6TkfjUGkRzZSsA5
+         4pYgMYTseE9U2sNvEv1gzBzgMRM4orBVTB+G/rux4yjS4tQnmoPnAHqLzvgqm/U05vFU
+         thuVj4WZ3nfQeazWoCWCAPC4vAO2J496+eEZYZVTGc3CXC2+fz5ijFnApgh0WvNqFJHY
+         OugLlIL5NtGqLqfI7r5LoL5pVTAbbLH5Z6SIWqaZkDtttgqb0WSJOB3pNJ1H2LUA9wli
+         2xgcVfoYZWfVBhbVfnVPe956tDKFBO5HfsB8kNiauRQdokAcuzIht8r+/qD3MfnP717V
+         qFnw==
+X-Gm-Message-State: AB4q+uFdziGRYqtXsOOb17Cf421UFEF4FnPr43Kt/Jj09Z9FvpKTG8jW
+	NUCwsPlberrZsYmeNscdjKY+TMKvyXW45KiTkf/5B0dH88Excv0rlUkMnwb7MQ==
+X-Gm-Gg: AZFdTZeTIf51aSSyOb314+ldUSq0TWro3w7el3ohuNusHHqZQhzsLSmk81PeR0bjewN
+	9ndaMcW/JOhQMBRG1T5EOGBSYhIMvUPSroK3O0bMjxLdq4mGsogeMKmF6MHxlB9yzzOZI9p/Ex9
+	dirfEn2HnIhMi8gG9lLyKh1QPcOU7jLO+ldvQZCdadrb4qYZ0a4PsXUTVKQpsDX9C67FNkLOvML
+	ghk4gTi5vKfb/7Dp3VBce4ICSs1XGCi85TL1ucz/Cm26LKxmgDqWstmVFAxyHlFhKh03B9T+PNK
+	keHRUM5q2r/sKd2+vs8//6U5XOVGyIYJw5GNOvgJd2YL+3xZMaVPfbBNKkORR0eRPDno5R8RAh4
+	lvOCHBwxMa2lv2v3Oj3YWYypKPdhl2aQ9tbTA33sy2dEIu8kVTuIDyhzqOAau4k+M58O2Eo24T/
+	jc3w/IexpbadH5AoE6muzSRRifThHVpyOm0vPWnGzx/YNEdOB/9EFDCJDuPrAAhCk/vOrOqYJDj
+	1omNHyPpmYPXX7eR0XGrgi2iQkR7g4A2AhkLvXqo6O3ss/5+tghxQ/shS+4sv7Ku4m5ePCcI+mY
+	0d0pemsE+CtigzrYHT1cVaXC8r+MREPaySqBsY6QlzlSvGMgkET12gIqTY3R322wzmlrQd/BsHm
+	8ElMNT1Jo2Bu3/2LahyoxV6S3+PKBK3Hsh4GHowE7HzEpyg==
+X-Received: by 2002:a05:7300:f694:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38a545dce06mr587069eec.9.1797365166434;
+        Tue, 15 Dec 2026 12:06:06 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:2222:bbe6:49b5:495e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm1643921eec.19.2026.12.15.12.06.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm1643921eec.19.2026.12.15.12.06.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:06:05 -0800 (PST)
+        Tue, 15 Dec 2026 12:06:06 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH iproute2 7/9] tc: red: send max_P 0xffffffff for a probability of 1
-Date: Tue, 15 Dec 2026 12:05:56 -0800
-Message-ID: <20261215200559.1930298-8-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2 8/9] tc: filter: refuse a pref above 65535 in show
+Date: Tue, 15 Dec 2026 12:05:57 -0800
+Message-ID: <20261215200559.1930298-9-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261215200559.1930298-1-dave.seddon.ca@gmail.com>
 References: <20261215200559.1930298-1-dave.seddon.ca@gmail.com>
@@ -100,119 +100,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"probability 1" installs a smaller probability in red, gred, choke and
-sfq:
+"tc filter show" accepts any 32-bit pref and uses the low 16 bits, so
+it lists the filters of another pref:
 
-  # tc qdisc add dev lo root red limit 400000 min 30000 max 90000 \
-      avpkt 1000 bandwidth 10mbit probability 1
-  # tc -d qdisc show dev lo
+  # ip link add d0 type dummy
+  # tc qdisc add dev d0 clsact
+  # tc filter add dev d0 ingress pref 4464 matchall action drop
+  # tc filter show dev d0 ingress pref 70000
+  filter protocol all pref 4464 matchall chain 0
+  ...
 
-shows "probability 0.915513".
+70000 is 65536 + 4464. With pref 65536 it lists every filter.
 
-max_P is the probability times 2^32, converted to a __u32. For 1 that
-is 2^32, which does not fit: on x86-64 it is sent as 0, and the kernel
-takes 0 as "derive max_P from Plog". Add tc_red_max_P(), which
-saturates at UINT32_MAX, and use it in the four qdiscs. A probability
-above 1 is saturated too instead of wrapping.
+add, change, replace, del and get already refuse a pref above 65535.
+Do the same in show.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-Before, "probability 1" is shown by "tc -d qdisc show" as 0.624995 or
-0.915513 (red, gred, depending on the thresholds), 0.610347 (sfq) and
-0.000762893 (choke), and 1.5 as 0.5. Now each is shown as 1. A
-probability below 1 is sent as before.
+A pref up to 65535, "pref 0" (every pref) and a pref with no filter
+give the same output as before. The error is the one show already
+prints for a pref that is not a number.
 
- tc/q_choke.c | 2 +-
- tc/q_gred.c  | 2 +-
- tc/q_red.c   | 2 +-
- tc/q_sfq.c   | 2 +-
- tc/tc_red.c  | 8 ++++++++
- tc/tc_red.h  | 1 +
- 6 files changed, 13 insertions(+), 4 deletions(-)
+ tc/tc_filter.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tc/q_choke.c b/tc/q_choke.c
-index c1f0128f..aaf06aa9 100644
---- a/tc/q_choke.c
-+++ b/tc/q_choke.c
-@@ -156,7 +156,7 @@ static int choke_parse_opt(const struct qdisc_util *qu, int argc, char **argv,
- 	tail = addattr_nest(n, 1024, TCA_OPTIONS);
- 	addattr_l(n, 1024, TCA_CHOKE_PARMS, &opt, sizeof(opt));
- 	addattr_l(n, 1024, TCA_CHOKE_STAB, sbuf, 256);
--	max_P = probability * pow(2, 32);
-+	max_P = tc_red_max_P(probability);
- 	addattr_l(n, 1024, TCA_CHOKE_MAX_P, &max_P, sizeof(max_P));
- 	addattr_nest_end(n, tail);
- 	return 0;
-diff --git a/tc/q_gred.c b/tc/q_gred.c
-index 956fca97..38ad474a 100644
---- a/tc/q_gred.c
-+++ b/tc/q_gred.c
-@@ -264,7 +264,7 @@ static int gred_parse_opt(const struct qdisc_util *qu, int argc, char **argv, st
- 	tail = addattr_nest(n, 1024, TCA_OPTIONS);
- 	addattr_l(n, 1024, TCA_GRED_PARMS, &opt, sizeof(opt));
- 	addattr_l(n, 1024, TCA_GRED_STAB, sbuf, 256);
--	max_P = probability * pow(2, 32);
-+	max_P = tc_red_max_P(probability);
- 	addattr32(n, 1024, TCA_GRED_MAX_P, max_P);
- 
- 	vqs = addattr_nest(n, 1024, TCA_GRED_VQ_LIST);
-diff --git a/tc/q_red.c b/tc/q_red.c
-index 45e37e56..d07de4d5 100644
---- a/tc/q_red.c
-+++ b/tc/q_red.c
-@@ -171,7 +171,7 @@ static int red_parse_opt(const struct qdisc_util *qu, int argc, char **argv,
- 	tail = addattr_nest(n, 1024, TCA_OPTIONS);
- 	addattr_l(n, 1024, TCA_RED_PARMS, &opt, sizeof(opt));
- 	addattr_l(n, 1024, TCA_RED_STAB, sbuf, 256);
--	max_P = probability * pow(2, 32);
-+	max_P = tc_red_max_P(probability);
- 	addattr_l(n, 1024, TCA_RED_MAX_P, &max_P, sizeof(max_P));
- 	addattr_l(n, 1024, TCA_RED_FLAGS, &flags_bf, sizeof(flags_bf));
- 	if (qevents_dump(qevents, n))
-diff --git a/tc/q_sfq.c b/tc/q_sfq.c
-index 5ed1ad07..e43409ed 100644
---- a/tc/q_sfq.c
-+++ b/tc/q_sfq.c
-@@ -188,7 +188,7 @@ static int sfq_parse_opt(const struct qdisc_util *qu, int argc, char **argv, str
- 			return -1;
- 		}
- 		opt.Plog = wlog;
--		opt.max_P = probability * pow(2, 32);
-+		opt.max_P = tc_red_max_P(probability);
- 	}
- 
- 	if (ok || red)
-diff --git a/tc/tc_red.c b/tc/tc_red.c
-index 700a9212..14548568 100644
---- a/tc/tc_red.c
-+++ b/tc/tc_red.c
-@@ -44,6 +44,14 @@ int tc_red_eval_P(unsigned int qmin, unsigned int qmax, double prob)
- 	return i;
- }
- 
-+/* max_P is probability * 2^32; a probability of 1 does not fit */
-+__u32 tc_red_max_P(double prob)
-+{
-+	if (prob >= 1.0)
-+		return UINT32_MAX;
-+	return prob * pow(2, 32);
-+}
-+
- /*
-    burst + 1 - qmin/avpkt < (1-(1-W)^burst)/W
-  */
-diff --git a/tc/tc_red.h b/tc/tc_red.h
-index 3882c831..2ea36c6c 100644
---- a/tc/tc_red.h
-+++ b/tc/tc_red.h
-@@ -6,6 +6,7 @@ int tc_red_eval_P(unsigned qmin, unsigned qmax, double prob);
- int tc_red_eval_ewma(unsigned qmin, unsigned burst, unsigned avpkt);
- int tc_red_eval_idle_damping(int wlog, unsigned avpkt, unsigned bandwidth,
- 			     __u8 *sbuf);
-+__u32 tc_red_max_P(double prob);
- void tc_red_print_flags(__u32 flags);
- 
- #endif
+diff --git a/tc/tc_filter.c b/tc/tc_filter.c
+index 31f27b1f..90924be2 100644
+--- a/tc/tc_filter.c
++++ b/tc/tc_filter.c
+@@ -665,7 +665,7 @@ static int tc_filter_list(int cmd, int argc, char **argv)
+ 			NEXT_ARG();
+ 			if (prio)
+ 				duparg("priority", *argv);
+-			if (get_u32(&prio, *argv, 0))
++			if (get_u32(&prio, *argv, 0) || prio > 0xFFFF)
+ 				invarg("invalid preference", *argv);
+ 			filter_prio = prio;
+ 		} else if (matches(*argv, "protocol") == 0) {
 -- 
 2.56.0
 
