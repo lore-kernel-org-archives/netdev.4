@@ -1,103 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.222.82.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797347925;
-	b=jLnanL1BgFRPd7yExZghpM2tiYT0NHTlweXdsG+/e7whAms3NP7hn4+GODF3qJ5KZjqR
-	 h9/FF17nEjLAQGJTGYfiXsvnStH8zQF0D+icFy5NRIQgDfWd3nO0tQ/s51NKV3MMEqmWE
-	 M69IC6/lv9h3WZjchZywY/kNKPpMYKEzO3KmC4wQAWjDvL6UQ/tGjoCIl2AP82svs6JkQ
-	 JY+yS1nJFduZ11fO34tA9PxMgw0W3iw3Jk1JXNjFM0kPSQauvOZNyqcncz9P/qz/ZeqYC
-	 pBvUN5c6Wt1Y153u1wMADJ9DohoLqPxWdG1THkvyEf67aWgvJnRmIRI68EHTJ8BNtZg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347925;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BESS-ID:
-	 X-BESS-VER:X-BESS-Apparent-Source-IP:X-BESS-Parts:
-	 X-BESS-Outbound-Spam-Score:X-BESS-Outbound-Spam-Report:
-	 X-BESS-Outbound-Spam-Status:X-BESS-BRTS-Status;
-	bh=h5i8nGAnfdec1+Kz3OFqSloPvsfY0atjnuTiNz5dH2Q=;
-	b=SKwwmfk2dhhrrAYpNGA/5cfkIEI3bD2fr2xBvDDIWgAgw9i1PqCTJMdxQNd4Wt18G6/z
-	 FDLx/mAiGwoU739QVTxZcori9MoODodJf9RdM7RN2MXRnWJ83cswTR7ne2RYjgf/usovJ
-	 pIGYqnxxJ79XXg1ms1ZLoyVH2Sax9jamYyItH9t6Uoi3dIJsYE7uzl9lwW4p439WVVJsl
-	 du0qaSPyGk8nkwPN+mTme4CQMbNJPgsJWxjTZ3vvNLyrgsgrbERu5Fmk4bdO17UI1q9Rs
-	 c35XSAtVgA7FCaqvv69kDkho7loQF8WZbMMumgueo/iL0K7bxU2b1JOo3JjoXHYiepA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ddn.com;
-	spf=pass smtp.mailfrom=ddn.com;
-	dkim=pass header.d=ddn.com header.i=@ddn.com header.a=rsa-sha256 header.s=selector2 header.b=fRNL4UwR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.222.82.124
-Received: from outbound-ip191b.ess.barracuda.com (outbound-ip191b.ess.barracuda.com [209.222.82.124])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797347954;
+	b=ESX7fcbjKcKCmst36xYcNXblfpobxGq6s2+j5KbnX8O8nQN1MOMhqI1WP64Ex54dnI9h
+	 Z0+Ct46ZppJc+TZ8pQuxOAtvnQaNUPPdfLm7tzavjDWTelbwi6xPv8IW4Zz/OZmuoRaDI
+	 X0a0G9pS8StQCn+Ns5NFqb03MCTnCz89Bdo2fAmesPcHySHt7EHiW5SyUhCGdd2ull1LN
+	 Hk+nBVRgjMN471pFMD9GW7+Trk+C8ZjGiCFHoDzYe5aCpJqwPlIndO5YX9HNNq37HXm6T
+	 9iXDtRuhSO9z7OhGlERp1xfgDn6v94uTF7gjFpB/DcjZ/bduHouLRnGNjMwwk7UPObA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347954;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7hkourcSE9CavP9AFzvu9cGoIdsYPD4wYDqJZ4E9fAw=;
+	b=Z+U5ZKJr+Kw3Ktar4W4PTWz/LZ4DWcsShozpysQh1M5mncRUHNeCy86y7OrCD8hTMgeW
+	 nCKQaY+Zitzxq3QahAVdzGBe8tcY70rM/ZiaGwhATYc73NwzjsEW1WLi9I4YOiDs2WNsx
+	 XyxrV4rHoeJHQNCPO/64B0iEkRymC87cZ6w8gu/6BYvll7BmAmfxCZ+DH0iHZnM2hi/jZ
+	 zbi9p6TN2E/cQh8/SOBMCp00uLCX/iL5rFv8krSbKccpN9RKflcqGthEBzWhNUfLdTJ5w
+	 6Zbe+pzESy9xHLRU1mP7WrI5OpNX3pbMUSxZIENBd1NlWsBQGkoxZ4f1vffCl6A1q1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ERG5jTmm;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85DE60A5BCB;
-	Tue, 15 Dec 2026 15:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D85DE60A5BCB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ddn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ddn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C655606A334
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 15:19:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C655606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ddn.com header.i=@ddn.com header.a=rsa-sha256 header.s=selector2 header.b=fRNL4UwR
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11022138.outbound.protection.outlook.com [40.107.209.138]) by mx-outbound18-80.us-east-2b.ess.aws.cudaops.com (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO); Tue, 15 Dec 2026 15:18:22 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WMwfux4wtpqBG0SJSPT03zTO6TVnBkJznBda0ApgUjKoOFdu+qnz9S+5c5KiUCX2yyS09lX6qIKBKuXPW1xE3qf4tXTEu7oxScwVLWP0VxisCS2sNvakDEdUGC89mcP4BbSROZ3cQsfkbkePQeDAzRF2v1C9NDXmA8aq+lCgLaEAvbAYNsWgnNtPn0J0Enc3vnj8j9aq/jc14SJ0NOsEx2PcIJ4i7B2JQBRD3WYfDmsm08PCYbEIdEbyFMx3sx9kM4V3DlZiEhRW31qhBPMzGkOW4WpnB1Q80rYkPNE8QLOXd4WWHkK+sgwzvhZm/eypFFvY0Qg7NFUG2q95/XTsXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h5i8nGAnfdec1+Kz3OFqSloPvsfY0atjnuTiNz5dH2Q=;
- b=s6D/3c8OsCVIV3UDA/HM1Y9A3VEp/2WUHv1qVmcpBif9QnI68mbEtC0ySi79jOm8ZgC50dmqnc06wW1kiguULGlsg8ikptHfgubTklSKuic4gcz3lqVXpmwe8ZIrGscvyHP7yQHA3Bh35YybvyhfVNllZ/6HnWXagnptbOdNz1nap8ruPOX7P6JjrGUb9OfuPv2ypJo9yaznlOXsdTfxm1cLs4ONUZGFHptuqOFJO0ftWqK5DqCQQdKCaEGZU3Ap26TV1GK7tkBrOBR9erx87TnRplaRrpWjKWrw7Geelr4eMYfg+DTjsWhnbxZXX+Bvh7WS5SxOCoMcKBLjH6IfOw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=ddn.com; dmarc=pass action=none header.from=ddn.com; dkim=pass
- header.d=ddn.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ddn.com; s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h5i8nGAnfdec1+Kz3OFqSloPvsfY0atjnuTiNz5dH2Q=;
- b=fRNL4UwRRBzh2t6wOodGCI7iIZkIsGO1l5RWh7ZbShdQ3n5EFAjtdA7P5OiDxAxCMktrPWN8zp8z4j4mHpmEdeNfVoMrb/SV8nV4sME2RWTF2Ggk7/sTmckBXsogcBjlEgsM1tWLt+p7eLEDyapComfq89buw0PsmhU3oTsgveo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=ddn.com;
-Received: from SA1PR19MB5570.namprd19.prod.outlook.com (2603:10b6:806:236::11)
- by DS4PPFCCDA0318E.namprd19.prod.outlook.com (2603:10b6:f:fc00::a53) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 15 Dec
- 2026 15:18:08 +0000
-Received: from SA1PR19MB5570.namprd19.prod.outlook.com
- ([fe80::6167:d6e1:2c7b:a9d0]) by SA1PR19MB5570.namprd19.prod.outlook.com
- ([fe80::6167:d6e1:2c7b:a9d0%5]) with mapi id 15.21.0709.005; Tue, 15 Dec 2026
- 15:18:08 +0000
-Date: Tue, 15 Dec 2026 16:18:02 +0100
-From: Etienne AUJAMES <eaujames@ddn.com>
-To: Tariq Toukan <tariqt@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
-	Feng Liu <feliu@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	COURRIER Guillaume <guillaume.courrier@cea.fr>,
-	Jean-Francois LASSIGNARDIE <jean-francois.lassignardie@bull.com>
-Subject: [PATCH net RESEND 3/3] net/mlx5e: IPoIB, open PKEY child with
- max_nch channels
-Message-ID: <45d661ce65c1e303b805668fbf2afe55a4b867c9.1797345886.git.eaujames@ddn.com>
-References: <cover.1797345886.git.eaujames@ddn.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797345886.git.eaujames@ddn.com>
-X-ClientProxiedBy: PR3P191CA0055.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:102:55::30) To SA1PR19MB5570.namprd19.prod.outlook.com
- (2603:10b6:806:236::11)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ERG5jTmm
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so7400045e9.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:19:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797347952; x=1797952752; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7hkourcSE9CavP9AFzvu9cGoIdsYPD4wYDqJZ4E9fAw=;
+        b=ERG5jTmmFK0weiO8ZdcjCE4VzxpRyW3IrnxBa7QFDqOfWb/lwIgd5GbtB70jDRtKVk
+         QlL5QHMoA26c+odq+SbFx8BMckIUuOb7vufCNvfRYK/MyMjq+gQ/fnQwo5XJI4euhMDl
+         No9ruy+emYvGiBWr7BTV9TF0KvbYxQN3evVIrFUUlC3eEqjDZyaVJRI6Lag9unAJun1A
+         5eA6ucgEZlVcH1T9D1xzKdNAjJWncV4vakVIBfrMS81wJbK2gq8JVDtzZ+G/q9azfFap
+         4pSUXHmnX1FtOlkv5GIFHgxLn5/n16HrUUhWkxI9fBmSaN8LQYkA4Uy7BOCRjS+S3E07
+         j65A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347952; x=1797952752;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7hkourcSE9CavP9AFzvu9cGoIdsYPD4wYDqJZ4E9fAw=;
+        b=J6peteHcalWjF/PB3clQ1BU63nuHoXST6dsIlkmjg11xi9zkke1r7jwTF/62aM1xh6
+         swVqw6UN8Od9zqFwe0TmwCzh8zgk0UH4+VogRtdOCmBOWt/W7xY1K5+hdtC5XjbPE6VT
+         xXJiqCIUP4qHNuPrq03jbKKM6dBOaEicvyJ83f9a8xvUjFgy+JY2DGc7r0jUJoh5jevf
+         nVQnJovZ7FH3wFwtqjQyE7XFmpSbM+3XfSB2KySi2Y+wizEaxA+Ki5w3RfU/HpGYQyHw
+         ps2Z0lq1aM5pdiWwtkKbPpncH+dgn+OYv47emK2R9FZFtmZAxJpuI4CNPi6wyq/AxJKM
+         SKcg==
+X-Forwarded-Encrypted: i=1; AL+hErFyxmA10yu0LIHTD8CytVgF5jWpJyVdxai8m1XCIl0T/foyylDj74z0VL4zb8MEWcOhYk7KtOM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQZknwZmw78DYPP2r/MQKTErKQUV8RFWbVGZBiqK3uh+XT83i4
+	DYJx8Sg0xpnldYadPdPbVreaHPWdwSeQ4/PGMivRd2OBxkT3+tdbBW6rK9m6XCO4y63C+fFiZ8m
+	0Zu8c8w==
+X-Received: from wrpz1.prod.google.com ([2002:adf:f741:0:b0:4b7:fd6a:1010])
+ (user=gnoack job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:4513:b0:4a1:da58:1ee
+ with SMTP id 5b1f17b1804b1-4bc368c02acmr199060215e9.31.1797347952150; Tue, 15
+ Dec 2026 07:19:12 -0800 (PST)
+Date: Tue, 15 Dec 2026 16:19:09 +0100
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,119 +79,216 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR19MB5570:EE_|DS4PPFCCDA0318E:EE_
-X-MS-Office365-Filtering-Correlation-Id: 89644ad8-5e47-4ce4-1879-08df5abe9fd1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|10070799003|1800799024|7416014|19092799006|22082099003|261026140227099003|10067099003|56012099006|261028144727099003|261102123227099003|18002099003|261022075727099003|261022105027099003|261009223027099003|261021121427099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	IJf4Bz+q7kJg2rictMt8NBw+W+SIj+OL4vhyRhu1SpPAjgBqtDsepTOkU70v8TDNX0+LbfuXMOQYl4J5xPWHuzHn4oJDgOfAm4r2xXugSCHXf13iMFa892wYmL+TrCjJO36sICKq2iFga3w2r9JswgDsWWpRqOzasW+qKevm6HESuuBGqzpR7jtcS8uybyDIJls8skfNgZA64gWZqvP5PK+19VMW5n1Lr0Ov7vkF1yp7jSHOaA4ISjz77YTNPliTJ1IailOZZWS/hpIJHEH/mkBEk2av7Fu6QueAPEN57KgZyk73RVKMA46WDMhuCGWdn58DWEbMjTdILY9CG6A64oBIymZBxT1dYJVhMyxvagnHRc8SRa7dtJClOsMRD+/ZFMTQGAznqv5pBzbsqnVpLWEp37ob5+6lgkeGBq6cFcGnbWlm6z1c6MwhkhCcwc5kldqWFlCQ1xXgfMjbSHE2lqKZMIBNE52DVKiw8Ea1zR9YZUSqrN4FM2Agu4pyNcenoxTMPqxmUCBSf7UJck0FklS0XIwo8/gXlXFGjeP5PXzs87HxXBhLy4tCVn/7IW0wyOPEAoQEMsODhaaIlc2mTwd5+2vyRS+IhLeIFwp1VYOEaRWw+zDAAVgNyIgyOVl7UDJMHJww06NEHAf9RT5Wn2E7dHvDJF8c5ltOQtR1iGk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR19MB5570.namprd19.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(10070799003)(1800799024)(7416014)(19092799006)(22082099003)(261026140227099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(18002099003)(261022075727099003)(261022105027099003)(261009223027099003)(261021121427099003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Z2194gBMABxWYV3YZ1yoZDvpOGRHq2xSFg/oh8OJOEQ2r8Sg5p7PIYtcMFiE?=
- =?us-ascii?Q?izpG+LOya2RP2SEbrq083063dAPq1dxhWv/ipDJTH4e30kHFNXZCE8c85Uxe?=
- =?us-ascii?Q?MeqT++JNbFhnn6vKzC2W7KjbhntGVq0C25z6GspQbbrhX2tCT/aQwRhAEfvX?=
- =?us-ascii?Q?G5kvuvSgrg0VcbRWNtP5xoBWjfrm1yQoj6qJYll7Bn6pKcMoIFeh5RjvZbUM?=
- =?us-ascii?Q?4jwkdBoAvfkpngQI/tIserokdj9GKwSr+S1ow3NZsVcv09k+XntWhdNCKaAh?=
- =?us-ascii?Q?UY2oagy86fxtrDqxTw73z/D4+KL7fRWH7iBr5Dbyj8B4wMUsVL5OjkzvWY1T?=
- =?us-ascii?Q?hgznbrRuENdF9SpizeziYsoNYedvU4JcUk+tGmAcn0H6R2EDuIolavB49pop?=
- =?us-ascii?Q?t9kj86x+9sH7ReMVlHIFRWuhxGy+pYfD/cXoQYfypYgI30e7hqLaiRy3BuzW?=
- =?us-ascii?Q?Zw8WcavLyqO73dfX+7EnNl+UM/9FvKIDfrmIQe3vOBqe755zM5zJIcqXlaAV?=
- =?us-ascii?Q?ml8nLdKjbIq2XZ7UsqaUi8GtuKUDHIviQci7RlW65sLTCbOG+7lZSf7fs7Zj?=
- =?us-ascii?Q?nfCUOR7lWtryS/VM0EW4jxj273fxbJAJskO6A2X0Bw4n3zbDsmRQnjaSyNoU?=
- =?us-ascii?Q?8KbirGlF79EB4qbLO74a+F0wW2eLp9fqTXbAEDalnGpyc6MUhTmvhmxDSZia?=
- =?us-ascii?Q?DuOD8NETQRzbjBrd8XiMSaYJ3wUojwpyt+mS64hvWKCZb7zaoefC6xe9cEZB?=
- =?us-ascii?Q?xVKDZe1CyTTsZrWpp51gSpnerQFU04pZVCVQvd8C7EWEF5mF5vOM+bwvKRT7?=
- =?us-ascii?Q?egjd5F4Qu1vbFZ+1cFd3lKULhic2LmoFAxSe3WIGrFX9sultgdaBJREhUYqT?=
- =?us-ascii?Q?Alw6UolAxtt2WbmteCsMMMppEV9CUI6Niw1epMFxsgbm7FTr4PaNhR2jWdvT?=
- =?us-ascii?Q?IVbSFXWlB3HdsIRG+TEEIiR7JkggCDNuloHja/c5UODm/Xasung3lRWp7/Ho?=
- =?us-ascii?Q?Fx0j6kNlqMbCLGOp+3mw8u6cQXyVrbNBiGKB90jb5cKjUi2IODwmj144VWFe?=
- =?us-ascii?Q?xH3gJkTK1FWemSLWBOWbmjkFsG4ro++KZGgSdlBGwPicE0v6Vbg0iXd+GEZt?=
- =?us-ascii?Q?leNbCkZaDZ00BvE8Q9n3bnQidY7W7HbjnEptGQPF/Wkt+OoqX1OBu9cRWhxk?=
- =?us-ascii?Q?ChaP6Hpm814+Jikw8WghZjwE90cx3Z1RoNTc9KmcCkj/tBMXL7n7jOQZVmS7?=
- =?us-ascii?Q?axMMfByd0peNjvgSmbtnWyFwW65RfTQ18APuhbTZO5jSOPNuQ0kNClnUFQgZ?=
- =?us-ascii?Q?qd6+O5sjDYztW1ndh59CU7p82uPWIsw1QqLZZhlW20er2jYpEINsnsOwmYN3?=
- =?us-ascii?Q?T30pTJ1WxRPa1FrjYj+R/bM2945/GJA5EuAnGT3X7QpgPB/6YIZ/AMnifrw/?=
- =?us-ascii?Q?jH5rEzhg0mw1JoWcwgc8mN6BR+4niJGYOsbGkN3JWuHms0O7OMWF6CHU3LYT?=
- =?us-ascii?Q?U9MmC+xu2OFeiyOw54QHVBMjpHGessTd3423yXquou4iRx50+vhxZXAktWCR?=
- =?us-ascii?Q?koXZft+Yy8j6qmtU35gnPI/tlpzc3i9D2UGPQNqP45cR02mGzaLT3CxyyGNw?=
- =?us-ascii?Q?xF/I2u8Lrsfw0eZJy8CxmQhc84k0GHD8515rwk1sB0Tg5GiioChRUdX61j2Z?=
- =?us-ascii?Q?hE+3FaBPVbSSRc3CnJdxNPzLW3CfwI0ryvKasqssGMwe6ny8JMdi+hbl3Fll?=
- =?us-ascii?Q?GrL+iWzI5W96XAVsboJzIjAH4yRnMA+QNLIQ0qQjTN9n9Rotmexs6t1vW2UI?=
-X-MS-Exchange-AntiSpam-MessageData-1: pN6d/RPQWSVkAQ==
-X-Exchange-RoutingPolicyChecked:
-	pRxPWPNHtujFH6TqeeEE5QaDG99AVLZGNG4mhbOYqH2ML18KLCUgVFs/agNi21K2KpxpB3QAyTdflTpmD3s7Y77LTqB+Vk7oyAume6Cy8SwlT1mtZcdzZnejVMe1q71s3dRPK4sp/d+Y1JG+Kyzc3OMa+/TRe/URP5piDATLVcw69JznHxZhJ9MZ4RqtpE1J8SqYKAtZgylGNGCSDT3ZXF4gGfXwVv5/DqZtUM7xtVVuJ/9Cu48y0OEQHvHDYLSUbj6zi7ktusJxh1fN45XOCbj3XoD70+rctq0EhT+djUbyquZvukQUKxhR/fmPKPfujxIiP5ibq3ew4af/SZvw1Q==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	ZP0X05QIxc24+67yqRBYBNDRSeQVfiQQZtxjLsnz7ZHquOj6Vmd/2lOkgACF3PAk4GqJfUr2U/W6aH8mdlyLszYvixen+ro6+a7ZXRkc8kLjB8YbPMfhO/9dAWzQ06btoEwAAVf3TwJkUlw0CrJPcou0PDH4NUHbuV68uYrnKTn3GspNE84HEU6x9RoRq8SBHV4W1hefGpzEJlRUCBf3k/vAp2kyBeGGb43uLqWEaJMAJtP40ZsRZWuk+v5jyVvKEjkvQuLHLTnX2Ih9CgbL89wAydko+DqUbqG+GbtJ+Qn/mG7YxyRwcQuYc6BAe0TzUmZsYaR5PyNXM+CDJ7EBBkKclsxyeYMtMg8bLUUp3fwXXPWLC/MAz95CdOnjX5XkrqMpHMvBLpeFbqG7rzEzhkOgMEdzt+moezSb6I8AzDJN7tY8ai8A1nquI7lyZfs0LA8xj6iwzhDtmM3aZa9ahk2V9f7+mC0bXt3mxPFR3yefVxGsYy3T4QEgMoeARiJYuh9rtQnH8DlRuBxk/aBFYhs3gt2QuWdOuTlnaYIwvP3PuMgjZ6Xi6rwKjZDKs6S9O0H63obHmIFCyBQTS3zpY8BTs9ZbCB8EOT+WnHZBkfqg5XqSgRcOno1O93L/Qmcs+bmHsp1ls1fDUyuRmF+L5A==
-X-OriginatorOrg: ddn.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89644ad8-5e47-4ce4-1879-08df5abe9fd1
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR19MB5570.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:18:08.3820
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 753b6e26-6fd3-43e6-8248-3f1735d59bb4
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UmZoeS/fa6FcuAuxK+p63T3wS0vJ8TTi11LeKxgtRMhzMajGLkYGIUz66rLvaQJlHS9ogsvWRIYU3iAXGaxM8w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPFCCDA0318E
-X-BESS-ID: 1797347902-104688-9233-1931-1
-X-BESS-VER: 2019.1_20261210.1710
-X-BESS-Apparent-Source-IP: 40.107.209.138
-X-BESS-Parts: H4sIAAAAAAACA4uuVkqtKFGyUioBkjpK+cVKVoZmJqZAVgZQ0NAwMdU4ycLcxM
-	zEMsnYOC3ZyCAt0dLEwiDNMCUxzcRSqTYWAJ8ilElBAAAA
-X-BESS-Outbound-Spam-Score: 0.00
-X-BESS-Outbound-Spam-Report: Code version 3.2, rules version 3.2.2.278316 [from 
-	cloudscan17-87.us-east-2b.ess.aws.cudaops.com]
-	Rule breakdown below
-	 pts rule name              description
-	---- ---------------------- --------------------------------
-	0.00 BSF_BESS_OUTBOUND      META: BESS Outbound 
-X-BESS-Outbound-Spam-Status: SCORE=0.00 using account:ESS124931 scores of KILL_LEVEL=7.0 tests=BSF_BESS_OUTBOUND
-X-BESS-BRTS-Status:1
+Mime-Version: 1.0
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+Message-ID: <ayFabYutgXp3UohF@google.com>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+From: "=?utf-8?Q?G=C3=BCnther?= Noack" <gnoack@google.com>
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, "=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?=" <mic@digikod.net>, Jens Axboe <axboe@kernel.dk>, 
+	Eric Dumazet <edumazet@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-mlx5i_complete_rx_cqe() indexes the child's channel_stats[] with the
-parent's rq->ix, so a child needs at least as many channels as the
-parent can use. mlx5i_pkey_dev_init() rejects a child whose
-real_num_rx_queues is below the parent's.
+Hello!
 
-A child opens min(MLX5E_MAX_NUM_CHANNELS / 2, max_nch) channels, while
-the parent can be raised with ethtool -L up to max_nch. This differs
-only on hosts with more than 128 CPUs and enough PF MSI-X vectors for
-max_nch to exceed 128: a child created afterwards has fewer channels
-than the parent and is rejected.
+To start with, I have huge sympathy for this proposal.  If I am reading thi=
+s
+correctly, stuff like SEAL_BENEATH would make it possible to build Capsicum=
+-like
+sandboxes where only access to certain directories works (combined with fai=
+lfs).
+That would be very nice. :) So, all wordy responses below are in the hope o=
+f
+driving this forward and weeding out issues at an early stage. :)
 
-Open the child with max_nch channels so it covers any parent rq->ix.
 
-This has not been reproduced: on ConnectX-6, the PF_NUM_PF_MSIX firmware
-setting defaults to 63 and cannot be set above 127, which keeps max_nch
-below 128.
+On Mon, Dec 14, 2026 at 02:37:33PM -0500, Josef Bacik wrote:
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is=
+ a
+> handle, use it, but don't change what it is".
+>=20
+> I want this for cells [1], which get their files from whoever creates the=
+m,
+> but I think it's useful for everybody who passes fds to something that th=
+ey
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file=
+,
+> and nobody can remove it:
+>=20
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+>     F_OFD_SEAL_META      changing its inode, like with fchmod()
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
+>     F_OFD_SEAL_SEAL      adding more seals
 
-Fixes: b5e23931c45a ("net/mlx5e: IPoIB, Fix child PKEY interface stats on rx path")
-Signed-off-by: Etienne AUJAMES <eaujames@ddn.com>
----
- drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c | 3 +++
- 1 file changed, 3 insertions(+)
+I assume that "mode" is considered part of flags here?  (Might be worth
+mentioning)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-index f0a0ef732e9c..3adf66c3d337 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-@@ -307,6 +307,9 @@ static int mlx5i_pkey_init(struct mlx5_core_dev *mdev,
- 	/* Use dummy rqs */
- 	priv->channels.params.log_rq_mtu_frames = MLX5E_PARAMS_MINIMUM_LOG_RQ_SIZE;
- 
-+	/* make sure: child num_channels >= parent num_channels */
-+	priv->channels.params.num_channels = priv->max_nch;
-+
- 	return 0;
- }
- 
--- 
-2.56.1
+Minor wording nit: s/changing its inode/mutating its inode/?  (The inode it=
+self
+anyway stays the same, but the inode properties change.)
 
+
+A question about F_OFD_SEAL_SEAL:
+
+You are not going into very deep detail on this, so I assume that the purpo=
+se of
+SEAL_SEAL is to prevent funny "spooky action at at distance" interactions
+between processes that share FDs, such as a parent process opening the FD a=
+nd
+sealing it, passing it down to a more constrained (sandboxed) child process=
+, and
+then when the child process were able to seal the file even further, that w=
+ould
+then affect the parent as well?  So by slapping SEAL_SEAL on it before shar=
+ing,
+the parent can prevent that?
+
+(a) Aspirationally, I wish it was possible for the child to seal the file e=
+ven
+    further for its own use case, without that affecting the parent's use.
+    (Dropping the things that you can do yourself feels generally like a go=
+od
+    thing for sandboxing.)
+
+(b) How about programs that already do file descriptor sharing across proce=
+sses
+    today?  Does that mean that they would now have a spooky sealing intera=
+ction
+    that they would need to fix by adding SEAL_SEAL?
+
+    (For example, if a program seals IOCTL on its stdout, other programs us=
+ing
+    that TTY would presumably have issues detecting it as a terminal,
+    determining terminal size, etc.)
+
+It feels like these issues could potentially be prevented by rooting the
+sealability of a file during its initial creation at open(), socket() etc? =
+ That
+would mean, either you'd have to specifically make a file sealable during o=
+pen()
+so that it then *is* sealable (preventing (b)), or you'd need to just direc=
+tly
+apply the necessary seals directly at file creation time?  (Yes, it's just =
+a
+quick idea, I don't find the idea of adding flags to open() very compelling
+either.) =20
+
+The other alternative that would address it is presumbably to attach it to =
+the
+FD like FreeBSD did with FD_RESOLVE_BENEATH, so that the flag does not affe=
+ct
+other processes?  That feels a bit cleaner and then presumably wouldn't req=
+uire
+SEAL_SEAL?  On the other hand, it requires more care for propagating it
+correctly (e.g., https://nvd.nist.gov/vuln/detail/cve-2026-101306).
+
+
+> Landlock and seccomp are for tasks, so you'd have to set them up in every
+> task that gets the file, and they can't tell it from the other files that
+> the task has.
+
+FYI: Landlock does track a small subset of Landlock access rights attached =
+to
+the opened file (TRUNCATE and IOCTL_DEV, and probably the one about metadat=
+a
+editing in the future) - these are in the LSM blob in struct file.
+
+When you pass such a file to another task that is not in a Landlock domain =
+(or
+that is in a different Landlock domain), the truncation- and IOCTL permissi=
+ons
+that apply are the ones that were in effect *at the time of opening the fil=
+e in
+the other process*.
+
+FWIW, apart from these access rights calculated at the time of opening the =
+file,
+you can also inspect the Landlock domain that the file was opened with thro=
+ugh
+->f_cred on the struct file, so it is possible to tell such files apart if =
+they
+get passed around across Landlock domain boundaries.
+
+
+> FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd=
+.
+> The seals are in struct file, so dup(), SCM_RIGHTS and so on don't have t=
+o
+> know about them.  The downside is that they're also for the task that add=
+s
+> them, so if that still wants to do any of this, it has to open the file
+> twice.
+>=20
+> struct file grows from 176 to 184 bytes.  That's still three cache lines,
+> but now ioctl(), sendto(), lookups that start at an fd and so on have to
+> read the third one as well.
+>=20
+> I'd like to know what you think about the whole idea, and also about:
+>=20
+> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
+s
+>   that for signed error codes, but it's never returned.  F_GET_SEALS has =
+no
+>   argument, so adding 0 seals is how you read them.  I can also add new
+>   fcntl commands instead.
+>=20
+> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
+>   uses this may break there.  Without it, you'd have to change all progra=
+ms
+>   for each new seal.
+
+I agree, this feels like it is backwards incompatible.  (The reasoning is t=
+he
+same as in Landlock, where users also have to spell out everything that the=
+y
+want to restrict, so that it is backwards compatible.)
+
+
+> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
+IN
+>   in that user's namespace.
+
+From a sandboxing perspective, I find that making decisions based on user I=
+D is
+always slightly irritating, since even within the same user ID, there are
+processes at multiple levels of privilege, for lack of a better word.
+(Different AppArmor/SELinux/Landlock sandbox, different seccomp policy, loc=
+ked
+into a failfs, etc.)  When talking about processes, ptrace-ability tends to=
+ be a
+better proxy for "who has more privileges than who", but I assume you can't=
+ map
+it to that any more when you only have a struct file?
+
+The use case where UID-based decision making doesn't work well is the one w=
+here
+a process launches a subprocess in a more restricted seccomp/Landlock polic=
+y
+running as the same UID, passing down its pre-opened sealed file.  In that =
+case,
+when the decision is made based on UID, the restricted process might still =
+be
+able to seal the file further and that will then also affect the parent pro=
+cess
+who shared the same struct file.
+
+=E2=80=94G=C3=BCnther
