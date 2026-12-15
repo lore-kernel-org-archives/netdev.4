@@ -1,76 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300133;
-	b=mFJA5JETm2YJ9SCjXbteN1sm1s85wtrWQP86ZzeGMTSp0Ov/tFy0EI44NGqF068+Rurx
-	 ndbwZAekZ7v1aTb3DmRImFmN/dcbAY47T+zvYnWZWfM1eJ2YmO3X7NoTyCTCEyCvsnFy9
-	 3sIly7zxT1cuBZPvnWvC+Q2wZtx+UVM+8fCm2E+1lGmomP4KbffweqVPN21j6KIkqc6fq
-	 pZ9e6sKTDNqxWhytgmqCuSasZETS6iAgVynTRHtQZN3WtUg3bOb1+hl6kCk45azbVMCUX
-	 ZF03lxI1ieAkXlycbq2gR/nu70bD4D34i1Qx4zrpva3kDDk/iSiT7WIuPNFvGIrrnoA==
+	t=1797300144;
+	b=v5zZTGVjO2nbCGW20/hnOlvnMgKKDPOgYqTrCpvEbMPZRNPOEvXu3R+i6/vmSdMQowig
+	 U2SaPFQfOng6pa8OufTp2p6nDr4kXehny00h33hNz+mR97PPc/8vMJ/OfMxlXfjyG6EuQ
+	 kEWanHoN3FmwhvO8+Y0PSqAWBQ6RnvjwEzNu4dPDNbppaKhEc9OBwVWEA9d1BVaI85pLS
+	 A493N506yTHJQliwIqRVjlzI+S/P6iOj9CR2HsL/oIDC5O76Zr3CshMPNaHkaG4EocTc1
+	 hBst7huVAi3Qq+pPVGv0tmx97MYywE67ojLQR5e1fq2VuADSJpBHanOoTy3QTvymLKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300133;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WXQsVijDuggXxRj03B4bUHzP/nIdwF+wfrxUHuenEUU=;
-	b=YbQw3XmbsvUc0fUiwiriwpEfCd7l1EDh03V86CfT5p/vvb3TwstHXxAEQhTfzcTiHh6c
-	 gzCfG24QDporqRNPA3e1IGGd1dGGAEYgeyB0wMwYlTSwU3OJkKjYCwAQRHbBo0bVtB+/L
-	 Yhvr8H4I3ZZys0Pf0dVTwNgn04oiiJWiQvbxydjyhJOo0nJwKd1p/cNxK9HkJrPiicZXK
-	 sVL5odwXTWpIhpz49ApIYj9zEAuOESScZicZauzSQ78cSf3wmX13GCAEAty9mjiwyLgf8
-	 f9DRRNfE/N4JIPEfA58hkDTNpwHqlOqY9B2FLvrXv4EbWGR2IwYb9iVe+u9bHI8RkTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300144;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=fo7y+k6re14kyjkpmOyh/Mgbx2srOMRWCqFrJ2f/4rc=;
+	b=uvURIUIQ9ls3MUs5YIaeyaoqeMlLcMB7LfBUbEyMZCHBzzc3CO+50IBTdYdSUrxSJpw/
+	 e2FhiyJjPwFyLyXDEnjD4h6KFb/otbySnm6+Gv4CvSklGn5RMGXrU4nMCCjAKINJ6dXMv
+	 L7lkiCJ0UddpHFzvzlW8J5NMJARjQARxu+jc6iOr/DIPYWPG0iTy55fSTkw5Z+E7HC8KS
+	 IvAA30eSTld7nyKbI2ryR2AeeNg5elHqnAGOLPm2wIab9Ak4Orjm5zxRyRbTYqwBiu0Fw
+	 K0f8NR1fgZLZgxVxXvpFyxhRYmtU7StGG7hjeTGs1SFUfT2+pqEH+rTs9nXY3NVnYLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ou7HqjI3;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=a6pmmKIp;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D949606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 02:02:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D949606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA40606A31D;
+	Tue, 15 Dec 2026 02:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA40606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ou7HqjI3
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a7d3639f5so53302985a.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:02:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797300132; x=1797904932; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WXQsVijDuggXxRj03B4bUHzP/nIdwF+wfrxUHuenEUU=;
-        b=Ou7HqjI3q2z7ptDuOCp3YPUUTDB4pxsGuZh/X+wtUlra82dZKZ3hAbZQQZfbzJV9Zm
-         qQGN8ClkPdjRcr3NWibGbbkpaDe7x4cdBUR07bopKI2hSzIUWWmZsBLpDAoWNvMJKfbn
-         MD3TdtE8iWBsqtj90Lv+8bsf/ENbzADScsL+VCtFHc73WnSbm8CVLzBKhTlDHqugEUHy
-         uFeMAJe+KuX/5mPzotZwxWrtFZeeG0vljtiVc0mI0uUbL4sF5+bTgS79JKUugJQvqxNf
-         PCHWN7DxLFB57yo7GAeRyTP6mH8LPmH+Nj28Ztq+CHN8fMF2e2pA+Bhr+bX1M6K82pme
-         Xvow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797300132; x=1797904932;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WXQsVijDuggXxRj03B4bUHzP/nIdwF+wfrxUHuenEUU=;
-        b=r1p5hetq62h+/uuxvYuc1NP9DxCKPnpkVhLxZqFbHIpwQjkjqSsqj0j7PkfcRlJgGL
-         yNhR58umI/EGFQz2B9fUFCO7KUN1BimmjDqiOUEHkKCoAkSdbnSukA9RIA/SmYCvj6uF
-         c8d5UjWxsJqvg9vwGpnmWNuOk9EJFii3pT0LXG9VXNIuMSMa0NjG5YPRVBBQDAPD/AYp
-         xGGEEH3F+OlDl1dmZg2cw6YafXbQ5WrDFQQTkBJxXcgBJFvCyw9cXcysihVdFcv6g9lA
-         vLAEWPvZAL4FV9/nHXxeLMvkM/M+H4EWDqzy4qyEfqvQiUDKZMIIYwmzq+Xzlab4UZbS
-         twmw==
-X-Forwarded-Encrypted: i=1; AL+hErF9ptzk2lfXu/Y8yNwAQuENgQCkIJE8nBEcadtRV/u7+eI83xgw+7LiYIwzEtvPyEdS7mbPNfM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wZ/jr+bpYa4bzEYfQBbfK7MAbAOUeI08SnDMDWWr5NOR6C3ZD
-	5JnBTmme5/zRpNqWrrrhy24uWsJHeuzOBMHqIl1+fyNrgV/LWjl6GzBpxveR0YGyYq9BJEUe1+D
-	DHW0HVWXSbA==
-X-Received: from qkgf23.prod.google.com ([2002:ae9:ea17:0:b0:94a:521e:4a3a])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a292:20b0:94b:880:1cb3
- with SMTP id af79cd13be357-94b08802423mr1115162385a.46.1797300131703; Mon, 14
- Dec 2026 18:02:11 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:02:10 -0500
-In-Reply-To: <179683635216.3148.3502435503695202801@kernel.org>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=a6pmmKIp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=fo7y+k6re14kyjkpmOyh/Mgbx2srOMRWCqFrJ2f/4rc=; b=a6
+	pmmKIpI2sakWXhVUQ+yNAN0ddclNEpHEUYvRrejPeic+Htm+m4GOzLV5S2oXWZjUrGg+N/IIxZqjE
+	FNHdwBb+Cd4OJ/Cfn+faEyO3QxQtZH30uGrjjRwdm6/vlyO/ZVEFkgsKZsmxZAhihNTSC4Tnwe0Xr
+	wnb6ZuJzVEZ/X0Q=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdHrb-005C4M-9Y; Tue, 15 Dec 2026 03:01:59 +0100
+Date: Tue, 15 Dec 2026 03:01:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Kyle Stanfield <kylesonfon@gmail.com>,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Miguel Ojeda <ojeda@kernel.org>, netdev@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, Trevor Gross <tmgross@umich.edu>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] rust: net: phy: mark trivial C wrappers as
+ inline
+Message-ID: <c9a97ce7-3ac4-4674-9323-258bf17bfbf5@lunn.ch>
+References: <20261213001621.353-1-kylesonfon@gmail.com>
+ <8f21e385-6aef-4177-8020-e69844b992f1@lunn.ch>
+ <CAH5fLgh4KLsRCXBZmgQbfbuJtStThjVDag3fFyi6oLOProrF3w@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,62 +81,69 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207171102.3101477-1-bestswngs@gmail.com> <179683635216.3148.3502435503695202801@kernel.org>
-Message-ID: <willemb.2173878dbfddf@google.com>
-Subject: Re: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, bestswngs@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, kuniyu@google.com, willemb@google.com, 
-	ncardwell@google.com, matttbe@kernel.org, martineau@kernel.org, 
-	geliang@kernel.org, marcelo.leitner@gmail.com, lucien.xin@gmail.com, 
-	netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-sctp@vger.kernel.org, 
-	bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, xmei5@asu.edu
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAH5fLgh4KLsRCXBZmgQbfbuJtStThjVDag3fFyi6oLOProrF3w@mail.gmail.com>
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [High] The patch moves only the lsm/sk_clone_security call site.
->=20
-> --
->=20
-> net: move security_sk_clone() out of sock_copy()
->=20
-> This patch takes the security_sk_clone() call out of sock_copy(). The
-> call now happens once the new socket is initialized, in
-> inet_csk_clone_lock(), mptcp_sk_clone_init() and sctp_clone_sock(). The
-> goal is to stop a BPF LSM program from creating sk storage on a
-> half-initialized clone, because sk_clone() later orphans that storage.
->=20
-> > diff --git a/net/core/sock.c b/net/core/sock.c
-> > index 5ed63d2d8976f..71096e2700317 100644
-> > --- a/net/core/sock.c
-> > +++ b/net/core/sock.c
-> > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const str=
-uct sock *osk)
-> > =20
-> >  #ifdef CONFIG_SECURITY_NETWORK
-> >  	nsk->sk_security =3D sptr;
-> > -	security_sk_clone(osk, nsk);
-> >  #endif
-> >  }
->=20
-> [Severity: High]
-> This moves the sk_clone_security hook. Can the same use-after-free still
-> be reached through lsm/sk_alloc_security on the clone path?
+On Mon, Dec 14, 2026 at 11:54:02PM +0100, Alice Ryhl wrote:
+> On Mon, Dec 14, 2026 at 11:04 PM Andrew Lunn <andrew@lunn.ch> wrote:
+> >
+> > On Sat, Dec 12, 2026 at 04:16:21PM -0800, Kyle Stanfield wrote:
+> > > When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
+> > > trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
+> > > vmlinux:
+> > >
+> > >   T <kernel::net::phy::Device>::read_paged
+> > >   T <kernel::net::phy::Device>::resolve_aneg_linkmode
+> > >   T <kernel::net::phy::Device>::genphy_soft_reset
+> > >   T <kernel::net::phy::Device>::init_hw
+> > >   T <kernel::net::phy::Device>::start_aneg
+> > >   T <kernel::net::phy::Device>::genphy_resume
+> > >   T <kernel::net::phy::Device>::genphy_suspend
+> > >   T <kernel::net::phy::Device>::genphy_update_link
+> > >   T <kernel::net::phy::Device>::genphy_read_lpa
+> > >   T <kernel::net::phy::Device>::genphy_read_abilities
+> > >   T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
+> > >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
+> > >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
+> > >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
+> > >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
+> > >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
+> > >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
+> > >
+> > > These methods are simple wrappers around C phylib / mdiobus functions.
+> > > Mark them #[inline] so callers invoke the C function directly.
+> > >
+> > > After this change, none of these symbols are emitted when running
+> > > `nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+> > >
+> > > Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> > > Link: https://github.com/Rust-for-Linux/linux/issues/1145
+> > > Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
+> >
+> > I don't know much about the Rust compiler, but for a C compiler, it is
+> > considered bad practice to mark functions as inline, since it takes
+> > the choice away from the compiler, and the compiler is generally
+> > better at deciding than a human.
+> >
+> > Could this cause us problems in the future when the Rust compiler gets
+> > better at inlining?
+> 
+> The reason it matters here is because the symbol's user is in another
+> compilation unit.
 
-Please respond to or address the sashiko finding.
+This is where my missing knowledge of how rust compiles things is
+showing. In C, if it was in a different compilation unit, it cannot be
+inlined. So a global symbol is required and the linker gets involved.
+
+From what you are saying, the using compilation unit can see into the
+provider compilation unit, see that the function is inline, and so
+inlines it in the user compilation unit? The linker is not involved.
+
+There are a lot more C programmers here than Rust programmers. Is it
+worth adding a better explanation in the commit message, for the C
+programmers like me? It can help avoid questions like i just asked.
+
+	Andrew
