@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314864;
-	b=wsN27J4t2WsAvGNtNy+9543BzW3e6E7KFAcKhx+Ce7yWSVQc1E7jylkpd7bwtdvk1/Lm
-	 mwxy9gCSDjDP4pSRv3Kc7YFoBTeeju2FJ8H8GriO60MR4fZAu2MYx9FTGWgcUUPCfpwOZ
-	 NVSdYmBd1ctISdlNMNn1ymse/MTX1UN5YqF3BGIzToeFwQfDVp70sl51CjiUocB/5WTNi
-	 ro/bisGl+aOMgG8LaJv5yXQfciIuLaJ/Js5W5aB+iz4mnF7S3V9IuR9PR47YoavA4O45B
-	 mBVsTcEJA7Omsac6NFx2LRJOQrpHpg0f3FexCsiy4PgE1mOQ1GUaIXAYG/7WWyRKzSA==
+	t=1797315477;
+	b=XV2F7PT/vMw3bUUKwl7m95N6e5cy50vCGBYA+2/OssCrVUTKVGuDKZvgmd+2eo9ZR1G8
+	 m1jGZs6R/9Cgwf04CAeImD4Wx3hXUkT3Agnhrm5QkUPuFvbdbaoZ6lEcaZyB5phGpc3oo
+	 naTASwV53SUoah1YWbZhsibcfUqY/JoV2qKLfqMv/S3Ik0ANdebXhJlnOPMeKd6ddkr8x
+	 BNmykdQVbNfxVJp/drB3ldW/NOtEW0ZZYHR0S3xZteL4Dgi8cOA/5thw//UNcBE5c6tb+
+	 0En9tcgd9lgfwzNTvPlz+HtHMWg0kB1RFo1i3ogxV4HU0rH+KeMGdCO8eC86nACZzBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314864;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=po3fY4MGXx1Rwbpw/wsbRnReppmxHcAbKHnYO317PmA=;
-	b=DqA3C9kV0yLh6rtdYfdjSGr7pzrZItiKcH+OMbTE6LABLbh+ALOOq+Ii419zdqZsof+M
-	 vfJ/hDO/tPA2G6FXGuDbl04VPzTWqM2mj3qeO9uY+SDOYpaZszlBsmizgALmcKVUT3AvB
-	 QtELzohZF5Jjd2ZQlOrVAx179b9Sz6WXuiPpUACpiaLWnsDgloXElKwxFZErC4gs3h9j3
-	 Vq3VfEU+UmQXE5IlKqtfprQdgpggA2W5A2speyP/6oGo5X45lZiTuyI3dR/x71egFNT4E
-	 P7cZ4NfB3bJ+jJ3e6+8x1fn29KejGf4GeVcLOus1K3iOiYP7qEeNSWcg9/KQzfu/I1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315477;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
+	b=ln8qOrDRl+J6iqXlKILAavnAhdqYvt0eoBc/7dNy3Ll1/947ckSrFoxF6dJ2ASXP052I
+	 4zjS8eBSXB3HUrcfMfYI+bcuDWLpg3V1r/3LdlAsZgMWjg2dbPwMEC7IC7pya/tgtCZE/
+	 ZP9iEXYB5cZaH3w2iWo1IwYGr43tPi+5xBRkRutyuA6STPlxZgvdm9ZO2P7C78XVzrr5q
+	 qmk0Ov8JJ3a1Iodup5fBEXdJcL7UdMFCpkmCigz5onoDg4WJ+BUsZD2xkN0GsDirSRdvF
+	 DQsD6MK6wvB2nosJE+M/kxsvUeu7jhzBayASuQBNlQAaI9+qNEmqYG5TFP2ZD+RAVWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jYGGUjng;
-	arc=none smtp.remote-ip=91.218.175.81
-Received: from mta0.migadu.com (out-81.mta0.migadu.com [91.218.175.81])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35CC606A33C
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 06:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35CC606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4095606A31F;
+	Tue, 15 Dec 2026 06:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jYGGUjng
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=y8Kf/xyPpk/kDUSBJ3SyKM7CHCg/wlCL1Hng9qRnBxk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797314860; v=1; x=1797919660;
- b=jYGGUjngb0R93LuCQLfR3p5E50y8rPOF+wxjEjF+6dDy/IDGElXO90maL/PRSWidFZMud72m
- wnAvEzUcHrTd7COZOPDq/b1HRcRQvRt7vYY5UKwo571aWGF6EJg4zhGkS0FaMXU/hETumSWlNWw
- NKmOYjcHO+tDdsoLPPGyYq/0=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3a0a1ea21696e247;
-	Tue, 15 Dec 2026 06:07:40 +0000
-X-Mizu-Trace-ID: 3a0a1ea21696e247
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Tue, 15 Dec 2026 14:06:41 +0800
-Subject: [PATCH net-next 3/3] selftests: bonding: add tests to verify
- updelay is honored
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA481F00936;
+	Tue, 15 Dec 2026 06:17:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797315476;
+	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=otkZgMbd/QFabBo/Z8fgxtiLuvWH62LoaGHBMihS3rU+PWsGa9sg6rkTO1QGB55It
+	 hmpPTTHkolp7+M1ILyOW9Xd6Pt+HuW6eswRmFI3zdi5JqR2BY0C//mJ/9ZrsnHr1Zd
+	 9Nfa7gXhAfrZgcM0UXiE1xwc5eX9SJULq99kX6jVwEl6IhpolAKPe0L+9cjIWi3n5G
+	 +DWpxZme1fJ/qBJtTUh7xeVJcJrzYLhDDQCmr6qD/XZY1rYRH/BUbrH+yjafMzQwDh
+	 cxj3KErtgxVzeZluEKzIxWzL2AUW0iTwsNX/h+87PlymIRCNLjwUbBpMnE/MBHR7kw
+	 v3fcR8uy+tOxw==
+Subject: Re: [PATCH net-next v9 3/3] vsock/virtio: amortize RX socket locking
+ for stream packets
+From: netdev-bot+sashiko@kernel.org
+To: physicalmtea@gmail.com
+Cc: sgarzare@redhat.com, bobbyeshleman@gmail.com, mst@redhat.com,
+ jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
+ stefanha@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 06:17:55 +0000
+Message-ID: <179731547525.3136.9935476033637926237@kernel.org>
+In-Reply-To: <20261211025655.17892-4-physicalmtea@gmail.com>
+References: <20261211025655.17892-4-physicalmtea@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,134 +66,213 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bond_balance_rr-v1-3-9a19f8aedac3@kylinos.cn>
-References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-In-Reply-To: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>, 
- Paolo Abeni <pabeni@redhat.com>, 
- Jonathan Toppins <jon.toppins+linux@gmail.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, 
- Jay Vosburgh <jay.vosburgh@canonical.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Bonding.rst 13.1 has two halves: ignore updelay when the bond has no
-active links (covered by the recovery tests), and honor updelay when
-at least one slave is active. The second half was not tested.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-Add test_honored_updelay(), run only when updelay > 2000ms so there
-is enough time to observe the intermediate state: A slave that skips
-updelay while another link is active would fail the checks.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Also switch recovery-updelay.sh from net/forwarding/lib.sh to
-net/lib.sh. The test does not use the forwarding topology helpers,
-and net/lib.sh is enough for lag_lib.sh's recovery path.
+- [Medium] virtio_transport_rx_work() (net/vmw_vsock/virtio_transport.c)
+  now keeps lock_sock() on an established STREAM socket for up to…
+- [Medium] When virtio_transport_rx_work() reaches the 64-packet cap, it
+  calls release_sock(batch_sk) and then, on the next iteration, takes…
+- [Low] When the connected lookup misses,
+  virtio_transport_recv_pkt_batch() runs the same lookup twice.
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
- .../selftests/drivers/net/bonding/lag_lib.sh       | 49 +++++++++++++++++++++-
- .../drivers/net/bonding/recovery-updelay.sh        |  8 ++--
- 2 files changed, 51 insertions(+), 6 deletions(-)
+--
 
-diff --git a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-index f2e43b6c4c81..71852d5a7916 100644
---- a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-@@ -140,8 +140,50 @@ create_bond()
- 	ip netns exec ${CLIENT} ip addr add ${CLIENTIP}/24 dev bond0
- }
- 
-+test_going_back()
-+{
-+	local ns="$1"
-+	local dev="$2"
-+	[[ "$(ip -n $ns -d -j link show $dev | \
-+		jq -r '.[].linkinfo.info_slave_data.mii_status')" == "GOING_BACK" ]]
-+}
-+
-+test_honored_updelay()
-+{
-+	local rc
-+
-+	# Test A: 2 ports enslaved at the same time. After a while,
-+	# one port down (eth1 already down in previous testing), then up,
-+	# the updelay should be honored
-+	ip netns exec ${SWITCH} ip link set eth1 up
-+	sleep 1
-+	# The link state from DOWN to GOING_BACK
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay A: link eth1 should be GOING_BACK"
-+
-+	# Test B: one port enslaved, after 2s, second port enslaved (we set
-+	# eth1 nomaster and then enslave), updelay should be honored.
-+	ip netns exec ${CLIENT} ip link set eth1 nomaster
-+	sleep 2
-+	ip netns exec ${CLIENT} ip link set eth1 master bond0
-+	sleep 0.5
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay B.1: link eth1 should be GOING_BACK"
-+
-+	ip netns exec ${SWITCH} ip link set eth1 down
-+	sleep 0.5
-+	ip netns exec ${SWITCH} ip link set eth1 up
-+	sleep 1
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay B.2: link eth1 should be GOING_BACK"
-+}
-+
- test_bond_recovery()
- {
-+	local delay="$6"
- 	RET=0
- 
- 	create_bond $@
-@@ -161,6 +203,11 @@ test_bond_recovery()
- 
- 	local rc=$?
- 	check_err $rc "Bond failed to recover"
--	log_test "$1 ($2) bond recovery"
-+
-+	if [ "$delay" -gt 2000 ]; then
-+		test_honored_updelay
-+	fi
-+
-+	log_test "$1 ($2) bond recovery updelay $delay"
- 	lag_reset_network
- }
-diff --git a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-index 6b2e2f2ed889..1858270966c6 100755
---- a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-@@ -18,14 +18,12 @@
- #  +-------------+       +-----------+
- #     172.20.2.1           172.20.2.2
- 
--
--REQUIRE_MZ=no
--REQUIRE_JQ=no
--NUM_NETIFS=0
- lib_dir=$(dirname "$0")
--source "$lib_dir"/../../../net/forwarding/lib.sh
-+source "$lib_dir"/../../../net/lib.sh
- source "$lib_dir"/lag_lib.sh
- 
-+require_command jq
-+
- cleanup()
- {
- 	lag_cleanup
+vsock/virtio: amortize RX socket locking for stream packets
+
+With this commit, the guest virtio-vsock RX worker keeps the connected
+lookup reference and lock_sock() on an established STREAM socket across a
+run of up to 64 RW packets for the same flow. The batch ends on a flow
+change, non-RW traffic, a socket state change, or the 64-packet cap. A
+connected lookup miss falls back to virtio_transport_recv_pkt().
+
+> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> index 4f9aa9c4c3aa5..a21579c4d2650 100644
+> --- a/net/vmw_vsock/virtio_transport.c
+> +++ b/net/vmw_vsock/virtio_transport.c
+> @@ -22,6 +22,12 @@
+>  #include <linux/mutex.h>
+>  #include <net/af_vsock.h>
+>  
+> +/*
+> + * Bound the number of packets processed while an RX worker owns a socket
+> + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
+> + */
+> +#define VIRTIO_VSOCK_RX_BATCH_MAX	64
+
+[Severity: Medium]
+
+How does this interact with the af_vsock paths that take lock_sock(sk) on
+the same socket?
+
+Before this patch, virtio_transport_recv_pkt() took and dropped the socket
+lock once per packet. Now each of these can wait for a whole batch instead
+of one packet:
+
+- the connectible branch of vsock_poll()
+- vsock_connectible_sendmsg()
+- __vsock_connectible_recvmsg()
+- vsock_connectible_wait_data(), when it takes the lock again after a
+  wakeup
+- shutdown, setsockopt, getname and release
+
+VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE is SKB_WITH_OVERHEAD(1024 * 4), so 64
+packets is about 237 KB. VSOCK_DEFAULT_BUFFER_SIZE is 256 KB.
+
+One batch can therefore queue almost a full receive buffer, and fire its
+sk_data_ready() wakeups, while the woken reader is still blocked in
+lock_sock(). Credit updates driven by the reader's dequeue are delayed by
+the same amount.
+
+The commit message only covers cheaper lookup and lock/unlock. Could it
+also describe this trade-off? Latency, request/response, bidirectional or
+poll()-based results would help, since the vsock_perf poll()+read()
+receiver was replaced with a custom blocking recv() receiver.
+
+The commit message also has this table:
+
+    Fixed-syscall stress test
+    (receiver recv() size = sender write size; Gbit/s):
+
+At 64K it shows:
+
+           recv() calls (baseline/series): 50990/33103
+
+2G/64K is 32768, so the series reader gets almost full-size reads. The
+recv() count is not fixed for payloads of 4K and above.
+
+Could part of the reported gain come from the reader being held off longer
+and reading larger chunks, rather than only from cheaper lookup and
+locking?
+
+[ ... ]
+
+> @@ -685,11 +694,45 @@ static void virtio_transport_rx_work(struct work_struct *work)
+
+[ ... ]
+
+> +			prev_batch_sk = batch_sk;
+> +			if (!virtio_transport_recv_pkt_batch(&virtio_transport,
+> +							     skb, NULL,
+> +							     &batch_sk)) {
+> +				batch_pkts = 0;
+> +				continue;
+> +			}
+> +
+> +			if (batch_sk != prev_batch_sk)
+> +				batch_pkts = 0;
+> +
+> +			if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
+> +				release_sock(batch_sk);
+> +				sock_put(batch_sk);
+> +				batch_sk = NULL;
+> +				batch_pkts = 0;
+> +			}
+
+[Severity: Medium]
+
+Does this cap actually let a waiting task take the socket lock?
+
+After release_sock() here, the next loop iteration runs only these steps
+before virtio_transport_recv_pkt_batch() calls lock_sock(sk) on the same
+socket again:
+
+- virtqueue_get_buf()
+- the length checks
+- virtio_transport_deliver_tap_pkt()
+- vsock_find_connected_socket_net()
+
+lock_sock() does not hand ownership to a waiter. A task woken by
+release_sock() still has to be scheduled and recheck ownership:
+
+net/core/sock.c:__lock_sock() {
+	for (;;) {
+		prepare_to_wait_exclusive(&sk->sk_lock.wq, &wait,
+					TASK_UNINTERRUPTIBLE);
+		spin_unlock_bh(&sk->sk_lock.slock);
+		schedule();
+		spin_lock_bh(&sk->sk_lock.slock);
+		if (!sock_owned_by_user(sk))
+			break;
+	}
+	...
+}
+
+If the RX worker already owns the lock again, the waiter goes back to
+sleep. The gap lasts about one packet's processing time, which is often
+shorter than a cross-vCPU wakeup. The loop has no cond_resched() and no
+waitqueue_active(&sk->sk_lock.wq) check.
+
+Before this patch, a waiter got this window after every packet.
+
+Can a blocked recvmsg(), close()/shutdown(), setsockopt(), or vsock
+delayed work such as close_work or connect_work now be kept out until
+rx_work finishes? That happens when the virtqueue is empty, the flow
+changes, or a non-RW packet arrives.
+
+The wait is bounded by the RX buffers posted at entry, because refill only
+happens at the out label. Even so, it can be much longer than the
+64-packet ownership interval the commit message describes.
+
+[ ... ]
+
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index bebf63115b263..8764405c07c4b 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+
+[ ... ]
+
+> @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+
+[ ... ]
+
+> +	if (!sk) {
+> +		sk = vsock_find_connected_socket_net(&src, &dst, net);
+> +		if (!sk)
+> +			goto recv_pkt;
+> +
+> +		if (sk->sk_type != SOCK_STREAM) {
+> +			sock_put(sk);
+> +			goto recv_pkt;
+> +		}
+
+[ ... ]
+
+> +recv_pkt:
+> +	virtio_transport_recv_pkt(t, skb, net);
+> +	return false;
+> +}
+
+[Severity: Low]
+
+When the connected lookup misses, or finds a socket that is not
+SOCK_STREAM, does this run the same lookup twice?
+
+virtio_transport_recv_pkt_batch()
+  vsock_find_connected_socket_net()      <- takes vsock_table_lock, misses
+  virtio_transport_recv_pkt()
+    virtio_transport_find_socket()
+      vsock_find_connected_socket_net()  <- same src/dst again
+      vsock_find_bound_socket_net()
+
+So every RW/STREAM packet without a connected match takes vsock_table_lock
+twice. Examples are packets for a flow that was just closed, which get an
+RST reply, and type mismatches.
+
+The commit message says a miss "falls back to the existing receive path"
+but does not mention the repeated lookup. Could the fallback skip the
+connected lookup that was already done, or could the commit message note
+it?
 
 -- 
-2.56.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025655.17892-1-physicalmtea%40gmail.com
