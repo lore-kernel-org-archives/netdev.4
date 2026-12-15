@@ -1,105 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797326089;
-	b=BJig3Ir6NYTvND/mztS2JqQUqN+jzI1HfP5d65+SAt42gNGRTKSizfE9aWirUjZQNGsf
-	 PBeqhaMpDnvtomx9I0XJJMo0rT1WA0O5l3BjWHFNppX+OsLSRnKO8mAo1q0KhQhc3lIxS
-	 aozjtLtetNDKilFHsPJ4pWK7abC2WzzOKD8sbog8rHeTvKkoVTkIoN52bNt6SC2Y/zMbX
-	 ArM4Ran94IFVbnibckobAsoAIEqw4gW1kKzzQoGTDaeyKDR9fT5bACZB60h5FeKlhQfYA
-	 8WfhDnt/5xLwCie/yqBh42emcmOhj2ngitJmM3iHf++yexsdGjp0s1FfRtcDSU2o3mQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326089;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
-	b=FOyXHZKK8aBpB/F5whssjqEoOSiMkyEChNkoU6bV/ohOXkUhJLvSg/SADg0dCWIgNouF
-	 ekb6I+9sR0oMUTIwr+J9vxRGeRIB4Ew8ZXyfflFVIkswNHD1e3jLzPvT6hM1+n8a507Uo
-	 hLAU0CCLWshbkA4Hna2956tTK/RlKzIOU+W9S5Alk6RcwSzw2d/wwGHxw4N/Co5pEdFQ5
-	 39wL/dWTcNAAlt4eGzXSvUGy18mB4njdO6iCT0SbmhjpEUcn0D7wEr/hCQ2yivRuC7C0j
-	 O9WWi/eW8e8ILLLBH7zbw83KCeujvA7yzL12WttnmJ2eHmeeBAvxGqKTc3LC7VYnTHA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="Ef/f5b6A";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.16
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013016.outbound.protection.outlook.com [52.101.83.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797326205;
+	b=lal1HT6FwiE+WgW3ysszEpuMJHUuovWMeAOa/lemGB/K91pgcfITwnR9E8z6SX820ZTX
+	 TWrv41M+QmWRUApb87sAOJbTrowShHStPZrY8Z4k9Epvfho1upHUmeaIWlCeuQy9eMDXY
+	 MnO7VjMWAmpZYx+/41Ff+A+RAMBoykteVrJdXbkHK7Wc1UyASe4hCbc5gmPQ3kBnwnZaT
+	 9KtK03jPPdWtmq/W37K989ptoUOG4BtemLepStANw9ul2Uff6IOUCVJ0M/orYieOozjkB
+	 O1LCf6oR1/RKrTcEFeZOBYOSR1Y1Vfs5Tsej/NB/ipkAUeHEQDl7B+x9KK3TJyM4/AQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326205;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=A/jeLYuDi4oWRuzBxEJXIuCwrJWfJFdDJg4/fKoZmkk=;
+	b=Uyp44KO/uzpoQrcNtebuziES6lwqD0H3hj2mbj5LjzsEdtRuF4owPlq9g+bliD64d6Yn
+	 suQf5suWEFQJdLHvSeDwBwvLc0OJXb7X9T6CBElO2h6N0UXQ4H5Bj3AqOIATxc+2GCVeZ
+	 cinNntq4tRqA8tjgmF9yddlq3tmUj+Q+yzamCZ+bAAFmAZqyNON8E3Gl8+imBci7wVE8F
+	 tiNV2JjkgtoNsxm12sqGckfwKjAuY+d0n1I004egCCfzzOxdzJRx4QtfiLbaP6+Hi//27
+	 6qqHRaIfUQ6b/CXqNKGKbrV4BbFzPhezkkioNQEa3NuBa9cu4l23SUgahjQfif91b1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv191Wjb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEAE606A692
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEAE606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE35606A33B;
+	Tue, 15 Dec 2026 09:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Ef/f5b6A
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cEti8MSCjkFMpDKIm88JvSTJ2r1MxkJWhzOPzAXaDiGffF1e96JTGpUj5R1MIHbIuLuOSOaZqro7OrHFbZw5kftqBc5E7Uejogz1dgBdyHjlsVVxiMPirJ0G5v1/QpGORJctL1Jxik+7Cq3F4Mtrao/a/AynJY8g00OWvnRkLyHR5ovNYTyEKdLCdrZlAUUY1sEz3CFlApZztNihnzT+xQO+Do9mJUFkVYRQe+yn/RGRiNdM07clft/YZyzxpQuk1M+fX4HnxcsI0qeijR1pRoE/OqB0j+Dqxs5Kbw1cvMSju2LP5d2jQmppTRhF99G1cZ0wer5MJQycUr+a/QmLEg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
- b=fxn6MNtg1HXPaCLddXk9tEdUS8aYDeGh0d1yoUeFURm4czKCWATK4rn7aKMnc+s1w2zivrzbrd5OwuUOOyPci4e0CLbZEJhrifZDUFlw3n3TPhYMm1DF9vFvNim+k1kSj9EtKYc+B+bnuq56N48fgmvk9/rhX41JtPoq99fHdAz09se4yHw37OSwm6n4KFkKk6/Ftpzbm91Dvk5nA+mxKm2U9XmJuri5ABCtPFHKU/qnTB74sizbt/7FUhpTBtd5GQS3YBnexYR1I/feoxaGmRwp1vFLn7bVkSmLU0QAvzI9bxLXG2Xfm9byHV5NV+J7cetZtt8ql3SBOIrbZqtXIg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
- b=Ef/f5b6A/0rk5QvXLjm0oDZCbrTMJD1JtrnHGoL54HaghwhhgCTJS9hk3nqstikdwtqRfGhfD5dJ7C9o8t3GiKpKCefcZBLoxEiQ1pEdCrgRA+Dc86cUThaZwqhX7KfJIZVa/lXsm2qzxQt268AlPegVB7wy9AqAmqDuOT+k4ju+UJQCGcNH74WsyfViuoglhe5Zaqq0cGi2avMKlc763rLrjvGalrkQMH9PZxxcohNayxthEo2LBCH95xs1JNbEXUP0nOcjnMO9P9JPAgSW1E0eSlzSrfUXG53D7qpY192c4P7GNTD1Fv2MeOLncE3g+Rxvgn6YmgvEH0wWjotJ7g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by PA4PR04MB7918.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 09:14:45 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0709.005; Tue, 15 Dec 2026
- 09:14:45 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	claudiu.manoil@nxp.com,
-	vladimir.oltean@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	chleroy@kernel.org,
-	richardcochran@gmail.com,
-	andrew+netdev@lunn.ch
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v4 net-next 14/14] net: enetc: convert the RSST to the generic NTMP entry helpers
-Date: Tue, 15 Dec 2026 17:18:31 +0800
-Message-Id: <20261215091831.3522881-15-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215091831.3522881-1-wei.fang@oss.nxp.com>
-References: <20261215091831.3522881-1-wei.fang@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv191Wjb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C889C1F00936;
+	Tue, 15 Dec 2026 09:16:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797326205;
+	bh=A/jeLYuDi4oWRuzBxEJXIuCwrJWfJFdDJg4/fKoZmkk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Sv191WjbRwrxOPcyn7GcbmJRd+ISx+jwWdH1mHtdC5q3d824TZDFdZ6BRPXDpHM5f
+	 1D4PWmwVrBNcnzJXqeFzxlmYPxYtabNU/+hqoPEdvyGMPP3nnEXW+mj3+kQq3W62Uz
+	 UFQDeKQ/btmkvhO2DUSSooMi7XWiakFTrsbcJOooJP0d+REMrzZf48RlUVZexAwf0u
+	 wugpewHjsRxcFNmiccUkyLST00wu0oeb7KDzBrQFo668vwFOVZduLW1O/csf5gMcit
+	 yOwkKg5MZ7OsUw4jSrlAxH9QC4vZqk1K5peY2PySFfBxyeMwaKis5nLVsV1CAlOxdj
+	 naPEgjWcoMz7w==
+Subject:
+ Re: [PATCH net v4] net: atlantic: quiesce queue wakeups before stopping TX
+From: netdev-bot+sashiko@kernel.org
+To: hanson.wang@ugreen.com
+Cc: netdev@vger.kernel.org, sukhdeeps@marvell.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 09:16:44 +0000
+Message-ID: <179732620436.3136.4652953804770139672@kernel.org>
+In-Reply-To: <20261211085922.1100692-1-hanson.wang@ugreen.com>
+References: <20261211085922.1100692-1-hanson.wang@ugreen.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI3PR03CA0001.apcprd03.prod.outlook.com
- (2603:1096:4:297::16) To VE1PR04MB7216.eurprd04.prod.outlook.com
- (2603:10a6:800:1b0::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,242 +63,233 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|PA4PR04MB7918:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 8743fcbd-b518-4839-854c-2f3310c83251
-request-id: df6101d0-bc19-4aa9-9e0e-08df5a8bdc03
-X-MS-Office365-Filtering-Correlation-Id: df6101d0-bc19-4aa9-9e0e-08df5a8bdc03
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|366016|23010399003|56012099006|11063799006|261009223027099003|921020|22082099003|18002099003|261102123227099003|261022075727099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261102130727099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	dcLJrTNK5eHCwV6f4Qfg3XZmLV/4ekYdTnaJTw6bAF47ge8WMJ4ffAG57Re6r4OVEwpkPKtTSNgFKVBwl+KYgDGGRTTtSIykNzJBw1vPDAZT/K0FQTg2Rl5Tnm0kZaLScRt8BihPTXPPag2OcJvHIAleffwGFSdmOBlbC2HEIkk3wmJH9lZFRmt5OgFPBe8Z30R0dyOsXDk+LdlCUHL9ck+dQ84mgkL2s/0MlZkxGmFRdaDW2xFgpg6rdarTEb4gT3VQF4WxZ82NQbhYgGJ470a1R8rJUyyOgOQ9aoAHKHrqKm0uUUfXPt1F9BbHTQhPuhCLxkJm1WYasTHnaSHsS/RdHU1jE2YydQ4gBR1rfjMoO/0cKjDZGbP5ZimE78ArHPXcKZ2I9ir0WmmSyWsEtLiiwtmF08lDm9EZ7l6/yppTHSbAtyWUsWor36sTJa/YnfM1QdJzLVUlK6BWPJXEixAwl//4l/A6cbHFsQeBkjD97AMPTeCVgXpU85V5mC9L8RtdFdSciIxEGBIsfuEa7YsRuG7rYCA8Xae2gpVxSyjVEKOo5iu8lFQjeUOx/yNtjTOTW3o9/Qn9ugqfvbOA9y0yx1QfQRTzW9eqtcAF2kWwJqlz0Sn3Ki0PNqw/KijdiMxJtNXfQQMT1attcsEhJCb3tLT3B174VuaO/SneCtfcaVTvDu7bsn2E7vkdFiLwD9WlWZQw/US3y+1N/E6aqg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(366016)(23010399003)(56012099006)(11063799006)(261009223027099003)(921020)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102130727099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5a8m6kZNo+dbi/I2Z9H00WeUrrQO8HglPcVHqum30hV0VHSgQltlT6YSp2fo?=
- =?us-ascii?Q?0yWqvs4Ay+PWX4gp3BPBlx1RG3abxBLnVN1hCk9Q3wbpPwRSX0H8YoCGtGcF?=
- =?us-ascii?Q?fG1m15BjIhZrbgjf51GFGqmsG4iKAhFzJ+JrMnnN+t4HDQgnmCGpGxNEQbyp?=
- =?us-ascii?Q?J6k1qK7WYugdmW1b5mcIUzObO6GHK+VYyEFX3MddvyZbJjh0kw45XXXbT1+A?=
- =?us-ascii?Q?j0MlzQDaymTo7gr5faqjfEweHVEJPf2IvmYU+x9HLuYGGmIV9rDnMjGfpHTu?=
- =?us-ascii?Q?Z+tLGBTrdlq2Gx5stkUhUUBB/zgyFDpc5r7/W4W/NikPI4vCqQfDOgybvyQM?=
- =?us-ascii?Q?LEtuArOc7t386iFcqAdKkFvtLmw9TK1/363BaFfArOAbnGElbFWAv+FSG+V5?=
- =?us-ascii?Q?LxGCrelC5MzYGu8uZ+xjlS7Zctjqd+CpMA1M65wfPUjFn4CSIJk0bxzNoWOs?=
- =?us-ascii?Q?hSwC4SW/p/9e+R8beui+TPDyX+gZJpBobTUfBU7XubGsRYCa+yaYIjAiue6u?=
- =?us-ascii?Q?YZtnj/k21PhOvXfw8Zh1eknnKNdI9sm4j/2ac0fhSF8KiQliL6ZeQWTbhtmx?=
- =?us-ascii?Q?qmmZcap+iu/RVbz3Onpzs/aU0DJCFqUgk40v9FaGYnGUf/Rk/aOw11B/oFkb?=
- =?us-ascii?Q?Osj9QoojLeth+t5gnccgt1gsZ6fs89ZY9oQFi2B7pIJVGWmdlds+BetAlShh?=
- =?us-ascii?Q?vDt87ZanNBeOOi/W2jRYj9WTAM+2JvcBIb9cH4repGSeFIPLnzfljo44s6q2?=
- =?us-ascii?Q?b5aA125R9Ce9iCMS/j7NqMxitXMn+0I2NGcKB9/oro68MxPBLIPJMap02MlY?=
- =?us-ascii?Q?b3998qA9uEJqzojO2BiuyAD4HC6W1AOdcr0HLARxeOh/aTfcRSJw94bA+rTT?=
- =?us-ascii?Q?KEggD8I3zwtRxP9fzaLVr3vF5i62/IAkpDDNxqioohq1Y6N7DSwvjy5z4GYv?=
- =?us-ascii?Q?Q1z6EAg8+WcRXplxgFWnwSj0iO5ba21baJg5IKmWFrXa98oom1Qk95pPHOuF?=
- =?us-ascii?Q?ea0PGJmnj9bI+jUroywva9G+eGc+dKv68GcJ9t2v/OKVVPmbrZDckxYCeXOo?=
- =?us-ascii?Q?FCFVDRkjfcbrL+1uiiPCK8Pd70L30cNh7X01XMgk9+w5BgRHhOmdx18fd34g?=
- =?us-ascii?Q?rzKneZOcrqwqkIxrnFEW7IfxGwNOdEwIwOIz/YCwlRHvGcoO8HrsTT1FVn5P?=
- =?us-ascii?Q?LiZKntqS9NJuh9xGf3CU2nIsMTWyqJp/EAEtm+7qi7ZErKdedrEVzci+wXqp?=
- =?us-ascii?Q?MlLBP+k2EVVVHeMevW3hmlu4L0BEdzjHpYs7kcspy8gK3ZenOY5iyeO4jRsP?=
- =?us-ascii?Q?d1CRZkD85q4JoQeM4Su1wPStF/5g3VqedvLd4yX1cm7+QLHnkHJYNRWZgrup?=
- =?us-ascii?Q?E54qPE3+7zjgbNTM982M0a4AREy5hIDGPw2XsaAoVFNozdd4uPgdAK6t1InJ?=
- =?us-ascii?Q?ozBDv/v7UAIf4EyQ1cYucP8hm9Vwq27MGFqqhPRKT/WvD23me/X5y7vsOYnG?=
- =?us-ascii?Q?2ISd/I/xpS+z8LMcxslBcY+tXdr7lowAImGRZu4C/Zyy9b023e8ajb+tWdrC?=
- =?us-ascii?Q?CPfyFnBxaZzVbmKiBXprVHttijNMovEb8/6nWJEq12tGfxw6Pqh0QmkVVXMD?=
- =?us-ascii?Q?7aXE/0b5L6rH9kk7mRMosY2vq9GOyHhUSk5L/aB5lj55tW8xbHa2s7PqfVaw?=
- =?us-ascii?Q?RUr37GxDE+zzPWWX1z/fx+95nX+sB5EYUFpHYEBbcDplVMdmSlU+7wP7d4Mg?=
- =?us-ascii?Q?OINXxD9g7q2Y8F2J7B1+U5Genfzq9bwFTZ0ybVmkFU/XTla8Iidh?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: df6101d0-bc19-4aa9-9e0e-08df5a8bdc03
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:14:44.9270
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nSNeWYKAeCoM3fkvg9934aDRf5UjOh1H5WvIZP3/gyJql9oj6zJ8P0BGIoqAVG6D5A08effsN9zpzBBDC8cV1K3euJaEUgZFVDw4qHapm7y5ys135nDSWdNBVw+JGwzh
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7918
 
-From: Wei Fang <wei.fang@nxp.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The RSS table (RSST) still open-codes its own CBDR sequences for the
-update and query operations, duplicating the logic that is now
-provided by the generic ntmp_update_entry_by_id() and
-ntmp_query_entry_by_id() helpers.
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
 
-Add a set of table ops for the RSST, moving the packing of the group
-values into the request buffer and the unpacking of the queried
-groups into ntmp_rsst_pack_v0() and ntmp_rsst_unpack_v0(), and
-register them in ntmp_table_ops(). With the ops in place, convert
-ntmp_rsst_update_entry() and ntmp_rsst_query_entry() into thin
-wrappers around the generic helpers.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
----
- drivers/net/ethernet/freescale/enetc/ntmp.c | 114 +++++++++-----------
- 1 file changed, 51 insertions(+), 63 deletions(-)
+- [Medium] The patch moves netif_tx_disable() in aq_nic_stop()
+  (drivers/net/ethernet/aquantia/atlantic/aq_nic.c) to after…
 
-diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 5d45de0f32550..6fc86c98eaf1d 100644
---- a/drivers/net/ethernet/freescale/enetc/ntmp.c
-+++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -347,6 +347,45 @@ static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
- 	}
- }
- 
-+static void ntmp_rsst_pack_v0(const void *entry, void *buf, int access_method)
-+{
-+	struct rsst_req_update *req = buf;
-+	const u32 *table = entry;
-+
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		req->groups[i] = (u8)(table[i]);
-+}
-+
-+static void ntmp_rsst_unpack_v0(const void *buf, void *entry, bool only_eid)
-+{
-+	const u8 *group = buf;
-+	u32 *table = entry;
-+
-+	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM);
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		table[i] = group[i];
-+}
-+
-+static const struct ntmp_tbl_ops rsst_ops_v0 = {
-+	.req_ua_len = sizeof(struct ntmp_req_by_eid) +
-+		      RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.resp_query_len = NTMP_ENTRY_ID_SIZE +
-+			  RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM) +
-+			  RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.pack = ntmp_rsst_pack_v0,
-+	.unpack = ntmp_rsst_unpack_v0,
-+};
-+
-+static const struct ntmp_tbl_ops *ntmp_get_rsst_ops(u8 version)
-+{
-+	switch (version) {
-+	case NTMP_TBL_V(0):
-+		return &rsst_ops_v0;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static void ntmp_ipft_pack_v0(const void *entry, void *buf, int access_method)
- {
- 	const struct ipft_entry_data *e = entry;
-@@ -670,6 +709,8 @@ static const struct ntmp_tbl_ops *ntmp_table_ops(int tbl_id, u8 version)
- 	switch (tbl_id) {
- 	case NTMP_MAFT_ID:
- 		return ntmp_get_maft_ops(version);
-+	case NTMP_RSST_ID:
-+		return ntmp_get_rsst_ops(version);
- 	case NTMP_IPFT_ID:
- 		return ntmp_get_ipft_ops(version);
- 	case NTMP_FDBT_ID:
-@@ -881,7 +922,8 @@ static int ntmp_query_entry_by_id(struct ntmp_user *user, int tbl_id,
- 	}
- 
- 	/* For a few tables, the first field of their response data is not
--	 * entry_id, so skip the entry ID check.
-+	 * entry_id or the table only has one entry, so skip the entry ID
-+	 * check.
- 	 */
- 	if (!compare_eid)
- 		goto unpack_resp_data;
-@@ -997,82 +1039,28 @@ EXPORT_SYMBOL_GPL(ntmp_maft_delete_entry);
- int ntmp_rsst_update_entry(struct ntmp_user *user, const u32 *table,
- 			   int count)
- {
--	struct rsst_req_update *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
-+	u16 ua = NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU;
- 
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = struct_size(req, groups, count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(&req->rbe, user->tbl_ver[NTMP_RSST_ID], 0,
--			  NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU, 0);
--	for (i = 0; i < count; i++)
--		req->groups[i] = (u8)(table[i]);
--
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_RSST_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err)
--		dev_err(user->dev, "Failed to update RSST entry, err: %pe\n",
--			ERR_PTR(err));
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_update_entry_by_id(user, NTMP_RSST_ID, 0,
-+				       (const void *)table, ua, 0);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_update_entry);
- 
- int ntmp_rsst_query_entry(struct ntmp_user *user, u32 *table, int count)
- {
--	struct ntmp_req_by_eid *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--	u8 *group;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count) +
--		     RSST_CFGE_DATA_SIZE(count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(req, user->tbl_ver[NTMP_RSST_ID], 0, 0, 0);
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(sizeof(*req), swcbd.size),
--			      NTMP_RSST_ID, NTMP_CMD_QUERY, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err) {
--		dev_err(user->dev, "Failed to query RSST entry, err: %pe\n",
--			ERR_PTR(err));
--		goto unlock_cbdr;
--	}
--
--	group = (u8 *)req;
--	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count);
--	for (i = 0; i < count; i++)
--		table[i] = group[i];
--
--unlock_cbdr:
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	/* RSS table only has one entry, so setting compare_eid to true is
-+	 * meaningless, so set it to false.
-+	 */
-+	return ntmp_query_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				      0, false);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
- 
+Pre-existing issues:
+- [High] aq_xdp_xmit() (drivers/net/ethernet/aquantia/atlantic/aq_ring.c)
+  breaks the ndo_xdp_xmit return-value contract.
+- [High] This problem wasn't introduced by this patch, but it leaves the
+  same freed-ring crash reachable on another path.
+
+--
+
+net: atlantic: quiesce queue wakeups before stopping TX
+
+The patch moves netif_tx_disable() and netif_carrier_off() in
+aq_nic_stop() so they run after service work, IRQs and NAPI are
+quiesced. This stops link updates and TX completions from waking the
+queues before the rings are freed. It also adds an xdp_tx_enabled gate
+in aq_xdp_xmit(), taken under rcu_read_lock() and drained with
+synchronize_net() in aq_nic_stop().
+
+Link: https://lore.kernel.org/netdev/20261109071935.2945421-1-hanson.wang@ugreen.com/
+
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> index 42e0fe9248f28..8f53e5364fb69 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> @@ -597,6 +597,8 @@ int aq_nic_start(struct aq_nic_s *self)
+>  
+>  		netdev_set_tc_queue(self->ndev, i, self->aq_vecs, offset);
+>  	}
+> +	/* Publish the initialized rings to external XDP transmitters. */
+> +	smp_store_release(&self->xdp_tx_enabled, true);
+>  	netif_tx_start_all_queues(self->ndev);
+>  
+>  err_exit:
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the same freed-ring
+crash still happen on the resume path?
+
+atl_resume_common() handles an aq_nic_start() failure like this:
+
+drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c:atl_resume_common() {
+    ...
+		ret = aq_nic_start(nic);
+		if (ret)
+			goto err_exit;
+    ...
+err_exit:
+	if (ret < 0)
+		aq_nic_deinit(nic, true);
+    ...
+}
+
+Several steps in aq_nic_start() can still fail late:
+aq_pci_func_alloc_irq(), aq_ptp_irq_alloc(), request_threaded_irq() for
+the link vector, hw_irq_enable(), and the
+netif_set_real_num_tx_queues() and netif_set_real_num_rx_queues()
+calls. By then aq_vec_start() has already enabled NAPI,
+aq_nic_service_timer_cb() has armed the service timer and queued the
+service task, and some IRQs may already be registered.
+
+aq_nic_deinit() then frees the rings. Nothing calls aq_nic_stop(), so
+the timer, the service work, NAPI and the IRQs keep running. Suspend
+turned the carrier off, so with the link up the service task can reach:
+
+aq_nic_service_task()
+  aq_nic_update_link_status()
+    netif_carrier_on()
+    netif_tx_wake_all_queues()
+
+A later aq_ndev_start_xmit()->aq_nic_xmit() would then use the freed
+buff_ring. Any registered IRQ could also schedule NAPI onto the freed
+rings.
+
+aq_ndev_open() handles the same failure by calling aq_nic_stop() before
+aq_nic_deinit(). Should atl_resume_common() do the same?
+
+> @@ -1428,8 +1430,7 @@ int aq_nic_stop(struct aq_nic_s *self)
+>  {
+>  	unsigned int i = 0U;
+>  
+> -	netif_tx_disable(self->ndev);
+> -	netif_carrier_off(self->ndev);
+> +	WRITE_ONCE(self->xdp_tx_enabled, false);
+>  
+>  	timer_delete_sync(&self->service_timer);
+>  	cancel_work_sync(&self->service_task);
+> @@ -1448,6 +1449,18 @@ int aq_nic_stop(struct aq_nic_s *self)
+>  
+>  	aq_ptp_ring_stop(self);
+>  
+> +	/* Internal restarts disable NAPI without deleting it, so there is
+> +	 * no implicit RCU grace period. Drain external XDP transmitters
+> +	 * that passed the admission gate before stopping the TX queues.
+> +	 */
+> +	synchronize_net();
+> +
+> +	/* Service work, IRQs, NAPI and external XDP can no longer wake
+> +	 * queues. Drain SKB transmit before aq_nic_deinit() frees rings.
+> +	 */
+> +	netif_tx_disable(self->ndev);
+> +	netif_carrier_off(self->ndev);
+> +
+>  	return self->aq_hw_ops->hw_stop(self->aq_hw);
+>  }
+
+[Severity: Medium]
+With netif_tx_disable() moved here, the TX queues stay awake while
+hw_irq_disable(), the IRQ frees, aq_vec_stop(), aq_ptp_ring_stop() and
+synchronize_net() run. Can aq_ndev_start_xmit() still pass PTP packets
+to aq_ptp_xmit() during that window?
+
+Nothing in the stop path clears AQ_NIC_PTP_DPATH_UP. aq_ptp_xmit() also
+does not check queue or ring state before posting to ptp_tx:
+
+drivers/net/ethernet/aquantia/atlantic/aq_ptp.c:aq_ptp_xmit() {
+    ...
+	err = aq_ptp_skb_put(&aq_ptp->skb_ring, skb);
+    ...
+	frags = aq_nic_map_skb(aq_nic, skb, ring);
+
+	if (likely(frags)) {
+		err = aq_nic->aq_hw_ops->hw_ring_tx_xmit(aq_nic->aq_hw,
+						       ring, frags);
+    ...
+}
+
+By this point aq_ptp_ring_stop() has stopped ptp_tx with
+hw_ring_tx_stop() and has disabled the PTP NAPI. ptp_tx.hw_head only
+advances in aq_ptp_poll(), so it stays where it was.
+
+On teardown, aq_ptp_ring_deinit() calls aq_ring_tx_clean(). That loop
+only runs while sw_head != hw_head. aq_ring_tx_deinit() walks to
+sw_tail, but it is not used for this ring:
+
+drivers/net/ethernet/aquantia/atlantic/aq_ptp.c:aq_ptp_ring_deinit() {
+    ...
+	aq_ring_tx_clean(&aq_ptp->ptp_tx);
+	aq_ring_rx_deinit(&aq_ptp->ptp_rx);
+}
+
+Then aq_ptp_ring_free()->aq_ring_free() frees buff_ring.
+aq_ptp_skb_ring_release() drops only the extra skb_get() reference.
+
+Does this leak the skb reference, its DMA mappings and the socket wmem
+charge for each PTP skb sent during an internal restart or ndo_stop?
+
+Before this patch, netif_tx_disable() at the top of aq_nic_stop() kept
+those descriptors off the ptp_tx ring. The commit message says:
+
+  Keep the rings allocated while draining them
+
+But nothing appears to drain the PTP TX ring.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+> index e1193c6719d9d..6ff916fe25e42 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+
+[ ... ]
+
+> @@ -433,6 +442,8 @@ int aq_xdp_xmit(struct net_device *dev, int num_frames,
+>  			drop++;
+>  	}
+>  
+> +	rcu_read_unlock();
+> +
+>  	return num_frames - drop;
+>  }
+
+[Severity: High]
+This is a pre-existing issue, but since aq_xdp_xmit() is being changed
+here: does this loop follow the ndo_xdp_xmit return value contract?
+
+If a frame in the middle of the batch fails, the loop adds it to drop,
+keeps going, and returns num_frames - drop. bq_xmit_all() treats that
+value as the number of frames sent from the start of the batch:
+
+kernel/bpf/devmap.c:bq_xmit_all() {
+    ...
+	sent = dev->netdev_ops->ndo_xdp_xmit(dev, to_send, bq->q, flags);
+    ...
+	for (i = sent; unlikely(i < to_send); i++)
+		xdp_return_frame_rx_napi(bq->q[i]);
+    ...
+}
+
+Suppose frame k fails and frame k+1 succeeds. devmap then frees the last
+drop frames, and some of those are already posted to the TX ring with
+buff->xdpf set. When aq_ring_tx_clean() or aq_ring_tx_deinit() later
+completes those descriptors, they return the frames again. Would that
+double free the xdp_frame and its page_pool page? The frame that
+actually failed is never returned, so it leaks.
+
+A frame in the middle can fail in a few ways:
+
+  - aq_nic_map_xdp() returns 0 after a dma_mapping_error().
+  - A frame has more than AQ_CFG_SKB_FRAGS_MAX frags while the others
+    are smaller.
+  - aq_ring_update_queue_state() stops the subqueue for one frame and
+    wakes it for the next one, after concurrent NAPI cleaning frees
+    descriptors:
+
+aq_ring.c:aq_ring_update_queue_state() {
+	if (aq_ring_avail_dx(ring) <= AQ_CFG_SKB_FRAGS_MAX)
+		aq_ring_queue_stop(ring);
+	else if (aq_ring_avail_dx(ring) > AQ_CFG_RESTART_DESC_THRES)
+		aq_ring_queue_wake(ring);
+}
+
+Should the loop break on the first NETDEV_TX_BUSY and return the number
+of frames actually queued?
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211085922.1100692-1-hanson.wang%40ugreen.com
