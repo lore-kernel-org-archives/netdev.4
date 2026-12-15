@@ -1,43 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339401;
-	b=5NGMuC8K2s+Jwpz+1j43eggTB08fgKrA0cAJIbYHw+jNz+Gq+zm63Yum8b7s5Ss0sb9O
-	 z9Z+/xgNlFJtNIeHM6O0mWtVJoWONkjgoPH2fqubwB9saEfs9zgYvus3zjz0C+juzbf2T
-	 4Q8ry/Mme8oFjTpcPsrd15wipKcbwPchomxGNwUdLM47UW3iJ+i5QK4fgZAIQpRYOr3y9
-	 vzcpP/CRCD1VXikMQlc4RQDnNXd49XKgMRRpAKMQM1slnzvX7hzYvB2bPKklpE3cByNQu
-	 P60KVSzltpSjUsGMz2mamJF1chsJXMvFWiJN3eZBTL87pJ/m+YyZQTNKO8CyGtJmMfQ==
+	t=1797339404;
+	b=t29cMj8aUc6F0AtRHvtfdjlk/TNOtbrYwrz46Yf+ZR0UTe50bzLjUh1NRsLFU6Ho1z+r
+	 yNZRReBlRHZqAreO8IVS75jcKOBSwfK5TWrthQFsWIOoN2bMDYIOqZmqhIjOU0gfbDUFq
+	 h5bpJ5+J9ND6299RRPBchvOwdwx9cCjo8YW/dDLr8ygEprYAjMmDnQhFqtLnREj+ICatH
+	 gqJxebKuioyHNLnSMTcRO7MqpYRCfAnFTz/PLlun/wG7A3JJt6XjtEYpqqCBBrvsSbYVp
+	 70b7sIrBTRKs0DkqJDrnU5q+eWLi6tMOZohQjSsSxlo6laEQEKXUcQsXnIKq/VayL0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339404;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 DKIM-Signature;
-	bh=1lJSPEBqmDgTTzYE3OsODMIJpBkzM6dPEGYPtsE0q3o=;
-	b=v8FjHa20aZdNwHvs5M0snBDyoCbmdlx5YaZWc3ACSV7tmKWL+8Tv9AdAQd7LZFZXUDYX
-	 Iotb4OPSVM8bPjcN1mjsOcGsXIseEf05a6Cr6UbfjHbY+jFXmmayv2xKFeoap/+Ok1Qf5
-	 DmZiYGCWfMKoxMI2uVfPak76lyPxc/SkutlP+4bO69RGnKF83mLHz+ySZZouaE/JEWhWK
-	 d4Ezse3tqJw8BdRiuYuWrJUiCk5J8zLpjvzi090W4TWmrsnxd6V2Rq3IYjGRTh445iWZ1
-	 dd/zI9TAnbrYJc+LZnyXUPmJr3uLjts6ye6hBMxibv62BNeVZSDdy9IAujiyvi4CFKA==
+	bh=Wu+lUk830zXJPShSw7o8aXYKtYWMZSu0bukE4WYyOfQ=;
+	b=s3HDQWlO8YbMAQwIoQnVSn2GjQhVmt6oayPApUxz+t1GNVOsCsAVNMjq23eUloW2pZmU
+	 a7F4ZIpo8cCbekrtB5RvKErNSEy0eBtOG/qdLc1CSbL6vCj85pa83z0I87BDT4Am7lJIZ
+	 egXElcaJhdbJ05q0YuyF2C64b/UPPAT/zmAdzHhoX6Uo4c4lPXT88R7/es3a5dbLOTy1g
+	 H2OEqMyf9LeP7oGexXB8gAb7Ni5NX3y0DSTiX/ipoZ92GUcYph2G30+2cmXW6hxtcpJTu
+	 6CzeeU8TtNFMIod//GwnXcphT1tO4lQOAd2RxQgNaQyuCqjTssPdTe/cV5FoxPJSHEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=poczta.fm;
 	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=DwJn1FW1;
-	arc=none smtp.remote-ip=217.74.67.75
-Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=fScP3N4q;
+	arc=none smtp.remote-ip=217.74.67.49
+Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3517A606A322
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3517A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D875606A32D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D875606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=DwJn1FW1
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=fScP3N4q
 Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
 	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 15 Dec 2026 13:56:30 +0100 (CET)
+	Tue, 15 Dec 2026 13:56:38 +0100 (CET)
 From: Slawomir Stepien <sst@poczta.fm>
 To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -76,9 +76,9 @@ Cc: bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Slawomir Stepien <sst@poczta.fm>,
 	stable@vger.kernel.org
-Subject: [PATCH net v10 2/6] bpf: test_run: Set frag_size on a copy of the rxq info
-Date: Tue, 15 Dec 2026 13:56:12 +0100
-Message-ID: <20261215125616.908046-3-sst@poczta.fm>
+Subject: [PATCH net v10 4/6] veth: use the page_pool mem type when running XDP on an skb
+Date: Tue, 15 Dec 2026 13:56:14 +0100
+Message-ID: <20261215125616.908046-5-sst@poczta.fm>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
 References: <20261215125616.908046-1-sst@poczta.fm>
@@ -93,73 +93,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1797339393; bh=1lJSPEBqmDgTTzYE3OsODMIJpBkzM6dPEGYPtsE0q3o=;
+	t=1797339401; bh=Wu+lUk830zXJPShSw7o8aXYKtYWMZSu0bukE4WYyOfQ=;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=DwJn1FW1Q+hBMQuzDl59hodK2qa8xqOSW6orf3MorstAweWE2Tek47p3OR5kk9Cv/
-	 X6RvZqIGnkgv3yEP06npffCLgnW5BZWRI65AGGJiivFYP37nI0zR7no41RZFJ1O2xx
-	 R2bpdwOoXFGxMlnmzWZNRikKHunm7wqvnX8jMvb8=
+	b=fScP3N4qt7bjEcrOur/yrnOPErpyPI0EE8dUlXPFN/80c50Oh1mSZsUfR0mFIH2s8
+	 96AhKZBgniylBba4p1OIrVnc0SjERNFNJHUz2tdjuZdHkx3fP2U3YtAH4cXWnfvfpV
+	 t7eOH9vE4cdiU0nyRetEIXUINZXgwIVKaJz9Qil0=
 
-bpf_prog_test_run_xdp() runs the program with the rxq info of lo's
-queue 0 and stores frag_size = PAGE_SIZE into it, because the frags it
-allocates are full pages. That rxq info is shared with generic XDP on
-lo, whose frags come from skb_pp_cow_data() and can be a part of a
-page_pool page. After a test run, a generic XDP program on lo can grow
-such a frag with bpf_xdp_adjust_tail() up to the end of the page, over
-the data of the next frag in that page.
+Since commit 0ebab78cbcbf ("net: veth: add page_pool for page
+recycling") veth_convert_skb_to_xdp_buff() copies the skb into pages
+from rq->page_pool when the program cannot run on the skb as it is, for
+example when the skb is non-linear or has too little headroom. The
+program still runs with rq->xdp_rxq, whose mem type is
+MEM_TYPE_PAGE_SHARED, so when it shrinks a frag away,
+bpf_xdp_shrink_data() frees the page_pool page with page_frag_free():
 
-The store also comes too early when the test run picks the rxq info of
-another device with ingress_ifindex: xdp_convert_md_to_buff() replaces
-xdp->rxq after it, the frag_size of that rxq info is 0, and growing a
-frag of the test run fails with -EOPNOTSUPP.
+  BUG: Bad page state in process ping  pfn:6aa02
+  page dumped because: page_pool leak
 
-Keep lo's rxq info as it is. Once xdp_convert_md_to_buff() has chosen
-the rxq info, run the program with a copy of it on the stack that has
-frag_size = PAGE_SIZE.
+Run the program with the rxq info on the stack of veth_xdp_rcv() and
+set its mem type to MEM_TYPE_PAGE_POOL. The program can free only frags
+and they always come from skb_pp_cow_data(). On XDP_TX and
+XDP_REDIRECT, veth_xdp_get() takes plain page references and the skb is
+consumed, so the buff holds plain page references from then on: set the
+mem type to MEM_TYPE_PAGE_SHARED there, which the frame keeps, as it
+does today. rq->xdp_rxq is not changed any more, so rq->xdp_mem, which
+restored it, can go.
 
-Fixes: 1c1949982524 ("bpf: introduce frags support to bpf_prog_test_run_xdp()")
+The program can see frags only if skb_shinfo(skb)->nr_frags is set, but
+since commit d0d641596304 ("veth: convert frag_list skbs before running
+XDP") the skb is copied only if skb_is_nonlinear(). The two differ for
+an skb whose frags are all empty: it would not be copied, and the
+program would free frags that are not from rq->page_pool as page_pool
+memory. Copy the skb when it has frags too, as veth did before that
+commit.
+
+Fixes: 0ebab78cbcbf ("net: veth: add page_pool for page recycling")
+Reported-by: Alexei Starovoitov <ast@kernel.org>
+Closes: https://lore.kernel.org/bpf/CAADnVQ+bBofJDfieyOYzSmSujSfJwDTQhiz3aJw7hE+4E2_iPA@mail.gmail.com/
 Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/all/sashiko-outbox-223211@kernel.org/
 Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Slawomir Stepien <sst@poczta.fm>
 ---
- net/bpf/test_run.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/net/veth.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
-index d6c9dc62182e..1d89b6f71a48 100644
---- a/net/bpf/test_run.c
-+++ b/net/bpf/test_run.c
-@@ -1349,6 +1349,7 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
- 	struct netdev_rx_queue *rxqueue;
- 	struct skb_shared_info *sinfo;
- 	struct xdp_buff xdp = {};
-+	struct xdp_rxq_info rxq;
- 	int i, ret = -EINVAL;
- 	struct xdp_md *ctx;
- 	void *data;
-@@ -1417,8 +1418,7 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index cce253b58c2b..c96f9b297457 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -63,7 +63,6 @@ struct veth_rq {
+ 	struct napi_struct __rcu *napi; /* points to xdp_napi when the latter is initialized */
+ 	struct net_device	*dev;
+ 	struct bpf_prog __rcu	*xdp_prog;
+-	struct xdp_mem_info	xdp_mem;
+ 	struct veth_rq_stats	stats;
+ 	bool			rx_notify_masked;
+ 	struct ptr_ring		xdp_ring;
+@@ -746,6 +745,9 @@ static void veth_xdp_get(struct xdp_buff *xdp)
+ 	struct skb_shared_info *sinfo = xdp_get_shared_info_from_buff(xdp);
+ 	int i;
+ 
++	/* the buff holds plain page references from here on */
++	xdp->rxq->mem.type = MEM_TYPE_PAGE_SHARED;
++
+ 	get_page(virt_to_page(xdp->data));
+ 	if (likely(!xdp_buff_has_frags(xdp)))
+ 		return;
+@@ -755,6 +757,7 @@ static void veth_xdp_get(struct xdp_buff *xdp)
+ }
+ 
+ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
++					struct xdp_rxq_info *rxq,
+ 					struct xdp_buff *xdp,
+ 					struct sk_buff **pskb)
+ {
+@@ -762,7 +765,7 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ 	u32 frame_sz;
+ 
+ 	if (skb_shared(skb) || skb_head_is_locked(skb) ||
+-	    skb_is_nonlinear(skb) ||
++	    skb_is_nonlinear(skb) || skb_shinfo(skb)->nr_frags ||
+ 	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
+ 		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+ 			goto drop;
+@@ -773,7 +776,9 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ 	/* SKB "head" area always have tailroom for skb_shared_info */
+ 	frame_sz = skb_end_pointer(skb) - skb->head;
+ 	frame_sz += SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+-	xdp_init_buff(xdp, frame_sz, &rq->xdp_rxq);
++	/* the prog can free only frags and they came from skb_pp_cow_data() */
++	rxq->mem.type = MEM_TYPE_PAGE_POOL;
++	xdp_init_buff(xdp, frame_sz, rxq);
+ 	xdp_prepare_buff(xdp, skb->head, skb_headroom(skb),
+ 			 skb_headlen(skb), true);
+ 
+@@ -794,6 +799,7 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ }
+ 
+ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
++					struct xdp_rxq_info *rxq,
+ 					struct sk_buff *skb,
+ 					struct veth_xdp_tx_bq *bq,
+ 					struct veth_stats *stats)
+@@ -815,7 +821,7 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
  	}
  
- 	rxqueue = __netif_get_rx_queue(current->nsproxy->net_ns->loopback_dev, 0);
--	rxqueue->xdp_rxq.frag_size = PAGE_SIZE;
--	xdp_init_buff(&xdp, rxqueue->xdp_rxq.frag_size, &rxqueue->xdp_rxq);
-+	xdp_init_buff(&xdp, PAGE_SIZE, &rxqueue->xdp_rxq);
- 	xdp_prepare_buff(&xdp, data, headroom, linear_sz, true);
- 	sinfo = xdp_get_shared_info_from_buff(&xdp);
+ 	__skb_push(skb, skb->data - skb_mac_header(skb));
+-	if (veth_convert_skb_to_xdp_buff(rq, xdp, &skb))
++	if (veth_convert_skb_to_xdp_buff(rq, rxq, xdp, &skb))
+ 		goto drop;
+ 	vxbuf.skb = skb;
  
-@@ -1426,6 +1426,11 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
- 	if (ret)
- 		goto free_data;
+@@ -830,7 +836,6 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 	case XDP_TX:
+ 		veth_xdp_get(xdp);
+ 		consume_skb(skb);
+-		xdp->rxq->mem = rq->xdp_mem;
+ 		if (unlikely(veth_xdp_tx(rq, xdp, bq) < 0)) {
+ 			trace_xdp_exception(rq->dev, xdp_prog, act);
+ 			stats->rx_drops++;
+@@ -842,7 +847,6 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 	case XDP_REDIRECT:
+ 		veth_xdp_get(xdp);
+ 		consume_skb(skb);
+-		xdp->rxq->mem = rq->xdp_mem;
+ 		if (xdp_do_redirect(rq->dev, xdp, xdp_prog)) {
+ 			stats->rx_drops++;
+ 			goto err_xdp;
+@@ -948,7 +952,7 @@ static int veth_xdp_rcv(struct veth_rq *rq, int budget,
+ 			struct sk_buff *skb = ptr;
  
-+	/* generic XDP uses the same rxq and its frags can be smaller */
-+	rxq = *xdp.rxq;
-+	rxq.frag_size = PAGE_SIZE;
-+	xdp.rxq = &rxq;
-+
- 	size = linear_sz;
- 	if (unlikely(kattr->test.data_size_in > size)) {
- 		void __user *data_in = u64_to_user_ptr(kattr->test.data_in);
+ 			stats->xdp_bytes += skb->len;
+-			skb = veth_xdp_rcv_skb(rq, skb, bq, stats);
++			skb = veth_xdp_rcv_skb(rq, &rxq, skb, bq, stats);
+ 			if (skb) {
+ 				if (skb_shared(skb) || skb_unclone(skb, GFP_ATOMIC))
+ 					netif_receive_skb(skb);
+@@ -1154,9 +1158,6 @@ static int veth_enable_xdp_range(struct net_device *dev, int start, int end,
+ 						 NULL);
+ 		if (err < 0)
+ 			goto err_reg_mem;
+-
+-		/* Save original mem info as it can be overwritten */
+-		rq->xdp_mem = rq->xdp_rxq.mem;
+ 	}
+ 	return 0;
+ 
+@@ -1185,7 +1186,6 @@ static void veth_disable_xdp_range(struct net_device *dev, int start, int end,
+ 	for (i = start; i < end; i++) {
+ 		struct veth_rq *rq = &priv->rq[i];
+ 
+-		rq->xdp_rxq.mem = rq->xdp_mem;
+ 		xdp_rxq_info_unreg(&rq->xdp_rxq);
+ 
+ 		if (delete_napi)
 -- 
 2.56.1
 
