@@ -1,97 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364398;
-	b=S56JGDNZJN/OUl4iWcsN+6XT+SQyVZMA36fOJOgDnvAaRtUQD9TFlcP+HMmyu09lA1mn
-	 NWlkG0/rAqKrTKiRTkbEtCsg2HcKsXBknyyQYanzR4RD60MW2/otk+hylddpwIoyaVtR2
-	 BNaY1d0ANOO/jwhFux5NwqPrV5z+7i6UrKrFadvlSj2goAeY6Wkg0q0D37J66xMDfjABj
-	 8lVrr9OFd9/V1UMh0JzwI4XjekVwPTC3I16L418bl6ZDGlOXH5D+nL2whtGRDCd9fSRha
-	 HstuPoUNFdy6NYVI9sE6d7xdSK3DhOnLkGJipsWSOBEQ0AKJTWLC7DcqPclIoVEnaog==
+	t=1797364537;
+	b=LmbROIAvmpi6p48txvEZSy0uCwyUgvGDwBQrAiRtvgXeBB5dZjnilONoPvOx/GVlkGiZ
+	 S1i8tlXWDnEkqSngOihzkIzbQMwjkzqx7XQ2AucDVuJSybIOeMJPVU0aQqkRH5zUmjeDr
+	 eUb8OhAj/aAhD9lxeBVU5DciIAmb7gJWBOv6Bzu2oaM3syXZtdtd0AZ5Q9h6wA7/hR2WS
+	 Vk0h8lJLTVgGSJ/f9DsAmZW5iCxKmNBi7mMWaEpUfCRkEQKGN56byx0KpeDXJqo1GZp/t
+	 06H0i21UjjUJECgKXJWFPvFY6SDaCKGQYvKVBMj2d5IloW4mmE9IqQJeEllsC2m1fnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364537;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=X314+Al4NdbioC/c7dM3AHH2FbYwoxNzMxCg5Bt2X/I=;
-	b=BjFSf0RJwby3/1I9QdjrNZ+pjFTi0f5tc1jit3IB+FFPa/4c9DVnjcbe+UtNBRtsw7wo
-	 Bo/vfwIMGk3MEPxlE8Pew9MozAkDmGp+2BoRerRxB9hgx/Ohkaec73Wf8zeQhzNXnhX9x
-	 PiGAJYjluYZ0/n/OJfqSahV3GfeQnR1nFdQSryEtET7RGOsTR3ks03fUSbRD7iW1C7VnG
-	 8yfsrzbLgb+XjEq0u1ZUOG5j/33CczGgL+Biwtnj4hiwsT2C9CMlvxEbksRBtXQ4jQdWZ
-	 JphonM6mkvPSmOb9pgxLbAW1uPxq/w2afpQBezT3v6VNcolxSDvxbG3EvSDOPcz+jUw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=03/ZhTvArIKIQcqFtvABDb4hOZy7YJQGxpmJLD1ow/g=;
+	b=evlm7wLJ4TuzyVYy8iqhB/TLgwsmCo9gbEO9yoEiE3nEPSb1P/G3kvDoc3LXSnYtAZ6p
+	 GFv73Ar+zOLxiEA2tKEVMlbaC4SmmiALf7fIoB7HjzZxiWaLmwosWBht3NczGy8jR3wEQ
+	 oK99CdpuMmNvysBzmjJdzQyeuJtkAsmCvRlJ1Wpz4RZ6Bp9N3yYBzdyoESdmt2LRN/day
+	 5MtG0uk017+8YKT4PpmIfqfWprRDg82fLShH7Dict06bfFYTOFQ7LfyG8k4IEzvjEHDBh
+	 w/6Yu7YYCo1ybMXLVqWrLdkBsTNhKwa5qy0HjjFuhbNLF28kMQqKa4j8MKsEZggVnyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OAKD3JSC;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=RZqr2CDa;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31E6606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A31E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7345D606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7345D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OAKD3JSC
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso1426242eec.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:53:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=RZqr2CDa
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e47347279so875273f8f.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:55:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797364397; x=1797969197; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X314+Al4NdbioC/c7dM3AHH2FbYwoxNzMxCg5Bt2X/I=;
-        b=OAKD3JSCOo9D9vi4vx31aUKSZ11OlRJJFf5g4ciAGtYZe3RXSD7z5Fp9cTRTvYG+qm
-         cSIdGqNFa7FOtGu9AMmre77+TacQf5KzlA3wQgWtnHuCOOsSwWnYxc+DCvPt3+OuCDcg
-         w02Q6in4Y8vJ/UOTfCgG6tGpMHbHDttwYEufj/DUVDbjYf8nfmn9pCki9+9Hm1s5sWFD
-         JDnP++jTUjJt0rebkSurhTSoemEvSwzMZ10ZjG7G9BPb40cMv2DdRlkOCashorLtBdJd
-         WXcEMLQk6rjJdIw7tZpnTvyOxumBNlIv21sSkDjX3UnyIOTQv5sP0LyMt5bVi3pKGyNL
-         D4hQ==
+        d=9elements.com; s=google; t=1797364536; x=1797969336; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=03/ZhTvArIKIQcqFtvABDb4hOZy7YJQGxpmJLD1ow/g=;
+        b=RZqr2CDahD8Cpum4qbOn061u+cSXUXi1IXuxSrpG5ECVyLvwGL1Ki/niyEvUR7n80L
+         3gl2fWgAmwk5Sc4S4v2NqfQl2uegLz0FqZEcY6MfqDHRj9WuS066tmc9OlBcTLUf7dVu
+         DD1xUP86+/B6qJaW6yVBw70z6nsEpa1bA5ONrq6SNKq4DXkUNDhFlC5hIXwottFGNQR/
+         cQYnFhMdRHXwRBdrXfKxsbHJBfj9KPQwWfk2JOJ416e/MwpFrSheVlPwkCsY5lt0NFkf
+         kL9HowTIjJSJe2gg7QeB8C+3ktOcpblWWmMngBpnoM8OYlpEftEQ72ZPDIq7bKYEe+qj
+         kKJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797364397; x=1797969197;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X314+Al4NdbioC/c7dM3AHH2FbYwoxNzMxCg5Bt2X/I=;
-        b=NAhkJIoyHNGT+hwNKmBHCJOS031kVZLrUBGBHk3Ev5SjHDUyBdjfRrXMizM0Aumc1n
-         9n10e79aF06+pqdDws0pVJ/m+GU/MazJ6Fb6yzvdDWKlcZrNlla2O0dcl8cbYY4xURVR
-         3Jx3VZLR026bPuGJw6HwyUrkW5a91goOcM7NAPYEU50MLpbCXyk3pBZD+wY5sWJ0JtZI
-         YfXUZrW8G/Yqel0noKoRflHqVBVFVnUAtKRkBHwAP6d3YhnzgXdCRdnYi5Fx76bqNoMF
-         IQMKJCeaRNBlI/1clEFtoNe0OZ66cFtQCJlPY9SgpjJm4tkcZl3tC5+zZ3vooljQQcz/
-         CGqQ==
-X-Gm-Message-State: AB4q+uH6AJW2E8v6cgA0rPasnV9bYmlcKGiFrQsG+LYrgaKmzle1rTeA
-	jLFylwjzlP0OdhWmue4DqJLvMvqlYGIAD+Od3TkQWD7PpD26td2RCs64+WBnU3G6Lyw=
-X-Gm-Gg: AZFdTZfgkrJPgLwSg/bGFGPQWoBL+a4wfZ4QLvAaEQrGW/e/qJhTg7IK/9huyt1Tar4
-	XAucxkBiT9Y5wz6Gd5ld/VnZBrsDSndYWrWCDK5Ja2sbwGL+C1xQ8BToapW0oartgFJdWcaCWci
-	mH+GnTx9UOXXic9PXiZvC3kp2iGY2ZE5FSwe1oTL3kDQdgSYxfmA9x/Fl2714wSuCbxRtjU+DdB
-	zUYS0vbohpVAmYTN0JFvJ8FlPoZPhpqxN83WGp1+HwbT0d4lxahR16IuKLlnY8kwSOhQego9HkZ
-	hfmQe9DjF0C1WxBJPxZE9zXYrrTBT79Nh5kaF5n9k40OJWu55SZ3HaZlu12R7z5t7UOWYvlM2Ap
-	kHJiymRH9n2/EOngjEvUc3oGb0vDIMmKwnbXrEdbs4ZUijxb5vFz0ETV49pzRa4a+FRqXgGN40c
-	YkUOeblrDyNT4gf7HjXlW73MwmTkMkZJl4GnAQuuu6ufX1iBbPbCBUpgD0nXwhHvSob+Fnot4gi
-	oBMeciuQFvhdyE2d8B84bY8ytycBXNKhZOZZv5vKPvifdU6UBP4VHrDfUXbNOhZ01/2mw0KduAv
-	1mUYzfL44uefaUKE+2f/PJ3g1Wwq9t2Tw43P54KCBlTul4KElMTACbP3vUkwdYSM2lHcucWAHY3
-	F7tE=
-X-Received: by 2002:a05:7300:7a1a:b0:387:3d8a:d7f6 with SMTP id 5a478bee46e88-38a3e88168fmr3747117eec.0.1797364396143;
-        Tue, 15 Dec 2026 11:53:16 -0800 (PST)
-Received: from dev-mkhalfella.dev.purestorage.com ([2620:125:9007:640:ffff::b3f5])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm7280002eec.9.2026.12.15.11.53.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:53:15 -0800 (PST)
-From: Mohamed Khalfella <mkhalfella@purestorage.com>
-To: Saeed Mahameed <saeedm@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Mark Bloch <mbloch@nvidia.com>
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH] net/mlx5e: Hash aRFS-steered packets like RSS
-Date: Tue, 15 Dec 2026 12:52:56 -0700
-Message-ID: <20261215195256.4123856-1-mkhalfella@purestorage.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797364536; x=1797969336;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=03/ZhTvArIKIQcqFtvABDb4hOZy7YJQGxpmJLD1ow/g=;
+        b=unWFeg0PKtFxMx87xc/2AgQtiWiS+hlLzJSwAK+KVKDhEyNDVDw+q8M6X8VTGAmeRP
+         ew7mi0bviDkZsQRMF6nSlOV9kMbLjDi8IZ4Y4NeohPmC9p5TeM5gNO80d1BUohc94g1Z
+         M0TEI5f0GqMUfEMDWV3f0WsYSq+KKnt8SBU8ZnZ9pOnw5bnFVlUsm/yRsLl2M7NXvdOg
+         FHGivjqTUs42OuWeIXElMKMpYic5sTLstvbFGctumnZGFwcGIvxDQvW9QLwB8fv2exkx
+         96N5n1VAAUIIp+TCFHXSN/ZrWzZ5ahqZrptHEgfykkSxzuhz5rQ83wa3CQRg30xydjVW
+         qsDg==
+X-Forwarded-Encrypted: i=1; AL+hErGZAXqZd7ZVO5GRp8vS1arxsz2/jD5/0A3iyYSB5J9aYa84gkJGANmY3Hxx0TNd/251h88gybE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkNUNItAvSwu/688zNzs4Jz9VkBCyCxAFBA3rduvig1t8hJ/Ra
+	F12sKyXH4Dwq58htpfep+PEGNgOfKUVqZ44L2N94KyTixINyao7Z3pzikHwVQXQl3g==
+X-Gm-Gg: AZFdTZf+HQCZ1ARvSbsVj5tde+2pZux424crMBUVeTAAMGspCxNSJ3e/m8X7NGE6guU
+	x2tHwJhtNvET0bHIhwIxNOK/6tvVMBs9mO4ohe/VL54QWHDmA1F+OcFTDKcYqvqX96tcJ1NnJFi
+	TWMC2c6P912sgHghVU+UMdhmcAU99iE/68GdsYSeh7re5OrcqvQlAWasCL1bzKxlelNwTpe6Y1U
+	yebse5Nl3dID1h4vDcPsduHUKSY/Osd640ajhQPQq1oKSgKy0G55GWeI95xc1EqllFp+RWtVVmL
+	WamhmCxywi/grE0FAJdao1rQJHrp49ayPqFNyHT6HXoulQvzBpax7HY9Np8CT6DN36IYdk8N8w6
+	SL+r/rfvZgejVyeZNAbv1gOW1DX0fUyLj8bmb+/6vRiAqb39EUZElX0GuXexvN/DsWT2SSr1Ib9
+	UIxp+atd2mgvHXTFlrUww5AleBfFIi+eGQnYjtwgImlCK0xWg7OPwKTEinb4Tj3TmsmSsVvzBcY
+	5iOGCUwBfAtvql+wZC5EyZ/VqvbksuiWegkIFVwBgltRiQHgfy+awa4kfgMtDd4D6cn4ZewuD0Y
+	D3JjwQKc0IqUN3Kcwfail/LlDqhP2kvAFhDPMA==
+X-Received: by 2002:a05:6000:22c2:b0:4e3:4950:313 with SMTP id ffacd0b85a97d-4ea5ccbf6dbmr492649f8f.31.1797364535801;
+        Tue, 15 Dec 2026 11:55:35 -0800 (PST)
+Received: from localhost ([2a02:908:1578:7a40:3fc3:ae4:1500:f645])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm615069f8f.44.2026.12.15.11.55.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 11:55:35 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,485 +87,102 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 20:55:34 +0100
+Message-Id: <DNLKJW41MC02.3HOBSABL6Z1BI@9elements.com>
+Cc: "Jean-Marie Verdun" <verdun@hpe.com>, "Nick Hawkins"
+ <nick.hawkins@hpe.com>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Andrew Lunn"
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Heiner Kallweit" <hkallweit1@gmail.com>,
+ "Marcello Sylvester Bauer" <marcello.bauer@9elements.com>, "Russell King"
+ <linux@armlinux.org.uk>, "Tan Siewert" <tan.siewert@9elements.com>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v3 1/5] dt-bindings: reset: add HPE GXP reset
+ controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: "Conor Dooley" <conor@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-1-8197af91cffb@9elements.com>
+ <20261215-modify-reward-0a509c68da6e@spud>
+In-Reply-To: <20261215-modify-reward-0a509c68da6e@spud>
 
-aRFS rules forward matching packets to the channel's direct TIR. Direct
-TIRs are created with rx_hash_fn = INVERTED_XOR8 and no hash fields, so
-the CQE of a steered packet carries no RSS hash. mlx5e then leaves
-skb->hash unset and the stack computes a software flow hash, which
-differs from the Toeplitz hash the same flow had on its RSS queue.
+On Tue Dec 15, 2026 at 8:21 PM CET, Conor Dooley wrote:
+> On Tue, Dec 15, 2026 at 02:56:04PM +0100, Michal Gorlas wrote:
+>> Add bindings for the HPE GXP SoC reset controller. Consists
+>> of a single register which holds one reset line per bit. A
+>> line is asserted while its bit is set.
+>>=20
+>> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+>> ---
+>>  .../devicetree/bindings/reset/hpe,gxp-reset.yaml   | 40 +++++++++++++++=
++++++++
+>>  1 file changed, 40 insertions(+)
+>>=20
+>> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml =
+b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+>> new file mode 100644
+>> index 000000000000..715e26f8fe41
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+>> @@ -0,0 +1,40 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/reset/hpe,gxp-reset.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: HPE GXP Reset controller
+>> +
+>> +maintainers:
+>> +  - Michal Gorlas <michal.gorlas@9elements.com>
+>> +
+>> +description: |
+>> +  Reset controller of the HPE GXP SoC. The register holds one reset
+>> +  line per bit. A line is asserted while the bit is set.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: hpe,gxp-reset
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  '#reset-cells':
+>> +    const: 1
+>> +    description: Bit number of the reset line.
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - '#reset-cells'
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    reset-controller@c00000c0 {
+>> +        compatible =3D "hpe,gxp-reset";
+>> +        reg =3D <0xc00000c0 0x4>;
+>
+> Highly suspect offset and size, sounds like something that is actually
+> part of a syscon register region that you are neglecting to fully
+> document.
+>
+I will ask HPE again, but AFAIK it is not part of a syscon register.
 
-RFS indexes its per-queue flow table by skb->hash. The aRFS rule is
-created for the slot of the RSS hash (set_rps_cpu() runs for a packet
-that arrived on the RSS queue), but once the rule is active the flow's
-packets look up the slot of the software hash. The slot the rule was
-created for is never refreshed by the flow it steers, so
-rps_may_expire_flow() reports the flow idle after 10 * table size
-packets on its CPU, mlx5 removes the rule, the flow falls back to RSS
-and is steered again.
+>> +        #reset-cells =3D <1>;
+>> +    };
+>>=20
+>> --=20
+>> 2.56.0
+>>=20
 
-On a 6.18-based kernel with 64 busy nvme-tcp connections this was about
-28 rule add/expire cycles per second, every connection re-steered every
-few seconds; the skb->hash of each connection differed between its RSS
-queue (NIC hash) and its aRFS queue (sw_hash = 1). The churn grows with
-the number of steered flows, since every busy flow keeps losing and
-re-adding its rule. With thousands of nvme-tcp connections the driver
-spends its time adding and removing flow rules, and flows spend part of
-their time on the wrong CPU, so aRFS does not scale to that many
-connections. Disabling rxhash hides the problem, since both paths then
-use a software hash.
-
-Add, per channel and per aRFS traffic type (IPv4/IPv6 x TCP/UDP), a TIR
-that points to the channel's direct RQT, like the direct TIR, but uses
-the hash function, Toeplitz key, symmetric setting and hash fields of
-the default RSS context. Point aRFS rules at these TIRs. Steered packets
-then carry the same hash as on the RSS path, so RFS keeps refreshing the
-slot the rule was created for.
-
-The new TIRs share the direct RQT, so they follow the channel's RQ,
-XSK and the drop RQ like the direct TIR does, and use the same packet
-merge and self loopback settings. They are kept in sync with the
-default RSS context when its key, function, symmetric setting or hash
-fields change, and with LRO changes. They are only created for the NIC
-profile with CONFIG_MLX5_EN_ARFS, at a cost of four TIRs per possible
-channel, which are accounted for in mlx5e_get_pf_num_tirs(). Direct
-TIRs are unchanged for their other users.
-
-Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
----
- .../ethernet/mellanox/mlx5/core/en/rx_res.c   | 193 +++++++++++++++++-
- .../ethernet/mellanox/mlx5/core/en/rx_res.h   |   7 +
- .../net/ethernet/mellanox/mlx5/core/en_arfs.c |  28 ++-
- .../net/ethernet/mellanox/mlx5/core/en_main.c |  16 +-
- 4 files changed, 230 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-index 852039470544..efba2d1bf53e 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-@@ -23,6 +23,7 @@ struct mlx5e_rx_res {
- 	struct {
- 		struct mlx5e_rqt direct_rqt;
- 		struct mlx5e_tir direct_tir;
-+		struct mlx5e_tir arfs_tir[MLX5E_RX_RES_NUM_ARFS_TT];
- 	} *channels;
- 
- 	struct {
-@@ -31,6 +32,70 @@ struct mlx5e_rx_res {
- 	} ptp;
- };
- 
-+/* arfs_tir[] is indexed by traffic type: the aRFS traffic types must be the
-+ * first entries of enum mlx5_traffic_types.
-+ */
-+static_assert(MLX5_TT_IPV4_TCP == 0 && MLX5_TT_IPV6_TCP == 1 &&
-+	      MLX5_TT_IPV4_UDP == 2 && MLX5_TT_IPV6_UDP == 3);
-+
-+static bool mlx5e_rx_res_is_arfs_tt(enum mlx5_traffic_types tt)
-+{
-+	return (unsigned int)tt < MLX5E_RX_RES_NUM_ARFS_TT;
-+}
-+
-+static bool mlx5e_rx_res_has_arfs_tirs(struct mlx5e_rx_res *res)
-+{
-+	return res->features & MLX5E_RX_RES_FEATURE_ARFS;
-+}
-+
-+static void mlx5e_rx_res_arfs_build_rss(struct mlx5e_rx_res *res,
-+					struct mlx5e_tir_builder *builder,
-+					enum mlx5_traffic_types tt)
-+{
-+	struct mlx5e_rss_params_traffic_type rss_tt;
-+	struct mlx5e_rss_params_hash rss_hash;
-+
-+	rss_hash = mlx5e_rss_get_hash(res->rss[0]);
-+	rss_tt = mlx5e_rss_get_default_tt_config(tt);
-+	rss_tt.rx_hash_fields = mlx5e_rss_get_hash_fields(res->rss[0], tt);
-+	mlx5e_tir_builder_build_rss(builder, &rss_hash, &rss_tt, false);
-+}
-+
-+/* Re-apply rss[0]'s hash function, key and fields for traffic type @tt to
-+ * that type's aRFS TIR on all channels. No-op if @tt has no aRFS TIRs.
-+ */
-+static int mlx5e_rx_res_arfs_tirs_update_hash(struct mlx5e_rx_res *res,
-+					      enum mlx5_traffic_types tt)
-+{
-+	struct mlx5e_tir_builder *builder;
-+	int err, final_err = 0;
-+	unsigned int ix;
-+
-+	if (!mlx5e_rx_res_has_arfs_tirs(res) || !mlx5e_rx_res_is_arfs_tt(tt))
-+		return 0;
-+
-+	builder = mlx5e_tir_builder_alloc(true);
-+	if (!builder)
-+		return -ENOMEM;
-+
-+	mlx5e_rx_res_arfs_build_rss(res, builder, tt);
-+
-+	for (ix = 0; ix < res->max_nch; ix++) {
-+		struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
-+
-+		err = mlx5e_tir_modify(tir, builder);
-+		if (err) {
-+			mlx5_core_warn(res->mdev,
-+				       "Failed to update hash of aRFS TIR %#x for channel %u, tt %d: err = %d\n",
-+				       mlx5e_tir_get_tirn(tir), ix, tt, err);
-+			final_err = final_err ? : err;
-+		}
-+	}
-+
-+	mlx5e_tir_builder_free(builder);
-+	return final_err;
-+}
-+
- /* API for rx_res_rss_* */
- 
- static u32 *get_vhca_ids(struct mlx5e_rx_res *res, int offset)
-@@ -252,7 +317,9 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
- 			      const bool *symmetric)
- {
- 	u32 *vhca_ids = get_vhca_ids(res, 0);
-+	enum mlx5_traffic_types tt;
- 	struct mlx5e_rss *rss;
-+	int err;
- 
- 	if (rss_idx >= MLX5E_MAX_NUM_RSS)
- 		return -EINVAL;
-@@ -261,8 +328,15 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
- 	if (!rss)
- 		return -ENOENT;
- 
--	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
--				  res->rss_rqns, vhca_ids, res->rss_nch);
-+	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
-+				 res->rss_rqns, vhca_ids, res->rss_nch);
-+	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
-+		return err;
-+
-+	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-+	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++)
-+		mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-+	return 0;
- }
- 
- int mlx5e_rx_res_rss_get_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
-@@ -284,6 +358,7 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
- 				     enum mlx5_traffic_types tt, u8 rx_hash_fields)
- {
- 	struct mlx5e_rss *rss;
-+	int err;
- 
- 	if (rss_idx >= MLX5E_MAX_NUM_RSS)
- 		return -EINVAL;
-@@ -292,7 +367,13 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
- 	if (!rss)
- 		return -ENOENT;
- 
--	return mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-+	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
-+	if (err || rss_idx != 0)
-+		return err;
-+
-+	/* aRFS TIRs hash like rss[0]; keep them in sync. */
-+	mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
-+	return 0;
- }
- 
- int mlx5e_rx_res_rss_cnt(struct mlx5e_rx_res *res)
-@@ -480,6 +561,75 @@ static void mlx5e_rx_res_channels_destroy(struct mlx5e_rx_res *res)
- 	kvfree(res->channels);
- }
- 
-+static void mlx5e_rx_res_arfs_tirs_destroy(struct mlx5e_rx_res *res,
-+					   unsigned int nch)
-+{
-+	unsigned int ix;
-+	int tt;
-+
-+	if (!mlx5e_rx_res_has_arfs_tirs(res))
-+		return;
-+
-+	for (ix = 0; ix < nch; ix++)
-+		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++)
-+			mlx5e_tir_destroy(&res->channels[ix].arfs_tir[tt]);
-+}
-+
-+/* Per channel and per aRFS traffic type, create a TIR that points to the
-+ * channel's direct RQT and hashes with rss[0]'s parameters. Packets steered
-+ * by aRFS then carry the same skb->hash as on the RSS path.
-+ */
-+static int mlx5e_rx_res_arfs_tirs_init(struct mlx5e_rx_res *res)
-+{
-+	bool inner_ft_support = res->features & MLX5E_RX_RES_FEATURE_INNER_FT;
-+	bool self_lb_blk = res->features & MLX5E_RX_RES_FEATURE_SELF_LB_BLOCK;
-+	const struct mlx5e_packet_merge_param *merge = &res->pkt_merge_param;
-+	u32 tdn = res->mdev->mlx5e_res.hw_objs.td.tdn;
-+	struct mlx5e_tir_builder *builder;
-+	unsigned int ix;
-+	int err = 0;
-+	int tt;
-+
-+	if (!mlx5e_rx_res_has_arfs_tirs(res))
-+		return 0;
-+
-+	builder = mlx5e_tir_builder_alloc(false);
-+	if (!builder)
-+		return -ENOMEM;
-+
-+	for (ix = 0; ix < res->max_nch; ix++) {
-+		u32 rqtn = mlx5e_rqt_get_rqtn(&res->channels[ix].direct_rqt);
-+		struct mlx5e_tir *tirs = res->channels[ix].arfs_tir;
-+
-+		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
-+			mlx5e_tir_builder_build_rqt(builder, tdn, rqtn,
-+						    inner_ft_support);
-+			mlx5e_tir_builder_build_packet_merge(builder, merge);
-+			mlx5e_tir_builder_build_self_lb_block(builder,
-+							      self_lb_blk,
-+							      self_lb_blk);
-+			mlx5e_rx_res_arfs_build_rss(res, builder, tt);
-+
-+			err = mlx5e_tir_init(&tirs[tt], builder, res->mdev,
-+					     true);
-+			mlx5e_tir_builder_clear(builder);
-+			if (err) {
-+				mlx5_core_warn(res->mdev,
-+					       "Failed to create an aRFS TIR: err = %d, ix = %u, tt = %d\n",
-+					       err, ix, tt);
-+				while (--tt >= 0)
-+					mlx5e_tir_destroy(&tirs[tt]);
-+				mlx5e_rx_res_arfs_tirs_destroy(res, ix);
-+				goto out;
-+			}
-+		}
-+	}
-+
-+out:
-+	mlx5e_tir_builder_free(builder);
-+	return err;
-+}
-+
- static void mlx5e_rx_res_ptp_destroy(struct mlx5e_rx_res *res)
- {
- 	mlx5e_tir_destroy(&res->ptp.tir);
-@@ -516,12 +666,18 @@ mlx5e_rx_res_create(struct mlx5_core_dev *mdev, enum mlx5e_rx_res_features featu
- 	if (err)
- 		goto err_rss_destroy;
- 
--	err = mlx5e_rx_res_ptp_init(res);
-+	err = mlx5e_rx_res_arfs_tirs_init(res);
- 	if (err)
- 		goto err_channels_destroy;
- 
-+	err = mlx5e_rx_res_ptp_init(res);
-+	if (err)
-+		goto err_arfs_tirs_destroy;
-+
- 	return res;
- 
-+err_arfs_tirs_destroy:
-+	mlx5e_rx_res_arfs_tirs_destroy(res, res->max_nch);
- err_channels_destroy:
- 	mlx5e_rx_res_channels_destroy(res);
- err_rss_destroy:
-@@ -534,6 +690,7 @@ mlx5e_rx_res_create(struct mlx5_core_dev *mdev, enum mlx5e_rx_res_features featu
- void mlx5e_rx_res_destroy(struct mlx5e_rx_res *res)
- {
- 	mlx5e_rx_res_ptp_destroy(res);
-+	mlx5e_rx_res_arfs_tirs_destroy(res, res->max_nch);
- 	mlx5e_rx_res_channels_destroy(res);
- 	mlx5e_rx_res_rss_destroy_all(res);
- 	mlx5e_rx_res_free(res);
-@@ -549,6 +706,15 @@ u32 mlx5e_rx_res_get_tirn_direct(struct mlx5e_rx_res *res, unsigned int ix)
- 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
- }
- 
-+u32 mlx5e_rx_res_get_tirn_arfs(struct mlx5e_rx_res *res, unsigned int ix,
-+			       enum mlx5_traffic_types tt)
-+{
-+	if (!mlx5e_rx_res_has_arfs_tirs(res) || !mlx5e_rx_res_is_arfs_tt(tt))
-+		return mlx5e_rx_res_get_tirn_direct(res, ix);
-+
-+	return mlx5e_tir_get_tirn(&res->channels[ix].arfs_tir[tt]);
-+}
-+
- u32 mlx5e_rx_res_get_tirn_rss(struct mlx5e_rx_res *res, enum mlx5_traffic_types tt)
- {
- 	struct mlx5e_rss *rss = res->rss[0];
-@@ -675,7 +841,7 @@ int mlx5e_rx_res_packet_merge_set_param(struct mlx5e_rx_res *res,
- 					struct mlx5e_packet_merge_param *pkt_merge_param)
- {
- 	struct mlx5e_tir_builder *builder;
--	int err, final_err;
-+	int tt, err, final_err;
- 	unsigned int ix;
- 
- 	builder = mlx5e_tir_builder_alloc(true);
-@@ -708,6 +874,23 @@ int mlx5e_rx_res_packet_merge_set_param(struct mlx5e_rx_res *res,
- 			if (!final_err)
- 				final_err = err;
- 		}
-+
-+		if (!mlx5e_rx_res_has_arfs_tirs(res))
-+			continue;
-+
-+		for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++) {
-+			struct mlx5e_tir *tir = &res->channels[ix].arfs_tir[tt];
-+
-+			err = mlx5e_tir_modify(tir, builder);
-+			if (err) {
-+				mlx5_core_warn(res->mdev,
-+					       "Failed to update packet merge state of aRFS TIR %#x for channel %u: err = %d\n",
-+					       mlx5e_tir_get_tirn(tir),
-+					       ix, err);
-+				if (!final_err)
-+					final_err = err;
-+			}
-+		}
- 	}
- 
- 	up_write(&res->pkt_merge_param_sem);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h
-index 8fff18d64978..4a13daf215c8 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.h
-@@ -11,6 +11,10 @@
- #include "rss.h"
- 
- #define MLX5E_MAX_NUM_RSS 16
-+/* aRFS traffic types: IPv4/IPv6 x TCP/UDP, the first entries of
-+ * enum mlx5_traffic_types
-+ */
-+#define MLX5E_RX_RES_NUM_ARFS_TT (MLX5_TT_IPV6_UDP + 1)
- 
- struct mlx5e_rx_res;
- 
-@@ -22,6 +26,7 @@ enum mlx5e_rx_res_features {
- 	MLX5E_RX_RES_FEATURE_PTP = BIT(1),
- 	MLX5E_RX_RES_FEATURE_MULTI_VHCA = BIT(2),
- 	MLX5E_RX_RES_FEATURE_SELF_LB_BLOCK = BIT(3),
-+	MLX5E_RX_RES_FEATURE_ARFS = BIT(4),
- };
- 
- /* Setup */
-@@ -34,6 +39,8 @@ void mlx5e_rx_res_destroy(struct mlx5e_rx_res *res);
- 
- /* TIRN getters for flow steering */
- u32 mlx5e_rx_res_get_tirn_direct(struct mlx5e_rx_res *res, unsigned int ix);
-+u32 mlx5e_rx_res_get_tirn_arfs(struct mlx5e_rx_res *res, unsigned int ix,
-+			       enum mlx5_traffic_types tt);
- u32 mlx5e_rx_res_get_tirn_rss(struct mlx5e_rx_res *res, enum mlx5_traffic_types tt);
- u32 mlx5e_rx_res_get_tirn_rss_inner(struct mlx5e_rx_res *res, enum mlx5_traffic_types tt);
- u32 mlx5e_rx_res_get_tirn_ptp(struct mlx5e_rx_res *res);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-index 6baffc76de3a..f66419411a57 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-@@ -504,6 +504,17 @@ static struct arfs_table *arfs_get_table(struct mlx5e_arfs_tables *arfs,
- 	return NULL;
- }
- 
-+static enum mlx5_traffic_types arfs_rule_get_tt(struct mlx5e_arfs_tables *arfs,
-+						const struct arfs_tuple *tuple)
-+{
-+	struct arfs_table *arfs_table;
-+
-+	arfs_table = arfs_get_table(arfs, tuple->ip_proto, tuple->etype);
-+	if (!arfs_table)
-+		return MLX5_NUM_TT;
-+	return arfs_get_tt(arfs_table - arfs->arfs_tables);
-+}
-+
- static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
- 					      struct arfs_rule *arfs_rule)
- {
-@@ -515,6 +526,7 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
- 	struct arfs_table *arfs_table;
- 	struct mlx5_flow_spec *spec;
- 	struct mlx5_flow_table *ft;
-+	enum mlx5_traffic_types tt;
- 	int err = 0;
- 
- 	spec = kvzalloc_obj(*spec);
-@@ -588,7 +600,9 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
- 		       16);
- 	}
- 	dest.type = MLX5_FLOW_DESTINATION_TYPE_TIR;
--	dest.tir_num = mlx5e_rx_res_get_tirn_direct(priv->rx_res, arfs_rule->rxq);
-+	tt = arfs_get_tt(arfs_table - arfs->arfs_tables);
-+	dest.tir_num = mlx5e_rx_res_get_tirn_arfs(priv->rx_res,
-+						  arfs_rule->rxq, tt);
- 	rule = mlx5_add_flow_rules(ft, spec, &flow_act, &dest, 1);
- 	if (IS_ERR(rule)) {
- 		err = PTR_ERR(rule);
-@@ -605,13 +619,18 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
- }
- 
- static void arfs_modify_rule_rq(struct mlx5e_priv *priv,
--				struct mlx5_flow_handle *rule, u16 rxq)
-+				struct arfs_rule *arfs_rule)
- {
-+	struct mlx5e_arfs_tables *arfs = mlx5e_fs_get_arfs(priv->fs);
-+	struct mlx5_flow_handle *rule = arfs_rule->rule;
- 	struct mlx5_flow_destination dst = {};
-+	enum mlx5_traffic_types tt;
-+	u16 rxq = arfs_rule->rxq;
- 	int err = 0;
- 
- 	dst.type = MLX5_FLOW_DESTINATION_TYPE_TIR;
--	dst.tir_num = mlx5e_rx_res_get_tirn_direct(priv->rx_res, rxq);
-+	tt = arfs_rule_get_tt(arfs, &arfs_rule->tuple);
-+	dst.tir_num = mlx5e_rx_res_get_tirn_arfs(priv->rx_res, rxq, tt);
- 	err =  mlx5_modify_rule_destination(rule, &dst, NULL);
- 	if (err) {
- 		priv->channel_stats[rxq]->rq.arfs_err++;
-@@ -640,8 +659,7 @@ static void arfs_handle_work(struct work_struct *work)
- 		arfs_rule->rule = rule;
- 		priv->channel_stats[arfs_rule->rxq]->rq.arfs_add++;
- 	} else {
--		arfs_modify_rule_rq(priv, arfs_rule->rule,
--				    arfs_rule->rxq);
-+		arfs_modify_rule_rq(priv, arfs_rule);
- 	}
- out:
- 	arfs_may_expire_flow(priv);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 30f1eaba06a1..0d06c2ab9fd7 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -6128,6 +6128,8 @@ static int mlx5e_init_nic_rx(struct mlx5e_priv *priv)
- 		features |= MLX5E_RX_RES_FEATURE_INNER_FT;
- 	if (mlx5_get_sd(priv->mdev))
- 		features |= MLX5E_RX_RES_FEATURE_MULTI_VHCA;
-+	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
-+		features |= MLX5E_RX_RES_FEATURE_ARFS;
- 
- 	priv->rx_res = mlx5e_rx_res_create(priv->mdev, features, priv->max_nch, priv->drop_rq.rqn,
- 					   &priv->channels.params.packet_merge,
-@@ -6375,11 +6377,17 @@ mlx5e_calc_max_nch(struct mlx5_core_dev *mdev, struct net_device *netdev,
- 
- int mlx5e_get_pf_num_tirs(struct mlx5_core_dev *mdev)
- {
--	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering)
--	 * and 1 set of direct TIRS
-+	int nch = mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
-+	int tirs_per_ch = 1;
-+
-+	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering).
-+	 * Per channel: 1 direct TIR and, with aRFS, 1 aRFS TIR per aRFS
-+	 * traffic type.
- 	 */
--	return 2 * MLX5E_NUM_INDIR_TIRS
--		+ mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
-+	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
-+		tirs_per_ch += MLX5E_RX_RES_NUM_ARFS_TT;
-+
-+	return 2 * MLX5E_NUM_INDIR_TIRS + tirs_per_ch * nch;
- }
- 
- void mlx5e_set_rx_mode_work(struct work_struct *work)
--- 
-2.56.1
-
+Best,
+Michal
