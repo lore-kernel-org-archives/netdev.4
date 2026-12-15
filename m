@@ -1,37 +1,37 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797316819;
-	b=RpJw8MyP5d1NUezdYYwSlW3/022b8jo+wF2sSFgdKQp8WEW1w3c0v2NBwT7zQ2AfSlfm
-	 pg5dxao3zrRLkkpUFpgsSMgYVWKPWBu8OocY1+hyxRkK9s1kuCopfX4QBd1D6tQk09cES
-	 2a2A9Ui7eyEIJzXscjbrtI8KYmz4/oy0Iwcmq2DMKSGTybbn5ri2U4yoQgZ081Y9kGDiI
-	 6lBfPqLYHv34B/Cgu6t21o5y329yKDGpAV3l3YoM7KdwbGg3y4w+3zXtYwwi0y95+nQET
-	 ewe549LVLM86DG2tKc+vgxPvreyyYvVNIze2ogJbga8xwD+3U5KbUmbcdH9AXkzGlvQ==
+	b=wFXe9H4IceXAR9xf2seckls3jmgDgImF/rElPKjQW7ZToG9oFBa+lwXP09TZt1Z8F8dz
+	 caPM6GxKQ/L/dpC/1lFAe2iMQ6RQckFHfydRIDGKe+5UYeZQrNGQcIshr1ETa2vQA/4j+
+	 mUkHDDdtJuDTV/1hpDAMDtPvYgcVpR3BRsnIbN80uYaJQOaI5HqyHRxMouh0ZKxmTlkYZ
+	 3NWi/Zyvo5tCgjWVmKexjzLri0jf9ONtet5UFGt1nagT3+rn89eMb9gGonSdxZbFF5dVs
+	 H0C9PUhiAomU2UqqpJ1kiaEvGoBn2q6NmKIUkt7GA97Qm66W9TAAP5rC926mqc2+NDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797316819;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HinddrXyQUcGgDEcMPFZYZwYLbqRAubJMavLNHoAT8A=;
-	b=tmOfwYqiMj6F4TBWcN3Na+95VSVdpasH1d+C08JR0NvAEIkcHgT2iDMIJLEOp+4ZEZlf
-	 WHoG45WGvW8FfGeeGxhMpLoiOPERvbnfvc0PnMLP+X8hIzI2Ct+EvOMMR6SXRTFFi00KU
-	 av4ydsIFVl+a0syp5wWKmAY9TNeUeAQ7slw1UFYx5l28PCYNxDYsshCmW/RAYe3xhnyB1
-	 BdGXQqgDnfRMh9QZVlXn1gjI+9gbzMq5M1nkUozpOAiqI0vgYfOJuYOd2Cx3p7eBgGzlH
-	 eVYC1DVs6SumkeDkXGSTCerEkh/7zJrZ26W+wjreooCnFmGdU7sFO4PgEHURFb3jaqg==
+	bh=7eRnzkzwS2aIP6Raros0G/d2fVStfLxjd4lcY1DPyqM=;
+	b=SZIr5L7U5YT2o+k+6INa4QUboXYktsOzBdsyXTPNXsTORg9wPmTWxJBjatrrl3UtqBKt
+	 i0P9rfmylyJf5lqIa4ltyZxkkWzJKFmfJx/Ij8zHZPhZgAF2CajoIuIYo5nxaOZM7Nsf5
+	 mz4LnwDYPNOjnMG7A1BfnGkHIyXkho2F4V6W2q4UOf/1sbIQc2/CRgmlgRFPa4GipA7RI
+	 Zs/rjd5yMWxA2i7yEEmhbKAtSqjv8Pacj7qwR1J0ql2Kx2jItRyKdafq+GidgX33/Ecec
+	 uT7MgQlCYJisU1echhyaKJgRJ7FyfIVdrY56LNHQM/bOSCIsaW30M+beuFkAGTXhGAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4880606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AC9606A31F;
 	Tue, 15 Dec 2026 06:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4880606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13AC9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07587291|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00510849-0.000227271-0.994664;FP=11707007026674192022|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kOIIkLV_1797316812;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kOIIkLV_1797316812 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.116112|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0828311-0.000417123-0.916752;FP=12206695614505463172|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kOIIkMv_1797316813;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kOIIkMv_1797316813 cluster:ay29)
           by smtp.aliyun-inc.com;
           Tue, 15 Dec 2026 14:40:13 +0800
 From: Kyle Switch <kyle.switch@motor-comm.com>
@@ -58,9 +58,9 @@ Cc: devicetree@vger.kernel.org,
 	robh@kernel.org,
 	willemb@google.com,
 	mail@tioan.org
-Subject: [PATCH net-next v19 2/6] net: dsa: motorcomm: use max_ports in series for port bounds checking
-Date: Tue, 15 Dec 2026 14:40:00 +0800
-Message-Id: <20261215064004.2133749-3-kyle.switch@motor-comm.com>
+Subject: [PATCH net-next v19 3/6] net: dsa: motorcomm: use GENMASK_U32() for mbus phy_mask
+Date: Tue, 15 Dec 2026 14:40:01 +0800
+Message-Id: <20261215064004.2133749-4-kyle.switch@motor-comm.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
 References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
@@ -75,66 +75,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the hardcoded YT921X_PORT_NUM macro with the per-series
-max_ports field in port validation and in the internal mii_bus
-phy_mask setup. This removes family-specific constants from the
-common code path and simplifies adding new switch families with
-different port counts.
+mbus->phy_mask is a u32, but the mask was built with GENMASK(), which
+has type unsigned long, requiring an explicit (u32) cast to avoid a
+truncation warning.
 
-Validate max_ports against the size of priv->ports (and the u32
-width of phy_mask) before using it in GENMASK().
+Use GENMASK_U32() instead, which yields a u32 and makes the intended
+32-bit width explicit. The cast can then be dropped. GENMASK_U32()
+also lets the compiler reject out-of-range masks at build time.
 
-No functional change for existing YT921X devices, as their
-max_ports equals YT921X_PORT_NUM.
+No functional change.
 
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- drivers/net/dsa/motorcomm/mdio_bus.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/net/dsa/motorcomm/mdio_bus.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
-index a4062e6b0f00..e4f1f0cb3853 100644
+index e4f1f0cb3853..de851e311f94 100644
 --- a/drivers/net/dsa/motorcomm/mdio_bus.c
 +++ b/drivers/net/dsa/motorcomm/mdio_bus.c
-@@ -113,7 +113,7 @@ static int yt921x_mbus_int_read(struct mii_bus *mbus, int port, int reg)
- 	u16 val;
- 	int res;
- 
--	if (port >= YT921X_PORT_NUM)
-+	if (port >= priv->series->max_ports)
- 		return U16_MAX;
- 
- 	mutex_lock(&priv->reg_lock);
-@@ -131,7 +131,7 @@ yt921x_mbus_int_write(struct mii_bus *mbus, int port, int reg, u16 data)
- 	struct yt921x_priv *priv = mbus->priv;
- 	int res;
- 
--	if (port >= YT921X_PORT_NUM)
-+	if (port >= priv->series->max_ports)
- 		return -ENODEV;
- 
- 	mutex_lock(&priv->reg_lock);
-@@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
- {
- 	struct device *dev = yt921x_priv_to_device(priv);
- 	struct mii_bus *mbus;
-+	u32 max_ports;
- 	int res;
- 
- 	mbus = mdiobus_alloc();
-@@ -167,7 +168,13 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
- 	mbus->read = yt921x_mbus_int_read;
- 	mbus->write = yt921x_mbus_int_write;
- 	mbus->parent = dev;
--	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
-+	max_ports = priv->series->max_ports;
-+	if (max_ports == 0 || max_ports > BITS_PER_TYPE(mbus->phy_mask)) {
-+		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
-+		mdiobus_free(mbus);
-+		return -EINVAL;
-+	}
-+	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
+@@ -174,7 +174,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ 		mdiobus_free(mbus);
+ 		return -EINVAL;
+ 	}
+-	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
++	mbus->phy_mask = ~GENMASK_U32(max_ports - 1, 0);
  
  	res = of_mdiobus_register(mbus, mnp);
  	if (res) {
