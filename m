@@ -1,100 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797340192;
-	b=3a3hAGhj14VyFWqR+fiuLBtTkpMkUhVllkZZfjeIxw1O4M6nzQBPpLbF7E+Wj4vE3tEF
-	 cen8AHFAgWG5lTAxL50CPkZKWZV5bHFfPyug3DLwlcW5lZTCnVs+Kahv/nBGX3eC7XWcs
-	 4m2RW+6Izi7Ic3sQWOROZlwbU1aI0FlOddtDzmBQUZl49wmnhd1stb6/KJMSnsFCORtYu
-	 DXKbuAZ2Q8eatvSZ1czcKhpk9KPX4L/KZpKLUHDNwSvzwNZOEJAsJrZ8Xm5Lle86USH5D
-	 zM9mCvLWaH+HPeeGFUFHVSgL/a7wXb6Onvp1FSY6evXUZ8czE8jl0MtCKVGdQqsIEaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340192;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797340802;
+	b=e5zCoEsraFY7fyzrFhnOOL2C7UCKhOAqnwscnBPiqvxTHI8MKqGOyyCGTqTN1f3t92CB
+	 LjX8h1Hl5luGxuux53NmotIiuOrRIuvbJbf8kVQUEvUb+jyfUmkqimy9X2ILeRmujWSaR
+	 dOwmvxiC3sY/GDqdV8ApvMSw7Bl8wP/CyT+ZZICRr63oFoQXK1KShK4Kd7hMaxK3EMnS2
+	 qCXjsCGWOkRRYvI64pWN1xlZOoeDVMLKdmE4vUPXPPxVyAiBosLD79IgOYoW2gzxwgk8N
+	 phxZo+iqwD6I4saQA8OwJl+iNFiknrS5QRmy09fNP3JWVMrAdFlSiIc1H3DA6XExjnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340802;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-	b=lKw+NPp4AfRVU+YkZuE5XuLUqQ3A7Fxpr4pWLkAZiztxkHM/WjhM9bjKu9xOEcvBD2of
-	 oE2T2lMjYQyiZf3gudzPyqrfw9cXpLWIPylU9YqTM2z2TRK+xkj6x4fpWfP9TCU7alJzl
-	 3Ywg0uqZTXKyJUedYSQl/FOVoHtk8W6QNweYOE615fLKmV+iIQAaLSMwk8VfjaLf8BWnL
-	 J7x3dHO9JeHkGkwVLTIOPSchdgNLa/Q9rdeOsW90aD2dG0GZ7KEFQOuypbFcLE33W+CLA
-	 gl3dHCAU8tI9nAtnnUIPok5BeiUAumD9jMXg5nR4Mj/JrvziNzgc0MmUDorabi7wdkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3ICJrQM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=hlQuabSytUHTcT9DZEyRnw+QUda+y6ku6S2Ydn3Nd90=;
+	b=bv+GeMnwWiqbwKG7hT/OdyV+x8SXAJv5Bdgg5C2+EoFFju/4MQ6aNGtoxtXp+Gnb2wl2
+	 ePYntYT/PkMV5d2PO554L1RdgIuwDEua4tgvgYs3DVgkK53YkExVXySIOmShYQ+ij9KSH
+	 iSK/VcHagWsB15T3SdIgpTo6xLT8cQpF1dN6xpFBK9EnawbUUDwRCFgVPFAlth0+0S/6P
+	 yNCrKsCU1hwyqlQLw/0OhHX9nnXFytSN5wYTSr2Rs53iKJwTy72MqtBcH260VGvXa5lSg
+	 WEwJLnOBACllmvasWYzhx1f68A7petKSzGwJOyyu4XUTDBSV3G3f5TlOLmbMG08NH8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=SvoHdYzb;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EC6606A33C
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 13:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EC6606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9314C606A322
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 13:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9314C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3ICJrQM
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-490d838b425so396624fac.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 05:09:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797340191; cv=none;
-        d=google.com; s=arc-20260327;
-        b=phWt2TdkcSJ+AByN7LOtcuQ/I2GVi4THrdqtl6OPk2gVo0bKrNFqrzidYGPQjfC4bg
-         X7SI5FAHO21J0sVvwR62N07VtldJIDDXf56//WvBm1QmOfystjvICpw0QGXZ9lEBuE51
-         00BukYH6Q5v8h9MOnUTdWPVSaBiOCmgkElACWTsgNczBaDm2eX+ZsjE/eQAaVmqsEuH8
-         GLLBb/yA6+o2GKSEhFV9rYD4XdVJrepZotvlcGnK4/GcE0mGSEHU1NddFcN4O5IVU8Ix
-         SUI6KhmbRtA6ymsPOq/S9Q33pVbsrvkTpnbdWlusCW16WkkACI9UDvMTYkgSPF7FoGxm
-         jrnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-        fh=33sUE2ACLF265mXHXA8dRd9TQyeHpiA/JZCDNa0peqo=;
-        b=GQEAp9+f0X6WppaVBfCS8l63ya+qPGNLXFderOe/ZQCLFk/oJ8htqueIi+b18fyFyJ
-         NihIJnhjUniTsZYGZUZVl48Z6mrd8pkFGKFyi+0hb/wRvxXcd3h8qixOXM19QeQJ27oQ
-         xX3d9DW1B7M05IFVqX/NK0NCSPo7AM9s9VKQWmY1q7vuPPb/dHxjkhq/OaCTD7Zjv1Yi
-         qZvtucg8WoAHXaf6rGNhunt1CoL04DM0oKw9hlkX/DEsm2CSLgW7sU5rb9qffdpLJeP8
-         LLWsRhLF/cHFA0AkhDBs+O+pClUE/qFZW1CUA/u8NUS5nYo04VG4uoED/gZn0vMboGwI
-         zRuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=SvoHdYzb
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c521de65d01so133414266b.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 05:20:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797340191; x=1797944991; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-        b=q3ICJrQMW/G75q3AdZVtTc/jV39k6eiwenGtGkuwNZlwbTcSscKKweg8dnvCJ+X4WF
-         qSArvhyoWSEHQeq9ZWKTqssQ+PZ2Sm0SZmmDgEFK54sbQ328SmJrpTACBGauV0JLC42P
-         7vvNC0Frq8Kv0MnK+pBZDFhU1J1BJ8Y7H8vIbseKRBmqjWFpHXUshnalF0cHWanH5U5t
-         R41GSi3ks6mxzWM3dYFxm6arF3+3T9cM2nc9iBV8s+lnAuKWFGlNk/x5q/U0Ev8aBngx
-         UAqayx1FX9+9roWwWO07NOvBKFOO7cXFnO2xMoB1TKJFahbesuFAL0vVlKcoASyrkihl
-         cpdw==
+        d=9elements.com; s=google; t=1797340800; x=1797945600; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hlQuabSytUHTcT9DZEyRnw+QUda+y6ku6S2Ydn3Nd90=;
+        b=SvoHdYzbRjMS+1lWk7uTwMd2jxN/MJB5DesXtUdofcxv6g2G3WPBWeop7njr/4C7cI
+         426/BGtIzFNqmh2/bPaQ99RhYDpQVmQn2yFjCuDHN6p44mvHijpw/y+q+PGGTE60RiT3
+         d3y2N8ocMM8zCnmCsvi9eZTfnGGyTfadhHzvEZByarZHM+0J2Vm0NXOChAI48V+e8/gQ
+         O/+GB8dOHrXQgWgv6jJkYjY9Me/8EzJTXLJmpZpHv3J+EuXLj7fQ5NEjlt+PuaNmsmwg
+         sfyHP06+CWXu5T6pMdx9qedQ4kzMUDFXRp+LbBMh9bf/Xux2efwZ/J77kW9vFY97aLbM
+         DgXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340191; x=1797944991;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797340800; x=1797945600;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-        b=anQYZaVpnvPtVo5Z0Rb623sQk74AntXTQDz1SWCSFZhfcGd15PvEj31ipDQxW+j6SV
-         7NYEd3hkzzAcUD2jQbGv023CjkyfEQPkpyQ9JNGxZ/Nf9GA34Wu1pPBMb6oUzVX4z4ny
-         vNxktN3gaSkqxTDZIZ8r8HEpNC5Di1yHYStmlY1UxXYDePlU193aFguKOb5wUJXzPPHq
-         tR5chhgGMyFE/TzLurIyJeshVJH0Q/6t34Ydr9brOyzvdrb91S0Sf0X1GgqVxN2d6QtZ
-         OZNzCUMu+jiBbgzr+AIYRFn6QZVbACYlt/cV7IGB/oBla/z8yQ2GXFujDDEEkbgCmeRw
-         IpQQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9wCZOxmLX8eVUb8MAAK+n9p1I+KJ6Ecx0DmnvFBUF2Ks/b/QqWjpCRKy0PyKQzEQ+6IOXxV0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IEV693wErdffULIL4QlNT8Jieo/K0n7byzptS1eBLl/4u4rIu
-	YJm6Cj6RPTgW0K+HhUIlVLXoj2Mn2WBtRPPog2fP/tD+sxBqc7bFzgNCNPdc/GJEfJZG1EoJCcC
-	h4YxztdDR8GwWmqY4tMl4qQGISt3wufQ=
-X-Gm-Gg: AZFdTZcboDwWsgxDN0uLQkvujYXE2SkkPxvV6tevul93V/cdw7V6d7SFw8LLezJ7Ucz
-	lE7s0L3L8UiVV31KJQRkd1iTfn59NLhJ0qLF6D4l2OuL8M4vFizayUpHNLP8Sd2D2DtfiM3DsVJ
-	uSZeTruXri8Aeg9xjeG8Id6CR8dbXgi0iZsNuiPTNgCjG+OGS+kTo8XrOkHrmigvn5GeHe4gDCW
-	gUzOdezn5XK0yet6dnIa/IUAvJ+4GjIcRkloFLx/UOObvE6RMMollJxGZ99lz8e+lZonlhcdsas
-	gKQsdx6YyzCPhYFh9Y9NE7tG3KQIYAJ/OGr7LPlsl8etgI+XRtAD15s2pz7LvD6XlyNiQYPn5Ef
-	CamPUj8CMdCn4z62VvHeGbojk8oIDkOq1o+6QkaOPN1nWcOd3fCwbrSzrgEiXD+GSxAqfVUOf
-X-Received: by 2002:a05:6820:81d3:b0:6cd:3ffc:ad01 with SMTP id
- 006d021491bc7-71c624012ccmr9041387eaf.81.1797340190957; Tue, 15 Dec 2026
- 05:09:50 -0800 (PST)
+        bh=hlQuabSytUHTcT9DZEyRnw+QUda+y6ku6S2Ydn3Nd90=;
+        b=jAUxW1q0KlQDHcJQbkrx5Obwx088srlOEDs2bAU9N62KK5uXbbzwUmR8ZaIeMj5arG
+         SDUyc2B+QXm9XU40+kKigevVqOD48LPSQbXOGAZVzLxEjRl1TXVLttZpjTL5HvD1wRMe
+         3c9+dIWWrHx7/cIYC0Q1HVRFXRtAWRYutrgbkvADGMlCs93VDwrX2M2Jp4eKiuiOb3+K
+         dXxCbX0H/zn99ucQxUy5jIr1L8+RdY1acQA8FOvs3bEmnEW81uMDq0ShcBEn7MX7+zXr
+         omnDg0N1rS+gZwy16DorwYaDEW6eMS0gLIsTg9qZHrFtlvbdz3dW/o2LoIc2k/f+X0rQ
+         4GlA==
+X-Forwarded-Encrypted: i=1; AL+hErGMN1pWfQO0VElB3p2q2Pmw/sqbNIMbxlVvpRyRYzDzreOsCLG3fvBp43mG7e3Vy42RsAQVt1k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BTTlHbLXV8zoZCiitagLa96YK84PZJudnjKysor+IM3D8+Opk
+	lPjjN0H0RswYjrONuwI5tyYMUUelNzI3CfeETI1Yep9ho1n97scRzw1ZRlEZbpz7ZQ==
+X-Gm-Gg: AZFdTZf2GmUkAPkUdcwuKAYx3jFeAcBQBdWE/rnvttKXjFTUZVmqH37ENApHoqFgLCu
+	r4XgzRHRiEKnVV/RxQO91R9rBW4wqmHJb+krVwha6FEanYUmaN6Pyp/Ky51oWOj8XIOuDfD+wI8
+	4mrgfyAMARukvg7xxklEKKrMTk3yTJ9Fmx/KIqGglw0Dqw3/305jpVp4PO1DPqlcZjmz/8mfYYK
+	v4aCw0lQamKsPQTTY1UBZLsAD92903hD6on57okLOtbkNPA3JjE4vUQjqRpBsOJ02HXKIHb6Ysi
+	ptT60NFBrp2LNyFoQfNYW7i5KWNcx/MtCBHTNHugauDWP6XBukvgg06f5P/A/SiZPlXFLKIWWJl
+	RhKV4V5mnbTRVB5ZgKsC14+gR1kj3qUMIcMXicYXBFxr7f5QURZjqjk+K1uGXhRks0395jvxdtZ
+	cNB9Zy3lKyOhxkkwaFQB0Skz9Tg85TEixNorFTKe+03qamyTsfawDrRmLMWBh4msZSNYNVJUZcs
+	e7peyg33piiFUS/IK0LhxavhsEtSof7wWHwIQcQ+PY1owhFaGWoDZtShjTY8Wc4emWREfV6KkSD
+	b1CMiBsBZ8Ghgx+EiLpmZ2IE7Lnasr9goA==
+X-Received: by 2002:a17:906:a48f:b0:c55:fa75:3cc with SMTP id a640c23a62f3a-c564b28f773mr174477266b.22.1797340799841;
+        Tue, 15 Dec 2026 05:19:59 -0800 (PST)
+Received: from localhost ([188.111.3.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f59aasm3724349f8f.30.2026.12.15.05.19.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 05:19:59 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,85 +87,165 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com> <20261215064004.2133749-7-kyle.switch@motor-comm.com>
-In-Reply-To: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
-From: David Yang <mmyangfl@gmail.com>
-Date: Tue, 15 Dec 2026 21:09:13 +0800
-X-Gm-Features: Aa3M54qapvws_LCu9LaFn56glFc6Yl4PHmWuIEXnEipE2Rw6G6lenyqy0roBXYk
-Message-ID: <CAAXyoMOwx4wgnFfUFiLiBy79VRf7bCKkKAWbSpw-iL9TVxmPtw@mail.gmail.com>
-Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-To: Kyle Switch <kyle.switch@motor-comm.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	david.laight.linux@gmail.com, ming.xu@motor-comm.com, 
-	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, 
-	sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 14:19:57 +0100
+Message-Id: <DNLC4ZQU18D4.BIHUSHY0TIZM@9elements.com>
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v2 1/5] dt-bindings: reset: add HPE GXP reset
+ controller
+X-Mailer: aerc 0.22.0
+References: <20261210-umac-v2-1-a046cb62323c@9elements.com>
+ <179729471678.3136.14065000410743646590@kernel.org>
+In-Reply-To: <179729471678.3136.14065000410743646590@kernel.org>
 
-On Tue, Dec 15, 2026 at 2:40=E2=80=AFPM Kyle Switch <kyle.switch@motor-comm=
-.com> wrote:
+On Tue Dec 15, 2026 at 1:31 AM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> - [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
+>   reset.yaml describes one 32-bit register as a standalone device.
+> - [Low] Claim: the binding file
+>   Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml is never=E2=
+=80=A6
+> - [Low] Claim: no driver or DT consumer uses 'hpe,gxp-reset', and the
+>   `#reset-cells` specifier is an undocumented raw bit number with no=E2=
+=80=A6
+>
+> --
+>
+> dt-bindings: reset: add HPE GXP reset controller
+>
+> This adds a devicetree binding for the HPE GXP SoC reset controller. The
+> controller is a single register with one reset line per bit. A line is
+> asserted while its bit is set.
+>
+>> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml =
+b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+>> new file mode 100644
+>> index 0000000000000..715e26f8fe41a
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+>> @@ -0,0 +1,40 @@
+>
+> [ ... ]
+>
+>> +maintainers:
+>> +  - Michal Gorlas <michal.gorlas@9elements.com>
+>
+> [Severity: Low]
+> This patch doesn't add the new file to MAINTAINERS. On its own,
+> get_maintainer.pl would send changes to this binding only to the generic
+> reset framework entry.
+>
+> A later patch in the series fixes this. "MAINTAINERS: Add HPE GXP UMAC
+> entry" adds the file to a new HPE GXP UMAC DRIVER section, with Michal
+> Gorlas as M:.
+>
+> Is it intended to list the file under the UMAC driver entry instead of th=
+e
+> existing ARM/HPE GXP ARCHITECTURE entry?
 
-> +/* yt922x register lists */
-> +#define YT92XX_PAGE_SELECT     0x1e
-> +#define YT92XX_PAGE            0x1f
-> +/* CTRL: force op to make soft configuration effective */
-> +#define YT922X_PORTn_CTRL(port)                (0x80080 + 4 * (port))
-> +#define  YT922X_PORT_FORCE_OP                  BIT(14)
-> +#define  YT922X_PORT_CFG_TX_EN                 BIT(13)
-> +#define  YT922X_PORT_CFG_RX_EN                 BIT(12)
-> +#define  YT922X_PORT_FC_AN                     BIT(11)
-> +#define  YT922X_PORT_LINK_AN                   BIT(10)  /* CTRL: auto ne=
-gotiation */
-> +#define  YT922X_PORT_LINK                      BIT(9)  /* CTRL: link sta=
-tus */
-> +#define  YT922X_PORT_HALF_PAUSE                        BIT(8)  /* Half-d=
-uplex back pressure mode */
-> +#define  YT922X_PORT_DUPLEX_FULL               BIT(7)
-> +#define  YT922X_PORT_RX_PAUSE                  BIT(6)
-> +#define  YT922X_PORT_TX_PAUSE                  BIT(5)
-> +#define  YT922X_PORT_RX_MAC_EN                 BIT(4)
-> +#define  YT922X_PORT_TX_MAC_EN                 BIT(3)
-> +#define  YT922X_PORT_SPEED_M                   GENMASK(2, 0)
-> +#define YT922X_PORT_SDSn               0x400
-> +#define  YT922X_SERDES_MODE_M                  GENMASK(6, 4)
-> +#define   YT922X_SERDES_MODE(x)                                FIELD_PRE=
-P(YT922X_SERDES_MODE_M, (x))
-> +#define YT922X_SERDES_MODE_SGMII       YT922X_SERDES_MODE(0)
-> +#define YT922X_SERDES_MODE_REVSGMII    YT922X_SERDES_MODE(1)
-> +#define YT922X_SERDES_MODE_1000BASEX   YT922X_SERDES_MODE(2)
-> +#define YT922X_SERDES_MODE_100BASEX    YT922X_SERDES_MODE(3)
-> +#define YT922X_SERDES_MODE_2500BASEX   YT922X_SERDES_MODE(4)
-> +#define YT922X_SERDES_MODE_USXGMII     YT922X_SERDES_MODE(6)
-> +#define YT922X_PORT_NUM                        9
-> +#define YT922X_PCS_LINK_CTRL           0x11
-> +#define YT922X_PCS_LINK_STATUS         BIT(10)
-> +#define YT922X_PCS_AN_COMPLETE         BIT(11)
-> +#define YT922X_PCS_WRITE_PROTECT    0x4be
-> +
-> +#define YT922X_LAG_NUM                 4
+Yes.
 
-Do not mix constants within the register list.
+>
+>> +
+>> +description: |
+>> +  Reset controller of the HPE GXP SoC. The register holds one reset
+>> +  line per bit. A line is asserted while the bit is set.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: hpe,gxp-reset
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  '#reset-cells':
+>> +    const: 1
+>> +    description: Bit number of the reset line.
+>
+> [Severity: Low]
+> This might not be a real problem, but the specifier is only documented as=
+ a
+> raw bit number with no range. Could the description list the valid bits,
+> or the ones that are actually wired to reset lines?
+>
+> Out-of-range values are already rejected at runtime. reset_simple_probe()
+> in drivers/reset/reset-simple.c sets:
+>
+>     data->rcdev.nr_resets =3D resource_size(res) * BITS_PER_BYTE;
+>
+> That gives 32 for a 4 byte reg. fwnode_reset_simple_xlate() in
+> drivers/reset/core.c then checks:
+>
+>     if (reset_spec->args[0] >=3D rcdev->nr_resets)
+>         return -EINVAL;
+>
+> The compatible also gets a consumer later in the series:
+>
+> - "reset: simple: add HPE GXP support" adds it to reset_simple_dt_ids.
+> - The UMAC driver gets the reset through
+>   devm_reset_control_get_exclusive_deasserted().
+> - The UMAC binding example uses resets =3D <&gxp_rst 2>.
+>
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - '#reset-cells'
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    reset-controller@c00000c0 {
+>> +        compatible =3D "hpe,gxp-reset";
+>> +        reg =3D <0xc00000c0 0x4>;
+>
+> [Severity: Low]
+> Which hardware block does this register belong to? The binding describes
+> one 32-bit word as a standalone device (reg: maxItems: 1). Neither the
+> description nor the commit message names the block it sits in.
+>
+> In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 of the AHB window sits
+> between small, tightly packed blocks:
+>
+>     st: timer@80 { compatible =3D "hpe,gxp-timer"; reg =3D <0x80 0x16>; .=
+.. }
+>     uarta: serial@e0 { ... reg =3D <0xe0 0x8>; ... }
+>
+> There is already an hpe,gxp-sysreg syscon in
+> Documentation/devicetree/bindings/mfd/syscon.yaml.
+> dwcmshc_hpe_gsc_init() in drivers/mmc/host/sdhci-of-dwcmshc.c reaches a
+> control register inside it by phandle plus offset.
+>
+> No in-tree DTS instantiates hpe,gxp-sysreg, so its address range couldn't
+> be checked. If this word falls inside that area, two bindings would
+> describe the same register with different owners. A one-register node
+> also can't be extended later to cover neighbouring registers without a
+> new compatible or a change that breaks existing DTBs.
+>
+> Should this be a child of the hpe,gxp-sysreg syscon, or take a syscon
+> phandle, rather than being its own node? If it really is a separate
+> block, could the description say so?
 
-> -       /* Ports with integral GbE PHYs, not including MCU Port 10 */
-> +       /*
-> +        * internal_mask marks ports with integrated PHYs,
-> +        * excluding the MCU port.
-> +        * YT921x integrates 1Gbe PHYs
-> +        * YT922x integrates 2.5Gbe PHYs;
-> +        */
+I have answered that in v1 sashiko run. The commit message also already
+describes the register.
 
-Just "integral PHYs" for short.
-
-> +#include "chip.h"
-> +#include "mdio_bus.h"
-> +#include "pcs.h"
-> +#include "smi.h"
-> +
-> +#define to_device(priv) ((priv)->ds.dev)
-
-yt921x_priv_to_device().
+>
+>> +        #reset-cells =3D <1>;
+>> +    };
