@@ -1,59 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321524;
-	b=xvmLVF50Okq9tAftL9OPJK2OJFf46RMDHj6CjwuCR8zOSU1ARoKG8SoGwbcLvctPkk66
-	 eDluBNPUrtXzRGzQqBtvA58Pcf3GvHGkvC/9f8DpNXmPPa4OGmwZoo0k4AQUlVPHcoB+Z
-	 VjTcYGoRljCvcAVfDlDLp8+5rOklVhcRMjNHP9MqM3M6CUEucyuP3PBEKGR1jDtfgHvVo
-	 ztgQ8Q+hjf2URDvzeXO629I4V+MSbr4tVl3BsJOnxNHzFGMPyRSf/7kn4ge9AqX6Oc7ud
-	 fuusuCzgSKI+oXBMIjUFicQfirXQMAoZsnEkWX0glb5pGQbqpXzUEKoiUmtu2K3Mp6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321524;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=GLUjvWn8bIXKw7v7jpdwT4tF21EdZCVkgiHNWQre7vU=;
-	b=YgZDbNZwWm4c6o7DH+3S4pj5sNuUlENqR1by21UuhAfBd8e3uOG8KxGuNSzkZpxsTiuP
-	 kgiQ9b0tC3a5/9TRJ0LK2jajmB3hEF5zFbR00YXN6P0g6jkCQwfzQrkv73jztDuXs/Avq
-	 BcL7+TsjTKUb8+4Am60yg0iV8BU+W4guyh/nyxXL3eJDVIzMXjHnMXP0qERxNXKP2Ane4
-	 snpBJuLvkb0ib3KN7KuQN+qoO+u7UjU8txSSZhnsqUsENxbf2/4XtkVrm7gs+3HavwS+A
-	 qDVQWYD/EmXET8u7UCcdYqvszarC/daHAPZ9VaJ0WmnqvtdDZQoTWuPiKx8i9hTyPzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUvgPEjW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797321593;
+	b=VNUwLKDfVhaXJ4ag2uwvYEDOAcnd7Nm85R3jTvo7RoNT3IwOqQYRRMkCGeJwaVviHfSS
+	 IMdXccgZnVhzZCi/EnpwOgNOANelaKTuEaRDWr4EH9ja+gIYtAd4zSCI1G648D3QQ3Nli
+	 zKx/hjx5luk/0Nrv8vTYTQtHxUoMKwc9BgV7N+ktUs3EwZvFqeYgyye68BEaIZSr/6zyM
+	 poajbYyQjuhGmY88hvXqVv8ebCZ0xvP9TcBKuT6gwR2Tp3Np5RMkpTrQrwOLggnew+5zZ
+	 AXVaxboLNEANymZz3UeWxIV9NkLAx0xMMtpj755dh/dWzRFysaLikBbYwyCTc+3CvjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321593;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=1raTKSwsCgAYI7j4y4DFgtnDcaDG4Nh5A83S067+8o0=;
+	b=syOEJh97haCy3cJMSzUxIQpAWKCabhU+3wobD76J/7bIL5Fbw8raY8q9uYIpyQdFjMPK
+	 cqz1UOvKLV9upK865z2+fxZjqH0JiX1/QHXY5qeI7SsEw3fgo76ky+k9wvoTtFjEOv2A1
+	 kxMu5CgEdiNMHFpz2941HWM7QoVIyQHMH86DlCXThfzYHprBQa6JJcIPItOZ6ljAJ0/Ds
+	 gKLAbjZBd+ONkg4bqhTebPhr8nt9MKHY7qRiHcYoHFcJzLOjts/baY+vGxHW2hWZi6Y1c
+	 xyfzQfd+hqXatAKiexNVgquJiHkBwrfMy1wieIGFF5A2X8vosXd5DjNImAjwB3e7jaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gtlmdpni;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9763D606A31D;
-	Tue, 15 Dec 2026 07:58:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329AC606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 329AC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUvgPEjW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6DC91F00936;
-	Tue, 15 Dec 2026 07:58:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797321524;
-	bh=GLUjvWn8bIXKw7v7jpdwT4tF21EdZCVkgiHNWQre7vU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NUvgPEjWNdjEM+2bW1W5keOr5Qy3gaInlgmj8Y+BlloTiwIcKlujT5Ba3Eh8ZMPYI
-	 QH5fpEfvpSmjdhBc8lrvi7LN/fUIIIs+9ZKC/+iexcRftV0YuLDRV9mByQ5IC44hvO
-	 ktI1OgD3RPAXCBpJDDzHuueXpqH05Vm6ml1VsLL+hAholXIwdxqzMBco/++zRzqcn1
-	 4RjSZ3R/yJ11B3tzlsLSrkhCfx1pn0RFT+ASit+/rRwtvyfm99o/PImt6y2HpuPgQP
-	 sFLAhRXNPlxhI1ztKNSxF3bL9nNXC5Enau3DnqAHsISFZjCTr70k1DhIDWgCymY1RE
-	 imY4TobwEw7hA==
-Subject: Re: [PATCH net-next] net: dsa: b53: add LED support for BCM53125
-From: netdev-bot+sashiko@kernel.org
-To: joseph@telaak.dev
-Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, lee@kernel.org, linux-leds@vger.kernel.org
-Date: Tue, 15 Dec 2026 07:58:43 +0000
-Message-ID: <179732152323.3136.1066908171572098645@kernel.org>
-In-Reply-To: <20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev>
-References: <20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gtlmdpni
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797321592; x=1828857592;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=1raTKSwsCgAYI7j4y4DFgtnDcaDG4Nh5A83S067+8o0=;
+  b=gtlmdpnispZ+gKsMOJMKKdESY0xHk73DOSgs+zaKzTesxbf1qu90FDd8
+   LR/8bnepqMyCDvc4LqPC3eR3wt1ITPmeBtLL7Qwpbf6ORgPnXlIoO+IDX
+   Qr3kfjzyNmxzvqJGgXDG76S3crXMFaC+n4YhLpGGBwp15bWohSVFDdUTh
+   quyRPsO+YnzTqfL6DR/l8iyNAtgdlm5+mSYCWy983JJsqH4ch2y33Y9Ft
+   rMECQ3Ckc/rXKweRMe7niMXPzB/Qf66MKKpv3Zso/MU1F8ODV8gs0yEZC
+   swIITTmvqJAPzH1YslzwNP4J3r8YcM9H7PhoXhWGSDAHHTk38kPt6fsNh
+   Q==;
+X-CSE-ConnectionGUID: g2mmFrTyTMKoPl9PR9IxAg==
+X-CSE-MsgGUID: Fws47WbORr6o2MjGmAWO6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6361855"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6361855"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 23:59:51 -0800
+X-CSE-ConnectionGUID: NxAL4mWYSB6PyirnLCyEjA==
+X-CSE-MsgGUID: BVYcJXodRpSSOwIR4HigSQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17076979"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 23:59:50 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 23:59:50 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 23:59:50 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.26) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 23:59:50 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PLWN8D2QwuTLPBsms+O+QqgTJ5s0VhtlrQxGHKqirwRNLf32bJ3gNYNcxZhLjKinfMjHJ1gq1TIc2B4oB6Lys57z+XDlgMcy/tycAhiSQY0e2yQubiU2x4S95traEjtLJx5syQbRwagmD6VIov+/NLx1yrTfFa1osdyFUN5Igq5Gd2jNZZ8/Emp1yu1YaM09uBxQLOs+dQceqQcHuVlczmT0rpKYJz2EdtjGofX1TBnn+4f+evITwNlVHbZR0aS1T4/qpExha52nIqvSo6ZV8x0kkDwWy0hne3DL6PTFACZFXQva+uPn7uszOYUl/yXOxub9ArjWqXcGWSsE0g1Nag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1raTKSwsCgAYI7j4y4DFgtnDcaDG4Nh5A83S067+8o0=;
+ b=SP+kLEXP1OCcGXr1uBPrbDiTsu82VB1eudYn9VfNlLj1IclyTjs2yFCPomNnIyQZ0VnEANf6zwnMRo7U0f4/vAevTfnV/rDqEOdb7f1SMFEvBW6MVvM6OjGxusrMjMchoF7sbWEEJtOSBnDOhfbSd+UX2l8uuyDDg5LaqmMIcPG6TNQbQHKPZTH9c7bkQB0w5sD6CkBXPrg5U4sQ8qfudyh7VCowbiRXWTwPCb0/85KzvzSEVzCdOSJbkvCfnVxR5KMW2BCd8q9PhxKEBPjmzSN5jgr3aSrhcAyRqkhtKFzv2oJpRkQ6smUjhcvF2TY4P2YqGLjqIYxmfe8JUtemMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV3PR11MB8508.namprd11.prod.outlook.com (2603:10b6:408:1b4::8)
+ by IA3PR11MB9085.namprd11.prod.outlook.com (2603:10b6:208:574::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 07:59:42 +0000
+Received: from LV3PR11MB8508.namprd11.prod.outlook.com
+ ([fe80::a1e8:1786:e5d1:8e51]) by LV3PR11MB8508.namprd11.prod.outlook.com
+ ([fe80::a1e8:1786:e5d1:8e51%5]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
+ 07:59:42 +0000
+Message-ID: <67728930-e28a-4b6e-9aa1-2baa615309e8@intel.com>
+Date: Tue, 15 Dec 2026 08:59:35 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v8 01/15] iavf: keep RSS config across resets
+To: <netdev-bot+sashiko@kernel.org>
+CC: <netdev@vger.kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<willemb@google.com>, <anthony.l.nguyen@intel.com>,
+	<aleksandr.loktionov@intel.com>, <mschmidt@redhat.com>,
+	<edumazet@kernel.org>, <horms@kernel.org>, <davem@davemloft.net>,
+	<jiri@resnulli.us>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <andrew+netdev@lunn.ch>, <jacob.e.keller@intel.com>,
+	<jedrzej.jagielski@intel.com>, <anzaki@gmail.com>, <brett.creeley@amd.com>,
+	<poros@redhat.com>, <donald.hunter@gmail.com>, <cratiu@nvidia.com>
+References: <20261211215053.87951-2-przemyslaw.kitszel@intel.com>
+ <179712485231.3136.11942023906471674210@kernel.org>
+From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Content-Language: en-US
+In-Reply-To: <179712485231.3136.11942023906471674210@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: DUZPR01CA0349.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b8::14) To LV3PR11MB8508.namprd11.prod.outlook.com
+ (2603:10b6:408:1b4::8)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,385 +141,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV3PR11MB8508:EE_|IA3PR11MB9085:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5fba333e-f4a4-4493-7616-08df5a816022
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|7416014|366016|4143699003|11063799006|56012099006|22082099003|18002099003|10067099003|261028144727099003|261026140227099003|261009223027099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: sMT8GoubyaJGxq3zmF8n2RIg6hpmhFSH78SU89P82gunJpdZf6zUSsHaF9VbPmguc9vtS8h2eaRjhpZV+5c24vWk5zOzpYeXUxiiPjCe6S53YUctr05KaGfRW2/N4yRG+nftK+PpZ3gUpBgbAnMU9FJxviMo6WVO8ExeoyGxKHsjulVvWknVZ9jP675rS9iitXyPT+DcAf7suBHBcNH/XZEnFe9/Ov8w/Baqz8nGMvu+E4c8l4kvUYGmLlYSFpr4v0dBxpyhtnlnXgP6JFS+W9o9VUD6cFf0YR6lgfUrkaXkzQ+SEeyL+IBgoKx0IIsvhXrwj4OH+YnYZnMWHZnyV+59vIkz8o/LQn9Se0zoIIV5S4WtMZuWYFdpG61As8YXPNzO5t8TlAfhb1Z/dDpW/gykzOv1z46ihcaDTh2yL3DK+dGy9zywWJErgzaHzoU8zoxxdb9kdCm6n1J3+sQ9Mmr3hlwVqohItCcc27GQA+H+lI7C0OoznzU8w1C262Ra6lfCxQ29gonjclYZcmrGO+GRACdux9HlRFVpMUOKmMSPk4mEU+Hbi9N/inqV18b43o+M84uRQvq2iLn6YYsItkcNLJAlH5bPdHQDEUOo6PURUMBYeif4QWE9zZCOHudiV1ESLCju/pSmFD5mj//4DnAmovITuno84pNES6ZgpfY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR11MB8508.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(7416014)(366016)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026140227099003)(261009223027099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YnM1Mnd4MWFxSjZPT2JsQ3dXeXoxZTJveWhIcDRjWkhaZld4b2dIbWRnODZT?=
+ =?utf-8?B?ZjREVlZYczB5N2lBRjgvYnZ0S1hsZDczNmZxOEt0THJtUXN2NC9yL25STFpQ?=
+ =?utf-8?B?RnZYaldMZVl5djBvckhSaFFteU45ZVMvTUpCWk5xa3FjekFYVUw4YXVKb0Iw?=
+ =?utf-8?B?SEN5ZVNLejVjeGFqZlJWekNQSUxJeDMyRjQ2cURZZ3B2ZG1IWG1EYVdrRVdW?=
+ =?utf-8?B?aTVsQjY4eUVCMis5akY0eDl4UHRydzZGak9TT0V4ZDZxTWxjaWZMVFA3YnpR?=
+ =?utf-8?B?SzNneitTb1loc1EycUxJUGRVZmJlTHJvTkxPaTRBNlMvS2ZqcllvS3hNbG0v?=
+ =?utf-8?B?RFZuTWt1Q3gwRnhibGRBdmx5RXByMGVpRktCUERNTDdJYXJsUVVpYlhGbDY3?=
+ =?utf-8?B?dzNBNkxtbmJ1WEFYL1hIOTdxalRrelRLOXdCNEQrTlQvOGR3QWwzKzJzcG15?=
+ =?utf-8?B?eHJGYUVuck44djdHdDJUWkYzbHFNMjRGSDRBRVZMVk9RNENIRUJCZWwxV1lI?=
+ =?utf-8?B?VGxWM3p1cFFNUkxja3c3UUc1ZGZINGlYWmEyeU00cmFwUGNTNkw5MC9aUXAw?=
+ =?utf-8?B?dDdscWx6bTN0eW4wNkdZUjJwbzZoTHRmS2FDYVRzQnNvYlM1cEx4b1AweGdQ?=
+ =?utf-8?B?eEFOOWhBVXQrNU5SYTYydjNSWGNJMGNXc0paNWdpcGViWTQyckJlVTJObzlk?=
+ =?utf-8?B?QnhJNDFUbHNVZ2tSL1NBN1VnMCtnaTFic2xVN2dEQW5NS00wM0JDelBBVmZw?=
+ =?utf-8?B?TlB2akZUallnV1BqeEtUT1BWYW0zbGhBaEJLQ3U0WlhxZnAvNGJNNTY0WDAz?=
+ =?utf-8?B?US84QjY4NktxOG1vdWk5V21EeWYxOXJkUnJobzRRY29RZlpVVWR2a3R5TENO?=
+ =?utf-8?B?bUtuMHpQZi91Ty80REx6ajhndlJ0aDFtUmVYbVFqd3A1KzVSaGg4b2lxaDQr?=
+ =?utf-8?B?VWxnV1U5UTRveFhmR2tpU2Zpcy9sUUp6TW05a2pMcXdRS3RlMys3N1ZmVHR6?=
+ =?utf-8?B?M1dmNlBXQUVKYm5JdmNUclVGY3dxQjlKMnNVdWRJaHR4dE1PdzRONys4NWc0?=
+ =?utf-8?B?a1RoN05VVzNnWDlFNzRYN0lDV3ZhejVsUUhCVXYwaUhmdTljOUZsMVlMMEJ4?=
+ =?utf-8?B?RTk3djVNVjVGbmZHbWVINFpYbGliSWlURU50aVd5TmVLV0QzZkhlL2J6OXJD?=
+ =?utf-8?B?SWlwci9tWHl1NVMwangzLzh1Qi9YR2hKZDkySTM3ZDc1NVgwSWk0MXYzZVpL?=
+ =?utf-8?B?RnpoWmdaTUFjK0dBVUFwU1dwcGlSbEJrcENJbFYwQjdCNzEzQ3RGandNL3Bu?=
+ =?utf-8?B?NGdWN2tUWVF5b2tjMDdDT2dmQmVjODdFZitiNG9oeDM3L2ZHcVVWYnBqS1NU?=
+ =?utf-8?B?SUpZaDlBU0cxSjEyb2tWa3hkQSs1VXd6cU9tTDl1SnF6YnMwazVGRm5tMXRv?=
+ =?utf-8?B?WWg3RXpnMWQrRGxBTkR0UDRuMGhVYTkyK3lmaUViTzNXNEh0V2Z0VU9vQWF1?=
+ =?utf-8?B?bHVuVCtFSFU2cDhRWGhkcU1HRm5yZnBpUE9zcGJGNzdMeDBaZkhPdHFUNE5z?=
+ =?utf-8?B?S2hSWGQwOU5wenlqT293S05zSWxnYS80QmNrcElrZWM4TVVpVGt2SkhERjBU?=
+ =?utf-8?B?aUFDdkNEQ2N5UkVPM1dNWnVVVzkyeExUL29LNnF3dUVrNjAwbFQ0anhGR0Yz?=
+ =?utf-8?B?dW9ocWVMTmhlYllxN212blJ3U1NKdWpuMjNpQVBISHM4MzVlSW5MV2U5SzdO?=
+ =?utf-8?B?cnUyaVE5ZEpqWmpWSVdBa2hnemZWUFVHV2UxZVNDa3lIVE9HcVFsKzJhUlFB?=
+ =?utf-8?B?Um5HdUZCblNRYzBBUldnOHM5SmdLYWpoUTVGOUZjTEhvZkhvMm9yOXdzdU01?=
+ =?utf-8?B?SW0wMjFjdWt2NEltYU9rYmRpdFlqMXBDWWRzOUdFQjVQSzhxRi9LSW9OeTls?=
+ =?utf-8?B?ZkRReXVIdmtHdEdySVVVa0MvL09UbGxFYzJXaXI0d1YxcDkraFF0NzA5L3RH?=
+ =?utf-8?B?YjRwbnZKOTlhSnF6cUhjOEdxMVpsNS9VL0YxQW1aejBIVnM3d0tlZThwVm9s?=
+ =?utf-8?B?YnZBNVh2MzM3bEdsYjNDT1FFQ2JnS3dwYnlIMW8wcVNpU1cxQk5QVnVqL2ly?=
+ =?utf-8?B?R1RkQWJISVVvU3NEWllxOGZTaTA3c1ArYnNlTmx6eVUxNlZwQVJCOWIybWNi?=
+ =?utf-8?B?WDhibFcyQU1UcGF2MmNLRTR3T1JFeHhVcmliS3FDMzdCSHJZSkw2cVhtdW5x?=
+ =?utf-8?B?cTc1d0cyUDExekl6KzVxT0k5SmpXb2xCUGxSQ3hIVWVTRVc4U2tZWmVmRmFW?=
+ =?utf-8?B?U1RXWWlUOTJTR2tESjJqcGFjWnlGK0o0Tys4Nmxyd01RSnk5alhESjRNcUor?=
+ =?utf-8?Q?fcrmGZlvoqIDDiBY=3D?=
+X-Exchange-RoutingPolicyChecked: KH/uNW00CX4ntP4AdX7zTX0eTFDf8rFgGiuhmyCMB4AoPGcdjjqVXvqPmUDH1xiVUpsUzpULD36ZWd7H00ExRCMQkv2NTzpdWmsAlYvxWc2KQJM8Td3KfoJncrs2TSXQJvhSfhcbTQX8AQs3wIBBKzVKmLXXIm/jB7O2v4dqoSxUqyAs1Z0gkfLk7zKfchanozUoPDJMU0nPME91v5oDLu7qDp7dKNavnvyQcmHNobh78CI9OOkzyuccU992HXEs26uHQHp1CDET7lDPXn1GUZKQvoSNZbmt2QQAfcVRU7fzsPlwPfi1cIGaPJAsHqUYfvFWS4kiKqf9bHGWuBNOvQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5fba333e-f4a4-4493-7616-08df5a816022
+X-MS-Exchange-CrossTenant-AuthSource: LV3PR11MB8508.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:59:42.1902
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VkdNs5cIfavkNhAtBgu/oOMuRpz0TYBWuw1PRaOAaocb2cMDKUgs4zVvqPZ3Vr7SYf6km8DUnOsWdPwUEGIKa/r7OHxFuIly/fdJzb3A6g8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB9085
+X-OriginatorOrg: intel.com
+
+On 12/13/26 2:20 AM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The aq_wait_count part of the fix is incomplete.
+
+the worst thing prior to the series was a 5 sec back-off and init
+starting over in some cases, now it's the same
+I've cleared the counter in some of the cases it should be cleared (my
+new code), but have not cleared it proactively everywhere
+
+> - [Medium] iavf: IAVF_FLAG_AQ_CONFIGURE_RSS queued on RSS resize is a no-
+>    op
+
+IAVF_FLAG_AQ_CONFIGURE_RSS being a no-op: pre-existing,
+the iavf_init_rss() call was lost in commit b476b0030e61, and the two
+existing users of the flag have the same problem. No in-tree PF
+negotiates RSS_AQ (iavf asks for RSS_PF, ice and i40e grant it). 
+Unrelated to the series.
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 4 · Low: 4
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Asking for the function an LED already shows can fail or cause
-  a rewrite.
-- [Medium] The choice of function word is made twice, in two separate
-  led_mutex critical sections.
-- [Medium] net: dsa: b53: UAF on dp->user in
-  b53_led_hw_control_get_device() on teardown
-- [Medium] net: dsa: b53: NULL deref on dp->user in
-  b53_led_hw_control_get_device()
-- [Low] b53_port_setup_leds() sets `dev->led_ports |= BIT(port)` (line
-  969) whenever the port has a `leds` child node.
-- [Low] b53_port_setup_leds() sets only
-  hw_control_is_supported/set/get/get_device, with no brightness_set,…
-- [Low] b53_led_hw_control_set() writes, in order, FUNC_CTL(plan.set) (if
-  rewrite), FUNC_MAP, MODE_MAP(0), MODE_MAP(1) and EN_MAP.
-- [Low] net: dsa: b53: per-port led_ports claim races with probe on
-  earlier ports
-
---
-
-net: dsa: b53: add LED support for BCM53125
-
-This patch registers the port LEDs found under a user port's "leds" DT
-node as LED class devices that the netdev trigger can offload. Each port
-is given one of the two shared LED function words. A word used by another
-port with LED nodes is never rewritten. Only the BCM53125 is enabled.
-
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index ee2d27732c0c8..c287c6d7f6704 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
-
-[ ... ]
-
-> @@ -664,6 +666,372 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
-
-[ ... ]
-
-> +static int b53_led_plan(struct b53_led *led, unsigned long rules,
-> +			struct b53_led_plan *plan)
-> +{
-
-[ ... ]
-
-> +	/* The order of the LEDs fixes the order of the bits */
-> +	num_leds = dev->ports[led->port].num_leds;
-> +	plan->word = 0;
-> +	for (i = 0; i < num_leds; i++) {
-> +		u16 bit = i == led->index ? func :
-> +				b53_led_nth_func(word[cur], i);
-> +
-> +		if (!bit) {
-> +			if (i < led->index)
-> +				return -EOPNOTSUPP;
-> +			break;
-> +		}
-> +		if (prev && bit >= prev)
-> +			return -EOPNOTSUPP;
-> +		plan->word |= bit;
-> +		prev = bit;
-> +	}
-> +
-> +	all = (en | dev->led_ports) & ~BIT(led->port);
-> +	users[0] = all & ~map;
-> +	users[1] = all & map;
-> +	for (i = 0; i < 2; i++) {
-> +		led_users[i] = users[i] & dev->led_ports;
-> +		rank[i] = b53_led_word_rank(word[i], plan->word, users[i],
-> +					    led_users[i]);
-> +	}
-
-[Severity: Medium]
-Does this plan still work when the request is for the function the LED
-already shows?
-
-plan->word is cut down to num_leds functions, but b53_led_word_rank()
-only returns 0 when all 16 bits match:
-
-	if (word == new)
-		return 0;
-
-If the port's strap word has more functions set than the port has LED
-nodes, a request for the LED's current function never gets rank 0. It is
-handled as a request for a new word.
-
-b53_led_hw_control_get() reports the function from the full word.
-netdev_trig_activate() stores that as trigger_data->mode with hw_control
-set. On each NETDEV_UP, netdev_trig_notify() calls can_hw_control(),
-which comes back into b53_led_plan() with that same mode.
-
-Take ports A, B and C, each with one LED node, all on a strap word 0 with
-two or more functions. C offloads a different function and moves to the
-free word 1. On A's next link up:
-
-  word 0: used by B (LED port), differs from the cut word -> rank 3
-  word 1: used by C (LED port), differs from the cut word -> rank 3
-
-b53_led_hw_control_is_supported() then returns -EOPNOTSUPP and the
-trigger drops hw_control, even though the LED already shows that mode.
-b53_led_hw_control_set(), called from set_baseline_state() on netdev
-events, also fails here and logs the "not offloaded" warning.
-
-With only A and B, the same no-op request instead rewrites the free
-word 1 and moves A to it. That uses up the spare word and drops the
-extra functions from A's word without any need.
-
-Should rank 0 compare only the functions this port's LEDs actually show?
-
-[ ... ]
-
-> +static int b53_led_hw_control_set(struct led_classdev *ldev,
-> +				  unsigned long rules)
-> +{
-
-[ ... ]
-
-> +	mutex_lock(&dev->led_mutex);
-> +	ret = b53_led_plan(led, rules, &plan);
-> +	if (ret) {
-> +		dev_warn_ratelimited(dev->dev,
-> +				     "port %d LED %u: rules %#lx not offloaded\n",
-> +				     led->port, led->index, rules);
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-Can this plan differ from the one b53_led_hw_control_is_supported()
-already approved?
-
-The netdev trigger calls hw_control_is_supported() through
-can_hw_control(). That takes led_mutex, plans and drops the lock. Later,
-set_baseline_state() calls hw_control_set(), which plans again from
-registers it reads fresh. LEDs on other ports can change FUNC_MAP and
-FUNC_CTL in between, because the trigger only serialises per LED.
-
-For example, with LED ports A, B and C on word 0 and word 1 free:
-
-  A: is_supported() sees word 1 free (rank 1) -> ok
-  B: is_supported() sees word 1 free (rank 1) -> ok
-  B: hw_control_set() takes word 1
-  A: hw_control_set() sees word 1 used by B, word 0 used by C
-     -> -EOPNOTSUPP
-
-set_baseline_state() ignores the return value:
-
-	led_cdev->hw_control_set(led_cdev, trigger_data->mode);
-
-The trigger then keeps hw_control and the new mode, while the hardware
-still shows the old function.
-
-Does this leave trigger_data->mode out of sync with what
-b53_led_hw_control_get() reports?
-
-> +
-> +	if (plan.rewrite) {
-> +		ret = b53_write16(dev, B53_CTRL_PAGE,
-> +				  B53_LED_FUNC_CTL(plan.set), plan.word);
-> +		if (ret)
-> +			goto out;
-> +	}
-> +	ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, plan.map);
-> +	if (ret)
-> +		goto out;
-> +
-> +	/* The mode is per port, not per LED: auto lets the function drive */
-> +	for (i = 0; i < 2; i++) {
-> +		ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i), &val);
-> +		if (ret)
-> +			goto out;
-> +		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i),
-> +				  val | BIT(led->port));
-> +		if (ret)
-> +			goto out;
-> +	}
-
-[Severity: Low]
-This isn't necessarily a bug, but nothing is rolled back if a bus error
-hits partway through these writes.
-
-If the MODE_MAP(1) write fails after MODE_MAP(0) succeeded, the port's
-2-bit mode is left at an intermediate value. FUNC_CTL(plan.set) may also
-have been rewritten already, under other ports that share that word.
-
-The error is returned to the caller, and a failing MDIO/SPI bus would
-probably make rollback writes fail too, so this may be fine as it is.
-
-[ ... ]
-
-> +static int b53_port_setup_leds(struct b53_device *dev, int port)
-> +{
-
-[ ... ]
-
-> +	for_each_available_child_of_node_scoped(leds, np) {
-> +		if (of_property_read_u32(np, "reg", &reg) ||
-> +		    reg >= B53_LEDS_PER_PORT || test_and_set_bit(reg, &seen)) {
-> +			dev_warn(dev->dev, "port %d: ignoring invalid LED %pOF\n",
-> +				 port, np);
-> +			continue;
-> +		}
-> +		num_leds = max_t(u8, num_leds, reg + 1);
-> +	}
-> +	p->num_leds = num_leds;
-> +
-> +	init_data.default_label = ":port";
-> +	init_data.devname_mandatory = true;
-> +
-> +	/* Claim the port's word before any of its LEDs can be offloaded */
-> +	mutex_lock(&dev->led_mutex);
-> +	dev->led_ports |= BIT(port);
-> +	mutex_unlock(&dev->led_mutex);
-
-[Severity: Low]
-Can one port's LEDs be offloaded before the later ports have claimed
-their bits in led_ports?
-
-dsa_tree_setup_ports() calls dsa_port_setup() on the user ports one
-at a time. For each port, that covers two steps: .port_setup, which
-registers the LEDs here, and dsa_user_create(), which registers the
-user netdev and can sleep in dsa_user_phy_setup(). Port 0's LEDs and
-netdev are therefore visible to userspace, and to udev rules reacting
-to their uevents, while the later user ports have not reached
-b53_port_setup_leds() yet.
-
-If port 0's LED is offloaded in that window, b53_led_plan() builds
-led_users[] without those later ports. A word that port 0 shares with
-a later port that has LED nodes then ranks 1 or 2 instead of 3, and
-b53_led_hw_control_set() can rewrite it in place. Once the later port
-is set up, its LEDs show port 0's functions. The commit message says
-a word used by another port with LED nodes is never rewritten.
-
-This needs root and a narrow probe-time window, so it is minor. Would
-it work to fill in led_ports for every user port with LED nodes from
-b53_setup()? That runs before dsa_tree_setup_ports(), and dp->type
-and dp->dn are already set for every port by then.
-
-[Severity: Low]
-Should this bit be set only when at least one LED is found?
-
-The port is added to led_ports whenever it has a leds child node, even
-when num_leds is 0. This happens with an empty leds {} node, with only
-disabled children, or with only children whose reg is missing or out of
-range. In those cases the second loop registers nothing, ret stays 0, and
-this cleanup is skipped:
-
-	if (ret)
-		b53_port_teardown_leds(dev, port);
-
-b53_led_plan() then treats the port as a protected LED user:
-
-	led_users[i] = users[i] & dev->led_ports;
-
-b53_led_word_rank() returns 3 for whichever word that port selects. Any
-offload request from a real LED port that needs that word fails with
--EOPNOTSUPP.
-
-The led_ports field comment ("ports with LEDs") and the commit message
-say this protection is for ports with LEDs. A port with no leds node at
-all only gets rank 2.
-
-[ ... ]
-
-> +		led->dev = dev;
-> +		led->port = port;
-> +		led->index = reg;
-> +		led->cdev.max_brightness = 1;
-> +		led->cdev.hw_control_trigger = "netdev";
-> +		led->cdev.hw_control_is_supported =
-> +					b53_led_hw_control_is_supported;
-> +		led->cdev.hw_control_set = b53_led_hw_control_set;
-> +		led->cdev.hw_control_get = b53_led_hw_control_get;
-> +		led->cdev.hw_control_get_device = b53_led_hw_control_get_device;
-
-[Severity: Low]
-This isn't a bug, and the commit message documents it, but these LEDs
-have no brightness_set, brightness_set_blocking or blink_set callbacks.
-
-The hw_control_set documentation in include/linux/leds.h says hardware
-control is turned off by setting LED_OFF through brightness_set(). So
-these LEDs never leave hardware control. When the trigger is removed,
-FUNC_CTL, EN_MAP and MODE_MAP keep their values.
-
-b53_led_hw_control_is_supported() also only returns -EOPNOTSUPP for
-unsupported modes. The mode stored by the netdev trigger can then differ
-from what the LED shows.
-
-ledtrig-netdev.c does handle LEDs without brightness ops, and the
-per-port mode maps rule out per-LED off and blink, so this looks
-deliberate. Could a short comment near this setup say so?
-
-[ ... ]
-
-> @@ -693,10 +1061,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
->  		b53_write8(dev, B53_CTRL_PAGE, B53_PD_MODE_CTRL_25, reg);
->  	}
->  
-> +	if (dsa_is_user_port(ds, port))
-> +		return b53_port_setup_leds(dev, port);
-> +
->  	return 0;
->  }
->  EXPORT_SYMBOL(b53_setup_port);
->  
-> +static void b53_teardown_port(struct dsa_switch *ds, int port)
-> +{
-> +	b53_port_teardown_leds(ds->priv, port);
-> +}
-> +
->  int b53_enable_port(struct dsa_switch *ds, int port, struct phy_device *phy)
->  {
->  	struct b53_device *dev = ds->priv;
-
-[Severity: Medium]
-Can this hand the netdev trigger a net_device that has no name yet?
-
-The LEDs are registered from .port_setup, which dsa_port_setup()
-calls through dsa_port_devlink_setup() before dsa_user_create().
-dsa_user_create() sets port->user early, before dsa_user_phy_setup(),
-which can sleep, and before rtnl_lock() and register_netdevice().
-Until register_netdevice() reaches netdev_register_kobject() and
-calls dev_set_name(), dev_name() of &user_dev->dev is NULL.
-
-The LEDs are already in sysfs and have sent their uevents by then, so
-an admin or a udev rule can write netdev to the trigger attribute in
-that window. netdev_trig_activate() gets a non-NULL device back from
-b53_led_hw_control_get_device() and takes dev_name() of it. It then
-passes the NULL straight to strlen(), which oopses.
-
-A non-NULL dp->user doesn't mean the netdev is registered. Would it be
-better to register the LEDs only once the user netdev exists, or to
-also check the netdev's registration state here? I'm not sure the
-second is enough without rtnl_lock, so how would you order this?
-
-[Severity: Medium]
-Can the netdev trigger reach a freed net_device through
-b53_led_hw_control_get_device() during teardown?
-
-dsa_port_teardown() destroys the user netdev first. Only then does it
-call dsa_port_devlink_teardown(), which is what reaches
-.port_teardown:
-
-  dsa_port_teardown()
-    dsa_user_destroy(dp->user)
-      unregister_netdevice()
-      free_netdev()
-    dp->user = NULL
-    dsa_port_devlink_teardown()
-      b53_teardown_port()
-        b53_port_teardown_leds()
-          led_classdev_unregister()
-
-The LED class devices stay in sysfs through all of this. If netdev is
-written to an LED's trigger attribute after free_netdev() but before
-dp->user is cleared, netdev_trig_activate() calls
-b53_led_hw_control_get_device(). That reads dp->user without a lock
-or a reference and returns &dp->user->dev. netdev_trig_activate()
-then runs dev_name() and strlen() on the freed device. The error path
-of dsa_user_create() has the same order: free_netdev() runs before
-port->user is cleared, and the LEDs are only unregistered afterwards
-from dsa_port_devlink_teardown().
-
-The trigger path only holds the LED's own locks, not rtnl_lock or
-dsa2_mutex, so nothing on the DSA side keeps it out.
-
-Unbinding the switch needs root, but this is still a use-after-free.
-Could the LEDs be unregistered before the user netdev is destroyed,
-or could the callback pin the netdev somehow? I'm not sure where in
-DSA that ordering is best fixed, so I'd like to hear what you think.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b53-leds-v1-1-7570fd4b1a87%40telaak.dev
