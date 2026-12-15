@@ -1,68 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342495;
-	b=f+gUM9CKGIiJzp/2yRJBFZHnPRm4hJa455le3CqKXSOYdTZp9tqNrxQdB7xK2xhFNdJB
-	 qM71lfiwkMIUdPHN44UDI2MX89x0QhDCkMkXwS5ElAwefGnyv/iV7mce2cD299Vd+QbwP
-	 6V4ypylqwN1FGVov63uzxsIqQ7LgqSAgynu8hJ5kIqLXK+FUJpQM0adFu43YIadeu387k
-	 2fNaN6ni6cEEEV39PmeXo4UWqAN93W6d3I+UOMQnz1Lsiq0y1puBKEQX7ryAr2T3nabJc
-	 nHnFlz7UiLIGw4drUaIVcP8C58gEZrAeEsLOqYRoJVFGOX+zEa2Soy5bKQ9VmVdDpjg==
+	t=1797342732;
+	b=PA6yuqSdRGSwf5h99JBRXhcloHkb3o0LRk/RGP8SsPJ2wcykYAk2jgxaWn+RGO9HNqyX
+	 A+srIb/L9ZRlc8yZ5gvSz0Ona7aKfX1l3T6jw6YXbGvTBtEFWosh2cLtg5fDKeciTWiDe
+	 rY6D9nReiI9RjANHdyZPyAcSFRT6KBCCX1udSRl4SUAy+3V+MZwSXD8ZlthiQ9ZQECVJ5
+	 6XIrt32QxauvHp9275RUYtgcO657TiO/+T70jazDPboKcjrOU/hinaKwpjZtqZO67z6pP
+	 rYsRnBlNI2AMkS3uPzaYoLXm/xkNsZKYmDOWNX2NhcmR3ZG8Kz2Lj/lIR5RbLEGR7SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342495;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342732;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=6z7a2k/AilSOkSgkkrKQQy49sNTQ2WFGY85mvf6EWTk=;
-	b=4lsUDt8NDTwJyQwpR2HZm0GM4W9KlsVxrUinUGhEi5/YdsRTduUcafroSHC14SUDKhZy
-	 kpTDAMq7VtfrlPmYw5tOR6lKzhTlNv59Syu/TUW9JzUA7WEXQwSU6rZfXKXFWaJUUeC73
-	 wwgu7VH6RFmpEZyfDz0deRTnbRLjDdyZ7ICgZbnFCSxafTLAgjmpBIXspbN8jSMi3AFUS
-	 esDHeOrmDb7+n2JIAhbfkt3UkkAyRbY1iu4zXH9wECPzTeAXnuHt8vzPaGZ00q25uq9po
-	 cV0RJCMFDHhZFinrsbD5ubkPNYL9nZTwqYYhRKxq+1yb9xPqMUl7ZjdGkQdDXGmut5w==
+	bh=I4sfY0UcOgcqM0tsfCEaMP/8yyIQ4FBKhyuH1NMwH5k=;
+	b=iTdU4qkAoxpnzZw+fVNmAI/0G9Umf+MKuy3BJqZQPqCVmFcyxI5BayOcuIAJhj02slqm
+	 iX0QC6nx7fid41NSAmda1Jlx7GJCMm4DnN/02GBD+ATJXobc+vA7PELzqCZc7WszQ8OM7
+	 vxYvq4p4GKU/l9OrX/zEk0iIPd/JUROKn5bBx+q1kkhli+dUvXefiU286qnGULHYvGZ7H
+	 dIfgDlwcRWMzF0zULuuodjZoC0dEz3+GF6mJiRPmTzus9CWtYe8mNgx0tsv2US00yyoef
+	 +aqmQmvlyE1aVrwB33oGDQim34wQ5hX5AAg/cZUUdVZFU/GxCQ4Tya45gY9ALOtT8PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ABlhl9Pn;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Ur0be5eE;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42580606A31D;
-	Tue, 15 Dec 2026 13:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42580606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46186606A31D;
+	Tue, 15 Dec 2026 13:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46186606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ABlhl9Pn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=6z7a2k/AilSOkSgkkrKQQy49sNTQ2WFGY85mvf6EWTk=; b=ABlhl9PnEwEuEs1AiX6YbPcKJ+
-	UWrqIlpU+TRsUSgDC2OW7fuTNIUfeo8I/BIdP6MKtw+px+koMKj0yBs+M70nCUC1gfU78DKvOFzK9
-	355eNaKrKHZ/oEGbC+aOIl/inxoLw068kl5adk+0xIg7s0lb0EYyuR9WaYgCifYUuVdM=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdSsu-005ILn-6G; Tue, 15 Dec 2026 14:48:04 +0100
-Date: Tue, 15 Dec 2026 14:48:04 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Ur0be5eE
+Received: from L20747.iliad.fr (unknown [213.36.7.12])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 46C03780331;
+	Tue, 15 Dec 2026 14:51:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1797342730;
+	bh=I4sfY0UcOgcqM0tsfCEaMP/8yyIQ4FBKhyuH1NMwH5k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Ur0be5eEjq6T28Gn8f6Ye1/e3clNkg0dJYXSlgJSb6jA8tHcncDMEWQYlmYQnuiXg
+	 nn4Jgwi5iJCAxmKmFgQ2djwFRho8XpUNAqJVKX8CeXY9rUJmxm3qGPk6EX/dVZJg/B
+	 bCK671AwHcDChPh4Nt+JOngMonkJB78cAbTbP6N4CfmpTqLMtq1wkAKz6KQdIS5FQ1
+	 kWZzAxodKUs5bMFe1xxRN5DjR+VFE34R3+hUFvwkiG2niQCacOJQ16BQARki137S3k
+	 QET/ZDD6KSwukeodJmmZxE0dUkpXdgJfv2uzv9rliNK4YCzgU1wkr32bYxQ99Dzzr6
+	 uckrke1zKGisg==
+Date: Tue, 15 Dec 2026 14:51:56 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
-Message-ID: <e05fc5d9-0bda-487f-bc25-8d70f0a0f599@lunn.ch>
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net 0/2] udp_tunnel: do not cache a route of another
+ netns in tunnel metadata
+Message-ID: <ayFF_AL_18rDm5He@L20747.iliad.fr>
+References: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-0-99ce1c07e215@free.fr>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,33 +70,12 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+In-Reply-To: <20261213-vj_udp_tunnel6_md_cache_netns_v1-v1-0-99ce1c07e215@free.fr>
 
-> 8: eee_test_forced_link
->   Needs : local EEE, peer, an EEE mode supported by both ends at the
->   current speed (else skip). Skip if the link can't be forced, or doesn't
->   come up when forced.
->   Steps and checks :
->    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
->       -> EEE is active
->    2. Set link autoneg off on both ends, at the current speed and duplex
->       -> EEE isn't active
->       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
->          unchanged
->    3. Set link autoneg on on both ends
->       -> EEE is active
-> 
-> This test (test 8) currently fails on all devices that use phylink, as
-> when we use forced link settings (so, disable aneg), EEE stays active.
-> This may be a misunderstanding of 802.3 C78 from my side, but to me with
-> aneg off, we shouldn't be able to do EEE.
+Hi,
 
-I will find some time to read 802.3 C78.
+I will follow with v2 based on Sashiko's comments.
 
-I suppose tx-lpi on|off could be interpreted has how EEE should be
-configured if autoneg is off, same as how pause [rx on|off] [tx
-on|off] is used when autoneg is off?
-
-	Andrew
+pw-bot: changes-requested
