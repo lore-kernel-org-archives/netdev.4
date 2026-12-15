@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338566;
-	b=dUOJbS2TquuO6dro5075sbjPB3K44phcSDNnbh3YQLr8swZyO/Sg7lVmv0yNGEPbGpuR
-	 mLu45OrhWqpvw9wbVtxGS4Bv4cFPP/lK1V1zv1TWrWLtN5DFxBDLYX151d2DoJMAh/jMm
-	 aguV8Vcxw57XCRDLWwAOZtdhoDw8JOtbh+4KKxKwghd0ZXJW5G/qMStK4ToWTTZXIUcf6
-	 GnSieNlWaEFmC/CnlrtpbYGGBPGyONLN+4iXR3EsgurwP7sCWS22U6KWq5u+NRM15CZaC
-	 PIKdiIh5Ek8leEvhwSDBNBofWrRD5NeWGHyBZn00HA+n70VprS1dj46Zg82e+GlyQGQ==
+	t=1797339248;
+	b=LI1f2PaQKrjbrFd/eeeWBtgDrq78892PrFl3dixzWh+WXxkUzW/ZiTnq3Yg42sZ5KmFa
+	 J9r9OV/xRIlAiqCroTJZI9xbAyvXcWiVgWtEhxV2WM4R7S7wI4C565z9P02BOW/B/fIuy
+	 IR7b5q6qKfY2ni+FS1xn1KvZfOZXGYRLnJVbf+3bOuMhXIYKiBYGCVXH0X9If/VZWEUTf
+	 XjHNPkJQTnZxJzzXl3UkzGdJHzE1mMsOti/KZgVPV+w4TQpjzPyQOb8ci3pD2yFNaDKMo
+	 gcTbat9QZ6Roib4NHSCjWIg4IYIadGk5HC5VLtqGNK1PB/+9SWoUY0hzfsAiiCgOJ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338566;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=19C3nAupwN/jjM97HnIy2UpavzyB7Z6qbM9aDe2PDR8=;
-	b=Y/TAKAIIp+YGyTJoj1Fmm2hyv335lvxfw0p8jvV08WcAMlEEExQPXFCskFsn+H0Io2bM
-	 bSSo+7HimwIw7Uo7t2TBi2YOTXusziJXxILM8jqQoFMBdE7+2bWT/QaNR7eAhwBDgB+14
-	 FplxfNKPpzgfTlslf2vQss0ZrjYLFMD9ayeuiIbpAmG3LvP5+fYSFc63o1TcAdGtH1MQI
-	 QVADrR9jcbIe43oB8YWI3eqFRuYnxtHZxLX9GGJbwsmVF5jxVAwFRrr4JLQiKQhi3EQgp
-	 Nz35zVuyLiI2SmlA6Wd+MDwEeXGoUYna5gG/4XUqSancG1zKjzx7uwuceKOlUpfh1XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339248;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=zIXYHFQtcoVg7GlzZQPSDxFK+K+JcOgtdyuCq6St9g0=;
+	b=rGGIda0ETlewydbZKc1uu3zRzwEYpimk0Wgddk2aVhTXRDsjnqr/oVY+j1B1EK57oX7E
+	 1EsRL3my7yT+/DfEab2530vZLi3ELyXXyzOxiR/tvSV+EtZWbbExeisFKljFa4thWMGte
+	 2IK7OsacoL2RJ8obuzdTWtSLbtD46szh200LgBFAkBwalUONlBGVcSKRIVnGl0W99s2ip
+	 l2h6S/JF+L8QTtX4bb1ef6fro2oS6geXpADEiH5XOAQBoZkwJPqPEuNNDRxhR9im1QE7+
+	 suYoiqeoYX/uroAV+lFo6RiAFQJJFfBk/tIEQlH8QKHIihwys6kdQWvvyuoLCEnLeWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmajcPSf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i0sAT4OT;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7365E606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E820606A31D;
+	Tue, 15 Dec 2026 12:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E820606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmajcPSf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A5A1F00936;
-	Tue, 15 Dec 2026 12:42:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338566;
-	bh=19C3nAupwN/jjM97HnIy2UpavzyB7Z6qbM9aDe2PDR8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BmajcPSfrGi9OarNF8Y0bJ5mByRl5FZURmHqe520P7YkK06NxQmO2L7n7kHyB8kT7
-	 /CfsaPhl6XF4GhBD1NJE8yAZwg/Imtp4SdK/56LzYMSrkUihvQZ61yZ/IfGmDGbEVC
-	 uRH5NvhLmtGO0hD+vqimzUJvuDogVEsqQ5fNUeXE1bhXQXMh+olkgonWSJaB51TGOU
-	 wvw9CiG3D7Ljx8S1kyfwcyH2wS4kLXISPCODNkst4VuucpoWAN76miHkRr6Mphyy+X
-	 1jq9Qq9NSSf+7Xy/j6JKMQp0OfHD1x8/mC+Jytr7LLds7iQefIpojoO6Mdd8etHwlz
-	 NXZge5dL2UCCQ==
-Subject: Re: [PATCH net] udp: clear stale IP options in __udp4_lib_err_encap()
-From: netdev-bot+sashiko@kernel.org
-To: malhyuk97@gmail.com
-Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- davem@davemloft.net, dsahern@kernel.org, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org
-Date: Tue, 15 Dec 2026 12:42:45 +0000
-Message-ID: <179733856535.3136.8045044796518801360@kernel.org>
-In-Reply-To: <20261211115456.3306831-1-malhyuk97@gmail.com>
-References: <20261211115456.3306831-1-malhyuk97@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i0sAT4OT
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id A0BB04E419C9;
+	Tue, 15 Dec 2026 12:54:05 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6D0E660080;
+	Tue, 15 Dec 2026 12:54:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7FA3C103C10AE;
+	Tue, 15 Dec 2026 13:53:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797339244; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=zIXYHFQtcoVg7GlzZQPSDxFK+K+JcOgtdyuCq6St9g0=;
+	b=i0sAT4OTlyvcLdOq6LgsjgtUKFQy7LOHePxP9OQCOZE9ZFbohlAYaiRS/jtT0Ak/mJQ3GJ
+	EN0GMdm8mUHU/3MWTPCfpRi7iklQqzvVT0t4BWTakuKkrYokpkPKmE9xK7PCEbtZ9bm5VD
+	rwMZaBfVfVy4egjuhPcENKRdoL+Pxu8STjnrFSizpjKZDIcn/L8H+b+9qmqBlqgnS2ZuSK
+	5waL6DhzfR4hkX8i+xaqB2SD6/7HyHvCJOM3AWcr1ieK+hSK6wAtgBWgORCpbdv22gnRfG
+	29W8R7h+HpIKOV4aepwgCNjxVl/3EgO5dtB2F9P0+7O7gSVhr2JCZ18wE0365Q==
+Message-ID: <a288a416-0b2b-4b7f-b4d0-f081306169b9@bootlin.com>
+Date: Tue, 15 Dec 2026 13:53:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,157 +62,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
+ sees the link when probed
+To: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Bobby Eshleman <bobbyeshleman@meta.com>, Stanislav Fomichev
+ <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>, matttbe@kernel.org,
+ Nicolai Buchwitz <nb@tipi-net.de>
+Cc: thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi folks,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+On 11/28/26 11:17, Maxime Chevallier (Netdev Foundation) wrote:
+> When probing for the kselftest remote in the Pause test, we try to
+> detect if it is directly connected to the DUT, or if it's reached
+> through switches.
+> 
+> For that, we trigger a renegotiation on the DUT, and check if the link
+> flaps on the remote end. The current implementation may hit a race
+> condition if the link flap happens so fast that we don't see it when
+> checking on the remote.
+> 
+> Let's rework the logic by measuring the number of link state changes on
+> the remote, then triggering the renegotiation, then re-checking on the
+> remote if the link change counter has changed, or changes within the
+> timeout window.
+> 
+> While at it, do a small refactor to store the "get the link change
+> counter" command into at dedicated variable that we re-use afterwards.
+> 
+> This has been found while running the stmmac kernel selftest suite
+> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
+> renegotiation happened too fast to reliably see it on the intel card
+> side.
+> 
+> Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
+> Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This patch seems to have gone under the radar, understandably.
 
-- [Medium] udp: __udp4_lib_err_encap() leaves network_header shifted
-  across gue_err()
-- [Low] The commit message describes the triggering path loosely and
-  leaves out part of what the patch fixes.
+The EEE kselftest series [1] relies on this patch's changes,
+as it uses the same peer detection logic.
 
---
+Should I resend it ?
 
-udp: clear stale IP options in __udp4_lib_err_encap()
+Maxime
 
-The patch saves IPCB(skb)->opt and zeroes it in __udp4_lib_err_encap()
-while the network header points at the quoted IPv4 header in the ICMP
-payload. It restores the options when the header is moved back. This
-keeps the outer packet's option offsets from being applied to the quoted
-header when a tunnel err handler queues a clone on a socket error queue.
+[1]: https://lore.kernel.org/r/20261210155631.149671-1-maxime.chevallier@bootlin.com
 
-> GUE hands the skb to the inner protocol's err_handler. For
-> IPPROTO_ICMP that is ping_err(), which queues a clone with
-> ip_icmp_error(). On recvmsg(MSG_ERRQUEUE) with IP_RETOPTS,
-> __ip_options_echo() applies the outer srr/rr/ts offsets to the quoted
-> header and takes an option length from there. That byte comes from
-> the original sender, so up to 255 bytes get copied into the 40-byte
-> optbuf on the stack in ip_cmsg_recv_offset().
-
-[Severity: Low]
-
-Is this description of the call chain accurate?
-
-The err_handler for IPPROTO_ICMP is icmp_err(), from icmp_protocol in
-net/ipv4/af_inet.c, not ping_err(). icmp_err() only calls ping_err()
-after it checks a byte from the quoted data:
-
-net/ipv4/icmp.c:icmp_err() {
-    ...
-	if (icmph->type != ICMP_ECHOREPLY) {
-		ping_err(skb, offset, info);
-		return 0;
-	}
-    ...
-}
-
-On this path icmph is skb->data + (iph->ihl << 2), which is the quoted
-UDP header. So the type byte is the first byte of the UDP source port.
-ping_err() then runs ping_supported() and ping_lookup() on the same
-quoted UDP bytes.
-
-Could the message describe this as
-gue_err()->icmp_err()->ping_err()->ip_icmp_error()?
-
-The message also covers only IP_RETOPTS. The stale options have a second
-consumer, ip_cmsg_recv_opts(), which is used for IP_RECVOPTS:
-
-net/ipv4/ip_sockglue.c:ip_cmsg_recv_opts() {
-	if (IPCB(skb)->opt.optlen == 0)
-		return;
-
-	put_cmsg(msg, SOL_IP, IP_RECVOPTS, IPCB(skb)->opt.optlen,
-		 ip_hdr(skb) + 1);
-}
-
-In the queued error clone, ip_hdr() is the quoted header. This copies up
-to 40 bytes starting just past the quoted header, using the outer
-packet's optlen. Nothing guarantees those bytes are inside the pulled
-region or the received packet.
-
-The memset of IPCB(skb)->opt in this patch zeroes optlen, so this read is
-closed as well. Could the commit message mention the IP_RECVOPTS case
-too, so stable backporters can see everything the patch fixes?
-
-The code change itself looks correct for both consumers.
-
-[ ... ]
-
-> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-> --- a/net/ipv4/udp.c
-> +++ b/net/ipv4/udp.c
-> @@ -892,6 +893,13 @@ static struct sock *__udp4_lib_err_encap
->  	/* Network header needs to point to the outer IPv4 header inside ICMP */
->  	skb_reset_network_header(skb);
+> ---
+>  tools/testing/selftests/drivers/net/hw/pause.py | 15 +++++++++++----
+>  1 file changed, 11 insertions(+), 4 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
+> index ca4a55e59c30..5d7518f33e83 100755
+> --- a/tools/testing/selftests/drivers/net/hw/pause.py
+> +++ b/tools/testing/selftests/drivers/net/hw/pause.py
+> @@ -8,6 +8,7 @@ Driver-related behavior tests for Pause-based Flow Control.
+>  import errno
+>  import json
+>  import os
+> +import time
 >  
-> +	/* IPCB(skb)->opt describes the options of the ICMP packet, not the
-> +	 * quoted header we now point to. Hide them from the tunnel handlers,
-> +	 * which may queue a clone of this skb on a socket error queue.
-> +	 */
-> +	memcpy(&opt, &IPCB(skb)->opt, sizeof(opt));
-> +	memset(&IPCB(skb)->opt, 0, sizeof(opt));
+>  from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
+>  from lib.py import NetDrvEpEnv
+> @@ -99,8 +100,8 @@ def controllable_lp(cfg):
+>      if controllable is not None:
+>          return controllable
+>  
+> -    before = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
+> -                     host=cfg.remote).stdout)
+> +    carrier_changes_cmd = f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes"
+> +    before = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
+>  
+>      ret, _ = ethtool_ret(f"-r {cfg.ifname}", is_get=False)
+>      if ret != 0:
+> @@ -108,8 +109,14 @@ def controllable_lp(cfg):
+>  
+>      wait_for_aneg(cfg, link_drop=True)
+>  
+> -    cfg.lp_controllable = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
+> -                                  host=cfg.remote).stdout) > before
+> +    link_changed = False
+> +    end = time.monotonic() + 5
+> +    while not link_changed and time.monotonic() < end:
+> +        time.sleep(0.1)
+> +        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
+> +        link_changed = after > before
 > +
->  	/* Transport header needs to point to the UDP header */
->  	skb_set_transport_header(skb, iph->ihl << 2);
+> +    cfg.lp_controllable = link_changed
+>      return cfg.lp_controllable
 >  
+>  def require_controllable_lp(cfg):
 
-[Severity: Medium]
-Clearing IPCB(skb)->opt closes the option consumers, but does it leave
-the underlying mismatch in place for everything else that reads
-ip_hdr(skb)?
-
-The network header stays on the quoted IPv4 header for the whole
-function, including the call to __udp4_lib_err_encap_no_sk(). That is
-where gue_err() runs. gue_err() moves the transport header back to the
-ICMP header and then calls inet_protos[]->err_handler through
-gue_err_proto_handler(), but the network header still points at the
-quoted header.
-
-Those err handlers are normally reached from icmp_socket_deliver(),
-where ip_hdr(skb) is the outer header of the received ICMP packet,
-and several of them depend on that:
-
-net/ipv4/route.c:__ip_do_redirect() {
-    ...
-	__be32 old_gw = ip_hdr(skb)->saddr;
-    ...
-}
-
-When this is reached through ipip_err(), icmp_err()->ping_err() or
-tcp_v4_err() from gue_err(), old_gw is the source address of the
-quoted packet rather than the router that sent the redirect, so the
-rt->rt_gw4 != old_gw check rejects valid redirects.
-
-The same applies elsewhere. tcp_v4_err() compares ip_hdr(skb)->ttl
-against min_ttl using the quoted packet's TTL.
-ip6_err_gen_icmpv6_unreach(), called from ipip6_err() and ipgre_err(),
-builds the v4-mapped source address from the quoted sender. For the
-clones queued by ip_icmp_error(), ip_recv_error() reports the quoted
-source as the offender, and ip_cmsg_recv() takes IP_TTL, IP_TOS and
-IP_PKTINFO from the quoted header instead of the ICMP packet.
-
-Zeroing the options also drops the real options of the ICMP packet,
-which would be perfectly valid for these handlers if ip_hdr(skb)
-pointed at the outer header.
-
-As far as I can tell, only the encap_err_lookup() callbacks need the
-network header on the quoted header, and gue_err() does not read
-ip_hdr(skb) itself. Would it work to call skb_set_network_header(skb,
-network_offset) before __udp4_lib_err_encap_no_sk() instead? That
-keeps ip_hdr(skb) and IPCB(skb)->opt consistent for the protocol err
-handlers, and the save, clear and restore of the options would then
-only be needed around the lookup callbacks, if at all.
-
-Or is there a handler reached from gue_err() that relies on the moved
-network header?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211115456.3306831-1-malhyuk97%40gmail.com
