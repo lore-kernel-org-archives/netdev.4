@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308170;
-	b=hpJ6QQkucgy9ete83AY3gJjnfJ+VG/ojwlViFVnm7aRwMzt/cO+xhBhriJ3Y8L+inTOj
-	 lsrfVGzwXCXTiWypOhXuQGEW8toxD/EZCuJbUcOjWueUWNFa/abTQvB5X6RNiYUgs9gPa
-	 +sVslFeZDU10KOlMrK7OS3x3GQA3cC0NoOPeoaZNsuUvz6/Zo1oefQAWDJt8KXjkNyhV+
-	 b4ta3qIWryBdyUoZiXb82nTPyKwuvQcWMEOYcaBmRiVn1Oy6Cbdmj0kD4jGIx8A8DhejH
-	 PZ5sXxIhN7yp8gq+xUYD825NIxzQg/Gh41/7IfLA3jdl9N9w66vRZ10CWux1W0lvRYw==
+	t=1797308298;
+	b=Da5MnU9c2qQWiVOsKIivuNAhnP8wh4mtE3mfiEVokI1oEXjbCOR18ONLMIlVphZYvT15
+	 MtXKPU2sSbv3WdiU8heLo9C5jGahBsYcnqcwRsulmCZJzjtQQGVoq595wyn/zZpEc3iBX
+	 tNJpwaTNh/JBSWdt+McSi6hzoU3sqTh8sCLh0gnsYwN5o4Ta0/sGP7TYuiG+X+cAIY1SZ
+	 WLXB8QJuG5lWYabhN1wYani+5wULZFEJQAlB8KqsmqFjDkZRhuWl6sHN5aKRwlkT0OSus
+	 QNbE+5pgKlmkf1Pq4QaVg6k5Pavr7BXB4LE2J3J8fyR1CS+6aPYxVVOiQgcPM5kGEiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
-	bh=cdQgLkvE34wViO1IYEMaU7ijw2tXebn3I9qKg6i2LTU=;
-	b=y0u9ar4CdEVqVZ0es7/X/J8rryy2FrsDwdvYdO9yYwngcXL+Mtm3AMXV9GeVRCdU/yGR
-	 S49XrmsvIvaGYdYXeraZkL3NSloXklJzHqCihnAw1ljIbeB3dP81OctRFYD3z6x9Xz+ii
-	 6Y+wv3b9vAb7VaOKKnX+/knqTrcixdGidQ9q+Xrijg+4cWD/2u5XzFimV6jXEVeqjThdA
-	 10QTCFydIuEJMm1pFTCHi9RqI17/Cv06IDcMX5AOrpV+PugXWmXUTD8WUfLkE2MfkOnwy
-	 ee17zlfV4Ltlow9dbSXXfpDrFrPsC0k97BszDYSoa324smPhliDEx+HxWSYbls8TFVQ==
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+	b=syiM96sptwSAliT/vAeSwSFsi6umrMdilcuO1tRcXGLCh/YlmR9RDHICwILDkAvkf/2X
+	 V202aVO45AKVFCJPH809cSnIH6du8h3DLTAoeLfNuFW/OkaeH96PIlrJsRAcupwdUZo4f
+	 Px9BAbzTFhQ+CdxR6pXPnukddUMwZ2uKzx/hr37IYZ+i6m3Lq+NeBGoq8EyAu5VU8kvKg
+	 MDQysLPUKkVJFw91ORwxfxKGwQQdHOhA5dwdN10fWxmxs2/PhrLjBavFoH0JeTVKskRZI
+	 MFQ10AysTwbw6OpSlVBTDZJHUkUU0RUavAtqfTASQ4kr4l+L0HfUH4W0kST7Y+WqVng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kCc5xWf1;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oK/JPQHL";
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07017606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 04:16:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07017606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA02F606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 04:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA02F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kCc5xWf1
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-56022179fdcso4863111cf.2
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 20:16:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oK/JPQHL
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92109408212so5560306d6.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 20:18:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797308169; x=1797912969; darn=vger.kernel.org;
-        h=content-type:to:from:subject:message-id:references:mime-version
+        d=google.com; s=20260707; t=1797308297; x=1797913097; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cdQgLkvE34wViO1IYEMaU7ijw2tXebn3I9qKg6i2LTU=;
-        b=kCc5xWf1pX+ng2KmOohbFU/VTSt393+mRrp5PlNcRYrSEw2jkyEbI/g8wv4YpB2eoG
-         TFn14EHa8wXXNPJNPCmjJoFT1HqJSOVWI1SXkoFoatvFOn0xgiLEsCHDRXRnZmxptRAI
-         fA6SflJ2kZmLLfCDf0Siz2oveBJxYljxtmqoh8Ov/ypGXhlrl6mheesnXqPY9neqHn/U
-         Jda0xuO8lvZuGh/vLetcFISmW7GUekuTkat/WYPyArnyMRN+6FLrW7XcyycT5eVqPNVJ
-         YfBLCV/proCOq7Lc+9cEia+1DcJ0MtGsIt4g9l8+TSPS+A07+E1UcC5MRnKmhTEl+ihF
-         JnYQ==
+        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+        b=oK/JPQHLNB3hC5oyYv7mfskuDzp5Hk1A9PPxkca9LFHVdDuACIuGw22pTbqOnjBz6b
+         Jiw/dMCHZQATZDA2/8tjpbjiZHLThcQv7jgAKMk6W7+e9FsbSpVtVd40RBDbFpIm8fhd
+         4Cz8YAtpds57fz1MYj+0WiTTdj5gzDrEzjNLzoNUTgyzGZ3BwjpT4YjclFj6abD0BXGU
+         7TEpgtarpfOTdgbXgxryQlYb4gtMGzk1lcqXYT2M0hwm7sRfHn5+57DBp1TzmtnBeyiE
+         9WGrDdX7YdIhu2WDOhtPOBUo0W60Kr8gIyTBEAM91FPvTJul/bahISMbwcc99VfaZxIg
+         k0DQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797308169; x=1797912969;
-        h=content-type:to:from:subject:message-id:references:mime-version
+        d=1e100.net; s=20260707; t=1797308297; x=1797913097;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cdQgLkvE34wViO1IYEMaU7ijw2tXebn3I9qKg6i2LTU=;
-        b=GEgMbd3Xy+mVNwrbC86zyYEylHDI/Q/6Q3J3pfTRy1nxTerb9QhA57sFMFjrXc6zG+
-         D5NcjkcyDVdRa76MrsyrlvU2poGv05ZJGpJkRIU+WVTIWh5zZeRqKjxHQn2reDpMyn6A
-         sIRUH13RuiF6JmWS0CAJm97anNpO7RlYkwVlbMS+meskwYT86GPtI46T/0uyPDCL76R5
-         +FT8WlpcQQrfHlrb6Ep5I3kZVXiWaIPr5vN1NfO0k6EWQEF4sPDuGTrayCI+//7SePnK
-         0xO54lzu+wosr41rc9kXhLPUXo00ykZxg/6XP4SzmtsWQSIHPrkt7yg2Z+O0O7K2476T
-         uA0w==
-X-Forwarded-Encrypted: i=1; AL+hErFvYmyl08IEmmO2jctOb8EX1n+QSE2WGlxT1S6FkmsHW1tqwgL/qFzob/KF0bzeRDEuT/hLlvs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95B59pS14BuTsRz3cE1dfxmlWUSCy1SB6lPpZBxCO133REy9YX
-	fBJ+SPUnfwHHNE1NYSrunJ+k3A3qET1lAE33IBaj8N++0g1U4Hpvirps9Pny4Yha+4pjz1GX1fV
-	k5u0XyzyhIQ==
-X-Received: from qvbkk24.prod.google.com ([2002:a05:6214:5098:b0:923:e3c9:120f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5a50:0:b0:55d:bd82:16b3
- with SMTP id d75a77b69052e-5602ff8f48fmr19424981cf.77.1797308168632; Mon, 14
- Dec 2026 20:16:08 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:16:08 -0500
-In-Reply-To: <CAMnMt5byqUY0zuyY1kursmMKgqxk5U8WSDb-wVLHbXORuJEK1w@mail.gmail.com>
+        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+        b=kc3S0gaChqJLgQbTLoUNM2HykInnShAbx6Yvfnpdr3ggaTg4eD01JzLn4wQN3f2l0s
+         5+TRVOPx91C8r2xWsH7DtGw/h9kCsRv32tjiCEfZrd7b3PKPKbUB1m5s/TwdFxixtDg+
+         dSwU8/QZ4HGamS4i2Dz/TpHVuvc4FHBMbNz/RP2TSdzxITx9fpwbXo8FhlirfoGvJlWu
+         nXbL++aMNX1uytqmBhw6YTT/KWQjkPh2VOt+dODtAL3CdVNY0bRWybE75uWYSfq9wZDV
+         U4eWGBIdynTKVdFGu7rUTGvBcSgJM4Ij1wUrzyCD9vql+IIbHrVlE+ZiofDYyk52V6LJ
+         sHBw==
+X-Forwarded-Encrypted: i=1; AL+hErHHAA25JmNQCbIOfrNoUTlsmyyAZYkf2AEylFQYkS7kzOOQGMquo7b2phsetKD/wlj2mMg2/0g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUhN/nZU3jlrUxIadrxyFOJ1UkeVgqd1SGvJ+SU3hL7CF1a3D8
+	/yyxdKaTjYKtD3+qpnIwFc9rRtCtY6euZ5agtFuXyrI/bDrWuVK0ih2m66ObMVKoGWx5Rb9+iez
+	shNUGMjjqeQ==
+X-Received: from qvh11.prod.google.com ([2002:a05:6214:d0b:b0:923:c140:a440])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:328a:b0:921:6595:a2c6
+ with SMTP id 6a1803df08f44-92423bdb55cmr16073806d6.21.1797308296597; Mon, 14
+ Dec 2026 20:18:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:18:15 -0500
+In-Reply-To: <cover.1796594604.git.chris@chrisdown.name>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,88 +78,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <CAMnMt5byqUY0zuyY1kursmMKgqxk5U8WSDb-wVLHbXORuJEK1w@mail.gmail.com>
-Message-ID: <willemb.26689da6b97f@google.com>
-Subject: Re: [PATCH 0/6] netxen_nic: performance optimizations for NX3031 (HP NC375T)
+References: <cover.1796594604.git.chris@chrisdown.name>
+Message-ID: <willemb.3797069e8d1fa@google.com>
+Subject: Re: [PATCH v2 0/2] netconsole: give the console of each target a
+ unique name
 From: Willem de Bruijn <willemb@google.com>
-To: Herman Semenoff <germanaizek0@gmail.com>, Manish Chopra <manishc@marvell.com>, 
-	Rahul Verma <rahulv@marvell.com>, 
-	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+To: Chris Down <chris@chrisdown.name>, Breno Leitao <leitao@debian.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Gustavo Luiz Duarte <gustavold@gmail.com>, linux-kselftest@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com, 
+	john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, sashiko-bot@kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-Herman Semenoff wrote:
-> From 04c355f15da0f18f5a6a05f66df24aaf9b027cb3 Mon Sep 17 00:00:00 2001
-> From: Herman Semenoff <GermanAizek@yandex.ru>
-> Date: Tue, 8 Dec 2026 20:24:15 +0300
-> Subject: [PATCH 0/6] netxen_nic: performance optimizations for NX3031
-> (HP NC375T)
+Chris Down wrote:
+> 0d97bae9abbe ("netconsole: register one console per target") calls the
+> console of a target netcons_<target name>, but only 15 characters of
+> that fit and a target made through configfs always has index 0, so
+> targets whose names start with the same seven characters all register
+> a console with the same name and index. At the moment that only means
+> that /proc/consoles can't tell them apart, but with the per-console
+> loglevel series [0] applied on top, the second such target fails to get
+> its directory in /sys/class/console, and the replay trigger planned for
+> netconsole [1] would go by the same names.
 > 
-> This independent series optimizes TX/RX datapath CPU overhead, lock
-> contention, and NUMA/cache locality on QLogic/NetXen NX3031 adapters
-> (tested on a quad-port PCIe HP NC375T, PCI IDs 81:00.0-81:00.3,
-> firmware 4.0.596).
+> Patch 1 gives a new target the lowest index which no other target with
+> the same console name has. Two such targets then become, say,
+> netcons_target_0 and netcons_target_1, and a target with a short name
+> like foo is still netcons_foo0.
 > 
-> Patch breakdown:
-> 1. Use RX-only NAPI poll for secondary MSI-X rings (sds_rings[1..]),
->    eliminating cross-CPU tx_clean_lock contention on TX completions.
-> 2. Allocate ring structs and buffer tracking arrays on the PCI device's
->    local NUMA node (dev_to_node, kzalloc_node, kcalloc_node,
->    vzalloc_node).
-> 3. Inline P3 MMIO doorbell and status consumer/mask accesses
->    (NXRDIO/NXWRIO) instead of indirect function pointer calls.
-> 4. Coalesce rds_ring->lock acquisition with buffer posting, skip idle
->    RDS rings via list_empty_careful(), and skip tx_clean_lock when
->    no TX completions exist.
-> 5. Fuse TX DMA mapping and hardware descriptor population into a single
->    pass, and stop zeroing frag->dma on every TX completion by gating
->    netxen_release_tx_buffers() on cmd_buf->skb.
-> 6. Batch RX free-list removal via INIT_LIST_HEAD()/list_cut_before()
->    under rds_ring->lock instead of per-buffer list_del().
+> Patch 2 adds a selftest which creates two such targets and checks that
+> /proc/consoles lists a different console for each, since no test looks
+> at the console names so far.
 > 
-> Live testbed (eth2 192.168.5.244, 1000Mb/s Full -> OpenWrt 24.10.5
-> MIR3G MT7621 at 192.168.5.1):
+> Breno, 0d97bae9abbe says that names can collide, so you may well have
+> your own plans for this already. Patch 1 keeps the names you chose and
+> only uses the index to tell them apart, but please do tell me if you'd
+> rather go about it another way.
 > 
->   Test (eth2 -> 192.168.5.1)    Stock      P1-P4      P1-P6 (Final)
->   ------------------------------ ---------- ---------- -------------
->   iperf3 TX 4 streams -P 4 (10s) 904 Mbps   914 Mbps   934 Mbps
->   TX4 TCP retransmits (10s)      391        442        2
->   iperf3 RX 4 streams -R -P 4    696 Mbps*  655 Mbps   673 Mbps
->   ping -c 40 -i 0.1 mdev jitter  0.041 ms   0.050 ms   0.037 ms
+> This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
 > 
-> * Step-by-step A/B measurements also showed strong single-stream and
->   latency gains on individual stages (Patch 5: ping avg 0.553 -> 0.396
->   ms, TX1 628 -> 722 Mbps, RX1 389 -> 615 Mbps; Patch 6: TX1 725 -> 749
->   Mbps, RX1 423 -> 604 Mbps, RX4 664 -> 667 Mbps). Candidates that
->   regressed in live testing were discarded before final formatting.
+> v2:
 > 
-> Herman Semenoff (6):
->   netxen_nic: use RX-only NAPI poll for secondary MSI-X rings
->   netxen_nic: allocate ring structures and buffer arrays on device NUMA
->     node
->   netxen_nic: inline P3 MMIO doorbell and status register accesses
->   netxen_nic: coalesce RDS ring locking and skip idle ring cleanups
->   netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
->   netxen_nic: batch RX free-list removal under rds_ring lock
+> - Find the index in a single pass over the targets, and fail mkdir with
+>   -ENOSPC once a console name has no index left (Sashiko)
+> - Use Link: tags for the references in patch 1 (Andy)
 > 
->  .../net/ethernet/qlogic/netxen/netxen_nic.h   |  19 +-
->  .../ethernet/qlogic/netxen/netxen_nic_init.c  | 174 ++++++++----------
->  .../ethernet/qlogic/netxen/netxen_nic_main.c  | 140 +++++++-------
->  3 files changed, 163 insertions(+), 170 deletions(-)
+> v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
 > 
+> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+> 
+> Chris Down (2):
+>   netconsole: give the console of each target a unique name
+>   selftests: netconsole: check that targets get distinct console names
+> 
+>  drivers/net/netconsole.c                      | 65 ++++++++++++++++-
+>  .../selftests/drivers/net/netconsole/Makefile |  1 +
+>  .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
+>  3 files changed, 134 insertions(+), 2 deletions(-)
+>  create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> 
+> 
+> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 > -- 
-> 2.55.0
+> 2.56.1
+> 
 
-Please repost this 6-patch series with an explicit [PATCH net-next]
-subject prefix so NIPA presubmit checks run, and clarify whether this
-supersedes your earlier netxen_nic series (PW #1235074).
-
-Also, the patches did not show up in a single thread (see e.g.,
-lore.kernel.org)
+Please address the shellcheck failure in patch 2/2 (SC2154 on ksft_pass
+in netcons_console_name.sh), Sashiko's Medium finding in patch 1/2, and
+Gustavo's design feedback on Lore in v3 (with an explicit net/net-next
+prefix).
 
 pw-bot: cr
-
-
