@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797365164;
-	b=00eylU5iZMvszz5C+Drn61WIHBTwd4zdObrBNCCjHKFuJg3o1cWKp7hTMndrHUHgsyNr
-	 mvDCcd9d3DCUxfKcWv5yCHt8g9TzEDaVbbKzNt+teV4a8+2VhHNHpqSr5H1k4K7zRtWz3
-	 6U8zHKFbo2r3O0lool3p82ubJPOJbnBzoFEbF4keeCDIReJBJ99r9bd1wnP/fzOtTo0Mw
-	 leMQg3SG6CQf/WV9Z9FLGcnGB/xahQcr+Q/MFYeiLiZynYAe4CrWrVhw4abCGrR2DBwwi
-	 ork3R9HNqczM6Fy2pUjrkvWV3oO0XmvcXNUFRAGNytes7nIWXmOPJs+MgtPUjEWy+4w==
+	b=Wr5a1OK40toCXJ1wdeAV6+z93s0peae9y2jjF7khqugtBTc71CGVTLCCrOs0SMe7E0hq
+	 vXku7MXfiXrxzyRw1rteM4U7jt0n5B7u2oysl7yMk4DLNYp5Fuhv2TuefEOeRj1utnrr7
+	 sgd+24vCoiZRmtDXwJJA0jSjja1Z25CRXNUdyNlLE+JtvpPZiwsVcNAYr2bC/7L3MWAcT
+	 1avJiz7uH6eLg6i3H53bgEiwARqPLek3gsurv4Vnt2PPDcm+zeEEb0p9OJvG0dUGVY122
+	 qNtPvCZNONbOvjmdfYAeb6VPrHzluIc0BuvOiKneQMcPZjOxpxglQ7xqWw+RTBe2JNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797365164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jddhQdVgTDT2xo7vNgVR66z3pCIK3Tvd/NHHTy6KfxY=;
-	b=lfJ1SbnYzLfcWy/37fmurvYLsEdVNeli78goJx7mpMLIGQc0Ll4ZquFcjPk5tAs7w2zH
-	 H2ibU3oGyodpXc/+Srr41Jdsbo1g16RGpMd4P/rKniuNrNIzeldpcSrLOBpsfCkbEdhaz
-	 MxccbDLCtLDRHYwY9kW2tL9mpMrmGmCsmAGWE55HLXnxTrI6S9BnRYz4rEk6/vSYVh64A
-	 tShUFk/m58XNtHcHo+v9vEWe0IH1Boc8IGIpLA1S1Yo31JiwNJg/NEfgA8qQlERf5APkR
-	 D/KjKQEgCo0Q7gTcVvUG6fWeDviOP8r7JxtatfXSuszlbyoE0u+ZpgKT4V6LrJRromw==
+	bh=MsSJjAyPG3g/BRvBsDU0ienleuecM3z00kO46RJX/fQ=;
+	b=CPqHbK02I55CWPj6DH/xqUtyi5w2WlWbk4WkUtp44SfWTz2ebWOLf9IeitOmSq8P/pkJ
+	 8pYdAOEJSgwIqlf+lwLdprZu9UXC+MNfBbMi3yifnkB3dxwv1lCqNbgfu1YvH7kqAH4w+
+	 hRun/vXTyPemo/1o7FGY3qwVAwvPGjjrw57RMyv26kVOUTQg6Tfwb3lsr1zhC/62qYTvL
+	 kW+bQ2GnmrPMBuN/UMmBGSkwYqb64W5nYLRpkY4YM4H6c8CqJfdnT0OP7kOShLXTXAH4v
+	 L+2fMIrYEqfPP6luhtqunet4TBHAc+cQsbAuqoN1CnRqY4xRTuUCAnfsTaIlTa7nOZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQMsf60l;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKFrLsZV;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7AB606A326
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC7AB606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC5C606A338
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC5C606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQMsf60l
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2210621eec.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:06:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKFrLsZV
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2210647eec.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:06:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365163; x=1797969963; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365164; x=1797969964; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jddhQdVgTDT2xo7vNgVR66z3pCIK3Tvd/NHHTy6KfxY=;
-        b=KQMsf60lb9aJ0epatpvAuwENrSYH0fNZfRdzxm1GgX9XkN6LkpposGVfJKZ0nGvtd7
-         /Gmv8OEq6oivYWt98tXkOimrXxaPnRbfEzoB7ZmVsZ6wlT9iBH9ClDOnx3ZO97oEWE0t
-         +kqCCEmiCfVUuvPRvhosihl3gmNfkVi+4GQdTZ5QSKw7ICeYXHNunOWDvhjt4RLSjqOg
-         rRV/f5pmEfUI0bmWdHwRbZCxMlT/JUewS/rHpPqfr56718HcqG9Vz24ieYfet3YWjaIR
-         +dbq8sEuZndlFbqHXP2CNkP6noWoizhQdHTJPSFTe+VvAeTTaXI03En2lOxbkg20Lalk
-         IPdw==
+        bh=MsSJjAyPG3g/BRvBsDU0ienleuecM3z00kO46RJX/fQ=;
+        b=JKFrLsZV89rV1sSgAWTiFC/rKG3TwgwY9lkbW7PIfKPDJZMfh7O037mEkgH7oEpK9G
+         ZwgmIZtopNETrccqc2QPOJYW3L8/A3npKvEEiXmFVfuQ654e8BGq2I5OU1tRYGo4ZtHd
+         1uhU60aVTBabOUn5udNSHs5uxWHLoM4XL6dEYKB+PLCReOWftNO+05qPbwvmLLkrN33S
+         4Q9LVbic24HnUI0nClvVQaIkZCYNizM1KoVBdEYn/GrpxXNWYddzRHy271zVH8VI3wOO
+         2jYo57oM4TyrAgDYxKJOlAcVBbzIrglR1SyAAvtw6BLiyCsL+JTV919rM5/i53YOFErJ
+         XlKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365163; x=1797969963;
+        d=1e100.net; s=20260707; t=1797365164; x=1797969964;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jddhQdVgTDT2xo7vNgVR66z3pCIK3Tvd/NHHTy6KfxY=;
-        b=PnBQ3Po5HHjJdyy2Vq5S0laUu3Or+DzEGxiMzPZ/wRgCNH48Xc6UByQGKvYw3tN80j
-         cksY8M48wKt3XWrOaazvxVJR5MZf+KisBDOSuCm7wXNr5J/Ivq+eiPK91Td2fdMuk1Kt
-         g6Jccxf8cUN72XFVMehCrJzNnjR/1uOyatiscLpOyFrKYO8BPAfW64eAxx90yy4aJMd5
-         TgVD1FPtqwwz6AB+hw22vDQlQ8ShBK48xKvK2ykbNfF/qiE6Yu0hchh0sgCFeA62WJnM
-         MzfceBHKhSjvFboVj6TjeK+P41/N7sSRGvR8ADC+aoZQgvT5g+bU9mJXOhw7ErubT06z
-         uNKw==
-X-Gm-Message-State: AB4q+uEaDH22GSJbvoyPWIRLk8uMh/ctMJVsEGlCt/2yBBU/qMFNX+34
-	3nOLhJVuv2Q5xas2PgpWs5hiGjj6rFXtdOliZoEaIISprpAO25en/xQZhGh25g==
-X-Gm-Gg: AZFdTZfBQt6L/zqXgXuja8yQ+mlJ/ul+sARiH7mK8q64bkPIje8sXheUnWd9rq2MxeE
-	B9ERGjoHuBeJeyWGexJfc09ybBFUtqp4UrnppKRRlGUIp+bQakC5mokpfkcUdysVpybqGdKDiPT
-	82bCQGdCHkuU0dxyb7fFVtE1YcnDTqaWXbJWKVlAI/teVhLmmTPTXKaKDJOeH9Zw0Pz/ycof1oY
-	iWGI7knHLWWd8HH4Mk4Z6Wg4T5New0vZmJUy+NI1aN0Dm5lc6oxo9fzsMZyl6O+YH3Z0KRiUsMF
-	ok5FFlRQsFkudjl5mYWriDYPdCE8/qk9HO7hAxoUm0D//nmFEvmcXnLbv4GOIOGlKg6KoUMX2dv
-	JLR2y7sy3Nn6ZCqoDkrgMV9xxH5thT1KokyySc5LxAqVUkeU7CO5tjn1gmRGVjtLeEFBhQgFy2i
-	KZqLcAk7wB4ZTentW3SbqV4iQyxHOTjn8ynpTthC/RDYyMAHOwNKFoBX/ymcUMVeFcpufm1Uvia
-	k+en2kpzD8GUfrTgSEBs2NHB8WoCUqxC11HJJRC0HkQZJ4IJwgrNhnevfgqQVbgbkzR7zX6bNbo
-	H1BQQ/6p8222B2QjaBdZ8SmaVIHcfM6l5KmUbF8GR7wEl1suQNxQZtAVDDC5bwRhhxo9aozT5Uy
-	t0yjtcgmHQI4mCWLNinP91KcBRtYg8MjCE1DzEQQVcaGrmg==
-X-Received: by 2002:a05:7300:8cac:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-38a543cc6cemr500384eec.19.1797365162720;
-        Tue, 15 Dec 2026 12:06:02 -0800 (PST)
+        bh=MsSJjAyPG3g/BRvBsDU0ienleuecM3z00kO46RJX/fQ=;
+        b=RjRBbP1S9uSuE4b+QxZNJlfVSRfa4wG65Kht112PMFLWX8msEq3oWTFT8yQa9uor6G
+         DnJ58rPQ+Ttp8FzP+bGIhVG8c5uwoXnCIcRumA+FWnjs8bkFcgn9ALWwqZ66X6JpK1P/
+         rmX/qeeGUtECmk7+mWQf3wTNZS0P1xUVuEfuFfj5rCW2ruA0PLGONZxkUB8bjiy3E2wL
+         6aOHVDo4WXADFy3yDZUeWWzYdkHGraNwpsqGpCQ9rFJqGALTiKE0odvYKQ2jHA1vGTF/
+         OqO3afWZbMu9QB8S2XfoKiA8PQ6KYL7ZCu66DJQYYlMGYoKvIQ6kvGrjKJpfTuk2BwAX
+         EnHg==
+X-Gm-Message-State: AB4q+uF5j4uq1ynoNwomL+E9hdqXIopP8PfnkQ82wtb0k1Rb0UZbYNt/
+	7pwFuqZ3P3nzpp4isyMZJ107tvEc9YJzSSL+G3IBG11qQ1isxW+RKFBO7EjVMA==
+X-Gm-Gg: AZFdTZeYOXKYCcodBqpTpZ//nKOA3hC10l1aM95aH9u0qmzAQ+rtLbnx8SBEuhuw0Xg
+	sTvLOshkSCUW/V2HFNGOn813bQHsQ8m4hwnzyWRRX1NMVkwdFTX3pNPzqAnXOw/rhHZBy/eZ+MT
+	bZYzT0zbskd+7o1wSpOo0Suke9IeHTjgAfkwHEDVxvkxFavYojbt8EjcEzjimxAlBNpYCKNBP2O
+	eVEgi5lu6Swp30HlVHcd6jaX5zhYOzRa1D1KxxoSwhPksypgdvnfEgVR8dUMKlIOKOXy++fmsQt
+	ONSq1FInLgc3cUmJ3SQhdSs+EcHA0gr4d1Yf/b9CZOZXATBNhcR99QnUaTvq1naEpqG4W4KndL5
+	WdKUk1eLLfXjVut9nsTZri1tLvVhmkadnKEbK+2Xxl7okE3u7RHHmhVFniRPH7xaobNBcHaqKHO
+	IFWXNuOwKRliGlflBxTKe6J31/VxMfsvkhomXTsRI04szRSyC01Q8ekOwwgdf5ur/TusE8+DssH
+	hsOwpRa6uunA1AU/J9bF0IGTsA/xaffcRG2gkee90CKAHQXtg4H1XUrdI9C8NL1/2lsOfyxBLJT
+	hgzPjVN5wVpm6CKCHnmkhwslchHY/y/xoE9QxoeOqcezGI6d7IsCu9iWYg/BOSfS6ZtXo9lvJNM
+	P0uau7h6tsnTlUk3FvXYWztU7BMMpWcOCyThsUt95jIbjCg==
+X-Received: by 2002:a05:7300:3081:b0:389:f0ff:7dab with SMTP id 5a478bee46e88-38a53f2d806mr670427eec.1.1797365163407;
+        Tue, 15 Dec 2026 12:06:03 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:2222:bbe6:49b5:495e])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm1643921eec.19.2026.12.15.12.06.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:06:02 -0800 (PST)
+        Tue, 15 Dec 2026 12:06:03 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH iproute2 4/9] tc: actions: stop after a failed get or delete
-Date: Tue, 15 Dec 2026 12:05:53 -0800
-Message-ID: <20261215200559.1930298-5-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2 5/9] tc: police: say why rate with avrate is refused
+Date: Tue, 15 Dec 2026 12:05:54 -0800
+Message-ID: <20261215200559.1930298-6-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261215200559.1930298-1-dave.seddon.ca@gmail.com>
 References: <20261215200559.1930298-1-dave.seddon.ca@gmail.com>
@@ -100,52 +100,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A get or delete of an action that fails prints a second, wrong error:
+A police action with both rate and avrate is refused, but nothing says
+why:
 
-  # tc actions get action gact index 99
-  Error: TC action with specified index not found.
-  We have an error talking to the kernel
-  Command "action" is unknown, try "tc actions help".
+  # tc actions add action police rate 1mbit burst 10k avrate 1mbit
+  bad action parsing
+  parse_action: bad value (7:police)!
+  Illegal "action"
 
-tc_action_gd() returns 1 when the request fails, and do_action() only
-stops on a negative value, so it goes round again and reads "action" as
-a command. Return -1, as tc_action_modify() does. The "Dump terminated"
-path in the same function returns 1 too; change it the same way.
+act_parse_police() returns -1 for this pair with no message, unlike
+the checks next to it. Print one, in the words of the pkts_rate check
+below it:
 
-The exit status is 255 before and after.
+  'rate' and 'avrate' are not allowed in same action.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-With action_errors.t, to follow in a testsuite series, the 7 rows for
-this fail before and pass after. A get that succeeds prints the same
-as before. In a batch the extra line is gone too, and the lines after
-it run as before with -force.
+With action_errors.t, to follow in a testsuite series, the 4 rows for
+this fail before and pass after. The other three lines and the exit
+status are unchanged.
 
- tc/m_action.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tc/m_police.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tc/m_action.c b/tc/m_action.c
-index ee6d2aac..0372b4e0 100644
---- a/tc/m_action.c
-+++ b/tc/m_action.c
-@@ -696,7 +696,7 @@ static int tc_action_gd(int cmd, unsigned int flags,
+diff --git a/tc/m_police.c b/tc/m_police.c
+index f5c538c9..cd62c4cf 100644
+--- a/tc/m_police.c
++++ b/tc/m_police.c
+@@ -164,8 +164,10 @@ action_ctrl_ok:
+ 	if (!ok)
+ 		return -1;
  
- 	if (ret < 0) {
- 		fprintf(stderr, "We have an error talking to the kernel\n");
--		return 1;
-+		return -1;
- 	}
+-	if (rate64 && avrate)
++	if (rate64 && avrate) {
++		fprintf(stderr, "'rate' and 'avrate' are not allowed in same action.\n");
+ 		return -1;
++	}
  
- 	if (cmd == RTM_GETACTION) {
-@@ -706,7 +706,7 @@ static int tc_action_gd(int cmd, unsigned int flags,
- 			fprintf(stderr, "Dump terminated\n");
- 			free(ans);
- 			delete_json_obj();
--			return 1;
-+			return -1;
- 		}
- 		delete_json_obj();
- 	}
+ 	/* Must at least do late binding, use TB or ewma policing */
+ 	if (!rate64 && !avrate && !p.index && !mtu && !pps64) {
 -- 
 2.56.0
 
