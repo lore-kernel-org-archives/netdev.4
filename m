@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340802;
-	b=e5zCoEsraFY7fyzrFhnOOL2C7UCKhOAqnwscnBPiqvxTHI8MKqGOyyCGTqTN1f3t92CB
-	 LjX8h1Hl5luGxuux53NmotIiuOrRIuvbJbf8kVQUEvUb+jyfUmkqimy9X2ILeRmujWSaR
-	 dOwmvxiC3sY/GDqdV8ApvMSw7Bl8wP/CyT+ZZICRr63oFoQXK1KShK4Kd7hMaxK3EMnS2
-	 qCXjsCGWOkRRYvI64pWN1xlZOoeDVMLKdmE4vUPXPPxVyAiBosLD79IgOYoW2gzxwgk8N
-	 phxZo+iqwD6I4saQA8OwJl+iNFiknrS5QRmy09fNP3JWVMrAdFlSiIc1H3DA6XExjnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340802;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
-	bh=hlQuabSytUHTcT9DZEyRnw+QUda+y6ku6S2Ydn3Nd90=;
-	b=bv+GeMnwWiqbwKG7hT/OdyV+x8SXAJv5Bdgg5C2+EoFFju/4MQ6aNGtoxtXp+Gnb2wl2
-	 ePYntYT/PkMV5d2PO554L1RdgIuwDEua4tgvgYs3DVgkK53YkExVXySIOmShYQ+ij9KSH
-	 iSK/VcHagWsB15T3SdIgpTo6xLT8cQpF1dN6xpFBK9EnawbUUDwRCFgVPFAlth0+0S/6P
-	 yNCrKsCU1hwyqlQLw/0OhHX9nnXFytSN5wYTSr2Rs53iKJwTy72MqtBcH260VGvXa5lSg
-	 WEwJLnOBACllmvasWYzhx1f68A7petKSzGwJOyyu4XUTDBSV3G3f5TlOLmbMG08NH8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=SvoHdYzb;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797340865;
+	b=rbsc1s9JO9yV7597m9kTq0IeheIn22C479PYR+ExHIKE8a0ecO6hd1zgZ0gGCC8rL4bq
+	 S8HQVP3pjnPZCJmdJNfeYNIXSk0gENxT2M84ywHAMKy8JOitiQIitW7G1L4b/8wLJr/xB
+	 Vn7yqLYYgA0xtAX10F8ZvU3pA/BY25rjmJdzzD/9BaSXVNGdy0Tenxf8XES2GwduG6Uq8
+	 jJWCGyqqGQEnZ04GQ/VW1/3CZDl2SH8YEeAqZ2GjWTpAo1xaahxXkCCkAsVL6ue0VtyzM
+	 EP6RSp5lLcv32WuWcDxMX0dzMc80AHPLqBVl83G6yx5OV9wp1oQV78BXvQLTbmt8z4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340865;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=;
+	b=ho+DUeYM6oAuWqm0bCS+UPlPF8rXDSPyobB8qU/FrL8q1TiuhdIBAylcWr1g0+H8MRPg
+	 Nki1t8fFBV9XFngUbqFOBjOhtF4vSRar692rKYyWAC50yIHHPCWwRewi6XFCnr9QBnrFf
+	 Ibyt4+vW6TU9jh8iOzDcZBPJBRADTL7te6g+ebozbaot+tUh9REl2RGzxdiam4Y5oVpLE
+	 ZUkqvbiyUXTj6mniReSfFgYYPZ8Jnqq87iGExm2++e2S1hFKPn/empxWvFzucNIzEw7dB
+	 sc4IKveDIZblWEsO+hC2KsFBGtl769NZ5dvb3F8XyzVu7L6OmeAwN50XtNdCZ2juJ7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwL6ensv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CE5606A31D;
+	Tue, 15 Dec 2026 13:21:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwL6ensv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797340865;
+	b=1kA8hGlGpFfTvVhxUTqE0Uvvye6jVqbqLnwbx/Xan5U9r+5THFn7pGJ5Zm7lkfKS0T0M
+	 C8LCKUftuWs8AU9fMyDJNYOTo4SXgiFTBBOHlJNquTYdah7HpbZeLYnJdvjKDJ192KTQQ
+	 e1Q+ocnI9mqt6TT5uNsSGWcMPqdm/hREcULcA41EUtqluurOr85JgXP9Xdi93cELtuyru
+	 TIRS1gsdto9HC2zmSWGumJpixy8/9HREJXbU0oplsnVgk7717jksXJqc5/+fuX0LH3pZY
+	 +5NrUVxV0P6CDFBtZWbiz9SNKILLb9Ea5hXcrUgK25/v2c45hy16PDTuwRX1ggwQPYw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797340865;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=;
+	b=InxGXZD4GhNA7qZR8wwx4arzqeKteCB8OBriSRf5u97jm2hYW8+cech8V4fgtzIDQZpQ
+	 9FaYLhvmMpwrNjnDhnFFA6efEte59v23O0KGmpLB/uH2VlMdszjiH9lA0jCdzCwWtMAgN
+	 15s1LMN3HfvYcg+6358m9zmxyMdX9MAa9xtccyVDFJUkSV1wX01DinT9RpbVMtYUpgtxX
+	 R/HzvKJ4IJtEixNlEuGmEp8/aKhzcH0MV9QA6WVZKQkGapE96oi+UazlRx4jhkACa3UOx
+	 qVpmY5WAzFX1wzlDJTs2h+UYga03vo78OZsQr/DAUhIAj69TRalY9Q7sIUF2gXw4MRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9314C606A322
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 13:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9314C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=SvoHdYzb
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c521de65d01so133414266b.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 05:20:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797340800; x=1797945600; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hlQuabSytUHTcT9DZEyRnw+QUda+y6ku6S2Ydn3Nd90=;
-        b=SvoHdYzbRjMS+1lWk7uTwMd2jxN/MJB5DesXtUdofcxv6g2G3WPBWeop7njr/4C7cI
-         426/BGtIzFNqmh2/bPaQ99RhYDpQVmQn2yFjCuDHN6p44mvHijpw/y+q+PGGTE60RiT3
-         d3y2N8ocMM8zCnmCsvi9eZTfnGGyTfadhHzvEZByarZHM+0J2Vm0NXOChAI48V+e8/gQ
-         O/+GB8dOHrXQgWgv6jJkYjY9Me/8EzJTXLJmpZpHv3J+EuXLj7fQ5NEjlt+PuaNmsmwg
-         sfyHP06+CWXu5T6pMdx9qedQ4kzMUDFXRp+LbBMh9bf/Xux2efwZ/J77kW9vFY97aLbM
-         DgXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340800; x=1797945600;
-        h=in-reply-to:references:subject:cc:to:from:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hlQuabSytUHTcT9DZEyRnw+QUda+y6ku6S2Ydn3Nd90=;
-        b=jAUxW1q0KlQDHcJQbkrx5Obwx088srlOEDs2bAU9N62KK5uXbbzwUmR8ZaIeMj5arG
-         SDUyc2B+QXm9XU40+kKigevVqOD48LPSQbXOGAZVzLxEjRl1TXVLttZpjTL5HvD1wRMe
-         3c9+dIWWrHx7/cIYC0Q1HVRFXRtAWRYutrgbkvADGMlCs93VDwrX2M2Jp4eKiuiOb3+K
-         dXxCbX0H/zn99ucQxUy5jIr1L8+RdY1acQA8FOvs3bEmnEW81uMDq0ShcBEn7MX7+zXr
-         omnDg0N1rS+gZwy16DorwYaDEW6eMS0gLIsTg9qZHrFtlvbdz3dW/o2LoIc2k/f+X0rQ
-         4GlA==
-X-Forwarded-Encrypted: i=1; AL+hErGMN1pWfQO0VElB3p2q2Pmw/sqbNIMbxlVvpRyRYzDzreOsCLG3fvBp43mG7e3Vy42RsAQVt1k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BTTlHbLXV8zoZCiitagLa96YK84PZJudnjKysor+IM3D8+Opk
-	lPjjN0H0RswYjrONuwI5tyYMUUelNzI3CfeETI1Yep9ho1n97scRzw1ZRlEZbpz7ZQ==
-X-Gm-Gg: AZFdTZf2GmUkAPkUdcwuKAYx3jFeAcBQBdWE/rnvttKXjFTUZVmqH37ENApHoqFgLCu
-	r4XgzRHRiEKnVV/RxQO91R9rBW4wqmHJb+krVwha6FEanYUmaN6Pyp/Ky51oWOj8XIOuDfD+wI8
-	4mrgfyAMARukvg7xxklEKKrMTk3yTJ9Fmx/KIqGglw0Dqw3/305jpVp4PO1DPqlcZjmz/8mfYYK
-	v4aCw0lQamKsPQTTY1UBZLsAD92903hD6on57okLOtbkNPA3JjE4vUQjqRpBsOJ02HXKIHb6Ysi
-	ptT60NFBrp2LNyFoQfNYW7i5KWNcx/MtCBHTNHugauDWP6XBukvgg06f5P/A/SiZPlXFLKIWWJl
-	RhKV4V5mnbTRVB5ZgKsC14+gR1kj3qUMIcMXicYXBFxr7f5QURZjqjk+K1uGXhRks0395jvxdtZ
-	cNB9Zy3lKyOhxkkwaFQB0Skz9Tg85TEixNorFTKe+03qamyTsfawDrRmLMWBh4msZSNYNVJUZcs
-	e7peyg33piiFUS/IK0LhxavhsEtSof7wWHwIQcQ+PY1owhFaGWoDZtShjTY8Wc4emWREfV6KkSD
-	b1CMiBsBZ8Ghgx+EiLpmZ2IE7Lnasr9goA==
-X-Received: by 2002:a17:906:a48f:b0:c55:fa75:3cc with SMTP id a640c23a62f3a-c564b28f773mr174477266b.22.1797340799841;
-        Tue, 15 Dec 2026 05:19:59 -0800 (PST)
-Received: from localhost ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f59aasm3724349f8f.30.2026.12.15.05.19.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 05:19:59 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 725DB1F01565;
+	Tue, 15 Dec 2026 13:21:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340865;
+	bh=wqkLxwXnvVBG9rYgVnxgXalxCDH5Livzoi5f7+sYITM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iwL6ensvDkunWxlo0Zajz+a5DOz9lSBb3Q4Bn9+cHzAbpVJ86zw1ZrXD6T775te5d
+	 LnpSRWJeB58ZammIlYqNawzUIxSrY/zB9Qnk0iJAA03QdEZvfP7f2lio7K5xTD08En
+	 4BzEFTOyuTzggBu/8l1KWEvtfmveXMrK1QxS2O++exa8mFulC5wjhnLUir716fMIcU
+	 GEG7ObKUZEdFoQyX6EL10BykxyuOuA03B/8KXmSLOAbOJbn98nE5zGn6m+WVOI+Qyn
+	 Yk3y+1KxI+aSLq8k6Hyz0Oxibz05ffSRDvoy1XqiPkoSkdafnqiiMy2pLaV0MwGiqG
+	 RhtA1wDP2EqAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BFD4C54160;
+	Tue, 15 Dec 2026 13:21:02 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 13:20:57 +0000
+Subject: [PATCH net] net: dsa: mt7530: refresh port isolation when joining
+ a bridge
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,165 +82,113 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 14:19:57 +0100
-Message-Id: <DNLC4ZQU18D4.BIHUSHY0TIZM@9elements.com>
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
- <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH net-next v2 1/5] dt-bindings: reset: add HPE GXP reset
- controller
-X-Mailer: aerc 0.22.0
-References: <20261210-umac-v2-1-a046cb62323c@9elements.com>
- <179729471678.3136.14065000410743646590@kernel.org>
-In-Reply-To: <179729471678.3136.14065000410743646590@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-mt7530-isolation-v1-1-d7a116ad41fc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBSE4VeRWTeQRLz1VYoLNSd6ShtLTiwF8
+ d2b1uV8A/8OocgkuBY7Ir1ZeA15mEuBVyTPn/93Q6CE/kTZxjtNKTOQZVqGMJNi9wOrbW2sqdQ
+ zNVWpFcv6GFJuKt2ZlrT3rhsdjuMLKNQ1g3kAAAA=
+X-Change-ID: 20261215-mt7530-isolation-0918e0ffd9bd
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ Wojciech Drewek <wojciech.drewek@intel.com>, 
+ Matthias Schiffer <mschiffer@universe-factory.net>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340862; l=3059;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=wNZZZO2g1KDAfScL5vBs2tgEUMETMT8dvfOnl4X3FH4=;
+ b=a9gQUQxLJTDnrH0VeeglLZVoahEgidgnahUR5DbhJFF2Yq0vdNoHY+mBW+yz26y2lNI/VsHPL
+ cjQbpY+7nSPD/JjINejdynTt6jVS+iPugb/Y1E+gZ1d1Gz8SfXOlBoU
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue Dec 15, 2026 at 1:31 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->
-> Low priority / nit picks for your consideration:
->
-> - [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
->   reset.yaml describes one 32-bit register as a standalone device.
-> - [Low] Claim: the binding file
->   Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml is never=E2=
-=80=A6
-> - [Low] Claim: no driver or DT consumer uses 'hpe,gxp-reset', and the
->   `#reset-cells` specifier is an undocumented raw bit number with no=E2=
-=80=A6
->
-> --
->
-> dt-bindings: reset: add HPE GXP reset controller
->
-> This adds a devicetree binding for the HPE GXP SoC reset controller. The
-> controller is a single register with one reset line per bit. A line is
-> asserted while its bit is set.
->
->> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml =
-b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
->> new file mode 100644
->> index 0000000000000..715e26f8fe41a
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
->> @@ -0,0 +1,40 @@
->
-> [ ... ]
->
->> +maintainers:
->> +  - Michal Gorlas <michal.gorlas@9elements.com>
->
-> [Severity: Low]
-> This patch doesn't add the new file to MAINTAINERS. On its own,
-> get_maintainer.pl would send changes to this binding only to the generic
-> reset framework entry.
->
-> A later patch in the series fixes this. "MAINTAINERS: Add HPE GXP UMAC
-> entry" adds the file to a new HPE GXP UMAC DRIVER section, with Michal
-> Gorlas as M:.
->
-> Is it intended to list the file under the UMAC driver entry instead of th=
-e
-> existing ARM/HPE GXP ARCHITECTURE entry?
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Yes.
+After two isolated ports leave a bridge, their cached isolation
+flags survive. Enslaving them again with default bridge port flags
+still leaves each peer out of the other's forwarding matrix. DSA
+does not include BR_ISOLATED in the flags it inherits or clears.
 
->
->> +
->> +description: |
->> +  Reset controller of the HPE GXP SoC. The register holds one reset
->> +  line per bit. A line is asserted while the bit is set.
->> +
->> +properties:
->> +  compatible:
->> +    const: hpe,gxp-reset
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  '#reset-cells':
->> +    const: 1
->> +    description: Bit number of the reset line.
->
-> [Severity: Low]
-> This might not be a real problem, but the specifier is only documented as=
- a
-> raw bit number with no range. Could the description list the valid bits,
-> or the ones that are actually wired to reset lines?
->
-> Out-of-range values are already rejected at runtime. reset_simple_probe()
-> in drivers/reset/reset-simple.c sets:
->
->     data->rcdev.nr_resets =3D resource_size(res) * BITS_PER_BYTE;
->
-> That gives 32 for a 4 byte reg. fwnode_reset_simple_xlate() in
-> drivers/reset/core.c then checks:
->
->     if (reset_spec->args[0] >=3D rcdev->nr_resets)
->         return -EINVAL;
->
-> The compatible also gets a consumer later in the series:
->
-> - "reset: simple: add HPE GXP support" adds it to reset_simple_dt_ids.
-> - The UMAC driver gets the reset through
->   devm_reset_control_get_exclusive_deasserted().
-> - The UMAC binding example uses resets =3D <&gxp_rst 2>.
->
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - '#reset-cells'
->> +
->> +additionalProperties: false
->> +
->> +examples:
->> +  - |
->> +    reset-controller@c00000c0 {
->> +        compatible =3D "hpe,gxp-reset";
->> +        reg =3D <0xc00000c0 0x4>;
->
-> [Severity: Low]
-> Which hardware block does this register belong to? The binding describes
-> one 32-bit word as a standalone device (reg: maxItems: 1). Neither the
-> description nor the commit message names the block it sits in.
->
-> In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 of the AHB window sits
-> between small, tightly packed blocks:
->
->     st: timer@80 { compatible =3D "hpe,gxp-timer"; reg =3D <0x80 0x16>; .=
-.. }
->     uarta: serial@e0 { ... reg =3D <0xe0 0x8>; ... }
->
-> There is already an hpe,gxp-sysreg syscon in
-> Documentation/devicetree/bindings/mfd/syscon.yaml.
-> dwcmshc_hpe_gsc_init() in drivers/mmc/host/sdhci-of-dwcmshc.c reaches a
-> control register inside it by phandle plus offset.
->
-> No in-tree DTS instantiates hpe,gxp-sysreg, so its address range couldn't
-> be checked. If this word falls inside that area, two bindings would
-> describe the same register with different owners. A one-register node
-> also can't be extended later to cover neighbouring registers without a
-> new compatible or a change that breaks existing DTBs.
->
-> Should this be a child of the hpe,gxp-sysreg syscon, or take a syscon
-> phandle, rather than being its own node? If it really is a separate
-> block, could the description say so?
+Read the bridge port flag on join before computing membership. This
+also handles a port that is already isolated when offload starts.
+Clear the cached flag on leave and update it under reg_mutex together
+with the port matrix.
 
-I have answered that in v1 sashiko run. The commit message also already
-describes the register.
+I found this while reviewing the MT7620 DSA RFC with OpenAI Codex
+(GPT-6), which also helped implement and test the fix. In a local
+KUnit test in QEMU I attached two netdevs to a Linux bridge, called
+the driver callbacks to isolate both, detached them and rejoined
+with isolation off. With an in-memory regmap, both masks contained
+only the CPU port before the fix. With the fix they also included
+the peer, even after cycling port enablement.
 
->
->> +        #reset-cells =3D <1>;
->> +    };
+I tested the same transitions on a WE826-T2 with the MT7620 RFC
+stack. I did not run networking selftests or test a discrete MT7530
+or MT7531.
+
+Fixes: 3d49ee2127c2 ("net: dsa: mt7530: add support for bridge port isolation")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/dsa/mt7530.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index d5a199293f78..9cc3032bc5fa 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -1539,9 +1539,8 @@ mt7530_port_bridge_flags(struct dsa_switch *ds, int port,
+ 		struct dsa_port *dp = dsa_to_port(ds, port);
+ 		struct net_device *bridge_dev = dsa_port_bridge_dev_get(dp);
+ 
+-		priv->ports[port].isolated = !!(flags.val & BR_ISOLATED);
+-
+ 		mutex_lock(&priv->reg_mutex);
++		priv->ports[port].isolated = !!(flags.val & BR_ISOLATED);
+ 		mt7530_update_port_member(priv, port, bridge_dev, true);
+ 		mutex_unlock(&priv->reg_mutex);
+ 	}
+@@ -1554,10 +1553,13 @@ mt7530_port_bridge_join(struct dsa_switch *ds, int port,
+ 			struct dsa_bridge bridge, bool *tx_fwd_offload,
+ 			struct netlink_ext_ack *extack)
+ {
++	struct dsa_port *dp = dsa_to_port(ds, port);
++	struct net_device *brport = dsa_port_to_bridge_port(dp);
+ 	struct mt7530_priv *priv = ds->priv;
+ 
+ 	mutex_lock(&priv->reg_mutex);
+ 
++	priv->ports[port].isolated = br_port_flag_is_set(brport, BR_ISOLATED);
+ 	mt7530_update_port_member(priv, port, bridge.dev, true);
+ 
+ 	/* Set to fallback mode for independent VLAN learning */
+@@ -1712,6 +1714,7 @@ mt7530_port_bridge_leave(struct dsa_switch *ds, int port,
+ 	mutex_lock(&priv->reg_mutex);
+ 
+ 	mt7530_update_port_member(priv, port, bridge.dev, false);
++	priv->ports[port].isolated = false;
+ 
+ 	/* When a port is removed from the bridge, the port would be set up
+ 	 * back to the default as is at initial boot which is a VLAN-unaware
+
+---
+base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
+change-id: 20261215-mt7530-isolation-0918e0ffd9bd
+
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
+
