@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343608;
-	b=Bv74FcBPV+LqPOivrV0hu1cIsbO4SEVr7avHNKp7p04ZI3CIjyJtBrTnLKY/To5hKeCg
-	 TvBXA0UkI1bEQrw0v5fHnMt3N3X4tdUcjaClGgtrArvOTzgcjl6z7+9WBfdlkmUlMavoW
-	 J5foyn/6eR1mitR2OuVyTRm+uiZLGVfSgmb/H4g8kr1F+hScfA2zmuxueYFkFo/pTr7cq
-	 VI2KQjO50ww2LZXiiiX0OFJGRNhq562gTPEOuTguJAVdV1qc8rrRjx78S0iDZ+plNeI2Z
-	 9SUb0tFxnq76zRxIdWi56kUkfbJy1X6pgpS+wY2HhyEbtQtHJ5bmcvM+0o7Zzly1Qvw==
+	t=1797344452;
+	b=GYW2hWEyQUOITx0P6W4Smn5klIIfWkxLBndJPQtiSoMfS7cXMPNeA7flWTfkBgmoHcmb
+	 kFAg5YsOxb2vtnJUuED09u43j7ZAxYTF4E5IOt5biSi0DZQYXzzJjoO5Hv5nZvLz9/bkT
+	 5GYEeodMFF4iXdSrOLklGmnAw+LDjCLjERdR9KhXJs4egkfEykQhbuPY18/8pJpMMT+vT
+	 xwGbcC4VeUfTDBf3Y6pZDPcOYvYXT/uQQek1N0CdACS7k66Rz+oQo6kbm8so453mUxv1J
+	 fa/DjGFmU91a+Lp4gSlzxuo1gkEasS+Fs4xtC9WvsSEQy/cSg4nfao5WL4GAZrj+dbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343608;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
-	b=yQ+vbEngwtBKVW1SB0ZaIhK2Vz73ydxO8uKb9CGD7xAdHm/457UO/FUZl9ewVkKNFkir
-	 dPn58e4Nd632qCPENBAjXJX22q2UDLu5ABTbtAGGcNWMiqhbjCTDBJYSDvGPAteODoviH
-	 Wz58MPAxH7qiR92f2B3AFoenKbIPRWQn495PIWgxod46oeQC2cfPL8YWiK3DQ8eT/f7q2
-	 57t3od1FgpKaqGQTKCQPJhcsvu/bN9IATuRFaYLIS2FyZTeiYrqxOP9AkLTK3qQH40u24
-	 KGR9Rwkxj3iMNSitLO1mZlkLNGukblyZKOhCp03mS3kzYP+7Rhrwbla5N2TbNOD21ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344452;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yttyCYAf6X+ODXntmpikY3QwAywdcvB1SzNfyAGcMOI=;
+	b=yQHRy+E1m883+Jg2fHuchol3pGauM/o1948B5ykdJXMT9rzICNrlCBa9oN9H9oB2aJoJ
+	 vgQe1Qj74hMtL7baD/KsgfMw/zC4Kd7q5fJCEMkeFUvkQWRVTSM4sCUNoOXR2eY+XIof8
+	 sMBAkePTVveNzPD2f/LpNa6ql7sWqpC1qI6WXDR7ior9HXUwDqcjjGHYwN+V9gPUQt9yK
+	 83CBiiLkB/rJbuuXXLW6tzDEMS2hnzxAZSev4F5C1j7qOZjFdL2EmTNRhYgpZldZwuqs0
+	 AUXZtkbTPuKX0YwhDAj84B44EflgoWYGZLFgaiEBZGE+hzv+KuLdCwaPwZ5pPONSBlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn0PWAEN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5449F606A324;
-	Tue, 15 Dec 2026 14:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5449F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D9C606A331
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 14:20:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 568CF4E419CB;
-	Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E2F960080;
-	Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 606D3103C1C77;
-	Tue, 15 Dec 2026 15:06:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797343600; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
-	b=IYvRA34xeYCYA3JcwqgHIauoGEslZ5h3+F2K2iONbtY+sUbouSxI7YSHai9D5KSVOaf+MO
-	sYrvSA1yYmOvesK9wsd5j4kueHwiildHzINDQz3QzFBK2wZvrdCsh7eDBtOk5eZisZ3Nd2
-	lwTon/YNzOmzPOJlzHllIRhnC7ywi8L6Wcbd5cEmzF4pikz5fWryLe36+UWS25eL28YAf2
-	e1CZRplRf53BEUqv5mKAyHs0UC6n5n/mSjsO3+tfe0wQfOHIH4uOS3Za6rEa4LQYkK7s2U
-	7+kPjZ8vYj+Be1Rnh9HlRAWr4t6dV+rZBfOquDQumvtzY1Y7LCiElpknnG0dHA==
-Message-ID: <87f739bc-cb19-43cb-94aa-4e1077eaa491@bootlin.com>
-Date: Tue, 15 Dec 2026 15:06:32 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn0PWAEN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11831F01567;
+	Tue, 15 Dec 2026 14:20:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797344451;
+	bh=yttyCYAf6X+ODXntmpikY3QwAywdcvB1SzNfyAGcMOI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Bn0PWAENlBoVlIbbGO9wuZ+AnrOxE9UDgATI7624EnHv8+PDTHswtDsa0qRvPYSwD
+	 xnWfWbR33YOnqOpuierHCxe/AkRCFZebGK7XxG93QTQtAeYNcPVLBdr3AcG7MXrlCq
+	 xfAehIy6PZiCAncVZFF3kTyLXJS1hLxTMsKSNe+s0eKAZSZBeywz2blejs6F7hEA5I
+	 eRCrECIpBxSOqgFdi5pf5TlhJjYEysmeca3J4oMjJUEDH7llJOVLFYaKnqFbUjBqVP
+	 B83dQvkSpOlTwke+ARAfBFbNMSahtVe8vO8gtTXa4gEiShEjO8tNViMloqX8Tnetml
+	 g8joVDwbEprYg==
+Subject: Re: [PATCH net v3] net: mctp: propagate local route creation errors
+From: netdev-bot+sashiko@kernel.org
+To: rlaguswns901@gmail.com
+Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org,
+ kuba@kernel.org
+Date: Tue, 15 Dec 2026 14:20:51 +0000
+Message-ID: <179734445115.3136.12083775531675066444@kernel.org>
+In-Reply-To: <20261211140139.10887-1-rlaguswns901@gmail.com>
+References: <20261211140139.10887-1-rlaguswns901@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,51 +61,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
-To: Andrew Lunn <andrew@lunn.ch>, Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
- Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, Heiner Kallweit
- <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
- <42f689bd014de61d349801679a9509b8@tipi-net.de>
- <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On 12/15/26 14:55, Andrew Lunn wrote:
->>> This may be a misunderstanding of 802.3 C78 from my side, but to me with
->>> aneg off, we shouldn't be able to do EEE.
->>
->> Which speed? AFAIU forced 1000 still negotiates inside the PHY.
->> Maybe only test 10/100?
-> 
-> Yes, Russell King took a hard look at 802.3 and came to the same
-> conclusion, 1G always requires negotiation. In order to not introduce
-> regressions, as you say, user space can request force configuration,
-> but the PHY continues to do autoneg. So EEE could work at 1G in forced
-> mode.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-OK so the test needs to account for that then. Reading 802.3 it wasn't
-clear. For 10/100, there's no ambiguity and we have to use autoneg.
+- [Medium] mctp_rtm_newaddr() (net/mctp/device.c) treats -EEXIST from the
+  new mctp_route_prepare_local() as success: `if (rc && rc != -EEXIST) {…
 
-For 2.5/5/10GBaseT, this isn't a problem as these mode require
-autoneg.
+--
 
-> 
->     Andrew
+net: mctp: propagate local route creation errors
 
+This patch splits mctp_route_add() into a validate step and a publish
+step. With that split, mctp_rtm_newaddr() can allocate and validate the
+local route before it installs the EID, and publish the route afterwards.
+The goal is for RTM_NEWADDR to fail, and not leave an EID without a local
+route, when route creation fails.
+
+> diff --git a/net/mctp/device.c b/net/mctp/device.c
+> index 9f76ff092559a..d73b66207d793 100644
+> --- a/net/mctp/device.c
+> +++ b/net/mctp/device.c
+
+[ ... ]
+
+> @@ -229,16 +230,24 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  	memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
+>  	tmp_addrs[mdev->num_addrs] = addr->s_addr;
+>  
+> +	rc = mctp_route_prepare_local(mdev, addr->s_addr, &rt);
+> +	if (rc && rc != -EEXIST) {
+> +		kfree(tmp_addrs);
+> +		return rc;
+> +	}
+> +
+
+[Severity: Medium]
+If this returns -EEXIST, can RTM_NEWADDR still succeed and leave the EID
+without a local route on this device?
+
+On -EEXIST, rt stays NULL. The EID is still swapped into mdev->addrs,
+nothing is published, and 0 is returned.
+
+The -EEXIST comes from mctp_route_validate(), which uses
+mctp_rt_compare_exact():
+
+net/mctp/route.c:mctp_rt_compare_exact() {
+	return mctp_route_netid(rt1) == mctp_route_netid(rt2) &&
+		rt1->min == rt2->min &&
+		rt1->max == rt2->max;
+}
+
+That comparison ignores rt->type and rt->dev. So -EEXIST doesn't
+necessarily mean that this device already has an RTN_LOCAL route for the
+EID. Two cases look reachable.
+
+First, if an RTN_UNICAST route for [X,X] was added via RTM_NEWROUTE
+(mctp_newroute()->mctp_route_add()), a later RTM_NEWADDR for X returns 0
+and no local route is created. Packets to X would then keep matching the
+unicast route (output = mctp_dst_output) and get forwarded instead of
+delivered locally.
+
+Second, EID X may already be on device A with its own RTN_LOCAL route.
+Adding X to device B in the same net passes the per-device memchr() check
+and gets -EEXIST. The address is installed on B without a route. A later
+RTM_DELADDR of X on B then does:
+
+mctp_rtm_deladdr()
+  mctp_route_remove_local(B, X)
+    mctp_route_remove()
+
+net/mctp/route.c:mctp_route_remove() {
+	...
+		if (mctp_route_netid(rt) == netid &&
+		    rt->min == daddr_start && rt->max == daddr_end &&
+		    rt->type == type) {
+			list_del_rcu(&rt->list);
+	...
+}
+
+Since rt->dev isn't checked here, wouldn't this delete A's local route,
+leaving A with EID X and no local route?
+
+The commit message says it fixes RTM_NEWADDR returning "success and leave
+an EID without a local route", and the subject says "propagate local route
+creation errors". The -EEXIST exception isn't mentioned.
+
+If tolerating -EEXIST is meant to let the same EID be used on more than
+one interface, could that be documented? Could a conflicting route that
+isn't an RTN_LOCAL route for this mdev be rejected instead?
+
+>  	/* Lock to write */
+>  	spin_lock_irqsave(&mdev->addrs_lock, flags);
+>  	mdev->num_addrs++;
+>  	swap(mdev->addrs, tmp_addrs);
+>  	spin_unlock_irqrestore(&mdev->addrs_lock, flags);
+>  
+> +	if (rt)
+> +		mctp_route_publish(net, rt);
+> +
+>  	kfree(tmp_addrs);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211140139.10887-1-rlaguswns901%40gmail.com
