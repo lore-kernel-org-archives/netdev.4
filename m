@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.125.147.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377039;
-	b=qCofnwZ2q3xdanL65C3RBCzH/ZlDOypfsO/eGQZozx8gVNkonEGcFfXMYLt+TpJr/kOS
-	 a+xIJFbl4p2i6H+obslM2pEzXJ6jcGTwVzHovzUWjJ7m48mmXNl4WmF+XuZQCd2PjoskW
-	 XMc0gV0bFTVC6HM4H1Gdb0TluQ/xKpEEoGQstAYd6XjOcxCdUAMHPf2aWdQEHKDSPt23g
-	 pZu5alh22ok+7BJhiNCLIWbgveMIIntFBKfu1VoqTMfd315qEwNZ7osmcRm9hJmJ/YBLe
-	 ZaFtXRQorzmB0ZA7a/tyqfKQuveZsBsL6/gsoGYtosyQrLi3Zs7DEt+qoEV9wjKTLBQ==
+	t=1797377176;
+	b=1hKYldztfyfuioSJJQYFVRxd2PUddATfhgaIcSnjM2M/pJ/3TGKDHjfTtOIpKOlL+5h6
+	 dvW8/+cZlGNmG8JIH5ag7Vfev6RkVqhrDtmnPbInh1TBYsKnb4lJyhscmgcFLP17BDTJt
+	 KrdP0QPwwRG18T6oZ1i/UZ5AuVkkQG/9KaYGyN2exmX/M3sFwrTcqbDwjiAIJEpdTig4T
+	 tn63hf9n4VFkVCsCazAjdyH2Rr/0vh/SalWTy0XDZeND2MmjU4hr/xUNQ5jast8RK4OdO
+	 586YkNDdrFRtctSKODeSXEMdp23AisZx9xNJX/XCz4sPa+BjQNMnvPyGZjKC26HgXZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377039;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=2QOSFe1witWG6lkfnAgFTSaGlz+iZvHrUb1kuDK6iHc=;
-	b=PxEZgDRRFEBcttBCDn5TmnHJL/ROKE+MxnNfD4x8cZ4mRwnvRDtDFy9/SfnRW/K8T1IN
-	 eSZc7CXOx1tq6jACKs5zrPHYEZ3zJJU4du+L6SfJGv/BNBfDZH/r7pKIhOsLGaBAwlKgD
-	 sdIFrx/mbH9DnZZNX5+ksqZqCYhq2D67x1bDS6tzlVIqciNxANLgghzZ4ut2dOTWDk42r
-	 cqelu4Rc9fhDCcnhqgu/hrrCLqQ6tDcGeoWx5a+VCy+KMVpSgI3vEdjDiohEMGX/hML7Q
-	 rpRhQwSTKOPcsBiRXfvYtlkPuCj5mIQF4dF02KJzYZL8Xs0FqqVFs8ABiijM+rD/ieA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377176;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Citrus-Version:
+	 X-Citrus-ID:X-Citrus-Virus-Scanned:X-Citrus-Spam-Score:
+	 X-Citrus-Spam-Report:X-Citrus-Spam:X-Citrus-Trust;
+	bh=Hmcfr5bk3/mcWC/xSZYeyz22CVHYvyoQ1ocm/2x9LTs=;
+	b=hMVDYLzswoT4m5pbH4xUtLrhM0BAJLg1yanzxwxo8zcMZVtVV5OnqK06EfvJD1LDwSTu
+	 aS7YyicYVFUq1ttWgbYS0t9D29DoIebFauL1jbzyND9ssQhdqFEdml/ONeCZhA7fo8XmT
+	 CwPhcZP3uQQtAuoTpt+W3Zbt8EpMZvHWOyP5XKDkR5yOcFLMdXyCmKM5VnPM6W5/RZXb2
+	 14VO48y3N0+tLnG4SzgsH99A3PHm9pst7450K5H0pIMcJsYV4PllO84Ov8yzEPQAWH12u
+	 EJ2Yj6hvbvo0k+xotjhB+8I7NtSOB9FYejssaUkq9bOvo4EaO4hfKuHqellvRDjYhoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=S5bRdpmq;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dmarc=pass header.from=citrus-it.co.uk;
+	spf=pass smtp.mailfrom=citrus-it.co.uk;
+	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=PS90DMNV;
+	arc=none smtp.remote-ip=141.125.147.104
+Received: from mail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0004606A31F;
-	Tue, 15 Dec 2026 23:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0004606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B01606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 23:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B01606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=S5bRdpmq
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFx3K2404474;
-	Tue, 15 Dec 2026 15:23:48 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=2QOSFe1witW
-	G6lkfnAgFTSaGlz+iZvHrUb1kuDK6iHc=; b=S5bRdpmq47+dOhAAP/qX2o16MFq
-	nQxfSwyqL63hxmVQlK6RVZ2gWUnAK1JzlxPojqtPL9GFDOutIvCbuaIuxWxMmdq2
-	PUG+Xoo+fu0Dxw+/HgskjZpmSQPKA6ojsCfwY26DrT9k9w07uQhgSkffMfFNmzZA
-	Xv9cfMCmLQ26kJRUBarEGsOLyuzhA8gCbNqy/pdVHTdFi6aW74HlZ93GHTWkapgv
-	5lIFzY3WWtaP2k1fTiL6wh6WpiRaAYr1+BWrr+Tp73xgiv7LQvsAqx1EplOpneCi
-	URmGxPAbRYiH/ZeyBGEnse+ZgVxda5quqoMi4IWBqg9Q3rqTn09NGeuA8vg==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh2f2df5n-6
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 15 Dec 2026 15:23:48 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 23:23:48 +0000
-Date: Tue, 15 Dec 2026 15:23:46 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net 2/4] selftests/vsock: parametrize
- __test_loopback_two_netns()
-Message-ID: <ayHMAvpJCRwXP2Sb@devvm29614.prn0.facebook.com>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=PS90DMNV
+Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
+	s=moruga; t=1797377134;
+	bh=75Y75kdwgZ26258Rh7V/8v3ciOl6GPFnr3Y2bgBlUVQ=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	b=PS90DMNVWpFifpr79pFqHLfCPC4skizzauQ8+JM83C4leBFTs+I7rJ5vrsaC8Xyna
+	 dGXpgyjBbwa9fKcEGUr69BuoRFW3FrNenmHvBV/tH4sMM9baNlLMpwwhgXwEjA5rZ5
+	 Gj3G4iXB3OGxIo6yJt4OFS8LcHvXrki1q1cLKFdA=
+Received: from ibm2-cl8012-fil-03.pve.eticore.cloud (99.b5.089f.ip4.static.sl-reverse.com [159.8.181.153])
+	(authenticated)
+	by mail.citrus-it.net with ESMTPSA id 6BFNPTkF013559
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 23:25:34 GMT
+From: Duncan Austin <da@citrus-it.co.uk>
+To: steffen.klassert@secunet.com, herbert@gondor.apana.org.au
+Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+        ipsec@lists.linux.dev
+Subject: [PATCH ipsec v3] xfrm: iptfs: keep the sequence number's upper half for the mode input
+Date: Tue, 15 Dec 2026 23:25:16 +0000
+Message-ID: <20261215232516.3878841-1-da@citrus-it.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,95 +65,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
-X-Proofpoint-ORIG-GUID: I898mwUMtsVmW5bb-R1nWa9qghdR3vHK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX5wTGSW1axryO
- J7MN7Sekqm5HlClV6GkYwAL3CyZrZpFgxqtlyymF9NQ1frQtgGp7QhT7FJJVKjoWcbI9oE/hIvI
- ASFJkYqzYEZrCY18X2Ccw/cA1DYk6Ss=
-X-Authority-Analysis: v=2.4 cv=Yp6a1IYX c=1 sm=1 tr=0 ts=6b21cc04 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22 a=VabnemYjAAAA:8
- a=_qM4B4zHKbt1hJF8iqgA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: I898mwUMtsVmW5bb-R1nWa9qghdR3vHK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX777EYivvbv63
- fy8SNSWXijggqnqQ7S4J2a+3nhBCx8EqiwdEL7M0OHmEWF314Y0O5yMCesms79hcHIyQmZmvxmo
- xrOgtewiaCOk+IwZtt8tdOL/2CdoaVYOiVD/EGVhn0eigTplI6XMh271ateOV9Wr0Mmr80m0Ux4
- Snn7mn1dPgzKiEWPlCJyLx5a3zcbvtkB8OpM+zPj+c8NtD27+nFrtxPnkj1XHgmrlba4QHrrDyY
- F0HB+9/U+fpUwvHc00hn7bxCFjCwDOJWDfdQVDpn768IBL0clPiihKyhNB+d5Et77JTWIeKLzSu
- hBp29VWLPFcPZl+1DZ14u1fXn9RbW1CIeFap3sXmez40oP5p2wxneNGohWaYVwGTAVReWFdoQww
- kEwVPMrHjmBfsFXAoh6CGqROR2slE1huSftGrujDRE7ZDpxvkCuGV+UVB3k1d67zOrIBkZ/5+B4
- vWxdvnBrycL7sJ6OnbQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
+X-Citrus-Version: 6.0.708f41c
+X-Citrus-ID: 116BFNPTkF013559
+X-Citrus-Virus-Scanned: Clean
+X-Citrus-Spam-Score: -3.9
+X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.571
+X-Citrus-Spam: False
+X-Citrus-Trust: Trusted
 
-On Tue, Dec 15, 2026 at 04:58:49PM +0100, Michal Luczaj wrote:
-> Run socat with a caller-supplied socket type rather than the default
-> SOCK_STREAM.
-> 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 21 ++++++++++++++++++---
->  1 file changed, 18 insertions(+), 3 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index e92a5a81539a..cc7e34f721b1 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1114,9 +1114,10 @@ test_ns_diff_local_vm_connect_to_local_host_fails() {
->  	return "${KSFT_FAIL}"
->  }
->  
-> -__test_loopback_two_netns() {
-> +__test_loopback_two_netns_sotype() {
->  	local ns0=$1
->  	local ns1=$2
-> +	local sotype=$3
->  	local port=12345
->  	local result
->  	local pid
-> @@ -1126,12 +1127,16 @@ __test_loopback_two_netns() {
->  	log_host "Launching socat in ns ${ns1}"
->  	outfile=$(mktemp)
->  
-> -	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-> +	ip netns exec "${ns1}" \
-> +		socat VSOCK-LISTEN:"${port},socktype=${sotype}" STDOUT \
-> +		> "${outfile}" 2>/dev/null &
->  	pid=$!
->  	host_wait_for_listener "${ns1}" "${port}" "vsock"
->  
->  	log_host "Launching socat in ns ${ns0}"
-> -	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}" 2>/dev/null
-> +	echo TEST | ip netns exec "${ns0}" \
-> +		socat STDIN VSOCK-CONNECT:1:"${port},socktype=${sotype}" \
-> +		2>/dev/null
->  	terminate_pids "${pid}"
->  
->  	result=$(cat "${outfile}")
-> @@ -1144,6 +1149,16 @@ __test_loopback_two_netns() {
->  	return 1
->  }
->  
-> +__test_loopback_two_netns() {
-> +	local -r SOCK_STREAM=1
-> +	local rc0
-> +
-> +	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
-> +	rc0=$?
-> +
-> +	return "$rc0"
-> +}
-> +
->  test_ns_diff_global_to_local_loopback_local_fails() {
->  	init_namespaces
->  
-> 
-> -- 
-> 2.56.1
-> 
+__esp_seq() builds the 64-bit ESP sequence number that IP-TFS's
+reorder window works with from XFRM_SKB_CB(skb)->seq.input.low and
+->seq.input.hi. By the time IP-TFS's input runs, ->seq.input.hi no
+longer holds what xfrm_input() stored there: in skb->cb it overlaps
+XFRM_MODE_SKB_CB()'s ihl, tos, ttl and protocol, and xfrm_input() sets
+->protocol to the ESP next header just before calling the mode input.
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Without ESN, every sequence number therefore has 0x90 (IPPROTO_AGGFRAG)
+in its upper half. That is harmless while it stays constant, but a
+packet that decrypts to a different next header moves the window: a
+lower value makes that packet look old, a higher one makes every
+following packet look old, and the SA silently drops everything until
+it is replaced. With ESN, the low byte of the upper half is replaced
+in the same way.
+
+Have xfrm_input() keep a copy of the upper half it computed and checked
+in a new XFRM_MODE_SKB_CB() field, seq_hi, that the mode fields do not
+overlap, before it sets ->protocol, and have __esp_seq() read it from
+there. The struct grows from 44 to 48 bytes, the size of skb->cb (a
+BUILD_BUG_ON checks it).
+
+v2 recomputed the upper half from the live replay state instead. That
+is only right while the packet is still inside the replay window, and
+IP-TFS can process a packet it held for reordering after the window
+has moved further than that (a loss burst longer than the replay
+window, or other CPUs advancing the SA), so on ESN SAs it could make
+the upper half one too high.
+
+Tested on ipsec master under QEMU: two network namespaces, IP-TFS SAs
+(reorder window 4, drop time 3 s, 500-byte outer packets, replay window
+32), and 1428-byte pings every 20 ms over an SA that loses ESP sequence
+100 and 102-143, so that 101 is held while the replay window moves past
+it. Of 80 pings, the 12 whose packets were dropped are lost with the
+current code, with v2 without ESN, and with this patch, with and
+without ESN. With v2 and ESN, 56 are lost; over 300 pings, 137 against
+12 with this patch: the SA passes nothing until the reassembly drop
+timer clears the partial packet. The runt case that would not recover
+was not reproduced.
+
+On Ubuntu 7.0.0-44/48, an equivalent of v2 has run on our non-ESN
+production SAs since 2026-12-08 (over 190 million packets) with a
+counter of packets whose cb value was not the expected one: the only
+ones were packets with a corrupted ESP trailer (from a separate sender
+bug), each of which cost that packet only. Before the change, one such
+packet with next header 146 made an SA drop all traffic until it was
+replaced.
+
+The cause was found and this patch written with an AI assistant
+(Claude, by Anthropic), working from our bpftrace probes and the
+source; v3 follows the Sashiko review of v2. The testing is ours.
+
+Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner packets")
+Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
+---
+v3: keep the upper half xfrm_input() computed and checked in a new
+    XFRM_MODE_SKB_CB() field instead of recomputing it from the replay
+    state, which the Sashiko review of v2 showed can be one too high on
+    ESN SAs for a packet held in the reorder window. Now touches
+    include/net/xfrm.h and xfrm_input.c as well.
+v2: https://lore.kernel.org/all/20261211131747.730553-1-da@citrus-it.co.uk/
+v1: https://lore.kernel.org/all/58edfdb35c1e4293e0e3f420a2d31e0a@citrus-it.co.uk/
+
+ include/net/xfrm.h    | 7 +++++++
+ net/xfrm/xfrm_input.c | 3 +++
+ net/xfrm/xfrm_iptfs.c | 6 +++++-
+ 3 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 47aae21ea..70afdd76c 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -805,6 +805,13 @@ struct xfrm_mode_skb_cb {
+ 
+ 	/* Used by IPv6 only, zero for IPv4. */
+ 	u8 flow_lbl[3];
++
++	/* Input only: the upper half of the ESP sequence number that
++	 * xfrm_input() checked (0 without ESN). XFRM_SKB_CB()'s
++	 * seq.input.hi shares its bytes with ihl, tos, ttl and protocol
++	 * above, so xfrm_input() keeps a copy here for the mode's input.
++	 */
++	__be32 seq_hi;
+ };
+ 
+ #define XFRM_MODE_SKB_CB(__skb) ((struct xfrm_mode_skb_cb *)&((__skb)->cb[0]))
+diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
+index 5ed87d513..9343491f5 100644
+--- a/net/xfrm/xfrm_input.c
++++ b/net/xfrm/xfrm_input.c
+@@ -700,6 +700,9 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 
+ 		spin_unlock(&x->lock);
+ 
++		/* ->protocol overwrites the low byte of seq.input.hi */
++		BUILD_BUG_ON(sizeof(struct xfrm_mode_skb_cb) > sizeof(skb->cb));
++		XFRM_MODE_SKB_CB(skb)->seq_hi = XFRM_SKB_CB(skb)->seq.input.hi;
+ 		XFRM_MODE_SKB_CB(skb)->protocol = nexthdr;
+ 
+ 		err = xfrm_inner_mode_input(x, skb);
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index b5957d013..74e78bf4a 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -219,11 +219,15 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
+ }
+ #endif /*TRACEPOINTS_ENABLED*/
+ 
++/* The 64-bit ESP sequence number of an input skb. The upper half is the
++ * copy xfrm_input() keeps in XFRM_MODE_SKB_CB(): by the time the mode's input
++ * runs, XFRM_SKB_CB()'s seq.input.hi has been overwritten by ->protocol.
++ */
+ static u64 __esp_seq(struct sk_buff *skb)
+ {
+ 	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
+ 
+-	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
++	return seq | (u64)ntohl(XFRM_MODE_SKB_CB(skb)->seq_hi) << 32;
+ }
+ 
+ /* ======================= */
+
+base-commit: bc86677763374a47d1722270f7bc5d37d586708a
+-- 
+2.43.0
