@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360429;
-	b=Sa0++nTvjsZvMXDP5/qyJE2KRNbuZ7HHbz+Fi+bcjQXpQZniAP3vurVwfSaj1++k3ehd
-	 1KHRrAWRZmqFZ9uYLxX1/mNGtJOSO/0yu0ue/0bsQj0cdMFOzla4ylawYpgPYBErdNyBh
-	 xnjTRzmviIgD/+EzGrASXzisVWFOR7y8YadRzqEo5t/6N7pfWjq1wmMWXn6YmnfgHnTWw
-	 ccYmGESyHK2rN4FiJDzjD5IN86uuTVmxczlKs6mP3+k4Xo/4EdsDcstdQl1ydwyS1MMRP
-	 Sx5RV4ypLA/flLI/92vODEtUiKbXfbhmzafs5cnskKLhIWpvp4MBNJ2IgCBHx4aJbaw==
+	t=1797360570;
+	b=gI5qtTD8MJV1MlP+iM+up6tqX23M6V3dmgCaaGMKad+V7zuj8Ip41BH0p73tZGNOsj2b
+	 FYbsYRJeuZXGhXpbCNUNuG+LoVE65Ec7eWoPQfu1hWZcZLhmUH+ZfMigrasN3bk3xZCbD
+	 UAj1a35X0U8fEZl5FV8NCajaHAf+yVJIrGriobcVKnVmAsC3468LekZiWaZkA/vhtJr6m
+	 ApVDsfsSPDR8yGGlqPip69+4ajH6XYSLPDe8mE8Lst2DGKHJeVksRJRmR4HZzSjSv4w7E
+	 habLN70bPzehIcdYcwPqR40IE/IztUQsD42phUM5k7ussPxLctDr00sGFWbcOr0gzaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360429;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hKkgIJMDonJu923uLWppiVubaLVI0LavrHFof8ThQnY=;
-	b=Cvm5tHvhBvRfntKHTy7f/et8A7KlBvfQhn1uPZ7yYnQ9MiMvOsM399Y+ANLSVyFBJGBp
-	 LWLlEko962kR+7fX9Zx20nfKASqVd+jiPHOSb/jQlel1ubFPxZ1yX+IDiUbZgw/0h2Ldu
-	 v8BKEr5nULEQzdPBH/GtYCvqQ9+zdWXZAnx9dSzYggIvYf9YJdVKIQOYEfWa6GzL4indq
-	 48wPKlINjaV8BZmuAFXYc9vHQpsljDjHAFwOzd1DAepdGgoXCjUYQqoJqZJr7iCD19wez
-	 niMH32Ez+F/jdB97CjODS8y4sQNl/D9lixHMzyUAFmbRxkEB2ULqcAhsbKle8qdSs+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360570;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=hb9McHY1UdNA6PiOFTkTAr0aiwFad5zN8SiMajGHfIMUf0JtjYxV0btJ4H5oHVpXG2lW
+	 9gFiXT0mhFMDVfcyRnZ2BeNuQZiCkPsR8cQvW325yyLttKbVe5r9Mo100g7xquyZUFoYr
+	 ihzjT+NZa7b4bDZK5xKGYS9SDnDLyuCZ5ilcK0ePsYxg+/tYXZQuFFc+I/+7zVkZWJ8gE
+	 tzRLM/8BjD0CmNXFM4guKEhv1vSI6HTBcWFI+HJ8M2HbqKfwtVoVE1EohxC1ODHjOVq+E
+	 6PAvmcBdGL9srGrxmzTdagWH7WY5lDhOfP/unnHE/qt+guGuEHEqQ5BnZz0ugz4ACNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fjDRFWV6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sXNeJOIS;
+	arc=none smtp.remote-ip=91.218.175.113
+Received: from mta0.migadu.com (out-113.mta0.migadu.com [91.218.175.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D1C606A339;
-	Tue, 15 Dec 2026 18:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C0E606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fjDRFWV6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 414C91F00936;
-	Tue, 15 Dec 2026 18:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360428;
-	bh=hKkgIJMDonJu923uLWppiVubaLVI0LavrHFof8ThQnY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fjDRFWV6mlf0NmLcycQH/meS/+BQR2ELoOLrGHUtB24LstSqgkbYrM3C23LLF0/+a
-	 CHFp7n99Y+y+qpOhm63/FU0YcUZ4UXL2R4XmGQWI6eBgbi++9UoygyA2srqK9QFWx6
-	 DqkMt8LHbpcVbin5LQYZ2J5MXN3omm53wq3NKHIEEAOqYfbA5bKLF1Fk9My15aAPxE
-	 SfqjG/lf0uD8Wuc1EQsDGWHjslELUwzI6vIbo+J77NnVekEG/duVqYMO+Wt0aZdysy
-	 WKiz6Mv0HUYXnLkimoihPqkW4j55j9gzkGOaqWhlG8OMLulllE8+GHsA0ObL+VebwX
-	 +QEtDfIK3/X1A==
-Subject: Re: [PATCH net v2] net/ncsi: keep the request alive through transmit
-From: netdev-bot+sashiko@kernel.org
-To: xuyuqiabc@gmail.com
-Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, xuyq21@lenovo.com,
- stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 18:47:07 +0000
-Message-ID: <179736042778.3136.2716143205370423987@kernel.org>
-In-Reply-To: <20261214064454.178863-1-xuyuqiabc@gmail.com>
-References: <20261214064454.178863-1-xuyuqiabc@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sXNeJOIS
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360566; v=1; x=1797965366;
+ b=sXNeJOISkmtJ5L7tEWQRE3rkU96MADJpXqY/Gv3LvID7B6GeE351TaH7Veow1fYMe/12io74
+ OQ5Y2PcqZNn/CK3IDiRH1dgbiNmdIkNCD4zvUYVldoL8dlwQ1esiRZcglE/b86MDMQXq05DwC0w
+ WK1Raj6DZ7O+AjbZy1FvAFQc=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,258 +58,196 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] ncsi_put_request() (net/ncsi/ncsi-manage.c) decrements the
-  shared counter with `--ndp->pending_req_num` after…
-- [Medium] net/ncsi: ncsi_xmit_cmd() returns error after RX or timeout
-  claims request
-
-Pre-existing issues:
-- [High] The patch does not cause this, but it is a real use-after-free.
-
---
-
-net/ncsi: keep the request alive through transmit
-
-This patch replaces the used and enabled flags in struct ncsi_request
-with a refcount. The sender now holds a reference across
-dev_queue_xmit(), and the armed timer holds a second one.
-
-RX, TX error and timeout decide who owns the timer's reference through
-timer_delete(). The last ncsi_put_request() detaches the skbs and
-updates pending_req_num.
-
-> diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
-> index b3ff37a181d73..7bea1fc732947 100644
-> --- a/net/ncsi/ncsi-cmd.c
-> +++ b/net/ncsi/ncsi-cmd.c
-
-[ ... ]
-
-> @@ -389,20 +392,20 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
->  	else
->  		eth_broadcast_addr(eh->h_source);
->  
-> -	/* Start the timer for the request that might not have
-> -	 * corresponding response. Given NCSI is an internal
-> -	 * connection a 1 second delay should be sufficient.
-> +	/* Keep the sender's reference until dev_queue_xmit() returns.
-> +	 * The timer owns a second reference which a response or a transmit
-> +	 * error can claim by cancelling the timer before it expires.
->  	 */
-> -	nr->enabled = true;
-> -	mod_timer(&nr->timer, jiffies + 1 * HZ);
-> -
-> -	/* Send NCSI packet */
-> -	skb_get(nr->cmd);
-> -	ret = dev_queue_xmit(nr->cmd);
-> -	if (ret < 0) {
-> -		ncsi_free_request(nr);
-> -		return ret;
-> -	}
-> -
-> -	return 0;
-> +	skb = skb_get(nr->cmd);
-> +	spin_lock_irqsave(&ndp->lock, flags);
-> +	refcount_inc(&nr->refs);
-> +	mod_timer(&nr->timer, jiffies + HZ);
-> +	spin_unlock_irqrestore(&ndp->lock, flags);
-> +
-> +	ret = dev_queue_xmit(skb);
-> +	if (ret < 0 && timer_delete(&nr->timer))
-> +		ncsi_put_request(nr);
-> +	ncsi_put_request(nr);
-
-[Severity: Medium]
-The sender's reference is now held across dev_queue_xmit(). Can this
-final ncsi_put_request() race with an RX softirq put on
-ndp->pending_req_num?
-
-Suppose ncsi_rcv_rsp() handles the response for this request before the
-sender gets here. That can happen with RX on another CPU, or if the
-kworker is preempted after dev_queue_xmit(). Then timer_delete() succeeds
-in ncsi_rcv_rsp() and only the timer's reference is dropped.
-
-The put above then becomes the last put. It runs in process context from
-ncsi_dev_work with IRQs and BH enabled. ncsi_put_request() does the
-decrement after dropping the lock:
-
-net/ncsi/ncsi-manage.c:ncsi_put_request() {
-    ...
-	driven = !!(nr->flags & NCSI_REQ_FLAG_EVENT_DRIVEN);
-	spin_unlock_irqrestore(&ndp->lock, flags);
-
-	if (driven && cmd && --ndp->pending_req_num == 0)
-		schedule_work(&ndp->work);
-    ...
-}
-
-In the ncsi_dev_state_probe_deselect state, ncsi_dev_probe() sets
-pending_req_num = 8 and sends 8 event-driven DP commands in a loop.
-
-The sender's final put for command k might run at the same time as an
-RX softirq final put for an earlier command j. That could happen on
-another CPU, or if the softirq interrupts the sender between the load
-and the store. Wouldn't one of the two decrements be lost?
-
-If so, pending_req_num would never reach 0 and schedule_work(&ndp->work)
-would never be called. The probe and config state machine would then
-stall.
-
-Before this patch, the success path of ncsi_xmit_cmd() never did the
-final put, so the decrement only ran from RX or timer softirq.
-
-ncsi_put_request() already holds ndp->lock at this point. Could the
-decrement and the zero test be moved inside the lock?
-
-> +
-> +	return ret < 0 ? ret : 0;
->  }
-> diff --git a/net/ncsi/ncsi-manage.c b/net/ncsi/ncsi-manage.c
-> index c5cf2ca0385c1..514271950125e 100644
-> --- a/net/ncsi/ncsi-manage.c
-> +++ b/net/ncsi/ncsi-manage.c
-
-[Severity: Medium]
-If dev_queue_xmit() fails but timer_delete() returns 0, the timer
-reference already belongs to ncsi_rcv_rsp() or ncsi_request_timeout(),
-and that path will complete the request. Should ncsi_xmit_cmd() still
-return the negative ret to its caller in that case?
-
-For a netlink driven request, ncsi_send_cmd_nl() treats any non-zero
-return from ncsi_xmit_cmd() as a send failure. It then calls
-ncsi_send_netlink_err() with the same snd_seq and snd_portid.
-
-By then ncsi_request_timeout() may already have sent
-ncsi_send_netlink_timeout() for this request. Alternatively,
-ncsi_rcv_rsp() may have replied through ncsi_rsp_handler_netlink() or
-ncsi_send_netlink_err(). User space would get two contradictory replies
-for one command.
-
-For an event driven request, the callers in ncsi_probe_channel(),
-ncsi_configure_channel() and ncsi_suspend_channel() take their error
-paths on a negative return. For example, in
-ncsi_dev_state_config_oem_gma, ncsi_configure_channel() moves nd->state
-to ncsi_dev_state_config_clear_vids and calls schedule_work(&ndp->work)
-right away. The other callers jump to error and set nd->state to
-ncsi_dev_state_functional.
-
-timer_delete() does not wait for a running callback, so the timeout
-handler or RX may still hold the last reference when the sender
-returns. Its final ncsi_put_request() later decrements
-ndp->pending_req_num and calls schedule_work(&ndp->work) again.
-
-The next state may already have set pending_req_num = 1 for a new
-command. In that case the stale decrement takes it to 0 early, and the
-real completion of the new command then underflows it. Doesn't that
-put the state machine out of step?
-
-With this patch the transmit error path no longer always owns
-completion of the request. The return value still assumes that it does.
-
-The window is narrow. It needs a negative errno from dev_queue_xmit()
-after the timer has fired or a response has been matched.
-
-Would it make sense to return 0 when timer_delete() fails? Then only
-the path that owns the timer reference reports the outcome. Or is there
-a reason the caller has to see the transmit error here?
-
-[ ... ]
-
-> @@ -435,33 +432,16 @@ static void ncsi_request_timeout(struct timer_list *t)
->  	struct ncsi_cmd_pkt *cmd;
->  	struct ncsi_package *np;
->  	struct ncsi_channel *nc;
-> -	unsigned long flags;
-> -
-> -	/* If the request already had associated response,
-> -	 * let the response handler to release it.
-> -	 */
-> -	spin_lock_irqsave(&ndp->lock, flags);
-> -	nr->enabled = false;
-> -	if (nr->rsp || !nr->cmd) {
-> -		spin_unlock_irqrestore(&ndp->lock, flags);
-> -		return;
-> -	}
-> -	spin_unlock_irqrestore(&ndp->lock, flags);
->  
-> +	/* The timer expired, so neither RX nor TX cancelled it. */
->  	if (nr->flags == NCSI_REQ_FLAG_NETLINK_DRIVEN) {
-> -		if (nr->cmd) {
-> -			/* Find the package */
-> -			cmd = (struct ncsi_cmd_pkt *)
-> -			      skb_network_header(nr->cmd);
-> -			ncsi_find_package_and_channel(ndp,
-> -						      cmd->cmd.common.channel,
-> -						      &np, &nc);
-> -			ncsi_send_netlink_timeout(nr, np, nc);
-> -		}
-> +		cmd = (struct ncsi_cmd_pkt *)skb_network_header(nr->cmd);
-> +		ncsi_find_package_and_channel(ndp, cmd->cmd.common.channel,
-> +					      &np, &nc);
-> +		ncsi_send_netlink_timeout(nr, np, nc);
->  	}
->  
-> -	/* Release the request */
-> -	ncsi_free_request(nr);
-> +	ncsi_put_request(nr);
->  }
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Now
-that an armed timer holds a request reference, what happens if
-ncsi_unregister_dev() runs while a command is outstanding?
-
-ncsi_register_dev() sets up the 256 request timers in ndp->requests[]
-with timer_setup(). ncsi_unregister_dev() frees ndp, timers included,
-without shutting any of them down:
-
-net/ncsi/ncsi-manage.c:ncsi_unregister_dev() {
-	dev_remove_pack(&ndp->ptype);
-
-	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
-		ncsi_remove_package(np);
-
-	spin_lock_irqsave(&ncsi_dev_lock, flags);
-	list_del_rcu(&ndp->node);
-	spin_unlock_irqrestore(&ncsi_dev_lock, flags);
-
-	disable_work_sync(&ndp->work);
-
-	kfree(ndp);
-}
-
-Say ncsi_xmit_cmd() armed nr->timer within the last second, for a
-netlink NCSI_CMD_SEND_CMD or for an event-driven command from
-ncsi_dev_work. Can ncsi_request_timeout() then fire after kfree(ndp)?
-
-If it does, it reads nr->ndp and nr->flags from freed memory. For
-netlink requests it also reads nr->cmd and walks the freed package list
-through ncsi_find_package_and_channel().
-
-It then calls ncsi_put_request(). That takes ndp->lock, writes nr->cmd
-and nr->rsp, and may call schedule_work(&ndp->work), all inside the
-freed ndp.
-
-The outstanding nr->cmd skb (including the extra skb_get() reference)
-and any nr->rsp also appear to be leaked.
-
-Triggering this needs a privileged driver unbind or module removal
-within about a second of an outstanding command.
-
-Would it help to call timer_shutdown_sync() on each request timer and
-release the pinned skbs before kfree(ndp)?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214064454.178863-1-xuyuqiabc%40gmail.com
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
