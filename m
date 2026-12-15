@@ -1,107 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322653;
-	b=4VmHi3ZoU1zP8sDXrqQ7M9zhytWPONsIuUIFpyNST8E1NABJreLTEqUZ1uRGJDi2F5vT
-	 lbmGjznX2OQx1hoG0BVmdNjNM2uA5OsKpLfzhyLcUmQL8AVZV2qg2iq/395kR1DQwBuwJ
-	 xKcCbZqfn3QBt97HUtyuc9y25+gZo/tMpcEoKqgQX7HZw4FkcZf5HXgScYt2vkPvCeiO1
-	 MpJk6H8feBbkpNjwjis6h7MNX7GIp7eFUs4N0l9U6Rf/pB1qNKfDl2xxz5ob55PbjaF9F
-	 +z6qFeEp9+BMHboWcaXgwHDs7pbWbV2oXp2m/i0vII7noitHlbSlKNlZE7XjrH+27Hw==
+	t=1797322807;
+	b=WlGNvgHklPEiL+fHZVQ3gOf1a71RpoM6vWxAHUiXa2VFQGsSicXe8rVgLV2cvp4qWTi3
+	 ez3TWk+t+RpswDhpiBkeMU88OtlFuJUSY0W9yYcfeM0l3/fgG2uTF0kaf+O/e5Lr/vgvp
+	 0QCyEorVmWkYgKR+Ya3NTmVSw471coaLR+qhdMUVJxAv+x4tGEw+OscbDqsbJeP76es/p
+	 SXSh9AymkzXAVnvZrqZzTF04f5FxGmB3BoZT7+UYiTGxwfvNA9EVbqBKplBTZ3JlPowqg
+	 nm7GvqrR0Bo98GtDDBh8KNd43smNsiOtNNlJrh9po6TLZHLFMo9w8VTDiE/JrTJDNGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322653;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=zyJELT1guCVXKfiIX3DGav3WR8myxgZCwtnOQodfl1U=;
-	b=hRH63TC4MrN17RfMcwA0GN1zWsj74kUiw2jqyjKMGBD0YnOK5PmcquF2/wJDmNJr0dmq
-	 LgzuWdntap77kiLVui+9F7q1QE5rU0I5eewVsPNdRsAvRiDetKiyYZijHJx92mYRo76fS
-	 POGld+ccrPX/CsdIIPE9pghzX5LwH4OkjQKRvjggJvztLr8M6XAZaIkpFxoKGh9LwEC9h
-	 pcDtLhn6EpqdUMs8u6tUe8KEJ4uys+oaOHZdSFR190AFG7HrLOZ5rMTJlRRgxMUwTxDmp
-	 jfm8rhZuKL5FO/aRJPZaEL1ufka7tSLk/MBCq6HNAQH4uyvFWEE9K+zD+BFg2g3GnJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322807;
+	h=DMARC-Filter:X-UUID:X-CID-CACHE:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:
+	 X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:
+	 X-CID-RHF:X-UUID:Received:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=GzSnzhaGSlpDUpotFbb9k/uhQXz51XS4OBj3ROQ0+Z0=;
+	b=OV+sHToQv4vysQ7sZsppICcXrK5v1GcZgqxE4nl12I+ekAUaC4zkNXtjLodOCqXyPqRm
+	 uLbPUv9Q0jzcL7bZ/Ob9B9VN1RI3Wf1jr7AFQzI+OFw8VDIz2yHlSRdSCM55/lENiazGp
+	 IiGkATnyk5gDn8U0++rYeyzK0JWNfd7YkzRZwiSuS9cV/6HrIrHAGYzxkw6BzNOBF830U
+	 brF/a3Pd9EwscY/Z3Vnp7xVyvwZDkf4pCJ1G8SpDH/IijDbycMybUB4i+DVpm+hnGXKma
+	 ubk3iVuyNFCJ2Rq49zwSz/d60oClwTFxe8YfCzIp1ymNcXu7ImyGapWeto4O7U69NiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v2qP/zs0";
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef22.compal.com (exmail3.compal.com [59.120.207.196])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8298606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8298606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2qP/zs0
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b589050416so663355c88.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:17:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797322652; x=1797927452; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zyJELT1guCVXKfiIX3DGav3WR8myxgZCwtnOQodfl1U=;
-        b=v2qP/zs0jcvnAAdPK3jhsuUSvp/fBh7t6mMrF3sdkVd9OgkSBdva6/mxGn0jsljk37
-         Srx4x+ggnHFKbVYwORKdmbqz4Zj9Nn9xUDOYmSyDqsiJdjZpsrQxyhDMJNkiYZFRnvYJ
-         wDU0Inyp0271i5pgZtNr39HjqhvLI7jYgXFm7tsIFJKj9gXPYt+z6iCE1HevjPw4BfRg
-         Icz5el6uSx6+u8KCGEpHyP6Rk/yRKjRINKqhhLjCGJG+xsYnr8QItfYWHMommlA4ZshV
-         NbcPcS/AiysYnWnOjHw+V/UWukzh7D78g2gccioSxLOBwvGoo0f9HzXr/EU3ekAB8Har
-         MyAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322652; x=1797927452;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zyJELT1guCVXKfiIX3DGav3WR8myxgZCwtnOQodfl1U=;
-        b=M5EHw2H8U7DBR2KYS4Bgl8FRE0Hfs89rCYPU1x9GcoVjDlkgahe/lmmLN+jqzcc+UN
-         yC0WrR3cYINpoxsK1fWzvr95i7Cj792mOlAhLlptOz9XYS96V9i88bNQgUQ/SxDe6YsZ
-         9GHtjLSQTjPYAhiQ0f2oia4idF5QoaTg0VK3L5wz4yg96PkuMDuvz8Dz1Eww58QR3alu
-         In0ADZ64ZM4b7zW9cWtf3vcTgK4cWZW6OELvlHgr7jwaP+mf0t4auOwrKIiTQE3uNFWq
-         ho38p9zxsHC+w/hF3NNUV5lSK/pefR2AKoQB8pZsUEhgOq24CQd+FHAtU5DGHOJ7LMqo
-         dIUQ==
-X-Forwarded-Encrypted: i=1; AL+hErGH78fFOtiFImdVJ++VSUIgovwwuw1uuRCjf77OQiwlTFkvddhGNSZkSBfvM3ANkMEyg5hNyHA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qWH/QLpDR66PJivMWM8oBvz3yXhSdCzUxKG381kECbltPAXVS
-	0Mpx9CnKewTlqDqGJTRcnhNS9S46wyw1nw1YPHWBSmhbvOw8gd82lVyw
-X-Gm-Gg: AZFdTZfPb8KEz98+Q8Ny3EBFmzoPJ9Lw19telDupuK+b6Svm2xl3cvEFl8AR5N5zk5v
-	zZ2TjufvA5xJV93NqUQPFFEdI0IKv2jyCYITykk3b9HF35ruwYn7tawBFDncrDI5yO75FgUgRsq
-	7BJeyVCM2ce2/AXLY+nRGz8c8xYLTHLV9dflNjC8BGtirc65EwMsxeRAh+yukZiQ+PKtN0lWOrU
-	p/Z8PJ+kbcAJzaXSwbAHCaFe8LD2366hcF69bCOYBGqFJXbcuD8dGVyZ+NYOn6KQK2gJ1phWNcF
-	CRXW8qe84SW0hYkpY+8bZeIT9PRejJ3LvtQX3KPYR4kDYoKGvDKxnvaqiVNiowMdOZRY/0sNHVl
-	6o6g51sLp1rgpz4YI/u9NAzvJKJtHgZRK3N9WuDxmgOGmiHTQZypUN0Gp3NHa3b85wQBTkmGo8l
-	4CHUpsTdahfkoF6zktWL+HSq6JeG/tWM1T2mnnLfPdKS//xfXkL5IC5QDjCiArOUfvQkI0P1D2C
-	Wx/mHaAJTjYLoZSmWMkMqLY0LYuciF1bESRdKCE/PbtcI/CGms7kjAp/zYgn318XOed7P8Y11mk
-	AQZnTBsmb6QfApGdcz4ORvpyIeIU7DB5fncnJENehjofOpGXoTf4YWoSzHTKylROuzRHKwnXPyH
-	I9GB8K9AjpuetejO72fu2WqvRZ3+V1ug=
-X-Received: by 2002:a05:701a:6982:10b0:1b7:7bba:4245 with SMTP id a92af1059eb24-1b77bba43a5mr2757909c88.4.1797322651903;
-        Tue, 15 Dec 2026 00:17:31 -0800 (PST)
-Received: from mariano-dell.taild6b28d.ts.net ([190.246.206.79])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm2736449c88.1.2026.12.15.00.17.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:17:31 -0800 (PST)
-Sender: Mariano Baragiola <mariano.ignacio.baragiola@gmail.com>
-From: Mariano Baragiola <mbaragiola@linux.com>
-To: matttbe@kernel.org
-Cc: Felix Maurer <fmaurer@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Hangbin Liu <liuhangbin@kylinos.cn>
-Subject: Re: [PATCH net-next v4] selftests: net: hsr: reject duplicate ping replies
-Date: Tue, 15 Dec 2026 05:17:25 -0300
-Message-ID: <20261215081725.3078123-1-mbaragiola@linux.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <27258368-bb36-4a1a-8585-7d1372daafb1@kernel.org>
-References: <20261214141336.2299286-1-mbaragiola@linux.com> <27258368-bb36-4a1a-8585-7d1372daafb1@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3592B606A31D;
+	Tue, 15 Dec 2026 08:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3592B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: 52874422f86011f1a87c2323a98e90a4-20261215
+X-CID-CACHE: Type:Local,Time:202612151620+08,HitQuantity:3
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:5d1f7e1d-f21b-4908-a799-cf51d56cb6a4,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:d12e7480-c576-464b-9e08-55dc2457f29e,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 52874422f86011f1a87c2323a98e90a4-20261215
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef22.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 198601111; Tue, 15 Dec 2026 16:20:01 +0800
+X-UUID: 4f5c482ef86011f1907ca11d1ee29896-20261215
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:548e9590-5c0b-416b-905b-b380e7e0eef7,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:9a7c62a1-2272-47bd-bf60-009102bc67fd,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
+	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 4f5c482ef86011f1907ca11d1ee29896-20261215
+Received: from sdbmbx11.tpe.compalcomm.com [(10.113.2.135)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
+	with ESMTP id 1594565417; Tue, 15 Dec 2026 16:19:55 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX11.tpe.compalcomm.com (10.113.2.135) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 15 Dec 2026 16:19:53 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Tue, 15 Dec 2026 16:19:53 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "loic.poulain@oss.qualcomm.com" <loic.poulain@oss.qualcomm.com>,
+	"ryazanov.s.a@gmail.com" <ryazanov.s.a@gmail.com>,
+	"johannes@sipsolutions.net" <johannes@sipsolutions.net>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "wen-zhi.huang@mediatek.com"
+	<wen-zhi.huang@mediatek.com>, "shi-wei.yeh@mediatek.com"
+	<shi-wei.yeh@mediatek.com>, "Minano.tseng@mediatek.com"
+	<Minano.tseng@mediatek.com>, "matthias.bgg@gmail.com"
+	<matthias.bgg@gmail.com>, "angelogioacchino.delregno@collabora.com"
+	<angelogioacchino.delregno@collabora.com>, "horms@kernel.org"
+	<horms@kernel.org>, "corbet@lwn.net" <corbet@lwn.net>,
+	"skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, "Yu. Robert (GSM)"
+	<robert_yu@compal.com>, "Chang. Jeff (GSM)" <Jeff_Chang@compal.com>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v15 6/6] net: wwan: t9xx: Add AT & MBIM WWAN
+ ports
+Thread-Topic: [PATCH net-next v15 6/6] net: wwan: t9xx: Add AT & MBIM WWAN
+ ports
+Thread-Index: AQHdjG0P5u5uEQS/QEWqkqG9AOLCgg==
+Date: Tue, 15 Dec 2026 08:19:53 +0000
+Message-ID: <4fc07f13fee4400d9d3669d56e9e7ef0@compal.com>
+References: <20261209-t9xx_driver_v1-v15-6-14d1ca382e75@compal.com>,<179716256649.3136.10072426063613720663@kernel.org>
+In-Reply-To: <179716256649.3136.10072426063613720663@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30382.006
+x-tm-as-result: No-10--9.235100-8.000000
+x-tmase-matchedrid: xOmkFxUSbL8uv++HU7VXryRFbfQbCufdN0X64jGy2dbsEpKlvft9qgKF
+	pf1LqO8KkyzJMuTpdeviCKEWLpl9v6mB2BURBR753Zys1HyaJNQI0vFC1nBlnkhGs13Bi4vqbSL
+	vWXHFfnZZx3ZmX9P1OML/TVxYtvAcJr4MetZ5q6DwsL8dBaNbaemKrbHAvesXg1F50rP9cBnNaD
+	gA3DlbsO/1EJGUI5pvfuSbj3JX2h56rTqyWXzhENcjNr80SqOVEktOOyJr/gfykUQ3+1QpKf7EG
+	YYCQoXg0mBu7EWIkV6v448i2UhIdGvEEtujrLR3b9B0a4XF/0+vfe6AKVPc3vVG52rL0Act3nc0
+	6/N6fIn+BORFjt8sC1GAjJTNWUXfKr4gOEq79xY5z9yWarHTmi05C07iaNEQvEUkjKSnCoPjWP7
+	ajRTxQSst7RNR35EB1PfX3bnzidBJgCmvore+f7U8TmAPcrnvqfBR3V0kMFoPm15xyht8lST5U3
+	lJ4T8KrNJuAjeDQg1aOxpgjiWHdfix+FT6Ulfr72P3/h4gq5LLih9+nHaiyAc8VBZ1RYAW7GJKs
+	Q1kX3GgrpYnSKGZv945djMfeLTr3/Zqs3BMsOw=
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--9.235100-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30382.006
+x-tm-snts-smtp: 0B5BA13E113C5F824F648F019C1B857C2ED32B3C0AB0828F9D4A8717BE2DA7312000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,57 +145,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Matt,
-
-> Correct, but then why did you send the exact same code from v3? We don't
-> want selftests introducing flakyness.
-
-You're right. I wanted to document the local reproduction, but I
-should have investigated the cause before resending. Sorry for the
-noise.
-
-I traced the duplicate delivery on a debug kernel using kprobes on
-hsr_register_frame_out(), hsr_get_seq_block() and
-hsr_check_duplicate().
-
-In one case, two copies of HSR sequence number 64589 arrived on
-different slave interfaces 347 us apart. Both reached the master
-port. The first arrived when the bitmap block was 400 ticks old,
-the second when it was 401 ticks old (HZ=1000).
-
-hsr_get_seq_block() expired the block between the two copies and
-returned an empty bitmap for the second one. I observed the same
-behaviour with another pair 876 us apart.
-
-This appears to be a consequence of ageing the block from its
-creation rather than ageing individual sequence numbers.
-
-Felix described the same effect for PRP in commit 8908c3c8cef
-("selftests: hsr: Add tests for more link faults with PRP"), where
-the test explicitly tolerates occasional duplicates.
-
-The comment above hsr_check_duplicate() also notes that the
-requirement to prefer accepting an occasional duplicate over
-rejecting a legitimate frame is explicit for PRP, and applies the
-same reasoning to HSR.
-
-I tried refreshing the block timestamp locally. That eliminated the
-failures in 30 consecutive runs, but it can also keep stale sequence
-numbers alive and cause legitimate frames to be dropped after a
-sender restarts. I don't think that is a safe fix.
-
-Is occasional duplicate delivery at the block expiry boundary also
-considered acceptable for HSR? If so, would a separate deterministic
-test for duplicate suppression be preferable to enforcing zero
-duplicates in the existing long ping test?
-
-I don't see a reason to exempt debug kernels specifically, as the
-expiry mechanism is not specific to debug builds.
-
-I'll hold off on another revision until we agree on the expected
-behaviour.
-
-Thanks,
-Mariano
+T24gU3VuLCBEZWMgMTMsIDIwMjYgYXQgNzo0OSBQTSBuZXRkZXYtYm90K3Nhc2hpa29Aa2VybmVs
+Lm9yZyB3cm90ZToNCj4gQ2FuIHRoaXMgd2FpdCBsZWF2ZSBvdGhlciB1c2VycyBvZiB0aGUgc2Ft
+ZSBwb3J0IHN0dWNrIGluIEQgc3RhdGU/DQo+DQo+IFRoZSBjYWxsIGNoYWluIGlzOg0KPg0KPiB3
+d2FuX3BvcnRfb3BfdHgoKSAgICAgICAgICAgICAgICAgICAgLyogbXV0ZXhfbG9jaygmcG9ydC0+
+b3BzX2xvY2spICovDQo+ICAgbXRrX3BvcnRfd3dhbl93cml0ZV9ibG9ja2luZygpDQo+ICAgICBt
+dGtfcG9ydF93d2FuX3R4KCkNCj4gICAgICAgbXRrX3BvcnRfY29tbW9uX3dyaXRlKCkNCj4gICAg
+ICAgICBtdGtfcG9ydF93YWl0X3R4X3NwYWNlKCkgICAgIC8qIHdhaXRfd29rZW4oTUFYX1NDSEVE
+VUxFX1RJTUVPVVQpICovDQo+DQo+IFRoZSBsb29wIGVuZHMgb25seSBpbiB0aHJlZSBjYXNlczoN
+Cj4NCj4gICAtIGEgVFggY29tcGxldGlvbg0KPiAgIC0gYSBwb3J0IGRpc2FibGUgdGhhdCBjbGVh
+cnMgUE9SVF9TX1dSDQo+ICAgLSBhIHNpZ25hbCB0byB0aGUgd3JpdGVyDQo+DQo+IFRoZSBtb2Rl
+bSBjb3VsZCBzdG9wIGRyYWluaW5nIENMRE1BMSBUWFEoMikvVFhRKDUpIHdpdGhvdXQgdGhlIEZT
+TSBtb3ZpbmcNCj4gdG8gRlNNX1NUQVRFX09GRi4gSW4gdGhhdCBjYXNlIHRoZSB3cml0ZXIgc2xl
+ZXBzIGhlcmUgaW5kZWZpbml0ZWx5IGFuZA0KPiBob2xkcyBvcHNfbG9jayB0aGUgd2hvbGUgdGlt
+ZS4NCj4NCj4gTWVhbndoaWxlLCBwb2xsKCkgb24gdGhlIHNhbWUgcG9ydCBibG9ja3MgaW4gd3dh
+bl9wb3J0X2ZvcHNfcG9sbCgpIG9uDQo+IG11dGV4X2xvY2soJnBvcnQtPm9wc19sb2NrKS4gQSBz
+ZWNvbmQgd3JpdGVyIGJsb2NrcyB0aGUgc2FtZSB3YXkgaW4NCj4gd3dhbl9wb3J0X29wX3R4KCku
+IEJvdGggb2YgdGhvc2Ugd2FpdHMgYXJlIHVuaW50ZXJydXB0aWJsZSwgc28gdGhlIHRhc2tzDQo+
+IGlnbm9yZSBTSUdLSUxMLiBUaGV5IGNhbiBhbHNvIHRyaWdnZXIgaHVuZyB0YXNrIHdhcm5pbmdz
+IHVudGlsIHRoZSBmaXJzdA0KPiB3cml0ZXIgaXMgc2lnbmFsbGVkIG9yIHRoZSBwb3J0IGlzIGRp
+c2FibGVkLg0KPg0KPiBUaGUgY29tbWl0IG1lc3NhZ2Ugc2F5cyB0aGlzIGlzIGludGVudGlvbmFs
+Og0KPg0KPiAgICJMaWtlIHRoZSB0N3h4IC50eCBwYXRoLCB0aGlzIHdhaXQgc2xlZXBzIGludGVy
+cnVwdGlibHkgdW5kZXIgdGhlIFdXQU4NCj4gICBjb3JlJ3Mgb3BzX2xvY2ssIHdpdGggbm8gdGlt
+ZW91dC4iDQo+DQo+IFdvdWxkIGEgYm91bmRlZCB0aW1lb3V0IGJlIHdvcnRoIGFkZGluZyBoZXJl
+PyBJdCB3b3VsZCBjYXAgaG93IGxvbmcgdGhlDQo+IG90aGVyIG9wc19sb2NrIHVzZXJzIHN0YXkg
+YmxvY2tlZC4NCg0KVHJ1ZS4NCg0KQnV0IGl0IG5lZWRzIGEgbW9kZW0gdGhhdCBoYXMgc3RvcHBl
+ZCB0YWtpbmcgVFggZGF0YSwgYW5kIHRoZSB3cml0ZXINCml0c2VsZiBpcyBub3Qgc3R1Y2s6IGEg
+c2lnbmFsIGVuZHMgdGhlIHdhaXQgYW5kIHJlbGVhc2VzIG9wc19sb2NrLCBhbmQgYQ0KcG9ydCBk
+aXNhYmxlIGVuZHMgaXQgYmVmb3JlIHd3YW5fcmVtb3ZlX3BvcnQoKSB0YWtlcyB0aGUgbG9jay4g
+dDd4eA0Kd2FpdHMgZm9yIHF1ZXVlLT5idWRnZXQgdW5kZXIgdGhlIHNhbWUgbG9jaywgYWxzbyB3
+aXRoIG5vIHRpbWVvdXQsIGFuZA0KZG9lcyBzbyBmb3Igbm9uLWJsb2NraW5nIHdyaXRlcyB0b28u
+DQoNClRoZSB3YWl0IGlzIHRoZXJlIG9uIHB1cnBvc2UuIEFuIGVhcmxpZXIgcmV2aWV3IG9mIHRo
+aXMgc2VyaWVzIHJlcG9ydGVkDQppdCBhcyBhIGJ1ZyB0aGF0IGEgYmxvY2tpbmcgd3JpdGUoKSBm
+YWlscyB3aGVuIHRoZSBxdWV1ZSBpcyBmdWxsLCBhbmQNCmFza2VkIGZvciB0aGUgYmxvY2tpbmcg
+cGF0aCB0byB3YWl0IGZvciBzcGFjZSBpbnN0ZWFkLiBBIHRpbWVvdXQgd291bGQNCmJyaW5nIHRo
+YXQgZmFpbHVyZSBiYWNrLiBUaGUgV1dBTiBjb3JlIGRvZXMgdGhlIHNhbWUgZm9yIGEgYmxvY2tp
+bmcNCndyaXRlOiB3d2FuX3dhaXRfdHgoKSB3YWl0cyBmb3IgVFggcm9vbSB3aXRoIG5vIHRpbWVv
+dXQuIEEgY2FsbGVyIHRoYXQNCmRvZXMgbm90IHdhbnQgdG8gd2FpdCBjYW4gdXNlIE9fTk9OQkxP
+Q0ssIHdoaWNoIG5ldmVyIHNsZWVwcyBmb3Igcm9vbQ0KaGVyZSBhbmQgZ2V0cyAtRUFHQUlOLg0K
+DQpBIHRpbWVvdXQgd291bGQgbm90IGZyZWUgdGhlIG90aGVyIHVzZXJzIGZvciBnb29kIGVpdGhl
+cjogYSB3cml0ZXIgdGhhdA0KcmV0cmllcyB0YWtlcyBvcHNfbG9jayBhZ2FpbiBmb3IgYW5vdGhl
+ciBmdWxsIHBlcmlvZCB3aGlsZSB0aGUgbW9kZW0gaXMNCnN0YWxsZWQuDQoNClRoZXkgYmxvY2sg
+YmVjYXVzZSB3d2FuX2NvcmUgdGFrZXMgb3BzX2xvY2sgd2l0aCBhIHBsYWluIG11dGV4X2xvY2so
+KSBpbg0KcG9sbCgpLCBvcGVuKCksIGNsb3NlKCkgYW5kIHdyaXRlKCkuIFNvIEkgdGhpbmsgdGhl
+IGZpeCBiZWxvbmdzIGluIHRoZQ0KV1dBTiBjb3JlLCB3aGVyZSBpdCBjb3ZlcnMgYWxsIGRyaXZl
+cnMsIGFuZCBub3QgaW4gdGhpcyBvbmUuIElmDQpuZWNlc3NhcnksIEkgY2FuIHNlbmQgdGhhdCBh
+cyBhIHNlcGFyYXRlIGZvbGxvdy11cCBwYXRjaC4NCg0KVGhhbmtzLA0KSmFjaw==
