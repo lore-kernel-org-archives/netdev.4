@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797361690;
-	b=Z4SnGAqGZBG+N/uBldM9vLAYvZf88K+mqu0fdrTTRhFW7hlgeBgvWMiI8YK+kEuoeyjK
-	 S7P2KPt4X2/mI0D9+NjgXyRM6tjRvp8TGRTuwIZNyIHQuGJorOicILpwbjZYH7pzvVsm6
-	 xP0g5SHM/OoL4414itb5/+4bUcCPPUPyPHGyGODjnyo4jVhSYG7H2QpQhnAgxMbagEVkG
-	 VQ+IzJe12DR+nrVK/vUy21tEzjZ2vltXGok7NaJlnXr733tmWDsIjicUq6/eD+oGybfgg
-	 FDBDQ38RE+zPER0GJM1rgJwhzqEXHy6unC00wsPL5h/nPstkZVdGgrJUtLY5H6UP6Xg==
+	t=1797361898;
+	b=Au4YFobqYZR5RxHufW66IsYDy6XE2BZH9AscESl8A0zHp1txeZYR7AJeQNmDUwmsEJic
+	 7LYjBR7kWYgPx3ufHg0Xw5BudAhmtqf7D7XJiUq4NNVqNrXF89oXCgkS0jAPp3/0HBrxu
+	 FH2MvhKFDN/2kSwBWG0KR4UNI1TL6GuZwv84vdI7OkMiGjXioIIWTi2jRE/3AQ4ImsDaL
+	 uuiIAkRZvqEK4kQVck/DrZNrobu3fgS5iVTD2PvEDEdrGaSw8Mak3OXiiNYQhhY5y8ufF
+	 2XeYIYN2DgiFRDdkHgLpbeJUleh0rZzIhNNOWHTT5Ryyp/BLi65OT2UDtxhtJaIafrQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361690;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=C0/Nk73mgs5BHz/+oqVXyabuDk8GcW76bRRcu0EgGS8=;
-	b=KMUQAgeHpnVHD7h6MvmUrLTOfrYCie57MMwG3rtLn9kFwKsgCFFLwgajfG7OBQQI93hs
-	 4NA7obFjA9wJAmgN9+M5K7/c0Pidn11i9UTJZ9XJsezH8qDKK1PQ4qtLUmsIIHln5+7o+
-	 TTzUJ0CrXkVb++AudEK2A7lUMG0MOntA/Vrvqw3e0CdazXGYWaHq7MH06aUUj03ydoP71
-	 ayxPbO9iCFKarQ9gVmW6S/bQ/CVcVh5ODyudotPb7IGfDmQttnS1JVpCeLlSvIqfX++on
-	 QgNe1XuBPwP13UXZylZAdm8FWw70z9LVdbQsI0LQ0GaeJC6pzjIUioRAmpbzmQrGqGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361898;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/rG4lRzWV7OV6sZY2wcWVlHSbW+r7bCNb3JdxnMt74g=;
+	b=KDZuavYuCS7czicV0rVVEVFmZlz1RMjl+1SJwFdwwf643qZE2m8ctQFy80b2L4i+h94b
+	 mZGHi3zaLh2azLNh67wA+PeLNu7w9/TTCGf6fkomabBRciQVqobroloIjqvZEVMBdkvj0
+	 mG5oLfBrLHRfCZUeMc59x5RB+Va1k4cw84Qe/qxwMSOwFXfXezysfD4rjD/r49Mn3UJ+4
+	 ZieZGvQezZu53IaJgpOax/pmyO4WtQ5BL+Yb2xHKu9BqzLN78oVAWPE3/dzI1pJ9g5yXn
+	 peFaXoSv7vTcBw0M7KPMGwglpCkANCAD2rnECvv/IBFfRrztKSpBKO1iZNpo81eRlFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=YwkDhhwm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=efjcD9zb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.53
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013053.outbound.protection.outlook.com [40.107.159.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEA2606A321
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AEA2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C485606A31D;
+	Tue, 15 Dec 2026 19:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C485606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=YwkDhhwm
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so691880b3a.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:08:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797361688; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ft5HJyRzWm+N1j9tCRYXQMiXPsEcpzTTRYNyQsOVXc2GljWHY9VsjJ21HeOGP3cD+v
-         VwUXN8b48dT9SrMWym6I37H+nZV/55M2rQ5ubyPfqUpoQmlb3C/A6UijRoeZuJXOZL/7
-         AsH68qDjdqKQkliRqvmLBImKJ/0LYX7lNDWadfSuvH7DGun+9bA1o8GrJNa+utEy3bt2
-         qiU/7k50WYkcA4TkCYmSaQwCgg1pXJOEhRJBBbl6es5/VDeTHeWqxFJmJdk9kU+1vTCy
-         j9Am7KkHP63O8gEhTVblGovcLuXACP91+3sTmbptNSNJp0Z9YB0VG1iQn3rMYe2BFcME
-         g2KQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=C0/Nk73mgs5BHz/+oqVXyabuDk8GcW76bRRcu0EgGS8=;
-        fh=LKz6V3w5++odm+sGqqX+yXEuNrtQ1rj5ZfQmxa/UCZY=;
-        b=r9TEOzt/YsDxgxhnabnfzq+BWG6RjTAvZ/lDdiUNCryDF1Ti/n/rs1/rHCKR8I3D7a
-         3lKSfhIctMc2oyhIinkUrJRo6tZ9+72LnxZWUNG4Ddsz27UzcVhqHewhs4g3f0hTRew6
-         4d4xGk3NLRn+rxJF3ub+ceI8YTc/ZlVMNMs2sGJjgQjwz0n5eQURL53/ujsuQyR7en6K
-         gOeEJDvxlync14wt39d0hi/lf58gmZwDQcP6lOn134hW2hldIvvkJ6Km4b3lw3COEENg
-         fUUCbjO0VgdPY5dntpbim6GoFWaXj6yphoyG91S8n2ZOsh6TPW1s8KenBj21NguHMzQT
-         ibFQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797361688; x=1797966488; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C0/Nk73mgs5BHz/+oqVXyabuDk8GcW76bRRcu0EgGS8=;
-        b=YwkDhhwm923UfxM0EglmvQEjx9FwXio608UhEbH2ggxLrxDqWvVusAQBqY6v0Ogvc5
-         GzRqiXA2t9DY2PECH2a6V4iFjE/wRlvLSkff2BPWeijVPxcQrKcOIKWvuLMTEX8jFVDL
-         nHnfIrOZZvsH1QrI6jR9ilQJXodHuVGdsr9JU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797361688; x=1797966488;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C0/Nk73mgs5BHz/+oqVXyabuDk8GcW76bRRcu0EgGS8=;
-        b=xsjh5Zw+n1qrLw6xP03EaMBtPu+/Kgi9LZUbNabrGp/sj5zz0y4SRStoUIkRIBnxmk
-         RpvwSLj2bnGCAW67kIqwAhwuzF/NrbFD+5nAvfYfKyohfWoSgGYpDPnxpU4RjE9Rlr7R
-         Qc/7Zj0R538yy3YbCJoo2yIsky3r18Yz92jJkhHxOxKUxFPdY/ckVfXEMChcysR3GLXg
-         qI+ShGS0/hXdswijhucp4wehgqDNF/sfbvmrS2gVQhHscufAm8fHWuwvjGMvXJZFXzFO
-         3MLoJ31AKmOjPfRKKrcE8S93Y8B25RRcA9WONaHxt6ZR5zvZ+Wf0zoJUs448p2yvcblt
-         Wv7g==
-X-Gm-Message-State: AB4q+uEHGs9+MHC9eCZUZxFRBcshIURjy3q9OvmkDLPxVMph59dvylKo
-	+1eMsYes5m8iwmqDA/O3QnRp4cf1dg+Pp3wJuE4EOwoPeknr3gm5rPoFzZG601mm2W/OeZ2XHfN
-	1s0zX5MvD/tA4nNFTc9f7pM6C+P88+PWadMZlsDUP
-X-Gm-Gg: AZFdTZe5lCtinNMk4OarzQ1Q8Z2csy2tJe9xk6EImcDC+p7MHoySbpul7LfklODzfgi
-	2Go0laE42wTdWJ/oJ1tHBvx9SAdcl48wwZqQtINx+X6MSHcks8Neb20rEb3u07IEAQWjOYQ/3nq
-	gQFseUHprNEpIwXVecQwGOiesf5lWfaNiFQKy/ZU3fkdZIlSsTVuiJjHVPU7b4sMOp97DA3jnGh
-	5iZbXrzfy3uNial8/dKbsNLXOCOdRAHXab901w56s+fXErqr+RBjA4EEBX/xpkqNGmibgRPByCe
-	gXvBTdaLttJk7OXhFDc+HNrCcypZE+owd8IrH8DckSNH5Ec4JmZOrsHOSi0fqvrltxri4eSxezt
-	kYNDEKdUN1Xh6JkkcKYyZkTejjHfXnts+63oMCkECBttWx5q4vQX61wA6ufdpk1bmKERCTzE5ti
-	j7E52EMWR/9hvl6UDnbFAV2WXRshBfbOpbQAKiLhmS1sgfD6jeym4wgPeD17KWkU7oAVPRzFz2D
-	ku2lds=
-X-Received: by 2002:a05:6a00:1886:b0:8e2:70c5:683 with SMTP id
- d2e1a72fcca58-8f08d3e6d29mr21473b3a.45.1797361688368; Tue, 15 Dec 2026
- 11:08:08 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=efjcD9zb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EMffPyJIJPNQcssZVt0D+3WXfYSlblTR+UtfLyiQkaZKqNY+lTOR5sCVKBV9Lcvpxmk8PlkoavV7FnshGstLymYbGZw4MMvB2wN+RwROqN2eRl/ZRP7hHzW8nhfyroFJQFJw9ioVKTfpyCjzx4/FjzuDznvai3rVO5dMELdKVsSJBlhgG+hBkZs8qOrRWEJZh8d06rpWy2rUpRRFYP+NppjSZgvHji6jFMd9719CPwOqV8M09Nxh1pr4eUnMW7aVMgP9cWz6NTXvOUks8zccIWKrxCT3IBCsJpsvta/fJaelBujruZmL0erC1csGUGKJAbsBXXvTXtvp//4B9gEpOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/rG4lRzWV7OV6sZY2wcWVlHSbW+r7bCNb3JdxnMt74g=;
+ b=wCy01wdrsWhEn6QXC7uhtXgYuRmJCZGkUFmP8R/zEgMQZ5gGyih96jQ+mn7rHL37/GzfFpbdgF3aJbJCmYMTU0vUeAI/gcjWrXL6L9eLmbZX2H21lVRnibS6b4jI42dZ050cajLUMvxHp/BG0q/W/APUbHOPGH7+1rvJ/NI4BW9+HXkpPvbihTdZTa3aP8r03fzTRfpdxCkMZs8wLuNakuKhl7fBR1gUhaVRqHqbwqdN52rOJZ1SFt1xryfwrEw8CsxQ5FRxgKRGt8Qjv8lZTxdfGKFiKUVsrEnt3r5FzPKc/PXqP/HLk95OkRybqPVnOseuSbKJYhmICtbdBa5T3w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/rG4lRzWV7OV6sZY2wcWVlHSbW+r7bCNb3JdxnMt74g=;
+ b=efjcD9zbmEgqVIt43+R5mLEOf2ZScJZxzwpAUKfdeSsluavY6KgcRN5EtdSzbkacjQ3Yyd/YPOoLO/a4F9EN1ifntPdGOjVyQScmWrRShl2DdCiyhyzcnFa4UHLGdDcmuAxSM09h36lyfkPm7WpHT2bXWQkcNvI0ZKbXYD1F/05WWm2+sEKu6YMLRVQT0hqh5j9WVJoVzd3e6+DWqyifrqOwemd01hLvO93ScIg3/rthwyUoiZ7W8KgaqXFcN1krPlgwayzOIghVWd1shNApqVA9s4DvTKcaqEFfpVvdyem6WdDLy04e9HohWuIJVEAQhXDzafnS+kmssKpnkl4pug==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV1PR04MB9516.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 19:11:31 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 19:11:31 +0000
+Date: Tue, 15 Dec 2026 14:11:25 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Felix Marti <felixmarti@microsoft.com>
+Cc: Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Sam Agazaryan <samagazaryan@google.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-i3c@lists.infradead.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v3 1/3] net: mctp: i3c: read drvdata under
+ busdevs_lock in mctp_i3c_remove()
+Message-ID: <ayGQ3T-OrPnqIbJ8@lizhi-Precision-Tower-5810>
+References: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
+ <20261214-net-mctp-i3c-v3-1-1a2e037c7a35@microsoft.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-net-mctp-i3c-v3-1-1a2e037c7a35@microsoft.com>
+X-ClientProxiedBy: CPCP307CA0008.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::10)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,206 +104,126 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com> <20261215180733.ntXzcWsr@linutronix.de>
-In-Reply-To: <20261215180733.ntXzcWsr@linutronix.de>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Tue, 15 Dec 2026 14:07:55 -0500
-X-Gm-Features: Aa3M54pze1O_epja5BtOmLDZtBtv7sJQiCBH8V8FV3LffgxHWVLGmflYwBqFDX8
-Message-ID: <CAM0EoM=ftT_3kgc3ju7G3kDweckbncciG00UbXnVted31qaLow@mail.gmail.com>
-Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
- the per-CPU lock
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org, 
-	Victor Nogueira <victor@mojatatu.com>, Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB9516:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cc5a8c13-e9d3-4055-8f46-3dbf2a21e541
+request-id: dcc5485e-cc57-4f65-4ab5-08df5adf3a5e
+X-MS-Office365-Filtering-Correlation-Id: dcc5485e-cc57-4f65-4ab5-08df5adf3a5e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|19092799006|10067099003|261102123227099003|261028144727099003|261021121427099003|261009223027099003|261022105027099003|261021123027099003|261026140227099003|261022075727099003|22082099003|18002099003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	9YbwL5p8MI2lCb1hljBqnOR6ueJIkEg9PXv1M/n3CEwLk743vEW9Gp0qEBkQRePdD+TBxZI7XShhdm66hP6thFVauRaop0Tto+w6/rYuAzmiGjVXlio5E85kPJC9aznGB845LaQvWKxyU2PNGq8pvXANf9aWWgjCpU16eCrCaJU7/A+D39P1RQzrSLpEqeKPlmeRw4H4zjGAyR2QP7+e1F59MXuC8YPw869EoMdGhS3NOBmApX+r0jZRCwl3G73OHqDeriuBPfERinr37c/irE8pAsJQiy1T69ZtXLfsRS3Len3YbBCDXAQy+wBFcYM31pHN9t9MQcRjsX9Ekr5JK6cEGkAyKbm6tZBVIAfP+yYVI+Rq1xgEA8APSZ5/czws2+J/2WsSJtrySyyzWQBokq6YsQJFtn9qzlCVPb+ltniyPCrOx4qvvZcsxbJ2OS5khKQ2aJ2iBfoZ0Wow6kx+vG2PLomMDXFSx2wnIVV0PK3bQ9pb2Owz1hG3/tWEcJ4J5juCtXgHgiKSQ1si9N/QXcKOyxMOoGB2bBkpjFj0hejwrGTaa5Pfp6oPsQSobwzv5LWw161DudjxnEKuCrZUyK51dfbFZzt/JZWqBQOqR3iLHC4C0Hkf9uLTS/+pmXefuI31hD6ixdf+xtV3A7+xFPK3O7r4ph9ZqN8ftYBlCU4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(19092799006)(10067099003)(261102123227099003)(261028144727099003)(261021121427099003)(261009223027099003)(261022105027099003)(261021123027099003)(261026140227099003)(261022075727099003)(22082099003)(18002099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?yUZOc/1S89PlhqUCbkRLZh9HpSb8fmbuHd4spTsFbGL3Q5wLOK4RsuC9Obhm?=
+ =?us-ascii?Q?zqVruCmRDStign+oMoxjcgUyRGaDXJ2FE6Pc9L/qXbZxsKJuVujSsEYwFn26?=
+ =?us-ascii?Q?H0x/CzOLAwz6StJq+3mibvZ7mzWx9phmUZiXuaCQZnXYGu2MR8CyavedoMhr?=
+ =?us-ascii?Q?opSY+KUs4Yccf5GUzh66KOO48CG/ZkL8nC76CpTYpfCN5a/Mk8whcXhsowuF?=
+ =?us-ascii?Q?ItsSFuig4/v8l4Xo4ILTE2AW0u61TJeV5yDYeLPgh3F4A2f/WMHiKbzABp7L?=
+ =?us-ascii?Q?Nqafcu+o+ox6PhR0OQXt9uMfbhgO4ZUbUXsusUOt0t4zMLUTvAWdGv/AAoBw?=
+ =?us-ascii?Q?OPPvsm8aM7+3yTkuMiD2hk/3T/kHDZa+uv80mKXofupSsdcHb8+IVbD4mSLn?=
+ =?us-ascii?Q?zI9eCSFz8xYKdZL0c9wbNll1luNxF1k1HOoo5gK23aKNBn0kh2OFdFlXAzxH?=
+ =?us-ascii?Q?+I7bEl2ndP98BKx0Fx32c+hV4AJ0H4ywLD3YL2L4BnXF/DsUIMCFGvBocw7+?=
+ =?us-ascii?Q?iO9pzLa7sv6zv9coWByuQ8fxt0Kp4u37sgHpQ5jlEHk4KUleLYtsaQaLDgYS?=
+ =?us-ascii?Q?ZShGPfIq+UhYdRQI6WsLzbkl+nXNY/+BHaYWQ0ldCnW38OC/HN9NvebINtMz?=
+ =?us-ascii?Q?/dLjZS0o4vYQrs4AbKL0RyFTTkIYUmZsL24RA2TvWG+lPsIAUJ9cjd+gksX9?=
+ =?us-ascii?Q?d/U/445szhOtX3p0LvCu/eMK4ZcXWL1TdWHxOP9Np/VRNHkLF+yYRq4ftdU5?=
+ =?us-ascii?Q?RF0Gh8lULurbsX3TUOuKkme5ImkAl+MUuRu1UhxpN9NQKqz4V5zNmpHd0lpJ?=
+ =?us-ascii?Q?1CakzegBkeaXoGH5LCw5NSc6OJDe7zYHUXm9kf3yKoiHDTuyMZrwzLTFmdHx?=
+ =?us-ascii?Q?+t0B2J/PRP3cvmD18+zNCsQGr6++isXB/Icf17b8NiThzop4wALTziDnlmk9?=
+ =?us-ascii?Q?tdH2yaY367hMjdRyDwKWojZV4knljcPLkuR2Q3+3RP9M/Ql5vBxCP2XQD4w+?=
+ =?us-ascii?Q?wCBRdH/cGRAXmoJ90rKssqbJAD2rUTGF2PLSR7UtFLmzi7sxJ/FT7gfgavkc?=
+ =?us-ascii?Q?DdSqJNtdHTRxwH9WaTkEDwyGmhsx4OznHiHA5mQsVZcW7mP4OLvvCnGEiJGE?=
+ =?us-ascii?Q?uEJt6izeW7uw7veTIZy9lPfRkItFreCsMSu+pw8aseT4vOSih7ZIRnVIDWLY?=
+ =?us-ascii?Q?j4vc7rcWALPipGJkXzfTxeCe9WumLgK6NVVhYoUygcbGxBcPOel5NjQx4QZL?=
+ =?us-ascii?Q?r6no6iPAtODW16lzcmkWa9rZIL6cPWhQmyHSpzO50pm8Wl7kZ66q1GCZm22Q?=
+ =?us-ascii?Q?K1TRr1xjV1h+Ok8DaTStatWTB8HpnkE/5WI6yq8FupsnzoLKPbVQC2O2RUuA?=
+ =?us-ascii?Q?FDF7D2VJGXqRQPyA5kuBElk+5e0EumAPTw2Kc7ccanAhg43i60kx94dk0hhZ?=
+ =?us-ascii?Q?A8jzcHTzSxvPq/KRKCJSyq+ndMGtOEjHPtdhRHE+q197SHoGmhwM4TvF9TK9?=
+ =?us-ascii?Q?ez15QCouKcxlwwGA6FSmIZJrdOgKjRrmOeAOFDOihv5OdPHutoFNcTYaNz8z?=
+ =?us-ascii?Q?NUMBQDy2raYha1kF4CbWtxb6wtqDkUi/jwcS6JmDZdLRc6GIPOHLx8J/kDUc?=
+ =?us-ascii?Q?Wi4HrfDaQmKRa5gkxFyXVVJd2sytOZzYQkxT1uVMKnJSzjU/nuaZ56BFg03J?=
+ =?us-ascii?Q?E26tvTgIsybWVgGcwYGGxtEY9WAmwC5R/BuqvzmSr0r5Dj7o9AcJzwlsKdCI?=
+ =?us-ascii?Q?r1i/qYY/3PELIIFvyPq8PljT/8AeslPPFdpId8DHa579rYSJHIBD?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dcc5485e-cc57-4f65-4ab5-08df5adf3a5e
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:11:31.4585
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CTHEQAzKD8SmFLwURWFRjE0rUalhlTybfLanc1EIW3Neu9w8Np4zjaSMHDpNfeo1CR2W+mA024FCPsSVC0xw5Xj3NoLXZ4uP+xH+dqChFw517M6hjBxRb0jOSjbHDT1H
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB9516
 
-On Tue, Dec 15, 2026 at 1:07=E2=80=AFPM Sebastian Andrzej Siewior
-<bigeasy@linutronix.de> wrote:
+On Mon, Dec 14, 2026 at 10:56:21PM +0100, Felix Marti wrote:
+> mctp_i3c_remove() reads the drvdata before taking busdevs_lock. An
+> I3C_NOTIFY_BUS_REMOVE for the same bus also removes the device, under
+> busdevs_lock: mctp_i3c_remove_device() clears the drvdata and frees mi.
+> If that runs between the read and mutex_lock(), mctp_i3c_remove() uses
+> the freed mi.
 >
-> On 2026-12-14 12:33:14 [-0500], Jamal Hadi Salim wrote:
-> =E2=80=A6
-> > across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
-> > calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirred
-> > redirect and can re-enter TC egress on the same CPU:
-> =E2=80=A6
-> > - on non-RT the nested call overwrites the shared state, so the outer
-> >   fragment loop resumes with the inner call's dst, cb and L2 header.
+> The I3C core sends the bus remove notify before it unregisters the
+> devices, from the same thread, so the two only overlap when the driver
+> is unbound from the device at the same time. One example is unloading
+> mctp-i3c: i3c_driver_unregister() runs mctp_i3c_remove() while the bus
+> notifier is still registered, so the controller can be removed
+> concurrently.
 >
-> Is this also an issue for non-RT? It overwrites the shared state, so
-> matters or no?
+> Read the drvdata after taking busdevs_lock. The notify path clears it
+> under the same lock, so it is either still valid or already NULL.
+>
+> A GitHub Copilot audit identified the race. The locking was checked by
+> inspection and the fix was compile-tested with W=1; the concurrent
+> unbind was not reproduced or tested on hardware.
+>
+> Fixes: c8755b29b58e ("mctp i3c: MCTP I3C driver")
+> Reviewed-by: Matt Johnston <matt@codeconstruct.com.au>
+> Signed-off-by: Felix Marti <felixmarti@microsoft.com>
+> ---
+> Notes: the audit that found this was AI-assisted (GitHub Copilot),
+> and Copilot also drafted the fix. I checked the ordering by reading the
+> code and compile-tested the change with W=1 using GCC and Clang.
+> ---
+>  drivers/net/mctp/mctp-i3c.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/net/mctp/mctp-i3c.c b/drivers/net/mctp/mctp-i3c.c
+> index 978238434c0d..f21ef8d82c30 100644
+> --- a/drivers/net/mctp/mctp-i3c.c
+> +++ b/drivers/net/mctp/mctp-i3c.c
 
-It is real on non-RT too, but the ordering decides whether it bites =E2=80=
-=A6
-v3 removes the shared slot, so both cases are gone; i.e it was never
-an RT-only concern.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Thanks for reproducing it and for the review.
-
-Moving st to the top is a good cleanup; I'll integrate it if a v4
-happens for other review reasons (sashiko always has something to say)
-- 32 bytes is not worth churning the posting on its  own given i only
-get feedback ~6-7 days after posting (and some are still on queue 10
-days later).
-But i will respin if something more shows up..
-On the field order I kept the reverse-christmas-tree order; the 8
-bytes are not worth breaking it here unless you prefer packing.
-
-cheers,
-jamal
-
-> > The Fix:
-> > Keep the state with the skb: sch_fragment() puts a sch_frag_state on it=
-s
-> > own stack, installs its embedded dst as the fake dst the fragment loop
-> > already uses, and sch_frag_xmit() recovers it from skb_dst() with
-> > container_of().  Nothing is shared, so re-entry and another task on the
-> > same CPU both work, and no lock is held across dev_queue_xmit().
+> @@ -332,16 +332,15 @@ __must_hold(&busdevs_lock)
 >
-> So you move everything on-stack. Given that the largest part are the rt*
-> structs which are already on-stack, these few bytes aren't that much.
->
-> =E2=80=A6
-> > Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_dat=
-a_storage")
-> > Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
-> > Closes: https://sashiko.dev/#/patchset/20260827092345.2301937-1-fouriez=
-hang@tencent.com
-> > Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-> > Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.=
-v2.r0.20261210030600-1%40mojatatu.com
-> > Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezha=
-ng@tencent.com/
-> > Link: https://lore.kernel.org/netdev/179724002276.3136.1313627604135305=
-2247@kernel.org/
-> > Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
->
-> With the reproduction notes before I was able reproduce the splat on RT.
->
-> Tested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-> Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-> =E2=80=A6
-> > --- a/net/sched/sch_frag.c
-> > +++ b/net/sched/sch_frag.c
-> > @@ -8,68 +8,77 @@
-> >  #include <net/ip6_fib.h>
-> >  #include <net/ip6_route.h>
->
-> The following isn't much, it is mostly micro optimisation
->
-> > -struct sch_frag_data {
-> > -     unsigned long dst;
-> > +/* The state is embedded with the fake dst installed on the skb, so
-> > + * sch_frag_xmit() can recover it from skb_dst().  The dst sits in a f=
-ull
-> > + * rtable or rt6_info because the fragment code casts it to one; dst_e=
-ntry is
-> > + * first in both, and the union is the first member.
-> > + */
-> > +struct sch_frag_state {
-> > +     union {
-> > +             struct rt6_info rt6;
-> > +             struct rtable rt;
-> > +     } u;
-> > +     int (*xmit)(struct sk_buff *skb);
-> > +     u8 l2_data[VLAN_ETH_HLEN];
-> >       struct qdisc_skb_cb cb;
-> > +     unsigned long orig_dst;
-> >       __be16 inner_protocol;
-> > -     u16 vlan_tci;
-> > -     __be16 vlan_proto;
-> >       unsigned int l2_len;
-> > -     u8 l2_data[VLAN_ETH_HLEN];
-> > -     int (*xmit)(struct sk_buff *skb);
-> > -     local_lock_t bh_lock;
-> > +     __be16 vlan_proto;
-> > +     u16 vlan_tci;
-> >  };
->
-> on a x86-64 allmodconfig, if you re-order it slightly,
->
-> --- a/net/sched/sch_frag.c
-> +++ b/net/sched/sch_frag.c
-> @@ -20,12 +20,12 @@ struct sch_frag_state {
->         } u;
->         int (*xmit)(struct sk_buff *skb);
->         u8 l2_data[VLAN_ETH_HLEN];
-> -       struct qdisc_skb_cb cb;
-> -       unsigned long orig_dst;
->         __be16 inner_protocol;
->         unsigned int l2_len;
->         __be16 vlan_proto;
->         u16 vlan_tci;
-> +       unsigned long orig_dst;
-> +       struct qdisc_skb_cb cb;
->  };
->
-> you fill gaps and save 8 bytes. As I said, it isn't much.
->
-> =E2=80=A6
-> > @@ -97,40 +106,33 @@ static int sch_fragment(struct net *net, struct sk=
-_buff *skb,
-> >       }
-> >
-> >       if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IP)) {
-> > -             struct rtable sch_frag_rt =3D { 0 };
-> > -             unsigned long orig_dst;
-> > +             struct sch_frag_state st =3D { };
-> > +             struct dst_entry *dst =3D &st.u.rt.dst;
-> =E2=80=A6
-> >       } else if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IPV6)) {
-> > -             unsigned long orig_dst;
-> > -             struct rt6_info sch_frag_rt;
-> > +             struct sch_frag_state st =3D { };
-> > +             struct dst_entry *dst =3D &st.u.rt6.dst;
-> =E2=80=A6
->
-> The original (before the patch) stack consumption for sch_fragment() is
-> 304 bytes. With this patch it is 368. If you move st
->
-> diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
-> index d4ce1e4961e3a..f53190a57eac4 100644
-> --- a/net/sched/sch_frag.c
-> +++ b/net/sched/sch_frag.c
-> @@ -98,6 +98,7 @@ static struct dst_ops sch_frag_dst_ops =3D {
->  static int sch_fragment(struct net *net, struct sk_buff *skb,
->                         u16 mru, int (*xmit)(struct sk_buff *skb))
+>  static void mctp_i3c_remove(struct i3c_device *i3c)
 >  {
-> +       struct sch_frag_state st =3D { };
->         int ret =3D -1;
+> -	struct mctp_i3c_device *mi = i3cdev_get_drvdata(i3c);
+> +	struct mctp_i3c_device *mi;
 >
->         if (skb_network_offset(skb) > VLAN_ETH_HLEN) {
-> @@ -106,7 +107,6 @@ static int sch_fragment(struct net *net, struct sk_bu=
-ff *skb,
->         }
->
->         if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IP)) {
-> -               struct sch_frag_state st =3D { };
->                 struct dst_entry *dst =3D &st.u.rt.dst;
->
->                 sch_frag_prepare_frag(skb, &st, xmit);
-> @@ -120,7 +120,6 @@ static int sch_fragment(struct net *net, struct sk_bu=
-ff *skb,
->                 ret =3D ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
->                 refdst_drop(st.orig_dst);
->         } else if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IPV6)) {
-> -               struct sch_frag_state st =3D { };
->                 struct dst_entry *dst =3D &st.u.rt6.dst;
->
->                 sch_frag_prepare_frag(skb, &st, xmit);
+> -	/* We my have received a Bus Remove notify prior to device remove,
+> -	 * so mi will already be removed.
+> +	/* A Bus Remove notify may have already removed and freed mi. Read
+> +	 * drvdata under busdevs_lock so that cannot happen after the check.
+>  	 */
+> -	if (!mi)
+> -		return;
+> -
+>  	mutex_lock(&busdevs_lock);
+> -	mctp_i3c_remove_device(mi);
+> +	mi = i3cdev_get_drvdata(i3c);
+> +	if (mi)
+> +		mctp_i3c_remove_device(mi);
+>  	mutex_unlock(&busdevs_lock);
+>  }
 >
 >
-> you get down to 336 bytes (don't ask me why) plus you have now one
-> memset() at the top instead one in each inner-if (so two in total) which
-> makes the code a tiny bit more compact.
-> Together with re-order it is 328 bytes stack usage which is +24 compared
-> to before the patch.
+> --
+> Git-157)
 >
-> Sebastian
