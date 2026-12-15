@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341777;
-	b=EQRK3/5G7dEt1OLsdVgvKgzYv70UQSY5EUXDxuWfR94sN7lnsS4C8wyPS5pjzwAUImTr
-	 VaA2nxKlJmtZgYqV2ZO6ytkWWg1mOI+bpVLCbgsG0ES/xC7WdjQkWGyCdsnsm8mfyY6k1
-	 ORQNqe/DmVvMpsnB/Heh6qUvMwMmhqfEUNg7FMUrBx7L5K8EwIWNYl06OahzMjLiGlc/W
-	 fIlrC9sb3Ni+8IzkXChctdhcQhQ1zyMK6FXWF22/Vly+ZA0JHfsOnpSoyH130yvMkb+K3
-	 ScKjAK61eXXTNSrJnHvfK4RzHX5IgqYvo/+7leALNGUaw8rY+4nbZKy/63Pg4bqs+uw==
+	t=1797341780;
+	b=EJEYhWNY+tcKtVJGcisX5zdxIL4/puL+Jtne4zuKP/zEjtA79P9PRbphv1avdp1gw/+x
+	 S7N/Yru+uZhGD0zolOVDBT+YKJQ8CKkJIv24YycrBhhn9JHQsssdN98MqHoBhw/9rfO2d
+	 tOrRbIdAVHqgdrf4B0oY/Yjq9uvBcIYdhPNWmRBDdI82cHspxCdscpvfZQwhMEs6zo1Rt
+	 1FIRBwDzObgurK09gG5QUyiU30yDB1Emmr4mVQrQ6ty8MiTUdsImR0ajy2C84qo+7dw36
+	 7J7yqU2ouYH330qPtDPOtiSx2jAGcR2eULtd9d19md6w+kHvGepy+bJTfETMyz6oUWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341780;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+vCMd60cYRgn1qkg3pE1AgKdpCoHLXGhnnKbl12KqtA=;
-	b=wndqYhRszENAWiNVQwtnPUfwB3L0Y/c/X2rQs1z241cDkdYNM4i0cJ6P9e8QHGxiQ0uP
-	 y90Aw6FMoDrrQRnBUUgd41ykSrvkAYj1/4eo/tprm0TvqlrrDLUQmUPtgXdYvHSfLjCLh
-	 Dhu1HBSGF4toX/nffEAyqET9HtLoPrOrRhSU+C3GJ84sMz4YwQOQEix/jJoMYAYcMvEHO
-	 JgtVubL1dHhz2OxCbL2PX9qV43lRxZZNZHga28Nu9rw+9jGvHGMH0GvdEzgp/5Dsq5KBJ
-	 3cM3R90Tsfey+8pwkYi3FbuywxnmvsWHnTwr3NaOsNfgg2jv9TNMCvYXRuVn6P3bnRQ==
+	bh=o8Alfs5plZEbKY/2Z9oxyRA1BJPK2WE/SSjMXnxF160=;
+	b=nsF3bOOkTFNpVINebfaDc4sdnR0ZGt+QtoXc4XvOXA4FLDTw/+AJHcmbKroxFnOHCMLO
+	 lfxg5u6AJl18aiI+lSKkM0UuhS1LUpcGPKVJUMmB5hJJ60G+bXrmw4WLeooIdvj2sMMZi
+	 LzqQQj8xPRZZ6b6B7NJSunpawz5ni5NdCwcja7vKfgygquj9ixgEtts24xjIVPGMAyLMA
+	 Mk7dXzNgW4ABqa7wgDtm+RlzekpId/ip+F2J9IvpUMnENq2prt7gMX96S9dnvAstdnrSk
+	 hwOpPv4bNQF2PAxkh3cTu9QVfnl1g2u+9qhMRpfX/fK7JvqPOkp3y7XH6dK7sg+TTvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyuYrIWy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1xir9wj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB80606A31D;
-	Tue, 15 Dec 2026 13:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8C4606A31D;
+	Tue, 15 Dec 2026 13:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyuYrIWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6686E1F01565;
-	Tue, 15 Dec 2026 13:36:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1xir9wj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895541F01564;
+	Tue, 15 Dec 2026 13:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341777;
-	bh=+vCMd60cYRgn1qkg3pE1AgKdpCoHLXGhnnKbl12KqtA=;
+	s=k20260515; t=1797341779;
+	bh=o8Alfs5plZEbKY/2Z9oxyRA1BJPK2WE/SSjMXnxF160=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DyuYrIWyEXnR2QBtPwIEkU8d05C6RjNf1b2DBBJLaE8UQaIZL58eurpcNtCfXKsBD
-	 2ftjTzmOc9e/ADqbTmuLao+F2Cgl6zGlf5MNwGVotag3Lauv8X4h13+U9s8VKBS9Hm
-	 leQ3MUn5Fn4ZNNFt8KI2FoZZftIj/uFWTOwOZRiRgBKL+hL0CS3WEzofHV9+d4op3l
-	 +G4REx05kiJnimMNrfNM/gCGkhod5+NNItTDG9vDv/hikQclGD8kODu6BSBHnTHNE+
-	 i7FWua0BXvNVsYu1/7RGcH3EO1Zogo60h94aVL9dVdcKTbAyUxPxWz6jMol4qXosCM
-	 fNU2N/nDCsRUQ==
-Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't take the sequence number's
- upper half from skb->cb
+	b=R1xir9wjzGJ6CZD5QiRbfmUyx8Q07GaKH9IEjiMLN+Q1xdKvQJSq6Ql1zqxxS0qOM
+	 wuOet+g1QUyDbZbiFSkJ74PxeQ0RguoHrqn+Pao+8QrIXkvQUX5Fp9dFYM1FGZN4kB
+	 lNeSFX5aovta12gIJCg5cv2ymWXKG+0dsAVUmOU/vszcDZejjOCQk482eKXMgpWsfD
+	 aqj0XqdGLf+GyEhtDbp4gOUvI3qjRjam00vXjuzB5NnlL3P5H7fqIZXSWmxJ5dXX8C
+	 RXOeannpP3cGgMQF91PKigtPkoh8c2oFXUczyhSaGjLhv+Cm214urf+mApZgeweWjz
+	 qLBRI0Ktf/4JA==
+Subject: Re: [PATCH net v3 3/3] bnxt_en: Return XDP_TX fragments when freeing
+ a TX ring
 From: netdev-bot+sashiko@kernel.org
-To: da@citrus-it.co.uk
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
-Date: Tue, 15 Dec 2026 13:36:15 +0000
-Message-ID: <179734177597.3136.17346273332485295191@kernel.org>
-In-Reply-To: <20261211131747.730553-1-da@citrus-it.co.uk>
-References: <20261211131747.730553-1-da@citrus-it.co.uk>
-X-sashiko-severity: High
+To: bjorn@kernel.org
+Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
+ ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, horms@kernel.org,
+ dw@davidwei.uk
+Date: Tue, 15 Dec 2026 13:36:18 +0000
+Message-ID: <179734177811.3136.11441517660048962287@kernel.org>
+In-Reply-To: <20261214133447.3099126-4-bjorn@kernel.org>
+References: <20261214133447.3099126-4-bjorn@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,7 +71,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,150 +79,110 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] For ESN SAs the fix is incomplete, and it adds a new way to
-  wrongly 'jump' the sequence number.
+- [Medium] The commit message and Fixes: tag describe the bug as limited
+  to the TPH queue restart.
 
 --
 
-xfrm: iptfs: don't take the sequence number's upper half from skb->cb
+bnxt_en: Return XDP_TX fragments when freeing a TX ring
 
-__esp_seq() used to read the upper half of the 64-bit ESP sequence
-number from XFRM_SKB_CB(skb)->seq.input.hi. Those cb bytes overlap
-XFRM_MODE_SKB_CB() fields that are written before IP-TFS input runs. The
-patch now recomputes the upper half on each call with xfrm_replay_seqhi(),
-and every caller now passes the xfrm_state.
+This patch makes bnxt_free_one_tx_ring_skbs() return the fragment pages
+of in-flight multi-buffer XDP_TX frames to the RX page pool. It also
+changes the TPH queue restart in bnxt_queue_stop(). The TX completion
+ring free and the TX ring walk now happen after napi_disable_locked().
 
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index b5957d013ebdf..b6d821a0ccc4e 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-> @@ -219,11 +219,17 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
->  }
->  #endif /*TRACEPOINTS_ENABLED*/
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 00a2d5b36c111..5e8ce7cffe861 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> @@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
+>  			continue;
+>  		}
 >  
-> -static u64 __esp_seq(struct sk_buff *skb)
-> +/* The 64-bit ESP sequence number of an input skb. The upper half is not
-> + * taken from XFRM_SKB_CB(skb)->seq.input.hi: those cb bytes are shared with
-> + * XFRM_MODE_SKB_CB()'s ihl/tos/ttl/protocol, and xfrm_input() has stored the
-> + * ESP next header in ->protocol before calling the mode's input. Recompute
-> + * it from the replay state instead (0 without ESN).
-> + */
-> +static u64 __esp_seq(struct xfrm_state *x, struct sk_buff *skb)
->  {
-> -	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
-> +	__be32 low = XFRM_SKB_CB(skb)->seq.input.low;
->  
-> -	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
-> +	return (u64)xfrm_replay_seqhi(x, low) << 32 | ntohl(low);
->  }
+> +		/* The head of an XDP_TX frame stays on the RX ring, but its
+> +		 * fragments go back to the page pool only on completion, see
+> +		 * bnxt_tx_int_xdp()
+> +		 */
+> +		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
+> +			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
+> +
+> +			last = tx_buf->nr_frags;
+> +			tx_buf->action = 0;
+> +			for (j = 1; j <= last; j++) {
+> +				tx_buf = &txr->tx_buf_ring[(i + j) &
+> +							   bp->tx_ring_mask];
+> +				page_pool_put_full_page(pool, tx_buf->page,
+> +							false);
+> +				tx_buf->page = NULL;
+> +			}
+> +			i += last + 1;
+> +			continue;
+> +		}
+> +
 
-[Severity: High]
+[Severity: Medium]
+Does this branch also fix an older leak on the regular close path? The
+commit message only describes the TPH queue restart.
 
-On ESN SAs, can this return an upper half that is 2^32 too high for skbs
-that IP-TFS handles late?
+Before this patch, the walk skipped XDP_TX slots on every path.
+__bnxt_xmit_xdp() never sets the skb/xdpf union for an XDP_TX head.
+bnxt_xmit_bd() only records the page on the frag slots:
 
-xfrm_replay_seqhi() reads the live replay_esn->seq, ->seq_hi and
-->replay_window without x->lock. Its result is only correct while the
-packet is still inside the current replay window.
-
-xfrm_input() computes the value once, before the replay state advances.
-It checks it under x->lock with xfrm_replay_check() and
-xfrm_replay_recheck(), and drops the lock before the mode input runs:
-
-net/xfrm/xfrm_input.c:xfrm_input() {
+drivers/net/ethernet/broadcom/bnxt/bnxt_xdp.c:bnxt_xmit_bd() {
     ...
-	seq_hi = htonl(xfrm_replay_seqhi(x, seq));
-    ...
-	xfrm_replay_advance(x, seq);
-    ...
-	spin_unlock(&x->lock);
-
-	XFRM_MODE_SKB_CB(skb)->protocol = nexthdr;
-
-	err = xfrm_inner_mode_input(x, skb);
+		frag_tx_buf->page = skb_frag_page(frag);
     ...
 }
 
-IP-TFS calls __esp_seq() again, much later, for skbs held in the reorder
-window. Take an ESN SA with the default reorder window (nslots = 4) and
-an ESN replay window W:
+So the existing check stepped over all of them:
 
-  1. packet w_wantseq is lost
-  2. packet P > w_wantseq is saved by __reorder_future_fits()
-  3. packets w_wantseq + nslots through P + W - 1 are lost
-  4. packet Q arrives with Q - P >= W, and xfrm_input() advances
-     replay_esn->seq to Q
+		skb = tx_buf->skb;
+		if (!skb) {
+			i++;
+			continue;
+		}
 
-Then:
+The close path seems to have the same problem. The hardware TX rings
+are freed while NAPI is still enabled, and the walk runs afterwards:
 
-iptfs_input()
-  iptfs_input_reorder(Q)
-    __reorder_future_shifts()     <- P is put on list
-  iptfs_input_ordered(x, P)
-    __esp_seq(x, P)
-      xfrm_replay_seqhi()
+__bnxt_close_nic()
+    bnxt_shutdown_nic()
+    bnxt_disable_napi()
+    bnxt_free_skbs()
+        bnxt_free_tx_skbs()
+            bnxt_free_one_tx_ring_skbs()
 
-With the top at Q, bottom = Q - W + 1 > P, so this branch in
-xfrm_replay_seqhi() is taken:
+Three things use this path:
 
-	if (likely(replay_esn->seq >= replay_esn->replay_window - 1)) {
-		/* A. same subspace */
-		if (unlikely(seq < bottom))
-			seq_hi++;
+- ifdown
+- reset, through bnxt_reset_task()->bnxt_close_nic()
+- attaching or detaching an XDP program on a running device, since
+  bnxt_xdp_set() does a close/open
 
-P's 64-bit sequence then comes out 2^32 too high.
+If multi-buffer XDP_TX traffic is in flight, the frag pages are never
+returned. The RX page pool is then never released.
 
-If reorder_win_size >= W, a single lost packet looks like enough. In that
-case __reorder_drop() or a shift can release saved packets after more
-than W later packets have advanced the replay state.
+Frag transmit, and frag recycling only on completion in
+bnxt_tx_int_xdp(), both came from a7559bc8c17c ("bnxt: support transmit
+and free of aggregation buffers"). That commit landed in v5.19, well
+before fe96d717d38e.
 
-If P ends with a partial inner packet or a runt, __input_process_payload()
-or iptfs_input_save_runt() sets ra_wantseq = seq + 1 from the inflated
-value. Every later, correctly numbered packet then takes this early return
-in iptfs_reassem_cont(), and its whole payload is dropped:
+The commit message does mention close, reset and failed open as running
+"the same walk". It mentions them to argue the walk is safe there, not
+as paths that leaked.
 
-	if (seq < xtfs->ra_wantseq)
-		return data + remaining;
+The patch carries only this tag:
 
-iptfs_drop_timer() only clears ra_newskb, never ra_runtlen or ra_wantseq.
-In the runt case, would the SA then drop all traffic until it is
-replaced? That is the failure the commit message sets out to fix.
+    Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
 
-There also seems to be a racy variant. Another CPU (multi-queue RX or
-async crypto completion) could advance the SA by >= W between this skb's
-spin_unlock(&x->lock) and iptfs_input_reorder(). inseq is then inflated
-and goes to __reorder_future_shifts().
+Would stable trees that have a7559bc8c17c but not fe96d717d38e (6.1,
+6.6, 6.12) miss the fix for the leak on close, reset and XDP detach?
 
-There the u32 beyond wraps, and this moves w_wantseq about 2^32 ahead:
-
-	xtfs->w_wantseq += beyond;
-
-After that, every later packet goes to __reorder_past() and is freed.
-
-The unlocked read can also see seq and seq_hi half updated by
-xfrm_replay_advance_esn(), which stores replay_esn->seq and then
-increments seq_hi.
-
-Before this patch the ESN upper half came from the cb bytes, not from the
-live replay state. So this delayed-release path did not produce an
-inflated sequence number.
-
-The commit message says:
-
-    With ESN, the low byte of the upper half is replaced
-    in the same way.
-
-    Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
-    does before it stores it (it returns 0 without ESN).
-
-xfrm_input(), though, computes the value before the advance and checks it
-under x->lock.
-
-Could the value xfrm_input() computed be kept once per skb instead, in a
-place XFRM_MODE_SKB_CB() does not overwrite, rather than recomputing it
-from mutable replay state on each use?
+Only the bnxt_queue_stop() reordering depends on fe96d717d38e. Could a
+second Fixes: tag for a7559bc8c17c be added? Alternatively, the patch
+could be split into the XDP_TX walk change and the TPH restart reorder.
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211131747.730553-1-da%40citrus-it.co.uk
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214133447.3099126-1-bjorn%40kernel.org
