@@ -1,76 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305960;
-	b=WRHbu65ftsz3vHRUJnLcEG/+gMaicKoo3DKrVybodgEeevqofHao2DXehD1siKn5Qn+I
-	 drqhRQq1yvnQBG1sfII2lS2fLYqKKMchZ6vSTVIj88AtOih/tVZ4Q58BzRGHj477HMclN
-	 FlH5R3jRSkJztUMXKlorrDYcGDVnvlmNTkB0YF3ThRUFU4/6UzVGQ+UH7AYXIV5ENci4b
-	 N6xOLRXchdzN02vWKY/LKKdgh30U7G3LEb6ezkdOZD/iard5S/D33+SrH3iATdqfICe40
-	 4v1V5UxglhHytlsoE/cstLMqdP/GvDbS4s8Xdoas4NlO+q/cJW7tVvy3Hpnx9wWnldg==
+	t=1797305987;
+	b=exgI8FSAUu8VEMMdioJG0zkU37Hg3EgwtegkWmbJ11FnqtVDlSBIsirRQeanv54N8PGU
+	 GfewQB/Cqtzt905WzdB2WCoAxRL/mxn9kVbS/pTcYSHaU3e1UmZGXRJFUOnPCInNEXc8e
+	 lqd2EXqNmurzxLZWrkFx5dg268f3mXU7f3jQ7+RdCUaX+4Q0H6hNF5+f0F2HYfgBBoKav
+	 /6zJqgjVkEtthqemfx5WD5C3l/+zgRRjeHy21YJh6A3fRwPv/Tph+2k2rJ3g0cFrLfiiE
+	 ErBPnJC0cVGEjgMOsAsya+tzMyKBl/Y2BUlNuuN5p+ba7n0SmC3qCZNam/6RWd5iEuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
-	b=t64fM1DTKWGbTdZTpQgrfxfFpAwyFCHNvJabVuvJEX2b/j0Nj517izZoBnMtMqNx/eoQ
-	 xHB1AWxtpFpe/nbhiR1rdErIx5welYB5RuxMkWgGkE2NAIQqlHo/pUW04wLZTkoCHPEol
-	 hzADsOC782jOtTKbix7uw+VjMKsVdkumGavN9YyoeGNE4HZUdFA2WF1LP0QBVQcp/F9/i
-	 1KAxjCO8U8zIUsvIiABV7ETho7zinARQOvTtH0M1exUFS15i6Yy2EpZ4YSHMLsOeKa9c7
-	 DHHqDJmUk0vRBQ5ZYhM2Se4jpCl6ggybhAZW2YUnQ1Tc69dMfmOq7tSBPOQYUhYPKgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305987;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CAnsmdWZ1ZqveevxGQbLY9qJHB3T4gS2S3J06WHx8WY=;
+	b=qtP6UxJd5aX9SnKcaqGp9VTBpA4AqOBYu3C3rmlEeGLCS0rXvtDxAWAtZJLlrCxC53Jn
+	 XdjNTLYOGRDkR40+RzeiIen3yxFKKKMOSt08k3oMiSC1fzUufwMTOcO/QTanYV/f06HUe
+	 sZzIdycJKli3LYZ7V6SWm8Cq65Nidgn2oNexUFRRahUL4kAl7L3sIJezWwB2pND+uASH7
+	 qZSVsqwvEz6YFLTws9McIgc2dEvJyrLZJegEaffggT9qsajsJE89Osx82esjLdgVQoAZI
+	 1qzAvML6toZv61/FzzAdF7I46OTddxR6bUXzHLhpmJNohhDiDFtnyqz5fLZ7Oz3ds/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dAd+XMG6;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9JB8NAe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 019AD606A321
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 019AD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED223606A31D;
+	Tue, 15 Dec 2026 03:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dAd+XMG6
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921df40991cso2787626d6.3
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 19:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797305959; x=1797910759; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
-        b=dAd+XMG6bo3j94BMhMddVK2gTEWMfWytzbYehE+apC+LhbaJ1SDFhzJxhdVFW+CK05
-         +BcFwPLsHu7OBSsVaG8XMop3Cj9naYWmMGimh9Ka/BBE5XiSUs/2/dDZ8UoCi/a4Y4Ld
-         crXJ/Uz0OAI3+zt844XQXI2Ka7ULlTzodquzTQjIpgIxUqZwRhwEVz+K/YkFqpLh5pVJ
-         eOgLN85oP5ODRPWFT474qilemjSI+3JiKphym36g1w1WBO7FIzOArZobcNafasAcv4wH
-         R+zj6nq1s4Ere3JpAb50fbsa/dEG+o41Dz0/wQ/m2r1Nu8H3z/k7f4doi+K+ybUtaFBv
-         882w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797305959; x=1797910759;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
-        b=qOPf7NwV0O8HY8WSofRNNB2e13ilfM/+PaMPWxJZa5quaOfXQb5qbmg0Oh/4VtJmeJ
-         xfUVTfI3F2AaUpB9sw4RMK8B/8YBxkyQI+gLaW4FSdXM595ZqztBSnTu7AnCzVfRldxy
-         NxZTq7yoimlZi1NXUCcPSYBP9NBfbW2N+ohaU/GThDEB2JCxTb3jrq3148VGwnZgehzl
-         pR/3JI+lTlzIMxfD7tdRZcVkfMmXo+ZcCRGdK7nX+kW0A0hmy8uSXpQSGgDjbhrAGTGC
-         ki/y2GBFF+n3+O33q5UyNJCx8T+t/TVcqqRNZ+C3eYwQGrRAdJ+JryhsbAoJMKx2LDQ9
-         iO7Q==
-X-Forwarded-Encrypted: i=1; AL+hErHwm0J42vvWjpkvgXVTdWqdsU+EBN/iuVSB22ubz4hd+fSKF/IbPuJk83xcKzjD6YvhF09Pnsg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NSNiwV55hesD+LO0Xv0cnE1CrPfIioxkkUT4VUTDdTRELEt6b
-	73fnoercCjCc9oPjW5Jd8vE6ztTnWAqtTXZQN39kLWQL374pJ6KLmkGuQHM/2SzsR7bq5txjBj5
-	Td+WyHjGN0w==
-X-Received: from qkpa26.prod.google.com ([2002:a05:620a:439a:b0:947:ae26:eb63])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:40c6:b0:94c:96be:5ae7
- with SMTP id af79cd13be357-94c96be5b5emr883335185a.15.1797305958674; Mon, 14
- Dec 2026 19:39:18 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:39:18 -0500
-In-Reply-To: <179694478159.3148.15097576649671764579@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9JB8NAe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DCD1F00936;
+	Tue, 15 Dec 2026 03:39:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797305986;
+	bh=CAnsmdWZ1ZqveevxGQbLY9qJHB3T4gS2S3J06WHx8WY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=k9JB8NAeHCbSE0wLsDigK2GV5+R2tcKs8kF03sERzvKgnKdJzqgE/9rWZsqFgzfgN
+	 2QQWrdz5rHs/jUDQT0cULoJeUBKLXLblp8qJ34UuMpqa0dzyHIrjitBsoyMw0ILkoT
+	 vAOxthoWXyO5AzxQHIJTnEEQ94TfH1DHugK/Ws1Tg7G6ANIejMFdieHvFxdRRNy+cH
+	 rCKcS6i+YVfpDyjE6V3kuFPMwD/2UJiqjGukWVQyRQdz7ryHw5mr6k2zMCBzkwGNey
+	 VY+k4Ym76BnYB16VYxSf/Km9xWMu4kBimt0s48F8CmSLlNwibTMtti3N+1DtrVspxL
+	 ZLznCkSpjj+OQ==
+Subject: Re: [PATCH net] net: usb: lan78xx: Skip VLAN table programming when
+ fixed link is used
+From: netdev-bot+sashiko@kernel.org
+To: Tristram.Ha@microchip.com
+Cc: Thangaraj.S@microchip.com, nb@tipi-net.de, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ o.rempel@pengutronix.de, UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 03:39:45 +0000
+Message-ID: <179730598531.3136.10089302359093036309@kernel.org>
+In-Reply-To: <20261211025146.12851-1-Tristram.Ha@microchip.com>
+References: <20261211025146.12851-1-Tristram.Ha@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,227 +63,206 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
- <179694478159.3148.15097576649671764579@kernel.org>
-Message-ID: <willemb.150920da0d3@google.com>
-Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a timer
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sashiko@kernel.org, Anandu.Padinhare@electrifex.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, mcoquelin.stm32@gmail.com, 
-	alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net, 
-	hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, 
-	rmk+kernel@armlinux.org.uk, cfsworks@gmail.com, nb@tipi-net.de, 
-	david.wu@rock-chips.com, lorenzo@kernel.org, contact@c127.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 
-netdev-bot+sashiko@ wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [Medium] net: stmmac: stmmac_rx_refill_timer() leaves RX DMA IRQ
->   unmasked
-> - [Low] Stable backport dependency not recorded.
->=20
-> --
->=20
-> net: stmmac: retry a failed RX refill from a timer
->=20
-> When a poll leaves at most STMMAC_RX_REFILL_THRESH slots with the DMA,
-> this patch arms a per-channel timer that schedules RX NAPI about 10 ms
-> later, so a page_pool refill that failed gets retried without an RX
-> interrupt. It also moves the dirty_rx check in stmmac_rx() so it runs
-> before the descriptor status is read. When the refill then succeeds,
-> stmmac_rx() returns the full budget so NAPI polls again.
->=20
-> Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
-> Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
->=20
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index 15c6fb5319650..b9fa2d65dc062 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->=20
-> [ ... ]
->=20
-> > @@ -284,6 +315,10 @@ static void __stmmac_disable_all_queues(struct stm=
-mac_priv *priv)
-> >  		if (queue < tx_queues_cnt)
-> >  			napi_disable(&ch->tx_napi);
-> >  	}
-> > +
-> > +	/* With NAPI disabled no poll can re-arm the refill timers */
-> > +	for (queue =3D 0; queue < rx_queues_cnt; queue++)
-> > +		timer_delete_sync(&priv->channel[queue].rx_refill_timer);
-> >  }
->=20
-> [Severity: Low]
-> Should the applied commit message record the stable dependency on the
-> previous patch in the series?
->=20
-> stmmac_setup_tc_block_cb() calls __stmmac_disable_all_queues(), so a
-> cls_u32 or flower offload change now cancels a pending refill timer. Afte=
-r
-> that, only the poll loop added by "net: stmmac: poll RX after the tc bloc=
-k
-> callback re-enables NAPI" can re-arm it:
->=20
-> stmmac_setup_tc_block_cb() {
->     __stmmac_disable_all_queues(priv);
->     ...
->     stmmac_enable_all_queues(priv);
->     ...
->     local_bh_disable();
->     for (queue =3D 0; queue < priv->plat->rx_queues_to_use; queue++) {
->         ...
->             napi_schedule(&ch->rx_napi);
->     }
->     local_bh_enable();
-> }
->=20
-> Suppose a stable tree takes this patch without that one. A tc change
-> during memory pressure would then cancel the retry with nothing to re-arm
-> it. RX could stay stalled, which is the failure the commit message says
-> this patch fixes.
->=20
-> The applied message has a bare Cc: stable and a Fixes: tag for the initia=
-l
-> driver commit. The only mention of the other patch is this sentence:
->=20
->     With this patch and the previous one, receive came back by
->     itself in every run
->=20
-> The explicit dependency is only in the v3 changelog below the --- line,
-> and that changelog is dropped when the patch is applied. Could a
-> prerequisite note be added to the Cc: stable line, as described in
-> Documentation/process/stable-kernel-rules.rst?
->=20
-> There is a similar question for stmmac_rx(). The at_dirty change reworks
-> the dirty_rx check added by 0bb05e6adfa9 ("net: stmmac: Prevent NULL dere=
-f
-> when RX memory exhausted"). It also fixes the missed-frame behaviour that
-> commit introduced. Should 0bb05e6adfa9 also be named, either in a Fixes:
-> tag or as a stable prerequisite?
->=20
-> [ ... ]
->=20
-> > @@ -263,6 +265,35 @@ static void stmmac_verify_args(void)
-> >  		pr_warn("stmmac: module parameter 'flow_ctrl' is obsolete - please r=
-emove from your module configuration\n");
-> >  }
-> > =20
-> > +/* The RX DMA suspends once it has used all its buffers, and not every=
- core
-> > + * raises an interrupt that schedules RX NAPI when that happens, so a =
-refill
-> > + * that failed for lack of memory might never be retried. Retry it fro=
-m a
-> > + * timer when few slots are left with the DMA.
-> > + */
-> > +static bool stmmac_rx_refill_needed(struct stmmac_priv *priv, u32 queu=
-e)
-> > +{
-> > +	struct stmmac_rx_queue *rx_q =3D &priv->dma_conf.rx_queue[queue];
-> > +
-> > +	return CIRC_SPACE(rx_q->cur_rx, rx_q->dirty_rx,
-> > +			  priv->dma_conf.dma_rx_size) < STMMAC_RX_REFILL_THRESH;
-> > +}
-> > +
-> > +static void stmmac_rx_refill_timer_arm(struct stmmac_channel *ch)
-> > +{
-> > +	unsigned long expires =3D jiffies +
-> > +				msecs_to_jiffies(STMMAC_RX_REFILL_RETRY_MS);
-> > +
-> > +	if (!timer_pending(&ch->rx_refill_timer))
-> > +		mod_timer(&ch->rx_refill_timer, expires);
-> > +}
-> > +
-> > +static void stmmac_rx_refill_timer(struct timer_list *t)
-> > +{
-> > +	struct stmmac_channel *ch =3D timer_container_of(ch, t, rx_refill_tim=
-er);
-> > +
-> > +	napi_schedule(&ch->rx_napi);
-> > +}
-> > +
-> >  static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
-> >  {
-> >  	u8 rx_queues_cnt =3D priv->plat->rx_queues_to_use;
->=20
-> [Severity: Medium]
-> Does stmmac_rx_refill_timer() need to mask the RX DMA interrupt before
-> it schedules NAPI?
->=20
-> stmmac_napi_poll_rx() arms rx_refill_timer, then usually completes NAPI
-> and calls stmmac_enable_dma_irq() for the channel, so the RX interrupt
-> is unmasked by the time the timer fires. The callback then calls
-> napi_schedule() directly and leaves it unmasked. The two existing
-> places that schedule NAPI for a channel, stmmac_napi_check() and the
-> sibling stmmac_tx_timer(), mask the channel interrupt first:
->=20
->     if (likely(napi_schedule_prep(napi))) {
->         unsigned long flags;
->=20
->         spin_lock_irqsave(&ch->lock, flags);
->         stmmac_disable_dma_irq(priv, priv->ioaddr, ch->index, 0, 1);
->         spin_unlock_irqrestore(&ch->lock, flags);
->         __napi_schedule(napi);
->     }
->=20
-> With the interrupt left unmasked, the poll started by the timer runs
-> with RX interrupts live. If the refill now succeeds, stmmac_rx_refill()
-> restarts the RX DMA, and if the poll stopped at dirty_rx, stmmac_rx()
-> returns limit so NAPI stays scheduled. Each RX interrupt that arrives
-> meanwhile goes through stmmac_napi_check(), where napi_schedule_prep()
-> fails because NAPIF_STATE_SCHED is already set. That sets
-> NAPIF_STATE_MISSED and skips stmmac_disable_dma_irq(), so the mask is
-> never applied. When a poll finally completes under budget,
-> napi_complete_done() sees MISSED and reschedules, so the interrupt
-> stays unmasked across polls for as long as frames keep arriving.
->=20
-> On cores without RIWT (use_riwt =3D=3D 0), stmmac_rx_need_ic() sets IC on
-> every descriptor, so this is one hard interrupt per frame while NAPI
-> is already polling, which is the load NAPI masking exists to avoid.
-> It is not a stall, and it clears once traffic pauses long enough for a
-> poll to finish with no interrupt in between. But it lands in exactly
-> the recovery path this patch adds, under memory pressure with a burst
-> of traffic waiting.
->=20
-> Could the callback follow stmmac_tx_timer() instead, using
-> napi_schedule_prep(), then stmmac_disable_dma_irq(priv, priv->ioaddr,
-> ch->index, 1, 0) under ch->lock, then __napi_schedule()? That looks
-> safe against teardown too. napi_disable() leaves NAPIF_STATE_SCHED set
-> before timer_delete_sync() runs, so napi_schedule_prep() would fail
-> without touching the DMA registers.
->=20
-> --=20
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/MA0PR01MB9217FBE758C5792E5F413750FD572%40MA0PR01MB9217.INDPRD01.PROD.OU=
-TLOOK.COM
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Please address the Sashiko findings in v4: in patch 1/2, extend the
-catch-up loop to cover non-ZC tx_napi queues up to max(rx, tx) queues
-(and consider guarding the NAPI disable/enable/schedule sequence on
-netif_running()), and in both patch 1/2 and patch 2/2's
-stmmac_rx_refill_timer(), mask the channel DMA IRQ under ch->lock after
-napi_schedule_prep() before __napi_schedule() (matching
-stmmac_tx_timer()). Since we are at v7.4-rc6 and these are long-standing
-issues, please also target net-next for v4.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Fixed-link LAN7801 devices can lose VLAN-tagged RX traffic
+  after a USB reset-resume.
+- [Low] The commit message does not name a concrete user-visible failure,
+  even though the patch carries a Fixes: tag against 5c12248673c7, a…
+- [Low] The new comment in lan78xx_mac_link_up() gives a justification
+  the code does not enforce.
+- [Low] net: usb: lan78xx: redundant fixed_link field duplicates phylink
+  mode
+
+Pre-existing issues:
+- [Low] The kernel-doc for lan78xx_set_fixed_link() says 'Return: pointer
+  to the registered fixed PHY, or ERR_PTR() on error.' The function is…
+
+--
+
+net: usb: lan78xx: Skip VLAN table programming when fixed link is used
+
+When a LAN7801 has no PHY and runs with a fixed link, this commit stops
+lan78xx_mac_link_up() from reprogramming the VLAN and multicast hash
+tables. It adds a fixed_link flag to struct lan78xx_net, which
+lan78xx_set_fixed_link() sets. The aim is to avoid up to 400 ms of
+dataport writes when the device acts as a switch conduit.
+
+> net: usb: lan78xx: Skip VLAN table programming when fixed link is used
+>
+> The driver needs to program the VLAN and multicast hash tables everytime
+> the link is up after a link change.  However doing that takes a long time
+> like up to 400 ms and will impact other driver operation when the device
+> is connected to a switch and just acts as a conduit.  As that setup does
+> not involve a PHY these programmings can be skipped.
+
+[Severity: Low]
+Could the commit message say which driver operation is affected by the
+400 ms of programming, and how it fails? For example: timeouts, dropped
+frames, or a switch probe failure.
+
+This carries a Fixes: tag against 5c12248673c7, which was a reported and
+tested correctness fix. Without a concrete failure, it is hard for
+reviewers and stable backporters to weigh the gain against bringing back
+the VLAN traffic loss.
+
+The subject only mentions the VLAN table. lan78xx_mac_link_up() also skips
+lan78xx_write_mchash_table(). Should the subject mention both tables?
+
+The reasoning here and in the new code comment is hedged: "likely does
+not happen", "Even if it exists", "not likely those functions are used".
+
+Is it accurate that the VHF clear does not happen without a PHY? The Lite
+Reset path described below does not involve a PHY.
+
+> diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
+> index f7126d802b4bc..39a8c8d9f8b43 100644
+> --- a/drivers/net/usb/lan78xx.c
+> +++ b/drivers/net/usb/lan78xx.c
+
+[ ... ]
+
+> @@ -2547,6 +2548,16 @@ static void lan78xx_mac_link_up(struct phylink_config *config,
+>  	if (ret < 0)
+>  		goto link_up_fail;
+>  
+> +	/* Programming the VLAN table and hash table will take up to 400 ms.
+> +	 * This can affect other driver operation when this device is
+> +	 * connected to a switch and just acts as a conduit.  As a PHY is not
+> +	 * used the hardware problem fixed by below code likely does not
+> +	 * happen.  Even if it exists it is not likely those functions are
+> +	 * used as the device will be put in promiscuous mode.
+> +	 */
+> +	if (dev->fixed_link)
+> +		goto done;
+
+[Severity: Medium]
+With this change, can fixed-link LAN7801 devices lose VLAN-tagged RX
+traffic after a USB reset-resume?
+
+For the VLAN half of the VHF, the lan78xx_write_vlan_table() call in
+lan78xx_mac_link_up() looks like the only restore after a chip reset.
+This is the reset_resume path:
+
+lan78xx_reset_resume()
+  lan78xx_reset()
+    buf |= HW_CFG_LRST_;            Lite Reset, clears the VHF
+    lan78xx_set_features()
+      lan78xx_update_vlan_filter()  sets RFE_CTL_VLAN_FILTER_
+    lan78xx_set_multicast()         restores only the mchash
+  lan78xx_resume()
+    phylink_resume()
+      phylink_start()
+        lan78xx_mac_link_up()
+          if (dev->fixed_link)
+                  goto done;        lan78xx_write_vlan_table() skipped
+
+NETIF_F_HW_VLAN_CTAG_FILTER is on by default (DEFAULT_VLAN_FILTER_ENABLE).
+On a device that is not promiscuous, VLAN filtering would then be enabled
+against an empty hardware VLAN table. Meanwhile pdata->vlan_table still
+holds the configured VIDs.
+
+Would all VLAN-tagged RX frames then be dropped until a VID is added or
+removed? That looks like the same failure that 5c12248673c7 fixed.
+
+The claim that the Lite Reset clears the VHF rests on the datasheet text
+quoted in 5c12248673c7. lan78xx_mac_link_down() also issues MAC_CR_RST_ on
+every ifdown and suspend in fixed-link mode. It is not verified whether
+that reset clears the VHF too.
+
+dev->fixed_link is set for any LAN7801 without a PHY. The "will be put in
+promiscuous mode" assumption only holds while a DSA switch driver has
+bound the device as a conduit. It would not hold for:
+
+- a MAC-to-MAC link to an SoC
+- an unmanaged switch
+- a KSZ switch whose DSA driver is not loaded yet or has been unbound
+
+Would any of these avoid the regression?
+
+- keying the skip on the actual filter state (IFF_PROMISC or
+  RFE_CTL_VLAN_FILTER_)
+- restoring the VLAN table in lan78xx_reset()
+- making the dataport write cheaper
+
+>  
+>  	/* The RFE clears the VLAN/DA hash filter (VHF) on a link down/up
+>  	 * cycle, so reprogram both tables from their shadow copies.
+>  	 */
+
+[Severity: Low]
+The new comment says the tables are not used "as the device will be put
+in promiscuous mode". The skip only tests dev->fixed_link, though.
+
+Nothing in the driver forces IFF_PROMISC for fixed-link devices, and
+lan78xx_update_vlan_filter() keeps VLAN filtering on when the device is
+not promiscuous:
+
+	if ((features & NETIF_F_HW_VLAN_CTAG_FILTER) &&
+	    !(netdev->flags & IFF_PROMISC))
+		pdata->rfe_ctl |= RFE_CTL_VLAN_FILTER_;
+
+The only thing that forces promiscuous mode is
+dsa_conduit_set_promiscuity() in net/dsa/conduit.c. It does so only while
+the device is bound as a DSA conduit, because lan78xx does not set
+IFF_UNICAST_FLT.
+
+The new comment also sits right above this older one, and the two
+disagree about when the VHF is cleared. The Lite Reset path clears the
+VHF without any PHY involvement. Should the two comments be reconciled?
+
+[ ... ]
+
+> @@ -2645,6 +2657,7 @@ static int lan78xx_set_fixed_link(struct lan78xx_net *dev)
+>  	netdev_info(dev->net,
+>  		    "No PHY found on LAN7801 – using fixed link instead (e.g. EVB-KSZ9897-1)\n");
+>  
+> +	dev->fixed_link = true;
+>  	return phylink_set_fixed_link(dev->phylink, &state);
+>  }
+
+[Severity: Low]
+Is the new fixed_link field needed? phylink already tracks this state
+and hands it to the callback.
+
+phylink_link_up() calls mac_link_up() with pl->act_link_an_mode as the
+mode argument and pl->phydev as phy. Once phylink_set_fixed_link() has
+switched cfg_link_an_mode to MLO_AN_FIXED, lan78xx_mac_link_up() is
+called with mode == MLO_AN_FIXED and phy == NULL.
+
+lan78xx_mac_config() in this driver already checks mode against
+MLO_AN_FIXED. Could lan78xx_mac_link_up() test mode == MLO_AN_FIXED
+instead? That would let you drop the field from struct lan78xx_net and
+the assignment in lan78xx_set_fixed_link().
+
+A private copy gives two sources of truth that can diverge. In
+lan78xx_set_fixed_link() the flag is set before phylink_set_fixed_link()
+runs. It therefore stays true even if that call returns -EINVAL. It
+would also miss a fixed link that phylink set up some other way, for
+example from firmware description parsed in phylink_create().
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the kernel-doc above
+lan78xx_set_fixed_link() still says:
+
+ * Return: pointer to the registered fixed PHY, or ERR_PTR() on error.
+
+The function is declared static int. It returns the result of
+phylink_set_fixed_link(), which is 0 or -EINVAL, and lan78xx_phy_init()
+checks ret < 0.
+
+Could the Return: line be fixed while this function is being changed?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025146.12851-1-Tristram.Ha%40microchip.com
