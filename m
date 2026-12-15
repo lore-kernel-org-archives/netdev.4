@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308886;
-	b=Bovd+LmfMBlegbGn3g8Lsvr8nF1Wqh4T7iED68Lu1fvfCu43okZJmzmsNt5WkyoKWwk+
-	 O2SQVjkyJo2irJo9E+wTc0AmzDYIBlcYGu/8u0zGwhZNjeP/lZHKzt+HOfNQt4AYPOryL
-	 AC2y3j+hVA3BVw2SpOGm4HBnExYzsBIy59Bow54R7ec5pVZkMZ51MmrvLw+p7tgr9xyOQ
-	 MRL30FoWWrs3JsA42VZXXpnPwO7kgf64ZWTeqLBppLp56hHvAVnNtjiK33n6ARAZl3Vmc
-	 fWjo6zuz4y2xymULCXnyl40UadI6MNAcyIF9VreXG0IL2k1ZvUDo8mcjNLdl38qqRNA==
+	t=1797308890;
+	b=j0nnMdTKCIpjHzjrp9DE/9UHqI5XeBIDN+MQm9R5C7cFsgBFR6uNGgeHDCTxJSyIF6bP
+	 vxNc3maOeiNf7/QQ3iBbpDoqI9kxAX6xuhd21A3cFEsp2HB0YSglkKIjnUyT6Oil0G1fQ
+	 46XOdrvkqnavWi83TBy1bvtNogUTayggMF35ORlc4tqcMQVFd22xrq8k6Elq8+44evHNc
+	 30/iizEJXx8p87HLc0+L27VpvxKDyn/uHR4fl9WHmuRKjPV9XmGV4ln6gs4uY2oZ95/FA
+	 GYL6tWCGIOoGlNazuef8LGL52EE2dxCGb/qKmKgAiVg10Ead5vUQaHturZ6+TdnNzgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308890;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=r5yoECQ+f/YZcfIYlmRlgre+aGhetvxM5GDQj+Ke3I8=;
-	b=2UHR7Bh9SozzsP2B36heAQHEiCd7wKc8PPFLrOoGIKshSLA+DTFjmWTZ79RlLKqSEM1g
-	 SlALISLKRIWa6KDrpgh+TLwL4dH5puWeZjqSwK9Mer0gMRl/6ZPCnfp1vRuvsUbnFKWm/
-	 bQPy0CAkSwTf+od053LFHezm39OTaKXnMfPwhCtjfnY4Q1z32LHmrdxaUW/T6FfpQtg2h
-	 U00IizCY1lB5PQ4kju9lkcU1vMiwen7x/+x9LjSMHBSIUCnOqYy++JKIlS07NXPveMHKA
-	 kPbMn7X9Tn6CtjuK2hiQL/Eef6Q4PexGNn/V2WiMt4trzhaft85Pr2hMRqSAeX3r8Kg==
+	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
+	b=rqpEya3uQIHsIdMvs5ATsea2F9MCPy9QD5zkqNQRQwqT0KZy3e2oPeXJaWRnq0IMG7pR
+	 /yUPJqMNqgPWPVOcmRGqXr1ekbCao3Nn+loB2SSqemiaOU8LHJIM/l2aPQMSTjMapKNf6
+	 mO8YQvf50QdDq3DULZ1xgOo13RcUFInumPQyJm08jryGLhiwXMSwXFjrhC6r7Sd9HZV0Q
+	 oDGWeLNw7Q1em1KAQEB56ZYoxcqJ+1S5vqKw+MNYPOPtnxSJnC3R8XkzmM1FTQYjihN6/
+	 GD2Ass/zq4v9hj5t/5MWHOn0CU4DF7HHWYbqJz3RC7CQoOzhFSL7DRv4LdgArpesycg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBABqXfP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D22F606A31D;
-	Tue, 15 Dec 2026 04:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95051606A687;
+	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBABqXfP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E17061F00936;
-	Tue, 15 Dec 2026 04:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 676011F0156B;
+	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308885;
-	bh=r5yoECQ+f/YZcfIYlmRlgre+aGhetvxM5GDQj+Ke3I8=;
+	s=k20260515; t=1797308890;
+	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cBABqXfP7FOG8lLMQicJhPlqcoovlFsu/WACD2ILJFqdKCr4LyFI9JZsyIzqWR7ez
-	 Sl2Gmbf7imLbphCCWSYi5tcEkRon2+O1PMUEHCJCMLSA2kNgZ0yiQJFNhxAIjRve+7
-	 98uFhw6cAbzGpOdEQv9ntgJ0kxaC1tUzdocbAwRsr+in/cbw5JKabB8E+rVFJMZQC1
-	 Sb4hSyl8hA3XZPkU+1NMsNS+4AGobKmKcvxYXd+zXH3lvWyEVuHHIlfYWyPRdELHmn
-	 z1qJDhpLC+BgUMw0Vu8kfPezMG0SnZQURApvo3ETDSJOEXEJp7ivnh/LazLPgZnCeh
-	 6XGnzYCJ6Zl9Q==
+	b=DUyAV0ihZeeRM485gVB3hstmu+281V6w0PsjJMTG8L9ibhTJ/wq4fYE9TLJRYrcQs
+	 uWpgXbAao611ybyH/pAtoJLz1apQwL2aVZUARtSlGnZ6ZgD8qw92FE0KWwPMnn95//
+	 feNbNVVMb1RaQmln+SypNddh6EAuzc0RYt/8r+OH0XlFHbOq1VvFCvErBCxi4wJZdu
+	 M2cl1KUVpA/NtVqDowAtVNjrkG6HyK9mWtcytNLU8iSA+PJkY3rUFUWAaZ1JPAQzr4
+	 BDbBb9A6Qw6dkNRWaXTuajCOCs6UIge0GDzELmFmMW+Yy7EW7zNF0TIZE64Prz6g2P
+	 xCIyP4DfV5Zrg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BBC3805CF3;
-	Tue, 15 Dec 2026 04:28:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A9C3805CF3;
+	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3] net: mana: Add CQE polling as first level TX
- timeout recovery
+Subject: Re: [PATCH net] net: cpsw: don't disable NAPI on early open errors
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730888439.3852554.13115254439672455214.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 04:28:04 +0000
-References: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
-In-Reply-To: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
-To: Sahil Chandna <sahilchandna@linux.microsoft.com>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com,
- horms@kernel.org, ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
- mawasthi@linux.microsoft.com, leitao@debian.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org
+ <179730888890.3852554.2655615248512077050.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 04:28:08 +0000
+References: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
+In-Reply-To: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, andrew+netdev@lunn.ch,
+ kuba@kernel.org, pabeni@redhat.com, shaozhengchao@huawei.com,
+ linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org,
+ netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  9 Dec 2026 01:11:15 -0600 you wrote:
-> The current mana_tx_timeout() handler unconditionally schedules a full
-> port queue reset (detach/attach) whenever the TX watchdog fires. This is
-> unnecessary for transient stall scenarios which can occur when the TX
-> completions are already in the TX CQ and only the notification for that
-> CQ did not reach the driver, for example because the CQ was not
-> re-armed.
+On Wed, 09 Dec 2026 11:48:13 +0000 you wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> cpsw_ndo_open() sets the real number of TX and RX queues first. If
+> either call fails, it jumps to err_cleanup. When no other port is open
+> (cpsw->usage_count is 0), err_cleanup does:
+> 
+> 	napi_disable(&cpsw->napi_rx);
+> 	napi_disable(&cpsw->napi_tx);
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3] net: mana: Add CQE polling as first level TX timeout recovery
-    https://git.kernel.org/netdev/net-next/c/80419ac0a225
+  - [net] net: cpsw: don't disable NAPI on early open errors
+    https://git.kernel.org/netdev/net-next/c/078098e3d3c7
 
 You are awesome, thank you!
 -- 
