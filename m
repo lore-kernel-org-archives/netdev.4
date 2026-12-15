@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301211;
-	b=K50i8p99pC/BR9wOQ8CjTm72n8IrVfx4dWaEmg922cdycSKmJpcSUt4vj2mc/HFSA66y
-	 aRhGO6tOQPJ5MGO8jDE+DL48bmo9Iih8ku2Io2rkgirehZlwXdfVHSIgTRL44dIpMSsVX
-	 nLpTU9fEpbc5fNfuVbcXoTU1RRdYgyX8h2EXlaJ/30t5aBDXgIviEGWNu2DSPEJTEpsah
-	 5UxVKFVNVNZUBdzGX9BmMnNGCSW+GV+Y94ng65IKjwEKnQuamM5KUnitycLFXMM820g7T
-	 N3oOnlh++6fXdqelrWF2PWxppSYo03jptnvQHZ1YlHCUM7R/3utUet6Q1UdZfLWev8Q==
+	t=1797301217;
+	b=g2h1Tupgu8PHkc9vNez2/XCLisb8vZj5+FblHVB3LnBRvO79z6+WN2wWYPiW2jqrwxqa
+	 J8DhMhlgwrMwvU8xGQMzLhXmbH+jb6tIHmp4ZTU3YZeMNftRz50bJ6jjVANVtxpSYj1Si
+	 NeuSp2K7H/4+Wy4K5iNfij9Pdv8HmFRUOHsAvOXFWrtO3b5qeX7GKoME7kw+B/zGP0vYj
+	 XBU87+/Mh8iY+Lvmn7kyYHq24SlTjASVvsJ5F4CjEbcrs7R8jrN1cWNmzCFovyVQRlJ+J
+	 6qp09f+NmaqBROD1+sV1S3l1OtelxuZA2C3dtygeeJ9pn1smdPF6XcicNyndDewOWMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301217;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=2KihQnppyP9B6F9XEAKThg6Ri2Ucy6vUxqmLiaD2M9g=;
-	b=QkgLu83IAXcrjGnjRgjT2ShTRab5F6zjv7ZLS6vUzvUZsA8Yy8vMNMFh63M3L/iWNfWB
-	 2wDr9l7USE1m3MdukNXEqU4FtKWD/kARLiS/boTbWhH0z+dVJOHUKbheyKD/EH8cUCTTx
-	 hb6zUjgxwsz0plOkuMb/axzO844uWw5ODp57de2JGRVJ9prlnqz9Qtqb7D8AVvJCbR1l2
-	 u3qSNbeIv3CSLuHPfd/f22uh7UMuTZgcUx4oJhwW61HsNmH/iL0QquespvvmPOe9tkdNi
-	 RM/g9ZNol6pk1W79AqDBid75sSTueFH9joSHoikC28gLoTW/CYQ9Gkxt2wWNa80o//g==
+	bh=PdC8ByW3GNMCB6D2aHNQ3vq7t0ntpNxQHzciBoUO7fs=;
+	b=l6QjRGlOlAGKUcSgdERnXD+E1Za8wyd4QUPUawZ7+g3OHYogs0oJ9fR92XduUL9H5qFf
+	 la6cfZT037ivmUTeArdokETjYRiQQTcD8C4XRKVqxy80FpNYlAvqZEDG8LEUeLgxH/o4m
+	 QZjtzDR84EQmnDox6Tng/VIBzPvC7Dz5Vgf9a9TtyA4MsHnq6w3ztFOyklhMrRPtsAV5M
+	 RJGhA4UkPJR9B+L57Hqr+0h31AWPu8f7X2GEKFwkEOT6hfFBnqOtsbnjogWbCQ2MrFwEX
+	 AbUj7YUbb51R9SwLmwE0RUIla8iaFbJ9OzpncwcMtZrT9EUu7c1tU9UOj44pQ6CeoFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFp+Slsc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+c8Hin6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B48606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 02:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B95606A33E
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 02:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFp+Slsc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640B51F00936;
-	Tue, 15 Dec 2026 02:20:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+c8Hin6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625F91F01566;
+	Tue, 15 Dec 2026 02:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797301211;
-	bh=2KihQnppyP9B6F9XEAKThg6Ri2Ucy6vUxqmLiaD2M9g=;
+	s=k20260515; t=1797301217;
+	bh=PdC8ByW3GNMCB6D2aHNQ3vq7t0ntpNxQHzciBoUO7fs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UFp+SlscchkGAr07nhKYMTEqnLj9FbJL7Uovu/gw9N0rKqdVx7KozKpnX1Vulyxqa
-	 tNy6g+wYASw0EJthipvPO4lh8z1j5cXbAWByvZ/V4FtlnRlE2pRVR3z8h8cBKx/spk
-	 wF0mR37Scr3v2SWfFFzPU1HgIONp+Lv36jbKjza94o3XhjDXZVXLwV01+is1lvQsFQ
-	 JE2l+370Uukj55C+BCuIK1HTatPIJJl3wK/vaazZytjVrBx3OxAesLFX1EGyhEPN33
-	 AYxkxS3q9npsdM+XqldoOLzywzizgcuRyt/+1iH0PELTMQLBPEnOQDNd2EkF6qIHOx
-	 /mFojg0DFr5wg==
+	b=Y+c8Hin6qYbKhZU8Vq91aQwx7OTcf+w4/YFcmMOiORTIyQsUzHtLQ+oBMBHUHoyYC
+	 hA7Mxqm9xRsV95qvnz7F0PLbr/Ewv86yYSf3R/aZg9CM17mzAOJ0NFBgenFt6BHwHK
+	 ZjelSboDwl0J5v3QPLjREVdbNMSQer9ImA837rAPm913nEfzbwszuKmXznyUoKpt0S
+	 V4COUvgeu8TrsLcMIR+yhbebzS8HT1391to3AnCh9nEY2OODxhw9mBI96RYdy2ZZyY
+	 PGR3VDS1eyL4dG98EoOfEk/WtbZQMmDME8+paCXw5k9Esxd5CKLvpe29LqgQq+Ruo6
+	 NhWSik6aiEmqA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59ADF3805DAD;
-	Tue, 15 Dec 2026 02:20:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59DDF3805DAD;
+	Tue, 15 Dec 2026 02:20:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,37 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/3] net: read dev->mc under RCU for mc dump
- and
- dev_mcast
+Subject: Re: [PATCH v2] bnxt_en: Re-arm the NQ after a netpoll poll
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730120989.3801267.8017979051485228910.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 02:20:09 +0000
-References: <20261209042446.4109467-1-yuyanghuang@google.com>
-In-Reply-To: <20261209042446.4109467-1-yuyanghuang@google.com>
-To: Yuyang Huang <yuyanghuang@google.com>
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, edumazet@kernel.org,
- bsdhenrymartin@gmail.com, kuba@kernel.org, nicolas.dichtel@6wind.com,
- pabeni@redhat.com, horms@kernel.org, sdf.kernel@gmail.com,
- willemb@google.com, netdev@vger.kernel.org
+ <179730121590.3801267.7238794040043227554.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 02:20:15 +0000
+References: <20261210014021.3601002-1-joe@dama.to>
+In-Reply-To: <20261210014021.3601002-1-joe@dama.to>
+To: Joe Damato <joe@dama.to>
+Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
+ pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ bjorn@kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  9 Dec 2026 13:24:43 +0900 you wrote:
-> Entries on dev->uc and dev->mc are already added and freed in an
-> RCU-safe way. But the AF_PACKET multicast dump and /proc/net/dev_mcast
-> still take netif_addr_lock_bh() to walk dev->mc. Any user can run them,
-> and they hold the lock with BH disabled while they format every entry.
-> 
-> This series lets the two readers walk dev->mc under RCU, like the IPv4
-> and IPv6 multicast dumps. Writers still take the address list lock.
-> The output format does not change.
+On Wed,  9 Dec 2026 17:40:19 -0800 you wrote:
+> Since commit bde171e8b8ed ("bnxt_en: Acknowledge the NQ before
+> completing NAPI"), a poll that consumes NQ entries writes the NQ
+> doorbell without the arm bit, which disables the NQ interrupt.
+> napi_complete_done() returns false under netpoll, so the NQ is not
+> re-armed and nothing schedules the NAPI again, which can leave the NQ
+> interrupt disabled.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2,1/3] net: store the address length in struct netdev_hw_addr
-    https://git.kernel.org/netdev/net-next/c/6a6f4bc7aed6
-  - [net-next,v2,2/3] net: annotate in-place writes of netdev_hw_addr fields
-    https://git.kernel.org/netdev/net-next/c/5ab3ebf08c62
-  - [net-next,v2,3/3] net: walk dev->mc under RCU in mc dump and dev_mcast
-    https://git.kernel.org/netdev/net-next/c/fa8545a83b4b
+  - [v2] bnxt_en: Re-arm the NQ after a netpoll poll
+    https://git.kernel.org/netdev/net-next/c/36def00da54f
 
 You are awesome, thank you!
 -- 
