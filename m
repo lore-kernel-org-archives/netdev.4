@@ -1,91 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306245;
-	b=V0klQl5YAkSbcKgHJiXoROEHenW3ggsxO9yuKMWaQr82xouaLcH2h6PUaNNnp549mw/p
-	 ashHtD2+Fkc7+lTH4OobmyFTW35w6ugDTTeDKRbuS4ChPzgmwXcTqjZRsIjgVPKknYHz0
-	 nk0sQuxaryuGxuxAUje29AYPvZ1L1AQoavDEw3xW4B/ydPGaXf01z/2ti6SeaqI4o8Kkj
-	 TnRinD/Cr7J9poERHSZpypgyLQlPq+4Pryt9qf4HFdrDMMTS/kXSDPJh3ywb0Ko4EMZqD
-	 Zkt7EhzNgXKb9nJJuj4erpCXCeKkrlroF83SvmXYbZQR95HytvAhHAd1WtDrQcLhN0w==
+	t=1797306562;
+	b=Ds5B3CL36CFsj3wtVs4OYQN+wUFl4G2hDCfarR8bC/S6J88UOqtZ6zHf6tT/tPfhcFBP
+	 utv5DdHd/k/u4G1652MC5Vc7hS9fvxR2FzA04kUmz/GIcpXTLiM0bLwvjCLDgup+7SuNi
+	 g8nKaDihW+ROPIf+cXE9USB/zhV/5DZmiaDhFJ0u0WjPN+5ZrzRAE9NkXLT8jLoMXWhvP
+	 dXpvPv7aCZTPklRrRCe8+8whF5mrujvs+hpJZNa5+gnzgzYr+K1wqC1oKHRZYJ26uOw66
+	 QwOP59LquJ5gz7M4TFUL0jZTH/gE0Vd1VDXYvf4cgbWDIoNN9KlZoWO7M+7Yg+nTQ4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=qfNILrF9+ubIuCOQoYR22/TGwku7O+C1ctIwEI2VAjI=;
-	b=xU9yw/yZkA9B6vkQgaxbFD0VYwH2QqGrd6RMU5Io1GY9xvkaHbp6HmlLRxl4KLLsHW9C
-	 WWUWCQQU5tb5KM2j7t3JIJrJbjfMCNzfgVE82pcED2cx05NNUHtxaMg5gJgWzhUBdKRJF
-	 7Zq0GRU1r2ZhYxl0okzJwQYZE7w62z1uXD8eFLvcTnB2gN0JQkjGD3NeRaW+5PhGC4qDj
-	 JaYhwW8KemQjahAiBHypi40XpBGDxp9wGwwIM8Tiv/AGCLKYPs+8sq8Kvh/fI4O5v5LUL
-	 7J9jSrGdOWTwiL4Nr00AK4hyPYgh6iP+5zlDbdArhAVwkUi77gZxei7wRf9GfwNfgcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306562;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Gj5oV4sZAllqrIcL06w+GJ8KTYLIZjviLu9NbUAf9Wc=;
+	b=xaIhQXlsT1fuwXaujNaEhHhn/+PWuSrc5f4l1zrHEmuXiavytXNQwIXKTEdM42EMF7av
+	 6SW1MtddV0AsD3Z7WPpmqpJ5wZtePbZwxG57y/C6N3HusyLDd6ubEezOZCA0/wwDrC/7y
+	 cefyxOUbBleRsZ3q+UtQGyFuJBrPgf0vGEaJExZmRr0Yw5VF3cMgFhcw1+++8O02wyN19
+	 M00KeLjyaOpI6ojRg92+QixM8gpgFZmRu5IVnQS6zr7HiMV7heXmFwn9kIjcwULj8fKmT
+	 Cuu+OWugPIkfTUB1VEQ59CJBQStkhhxBLhju98vj4cvd9FtTMLPE8ZlKIUi43sMAM2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRYrAIP5;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2L2a+vl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7395D606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7395D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD62606A32F;
+	Tue, 15 Dec 2026 03:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRYrAIP5
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so154643b3a.3
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 19:44:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797306245; x=1797911045; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qfNILrF9+ubIuCOQoYR22/TGwku7O+C1ctIwEI2VAjI=;
-        b=DRYrAIP5kkN96DWBA3p0nv7lWZhc49vP8lV+P1FWcKDkBrB2i1khwmOQEQYyxWAFWD
-         GmFwbNj8/zCNp4a5G69RoXaPws7yHqY92w+tgEZMzY/vpnk0BNFeKtBIY8c5g25zkhl7
-         Lm1iHotdoJe7aJuThiqeyGa/LIKxdlni/AAFKcBNYnX8sN0srsFhX8pgLmuqEJttxGPn
-         aR5+ibDhRrr9LroddGKt3Ij+mUS3+e5pNF92jOICtU+qQFDP5+UP5Bw1i/Jel7j4D9qp
-         zC28YAeJ7Pj3fihQSL31Ewgzze3d1kgN8eK2aCs31PQPwQfEOC6uZOlbXVLdb1dME0pp
-         fsOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797306245; x=1797911045;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qfNILrF9+ubIuCOQoYR22/TGwku7O+C1ctIwEI2VAjI=;
-        b=2ffcZfosO40xhMOTR8CnPelaiA5VOOGAdkJa0fc6FLFPtHNBm1FiTyargeWiAkpZfe
-         o7Dy3eV/JdolcdX30GX0RUiyd+ERsPUxkLtFHd90j5Iq41hR4/DlSHXnhRHtaemHTr/e
-         32moTAX4gPmNOPrz7H4wMvLeXq10b1Wxya4poJf8PC7KZ4G3DkKZ+VPmyJzlb7e9BOXf
-         Bx/ZVpPoBGFdMY0LW6ZF8xSxaj3Qqv8j27zTFeE/NY82BpTl1UoA7dlyQZe0x5sYB2dE
-         YbDnw9lyJvy72Ga3CoHbwMmiZiBy420o3jKapC1p22wHp4R+Qt974dwOeriNDpHIjVaw
-         cXmA==
-X-Forwarded-Encrypted: i=1; AL+hErHnorFJtk6pKGa2VmdVC2krbg4VjYrSmcTkZuboCa6Dlxfp9qxcqc2osAjsQuI+kBTn0HROXLU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLnRnKiRyzSZ8MZPPLzIBxiRjHG7h7TAla1KdbhAPKiBSk0GZO
-	mJ2S6uuoNtmDDHnb6V+doldys3f1O8kimrIgeXMBHlznuVXx+t8RC8+Y6Ur+BA==
-X-Gm-Gg: AZFdTZdj9YBLCIgPg27zdJ+u2r5uH+ZKT0u4p0Imdvbf8hSwpmaQhLJ11xlVugCpvQd
-	JenqH97rH+hCTK+aE3mHhWuVDzriS/3bVjGoRjA7MIrYRcVg54kdC9iCVikt6zEOV1CZ0jpWO2F
-	1X6dEUbYQh7NcbeV1uQlGRXj4Zfr1CNH2Z4zusrkDRzz2pPYV6p+pHqxwKbJMYflqD/3bYlG/xj
-	sNSkMFYNzdqB6oNDJcrVDU8O/gwohieUM1x2KAxHqj6RKhbMbJyGrykGki4EAWbwxumnTw1Sdmv
-	SK6HffY2g2iyiq338FPM5eY04S8Bh34ZGu3YAVoS6C0nZnMRkw/nhrYR9HzxZIySkWdaDeAzx1Y
-	9G4x3NzWcRpRbfFA2a56ozoplIecC2QI1x8dFqy9SATzQ2I++hqNaQUUnqrXjLNNkflJJZHi4Kj
-	p+GRSlhO16VFdex7KiUXpq3956w9Z7gw6BORI4ys+Rx6bonA+lTOQ3WEMBu48b4uBWkzjQ1wTTh
-	A3BV9CZJE43G+MtXkuTSlyiDdmZV+l1RR2EXnskY+R2047SbYhAQCtXNCuNftvUb//r+SS5pLf5
-	mXul/ARA8q7yMUu1QjFwNBQovzG19ZwUKMpRleUGGYyUXeQQo4s0wjSelG91OQ==
-X-Received: by 2002:a17:90b:384e:b0:3b5:35eb:5ea4 with SMTP id 98e67ed59e1d1-3b8ea025ba0mr7019250a91.55.1797306244619;
-        Mon, 14 Dec 2026 19:44:04 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm12852547a91.2.2026.12.14.19.44.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 19:44:04 -0800 (PST)
-Subject: [PATCH net v2] bng_en: add the 800G CR8 and SR8 PHY types to
- bnge_phy_types
-From: Alex Guo <alexguo1023@gmail.com>
-To: Vikas Gupta <vikas.gupta@broadcom.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: Bhargava Marreddy <bhargava.marreddy@broadcom.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 03:43:59 +0000
-Message-ID: <179730623930.3231201.14266343274211646282@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2L2a+vl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF0C1F00936;
+	Tue, 15 Dec 2026 03:49:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797306561;
+	bh=Gj5oV4sZAllqrIcL06w+GJ8KTYLIZjviLu9NbUAf9Wc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=S2L2a+vlV6ep5Re8iBNCWPPl/l5leRdoMl5QeWxpKNBifelTZgkOqO9Kx7tSMSuQB
+	 xYAzhzENuw3DX+zYFLcvxQBnwRZIK0OHfkT9Lqmm06C7pueXFdor3h691iZjbpU3PF
+	 25GhSzEkgcXpYxcrmNBBtNHCJ2taLeai8brvyhNTKte1ll8x51YaAlRGEoTM3sPsMj
+	 ZbIKD4goODHYEMgqgspK57ocDnUGAHyrQ+kgY1UaAcZJniVCARf/2n7MxUdWTFgkXP
+	 smNIOPpTLnjAsbN1tB2u2XZ7SkBhWeYrCWSwvVeLfbUpQfImOsn4XaVzUxRU0N6fKK
+	 5up3l6Z84/0Eg==
+Subject: Re: [PATCH net-next v22 09/15] net: dsa: realtek: rtl8365mb: use raw
+ VID for PVID on family D
+From: netdev-bot+sashiko@kernel.org
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Tue, 15 Dec 2026 03:49:20 +0000
+Message-ID: <179730656032.3136.1704218400295888652@kernel.org>
+In-Reply-To: <9ddd942a-616f-4585-aab5-382689e21edd@yahoo.com>
+References: <9ddd942a-616f-4585-aab5-382689e21edd@yahoo.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,69 +66,282 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-bnge_phy_types[] translates the PHY type reported by firmware into a media
-type, but it ends at 400G_BASEER4 (0x37). The bnge firmware interface
-defines PHY types up to 800G_BASEDR8 (0x3d), so for the 800G types
-(0x38-0x3d) the index is past the array and bnge_get_media() returns
-BNGE_MEDIA_UNKNOWN.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-The 800G row of bnge_link_modes[] has CR8, SR8 and KR8 entries. On an
-800G CR8 or SR8 port the media is unknown, so bnge_get_link_mode()
-returns BNGE_LINK_MODE_UNKNOWN, link ksettings fall back to the default
-speeds, and the preference for the installed media in
-bnge_set_ethtool_speeds() never matches.
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
-Map 800G_BASECR8 to BNGE_MEDIA_CR and 800G_BASESR8 to BNGE_MEDIA_SR.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Leave 800G LR8, ER8, FR8 and DR8 unmapped. The 800G row has no
-LR_ER_FR entry, and ethtool has no 800G LR8, ER8 or FR8 link mode, so
-mapping them to BNGE_MEDIA_LR_ER_FR would not help. It would also hide
-the 800G modes that the unknown-media path reports for them today.
+- [Medium] The new error path in rtl8365mb_port_vlan_del()
+  (drivers/net/dsa/realtek/rtl8365mb_main.c) does not restore the port's…
+- [Medium] When rtl8365mb_vlan_4k_port_del() fails,
+  rtl8365mb_port_vlan_del() now puts the old PVID back with…
+- [Low] The patch is titled 'use raw VID for PVID on family D' and says
+  the new family D functions are not reachable yet.
+- [Low] The kernel-doc of rtl8365mb_d_vlan_pvid_port_set() says it
+  restores the previous PVID and frame filter 'matching the rollback…
+- [Low] net: dsa: realtek: redundant uncached PVID reads in
+  rtl8365mb_port_vlan_del()
 
-Fixes: 169f6e8dd149 ("bng_en: add ethtool link settings, get_link, and nway_reset")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+--
 
-    Changes in v2:
-    - Map only 800G_BASECR8 and 800G_BASESR8. v1 also mapped LR8, ER8, FR8
-      and DR8 to BNGE_MEDIA_LR_ER_FR, but the 800G row of bnge_link_modes[]
-      has no LR_ER_FR entry, so those ports still got
-      BNGE_LINK_MODE_UNKNOWN and lost the 800G modes that the unknown-media
-      path reports today (Sashiko review). Leave them unmapped.
-    - Reword the subject and commit message to match.
-    - v1: https://lore.kernel.org/r/179707933665.2595447.7615587290635743770@gmail.com
-    
-    Evidence that the bug can trigger:
-    bnge_get_link_ksettings() -> bnge_get_link_mode() -> bnge_get_media() (bnge_link.c:514-516): link_info->phy_type 0x38 (CR8) or 0x39 (SR8) is not in bnge_phy_types[], so BNGE_MEDIA_UNKNOWN is returned and bnge_link_modes[800GB][PAM4_112][UNKNOWN] is 0. Needs an 800G PHY reported by firmware. (400G DR4/FR4 are not defined in the bnge firmware interface header, unlike bnxt, so they are not added.)
-    
-    Similar fixes:
-    - 2a6d8f2de222 ice: fix 200G PHY types to link speed mapping (missing PHY types in a translation table; the seed's shape)
-    - 4a3a940059e9 ice: fix ICE_AQ_LINK_SPEED_M for 200G (same family of missing-200G-entries fixes)
-    - The sister driver bnxt_en has the same gap in bnxt_phy_types[]; not touched here.
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+net: dsa: realtek: rtl8365mb: use raw VID for PVID on family D
 
- drivers/net/ethernet/broadcom/bnge/bnge_link.c | 2 ++
- 1 file changed, 2 insertions(+)
+This adds family D versions of the PVID helpers. On family D the PVID is a
+raw 12-bit VID in a per-port register, and these helpers bypass the VLAN MC
+table. It also clears the family D PVID registers during VLAN setup and
+reworks the rollback in the shared rtl8365mb_port_vlan_add() and
+rtl8365mb_port_vlan_del() error paths.
 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
-index 3b0dfcf27376..dca72ba6575a 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
-@@ -50,6 +50,8 @@ static const enum bnge_media_type bnge_phy_types[] = {
- 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] = BNGE_MEDIA_SR,
- 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] = BNGE_MEDIA_LR_ER_FR,
- 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] = BNGE_MEDIA_LR_ER_FR,
-+	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] = BNGE_MEDIA_CR,
-+	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] = BNGE_MEDIA_SR,
- };
- 
- static u32 bnge_fw_to_ethtool_speed(u16 fw_link_speed)
+> Nothing points to the new functions until the family D info is added
+> together with the chip table entry in the last patch. They are
+> non-static and declared in rtl8365mb_vlan.h because struct
+> rtl8365mb_family_info in rtl8365mb_main.c references them.
+>
+> Apply the same best-effort recovery while clearing a PVID: restore the old
+> PVID if clearing it reports an error, and restore the previous frame filter
+> if programming TAGGED_ONLY reports an error, since either write may already
+> have reached the chip.
+>
+> If removing a VLAN membership fails after its PVID was cleared, first
+> restore the old VLAN membership and then the PVID. Restoring membership
+> first avoids assigning untagged traffic to a VLAN from which the port may
+> already have been removed. This shared error path covers both families.
+>
+> Use one family D raw-PVID write helper for setup, normal updates and
+> rollback, so every path applies the same register mask. Also report a
+> rollback failure if port_vlan_add() cannot restore the previous PVID
+> after the VLAN 4K membership write fails.
+
+[Severity: Low]
+This isn't a bug, but would the shared error path changes be better as a
+separate patch?
+
+The subject is about family D, and the new family D functions are not
+reachable until the last patch. However, the changes to
+rtl8365mb_port_vlan_del() and rtl8365mb_port_vlan_add() run on the family C
+chips that are already supported. These are:
+
+- the early rtl8365mb_vlan_port_get_pvid() read and return in
+  rtl8365mb_port_vlan_del()
+- the new membership and PVID rollback in rtl8365mb_port_vlan_del()
+- the rollback failure reporting in rtl8365mb_port_vlan_add()
+
+The last few paragraphs come after the "Nothing points to the new
+functions" paragraph and read like revision notes. Splitting this out would
+also make bisecting easier.
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index a15aa1738ed44..c300eaa030b09 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+
+[ ... ]
+
+> @@ -2461,15 +2470,33 @@ static int rtl8365mb_port_vlan_del(struct dsa_switch *ds, int port,
+>  		return -EOPNOTSUPP;
+>  
+>  	mutex_lock(&priv->vlan_lock);
+> +	ret = rtl8365mb_vlan_port_get_pvid(priv, port, &pvid_vid);
+> +	if (ret)
+> +		goto out_unlock;
+> +
+>  	ret = rtl8365mb_vlan_pvid_port_clear(ds, port, vlan->vid);
+>  	if (ret)
+>  		goto out_unlock;
+>  
+>  	ret = rtl8365mb_vlan_4k_port_del(ds, port, vlan);
+> -	/* There is little incentive to try to undo the removal of PVID (if it
+> -	 * was really in use) as an error here might indicate the ASIC stopped
+> -	 * to answer.
+> -	 */
+> +	if (ret && pvid_vid == vlan->vid) {
+> +		/* Restore membership before the PVID, so untagged ingress is never
+> +		 * assigned to a VLAN from which the port may have been removed.
+> +		 */
+> +		rollback_ret = rtl8365mb_vlan_4k_port_add(ds, port, vlan, NULL);
+
+[Severity: Low]
+This isn't a bug, but does this make every VLAN delete read the PVID
+registers twice?
+
+rtl8365mb_vlan_port_get_pvid() reads the PVID here. Then
+rtl8365mb_vlan_pvid_port_clear() is called unconditionally, and it reads
+the same registers again before comparing against vlan->vid.
+
+On family C, rtl8365mb_c_vlan_pvid_port_clear() repeats the PVID_CTRL
+read and the 4-word VLANMC bulk read, so that is five extra register
+reads when a PVID is configured. On family D,
+rtl8365mb_d_vlan_pvid_port_clear() repeats the PVID_CTRL read.
+
+rtl83xx_probe() sets up priv->map with REGCACHE_NONE. Each of these
+reads is therefore a real access over MDIO or bit-banged SMI, and each
+register read over MDIO is four MDIO transactions.
+
+The usual case is a VID that is not the PVID. There the clear call only
+repeats the reads and returns 0. This adds up on bulk deletes such as
+bridge vlan del with vid 1-4094, or br_vlan_flush(), which call
+port_vlan_del() once per VLAN under rtnl.
+
+priv->vlan_lock is held across both calls, so the PVID cannot change in
+between. Could rtl8365mb_vlan_pvid_port_clear() be skipped when
+pvid_vid != vlan->vid? The error path below already depends on the same
+pvid_vid == vlan->vid comparison.
+
+[Severity: Medium]
+Does this rollback restore the port's previous untagged membership?
+
+The vlan object here comes from the delete request.
+br_switchdev_port_vlan_del() builds it without any flags:
+
+net/bridge/br_switchdev.c:br_switchdev_port_vlan_del() {
+	struct switchdev_obj_port_vlan v = {
+		.obj.orig_dev = dev,
+		.obj.id = SWITCHDEV_OBJ_ID_PORT_VLAN,
+		.vid = vid,
+	};
+    ...
+}
+
+dsa_user_vlan_del() passes it through unchanged, so
+BRIDGE_VLAN_INFO_UNTAGGED is never set. rtl8365mb_vlan_4k_port_set()
+clears the untag bit on any include without that flag:
+
+	if (include && (vlan->flags & BRIDGE_VLAN_INFO_UNTAGGED))
+		vlan4k.untag |= BIT(port);
+	else
+		vlan4k.untag &= ~BIT(port);
+
+A PVID VLAN, such as the bridge default_pvid 1, is normally egress
+untagged. After this rollback the port would be a tagged member, so frames
+in that VLAN would leave the port tagged.
+
+Is the outer re-add needed at all? If the 4K read in
+rtl8365mb_vlan_4k_port_set() failed, the entry was never changed. If the 4K
+write failed, rtl8365mb_vlan_4k_port_set() already writes back the
+complete old entry:
+
+		rollback_ret = fi->vlan_4k_write(priv, &old_vlan4k);
+
+That restores member and untag together. In both cases this call seems to
+overwrite a correct entry with member set and untag cleared. This path also
+runs on family C.
+
+The commit message says "first restore the old VLAN membership and then
+the PVID". That does not seem to hold for the untag bit.
+
+> +		if (rollback_ret) {
+> +			dev_err(priv->dev,
+> +				"VID %u: failed to restore VLAN membership: %pe\n",
+> +				vlan->vid, ERR_PTR(rollback_ret));
+> +			goto out_unlock;
+> +		}
+> +
+> +		rollback_ret = rtl8365mb_vlan_pvid_port_set(ds, port, pvid_vid, NULL);
+
+[Severity: Medium]
+Can restoring the PVID here leave the hardware out of sync with the bridge?
+This call writes pvid_vid back and sets the frame filter to ANY_FRAME.
+
+The bridge does not keep the VLAN when the switchdev delete fails.
+__vlan_del() only warns:
+
+net/bridge/br_vlan.c:__vlan_del() {
+    ...
+		err = __vlan_vid_del(p->dev, p->br, v);
+		if (err)
+			br_warn(p->br,
+				"port %u(%s) failed to delete vlan %u from switchdev: %pe\n",
+				(unsigned int)p->port_no, p->dev->name,
+				v->vid, ERR_PTR(err));
+    ...
+}
+
+It then clears BRENTRY, unpublishes the port VLAN and frees it through
+call_rcu(). The 8021q __vlan_vid_del() path also only warns and deletes
+the vid_info. Neither caller retries the delete.
+
+After this rollback, untagged ingress on the port would again be assigned
+to pvid_vid and forwarded to that VLAN's members. The bridge, meanwhile,
+believes the port no longer has that VLAN or PVID. Nothing clears this
+state until another PVID is configured.
+
+Before this patch, the cleared PVID (TAGGED_ONLY while filtering) at least
+matched the bridge's view of untagged traffic.
+
+The commit message's reason, "avoids assigning untagged traffic to a VLAN
+from which the port may already have been removed", seems to assume the
+caller keeps the VLAN on error. Does that hold for the in-tree callers?
+
+> +		if (rollback_ret)
+> +			dev_err(priv->dev,
+> +				"VID %u: failed to restore port PVID: %pe\n",
+> +				vlan->vid, ERR_PTR(rollback_ret));
+> +	}
+>  
+>  out_unlock:
+>  	mutex_unlock(&priv->vlan_lock);
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> index 9eb58f875e187..6225e5c173066 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+
+[ ... ]
+
+> +/**
+> + * rtl8365mb_d_vlan_pvid_port_set() - Configure a port's PVID as a raw VID
+> + * written to its dedicated register (family D)
+> + * @ds: DSA switch instance
+> + * @port: port index
+> + * @vid: target VID
+> + * @extack: netlink extended ACK for error reporting
+> + *
+> + * Reads back the previous PVID and frame filter first so both can be
+> + * restored if enabling the new PVID fails partway through, matching the
+> + * rollback behavior of the family C implementation.
+
+[Severity: Low]
+This isn't a bug, but is "matching the rollback behavior of the family C
+implementation" accurate?
+
+In rtl8365mb_c_vlan_pvid_port_set(), a failure to write the PVID index
+skips the PVID restore:
+
+	ret = rtl8365mb_vlan_port_set_pvid(priv, port, vlanmc_idx);
+	if (ret) {
+		dev_err(priv->dev, "Failed to set port PVID\n");
+		goto undo_vlan_mc_port_set;
+	}
+
+A frame filter write failure there jumps to undo_vlan_port_set_pvid. That
+label is below undo_set_framefilter, so the frame filter is not restored.
+
+rtl8365mb_c_vlan_pvid_port_clear() also does not rewrite vlanmc_idx when
+writing PVID 0 fails. rtl8365mb_d_vlan_pvid_port_clear() does rewrite
+cur_pvid.
+
+So the two implementations leave different hardware state after a failure.
+
+Also, @extack is documented "for error reporting", but the function never
+uses it.
+
+> + *
+> + * Context: Can sleep. Must be called with &priv->vlan_lock held.
+> + * Takes and releases &priv->map_lock.
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/4ed49960-855f-4c31-b009-3ecb9ac7fb5e%40yahoo.com
