@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306560;
-	b=Uo1xROEdThkPRaDW7PQws/N8jA9HCHv4NiRi3Gc4kFKJxrDfdpDqgJ+of+cvoN0aIe/r
-	 E9FQyWHUTJTEI6SmCWsi3/uHyldZgKPm0S3ViBcZ824V0WYeyTx1Vaqt5Vj74gWih0R27
-	 esoT/1/lhx2GaQl6FrrXSFhvgQrioWPFVAKmLrzb9fJSKPWkfTI+ALSco3W6XnpXUiM1r
-	 8oOeiGPPIc0+t+VyCC7djdkK6EXJ+5V+zJ8fszvluowc9SKXY+kTGZ2gWDzRQ2SRb3dBd
-	 5X1mwK8+lfdY9fNdCSJjAxaSpAtR2zRXpH0R0bNB6lNQjpE8a/0zth/jNjF6HRsTJDg==
+	t=1797306565;
+	b=FPrmgggThiXw40zXXM+fmmWltiSGyohUoJyxcF9KDePX0dkSGKyk893AMCa6qg8qhHLh
+	 21HpcoHg8E5V8KNg7bMTHsWnGoAEZMGg9cY0zJXR4h3f5Brmiuf+eMmq5grkytVv03w/X
+	 OluWgXi1T18gd937I/Osym4j6NrBhmx/XwTAqBJ8N6WL6DOlKs9lHFCzuytPFdAwpO4TJ
+	 /bOaiJLpRm8P6iu3j6f+L1s6uYh0dBBYnCiyau8XxjDKSxjXNrzwkRtnR3TZgHX02MqzC
+	 M1z+8kcOiAGSene26e4ZH6A9MP1IKOZdiH43Ly0o/0ViA3DrWxp3yvVPodK8AmYVn/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306565;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Djel1yRWKvzEZFdaaIFTXzzBWUZGk3FZ/Bt1aSiMOmo=;
-	b=IWYTBAQitD/27MhxgH5bszWPgnOBt1UA+HI/GJlZfI7xGPFLUF8nvGdHGvS67XVjTlJl
-	 quh/C6hyntei1QWKkJ3KT40dgWRifsg73x0jSu8W3VY6eOboo5Q7JzZles6qV96BKoIfv
-	 33XWknXZZrBFcgSrO+zhZmgA9BdpIVNH2SC0YjqqgR9fzjrn/XcjTrTHZBcii+5+2cr1I
-	 PMDER7Wg2GJEleDF9Tpn1WcG9lbUX6w2Tm6OZePAOptfnW+Lyx92NL1mKFDkS3o04etAc
-	 BeMFR5mVi9SSijqc/ofAKLx6KmyGj06d/VIIERijGRlY9HaDwYpBKYX93h82KcdadDQ==
+	bh=/yQlNLeTo/mFJ/n2tab/rFZVQBMf2Azl6NvKiAQZmnM=;
+	b=c9GuGZE8sBsrECkRBn+MzTfW4SCwQmMxt3y0EXHQ5WuoAT1dqzfNKb6AHMpL6WZsBrsA
+	 Bb+NI4ugJuP6fwTSbXtD3SZCXtAKVa7HXLHdumPTp1zxuQ18jPlmeXpl992x9jc7ym1nS
+	 FEo+g+aJG31vkke7N3K4chhZtCWytbG72SA0Uod0PYyXHPg1eHTS3rn09c/Yzz3N8M8To
+	 dGFvmfkSBaZApXRonC2HUaDpg4p83pYwVDE2egkLNzYPT6WBzI82UZRFovDSnqsGEpyr6
+	 pLdIe+E5UyI1AAEke72Zc3ElLxay0VlgcSGm6ZtYaTZM+XRKv/jdq6uEPH8TuaNM/aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fY4mgXEN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krEkc1xD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC7E606A31D;
-	Tue, 15 Dec 2026 03:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6CB606A338;
+	Tue, 15 Dec 2026 03:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fY4mgXEN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37B51F00936;
-	Tue, 15 Dec 2026 03:49:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krEkc1xD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EABA1F00936;
+	Tue, 15 Dec 2026 03:49:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306560;
-	bh=Djel1yRWKvzEZFdaaIFTXzzBWUZGk3FZ/Bt1aSiMOmo=;
+	s=k20260515; t=1797306565;
+	bh=/yQlNLeTo/mFJ/n2tab/rFZVQBMf2Azl6NvKiAQZmnM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fY4mgXENmAAqnCL6N2LUduqXsdmNsrfVq58+QP6O9yXXPuZFSMH9nvXNxbfbW4t82
-	 8Dbu9Hk8ObZtmnq6ECUnA86I2VbgvqihpghrTIbQnw4xiN5jH75pXiIvEJr3/EKwsz
-	 YU1ZCAmidmIWE7qZpTpPgjUzvY6GUAbTl8ddHEptsBH9PUw3VHrkDpIJCRwXOpPMCJ
-	 4Gp64LrF+j4L8GXLD9pDlWhQdhiHEjO+CkWn45pmO/F9X0IiJ2jww3kqIGQcUjEuwC
-	 nEPekfFWff7Q5QY9rQEBZh1Ir8tRPn4ECat3zLJo5dooc9iQMHTfL7/OgtMGl3Js62
-	 hnHFppMXgPisA==
-Subject: Re: [PATCH net-next v22 07/15] net: dsa: realtek: rtl8365mb: add VLAN
- 4k/IVL for family D
+	b=krEkc1xD+AmkTOFs7EpmbNjBC21hEbZvJlI8n5RdaG+gP3r2+Nt3cr9siOABPZn2t
+	 GAQwc8Dvm/FpofpTnX1cL96NdN40P3B+Bs3rcrH+LFyeO0TllZzh/KFxa/hJOrDNkH
+	 qxWm8f9q3mmr1r3gaP0EZuvgk+y8YV9b/Hp6ktbjxDesD4XQS1dI8q0JnprGqRU5Y/
+	 vKg6viPDTCElf6l6I32iqB0O3h4QGoV1RdwG7SXaotwq/h0pml96p3pYPwFNwqPphG
+	 nHSZIAnNeZsYTd+vfUVi5DjROQgqXNb9pqn+0Z3eFWV5RMKx4c8g4ba5KCbG6/WUyf
+	 jumlBu2b/f8CQ==
+Subject: Re: [PATCH net-next v22 12/15] net: dsa: realtek: rtl8365mb: make
+ L2/LUT access work on family D
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,11 +51,11 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Tue, 15 Dec 2026 03:49:18 +0000
-Message-ID: <179730655844.3136.10323497716437365813@kernel.org>
-In-Reply-To: <93918098-e75e-4b3d-814d-34b5ede06189@yahoo.com>
-References: <93918098-e75e-4b3d-814d-34b5ede06189@yahoo.com>
-X-sashiko-severity: Low
+Date: Tue, 15 Dec 2026 03:49:23 +0000
+Message-ID: <179730656367.3136.17532104424221996405@kernel.org>
+In-Reply-To: <82860bab-fe8c-4ca6-b070-3bab0fee1a44@yahoo.com>
+References: <82860bab-fe8c-4ca6-b070-3bab0fee1a44@yahoo.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,128 +68,149 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message and a new code comment say the recovery path
-  relies on something DSA never does.
-- [Low] Two new comments describe a narrower case for invalidating the
-  cached IVL state than the code implements.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch says it will 'Treat every reported register write
+  failure as potentially committed' and keep 'bridge join/leave fail-…
+- [Low] Commit scope does not match the commit message.
 
 --
 
-net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
+net: dsa: realtek: rtl8365mb: make L2/LUT access work on family D
 
-This adds a two-word 4K VLAN table pack/unpack for family D chips. It also
-makes IVL_EN on active entries follow a switch-wide policy derived from the
-ports' VLAN filtering state. Used VIDs are tracked in a bitmap so a toggle
-only rewrites entries in use, followed by an L2 flush, with best-effort
-rollback on errors.
+This adds family D (RTL8367S-VB) support to the rtl8365mb table and L2
+code. It covers the 5-word L2 entry layout, port-based FID isolation for
+an offloaded VLAN-unaware bridge and a LUT init step. It also reworks the
+error and rollback paths in rtl8365mb_port_vlan_filtering(),
+rtl83xx_port_bridge_join() and the isolation mask helpers.
 
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> index 566c6bc1449af..e2b97f1239fc6 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-6708118180
 
-[ ... ]
-
-> @@ -277,6 +326,179 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
+> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
+> index b727628d72e2e..93bf785681b0c 100644
+> --- a/drivers/net/dsa/realtek/rtl83xx.c
+> +++ b/drivers/net/dsa/realtek/rtl83xx.c
 
 [ ... ]
 
-> +/* Set IVL_EN of every 4K entry in use to @want_ivl. If the current state is
-> + * known, a failed update is rolled back to it. If it is unknown after an
-> + * earlier rollback failure, leave it invalid on error so a later call retries
-> + * the complete scan. Must be called with &priv->vlan_lock held.
-> + */
-> +static int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
-> +{
-
-[ ... ]
-
-> +	lockdep_assert_held(&priv->vlan_lock);
-> +
-> +	fi = rtl8365mb_get_family_info(priv);
-> +	can_rollback = priv->vlan_4k_ivl_valid;
+> @@ -411,11 +413,13 @@ int rtl83xx_port_bridge_join(struct dsa_switch *ds, int port,
+>  		if (!dsa_port_offloads_bridge(dp, &bridge))
+>  			continue;
+>  
+> +		/* Track the current port before writing because an error does not
+> +		 * guarantee that the update did not reach the chip.
+> +		 */
+> +		mask |= BIT(dp->index);
+>  		ret = priv->ops->port_add_isolation(priv, dp->index, BIT(port));
+>  		if (ret)
+>  			goto undo_isolation;
+> -
+> -		mask |= BIT(dp->index);
+>  	}
 
 [Severity: Low]
+This isn't a bug, but should the generic error path rework be split out
+into its own patch?
 
-Is the header comment above accurate? It says the state is left invalid
-only "after an earlier rollback failure". The rollback label, though,
-clears the flag every time, before the rollback is even tried:
+The commit message says:
 
-rollback:
-	...
-	priv->vlan_4k_ivl_valid = false;
+    Family C behavior is unchanged.
 
-	if (!can_rollback)
-		return ret;
+rtl83xx_port_bridge_join() is a shared helper, and rtl8366rb uses it as
+well:
 
-Any failed read, write or flush therefore invalidates the state, even when
-the rollback then restores every entry.
+drivers/net/dsa/realtek/rtl8366rb.c:
+	.port_bridge_join = rtl83xx_port_bridge_join,
 
-can_rollback comes from that same flag, so the next call runs with
-can_rollback == false. If that second attempt also fails, it returns
-without rolling back. The used 4K entries can then be left with mixed
-IVL_EN values until a later refresh succeeds.
+So three changes here also affect rtl8366rb:
 
-The comment in rtl8365mb_vlan_4k_port_set() uses the same narrower
-wording: "If the cached state is invalid after a rollback failure, use the
-last known state here".
+- mask is now updated before each port_add_isolation() call.
+- A self-isolation failure now jumps to undo_self_isolation.
+- Rollback failures are now logged.
 
-The commit message does say the state is invalidated "even if the table
-rollback succeeds", so that the L2 flush is retried. One flag now covers
-both "table state known" and "L2 flush pending". Could the comments be
-updated? Alternatively, could rollback permission be tracked separately
-from the flush retry?
+The commit message does not mention rtl8366rb.
 
-[ ... ]
+In rtl8365mb_main.c, the new read-back and retry in
+rtl8365mb_port_update_isolation() also runs on family C.
+rtl8365mb_port_vlan_filtering() also changes its rollback for all
+families:
 
-> +rollback:
-> +	/* Even a successful table rollback cannot rule out dynamic entries
-> +	 * learned with the temporary IVL/SVL key. Force the next filtering
-> +	 * operation (including DSA's error restore) to rescan the table and
-> +	 * retry the L2 flush instead of accepting the cached state.
+- configured_ports is set before each write.
+- A framefilter failure now goes to undo_set_framefilter.
+- An egress mode failure now goes to undo_egress_mode.
+
+A later sentence, "improves the shared family C error paths without
+changing their successful behavior", covers part of this. It seems to
+contradict the earlier statement, though.
+
+Would a separate patch make this easier to review, bisect and backport?
+
+> @@ -425,9 +429,12 @@ int rtl83xx_port_bridge_join(struct dsa_switch *ds, int port,
+>  	/* Add those ports to the isolation group of this port */
+>  	ret = priv->ops->port_add_isolation(priv, port, mask);
+>  	if (ret)
+> -		goto undo_isolation;
+> +		goto undo_self_isolation;
+>  
+> -	/* Use the bridge number as the EFID for this port */
+> +	/* Use the bridge number as the EFID for this port. Chips without an
+> +	 * EFID (RTL8367S-VB) set up port-based FID in this hook instead and
+> +	 * reject bridge numbers other than 1 with -EOPNOTSUPP.
 > +	 */
-> +	priv->vlan_4k_ivl_valid = false;
+>  	if (priv->ops->port_set_efid) {
+>  		ret = priv->ops->port_set_efid(priv, port, bridge.num);
+>  		if (ret)
 
-[Severity: Low]
+[Severity: Medium]
+The commit message says the patch will "Treat every reported register
+write failure as potentially committed" and keep "bridge join/leave
+fail-closed". Does that also hold for the EFID and learning writes here?
 
-Does DSA's error restore ever call back into the driver after a failure
-here? This comment and the commit message both rely on it:
+The code right after this hunk is unchanged:
 
-  Invalidate the state after any failed transition, even if the table
-  rollback succeeds, so DSA's error restore or the next filtering operation
-  rescans all used VIDs and retries the L2 flush. This also removes dynamic
-  entries that may have been learned with the temporary IVL/SVL key.
+	if (priv->ops->port_set_efid) {
+		ret = priv->ops->port_set_efid(priv, port, bridge.num);
+		if (ret)
+			goto undo_self_isolation;
+	}
 
-In dsa_port_vlan_filtering() in net/dsa/port.c, a driver error returns
-right away:
+	if (priv->ops->port_set_learning) {
+		ret = priv->ops->port_set_learning(priv, port, true);
+		if (ret)
+			goto undo_efid;
+	}
 
-	err = ds->ops->port_vlan_filtering(ds, dp->index, vlan_filtering,
-					   extack);
-	if (err)
-		return err;
+When port_set_efid() fails, undo_efid is skipped. The family D branch of
+rtl8365mb_port_set_efid() falls back to standalone on its own. The family
+C branch is a single regmap_update_bits() on RTL8365MB_PORT_EFID_REG with
+no undo.
 
-The restore: label only runs when dsa_user_manage_vlan_filtering() fails
-after the driver op has succeeded. By then
-rtl8365mb_d_vlan_4k_refresh_ivl() has returned 0 and vlan_4k_ivl_valid is
-true again.
+If that write reached the chip, a port that DSA now treats as standalone
+keeps EFID = bridge.num.
 
-Suppose rtl8365mb_d_vlan_4k_set_ivl() fails on a table access or an
-l2_flush error. The dynamic entries learned under the temporary key are not
-flushed, and nothing calls the driver again. They stay until they age out,
-or until a later real filtering transition reaches refresh_ivl().
-dsa_port_vlan_filtering() returns early when the state does not change, so
-a retry needs an actual transition.
+When port_set_learning(priv, port, true) fails, the undo_efid path
+restores EFID and isolation. Nothing calls
+port_set_learning(priv, port, false), though.
 
-The commit message also says such entries "must not occupy LUT slots".
+If the RTL8365MB_LUT_PORT_LEARN_LIMIT_REG write (or the rtl8366rb
+equivalent) was committed, learning stays enabled on a standalone port.
 
-Should this error path flush the dynamic entries itself? Or should the
-comment and the commit message drop the reference to DSA's error restore?
+Family C has no lookup-hit isolation fallback. Could frames from other
+standalone ports hit entries learned on that port in EFID 0? The ingress
+isolation mask would then drop them instead of letting them reach the
+CPU.
+
+Could a port_set_efid() failure jump to undo_efid, with a new step that
+disables learning on the learning failure path?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/4ed49960-855f-4c31-b009-3ecb9ac7fb5e%40yahoo.com
