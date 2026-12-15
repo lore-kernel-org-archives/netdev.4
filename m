@@ -1,65 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296502;
-	b=eIGqlfEGzmcCAfhnRS7KeJNjOwAsOtEFyzZ17RAzhi7zrwGIXtTZhya3jd6E0uvzd72Y
-	 xBXRZnJiXxPR1QO2i0GQI3capZDO40ddUo5gB3Im+rVh6dvb5fy7zSfha+idgJEiO1voC
-	 iCfbrp15K8bMfADl++y7Fjx/y5AeGOig84KaYEKfi0loXVkn20shRI7ZcsNV+Oi+F5s8Y
-	 gD6m8qu/m+H/Eaqzp4AD9yA8LIwcvUfwG5IYw/cso8umdQS+XTPxH1/aG3VC5t/LLo5oE
-	 Kb4UxtIp0EavtsRd0fzugyd/CY7gfx8rzAOG2kwWDZ/kH94Un5s5zEnKc+YuCTmniGw==
+	t=1797297609;
+	b=nI30iSRmsJBLBOxoGXgcMbVf5qmmrgRsGCMuKosK1gPBvCZM2utEINBDcpI5KzK7RZF3
+	 yoP+cDsGgZ9vFU4C7s2fe59NMXor47+1vHFre2pN3KGwvGT2OMla3w1lxIvICYyoDYXy+
+	 JNwiKPQUoohDgOLwsFRbG6R8C0T+iLEv2rmAHxMpy47eS4V8wlxZ3dF6UIoH9J6Rv0KT8
+	 680yqGwYc/xPfpth77zp0S5Msk0CgzT551k8eG96jP0LZmSugpzsFoNIw5uALE5nA+WuG
+	 6/jRSZ6Ua3/W3jjdgBmwQ1a1yHQbi5SWy+DbbxBQwOg9NLGlO4Li8zfOwIW8qSsv+Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296502;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+phHmMgMMAhrnxrFBfyq3FAqtRCn8uFnoPmqICfnjW0=;
-	b=Rw8vN4rIrjioncIk1LCiQb4s3Cqs+RGI3DZ1y/PtW1ki4Smgeg2M/E6t2hNYaeUV+7QB
-	 EgU/QBmFogJYaKUXRpanj/eym7VVY9XmH1+Hh06VzuYwAWROpeFW/KcrrMtd6iFTlVAHm
-	 UcenUUyGx0dU1ZZkG+nQbwubhQ4U7TcG7elDWAb2osbjbq7+Gd0JlnjqNW8rAldNOj9BP
-	 xnjRowa0EOzJFkQVbkwJhGz52+8tnO1h6BXH9VK2V0lGSnvwWXovp58j5ErQ9w5xwOf9K
-	 qdrLrqt0ex8HPlg9f2WVU/6MilZbSv6gIQEcCS8x2k7zXV9TKT7g7p96Hqz0VKQyvsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297609;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
+	b=fkggxMEdTIv/QT2Ds10awoj7N8GuWyqj1tlAkcAFek18WDjtzJFuuc9rLV9chU4chF8X
+	 FN9sRteU1e28ijI+bhDXMNEifMvUZdahN3j9hLMcxuaMKwz5PwwAqO83nZlThcHWwZZ+s
+	 /XtI7F6bOfoq3oK/4+VQhwIUFsQnl/Atbg7V7+JWkfnM+JRyx8oo6exVYSmvkrSw5CH8R
+	 LGAsKWcgI9R00RljT1Q68itktelXezZZPoXElLeaY55WGFsPUPTmHBr1GD7t7g1ImoqJB
+	 PhnVignTM/sjhlAWjAVOUgagHp0zGnHprjCyKqWlbes9/ROu1fRN7N/ZrC/r6vElkCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=B8FQ2Rpn;
-	arc=none smtp.remote-ip=95.215.58.75
-Received: from mta1.migadu.com (out-75.mta1.migadu.com [95.215.58.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE5F606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCE5F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA47606A31D;
+	Tue, 15 Dec 2026 01:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=B8FQ2Rpn
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vx4i8znpYfMYy2BFlXZO82vtSJzfXbZm4rYYcYfKhzI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797296499; v=1; x=1797901299;
- b=B8FQ2RpnUpUhoVbF6LUcWwWn4y0XqawgB4LUtmXgvzEYq2bg2qY2fqCETEiuZGYAbn4Xdh42
- HebavQ16XTz1xu70tP6nfsU9UhpmhYsJJb4//tRK8d3d1fBqU1Mc0flbg+zRslUKiE8h77s8l0C
- phoVxZhkw9vR0w+yvirvm2uU=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 20a4981a6c1a0b5c;
-	Tue, 15 Dec 2026 01:01:39 +0000
-X-Mizu-Trace-ID: 20a4981a6c1a0b5c
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 09:01:31 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Omar Ramadan <omar@blockcast.net>
-Cc: Donald Hunter <donald.hunter@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Taehee Yoo <ap420073@gmail.com>,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH net-next] netlink: specs: rt-link: add the amt link kind
-Message-ID: <ayCRa7rN0V6md6J0@fedora>
-References: <20261214212153.1957916-1-omar@blockcast.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BF91F00936;
+	Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297609;
+	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=lVHJkN8E9NxAqcACOhCCF+IULm0UKnI7PNnVnYL6Sggu/Hlg4k6h+Uc8mSMtmJuRI
+	 tJGUVr6cVL2jk3UhmjncWNluAiNwKDIl4MAuwZwN0cNpq2D7QmRtRUUCPoPDohDD/z
+	 3nU2zmKfTzu1/PLbYn0tsAq1Mem4z/Eo/RNAu4r5SI0PrR6tXjleKWmWqdiMuVPn7U
+	 7kA+DhYR7QQ65raUBXSSgJ2GImjtfZNFJibOkn+QvPYeQ1+RrdFoTqq4xvBZ4dTza1
+	 mhwtQracUJGPxuaqIKKqLXfwcxVte8LMTuv3TLLQ+V+hwYNwAjRdvAA46K+t4Ck67E
+	 9j7CENO/BCIgA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D543805DAD;
+	Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,109 +53,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214212153.1957916-1-omar@blockcast.net>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
+ in
+ kernel memory
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179729760765.3778592.16492620200612408690.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 01:20:07 +0000
+References: <20261210075229.2611142-1-bjorn@kernel.org>
+In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com,
+ dtatulea@nvidia.com, kerneljasonxing@gmail.com
 
-On Mon, Dec 14, 2026 at 09:21:53PM +0000, Omar Ramadan wrote:
-> Describe the amt (Automatic Multicast Tunneling) link kind, so that
-> YNL can create and dump amt devices without a hand-built IFLA_INFO_DATA.
-> 
-> The types follow amt_policy and amt_fill_info() in drivers/net/amt.c:
-> the ports are big-endian u16 and the IPv4 addresses big-endian u32.
-> The set is IFLA_AMT_MODE to IFLA_AMT_MAX_TUNNELS, the attributes in
-> include/uapi/linux/amt.h.
-> 
-> Assisted-by: LLM
-> Signed-off-by: Omar Ramadan <omar@blockcast.net>
-> ---
-> Asked for by Antonio Quartulli in review of the amt offload RFC. The IPv6
-> outer transport and the per-tunnel limits series are not in net-next; each
-> adds its attributes to this spec in its own series.
-> 
-> Checked on net-next 71a58f7ebc7c: the spec validates, ynl-regen.sh leaves the
-> tree clean, rt-link-user.c builds against include/uapi/linux/amt.h, and YNL
-> creates and reads back an amt relay and a gateway on a booted kernel.
-> 
->  Documentation/netlink/specs/rt-link.yaml | 50 ++++++++++++++++++++++++
->  1 file changed, 50 insertions(+)
-> 
-> diff --git a/Documentation/netlink/specs/rt-link.yaml b/Documentation/netlink/specs/rt-link.yaml
-> index 81b586339..67719a658 100644
-> --- a/Documentation/netlink/specs/rt-link.yaml
-> +++ b/Documentation/netlink/specs/rt-link.yaml
-> @@ -847,6 +847,15 @@ definitions:
->      entries:
->        - p2p
->        - mp
-> +  -
-> +    name: amt-mode
-> +    enum-name: ifla-amt-mode
-> +    name-prefix: amt-mode-
-> +    header: linux/amt.h
-> +    type: enum
-> +    entries:
-> +      - gateway
-> +      - relay
->    -
->      name: br-stp-mode
->      type: enum
-> @@ -2368,6 +2377,44 @@ attribute-sets:
->          name: mode
->          type: u8
->          enum: ovpn-mode
-> +  -
-> +    name: linkinfo-amt-attrs
-> +    name-prefix: ifla-amt-
-> +    header: linux/amt.h
-> +    attributes:
-> +      -
-> +        name: mode
-> +        type: u32
-> +        enum: amt-mode
-> +      -
-> +        name: relay-port
-> +        type: u16
-> +        byte-order: big-endian
-> +      -
-> +        name: gateway-port
-> +        type: u16
-> +        byte-order: big-endian
-> +      -
-> +        name: link
-> +        type: u32
-> +      -
-> +        name: local-ip
-> +        type: u32
-> +        byte-order: big-endian
-> +        display-hint: ipv4
-> +      -
-> +        name: remote-ip
-> +        type: u32
-> +        byte-order: big-endian
-> +        display-hint: ipv4
-> +      -
-> +        name: discovery-ip
-> +        type: u32
-> +        byte-order: big-endian
-> +        display-hint: ipv4
-> +      -
-> +        name: max-tunnels
-> +        type: u32
->  
->  sub-messages:
->    -
-> @@ -2427,6 +2474,9 @@ sub-messages:
->        -
->          value: ovpn
->          attribute-set: linkinfo-ovpn-attrs
-> +      -
-> +        value: amt
-> +        attribute-set: linkinfo-amt-attrs
->    -
->      name: linkinfo-member-data-msg
->      formats:
-> 
-> base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
+Hello:
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Thu, 10 Dec 2026 08:52:22 +0100 you wrote:
+> A packet that AF_XDP receives in zero-copy mode over several buffers
+> keeps its shared info, the fragment list and its count, in the UMEM,
+> which userspace can write while the kernel uses it. A rewritten list
+> or count makes the kernel read and write out of bounds.
+> 
+> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
+> libeth count XSk XDP_TX buffers one by one, as it read the shared info
+> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
+> a tailroom that single-buffer pools do not reserve. The generic one
+> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
+> read past the data.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v7,1/4] libeth: xsk: Count each XDP_TX buffer on its own
+    https://git.kernel.org/netdev/net/c/c6bbbc54589a
+  - [net,v7,2/4] xdp: Size zero-copy skbs from the data, not the frame size
+    https://git.kernel.org/netdev/net/c/23a1fa73d5ad
+  - [net,v7,3/4] intel: Copy the exact length of XSk packets to skbs
+    https://git.kernel.org/netdev/net/c/8bf94d7d3979
+  - [net,v7,4/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
+    https://git.kernel.org/netdev/net/c/4c75f44bd87d
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
