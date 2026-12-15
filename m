@@ -1,69 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.121
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316829;
-	b=g6bbg85Ix6pFW205OxABeS0teIAVX33zBN5JCtI3Oj/9P69LNNbSBlQmMEOwTInWPrGl
-	 21oxBhGOw4f7p1OuqmrNt1CnAh6CyF9ewmkxVaZzfdTzry68OrlmiVR5XlfgkaN5BJdiP
-	 4/wdUktPyw0tJSxIkE+6GCIjjEANnaKYOJdWOQDjLlBSNb8Wv63l9OJwZYMJRNrfw3oAc
-	 YZvuR9fHYhXp9ykUiWR9UXjb3bb24jaAXsGQ7JLdGVGooIzCQ7YuhT0240pmn0ighWlQm
-	 Ue5hR3q3+uJu5N3C5yemPmPwAwm4HEF2Xy02Fvb8xvP4Xg0Pz6SXRWbEKxcgpmd37jA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316829;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6ZWGf3x5ypqmSqj9Fqel2wn2dizKVQ55vq1utKoswEc=;
-	b=shFXv9x4w/+gk1+2B+DqLeKcadtK71dxuldjhtfSG2r2FyMcYxiN/SBDDb2IUaUpRKxe
-	 1pZQ9eG1rHBGa/FvjtDsuBSUFFpZe47lk6AC5BwOGdRFGWy0iFM12JXZcd/TWEJavVyJz
-	 Nlq1b0e+u2hHY/5ZLahH6cny5vsvMi8YMA3mvW1xidxYPWGSD0B3OtEhIIJoRIEdHYs6H
-	 5O0JuLxclQl4rXfhh1Rgp1IUeLGvL2YWPI8XuBWfgg93HpfMRFHlOUFZuaTDt25ACoqfq
-	 PXdmPIzyU8AqOWw8TNwBfGWFHjU21vS+TXQqxAvQtCEkNAO3PmaWZ0RpyGZUrU3okug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.121
-Received: from out28-121.mail.aliyun.com (out28-121.mail.aliyun.com [115.124.28.121])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797317962;
+	b=Dq3r4BE4RkLBmqTcT+57hmgkQpRX96tFa62qG3rrRKTKKAd6Ibd8QvoBNqFhZvROo4FO
+	 2Fdyv+FXNiuUrQrlvNhZiFDWyKlg1p1ZWZVj9EGizv3SuHGiJ9SiiW0qx9H6XRKpuT4jz
+	 o0Ix5umbyO3FqNuYZDXt1GIc7uwWkIWAnv+WFoQKBIS58DzdkHKdd2u3OEtr72SzMd/bj
+	 lYGwd03wZyHW8jYo70SbwrbGk0BX9kXW26uPjLGB5O+kRDVhglQo1PQG8xwLdVOwYMmZ9
+	 3okDEEi716q1B8o036nun1AA3dArp+eBi8iDOkupoMnlEQWFQ8vVb2Dz91iqM5iK9Rg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317962;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7PUTEIqtP0Moa7gQg9ClkWku/fEDlrHaIHVR67mleTE=;
+	b=L8wK96qZp3f5WNpHJ94KoqbchVZxHpuG7zTVwtbUn9sw62FWFjPQYhMatyBcs5ONCXXx
+	 sQ84DFxut30Kp9vkJB4dRDslVf8ygmDYrwxu1LfAx4p788nwpE6eRMW/zUiEfciWoPjOX
+	 L66zz33I7caeh7CBoGfRcHDkbfvp24EDALTS79LnL/dIAf9uT6hbYDrlDv1AyyVm/CXLL
+	 Af4l5Jo4uOjNUvW4ChCLvbvW65zBO5ES44hYZxKecq54dZqBNC/7hYww3sDe2GNmNJusx
+	 IHggwOSpdMQw9/F1YF05/fcjBAxAEV3IJDXXAKKUs2pS8MjWBel/cvgPDPTCdAznRlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pScovH+R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.70
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010070.outbound.protection.outlook.com [52.101.84.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E56606A32F;
-	Tue, 15 Dec 2026 06:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E56606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436345|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0208765-0.00028719-0.978836;FP=13175173217845517840|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kOIIkPv_1797316815;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kOIIkPv_1797316815 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 14:40:16 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mmyangfl@gmail.com,
-	horms@kernel.org,
-	linux@armlinux.org.uk,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	david.laight.linux@gmail.com,
-	ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com,
-	wei.zhang@gl-inet.com,
-	sijia.huang@gl-inet.com,
-	robh@kernel.org,
-	willemb@google.com,
-	mail@tioan.org
-Subject: [PATCH net-next v19 5/6] net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
-Date: Tue, 15 Dec 2026 14:40:03 +0800
-Message-Id: <20261215064004.2133749-6-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AD3606A31D;
+	Tue, 15 Dec 2026 06:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6AD3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pScovH+R
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dgLdSUq/RxEda6R+Xwk7WAgVj6mb3C12qDSUFlU0EJp4ny8tRbbZtIENPRrlxPj7/HoXwnWPFAgfwm+cbxyUiHtIjrWu5vCxOIdIyVvQwXbCoP0MmUUPbVQsaU2fZpUAJg1Wh1ZiZJzmeZSa7K3gnToiHb1m+tX8U4NMgMGr42dTWkljvSwwdUc9pZZLe9TmT16FjGZr92UphFameFi9YzQeJocR7W2KWJLnU7frRmsWx3qnuk+iUEBwlV7BFggBPYmGauJhpsirh7XWwVpxSLLxbJsJrdbSbdccpy+qesnTot2WgPMlhogEmiXMD49L1gh7g0Js2jjuFo49FpYCNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7PUTEIqtP0Moa7gQg9ClkWku/fEDlrHaIHVR67mleTE=;
+ b=Mg8azk04ncJ1+cX9/CGpREImFGJUe+cH/vIiz4iIGTsk352XD9xiU6iRqK2Q6FjrJXqGiPgh1X/zS2iWlkfG3gAnYKd8OtanO4prcY7ZgvJCDFOEt8Favyfp0Zp7r2PPX+ibR/uBrc0oj9N1tNlsHNNRpnMOK78luzhbFxEL41skiLMf1oDqv0DQa5jUkN7rJjc+Pv8Um/iucDLdSH11l1p97eBCo6geTjUF+zHLjCkNMzv3FKoslvRQsJEJ4bB88fkxkpPUby864H3JgADOznDGgTaXd85zfYfmupmg4NRl/liyfyt8rbR4lDz/9dr2DkNlo9hp0wEOLaiSebV0yw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7PUTEIqtP0Moa7gQg9ClkWku/fEDlrHaIHVR67mleTE=;
+ b=pScovH+RLRuf42OYd6YsRkLuir0GtUy4pU1OhYR8vmYTKc248vxKztg+grqAtJ5OZcu7ylAKqvVNdLwwqp3IcCkoQDTqLABirRG/dMvfkoexOg6krPHDVC03puiYonx1WjLTDPdrD9cVqz8sGH9Yx3SVV2dNzA0A40IxITxA9gQbyCfAOHpIizABZ43S+JfU+Lyhm2aM7w45kBwtMS3rUg6Ak+Cbr75f7QKibRJ9sXZw/W3H8BkgkIAp0DIMohj7vsbAwDEzqtzqj3qYr8qy4G5qalQoOrtgzGOH1onHTfm4mSXImsWQoy3812/+uQQYHkjark8K0bUAfT3V7s9R6w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com (2603:10a6:2d0::cd)
+ by VI0PR04MB10437.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 06:59:18 +0000
+Received: from BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ ([fe80::44f9:8126:d264:fdb2]) by BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ ([fe80::44f9:8126:d264:fdb2%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 06:59:18 +0000
+From: xiaoning.wang@oss.nxp.com
+To: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	daniel.baluta@oss.nxp.com,
+	frieder.schrempf@kontron.de,
+	Wei Fang <wei.fang@nxp.com>,
+	Rob Herring <robh@kernel.org>
+Cc: Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	imx@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Clark Wang <xiaoning.wang@nxp.com>
+Subject: [PATCH net-next V4 0/7] net: enetc: add i.MX952 NETC v4.6 support
+Date: Tue, 15 Dec 2026 14:58:39 +0800
+Message-ID: <20261215065846.3525103-1-xiaoning.wang@oss.nxp.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI1PR02CA0027.apcprd02.prod.outlook.com
+ (2603:1096:4:1f4::18) To BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+ (2603:10a6:2d0::cd)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,229 +108,134 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: BR2PPF9D47B45B4:EE_|VI0PR04MB10437:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c5f672e3-7dab-4d70-9f55-53affb8bdb4d
+request-id: 0fb652b7-ab63-496c-c877-08df5a78f066
+X-MS-Office365-Filtering-Correlation-Id: 0fb652b7-ab63-496c-c877-08df5a78f066
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|7416014|376014|1800799024|56012099006|11063799006|6133799003|3023799007|18002099003|261102123227099003|261028144727099003|261021123027099003|261022075727099003|261009223027099003|261021121427099003|261022105027099003|261022113327099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	EQ2UISHtk3dkAaDYXetH1g61nwIGDFmlxk/Tn8DIeXeNoFlBlRpBQsrY9MljZptNSwzzEKUg+8T9cnNwVEaS99yTv12wohi2x8YtDbWYhXtGrevz1uK5sghL0KUwsxxzYR0c2H2Txz3ppNHZCMISnboubohhyrKwVQZjj8ycq0CyTTKqv/9J6EpQoHt0KdzUcmNSk7cOvCr4kRFZxsNyHzi8SgqTf3+cRLYdcCmgv1It2Wv9efsudA5SzcB6LSJLLLPdP0LomLe9B+L2zbR2dpIAlpsYjkSLWMxLq7b/AQF40G4biR20UgsrnxWMty7SqtBsdMTAtVhppKbbCHgifYAolfA8DuxQPmbrcar/i23qYA69axqi4wDSDMeuMNdAdF6PTCgDSYoJvQjQMc4Agm6jmtPU0KLZtC2Jwi5mbIzg9tfe5tXhQLhPwJbtxZSgouHEjZJIyqc3aEJSSi6b/nYdSUv8N2rqYaDyP6MdEBqYL5UDgLb9kTPy3NJSKuy7ciwXneYm/74jmyZiTGpK/QlQDZQcCn1J+1U8S9hYpu8Pm7tvURS/l5MGvLUnvGRMN/TNlMIPdAHo4G4BDtiFDi43I8Ph2TnbgYi5mL9GVTsawhEsp/+Z9qoB0lT3kbdi
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(7416014)(376014)(1800799024)(56012099006)(11063799006)(6133799003)(3023799007)(18002099003)(261102123227099003)(261028144727099003)(261021123027099003)(261022075727099003)(261009223027099003)(261021121427099003)(261022105027099003)(261022113327099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hsWYSMIPXKB1Q8cfKEjYXqIoU7/wfdCXjuBEwNg+WWeAORphoDb75E+ZXiiX?=
+ =?us-ascii?Q?f7E/YzzU5F+9rJ/LcZuiv5T8qG4QBRc32MKNp7IIeD7e77P6I7XHcq4+Rhjj?=
+ =?us-ascii?Q?PaulinFcfspK2wc6Oh8rIYHTbri8KDJ+e9ij2Pxeu53KufwPfsZDa3GbuHn6?=
+ =?us-ascii?Q?bRkYu/3Owgi8TcfXHtgciNBCsYZDNIQvOfcoSchLiL1IckkpmlLTOqvrZ8Kc?=
+ =?us-ascii?Q?UMkg4HwT55EUyhOm92M7Up+DYmT34poiPKeQ/PidvW5iniac7RoLxFR6kUtL?=
+ =?us-ascii?Q?n53mqSowdtfK/cWJnT9O6QHhkHoD5AUcR6L0D9uhRZ1KEPgcNdzuAChFXdIF?=
+ =?us-ascii?Q?wcrpCEQXY3FzFFJDb74P1w4MAtVDi7+N/o3SI8tu0Ker44qz8mLPQBa2Kq9F?=
+ =?us-ascii?Q?UMlXOBZEoXqXXRuzAfgyAeU46pctfvHJ/g9nrkwVsuxqeX+q/fwb5nwB0j5F?=
+ =?us-ascii?Q?Kv2cPCQZdQGVZRhOSwpFs5HNyG5QpCUrflFwsBqHCiS9m8unLTtC1qKtCoGZ?=
+ =?us-ascii?Q?4A+BQgF+wswpSn07+Z1BSpIK3ImV49l9q1xm70q9zeQfAYfOmpVkGYe/Y5Tl?=
+ =?us-ascii?Q?3bQOloGSnggNdejJ/e5PoZH71vn6oo36MGpFbKZod3x1RqivWTIAolbJASJk?=
+ =?us-ascii?Q?9z+xGXUVbI4cr6hzj8x3MCozVbYyqeIis+m6dbCfrfZAl1fXrcrhNEl4/SQb?=
+ =?us-ascii?Q?mrqsWwX8FBoOhzEQMxDirpznc597G1R5CSUAXrYFtoXC2+r98rpNRqL32RP8?=
+ =?us-ascii?Q?Z72WrLEm4eV0YGFCTtNBNAPwYEXLcrRPJxwED436fWWdxsuemCZh+YKmchd7?=
+ =?us-ascii?Q?yCUowl/dJQNg/QMbIwcDbPFHjEOsZVJnRRRWO3x7VLhFPPrmuylxKhGEyTto?=
+ =?us-ascii?Q?WH5IyR7AzcMgQEe+Txrm4Chc0S/x0dZGHtOP2vcjTjK6LjFjZ6WKKXJub7fs?=
+ =?us-ascii?Q?pY/E3g20yJhI8nrLxM/3mfxFYX8fApjGFEPkVzL99W8xinIZ4mgTT80La6BG?=
+ =?us-ascii?Q?tzoRlvWx53rsQPhYzmjSnpGJgZIBv9eUz07oQWcH4MysjuHEacoyQc8Nd53m?=
+ =?us-ascii?Q?c2lCzamaOIPcqqRmhz+to6QW7A18Prw35zBZ0xSGEb3kvYfsqnYiWoW4QqBB?=
+ =?us-ascii?Q?4ycoaCujPHtUc92JxMlifnxiXhufxZ/JPvS5rhm84dGG7H94bPVhVDD3r+As?=
+ =?us-ascii?Q?KOCWxvjXun3gvW6QqERPIqrlXfZr6+fwnuOZb9fgPqsS3ciAqeMbfK8bu5Al?=
+ =?us-ascii?Q?ra7X8EgGx7skoAQJQZ1u4B8oVjKLyOExZQzWDqY7NG3joSkLNVPDhR8nocr7?=
+ =?us-ascii?Q?ioLnjFxoO4thcQWYS/l52J5pr3WqjIPTOlAi7IKNekUdT8rCB2AV1xreonQs?=
+ =?us-ascii?Q?GI2NpwrqQmXl9KpRczwb17iJkanJEWkbJa0znKekMLcO09KIZmiPsIzWqdjH?=
+ =?us-ascii?Q?uS0FPqOXJEQvQlOMbSkM1pfw8bOoZDfoe9uYoXFrDAKs+/Pa3+PcxSXuzLDY?=
+ =?us-ascii?Q?ZXwKqGBOD7oO1LiL/c7ZHXswErSSA5EU88e4M9wRj1/q9yjDRw+h4VtAZY23?=
+ =?us-ascii?Q?Md4qUQZjk2U52LbSZBcTffNdNWLw2xG7ISKDeKHvN2ENmAKH9fWedB93FX+k?=
+ =?us-ascii?Q?WfmRr6VX05yfHFn+pwbXWsndF17EZ9v/jO+uVivmiZRLcUw4cYDLqmMW+tFB?=
+ =?us-ascii?Q?VN3dQv99XxX0PPitrtgGzbWGh1d/rZgeqBVKm8iuQ+438sDs2iWvR385iEdK?=
+ =?us-ascii?Q?UU28A5WolHF2XM/0LC0bdKFfnoIPI7RXKXybCAvddjuiPb2MIJhm?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0fb652b7-ab63-496c-c877-08df5a78f066
+X-MS-Exchange-CrossTenant-AuthSource: BR2PPF9D47B45B4.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 06:59:18.6918
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wjL1OQMm0PtDqrWVUVlLQoE17arZV+AFR00b/FwMFI93/UCRjUFRgNJxIiVdJi4Zhdp4vuCOP8Ak3yhtzuZnnLrfUeujB2tX1UbCqaJUp/UXSeOuKeUfLDNr5VncsCj3
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10437
 
-Add DSA tag support for Motorcomm YT922x switches.  YT922x uses the
-same ETH_P_YT921X EtherType and the same 8-byte tag length as YT921x,
-but the tag layout differs, so a separate tag driver is needed instead
-of extending tag_yt921x.c.
+From: Clark Wang <xiaoning.wang@nxp.com>
 
-The new driver documents both the to-CPU and from-CPU tag layouts.
+This series adds Ethernet support for the NXP i.MX952, whose NETC is
+revision 4.6. Its NETC integration differs from i.MX95 and i.MX94 in
+the following ways:
+ - there are two standalone ENETCs and no switch: ENETC 0 on PCIe bus 0
+   (RMII/RGMII) and ENETC 1 on PCIe bus 1 (RMII/RGMII/SGMII), plus a
+   single IEEE 1588 timer;
+ - the NETC system clock is 133 MHz instead of 333 MHz;
+ - the reset value of the ENETC 0 Tx byte credit registers is too small
+   for jumbo frames.
 
-Add Kyle as the co-maintainer for the Motorcomm DSA driver.
+The DTS patch set will be sent separately after this series is applied.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- MAINTAINERS          |   2 +
- include/net/dsa.h    |   2 +
- net/dsa/Kconfig      |   6 ++
- net/dsa/Makefile     |   1 +
- net/dsa/tag_yt922x.c | 128 +++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 139 insertions(+)
- create mode 100644 net/dsa/tag_yt922x.c
+V4 changes:
+ - Drop fixed_links_mask so i.MX95 ENETC2 uses the common 'phy-mode'
+   handling while retaining its serial default. Rename the link ID
+   helper to netc_of_get_enetc_link_id() (patches 2-4).
+ - Share MDIO PHY address validation and IERB programming between
+   ENETC and i.MX94 switch ports (patch 3).
+ - Round coalescing delays to the nearest microsecond on readback
+   to prevent RX-only ethtool updates from changing the TX delay
+   on i.MX952 (patch 6, sashiko reported).
+ - Collect Wei's Reviewed-by tags for patches 5 and 7. Patch 6 has
+   changes, so Wei's tag was not added.
+ - Rebase onto a newer net-next.
+V3 changes:
+ - Collect Acked tag for patch 1.
+ - Rename the struct from netc_link to netc_enetc_link and define the
+   generic NETC_ENETC_LINK(a) and IMX94_ENETC_LINK(a) for patch 2.
+ - Rebase patch 3/4 due to the code base has been changed.
+ - The clock was adjusted from 133000000 to 133333333 in patch 6.
+   The change to 333M will be sent as a separate patch.
+V2 changes:
+ - Add preparation patch 2 to factor out the common NETCMIX link ID
+   lookup, 'phy-mode' to MII protocol conversion, and i.MX95-style MII
+   protocol register setup into shared helpers, reducing duplication
+   across i.MX95, i.MX94, and i.MX952.
+ - Add preparation patch 3 to share ENETC port MDIO PHY address
+   configuration in IERB across i.MX95, i.MX94, and i.MX952.
+ - Rebase patch 4 due to the code base has been changed.
+ - Add preparation patch 5 to look up a VF's 'ptp-timer' phandle from
+   its PF device node via pci_physfn(), so ENETC 1's VF on i.MX952 can
+   locate the shared PTP timer on PCIe bus 0.
+ - Rebase patch 6 due to the code base has been changed.
+ - Adjust the order of NETC_TMR_SYSCLK_133M definitions in patch 7.
+V1 link: https://lore.kernel.org/all/20261104092217.1730351-1-xiaoning.wang@oss.nxp.com/
+V2 link: https://lore.kernel.org/all/20261127094729.1061755-1-xiaoning.wang@oss.nxp.com/
+V3 link: https://lore.kernel.org/all/20261207092735.3028324-1-xiaoning.wang@oss.nxp.com/
+---
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 30c7b27869eb..f9ed51b9a448 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18938,6 +18938,7 @@ F:	drivers/net/phy/motorcomm.c
- 
- MOTORCOMM YT921X ETHERNET SWITCH DRIVER
- M:	David Yang <mmyangfl@gmail.com>
-+M:	Kyle Switch <kyle.switch@motor-comm.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-@@ -18945,6 +18946,7 @@ F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
- F:	Documentation/networking/devlink/yt921x.rst
- F:	drivers/net/dsa/motorcomm/
- F:	net/dsa/tag_yt921x.c
-+F:	net/dsa/tag_yt922x.c
- 
- MOXA SMARTIO/INDUSTIO SERIAL CARD
- M:	Jiri Slaby <jirislaby@kernel.org>
-diff --git a/include/net/dsa.h b/include/net/dsa.h
-index a81fe7ae4d18..1dc1260e2dc3 100644
---- a/include/net/dsa.h
-+++ b/include/net/dsa.h
-@@ -64,6 +64,7 @@ struct tc_action;
- #define DSA_TAG_PROTO_KS8995_VALUE		36
- #define DSA_TAG_PROTO_LAN9645X_VALUE		37
- #define DSA_TAG_PROTO_RZT2H_ETHSW_VALUE		38
-+#define DSA_TAG_PROTO_YT922X_VALUE		39
- 
- enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
-@@ -105,6 +106,7 @@ enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
- 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
- 	DSA_TAG_PROTO_RZT2H_ETHSW	= DSA_TAG_PROTO_RZT2H_ETHSW_VALUE,
-+	DSA_TAG_PROTO_YT922X		= DSA_TAG_PROTO_YT922X_VALUE,
- };
- 
- struct dsa_switch;
-diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
-index 3c18314aee95..f2b45933d08d 100644
---- a/net/dsa/Kconfig
-+++ b/net/dsa/Kconfig
-@@ -245,4 +245,10 @@ config NET_DSA_TAG_YT921X
- 	  Say Y or M if you want to enable support for tagging frames for
- 	  Motorcomm YT921x switches.
- 
-+config NET_DSA_TAG_YT922X
-+	tristate "Tag driver for Motorcomm YT922x switches"
-+	help
-+	  Say Y or M if you want to enable support for tagging frames for
-+	  Motorcomm YT922x switches.
-+
- endif
-diff --git a/net/dsa/Makefile b/net/dsa/Makefile
-index 3cd53124448d..ce53586c7eee 100644
---- a/net/dsa/Makefile
-+++ b/net/dsa/Makefile
-@@ -46,6 +46,7 @@ obj-$(CONFIG_NET_DSA_TAG_TRAILER) += tag_trailer.o
- obj-$(CONFIG_NET_DSA_TAG_VSC73XX_8021Q) += tag_vsc73xx_8021q.o
- obj-$(CONFIG_NET_DSA_TAG_XRS700X) += tag_xrs700x.o
- obj-$(CONFIG_NET_DSA_TAG_YT921X) += tag_yt921x.o
-+obj-$(CONFIG_NET_DSA_TAG_YT922X) += tag_yt922x.o
- 
- # for tracing framework to find trace.h
- CFLAGS_trace.o := -I$(src)
-diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
-new file mode 100644
-index 000000000000..f4dd736cb7f5
---- /dev/null
-+++ b/net/dsa/tag_yt922x.c
-@@ -0,0 +1,128 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Motorcomm YT922x Switch Extended CPU Port Tagging
-+ *
-+ * Copyright (c) 2026 Kyle switch <kyle.switch@motor-comm.com>
-+ *
-+ */
-+
-+/*
-+ * To define the from cpu tag format 8 bytes.
-+ *
-+ * To-CPU (RX) tag format, 8 bytes:
-+ *
-+ *   tag[0]: TPID (default: 0x9988)
-+ *   tag[1]: VID lookup
-+ *   tag[2]: bit 5:2  - RX source port
-+ *   tag[3]: reserved (set to 0)
-+ *
-+ * From-CPU (TX) tag format, 8 bytes:
-+ *
-+ *   tag[0]: TPID (default: 0x9988)
-+ *   tag[1]:
-+ *	bit 8:0 - Dst port mask (bit n maps to port n+1)
-+ *	bit 9 - Force Dst Port mask
-+ *	bit 12:10 - Inter priority
-+ *	bit 13 - Inter priority valid
-+ *   tag[2]: bit 15  - Dst port 0
-+ *   tag[3]: reserved (set to 0)
-+ *
-+ */
-+
-+#include <linux/etherdevice.h>
-+
-+#include "tag.h"
-+
-+#define YT922X_TAG_LEN 8
-+#define YT922X_TAG_NAME		"yt922x"
-+#define YT922X_TAG_PORTMASK_0	BIT(15)
-+#define YT922X_TAG_PORTMASK_M	GENMASK(8, 0)
-+#define  YT922X_TAG_PORTS(x)		FIELD_PREP(YT922X_TAG_PORTMASK_M, (x))
-+#define YT922X_TAG_FORCE_DST	BIT(9)
-+#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
-+#define YT922X_TAG_PRIO_EN	BIT(13)
-+#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
-+#define YT922X_TAG_RX_PORT_M	GENMASK(5, 2)
-+
-+static struct sk_buff *
-+yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
-+{
-+	unsigned long ports;
-+	__be16 *tag;
-+	u16 ctrl;
-+
-+	skb_push(skb, YT922X_TAG_LEN);
-+	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
-+	tag = dsa_etype_header_pos_tx(skb);
-+
-+	tag[0] = htons(ETH_P_YT921X);
-+	ports = dsa_xmit_port_mask(skb, netdev);
-+	/*To fill in the case where the port index is not 0 */
-+	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
-+	       YT922X_TAG_PORTS(ports >> 1);
-+	tag[1] = htons(ctrl);
-+	if (ports & BIT(0)) {
-+		/* To fill in the case where the port index is 0 */
-+		ctrl = YT922X_TAG_PORTMASK_0;
-+		tag[2] = htons(ctrl);
-+	} else {
-+		tag[2] = 0;
-+	}
-+	tag[3] = 0;
-+
-+	return skb;
-+}
-+
-+static struct sk_buff *
-+yt922x_tag_rcv(struct sk_buff *skb, struct net_device *netdev)
-+{
-+	unsigned int port;
-+	__be16 *tag;
-+	u16 rx;
-+
-+	if (unlikely(!pskb_may_pull(skb, YT922X_TAG_LEN))) {
-+		kfree_skb(skb);
-+		return NULL;
-+	}
-+
-+	tag = dsa_etype_header_pos_rx(skb);
-+
-+	if (unlikely(tag[0] != htons(ETH_P_YT921X))) {
-+		dev_warn_ratelimited(&netdev->dev,
-+				     "Unexpected EtherType 0x%04x\n",
-+				     ntohs(tag[0]));
-+		kfree_skb(skb);
-+		return NULL;
-+	}
-+
-+	/* Locate which port this is coming from */
-+	rx = ntohs(tag[2]);
-+	port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
-+	skb->dev = dsa_conduit_find_user(netdev, 0, port);
-+	if (unlikely(!skb->dev)) {
-+		dev_warn_ratelimited(&netdev->dev,
-+				     "Couldn't decode source port %u\n", port);
-+		kfree_skb(skb);
-+		return NULL;
-+	}
-+
-+	/* Remove tag and update checksum */
-+	skb_pull_rcsum(skb, YT922X_TAG_LEN);
-+	dsa_strip_etype_header(skb, YT922X_TAG_LEN);
-+
-+	return skb;
-+}
-+
-+static const struct dsa_device_ops yt922x_netdev_ops = {
-+	.name = YT922X_TAG_NAME,
-+	.proto = DSA_TAG_PROTO_YT922X,
-+	.xmit = yt922x_tag_xmit,
-+	.rcv = yt922x_tag_rcv,
-+	.needed_headroom = YT922X_TAG_LEN,
-+};
-+
-+MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
-+MODULE_LICENSE("GPL");
-+MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
-+
-+module_dsa_tag_driver(yt922x_netdev_ops);
+
+Clark Wang (7):
+  dt-bindings: net: netc-blk-ctrl: add compatible string for i.MX952
+    platforms
+  net: enetc: netc-blk-ctrl: factor out common link MII protocol helpers
+  net: enetc: netc-blk-ctrl: share ENETC port MDIO PHY address config
+  net: enetc: add i.MX952 NETC blocks control support
+  net: enetc: look up VF ptp-timer from its PF device node
+  net: enetc: add i.MX952 ENETC support
+  ptp: netc: use 133MHz as the default reference clock rate for i.MX952
+
+ .../bindings/net/nxp,netc-blk-ctrl.yaml       |   1 +
+ drivers/net/ethernet/freescale/enetc/enetc.c  |  23 ++
+ .../ethernet/freescale/enetc/enetc_ethtool.c  |   4 +-
+ .../net/ethernet/freescale/enetc/enetc_hw.h   |   5 +-
+ .../ethernet/freescale/enetc/netc_blk_ctrl.c  | 371 ++++++++++--------
+ drivers/ptp/ptp_netc.c                        |   7 +-
+ 6 files changed, 235 insertions(+), 176 deletions(-)
+
 -- 
-2.25.1
+2.43.0
 
