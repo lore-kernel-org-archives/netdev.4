@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354804;
-	b=SJPSCUIsIrxeUO4Ps4bLatYZ81Y7/perU9yqBAFmREo5+VmiTyvzwNdvWp8yv0RxpSbP
-	 pp0vNn7V+Y5w/GsHS3EdLGNqm35M9ufA7QFsCv1CgZEOF2bfXvtQTwG4iV3AKEYNNyMIN
-	 r7jJJ5t4fpXi04ovQ8KZQjnnbd/6s/SJ9nDrOcGr7Ezwa+p0s8hh0JGv6DD0o9mj3uPfs
-	 2/UTNol8J+M4G81QjluYS48l7dd2P7YpzQph72zKZDbCsEgWhd2R2MA+RcOmRxZsuoUkJ
-	 cklki5DhVte6ObrbugW7GsyNQPrmSGpCio4ncajtYQcFN7ep3e4B1GR8oQjnAicOsQw==
+	t=1797355209;
+	b=3vs79B4mAzneNrM6ivoKAR3hDmSh7/aerhHuTrRLgCWM0tqTiC5y113C6EnfU1mvIWuB
+	 h/a8xavnjOAUPQ3DJgu+bDxFrGJ/ve2+20/RL6gNTmt5TXckxjI9iIWzFLNCfpLed+KjC
+	 HDCzCvXYiQ0gEMHP+SRI7PucWppfdT2JjX9a61EALM1zwEwd58dhWIoEEE5ZktvzFRXJz
+	 vUFzWzK+vmMNbk2vFUD1C0YafK5lwkB6vQe+6UogLKlPvfh3uLISmSB0f05yv/nH9/uAf
+	 SyWPXVfNdjznHBYMnM/UaZTbUF6mDHIRFhkTjzw++rf82i4SUF0c3H0T7FPUleqK/iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354804;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=s3nD5ycDXYvg2sN1qJvWNu4WQ3r5sjQUL7Zl2ZJJVUQ=;
-	b=xPmPe33x2klPH8v4USh5va43nZwmvm9ATeegrij2tFhcTiGdAk2iG8Dg0puS/gaUPRTv
-	 cfNQ9AbW9r2oc/cE4Jq2gcR9bC/9uGIsjGnbwtD/UwokAzdYzrdu70e3b1ySocVLzHO8w
-	 VmV+AM6O4pZDb4d4YjvEjLXqpndCBYn4+grB1VBh+n/rIQ+l4zK9CEgKht3FOM5K7uEJi
-	 XshuWevuL6dMzRN9fUrLKajyLZIULxHfXX97QmyQuu65I/ZPFa4mBXnXSfbbMSUei5aLA
-	 7qKMz1EgV0fhArph8xk9oBDI5WRdVuBlZB/AQ73jahUkpGN0DDMPYElvUMRDcPlzKZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355209;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
+	b=d/iqtLjBPUWnPwG6TblzNB9ONscBx4Rt8MNBX5yI7qdzEbaf/BK0kb9ZujjhuO+5Wn1k
+	 dzthM/5Q5oU7FGbv7KKgGUwBPV5z0H5VNcl6He6JV3TPbZKzPxobasNB6nrIJ//vXlt3j
+	 OQO8udW+Y+6imBSrmLnfXe4+rT7wluKbA2l3AQ8m5iIAThZKeQhzi1KNnMoDGMUK9LWwo
+	 k87I+GA5W4PcR/0Qh/sPoEgldxUEWa6T7AYnpnLi/9q+5isAL8UAnDaTr/2DqsIgQSoZI
+	 A6D4bWCKH42LU10bFoxyLdwRNXfthmGahpCGQLu7+Ygnt1JGMgGRlmlJFi6C/M2gHMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=meih9IPZ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD6A606A31F;
-	Tue, 15 Dec 2026 17:13:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD6A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF18606A32F;
+	Tue, 15 Dec 2026 17:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=meih9IPZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1D539C08CBF;
-	Tue, 15 Dec 2026 17:13:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4BF0C60498;
-	Tue, 15 Dec 2026 17:13:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 62866103C1C06;
-	Tue, 15 Dec 2026 18:13:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797354796; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=s3nD5ycDXYvg2sN1qJvWNu4WQ3r5sjQUL7Zl2ZJJVUQ=;
-	b=meih9IPZzagPqyHtM+AdgSCCm5sB3EXrQzwMqlyzPqnti6JYQ56ZYtzIKN9N7TXzIcp3pP
-	/nyTEdnPsyUDT8PAtxjIdowgst9htD0cBfciaUwI0CwxJRE0RE3OZUIPcpGozB1zFLdjbo
-	iVHxEaJAohByupn43i+R9lpHBLSIqHn8jjYb4SEh0s76TBnPzHth7LwaCqLVr6vyr9oImY
-	3mvsKFIyMr5DimrZjlYhJFSTtG2RUO3BDd0mCe/aV7wTLrjRYlG+aRFmPUXoyLXoP1Eptc
-	U7Ehyq2vsNa/b3B8tuTfte4OGTRkAaekvjv9lkWzxRNC+bDt58MeyCghZ/+/9g==
-Message-ID: <69183c0a-f326-4f94-ac74-5a91af0f4985@bootlin.com>
-Date: Tue, 15 Dec 2026 18:13:02 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27D71F01570;
+	Tue, 15 Dec 2026 17:20:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797355208;
+	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IZVwYgsUuteBsNwsw3zkrza3/z+moZ0KDDrOYnip5d9Y9H+28qp/KJ54HhRNJ6Fg2
+	 nNWIQ+bh9YEgcBt+p9/D+jN7ydmYKRqDO/gUvvwq0iYn4j+/ppzwcQPX/zcrUHsXEO
+	 eF5sYfhKmjT1lg8WGGGPxKQlyYpIsgkF64H8T1WMmU1kT7yBNjVp9o2N7JncCm4Hyf
+	 mKyenawET2xumUglbspFNoOAR9yJ2UaPIPNREl1eii/1mae7MAvzpwx/sCZDeqzJZF
+	 l9Cc+jaCSHK4quWVmGBdxfl1AihT6ioRsJRh4XuZk5Z2cpiVSfx/jIaSnbllM3nOaN
+	 u3crIM5a4IU4A==
+Subject: Re: [PATCH net v4] ipv6: bound routing header recursion
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
+ alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev
+Date: Tue, 15 Dec 2026 17:20:07 +0000
+Message-ID: <179735520752.3136.7988930761694782830@kernel.org>
+In-Reply-To: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
+References: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,140 +65,181 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
-To: Michal Gorlas <michal.gorlas@9elements.com>,
- Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Heiner Kallweit <hkallweit1@gmail.com>,
- Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
- Russell King <linux@armlinux.org.uk>
-Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- Georg Hackel <georg.hackel@9elements.com>
-References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
- <20261215-umac-v3-4-8197af91cffb@9elements.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261215-umac-v3-4-8197af91cffb@9elements.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 12/15/26 14:56, Michal Gorlas wrote:
-> Add the Ethernet MAC driver for the HPE GXP BMC SoC used in ProLiant
-> Gen10/Gen11 servers. The GXP includes two UMAC instances: one for
-> dedicated BMC management connected to an external PHY, and one for
-> NC-SI communication. The UMAC driver supports:
-> 
-> - SGMII via internal SGMII PHY modelled as phylink PCS
-> - NC-SI support for sideband management through host NIC
-> - NAPI with page_pool based RX ring
-> - Multicast hash filtering and promiscuous mode
-> - Standard ethtool operations
-> 
-> Co-developed-by: Jean-Marie Verdun <verdun@hpe.com>
-> Signed-off-by: Jean-Marie Verdun <verdun@hpe.com>
-> Co-developed-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
-> Signed-off-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
-> Signed-off-by: Georg Hackel <georg.hackel@9elements.com>
-> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-I mostly focused on the phylink part that looks good besides a
-small nit:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> ---
->  drivers/net/ethernet/Kconfig        |    1 +
->  drivers/net/ethernet/Makefile       |    1 +
->  drivers/net/ethernet/hpe/Kconfig    |   37 +
->  drivers/net/ethernet/hpe/Makefile   |    6 +
->  drivers/net/ethernet/hpe/gxp_umac.c | 1407 +++++++++++++++++++++++++++++++++++
->  drivers/net/ethernet/hpe/gxp_umac.h |  117 +++
->  6 files changed, 1569 insertions(+)
+- [Medium] ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c uses the shared
+  transmit recursion counter as an input-side budget.
+- [Low] ipv6_rthdr_dst_input() (net/ipv6/exthdrs.c:376) reports
+  SKB_DROP_REASON_RECURSION_LIMIT when an SRH/RPL packet has too many…
+- [Low] ipv6_rthdr_dst_input() raises the transmit recursion level around
+  the whole synchronous dst_input() subtree.
 
-[...]
+--
 
-> +static int umac_open(struct net_device *ndev)
+ipv6: bound routing header recursion
+
+This patch adds ipv6_rthdr_dst_input(), which wraps the non-loopback
+dst_input() calls in ipv6_srh_rcv() and ipv6_rpl_srh_rcv() with the shared
+dev_xmit_recursion() counter. Deeply nested SRH/RPL segments that re-enter
+ip6_input() through non-loopback dsts are then dropped with
+SKB_DROP_REASON_RECURSION_LIMIT instead of overflowing the kernel stack.
+
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c08..2c3516f9a181b 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
+>  			   (__be32 *)addr);
+>  }
+>  
+> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
+> +				 struct inet6_dev *idev)
 > +{
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	int err;
-> +
-> +	err = request_irq(ndev->irq, umac_interrupt, 0, ndev->name, ndev);
-> +	if (err) {
-> +		netdev_err(ndev, "failed to register irq\n");
-> +		return err;
-> +	}
-> +
-> +	err = umac_create_page_pool(umac);
-> +	if (err) {
-> +		free_irq(ndev->irq, ndev);
-> +		return err;
-> +	}
-> +
-> +	err = umac_alloc_rx_pages(umac);
-> +	if (err) {
-> +		umac_destroy_page_pool(umac);
-> +		free_irq(ndev->irq, ndev);
-> +		return err;
-> +	}
-> +
-> +	umac_init_ring_descriptors(ndev);
-> +	err = umac_init_hw(ndev);
-> +	if (!err && umac->link)
-> +		err = umac_set_link(umac);
-> +	if (err) {
-> +		free_irq(ndev->irq, ndev);
-> +		umac_drop_tx(umac);
-> +		umac_destroy_page_pool(umac);
-> +		return err;
-> +	}
-> +
-> +	napi_enable(&umac->napi);
-> +	umac_irq_enable(umac);
-> +	napi_schedule(&umac->napi);
-> +
-> +	netif_start_queue(ndev);
-> +
-> +	if (!umac->use_ncsi) {
-> +		err = phylink_of_phy_connect(umac->phylink,
-> +					     umac->pdev->dev.of_node, 0);
-> +		if (err)
-> +			goto cleanup;
-> +		phylink_start(umac->phylink);
-> +		return 0;
-> +	}
-> +
-> +	netif_carrier_on(ndev);
+> +	if (dev_xmit_recursion()) {
+> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
 
-If you use phylink, let phylink handle the carrier state, you
-should only call that in the non-phylink state.
+[Severity: Low]
 
-> +
-> +	err = ncsi_start_dev(umac->ncsidev);
-> +	if (err) {
-> +		netdev_err(ndev, "failed to start ncsi\n");
-> +		goto cleanup;
+This isn't a functional bug, but the kernel-doc for this drop reason in
+include/net/dropreason-core.h only covers virtual device dead loops:
+
+	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
+	 * tunnel whose route to its remote end goes out of the tunnel device
+	 * itself.
+
+Here it is used for a routing header nesting limit. That limit can trip
+on a plain physical ingress device, for example with an
+RTN_ANYCAST/RTN_LOCAL route without RTF_LOCAL, with proxy NDP, or with
+CONFIG_NET_VRF=n. The VLAN priority tag depth drop in
+__netif_receive_skb_core() already uses this reason more broadly than
+documented.
+
+Should the kernel-doc be widened to cover generic nesting depth limits,
+or would a more specific drop reason fit better here?
+
+> +		return;
 > +	}
 > +
-> +	return 0;
-> +
-> +cleanup:
-> +	netif_tx_disable(ndev);
-> +	netif_carrier_off(ndev);
-> +	umac_channel_disable(umac);
-> +	napi_disable(&umac->napi);
-> +	umac_irq_disable(umac);
-> +	free_irq(ndev->irq, ndev);
-> +
-> +	umac_drop_tx(umac);
-> +	umac_destroy_page_pool(umac);
-> +
-> +	return err;
+> +	dev_xmit_recursion_inc();
+> +	dst_input(skb);
+> +	dev_xmit_recursion_dec();
+
+[Severity: Medium]
+
+This is the same counter the transmit side checks. It stays raised for
+the whole synchronous dst_input() subtree, and that subtree can run all
+the way to egress:
+
+ipv6_rthdr_dst_input()
+  dst_input()
+    ip6_forward()
+      dst_output()
+        ip6_finish_output2()
+          __dev_queue_xmit() / iptunnel_xmit() / ip6tunnel_xmit()
+
+The check here runs before the increment. So the deepest admitted
+dst_input() runs with the counter at XMIT_RECURSION_LIMIT + 1 (9, or 5
+under KASAN).
+
+Suppose the final segment then forwards out a noqueue device such as
+veth, VRF or a tunnel. Won't __dev_queue_xmit() hit this check?
+
+net/core/dev.c:__dev_queue_xmit() {
+    ...
+		if (dev_xmit_recursion())
+			goto recursion_alert;
+    ...
+}
+
+If so, it logs "Dead loop on virtual device ... fix it urgently!" at
+net_crit, bumps tx_dropped, and drops a packet that the rthdr check has
+just admitted.
+
+The tunnel transmit paths have a tighter bound:
+
+include/net/ip_tunnels.h:
+#define IP_TUNNEL_RECURSION_LIMIT	5
+
+net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
+    ...
+	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
+    ...
+}
+
+ip6tunnel_xmit() has the same check.
+
+Consider a packet with 6 to 9 nested non-loopback local SRH/RPL segments
+(VRF-local, anycast/local routes without RTF_LOCAL, or proxy NDP) whose
+final hop leaves through an ip, ip6 or UDP tunnel. It would pass the
+check here, then be dropped as a tunnel dead loop and counted in
+tx_errors on the tunnel device. Before this patch such a packet was
+delivered.
+
+Ordinary SRH transit also reaches egress with the counter at 1 now, so it
+has one less level of tunnel nesting budget.
+
+The comment above IP_TUNNEL_RECURSION_LIMIT describes this counter as
+tunnel transmit nesting used for routing loop detection.
+
+Should these receive-side increments count against that budget? The
+drops would then be reported against the egress virtual device instead
+of the routing header depth.
+
+[Severity: Low]
+
+Raising the transmit recursion level around the whole dst_input()
+subtree also affects code that treats dev_recursion_level() != 0 as
+"nested inside a virtual device transmit":
+
+net/core/sock.c:sk_mc_loop() {
+    ...
+	if (dev_recursion_level())
+		return false;
+    ...
+}
+
+include/net/ip6_route.h:ip6_skb_dst_mtu() {
+	const struct ipv6_pinfo *np = skb->sk && !dev_recursion_level() ?
+				inet6_sk(skb->sk) : NULL;
+    ...
+}
+
+ip6_fragment() has the same test before it uses np->frag_size.
+
+Take an SRH whose next segment resolves to a VRF-local address:
+
+ipv6_srh_rcv()
+  ipv6_rthdr_dst_input()    <- counter is now 1
+    ip6_input()
+      ... segments_left == 0, L4 delivery
+
+Any reply that TCP or ICMPv6 sends inline from softirq would now see
+dev_recursion_level() == 1. The local socket's pmtudisc and frag_size
+settings would then be skipped.
+
+A multicast next segment would be affected too. If it is routed through
+ip6_mc_input() -> ip6_mr_input() -> ip6_finish_output2(),
+sk_mc_loop(NULL) would return false instead of true. That suppresses the
+looped-back copy for local listeners on the outgoing interface.
+
+lwtunnel_input() already has this side effect for seg6local. Is it
+intended to extend it to plain SRH/RPL non-loopback processing?
+
 > +}
-Maxime
+> +
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff%40certik.com
