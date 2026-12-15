@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308887;
-	b=z/PhjtChYSeVHUWnuP4oFzWcoBohWMbLyMcmJI5juBlU3F4MYzuOh1tAkPL+bgVNPua7
-	 p4Sol4ACvQRktfP647V7t5YwgoKsmlrQaTtDRGniVhz4SwZHXB8ZGtMxNT7JlDWlHz0N4
-	 j5bEx3LQ4NX/yds6HkC//4mWPkDYLOYkY9oMAdLOjavtnxvwcHdCISRzFjRuy6nsI6RPu
-	 DRTEFTuIqXfXXdCQp12QqDxA8dWANralvNMEmFwAc77w2xGk3zhW7iMK6MaGxssql6D8+
-	 PmPjRyDLByLfGnkxEF4xdEE8Mu4zfDKTeMlMi1MuY4UwSZNTMFTAdbRd4I2IB2IM4Ww==
+	t=1797308889;
+	b=lR3pyTmp9oO6bTUw0xFNr6N0M/8OD0SW+OjfUzfAW5m5cPxA6ZWduizLz2CwBRQSnjxt
+	 VbhjdEoywPxEJ3gPnDldtkDbI91gE+3hk+Za6TDsp8Fny9Huw2S9wC4iB0rCvGMa5HD2y
+	 5di/9+jHjbq2iFOVGAYXLeXmd6+mMkt67VOkK15wRG7dDGtP+HmLYAFvdS/1ea+y+I77+
+	 JcGQTlwDwN8riYemGlvg/pjCE2APdGRsoPmy6eUMDjNhupvEahnTnrZKxMyT2n9cIPiTO
+	 Al0qLJxromYultNw+1GatwsKzluxi5UyJOEIr0BNcTpxaYE5M5svjTlBFnrt+fjzKhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308889;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=9BuoUlJAjoZ14ME6gcjXq+g4MyyONuMRlvdXVI4jMDo=;
-	b=VQnbeUHePow1IBz/QeovCmhrqboMn23BtYzKOMRLH2tzqMmbJpx9G9LoNeE32weIsip7
-	 9u6lfHnqLWglRjk4mqGlRpfoECzNEb+ghACbJoFxnqgJgMxUDuRK5zEJTk64zcSNQAJCZ
-	 krh9UXo/tByWbNvoXE1r7yrQnpt8meC6AFeV3mWpNrMhpkVMyIusPJV2waXv5W/keGryk
-	 I+ldjC4OF6WEzdnuXYWoqKrTp4Yik8zOFZb1mWvinyITPifH6VrsByoqtbWqUiXymghDZ
-	 6wIGPxqcHqj5E/XiCO2N58wHl70clMRfpMz8HjYzQstprvtbfHN3qqMc0VfEe+a/I/Q==
+	bh=QVAUD9qjuPHvffbaUPxsdsBUzyDiq3GLg/jqNkXfAUk=;
+	b=kJdCASNhCGaJuLkAQubsI6upSEun+96G22p2xUNwph1gY771q2mmVhgagqZodCz/BMOg
+	 fMWaaxRMTy4A1+t5rI1DYvwy754kFIbErkEdV87pzn9o5D/aFt4QbwyXNX6Fw68lNyo6s
+	 YSknDXwyM43zxTBpH41QLrz3Nm4WnjdhNo3Td4czrM6A9g0K+00ykaZLyawDCKVlMo/ig
+	 lrGk4FXgvtXCW5HaI1U+TZEq2qvPL12bvRQNT8/KMQJVPoDjYZPhqBHCWrU/XIfXavmhZ
+	 f+7jTZ9po+xFVeXKQbX/0O5Oxfw98tYJ+mxi8GxEOX9qQThwPMRnavJD4UdnbkCOeyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLa+LS15;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdyndEh8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6463606A33D;
-	Tue, 15 Dec 2026 04:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5179E606A32F;
+	Tue, 15 Dec 2026 04:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLa+LS15
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64ED71F01564;
-	Tue, 15 Dec 2026 04:28:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdyndEh8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC661F0156A;
+	Tue, 15 Dec 2026 04:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308887;
-	bh=9BuoUlJAjoZ14ME6gcjXq+g4MyyONuMRlvdXVI4jMDo=;
+	s=k20260515; t=1797308888;
+	bh=QVAUD9qjuPHvffbaUPxsdsBUzyDiq3GLg/jqNkXfAUk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=VLa+LS15/0IIzj7nBjzuuph2kJ1gZm/xK6fD7NSsXtoukMYqoToNVEFI4Nt+jXY1o
-	 DWgZ0+/mIkryuHsAl0RyWASrzCsY0TJYiPGto74AsQaFrBOJy0z1g5jnon7CViNDvu
-	 5O5cVyJYD5fVnY1ICvizsI9N2WuzCgMlWB5kvclR7o2IZBuM0t5jS9QNEMsGgyUfCH
-	 dUBWYCB2mpdx9uPM0Ilp1AU/GNqBZplVgnhnNsH339BLCuqWmH0zGltq2AgGWNef/w
-	 rNIrLNeOTzblQU4qIiYQ7hU7jSMmD3tnis3TxFWahZx3rVIKAe6ELGJI6udhFE2NME
-	 wRjw85bdahIUQ==
+	b=XdyndEh8TiWdQ+3qR5AP0gvtG6RXdYr2POTCMgcQsKavqWrhBKbKXkS6D7+12zLiI
+	 BU/FnESOq2TLuDkx0KnQR1y8a/DWlr85BqOqucViFHqOq9JqQpsHMdBF2ZVpUpoJ94
+	 apxXyrS5z75v+K695ET6BQuajBIzNhWyTNyCJJVGCDfio9xZ7B5wExFPR4xetyJsYW
+	 ZRgj9zqqIPUyDiY9HBToDqcSYTMeqYkZA24ksp7LhMdpjw3sSVrmV8dLLO5FVBAqkI
+	 BZWmsiuweFH3OqGHFxikdBPSSVvblzHL7QIU5+I80zbl55gt17+fhAvsMI0dSzzEe+
+	 r2R2RXzNm/nLQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B343805CF3;
-	Tue, 15 Dec 2026 04:28:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C6B3805CF3;
+	Tue, 15 Dec 2026 04:28:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: mvpp2: create stats workqueue before registering
- ports
+Subject: Re: [PATCH net-next v4 0/2] bonding: reseed the ARP monitor when it
+ starts
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730888590.3852554.14965990656610749585.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 04:28:05 +0000
-References: <3E63DD79-6039-4CFA-9C8A-A49CD75A6047@stu.pku.edu.cn>
-In-Reply-To: <3E63DD79-6039-4CFA-9C8A-A49CD75A6047@stu.pku.edu.cn>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: marcin.s.wojtas@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179730888739.3852554.10829698759662595980.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 04:28:07 +0000
+References: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
+In-Reply-To: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
+To: Ramses de Norre <ramses@well-founded.dev>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, jbohac@suse.cz, edumazet@kernel.org,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ razor@blackwall.org, hangbin.liu@linux.dev, shuah@kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 8 Dec 2026 22:47:46 +0800 you wrote:
-> mvpp2_probe() registers the network devices before it creates the
-> workqueue their open path needs: the port loop at
-> drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c:7771-7776 (master
-> 292ac9b693fa) calls mvpp2_port_probe(), which ends in register_netdev()
-> (:7169), while priv->stats_queue is only created after the loop, at
-> mvpp2_main.c:7793.  priv comes from a zeroed devm allocation (:7582), so
-> the field is NULL until then.
+On Thu, 10 Dec 2026 14:01:50 +0200 you wrote:
+> The ARP monitor timestamps are seeded at enslave time. When the monitor
+> starts later, those seeds can be stale and the first monitor run takes
+> the UP slaves down. This is the follow-up announced in the v5 cover
+> letter of the last_rx series. It targets net-next because it builds on
+> that series.
+> 
+> Patch 1 reseeds the slaves when the monitor starts. Patch 2 adds a
+> selftest that fails without it.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: mvpp2: create stats workqueue before registering ports
-    https://git.kernel.org/netdev/net-next/c/713717770366
+  - [net-next,v4,1/2] bonding: reseed the ARP monitor when it starts
+    https://git.kernel.org/netdev/net-next/c/7c6fa6af9309
+  - [net-next,v4,2/2] selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
+    https://git.kernel.org/netdev/net-next/c/ef0551d7bdce
 
 You are awesome, thank you!
 -- 
