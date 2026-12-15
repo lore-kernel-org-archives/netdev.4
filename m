@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308889;
-	b=lR3pyTmp9oO6bTUw0xFNr6N0M/8OD0SW+OjfUzfAW5m5cPxA6ZWduizLz2CwBRQSnjxt
-	 VbhjdEoywPxEJ3gPnDldtkDbI91gE+3hk+Za6TDsp8Fny9Huw2S9wC4iB0rCvGMa5HD2y
-	 5di/9+jHjbq2iFOVGAYXLeXmd6+mMkt67VOkK15wRG7dDGtP+HmLYAFvdS/1ea+y+I77+
-	 JcGQTlwDwN8riYemGlvg/pjCE2APdGRsoPmy6eUMDjNhupvEahnTnrZKxMyT2n9cIPiTO
-	 Al0qLJxromYultNw+1GatwsKzluxi5UyJOEIr0BNcTpxaYE5M5svjTlBFnrt+fjzKhw==
+	t=1797308886;
+	b=Bovd+LmfMBlegbGn3g8Lsvr8nF1Wqh4T7iED68Lu1fvfCu43okZJmzmsNt5WkyoKWwk+
+	 O2SQVjkyJo2irJo9E+wTc0AmzDYIBlcYGu/8u0zGwhZNjeP/lZHKzt+HOfNQt4AYPOryL
+	 AC2y3j+hVA3BVw2SpOGm4HBnExYzsBIy59Bow54R7ec5pVZkMZ51MmrvLw+p7tgr9xyOQ
+	 MRL30FoWWrs3JsA42VZXXpnPwO7kgf64ZWTeqLBppLp56hHvAVnNtjiK33n6ARAZl3Vmc
+	 fWjo6zuz4y2xymULCXnyl40UadI6MNAcyIF9VreXG0IL2k1ZvUDo8mcjNLdl38qqRNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308886;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=QVAUD9qjuPHvffbaUPxsdsBUzyDiq3GLg/jqNkXfAUk=;
-	b=kJdCASNhCGaJuLkAQubsI6upSEun+96G22p2xUNwph1gY771q2mmVhgagqZodCz/BMOg
-	 fMWaaxRMTy4A1+t5rI1DYvwy754kFIbErkEdV87pzn9o5D/aFt4QbwyXNX6Fw68lNyo6s
-	 YSknDXwyM43zxTBpH41QLrz3Nm4WnjdhNo3Td4czrM6A9g0K+00ykaZLyawDCKVlMo/ig
-	 lrGk4FXgvtXCW5HaI1U+TZEq2qvPL12bvRQNT8/KMQJVPoDjYZPhqBHCWrU/XIfXavmhZ
-	 f+7jTZ9po+xFVeXKQbX/0O5Oxfw98tYJ+mxi8GxEOX9qQThwPMRnavJD4UdnbkCOeyA==
+	bh=r5yoECQ+f/YZcfIYlmRlgre+aGhetvxM5GDQj+Ke3I8=;
+	b=2UHR7Bh9SozzsP2B36heAQHEiCd7wKc8PPFLrOoGIKshSLA+DTFjmWTZ79RlLKqSEM1g
+	 SlALISLKRIWa6KDrpgh+TLwL4dH5puWeZjqSwK9Mer0gMRl/6ZPCnfp1vRuvsUbnFKWm/
+	 bQPy0CAkSwTf+od053LFHezm39OTaKXnMfPwhCtjfnY4Q1z32LHmrdxaUW/T6FfpQtg2h
+	 U00IizCY1lB5PQ4kju9lkcU1vMiwen7x/+x9LjSMHBSIUCnOqYy++JKIlS07NXPveMHKA
+	 kPbMn7X9Tn6CtjuK2hiQL/Eef6Q4PexGNn/V2WiMt4trzhaft85Pr2hMRqSAeX3r8Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdyndEh8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBABqXfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5179E606A32F;
-	Tue, 15 Dec 2026 04:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D22F606A31D;
+	Tue, 15 Dec 2026 04:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdyndEh8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC661F0156A;
-	Tue, 15 Dec 2026 04:28:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBABqXfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E17061F00936;
+	Tue, 15 Dec 2026 04:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308888;
-	bh=QVAUD9qjuPHvffbaUPxsdsBUzyDiq3GLg/jqNkXfAUk=;
+	s=k20260515; t=1797308885;
+	bh=r5yoECQ+f/YZcfIYlmRlgre+aGhetvxM5GDQj+Ke3I8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=XdyndEh8TiWdQ+3qR5AP0gvtG6RXdYr2POTCMgcQsKavqWrhBKbKXkS6D7+12zLiI
-	 BU/FnESOq2TLuDkx0KnQR1y8a/DWlr85BqOqucViFHqOq9JqQpsHMdBF2ZVpUpoJ94
-	 apxXyrS5z75v+K695ET6BQuajBIzNhWyTNyCJJVGCDfio9xZ7B5wExFPR4xetyJsYW
-	 ZRgj9zqqIPUyDiY9HBToDqcSYTMeqYkZA24ksp7LhMdpjw3sSVrmV8dLLO5FVBAqkI
-	 BZWmsiuweFH3OqGHFxikdBPSSVvblzHL7QIU5+I80zbl55gt17+fhAvsMI0dSzzEe+
-	 r2R2RXzNm/nLQ==
+	b=cBABqXfP7FOG8lLMQicJhPlqcoovlFsu/WACD2ILJFqdKCr4LyFI9JZsyIzqWR7ez
+	 Sl2Gmbf7imLbphCCWSYi5tcEkRon2+O1PMUEHCJCMLSA2kNgZ0yiQJFNhxAIjRve+7
+	 98uFhw6cAbzGpOdEQv9ntgJ0kxaC1tUzdocbAwRsr+in/cbw5JKabB8E+rVFJMZQC1
+	 Sb4hSyl8hA3XZPkU+1NMsNS+4AGobKmKcvxYXd+zXH3lvWyEVuHHIlfYWyPRdELHmn
+	 z1qJDhpLC+BgUMw0Vu8kfPezMG0SnZQURApvo3ETDSJOEXEJp7ivnh/LazLPgZnCeh
+	 6XGnzYCJ6Zl9Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C6B3805CF3;
-	Tue, 15 Dec 2026 04:28:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BBC3805CF3;
+	Tue, 15 Dec 2026 04:28:05 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v4 0/2] bonding: reseed the ARP monitor when it
- starts
+Subject: Re: [PATCH net-next v3] net: mana: Add CQE polling as first level TX
+ timeout recovery
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730888739.3852554.10829698759662595980.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 04:28:07 +0000
-References: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
-In-Reply-To: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
-To: Ramses de Norre <ramses@well-founded.dev>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, jbohac@suse.cz, edumazet@kernel.org,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- razor@blackwall.org, hangbin.liu@linux.dev, shuah@kernel.org
+ <179730888439.3852554.13115254439672455214.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 04:28:04 +0000
+References: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
+In-Reply-To: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
+To: Sahil Chandna <sahilchandna@linux.microsoft.com>
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com,
+ horms@kernel.org, ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 10 Dec 2026 14:01:50 +0200 you wrote:
-> The ARP monitor timestamps are seeded at enslave time. When the monitor
-> starts later, those seeds can be stale and the first monitor run takes
-> the UP slaves down. This is the follow-up announced in the v5 cover
-> letter of the last_rx series. It targets net-next because it builds on
-> that series.
-> 
-> Patch 1 reseeds the slaves when the monitor starts. Patch 2 adds a
-> selftest that fails without it.
+On Wed,  9 Dec 2026 01:11:15 -0600 you wrote:
+> The current mana_tx_timeout() handler unconditionally schedules a full
+> port queue reset (detach/attach) whenever the TX watchdog fires. This is
+> unnecessary for transient stall scenarios which can occur when the TX
+> completions are already in the TX CQ and only the notification for that
+> CQ did not reach the driver, for example because the CQ was not
+> re-armed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v4,1/2] bonding: reseed the ARP monitor when it starts
-    https://git.kernel.org/netdev/net-next/c/7c6fa6af9309
-  - [net-next,v4,2/2] selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
-    https://git.kernel.org/netdev/net-next/c/ef0551d7bdce
+  - [net-next,v3] net: mana: Add CQE polling as first level TX timeout recovery
+    https://git.kernel.org/netdev/net-next/c/80419ac0a225
 
 You are awesome, thank you!
 -- 
