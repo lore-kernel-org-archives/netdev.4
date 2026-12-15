@@ -1,93 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363648;
-	b=MmNN89gTZXIGL8OQIuyRxIIALaVQvjJXZYq8wxMnbci+aNOLzA9twcNrZZI0o+oM5sqV
-	 rb2If789DfbOt/YWMnUhhW8+q1XokHftx5d7Fc8PBse814MnmbfNpJrOrs5CiCGy3Bf53
-	 j6I5n2v28Tpd3iAX8icUW9M+k+xjFCJrlFiq/iIj8OiHeofyPyaaglmPi2r6XyDHN8VE7
-	 iy7wkxbp2OQkBfW8xEi+daeDC8A4kDUCFy5klvPv1KCknsipSKLcNmlxrMZy7BQY4qGxl
-	 PbvMEJFobbxU6LHJuooZ8qvz4lWgCtj+PQFTp90zS0IOmzSmBHSCrjaNW0PZbml282A==
+	t=1797363650;
+	b=V5QI7CEScEZtW0gH5y4RixD0HsgxVsyD3lzXhzVb/uukTlhNZAgxbJ+PVSkF0NOBk/4m
+	 QXSOtK4JaLlkFTI4eFIhIKk1DMPTxhVTVv9gUMSjL00xPcHCDNxwixpFDGQmk1q2aap3/
+	 mHIKJvfk+PEPyNhhp5sjS+ccGV9TskFcHNw8qXrsNvek5B5AGVmkwdx8ZQbrDofCr5HUR
+	 /6FBlYEJ5UNdQuu4arbwwCivsR+6Ve2JlLYYXE6WCNwa4G2bt38LX0Fl3v3E+89JGcyNW
+	 evWan+Oaod3WjWTOlEavhojXh/ifu64RJHgVOgheTA6WibXpw+rG/GWBNnc/p+2Hr2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363650;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AM5l1GL010fgb2xAIfxPfxPbxOWH6HMyS3ESQKi9QKY=;
-	b=yJSGgyqO/J13Qp4A59WOQW+a4/rDhsAEzD210qJWFdTIREAqgyhypjmsVmEP6g8lYRwn
-	 HyhNeDEvO2bp04kaDFac/3mNbAZyR+XasKAQifwKtM+HqAnI4MIbaCbh67SnrCUBujBLP
-	 1vIyoC36KPgZpHhZHIITP8G85o/uBaSSCExXRv9Fkfewh3AuuNLnEwH74aEUfx0B5BIgQ
-	 xd9wHbPou7S+M48zbPCnc/wgEZRvVI3wOozoFYQpu6eup8M67MthX9/xwSzoNEZ1qwxb8
-	 D4qhNMzH/AlD4UDU9DDP9bk7qQxqACWffQfH4BVOXJp1FfolB0nIzOZh6vg34FX0rCg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
+	bh=rHzAdaGPqbgUDahTRWp3thl8CuSWDwEN9hRBIhuDiy0=;
+	b=tqAv4rLiTUUK3RpgM0HNMFs3flDj8Ze+Wqq8SwM+zHLM8c1ig2yQvbl7RiruZN9Raatl
+	 qS8maG07yloV/Ww0zO35ClvCCG//9OTLPtpO5D5F9W9jsVl1aaWk+wiDru00NUQ5q6c6a
+	 OhAVJulJwg5jYzIKp51z9JPJJNRgqUmjIz3eWMLLtY8s3IgemLenLpPbo8uoXLEEYflJA
+	 FjWxwVmNsodd+9VS+WtePKeTvIh0KqXbf8wrWMvWzprDHGWvT3APjT1Ow8PYg9bpC2OYq
+	 b2lFtOdSLW+tNo3SqieVye+PfR43egCiNEqggS0DcXWVA7RGVeafu3WL7b+bGmQdvyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b="MOYhy+H/";
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=eAmBKobg;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8A5606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:40:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D8A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4010C606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4010C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=MOYhy+H/
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so688249b3a.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:40:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=eAmBKobg
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48e09aa5264so786322f8f.2
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:40:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797363647; x=1797968447; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AM5l1GL010fgb2xAIfxPfxPbxOWH6HMyS3ESQKi9QKY=;
-        b=MOYhy+H/S+rxnlxliupBbO1SQ/OfLqmjuAd+j8SPasL+YklBgwd06RoCKUSlVh5QWR
-         NSg1UqK/Lpv/5mXoXU3RBGDrWxqR4K6GnQPTDadqpsJ/rFh4w++Uq05N0Zkt0Br+UzzV
-         A8IhC+9A7pdxRr50WagpjWE6BXCl6IBo8OFX5nnp25ZPd+kH7AFkR2CDAARxeeaO8X9X
-         dhbQp8fCWlN5RVuhlh6wuO1J8yDRRPbVd+Ex3bIF70fZL0sjH/6RJhtMcgn2ZVgTiHCE
-         7Jrhf4udxUKe5M//8IJnzisUt6GjDyWwQkjIsolhrJO0sgWgj23f0PuFX7BAZysiMUX1
-         BtfA==
+        d=9elements.com; s=google; t=1797363648; x=1797968448; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rHzAdaGPqbgUDahTRWp3thl8CuSWDwEN9hRBIhuDiy0=;
+        b=eAmBKobg8gwWuHOWKjgJrsE39nq6/3k23uq/FJqdmeDVnara5SxnXlV/tJ3rkRCYM4
+         cSNwKG7kDU3Ze0Aw/mZ8BJskN+UoZTee09fmSgWmEAGmzQf+jPHgDIzFdJ9x0CnH1Ltx
+         MpneEQDjklxoTpemY/XNkxTMVe/DudUfOgqAc3Z/VPmNvMSGoTGHwlW2R05rdW8shYUO
+         W71iidKyln88dEq9m1NU4hx7oQxr1RodjWA/OuJOnmwqcbCJRJn9Yfm/UhTVVG7iksJ9
+         FmiwQT8bhVqCSwXO4zhesXFb2WrcAau2skpJYgmml8pyQRTxX5JRR56uTgsoAWEQPkua
+         JbWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363647; x=1797968447;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797363648; x=1797968448;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AM5l1GL010fgb2xAIfxPfxPbxOWH6HMyS3ESQKi9QKY=;
-        b=K2SVCEHhx3ZYbOKKeFIMM3xnHhfEosGr6wi1XnrPVa27DFzcejkx7Kwr0BQKEgLs8S
-         aTZx4PQotqV3EPbWPPXdA2hG2WM+LlmdDEG7tuNPh7jzYjq9CYfuH6FeizTt5R49h7vk
-         OIyIr7BseyWpxBNeuGQycyfP+HwLQlDSNmfW6t6udCtx7ef1D9xc+6xst7OKuKwL1FPP
-         7cSBVdJRxDR/GXxFvTrOAFnJyp7ieId7LOZAVs4NOZdbl+hr8dLvAK9NYHgMgcEKWsRo
-         VRy4erqljQRcgUZz3VAOtbw5dvrTnAf7lHy/IPv2ke6bdkxoU4UEa6jyW2oQ/wryhMEK
-         CGjA==
-X-Gm-Message-State: AB4q+uGNS1nhPxUp1rAqkeAt1nStINzP3YNsw7cnojhELjb0nVvaJowH
-	O9e5JfMdrs01w5O660tx0RiePiMeb4G4kJS5FPcDWuTJmjbvqUtUiURsHaEoyaL/wvoG
-X-Gm-Gg: AZFdTZcZNlC8hTCKOMycp9JF08IhdQVlwAwKvzX/qn7MpibUgrQ1C5T3sYORtAYkvLM
-	RBhvvgRHha7Cwd+eeTq6z9YNhUjb/n7gieQjX9sZ1s3bBA/KfHMlCPAxE/TWf5JYNSgcQYufIKu
-	ZBnBp5GGm+be1l9ywgxZ/4YsfSPwIfoZ2mOtoq7kHpIaT1rc/Gu/129LcCwhUDLUgik3lv1Hg/X
-	3ny5nU+sWl5nUKKuLZn7IpGLceHwj7Qmt4UnQSJdTdAzPNg46/Xo2YAXW27zkYjtxFTNSQ8w0/V
-	d/XDDKWQZML1WfvkGV89TBYWhxX4L+Q8Olo0T9W/xVjxFBO3kXG39g1VyadFzuK/DP1G7JSIFwT
-	RUFGOvnkqT5olinsGGFcwtQ0ZrK5VF2PacJewDD9Mv5GPOQmB8WFYWGXKNAfzhWLC9uY03CiH4+
-	BgAmmPNHz4zLV5rUUOfA5xO36AyM6SZcjwNlZMRnxpS4PEV2yOM+uEt8iVWP/N8TyPHMjeAmB4r
-	SJ8PI1PqnaRpuKXjlpAG7Ey+jS+C4IHWzXal0GtGfpVmcshz/b+8YvHZHD/CmOS8h5UAiqRFd/4
-	IGomA4MvzA2FpZipnYQQeoX0IeCe/w3AeRDYM9yo+U3mfvaWD/8wPn0gHib8ALoj2nV5LK8Vhp7
-	5PwnGMznyFmbxr/EphfKw/GyjEdwMEzsGSZvAxuxDmCSkCr5c5LPKbBKHRy1Onzf8DGOaDfiVAX
-	1dFG9CJoucTZU=
-X-Received: by 2002:a17:90b:4a43:b0:3b3:b417:607e with SMTP id 98e67ed59e1d1-3b945f1b115mr432945a91.44.1797363646759;
-        Tue, 15 Dec 2026 11:40:46 -0800 (PST)
-Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e39sm26424835ad.23.2026.12.15.11.40.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:40:46 -0800 (PST)
-From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org
-Subject: Re: [PATCH net-next] net: validate interface names before requesting modules in dev_load()
-Date: Wed, 16 Dec 2026 04:39:55 +0900
-Message-ID: <179736359547.694130.9166008261746274632@ikotaslabs.com>
-In-Reply-To: <179715243683.3136.10765515966135469420@kernel.org>
-References: <179706591595.3321089.17649596030946817700.dev-load@ikotaslabs.com> <179715243683.3136.10765515966135469420@kernel.org>
+        bh=rHzAdaGPqbgUDahTRWp3thl8CuSWDwEN9hRBIhuDiy0=;
+        b=q034INViP6Owy0+oz388xkQwyMfz6z+1gmZ65dCy2TPsmZFeq9yjK/IbzLTgZvoHg6
+         IpaTgbgofttNYwrvXRw+MEJq51lbn/3EONQ9Yqe9Wd6qlaZZb0V2cvGmAPwSWgzvXujL
+         aEeettaCTfMadhUlLdDxarJQEruviqj5jON518XJ97UOXbv3WaQX3ECGTJ1G4MYlvhn3
+         yDXFCSSHRmVP73XeNgvzlXHzVCI1fvQgwM+H0CcvS+5WbFTWNwsGeSHD47lEuqltErPc
+         92NBnkQjsFk2GpCUxJb4VMLuplokPAlIqEQDWxXvYLuNqf7uwZB8d8azL8iZEe+7Krjo
+         Xz4g==
+X-Forwarded-Encrypted: i=1; AL+hErF1K5lU/J7it9zSOEdEI16on2EiXHh7HQojY2Fy2XT3Q730F7EKXP9eX4G6MY4tsbgCB332ExY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEl0yGYTfBFFxJg20uUFnzpzAqTKMIGnXx4Mh5b4ewZBLP0bYOB
+	a9eRTanvxPEqXXmAVrZqYZDwEwxUNB/Jk9dcs6QIbdgNRJX0VSoAJ0P3DaT5j7Fcog==
+X-Gm-Gg: AZFdTZeMnNyoYCEJItBJb9Qb5hAe8ofLv0+sP4OLU9I6ksxBUsNCesh228QIukHFncg
+	JUI1ayGATVzIALNrukMsitnJAzNcu+leE694FtOa6zTbhmR6w2tIfCoVvXxH5IdLkTAZZCBSUG6
+	q+5lqM2D05NaaP+9ilbFMWU54bjLHPqsh1Gfj9lycWZz3mK5XAVcnIMD+J19VVTTMrgkOIguZcC
+	l29vZRlaUNcQEqiDeNGjlQuCTzmy9Yf5eV/hiqT/bisk5UDSyLgY1XMnm6Uh1+cyPYMBXWxe3bc
+	IaPbwaRr3uL/gMPTcIrAZVmo8YJTHydxV/ruu5reaJRfLuk4cFRc/xwszRXYh0pBKiAxbs+t8xX
+	JoHBw9Il+raBL12uOjSqMD7HDx2rZkHXvXOgbRjxBDJw+ypfUytKOLL/srmlMKwYsq0NfcmTBfb
+	Ez8fTGwQcwnUWCtw75SxuZPpAiLYCe+FF3JWjX1KpLaZBIWQHLVS89izEvisft7ysL9uzCpBIST
+	4cR1Jl+g7XOoBh3BFvCBFRsqbuVQwkOV8ypd2Bhh/V2OzGnv8TMhgsRcMlPuEhJpsY4Gle93DB/
+	MlaLOTnzXph9Ih/gzl0OAl1m4PFpW0csRPQGYQ==
+X-Received: by 2002:a5d:59c5:0:b0:4b4:510c:519e with SMTP id ffacd0b85a97d-4ea5d18a771mr529112f8f.27.1797363647785;
+        Tue, 15 Dec 2026 11:40:47 -0800 (PST)
+Received: from localhost ([2a02:908:1578:7a40:3fc3:ae4:1500:f645])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm449352f8f.43.2026.12.15.11.40.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 11:40:47 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,38 +87,47 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 20:40:45 +0100
+Message-Id: <DNLK8K325Z2Y.2H94BB2EA7IWM@9elements.com>
+To: "Andrew Lunn" <andrew@lunn.ch>, "Conor Dooley" <conor@kernel.org>
+Cc: "Jean-Marie Verdun" <verdun@hpe.com>, "Nick Hawkins"
+ <nick.hawkins@hpe.com>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Andrew Lunn"
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Heiner Kallweit" <hkallweit1@gmail.com>,
+ "Marcello Sylvester Bauer" <marcello.bauer@9elements.com>, "Russell King"
+ <linux@armlinux.org.uk>, "Tan Siewert" <tan.siewert@9elements.com>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+X-Mailer: aerc 0.22.0
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-3-8197af91cffb@9elements.com>
+ <20261215-hardened-wilt-936ef44e4a49@spud>
+ <f8685bf0-0e88-443e-968d-7097119e8139@lunn.ch>
+In-Reply-To: <f8685bf0-0e88-443e-968d-7097119e8139@lunn.ch>
 
-> If /x.ko or /netdev-x.ko exists, would modprobe load it as a file
-> instead of resolving the name as a module or alias?
+On Tue Dec 15, 2026 at 8:28 PM CET, Andrew Lunn wrote:
+>> > +  use-ncsi:
+>>=20
+>> Missing a vendor prefix.
+>
+> The concept is generic. faraday,ftgmac100 also has it, due to aspeed's
+> BMC chipsets using the faraday MAC.
+>
+> It should probably be made generic within the DT bindings, added to
+> ethernet-controller.yaml.
 
-No. I checked insmod() in tools/modprobe.c of kmod 34.2 and
-module_new_from_any() in upstream commit 10e8668512e3. Both treat an
-argument as a file only when it starts with '/' or './'; otherwise they
-use kmod_module_new_from_lookup() for name/alias lookup, and file
-existence alone does not change that.
+About that, should I move it up to the ethernet-controller.yaml as a part
+of this series? My initial thought after the bot mentioned it was to do
+that as a separate one (which then also adjust ftgmac100 bindings).
 
-I also tested both implementations in an isolated root with cwd set to
-'/' and real files present, using "modprobe -n -v -C /dev/null --" as a
-dry run (no modules were loaded). "x.ko" and "netdev-x.ko" reported not
-found via name lookup, while "./x.ko" and "/x.ko" printed insmod with
-the path. Compressed formats took the same branch.
-
-> Should dev_load() also reject names that end in a kmod module extension?
-> Or should it stop passing the bare, unprefixed name to modprobe?
-
-No. "x.ko" is a valid interface name, so there is no reason to reject
-names by extension, and for a respin the plan is to keep the existing
-fallback as is. dev_valid_name() already rejects '/'.
-
-> After this change, a privileged caller with a missing interface also
-> gets no module request when dev_valid_name() fails. Could the kernel-doc
-> mention this condition and the reason for it?
-
-Yes, that makes sense. For a respin, the plan is to update the
-kernel-doc to note the dev_valid_name() condition and why paths are not
-passed; I have already made that edit locally.
-
-pw-bot: cr
+Best,
+Michal
