@@ -1,86 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339410;
-	b=KuivD29FUafdTJM/q8LdT/E71w/hhtUSoaU1IRenfsxUC+eQVmALiP6sW8hZansq2J6a
-	 7vYBqh7zHRZOLJTBklHx+pC5FX1Q68mEH0XDORxRWV5kQ2FZ7KWzl2NrQAvowEoVq08fw
-	 eLvUNsSzsq7UD293mQlQJsnKWMhABNnmwxhJI2YGsHY4D9b3Tp70K85VZV2WhFhZl3qze
-	 peUGxLMqJ+CVuacIQr9oOUZq0S03+K0jBEV6RHHiMcpDozIY9rwAStNRPcDCWmCEk8SMJ
-	 Cz59rdqIcgVk2YSMLfUFUK94EqD+pc9RBuGpWAh27BNsF6PPIyA5X+4A2wH0xcv86Wg==
+	t=1797339665;
+	b=rJxuJVukqjIfjt3t/eqZfZbcRoC1sAY0zmfR2S3UDRjj6pY/NKKw+tspxo7OeaAtasGY
+	 y9j7vuB/ErTBcXO2KNMo2gLetVw/dQ06geyYp4zamjEP9dQdhW3IPjFrRnhfuvl/iYTzF
+	 d+FZ8ynLbG+sT/R5pmonNCld9rd6OnFiGPs2jX5wo1PuCHFwzjQ+MJudvvTXQFKDYbb07
+	 wQtWr22YnPn/qm+vSiSP94Lm+zUqFmhgEenIl/q7gdgzREwehpmrvTAAJaoz+OpTI5b8d
+	 ESvlGLD61AGrAppyjPezMD2JdNWvb/sMc7/8jptvHbRRk9geA2Ue/CIuopAEdoTX4gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339410;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 DKIM-Signature;
-	bh=3KtnAksHydmmPQXxdNXNAyt4vUlC0uWBc2zemHDxYDs=;
-	b=1v1kjW7uL6494bahafzxeENB96YtDXjuMo3p9lvjo/HvC6m6I95+TU/h57BAc0laR3Ob
-	 yaKSlaVuLDplH7e6QlgHTqQ4Kx57QYrozNlKyBrPbVP6UQkVG0aB0OmBwEs9TlfOOcDF/
-	 HEY46Q+9D4bBjO3LTmrmyQYLmDv/udo/U+jDQyJDVjHJZ4JTGy2j2FwkaL3nPkVXuPcBI
-	 gRuBhCHsr//Xkn54fCwcK2gIAptz8jIgq0QveKasfeeTZYtDYPlRRJ56SXYNJr492K/VJ
-	 JBY+FPFl8vsimX2lSD5qzp8SwfdPcJvVFwBIU5S4rmfr6Kij/jbUunD790VMo6DFu8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339665;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=oGOAAIcxBPVEyzn3VMzo7BzNzgs6h+l7BsR+Zh11FU8=;
+	b=iJ/vDLkyuCjOfEqBnMdP9I+PkTxCCTD2k0ZRWakx6N8d/5JcuPNDVmd/fEvnuMtfT6Yy
+	 l6om72GUYNauhy83+12Gbt2OCQt7CENptNZdrxnZzALXI/JAKOY6z54DOBEeTM1910a0a
+	 xOL+82LpfjItmP1TL4q9tJZbF9n/bA+ARUXgmn20xYmKAH6whjj9L975OYLbCIHWnibY1
+	 s7quowsnjg621aOtcnWKPbsGfBdPzJpOAlfbq7CvvP7eGCV9ofE7QWhGfKnzcoM6yOfDz
+	 TVSHkg/CTj4RH3y01t5R+54QTZ37R4N++Pr1cd6alonB01OKrxSRbX2fjEdnwB6ccqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=poczta.fm;
-	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=KYiwjkQd;
-	arc=none smtp.remote-ip=217.74.67.49
-Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=OCQYtkJs;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58907606A339
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58907606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C22F606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 13:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C22F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=KYiwjkQd
-Received: from localhost (unknown [80.68.231.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 15 Dec 2026 13:56:45 +0100 (CET)
-From: Slawomir Stepien <sst@poczta.fm>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Dudu Lu <phx0fer@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Matt Fleming <mfleming@cloudflare.com>,
-	Octavian Purdila <tavip@google.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Slawomir Stepien <sst@poczta.fm>
-Subject: [PATCH net v10 6/6] selftests/bpf: Grow test_run and generic XDP frags after a test run
-Date: Tue, 15 Dec 2026 13:56:16 +0100
-Message-ID: <20261215125616.908046-7-sst@poczta.fm>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
-References: <20261215125616.908046-1-sst@poczta.fm>
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=OCQYtkJs
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso4661695e9.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 05:01:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797339662; x=1797944462; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oGOAAIcxBPVEyzn3VMzo7BzNzgs6h+l7BsR+Zh11FU8=;
+        b=OCQYtkJsKBXWZT2NcXTE+Mm41TYNVL6iOb146sbLCdiwOC9uysB4zgP1zkttFEdXJH
+         P8sttrmEECimLf3PeP1kifnFX2uz+B5fo+lQaxZF9AlD02PvZ+vzAmErWnBAZLVon2CP
+         XtJoNyEcIUrRqAfu3dZ3pO7YC44m95HpcGYGWJhAE0K1HKIzClfxJ0gGFjkZyCsYib8t
+         nYv20Fqhkf8f37iZcbVkFBIF+rcN9IS8niI1zQluhyu6mgEtD08eK53Q6ubNeUmHPJmb
+         ZEkJ/pix2jx+CkFIKCzvIjf/LAfW6rzKiBzQkP2NKK4Awfdskm3FX29phuWBEZBsOPHK
+         vcCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797339662; x=1797944462;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oGOAAIcxBPVEyzn3VMzo7BzNzgs6h+l7BsR+Zh11FU8=;
+        b=YhTnNf9+ioo2H7JshPXgBP7bgKlbxk3LLpA1FhTAOSeCf36uDbSsgswXaOLGoMho2g
+         1lGJZDkCv9pm1OTuqhaEh2/KiL9aRN+GP7qEbb+anDGcmnLME22v/iaB3ZPqK7oMaWqX
+         2YMRHDvzTcxw5Vrei8+d2HZNbcCZN9kHXyYrsnuOR1CRiavha1uGrS8LhL2U5gucJji7
+         7w+rghdanmjyZ/fVmECdYsZom+VDruLGfgCYSKb4Iam0UR3Pv+pxmCtyUGl2VlUX0J2L
+         hlM02emAGXOcE3k3/2xtRr3A2wKdYhHqjrt8qE/um41y9bk6cwRa3GdeaNmvMrUQI5Kc
+         dT4Q==
+X-Forwarded-Encrypted: i=1; AL+hErEht7wdA2u97bolZPonJtxjLOJBBJyvLOZQefVb0a8113rKRPetez5/yUyrBDJxTia48z0kSCk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFORUVkiwii6VUPbTTSompIorjXPaA7HIbquw9MQ62u04k3pj5w
+	tALKVi9hZCKsw6USiY+p263T1DKfeSqFfZUMFRuk0rCIxkuZVqSwibpQsM4pFW/HaA==
+X-Gm-Gg: AZFdTZd2axeDc2L1ymHxVbkD/crlh4awXaPT1BV/xhFQnzKSLoti7whWeQ4+vlIawy7
+	9w3trmucvsYrITGWzSA9RKS0xvmwsPTrCI0+s9YpxY5r+bRXOiRg2nzmWlqc7kuTYkisPWJvAh8
+	dEnmu3cvu7PwmxM+Y1xVRxavt3wtxQwC69rUifp1Ek/poK3ep9sve9kWrj/thZG6uXxcMxG5OBT
+	tM6bEiVhlhhb3Az4egWtMiGTOSpAyV8T5QhEnhmi7XIeA4wVNZfyE+HRrIIcoGT/XlAdI9XUXwI
+	B+H6955fRuqt4mHR73O8OV9EqCcQFcYMbcoohx5wjciVUaH5/tdRfLg9vFHuaI5pgCt+E8BU/No
+	HgnDiER0vgXXO4cH9JfnmNmuKKvVKLWPKKVJ8PB2t3XasP/4NMymOuWhPcP8GB6JllFtV2zm5zR
+	1uXDYrIYZ3i8PTKsmCCudPFS8+JNGJ/pX8nSLnDkCT8DdniWWq7XyM0ZZgTntKuH8A9lOFvNQnO
+	4PVyvWGgET55nl0rFbk4ZCONfnkhkpA1lTGGl0z6DeUEx1A+79VXyHg5cVa2+BxQG6mxjpPO21m
+	jfzXzwXuEdzidsAQbZRiXGzksHkya5Zbjlo=
+X-Received: by 2002:a05:600c:638d:b0:4bd:7f96:5f0d with SMTP id 5b1f17b1804b1-4bd8c1bfa5emr36986915e9.24.1797339662243;
+        Tue, 15 Dec 2026 05:01:02 -0800 (PST)
+Received: from localhost ([188.111.3.154])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm51276425e9.1.2026.12.15.05.01.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 05:01:01 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,228 +87,102 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1797339407; bh=3KtnAksHydmmPQXxdNXNAyt4vUlC0uWBc2zemHDxYDs=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=KYiwjkQdbjWN3Kfh4e7xBn15wZmfxsp+w6Pa8lctg9ZhuR+se9M0WcqA+RFQyq5wR
-	 tCVDOy6wOQhtyXUxqfX47S7uHAYvvWeb83H/G/iOGKlgUzrgO5W/GWHmv/sk1nVgIG
-	 GLVOQoBMdin7ZHWRRhS+B8EKjrm+gsAAA8ucj4Jk=
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 14:00:59 +0100
+Message-Id: <DNLBQGVS6LZT.2LRN8A8RRKJE7@9elements.com>
+Subject: Re: [PATCH net-next v2 2/5] reset: simple: add HPE GXP support
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261210-umac-v2-2-a046cb62323c@9elements.com>
+ <179729471845.3136.9703786091899524899@kernel.org>
+In-Reply-To: <179729471845.3136.9703786091899524899@kernel.org>
 
-Add two xdp_adjust_tail subtests for frag_size of the rxq info a
-program runs with:
+On Tue Dec 15, 2026 at 1:31 AM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> - [Low] The patch adds `ARCH_HPE_GXP` to the `default` line of
+>   `RESET_SIMPLE` in drivers/reset/Kconfig (line 300).
+>
+> --
+>
+> reset: simple: add HPE GXP support
+>
+> This commit reuses the reset-simple driver for the HPE GXP reset
+> controller, which the GXP SoCs use to reset the UMAC controller. It adds
+> the hpe,gxp-reset compatible to reset_simple_dt_ids[] and adds
+> ARCH_HPE_GXP to the RESET_SIMPLE default line.
+>
+>> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+>> index eda9c698a95f3..fb20f52451fec 100644
+>> --- a/drivers/reset/Kconfig
+>> +++ b/drivers/reset/Kconfig
+>> @@ -297,7 +297,7 @@ config RESET_SCMI
+>> =20
+>>  config RESET_SIMPLE
+>>  	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
+>> -	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || =
+ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI ||=
+ ARC
+>> +	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_HPE_GXP || =
+ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) =
+|| ARCH_SUNXI || ARC
+>
+> [Severity: Low]
+> If ARCH_HPE_GXP is the only platform in the config, does this new default
+> have any effect with only this patch applied?
+>
+> RESET_SIMPLE is inside the "if RESET_CONTROLLER" block, and
+> RESET_CONTROLLER only defaults on when the architecture selects
+> ARCH_HAS_RESET_CONTROLLER:
+>
+> drivers/reset/Kconfig:
+>     menuconfig RESET_CONTROLLER
+>     	bool "Reset Controller Support"
+>     	default y if ARCH_HAS_RESET_CONTROLLER
+>     ...
+>     if RESET_CONTROLLER
+>
+> ARCH_HPE_GXP does not select ARCH_HAS_RESET_CONTROLLER or
+> RESET_CONTROLLER:
+>
+> arch/arm/Kconfig.platforms:
+>     config ARCH_HPE_GXP
+>     	bool "HPE GXP SoC"
+>     	depends on ARCH_MULTI_V7
+>     	select ARM_VIC
+>     	select GENERIC_IRQ_CHIP
+>     	select CLKSRC_MMIO
+>
+> So on a GXP-only config, the RESET_SIMPLE default is never evaluated, and
+> reset-simple is not built.
+>
+> The later patch in this series, "net: ethernet: add HPE GXP UMAC driver",
+> appears to fix this. It adds GXP_UMAC with "select RESET_CONTROLLER".
+> Once UMAC is enabled, the "if RESET_CONTROLLER" block becomes visible and
+> this default turns on. The case that is still not covered is a GXP config
+> without UMAC, and nothing in that config uses the reset controller.
+> ARCH_ASPEED on the same default line already works the same way.
 
-- xdp_adjust_frags_tail_grow_ingress_ifindex grows the last frag of a
-  9000 byte test_run packet with ingress_ifindex set to a veth device.
-  test_run allocates PAGE_SIZE frags, so the grow must succeed.
+The above paragraph already answers the concern.
 
-- xdp_adjust_frags_tail_grow_lo_after_test_run does a test run, then
-  sends a UDP packet a bit larger than a page over lo with a generic XDP
-  frags program attached, or is skipped with 64K pages. Generic XDP
-  copies the packet into a page_pool head page and a frag, which can be
-  a part of a page, so growing the frag must fail with -EOPNOTSUPP. The
-  program asks for more than any tailroom, so nothing is written even
-  when the grow is allowed.
-
-Signed-off-by: Slawomir Stepien <sst@poczta.fm>
----
- .../bpf/prog_tests/xdp_adjust_tail.c          | 137 ++++++++++++++++++
- .../test_xdp_adjust_frags_tail_grow_lo.c      |  25 ++++
- 2 files changed, 162 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-index 43264347e7d7..c7c803fd9241 100644
---- a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-+++ b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-@@ -1,6 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <test_progs.h>
- #include <network_helpers.h>
-+#include <linux/if_link.h>
-+#include <net/if.h>
-+#include "test_xdp_adjust_frags_tail_grow_lo.skel.h"
-+#include "test_xdp_adjust_tail_grow.skel.h"
- 
- static void test_xdp_adjust_tail_shrink(void)
- {
-@@ -355,6 +359,135 @@ static void test_xdp_adjust_frags_tail_grow_64k(void)
- 	bpf_object__close(obj);
- }
- 
-+/*
-+ * test_run allocates PAGE_SIZE frags, so a program may grow the last one up
-+ * to the end of its page, also when ingress_ifindex picks the rxq info of
-+ * another device.
-+ */
-+static void test_xdp_adjust_frags_tail_grow_ingress_ifindex(void)
-+{
-+	struct xdp_md ctx = { .data_end = 9000 };
-+	struct test_xdp_adjust_tail_grow *skel;
-+	struct netns_obj *ns = NULL;
-+	int err, ifindex, prog_fd;
-+	__u8 *buf = NULL;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.ctx_in = &ctx,
-+		.ctx_size_in = sizeof(ctx),
-+	);
-+
-+	if (getpagesize() != 4096) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = test_xdp_adjust_tail_grow__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-+		return;
-+
-+	ns = netns_new("xdp_adjust_tail_ns", true);
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
-+		goto out;
-+
-+	SYS(out, "ip link add veth_xat0 type veth peer name veth_xat1");
-+	ifindex = if_nametoindex("veth_xat0");
-+	if (!ASSERT_GT(ifindex, 0, "veth ifindex"))
-+		goto out;
-+	ctx.ingress_ifindex = ifindex;
-+
-+	buf = malloc(16384);
-+	if (!ASSERT_OK_PTR(buf, "alloc buf 16Kb"))
-+		goto out;
-+	memset(buf, 1, 16384);
-+
-+	/* Test case add 10 bytes to last frag */
-+	topts.data_in = buf;
-+	topts.data_out = buf;
-+	topts.data_size_in = 9000;
-+	topts.data_size_out = 16384;
-+	prog_fd = bpf_program__fd(skel->progs._xdp_adjust_tail_grow);
-+	err = bpf_prog_test_run_opts(prog_fd, &topts);
-+
-+	ASSERT_OK(err, "9Kb+10b");
-+	ASSERT_EQ(topts.retval, XDP_TX, "9Kb+10b retval");
-+	ASSERT_EQ(topts.data_size_out, 9000 + 10, "9Kb+10b size");
-+out:
-+	free(buf);
-+	netns_free(ns);
-+	test_xdp_adjust_tail_grow__destroy(skel);
-+}
-+
-+/*
-+ * The frags generic XDP gets from skb_pp_cow_data() can be parts of a
-+ * page_pool page, so its rxq info must not allow growing them. test_run
-+ * must not change that for lo.
-+ */
-+static void test_xdp_adjust_frags_tail_grow_lo_after_test_run(void)
-+{
-+	struct sockaddr_in addr = {
-+		.sin_family = AF_INET,
-+		.sin_addr.s_addr = htonl(INADDR_LOOPBACK),
-+		.sin_port = htons(9),
-+	};
-+	struct test_xdp_adjust_frags_tail_grow_lo *skel;
-+	struct netns_obj *ns = NULL;
-+	static char payload[60000];
-+	int fd = -1, lo, i, len, prog_fd;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.data_in = &pkt_v4,
-+		.data_size_in = sizeof(pkt_v4),
-+		.repeat = 1,
-+	);
-+
-+	/* larger than the head generic XDP copies the packet into */
-+	len = getpagesize() + 500;
-+	if (len > (int)sizeof(payload)) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = test_xdp_adjust_frags_tail_grow_lo__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-+		return;
-+
-+	ns = netns_new("xdp_adjust_tail_ns", true);
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
-+		goto out;
-+
-+	SYS(out, "ip link set dev lo up");
-+	lo = if_nametoindex("lo");
-+	if (!ASSERT_GT(lo, 0, "lo ifindex"))
-+		goto out;
-+
-+	/* a test run in this netns, before generic XDP sees a packet on lo */
-+	prog_fd = bpf_program__fd(skel->progs.xdp_grow_frags);
-+	ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "test_run");
-+
-+	if (!ASSERT_OK(bpf_xdp_attach(lo, prog_fd, XDP_FLAGS_SKB_MODE, NULL),
-+		       "attach generic XDP"))
-+		goto out;
-+
-+	/*
-+	 * a linear skb with little headroom: generic XDP copies it into a
-+	 * page_pool head page and a frag
-+	 */
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	if (ASSERT_GE(fd, 0, "socket"))
-+		ASSERT_EQ(sendto(fd, payload, len, 0, (struct sockaddr *)&addr,
-+				 sizeof(addr)), len, "sendto");
-+	for (i = 0; i < 100 && skel->data->grow_ret == 1; i++)
-+		usleep(10000);
-+	bpf_xdp_detach(lo, XDP_FLAGS_SKB_MODE, NULL);
-+
-+	if (ASSERT_TRUE(skel->data->grow_ret != 1, "xdp prog saw frags"))
-+		ASSERT_EQ(skel->data->grow_ret, -EOPNOTSUPP, "grow frag on lo");
-+out:
-+	if (fd >= 0)
-+		close(fd);
-+	netns_free(ns);
-+	test_xdp_adjust_frags_tail_grow_lo__destroy(skel);
-+}
-+
- void test_xdp_adjust_tail(void)
- {
- 	int page_size = getpagesize();
-@@ -373,4 +506,8 @@ void test_xdp_adjust_tail(void)
- 		else
- 			test_xdp_adjust_frags_tail_grow_4k();
- 	}
-+	if (test__start_subtest("xdp_adjust_frags_tail_grow_ingress_ifindex"))
-+		test_xdp_adjust_frags_tail_grow_ingress_ifindex();
-+	if (test__start_subtest("xdp_adjust_frags_tail_grow_lo_after_test_run"))
-+		test_xdp_adjust_frags_tail_grow_lo_after_test_run();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c b/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
-new file mode 100644
-index 000000000000..207346b14ad8
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
-@@ -0,0 +1,25 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bpf.h>
-+#include <bpf/bpf_helpers.h>
-+
-+/* 1 until the program saw a packet with frags */
-+int grow_ret = 1;
-+
-+SEC("xdp.frags")
-+int xdp_grow_frags(struct xdp_md *xdp)
-+{
-+	void *data_end = (void *)(long)xdp->data_end;
-+	void *data = (void *)(long)xdp->data;
-+
-+	if (grow_ret != 1 || bpf_xdp_get_buff_len(xdp) <= data_end - data)
-+		return XDP_PASS;
-+
-+	/*
-+	 * More than the tailroom of any frag, so nothing is written: the
-+	 * result only tells if frag_size of the rxq allows a grow at all.
-+	 */
-+	grow_ret = bpf_xdp_adjust_tail(xdp, 0x10000);
-+	return XDP_PASS;
-+}
-+
-+char _license[] SEC("license") = "GPL";
--- 
-2.56.1
-
+>
+> Would it make sense to have ARCH_HPE_GXP select ARCH_HAS_RESET_CONTROLLER=
+,
+> so this default works with this patch alone?
+>
+> [ ... ]
