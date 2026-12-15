@@ -1,63 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354749;
-	b=IICeUP81jnzcSAMQ6fcKpUJPVbggFrVR4n8WXzNw1m357oU4ErAgmO3EtG3qlXTrM4Oq
-	 GkgCuNsApjdzH/T/D2pQxRn0bFdVOQ4bq85uxewf49MkrSUfyTqvE8tG8iiMccQvvhUSg
-	 voKiCxqRQAPKR/DNrQqc3QBCd5WHO0X2EkFnKS+7mMmc45ET8oJhWAE9kdOPpe/D4e9h9
-	 kLbLl2eN677RudbuTO1+Te5TWAdfKPP7Uxw/iOnJBeiVhjpJHXX2NFI9VsvXOUsPi6a+N
-	 QFwVdSnYjaK3cXZygzKsqzQQDKvBwrVtk3sBd7pAmuN70AZp1QdnqiSA08aeFwGxp9Q==
+	t=1797354804;
+	b=SJPSCUIsIrxeUO4Ps4bLatYZ81Y7/perU9yqBAFmREo5+VmiTyvzwNdvWp8yv0RxpSbP
+	 pp0vNn7V+Y5w/GsHS3EdLGNqm35M9ufA7QFsCv1CgZEOF2bfXvtQTwG4iV3AKEYNNyMIN
+	 r7jJJ5t4fpXi04ovQ8KZQjnnbd/6s/SJ9nDrOcGr7Ezwa+p0s8hh0JGv6DD0o9mj3uPfs
+	 2/UTNol8J+M4G81QjluYS48l7dd2P7YpzQph72zKZDbCsEgWhd2R2MA+RcOmRxZsuoUkJ
+	 cklki5DhVte6ObrbugW7GsyNQPrmSGpCio4ncajtYQcFN7ep3e4B1GR8oQjnAicOsQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354749;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=d55aFYQpG/Iml7QjN8J+XVyJftsOZRSsk5MW67nhgLS4pb/iUEV1Hm+Uw5BHJkFiRPKv
-	 h70L6nKHr11soJptK0icAI1EVEM5TihljXujQ2TJDiAiAi4pZTPIU2ciFiO8mgkjrRBev
-	 LKt5effqHHCsGN6mnciEsXNsR5sNT/72cj4nYoggnv3yBAUVjzk7iqrxxUHW38vSt5+3z
-	 L2FarjjGNB3W7JhwTa0d7beN+x4BF3sG0Rq/Mxy6qRaIj4nOVJDdfunf3K5R0lc7vyWhG
-	 XR+4AM5QtcIH/rVzkrbE7rpedWjCup2Vau3G1jO6b9NCD0ph1FhQBv2pnKv8HdB4W9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354804;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=s3nD5ycDXYvg2sN1qJvWNu4WQ3r5sjQUL7Zl2ZJJVUQ=;
+	b=xPmPe33x2klPH8v4USh5va43nZwmvm9ATeegrij2tFhcTiGdAk2iG8Dg0puS/gaUPRTv
+	 cfNQ9AbW9r2oc/cE4Jq2gcR9bC/9uGIsjGnbwtD/UwokAzdYzrdu70e3b1ySocVLzHO8w
+	 VmV+AM6O4pZDb4d4YjvEjLXqpndCBYn4+grB1VBh+n/rIQ+l4zK9CEgKht3FOM5K7uEJi
+	 XshuWevuL6dMzRN9fUrLKajyLZIULxHfXX97QmyQuu65I/ZPFa4mBXnXSfbbMSUei5aLA
+	 7qKMz1EgV0fhArph8xk9oBDI5WRdVuBlZB/AQ73jahUkpGN0DDMPYElvUMRDcPlzKZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcJIcK1G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=meih9IPZ;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371BC606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:12:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD6A606A31F;
+	Tue, 15 Dec 2026 17:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD6A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcJIcK1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B461F00936;
-	Tue, 15 Dec 2026 17:12:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797354748;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VcJIcK1GDXaRcqFkfL6t1t6s3Ik84LHm2GiNIoyiSuIP1invFqeA1f6ZKjSfsvyZs
-	 FEZ6pLtStZKb1iSaxkFmXcEuTu0/KeS8+2TiIwuluxdDQ7sZSilhJ/21eEj5QWfYSe
-	 ENsbn5+JEQf0tSL8dZ1LuDgfejpScLU05biOmBDIja1AdEWc3mnVTAQLUewHTNNQfK
-	 S1CfoxN6rHKOHCJrbrkdd76DzGjMmsTw7gkZ02ek0jMRhi5sKqZ4SF9ze1RJ+WLwpn
-	 EOvTRsPY4ldj8zpOZ3Hwpnd8bmX3do4jBTWhXIQBIzQBsn4xEsay4T26sRP++lSb9e
-	 vcboFAv5Zcn/w==
-From: netdev-bot+sinfo@kernel.org
-To: Sasha Levin <sashal@kernel.org>
-Cc: Jon Maloy <jmaloy@redhat.com>,
- Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Ying Xue <ying.xue@windriver.com>, netdev@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net
-Subject: Re: [PATCH net] tipc: free nested messages that tipc_data_input()
- does not take
-Date: Tue, 15 Dec 2026 17:12:27 +0000
-Message-ID: <179735474745.3294.11951880397350958677@kernel.org>
-In-Reply-To: <20261215170802.852106-2-sashal@kernel.org>
-References: <20261215170802.852106-2-sashal@kernel.org>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=meih9IPZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1D539C08CBF;
+	Tue, 15 Dec 2026 17:13:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4BF0C60498;
+	Tue, 15 Dec 2026 17:13:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 62866103C1C06;
+	Tue, 15 Dec 2026 18:13:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797354796; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=s3nD5ycDXYvg2sN1qJvWNu4WQ3r5sjQUL7Zl2ZJJVUQ=;
+	b=meih9IPZzagPqyHtM+AdgSCCm5sB3EXrQzwMqlyzPqnti6JYQ56ZYtzIKN9N7TXzIcp3pP
+	/nyTEdnPsyUDT8PAtxjIdowgst9htD0cBfciaUwI0CwxJRE0RE3OZUIPcpGozB1zFLdjbo
+	iVHxEaJAohByupn43i+R9lpHBLSIqHn8jjYb4SEh0s76TBnPzHth7LwaCqLVr6vyr9oImY
+	3mvsKFIyMr5DimrZjlYhJFSTtG2RUO3BDd0mCe/aV7wTLrjRYlG+aRFmPUXoyLXoP1Eptc
+	U7Ehyq2vsNa/b3B8tuTfte4OGTRkAaekvjv9lkWzxRNC+bDt58MeyCghZ/+/9g==
+Message-ID: <69183c0a-f326-4f94-ac74-5a91af0f4985@bootlin.com>
+Date: Tue, 15 Dec 2026 18:13:02 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,22 +62,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
+To: Michal Gorlas <michal.gorlas@9elements.com>,
+ Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>,
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+ Russell King <linux@armlinux.org.uk>
+Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ Georg Hackel <georg.hackel@9elements.com>
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-4-8197af91cffb@9elements.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261215-umac-v3-4-8197af91cffb@9elements.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi!
+Hi,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On 12/15/26 14:56, Michal Gorlas wrote:
+> Add the Ethernet MAC driver for the HPE GXP BMC SoC used in ProLiant
+> Gen10/Gen11 servers. The GXP includes two UMAC instances: one for
+> dedicated BMC management connected to an external PHY, and one for
+> NC-SI communication. The UMAC driver supports:
+> 
+> - SGMII via internal SGMII PHY modelled as phylink PCS
+> - NC-SI support for sideband management through host NIC
+> - NAPI with page_pool based RX ring
+> - Multicast hash filtering and promiscuous mode
+> - Standard ethtool operations
+> 
+> Co-developed-by: Jean-Marie Verdun <verdun@hpe.com>
+> Signed-off-by: Jean-Marie Verdun <verdun@hpe.com>
+> Co-developed-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+> Signed-off-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+> Signed-off-by: Georg Hackel <georg.hackel@9elements.com>
+> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+I mostly focused on the phylink part that looks good besides a
+small nit:
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+> ---
+>  drivers/net/ethernet/Kconfig        |    1 +
+>  drivers/net/ethernet/Makefile       |    1 +
+>  drivers/net/ethernet/hpe/Kconfig    |   37 +
+>  drivers/net/ethernet/hpe/Makefile   |    6 +
+>  drivers/net/ethernet/hpe/gxp_umac.c | 1407 +++++++++++++++++++++++++++++++++++
+>  drivers/net/ethernet/hpe/gxp_umac.h |  117 +++
+>  6 files changed, 1569 insertions(+)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+[...]
+
+> +static int umac_open(struct net_device *ndev)
+> +{
+> +	struct umac_priv *umac = netdev_priv(ndev);
+> +	int err;
+> +
+> +	err = request_irq(ndev->irq, umac_interrupt, 0, ndev->name, ndev);
+> +	if (err) {
+> +		netdev_err(ndev, "failed to register irq\n");
+> +		return err;
+> +	}
+> +
+> +	err = umac_create_page_pool(umac);
+> +	if (err) {
+> +		free_irq(ndev->irq, ndev);
+> +		return err;
+> +	}
+> +
+> +	err = umac_alloc_rx_pages(umac);
+> +	if (err) {
+> +		umac_destroy_page_pool(umac);
+> +		free_irq(ndev->irq, ndev);
+> +		return err;
+> +	}
+> +
+> +	umac_init_ring_descriptors(ndev);
+> +	err = umac_init_hw(ndev);
+> +	if (!err && umac->link)
+> +		err = umac_set_link(umac);
+> +	if (err) {
+> +		free_irq(ndev->irq, ndev);
+> +		umac_drop_tx(umac);
+> +		umac_destroy_page_pool(umac);
+> +		return err;
+> +	}
+> +
+> +	napi_enable(&umac->napi);
+> +	umac_irq_enable(umac);
+> +	napi_schedule(&umac->napi);
+> +
+> +	netif_start_queue(ndev);
+> +
+> +	if (!umac->use_ncsi) {
+> +		err = phylink_of_phy_connect(umac->phylink,
+> +					     umac->pdev->dev.of_node, 0);
+> +		if (err)
+> +			goto cleanup;
+> +		phylink_start(umac->phylink);
+> +		return 0;
+> +	}
+> +
+> +	netif_carrier_on(ndev);
+
+If you use phylink, let phylink handle the carrier state, you
+should only call that in the non-phylink state.
+
+> +
+> +	err = ncsi_start_dev(umac->ncsidev);
+> +	if (err) {
+> +		netdev_err(ndev, "failed to start ncsi\n");
+> +		goto cleanup;
+> +	}
+> +
+> +	return 0;
+> +
+> +cleanup:
+> +	netif_tx_disable(ndev);
+> +	netif_carrier_off(ndev);
+> +	umac_channel_disable(umac);
+> +	napi_disable(&umac->napi);
+> +	umac_irq_disable(umac);
+> +	free_irq(ndev->irq, ndev);
+> +
+> +	umac_drop_tx(umac);
+> +	umac_destroy_page_pool(umac);
+> +
+> +	return err;
+> +}
+Maxime
