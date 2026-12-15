@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361072;
-	b=b095QnZLhBjMkJxGnYb4QqPwaGlyG+BElG36d42oDRrBmtZyq7uLQyIFWL0Qzb3JgIAm
-	 ZNq6yQoGIPCtDQqxeY11aBGkvr90XvUJ73ZkMzrDDgF+NGXMfiJlwzYzIy/TmsYgAo/LK
-	 6egqSn6kWg2ENg0dS0aBKLcinBjcXbL1Kfu4tBxAeJ27oVT4pQoNLxlfMQnskFVYpV5U8
-	 QCW1rW2MXj15us2wroTqyNOQJ/9fIcAURlR57cura2eJEc5ce3j//nELfWnyaoreWpuQG
-	 4/pTPVE0nrKkZBAXrka3GRsCXyLjLF2ZOlZX/AsxjFRvnmT9dYC7LwDUoU64qnAA5ug==
+	t=1797361073;
+	b=B7yR1d0PWMeoDABq2ZeGbaRaj+yt1Tpswr2xg3Z3zp8H8oSyMW+vaU3rtMwWQB++IVq1
+	 Xdhc3Cq1wmxGqVQoaEPWmbWOOh+Zuyv0MnUtaHeWWF9lLOy5uttfF8vKY0Acstf6ODDwg
+	 fTx3vMf+gB9GorkNRzJ1IXLkc8ZF870eA0gfHPH+2F7RKSyCi+AZpKEoAGsurUcxG8KJL
+	 dFxR2a/U7+CYOPMcodh0ZWx/iFAHWJh0keuuBlEOEondiFrZUDxH3zPtNo9OE5+Ze0iRn
+	 UA4WG8Em2QZGXwpSDSC4qX8cpbl0sGwT+YfTPc0hvvr+SUAQf1YiZv3d8N62JltaaQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361073;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=U/q9J++6ISYB2SRvvd0nm3qsA7N4Us8r1l8oufkump0=;
-	b=ImidQgM+/TOHatJko2XiXIgBdMw+DNl1diiLFpoGldTQclvxjUf2a7vhMHUZPtdusAU6
-	 5BMlMda2g6lsosCy0b+cXLXTVmu6p2g5MsLsDH0UvolQ/Jme5aoCRyKDgGvMyDuhB+5Xp
-	 tbq04mzRisIpmBudrJq0KC2MOLKqcW8c2FbCtpcBHbGbJV/XtfsXmK0RXL2fKiswrlxTy
-	 QZBNsf3zO+MaBxJ2uiLARUuU8Qvx1C7eC5TipHdfu7tA+Awjanp91uG/HimnEto2m/84D
-	 LcjpjaK8VFcaT5TvuBtz2x1s14I9nNqIu+1iFpbOJHG37MrVsmnvdrPO/LRKBzspP7Q==
+	bh=8PXMsdwXeLqDuXd91UntVl8qxQS4zvSYbRZN0lbRR00=;
+	b=fu7kX/NJCeiqQg+BcOFzfnvXp4pvL5CAm8GWUnFc0DOFB3ke/CBOsui3t0ILIeGs22XK
+	 hyTxa/MAZNHfLtq7lpZJR1hVudrt551z5e9VjGSN3252NEjUby5NGST7jQxYZrUATUBk7
+	 WcKxQZjYDFJHS2BPjL76rFHUMKMbIwRzMRRjNwaHKoODfa8Hz8vJNwFUtmJw4562hZ4+E
+	 Cr3o7irF3fMo1V+1zUbV40aUWOIkD9cLnUqQVgLO61p2V+7KBTm8fnXi8uUOgSVRcmJMt
+	 jUceFu4wmd5CwtWHtsWX92QxEBuX55PLMTHpCpnpVbnHIKO4WWcmTyVQmPnq4U/0MVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Aq0oim2Q;
-	arc=none smtp.remote-ip=209.85.210.227
-Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Lt0NR2R6;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE87B606A32D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:57:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE87B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8AC606A337
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F8AC606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Aq0oim2Q
-Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so490453b3a.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:57:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Lt0NR2R6
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso705642a91.2
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:57:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797361071; x=1797965871;
+        d=1e100.net; s=20260707; t=1797361072; x=1797965872;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U/q9J++6ISYB2SRvvd0nm3qsA7N4Us8r1l8oufkump0=;
-        b=hVPta6ozbotsrVf31KfSnaH7nriYqDViSnc9eVo82M3Xz36YCh1KuSIavtogUHFuKI
-         DeFaXQbifr0RXENA9CVVrUYbmPfnoTo2Rl8KqKEb+Gzau+JZtKTptidCT62ePeDl8U86
-         /Ibeyz1h1nDsvoNe0QoNC7JRFpxXSMy/B8Il3s0nKL9MsrpfeXnEGUoLwKs15jn4P7c8
-         xWrfLhjfuRqFIyNVdVA9hdBs9eaAMgl62apeceX7T1zuLZPzUkJIWCIwb0MkwlmEQ4Uj
-         gmOmp75Drp5QzjBIa+KTuryWcGP602HiH/6HaJcmfirhN3tcG0Lm0QU9Rcl6DI2DdPR3
-         9rWw==
-X-Gm-Message-State: AB4q+uFjny9Q+AXd7inH069wRJVWF0O9NFuCWzSsnjgoQglyyrA5rMLQ
-	DSRXWtru4P90LahCltCk3oPUCBNEsHpeQsDJ3/4+tTfJegQrruAPqNPd8Agql90JuzWrJpmjVmG
-	3zFpYLk6TRGMpPK1F5gPJW8JOtt5Id3Be2Wqbv9hYbQ3xU207NVvA0cI567kitrDLwNG+xj0k8B
-	U7vsGvUOQY/hf6oojuYFY0pvLDZMOyA25jQKxYt2vjX1DhiMOrdUXI/2s9CqdJFwDeOr7zSKOYO
-	638ylW+1eX5gesx
-X-Gm-Gg: AZFdTZcr6nOiZQ0FIMo3jBXasr1T9WUdN1MN1ORrnS1t2EE1w/+5uqsGTVVveOtfwgG
-	yOQNHLRb41Rd2sqCbrxFA5OOYpOEK3iZujI8tiMjgN/2Ci2Sy/iHUGJtGOr1UKrlLyW1qPbwtpL
-	ufNSOvewHzN4+SgnOdXTrXQOu7xPcBeRwYtLqK/CTKG30Bk+15FB/KeCb7lWWZ+qH5XfJvshw0A
-	x6ktq7pbggMCQ8Jv2vlSkXw5+d7dYjf6qtImDkD/kNf1mYtx8zortxfARkTejG57o8icLF6NGNO
-	Mrp3IvlMxr65MBc2ePcoMnEiZ4c3dAo5xWoM5kHtR8OzPicKd/cl14T5v5CojxBRto8LMMnwI8B
-	8KOeTUPkjycW3hoxMMtSg/Qkg+Y/ha6DzsPt4u6OOwHtBMHAKUFIwbI/6hrERujEIig5hYyO7pB
-	/QcxiY+x3uCB/BoujPxuwyZbErqddHIM/zfHvIf2vjGqvZn/SdlA4=
-X-Received: by 2002:a17:90b:1350:b0:3b4:1a5f:8664 with SMTP id 98e67ed59e1d1-3b9461e34dcmr287890a91.65.1797361070430;
-        Tue, 15 Dec 2026 10:57:50 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b934bba028sm1109492a91.8.2026.12.15.10.57.49
+        bh=8PXMsdwXeLqDuXd91UntVl8qxQS4zvSYbRZN0lbRR00=;
+        b=bkW+/yN16VM9HjaMeLneNJPAMWP53ipaCH9gHjF7EFGlLSJaNGh/8bp+XSqRUZ+5LZ
+         BLxkgXDeCMNw2Lp97TunQ+vYIoK53oM8nFBwT+9h4nh5GqNftitmGeE4zUQl0a0UrVsE
+         zD/zDFglxmRbV2VCQV42wTKxV7j6kDozkqQ7mNthN8oY30exXXbeSyDa5HhCQ65Oy+Ph
+         u+Q3G1gTvanIks75e7wuDDc+RYWJTeA9+hB17vMtJr5Jj100Fk89teFouH9OcHTf7a+4
+         42XQV8G212JH5I6hr3fFRXTZBwdoSj+Ncb3r+rrCS/rqVZoB5vK57IEJNk5L39t4eOHR
+         hd9g==
+X-Gm-Message-State: AB4q+uGx7ZTUkcXCB2xSM3ITq+5PTPV77JVqY4z9GZdg6rQIlKY2OQbl
+	wz4+xsQA3HWu8YwpUGMnW7v4vxjnM51SWa36krJsQ53m4dGYJl8cwMIcfRN9PFiKasVZYcw/mOu
+	m/pJvXGOxDRLoX8x8NbrRezCvE2u8KfHkkZcoe6Wc40Z7nS2v8r4S+sCbiOoFsVrSeqZgYp2CvB
+	zYobAypoEx2JyKo6X5qOjzd3cNFx50LU8hhUyNml+F3Yaz5oYw6oRrjpyIGMBWYMswobg3DthBX
+	32/Ur+CMGHQ4/dI
+X-Gm-Gg: AZFdTZeKvLuJldG9pGCtsQsI7vnfdhkvTu8eFeNGgNh6vW37q7Fp/3o/0ZUL99DVsJg
+	jyGgutWQRRZsA/P0gCCm7g098liFkUn2rMFcQZtJuw4yGGzhl+uAmQzdHWo/+CAD6kXmJC/k17Q
+	lJUaDn++4iq5YhHQDU6PapQKVApCiFehpJrxG9uizN/nhq76dqClCbzmfQ3jQ+lXRJd9+EASPSd
+	+kz8llTQUPxNLFB6V6LizSKNBWv0drfVXwomSDGe3l5Q3OKhc9zbG3qUk/KhzkHiY/gB1kYiAYd
+	gYvkTvg/kDmctgTdYUh0p9YWJFHeNZtXGsMv6ftIJBCxVllFwiWFNNde/MAd7tLc6x4/mvdnNCK
+	xd/fmbJIQInFRAUVcOY0Fr+6Hd9xiliGJPtUmPuJWTEWqpjDH7wh6WNthOxSyBzS50yYE75moAV
+	g=
+X-Received: by 2002:a17:90b:5243:b0:3b9:31dd:333f with SMTP id 98e67ed59e1d1-3b9460463b1mr356039a91.28.1797361071899;
+        Tue, 15 Dec 2026 10:57:51 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f509a2e08csm1064835ad.17.2026.12.15.10.57.51
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 10:57:50 -0800 (PST)
+        Tue, 15 Dec 2026 10:57:51 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a3ad5fcb9so1141008eec.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:57:49 -0800 (PST)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso1434316eec.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:57:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797361068; x=1797965868; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797361070; x=1797965870; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U/q9J++6ISYB2SRvvd0nm3qsA7N4Us8r1l8oufkump0=;
-        b=Aq0oim2QZ97wuUi6Y3AJHDXjmlRBo0GRH3yRcBDZHI79ytrUGLqZJ/5b+P3ACPsw2U
-         4bg5i7+SXM5ax0QCvPIkdUeBXlSC+JKe3DjAr2AeLQOSWm8FK34JOWP4vUl2adyN4Y3q
-         RbzEBjT/EbRaB+l0jYvUoEGM+X8KO+/9idu0I=
-X-Received: by 2002:a05:7301:1f06:b0:386:b26b:d67a with SMTP id 5a478bee46e88-38a542fa25fmr308534eec.12.1797361068417;
+        bh=8PXMsdwXeLqDuXd91UntVl8qxQS4zvSYbRZN0lbRR00=;
+        b=Lt0NR2R6WgqjL6IxWqKJQZlt9n7uVwe+Bfg3Hq2MBf1pSpQ2RH99ia5NvN14j4MUb8
+         e7tPdiZMjjvAKaD/Bu8lS+FVGzaBeRtKB6Q6hzmEUs21e0y/Drpix94SAQxELpaRNg6c
+         PkzWaoCjWqm3fP4jdIriugpjLCkPL6J3mbIH0=
+X-Received: by 2002:a05:7301:686:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-38a5434df40mr311273eec.31.1797361069830;
+        Tue, 15 Dec 2026 10:57:49 -0800 (PST)
+X-Received: by 2002:a05:7301:686:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-38a5434df40mr311200eec.31.1797361068905;
         Tue, 15 Dec 2026 10:57:48 -0800 (PST)
-X-Received: by 2002:a05:7301:1f06:b0:386:b26b:d67a with SMTP id 5a478bee46e88-38a542fa25fmr308482eec.12.1797361067632;
-        Tue, 15 Dec 2026 10:57:47 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm5975826eec.28.2026.12.15.10.57.46
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm5975826eec.28.2026.12.15.10.57.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:57:47 -0800 (PST)
+        Tue, 15 Dec 2026 10:57:48 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -101,9 +101,9 @@ Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v6 1/2] net: bcmgenet: keep FCS forwarding when exiting Wake-on-LAN
-Date: Tue, 15 Dec 2026 10:57:42 -0800
-Message-ID: <20261215185743.1166547-2-florian.fainelli@broadcom.com>
+Subject: [PATCH net-next v6 2/2] net: bcmgenet: add support for NETIF_F_RXFCS
+Date: Tue, 15 Dec 2026 10:57:43 -0800
+Message-ID: <20261215185743.1166547-3-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215185743.1166547-1-florian.fainelli@broadcom.com>
 References: <20261215185743.1166547-1-florian.fainelli@broadcom.com>
@@ -119,53 +119,227 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-bcmgenet_wol_power_down_cfg() forces CMD_CRC_FWD on so that the
-UniMAC can match magic packets, and bcmgenet_wol_power_up_cfg()
-unconditionally turns it back off and clears priv->crc_fwd_en.
+Allow the Ethernet FCS to be delivered to the network stack, which is
+useful for packet capture and for debugging link-level corruption.
+The feature is off by default and is toggled with "ethtool -K <dev>
+rx-fcs on|off".
 
-That is fine as long as the driver never forwards the FCS on its own,
-but a following change makes this depend on NETIF_F_RXFCS. On a
-successful WoL exit bcmgenet_resume() does not re-apply the features,
-so clearing the state here would silently drop the user's setting.
+bcmgenet_set_features() now programs CMD_CRC_FWD in UMAC_CMD according
+to NETIF_F_RXFCS, and keeps RBUF_SKIP_FCS in RBUF_CHK_CTRL in sync so
+the RX checksum block ignores the forwarded FCS. CMD_CRC_FWD now simply
+mirrors NETIF_F_RXFCS, so priv->crc_fwd_en and the FCS trimming in
+bcmgenet_desc_rx() are no longer needed and are removed. init_umac() no
+longer programs RBUF_SKIP_FCS either, since both of its callers,
+bcmgenet_open() and bcmgenet_resume(), call bcmgenet_set_features()
+right after it.
 
-Derive priv->crc_fwd_en from dev->features when leaving WoL and only
-clear CMD_CRC_FWD when the FCS is not wanted. Since NETIF_F_RXFCS is
-not advertised yet, there is no functional change.
+The hardware checksum does not cover the FCS, so it cannot be reported
+as CHECKSUM_COMPLETE for frames that still carry it. Add an
+ndo_fix_features callback that clears NETIF_F_RXCSUM while
+NETIF_F_RXFCS is set, so that "ethtool -k" reports the real state.
 
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Frames already queued in the RX rings were written with the previous
+setting and cannot be told apart from new ones, so ndo_fix_features
+also pins NETIF_F_RXFCS to its current value while the interface is
+running. Other feature changes are not affected. The request is kept in
+the device's wanted features, and bcmgenet_close() calls
+netdev_update_features() so that it takes effect once the interface is
+down. Changing the feature while the interface is down only needs the
+register update. The open and resume paths re-apply the current
+features, except for a successful Wake-on-LAN exit where
+bcmgenet_resume() returns early; there CMD_CRC_FWD is preserved by the
+preceding "net: bcmgenet: keep FCS forwarding when exiting Wake-on-LAN"
+change, which this patch depends on, and RBUF_SKIP_FCS keeps its value
+from before suspend.
+
+The forwarded FCS is not counted in rx_bytes nor in the DIM byte
+count, since rx_bytes is defined to exclude the FCS.
+
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 ---
- drivers/net/ethernet/broadcom/genet/bcmgenet_wol.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../net/ethernet/broadcom/genet/bcmgenet.c    | 70 ++++++++++++++-----
+ .../net/ethernet/broadcom/genet/bcmgenet.h    |  3 -
+ .../ethernet/broadcom/genet/bcmgenet_wol.c    |  5 +-
+ 3 files changed, 53 insertions(+), 25 deletions(-)
 
+diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+index 832c73142273..2781f984ded4 100644
+--- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
++++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+@@ -835,6 +835,28 @@ static int bcmgenet_set_link_ksettings(struct net_device *dev,
+ 	return phy_ethtool_ksettings_set(dev->phydev, cmd);
+ }
+ 
++static netdev_features_t bcmgenet_fix_features(struct net_device *dev,
++					       netdev_features_t features)
++{
++	/* Frames already queued in the RX rings were written with the old FCS
++	 * setting and cannot be told apart from new ones, so keep the current
++	 * setting while running. The request stays in wanted_features and is
++	 * applied by bcmgenet_close().
++	 */
++	if (netif_running(dev)) {
++		features &= ~NETIF_F_RXFCS;
++		features |= dev->features & NETIF_F_RXFCS;
++	}
++
++	/* The hardware checksum excludes the FCS, so it cannot be used when
++	 * the FCS is passed up.
++	 */
++	if (features & NETIF_F_RXFCS)
++		features &= ~NETIF_F_RXCSUM;
++
++	return features;
++}
++
+ static int bcmgenet_set_features(struct net_device *dev,
+ 				 netdev_features_t features)
+ {
+@@ -846,9 +868,25 @@ static int bcmgenet_set_features(struct net_device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* Make sure we reflect the value of CRC_CMD_FWD */
++	/* Forward the FCS to the host when NETIF_F_RXFCS is requested.
++	 * RBUF_SKIP_FCS tells the RX checksum block to ignore the forwarded
++	 * FCS, so keep it in sync with CMD_CRC_FWD.
++	 */
++	spin_lock_bh(&priv->reg_lock);
+ 	reg = bcmgenet_umac_readl(priv, UMAC_CMD);
+-	priv->crc_fwd_en = !!(reg & CMD_CRC_FWD);
++	if (features & NETIF_F_RXFCS)
++		reg |= CMD_CRC_FWD;
++	else
++		reg &= ~CMD_CRC_FWD;
++	bcmgenet_umac_writel(priv, reg, UMAC_CMD);
++
++	reg = bcmgenet_rbuf_readl(priv, RBUF_CHK_CTRL);
++	if (features & NETIF_F_RXFCS)
++		reg |= RBUF_SKIP_FCS;
++	else
++		reg &= ~RBUF_SKIP_FCS;
++	bcmgenet_rbuf_writel(priv, reg, RBUF_CHK_CTRL);
++	spin_unlock_bh(&priv->reg_lock);
+ 
+ 	clk_disable_unprepare(priv->clk);
+ 
+@@ -2670,23 +2708,20 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+ 		}
+ 
+ deliver:
+-		/* The FCS trim may free the page with the last status block */
+ 		rx_csum = (__force __be16)(status->rx_csum & 0xffff);
+ 
+-		if (priv->crc_fwd_en &&
+-		    unlikely(pskb_trim(skb, skb->len - ETH_FCS_LEN))) {
+-			BCMGENET_STATS64_INC(stats, dropped);
+-			dev_kfree_skb_any(skb);
+-			goto next;
+-		}
+-
+ 		/* Set up checksum offload */
+ 		if ((dev->features & NETIF_F_RXCSUM) && rx_csum) {
+ 			skb->csum = (__force __wsum)ntohs(rx_csum);
+ 			skb->ip_summed = CHECKSUM_COMPLETE;
+ 		}
+ 
++		/* Do not account for the FCS in the statistics when it is
++		 * forwarded, rx_bytes excludes it.
++		 */
+ 		len = skb->len;
++		if (dev->features & NETIF_F_RXFCS)
++			len -= ETH_FCS_LEN;
+ 		bytes_processed += len;
+ 
+ 		/*Finish setting up the received SKB and send it to the kernel*/
+@@ -2942,13 +2977,6 @@ static void init_umac(struct bcmgenet_priv *priv)
+ 	/* enable rx checksumming */
+ 	reg = bcmgenet_rbuf_readl(priv, RBUF_CHK_CTRL);
+ 	reg |= RBUF_RXCHK_EN | RBUF_L3_PARSE_DIS;
+-	/* If UniMAC forwards CRC, we need to skip over it to get
+-	 * a valid CHK bit to be set in the per-packet status word
+-	 */
+-	if (priv->crc_fwd_en)
+-		reg |= RBUF_SKIP_FCS;
+-	else
+-		reg &= ~RBUF_SKIP_FCS;
+ 	bcmgenet_rbuf_writel(priv, reg, RBUF_CHK_CTRL);
+ 
+ 	if (!GENET_IS_V1(priv) && !GENET_IS_V2(priv))
+@@ -3874,6 +3902,11 @@ static int bcmgenet_close(struct net_device *dev)
+ 
+ 	clk_disable_unprepare(priv->clk);
+ 
++	/* Apply a feature change, e.g. NETIF_F_RXFCS, that was deferred while
++	 * the interface was running. The device is not running anymore.
++	 */
++	netdev_update_features(dev);
++
+ 	return ret;
+ }
+ 
+@@ -4208,6 +4241,7 @@ static const struct net_device_ops bcmgenet_netdev_ops = {
+ 	.ndo_set_rx_mode	= bcmgenet_set_rx_mode,
+ 	.ndo_set_mac_address	= bcmgenet_set_mac_addr,
+ 	.ndo_eth_ioctl		= phy_do_ioctl_running,
++	.ndo_fix_features	= bcmgenet_fix_features,
+ 	.ndo_set_features	= bcmgenet_set_features,
+ 	.ndo_get_stats64	= bcmgenet_get_stats64,
+ 	.ndo_change_carrier	= bcmgenet_change_carrier,
+@@ -4512,7 +4546,7 @@ static int bcmgenet_probe(struct platform_device *pdev)
+ 	/* Set default features */
+ 	dev->features |= NETIF_F_SG | NETIF_F_HIGHDMA | NETIF_F_HW_CSUM |
+ 			 NETIF_F_RXCSUM;
+-	dev->hw_features |= dev->features;
++	dev->hw_features |= dev->features | NETIF_F_RXFCS;
+ 	dev->vlan_features |= dev->features;
+ 
+ 	netdev_sw_irq_coalesce_default_on(dev);
+diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.h b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
+index 18bc7ae7163d..22692b7a94d2 100644
+--- a/drivers/net/ethernet/broadcom/genet/bcmgenet.h
++++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
+@@ -678,9 +678,6 @@ struct bcmgenet_priv {
+ 	spinlock_t lock;
+ 	unsigned int irq0_stat;
+ 
+-	/* HW descriptors/checksum variables */
+-	bool crc_fwd_en;
+-
+ 	u32 dma_max_burst_length;
+ 
+ 	u32 msg_enable;
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet_wol.c b/drivers/net/ethernet/broadcom/genet/bcmgenet_wol.c
-index 984432952963..ff34c4df4f4a 100644
+index ff34c4df4f4a..7242bb0cf634 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet_wol.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet_wol.c
-@@ -223,7 +223,8 @@ int bcmgenet_wol_power_up_cfg(struct bcmgenet_priv *priv,
+@@ -190,7 +190,6 @@ int bcmgenet_wol_power_down_cfg(struct bcmgenet_priv *priv,
+ 	/* Enable CRC forward */
+ 	spin_lock_bh(&priv->reg_lock);
+ 	reg = bcmgenet_umac_readl(priv, UMAC_CMD);
+-	priv->crc_fwd_en = 1;
+ 	reg |= CMD_CRC_FWD;
+ 
+ 	/* Can't suspend with WoL if MAC is still in reset */
+@@ -223,8 +222,6 @@ int bcmgenet_wol_power_up_cfg(struct bcmgenet_priv *priv,
  	}
  
  	clk_disable_unprepare(priv->clk_wol);
--	priv->crc_fwd_en = 0;
-+	/* Keep forwarding the FCS if the user asked for it */
-+	priv->crc_fwd_en = !!(dev->features & NETIF_F_RXFCS);
+-	/* Keep forwarding the FCS if the user asked for it */
+-	priv->crc_fwd_en = !!(dev->features & NETIF_F_RXFCS);
  
  	bcmgenet_intrl2_0_writel(priv, UMAC_IRQ_WAKE_EVENT,
  				 INTRL2_CPU_MASK_SET);
-@@ -248,10 +249,11 @@ int bcmgenet_wol_power_up_cfg(struct bcmgenet_priv *priv,
- 	reg &= ~RBUF_ACPI_EN;
- 	bcmgenet_hfb_reg_writel(priv, reg, HFB_CTRL);
- 
--	/* Disable CRC Forward */
-+	/* Disable CRC Forward unless NETIF_F_RXFCS needs it */
+@@ -252,7 +249,7 @@ int bcmgenet_wol_power_up_cfg(struct bcmgenet_priv *priv,
+ 	/* Disable CRC Forward unless NETIF_F_RXFCS needs it */
  	spin_lock_bh(&priv->reg_lock);
  	reg = bcmgenet_umac_readl(priv, UMAC_CMD);
--	reg &= ~CMD_CRC_FWD;
-+	if (!priv->crc_fwd_en)
-+		reg &= ~CMD_CRC_FWD;
+-	if (!priv->crc_fwd_en)
++	if (!(dev->features & NETIF_F_RXFCS))
+ 		reg &= ~CMD_CRC_FWD;
  	bcmgenet_umac_writel(priv, reg, UMAC_CMD);
  
- 	/*
 -- 
 2.56.1
 
