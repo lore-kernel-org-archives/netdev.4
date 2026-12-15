@@ -1,80 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377214;
-	b=DlghMv8GWOwnWfXjmj1RurR3Qn5GjWzn3+WI1xuVnBQgqawzaK583eSxO7BZ5O7VG1qH
-	 rz09PntjmxdGhpLMkuY+yj2b+0DuX0tE9zGA9tHF1BuW0+gkoscUuJjIbVqV0RpVnq5aB
-	 STUWrlzWiqXR2TeQKtluJEM38qOgapXnj2KCpRUT0bUjbTzPlzi6I0TB5KEdZ8oyunQIB
-	 5/y6cnD2CXwxNEcDcxQegINynQYX3y1cVf1447VdaGGC30ZBM1fw3bYEn3z/sym2fpHj2
-	 WaPhu/w6oMqqdHId9VDCiCW7pZiSybgcGyUHaUM7WnAe4t6IQ1MayZf2p99ll1YdF6w==
+	t=1797377260;
+	b=TeeuIjY0yCpCq/pN85o+mlDdwJ8/66v4NCwN7elHwwQ+lhaDJ5sFfvljmLsW14z9YhJf
+	 Ly6X7pGNhTfZ+G5V71BXJtLO7RYcQh8BVwPZSwWugEpnrYS8MKZ5hH6UnMDOKy/t1d+gb
+	 blFZELYnVg77KmTvcXQC2Rp6enkgA7314x4WJQezSpZBz7DDTUDP0StNcxUnSid60QVdy
+	 9xinTZCDEdNX1Zq+WqzhiNWL7+Kl84xEErxITPrBnpJ5ugFrR9yWM6R8qT5m+j6dQVQIQ
+	 /g8qfJ7azJFkyvv02o7KIXXlJgJEhUFj5Og/Xp32GGoiKSYFZFAyEVobzqsVd/yaj2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377214;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=SrJLCKSqBja55dU/b9WBvSLCnnFVLZXdO08/d//2GYs=;
-	b=Pw2mYGYki9f5Dtc4mphq2buX0it0JN46mzyLY3EeqlF0xL1/FCfNpi1wCMn+cBBNxFQ5
-	 Gv/KlKJzZUUwLScb15I+6B2Je8On+NGPnLUVtq6mII2ad0JDzXRF+gx/XWbO0VzhR+/sf
-	 0lQmrIBdqAo7tJqWHI2QG8MWMefiOefjmmgoec0qD5Y9MJxniVzY1fjpfT87VAxjBnIrM
-	 Cw057NZbtkdPu4sqdvRKWX8DyiYq8TZ7Qc5ds1B1z4ZpbbizJyQo1TNOCoOqkN/3kT4r4
-	 sdP9E84h+UjJAMEyAtPBT7pc4KWJVnekG1Piv1OFUvkPG6EkoePaEolGE1WhfDSSNZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377260;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QxujKGLp5lo6zekklR/piUnNaKKvsc4t0FX7KmbV4EA=;
+	b=dGaYJGuSjOcD4uDffZAd0h/6GB5BA1BfU7xVFEuzlYmDIBUz5F63wThMBDaFCvKrpWTl
+	 sBfhtWcqlvQtWTDaVAk4791Vhmk8gOSKTEPV3pCkvBr/SD/ZJ2/InwiwMPCJMkYDRZF1u
+	 W2ICnB6QR1juN4L4zzYTLTchUQBGT8Y+E4LfROlijgMx+qo3i++wENTnB4KTeh0s1A/LJ
+	 ASVnd/358v11Szsf7/lqvzSW5yvPl+Jdc1EFXCC8+lE7L8ZSX2yVH9UbxH5eqOfpWcHwG
+	 5XMUwPqGIByfP4b6c9rjjoGsDIxfnTafsD4xjqJdr3AXWhOzgzOwxVRJU4DidkkY0Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=b9uC1Jvg;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS2iTRtQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1292606A31D;
-	Tue, 15 Dec 2026 23:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1292606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44475606A31D;
+	Tue, 15 Dec 2026 23:27:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=b9uC1Jvg
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFXlJ447791;
-	Tue, 15 Dec 2026 15:26:43 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=SrJLCKSqBja
-	55dU/b9WBvSLCnnFVLZXdO08/d//2GYs=; b=b9uC1JvgF6h8N66N2WzWioiz26g
-	bEryHcSBPZ9Uv0IK7j4Py+zr0jwh1zRp7Gpz8xrHAp3DirRJi/fMGP1j5Wrfe1oW
-	ybLGrSYnH8W12P/um3cxfRSqXZ95taQaTWQjZ5uc5AbG7i5yzlf+rSJhnwzGwdST
-	ibyDSqH5KJKydy1M61SiH/k0qrqdeN73qga+ZwlsjW8iIEw5vjnlCQhNAjkz/1XE
-	ShBRF3zTZgq+NFby/ir+b44or7xC/9wuMIxNl/tp8acEAfPXiXMl2F4VXxdZcDw7
-	N+imhjCHBAQtCzXwNzU6lrAPRDfRV6XbmvjTelzM/ZSaiDGp2o0pf/cQa6A==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4jkd5592x6-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 15 Dec 2026 15:26:42 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1c::11) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 23:26:42 +0000
-Date: Tue, 15 Dec 2026 15:26:40 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net 3/4] selftests/vsock: simplify loopback tests
-Message-ID: <ayHMsEH96FgxXPgf@devvm29614.prn0.facebook.com>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-3-c9a98e4aeb34@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS2iTRtQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773911F00936;
+	Tue, 15 Dec 2026 23:27:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377259;
+	bh=QxujKGLp5lo6zekklR/piUnNaKKvsc4t0FX7KmbV4EA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LS2iTRtQCYbcK6zyAOwtv9V/nuq6NDvHqoHZvqqv2aSuc6yfzXyOZzIS8QmHWYey8
+	 Vp4R7Zbx20D+9RCOsoVvWa0Kue2jfVF4cYLukIulJDLCJJ5on+5YLnShuwmg9B8JI7
+	 eg0D3SQemH56kKzHzGrY56P567pp6b7UnnT8lEFWQmZtQrjioPfsCw2yHAlwGF8uT5
+	 dIkDJETsGyMtAZcx3TYsgBuXnR3Eka4Q+5fYKEIQbXvi0ahR+GkE6caeUeSi/eab9A
+	 PNEM9tThETEps+r8M8OnosoD931fE/9odSDKtGIkjeaOwxs3dNRiiNDsEbCHkJfhGN
+	 yWVZ//wHVIMMQ==
+Date: Tue, 15 Dec 2026 23:27:34 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+Message-ID: <20261215-caucasian-onward-5ff9b25317de@spud>
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-3-8197af91cffb@9elements.com>
+ <20261215-hardened-wilt-936ef44e4a49@spud>
+ <DNLLXIO2T1YG.3EABOPVNM1PWZ@9elements.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,130 +72,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xuar1nUw+m0hzhBV"
 Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-3-c9a98e4aeb34@rbox.co>
-X-Proofpoint-GUID: I3UJvynVNpXODzaZeInqBImPD0f2RfkK
-X-Proofpoint-ORIG-GUID: I3UJvynVNpXODzaZeInqBImPD0f2RfkK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX/RQYe1fxDP23
- 9+YisSo59grT9c0Ubm1AnAZJ4k2UjpyICD4Lrf+QnuJMDrnp/75V8tZoZTzaY+9HXiC4jyJIXF8
- BUDtYTpPO76ntCEg7ODmZTiXJ++VLu8=
-X-Authority-Analysis: v=2.4 cv=KaxHIgYD c=1 sm=1 tr=0 ts=6b21ccb2 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=VabnemYjAAAA:8
- a=p82K4lYk2V2Aafn2va8A:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfXwrHp6mnXB4/D
- blWPl0iXrO7kjbZX/VDKxmk8eQC2EK800AQDiPInIV5KB4hKweplK4MKw/LKujCuW6rui2HbpcT
- fzlY2naipluDKE7IEIGh9AZ3nr4Wgn+mzPdS5f/i8W0SHnNDlkINqOS3miu+/jN+2iNHq3vFRwZ
- gxNKlWVbHBL7vwmrjCMdPygkg39sP5vV2d+MS+pXcDVhnd3NqtLvkyBs/twp00S3/prE7IS+WJD
- QgAd6bGkIQsMArBpTNOCe3COBcOS+GlixE3qNGynpsRkLhQw4h1m7anJHpmaJiLB7WqwycMbYfH
- egGjPYZYAmbSBccefooUjz3O7LUVXhRbuJORVcj9heySy1Wsu7po9ZCOSVVzr/67eTOIDGaDtHg
- 9ljsI+jZXvt2bqDRGms3a4QxsF4oMVPwH4jZyXJNxoL3mZJmJRwiFHlHvGi9bzuv3XWqMK66/nS
- MLSa+bFmHaiF/h+B6NA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+In-Reply-To: <DNLLXIO2T1YG.3EABOPVNM1PWZ@9elements.com>
 
-On Tue, Dec 15, 2026 at 04:58:50PM +0100, Michal Luczaj wrote:
-> Let __test_loopback_two_netns() take the expected test result so the
-> passing and failing cases can share the logic. Fold in init_namespaces().
-> 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 48 +++++++++------------------------
->  1 file changed, 13 insertions(+), 35 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index cc7e34f721b1..efa36f56d8ca 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1151,62 +1151,40 @@ __test_loopback_two_netns_sotype() {
->  
->  __test_loopback_two_netns() {
->  	local -r SOCK_STREAM=1
-> +	local exp_rc=$1
->  	local rc0
->  
-> +	init_namespaces
-> +	shift
+--xuar1nUw+m0hzhBV
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-nit: would be nice for shift to come right after the assign/declaration
-blocks / before function calls. Definitely not worth resending for
-though.
+On Tue, Dec 15, 2026 at 10:00:23PM +0100, Michal Gorlas wrote:
+> On Tue Dec 15, 2026 at 8:20 PM CET, Conor Dooley wrote:
+> > On Tue, Dec 15, 2026 at 02:56:06PM +0100, Michal Gorlas wrote:
 
-> +
->  	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
->  	rc0=$?
->  
-> -	return "$rc0"
-> -}
-> -
-> -test_ns_diff_global_to_local_loopback_local_fails() {
-> -	init_namespaces
-> -
-> -	if ! __test_loopback_two_netns "global0" "local0"; then
-> +	if [[ "${rc0}" -eq "${exp_rc}" ]]; then
->  		return "${KSFT_PASS}"
->  	fi
->  
->  	return "${KSFT_FAIL}"
->  }
->  
-> -test_ns_diff_local_to_global_loopback_fails() {
-> -	init_namespaces
-> -
-> -	if ! __test_loopback_two_netns "local0" "global0"; then
-> -		return "${KSFT_PASS}"
-> -	fi
-> +test_ns_diff_global_to_local_loopback_local_fails() {
-> +	__test_loopback_two_netns 1 "global0" "local0"
-> +}
->  
-> -	return "${KSFT_FAIL}"
-> +test_ns_diff_local_to_global_loopback_fails() {
-> +	__test_loopback_two_netns 1 "local0" "global0"
->  }
->  
->  test_ns_diff_local_to_local_loopback_fails() {
-> -	init_namespaces
-> -
-> -	if ! __test_loopback_two_netns "local0" "local1"; then
-> -		return "${KSFT_PASS}"
-> -	fi
-> -
-> -	return "${KSFT_FAIL}"
-> +	__test_loopback_two_netns 1 "local0" "local1"
->  }
->  
->  test_ns_diff_global_to_global_loopback_ok() {
-> -	init_namespaces
-> -
-> -	if __test_loopback_two_netns "global0" "global1"; then
-> -		return "${KSFT_PASS}"
-> -	fi
-> -
-> -	return "${KSFT_FAIL}"
-> +	__test_loopback_two_netns 0 "global0" "global1"
->  }
->  
->  test_ns_same_local_loopback_ok() {
-> -	init_namespaces
-> -
-> -	if __test_loopback_two_netns "local0" "local0"; then
-> -		return "${KSFT_PASS}"
-> -	fi
-> -
-> -	return "${KSFT_FAIL}"
-> +	__test_loopback_two_netns 0 "local0" "local0"
->  }
->  
->  test_ns_same_local_host_connect_to_local_vm_ok() {
-> 
-> -- 
-> 2.56.1
-> 
+> >> +
+> >> +properties:
+> >> +  compatible:
+> >> +    const: hpe,gxp-umac
+> >> +
+> >> +  reg:
+> >> +    maxItems: 1
+> >> +
+> >> +  interrupts:
+> >> +    maxItems: 1
+> >> +
+> >> +  resets:
+> >
+> > No clocks?
+> >
+>=20
+> No. The only clock (TX clock selection) is handled through UMAC's
+> config register (UMAC_CFG_GTX_CLK_EN/UMAC_CFG_TX_CLK_EN).
 
-LGTM.
+So the source of this clock is entirely contained within the UMAC block,
+with no external crystal or PLLs involved and the ?APB? interface of this
+block requires no clock to function?
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+--xuar1nUw+m0hzhBV
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayHM5gAKCRB4tDGHoIJi
+0js0AP9DzRnr7XL7sDHqf3T2BM+HeMwUAqGF7pblNyK2Ue59fgEAugbiDCuGsLG9
+HWAic1WPtPQQm3OSQvMRPGx3eUperQY=
+=xGGs
+-----END PGP SIGNATURE-----
+
+--xuar1nUw+m0hzhBV--
