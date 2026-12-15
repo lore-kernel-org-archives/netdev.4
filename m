@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.155.198.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349232;
-	b=i/HpQpEAsy015pn9g2HpGOYKI2jTMW50ByE6nN7BdHxdLfe8bdWgnISjiKQZqoGPg4MS
-	 lTaBrdDt11j67thTbbrLm5x9AmJSzIrAJgARTknqC/fhjkILRIhtLY9+K/KpuCoDt9VBw
-	 CgEeh7cz1smpu77B+gMtGTCp+0/NFvfQr+BpQpsm4XQKtnYywFlewnWBTWjNYeWXnyjlg
-	 7gouFmY3tQtf1NsoA7EZgF7QJmg2Rr+yM56XRw2PFo4mGa/9d/AvKGDYahzAMmHBZ+QDR
-	 fWCjWb23kE1YYdgAw/PtNDYKeTcDVobXoBW2PdhG+7vPLO1VsHjwUHWzAMXO2ZiO8eQ==
+	t=1797349484;
+	b=VqJgIAcYi0d7gcm8tWKw94ucFItgCGwVARbWccnxVqsL+OBiUqKauRl87ESqpcT6up6/
+	 RVND0M/ON5ix+T5jRtvHGKDO7DiiBPFmH5o3CiKD0QCf4kgL2AcLOvSLCTxXgBguHMhcp
+	 LTrQiG4/nI9Na1a1/qpPc2u4zDK8Y8gX0ffTf4Y7lZxD0tkJqdkXE3vbcuYrOgRoEhqZG
+	 CeAkdpEgcNJxD/rPgd66XiSKEv6RgQCiLc5+kUlETksV0Ynr8lI2MO+HGnY2nGSo02bz0
+	 LO/ca0rP4FclIIuN4BQhho0Rn+cw++Bvjsovf2v5y3VZmLknWa4V+4wHttJmgoIkQZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349232;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=//PVvqMF1lId22VibP1mn/ucqmtwNF85cGhjfFOAXVw=;
-	b=pD4F9STlw9tIhix1AjeYIRs/63vWqysEgSoYO73JlNGRRzhHmA117AwdDP5PmiYT6Ngf
-	 0Stjh0T58G0Yq53yPwti1nqug2+smhUAaO5nT/T4PzjUbugqHPUIRKsgL71WndKOqOJD3
-	 pDYBo6pe+uoMQ86juzNhPboWh2KGXOojOwlTKjr4CWC9wkRmS4WBG+VolzDnX8Q4wagNe
-	 aNjCEKASHAGYjDOG05OQ82pMC+gVvPkVoms34p3p+VSAOZfDhm2kOMoqYP3txSS0wn9uo
-	 OenO8TDmsDXsXlukn/aVmlGP5KgtF+RoKo4xPGRtKEnuXV5z8dMTuQ4H5KLTYUDCUgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349484;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=FOoNbymMiuEtZxvrBK0Ixye7JrfjQFF1jvB87QuAWP4=;
+	b=Vg8VvGTSde2EQA0uOwoOUTlBdzALLXH4x2SlYEPB+2jm+2MrpVEMifKMTtPAwWVN5NHU
+	 Vi0rw9DlLhlm/684YzjNVq8pnO6+PygDpsbc5ISzW9VfbSHUjS5J4m3UEF8leYujrmbe2
+	 4uWGuQqwKfSfI9l0iJYIrBhAuN8nkc0E5PnLzwiShIJRWTnzRBTSS1X9HkbZdOsOQL8vh
+	 +/DSTJqwW63GI5Q0Mf2RYjps+EsXZoC+K78WaBCmkc840RHOjB/5RvUS0KdjByl1ZbAYM
+	 MVP7TINT7CQg5DfJd6xlcRwZ16EFKxdLWTn8wb5KLJWoemZ823HhLpUETNlZ4ZrhMug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ArJIB7ir;
-	arc=none smtp.remote-ip=35.155.198.111
-Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBZGEUNi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121D4606A31D;
-	Tue, 15 Dec 2026 15:40:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 121D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AEF606A6B4
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 15:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ArJIB7ir
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797349232; x=1828885232;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=//PVvqMF1lId22VibP1mn/ucqmtwNF85cGhjfFOAXVw=;
-  b=ArJIB7ir1MNY40kl3+V+OlfifpK8ra/A7Vbhq2XCwHlPbZUEkuWyz5Jt
-   lfj4qzu+EUdV6dmHRx/pKo5BlTcdOFPN6D2sLMPV1rwQf+EWyi4wpEg2h
-   Hy+UEgAcQxjq977rFWqaaZSOQ2n6Nfj0AA8MeWvG2qeRZ49aYHFVYxXHh
-   eAFaa85Ud/A3hH0IUdqHY6o9rge11o1iVomKBImXONtwgLnVTNok6twdx
-   3JljUhKuxTARTj5LsT0ZgWZYVQn+ZMCcYGISIbz5xW+9LPuUXaNhOpfYo
-   sM0jZgHdzSkSwJTANnUb9B5JoC4UZOeT7xoaQ39o5qe3eQSnQVK/k7EbO
-   A==;
-X-CSE-ConnectionGUID: UuGEm+b/Sxy6Pj20RkIAnw==
-X-CSE-MsgGUID: abXhbhSZSheRaX9qTEVORw==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794873600"; 
-   d="scan'208";a="36954679"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:40:31 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:30218]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 80791585-9b8c-4e4f-9872-278037bed84a; Tue, 15 Dec 2026 15:40:31 +0000 (UTC)
-X-Farcaster-Flow-ID: 80791585-9b8c-4e4f-9872-278037bed84a
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 15 Dec 2026 15:40:31 +0000
-Received: from dev-dsk-hagan-1f-c6b5e25f.us-east-1.amazon.com (172.19.159.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 15 Dec 2026 15:40:29 +0000
-From: "Craig I. Hagan" <hagan@amazon.com>
-To: <anthony.l.nguyen@intel.com>, <przemyslaw.kitszel@intel.com>
-CC: <intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <andrew+netdev@lunn.ch>, <linux-kernel@vger.kernel.org>,
-	<tactii@gmail.com>, <aleksandr.loktionov@intel.com>,
-	<moriyax.kadosh@intel.com>, <vitaly.lifshits@intel.com>,
-	<dima.ruinskiy@intel.com>, <hagan@amazon.com>
-Subject: [PATCH iwl-net v2] e1000e: fix link stuck at 10 Mb/s after DMoff exit
-Date: Tue, 15 Dec 2026 15:40:26 +0000
-Message-ID: <20261215154026.18858-1-hagan@amazon.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBZGEUNi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C80DE1F01565;
+	Tue, 15 Dec 2026 15:44:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797349484;
+	bh=FOoNbymMiuEtZxvrBK0Ixye7JrfjQFF1jvB87QuAWP4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RBZGEUNitJRUH4A84oF9PoxwipQ5nezv0VUOtjeGmDivRiMLtAp7jjQrIks+4V4gQ
+	 JMGoNgNBmiJ1BQlhM6v72u9CnJfKQJkqM2WfzALCtQytBzS7G6Re2Tp00L/XDPyz4X
+	 VasvstgDElYqcRnb6MCohB75k237iNidr+vGDgN8zpZlGOVb6dcSQcDeF3hsbJnCXO
+	 8bgYBlI9g7n1DAbGAcb5WEASUO3jzwfSWLQq8iCNvILZWvTKGZjkjr6F4AaJ5aexau
+	 OCzENlwViB5ijVIpzWoR5uSfIn8eLOLT4nh3RQAF2qZDKyR6KTLpc9k9SFm4Gq+y4N
+	 z4CMW9fZcL43w==
+Subject: Re: [PATCH net v2] net: phylink: make PCS phylink instance access RCU
+ protected
+From: netdev-bot+sashiko@kernel.org
+To: ansuelsmth@gmail.com
+Cc: linux@armlinux.org.uk, andrew@lunn.ch, hkallweit1@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ rmk+kernel@armlinux.org.uk, netdev@vger.kernel.org
+Date: Tue, 15 Dec 2026 15:44:43 +0000
+Message-ID: <179734948337.3136.218262966791856485@kernel.org>
+In-Reply-To: <20261211154346.31572-1-ansuelsmth@gmail.com>
+References: <20261211154346.31572-1-ansuelsmth@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,155 +63,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On an I219 (pch_spt+), a link outage of more than a few seconds (e.g. a
-switch reboot) can bring the MAC back in DMoff, with the STATUS speed bits
-reading 0. If DMoff has already ended by the time the watchdog runs, the
-speed bits can still read 0. The watchdog decodes them as SPEED_10, and the
-link stays at 10 Mb/s Full while the PHY is at 1000 Mb/s Full.
-rx_crc_errors climb and jumbo traffic stalls until the interface is
-manually reset. Seen on deployed machines and reproduced on an I219-LM
-(8086:15b7).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The patch "e1000e: restore jumbo config after DMoff exit"
-(https://lore.kernel.org/netdev/20260928210552.13266-1-hagan@amazon.com/)
-handles DMoff that is still set when the watchdog runs. The watchdog
-cannot detect the case above on its own, because STATUS then reads the
-same as a real 10 Mb/s Full link.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Record DMoff (PCIM_STATE) in the link status interrupt, next to
-mac.get_link_status, and have the watchdog's existing DMoff wait loop
-start as if it had seen it, so it takes the same full-reset path.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This depends on that patch. Without it the loop ends in a bare PHY
-reset, which clears the 10 Mb/s but not the jumbo configuration.
+- [High] The condition in phylink_pcs_clear_phylink()
+  (drivers/net/phy/phylink.c:1254) is inverted.
 
-The unpatched driver stuck at 10 Mb/s on an I219-LM (8086:15b7) when
-the switch port was shut for 90 s or the switch power cycled, behind a
-Cisco C9200-48P and a TP-Link TL-SG108PE. Reproducing it needs no
-kernel change. A debug build that logs STATUS was used to find the
-cause, and the patch was tested on the same hardware and switches.
+--
 
-Fixes: def4ec6dce39 ("e1000e: PCIm function state support")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Craig I. Hagan <hagan@amazon.com>
----
-Changes in v2:
-- Clear mac.dmoff_at_lsc in the watchdog after acting on it, as suggested
-  by Dima Ruinskiy, so the flag is consumed once and does not depend on a
-  later LSC rewriting it.
-- Rebased on the current dev-queue.
-- v1: https://lore.kernel.org/netdev/20261119221548.10466-1-hagan@amazon.com/
+net: phylink: make PCS phylink instance access RCU protected
 
-Retested on 7.4.0-rc2 built from dev-queue with this patch (HZ=250, behind
-the Cisco): 8 switch power cycles, 16 port-shut trials with a debug build
-and 10 with the code as posted, all ending at 1000 Mb/s Full with 8972-byte
-pings passing. The new path was taken 4 times. The v1 figures below were
-not rerun.
+This patch makes the phylink back-pointer in struct phylink_pcs RCU
+protected, and phylink_pcs_change() now reads it under rcu_read_lock().
+A new phylink_pcs_clear_phylink() helper clears the pointer from
+phylink_major_config(), phylink_stop() and phylink_destroy(). Before
+freeing the instance, phylink_destroy() waits for a grace period with
+cond_synchronize_rcu().
 
-Please keep this patch and "e1000e: restore jumbo config after DMoff
-exit" (queued in net-queue dev-queue) together, in that order, when
-they go to net and to stable. Without it, this patch ends in a bare PHY
-reset: the link no longer sticks at 10 Mb/s, but the jumbo
-configuration is still not restored.
+> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+> index e885da1c28311..76205d1141968 100644
+> --- a/drivers/net/phy/phylink.c
+> +++ b/drivers/net/phy/phylink.c
 
-This was seen on deployed machines running the stock Ubuntu 5.4.0-117
-driver behind Cisco C9200-48P switches, on both IOS-XE 16.12.3a and
-17.9.4a. After a switch reboot, ethtool reported 10 Mb/s Full while
-mii-tool showed the PHY at 1000 Full, and rx_crc_errors kept climbing.
-One machine stayed in that state for about a week.
+[ ... ]
 
-On the bench, the unpatched driver on 5.4.0-117 (HZ=250) was logged
-across 16 link-ups, each after the switch port had been shut for 90 s.
-All 16 read 0x40080003 in the link status interrupt, and in 2 of them
-DMoff had already ended by the time the watchdog ran:
+> @@ -1240,6 +1244,20 @@ static void phylink_pcs_neg_mode(struct phylink *pl, struct phylink_pcs *pcs,
+>  	pl->act_link_an_mode = mode;
+>  }
+>  
+> +static void phylink_pcs_clear_phylink(struct phylink *pl,
+> +				      struct phylink_pcs *pcs)
+> +{
+> +	if (!pcs)
+> +		return;
+> +
+> +	/* Ignore just detached PCS */
+> +	if (rcu_access_pointer(pcs->phylink))
+> +		return;
 
-  link status interrupt   0x40080003  DMoff, link up, FD, speed bits 0
-  watchdog, +14.6 ms      0x00080003  DMoff over, speed bits still 0
-  about 100 ms later      0x00080083  1000 Mb/s Full
+[Severity: High]
 
-With the unpatched driver, the link stuck at 10 Mb/s in 2 of 10 outages
-behind the Cisco and in 2 of 20 behind a TP-Link TL-SG108PE V3, both on
-5.4.0-117 at HZ=250. On 6.17.0-19 and 7.0.0-14 rebuilt with only
-CONFIG_HZ changed to 250 (the Kconfig default), it stuck in 2 of 10
-outages on each. At HZ=1000 it did not stick: in the logged runs the
-watchdog always found DMoff still set, so the existing DMoff handling
-ran. The difference comes from HZ, not the kernel version.
+Is this test inverted? The comment says a detached PCS is skipped. The
+early return actually fires when pcs->phylink is non-NULL, which is the
+normal attached state (pcs->phylink == pl).
 
-Behind the Cisco, every outage that stuck at 10 Mb/s also dropped jumbo
-traffic: 8972-byte pings were lost while small pings passed. On
-7.4.0-rc2 built from the same dev-queue tree without this patch (HZ=250,
-Cisco on 17.9.4a), 2 of 10 outages instead ended at 1000 Mb/s with jumbo
-traffic dropped until "ethtool -r". Neither of those two got a full
-reset before link-up, and the full reset is what restores the jumbo
-configuration ("e1000e: restore jumbo config after DMoff exit"). With
-this patch, all 26 trials there got the full reset and passed jumbo
-traffic.
+The rcu_assign_pointer(pcs->phylink, NULL) and
+start_poll_synchronize_rcu() calls below then only run when the pointer
+is already NULL. So an attached PCS is never detached.
 
-With this patch, every reset and link cycle ended at 1000 Mb/s Full
-with 8972-byte pings passing. Each cycle cut power to the switch for 5 s
-to 4 min, or shut the port for 90 s. The port-shut cycles behind the
-Cisco also ran under 200 Mb/s of jumbo traffic.
-That covered 50 cycles on 5.4, 129 on 6.17, 404 on 7.0 and 29 on
-7.4.0-rc2 (40 each on 6.17 and 7.0 and all 29 on 7.4.0-rc2 at HZ=250),
-behind both switches. The new path was taken 21 times at HZ=250, 5 each
-on 6.17 and 7.0 and 4 on 7.4.0-rc2, and never at HZ=1000.
+In phylink_destroy(), this seems to leave the original use-after-free in
+place:
 
- drivers/net/ethernet/intel/e1000e/hw.h     | 1 +
- drivers/net/ethernet/intel/e1000e/netdev.c | 7 +++++++
- 2 files changed, 8 insertions(+)
+phylink_destroy()
+    disable_work_sync(&pl->resolve);
+    phylink_pcs_clear_phylink(pl, pl->pcs);   <- returns early
+    cond_synchronize_rcu(pl->pcs_rcu_state);  <- completed cookie
+    kfree(pl);
 
-diff --git a/drivers/net/ethernet/intel/e1000e/hw.h b/drivers/net/ethernet/intel/e1000e/hw.h
-index 259b5fb8d..6f886090d 100644
---- a/drivers/net/ethernet/intel/e1000e/hw.h
-+++ b/drivers/net/ethernet/intel/e1000e/hw.h
-@@ -604,6 +604,7 @@ struct e1000_mac_info {
- 	bool autoneg;
- 	bool autoneg_failed;
- 	bool get_link_status;
-+	bool dmoff_at_lsc;
- 	bool in_ifs_mode;
- 	bool serdes_has_link;
- 	bool tx_pkt_filtering;
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 64138bf4e..f1d0fb377 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -1800,6 +1800,7 @@ static irqreturn_t e1000_intr_msi(int __always_unused irq, void *data)
- 	/* read ICR disables interrupts using IAM */
- 	if (icr & E1000_ICR_LSC) {
- 		hw->mac.get_link_status = true;
-+		hw->mac.dmoff_at_lsc = er32(STATUS) & E1000_STATUS_PCIM_STATE;
- 		/* ICH8 workaround-- Call gig speed drop workaround on cable
- 		 * disconnect (LSC) before accessing any PHY registers
- 		 */
-@@ -1879,6 +1880,7 @@ static irqreturn_t e1000_intr(int __always_unused irq, void *data)
- 
- 	if (icr & E1000_ICR_LSC) {
- 		hw->mac.get_link_status = true;
-+		hw->mac.dmoff_at_lsc = er32(STATUS) & E1000_STATUS_PCIM_STATE;
- 		/* ICH8 workaround-- Call gig speed drop workaround on cable
- 		 * disconnect (LSC) before accessing any PHY registers
- 		 */
-@@ -5317,6 +5319,11 @@ static void e1000_watchdog_task(struct work_struct *work)
- 			/* Checking if MAC is in DMoff state*/
- 			if (er32(FWSM) & E1000_ICH_FWSM_FW_VALID) {
- 				pcim_state = er32(STATUS);
-+				/* DMoff may have ended since the LSC */
-+				if (mac->dmoff_at_lsc) {
-+					mac->dmoff_at_lsc = false;
-+					pcim_state |= E1000_STATUS_PCIM_STATE;
-+				}
- 				while (pcim_state & E1000_STATUS_PCIM_STATE) {
- 					if (tries++ == dmoff_exit_timeout) {
- 						e_dbg("Error in exiting dmoff\n");
+pl->pcs_rcu_state still holds the get_completed_synchronize_rcu() value
+from phylink_create(), or a stale cookie. cond_synchronize_rcu() therefore
+returns immediately, and pcs->phylink still points at pl after kfree(pl).
 
-base-commit: 41ffdc2844dc074a47274435a23fed9393638387
+A later PCS interrupt would then go through:
+
+phylink_pcs_change()
+    pl = rcu_dereference(pcs->phylink);   <- freed pl
+    phylink_link_changed(pl, up, "pcs");
+        pl->link_failed = true;
+        phylink_run_resolve(pl);
+
+Drivers that call phylink_pcs_change() include mvpp2, mvneta, the
+mv88e6xxx PCS drivers, txgbe, fbnic, prestera and stmmac.
+
+The same early return makes the new call in phylink_stop() a no-op. PCS
+events received while stopped still reach pl, which is not what the
+commit message describes. No grace period is started there either, so
+phylink_destroy() has nothing to rely on.
+
+In phylink_major_config(), the old code always detached the outgoing PCS:
+
+-		if (pl->pcs)
+-			pl->pcs->phylink = NULL;
++		phylink_pcs_clear_phylink(pl, pl->pcs);
+
+With the helper returning early, the outgoing PCS keeps pointing at pl
+after pl->pcs has switched to the new PCS. Could that old PCS keep
+triggering pl's resolver?
+
+phylink_destroy() only looks at pl->pcs, so the old PCS would also keep a
+dangling pointer to pl after kfree(pl). That path did not exist before
+this patch.
+
+Should the check be something like this instead?
+
+	if (rcu_access_pointer(pcs->phylink) != pl)
+		return;
+
+> +
+> +	rcu_assign_pointer(pcs->phylink, NULL);
+> +	pl->pcs_rcu_state = start_poll_synchronize_rcu();
+> +}
+> +
+
+[ ... ]
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211154346.31572-1-ansuelsmth%40gmail.com
