@@ -1,125 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333489;
-	b=noeWRY83zi99IklCzcaxUsQaKh7uKHL/kquXopquAlJLhKwVkmcPsSHHtMjsS0umj8R1
-	 MiDm9TYqC8aMJd85UFcbxqDc9o7Rf3RMS0XZ0xUzptoWy6xfny+u/9dUFg8YVXyRz93V3
-	 IXmqVuQIlOwFGGPIvMArDE3SiN242rzfQdu8MEIePY1moQJJQWQZaCZU6o74Bs0J1pWNY
-	 2RCennb6OM0DZ1V4+4J4BMAeD5ubTm3LU8qqY8vy1YHETv8oh8tPTnKYIBGQHvIeG011/
-	 JpblOljCgHTatNR4HHLoTgqljxfoJrRyqItbS/ZNYHSxa1BCYY2eRhXDgWicL1vh7+Q==
+	t=1797333502;
+	b=mquawGhjYbWMeRHmbFrasauCrmZKSwWjzCFhlAUix0EXvzkogpNEHCgSrUUt4MRKNb4m
+	 wFJDHVoRk7q3OS0ptY7ToN2Fb885aTLZsOsG1dKqfX31UE1pGKHksI/T1h+6AA71j3ZJY
+	 dLj9LB2T8J0fp+67kcH+Z1t2sfhIfF44SDN5hICkm2sbor9YkosVQXs8Pa4louXuFUnV7
+	 6ZuFNwmOVbvJOr+g0gXQ6q0DGsqInzUVXbh42e2jOMRYT9PqxU18FiXdCwrjljsCGstNg
+	 dW+ePBbaQb4P+qeylSLYTYw1Vqvb6Jkxfd6ToiG+oqB/8iebBjmsIPCmeAzf4xYYp/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333489;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=iDQ7fL4OLnbDfRJmMAW9fLfLcvlsTd0RsEiPRpaVDMQ=;
-	b=W8oe5FtnTOCITg4+3NfdLfMgc0Zo7tEEIIXWymhH4XrQwOSZe4W1xQSNBa9vY/IYgBqt
-	 7MhD1XPZ/KYJ8Rk9mWK00joKlYGOF+LJrXYtfZLuOtIY2lI7qQhvMg3EERgfgGj9XUSHl
-	 rcgL6c0573r7Ltsvb1eCFcuYD5HtMtzfD4exHmNq6X//G0/gESrwkzg4IE0I6IsZx2yHU
-	 hzeFLHqvSE2RT4x3I79F3GbdWBOSa7iCJJPbIsJHvvuJu+N19GEdNNJEL6Pj1VHqTTNig
-	 gPt47lOkkZniM3YFgOeX45kkAaZmjlnxDXYYo9NUpi5sBPvmSceWMCGGQGQf2mbXJ/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333502;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=4UJ8R3ErUzkJdXJtSkGen7xX1+kiuECaGryBhhVl/Oc=;
+	b=4Za0+eG2VcmLqybzzgbnrehbyKFsY1RWspc1niRM4jzFyLkM41H6MVfztugQSBQdR6Ms
+	 j11j5C69PIwmaDYNYqGZsp19MNyKrgneiCDa5UaOP7FVjU0Y4zjgm6NBhzxXZF/uznFuS
+	 qQodo69yT09IsOpwWA/jzInsoBeB2yPZPLzSycGO+PgRIsDXcsMpUVlUKha3TUD6pjGO+
+	 J1hgy8Hx66W2MMlpr48ujfzXLin9hZd5KBhQijRPII2rECedFJOSfy+j5wfSLrudC7TxU
+	 ksE7ewKwlxmUlj8NjNESVtvy5sXObwIy25fn7kLkPOFR3pXk8X8m4X+699IKIssFo2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yeg0Lztz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ecRM0+4k;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=d9AHht9Z;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C037E606A322
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C037E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5074606A31D;
+	Tue, 15 Dec 2026 11:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5074606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yeg0Lztz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ecRM0+4k
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFAdLHh4029563
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:18:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=iDQ7fL4OLnbDfRJmMAW9fLfL
-	cvlsTd0RsEiPRpaVDMQ=; b=Yeg0Lztzref+1mMEOfZn3wIie39UFn2v7Y8prXrZ
-	Wt06/fWNLeNyTW77055klvrS17KvGTWx/0g0E+DNshSKJJDl+ferL8Nr/DbxwlB2
-	tUn2my1x5fzu0qztsh1E4G3GNRMIcw7OP6/t6Z20QTF6VjW7viNKLiiDUVUrOraK
-	w6OLBS9tLsiio14KAhuvA4ZgoyBz8YamIdiWVzWRpkF3gPaSU9fdOZ8+fMnzoehh
-	yOGVWkmaNUufTLiCefsvPLTPIC50R4JT6D+oq8aymDRAxnoOLjgsE5RB/MLatACu
-	4/m7gHFX4t4KgiKjQOCG94eTnTx8524sBi4y2212FvslVw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh09fq8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:18:08 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ea8213ca4so5882641cf.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:18:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797333487; x=1797938287; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iDQ7fL4OLnbDfRJmMAW9fLfLcvlsTd0RsEiPRpaVDMQ=;
-        b=ecRM0+4k3Vbv8BzYuwV6KPNlekp/00pq8/oVvAmMcTzJeU9DUIGmQ56InHZt4VZPVN
-         FXG4xLM1q4rFCXAEGmCSE7n4QcJD1PZppiK35K0/wPhal252tgCzSqnc1IIeft2iPrbk
-         GNtWw/pVvoHhKgnxNnO2tvjh29KOeqMsN1zvorpZPeNOW7XW16Bi4jcG6lFmcbOg/v+W
-         tNRVnT8LZYI6QWTZaorsbFSAq9MXaa45ZN5xbL/Z+rU72sRWOrWcY9u5NK5HT7K348Ot
-         PLO3jVHoQFyLhOZ3fRdzsD7TbNzVFLCua/+j6Xk2NfdQUJ1uuJSLIwW51atrK3l4VBNA
-         N0OQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797333487; x=1797938287;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iDQ7fL4OLnbDfRJmMAW9fLfLcvlsTd0RsEiPRpaVDMQ=;
-        b=MHBm8rHqqpxsBMnKrqVKrhujfv6f5lLdmmgvQdr3Rs72Zd/06qgY/t8XANHoMPpnwh
-         GEfns2duVkBoImC6Wyn2nGQRG7l/pc6TmdGjS7uXuYygmg0baUEcWmDMKlU32nTo0jha
-         cfo2eFuGj9W+WNvW3He6ZfOzB2YxdAF4PO3mUjw8E9qVGy78hFRu3bfICkSERas69ptn
-         IvoiIr10Ydc9NcyxQldbZHfS+FpFB9qIFRPRU9lu6rwy8CyxvX8vxuKPa7+VjLEa48Yh
-         mBLrjbAq8gnXKd07er3+JrpfDgfPkM8V9qg3uWuICRcj416xztFQwyFP+fpUncT2qDk5
-         U+DQ==
-X-Forwarded-Encrypted: i=1; AL+hErGAckZP9DJTwnSaALtshNitPexeFjzq+q6eEHUwE+w8sUwgDyhyNJY7q17U66Sxu/vxed/K9g0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9sOy5wEngVejeu/yQxD5rastrFKY685lJVPNcI1WaLOSrX94m
-	3X+DbsOIrvRzr6ox6FV1GXumqQuNsoJoq2OcsxH2sNtA4BGrzp+2em9clePD3MnnUFbs4e8GZ0L
-	SpvPS7GwOQnEK5cXw846ClaHlSuN75aOrsbxwKC03/qQI8gldGDJeZCi6na4=
-X-Gm-Gg: AZFdTZcfxJk/r3wD4NCp6nD/jrF8Jh2erzuDW9uSKxUtpQX0VMZodg2Eux4eNQ5Fswz
-	IVqe1UfTGxyavY2fS/whgdEU+TZH2vgnLnMsunhhjrhbi+fAQQQrRucSRLp3iRJeyi+uNUDaAl+
-	t5lk2tzLUMlqMLpQzf2pM9Z80UQ1M92dBsGRVe+J7qNSahm+b2EAt2o/FUVjUiWa6ERZSAqHFBJ
-	Z5O3FFuBG6UcUIPkLSOxP0WKUY8FNaZka8nBCubLA/OqfofCYvv5wC+5/hrefEKK9QzR9BH3ayk
-	5V4MEVKC7t6n2LHnwDB01YBTzLJBG5BVqlvOkRt7ovhRxmDD2y2+7EoteUh6X3JEu9Serxuxhjv
-	D2Mum9YJhLfSPKe4D7CfD+4vroNJxD6Lr70nCSFaZFTi+UKJBF8vMDp6wSJQP/1f0eWI09+OZhI
-	Y=
-X-Received: by 2002:ac8:5a4c:0:b0:534:e675:4712 with SMTP id d75a77b69052e-55eab5b39b3mr136352341cf.52.1797333486989;
-        Tue, 15 Dec 2026 03:18:06 -0800 (PST)
-X-Received: by 2002:ac8:5a4c:0:b0:534:e675:4712 with SMTP id d75a77b69052e-55eab5b39b3mr136351841cf.52.1797333486374;
-        Tue, 15 Dec 2026 03:18:06 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edc69e9sm3052010f8f.35.2026.12.15.03.18.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:18:05 -0800 (PST)
-Date: Tue, 15 Dec 2026 12:18:04 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Chen-Yu Tsai <wens@kernel.org>,
-        Jernej Skrabec <jernej.skrabec@gmail.com>,
-        Samuel Holland <samuel@sholland.org>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH net-next v3 0/3] net: stmmac: preliminary RXC gating fixes
-Message-ID: <ayEh7FV0bOcGEXCN@lore-desk>
-References: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
- <179733192557.3294.10962987771671125039@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=d9AHht9Z
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jpZKc1kD1z5x1y;
+	Tue, 15 Dec 2026 12:18:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797333492;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4UJ8R3ErUzkJdXJtSkGen7xX1+kiuECaGryBhhVl/Oc=;
+	b=d9AHht9Zq6x0j6RPCgeXJNd3OxLBBvH1CV8Ly53osT+f4+7XoPZQtkSYkEwpuvTgmNQBtN
+	XLKeGr4HnUD8VNhjpQGAmyXfJwWgidaI8toexN5SW6zblhBE+7IHUcnNozdwLPV0Ly/taU
+	9jyOxqfiT6gBWEMadZI8dU1T28vxi/4eyxLutL426mp8cuikGqcYyVx86e9+hKQuVNEAMj
+	3IQXGZmRgETsZBqFN0RwPlWQ0QCvMMdkq8ZKp1svMEeoVkiv/BBE+p1UmuonR22qkGO/g4
+	lbQOUhSIldxsxszJ+WcPXOx9MYTnGsOtE/uB1119aQ1/FFgu/jsFWzeOLEyWxw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org,
+	David Ahern <dsahern@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	David Ahern <dahern@nvidia.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v3 0/4] ipv6: move superseded pcpu dsts to the uncached list
+Date: Tue, 15 Dec 2026 12:18:01 +0100
+Message-ID: <20261215111801.521144-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214121908.GB1131791@shredder>
+References: <cover.1796977900.git.ralf@mandelbit.com> <20261214121908.GB1131791@shredder>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -129,90 +83,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="MyifRF9bK15x5gFK"
-Content-Disposition: inline
-In-Reply-To: <179733192557.3294.10962987771671125039@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NCBTYWx0ZWRfX5cIDYz1aNw/r
- MlAK72y65Fx1W1oT9BbY7f59dfQXLo9RpeLPMH+wcgx0z6Tl+UuPXl7sFcWfcM0py8Vglqc+WYQ
- /oAEm2yBhzD3/cb8dmr2ZfT3jZwGJWnhx6PzA676OWeXLqSJu0eVwv50wxRxL6W3BizsSc44ag8
- 15vdM5cy+AKOXiOoFmkh+qKvVC0MT511HjCz2JqglH84yeFaebPFeZpKirqYIz4vw8hZfKFUB/D
- Knj296g4aiQO8iVjE/3nImTuGl+pRVFqdWLOjsGWwNTk3LqsJGEzCvEg2ZI0BnuIHZr8BwZojMi
- +cQwSQH2rb5cI34WIy0nFs3xqWUC5oxI95b7s3snZI5lALpvRcv5a1rQy0LklRUFD1wumrYygZA
- 8vYy9DTn0YFDCU43Xgqn4Ab1LnSCI7ibynplP/nQNk+0gb0mjd7y9yX5W5j+BRNgVgdolZdjG3+
- O/C5b8l7wd/02XSifbg==
-X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b2121f0 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=jeKYxtEjmYGD5WCmXysA:9
- a=CjuIK1q_8ugA:10 a=6Zs6w-SHuZGTWxFKPF0A:9 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NCBTYWx0ZWRfX50rOvJYoSZZN
- PgF+1oCbPHGfno0ffDhqmmhTNwcPVa1gcFOV7RpSSTCp06MtCZ4x53QrISLFgh6MP1cwDc2N06D
- EO4Ufm3biC/llmpF8I/mZUWqy9BBAKo=
-X-Proofpoint-ORIG-GUID: aRmodIC36UeaQeQvzCH_JhZKOYIhHZcr
-X-Proofpoint-GUID: aRmodIC36UeaQeQvzCH_JhZKOYIhHZcr
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150044
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jpZKc1kD1z5x1y
 
---MyifRF9bK15x5gFK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon, 14 Dec 2026 14:19:08 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
+> Reviewed-by: Ido Schimmel <idosch@nvidia.com>
 
-> Hi!
->=20
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->=20
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+Thanks for the review!
 
-These issues are reported by sashiko
+I started working on the main series and have a question on the ordered
+comparison for the respin. fn_sernum wraps from INT_MAX to 1, so
+comparing serials by age only works within a window of 2^30 advances.
+Besides a dst left unchecked for that long, a node that nobody touches,
+such as the default route's, keeps its serial while the rest of the
+netns advances the counter. After 2^30 advances, its serial compares as
+newer than every sample, so every lookup through it returns an uncached
+dst and every check fails, until another 2^30 advances pass. If my math
+is correct, at 1k changes per second that is about 12 days.
 
->=20
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+A 64-bit fn_sernum would avoid it, but with CONFIG_IPV6_SUBTREES
+fib6_node is exactly 64 bytes and its cache uses SLAB_HWCACHE_ALIGN, so
+nodes would double in size. What I have in mind instead:
 
-These are real issues reported by sashiko
+- net->ipv6.fib6_sernum becomes an atomic64_t. Its low 31 bits are the
+  serial that nodes keep in fn_sernum, the upper bits count laps.
+- When the low bits wrap, a work item gives every node a fresh serial,
+  as fib6_flush_trees does, so node serials always come from the
+  current lap. Until it reaches a node, lookups through that node
+  return uncached dsts.
+- dsts store the full sample. A dst is valid if it was stamped in the
+  current lap and its serial is not older than its node's, so the
+  comparison is a plain one, and a dst left unchecked cannot validate
+  again. Nexthop-object dsts compare the full value for equality.
 
->=20
->  - What hardware the change was tested on. For driver fixes please
->    mention the device (and if relevant firmware version) used for
->    testing, or say that the change was not tested on real hardware.
+The cost is an atomic64_read per check and a full invalidation every
+2^31 changes. Does that sound reasonable, or would you rather go another
+way?
 
-I tested the series on a Qualcomm rb3-gen2 board.
+Also, so that a dst found in a table before a rule change cannot
+validate, I'd take the sample before the rules are evaluated and pass
+it to the table lookups, which adds an argument to pol_lookup_t. Any
+objection to that?
 
-Regards,
-Lorenzo
-
->=20
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->=20
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --=20
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
-
---MyifRF9bK15x5gFK
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayEh7AAKCRA6cBh0uS2t
-rJfbAQCWOl+GvxoszADAw8R2p3fNGrIntm5OuFko6p6KzBQErgEAilslxN+mpBYu
-Np0vpf1qRcjHFxi4tmBRt8BKd4JGzQg=
-=xCd9
------END PGP SIGNATURE-----
-
---MyifRF9bK15x5gFK--
+-- 
+Ralf Lici
+Mandelbit Srl
