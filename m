@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303609;
-	b=BbA3Y7YpUtiIl46VcXCTw85laTSsBy7znmwPH4XnuElGDPd8ZkEpd/0FHNnDvf8H410U
-	 C+kHEsap3DEDUe96FWtuzq4QbCS/pbbvrcl1ltxT995cNdkvXJb9hBHQ1kWvAL4FI0gt0
-	 zsS022pnLfrUd/M49jHHfbUXX0kcMEhUad2NuZuVqGXV/o3KPRE87J2C0PfKGd+dR8l7Z
-	 ZadLAZXHvTASdCQGE3hsisnLe+pr7L2r4ASReSPNRnBnp0pDfug4XP21y5RgYNq+QxKh3
-	 NbtR2BnKIvxmv7gBpT/3/6etdXiCdbS4jbfPBHucao6ofY+EWKDnMvNpseZDeawVRIA==
+	t=1797303667;
+	b=hpyRxukziAUkfmX5bjp4hwpPVqqXqds/1i9j+r9NTZSibk0Fp3eePEb3Lc2HaJY7S3fo
+	 AmvlPt4Fgni8RYPYA+LN9ft/Lv4UQYk8eC8uk/U9YIoOtN/GVqlATsTYVsSzeDlrKDYV0
+	 iZkQoeJdlBZnGiARgGYp8lRjdxulC2CLO4yi43Tqk6tBkVwa/GI7nSGBpfDC9KXNjkKHD
+	 t9fQV+JqVf/vrJtDA4dcAJT3ROBpuwAnDTWypmIe9btUrDKj6oBGZZ+VCngBVRJ3pLNCb
+	 a8sLXeoooqzHwfsCZ2EfvVtHsY61JyBgwRk02j+oWniXt0kFpRmIIzG75jK+ZxLyE0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303609;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=clwsBXe8At8CET+pOQ7JH782k/ibSYfUzmTZjFw/ph4=;
-	b=tDFk2Zc96TC12p3CpmWLZBh1+iCeNpTIce26pwpnyp8nKlxenGOZY6D1i16R7auBw9nv
-	 bth1EcQR3bwhqWwwdIgpU9WGVvAMK1ithr6vmu+h4Rbf9RqTfxmRMCvVd23VZzTdpHrMT
-	 KJKOQ08zuATqrXkKJQPDfSpad31sFj/EQHadMffL4kyLqQZ7ClkXySkygjaqcwIRoR0iU
-	 eAblyWleqW9kfGMwyj1yeVkKZ9+cAG/EMf9zmvJbzFoiYM7YDbs5PRKicPGz1QKNHTmEB
-	 i96FgwjRUDFucsl+pLqNotAXNtWH2fRD+rV/LWtrFpAAKC9JvC3rCjwdOs3AdgIoThQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303667;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HePh8Ib5/T6f9m4S6heW9vGI6NMDBx+s56YS0Yw10FI=;
+	b=U6hSMdgQJmg51I8kAMOdWjUtRyvgHhOnk0XRIPAzLd5bTc0NNOARVDjqViLZsze8qMAV
+	 8LhJa4ila5PAjnAWrCbDsEdgt6j84fcP1v8peoXn87LSeGl7dDAf4s2nuViEnbxeBEyfO
+	 qgpBAy4fBGMN5064T/onJOP7UJ2++zFoLIxofE+GkdTNhaf/tBkc828RscCAh0RUrlZjK
+	 rZhq7TG3rlKY3HzUHY18BvfSxDC3gFSjwwOqEwtopxpS3H587ZaGcq5tRHk/oU7EWepuO
+	 C3wtUZLczfjb9+MkungtSXmhKX4NtKx/8NrAmgpUFdxYCHFNDTl+3Wg3lCO+/8PSpYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U8//WgBn";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MNLHrg0k;
+	arc=none smtp.remote-ip=95.215.58.83
+Received: from mta1.migadu.com (out-83.mta1.migadu.com [95.215.58.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5738606A32F;
-	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D4A606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:01:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8//WgBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292681F01566;
-	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303609;
-	bh=clwsBXe8At8CET+pOQ7JH782k/ibSYfUzmTZjFw/ph4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=U8//WgBnrPwTIng/rEZfWjBlPbxkbPyjbsC4lvAA/hlw5TC18i523fql/wdPmpDoG
-	 5AFWf3DP0gsIlnw/csjWIDNmme/AQvQ0mFm+zrB3hMeqy/mVkpV1fAf9GN7I73C3/w
-	 bWdfl91fGyVuGsRZ+jPmXs5V5eThvOkK0r30lqqvHmdFVEI5SCuBh9JjrvV5apaGOP
-	 HjrwOIuu/rNt3Qrka7PytNOc+fPdpMCoaOHUHLK4GtYImykeMjx3mBK2u/6/lWkaby
-	 2Mkh5RyCbMEsdCx0sRgDxCByXS8ky8U9J/kcf/n4TebviJJUZauBigXesx9n1uPS0/
-	 0/yDRf5P7yfQQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA983805CDB;
-	Tue, 15 Dec 2026 03:00:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MNLHrg0k
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WR5/mfYv2Mjh9kQ8MfxGennqSn8vHZ8zbZwCKLb4foI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797303664; v=1; x=1797908464;
+ b=MNLHrg0koA8KmZEi3synatydHEIg8n5OGNtqd/f7lrYdue3ccuc6BSrALGbP/x5GJANxC4tK
+ +6qagNjkg1Rqa4oyj+HYz9Q3otjKe3FOTkW8VofZe3TLJIlDFEx4SK8dgkzQWBUZsYR37XMJgHJ
+ MCtBnm0cIW16ZU7sB0OI/D/8=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 98adb9f5047d0c37;
+	Tue, 15 Dec 2026 03:01:04 +0000
+X-Mizu-Trace-ID: 98adb9f5047d0c37
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fb457f62-c8c9-40a5-83bf-ad315d67eafe@linux.dev>
+Date: Tue, 15 Dec 2026 11:00:51 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,47 +58,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net V2] net/mlx5e: Drain old TX SQs before activating new
- channels
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179730360765.3819725.17417643639662401715.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 03:00:07 +0000
-References: <20261210091312.2494124-1-tariqt@nvidia.com>
-In-Reply-To: <20261210091312.2494124-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, cjubran@nvidia.com, cratiu@nvidia.com,
- dtatulea@nvidia.com, gal@nvidia.com, jacob.e.keller@intel.com,
- leon@kernel.org, linux-rdma@vger.kernel.org, lirongqing@baidu.com,
- mbloch@nvidia.com, richardcochran@gmail.com, rjethwani@everpuredata.com,
- saeedm@nvidia.com, horms@kernel.org, vadim.fedorenko@linux.dev
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 1/2] tcp: do not queue post-FIN segments in
+ tcp_rcv_state_process()
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>, Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello:
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 10 Dec 2026 11:13:12 +0200 you wrote:
-> On devices with tis_tir_td_order, the old channels are closed only
-> after the new ones are activated. A flow's WQEs still pending on an old
-> SQ can then execute after its newer ones on a new SQ, reordering its
-> packets and corrupting kTLS TX records.
+On 12/14/26 2:20 PM, Xuanqiang Luo wrote:
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 > 
-> Drain the old TX SQs before activating the new channels. On timeout,
-> close the old channels first, as before the deferred closure.
+> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+> past it.
 > 
-> [...]
+> tcp_rcv_state_process() currently only ignores segments with
+> !before(seq, tp->rcv_nxt) in these states and falls through to the
+> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
+> 
+>   after(end_seq - th->fin, tp->rcv_nxt)
+> 
+> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+> tcp_data_queue() then treats it as a partial overlap, queues it after
+> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
+> 
+> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+> non-zero after EOF and causing __tcp_close() to see unread data and send
+> an RST (LINUX_MIB_TCPABORTONCLOSE).
+> 
+> Per RFC 9293 section 3.10.7.4, also ignore segments with
+> after(end_seq, tp->rcv_nxt) in these states. Pure retransmissions
+> (seq < tp->rcv_nxt and end_seq <= tp->rcv_nxt, such as retransmitted
+> FINs) continue to fall through to TCP_FIN_WAIT1/TCP_FIN_WAIT2, where
+> after(end_seq - th->fin, tp->rcv_nxt) is always false (given the
+> tcp_sequence() bounds), and reach tcp_data_queue() to trigger D-SACK and
+> an immediate ACK.
+> 
+> Note that overlapping segments carrying new payload past tp->rcv_nxt in
+> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+> seq >= tp->rcv_nxt segments.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Here is the summary with links:
-  - [net,V2] net/mlx5e: Drain old TX SQs before activating new channels
-    https://git.kernel.org/netdev/net-next/c/26db42b8baeb
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> ---
+> Changes:
+> v2:
+>   - Keep the fallthrough to TCP_FIN_WAIT1/TCP_FIN_WAIT2 instead of
+>     duplicating tcp_data_queue(), and update the commit message
+>     accordingly. (Suggested by Jiayuan Chen.)
+> 
+> v1: https://lore.kernel.org/all/20261208085242.826100-1-xuanqiang.luo@linux.dev/
+> 
+> This issue was flagged by Sashiko as a pre-existing bug when reviewing
+> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+> 
+> Reproduced on an unmodified kernel and verified fixed with the packetdrill
+> selftest in patch 2.
+> 
+>  net/ipv4/tcp_input.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> index 61f42203dd29..deaab2efb6be 100644
+> --- a/net/ipv4/tcp_input.c
+> +++ b/net/ipv4/tcp_input.c
+> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+>  	case TCP_CLOSE_WAIT:
+>  	case TCP_CLOSING:
+>  	case TCP_LAST_ACK:
+> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
+> +		/* A FIN has already been received; ignore segments at or
+> +		 * extending past tp->rcv_nxt.
+> +		 */
+> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
+> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+>  			/* If a subflow has been reset, the packet should not
+>  			 * continue to be processed, drop the packet.
+>  			 */
+> 
+> base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
 
