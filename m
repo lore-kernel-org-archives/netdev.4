@@ -1,97 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365561;
-	b=v569qXQ/vl3+2TS8qqJY2UPEBxHg8jHBEkjHPkifkGBsw/rdOLyAYY8VIuN+GzsGuQOM
-	 8eDxML/n5a3cuTky2i1H3qr+jIWc5vfr38LMXsGQmq9aEddWLd/xi4BejToAE0lSvzArs
-	 msbEbB8CIakx3k9xKZsQXdrlx6HsInAJP5h1utGPScfL6MTdv9oJZVOfTrCsxnKincJpJ
-	 iQhHXP7XLT4Xxk13Vb/uXrNaQwsi/7uWVu2Rpr82+RpHD3qGXs54Ww/GhkHa6E3nLsQPW
-	 RCoUOK/oMz6/1xBnZlitkczNgYcGMLBwvZ65YFP25cYdh4nA7N0ovb9xEYih3kJrvng==
+	t=1797365556;
+	b=uWEHvXJWkkv26rZealbqo1h4yWCFzkjkWfc/SFcrle64cpOHweoX3tNsf6rLk6QAOX3X
+	 c1yB7uXOSwmnhDqwGNaReW4gjIp3k9+LCjoHrc6VzejQnG0TWAFXxsZVz5ipTKS4fAMUj
+	 eCKvzgIjnPGxdsiW7YXftQZMxRhMuGr4Teec5U0v3OIGRgUuToGHoIqdqLyw1/D+TURy6
+	 2vynJ9YnsOLtOz/bgTjq+zymmOInHj2tYq9VpiuNf1oDqmTcm4Efr7WgN/U2Q5LM+Cp+Z
+	 WwcAKojIFG9ftoMUeugJZXgE/oAb8yFuVXJA+EG6Hz1fI+nLC3e/gszeBJTw+ASS9AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365556;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=D0mYeDJXxf1aMSBmQjjueVjC5zsWwk10cvrz1CZ7Vt4=;
-	b=38IXps0zNH1bp6ZFjyKhABOV5U0SdJpXYNdV3lUv4fd9VZDDpZ0b8MrsFmZDeK2wGho+
-	 WdqhRYjcKbtr79nJQu+d5LLFZcwjej4Ts6xYDx9Oou7BF+yLsexJC7SdgSs5uJggCix7W
-	 ixhtDCMyBKw+g8/r1d/Rgga0+st6iGfQrVqRT9xP23QoUG9sUN30RqaD0l32vNqYDpPdE
-	 BlFW4wlzsiVqsHvpavpa3FAspL02xhX6LPrWetV40PDK0tdARjjTBYqJ+KYoN20hw1RPO
-	 QOQWVl6kvralkVCi4vdzXXHYa5MFEbDgvc/W/UoEU1EdZZcqENIhg4m6fG2/kO9Ce8A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AW+qQSAbN3HZcEJSLaLId7wAStPIwKsublc761Yj+i4=;
+	b=i3NKL4xIR2XjVCX7Xy7TSiS3aq2jKCnCQ0UjakQS30YFDdDG2/j7sXmhyHV48ObF6SDL
+	 Z3Pr50Kufi227MLUhtU0dHgPXG6jA71qj70s9s22mOXjNNMHeFPCzL/0aWNa1Ptrfcs/F
+	 AvkkhwkyUoWPbenTeueOTm6nV3jr/wnMs0HBXC5ZX2AcPP+MpuZhyJzD2YCaryOhNvCIE
+	 1NdjoasIbUlTPymPk/lG02F2vleTwKoZ5g7iI7nceXxjbLQxvdLA8nWkL43iXnfL7EPgB
+	 NiJXb3OljZHq3cw7GP7SYZffYsY4ohNtM0JlmYhaAPfb4iX6VHjdCgcdFSfxnYnYTPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ikotaslabs.com;
 	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=eNmP966Q;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=mCToZswS;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E439D606A336
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:12:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E439D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566FE606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 566FE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=eNmP966Q
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1c01e6581so866790a12.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:12:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=mCToZswS
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso706905a12.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:12:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1797365560; x=1797970360; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D0mYeDJXxf1aMSBmQjjueVjC5zsWwk10cvrz1CZ7Vt4=;
-        b=eNmP966QyXRvyOzhyVjKoB+9Thw5qLjWxoWeYfYhV/xAyt/FoYbcmoq3vCG7KYeOCg
-         HbPr+k6MUbg2NdPBMXttxqEP/6ecMU1z77lML7xZo4rFM3ZAamO7WpAiT7teptoQs5bs
-         nCsww9NI3RVdZ+hKElzeTUoU7aHLSeIviX4LPfjMYUD1RcPSmP1y+mLHdhpp5T+RJBL1
-         LQQIIXR//8GUDbSsiEjSRNirAtLwigQuggFlLwpDTnx9xIseRstMJu9sAt79NX56kFgo
-         auNJVeiHCC091D6eRpKRyqoB4MtC6BY1twWUd1GLyAh8zdmxQjb9j59EQKpBR1MQ4XMu
-         EDQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365560; x=1797970360;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=ikotaslabs.com; s=google; t=1797365556; x=1797970356; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D0mYeDJXxf1aMSBmQjjueVjC5zsWwk10cvrz1CZ7Vt4=;
-        b=Krv/HmGICXyRm0BiQ00tImPV05JHMMqW3WYOymGkiyGWGztQTy+s9ukqj9cy2w3Xje
-         wthgOSIvO8tX/+vRMdcHjdOtOqET06cxRZClkrtlk653lXrZhApshSlQQjQPYLa9R8aM
-         zhxDWOfz8hIbU+/7cJIM0g7CydnRwretPeHd54rTbUoYYOQbMoIxFlE8ZTZlTPQkdv3q
-         BWpejM5jqOi8MrgaQ7/uRJvfkQjf5dGva3VkJruAtpiVR1JKeqIGrS6aJVT+bwm25XsQ
-         XigUym+zgsDu99lXzZx2px1QP+ai03QvnO8/rfFkDI0RZ7XzyuD8ZscVF0MdDbJr9kSQ
-         u/tg==
-X-Gm-Message-State: AB4q+uGupyy2jdyLzzHyE0NX+1B7krF2X6yJSmNc2AXs2StRSVsZh2wY
-	gXUukYjB9TdIQF5/AXnFhwNTLaBF2Pio+6ZN/3IwSEZge4fswPZvs5xt4PGjQuK9U6/S7dYnr4v
-	N44rqdAO8
-X-Gm-Gg: AZFdTZe48418NjV7ps20HdPkWgrDrcjcKJS5hRE/QgyzYw3oI5623Gwak+UVvWek3cs
-	dR1DUwVnbJ/QwD12UaVe0TdcGM/Ersb5uKzt9FRHO8t5YF8UmGCYMnnhhPuW4TEqsu66B3MNyI0
-	i1JzFDWpH9EWlOdWEdTIpk8CUGsu+Pf6Mb3C6ZRoPLMaLTmVOjUWSjhfiYvTlqjdNZIAUqN5jcM
-	ey8vdFAOXEqCabB6FDlvozNJL+q+aHK5z4cLmewXzU6Glgmbk4AZ58JP4EG74VLXuqTJymZ1kr/
-	C4WTuGhT5G6IHckkqFLoNUZcqb3Q0SNqZGQeqcbLamw6iKK2kwX240InUoJJTVy83Q0znoPpdIq
-	ep1ppJ3dIPgVXCOCgk6BqQOP0eIQcGs/wTc+8RLAxiJEgJ2jp8xcHF/7PoYDcy2ylfwANeIzfZH
-	X2TwhAwBfPX5S0fMxeqgwiNies0QvRVUdpdlDTBIpcVYXL6tKanZebHHHUmt0zNl0htyJXndpb7
-	Qr0WM47EqCwxOid6cYfJVR71wyHoar3mCSrPz3OIOUuKv+u9InURQx8z9p0KawF5h8U/DAzApdQ
-	AGU75Cil85senPe1U3CWO/ZZyPAcgQiWj3d8VVT7lff+1lQTGCKFgqqaPG/jOJFawPE/aXjvbzb
-	IMbtd2L4/Tpaum+1oZmYB0v4AXFIYyRVFsDkDEAON5rqQfCJEkBIkQP20mcvIdFik4+BtmK+n4U
-	xIT7VthqBhwIU=
-X-Received: by 2002:a05:6a20:e211:b0:425:7c5d:d6b4 with SMTP id adf61e73a8af0-42831fbcb2emr405163637.66.1797365560103;
-        Tue, 15 Dec 2026 12:12:40 -0800 (PST)
+        bh=AW+qQSAbN3HZcEJSLaLId7wAStPIwKsublc761Yj+i4=;
+        b=mCToZswSxpKYtXr/nExkkuVkzfwUo//WLWPCKjTMW9l9JvwWa1e/48qnaqCGjbVAFJ
+         e/fxw4gl5Vnpnwhm8j/RqfeJ3cpqcOUt0gbEeVQDmmf91+6T0UubUhEbMktpKmtvOIt+
+         BXoNttqVqFFPYOxCGrow7lt1g49XQZjYBXaqKK6hZpghO9Z/BTPgse4V5vxRd8Zu0/L/
+         LRClplWF53qumcLpw3UBve+XCcdltSN/72CL4sBACY0jt4/7/VBWtS6pAbZ9NvcBUt3F
+         1ey+sVtZR4uhsa3rdpWxii1RpL+9SeDAAPZBrYo3DnVvzDn6RB1bhakGka8p2cZp0PJV
+         wM8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797365556; x=1797970356;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AW+qQSAbN3HZcEJSLaLId7wAStPIwKsublc761Yj+i4=;
+        b=TjDgFa9mRJfc2RsEEDol5QQrdno8XRcJe/ozrmSayy9gXz9sXaDwLlOa/rPHdvlWbU
+         sbxn1XvHRhxfRu7hgS5wjfjYZSZzUlLn6KCHwQ9AAf1Pul8ZGfB91xCb9IPAy9NNWwQw
+         DLW86/5F2JBCMrra28w+j2HbMZIjILCSUZ6e9rdpCuGJQu/99Ol+BW00us0iTCX0iFiV
+         nKQBmNLZ3kSmlNtolLOshRC2nh8j+oo+/ap4LAQXqmknVgqPHGbdwJQHa18LWctYykyG
+         pM1r2nmmjfeyG3PqIrT9gVDtyXHCcBbCOG+fS7rZA5CVigMMKIvrxuXhW3TCsN/iJLJi
+         agNA==
+X-Forwarded-Encrypted: i=1; AL+hErFHH9FYPAV9O/SNK+J1pUtg2Pn2vmZoNwKeJrDhAIZ9/WmcSYHcfMRVhGaE9dWYvtzIAXGUqH4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKYbRdNTIhoQ/e6oKNED4yqQzaOlhbPplfukFMSlWKsewnidz3
+	M8Hh65CVo57sDtXUA/3qPiWhJgxETz+d9iAfUVCl+iG8xRUongh+8lTmd+zwYDcWkzx0
+X-Gm-Gg: AZFdTZdMDlMf9+auLBxusntCcRsm/yIVRLueCF/P7c1j9uFd65stPQUVXh+I6dnkvFh
+	8R7vljnpGNzPCHb2m+tX7o/xDDVLRvX4TJl3CHV3x9s8VyoAViEvGRsziL09IlzMYCYVU/dswVr
+	EJrw6wXGIoPnIMBA8XhQfyNRWWUk+yzLoDBv8nCiF26iwFBT+MXwongjN1MDsB7D1JX7S14SMfM
+	xEEzJ3DC4laR0jjmyhy56SC5011gQrBefKGR4G/p8DWeMsBm/N+EO9OiwflTrHck3rUX1gWnfeR
+	M630TESC06ANvLGNqzS0wUplZs0yVPV/GTy8yRBdMl5oDkOmiuHzIBpWk3c6ldEzIRze0OKMlFO
+	eKms7Z2Qmgrl+Qo04VSb/+fBBg7aQ9koFw3CqJyiJMDoB4phGqcq+ZjLkFwxGPw34Z+bd7hMITf
+	XeunKXVqYYNIwZt9PJ1gF2Xft6O7Fp41OqH97Dt81Z0JuGX9a4EPlCDRkR7hVbmZAFCvO+PMvKv
+	XHaj8cfoU8ttEGrgq46TEYFAU6nH8ROT4YQOETCnn1EFDadjKmlXEgy3qT3PWtbDcgiYyBaEhOi
+	BIBP4C13jbuReyg/tavi4EspRKa0CBUuNXxXKL4ya48gWc/WVNQ8vN9SMAYQhJvsnHU5aa8FlIB
+	cviWZMQlPHrZy7Rulx/jMvY5euMYyA7u5eOK7IblrUYgPamzVrKQFs/pRcMotqXCTZEeSX5j9XL
+	U2moqSmx3/dOAN6UoGhE3VoimxY9k7moegKQ==
+X-Received: by 2002:a05:6a21:e105:b0:3e2:8c04:5f57 with SMTP id adf61e73a8af0-428316d7c4dmr329882637.73.1797365555627;
+        Tue, 15 Dec 2026 12:12:35 -0800 (PST)
 Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da589ae3sm268413a12.0.2026.12.15.12.12.38
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da589ae3sm268413a12.0.2026.12.15.12.12.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:12:39 -0800 (PST)
+        Tue, 15 Dec 2026 12:12:35 -0800 (PST)
 From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
+To: sgarzare@redhat.com
+Cc: bobbyeshleman@meta.com,
+	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	willemb@google.com,
 	horms@kernel.org,
-	kory.maincent@bootlin.com,
-	vadim.fedorenko@linux.dev
-Subject: [PATCH net-next v2] net: validate interface names before requesting modules in dev_load()
-Date: Wed, 16 Dec 2026 05:11:43 +0900
-Message-ID: <20261215201143.1215691-1-ryosuke@ikotaslabs.com>
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	arseny.krasnov@kaspersky.com,
+	yudai@ikotaslabs.com,
+	satoki@ikotaslabs.com
+Subject: [PATCH net v2 2/3] vsock: clamp SIOCINQ count to INT_MAX
+Date: Wed, 16 Dec 2026 05:11:42 +0900
+Message-ID: <20261215201143.1215653-3-ryosuke@ikotaslabs.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261215201143.1215653-1-ryosuke@ikotaslabs.com>
+References: <20261215201143.1215653-1-ryosuke@ikotaslabs.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,60 +111,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-If an interface lookup fails, dev_load() can request a netdev-<name>
-alias and fall back to the bare name, subject to capability checks. An
-invalid interface name such as /x.ko can reach modprobe as a path.
+SIOCINQ writes the queued byte count to a userspace int, but a virtio
+stream socket can queue more than INT_MAX bytes. In vsock_do_ioctl(),
+the s64 count can already be truncated when stored in ssize_t on 32-bit
+systems. Even on 64-bit systems, copying the count to an int can produce
+a negative value.
 
-Call dev_valid_name() after the lookup miss and skip both requests for
-invalid names. Preserve the order and behaviour for valid names.
+With INT_MAX + 2 bytes queued on an unmodified x86-64 kernel, the ioctl
+returned 0 but wrote -2147483647.
 
-In kmod 34.2 and kmod 10e8668512e3, modprobe treats an argument as a
-path only if it starts with "/" or "./". A dry run with regular files
-present looked up x.ko and netdev-x.ko by name and treated /x.ko and
-./x.ko as paths. dev_valid_name() rejects slashes while allowing valid
-names such as x.ko.
+Keep the count as an s64 and clamp it to INT_MAX at the userspace
+boundary. Preserve errors and leave the allowed socket buffer sizes
+unchanged. With the clamp, the same ioctl returns 0 and writes INT_MAX.
 
-Tested lookup results, capability checks and alias handling with a stub
-module loader.
+The Sashiko AI review agent found this issue during review of the
+SOCK_STREAM receive fix.
 
-Codex assisted with the change, tests and editing. Claude Fable 5.2
-drafted the v2 description from the change and test results.
-
+Fixes: f7c722659275 ("vsock: Add support for SIOCINQ ioctl")
 Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 ---
-Changes in v2
-- Document when dev_load() skips module requests and why.
-- Explain how modprobe handles bare names ending in .ko.
-- The logic is unchanged.
+ net/vmw_vsock/af_vsock.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-v1: https://lore.kernel.org/netdev/179706591595.3321089.17649596030946817700.dev-load@ikotaslabs.com/
-
- net/core/dev_ioctl.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/net/core/dev_ioctl.c b/net/core/dev_ioctl.c
-index f6029f60c1dc..4649f48c8cc3 100644
---- a/net/core/dev_ioctl.c
-+++ b/net/core/dev_ioctl.c
-@@ -649,9 +649,9 @@ static int dev_ifsioc(struct net *net, struct ifreq *ifr, void __user *data,
-  *	@net: the applicable net namespace
-  *	@name: name of interface
-  *
-- *	If a network interface is not present and the process has suitable
-- *	privileges this function loads the module. If module loading is not
-- *	available in this kernel then it becomes a nop.
-+ *	If the interface is missing and the caller has suitable privileges,
-+ *	request a module only for a valid interface name. This keeps paths
-+ *	out of module requests. Does nothing if module loading is disabled.
-  */
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 360e1c3d4fae..f53f58b6f1dc 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -1591,7 +1591,7 @@ static int vsock_do_ioctl(struct socket *sock, unsigned int cmd,
  
- void dev_load(struct net *net, const char *name)
-@@ -663,7 +663,7 @@ void dev_load(struct net *net, const char *name)
- 	dev = dev_get_by_name_rcu(net, name);
- 	rcu_read_unlock();
+ 	switch (cmd) {
+ 	case SIOCINQ: {
+-		ssize_t n_bytes;
++		s64 n_bytes;
  
--	no_module = !dev;
-+	no_module = !dev && dev_valid_name(name);
- 	if (no_module && capable(CAP_NET_ADMIN))
- 		no_module = request_module("netdev-%s", name);
- 	if (no_module && capable(CAP_SYS_MODULE))
+ 		if (!vsk->transport) {
+ 			ret = -EOPNOTSUPP;
+@@ -1609,7 +1609,7 @@ static int vsock_do_ioctl(struct socket *sock, unsigned int cmd,
+ 			ret = n_bytes;
+ 			break;
+ 		}
+-		ret = put_user(n_bytes, arg);
++		ret = put_user(min_t(s64, n_bytes, INT_MAX), arg);
+ 		break;
+ 	}
+ 	case SIOCOUTQ: {
