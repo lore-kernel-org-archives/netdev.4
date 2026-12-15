@@ -1,63 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341780;
-	b=EJEYhWNY+tcKtVJGcisX5zdxIL4/puL+Jtne4zuKP/zEjtA79P9PRbphv1avdp1gw/+x
-	 S7N/Yru+uZhGD0zolOVDBT+YKJQ8CKkJIv24YycrBhhn9JHQsssdN98MqHoBhw/9rfO2d
-	 tOrRbIdAVHqgdrf4B0oY/Yjq9uvBcIYdhPNWmRBDdI82cHspxCdscpvfZQwhMEs6zo1Rt
-	 1FIRBwDzObgurK09gG5QUyiU30yDB1Emmr4mVQrQ6ty8MiTUdsImR0ajy2C84qo+7dw36
-	 7J7yqU2ouYH330qPtDPOtiSx2jAGcR2eULtd9d19md6w+kHvGepy+bJTfETMyz6oUWg==
+	t=1797342087;
+	b=5TNL1Y64g95tfK29t8iPZOLwJX9aZG1LXfxxuV9bfc4uatqyRLChwbdor2EuUvA/dMv/
+	 aZ8OP50RM+O3JaSc8EiWlEPVHp5akXgzDEY6v62XvGWHbWyEIW3NMQgVlBoz7S7p6QBUy
+	 qh4JKL2XGnCu93woty1IofVmZHvbWQcvGadX/54dwZd7HuFYDvE802Q6ThOuNcAh/XRWl
+	 PLwmhQbQhVu3eIdUN4IIUeybdK4oQ4h4CzqEG1GNQEAWhl2SF+HOT8zCndyWXsWIBPZOG
+	 rSNi72Ti7afpCUYXQKyRPKOiqF1rFbQvsHYYJB8p27uOmNZ3hAYvenKeo1idH1IlYOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341780;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=o8Alfs5plZEbKY/2Z9oxyRA1BJPK2WE/SSjMXnxF160=;
-	b=nsF3bOOkTFNpVINebfaDc4sdnR0ZGt+QtoXc4XvOXA4FLDTw/+AJHcmbKroxFnOHCMLO
-	 lfxg5u6AJl18aiI+lSKkM0UuhS1LUpcGPKVJUMmB5hJJ60G+bXrmw4WLeooIdvj2sMMZi
-	 LzqQQj8xPRZZ6b6B7NJSunpawz5ni5NdCwcja7vKfgygquj9ixgEtts24xjIVPGMAyLMA
-	 Mk7dXzNgW4ABqa7wgDtm+RlzekpId/ip+F2J9IvpUMnENq2prt7gMX96S9dnvAstdnrSk
-	 hwOpPv4bNQF2PAxkh3cTu9QVfnl1g2u+9qhMRpfX/fK7JvqPOkp3y7XH6dK7sg+TTvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342087;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=9q2fMtoam6hxSgpwgTWqj4nkyVlQ0lO2gJp1zjwlsJs=;
+	b=QEzcGZyVKSamiiUraZKrPtsPujpPzftsu5ZOZBmYLFYz9VFqsZ4wYApakh1D3NQWoA8J
+	 15MJk4Pnhv5/dDaQOJ9ApQQCoaXGxbISLtecsLpeADf9HfV6tTCLUhanrEZcvy+1LJ+tn
+	 UWE0ORmCLgh+rFKAvyUgIyxUOu9gN7fCUjcGpqiRicVt8AQ3tP52tcrDaWvvmMsNmDsUm
+	 w7Fms7KWVnPEdZVqhPq56LoIKsgF0XF7g/WZU31bHFNndy4w28NJPk3dMJNxgD6jv9UVW
+	 oFfLIf0/olQK6dEM0kXZ/zOTHhZEx4RhMdRAV0zK0WcpvMjqZPKddAH3HL07F83aq4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1xir9wj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MT626Rkc;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8C4606A31D;
-	Tue, 15 Dec 2026 13:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A84606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 13:41:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A84606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1xir9wj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895541F01564;
-	Tue, 15 Dec 2026 13:36:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341779;
-	bh=o8Alfs5plZEbKY/2Z9oxyRA1BJPK2WE/SSjMXnxF160=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=R1xir9wjzGJ6CZD5QiRbfmUyx8Q07GaKH9IEjiMLN+Q1xdKvQJSq6Ql1zqxxS0qOM
-	 wuOet+g1QUyDbZbiFSkJ74PxeQ0RguoHrqn+Pao+8QrIXkvQUX5Fp9dFYM1FGZN4kB
-	 lNeSFX5aovta12gIJCg5cv2ymWXKG+0dsAVUmOU/vszcDZejjOCQk482eKXMgpWsfD
-	 aqj0XqdGLf+GyEhtDbp4gOUvI3qjRjam00vXjuzB5NnlL3P5H7fqIZXSWmxJ5dXX8C
-	 RXOeannpP3cGgMQF91PKigtPkoh8c2oFXUczyhSaGjLhv+Cm214urf+mApZgeweWjz
-	 qLBRI0Ktf/4JA==
-Subject: Re: [PATCH net v3 3/3] bnxt_en: Return XDP_TX fragments when freeing
- a TX ring
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
- ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, horms@kernel.org,
- dw@davidwei.uk
-Date: Tue, 15 Dec 2026 13:36:18 +0000
-Message-ID: <179734177811.3136.11441517660048962287@kernel.org>
-In-Reply-To: <20261214133447.3099126-4-bjorn@kernel.org>
-References: <20261214133447.3099126-4-bjorn@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MT626Rkc
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpdVn74rKzKtwV;
+	Tue, 15 Dec 2026 14:41:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797342082;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=9q2fMtoam6hxSgpwgTWqj4nkyVlQ0lO2gJp1zjwlsJs=;
+	b=MT626RkcE79FE4gED6QeNA2mRp4JbCyM3dr7AqlsPahN7Exa08M7GS28elxQeSTQQX5lks
+	uczwlMrWgFB5ZTtGzzPjOL5VqyOpHs5CGmWjIaDTbU093RZpetGlaYN64YvJ3wklpdaC5S
+	nIaVe60Ksa5kJTox0VEK3Q0bWgbBAZ+ynuz4Y9Y0hE1GIuQHbc1tnmFEOJfSAlMe+6Poid
+	QEfNd/RuW7v2HbwOz1mGC3K9m8Y7JO/WErx8UWkMsP3bIyVstBko3AYzEAHeMyVumCwGYm
+	YoMXG66prYcLEX8RAMMPGeqnenqYfOFOxugidEChX9GLYJqY3tAhzoL9/oW1JQ==
+From: Qing Ming <a0yami@mailbox.org>
+To: dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: horms@kernel.org,
+	alex.aring@gmail.com,
+	netdev@vger.kernel.org,
+	benquike@gmail.com,
+	a0yami@mailbox.org
+Subject: [PATCH net v2 0/2] ipv6: rpl: fix the in-place SRH rebase
+Date: Tue, 15 Dec 2026 21:40:03 +0800
+Message-Id: <20261215134005.64036-1-a0yami@mailbox.org>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,122 +76,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 9d08b8c001e91c0a3ec
+X-MBO-RS-META: qbdb3m5ao4tponyzxnu4zxhshuc7xbqq
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+ipv6_rpl_srh_rcv() drops extension headers before the RPL header when it
+rebuilds a packet for the next segment.  Patch 1 preserves that header
+chain so IP6CB offsets remain valid.  Patch 2 separately protects the
+MAC header while the chain and RPL header are moved.  Hui Peng reported
+the overlap when the RPL header shrinks [1]; saving the MAC header also
+handles the reverse overlap when it grows.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Changes in v2 [2]:
+- Preserve the preceding extension headers instead of resetting IP6CB
+  offsets.  The v1 reset also broke RPL segment continuation.
+- Split out the MAC header overlap fix as patch 2.
+- Include the decoded KASAN backtrace in patch 1.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On patch 1 alone, the KASAN out-of-bounds report disappears and each
+packet visits the routing handler three times, but the MAC overlap
+still makes UDP checksum validation fail.  With both patches, UDP
+receives the payload with the hop-by-hop options intact; the test with
+a growing recompressed RPL header also delivers successfully.
 
-- [Medium] The commit message and Fixes: tag describe the bug as limited
-  to the TPH queue restart.
+[1] https://lore.kernel.org/20260919210618.3028986-1-benquike@gmail.com
+[2] https://lore.kernel.org/20261210142959.254926-1-a0yami@mailbox.org
 
---
+Qing Ming (2):
+  ipv6: rpl: preserve the header chain across the in-place SRH rebase
+  ipv6: rpl: save the MAC header aside across the SRH rebase
 
-bnxt_en: Return XDP_TX fragments when freeing a TX ring
+ net/ipv6/exthdrs.c | 33 +++++++++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-This patch makes bnxt_free_one_tx_ring_skbs() return the fragment pages
-of in-flight multi-buffer XDP_TX frames to the RX page pool. It also
-changes the TPH queue restart in bnxt_queue_stop(). The TX completion
-ring free and the TX ring walk now happen after napi_disable_locked().
 
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index 00a2d5b36c111..5e8ce7cffe861 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
->  			continue;
->  		}
->  
-> +		/* The head of an XDP_TX frame stays on the RX ring, but its
-> +		 * fragments go back to the page pool only on completion, see
-> +		 * bnxt_tx_int_xdp()
-> +		 */
-> +		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
-> +			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
-> +
-> +			last = tx_buf->nr_frags;
-> +			tx_buf->action = 0;
-> +			for (j = 1; j <= last; j++) {
-> +				tx_buf = &txr->tx_buf_ring[(i + j) &
-> +							   bp->tx_ring_mask];
-> +				page_pool_put_full_page(pool, tx_buf->page,
-> +							false);
-> +				tx_buf->page = NULL;
-> +			}
-> +			i += last + 1;
-> +			continue;
-> +		}
-> +
-
-[Severity: Medium]
-Does this branch also fix an older leak on the regular close path? The
-commit message only describes the TPH queue restart.
-
-Before this patch, the walk skipped XDP_TX slots on every path.
-__bnxt_xmit_xdp() never sets the skb/xdpf union for an XDP_TX head.
-bnxt_xmit_bd() only records the page on the frag slots:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt_xdp.c:bnxt_xmit_bd() {
-    ...
-		frag_tx_buf->page = skb_frag_page(frag);
-    ...
-}
-
-So the existing check stepped over all of them:
-
-		skb = tx_buf->skb;
-		if (!skb) {
-			i++;
-			continue;
-		}
-
-The close path seems to have the same problem. The hardware TX rings
-are freed while NAPI is still enabled, and the walk runs afterwards:
-
-__bnxt_close_nic()
-    bnxt_shutdown_nic()
-    bnxt_disable_napi()
-    bnxt_free_skbs()
-        bnxt_free_tx_skbs()
-            bnxt_free_one_tx_ring_skbs()
-
-Three things use this path:
-
-- ifdown
-- reset, through bnxt_reset_task()->bnxt_close_nic()
-- attaching or detaching an XDP program on a running device, since
-  bnxt_xdp_set() does a close/open
-
-If multi-buffer XDP_TX traffic is in flight, the frag pages are never
-returned. The RX page pool is then never released.
-
-Frag transmit, and frag recycling only on completion in
-bnxt_tx_int_xdp(), both came from a7559bc8c17c ("bnxt: support transmit
-and free of aggregation buffers"). That commit landed in v5.19, well
-before fe96d717d38e.
-
-The commit message does mention close, reset and failed open as running
-"the same walk". It mentions them to argue the walk is safe there, not
-as paths that leaked.
-
-The patch carries only this tag:
-
-    Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-
-Would stable trees that have a7559bc8c17c but not fe96d717d38e (6.1,
-6.6, 6.12) miss the fix for the leak on close, reset and XDP detach?
-
-Only the bnxt_queue_stop() reordering depends on fe96d717d38e. Could a
-second Fixes: tag for a7559bc8c17c be added? Alternatively, the patch
-could be split into the XDP_TX walk change and the TPH restart reorder.
-
-[ ... ]
-
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214133447.3099126-1-bjorn%40kernel.org
+2.34.1
+
