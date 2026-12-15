@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325858;
-	b=M3bzMkwhpR6/FK88jNwi8jjDY7FZk0EW3l5y+2ICoTJoF7+drjhHvjfzjBH4ESEIUPuM
-	 +wRqQv173Ag6Uqfk+Nf10m2f3I3m6NGx8PwZ2GCxXyO6g4iwlrEDSmW2LieooWUyRqCAd
-	 pKRwYX+/gcWzwe8QNjXWGp+uhdoM7ZXrhHxFYQrLRWZ+ni7J+fKDy4DiRPrQChwSnQG8h
-	 V+xpD4kYfTTLOmsGhhhVQPkrv2hP3UKln6EMEM2Bb1I45d9VqFTr9sUrfPX+TBdUYPZZy
-	 EgcrWsU56PE0a2TiqozWX6P5cBx2ZdobDP4NW9bfKEjpPM4KIQemLYMkLk/S0pCrP4w==
+	t=1797325861;
+	b=rKn2Lm7J4pHq/5qwydmKQCw3CJipyxIG+j+WNADSaQKjaOIctPFxP7cBKsEFUozuonOc
+	 y5S/k3n0y5FoSZdAEh21mT0O/MGbmmBA8AZrhbWWKYErV3G4Ed+nYZ+3UjkXOjoj61BSH
+	 bYXwoq4oIV9o7S2J7Nyw/89UDPU9S8Z2sWEgEyGMaTTAAYTVjLSALmbodj2o59ugXhWR7
+	 4Xh6e4JFDjmEUm9/nPr2E5on6wNqxIfrOl97J/qxFgv83oq5fNM1a8o5rFK4SURZLiud1
+	 PjlWxk2hOBOj4d+NlDVpQgzkdF0mMjdbCUAi+fZBc7RhriyGb+0yprpsKPbptLt6O0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325861;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=ahxtrK0LLDRHYOohwinNhi6oI9Sj4enLoKV33qqmstY=;
-	b=vB9GlbccbK78LXKlkFjlVaYP+laF7bNMfZ1c9so3u74EEMamZOAYjBnWjxklyJ7FK5j2
-	 bT49sw02bytZH5Gcs5GBjDgfnIlCmxfHbGvEeqV8QSnixCAq8T4z/h2lMVtHmYJAqcuRW
-	 7OcFesxbqJcUJsTT3XfnZ9itoriQtgvO0/pXJIr7yMlwNxYDORTBbersd0kh2DWTqjyxZ
-	 FDGyTYuyAl/014OM4gYhS9Xwfe4aO+jodJsoE/f0XnARnpuyntsO8GTOX4wf9Y10LgWFR
-	 /OSwoR7alSrQSS8c7p8DbDa4hePfdpmqxgPENc9s1QRkJDRrpYLDuQcYK8jBFHoBy2g==
+	bh=icsRmhCTU+ynSISVN3QrI/ji2XMrJtr+MJNS4JoI7Qs=;
+	b=Qsp9GEzHPv87mCuqe4UvmLOhlB6+9BYNJC4c4nkhEPFTIonhkT1Ow8u3qoXEQIY9pwSx
+	 d24saRg7Bcqw8Z55ZNUA5IYf36OcoETQh1JQfI7BFq1EVcwJAbubcPk76ja9gHybg5Pe7
+	 iFyArhp4h59EV/5oQ+B4UBFZC3GOrPNuLieyJjwCy+gHeSvCZZJsKSgyHMYzBLD76hY+m
+	 kzGaPhWHw0rgtJHuHO3UVfUnRYzx6jdv76qco9LCOM3EaYNz1yz82ymoFv/ph4iqkwJM3
+	 zAC4+4j3epPi12Esy5w2WFVwLHeelhVKPKtsGqeHAcZu/S+ysRBj0oJXBvf5pmlri0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="wNB/juPv";
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=EeugpkGK;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E43606A32E
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:10:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E43606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD04C606A327
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD04C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wNB/juPv
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=EeugpkGK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797325857; x=1828861857;
+  t=1797325860; x=1828861860;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=roqX68by+SerkgucbbET5ShHvlZJTrbRFdNnYmXjlSw=;
-  b=wNB/juPv1CBrMTetGzk/EDe/iuykUVceNkHgfKTOiRc58i+zh6ApSWc/
-   qHSX4hrLgTcyseoLrkwkOOcOCjhTBepVxLN/xjNzJVWwW3jXB5UsbSdGJ
-   yOpiMEl+Cyq1df6Rn7RfPgZKKsxCNEJNwEslLQ/ImMIuBhMwFLbvWQoo/
-   C4CeMm7eQWpJsEFPRU+l32KcbPb6b4jCcrHWK3PaazDcwm7oMZwCZmEoM
-   wE09nwcFqE9pVllRm6nQ4wASj6j02v8OvYJEYL8eZQ+FdeQj6nk07IUfI
-   397r4GWYBI99Xs80oMCKjLbrBvxya8yqIHlA/jacXIYybnXd7Kn0LhRoF
-   Q==;
-X-CSE-ConnectionGUID: rsgOluyQTdum0taZBaFrTw==
-X-CSE-MsgGUID: KV5GuAVdTiCQ985Ii67MfA==
+  bh=KpSTSoEsXlVSmfTwcaDpbyRA/mMrWYxoXuO63lGt7hk=;
+  b=EeugpkGKO3NGtAwCxZ/cxtcIRdHxEi7B2lTMIPiiAKlQ/MxSgErMxSki
+   Qkquq/EzBTz/6Ynxw4rfqUr0VQqJq2+b+RL+NH9DN6JZ6KxihTcUynuO5
+   Emn7c3dzmLAM8vzuztUOwul7oWXvXzUqxGI3yZiiFgy2Zj54ZDZg26Oo/
+   2WkAyx11LTyEdusc+GTnjOA1rKdmtIFLvIMXGoCe5Cez9X1iCxN/Y12Sd
+   q2GBEpySMT0fQJFQVAzy4E1SuKBYvrisvfpw+aelnB4TCQ6d4cMwIvpXM
+   oooYz+dxE9lg/fpgI/etEe1McifDXFMzRpOpuZPMcepXQAZk4P9cPQvtG
+   w==;
+X-CSE-ConnectionGUID: u5oZdU2TR4+wff4lqQCH3w==
+X-CSE-MsgGUID: gydDtOn6S+ygwWZRRGManQ==
 X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="68129969"
+   d="scan'208";a="78940154"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:10:56 -0700
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:11:00 -0700
 Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
  chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Tue, 15 Dec 2026 02:10:56 -0700
+ 15.2.2562.57; Tue, 15 Dec 2026 02:10:59 -0700
 Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex02.mchp-main.com
  (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 02:10:54 -0700
+ Transport; Tue, 15 Dec 2026 02:10:57 -0700
 From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
 	<jensemil.schulzostergaard@microchip.com>
-Date: Tue, 15 Dec 2026 10:10:04 +0100
-Subject: [PATCH net-next v3 03/10] net: microchip: vcap: index rule ids
- with an xarray
+Date: Tue, 15 Dec 2026 10:10:05 +0100
+Subject: [PATCH net-next v3 04/10] net: microchip: vcap: add lpm vcap to
+ autogen vcap api
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,7 +78,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261215-sparx5-l3-fib-tracking-v3-3-5f6325333bea@microchip.com>
+Message-ID: <20261215-sparx5-l3-fib-tracking-v3-4-5f6325333bea@microchip.com>
 References: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
 In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
 To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
@@ -92,413 +92,1381 @@ CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
 	<jensemil.schulzostergaard@microchip.com>
 X-Mailer: b4 0.15-dev
 
-vcap_alloc_rule() picks a rule id by probing ids from 1 and walking the
-rule lists of every VCAP instance for each probe, so one allocation is
-quadratic in the number of installed rules. Every lookup by id walks the
-same lists.
+Add autogenerated VCAP rule encoding metadata, and VCAP parameters for
+the LPM VCAP used for L3 routing.
 
-The id is picked in one vcap lock section and the rule is put on its list
-in another, in vcap_add_rule(). Only listed rules are checked, so two
-allocations in between get the same id. All current callers hold RTNL, so
-this does not happen today. The sparx5 LPM rules that follow are
-allocated from a workqueue without RTNL.
-
-Keep the rule ids in an xarray in struct vcap_control. vcap_alloc_rule()
-reserves the id with xa_alloc(), or xa_insert() for an id given by the
-caller, and the slot holds the caller's rule as a tagged pointer.
-vcap_insert_rule() stores the installed copy in the slot, and lookups
-skip tagged entries, so they only find installed rules. The API copies
-rules, so the caller's rule, the installed copy and decoded copies share
-an id. vcap_free_rule() releases the slot with xa_cmpxchg(), only when it
-frees the rule that the slot holds.
-
-xa_alloc() returns the lowest free id, so the assigned ids are unchanged.
-They are capped at INT_MAX, as vcap_lookup_rule_by_cookie() returns an id
-as an int. An id given by the caller that is in use now fails with
--EEXIST instead of -EINVAL.
-
-Add a kunit test of the id lifecycle.
+Only the keysets and actionsets the driver uses are generated, so the
+IP6PFX_ID keyset and the L3MC_PTR actionset are left out. The ARP_PTR
+and ARP_ENTRY actionsets have the same size and differ only in type_id.
+The next patch makes actionset decoding check the type_id, before any
+LPM instance is created.
 
 Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 ---
-Changes in v3:
-- Take PTR_ERR() out of KUNIT_EXPECT_EQ() in the id test, reported by
-  coccicheck.
-- Check the xarray slot itself where the id test checks that an id is
-  reserved or released.
+ .../microchip/sparx5/lan969x/lan969x_vcap_ag_api.c | 367 ++++++++++++++++++++-
+ .../ethernet/microchip/sparx5/sparx5_vcap_ag_api.c | 367 ++++++++++++++++++++-
+ drivers/net/ethernet/microchip/vcap/vcap_ag_api.h  |  88 ++++-
+ 3 files changed, 817 insertions(+), 5 deletions(-)
 
-Changes in v2:
-- New patch.
----
- .../ethernet/microchip/lan966x/lan966x_vcap_impl.c |   2 +
- .../ethernet/microchip/sparx5/sparx5_vcap_impl.c   |   2 +
- drivers/net/ethernet/microchip/vcap/vcap_api.c     | 121 +++++++++++++--------
- drivers/net/ethernet/microchip/vcap/vcap_api.h     |   2 +
- .../microchip/vcap/vcap_api_debugfs_kunit.c        |   1 +
- .../net/ethernet/microchip/vcap/vcap_api_kunit.c   |  62 +++++++++++
- 6 files changed, 144 insertions(+), 46 deletions(-)
-
-diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-index c0bd831a32a8..12335de70fea 100644
---- a/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-+++ b/drivers/net/ethernet/microchip/lan966x/lan966x_vcap_impl.c
-@@ -721,6 +721,7 @@ int lan966x_vcap_init(struct lan966x *lan966x)
- 
- 	INIT_LIST_HEAD(&ctrl->list);
- 	mutex_init(&ctrl->lock);
-+	xa_init_flags(&ctrl->rules, XA_FLAGS_ALLOC1);
- 	for (int i = 0; i < ARRAY_SIZE(lan966x_vcap_inst_cfg); ++i) {
- 		cfg = &lan966x_vcap_inst_cfg[i];
- 
-@@ -781,5 +782,6 @@ void lan966x_vcap_deinit(struct lan966x *lan966x)
- 	}
- 
- 	mutex_destroy(&ctrl->lock);
-+	xa_destroy(&ctrl->rules);
- 	kfree(ctrl);
- }
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-index b2e76bec8edb..f9f2ec8e4b09 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_impl.c
-@@ -2059,6 +2059,7 @@ int sparx5_vcap_init(struct sparx5 *sparx5)
- 
- 	INIT_LIST_HEAD(&ctrl->list);
- 	mutex_init(&ctrl->lock);
-+	xa_init_flags(&ctrl->rules, XA_FLAGS_ALLOC1);
- 	for (idx = 0; idx < ARRAY_SIZE(sparx5_vcap_inst_cfg); ++idx) {
- 		cfg = &consts->vcaps_cfg[idx];
- 		admin = sparx5_vcap_admin_alloc(sparx5, ctrl, cfg);
-@@ -2099,5 +2100,6 @@ void sparx5_vcap_deinit(struct sparx5 *sparx5)
- 		sparx5_vcap_admin_free(admin);
- 	}
- 	mutex_destroy(&ctrl->lock);
-+	xa_destroy(&ctrl->rules);
- 	kfree(ctrl);
- }
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-index 6563bd7187ab..0df468d1223b 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
-@@ -922,18 +922,16 @@ int vcap_set_rule_set_actionset(struct vcap_rule *rule,
- }
- EXPORT_SYMBOL_GPL(vcap_set_rule_set_actionset);
- 
--/* Check if a rule with this id exists */
--static bool vcap_rule_exists(struct vcap_control *vctrl, u32 id)
--{
--	struct vcap_rule_internal *ri;
--	struct vcap_admin *admin;
-+#define VCAP_RULE_RESERVED 1
- 
--	/* Look for the rule id in all vcaps */
--	list_for_each_entry(admin, &vctrl->list, list)
--		list_for_each_entry(ri, &admin->rules, list)
--			if (ri->data.id == id)
--				return true;
--	return false;
-+static struct vcap_rule_internal *vcap_rule_load(struct vcap_control *vctrl,
-+						 u32 id)
-+{
-+	void *entry = xa_load(&vctrl->rules, id);
-+
-+	if (xa_pointer_tag(entry) == VCAP_RULE_RESERVED)
-+		return NULL;
-+	return entry;
- }
- 
- void vcap_lock(struct vcap_admin *admin)
-@@ -951,17 +949,12 @@ static struct vcap_rule_internal *
- vcap_get_locked_rule(struct vcap_control *vctrl, u32 id)
- {
- 	struct vcap_rule_internal *ri;
--	struct vcap_admin *admin;
- 
--	/* Look for the rule id in all vcaps */
--	list_for_each_entry(admin, &vctrl->list, list) {
--		vcap_lock(admin);
--		list_for_each_entry(ri, &admin->rules, list)
--			if (ri->data.id == id)
--				return ri;
--		vcap_unlock(admin);
--	}
--	return NULL;
-+	mutex_lock(&vctrl->lock);
-+	ri = vcap_rule_load(vctrl, id);
-+	if (!ri)
-+		mutex_unlock(&vctrl->lock);
-+	return ri;
- }
- 
- /* Find a rule id with a provided cookie */
-@@ -2094,21 +2087,6 @@ static u32 vcap_next_rule_addr(u32 addr, struct vcap_rule_internal *ri)
- 	return ((addr - ri->size) /  ri->size) * ri->size;
- }
- 
--/* Assign a unique rule id and autogenerate one if id == 0 */
--static u32 vcap_set_rule_id(struct vcap_rule_internal *ri)
--{
--	if (ri->data.id != 0)
--		return ri->data.id;
--
--	for (u32 next_id = 1; next_id < ~0; ++next_id) {
--		if (!vcap_rule_exists(ri->vctrl, next_id)) {
--			ri->data.id = next_id;
--			break;
--		}
--	}
--	return ri->data.id;
--}
--
- static void vcap_move_from_block(u32 base_addr,
- 				 struct vcap_rule_internal *block_first,
- 				 struct vcap_rule_internal *block_last,
-@@ -2153,6 +2131,24 @@ static int vcap_find_move_block_lcm(struct vcap_admin *admin,
- 	return block_lcm;
- }
- 
-+/* The rule id was reserved against the caller's rule in vcap_alloc_rule().
-+ * Move the id to the installed copy so that id lookups resolve to the rule
-+ * that actually lives in the list.
-+ */
-+static int vcap_install_rule_id(struct vcap_rule_internal *ri,
-+				struct vcap_rule_internal *duprule)
-+{
-+	int err;
-+
-+	err = xa_err(xa_store(&ri->vctrl->rules, ri->data.id, duprule,
-+			      GFP_KERNEL));
-+	if (err) {
-+		list_del(&duprule->list);
-+		vcap_free_rule(&duprule->data);
-+	}
-+	return err;
-+}
-+
- static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 			    struct vcap_rule_move *move)
- {
-@@ -2162,6 +2158,7 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 	struct vcap_admin *admin = ri->admin;
- 	int block_lcm;
- 	u32 addr;
-+	int err;
- 
- 	ri->sort_key = vcap_sort_key(sw_count, ri->size, ri->data.user,
- 				     ri->data.priority);
-@@ -2183,7 +2180,6 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 			return -ENOSPC;
- 
- 		ri->addr = vcap_next_rule_addr(admin->last_used_addr, ri);
--		admin->last_used_addr = ri->addr;
- 
- 		/* Add a copy of the rule to the VCAP list */
- 		duprule = vcap_dup_rule(ri, ri->state == VCAP_RS_DISABLED);
-@@ -2191,6 +2187,11 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 			return PTR_ERR(duprule);
- 
- 		list_add_tail(&duprule->list, &admin->rules);
-+
-+		err = vcap_install_rule_id(ri, duprule);
-+		if (err)
-+			return err;
-+		admin->last_used_addr = ri->addr;
- 		return 0;
- 	}
- 
-@@ -2221,6 +2222,10 @@ static int vcap_insert_rule(struct vcap_rule_internal *ri,
- 		return -ENOSPC;
- 	}
- 
-+	err = vcap_install_rule_id(ri, duprule);
-+	if (err)
-+		return err;
-+
- 	/* Apply move to SW */
- 	vcap_move_rules_sw(admin, duprule, move);
- 	admin->last_used_addr =
-@@ -2399,12 +2404,6 @@ struct vcap_rule *vcap_alloc_rule(struct vcap_control *vctrl,
- 		return ERR_PTR(-EINVAL);
- 
- 	vcap_lock(admin);
--	/* Check if a rule with this id already exists */
--	if (vcap_rule_exists(vctrl, id)) {
--		err = -EINVAL;
--		goto out_unlock;
--	}
--
- 	/* Check if there is room for the rule in the block(s) of the VCAP */
- 	maxsize = vctrl->vcaps[admin->vtype].sw_count; /* worst case rule size */
- 	if (vcap_rule_space(admin, maxsize)) {
-@@ -2432,9 +2431,26 @@ struct vcap_rule *vcap_alloc_rule(struct vcap_control *vctrl,
- 	ri->admin = admin; /* refer to the vcap instance */
- 	ri->vctrl = vctrl; /* refer to the client */
- 
--	if (vcap_set_rule_id(ri) == 0) {
--		err = -EINVAL;
--		goto out_free;
-+	/* Reserve the rule id in the control wide index. The slot holds this
-+	 * rule as a tagged pointer until vcap_add_rule() stores the installed
-+	 * copy in it (see vcap_insert_rule()). Id lookups skip tagged entries,
-+	 * so they only ever find installed rules.
-+	 */
-+	if (id == 0) {
-+		err = xa_alloc(&vctrl->rules, &id,
-+			       xa_tag_pointer(ri, VCAP_RULE_RESERVED),
-+			       XA_LIMIT(1, INT_MAX), GFP_KERNEL);
-+		if (err < 0)
-+			goto out_free;
-+		ri->data.id = id;
-+	} else {
-+		err = xa_insert(&vctrl->rules, id,
-+				xa_tag_pointer(ri, VCAP_RULE_RESERVED),
-+				GFP_KERNEL);
-+		if (err == -EBUSY)
-+			err = -EEXIST;
-+		if (err)
-+			goto out_free;
- 	}
- 
- 	vcap_unlock(admin);
-@@ -2456,6 +2472,19 @@ void vcap_free_rule(struct vcap_rule *rule)
- 	struct vcap_client_actionfield *caf, *next_caf;
- 	struct vcap_client_keyfield *ckf, *next_ckf;
- 
-+	/* A rule id is shared by the caller's rule, the copy installed in the
-+	 * list and any decoded copy from vcap_get_rule(), but the index slot
-+	 * holds only one of them: the caller's rule as a tagged pointer until
-+	 * it is added, then the installed copy. Release the id only when
-+	 * freeing the rule that the slot holds, so freeing the other copies is
-+	 * a no-op.
-+	 */
-+	if (ri->vctrl) {
-+		xa_cmpxchg(&ri->vctrl->rules, ri->data.id,
-+			   xa_tag_pointer(ri, VCAP_RULE_RESERVED), NULL, 0);
-+		xa_cmpxchg(&ri->vctrl->rules, ri->data.id, ri, NULL, 0);
-+	}
-+
- 	/* Deallocate the list of keys and actions */
- 	list_for_each_entry_safe(ckf, next_ckf, &ri->data.keyfields, ctrl.list) {
- 		list_del(&ckf->ctrl.list);
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.h b/drivers/net/ethernet/microchip/vcap/vcap_api.h
-index 05b4b02e59ef..0685652d2878 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api.h
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api.h
-@@ -9,6 +9,7 @@
- #include <linux/types.h>
- #include <linux/list.h>
- #include <linux/netdevice.h>
-+#include <linux/xarray.h>
- 
- /* Use the generated API model */
- #include "vcap_ag_api.h"
-@@ -276,6 +277,7 @@ struct vcap_control {
- 	const struct vcap_statistics *stats; /* client supplied vcap stats */
- 	struct list_head list; /* list of vcap instances */
- 	struct mutex lock; /* serialize access to all vcap instances */
-+	struct xarray rules; /* rule id -> struct vcap_rule_internal lookup */
+diff --git a/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_ag_api.c b/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_ag_api.c
+index 7acc5bcf337a..2ea74b01b3af 100644
+--- a/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_ag_api.c
++++ b/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_vcap_ag_api.c
+@@ -1380,6 +1380,83 @@ static const struct vcap_field es0_isdx_keyfield[] = {
+ 	},
  };
  
- #endif /* __VCAP_API__ */
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
-index ac2a3b8c4f32..526dbed68915 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs_kunit.c
-@@ -244,6 +244,7 @@ static void vcap_test_api_init(struct vcap_admin *admin)
- 	/* Initialize the shared objects */
- 	INIT_LIST_HEAD(&test_vctrl.list);
- 	mutex_init(&test_vctrl.lock);
-+	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
- 	INIT_LIST_HEAD(&admin->list);
- 	INIT_LIST_HEAD(&admin->rules);
- 	INIT_LIST_HEAD(&admin->enabled);
-diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-index 675289001a00..1187a30fa056 100644
---- a/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-+++ b/drivers/net/ethernet/microchip/vcap/vcap_api_kunit.c
-@@ -234,6 +234,7 @@ static void vcap_test_api_init(struct vcap_admin *admin)
- 	/* Initialize the shared objects */
- 	INIT_LIST_HEAD(&test_vctrl.list);
- 	mutex_init(&test_vctrl.lock);
-+	xa_init_flags(&test_vctrl.rules, XA_FLAGS_ALLOC1);
- 	INIT_LIST_HEAD(&admin->list);
- 	INIT_LIST_HEAD(&admin->rules);
- 	INIT_LIST_HEAD(&admin->enabled);
-@@ -1690,6 +1691,66 @@ static void vcap_api_rule_insert_reverse_order_test(struct kunit *test)
- 	vcap_del_rule(&test_vctrl, &test_netdev, 200);
- }
++static const struct vcap_field lpm_sgl_ip4_keyfield[] = {
++	[VCAP_KF_DST_FLAG] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 0,
++		.width = 1,
++	},
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 1,
++		.width = 10,
++	},
++	[VCAP_KF_IP4_XIP] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 11,
++		.width = 32,
++	},
++};
++
++static const struct vcap_field lpm_dbl_ip4_keyfield[] = {
++	[VCAP_KF_TYPE] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 0,
++		.width = 1,
++	},
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 1,
++		.width = 10,
++	},
++	[VCAP_KF_IP4_SIP] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 11,
++		.width = 32,
++	},
++	[VCAP_KF_IP4_DIP] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 43,
++		.width = 32,
++	},
++};
++
++static const struct vcap_field lpm_sgl_ip6_keyfield[] = {
++	[VCAP_KF_DST_FLAG] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 0,
++		.width = 1,
++	},
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 1,
++		.width = 10,
++	},
++	[VCAP_KF_IP6_XIP] = {
++		.type = VCAP_FIELD_U128,
++		.offset = 11,
++		.width = 128,
++	},
++};
++
++static const struct vcap_field lpm_dbl_ip6_keyfield[] = {
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 0,
++		.width = 10,
++	},
++	[VCAP_KF_IP6_SIP] = {
++		.type = VCAP_FIELD_U128,
++		.offset = 10,
++		.width = 128,
++	},
++	[VCAP_KF_IP6_DIP] = {
++		.type = VCAP_FIELD_U128,
++		.offset = 138,
++		.width = 128,
++	},
++};
++
+ static const struct vcap_field es2_mac_etype_keyfield[] = {
+ 	[VCAP_KF_TYPE] = {
+ 		.type = VCAP_FIELD_U32,
+@@ -2338,6 +2415,29 @@ static const struct vcap_set es0_keyfield_set[] = {
+ 	},
+ };
  
-+static void vcap_api_rule_id_test(struct kunit *test)
-+{
-+	static u32 keydata[32] = {};
-+	static u32 mskdata[32] = {};
-+	static u32 actdata[32] = {};
++static const struct vcap_set lpm_keyfield_set[] = {
++	[VCAP_KFS_SGL_IP4] = {
++		.type_id = -1,
++		.sw_per_item = 1,
++		.sw_cnt = 12,
++	},
++	[VCAP_KFS_DBL_IP4] = {
++		.type_id = 0,
++		.sw_per_item = 2,
++		.sw_cnt = 6,
++	},
++	[VCAP_KFS_SGL_IP6] = {
++		.type_id = -1,
++		.sw_per_item = 3,
++		.sw_cnt = 4,
++	},
++	[VCAP_KFS_DBL_IP6] = {
++		.type_id = -1,
++		.sw_per_item = 6,
++		.sw_cnt = 2,
++	},
++};
 +
-+	struct vcap_admin admin = {
-+		.vtype = VCAP_TYPE_IS0,
-+		.first_cid = 10000,
-+		.last_cid = 19999,
-+		.lookups = 4,
-+		.last_valid_addr = 3071,
-+		.first_valid_addr = 0,
-+		.last_used_addr = 3072,
-+		.cache = {
-+			.keystream = keydata,
-+			.maskstream = mskdata,
-+			.actionstream = actdata,
-+		},
-+	};
-+	struct vcap_rule *rule, *copy;
-+	long err;
+ static const struct vcap_set es2_keyfield_set[] = {
+ 	[VCAP_KFS_MAC_ETYPE] = {
+ 		.type_id = 0,
+@@ -2390,6 +2490,13 @@ static const struct vcap_field *es0_keyfield_set_map[] = {
+ 	[VCAP_KFS_ISDX] = es0_isdx_keyfield,
+ };
+ 
++static const struct vcap_field *lpm_keyfield_set_map[] = {
++	[VCAP_KFS_SGL_IP4] = lpm_sgl_ip4_keyfield,
++	[VCAP_KFS_DBL_IP4] = lpm_dbl_ip4_keyfield,
++	[VCAP_KFS_SGL_IP6] = lpm_sgl_ip6_keyfield,
++	[VCAP_KFS_DBL_IP6] = lpm_dbl_ip6_keyfield,
++};
 +
-+	vcap_test_api_init(&admin);
+ static const struct vcap_field *es2_keyfield_set_map[] = {
+ 	[VCAP_KFS_MAC_ETYPE] = es2_mac_etype_keyfield,
+ 	[VCAP_KFS_ARP] = es2_arp_keyfield,
+@@ -2418,6 +2525,13 @@ static int es0_keyfield_set_map_size[] = {
+ 	[VCAP_KFS_ISDX] = ARRAY_SIZE(es0_isdx_keyfield),
+ };
+ 
++static int lpm_keyfield_set_map_size[] = {
++	[VCAP_KFS_SGL_IP4] = ARRAY_SIZE(lpm_sgl_ip4_keyfield),
++	[VCAP_KFS_DBL_IP4] = ARRAY_SIZE(lpm_dbl_ip4_keyfield),
++	[VCAP_KFS_SGL_IP6] = ARRAY_SIZE(lpm_sgl_ip6_keyfield),
++	[VCAP_KFS_DBL_IP6] = ARRAY_SIZE(lpm_dbl_ip6_keyfield),
++};
 +
-+	rule = vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_QOS,
-+			       10, 100);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
-+	KUNIT_EXPECT_EQ(test, VCAP_RULE_RESERVED,
-+			xa_pointer_tag(xa_load(&test_vctrl.rules, 100)));
-+	KUNIT_EXPECT_NULL(test, vcap_rule_load(&test_vctrl, 100));
-+	err = PTR_ERR(vcap_get_rule(&test_vctrl, 100));
-+	KUNIT_EXPECT_EQ(test, -ENOENT, err);
-+	err = PTR_ERR(vcap_alloc_rule(&test_vctrl, &test_netdev, 10000,
-+				      VCAP_USER_QOS, 10, 100));
-+	KUNIT_EXPECT_EQ(test, -EEXIST, err);
-+	vcap_free_rule(rule);
+ static int es2_keyfield_set_map_size[] = {
+ 	[VCAP_KFS_MAC_ETYPE] = ARRAY_SIZE(es2_mac_etype_keyfield),
+ 	[VCAP_KFS_ARP] = ARRAY_SIZE(es2_arp_keyfield),
+@@ -2993,6 +3107,92 @@ static const struct vcap_field es0_es0_actionfield[] = {
+ 	},
+ };
+ 
++static const struct vcap_field lpm_arp_ptr_actionfield[] = {
++	[VCAP_AF_TYPE] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 0,
++		.width = 2,
++	},
++	[VCAP_AF_ARP_PTR] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 2,
++		.width = 10,
++	},
++	[VCAP_AF_ARP_PTR_REMAP_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 12,
++		.width = 1,
++	},
++	[VCAP_AF_ECMP_CNT] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 13,
++		.width = 4,
++	},
++	[VCAP_AF_RGID] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 17,
++		.width = 3,
++	},
++};
 +
-+	rule = vcap_alloc_rule(&test_vctrl, &test_netdev, 10000, VCAP_USER_QOS,
-+			       10, 100);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(rule));
-+	vcap_free_rule(rule);
-+	KUNIT_EXPECT_NULL(test, xa_load(&test_vctrl.rules, 100));
++static const struct vcap_field lpm_arp_entry_actionfield[] = {
++	[VCAP_AF_TYPE] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 0,
++		.width = 2,
++	},
++	[VCAP_AF_MAC_MSB] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 2,
++		.width = 16,
++	},
++	[VCAP_AF_MAC_LSB] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 18,
++		.width = 32,
++	},
++	[VCAP_AF_ARP_VMID] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 50,
++		.width = 7,
++	},
++	[VCAP_AF_ZERO_DMAC_CPU_QU] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 57,
++		.width = 3,
++	},
++	[VCAP_AF_SIP_RPF_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 60,
++		.width = 1,
++	},
++	[VCAP_AF_SECUR_MATCH_VMID_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 61,
++		.width = 1,
++	},
++	[VCAP_AF_SECUR_MATCH_MAC_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 62,
++		.width = 1,
++	},
++	[VCAP_AF_ARP_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 63,
++		.width = 1,
++	},
++	[VCAP_AF_ENCAP_ID] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 64,
++		.width = 8,
++	},
++	[VCAP_AF_RSDX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 72,
++		.width = 10,
++	},
++};
 +
-+	test_vcap_xn_rule_creator(test, 10000, VCAP_USER_QOS, 10, 100, 12,
-+				  3060);
-+	KUNIT_EXPECT_NOT_NULL(test, vcap_rule_load(&test_vctrl, 100));
+ static const struct vcap_field es2_base_type_actionfield[] = {
+ 	[VCAP_AF_HIT_ME_ONCE] = {
+ 		.type = VCAP_FIELD_BIT,
+@@ -3101,6 +3301,19 @@ static const struct vcap_set es0_actionfield_set[] = {
+ 	},
+ };
+ 
++static const struct vcap_set lpm_actionfield_set[] = {
++	[VCAP_AFS_ARP_PTR] = {
++		.type_id = 0,
++		.sw_per_item = 1,
++		.sw_cnt = 12,
++	},
++	[VCAP_AFS_ARP_ENTRY] = {
++		.type_id = 2,
++		.sw_per_item = 1,
++		.sw_cnt = 12,
++	},
++};
 +
-+	copy = vcap_get_rule(&test_vctrl, 100);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(copy));
-+	KUNIT_EXPECT_EQ(test, 100, copy->id);
-+	vcap_free_rule(copy);
-+	KUNIT_EXPECT_NOT_NULL(test, vcap_rule_load(&test_vctrl, 100));
+ static const struct vcap_set es2_actionfield_set[] = {
+ 	[VCAP_AFS_BASE_TYPE] = {
+ 		.type_id = -1,
+@@ -3124,6 +3337,11 @@ static const struct vcap_field *es0_actionfield_set_map[] = {
+ 	[VCAP_AFS_ES0] = es0_es0_actionfield,
+ };
+ 
++static const struct vcap_field *lpm_actionfield_set_map[] = {
++	[VCAP_AFS_ARP_PTR] = lpm_arp_ptr_actionfield,
++	[VCAP_AFS_ARP_ENTRY] = lpm_arp_entry_actionfield,
++};
 +
-+	KUNIT_EXPECT_EQ(test, 0, vcap_del_rule(&test_vctrl, &test_netdev, 100));
-+	KUNIT_EXPECT_NULL(test, xa_load(&test_vctrl.rules, 100));
-+	KUNIT_EXPECT_EQ(test, -ENOENT,
-+			vcap_del_rule(&test_vctrl, &test_netdev, 100));
-+}
+ static const struct vcap_field *es2_actionfield_set_map[] = {
+ 	[VCAP_AFS_BASE_TYPE] = es2_base_type_actionfield,
+ };
+@@ -3143,6 +3361,11 @@ static int es0_actionfield_set_map_size[] = {
+ 	[VCAP_AFS_ES0] = ARRAY_SIZE(es0_es0_actionfield),
+ };
+ 
++static int lpm_actionfield_set_map_size[] = {
++	[VCAP_AFS_ARP_PTR] = ARRAY_SIZE(lpm_arp_ptr_actionfield),
++	[VCAP_AFS_ARP_ENTRY] = ARRAY_SIZE(lpm_arp_entry_actionfield),
++};
 +
- static void vcap_api_rule_remove_at_end_test(struct kunit *test)
- {
- 	/* Data used by VCAP Library callback */
-@@ -2288,6 +2349,7 @@ static struct kunit_suite vcap_api_rule_remove_test_suite = {
- static struct kunit_case vcap_api_rule_insert_test_cases[] = {
- 	KUNIT_CASE(vcap_api_rule_insert_in_order_test),
- 	KUNIT_CASE(vcap_api_rule_insert_reverse_order_test),
-+	KUNIT_CASE(vcap_api_rule_id_test),
+ static int es2_actionfield_set_map_size[] = {
+ 	[VCAP_AFS_BASE_TYPE] = ARRAY_SIZE(es2_base_type_actionfield),
+ };
+@@ -3308,6 +3531,82 @@ static const struct vcap_typegroup es0_x1_keyfield_set_typegroups[] = {
  	{}
  };
  
++static const struct vcap_typegroup lpm_x6_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 4,
++		.value = 8,
++	},
++	{
++		.offset = 52,
++		.width = 1,
++		.value = 0,
++	},
++	{
++		.offset = 104,
++		.width = 2,
++		.value = 0,
++	},
++	{
++		.offset = 156,
++		.width = 3,
++		.value = 0,
++	},
++	{
++		.offset = 208,
++		.width = 2,
++		.value = 0,
++	},
++	{
++		.offset = 260,
++		.width = 1,
++		.value = 0,
++	},
++	{}
++};
++
++static const struct vcap_typegroup lpm_x3_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 3,
++		.value = 4,
++	},
++	{
++		.offset = 52,
++		.width = 2,
++		.value = 0,
++	},
++	{
++		.offset = 104,
++		.width = 2,
++		.value = 0,
++	},
++	{}
++};
++
++static const struct vcap_typegroup lpm_x2_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 2,
++		.value = 2,
++	},
++	{
++		.offset = 52,
++		.width = 1,
++		.value = 0,
++	},
++	{}
++};
++
++static const struct vcap_typegroup lpm_x1_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 1,
++		.value = 1,
++	},
++	{}
++};
++
+ static const struct vcap_typegroup es2_x12_keyfield_set_typegroups[] = {
+ 	{
+ 		.offset = 0,
+@@ -3376,6 +3675,14 @@ static const struct vcap_typegroup *es0_keyfield_set_typegroups[] = {
+ 	[2] = NULL,
+ };
+ 
++static const struct vcap_typegroup *lpm_keyfield_set_typegroups[] = {
++	[6] = lpm_x6_keyfield_set_typegroups,
++	[3] = lpm_x3_keyfield_set_typegroups,
++	[2] = lpm_x2_keyfield_set_typegroups,
++	[1] = lpm_x1_keyfield_set_typegroups,
++	[13] = NULL,
++};
++
+ static const struct vcap_typegroup *es2_keyfield_set_typegroups[] = {
+ 	[12] = es2_x12_keyfield_set_typegroups,
+ 	[6] = es2_x6_keyfield_set_typegroups,
+@@ -3453,6 +3760,10 @@ static const struct vcap_typegroup es0_x1_actionfield_set_typegroups[] = {
+ 	{}
+ };
+ 
++static const struct vcap_typegroup lpm_x1_actionfield_set_typegroups[] = {
++	{}
++};
++
+ static const struct vcap_typegroup es2_x3_actionfield_set_typegroups[] = {
+ 	{
+ 		.offset = 0,
+@@ -3494,6 +3805,11 @@ static const struct vcap_typegroup *es0_actionfield_set_typegroups[] = {
+ 	[2] = NULL,
+ };
+ 
++static const struct vcap_typegroup *lpm_actionfield_set_typegroups[] = {
++	[1] = lpm_x1_actionfield_set_typegroups,
++	[13] = NULL,
++};
++
+ static const struct vcap_typegroup *es2_actionfield_set_typegroups[] = {
+ 	[3] = es2_x3_actionfield_set_typegroups,
+ 	[1] = es2_x1_actionfield_set_typegroups,
+@@ -3504,6 +3820,8 @@ static const struct vcap_typegroup *es2_actionfield_set_typegroups[] = {
+ static const char * const vcap_keyfield_set_names[] = {
+ 	[VCAP_KFS_NO_VALUE]                      =  "(None)",
+ 	[VCAP_KFS_ARP]                           =  "VCAP_KFS_ARP",
++	[VCAP_KFS_DBL_IP4]                       =  "VCAP_KFS_DBL_IP4",
++	[VCAP_KFS_DBL_IP6]                       =  "VCAP_KFS_DBL_IP6",
+ 	[VCAP_KFS_ETAG]                          =  "VCAP_KFS_ETAG",
+ 	[VCAP_KFS_IP4_OTHER]                     =  "VCAP_KFS_IP4_OTHER",
+ 	[VCAP_KFS_IP4_TCP_UDP]                   =  "VCAP_KFS_IP4_TCP_UDP",
+@@ -3522,6 +3840,8 @@ static const char * const vcap_keyfield_set_names[] = {
+ 	[VCAP_KFS_NORMAL_7TUPLE]                 =  "VCAP_KFS_NORMAL_7TUPLE",
+ 	[VCAP_KFS_OAM]                           =  "VCAP_KFS_OAM",
+ 	[VCAP_KFS_PURE_5TUPLE_IP4]               =  "VCAP_KFS_PURE_5TUPLE_IP4",
++	[VCAP_KFS_SGL_IP4]                       =  "VCAP_KFS_SGL_IP4",
++	[VCAP_KFS_SGL_IP6]                       =  "VCAP_KFS_SGL_IP6",
+ 	[VCAP_KFS_SMAC_SIP4]                     =  "VCAP_KFS_SMAC_SIP4",
+ 	[VCAP_KFS_SMAC_SIP6]                     =  "VCAP_KFS_SMAC_SIP6",
+ };
+@@ -3529,6 +3849,8 @@ static const char * const vcap_keyfield_set_names[] = {
+ /* Actionfieldset names */
+ static const char * const vcap_actionfield_set_names[] = {
+ 	[VCAP_AFS_NO_VALUE]                      =  "(None)",
++	[VCAP_AFS_ARP_ENTRY]                     =  "VCAP_AFS_ARP_ENTRY",
++	[VCAP_AFS_ARP_PTR]                       =  "VCAP_AFS_ARP_PTR",
+ 	[VCAP_AFS_BASE_TYPE]                     =  "VCAP_AFS_BASE_TYPE",
+ 	[VCAP_AFS_CLASSIFICATION]                =  "VCAP_AFS_CLASSIFICATION",
+ 	[VCAP_AFS_CLASS_REDUCED]                 =  "VCAP_AFS_CLASS_REDUCED",
+@@ -3565,6 +3887,7 @@ static const char * const vcap_keyfield_names[] = {
+ 	[VCAP_KF_8021Q_VLAN_TAGGED_IS]           =  "8021Q_VLAN_TAGGED_IS",
+ 	[VCAP_KF_8021Q_VLAN_TAGS]                =  "8021Q_VLAN_TAGS",
+ 	[VCAP_KF_ACL_GRP_ID]                     =  "ACL_GRP_ID",
++	[VCAP_KF_AFFIX]                          =  "AFFIX",
+ 	[VCAP_KF_ARP_ADDR_SPACE_OK_IS]           =  "ARP_ADDR_SPACE_OK_IS",
+ 	[VCAP_KF_ARP_LEN_OK_IS]                  =  "ARP_LEN_OK_IS",
+ 	[VCAP_KF_ARP_OPCODE]                     =  "ARP_OPCODE",
+@@ -3573,6 +3896,7 @@ static const char * const vcap_keyfield_names[] = {
+ 	[VCAP_KF_ARP_SENDER_MATCH_IS]            =  "ARP_SENDER_MATCH_IS",
+ 	[VCAP_KF_ARP_TGT_MATCH_IS]               =  "ARP_TGT_MATCH_IS",
+ 	[VCAP_KF_COSID_CLS]                      =  "COSID_CLS",
++	[VCAP_KF_DST_FLAG]                       =  "DST_FLAG",
+ 	[VCAP_KF_ES0_ISDX_KEY_ENA]               =  "ES0_ISDX_KEY_ENA",
+ 	[VCAP_KF_ETYPE]                          =  "ETYPE",
+ 	[VCAP_KF_ETYPE_LEN_IS]                   =  "ETYPE_LEN_IS",
+@@ -3586,7 +3910,13 @@ static const char * const vcap_keyfield_names[] = {
+ 	[VCAP_KF_IF_IGR_PORT_MASK_RNG]           =  "IF_IGR_PORT_MASK_RNG",
+ 	[VCAP_KF_IF_IGR_PORT_MASK_SEL]           =  "IF_IGR_PORT_MASK_SEL",
+ 	[VCAP_KF_IF_IGR_PORT_SEL]                =  "IF_IGR_PORT_SEL",
++	[VCAP_KF_IP4_DIP]                        =  "IP4_DIP",
+ 	[VCAP_KF_IP4_IS]                         =  "IP4_IS",
++	[VCAP_KF_IP4_SIP]                        =  "IP4_SIP",
++	[VCAP_KF_IP4_XIP]                        =  "IP4_XIP",
++	[VCAP_KF_IP6_DIP]                        =  "IP6_DIP",
++	[VCAP_KF_IP6_SIP]                        =  "IP6_SIP",
++	[VCAP_KF_IP6_XIP]                        =  "IP6_XIP",
+ 	[VCAP_KF_IP_MC_IS]                       =  "IP_MC_IS",
+ 	[VCAP_KF_IP_PAYLOAD_5TUPLE]              =  "IP_PAYLOAD_5TUPLE",
+ 	[VCAP_KF_IP_SNAP_IS]                     =  "IP_SNAP_IS",
+@@ -3659,6 +3989,10 @@ static const char * const vcap_keyfield_names[] = {
+ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_NO_VALUE]                       =  "(None)",
+ 	[VCAP_AF_ACL_ID]                         =  "ACL_ID",
++	[VCAP_AF_ARP_ENA]                        =  "ARP_ENA",
++	[VCAP_AF_ARP_PTR]                        =  "ARP_PTR",
++	[VCAP_AF_ARP_PTR_REMAP_ENA]              =  "ARP_PTR_REMAP_ENA",
++	[VCAP_AF_ARP_VMID]                       =  "ARP_VMID",
+ 	[VCAP_AF_CLS_VID_SEL]                    =  "CLS_VID_SEL",
+ 	[VCAP_AF_CNT_ID]                         =  "CNT_ID",
+ 	[VCAP_AF_COPY_PORT_NUM]                  =  "COPY_PORT_NUM",
+@@ -3676,6 +4010,8 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_DSCP_ENA]                       =  "DSCP_ENA",
+ 	[VCAP_AF_DSCP_SEL]                       =  "DSCP_SEL",
+ 	[VCAP_AF_DSCP_VAL]                       =  "DSCP_VAL",
++	[VCAP_AF_ECMP_CNT]                       =  "ECMP_CNT",
++	[VCAP_AF_ENCAP_ID]                       =  "ENCAP_ID",
+ 	[VCAP_AF_ES2_REW_CMD]                    =  "ES2_REW_CMD",
+ 	[VCAP_AF_ESDX]                           =  "ESDX",
+ 	[VCAP_AF_FWD_KILL_ENA]                   =  "FWD_KILL_ENA",
+@@ -3690,6 +4026,8 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_ISDX_VAL]                       =  "ISDX_VAL",
+ 	[VCAP_AF_LOOP_ENA]                       =  "LOOP_ENA",
+ 	[VCAP_AF_LRN_DIS]                        =  "LRN_DIS",
++	[VCAP_AF_MAC_LSB]                        =  "MAC_LSB",
++	[VCAP_AF_MAC_MSB]                        =  "MAC_MSB",
+ 	[VCAP_AF_MAP_IDX]                        =  "MAP_IDX",
+ 	[VCAP_AF_MAP_KEY]                        =  "MAP_KEY",
+ 	[VCAP_AF_MAP_LOOKUP_SEL]                 =  "MAP_LOOKUP_SEL",
+@@ -3723,7 +4061,12 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_QOS_ENA]                        =  "QOS_ENA",
+ 	[VCAP_AF_QOS_VAL]                        =  "QOS_VAL",
+ 	[VCAP_AF_REW_OP]                         =  "REW_OP",
++	[VCAP_AF_RGID]                           =  "RGID",
++	[VCAP_AF_RSDX]                           =  "RSDX",
+ 	[VCAP_AF_RT_DIS]                         =  "RT_DIS",
++	[VCAP_AF_SECUR_MATCH_MAC_ENA]            =  "SECUR_MATCH_MAC_ENA",
++	[VCAP_AF_SECUR_MATCH_VMID_ENA]           =  "SECUR_MATCH_VMID_ENA",
++	[VCAP_AF_SIP_RPF_ENA]                    =  "SIP_RPF_ENA",
+ 	[VCAP_AF_SWAP_MACS_ENA]                  =  "SWAP_MACS_ENA",
+ 	[VCAP_AF_TAG_A_DEI_SEL]                  =  "TAG_A_DEI_SEL",
+ 	[VCAP_AF_TAG_A_PCP_SEL]                  =  "TAG_A_PCP_SEL",
+@@ -3743,6 +4086,7 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_VID_B_VAL]                      =  "VID_B_VAL",
+ 	[VCAP_AF_VID_C_VAL]                      =  "VID_C_VAL",
+ 	[VCAP_AF_VID_VAL]                        =  "VID_VAL",
++	[VCAP_AF_ZERO_DMAC_CPU_QU]               =  "ZERO_DMAC_CPU_QU",
+ };
+ 
+ /* VCAPs */
+@@ -3810,6 +4154,27 @@ const struct vcap_info lan969x_vcaps[] = {
+ 		.keyfield_set_typegroups = es0_keyfield_set_typegroups,
+ 		.actionfield_set_typegroups = es0_actionfield_set_typegroups,
+ 	},
++	[VCAP_TYPE_LPM] = {
++		.name = "lpm",
++		.rows = 512,
++		.sw_count = 12,
++		.sw_width = 52,
++		.sticky_width = 1,
++		.act_width = 83,
++		.default_cnt = 0,
++		.require_cnt_dis = 0,
++		.version = 1,
++		.keyfield_set = lpm_keyfield_set,
++		.keyfield_set_size = ARRAY_SIZE(lpm_keyfield_set),
++		.actionfield_set = lpm_actionfield_set,
++		.actionfield_set_size = ARRAY_SIZE(lpm_actionfield_set),
++		.keyfield_set_map = lpm_keyfield_set_map,
++		.keyfield_set_map_size = lpm_keyfield_set_map_size,
++		.actionfield_set_map = lpm_actionfield_set_map,
++		.actionfield_set_map_size = lpm_actionfield_set_map_size,
++		.keyfield_set_typegroups = lpm_keyfield_set_typegroups,
++		.actionfield_set_typegroups = lpm_actionfield_set_typegroups,
++	},
+ 	[VCAP_TYPE_ES2] = {
+ 		.name = "es2",
+ 		.rows = 256,
+@@ -3835,7 +4200,7 @@ const struct vcap_info lan969x_vcaps[] = {
+ 
+ const struct vcap_statistics lan969x_vcap_stats = {
+ 	.name = "lan969x",
+-	.count = 4,
++	.count = 5,
+ 	.keyfield_set_names = vcap_keyfield_set_names,
+ 	.actionfield_set_names = vcap_actionfield_set_names,
+ 	.keyfield_names = vcap_keyfield_names,
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_ag_api.c b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_ag_api.c
+index 556d6ea0acd1..11e6ba6d7932 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_ag_api.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_vcap_ag_api.c
+@@ -1381,6 +1381,83 @@ static const struct vcap_field es0_isdx_keyfield[] = {
+ 	},
+ };
+ 
++static const struct vcap_field lpm_sgl_ip4_keyfield[] = {
++	[VCAP_KF_DST_FLAG] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 0,
++		.width = 1,
++	},
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 1,
++		.width = 10,
++	},
++	[VCAP_KF_IP4_XIP] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 11,
++		.width = 32,
++	},
++};
++
++static const struct vcap_field lpm_dbl_ip4_keyfield[] = {
++	[VCAP_KF_TYPE] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 0,
++		.width = 1,
++	},
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 1,
++		.width = 10,
++	},
++	[VCAP_KF_IP4_SIP] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 11,
++		.width = 32,
++	},
++	[VCAP_KF_IP4_DIP] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 43,
++		.width = 32,
++	},
++};
++
++static const struct vcap_field lpm_sgl_ip6_keyfield[] = {
++	[VCAP_KF_DST_FLAG] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 0,
++		.width = 1,
++	},
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 1,
++		.width = 10,
++	},
++	[VCAP_KF_IP6_XIP] = {
++		.type = VCAP_FIELD_U128,
++		.offset = 11,
++		.width = 128,
++	},
++};
++
++static const struct vcap_field lpm_dbl_ip6_keyfield[] = {
++	[VCAP_KF_AFFIX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 0,
++		.width = 10,
++	},
++	[VCAP_KF_IP6_SIP] = {
++		.type = VCAP_FIELD_U128,
++		.offset = 10,
++		.width = 128,
++	},
++	[VCAP_KF_IP6_DIP] = {
++		.type = VCAP_FIELD_U128,
++		.offset = 138,
++		.width = 128,
++	},
++};
++
+ static const struct vcap_field es2_mac_etype_keyfield[] = {
+ 	[VCAP_KF_TYPE] = {
+ 		.type = VCAP_FIELD_U32,
+@@ -2339,6 +2416,29 @@ static const struct vcap_set es0_keyfield_set[] = {
+ 	},
+ };
+ 
++static const struct vcap_set lpm_keyfield_set[] = {
++	[VCAP_KFS_SGL_IP4] = {
++		.type_id = -1,
++		.sw_per_item = 1,
++		.sw_cnt = 12,
++	},
++	[VCAP_KFS_DBL_IP4] = {
++		.type_id = 0,
++		.sw_per_item = 2,
++		.sw_cnt = 6,
++	},
++	[VCAP_KFS_SGL_IP6] = {
++		.type_id = -1,
++		.sw_per_item = 3,
++		.sw_cnt = 4,
++	},
++	[VCAP_KFS_DBL_IP6] = {
++		.type_id = -1,
++		.sw_per_item = 6,
++		.sw_cnt = 2,
++	},
++};
++
+ static const struct vcap_set es2_keyfield_set[] = {
+ 	[VCAP_KFS_MAC_ETYPE] = {
+ 		.type_id = 0,
+@@ -2391,6 +2491,13 @@ static const struct vcap_field *es0_keyfield_set_map[] = {
+ 	[VCAP_KFS_ISDX] = es0_isdx_keyfield,
+ };
+ 
++static const struct vcap_field *lpm_keyfield_set_map[] = {
++	[VCAP_KFS_SGL_IP4] = lpm_sgl_ip4_keyfield,
++	[VCAP_KFS_DBL_IP4] = lpm_dbl_ip4_keyfield,
++	[VCAP_KFS_SGL_IP6] = lpm_sgl_ip6_keyfield,
++	[VCAP_KFS_DBL_IP6] = lpm_dbl_ip6_keyfield,
++};
++
+ static const struct vcap_field *es2_keyfield_set_map[] = {
+ 	[VCAP_KFS_MAC_ETYPE] = es2_mac_etype_keyfield,
+ 	[VCAP_KFS_ARP] = es2_arp_keyfield,
+@@ -2419,6 +2526,13 @@ static int es0_keyfield_set_map_size[] = {
+ 	[VCAP_KFS_ISDX] = ARRAY_SIZE(es0_isdx_keyfield),
+ };
+ 
++static int lpm_keyfield_set_map_size[] = {
++	[VCAP_KFS_SGL_IP4] = ARRAY_SIZE(lpm_sgl_ip4_keyfield),
++	[VCAP_KFS_DBL_IP4] = ARRAY_SIZE(lpm_dbl_ip4_keyfield),
++	[VCAP_KFS_SGL_IP6] = ARRAY_SIZE(lpm_sgl_ip6_keyfield),
++	[VCAP_KFS_DBL_IP6] = ARRAY_SIZE(lpm_dbl_ip6_keyfield),
++};
++
+ static int es2_keyfield_set_map_size[] = {
+ 	[VCAP_KFS_MAC_ETYPE] = ARRAY_SIZE(es2_mac_etype_keyfield),
+ 	[VCAP_KFS_ARP] = ARRAY_SIZE(es2_arp_keyfield),
+@@ -2994,6 +3108,92 @@ static const struct vcap_field es0_es0_actionfield[] = {
+ 	},
+ };
+ 
++static const struct vcap_field lpm_arp_ptr_actionfield[] = {
++	[VCAP_AF_TYPE] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 0,
++		.width = 2,
++	},
++	[VCAP_AF_ARP_PTR] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 2,
++		.width = 11,
++	},
++	[VCAP_AF_ARP_PTR_REMAP_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 13,
++		.width = 1,
++	},
++	[VCAP_AF_ECMP_CNT] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 14,
++		.width = 4,
++	},
++	[VCAP_AF_RGID] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 18,
++		.width = 3,
++	},
++};
++
++static const struct vcap_field lpm_arp_entry_actionfield[] = {
++	[VCAP_AF_TYPE] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 0,
++		.width = 2,
++	},
++	[VCAP_AF_MAC_MSB] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 2,
++		.width = 16,
++	},
++	[VCAP_AF_MAC_LSB] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 18,
++		.width = 32,
++	},
++	[VCAP_AF_ARP_VMID] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 50,
++		.width = 9,
++	},
++	[VCAP_AF_ZERO_DMAC_CPU_QU] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 59,
++		.width = 3,
++	},
++	[VCAP_AF_SIP_RPF_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 62,
++		.width = 1,
++	},
++	[VCAP_AF_SECUR_MATCH_VMID_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 63,
++		.width = 1,
++	},
++	[VCAP_AF_SECUR_MATCH_MAC_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 64,
++		.width = 1,
++	},
++	[VCAP_AF_ARP_ENA] = {
++		.type = VCAP_FIELD_BIT,
++		.offset = 65,
++		.width = 1,
++	},
++	[VCAP_AF_ENCAP_ID] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 66,
++		.width = 10,
++	},
++	[VCAP_AF_RSDX] = {
++		.type = VCAP_FIELD_U32,
++		.offset = 76,
++		.width = 12,
++	},
++};
++
+ static const struct vcap_field es2_base_type_actionfield[] = {
+ 	[VCAP_AF_HIT_ME_ONCE] = {
+ 		.type = VCAP_FIELD_BIT,
+@@ -3102,6 +3302,19 @@ static const struct vcap_set es0_actionfield_set[] = {
+ 	},
+ };
+ 
++static const struct vcap_set lpm_actionfield_set[] = {
++	[VCAP_AFS_ARP_PTR] = {
++		.type_id = 0,
++		.sw_per_item = 1,
++		.sw_cnt = 12,
++	},
++	[VCAP_AFS_ARP_ENTRY] = {
++		.type_id = 2,
++		.sw_per_item = 1,
++		.sw_cnt = 12,
++	},
++};
++
+ static const struct vcap_set es2_actionfield_set[] = {
+ 	[VCAP_AFS_BASE_TYPE] = {
+ 		.type_id = -1,
+@@ -3125,6 +3338,11 @@ static const struct vcap_field *es0_actionfield_set_map[] = {
+ 	[VCAP_AFS_ES0] = es0_es0_actionfield,
+ };
+ 
++static const struct vcap_field *lpm_actionfield_set_map[] = {
++	[VCAP_AFS_ARP_PTR] = lpm_arp_ptr_actionfield,
++	[VCAP_AFS_ARP_ENTRY] = lpm_arp_entry_actionfield,
++};
++
+ static const struct vcap_field *es2_actionfield_set_map[] = {
+ 	[VCAP_AFS_BASE_TYPE] = es2_base_type_actionfield,
+ };
+@@ -3144,6 +3362,11 @@ static int es0_actionfield_set_map_size[] = {
+ 	[VCAP_AFS_ES0] = ARRAY_SIZE(es0_es0_actionfield),
+ };
+ 
++static int lpm_actionfield_set_map_size[] = {
++	[VCAP_AFS_ARP_PTR] = ARRAY_SIZE(lpm_arp_ptr_actionfield),
++	[VCAP_AFS_ARP_ENTRY] = ARRAY_SIZE(lpm_arp_entry_actionfield),
++};
++
+ static int es2_actionfield_set_map_size[] = {
+ 	[VCAP_AFS_BASE_TYPE] = ARRAY_SIZE(es2_base_type_actionfield),
+ };
+@@ -3334,6 +3557,82 @@ static const struct vcap_typegroup es0_x1_keyfield_set_typegroups[] = {
+ 	{}
+ };
+ 
++static const struct vcap_typegroup lpm_x6_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 4,
++		.value = 8,
++	},
++	{
++		.offset = 52,
++		.width = 1,
++		.value = 0,
++	},
++	{
++		.offset = 104,
++		.width = 2,
++		.value = 0,
++	},
++	{
++		.offset = 156,
++		.width = 3,
++		.value = 0,
++	},
++	{
++		.offset = 208,
++		.width = 2,
++		.value = 0,
++	},
++	{
++		.offset = 260,
++		.width = 1,
++		.value = 0,
++	},
++	{}
++};
++
++static const struct vcap_typegroup lpm_x3_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 3,
++		.value = 4,
++	},
++	{
++		.offset = 52,
++		.width = 2,
++		.value = 0,
++	},
++	{
++		.offset = 104,
++		.width = 2,
++		.value = 0,
++	},
++	{}
++};
++
++static const struct vcap_typegroup lpm_x2_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 2,
++		.value = 2,
++	},
++	{
++		.offset = 52,
++		.width = 1,
++		.value = 0,
++	},
++	{}
++};
++
++static const struct vcap_typegroup lpm_x1_keyfield_set_typegroups[] = {
++	{
++		.offset = 0,
++		.width = 1,
++		.value = 1,
++	},
++	{}
++};
++
+ static const struct vcap_typegroup es2_x12_keyfield_set_typegroups[] = {
+ 	{
+ 		.offset = 0,
+@@ -3407,6 +3706,14 @@ static const struct vcap_typegroup *es0_keyfield_set_typegroups[] = {
+ 	[2] = NULL,
+ };
+ 
++static const struct vcap_typegroup *lpm_keyfield_set_typegroups[] = {
++	[6] = lpm_x6_keyfield_set_typegroups,
++	[3] = lpm_x3_keyfield_set_typegroups,
++	[2] = lpm_x2_keyfield_set_typegroups,
++	[1] = lpm_x1_keyfield_set_typegroups,
++	[13] = NULL,
++};
++
+ static const struct vcap_typegroup *es2_keyfield_set_typegroups[] = {
+ 	[12] = es2_x12_keyfield_set_typegroups,
+ 	[6] = es2_x6_keyfield_set_typegroups,
+@@ -3484,6 +3791,10 @@ static const struct vcap_typegroup es0_x1_actionfield_set_typegroups[] = {
+ 	{}
+ };
+ 
++static const struct vcap_typegroup lpm_x1_actionfield_set_typegroups[] = {
++	{}
++};
++
+ static const struct vcap_typegroup es2_x3_actionfield_set_typegroups[] = {
+ 	{
+ 		.offset = 0,
+@@ -3525,6 +3836,11 @@ static const struct vcap_typegroup *es0_actionfield_set_typegroups[] = {
+ 	[2] = NULL,
+ };
+ 
++static const struct vcap_typegroup *lpm_actionfield_set_typegroups[] = {
++	[1] = lpm_x1_actionfield_set_typegroups,
++	[13] = NULL,
++};
++
+ static const struct vcap_typegroup *es2_actionfield_set_typegroups[] = {
+ 	[3] = es2_x3_actionfield_set_typegroups,
+ 	[1] = es2_x1_actionfield_set_typegroups,
+@@ -3535,6 +3851,8 @@ static const struct vcap_typegroup *es2_actionfield_set_typegroups[] = {
+ static const char * const vcap_keyfield_set_names[] = {
+ 	[VCAP_KFS_NO_VALUE]                      =  "(None)",
+ 	[VCAP_KFS_ARP]                           =  "VCAP_KFS_ARP",
++	[VCAP_KFS_DBL_IP4]                       =  "VCAP_KFS_DBL_IP4",
++	[VCAP_KFS_DBL_IP6]                       =  "VCAP_KFS_DBL_IP6",
+ 	[VCAP_KFS_ETAG]                          =  "VCAP_KFS_ETAG",
+ 	[VCAP_KFS_IP4_OTHER]                     =  "VCAP_KFS_IP4_OTHER",
+ 	[VCAP_KFS_IP4_TCP_UDP]                   =  "VCAP_KFS_IP4_TCP_UDP",
+@@ -3553,6 +3871,8 @@ static const char * const vcap_keyfield_set_names[] = {
+ 	[VCAP_KFS_NORMAL_7TUPLE]                 =  "VCAP_KFS_NORMAL_7TUPLE",
+ 	[VCAP_KFS_OAM]                           =  "VCAP_KFS_OAM",
+ 	[VCAP_KFS_PURE_5TUPLE_IP4]               =  "VCAP_KFS_PURE_5TUPLE_IP4",
++	[VCAP_KFS_SGL_IP4]                       =  "VCAP_KFS_SGL_IP4",
++	[VCAP_KFS_SGL_IP6]                       =  "VCAP_KFS_SGL_IP6",
+ 	[VCAP_KFS_SMAC_SIP4]                     =  "VCAP_KFS_SMAC_SIP4",
+ 	[VCAP_KFS_SMAC_SIP6]                     =  "VCAP_KFS_SMAC_SIP6",
+ };
+@@ -3560,6 +3880,8 @@ static const char * const vcap_keyfield_set_names[] = {
+ /* Actionfieldset names */
+ static const char * const vcap_actionfield_set_names[] = {
+ 	[VCAP_AFS_NO_VALUE]                      =  "(None)",
++	[VCAP_AFS_ARP_ENTRY]                     =  "VCAP_AFS_ARP_ENTRY",
++	[VCAP_AFS_ARP_PTR]                       =  "VCAP_AFS_ARP_PTR",
+ 	[VCAP_AFS_BASE_TYPE]                     =  "VCAP_AFS_BASE_TYPE",
+ 	[VCAP_AFS_CLASSIFICATION]                =  "VCAP_AFS_CLASSIFICATION",
+ 	[VCAP_AFS_CLASS_REDUCED]                 =  "VCAP_AFS_CLASS_REDUCED",
+@@ -3596,6 +3918,7 @@ static const char * const vcap_keyfield_names[] = {
+ 	[VCAP_KF_8021Q_VLAN_TAGGED_IS]           =  "8021Q_VLAN_TAGGED_IS",
+ 	[VCAP_KF_8021Q_VLAN_TAGS]                =  "8021Q_VLAN_TAGS",
+ 	[VCAP_KF_ACL_GRP_ID]                     =  "ACL_GRP_ID",
++	[VCAP_KF_AFFIX]                          =  "AFFIX",
+ 	[VCAP_KF_ARP_ADDR_SPACE_OK_IS]           =  "ARP_ADDR_SPACE_OK_IS",
+ 	[VCAP_KF_ARP_LEN_OK_IS]                  =  "ARP_LEN_OK_IS",
+ 	[VCAP_KF_ARP_OPCODE]                     =  "ARP_OPCODE",
+@@ -3604,6 +3927,7 @@ static const char * const vcap_keyfield_names[] = {
+ 	[VCAP_KF_ARP_SENDER_MATCH_IS]            =  "ARP_SENDER_MATCH_IS",
+ 	[VCAP_KF_ARP_TGT_MATCH_IS]               =  "ARP_TGT_MATCH_IS",
+ 	[VCAP_KF_COSID_CLS]                      =  "COSID_CLS",
++	[VCAP_KF_DST_FLAG]                       =  "DST_FLAG",
+ 	[VCAP_KF_ES0_ISDX_KEY_ENA]               =  "ES0_ISDX_KEY_ENA",
+ 	[VCAP_KF_ETYPE]                          =  "ETYPE",
+ 	[VCAP_KF_ETYPE_LEN_IS]                   =  "ETYPE_LEN_IS",
+@@ -3617,7 +3941,13 @@ static const char * const vcap_keyfield_names[] = {
+ 	[VCAP_KF_IF_IGR_PORT_MASK_RNG]           =  "IF_IGR_PORT_MASK_RNG",
+ 	[VCAP_KF_IF_IGR_PORT_MASK_SEL]           =  "IF_IGR_PORT_MASK_SEL",
+ 	[VCAP_KF_IF_IGR_PORT_SEL]                =  "IF_IGR_PORT_SEL",
++	[VCAP_KF_IP4_DIP]                        =  "IP4_DIP",
+ 	[VCAP_KF_IP4_IS]                         =  "IP4_IS",
++	[VCAP_KF_IP4_SIP]                        =  "IP4_SIP",
++	[VCAP_KF_IP4_XIP]                        =  "IP4_XIP",
++	[VCAP_KF_IP6_DIP]                        =  "IP6_DIP",
++	[VCAP_KF_IP6_SIP]                        =  "IP6_SIP",
++	[VCAP_KF_IP6_XIP]                        =  "IP6_XIP",
+ 	[VCAP_KF_IP_MC_IS]                       =  "IP_MC_IS",
+ 	[VCAP_KF_IP_PAYLOAD_5TUPLE]              =  "IP_PAYLOAD_5TUPLE",
+ 	[VCAP_KF_IP_SNAP_IS]                     =  "IP_SNAP_IS",
+@@ -3690,6 +4020,10 @@ static const char * const vcap_keyfield_names[] = {
+ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_NO_VALUE]                       =  "(None)",
+ 	[VCAP_AF_ACL_ID]                         =  "ACL_ID",
++	[VCAP_AF_ARP_ENA]                        =  "ARP_ENA",
++	[VCAP_AF_ARP_PTR]                        =  "ARP_PTR",
++	[VCAP_AF_ARP_PTR_REMAP_ENA]              =  "ARP_PTR_REMAP_ENA",
++	[VCAP_AF_ARP_VMID]                       =  "ARP_VMID",
+ 	[VCAP_AF_CLS_VID_SEL]                    =  "CLS_VID_SEL",
+ 	[VCAP_AF_CNT_ID]                         =  "CNT_ID",
+ 	[VCAP_AF_COPY_PORT_NUM]                  =  "COPY_PORT_NUM",
+@@ -3707,6 +4041,8 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_DSCP_ENA]                       =  "DSCP_ENA",
+ 	[VCAP_AF_DSCP_SEL]                       =  "DSCP_SEL",
+ 	[VCAP_AF_DSCP_VAL]                       =  "DSCP_VAL",
++	[VCAP_AF_ECMP_CNT]                       =  "ECMP_CNT",
++	[VCAP_AF_ENCAP_ID]                       =  "ENCAP_ID",
+ 	[VCAP_AF_ES2_REW_CMD]                    =  "ES2_REW_CMD",
+ 	[VCAP_AF_ESDX]                           =  "ESDX",
+ 	[VCAP_AF_FWD_KILL_ENA]                   =  "FWD_KILL_ENA",
+@@ -3721,6 +4057,8 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_ISDX_VAL]                       =  "ISDX_VAL",
+ 	[VCAP_AF_LOOP_ENA]                       =  "LOOP_ENA",
+ 	[VCAP_AF_LRN_DIS]                        =  "LRN_DIS",
++	[VCAP_AF_MAC_LSB]                        =  "MAC_LSB",
++	[VCAP_AF_MAC_MSB]                        =  "MAC_MSB",
+ 	[VCAP_AF_MAP_IDX]                        =  "MAP_IDX",
+ 	[VCAP_AF_MAP_KEY]                        =  "MAP_KEY",
+ 	[VCAP_AF_MAP_LOOKUP_SEL]                 =  "MAP_LOOKUP_SEL",
+@@ -3754,7 +4092,12 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_QOS_ENA]                        =  "QOS_ENA",
+ 	[VCAP_AF_QOS_VAL]                        =  "QOS_VAL",
+ 	[VCAP_AF_REW_OP]                         =  "REW_OP",
++	[VCAP_AF_RGID]                           =  "RGID",
++	[VCAP_AF_RSDX]                           =  "RSDX",
+ 	[VCAP_AF_RT_DIS]                         =  "RT_DIS",
++	[VCAP_AF_SECUR_MATCH_MAC_ENA]            =  "SECUR_MATCH_MAC_ENA",
++	[VCAP_AF_SECUR_MATCH_VMID_ENA]           =  "SECUR_MATCH_VMID_ENA",
++	[VCAP_AF_SIP_RPF_ENA]                    =  "SIP_RPF_ENA",
+ 	[VCAP_AF_SWAP_MACS_ENA]                  =  "SWAP_MACS_ENA",
+ 	[VCAP_AF_TAG_A_DEI_SEL]                  =  "TAG_A_DEI_SEL",
+ 	[VCAP_AF_TAG_A_PCP_SEL]                  =  "TAG_A_PCP_SEL",
+@@ -3774,6 +4117,7 @@ static const char * const vcap_actionfield_names[] = {
+ 	[VCAP_AF_VID_B_VAL]                      =  "VID_B_VAL",
+ 	[VCAP_AF_VID_C_VAL]                      =  "VID_C_VAL",
+ 	[VCAP_AF_VID_VAL]                        =  "VID_VAL",
++	[VCAP_AF_ZERO_DMAC_CPU_QU]               =  "ZERO_DMAC_CPU_QU",
+ };
+ 
+ /* VCAPs */
+@@ -3841,6 +4185,27 @@ const struct vcap_info sparx5_vcaps[] = {
+ 		.keyfield_set_typegroups = es0_keyfield_set_typegroups,
+ 		.actionfield_set_typegroups = es0_actionfield_set_typegroups,
+ 	},
++	[VCAP_TYPE_LPM] = {
++		.name = "lpm",
++		.rows = 512,
++		.sw_count = 12,
++		.sw_width = 52,
++		.sticky_width = 1,
++		.act_width = 89,
++		.default_cnt = 0,
++		.require_cnt_dis = 0,
++		.version = 1,
++		.keyfield_set = lpm_keyfield_set,
++		.keyfield_set_size = ARRAY_SIZE(lpm_keyfield_set),
++		.actionfield_set = lpm_actionfield_set,
++		.actionfield_set_size = ARRAY_SIZE(lpm_actionfield_set),
++		.keyfield_set_map = lpm_keyfield_set_map,
++		.keyfield_set_map_size = lpm_keyfield_set_map_size,
++		.actionfield_set_map = lpm_actionfield_set_map,
++		.actionfield_set_map_size = lpm_actionfield_set_map_size,
++		.keyfield_set_typegroups = lpm_keyfield_set_typegroups,
++		.actionfield_set_typegroups = lpm_actionfield_set_typegroups,
++	},
+ 	[VCAP_TYPE_ES2] = {
+ 		.name = "es2",
+ 		.rows = 1024,
+@@ -3866,7 +4231,7 @@ const struct vcap_info sparx5_vcaps[] = {
+ 
+ const struct vcap_statistics sparx5_vcap_stats = {
+ 	.name = "sparx5",
+-	.count = 4,
++	.count = 5,
+ 	.keyfield_set_names = vcap_keyfield_set_names,
+ 	.actionfield_set_names = vcap_actionfield_set_names,
+ 	.keyfield_names = vcap_keyfield_names,
+diff --git a/drivers/net/ethernet/microchip/vcap/vcap_ag_api.h b/drivers/net/ethernet/microchip/vcap/vcap_ag_api.h
+index 4735fad05708..ce9673d79014 100644
+--- a/drivers/net/ethernet/microchip/vcap/vcap_ag_api.h
++++ b/drivers/net/ethernet/microchip/vcap/vcap_ag_api.h
+@@ -16,6 +16,7 @@ enum vcap_type {
+ 	VCAP_TYPE_IS0,
+ 	VCAP_TYPE_IS1,
+ 	VCAP_TYPE_IS2,
++	VCAP_TYPE_LPM,
+ 	VCAP_TYPE_MAX
+ };
+ 
+@@ -26,6 +27,8 @@ enum vcap_keyfield_set {
+ 	VCAP_KFS_5TUPLE_IP6,        /* lan966x is1 X4 */
+ 	VCAP_KFS_7TUPLE,            /* lan966x is1 X4 */
+ 	VCAP_KFS_ARP,               /* sparx5 is2 X6, sparx5 es2 X6, lan966x is2 X2 */
++	VCAP_KFS_DBL_IP4,           /* sparx5 lpm X2 */
++	VCAP_KFS_DBL_IP6,           /* sparx5 lpm X6 */
+ 	VCAP_KFS_DBL_VID,           /* lan966x is1 X1 */
+ 	VCAP_KFS_DMAC_VID,          /* lan966x is1 X1 */
+ 	VCAP_KFS_ETAG,              /* sparx5 is0 X2 */
+@@ -49,6 +52,8 @@ enum vcap_keyfield_set {
+ 	VCAP_KFS_OAM,               /* lan966x is2 X2 */
+ 	VCAP_KFS_PURE_5TUPLE_IP4,   /* sparx5 is0 X3 */
+ 	VCAP_KFS_RT,                /* lan966x is1 X1 */
++	VCAP_KFS_SGL_IP4,           /* sparx5 lpm X1 */
++	VCAP_KFS_SGL_IP6,           /* sparx5 lpm X3 */
+ 	VCAP_KFS_SMAC_SIP4,         /* lan966x is2 X1 */
+ 	VCAP_KFS_SMAC_SIP6,         /* lan966x is2 X2 */
+ 	VCAP_KFS_VID,               /* lan966x es0 X1 */
+@@ -117,6 +122,10 @@ enum vcap_keyfield_set {
+  *   tagged, 7: Triple tagged
+  * VCAP_KF_ACL_GRP_ID: W8, sparx5: es2
+  *   Used in interface map table
++ * VCAP_KF_AFFIX: W10, sparx5: lpm
++ *   LPM affix. Defaults to 0. Using the LPM affix, the VCAP LPM can be split into
++ *   multiple logically separate routing tables, e.g. to support features such as
++ *   VRF-lite.
+  * VCAP_KF_ARP_ADDR_SPACE_OK_IS: W1, sparx5: is2/es2, lan966x: is2
+  *   Set if hardware address is Ethernet
+  * VCAP_KF_ARP_LEN_OK_IS: W1, sparx5: is2/es2, lan966x: is2
+@@ -133,6 +142,9 @@ enum vcap_keyfield_set {
+  *   Target Hardware Address = SMAC (RARP)
+  * VCAP_KF_COSID_CLS: W3, sparx5: es0/es2
+  *   Class of service
++ * VCAP_KF_DST_FLAG: W1, sparx5: lpm
++ *   0: IP4_XIP/IP6_XIP is only to be used for SIP matching, 1: IP4_XIP/IP6_XIP is
++ *   only to be used for DIP matching
+  * VCAP_KF_ES0_ISDX_KEY_ENA: W1, sparx5: es2
+  *   The value taken from the IFH .FWD.ES0_ISDX_KEY_ENA
+  * VCAP_KF_ETYPE: W16, sparx5: is0/is2/es2, lan966x: is1/is2
+@@ -167,8 +179,22 @@ enum vcap_keyfield_set {
+  *   Mapping: 0: DEFAULT 1: LOOPBACK 2: MASQUERADE 3: CPU_VD
+  * VCAP_KF_IF_IGR_PORT_SEL: W1, sparx5: es2
+  *   Selector for IF_IGR_PORT: physical port number or ERLEG
++ * VCAP_KF_IP4_DIP: W32, sparx5: lpm
++ *   IPv4 destination address. Used for IPv4 MC routing.
+  * VCAP_KF_IP4_IS: W1, sparx5: is0/is2/es2, lan966x: is1/is2
+  *   Set if frame has EtherType = 0x800 and IP version = 4
++ * VCAP_KF_IP4_SIP: W32, sparx5: lpm
++ *   IPv4 source address. Used for IPv4 MC routing.
++ * VCAP_KF_IP4_XIP: W32, sparx5: lpm
++ *   IPv4 address. Used for IPv4 UC routing as well as IPv4 Source/Destination
++ *   Guard.
++ * VCAP_KF_IP6_DIP: W128, sparx5: lpm
++ *   IPv6 destination address. Used for IPv6 MC routing.
++ * VCAP_KF_IP6_SIP: W128, sparx5: lpm
++ *   IPv6 source address. Used for IPv6 MC routing.
++ * VCAP_KF_IP6_XIP: W128, sparx5: lpm
++ *   IPv6 address. Used for IPv6 UC routing as well as IPv6 Source/Destination
++ *   Guard.
+  * VCAP_KF_IP_MC_IS: W1, sparx5: is0, lan966x: is1
+  *   Set if frame is IPv4 frame and frame's destination MAC address is an IPv4
+  *   multicast address (0x01005E0 /25). Set if frame is IPv6 frame and frame's
+@@ -352,8 +378,8 @@ enum vcap_keyfield_set {
+  *   Set if frame is IPv4/IPv6 TCP or UDP frame (IP protocol/next header equals 6
+  *   or 17)
+  * VCAP_KF_TYPE: sparx5 is0 W2, sparx5 is0 W1, sparx5 is2 W4, sparx5 is2 W2,
+- *   sparx5 es0 W1, sparx5 es2 W3, lan966x is1 W1, lan966x is1 W2, lan966x is2 W4,
+- *   lan966x is2 W2
++ *   sparx5 es0 W1, sparx5 lpm W1, sparx5 es2 W3, lan966x is1 W1, lan966x is1 W2,
++ *   lan966x is2 W4, lan966x is2 W2
+  *   Keyset type id - set by the API
+  */
+ 
+@@ -387,6 +413,7 @@ enum vcap_key_field {
+ 	VCAP_KF_8021Q_VLAN_TAGGED_IS,
+ 	VCAP_KF_8021Q_VLAN_TAGS,
+ 	VCAP_KF_ACL_GRP_ID,
++	VCAP_KF_AFFIX,
+ 	VCAP_KF_ARP_ADDR_SPACE_OK_IS,
+ 	VCAP_KF_ARP_LEN_OK_IS,
+ 	VCAP_KF_ARP_OPCODE,
+@@ -395,6 +422,7 @@ enum vcap_key_field {
+ 	VCAP_KF_ARP_SENDER_MATCH_IS,
+ 	VCAP_KF_ARP_TGT_MATCH_IS,
+ 	VCAP_KF_COSID_CLS,
++	VCAP_KF_DST_FLAG,
+ 	VCAP_KF_ES0_ISDX_KEY_ENA,
+ 	VCAP_KF_ETYPE,
+ 	VCAP_KF_ETYPE_LEN_IS,
+@@ -408,7 +436,13 @@ enum vcap_key_field {
+ 	VCAP_KF_IF_IGR_PORT_MASK_RNG,
+ 	VCAP_KF_IF_IGR_PORT_MASK_SEL,
+ 	VCAP_KF_IF_IGR_PORT_SEL,
++	VCAP_KF_IP4_DIP,
+ 	VCAP_KF_IP4_IS,
++	VCAP_KF_IP4_SIP,
++	VCAP_KF_IP4_XIP,
++	VCAP_KF_IP6_DIP,
++	VCAP_KF_IP6_SIP,
++	VCAP_KF_IP6_XIP,
+ 	VCAP_KF_IP_MC_IS,
+ 	VCAP_KF_IP_PAYLOAD_5TUPLE,
+ 	VCAP_KF_IP_PAYLOAD_S1_IP6,
+@@ -490,6 +524,8 @@ enum vcap_key_field {
+ /* Actionset names with origin information */
+ enum vcap_actionfield_set {
+ 	VCAP_AFS_NO_VALUE,          /* initial value */
++	VCAP_AFS_ARP_ENTRY,         /* sparx5 lpm X1 */
++	VCAP_AFS_ARP_PTR,           /* sparx5 lpm X1 */
+ 	VCAP_AFS_BASE_TYPE,         /* sparx5 is2 X3, sparx5 es2 X3, lan966x is2 X2 */
+ 	VCAP_AFS_CLASSIFICATION,    /* sparx5 is0 X2 */
+ 	VCAP_AFS_CLASS_REDUCED,     /* sparx5 is0 X1 */
+@@ -506,6 +542,15 @@ enum vcap_actionfield_set {
+  *   Logical ID for the entry. This ID is extracted together with the frame in the
+  *   CPU extraction header. Only applicable to actions with CPU_COPY_ENA or
+  *   HIT_ME_ONCE set.
++ * VCAP_AF_ARP_ENA: W1, sparx5: lpm
++ *   Enable entry for address resolution usage.
++ * VCAP_AF_ARP_PTR: W11, sparx5: lpm
++ *   Pointer to entry in ARP Table.
++ * VCAP_AF_ARP_PTR_REMAP_ENA: W1, sparx5: lpm
++ *   If this bit is set, ARP_PTR is used to point to an entry in the ARP pointer
++ *   remap table.
++ * VCAP_AF_ARP_VMID: W9, sparx5: lpm
++ *   Routing lookup. Egress router leg (EVMID).
+  * VCAP_AF_CLS_VID_SEL: W3, sparx5: is0
+  *   Controls the classified VID: 0: VID_NONE: No action. 1: VID_ADD: New VID =
+  *   old VID + VID_VAL. 2: VID_REPLACE: New VID = VID_VAL. 3: VID_FIRST_TAG: New
+@@ -562,6 +607,11 @@ enum vcap_actionfield_set {
+  *   7: Mapped using mapping table 3, otherwise use mapping table 2
+  * VCAP_AF_DSCP_VAL: W6, sparx5: is0/es0, lan966x: is1
+  *   See DSCP_ENA.
++ * VCAP_AF_ECMP_CNT: W4, sparx5: lpm
++ *   Number of equal cost, multiple paths routes to DIP.
++ * VCAP_AF_ENCAP_ID: W10, sparx5: lpm
++ *   Index into REW:ENCAP_IP4 when encapsulating IP packet in IPv4. Disabled when
++ *   set to 0.
+  * VCAP_AF_ES2_REW_CMD: W3, sparx5: es2
+  *   Command forwarded to REW: 0: No action. 1: SWAP MAC addresses. 2: Do L2CP
+  *   DMAC translation when entering or leaving a tunnel.
+@@ -610,6 +660,12 @@ enum vcap_actionfield_set {
+  *   0: Forward based on PIPELINE_PT and FWD_SEL
+  * VCAP_AF_LRN_DIS: W1, sparx5: is2, lan966x: is2
+  *   Setting this bit to 1 disables learning of frames hitting this action.
++ * VCAP_AF_MAC_LSB: W32, sparx5: lpm
++ *   32 least significant bits of MAC address. Used for ARP entry and/or
++ *   (SMAC,SIP)/(DMAC,DIP) check.
++ * VCAP_AF_MAC_MSB: W16, sparx5: lpm
++ *   16 most significant bits of MAC address. Used for ARP entry and/or
++ *   (SMAC,SIP)/(DMAC,DIP) check.
+  * VCAP_AF_MAP_IDX: W9, sparx5: is0
+  *   Index for QoS mapping table lookup
+  * VCAP_AF_MAP_KEY: W3, sparx5: is0
+@@ -715,9 +771,17 @@ enum vcap_actionfield_set {
+  *   See QOS_ENA.
+  * VCAP_AF_REW_OP: W16, lan966x: is2
+  *   Rewriter operation command.
++ * VCAP_AF_RGID: W3, sparx5: lpm
++ *   Route Group ID. Used for SIP RPF check.
++ * VCAP_AF_RSDX: W12, sparx5: lpm
++ *   Router Leg Service Index for ARP table entry.
+  * VCAP_AF_RT_DIS: W1, sparx5: is2
+  *   If set, routing is disallowed. Only applies when IS_INNER_ACL is 0. See also
+  *   IGR_ACL_ENA, EGR_ACL_ENA, and RLEG_STAT_IDX.
++ * VCAP_AF_SECUR_MATCH_MAC_ENA: W1, sparx5: lpm
++ *   Enable Security MAC check.
++ * VCAP_AF_SECUR_MATCH_VMID_ENA: W1, sparx5: lpm
++ *   Enable Security VMID check.
+  * VCAP_AF_SFID_ENA: W1, lan966x: is1
+  *   If set, SFID_VAL is used to lookup ANA::SFID.
+  * VCAP_AF_SFID_VAL: W8, lan966x: is1
+@@ -726,6 +790,8 @@ enum vcap_actionfield_set {
+  *   If set, SGID_VAL is used to lookup ANA::SGID.
+  * VCAP_AF_SGID_VAL: W8, lan966x: is1
+  *   Stream gate identifier.
++ * VCAP_AF_SIP_RPF_ENA: W1, sparx5: lpm
++ *   Enable use for SIP RPF check.
+  * VCAP_AF_SWAP_MACS_ENA: W1, sparx5: es0
+  *   This setting is only active when FWD_SEL = 1 or FWD_SEL = 2 and PIPELINE_ACT
+  *   = LBK_ASM. 0: No action. 1: Swap MACs and clear bit 40 in new SMAC.
+@@ -774,7 +840,7 @@ enum vcap_actionfield_set {
+  * VCAP_AF_TAG_C_VID_SEL: W2, sparx5: es0
+  *   Selects VID for ES0 tag C. The resulting VID is termed C-TAG.VID. 0:
+  *   Classified VID. 1: VID_C_VAL. 2: IFH.ENCAP.GVID. 3: Reserved.
+- * VCAP_AF_TYPE: W1, sparx5: is0, lan966x: is1
++ * VCAP_AF_TYPE: sparx5 is0 W1, sparx5 lpm W2, lan966x is1 W1
+  *   Actionset type id - Set by the API
+  * VCAP_AF_UNTAG_VID_ENA: W1, sparx5: es0
+  *   Controls insertion of tag C. Untag or insert mode can be selected. See
+@@ -798,12 +864,18 @@ enum vcap_actionfield_set {
+  *   If set, use VLAN_POP_CNT as the number of VLAN tags to pop from the incoming
+  *   frame. This number is used by the Rewriter. Otherwise, VLAN_POP_CNT from
+  *   ANA:PORT:VLAN_CFG.VLAN_POP_CNT is used
++ * VCAP_AF_ZERO_DMAC_CPU_QU: W3, sparx5: lpm
++ *   CPU queue used for CPU redirect if MAC address in ARP entry is all-zeros.
+  */
+ 
+ /* Actionfield names */
+ enum vcap_action_field {
+ 	VCAP_AF_NO_VALUE,  /* initial value */
+ 	VCAP_AF_ACL_ID,
++	VCAP_AF_ARP_ENA,
++	VCAP_AF_ARP_PTR,
++	VCAP_AF_ARP_PTR_REMAP_ENA,
++	VCAP_AF_ARP_VMID,
+ 	VCAP_AF_CLS_VID_SEL,
+ 	VCAP_AF_CNT_ID,
+ 	VCAP_AF_COPY_PORT_NUM,
+@@ -823,6 +895,8 @@ enum vcap_action_field {
+ 	VCAP_AF_DSCP_ENA,
+ 	VCAP_AF_DSCP_SEL,
+ 	VCAP_AF_DSCP_VAL,
++	VCAP_AF_ECMP_CNT,
++	VCAP_AF_ENCAP_ID,
+ 	VCAP_AF_ES2_REW_CMD,
+ 	VCAP_AF_ESDX,
+ 	VCAP_AF_FWD_KILL_ENA,
+@@ -839,6 +913,8 @@ enum vcap_action_field {
+ 	VCAP_AF_ISDX_VAL,
+ 	VCAP_AF_LOOP_ENA,
+ 	VCAP_AF_LRN_DIS,
++	VCAP_AF_MAC_LSB,
++	VCAP_AF_MAC_MSB,
+ 	VCAP_AF_MAP_IDX,
+ 	VCAP_AF_MAP_KEY,
+ 	VCAP_AF_MAP_LOOKUP_SEL,
+@@ -874,11 +950,16 @@ enum vcap_action_field {
+ 	VCAP_AF_QOS_ENA,
+ 	VCAP_AF_QOS_VAL,
+ 	VCAP_AF_REW_OP,
++	VCAP_AF_RGID,
++	VCAP_AF_RSDX,
+ 	VCAP_AF_RT_DIS,
++	VCAP_AF_SECUR_MATCH_MAC_ENA,
++	VCAP_AF_SECUR_MATCH_VMID_ENA,
+ 	VCAP_AF_SFID_ENA,
+ 	VCAP_AF_SFID_VAL,
+ 	VCAP_AF_SGID_ENA,
+ 	VCAP_AF_SGID_VAL,
++	VCAP_AF_SIP_RPF_ENA,
+ 	VCAP_AF_SWAP_MACS_ENA,
+ 	VCAP_AF_TAG_A_DEI_SEL,
+ 	VCAP_AF_TAG_A_PCP_SEL,
+@@ -901,6 +982,7 @@ enum vcap_action_field {
+ 	VCAP_AF_VID_VAL,
+ 	VCAP_AF_VLAN_POP_CNT,
+ 	VCAP_AF_VLAN_POP_CNT_ENA,
++	VCAP_AF_ZERO_DMAC_CPU_QU,
+ };
+ 
+ #endif /* __VCAP_AG_API__ */
 
 -- 
 2.52.0
