@@ -1,98 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349812;
-	b=IOzt0EbVMXP4kM/lckNwg9UigoF+PBoPJqY5GCu1lyB/tet6Ec3AKUkDskNRXW05SgLe
-	 Z+FlHlk4658h1DD4GszrgpANwDotQ5EjCDCsoeubv/w4OskiHtRYbHplX1gURaEY3qiEp
-	 RkV3rv4WaFL9zKPKmQB+y8vW5wKpvcTrnbUTCEcBYSNNKqSmrDYJly/pH54v/QftGwEEe
-	 XlDB7dJxD5kVLIO+tAwJbkoYqj+MKnx29EpMGvC+HVHejBktJg/AVPVJkZZTMJqB8rqhf
-	 2w2lO1WGaHm+/uGnlWiS0/moHoiHGNGYD7GhbMBr4NbNksHqe2hocl2litciyQh5ZNQ==
+	t=1797350135;
+	b=3u0thZG4Jfh5Y1Y9BU7f5hmJNDesJf3tRMycIYxkaPckM24wlmTzlW3y5q+2dpR+abWY
+	 AqwSfphRIsxIvTl3/Nq/2nurda4bjBup3UMvG/9DO8RXQ7OLxz6rGAJFlE/JmeQJo7wCH
+	 2AcYaJj7uZBVfMs+0n17PIQj/8Xdvf62Kr3TrjJbG89QlKKUW8agse4x2DMBJzRTynGvZ
+	 YQrWyJPtqxfoHhdSIXXtLll6acVY3ccXoUVMR9B1CuUCJ2qhHEr9hr+esXl/Uv8zDzWsI
+	 r5u37/+ziC72nu5XpjSuUdHKd/r734UB4hMi+bp1Bsje7YY3B/Wt1sol/KOVNVbnFiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qHBQhbNzpmoA5BfZwXvRS3FxxSGCIO+l5ByqGhfZ9oU=;
-	b=RMAvhCZuJe63lYo+d8cQhHg/AwIgAfHBhfVlhmkHMS/84+kea5xFbAZrOXp2igNrwYsL
-	 Rq+KWhXSzHXj/oYb2WJt6+KUvncwGXcqYcPGqGPJ4UBCTHX1PpHlp2nHa8SFgITY+IrMD
-	 HRlLz59hnhJLIOEGf+mJlTKlcomDEdLz4oGPS76h47NwjQYIwtcwNslxcrgxcmBCMDZRv
-	 0mOT9pKEVgepl0u4F6oqL6rK8Ru5dwkUk/qwgOwboTENlZsKSeV/1Nt/XlqR5kalzofeF
-	 3QQNNLNwKP1CQ3whpmc9k1suvtDOlvV7T6yrFFeZGllRTFMXvvvAfxXZwrYHpV8ajUw==
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RkiTqK39fHmoJQhDEHO+IpRxNbn2cLFTiXh9fvGqNL8=;
+	b=iI1cZJc+f3vO2pTZ3ZtPnMVDOhNAQURrUDzeQ2b0q801NR3okUCIdZ0Fj+7xZ0gZp5qU
+	 lWtWth3372x8EG8Zav16jLUXE+HWkQnsLCJaRgkG+0qvyAXDdtVCjou3c8WlyFW8JIp74
+	 qRFpKaFyembDgTPm0OaiJpc9kogM5I6UDVA3ZxYh52PR9f4Yk2KBVeYaYSVGwSsRvMcxc
+	 VhjlMVbrl4GBOyvWuX2WgzSpa0UoBzHWtCYzMVwi4dhAFAW2wgTHfDZMvvFH81AyVHSWZ
+	 7RCpUVaKZySUHcVqeHisf5xznuKEbFTyX7TgU7ibc5sRy3eJZ9ehhLGgX9dvvAfvJGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jFD3W15A;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=ONmHazyd;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454ED606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 15:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48425606A33F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 15:55:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48425606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jFD3W15A
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd84544573so6758285e9.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:50:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=ONmHazyd
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so639765e9.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:55:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797349810; x=1797954610; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qHBQhbNzpmoA5BfZwXvRS3FxxSGCIO+l5ByqGhfZ9oU=;
-        b=jFD3W15APnWZ2L54Pe99ry2ylTlgFM+t9QMpFPyciQ0skqWoAsUgDF/YhOob8YGCMN
-         jYnV/YE2oWRhBDp0Id2I2WZX3WLfCWkoK8X+Hy+QFurgFj3v4KdDHN9TtLOuvJEiK9m2
-         HpqU+FYbS1Wd0t7a6GRw2sV0HV0zm2GcEn7R/xa7XVii6SWpSlpO+eeuVIV7asuaGhXY
-         49BcAP3SMCHwgUmq9FtF0ElbqxnBEFa4+Q4jDGrEZvW51XhKmjyuHiZ7MNBAjS4ktc0a
-         Xzveoogmj/xR8dUcGve0hfJFkxOEKfow9DjifYviuJKiv5v/YNAjOqokaxt4VNS69ktJ
-         8iww==
+        d=6wind.com; s=google; t=1797350131; x=1797954931; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=RkiTqK39fHmoJQhDEHO+IpRxNbn2cLFTiXh9fvGqNL8=;
+        b=ONmHazydUR15F9SuLuFhx1pXyV9yjmXdLaBnFQgUP+yNIcZNElbn0iMvcmwaDcTv3A
+         gN+FFC/hfPYcjoxJmoUbI52AtAqY/i6XQstEF+rtEqrbMn9SeQ5ywhWbZK2E6vABpg6v
+         w25Q5u0NOmOxlZ2crvGsJqdUMeuTbVrbK4UimChEOLSB0r1Bzh1VH7JCSAasdHflsxq9
+         4vlAJlMVJn7g7yzQSWGC0goymMrSPbeNfLHcaYbVoJNLdbh66oK3LKZp21WeUaHaeUU7
+         hGazCcYi4VhpsW+sHijuVLlnE8GHhK/YjfDJjT1E56NGPjZli2laUjdO4stZECPSr81M
+         3o5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349810; x=1797954610;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qHBQhbNzpmoA5BfZwXvRS3FxxSGCIO+l5ByqGhfZ9oU=;
-        b=stXmiWuY0DT4Vs2eC6DwokdHy+GqXIqN7u+VOhuSRx7L1oDcxfwAI/U030/6BDR92b
-         2fzVcWNdLfXYustyeJez67+r8a5fz2eonL+oiX8QRjgEwMZMXeCI5pij3lMK6bFNnMGS
-         iwe8qlVnf0KHeLRZCEFGhd153pjp5wLnh0MhMaWHJGILOs162sD1TbLBu+Z1tzvtEOF0
-         M6TSP5q9KlN6y7W/vHDux3CqI60UYxDoMBQIUC6Asp9PZBu03Ayy7VTnzFwecSUyBlJS
-         Ew7BOjB4dC6RxfHOZKMg7QL5E3euIc0P6cc4emv1/vmkSJa6CujVz+uaHawgsk2vkID1
-         +zjA==
-X-Forwarded-Encrypted: i=1; AL+hErEw8DjHJdaGwH778RzAqqCxVbfD75mR4d2msyIIQF2hL9agZNgGYsetH8Ig4AJt4WWNjZBRtQ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcKR7/mrghBLa3CfjjUJC8gKM3k/T983VQbfrtgVIjvm20wQHP
-	i5FemY29DyOYMfpaif47bZGLfx9YVQXqOfgkEE7RcBVWuUdyu3knrDM7
-X-Gm-Gg: AZFdTZd2/2g8RDYYtXLkAil5HSnGzFl+0PLS6InCOfBzxiwvOhgO8OXSPyu2VytBcvG
-	eLCIhpHDRbA+diWLKKW6Qkxi1EuMJHDCrOoSezZsXh4mJ8cwuwk45ncQHdPcSRRHF6/kCHxGx+v
-	A80lp+WgsxOXrLumvN3nsyD3rMK5iVgNTfXhZCWl9injg4S/M8Sf4B7E0zc8oo6+UgM85G5rhLO
-	B4dzX2R0eLCSp31nqY1CDFNz/8rlaYVD1RN5uTDsulLKxyXVrcULRrVuZdTZITmE5DzX9DivAWf
-	NoxDJOdOtP/nKeHW5HRXs0eD3SRCb9PpN9dEclYs1/j5h7EaoBCTb0RslYoJZr1e7NF1NMAMJsh
-	HKhZ4HYnd2xa7U8tdVKfgc2+UY0I9j0CGjlgCWvrKFO37NFbwILcDt8u99KtsJluu7n2El9pszu
-	ZOGMUPpZGnA1SO5BPvaqIBO1bUlE64M5/wzNhldSbbJlxvhRBPhPBoH0gCXrL63CKoKoh0Gj6JP
-	2lG/r9O0fO1WQGsqxLNttg+XNGP3bsfIC/cUcbURzdTYhS7Ux5uyxVgYf/VrDsnQq5fSA1jXCU0
-	APPUmNqeoiMsUqL3KinkfQIlHtGWhZrNbvLvBtZd86h3WCBDbVjRy2PgwoRfp/UpBi0VQx7Ne3+
-	u38FaUvF5kmQFy764jLddZg==
-X-Received: by 2002:a05:600d:9:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bd8c2ef6d6mr38591285e9.18.1797349810260;
-        Tue, 15 Dec 2026 07:50:10 -0800 (PST)
-Received: from andreayoga.wind3.hub ([31.189.39.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd928131b2sm194475e9.0.2026.12.15.07.50.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:50:09 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Kuniyuki Iwashima <kuniyu@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH net v2] tcp_metrics: replace reclaimed entries under RCU
-Date: Tue, 15 Dec 2026 16:50:03 +0100
-Message-ID: <20261215155004.2824-1-parri.andrea@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797350131; x=1797954931;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RkiTqK39fHmoJQhDEHO+IpRxNbn2cLFTiXh9fvGqNL8=;
+        b=wM5POH10k5e9cw84UOLsL19zEIvBGdaMizYAYNzGQJOl7CqPAipvN4y+KzIa8j57Xy
+         HbYcIo0dS1CQoPZZwBxi4ems0egXfqEvo06ILctF184Wh6b0OsR9v1Uoh8bSrfYFK9Uy
+         YzLP+xmZ/xtWCcMHf/qNwDA8AYv5VEgcnB2RpvgL6IyhzZ2my0gFdBMyyK5aSbsA0kJH
+         uMkHccOQMN7bRcPCKzGxiO1kFig6jkjb/MQB9vOR33wi71viw5KXc+9/oWFGAztmNAwc
+         V1bHfEUO95Fe2k/GiGKS0wdI5E4ZZLKhk6xBPOEAvvwVht7WQUHCNJtoiwSBWXoxQpP6
+         ot3A==
+X-Forwarded-Encrypted: i=1; AL+hErHF0LmULD3ebGObrZMIJA5Px77M+6R4uPuoFHuySpq4foF/MJ+/zFIeyjdlUgqAXsESrXeatjc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeuOXO2qwmJZJ7jq6dkGxnPpzEmBIQjP4QCPbOS17Oflira8/+
+	d4335oyA2kis3apipUKEAy0q2Cktn9xIJGcL0u/YcpopgdkVNCQAV7HWaIgW/S7ELqc=
+X-Gm-Gg: AZFdTZd22Ij5/jQ+HpLSz9FBC+m/PK0NmvgLPR1L94/1Z+fiFg8eU4VEFgPwr4QhLD0
+	Y+qIGwcryVeszdsiK6Fge8imG/Zmu2My3P2AMZtb+BugvwRIyWCMtxlDKzmki0kXybT89qaAv8+
+	8iCQQjLtuvyFV0ffWsUsO5AUcLnNtV4FzHUFWrfwUovaC+Zsp3Fx/Bhs6RSUtGXfeTfaBY82qeN
+	E2AHq3edUeYe/uBG4/xigz/CNWGhkKti+AgDthrVWfUH7HqfaSwOABfrCEGVSq1P4ac5k/Yq8dl
+	jLhSZ077ko6ma4iyxmt9ez/Fm0zyTlKrIT7H3Igh6S8rHPYPuI+CuM3McbwY8XlgC7HJj0F/yj1
+	jC/r3KZkngcxcv8vjSDD/q2qpl+3S/FhJlwrK9oacMiHUjhq172wTX6jz2Sy0UCGiWoN4F+RQ60
+	3eyPSipnd5PG75ChGtQsb4xOzWakdymAO0Mlh0yl94GsJKx3YIfhnzcNgIBSLDld5yZ2mSuT1B9
+	x9yOq/DCa0krl58tDZg38EoekmszJa+qh2cfKCHUhPCbLgEPPfBDx9xEb7q/GxCsznNFeLOFN45
+	b9T9Gc3CnwDS64PVaI9Q64oRwhuWu7cyS1XbguwCzBigYQrC4eCM1bFTlpGecPZc9KthYXSe6uu
+	EwL6zmw==
+X-Received: by 2002:a05:600d:d:b0:4bd:8d8c:26c3 with SMTP id 5b1f17b1804b1-4bd8d8c288dmr30190475e9.1.1797350131609;
+        Tue, 15 Dec 2026 07:55:31 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm83055175e9.6.2026.12.15.07.55.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 07:55:31 -0800 (PST)
+Message-ID: <4ebbea89-b7ea-4555-83f5-7d060961abb9@6wind.com>
+Date: Tue, 15 Dec 2026 16:55:30 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,205 +93,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
+ policies are removed
+To: Sabrina Dubroca <sd@queasysnail.net>, Ralf Lici <ralf@mandelbit.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Antonio Quartulli <antonio@mandelbit.com>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+ <ayFWqb2CbFa7azzv@krikkit>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <ayFWqb2CbFa7azzv@krikkit>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tcp_metrics_hash is shared by all network namespaces, and its readers
-hold only rcu_read_lock().  When a chain grows past
-TCP_METRICS_RECLAIM_DEPTH, tcpm_new() reuses the oldest entry in place:
-it stores the new tcpm_net, then the addresses and the metrics, and
-clears the TCP Fast Open state last.
+Le 15/12/2026 à 16:03, Sabrina Dubroca a écrit :> 2026-12-09, 11:37:52 +0100,
+Ralf Lici wrote:
+>> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
+>> route generations. Deleting, flushing or expiring a policy does not, so
+>> a route that a socket cached while an allow policy without templates
+>> matched its flow keeps validating after that policy is removed, and the
+>> socket keeps sending in plaintext although a policy requiring IPsec now
+>> matches. xfrm_policy_insert also advances the generation before
+>> unlinking the policy that the new one replaces, which can still be
+>> matched until then, since the new policy can be linked behind it.
+>>
+>> Advance the generation once a policy is unlinked by a delete, once after
+>> all policies are unlinked by a flush, and after the replaced policy is
+>> unlinked by an insert. xfrm_policy_delete also runs from the policy
+>> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+>> run once for each expiring policy, so leave it to a work item, which
+>> coalesces the expiries into one walk in process context. Until the work
+>> runs, an IPv6 socket can still send through a route cached while the
+>> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
+>> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
+>> atomic_inc, so order the unlink before it. Socket policies
+>> only apply to their own socket and are left out.
+> 
+> This looks correct, but some comments:
+> 
+> 
+>> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
+>>  
+>>  	__xfrm_policy_link(policy, dir);
+>>  
+>> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
+>> -	if (policy->family == AF_INET)
+>> -		rt_genid_bump_ipv4(net);
+>> -	else
+>> -		rt_genid_bump_ipv6(net);
+>> -
+>>  	if (delpol) {
+>>  		xfrm_policy_requeue(delpol, policy);
+>>  		__xfrm_policy_unlink(delpol, dir);
+>>  	}
+>> +
+>> +	/* Advance the route generation only once the replaced policy is gone */
+>> +	xfrm_policy_bump_rt_genid(net, policy->family);
+>>  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
+>>  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
+>>  	policy->curlft.add_time = ktime_get_real_seconds();
+>> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
+>>  				return pol;
+>>  			}
+>>  			__xfrm_policy_unlink(pol, dir);
+>> +			xfrm_policy_bump_rt_genid(net, pol->family);
+> 
+> Depending on developers to add this every time they unlink a policy is
+> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
+> (at least not in its current form), but we at least need something to
+> prevent us from re-introducing the bug because "oops I forgot" (yeah,
+> sashiko would probably catch it, but ¯\_(ツ)_/¯).
+> 
+> It can be in a separate patch, but then there's a 50/50 chance that it
+> never gets done.
+I agree (I hesitated to say so).
 
-A lookup running meanwhile can match the entry on its new namespace and
-addresses, and a TCP_METRICS_CMD_GET dump on its new namespace, while
-reading fields of the old entry, which may be in another namespace.
-READ_ONCE()/WRITE_ONCE() on tcpm_net cannot make the whole record change
-at once.
+Maybe a third arg (bool bump) to __xfrm_policy_unlink() would do the job, so at
+least a new user has to ask himself which value should be put.
 
-Allocate and fill a new entry instead, link it in place of the oldest
-one with rcu_assign_pointer() and free the oldest with kfree_rcu(), as
-tcp_metrics_nl_cmd_del() and tcp_metrics_flush_all() do.  Readers then
-see either the old entry or the new one, both complete.
-
-tcpm_net no longer changes after publication, so drop its
-READ_ONCE()/WRITE_ONCE().  A new entry starts zeroed, so tcpm_suck_dst()
-loses its fastopen_clear argument.
-
-tcpm_check_stamp() still refreshes an expired entry in place, but that
-keeps the entry's namespace and addresses.
-
-This should be safe because the chain only changes under
-tcp_metrics_lock, and a reader still on the old entry follows its
-unchanged tcpm_next until the grace period ends.  Updates made through
-such a reader to the old entry are lost, as after any eviction.
-
-Reclaim now allocates with GFP_ATOMIC.  If that fails, the oldest entry
-stays and the new metrics are not cached, as when a new entry cannot be
-allocated for a short chain.  Old entries waiting for a grace period
-add memory in proportion to the reclaim rate.
-
-The bug was confirmed with a test-only mdelay(100) after the tcpm_net
-store: with tcpmhash_entries=2, dumps from one namespace showed entries
-of another in 10 of 10 runs.  With this patch and the delay moved before
-rcu_assign_pointer(), they showed none in 10 runs.  Without a delay,
-the unpatched kernel showed none in 10 runs either.
-
-The net/tcp_fastopen_backup_key.sh selftest passes with this patch, with
-the default table size and with tcpmhash_entries=2.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
----
-Changes in v2:
-- Fold the search for the oldest entry back into tcpm_new(), with the
-  simpler loop suggested by Jakub Sitnicki.
-- Retested on current net.
-
-v1: https://lore.kernel.org/netdev/20261208111709.169014-1-parri.andrea@gmail.com/
-
-Reply to the Sashiko review of v1:
-https://lore.kernel.org/netdev/20261210124947.3448-1-parri.andrea@gmail.com/
-
-Tested on net at eb71efcafb3c9, x86-64, in virtme-ng guests with
-8 vCPUs, a "vng --kconfig" kernel with CONFIG_NET_NS and CONFIG_IPV6,
-and tcpmhash_entries=2, 10 runs per kernel.  In each run, entries of
-one namespace are reclaimed for another while the second namespace
-dumps its entries.  A run fails if a dump lists an entry of the first
-namespace:
-
-  net + delay after the tcpm_net store              10 of 10 failed
-  net                                                 0 of 10 failed
-  this patch + delay before rcu_assign_pointer()      0 of 10 failed
-  this patch                                          0 of 10 failed
-
-net/tcp_fastopen_backup_key.sh ran on the kernel with this patch, with
-2 vCPUs.
-
-In a refreshed entry, a reader can still mix old and new lock bits and
-values.  Commit fe72539089a58
-("tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry")
-handles the zero cwnd clamp this can cause.  From reading the code, a
-refresh that locks a metric can also race with tcp_update_metrics(),
-which tests the lock bit before writing, and leave a learned value
-marked as locked.  Replacing the entry there too would add
-tcp_metrics_lock and an allocation to lookups that hold only
-rcu_read_lock(), so I left it out of this fix.
-
-The reproducer and the test-only delays went to the maintainers
-privately with v1, as Documentation/process/security-bugs.rst asks.
-
- net/ipv4/tcp_metrics.c | 63 +++++++++++++++++++-----------------------
- 1 file changed, 29 insertions(+), 34 deletions(-)
-
-diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
-index fe29fd433eb62..bdc2c7267e798 100644
---- a/net/ipv4/tcp_metrics.c
-+++ b/net/ipv4/tcp_metrics.c
-@@ -53,8 +53,7 @@ struct tcp_metrics_block {
- 
- static inline struct net *tm_net(const struct tcp_metrics_block *tm)
- {
--	/* Paired with the WRITE_ONCE() in tcpm_new() */
--	return READ_ONCE(tm->tcpm_net);
-+	return tm->tcpm_net;
- }
- 
- static bool tcp_metric_locked(struct tcp_metrics_block *tm,
-@@ -96,8 +95,7 @@ static DEFINE_SPINLOCK(tcp_metrics_lock);
- static DEFINE_SEQLOCK(fastopen_seqlock);
- 
- static void tcpm_suck_dst(struct tcp_metrics_block *tm,
--			  const struct dst_entry *dst,
--			  bool fastopen_clear)
-+			  const struct dst_entry *dst)
- {
- 	u32 msval;
- 	u32 val;
-@@ -129,15 +127,6 @@ static void tcpm_suck_dst(struct tcp_metrics_block *tm,
- 		       dst_metric_raw(dst, RTAX_CWND));
- 	tcp_metric_set(tm, TCP_METRIC_REORDERING,
- 		       dst_metric_raw(dst, RTAX_REORDERING));
--	if (fastopen_clear) {
--		write_seqlock(&fastopen_seqlock);
--		tm->tcpm_fastopen.mss = 0;
--		tm->tcpm_fastopen.syn_loss = 0;
--		tm->tcpm_fastopen.try_exp = 0;
--		tm->tcpm_fastopen.cookie.exp = false;
--		tm->tcpm_fastopen.cookie.len = 0;
--		write_sequnlock(&fastopen_seqlock);
--	}
- }
- 
- #define TCP_METRICS_TIMEOUT		(60 * 60 * HZ)
-@@ -151,7 +140,7 @@ static void tcpm_check_stamp(struct tcp_metrics_block *tm,
- 		return;
- 	limit = READ_ONCE(tm->tcpm_stamp) + TCP_METRICS_TIMEOUT;
- 	if (unlikely(time_after(jiffies, limit)))
--		tcpm_suck_dst(tm, dst, false);
-+		tcpm_suck_dst(tm, dst);
- }
- 
- #define TCP_METRICS_RECLAIM_DEPTH	5
-@@ -195,31 +184,37 @@ static struct tcp_metrics_block *tcpm_new(struct dst_entry *dst,
- 		goto out_unlock;
- 	}
- 
--	if (unlikely(reclaim)) {
--		struct tcp_metrics_block *oldest;
--
--		oldest = deref_locked(tcp_metrics_hash[hash].chain);
--		for (tm = deref_locked(oldest->tcpm_next); tm;
--		     tm = deref_locked(tm->tcpm_next)) {
--			if (time_before(READ_ONCE(tm->tcpm_stamp),
--					READ_ONCE(oldest->tcpm_stamp)))
--				oldest = tm;
--		}
--		tm = oldest;
--	} else {
--		tm = kzalloc_obj(*tm, GFP_ATOMIC);
--		if (!tm)
--			goto out_unlock;
--	}
--	/* Paired with the READ_ONCE() in tm_net() */
--	WRITE_ONCE(tm->tcpm_net, net);
-+	tm = kzalloc_obj(*tm, GFP_ATOMIC);
-+	if (!tm)
-+		goto out_unlock;
-+
-+	tm->tcpm_net = net;
- 
- 	tm->tcpm_saddr = *saddr;
- 	tm->tcpm_daddr = *daddr;
- 
--	tcpm_suck_dst(tm, dst, reclaim);
-+	tcpm_suck_dst(tm, dst);
-+
-+	if (unlikely(reclaim)) {
-+		struct tcp_metrics_block __rcu **pp, **oldest_pp;
-+		struct tcp_metrics_block *next, *oldest;
-+
-+		oldest_pp = &tcp_metrics_hash[hash].chain;
-+		oldest = deref_locked(*oldest_pp);
-+		for (pp = &oldest->tcpm_next;
-+		     (next = deref_locked(*pp));
-+		     pp = &next->tcpm_next) {
-+			if (time_before(READ_ONCE(next->tcpm_stamp),
-+					READ_ONCE(oldest->tcpm_stamp))) {
-+				oldest = next;
-+				oldest_pp = pp;
-+			}
-+		}
- 
--	if (likely(!reclaim)) {
-+		tm->tcpm_next = oldest->tcpm_next;
-+		rcu_assign_pointer(*oldest_pp, tm);
-+		kfree_rcu(oldest, rcu_head);
-+	} else {
- 		tm->tcpm_next = tcp_metrics_hash[hash].chain;
- 		rcu_assign_pointer(tcp_metrics_hash[hash].chain, tm);
- 	}
--- 
-2.53.0
-
+Regards,
+Nicolas
