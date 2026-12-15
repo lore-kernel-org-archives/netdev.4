@@ -1,161 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.130.202.135
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797324225;
-	b=N3SMh3bFgrv0gIhiZkNru48vyRqiHXwimgg/vPf9LZNLCbhBhmmcTZlBRv2BuREhaNiG
-	 36O2ocmNZaMWb7gg4NhtFR2xHaTa+A5E/1xhlguFiPai4Ick1rb3FAlMZNlxVZx5SlD0o
-	 gnsaIMpRa7OXn5GBRkUJm4Nz31S4NVErhXYUhR8yLVWsyag2pKxHXAW8e5T8gffdh0w7g
-	 NyjOkS8DF2VfQtnk47McT+Dm4HMncZKMrFBXYB/VWCFX4WHgN5+FaARQYwYuJVof9JfiP
-	 lIIDfWCk7S1OzOGs0xNiBfsuHc+mGluRVQJ6Op6jPrVfmIDxOwxBFVe10XlXPXh68tA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324225;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Iguazu-Qid:X-Iguazu-QSIG:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:X-TSB-HOP2:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XZMjVQUxo/INLD9vQ/IJwihHiWxehFLDWHxPYdblek0=;
-	b=d0RiK5VIE/UXDIUW26aventhXBK7jNA9YBXOPl1aH2PHlosYElu3LTpdtgPQGXYZPyL6
-	 InPVw4OwZpqhXOL2QZrjyORDkgDsNchhznF50COAGNDPhpYW9Ilq5PVkq4DtWt5rVJ1o2
-	 usQj5ufN0mKEgcBJd8vV4x4EOzkWqnNpUIYtgIE5GHXCgHKtybdOD8GBvxvcBpsClMYF8
-	 VAvhpz4UEinslHNo89FM9SnbBwhjvRcf6hj90odCEBEXJDXbA+CT5WENInH14ghNdyu0z
-	 04QKBeeovNt7EBiy+D/LgczW2J+V+KDE4ctId1L3nTFQybesQDUQmVdDIQkkarzxTqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.toshiba;
-	spf=pass smtp.mailfrom=mail.toshiba;
-	dkim=pass header.d=mail.toshiba header.i=nobuhiro.iwamatsu.x90@mail.toshiba header.a=rsa-sha256 header.s=key2.smx header.b=u2m3J+Dz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=210.130.202.135
-Received: from mo-csw.securemx.jp (mo-csw1801.securemx.jp [210.130.202.135])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324414;
+	b=k6YRuB6qDBEzRWzb2f03jcjj1aEdQtAq4tZl53pixmDWZgnOpTtn7i27SvSmRq5E1PVZ
+	 HzrZF1b2a6+RpgUzhQePQ08xTwxSOi1VL/p8zDY7YQDXx60TTRs7G8m2w+K6r9KpG3PyS
+	 igsB59CfayFDJoIgZQHZB9uITzWOSF7QZ5ePUA1lQvxdjDhf3HYetDZ0oSNdLiIpU8SH3
+	 Vi17RHKc+WOA6BWtmAWcPKNXi2XKPpa2/T3S+JSGBgy2cdMICYAaW3VNpdTeZpoC76D5O
+	 4OhVIGntIAsnU/TTDJT7E5ZKtwWIXKg6lk1wqF41IHVPORxgMEgJj8wDQ2F5o+1erwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324414;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=DTOlYo1BuyQtIF+c12CNBonoExMoovz2fOT1Uvg69fc=;
+	b=y3XHdCbquhv8C4ZL1dUt9SrXjobaELGxcMUVbhAPrYnxg9jSkO9jRLu/3SkbjMnFIuj6
+	 6sTSN24AMe2CeH5jn5mcOIbRygAeO8ocaQRJSFobPQjE3umQf3EMGwBPcHKdRh48r7gqM
+	 tkvL0mE9XhlG+zFXKZq7ETCAZUIe1+tVSz6mXovLHOLSW8dnNOVcfuhPCf8yUejgWDZ9f
+	 XNdZM5Jmg0nzYRagarQWQ+vj5GCqJ5+J1d/CioGDDvZ14gDezhrnlMhvPvYIhrFRvAOzw
+	 UH1rbKUY7vfQZFPPi9pngblAphnhhWDlW4mvAiHhV/78c+UdLOq0x/V0zTsEuOzi/2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kiYPIt9U;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FT918i2S;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B8D606A32F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B8D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.toshiba
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.toshiba
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79174606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79174606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mail.toshiba header.i=nobuhiro.iwamatsu.x90@mail.toshiba header.a=rsa-sha256 header.s=key2.smx header.b=u2m3J+Dz
-DKIM-Signature: v=1;a=rsa-sha256;c=relaxed/simple;d=mail.toshiba;h=From:To:CC:
-	Subject:Date:Message-ID:References:In-Reply-To:Content-Type:
-	Content-Transfer-Encoding:MIME-Version;i=nobuhiro.iwamatsu.x90@mail.toshiba;
-	s=key2.smx;t=1797324189;x=1798533789;bh=XqDnKdZfeX/pbwybQvUrJX8+CCYc+6P8X7AGY
-	mhuSN4=;b=u2m3J+Dz6okELaEpssUrH2c8UrhhXFWy5gaaKaDWmANSbiTdLIMVGYIqScEAhUZMPv7
-	lBWVR37TakoyTlm2svnfQRsUvw8dfxWSlMztoMNg4jDtdALLgorrHj8qsE11VzyqdiXFtX8++fM13
-	9YOj/e2h8+Dy447RfvxZ93CFq8IrtclTjE3zNjq8IddoF1piGWttQvUv3ZXwMVwLf6T+fvHQr2WCm
-	vLG9ZY64+ZKla8fKE01vwg2T9ayA73cZlRMkOniiJHK0K78Sdf7ZeNCgkJfbhejI2XkZqOSHJmrOa
-	dDKK7tGGHXgw4wiG7cx5li82OcRChq5DJ2kQ3uyIrThw==;
-Received: by mo-csw.securemx.jp (mx-mo-csw1801) id 6BF8h8wR413446; Tue, 15 Dec 2026 17:43:08 +0900
-X-Iguazu-Qid: 2yAbd8Qg7rOCp83QIv
-X-Iguazu-QSIG: v=2; s=1; t=1797324187; q=2yAbd8Qg7rOCp83QIv; m=HQvXtRTwtTWwdKgWljqPJr3aMRbn28rQvhUBme5ovME=
-Received: from imx2-a.toshiba.co.jp (imx2-a.toshiba.co.jp [106.186.93.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	 id 4jpVtf3LJnz1xnk; Tue, 15 Dec 2026 17:43:06 +0900 (JST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jG6QlzJ2gmugaNi5StPd/XMvUzPQgELTBjACczv2M05dPw+TXXMtoHDT65V7JVkbg4kKReho+AX0z/IVuk8ROA4l9vhlw247S43622JptVreKOSzpN0IHfRRqN4CrxZbChcAFIDX5qZY63wTxyfbj74UHtmO02Q6RibqjvQvH6Dnt9/7TNuCRqEqlgYZyvUKo0a72pYeToNaBvuVzOXOmZcWOdSH+1bRU8OWDnuUBq1nW0ZPL1O8qEdxQlPxqeCTr0OGVtY3lZ6KQW3EyebU6WusF33WSaD6F4x7ZK/jQoqt1qmH7Jemm4KJMMfEDYKRjPHg+x2vBSXzcVdgUL4tmw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XZMjVQUxo/INLD9vQ/IJwihHiWxehFLDWHxPYdblek0=;
- b=ZiMRx+zrYkvUe66koubDrINYwBA0wTKKhYbfVdclG0vHQUSAHjSiY50OEYSwfECKtR4h6c/T67PoUS1QGnrwyrptLgTSOYT03g6ZIGG54l9AamYG9spvgGqYMChyGeE3nBsYsHf/heG0mdMXnk7/SkN2gS0DVrr1rMEl9i3n9IbBS40Pd4HS+C36Z/TQdqWMPN7kzyWwdf/aRUzzcXdgK2HMRI53aHw5kHPnkoloaO+Wzy3cxZVeQwBreIIhAEsRAm77RiMvTXSqffJw2EhyoP2uGR57poopKpgCSZwX/fzQRJefk7Wta0aMWKxa29XmocrPsHpyh+YLmrIuNtrLPg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mail.toshiba; dmarc=pass action=none header.from=mail.toshiba;
- dkim=pass header.d=mail.toshiba; arc=none
-From: <nobuhiro.iwamatsu.x90@mail.toshiba>
-To: <pavel@nabladev.com>, <dickson.wu@certik.com>
-CC: <cip-dev@lists.cip-project.org>, <uli@fpond.eu>, <pointerliu@126.com>,
-        <netdev@vger.kernel.org>
-Subject: RE: [PATCH 5.10.y-cip] net: skbuff: propagate shared-frag marker in
- skb_zerocopy()
-Thread-Topic: [PATCH 5.10.y-cip] net: skbuff: propagate shared-frag marker in
- skb_zerocopy()
-Thread-Index: AQHdfnDQgHnRaVBBc06HBqZ/rvYUPrdbXlqAgAJ8anA=
-Date: Tue, 15 Dec 2026 08:43:03 +0000
-X-TSB-HOP2: ON
-Message-ID: 
- <TY5PR01MB13499712B46D680EFD4F63E592CD5F2@TY5PR01MB134997.jpnprd01.prod.outlook.com>
-References: <20261127-cip-nfq-510-v1-1-100519287635@certik.com>
- <ax7gObYH063kZ-Oe@duo.ucw.cz>
-In-Reply-To: <ax7gObYH063kZ-Oe@duo.ucw.cz>
-Accept-Language: ja-JP, en-US
-Content-Language: ja-JP
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=mail.toshiba;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TY5PR01MB134997:EE_|TY7PR01MB534583:EE_
-x-ms-office365-filtering-correlation-id: ef5445b8-5fec-495c-6ba8-08df5a876ee3
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: 
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|38070700021|261026121527099003|10067099003|11063799006|56012099006|4143699003;
-x-microsoft-antispam-message-info: 
- cfzIwpt7bVMaw1NhmxiMV86MnpJAV2oX83Fjg7tTwQ+nxbPoFY9FMv2NmPr+oHdGOlKUFY6m3EiJyqZo9B+emNPyft06PMS2PPXWZMHAXOn4Q4guA0pKFf7STEvAtaBMMiJ1FX0Oi/stJGtCLE0kzEpRnjG/QFHYmo6iuWPKS6OW8AXDmobM6ASIB0MpnaES3U/iGfeJ7UwhIPAYYaIieR/rsZxPBp6qe6H9eDSZ65DwOaKAvb6RjJNl9LdtX+lK/W+0kQfkF4SodWO2OuQ584008P5dJ7B5U68VUmALlEunQKYh+Ij/w7V7zDcxHPyjRKh2nFnu1s9oYPQGv5a9hy/jE/QD2hB27shwfnIclH5wKsl54wPPd8asFQEUzRcGpPhGTqWNw9Uq1HcA7OYA5L2jEStSDYxjcUwTWTRpsabwVRcg1IoG/ASziC12ckcA+5dfS2iIX2hYsuXvKbNZ9Bv2mx73sHxp85iL5AoP9y8s+7WvcjpXOs2tG9w+GQVz1A419O4RqHmxOhfZORe2pVIk5gydkzJWgPLZ7rpKFHhjY2tWJbSOsP8nIaYWTssJDKFaYZ2/7htlEx1J++h7qRswYQQVpWhiQ6fwy3BmSV/JAS3VMshldP3BzY6vurtaTu7izvLwesKUVzFCCjX3djabGD8Wj9I531xvz9paVjmlK04KWzNOPBQ9I3+9ZuHfmVVt9dqlOx0hb3iJx+u6BA==
-x-forefront-antispam-report: 
- CIP:255.255.255.255;CTRY:;LANG:ja;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY5PR01MB134997.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(261026121527099003)(10067099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: 
- =?iso-2022-jp?B?WVlEZXltMkVJRFBhR21xaFBqTFE5TXlOa3I0R0F4QnEwVWZGUlkxVW1h?=
- =?iso-2022-jp?B?ZTE0eHd0OEVqVGZpVG4xd3NTdkRnM3RzclN3L2dmOTQzczllUTd5UnVo?=
- =?iso-2022-jp?B?by9xQVM4U05hVDNLRjk5UTRKa3pISVJYcUh6bjV3UGpxUGdYTlg3ckdt?=
- =?iso-2022-jp?B?M0ZoY0FTeE1MRzViR0VCS1JDUkEvU09GMjNwc0hTMzNIT3FldTFhUkln?=
- =?iso-2022-jp?B?cm5oR1I2OTVHTHR3VllzNDBLaE5xdXZ3UFgvZTRQYit3aTBCWlI3Um4x?=
- =?iso-2022-jp?B?Nm50WFQrQm4vbU94MW9YSXllVlhhdzlGbG1JQzFKS1Y2V1Q0UlA2ZXZs?=
- =?iso-2022-jp?B?em04S1hrS3pkTjFTK2M5alUrU0RXYS84MDhFS2dQdUEwYkdQMEs2dlJ3?=
- =?iso-2022-jp?B?QjJ6ZlVKQjVNNVBxenBEREFIcWkzOFFZUjJHZXlUZGhEbEU4ZmI1WnVT?=
- =?iso-2022-jp?B?am93elJGL09rNDZsV1lrbm01akJkN0RmT0R4OFRIdmlFN05MVmtDeWdw?=
- =?iso-2022-jp?B?T2pZd3RpR2hYSHM2c3BhNFp4bzNBTUt1MVkzYTRZNjh2M212Wlc3Vnpq?=
- =?iso-2022-jp?B?WE5qMlB0RER4bGpOd1pRTFhUcXpDV0tJYjVvSmYzbkc5VHN0ZlE2U1Vm?=
- =?iso-2022-jp?B?MWtRb0dMRkdCaW9Ya1p2M0pBeW1EeHFiVEFRTkdZL0JubUh5MUNVZmNQ?=
- =?iso-2022-jp?B?cVk0NjUzM0lGVVNoRkUvZzkwcHFaRVpldzdxdVZQdFNUUkNiREpOWGhE?=
- =?iso-2022-jp?B?c2VoR0tkaWQ4aTlsVElwSEE5aDA1OVRwZzNIU0Z6eWJXTXcvc3dwZEJt?=
- =?iso-2022-jp?B?KzBDSU96ejhya1J5MTdxQjh2WWw5cHBRUkZqRE55ekxVcHF5WndSRi9r?=
- =?iso-2022-jp?B?U09OdkZrL3RpdkNUNFM3QjRoaUVvbjJSOFFPRE1MTDFUTTM2ekx1dVpQ?=
- =?iso-2022-jp?B?ZStmcERXRGRtc1M0RWRxT1hwaTMwYzMxenYySVhKQ0pmbDFtNm5uMDhh?=
- =?iso-2022-jp?B?YkdZUWg0dy9ENWJHUUQ5MnduODVBa1JoOEQ4QTI1OGNlUzQ4ekxPVnE0?=
- =?iso-2022-jp?B?Rmk5TmJWREpPUnRpR2VKU0pVQjEwejR2eStvTERNSzFSNy9vcks3VjlI?=
- =?iso-2022-jp?B?RjBUcHFNeGJsKzEzQm5XNFdQaU5IZEZlQitwTFpxMkJFQ2EvbzRnOE11?=
- =?iso-2022-jp?B?NDhTbE8rWEZyYTlyMEVNRDNuS3FKVHhRblZJUitwcWV6YnZ5S3pCQ3FP?=
- =?iso-2022-jp?B?MGVody81S0svaDlwUU1tWkhLaTIxOHBCNEFQR05GRjVoNFJHcFEyZmw2?=
- =?iso-2022-jp?B?TGl2cmhuNXM1d0EzL3VJNXkrMHhNbS9mU3pNanQ3SUxRcmRTSmFaSHlN?=
- =?iso-2022-jp?B?ZTY0R0xFcG1Mbk1VWktNN2U1NjdrYzQ1NFJCeTF3WWxwdU1jTVNyNUJw?=
- =?iso-2022-jp?B?Q1plUlZ5SGM3L1hmcXJnQXlwZnFIS2VHOFJQUWhuUlhMQlpkZUswZjVY?=
- =?iso-2022-jp?B?QUNmejZrL3RTRUN6dnF3OWFMcXRHYjdDVFFFeUtONnhNWkM1aUR3NFlq?=
- =?iso-2022-jp?B?aXRncWwvYXhEWDc3WFNURENoeUd3N1Y3MkV0d2xDZC8wN09rMnZiVy9I?=
- =?iso-2022-jp?B?Vy9VNytaSjlOSHVnQzV1VFpyK0s2Ni9wTjJJK2IwWk9sZHZaTUdKY0xj?=
- =?iso-2022-jp?B?QWlaZWR4NkpCampuVzVGT05lbklKdDhWWGdTQlY3WFVYV1lZVzQ1TDlH?=
- =?iso-2022-jp?B?dzlBNUMvaEZkeXFrVnFrTlpnS2FpTkQ1eWptVEV0TjM5RXhCa3FFYWJ0?=
- =?iso-2022-jp?B?S21zVW14MGpGelAxLzErTXIyNitRakhYTzlHcThlNUpUYWpxRVJ3S0FK?=
- =?iso-2022-jp?B?RzRBd0lUNkFYTmdXckQ5UDYzWHFTUXpaNEtsNVZ2NjVwZU8rNUpTQVVS?=
- =?iso-2022-jp?B?dVdOamNTKzliall5UDFObEszSVB3aUdTS2RuOFJTNGFCc2VyWk9zNDZr?=
- =?iso-2022-jp?B?WEdVNVVVdktxVEx1ZW5YT2FGSHNNTDBtNE5jYlY0VlVMYlQ4QXhWNSto?=
- =?iso-2022-jp?B?TjVIVE1waXVJYnRoY1hJeVh6MXEzcjBqVVhQaHhEeWgzd2VnWGExamVu?=
- =?iso-2022-jp?B?Z1BkZkpGdUMwMlNIMTZlSDQrbXBYTW0raUtJRVRzYzR2Ymo0Wk8zbkU0?=
- =?iso-2022-jp?B?MFd1YStZc1JWYUthWXg5N244ODhZMG96NU9iMjhKMHpOUldZZ3QzR3J6?=
- =?iso-2022-jp?B?cXdnWlBwUVNkS0IzTzkwVW1SYkJjSTdCeUNPeUxqUEVTeDk5TXN6dzhM?=
- =?iso-2022-jp?B?SGpJNk1idFVKVG9MR2lEeTM2WkZDbFhQSTR2RUZFMjExT1ZqSkt6amV4?=
- =?iso-2022-jp?B?ZHZSS2FpRXIwMUpSMkgydmJWQmw1dDMvOFZyU0NtV3BMTEhPYXRtQXhV?=
- =?iso-2022-jp?B?b0pPSmlhZ0dFZlF5dHhLa2hHSVVuajFDSXFUM0xNalpCR1cybXVUN0JM?=
- =?iso-2022-jp?B?ZlBEMzFhaENiOWFaZlJJS3dZd29Uc0FubXY4UTlaaHlxc2Y2U1Y5MC94?=
- =?iso-2022-jp?B?K0dWbHg4Yz0=?=
-Content-Type: text/plain; charset="iso-2022-jp"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kiYPIt9U;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FT918i2S
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF5XtTB4029511
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:46:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=DTOlYo1BuyQtIF+c12CNBo
+	noExMoovz2fOT1Uvg69fc=; b=kiYPIt9UiNg3zDCMrawDJqk3hH9RG+2f/2fFmz
+	M6T+n8n/YWt/6CDM6Q0QkpTvKlw9xC84nWJeKyvzJzD5iGK4WL76PJxHx1UMto0B
+	tVTcp3mYM3JUEVBojTXtMQyiGAIGUidnzggpnw/OT2fju0qb4xNn9Ksmgj9dRlGa
+	8eJLSMJ/fXloH/B1NeXWzmJh4BAraiQTHwXPGJcNfF7S/DwdLvcI7bQhVJpZHC1r
+	MHVhiLJUVez2yc0IdIVU+c4cUNVal/++yLkd42GkZq1F1oQQwzoSIWWHZ9zZjvRe
+	P8rPI84qJwargcK3StpWYUKOSIesANDqzF5YJXmFXlH2o09g==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh08qxw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:46:53 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5602505b32aso4485321cf.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:46:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797324412; x=1797929212; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DTOlYo1BuyQtIF+c12CNBonoExMoovz2fOT1Uvg69fc=;
+        b=FT918i2S6YxZVpjiWajlV0OajwnRx+S7WVKgmskLK6kOaJEVfRQ4I2HcJugGrHQmS8
+         2P6QmkHlwJW4Y4vocfa2pzKbT8OKeffZjKo0tviaynEoeB5+35QajHPcwyxWLxZNnTzV
+         13OH/MP1YxAbWfq3J8OyuU6TKEUeIskS7JVjJQ15OPcy0czEbBqbqXNPEGXHWhgN0uUW
+         h/RnQBuJe5swDEFwyNlaEaT1KuUeBWgbXND35DMc5eXq/iJFmhGGrSn0adwwYIUrCHCZ
+         o1ibUwb+UnhUfrUVtiogc3AyBSag+MxKgWr/JPNAWWpgxMACwkgsuL4vaFUeWU+z00ru
+         c1fQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324412; x=1797929212;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=DTOlYo1BuyQtIF+c12CNBonoExMoovz2fOT1Uvg69fc=;
+        b=dxT3dbK9NK8DL7Dk1pAuiVmDBdnA8qOucUEBgcFSixP1/Hdc588MjoalKltkSc8HI0
+         jvGgVni/n9yejxvvd7KqpU4D/ToJd1K2z9yMYGPwdgiBGWi0cILPckfhmcS76i4livmj
+         o0Q3+mO6mE87Hwg18xGCYWhTgn/6RMB0ZGaVLTSU5a8K1hwD6T9pcVVH0tC1LKEezff0
+         bQ38xG5O7HxC3H82Wy2bg7sYn2pGn8jA5E3blWz7h6FBThIO/XxWq7qyvL5oJawZWAxy
+         6h+FVFuQtCMwwGzH96V54l5DY/drLJ7bmLfgT7BJB1LlYOMKGgo9fca1eBflr/iE60Bg
+         EBeA==
+X-Gm-Message-State: APuU4Z/jQmMhOHjUuSDDi/7Wx10rIzqxgId9st6u/Ke3Rc5+tweZCcUx
+	y0iVXv9vhP93S1gDbjKw1rCPiZLJzZgR8wmOpocaXFysEesw27dMlmcavrAn1v7od2ZU7HL7+DL
+	2HYrMEu2OREMZ4HjLXbcGrT6jMN4PFBlFoH0htR43NzkBq/YhEcPucZJ2t30=
+X-Gm-Gg: AZFdTZeOXobFFjbp8GK100KEjU69QBx13OmUPWSJX4a2JxEaTLuQ90F94AKBriuf+KT
+	LfmmQlJEBwebRDXzVx9WKMc4CLNfYKm7L4PP7CNg7PcySmWOdtwmoVMsCny6pGU37tqZKGDHfZ+
+	ZRKnl4LrQhQwhuD2KQWJd9j9shNZaXZ3z7S6hUgX+/Sde6qa4vGiHbauPkmAtZoeK9b5QCygNFd
+	I3ZKiS8NHlSX0CVpvQgQNzOS8ttyvPMqww879pmeYrVglPu5RwjnxUIyusEFzUgFBFmB5MjOpZW
+	u7XL04jHCWpA2L5LCBSKaBr/DQB0fPXNG09Ff0ykZYxvvIIzvzDFvBmD3+UduBfFotvUdd3LkMY
+	hoVLYD3fOqXiIJFgSuVHhm5o7t/gqjJNyDkkeg8mFc5/rO258GPvZtz4fFwR0+ApdMdGaFSyuTq
+	0=
+X-Received: by 2002:a05:622a:8c5:b0:560:2aa9:f7c5 with SMTP id d75a77b69052e-5602aa9faf0mr63810531cf.36.1797324412141;
+        Tue, 15 Dec 2026 00:46:52 -0800 (PST)
+X-Received: by 2002:a05:622a:8c5:b0:560:2aa9:f7c5 with SMTP id d75a77b69052e-5602aa9faf0mr63810351cf.36.1797324411513;
+        Tue, 15 Dec 2026 00:46:51 -0800 (PST)
+Received: from localhost ([130.25.106.143])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edc69f4sm2176137f8f.34.2026.12.15.00.46.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:46:50 -0800 (PST)
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 09:46:23 +0100
+Subject: [PATCH net v3] net: stmmac: bound XDP TX buffers to the descriptor
+ length limits
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -165,66 +113,212 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: 
-	N6dKBxRU9/9I0nO35nW3j5WJmwE8DeUFwfEIXccX8wEMzVNeWyjoDHKunzKbsAFi84OLdg/vsEwpO6wcuzpryLsBFH7mi0s4KIG0yRVvu5CQ5a6wY1muk9DyPwUpurymlDweC3PSO2y8fs2nFxq3dzdTSwbEzyZEtugKrwUqXw0jOd13f+jxIMA//vKRbc4VMQMEs85hM8ZIq1MXkADQiyCjPJZuiu49cv1GRKwg4uR+bcGtfSVgfrmyF20dLAyv6bIFpJT2HaeqoJuGU34D1pCVGc6o3eM3tGSm++joOckZ8XANR7VrGX0XPxtIK4HPajdmh0VE6/UA7C0tzibvNw==
-X-OriginatorOrg: mail.toshiba
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TY5PR01MB134997.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ef5445b8-5fec-495c-6ba8-08df5a876ee3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 08:43:03.6869
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f109924e-fb71-4ba0-b2cc-65dcdf6fbe4f
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: i1ZAfAFhL4JQIuVV3XRt5jnFdXLmUQYCr+FNGeCkFaE2ocYWP66G4JguQhzEMSmgBH9dg1E/nbzLBvf9zl87P+GYZoO/jLI8TTudhP+v+51MVL51w9Hc8fl28zpZCLEB
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB534583
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XNSwrDIBRA0a3IG8fgMz+aUfdRihg1rVBjqkZSQ
+ vZeyKiDlo4vnLtBNMGaCD3ZIJhso/UT9KQqCKi7nG6GWg09Ac54i5x1NCbnpBKrnkVaxTI5OYv
+ RrlR1gxzb6sQGbKAgMAcz2vWQLzCZBNeCwN3G5MPruGU80l84I0XKWux4rXXd8vrsYyyfi3wo7
+ 1ypvDvozD84ZL85TpFqNlZKN7oxg/nC7fv+BmIS5+AZAQAA
+X-Change-ID: 20261207-stmmac_xdp_tx_unmap_fix-c7baf6390b15
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        Ong Boon Leong <boon.leong.ong@intel.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        bpf@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfX6sOiRrNYhgeq
+ IQXbKq9zALpKnWAbtURZby0Hip3ARLyoq0jgBRYdGQYa7a3up+HP62Xw0wxKHKZ5U8RWyUxkSg1
+ w5WM1QRt3qLL+P85KAHDFWS2JtUoepyvuXLAIbe31YIf6obDZF/YxBXI7XwOy5jaxMUAzsUrxMQ
+ UfgwOJbpOia4BkkDecdXZzh8JTinSjf4VxjWK5pZ19y43N3Ns3dGZYeUw0SZQyCbUu1WTPDfrKK
+ FxBXSjKugWtlK6dJoGLhyq6J/7iM8XkXsLteKAd8z/biUD/yB3RmKkGznk+/qiHdF2nGDUFbIn1
+ ujtJU7wSsv39MvK523r2cBhAFlWH37j9+ssrK0i1ykufBHCTtv9jKk35hy4e9BxPqgDPc5KYBiU
+ 5oh2C//7wR2r2zIVfhLKcQVlYSfDHE031u8g6IId6OeULJ6m+tsYZ7XasCG5Qd+7PLK1u8duyTX
+ fnORKnEqc0i9RGzSCGg==
+X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b20fe7d cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=B-hbbbUf9gRVdXzWTMgA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfX7YGL9JTGDwAx
+ G14Lau8U7Dut79Azm71UnY/uHjBDE2SdHChT4YD/mVrhK4TaKweC6dJaAlCBDRFgrf5InA1yi4a
+ Ge396zTX0x6Oow9W2/q6vlsJU2wymnc=
+X-Proofpoint-ORIG-GUID: feuNSvW-FwqT1fd78y6lHvnyEH0dFUcI
+X-Proofpoint-GUID: feuNSvW-FwqT1fd78y6lHvnyEH0dFUcI
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150034
 
-Hi all,
+The XDP TX path programs each buffer into a single TX descriptor and
+stores its length in the buffer1 length field. The width of that field,
+and whether a second buffer is usable, depends on the descriptor type and
+DMA mode:
 
-> -----Original Message-----
-> From: Pavel Machek <pavel@nabladev.com>
-> Sent: Monday, December 14, 2026 3:13 AM
-> To: dickson.wu@certik.com
-> Cc: cip-dev@lists.cip-project.org; Pavel Machek <pavel@nabladev.com>;
-> iwamatsu nobuhiro(=1B$B4d>>=1B(B =1B$B?.MN=1B(B =1B$B""#D#I#T#C!{#C#P#T=
-=1B(B)
-> <nobuhiro.iwamatsu.x90@mail.toshiba>; Ulrich Hecht <uli@fpond.eu>;
-> Zizhen Liu <pointerliu@126.com>; netdev@vger.kernel.org
-> Subject: Re: [PATCH 5.10.y-cip] net: skbuff: propagate shared-frag marker=
- in
-> skb_zerocopy()
->=20
-> Hi!
->=20
-> > skb_zerocopy() moves frag descriptors from @from into @to and takes a
-> > reference on each frag, but it does not copy skb_shinfo(from)->flags
-> > into skb_shinfo(to)->flags.  A destination skb holding the same
-> > page-cache backed frags as the source therefore reports
-> > skb_has_shared_frag() as false.
-> >
-> > That breaks the invariant relied on by later in-place writers.  ESP
-> > input checks skb_has_shared_frag() before deciding whether an uncloned
-> > nonlinear skb can skip skb_cow_data(); with the marker lost, an skb
-> > that
-> > skb_zerocopy() built for nfnetlink_queue or for an openvswitch upcall
-> > is decrypted in place, letting an unprivileged user write into the
-> > page cache of a root-owned read-only file.
-> >
-> > Propagate SKBFL_SHARED_FRAG when frag descriptors are copied, as
-> done
-> > for the other frag-transfer helpers.
->=20
-> This looks okay to me.
->=20
-> Reviewed-by: Pavel Machek <pavel@nabladev.com>
->=20
-> I can apply it if it passes testing and there are no other comments.
->=20
-Looks good to me too.
+ - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
+ - Legacy enhanced descriptors use 13 bits in chain mode, capped at
+   BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is split
+   into buffer1/buffer2, but the XDP path never programs des3 (the buffer2
+   DMA address), so the DMA would read buffer2 from a stale or zero
+   address.
+ - Legacy normal descriptors only have 11 bits (TDES1_BUFFER1_SIZE_MASK),
+   and ring mode has the same buffer2 problem.
 
-I think this should be merged into the -st branch, not the -cip branch, so =
-I have pushed it to 5.10.y-st-rc.
+stmmac_xdp_xmit_xdpf() does not enforce these limits, so lengths that are
+too large are silently truncated (chain mode, GMAC4/XGMAC) or
+misprogrammed (ring mode). An XDP_TX program can grow a frame with
+bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
+normal-descriptor limit with 4K pages and every limit with 64K pages.
+A devmap egress program can grow the head of a redirected frame the same
+way, up to the source device's frame size, after the MTU check in
+xdp_ok_fwd_dev() has already run.
+
+Check the head and every fragment against the maximum buffer length for
+the current descriptor setup. If one does not fit, drop the frame and
+roll back the descriptors already programmed. For normal descriptors, cap
+the length at min(BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK), so the limit
+stays within the field and the ring-mode buffer1 split threshold whether
+or not BUF_SIZE_2KiB is aligned to the bus width. On GMAC4/XGMAC, also
+reject frames whose total length does not fit in the 15-bit TDES3
+packet-size field, as a defensive check.
+
+This patch only fixes the XDP_TX and ndo_xdp_xmit paths handled by
+stmmac_xdp_xmit_xdpf() (page_pool backed XDP_TX and redirected
+xdp_frames). The AF_XDP zero-copy TX path, stmmac_xdp_xmit_zc(), is not
+covered and will be addressed separately.
+
+Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
+Fixes: 8b278a5b69a2 ("net: stmmac: Add support for XDP_REDIRECT action")
+Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side")
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+---
+Changes in v3:
+- Drop XSK fix for the moment.
+- Link to v2: https://lore.kernel.org/r/20261210-stmmac_xdp_tx_unmap_fix-v2-1-d0f3cd5d5ebe@oss.qualcomm.com
+
+Changes in v2:
+- Add missing TX max buffer length check in AF_XDP path.
+- Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
+---
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 36 +++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 39a65e9753ab..150be5492e39 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -82,6 +82,9 @@ MODULE_PARM_DESC(phyaddr, "Physical device address");
+ 
+ #define STMMAC_TX_THRESH(x)	((x)->dma_conf.dma_tx_size / 4)
+ 
++/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XGMAC) */
++#define STMMAC_TX_MAX_FRAME_LEN	GENMASK(14, 0)
++
+ /* Limit to make sure XDP TX and slow path can coexist */
+ #define STMMAC_XSK_TX_BUDGET_MAX	256
+ #define STMMAC_TX_XSK_AVAIL		16
+@@ -5294,19 +5297,31 @@ static unsigned int stmmac_rx_buf2_len(struct stmmac_priv *priv,
+ 	return plen > len ? plen - len : 0;
+ }
+ 
++static int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
++{
++	if (dwmac_is_xmac(priv->plat->core_type))
++		return BUF_SIZE_16KiB;
++
++	if (!priv->plat->enh_desc)
++		return min_t(int, BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK);
++
++	return priv->descriptor_mode == STMMAC_RING_MODE ? BUF_SIZE_4KiB
++							 : BUF_SIZE_8KiB;
++}
++
+ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 				struct xdp_frame *xdpf, bool dma_map)
+ {
+ 	struct skb_shared_info *sinfo = xdp_get_shared_info_from_frame(xdpf);
+ 	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
+ 	bool csum = !priv->plat->tx_queues_cfg[queue].coe_unsupported;
++	int i = 0, max_buf_len = stmmac_xdp_max_buf_len(priv);
+ 	unsigned int txq_thr = STMMAC_TX_THRESH(priv);
+ 	unsigned int first_entry = tx_q->cur_tx;
+ 	unsigned int entry = tx_q->cur_tx;
+ 	unsigned int num_frames = 1;
+ 	struct dma_desc *desc;
+ 	u32 tx_coal;
+-	int i = 0;
+ 
+ 	if (unlikely(xdp_frame_has_frags(xdpf)))
+ 		num_frames += sinfo->nr_frags;
+@@ -5321,6 +5336,18 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 		return STMMAC_XDP_CONSUMED;
+ 	}
+ 
++	/* On GMAC4/XGMAC the total frame length is stored in the 15-bit
++	 * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL).
++	 * This cannot overflow today: XDP_TX frames are linear and the frags
++	 * of redirected frames are bounded by the MTU in xdp_ok_fwd_dev(),
++	 * so with the head capped by the per-buffer check below the total
++	 * always fits. Keep it as a defensive check in case larger
++	 * multi-buffer frames become possible.
++	 */
++	if (dwmac_is_xmac(priv->plat->core_type) &&
++	    xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
++		return STMMAC_XDP_CONSUMED;
++
+ 	/* Disable TX checksum offload for jumbo frames on cores where
+ 	 * checksum insertion is broken for oversized frames, matching the
+ 	 * stmmac_fix_features() workaround used by the skb path.
+@@ -5336,6 +5363,9 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 		enum stmmac_txbuf_type buf_type;
+ 		dma_addr_t dma_addr;
+ 
++		if (len > max_buf_len)
++			goto error_drop;
++
+ 		desc = stmmac_get_tx_desc(priv, tx_q, entry);
+ 		if (dma_map) {
+ 			if (frag)
+@@ -5347,7 +5377,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 							  xdpf->data, len,
+ 							  DMA_TO_DEVICE);
+ 			if (dma_mapping_error(priv->device, dma_addr))
+-				goto error_dma_unmap;
++				goto error_drop;
+ 
+ 			buf_type = STMMAC_TXBUF_T_XDP_NDO;
+ 		} else {
+@@ -5407,7 +5437,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+ 
+ 	return STMMAC_XDP_TX;
+ 
+-error_dma_unmap:
++error_drop:
+ 	while (first_entry != entry) {
+ 		desc = stmmac_get_tx_desc(priv, tx_q, first_entry);
+ 		stmmac_release_tx_desc(priv, desc, priv->descriptor_mode);
+
+---
+base-commit: 4f5fcf28ef40d1da0e6d7fd8334500a1d96b9165
+change-id: 20261207-stmmac_xdp_tx_unmap_fix-c7baf6390b15
 
 Best regards,
-  Nobuhiro
+-- 
+Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
