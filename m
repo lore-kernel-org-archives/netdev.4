@@ -1,103 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310854;
-	b=v9BkLgSTkQjOS4cHidmTTR6suRAEdy2OybCamkdyTXNictSAfxaxFSzEOgmBOKAazAPH
-	 Mpk4MiuCHoz/CV82TI/SCrHsg+Iee3IpCd9oghk1QGyINKno3NioceJZCw575bfEBU4TY
-	 eya8Fi5oa0wHGbDmJXrymepjZ0YZ0ItDL8Tu1xmuVNUYbsHrDF8BZ54JOUCg1l0To5Nka
-	 6TSVWwzlvcCmckzTguMK1WlWw6Ux0S+CAw+ABgZlMQ7AUzVa9oLBu4WRweFdaD4MdGRY3
-	 5oH7c/I5YEUvkQ2qDjbB+bHSgW1de7iahUz1XexDYBu4NppGHZYYrAZ3OGc/AKoxguQ==
+	t=1797312627;
+	b=nfuR2gVQc1mM43a28RdL3TitJwWvMgwj0k78Du5r+uvnPMzl8nd/hs/9poia9x2IbFwi
+	 uAwFy/5LUcZUTqqqT01r6EcIsxrAUrShhqGzcVUlGvNMXGIbr+Oo2VLCUe3mcdCTMzVlk
+	 KfpYyJWwzMc/SU0I4UEUbCgyAPhYVvlM9/yYyFuJUftmdztPUGSFaCXmpALdatlWB0XDh
+	 LbiN8wZD7TtAulryC5v3CG2NIdDi4JBTxJ/wEuVgiRJFpwmthuzfd9U/tjhU1xYJOMZ1W
+	 yhwXI2RfP3I4b2vv5urrwpBnkIBSjFy2aiDaxja95AtFeQOVSWJNol3mO2tDw1vXlLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310854;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nW2rLefvYNyh1pvgpGEe2UR9gx16YbFwnPFRjf2DDMo=;
-	b=YJx2L6RkHCGDpedtDd+4Gf8sCs08l+x2oGy17MkEI7eB2yZUjJCW44NP/JwCvOgrHT0C
-	 gfKSar6FnOjF6EhW/vFaB9vbbUXRLoJg/OBdM8EK3+QUiPvWczEmFwcepxQWman+o4Cj6
-	 foHhfiqnKff+jl6hKOgJH242+IzJey1x1P4XQgR+D/3+VxnIuhIdJu6IX1CBxSBtcUSDu
-	 pLpp+151h6WdXLOkWfgTXTcy08TqjXDzuhD3wmKmt5Inqx4lrEN8q1HovB/NOtkGrMxfc
-	 9i92zSF8qEzUcqgLITn2BUns3l2uGVTkn8wEBZoPmAkSzoZxBb9dU4N7si9qa1KauZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797312627;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=J1ab+A44kf17GUzHh8edTCnY3+GUwFiZBxofV8FftAM=;
+	b=1QdGAlveA8f/w+2VVgKfibhc4qRvaZu+TD8ERRiRHYViv93KFDg2BZ4ei6g/IssWWPwQ
+	 KgV8fl3ePYlPN4YrPesiDZ1+ZM3qYv7Grr5KP1vgrjXPcMBlKje7Wwhq/THi0JZxcb7F7
+	 qsy86JdqlK9gRZAAwDEpTi2qeM4uxJkmA1eh+xT+RwQDMXjRb7D7z936VqY7GWqmW1Nxn
+	 X0KdmJhRb11xRsjs49hJwuw4lik8ymmiCgB42PrcyDXCrSc4ymSxmPVs1BLlwHrD3tntH
+	 2gCzHkRgK1niz0qnsNcAlu2I6qa+4Lm4A4vM/FqnV+cMo5sn0ekSwj3pZj5CDF6e30A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YylI7ZxM;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6LMh7ir;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D99606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 05:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D99606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37164606A31D;
+	Tue, 15 Dec 2026 05:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YylI7ZxM
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso158634a12.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 21:00:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797310853; x=1797915653; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nW2rLefvYNyh1pvgpGEe2UR9gx16YbFwnPFRjf2DDMo=;
-        b=YylI7ZxMy1qHC3ygV4W+PhTfTG86XaO+Smv/E+BeY/l9f1Ptl8MCLbljIo4+DscuPx
-         THHBEpcaJkDA8NAAE5oCHwZIifayiBpYe4djs2V/BWXALiIF4yIp2mUi9rFw34eE5bbt
-         z92j88doIJWnd5ea8UJxdwQltVg48xj6r6Y2Rc2bDf+75LvUIjkdXvkgCDlzWHvoRDuF
-         p3jtwqX+4Iz4lFRkUffivgCTLgBqk/GqibfIKDxBVsONVRVvOZIQu1Xpy0hud8V0H+TA
-         mbUspUvcSRe+pBfN04D58K2fQIq5GJwDLY1Q0MVtRW2EgVaQbh3g6VJCksXBlh1gBTHY
-         TnMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797310853; x=1797915653;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nW2rLefvYNyh1pvgpGEe2UR9gx16YbFwnPFRjf2DDMo=;
-        b=aK5+nyFVKySc5x9cATOuHbOzXl5cJGXKimFt3udd6fDNAi4d+QWoXc5o8v82UA7BQC
-         U1hHDs0lW83qJ2JNyYltq5IgPjdb+h6xjEA77vPbE0xOnUqn5JYj8A8qbVdIKs0+23TS
-         Px2gsAkkug2RAG3PiudNwmnU7LEhjZyQPEehWJlts2uXvp3kr95k5J9RWEz89bmVw40S
-         yYRRCRlL1CMXuMbbmuA5DoeWmqvc+TTLKlEJ58qJe/sI72KHdt/kGjGm3SQ2/vuEjFte
-         emgiLcdo+0kyXQMUpU4jW+OaHyxnm5UIXUTmKIH72l3utKzodWZNxj0uEYdKmkfN6UHk
-         EBhg==
-X-Forwarded-Encrypted: i=1; AL+hErF3//nL5YCwaqsclYD6kjP5lQ5bSfoUYQmPQJ28u7JPu4eUK5rvZDFE4WC+V5dB22BjAGLtS0w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH52GN7U1GE49RD3jl4TAYjLyixleKKkJkX+F4VE5NlcvUT0eoK
-	KmllhWXyYs9OXJ+87d6Bj3ENH6XBA/07aeQLXwD6yPFtnr4/epxqjwLO
-X-Gm-Gg: AZFdTZfzOq7nVrMZTVDwdFYQnN7YRSIqWGmiCaEU+L6Ffqhkt8W42xI9jVjk2Q6nVED
-	JIeXaQv92Nc5u2AziesEuGY/tl/wXi9/kbKC0Iq7BczWtWwQNXc/AJh2o3riX7nzi5iwN7nCh1o
-	ENX1fTUI8vQILKvMoo3EXO4rFSrP1VGa1k2ENaFQ1BYAJcaoFX6E3X3lmQ4siUtnmAnUmyvMJrZ
-	6Ob6UkwlwONLCGB0cOj8jxeiCo1bVim/Cl8WwGhD1EDRLcPCfkETBWjmNWDAlgk3g/PnELcc0h5
-	IkW16JhS0FmYs9bZ0z4zcKEcR/SyF9q+ySDrMufXhQ1vr33BxflnYIGPNq4oS5Dz8hLZBDDAbsc
-	1XEtXcnbU01TMPnjVRYVxHs7Wi5WBun2FRw/5hjyArUg9dCtZiJ+Fbl+j4l7cqrFAbmMx8f1tGL
-	9ld+3KUoqvqT3uZ2YEELEJgQe1CiqwFw8KNfHAfWpLj/oB260YKKFHQ8A4zLrjzoV2YdD826b15
-	CLeoAZ6b2IEXZ+SoNRnZr2rwU+F1xbFTlvip63tCs7rj7g786FsCnHtEUuPZX9y1R544K2CvvwT
-	MCL5vt/0ZwBaQ8e+a6Ix9LDLJqY3WZi3Ranw07oY+2zumsLY0z0txpfW3WKBWQAnso+OjTochM7
-	nWJlPNF0cBr1ZAacUbAq/yhpmcWqRq4I0pFBtp1LF6QTwyp5sfVT1AJ3JKijBvdcW3B4=
-X-Received: by 2002:a17:90a:c2c7:b0:3b8:e0a6:2046 with SMTP id 98e67ed59e1d1-3b8ea025b24mr6332987a91.32.1797310853338;
-        Mon, 14 Dec 2026 21:00:53 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm571829b3a.20.2026.12.14.21.00.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 21:00:52 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Wei Fang <wei.fang@nxp.com>,
-	Frank Li <frank.li@nxp.com>,
-	Shenwei Wang <shenwei.wang@nxp.com>,
-	Richard Cochran <richardcochran@gmail.com>
-Cc: imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v4 3/3] net: fec: ptp: do not overwrite reload_period when PEROUT is active
-Date: Tue, 15 Dec 2026 13:00:30 +0800
-Message-Id: <20261215050030.1809001-4-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215050030.1809001-1-shunsheng1218@gmail.com>
-References: <20261215050030.1809001-1-shunsheng1218@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6LMh7ir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 508E71F00936;
+	Tue, 15 Dec 2026 05:30:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797312627;
+	bh=J1ab+A44kf17GUzHh8edTCnY3+GUwFiZBxofV8FftAM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K6LMh7irT61X8WOvzTImAjSBGcF6AReDRQKjtpMrbFO5Nc9Oo4c/Bu00WElIxDJr5
+	 jTujOAzzE1PU2Hg5GSgW0DTNYQO1pqMIkRnV8wnfItgv7oyOnGXLFerXXNVXR6hhvZ
+	 XM+lY/rVXgLavLpMhKK/wMecPcmlCXbrB4K1u/D/iuLQ2ycg3ncEFEyL7lwzVT7fo1
+	 8HWbetnXqY5Zsa02i4/XUgU+IOyPvfc7qVEmX/F2d3gvnCsHc43OpYNpmOqjhMMK9N
+	 TT6GSDeMuVftgXmbMrl+iZy1dzz3Z72uM8TGaOaz6NYQGO4t5WRZ82m72AV1Pwl8xd
+	 YWOTTzfF07oCg==
+Subject:
+ Re: [PATCH net 2/2] virtio_net: restore the VLAN filter table on resume
+From: netdev-bot+sashiko@kernel.org
+To: yanhaishuang@cmss.chinamobile.com
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 05:30:25 +0000
+Message-ID: <179731262583.3136.11362031719663923802@kernel.org>
+In-Reply-To: <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,61 +65,204 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-In fec_ptp_enable(), the PTP_CLK_REQ_PPS path sets fep->reload_period to
-PPS_OUPUT_RELOAD_PERIOD before taking fep->tmreg_lock and before
-fec_ptp_enable_pps() checks fep->ptp_clk_on and fep->perout_enable.
-Requesting PPS while PEROUT is active returns -EBUSY, but still corrupts
-the active PEROUT period used by fec_pps_interrupt().
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Move the fep->reload_period assignment into fec_ptp_enable_pps() under
-fep->tmreg_lock inside the enable branch after those checks.
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
-Found by source inspection with AI-assisted analysis.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 350749b909bf ("net: fec: Add support for periodic output signal of PPS")
-Fixes: c0a1f3d7e128 ("net: fec: do not allow enabling PPS and PEROUT simultaneously")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-v4:
-- No code changes from v3; update stable metadata.
+- [Medium] On resume, virtnet_restore_vid() programs every entry of
+  vlan_info->vid_list into the device as an 802.1Q (C-tag) filter,…
+- [Medium] One failure during the new restore loop silently leaves the
+  rest of the device's freshly reset VLAN filter table unprogrammed.
+- [Medium] virtio_net: virtnet_restore_up() releases RTNL before
+  netif_device_attach()
 
-Testing: x86_64 and arm64 W=1 build-tested; verified in QEMU x86_64
-(KASAN + PROVE_LOCKING) with a simulated MMIO harness that requesting
-PPS while PEROUT is active returns -EBUSY without overwriting
-fep->reload_period; not tested on i.MX hardware.  Assisted by AI;
-reviewed by the author.
- drivers/net/ethernet/freescale/fec_ptp.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+--
 
-diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-index cadc4dc087939..1ac719340a9f0 100644
---- a/drivers/net/ethernet/freescale/fec_ptp.c
-+++ b/drivers/net/ethernet/freescale/fec_ptp.c
-@@ -159,6 +159,8 @@ static int fec_ptp_enable_pps(struct fec_enet_private *fep, uint enable)
- 	}
- 
- 	if (enable) {
-+		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
-+
- 		/* clear capture or output compare interrupt status if have.
- 		 */
- 		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(fep->pps_channel));
-@@ -560,11 +562,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
- 	int ret = 0;
- 
- 	if (rq->type == PTP_CLK_REQ_PPS) {
--		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
--
--		ret = fec_ptp_enable_pps(fep, on);
--
--		return ret;
-+		return fec_ptp_enable_pps(fep, on);
- 	} else if (rq->type == PTP_CLK_REQ_PEROUT) {
- 		u32 reload_period;
- 
+virtio_net: restore the VLAN filter table on resume
+
+A device reset during suspend empties the device's VLAN filter table, and
+virtnet_restore() never programmed it again. This patch adds a
+vlan_for_each() walk in virtnet_restore_up() that sends
+VIRTIO_NET_CTRL_VLAN_ADD for each VLAN ID before the queues are enabled.
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index da6dd52c58ed5..332d2b6a0bbd2 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -4020,6 +4020,13 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
+>  	return 0;
+>  }
+>
+> +static int virtnet_restore_vid(struct net_device *vdev, int vid, void *arg)
+> +{
+> +	struct virtnet_info *vi = arg;
+> +
+> +	return virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid);
+                                                ^^^^^^^^^^^^^^^^^^
+
+[Severity: Medium]
+
+Can this put 802.1ad VLAN IDs into the device's C-tag filter?
+
+vlan_for_each() walks every entry on vlan_info->vid_list, whatever its
+protocol. It passes only the VID to the callback:
+
+net/8021q/vlan_core.c:vlan_for_each() {
+    ...
+	list_for_each_entry(vid_info, &vlan_info->vid_list, list) {
+		vdev = vlan_group_get_device(&vlan_info->grp, vid_info->proto,
+					     vid_info->vid);
+		ret = action(vdev, vid_info->vid, arg);
+    ...
+}
+
+virtio_net sets NETIF_F_HW_VLAN_CTAG_FILTER but never
+NETIF_F_HW_VLAN_STAG_FILTER. So for an 802.1ad entry,
+vlan_add_rx_filter_info() returns early and ndo_vlan_rx_add_vid is never
+called:
+
+net/8021q/vlan_core.c:vlan_hw_filter_capable() {
+    ...
+	if (proto == htons(ETH_P_8021AD) &&
+	    dev->features & NETIF_F_HW_VLAN_STAG_FILTER)
+		return true;
+	return false;
+}
+
+__vlan_vid_add() still adds the entry to vid_list. On resume, the new
+callback hard-codes htons(ETH_P_8021Q) and sends VIRTIO_NET_CTRL_VLAN_ADD
+for that VID.
+
+For example, with only this configured:
+
+  ip link add link eth0 name eth0.200 type vlan proto 802.1ad id 200
+
+the device filters C-tagged VID 200 frames before suspend and accepts them
+after resume. 802.1ad entries can also come from upper devices, such as a
+bridge with vlan_protocol 802.1ad.
+
+When the 802.1ad VLAN is later deleted, vlan_kill_rx_filter_info() hits
+the same capability check. It never calls ndo_vlan_rx_kill_vid, so the
+extra C-tag entry stays until the next device reset.
+
+This also seems to contradict the commit message:
+
+  "With the fix all are answered and the table is the same as before
+  suspend"
+
+The vdev argument can't be used to recover the protocol either. It is
+NULL for entries that have no VLAN netdev, such as VID 0 added by the
+8021q core on NETDEV_UP, or VIDs added by bond, team or bridge.
+
+Would protocol-aware state work better here? One option is a driver-side
+bitmap of C-tag VIDs, kept up to date in virtnet_vlan_rx_add_vid() and
+virtnet_vlan_rx_kill_vid().
+
+> +}
+> +
+>  static void virtnet_clean_affinity(struct virtnet_info *vi)
+>  {
+>  	int i;
+> @@ -5825,8 +5832,12 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>
+>  	rtnl_lock();
+>
+> -	/* The reset reverted the MAC address to the device's default. */
+> +	/* The reset reverted the MAC address to the device's default and
+> +	 * emptied the VLAN filter table.
+> +	 */
+>  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+> +	if (vi->dev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
+> +		vlan_for_each(vi->dev, virtnet_restore_vid, vi);
+
+[Severity: Medium]
+Is there a window here where deleting a VLAN leaves a stale entry in
+the device filter table?
+
+virtnet_freeze_down() calls netif_device_detach(), so
+__LINK_STATE_PRESENT is still clear while this walk runs. After the
+walk and virtnet_open(), virtnet_restore_up() calls rtnl_unlock() and
+only then netif_device_attach(). If another RTNL holder deletes a VLAN
+in that window, the kill never reaches the device:
+
+net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
+	if (!vlan_hw_filter_capable(dev, proto))
+		return 0;
+
+	if (netif_device_present(dev))
+		return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, vid);
+	else
+		return -ENODEV;
+}
+
+__vlan_vid_del() only warns about the -ENODEV and still removes the
+entry from vlan_info->vid_list. The VID that vlan_for_each() just
+programmed then stays in the device table until the next reset, so
+the device keeps accepting tagged frames for a VLAN that is gone.
+Before this patch the table was still empty at this point, so a
+missed kill was harmless.
+
+One way to hit this even with the freezer enabled is netns teardown.
+netns_wq comes from create_singlethread_workqueue() and is not
+WQ_FREEZABLE, so cleanup_net() can run during dpm_resume().
+default_device_exit_batch() takes RTNL and calls dellink on the VLAN
+uppers in the dying netns, which ends up in unregister_vlan_dev() ->
+vlan_vid_del() on vi->dev. Without the freezer, a plain ip link del
+from userspace can land in the same window. An RTNL waiter that
+blocked while the control vq commands above were running is woken
+right at rtnl_unlock(), so no special timing is needed.
+
+Should netif_device_attach() move under RTNL, after a successful
+virtnet_open() and before rtnl_unlock()? netif_tx_lock_bh() nests
+fine inside RTNL, so the existing tx lock around the attach could
+stay as it is.
+
+                ^^^^^^^^^^^^^
+
+[Severity: Medium]
+
+What happens to the remaining VLAN IDs if one add fails during this walk?
+
+The only non-zero return from virtnet_vlan_rx_add_vid() is an allocation
+failure:
+
+	_vid = kzalloc_obj(*_vid);
+	if (!_vid)
+		return -ENOMEM;
+
+virtnet_restore_vid() passes that value back, and vlan_for_each() stops at
+the first non-zero return:
+
+		ret = action(vdev, vid_info->vid, arg);
+		if (ret)
+			return ret;
+
+No VIRTIO_NET_CTRL_VLAN_ADD is then sent for any later VID.
+virtnet_restore_up() drops the return value and logs nothing before it
+enables the queues.
+
+The 8021q core still thinks every VID is programmed. It only calls
+ndo_vlan_rx_add_vid on the first reference to a VID, so it never pushes
+the missing ones again. Tagged traffic for those VLANs is then dropped
+whenever the interface is not promiscuous.
+
+A command the device rejects only gets a dev_warn() and returns 0, so the
+walk continues in that case.
+
+Should virtnet_restore_vid() keep going, or at least warn, on error? And
+should the return value of vlan_for_each() be checked here?
+
+>
+>  	if (netif_running(vi->dev))
+>  		err = virtnet_open(vi->dev);
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211045934.3948-1-yanhaishuang%40cmss.chinamobile.com
