@@ -1,74 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304861;
-	b=RicCS5wPe9LV0KZsDkG5iC6KNUyOa1rxd+jhfAMyhGG1bINDinrJHDUPA9rSF1gajTsD
-	 ICtyJcUMff9VcH8lY+t6YnhqHL6g28makQ+KLCccnrd0FJ7mGpK58jODLbtE0i3dPA2I3
-	 0Hl/JFB44C6QS2khyQjLEOhXoSBOlvrLovpdvtinjW+wC80kQJ7s3a6GVfoglbnc5E3sP
-	 ILwlKmBYYX5d+K+HOHDIQ1GUaoHnu0cmhRg//8fQ3mIgBYBD0mQdxV1+WCml/B2IHxRJL
-	 ZqB0JF+hothyEpcZH7guDi8yUkdG1Jrf1z4gfDGuiNmrTHOiG3cmPlMaA2C6guRJSDw==
+	t=1797304902;
+	b=LpWPyG20G8kUpw0q7fR4bDu9o4PE80dcrxX8XvrNHDAFHtl0n6uYm09tE6j5dABn60bC
+	 2TsyflvFFi/TVQoBhYkvIpXECYkEn0WMB3sFygPDvjLknqnkhBSGKmnBzQYXWNgYjsdk+
+	 vo3QpZBuuDl0UPzyeOQ+sgLKAASnpKOgBAQdIeWJ55gutzAOwqiqH3c2rgwus8I6XynJT
+	 pHb3jadRy5ii/2MY43gq+q1dOkgR1El7Kk4iN6OTI4pp1hJhYaydQsBdAqLl4ULbwWcGl
+	 SY0oUs3KOcDlf2dPfLav9JTjQkI+NMl0nM1RxjBzJFMuFZmHchAHgX1LIS+E6XTCEJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304861;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Content-Type;
-	bh=3qLltzFKHehPbvenoUVxj1tKS7LOPB/yGJVCyiitmqU=;
-	b=rbwnYOAXETiwCJzBPuQYhn8mAp+TW/o6CB56ib9fNeL6c9k2Zu1Zx0SYvBLtEsti1Djq
-	 Iu+lvl3wy7edRDzwC5JfRwt7DYs3OSQO0yHvQyMOp128aGcDd/XgnKh8Wqo3nv1KUZ6oz
-	 HAMSyGP50Vmh3CZM9KzKptfuhMEo99ZJkO+UhIf1jQatdERHaoWHiPje9QXQfIb+yVDXw
-	 O9QKsBIT2WqOkgrZfkwRIGK+o1NtyDeWEMtMoC5Yzk5W+9xhi4r8cvCGspBRFRi8tyC8R
-	 7CSE1weMofKvp2meesmLM0csPHFoOJ7aNatHuy9rs/Kq2OI91ERv0kK93Fl4E+YbCKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=1o4Ds2VXxpmfiW3XQRxr5XmCuFvz78qqO0B4SHh/Yc0=;
+	b=yvNAJs7pattqMovz2eh+Ynvrr2YrjTT6ANq9cfv6VXEGXcgqiNvFpcP3jdX+kvtMOagk
+	 zQi7DQBp3GvQrROmnY+EbfeeJj5EBS78blETh1UqlrEA+Thjos0gztouZyBkO+aoU7NO+
+	 83CRWQaVMcaP5CeaI+RQH+Ulqzv5+gOIIryYwKOJLpu1CVT0aZYDm6SQOU++ZRndmBwPH
+	 IZHEBmmoIRb5WcQfYtU4147yxtNDQh/wIsYYPU64jL3vmWTiEak8vFzlRmuoLI02zIAuF
+	 dbq5SSBPnTZamYaDbDu9F3nYV7lri5F2fTKNIC3im8d7Aml8xNpxrXPKLHVms+bbu1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W7sxv4VQ;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="I/7YhnRq";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33ED5606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33ED5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9B1606A326;
+	Tue, 15 Dec 2026 03:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC9B1606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W7sxv4VQ
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f2373e9b4so42818285a.1
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 19:21:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797304860; x=1797909660; darn=vger.kernel.org;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3qLltzFKHehPbvenoUVxj1tKS7LOPB/yGJVCyiitmqU=;
-        b=W7sxv4VQ9VQ5xsQlMcPItyuYu/I00elyrq5KIlSqVJ6ruyD7A0f9J6pvf/TRs2JN/Z
-         pJ6D9/ISGaQNM2sS69wyJkRcjNEMk5iaYFkMCj5u0MDd+d/OUdHD2IjBR+jHE3FVBkUz
-         Tiaz+VaeNn3u141LhDOzors1EjXfkawlrQSftIQRdGOLSRmDy7AT7JfGaLp91LI8o1PI
-         mQtpRfTAYXfOYlJZJc/OfzwurNK/Nd9qbLGacx+MBkbzgPv3nJfJIR7gvl9ikvY/TGyl
-         Xk19vROoUPVU+/M1cWxQEElDB0Nn05aiMZI45bZmbu/BIjD8gFvUja0R+smqBYBJuPfm
-         /Zmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797304860; x=1797909660;
-        h=content-type:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3qLltzFKHehPbvenoUVxj1tKS7LOPB/yGJVCyiitmqU=;
-        b=SZM90fSn3PNGXiJ6uNFkvWF5rnrAH7XW/+Ey/L54gAfstyCN3onSfMrijlQYDjc/xx
-         GnLk+CSCiHN4fCvLPJmq38c9GJHEWp7i/cwZeWe9CsAb35F824X9AKAUp+wX0HV8A15U
-         /s6yWs/m4zndOxxH9Yp7H5CWGLEOhHpj9qy3sDJWC7Xb9ENVr8cvJ1M7ectUfUS/cYO0
-         s41YCF7VQljutAExby1IFu2saU+AQ4XL7OmDEW+mpSvPX8nuVIBT5Z6Rb83ki/mgeboi
-         ohx+xdnVqUYrPDxWov+X5NtGLhdP7pG+Tat/nPnECDp85NTT4nrqfTmJFGdOX/AxieNS
-         7LgA==
-X-Forwarded-Encrypted: i=1; AL+hErFTGbxNeuyWFQItwrs2LwgOHflQFuMFgKlSKTNlJ17znluifdWluHkdfSlnsSXUSsp+gP6L1fQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/WlkA4oEuJDMzU8OekSkHDqGu6qx+zuKh3iFyVGJek35oZNUk
-	pgwB37hQ3ezOMLNW2gAYOyzAg/SD4NjoocnW7I5fslC8ukyOrLFFIFVHKyPa3LuDEchNmNM5guG
-	Ys1QS2YFohQ==
-X-Received: from qkf15.prod.google.com ([2002:a05:620a:a20f:b0:94a:efd:c4d7])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2984:b0:94c:b1d0:3be9
- with SMTP id af79cd13be357-94cb1d03e36mr67151785a.32.1797304859926; Mon, 14
- Dec 2026 19:20:59 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:20:59 -0500
-In-Reply-To: <20261207013537.329845-1-ansuelsmth@gmail.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=I/7YhnRq
+Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3IPf8483196;
+	Mon, 14 Dec 2026 19:21:17 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=1o4Ds2VXxpmfiW3XQRxr5XmCuFvz78qqO0B4S
+	Hh/Yc0=; b=I/7YhnRq5LU9+XuNW/pm15si0+KN5RXAPascdrUlvG7c/ZWFB1Qkk
+	HW7wPriREZwMC8fHgAaLf+bvlgNadg4R9mlwt1oCqm9vqE77AAGyyD3DxKY7tJKG
+	Gp/t1wsZWrdi5e6ersdLxG+55ckD8lcA3luehq4tcKkT4IkzdWVCs+DyeYVCzgir
+	H/ILG+RR5VF3BJOPGuxSrb/oWW4zuBzntfqozIc0GkzkVSs7RiQO1b1g0TzRAvWo
+	JcyPC9anpgP2bQBGJmXYa4gPtsqGhfj/J2qhvld/TK8nA8fboaqujAbHxK3CwthO
+	OQPSp/ndOBzoV6MJ6qqnc/H6zfHbfeRkA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrqntskg-8
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 14 Dec 2026 19:21:17 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
+ 2026 03:21:16 +0000
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+Date: Mon, 14 Dec 2026 19:20:56 -0800
+Subject: [PATCH net-next v9 2/7] vsock: rename the vsock pernet operations
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,123 +68,137 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207013537.329845-1-ansuelsmth@gmail.com>
-Message-ID: <willemb.16d57a3650fc6@google.com>
-Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
-From: Willem de Bruijn <willemb@google.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
-	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
-	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261214-vsock-guest-ns-v9-2-6b4dce2b822a@meta.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        Eric Dumazet
+	<edumazet@kernel.org>
+CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>,
+        Bobby Eshleman <bobbyeshleman@gmail.com>,
+        Bobby Eshleman
+	<bobbyeshleman@meta.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX7O2NDyKmW6ye
+ Qn5uiZ+z9+J6ko7yq3+PYVfrP2hCXEfp3bB0PDDP4iQpYZQuOYr6j0rFNr1n41lu7RugnqQP2re
+ tgq2dTTTTMpkVxWMnAjM5ZvPd+Lv0Ts=
+X-Authority-Analysis: v=2.4 cv=NedzRGD4 c=1 sm=1 tr=0 ts=6b20b22d cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=20KFwNOVAAAA:8
+ a=VabnemYjAAAA:8 a=-BBy4ptD6Xa2-Mryg3AA:9 a=QEXdDO2ut3YA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX2BWIlEyjCb7E
+ KNTwHDGANPctVGbIzkYYWFXwkp/LQoBFEut0EEFvwQJb0grSnKGU4J1OTHgVLDenAYnj9CKSDPc
+ EihMAczI4a13ZcmlRah1kgPZDRSle8r+X8qy3u2D3PeeoPiuap/rLXFWOhPvbJUzFdU1dpOEZZN
+ RdchsQqG66/6bH3ErZ33bUmpOJBXh7nCnn5d4KzQUaGdA/0Ss7cnXM0E30oUw7CRwWH6HJmW1yP
+ uPNq3IrgVOK7WqUQNXfjb/y/JO/aef1RI8zmML6cxBqwAILPseb7eJZKuDVQYfY/ZsUW8g5LA76
+ ylDoCgLXkOvGpki6bODYzNauAkBuxBXM7i+nJYAuegA7P1SE0UMLRip/ZPGNEOAmpbk8xOQ5X/x
+ EMkjTo2rKnF+75WpkIdiHs2N5Z055xH9kiYkE0MM6LVvisPQqADsXQBKigZPokkwqhwkGOz4cUy
+ Pk1HOhoDQaDHcsbyoKQ==
+X-Proofpoint-GUID: 1eBqOOxfm1FuBz0Q4nSkr4E_WSTen0mj
+X-Proofpoint-ORIG-GUID: 1eBqOOxfm1FuBz0Q4nSkr4E_WSTen0mj
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 
-Christian Marangi wrote:
-> This small series adds calibration support for Airoha AN7581 and
-> AN7583 integrated PHYs.
-> 
-> The calibration logic is quite big so I decided to split
-> the driver from the mediatek one to keep things organized.
-> 
-> Minor change were needed and just additional symbol to use what
-> is common between mediatek and airoha PHYs.
-> 
-> I followed the naming pattern of mtk by calling the new source
-> airoha-ge-soc and related config.
-> 
-> The calibration use lots of static table and software calibration
-> at runtime instead of using efuse to calibrate.
-> 
-> There is one pecularity where some register and calibration needs
-> to be done on port0 first and then with the related port.
-> 
-> This is O.K. as port0 presence is mandatory for the functionality
-> of the integrated switch and it's assumed to be always present
-> on the MDIO bus.
-> 
-> MAINTAINERS is updated to reflect the changed code.
-> 
-> (this was tested from a long time and also verified by Airoha for
-> correct order of calibration)
-> 
-> Changes v7:
-> - Readd missing patch for __mtk_tr_write
-> - Better handle EEE
-> - Better handle master-slave config
-> - Better handle locking on trasformer selection
-> 
-> Changes v6:
-> - Fix deadlock with phy_package
-> - Lock the bus when using the MMD package OPs
-> - Better clear and handle cross PHY register
-> - Fix non negative offset in calib table
-> - Add imply for Airoha SoC DSA driver
-> - Fix wrong documentation description for function
-> 
-> Changes v5:
-> - Add review tag
-> - Add additional helper for phy package
-> - Use __phy_package helper instead of phydev_p0
-> - Better use lock and unlock for phy package
-> - Configure base address for the phy package
-> 
-> Changes v4:
-> - Fix typo in Kconfig
-> - Prevent out-of-bounds for zcal_ctrl
-> - Protect concurrent rext_sw_calib_done
-> - Validate port 0 presence for calibration
-> - Correctly set shared local variable
-> - Use phy_package_init_once for shared tables
-> - Better handle early exit restore
-> - Better handle phy_select_page
-> 
-> Changes v3:
-> - Address comments from sashiko bot
-> - Apply review and suggested changes from Airoha
-> - Rebase on top of net-next
-> 
-> Changes v2:
-> - Split header register patch from cal_cycle part
-> - Fix missing EXPORT_SYMBOL_GPL
-> 
-> Christian Marangi (7):
->   net: phy: mediatek: export __mtk_tr_write
->   net: phy: mediatek: move MTK GE SoC registers define to dedicated
->     header
->   net: phy: add additional helper for PHY package
->   net: phy: mediatek: split Airoha code to dedicated source
->   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
->   net: phy: mediatek: add calibration logic for AN7581
->   net: phy: mediatek: add calibration logic for AN7583
-> 
->  MAINTAINERS                              |    9 +
->  drivers/net/dsa/Kconfig                  |    1 +
->  drivers/net/phy/mediatek/Kconfig         |   23 +-
->  drivers/net/phy/mediatek/Makefile        |    1 +
->  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
->  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
->  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
->  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
->  drivers/net/phy/mediatek/mtk.h           |   16 +
->  drivers/net/phy/phy_package.c            |   59 +
->  drivers/net/phy/phylib.h                 |   78 +
->  11 files changed, 2686 insertions(+), 531 deletions(-)
->  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
->  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
-> 
-> -- 
-> 2.55.0
-> 
+vsock_sysctl_ops and its two callbacks are named for the sysctl tables
+they register, but the init callback already does more than that: it
+also initialises the per-namespace vsock state through vsock_net_init().
 
-Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
-drivers/net/phy/phy_package.c (missing return value descriptions), which
-failed the kdoc and contest gate checks, and repost as v8.
+Rename them to vsock_pernet_ops, vsock_pernet_init and
+vsock_pernet_exit, so that later per-namespace work can be placed here
+too.
 
-Also, you have 22 outstanding patches on net-next, above the limit of 15.
+No functional change.
 
-pw-bot: cr
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+---
+ net/vmw_vsock/af_vsock.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 6c9195a146a4..9c84085e83b4 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -3119,7 +3119,7 @@ static void vsock_net_init(struct net *net)
+ 	net->vsock.g2h_fallback = 1;
+ }
+ 
+-static __net_init int vsock_sysctl_init_net(struct net *net)
++static __net_init int vsock_pernet_init(struct net *net)
+ {
+ 	vsock_net_init(net);
+ 
+@@ -3129,14 +3129,14 @@ static __net_init int vsock_sysctl_init_net(struct net *net)
+ 	return 0;
+ }
+ 
+-static __net_exit void vsock_sysctl_exit_net(struct net *net)
++static __net_exit void vsock_pernet_exit(struct net *net)
+ {
+ 	vsock_sysctl_unregister(net);
+ }
+ 
+-static struct pernet_operations vsock_sysctl_ops = {
+-	.init = vsock_sysctl_init_net,
+-	.exit = vsock_sysctl_exit_net,
++static struct pernet_operations vsock_pernet_ops = {
++	.init = vsock_pernet_init,
++	.exit = vsock_pernet_exit,
+ };
+ 
+ static int __init vsock_init(void)
+@@ -3166,7 +3166,7 @@ static int __init vsock_init(void)
+ 		goto err_unregister_proto;
+ 	}
+ 
+-	if (register_pernet_subsys(&vsock_sysctl_ops)) {
++	if (register_pernet_subsys(&vsock_pernet_ops)) {
+ 		err = -ENOMEM;
+ 		goto err_unregister_sock;
+ 	}
+@@ -3190,7 +3190,7 @@ static void __exit vsock_exit(void)
+ 	misc_deregister(&vsock_device);
+ 	sock_unregister(AF_VSOCK);
+ 	proto_unregister(&vsock_proto);
+-	unregister_pernet_subsys(&vsock_sysctl_ops);
++	unregister_pernet_subsys(&vsock_pernet_ops);
+ }
+ 
+ const struct vsock_transport *vsock_core_get_transport(struct vsock_sock *vsk)
+
+-- 
+2.53.1-Meta
+
