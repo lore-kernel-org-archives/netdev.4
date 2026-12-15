@@ -1,140 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322341;
-	b=yQCOcXw58Zo+ceV+z+/u7/awNxKfyRhhWKdCwmgThwrBmzOLk76cyt64weqlWbIhgkf0
-	 fBIuhp/wtEHjFkv83+yK5tH+eU7sobiw7kH+pVed1GvHalyycpLnen2dITFM9J8qaXqMA
-	 KZhG1Mi38UctDOeVGHfvEjkaCwzey4yeMkwcXNIMRzj69EMb1AFOSNWi4QF8b3pKcdLSs
-	 qYBJBZ9ix1nRBMJmNufUloBEac+KJpcEOVgKDgbreH3usYhilE/CX6oZj2ZKm0ynpyoja
-	 WMxLlRprKuEqKbaLU6rGk2H0WEyEa710AjLpSXM2eLDipPFQHgMww6CmHxXQXJQ/tVA==
+	t=1797322348;
+	b=DwQoX8eL9u+kY9uzYtWa4OQ0x+WRDRs7NjFPSYljjgRXGoPvkQ+om9yu44SHDqzAJkQM
+	 6BmIvTgrrHCqM1tXxMOC+DGlF3EgRb2cHl9RDz0/JkUykDInO7eIxuieOnYgCTNBQAALB
+	 eOyzCWCSQa4sIKNSjToQPQ7fFxujjOVe/BXXMxRABgRO87ulEPQMAeMfrVFCVAgLaCl53
+	 Vz5iA8r9oBjzmLZtK7tsvHp+1zC4+eaiU6d0ozAM6iWAw7AuGcW0Dul66BZCC0QLoBDbc
+	 +I00Kou6wD1Mhdm2k9po/P5A8+4CPjYd5Gr4bdXvsFujuyrB471WQOne0E3SeNVr1jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322341;
-	h=DMARC-Filter:X-UUID:X-CID-CACHE:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:
-	 X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:
-	 X-CID-RHF:X-UUID:Received:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
-	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
-	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
-	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=I+3/Er0zeTTM5en9PiC4DQ7iueSlaVifnBZHKtJufdo=;
-	b=gILavwTWpS4eGeqXs+SUe5KzaioMkt5ekZub2xTp752tUvkXzhh0MVnKnu2f6tih6N4V
-	 AHOTM7ae+IqUuvmuYC377tHSy8Ke1izikEkKLjLoyyjuyjgSMIMwKz6INdMjrZZtheB2z
-	 zb/ZPX1Rx6SJMh/VyZtlHfF+DcMGqtEcjvahir01xPYuG+vmb061/vlMxWv5Iru20zjUN
-	 nqAyM1RZIrJFlYilBHo7215eTq+R5CMUrUa3tG40LhlbwXRVjtkESYDY9gujs4kNfAlvo
-	 Nxyqg7WseWoPGQrSKSk3xDcYVPhAKYseKBJwqOzACWQsrGt3hn57Q96l4GM+aA/jvuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322348;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XPmeK95EOuU7fwqiB2ITcR+Wdbzc7ow6gnPdMb0TaWg=;
+	b=qYXQLFf0OU9OSyne6GckmWWTMl2Z/1+6V6WkL1hxELKC55c/+ns2xYjy4w+FGaNROBL3
+	 QMBVrrWzG2v2nZJxcNJ0qAnpOqektNHzK7T23bMLFSmWUatmw5a85vVgH4X5nArZNlg+L
+	 sp6RB2BKlYm1fPgGTzQ+Mxhp1RuAACRI0vElLJGlZBTnG1xAG4bWxGKEc43Q2JsHmOxDi
+	 jUyCVLFFL0EtWS4lfmwG90MA6tjk2qwvllZXM2UrUNQy8DbWtbzcB7Fgy9Ic4Q4M5ALCB
+	 MOy1N8kDAumUmDgNSX26ZlMKiM7Ft61UFryte53kQBsV2LZHJSEwfLWYT6BYEAS7TuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=compal.com;
-	spf=pass smtp.mailfrom=compal.com;
-	arc=none smtp.remote-ip=59.120.207.196
-Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OTinD5Ue;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PNxMitr3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE42606A31D;
-	Tue, 15 Dec 2026 08:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE42606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
-X-UUID: 3d931c86f85f11f1b2470fb4f881575f-20261215
-X-CID-CACHE: Type:Local,Time:202612151612+08,HitQuantity:4
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.20,REQID:2c00bac2-6c9f-4d91-ba92-e3b6095ea808,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:291e20b,CLOUDID:e91e7480-c576-464b-9e08-55dc2457f29e,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
-	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
-	,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3d931c86f85f11f1b2470fb4f881575f-20261215
-Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef21.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 506884782; Tue, 15 Dec 2026 16:12:16 +0800
-X-UUID: 3b8e1ae4f85f11f1ac5ad32317dbfffb-20261215
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.15,REQID:ee71981e-5f11-439d-bdad-fdd5d8f3b8cb,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:e276073,CLOUDID:ac32d98a-04ee-40ef-95bc-e8a74dffca2e,B
-	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
-	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
-	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
-	RR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3b8e1ae4f85f11f1ac5ad32317dbfffb-20261215
-Received: from sdbmbx11.tpe.compalcomm.com [(10.113.2.135)] by sdmg12.sdbg.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
-	with ESMTP id 354487686; Tue, 15 Dec 2026 16:12:12 +0800
-Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
- SDBMBX11.tpe.compalcomm.com (10.113.2.135) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Tue, 15 Dec 2026 16:12:10 +0800
-Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
- SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
- 15.02.2562.058; Tue, 15 Dec 2026 16:12:10 +0800
-From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "loic.poulain@oss.qualcomm.com" <loic.poulain@oss.qualcomm.com>,
-	"ryazanov.s.a@gmail.com" <ryazanov.s.a@gmail.com>,
-	"johannes@sipsolutions.net" <johannes@sipsolutions.net>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "wen-zhi.huang@mediatek.com"
-	<wen-zhi.huang@mediatek.com>, "shi-wei.yeh@mediatek.com"
-	<shi-wei.yeh@mediatek.com>, "Minano.tseng@mediatek.com"
-	<Minano.tseng@mediatek.com>, "matthias.bgg@gmail.com"
-	<matthias.bgg@gmail.com>, "angelogioacchino.delregno@collabora.com"
-	<angelogioacchino.delregno@collabora.com>, "horms@kernel.org"
-	<horms@kernel.org>, "corbet@lwn.net" <corbet@lwn.net>,
-	"skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, "Yu. Robert (GSM)"
-	<robert_yu@compal.com>, "Chang. Jeff (GSM)" <Jeff_Chang@compal.com>,
-	"edumazet@kernel.org" <edumazet@kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: Re: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
- interface
-Thread-Topic: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
- interface
-Thread-Index: AQHdjGv7L83awFDSTke/nM2KDcbeAw==
-Date: Tue, 15 Dec 2026 08:12:10 +0000
-Message-ID: <f4a699bde7ce4897b26961a0d3111859@compal.com>
-References: <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com>,<179716256298.3136.3191402899847603442@kernel.org>
-In-Reply-To: <179716256298.3136.3191402899847603442@kernel.org>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30382.006
-x-tm-as-result: No-10--18.641100-8.000000
-x-tmase-matchedrid: MNuf9DEQWdguv++HU7VXryRFbfQbCufdN0X64jGy2dbsEpKlvft9qgKF
-	pf1LqO8KkyzJMuTpdeviCKEWLpl9vx+rUL3Kq2ljPOditvCgkROC91X8BS+RNt0L4GzccClJOcw
-	ijE/UAd1EFj6d8eMMttEW6BmfFPMTaDrBjF6rFXZTi8u60V2gZr81t3rGD+B+zqccS4HnpoEojx
-	ANJtkcjmumjegAKalo5Sbn8Dn24KnEhRNcl22xHKF4nhfuztKa1S6yX8lVpE14mA2Jcz4zKH+Nb
-	QnX7+davJN2FfH44HvU1FKl/T6FwlCEV8tJL0XOnin/+Wnn1T9+rvFZ7FWrXKv9nT07H81N5TYg
-	PdEFG8lPQey81sBMXPS7koS5ZYoixO7Yz/ZCvHyRj0jujuSQmtAS1ZxxIQGEVc6oxg15iGYRLjq
-	oJJt/9frDHrB5YKTLXFAIRSIiEKJxg7svMtapLt1uiB6GvLgQEjwQsDdchs2LADIP+HEIvJqglP
-	QlvqtAh7qMAewCCa9+DuCVnQJAGJO7/m2hsvEuKl2AUXgXJow=
-x-tm-as-user-approved-sender: No
-x-tm-as-user-blocked-sender: No
-x-tmase-result: 10--18.641100-8.000000
-x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30382.006
-x-tm-snts-smtp: 75A160AB87138B80563E07327E5CC8339E58A4D354647FE633FD0D12F34C67D72000:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271F3606A326
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:12:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 271F3606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OTinD5Ue;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PNxMitr3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797322347;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XPmeK95EOuU7fwqiB2ITcR+Wdbzc7ow6gnPdMb0TaWg=;
+	b=OTinD5UeoEowjtof6/dimZsEpGDgTZPclFFJ5DP/fjwXkDkuQ8VzjfvKyCa8S3duaclqCs
+	n5kB7+Oj7n5HZk7OuzdUnBU92XGrZqv0pOoHHXJjkdI8ROEhYa1LFZaOflwg9sWQ0vJTqm
+	7jQXTfgpvPC5zGQgD1yiSRjkbyLNn18=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-572-1pMjJL1MM2m5OvSj6Uflzw-1; Tue, 15 Dec 2026 08:12:25 +0000
+X-MC-Unique: 1pMjJL1MM2m5OvSj6Uflzw-1
+X-Mimecast-MFC-AGG-ID: 1pMjJL1MM2m5OvSj6Uflzw_1797322345
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bca7de6f4dso3978325e9.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:12:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797322344; x=1797927144; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XPmeK95EOuU7fwqiB2ITcR+Wdbzc7ow6gnPdMb0TaWg=;
+        b=PNxMitr3JMh8lMAcQ487WKAUiP2i7GdPeSXYjGKplmL7hkOss/vFHlO90krlHAn+Ti
+         Et7n2T0cx0uXkeTquEDJNz97W1xRSoT96HR8cRnXocGtkjPENcyiYEYuXGNSwSWS4Cay
+         WRLI7WsuLF8ZLVX3QKkUcHXvVMzJk64aUcBpftQ+T5gGsSAzYREMT3vytJ5klT2iKnjX
+         aHsaTj0PjA1xEP9a0+iBXZJMzsALPR7JWhFimS0uUFRCN+TQ9/4jqsM+5/Dqp1mAUthv
+         NkbykaW+VvghQc0rpGwQZGI2NSXL8hd0e33ARPaytyghjr7I35vcjC/eU70VolMAaahI
+         CEDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797322344; x=1797927144;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XPmeK95EOuU7fwqiB2ITcR+Wdbzc7ow6gnPdMb0TaWg=;
+        b=H5Mq0UoBC6+zQTQHS0DMKPt6g0GTpu131lZdqq1HfacB2BHMIchZCO7yRWEUXaf4fC
+         MJHSmGQQDYxKZjxEPL3SICzMC4kt35IaSAaIdSuS5fVN0sX3T08wZOAeBcQM/wX+NWAj
+         bkwA7uRMdDMAxv/z+gy/lB2QeL5MQIVzii++eeXP79E+1V7edTbGz7BDq198neoV+b33
+         M02SjdQeXqH94CM7EW79KqzpIbqMpooUxN7lX/3RuO6w88+UIf+DL/fqcVj3YQGH5fLz
+         NeIF6YsFJCBDeHLdIyqtpW9s3rUJdvus6qh7sbyDfF95jgHMM4ZH4xj6vuhdH4ph7fxa
+         SOSw==
+X-Forwarded-Encrypted: i=1; AL+hErHpaFx5jXa1UREvKqHmGOUDQ++R4TpS4n+ViETHfAdFsu3eHYDIxZVPGelqRMULvBhsnEDs0SA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Ni5KWXBk73BLXy6eG/A6A47PV/qV+LbYtW2LWdztSBrBZCC9X
+	dULBCg42oMgTw1169IPIaI4q5ao/u6h714hLHkp12ocjHO9Osd3tnO+pUfOSMScjVQD9uq9xURl
+	BZWFRlq+f0LwSJyQbKU0ocCBDyZB3nLO2VHcd7xB5+jO+UkhnPCiAU+BV2g==
+X-Gm-Gg: AZFdTZdhvW05zN/cPpoVZyvYbt57Ny2Byg6QhXHYi9BBcX2mSbE/4NYcM2sNIul3SmM
+	IZcwvaHx28M7T+IRBTcIGvrlWr/dDWO46/a+FvGV2nybwc2Oo4KblbqiFvci2twH7b9I9P5JF24
+	9sjiR+wplpjCOSqMp64Ya869xgJSKhyEv3c7nZ9bnPXpZEmsZt5lx4JbZOjNpgKyypIDP33U28n
+	/uAuL4sWDSodCDiYPNEWTLilRBsKnqgC3dfMEWFdkrd6uzu5OILKbhDPwZbfZw2aJ/iyq58ntAW
+	LGUBCVI3nXRosjgNpuYUoYt4qyGWLTBCpdSRNrKnvmV02LYvzJpXtJQM7h1YfQK/CDoJeQe2jbg
+	00OQFMg3VFYMM7/CN34fSbzHl4BmxwS0W+RIJwQoZfYR930sqgLGVNh4HTqwM0shbOp5Te/bHCW
+	22fdyNa2SqmkH4pZU2VCK3oix/9MQbL1+Kv7zkgrmLw6Fy+d94Tc6aSQQ=
+X-Received: by 2002:a05:600c:a11b:b0:4bc:549a:d4b with SMTP id 5b1f17b1804b1-4bc549a0fe6mr114410185e9.14.1797322344504;
+        Tue, 15 Dec 2026 00:12:24 -0800 (PST)
+X-Received: by 2002:a05:600c:a11b:b0:4bc:549a:d4b with SMTP id 5b1f17b1804b1-4bc549a0fe6mr114409655e9.14.1797322344121;
+        Tue, 15 Dec 2026 00:12:24 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f59f5sm1898717f8f.29.2026.12.15.00.12.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 00:12:23 -0800 (PST)
+Message-ID: <da56a1c6-0f84-49b9-b2fd-6792a2be3c3a@redhat.com>
+Date: Tue, 15 Dec 2026 09:12:22 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -144,48 +112,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] udp: avoid creating duplicate reuseport groups
+To: Altan Hacigumus <ahacigu.linux@gmail.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, Fred Chen <fred.cc@alibaba-inc.com>,
+ Cambda Zhu <cambda@linux.alibaba.com>, Philo Lu <lulie@linux.alibaba.com>,
+ Yubing Qiu <yubing.qiuyubing@alibaba-inc.com>, netdev@vger.kernel.org
+References: <20261207220307.67956-1-ahacigu.linux@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261207220307.67956-1-ahacigu.linux@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-T24gU3VuLCBEZWMgMTMsIDIwMjYgYXQgNzo0OSBQTSBuZXRkZXYtYm90K3Nhc2hpa29Aa2VybmVs
-Lm9yZyB3cm90ZToNCg0KPiBtdGtfY2xkbWFfc3RhcnRfeGZlcigpIGNhbGxzIHRoaXMgd2hlbiBv
-bmUgVFggcXVldWUncyBVTF9TVEFSVF9BRERSDQo+IHJlYWRzIDAuIE5vdGhpbmcgcmVzZXRzIHRo
-ZSBpbnN0YW5jZSBvciBzdG9wcyBhbnkgcXVldWUgYmVmb3JlDQo+IG10a19jbGRtYV9yZWFybV9x
-dWV1ZXMoKSBydW5zLg0KPg0KPiBUaGUgcmUtYXJtIHRoZW4gZG9lcyB0aGUgZm9sbG93aW5nOg0K
-Pg0KPiAtIHJld3JpdGVzIHRoZSBJUC1nbG9iYWwgVUwvU08gY29uZmlndXJhdGlvbiB0aHJvdWdo
-DQo+ICAgbXRrX2NsZG1hX2Rydl9pbml0KCkNCj4gLSByZXByb2dyYW1zIHRoZSBzdGFydCBhZGRy
-ZXNzIG9mIGV2ZXJ5IHB1Ymxpc2hlZCBUWCBxdWV1ZQ0KPiAtIGlzc3VlcyBVTF9TVEFSVCBvbiBl
-YWNoIHF1ZXVlIHdpdGggdHhfc3RhcnRlZCBzZXQgYW5kIGEgZGV2aWNlLW93bmVkDQo+ICAgR1BE
-LCB3aXRob3V0IHJlYWRpbmcgVUxfU1RBVFVTOg0KPg0KPiAJaWYgKFJFQURfT05DRSh0eHEtPnR4
-X3N0YXJ0ZWQpKQ0KPiAJCW10a19jbGRtYV9zdGFydF9xdWV1ZShkcnZfaW5mbywgRElSX1RYLCBp
-KTsNCj4NCj4gLSBzZXRzIG5lZWRfcmVzdGFydCBvbiBldmVyeSBSWCBxdWV1ZSwgc28gbXRrX2Ns
-ZG1hX3J4cV9yZXN0YXJ0KCkgbGF0ZXINCj4gICB3cml0ZXMgU09fU1RBUlRfQUREUiBhbmQgaXNz
-dWVzIFNPX1NUQVJUIHdpdGhvdXQgYSBzdG9wLg0KPg0KPiBtdGtfY2xkbWFfcmVhcm1fcXVldWVz
-KCkgc2VlbXMgdG8gYXNzdW1lIHRoYXQgYWxsIHF1ZXVlcyBhcmUgaWRsZS4gSW4NCj4gbXRrX2Ns
-ZG1hX3R4cV9mcmVlKCkgYW5kIG10a19jbGRtYV9yeHFfZnJlZSgpLCB0aGF0IGlzIG9ubHkgdHJ1
-ZSBhZnRlcg0KPiBtdGtfY2xkbWFfZHJ2X3Jlc2V0KCkuDQo+DQo+IEEgemVybyBzdGFydCBhZGRy
-ZXNzIG9uIG9uZSBxdWV1ZSBtYXkgbm90IG1lYW4gdGhlIG90aGVyIHF1ZXVlcyBoYXZlDQo+IHN0
-b3BwZWQuIEluIHRoYXQgY2FzZSwgY291bGQgYSBzdGlsbC1ydW5uaW5nIFRYIHF1ZXVlIGdldCBh
-IG5ldyBzdGFydA0KPiBhZGRyZXNzIGFuZCBhIFNUQVJUIG9uIHRoZSBHUEQgaXQgaXMgc2VuZGlu
-Zz8gVGhlIG1vZGVtIGNvdWxkIHRoZW4NCj4gcmVjZWl2ZSB0aGF0IGNvbnRyb2wgbWVzc2FnZSB0
-d2ljZSwgb3IgdGhlIGVuZ2luZSBjb3VsZCBiZWhhdmUgaW4gYW4NCj4gdW5kZWZpbmVkIHdheS4N
-Cj4NCj4gRm9yIGNvbXBhcmlzb24sIHRoZSB0N3h4IGRyaXZlciB1c2VzIHRoZSBzYW1lIHplcm8t
-YWRkcmVzcyBjaGVjay4gSXQNCj4gcmVwcm9ncmFtcyBvbmx5IHRoZSBhZmZlY3RlZCBxdWV1ZSwg
-YW5kIGlzc3VlcyBTVEFSVCBvciBSRVNVTUUgb25seQ0KPiB3aGVuIHRoZSBxdWV1ZSBzdGF0dXMg
-cmVhZHMgaW5hY3RpdmUuDQo+DQo+IEF0IHRoZSBlbmQgb2YgdGhlIHNlcmllcywgbXRrX2NsZG1h
-X3J4cV9yZXN0YXJ0KCkgY2FsbHMNCj4gbXRrX2NsZG1hX3N0b3BfcXVldWUoKSBmaXJzdCAoIlRo
-ZSBlbmdpbmUgbWF5IHN0aWxsIGJlIHdhbGtpbmcgdGhlDQo+IHJpbmciKS4gVGhlIFRYIHJlLWFy
-bSBzdGlsbCBpc3N1ZXMgU1RBUlQgd2l0aCBubyBzdG9wIG9yIHN0YXR1cyBjaGVjay4NCg0KRmFs
-c2UuDQoNClRoZSBoYXJkd2FyZSB0ZWFtIGNvbmZpcm1zIHRoYXQgYSBVTF9TVEFSVF9BRERSIHRo
-ZSBob3N0IGhhcyBwcm9ncmFtbWVkDQpyZWFkcyB6ZXJvIG9ubHkgYWZ0ZXIgdGhlIHdob2xlIENM
-RE1BIGluc3RhbmNlIGhhcyBsb3N0IHBvd2VyIG9yIGhhcw0KYmVlbiByZXNldC4gTm90aGluZyBp
-biB0aGUgaGFyZHdhcmUgb3IgdGhlIGZpcm13YXJlIGNsZWFycyBpdCBmb3IgYQ0Kc2luZ2xlIHF1
-ZXVlOiB0aGVyZSBpcyBubyBwZXItcXVldWUgcmVzZXQsIGFuZCB0aGUgZW5kIG9mIGEgdHJhbnNm
-ZXIsIGENClNUT1AgYW5kIGVycm9yIGhhbmRsaW5nIGFsbCBsZWF2ZSBpdCBhbG9uZS4NCg0KQWxs
-IDggVFggcXVldWVzLCBhbGwgOCBSWCBxdWV1ZXMgYW5kIHRoZSBjb21tb24gcmVnaXN0ZXJzIG9m
-IGFuIGluc3RhbmNlDQphcmUgaW4gdGhlIHNhbWUgcG93ZXIgZG9tYWluIGFuZCByZXR1cm4gdG8g
-dGhlaXIgZGVmYXVsdHMgdG9nZXRoZXIsDQpVTF9TVEFUVVMgYW5kIFNPX1NUQVRVUyBpbmNsdWRl
-ZC4gU28gd2hlbiBvbmUgcXVldWUgcmVhZHMgemVybywgZXZlcnkNCnF1ZXVlIG9mIHRoZSBpbnN0
-YW5jZSBpcyBhbHJlYWR5IGluYWN0aXZlLiBUaGUgcmUtYXJtIHByb2dyYW1zIGlkbGUNCnF1ZXVl
-cywgYW5kIHRoZSBjYXNlIG9mIGFub3RoZXIgcXVldWUgc3RpbGwgc2VuZGluZyBkb2VzIG5vdCBv
-Y2N1ci4gdDd4eA0KcmVhZHMgYSB6ZXJvIHN0YXJ0IGFkZHJlc3MgdGhlIHNhbWUgd2F5ICgiQ2hl
-Y2sgd2hldGhlciB0aGUgZGV2aWNlIHdhcw0KcG93ZXJlZCBvZmYiKS4NCg0KVGhhbmtzLA0KSmFj
-aw==
+On 12/7/26 23:03, Altan Hacigumus wrote:
+> When a UDP socket bound to a specific address connects,
+> udp_lib_hash4() calls reuseport_detach_sock(), removing it from its
+> reuseport group. The socket remains in the port hash chain, though.
+> 
+> When another socket binds to the same address and port,
+> udp_reuseport_add_sock() may find the detached socket first and create
+> a new group instead of joining the existing one. Depending on the hash
+> chain order, this can leave the new socket as the only receiver, while
+> the existing group receives no traffic.
+> 
+> Prefer a matching socket that already belongs to a reuseport group. If
+> there is none, fall back to the first matching socket, as before. IPv6
+> sockets share this code and are fixed as well.
+> 
+> The lookup during bind() may now continue past connected sockets to
+> find an existing group. The receive path is unchanged.
+> 
+> Found in a KVM test bed without error injection. After four SO_REUSEPORT
+> sockets joined a group, a fifth socket was bound and connected, then a
+> sixth socket was bound. The sixth one received all 4000 datagrams, while
+> the original four received none. With the fix, traffic across the
+> original four sockets and the last (sixth) are balanced.
+> 
+> Fixes: 78c91ae2c6de ("ipv4/udp: Add 4-tuple hash for connected socket")
+> Signed-off-by: Altan Hacigumus <ahacigu.linux@gmail.com>
+I'm not sure this patch is a good idea. mixing connected and unconnected
+UDP socket in the same reuseport group is inherently racy, and all such
+problems including the one fixed here are addressed with BPF_SK_LOOKUP.
+
+You need to provide some good motivation here.
+
+/P
