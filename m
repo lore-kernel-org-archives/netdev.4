@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339267;
-	b=H7PdGVXpcSXvwNgh5apvr5XKGAf6E2zeAmlQRz/E/090hl7ZFCLMhHDextryTV2T9fSA
-	 cH9xMdFyLYourBYBEoLPA+Cks6OtYUOMTtrsyYC1OZWKhgFy5n1+f8l9EMi3uDhB76iYH
-	 aPIimEF2zHOKPW3Mkquj9s4mfPfYyE8NfPeyiDOkU+w9VzWZAn9bHZ2j6NG39m1/0u5Cd
-	 4ZxQ3beioYiOvgMVyo9n62MZOkNBDQlswPYnlWkV7slC2A2Hzw1bQhL12ObcGcMwaUyw9
-	 DiIekIcdP2rY2q7W73UIWpXBOI/xZRke3aSLW8iTjI9d6e/rotZ9LqJDQMoo3E8flnw==
+	t=1797339395;
+	b=ObNjJpys2K7rOAHcyfJPZUM+2b1PlJk86hL5kfzFSgbpqwgKpI5fnsHaHKk/Hu9HAgC4
+	 24AXSPWdchS1dxU/wnuvmIAHrxjP45mViizxeo1rel4EDYNGkhgGd9ng4Slw7vK14ny2o
+	 pPk7QEChmhCTvEjRqiXGhm8vpM0IR5t0WZ62xT0FwduSCif3jze+jot2YYWu6ZkUd9kZs
+	 uA9ue7KwgMOQ3SGroMFidh135ntCj8hXPQfnpjC0PAeszcAo1J084eSts2oqx2KiksvRk
+	 0ilxVUkxYYbCnpgv0L4WCqZHGzP3moytUC6v0Wpj6k/Vg7LMXD1ngPtmMMBeVtw3cFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339267;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=+PxeaKJzb3fEFS2DOs1TL1yyYBxhpQRX+Pd1Dlmvx7U=;
-	b=xaVp83dolP9TAlOdxQvzV25/3NtasMJH73nRr2fUDBQsfWulWds2PxcyZm8c35uRggNS
-	 qfv/WH51ywa7yh4nLk+z5jlWy7VpTbxiYoVDXIFEFuapKC1UPUYnO2ffWVLdBIJUZoIck
-	 l38ppAmA8GkZlT1CM5Q42TXhGrjRewu4A1NRHgvpIsZAkbjW+8tMlF5uH25d5VE64Juc4
-	 qHs1mRfgKITxWncc0X54F31hvzVR6XDDHcIzG8RynEccO0ReSxTQCs7Spq25SNWMM2IHg
-	 56EcdoAd9L3sdpv762SpMFU5W2WiZuENncXU9HSzaDnUYXRYy0nbjS4FPIUKUgZjNqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339395;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
+	b=SQDn9Tf6LMSUWQxqFiFonRv0Ci6r/7J7QLsTG3UGgyII92xmcua9DX5ITVipqPe9McxH
+	 jYh2Y1W/xjP0IJt78hElg6REJ6JWqNDdTOaMuHBGoeWfeH55iHy35UgvlMCSPzk7vKa1n
+	 avYJaV6aMV2h753SKIV1FvZtDAcVO2rjQsEqQfzaFwCO/2TKD9EnwYqpObLzIjb7YfJuz
+	 wigP32ZItYRz0qHYz+NT1I+T2vKswhamfweARxsmiRWC9TidIhRe1FF4lTKyOmLLOp6kq
+	 cJ6OAYlsYWp9Mli9GT85m87ztf7F7Zqe7wrtNu51K5PRQ/hwo6tEUYfCJRA0sDABypg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="Yy2eX/0k";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs;
+	arc=none smtp.remote-ip=217.74.67.49
+Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DB9606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:54:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94DB9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFBB606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AFBB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Yy2eX/0k
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a357b1c649so547996f8f.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 04:54:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797339265; x=1797944065; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+PxeaKJzb3fEFS2DOs1TL1yyYBxhpQRX+Pd1Dlmvx7U=;
-        b=Yy2eX/0kVSwbZRQ4RKUtfX9AYGRcWVVtng6XlnbkB6VjozizIKw5s739x/XWANp/CZ
-         j8HNo5RG/T7f2ByV3MofBrb/dsBPOfwTPhAjS9PCTJBJ4Yupi6IWVTXI+WEtysfBeMgV
-         Ct0JOE7e/71QO4+qbjXrizFbx0OMRjt2Inm/NHMkudnnP3a0apBWA8fVxkIjsVCtCaO2
-         PXoZIR69OCbsE1ndAYUUwt/oecBUv0KX2D+OliIybw9Xg8/nBqw03pv0FxmHIKavKdfN
-         ha89/bHeT190pSTzjJF/C468dYGuLdLFByNhfRcHdKbwKM73jZYEgOvK+df8RYXXRDa2
-         1/dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339265; x=1797944065;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+PxeaKJzb3fEFS2DOs1TL1yyYBxhpQRX+Pd1Dlmvx7U=;
-        b=xARHCFOwL7w7GrC6wdAj6uWxdYF+6tTAvyYoj1UWASe+UWZ6JQKTskZsyHynzXMzgQ
-         XTeTinxg/w42CyVoFfwxR1nDcQlLBiy8lZvQ9Mu4GyKNTRzg5AL9joj1UH9FdNeaf/r6
-         AIUFUHyuV3EL+7/I/KpKobff0jPz/E6OBtiCQ6pmS7ltQonBuFeM/ZZ+ZF2HUPw7sMa9
-         7zmwM0VzOPFfyYKna8Al6LraLHfNxsIDLSDxjtD+5rOqLweMAVyaZ8EdULSJa0FzCvqB
-         99hPH5FSjAv3GnDf+5llYQyc3UPB7RQ70nWY528DPmIWXQ/j3X5s9Ph7TorDQAnhaigy
-         909w==
-X-Forwarded-Encrypted: i=1; AL+hErHgjHho67Um5P9GS7tfvM83UsuedJdHaLCbKr+zpIN9i4LPiWhK3chxmOcdIKdVBtKSw6piLUo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjUo/ruILk8i+yC0ovVrySxry+whMKeqegdzDSV6Hchuo6q5AY
-	+cYncElKGWkwEHap3ZFpp59/wZxYK91u2KLhvzpyY/BUDmiO2E+xu2cptGFjw8T9Yw==
-X-Gm-Gg: AZFdTZePI47OxNtK7TFPuve3R3fxSxwXHZZkO257v4o2daNUVwa27l5QhrWuUyYkpnl
-	KPEdUo5LS2XZXXAFkELBUgH8Qx9JG0g3yqoEA1OSm79qdK5FdRcU3kV3imjJY1civB3kKZ9DI4r
-	MNR9Z6xUW+GrFSO/9IfNAzIC+VeB+gRdlgjt6CH20IjP2ZC1D0CNV4OwYhk69D9JlTNF7qXd52o
-	fjFoIb9n75ImOtA3UaJxYhFjWRMKoXOncWGp7sRgK/vlMD0yotqrkje4jsgq8/MnQypESaocMlg
-	P86lbGYqzwYWf14/6eDE4VaUxV2/2tRR+ZTY5ArHWrlTpsmIg4sgc435Fk63i60vxflVUhbeLPf
-	X64kMUs9SVH1jOkhM67+I4BJnE28H0/xmuNvgXrvewVPeuyUcgjT6GNbdRdHcuWUT8b8HL8+wdE
-	sE3gLyVjwJlMSTC5uq02NM2+ywz2VKeGY06rKOG8PL6UXm6G7SP3Tl84OPSZ9q6/qOYDHu3U85m
-	HNUuEQHlAGr6aHo4wLmHiWyhouooBLaU+TM5m9NdlqD4FO7SGpqP9n7ktKUSNmTrl+ILrX+9t/V
-	WiXSqVdagHpeWbi+bmXcx8+Jirgx20nakHoZ/rQkhnL7co/M+ujW0S4=
-X-Received: by 2002:a05:6000:2b93:b0:4a6:4862:28f5 with SMTP id ffacd0b85a97d-4e921f241c3mr2551934f8f.3.1797339264939;
-        Tue, 15 Dec 2026 04:54:24 -0800 (PST)
-Received: from localhost ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f29526esm3401805f8f.47.2026.12.15.04.54.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:54:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs
+Received: from localhost (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Tue, 15 Dec 2026 13:56:21 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Dudu Lu <phx0fer@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Matt Fleming <mfleming@cloudflare.com>,
+	Octavian Purdila <tavip@google.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Slawomir Stepien <sst@poczta.fm>
+Subject: [PATCH net v10 0/6] xdp: fix page_pool leaks
+Date: Tue, 15 Dec 2026 13:56:10 +0100
+Message-ID: <20261215125616.908046-1-sst@poczta.fm>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,515 +86,119 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 13:54:23 +0100
-Message-Id: <DNLBLETBAIXM.1N94E7CW2GBJ9@9elements.com>
-Subject: Re: [PATCH net-next v2 4/5] net: ethernet: add HPE GXP UMAC driver
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
- <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261210-umac-v2-4-a046cb62323c@9elements.com>
- <179729472168.3136.9437862310168959853@kernel.org>
-In-Reply-To: <179729472168.3136.9437862310168959853@kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1797339385; bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=pOC5qkWsbQag1JI5J3D/B1mZfdGlJM6IUo5RldziDq6ZEer//8o5cHhWsRRjz6/km
+	 8c2cicvp1STbO1hdUDXRsMqlFCWwi3aYDzK7lW0TsS1DcfRJL/0XMwDMRjo+wO8/0z
+	 mgEWjzvCimDUd36oGTVgeEVZDEmI8QvOAvrgJwFU=
 
-On Tue Dec 15, 2026 at 1:32 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 10 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 3 =C2=B7 Low: 6
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k=20
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).=20
->
-> - [High] VLAN-tagged NC-SI frames reach the NC-SI stack non-linear, so th=
-e stack reads past the skb's data.
-> - [Medium] net: hpe: missing TX doorbell write on drop paths in
->   umac_start_xmit()
-> - [Medium] net: hpe: missing memory barriers on lockless TX ring indices
-> - [Medium] net: hpe: raw netif_stop_queue() on full TX ring in
->   umac_start_xmit()
-> - [Low] `config GXP_UMAC` has an unconditional `depends on NET_NCSI`.
-> - [Low] The cfg_lock comment in struct umac_priv says it protects
->   UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc, mc_hash=
-=E2=80=A6
-> - [Low] umac_stop() cancels tx_timeout_task with cancel_work(), which
->   does not wait.
-> - [Low] On every link-up, umac_pcs_link_up() writes speed/duplex (and
->   clears ANENABLE) into the internal SGMII PCS's BMCR in the same write=
-=E2=80=A6
-> - [Low] Not confirmed, kept only for the validation policy.
-> - [Low] Not confirmed, kept only for the validation policy.
->
-> --
->
-> net: ethernet: add HPE GXP UMAC driver
->
-> This commit adds an Ethernet MAC driver for the two UMAC instances in the
-> HPE GXP BMC SoC. It supports SGMII through an internal PHY modelled as a
-> phylink PCS, NC-SI sideband management, NAPI with a page_pool based RX
-> ring, multicast hash filtering and standard ethtool operations.
->
->> diff --git a/drivers/net/ethernet/hpe/Kconfig b/drivers/net/ethernet/hpe=
-/Kconfig
->> new file mode 100644
->> index 0000000000000..6375f03736441
->> --- /dev/null
->> +++ b/drivers/net/ethernet/hpe/Kconfig
->> @@ -0,0 +1,37 @@
->
-> [Severity: Low]
-> At this commit, no MAINTAINERS entry covers drivers/net/ethernet/hpe/ or
-> hpe,gxp-umac.yaml.
->
-> The last patch in the series, "MAINTAINERS: Add HPE GXP UMAC entry", adds
-> an "HPE GXP UMAC DRIVER" section that covers both. So this is fixed later
-> in the series.
->
-> [ ... ]
->
->> +config GXP_UMAC
->> +	tristate "HPE GXP UMAC support"
->> +	depends on ARCH_HPE || COMPILE_TEST
->> +	depends on NET_NCSI
->
-> [Severity: Low]
-> Is the hard dependency on NET_NCSI needed? The binding makes use-ncsi
-> optional and describes a full SGMII/phylink mode. The driver only calls
-> the NC-SI API when umac->use_ncsi is set.
->
-> include/net/ncsi.h already has stubs for !CONFIG_NET_NCSI:
-> ncsi_register_dev() returns NULL and ncsi_start_dev() returns -ENOTTY.
-> So the driver would build without NET_NCSI.
->
-> As written, a board that only uses the external PHY UMAC still has to
-> build in the NC-SI stack. NET_NCSI is bool and depends on INET.
->
-> Could this dependency be dropped and use-ncsi rejected at probe when
-> !IS_ENABLED(CONFIG_NET_NCSI)? Turning it into an imply would also work.
->
+Hi,
 
-Already mentioned iin v1 review, and answered.
+when an XDP program shrinks a frag away with bpf_xdp_adjust_tail(),
+bpf_xdp_shrink_data() frees it according to xdp->rxq->mem.type. Generic
+XDP and veth copy skbs into page_pool memory with skb_pp_cow_data(), but
+run the program with an rxq info that says MEM_TYPE_PAGE_SHARED, so a
+page_pool page is freed with page_frag_free(). syzbot reports it as
+"BUG: Bad page state ... page_pool leak", and it can end in a
+use-after-free.
 
->> +	depends on HAS_IOMEM
->
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/=
-hpe/gxp_umac.c
->> new file mode 100644
->> index 0000000000000..d5354f80aab4d
->> --- /dev/null
->> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
->> @@ -0,0 +1,1403 @@
->
-> [ ... ]
->
->> +	/*
->> +	 * For UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc,
->> +	 * mc_hash, UMAC_MC_ADDR_FILT_{LO,HI}, and the TX recovery sequence.
->> +	 */
->> +	struct mutex cfg_lock;
->
-> [Severity: Low]
-> This isn't a bug, but the comment says cfg_lock covers
-> UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc, mc_hash and
-> the MC filter registers.
->
-> umac_open() reads umac->link and calls umac_init_hw() and
-> umac_set_link() without taking it:
->
->     err =3D umac_init_hw(ndev);
->     if (!err && umac->link)
->         err =3D umac_set_link(umac);
->
-> umac_stop() also calls umac_channel_disable() without it.
->
-> These paths are already serialized by rtnl. That covers ndo_open,
-> ndo_stop and the async rx mode work. The phylink mac_link_up and
-> mac_link_down callbacks only run between phylink_start() and
-> phylink_stop().
->
-> Could the comment describe what actually serializes these paths, so it
-> doesn't mislead later changes?
->
-> [ ... ]
->
->> +static int umac_drop_tx(struct umac_priv *umac)
->> +{
->> +	int ret;
->> +
->> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
->> +
->
-> [ ... ]
->
->> +	mutex_lock(&umac->reset_lock);
->> +	ret =3D reset_control_assert(umac->rst);
->> +	if (!ret) {
->> +		usleep_range(10000, 20000);
->> +		ret =3D reset_control_deassert(umac->rst);
->> +	}
->> +	mutex_unlock(&umac->reset_lock);
->> +
->> +	if (ret)
->> +		netdev_err(umac->ndev, "MAC reset failed: %d\n", ret);
->> +
->> +	umac_free_tx_skbs(umac);
->
-> [Severity: Low]
-> If the reset fails here, umac_free_tx_skbs() still unmaps and frees the
-> TX skbs, and umac_stop() then calls umac_destroy_page_pool(). The
-> descriptors may still be HW_OWN at that point, and the umac_wait_idle()
-> result above is ignored. Could the DMA engine still be using those
-> buffers in that case?
+As Alexei suggested on v8, the program now runs with a copy of the rxq
+info on the stack that has the right mem type, and nothing writes into
+the shared rxq info any more. The diff is split per path, as the bugs
+came with different commits:
 
-Yes it could. Other drivers do the same though (ftgmac100, bcmgenet).=20
+- patch 1: generic XDP, non-linear skbs
+- patch 2: test_run sets its frag_size on a copy instead of in lo's rxq
+  info, which generic XDP on lo uses too
+- patch 3: veth, xdp_frames: the frame's mem type, set before the
+  program runs
+- patch 4: veth, skbs: MEM_TYPE_PAGE_POOL, and copy every skb that has
+  frags, so that the frags the program sees come from rq->page_pool
+- patch 5: Jiayuan's selftest from [1], used with their permission; it
+  frees page_pool frags on tun (generic XDP) and veth, and now fails on
+  a kernel that sets TAINT_BAD_PAGE
+- patch 6: selftests for patch 2
 
->
-> In practice this branch doesn't look reachable. The series uses the
-> reset-simple provider ("hpe,gxp-reset"), and its reset_simple_update()
-> always returns 0. The other failure paths in the reset core don't apply
-> to an exclusive control from
-> devm_reset_control_get_exclusive_deasserted(). A successful reset stops
-> the DMA engine before anything is freed.
+An skb that veth turns into a frame on XDP_TX or XDP_REDIRECT still
+leaves as MEM_TYPE_PAGE_SHARED, as today, so its page_pool pages are
+released instead of recycled. That is not a leak; recycling them comes
+as a net-next follow-up (Maciej).
 
-Pretty much the answer for the concern :D
+Thanks to Octavian and Maciej, who started this series, and to Jiayuan
+[1] and Dudu [2], who posted fixes for the same bug.
 
->
-> [ ... ]
->
->> +		skb =3D napi_alloc_skb(&umac->napi, ETH_HLEN);
->> +		if (unlikely(!skb))
->> +			goto drop;
->> +
->
-> [ ... ]
->
->> +		page_pool_dma_sync_for_cpu(umac->page_pool, page, offset, len);
->> +		skb_add_rx_frag(skb, 0, page, offset, len, UMAC_RX_BUF_SIZE);
->> +		skb_mark_for_recycle(skb);
->> +		__pskb_pull_tail(skb, ETH_HLEN);
->> +
->> +		skb->protocol =3D eth_type_trans(skb, ndev);
->> +		if (unlikely(skb->protocol =3D=3D htons(ETH_P_NCSI) &&
->> +			     skb_linearize(skb))) {
->> +			dev_kfree_skb_any(skb);
->> +			DEV_STATS_INC(ndev, rx_dropped);
->> +			goto next;
->> +		}
->
-> [Severity: High]
-> Can VLAN-tagged NC-SI frames reach the NC-SI stack non-linear here?
->
-> The skb head holds only ETH_HLEN bytes, and the rest of the frame stays
-> in the page_pool fragment. skb_linearize() is only called when the outer
-> ethertype is ETH_P_NCSI.
->
-> Take a frame with an outer 802.1Q/802.1ad tag (including a priority tag
-> with VID 0) and inner ethertype 0x88F8. Its skb->protocol is ETH_P_8021Q
-> or ETH_P_8021AD, so it isn't linearized. It then takes this path:
->
-> umac_rx()
->   napi_gro_receive()
->     __netif_receive_skb_core()
->       skb_vlan_untag()
->         pskb_may_pull(skb, VLAN_HLEN)
->         skb_pull_rcsum(skb, VLAN_HLEN)
->         vlan_set_encap_proto(skb, vhdr)   /* protocol =3D ETH_P_NCSI */
->       ncsi_rcv_rsp()                      /* via ptype_specific */
->
-> Once the VLAN header is pulled, the linear area is empty.
-> ncsi_rcv_rsp() in net/ncsi/ncsi-rsp.c reads the header straight from it:
->
->     hdr =3D (struct ncsi_pkt_hdr *)skb_network_header(skb);
->     if (hdr->type =3D=3D NCSI_PKT_AEN)
->         return ncsi_aen_handler(ndp, skb);
->
-> Wouldn't hdr->type and hdr->id then come from stale tailroom in the
-> small head buffer rather than from the frame?
->
-> ncsi_aen_handler() and ncsi_validate_rsp_pkt() then read the checksum at
-> ALIGN(payload, 4) past the header. For GP/OEM/PLDM/GMCMA responses,
-> payload is ntohs(hdr->length), which can be up to 64 KiB. Could that
-> read far past the head allocation in softirq context?
->
-> NETIF_F_VLAN_CHALLENGED only affects TX and VLAN device creation. It
-> doesn't stop RX untagging.
->
-> The missing pskb_may_pull() in the NC-SI core predates this patch. It's
-> this driver's fragment-based RX that hands it non-linear skbs. Whether
-> the host NIC passes tagged frames to the BMC depends on its VLAN filter
-> mode.
->
-> Would it make sense to linearize (or copybreak into a linear skb) every
-> frame when use_ncsi is set? Checking the inner ethertype as well would
-> also cover this case.
+Testing (x86_64, QEMU via virtme-ng, KASAN + DEBUG_VM + DEBUG_NET), on
+net at 548a0565220f:
+- without the fixes, xdp_shrink_frags/tun and xdp_shrink_frags/veth
+  report "page_pool leak" and fail on TAINT_BAD_PAGE, veth_tx passes,
+  and both subtests of patch 6 fail
+- with the series, all of them pass, and ./test_progs -t ns_xsk,xdp
+  passes (35 tests, 210 subtests), with no splats
+- on v9, which differs only in the copy condition of patch 4 and in
+  patch 5: a reproducer that trims all frags of 8000-byte pings with
+  generic XDP on a veth pair hit "page_pool leak", VM_BUG_ON_PAGE() in
+  page_frag_free() and a panic without the fixes; with them, the
+  reproducers for generic XDP, native veth XDP, XDP_TX and frames
+  trimmed by the peer showed no splats, and full ./test_progs (on
+  bpf/master) had the same failures as without the series
+- not tested: page_pool frames from hardware drivers redirected into
+  veth
 
-That wouldn't help with the over-read. ncsi_rcv_rsp() never checks=20
-skb->len against the payload length, so an untagged (and so linear)=20
-frame with weird hdr->length does the same with any NC-SI driver=20
-(well, there's only one other in-tree :D). I would say that it *may*=20
-be something to worth fixing in the core, (skb->len against payload=20
-lenght in ncsi_rcv_rsp(). THough I will just drop the tagged frames
-for NC-SI, so in umac_rx with a check for eth_type_vlan(skb->protocol)).
+Once this is in net-next, the XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF entry
+of VETH_XFAIL in tools/testing/selftests/drivers/net/xsk.py can go, as
+Maciej noted in [3].
 
->
-> [ ... ]
->
->> +	if (mdiodev_modify(mdio, MII_BMCR,
->> +			   BMCR_ANENABLE | BMCR_SPEED1000 | BMCR_SPEED100 |
->> +				   BMCR_FULLDPLX,
->> +			   bmcr | BMCR_RESET) < 0)
->> +		return;
->
-> [Severity: Low]
-> This sets the speed/duplex bits and clears BMCR_ANENABLE in the same
-> BMCR write that sets BMCR_RESET.
->
-> Under Clause 22 semantics, a reset returns the control registers to
-> their defaults. That would discard the speed/duplex just written. It
-> would also undo the MII_ADVERTISE/ANENABLE setup that
-> phylink_mii_c22_pcs_config() does in umac_pcs_config().
->
-> Does the GXP internal SGMII PHY latch the bits written together with
-> BMCR_RESET? If not, could 10/100 links end up with a MAC/PCS rate
-> mismatch that only 1G testing would not catch?
->
-> The reset on every link-up also retrains the SGMII link just as
-> mac_link_up enables the MAC. If the reset poll times out, the error is
-> only logged.
-Also already mentioned in sashiko review for v1, and answered.
->
-> [ ... ]
->
->> +static int umac_stop(struct net_device *ndev)
->> +{
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +
->> +	netif_tx_disable(ndev);
->> +
->> +	if (umac->use_ncsi) {
->> +		ncsi_stop_dev(umac->ncsidev);
->> +		netif_carrier_off(ndev);
->> +	} else {
->> +		phylink_stop(umac->phylink);
->> +		phylink_disconnect_phy(umac->phylink);
->> +	}
->> +
->> +	cancel_work(&umac->tx_timeout_task);
->
-> [Severity: Low]
-> cancel_work() doesn't wait for a worker that is already running.
->
-> Suppose umac_tx_timeout_task() is blocked in rtnl_lock() at this point.
-> Can umac_stop() finish and drop rtnl, and then a following ndo_open take
-> rtnl before the worker does?
->
-> When the worker finally gets rtnl, its only check is:
->
->     if (!netif_running(ndev) || !netif_device_present(ndev))
->         goto unlock;
->
-> That check passes for the newly opened device. The worker would then run
-> the full recovery on a healthy interface:
->
->   - napi_disable() and netif_tx_disable()
->   - the reset in umac_drop_tx(), which frees queued TX skbs
->   - umac_init_ring_descriptors(), umac_init_hw() and umac_set_link()
->
-> Is there a way for the worker to tell that its timeout belongs to an
-> earlier session?
->
+v9->v10:
+- rebase on net
+- patch 4: also copy an skb whose frags are all empty, which
+  skb_is_nonlinear() misses; otherwise the program could free such
+  frags, which are not from rq->page_pool, as page_pool memory (Sashiko)
+- patch 5: check TAINT_BAD_PAGE around each subtest, so that tun and veth
+  fail without the fixes, and fail when the program shrank no buff with
+  frags; run the test serially, as the bit is global; reword the
+  comments on why veth copies the ping and on the frame veth_tx bounces,
+  and say in the commit message which subtests fail without the fixes
+  (Sashiko)
 
-...
->> +static netdev_tx_t umac_start_xmit(struct sk_buff *skb, struct net_devi=
-ce *ndev)
->> +{
->> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +	struct device *dev =3D &umac->pdev->dev;
->> +	struct umac_tx_desc_entry *ptxdesc;
->> +	unsigned int cur =3D umac->tx_cur;
->> +	unsigned int idx;
->> +	dma_addr_t dma;
->> +
->> +	if (unlikely(cur - READ_ONCE(umac->tx_done) >=3D
->> +		     UMAC_MAX_TX_DESC_ENTRIES)) {
->> +		netif_stop_queue(ndev);
->> +		netdev_warn_once(ndev, "Tx Ring full when queue awake!\n");
->> +		return NETDEV_TX_BUSY;
->> +	}
->> +
->> +	if (skb_put_padto(skb, ETH_ZLEN)) {
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	if (unlikely(skb->len > UMAC_MAX_FRAME_SIZE)) {
->> +		dev_err_ratelimited(dev, "send data %u bytes > %u\n", skb->len,
->> +				    UMAC_MAX_FRAME_SIZE);
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		dev_kfree_skb_any(skb);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	dma =3D dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
->> +	if (unlikely(dma_mapping_error(dev, dma))) {
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		dev_kfree_skb_any(skb);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	idx =3D cur % UMAC_MAX_TX_DESC_ENTRIES;
->> +	umac->tx_skb[idx] =3D skb;
->> +	umac->tx_dma[idx] =3D dma;
->> +
->> +	ptxdesc =3D &umac->tx_descs->entrylist[idx];
->> +	ptxdesc->dmaaddress =3D cpu_to_le32(dma);
->> +	ptxdesc->count =3D cpu_to_le16(skb->len);
->> +	ptxdesc->cksumoffset =3D cpu_to_le32(0);
->> +
->> +	skb_tx_timestamp(skb);
->> +	netdev_tx_sent_queue(txq, skb->len);
->> +
->> +	dma_wmb();
->> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
->> +
->> +	WRITE_ONCE(umac->tx_cur, cur + 1);
->
-> [Severity: Medium]
-> This ring full check uses plain netif_stop_queue(), while the rest of
-> the driver relies on netif_txq_maybe_stop() and
-> netif_txq_completed_wake().
->
-> The comment above those helpers in include/net/netdev_queues.h says
-> they don't prevent false wakeups with the ring full, and that drivers
-> should check for ring full at the start of xmit. The stop here has no
-> barrier and no recheck of the available space, though.
->
-> Suppose umac_start_xmit() reads a stale tx_done that makes the ring
-> look full. Before it gets to netif_stop_queue(), umac_tx_done() on
-> another CPU reaps all outstanding descriptors, and
-> netif_txq_completed_wake() finds the queue awake and does nothing. The
-> xmit side then stops the queue and returns NETDEV_TX_BUSY.
->
-> The queue is now stopped with an empty ring and no TX completions left
-> to wake it. Wouldn't TX stay stalled until dev_watchdog() fires and
-> umac_tx_timeout_task() resets the MAC?
->
-> Would netif_txq_try_stop() with umac_tx_avail() work here, returning
-> NETDEV_TX_BUSY only if the queue actually stays stopped and otherwise
-> carrying on with the transmit?
+v9: https://lore.kernel.org/netdev/20261127100132.1977890-1-sst@poczta.fm/
+(links to v1-v8 are in its cover letter)
 
-Same as the tx_cur/tx_done remark from v1: GXP is single core, and
-umac_start_xmit() runs with BH disabled, so umac_tx_done() can't run
-between the tx_done read and netif_stop_queue().
+[1] https://lore.kernel.org/bpf/20260911135711.109338-1-jiayuan.chen@linux.dev/
+[2] https://lore.kernel.org/bpf/20261021155645.69120-1-phx0fer@gmail.com/
+[3] https://lore.kernel.org/netdev/aw3POmK%2Fadhq9Eh0@boxer/
 
->
-> [Severity: Medium]
-> tx_cur and tx_done are shared locklessly between umac_start_xmit() and
-> umac_tx_done(), but is anything ordering the index updates against the
-> ring contents as seen from another CPU?
->
-> In umac_start_xmit(), dma_wmb() comes before the HW_OWN store to the
-> descriptor status, but nothing separates that store from the
-> WRITE_ONCE() of umac->tx_cur. In umac_tx_done(), tx_cur is read with
-> READ_ONCE() and then the descriptor status is loaded. The loop
-> condition is only a control dependency, which doesn't order one load
-> against another, and dma_rmb() only runs after the status check.
->
-> Could umac_tx_done() on another CPU see the new tx_cur together with a
-> stale status word? The slot was zeroed by umac_init_ring_descriptors()
-> or had HW_OWN cleared by the MAC on its previous use, so it would look
-> already completed. The skb would then be unmapped and passed to
-> napi_consume_skb() while the MAC may still be about to DMA from it.
-> tx_skb[idx] and tx_dma[idx] could also be read stale.
->
-> The other direction looks similar. umac_tx_done() reads tx_dma[idx]
-> and stores NULL to tx_skb[idx] with plain accesses, then publishes
-> tx_done with WRITE_ONCE(). The smp_mb() in netif_txq_completed_wake()
-> only runs after tx_done is already visible. If umac_start_xmit() sees
-> the new tx_done and refills the slot, can the late NULL store clobber
-> the new tx_skb[idx]? That would leak the skb and leave the next
-> completion dereferencing skb->len on a NULL pointer.
->
-> The only in-tree GXP dtsi has a single Cortex-A9, but nothing in
-> Kconfig keeps this driver off SMP builds. Would smp_store_release()
-> and smp_load_acquire() on tx_cur and tx_done, or an smp_wmb()/smp_rmb()
-> pair, be appropriate here?
+This series was prepared with an AI coding assistant (Claude): the code
+of patches 1-4 is Alexei's diff, which the assistant split and wrote
+the commit messages for; it also wrote patch 6, the TAINT_BAD_PAGE
+check of patch 5, and ran the tests.
 
-No. I believe that there was a similar issue raised by the sashiko
-rev in v1 (not sure if it takes the answers into the context when=20
-respin, but I doubt given this). The GXP is single core SoC in *all*
-variants, so even with SMP on there is no other CPU to execute=20
-umac_tx_done() concurrenlty.
+Jiayuan Chen (1):
+  selftests/bpf: add xdp_shrink_frags
 
->> +	netif_txq_maybe_stop(txq, umac_tx_avail(umac), 1,
->> +			     UMAC_MAX_TX_DESC_ENTRIES / 4);
->> +
->> +	if (!netdev_xmit_more() || netif_xmit_stopped(txq))
->> +		writel(0, umac->base + UMAC_RING_PROMPT);
->> +
->> +	return NETDEV_TX_OK;
->> +}
-...
->> +
->> +static const struct of_device_id umac_of_matches[] =3D {
->> +	{ .compatible =3D "hpe,gxp-umac" },
->> +	{ }
->> +};
->> +MODULE_DEVICE_TABLE(of, umac_of_matches);
->> +
->> +static struct platform_driver umac_driver =3D {
->> +	.driver	=3D {
->> +		.name    =3D DRV_NAME,
->> +		.of_match_table =3D umac_of_matches,
->> +	},
->> +	.probe   =3D umac_probe,
->> +};
->> +
->> +module_platform_driver(umac_driver);
->> +
->> +MODULE_AUTHOR("Michal Gorlas <michal.gorlas@9elements.com>");
->> +MODULE_DESCRIPTION("HPE GXP UMAC driver");
->> +MODULE_LICENSE("GPL");
->
-> [Severity: Medium]
-> When an earlier skb in a dev_hard_start_xmit() batch went out with
-> netdev_xmit_more() set, its descriptor was marked HW_OWN and charged to
-> BQL, but UMAC_RING_PROMPT was not written. The doorbell is left to the
-> last skb of the batch.
->
-> What happens if that last skb takes one of the early returns here? The
-> skb_put_padto() failure, the skb->len > UMAC_MAX_FRAME_SIZE check and
-> the dma_mapping_error() path all return NETDEV_TX_OK without reaching
-> the UMAC_RING_PROMPT write at the end of umac_start_xmit().
->
-> The frames posted earlier in the batch then sit in the TX ring until a
-> later xmit, or an RX pass through umac_rx(), happens to ring the
-> doorbell. The queue isn't stopped, so dev_watchdog() won't step in
-> either. On a mostly idle BMC management link that delay can be
-> unbounded.
->
-> Could the drop paths share an exit that still writes UMAC_RING_PROMPT
-> when !netdev_xmit_more() || netif_xmit_stopped(txq)?
+Slawomir Stepien (5):
+  xdp: run generic XDP on frags with a copy of the rxq info
+  bpf: test_run: Set frag_size on a copy of the rxq info
+  veth: use the frame mem type when running XDP on an xdp_frame
+  veth: use the page_pool mem type when running XDP on an skb
+  selftests/bpf: Grow test_run and generic XDP frags after a test run
 
-Also mentioned in already in v1. Left it as is cause the frames go out
-on the next TX anyways, but the idle point (kind of) makes sense. Will
-add the common exit.
+ drivers/net/veth.c                            |  35 +-
+ net/bpf/test_run.c                            |   9 +-
+ net/core/dev.c                                |   9 +
+ .../bpf/prog_tests/xdp_adjust_tail.c          | 137 ++++++++
+ .../bpf/prog_tests/xdp_shrink_frags.c         | 330 ++++++++++++++++++
+ .../test_xdp_adjust_frags_tail_grow_lo.c      |  25 ++
+ .../selftests/bpf/progs/xdp_shrink_frags.c    |  44 +++
+ 7 files changed, 572 insertions(+), 17 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
+ create mode 100644 tools/testing/selftests/bpf/progs/xdp_shrink_frags.c
 
-pw-bot: cr
+
+base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
+-- 
+2.56.1
+
