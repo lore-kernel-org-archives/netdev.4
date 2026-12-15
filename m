@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319302;
-	b=po1yXm+xYF99PHbzF7Gxsnx+pE7r7BApEfKlaHMSNmkJci/kiavLLF+9++CTZqY1d2FP
-	 dsoFcy0tIiKf2YN3DKVHr7xLI215Sh9UQF1FS6M3K78GE730gVxpdRjggRmn3rLKPUshC
-	 +FBh+9uaJOEktE6OVsKFLZAQ5sid0w3oCF0jivSYKN5WQd135HOx2LzMHMWAop23OFde1
-	 EQ3Bkqmos2TFpHXBwT2Bn/yhGunlvoQnpVf285a6iLu0LydHv1sBxImGjAa6J7HgaXR70
-	 waDUeOx2J5acKsh7NRsIs7gVveYxdUFxcylB+7keXGE29oXePm5DiutVCqLuaQX5Bww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319302;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=rH8JU1qCuizHZCbyXkO3Np0xu5YrRdn5ph4R35EBet8=;
-	b=GitmjrCprsRtC0bfyoGXUfC+1fsgIZOEE0QZlH5dWmUw50Uas0Cea59t6Egp29j3dg0T
-	 1JlVlNQlo9JQ/4RKYpzORJabqMAQPHE+EYpEOTt1q5dPwGP5AIlJqd7iR9nYm8hmC37fu
-	 njnybYApnjRQSa5NbMEoMqMPDvnFpesz3GG4cSNwTFaQwgXHNXTP8+g8CwNtuXZMlrMdC
-	 kgx8i7x5KwaMQjxY5XGXVfcNH1qW2d9nZ+ws26iDOxiOwy8g454aTgfe2Jzd67WXsufMa
-	 a4t+ZCr+GarZyKCIADQBMG8qVobc4e9aHWg0wR4XDPyDKs0Vw1whjyMsvNG9GeP0N8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KttOSArl;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797319427;
+	b=Vs73w/UT4WV1RdULAR7gFAh667Ay4Fxt4jkmTOHuqZnuwKdCZUWVJWvTRYeL3u0TImTf
+	 +owllhF/DFjyBAIXrRIbJC3wddY1CWD3Z5NXmwWiu5uC0BgJxrCVhNmFHIEhsj8U5Kvqw
+	 LMYjySCAdCnhsOUlq7C3VuzsJeQMqwz+Rfkii1C19+gN8VtZooNjiJk2L83SJX8HIZzYZ
+	 KY89xP0aQFqIE+QnkKvi20+fzxXD3G0anIAJ/TSQkRP+Mm1E/SRnsyzmDGR9hNFluEkaN
+	 QxxpkU/i8wG4686TaVtTVcTQHCCbMRYhVqN1T6osHtV3wPKnz8Nsj7wlNc65iI00ysA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319427;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2iWuRP0NFH8Jdbq7epiCATgQCG5f9gitOhSiZHAaxD8=;
+	b=AcPdewF8Q3UO+sY6fcCoTR9Rorz4foJ06jXUX3XUox9Nc7ENYrEeuRZeN7mN1DomQEMh
+	 N7E1vCSlGPNtdGBvOtBvO+8h4KZxwB55YskA3AvrkBNRE8vhhkSvCLpTlDyzANWLzSN6e
+	 j7Gw0gpiteYWKjDhaw8/GLAWWGzyp7atvG2AU+fFrRIfEf1UuzMyiqQF6kmfmjM7Bk0Tu
+	 /Qa2UQWRM+7A3PiAQnbrWhhqr3bUau2CKE+g3zA5728QzJ/zhf73zmg3rvMygJSPUXgBm
+	 QtydlqpleV8jFqMykmtOpfMlIbUwXIT1xNZucBs/icPxZuRsIJ/NPLzjSPi8+ttPt9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=est.tech;
+	spf=pass smtp.mailfrom=est.tech;
+	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=SKdyPpcL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.18
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013018.outbound.protection.outlook.com [52.101.83.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7469606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:21:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7469606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D368606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D368606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KttOSArl
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so344161a91.0
-        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:21:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797319301; x=1797924101; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rH8JU1qCuizHZCbyXkO3Np0xu5YrRdn5ph4R35EBet8=;
-        b=KttOSArl/J7shUcw/jI/RDoN8tgiglUBdJSV/M6HBU8PiN2QyhT6Apmyf9e+z2ICf0
-         rrwM//+HOJ0e4+AhgsRGzeS7PVq7shkjWEKd1lok6A0R2Zzpc4bD21KrRPTNaN4wakCm
-         jpUUhfiAD1EY6LneyLk5Ir1LIzAkFacJX61Eq3sN0cb434Im9XqVL8UAn8YAgEmfBilb
-         Rnq1nD7le5xXpqDJ06rwPw4S3uuxY4jAWiU5Wmny90O69bXOgvHKHeWFUbMKbV+RdexT
-         ii5FrLEEzesBwLD8WMRH7+UbwCxMRAWYvairVvNZTkzDFOD17vs2aW5TOEdidK72fyWd
-         vEig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797319301; x=1797924101;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rH8JU1qCuizHZCbyXkO3Np0xu5YrRdn5ph4R35EBet8=;
-        b=HY1k+in9ORoixrxKVKuSg7zjXfvIK1KwIBXcQ9QgNWq0I2w/kT2ewFVMnbolq/EvAf
-         CUMR+jG0DpTsums2Q6QKfv0/kNzA977SO7jvEWabcn3ahVa7fMwdD7EX9SJjGOT7Augo
-         3cQszyGP4xtKRDVEEouDFkNbQgad0BPwlA2fg88zcTFFvoRMwrqLGqVtlli/M5krC8Wc
-         wLyBsgPozYMw6Ppbh3/TtqjyzsGc7t1mMOj4ZRbj+zGLo+wuqaOB6wZExWbvNac5wF0F
-         KU82LGRdQmzRrtN1ohxMGlvvuHTdvO+lMY6njhqJEwngBXFEfR/4wdjAUB9MuBXHQCXa
-         kN/A==
-X-Gm-Message-State: AB4q+uGNDlq2XJmEFgH3WHLTlv7oAddC2rs5enW1hu4LxjBKw5cgUaui
-	X4IfaK4bbebxyM19s8YzuRSfelh1HMfVwZlD5aXPkIfzWU27O5AdoB0bwDLACGIPLyJ7Ow==
-X-Gm-Gg: AZFdTZdWB1FBa6o5IhmbV/s7RTvFqkdfR3crc/82aZ8rchitT983g4e78G7mBPKWbJE
-	VF+RxM2TeFn7d/UzFPFp3fXOMWKcwYnaqMH4B5TCUt69K+RjX5CXuFWc3UAGKk4k04DqpdoC5sa
-	if8f/xpwzebTwdF2fKELkBdiR9kAXbMOeXyC3OInEogHsu7T9qLzhLTNvFdo9hmlmO0UWuxok6v
-	2Nodyxo/uwV55CqTfo4iuNeiXBWCk8T6OyFTfCiTFsB7vOQxBnNAYkqNTHVE4B1YKwzBlB4HOR9
-	AssZShyWqAjDhCQbvu/5o80xBTU8ywUsltqtD5UC+8eqRTwKMfmuIEUBAYK327umOsiSpVWPW9Q
-	fhnwpij/PRjbmIPaFxeWewAe8vFzjJA60uUmygq8LXHjWoM2HvMH4bwqwO9m9A6fQsBRROYNKt6
-	LrOr5EaPYBcU2PFBh6dRuTBF2Wbdjyio6AB6ZJwQe/OwdoR128Be24UBPdntcOYWZyBMyk52r4Q
-	q7ZEO4JxXY0zYKJOQSQnfO8ImmPZFAZidtjlkQu7BJEU9vQWrRhEPzg0Teo1d9L8A2WoCs1M87H
-	TUwOTj6JTBVy4ijyu+OxxnZZ+FQtOzw9LToZSqRDbYMFxHOyPawwFLTpoqxjPOlQcGfKSYFUxaO
-	5nEXSNg/eLOhbPR36AaqCilB1s/fK1Fb1YqAeM/vttxE9odug
-X-Received: by 2002:a17:90b:6cf:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3b8ea032235mr7122476a91.66.1797319301030;
-        Mon, 14 Dec 2026 23:21:41 -0800 (PST)
-Received: from acemagic-m1.lan ([2401:7400:c804:b668:d232:63e7:915d:560f])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1b61f2sm1013139b3a.40.2026.12.14.23.21.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:21:40 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=SKdyPpcL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JQlTdZ8S2nRFloL5zJfXSJWmhHpWTVgndKdwXifEJlrQJM5ZWeaF1lIpMl2nsdXMhm5X/yAa8ZNLORTmvHcFdNDntwsvRUUb5dWWAnt02Na8kJi2AvRuyYLnAe13PI3v444JJqIxYmAXOSGGl/IeI9kPAJRay2LSB4k6D89fDokJB7d6CqstW2jHzVCIOLmHOEDKC3MSyMwrmgQc2pcSBrF47tPorCL7an1A5yLhty67q9J34RS3xM7Ojb1di/QoAMaS3EVfwT9Rs7Nc3hWxO12DCYe4zAFBHhaknu6CeDaXfvgyY//dDbZwTBqQm4cOC/anrfOLeAL/QDFwGzjaig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2iWuRP0NFH8Jdbq7epiCATgQCG5f9gitOhSiZHAaxD8=;
+ b=tsUeEGpmdt9L25aVVgR0mMbC1E7EQDWFV7Qw8waaidtBSu6DR03r2nHUmGcN2AYAouV+W/vrGidj2fZUuoRvl6jplR7E2eXpoSWHzQROvpU/S4dWWxK+/fFBWlIYoQfJ7Yg9XslHgR8Z8AqnpS/jW5D8vR1uthkrhKIo42P6iOpLslUHKsA3wUVJLNzlZs9gf5FiQ5S0AjHaKgU5HQ8eHqT6k+1QSjKCsNJqZ/NZIg6yU8HkLYUH+zhUb3S30ZMzW5y3s3n4gwLeRXoyzGBd2nGBr9JK18Ocw9xAYB0CGZ0kTKsaJ13PpMXEZ42C/dAtnSIgojcQXfiQGERaCncv2A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2iWuRP0NFH8Jdbq7epiCATgQCG5f9gitOhSiZHAaxD8=;
+ b=SKdyPpcLOqiJxndHMicgWZeGB+PiCqhgrHacEyYxOa/jr+11j8p7PBVjK3K9oR2Tn41GKyv10pdDDfIsA7pyDPuyivRO3xxeXwcgVULlwyGl1olv6agYqZL54HeTLlGwZkjq1lP5c/uV+Zp1MA0DUSL27BOm44CeV6m3B02ylj9dATTfwpiBhZdG3sYBQUxlSi1NELhsEK0SsiTG8xjtZIbhssa+3CMUGbfFNRJ4Xn9E4ps+6MeMWgwfeVwwUOlaRO1AIojSr4EOQ1xfg74sTnlKCEgQ4QkN15bihUjKAnvj/L8tKZiQkcvLOKTFj8r63ZzhkA2lTDS6ssL67qi2MA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:472::8) by
+ GVXP189MB3427.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 15 Dec 2026
+ 07:23:41 +0000
+Received: from DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2]) by DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ ([fe80::9135:8fe0:943e:9ec2%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 07:23:41 +0000
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
 To: netdev@vger.kernel.org
-Cc: Ho Jie Feng <hjf3108@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v2] net: phy: bcm7xxx: add BCM47622 GPHY support
-Date: Tue, 15 Dec 2026 15:19:16 +0800
-Message-ID: <20261215071917.2814663-1-hjf3108@gmail.com>
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	jmaloy@redhat.com,
+	horms@kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	willemb@google.com,
+	Tung Nguyen <tung.quang.nguyen@est.tech>
+Subject: [PATCH net v2] tipc: fix memory leak in tipc_node_xmit()
+Date: Tue, 15 Dec 2026 14:23:08 +0700
+Message-ID: <20261215072335.137323-1-tung.quang.nguyen@est.tech>
 X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI1PR02CA0012.apcprd02.prod.outlook.com
+ (2603:1096:4:1f7::8) To DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:10:472::8)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,135 +99,113 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: DU0P189MB2369:EE_|GVXP189MB3427:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ab71fcde-cbfc-49b5-b0fe-473a4a354f76
+request-id: 09a79ff4-7dc7-4151-e9cb-08df5a7c57ff
+X-MS-Office365-Filtering-Correlation-Id: 09a79ff4-7dc7-4151-e9cb-08df5a7c57ff
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|376014|18002099003|261022075727099003|261021123027099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	iuOgvIHA3+QcIKTT4hbyo5EEhB27tVoiJVFB1CFWyQ8D0f/wgazOy2o/qkhOqlZED0QKcDMHmDcnkI+00QJKLfbLoY8po4uYpB152wVKLEciDZ8BvO3L6a1AqVkk7ObCDS0gm3TM6ZyJudTcJwWpVfNJWvABW4fK0I1dqDsTPEpuDDT/Z+Mtp/eXs/9vbrAKpyVczgEDRfCOXYvbOanzoTcr5Q0rpdbJEXiUKWE+DquhStX/qASL+12wGiKuqmB4uLb15/NX4wTAbMb20zglOHMWuucw5eSQ5DiJkqGQ8epJMy5i48YKgzJk+/zCuDaDe/iyCKboCtY0xcHRbia5TgbulRxxdg4dZmNFAV/+dMJmYAc5pAz2mwg8la4S/eKeGmqxw4Nfa3lFdEFCyGBtThJG0ea3+fTIiSDC0CpgP8VeD7aguGFPKZ7iJW9Hn39BwG+jCYEWGeUe9Cusvml+MFbGNxxq9UGLN3AhkbHIpWAH62Kn24NGrgGjNjaoD2GSn+DBPXd5RGZfAxaO3HKpb1QY7RwruQytafhMKyCYEsC9QlEaeWqb8IjNi3q2Ze4NA5UKylGqghN9h/K0tivLk7C8SYhyBnPAlmGRvGWWCm+ZFjVzVlfVu4uqH0tqrXor
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(18002099003)(261022075727099003)(261021123027099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?cJ4o+wwsk0C8oKVW9bPrkC0sH47BnOQ68aoE4EmSCsQICA/xzTmwPbkZN/ST?=
+ =?us-ascii?Q?oH+G+h7mu+M3ivpqgJ9jkLZy2WWXuKwI22BYSK9KgzukZGs7oDYpnEhlz+pn?=
+ =?us-ascii?Q?mmxcZgpZwCB3s1kPrdIcaBUmPOdVXLKCIcb6lH1uVZ88I1Qsv7DKOOopEary?=
+ =?us-ascii?Q?igaBM3NzApo8smMdVrw5NRPq/D1ICrY5JsOqv5p4tFf2u6diyzRS20pD1fwF?=
+ =?us-ascii?Q?P4KHnCe0p3jNZ9Ico2ReeVbBd7JWVRr5JgiDby1/NgpoCTdRW+ntecU2h0bz?=
+ =?us-ascii?Q?n7J/eqLWWDHCoy+Za2AwvOvFDQJcfTb0HVKoaMMwGHhd3INpgkSBBpJqmv4p?=
+ =?us-ascii?Q?EqRYcJUfo/6MW/D1OqaaE+TrRFD9WTnTJITKXjmXMd0oya916DTZBaGodjji?=
+ =?us-ascii?Q?GnSXwwx5xY6QRoyr9baxmbYFnbBcPK/YGtYLPe7Pg8zLvguRgD/DYgwbxAm/?=
+ =?us-ascii?Q?+Xf1eI5ZpvDQizq3OdNqHjNPlvf2oD8m3EU0XavDkDwNSIYQvyJvYi0Mjl12?=
+ =?us-ascii?Q?FxaIefGKjdXCK5MOTxcU93oUC2UwnfU3AhUQasLwvy196MSKWKW6amxqwt6O?=
+ =?us-ascii?Q?hrHC1KXy4SS8iBxYb7MBw3docXn9fI0DOR1TrIDnZ1FZric0HB5pACkwfbyL?=
+ =?us-ascii?Q?7vigFKCM1Ite/40E1KJ9urAv9GJDO5ZIgeBuy8KPr1GCYuJuALxB8u0irdJd?=
+ =?us-ascii?Q?RstJC7AiQD2TBSt/g0uOg/oA+Xnm2fuhPc8Zv+AjoYXzvPeIK4bMz0KyVF2/?=
+ =?us-ascii?Q?2k+bNVomMy4lTlemeWJrJui2cGxaIuUAlbldupUv5nqFzoF0LGkRXJDnw0tb?=
+ =?us-ascii?Q?MSMUYA48FTdiiN/SaFc/nlsdQuZQDCmz5jfXB4XNNMln5JpAzQYjvw+2qIvs?=
+ =?us-ascii?Q?fxeVRoWC+/gatFNRcGqKrEgZtCdxHZmQ7F1pPDZpqoHHzSKjsiv1P0T0w1qz?=
+ =?us-ascii?Q?Uxxk+dmGhv8bEMXQcwGxUrg07mm7ZRiDXTMJnTBGcBPEKjJ2Zf0pxEZLAmVL?=
+ =?us-ascii?Q?jm9Jsv6h2OWRpENBEEg7VYCTRi95VwXR60y//jxxwWSN3TzNbtEG7G4Isev+?=
+ =?us-ascii?Q?Oes/NwtsHhFifOEeoB84+uCP9a4q7ob1MR6ydk7deksXd+/sh2bfAOswo3jb?=
+ =?us-ascii?Q?DarOKn/obD14kLpr076s6rv3tn0ZNE8Yt4zMa1XuL3gLIOwJTO7uvcUm4l3+?=
+ =?us-ascii?Q?FAygU9RcuwzSArLUg3AqAcv/DAP1j5X5TAhq6Uwmg4Madtv/colGAx3cqWTc?=
+ =?us-ascii?Q?+UqZdYM0EvljnwufVe3DN00TuRlXFnVRHJfAzbNFjVoyWd4YZ9a7nIhKwGd5?=
+ =?us-ascii?Q?vCE8rvSB7Gyqz/R1tyAp616Kc4dRWhJnSAvtAVi7C8YNyzuwTc/CGd5h8NY3?=
+ =?us-ascii?Q?vw127eCcEdrtJr6Afzdb5AjZP4V6y6c2NqN4h7odvV+r95VUG5+el/jImZ0v?=
+ =?us-ascii?Q?+liPJK2Bc24XOkd5NxrOFo5WRhsDkUt6EimKeraI2ynpyaNZQ+kcSSgYATm8?=
+ =?us-ascii?Q?PkiuyiEhCE4N1W8plOszIpbS3xbsoRlr/Rl2WJy69Afwneb0EKjhDMMLkrgb?=
+ =?us-ascii?Q?b+rkkTPP+bJUpXZv2616UOHbE09Z6kXb1MD3CM5dwi3HulbxxGbgeCT6jy4l?=
+ =?us-ascii?Q?O6SUNC4wkyIvMN4bFvPlB0znd5cpxH6C2NOrzSlr8xaf7sWyjMqsBe9FFWvg?=
+ =?us-ascii?Q?d0H35u1y3pCoRuRJ1YR9Obd/dT4GV3kYqTfO3rzoBisqj3gFZ75aevsqwvID?=
+ =?us-ascii?Q?+h691sSbnFz2zcSk3Q5n9np2XsE0rGmv0h/CG1hXcIkbXUqWsu9M5vbIm3hj?=
+X-MS-Exchange-AntiSpam-MessageData-1: L8+ksDAer1PLtMz6QbsLEw7d9NIvCOB7+rI=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 09a79ff4-7dc7-4151-e9cb-08df5a7c57ff
+X-MS-Exchange-CrossTenant-AuthSource: DU0P189MB2369.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:23:41.1124
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oRcOM4GGRsANawt7V1eVZnHrsbNl8JNH70zP/XiTyNlLQANxeqdYp7BA/dFg2zaF/Mnn7oT88H+6oSxkp4CjA5WFEtkHfY5x/DQLWnFNGg8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP189MB3427
 
-Support internal Gigabit PHY of the BCM47622 / BCM6755.
+The following memory leak can occur, as identified during code inspection:
 
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+tipc_node_xmit()
+ tipc_link_xmit(le->link, list, &xmitq)
+  ...
+  _skb = skb_clone(skb, GFP_ATOMIC);
+  if (!_skb) {
+   ...
+   __skb_queue_purge(list);
+   return -ENOBUFS;
+  }
+
+tipc_link_xmit() purges list but does not purge xmitq. tipc_node_xmit() does not
+purge xmitq either, resulting in a memory leak.
+
+Fix this issue by purging xmitq in tipc_node_xmit() when tipc_link_xmit()
+returns -ENOBUFS.
+
+Fixes: af9b028e270f ("tipc: make media xmit call outside node spinlock context")
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
 ---
 v2:
-- save the PHY counters on suspend (bcm7xxx_28nm_suspend), as the other
-  entries with the shadow counters do
-- re-apply the AFE setup on resume
-v1: https://lore.kernel.org/netdev/20261207045314.623520-1-hjf3108@gmail.com/
+- correct the code path that actually returns -ENOBUFS in the changelog.
+- correct the Fixes tag. 
+v1: https://lore.kernel.org/netdev/20261214015205.77985-1-tung.quang.nguyen@est.tech/
 
- drivers/net/phy/bcm7xxx.c | 67 +++++++++++++++++++++++++++++++++++++++
- include/linux/brcmphy.h   |  1 +
- 2 files changed, 68 insertions(+)
+ net/tipc/node.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/phy/bcm7xxx.c b/drivers/net/phy/bcm7xxx.c
-index 44147e4ab294..0f71cbef15e3 100644
---- a/drivers/net/phy/bcm7xxx.c
-+++ b/drivers/net/phy/bcm7xxx.c
-@@ -140,6 +140,41 @@ static int bcm7xxx_28nm_a0_patch_afe_config_init(struct phy_device *phydev)
- 	return 0;
- }
+diff --git a/net/tipc/node.c b/net/tipc/node.c
+index 53b0993c2c23..d84b0274fefc 100644
+--- a/net/tipc/node.c
++++ b/net/tipc/node.c
+@@ -1747,10 +1747,13 @@ int tipc_node_xmit(struct net *net, struct sk_buff_head *list,
+ 	spin_unlock_bh(&le->lock);
+ 	tipc_node_read_unlock(n);
  
-+/* BCA SDK GPHY setup, shared by BCM63158, BCM63178, BCM47622 and BCM6756 */
-+static int bcm63158_config_init(struct phy_device *phydev)
-+{
-+	/* Dummy read, see bcm7xxx_28nm_config_init() */
-+	phy_read(phydev, MII_BMSR);
-+
-+	/* AFE_TX_CONFIG_0, turn off AOF */
-+	bcm_phy_write_misc(phydev, 0x39, 0x1, 0x0000);
-+
-+	/* AFE_TX_CONFIG_1, 1000BT AB symmetry Iq */
-+	bcm_phy_write_misc(phydev, 0x3a, 0x2, 0x0bcc);
-+
-+	/* AFE_TX_IQ_RX_LP, LPF bandwidth */
-+	bcm_phy_write_misc(phydev, 0x39, 0x0, 0x233f);
-+
-+	/* AFE_TEMPSEN_OTHERS, RCAL +6 LSB for 100 instead of 112 Ohm */
-+	bcm_phy_write_misc(phydev, 0x3b, 0x0, 0xad40);
-+
-+	/* DSP_TAP10, master current -4% as RCAL makes R smaller */
-+	bcm_phy_write_misc(phydev, DSP_TAP10, 0x091b);
-+
-+	/* Change rx_on_tune 8 to 0xf */
-+	bcm_phy_write_misc(phydev, 0x21, 0x2, 0x87f6);
-+
-+	/* Change 100Tx EEE bandwidth */
-+	bcm_phy_write_misc(phydev, 0x22, 0x2, 0x017d);
-+
-+	/* Enable ffe zero detection for Vitesse interoperability */
-+	bcm_phy_write_misc(phydev, 0x26, 0x2, 0x0015);
-+
-+	bcm_phy_r_rc_cal_reset(phydev);
-+
-+	return 0;
-+}
-+
- static int bcm7xxx_28nm_config_init(struct phy_device *phydev)
- {
- 	u8 rev = PHY_BRCM_7XXX_REV(phydev->dev_flags);
-@@ -818,6 +853,18 @@ static int bcm7xxx_28nm_suspend(struct phy_device *phydev)
- 	return genphy_suspend(phydev);
- }
+-	if (unlikely(rc == -ENOBUFS))
++	if (unlikely(rc == -ENOBUFS)) {
++		if (!skb_queue_empty(&xmitq))
++			__skb_queue_purge(&xmitq);
+ 		tipc_node_link_down(n, bearer_id, false);
+-	else
++	} else {
+ 		tipc_bearer_xmit(net, bearer_id, &xmitq, &le->maddr, n);
++	}
  
-+static int bcm7xxx_28nm_bca_gphy_resume(struct phy_device *phydev)
-+{
-+	int ret;
-+
-+	ret = genphy_resume(phydev);
-+	if (ret)
-+		return ret;
-+
-+	/* Re-apply the AFE setup coming out of suspend/resume */
-+	return phydev->drv->config_init(phydev);
-+}
-+
- static int bcm7xxx_28nm_probe(struct phy_device *phydev)
- {
- 	struct bcm7xxx_phy_priv *priv;
-@@ -917,7 +964,26 @@ static int bcm7xxx_28nm_probe(struct phy_device *phydev)
- 	.suspend	= bcm7xxx_28nm_suspend,				\
- }
+ 	tipc_node_put(n);
  
-+#define BCM7XXX_28NM_BCA_GPHY(_oui, _name, _config_init)		\
-+{									\
-+	.phy_id		= (_oui),					\
-+	.phy_id_mask	= 0xfffffff0,					\
-+	.name		= _name,					\
-+	/* PHY_GBIT_FEATURES */						\
-+	.flags		= PHY_IS_INTERNAL,				\
-+	.soft_reset	= genphy_soft_reset,				\
-+	.config_init	= _config_init,					\
-+	.suspend	= bcm7xxx_28nm_suspend,				\
-+	.resume		= bcm7xxx_28nm_bca_gphy_resume,			\
-+	.get_sset_count	= bcm_phy_get_sset_count,			\
-+	.get_strings	= bcm_phy_get_strings,				\
-+	.get_stats	= bcm7xxx_28nm_get_phy_stats,			\
-+	.probe		= bcm7xxx_28nm_probe,				\
-+}
-+
- static struct phy_driver bcm7xxx_driver[] = {
-+	BCM7XXX_28NM_BCA_GPHY(PHY_ID_BCM47622, "Broadcom BCM47622",
-+			      bcm63158_config_init),
- 	BCM7XXX_28NM_EPHY(PHY_ID_BCM72113, "Broadcom BCM72113"),
- 	BCM7XXX_28NM_EPHY(PHY_ID_BCM72116, "Broadcom BCM72116"),
- 	BCM7XXX_16NM_EPHY(PHY_ID_BCM72165, "Broadcom BCM72165"),
-@@ -943,6 +1009,7 @@ static struct phy_driver bcm7xxx_driver[] = {
- };
- 
- static const struct mdio_device_id __maybe_unused bcm7xxx_tbl[] = {
-+	{ PHY_ID_BCM47622, 0xfffffff0 },
- 	{ PHY_ID_BCM72113, 0xfffffff0 },
- 	{ PHY_ID_BCM72116, 0xfffffff0, },
- 	{ PHY_ID_BCM72165, 0xfffffff0, },
-diff --git a/include/linux/brcmphy.h b/include/linux/brcmphy.h
-index 174687c4c80a..371e52c8f300 100644
---- a/include/linux/brcmphy.h
-+++ b/include/linux/brcmphy.h
-@@ -32,6 +32,7 @@
- #define PHY_ID_BCM57780			0x03625d90
- #define PHY_ID_BCM89610			0x03625cd0
- 
-+#define PHY_ID_BCM47622			0xae0250f0
- #define PHY_ID_BCM72113			0x35905310
- #define PHY_ID_BCM72116			0x35905350
- #define PHY_ID_BCM72165			0x35905340
 -- 
 2.53.0
 
