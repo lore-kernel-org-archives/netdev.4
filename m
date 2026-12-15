@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310754;
-	b=SG0I+bgR+qcW+CWuRI06KzT8mF8oRxkAcDbTrGN6aoYpQ/qTo24ED4LWYHuumXKss4ez
-	 16Yz26URK/g4uTj74Hnxe5o1pk13OmUL1DFeAFpOdiQ5UdGs5yTH03xQp4qE+fASAxY5T
-	 T4ufUorQ7mE4pupMo/M16MeICaYWSR/MoAX2458TeJZn4/bLzeVf+8IxDy//Bf8taC4v4
-	 F3eMGMVZ5EO8hC2Bg6T1pVOt4guJMf6sw5NQSVrY8PCxjjmxsk6Kapz7h+OM8rnta5f4K
-	 oJvT5BEGrKaANYJttUskjPvd3Iz//D1v4p1F34K3cj9fXXxJK+/sPDmHoVqyehKmqcQ==
+	t=1797310838;
+	b=OerYQBZDCKyHgsME8MI58cxwhUzXDrJDyTatZStIV3jGFo1p0JbK6G4VB/AvfWD6R69q
+	 ADmpBM6ziOOjfSQnKneNVWv4KW2k6Gm5D1BthoVelOHIAo+cLf7udR4fiHcf6545OmhyI
+	 YzXUdXy7QtFrcPnxZav0TxOOcku+lSmIgDn2uVWpgf1yz1O7JCLK34Qdto2NgbXX/q0Bv
+	 5TNl65yX+N4Qw5p6xEovw5EpqV04madZ9w9kRZOVACG/HkHkV8UEv5xKgB6V8WwGORiVE
+	 zQ30wCHM6mqiY9segxo078f6h9zUPZY03BdfX9FmCyNC/HBpXXCvrJGJ9WPeXzo+Srw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310754;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sHAegs4PpdW+RqkLC2JXjuoCVcDq+NVsEGB2On7A888=;
-	b=MqDrPjgKuoMub17K8IbwyjkX463IA7iTID9dYgDqxPTizWP26sJ+ChzWBBUdLyIrrUM2
-	 ANwcjHRQmaRVhe/Cn2J5lxmzrMU1sWZrtVE1QAC67vyQsKXbyFE9JpyB1XSN5kkiMZ9vH
-	 fF2cFMkhkr+58uD0jweOqt2cLqVqxfoPODeNw13tm8MISSSiaCuEJGVdOlBHvURzmV84u
-	 V3ci5YqyA3nhmk84GupOAT8e8ffwNJszeBuHSrKvC3N2+nufDQ5g4VhrVvzkSIzujdQOl
-	 yKqazA7rjUQsW1AM4N7xQ8/UyXyrmAiuRVDw7pMq57YUjO0LajGxys5ua559Nc/4OLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mnD0rX1XbDDpFzro87Ft8elBx0jTnVAPGCxOI017Ktw=;
+	b=KPaUbxZMB+b/N07Wyc9t53QoFaxX5tYaN/EQe70/ZGlWPV70ZZmGJBxn69R+/zp5c+Xr
+	 UUj+gqoGRaz0KMu6CQjeIhXBTGhvukWOpeUHNpWI0JyC+TEUZkmaW8vM65z3vSrtNYwBo
+	 0CQO3y8CVBpq1XOPdPJruWyjT7YjCWPWwCaYo9vAQO1Osn1Ynf8LG9rUyJUhYXerkj1CA
+	 7xKFGiuQyS9i6g2LPM0CN7ChvflLkFOjBCEaRdcnPIDyGCbvWBLidIt2PMUO/1YK+WgDF
+	 +fJ1qO8kVimR4ItPdBi8mOFrcbUZhfgqd9Oci1LDPWhFQDWbekegHFnhWylEapfO4mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeRI4eLY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzY9ws8f;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6DA606A32C;
-	Tue, 15 Dec 2026 04:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A808606A322
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 05:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A808606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeRI4eLY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5CC1F00936;
-	Tue, 15 Dec 2026 04:59:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310754;
-	bh=sHAegs4PpdW+RqkLC2JXjuoCVcDq+NVsEGB2On7A888=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QeRI4eLYS8hnGC0iGL3zfR+ZryzrghS0CxgNVXkz65LkECSFMoJf3YVHEe1AKZ86G
-	 WJgMzqk5Nc/FdRyh+V23kjiuEE5cVlZjAVJ9dcN1f5QxTR1OVOF2gUB1O+ItgFmlI8
-	 EOK3dUZrWetXHs8VUoR7gY6LbjyUVeWFWk2W1c6KxSv4xEZMSoZc4ukDjC2wBbNBIv
-	 VHapWYQRfk0Ic55RdA1QxTYFm3/1fFsS/JdDKnGVq5sqkCc0268thJvz9JEf/tJ/1O
-	 3KOoqUJoApWht6hAExEqogEztcbQ9spshg1rPN1RB11AZ4dnN5XSLadz2enHSZTNIk
-	 UGO4lbbyB8Lxw==
-Subject: Re: [PATCH net-next v8 2/2] selftests: net: Add
- arp_no_learn_l2_multicast test
-From: netdev-bot+sashiko@kernel.org
-To: starchang@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg,
- corbet@lwn.net, rdunlap@infradead.org, skhan@linuxfoundation.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 04:59:12 +0000
-Message-ID: <179731075299.3136.13359599516180896717@kernel.org>
-In-Reply-To: <20261211021618.3608436-3-starchang@google.com>
-References: <20261211021618.3608436-3-starchang@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzY9ws8f
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so125764a91.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 21:00:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797310837; x=1797915637; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mnD0rX1XbDDpFzro87Ft8elBx0jTnVAPGCxOI017Ktw=;
+        b=GzY9ws8fJXJf9AXVrw5kM63aD7ozkrRzfOJXU/8MKxH1WXM8On1PVLnLcsqJwPhYdW
+         q3SxkhMiIyIp/IQqH6kMUop2pfuRsn3avXEqCjjJ8lF9b7AfbG6BeNkhOuMnENqIgwm/
+         97ATaifMlDzILIpNpejZM5aQlHaiZOKtBLJeV3PV2qmou+QH4Z/qgY9GIrd0alXov9Ye
+         YBU8hIqq5a3KSLUeDzzdMz/J6U+iLiHGEbclzKV4lMAHKTzLxXAgCqEyV2hhb2C+cVnK
+         N6p0MjtnP5rAD6xzkwgCoVwdeSedqxyFhJKc0PEXvIn6pjsSUEF1JEU5m3ZpV6sxAJD/
+         Ae5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797310837; x=1797915637;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mnD0rX1XbDDpFzro87Ft8elBx0jTnVAPGCxOI017Ktw=;
+        b=MjlMYhBfXAYdBruDNW3XP+277xEC+mxdhbXwuLruOmuuSObPt7Eh3qWb2KNdD5Xj6l
+         apvaN366wlYyPxNGby+Xz4Dqv4XLXcuO22gkb8rouPzlxNPZC7/430XsOBXQd385CH0g
+         T+1qb5I1S404QQEclQZVkojD0cj870ilf/rJ3P7bKinqxzLS6MWn7NGAackisqJeP7o7
+         O9qGDC4H8WycG2Bkxk9/Cg5/GUit9TnRRi/1iN5/PjuD8fC6n1Vu3W6b//qxFNAME4kO
+         oKveRIfZS4n4gjFaYpO2E1vFyLxWj7dRTBrpO6N+kmehGF7DxyZnfeMOT94Mi6HEKaBM
+         Kz5A==
+X-Forwarded-Encrypted: i=1; AL+hErGS6EgtPon6mLz0Sb7wmYsQ8qKdnapeJ8WM8gQPCess+IrculNVRiWSK7Kn4ZEKvmHA9r9lWlU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH32Yn27R97V4uGfH/sW7moB25V/TfSXp/0PsRSyuDZorrugUZ3
+	d6Lk0ZseFCmu+zgTNuBFPrh9+SWJw/jFxkOe+mgxmcb5FfSQoKjKKF9j
+X-Gm-Gg: AZFdTZcUfg8Dsjy7cTT03RpZf8yETEe4c1NDZnfOx05FmbQC7IYCL5Itl4zjK0/tB1n
+	De9Lllapz+JWe5MRSoHs7kp8L6yyKnamgLSoTStClFAy6iphkNIqeOt4tHwzV5UxjuBoxpdFaOl
+	YW6mBowNwFWdSPcmMTTZPVU4m6sweSBaWAAHLwv1czwOWo4pCwh5YTbE6rH8bQMqiWHvr5F76ZH
+	3DQXnj5gbiWS06xQEGmhnFt+h6KtF2CB5PqeU/pcKIi0V/Wxv3XBGL9wyV91lMzlri6X+GgVR4a
+	KMesyRoVLvv/e+sLski9naSGjf+/HZz9t6ptajnq9LWuIHJDq5uHLNRQYq2I7YgWKoJXJChADUn
+	B7ePsDyxuRhXVnw3w4bdgE+r4euMCcXXlViBAatiz+0uOqvCKKy8HLj2XPae25tjczsAP/hxE6U
+	BO2eUFcezaYofEZDrd9WhcXwmMJCgRE27ECDovAVVYgtzftCObmfy7jG1k4FlftzvfDPLczN4R1
+	fBvTDic26PGwhGSGjEcjVuoPDwUju7FLQAq6AfsQveusOcr00C7ofAQNe26xhU6pbMANLnn+JPA
+	fVUDXtQWovLA9oaRxjpfmM22UU1p59SA8Odhq43VXRrPi+uUXax8UwnAesnT5Eknl5SLB0BsKx9
+	i6J9jdM9Og7uvKBe7hSm5UYHVojM1g8BPHwm4uJzOkVsKDqcU+4aU0K2K9Xzbpj2AOU1u
+X-Received: by 2002:a17:90b:3b85:b0:3b4:e3e:647 with SMTP id 98e67ed59e1d1-3b9313ebbcfmr1074485a91.0.1797310837350;
+        Mon, 14 Dec 2026 21:00:37 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm571829b3a.20.2026.12.14.21.00.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 21:00:36 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Wei Fang <wei.fang@nxp.com>,
+	Frank Li <frank.li@nxp.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	Richard Cochran <richardcochran@gmail.com>
+Cc: imx@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v4 0/3] net: fec: ptp: guard disabled PTP clock with tmreg_lock and preserve reload_period
+Date: Tue, 15 Dec 2026 13:00:27 +0800
+Message-Id: <20261215050030.1809001-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,164 +104,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+This series replaces fep->ptp_clk_mutex with fep->tmreg_lock, guards the
+remaining PTP register accesses when clk_ptp is disabled, disarms
+FEC_TCSR before gating clk_ptp, and avoids overwriting an active PEROUT
+reload_period when a PPS request fails.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+The initial clock-off register access and reload_period issues were
+found by source inspection with AI-assisted analysis.  During review,
+Wei Fang pointed out the atomic IRQ and hrtimer paths and clarified the
+i.MX WoL stop-mode and FEC_TCSR hardware behavior, and Sashiko flagged
+the shared-clk_ptp level-IRQ, delayed perout_timer, clock-off PPS
+disable, and driver-removal PEROUT cleanup cases.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Changes in v4:
+- Patch 1/3: Add Cc: stable@vger.kernel.org for the prerequisite
+  tmreg_lock conversion (no Fixes: tag).
+- Patch 2/3:
+  * Keep fec_ptp_clock_off() in fec_enet_clk_enable(ndev, false) with no
+    fec_suspend() changes.
+  * Keep fep->ptp_clock non-NULL in fec_ptp_stop(), and use
+    fep->ptp_present under fep->tmreg_lock to track whether local PTP
+    state is initialized for channel use and clock-off/stop cleanup.
+  * Follow the existing FEC_TCSR readback convention until TF, TIE, and
+    TMODE clear on clock-off and teardown, leaving normal PPS/PEROUT
+    disable writes unchanged.
+  * Cancel fep->perout_timer and disarm FEC_TCSR after
+    ptp_clock_unregister() in fec_ptp_stop(), and note the patch 1/3
+    prerequisite in the commit message.
+- Patch 3/3: No code changes from v3; update stable metadata.
+- Link to v3: https://lore.kernel.org/all/20261210060936.3482778-1-shunsheng1218@gmail.com/
+- Link to v2: https://lore.kernel.org/all/20261207114906.2893788-1-shunsheng1218@gmail.com/
+- Link to v1: https://lore.kernel.org/all/20261207070110.2593457-1-shunsheng1218@gmail.com/
 
-- [Medium] The result of arp_no_learn_l2_multicast.sh depends on the
-  host's sysctl settings.
-- [Low] The documentation of SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST does
-  not match arp_process().
+Notes on scope and testing:
+Pre-existing PHC teardown ordering in fec_drv_remove()
+(ptp_clock_unregister() vs the devm-managed PPS IRQ and ethtool tsinfo)
+and PTP-core pincfg_mux serialization are left out of this series.
 
---
+Build-tested after each commit on x86_64 and arm64 with W=1.  fec_ptp.c
+was tested in QEMU x86_64 (KASAN + PROVE_LOCKING) using a simulated
+MMIO, clock-gating, shared-clk_ptp, and level-IRQ harness; fec_main.c
+was only compile-tested and reviewed by inspection, and the series has
+not been tested on i.MX hardware.
 
-selftests: net: Add arp_no_learn_l2_multicast test
+Assisted by AI (Claude/Gemini); reviewed by the author.
 
-This adds a selftest for net.ipv4.conf.<dev>.arp_no_learn_l2_multicast.
-With the knob set, it checks that broadcast gratuitous ARP and broadcast
-requests leave an existing neighbour entry unchanged, and that unicast
-replies are still learned. With the knob cleared, it checks that
-broadcast ARP updates the entry again.
+Yaohan Li (3):
+  net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+  net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+  net: fec: ptp: do not overwrite reload_period when PEROUT is active
 
-> diff --git a/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-> new file mode 100755
-> index 0000000000000..9ec0fd9b35082
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-> @@ -0,0 +1,145 @@
-
-[ ... ]
-
-> +setup()
-> +{
-> +	setup_ns VICTIM_NS ATTACKER_NS || exit "$ksft_skip"
-> +
-
-[ ... ]
-
-> +}
-> +
-> +set_knob()
-> +{
-> +	ip netns exec "${VICTIM_NS}" \
-> +		sysctl -qw net.ipv4.conf.veth0.arp_no_learn_l2_multicast="$1"
-> +}
-
-[Severity: Medium]
-Can the result of this test depend on the host's sysctl settings?
-
-set_knob() only writes the per-device entry. The kernel reads the knob
-through IN_DEV_ORCONF(), so the effective value is (all || dev):
-
-include/linux/inetdevice.h:
-#define IN_DEV_ARP_NO_LEARN_L2_MULTICAST(in_dev) \
-	IN_DEV_ORCONF((in_dev), ARP_NO_LEARN_L2_MULTICAST)
-
-The default is net.core.devconf_inherit_init_net=0. With that default,
-devinet_init_net() copies conf/all from init_net into the new namespace:
-
-net/ipv4/devinet.c:devinet_init_net() {
-    ...
-		case 0:
-		case 1:
-			/* copy from init_net */
-			memcpy(all, init_net.ipv4.devconf_all,
-			       sizeof(ipv4_devconf));
-    ...
-}
-
-Suppose the host has net.ipv4.conf.all.arp_no_learn_l2_multicast=1.
-VICTIM_NS then inherits all=1, and "set_knob 0" in test_disabled() cannot
-turn the knob off. The "knob disabled: broadcast ARP updates entry" check
-would then report FAIL on a correct kernel.
-
-In that same setup, test_bcast_garp_ignored(),
-test_bcast_request_answered() and test_unicast_reply_learned() pass
-whatever the per-device value is. They would not be testing the
-per-device knob.
-
-Inheriting net.ipv4.conf.all.drop_gratuitous_arp=1 would break
-test_disabled() the same way. arping -A -U sends sip == tip, so
-arp_process() drops the packet at the DROP_GRATUITOUS_ARP check before it
-reaches the new logic.
-
-Could setup() write 0 to net.ipv4.conf.all.arp_no_learn_l2_multicast and
-net.ipv4.conf.all.drop_gratuitous_arp inside VICTIM_NS?
-
-[ ... ]
-
-> +test_bcast_request_answered()
-> +{
-> +	local desc="broadcast request for local address is answered"
-> +
-> +	set_knob 1
-> +	seed_gw
-> +	if ip netns exec "${ATTACKER_NS}" \
-> +		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
-> +		echo "TEST: ${desc} [ OK ]"
-> +	else
-> +		echo "TEST: ${desc} [FAIL]"
-> +		ret=1
-> +	fi
-> +	check_lladdr "broadcast request does not update entry" "${GW_MAC}"
-> +}
-
-[Severity: Low]
-This isn't a bug in the test itself. However, the case it exercises does
-not match how SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST is documented.
-
-The kernel-doc in include/net/dropreason-core.h says:
-
-    destination address of L2 is multicast, but L3 is unicast, or an ARP
-    packet in such a frame tried to change a neighbour entry (see
-    arp_no_learn_l2_multicast).
-
-The "arp: Add arp_no_learn_l2_multicast sysctl" commit message says:
-
-    Packets that would have changed the link-layer address of an existing
-    entry are dropped with SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST.
-
-This request has sip=192.0.2.1 and sha=ATTACKER_MAC, sent against a
-seeded GW_MAC entry. Without the knob it would have changed the entry.
-
-In arp_process(), the request-for-local path skips neigh_event_ns(). It
-then consumes the packet without comparing sha to the existing entry:
-
-net/ipv4/arp.c:arp_process() {
-    ...
-			if (!dont_send) {
-				n = NULL;
-				/* Still answer, but do not learn the sender */
-				if (!l2_bmc_no_learn) {
-					n = neigh_event_ns(tbl, sha, &sip, dev);
-					if (!n)
-						goto out_consume_skb;
-				}
-				arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
-    ...
-			}
-			goto out_consume_skb;
-    ...
-}
-
-The proxied-request branch also ends in out_consume_skb, or in
-pneigh_enqueue() and out_free_dst. Only the trailing
-"if (l2_bmc_no_learn)" block, which handles replies and non-local
-requests, compares the address and reaches out_drop_l2_bmc.
-
-As a result, drop monitors would not see poisoning attempts made through
-broadcast requests for local or proxied addresses.
-
-Could the kernel-doc and that commit message say that only unanswered ARP
-packets are reported with this drop reason?
+ drivers/net/ethernet/freescale/fec.h      |   4 +-
+ drivers/net/ethernet/freescale/fec_main.c |  29 ++--
+ drivers/net/ethernet/freescale/fec_ptp.c  | 170 +++++++++++++++-------
+ 3 files changed, 135 insertions(+), 68 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211021618.3608436-1-starchang%40google.com
+2.34.1
+
