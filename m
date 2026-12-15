@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355619;
-	b=JW/RwBWY9uynUWgUIj7hMcWOlq1eubdYXDtrfipR+Q9doemxxLPoo9tY4i+M6Gf9SUEu
-	 HVrj8cFfyMIfTO+O2FwprZ8h+bZXfZl8rpivrsl7gVBNsnewB6b6P7S4S5y35/nQHEOJC
-	 gHL89NmkqiKzgbjEFew11AjQY4prF3zLxl2QYUIzQIMISxVjn4RWJf+di5lbNQiGnwp72
-	 /nzCk3b8uKesbZoJk5jHAfOj7akYh0slCAkcHvNtFpi4QKJ/fhAmBQ2NqwuxzmIyw2bPF
-	 ctOEsatE6yAJV7MEDDeibzqGj2AhJkT4Wue1RIbGLK/4CUY6S9RaOpQTVLu8CKQ0rOQ==
+	t=1797355774;
+	b=gKAwES8GuOG/tCKwXhurMUHHXv1oXxbhoGzpmFvWMhVoPBbzGkRnrHgwBuJCzs7O7lLp
+	 YPrLWRueB98jl7Sw5OrBP/WA+Oy7JgyXatT4nqBEhb8Pl9V/4kC6KNL4l/61oiEyT4MC5
+	 u9LoztTOCI+wl6ui0GINnElIVBB+BrxHQJ9OagwB2FpAnPJ981qKe5gNzQLCrPopkk4S2
+	 JLceAf+Gutj+Y/iYJrjrib+h9mgG2fX8JCXllb1I5cZVtggiJnJRCoenAPZMznF95yBNw
+	 M2zcitIGc/+umipx38M0HXM42HVZ+IOvK4WjU1evR26ffViXoJZM9vvxLAYAwT/dq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355619;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
-	b=H+Fsm39RC+FljGnGU/gYDzcgXHEBnIDJjm1NOcBcrEHJ8AXE5m1/xHHTIQzJ+OWs+Tiy
-	 a2t9CKKr52eRvBwXZzUgu1vvobeixY4DArTGUrMKmqt1JI+jZcYoIj519xnVQVTyDQmD4
-	 c1S7UszBQ5reYGoBP2+gZNY7chKXkAsK+LN0DeMBOx3l+nXdck/kREoyK8NtLSAdWnyzh
-	 M30yHJ/GHtdlaaeVnto18QW/DvdTD0XfcQGJC2jwiQCJmYyxyD6alCqpYbhQb32Nt4iwa
-	 XJ4VkPY2OSJbxDZwmxwuI8u/b4I0MUfHdeTWqjjFa/h1iEpK3MdTahlLipaJ8vIVPiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355774;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
+	b=T/PdPh2SyLNC3Lo1qnlAX+tRJ+B2fcCY78+7YksTZf4+8pZlNSsDX8n1o+Km8RAtfbtk
+	 7xE//EwfjXX4K0yXRjnVmTWnDyKD43bNpEPpBK2JfdLyyMD91CcvF3fgu0gK2o6yHXChR
+	 XxADSnJHZb21VvGZp3vnXMRAYeE+e5SspekaGhGEWvpqnBdU6wtAcvX0kLwpZwDt8eiTn
+	 d3w0TCL8Sdnhi1TGOf9Jealp1yEKefuyKCTRBaALBCaSn1LBoEBodR2quGFGzjs1tqTv+
+	 3gMZJPp1EYjgYTY5IX3eJ/3M4T09zZMGTCnYKRhVQ13qF1IKil92N2R4J6Jkf50iBAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA12606A322
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A92A606A31D;
+	Tue, 15 Dec 2026 17:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf3m3QBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279561F0156B
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9HerZWS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE001F00936;
+	Tue, 15 Dec 2026 17:29:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355619;
-	bh=iUcJ3gGqHSpkgJURXD4jaE6c3rX3d/ET0zuVw7VsjjY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Mf3m3QBpw33T3QRVbml0aHrA7pq99e0QtvcJMzAk+XCNtAKXMJaQplDTNXLpAFzWS
-	 4Qm3VPb9SVyrssMa1FNtH0EefvmXn/9TTOHghAS2SRfL71iLgkLhgJiDntj6j7EfjN
-	 4LI0IOt/tw9jR6OoMzkwNKp4treQsw21mWGxuHC73z4HVi+NI4m3o7qxdH//M/48b5
-	 Xg9qe2v4TbrSIvEv9FNK5PPUK/z1orIMSnCQDrDXvCXMuYO++ua2Aad8LWLVhaWX/0
-	 JlrbE3ZFCdnIyh4n1I1jC/KtF3lIQbbd/RhdULkFWNs/0Lq2JLq8E6hYLMbmQotcK0
-	 S3eX70sGF2LQg==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3974c774fso830979e87.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:26:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEDuFPXbZGJlmCliWz27ixnKNOJKIz3KIVRRXrxWJ9yN5pIif6bZ/pMTXFBSacL01U3dk3W9rY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2XmctlqoycKTAWwfrAavw16IhbGRVt5xNHYlUET4lod5PQiPD
-	dQAsWBATD1yPJbXkwJGNIdkjP1el7dVFjuYzaYaPRNKihdWSnmSCfmvNEqFsygSApPxjdSQLEIn
-	4JKxHXPqTeWdDTKT/UZTu7YWkjp5VjlKJogI4/LnT
-X-Received: by 2002:a05:6512:61a1:b0:5c3:a7c8:7bd2 with SMTP id
- 2adb3069b0e04-5c5189d8e8amr2809715e87.55.1797355617507; Tue, 15 Dec 2026
- 09:26:57 -0800 (PST)
+	s=k20260515; t=1797355773;
+	bh=TzPiE986C7/vOMlS74QNByYM3mfx23Ou83QzZy1elos=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=j9HerZWSas9Ueekjl8B+1VpY/RqOU8ixGFEKos7OrPbAwjhNRMGyv4jmsSzbCsyS1
+	 F3GTL7/gcJoDfE4TqMaSrYHzm3l4I0R0zSrxbwW2C8mHUJMsx9jsiErYrN0IFealbk
+	 q+r4Jh3Z3o55KtU0D8RTN0BMxrcCd6lsx4OV9SyIJrU1a3JorxkuaIAP/WeXgs+qqF
+	 77Ohuo246bdsvYJM3yXNNX+QjZrNLAU8wy0O899EK9bBEWtNQmIHrutV2uNmCUwNxH
+	 E+ERBL+U1TULLVKOSJZGGb+SjOjv9vV3u1YOC8pDh+5RneoXGfSgN11kDhfNmM0oZ3
+	 TtG3UPrPn4AYg==
+Subject: Re: [PATCH net v4] sctp: Fix uninitialized new_value in custom sysctl
+ handlers
+From: netdev-bot+sashiko@kernel.org
+To: irogers@google.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, daniel@iogearbox.net, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
+Date: Tue, 15 Dec 2026 17:29:32 +0000
+Message-ID: <179735577218.3136.8749780307737485830@kernel.org>
+In-Reply-To: <20261211171106.2775243-1-irogers@google.com>
+References: <20261211171106.2775243-1-irogers@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,98 +65,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 15 Dec 2026 09:26:46 -0800
-X-Gmail-Original-Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
-X-Gm-Features: Aa3M54o-4-SI8klXLpTIqKiHU_N40YwJ1OOJLfq9QtACG-64LktPKLW4GUqRflE
-Message-ID: <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
-:
->
-> Hello,
->
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is=
- a
-> handle, use it, but don't change what it is".
->
-> I want this for cells [1], which get their files from whoever creates the=
-m,
-> but I think it's useful for everybody who passes fds to something that th=
-ey
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file=
-,
-> and nobody can remove it:
->
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its inode, like with fchmod()
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
->     F_OFD_SEAL_SEAL      adding more seals
->
-> There's also F_OFD_SEAL_ALL, which is all of them, and any that we add
-> later.
->
-> Landlock and seccomp are for tasks, so you'd have to set them up in every
-> task that gets the file, and they can't tell it from the other files that
-> the task has.
->
-> FreeBSD has Capsicum and FD_RESOLVE_BENEATH for this, which are on the fd=
-.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-I've actually thought about this quite a lot, and I like the concept.
-Sadly I think the formulation you gave has a big hole in it that will
-either make it have quite limited utility with normal software or will
-make it unsound: non-OFD paths.  The big obvious ones are cwd and
-root.  If you have an F_OFD_SEAL_WRITE OFD to a directory (did you
-really mean to omit that from the list?) and you fchdir to it, then
-you have just exposed the struct path without the associated struct
-file.  Less insurmountably, there are whole lot of code paths that use
-struct path and forget the association with the struct file
-internally.  And there is even code that never has a struct file to
-begin with, including basically every *at API that doesn't actually
-open the result.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-So the way I've imagined doing this is to have a concept of the
-capability set associated with a path, to carry it in struct file, but
-also to have the same capability set as a sibling to struct path in
-all the relevant places.  The latter would specifically mean that
-fs_struct gains two of them, one for cwd and one for root.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I have a big brain dump here:
-https://lore.kernel.org/all/CALCETrXLBw0DxtYa_ipaSQRbkptphEonsq3CojFv7NJk9p=
-FOzA@mail.gmail.com/
+- [Medium] In net/sctp/sysctl.c, proc_sctp_do_auth() still parses
+  net.sctp.auth_enable with plain proc_dointvec() and no bounds, so it…
 
-If all this works, one should be able to open a read-only, beneath
-only fd to a directory, fchdir to it, and then be able to read but not
-write through relative paths.  And there would be no need to create a
-namespace.
+--
 
---Andy
+sctp: Fix uninitialized new_value in custom sysctl handlers
+
+This patch fixes five SCTP sysctl handlers that pointed tbl.data at an
+uninitialized stack variable before calling proc_dointvec() on writes.
+rto_min and rto_max now use proc_dointvec_minmax(). The auth_enable,
+udp_port and probe_interval handlers now set new_value from the current
+setting and return early on reads, and the auth_enable and udp_port
+writes are serialized with sctp_sysctl_mutex.
+
+> diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
+> index 2b94c211427de..1d89cb786be90 100644
+> --- a/net/sctp/sysctl.c
+> +++ b/net/sctp/sysctl.c
+
+[ ... ]
+
+> @@ -492,30 +434,30 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
+>  	struct ctl_table tbl;
+>  	int new_value, ret;
+>  
+> +	if (!write)
+> +		return proc_dointvec(ctl, write, buffer, lenp, ppos);
+> +
+>  	memset(&tbl, 0, sizeof(struct ctl_table));
+>  	tbl.maxlen = sizeof(unsigned int);
+> +	tbl.data = &new_value;
+>  
+> -	if (write)
+> -		tbl.data = &new_value;
+> -	else
+> -		tbl.data = &net->sctp.auth_enable;
+> -
+> +	mutex_lock(&sctp_sysctl_mutex);
+> +	new_value = net->sctp.auth_enable;
+>  	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
+> -	if (write && ret == 0) {
+> +	if (ret == 0 && new_value != net->sctp.auth_enable) {
+>  		struct sock *sk = net->sctp.ctl_sock;
+>  
+> -		net->sctp.auth_enable = new_value;
+> +		WRITE_ONCE(net->sctp.auth_enable, new_value);
+>  		/* Update the value in the control socket */
+>  		lock_sock(sk);
+>  		sctp_sk(sk)->ep->auth_enable = new_value;
+>  		release_sock(sk);
+>  	}
+
+[Severity: Medium]
+Since proc_sctp_do_auth() is being rewritten anyway, should the parsed
+value be limited to 0 or 1 here?
+
+proc_dointvec() accepts any int. The auth_enable entry in sctp_net_table
+has no extra1/extra2, so values such as 2, -1 or INT_MAX are stored
+unchanged in net->sctp.auth_enable. Documentation/networking/ip-sysctl.rst
+describes auth_enable as a BOOLEAN that only takes 0 or 1.
+
+The endpoint field is a 1-bit bitfield:
+
+include/net/sctp/structs.h:struct sctp_endpoint {
+    ...
+	__u8  ecn_enable:1,
+	      auth_enable:1,
+    ...
+}
+
+So after "echo 2 > /proc/sys/net/sctp/auth_enable", the sysctl reads back
+as 2, but the control socket gets ep->auth_enable = 0.
+
+sctp_endpoint_init() copies the value into every new endpoint the same
+way, so sctp_auth_init() is skipped:
+
+net/sctp/endpointola.c:sctp_endpoint_init() {
+    ...
+	ep->auth_enable = net->sctp.auth_enable;
+	if (ep->auth_enable) {
+		if (sctp_auth_init(ep, gfp))
+    ...
+}
+
+sctp_auth_chunk_verify() still checks the untruncated value:
+
+	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
+
+As a result, the netns-level and endpoint-level views of AUTH disagree.
+For comparison, sctp_setsockopt_auth_supported() normalises its input
+with !!params->assoc_value.
+
+The unbounded parse predates this patch. However, the commit message
+says the sysctls:
+
+    reject out-of-range and negative inputs
+
+Is that accurate for auth_enable? A write of -1 appears to succeed and
+read back as -1.
+
+Would parsing with proc_dointvec_minmax() and SYSCTL_ZERO/SYSCTL_ONE
+bounds on the temporary tbl, or storing !!new_value, fix this?
+
+>  	mutex_unlock(&sctp_sysctl_mutex);
+>  
+>  	return ret;
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211171106.2775243-1-irogers%40google.com
