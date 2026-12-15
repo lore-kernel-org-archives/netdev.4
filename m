@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295216;
-	b=bJsutsGQ6xGEKgSH+Go3/gvMO9o2haRPr3cBWvaia0zHndhmuoWgvLVjWdr7WUu39QOZ
-	 KcfeH42FNfOvWqYjzzULTYvt4oG3b1nXs6sK4OP8Wi7cAFpbHLMhA6qWs+vvKF9CfbV/u
-	 34RD4Dsug2gW4Tp4EQgm02xqXKqTl8omE41VF2l7hgZXvPnhhtZLxYWezVujtADVfpBcu
-	 Q96+NZ4/22pUH+zGXHDqCDxswPEyWZa+C+tqx1IGUmYxgto19eNX3s+TIgtxlS9vJNcLS
-	 NpBuTa+eYbwwKdBBgZEkFoScOp+csVNNu38JxH/sqPxC9Qz0Hfc9PBd8vdB5E6s8CiA==
+	t=1797295218;
+	b=uTipk5caK6kjDM54QJPn1Ei9dqqOQ5L4DOzENzFNxA7jH/POQXe/hrVHm/3xOqTmj1G5
+	 UzNlf6qyAIsPCnmM5d9thInZqB2W5lWQ42AsVMA2EklYKwQiHqloUSoBWJgKHlRA5QGFf
+	 Qf7mHqD1ZgC4FR3ynsTmLABQQJMcRNXqTInGCm0pD7186ECaWRDySstJFbjaRnCHBcEDn
+	 JWLuEwj+6MqkoHyXhGwfj64NLAVUg44IZrmNgvaoAc0owSjVtGZE+pEfTNS7A6XOmT9lj
+	 Y0YJSXMmdXpBVvsjQ/Im1YFyz4uCAGg9/O6fNteLS12qm3IyyknfmriIIu90BRFaRPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295218;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=KebKLjx8kKbKcahnZNZmUwLfLm+jIDKj+LBOmylEnW0=;
-	b=ItithK5X/lIHmaMK2az/N6gJB+aNhrN29Afc3kwD4IigoB+rr6KCPK7YrXKf1f20Cwzb
-	 qc7oMaIDSz2vEPCYgbA/YnoD9fdTFxjMlx1kU4oV/+KknNrJH1tou6GzZH4hOr8BfKtbL
-	 vyBhOMEn/poZDVLrgmxR41Mr4s0o/S9+6Wbq7u3DE1KP7MSahY6ZmBPsc1l/YHk3MHYdE
-	 EakabGXseZ7xBL9A3ioCWdcwp/bcHTWhzbPDJGq6tgWZx1tBoOLSiJtkKXjX4unVvLtEZ
-	 DRSzrETLfSKG7RDv6MJqcHt26iBjbpYN5Y6R/LtpKwWyBYqYO1Lnm/IWe/HpauOWiGA==
+	bh=UBUeo+lFDcoWfrZdmHFI8t09p4D4lnRIy9vz0SpXl2I=;
+	b=e7206LMDWv/YrlzsPvRzVGPPToJiIE8aaK9L/ufmx3TcolhtV5xe10K2JU+/Rih2vp6N
+	 7IydARfDVwxe+xehMjJRtUklvfCD4sxf9ZDvalyAhkFZ8TUN3zMZZ8H8pW92Pk7EbO+vg
+	 u1amqWzZkCUPkwYzPdbstD+nY9okaGTySGlVkYEstyHnpznP7gqAf1IJW32Qiemo9VLHe
+	 H55PTPoWY421j8SnOcH32cbe37/umtVaGJtPmLHMcxWGNAK7QetHyLwdAa+qQHyc4RCFc
+	 TWlhS7UTU9kL8YJllGGf8ip+3RSoAKQXZzg34QyALuTVw4KuFXS7HbEERfWyFznxXxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0bbe1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzNea3XH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FA4606A31D;
-	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04F4606A33E;
+	Tue, 15 Dec 2026 00:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0bbe1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261971F00936;
-	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzNea3XH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22291F01565;
+	Tue, 15 Dec 2026 00:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295216;
-	bh=KebKLjx8kKbKcahnZNZmUwLfLm+jIDKj+LBOmylEnW0=;
+	s=k20260515; t=1797295217;
+	bh=UBUeo+lFDcoWfrZdmHFI8t09p4D4lnRIy9vz0SpXl2I=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hu0bbe1Cd+6pGYhHNC3E5m80ereNnKtvh1IQ7BETAmT2nB2b/F7QpYULpyaas2AkV
-	 5pdL63xG0fMBka40S20sUIdG/VL2kaW1gtOGCA6RA/ZcMITWCjzTiscM4q9dc8jw5R
-	 fXyJWZE7B12GuxjSNlsxBKyQOb1MMIJduyBEXg5rkd+1E04faKl3UUq7ve0wVy4rNI
-	 MaIlKpt8jV2UhKAsvmPr7lt0acgic8O2ihZo0fdApBbnW+OlmWhP4oazlyrZGAcjmO
-	 UZptYeJZ21JfqXvkqTmbTljxqAaAnE3TxdJdzb0Qp/QgKz3P+zg4VnwDHyd1RfXtna
-	 CAufAgi4WVu4Q==
+	b=KzNea3XHykCcNVEBKrEJcEF7gQk3Px0pxvIMJXPpFHWoL+CFBPDY5DIsJWAqZrgWP
+	 dPs+4p8fCSd4aQNw7Ml/7huylkTfaaG9G7H2v8tcbufoPELYOSpJJvEZWTiojE9gdX
+	 Wf7LovhjG0GELJNg4RDk4Qfbnzqo2sLNGX9M06HGHh7z87rNXEiE2irCUz5Yu3/eXw
+	 IU9nFtB7x0tW9rR1v7WyzzQAfCRrdi579q81TvvarmVUlbDR15rmJXZSkVtVyp/uhn
+	 ss9ZP+PviSyZpH93WnEUgtOOTHNRAsZ5aQ9leESpN7FS+5bw/vOAiv5Zv5VXD0L1qd
+	 HBwzfqnY4N+Vw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9C23805DAD;
-	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B873805DAD;
+	Tue, 15 Dec 2026 00:40:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,44 +54,47 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dsa: mt7530: skip multicast entries in
- mt7530_port_fdb_dump()
+Subject: Re: [PATCH net V2 0/2] net/mlx5e: Fixes for the UMR posting of
+ striding
+ RQs
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179729521465.3760603.10530168856115277146.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 00:40:14 +0000
-References: <179665763555.1182088.8020433850367911296@gmail.com>
-In-Reply-To: <179665763555.1182088.8020433850367911296@gmail.com>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
+ <179729521614.3760603.12908945998583765116.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 00:40:16 +0000
+References: <20261209191908.2204440-1-tariqt@nvidia.com>
+In-Reply-To: <20261209191908.2204440-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, alice.kernel@fastmail.im, cratiu@nvidia.com,
+ dtatulea@nvidia.com, gal@nvidia.com, dengjiabin2023@gmail.com,
+ leon@kernel.org, linux-rdma@vger.kernel.org, mbloch@nvidia.com,
+ saeedm@mellanox.com, saeedm@nvidia.com, tariqt@mellanox.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 07 Dec 2026 15:33:55 +0000 you wrote:
-> mt7530_port_fdb_dump() walks the whole ARL table and reports every
-> entry whose port map contains the port. Since MDB support was added,
-> mt7530_port_mdb_add() installs multicast groups as static entries in
-> the same ARL table, so these groups are also reported through the
-> unicast FDB dump.
+On Wed, 9 Dec 2026 21:19:06 +0200 you wrote:
+> Hi,
 > 
-> This happens whenever a multicast group is offloaded to a port, e.g.
-> with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
-> snooping: the group address then shows up in "bridge fdb show" as a
-> static FDB entry of that port.
+> This series has two fixes for the refill of a striding RQ, which posts
+> a UMR WQE on the ICOSQ for every RX WQE.
+> 
+> Patch 1 fixes the size of the ICOSQ. UMR posting does not check for
+> room, so the ICOSQ must fit the UMR WQEs of the whole RQ and of the XSK
+> RQ, with the NOPs that pad them at page boundaries. The estimate of
+> that padding mixes WQEBBs and bytes, and comes out as no padding at
+> all.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: dsa: mt7530: skip multicast entries in mt7530_port_fdb_dump()
-    https://git.kernel.org/netdev/net-next/c/2df679bae0f9
+  - [net,V2,1/2] net/mlx5e: Fix the UMR padding estimate in the ICOSQ size
+    https://git.kernel.org/netdev/net-next/c/41cb8d47216c
+  - [net,V2,2/2] net/mlx5e: Fix the missing WQE count of large striding RQs
+    https://git.kernel.org/netdev/net-next/c/e640e590f05c
 
 You are awesome, thank you!
 -- 
