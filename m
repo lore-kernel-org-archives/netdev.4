@@ -1,111 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350210;
-	b=Q7UWGPQao6I0lvxEyvCf3NIyZVSnDV3OaU5RNEC8c/kzw7JqUoBfBL82wyP77k/dwfcd
-	 aNjC5qdEm5HsRIdkiB1wvEF6UI01fkwzUv6QY0JTJ+VoAFmtuwlJGMHNobopg6uzn2cFj
-	 6CyxenjsycTSa6fM+1uQg1g9ML5WuERjNcMA7JHvtihYDTNdY7RoGnZ1IMK/rV5PJ0eB1
-	 ir7ZP0YH6e3fxQQuLhRnss3dyuGKyQVBo3LgN7NSNsb3tGgiFuTBgSY/Dk9jZKIKfl3Ty
-	 QoOHfaTffrzHbEAB64a6UlxghCElsYZRrO9oRrBUgDeBYZdfgQFaDaykS553u1aEpsA==
+	t=1797350377;
+	b=BZLI1sSwhryO8JhgJhPc3EemOe7ginZzTe9Ay6efzqlPUPo21BZB0xPhlmU1okW2r38N
+	 Z8JAqCP8lSr1CibdueAQLhpCsTu9efuJlPbxDs9JqgiDC1wJNHImHQwMczo5c13GraISx
+	 uLIDTTdE+nAn8utMNRrrPxVXVwVOmHYOHbn27o+3QRNkETgPFFMc4aTpmuMRQDmsc3tEL
+	 BaRNNXT4sTq9+9wczUkTUQ4rHR2zZLlSGoBNtnPOF1EKi/M3OGH0t9+B2XJZQH/bMv/tI
+	 vPSUiE8ss+GLhFEy4q0fWHzM5g6DStypqUlW7d1PXIxVSCl+TMT/I6r28KiLjm0+zeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350210;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=3zi6CbQnnATN9rGC87D9KnIg0kA2TXtOMZ1IErdvoS4=;
-	b=vDYlfcalVyaXUllteSuq5d7zIID21wjjXSv6Ws3Yx2i6guiJP6LO1p5dNC0XC3qcFEsW
-	 Pj0+VSQ/IL2jumANsaVvIeGbnzoxg/YEVJ29u5+79aMCBR0ghAeuWfVGIIQJFwVCqrEBx
-	 vWlV6afNTg+4e4bCLc4z7N5psR/FQB0fuKgUzLnHT6WebS/wj2sCaHGcipteUSoMsnXPS
-	 OZHOGyvwrbsqV1f1YdoLtIka/1lrolBIK8yuFTmEyN2IZHYrJAHzhf17JARNVGEKO5ca2
-	 mwskT7hyfXIEB8rjG2yokZLply5BCpYsz8JudSbbh+EeGSMi2iCM4t3GXOWjhaAhwvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350377;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=0xXJzqpZS2sRzmMiKD9r/PJtaO++MsDMqPEoJZx3KIg=;
+	b=V4mXYraf8cTMgaPqdbLBhQR2zkZjeuXAW+1y9TkwhjKUWG34ueTEdMYFVdpADl3v42r8
+	 82Ak4n1MhBFQJIulddYuBqVeFhIxybLxCyDr08iQMEb3WWlSiBJhMcNaEEZxhqIy1fyvj
+	 bGt8qo+ChsRD+BIQPWbn3dUZwAWZRu7ia/JauxG35cu70cjxiXLVV2Ry7uoIH36Xf35rr
+	 Gewj3psE6DQGM9QdKWhixcTgUTQ4IH2WB2x7vNETHtujAYmCEdwKzDPLjaFq6myoC8Lk+
+	 z8+ZLlYiUzIdC//gsPUcDJgvt6a1z36cZfm7a8gVXtf78Twb3CrdwWxQ31WC+G5N9Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=FHZZbEnZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Br5OHpGZ;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=tx7D2Exv;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C241E606A338
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 15:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C241E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C15606A31D;
+	Tue, 15 Dec 2026 15:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=FHZZbEnZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Br5OHpGZ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id E4D381380231
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:56:41 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 10:56:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797350201;
-	 x=1797353801; bh=3zi6CbQnnATN9rGC87D9KnIg0kA2TXtOMZ1IErdvoS4=; b=
-	FHZZbEnZnN3pVFcc5wlTOMTy6xfk3vzkDGmsmvN6x5cmYL4NyyGKge1uUSWh2S/y
-	cPFHovNBXSALezuQsQAtH09jrfiLT5lc+J4EO/unfK/l9ToBlHDIBRgYFmtKXwbx
-	2b2Jqr7oAaJ8sVb9kWT5FNEYJKBeHttwwkexTjqSVNwaWvWOljHhfEpof3k+j7rz
-	lRFlMCJn+Rr3vVF+Pm/jb6rH8c99jpPjt1HS/InPLAhFq/LVBuhK+yl7ze9BKZ8T
-	UzaFEB70PRSrI7qM5bYW4oz2JHJ1DYCAtW8JsgxqyOCmALCJlWuXdlFPpKgnMPQ1
-	GYnOheq9JRfhaUxBEZDzoA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797350201; x=
-	1797353801; bh=3zi6CbQnnATN9rGC87D9KnIg0kA2TXtOMZ1IErdvoS4=; b=B
-	r5OHpGZSgf+TzZT1L9ZZnfmWE8/OP2Y2FcfY4oPgXIYkDF+MxcIyjlS9oLycRQ4E
-	i8mi2QiA2M1yFioSAd6inwYm0bL39rOuKCWMDo8k6G1/DgOZHTExNiSqNQKUIASy
-	FJAKKPFiTMhPY2rZLLDsUaBcM2qSgjjyL687l2FFZf9IlgqSLLhgYD2nZxXhJ6Wd
-	yjJ/aANvFjsssQ7p/y6jQroftlLahnBlCtWobi8ihUk1RAU9zl9XstuZPclDohnK
-	E6sinAtaujgb2Qw5XJttlbR489aSbWsWIJm79HC5EfWTU+SbQZWQCuehfQg3Qi+V
-	M60hKk49FyaI6pf6yZmUg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797350201; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:JmOBe+RFyDbg23A5875hh7V50sj4pWIWRBZmaz/X3q6w8sG
-	ydJZXJKWLqvYXYWzl4wL6cQCcJ+cugOmN6zNGgT02wl2YCcIc2VC3+5Br3kSWJLc
-	YKVQMRZGs6lS4kz6NvUqliqcIOs2g/OnSHvMjH6RkNYzM6gQXaagFAu91x5tGMRV
-	bXlkvSnWET49sa4G2hMakOLbrIGbO0Mx//li+R4DANTUnsonEYqmiJrux3TPbfQB
-	ZDbyr2z3k171liKPDpxkMWjD03KChHgEkAHPKtcFBfvm7o0bYaQ/J7J0ZjYlZMHe
-	JZ7CaLUyFNKpKLKDL6jOwY7SnDComP/MwCiOyQw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SOQyWOxZRGqyIJUwD9ewsjHbDv8DOdstSlomOSrA9Og=:pJWN6zk9RphwT+KfCPhoa7uJzcOfEfxoc5Vk2ivyPt0=;
-X-ME-Sender: <xms:N2Mha961hiWyyDupFg922qULUe7n490X30xEwKC8d2l8nvaJMglHbw>
-    <xme:N2Mha1u39wlS5xPWbFMvJDsrVfjWyjXTiuFo9wn4GA9hE2YWo0L5xIUdeYvcS4X7R
-    Ai1ccoWF8ixSGXcoF4RHfJFnBgDfhNUxkUbTJZEjl2UuvWTcZjQ9UM>
-X-ME-Proxy-Cause: dmFkZTFL8fUGbtp7iE6k2v0sOzCRe4cXmrK0oCRvagtncv+bGx4Kjuzb5pQqARm39dvVak
-    ArJRBaY2QWIj0VT6ZTIfrpPBIcmbGnzqveGFeNxaC6vfmBEJjkAOgTpBk4z58Y5CQrohvp
-    qm/2R3pBI3wiF1bczQyvQ0MXWB/MIjhq5AMHXjjeAxMmU39V1MOw2wJUaGlB5TDW7gVt7+
-    RZ5pLzgGXNz9AWEM+HVDJh78M59MSMb4R333MLtmWcdZNleMHhwXwlih3fQq9/0Vc6b+UL
-    t50YmNmJ+1W7NzbB+2dmfepEYbDFsowk2KCFCNa+Nmovffp8f2YAaHFiBI9XAYN15vD3tT
-    ngairn7cUZEvWrwfVlzsgRBfcoscZ7TwwLXOt2X9oeyEwbgLiIfR103NRkE21Vcov0GF+B
-    5tGX8EwP4hRCehtsXjxU7qR8ZuUQe82FjWG1+By6qJJl4PK9O2jRGznOP0jIwKfrzWFicq
-    5eX0XUJ2y6SzS1hHxI4ckkZberFTcjs6uhZfnrbUIBJiSvNUE30/7kUnm5aeDqNVq5S7n2
-    jBkRwh7oXCQYbCCS+KEVDmlhlo5VaHCTq8jQnTIjPeYuWzrwn81eNy2z/l40ceXPuUtKcV
-    KW3EJT1BdSZPSsky9OmLj4t1l5BBOLDpR03zowNRhOOu4AwgxtYo5klkI37Q
-X-ME-Proxy: <xmx:N2Mha5dgEiPrwzUGI3QDMjdUl2RQSh61kqHog2sQsSn_wsHOkz4j5w>
-    <xmx:N2Mha8j_QTnwdtM0XlBVogoktaPO1v-TmUpOhQJpxfBN6DupNvaCSA>
-    <xmx:N2Mha-mPFUbxcSIWnUkHTJGpV7BlPoToPJUWD6timmpkgQHx6cnb1Q>
-    <xmx:N2Mha_h-0sydN_6bjB8NlcOrHaLWXV1bVV7yHzbtLe9XShyVUbKqNg>
-    <xmx:OWMha-4ZKMmgTo-YwK5cCwO9DVpWpvVYtVzpwl0fvcKmrdFtUl5pYbCS>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 71361B6006E; Tue, 15 Dec 2026 10:56:39 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=tx7D2Exv
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUwB-003JG2-9G; Tue, 15 Dec 2026 16:59:35 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From; bh=0xXJzqpZS2sRzmMiKD9r/PJtaO++MsDMqPEoJZx3KIg=
+	; b=tx7D2Exvrfhn5YgHhQXey6LPe+OlhL8RngpWqfOereDbwwxoOZdKymhBN2d1nxwimzsodIjQ1
+	JamIPij1UKuZHWxDhT+8q2ZZOB/nl4xeCfp1HAgZHYyarW70Vhk2J89H7p7EKruXFdmqbUPahkbaQ
+	fQHrUD6uK/5wya95dkUUTYrunR4sWFc21J3Y1mSD0DMtBhtXhtNpjMRdeolNkP/GJ06RTEkOPtVRO
+	v1VmWO0Wqohdy4YCZBFXgyxIorw+mLo5QM12E+0CTMrtu9zfGsoeRrIO5bwoYBLJyGPayRLYsSBsC
+	d3Ua17yhLzZp/5dzFuBEwLE6dUvbQQBhfZWQKA==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUvv-0007px-O4; Tue, 15 Dec 2026 16:59:19 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xdUvh-0050Zv-V6;
+	Tue, 15 Dec 2026 16:59:06 +0100
+From: Michal Luczaj <mhal@rbox.co>
+Subject: [PATCH net 0/4] vsock: fix loopback ns local-mode SEQPACKET
+ permission
+Date: Tue, 15 Dec 2026 16:58:47 +0100
+Message-Id: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,90 +68,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AB-iJVyrODcZ
-Date: Tue, 15 Dec 2026 10:56:19 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- "Andy Lutomirski" <luto@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797349608.06d0fd44ccfeebdf@bacik.io>
-In-Reply-To: <ayFabYutgXp3UohF@google.com>
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <ayFabYutgXp3UohF@google.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBBEf6XMs4EmQi/+iviQxK1ulSRmaxFK/
+ 72pfZo5A3MWCGUmwaVakGlm4RgK6FMF/7ThQYrvhWFq02ijtZol+pcKot4xJmdLF/qkPW1Ltu/
+ OXeNqj/JPmQb+/d1XBJpwO0b5upH8tFuxrhvI2+iEggAAAA==
+X-Change-ID: 20261211-vsock-ns-loopback-seqpack-a7ea98386b0c
+To: Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
+X-Mailer: b4 0.15.2
 
-On Tue, Dec 15, 2026 at 04:19:09PM +0100, G=C3=BCnther Noack wrote:
-> I assume that "mode" is considered part of flags here?  (Might be worth
-> mentioning)
+Local-mode same-ns loopback SEQPACKET should be allowed.
 
-You can only change that by opening the file again, and that's what
-F_OFD_SEAL_REOPEN is for.
+Extend vsock/vmtest.sh to check SEQPACKET connectivity as well.
 
-> (a) Aspirationally, I wish it was possible for the child to seal the f=
-ile even
->     further for its own use case, without that affecting the parent's =
-use.
->     (Dropping the things that you can do yourself feels generally like=
- a good
->     thing for sandboxing.)
->
-> (b) How about programs that already do file descriptor sharing across =
-processes
->     today?  Does that mean that they would now have a spooky sealing i=
-nteraction
->     that they would need to fix by adding SEAL_SEAL?
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+---
+Michal Luczaj (4):
+      vsock: allow SEQPACKET for local-mode same-ns loopback
+      selftests/vsock: parametrize __test_loopback_two_netns()
+      selftests/vsock: simplify loopback tests
+      selftests/vsock: extend loopback tests with SEQPACKET
 
-Yeah, good point.  How about only letting the process that opened the fi=
-le
-seal it, instead of everybody with the same uid?  Then a child can't bre=
-ak its
-parent's files anymore, and I can drop F_OFD_SEAL_SEAL.  For (a), it can=
- open
-the file again and seal that, unless it's a socket.
+ net/vmw_vsock/vsock_loopback.c          |  2 +-
+ tools/testing/selftests/vsock/vmtest.sh | 62 +++++++++++++++------------------
+ 2 files changed, 30 insertions(+), 34 deletions(-)
+---
+base-commit: 4b03a84818d3faaee5bea2a76a1a07cac3922bde
+change-id: 20261211-vsock-ns-loopback-seqpack-a7ea98386b0c
 
-I'd put an id for the process into struct cred, so f_cred says who opene=
-d the
-file, and struct file doesn't have to grow again.
+Best regards,
+--  
+Michal Luczaj <mhal@rbox.co>
 
-> The other alternative that would address it is presumbably to attach i=
-t to the
-> FD like FreeBSD did with FD_RESOLVE_BENEATH, so that the flag does not=
- affect
-> other processes?  That feels a bit cleaner and then presumably wouldn'=
-t require
-> SEAL_SEAL?  On the other hand, it requires more care for propagating it
-> correctly (e.g., https://nvd.nist.gov/vuln/detail/cve-2026-101306).
-
-Right, SCM_RIGHTS, io_uring and so on would all have to pass the seals o=
-n,
-and if we miss one, they're gone.
-
-> FYI: Landlock does track a small subset of Landlock access rights atta=
-ched to
-> the opened file (TRUNCATE and IOCTL_DEV, and probably the one about me=
-tadata
-> editing in the future) - these are in the LSM blob in struct file.
-
-Ok, I'll fix that in the cover letter.  Thanks for going through all thi=
-s,
-
-Josef
