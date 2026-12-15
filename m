@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321904;
-	b=35HqobfcEclZIkA+Il5O4JLuJeYOtL5nePjQDigL7dCvWrNUaL2MFsKPqGj29clNjBfu
-	 mtDBayiIlFQ5kQnMw1/xyED57w0BffedJ1ujpcPWhHOcMdSiJDERKGet+juB56lBytdqs
-	 ebvhMbHcIMRvyL56FZtU1SIBQnMm/3kqQkRsJM7Srs+/T/mgBuJtl3dACbH42TsWsKNEQ
-	 wRVOGB5fk3llDjJARFr3VYIZ9t1daQLbE09v8dqCDjB36i0ne9YJKISUI10TaT49pH/au
-	 fBjaTQyD7OBgo8uNsgGZ7h9/b6StFoursqssOap1CJ4eC/tB42wnFB7Cyam1Wib3vIA==
+	t=1797321903;
+	b=mCd8xfqW12Krp8V+7oXj8wT95iC4YmWXE+0kmyDE/lAVYRbCFT2SHNhisrR+5iwSRvoO
+	 osKNgHAzUi3OHoO+7CGcPHDSSeqkQhXRkdftHHrh4begUChOVzt3NHM59mdEws8ZmNNR0
+	 /j2nMeumhv2uSetndVVpqUkKg5uOn38hWLaSdWRGuXWnkslmAVz8HjdheXKs3klu5Caru
+	 xQDAMBiL4uytoVlfv0D8eNv+LShQlV7EciQ1395dxVQ1kkHCq9GE+2FYPErT3K1HxpGFV
+	 5/BJz5ePxjqTyeo24SwCLeIhriL/xnaKLARO4IpZsI8f919/gdHZiBL04u6G5RVCh8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321903;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZxvDXc+CbvzpyF9GPKxfcD5FMCpmgyFkRmDNpZg3HO8=;
-	b=Ws2keYNVuNkUFbC9VaYcjKvQTXUJxqnoTLi4yQRefT9jGRq49AEi/2VC9cEO49Znv5Fp
-	 m5202wpU58Eu1aiFKMRjAcTh3EaRPJ+jf0jvxexDT42/H+jwhqC/FIFp5UJjqvBEzInHD
-	 XD1UHAKqWtYNB+FxhJQiP48HM3ig0DTjg3z0XRXxlndojamnecjs3DAK7V3Cx/DuFHz24
-	 yLtMvKftYIdOa4+jgK4h+ejdlJztjGXe1wTmt6GfCE5qX479jbsk5z2G7eIsZ/wkqpNnG
-	 SAPk4iWu2q1cXt6wjHxyNSOhT2XYxd3/pi1S6zUMBOD6OIKmkGN876GO+yXGinDgbyQ==
+	bh=DsJPkbAN83uZTkgDDas85jItmPV5lg1rxdAWMkDHYRM=;
+	b=laplcSjTlRn3Kjs/uipxImA9hnLQxSrqq9wLXeiJBGtU7vCYnBmzrAdvgpbJqRwUi+4H
+	 Tb9kFV4oRxwFilQW0JQ16QCfQF0g1yZ4TYTzh3rnlLLYVEJItPlTrnYsDRhl9SRSGna+W
+	 wk7feAwjkugZdt/8mPdUO/EozhTgeoE5cJs6IOVbvAKuOgZe2L2S3Fg5ihuivGldYILWl
+	 LXD88QwdBrCTG19ihObzckmTDPHMqMoGbJ5iaZhvwZsGIJSG6efoPEw4XuEb4+AxXxYc9
+	 Nj8g8W4DF6g/ZtJmV30GCLxQuyObXIE2+lXIR1n5U17YN3Lcc8rC3CYIq2bqZem+CnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VftakZR0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMQkP26k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D7B606A322;
-	Tue, 15 Dec 2026 08:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0B9606A336;
+	Tue, 15 Dec 2026 08:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VftakZR0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446CC1F00936;
-	Tue, 15 Dec 2026 08:05:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMQkP26k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E1F1F00936;
+	Tue, 15 Dec 2026 08:05:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797321904;
-	bh=ZxvDXc+CbvzpyF9GPKxfcD5FMCpmgyFkRmDNpZg3HO8=;
+	s=k20260515; t=1797321902;
+	bh=DsJPkbAN83uZTkgDDas85jItmPV5lg1rxdAWMkDHYRM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VftakZR0hsDFpwvXyQm0sw1YrYSQXeQVxpA+HVQBREbtEpMENxyujFGvSG4SCnGyL
-	 a4UhC4H4wRyPAC1RBSJ/S9auBAa/hUfWSTRpccC4gEkJc+V5MEj0JYwOuMSLOr0MnS
-	 l+wLJuXcEXw9IPZp7iyLgirq3eO3ZlXVUCnkg/X86gLwY7WQ9AcQHmFw7ZiD1276G/
-	 2g1CDLn9uy6lojxeV/EHSWFhpuwu0XzqRK/D8yEqPRWKT1Jedy44YLhSbyv5O0P2uF
-	 uec5mFzzbvteGjd91rx9H4XPGJ1Rxtws+yCkckF15j8SDIFf5NOPkSfx2zPRMC847p
-	 sSy7Vcew4tunA==
-Subject: Re: [PATCH net-next v3 4/4] ipv6: keep a superseded pcpu dst working
- until its holders notice
+	b=IMQkP26knSLKrrbZxG+of1R+CA9O0tOBBZFJyb3LpZl9e2uqp0pBz4LlpXGcG2c0Y
+	 kzke+reHgVMqMvxpJ3ujjnThQMB0ZxFt6O+pNt53ijrJ91jNRhJtgxFBFgBHtlRgka
+	 wIgdjQroN4leO323jHrzi77atjIYMva0tEgY6n+Kg9/fpI9vva2iNM2jdOsnbQdgbu
+	 87cd9zOaK2kY0JCs28yEinIT0vJnJjPQC1uRRAjTA8htl+mRMRiCIiU3MG6UEWzzV9
+	 vpCcQEFzzRFXbyU/HGwnZIXY9Ru7uHnvWOZ79dGc0ki27+Rgcg9RYIfQn0e+28nppK
+	 50QrumVgKYgPw==
+Subject: Re: [PATCH net-next v3 3/4] net: dst: release a bundle's route child
+ after a grace period
 From: netdev-bot+sashiko@kernel.org
 To: ralf@mandelbit.com
 Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
  antonio@mandelbit.com, dahern@nvidia.com, andrea.mayer@uniroma2.it
-Date: Tue, 15 Dec 2026 08:05:02 +0000
-Message-ID: <179732190281.3136.8361322956284506500@kernel.org>
-In-Reply-To: <76117ed025ec6c2e2d6ec287803709ee7a8e69ee.1796977900.git.ralf@mandelbit.com>
-References: <76117ed025ec6c2e2d6ec287803709ee7a8e69ee.1796977900.git.ralf@mandelbit.com>
-X-sashiko-severity: Medium
+Date: Tue, 15 Dec 2026 08:05:01 +0000
+Message-ID: <179732190138.3136.8969776405552445206@kernel.org>
+In-Reply-To: <05b3dfa92fc5e81e8754161b6de9376e3e42b941.1796977900.git.ralf@mandelbit.com>
+References: <05b3dfa92fc5e81e8754161b6de9376e3e42b941.1796977900.git.ralf@mandelbit.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,138 +65,125 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The fix leaves a sibling path that still blackholes superseded
-  IPv6 per-CPU dsts.
-- [Low] A comment in __fib6_drop_pcpu_from() (net/ipv6/ip6_fib.c:1031) is
-  now stale.
+- [Low] This patch fixes a use-after-free that already exists before the
+  series, but it has no Fixes: tag and no Cc: stable.
+- [Low] dst_destroy() now uses `dst_xfrm(child)` to decide whether the
+  child is one of the bundle's own xfrm_dst entries (released…
 
 --
 
-ipv6: keep a superseded pcpu dst working until its holders notice
+net: dst: release a bundle's route child after a grace period
 
-This changes rt6_get_pcpu_route() so a stale per-CPU dst of a route that
-uses a nexthop object is no longer blackholed with dst_dev_put(). The dst
-that was found stale is taken out of its slot with try_cmpxchg(). Its
-rt->from reference is released, and it goes on the uncached list so that
-rt6_uncached_list_flush_dev() can detach it when the device is
-unregistered.
+This changes dst_destroy() so the non-xfrm child of an xfrm bundle is
+released with dst_release() instead of dst_release_immediate(), which
+defers its free by a grace period. The goal is to avoid freeing a shared
+route that lookups may still be using under RCU without a reference.
 
-Link: https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
-
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index c77c209afef21..03ecb26c1f9d4 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -1495,14 +1495,16 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
->  	pcpu_rt = this_cpu_read(*res->nh->rt6i_pcpu);
+> diff --git a/net/core/dst.c b/net/core/dst.c
+> index 092861133023c..a1b58850d56f0 100644
+> --- a/net/core/dst.c
+> +++ b/net/core/dst.c
+> @@ -121,9 +121,15 @@ static void dst_destroy(struct dst_entry *dst)
+>  	else
+>  		kmem_cache_free(dst->ops->kmem_cachep, dst);
 >  
->  	if (pcpu_rt && pcpu_rt->sernum && !rt6_is_valid(pcpu_rt)) {
-> -		struct rt6_info *prev, **p;
-> +		struct fib6_info *from;
-> +		struct rt6_info **p;
->  
->  		p = this_cpu_ptr(res->nh->rt6i_pcpu);
->  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
-> -		prev = xchg(p, NULL);
-> -		if (prev) {
-> -			dst_dev_put(&prev->dst);
-> -			dst_release(&prev->dst);
-> +		if (try_cmpxchg(p, &pcpu_rt, NULL)) {
-> +			from = unrcu_pointer(xchg(&pcpu_rt->from, NULL));
+> -	dst = child;
+> -	if (dst)
+> -		dst_release_immediate(dst);
 
 [Severity: Low]
 
-This isn't a bug, but are the comments in __fib6_drop_pcpu_from() in
-net/ipv6/ip6_fib.c now out of date?
+This seems to fix a use-after-free that can already happen before this
+series. Should it carry a Fixes: tag and Cc: stable?
 
-net/ipv6/ip6_fib.c:__fib6_drop_pcpu_from() {
-    ...
-		/* Paired with xchg() in rt6_get_pcpu_route() */
-		pcpu_rt = READ_ONCE(*ppcpu_rt);
+The removed lines come from 52df157f17e5 ("xfrm: take refcnt of dst when
+creating struct xfrm_dst bundle"). The commit message presents the change
+partly as groundwork ("lets the next patch keep doing so for a replaced
+per-CPU dst"), but the race does not depend on the rest of the series.
 
-		/* only dropping the 'from' reference if the cached route
-		 * is using 'match'. The cached pcpu_rt->from only changes
-		 * from a fib6_info to NULL (ip6_dst_destroy); it can never
-		 * change from one fib6_info reference to another
-		 */
-    ...
-}
+xfrm_bundle_create() sets the bundle's last child with
+xfrm_dst_set_child(xdst_prev, dst). That child is a shared route: an IPv6
+exception or per-CPU rt6_info, or an IPv4 nhc_pcpu_rth_output/fnhe entry.
+Those tables drop their reference right after unlinking the route:
 
-rt6_get_pcpu_route() now clears the slot with try_cmpxchg() instead of
-xchg(). When it retires a dst, it also clears and releases pcpu_rt->from.
+rt6_remove_exception()
+    hlist_del_rcu(...);
+    dst_release(&rt6_ex->rt6i->dst);
 
-The second comment names only ip6_dst_destroy as the place where ->from
-is cleared. That list was already incomplete, because
-rt6_make_pcpu_route() and __fib6_drop_pcpu_from() clear it too. The rule
-that ->from only goes from a fib6_info to NULL still holds.
+fib6_drop_pcpu_from()
+    xchg(...); dst_dev_put(...); dst_release(...);
 
-Could these comments be updated to name the current writers of the slot
-and of ->from?
+So this order looks possible at the baseline:
 
-> +			fib6_info_release(from);
-> +			rt6_uncached_list_add(pcpu_rt);
-> +			dst_release(&pcpu_rt->dst);
->  		}
+1. The bundle's refcount reaches 0 and its grace period starts.
+2. A reader enters an RCU section and finds the route without taking a
+   reference (ip6_pol_route() with RT6_LOOKUP_F_DST_NOREF, or
+   rt6_find_cached_rt()).
+3. The table unlinks the route and drops its reference. The bundle now
+   holds the last one.
+4. The bundle's grace period ends without waiting for that reader.
+5. dst_destroy() frees the route with dst_release_immediate() while the
+   reader is still using it.
 
-[Severity: Medium]
+Without a Fixes: tag, could stable backporters take this for preparatory
+work and skip it? The later patches in the series do not add a tag for
+it either.
 
-Does the IPv6 nexthop group replace path still blackhole superseded
-per-CPU dsts the old way?
+> +	if (child) {
+> +		/* The last child of a bundle is a route that lookups may still
+> +		 * use without a reference so release it after a grace period.
+> +		 */
+> +		if (dst_xfrm(child))
+> +			dst_release_immediate(child);
+> +		else
+> +			dst_release(child);
 
-An RTM_NEWNEXTHOP request with NLM_F_REPLACE goes through
-replace_nexthop(), which calls nh_rt_cache_flush(). That function bumps
-the IPv6 genid. It then releases the per-CPU dsts of every AF_INET6
-member of the old group, including members that stay in the new group:
+[Severity: Low]
 
-net/ipv4/nexthop.c:nh_rt_cache_flush() {
-    ...
-	nhg = rtnl_dereference(replaced_nh->nh_grp);
-	for (i = 0; i < nhg->num_nh; i++) {
-		...
-		if (nhi->family == AF_INET6)
-			fib6_nh_release_dsts(&nhi->fib6_nh);
-	}
-}
+Is dst_xfrm(child) a reliable way to tell the bundle's own xfrm_dst
+entries apart from the final route?
 
-fib6_nh_release_dsts() still does this:
+The comment and the commit message ("The bundle's own xfrm_dst children
+are still released immediately") assume that any child with a NULL ->xfrm
+is the last-hop route. However, xfrm_bundle_create() links a new xdst as
+the previous one's child before it sets ->xfrm:
 
-net/ipv6/route.c:fib6_nh_release_dsts() {
-    ...
-		pcpu_rt = xchg(ppcpu_rt, NULL);
-		if (pcpu_rt) {
-			dst_dev_put(&pcpu_rt->dst);
-			dst_release(&pcpu_rt->dst);
-		}
-    ...
-}
+		else
+			xfrm_dst_set_child(xdst_prev, &xdst->u.dst);
+	...
+		dst1->xfrm = xfrm[i];
 
-These dsts are removed from their slots before a later lookup can reach
-rt6_get_pcpu_route(), so the new retirement code never runs for them.
+Iteration i > 0 can fail between those two points. One case is the
+inner_mode check for an AF_UNSPEC selector. Another is a failed
+tunnel-mode xfrm_dst_lookup(), for example when there is no route to the
+tunnel endpoint. Either way the code jumps to put_states and reaches:
 
-Some holders may still have one of these dsts: a socket, a tunnel
-dst_cache, an xfrm bundle, or an skb in flight (an NFQUEUE reinjection or
-async crypto). Their packets would then be discarded through
-blackhole_netdev, which is the failure the commit message describes.
+free_dst:
+	if (xdst0)
+		dst_release_immediate(&xdst0->u.dst);
 
-Could fib6_nh_release_dsts() use the same retirement sequence? That means
-clearing and releasing rt->from, calling rt6_uncached_list_add(), then
-calling dst_release(). It would still drop the fib6_info references that
-nh_rt_cache_flush() is concerned about. On unregister,
-rt6_uncached_list_flush_dev() would detach the dst from the device.
+dst_destroy(xdst0) then finds a private, partly built xfrm_dst child
+whose ->xfrm is still NULL. It releases that child through dst_release()
+instead of immediately.
 
->  
->  		pcpu_rt = NULL;
+At runtime this only delays the free by one grace period. Still, the
+comment and changelog promise something the check does not guarantee.
+include/net/dst.h documents dst_xfrm() as "needs transformation if
+dst->xfrm is valid", not as a test for "is this an xfrm_dst".
+
+Could the wording be changed, or a predicate used that identifies
+xfrm_dst entries directly?
+
+> +	}
+>  }
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796977900.git.ralf%40mandelbit.com
