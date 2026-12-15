@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309607;
-	b=2kvFDz0I5Pt73dYdiWzAAGkpkqG8pBDkbWn9vj0m3ih7Hsgt3f4HZVFZ7g9XEPnhjHxi
-	 QsImgAwdEWhDkNILnD4g25FUicuhD/3+uk2Nc+u2csZKfggf5voKjslvDAKBK99jJ52Yc
-	 EIq2okrL0VKoa+mPMlkFhu1m8kF+gRspgIi7kvsud+NHaTXsp5IVtfyziGXlJcFJvGJts
-	 nmuE9+5IsCpM8ZzENMQKII7fwC8VFyolrcki2j9xDmeqs/XhW+olmsMR/NGrQw0pitVj4
-	 y0PpOM5CK8DyjJvWf5PSMQmor6cGU/RTpbc++BPYQy8zxY79z/jxJbbzBp4vL+u4H0g==
+	t=1797309608;
+	b=cVAmCzOCgy05TLzWu8GrDvJMYj4lS0ddL1OGmzs0F2i6cb75Sxs/BlB0JNc0s5b7MWDf
+	 0PifnMyT8K4y/URsKAaivI7b6VcnoJ3sVJ1UshXGPxoIlZksv2HFM34bx30fX2sXZc9hj
+	 PK/oQ5WoBubvzW4pJobkJDDxvCBYoDPR/VxfwJ/3Kcs9rpHwchODiiVra8yDfqYkL7Na8
+	 DXCuriAtw36lKzAAJSdBxlcU+3a94LVnsJDOTX6hCd7KQqJLihn8Xzh0NcQg5yYPYnfRi
+	 rTL5Y75GlfpOC0pOe6wlHrhp3iiX87XS9As1uHBBCdhqzxf51l7WQdd/quIrt0q4xUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309608;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=3PZFZwt+m3mvTnJcfZBe1MhvsQnzZ9g/wYFc7pEyZEw=;
-	b=5t+8V6elP6k/epDCHoQvLqks9OT8K+EHM7Cv6vvJt44qUZio4v5jYRQMHhvpNDPJ1hI0
-	 lJH7zNHR3hW/PwMwo+bpV6E098p5cfkGXfQdKDELvPmtXF3nk8WAfgqCIoDBQvJ3OnIek
-	 RrU7sPllzppQO8Ol9BfiTuCDCq2Lv4leqkHzTk5Wezdu7MK6LhY0SIQEvGgSdT/Fvm+Sq
-	 tHFPvithWUz7fanrHV55g/u1+BS3ZWY7kSh/dhFsfReIUGA49OBDVWSyb3rPPaqMd0uRD
-	 hWKwhYlF+/AGClhSwnjO8mldEV0rWrIHSCXUecNEhGYhDWbQy7IwhNSI1uvvNqXagxQ==
+	bh=0RdavR+7gBuSLRemtJNDCG83FoH3bGRJCDSeUwxaHUY=;
+	b=Jn7LD5ghiHQkUwpiFJm5DrCZSRdHA6i9izFnT4SAtbM33DDSG26dd7RxpXEMwo+p7CMC
+	 g1lQrkEmk/8xyzGnECsTW5srdhqw0/prHjjv0IWinw4myQ3KEDgkGPKPHhz3cLdB1eN/f
+	 wXl/5z0g0/3sNGaesDtuFeTj89scd47zh0TE3TEctpTX6EYFCMKeUaHjCQE49y2mu6iSc
+	 ELs/TinZKSWWT1hjYJgH4e55zHYB7CEBi2XiYPRSi6fUsXRLvJ2Yc3ck+uLMtS1lmbxUh
+	 xcCBvVcZ4bJsQZ5gMOqrQessEYjiwBnWvPvL/xsMBJosGocytccRovKQp1xwS9eQoQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3gXpB1O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xu9S0N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC69606A31D;
-	Tue, 15 Dec 2026 04:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1842606A337
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 04:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3gXpB1O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A26241F01565;
-	Tue, 15 Dec 2026 04:40:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xu9S0N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25C431F01564;
+	Tue, 15 Dec 2026 04:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309606;
-	bh=3PZFZwt+m3mvTnJcfZBe1MhvsQnzZ9g/wYFc7pEyZEw=;
+	s=k20260515; t=1797309608;
+	bh=0RdavR+7gBuSLRemtJNDCG83FoH3bGRJCDSeUwxaHUY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=m3gXpB1OMuXdNAr3BxjM9HP1PGtqoH/fw7hpmHaOtnx+cH3iQ6PgkzStA6DhmDYyZ
-	 LGdKY9prakhE5UzxlH6qmi7iRhfDMEADqDTnnVOOyXezDKHO+X9DZckOgZkisol+gE
-	 uE/qB9suOlOe8F9O03n2uHOFVM6m37rynXRXJs3eY1yPxevf44BHWR96n9C6jSdR6p
-	 1a//a43bV9Z2SBXBHS2EkP/S4wdwLX4O4DxQeNDo7bAbS3bsz0QimhfumG0fv9YzgZ
-	 LTw1EoDUenES3UgrVWrhedIBAF6qDPIu/l/QrBydTwQHyLu7cwpAHrzxhA92h2h81Z
-	 CjQElVkiRE0qA==
+	b=k6xu9S0NbWfeDX5MBV9KwDxS1ccrmViuOTLY6DrTzqS5Wz4dCDJtDV55Wvcw+UHJW
+	 Ox192oxBguP5xza3zgd1oi89R5b6OPOKUJIzKViZmW1bvH4pi6LS3FGz47qmtcoyrM
+	 4PlXUV4Yu1X1VK4BaOCg8A6UH0upH3uHFo51NDempIzZMm9U/+WoLv6mmIzdDWDXvd
+	 HuToa5bp9i8Hi5SaPLcSyL0d9903ZKYXuB6aeUq88KZbMWLcLVtVNtenuPxmiR/I6u
+	 29ZHcP6XSxSY8rnYJVa/69r4rEcgbFVONkCcGk0ps9dsNN7pnVyz2d/ZJ3zChYWwxd
+	 353FEvKDF2x4g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B3F3805CF3;
-	Tue, 15 Dec 2026 04:40:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA593805CF3;
+	Tue, 15 Dec 2026 04:40:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] tcp: fix CA state on open
+Subject: Re: [PATCH net] tcp: roccet: reject bic_scale values that overflow
+ cube_rtt_scale
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730960540.3860734.8416963800692765373.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 04:40:05 +0000
-References: <cover.1796812457.git.p@1g4.org>
-In-Reply-To: <cover.1796812457.git.p@1g4.org>
-To: Paul Moses <p@1g4.org>
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, fw@strlen.de, daniel@iogearbox.net,
- bpf@vger.kernel.org
+ <179730960664.3860734.5542908267216845540.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 04:40:06 +0000
+References: <20261209023559.39919-1-xiaolinkui@126.com>
+In-Reply-To: <20261209023559.39919-1-xiaolinkui@126.com>
+To: Linkui Xiao <xiaolinkui@126.com>
+Cc: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com,
+ netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, t.fuechsel@gmx.de,
+ lukas.prause@ikt.uni-hannover.de, xiaolinkui@kylinos.cn
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 10 Dec 2026 06:28:03 +0000 you wrote:
-> Patches 1 and 2 fix the cases Alexei reported [1]: stale CA state
-> when a route changes the algorithm or a child inherits the listener's
-> private state.
+On Wed,  9 Dec 2026 10:35:59 +0800 you wrote:
+> From: Linkui Xiao <xiaolinkui@kylinos.cn>
 > 
-> bpf v2..net: Split out the two TCP fixes. Patch 1 is unchanged.
-> Patch 2 uses the existing clear in tcp_assign_congestion_control()
-> when the child takes the default CA. Drop the prerequisite note.
-> v2: https://lore.kernel.org/netdev/cover.1796374535.git.p@1g4.org/
+> param_precompute() computes the scaling factor for a 100ms RTT as
+> 
+> 	cube_rtt_scale = (bic_scale * 10);
+> 
+> bic_scale is an int module parameter, so the multiplication is done in
+> signed int arithmetic. For bic_scale > INT_MAX / 10 (214748364) the
+> product overflows, which is undefined behaviour; in practice it wraps
+> and cube_rtt_scale gets a bogus value. For example bic_scale=2000000000
+> produces cube_rtt_scale=2820130816 instead of 20000000000, and
+> bictcp_update() then computes the cubic curve from a wrong scale:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/2] tcp: reset congestion-control state when the route selects a new CA
-    https://git.kernel.org/netdev/net/c/3935b9d12fdc
-  - [net,2/2] tcp: clear inherited congestion-control state for a cloned child
-    https://git.kernel.org/netdev/net/c/fb4241541b31
+  - [net] tcp: roccet: reject bic_scale values that overflow cube_rtt_scale
+    https://git.kernel.org/netdev/net/c/22a5b61129a3
 
 You are awesome, thank you!
 -- 
