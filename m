@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328236;
-	b=mUYV/PLojP62/wa43G6xBZ6x2U+NUMW8PFYjtnZNVkGyVVP5ElCkMK9SG7HoBUqbBPrD
-	 6EVXVPWZLAH1LXvOMsGL9bOa6ZSIMq5WmpA/xaUkOYzl/LIkbCmqfTWOyBxkAekrCncXC
-	 A9sVAS9eGuNXbOcFt8tbIPuplafgRuZ8pFReU2MNVeA2vlVnobaxmKJXQ4nFQUkhMnvRU
-	 XTdgsG/YyS4YR/GloWv044xtvgYirONxPkM2T9APr37nB15yMXZyk4O8Le8FjZ298DzN4
-	 ZzT5dsfrkKK11VvYwO+6rxfisEmb/rbv67XuJ29cnqG14wKjgn8K27rhgtwVxSmgmSw==
+	t=1797328239;
+	b=ARrtbMyulQ5iVZsOa3eZV/SgdeYN2gJKh2VpJgi3SY6xDvHCuSbMGgUDJQceldjs59JY
+	 5Lnir+AOVBsIsU9KPbEuINJ50DMlTO3juJX8DLMxgL8i7dhnkGbFEmrdEMkaxw8EfSf3s
+	 GdXSCMvQ1AIsrhOSfYm3gwubFXTh+k7qW4nr3r1i49hs0wWm4PYHP9u4jK69hLDF14KkT
+	 Jug8KINRZq+a76IJUWbco3pgFnFyCit9s5rYTYU6maIPbcoFWPXcbEOq0fbq+1jDiCHDx
+	 K5Ms1SMwsVzn6zzULK6wPY3la5TkROdw3GlARb2v9GKZq9fZ2AsJgVvn20Cxb/IbgjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328239;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=V9iB3p9Cae/Q+N1+zxLh8KvY7GzP1G/lf/bWfZbcN0A=;
-	b=PoxhblEwWR5jgJpEB921STER4BPVZTvWwCIsqDGVMq/LhAlkmTuQF5NwIHWvzNRG6k8/
-	 iizsxRFY3htY6tZinCer/q+hxxoy7sD8qSoLls0cUMzeCCYdTFOSnm41orFWOvDWqMT5q
-	 dUOILwQR7lljkmXjfiYr/rQzaquRoF0LXKlrCPHyTlQNOwhTKUz1qQhIlvVqo2LbWI7Qk
-	 Gpa4KbEzh/TwMJt3e0sXmtmrBcICCbBjw9fbab7dW/PxGnaFy0/LOcqpcm2P/vJoyzl1H
-	 +DThYiI10rBCDW5RVVBlics4hme6qAj41pCh1pbUXq1V4FnIePNXwURjwvKUTbCDiMA==
+	bh=8hWvXlzZOhugljg6m1nrV7iS68w1bDHI5kzAiF2UxpM=;
+	b=uiR5iMtFaZgiUp6Twe101TE46jXVWNRe6tdZW6ukC4GDc675UCZp38jngOgnm7Pd00Ku
+	 fzcgkV6uyChOtH35ZNbyyS7IKPlMY68nOr1OHzn2w+4aSJ0jpVsN4mPvEajMurMSnBsMC
+	 xJhtbXoqt8y4Kik+6hZ1PCm8ZFMVnGz7TUMTjnP99FFar5PWgLdGUYw2l+02fD9u7gE59
+	 yiEHC4NsJGVD4aaYjrl4LXSN8EM2fz0uc2QtVS8RnE8UydQXSbyBrm4vtBDwzbrlSC6th
+	 WUT+ip5K23LKPauWwBmSUIdo1rJgJMD4l6hzBsljqgoZMqoUC5lhBNVCVq5xMF/qcZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7zIuigQ;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZyDUgzob;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEA5606A691;
-	Tue, 15 Dec 2026 09:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EEA5606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ECF7606A326;
+	Tue, 15 Dec 2026 09:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ECF7606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7zIuigQ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZyDUgzob
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5A3B11A1AC8;
-	Tue, 15 Dec 2026 09:50:34 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 3EBDB1A1AC7;
+	Tue, 15 Dec 2026 09:50:37 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2F50E60080;
-	Tue, 15 Dec 2026 09:50:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9A6E9103C1CAE;
-	Tue, 15 Dec 2026 10:50:31 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C4D960080;
+	Tue, 15 Dec 2026 09:50:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 77860103C1C3A;
+	Tue, 15 Dec 2026 10:50:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797328233; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797328235; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=V9iB3p9Cae/Q+N1+zxLh8KvY7GzP1G/lf/bWfZbcN0A=;
-	b=r7zIuigQwrH3ErQqQst6vz2PgmIiFaSne9v4kYwxQzOFYPD/+HJ5CK91Ulir1N3Ls6RM8v
-	yDJBfxPaGvjpV+8uENRPtQqEPL6SbwVXQ9IthE1++A/rQuJsu37yHNnLfKitY4SO6cAz4o
-	eO0KBCMz6HuMSEo2cR/Mc7iJQY89YeHiN51l4zkFeGsTpu0a/F72iPnU7ZhqwcRncOhftZ
-	didS1aSRtJ/b5YgAiQgX6RQ8lxDwt05RAaLiZ7VBmSJZ8c6Dk1dUKpQEratW2Nhlq+oIPd
-	wzd1AETJHGcsbldKtLLeAkxCQK5YIgMDX6t99Yy+c9NGu7kBEdydvib9+FWm0A==
+	bh=8hWvXlzZOhugljg6m1nrV7iS68w1bDHI5kzAiF2UxpM=;
+	b=ZyDUgzobEF1wnCag929dEhA1TgpYc44kqzLemF6T2ACMKjuQ8lCiI5BqL/9KfV6q7KfCQq
+	7c9YE1igMSTqw5V41/AKrjV7s6gloUhU/QW2uAYSaA0J8dHGQcI07dDznmCRVRDg+ay3uv
+	kB9AU9hZTX15jneA1/0md+EHeCnt6ap3zYg2JWTSdG1d8ndIAIcMUXDE7SRRP47BGMUDh4
+	TWSSWn7GsP7gAR5S2ALLgGp/3Dwnp1d4e3ySUJ2Xd4nrOUT7kR8zSwjA45B6UbDAIVldDL
+	TAc3ZbVmeJdpvEkeWxhk6bBsxfDo8sQ+qJM5qXuEqq28yovHhueocBQEUOGCeA==
 From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Tue, 15 Dec 2026 10:50:01 +0100
-Subject: [PATCH net-next v3 06/10] net: pse-pd: tps23881: Clean up register
- defines and comments
+Date: Tue, 15 Dec 2026 10:50:02 +0100
+Subject: [PATCH net-next v3 07/10] net: pse-pd: tps23881: Factor out power
+ policy configuration
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat_tps23861-v3-6-a6c9edeaf9e8@bootlin.com>
+Message-Id: <20261215-feat_tps23861-v3-7-a6c9edeaf9e8@bootlin.com>
 References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 In-Reply-To: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -83,63 +83,83 @@ Cc: roman@damex.org, maxime.chevallier@bootlin.com,
 X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
-TPS23881_REG_DIS_EN and TPS23881_REG_DISC_EN are two names for the same
-register value. Keep only TPS23881_REG_DISC_EN and fix its use.
-
-Remove the unused TPS23881_REG_CHAN1_V and TPS23881_REG_TPON defines.
-
-Fix the tps23881_get_of_channels() comment which talked about managers
-instead of channels.
+The sequence that enables the manual power policy and then programs the
+power policy limit is duplicated in tps23881_pi_disable() and
+tps23881_irq_event_over_current(). Factor it out into a new
+tps23881_pi_conf_pw_pol_limit() helper.
 
 Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
 Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- drivers/net/pse-pd/tps23881.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ drivers/net/pse-pd/tps23881.c | 41 +++++++++++++++++++----------------------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 2daad7bbce623..6013b875d5312 100644
+index 6013b875d5312..9b9441736a317 100644
 --- a/drivers/net/pse-pd/tps23881.c
 +++ b/drivers/net/pse-pd/tps23881.c
-@@ -32,9 +32,8 @@
- #define TPS23881_REG_DISC	0xc
- #define TPS23881_REG_PW_STATUS	0x10
- #define TPS23881_REG_OP_MODE	0x12
--#define TPS23881_REG_DISC_EN	0x13
- #define TPS23881_OP_MODE_SEMIAUTO	0xaaaa
--#define TPS23881_REG_DIS_EN	0x13
-+#define TPS23881_REG_DISC_EN	0x13
- #define TPS23881_REG_DET_CLA_EN	0x14
- #define TPS23881_REG_GEN_MASK	0x17
- #define TPS23881_REG_CLCHE	BIT(2)
-@@ -50,9 +49,7 @@
- #define TPS23881_REG_4PAIR_POL1	0x2a
- #define TPS23881_REG_INPUT_V	0x2e
- #define TPS23881_REG_CHAN1_A	0x30
--#define TPS23881_REG_CHAN1_V	0x32
- #define TPS23881_REG_FOLDBACK	0x40
--#define TPS23881_REG_TPON	BIT(0)
- #define TPS23881_REG_FWREV	0x41
- #define TPS23881_REG_DEVID	0x43
- #define TPS23881_REG_CHAN1_CLASS	0x4c
-@@ -551,7 +548,7 @@ tps23881_pi_get_pw_limit_ranges(struct pse_controller_dev *pcdev, int id,
- 	return 1;
+@@ -215,6 +215,23 @@ static int tps23881_pi_enable(struct pse_controller_dev *pcdev, int id)
+ 	return 0;
  }
  
--/* Parse managers subnode into a array of device node */
-+/* Parse channels subnode into an array of device node */
- static int
- tps23881_get_of_channels(struct tps23881_priv *priv,
- 			 struct device_node *chan_node[TPS23881_MAX_CHANS])
-@@ -888,7 +885,7 @@ tps23881_set_ports_conf(struct tps23881_priv *priv,
- 		return ret;
- 
- 	/* Disable DC disconnect */
--	ret = i2c_smbus_write_word_data(client, TPS23881_REG_DIS_EN, 0x0);
-+	ret = i2c_smbus_write_word_data(client, TPS23881_REG_DISC_EN, 0x0);
++static int tps23881_pi_conf_pw_pol_limit(struct tps23881_priv *priv, int id)
++{
++	int ret;
++
++	/* No power policy */
++	if (priv->port[id].pw_pol < 0)
++		return 0;
++
++	ret = tps23881_pi_enable_manual_pol(priv, id);
++	if (ret < 0)
++		return ret;
++
++	/* Set power policy */
++	return tps23881_pi_set_pw_pol_limit(priv, id, priv->port[id].pw_pol,
++					    priv->port[id].is_4p);
++}
++
+ static int tps23881_pi_disable(struct pse_controller_dev *pcdev, int id)
+ {
+ 	struct tps23881_priv *priv = to_tps23881_priv(pcdev);
+@@ -277,17 +294,7 @@ static int tps23881_pi_disable(struct pse_controller_dev *pcdev, int id)
  	if (ret)
  		return ret;
  
+-	/* No power policy */
+-	if (priv->port[id].pw_pol < 0)
+-		return 0;
+-
+-	ret = tps23881_pi_enable_manual_pol(priv, id);
+-	if (ret < 0)
+-		return ret;
+-
+-	/* Set power policy */
+-	return tps23881_pi_set_pw_pol_limit(priv, id, priv->port[id].pw_pol,
+-					    priv->port[id].is_4p);
++	return tps23881_pi_conf_pw_pol_limit(priv, id);
+ }
+ 
+ static int
+@@ -1218,17 +1225,7 @@ static int tps23881_irq_event_over_current(struct tps23881_priv *priv,
+ 	 * to configured it again.
+ 	 */
+ 	for_each_set_bit(i, notifs_mask, priv->pcdev.nr_lines) {
+-		if (priv->port[i].pw_pol < 0)
+-			continue;
+-
+-		ret = tps23881_pi_enable_manual_pol(priv, i);
+-		if (ret < 0)
+-			return ret;
+-
+-		/* Set power policy */
+-		ret = tps23881_pi_set_pw_pol_limit(priv, i,
+-						   priv->port[i].pw_pol,
+-						   priv->port[i].is_4p);
++		ret = tps23881_pi_conf_pw_pol_limit(priv, i);
+ 		if (ret < 0)
+ 			return ret;
+ 	}
 
 -- 
 2.43.0
