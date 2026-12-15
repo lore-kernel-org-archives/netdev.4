@@ -1,106 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352197;
-	b=TeTJPH3IJaFU1Ae0sph7KNgkqwIwUj+jUh+HRTeZsdfqLPk1Xh+rjwTIyemGs7xYuqJ2
-	 cLQWHepWuBZfOyMzVc8eET9059S1UWchm5PkRNj5APGnPU/DxKozNkv5LVDhPhz8TovZb
-	 a6A08WNouCqWCcMqdCVEQetD6KET0MOr1rEAjIYyvyhV3uGWiARlBIcla/Ri4aY24dzlJ
-	 w6huI8tsZgxLpmSRCPgWMtfjXUXJRCwlj2ghwPIBD9kaRkfnrXraE7FmKnExuzaFRSBpa
-	 9AhyT+YpLwdafAbD7OjBKMbBrD95r2tIuA28JVis0i9FJjqI7DSOQ6/ZX7PSbdB8vsg==
+	t=1797352234;
+	b=JOo2SI8a17OjHgmHKPe45M1biNqHEoS/ocKamoEViPQT6avoKuCtg/+HWnqTQqglDlvM
+	 ten7fkIatavcq1zxoXdz96DuhM5tII0tMNH6hyKbaAFKO0ZxAT0nA8bpURt7KaeqeGzr7
+	 P3xDsGWwLJn8NlsORgQpzFE8BpT0PbIkC4xELDyL13u2jAN4DZkJ46G3lW0ayy3k8VZYy
+	 fxPZebpxpAH/x5sEtS77+RV/w6XiLlkddRqjzgKKJixJFPQTa8Sy7xJkzK9XLcgfFiWUe
+	 sXcDROEgXosmy96otSF8sI5+L899fwcOjcjI5I0gCK36vRk31EPsPY94osupauR7atA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dxZC+9D8mbM0qsmCV0Xnz3of5M06RZrCxSTHMWXl94k=;
-	b=foFIp/KFXJ88ABv2UDivQWBnm62PZRnTUrbxWhiKdH6LED14jd+uOl/EXUkV/FqGz6mE
-	 5vqEjvdn6r/7j0w1idu8Z1clENmio/JkG0CK64rhKY7hzvhKhmKlz88yLpNBX9b1WwSN3
-	 GrmaHwg69NiOpJ4aStL5qtkBQTAh3zlbrSuwVXaGQ0b6iH5UxL+Bj9a/EeHDzR96LPvCD
-	 Z0GBGgzkS/uTQlTItcCApXhSY8UiqTm5awWATDeUoQWCvAxmyL7KyYtgh+/wPVHY/O6id
-	 CgeNN6pZiO2DacK7sPHHcRIfzrsua9XI2q+yaUcQokYpbwiy8qTU5cVyUVSrNtWsrMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352234;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
+	b=tIUtaKh6ghZaehvnsduRKRg4Pk/QEpOj244KoJYzKpm9ke72Can3Niy5UNDBrOy1Xw2l
+	 9U2xv4wXYIVNz8gZdU1EwonqGqQKgx7m3xVzWosOnyQlbT3PomKUL5EWBk5oB3B/m6+XL
+	 TJfMBM5DqWxAm0mJ22QfqLXo7U6NYzuB7Iw/GhrX260aTS+xeDmjWPNIIKolFiXlj/UMm
+	 +GKB1/CWl4j9rY3PwN+G0gCgZ+uFC+eLaAMl5KI0uTvWCO7xZhFdGoo4pPTNCWaqs8jWx
+	 ZbJxh1hmucRdgP146AsZLcYxgx086su02UKFdzX1sJ2HXE4FA64xNVeza59L3kYkB2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FWwhniiG;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F37606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F37606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B44606A31F;
+	Tue, 15 Dec 2026 16:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B44606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FWwhniiG
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so635617b3a.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:29:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797352197; x=1797956997; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dxZC+9D8mbM0qsmCV0Xnz3of5M06RZrCxSTHMWXl94k=;
-        b=FWwhniiGizfPc3gMzrxWKBxsIK4Y+sFucHHDslMz15GLY8/sKHYHT1xE6sgpTKurQw
-         im7TrHwdFvhJ9PBJzcYS3O/o6r4KtVJ2CZdAaEtM5ercHgY2KXY3bJaD4NEvElqFP9iP
-         lMTuMoqswclK7nm5M0cBUah9fUNehsChEhIKfpBw3dJdgmr8wTzzcyyCj4KN3qGSwQy8
-         pO1xuHWF1nq5TaNncHOYr2PLb6HjeB29wv5VIN7b+upV1ePFydbE3UcR7IT1wQC0Vyw1
-         QYBMa6urx8Pl8NqfAMx2isuZuuoL8ulX07Ao96LKj8tAdTmE+M9Qk6p/eUdE7zJtNtFl
-         +YpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797352197; x=1797956997;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dxZC+9D8mbM0qsmCV0Xnz3of5M06RZrCxSTHMWXl94k=;
-        b=2kL4EMS4xrDzVZganF4s53g0ASojhMf4BhVOuxlj6sH5/FVJyXwc7O6lvYAxtoW54t
-         3NZOJUkRUdpMadBSt3nIve0EsnaMl0WwjZKE8qU7OzppOONop6lnl3G6i3sUDYxTFzbU
-         bvU35TpMudz/6idzbV6sxrYnc1ceh8FBwtwrI+fbjUSwMXPEqIdbiw7nIpcAj9X9Tvl8
-         bixTj9ifIfeGPZEcOb7n8fkqW6xyvmpdWieceIXwif5KtZiwJtDi/V+0cWjjqAWQiYOd
-         VMPW3qTM3FOSyMGq+goYGzl4gHVyZDmhS76BoEOYhrPiqI8jphiCovNFFZOdSDoa5xmX
-         yRkA==
-X-Forwarded-Encrypted: i=1; AL+hErEBzbsGJYU9dQTpiuui2HDPV1Afro0xUJ7YDdG80eP/8k975sEVUdMGWoug+P/hMnMDr78FCQw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb8lAe0vnBYAqq00Czm06TCTFyOBDyF+rbGzkntgVNUpKQam24
-	HADWs+Ueq2W2eswUWvZdZqnlv+PPZonQUiVB3IQytPD+K8dCzntn+MaB
-X-Gm-Gg: AZFdTZfHO5cOklxweL4+bzhJ2woC+c1AgLbokEQWGNboDMC7gxJjRmXLhgPe8KZx+AF
-	vhXnEkBAy6SF9vVSgE3cDSTF751IODI2F3xEsmYGqy9iQU88/7G8CeIbyMNbrUmphfWgJsBIO86
-	5koSV+bVpVkImYq1A+DzfqHwDX3W55qIi2aTV5Wes/KB4sRlxhKvf+zAzEBdtpF157JC088AFM/
-	MaOONV83g3BvtmnLpAx+uHI67CPhycmv/cbqyvRnQTq5KgNVf/VCEjnv9IjFjTugqTN01degyWY
-	AX4VYDabWsoPjANVXy8B/g8kQUosLGwxvcs8XTQ67BWFdu6ZnJ41fLBLSgCN0H4JT/ptbonf0HG
-	7G/rIFiE2akr06LNLPd+HoZUp/6mVrgb6BBY5vBxaXewZZWHDttXf9H+2WJDV8VeV4oMimZQJED
-	HbZ3XHERkkmIPHp//XIwcJCUexdDN9e9hJEf8CGY1D24PQ4gZzkJUmKrEJ5+M/D9MICtTL5ZLrG
-	Jg2ie8s5tR9yKtKcNvJ9LXBKTOgl/0XEdvp28ZrrFKLCs4W12ICEcK/rqIUWLEa6Zk1tRJoEYvW
-	fXp+AvxtSO4zrJYcddgfK2Ivu2UydR07LF0zEgisCM966/9j7FoD
-X-Received: by 2002:a17:90b:5287:b0:3b4:a63:d56d with SMTP id 98e67ed59e1d1-3b945e6770cmr113592a91.1.1797352196629;
-        Tue, 15 Dec 2026 08:29:56 -0800 (PST)
-Received: from fedora ([2409:40f0:5426:e4bd:7bc2:e007:2da1:94f])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4acesm4867797a91.7.2026.12.15.08.29.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:29:56 -0800 (PST)
-From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-To: kerem300yt@gmail.com
-Cc: andrew+netdev@lunn.ch,
-	anna-maria@linutronix.de,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	frederic@kernel.org,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jpjFq2MBbzKnXr;
+	Tue, 15 Dec 2026 17:30:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797352223;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
+	b=QN+6dcy7ORa44q1HK5z1ZMzVw8NZCDm0ZVu4rx1ABHHGjzwDOqzVLxYg0bmlF9EysKTCJf
+	/NL/83Tz4Vg3wmCjToqEr+YELlnd+CgKgcR8EKLhNojkX4061DVHXW/pj0q0hxZzyj82xJ
+	BHKHFfP4DGhPX8BbF6N3l660UAFMlhnSmiOeaIYmy/sfTu2BREElh6rYI7kxMiG5OQNTro
+	bOGx2evkrPNh/ei72MKE/6o/Kz7OxD2yJxMJGsqH2bsaiVSl7Wp/wue2cF85cfIOMUhyWi
+	emsXyZ83s++SFNAbSAAMSDJZnm9hDFh1ABpqa4AnEvSuj+Dzcj3D2N7AVMHHuQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
 	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	richardcochran@gmail.com,
-	syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com,
-	tglx@kernel.org,
-	yangbo.lu@nxp.com,
-	Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-Subject: Re: [PATCH] ptp: Fix lockdep circular locking dependency in posix_clock_register()
-Date: Tue, 15 Dec 2026 21:58:45 +0530
-Message-ID: <20261215162845.114574-1-K.Prabhakarr84@gmail.com>
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when policies are removed
+Date: Tue, 15 Dec 2026 17:30:10 +0100
+Message-ID: <20261215163012.1029849-1-ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213145847.1992-1-kerem300yt@gmail.com>
-References: <20261213145847.1992-1-kerem300yt@gmail.com>
+In-Reply-To: <ayFWqb2CbFa7azzv@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com> <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com> <ayFWqb2CbFa7azzv@krikkit>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,19 +86,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jpjFq2MBbzKnXr
 
-Hi Kerem,
+Hi Sabrina,
 
-I tested this patch on linux-next (7.4.0-rc7-next-20261215) in QEMU/KVM
-with CONFIG_PROVE_LOCKING=y, CONFIG_FAILSLAB=y, and
-CONFIG_PTP_1588_CLOCK_KVM=y using the syzbot fault-injection reproducer.
+On Tue, 15 Dec 2026 16:03:05 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
+> 2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
+> > @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
+> >  				return pol;
+> >  			}
+> >  			__xfrm_policy_unlink(pol, dir);
+> > +			xfrm_policy_bump_rt_genid(net, pol->family);
+>
+> Depending on developers to add this every time they unlink a policy is
+> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
+> (at least not in its current form), but we at least need something to
+> prevent us from re-introducing the bug because "oops I forgot" (yeah,
+> sashiko would probably catch it, but ¯\_(ツ)_/¯).
 
-Verified:
-- 27 cdev_device_add() error paths triggered with zero lockdep warnings
-  (debug_locks stayed 1)
-- Both &clk->rwsem and &clk->rwsem/1 classes appear in /proc/lockdep
-- Virtual clock creation/teardown via n_vclocks works cleanly
-- W=1 builds pass with CONFIG_LOCKDEP=n and modular CONFIG_PTP_1588_CLOCK=m
+Agreed, I tried to keep the patch contained initially (given this is a
+bugfix) but it grew with revisions and now the unlink+bump pattern is
+indeed a hidden contract and is also duplicated all around.
 
-Tested-by: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+> It can be in a separate patch, but then there's a 50/50 chance that it
+> never gets done.
+
+Sure, this also lets me address some of Sashiko's findings.
+
+So for v5 my plan is: __xfrm_policy_unlink itself advances the
+generation when it unlinks an output policy, as only output policies
+decide which routes get cached. The IPv4 bump is a plain atomic
+increment, so it stays inline, and the IPv6 one always goes through the
+work item, which can be queued under the policy lock and from the timer.
+Insert does the same for the policy it links. The callers in process
+context then flush the work after dropping the lock, so that IPv6 routes
+are still invalidated by the time they return.
+
+Nicolas, with that, there is nothing left for a caller to choose, so I'd
+rather not add the bool. A caller that forgets to flush the work only
+delays the invalidation until the work runs, as for the timer, instead
+of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
+
+This also keeps the FIB walk out of xfrm_policy_lock, as Sashiko
+suggested on this version.
+
+> > @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
+> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
+> >  #endif
+> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
+> > +	/* Before IPv6 goes away. A policy deleted by its timer before the
+>
+> I'm not sure what "before IPv6 goes away" means, and why we should
+> care here. It's pretty obvious that we need to disable the work when
+> we kill the netns, but this comment is just confusing.
+
+The work walks the IPv6 FIB, which is freed by IPv6's pernet exit, hence
+disabling the work in pre_exit. But I agree the comment doesn't help so
+I'll drop it.
+
+Thanks for the review!
+
+-- 
+Ralf Lici
+Mandelbit Srl
