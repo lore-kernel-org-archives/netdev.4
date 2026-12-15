@@ -1,21 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797326049;
-	b=kpJ+pY/TpwS2D4ubJFazjOQ9/jszlwxqvxev62FzFhztA9nNtriKIaB1G5NRvSscgmjw
-	 oPH7a7mkdF/m9U61cEFonMDeKC2PPWzSwiYBVe4WFvp8QfqarHGRMUfQRs7E/a/8VC2WV
-	 DHgZR9GV00Rwn6cWW3aQZSa8z9L9QifPca6q/PtCMqAeoiW6q1+wMOwhU6GdUNEQ9N7k6
-	 m+IMFYGIdDUY+Rmj8+n1tW3oNoIENgFxUQB7iF+50gm0WO82tzC3fmxlOGP2OkIMxMTow
-	 yGQ+dp1T8kWIbh6CmH0uFYBV9Hz5JSLe0kcdBMxEy3y4AIC/iIDAcXrQne8gTL9Effg==
+	t=1797326050;
+	b=CQ6DUzzoDeJ8+y4qEiaK8nQsyJ4bPJSVGSGe7+9KSOe7ZjWhylVKAbPnbh+ZkmOw18rz
+	 uj9XH26MyEsyXeoOyq/FEBmduhZW4i2ZvNzsHDtN/5Adui6EPeXfeIPYJtf5L/IKqXMXg
+	 OYpZ3zdV4KXiduaYw5xNEpdPSniu41Ai278KmRiCesegHZo4lfYuYQNtHqTj4Wxx7mGVy
+	 S1gs0QMDWYyCWx8ISr5Lx7VxMsPonUOiSF3oHSobn6njQrIzxr+60Zt8shwH0pvCeDwbd
+	 TapBQcFC23Dnqnr3W0SbBSkqvHj7AL/gJbyFRIjisDshvP1uj1QubdpFGiPcaqcYykg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326049;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326050;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -25,80 +24,147 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=K6n5zVkPn9pBy7H8cDCo9VgMN0BoU10RfLycDXCZAwE=;
-	b=Dr+5nGTZgh3REa0NHcXmy55dmA6bxZLEnMs4Y4UB9UtPBTIoFxVWpUbXM5FwjEY4/76Q
-	 aDMddzpW3/Y6R9MKNvdi6B6+DpKcm/EekT9DlxuOK8886Mfc0+YNkZEXgIDXiTrpAfifA
-	 LGa8FQhNIDlgSlxK7p3FBUEfrbFhihsiMuKM4u4db5dtWPggNZ6JwFc4+Shshc4uA2ZaM
-	 2ERTc3BjzOvii5xsfMxJxFscA6P/im9LHTc3F/pUUuKcMybsvhNj7NeKMVyr/nEEMbOIX
-	 BOAwlvwPcplZ7ac6xCCfne+my4KTJMYKIfYnFbr3VyawoPkC1Gai64SHRet5EsGz3Fg==
+	bh=PzPrsfNxEmlp+pFjhojHsIFjE41cqszacCPzWfkplrM=;
+	b=J4+aVO6KGXOKmwjtcpYcDFjcCrC+JKtLhVJbuEnMOhweKiFsaZGw3Jve2n/EgBIC4K+u
+	 BW4SO0sCEToHXQYHiRkC1h8o0o/BfYS9b4Yk8E5ePRA5mDbZKeR9XAPo7foqx51CXmJwO
+	 TEY821ClkEgBbG8en9cnd7HEgLlq9EH89wlPPRqq6f+D7osN2UvGCHrUGSg6pI/rDtmbB
+	 V1UOG1Rvn+HcGl2rdSypnk1qxW4vKkGJrzkeAzP62ElBIHgr7kr+9/6aUEB31EE62zLbK
+	 mRfLiDV4b0mvGxPQFQUzwwzvBbG4eErlkS9rbJnl97GGszlkQyiGl6DEIYfBr8eAtLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=EOxYnyhp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.49
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013049.outbound.protection.outlook.com [52.101.72.49])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="t/OpiqcT";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.7
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011007.outbound.protection.outlook.com [52.101.57.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F198B606A32E
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F198B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B64606A32C;
+	Tue, 15 Dec 2026 09:14:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B64606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=EOxYnyhp
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t/OpiqcT
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eEK56ZWGji8DXhQgMZLGC3E2e+zLFCvGJn5kK/YxDGfYZb5ZkvCoaGWxaG81ROAW7DTGa+kJalwejjALi9uGhu/R0/U3glD0p0uTGK738xGWvLdFN4aYwPbrX/h8DhOskxE/ZbUAqiMn8CACqfUtglgvr1lc7dXsj933I1NOZH3fyuJHAIki7hM3ISZjN07C2Z6MidsbTg1MObdqtLvj7aiDNY4Pvj+qScMlsjTgOKIWVHQsw8Y9hKKkdhH8XOylgorCnXgHa9XSQJvVsKD1ry2kXECKlY5Ta3WXave+8dB4lzBueNfnxMec5LWW4Os+wGCZOvKwwgO9nQvtUM5WcA==
+ b=oT5GpreuXgS5GLRWZk4WwE6N2Iph5LK3UpNxSRv2ET5ym6rQjJZWHV6cn4TSlH3TEaD8ZuWiipq+KaCdKC9QQtLWLGfkIutRwMzcZek8YNBcYQfB4tds9CD8IimA7+rXv4fYqHna1nVgfxxlz1pVT+hbpWpG36t5nRfbaQ5jBPkb1ub06I5itlJU8bzjGWARxfIqZMB+Tt/SLPLbIzu5rUg7K2zyvOFaskUb7zhfHpsM6rAyr66xOMsOIIQHjZuw58RTy4fwjnI1gC/Hm0cjqslUzHYmYZb071f9wK3LSkAP+O4vCWgSMwkPs/bBOAzZxN3kFAleG8bnIwhIr7pSsQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=K6n5zVkPn9pBy7H8cDCo9VgMN0BoU10RfLycDXCZAwE=;
- b=ywX4u4FRvVPHCOTQYNmIAxvYKLhECfVo1vY8w6i7iK/sPughd6db0tfOboU9WpjdydNrsPgsjWR0NCHJXZBjJAPRxkAEGQ8JrULwNv/2/SkyQm+O6RFAy33sL+tabRyAfOj2SkOyKce4hm+B3yYFhKaeKWL9+hreN6DjQxLX10tuO25Cp5W7aa1UeWE6bhUBEO5wQBHv0FRyNXvApKnR5t5wYaP3rgEzNEQ6RWL4bMKU6QoW29vQD4+HsxS4nqgnF8yLhsCS0CUvd9FuUG3hPBWNeTiKCJToOlmEIFBbRKsymYR2GW6raTwNc+IZNE3ZSMERfUsaG24cw03gyPck1w==
+ bh=PzPrsfNxEmlp+pFjhojHsIFjE41cqszacCPzWfkplrM=;
+ b=sZg5tM87XbJl8uH6c7eoKemf3IlgVGAl/OhpwHDIaCdXpVYVmQ+pmbwlr7+QvAb1gWhqthRs3NbW3maRN1/7uCWeS4aHR1F3bz5tD0TKR+sWz7wIfU7h97ZbqE5OZm8BbgrxX6+dDr7zNdP37cKppCic5xdWEAgUPCUwf5UNp5iQ7Qxkaec/SsUWI10o8bLg2QXgNUQrgjvjro0O7RQg2I4+sWSoa+Y1WfdQn6VMTh/0wxeS9E4swKYuu1/uSkdmvMgSRUC97xegLque1CvJl1QE5dxuCvRmpFRaHOr8GE7uB4cyGpYE7q9Dcb2JsD+bemkR5NESIF8JlenPBEZWYg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=K6n5zVkPn9pBy7H8cDCo9VgMN0BoU10RfLycDXCZAwE=;
- b=EOxYnyhp9VkNVt++yHDj20m6PITQChy7mp+EDlXdVVelohna4msa8KMGp16cxVUiz9EaXBB8GVFTTzi3kp83YJBv/YssrRGNsq4nzMuCgJNQBGdt+qRO71Lk3NMc+mbZ5vF5P/WM43VlBkV4hzCSGj4VxFlTUDbbCcW4BHga/cxF3I7gIhj600wzwRxzcvC9NYmTPK/KuSXPeqVnlEAVj4g98ewhP00MvqvpY/4Jq7PWXSg3C5RDTjFPYUb3H7hr6MtjT6bcqhmUNxa5ZRhMzpmH8w0Apn5aOp2/pDA8CDc5EdQ/8QHRUgoE1pLVXkufw4ypjMYwa3NFhAJcKRF5Ow==
+ bh=PzPrsfNxEmlp+pFjhojHsIFjE41cqszacCPzWfkplrM=;
+ b=t/OpiqcTPn+Li5j3e6iuP1vs+WiAdQaWHc4Dv0YFzwHZb/HEoLay6/nYa8p60dg2h57KNzk2vV1wdjoz3u9btRjwrmEZplY+oNhXx3KPyyMaj7srdNanso8sAcqR94Zs96o4gnQQMzr180jbbfyGE8bmRdmKpEs39kkHlo9EA/UjDPQkJE1ZBjSEpe0yFLRu9KKH1z89LA1K9NpRFwqw2QE2LB/NbC1YoDuGVWl9dISWPeRAlEIZ1vLiQfZyJeDt+m7Q9lafOphO+xuv6jBc0Riob+nmbB11ZlcEjVG7Anzq8Jxm00kJFEZDV6t8FERxjd5UHxTC9HYamSegbzeJyg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by DU2PR04MB8775.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 09:14:05 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0709.005; Tue, 15 Dec 2026
- 09:14:05 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	claudiu.manoil@nxp.com,
-	vladimir.oltean@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	chleroy@kernel.org,
-	richardcochran@gmail.com,
-	andrew+netdev@lunn.ch
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v4 net-next 08/14] net: enetc: add generic ntmp_add_entry_by_id() helper
-Date: Tue, 15 Dec 2026 17:18:25 +0800
-Message-Id: <20261215091831.3522881-9-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215091831.3522881-1-wei.fang@oss.nxp.com>
-References: <20261215091831.3522881-1-wei.fang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2P153CA0007.APCP153.PROD.OUTLOOK.COM (2603:1096::17) To
- VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15) by IA1PR12MB8335.namprd12.prod.outlook.com
+ (2603:10b6:208:3fa::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
+ 2026 09:14:01 +0000
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 09:14:01 +0000
+Message-ID: <66b14453-4ff6-4f7d-9a71-44829e428501@nvidia.com>
+Date: Tue, 15 Dec 2026 11:13:43 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
+ Jamal Hadi Salim <jhs@mojatatu.com>,
+ Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+ Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+ Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond
+ <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+ Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+ Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen
+ <tung.quang.nguyen@est.tech>, Steffen Klassert
+ <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Qingfang Deng <qingfang.deng@linux.dev>, Julian Braha
+ <julianbraha@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
+ Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+ Martin KaFai Lau <martin.lau@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>,
+ Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org,
+ linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com,
+ linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
+ linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
+ target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
+ b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com,
+ linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
+ ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+Content-Language: en-US
+From: Tariq Toukan <tariqt@nvidia.com>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TL2P290CA0026.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::13) To IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,337 +174,97 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|DU2PR04MB8775:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: c7555761-5ff9-432a-8c3d-1be63b3ecc0e
-request-id: a9987261-d05a-4cb5-e80f-08df5a8bc49d
-X-MS-Office365-Filtering-Correlation-Id: a9987261-d05a-4cb5-e80f-08df5a8bc49d
+X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|IA1PR12MB8335:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7f9ba212-ffd5-48fb-8686-08df5a8bc223
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|19092799006|22082099003|18002099003|921020|261021135927099003|10067099003|261028144727099003|261026121527099003|261026130827099003|261102123227099003|261021121427099003|261022115727099003|261022113327099003|261021130227099003|261022105027099003|261022075727099003|261102130727099003|261021123027099003|261026140227099003|261009223027099003|6133799003|11063799006|56012099006;
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|261022075727099003|261026121527099003|3023799007|18002099003|22082099003|56012099006|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	scBFwJ40kQjyU68lEKr2Z7pbEcBbcpeU5Yiy2eqV7nM0q04ZDo+IKt/VM3XUx+P8xNmddF9DEK6P1oz1+4mlLoXikN3GybYb2KfxWWt+tQ9PfmHSZtV7BmUSapvJWFWz5ADxMtfEB0Y3p13/i6PGffKiiYxsDgpFDzFZsueKP1deQsxxI1yIHzDCHxEUPKi4112AoqnspPhONr5YusXMF1vaFcJPi1DbwIu074Fd6jZBdRRJrgi/kpOjbAUQFV09lTm4UHRnuIB++GPpFIfNU4WYmUBI+u7Psgbm3cfhuGay1mzo2vDfWCH0mYp73PaoR3WgZePAJzio2fQIDRruvGkkV5tG5fbZZrFw9pA5CFYUeUvZRm6T6a2ymfNkb3wdr4VPNtJj8C06D1+XVet1S5EEVk6hKkypuzUmYhrAgvl0bDVZow1e9mz9mzZDf1VbQZ5+F22G95Gv+d31+hDNN+OPfCOVDx9jdFvnU6XMRfeZIgUBfwPOFNS6BlAmDmCoMTuvd11l3NWSoJQxuy3ZBrsJxXKVZAmlPghf4rbhIfjbsHjU8ufzo3vQ4UD9wYdz2Atr+acWoQhUhtTcgFrLi65h00TWT3P4uPOLr59Q1bm9dPMJNi8m4WGFAtXtvFO0tEU2LEyNtZrhxhS9h0Qt0+SghFRS+PpmHcanaF48FxXi0pWhM1GG042tReqHE8Jood+iDAepkzIUsRZ4kUlniw==
+	/t9fDc76DRg85v8X+EWz4hGx5Ae0bwLkGAgwkxgREBRw5nVj0KSDyBgT+CdzdddS9udZsXiKY2BGUqbapxSNjU4TK1b1Xe0bftnpKfc07tYuyH7bxQy0rAerZEML8uUBk8DwOIPuC5V2SFnCyKYbZK2psw1S6goXOqMOaVuFYtkeIdHbDzASqkADfsP/Qf6ErUfKa9EzAgyw0cHIlx5bK1Qv5Yk4Bg/oCAoM7PLVL/R1tvxOiPjvQJVOPdXupjqreU6mKleFD84bHOvXW3xEwq33wreXhLwYMlRW/skB7FA+qqlzJTP7LC8U1cUGFjfZLxTa49Z8OdATQpJn1hXSlFxtEr7wLrrYmctNV0nwcb9AkszRlB6r3gfTWmC4VudZV05jTBjIbgx/WO0xt+f+MoQO84Rf4nMBnPzLxRnsqSaoRwerx2vCUwidnHPI5j011C1xEi1hX99uHNTmcY//fQLmiRnnDthCZxnC9Att6aueHMGAlJZaU0ekgKlyQnc/HCZIHKcDOtYuG7D/HjzqbRuIseHsASxd9G5MpMzIJC5jj0QD3ihxb38kJasdngugKgs6iYGrJqu2csAODaLQRSzfFOYNP6d+HYZlT3SJa3spqZ7Sn2f7nCW5DwRnEn1K/fpuZEpTvynhYHSNfYhEVj9d6oV6fP03h5Jq2A4NUCo=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(19092799006)(22082099003)(18002099003)(921020)(261021135927099003)(10067099003)(261028144727099003)(261026121527099003)(261026130827099003)(261102123227099003)(261021121427099003)(261022115727099003)(261022113327099003)(261021130227099003)(261022105027099003)(261022075727099003)(261102130727099003)(261021123027099003)(261026140227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261022075727099003)(261026121527099003)(3023799007)(18002099003)(22082099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?p6uK6qbWkgPypiWCHuAYGL24/qw7q7DfyHY0cKpHEOaekVd8h8siA7VaenTB?=
- =?us-ascii?Q?WvCBPSNw6Uw9pY9shfsTic/tc2Le5vl2RRdygVwuMbEZSx+ohFBZK57e9lbb?=
- =?us-ascii?Q?PnPE+Nv/tijkVyDPN+tB7ZebVCBpgM1y0NHDE9cs8TIYHZapUssQIPCrB2Pd?=
- =?us-ascii?Q?Put1tyUHJy/SbJnRhmRbvYnbYlbhBnFOwdtwtJsJ/FGPuJS6EIsR6BlwHHcJ?=
- =?us-ascii?Q?qK8ooT0Ct9MNMktzv63P/AoK2xgNDg95u/PLjKGHveiopJB/qkbyDhOim2eT?=
- =?us-ascii?Q?2YK4cR9bfK19ec+0GQSqHcMFhIusZ1U6boEmmjTvWv2pQy3bf7r0M+xd6fLJ?=
- =?us-ascii?Q?q2wSQdRRQMdwz9Kim/qu+r26SFlPKP5nKg5V2qbOohMtxT0FcCtcONRfpyBJ?=
- =?us-ascii?Q?iSoHWuslz8OYxOh8Xqr1/cAtnHpbyytZIKvLXDw/m6+7VBE6oygXb2+EeTDY?=
- =?us-ascii?Q?l8D/wTmGOiK1bqQUxqqiq+4fvKZryj4fuURi9XAvsaAKGXWjdo1REapJ7LaI?=
- =?us-ascii?Q?332DLuPri3C2tNfR2ZdUo5YMQUupli41kw1ZheK+6H2mEWHLHfLV1Cc9MVbz?=
- =?us-ascii?Q?Dy8o4NqJD7Q4kr+2XqzL3IDt9GZ3O0RnMuz4DBFY2kz8Td84WwXzG0VRkPLe?=
- =?us-ascii?Q?cioKeFHSXsQQrJOHOHj9pEhSvUZCLI2CdyDJovDwdyyNuRaB2IW+tKAiBtIs?=
- =?us-ascii?Q?IcGEOExkyHItCdEdgk85fdidDGtNk+5QgB6E+ppw+nXLG+bDx4FrJu8xPvNj?=
- =?us-ascii?Q?zdYLCdnEZCU50Tug3+L2MeekmxGFCf+twtoF55nZn8krFGvG+fhYUe7FPbvz?=
- =?us-ascii?Q?x2pSp0Oh9VjJ0VAfRBesTgNBusBkgtMlh6nYboTRtEKLDKwyx88vW3M/9oXN?=
- =?us-ascii?Q?tVGnepqjtRWgBV7haRSc8JswNAW30CY14wVXMDxyOdals1OUmUgc3oUQc2kt?=
- =?us-ascii?Q?PDsTJZPKqxoHevSnUzHZHd2CZViIOyonvT+BhuS6ejE6y5itlyt7LeWAnELU?=
- =?us-ascii?Q?ozzDqBHUmJoIbfE2TCpVT0ZsRdbf1xd5mFY2Ugv/V4NoX3XGoy5iRVRoh2ZI?=
- =?us-ascii?Q?Ix/gtU+ezl5QiyO19WSBDv6TjBKn7ePXPPqqBZwor7QOjGFKyQIwNSMwE9rL?=
- =?us-ascii?Q?CnHU56Dmec6D5A8JlDhcFzVQkxk3grMy3MRzrdu9W1Q2quoxuoBo7PoDBRb0?=
- =?us-ascii?Q?jqHxbMSd1XSFCC3jF7Wk/8VocsN5G+XyystmV5i1cVGSvyvp8CjN4qPhxRNa?=
- =?us-ascii?Q?/UPG2ONhKvPgeeZklN/xgQtX09S8wxfcoCBUs6eTHuycI3XsrWTXJ2B6Knl5?=
- =?us-ascii?Q?ZjKuGPfF29rTe4lfxOTg4eg16bkE7MKgQ8bGN3yvR+dnRjjPvN6/iRihQO/o?=
- =?us-ascii?Q?vDwG+aKIJH2/scN0IL9J7mYSn7jtGG+qTB/jRt/uoehoIzvCjwEx6QIhupR8?=
- =?us-ascii?Q?POoMSaP+duFFfodT6l5YZ6wQvEKAropW4WGf7DzULLptde72UkSGyt9yK11k?=
- =?us-ascii?Q?VnnUqS2axCvak4hYQd3WS2oy5fxHjGsNid7Brr6oxcTyLwWFdOLavb4jEJbY?=
- =?us-ascii?Q?t9hQ3vXs6eJfm6C9AEK47ZsEptDFIhknKReUzDO/JvTogio+2lGDlDpM5hxM?=
- =?us-ascii?Q?C1+rwZ/Jt8XpGNomQisJDzhTAbBH1NoC27xxyzw6Q0w6vFM7TpeDqP0VK6Fr?=
- =?us-ascii?Q?xWspRXoRbpO/Gxi2U/5MYGffV4azAR7n8A7cUMxVkNGJGwwdh5MNK1PF9Ybv?=
- =?us-ascii?Q?VoKwlZ7rbUM1kJ5L69Fz014++WHYcDWgXH9Dde4Zm5d3TamE09EZ?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a9987261-d05a-4cb5-e80f-08df5a8bc49d
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
+	=?utf-8?B?RkFXaG5FMGFNMGl1ZjRZZ0tldGg2ZTRYWWJEYmFpMkY2RC9nVndBMnVhZVlM?=
+ =?utf-8?B?RUVzZXd4a01GV1MvMTRrYVR2M3EzbDRGb1JpNWU3UmZPSmNXS3lxaWV2UEQw?=
+ =?utf-8?B?NVU0OXgwRWJ0dHdFQkxCZmNhbnE4T2hURThPWHkrVG5TZzFwMk53OUcvcm1I?=
+ =?utf-8?B?TnF4Tzh2UGh6Zjd3SmVLOVNzeExKS3M3UVRDVi96ZklRbS82UDdRS1k3WHBw?=
+ =?utf-8?B?aTJzd2JaeVdIUXFYb0JFbnhBL2tVMU9iOTVOZzRFWHpwUjJrRitkSG80TDNu?=
+ =?utf-8?B?aWlqOWVRcDZWNG45VE9QeFJyZnBRdEtwREhiWjhFTWpXQnJBZDU3SG1Fb2h1?=
+ =?utf-8?B?VVNlR2wxSWVQMUtYQ1ZvdUlqdjA5WU5BOURuRHpJbVZJM2plM2p6RzB0ODJr?=
+ =?utf-8?B?K1hwZFZaay8yTlJJNmFDSmNPTjhmQjRYdndWckQwSGdvU2EwUDdIWFp1UWtY?=
+ =?utf-8?B?Uy95U043eVQ5UHNzR1JwNGlGNFJjSnUxck5FN1hEYWI4R3lTVlVoc29oQ3Az?=
+ =?utf-8?B?RTh3NFFDdDBVQlJxa1lTdHVCeXIxYmJQRzUxZm1ONXN4N3czOUpsSmw5ejNt?=
+ =?utf-8?B?cnRVbUFhQ0Zkc0wyVmNmNjE5QnA2WU9CSHF5b1ZqdGpSWXNwQWppWXRjYTJQ?=
+ =?utf-8?B?amlzSnlhMW14VURubWgxd3l5OG5pL1M5a1o3aWJEWndDZ0ovWTVBQ2ZHK2FL?=
+ =?utf-8?B?MDdjcHZtSjZadXhDWmw0bHplQ2NSR01PM3lVOVBwcnRPK21obzNxVEpiRzZh?=
+ =?utf-8?B?LzRNblA1VGxGbkZLRFBFenVVNmJEU2ltUHNGcGkzSmxJandFdTZEZWVlM3JJ?=
+ =?utf-8?B?UUZEY3piYUVtRTUzZGpFdWZqWmcvTlhWUGFXWm0rOGRYMU9MaE83RnZhOEM2?=
+ =?utf-8?B?ZzFudDdYdkRxOWtjS3o3ZEVHOEcxcE4vVnZ5S2EwSnBpOTlzMGNjYjc5MHJk?=
+ =?utf-8?B?a0c0dHNwLy8wWUxKRWdXZEZjOWJRaTNiS0c4b2FwaEw0YXVtYUNmMitnNlE4?=
+ =?utf-8?B?cnBUK1dtQkpnaGpML1Jud3dFMWVFWlNVSkdobWNXem85dFVrWGRMaDl0YTNF?=
+ =?utf-8?B?cElOQ1lPNi9lem5FU0ZwZmZsNXRreXpsQzRGUjNzQ294Q1VZTUo4TGlleWc1?=
+ =?utf-8?B?RE9IUytpMXNnZnN6Mm5GME13ZlN5dFZ6SVB6MHZTZnpibUh1T3BPTC9lRm5I?=
+ =?utf-8?B?cVlyQWVIRFZSSkx3QW80YUFpRHREQXNzR0VYNU9HNmI3cytrZmsvbkZzdlpP?=
+ =?utf-8?B?d0VvcksrMFcxbldWak9uY0l2NHNqNmpsZWtmWTl1S1liWjZSazFGemFkaWEx?=
+ =?utf-8?B?alFIeWZnYWR2NzNzSTBGd3lJRVBuRVR2R3YyUW52TUE0a053ZmMrTmtIbHBT?=
+ =?utf-8?B?ckF1dHZ1SXUzdHUrTzh5SUNqaDZiVFA1K1RKRE9KcFEyVFZQNkJxVGx4empQ?=
+ =?utf-8?B?YUY5akttSFhyaDFrQTNvU05RSmU5S0NjRjRma2FnNWJVTUxUdndLQkoycEdu?=
+ =?utf-8?B?YzhNNXlORU1Ga2dOSXpvUUxBUE5TNzB3YWRhOGk0R0RnOVVPMkE2MUJhUzZz?=
+ =?utf-8?B?RlNnNGRLN3R3ZW1CN3MzSUxsaHZCNzZNZ2lvd2c1VFhyY1N4NS9ObjVhTkxN?=
+ =?utf-8?B?YnR5Zy94bU9YdVV4REdtdUxndkRlMnBMRkNGbWZJTFc4R01KS2VmdnY3ZTly?=
+ =?utf-8?B?SFp4RjV6eXFYMnIvSVl4cmxpYVJLSHRwMGpRVlZEK0l2cVBkcWJ5b2xMc2Nn?=
+ =?utf-8?B?amZPdG0zZGNiMFVxS1NBY1l2R2ZZOE1GRHlIaWcrZ21Cbi9RNHJSc3BNbTBw?=
+ =?utf-8?B?MGhyM3hhemhkeVZTZlhOTU5XcXdPVzhKWnZIcUxrMjFvQzE4ZmNlejRPMTdu?=
+ =?utf-8?B?dkZ1b3hTbjVYYzJyblVtNjNCWFFtblQyUFB0MDJNdHJHWm9SbVkxcVVndjBy?=
+ =?utf-8?B?RnhQbWJYeGl2Q2VDTTZzSDg1d1NCUmd5bXVWcmUrTHd4WW1uMDdwSDAwcWN6?=
+ =?utf-8?B?a1NqWUxTekdOdFBwZjRpYkVIUmErMzlRdUFPd3dQaU9uandoTWxPaU5xeThs?=
+ =?utf-8?B?QkYzODVRMHhTcmo5ZWtjOEZ4RzJTVU53S1VRcXVhQ29lc2hHZU5RRHo1TGdJ?=
+ =?utf-8?B?QmEvN2t3QUxRNzNkRlNEdmJoSFc1M0haL1RzL3VEUG16cmdtY3VHZVV2M3E4?=
+ =?utf-8?B?MkxDOFJtUjdnMDhwWmVQTlhYanVEdXJidTBKTU5vSWVWYnd2ZzZUVkJnRXhz?=
+ =?utf-8?B?Vk5leU5WcVBUdXErRC9ZQ2dzdlN4alVyOXpReVFncDZ3ZVlQZE5qTlJiazl6?=
+ =?utf-8?B?dWJGcFBDWUZGdUkrMDhmV0hEVXprSVFMN0lHaEZ0WTJ6TnZiZHpjUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7f9ba212-ffd5-48fb-8686-08df5a8bc223
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:14:05.7328
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:14:01.4717
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7eB7zcXBJbsnvKEr1e0ii/bCfqEYnyoCgF5G287R8obGCGIzxm3+HMxmAiRWKyfomdJ2ZU8vu3UC5u4Vo74Xbv/oWYm0q14s1Ri7spuwVG0v+fqIvIb1AAuLxYZjADRZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8775
+X-MS-Exchange-CrossTenant-UserPrincipalName: UtUcxlSjSEgzpGYM571MufQ4ypCmB+j10uSzQZlqsKwSps772L+1T8ZN2b7pEmZ+IRFm4X50lHMcEih99dYDnA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8335
 
-From: Wei Fang <wei.fang@nxp.com>
 
-Some NTMP tables have their entry IDs allocated by software, and adding
-a new entry to them follows the same logic: look up the table ops,
-allocate the request buffer, fill the common request data and header,
-then issue the add command over a CBDR. Adding such a table today means
-duplicating this boilerplate.
 
-Introduce ntmp_add_entry_by_id() to factor out this common logic, along
-with ntmp_table_ops() to select the table ops by table ID. The update
-actions are passed in so callers can request the needed element updates.
+On 13/12/2026 16:24, Fernando Fernandez Mancera wrote:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
 
-Convert the MAFT and ETT add paths to use the new helper. More tables
-will reuse it later.
+[..]
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
----
- drivers/net/ethernet/freescale/enetc/ntmp.c | 185 +++++++++++---------
- include/linux/fsl/ntmp.h                    |   3 +-
- 2 files changed, 100 insertions(+), 88 deletions(-)
+>   config MLX5_CORE_EN
+>   	bool "Mellanox 5th generation network adapters (ConnectX series) Ethernet support"
+> -	depends on NETDEVICES && ETHERNET && INET && PCI && MLX5_CORE
+> +	depends on NETDEVICES && ETHERNET && INET && PCI && MLX5_CORE && IPV4
 
-diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 1a33d88a94876..ddb97f6009e51 100644
---- a/drivers/net/ethernet/freescale/enetc/ntmp.c
-+++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -640,6 +640,76 @@ static const struct ntmp_tbl_ops *ntmp_get_bpt_ops(u8 version)
- 	}
- }
- 
-+static const struct ntmp_tbl_ops *ntmp_table_ops(int tbl_id, u8 version)
-+{
-+	switch (tbl_id) {
-+	case NTMP_MAFT_ID:
-+		return ntmp_get_maft_ops(version);
-+	case NTMP_IPFT_ID:
-+		return ntmp_get_ipft_ops(version);
-+	case NTMP_FDBT_ID:
-+		return ntmp_get_fdbt_ops(version);
-+	case NTMP_VFT_ID:
-+		return ntmp_get_vft_ops(version);
-+	case NTMP_ETT_ID:
-+		return ntmp_get_ett_ops(version);
-+	case NTMP_BPT_ID:
-+		return ntmp_get_bpt_ops(version);
-+	default:
-+		return NULL;
-+	}
-+}
-+
-+/**
-+ * ntmp_add_entry_by_id - add a new entry to a table whose entry ID is
-+ * allocated by software
-+ * @user: target ntmp_user struct
-+ * @tbl_id: ID of the target table
-+ * @entry_id: the software-allocated entry ID
-+ * @entry: the logical entry data to be packed into the request buffer
-+ * @ua: update actions applied to the entry, 0 if none
-+ *
-+ * A generic helper for tables that add a new entry with a software-allocated
-+ * entry ID. It looks up the table ops for the current version, allocates the
-+ * request buffer, packs the entry data and issues the add command over a CBDR.
-+ *
-+ * Return: 0 on success, otherwise a negative error code
-+ */
-+static int ntmp_add_entry_by_id(struct ntmp_user *user, int tbl_id,
-+				u32 entry_id, const void *entry, u16 ua)
-+{
-+	u8 version = user->tbl_ver[tbl_id];
-+	const struct ntmp_tbl_ops *ops;
-+	struct netc_swcbd swcbd;
-+	struct netc_cbdr *cbdr;
-+	union netc_cbd cbd;
-+	void *buf;
-+	int err;
-+
-+	ops = ntmp_table_ops(tbl_id, version);
-+	if (!ops)
-+		return -EOPNOTSUPP;
-+
-+	swcbd.size = ops->req_ua_len;
-+	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
-+	if (err)
-+		return err;
-+
-+	ntmp_fill_crd_eid(buf, version, 0, ua, entry_id);
-+	ops->pack(entry, buf, NTMP_AM_ENTRY_ID);
-+	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(ops->req_ua_len, 0),
-+			      tbl_id, NTMP_CMD_ADD, NTMP_AM_ENTRY_ID);
-+
-+	ntmp_select_and_lock_cbdr(user, &cbdr);
-+	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
-+	if (err)
-+		dev_err(user->dev, "Failed to add %s entry 0x%x, err: %pe\n",
-+			ntmp_table_name(tbl_id), entry_id, ERR_PTR(err));
-+	ntmp_unlock_cbdr(cbdr);
-+
-+	return err;
-+}
-+
- static int ntmp_delete_entry_by_id(struct ntmp_user *user, int tbl_id,
- 				   u32 entry_id, u32 req_len, u32 resp_len)
- {
-@@ -714,41 +784,11 @@ static int ntmp_query_entry_by_id(struct netc_cbdr *cbdr, int tbl_id,
- 	return 0;
- }
- 
--int ntmp_maft_add_entry(struct ntmp_user *user, struct maft_entry_data *entry)
-+int ntmp_maft_add_entry(struct ntmp_user *user,
-+			const struct maft_entry_data *entry)
- {
--	u8 version = user->tbl_ver[NTMP_MAFT_ID];
--	const struct ntmp_tbl_ops *ops;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	void *buf;
--	int err;
--
--	ops = ntmp_get_maft_ops(version);
--	if (!ops)
--		return -EOPNOTSUPP;
--
--	swcbd.size = ops->req_ua_len;
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, &buf);
--	if (err)
--		return err;
--
--	/* Set mac address filter table request data buffer */
--	ntmp_fill_crd_eid(buf, version, 0, 0, entry->entry_id);
--	ops->pack(entry, buf, 0);
--
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_MAFT_ID, NTMP_CMD_ADD, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err)
--		dev_err(user->dev, "Failed to add %s entry 0x%x, err: %pe\n",
--			ntmp_table_name(NTMP_MAFT_ID), entry->entry_id,
--			ERR_PTR(err));
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_add_entry_by_id(user, NTMP_MAFT_ID, entry->entry_id,
-+				    (const void *)entry, 0);
- }
- EXPORT_SYMBOL_GPL(ntmp_maft_add_entry);
- 
-@@ -1460,17 +1500,32 @@ int ntmp_vft_delete_entry(struct ntmp_user *user, u16 vid)
- EXPORT_SYMBOL_GPL(ntmp_vft_delete_entry);
- 
- /**
-- * ntmp_ett_set_entry - add a new entry to the egress treatment table or
-- * update the configuration element data of the specified entry
-+ * ntmp_ett_add_entry - add a new entry to the egress treatment table
-  * @user: target ntmp_user struct
-- * @cmd: command type, NTMP_CMD_ADD or NTMP_CMD_UPDATE
-- * @entry: the entry data, entry->entry_id selects the entry and the
-+ * @entry: the entry data, entry->entry_id is the entry ID and the
-  * configuration element data provides the values
-  *
-  * Return: 0 on success, otherwise a negative error code
-  */
--static int ntmp_ett_set_entry(struct ntmp_user *user, int cmd,
--			      const struct ett_entry_data *entry)
-+int ntmp_ett_add_entry(struct ntmp_user *user,
-+		       const struct ett_entry_data *entry)
-+{
-+	return ntmp_add_entry_by_id(user, NTMP_ETT_ID, entry->entry_id,
-+				    (const void *)entry, NTMP_GEN_UA_CFGEU);
-+}
-+EXPORT_SYMBOL_GPL(ntmp_ett_add_entry);
-+
-+/**
-+ * ntmp_ett_update_entry - update the configuration element data of the
-+ * specified entry
-+ * @user: target ntmp_user struct
-+ * @entry: the entry data, entry->entry_id selects the entry and the
-+ * configuration element data provides the new values
-+ *
-+ * Return: 0 on success, otherwise a negative error code
-+ */
-+int ntmp_ett_update_entry(struct ntmp_user *user,
-+			  const struct ett_entry_data *entry)
- {
- 	u8 version = user->tbl_ver[NTMP_ETT_ID];
- 	const struct ntmp_tbl_ops *ops;
-@@ -1480,9 +1535,6 @@ static int ntmp_ett_set_entry(struct ntmp_user *user, int cmd,
- 	void *buf;
- 	int err;
- 
--	if (cmd != NTMP_CMD_ADD && cmd != NTMP_CMD_UPDATE)
--		return -EINVAL;
--
- 	ops = ntmp_get_ett_ops(version);
- 	if (!ops)
- 		return -EOPNOTSUPP;
-@@ -1499,59 +1551,18 @@ static int ntmp_ett_set_entry(struct ntmp_user *user, int cmd,
- 
- 	/* Request header */
- 	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_ETT_ID, cmd, NTMP_AM_ENTRY_ID);
-+			      NTMP_ETT_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
- 
- 	ntmp_select_and_lock_cbdr(user, &cbdr);
- 	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
--}
--
--/**
-- * ntmp_ett_add_entry - add a new entry to the egress treatment table
-- * @user: target ntmp_user struct
-- * @entry: the entry data, entry->entry_id is the entry ID and the
-- * configuration element data provides the values
-- *
-- * Return: 0 on success, otherwise a negative error code
-- */
--int ntmp_ett_add_entry(struct ntmp_user *user,
--		       const struct ett_entry_data *entry)
--{
--	int err;
--
--	err = ntmp_ett_set_entry(user, NTMP_CMD_ADD, entry);
--	if (err)
--		dev_err(user->dev, "Failed to add %s entry 0x%x, err: %pe\n",
--			ntmp_table_name(NTMP_ETT_ID), entry->entry_id,
--			ERR_PTR(err));
--
--	return err;
--}
--EXPORT_SYMBOL_GPL(ntmp_ett_add_entry);
--
--/**
-- * ntmp_ett_update_entry - update the configuration element data of the
-- * specified entry
-- * @user: target ntmp_user struct
-- * @entry: the entry data, entry->entry_id selects the entry and the
-- * configuration element data provides the new values
-- *
-- * Return: 0 on success, otherwise a negative error code
-- */
--int ntmp_ett_update_entry(struct ntmp_user *user,
--			  const struct ett_entry_data *entry)
--{
--	int err;
--
--	err = ntmp_ett_set_entry(user, NTMP_CMD_UPDATE, entry);
- 	if (err)
- 		dev_err(user->dev,
- 			"Failed to update %s entry 0x%x, err: %pe\n",
- 			ntmp_table_name(NTMP_ETT_ID), entry->entry_id,
- 			ERR_PTR(err));
- 
-+	ntmp_unlock_cbdr(cbdr);
-+
- 	return err;
- }
- EXPORT_SYMBOL_GPL(ntmp_ett_update_entry);
-diff --git a/include/linux/fsl/ntmp.h b/include/linux/fsl/ntmp.h
-index 8ed18d83b669b..6659a1f0b75ff 100644
---- a/include/linux/fsl/ntmp.h
-+++ b/include/linux/fsl/ntmp.h
-@@ -281,7 +281,8 @@ u32 ntmp_lookup_free_eid(unsigned long *bitmap, u32 size);
- void ntmp_clear_eid_bitmap(unsigned long *bitmap, u32 entry_id);
- 
- /* NTMP APIs */
--int ntmp_maft_add_entry(struct ntmp_user *user, struct maft_entry_data *entry);
-+int ntmp_maft_add_entry(struct ntmp_user *user,
-+			const struct maft_entry_data *entry);
- int ntmp_maft_query_entry(struct ntmp_user *user,
- 			  struct maft_entry_data *entry);
- int ntmp_maft_delete_entry(struct ntmp_user *user, u32 entry_id);
--- 
-2.34.1
+For the mlx5 part:
+Acked-by: Tariq Toukan <tariqt@nvidia.com>
 
