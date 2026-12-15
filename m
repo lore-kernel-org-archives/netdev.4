@@ -1,108 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324851;
-	b=PPEUENU9WEfDLPxpat/ZjiexmsPLIRAefAOUyTOsfU4z4OlsBomRacGZ8dxViZYxkIx4
-	 wS0m9rMNzcBK55haI8Me1cfyrGUU9mLIQe9BM4lLpwnGAuU9uPmxDdOmWjdqCDXcPDMFM
-	 1hZcuPqGOgQsUut1w/tFYjNE8mpQh+DkpNBXMILjt8hGK11tQdlbstC0R4sP2/Tj7oGb5
-	 n9kgnGMXXm/9Kh+IB9d7DO9a+R0XJ+SqiOnT3M272chGKY4p2eHrhEx77TfdnbEM8655B
-	 Fqc3gnMQBMphn0DrW1sDA7Rj0VDgkSqx7gt2/tVQlJZDbJHdgn4K00Pl5Lo/GO2AIdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324851;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-	b=LrAhdYg9a8ujuCGhKMWevMQTZZ9yoput3ZjMpPl5q1k+7WwoSNJNFkbjDM3FoeSx/UpC
-	 1BxGxbwTooIx9rmt5N/zLHrXVy3BMZrp/ug5xL8I/wI0B45uADiwJbSi55aguMhLI+959
-	 DpBJcklepktX1fufr/3XnCIXIaIHz+k23DIKEaGR3zpGJF7p1RKC725RuUs7hJhYyWQm5
-	 BD7Xxofu37UYWq4GrFvAvnu9v2XGjFwsXZbqTxqtCC2vdAPdamgDFF3PzFrDrEWZ1G5lT
-	 uEMbYQwEpOP6Kg7326IgUCY+YiB2ZHlRjtKbnR2PqNspznh415jhPxWECz4TufONyWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZQekFTR7;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BohoJ4Q0;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797325115;
+	b=FHrrKQwf+rTWFjjbprg5ONoze4Bckgl1Bv2qMT5N4BnnZG6JAbdfSGPKat2js+XfuVXW
+	 Ik5Qb5/S4gKWUTz+H7yhazZFmcU2jZAWLwXLZyffvox1oRjSN7lS2UYQR4XNek7aojtru
+	 YOV6UfZ2mKrLN1vXdcgdzT8wmcKLPjphwtjsx0zOPLHO7ejMxPhekba8wCpV0b8PG5VnN
+	 uXWqzte3wgmjNpmojrGsApR+meAqPrstyrHOOJTM1Efni/YGyO/0Iv8U7NyhCV47Q+0Es
+	 QoLW0DquT8hCEptnFit6aFlhCw3yZqusLUfN89nr+gzP101d+L4PQNwpZBuum6FIrnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325115;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hNuCz+dlqNij1ALWJbcSnsWxaek3nR95LVrRHiEDBKg=;
+	b=WUv7qUyNMFDKOW1f9dRRXIbxwPaz/kauGTwWSV03Qff91JzNV6CmghjLhQE5fnDF7MqK
+	 oq3Mw0uH3hGkkKlQe2p2d4mVlvTk0+j9q/Xr4M1zLadNgDNXTFmgkhThRx3ZRjSWzSpld
+	 INTtSUDHoxmMBQt1x9PbyAyb0B+oB/965WxYpyR2+RYubfi6wsvPe/KPnXzokjzqKIkxU
+	 KH94ne1dUXpRU66aIdMKRK/osmVSWmBIuq5fAZu1vuh77iHnvQkIoCRznHIlizZEPHufH
+	 UtMu1PdmHjnQpIe8EX8daDg5X7VeNEHAI7wTigStLSf0Z7v2y9a3IjdgKYywxSjBhqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="NX0/gLGU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.1
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012001.outbound.protection.outlook.com [52.101.43.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C116606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:54:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C116606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76980606A31D;
+	Tue, 15 Dec 2026 08:58:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76980606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZQekFTR7;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BohoJ4Q0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797324850;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-	b=ZQekFTR7k0YZwQ3a8CHeI/Dv1aIZVixUctWwZuK7JlWd4MiYVq5I2OLXc0lCZNAX86dyk4
-	aGG7ZlHYEckpYoC1/YV25S5NWjHxhdMoP+I6T8CQM0Li8/FvwrB+2k1TXxAQkw3jiNaHBI
-	A6ezUx5Do0yuCeAC+7pVR+DUHp/P/fs=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-122-1jQAy7s0Ou2PnVfJ-X0Bwg-1; Tue, 15 Dec 2026 08:54:02 +0000
-X-MC-Unique: 1jQAy7s0Ou2PnVfJ-X0Bwg-1
-X-Mimecast-MFC-AGG-ID: 1jQAy7s0Ou2PnVfJ-X0Bwg_1797324839
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4deca7972c7so418826f8f.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:54:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797324838; x=1797929638; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-        b=BohoJ4Q0q4ZfPKSbODMpV50DJdYMc4msWMsZ5VXtB5K+zRGdldFBBBKHu7tpQVj6or
-         j8D3FvYcrUo3ZhUI5fYElLLL14H/RYPYUeo8uUcmir3uUABGuN3dl6nXYvAVmIFe/xnp
-         awNGKQcRhD8Jlvo5EAKtdRgCBktNSJdD6WaSYmx0Tr82g02Ti9XID8Oh6pSQLxLAeQGU
-         o7/pM8jIdgXK1WJ23byNJovHq5ojalMrwvb6aRZSCq/oCV/sym6UNZChX9LsnW0Os7Uh
-         LQrAGhPhMJcYJZ54nf5bWM22wQj/REKvNGxzn09a3oUK7JbmJP6a3u32xYnskBfVMbJW
-         urpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324838; x=1797929638;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-        b=lsBpNfd1u3tyv6ewDLoxvd0xaBoAdBJmQ2YcG4mayMT1QKgeSsli6pO/5tm7s1wc0T
-         HVkOdKp6ZYmPmQG9DoummDw8Y5ADWlhH2qB5/vISue7GTad9h9MiayZDOJsvb6VW8SNu
-         V1AE21i1nMt1xbRu5bbx5dX+c8cTZjgLfZDns3e8DpUkF44WMfkPWO2YAoPIh7Sm7cY4
-         L4Nvc9/to9equqHw6BF4X4micthg4+sEGNWP16LfUfh169LIn23KTV0ODguEv8vfvcmy
-         AVC2TNqCi17fagMwqrItfxRDaNDJgnI8BCwlK2AriFRyZoAKVZtvAKOHN5094LGBaFEa
-         2Mbw==
-X-Forwarded-Encrypted: i=1; AL+hErFcxtCJgLHcKT6WKEXCqQmAnChEt2Ugmf6ZevuNPHon6xMahDkOZD5w+lHmQ/9lSOBhrgrRNCs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9hYlLaQUfwl8Bdc/7334rET6OXI2kBkVSh6ylmw71r67d2BFF9
-	8LUYpg/qr0Fv1MP8bfGSHq/k+pmUx8hC6OQdBeuu0m83U6Ulpe60Ha3iWw+G0xwUo87nhsYTuIs
-	64GSL4jeSnX590Dj942Gu9H9s8Dhk4p5baGL4RLMiXfWeYS8o5S6WkEjSsg==
-X-Gm-Gg: AZFdTZdvMsgj/ABQGxuG169t6H+UPIqLDJBDYR9o6sk/wt9kKPhujpkJahbngAJc5YB
-	sLdnGef/yQv3CTmpXt9MzCMrQ15geGX2RNNsy1xtSg0V7pyHGBaGhonSWouMJs3ujsRfnpsrAcy
-	3HRBUXfrkqfbfUij+CNEGSOP6L3fW27EmLMPW0dh47W0Pd+Wvy8Zof3GCmZKir7JZbT3i0yA/ZF
-	aADLRNS0R0D/k33fJTkVndcENWCJd0XOrIHDVsBikOb/zm648Z5p59DZk+Gjpnm8pnW1yrt65Rj
-	Xu0OUJYobpfGzq0qz4mYUqsdppzsJa0vAwSFGuuSHIAKfpsXHAiAZ/49qvgDYFeJzKmjdGDo0s5
-	MIrX/qj0cW8QQZ8L/3k7X+Ip4iQQfQ9CE9zkvOlSHo2BCdTVzanHi0rSGz2OrA9frVfoCUTu21W
-	SafvdLLUxnPPFtA4VvVpB+baizHvFeDEuBiK+I7+6tRoN0Kj2ieQQ7OLU=
-X-Received: by 2002:a05:600c:8b63:b0:4bc:2f11:a0a1 with SMTP id 5b1f17b1804b1-4bd8c1cea63mr22582035e9.10.1797324838575;
-        Tue, 15 Dec 2026 00:53:58 -0800 (PST)
-X-Received: by 2002:a05:600c:8b63:b0:4bc:2f11:a0a1 with SMTP id 5b1f17b1804b1-4bd8c1cea63mr22581545e9.10.1797324838184;
-        Tue, 15 Dec 2026 00:53:58 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28af70b3sm318036585e9.5.2026.12.15.00.53.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 00:53:57 -0800 (PST)
-Message-ID: <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
-Date: Tue, 15 Dec 2026 09:53:56 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NX0/gLGU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hOuvYtRZQ/OH1Q+9/oNQMp8MVH0WTmNfZ+OZ6+wKzONCRrQiC3Opo8QkBpkNITQA83Rd0mpeiehRKQbs4SPothILjwQYI0oAXCcEtwPNA0b3Rn1r6kuKuqSX5D+l5BMfKls2x9SjYTFk4rWIMqTFgVS3YUW4TfbtDCCj4qMAxLD7Z1y83acYoRp9VH1HXhX0fH61lxg2BQv83zmkffvod+cPgYakDn3nagIwlBAKv9rMmVtEAFr8L3d9EvyvL+epqlJtM181oA13L25aQ4FeOKJ9QwCT72/c0gzbdkwxKIt/ZzxS/hkW4TPTQ3ghgHx/65vtimqNJ+Ok1faFdeovog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hNuCz+dlqNij1ALWJbcSnsWxaek3nR95LVrRHiEDBKg=;
+ b=gLgjhsb/952Bmp7Of/cjlvcAmdxW1zMDM24TnxiBFERnYGPZ8YCSIc0SpUDx7bX9juL1gnVrYOoCj9MerN7oluoVghfoshmrOuh2urcfFjo3iGilYXlKzypL4KUzXoW4zKo3r3MtaeTDlob/3zCblkwQj9z2/QubU/208EvTPA/zp1lgds2UT7iiAYQuzvRS9bExERtLkmFuPgAA7HTLS5MNMJkDlHmwq+NMY1s/QMoozGKZjoxFCBIPlyRxSshyN7pYK9Qt9lKwx8OGndNr1NQ9VrvDXZENDAd6wQaeC/Rsbvglc+X8XStMkvGvXL3vdepA7ErbkI48C3fTx2Qayw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hNuCz+dlqNij1ALWJbcSnsWxaek3nR95LVrRHiEDBKg=;
+ b=NX0/gLGUZWV1pCZmj0iflqSEciCNx7C7Nnk4XsMoA1U5uV+xUnIfCkJfKnuT8c0flHURF4m+cVC0A+doAEM+Lphy2NBQt+OXnOLJIQekWMKFMfvEWevdXe+WR3g7ORos6261jS6CRLRJ2T5weMaPAhQBSoVNxcfMzVbMueXkIcCiTam9XG/QhCcLiwrAZ4QgtpAZ0AJ/HjhLP6n94zyEblbiCgH4OVwhYhePLBp5+2S6h6hs5T4uS29aScrB8I9SnqJ2qyOjfIM2Fqpf6aSbR6HyyEH3gYqRmmFao1BZpKPbaKr+cx6mT58tDVrCib/FXyV4objpcwE5pYgb+L2DFA==
+Received: from SJ0PR13CA0083.namprd13.prod.outlook.com (2603:10b6:a03:2c4::28)
+ by IA4PR12MB616689.namprd12.prod.outlook.com (2603:10b6:207:12a::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 08:58:31 +0000
+Received: from CO1PEPF0001885B.namprd02.prod.outlook.com
+ (2603:10b6:a03:2c4:cafe::53) by SJ0PR13CA0083.outlook.office365.com
+ (2603:10b6:a03:2c4::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Tue, 15
+ Dec 2026 08:58:30 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CO1PEPF0001885B.mail.protection.outlook.com (10.167.249.244) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 08:58:29 +0000
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 00:58:13 -0800
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by rnnvmail205.nvidia.com
+ (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 00:58:12 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.8)
+ with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Tue, 15
+ Dec 2026 00:58:07 -0800
+From: Tariq Toukan <tariqt@nvidia.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+CC: Carolina Jubran <cjubran@nvidia.com>, Chris Mi <cmi@nvidia.com>, "Cosmin
+ Ratiu" <cratiu@nvidia.com>, Gal Pressman <gal@nvidia.com>, Kees Cook
+	<kees+treewide@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	<linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>, Moshe Shemesh
+	<moshe@nvidia.com>, Or Har-Toov <ohartoov@nvidia.com>, Parav Pandit
+	<parav@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Shay Drori
+	<shayd@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
+Subject: [PATCH net-next V2 0/2] net/mlx5: Add controller number to SF and VF phys_port_name
+Date: Tue, 15 Dec 2026 10:57:32 +0200
+Message-ID: <20261215085734.835083-1-tariqt@nvidia.com>
+X-Mailer: git-send-email 2.44.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,47 +120,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 0/2] net/mlx5e: Count frags freed by XDP on every path
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Dragos Tatulea <dtatulea@nvidia.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Cc: Stanislav Fomichev <sdf@fomichev.me>, linux-rdma@vger.kernel.org
-References: <20261210192746.3190572-1-bjorn@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261210192746.3190572-1-bjorn@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF0001885B:EE_|IA4PR12MB616689:EE_
+X-MS-Office365-Filtering-Correlation-Id: 264b0187-1e58-4b80-4e7e-08df5a899709
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|7416014|56012099006|11063799006|6133799003|13003099007|18002099003|261022105027099003|261021123027099003|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	gbG2zyxkWdcVkESs8MDBsCGq3bGMht5iodtI54lOgH+OPvfseOT27ftNazOzEDAg1zZcec7TfCONARXug10EccoVAbGd5jI3BloeVesZQqSKXxdTOLpyFXwC8/2qLGC/VQqrNlQDzNmDORSewRVeGvNa4zci8h23hGRz4tiwImgEdGeE68Kx8lRCfj4eXD8S+uKGKJbL1XA4450YM6QLoXopgDcDAf3pQOo//cMmxBNCcFyH1d3odOKX8wehT4DzSGNNuuQrZPYlKi87JB6tCLTAqWntGT6JfoTYHMuOy/el5a8DFwpvfwZRmbU2mxQq+uWsVRA1/t8lkdRUC08fbfj3WKNXGCqguEB2yLO/4UDUvZWGIFkZSLx1H1QW97ML/Ep2isLfC9oLhtnSolHmFoB0zH2db6MjJ2Jbl2CZHd51+PThYNzryACiEysYEFlthVmg3lVdv4RZLbFn4Gsr4zEIW1bOD46qoVte3gt7YeEHbkXSOS4J4mdTvh8xeoh5TEtjN0mCddDpDhWnxpPW8kwrhXveho2cEr9Qq6GdRAo0enYVRsfeR7Z/mTTOBUkyWZyT5zLh01jqQbg9mmEPL3m6ERZhXqWMOTff6zoOHDjhvpGvleMr8LaTNj3MQxcVU5nWB9mPVn2H0PF6f5SCVHepiXbfxrCGLp+rTcuui9lwea2gcLObqpkPYRagVrEK5nYCZD75TvSDT9OQ5YTCAg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(7416014)(56012099006)(11063799006)(6133799003)(13003099007)(18002099003)(261022105027099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	KEPY9lsxNzdWlGNYATQDqjEj0VfzhPp6kiC82GuFu9FuDaA021kBNbE6MINLRQLtyDNBq+jlMzndnGm3i9sjJ/oGlkg7creZ9LO84npot0OHbxG6yknS+J4gYy2vi1VpO8rStVcbJsG2BUj360kPPh3C+nY5b00+5HZdXU1V7ZMTtURGac0PT9tUay4KQoBLifVeGC/9Ro9zpQcl+Shl+WNMYc3NE8DhOw1x6+7IrDB8+eZeZ0EOLfZXPJf2kg7b+IvJ2zrzjylYmlhq0VJGHXCYuDwIoFPg67zJcFWpVylc/GUh6bxBNgTPk6yQM6sFROHMIX678N/SPYRz11Ee9aHcJ6m8W0U+/TFOrle4NxEkLOCOgj+bF7EgH8JuQiMnyhFs6oTpMN7v2k2e70Yk5owFwGB4kVRntK5OHLkVG+7tS4r/PsllihmU/8enAP9C
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:58:29.9696
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 264b0187-1e58-4b80-4e7e-08df5a899709
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CO1PEPF0001885B.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB616689
 
-On 12/10/26 20:27, Björn Töpel wrote:
-> An XDP program that frees frags of a multi-buffer packet, with
-> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and then drops the
-> packet or passes it without frags, makes mlx5 drain one page reference
-> too many. This is a sibling of the bug that Dragos fixed for transmit,
-> redirect and pass with frags left, in
-> 
->    commit db25c42c2e1f ("net/mlx5e: RX, Fix XDP multi-buf frag counting for striding RQ")
->    commit a6413e6f6c9d ("net/mlx5e: RX, Fix XDP multi-buf frag counting for legacy RQ")
-> 
-> Patch 1 fixes the remaining cases for the striding RQ, patch 2 for the
-> legacy RQ.
-> 
-> On the legacy RQ the warning comes from NAPI, once per packet. On a
-> host with a serial console, a burst of them stalled RCU into a panic.
-> 
-> Both were reproduced and tested on ConnectX-7, at MTU 5000, with a
-> program per case, on both RQ types.
-Since both patches here address issues present since day 1, are entirely
-sashiko driven, do not look critical, we are very late in the cycle, I'll
-move this one to net-next.
+Hi,
 
-/P
+This series by Chris adds the controller number to the phys_port_name of
+SF and VF representors on the non-master PCI link of a BlueField-4
+Socket-Direct topology.
+
+Today the controller number is omitted from phys_port_name when it is 0.
+In a BlueField-4 Socket-Direct topology there are two PCI links under a
+single eswitch, and they have duplicate function numbers (pf num) and
+SF/VF numbers. As a result, SFs/VFs on the two links end up with the
+same phys_port_name, for example pf0sf0 on both, and cannot be told
+apart.
+
+Patch 1 is a preparation patch. It passes a pfnum parameter through the
+SF hardware-table allocation and free call chain, and stores it on
+struct mlx5_sf. This is plumbing only: pfnum is not used for hwc
+selection yet, and the controller/pfnum validation is unchanged.
+
+Patch 2 gives the non-master PCI link its own controller number, read
+from the MLX5_PCI_PF_TYPE_QUERY_PF entry of QUERY_ESW_FUNCTIONS as
+host_number + 1, so that its SFs/VFs display the controller prefix.
+Since the self PF and a satellite PF share the same controller number,
+pfnum is used to locate the right hwc table. With this, the SF on the
+second link is named c4pf0sf0 instead of pf0sf0. A user can create an SF
+with the device controller number either specified or omitted, and any
+other controller number is rejected.
+
+Regards,
+Tariq
+
+V2:
+Addresses below sashiko comments
+- Reject an explicit self controller number when phys_port_ctrl_num is
+  0, so it matches mlx5_esw_offloads_controller_valid(). Remove the
+  stale "Local controller is always valid" comment.
+- Add mlx5_esw_sf_is_external(), since a non-zero controller no longer
+  means an external SF. Use it in the esw changed event handler and for
+  arming vhca events.
+- Record pfnum in the SPF hwc and match on controller and pfnum when
+  looking up the table.
+- State in the commit message that the device guarantees pfnum is unique
+  per controller.
+- Rename controller_num to ctrl_num and phys_port_cnum to
+  phys_port_ctrl_num.
+
+Not addressed in this series:
+- devlink port attrs are not refreshed when the shared FDB is created or
+  destroyed after a port exists.
+- port_new can race with shared FDB create/destroy.
+
+V1:
+https://lore.kernel.org/all/20261125212032.243064-1-tariqt@nvidia.com/
+
+Chris Mi (2):
+  net/mlx5: SF, Pass pfnum through the SF hardware-table allocation path
+  net/mlx5: Add controller number for SF and ECVF phys_port_name
+
+ .../mellanox/mlx5/core/esw/devlink_port.c     |  24 +--
+ .../net/ethernet/mellanox/mlx5/core/eswitch.c | 143 ++++++++++++++++--
+ .../net/ethernet/mellanox/mlx5/core/eswitch.h |  26 +++-
+ .../mellanox/mlx5/core/eswitch_offloads.c     |  17 ++-
+ .../mellanox/mlx5/core/lag/shared_fdb.c       |  58 +++++++
+ .../ethernet/mellanox/mlx5/core/sf/devlink.c  |  61 ++++++--
+ .../ethernet/mellanox/mlx5/core/sf/hw_table.c |  62 +++++---
+ .../net/ethernet/mellanox/mlx5/core/sf/priv.h |  12 +-
+ 8 files changed, 337 insertions(+), 66 deletions(-)
+
+
+base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
+-- 
+2.44.0
+
