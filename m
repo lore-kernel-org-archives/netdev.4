@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353472;
-	b=CoasIb3PVGBSGULEaVcXMCbb28puUMDZVPPpi5czLtwuJR+6sfLRExHR3yKN/Y2w2IYC
-	 IoAVSPq04gQVbJUwoKQ8EMuUnPEiEE9TCcStMRcBiGyLDJumDvMqcSeadeA2rx0zy5CFM
-	 McHx8Y3G9X2kdtbEAXd0GrZm3CMB0VmFwoRzI1OYVDrmfS+YfQ5kQc4RbjliWy2ZM+eS3
-	 wSU1gxrojnooQeoGa6JnYc/MDvipXCbNjOrTwitnOuoWnsX7DMolUNbGD4DKQi0Vu5Xtk
-	 vtphcnBKUQgJ0OY4L1AMLaBuhK5JGBmA1df2kNk8QeRyuktJ6NFjC0LeGMueoegN/Nw==
+	t=1797353609;
+	b=l3xsHIJBouiZI3C5g7Xk7giKX/lA5+6ZVUoK5HXw9X8MEHtgj7ivfllyrbirvWUOJjz2
+	 2+n+UGHaOKzma/So/SJwLQ7+ceTXyQj4lgUBhF5TfZI/QsMMguaVemepNCM2ethJJ1WLo
+	 MLSsa2QXgZ3jdVOt6NUSD2Q/TWJrBAN0z926IZf1blxLUziNtz/0W8azF2YiuGt9+Zrgz
+	 1ilP6sCvVRVbQ1HJ21/rjas/GCMwt/S+sWYt6cLrrPaGcpg8kkSFxthE+mZytOT1DhGOr
+	 PP+m80CCiR9ATOAWEgnkj8GB5ckbxO+c9aCJj4R7H+X1VnDgciU//v/kmzUqeIkea1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353472;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1KPoxyO8YWH6l9CbpteC0fbDxb/Y7SFaBJ9VXXXFO68=;
-	b=P3rIYpWKsVq4Unjx5FEeEn1SD3DcavD/VbHaKaPaM82cepu3UzubzrU1CE1fDkSIvdUQ
-	 Cs04KfXixzTaRa4png48Zm76Zyi7+Cs/D6cyzKYwRIKslBrodWKsvTzLSZNas7ZKQb91p
-	 5252dR1zB//S1L99Rds/0jU1wqJVCRcGRnVfxog6OrxmKm/jxyZ/BfZNq95rHX3+afSbp
-	 qHrjxvDIY+4eBGJxnkfDiQNNU4YizUDG9q1LJRnONP/kvxPmQ1tEfLX58N2IQSCGOOFjz
-	 eab6bQjuV8owJ6uvhcA8LLn2qkcaZmTkA45GQjyOnvmRCDnhwHlF7UvcGITB+4QnsHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353609;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=y3lMiXkbggd6R+LKMKuCZxwP16h/0AsOBu66fT7c0DQ=;
+	b=B9CIod1/FbGIiBgkEVmLw2tB8u0Lgf3cl2JtoH6E5K6ai1XWVciAKCqHYcLtpLopKBev
+	 /3jX84G3TvcU/kL7lIhZiWGTlkMty4L8P6AHmHm13FTkJgOo71FtngCfj0Naw+7mle/mo
+	 KeevalR3pejHlUChet2HqbMDsjep+ZSxh2H1j3R6P1cLOfLEKQsxFg6Xm80hAaz3JnVIR
+	 Cm3C6d5DApkSfRoW//IJGyjEdmYfLzDo/4WC9LSynp7/dqxK4pYSr4OQ88gtFRUDkeHhY
+	 jQNqTUyb4ovwrKC/WvNUFsVBq62QzvTWnkWnhlOEABWH2LXayWyrBVSV1Wm1uWoE/Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M9eNzFdK;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF903606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF903606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18177606A31D;
+	Tue, 15 Dec 2026 16:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18177606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M9eNzFdK
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso500841a91.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:51:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797353471; x=1797958271; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1KPoxyO8YWH6l9CbpteC0fbDxb/Y7SFaBJ9VXXXFO68=;
-        b=M9eNzFdK3urCtoaFviaRpop898eK3j86Hn4izQOyOzuCVBFPIUphePW7JgOvWoJchR
-         wYa0+kWO9l3IW6A6gATR3CGC3qvcYmApwqvi5tSc/gQJH9P9UPpnuutzxMAzx6N3p2hJ
-         evxjF6CKBqwoxg2FWdZ+MwRcLtyEBzK63kUH1GIPejSlAfs37IKksOXgj1VF4Xk85D0D
-         scM6M/1YVAWYJ3HPIh6kQsYqqG/KYLjNfehKKmy46UH90Ic3FuSIuzKEcvF96EDVh7vm
-         pb4U2wmK0HQpBJNA088WDmVVIRBbSLhLaT4KuMEmjVM93X3X+r/JhZWahs1LmG0FnWbt
-         n1wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353471; x=1797958271;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1KPoxyO8YWH6l9CbpteC0fbDxb/Y7SFaBJ9VXXXFO68=;
-        b=JhZzWN+0iCT1lZNvmTd8izhfFWhsor//fQ40A5Uml8sAdDBiQkZZR7uIqGYltRxr0l
-         gSrO9XaIqs93aLsnpOMXRfYWDzSl1wTCLxTf802ayzxGrrZNfAIbfBU9PJ6vH2MIjDAb
-         pMP31/zlT8R8W8Q6+MQ1pSq0LO1RW7xe5xqTVI3cy6rKyBniQUp9yrmLcB/695ynifpY
-         V5vWCaK1dxA+ma8BxHeC58VSDWHtxWkubBBL+DWOchAx1vkODodqzAs5snREcxKIKnRS
-         oMgoSfqzLeHPRw880Gjewnsz7zH5FScMLw+CqTyF7PoQR2+iJoTN3laOPuYyECNqxbbJ
-         veNw==
-X-Gm-Message-State: AB4q+uHUGuGidaBrfVbn1d0PhmHjw1snfK1U8vupwPR+z61Xfn+dhAsN
-	xYnr7ZLOr8lTBTRpk1xAfcydxe63C48/i4oCGM2n7L/clkdXVzKOzylbvfpNn9dWo1p8vXcjD38
-	BvYnC
-X-Gm-Gg: AZFdTZdtMD7qxpC2KriBUEkPI1kMKF4ZDY3/qCmWcRk6hmkJ145gblLLBjdNJmXeE/1
-	2sglUOHJxRGfp5xIKG2tQhZPvOvjByW08+GcOOMgUTUDQBz8iQfiRWCZtq+EMXnahpzSvoAliHa
-	UIGuMWgNVQ5lEtLnPlXp0G8FdVWL4tTTyH902yP5cy6qby/+lSMn1/zhPQ9NwDUVRRls5cWo6hy
-	r4T2aYiGFpcrMCFXHV3ZmJftVn4Kih6/8/mpe7tjB6PpOjxblcKhEPFLHYWUtK8NMAguP8juezy
-	kLoNPG8ma0fTQx2Zv0Yc2HD00ekmdh6eIRf6Qg8EzklDFJensDsot0J8peWCKeP5jhXqZNkikM7
-	dUi02NJWllJ2f12KZEEvDtdrVazKowngHzr6eaTj4xoYfYN+So71aAONUn0sm2nBz9+h7TaJqOr
-	CuXuY8sxmidqJo8bCVuP0sPt6fUsiK/ior7dzqVIBJVybggLIhsszwglOT/9bR+Uzg9EI1dCmhi
-	HOtxv4GgwPFzLfBiuOunGdkGVgkSwxQS34lMxQ5GvflFAFV2aSmLGdjI31eU4R9MEAjQRblBagF
-	DvU9TBqLC8xPtxboToraYLQA60iWZTJ+VqvXiDxlfgbLhb7izK/GKkR+Eg2smsLyCvtt
-X-Received: by 2002:a17:90b:3d88:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b945ea4261mr129716a91.8.1797353471008;
-        Tue, 15 Dec 2026 08:51:11 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d78f6sm4986880a91.6.2026.12.15.08.51.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:51:10 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2] ip: seg6: check getpass() for failure
-Date: Tue, 15 Dec 2026 08:51:08 -0800
-Message-ID: <20261215165108.353259-1-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id A505582CF8;
+	Tue, 15 Dec 2026 17:53:20 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PvgYJCYXRrRE; Tue, 15 Dec 2026 17:53:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797353600; bh=5MpZb4HvY9ZIA/eG8Jt+wfTKVI29PCQnKe2zSv7hIGA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=OH7vH9Bc80j732Uk/I8Bz+U9o8GKWTBl+2cvwWuAJ/9litbgrLjscxGYeUXiY0ueA
+	 s8pRxRANMEcpwVBNWft1s75/T2izKv1HxmjyvkcwGyWZGkr3HNkQrghnBS9Ch4bV+w
+	 yaTvcshwpYyYtYvEtd3E7Vquj9jYoIb/6X0rDFezspiIiQ0ZqsTi3L4ADReXdMEa7X
+	 MOSa6va7pKU1YDZ4Owofk4+9oh65mBbc6futtnBQQkVNv91+aPaQhejM3BopEYVQKt
+	 Uy88RXA28kFPGcOfW3jM37Nbsdt3Jq93plyAZ8P/+6O8jdHXb9NtcKVSnEi4U76R9g
+	 M2eEMypnZuzOg==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,35 +58,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Tue, 15 Dec 2026 16:53:19 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
+ <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
+ <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
+ RTL9607C tag variant
+In-Reply-To: <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
+ <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+Message-ID: <18f875f55868396d0849392ec30c5b47@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-getpass() returns NULL on error, and the result is passed straight to
-strlen(), which crashes. Report the error instead.
+Hello!
+On 2026-12-14 18:13, Andrew Lunn wrote:
+> On Sun, Dec 13, 2026 at 10:47:12PM +0500, Rustam Adilov wrote:
+>> The RTL9607C family of SoCs have an embedded switch that utilizes
+>> the same Realtek CPU Tag protocol 4 with 8 bytes in size but have
+>> a bit different of a layout. And that layout is also different for
+>> TX versus RX sides and introduces new fields not seen by RTL8_4.
+>> 
+>> The fields PORT, RX_PORTMASK, PRI, PRI_EN, KEEP, LEARN_DIS, PSEL
+>> share the same semantics as in RTL8_4 tag. The REASON is the same
+>> 8 bit field at byte 3 but numbering seem to be very different.
+>> 
+>> Add basic necessities for this cpu tag variant to function.
+>> 
+>> Tested-by: Taiga Ogawa <zectaiga@gmail.com>
+>> Signed-off-by: Rustam Adilov <adilov@disroot.org>
+> 
+> This has some build problems:
+> 
+>> +	if (unlikely(proto != RTL8_4_PROTOCOL_RTL9607C)) {
+> 
+> ../net/dsa/tag_rtl8_4.c:365:31: error: ‘RTL8_4_PROTOCOL_RTL9607C’ undeclared (first use in this function); did you mean ‘RTL8_4_PROTOCOL_RTL8365MB’?
 
-Note an empty secret is not an error here; the prompt offers it as the
-way to delete a key.
+Oh yes... i found about this soon after from sashiko review. Clearly i
+shouldn't have blindly trusted myself to spot all build issues without
+compile testing it first. I spent some time yesterday trying to make
+backporting this patch series work on OpenWrt so i can actually build
+instead going back and forth with local files like it was originally.
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- ip/ipseg6.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Sorry about that :/
 
-diff --git a/ip/ipseg6.c b/ip/ipseg6.c
-index 0fd600a0..dbffc209 100644
---- a/ip/ipseg6.c
-+++ b/ip/ipseg6.c
-@@ -226,6 +226,11 @@ int do_seg6(int argc, char **argv)
- 			}
- 			opts.cmd = SEG6_CMD_SETHMAC;
- 			opts.pass = getpass(HMAC_KEY_PROMPT);
-+			if (opts.pass == NULL) {
-+				fprintf(stderr, "Error: unable to read hmac secret: %s\n",
-+					strerror(errno));
-+				return -1;
-+			}
- 			if (strlen(opts.pass) > SEG6_HMAC_SECRET_LEN) {
- 				fprintf(stderr,
- 					"Error: hmac secret is longer than %d bytes\n",
--- 
-2.53.0
+> 	Andrew
 
+Best,
+Rustam
