@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320166;
-	b=nTX6OwMQS4NBluQU0ETrUUcVWgI2+uT23SCDb+mpktd/bsl0nRzjtKBrtm/C8kN2aii2
-	 T23NqDBv5kvALtE4ot4vi6n7ZC3ygkbJoFXAAOqLWzUZiyGqqPH6ttRbz39seKeiIE7dX
-	 yPUr6gvTWTM4B6wpQ8KqSR39KXoyojeb7Zwj3eJ4CvLJNHB9ytyZKaMImOiIXDgOVgmxb
-	 jdEHxBoYcxOfXu0aMsSNNfEhhmnKZaXBFnTFA6O3CQtHsF8ZtEkKW54pFEUFWVQ12QjRA
-	 5Ey9YV1nsm9qoPkyF3xF/UGOnXK5R2rQkUUUBkPrk0UyF6zfqZzRGux+I694asSArHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320166;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=c/78hQZXgHq7A8oo8XvbrDk6ZDUFD2vAvIuJ7/x5a6U=;
-	b=CXGFiNQTcgXhvCNNR2H0Ca17uNm3qJlF72ZP0cxQyhkDx+oqLpbOAnTK1It517Feye0s
-	 VZzor3IwHLSo9uYJlNavBVugKaf74F2OdlviJ2DfAy76+H7/hD5kqUN0o/tBRBenRdLYY
-	 vJHaT9KVd8Rsom10lBxGEF2Fz7HjFIssJzSmFw3hDizws7K71If90LHEBDbKUrmHhHDTq
-	 2vhB/j4OrAs+TFzXf0YvgzwQVAy61qiox9MWfwc8jYehL+ydbgZVXTIH+IShuhL3WswHg
-	 DrphZxayX/SiL9/BHsXdGUWq+UF0XtPldsIko3Cn4kYmMzOixJBCbRuFXtXhcmgaRaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OiaP4WKF;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797320435;
+	b=ddnxyOFQKJq8cB/pWV1PWTWfXH98ZRlJS6RnI3cxnmds0TFKXdhcPG7AmxRXJQtgi9/N
+	 0WbTYgAtjzQCC1khqtqgckEArRz7GqCxpmyF1761sSO14HZYqUBC2lUgA8LiMu8JhSFwl
+	 iuumvMYbPR29NGXXyBnlQ/wMyoTut5par03SJ/OziQM62XxFtCV3lA9AoxwDlZ+kIVpE2
+	 pjKkoXeXRQYZmf3gMmdF7rlwc4lYMbTm4H40EaFesoJTPZd7Tsryek9JCJMlP0la0KNf3
+	 b/ExN5BBhxmjtsHuuCBJAui6mg4QCAVzJKAaik9TzT3aPPtGiB8OmDzX5bkb/B+Z58g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UdnrPLerGammLD1fWdP13ePDx5PMHQqq/idQirD5pjI=;
+	b=3psJoQIjI0YbZvAX4784yZLvTFebhFpY7GCIohBK0Sd1GNpMEfO0U4NguzdcxEfbrYIx
+	 EPDUQ0a7Ct+ka6KvRsSA2JGc67tZ9z0EWftTu1tZP9I7ovMI9oFKUHyad0Z+SHCX5K4PK
+	 6iw/cO1SYXvQEvFqLMYP1E9Iyh+pmj0o0y9ryuVCyduo2UoLNPNUeFHR5cbuJ14x53kMR
+	 3HgCCeN6e+AVzMEdWbeadeTugDQgB0Jlsvl9n3wR8XuCty/AAFqSDS7XgnKV9n0LNeU9H
+	 MNI0iJdcy8F4WniNPY8VSZ85RuHD5IN3+AsGFLDV2WlfHx4Gl2x41KEQBk1BaidRMTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUwEwKXX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCE5606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CCE5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C90606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 07:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C90606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OiaP4WKF
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6A9664E41953;
-	Tue, 15 Dec 2026 07:36:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3382760080;
-	Tue, 15 Dec 2026 07:36:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 35CE1103C1A7C;
-	Tue, 15 Dec 2026 08:35:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797320162; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=c/78hQZXgHq7A8oo8XvbrDk6ZDUFD2vAvIuJ7/x5a6U=;
-	b=OiaP4WKF20MMGHZ1FUbWxyEzMwCg9B6IzTZQeQNvfLQlOmFRfOJoDFRSRuxd0ZkpnmDRR2
-	tRDAHE6ue5+utvoqAJm2hyqc8t3Ygz0eW+wLR6ni10Kd409hraIScKXUuAY4jBhK1Iq54V
-	Yb6k2oXjNWNp2sYimmoDy6cHZY9Yd80kWi7cwiGtf+JXCXFNvkCsHoVVOU+3eb6Rj9tl4M
-	mZ1d2pHV3Nw17YK0aZbTU3ANl3u1UPRAxttyKLY9ChzyOLwoXDc9G+55xwK7JKhh/A0sk5
-	lI3FCnvyK7SpZtcb25sAhtJJLYgolwKrO3wKWOpRIDhDO75NSfklGeAI2HnTqw==
-Message-ID: <546001ab-983b-4882-bdd3-37b059baffb1@bootlin.com>
-Date: Tue, 15 Dec 2026 08:35:52 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nUwEwKXX
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ffcf1681so532561c88.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 23:40:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797320434; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KDP/JE67kkZb+ar380cEeEP3Nr3GMu3A2X2qmBz8z7c+ejGoHPInXXhLq+LWlTUEUn
+         wBx+LxcEMrdWLbAZlcV8TyXSYtS4Tp7etfDpubaCsf0ahnQaq0P8FngY/Pnfq1D3zKIF
+         366MUhDYUB62o3w5FvBE34D05GpMg+3aN6p/mAn8kpiM3aKRe0n8LR1Ej6rGjoac5MIE
+         ZsC9yNtkPOXMyW0V/gy5JOdNx35/UPU7um7tQ2nRkEAtTDjITT8mnL3v8rQyjcAsGWgT
+         jg7tY3JoOXECS3xBaTzNYedX+Mv/pJ/kHtgu2yR+ivh8GRvUAYZskjWe2t3GEH9CAKT+
+         AK9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=UdnrPLerGammLD1fWdP13ePDx5PMHQqq/idQirD5pjI=;
+        fh=RQQHvMel6gSWhsumIhgS2jgTaL2O/DxGbSRXJYm0Ipc=;
+        b=OLpS94n5YGT5Cs11lr1mZP7FR503O44qKphfjDpWgesQuzJq132oyZlv1MojodXbD7
+         dqq/znUAez+q3OpzOwouBCOcc6/w7H8bJu5Hu2gpctuEcbmmCTj7HHblzDEXr/k7wLtu
+         +fvp6vzh6TxypmsWAPyo23xnp5qymAyvgCMbfcj73hHB+GmaMzwBkYmzU4JgtUeyL0h9
+         LDHOH9CLb3ZV3IkBaoIGyCsk8KcNmKcrRBF5ZoLl+cIz/3QeMeXyaLufk29RrKKLvGpP
+         wR+SXynUxBJzNBMLXobkp5Qdz4Ki7y2M7ki1bbjv/yet3TsrvxkEcVXZI8jQXYxxHSla
+         Z0Dw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797320434; x=1797925234; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UdnrPLerGammLD1fWdP13ePDx5PMHQqq/idQirD5pjI=;
+        b=nUwEwKXXSo0nif8M+5t3ZfGh5sApDc3iMnpMWnxntBV6xYkOzrBfAU5GkWYGQRXbbv
+         AdS0gNUHNnY1oLeH9VMn2qU+C0Q7K5FJ/KgKk5DoF+9njDj1U0TgrxFMV3CsZwAeg0ZH
+         WgyRfMIWfbrf5ToGVjT7L2ITc9Cp+moNaanntbire+Bem5OMI2FA5xgLY31a8e5ePLMc
+         UsGpEj492mb8cJEOPQElfP35CUfXhOyYKAGGDrAwsyAbJYu7c5YcxR7s0hQ08rXnT7Ej
+         GzxQQtUwL9XWCCxpCUbJagtePm55RXwpJ4+yNuDrOTKRS8Nzgr9yPRZa/2O0IjlUFwtf
+         y4bA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797320434; x=1797925234;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UdnrPLerGammLD1fWdP13ePDx5PMHQqq/idQirD5pjI=;
+        b=p/OEprm2jxAYZweYWAW6KovPKHQlBuIMe/xl9HgJKe7Y+EQIEhd9rbj7Tq4uXjnfr3
+         VeXF7mIHCb6P0XcSPAu0+wlICFUM5/ms9zKEHJV8gBQ1xi8egugfvhNERcj3o+lwNPaX
+         wgBFZWsWDeK6+OOGl8WBzhb3+Dg+w8p61/vCbD3hRUNsmhpvjvB9DFbKWaqDC8zKrhG/
+         jCjcSTsiH1gaTKrXyaynXsCoMT5oIDP9jrWR6Yt8QkrIiw0KgcvN/llHi+Wix+evWBI2
+         fq6+ZzZZS+aYQMRtRaZ546sC8n8M21FcV/rxP+xt7fWXoMJzuwPy6sq0zzet25bHk5wH
+         V5zw==
+X-Gm-Message-State: APuU4Z/DFxITjZwYjauFJHKPH3E0BGQkL0wuxaoq/JTTGmlywLRm0cDm
+	0pKsPnY5jVRksk6awlTlbpK7Q69+p/VnoKMMrUDE70XQkelKDswNaAp9gsOIgpQeUYc0LgP17CJ
+	QkxjPp2um7iVLbIFC3mov3BRhA1UmFSEcuHeePSr+nQ==
+X-Gm-Gg: AZFdTZfwaKNfNU0icsF1YnFCahE/e7nh99TppHPQYxDw0DIaEG98jXcZxey6LIIYTlA
+	DU37E7VsbnxC0jNkKVYymgk+jHvJO8qDggD+tjr/s9sksGuDEYIfXLX7gzJ0hSxW/vvZdj6v2bz
+	AwoWJJBY+l/jyPslRtFHYX6t3F6SvMXppSocdMg144/8mKYXOGVgFkJiCarmyKX/BbH6Is3PqGq
+	wB9Hj7aSAAWPE+1/DTwZWXgvd05PZWcNGPRQ6JpeWmqVePxk0i+Fc0jqGQDbtJoeGk5pid09hJ8
+	X0C2iWi4IJQlM6SBUwNLso0vlzEnK4Hljeq+0EvvIgoErNWsHPfr8NwUZh2Ciwl02r60/eE+NPs
+	0qvXyS7PCvZsqoH2UO3fd3+VM4GAqXO1iv1zT0YA2AE7QaXaJPM3ZCRnWgT4Jd8/sDEA+GD22wc
+	Ddzw==
+X-Received: by 2002:a05:701b:4651:10b0:1b7:743c:39bc with SMTP id
+ a92af1059eb24-1b783bf5360mr1173107c88.14.1797320434178; Mon, 14 Dec 2026
+ 23:40:34 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,70 +104,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next] net: stmmac: add platform flag to run NAPI
- in threaded mode
-To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, rmk+kernel@armlinux.org.uk,
- laurent.pinchart@ideasonboard.com, chenhuacai@kernel.org,
- abhishek.chauhan@oss.qualcomm.com, hongmei.xu@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, mohd.anwar@oss.qualcomm.com
-References: <20261215004053.3250838-1-sagar.cheluvegowda@oss.qualcomm.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261215004053.3250838-1-sagar.cheluvegowda@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261215072830.974227-1-quan.nn24022000@gmail.com> <179731990996.3294.17173285868362462768@kernel.org>
+In-Reply-To: <179731990996.3294.17173285868362462768@kernel.org>
+From: =?UTF-8?B?Tmd1eeG7hW4gTmjhuq10IFF1w6Ju?= <quan.nn24022000@gmail.com>
+Date: Tue, 15 Dec 2026 14:40:21 +0700
+X-Gm-Features: Aa3M54pQT3mhbtEtg6Gw5hneBCqvkCm36PchSQB9W7lUjwy0cRoZim13fLrlX5Y
+Message-ID: <CAPdv2ctqy+oiMEfGRKdz9WBA-S4T7nUWOuacC-eDEJJpYWt7XQ@mail.gmail.com>
+Subject: Re: [PATCH net] net: dsa: lantiq_gswip: use the PVID of the port, not
+ of the bridge
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, hauke@hauke-m.de, andrew@lunn.ch, 
+	olteanv@gmail.com, daniel@makrotopia.org, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+> - How the issue was discovered, e.g. hit in production, hit during
+>   development, syzbot report, manual code inspection, LLM or static
+>   analysis tool scan.
 
-On 12/15/26 01:40, Sagar Cheluvegowda wrote:
-> On PREEMPT_RT the "irq/<n>-eth-0" interrupt handlers run as threads,
-> and softirqs raised from them are processed in that same thread when
-> bottom halves are re-enabled. Under a high packet rate this appears to
-> keep the NAPI work concentrated on the few CPUs that service the
-> interrupts, while the remaining CPUs stay mostly idle.
-> 
-> Running NAPI from per-NAPI kthreads ("napi/<dev>-<n>") makes the poll
-> work a normal schedulable task, so the scheduler can balance it across
-> CPUs.
-> 
-> Add STMMAC_FLAG_USE_THREADED_NAPI so platform glue can opt in to
-> threaded NAPI. When set, call netif_threaded_enable() in probe, after
-> the NAPI instances are added and before the netdev is registered. NAPI
-> instances re-created on queue reconfiguration inherit the setting.
-> 
-> This is expected to have the same effect as writing 1 to
-> /sys/class/net/<if>/threaded; the flag only changes the default for
-> platforms known to benefit.
-> 
-> Testing on a 10G stmmac-based platform, 6.6.142-rt74 (PREEMPT_RT, not
-> net-next), UDP TX with 8 parallel iperf3 streams of 1.2 Gbit/s each,
-> threaded set through the sysfs knob. Throughput is 9.48 Gbit/s in both
-> cases. The CPU figures below are averages over the run.
-> 
-> Without threaded NAPI, CPUs 15 and 16 spend 60% in softirq and are 13%
-> idle. With it, each of CPUs 12-17 spends 13-18% in softirq and is
-> 41-47% idle. Total CPU use is about the same (~57% busy over these CPUs
-> in both cases): the work is redistributed, not reduced. Only TX was
-> measured.
-> 
-> Signed-off-by: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
-> ---
-> QUESTION: kernel flag or sysfs?
-> 
-> Should the threaded NAPI default for this hardware live in the kernel (a
-> per-platform flag in stmmac), or be left to userspace through the sysfs
-> knob / netlink napi "threaded" attribute,
+The issue was found by an LLM (Claude) during a code review of the
+driver. It was not hit on a real device. The fix and the changelog
+were also written with the help of the LLM.
 
-Just use /sys/class/net/xxx/threaded, no need to put that in the driver.
+I do not have the hardware, so neither the bug nor the fix has been
+tested on a device. The validation so far is:
 
-Maxime
+- code inspection: br_vlan_get_pvid() is called with the bridge device,
+  so it returns the PVID of the bridge and not the PVID of the port;
 
+- the VLAN functions of the driver were built in user space with stubbed
+  register accesses. With "pvid untagged" VLANs 10 and 20 on two ports,
+  the old code selects VLAN 1 for both ports, the new code selects 10
+  and 20;
+
+- the driver was compile tested with W=3D1.
+
+A test on real hardware would be very welcome. I will add this
+information to the commit message if a v2 is needed.
+
+
+On Tue, Dec 15, 2026 at 2:31=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrote=
+:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
