@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344452;
-	b=GYW2hWEyQUOITx0P6W4Smn5klIIfWkxLBndJPQtiSoMfS7cXMPNeA7flWTfkBgmoHcmb
-	 kFAg5YsOxb2vtnJUuED09u43j7ZAxYTF4E5IOt5biSi0DZQYXzzJjoO5Hv5nZvLz9/bkT
-	 5GYEeodMFF4iXdSrOLklGmnAw+LDjCLjERdR9KhXJs4egkfEykQhbuPY18/8pJpMMT+vT
-	 xwGbcC4VeUfTDBf3Y6pZDPcOYvYXT/uQQek1N0CdACS7k66Rz+oQo6kbm8so453mUxv1J
-	 fa/DjGFmU91a+Lp4gSlzxuo1gkEasS+Fs4xtC9WvsSEQy/cSg4nfao5WL4GAZrj+dbA==
+	t=1797344580;
+	b=H15Q83h4qVV1rYLnwLZrwAKyBT+/U+x0NblbBra5TQwQF63KeWaNxijn8MuO8yQTJBye
+	 PRI2UXMfzSUuBSUu42xf7UqEDRxatjayyIQKMd40RkzguIZ3MRoMNTOJCFf5S30Opep0L
+	 dwQJ9tOltQRJp9U9O9i0fS/34LSeGUKVbUpMBW2tMk6hzTMRXfHkCKvCu2Vxrzj/ZZw5b
+	 uPS7DC6zneCIKTSPedw3NCLgEQ4LLdu7o8dKxwQQsjCqtTrz5A87nITgAaYRrGclSx+iA
+	 V4jM+pI5kNkTgduyCyyb7B7f9eHePiCZE7xM9C7UzjQ/c+jZ7v6qbzjR7k0SSlWxniw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344452;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yttyCYAf6X+ODXntmpikY3QwAywdcvB1SzNfyAGcMOI=;
-	b=yQHRy+E1m883+Jg2fHuchol3pGauM/o1948B5ykdJXMT9rzICNrlCBa9oN9H9oB2aJoJ
-	 vgQe1Qj74hMtL7baD/KsgfMw/zC4Kd7q5fJCEMkeFUvkQWRVTSM4sCUNoOXR2eY+XIof8
-	 sMBAkePTVveNzPD2f/LpNa6ql7sWqpC1qI6WXDR7ior9HXUwDqcjjGHYwN+V9gPUQt9yK
-	 83CBiiLkB/rJbuuXXLW6tzDEMS2hnzxAZSev4F5C1j7qOZjFdL2EmTNRhYgpZldZwuqs0
-	 AUXZtkbTPuKX0YwhDAj84B44EflgoWYGZLFgaiEBZGE+hzv+KuLdCwaPwZ5pPONSBlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344580;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TpYKclUkeUPV8AGqIjY6bgsacVbfJtpmWg88ior7IX4=;
+	b=xZ8cbPWRBJ0DCa2NrUvRvU/Txatj51gelxPb43TmTlcrrMD6KisMj8b3LFIMWt2vCzdF
+	 1h7IEtK+Cy8KQ9SK61fF6netCn8l/E6sXLSoDBLhHiz89T6PxUKSDxaDWl58dIGa8VR+O
+	 rq7c3Ulf800HRUiOCP3WJEu98fQLwzxRMlGPGSlk8rzAYmVs3soqAalOiRNKSV1E0vcBe
+	 J0MnEuVdKM4shS939MX7pbx5ppinXwBN+6WX5W3iU/3Yw2dKkEUW1LF+pdxYCHVg02bEW
+	 hDOpvr1ixtp3N/HG8ulu2lTWGynOx9gcDLeXaHLbnVgTPvAFhP4RilPOum0+ZelKquw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn0PWAEN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=peUfmF2E;
+	arc=none smtp.remote-ip=91.218.175.119
+Received: from mta0.migadu.com (out-119.mta0.migadu.com [91.218.175.119])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D9C606A331
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 14:20:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEBE606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 14:22:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BEBE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn0PWAEN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11831F01567;
-	Tue, 15 Dec 2026 14:20:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344451;
-	bh=yttyCYAf6X+ODXntmpikY3QwAywdcvB1SzNfyAGcMOI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Bn0PWAENlBoVlIbbGO9wuZ+AnrOxE9UDgATI7624EnHv8+PDTHswtDsa0qRvPYSwD
-	 xnWfWbR33YOnqOpuierHCxe/AkRCFZebGK7XxG93QTQtAeYNcPVLBdr3AcG7MXrlCq
-	 xfAehIy6PZiCAncVZFF3kTyLXJS1hLxTMsKSNe+s0eKAZSZBeywz2blejs6F7hEA5I
-	 eRCrECIpBxSOqgFdi5pf5TlhJjYEysmeca3J4oMjJUEDH7llJOVLFYaKnqFbUjBqVP
-	 B83dQvkSpOlTwke+ARAfBFbNMSahtVe8vO8gtTXa4gEiShEjO8tNViMloqX8Tnetml
-	 g8joVDwbEprYg==
-Subject: Re: [PATCH net v3] net: mctp: propagate local route creation errors
-From: netdev-bot+sashiko@kernel.org
-To: rlaguswns901@gmail.com
-Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, netdev@vger.kernel.org,
- kuba@kernel.org
-Date: Tue, 15 Dec 2026 14:20:51 +0000
-Message-ID: <179734445115.3136.12083775531675066444@kernel.org>
-In-Reply-To: <20261211140139.10887-1-rlaguswns901@gmail.com>
-References: <20261211140139.10887-1-rlaguswns901@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=peUfmF2E
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JtsDETcC580Ydw9xs2JlFzjk/DN5LvGqKX5dCSZ67ig=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797344577; v=1; x=1797949377;
+ b=peUfmF2EgpyQy6c2aTQUs9e4AjDI96farOJw1p/NxGwuJLpyR1KeeJO7p00nlqiUW1uFRD2l
+ Dq0nUR6vSfa0mpsUUhcyL5IYLFKPQr05aRm6HGh83eKyKobi0NDuaoex0vc1ZIwqrUcJdb3+me1
+ c+/HwAOYexRD/obJbnUdYDIk=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dca5a2ff85360666;
+	Tue, 15 Dec 2026 14:22:57 +0000
+X-Mizu-Trace-ID: dca5a2ff85360666
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <4cb3e413-b8d2-4769-aa5b-5d5195046e0e@linux.dev>
+Date: Tue, 15 Dec 2026 14:22:53 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,116 +58,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] posix-clock, ptp: Split posix_clock_init() to set vclock
+ subclass early
+To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>, tglx@kernel.org,
+ anna-maria@linutronix.de, frederic@kernel.org, richardcochran@gmail.com,
+ yangbo.lu@nxp.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261213163226.460433-1-K.Prabhakarr84@gmail.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261213163226.460433-1-K.Prabhakarr84@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 13/12/2026 16:32, Prabhakar Reddy K wrote:
+> Commit 8db547d3ecd3 ("posix-clock: Initialize cdev state before
+> publishing") added a down_write(&clk->rwsem) error path to
+> posix_clock_register() when cdev_device_add() fails.
+> 
+> For PTP virtual clocks, n_vclocks_store() holds &ptp->n_vclocks_mux while
+> calling ptp_vclock_register() -> ptp_clock_register() ->
+> posix_clock_register().
+> Because ptp_vclock_register() only calls lockdep_set_subclass() to assign
+> PTP_LOCK_VIRTUAL after ptp_clock_register() returns, the virtual clock's
+> &clk->rwsem still has the default (physical) lockdep class during
+> cdev_device_add() and its failure path. This triggers a lockdep circular
+> locking dependency splat against clock_settime()/clock_adjtime() on the
+> physical clock, which takes &clk->rwsem before &ptp->n_vclocks_mux.
+> 
+> Split initialization into posix_clock_init() so ptp_clock_register() can
+> assign PTP_LOCK_VIRTUAL to &ptp->clock.rwsem before posix_clock_register()
+> publishes the character device via cdev_device_add(). This fixes both the
+> cdev_device_add() error path and the window where userspace could open the
+> virtual clock before its subclass was set.
+> 
+> Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
+> Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
+There is another patch [1] on the mailing list, fixing the same issue,
+and it was posted slightly earlier. Let's wait for its review first.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+[1] 
+https://lore.kernel.org/netdev/20261213145847.1992-1-kerem300yt@gmail.com/
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] mctp_rtm_newaddr() (net/mctp/device.c) treats -EEXIST from the
-  new mctp_route_prepare_local() as success: `if (rc && rc != -EEXIST) {…
-
---
-
-net: mctp: propagate local route creation errors
-
-This patch splits mctp_route_add() into a validate step and a publish
-step. With that split, mctp_rtm_newaddr() can allocate and validate the
-local route before it installs the EID, and publish the route afterwards.
-The goal is for RTM_NEWADDR to fail, and not leave an EID without a local
-route, when route creation fails.
-
-> diff --git a/net/mctp/device.c b/net/mctp/device.c
-> index 9f76ff092559a..d73b66207d793 100644
-> --- a/net/mctp/device.c
-> +++ b/net/mctp/device.c
-
-[ ... ]
-
-> @@ -229,16 +230,24 @@ static int mctp_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
->  	memcpy(tmp_addrs, mdev->addrs, mdev->num_addrs);
->  	tmp_addrs[mdev->num_addrs] = addr->s_addr;
->  
-> +	rc = mctp_route_prepare_local(mdev, addr->s_addr, &rt);
-> +	if (rc && rc != -EEXIST) {
-> +		kfree(tmp_addrs);
-> +		return rc;
-> +	}
-> +
-
-[Severity: Medium]
-If this returns -EEXIST, can RTM_NEWADDR still succeed and leave the EID
-without a local route on this device?
-
-On -EEXIST, rt stays NULL. The EID is still swapped into mdev->addrs,
-nothing is published, and 0 is returned.
-
-The -EEXIST comes from mctp_route_validate(), which uses
-mctp_rt_compare_exact():
-
-net/mctp/route.c:mctp_rt_compare_exact() {
-	return mctp_route_netid(rt1) == mctp_route_netid(rt2) &&
-		rt1->min == rt2->min &&
-		rt1->max == rt2->max;
-}
-
-That comparison ignores rt->type and rt->dev. So -EEXIST doesn't
-necessarily mean that this device already has an RTN_LOCAL route for the
-EID. Two cases look reachable.
-
-First, if an RTN_UNICAST route for [X,X] was added via RTM_NEWROUTE
-(mctp_newroute()->mctp_route_add()), a later RTM_NEWADDR for X returns 0
-and no local route is created. Packets to X would then keep matching the
-unicast route (output = mctp_dst_output) and get forwarded instead of
-delivered locally.
-
-Second, EID X may already be on device A with its own RTN_LOCAL route.
-Adding X to device B in the same net passes the per-device memchr() check
-and gets -EEXIST. The address is installed on B without a route. A later
-RTM_DELADDR of X on B then does:
-
-mctp_rtm_deladdr()
-  mctp_route_remove_local(B, X)
-    mctp_route_remove()
-
-net/mctp/route.c:mctp_route_remove() {
-	...
-		if (mctp_route_netid(rt) == netid &&
-		    rt->min == daddr_start && rt->max == daddr_end &&
-		    rt->type == type) {
-			list_del_rcu(&rt->list);
-	...
-}
-
-Since rt->dev isn't checked here, wouldn't this delete A's local route,
-leaving A with EID X and no local route?
-
-The commit message says it fixes RTM_NEWADDR returning "success and leave
-an EID without a local route", and the subject says "propagate local route
-creation errors". The -EEXIST exception isn't mentioned.
-
-If tolerating -EEXIST is meant to let the same EID be used on more than
-one interface, could that be documented? Could a conflicting route that
-isn't an RTN_LOCAL route for this mdev be rejected instead?
-
->  	/* Lock to write */
->  	spin_lock_irqsave(&mdev->addrs_lock, flags);
->  	mdev->num_addrs++;
->  	swap(mdev->addrs, tmp_addrs);
->  	spin_unlock_irqrestore(&mdev->addrs_lock, flags);
->  
-> +	if (rt)
-> +		mctp_route_publish(net, rt);
-> +
->  	kfree(tmp_addrs);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211140139.10887-1-rlaguswns901%40gmail.com
