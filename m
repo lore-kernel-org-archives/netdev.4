@@ -1,88 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337956;
-	b=4OwxQsF4NI+jPcMQ7MJ+L+8+lgB4mJBNyDJRDf/1WfQwaEdVJMWwRUO7S4V7rHXRMvke
-	 1RrHPkeilkbxIuuyOs+H32chDhy9teJWFToLTHwpkXLRkZfe1SI6Epf7skow3R9YSKIDt
-	 8yc4/gqIq4nd7XjKY0jw0PimWEA/ukjz66JROXqcCYlWIy62dVog29Grc6owiipx0SsgH
-	 QM95ftDI+BnwHVEXQVn7gvQX/uT4hqm4pnWiYgq4Bde8yEz1662dvCEXqP2ZWGkA5oH1C
-	 ciwO4ZrKWFlTNMoisrn0QqpKhw0c8D4RX+7JIM9ykyxF1cA1MoeXaKaJ99/7JsWcJeQ==
+	t=1797338453;
+	b=FTVyG7Hzr9NwAgrkfaiNtbGTjK9eL2+I39ZO+5hkqHzkOtLvDhfUNiWtqMUqF4hC7AQF
+	 Qx1Xnuso4ATPBhshhIfIYybaKAFqBxPbWDNriPHz0+qWwO9wk9ByG7hvz25iQyW+v7aDo
+	 G8iKzIMDXeOOXU3Arv375o86zS3jt1LPccXUNALvansCl0MsCL6kV7p86lsidQSpYfRaU
+	 JdEMNScynm/vL4LqsLaoRWNgxzCZeP4+gQSWD2eIRER4TkBuVelSlriTsHiOn20zuE/iY
+	 6jU5EUEl7++B5rnPJM4snvuDzUTOXQa+SW/lPQ7C8eQOjh7w3rv8Rd6NRHJU2jD+pDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337956;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
-	b=jEeKpDUdQgQfI0ixooKsEWDRJtUooHx6XXZfOo0KzNT1E5S/xD+s2O/+fEf7zuDlyxwo
-	 sqPXi88uTPRvlNh5pc/I/kdLDUItULv9tvhb6alG/Q1QN88GGX2Wxan7HAR1gZ5jVXg/5
-	 xmfXuBj/5bVWilSu6OnmewR9j/XnVbaybq73D4whBnUgL8HJwr2buy4FWqbhtjtz8MYS/
-	 w7q0mmDDf8vGLAtHydW9xjqDyKfaY8dfBJ6bpgO2MZsA/eS/ka8ku+0jXFiYjSafVfnhd
-	 U9tAvbcIio/QfwFI4CaamuULMxbrhVIoxH4NhqrgndN9unoxyh3YYllNnHSBfCGWryw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338453;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=S/B8ah76mSLbJPCgU4pYVIANEWQrtl5LhPWEQH7id3A=;
+	b=jI4QtupT36//Ld3p0HwsAK6ckAKv9DjSOH7Tc924V8/Wdz4HN3E0K2SCzImVVFsSHdxZ
+	 3cvp0J0JBze8niwHGazNQ8juq7oKr5wIQQiBsx+fi8ZoGbjjHYYh7LgPfHOI7qOH+I5eO
+	 KVjk/5jAkXHL5zoL1jcg25G8cWd55eHlPG0GnE2S5Anz+cgP6l1jTljkwPBiRixHVkXNT
+	 e+bykkwcPkjuDOO3VE9zesHH31uUo5qh5bthIj346QaimJH5xI3nR+VIyKpmvxajB4Pni
+	 1epQ2GacC45woRIx9Xo2hz+vz3UY0HrDaSaO8hZhhea4F5pngL2ymhJL8C+nSaCUT3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=AIP8j8jk;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WNcsC5fJ;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00CFD606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:32:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00CFD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 344C1606A31D;
+	Tue, 15 Dec 2026 12:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=AIP8j8jk
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd829e7984so6836035e9.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 04:32:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797337954; x=1797942754; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
-        b=AIP8j8jky5axrPUfLfIY2NGfrJ5nErcGWWKN3scoc82xAvsRpLesXyBVmwI8Zy1gSK
-         a9nlUUceImyxb2W7Pp2rTsEzSU0AVMB3YZLsL7N8JSCJiyqanjDgzF9TOmHIFXM74aIM
-         8JUKuPtvumpMuUSqazrHk3wnPIoPYnLPdhI+b038kx82Rzvy560cxTcp2Z7QYCH++mOh
-         3fo4VjJJTBZcy779/smAvdACmogkE2+UvOmuX8jIEwWVQYu+R1c87nXMV7MjC0BrJdaM
-         EVJmHlOo2ir40AYS7OQuxfZbgambqhkCTl3mQCzwtEBD+wOEvW0e5XznM5oEZj/rfAmb
-         yJkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797337954; x=1797942754;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
-        b=COj2S2IxgCOlXqtHsjVoz8QsCDyTVhtmt+Q3YjtTMsGcTwTIfinuDZILbDP9AQbNZZ
-         ApcoH6+u1wy+X6RfVq6cCvZasfl+qe8iu8YbavjalDgzU8QF38cZsREbooR9Shzpg/dk
-         hQ9HY4N1wJgDqs8pd/p19piGL95JdcKYx8kmKClI6uz+CqzPsgleFMWDLlCRQ+gUNlZ5
-         LFbFVPHNmVm+o/MJioOQfTIkqP+uIt2fEVzg7NZJo2K17xw3N1jI2kvx0ZbAG3uj9Pjb
-         7hP7SxGRnt6SzRJIYOMeGUkuaUMoSSYr6b73gguUbZDrUzu126lcjIi9x8hjUS6jgtaW
-         7TZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHCdwfOE732FKm4cxr5qu4ZTFR2WSVYCuE2VAdIxHVltneEpBsZIb7iG0oeovGD/HDq8CjP9Pc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEDcP2SzNSmJvU1sGFA+9kys8px5cZd8z/uDundJi6TOz7OMg9
-	fMB3QO+YZl0NGbX1JdMhp5nx2IIuRjkasE3yLNmLbgyvRYCk69xytVKRzqJjpvKHPdY=
-X-Gm-Gg: AZFdTZeKqzYRIJN5JsvUHcGRnNkXI9ivSy7CdFEBZ6lhqeP6P6P2yciFaqMiWVdJRac
-	WYZ306FCxk4tZfFKmvHICIbICiWcYDBxfD3ax/tcHW7F91+O2W2aJH95fOtjXXM1f37rKxfwY03
-	qJbixB0U4Hb2qCSYAo5GKoBX7MQUJg0QpE2cpTejn1vWC875+dqi6PVxEaYv3iLyLByGJ5/vLSd
-	6tPh6zpUVcytp2QuOuslYBwgCjKd4rcboZGolx7Y5keW2dwLIv3vtXzFqWFGN9i5KsrExPtMlZg
-	zgn7ZDaCojuklCgupt0wiRS0AvfQeHQG/Q8XIA39zmTNOlfXJSyQEcCxXoQ/Z1rAUHXs+rMdiIX
-	u/dTeC9J4b9kIyizduWgumzr/Zc5H0REWE4ZwDpDol2tv9vz+q6gPChwbbzbiitklavvMUXzl9X
-	OHcYB17hwXMvqAlkkZH/+X9wAHOjRZ2gRn75CQy2CVfgwrTnZjNc0+0jl0b0Gf430cxzt+kGJ7b
-	nTxUumGm5XEZ4BSTfBR679aSVlZhKfCwh6+nj0kJoU8xmJoR+BzHR9kTRXfp6fpLUd4ceTXiSlD
-	EQqZqePQsGHzQN6XUeKbspux2qhkl6EYuK+6qo2E68Ug0ZvULNV32v5MrlNPVA86pFxDIHIYVne
-	qXS7XpLoozZ2LDl+ESnRj5897BvALLU4=
-X-Received: by 2002:a05:600c:4f49:b0:4bd:8168:edb5 with SMTP id 5b1f17b1804b1-4bd8c0fd1a6mr35762045e9.2.1797337954213;
-        Tue, 15 Dec 2026 04:32:34 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edca3b5sm3363615f8f.44.2026.12.15.04.32.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:32:33 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Tue, 15 Dec 2026 16:32:26 +0400
-Subject: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WNcsC5fJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1797338449;
+	bh=S/B8ah76mSLbJPCgU4pYVIANEWQrtl5LhPWEQH7id3A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=WNcsC5fJq21jGa2zG7R0Sq2p5Gc/A0xE9Dcn+gB7ElqzboFoqGAyuTVikpYMgtQED
+	 z+lhnAlzztLBDX/D7FpyFyLGddW8ftV+6VqubPnITfaQATxjr+hcTM1x3ABXRggkRT
+	 1DElGkP/rBNpMzJnpjZ9j24JXYYQna+vgoyv+1aKhv3plerq+ns386S5pr+8JAre1g
+	 KwBkrfwEiJoLbAUcjx49jyhbendJKtjFDthhykEWqXfF1Y15GxCtFiBHoLLCN9ceuv
+	 2O9/JQRo1mwZbNUP+02Tuj48p8RleipKD4W46ZkRWQJa63/1+rk8s7oVrtC5tNP4wY
+	 uhVef45a6Fxdg==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 6F45860074;
+	Tue, 15 Dec 2026 13:40:49 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:40:46 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
+	jack@suse.cz, gregkh@linuxfoundation.org, rafael@kernel.org,
+	dakr@kernel.org, johan@kernel.org, fw@strlen.de, phil@nwl.cc,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	hawk@kernel.org, linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, riel@surriel.com,
+	shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 0/3] seq_file: start with a 4K buffer regardless of
+ PAGE_SIZE
+Message-ID: <ayE1TgVDXfZbfGkv@chamomile>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,212 +74,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NywrCMBAF0F8pWRuZSWqkrvwPcdGkExsfbUn6U
- KT/bqwIisXlHe6ce2eBvKPANsmdeepdcHUVQ7pImCnz6kDcFTEzAUKhgIz7Ey+GS254KLu2qIe
- KS21ySAGMXSGLf40n666TuWMVtWz/OoZOH8m0T+1ZK11oa3+blnucyn9GeuTICZRWEjNVSLu1Z
- 9c05JfvhV58GAhzhojGGoUhK/NsrdJfQ34aOGfIaACllqSxoDV9G+M4PgDZkXhLUwEAAA==
-X-Change-ID: 20261209-rk-dwmac-shutdown-3bca0400cf51
-To: Heiko Stuebner <heiko@sntech.de>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Roger Chen <roger.chen@rock-chips.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8121; i=alchark@flipper.net;
- h=from:subject:message-id; bh=01XVIHPVCEDTCaXww0Dxp/5mG9vMvQ4CGpH7dw8CEbM=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWQrGsdL6p+VsJl+7OSiz90VtpFsmyblFaSv3W2j/jbI4
- 3XXUtdJHRNZGMS4GCzFFFnmfltiO9WIb9YuD4+vMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- oZGOsY4RAxenAEw1gzzD/2De5GydSpEHxk8e/Tc88Wkvr+iG9s+KOv+141tu89cFRDMyrHDuEMi
- qiZSI8MvyuF5ZluSRIyHVV7lTQOv7vAhuh7XcAA==
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
 
-Stop the DMA on shutdown, so that it no longer writes to memory once
-kexec hands that memory to the next kernel. The Rockchip glue driver has
-no .shutdown callback and nothing else on the platform bus stops the
-controller: received frames otherwise keep landing in buffers the old
-kernel had posted, until the next kernel probes the device and resets
-it. Put the shutdown logic in the stmmac core, behind a platform
-wrapper, so that the other glue drivers can adopt it as they get tested.
+On Tue, Dec 15, 2026 at 01:30:21PM +0100, Christian Brauner wrote:
+> On Tue, Dec 08, 2026 at 02:23:31PM -0800, Usama Arif wrote:
+> > Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
+> > instead of letting the buffer grow once a hash bucket prints more than
+> > the first buffer.  That already happens at 4K with 4K pages, and would
+> > happen at 4K everywhere after patch 3.  It can go through the netfilter
+> > tree, as long as it lands before patch 3.
+> 
+> I think 1/3 could go through netfilter right away? That seems like a bug that
+> should be fixed.
 
-Don't rely on userspace taking the interface down first: "kexec -e" from
-kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
-the reboot syscall itself since systemd v261, as do initramfs loaders.
-On an RK3576 board with the link up and LAN traffic flowing, the next
-kernel then fails to unpack its initramfs ("ZSTD-compressed data is
-corrupt") or oopses later, with frames sent after the handover found in
-its memory.
+I guess this is a LLM finding, ie, noone has hit in production is spurious
+EPERM, then I'm inclined to follow nf-next for this patch.
 
-Stop only the queues, the DMA and the MAC, as suspend does, and leave
-the PHY alone: closing the interface would detach the PHY and assert its
-reset, cutting off Wake-on-LAN through the PHY on power-off.
-
-Cc: stable@vger.kernel.org
-Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
-Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
----
-Testing: on an RK3576 board. To make the problem visible, kexec with
---no-ifdown while another host sends frames to an unused unicast address
-and the old kernel's interface is in promiscuous mode, then scan the new
-kernel's RAM through /proc/kcore for frames sent after the old kernel
-printed "Bye!". Without the fix, the next kernel failed to unpack its
-initramfs, hung before mounting the root filesystem or oopsed, and the
-scan found such frames in pages the old receive ring had posted. With
-it, 5 of 5 kexecs booted with no such frames.
-
-As after stmmac_suspend(), the interface stays up with NAPI disabled, so
-a dev_close() after shutdown would disable NAPI a second time and never
-return. Nothing in the shutdown path closes it at that point.
-
-The other platform glue drivers will follow through net-next, once this
-reaches it.
----
-Changes in v4:
-- Stop only the queues, the DMA and the MAC in a new stmmac_shutdown(),
-  leaving the PHY alone instead of closing the interface, which drops
-  the Wake-on-LAN and adapter reset handling (Maxime)
-- Link to v3: https://patch.msgid.link/20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net
-
-Changes in v3:
-- Use the helper in dwmac-rk only, leaving the other glue drivers to a
-  follow-up through net-next (Maxime)
-- Point Fixes: back at the dwmac-rk driver
-- Leave an interface alone on power-off when its PHY handles
-  Wake-on-LAN too, and check for that under RTNL (Sashiko)
-- Drop a pending adapter reset on shutdown (Sashiko)
-- Mention "systemctl kexec" in the commit message, as systemd issues the
-  reboot syscall itself since v261
-- Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
-
-Changes in v2:
-- Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
-  it in every platform glue driver, calling it from the dwmac-sun8i
-  shutdown callback too (Maxime)
-- Leave an interface armed for Wake-on-LAN alone on power-off
-- Point Fixes: at the original driver, which every platform glue
-  inherits the problem from
-- Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
- drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  1 +
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 26 ++++++++++++++++++++++
- .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 12 ++++++++++
- .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
- 5 files changed, 41 insertions(+)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-index 051f338bb71f..dfe87c2461bc 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-@@ -1810,6 +1810,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
- 
- static struct platform_driver rk_gmac_dwmac_driver = {
- 	.probe  = rk_gmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "rk_gmac-dwmac",
- 		.pm		= &stmmac_simple_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index db5d144adbc9..740aedf29fe2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -424,6 +424,7 @@ void stmmac_xdp_release(struct net_device *dev);
- int stmmac_get_phy_intf_sel(phy_interface_t interface);
- int stmmac_resume(struct device *dev);
- int stmmac_suspend(struct device *dev);
-+void stmmac_shutdown(struct device *dev);
- void stmmac_dvr_remove(struct device *dev);
- int stmmac_dvr_probe(struct device *device,
- 		     struct plat_stmmacenet_data *plat_dat,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 033e1a1bd3b6..f02f1c400306 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -8533,6 +8533,32 @@ int stmmac_suspend(struct device *dev)
- }
- EXPORT_SYMBOL_GPL(stmmac_suspend);
- 
-+/**
-+ * stmmac_shutdown - stop the DMA on shutdown
-+ * @dev: device pointer
-+ * Description: Stops the DMA, so that it no longer writes to memory once
-+ * kexec hands it to the next kernel. Leaves the PHY alone.
-+ */
-+void stmmac_shutdown(struct device *dev)
-+{
-+	struct net_device *ndev = dev_get_drvdata(dev);
-+	struct stmmac_priv *priv = netdev_priv(ndev);
-+
-+	rtnl_lock();
-+	netif_device_detach(ndev);
-+
-+	if (netif_running(ndev)) {
-+		mutex_lock(&priv->lock);
-+		stmmac_disable_all_queues(priv);
-+		stmmac_stop_all_dma(priv);
-+		stmmac_mac_set(priv, priv->ioaddr, false);
-+		mutex_unlock(&priv->lock);
-+	}
-+
-+	rtnl_unlock();
-+}
-+EXPORT_SYMBOL_GPL(stmmac_shutdown);
-+
- static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
- {
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-index fc5c62b77588..b5cc3121de0c 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-@@ -913,6 +913,18 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
- }
- EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
- 
-+/**
-+ * stmmac_pltfr_shutdown - stop the DMA on shutdown
-+ * @pdev: pointer to the platform device
-+ * Description: Stops the DMA, so that it no longer writes to memory once
-+ * kexec hands it to the next kernel.
-+ */
-+void stmmac_pltfr_shutdown(struct platform_device *pdev)
-+{
-+	stmmac_shutdown(&pdev->dev);
-+}
-+EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
-+
- static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
- {
- 	struct plat_stmmacenet_data *plat_dat = priv->plat;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-index 6e6561e29d6e..6da0f0d403d8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-@@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
- 			    struct plat_stmmacenet_data *plat,
- 			    struct stmmac_resources *res);
- void stmmac_pltfr_remove(struct platform_device *pdev);
-+void stmmac_pltfr_shutdown(struct platform_device *pdev);
- extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
- 
- static inline void *get_stmmac_bsp_priv(struct device *dev)
-
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
-
+> > Patch 2 lets the opener choose the first buffer size and has sysfs ask
+> > for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
+> > default first buffer for the rest, as kernels with 4K pages already do;
+> > larger records grow the buffer by doubling, as they do there.  Patches 2
+> > and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
+> > from vfs-7.5.kernfs.
+> 
+> It's pretty late in the cycle so I'm going to put this onto vfs-7.6.seqfile.
+> You don't need to resend unless there's any big disagreement.
