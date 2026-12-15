@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365544;
-	b=hz/617eM7eWKH+e6U2HaGTOOTzC4BzJj9aezaezUFg558VBJII1rLexBB8IPk5u6fm81
-	 cOPa34YTcMq9ndBpyC6Vm8McsZePbu9KNazDIvLBIEmdn/sYZcFCdlGa1d5twAMrYfGnA
-	 l+b/uTrTBNrU2Vg4PCyp/u8eEWmgBKNdiAjPkzZp/OWEU2UMrmifK4PyephzvzWDvC2WY
-	 LcIKkmaQTtwSdhIFtHFtkW1T2Yiy4ssVOgKqgcVJBBg9W2Ok9PRL01JLh7r4xdVIx/9rT
-	 jijm8d67HQYaa8FrpSeeZhXT3wzSNV+IrfkdHjClm8Wha2gwLXU9lrib7CqecDmUxGQ==
+	t=1797365552;
+	b=wI2uWPEGx2s+A3MQcjTmskEyclonajs0tJOO4IX2/biuq754gAKfQ56EY4u6TV1Jdu1A
+	 QlpzVJsCrsTPhXfvYnTCJmJ4IVxQOax73UXpnD/SgLK2DWDOzknUrfpEgsLWP6fmbWXtd
+	 akKWnRqzJL51Yipb4Ue/NLDmQYa0z6mqZDHxaxQOv4LA+1MdSU87CyhznmoDDCO8qOQkg
+	 VaNgcbMIECtaqPdPnkt+wXj1TWnjH2Y2pNPdLBNYLnYfzDBPbPCHWrvcTKLITv4dKi2dR
+	 VeSq/qJYvLdzor2+mWIyTLY1rdDtAE0gzvhAA74w8eWOxsV8axR1vF0MLsjzn1SaEvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365544;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=DouxOyfi9KplttUieGWy7LMNoZX9i/Y6s/MvN8xlrgA=;
-	b=SOiNrRdYCZTny1FWHbvwP5UKUTxg2wr2kDZ0n70swD3V/+HyJ/jFgTUG5RnOS9jM/XIv
-	 Kk78bxCTrvK/6ip0SinVF8qKWoxFerJN1+tMNuvHo++sQnICv8pz8EpRfrvbPNmQpWWzP
-	 lLxRSvJLmHBLAgxS6Zxq65CCbm7o8EndQDQONLRjRMaa4ckGfQwNzgd2kYTOINyapnLmE
-	 OC07Sgl9AAW34Fj1L7dGclEodVdI4LxuMaViuZO7Xx9vNp4IQj2Ci32NzBJhEO4h8s7XD
-	 iT+K7uxAy3mZB3AvOsbtPyxbXKy4ZBdUBy1ZTF1BXuKbQw8cAU9CGWHMv2pSMhwWdMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365552;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=blSigdrvN1daEYB/dI2rq/bNmcP7ogBvKThT/4vyvkY=;
+	b=XbJCKxnTihE6nlFuc6LrEpvbxA9WY1rSxiXGT6DZ7fydUKMXRJx+RNBmsOLqG5bnPBKc
+	 u0qZPgQvFfiveeJnY8E4NO8gjK+mXoOQwelrPzQ911E+O9kMmOL9/dWeE22zv3XOy3cc5
+	 XUnDxy+QYW/2wEUqnMf5FnH4ULgpPoKUp9KrLiTN2DucaY+LTHkUgQZdjxpnDt9yodHJX
+	 tudNdAxGwOQQOvJ/V1iulua+aBHNR87XQ7sTA/55ApTngMqXe0lElwIGRBaw2yE5R2NIl
+	 ae5sY0/FyCpIAclybeKNao+kXSTuvXle7ct1REQAjAp8QCF8V1v9lxtZH+Ig1p/j+WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbBq2JFR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=VzhRh2PU;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA62B606A31D;
-	Tue, 15 Dec 2026 20:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744D7606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:12:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 744D7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbBq2JFR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4831F00936;
-	Tue, 15 Dec 2026 20:12:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797365543;
-	bh=DouxOyfi9KplttUieGWy7LMNoZX9i/Y6s/MvN8xlrgA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EbBq2JFR2299PeaMfqWNG94synHxnNhg263s4zHdIoVKiwRBzZdzOkjFkMvFiMpJe
-	 IOSZFHZ99zaHB96vE0AyEnlvpp2Z/Jnc9z6gSp/pw5RuZY3+08k5TRGdda0RL7Zl+I
-	 RK638as+c/l/Z18kW9KmiNILApjRT6yLl/2jqB0PJ/VxgaQUpe11zFrsBkdCT9DX2y
-	 tgnysq7rx3FjYD7sS4ne2yv3tjGOYrxtfaqGXpGv51yAw7XQJYS4diIzZH8dTLLMSO
-	 mJzsmWEuQv0QpCyfJYKq05fDGFullhHLUAxtP+U2aD69mEoCa0sFbYZ6fddG5xwWET
-	 ZOG6ZnF+mxn5g==
-Date: Tue, 15 Dec 2026 14:12:22 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jens Emil Schulz =?iso-8859-1?Q?=D8stergaard?= <jensemil.schulzostergaard@microchip.com>
-Cc: Colin Foster <colin.foster@in-advantage.com>,
-	Lee Jones <lee@kernel.org>, UNGLinuxDriver@microchip.com,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x
- switch family
-Message-ID: <20261215201222.GA2569258-robh@kernel.org>
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
- <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com>
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=VzhRh2PU
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1b324c772so627220a12.2
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:12:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ikotaslabs.com; s=google; t=1797365551; x=1797970351; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=blSigdrvN1daEYB/dI2rq/bNmcP7ogBvKThT/4vyvkY=;
+        b=VzhRh2PUSlnXXBe3YRQzRsN5/Xm8sOe4SWybd86nNbFOtq0EHtSFjgNplX7QOdhG4L
+         OYuTXx96OQzcGE1wPjfqfic0TEfC4/YgvVhWOS52/qJiFvMvCpsXA6keJ9f0qrq4rsEb
+         GsnBgzdZHK3lT6siWR4a6L2tsh3ToiVvt6Z7qKugDeCGylTruPDs6opKgsk2ma+PI+QI
+         HXZdFbD7haPcK3dzk3moSb3NKFWspfdupJeYl8qZ/weYJUFSMo34ian/VRmXTStuZAhe
+         BS/Fy08irrxv5vBCBw6IL5TdM1tTUJTavWF3OSBl/JS5ayekYjyBWQvfyslGTT1vHSL9
+         KfYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797365551; x=1797970351;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=blSigdrvN1daEYB/dI2rq/bNmcP7ogBvKThT/4vyvkY=;
+        b=LbwgkpmxSM443YuyiaTzPSuosHaDchAIJUpz9jW+F3x2GBjNjUFZaHohOAahdks0nD
+         eWsxcEsguFWxBQbwaMlesUQ+5Be/LKEz6ucbshyDFEHMbf6Ucc7H3MiDU2b5eDMrSOXD
+         2xcs5R3Nzk19kNJT23+9YYKyHBnMls+gXYZlmiT/w0oMN2IGIa3d5Lep2Jn5M2F19BMd
+         /KbXNh7fgSisRcmbcjPI8/6WsE4adT5mztrBC8PzTid/zBPx2z5XxfeVbvuQU3hrBzUT
+         tgzZO8UTOvLqaH/Sbo7gPLomzPFqACslY4cDGMVKESB8fPZFKRO7/HqP/LJQH86aVl82
+         8TzA==
+X-Forwarded-Encrypted: i=1; AL+hErEiLZ/VLrJAvp/2BI75QEk5M2wm93i1R8TyjSSLD3knEilKjnRLq0KZ9msF9pasXaV1epL423s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2RZywnmSGGowHI/YucKh9KjAFcjqqBRDOOQTrXfUy8TkPlbu8
+	aHhnkZhY93Vt6CmOG4HZa3urSyhdeJqFxjR0K5ijKdXyPJ4ASj6xeA8sdyjFXOfQQUHSrD72EZZ
+	UGJOjeOSF
+X-Gm-Gg: AZFdTZetvEPIPwklUL6QrNRv2MvAnMju2ChaHz1c2dSSEMJmM2b1zW1Gat5r6cv2RD1
+	NMA2Gp6qVOd5MWkjrhqLv0Ro2Evn9WIafjWuqWPMMkYqwRXObV+JbpRYxWsMjmwn/7OKkhl9E4+
+	tvYST9Oj4j+2JVuJtKSjtiC9Ago6VOElnr94ZBCPlJ3VuIuHy+kSJL6bHjLQFhLyHKdrpnFY/Ub
+	MhODEM+f0gYXQPJ8DPEZc5y1JuCBQWvVIc155hAn3Bu+LBKSj6rS3TGibl4zdd3FDGk+Ul9rZwU
+	qT96y9qT5sLXmIfHqqPTm4H34gbknyKgQ1a1y37tN68zUebJGPAPYQLzw4BkEes5MOBKodViC13
+	cNy4RZqAbPgP6vXPZo+Pcz+MU/WMDR6/EJdV87hFZmGBjIldmzf8f1O8WQQvGk7y9Lkjs5jVdE0
+	JeWsjoaCuQXcLmNMLEoKzkOZ+bAVdmJ4TZ1EroBDrqV7vTLqhr82Rr4Mm2s+3NQ+8G4VYq42ZYG
+	8lxYm8Gu0Ikkqu/lHOJI4YFE3SjRV2kNtUWC4ZYUxs1krP2zkfKyNHXFG3uzdYCtP95C9MrVe/U
+	xCx0wL0aWplOfNb39MrlnK2Rw6/L0SDxkst951hIfoHHru4Y5zwJ225oRjPpYp2hr/k2vvm/8EK
+	6Qh9O8J3utYIjY1GK7ah1idfMAtSjhd1PEvBbPqNweWQjLmzRrKzl7gUAtVWUSOR40R3UU4jYLH
+	Y53D6vCFf/sl/hgFt36M4DaATKAtgbgdHT
+X-Received: by 2002:a05:6a20:7487:b0:3e2:78cf:8882 with SMTP id adf61e73a8af0-4282feffc43mr447274637.25.1797365550650;
+        Tue, 15 Dec 2026 12:12:30 -0800 (PST)
+Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da589ae3sm268413a12.0.2026.12.15.12.12.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 12:12:30 -0800 (PST)
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+To: sgarzare@redhat.com
+Cc: bobbyeshleman@meta.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	arseny.krasnov@kaspersky.com,
+	yudai@ikotaslabs.com,
+	satoki@ikotaslabs.com
+Subject: [PATCH net v2 0/3] vsock: fix receive queue counts above INT_MAX
+Date: Wed, 16 Dec 2026 05:11:40 +0900
+Message-ID: <20261215201143.1215653-1-ryosuke@ikotaslabs.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,112 +107,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com>
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 01:02:38PM +0100, Jens Emil Schulz Østergaard wrote:
-> The LAN9645x switch is controlled externally over SPI the same way as
-> the VSC7512 described by mscc,ocelot.yaml, but the two families share
-> no child devices. Add a schema of its own for the LAN9645x.
-> 
-> The microchip,lan96455s compatible, the smallest SKU of the family, is
-> the fallback of the compatibles of the other SKUs, as in the switch
-> binding. The children are the microchip,lan96455f-pinctrl pin
-> controller, microchip,lan966x-miim MDIO buses and the switch.
-> 
-> Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-> ---
-> The $ref in this binding is to net/dsa/microchip,lan96455s-switch.yaml,
-> and the MAINTAINERS entry extended here is MICROCHIP LAN9645X ETHERNET
-> SWITCH DRIVER, both added by the LAN9645x DSA series in net-next and
-> expected in v7.5-rc1.
-> ---
->  .../bindings/mfd/microchip,lan96455s.yaml          | 132 +++++++++++++++++++++
->  MAINTAINERS                                        |   1 +
->  2 files changed, 133 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
-> new file mode 100644
-> index 000000000000..82f7c6290004
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
-> @@ -0,0 +1,132 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/mfd/microchip,lan96455s.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Microchip LAN9645x Externally-Controlled Ethernet Switch
-> +
-> +maintainers:
-> +  - Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-> +
-> +description: |
+Virtio stream sockets can queue more than INT_MAX bytes, but the
+receive wait path and SIOCINQ narrow the count to int. Fix both and add
+a default vsock_test case. This series replaces the separately posted
+STREAM fix and the earlier two-patch SIOCINQ/test series.
 
-Don't need '|' here.
+In a 6 GiB x86-64 QEMU/KVM guest on net 8c702ac3974b, the test passed
+with both fixes. With just the SIOCINQ fix, MSG_PEEK failed. With just
+the STREAM fix, SIOCINQ reported a negative count. Both sides skipped
+the test with --peer-cid 3 in the same guest.
 
-> +  The LAN9645x is a family of ethernet switch chips without an internal CPU.
-> +  The chips are controlled externally over SPI. Besides the switch, they
-> +  contain a pin controller and MDIO controllers.
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - const: microchip,lan96455s
-> +      - items:
-> +          - enum:
-> +              - microchip,lan96455f
-> +              - microchip,lan96457f
-> +              - microchip,lan96459f
-> +              - microchip,lan96457s
-> +              - microchip,lan96459s
-> +          - const: microchip,lan96455s
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
-> +
-> +patternProperties:
-> +  "^pinctrl@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/pinctrl/mscc,ocelot-pinctrl.yaml
+In a diagnostic build, adding a 25 ms delay after each send in the first
+32 MiB caused the v1 test to time out. The revised test passed with the
+same delay.
 
-Drop this and add 'additionalProperties: true' here.
+Codex assisted with implementation, VM testing and editing. Claude Fable
+5.2 drafted the v2 descriptions from the changes and test results.
 
-Otherwise, the schema ends up being applied twice.
+Changes in v2
+- Include the previously separate STREAM fix before the SIOCINQ fix.
+  The code in both fixes is unchanged.
+- Name both prerequisites in the regression test commit.
+- Skip the test for non-local peer CIDs.
+- Send progress updates during slow batches.
 
-> +    properties:
-> +      compatible:
-> +        contains:
-> +          const: microchip,lan96455f-pinctrl
+Previous postings
+https://lore.kernel.org/netdev/CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com/
+https://lore.kernel.org/netdev/cover.1796693971.git.ryosuke@ikotaslabs.com/
 
-required:
-  - compatible
-
-
-
-> +
-> +  "^mdio@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/net/mscc,miim.yaml
-> +    properties:
-> +      compatible:
-> +        const: microchip,lan966x-miim
-
-Same changes in here.
-
-> +
-> +  "^ethernet-switch@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/net/dsa/microchip,lan96455s-switch.yaml
-> +    unevaluatedProperties: false
-
-Use the same pattern here too.
+ net/vmw_vsock/af_vsock.c                     |   6 +-
+ tools/testing/vsock/Makefile                 |   2 +-
+ tools/testing/vsock/util.c                   |   5 +
+ tools/testing/vsock/util.h                   |   2 +
+ tools/testing/vsock/vsock_test.c             |   5 +
+ tools/testing/vsock/vsock_test_large_queue.c | 398 +++++++++++++++++++
+ tools/testing/vsock/vsock_test_large_queue.h |  11 +
+ 7 files changed, 425 insertions(+), 4 deletions(-)
+ create mode 100644 tools/testing/vsock/vsock_test_large_queue.c
+ create mode 100644 tools/testing/vsock/vsock_test_large_queue.h
