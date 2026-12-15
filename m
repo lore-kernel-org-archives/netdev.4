@@ -1,69 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297695;
-	b=JnEL4bfcX6jCKvNvktbTwdFUtRSGLEZjGUV+EaV34brV+UtXePESKx46XSmNctzcnaek
-	 LGTRhc10droeGhgAO0VA66jdowG5OP05SGxd7393ba/OnwlfXb6VmhmYpLk0gLQnFwrXY
-	 dOaj+XJFtQyyGVK5PvBnsU4XUfeGBgLsW5yUtCD6jngwcBJpjJwyJt0uMsmfEIo2F7RN/
-	 rj0fZlW56b1gFAjzPoQ2l3bakY9E1a2hLare1mXfN4RtZjtnrL6qrZPlTeSIfysBKmo56
-	 bLKMPM1jGeGkWwxWt3DwRZr51Hj7Fj30/r95qwcm3M1zxuTx0FptgTEIR4j9DAwy/xA==
+	t=1797297842;
+	b=RgO1NyKW3XDmQ4oAnTh/SHgh+TxLWMtgfDw0VKvrgcfXke0uP0q57YFnsWhH4Wbjdei3
+	 MFE3ggGL9gta8EKrJbz/Z8yIr1WoG7zQKVfCZVxnrpcPvzWd0vyU1hKdh4DWchDnkckb+
+	 ySb3K6J/ihaExSTHUa/KLS/h+3aqhEPXarrUaYFVMESbhJlYC6U7h4vFV8ECbp93EQEMb
+	 2Y+S1ld9lX8KTdJzZQC/lrcrl9ds7Ob81/2DlkkmeiPQRNYurvLa/C/H8PfK2fAR3qn/m
+	 7VmJY4avPnBUqHPWhn+47YtGL2ngMZTJ+UkCj/RA5rtbZIh9MwIev6axRXc+Gu2nIkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297695;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jvmXfr6rLWutjlAcODxd3U1bxDXGmNYHMIjA3O+zAw8=;
-	b=oShO4S7WoKWhfI09KUrrEGNFncRDAm41shBACY4TrlMKZcOi0UwVBv+mRSMbsvuoZE+I
-	 fa8rtgRcs4EG6+CerJ7AetO90jx1SI4JCeZdsaLe9lJWmyDLEPmF3su5KqGs/A7/3dBzA
-	 O23ONnbFAM8mwMb/xrngeuaTofpp5p4cmaoidvokCyV9tYeE+/qiKDbk/2wWiE0f8shq8
-	 W78NnwbJ2FPsqaNHT8I/s93AL31W/PL0uoc52xYpMCbOWCSJu+mmMEHH0JIEw0y+eRCEP
-	 yX4P0i+ipyHZp8xFoIzlKJBMlziHRnbwiLBB4XjVbg7kKSdV6oDl1QfQDfhPXo9HSTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297842;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UAJ5wDoj2LjqrBL23BOmarZl4+3GNYqUxOr+fEFcPss=;
+	b=45RImmsVjZ9pYohGehsDq9WsbWLsMqegwnzexSu/KbKbYpO+KK3CC7QaDhev2jPWIUbp
+	 xYBDJG7QbFR3OyR4F4UZkBA0/8AK7Y3rVeFjFF25NuwJ3njPY3nUsCJKhcxQ8w2o+5MsD
+	 yHa2mtGnepYr3x6r4FJZU1nbisSFaMKvnJ3nF9Do9GjUrxdQfQhZUsq8hRTbkpe2iZpbs
+	 uhCVOvWe1a/AfQ83vEMRzwL9YxMCJ6BNPDl3opvoRVW0MInWIk/VT0sZnpPkcxEm+7V9J
+	 K33WeZeSqNeHnK4sWKYomWhmtFZmRJD7METf40VPSH0w0TFNfUuufP86TbTjbGUyPWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=RfylAeyR;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84628606A31F;
-	Tue, 15 Dec 2026 01:21:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84628606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dybUntmm;
+	arc=none smtp.remote-ip=95.215.58.236
+Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EFB7606A326
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EFB7606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=RfylAeyR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=RfylAeyR51Y8+2vS3N9ZsZbsKRM/u8obzG2PerjcDsItguyvbcWdDIU+WNNgZkqYMNeFeX//OTyKZ
-	 L+01TFpa2W5zlOL9SqnFl8sRGMepuLHW1TkYmCMRRY3Hhi/8ibm/VNw78Fr1aXdVvl/wAUmlel881y
-	 vzwgGzbGsJBAoE3U=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b20961bbfc-a1370;
-	Tue, 15 Dec 2026 09:21:31 +0800 (CST)
-X-RM-TRANSID:2ee86b20961bbfc-a1370
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b2096187ae-43b9e;
-	Tue, 15 Dec 2026 09:21:31 +0800 (CST)
-X-RM-TRANSID:2ee16b2096187ae-43b9e
-From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: pablo@netfilter.org
-Cc: fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	coreteam@netfilter.org,
-	lvjunyu <lvjunyu@cmss.chinamobile.com>
-Subject: [PATCH v2] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
-Date: Mon, 14 Dec 2026 19:42:46 +0800
-Message-ID: <20261214114246.107739-1-lvjunyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207101558.342980-1-lvjunyu@cmss.chinamobile.com>
-References: <20261207101558.342980-1-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dybUntmm
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RJVkCYqrOFEn7efwJytHJOzowSQnUfFC4UW1VXU/1nI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797297839; v=1; x=1797902639;
+ b=dybUntmmgx/4YYCICqH6uGkkJSP5iz9U/WqT4As5K0WgIYbeUSlCYuBjj60n9itfikII6bjV
+ 2wGbTk9ZPA7GwxgUKltBFOGoAnBrt15C1qSqxXex4bqnETfergZP3yzTpS45OKwt8po1QTbfiTv
+ 4MaIer12spUOJ+c1U1HYPYko=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 7781d002dd6693dc;
+	Tue, 15 Dec 2026 01:23:58 +0000
+X-Mizu-Trace-ID: 7781d002dd6693dc
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 09:23:44 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>,
+	Jiri Benc <jbenc@redhat.com>, Edward Cree <ecree@solarflare.com>,
+	Edward Cree <ecree.xilinx@gmail.com>,
+	Jesse Gross <jesse@kernel.org>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	David Lebrun <david.lebrun@uclouvain.be>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Nick Hudson <nhudson@akamai.com>,
+	Max Tottenham <mtottenh@akamai.com>,
+	Anna Glasgall <aglasgal@akamai.com>,
+	Mathieu Xhonneux <m.xhonneux@gmail.com>, netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v3 4/5] ipv6: clear encapsulation metadata after SRH
+ decapsulation
+Message-ID: <ayCWoKtToenIAVxk@fedora>
+References: <cover.1797260836.git.kyuwoncho18@gmail.com>
+ <5394d52ad7a1d297db74fd491cc453578304ba2c.1797260836.git.kyuwoncho18@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,117 +93,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5394d52ad7a1d297db74fd491cc453578304ba2c.1797260836.git.kyuwoncho18@gmail.com>
 
-flow_offload_work_stats() guards the flow timeout update with
+On Tue, Dec 15, 2026 at 01:13:01AM +0900, Kyuwon Cho wrote:
+> The SRv6 and RPL receive paths clear skb->encapsulation after removing an
+> encapsulating routing header, but leave the inner protocol record behind.
+> Nested encapsulation can therefore leave inner_network_header before
+> skb->data after the second decapsulation.
+> 
+> The stale record can later be reused by an MPLS push and reach
+> ovs_fragment() as a negative network offset.  Use skb_clear_encap() so
+> both routing-header receive paths invalidate all encapsulation metadata
+> when they expose the inner packet.
+> 
+> Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
+> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+> ---
+>  net/ipv6/exthdrs.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c0..ed4d45c6db1c 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -406,7 +406,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  
+>  			skb_reset_network_header(skb);
+>  			skb_reset_transport_header(skb);
+> -			skb->encapsulation = 0;
+> +			skb_clear_encap(skb);
+>  			if (hdr->nexthdr == NEXTHDR_IPV4)
+>  				skb->protocol = htons(ETH_P_IP);
+>  			__skb_tunnel_rx(skb, skb->dev, net);
+> @@ -514,7 +514,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  
+>  			skb_reset_network_header(skb);
+>  			skb_reset_transport_header(skb);
+> -			skb->encapsulation = 0;
+> +			skb_clear_encap(skb);
+>  
+>  			__skb_tunnel_rx(skb, skb->dev, net);
+>  
+> -- 
+> 2.43.0
+> 
 
-    timeout = max_t(u64, timeout,
-                    lastused + flow_offload_get_timeout(...))
-
-but flow->timeout is a u32 in the (u32)jiffies domain, while
-lastused carries the jiffies value the drivers sampled the
-hardware stats with.
-
-On 64-bit the two live in different domains almost from boot:
-jiffies_64 starts 300*HZ below 2^32 (INITIAL_JIFFIES), so it
-crosses 2^32 about 300 seconds after boot.  From then on the
-zero-extended u32 timeout is always smaller than the 64-bit
-lastused term, so the max_t() unconditionally picks the
-hardware-derived expiry.  A stale hardware lastused - e.g. for
-a flow whose hardware rule was evicted from the device table
-while packets keep refreshing the flow from the software
-fastpath - then pulls the expiry back in every stats run, and
-nf_flow_has_expired() tears down a live flow.  The flow is
-re-created and re-offloaded in a loop instead of staying
-offloaded.
-
-On 32-bit both operands are zero-extended u32 jiffies values,
-so the comparison only degenerates once jiffies itself wraps
-past 2^32 (49.7 days with HZ=1000).
-
-The hardware stats may also be missing entirely: when every
-offload device fails the query - e.g. with -ENOENT after the
-entry was evicted from the device table - nf_flow_offload_tuple()
-still copies the zero-initialized stats out, so lastused arrives
-as 0, which is not a hardware timestamp.
-
-Compare the two expiry values through nf_flow_timeout_delta(),
-the signed (u32)jiffies-domain delta this subsystem already
-uses everywhere, so a hardware-derived expiry is only applied
-when it actually extends the lifetime of the flow.  Keep the
-software expiry when the hardware stats are missing altogether
-(lastused == 0): zero is never a real jiffies timestamp on
-64-bit, and on 32-bit it can only occur at the exact u32 wrap
-tick, where skipping the single update is harmless.
-
-The issue was found by manual code inspection of the flowtable
-timeout accounting; it was not triggered at runtime.  The
-domain mismatch has been present on 64-bit hosts since the
-hardware offload support was added, but the visible damage
-needs a stale or missing hardware stats report, and no such
-occurrence has been observed.
-
-Fixes: c29f74e0df7a ("netfilter: nf_flow_table: hardware offload support")
-Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
-
----
-
-Changes in v2:
-- Keep the software expiry when no offload device returned stats
-  (lastused == 0), so a failed stats query can no longer push
-  the timeout up to ~2^31 jiffies ahead and pin an idle flow and
-  its conntrack entry for weeks.
-- Fix the trigger condition description: on 64-bit, jiffies_64
-  starts 300*HZ below 2^32 (INITIAL_JIFFIES), so the u64
-  comparison degenerates about 300 seconds after boot, not after
-  49.7 days; on 32-bit it is the plain u32 wrap.
-
-v1: https://lore.kernel.org/r/20261207101558.342980-1-lvjunyu@cmss.chinamobile.com/
----
- net/netfilter/nf_flow_table_offload.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
-
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index 4365859220e6..5fe8bdf4ed4d 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -1011,6 +1011,7 @@ static void flow_offload_tuple_stats(struct flow_offload_work *offload,
- static void flow_offload_work_stats(struct flow_offload_work *offload)
- {
- 	struct flow_stats stats[FLOW_OFFLOAD_DIR_MAX] = {};
-+	u32 timeout;
- 	u64 lastused;
- 
- 	flow_offload_tuple_stats(offload, FLOW_OFFLOAD_DIR_ORIGINAL, &stats[0]);
-@@ -1019,8 +1020,24 @@ static void flow_offload_work_stats(struct flow_offload_work *offload)
- 					 &stats[1]);
- 
- 	lastused = max_t(u64, stats[0].lastused, stats[1].lastused);
--	offload->flow->timeout = max_t(u64, offload->flow->timeout,
--				       lastused + flow_offload_get_timeout(offload->flow));
-+
-+	/* A zero lastused means no offload device returned stats:
-+	 * nf_flow_offload_tuple() still copies the zero-initialized
-+	 * stats out when every callback fails, and the success count
-+	 * is discarded, so a failed query is indistinguishable from
-+	 * a real report here.  Zero is never a real jiffies timestamp
-+	 * on 64-bit (jiffies_64 starts at INITIAL_JIFFIES); keep the
-+	 * software expiry in that case instead of extending the flow
-+	 * by the plain default timeout.
-+	 */
-+	if (lastused) {
-+		timeout = (u32)(lastused +
-+				flow_offload_get_timeout(offload->flow));
-+
-+		if (nf_flow_timeout_delta(timeout) >
-+		    nf_flow_timeout_delta(offload->flow->timeout))
-+			offload->flow->timeout = timeout;
-+	}
- 
- 	if (offload->flowtable->flags & NF_FLOWTABLE_COUNTER) {
- 		if (stats[0].pkts)
--- 
-2.43.0
-
-
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
