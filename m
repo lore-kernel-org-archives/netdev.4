@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300673;
-	b=qhi2fe87z2ypcFkB6jm/BMDAr9YIsKYGq5K9Gnzb3HwoYjg7db8wf1BYWs3onb5A+Pc+
-	 W9QH4CI9ekL0WisBmJtyNTbf/pwVy9C9YojRyirXCGOC0mcoXOmjSNqS95s86MuIICd9R
-	 Pl9ij6md11czT9EaBvS9CXAd2vHlT2o0vxp4Arrxg961hQ3TzEJf9G5yV0loEs6nnsz4L
-	 mDsr60D2VdcvbbSS9KHP0Hcq3Ym3zinQj66g+51fJchadBqgr6qB68Rl4dTKurQ/If5Vu
-	 8giFL2C1LF0/2X4wJqPABvaEi8gappW0uyFoSi9vvJDUWY7fyaWs/xXFpzW5aRgHZtQ==
+	t=1797300854;
+	b=AOIy3ah2c0dpa6IVpn5CLEhmpJFM9pTXD1Z/6/PoU/iovrB+Y6CQXyG5pi6zCeJsvZ4J
+	 veQ+1PaPa2Pt/s0gpJd5Hp9z20Vphw+pMNX1MdLhKBMIer9i8T3QGVJO9d1W4GZ4Ls472
+	 behOBtciiNPesuyMuqHMWyTvb250vZtIXVpaQIa979uU6i19qqRQOiUlEyKBeOUlZURml
+	 xx4Nex1VQ5x/yc57mIzbecLOiQg2CyjGOhWldorrc7bq5J9pJO862J/TUcREcn0hmTdXa
+	 PktPSLw99uvQSeSiyaqPdaKghsXgz3Xi0Rw6Fi10lMwybqg75c1r5xhH5LcF7EbGV1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300673;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=2QHXFFB81cEs7z0TucekuaNxMS8PiFGIJKDZBjCcLoo=;
-	b=uU6aoIirq+APPc9OsglC9hwHe9ja5FlkgXB8dDNkjSFvq//JnmLO8sS9pzbi/R0hk0cD
-	 8XMWJp4AdcOgdxENt4+lk0WeR543F/I5dhCk2nWCUC/JDd75l8YO6XlY77oNMVBCXlJ7u
-	 gcvKcSqg1PqNTer8gONRhuAMkuv/ai1Q8JPPePri5TF1E0zTVauWdU07LSWQrezoDi6re
-	 DcKc7/gv55NNehAViimyvhasBCvtzyyKeWECW2ZrWMAXksLUAvHPANb1U+iC/IA5Uf/ab
-	 o39cX+RxItbjcXi3UEvSWVFsVOl32tkM8uioGs4ilhQ6IJuJnPbMCBcKics0hwjArqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300854;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=w7vRHHyz1Vj+xr7eiS1L2AY+ZrmneUdrGMaWzeTEmWA=;
+	b=ydvi02/TLx6I8LayY/oItoEJNXaAd/k5YN7CJO2tDyvyojdkgbxFCZzMqoHxk9dXRom7
+	 NwWwb5tB9XeY5J54YmdEOUIG2eLEeAzkvJHFVAqzsi8kqSjhmFGCnknPn2+jD2z/V2jcs
+	 uEAkaNyCtYoDCyRkFhOfYPxMrI1W0c6VyxTbQzfKwOtYKIT9X9FKPXptRUDGiHWIrP4Of
+	 4O2owdI9oQy1YaAsesX4Ejo453kOlr7/WyLBp46kvTFyEAwtBEFLBAyK7+cY9zFQI2IZl
+	 TzEgwdYedToUEV2TbJzJMdqTrnxk4rO5WWFWZBp6h1CrFsH848KO7I+M29FF/EWfsRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=HH172kjw;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiJ3f2uJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27648606A31D;
-	Tue, 15 Dec 2026 02:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27648606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE4F606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 02:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=HH172kjw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=2QHXFFB81cEs7z0TucekuaNxMS8PiFGIJKDZBjCcLoo=; b=HH
-	172kjwu/QbpFgNKZUEpJ2pqDX0uo/pVcQ25JJ2uGHCvXw4YX+AQ7Y95P3KmpSNPv+dA5JBThMQWV3
-	ZFWfVGWQfonM+7u9GgWGO2yQcHyp8H3Bt99km6p1b3GhHapHvJnwINPcIf0wPiE8I6O6zwa3MQojR
-	EXgyQkqzwXznALY=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdI0U-005C8v-Vv; Tue, 15 Dec 2026 03:11:10 +0100
-Date: Tue, 15 Dec 2026 03:11:10 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Luke Howard <lukeh@padl.com>
-Cc: Uphold Justice <justiceupholdyqm@gmail.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <olteanv@gmail.com>
-Subject: Re: mv88e6xxx: ATU devlink region snapshot can write past its table
- (code-level, no hardware test)
-Message-ID: <20e878b5-9297-43cd-a729-5cfda3e32f9b@lunn.ch>
-References: <CA+TLk-5MrC+X3tWFv==HGMkd61uYSSTA4CXBCYBoJrXbpCUm_A@mail.gmail.com>
- <E1DDD85E-4029-4633-8837-8E87D177827C@padl.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiJ3f2uJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0286B1F00936;
+	Tue, 15 Dec 2026 02:14:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797300854;
+	bh=w7vRHHyz1Vj+xr7eiS1L2AY+ZrmneUdrGMaWzeTEmWA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GiJ3f2uJJw5zJ888urs+hzr4B/RUh/pnxogf1+0nHIUsUtSdjoFYnLfRkpzkR8KsY
+	 rLJbl7z/9V/t9bNLRNxp8UFyuZ7JxRUi6gd7giwOrDgV6BDXCuPki+5dvUidJeQmsq
+	 0hF3O3DrxuB6OKIRE7bORr5sBCztSuJauWcEakmMEPODwUf6oHKbh4sQ8m+0zUaR0/
+	 M2N5dlIrMbQAUU7zDpREJGCNp4NG5zZdWbMDPy+NRUyTvMpPJZUfOjPEmJp6xipXCw
+	 7DiSwHfQF8jVbZMcdwl1Yu9o/xhSUniHWOlvV4Dtw6COUcW70nqM9/qP+IDkfCOptJ
+	 gmMWBW6482Ymg==
+Subject: Re: [PATCH net-next] tipc: remove dangling link in cluster_scope list
+ in tipc_service_delete()
+From: netdev-bot+sashiko@kernel.org
+To: tung.quang.nguyen@est.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, jmaloy@redhat.com, horms@kernel.org,
+ tipc-discussion@lists.sourceforge.net, willemb@google.com
+Date: Tue, 15 Dec 2026 02:14:13 +0000
+Message-ID: <179730085357.3136.296018177827673176@kernel.org>
+In-Reply-To: <20261214012221.44583-1-tung.quang.nguyen@est.tech>
+References: <20261214012221.44583-1-tung.quang.nguyen@est.tech>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,36 +63,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <E1DDD85E-4029-4633-8837-8E87D177827C@padl.com>
 
-On Tue, Dec 15, 2026 at 12:44:48PM +1100, Luke Howard wrote:
-> See also previously submitted patch:
-> 
-> https://lists.openwall.net/netdev/2026/07/03/134
-> 
-> > On 14 Dec 2026, at 4:41 pm, Uphold Justice <justiceupholdyqm@gmail.com> wrote:
-> > 
-> > Hi,
-> > 
-> > mv88e6xxx_region_atu_snapshot() allocates the ATU devlink region table
-> > by the number of FID databases, but the FID walk writes one entry per
-> > ATU entry:
-> > 
-> >    table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
-> >                         mv88e6xxx_num_databases(chip));
-> >    ...
-> >    table[*count].fid = fid;
-> >    ...
-> >    (*count)++;
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Hi Luke
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Since this is just a bug report, without a patch, it is likely to just
-get ignored.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Feel free to repost your fix.
+- [Medium] The new list_del(&p->binding_node) in tipc_service_delete()
+  (net/tipc/name_table.c) takes the self-node TIPC_NODE_STATE…
+- [Low] The commit message calls this a fix for 'dangling list entries'
+  in nt->cluster_scope but names no consequence, and the current code…
 
-     Andrew
+--
+
+tipc: remove dangling link in cluster_scope list in tipc_service_delete()
+
+This patch makes tipc_service_delete() take the self-node TIPC_NODE_STATE
+publication off nt->cluster_scope before freeing it with kfree_rcu(). The
+commit message says that without this, the entry is left dangling in the
+cluster_scope list when the namespace is destroyed.
+
+> - However, code inspection revealed that tipc_service_delete() does not
+>   remove self-node TIPC_NODE_STATE publication from the cluster_scope list,
+>   leaving dangling list entries:
+
+[Severity: Low]
+Can these dangling entries actually be reached?
+
+The only caller of tipc_service_delete() is tipc_nametbl_stop(). Right
+after the service loop, it frees the whole name table, including the
+cluster_scope list head:
+
+net/tipc/name_table.c:tipc_nametbl_stop() {
+    ...
+	spin_unlock_bh(&tn->nametbl_lock);
+
+	/* TODO: clear tn->nametbl, implement proper RCU rules ? */
+	kfree_rcu(nt, rcu);
+}
+
+Only two functions walk cluster_scope: tipc_named_reinit() and
+tipc_named_node_up().
+
+tipc_named_reinit() runs under tn->nametbl_lock. It is only reached
+through tipc_net_finalize(), and tipc_exit_net() flushes that work with
+cancel_work_sync(&tn->work) before calling tipc_nametbl_stop().
+
+If tipc_named_node_up() ran after this point, it would be using a freed
+nt in any case.
+
+The commit message names no failure mode (use-after-free, list corruption,
+a CONFIG_DEBUG_LIST splat), and there is no Fixes: tag. Could it say
+whether this is defensive cleanup, a fix for a reachable bug, or groundwork
+for later changes that keep the table alive? That would make the patch
+easier to classify for stable.
+
+> diff --git a/net/tipc/name_table.c b/net/tipc/name_table.c
+> index 6fda36ab17669..73b032ba2f8d0 100644
+> --- a/net/tipc/name_table.c
+> +++ b/net/tipc/name_table.c
+
+[ ... ]
+
+> @@ -941,6 +942,13 @@ static void tipc_service_delete(struct net *net, struct tipc_service *sc)
+>  	rbtree_postorder_for_each_entry_safe(sr, tmpr, &sc->ranges, tree_node) {
+>  		list_for_each_entry_safe(p, tmp, &sr->all_publ, all_publ) {
+>  			tipc_service_remove_publ(sr, &p->sk, p->key);
+> +			if (p->sr.type == TIPC_NODE_STATE &&
+> +			    p->sr.lower == tn->node_addr &&
+> +			    p->sr.upper == tn->node_addr &&
+> +			    p->key == tn->node_addr &&
+> +			    p->sk.ref == 0 && p->sk.node == tn->node_addr)
+> +				list_del(&p->binding_node);
+
+[Severity: Medium]
+Should this list_del() be done under nt->cluster_scope_lock?
+
+The kernel-doc for struct name_table in name_table.h says:
+
+ * @cluster_scope_lock: lock for accessing @cluster_scope
+
+Both other writers of the list take this lock. For example:
+
+net/tipc/name_distr.c:tipc_named_withdraw() {
+    ...
+	write_lock_bh(&nt->cluster_scope_lock);
+	list_del(&p->binding_node);
+	write_unlock_bh(&nt->cluster_scope_lock);
+    ...
+}
+
+At this point, only tn->nametbl_lock (taken by tipc_nametbl_stop()) and
+sc->lock are held.
+
+tipc_named_node_up() drops tn->nametbl_lock before walking the list, and
+holds only the read lock during the walk:
+
+net/tipc/name_distr.c:tipc_named_node_up() {
+    ...
+	spin_unlock_bh(&tn->nametbl_lock);
+
+	read_lock_bh(&nt->cluster_scope_lock);
+	named_distribute(net, &head, dnode, &nt->cluster_scope, seqno);
+    ...
+}
+
+tipc_node_write_unlock() calls it after releasing n->lock. Nothing in
+tipc_exit_net() waits for callers that are already running.
+
+Could a walker race with teardown like this?
+
+CPU1 (link up, softirq)
+tipc_node_write_unlock()
+  tipc_named_node_up()
+    read_lock_bh(&nt->cluster_scope_lock)
+    named_distribute()
+      publ = first entry on cluster_scope
+
+CPU2
+tipc_exit_net()
+  tipc_nametbl_stop()
+    tipc_service_delete()
+      list_del(&p->binding_node)    /* next = LIST_POISON1 */
+
+CPU1
+      list_next_entry(publ) loads LIST_POISON1
+      publ_to_item() dereferences the poisoned entry
+
+Before this patch, such a walker could only see a stale entry. That entry
+stayed valid, because the publication is freed with kfree_rcu(). With this
+patch, the walker can follow LIST_POISON1 instead.
+
+Would wrapping the list_del() in write_lock_bh(&nt->cluster_scope_lock) and
+write_unlock_bh(), the same way tipc_named_withdraw() does, close this
+window?
+
+> +
+>  			kfree_rcu(p, rcu);
+>  		}
+>  		rb_erase_augmented(&sr->tree_node, &sc->ranges, &sr_callbacks);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214012221.44583-1-tung.quang.nguyen%40est.tech
