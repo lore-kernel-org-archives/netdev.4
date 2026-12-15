@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343494;
-	b=xzbpIgI2uDyCh8ZlgLX1FHX1To17vmJw/6EIwHNZ+5yZtO7zfpXI85bYj6p/oSAtHz3T
-	 j7Kpw//MDYAEBlfrFhLZn3mbvcAzgBptv+8EGHGmPMv87gfgxZdBgqo+8HgyYZBaB1xUv
-	 5huS35bpzfXzGU8HT51TRJixWWvBcheygPn5IMg/7fplV4+TpSlD0AMkBtdh9rc4deEPU
-	 R9A8BmIvwkCk1ohQmjp5pXVfdNjBq7s53FKEaVMY6xexILqWrrJ+B1E2durAjQHyfHLTV
-	 nvdgTnL85/zJVyR/hqj8DWafGy963bb0cVOEEOxmlKfFc0cVM0KiW485K/nI4XGBKTg==
+	t=1797343589;
+	b=UVsq3tO/KUKnR345t8MHAXgbPHpXHvQYmBc5PNjx2Rfhc6Gnfs4K2iIWmxpUPGkuMjgA
+	 aUEkM3uxMej6HHbvMdIPr4rEz/vVoCjlwQlRqXNpD+lSELXeDqZwrrqTz6tkTQkq1Bj/I
+	 4iG8plCE0J7O5aAYD6E6IK2SXS1Mm3Q4tAascaa1yqC7l/JRzftKi8CCWlbEGxU4HbscD
+	 mb9NbxHmDNFzn4Pt6v9yfP3FccrfbDnH0LHqCB78Tr1waqyardWwI78guUH+kdwtqGG45
+	 1fdUd36RdU0CmltGn2aHJ0qXiqRA5BvN6fF4CtC5HwpeUEauj6k4QaGWRhV0+E+oJHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343494;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gBU2Ifm3aotSrdc0WZAk/0ZUEI2IuHn/OdzZDNW3qOI=;
-	b=Cee8bP459GNxjJ3bCGwH5PUwym9bo9gEqmLG6byjjWjKW0ej7vaNa7YUT2L0yQ/Td/QX
-	 IuFW6heidPQ7ianvA5YM+l2YUzD2pSyLl7CmX2KMPjjWP4Kb6DF8yvmkOnRuLxMz1DxpM
-	 Db4EDcvug6TotP9Jp4h9m4+EkWLeXCPGChcOraSC66AHjG3KCseB2m9HxTPPnubuNoAIg
-	 sCvaFTooGa9IEspdBKJTKO/twXDT7Mk2Wboh0k8QyoBtuabpZj9huc6TKiWGswYtwVkFS
-	 t8GYpYqi7QVQbBeQw8JDfon3MEteq8FKIdxiBuKnyGsZuBaaiwuBJSEgLi07dzjfmzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343589;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=xqdBu4+F4SrTQYaFAg1VU04+8YBFOOE+VUP42Iz8364=;
+	b=2gjZS7vZJhEN7QOXxK10DkmhMD5fmvjt9D4vBL/l/pAP2B9mQP7xufihqLNf/B1wi5tz
+	 I2ZEDTO2ivoV1IoGRBAjxtTQyKL3DwToTeP4jtU/9DYRY4ZwavMDuyE2hMH1b24GtYSCr
+	 lGMM/Ce2nWGx3m1nAkOJtRBinvGuXslvPj38vbFT7qqSb2/SJXGIFj0P9UfPb4m8kwnev
+	 8UkkxPXgYZludICIJ1s1FR54eNPRQWzQsPWBNH9+A7xCsRiWjE3mEnTE8BmjuMGj6vsuy
+	 ssnMhuaURLVz2wdgNN7L6IKLnP7J8plhxvyVnqXcjztWWztCYumagGC+ti3xw3xFcKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcGiu+qw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aWTLmDrM;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94501606A32E;
-	Tue, 15 Dec 2026 14:04:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF55606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 14:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CF55606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcGiu+qw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C9C1F01564;
-	Tue, 15 Dec 2026 14:04:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343494;
-	bh=gBU2Ifm3aotSrdc0WZAk/0ZUEI2IuHn/OdzZDNW3qOI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DcGiu+qwRqAMradEa/LAcPOgmI/CtwnaK2NDP9tsUFHugurj/mXV1bsDRe4XCBBUa
-	 97yKwxKmkn7dzurUVf50tE3iIHs7GJ/sNrrfRblDv4F5IR2PC4v2DEG1mCigh3+6mJ
-	 m3JsZgEpZuQ4dgHTR8hpzCNNlLfO6h728Z8BnlwGwo/ut2hTIkbPGYEAd0h+cc2bIx
-	 UHMf4MsQGaynIaTeSpch0PAU+zN9/dsajmzAbIxeoV/wjKsxFnvoEZN29Q0Ae9770e
-	 ttBunuhvtPGJyyKy4PsVc1B5bcGd++auPhqxN2jQDvXli/DFU7vNJqZWwm5hWleANj
-	 qybLGLihC9FLA==
-Subject: Re: [PATCH net 4/4] ovpn: recheck UDP socket family before transmit
-From: netdev-bot+sashiko@kernel.org
-To: antonio@openvpn.net
-Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
- andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 14:04:53 +0000
-Message-ID: <179734349339.3136.2817664099477785453@kernel.org>
-In-Reply-To: <20261214135827.1480856-5-antonio@openvpn.net>
-References: <20261214135827.1480856-5-antonio@openvpn.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=aWTLmDrM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=xqdBu4+F4SrTQYaFAg1VU04+8YBFOOE+VUP42Iz8364=; b=aWTLmDrMfNMs0C/CGbtdnb69RW
+	lyfQazPQuQojSf8tIl82vgRlhO2kXMEBfXl8eDX0DlZXb1IqGlq3H6nweFYIq04/y7Jh4ur3FcYU4
+	O/IM0oRfJQ0RgP6y8pMAndGpGf9aV0YaRkeCX8VbwontU8jZ5T/Isyn9Npp+UX2kXABk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdTAd-005IYh-9H; Tue, 15 Dec 2026 15:06:23 +0100
+Date: Tue, 15 Dec 2026 15:06:23 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: "Wang, Crag" <Crag.Wang@dell.com>
+Cc: "dima.ruinskiy@intel.com" <dima.ruinskiy@intel.com>,
+	"acelan.kao@canonical.com" <acelan.kao@canonical.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"anthony.l.nguyen@intel.com" <anthony.l.nguyen@intel.com>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>,
+	"jtornosm@redhat.com" <jtornosm@redhat.com>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"Mali, Narpat" <Narpat.Mali@dell.com>,
+	"netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"pavankumaryalagada@gmail.com" <pavankumaryalagada@gmail.com>,
+	"paweldembicki@gmail.com" <paweldembicki@gmail.com>,
+	"sx.rinitha@intel.com" <sx.rinitha@intel.com>,
+	"willemb@google.com" <willemb@google.com>,
+	Dell Client Kernel <Dell.Client.Kernel@dell.com>
+Subject: Re: [PATCH net-next 1/4] igc: Support ACPI-based MAC passthrough
+Message-ID: <1f1080be-b3c4-4f0c-82ca-4f5f54627af8@lunn.ch>
+References: <DS0PR19MB464661A78933773596359A935F925F2@DS0PR19MB464661.namprd19.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,116 +76,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DS0PR19MB464661A78933773596359A935F925F2@DS0PR19MB464661.namprd19.prod.outlook.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Tue, Dec 15, 2026 at 06:34:23AM +0000, Wang, Crag wrote:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> The use case is to have MAC address preconfigured at the system
+> level by the machine owner or corporate administrator to enforce a
+> managed MAC address within the corporate network. We do not expect
+> users to easily opt-out of this configuration, which is why the
+> implementation is at the kernel level.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The use case itself is not the problem. It is all the regressions it
+cases for users who don't want it. They suddenly find their MAC
+address has changed, they no longer get an IP address from their DHCP
+server because the MAC address magically changed. They previously had
+two different IP address on there two interfaces, now they suddenly
+get the same IP address on both interfaces, and warnings about some
+other host on the network using its IP address, or one interface not
+getting an IP address because it has already been allocated to the
+other interface etc.
 
-- [Medium] ovpn: cross-family RX float causes peer deletion in
-  ovpn_udp_output()
-- [Low] The comment in ovpn_nl_peer_modify() (drivers/net/ovpn/netlink.c)
-  is wrong once this patch is applied.
+You need to ensure the feature does not cause regressions.
 
---
-
-ovpn: recheck UDP socket family before transmit
-
-This patch makes ovpn_udp_output() check the socket family against the
-peer remote family again before picking the IPv4 or IPv6 UDP transmit
-path. On a mismatch it drops the packet with -EAFNOSUPPORT and schedules
-peer deletion with TRANSPORT_ERROR. TCP now uses the same shared
-transport-error work item instead of its own deferred delete work item.
-
-> diff --git a/drivers/net/ovpn/udp.c b/drivers/net/ovpn/udp.c
-> index 055cdb1bee13b..b61df89453913 100644
-> --- a/drivers/net/ovpn/udp.c
-> +++ b/drivers/net/ovpn/udp.c
-
-[ ... ]
-
->  #if IS_ENABLED(CONFIG_IPV6)
->  	case AF_INET6:
-> +		/* IPv6 remote on an AF_INET socket: the peer floated here via
-> +		 * another socket
-> +		 */
-> +		if (unlikely(sock_family != AF_INET6)) {
-> +			net_warn_ratelimited("%s: peer %u: IPv6 remote, IPv4 socket\n",
-> +					     netdev_name(peer->ovpn->dev),
-> +					     peer->id);
-> +			ovpn_peer_del_transport_error(peer);
-> +			break;
-> +		}
-> +
->  		ret = ovpn_udp6_output(peer, bind, cache, sk, skb, key);
->  		break;
->  #endif
-
-[Severity: Medium]
-Doesn't this turn the cross-family float described in the commit
-message into a way for an on-path attacker to tear down a peer?
-
-The outer IP and UDP headers are not covered by the AEAD. By the time
-ovpn_aead_decrypt() runs, ovpn_udp_encap_recv() has already pulled the
-UDP header, and the associated data is only the OVPN_AAD_SIZE bytes of
-the OpenVPN header. ovpn_udp_encap_recv() then finds the peer with
-ovpn_peer_get_by_id() without checking that the receiving socket is
-peer->sock, or even that it has a compatible family.
-
-So someone who can observe one fresh DATA_V2 packet from the client
-can deliver its UDP payload to the other-family socket of the same
-instance before the original arrives. It decrypts fine and passes the
-replay check, and ovpn_decrypt_post() calls
-ovpn_peer_endpoints_update(), which installs an IPv6 bind on an AF_INET
-peer (or an IPv4 bind on an IPV6_V6ONLY peer) and sends a float
-notification to userspace. The next packet sent to that peer, which can
-be just a keepalive, then hits the new check in ovpn_udp_output() and
-ovpn_peer_del_transport_error() deletes the peer.
-
-With a same-family spoof the bind is fixed again by the client's next
-legitimate packet. Here the peer is gone and the client has to go
-through a full reconnect, all because of a single redirected packet.
-For the IPV6_V6ONLY case this is also a change in behaviour, as before
-this patch such a peer was not deleted.
-
-The TX check is still needed for IPV6_V6ONLY being set after attach,
-and dropping the packet is clearly better than the oops in
-ip6_dst_lookup_flow(). But would it make sense to also refuse the
-incompatible float on RX, either by ignoring endpoints of the wrong
-family in ovpn_peer_endpoints_update(), or by checking the receiving
-socket against peer->sock in ovpn_udp_encap_recv()? Or is tearing down
-the peer from TX the intended behaviour here?
-
-[Severity: Low]
-This isn't a bug, but should the comment in ovpn_nl_peer_modify() in
-drivers/net/ovpn/netlink.c be updated along with this change? The
-previous patch in the series, "ovpn: reject UDP remotes incompatible
-with socket family", added this comment:
-
-drivers/net/ovpn/netlink.c:ovpn_nl_peer_modify() {
-    ...
-		/* The socket is owned by userspace: make sure it can reach the
-		 * remote. An IPv6 remote on a socket without IPv6 state would
-		 * crash the TX path in ip6_dst_lookup_flow.
-		 */
-    ...
-}
-
-With the check above, ovpn_udp_output() returns -EAFNOSUPPORT before it
-calls ovpn_udp6_output(). That means ip6_dst_lookup_flow() is never
-reached with an AF_INET socket, so the crash that comment describes can
-no longer happen.
-
-The netlink check is still useful because it fails early and returns an
-extack error to userspace. Could the comment give that as the reason,
-so that later readers don't conclude the TX path has no guard, or that
-one of the two checks is redundant?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214135827.1480856-2-antonio%40openvpn.net
+    Andrew
