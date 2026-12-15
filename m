@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295295;
-	b=n5aN/E4vsDVSzcFLrMDetsnQlIEr0wbkZ4zLz6XFPqV7lrWN+J+GbWZrxyBPUffz6nKi
-	 apcpIRxIWr/mdHLVEyQ09ohnAircK08YgG+rX0J2Skfg/TRfAd1rewu3QATZ26JjDHIlv
-	 qQAAxOiixleJE6S9/CLn5RqvOUtFG9RrmOat+cPhtb+mvFpqJRJgyQEIwmMr1TQD4PFTe
-	 A7Xwu3xOCqJT8yfJsvbM5oeKugxr57/6oMWuIUQ/L4IicUpgt+de9CqAcv3kLVfmr7JVx
-	 zji/w4+Rc5SjoTwU74zEwJ6qlqq6Km1kPRdl7XzguT3HewaY6zvIDydD+xqWHXhvB5g==
+	t=1797296063;
+	b=Rfzj8LUl0ATFF7AmM8WTWCoxuD3x01XbpXgzlmEQUGQL1ooLz91jLsp2GaPM95ZXto6z
+	 aWuqALhYlyUJ9UvJc38h1Qa9HzwAd6/ywN/Iqre/vVzTda6wcIDEepD1628abnJ/PNjLD
+	 cOD+p9u6nwXfZ4nZc8Eu0V00FAa1tl9jBoKfqD1b/MuTDCq/jBjBTAssQNk84CP2F+uCo
+	 aYa3hsUCpLmce2B0kJ90328oLermGxF18LPjuL5CyonecwjNzcpcLDxgvMODGUd7GzVSh
+	 ZrWoK7Uy2RHoDxFlTen8Rl6ZH1TnV/z+UUCkrNP3pDw6i/qBpTglbgmP075rnon9hqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295295;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k+fsFEZpTz79Zeg7OGcEAX4pNLlaQZGStbFbgzD7GGE=;
-	b=qqr6yIT3c21GK/purebCXRdtO6upvEaclyFb3Sn4OXqFU8MQ3Sz8bOpJCCReBGNiNy3g
-	 Racx8hf2tAWPOcxz49vNtT8073+eBZxpSfaJrzkKwkTHZ9o3jpRXPt0HxAbnGdQ/gb/f7
-	 tIzkHUAdnUaYeBqS+zgspTFH+K+20Dp6vtvS2jntX2RVYT9ywzLRu67oI/GfFes+v9xy6
-	 gyc0v0RLxUL9Nyw/LFEg0xmtmmxmRXOsg7xmsAzvAkPJELBJaBP6PBPDx9iym0PxQOWKD
-	 OLMmB+TzRr5Z3hlKfpMTce52gOmZUcyzjmBnbDG3IzQq9L6Za1A0Iz03LgoftqQmorw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296063;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TOTDqJ3zXu19n4cT2y7D6jMfo595P+e/eQ2ezOLU+/Y=;
+	b=Etpy5cGAV/hcjaZJqMqzxfyLcEwusYcWOwnSQCKF/cZm0utrL2s9E7Z074uvld12QBaw
+	 BVtmFwSE/0gWgNsKKP46iUnNnsVunm08UQE/9EMzrxoLZxeEOTeYnjcMezzvy8IXODjiU
+	 RRgbhwBtAyhDkIcBj2xyCPdBk1UPgRA22r07sRslHs/ckToAqbkDAcABNuyFm8INiWxhs
+	 l2Cggg2QgRvb0mHhxkKsg4pWqSu5Anft0kSpWrJQczrFTxW/S4JHXfra04e19kNGzaDs6
+	 uvTXTex5kmzQ+YwzGA1CA6lFFkJhR6mwAiE5pPwlAoxSXwEL3MkOuiCn9Nlzrq4Qo2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X8x12Dap;
-	arc=none smtp.remote-ip=95.215.58.156
-Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngCSvf1H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2AE3606A322
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:41:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2AE3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70A1606A31D;
+	Tue, 15 Dec 2026 00:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X8x12Dap
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MN3cSkgrNe44T6L0PGkUEi5+sGqVc9I2jpnJ665TxRM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797295292; v=1; x=1797900092;
- b=X8x12Dap4YqwRr61dUhFFZJupXmnAWm2cn4af3V4F4lddfOMyEb1RNR62lQTZdQAUAigyJL/
- tAFlIM82uIxk3JejMVxW+uOjdbCP1oio8sbySv/ujgrLW01sgCvSuZ7Ahf3vY2oiSM0eigJTrgd
- QSbNnoCllHLf/1RkKhSJoBLc=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 1806d1c5815903fe;
-	Tue, 15 Dec 2026 00:41:31 +0000
-X-Mizu-Trace-ID: 1806d1c5815903fe
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 08:41:17 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Stella Stamou <sstamou@redhat.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org,
-	kuba@kernel.org, linux-kselftest@vger.kernel.org,
-	netdev@vger.kernel.org, pabeni@redhat.com, shuah@kernel.org,
-	willemb@google.com
-Subject: Re: [PATCH net-next v2] selftests: net: nat6to4.sh: clean up network
- namespace on exit
-Message-ID: <ayCMrZAohDvgUHSP@fedora>
-References: <20261211170758.91995-1-sstamou@redhat.com>
- <20261214140518.72466-1-sstamou@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngCSvf1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D941F00936;
+	Tue, 15 Dec 2026 00:54:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797296062;
+	bh=TOTDqJ3zXu19n4cT2y7D6jMfo595P+e/eQ2ezOLU+/Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ngCSvf1H55AITEt3mDehryfdVPhj0GRW4Re5xPLe57klYA4uoTGpnCxKqAT6Li0k3
+	 MrVbzhT8MWljIZ6ZxVR7PFR28wd1zVhb9m8AmkhfO4xypQPPaPz4H2OSXGBm/QC2mW
+	 urLTWCKCuGDsheYXQRGXFmHweWjBmWPrdPZOIdFpmsALe5IivGQSZetxrf3XfRYLCT
+	 jZUxveN7crovEyn4UUgVsZkzr+rF34Tqc+yXABawYFejv/ftZPNiBCIIxbKZmWvdUz
+	 agmEjs4WxNZEaZHv5fYWR8JEWeZ5yrITgLgShaLGQJK01SqOY3BZ3Fkaym5OI5tf6N
+	 rlkq3YDFcauVQ==
+Subject:
+ Re: [PATCH net] net/smc: bound the wire-controlled producer cursor to the RMB
+From: netdev-bot+sashiko@kernel.org
+To: hexlabsecurity@proton.me
+Cc: edumazet@kernel.org, davem@davemloft.net, dust.li@linux.alibaba.com,
+ willemb@google.com, pabeni@redhat.com, alibuda@linux.alibaba.com,
+ mjambigi@linux.ibm.com, kuba@kernel.org, sidraya@linux.ibm.com,
+ ubraun@linux.ibm.com, tonylu@linux.alibaba.com, hidayath@linux.ibm.com,
+ guangguan.wang@linux.alibaba.com, raspl@linux.ibm.com, netdev@vger.kernel.org,
+ guwen@linux.alibaba.com, horms@kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, wenjia@linux.ibm.com,
+ linux-s390@vger.kernel.org
+Date: Tue, 15 Dec 2026 00:54:21 +0000
+Message-ID: <179729606110.3136.639712466620901973@kernel.org>
+In-Reply-To: <20261212-b4-disp-a52c9954-v1-1-b71830deda05@proton.me>
+References: <20261212-b4-disp-a52c9954-v1-1-b71830deda05@proton.me>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,54 +68,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214140518.72466-1-sstamou@redhat.com>
 
-Hi Stella,
-On Mon, Dec 14, 2026 at 03:05:18PM +0100, Stella Stamou wrote:
-> tools/testing/selftests/net/nat6to4.sh does not clean up the
-> created namespace on exit. This was verified by executing:
-> 
-> ip netns list
-> ./nat6to4.sh
-> ip netns list
-> 
-> Fix this by adding a trap on EXIT that deletes "${NS}", without
-> overwriting the test's exit status.
-> 
-> Signed-off-by: Stella Stamou <sstamou@redhat.com>
-> ---
-> v2: Clean up the network namespace inside an EXIT trap instead of
-> directly after the main test body.
-> 
->  tools/testing/selftests/net/nat6to4.sh | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
-> index 0ee859b622a4..f22c608c950b 100755
-> --- a/tools/testing/selftests/net/nat6to4.sh
-> +++ b/tools/testing/selftests/net/nat6to4.sh
-> @@ -1,8 +1,14 @@
->  #!/bin/bash
->  # SPDX-License-Identifier: GPL-2.0
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+
+--
+
+net/smc: bound the wire-controlled producer cursor to the RMB
+
+This patch limits the producer cursor count received from the peer to
+rmb_desc->len. For SMC-R this is done in smc_cdc_cursor_to_host(), and
+for SMC-D in smcd_cdc_msg_to_host(). The aim is to stop
+smc_cdc_handle_urg_data_arrival() from using a wire-controlled count as a
+raw index past the end of the RMB.
+
+> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
+> index 696cc11f2303b..4d630a3051184 100644
+> --- a/net/smc/smc_cdc.h
+> +++ b/net/smc/smc_cdc.h
+
+[ ... ]
+
+> @@ -235,6 +236,12 @@ static inline void smc_cdc_cursor_to_host(union smc_host_cursor *local,
+>  	if ((old.wrap == temp.wrap) &&
+>  	    (old.count > temp.count))
+>  		return;
+> +	/* The urgent path uses the producer count as a raw index into our
+> +	 * RMB, so bound it. max_count == 0 leaves the consumer cursor alone:
+> +	 * it indexes the peer's RMB, which can be larger than ours.
+> +	 */
+> +	if (max_count && temp.count > max_count)
+> +		temp.count = max_count;
+>  	smc_curs_copy(local, &temp, conn);
+>  }
+
+[ ... ]
+
+> @@ -260,6 +268,9 @@ static inline void smcd_cdc_msg_to_host(struct smc_host_cdc_msg *local,
 >  
-> +cleanup() {
-> +   ip netns delete "${NS}"
-> +}
-> +
->  NS="ns-peer-$(mktemp -u XXXXXX)"
->  
-> +trap cleanup EXIT
-> +
->  ip netns add "${NS}"
+>  	temp.wrap = peer->prod.wrap;
+>  	temp.count = peer->prod.count;
+> +	/* as in smc_cdc_cursor_to_host(): bound prod, not cons */
+> +	if (temp.count > conn->rmb_desc->len)
+> +		temp.count = conn->rmb_desc->len;
+>  	smc_curs_copy(&local->prod, &temp, conn);
 
-Nit: maybe trap after adding netns success?
+[Severity: High]
 
->  ip -netns "${NS}" link set lo up
->  ip -netns "${NS}" route add default via 127.0.0.2 dev lo
-> -- 
-> 2.56.1
-> 
+Both hunks bound prod.count, but prod.wrap still comes from the peer
+without a check. Can a peer that moves the wrap forward still make recv()
+and splice() read past the end of the RMB?
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+On SMC-R, smc_cdc_cursor_to_host() rejects only an older nonzero wrap, or
+the same wrap with a smaller count. A forward jump in the wrap is accepted.
+
+On SMC-D, smcd_cdc_msg_to_host() copies peer->prod.wrap as written, with
+no monotonicity check.
+
+When the wraps differ, smc_curs_diff() returns:
+
+	if (old->wrap != new->wrap)
+		return max_t(int, 0,
+			     ((size - old->count) + new->count));
+
+With new->count clamped to len, this can still approach 2 * len.
+smc_cdc_msg_recv_action() then adds the result to bytes_to_rcv with no
+ceiling:
+
+	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
+				  &conn->local_rx_ctrl.prod);
+	if (diff_prod) {
+		...
+		atomic_add(diff_prod, &conn->bytes_to_rcv);
+		/* guarantee 0 <= bytes_to_rcv <= rmb_desc->len */
+
+Repeated messages with wrap + 1, wrap + 2, and so on keep increasing it.
+
+In smc_rx_recvmsg(), readable comes from smc_rx_data_available(), which is
+just bytes_to_rcv - peeked. copylen is min(read_remaining, readable).
+
+The first chunk is limited to rmb_desc->len - cons.count. The second chunk
+has no limit:
+
+	chunk_len = copylen - chunk_len; /* remainder */
+	chunk_len_sum += chunk_len;
+	chunk_off = 0; /* modulo offset in recv ring buffer */
+
+So memcpy_to_msg() or smc_rx_splice() would read past
+rcvbuf_base + rmb_desc->len.
+
+After such a read, smc_curs_add() subtracts size only once, so cons.count
+can stay >= len. On the next pass, rmb_desc->len - cons.count underflows,
+and chunk_off = cons.count is out of bounds too.
+
+The notes below the --- line say this directly: "producer cursors forged
+one wrap ahead push bytes_to_rcv past the RMB and recv() or splice() reads
+past it. This patch alone does not close those reads; v9 2/6 is the patch
+for them."
+
+That text will not be in the merged commit. The subject says "bound the
+wire-controlled producer cursor to the RMB", and the patch carries
+Cc: stable.
+
+Could the wrap, diff_prod or bytes_to_rcv be bounded here as well? A
+tighter count clamp, such as len - 1, would not close the over-read.
+
+If that belongs in a separate patch, could the commit message say that
+only the urgent-path index in smc_cdc_handle_urg_data_arrival() is fixed?
+It could also name the recv()/splice() over-read that is still reachable.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-b4-disp-a52c9954-v1-1-b71830deda05%40proton.me
