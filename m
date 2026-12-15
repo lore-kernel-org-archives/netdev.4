@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365162;
-	b=BQ2sQkMCxm/17ZEnZBI0MiQLF4D26npvCcMx9r4VRdhRkotqIErfAArvNmzHIaZVf/3t
-	 fc3QEXl3nermvnY8WWUnPtGeJzlNQ5cv+qLq5aE+FLsNDNBR9hN1xShrmhDmWhkEpn49+
-	 DjersRoF9mL7aRT95coKk09r8xPJR+P1p3N7Z3G663KFhCTcMrbIwrKxHrhh5XmDOzyNO
-	 acVPKjrErQ8xiZMyjv7C+uq1Wrk8gh5xPMH7UXTiOLBwYLHIrYGL085RxbyXUJcDqhLgB
-	 LeCXK3F0jbtIc62UBhtFJ2dxGwmeS8dnVA69UksgvAN0vsW85SsA3Yjy5qaaiokoboA==
+	t=1797365163;
+	b=UgPjbnex4GUCTRXdVLAWWTBo9MSt5IUBVxnCME14l8/pUdGhMeH74+8sUFBONOl/hvEI
+	 eSlxAWZ9rGJy0/6SMWNS4ZvS8icimGIcMBIGYSfE3BxI3ykXyPqQC5wnrqz2kQzKMeMlK
+	 pdGLVbCgfiRbFpIUpQVUlXw0yKPIHECr0wpm56HbJ4USaRx5bTTvVteVQylmILi4y/Q5p
+	 k2DQvPwJoGAlwz0I/R3vU2Fm4Q5O4s7KKCYZYV7+jZwFaWLFqYcz/xr4mlRJ27pyewlR7
+	 9gchd6DS50IaLdZCu1zGYqbBPL3e28s49FdLpNwhV/+z1HleiIaTOTZxk8jmP+XkvPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vT2T5cNXyQxOnVvB1DByO1lXCnWRt/RrKqXjJ5rBgig=;
-	b=QLx/sbRHZJ5epgxSEZF76+6AjaHZ6MxnWsOLPyHlBh0LbkNIs1bjipIGjF0HTVfHNbJq
-	 DgOjRvE1ZYAFOpXQZjWNjtxwmN0Dj3VINiDfrARFqTj4McS/Plz4v2ptehczp89cwMlbi
-	 ZJfXdfoBm7LrSJqfFer60BL3dzrjy99rLKojWB9thpH3NIRbEoyEQmd2/FqCycuR18HGQ
-	 Fo+a1sr+7d5rALtTYXjpryz91TtbPhIzf03yI5zNTbTqCIYr36b5q2OQ8yalCy7EGhI7p
-	 /qbQbry6JvEE+ZZrHCGaSi/0nioHvOIx90NgJN8u+8d/KQSpGg0qW/XI7+sNReYPH4g==
+	bh=XgbD7FNBURJBp1tXy8SGlokqZFRwlKXRTxbv1oUgFIQ=;
+	b=0NFsEGLdngdfxSP4Gi9UDYylIHQPSQQO8gLt/yo/hiBc85eP3pUyEQ7RqSh2WuzjXOFp
+	 wdymDrtVBBUHByTe0C0J4CIuWbvJY5qtTymXZ2skCWJLVyKMK1XLvEF06HJjeVbCFc7v1
+	 wkAXK402KOtCIfPY0VxMe4dKTHPMiKhlcdOP5KBpwDqigUfipwngfLCReU0uXJhjq/jBO
+	 APCrH/8lmwDIRQnNVr8fLnmVtu6LpkJfIeeiidN6HNYEHc8d8Pwt4+BE+sJ3GtFldLn2B
+	 DJ90J+7HDRdZIwBiW8iGAKJsQv8ynom495lNQFVjk02Dt5NpuOaX0iidfWjwynbAejw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMmHu1bf;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZKiGmUk;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B920B606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B920B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D84606A334
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D84606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMmHu1bf
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso1806625eec.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:06:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZKiGmUk
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38431138772so1561478eec.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:06:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365161; x=1797969961; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797365162; x=1797969962; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vT2T5cNXyQxOnVvB1DByO1lXCnWRt/RrKqXjJ5rBgig=;
-        b=PMmHu1bfll4EQoTg1qzVqmPwCdTrAZekdH4xWzk6cx/MJhtnuTp1RIHz91A05RQl6P
-         bEEemmNu09WqJYrJTekfsS2p282qj47aIOakQj+PdIwl6tt1q53DkBseghLWTWKroO/A
-         p1B3UwdeJqQizuV9k1B7pT+Q/E8W4VlIV4qma+tJ5DN6tn5HaYgVlE83JmuAVM6YTcIp
-         CXlPhWD9SWuQgRe5LXbOIXL+gNhX8mKPOg28Ui6dz7WUhQjHX861knUSfp4eZJ/MdEYL
-         uLQ9h/dKN9T2lSoyaAAHEmHwkyvBLIOc3aQDm0Gk7I60RKGgcvlx5q7AXZ1ziNbR0JaH
-         u4uw==
+        bh=XgbD7FNBURJBp1tXy8SGlokqZFRwlKXRTxbv1oUgFIQ=;
+        b=vZKiGmUk1eyU1JkIMXjbkT9ArdALBxJ7SUQ1op5Za9QfYo3lRbeO2ll4JwvMrbkh9Z
+         SHU8Vhumepub+OgF2lhSyrDbwt+Ik5vvBtW9tkX2uKMJ5eS23heOft/+giZ2caA9lNve
+         40T2P4MZTQolb0uDvLnC4/CdA21CcUp2J10j7O9/COgw9dRUg3PP6BOT5rufJPbwV8Vl
+         I6ZzYK0735TZfpKIYBNF6FYbmoy9tkU4/HK0jH/ibHWbppCaWgGSUh5fVjT7NkxH+YtU
+         bmPS/7qF7Hd3ZMX8Y8UAODL/ARR2uTrZRpB4zheMwcPCcRFGq/3iuk7jHV2YaupIIpfq
+         ppbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365161; x=1797969961;
+        d=1e100.net; s=20260707; t=1797365162; x=1797969962;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vT2T5cNXyQxOnVvB1DByO1lXCnWRt/RrKqXjJ5rBgig=;
-        b=tjkhSecfarJ+LJTomevZuUB0mXnJ+YqmesObrrgIFrxONEz+nOqiXhcUhBS3FnUfN5
-         KMNgddwnASKcxm6UlJmFxyAXrnIKn7DPKfU5xc3w4aSwF6xhYjRshy1wWNqHYr70f/U2
-         rXedXHeOkcvbFWqW9LGjZu1Ab9RPOy/V8Ba/ZGYMd9cjONcN+yUc1W/89OKrwFaYErvH
-         FNRSiWTHglPxbO/3XdEF8vnMGvp7fEC5TVZloXd2UM0NYaL/RCV5+JI8B0EVGi0JOA4n
-         1rmKi18KmfyiJ9I9SSDTTELCU9e6Y00YkSTJUajVMrgYjoHa45lTwNma7jUx8nqq01Nm
-         JvHg==
-X-Gm-Message-State: AB4q+uG+53eZVZCNyWWytLmpIIWl2K/1DJUTy5FViPLhVuAUyL/+KRWG
-	JclhKRucOG7uGE3vCfSgb57tF7Q1zmjHSA66slAE4FfdiAdS4Vfd3BYI54BuBQ==
-X-Gm-Gg: AZFdTZd/9UNGxR2XQJ6NJgiOOL5gAHHVD1To2cNHtB9RabJGpG14nATwB11ammx2PFB
-	uWipvwcHCMpCqZ2DHaJ4rY/loYmhhKB/spJJf9iR++nZv+qYFchOhHuVWNyCEkYxKnV0+wVg+i8
-	RCIIxbb2Ymc1BL+G0F2j4MkT+TeMSMzYbrLnmaYgcbW5ktwQ0OCRolWdYoIzxPTnyOsWdLyC0GD
-	8Eb3YpAPllU+F6XtZAbyZNSFDaXg5lt9HBhvlE3scTdKqvzftjf2eSMNXfJny+TShYTLlnhhrZ6
-	4VdfVt6rnlCNrCti1p1xVi2NVKYlXyQYGyRPD+Cv6im14LukvFhai1Yg2GUxEZhdTLNbWHbdEYD
-	6WEoPJVeuVlrjkhpPVqBnoHFofJndnCV8H9V7W6m/Jq5EnNqEVooeGHD0ireESp4WWGTHj94rF9
-	co8cMNO6YBZjcaoolljCQCfLmpTOjmm4jcwJdtYK9W86Ay8+Ta/YmPUsPpM9kmH/NX/upf2HqXB
-	65EJiBYVlag208L0u4kln/m4rZhMkjwj779mGNJnn4yKD/PPU0gEfWijSEIZNqsPLEWFk6z6ed6
-	AK4Q2y0Krj2vhp6nE7Fy/+TcJxMs+qwKLqix/S3hFCF1H4H17C2JIv+lfyBUQBAUigSUi6DJO9q
-	CvYfswXULofjlrlP8rdfbXG4/9GLKGt5aK5b7vbHr9yr/U0E=
-X-Received: by 2002:a05:7300:5bab:b0:38a:3cd6:10f7 with SMTP id 5a478bee46e88-38a53e27d19mr637268eec.4.1797365160943;
-        Tue, 15 Dec 2026 12:06:00 -0800 (PST)
+        bh=XgbD7FNBURJBp1tXy8SGlokqZFRwlKXRTxbv1oUgFIQ=;
+        b=2xOtA8d2fi7LT2CrcXnUxQUq1sXWUKuk9ot9Zu6hAdqDnwumVyLmJzg6w9kpN3n+cs
+         r8mIIjOiwU66n2NrOUVaw0CkUadinKQHTNEpewaC0a4j81dwLzS5X+zbB0v6jVo2ODk5
+         ezsrbexVvTmvE1vngbWviv9Yw571aQeMpkpMcRK4hhaL2EbNqQDRD/lx1why44g/KO9P
+         N1cCb+KkKKTeBvKj2KKVCMoeHBVOXpyFdJ/J2tyNtJ9fFUrsmx8W0jwZ4OS1y25xiz6q
+         C9xT5LsWqtAy/QvsL5t4h52hJu9vEG6EVMwO1fcLCH5L8FFyAy7UZOpQ1iVt09iZAcs/
+         ni1g==
+X-Gm-Message-State: AB4q+uFMC1NB44R58dasZEXkZXYFidTNnHjR4dHWKNkCAR++Jjqoa6YI
+	pARg41yqlb7pC7RPz0IG76NVd7kE0fXWNYAUoZgEUz144Fqj9foOE2XNNODsWw==
+X-Gm-Gg: AZFdTZeYjY4MiGuvbs4vW9PXG/BwLB/n0OA6YqP+Gr2nY6+8K0+P6gioO54K0XD8+A9
+	kbx3xvlDaqT6ujXOIZrnkFIT8A4u+TN0SIuPkE/g4fjo1WBjOVK9WswPN5VSBdV7B/vb7XoN5Fl
+	CD7Wy+0akqBC+9SVmnQXfl1erVnyg46tLkteWq/3keBT9FHHxY+8GUmCYSmNHNesMoWRnE4J5Ec
+	selEBOg55DmyXOHcH/h7POXh2Kw/ybP/jDWS/noim7zStLZo5cQXDRtIIgKMu1jafqsiuWHEecK
+	uR014F0+YR3iVnherIi+sQ6YqKFOIlRCccTdozmhJmd1jRhxBu9MzdqaT4K6OTeGwnXwcDJkfBd
+	a3n5cRUTikbNvSZiFwKUsrAZGwSlO+Q/xyzCuFSCBpwj4JJUrTIZb4JcUwncNj6bxhCtxtoK+wB
+	JwOavMc80x42u89FJJfRo43vIsbMzwDp4+EWPPgp1k3zLnVafvr1pnTUKZRK/MPFaPnuCXaGYtw
+	JAiayqgTY0/lcnXd8XsILgID+QDX0Hxrx4G3zvSn/96dMjeGOD8FdVMCCbbm70FkynrldHSWuXt
+	5OeNFREF+zdRtmvVLpw26m5M4vxXdOn7JH3fRYDR2R2c1Zs8bBFonz2IsD9KFvYXJQ8080u0Gdg
+	WTi5XzffkkNEYJkI7ZTbJW9UNa13CAtN7//d6W2eLkAZ/dw==
+X-Received: by 2002:a05:7300:3084:b0:387:4f69:3c1a with SMTP id 5a478bee46e88-38a53e31cc4mr649971eec.1.1797365161491;
+        Tue, 15 Dec 2026 12:06:01 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:2222:bbe6:49b5:495e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm1643921eec.19.2026.12.15.12.06.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm1643921eec.19.2026.12.15.12.06.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:06:00 -0800 (PST)
+        Tue, 15 Dec 2026 12:06:01 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH iproute2 1/9] tc: ematch: accept a match that ends the command line
-Date: Tue, 15 Dec 2026 12:05:50 -0800
-Message-ID: <20261215200559.1930298-2-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2 2/9] tc: filter: do not ask for a parent in get on a block
+Date: Tue, 15 Dec 2026 12:05:51 -0800
+Message-ID: <20261215200559.1930298-3-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261215200559.1930298-1-dave.seddon.ca@gmail.com>
 References: <20261215200559.1930298-1-dave.seddon.ca@gmail.com>
@@ -100,60 +100,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An ematch expression that is the last thing on the command line is
-rejected:
+A get of a filter or a chain on a shared block is refused:
 
-  # tc qdisc add dev lo root handle 1: htb
-  # tc filter add dev lo parent 1: basic match 'cmp(u8 at 0 eq 1)'
-  What is "cmp(u8 at 0 eq 1)"?
+  # tc qdisc add dev lo ingress_block 20 clsact
+  # tc filter add block 20 pref 1 handle 1 matchall action drop
+  # tc filter get block 20 pref 1 handle 1 protocol all matchall
+  Must specify filter parent
+  # tc chain add block 20 chain 5
+  # tc chain get block 20 chain 5
+  Must specify filter parent
 
-parse_ematch() always steps argv back by one to undo the parser's
-look-ahead. At the end of the command there is no look-ahead word, so
-the last word of the expression is handed back to the caller. Step back
-only when the parser stopped on a token.
+The usage text has no parent for a block, and add, del and show on a
+block do not need one. tcm_block_index is the same field as tcm_parent,
+so a parent given to pass the check is overwritten by the block index.
+
+Skip the check when a block is given.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
-Tested with basic and cgroup filters. A match that ends the
-command is now accepted, alone, split over several words, or joined
-with "and". A match followed by classid, an action or an unknown word
-behaves as before, and so do the parse errors.
+Before, every get on a block exits 255 with "Must specify filter
+parent", for a filter or chain that is there or not. Now a filter or
+chain that is there is printed, and one that is not there gets the
+kernel's error and exit status 2. A get on a device with no parent is
+still refused, and "get block N parent X" works as before.
 
-ematch_char is the parser's yychar. Built with bison; byacc gives it
-the same name.
+ tc/tc_filter.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- tc/m_ematch.c | 6 ++++--
- tc/m_ematch.h | 1 +
- 2 files changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/tc/m_ematch.c b/tc/m_ematch.c
-index 683d5486..5b183403 100644
---- a/tc/m_ematch.c
-+++ b/tc/m_ematch.c
-@@ -361,8 +361,10 @@ int parse_ematch(int *argc_p, char ***argv_p, int tca_id, struct nlmsghdr *n)
- 	free_ematch_err();
+diff --git a/tc/tc_filter.c b/tc/tc_filter.c
+index a67288e4..31f27b1f 100644
+--- a/tc/tc_filter.c
++++ b/tc/tc_filter.c
+@@ -524,7 +524,7 @@ static int tc_filter_get(int cmd, unsigned int flags, int argc, char **argv)
+ 	if (chain_index_set)
+ 		addattr32(&req.n, sizeof(req), TCA_CHAIN, chain_index);
  
- 	/* undo look ahead by parser */
--	ematch_argc++;
--	ematch_argv--;
-+	if (ematch_char > 0) {
-+		ematch_argc++;
-+		ematch_argv--;
-+	}
- 
- 	if (ematch_root) {
- 		struct rtattr *tail, *tail_list;
-diff --git a/tc/m_ematch.h b/tc/m_ematch.h
-index c4443ee2..df8a25f7 100644
---- a/tc/m_ematch.h
-+++ b/tc/m_ematch.h
-@@ -106,5 +106,6 @@ int em_parse_error(int err, struct bstr *args, struct bstr *carg,
- 		   struct ematch_util *, char *fmt, ...);
- int print_ematch(FILE *, const struct rtattr *);
- int parse_ematch(int *, char ***, int, struct nlmsghdr *);
-+extern int ematch_char;
- 
- #endif
+-	if (req.t.tcm_parent == TC_H_UNSPEC) {
++	if (req.t.tcm_parent == TC_H_UNSPEC && !block_index) {
+ 		fprintf(stderr, "Must specify filter parent\n");
+ 		return -1;
+ 	}
 -- 
 2.56.0
 
