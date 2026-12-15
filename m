@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365596;
-	b=AWPFIivALg6utGubsm8Ycn0o3xxGui3DcK53kjnMocdAkw4ZX/4XVc7u61wOlaFx5NZY
-	 qg8xOjvJjVzUb92D+0dHXNHiafs6G4ZjMfiNkeeFIMYf6yEOMKVPO6iHwhhfi26LsuBSv
-	 gpoDMDSYAQ3AXbnK/PBrWS/G+t8O5A7iMha5GeH7nSQvEBcSUh4ZTXEXGzOfgUUEFwZV9
-	 MTf4YJAOGNWPIXrteYmARVPWITcScYQSQU9zOxASK1K+rt0CsHhHIYbBCE6tA66ya6kuB
-	 WjsLwEagcQS6ZA1RiJfAsB7jBWs3dBBPztuFu3S0lDuEP75qhq+ZTr4Vu2fmu8mjCFw==
+	t=1797365598;
+	b=103VRZGTMXpficdAUVT1u/ZrQIyjoKMbIxSQlIoVMh3iYjSKZpK4pef48QmhVU6reAnt
+	 qj2Lj9XVdJ4sfYvM5BQGX2CKiNz1bRANyFfR79jEiEwfkDI2avBY0SFSoq/M1GWxjmmq8
+	 fhq87d6bSgeK1oqSBhUpkOTiKwNNLV6LkYZ4yp6Txt+y/fU7/nl/17gsin22ffXQ0eNH3
+	 bXUhONrvwoPW+R8hmgzxeo46NPQQWn34QaqLLKGjiyNCCK5N20ZItyR983fkXTPute5MS
+	 /mLq7ZpB5FO3ocVM3UdqpvcNTQYlopg9eluLCxGC+oc2SIi16eqwekPqoCPvkuzvHWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365598;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+bHM/DENFzoib36Ligfq9K7JHATzgkU6tMaQ6iyLpWE=;
-	b=GCcxDLuzBizzSDtBljqHgkQHsSBYVlY71SibutaNudnzDglfxq912IUbGkVR38Tf0SuM
-	 Pd/gTPp1bbx/k1OYaIIvM0GEV7ma/NAVVIOBZh9lP6aiia6V3w67Aq2cAOH3VfvflGwc0
-	 +lPyqaB/Muy2ESmip4AliZi3aHvrvlv46P+kfhBrfK2wbxl96YEr8OGACH7ZLL1yuD5NZ
-	 bTbimf1rmiqwfo7bNYLnGa1lYcyHmI8eZ5qpciCqKOLX0vLpR09e0Of6dS89ks+2NcxNO
-	 1aGAqAR9Xhd3Q2QNjnl5rzzxzf+3VqokFzr+VtuqiU+dovBdYoVlP+V7OfktpAg4AVw==
+	bh=NtjnXOPSVQX9jglmwhyvNCr2FLGkRHokAKsJgtgK7/w=;
+	b=GSUnFjsQ7J/m/tHw34kpPnRnvv/0Srziwqg3oO+AyCSAXSe45Xk53UP3O5Rkdqfj/H/P
+	 N/AoYrNIFxumm9TSRm4c+jQYUB/tDztnay6kbiIfr1TpprKNlCdP+DFHrHG0iF5E390cF
+	 5FSz3YeKv5Shan86Rka2dYzGi15xM41cnbN9OcEUFlnUQXCIoXFpCUQ5lJKugzk0FxZ7o
+	 2NdI4QTtwk8UQZCNcqrn1eNOzTvpJ+pKChDB2AHD60eJoTD0Ejvn3Z+vLQkfc47Pf7Gl2
+	 1IW6BfKu4NfPyCfIN9ujkl2OsmqtFmKGPnWrmmYfaaUrHaatMX1068t5w6nz5YWJrCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA5lbHYa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVVoWCzg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB5E606A322;
-	Tue, 15 Dec 2026 20:13:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E604606A688;
+	Tue, 15 Dec 2026 20:13:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA5lbHYa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402961F01564;
-	Tue, 15 Dec 2026 20:13:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVVoWCzg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7721F01564;
+	Tue, 15 Dec 2026 20:13:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797365596;
-	bh=+bHM/DENFzoib36Ligfq9K7JHATzgkU6tMaQ6iyLpWE=;
+	s=k20260515; t=1797365598;
+	bh=NtjnXOPSVQX9jglmwhyvNCr2FLGkRHokAKsJgtgK7/w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SA5lbHYa3Oi51QqXe1FhfEtZvhTlvy0CZEA1RGiDbFH/5AUp3/d4UMGfMzCr9vSC/
-	 TRyyD3YC+498H0fMXVsABUbYN/uvmK2+kbfpqy18UrK0q0Edbd0X7xyK1LpGvFUwVq
-	 N24PUpPSAfkNJ7gLs9krFXKTxlDOdLsIwZRbzibQHrlnV/xe3aw2jsOrZWnq8XR6IR
-	 WQQEYKKTjMHaLXfalE8Z1A8LjjAAC6jE8ae/apS7RlbZp8tp6Rw39DVXUWxrhwxySF
-	 WPYgnCcHRLIYAkZ3hBmcA+3d6VyXlmEJx2dzWn4JIhxUsw1Tdzx7cfRRsikSfB34LT
-	 zsG107SP4apzg==
-Subject:
- Re: [PATCH net-next v10 5/7] net: macb: cache ENST config across link down/up
+	b=hVVoWCzgrE4kGrAjhwGsLPRc5MTc5+BvlzJ1tbH00fFU6kO9tBC2xJgFsbzGt2XR1
+	 a8MqSIEhxmPmBd+qnT57QivFK6zNH7aEpGei62EwQbd6TrCVJIV3ADT7IhIeAoXS7O
+	 puolegZ6r+rBtaxw2YWDAPu2E7DXD7JDpP9l/W1P2fbfnfQtNAZlcvFvPjSac47pQ5
+	 12wzVI2WWo3liuWSWUGcEw9gWxQ4/BdYYgiGpBwby+i6GIel8mrVJp5mvknCEvJD2K
+	 u/Xh9lvnzBEknbXit917Y00Z+7zfznkMM701Q3WEpilKX6kpR9M23XZKx61aVX6Kz8
+	 jNoFg4BlCQcOw==
+Subject: Re: [PATCH net-next v10 6/7] net: macb: implement
+ ethtool_ops.get|set_channels()
 From: netdev-bot+sashiko@kernel.org
 To: theo.lebrun@bootlin.com
 Cc: conor.dooley@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -52,11 +52,11 @@ Cc: conor.dooley@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  vladimir.kondratiev@mobileye.com, gregory.clement@bootlin.com,
  benoit.monin@bootlin.com, tawfik.bayouk@mobileye.com,
  thomas.petazzoni@bootlin.com, vineeth.karumanchi@amd.com
-Date: Tue, 15 Dec 2026 20:13:14 +0000
-Message-ID: <179736559478.3136.7855707116036651392@kernel.org>
-In-Reply-To: <20261211-macb-set-channels-v10-5-c64d63c6c722@bootlin.com>
-References: <20261211-macb-set-channels-v10-5-c64d63c6c722@bootlin.com>
-X-sashiko-severity: Medium
+Date: Tue, 15 Dec 2026 20:13:16 +0000
+Message-ID: <179736559666.3136.2142112115892979567@kernel.org>
+In-Reply-To: <20261211-macb-set-channels-v10-6-c64d63c6c722@bootlin.com>
+References: <20261211-macb-set-channels-v10-6-c64d63c6c722@bootlin.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -72,7 +72,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,190 +80,207 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] macb_taprio_destroy()
-  (drivers/net/ethernet/cadence/macb_main.c) now writes to the ENST…
-- [Medium] net: macb: netdev_warn() under bp->lock in
-  macb_apply_enst_config()
-- [Low] macb_apply_enst_config()
-  (drivers/net/ethernet/cadence/macb_main.c) no longer clears the per-…
+- [High] After this patch a channel reduction leaves netdev TX queues
+  awake that have no ring behind them.
+- [Medium] When macb_set_channels() fails after
+  macb_context_swap_start(), RX descriptors filled during the quiesce…
+- [Low] Two comments touched by this patch no longer match the code.
 
 --
 
-net: macb: cache ENST config across link down/up
+net: macb: implement ethtool_ops.get|set_channels()
 
-This commit caches the TAPRIO/ENST schedule in bp->enst. A new
-macb_apply_enst_config() helper re-applies it from macb_mac_link_up(), and
-disables ENST if the link speed has changed. It also caches the link speed
-in bp->speed_mbps, takes bp->mac_cfg_lock in the taprio replace and
-destroy paths, and drops the pm_runtime_suspended() check.
+This patch moves the queue count into the per-context struct as
+ctx->num_queues. It adds bp->max_num_queues and bp->configured_num_queues,
+and implements .get_channels/.set_channels. When the interface is running,
+the reallocation uses the context swap window, which can now fail and
+recover using the old context.
 
 > diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-> index bea0e59da3d39..1c55fe2e308e2 100644
+> index 1c55fe2e308e2..c0bead8895147 100644
 > --- a/drivers/net/ethernet/cadence/macb_main.c
 > +++ b/drivers/net/ethernet/cadence/macb_main.c
-
-[ ... ]
-
-> @@ -1076,6 +1077,56 @@ static void gem_shuffle_tx_rings(struct macb *bp)
->  		gem_shuffle_tx_one_ring(queue);
->  }
+> @@ -504,11 +504,25 @@ static void macb_init_buffers(struct macb *bp)
+>  		macb_writel(bp, TBQPH, upper_32_bits(txq->ring_dma));
+>  	}
 >  
-> +static void macb_apply_enst_config(struct macb *bp)
-> +{
-
-[ ... ]
-
-> +	/* Disable ENST for all queues.
-> +	 * Reconfiguring timings must be done with ENST disabled.
-> +	 */
-> +	queue_mask = BIT_U32(bp->num_queues) - 1;
-> +	gem_writel(bp, ENST_CONTROL,
-> +		   queue_mask << GEM_ENST_DISABLE_QUEUE_OFFSET);
-> +
-> +	/* No ENST configured. */
-> +	if (!bp->enst.speed_mbps)
-> +		return;
-> +
-> +	/* The cached config is only valid for a given link speed.
-> +	 * At other speeds, disable ENST.
-> +	 */
-> +	if (bp->speed_mbps != bp->enst.speed_mbps) {
-> +		netdev_warn(bp->netdev,
-> +			    "TAPRIO ignored because link speed changed\n");
-> +		return;
-> +	}
-
-[Severity: Medium]
-macb_apply_enst_config() takes bp->lock with guard(spinlock_irqsave),
-so the lock stays held until the function returns. That includes this
-netdev_warn(). Can this deadlock when netconsole is bound to the macb
-interface?
-
-printk() goes straight into netpoll_send_skb() on the same CPU. Two
-paths lead back into bp->lock from there.
-
-After a close/open cycle, macb_open() has already called
-netif_tx_start_all_queues(). __netpoll_send_skb() therefore sees a
-running device with a queue that is not stopped, and calls
-macb_start_xmit(). macb_start_xmit() takes spin_lock(&bp->lock) for
-the LPI wake.
-
-If the queue is stopped, netpoll falls back to netpoll_poll_dev().
-That runs macb_poll_controller(), which calls macb_interrupt(), which
-also takes bp->lock. macb_mac_link_up() has already written IER for
-the queues before it calls macb_apply_enst_config(). A pending
-interrupt bit is enough to reach that path.
-
-In both cases the CPU spins on a lock it already owns, with interrupts
-disabled, so it locks up hard.
-
-The trigger needs a TAPRIO schedule and netconsole on the same port,
-followed by a link-up at a different speed from the one the schedule
-was computed for. One example is a 1G link renegotiating at 100M.
-
-All callers hold bp->mac_cfg_lock, which already serialises
-bp->speed_mbps and bp->enst. Could the speed comparison be done before
-bp->lock is taken? Alternatively, the result could be remembered and
-the warning printed after the spinlock section ends, for example by
-putting a scoped_guard() around the register writes only.
+> -	for (q = 0, queue = bp->queues; q < bp->num_queues; ++q, ++queue) {
+> -		rxq = &bp->ctx->rxq[q];
+> -		txq = &bp->ctx->txq[q];
+> -		queue_writel(queue, RBQP, lower_32_bits(rxq->ring_dma));
+> -		queue_writel(queue, TBQP, lower_32_bits(txq->ring_dma));
+> +	for (q = 0, queue = bp->queues; q < bp->max_num_queues; ++q, ++queue) {
+> +		if (q < bp->ctx->num_queues) {
+> +			rxq = &bp->ctx->rxq[q];
+> +			txq = &bp->ctx->txq[q];
+> +			queue_writel(queue, RBQP, lower_32_bits(rxq->ring_dma));
+> +			queue_writel(queue, TBQP, lower_32_bits(txq->ring_dma));
+> +		} else {
+> +			/* macb_set_channels(), which is the only way of writing
+> +			 * to bp->configured_num_queues, is only allowed if
+> +			 * MACB_CAPS_QUEUE_DISABLE.
+> +			 */
 
 [Severity: Low]
-Both of these early returns come after the ENST_CONTROL disable write,
-but before the loop that writes ENST_START_TIME, ENST_ON_TIME and
-ENST_OFF_TIME. Is it intended that the per-queue timing registers are
-left untouched on these paths?
 
-The comment in the loop below says:
+This isn't a bug, but is this comment accurate? macb_probe() also writes
+bp->configured_num_queues:
 
-    Those fields must be zero if the queue has ENST disabled
+	bp->max_num_queues = num_queues;
+	bp->configured_num_queues = num_queues;
 
-Before this patch, macb_taprio_destroy() wrote 0 to all three registers
-on every queue. Now it does memset(&bp->enst, 0, ...) and then calls
-macb_apply_enst_config(), which returns at the !bp->enst.speed_mbps
-check. After tc qdisc del the cache is all zero, but the hardware still
-holds the old start/on/off values.
+It looks like the intended meaning is that only macb_set_channels() can
+make it smaller than max_num_queues.
 
-The same happens on a link-up at a different speed. The hardware keeps
-byte counts that were computed for the previous speed.
+The "Disable all interrupts" loop in macb_reset_hw() has a similar mismatch.
+It now only covers the active queues:
 
-Every enable path rewrites all queues before it sets the enable bits, so
-these stale values may never be used for gating. Should the disable-only
-paths still clear the timing registers, to match the comment and the old
-destroy behaviour? The commit message also doesn't say that destroy no
-longer clears them.
+	/* Disable all interrupts */
+	for (q = 0, queue = bp->queues; q < bp->ctx->num_queues; ++q, ++queue) {
 
-> +
-> +	for (q = 0, queue = bp->queues; q < bp->num_queues; ++q, ++queue) {
-> +		/* Configure queue timing registers.
-> +		 *
-> +		 * Those fields must be zero if the queue has ENST disabled:
-> +		 * notice we don't bother reading bp->enst.queue_mask & BIT(q).
-> +		 */
-> +		config = &bp->enst.queues[q];
-> +		queue_writel(queue, ENST_START_TIME, config->start_time_mask);
-> +		queue_writel(queue, ENST_ON_TIME, config->on_time_bytes);
-> +		queue_writel(queue, ENST_OFF_TIME, config->off_time_bytes);
-> +	}
+The remaining queues are masked only because macb_init_buffers() already
+wrote IDR=-1 to them. Could one of these comments mention that dependency?
+
+> +			queue_writel(queue, RBQP, MACB_BIT(QUEUE_DISABLE));
+> +			queue_writel(queue, TBQP, MACB_BIT(QUEUE_DISABLE));
 
 [ ... ]
 
->  static void macb_taprio_destroy(struct net_device *netdev)
->  {
->  	struct macb *bp = netdev_priv(netdev);
-> -	struct macb_queue *queue;
-> -	u32 queue_mask;
-> -	unsigned int q;
+> @@ -3410,16 +3432,28 @@ static void macb_context_swap_end(struct macb *bp,
+>  
+>  	lockdep_assert_held(&bp->mac_cfg_lock);
+>  
+> -	/* Swap contexts & give buffer pointers to HW. */
+> +	/* Swap contexts & give buffer pointers to HW.
+> +	 * !new_ctx means that the swap failed and we keep the old context.
+> +	 */
+>  
+> -	old_ctx = bp->ctx;
+> -	WRITE_ONCE(bp->ctx, new_ctx);
+> -	wmb(); /* ensure IRQ enabled below read the new context */
+> -	macb_init_buffers(bp);
+> +	if (new_ctx) {
+> +		old_ctx = bp->ctx;
+> +		WRITE_ONCE(bp->ctx, new_ctx);
+> +		wmb(); /* ensure IRQ enabled below read the new context */
 > +
-> +	guard(mutex)(&bp->mac_cfg_lock);
+> +		macb_init_buffers(bp);
+> +
+> +		/* Clear DQL (only on successful context swap). */
+> +		for (q = 0; q < bp->max_num_queues; ++q)
+> +			netdev_tx_reset_queue(netdev_get_tx_queue(bp->netdev,
+> +								  q));
+> +	} else {
+> +		gem_shuffle_tx_rings(bp);
+> +	}
 >  
->  	netdev_reset_tc(netdev);
-> -	queue_mask = BIT_U32(bp->num_queues) - 1;
-> +	memset(&bp->enst, 0, sizeof(bp->enst));
+>  	/* Start NAPI, HW Tx/Rx and software Tx. */
 >  
-> -	scoped_guard(spinlock_irqsave, &bp->lock) {
-> -		/* Single disable command for all queues */
-> -		gem_writel(bp, ENST_CONTROL,
-> -			   queue_mask << GEM_ENST_DISABLE_QUEUE_OFFSET);
-> +	if (bp->link_up)
-> +		macb_apply_enst_config(bp);
->  
-> -		/* Clear all queue ENST registers in batch */
-> -		for (q = 0, queue = bp->queues; q < bp->num_queues; ++q, ++queue) {
-> -			queue_writel(queue, ENST_START_TIME, 0);
-> -			queue_writel(queue, ENST_ON_TIME, 0);
-> -			queue_writel(queue, ENST_OFF_TIME, 0);
-> -		}
-> -	}
->  	netdev_info(netdev, "TAPRIO destroy: All gates disabled\n");
->  }
+> -	for (q = 0, queue = bp->queues; q < bp->num_queues; ++q, ++queue) {
+> +	for (q = 0, queue = bp->queues; q < bp->ctx->num_queues; ++q, ++queue) {
+>  		napi_enable(&queue->napi_rx);
+>  		napi_enable(&queue->napi_tx);
+>  	}
 
 [Severity: Medium]
-Does this leave ENST armed in hardware if the taprio qdisc is deleted
-while the link is down? One example is an open interface with the cable
-unplugged.
 
-In that case bp->link_up is false, so no register is written.
-ENST_CONTROL keeps the enable bits of the old schedule, and the per-queue
-timing registers keep their values. bp->enst is still cleared, and the
-driver logs "TAPRIO destroy: All gates disabled".
+On the failed-swap path, does RX get recovered the way TX does?
 
-The old code wrote the disable mask and zeroed the timings here unless
-the device was runtime-suspended.
+RE stays set during macb_quiesce_start() and macb_halt_tx(), so the
+hardware can keep filling RX descriptors after napi_disable(). Then
+macb_context_swap_start() wipes each active queue's interrupt status:
 
-ENST_CONTROL appears to be written only in macb_apply_enst_config().
-macb_mac_link_down(), macb_close(), macb_reset_hw() and macb_remove()
-don't touch it.
+	for (q = 0, queue = bp->queues; q < bp->ctx->num_queues; ++q, ++queue) {
+		queue_writel(queue, IDR, -1);
+		queue_readl(queue, ISR);
+		macb_queue_isr_clear(bp, queue, -1);
+	}
 
-Within this driver, the next macb_mac_link_up() corrects this before it
-sets RE/TE. If no link-up follows, the next owner of the device inherits
-ENST gating with no software schedule behind it. Examples are deleting
-the qdisc with the link down, then unbinding the driver or doing a kexec
-without a controller reset. That could limit Tx to a window, or stall
-it, on a gated queue. A kexec with an active qdisc already behaved this
-way before this patch, so the new exposure is the link-down delete case.
+Before this patch the old RX ring was always replaced, so the lost RCOMP
+did not matter.
 
-Should macb_taprio_destroy() write the ENST registers whatever the value
-of bp->link_up?
+Now macb_set_channels() calls macb_context_swap_end(bp, NULL) when
+netif_set_real_num_queues() fails, and the old RX rings are kept. This
+branch only shuffles the TX rings and kicks TSTART. napi_enable() does not
+schedule a poll, and nothing calls napi_schedule() on napi_rx.
+
+Frames already in the ring would then wait for the next RCOMP. If the ring
+filled up during the window, can RX on that queue stall until the next
+reconfiguration? RXUBR is only in bp->rx_intr_mask with
+MACB_CAPS_NEEDS_RSTONUBR, and versal_config and eyeq5_config don't set it.
+
+Should the !new_ctx branch also schedule napi_rx for each active queue?
+
+[ ... ]
+
+> @@ -4629,6 +4678,78 @@ static int gem_set_rxnfc(struct net_device *netdev, struct ethtool_rxnfc *cmd)
+
+[ ... ]
+
+> +	if (running) {
+> +		new_ctx = macb_context_alloc(bp, num_queues, netdev->mtu,
+> +					     bp->configured_rx_ring_size,
+> +					     bp->configured_tx_ring_size);
+> +		if (IS_ERR(new_ctx))
+> +			return PTR_ERR(new_ctx);
+> +
+> +		macb_context_swap_start(bp);
+> +	}
+> +
+> +	ret = netif_set_real_num_queues(bp->netdev, num_queues, num_queues);
+
+[Severity: High]
+
+After a reduction with the interface up, for example from 8 to 2 combined
+channels, can macb_start_xmit() still get an skb for one of the disabled
+queues?
+
+macb_start_xmit() uses the queue mapping without checking it against
+ctx->num_queues:
+
+macb_start_xmit() {
+	unsigned int q = skb_get_queue_mapping(skb);
+	...
+	struct macb_queue *queue = &bp->queues[q];
+	struct macb_txq *txq = macb_txq(queue);
+	...
+}
+
+The new ctx is kzalloc'd and macb_alloc() only fills txq[0..num_queues-1].
+So for q >= num_queues, both ctx->txq[q].ring and ctx->txq[q].skb are NULL.
+
+macb_context_swap_end() then calls netif_tx_wake_all_queues(). That loops
+over dev->num_tx_queues, not real_num_tx_queues, so queues 2..7 are awake
+again. macb_open() (netif_tx_start_all_queues()) and macb_mac_link_up()
+(netif_tx_wake_all_queues()) behave the same way.
+
+Some transmit paths keep a queue index chosen before the reduction:
+
+  pktgen_xmit() with clone_skb:
+      txq = skb_get_tx_queue(odev, pkt_dev->skb);
+
+  AF_PACKET with PACKET_QDISC_BYPASS:
+      dev_direct_xmit(skb, packet_pick_tx_queue(skb));
+
+For both, the only gate is netif_xmit_frozen_or_drv_stopped(txq), which
+passes once the queue has been woken. macb_start_xmit()->macb_tx_map() would
+then write through macb_tx_skb() and macb_tx_desc(), and both start from
+NULL pointers.
+
+Would it work to drop skbs with q >= bp->ctx->num_queues in
+macb_start_xmit()? Another option is to wake only the queues below
+real_num_tx_queues and keep the rest stopped. Other drivers, such as
+bnxt_start_xmit(), bound-check the ring index, and netpoll's
+queue_process() re-checks q_index against real_num_tx_queues.
+
+> +	if (ret) {
+> +		if (running) {
+> +			macb_free(new_ctx);
+> +			kfree(new_ctx);
+> +			macb_context_swap_end(bp, NULL);
+> +		}
+> +		return ret;
+> +	}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-macb-set-channels-v10-0-c64d63c6c722%40bootlin.com
