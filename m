@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305987;
-	b=exgI8FSAUu8VEMMdioJG0zkU37Hg3EgwtegkWmbJ11FnqtVDlSBIsirRQeanv54N8PGU
-	 GfewQB/Cqtzt905WzdB2WCoAxRL/mxn9kVbS/pTcYSHaU3e1UmZGXRJFUOnPCInNEXc8e
-	 lqd2EXqNmurzxLZWrkFx5dg268f3mXU7f3jQ7+RdCUaX+4Q0H6hNF5+f0F2HYfgBBoKav
-	 /6zJqgjVkEtthqemfx5WD5C3l/+zgRRjeHy21YJh6A3fRwPv/Tph+2k2rJ3g0cFrLfiiE
-	 ErBPnJC0cVGEjgMOsAsya+tzMyKBl/Y2BUlNuuN5p+ba7n0SmC3qCZNam/6RWd5iEuw==
+	t=1797306245;
+	b=V0klQl5YAkSbcKgHJiXoROEHenW3ggsxO9yuKMWaQr82xouaLcH2h6PUaNNnp549mw/p
+	 ashHtD2+Fkc7+lTH4OobmyFTW35w6ugDTTeDKRbuS4ChPzgmwXcTqjZRsIjgVPKknYHz0
+	 nk0sQuxaryuGxuxAUje29AYPvZ1L1AQoavDEw3xW4B/ydPGaXf01z/2ti6SeaqI4o8Kkj
+	 TnRinD/Cr7J9poERHSZpypgyLQlPq+4Pryt9qf4HFdrDMMTS/kXSDPJh3ywb0Ko4EMZqD
+	 Zkt7EhzNgXKb9nJJuj4erpCXCeKkrlroF83SvmXYbZQR95HytvAhHAd1WtDrQcLhN0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305987;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CAnsmdWZ1ZqveevxGQbLY9qJHB3T4gS2S3J06WHx8WY=;
-	b=qtP6UxJd5aX9SnKcaqGp9VTBpA4AqOBYu3C3rmlEeGLCS0rXvtDxAWAtZJLlrCxC53Jn
-	 XdjNTLYOGRDkR40+RzeiIen3yxFKKKMOSt08k3oMiSC1fzUufwMTOcO/QTanYV/f06HUe
-	 sZzIdycJKli3LYZ7V6SWm8Cq65Nidgn2oNexUFRRahUL4kAl7L3sIJezWwB2pND+uASH7
-	 qZSVsqwvEz6YFLTws9McIgc2dEvJyrLZJegEaffggT9qsajsJE89Osx82esjLdgVQoAZI
-	 1qzAvML6toZv61/FzzAdF7I46OTddxR6bUXzHLhpmJNohhDiDFtnyqz5fLZ7Oz3ds/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=qfNILrF9+ubIuCOQoYR22/TGwku7O+C1ctIwEI2VAjI=;
+	b=xU9yw/yZkA9B6vkQgaxbFD0VYwH2QqGrd6RMU5Io1GY9xvkaHbp6HmlLRxl4KLLsHW9C
+	 WWUWCQQU5tb5KM2j7t3JIJrJbjfMCNzfgVE82pcED2cx05NNUHtxaMg5gJgWzhUBdKRJF
+	 7Zq0GRU1r2ZhYxl0okzJwQYZE7w62z1uXD8eFLvcTnB2gN0JQkjGD3NeRaW+5PhGC4qDj
+	 JaYhwW8KemQjahAiBHypi40XpBGDxp9wGwwIM8Tiv/AGCLKYPs+8sq8Kvh/fI4O5v5LUL
+	 7J9jSrGdOWTwiL4Nr00AK4hyPYgh6iP+5zlDbdArhAVwkUi77gZxei7wRf9GfwNfgcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9JB8NAe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRYrAIP5;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED223606A31D;
-	Tue, 15 Dec 2026 03:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7395D606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:44:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7395D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9JB8NAe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DCD1F00936;
-	Tue, 15 Dec 2026 03:39:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797305986;
-	bh=CAnsmdWZ1ZqveevxGQbLY9qJHB3T4gS2S3J06WHx8WY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k9JB8NAeHCbSE0wLsDigK2GV5+R2tcKs8kF03sERzvKgnKdJzqgE/9rWZsqFgzfgN
-	 2QQWrdz5rHs/jUDQT0cULoJeUBKLXLblp8qJ34UuMpqa0dzyHIrjitBsoyMw0ILkoT
-	 vAOxthoWXyO5AzxQHIJTnEEQ94TfH1DHugK/Ws1Tg7G6ANIejMFdieHvFxdRRNy+cH
-	 rCKcS6i+YVfpDyjE6V3kuFPMwD/2UJiqjGukWVQyRQdz7ryHw5mr6k2zMCBzkwGNey
-	 VY+k4Ym76BnYB16VYxSf/Km9xWMu4kBimt0s48F8CmSLlNwibTMtti3N+1DtrVspxL
-	 ZLznCkSpjj+OQ==
-Subject: Re: [PATCH net] net: usb: lan78xx: Skip VLAN table programming when
- fixed link is used
-From: netdev-bot+sashiko@kernel.org
-To: Tristram.Ha@microchip.com
-Cc: Thangaraj.S@microchip.com, nb@tipi-net.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- o.rempel@pengutronix.de, UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DRYrAIP5
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so154643b3a.3
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 19:44:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797306245; x=1797911045; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qfNILrF9+ubIuCOQoYR22/TGwku7O+C1ctIwEI2VAjI=;
+        b=DRYrAIP5kkN96DWBA3p0nv7lWZhc49vP8lV+P1FWcKDkBrB2i1khwmOQEQYyxWAFWD
+         GmFwbNj8/zCNp4a5G69RoXaPws7yHqY92w+tgEZMzY/vpnk0BNFeKtBIY8c5g25zkhl7
+         Lm1iHotdoJe7aJuThiqeyGa/LIKxdlni/AAFKcBNYnX8sN0srsFhX8pgLmuqEJttxGPn
+         aR5+ibDhRrr9LroddGKt3Ij+mUS3+e5pNF92jOICtU+qQFDP5+UP5Bw1i/Jel7j4D9qp
+         zC28YAeJ7Pj3fihQSL31Ewgzze3d1kgN8eK2aCs31PQPwQfEOC6uZOlbXVLdb1dME0pp
+         fsOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797306245; x=1797911045;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qfNILrF9+ubIuCOQoYR22/TGwku7O+C1ctIwEI2VAjI=;
+        b=2ffcZfosO40xhMOTR8CnPelaiA5VOOGAdkJa0fc6FLFPtHNBm1FiTyargeWiAkpZfe
+         o7Dy3eV/JdolcdX30GX0RUiyd+ERsPUxkLtFHd90j5Iq41hR4/DlSHXnhRHtaemHTr/e
+         32moTAX4gPmNOPrz7H4wMvLeXq10b1Wxya4poJf8PC7KZ4G3DkKZ+VPmyJzlb7e9BOXf
+         Bx/ZVpPoBGFdMY0LW6ZF8xSxaj3Qqv8j27zTFeE/NY82BpTl1UoA7dlyQZe0x5sYB2dE
+         YbDnw9lyJvy72Ga3CoHbwMmiZiBy420o3jKapC1p22wHp4R+Qt974dwOeriNDpHIjVaw
+         cXmA==
+X-Forwarded-Encrypted: i=1; AL+hErHnorFJtk6pKGa2VmdVC2krbg4VjYrSmcTkZuboCa6Dlxfp9qxcqc2osAjsQuI+kBTn0HROXLU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLnRnKiRyzSZ8MZPPLzIBxiRjHG7h7TAla1KdbhAPKiBSk0GZO
+	mJ2S6uuoNtmDDHnb6V+doldys3f1O8kimrIgeXMBHlznuVXx+t8RC8+Y6Ur+BA==
+X-Gm-Gg: AZFdTZdj9YBLCIgPg27zdJ+u2r5uH+ZKT0u4p0Imdvbf8hSwpmaQhLJ11xlVugCpvQd
+	JenqH97rH+hCTK+aE3mHhWuVDzriS/3bVjGoRjA7MIrYRcVg54kdC9iCVikt6zEOV1CZ0jpWO2F
+	1X6dEUbYQh7NcbeV1uQlGRXj4Zfr1CNH2Z4zusrkDRzz2pPYV6p+pHqxwKbJMYflqD/3bYlG/xj
+	sNSkMFYNzdqB6oNDJcrVDU8O/gwohieUM1x2KAxHqj6RKhbMbJyGrykGki4EAWbwxumnTw1Sdmv
+	SK6HffY2g2iyiq338FPM5eY04S8Bh34ZGu3YAVoS6C0nZnMRkw/nhrYR9HzxZIySkWdaDeAzx1Y
+	9G4x3NzWcRpRbfFA2a56ozoplIecC2QI1x8dFqy9SATzQ2I++hqNaQUUnqrXjLNNkflJJZHi4Kj
+	p+GRSlhO16VFdex7KiUXpq3956w9Z7gw6BORI4ys+Rx6bonA+lTOQ3WEMBu48b4uBWkzjQ1wTTh
+	A3BV9CZJE43G+MtXkuTSlyiDdmZV+l1RR2EXnskY+R2047SbYhAQCtXNCuNftvUb//r+SS5pLf5
+	mXul/ARA8q7yMUu1QjFwNBQovzG19ZwUKMpRleUGGYyUXeQQo4s0wjSelG91OQ==
+X-Received: by 2002:a17:90b:384e:b0:3b5:35eb:5ea4 with SMTP id 98e67ed59e1d1-3b8ea025ba0mr7019250a91.55.1797306244619;
+        Mon, 14 Dec 2026 19:44:04 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm12852547a91.2.2026.12.14.19.44.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 19:44:04 -0800 (PST)
+Subject: [PATCH net v2] bng_en: add the 800G CR8 and SR8 PHY types to
+ bnge_phy_types
+From: Alex Guo <alexguo1023@gmail.com>
+To: Vikas Gupta <vikas.gupta@broadcom.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Bhargava Marreddy <bhargava.marreddy@broadcom.com>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 03:39:45 +0000
-Message-ID: <179730598531.3136.10089302359093036309@kernel.org>
-In-Reply-To: <20261211025146.12851-1-Tristram.Ha@microchip.com>
-References: <20261211025146.12851-1-Tristram.Ha@microchip.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 03:43:59 +0000
+Message-ID: <179730623930.3231201.14266343274211646282@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,206 +94,69 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+bnge_phy_types[] translates the PHY type reported by firmware into a media
+type, but it ends at 400G_BASEER4 (0x37). The bnge firmware interface
+defines PHY types up to 800G_BASEDR8 (0x3d), so for the 800G types
+(0x38-0x3d) the index is past the array and bnge_get_media() returns
+BNGE_MEDIA_UNKNOWN.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
+The 800G row of bnge_link_modes[] has CR8, SR8 and KR8 entries. On an
+800G CR8 or SR8 port the media is unknown, so bnge_get_link_mode()
+returns BNGE_LINK_MODE_UNKNOWN, link ksettings fall back to the default
+speeds, and the preference for the installed media in
+bnge_set_ethtool_speeds() never matches.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Map 800G_BASECR8 to BNGE_MEDIA_CR and 800G_BASESR8 to BNGE_MEDIA_SR.
 
-- [Medium] Fixed-link LAN7801 devices can lose VLAN-tagged RX traffic
-  after a USB reset-resume.
-- [Low] The commit message does not name a concrete user-visible failure,
-  even though the patch carries a Fixes: tag against 5c12248673c7, a…
-- [Low] The new comment in lan78xx_mac_link_up() gives a justification
-  the code does not enforce.
-- [Low] net: usb: lan78xx: redundant fixed_link field duplicates phylink
-  mode
+Leave 800G LR8, ER8, FR8 and DR8 unmapped. The 800G row has no
+LR_ER_FR entry, and ethtool has no 800G LR8, ER8 or FR8 link mode, so
+mapping them to BNGE_MEDIA_LR_ER_FR would not help. It would also hide
+the 800G modes that the unknown-media path reports for them today.
 
-Pre-existing issues:
-- [Low] The kernel-doc for lan78xx_set_fixed_link() says 'Return: pointer
-  to the registered fixed PHY, or ERR_PTR() on error.' The function is…
+Fixes: 169f6e8dd149 ("bng_en: add ethtool link settings, get_link, and nway_reset")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
---
+    Changes in v2:
+    - Map only 800G_BASECR8 and 800G_BASESR8. v1 also mapped LR8, ER8, FR8
+      and DR8 to BNGE_MEDIA_LR_ER_FR, but the 800G row of bnge_link_modes[]
+      has no LR_ER_FR entry, so those ports still got
+      BNGE_LINK_MODE_UNKNOWN and lost the 800G modes that the unknown-media
+      path reports today (Sashiko review). Leave them unmapped.
+    - Reword the subject and commit message to match.
+    - v1: https://lore.kernel.org/r/179707933665.2595447.7615587290635743770@gmail.com
+    
+    Evidence that the bug can trigger:
+    bnge_get_link_ksettings() -> bnge_get_link_mode() -> bnge_get_media() (bnge_link.c:514-516): link_info->phy_type 0x38 (CR8) or 0x39 (SR8) is not in bnge_phy_types[], so BNGE_MEDIA_UNKNOWN is returned and bnge_link_modes[800GB][PAM4_112][UNKNOWN] is 0. Needs an 800G PHY reported by firmware. (400G DR4/FR4 are not defined in the bnge firmware interface header, unlike bnxt, so they are not added.)
+    
+    Similar fixes:
+    - 2a6d8f2de222 ice: fix 200G PHY types to link speed mapping (missing PHY types in a translation table; the seed's shape)
+    - 4a3a940059e9 ice: fix ICE_AQ_LINK_SPEED_M for 200G (same family of missing-200G-entries fixes)
+    - The sister driver bnxt_en has the same gap in bnxt_phy_types[]; not touched here.
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
 
-net: usb: lan78xx: Skip VLAN table programming when fixed link is used
+ drivers/net/ethernet/broadcom/bnge/bnge_link.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-When a LAN7801 has no PHY and runs with a fixed link, this commit stops
-lan78xx_mac_link_up() from reprogramming the VLAN and multicast hash
-tables. It adds a fixed_link flag to struct lan78xx_net, which
-lan78xx_set_fixed_link() sets. The aim is to avoid up to 400 ms of
-dataport writes when the device acts as a switch conduit.
-
-> net: usb: lan78xx: Skip VLAN table programming when fixed link is used
->
-> The driver needs to program the VLAN and multicast hash tables everytime
-> the link is up after a link change.  However doing that takes a long time
-> like up to 400 ms and will impact other driver operation when the device
-> is connected to a switch and just acts as a conduit.  As that setup does
-> not involve a PHY these programmings can be skipped.
-
-[Severity: Low]
-Could the commit message say which driver operation is affected by the
-400 ms of programming, and how it fails? For example: timeouts, dropped
-frames, or a switch probe failure.
-
-This carries a Fixes: tag against 5c12248673c7, which was a reported and
-tested correctness fix. Without a concrete failure, it is hard for
-reviewers and stable backporters to weigh the gain against bringing back
-the VLAN traffic loss.
-
-The subject only mentions the VLAN table. lan78xx_mac_link_up() also skips
-lan78xx_write_mchash_table(). Should the subject mention both tables?
-
-The reasoning here and in the new code comment is hedged: "likely does
-not happen", "Even if it exists", "not likely those functions are used".
-
-Is it accurate that the VHF clear does not happen without a PHY? The Lite
-Reset path described below does not involve a PHY.
-
-> diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
-> index f7126d802b4bc..39a8c8d9f8b43 100644
-> --- a/drivers/net/usb/lan78xx.c
-> +++ b/drivers/net/usb/lan78xx.c
-
-[ ... ]
-
-> @@ -2547,6 +2548,16 @@ static void lan78xx_mac_link_up(struct phylink_config *config,
->  	if (ret < 0)
->  		goto link_up_fail;
->  
-> +	/* Programming the VLAN table and hash table will take up to 400 ms.
-> +	 * This can affect other driver operation when this device is
-> +	 * connected to a switch and just acts as a conduit.  As a PHY is not
-> +	 * used the hardware problem fixed by below code likely does not
-> +	 * happen.  Even if it exists it is not likely those functions are
-> +	 * used as the device will be put in promiscuous mode.
-> +	 */
-> +	if (dev->fixed_link)
-> +		goto done;
-
-[Severity: Medium]
-With this change, can fixed-link LAN7801 devices lose VLAN-tagged RX
-traffic after a USB reset-resume?
-
-For the VLAN half of the VHF, the lan78xx_write_vlan_table() call in
-lan78xx_mac_link_up() looks like the only restore after a chip reset.
-This is the reset_resume path:
-
-lan78xx_reset_resume()
-  lan78xx_reset()
-    buf |= HW_CFG_LRST_;            Lite Reset, clears the VHF
-    lan78xx_set_features()
-      lan78xx_update_vlan_filter()  sets RFE_CTL_VLAN_FILTER_
-    lan78xx_set_multicast()         restores only the mchash
-  lan78xx_resume()
-    phylink_resume()
-      phylink_start()
-        lan78xx_mac_link_up()
-          if (dev->fixed_link)
-                  goto done;        lan78xx_write_vlan_table() skipped
-
-NETIF_F_HW_VLAN_CTAG_FILTER is on by default (DEFAULT_VLAN_FILTER_ENABLE).
-On a device that is not promiscuous, VLAN filtering would then be enabled
-against an empty hardware VLAN table. Meanwhile pdata->vlan_table still
-holds the configured VIDs.
-
-Would all VLAN-tagged RX frames then be dropped until a VID is added or
-removed? That looks like the same failure that 5c12248673c7 fixed.
-
-The claim that the Lite Reset clears the VHF rests on the datasheet text
-quoted in 5c12248673c7. lan78xx_mac_link_down() also issues MAC_CR_RST_ on
-every ifdown and suspend in fixed-link mode. It is not verified whether
-that reset clears the VHF too.
-
-dev->fixed_link is set for any LAN7801 without a PHY. The "will be put in
-promiscuous mode" assumption only holds while a DSA switch driver has
-bound the device as a conduit. It would not hold for:
-
-- a MAC-to-MAC link to an SoC
-- an unmanaged switch
-- a KSZ switch whose DSA driver is not loaded yet or has been unbound
-
-Would any of these avoid the regression?
-
-- keying the skip on the actual filter state (IFF_PROMISC or
-  RFE_CTL_VLAN_FILTER_)
-- restoring the VLAN table in lan78xx_reset()
-- making the dataport write cheaper
-
->  
->  	/* The RFE clears the VLAN/DA hash filter (VHF) on a link down/up
->  	 * cycle, so reprogram both tables from their shadow copies.
->  	 */
-
-[Severity: Low]
-The new comment says the tables are not used "as the device will be put
-in promiscuous mode". The skip only tests dev->fixed_link, though.
-
-Nothing in the driver forces IFF_PROMISC for fixed-link devices, and
-lan78xx_update_vlan_filter() keeps VLAN filtering on when the device is
-not promiscuous:
-
-	if ((features & NETIF_F_HW_VLAN_CTAG_FILTER) &&
-	    !(netdev->flags & IFF_PROMISC))
-		pdata->rfe_ctl |= RFE_CTL_VLAN_FILTER_;
-
-The only thing that forces promiscuous mode is
-dsa_conduit_set_promiscuity() in net/dsa/conduit.c. It does so only while
-the device is bound as a DSA conduit, because lan78xx does not set
-IFF_UNICAST_FLT.
-
-The new comment also sits right above this older one, and the two
-disagree about when the VHF is cleared. The Lite Reset path clears the
-VHF without any PHY involvement. Should the two comments be reconciled?
-
-[ ... ]
-
-> @@ -2645,6 +2657,7 @@ static int lan78xx_set_fixed_link(struct lan78xx_net *dev)
->  	netdev_info(dev->net,
->  		    "No PHY found on LAN7801 – using fixed link instead (e.g. EVB-KSZ9897-1)\n");
->  
-> +	dev->fixed_link = true;
->  	return phylink_set_fixed_link(dev->phylink, &state);
->  }
-
-[Severity: Low]
-Is the new fixed_link field needed? phylink already tracks this state
-and hands it to the callback.
-
-phylink_link_up() calls mac_link_up() with pl->act_link_an_mode as the
-mode argument and pl->phydev as phy. Once phylink_set_fixed_link() has
-switched cfg_link_an_mode to MLO_AN_FIXED, lan78xx_mac_link_up() is
-called with mode == MLO_AN_FIXED and phy == NULL.
-
-lan78xx_mac_config() in this driver already checks mode against
-MLO_AN_FIXED. Could lan78xx_mac_link_up() test mode == MLO_AN_FIXED
-instead? That would let you drop the field from struct lan78xx_net and
-the assignment in lan78xx_set_fixed_link().
-
-A private copy gives two sources of truth that can diverge. In
-lan78xx_set_fixed_link() the flag is set before phylink_set_fixed_link()
-runs. It therefore stays true even if that call returns -EINVAL. It
-would also miss a fixed link that phylink set up some other way, for
-example from firmware description parsed in phylink_create().
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but the kernel-doc above
-lan78xx_set_fixed_link() still says:
-
- * Return: pointer to the registered fixed PHY, or ERR_PTR() on error.
-
-The function is declared static int. It returns the result of
-phylink_set_fixed_link(), which is 0 or -EINVAL, and lan78xx_phy_init()
-checks ret < 0.
-
-Could the Return: line be fixed while this function is being changed?
-
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+index 3b0dfcf27376..dca72ba6575a 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+@@ -50,6 +50,8 @@ static const enum bnge_media_type bnge_phy_types[] = {
+ 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] = BNGE_MEDIA_SR,
+ 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] = BNGE_MEDIA_LR_ER_FR,
+ 	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] = BNGE_MEDIA_LR_ER_FR,
++	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] = BNGE_MEDIA_CR,
++	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] = BNGE_MEDIA_SR,
+ };
+ 
+ static u32 bnge_fw_to_ethtool_speed(u16 fw_link_speed)
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025146.12851-1-Tristram.Ha%40microchip.com
+2.43.0
+
