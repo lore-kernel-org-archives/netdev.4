@@ -1,132 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346992;
-	b=Wv8ISWDaLSiyzXAkJjafsUWRFZ9WLSknOMkNEa7tOL4i9McWvlMmwz9TzTBB1Xg6Ov9k
-	 cr5Qk2mmjqvmCCR3ieiX8HPZXHnytIXFvLEqdpI8cfN1E961lZAQ1Lb7s1gbqor8D9Ncm
-	 ZBbKSavQWbZRdzDiMoKvKDfKjar+t6/nY34Og8NoGOdXh4EYWuqknWlGjgzrLONdVu4hw
-	 jag0APlajFJr95663rFiP3HszE+m54L0tDV/+uQAQxoUbUUqoAAMMeD7Di2n3bBI3OcLj
-	 XtmTMzs+w3ienpBJUdJI+bd8gd2vSq6pM46v3uD5VTck/q6B/1sopSTSvdbqshBNTdg==
+	t=1797347091;
+	b=o1kk5AoebbHej3cqqBieJRvONo7eyAptBzGBZwK0mDpmILgNdEGT+Jka3591LJXrwsS4
+	 ux+Kdql5ZUCzCSXAivO33PJEBJI+yPQLVF8Zsfps6pZqQsfwxI3TV+LM88aKXfQF5FN1D
+	 2lvj+lUG+XKbgtkXJTcw2eZj/QLP4VKw1gsZDIt3Ya377DWoIJZRmEX7aRm7gjdqdt9Oy
+	 skP2Ldwxm6qwYzuw7vguhi/Hr6rYbFYku9DJBasvpQ0oxMXL1ElTjjCKOdtamkCmRNPuM
+	 dodSKXYH+B4OXFk1k5XE0ZRRK3KzBoBDQHVRz++EcuYpUAHym/MGC+/C8UoijPw65Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346992;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=;
-	b=R5907OJpdKbFfiN3y8zA2yZ7USG/b7x8cR58NwObjke2i2id07slYhRlon6/cGdxD4AX
-	 G0p/sZOF4ObjZMnNcH+Nnh5FaLd+jODnnOws4yZgOrBcoQQtGAWhhKm/UQ2Fju6rJ0W3t
-	 OcwCOqA38/9RYdb3dYfFTbzKDZmoGU2YHeInhfq929zCPNfunht5uVY3ozULU9M55DcXl
-	 DwL9OOSse8QZAyxNvExJrQlS/I5c28UwYPkQIGqDrU/ro90NZTnfWqzX8L6DTWc9zLZW/
-	 xPECXoFZoGlaE9H3IuLE2EYqQC1O6gLsLJHAstX/JNV+Hqg7IJdRQoIB/FKG+n0tpfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347091;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=IVmK1vbKcHQ39KBhvqpnH23HMUc0gLZLNONohBa7ggg=;
+	b=c0ibdacCs1CqdBpeH9hp7UK2uq7OEK78WASSj4POWM1lHjYf4IxtxE70mUruXJ4mq8Lg
+	 FUhLWQsIRcGcLqN2rXZr+IvGsQ1oBG1hj7JkDJeSS1ECMI3UKp89J6xhVc20a7qUsaGR7
+	 dCVWuIJSdrHw7Q+fd/80DlIpPSs7PG7Wg4IkeU3MI8/oigYDCpY+YUazDawxrQN1mgdws
+	 amHDJrvoQRyanKvVtS+R15rhimLNrHOyD5qITQD9LIXtaSaMvaDKi2cwh7UGy7FcmUP3e
+	 xvsnFvUzx+/bH6SamD0hivOQ3NSElCT+xHIKIa6kdiWP4hSAkqkz95IB2G8Ote0N+hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfNTXZTK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25ECC606A322
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 15:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25ECC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7250C606A31D;
+	Tue, 15 Dec 2026 15:04:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 49B7BEC02BC
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 10:03:10 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 10:03:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1797346990; x=1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWg
-	RqVqJYxjDvA=; b=gFdOXIuPBwUIB9CKbuNm2mr+/05xc8FD/rsg5LCJBfSTu+g7
-	5vTUeGvOSYU3KYaXkMkJHscpw524icru8ZTInCvT57HkBKyA0z7kbOfB7HwZvnd8
-	rJZdmzAzKxuvpduqd99xmbLt5gECTX5PhNss8qLD5HqmELHIQDsVYSW09cy/353t
-	u68hwWq+mcWpaZ70hHkW3FLTOr8la/Jy1TMs/hBEYn/l3o2A02+cyKE4YyRtxXGI
-	qV2hzZzg4GZNM8lBkdB6O6yAy9ZXyHiBZztRj5jCrcD5nDE96DLEUEnT1lHH7oXe
-	rGj+5tLwaWzYSK1LwM1UEmJRL+EMCCFjX27kZQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797346990; x=
-	1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=; b=M
-	MoUjlusUg20eSTdcqBV4ayuWse/2dqa5oqz0ekv0Aa0AHhT2WR1ZlMVcYe38xTd3
-	nB3hvpU+uLl5ryeTKHGH94CowNs4crqRavbcTC+D9mbASL25DWV4XJa45t+PkSg0
-	FEaMew3cglRFhOUChqMkXodjoTuPwC6vDAxikl0GygbCXhfk4igEEucuKgRvTqQI
-	E58zcc2Xaxa1gFlz5uCWZIM+Ad1GZj0dsnYvty99kB4sd06ALQP3ol48mOHBQf3D
-	t/HYhH2Hki3QSicJIYnYDiaixcov6EwrX9exw1Y8ZvavYgt1AruBXqX/gKcfXlmA
-	j1xKp18a2k7b5dJK4OUBA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797346990; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:x0cPHp3+I3ASup2Xx8F7DaDMMhwpVD26FCcvcik0IU4Hft9
-	1FaqyZQqyZFu3Tlh4twoQ2mn95/RefBuPm8FVHG5tj9ZvFDENN3WyEamLIO9UiHI
-	+rkXaQYbMjWRJvuPK8O4ZduQ/nRgUmopmAi7XrVZxhE83UaVtF9YnYeEKYL5hzjw
-	TxDFMGGv8niM/i73UqgzT8EuQ6YDVU1s83esnvqQMfk1f3LrY4ImAbUmpBp6MGdA
-	mwS5ETc/Q2oKvqdjvlrXtcpwvZzpmx8viHKYUlL+/osOAFgdCrjZ9kBMC9ZW1Ddn
-	+6hutfVJISAMY289471YD96Xqzjlrl6u1wuTuKg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SGj6K1ONNi3A2bwO6AJicQ9j/oNr1ETSJ/FwT/WDEXI=:2//ayNO96kSiLrZp3PxsJXUAjFrtIjOrAhbpkOoT1/8=;
-X-ME-Sender: <xms:rFYha-PZB-jqYrQ5nP8drMsXG3Rwe91DqWVDMFUx-AzK7NHr1InYQw>
-    <xme:rFYha941lsybUhtD0Rb7O9FkN7vEdzE7JG3S_HrrLXikx3IFnUG1niAjbr967SjvK
-    PG3FzbnXI000C2otTjD2OTjudxMNCnBS673vKlb2mR4isV9g3N8qydW>
-X-ME-Received: <xmr:rFYha1lprxtzdIGP-Xahwg1H-7UAAddRMKp7-KgdqTR75VpzXjqdyKAp9jU>
-X-ME-Proxy-Cause: dmFkZTFDaLRA61/Mdi/zhdLIlTCzfNz2EKHHYLJLyIaM5yw284wuwVIGjmRxLO7wLzyZfY
-    qHfNVK/NrkYQwyJ/fPXFeOxeTZWM7ykv3HGkkl0yHCCkUJ1jzd02hiUY30SOaFYOu8kUMC
-    Qf+Ofbb1YClpexvEf8BkeOqSygNS+2rCTWvhx9dxCHpD4oITN1vL5tGm00LpFA5utl6DOP
-    Mtlcr3L/2irc3nYPbjvmPH3WYKvMMITHTYDosKJj78Jkkjp3KhTZuwn5ucU9xBM31M0Pwz
-    foZnoJ2sJ25IKSh5cINJPhs2bu+LAzOxyFEecx/xN3W5gNEFrw5wLyMHe2gHy7/L/sJQXS
-    XhHCG4P9ECEgp8MGrvMtf+dStZPTOu2n2lzM5UA4RTaj7JjQbGIV8vEEymb4YrqEZF/FzF
-    r7RNyhU72yJxkNgEzRDa81cd645wusTj6aq+vPn+qux8o/WGwltTslSvr2huRxcmB33inl
-    j1Z+seoYcVGWqDmozukFdAR/ZuXZlY+MVKgXgyY1wKli9lzqX9SPmSTPOZwfGvoZzKDRC3
-    hlGNbI1Mn2lwoBhJ/evrqhHFQczgAAPQsazlL4bwfC1Z0EZW0zQEGrjh5vSi6SlYBGLkw7
-    N0ZyhfzAAXaTqBE9WMOR9OV/Tts4w46+Q9AsVEjcW7I6yKiaz20lF0PaEVqA
-X-ME-Proxy: <xmx:rFYha9Ka41uRlWda43tJpsgeeKHzfcfgT4bmzAvqcvLgbcLZS0EruA>
-    <xmx:rFYha9Q5jyxjMJVFgW9SOT2WSyDNLhz3s55gwSdzPKhKWdml8k9A7A>
-    <xmx:rFYhayvWpBdzAmOUY2JT4g8rbqSugVN8xivFmJ2H3jlXD-Mbgky-IQ>
-    <xmx:rFYha49uH6ar6qsBDeA-ebItAjv4k5Q6Qd2PXJqE0zm3ukaZCfUmCQ>
-    <xmx:rlYha_ilr98zwJl5UfnE_bj_Hgj1-zmiCLo2lrrJ6-c6UH1Ydv9_TR1h>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 10:03:07 -0500 (EST)
-Date: Tue, 15 Dec 2026 16:03:05 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
- policies are removed
-Message-ID: <ayFWqb2CbFa7azzv@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfNTXZTK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECAA71F01564;
+	Tue, 15 Dec 2026 15:04:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347091;
+	bh=IVmK1vbKcHQ39KBhvqpnH23HMUc0gLZLNONohBa7ggg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GfNTXZTKq4DU1L4EoUOOhjh8HPUcp7jY+RLu3yp7p0zXD3PvVvdjCP+Ycnr1YxA7e
+	 V3fkPHsQsF9ezAIuVGdYduf0MeBjGAOaTqfPVyyfbwXQZXG1h3UEQP0FpG/HfaVuZL
+	 O7XTUuuf5str+i8JG2KqAR1aSzYMzMPwjhCaF/D6sqgteimPAzGQ/FUoGb+5280TVE
+	 ofZYg9HAqWj4ub/SrW7Kc5YuAjgxpZ7z4/5icXEDMFNyzzxehnMJ8rLrMPOBG7Eavy
+	 f7MnhLDYWk+vieSf0LqzYYQRDFwMVYnKzFWrbMN0EN6aJpCzW9fHfGgqynKpDtAhOD
+	 ksY4YtsubAsGQ==
+Subject: Re: [PATCH net-next 01/15] quic: add frame encoder and decoder base
+From: netdev-bot+sashiko@kernel.org
+To: lucien.xin@gmail.com
+Cc: netdev@vger.kernel.org, quic@lists.linux.dev, davem@davemloft.net,
+ kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ metze@samba.org, mbuhl@openbsd.org, tfanelli@redhat.com, hepengtao@xiaomi.com,
+ dreibh@simula.no, jamie.bainbridge@gmail.com, omermetekaya0@gmail.com,
+ me@ys.lc, shardul.b@mpiricsoftware.com, hirochachacha@gmail.com,
+ cristian.calin@simplekube.ro, marc.blanchet@viagenie.ca, geliang@kernel.org,
+ linux-cifs@vger.kernel.org, pc@manguebit.org, linkinjeon@kernel.org,
+ tom@talpey.com, henrique.carvalho@suse.com,
+ kernel-tls-handshake@lists.linux.dev, cel@kernel.org, jlayton@kernel.org,
+ steved@redhat.com, hare@suse.de, aahringo@redhat.com, dhowells@redhat.com,
+ matttbe@kernel.org, mail@johnericson.me, xiyou.wangcong@gmail.com,
+ alibuda@linux.alibaba.com, jbaron@akamai.com, illiliti@protonmail.com,
+ sd@queasysnail.net, marcelo.leitner@gmail.com, daniel@haxx.se,
+ andrew.gospodarek@broadcom.com, mef@scarletmail.rutgers.edu, paul@jakma.org,
+ kuniyu@google.com, hangbin.liu@linux.dev
+Date: Tue, 15 Dec 2026 15:04:48 +0000
+Message-ID: <179734708851.3136.5158445823354549985@kernel.org>
+In-Reply-To: <ef047a55f90e2ba56bed55a698747278db4a6587.1797120240.git.lucien.xin@gmail.com>
+References: <ef047a55f90e2ba56bed55a698747278db4a6587.1797120240.git.lucien.xin@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -136,86 +74,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
 
-2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
-> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
-> route generations. Deleting, flushing or expiring a policy does not, so
-> a route that a socket cached while an allow policy without templates
-> matched its flow keeps validating after that policy is removed, and the
-> socket keeps sending in plaintext although a policy requiring IPsec now
-> matches. xfrm_policy_insert also advances the generation before
-> unlinking the policy that the new one replaces, which can still be
-> matched until then, since the new policy can be linked behind it.
-> 
-> Advance the generation once a policy is unlinked by a delete, once after
-> all policies are unlinked by a flush, and after the replaced policy is
-> unlinked by an insert. xfrm_policy_delete also runs from the policy
-> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
-> run once for each expiring policy, so leave it to a work item, which
-> coalesces the expiries into one walk in process context. Until the work
-> runs, an IPv6 socket can still send through a route cached while the
-> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
-> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
-> atomic_inc, so order the unlink before it. Socket policies
-> only apply to their own socket and are left out.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This looks correct, but some comments:
+Low priority / nit picks for your consideration:
 
+- [Low] The comment on `struct quic_frame::level` in net/quic/frame.h
+  says the field is a "Packet number space: Initial, Handshake, or App".
+- [Low] quic_init() in net/quic/protocol.c creates quic_frame_cachep with
+  `SLAB_HWCACHE_ALIGN | SLAB_ACCOUNT`, so memcg_slab_post_alloc_hook()…
 
-> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
+--
+
+quic: add frame encoder and decoder base
+
+This patch adds struct quic_frame and struct quic_frame_ops, a per-type
+table of create/process/ack callbacks with level and attribute flags, and
+the quic_frame_create(), quic_frame_process() and quic_frame_ack() hooks.
+Frame lifetime is managed with quic_frame_get(), quic_frame_put() and
+quic_frame_alloc(). Frames come from a new quic_frame_cachep kmem_cache.
+
+> diff --git a/net/quic/frame.h b/net/quic/frame.h
+> new file mode 100644
+> index 0000000000000..ed1ebe7ce77f3
+> --- /dev/null
+> +++ b/net/quic/frame.h
+
+[ ... ]
+
+> +struct quic_frame {
+> +	union {
+> +		struct quic_frame_frag *flist; /* TX: list of data fragments */
+> +		struct sk_buff *skb;           /* RX: skb with raw frame data */
+> +	};
+
+[ ... ]
+
+> +	refcount_t refcnt;
+> +	union {
+> +		u16 read_offset; /* READ: offset already read in frame data */
+> +		u16 errcode;     /* RX: error code set in frame processing */
+> +		u16 padding;     /* TX: padding bytes to append after frame */
+> +	};
+> +	u8  level;   /* Packet number space: Initial, Handshake, or App */
+                     ^^^^
+
+[Severity: Low]
+Is this comment accurate for the RX side? quic_frame_process() reads
+frame->level and passes it to quic_frame_level_valid():
+
+    return !!(quic_frame_ops[type].frame_attr & BIT(level));
+
+The attribute table uses QUIC_A_0 = BIT(QUIC_CRYPTO_EARLY) to reject frames
+that are not allowed in 0-RTT (ACK, CRYPTO, NEW_TOKEN, RETIRE_CONNECTION_ID,
+PATH_RESPONSE, HANDSHAKE_DONE). That check only works if the field holds an
+encryption level, and EARLY is a fourth value with no packet number space
+of its own.
+
+Later in the series the RX path sets frame.level = cb->level, and that can
+be QUIC_CRYPTO_EARLY. TX frames, on the other hand, store the packet number
+space. Stream frames get level 0 even in 0-RTT, and packet.c compares:
+
+    frame->level != (packet->level % QUIC_CRYPTO_EARLY)
+
+The final code in the series works. But suppose someone follows this comment
+and stores the packet number space on RX. Then 0-RTT frames would be checked
+as App, and the RFC 9000 section 12.5 PROTOCOL_VIOLATION check for 0-RTT
+would quietly stop working.
+
+Could the comment describe both the TX and the RX meaning of this field?
+
+> +	u8  type;    /* Frame type identifier */
+> +	u16 bytes;   /* Number of user data bytes */
+> +	u16 dlen;    /* Length of the data buffer */
+> +	u16 len;     /* Total frame length including appended fragments */
+
+[ ... ]
+
+> diff --git a/net/quic/protocol.c b/net/quic/protocol.c
+> index 0d600e688f6c2..3b4c30b43e36c 100644
+> --- a/net/quic/protocol.c
+> +++ b/net/quic/protocol.c
+
+[ ... ]
+
+> @@ -338,6 +339,12 @@ static __init int quic_init(void)
+>  	sysctl_quic_wmem[1] = 16 * 1024;
+>  	sysctl_quic_wmem[2] = max(64 * 1024, max_share);
 >  
->  	__xfrm_policy_link(policy, dir);
->  
-> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
-> -	if (policy->family == AF_INET)
-> -		rt_genid_bump_ipv4(net);
-> -	else
-> -		rt_genid_bump_ipv6(net);
-> -
->  	if (delpol) {
->  		xfrm_policy_requeue(delpol, policy);
->  		__xfrm_policy_unlink(delpol, dir);
->  	}
+> +	quic_frame_cachep =
+> +		kmem_cache_create("quic_frame", sizeof(struct quic_frame),
+> +				  0, SLAB_HWCACHE_ALIGN | SLAB_ACCOUNT, NULL);
+                                                            ^^^^^^^^^^^^
+
+[Severity: Low]
+Is SLAB_ACCOUNT intended here? With it, memcg_slab_post_alloc_hook()
+charges every struct quic_frame to the allocating task's memcg.
+
+quic_frame_size() in net/quic/frame.h also counts the frame header in
+socket accounting:
+
+    return frame->bytes + sizeof(*frame);
+
+Later patches pass that value to sk_mem_charge() through
+quic_outq_data_wcharge() and quic_inq_data_rcharge(), and sk_mem_charge()
+also charges sk->sk_memcg.
+
+For frames that carry user bytes or a stream FIN, is the header then counted
+twice in memcg on the sendmsg path, once as slab and once as socket memory?
+
+The data buffer in quic_frame_alloc(), in contrast, is allocated without
+__GFP_ACCOUNT:
+
+    frame->data = kmalloc(size, gfp);
+
+so it never gets a slab charge.
+
+The slab charge also depends on context. TX frames allocated in sendmsg are
+charged to the sender's memcg. RX frames allocated in softirq or on the
+quic_wq kworker get no slab charge.
+
+TCP skbs and SCTP chunks charge per-packet metadata only through socket
+accounting. Would dropping SLAB_ACCOUNT and relying on socket accounting
+make this consistent?
+
+> +	if (!quic_frame_cachep)
+> +		goto err;
 > +
-> +	/* Advance the route generation only once the replaced policy is gone */
-> +	xfrm_policy_bump_rt_genid(net, policy->family);
->  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
->  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
->  	policy->curlft.add_time = ktime_get_real_seconds();
-> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
->  				return pol;
->  			}
->  			__xfrm_policy_unlink(pol, dir);
-> +			xfrm_policy_bump_rt_genid(net, pol->family);
+>  	err = percpu_counter_init(&quic_sockets_allocated, 0, GFP_KERNEL);
+>  	if (err)
+>  		goto err_percpu_counter;
 
-Depending on developers to add this every time they unlink a policy is
-pretty fragile. We can't simply move it inside __xfrm_policy_unlink
-(at least not in its current form), but we at least need something to
-prevent us from re-introducing the bug because "oops I forgot" (yeah,
-sashiko would probably catch it, but ¯\_(ツ)_/¯).
-
-It can be in a separate patch, but then there's a 50/50 chance that it
-never gets done.
-
-
-> @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
->  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
->  #endif
->  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
-> +	/* Before IPv6 goes away. A policy deleted by its timer before the
-
-I'm not sure what "before IPv6 goes away" means, and why we should
-care here. It's pretty obvious that we need to disable the work when
-we kill the netns, but this comment is just confusing.
-
-> +	 * flush queued the work under the policy lock.
-> +	 */
-> +	disable_work_sync(&net->xfrm.policy_genid_ipv6_work);
->  }
+[ ... ]
 
 -- 
-Sabrina
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797120240.git.lucien.xin%40gmail.com
