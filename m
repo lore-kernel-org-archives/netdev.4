@@ -1,103 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325144;
-	b=OA4JU4z4eseehWt+QGgntJ5gSy2CUs1pgDY5xdx72JRcXxRCeLOo353d/p3A5z9jCh27
-	 7NIqKbmlLu+v4HDQkZJ7Iv6phdDXItioyEcdE/y42u5Uv+TbPKV9qlnaAIT6sfcjvAf5z
-	 vaXAIk1rzpGIFiU+t6Y0Yzty+T8Gm3NlAxIDMw966UK5ngoCF5X5fO2cAVBsNwZAhEbNI
-	 CHBHloKN6OaBqk/KVgi+eKriBxlioaycUK2k4eyNsM/ig7hK605+9qBOO7jyb2RAY1aKo
-	 w5OoLEw4Fy9gWwo7vIHE7JxR4/DVGs3gygi4rBOdxB+b77GKBQJrrPnSnOPvJ4fvs+w==
+	t=1797325264;
+	b=L2/GfPgYQ50U76FvsOV+jzG7pC9IRiG7sviWMotE8Kdnrn+1kI4dl4u+7QEBJueSqfWG
+	 i9dwSokpFcuzqSGn9hUpv9qb8gVfJ+Nnom2xoz2e/R7zktW7+ZloA9D/svuu2hJ9J11gb
+	 NE+1VP+Pc7d14sRzrYd9/A8huDPq9siJF/634DKzfTfH3drV4FkiU2dnPzRryI655ZC7m
+	 JuR6nvbW35oXAyOXaVPygk5zHOFlrNg9Sl/Eg/WCb++IUEkQ5bVmVHMfplFgq1p8lTWAk
+	 8YgY14ZO7dC9nBlL1tNqu9CjWCPs3F5WVQTZPuH5R9kWtyCMVDuH32MxopnajZ2c58A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325144;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pEQJkeVW9NM2eGnDgEPSa+z8q0AHl53DCdqr37oBvHo=;
-	b=1qXkazThXpl1371ufkhHYslOD2rMspd0B9RLpZ9TstGzbp/ByRTBtKmFGZwuZnafN6wq
-	 uHhQWWdl3Kfr3LSO1V11VxoY0vs5PUH0yot2lytSt+2+r+ulTVcwHSuOjoWjskwUbjMBg
-	 4DTRnty/CTnCET+5GS948mtA+wsVhDFkiOu3QnUlROWUg87JxjmM9WaNK7f9SgAT+JkUw
-	 yh4lRfWCsWHllvKmtw/Xi9i9DunTcmP+MYExHMH0R4h22+c+2s9gal02hn5mUaX2s6JeQ
-	 FjYREAB67IlxojRLWr+mhQFMw/4p5X/vsGQgDQtldsmXutwIxiyh76M9w3xOEQkaPrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325264;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2lNPMOm/7zgX74x4fdalk+hg4OXlRr5Qxa5cxDPGmzE=;
+	b=viPAyfYK34TbNhLdqha0Z8OwbKzVhDgHHXPZ/qhXnyE7pea+e+I70neAd6T+VFeD1q+m
+	 jSoEZtO0QZEDPcU+5kL+pAVCxH1AECbPmizHeH5KyUjKMV7qRrdZPDLPIU3NALPxgX8az
+	 641a1HsNaEHwpKkGGfHTb1EvRcm2DCPC03q4EAK4ksY85D9uAXQWh1K2YAkMWuSdqKA3a
+	 XjBNj+9rhSOm3kdACR59zniXTS1h7dyT7ov1KZWlCb6I00Q0+Xcd6iY2YcU/DXCtEGnRu
+	 0xyGtTXAEFyzjcoKeJMgk80E7IiF7gsTQSmZW8gX0wJK4w1pNpm/D3jbR+rHKgvHxRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dWpCnP54;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGWxUGFb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDADC606A6BC
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 08:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDADC606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549CE606A322
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dWpCnP54
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c559cc3d4a9so87229766b.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 00:59:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797325142; x=1797929942; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pEQJkeVW9NM2eGnDgEPSa+z8q0AHl53DCdqr37oBvHo=;
-        b=dWpCnP54UtHVvUvs0J2zKe01cMvobMwKIV7/4Cf7h19ons7LsVLC3ije/zjqAfdSLy
-         KhFgaOl+whVB+YMJeAYO3dnY2g0FAVrZ5ztFQ8WvpkV2d8X91LBgGYUlhbgLvtoj2Dum
-         cv52eSW+dBrAzsfGF+l4zApVdC3zIGCNalMaQhDIt67C6qu5R4JFVpOkr13+JVahrgdm
-         N9wEgVYinJt0iFNbUFX9mxbcvJajQAoIio4TskB3j0H0hUS9PVOZTotbRx9ZEP76XUJ+
-         2r22xEn1wHRlZ8e5vVxr1Z3i6mPxNnCpOlmjhSSeKFgbgNHWkWEnGKdApbND8ATe2RzM
-         iR+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797325142; x=1797929942;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pEQJkeVW9NM2eGnDgEPSa+z8q0AHl53DCdqr37oBvHo=;
-        b=jSoMhrTmxamDGka+elDumbRGO0IpvXW9AuJhZp2dTvjDZlNiC3oxnq9MvWdfbk1UTT
-         CeaZn0f15SVJkAcQoMlrvGFy1Mw5WiDUUV5PUYaEjs5jfXJv9NkrRK81WtLuS1+sHCtg
-         AwlzeyWGbUwaJf6zMTvwgOtoH2LIDQt4qbQqCSbzKThl9aHeCiY60J7ZuHnHjYqRzIkh
-         CuxdA+HBN3gwrYK6ftoNHRrulNq4XffXjDfCnvKNAoROuKFxXz7D9Qv9NrfyFtjzHqIP
-         g2U8l0ctCZK1FZ1bDQLx1NotBydZ+UyCuCVylU8b6DA2Aa21Bp60P3m1LuDVJQ1MwBlq
-         7Dcg==
-X-Gm-Message-State: APuU4Z9VD9D1GkgThVIX8XwGQ1TiLE3PO2UKxk4X76LiFqQ1xbXUQuV0
-	uXaFBHPOt4fgb9TuwQIvwds7hnNFBRwjz0GxVlU08xDYduSqo+T+KET9Mj5ZQr/uftU=
-X-Gm-Gg: AZFdTZczxMHbFmLhh3J0xvc97nXi4UvndIBgsgx6yNNiiq7OTlkKIaCRjombU3bJNG3
-	Bxs4PlmAv6qIhOTR2paAKIEEBaEGXgN5If/ArKT5nNy52wovL0YdoHD2sDMYroRu1aRIWrgZESf
-	YrofxiEso/vHqY8VMj+k/TWSEMpoDN1scBA3dHDaYKPRL6kuarzS/r79tgtoQCth82BxWD2l5M0
-	w3jvDN5+A9E/Sm7TMV47tJJ6xjX6zBGvT0h1MwmXeK0qYSNl1Ot38JROcS/Ue4APxiEkqp+nBIN
-	boSAMwW0/TlVsBRzW1oDAJpH9cD05bD73ME4OCMbyMfAi4+8eBPrNklfRLafYtg+nHJJs4rc7+r
-	7NfLExob3C6m1bHiZJCKBumSCtwkEfXdrGoOHlQl6mibacWpQzf7PzePQAMazuzK4Ab/84cF8LQ
-	QUWhIP4Y5BQw6FYReHOdDl5AtOJme9+Atlxy9yxgwH/KauPZrWwb7clXZEEe7z4JFZNT5osZhIv
-	l48+Ssz0RMok0J3wxMQQpNLbHJh7Ld6+jA92wf3OyzOYlPj0KPNoWylLpboinlhQE9ZIDk36k8Z
-	p5VU6PHMnvLrwYy8iwLFcboBQ+i9v6xh0hYo7Ugw+2FhGyV0PQY9jEBdwWhlPMsA1VtJf24qDWH
-	wgkxRA6E+BpcEADj4oRQRXDbCV7M9ixLYDl1eGABC
-X-Received: by 2002:a17:907:ea8:b0:c55:dc4a:c2c8 with SMTP id a640c23a62f3a-c564b2be5ffmr118299866b.38.1797325142207;
-        Tue, 15 Dec 2026 00:59:02 -0800 (PST)
-Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ece1sm33637166b.37.2026.12.15.00.59.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:59:01 -0800 (PST)
-From: Herman Semenoff <germanaizek0@gmail.com>
-X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
-To: netdev@vger.kernel.org,
-	manishc@marvell.com,
-	rahulv@marvell.com,
-	GR-Linux-NIC-Dev@marvell.com
-Cc: willemb@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-kernel@vger.kernel.org,
-	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH net-next 6/6] netxen_nic: batch RX free-list removal under rds_ring lock
-Date: Tue, 15 Dec 2026 11:59:13 +0300
-Message-ID: <20261215085913.21936-7-GermanAizek@yandex.ru>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215085913.21936-1-GermanAizek@yandex.ru>
-References: <20261215085913.21936-1-GermanAizek@yandex.ru>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGWxUGFb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 712E21F01564;
+	Tue, 15 Dec 2026 09:01:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797325264;
+	bh=2lNPMOm/7zgX74x4fdalk+hg4OXlRr5Qxa5cxDPGmzE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EGWxUGFbv6OpikrBK/FMMd5NUhzgB4/zjw43wI5Y0Vl7/t3TAHb4yxs1qjicN6WCq
+	 6XBxAqynU4CdlO7do8T9h+p8EkLTanLL+0F0mEourqsrZxWkd7LvXgC/lvbpSKjThP
+	 JXtBFJCzNLoRY8Eq1p+PJJ7pLJAOBGuycKkiPbe1EYaTHvc37mMlIlHYyLISGB82ij
+	 yoRomoH8qIP4HZCT72LIPC2DpvX+r01+GrG6PQwwEZbek+OgxzjT8RbyPHPaE65m3f
+	 YTLbEjn8AIgRYmcchGR3kDrx3hZYmQ2y/8LpVNtb1i8xnTHY2m81L6vgL6ULBSMSjw
+	 6et3tZubbiqtA==
+Subject: Re: [PATCH net-next v3 1/3] net: libwx: preserve queue stats across
+ reconfiguration
+From: netdev-bot+sashiko@kernel.org
+To: mengyuanlou@net-swift.com
+Cc: netdev@vger.kernel.org, jiawenwu@trustnetic.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, duanqiangwen@net-swift.com, linglingzhang@net-swift.com
+Date: Tue, 15 Dec 2026 09:01:02 +0000
+Message-ID: <179732526299.3136.11960039212298395613@kernel.org>
+In-Reply-To: <20261211081129.31638-2-mengyuanlou@net-swift.com>
+References: <20261211081129.31638-2-mengyuanlou@net-swift.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,218 +63,264 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-While holding rds_ring->lock, netxen_post_rx_buffers_locked() previously
-looped over rds_ring->free_list removing buffers one by one with
-list_del(), dirtying prev/next pointers for every descriptor replenished.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Iterate with list_for_each_entry() instead, hoist constant cpu_to_le32()
-and ring-mask calculations out of the loop, and detach all posted entries
-at once via INIT_LIST_HEAD() (or list_cut_before() on partial fill).
-Also unify netxen_post_rx_buffers() on top of
-netxen_post_rx_buffers_locked() and replace list_for_each()+list_entry()
-with list_for_each_entry() in netxen_process_rcv_ring().
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
-192.168.5.1 (8s iperf3 + 40-packet ping, back-to-back A/B vs P1-P5):
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  Test (eth2 -> 192.168.5.1)    Before (P1-P5)       After (P1-P6)
-  ------------------------------ -------------------- --------------------
-  ping -c 40 -i 0.1 min/avg      0.408/0.513 ms       0.380/0.507 ms
-  iperf3 TX 1 stream (run1/run2) 661 / 725 Mbps       671 / 749 Mbps
-  iperf3 RX 1 stream (run1/run2) 607 / 423 Mbps       632 / 604 Mbps
-  iperf3 TX 4 streams (run1)     909 Mbps             914 Mbps
-  iperf3 RX 4 streams (run2)     664 Mbps             667 Mbps
+- [Medium] The commit says it fixes 32-bit torn reads of the error
+  counters ("rx_stats and tx_stats ... summed by wx_update_stats() with…
+- [Medium] net: libwx: torn 64-bit stats from struct copy in
+  wx_ring_get_rx/tx_stats()
+- [Low] The commit message leaves out the Fixes: tag on purpose.
 
-Full series (10s): Stock TX4 904 Mbps (391 retr) -> P1-P6 934 Mbps
-(2 retr), RX4 655 (P1-P4) -> 673 Mbps, ping mdev 0.050 -> 0.037 ms.
+--
 
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
----
- .../ethernet/qlogic/netxen/netxen_nic_init.c  | 116 +++++++-----------
- 1 file changed, 44 insertions(+), 72 deletions(-)
+net: libwx: preserve queue stats across reconfiguration
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index 3779bf38c66d..d848d57df9fc 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -28,7 +28,7 @@ static unsigned int crb_addr_xform[NETXEN_MAX_CRB_XFORM];
- 
- #define NETXEN_NIC_XDMA_RESET 0x8000ff
- 
--static void
-+static int
- netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
- 			      struct nx_host_rds_ring *rds_ring);
- static void
-@@ -1646,8 +1646,6 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
- {
- 	struct netxen_adapter *adapter = sds_ring->adapter;
- 
--	struct list_head *cur;
--
- 	struct status_desc *desc;
- 	struct netxen_rx_buffer *rxbuf;
- 
-@@ -1709,11 +1707,9 @@ netxen_process_rcv_ring(struct nx_host_sds_ring *sds_ring, int max)
- 			&adapter->recv_ctx.rds_rings[ring];
- 
- 		if (!list_empty(&sds_ring->free_list[ring])) {
--			list_for_each(cur, &sds_ring->free_list[ring]) {
--				rxbuf = list_entry(cur,
--						struct netxen_rx_buffer, list);
-+			list_for_each_entry(rxbuf, &sds_ring->free_list[ring],
-+					    list)
- 				netxen_alloc_rx_skb(adapter, rds_ring, rxbuf);
--			}
- 			spin_lock(&rds_ring->lock);
- 			netxen_merge_rx_buffers(&sds_ring->free_list[ring],
- 						&rds_ring->free_list);
-@@ -1805,101 +1801,77 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
- 	return done;
- }
- 
--void
--netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
--	struct nx_host_rds_ring *rds_ring)
-+static int
-+netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-+			      struct nx_host_rds_ring *rds_ring)
- {
- 	struct rcv_desc *pdesc;
- 	struct netxen_rx_buffer *buffer;
- 	int producer, count = 0;
--	netxen_ctx_msg msg = 0;
- 	struct list_head *head;
-+	__le32 dma_size;
-+	u32 mask;
- 
- 	producer = rds_ring->producer;
--
- 	head = &rds_ring->free_list;
--	while (!list_empty(head)) {
--
--		buffer = list_entry(head->next, struct netxen_rx_buffer, list);
-+	dma_size = cpu_to_le32(rds_ring->dma_size);
-+	mask = rds_ring->num_desc - 1;
- 
-+	list_for_each_entry(buffer, head, list) {
- 		if (!buffer->skb) {
- 			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
- 				break;
- 		}
- 
- 		count++;
--		list_del(&buffer->list);
- 
- 		/* make a rcv descriptor  */
- 		pdesc = &rds_ring->desc_head[producer];
--		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
- 		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
--		pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
-+		pdesc->buffer_length = dma_size;
-+		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
- 
--		producer = get_next_index(producer, rds_ring->num_desc);
-+		producer = (producer + 1) & mask;
- 	}
- 
- 	if (count) {
-+		if (list_entry_is_head(buffer, head, list)) {
-+			INIT_LIST_HEAD(head);
-+		} else {
-+			LIST_HEAD(done);
-+
-+			list_cut_before(&done, head, &buffer->list);
-+		}
- 		rds_ring->producer = producer;
- 		NXWRIO(adapter, rds_ring->crb_rcv_producer,
--				(producer-1) & (rds_ring->num_desc-1));
--
--		if (NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
--			/*
--			 * Write a doorbell msg to tell phanmon of change in
--			 * receive ring producer
--			 * Only for firmware version < 4.0.0
--			 */
--			netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
--			netxen_set_msg_privid(msg);
--			netxen_set_msg_count(msg,
--					     ((producer - 1) &
--					      (rds_ring->num_desc - 1)));
--			netxen_set_msg_ctxid(msg, adapter->portnum);
--			netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
--			NXWRIO(adapter, DB_NORMALIZE(adapter,
--					NETXEN_RCV_PRODUCER_OFFSET), msg);
--		}
-+		       (producer - 1) & mask);
- 	}
-+
-+	return count;
- }
- 
--static void
--netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
--			      struct nx_host_rds_ring *rds_ring)
-+void
-+netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
-+		       struct nx_host_rds_ring *rds_ring)
- {
--	struct rcv_desc *pdesc;
--	struct netxen_rx_buffer *buffer;
--	int producer, count = 0;
--	struct list_head *head;
--
--	producer = rds_ring->producer;
--
--	head = &rds_ring->free_list;
--	while (!list_empty(head)) {
--
--		buffer = list_entry(head->next, struct netxen_rx_buffer, list);
--
--		if (!buffer->skb) {
--			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
--				break;
--		}
--
--		count++;
--		list_del(&buffer->list);
--
--		/* make a rcv descriptor  */
--		pdesc = &rds_ring->desc_head[producer];
--		pdesc->reference_handle = cpu_to_le16(buffer->ref_handle);
--		pdesc->buffer_length = cpu_to_le32(rds_ring->dma_size);
--		pdesc->addr_buffer = cpu_to_le64(buffer->dma);
--
--		producer = get_next_index(producer, rds_ring->num_desc);
--	}
-+	netxen_ctx_msg msg = 0;
- 
--	if (count) {
--		rds_ring->producer = producer;
--		NXWRIO(adapter, rds_ring->crb_rcv_producer,
--				(producer - 1) & (rds_ring->num_desc - 1));
-+	if (netxen_post_rx_buffers_locked(adapter, rds_ring) &&
-+	    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
-+		u32 last_prod = (rds_ring->producer - 1) &
-+				(rds_ring->num_desc - 1);
-+		/*
-+		 * Write a doorbell msg to tell phanmon of change in
-+		 * receive ring producer
-+		 * Only for firmware version < 4.0.0
-+		 */
-+		netxen_set_msg_peg_id(msg, NETXEN_RCV_PEG_DB_ID);
-+		netxen_set_msg_privid(msg);
-+		netxen_set_msg_count(msg, last_prod);
-+		netxen_set_msg_ctxid(msg, adapter->portnum);
-+		netxen_set_msg_opcode(msg, NETXEN_RCV_PRODUCER(ringid));
-+		NXWRIO(adapter,
-+		       DB_NORMALIZE(adapter, NETXEN_RCV_PRODUCER_OFFSET), msg);
- 	}
- }
- 
+When queue vectors are freed, this commit keeps the per-ring packet, byte
+and error counters in new qstats_base_* accumulators. The aggregate
+statistics therefore survive ethtool -L, resets and resume. It also
+initializes the per-ring u64_stats seqcounts, now split into napi_syncp
+and xmit_syncp, moves the ring error counters under them, and adds a tx
+stop counter.
+
+> No Fixes: tag is added on purpose: the initialization cannot be
+> separated from the per-queue readers this series adds, so the lockdep
+> and torn-read fixes are not queued for stable.
+
+[Severity: Low]
+Is this reason accurate?
+
+At the baseline, nothing in drivers/net/ethernet/wangxun/ calls
+u64_stats_init() on wx_ring::syncp. The rings come zeroed from
+kzalloc_flex() in wx_alloc_q_vector().
+
+The readers in wx_get_ethtool_stats() and wx_get_stats64() already call
+u64_stats_fetch_begin() on that syncp.
+
+It looks like the lockdep problem could be fixed on its own by calling
+u64_stats_init(&ring->syncp) in wx_alloc_q_vector(). That fix would not
+need the napi_syncp/xmit_syncp split, the qstats_base_* accumulators, the
+stop counter or the per-queue readers added later in the series.
+
+The seqcount has been uninitialized since it was added:
+
+  3c47e8ae113a ("net: libwx: Support to receive packets in NAPI")
+
+Could the initialization be split out and sent to net with a Fixes: tag
+for 3c47e8ae113a? Stable kernels that carry that commit would then get the
+fix too.
+
+> diff --git a/drivers/net/ethernet/wangxun/libwx/wx_hw.c b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
+> index 8385d2ee56c93..ee2a6ad8b801a 100644
+> --- a/drivers/net/ethernet/wangxun/libwx/wx_hw.c
+> +++ b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
+> @@ -2920,13 +2920,13 @@ void wx_update_stats(struct wx *wx)
+
+[ ... ]
+
+>  	u32 i;
+>  
+> -	if (test_bit(WX_STATE_DOWN, wx->state) ||
+> -	    test_bit(WX_STATE_RESETTING, wx->state))
+> -		return;
+> -
+>  	spin_lock(&wx->hw_stats_lock);
+> +	update_hw_stats = !test_bit(WX_STATE_DOWN, wx->state) &&
+> +			  !test_bit(WX_STATE_RESETTING, wx->state);
+
+[ ... ]
+
+> @@ -2934,48 +2934,55 @@ void wx_update_stats(struct wx *wx)
+
+[ ... ]
+
+> +	wx->non_eop_descs =
+> +		wx->qstats_base_rx_stats.non_eop_descs + non_eop_descs;
+> +	wx->alloc_rx_buff_failed =
+> +		wx->qstats_base_rx_stats.alloc_rx_buff_failed +
+> +		alloc_rx_buff_failed;
+> +	wx->hw_csum_rx_error =
+> +		wx->qstats_base_rx_stats.csum_err + hw_csum_rx_error;
+> +	wx->hw_csum_rx_good =
+> +		wx->qstats_base_rx_stats.csum_unnecessary_cnt + hw_csum_rx_good;
+> +
+> +	/* The ring counters are folded into this value when they are freed,
+> +	 * so keep it current even while RSC is turned off and no ring can
+> +	 * add to it.
+> +	 */
+> +	wx->rsc_count = wx->qstats_base_rx_stats.rsc_count + rsc_count;
+> +	wx->rsc_flush = wx->qstats_base_rx_stats.rsc_flush + rsc_flush;
+
+[ ... ]
+
+>  	rcu_read_unlock();
+> -	wx->restart_queue = restart_queue;
+> -	wx->tx_busy = tx_busy;
+> +	wx->restart_queue = wx->qstats_base_tx_stats.wake + restart_queue;
+> +	wx->tx_busy = wx->qstats_base_tx_stats.tx_busy + tx_busy;
+
+[Severity: Medium]
+The commit message says a 32-bit reader could see torn error counters, and
+that these counters are now protected. Does that protection reach the
+values that ethtool -S actually returns?
+
+These aggregates are written under hw_stats_lock here. However,
+wx_get_ethtool_stats() reads them after wx_update_stats() has dropped the
+lock, with plain loads and no seqcount:
+
+drivers/net/ethernet/wangxun/libwx/wx_ethtool.c:wx_get_ethtool_stats() {
+	wx_update_stats(wx);
+
+	for (i = 0; i < WX_GLOBAL_STATS_LEN; i++) {
+		p = (char *)wx + wx_gstrings_stats[i].stat_offset;
+		data[i] = (wx_gstrings_stats[i].sizeof_stat ==
+			   sizeof(u64)) ? *(u64 *)p : *(u32 *)p;
+	}
+	...
+	if (test_bit(WX_FLAG_RSC_CAPABLE, wx->flags)) {
+		for (k = 0; k < WX_RSC_STATS_LEN; k++) {
+			p = (char *)wx + wx_gstrings_rsc_stats[k].stat_offset;
+			data[i++] = *(u64 *)p;
+		}
+	}
+	...
+}
+
+Other wx_update_stats() callers can rewrite these fields at the same
+time: wx->tx_busy, wx->non_eop_descs, wx->restart_queue,
+wx->hw_csum_rx_good, wx->hw_csum_rx_error, wx->alloc_rx_buff_failed,
+wx->rsc_count and wx->rsc_flush. Examples are ngbe_service_task() and
+txgbe_service_task() from the workqueue, and wx_get_stats64() from
+ndo_get_stats64.
+
+On 32-bit, each of these u64 stores is done as two 32-bit stores. If one
+of these counters carries into its high word during a concurrent update,
+can ethtool -S still return a torn value?
+
+The unlocked read in wx_get_ethtool_stats() was already there before this
+patch. With the early return removed, though, the stores now also happen
+while the device is DOWN or RESETTING. The commit message names exactly
+that state as where ethtool -S shows the retained values.
+
+The new hw_stats_lock comment in wx_type.h also says "Readers hold it
+while they pair the live rings with the retained values", but this reader
+does not take the lock.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/wangxun/libwx/wx_type.h b/drivers/net/ethernet/wangxun/libwx/wx_type.h
+> --- a/drivers/net/ethernet/wangxun/libwx/wx_type.h
+> +++ b/drivers/net/ethernet/wangxun/libwx/wx_type.h
+> @@ -1114,13 +1128,65 @@ struct wx_ring {
+>  	};
+>  
+>  	struct wx_queue_stats stats;
+> -	struct u64_stats_sync syncp;
+> +	/* Guards the counters updated from NAPI: stats and rx_stats on an RX
+> +	 * ring, stats and tx_stats.restart_queue_napi on a TX ring.
+> +	 */
+> +	struct u64_stats_sync napi_syncp;
+> +	/* Guards the counters updated from the xmit path on a TX ring:
+> +	 * tx_stats.restart_queue, tx_stats.stop_queue and tx_stats.tx_busy.
+> +	 * Keep it separate from napi_syncp so that the two producers never
+> +	 * hold the same seqcount odd at the same time.
+> +	 */
+> +	struct u64_stats_sync xmit_syncp;
+>  	union {
+>  		struct wx_tx_queue_stats tx_stats;
+>  		struct wx_rx_queue_stats rx_stats;
+>  	};
+>  } ____cacheline_internodealigned_in_smp;
+>  
+> +struct wx_rx_ring_stats {
+> +	struct wx_queue_stats queue;
+> +	struct wx_rx_queue_stats rx;
+> +};
+> +
+> +struct wx_tx_ring_stats {
+> +	struct wx_queue_stats queue;
+> +	struct wx_tx_retained_stats tx;
+> +};
+> +
+> +static inline void wx_ring_get_rx_stats(struct wx_ring *ring,
+> +					struct wx_rx_ring_stats *stats)
+> +{
+> +	unsigned int start;
+> +
+> +	do {
+> +		start = u64_stats_fetch_begin(&ring->napi_syncp);
+> +		stats->queue = ring->stats;
+> +		stats->rx = ring->rx_stats;
+> +	} while (u64_stats_fetch_retry(&ring->napi_syncp, start));
+> +}
+> +
+> +static inline void wx_ring_get_tx_stats(struct wx_ring *ring,
+> +					struct wx_tx_ring_stats *stats)
+> +{
+> +	u64 restart_queue_napi;
+> +	unsigned int start;
+> +
+> +	do {
+> +		start = u64_stats_fetch_begin(&ring->napi_syncp);
+> +		stats->queue = ring->stats;
+> +		restart_queue_napi = ring->tx_stats.restart_queue_napi;
+> +	} while (u64_stats_fetch_retry(&ring->napi_syncp, start));
+> +
+> +	do {
+> +		start = u64_stats_fetch_begin(&ring->xmit_syncp);
+> +		stats->tx.stop = ring->tx_stats.stop_queue;
+> +		stats->tx.wake = ring->tx_stats.restart_queue +
+> +				 restart_queue_napi;
+> +		stats->tx.tx_busy = ring->tx_stats.tx_busy;
+> +	} while (u64_stats_fetch_retry(&ring->xmit_syncp, start));
+> +}
+> +
+>  struct wx_q_vector {
+>  	struct wx *wx;
+>  	int cpu;        /* CPU for DCA */
+
+[Severity: Medium]
+On 64-bit kernels u64_stats_fetch_begin() and u64_stats_fetch_retry()
+compile to nothing. This loop then relies on every u64 in the snapshot
+being read with a single load. Do the struct assignments here
+guarantee that?
+
+ring->stats, ring->rx_stats and ring->tx_stats are plain u64 fields in
+struct wx_queue_stats, struct wx_rx_queue_stats and struct
+wx_tx_queue_stats. Their writers are wx_clean_rx_irq(),
+wx_clean_tx_irq(), wx_maybe_stop_tx() and wx_xmit_frame_ring(). They
+update the fields with ordinary += and ++ while another CPU can be
+running this reader.
+
+The old readers loaded ring->stats.packets and ring->stats.bytes one
+field at a time. Here, stats->queue = ring->stats and stats->rx =
+ring->rx_stats copy 16 and 48 bytes as a block. The compiler is free
+to lower such a copy to memcpy(). On x86-64 that can end up as rep
+movsb, which gives no single-copy atomicity per u64.
+
+A counter that is updated in the middle of the copy could then be
+returned with a mix of old and new bytes. That torn value would reach
+wx_get_stats64(), wx_update_stats() and wx_get_ethtool_stats(), and
+any later caller of these helpers. The plain accesses are also data
+races that KCSAN will report.
+
+wx_ring_get_tx_stats() has the same issue. It copies stats->queue =
+ring->stats as a block, and it reads ring->tx_stats.stop_queue,
+restart_queue, restart_queue_napi and tx_busy without any marking.
+
+Would it make sense to convert the ring counters to u64_stats_t and
+use u64_stats_add(), u64_stats_inc() and u64_stats_read(), or
+u64_stats_copy() for the block copy? Or, at least, to read each field
+with READ_ONCE() instead of assigning whole structs?
+
 -- 
-2.55.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211081129.31638-1-mengyuanlou%40net-swift.com
