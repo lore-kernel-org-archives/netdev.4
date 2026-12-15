@@ -1,52 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334697;
-	b=smeHUKl4eT3bxjvJ4HS6qVF+nkE/T1L3CbaHnCZN049R635HJHKqf7FWEDdes0G/ZkL9
-	 467swFe5MbObtRWQUbSEYG3qm1N4BxLb4Q9sZj2pmQv0W9hy7O0rSUrdju9pQOB59wT8j
-	 b9peKyTHFTfkZnCQCE7fYp50psh5sORQ/ch8v9IuLIUbpTV5GOtqywNDDE06u51ItLSpx
-	 AstL/A64tCXP4E04mfiqA26dmK6FuVfFj1K7j+BlhwD6SyRRiqpzRahwlWru/SJk2SP2a
-	 hz+vWPKWuQ5WOaiazIGyK04wNvsRQGeXquT4IJ54FnljPPEhL6ow3fZnEGoxJ8MMdFQ==
+	t=1797334926;
+	b=W7/OXDiV2yKYChDnONeWdmNyIYkkUTilMD5p9LXTt+nKsXYS1hrzWEaY1jnCRqnOe0UJ
+	 GGebHv5bXK47LIYeFm6lSSTRPP2yalev6FnQEaTEAwZeKfNbv2cQvkDBd6ugiLNCliBsy
+	 nVLpo12ls5GzoHYeNZslqEbQEIjaNjFA6LwLWkN8LzdxhIHhZQkMMRWuLaojLuAeORLfH
+	 ohCEDiUT/FuD2PxUPrCYto0aRgjJJHwH51bI/Lf9eZIxpM66N/NkN25/p+1Zoldg20dhr
+	 vYmSkncE6A9OA9OTpSerJj+xegHl5IpbTix2dqqGiEzuazip5d+1hFkIGTuexZetdRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334697;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=egOZoz4iknj2A4WYq0OK8Ks7uzlHgU9ln6y1FT2i8po=;
-	b=zXSSqKV6Hdmpr0+9i9FkYPMOmTIGaeiaW1Z4CmIcwNfKKrVgB06f9pV2I7hldIdQ6xGe
-	 sSMSltejeIfF4k94ZhTba053cFrXRhk4frvHvubh+SJ8LfGysppobK/tqgwSBuZfrkb1V
-	 ORE5K4LrNVhD+A92iSPrvIDL3vu3Bc64BOImQkWe21DrwnkYAaielVLYsbEyFFiNC6qvZ
-	 ZWMBKu8h9kcBzLYGWVn/AFu6HxIEXM1FG5cHEkOAnjdXggB24xbDq9eLnQ4jqSPEeYICx
-	 BDL1ferjm1kV7rT1SLxASNwiS0nQiZS8aYPnVZLvCsCEa1MRz+KdwjHr+RoP7Bk5/kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334926;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=B3UUpERBCE+g2tLTQPPYvlbkjFQJh9+PNvR1+jIDRMeFp2AHF4ATcVLLzlKILGN7J5FH
+	 s48AjFkXIQnm2g7Ttbon5jmkV4vQfhzaJSJFJX98C7mLDBDwbdhi1WzBULKV6OBQT7OJW
+	 //bPMtjTY6uPyd0QaCRtoV6LqupHeRXMDUmArP1c9jPbMPtohjylGD4z/kTfJhldMd6DG
+	 QS0zGDMS6Ci1RRDt+LqrDzOnm6iBuiI6HQ3c2o7spHsLPrBGyMW7F6IMonNUHdYVCtLpC
+	 x9tGBCL3M6r4L/0w/rNkONzw7lQeiLsAOyD+/+hFqPAiiAhB8lRMxsBgiox7zIgWoJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ4UrZ5n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAF8606A31D;
-	Tue, 15 Dec 2026 11:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAF8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xdPG8-000000006A7-05HS;
-	Tue, 15 Dec 2026 11:38:04 +0000
-Date: Tue, 15 Dec 2026 11:38:01 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: Chad Monroe <chad@monroe.io>, John Crispin <john@phrozen.org>
-Subject: [PATCH] net: pse-pd: do not re-enable the PI being disabled
-Message-ID: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29567606A31D;
+	Tue, 15 Dec 2026 11:42:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ4UrZ5n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32FCD1F00936;
+	Tue, 15 Dec 2026 11:42:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797334925;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RJ4UrZ5nGSBfl5cFE9c1gS9Y+bIrLCO5kZ7ytG5T3acWLKF+vRxBbUPkh1+e+kJRI
+	 dKZeT3NmuJ6UQzuYSs9QDd+k2A2Z3DpWkXDUdYPweQ+OZtlc47pC0NLRRriVD2zMRr
+	 NnKa+4ZLeFSIsgnc5Hj9l+ZJWboC8qQhve24/dYw+lpITXW0D9tavULxYGv62HdA/V
+	 n7MaNXIkwmZTfedI+GlQr9ipk9KVZneUxI7oBk0O/DjBTU3+643mjdFTteSaI5YRtq
+	 PgurDGf/0CDNMW7GDYe/QufXGxTs63aSZAsTsCoS1+Q6Pndj7SCfjyI97dVhctfI/0
+	 QpAPkAivMGb4g==
+From: netdev-bot+sinfo@kernel.org
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Kory Maincent <kory.maincent@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Chad Monroe <chad@monroe.io>,
+ John Crispin <john@phrozen.org>
+Subject: Re: [PATCH] net: pse-pd: do not re-enable the PI being disabled
+Date: Tue, 15 Dec 2026 11:42:04 +0000
+Message-ID: <179733492474.3294.12071993666643478409@kernel.org>
+In-Reply-To: =?utf-8?q?=3Cffd0ced13f1d9de3e73d8136ec93f890fac80f79=2E1797334?=
+ =?utf-8?q?293=2Egit=2Edaniel=40makrotopia=2Eorg=3E?=
+References: =?utf-8?q?=3Cffd0ced13f1d9de3e73d8136ec93f890fac80f79=2E17973342?=
+ =?utf-8?q?93=2Egit=2Edaniel=40makrotopia=2Eorg=3E?=
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,84 +68,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-Under software power control, _pse_pi_disable() retries power delivery
-in the PI's power domain right after the driver has turned the PI off.
-Its callers only clear admin_state_enabled or isr_pd_detected once
-_pse_pi_disable() returns, so the retry still sees the PI as admin
-enabled with a PD detected but powered off, and enables it again. An
-admin disable then leaves the PI delivering power, and a disconnection
-powers the PI again with nothing attached.
+Hi!
 
-Pass the PI being disabled to pse_pw_d_retry_power_delivery() and skip
-it there. A PI disabled to free budget stays admin enabled and is still
-retried when power delivery is retried later.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-A later retry is stopped by a different check from the newly added one:
-the PI's admin_state_enabled flag, which is cleared under the same lock
-before any later retry can run. Hence the skip argument only has to
-cover the time inside _pse_pi_disable() before that flag is cleared.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: ffef61d6d273 ("net: pse-pd: Add support for budget evaluation strategies")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
- drivers/net/pse-pd/pse_core.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-index a3d4a3d7e5257..78ba12415f559 100644
---- a/drivers/net/pse-pd/pse_core.c
-+++ b/drivers/net/pse-pd/pse_core.c
-@@ -343,6 +343,7 @@ static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
-  *				   PSE power domain
-  * @pcdev: a pointer to the PSE controller device
-  * @pw_d: a pointer to the PSE power domain
-+ * @skip: a PI that is being disabled and must not be enabled, or NULL
-  *
-  * Scans all ports in the specified power domain and attempts to enable power
-  * delivery to any ports that have admin enable state set but don't yet have
-@@ -351,7 +352,8 @@ static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
-  * receive power, especially in over-budget conditions.
-  */
- static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
--					  struct pse_power_domain *pw_d)
-+					  struct pse_power_domain *pw_d,
-+					  const struct pse_pi *skip)
- {
- 	int i, ret = 0;
- 
-@@ -359,7 +361,7 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
- 		int prio_max = pcdev->nr_lines;
- 		struct netlink_ext_ack extack;
- 
--		if (pcdev->pi[i].pw_d != pw_d)
-+		if (pcdev->pi[i].pw_d != pw_d || &pcdev->pi[i] == skip)
- 			continue;
- 
- 		if (!pse_pi_is_admin_enable_pending(pcdev, i))
-@@ -470,7 +472,8 @@ static int _pse_pi_disable(struct pse_controller_dev *pcdev, int id)
- 	pse_pi_deallocate_pw_budget(&pcdev->pi[id]);
- 
- 	if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[id].pw_d))
--		pse_pw_d_retry_power_delivery(pcdev, pcdev->pi[id].pw_d);
-+		pse_pw_d_retry_power_delivery(pcdev, pcdev->pi[id].pw_d,
-+					      &pcdev->pi[id]);
- 
- 	return 0;
- }
-@@ -1935,7 +1938,8 @@ int pse_ethtool_set_prio(struct pse_control *psec,
- 		}
- 
- 		pcdev->pi[psec->id].prio = prio;
--		pse_pw_d_retry_power_delivery(pcdev, pcdev->pi[psec->id].pw_d);
-+		pse_pw_d_retry_power_delivery(pcdev, pcdev->pi[psec->id].pw_d,
-+					      NULL);
- 		break;
- 
- 	case PSE_BUDGET_EVAL_STRAT_DYNAMIC:
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-base-commit: 397464709a204da9b8dc3b01d6ea42539d951cd2
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.56.1
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
