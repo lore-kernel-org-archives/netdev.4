@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359135;
-	b=hHh1oMw3NRGt8Ueie495MXWp+2872kIWPdJUymoJ2lPCSGO46J9i2WX9aISYCuQrk8y+
-	 ZnsqDY+VYEYeFVSX2Ezs6/gBE2d82gxVQVQYi+fjrKhiNkQtkmFDOhteFrAFjnzghRt7v
-	 JIE2ls2IvqEYBLLdiXzLG+UjPW1s2PiPewEt1NqAfp4R42J8dS9eTE6p1+JuKG4QtBbn0
-	 1UTmWoczgArllB3Ldo6EoxO4OrcpJKHacX/IW0/ob7np6yOlM4v/7DDXvP1foVrgErzBK
-	 pAKvyqyGtHFXkNPKqOB7pCB8dBakHcIxRaUy6M1Y3WZlTS8v0KtUKrYfjyWojKHcPRA==
+	t=1797359456;
+	b=1fdwMEkYFB6FLSyhDy0MgMrxl8Ckr/hWSJpt0ANWlfqP6WI/ngEqdfTnaEiwT48DJ1Uj
+	 CBZ90Rx5wpcXYIJlQj+HAJmHwhcAYQ4hbdih3RD1tWkC/4P8X8KMEWUsbrRbCgULS10oU
+	 41qDckgXM8J5Q+PSsnlOgvQ08zNz90H+KEIO0fE+CqVVzUKqdNH6CSEHRPS17sLmiJPJ+
+	 GN8fpSDB2jjJ/F6JhO/pH5bGFF/wuZNajMC8jxiOl3Ukk9m7Rf91LE0644H6eY21RCuxJ
+	 NZBJfVqdaMwOvFHYHEfDQrkOQ7hNzIUGA7oqzj7jC9m2uLdAMDNVcBE6+ZRt+3Era9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359135;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ecx9MXq/iX2GXiPpAGzzCaUSZArCMsuW78rfzy7qA5k=;
-	b=08KK1n0I2RzAuFk2hNnb8D+ig4+Qhye6BMDzBucPl8DTweD4UFjTrniD6ajIZDnlX5h2
-	 MDYRwKjO1j6Aru4Eb6U5LS7bjQ19nUaiIhWiD0kbBuq7X7saBmnzUhrJH+R1dsmfWGA3B
-	 mT4EgxH+cUrtcKyOMiXopDNt9XBlqVriXX+aq/JlIG08CR6njjq2D9LQzlDbCvIz6R3yZ
-	 nWzmwgXLLKUPNfAC0bROj0KTbvL2tQ4hPE6390bSCg6gqwK1634PnK3/jByMMmXe7iIfc
-	 4g3xyXBFRLKKl6xwb3fnVfEvhzWtBr9H9tO2CEA8oWILGA0LCrCh01XqukUzSm60Jxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359456;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=jrlKJa1UlXHHsuQDHF9G/rmp2xtOw7tSZfkiixZx/uA=;
+	b=vF2VnWnUfuRaXhg3NehvkZvR2YyYsr/JkCmjnFkOKf+JnWf8gGYBdIaY2GmL71XyOYhV
+	 yeGC+bRXs91PAz173HgCJMuW/JdytImnaZkAAWpJy3KHn4FHSyl277aL6j+S81iHIPCtt
+	 cy6xdNCF4UkJd6O4F6cHf/ke1Txwz6rXyPglaLGKPz2iUAxoE5X3M/kdofewKiI0u1eoO
+	 SlBfRAmUg/rppkHoahJrDUwB86ETArW8aVjqmGte4Ee1Du6iYqGAcxoWFd8vvozk6cfka
+	 34qf0IsPUuMK3VvVrjYlJUCP1vvkT/52rKTWmIAGpKRXGvec9+f1HBTDCVQ6Iu4IJqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nQTBJKSX;
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJ7FA8HN;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A18606A31D;
-	Tue, 15 Dec 2026 18:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A18606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306B2606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 306B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nQTBJKSX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ec
-	x9MXq/iX2GXiPpAGzzCaUSZArCMsuW78rfzy7qA5k=; b=nQTBJKSXJHvSUcEKXR
-	f5tTPzpTklm8fQ5eVBJCjrNpDT841RhRyjsmxAz5ui2lMi5SknA4UiUC+ZSHQTWr
-	2MGvwKHP52z8yj4lMj08a90MDMBbwVvrlUDI5kRfTo1WnA0cZP7/QaUA2VAPZ1TO
-	F6La+Ifv2YpDe1RdqyFE1hkVI=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3F07jhSFrxRojEg--.31608S2;
-	Wed, 16 Dec 2026 02:24:37 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: Jay Vosburgh <jv@jvosburgh.net>,
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJ7FA8HN
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5DCA01A1AC4;
+	Tue, 15 Dec 2026 18:30:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 318E060498;
+	Tue, 15 Dec 2026 18:30:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 88E1D103C158F;
+	Tue, 15 Dec 2026 19:30:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797359448; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=jrlKJa1UlXHHsuQDHF9G/rmp2xtOw7tSZfkiixZx/uA=;
+	b=JJ7FA8HNamZS/LeT9z0jK7LvxnEH9DLCelOkyqgT8Sj9zcUmxNSskvhSbdW17BewQPw+VE
+	8eBYhFP1Zqtk/xdVVoKEI//YnaVJg1UM0xyDTVWAr6p5FSb9mnA/kJIrWysPFWaYP3iXAO
+	8/qdzmR+HjlnozFqQC3slJHzSwVxjMVj42sKRrMI7NEVN+xrcfYj3/XaFDYCV4eDaCNFIB
+	wI567Bq9b1ZoYJx/HucpBSpZpeLtg1jbX58712F8MRNq7iaucjIwbTcPdpwJoXJ3wSoOAq
+	MWPtlo3DVjEtWvVfmD8X4hu7dJlu8lX3yxdN+Db3KHshHlhM7bpqghQZ6YZCvw==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Jianbo Liu <jianbol@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	matttbe@kernel.org,
+	intel-wired-lan@lists.osuosl.org,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: Re: [PATCH net] bonding: wait for an RCU grace period before freeing slave SA state
-Date: Wed, 16 Dec 2026 02:24:29 +0800
-Message-Id: <20261215182429.2291667-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212101552.1371904-1-pointerliu@126.com>
-References: <20261212101552.1371904-1-pointerliu@126.com>
+	thomas.petazzoni@bootlin.com
+Subject: [PATCH iwl-next v3 0/3] igb: more Pause support and reporting fixes
+Date: Tue, 15 Dec 2026 19:30:36 +0100
+Message-ID: <20261215183039.529753-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,22 +77,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3F07jhSFrxRojEg--.31608S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRsYFZUUUUU
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlwW9RWshheVGeAAA3+
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sat, 12 Dec 2026 18:15:52 +0800, Zizhen Liu wrote:
-> Move deleted SAs onto a temporary list in the first pass, call
-> synchronize_rcu() once if any deleted SA requires xdo_dev_state_free(), and
-> then restore the entries to bond->ipsec_list and free their driver state.
+Hi all,
 
-Please drop this patch. It misses the symmetric
-XFRM_STATE_DEAD delete path in bond_ipsec_add_sa_all() and calls
-synchronize_rcu() under RTNL.
+This is V3 for more flow control updated on IGB, found while using the
+device in the stmmac CI environment.
 
-Sorry for the noise,
-Zizhen Liu
+Patch 1 is new, it makes so that the default values reported are in line
+with the HW setup, based on my understanding of the driver.
 
-pw-bot: rejected
+The other 2 patches are unchanged.
+
+Thanks,
+
+Maxime
+
+V3:
+- New patch 1, to set up flow control even when the PHY reset is
+blocked. Without it, patch 3 would report rx off / tx off on these
+ports. Not tested on a port with the PHY reset blocked.
+
+V2: https://lore.kernel.org/netdev/20261211081844.185011-1-maxime.chevallier@bootlin.com/
+- rebase on net-next
+- Reword commit log for patch 2, no other change
+
+V1: https://lore.kernel.org/netdev/20261208151945.33686-1-maxime.chevallier@bootlin.com/
+
+
+
+Maxime Chevallier (3):
+  igb: set up flow control even when the PHY reset is blocked
+  igb: report asymmetric pause as supported
+  igb: report the requested pause settings when pause autoneg is on
+
+ drivers/net/ethernet/intel/igb/e1000_mac.c   | 21 ++++++++++----------
+ drivers/net/ethernet/intel/igb/igb_ethtool.c | 18 ++++++++++++-----
+ 2 files changed, 24 insertions(+), 15 deletions(-)
+
+-- 
+2.56.1
 
