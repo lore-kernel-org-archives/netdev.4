@@ -1,98 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797326579;
-	b=KtxxglBwwTX0s8vlWHYd/TNzKEwhcjQGKr4sJ/VkDwkJH37nnLHNPUVgdTBzBP0ck8Sa
-	 67cR3TvCXvrYmV0KfQRyHpraZxGobJJmpEEeiPPsi+VmRtMleKqb1MrztTJnq6zbsd57F
-	 5eMsu3x1WetWqUM8WDW6AEkeVNFvRpTIFfefaSydCGTSFe2OkuIB4OHjwrBx2sBpZR22L
-	 W/yy30PosC51dYybTfv4Fp9jkoTusJ1FMXTOlm3XOyJwkcgTUSDLtbWOoQJ+f8QQBG2+U
-	 reKDYa5YQXyBHPkNWdbWAZIykaQdqnuBeBtCEmeBhZJ0aFOTpnYSkrEU8ZSLElj33eg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=/UPrpfBlgWcQ+f4lGVmW0Je9Yq8iaKddLKR9XZhJTtQ=;
-	b=dX6aYGDPUN7ht3I5bk1+SlWGqYgiSWfPcQjpuY9SQ+HEM02YhiX2FBELeqg3nEvzaA5R
-	 fYNLnZX5kKtmgWrtb8p2DOsTK4xwsc5V+LY8RhckycM3Sk/Jhzq2yilPrmSUyeLFRrtDl
-	 CG/x21z7ArHzkcOUitPC9nHHrkrd3jJpK8Ra3Cx2wZsckUglvh7+KwIHisf2dNkcf7ElK
-	 m2MMrXIqOy5Tc3s4MadyD76mwQvUj+dPIeIys09zx4sZWHn2TdiX8IWoqlzWQ/K2W+lpR
-	 tK3YrKGMG+jLQrlCG9PCVWipeQTjJuJCFvqXshNqMPsaGtJ7EF3o+yiuftwEIcRmScQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6r62ejX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797326772;
+	b=TQyaFH/f5ZrK7Kb5AYXJkrjS5zGwsJHy8uPbwrvVnqwVmtawOtx2IdXoWt+ikZdjK4sn
+	 YCNhiGy47wPG3ZdUFBNKdCLzEJKgcKovu0cpzDBVLYXrLTPRinmweSXqo6jk/odZHswyt
+	 HCsQYhTjxJrazbLQTw+TlPOw9+hnPKPdj323BOnrPV0ZtQDHXtW6v0zOoPSY0PkbHSL0E
+	 tvRqN0kkpa7vqRwk+PojeRBXcvgwnYN6fpWyONWHNAOUpb5lZEpHvPLFeMl2PdByJ+5ss
+	 fF6xSrfoyt2iIwW250RT2OjFZoIjlhqbeZu9Psqrfrj592umq1ToiJ0do1alk+zJGqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326772;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=U4XCp/ek7EEUIv25b3hVVKoPoswX5jMPkceh5yxmhfk=;
+	b=DCRWeAk0r0UOlzaOYzWMr+Xahfd9THbg90d4DVsKMXXz6UeLbyG999xT4fLZvVxGQvwb
+	 5er2dsRTmcwYPzmSk6YNrE15gGRyzeUoE439m0Ldh3COe3vQzRMpES0SJUKpa9Sx7zUwM
+	 d+s/pIkMBls07Push7GdGFB6PFtSAnwdouEZzJ8nuFavQIOwyj/ZM8cJtDqRw6p8gJV5i
+	 0zdgDniEdBybZZNRCRogzVXvlQ067GEGDbtgNW8oX9MRIVHBo32qyJhHE4SsFhaKHfImt
+	 INGI4hwt4iEjX75qsvsEFLlhoiJSgNwDpSee1wqZl1IChUcsisgAacmWLYW0+u7iXAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F968YjCi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90410606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90410606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E95C606A32D;
+	Tue, 15 Dec 2026 09:26:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6r62ejX
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f47a869962so2727805ad.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:22:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797326579; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dxJylSmOJceFUiOxXOQaf9odoA7NLo1j/Ax2YUfgum1s3w4PjUf3BvySujilGrgMZ2
-         rto6r+3QoU7FxvfbuEekq6dKZTUmdYEvVYk7HWlWKg2JZvZfQpAuCsZt2jxYOmtIM2jz
-         +K5wJLl882BQPHBn68BJaOWyoFn98xsSzisZiwNHwV045LRA73zHP/bKSYsNSDw1V8gH
-         4+Q/8c9j3JoAn/kPQAddzAGfpZvjhBaSliXhFYlhm5zYuZLTi6FBocpRdoz/fCQFeVpZ
-         Z919CN5QKI3Svllr1UU92zNWc5J0iHt+EP94+I9qBoiF4qI1cLTpfXGof1mjJtq9Xxh4
-         V0cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:reply-to:mime-version
-         :dkim-signature;
-        bh=/UPrpfBlgWcQ+f4lGVmW0Je9Yq8iaKddLKR9XZhJTtQ=;
-        fh=TxOKCQ7iZinJ+ntCSfVLOf0+p3hOojEjC0iW5JM/0hI=;
-        b=X/qQuv2LDeR9VM7KpvjrVocfkbecXMyjlVWSRoPeuyt/ZGiwgxeXOq2owMKLgfU8Q/
-         2bsMG/8ggMNTxkxKsSdfG1MKOTVnAklw7Dcb8Dr3uOcLPWvvuuIb5EbZ9myQAcFFcKMD
-         rzxj+c/H9kQtQd0Dkpwh9Z0YdkPOKzWDhXF/r4mUSEDWq9+VCBhsuAaaaFO2hN5M6cKz
-         2WLkszOIoZ/EW5eXkPsiDuuHpKHJ+8tYTvYIL9CUvN9YWRdrtvVkU1fGuKI7o3kPCY0O
-         qE41j8wUr/78AxseWtTm5MMClMhqU4n/vfVJwcKcBe4YJWS+iXgby+Exbb3HAOuznqAI
-         5JoQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797326579; x=1797931379; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:reply-to
-         :mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/UPrpfBlgWcQ+f4lGVmW0Je9Yq8iaKddLKR9XZhJTtQ=;
-        b=R6r62ejXPtCCMmzJxf/1CHWjOv3nYKitss51ldSGKjbn9kNH49cX0e083LryKglXYx
-         k0BXDw7nje/mUc5sEBuvGtTvD8t66PBqUmXKrBjB1ogRdSHqeC+TpybWv6B+ZOYzm5uc
-         4JUs5510S5IIJSjsMFN1t7V3q1ScytgR2I6h1NnRhLQyIhFb1Rxugg4nCRlFWMK9ArKY
-         KgiFVpsKiTnjUEfOvZ7ZRTO9EzhxiwQuF4LPcEcQm9dghTN/nvQ9idQDfCy/12NixP3N
-         vs29AZ44NUli3lUCgyQG5ns0Ynp1k+OZEZQuEtiXhO/TNXcGhmBVIA5gYTJmE9+OAdJd
-         hQvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797326579; x=1797931379;
-        h=content-type:cc:to:subject:message-id:date:from:reply-to
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/UPrpfBlgWcQ+f4lGVmW0Je9Yq8iaKddLKR9XZhJTtQ=;
-        b=peDNX4eehC/Ro4dvwQvgoW52x4nhbm9rh5vOc2iwPdrRozFL6G2BE4W0zacUtvsUlQ
-         CCgggl+d04ElnUNk+L5Jkys6r9Z3cuPjoXrwHA94Sq79730aRbaBmfRvlMUuoFyBZ+/p
-         3bPhfSCFbT1n6vWzKz+Toe+3AMvRLYxsK5hk8Pnz0z0OrZVveBdiRX5BophXjilvEXXy
-         8gfrNMd4myQbpT/8xk7/nmsBZ5QGxMhBiCKdKc03XRDGuGncd7ttbWGWMCIOlYSXo2Tb
-         zLcTn3FC1udewvcuHoMxK1MMGUjTc+fv0C5lzNPU4DwDHEpeUXHjZmsEn+K8QfYIpK34
-         mPdg==
-X-Gm-Message-State: AB4q+uFQnosydch/CqlGCcSHvHmTYL+x2xzkvwNjDlpAmmjyz6TxkX6b
-	3jWbKWDBzaR9jD2z3vty+LOq7Bq/vJsrqKcPWwFmoEoodEaIA8U+nmzvFV3GYwRWbuqSBSd1HXy
-	N2pvcGibc91Xp5SqWkE6dVQsEeQCnzpA=
-X-Gm-Gg: AZFdTZcv3wx0F2gj+yW4EYGQl8Hel6yswalu78TiiVj+fE8f8pNKGEqHKpqt+FuyKb7
-	ySUmDyUCFzZLVtFQuRZK06fkiZVnAK+ssE54usf8NJ4oneCn+A2RLmIA4Smnz8orDUklwQI+Kmi
-	QGBAWJU43H1paOKVLtd/Qu4vJeCGumqnqqHVkajRkSUPwX9ts1v4k5kl0am8o/GQ9Dj0EDraM/U
-	AAdOlGrLhhqXS00y0DMNicD9hwzpYYDLXcJ59Bxgbq7XgT8tRAYUBzrDJcYWg84WJ9ebjXKJhGb
-	r/cUfiYo6QOy9wOsT33VVq0nYaRzcuv6bwOb7+xd5M3ISy/DwF+eIu8scm9/LdgKh39hHH40O21
-	IKpugKdt9ZewP3bEicKn82VDS67NPU9KBcSca+sivdQCwc0tA4vVqHMAXwiBDiNi/FVS6DryxhH
-	SPKJDhS8QIiTAdnu+0/7dodYWaTrATOTiA/o2RXyI=
-X-Received: by 2002:a17:902:ecc5:b0:2eb:1bba:abbd with SMTP id
- d9443c01a7336-2f4a94f7ecdmr77636915ad.60.1797326578606; Tue, 15 Dec 2026
- 01:22:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F968YjCi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E17891F01566;
+	Tue, 15 Dec 2026 09:26:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797326772;
+	bh=U4XCp/ek7EEUIv25b3hVVKoPoswX5jMPkceh5yxmhfk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=F968YjCiuNTyKRR7zWXFwiqNLuWZ/lAoMVlrp2dpER/nQpDPoiCQGreuYrfPfRyME
+	 pzCvJ/cHM1zNqJ1n8gO9bCjIBLz/s8dB7KR9NQ0GFz55Ibe2GvxYrd8UjJLvQc2o3d
+	 0LnOdi4076W2xo9Wy9HW94VFjm3H7lk5Y4WcCGEnYfWzHL1RxXAbfU4VxDMZul19Si
+	 oct9ojWcBL+AKEKukBD+jRh5NnSQGiU2SohDFel65hySXVh/+f09TOKAaPugxg7Xno
+	 L5qxX5snYK/YKrG1BvSIGYHvsocAYiGT3QgO/05GHiLEL9ug6G3ljex9jK8XCPmcCv
+	 Xj05KuILAFAgg==
+Subject:
+ Re: [PATCH net-next v21 1/4] hinic3: Add ethtool statistic ops part(1/2)
+From: netdev-bot+sashiko@kernel.org
+To: gongfan1@huawei.com
+Cc: wudi234@huawei.com, tengpeisen@huawei.com, netdev@vger.kernel.org,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, andrew+netdev@lunn.ch, ioana.ciornei@nxp.com,
+ maxime.chevallier@bootlin.com, mohsin.bashr@gmail.com,
+ dimitri.daskalakis1@gmail.com, hramamurthy@google.com,
+ larysa.zaremba@intel.com, vadim.fedorenko@linux.dev,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ zhoushuai28@huawei.com, wulike1@huawei.com
+Date: Tue, 15 Dec 2026 09:26:10 +0000
+Message-ID: <179732677043.3136.5573047559457386304@kernel.org>
+In-Reply-To: <a0eb231fad1207f9be5481af7af9f1c335ff5b31.1796977631.git.gongfan1@huawei.com>
+References: <a0eb231fad1207f9be5481af7af9f1c335ff5b31.1796977631.git.gongfan1@huawei.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,71 +68,245 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Reply-To: polreichmartin@gmail.com
-From: Martin Polreich <polreichmartin@gmail.com>
-Date: Tue, 15 Dec 2026 10:22:46 +0100
-X-Gm-Features: Aa3M54rTDom53bavMsbnSyhI-o_s7UKt62x9s87__YOa-peWSfOPiHDu_CCBSy0
-Message-ID: <CADi+_VonNac9mFPH8i-1=7G05tfu_eS=GtOmMJM2FnZkWxHd-A@mail.gmail.com>
-Subject: r8169: RTL8125D link flaps every few seconds at 100Mbps/Full, stable
- at 1Gbps
-To: hkallweit1@gmail.com, nic_swsd@realtek.com
-Cc: netdev@vger.kernel.org, 1111011@bugs.debian.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-we see the link of RTL8125D going down every few seconds when it runs at
-100Mbps/Full with r8169. At 1Gbps the same machine is stable. This looks
-like Debian bug #1111011 (Cc'd), which I could not find reported upstream.
+Critical: 0 · High: 0 · Medium: 1 · Low: 4
 
-Hardware:  ASUS NUC 14 Essential (NUC14MNK-B1, Intel N97)
-NIC:           10ec:8125 rev 0c, RTL8125D, XID 688
-Firmware:  rtl8125d-1_0.0.7 10/15/24
-Kernels:     Ubuntu 26.04, 7.0.0-44-generic and 7.0.0-48-generic
-           (current mainline not tested)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Symptom, for hours on end, day and night:
+- [Medium] hinic3: double-counted IPSU other errors in rx_packets and
+  rx_errors
+- [Low] [Baseline decision: discard.
+- [Low] [Baseline decision: discard.] The concern says this feature patch
+  quietly fixes two things without Fixes: tags.
+- [Low] The commit message says 'On 64-bit u64_stats_sync is a no-op and
+  u64_stats_t is atomic, so the disjoint submit/completion counters do…
+- [Low] txq->txq_stats.syncp has two writers that do not exclude each
+  other, which breaks the u64_stats_sync rule that writers to one syncp…
 
-19:52:33 r8169 0000:01:00.0 enp1s0: Link is Down
-19:52:35 r8169 0000:01:00.0 enp1s0: Link is Up - 100Mbps/Full - flow
-control rx/tx
-19:52:37 r8169 0000:01:00.0 enp1s0: Link is Down
-19:52:38 r8169 0000:01:00.0 enp1s0: Link is Up - 100Mbps/Full - flow
-control rx/tx
-19:52:41 r8169 0000:01:00.0 enp1s0: Link is Down
-19:52:43 r8169 0000:01:00.0 enp1s0: Link is Up - 100Mbps/Full - flow
-control rx/tx
+--
 
-Tests on one affected unit:
+hinic3: Add ethtool statistic ops part(1/2)
 
-  link partner
-                                      speed     link drops
-  10/100 router (TP-Link TL-MR6400),   two ports, two cables
-       100         6-14 per minute
-  gigabit switch (TP-Link LS105GP)
-                      1000       0 in 1 hour
-  same switch, "ethtool -s enp1s0 advertise 0x008" on the NUC
-     100         6 per minute
+This commit adds per-queue TX/RX software counters and firmware-backed
+vport and physical port statistics to hinic3, readable with ethtool -S.
+It converts the per-queue counters to u64_stats_t and makes
+hinic3_tx_poll() and hinic3_rx_poll() populate the packet and byte
+counters. It also removes checksum failures from rtnl rx_errors.
 
-A laptop with a Realtek GbE NIC (Windows) on the same router had no drops
-in 3 minutes. So it seems to depend on the speed, not on the link partner.
+> HINIC3 currently depends on 64BIT.  On 64-bit u64_stats_sync is a no-op
+> and u64_stats_t is atomic, so the disjoint submit/completion counters do
+> not race.  A separate syncp would only be needed if 32-bit support is
+> added; it is intentionally left as a follow-up.
 
-Four units are affected, at about 230 to 900 drops per hour. Another unit
-of the same model, with the same BIOS, kernel and NIC firmware, is stable
-at 100Mbps with the same router model. We do not know what differs.
+[Severity: Low]
 
-Other observations:
-- On one unit the error counters (ethtool -S) did not change during a
-  minute in which the link dropped several times.
-- ASPM is disabled for the device, runtime PM is "on".
-- On the router, EEE is "enabled - inactive" and the link partner does
-  not advertise it. We have not tested with EEE disabled.
-- In the Debian report the vendor driver r8125 is said to be stable. We
-  could not verify that.
+Is "u64_stats_t is atomic" accurate? On 64-bit, u64_stats_t wraps
+local64_t:
 
-Is this a known problem? I can provide more logs and run further tests on
-an affected machine. Secure Boot is enabled, so signed kernels are easier
-for us to test.
+include/linux/u64_stats_sync.h:
+typedef struct {
+	local64_t	v;
+} u64_stats_t;
 
-Thanks,
-Martin Polreich
+static inline void u64_stats_inc(u64_stats_t *p)
+{
+	local64_inc(&p->v);
+}
+
+On x86_64, which HINIC3 also builds for, local_inc() has no LOCK prefix:
+
+arch/x86/include/asm/local.h:local_inc() {
+	asm volatile(_ASM_INC "%0"
+		     : "+m" (l->a.counter));
+}
+
+So it is only atomic with respect to the local CPU.
+
+The counters look safe today because each one has a single serialized
+writer. Xmit-side fields are written under the TX queue lock and
+completion-side fields are written in NAPI. The type being atomic is not
+what makes this safe.
+
+Could the commit message say that instead? Otherwise a later change could
+add a second writer to an existing counter, for example a TX drop counted
+from the completion path, on the assumption that u64_stats_t protects it.
+
+> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
+> index 943310274a695..bc7b733e308ba 100644
+> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
+> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
+
+[ ... ]
+
+> @@ -814,11 +814,10 @@ static void hinic3_get_stats64(struct net_device *netdev,
+>  		rxq_stats = &rxq->rxq_stats;
+>  		do {
+>  			start = u64_stats_fetch_begin(&rxq_stats->syncp);
+> -			bytes = rxq_stats->bytes;
+> -			packets = rxq_stats->packets;
+> -			errors = rxq_stats->csum_errors +
+> -				 rxq_stats->other_errors;
+> -			dropped = rxq_stats->dropped;
+> +			bytes = u64_stats_read(&rxq_stats->bytes);
+> +			packets = u64_stats_read(&rxq_stats->packets);
+> +			errors = u64_stats_read(&rxq_stats->other_errors);
+> +			dropped = u64_stats_read(&rxq_stats->dropped);
+>  		} while (u64_stats_fetch_retry(&rxq_stats->syncp, start));
+
+[Severity: Medium]
+Does this count the same frame as both a good packet and an error?
+
+When csum_err is HINIC3_RX_CSUM_IPSU_OTHER_ERR, hinic3_rx_csum()
+increments rxq_stats.other_errors, but the frame is not dropped. With
+NETIF_F_RXCSUM set it only gets CHECKSUM_NONE, and without it nothing
+else happens.
+
+recv_one_pkt() still hands the skb to napi_gro_receive() or
+netif_receive_skb() and returns 0. hinic3_rx_poll() then adds it to
+rx_packets and rx_bytes.
+
+hinic3_get_stats64() reports rxq_stats->packets in stats->rx_packets
+and rxq_stats->other_errors in stats->rx_errors, so every such frame
+ends up in both. include/uapi/linux/if_link.h describes rx_packets as
+good packets and rx_errors as bad packets received. The two are not
+supposed to overlap like this.
+
+Before this patch nothing wrote other_errors, so rx_errors stayed at
+zero. After it, rx_errors grows for frames the stack accepted.
+
+The commit message takes checksum failures out of rx_errors because
+they belong in rx-csum-bad rather than rtnl errors. Doesn't the same
+reasoning apply to other_errors?
+
+What does IPSU_OTHER_ERR actually indicate? If the frame is really bad,
+should recv_one_pkt() drop it so it shows up only in rx_errors? If it
+is only a parser or offload hint, should it be kept out of rx_errors
+like csum_errors and left to the ethtool -S rxq%d_other_errors counter?
+
+[Severity: Low]
+
+The commit message says checksum failures "are reported through the
+standard rx-csum-bad qstats instead". hinic3 doesn't seem to have any
+netdev_stat_ops at this commit, so where does csum_errors get reported?
+
+hinic3_rx_csum() now increments rxq_stats.csum_errors. This hunk removes
+it from rx_errors, and it isn't in hinic3_rx_queue_stats[] for ethtool -S,
+so nothing reads it.
+
+The same is true of these counters:
+
+- alloc_fail, written in hinic3_rx_fill_buffers() and recv_one_pkt()
+- busy, wake, gso_packets, gso_bytes, gso_wire_packets and
+  gso_wire_bytes, written in hinic3_send_one_skb() and hinic3_tx_poll()
+
+The later patch "hinic3: Add per-queue netdev-genl stats" adds
+hinic3_stat_ops and exports all of them (csum_bad, alloc_fail, stop, wake
+and hw_gso_*). None of these counters had a writer before this patch, so
+nothing that used to be visible is lost.
+
+Could the commit message be adjusted, or the patches reordered, so the
+rx-csum-bad statement is true at this point in the series?
+
+> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c b/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c
+> index ad6b65fce9c9e..4d1fac0de9e56 100644
+> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c
+> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c
+
+[ ... ]
+
+> @@ -604,5 +646,30 @@ int hinic3_rx_poll(struct hinic3_rxq *rxq, int budget)
+>  	if (unlikely(oom))
+>  		hinic3_rx_oom_schedule(rxq->netdev, rxq->q_id);
+>  
+> +	if (rx_packets) {
+> +		u64_stats_update_begin(&rxq->rxq_stats.syncp);
+> +		u64_stats_add(&rxq->rxq_stats.packets, rx_packets);
+> +		u64_stats_add(&rxq->rxq_stats.bytes, rx_bytes);
+> +		u64_stats_update_end(&rxq->rxq_stats.syncp);
+> +	}
+>  	return poll_again ? budget : nr_pkts;
+>  }
+
+[Severity: Low]
+
+This isn't a bug, but hinic3_rx_poll() here and hinic3_tx_poll() below
+are the first code to write the packets and bytes counters.
+
+Before this patch, only hinic3_{tx,rx}q_clean_stats() touched those
+fields. That means hinic3_get_stats64() always reported zero TX/RX packets
+and bytes, and hinic3_net_dim() always sampled zeros.
+
+The commit message covers the DIM change. Should it also mention the
+always-zero rtnl counters, or should that part be split out?
+
+Commit 0f00324913b4 ("hinic3: Read the queue counters once per u64_stats
+retry loop") already treated filling in these counters as new work with no
+Fixes: tag, so keeping it here may be intentional.
+
+> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c b/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c
+> index f92568f0f00b7..91178d96d4e62 100644
+> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c
+> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c
+
+[ ... ]
+
+> @@ -789,9 +880,49 @@ bool hinic3_tx_poll(struct hinic3_txq *txq, int budget)
+>  
+>  	hinic3_wq_put_wqebbs(&txq->sq->wq, wqebb_cnt);
+>  
+
+[ ... ]
+
+> +	if (pkts || wake) {
+> +		u64_stats_update_begin(&txq->txq_stats.syncp);
+> +		u64_stats_add(&txq->txq_stats.bytes, wire_bytes);
+> +		u64_stats_add(&txq->txq_stats.packets, wire_packets);
+
+[Severity: Low]
+
+Can two writers be inside u64_stats_update_begin() on
+txq->txq_stats.syncp at the same time?
+
+The xmit-side writers hold only the TX queue lock, since hinic3 doesn't
+set lltx:
+
+hinic3_xmit_frame()      dropped
+hinic3_send_one_skb()    busy, skb_pad_err, offload_err, dropped
+hinic3_tx_map_skb()      map_frag_err
+hinic3_tx_csum()         unknown_tunnel_pkt
+
+hinic3_tx_poll() updates bytes, packets, gso_* and wake on the same syncp.
+It runs from hinic3_poll() in NAPI without the TX queue lock, so it can
+run on another CPU at the same time.
+
+u64_stats_sync requires writers to one syncp to be mutually exclusive.
+HINIC3 depends on 64BIT, where begin/end are empty and the two sides
+write disjoint fields, so nothing breaks today. Still, the xmit-side
+begin/end calls don't protect anything.
+
+On 32-bit the seqcount could be corrupted. Readers such as
+hinic3_get_stats64() could then spin or return torn values. This layout,
+with one syncp in struct hinic3_txq_stats, is unchanged at the end of the
+series.
+
+Would it be better to add separate submit and completion syncps now
+rather than leave them for a follow-up?
+
+On the RX side, hinic3_rx_fill_buffers() uses the irqsave variant:
+
+	flags = u64_stats_update_begin_irqsave(syncp);
+	u64_stats_inc(&rxq->rxq_stats.alloc_fail);
+
+Every other rxq_stats.syncp writer uses plain u64_stats_update_begin().
+The callers, hinic3_configure_rxqs() and hinic3_rx_poll(), don't run in
+IRQ context. Is the irqsave variant needed there?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796977631.git.gongfan1%40huawei.com
