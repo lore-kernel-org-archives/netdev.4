@@ -1,67 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362608;
-	b=Xc46R822NlZ4ywhbDmoTBXULOl7kkDqqWChF6aEnb81oEhnc9/KP+L0Ip5im38ffhuFi
-	 PPne9wy/OZ7T5rdcQ+jYwzCszo2mEuf+OXefIVJQAMfByihMn2wmLchS2/dIX04NWe4Xp
-	 vZv6y9jsZ9ghBKRy1MnwUuhF/xRdRTxObaoo+HIknlYFFzDreyGvRk0KZDeqv68Y3b399
-	 DoiFD2kOVmzzo0CocwfjTCu6JoAVV4J8SLnGa4CeFdsFqEcesdWKwqSXOCW5f0nybyewS
-	 9GkkDvAEqIORRe8X6/iNC9w94W5bWOK+LXbYqo3CugWj3SqQ2gu0eGehFrEYSGQ2J6A==
+	t=1797362624;
+	b=SJNQket+E1ekhsWNkGoQgfTNk/qsfv4mydaQR+64S968PAH5vI1RIDHBL+b2CMRMB0va
+	 1gU8WGwCcnoiiHBFBS4sCs0UqJvkHi+IWJS8bLi2bL/uiamEQuro9iNJqz0h3Ots0oEsh
+	 E2BnStaNTFUP2kX21VYYREjvKM+EXKh+0ApfdcY2K7k8KKm3KXepaJ7To163+28ItTh/H
+	 kOm93Ii96YqzZvouX0Mmdu0myVphQ+4Ym7sV4bpgRRPAfcH74fUwvAMoZ+lBOXvBAST/B
+	 RKtsaGSObrfYYSyDdGwkQww2rdu6bosoeeOTR7eGILy9gtCp+WeoGKn48JUs+jNpVng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362608;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BdKRX8X9DdXlUdrcXq8hVF3Bab/InDSh0LBHanMgHbM=;
-	b=Oc994IMydV3k+3QWzDuK9gPW6+jM3EHIPwHLPFyqXpD4I9j1bmk3NqRLtJqVel2N+rEr
-	 OdIgM8gGgk6EeaFHmCqVlftpQ48cGJuwUAZjcTKcKZsf++dhQ1b8E3yMh1KYTQa/4mJs1
-	 4LIxD16K19UMnmKko37sjda3de4cvHLyiWO+epXECOSK9hWhwlV84zRJwmU97Xt0nP6Pi
-	 9IekgXiapUfi2B5RhlTi+ItCLpMMM54ZXytWJrDSXSobbyp3ee+mpD/I33Jcg1m7i2sM1
-	 uEuX7cXywpMxBolyIouECvZnsMYyXdmWSKv5PYxlhZECVYrj0IYdPgUp3QQzCYG7jhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362624;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=vJabf+fiPzAdjb5gRVQFllsZi7T4O5Mouk7sCmElpJw=;
+	b=dfaWTBwKLnT9nGaVZCWy5jxzGY87RHAAaMMU6mTE1n5xGco6CV+cM64gO4UcbJkfJveL
+	 vv/mNXl+N9XYomQQsKFZN3TbcqQ4suHNEXGeXuQXmEzpj4e0cmKWJrYDW/XLHf160TwgZ
+	 Ej8i0DuOz1p0RlkLlWGPNRxXSG2ukrRPBqmfS2/FReremLDnfNJxUVfkyIcaYYaOEbsb8
+	 sV6RpSYqYFk1JxJYFNkdwviJhq/m1kSfaW27BK1xv0RR7n3caZX596px3tcwV0bT8BM/g
+	 Y8vrMMIX1f//arFxzoBJYnTe8zt9vLLkR/Gzki8STiSnqlg1FWHzg0hdVYVFjzisCwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiGv5ACT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=zpl0myPH;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38B1606A327;
-	Tue, 15 Dec 2026 19:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5531606A339;
+	Tue, 15 Dec 2026 19:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5531606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiGv5ACT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFB841F01564;
-	Tue, 15 Dec 2026 19:23:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362608;
-	bh=BdKRX8X9DdXlUdrcXq8hVF3Bab/InDSh0LBHanMgHbM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SiGv5ACTqXlf1/pSV36rRFIAFPA2RDdhPWW/Cs8BPGXi9Igo+wOpYphdzPw9q1adX
-	 dBxms+vipxTQI8AG+4K39LXaV2vjSupSN+b9vaH8udtT4eZkxIS5J2I+u9oZvKyNRH
-	 QUSAPMSfeljzpNFXfQwN4UGhgYs8ii+CH1mK61gUcECs9lBvAvMB2l3avToCk4bybI
-	 ytAKbWwgMn31aSr7aynqujwTPewy0njigjFO8L3iWtE8tv17vCGK3o3SdP4vzEiE0K
-	 95eofnxrmCLaoSKBKqdLc8OH9AT1ba0+emhmEmQM18Wi3MeYWtzqzE5IIyiif3k6gK
-	 sAKhB0r1xaafA==
-Date: Tue, 15 Dec 2026 19:23:22 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=zpl0myPH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=vJabf+fiPzAdjb5gRVQFllsZi7T4O5Mouk7sCmElpJw=; b=zpl0myPHS9XP47FJLM4r3lw2WK
+	Ze7zsM5eQupfPgsnjty4EON6+PcyLfHhwsyL3jTDAdVpiCkOIkb9uKtCUzNJn+CruX6E6U/J1pwac
+	xNUHnbt7xzAjkx6c6gRcp9JLAV9/fWUGZFLD65Hu/dEY+cdo24XYcJyArwX2tco8Hg1A=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdY7V-005LSY-Rs; Tue, 15 Dec 2026 20:23:29 +0100
+Date: Tue, 15 Dec 2026 20:23:29 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Michal Gorlas <michal.gorlas@9elements.com>,
+	Jean-Marie Verdun <verdun@hpe.com>,
+	Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	richard.genoud@bootlin.com
-Subject: Re: [PATCH net-next v8 1/2] dt-bindings: net: Add Synaptics SL2610
- DWMAC
-Message-ID: <20261215-sprung-devourer-e269335e6e79@spud>
-References: <20261215130541.17085-1-jszhang@kernel.org>
- <20261215130541.17085-2-jszhang@kernel.org>
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	Georg Hackel <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
+Message-ID: <e8f0db77-a7ea-4282-8b98-4b8864be90ce@lunn.ch>
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-4-8197af91cffb@9elements.com>
+ <69183c0a-f326-4f94-ac74-5a91af0f4985@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,27 +78,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="SIOqFyIcLmTym0fp"
-Content-Disposition: inline
-In-Reply-To: <20261215130541.17085-2-jszhang@kernel.org>
-
---SIOqFyIcLmTym0fp
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <69183c0a-f326-4f94-ac74-5a91af0f4985@bootlin.com>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+> > +	if (!umac->use_ncsi) {
+> > +		err = phylink_of_phy_connect(umac->phylink,
+> > +					     umac->pdev->dev.of_node, 0);
+> > +		if (err)
+> > +			goto cleanup;
+> > +		phylink_start(umac->phylink);
+> > +		return 0;
+> > +	}
+> > +
+> > +	netif_carrier_on(ndev);
+> 
+> If you use phylink, let phylink handle the carrier state, you
+> should only call that in the non-phylink state.
 
---SIOqFyIcLmTym0fp
-Content-Type: application/pgp-signature; name=signature.asc
+I fell over this as well. But take a second look:
 
------BEGIN PGP SIGNATURE-----
+!umac->use_ncsi
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGTqgAKCRB4tDGHoIJi
-0qmJAQDiSF+hUOsr47ZLOsXvapJtXvW2ace/9KTFLCpUqv6CnAD9EmHhOx9Lmxg3
-LZpJrmEeC61UE349k0eVLW3jNf9e3wE=
-=VRLm
------END PGP SIGNATURE-----
+If we are not using NCSI, we are using phylink. And that block ends
+with a return.
 
---SIOqFyIcLmTym0fp--
+So if you hit the netif_carrier_on(), it is NCSI, not phylink.
+
+Thinking about this again, it might be simpler if the NCSI case used a
+fixed-link. You then would not need to special case it, phylink can
+handle both and carrier management.
+
+       Andrew
