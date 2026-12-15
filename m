@@ -1,48 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353288;
-	b=vKLq5YtbJ5/3fTdLRLgIZ3RGBFtN70caED3YS3KmXaOkzkmWlVD41xfvx4oVybVEFiNi
-	 288KaNwo0rMXAvCR07p14if8ewNgJ+BocWkrroMRYylUwDU5lof0pZ4ImTqNMne8JR6a+
-	 vJ1C2rRRnftUd8ltETZ7HCuctZd34twCX7XCBczr1AoXvxRr90UaUSy6PBpr3r6iEMlOv
-	 9W/4cTLOByOm9KiI4rqEzVF94s7mDyJ8Gw5aiarrYKweFAVgSZB6epLC1zzj2VsoFFZPb
-	 mtXjxiLydP/5+PSf+WtTjdybwwywCYWAsNXfrIOfkNTElDBT4j8ME9EM0Cgia+nEgvA==
+	t=1797353386;
+	b=RUtyxiUOPjt6yf1e8oRDjNoltomObQLUVwkOMr4fEPpq+ZqsDo3/1EOo28PB8wzGf6rB
+	 IdCWTdedIbGWbJ05TSGJ2Aqp0QZ7tu/wYA+x6w7gL5sBpKT5KcEDC7Bhae4o4k9KAhrZb
+	 rnK+V+MiHzF0gYikVA4XRqJwNNTXaGBAXCeXWFXLKYfeiEA36shRbl/AsGKYEWvYzCPSV
+	 zpzQ2GGfDVgtc4p9aDfwOo39kWbo4oFIrOPrW6EkG0+4dk7tuqbSKFCOcKR48xB2/ohjU
+	 ubG6L2GZHJ8Z4HfHONdt2bNtQfwq7vBPcuGYefOVzmgIv1nZ6YTlTPQ49kOZHn2praQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353288;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=8XWql/5SHtawlb9DQyg/MkTMYpqf6f3tQOyZyziQrtI=;
-	b=Qs8aKqRqV51cyrxAhJYNKeJ/7kNx1WjxlPxxnM0alFrYson2MxgkZD4sap3wgp9brMRc
-	 FfMkXJn9M8XUt9QAqOlpgdn7p1aBdoOF+b7L3BbxOocH/Do3o0NYjYjZ/5mM1Ylj2CCdh
-	 MaEFpz1BHDSAfynNjjRBKrQ/tsEYoyECrXf6gXYkLeYpBq67aHmj4J/3jRZC9sg0AvoaQ
-	 6ayFrWcrSf4CFC25D7hFyf+MQnOTb/fNmNrHXFIkKRS7lFgXQii9ZZ1ENvj542MEifvQd
-	 2vlTeCfK2/3d1YnJ0IAFIQ8BK8N5f/VOV8DFoOqt1SXUHEtPsNKycy/5ufCSPLbGyxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353386;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Received:From:To:cc:Subject:In-reply-to:References:
+	 Comments:X-Mailer:MIME-Version:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=ICGSIuCU32Rkv4KY2D2e1psVgNizYhVfkAHBEoOkEg4=;
+	b=cKxx84F9j3GzyUyM3RrPexj9NE15BQPumWMnXwpkvwCsX3aVZX5a07N4tpzbzsFhoeky
+	 RnvAZv4D3vG+hbY98ZTPXQ21OSkmM2HctIW5ygim0UdNL+KqMbJAopluUS0GWHqavVzb9
+	 IK24jVQnBhWxJPnWiYhAQnoKZZKx+DrlVMhNg5wR5Z6p/OTKMSdjr2moMHbWPQmdlqFbn
+	 SZ5/e4MiO+LyGi+d3TUtL5UCU1kgUQCq3oD13UbB1uP6cGrHy4vD5it7M+ecwyAiHY87c
+	 9VWHqm2aVVVZNgAv8S/bw7q2LLouxMoCK+9UrfMg+GgsxXI1effg8OlqJojoktaKBuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGSZsw74;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jvosburgh.net;
+	spf=pass smtp.mailfrom=jvosburgh.net;
+	dkim=pass header.d=jvosburgh.net header.i=@jvosburgh.net header.a=rsa-sha256 header.s=fm2 header.b=IvqhXJXj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=V4nJ6q92;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FD1606A31F;
-	Tue, 15 Dec 2026 16:48:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF65606A32D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF65606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jvosburgh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jvosburgh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGSZsw74
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962941F00936;
-	Tue, 15 Dec 2026 16:48:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353288;
-	bh=8XWql/5SHtawlb9DQyg/MkTMYpqf6f3tQOyZyziQrtI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GGSZsw74h6AVsATwTZc412O0PmITCLmGuR+RXfTyhPwwYoEIWLoqH7uXxz8zkB8Zi
-	 pMaxVAzLanrxPasontesi64NrEnwJnS3dPzHRIvST/dDlMNR8wYF3CVQZppwNWLkGR
-	 9DKiKcrnakqDvDGi1A+q2ulJSA4jU6W5JQ+XLCssic2k7o+qxK0K45JY3jP06DhxPC
-	 39G2C8REaasQpRH8deeca2HDQRdBszwg9tgu19zHD23TAMGTxYeBkLU642VZ56F0aS
-	 7A3wA+ctY1DG8CQ3jDUHqVwxN8BDbvuPI10L11Xega1AWfbrsPpnyj574UBVkwEdWf
-	 KcZ6D4d5ZU+0Q==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 15 Dec 2026 17:47:14 +0100
-Subject: [PATCH net 9/9] mptcp: continue the last mapping after a fallback
+	dkim=pass (2048-bit key, unprotected) header.d=jvosburgh.net header.i=@jvosburgh.net header.a=rsa-sha256 header.s=fm2 header.b=IvqhXJXj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=V4nJ6q92
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 7FCDA7A00DC
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:49:44 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Tue, 15 Dec 2026 11:49:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jvosburgh.net;
+	 h=cc:cc:content-id:content-transfer-encoding:content-type
+	:content-type:date:date:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to; s=fm2; t=1797353382; x=1797439782; bh=ICGSIuCU32Rkv4KY2D2e1
+	psVgNizYhVfkAHBEoOkEg4=; b=IvqhXJXj2xYm/cs9f74tJ+KS7UtX2i+lffQLx
+	1Gp/JRTrjqB48ON+oU905wAOu9JGoM+7GTn0bI6Cbh/ekBj2JTi8ixHHQhr1QJDT
+	RpfexutwTWHRlJNQZgqzpFvvfH69zJ+WPf1qkWXx6r0JDg2Pg0ZkJrK0pgoyG2Cw
+	sd70KGMWI3++79H49E7Bat/KN1VNff3K5Ggm6l8xlqNIeRGBdRo2JPrH4PrFPrSI
+	j6uhBzSN0/xClZNQuopJy627WOhfD+jrcc9kGDxomOWE6nZHTXbtmOBvjf3xW0QA
+	3Z2eFatun6Ak8oa9Cqsq9m/BIe5zZcyTuWUlSgAKmGFd+PogA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-id
+	:content-transfer-encoding:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797353382; x=1797439782; bh=ICGSIuCU32Rkv4KY2D2e1psVgNizYhVfkAH
+	BEoOkEg4=; b=V4nJ6q92v/mU9fXsk0VnGoXbUhK7ZOc/y5nWnKAO4ym9AgXOGnL
+	uwSDFM5vNtvToYTFqgBx9zfNcTwoE499mhPaETjY9lpDsnLlItB2QSifXBN4kGN2
+	VQEYjP3F8lhsMkHyepsui0SLY+k0Di8rS65mBEbBe5jQotSWV5R6yg9OgBoSlcNh
+	D1OLLqyM1nTCwGCEDT8qYI3rq1MXL5yXrJhklZv+odiPHPVqN+52d/JAmre3XdDh
+	bMzib+P1IkTfXvvgxIgXkKQ7YUnY6iGwJPEaXxKFRkWiV7xrdj0TVD+4vRyVGAZg
+	5tyyiyg9IkTsFQfbrHl7CMCgI16ZklkVlWg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jvosburgh.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797353382; d=jvosburgh.net;
+	mf=PGp2QGp2b3NidXJnaC5uZXQ+;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:DlGhv4bshE3ZbcKGeXfcskOI2tS98G1kqabHVm9u2UeK4G9
+	KbutRAVGP4OIbqk+wGXin1HRMDihpZwV1zzqkgNJJkpQI1KvSxBHooJ2BeoykS6K
+	STPHjp7EpHz032/geXx6Sa8joFs6LEVksfzm0sm2XT2Akssao2wX7kg7W++GgDFb
+	TdrKC6Xn5yUo7HmaXy8GJrH81EUS8Qf6gAghE237i6s8JUaVMETmlgEh2b1P9Pcz
+	AAUEfhDSmAT3BtCZnlf7nlirQ1PpYE0Qhjn3D4b2VMQFMMZJOgIh+7DMtIzC7bhi
+	AO1xh3WWumP94YXprJQlX/Wr3qQmrV/1F8HJyLA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,comments,content-id,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:csEoh6skUlQQonpYyE6GBUP0TKzGFLRuDbCKuqGfEXw=:hvmrMC1h0kD1OtJbf8H/buaY7WSC5m2gxnzdTOrdbms=;
+X-ME-Sender: <xms:pm8ha1RAde6hJfFwJwVcZ_mzGhJPU83zABAOqwG8kAATaFi6FSKr_g>
+    <xme:pm8ha26tJjC24XvBSjT-4T8BEzLtjwtRZAVqPNU12b1f_IWpENmIdjG8nywO_yFDd
+    kY7U6s4lV12Lsp4b4JC7XWll9-brPn0pmeRJstZvG91Y4Ld3S2cAA>
+X-ME-Received: <xmr:pm8ha6W5SU-_J5eBP3l8KeuZj3nw_R4gh230Nn_eDS9ZvJvcGHui8OKdTB3GRB_Lie7eYg>
+X-ME-Proxy-Cause: dmFkZTFqGSk3y/9cZyoYnlnmWOOcTBbDZH0222qBPyzP/BjhommtcPhCvaVDFCXCbQDpxL
+    Z6HBxo0xlfbYZTE4FXl6DLdmUvrnrzf8b1P+fg4OE6tG1fHJjtw2rj7C8iEw9EQcrqdd5x
+    21yUP2ZZJiIY5ZgPkYaAjl/0+IgqbAgLU63O1JO+7DgjhLxbhhjZ/RWFxi79XtwSmRhb1f
+    9ABKPjRkt4RNBfbe/owVnReAtZmHG8wq8+O/IRr7PE2usXVyZ2xV05fsf99EeA7NH0AzgY
+    smP/oduSUMEsEhCWHf3HTHhP1w5wi0CuQb8rHqlFUPXWUT748mR7L86PZiIH6TWjHbxpJ4
+    FRgbN3gurdNSLbq3u/xxceGIX5po1xxzVadD7Soj/YXoxeyzM90zZsGHHIET2wzNeVRkWc
+    O7hRYgkkwSwtAebY5BmdEt5e0iwHbi+J+Nkhv3pGA3ebxpqwLLi7FmFayTjfbyWk/RM1Ww
+    BuctSTvLkEwBZNYW2BrVUXFs683GTwsdQUztHqI3jNUGFolmE/8hmDlotEDW9oYnrtqIh6
+    Za3t00A65OBjtp3cYTKretA27Oh3u63tYnC5X6BxVPQ/znzf1gPgNo1xyhz2G2Za7bDL/p
+    HHUcmC1P7Cfv8f6egDyb4Prsdu4t+Ntb7rPCSf7G7i22Th/xId5eCCdH5Z3w
+X-ME-Proxy: <xmx:pm8ha8_HtIsKB9iAtdy_vAjodnw6ibVCX_t2Rlup5333p64K_QCN0w>
+    <xmx:pm8ha6ouQRni7-4OJESKN4WFM3eC0aZev4qgIitWB1MG2H_t6xvuGA>
+    <xmx:pm8ha_I50yakMT3EDGruQ095c1PquyxfUy4Tgw7Gzy4NArvmtCTyzw>
+    <xmx:pm8ha9MiAS5VKj7IhLzF1swN_zDmAaYdnI7PH7kBzE1oY_gYVvMtnA>
+    <xmx:pm8ha5WW9JIoQaDeIoo5dU0BXz9I895_lQ2LtjHVkaG7bPUz8MSIHrab>
+Feedback-ID: i53714940:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 11:49:42 -0500 (EST)
+Received: by famine.localdomain (Postfix, from userid 1000)
+	id D20989FC8C; Tue, 15 Dec 2026 08:49:40 -0800 (PST)
+Received: from famine (localhost [127.0.0.1])
+	by famine.localdomain (Postfix) with ESMTP id D12409FC6F;
+	Tue, 15 Dec 2026 08:49:40 -0800 (PST)
+From: Jay Vosburgh <jv@jvosburgh.net>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+    Willem de Bruijn <willemb@google.com>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Jonathan Toppins <jon.toppins+linux@gmail.com>,
+    Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
+ updelay if available
+In-reply-to: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
+ <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+Comments: In-reply-to Hangbin Liu <hangbin.liu@linux.dev>
+   message dated "Tue, 15 Dec 2026 14:06:39 +0800."
+X-Mailer: MH-E 8.6+git; nmh 1.8+dev; Emacs 29.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,196 +140,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-9-39063154cdfb@kernel.org>
-References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
-In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Davide Caratti <dcaratti@redhat.com>, Christoph Paasch <cpaasch@openai.com>, 
- Florian Westphal <fw@strlen.de>, Dmytro Shytyi <dmytro@shytyi.net>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7157; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=wwyLPpZTpGnkVtufFVC7ETLjLElWQjgIuRC2yxbuSVI=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIV8zUf/+cI/agR6rC4re3+VbsPyXy19TVbPEODv1u+b
- 5nxQ0i+o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCI3uxn+e3vl8QdeZ3OYc5R1
- m83+7Akd7lpP6/jL3NNrDnN1BXPuYWToaG1Y4SbgK9twsHHa7lc9TH/cxX92a8n0tSo88vz3/TA
- /AA==
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <1572182.1797353380.1@famine>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 08:49:40 -0800
+Message-ID: <1572183.1797353380@famine>
 
-From: Chris Mason <mason@kernel.org>
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-An established MPTCP connection that falls back to TCP after a zero
-window probe or a reinjection can stall in one direction, so that recv()
-returns neither the remaining data nor end of file.
+>From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+>Based on bonding.rst, 13.1, when a bonding interface has no active links,
+>the driver will immediately reuse the first link that goes up, even if th=
+e
+>updelay parameter has been specified (the updelay is ignored in this case=
+).
+>
+>For modes like balance-rr, broadcast that doesn't build or relay on
+>usable_slaves, the checking in bond_miimon_inspect will be ignored and
+>ignore_updelay will always be false.
+>
+>Fix this by using curr_active_slave for balance-rr and broadcast. The
+>modes that relay on usable_slaves keep the same.
 
-After a fallback, subflow_check_data_avail() gives each skb a dummy
-mapping, at the data sequence number (DSN) iasn + SSN - 1, where iasn is
-the DSN of the peer's first byte and SSN is the subflow sequence number.
-This is right only as long as DSNs and SSNs advance together, but a zero
-window probe or a reinjection maps old data a second time, which takes
-new SSNs and no new DSN. Each later dummy mapping is then too high, so
-__mptcp_move_skb() treats all further data as out of order:
+	I think it's worth calling out here, and/or as a comment in the
+code somewhere, that this is implicitly relying on the fact that
+curr_active_slave is maintained for all modes by bond_enslave /
+__bond_release_one, even those modes that do not explicitly use it in
+their TX logic.
 
-    data    SSN 1 to 1000    DSN iasn to iasn + 999
-    probe   SSN 1001         DSN iasn + 999, dropped
-    ack_seq                  iasn + 1000, the next DSN expected
-    dummy   SSN 1002         DSN iasn + 1001
+	The broadcast mode itself does not use curr_active_slave, and
+balance-rr only uses it for an IGMP special case, so I think that
+clearly noting this dependency is valuable as a warning to potential
+future optimization that might break this.
 
-The fix used here is to:
-- keep in the new member dsn_base of the subflow context the first DSN
-  of the peer's last mapping, minus its first SSN, plus 1
-- compute the DSN of a dummy mapping as dsn_base + SSN - 1
-- keep in the new member dsn_end the highest end of a mapping of the
-  peer so far
-- make mptcp_try_fallback() fail while the peer's last mapping ends
-  below dsn_end, so that the caller resets the subflow
+	Functionally, I think the patch looks fine.
 
-32 bits are enough for both: the dummy mapping only takes the lower 32
-bits of its DSN, see __mptcp_expand_seq(), and the end of a mapping
-stays within a window of dsn_end.
+	-J
 
-One case is left: if only the receiver falls back after a zero window
-probe or a reinjection, it now delivers data resent at the MPTCP level
-as new data, until the sender resets the subflow, as Linux does at its
-next resend since commit 2bf5f1f400fa ("mptcp: don't resend data acked
-without MPTCP opts"), but not older versions or other implementations.
-Without this patch, the receiver stalled instead.
+>
+>Fixes: f8a65ab2f3ff ("bonding: fix link recovery in mode 2 when updelay i=
+s nonzero")
+>Fixes: 45fc134bcfad ("bonding: do not set usable_slaves for broadcast mod=
+e")
+>Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+>---
+> drivers/net/bonding/bond_main.c | 4 +++-
+> 1 file changed, 3 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_m=
+ain.c
+>index e6e7a58179d7..d313126c96af 100644
+>--- a/drivers/net/bonding/bond_main.c
+>+++ b/drivers/net/bonding/bond_main.c
+>@@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond=
+)
+> 	struct list_head *iter;
+> 	struct slave *slave;
+> =
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-and with a new Packetdrill test: between two unmodified Linux hosts,
-nftables removing the MPTCP options after a zero window probe, a DSS
-checksum failure, or a failed MP_JOIN. Without this patch, the reader
-stalled for good, the data staying in the out-of-order queue:
+>-	if (BOND_MODE(bond) =3D=3D BOND_MODE_ACTIVEBACKUP) {
+>+	if (BOND_MODE(bond) =3D=3D BOND_MODE_ACTIVEBACKUP ||
+>+	    BOND_MODE(bond) =3D=3D BOND_MODE_ROUNDROBIN ||
+>+	    BOND_MODE(bond) =3D=3D BOND_MODE_BROADCAST) {
+> 		ignore_updelay =3D !rcu_dereference(bond->curr_active_slave);
+> 	} else {
+> 		struct bond_up_slave *usable_slaves;
+>
+>-- =
 
-  receiver  22.764: READ-TOTAL outcome ii-right-so-far-then-nothing bytes 2670592 of 8388608 [...]
-  [...] end: hang: no data and no end of file for 20 s
-  RESULT [...] R: DssFallback=1 [...] OFOQueue=204 NoDSSInWindow=145 [...]
+>2.56.0
+>
 
-And with the Packetdrill test:
-
-  dss_fallback_after_probe_server.pkt:25: runtime error in read call: Expected result 2000 but got 1000 with errno 22 (Invalid argument)
-
-Fixes: 2834f8edd74d ("mptcp: cleanup fallback dummy mapping generation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ dsn_base and dsn_end on 32 bits: struct mptcp_subflow_context grows by
-  8 bytes instead of 16, and lent_mem_frag stays in the same cacheline.
-  Shorter comments. Commit message: mention the remaining case + how the
-  issue was found, and its symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Note: a reinjection of old data with a bad checksum is reset one RTT
-later, after the MP_FAIL: theoretical, it needs DSS checksums, a
-reinjection and a corruption.
----
- net/mptcp/protocol.h |  9 ++++++++-
- net/mptcp/subflow.c  | 21 ++++++++++++++++++---
- 2 files changed, 26 insertions(+), 4 deletions(-)
-
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 550aed4f2c59..a3136c9965dc 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -579,6 +579,8 @@ struct mptcp_subflow_context {
- 	__wsum	map_data_csum;
- 	u32	map_csum_len;
- 	u32	prev_rtt_seq;
-+	u32	dsn_base;	    /* MPC: DSN - SSN + 1 of peer's last map */
-+	u32	dsn_end;	    /* MPC: highest end of the peer's maps */
- 	u32	request_mptcp : 1,  /* send MP_CAPABLE */
- 		request_join : 1,   /* send MP_JOIN */
- 		request_bkup : 1,
-@@ -603,7 +605,8 @@ struct mptcp_subflow_context {
- 		mpc_drop : 1,	    /* the MPC option has been dropped in a rtx */
- 		resetting : 1,	    /* subflow is resetting */
- 		old_data_pending : 1, /* old data not acked with MPTCP opts */
--		__unused : 8;
-+		map_old : 1,	    /* MPC: peer's last map is below dsn_end */
-+		__unused : 7;
- 	bool	data_avail;
- 	bool	scheduled;
- 	bool	pm_listener;	    /* a listener managed by the kernel PM? */
-@@ -1350,6 +1353,10 @@ static inline bool mptcp_try_fallback(struct sock *ssk, int fb_mib)
- 
- 	msk = mptcp_sk(sk);
- 
-+	/* the peer might still be resending old data */
-+	if (subflow->map_old && !__mptcp_check_fallback(msk))
-+		return false;
-+
- 	/* queued old data would be sent without mapping after a fallback */
- 	if (subflow->old_data_pending && !__mptcp_check_fallback(msk))
- 		return false;
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 712e23d2d7a5..85695fe00cc3 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -540,6 +540,8 @@ static void subflow_set_remote_key(struct mptcp_sock *msk,
- 
- 	/* for fallback's sake */
- 	subflow->map_seq = subflow->iasn;
-+	subflow->dsn_base = subflow->iasn;
-+	subflow->dsn_end = subflow->iasn;
- 
- 	WRITE_ONCE(msk->remote_key, subflow->remote_key);
- 	WRITE_ONCE(msk->ack_seq, subflow->iasn);
-@@ -1439,6 +1441,17 @@ static bool mptcp_subflow_fail(struct mptcp_sock *msk, struct sock *ssk)
- 	return true;
- }
- 
-+/* Fallback: dummy maps go on from the last valid one, unless it is old */
-+static void subflow_update_dsn_base(struct mptcp_subflow_context *subflow)
-+{
-+	u32 end = subflow->map_seq + subflow->map_data_len;
-+
-+	subflow->dsn_base = subflow->map_seq - subflow->map_subflow_seq + 1;
-+	subflow->map_old = before(end, subflow->dsn_end);
-+	if (!subflow->map_old)
-+		subflow->dsn_end = end;
-+}
-+
- static bool subflow_check_data_avail(struct sock *ssk)
- {
- 	struct mptcp_subflow_context *subflow = mptcp_subflow_ctx(ssk);
-@@ -1472,6 +1485,8 @@ static bool subflow_check_data_avail(struct sock *ssk)
- 		if (unlikely(!READ_ONCE(msk->can_ack)))
- 			goto fallback;
- 
-+		subflow_update_dsn_base(subflow);
-+
- 		old_ack = READ_ONCE(msk->ack_seq);
- 		ack_seq = mptcp_subflow_get_mapped_dsn(subflow);
- 		pr_debug("msk ack_seq=%llx subflow ack_seq=%llx\n", old_ack,
-@@ -1502,6 +1517,7 @@ static bool subflow_check_data_avail(struct sock *ssk)
- 				subflow->reset_reason = MPTCP_RST_EMIDDLEBOX;
- 				goto reset;
- 			}
-+			subflow_update_dsn_base(subflow);
- 			WRITE_ONCE(subflow->data_avail, true);
- 			return true;
- 		}
-@@ -1533,9 +1549,8 @@ static bool subflow_check_data_avail(struct sock *ssk)
- 	subflow->map_data_len = skb->len;
- 	subflow->map_subflow_seq = TCP_SKB_CB(skb)->seq - subflow->ssn_offset;
- 	subflow->map_seq = __mptcp_expand_seq(subflow->map_seq,
--					      subflow->iasn +
--					      TCP_SKB_CB(skb)->seq -
--					      subflow->ssn_offset - 1);
-+					      subflow->dsn_base +
-+					      subflow->map_subflow_seq - 1);
- 	WRITE_ONCE(subflow->data_avail, true);
- 	return true;
- }
-
--- 
-2.55.0
-
+	-Jay Vosburgh, jv@jvosburgh.net
