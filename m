@@ -1,73 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301840;
-	b=YfHSdfQZVjz7u6pj8dcl1DFEynHzbqo0FGUKWlovCf6jDyHspK+zFoMa0sqHIeKudioD
-	 fvHqKlhAUvYWTos/A7GBTnuaRcCA4sWsY0abGGj/ad/O3/hhk0Q1cGmNty5Oo/ve1oxQy
-	 ghpRSnGQH7nPgFEB0UyWGZTNDHriNjMdCMhePbp2atLYbJ2qrGnhXbXuLeBusLaDzGl+c
-	 QQs1mvbWhxJ3LL9ETRCpACffOhEyVlfRyBOMPPIW/JSHkqLsLgwMysACSANQ1CIzdz0bR
-	 +57PYPV+E+ijbzfOyXT8ZlTeFEAXFtV8B03VbHsuFL3puhx38yQMW1oFtgNpKuCcY1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301840;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=tQvdceRS2loXBgmbQbDIpwfSDPwjq83Kz430vJBqA3o=;
-	b=cg42B3oy0APdkczogGPi0DxB+r6B2u6bj/cAhLLqwkjOxtRF3tGgr/T9QkQD/N6FaXvB
-	 Y8iFg/kFGV2qDVJHYbRFp0V+9al5gvHruw+g98Ikpg3l78UnOqty6E2bRDLif0AJny+02
-	 LFsbTaucFsY9FQ105hIsBDq5xnaj3xNpCGwx0YpDub/qcHoNDsUYK+OwL0T6poyNz+qsK
-	 eMbtftSkxqpbn3NxVNWvjItrCt8JoSM8o+jtxy99pMEGLdnzczY+oEWN1ejr3xYq9MyNi
-	 nQrC1pQ+bgX4TLcaOEyYGINS6/5G7CEdC1tlXLvY11aq4kwttCADLYjSXyDoWZcvDvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ugreen.com;
-	spf=pass smtp.mailfrom=ugreen.com;
-	dkim=pass header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=Q7HLHP5C;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797302086;
+	b=KUUSp6yipyu3mI3A5jG4yiV8RGAk7aErmm116OueJKtw+9km5BwK35P4iXt8Zd9/je3j
+	 IvxlrX20ash8jHD2wAufwinM4hLthXgzvV0TnboQQWBZmXyb5ZR0zRNSdA6f6I82vgVc5
+	 VmiXPyCxYykeB6KUgapMX5M9NUOyGgfJmn3h8Pb9wMBzk/EXI/dIEYTtq0NQT0+0HDgZn
+	 eRRZf7adSqg65uQk5BqpmG0fVE6uGHdNb8NWr42LBi/Nl/076ZS8+SCaMMyBWQgSAHLWq
+	 djHKx5DyzfBUFFtZHoYRhGavMI2GSghnj5Zjlrvjq9JD9JoElsWGsw9qu7TvoOuQYCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302086;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=10uKqiGb16mZNr8mEMJ3jEZLC8cVOYahVEz8mnbU7iE=;
+	b=a+0R+OBFu32cjMbGGR6K/EUFl7+PIzWhM5cr97dKfFwvDGvHiweOb+CvnBjStEdpn8ss
+	 CQs3e22Osu8Xvdajju0xpxTOSGl99llZyi9AXSfEdssHLYG1meK1x0hFD0nQ2MPjzGTG6
+	 l0mRrX/DtbVkt/9STFSSo/A0KAH4/u/geD9X+qd624rB5fOqSMyINjFwhKE3Y19W/9bI0
+	 cez86vVZjs+mZcr420+d7IEWHd98qjlsaHP7trSuNEbygv70RCQ55kD1UqY4JdrkdG9C1
+	 Qie28dtD4SDu4e/H7G5VZ+U2mfh9V7sRZQQl+CJTqoZKJz7khS6jQtBeJaQwkmOw2Vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HnuX5tZS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB64606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 02:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB64606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ugreen.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ugreen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428BD606A329
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 02:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 428BD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=Q7HLHP5C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ugreen.com;
-	s=pkvm2402; t=1797301679;
-	bh=tQvdceRS2loXBgmbQbDIpwfSDPwjq83Kz430vJBqA3o=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=Q7HLHP5C/BGR7WXuSZadSc2gvDQNEmCwaZU6hQb6Zw7MdR8GEsuIJiV2jKpTidXl0
-	 6QXxF/44HlOE+LCxHL1q1jDY44Jvmv88duHrOCufThE8QZ4/CQ+0tTzpjQPJ/fn0ne
-	 LqYdMIZpvBCmQcgjmbAzYvimPLp+qBdgz/Nv3qys=
-X-QQ-mid: zesmtpsz3t1797301664tc7fc7abd
-X-QQ-Originating-IP: iTjtu2zFzuHqW9/Z8quuOHfLPNVHK+vMOYXXyJlChiI=
-Received: from localhost.localdomain ( [27.46.123.44])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 15 Dec 2026 10:27:37 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 4292773752034037343
-EX-QQ-RecipientCnt: 11
-From: "swing.chen" <swing.chen@ugreen.com>
-To: Richard DeFrese <richard.defrese@proton.me>
-Cc: netdev@vger.kernel.org,
-	hanson.wang@ugreen.com,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	nic_swsd@realtek.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Vlad Banea <montrealtango@gmail.com>
-Subject: Re: [RFC PATCH net] r8169: order TX completion reads after observing cur_tx
-Date: Tue, 15 Dec 2026 10:27:33 +0800
-Message-Id: <20261215022733.819303-1-swing.chen@ugreen.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261213020948.1098190-1-richard.defrese@proton.me>
-References: <20261204023642.2933576-1-swing.chen@ugreen.com> <20261213020948.1098190-1-richard.defrese@proton.me>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HnuX5tZS
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b02b618e6cso417891fa.2
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:34:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797302084; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hd40ABw1FciEo/U4dNZY8TdNKLbjN67KrFysfwGYz4rPVNdGKxV8tnYmmeXssojcw5
+         mZichtN2CSB6pZtjgySUQ5GI1yMyzJyUzS8iY7ncm7aGf8tw+J/sU3/yhvED3vP3rKut
+         i7MJ+mb9hLQl/6GZKR90/83w1rYUtN2uz4sD12flJnR1bOvUNylSdyj2L4IoerS6K1bt
+         tkHWpm6p3Mjs2dgfBiaQ6UrCTgTEDeJFKDm2NUWUl6AZDAldc8ZU5ur5cRu7dkgDFzuy
+         /fKBoyR/kXqMLonyDujryK5tVGy4fzuyEaHmzNQ0k3x0N2VDac4yFWZbOdlLraXd81zB
+         HeSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=10uKqiGb16mZNr8mEMJ3jEZLC8cVOYahVEz8mnbU7iE=;
+        fh=cWcK/Hdd7xK6v+aCO33OZqDQ2lYR/mFPwI8t+ZIKqn0=;
+        b=Yjm+HfC+3uR5MTOkTDMRudn/JFaRn6glxzTd+kzyqi6eskac2AruwFo0thur/7jvto
+         SjUXzC8LpRu+zRSXStlvfvD5Pwos4c6EV3c01liYpptTZTkebAqFUeIA/4gPmLARlEBA
+         ELlbryBalU355oGZdy6EjnhsmYl4LD15R3VgPnR5GIVIOzG95vnr8m1AhGop4rWOmR12
+         s33ey550UwkouaBtNnzXX/EhyDvCTc0+fIdWf2/gTj2Fo/mRl+B0oNlUzFEjYrKlNxNl
+         bKHqDpsKpAJQsTz/kR9AOVYpGa9wb5gHlQo+Ojikb2TNOOU4pHct3SMDRdd4K++X7xt+
+         el1A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797302084; x=1797906884; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=10uKqiGb16mZNr8mEMJ3jEZLC8cVOYahVEz8mnbU7iE=;
+        b=HnuX5tZSPyseg41Lxi9mtD80oOp6PaJLTPN0RE0Yq8oWDdENlr3WaQikMRxwDzyfhU
+         l82U5n3g7qKUX69lZP6SDsa/97F22whFL/aFr5RxoPI/ltE9XoiE2dvgA8tytVfU3rvl
+         3QqdMeZjro7MlMm7KDsBV30N+4qbbJkb3/o+vyMUqa9XJnlFPamAwrG6jjAbHQErOLcX
+         JFBPyCI3cunyjCQ5s58URNTdh8CjBFoauVdWsetu0OmT8lfSoMx3aEhEydFChPh+As2r
+         hYiKmUh6KKyxGM5BlnH2ofVEH/5F1kjMTwdsM8PauZ7z5svgdF2LMc+pweUNjg34L7pX
+         b3OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797302084; x=1797906884;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=10uKqiGb16mZNr8mEMJ3jEZLC8cVOYahVEz8mnbU7iE=;
+        b=H5VX/kZPv+x8dgEbyJ+r+IoORg5PL104lRzzqtesqF7sS24AFHbwgl5pczbs9HYu2v
+         hgx2wzey2UPEotO4pzdWmjbi7AIf6Q2tKvWpYANubULH1crriqjonPULryWSLryTMVhx
+         7kFenf50SW964LrrVCww/z9WznqdFFfxHxcMCZpeMthyLeNOZ5RxVviAHx/dtv/qh7eP
+         QvBf9jTP8q03eUi57y5LfhB43UDmhlmOA5ulPFfgFIxxQwFhvTZULSQUB7AisYmwM1t5
+         JXwsUvBw0bgQ3P1IqIXbksOQQIDPbmutRvuoEzEseEa2ayf1CwU5MKldpmxlrsc+7DMD
+         kxsg==
+X-Forwarded-Encrypted: i=1; AL+hErEuESnPgnrFFarLx5hjLtH6zlcOhg76QY6JmeRSSRM5wGY+K0PGOt0Q65krBnErILpJgarAsHQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+duqJUWOGlZX2j3dj3OlkUWq0UpqET1Sjl66vir2MGvlmYvIH
+	qIULcpFC1lUwPxA2eh26NUb37ucF+KV371OfF0V6n210AJp/DJif2iFHh5OO2f2vvUd6+kDE/W6
+	lz9+GfewnjEECVMeUtTqGQCBc0EXyWO0=
+X-Gm-Gg: AZFdTZeKxZ3VwHNUQY5Weg6OAM9lxuPA1aXV0NFRCc1U36lwvtcVWOQp7wQPae/FFwT
+	xYFtycDYDQzVQHvXjhFTeWMFa2GVXRpJPujILU7oIB1ogsKvvHOaWR5KQeoyze2TWqHlfwvccr7
+	WDy2BcFAKQyhTS1Ur0QkxwRbbECM/nSGCbti/RJgsvgt3YCU99Rr8AmgGAEYkxK6+hdpzWS/WqB
+	BHhN0BwDXh7GlIY/5juRar21dZTU142F2brjvDzZlpJUwQsmxLSKwRxZ00lnVBISCZBul+X8lO+
+	QZM5eV28bAH3DvdxylV5IwZwH7bjsLKKmx4cH19yKEgMugpI33keMY58F+AhDberIp65JrMVHHI
+	cuNNLp67LqwsQRYneVxBkGZ3D3rKYDXnap3GN/3mYwRAYKoYb0rbYtumVyFjIp9YbXfTCxWa+CG
+	HSESUEqtXiWRdkkLnfsR2h0nOwRtoIZ+txTlZr4CiIDMuU2D6QDvC4pEmCxEenOytZ4kUz2jYOd
+	flV2UbzQubQT4jsAB0gKA9rw/PZyW8G8yTDsDUZ11UA+DlSGCpthK3qqvdy+543spuWkQ9+
+X-Received: by 2002:a05:6512:2382:b0:5c5:1bdc:eb52 with SMTP id
+ 2adb3069b0e04-5c53e903abdmr306930e87.2.1797302084195; Mon, 14 Dec 2026
+ 18:34:44 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,50 +106,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:ugreen.com:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: M182XWJxg1fqwzzd+VD7WtLle3y0Qlee1uv/dV+I1WRtKppdJ/NKfFAF
-	YukTD2y7xR8RpQmk7V8YlokCf4n/2TJtJPaUfV1XnE+iwKQWwXs/rayo8SZXeXNJv8+McIp
-	9vPvJp4walJD8nhRHKysoT+iDciEK/5HBzVpEGepCb9dPpTDwtig0lFnaAiHfC9Y9I2mu1R
-	WumFliG70OMGkg3Po5USKRHILWyHxJ04HBbZYI3S5KbXga/VXuPwa2xK12UQ9Qw8O515n0V
-	ZuoTAk+VHaG7p/TN/k9VwvTjAusU4R8osupslEanW5ZRQniRwgMXSHkhd22XBXQzFSCUEuN
-	IleW8sr/z6GbDayKhJvhAVkD9eHhKqMbX5W0kmAl5oRVbBGOZrqZ9vJ1/YAmOoGkwwPZJkD
-	NZEsTrUV7dgh3pq3cmI1o9L8JEbOpm5Ub6VvzDSby670D3XIYpUyjUFPXpL0jxFO+ioOCtV
-	vBUF9kVAdRBx5dPEmyd1CtIdXR+oCARCC3QMS1KahJHEmrgsnuwjfz8etb9a8vSjjlgnBzn
-	m5YaieifEkPkPIasGlhw3/FAkK6/Bbkgqxl6mZGlDCI7XklpqR8MESUfu0rluk/HusAPtcp
-	FTRWlpgSHzUKArJRJIiex+d4azd5opZpGdOju5M8jULwCx3baEJoNLBMevvGKG7u8P8qgmj
-	oB2ctBhaElYIYlxsOdSsVRQ/641zVKhNVfYyXxNfwVI2Lvphn1TSS1K9DhDS1/QeECsAhpZ
-	4auqK23w8tXD/5BPCz/0K0tfqkUgvjETzBdkZOORauj87oXB/nZEFKaHy1r3jg85I1IwEL1
-	7dDBe68KgOjyn/JvqQip7ISFGIwFmg6g3eFwG0YEJnTx073gjXIQIrrCTbLfxYsWt2vCKBM
-	O5+k2PWQTMLngZGU1yHccmzGryMNwMrVoOhy9SFjFsD95cfLeYxe4uIhx2xlTNn/+Sv9x3A
-	+XRLzXF4UYIgMIjw4Mq5GmDGHbJyA5r6/Hl62TpRNeL0aEoXAxbIv9yjVgOviKWKj6csTNv
-	fER2aRNwitQJODSzeGm7O+t59QY7o=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+References: <20261213001621.353-1-kylesonfon@gmail.com> <8f21e385-6aef-4177-8020-e69844b992f1@lunn.ch>
+ <CAH5fLgh4KLsRCXBZmgQbfbuJtStThjVDag3fFyi6oLOProrF3w@mail.gmail.com> <c9a97ce7-3ac4-4674-9323-258bf17bfbf5@lunn.ch>
+In-Reply-To: <c9a97ce7-3ac4-4674-9323-258bf17bfbf5@lunn.ch>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 15 Dec 2026 03:34:30 +0100
+X-Gm-Features: Aa3M54ojn-WOcZRjBOwfv12F6AK7gpAafjMJygjvPo2Dg3kjU6nlxqW7oycv924
+Message-ID: <CANiq72kTWC-NJ1p3_kUZ6j_dau0BLmvrzymHes_NqtKDyHgEng@mail.gmail.com>
+Subject: Re: [PATCH net-next] rust: net: phy: mark trivial C wrappers as inline
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Alice Ryhl <aliceryhl@google.com>, Kyle Stanfield <kylesonfon@gmail.com>, 
+	FUJITA Tomonori <fujita.tomonori@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, netdev@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	Trevor Gross <tmgross@umich.edu>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Richard,
+On Tue, Dec 15, 2026 at 3:02=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> From what you are saying, the using compilation unit can see into the
+> provider compilation unit, see that the function is inline, and so
+> inlines it in the user compilation unit? The linker is not involved.
 
-On Sun, Dec 13, 2026 at 02:10:08AM +0000, Richard DeFrese wrote:
-> A data point: on my board the rtl_tx() hunk alone (smp_load_acquire()
-> of cur_tx; xmit side and BQL accounting unchanged) removes the stall.
+Yeah, the Rust compiler generates something on the fly (the metadata,
+in the form of `.rmeta` files) that you could think of as the
+equivalent of "C headers", and some things are kept there (e.g. the
+bodies of `#[inline]` functions) so that they can be inlined into
+other translation units later on.
 
-Thanks for the detailed testing. The one-to-one correspondence between
-stale descriptor reads and all 162 Tx timeouts is particularly helpful.
-
-I moved the BQL accounting before dma_wmb() in the RFC to order it
-before handing the descriptor to the device. As you point out, though,
-__netdev_sent_queue() already precedes the smp_wmb() that orders the
-update of cur_tx. The acquire load in rtl_tx() should therefore cover
-the BQL reads on the completion side as well.
-
-I'll keep the existing smp_wmb() and the BQL accounting where they are
-in the next revision, and add a comment at the acquire load explaining
-the pairing. We'll check separately whether this change alone also
-resolves the DQL panic on our RK3588C boards.
-
-Thanks for tracking down the Fixes commit and offering to test the
-next revision.
-
-Best regards,
-Swing
+Cheers,
+Miguel
