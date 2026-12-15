@@ -1,111 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797353796;
-	b=aeDZw/Jxx1kSjEOBMi2EFTmQoZFlWOvdCzhJxflSu9GKYhdtTn3mWAn5tgfCpuIaeRYe
-	 +mLxocjyUC5ewSZiYnLGDmCNCUXb7bu8Ow34RQ1fqe2ubp51O2C9342Nhzn9V5cgkFtwu
-	 if7z7A+hcl2L+UT1UmCIm8FP9z+iwyx/1ZqLLxXFrHuv/WCOsbG7heZMfpAMD/bcwtW+C
-	 vX/ZQgRY8BwH8gy7N3yL/ylcHl11cYUBG+fp8UvSjAwoxzq/QKyzhFoU9v/2GpDhuEQ5R
-	 2yof1hcMu2wSa7CcH8LSgeErOoZldGa8xjiSnYzLrbvb++uyn7M/n5o8TsTqLCfwQ+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353796;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UX33MzI7WH5zlxFad8jueQRG4V/L98Bv7iwF1IA5IYE=;
-	b=sGiUHht8tOs73h9zJa52BFxwW/jNY15SEHMwexMxBTbPxXsr38Dmj/m2+tth6bSpa/ra
-	 eJOttVR77kLEMY8+525XDDMzDUVHDXcNEYS78NlYfpp9VSKqAjNq+BQosVLhsuSVwt+8H
-	 YVjyoaUu+fkDf7I8yhOQbfuaklEl6GTHTc77tR5Z15YtTjpy/XljR29Hj5fUHP5JvYfMe
-	 2oSHnR5IWa+sF1qfBs6cb7CxlfgN39ADKi4hN5vcI1oSDNwxOxnaXraijcrQ+yntPNdeL
-	 CiBsP5Ab9nZYbbIIicTdwO0GBog1rRrnllBV5MW3Ma32tXNnFGBtO9hWTU5Y52FZBYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ebilr4r4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.11
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010011.outbound.protection.outlook.com [52.101.201.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.77.167.80
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797353860;
+	b=1RDDFUS/JgG5UEItO8z673qtX/lOEujydPdsFCNYLrPzPrO5hKhPrDwrVts7B9RuxRna
+	 tpVqz06pfMn4V9dIbQSmGsGAQ7Qs1KPP3G7QqZepFCBOfzujhLw7jb+O1POtZv3mF0rtR
+	 oQVekb20GsGee2ZZZdhn0xjTW2kkQAv8kOIKUCHdmDUEZ18OLBGLPzlgEzihqjLHNwRQR
+	 +7pP155nBAsw1D24dQkU4UlaPBCzP+cM0R3Nwg+cE6a0Zb9jVDx3KZOY/rOWj12FKxstY
+	 smo05D5sgtl4E4Q3G0Vng8buSP/cc8QDPrxTnQ2OhhXFFa/RKZarO8Je+aZGL3R5Fjw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353860;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1T1ydwzqlS6F0eBa1uRTcHDzmlBUIAjx1IKCqqlvbMw=;
+	b=McR+XCROnM9PGyCF5XdMpsquFtAqY4hV1u15+y5kKdotF0aEH4bv+HvFcSI7+kXv26At
+	 rEQ/HgGH6PqhEcz91Ukn7Na0hslQLWbOH292zEhxKt/RiU3ko1RqLUGlMkbVRZzDkCK5t
+	 7ntAioSq7PB/RyiFe2aivgC0UMEqLvvIIColHgAVcN+hBx1ZvqGTzQs4jtWT4+D62ZfmF
+	 yE6iafRYOZkeiLOc6HUjB9lWZg/Pusb0CoseesigezixDeDrTxa+tdjqxg/VtYDEtcoqe
+	 w5xTOti5ilobtyOC8IAy+9YfUBaPik4kq88pg3QyLKJiw/l7FaEO+3LaFNVFY7zctnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ens-lyon.fr;
+	spf=pass smtp.mailfrom=ens-lyon.fr;
+	dkim=pass header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=0fxzqKgg;
+	arc=none smtp.remote-ip=140.77.167.80
+Received: from lxc-smtp1.ens-lyon.fr (lxc-smtp1.ens-lyon.fr [140.77.167.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741A4606A336
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:56:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 741A4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B379606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B379606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ens-lyon.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ens-lyon.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ebilr4r4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UoxXyS8FzI0H3YX+sCON1jBftBJ8W4qtHq216UenH7NwllmED5MXXXlWwN+0PaewkExgadNQ3i8avwMg+RGgEs9ODJH9tF3w9NKF79lXZR+AzEaArrRClTXN5bTEimnU1CnjpYiD/Pa095x2iXjBptVU0RQ0DSshe1MrD9IdV8Tcio+BAZ1H++Ddi77vhTi0DRPZz+33Ww5WsGrbYgh3iIDUACNyg3Fxg9uuYqI7i0FB+/opFZEwIX8+M1X8EESm5WP3QCCt5lS3OQT2CzowLTl9SkaJeVrx3BxcXrUBgsT/41sepnfxQtoNkiOfhf2WUXujL2WNMJeF1TlmGpvoQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UX33MzI7WH5zlxFad8jueQRG4V/L98Bv7iwF1IA5IYE=;
- b=xETRtipoaElgcw3Kao7AzgvN58mL6XNtdfLWHAIBHJBUUqoD0jirJO9ZW4rRy+eamBOQ7WngTux18XNlIBWZuzGWjcK9L68+RPYxt/NhVcJ2vQ+14/lKn6Be+pKJ3fyCysrSqarLqw7Dcdy26T/ZxmK1xkOMbkT/QeFeXQbVhS0QDezbfkRRlCSRGoN/5BQHtBLh0p4tjeViTCifhltgIAjrAgkpQmelAQKj1CHCkHXEbr2+LY1/VWHxPK0BCXExaV6QqbvO5LSiMirk+IAheIwJszyo92Khe1/eppFl+3By2hB8kcpMX1gsscAID0vlv8492Gmtnx7Z4pQcv/IolQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UX33MzI7WH5zlxFad8jueQRG4V/L98Bv7iwF1IA5IYE=;
- b=Ebilr4r4+6uYe2ixbOnkIGHF+fc+xgEn9YoPbA5nA96/mO1nDF9V5ur8bUeKNYiSOMN8y6l1xvhCcokpKodBcEuLaUfTdd+P7kIRFu0rCJ5MHK7dPF6Jej130Ga8Aqe9WHYpft4DhjizL8Izy+Ci8HBPQcpmhPq52gv1zDF6djR1jHYrDPYZEXkBuLLZiFpEdSGmE2hSr6AjSMDaARMJjFLqDwo9a2X8vSKPx2v81pBMi+bCrzqyOYTEKNnwfeMYRPloObiLCvl9O18JFttT9Z/UjN0JZBU+yW5H75b/q/SfmQU/iUvokPDgBHalg0l102SHWcxBQhJO5k93jYATWA==
-Received: from SJ0PR03CA0262.namprd03.prod.outlook.com (2603:10b6:a03:3a0::27)
- by SA1PR12MB8599.namprd12.prod.outlook.com (2603:10b6:806:254::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Tue, 15 Dec
- 2026 16:56:18 +0000
-Received: from BY1PEPF0001AE19.namprd04.prod.outlook.com
- (2603:10b6:a03:3a0:cafe::7) by SJ0PR03CA0262.outlook.office365.com
- (2603:10b6:a03:3a0::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 16:56:14 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BY1PEPF0001AE19.mail.protection.outlook.com (10.167.242.101) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 16:56:14 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 08:55:46 -0800
-Received: from tholeiti.mtl.com (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 08:55:42 -0800
-From: Petr Machata <petrm@nvidia.com>
-To: <netdev@vger.kernel.org>
-CC: Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
-	Danielle Ratson <danieller@nvidia.com>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, Richard Cochran <richardcochran@gmail.com>,
-	<mlxsw@nvidia.com>
-Subject: [PATCH net-next 06/10] mlxsw: spectrum_ptp: Split up mlxsw_sp1_ptp_mtpppc_update()
-Date: Tue, 15 Dec 2026 17:54:52 +0100
-Message-ID: <49faf396fe043d4eccd65ce9d3fa0d8cf1104402.1797352127.git.petrm@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797352127.git.petrm@nvidia.com>
-References: <cover.1797352127.git.petrm@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ens-lyon.fr header.i=@ens-lyon.fr header.a=rsa-sha256 header.s=2024 header.b=0fxzqKgg
+Received: from localhost (localhost [127.0.0.1])
+	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTP id 13EC72219FF;
+	Tue, 15 Dec 2026 17:57:31 +0100 (CET)
+X-Virus-Scanned: by amavis-2.13.0 (20230106) (Debian) at ens-lyon.fr
+Received: from lxc-smtp1.ens-lyon.fr ([127.0.0.1])
+ by localhost (lxc-smtp1.ens-lyon.fr [127.0.0.1]) (amavis, port 10024)
+ with ESMTP id Yneezz9cAdPA; Tue, 15 Dec 2026 17:57:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ens-lyon.fr; s=2024;
+	t=1797353850; bh=1T1ydwzqlS6F0eBa1uRTcHDzmlBUIAjx1IKCqqlvbMw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=0fxzqKggESnjDPbilauuYxaTFxCjQZZolDY+LbgZtzgsLCE3krN533agVZKeLao1m
+	 +oott1+a3oOvpip3YfnhNmYLNBKXn4uKuS1B0WrrBB5t8LWtJULYBFOzIUlWMcFjFx
+	 rGQGQ2LPOb3qlvuCcknhh2ed8OuiiOTk98lTatpJrLry8I3rzFJXI9MQP5AUakI9Nn
+	 nKLj+XAacjg/2VVOT25OQh6VuDigmNiEJv5NrtWYK2xQQlFq2jtVQBpb+WCRxsIM0g
+	 5Z/EBRA5ArVvo4jzr/urSSMo/iWletBxCv2Rvd4LT9SQwbiISnUDHEEOYZ3ZmBOHKD
+	 01wiIw1v3ZUyw==
+Received: from fq-codel-lab.lip.ens-lyon.fr (dhcp-13-199.lip.ens-lyon.fr [140.77.13.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by lxc-smtp1.ens-lyon.fr (Postfix) with ESMTPSA id DF07E2219B0;
+	Tue, 15 Dec 2026 17:57:29 +0100 (CET)
+From: carina.deaconu@ens-lyon.fr
+To: netdev@vger.kernel.org
+Cc: thomas.begin@ens-lyon.fr,
+	jhs@mojatatu.com,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net-next v3] net/sched: fq_codel: choose random fat flow to drop from, if multiple are equal
+Date: Tue, 15 Dec 2026 17:57:28 +0100
+Message-ID: <20261215165728.2151-1-carina.deaconu@ens-lyon.fr>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,152 +80,110 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE19:EE_|SA1PR12MB8599:EE_
-X-MS-Office365-Filtering-Correlation-Id: 879c7168-c0d3-4c8a-1617-08df5acc546b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|56012099006|11063799006|261009223027099003|6133799003|18002099003|22082099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003|261021123027099003|261028144727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	wrzYcQqnxv3VjKhvOowG42LE0fDuwu2Gz1mGcKNafSXsiR6pEVE5EVVYpa39zlvOlJS20h4dxV/nhaO0di1wwH5qUhfGsPb+gbg2qNhhCrPo71PdN1aiaxe7gNMPVZFHB1QQqpyAx2tv8MggfYztNwcAMm3wjZAACS+nOfnHYgMhBiUqAZTn+VIzAhQmW2/+aLXtufgFD1I6jT4oZwleD0AhBgfJBnoKjwN89pPqECI9are5TLDb2cxQhXTmw7CMQU3KWfgi86X38TwrZoTKVtzrqk5eXNG4w6UMYGCsGD0KjBBPEjESVxVWKgYCUtcVpEL/9Cx5N1CljpU3Yp6DXAFL332rpz6jtlYPX1q2T8cQmvX6GIGVxZMXEaggC6+kuJwGhxFpOt6YT1+zqoaZYj2cK8R0wB8oiM7KgGRL1iP9gQe15vOe9JCDLhecYAoye71egambhbaygWFGEkCBCZ7n73qMGAL2f1MjUHc8GjBrNieG19aT0XgYLa1a4kDGyvB83cK3eZuzwdH69Pm3ZdWumrPSh8ipOISsEDVZnfzHDYI/sc4Qy8n918VqGjpEu2iM0QqXw6bHPSNmsHsNSrjYzg4chTQ4jrtlhyuT545a5xlxlbT78e5zKu7pHK9NHjrz0qJFeC+5Q69WJgSsnFIuJSf0tQ/bLJW9RUZRbko5PffpD8ytdHR0mwWaF61mLZpHHrRE9Et82DikI37zNA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261028144727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	7Q5QrdjOQkkRr7fQsFQVPShTmbaXEAPcQ+6V6eQbb3JvzXPDVVjU8jHNd60Vr//ZqxBJASpZwVULxGpDVxr+H+br/QzZvHMF+Fapp/GSuCGSxhrJqAWwyodX1c4oipXONBq9+n2aLdMNrOFNcr+TFZw2sKFeiSuVPEePF2Mn0ory+d7BtQiIDLBAYqqoisWEr6EROf+IVZs49U/Ye+msMUstaOaOkMd5jUFckTsjzkFXa099k88A+KmvaOOZNyKsZGeiI/MmM3uNXU6Bzt1u2SMNEHESvlWxxSXecYhgC5zR7Yd8LXITyo5VyuorMttZXEVvqilJYft+GmzwIQrwiwNRRjFxaRGwzaiE0NMdPZyYkX2/paj8ka2HCt0dyK/Y0qRJyGziGgqQu6EzuzWPZG0OYMvIwiIEPMxH1xKVx0kLn0oxGJdP0wKCxzUvozW7
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:56:14.5656
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 879c7168-c0d3-4c8a-1617-08df5acc546b
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF0001AE19.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8599
 
-mlxsw_sp1_ptp_mtpppc_update() today serves three different scenarios:
-an enablement flow, where hardware parsing depth needs to be increased
-before enabling stamp collection; a disablement flow, where hardware
-parsing depth needs to be decreased after disabling stamp collection;
-and a simple reconfiguration flow, where parsing depth is already
-increased, and just the stamp collection configuration needs to be
-adjusted.
+From: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
 
-The resulting function is already a bit unclear, and will get more
-unclear still as more error handling will come in the next patches.
+Original bias: When the FQ Codel queue capacity is reached and we proceed
+in fq_codel_drop() to drop packets from the "fat flow" (the flow with
+the biggest size), if there are two or more equal "fat flows", we always
+drop from the first flow found (the flow with the lowest index).
 
-To make the whole thing clearer, split out of the function two
-helpers: mlxsw_sp1_ptp_mtpppc_enable() and _disable(). These just
-capture the corresponding flow as mlxsw_sp1_ptp_mtpppc_update()
-implements it today in a separate block of code that will make future
-changes clearer.
+Fix: When searching for the "fat flow", keep a candidate count and, if
+there is more than one candidate, choose a random one to drop from.
 
-Take this opportunity to add the missing trailing \n to the netdev_err()
-message in mlxsw_sp1_ptp_mtpppc_enable().
-
-No functional changes intended, apart from the added \n.
-
-Signed-off-by: Petr Machata <petrm@nvidia.com>
-Reviewed-by: Danielle Ratson <danieller@nvidia.com>
+Reported-by: Thomas Begin <thomas.begin@ens-lyon.fr>
+Reported-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
+Signed-off-by: Andreea-Carina Deaconu <carina.deaconu@ens-lyon.fr>
 ---
- .../ethernet/mellanox/mlxsw/spectrum_ptp.c    | 60 ++++++++++++-------
- 1 file changed, 40 insertions(+), 20 deletions(-)
+Changes in v3:
+- Initialize drop_idx to 0 in case it is never assigned afterwards
+  (fixes warning reported by kernel test robot <lkp@intel.com>)
+- v2: https://lore.kernel.org/netdev/20261211181054.3255-1-carina.deaconu@ens-lyon.fr/
 
-diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c
-index cbe6440e9b27..40a47aa1fc15 100644
---- a/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c
-+++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum_ptp.c
-@@ -1183,6 +1183,41 @@ mlxsw_sp1_ptp_get_message_types(const struct kernel_hwtstamp_config *config,
- 	return 0;
- }
+Changes in v2:
+- Remember first_idx in the first pass and use it directly if ties<=1
+- Start the second pass from first_idx (only if ties>1)
+- Use get_random_u32_below(ties) instead of modulo
+- Improve variable names
+- v1: https://lore.kernel.org/netdev/7336ca91af4536c2a1a96ca60700a815@ens-lyon.fr/
+
+ net/sched/sch_fq_codel.c | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/net/sched/sch_fq_codel.c b/net/sched/sch_fq_codel.c
+index e0fcda26ff62..b92ab9c7e319 100644
+--- a/net/sched/sch_fq_codel.c
++++ b/net/sched/sch_fq_codel.c
+@@ -13,6 +13,7 @@
+ #include <linux/in.h>
+ #include <linux/errno.h>
+ #include <linux/init.h>
++#include <linux/random.h>
+ #include <linux/skbuff.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+@@ -139,9 +140,9 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
+ {
+ 	struct fq_codel_sched_data *q = qdisc_priv(sch);
+ 	struct sk_buff *skb;
+-	unsigned int maxbacklog = 0, idx = 0, i, len;
+ 	struct fq_codel_flow *flow;
+-	unsigned int threshold;
++	unsigned int maxbacklog = 0, first_idx = 0, ties = 0, pos = 0;
++	unsigned int drop_idx = 0, threshold, pick, len, i;
+ 	unsigned int mem = 0;
  
-+static int mlxsw_sp1_ptp_mtpppc_enable(struct mlxsw_sp_port *mlxsw_sp_port,
-+				       u16 ing_types, u16 egr_types)
-+{
-+	int err;
-+
-+	err = mlxsw_sp_parsing_depth_inc(mlxsw_sp_port->mlxsw_sp);
-+	if (err) {
-+		netdev_err(mlxsw_sp_port->dev, "Failed to increase parsing depth\n");
-+		return err;
+ 	/* Queue is full! Find the fat flow and drop packet(s) from it.
+@@ -154,14 +155,32 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
+ 	for (i = 0; i < q->flows_cnt; i++) {
+ 		if (q->backlogs[i] > maxbacklog) {
+ 			maxbacklog = q->backlogs[i];
+-			idx = i;
++			first_idx = i;
++			ties = 1;
++		} else if (maxbacklog > 0 && q->backlogs[i] == maxbacklog) {
++			ties++;
++		}
 +	}
 +
-+	err = mlxsw_sp1_ptp_mtpppc_set(mlxsw_sp_port->mlxsw_sp,
-+				       ing_types, egr_types);
-+	if (err)
-+		goto err_mtpppc_set;
-+
-+	return 0;
-+
-+err_mtpppc_set:
-+	mlxsw_sp_parsing_depth_dec(mlxsw_sp_port->mlxsw_sp);
-+	return err;
-+}
-+
-+static int mlxsw_sp1_ptp_mtpppc_disable(struct mlxsw_sp_port *mlxsw_sp_port)
-+{
-+	int err;
-+
-+	err = mlxsw_sp1_ptp_mtpppc_set(mlxsw_sp_port->mlxsw_sp, 0, 0);
-+	if (err)
-+		return err;
-+
-+	mlxsw_sp_parsing_depth_dec(mlxsw_sp_port->mlxsw_sp);
-+	return 0;
-+}
-+
- static int mlxsw_sp1_ptp_mtpppc_update(struct mlxsw_sp_port *mlxsw_sp_port,
- 				       u16 ing_types, u16 egr_types)
- {
-@@ -1190,8 +1225,6 @@ static int mlxsw_sp1_ptp_mtpppc_update(struct mlxsw_sp_port *mlxsw_sp_port,
- 	struct mlxsw_sp_port *tmp;
- 	u16 orig_ing_types = 0;
- 	u16 orig_egr_types = 0;
--	bool depth_inc = false;
--	int err;
- 	int i;
- 
- 	/* MTPPPC configures timestamping globally, not per port. Find the
-@@ -1209,27 +1242,14 @@ static int mlxsw_sp1_ptp_mtpppc_update(struct mlxsw_sp_port *mlxsw_sp_port,
++	if (ties <= 1) {
++		drop_idx = first_idx;
++	} else {
++		pick = get_random_u32_below(ties);
++		for (i = first_idx; i < q->flows_cnt; i++) {
++			if (q->backlogs[i] == maxbacklog) {
++				if (pos == pick) {
++					drop_idx = i;
++					break;
++				}
++				pos++;
++			}
  		}
  	}
  
--	if ((ing_types || egr_types) && !(orig_ing_types || orig_egr_types)) {
--		err = mlxsw_sp_parsing_depth_inc(mlxsw_sp);
--		if (err) {
--			netdev_err(mlxsw_sp_port->dev, "Failed to increase parsing depth");
--			return err;
--		}
--		depth_inc = true;
--	}
--
--	err = mlxsw_sp1_ptp_mtpppc_set(mlxsw_sp_port->mlxsw_sp,
--				       ing_types, egr_types);
--	if (err) {
--		if (depth_inc)
--			mlxsw_sp_parsing_depth_dec(mlxsw_sp);
--		return err;
--	}
-+	if ((ing_types || egr_types) && !(orig_ing_types || orig_egr_types))
-+		return mlxsw_sp1_ptp_mtpppc_enable(mlxsw_sp_port,
-+						   ing_types, egr_types);
+ 	/* Our goal is to drop half of this fat flow backlog */
+ 	threshold = maxbacklog >> 1;
  
- 	if (!(ing_types || egr_types) && (orig_ing_types || orig_egr_types))
--		mlxsw_sp_parsing_depth_dec(mlxsw_sp);
-+		return mlxsw_sp1_ptp_mtpppc_disable(mlxsw_sp_port);
+-	flow = &q->flows[idx];
++	flow = &q->flows[drop_idx];
+ 	len = 0;
+ 	i = 0;
+ 	do {
+@@ -174,12 +193,12 @@ static unsigned int fq_codel_drop(struct Qdisc *sch, unsigned int max_packets,
  
--	return 0;
-+	return mlxsw_sp1_ptp_mtpppc_set(mlxsw_sp, ing_types, egr_types);
+ 	/* Tell codel to increase its signal strength also */
+ 	WRITE_ONCE(flow->cvars.count, flow->cvars.count + i);
+-	WRITE_ONCE(q->backlogs[idx], q->backlogs[idx] - len);
++	WRITE_ONCE(q->backlogs[drop_idx], q->backlogs[drop_idx] - len);
+ 	q->memory_usage -= mem;
+ 	__qdisc_qstats_drop(sch, i);
+ 	qstats_backlog_sub(sch, len);
+ 	WRITE_ONCE(sch->q.qlen, sch->q.qlen - i);
+-	return idx;
++	return drop_idx;
  }
  
- static bool mlxsw_sp1_ptp_hwtstamp_enabled(struct mlxsw_sp_port *mlxsw_sp_port)
+ static int fq_codel_enqueue(struct sk_buff *skb, struct Qdisc *sch,
 -- 
-2.56.1
+2.53.0
 
