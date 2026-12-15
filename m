@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328209;
-	b=XosboKEF6fy4Fjg5AJKKeqOvbXoxCMHgXj+c4PgB4cZBZ6BW4C5iK/EZeFVegW3sjQaU
-	 L0BxN7X5Uc48VTTJ8sJeVPjv+Ulm2IHiUDUStFJcbNiOSKYEXILGJoLkpC4kdfl0EE1hq
-	 bWgLtoq5CqnlH605fhxbuxl0M97MS0sokTPh749D3tKklIAJqBST4wIjgw6r55q3WacHD
-	 BCk2+pdrvRNyw/35JbSvGC8kkw8gFzkXjOK+JitLrrzL2fE3DYgDN7GaYTAnaorZcjRon
-	 Ojkjg06I2D5XbG73eQ1Ot2jiCoDKBr2VwNEUwhMz3lXeHm+TYFinRUum4/xK9LM7+8g==
+	t=1797328224;
+	b=If3V+JS15uVejWtcdCVB/qUWGZ6V8CS90ImGsypYQoRdz7BS5Zgjt1dfhryxzA6ayL7x
+	 1lh7Pw0aFvPvEzf+yci6bu+e2Ftv2EuzFv+h+8XatojUSbDyKn/XJ6mja6bH+3YySB5qG
+	 1voYJDIWn0nHJWhBp57NzPSwdzGp2oN9vQxl0eWPSSq6vk92nxEe9IbjO0L4bGRzfq8mC
+	 UDT+UbyKa5+vHTu/ReZXaXySNUxvXpDViHmKhMsPBgpamLBMBlv1EpQji0yuZYryfPDFd
+	 3VBk01hfWIn0ofgMLKlftmpUUek3Kr0xEKmSFlcF+T1MTPr7v5O2LFBhDD21aAigLJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328209;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FFbYwNfowg9/PRamKNqzSO0jAw46d4je60DLnVVeNbY=;
-	b=CZOLJty+brrOXrB9VOuIr7MqPVLeREKTgIVJeswAeAt14g6kVUZjm/Vw8yaoLr4BJZBm
-	 pZP/2JiqNdWgouSjAEzp3iNW3+nl77k/+0JxYW6VQEfomOrajoc+ChOk7IARoLWRSXQIE
-	 dmr63cdqKuuiCxE76pnpQ2k2kFTDLxXyRcYp27hEFZKCtoY7etOhW1YN8x6Win5WRbCOY
-	 p0H1AREYxXiE92RNqCfKfxlrrpdel8bgv1SIal9ceyQOOMElATnK3UqKCqMMykOIBvCg6
-	 bP/rmqJbZ/Pfmj9YhmGOv1hvOzQ8BZtnSfmVpiikxSMdrWzVzvxqHPVsekAbxtzqhaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328224;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=iemMl4IabA4RI78fA3mPlkKxjfQAwxw1I4TIjhVvzgY=;
+	b=x//zCGIaO5ghMxb7uyQzDVYuZnOdua4B2UnoVtfdTZAGEG6DHbXAmWjs7cFxqDQfikuv
+	 igE/LK6jv6tAaoUMtAlDy2rZlTvWYinDa3g00ARHkhn5fiUiKiG8FrsCgqxjBHZca8qzP
+	 aF7/AAZcs5g7e31/3uoOglWFb2kjakz1iSc4khSW/fxgxFH9sHUU5aJlAEZY6/GX2KQ0+
+	 uLJPq4X3jfHIIr/7ZOSMDeqhA+7h1NqxTR7g1mfn1ljhj/Ua76fcr2S8OtQ6hlvrryVeX
+	 XW++99FbMrxTVNaC3/biwzqKmH8cm0YWpwWVMSjnrFUWtoC/Fyxu7JwU1OsH4b2778A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rH6q29/n";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U0qtnppF;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2861A606A339
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2861A606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338E2606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 09:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338E2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rH6q29/n
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbe5374f4fso495045e9.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:50:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797328207; x=1797933007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FFbYwNfowg9/PRamKNqzSO0jAw46d4je60DLnVVeNbY=;
-        b=rH6q29/nTSLcQlsH+SNLzxm0/VlLR+QGo4qqH9LX7grw1YE2g2FdSeiplwgGQRKC7m
-         dQXBN12VkkKpbno4AYW0c9hH7sp1EVKLh0lQVQ8jk4NK+f+c29nH9lxWFlmm11TitU0h
-         d0gN1QQ/2P/gU0AZ4JJ6dwSC5l3tWrA0Mf0ZnHA/FMW6pWFhkl7/bPIMQpOPHt8zVhPM
-         WAdyYxjKvuWxvsbiSRwzHLE/MhljO1Tij/cDWUVkRAdmq6NDJAzj22KwN1GVmpNQyYeh
-         xnLkU4t7zh5GJjQ6PO/Nx9QxNCivHdtunFH6wk9616YTac/LxtcBqGemYUfwntRVqsFh
-         uedg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797328207; x=1797933007;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FFbYwNfowg9/PRamKNqzSO0jAw46d4je60DLnVVeNbY=;
-        b=t15JaO1ZULv4uAclIF4zuryr+gZPWoy1ISQySStJ7pEiLS1uXR27NyG6lXlqS9yt+x
-         tLgF+kAmfXOqUBH6I6bNvBHsKMT2SGnHITej9IX7N27OBgEzVRBgUZeJ9thmoqaksLQd
-         inmhjOPCE4LFWKXRp8SaecPSgp2m7OQt/d35wRoKvwjc8mAMKAzrJtXq5Undq9n+OjJp
-         +YbJc2NeFtV851rRvTUOGUCOX6UtGX/wR81wwpIjcwGmMXVdud6xCxeBcAYksBktCK7J
-         df/lt4+MVzKRV3ReNrp8jZ/Xm/FDs9fDO2vChShgSbivvAjY01K4ufvm4qJvzFQbfF89
-         atDw==
-X-Gm-Message-State: APuU4Z8D8x7MlQh1rfti46PKxxeraf+/RnIKukUQj2YtL6zhch6kaPhI
-	G4B5m2qc/aQ1lc8LXDzPS7dfXBCMoKs53U8WpJi/p7WnmzMBr7wCyEaOADQsWvmHPiQ=
-X-Gm-Gg: AZFdTZdimGivXUgDoeqjxiKJk63NJ3Ou2tvvgDhVW6p2GqS4XBO2v3kIrX0go1bj8ez
-	xbaZZdtWpK6iY+sXVgqBUysrwwIqh7YN6HoGm0WWwpfG9wUR8hinBRpf6Ag+0iIcSFOtvRCmqGL
-	XiwEAS4tN2GtAY9sOoLR74ibeqnFF0j33rLbkEAHFll691zGAyNLa/4FXPCOhycLd3HonAVrXZ3
-	0G/g2fG6NmM7PTfsJdjqcK39f5j1VgLc/8+W8IeTMKlmRBoMWJHj4elhhLsQTLgoaK31aneuDeB
-	IEYno0IpCnHFnsj+LQFDaWAfrumEzOR6ParaJ9lhRdXsorW0hIqb50N2Z4/KlTDEzAIB5OxkeSH
-	L7pOvLzcwldYBp4BggPw80wasp+bihUpsPy7TxXxvd96oa8eHyyUreO6Q26zzkIiFSnOpu1STFw
-	rdgWg6f7pyHTbET75DlW0kZFI/Ul/q4BHWAr63cb1DD7LcE4X+124h3R0T+hcx7LAAeqIdeOO4t
-	3Jkj8LtzDO+k2ZhUOPp+U2tQ/E4CnGXBjWNecQ5ehidxSRoQsDnVuZ7VlKyAIT3MGJ+Cvl3SQTR
-	Mngg6J5W9ZayfhpNNTV2ojukkS76F80sXNWSSxJXLPwfBXZuqQC/WrAxE2w83HIKNKSuzDNi2Zr
-	qnDxrPIr17qmL0FPVAP6bK7FPmbXgOZQIM3wYwVbo0U2wy5NygvnGmHlNYg/LtPyCGfAC
-X-Received: by 2002:a05:600c:524e:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bd8c192008mr24052655e9.2.1797328207398;
-        Tue, 15 Dec 2026 01:50:07 -0800 (PST)
-Received: from [172.16.40.116] (host-212-114-211-252.customer.m-online.net. [212.114.211.252])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm44301545e9.14.2026.12.15.01.50.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 01:50:06 -0800 (PST)
-Message-ID: <c57e08aa-5b14-4ea4-8de3-076bad6f0310@gmail.com>
-Date: Tue, 15 Dec 2026 10:50:05 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U0qtnppF
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 840E9C08CA6;
+	Tue, 15 Dec 2026 09:50:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DF2E060080;
+	Tue, 15 Dec 2026 09:50:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37368103C1CAE;
+	Tue, 15 Dec 2026 10:50:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797328220; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=iemMl4IabA4RI78fA3mPlkKxjfQAwxw1I4TIjhVvzgY=;
+	b=U0qtnppFSbftGgbqYX9OSeq16H4vsKceea+neWqArs7/YeD172uBGAbVtci5Mnp+Tn3TNJ
+	asNrKCjSub0vKL+MN44GxDqTeeME+umvq2oSpl2JUoe2XybJBtJJ77xGUPGResXsAfzUHe
+	MVtw/YcR1yrY1WCEff7cVp3jPJvCoC7ygP9RpuLGEDP07RabmHwGOc97fTvjlUG9f49BPQ
+	apC63Hs2lvK0Bo/H5AZJAD371q1AluAEcjL4ButvjN5siNAkbrGW/8XbYXGaQw3lmJn83x
+	GVUtfQdRKuGIEv0FfWpY7OqEUkE/XwHDlFRiikoKamaBd0Kbfq18aIrPxD7VZQ==
+From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+Subject: [PATCH net-next v3 00/10] net: pse-pd: Preparation series for
+ supporting the TPS23861 controller
+Date: Tue, 15 Dec 2026 10:49:55 +0100
+Message-Id: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,67 +63,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v11 3/3] selftests: net: hsr: verify segmentation and
- ordered forwarding
-To: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
- qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
- bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
- liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
- lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-References: <20261207213652.1989-4-xiexinet@gmail.com>
- <179693874679.3148.16785131524602559735@kernel.org>
- <f3b8a801-6ee2-42a4-8cf2-e06ceda6a3f4@gmail.com>
- <willemb.34976ac9d67fe@google.com>
-Content-Language: en-GB
-From: Xin Xie <xiexinet@gmail.com>
-Autocrypt: addr=xiexinet@gmail.com; keydata=
- xsDNBGpiHugBDADJ5KuJaOYfUx7TGbRw0UE1km4dLnJomCSNtgq2T9BqgZ6TRPEy37soAmW3
- XxCPvhfL6CPLldzy6O6EkUD7/8zlbQP1DM6gUIQUyKxxkb8uR+oCogDKjsxt0QPycP/dR9fk
- SL4qKReprnkOOcGeLahLHzofVdn46mc5igCBsAA/PPSpo1GqsfGk+zYV97rSVa8zhnSXsqZ/
- 9DbUfQynZKVqYN4tm1B30JE5SEWDCko95Qw9fAORX2W356MOQJGr05z9qMSy7CkF7bAUkziG
- d6ZSPsGEsel5jYByP8ZvwQ2A8kdKpRy8+zQCaC+vEotTH7Fs7SIzE/Z5mEVIi1xQqEzN1rqG
- BW7KgzRDWjw8lKsoBbxv20nfhUzuZLan2HzUJ+LxZ18Os4zkWg9sxHgMi+AGqn/+0ppbDcOH
- 9Jm072/xA7O1MCXLgr4FOP+4PJH1vcqU+0EZVz7KCjrwkdz+l5Ojso2FLXq2MGoqWGShIsDV
- bF1JYpgm4spdPbnISkidUC0AEQEAAc0cWGluIFhpZSA8eGlleGluZXRAZ21haWwuY29tPsLB
- DQQTAQgANxYhBAHOahKZFnMu2n/CxrTrSufyPi3LBQJqYh7oBQkFo5qAAhsDBAsJCAcFFQgJ
- CgsFFgIDAQAACgkQtOtK5/I+LctmngwAlmrGPWnWxDW6PSJeR9SM0faqwuY33TWAE35nshm/
- EEkBgpVVhG4z4Cdy7L+6TG6NHVDnvl+IHLyyOZlL3LQPQIpiKVgo6jHmm9TF6mK+Vo3nsXAA
- uSJYu9iY9Aywmy2JVQ15ttQ0NfcoZ0sV14bT7pSr9zXB6D8p3XA4AQI6IBeLvj993Z1+tPyC
- 6BJ+2aWWLBx7xGpFo3X8dhjS/Lm8QoietKbI+ACefKKCDNiM2KG53P76wdXJp52u4dqP6eFc
- +Qv35QefnALoPkOGQEdd1qvUycyZhuaCj8h0AxDu7bL3G/IM8G2K8qsbSJuui8zCSZ9b/QZf
- H7u1nevPOgxyWC1Pep/TbRZ62ktn8lrmWA8PZjuaJJQGjahuK1GgTQZNG+7DB7NwjLr6aXIm
- JirtT4FeR+IUovvL/ll+VHzpGpFbgXz4GTsWsikQkT1huFSB8MRLlWMXdAKblL96L754j8Z5
- p/YV26YTppXI56uJ3XyOwZSrfrK1pfqNIp2Yr9vUzsDNBGpiHukBDACePM1YZ1FvAiFay/2v
- KVDNpuazmpVb1CBFy+rqM9HcuHe+5CuxLd4RI4hb0qmjlm5Vi5M8+AuNB/wi/f8oDuhJwlMn
- v9L0lfgpRRdShnB26hnt2wWwWFgOU3BwymSruxhEYq+eIjjxCAo6yW7Qm+ArZ+riETMI67sy
- ZyLx6o4yRiWxOrh1nhwV/f6PIOl+Iv4yLAG3eFXpU7/EZpim610bKMwcXEpiRkf3NjiflIha
- adoKHV0LCiVNrU7r8TICjjnugpl1tXAR2RlaRcSxmvOzrXY2O/xBLpwPr5erbdk8RCaxUzS0
- kK0hw+/On3Sr4Z4gtLl2xtDkjRh3KQ9ZqMPrFD/5XOs842ueNivwIyAf2kQJjKfJGWc771EM
- 0ZWo1r1AthbuM+IeN5QM74rMJxaf5WyDX3ZeqBA55fCJGJ3zrp7Tqeoq8DYufiNkppE9S71z
- Cvxva2f8mUWTlTUf8s33sRD7C87XpT0whKpn1I9/nJB9Kb0dKyRCdcsT4o1ynxUAEQEAAcLA
- /AQYAQgAJhYhBAHOahKZFnMu2n/CxrTrSufyPi3LBQJqYh7pBQkFo5qAAhsMAAoJELTrSufy
- Pi3L/iwL/3aoCeq19Pog3fqisRyEZeX8pXw2GYlrJWYoM0mQ1USaTpdsMwCXaoFMoSBqid0F
- VPrqlH4bSIEEAzVmFPX0NjGhREDMrQ9eR5S9yqSpBvX+hz+xgpt4NOPhbVQmV+9f4lX9TJT7
- GOO3EX2eeokg6ZAISycCAx7srXuc8oyRTJtnUQziH9GXrEeon88LHf1QHg0Z0sL/c7DfDqvW
- 9924M4ngQAZ8RgCBGZocoWuXCemSPkfQVLt5DzycSgSQODhbNSEmr+jb1V9Svf9D9k0CQfEY
- cB3uwOHWb6Z/yaEARbGZPSPn89YjXBncQTpgSvUM578b5x3pKi6PjZB/hwtUsRgrWGWoIwRi
- +ZmcHnCzsuo6uuNYX8VvmWqYsVajykjnpjdCGmU89QUsVmrtnDPBrfr8VVJcZPnCJhE595Pk
- LO29Oj0au9kr7kMW5Q+fBeHj5zz6VggAaRRU74/sgtwLODBWESPZ9LqUUdB5L/XbrSq2VDlD
- sNySbH3veZ/55EtlXA==
-In-Reply-To: <willemb.34976ac9d67fe@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAEMNIWsC/2WNzQ7CIBAGX6XhLIYFC60n38MY05/FYhSagk1N0
+ 3eX4sXU45fdmZmJx8GgJ8dsJgOOxhtn4xC7jDRdZW9ITRs34YxLAMapxipcQ++5KCRQ1FWpBGg
+ GOZDI9ANqMyXfmVgM1OIUyOV78a/6jk1YdetvZ3xwwzulR0hEqvC/ygiUUdUWgjMhywLUqXYuP
+ IzdN+6Z7CP/5dWW55HPZdMKWemDkht+WZYPshFK2QgBAAA=
+X-Change-ID: 20261102-feat_tps23861-efa9731f0151
+To: Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
+ devicetree@vger.kernel.org, 
+ "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Netdev Sashiko <netdev-bot+sashiko@kernel.org>
+X-Mailer: b4 0.16.1-dev-17221
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 15/12/2026 03:21, Willem de Bruijn wrote:
-> These are deterministic test synchronization bugs.
-> 
-> Please make both deterministic in v12 and add
-Thanks, I will fix both and add CONFIG_NET_SCHED=y in v12.
+Support for the TPS23861 controller spans more than 15 patches, so this
+work is first sent as a preparation series.
 
--- 
-Xin
+This series introduces new helpers for conversions between uA, uV and
+mW, adds VDD and VPWR power supply and performs some cleanups and a few
+changes in the TPS23881 driver.
+
+Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+---
+Changes in v3:
+- Add a new patch to assert the reset in the unregister process
+- Add a new patch to avoid a theroetical int type size overflow
+- Add a missing header include
+- Link to v2: https://patch.msgid.link/20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com
+
+Changes in v2:
+- Update the vpwr supply description in the binding.
+- Rename the helpers
+- Move the sleep out of the reset
+- Link to v1: https://patch.msgid.link/20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com
+
+---
+Kory Maincent (AddSecure) (10):
+      dt-bindings: pse-pd: ti,tps23881: Add VDD and VPWR regulator supply
+      net: pse-pd: Add a voltage check to avoid integer overflow
+      net: pse-pd: Add helpers to convert between mW and uA
+      net: pse-pd: si3474: Use new mW/uA conversion helpers
+      net: pse-pd: tps23881: Use new mW/uA conversion helpers
+      net: pse-pd: tps23881: Clean up register defines and comments
+      net: pse-pd: tps23881: Factor out power policy configuration
+      net: pse-pd: tps23881: Use fsleep instead of mdelay
+      net: pse-pd: tps23881: Add reset assert action on unregister
+      net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+
+ .../bindings/net/pse-pd/ti,tps23881.yaml           | 17 +++-
+ drivers/net/pse-pd/pse_core.c                      | 41 +++++----
+ drivers/net/pse-pd/si3474.c                        |  6 +-
+ drivers/net/pse-pd/tps23881.c                      | 99 ++++++++++++----------
+ include/linux/pse-pd/pse.h                         | 36 ++++++++
+ 5 files changed, 126 insertions(+), 73 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261102-feat_tps23861-efa9731f0151
+
+Best regards,
+--  
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
