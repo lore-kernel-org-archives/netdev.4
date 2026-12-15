@@ -1,84 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332891;
-	b=XBBfMp/kTtGOkATKFQ3GDck/LFUut7H/nTcK8yjvWjxhLjz77g2HQucf8o0+7CUnfHNR
-	 ZC0XDzPakbH1Mw+hwyk7tPXJTGgEhsZ1KIcubT3rdMriyl2Qm/pCVM9dSdPegIjFJpDxB
-	 SBZRLKXEmQoqk/0r9TJuC2TbVKiOBDbgrpKhD6ncPYTM5UB+8DWqtYoJ10PNYYO0QnuIN
-	 9Yribgp7esFZtmjEyuqg6cPM1/DElJKtjoyaSXqN0O29QAT1I5bu6USK+4oc/O6RdDbJy
-	 nrWh0ePJOghN7Eqnp2hXEezAhBfebCP54u4wiWvqYKg6UNQcH9aKuTPY3WFfCzR2mAg==
+	t=1797333122;
+	b=Uy7gOTMevLtAm/tdD+nTCK3R0dVpbXoKRl5mKush/pG/7HlvNqub1rm91Hy4f/+zGPag
+	 dx8E7eBU2dExKblSN8czKnZgZAVMRySxivWA1JUYXE9sBTkIonD4zVvgI68Z+1GeRe0xz
+	 k9A+OH8TQxkLmB+YBtCEViT5lSaDWhYSr5Qaf7qUpTxLWwHPuJUIQ531J2ILf0M2b4NN1
+	 YgyIP489Jq2GiXo1VuJjJaLPl9kOe6eCKXkNc38qO6SAwPMyld4TrzkQ7J9F4u7Mla278
+	 h9tSDnZr4VdJjh84dy8qeBdliMEqG5DIp7dzBx4yp79hkfrh93aAcHC8pJz1EtC6lcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332891;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=dr1WwXs4c+fQqeYweIMNxF5VwCHQXm65z1WAT2yLTas=;
-	b=J705CmhEDUVIT0bvSBGoEX5+MyLlPXc4dwpl439tJIpaY41JfCOQRFSqrclP99wrBzOD
-	 TYAFDxdn/QHusizKCHBy3TD+poLJ8Aog9X+DvT9G0ftLTUSQMoK4aX5npLQ0tksTqgw3d
-	 HzXD+k7I3FT8p08QCcaZDNGx9/ZF2NZRm33LngfVKlUVSGaKB8aw2s5ggq9JFCX0qcUfz
-	 KXmerioNmQtErI9h0l2m0f8VejF54PRK71YTdv1mK9z70fWhgcdRU/3rKKdPKrMcCnu73
-	 mVJ7cb9/c20j7gKH/i3Mr+iNgkmhvh+CUGYwdZQY5qb6cfuT37uoHY8SJTcRiDZJo+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333122;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=hfj2mKfdWQRsd+BTjpDGWZCLYsO2nfiaH3yxA58Xoxc=;
+	b=oq1R9DoLwZyUdMmHQYxoaNv4gDNVbd/V7Codzu2mZ+cmMJDh+mdtnXT8eoNh0jLItuFm
+	 vA5KSz0QJP8KJnTnRUnIfCAHRBCfH0PRmpu8w2sqENEZJP/ba/fjgRxWWUZ5su3JOk3HU
+	 1tRPTbTpEIgSBL0qZX+sWc+Q+1+xVNT7A8jrVAmeQ5eyt5v++e9YL3OTUtZBhU379DXwl
+	 FsoJL/pq0kj6lOza9mbPBVlYEYI/9wiXP1okhXfY/7JZVf/RsWUSx0X1F0ObTe0iP6O77
+	 84Nig9BRCQltLlo/JOuPqA9wg860BsUpZ/ol8o74pLVO/ksp5j5qI+Cns5JP6+mgWQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lLnxPNlA;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pwyWdwvS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=epq95FEL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD24A606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:08:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD24A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12110606A31F
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12110606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lLnxPNlA
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9213f004a14so5744306d6.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:08:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pwyWdwvS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=epq95FEL
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFA3uPE1465427
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:12:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	hfj2mKfdWQRsd+BTjpDGWZCLYsO2nfiaH3yxA58Xoxc=; b=pwyWdwvSLBxO+imX
+	3LextkUd18Sm5NswVXkTPGP1+eg6XwVJUp76Yyi+XlxzYlco/5n6ltlaVrKiIlcV
+	nlDDsWfZwVsSPyAdFGw4W/ofSslORJEr+mhAYmJVQtD9Rgk63bkLWLQoPYz427y3
+	Mnx00AcIGV37cY4tO5W2Hu+ylM4KuMPKcr/shsd9+kg6+eYTetbVfw2TNB5ixJAJ
+	UMuM98RjoehHEPpm1Q4hDFj1icPe9m2QCpKo2agAi27YfCrwhAYxbMGqIdY586rO
+	mojrxU4fjInumluPDI1MddrH9xmKK2CVRqj7dnB1g5nfS9l1EFz84zD0cFiLUiO3
+	7k/unA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy41jdk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:12:01 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5c5797c3eso667040a91.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:12:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797332890; x=1797937690; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dr1WwXs4c+fQqeYweIMNxF5VwCHQXm65z1WAT2yLTas=;
-        b=lLnxPNlAf6b12KUV+ei5ZMWOYwSh11AwOaRDq3xTm51XB2J48xZZ4OOXztRMg/wu6N
-         rVBGRGCPj3TAv3bsXOfUJKoKPadW/sxyKmxZ40KuQgC+g+tKkauiE2QjrHMJcmlmBqW0
-         bvqeUILpcs3t9+8kgMFOZtI15KeSJL0N5i3Fmc4Athj1fQUVylwEK8BJgCNkl9JGYvsR
-         zoirT24YUapB+XTZ78EUofoGIRS+83QQI+wJaEfZEn7su7OG3a52OHXqjzOtlj49+TDu
-         91wfeRAxdi50mP4Gp7acy/Nxc90BslEyqbKq0XYSUwMwRdqqv7XoLNOOjvIZIwizTirU
-         W4ZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332890; x=1797937690;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797333121; x=1797937921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dr1WwXs4c+fQqeYweIMNxF5VwCHQXm65z1WAT2yLTas=;
-        b=u5bCbxwLcA0P6JcRgVJT6WXU0icJD+bkVSF2XP7hGGpLT5FLQuzCuexXSjrBKdP8t3
-         lu13SUD6pFC2lbAAAdixVa/rbIQOnGirRNfMpnEOd4+DN39YNyKOwPkFhaDXjOmk0OL0
-         H80DDsjyTFhfbNk4H+aOBKzwTTC94AA3vMRxisLc6y2d+rFUi8cAggNS5WakNSpLM3xg
-         7ZLv3dkSIVwl4xgKqTUyW5IyKnWgiUhP1sbsgO20Q5Ko3b2ADbkoSKmS3ER89IBknhFC
-         +cckQO1qshqS/Cq6g2VJHEdfG6CUSYWmIItTXfwCttoZwdbWr6PyalB/TbanCCW5/kae
-         cpfA==
-X-Forwarded-Encrypted: i=1; AL+hErFj3KMnaq7LUwqJmNTFKwQdWRRZ83THNMskYotmq6Wgb6YuGjTPvV3XWhiCIg1JDsNmXNjC5qw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsoMQ5L8gmqlAObrh2x5rI7YPC2tjN4VEfDa7QTLet/UswK61r
-	lU42FgY1PudnfzozWy4gnRFYut+O4HbDdlCLfGjk2Emo31fqRUNPHF+O
-X-Gm-Gg: AZFdTZflYYboQdjmdUcAW4iXMqOnNAKm2EEO5PmQSWoYWgqvDmV5qr0wcVbYWXSEI2i
-	wD/VpNxAnc5U3ySAR/bTnV9r7Dsq3fXlPt0piv3WgRjW/B4VzF5odOGdJeVRECuN8a4XhGlNgSa
-	/F1O1tXywmGc3XzNvsO1zjYIbreH7bwlvMT61zyi1tXK175Xgxz//VA6vrickz8PDVzH+ZlNLAO
-	NYw1WHpdVivlR/K2GamWJ+6spl8p4bRGqU+2LkhLYUPEY/1bnV5El/uHNe1wT1ga9e+Y9VztMN9
-	Ub04GwM3V4vTm2xvn1Xq4OP3TyQJpO2i8GJeyNeNjjbe8VYQkEFJ+wua2mdlEQRV9IRsBURiUII
-	4rZYMIRonzI5Tqb3XxreSDiJ1zziVY/4XB5vZ6/S7LmgcKgYdrGgMqbPHZqWXyem/qAdrVo51qR
-	ahwuCyNFAK3M4YALM096p8fuXFFoJ1AoaKMxBN0qZUq2IDknfZqy7cRWUB5u7ywNxtlPcEexNuF
-	CHjSP20pzGT3+u1HMWKaor+TXc3/g9ZvTisZ3ZZb3v6K5GlvhIJMHw5llNOgSDHXUqPngBleAxj
-	Og1DZDBAS74zhg3ypBaXyGxPINPFuXuEDQ+1nDQMcBlgqG6OP/XAKik=
-X-Received: by 2002:a05:6214:2f92:b0:921:2316:ec5d with SMTP id 6a1803df08f44-923fc0f1787mr165459036d6.50.1797332889605;
-        Tue, 15 Dec 2026 03:08:09 -0800 (PST)
-Received: from localhost ([2600:4040:9399:4000:e553:72e5:7d37:c7ef])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9242b0175dfsm2781916d6.25.2026.12.15.03.08.08
+        bh=hfj2mKfdWQRsd+BTjpDGWZCLYsO2nfiaH3yxA58Xoxc=;
+        b=epq95FEL/HXcql9ReMkIqMk4pOg4wOBjt7BeKany0feSftHegV/RXVodFHfpAv69Sk
+         kzJZ7SBDD4tnbKC9nqHebmPmYCuhHSkJ0H8qmFw0P6C1tRHpGswEG23ZwUzV0vRmxgQ4
+         2tf+0LBWgf5wTAN+UvWsojL06sGZRgWXQ6jGSU8Ye4jI1OIfEg2lGAfHp5+oDanNT9PC
+         gG9CQwrSmbYcgoqPX+aaJu+6eCxn8uovSaf2uKsdJoBANMlzJidT2vGxxuy81uNyvIcz
+         Nqu/g3dwxyYcvtBUDoDWojM44VznXMWq2UGxqjV9zdv4M7PclwX1PQSJJ+IhR3FpV9kC
+         vvYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333121; x=1797937921;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hfj2mKfdWQRsd+BTjpDGWZCLYsO2nfiaH3yxA58Xoxc=;
+        b=Ww9IuGYF99Uz1nzSka34/sIvM9D8hrRPvH4ljhADGYgMSRAunfgIQ3nQiZMsIl92dK
+         xughSInmyI6Ze81GPad18xk19bveHptoc9tcYDD+q98AM9jAyFrcW5BaIwUsiHUG6CuL
+         Qisf2+ZWoWRiIrMDBH86QyJ1CDl3QhTdr6yVZJKnYm7sOdpvCsRB7vy1oXQnaxfuZNAL
+         yz3L6qQ8huzdrrF5/Aoc+dC49QO2W/aksmAy9cqO7E/jjXO10lPwwrQRuQXXbL7+LljW
+         uroyowq1Sq8eMqTyJ4oDxPCGl0fIgPlUSAY2ADf7z20oVntYQDt62Jy0L5/D102C1q4a
+         Y7gA==
+X-Forwarded-Encrypted: i=1; AL+hErEZiNSOhMPESOkKhAYBI4LwbrXarnEplXVNxcqKmE9TvVYaa3zVLBIpOSkKkHjrSvAyfbZvPCs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPeWPWSJ2LHLtrI4olK5gHcUSeYIrcOTw8x3mJs7jyfjKzFp8x
+	unm2/6BrXKkKT9z6NDsrbH8PG+mWhzgDSxtdmbYyPvQw00RTDf96wsMv8voQJMfruRNLgKIRliE
+	WQF4JkwOJB1aEvfqX/iLp03ew8pQFjXfAxyIqSqZV9wVVbnz+Ujz9PZjg/pQ=
+X-Gm-Gg: AZFdTZerRUfQ2OrTAvtrM/MDvYMceuRNjMVYz5g0rgCpokfIS4QSrDlCUCOXCPaCQbB
+	FeuBx252x7QOSvCsDPzrnuWyXXUhspb06TouwMLGlOSLlHBbIrNKY/CmCXl7AgAgui00mQdcVKd
+	X8NXhXMsfP5bIgMoPa8M3rTFUxWpiuCJAurpMQe8H1cW2k6WeYCwwOMI9gVo/WPTDaBG2cOp3dd
+	/E7A1YtPVcqdDFfJhXUmjPyzWmd34AeRz+EhDVsxNDGEC0QHQ+wiM43MX6S/xRbx4i99a69Mrvn
+	X8n57L946pdp5P9L9BqnxQfGPqgQai87RtxznEJV636UaKdj/PEBseacEhk0p186csUZVW9hNqq
+	3f3mDLbZAnsLm1OWRbABNdN1gasEvqyFfjQcsmQTmLgdPXJk+n3UH/oIPJfshLC1WO79STqmn0w
+	==
+X-Received: by 2002:a17:90b:5810:b0:3b4:6094:2f9e with SMTP id 98e67ed59e1d1-3b9313d49b4mr1851181a91.46.1797333120638;
+        Tue, 15 Dec 2026 03:12:00 -0800 (PST)
+X-Received: by 2002:a17:90b:5810:b0:3b4:6094:2f9e with SMTP id 98e67ed59e1d1-3b9313d49b4mr1851161a91.46.1797333120169;
+        Tue, 15 Dec 2026 03:12:00 -0800 (PST)
+Received: from [10.219.2.244] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm3490719a91.8.2026.12.15.03.11.54
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 03:08:09 -0800 (PST)
+        Tue, 15 Dec 2026 03:11:59 -0800 (PST)
+Message-ID: <13afecce-9f5f-498d-b820-9e3ee0546759@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 16:41:53 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,125 +115,94 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 06:08:07 -0500
-Message-Id: <DNL9C21FUVGH.P2Q2OPN4HW75@gmail.com>
-Cc: <alexanderduyck@fb.com>, <kuba@kernel.org>, <kernel-team@meta.com>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <pabeni@redhat.com>,
- <ast@kernel.org>, <daniel@iogearbox.net>, <hawk@kernel.org>,
- <john.fastabend@gmail.com>, <sdf@fomichev.me>,
- <dimitri.daskalakis1@gmail.com>, <mohsin.bashr@gmail.com>,
- <edumazet@kernel.org>, <linux-kernel@vger.kernel.org>,
- <netdev@vger.kernel.org>, <bpf@vger.kernel.org>, <daskald@meta.com>
-Subject: Re: [PATCH net-next 4/4] eth: mpnic: support configuring the RSS
- hash fields
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-To: "Willem de Bruijn" <willemb@google.com>, "Daniel Zahka"
- <daniel.zahka@gmail.com>, <netdev-bot+sashiko@kernel.org>
-X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261209-mpnic-rss-v1-4-76f5baa71327@gmail.com>
- <179698941606.3148.4300978971225346464@kernel.org>
- <DNHWAEEB964P.2T97L7ZV2UHEZ@gmail.com> <willemb.353fa43ef41f2@google.com>
-In-Reply-To: <willemb.353fa43ef41f2@google.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/3] arm64: dts: qcom: add Monaco Draco EVK board
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+        Khalid Faisal Ansari <khalid.ansari@oss.qualcomm.com>,
+        Dipa Mantre <dipa.mantre@oss.qualcomm.com>,
+        Sravani Tella <tella@hu-tella-hyd.qualcomm.com>,
+        Monish Chunara <monish.chunara@oss.qualcomm.com>,
+        Ajinkya Inchure <ainchure@qti.qualcomm.com>
+References: <20261126-monaco-draco-v3-0-0b603afa1328@oss.qualcomm.com>
+ <20261126-monaco-draco-v3-3-0b603afa1328@oss.qualcomm.com>
+ <5826e50d-d1ce-486f-a3ea-9310ea660b4e@oss.qualcomm.com>
+Content-Language: en-US
+From: Karthik S <karthik.s@oss.qualcomm.com>
+In-Reply-To: <5826e50d-d1ce-486f-a3ea-9310ea660b4e@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b212081 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=k-VbekUVBQB-toTUry4A:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-ORIG-GUID: nOo722hNvW8mx-JCPRTTXi21rRuYCK2q
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NCBTYWx0ZWRfX6/vJy8rjGS09
+ UAxCX780zBmHFQItnRtKXQTk2cMU7+7oXwS6uS73cLo+H26yQ4Pxd5GmgGplwy/KkevYqPMgqc5
+ q84A4LqpFthesKeEnaWjPKaavAbACzYf+jNId28y+zshXscCeMc9DJRLjO9+JkFLwu2aFz5Ggj7
+ cpib2YtC6PncNf9FRBzF5ke+bAiNtja/qtX299bC6HbcAxosIsk/8TeOY+kjgfePe9m3T+bUWmY
+ wzRRzyQhJn75QKAM/iihLJ/zzyDnE2L1yIA9AlHqgOiJWMhbotauJ/Gk+rBBJlf51K24Ix1ImAA
+ V3wD7LwKFkQQI0UC/VIG4Zn2h9PysPnjNmNdT1J5kc5WZpRi+gQ6JwibOzONOyxEmhHN5aLcMyl
+ YUc/pTv6mwAiaibTN18Dz1w9hERPruFEdmwOysTLU5T4DuWA/gmfeNh+zQxtb8QeJEOkFikv4v3
+ Z4Bmqp9U2WIc2oC+tCA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NCBTYWx0ZWRfX7caMEiRrmEKx
+ BdFJ0iDw8TxF8fm4AVbPZMrQhUPIpRAFcfKjd9yNuwErz3M+TAjM6gkXUljRBo9elcKPNuOElUR
+ QYm2AMT15+lL9Gen9LGnSe1q5wA28jU=
+X-Proofpoint-GUID: nOo722hNvW8mx-JCPRTTXi21rRuYCK2q
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150044
 
-On Mon Dec 14, 2026 at 10:52 PM EST, Willem de Bruijn wrote:
-> Daniel Zahka wrote:
->> On Fri Dec 11, 2026 at 6:43 AM EST, netdev-bot+sashiko wrote:
->> > Thank you for your contribution! Sashiko AI review found 1 potential
->> > issue(s) to consider.
->> >
->> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->> >
->> > If you believe none of the issues are legitimate, please reply to each
->> > issue of Medium severity or higher and explain why the AI is wrong.
->> > If any of them are legitimate and you plan to respin, please let patch=
-work
->> > know by including "pw-bot: cr" as a separate line at the end of your r=
-eply
->> > (one such reply per series is enough).
->> >
->> > - [Medium] mpnic: exact flow_hash check in mpnic_rss_write() drops L4
->> >   hash type
->> >
->> > --
->> >
->> >> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c b/drivers/ne=
-t/ethernet/meta/mpnic/mpnic_rpc.c
->> >> --- a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
->> >> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
->> >> @@ -172,6 +172,8 @@ static u64 mpnic_flow_hash_to_rss_en(u32 flow_has=
-h)
->> >>  		en |=3D MPNIC_RSS_ENA_L4_SRC;
->> >>  	if (flow_hash & RXH_L4_B_2_3)
->> >>  		en |=3D MPNIC_RSS_ENA_L4_DST;
->> >> +	if (flow_hash & RXH_IP6_FL)
->> >> +		en |=3D MPNIC_RSS_ENA_IV6_FL_LBL | MPNIC_RSS_ENA_OV6_FL_LBL;
->> >> =20
->> >>  	return en;
->> >>  }
->> >>
->> >
->> > [Severity: Medium]
->> > With this patch the user can configure supersets of the 4-tuple, for
->> > example rx-flow-hash tcp6 sdfnl (l4_fields | RXH_IP6_FL), or the
->
-> This is intentionally accepted per commit f22cc6f766f8 ("net: ethtool:
-> support including Flow Label in the flow hash for RSS")
->
->     Willem notes [1] that Flow Label is defined as identifying the flow
->     and therefore including both the flow label _and_ the L4 header
->     fields is not generally necessary. But it should not hurt so
->     it's not explicitly prevented if the driver supports hashing
->     on both at the same time.
->
->> > 4-tuple plus RXH_L2DA. mpnic_rss_write() was not updated for that.
->> > It still uses an exact comparison, flow_hash =3D=3D l4_fields, to deci=
-de
->> > whether to set the packet type bits in mpn->rss_l4_hash_mask. As soon
->> > as the flow label or L2DA is added on top of the 4-tuple, the TCP/UDP
->> > bits are dropped from the mask.
->> >
->> > mpnic_rx_hash() then reports the hash as PKT_HASH_TYPE_NONE, so
->> > skb->l4_hash stays 0. Every skb_get_hash() user (RPS/RFS, fq,
->> > fq_codel, tunnels, etc.) then throws away the hardware hash and
->> > re-dissects and re-hashes each packet in software. There is no
->> > correctness problem, but it is a silent performance regression. The
->> > flow label case is the standard PLB setup that rss_flow_label.py
->> > exercises, so it is not an exotic configuration.
->> >
->> > The software path already treats a flow label as enough for l4_hash
->> > (see flow_keys_have_l4()), and other RXH_IP6_FL drivers keep
->> > reporting L4 hashes in this case.
->> >
->> > Would checking (flow_hash & l4_fields) =3D=3D l4_fields in
->> > mpnic_rss_write() be correct here? Or is there a hardware reason the
->> > hash should not be reported as L4 when extra fields are mixed in?
->>=20
->> I went back and forth on this after local sashiko run. The way skbuff.h
->> describes the l4_hash field made me go the route I did:
->>=20
->>     @l4_hash: indicate hash is a canonical 4-tuple hash over transport
->>         ports.
->>=20
->>     PKT_HASH_TYPE_L4,  /* Input: src_IP, dst_IP, src_port, dst_port */
->>=20
->> However the way skb_get_hash() is implemented suggests that the l4 hash
->> is less strict, and could perhaps not include the l4 ports at all if the
->> ip6 flow label is present. I'll hold off on respinning for now.
->
-> Indeed, when it commes to hash entropy the flowlabel can been taken to
-> contain the L4 bits.
->
-> So IMHO the less strict interpretation holds. As indeed seen in
-> flow_keys_have_l4.
 
-Thanks for taking a look! I'll switch to
-(flow_hash & l4_fields) =3D=3D l4_fields in v2, so that the full 4 tuple
-with flow label counts as l4_hash. The way the device is set up, there
-isn't a simple way to tell per packet if the flow label is 0, so I'll
-have to fall back to sw hash when just l3 addrs + flow label are
-present.
 
-pw-bot: cr
+On 12/3/2026 5:57 PM, Konrad Dybcio wrote:
+
+Hi Konrad,
+
+> [...]
+> 
+>> +	sound {
+>> +		compatible = "qcom,qcs8300-draco-sndcard";
+>> +		model = "MONACO_DRACO_EVK";
+>> +		pinctrl-names = "default";
+>> +		pinctrl-0 = <&mi2s_mclk_a>, <&mi2s2_data0>, <&mi2s2_data1>,
+>> +			    <&mi2s2_sck>, <&mi2s2_ws>;
+> property-n
+> property-names
+> 
+> in this order, file-wide, please
+
+sure will fix order as mentioned above, across the file
+
+> 
+> [...]
+> 
+>> +&soc {
+>> +	lpass_va_macro: codec@33F0000 {
+>> +		compatible = "qcom,sc7280-lpass-va-macro";
+>> +		reg = <0 0x33F0000 0 0x1000>;
+> I am not reviewing this further.
+
+codec@33F0000 will be changed to codec@33f0000
+[reg = <0 0x33F0000 0 0x1000>] will be fixed to use 0x0
+lpass_tlmm node will also be fixed to referencially redefine rather then 
+overwrite
+
+Thanks
+Karthik S
