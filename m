@@ -1,42 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339395;
-	b=ObNjJpys2K7rOAHcyfJPZUM+2b1PlJk86hL5kfzFSgbpqwgKpI5fnsHaHKk/Hu9HAgC4
-	 24AXSPWdchS1dxU/wnuvmIAHrxjP45mViizxeo1rel4EDYNGkhgGd9ng4Slw7vK14ny2o
-	 pPk7QEChmhCTvEjRqiXGhm8vpM0IR5t0WZ62xT0FwduSCif3jze+jot2YYWu6ZkUd9kZs
-	 uA9ue7KwgMOQ3SGroMFidh135ntCj8hXPQfnpjC0PAeszcAo1J084eSts2oqx2KiksvRk
-	 0ilxVUkxYYbCnpgv0L4WCqZHGzP3moytUC6v0Wpj6k/Vg7LMXD1ngPtmMMBeVtw3cFw==
+	t=1797339397;
+	b=DddQR8MEzlzj/+++g8kznSGBhedEG4cek0StHziGIFOE6SJUjXwZWytBAMSYy+qZGaUs
+	 PnRScsytSpmS5rIQOr1qOqv8LE4WhsA1WpqYhMktJVqAJrOoYyeeoFopnIAA4KW5orHQ4
+	 EQfwdwW7aQqdPFsLCPa4xxLpxe/hBYIRoC//5zXTtt0ihQxX67G/26RcrhHlrsq+W9DZl
+	 zrY5qyT8NHFKA0VplvXAWblyUzTR4XIeqIheBLWWvNC/VpWhL2rF9a1eYITk4dHrOfWM9
+	 ogL0gYIba/e7oG6KnvCwnr6HDDRZv2uEhe8/IbmSek3jEmDqz3S89YK0cMXCN30BVPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339397;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
-	b=SQDn9Tf6LMSUWQxqFiFonRv0Ci6r/7J7QLsTG3UGgyII92xmcua9DX5ITVipqPe9McxH
-	 jYh2Y1W/xjP0IJt78hElg6REJ6JWqNDdTOaMuHBGoeWfeH55iHy35UgvlMCSPzk7vKa1n
-	 avYJaV6aMV2h753SKIV1FvZtDAcVO2rjQsEqQfzaFwCO/2TKD9EnwYqpObLzIjb7YfJuz
-	 wigP32ZItYRz0qHYz+NT1I+T2vKswhamfweARxsmiRWC9TidIhRe1FF4lTKyOmLLOp6kq
-	 cJ6OAYlsYWp9Mli9GT85m87ztf7F7Zqe7wrtNu51K5PRQ/hwo6tEUYfCJRA0sDABypg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 DKIM-Signature;
+	bh=yTO1SCDwxIMoG58wCI3m6sCfKO17CVz0t7P0jVnmenc=;
+	b=5Aq0uO9qDZ2siDfTHirFY4Ypeaofok0hb8cfP+Kn6Lj2ma5/xpv5CEoytWFtp1rAiBIr
+	 pKOOP4slyXuBaScOBuPWpe4Mvc65iR6Py+c8frCBAX/eyZCFuOgTXUBDm/vIDlKtXkr0o
+	 wU1541EBg3W1K1Kc42IwI4ab7gEjUH4KjmEZqnGYzt0SMXBadp9wC4RW/6q+33TCcDLCQ
+	 fhHx19/0lHYFGikjS141qZ6/9vEZzp965Y1CeDeQhcEvfFAecG53yo0YeCqU9kb0gbfC0
+	 jetnbMObU6ZwrmxLhhN78p2mQcgKgS/MtrtrMHzMkwPYLi0LZzncpUVnt6kGL7gKgvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=poczta.fm;
 	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs;
-	arc=none smtp.remote-ip=217.74.67.49
-Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=j6R7EqS0;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFBB606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AFBB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505F5606A33A
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 12:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 505F5606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=j6R7EqS0
 Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
 	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 15 Dec 2026 13:56:21 +0100 (CET)
+	Tue, 15 Dec 2026 13:56:25 +0100 (CET)
 From: Slawomir Stepien <sst@poczta.fm>
 To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -73,11 +74,16 @@ Cc: bpf@vger.kernel.org,
 	Emil Tsalapatis <emil@etsalapatis.com>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
-	Slawomir Stepien <sst@poczta.fm>
-Subject: [PATCH net v10 0/6] xdp: fix page_pool leaks
-Date: Tue, 15 Dec 2026 13:56:10 +0100
-Message-ID: <20261215125616.908046-1-sst@poczta.fm>
+	Slawomir Stepien <sst@poczta.fm>,
+	syzbot+ff145014d6b0ce64a173@syzkaller.appspotmail.com,
+	syzbot+237bbeed8dfe0699b7f5@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH net v10 1/6] xdp: run generic XDP on frags with a copy of the rxq info
+Date: Tue, 15 Dec 2026 13:56:11 +0100
+Message-ID: <20261215125616.908046-2-sst@poczta.fm>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
+References: <20261215125616.908046-1-sst@poczta.fm>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,116 +95,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1797339385; bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
+	t=1797339389; bh=yTO1SCDwxIMoG58wCI3m6sCfKO17CVz0t7P0jVnmenc=;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=pOC5qkWsbQag1JI5J3D/B1mZfdGlJM6IUo5RldziDq6ZEer//8o5cHhWsRRjz6/km
-	 8c2cicvp1STbO1hdUDXRsMqlFCWwi3aYDzK7lW0TsS1DcfRJL/0XMwDMRjo+wO8/0z
-	 mgEWjzvCimDUd36oGTVgeEVZDEmI8QvOAvrgJwFU=
+	b=j6R7EqS0Sw3JzklB//omrhfu5lBtn+Bg+AGZRsqjleeOnKPVyDhIHzLyZPW0L4paq
+	 cebJTy+d3E2YQv8rljQngPR91RW7syS6pXmNRbl7AqP2bhZPWKBvg/o7RZ1RdHheu6
+	 oa+Amw1u40BJUivBJNkhq+wYNMyDuZ4BzhQlN+OQ=
 
-Hi,
+Since commit e6d5dbdd20aa ("xdp: add multi-buff support for xdp running
+in generic mode") generic XDP copies a non-linear skb into page_pool
+memory with skb_pp_cow_data() and gives the program its frags. The
+program still runs with the rxq info of the device queue,
+dev->_rx[i].xdp_rxq, which never has a memory model, so its mem type is
+MEM_TYPE_PAGE_SHARED. When the program shrinks a frag away with
+bpf_xdp_adjust_tail(), bpf_xdp_shrink_data() frees the page_pool page
+with page_frag_free():
 
-when an XDP program shrinks a frag away with bpf_xdp_adjust_tail(),
-bpf_xdp_shrink_data() frees it according to xdp->rxq->mem.type. Generic
-XDP and veth copy skbs into page_pool memory with skb_pp_cow_data(), but
-run the program with an rxq info that says MEM_TYPE_PAGE_SHARED, so a
-page_pool page is freed with page_frag_free(). syzbot reports it as
-"BUG: Bad page state ... page_pool leak", and it can end in a
-use-after-free.
+  BUG: Bad page state in process ping  pfn:1f3ae
+  page dumped because: page_pool leak
 
-As Alexei suggested on v8, the program now runs with a copy of the rxq
-info on the stack that has the right mem type, and nothing writes into
-the shared rxq info any more. The diff is split per path, as the bugs
-came with different commits:
+and a later free of the same page can hit VM_BUG_ON_PAGE() in
+page_frag_free().
 
-- patch 1: generic XDP, non-linear skbs
-- patch 2: test_run sets its frag_size on a copy instead of in lo's rxq
-  info, which generic XDP on lo uses too
-- patch 3: veth, xdp_frames: the frame's mem type, set before the
-  program runs
-- patch 4: veth, skbs: MEM_TYPE_PAGE_POOL, and copy every skb that has
-  frags, so that the frags the program sees come from rq->page_pool
-- patch 5: Jiayuan's selftest from [1], used with their permission; it
-  frees page_pool frags on tun (generic XDP) and veth, and now fails on
-  a kernel that sets TAINT_BAD_PAGE
-- patch 6: selftests for patch 2
+The mem type cannot be set in dev->_rx[i].xdp_rxq: it is shared by all
+CPUs that receive on that queue and by BPF_PROG_TEST_RUN, which borrows
+the rxq info of lo's queue 0. For a non-linear skb, run the program with
+a copy of the rxq info on the stack that says MEM_TYPE_PAGE_POOL. The
+frags of such an skb always come from skb_pp_cow_data(): when the copy
+is not possible, the skb is linearized instead. The program cannot free
+the head, so its memory does not matter here. The copy goes out of scope
+when the function returns, so point xdp->rxq back to the device rxq info
+after the program ran.
 
-An skb that veth turns into a frame on XDP_TX or XDP_REDIRECT still
-leaves as MEM_TYPE_PAGE_SHARED, as today, so its page_pool pages are
-released instead of recycled. That is not a leak; recycling them comes
-as a net-next follow-up (Maciej).
+Fixes: e6d5dbdd20aa ("xdp: add multi-buff support for xdp running in generic mode")
+Reported-by: syzbot+ff145014d6b0ce64a173@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ff145014d6b0ce64a173
+Reported-by: syzbot+237bbeed8dfe0699b7f5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=237bbeed8dfe0699b7f5
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Slawomir Stepien <sst@poczta.fm>
+---
+ net/core/dev.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Thanks to Octavian and Maciej, who started this series, and to Jiayuan
-[1] and Dudu [2], who posted fixes for the same bug.
-
-Testing (x86_64, QEMU via virtme-ng, KASAN + DEBUG_VM + DEBUG_NET), on
-net at 548a0565220f:
-- without the fixes, xdp_shrink_frags/tun and xdp_shrink_frags/veth
-  report "page_pool leak" and fail on TAINT_BAD_PAGE, veth_tx passes,
-  and both subtests of patch 6 fail
-- with the series, all of them pass, and ./test_progs -t ns_xsk,xdp
-  passes (35 tests, 210 subtests), with no splats
-- on v9, which differs only in the copy condition of patch 4 and in
-  patch 5: a reproducer that trims all frags of 8000-byte pings with
-  generic XDP on a veth pair hit "page_pool leak", VM_BUG_ON_PAGE() in
-  page_frag_free() and a panic without the fixes; with them, the
-  reproducers for generic XDP, native veth XDP, XDP_TX and frames
-  trimmed by the peer showed no splats, and full ./test_progs (on
-  bpf/master) had the same failures as without the series
-- not tested: page_pool frames from hardware drivers redirected into
-  veth
-
-Once this is in net-next, the XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF entry
-of VETH_XFAIL in tools/testing/selftests/drivers/net/xsk.py can go, as
-Maciej noted in [3].
-
-v9->v10:
-- rebase on net
-- patch 4: also copy an skb whose frags are all empty, which
-  skb_is_nonlinear() misses; otherwise the program could free such
-  frags, which are not from rq->page_pool, as page_pool memory (Sashiko)
-- patch 5: check TAINT_BAD_PAGE around each subtest, so that tun and veth
-  fail without the fixes, and fail when the program shrank no buff with
-  frags; run the test serially, as the bit is global; reword the
-  comments on why veth copies the ping and on the frame veth_tx bounces,
-  and say in the commit message which subtests fail without the fixes
-  (Sashiko)
-
-v9: https://lore.kernel.org/netdev/20261127100132.1977890-1-sst@poczta.fm/
-(links to v1-v8 are in its cover letter)
-
-[1] https://lore.kernel.org/bpf/20260911135711.109338-1-jiayuan.chen@linux.dev/
-[2] https://lore.kernel.org/bpf/20261021155645.69120-1-phx0fer@gmail.com/
-[3] https://lore.kernel.org/netdev/aw3POmK%2Fadhq9Eh0@boxer/
-
-This series was prepared with an AI coding assistant (Claude): the code
-of patches 1-4 is Alexei's diff, which the assistant split and wrote
-the commit messages for; it also wrote patch 6, the TAINT_BAD_PAGE
-check of patch 5, and ran the tests.
-
-Jiayuan Chen (1):
-  selftests/bpf: add xdp_shrink_frags
-
-Slawomir Stepien (5):
-  xdp: run generic XDP on frags with a copy of the rxq info
-  bpf: test_run: Set frag_size on a copy of the rxq info
-  veth: use the frame mem type when running XDP on an xdp_frame
-  veth: use the page_pool mem type when running XDP on an skb
-  selftests/bpf: Grow test_run and generic XDP frags after a test run
-
- drivers/net/veth.c                            |  35 +-
- net/bpf/test_run.c                            |   9 +-
- net/core/dev.c                                |   9 +
- .../bpf/prog_tests/xdp_adjust_tail.c          | 137 ++++++++
- .../bpf/prog_tests/xdp_shrink_frags.c         | 330 ++++++++++++++++++
- .../test_xdp_adjust_frags_tail_grow_lo.c      |  25 ++
- .../selftests/bpf/progs/xdp_shrink_frags.c    |  44 +++
- 7 files changed, 572 insertions(+), 17 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
- create mode 100644 tools/testing/selftests/bpf/progs/xdp_shrink_frags.c
-
-
-base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 4697b8197b40..e577cbf646bc 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5689,6 +5689,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	void *orig_data, *orig_data_end, *hard_start;
+ 	struct netdev_rx_queue *rxqueue;
+ 	bool orig_bcast, orig_host;
++	struct xdp_rxq_info rxq;
+ 	u32 mac_len, frame_sz;
+ 	__be16 orig_eth_type;
+ 	struct ethhdr *eth;
+@@ -5712,6 +5713,13 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	if (skb_is_nonlinear(skb)) {
+ 		skb_shinfo(skb)->xdp_frags_size = skb->data_len;
+ 		xdp_buff_set_frags_flag(xdp);
++		/*
++		 * The frags came from skb_pp_cow_data(). xdp_rxq is shared
++		 * with other CPUs and with BPF_PROG_TEST_RUN, so use a copy.
++		 */
++		rxq = rxqueue->xdp_rxq;
++		rxq.mem.type = MEM_TYPE_PAGE_POOL;
++		xdp->rxq = &rxq;
+ 	} else {
+ 		xdp_buff_clear_frags_flag(xdp);
+ 	}
+@@ -5724,6 +5732,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	orig_eth_type = eth->h_proto;
+ 
+ 	act = bpf_prog_run_xdp(xdp_prog, xdp);
++	xdp->rxq = &rxqueue->xdp_rxq;
+ 
+ 	/* check if bpf_xdp_adjust_head was used */
+ 	off = xdp->data - orig_data;
 -- 
 2.56.1
 
