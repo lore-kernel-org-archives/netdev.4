@@ -1,69 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304483;
-	b=ml7YsHH/mvAhZ7a08KIz+FMXKQ5FS+LNHV+82cfor74fvI3UZ0ByjCRDA1K2ML9eu1bC
-	 /enq+nuRL4Ud8moNOs7T4JIvehID5ybI/ObBLMxHkZ+LHNJgKlkhU3BVa2KtENIReSIVm
-	 fexdgqU9jAbZmA5hiBv5DqDBj5sxmj1V2e/HkjUxUuuG8g3DUoLaG74MsgsrOdWe7PUaF
-	 QmB/HjE4G02Laew0VIU0ujT3RKTW30mYiMfwCcBPkrTydi4zAppPW3b158+Uwj/67xeaK
-	 KyliYUCCAvdi3TBSdvmIE1k9y/SC1DQLdSCtarmzeCZCg85qe9fNgjxf+isTtqwwyDg==
+	t=1797304630;
+	b=G9aLcrzyz5/e38QvnuH4M2i2SkZxDgOjDQMrrzuWMihcMxUAZQaNTrXambs6CqnH9Awf
+	 iBiBNx+3y2F+fO7/6Vjun0uo/ewmh+P+2Zh+Z7r57wGFAD50+rwXxFInq3gbBkMiROVa8
+	 030hZqRwHrP/UJT9l8Puxq0eQMThMd0BgcRBQ4JhB15cWIcYzw/u23OkTXr+jAxGutcmh
+	 g+r7S74XaaqvTVpkS9sC1XKB+39c5GobZzinzVp9EYjzT9Eu8GOx0eDpb/aYKkPansmg/
+	 phj7QT5RKStMtD4kTdEzwsblkihDs9526rN0gikzibZ+2X5RtKVl9HVzRdSZ3TKqH+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304483;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
-	 From:Subject:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=n0815M4vCYAuDoVs0ooeXl3iblmRmOgr7NZPzoOffE4=;
-	b=j46cK8wIfgtRoM/AvErp5DmkugfLCKcIWnmf9fHlWHOy2wXxi+d59NS+i57hcFvUoAtu
-	 XP3fhK20pu8zFcOAzxEHU7QuiUGxpdyq1p1HM4qPXG7CW0Uqfk2C/aeVP/CVVD6pHJcoZ
-	 9/Km/lka62TiNSRDCl0I9pO++hYTB2+YhXmlaJuc6fLVNcOloJDruRoYyU46YVQ7hUe4i
-	 Q4xnhvqBOJqPSIOznx/LkYmQMsFIxUl3WEJ79IwugCyKccMxgRaa9lJDxoAlKdlhvQ9Dp
-	 zp46UzR2viqAnSzkycy6KOe0th0keXozipObcp7oKQ6EXJmDZLCsm9lm3G4EGj+hhIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304630;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
+	b=sfHNE5oQSD5UWxPVZxLY1I/+QTvkxEBQLMozR0qHe2AJ8orePSyOsAqh/62YgCHjE1O4
+	 7KcESzhb31s5wT9EHpdH3IWHzZjaVcGXNAWgKyc+OVf8rXfx9jwOmLUFpXhNglQVVef2H
+	 7yITNpovVgwgkg3imSXVOhLNltfvV1aGFsi7fcjkFWL9zWO+M/AJZRpTmpmiER61VGZAQ
+	 brvtcnkBmGoALlvMnLoLNpiGM8vlogbBwRoYi4Z4uJJphNOx5bWCG4D3e3CpSikwl+fWT
+	 +6wPCrwRJrvmRnk0bfYTdn4SlSuILcyM7cYPAW1uzDt3tWpWkbw5r/L9RmjVk1tj44g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=C1Y9PUrr;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZsW76jB8;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746EA606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:14:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B190F606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 03:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B190F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=C1Y9PUrr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797304472;
-	bh=n0815M4vCYAuDoVs0ooeXl3iblmRmOgr7NZPzoOffE4=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To;
-	b=C1Y9PUrrHNPsUux2c7Bye6DK/jhQD/feBq7w0rKrBRUIaYNb0bCQ2w5LY7GGpsyaU
-	 OF/UAbiZDRsmEbFhEjQSdFF60vlaNCYGJhb3TuNMdGLnk4q/znTQrXkb6m/Mg5/nwU
-	 ry/YFxLxAUj80ZJ7dCUzE70K2HaYImCWbfsbewaw=
-Received: from [198.18.0.1] ([58.206.201.31])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 39E1923C; Tue, 15 Dec 2026 11:14:30 +0800
-X-QQ-mid: xmsmtpt1797304470tu0wlwjr8
-Message-ID: <tencent_B1F33A3BA201D86B3C8671163FCB90396008@qq.com>
-X-QQ-XMAILINFO: MfaQozQtRYi2O/lON8ACm/4z4F8ZcSrIPuMhnw61DMNw3zNjEsUmit3hA03GwF
-	 +/dM/7EBiDwpzrKV7LJyYGoBg+dKFkZw4LpylTu++B3RR0wY7DJUPca0CsOetZTPX9Hb7Gl39B8Y
-	 pJgcJVUm977kike5t5ftps+MXucIAq0HQz2QHy3CNnxWCrF1DqP1EYtfY5EOxvFd7r5Uo7OxCypj
-	 4vH94swXCmDsrPuIIatNyzHsEqKRO4KIhI/xq+BVhcAPGE+GO9ZLd2JN5OPCK2vycL+MM0CAFd0V
-	 c6n9izI5JU6YG4y4X+LhndfI1/mngAeVLm5OrwVSQMFuwBNqZLjz2muFlTqMzsQd8sc30Dx1V7oK
-	 mKuoDJwybLAHpt1rwTipLk1U6LoeQjJOLHfbj8Dr36aLimBtd4E+fYJx+1rtB1SW3AVQQ3sQoOxF
-	 tkVDK7b4n7kdgyznZDyVO9VS8x5yg/7yD41kh42Xef5sCt5IGX1DMjNQZltKZZEu2pGPUfrUGZqA
-	 DwZYlzZCl07Q219Jj1GlFQEqePZDIPeBiFbpXWO2/vUlYhvdIQYsyI3dKV8hTIbGw3/cKYUbmcKF
-	 KG6TGZqaovJwbYxsyMRo2OpLJqQ4XZwlt2DTl6cuQv8GrMMHynqOjtxefWrU7blb6fhBaZpVfd89
-	 8qZ3Z0l5eKB7Qdvrzo+7dyHzwi3lIJ3ALNsIUacbvYGYgZlkZqZKIzCjUNY7NROwe4q9XKGaNpQ4
-	 AP4373A+X/TEpICQeq7Byq0/ghm1+SKW3SUHKt/dk3CgP6mAnb8jTeAp/KXI+8d0N5uMvt9vRwTS
-	 tMKrJP8ttTJnBUbtOjBxphhmX6SQ8vE6VsGXXqIiyeTfBty86R1G9cZ7oiz5gP9NwC2o50lcgK9j
-	 ZLY3VWb8ZgFnJCXalKY7j1VuNZJ0Jdxulc8HsngFrHX7Xug2PEcG57loOplbi7rEQMSZEYS67qeD
-	 x3vJCv/nuWeJE6rBXzmZR5e6YvLtWBfojod/oaabKSJmnmndjnTCA8ZprQe2zOLJT1R4QbKVE/VB
-	 8JjBkErErX5uJX3WkZCMDRxJ6jjdPyRsEkYRgqdTkhas+TE+qaGNAqv45JOlAQF8aiL7lbY5aLJd
-	 siIqV63qvZxZ4mfH0WC0/GzGjTBukP49rnPJejUxFJ28MCdQif30pDo0rktw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-OQ-MSGID: <c7ec78a7-1847-4a1e-affd-cafa2b75c50f@foxmail.com>
-Date: Tue, 15 Dec 2026 11:14:29 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZsW76jB8
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94a759abf35so77714785a.0
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 19:17:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797304629; x=1797909429; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
+        b=ZsW76jB8DvKT+Q8l8zEP8wq4b6cjionXoEzF9RNW25h8fX4nnAscRZALxxuGYN28mO
+         NaAcvFVSQx8BYgriszPKXLIH6//BtBMFGUIUlcIPsML0OzLG6VcdkVWp0irKxgtoZ5uM
+         iphz/IFYhoTJ9U/bvCOkljOAeDN/pl1tXTuR7+xC4wdxx83znEAhs5HXsV1zlSTBmizE
+         NrpotDXdPplu/t21joTfgiVzqS0e354kpLUx1scMtgQ0w/c/MmPPcPHGOKeIXPpAVrlz
+         gv8bbycvwxwoIMnxZHkx2YRQnREQohCWSvsfqyhZBMAdZURUqSA3/o4qpiJZ99QA8dzz
+         Rd6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797304629; x=1797909429;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
+        b=reSDKtcNw/qvidEVK7W/wVVTeLy+2XzDy8Z1gK/LjSm4K4+cTTAw0uwnUb7U0X7kAH
+         37AXOC8VeJfdgGrb/rr2275zQRd8RP52C2913a9lvGZ+Ck6mtjTDn7GNbW3FHyTCdXFk
+         Tl2KbZfvdB7CsTndZJW9vqMfBtDtno5yzvs03B7MRW9AO0d7GrkQqRys/rd7IZsgamsV
+         XX9h2VGqQr/LmkFt14LN8x4dGsQQznp/BS/PfWZ/pDpvV03ktGDqVA1yO/FAndfm189v
+         0iPcdM3RjQDUuo68llaUaBkKBN0N8zcjMPxrHNv1UP4xKrVFs4T9n+IqOyqyO4Rv0gX1
+         lU5w==
+X-Forwarded-Encrypted: i=1; AL+hErFYTjw5YlpLYbBdW8Gh/u4Z33elSEzX1lfF/9bohEGQrbnkRcYfz5SpX2b5REt3HypUyLcH3gY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DBD59gz+PrO8T4+3XQNYYQtb57irGfT28OX1t9YpwwAgzKUeX
+	47EDpCaWZr5zTKNo00bCxHroLeNLJmjDRv6m/HgDOpfzJ2/DXfeY6NkWoAZBgg66gEA8PCRo5+W
+	Qmo6znX6nJQ==
+X-Received: from qkpp5.prod.google.com ([2002:a05:620a:565:b0:949:4c6b:168d])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:25d3:b0:949:6027:7580
+ with SMTP id af79cd13be357-94b0044bee6mr1554043685a.83.1797304628445; Mon, 14
+ Dec 2026 19:17:08 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:17:07 -0500
+In-Reply-To: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,164 +77,114 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Cheng Lingfei <chenglingfei@foxmail.com>
-Subject: Re: [PATCH net] net: ns83820: drain RX tasklet and refill work on
- remove
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, netdev@vger.kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- yuanfuxie@stu.pku.edu.cn
-References: <tencent_2CB61F7E483CB00A1D59D15D6C241E8A3807@qq.com>
- <179716295846.3136.17754829172631899356@kernel.org>
-In-Reply-To: <179716295846.3136.17754829172631899356@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
+Message-ID: <willemb.318868f4d669c@google.com>
+Subject: Re: [PATCH net-next v5 0/6] net: stmmac: support ethtool rx-all on sun8i
+From: Willem de Bruijn <willemb@google.com>
+To: James Hilliard <james.hilliard1@gmail.com>, netdev@vger.kernel.org, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	LABBE Corentin <clabbe.montjoie@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+	Nicolai Buchwitz <nbb@tipi-net.de>, Ong Boon Leong <boon.leong.ong@intel.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	James Hilliard <james.hilliard1@gmail.com>, stable+noautosel@kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On 12/13/2026 7:55 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+James Hilliard wrote:
+> On H616 the PHY can count a bad-FCS frame even when it does not appear
+> in a packet capture. Enabling rx-all lets a capture see the complete
+> errored frames the MAC can forward. On this hardware, a 64-byte frame
+> with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
+> forwarding enabled. Both lengths include the FCS.
 > 
-> Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> Patch 1 supersedes the standalone sun8i RX checksum-delivery fix [0]
+> and can be applied on its own. Including it here lets all six patches
+> apply directly to net-next.
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> The checksum drops were observed on H616. The register races between
+> phylink, RX queue reconfiguration and the rx-all switch were identified
+> in the driver and checked with forced callback interleavings on the
+> host. I have not observed those races on the board.
 > 
-> - [High] The patch puts the refill-work/tasklet drain in the wrong place.
-> - [Low] The KASAN splat in the commit message shows the faulting work
->    function as delayed_refill+0x70/0xc0 [ns83820_trigger], an out-of-tree…
+> [0] https://lore.kernel.org/r/20261125-submit-sun8i-rx-features-v1-v3-1-79273f18a028@gmail.com/
 > 
-> --
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 > 
-> net: ns83820: drain RX tasklet and refill work on remove
+> ---
+> Changes in v5:
+> - Count short complete frames as length errors and keep frames too
+>   short for an Ethernet header out of both receive paths.
+> - Opt the checksum fix out of AUTOSEL and document the checksum and
+>   split-frame handling that older RX paths need.
+> - Pass the MAC context to set_mac() and also serialize RX_CTL0 updates
+>   between phylink and XDP reconfiguration.
+> - Make either skb path use software checksum verification for a frame
+>   marked with a wire error. Document RXALL register ownership on reset
+>   and at runtime. Route live RXALL updates through the standard stmmac
+>   callback wrapper with the RX clock held.
+> - Link to v4: https://patch.msgid.link/20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com
 > 
-> This patch adds tasklet_kill() for rx_tasklet and cancel_work_sync() for
-> tq_refill to ns83820_remove_one(), after unregister_netdev() and
-> free_irq(). The aim is to stop either one from running against unmapped
-> MMIO or a freed netdev. The commit message includes a KASAN splat from a
-> synthetic reproducer.
+> Changes in v4:
+> - Serialize live RX_CTL1 updates, including phylink pause configuration
+>   and RX DMA start/stop, before using the register for rx-all. Sashiko
+>   reported the ethtool/phylink race [1]; Codex helped implement and
+>   check the locking change.
+> - Record the H616 checksum status encoding and the two stmmac checksum
+>   fixes needed for backports in patch 1.
+> - Link to v3: https://patch.msgid.link/20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com
 > 
->> Found by static analysis and validated with KASAN on Linux 7.4-rc6
->> under QEMU using an emulated e1000 as a substitute device. A helper
->> altered PCI/RX state and manually queued refill work with a delayed
->> callback. The UAF occurred in three unpatched runs and was absent
->> in the patched run with the same helper.
+> [1] https://lore.kernel.org/r/sashiko-outbox-247233@kernel.org/
 > 
-> [ ... ]
+> Changes in v3:
+> - Carry the checksum-delivery fix as patch 1 against net-next, superseding
+>   its separate net submission and removing the external prerequisite.
+> - Rebase onto net-next at 0a837a30e55b, following Willem's review.
+> - Link to v2: https://patch.msgid.link/20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com
 > 
->>       queue_refill+0x23/0x1c0 [ns83820]
->>       delayed_refill+0x70/0xc0 [ns83820_trigger]
->>       process_one_work+0xbd6/0x1040
+> Changes in v2:
+> - Drop the RX_CTL1 lock and leave DMA start, stop and mode setup unchanged.
+> - Align the EMAC_RX_MD definition in a separate patch, as Andrew requested.
+> - Apply rx-all alongside the other receive filters, independently of RX checksum reporting.
+> - Link to v1: https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
 > 
-> [Severity: Low]
+> ---
+> James Hilliard (6):
+>       net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+>       net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
+>       net: stmmac: pass the MAC context to set_mac()
+>       net: stmmac: dwmac-sun8i: serialize receive control updates
+>       net: stmmac: add common RXALL handling
+>       net: stmmac: dwmac-sun8i: support ethtool rx-all
 > 
-> This isn't a bug in the code, but a question about the evidence in the
-> changelog. The work function in this trace is delayed_refill() from the
-> out-of-tree ns83820_trigger helper, which then calls queue_refill(). The
-> test also bound the driver to an emulated e1000, not DP83820 hardware.
+>  drivers/net/ethernet/stmicro/stmmac/common.h       |  14 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 196 +++++++++++++++------
+>  .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   |   4 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   4 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c   |   3 +-
+>  drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c    |   3 +-
+>  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |   7 +-
+>  drivers/net/ethernet/stmicro/stmmac/hwif.c         |   2 +-
+>  drivers/net/ethernet/stmicro/stmmac/hwif.h         |  10 +-
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   4 +-
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  77 +++++---
+>  11 files changed, 222 insertions(+), 102 deletions(-)
+> ---
+> base-commit: d61ae230f2f0abf745283676f206950e8e545bf8
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+> change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
 > 
-> cancel_work_sync(&dev->tq_refill) can only wait for work queued on
-> dev->tq_refill. Suppose the helper queued its own work item and called
-> queue_refill() directly. The patch would not affect that work, so
-> "absent in the patched run" would not show that the fix works. If the
-> helper replaced the callback on dev->tq_refill instead, the result would
-> hold.
-> 
-> The reproducer is private, so which work_struct did the helper use?
-> 
-> Reading the code, the in-tree race does look real. Could the changelog
-> say the bug was found by inspection? It could then either drop the
-> synthetic splat or label it as instrumentation output, so stable
-> backporters don't read it as a reproduced in-tree use-after-free.
-> 
->> diff --git a/drivers/net/ethernet/natsemi/ns83820.c b/drivers/net/ethernet/natsemi/ns83820.c
->> index cdbf82affa7be..6df157b4199dd 100644
->> --- a/drivers/net/ethernet/natsemi/ns83820.c
->> +++ b/drivers/net/ethernet/natsemi/ns83820.c
->> @@ -2209,6 +2209,8 @@ static void ns83820_remove_one(struct pci_dev *pci_dev)
->>   
->>   	unregister_netdev(ndev);
->>   	free_irq(dev->pci_dev->irq, ndev);
->> +	tasklet_kill(&dev->rx_tasklet);
->> +	cancel_work_sync(&dev->tq_refill);
->
-
-We tested under QEMU/KASAN with an emulated e1000 as a substitute 
-device. The helper queues the driver's own tq_refill work with a delayed 
-wrapper calling the original queue_refill(). Unbinding the opened device
-reproduced the UAF in 3/3 unpatched runs and 0/3 runs with the revised 
-patch.
-
-> [Severity: High]
-> 
-> Does this drain run too late? By this point unregister_netdev() has
-> already called ndo_stop. ns83820_stop()->ns83820_cleanup_rx() has freed
-> the RX skbs, and nothing drained tq_refill or rx_tasklet first.
-> 
-> The refill work can be queued before stop clears rx_info.up:
-> 
-> ns83820_rx_kick()
->      if (dev->rx_info.up && nr_rx_empty(dev) > NR_RX_DESC*3/4)
->          schedule_work(&dev->tq_refill);
-> 
-> The work may also already be running, for example blocked in a
-> GFP_KERNEL allocation. queue_refill() only checks rx_info.up for the
-> kick, not for the refill:
-> 
-> queue_refill()
->      rx_refill(ndev, GFP_KERNEL);
->      if (dev->rx_info.up)
->          kick_rx(ndev);
-> 
-> ns83820_cleanup_rx() clears rx_info.skbs[] without rx_info.lock and does
-> not reset next_rx or next_empty. That keeps nr_rx_empty() above the
-> threshold. rx_refill()->ns83820_add_rx_skb() can then store freshly
-> dma_map_single()'d skbs in the cleared slots, and it writes their
-> descriptors as device-owned.
-> 
-> On the remove path, the cancel_work_sync() added here only waits for
-> that late work to finish. ns83820_remove_one() then frees the RX ring
-> with dma_free_coherent() and frees the netdev with free_netdev().
-> 
-> Doesn't that leak the re-added skbs and their DMA mappings, and free a
-> descriptor ring that is still marked device-owned?
-> 
-> The ifdown/ifup path is not covered by this patch either. This part
-> predates the patch, but it is the same race of refill work outliving
-> teardown. Stale skbs left in rx_info.skbs[] survive until the next
-> ndo_open. There, ns83820_setup_rx() resets the indices and descriptors
-> but not skbs[]:
-> 
-> ns83820_setup_rx()
->      dev->rx_info.next_rx = 0;
->      dev->rx_info.next_rx_desc = dev->rx_info.descs;
->      dev->rx_info.next_empty = 0;
->      ...
->      ret = rx_refill(ndev, GFP_KERNEL);
-> 
-> Could that rx_refill() then hit this check in ns83820_add_rx_skb()?
-> 
->      BUG_ON(NULL != dev->rx_info.skbs[next_empty]);
-> 
-> Would it work better to call tasklet_kill(&dev->rx_tasklet) and
-> cancel_work_sync(&dev->tq_refill) in ns83820_stop()? They would go after
-> rx_info.up = 0 and synchronize_irq(), and before ns83820_cleanup_rx().
-> ns83820_stop() runs under RTNL and queue_refill() doesn't take RTNL, so
-> this shouldn't deadlock. It would also cover both ifdown and remove.
-> 
-> ns83820_remove_one() may still need a tasklet_kill() after free_irq(),
-> because the shared IRQ handler can schedule the tasklet while the
-> interface is down. With rx_info.up == 0, that tasklet can't requeue the
-> refill work.
-> 
-> [ ... ]
+> Best regards,
+> --  
+> James Hilliard <james.hilliard1@gmail.com>
 > 
 
-Agreed. I'll send v2 to fix these issues.
+This net-next series conflicts with recent net changes in
+drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c; please rebase onto
+current net-next and repost as v6.
 
 pw-bot: cr
-
