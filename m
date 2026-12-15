@@ -1,63 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.46.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352314;
-	b=tG59TDv6aqAyDW3qSe96735KkY7j5Rey6NfWQXA7Vmi7vd21B1kgCR5Z046mI4XnQwlR
-	 HHf8qqm3qN3RUBDpjd/fj/bclvfpsVcAsT8jRHYv9eIgRvEZGYNIRYgx4q/GXJLIP4zMo
-	 s43SRXXc7VgME2tLNZh064kL7NSIIUsc7xIN6GjlZOmtw9qkXCejbMxnnV5v3C0RIB6vW
-	 rUdT3ROS+IsPtGzGDw0DLh/G29CNethGbiYiRNGDQYxZNECUXd6KspdQWzQoha4wjyqVM
-	 Plxhp0MMnfD/uaRDeSV/5vKYXeaDjDqX4VmBcD6D+yQCxgTYjMAEtV9Nl/uzngnlVyA==
+	t=1797352508;
+	b=mJNcUvT0KB8EEBbTKLvZ/ELkC8LX82mGIdzjjjhCncTyP4BViqvB+bWmDUZPuiGjMBG+
+	 nDzy0Rjl7KBs/lvaqv7WmwWsuQUa3pD0fDCUHbkcCaBYfmbAPIrlGg1SBPr2D3wpjxEfH
+	 Kh8I2RUz4arbbRurwlab75aq+D8Q8tK/tusV+5n9rf3ShdziSuS+69RFyI9GBzSCUy7Ke
+	 emVrB8wchPw1oYAHn3XtO9nhuiA6G1r8a5jRg5ULQ3gE7qR+MPNgszXCmvZd4ybQOpoRi
+	 p/AaFwOr7Q99mGfJKbYaZwmDJLZHtbbZnJ/csG1+D3zqX7Nie3NJm5LA/fsYJ2apdqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352314;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=g0wIO9BQfxNzGfUE2vrfswSdrpV1dUcih6ZJpkMsmHA=;
-	b=YXiOjlNGykHfUNn5iu97NYc1FLqY3NGdRa7r5qzxZSlMSQGPG53dbAZ7DefLzW5m2XqJ
-	 qAhpeo03TwCHQvEoGYNOK1zPhn2bOyogcb47Y8htCPElppP6C3wtA1zCnAIVSgms7ub2W
-	 GHQMdsW94BVllS3lLWsh/gBTnNy9qE1Hfrizi+uDYE6iECyRovZFxqA6w/p8YjGnvzlNn
-	 oDNp6BDgc84A256aFKdrcAtHH8tWkYqwn587Kzwqs170qSJMWgbKjFUBhCjewEyrVe5nI
-	 BeqqeHJkVZYJOMjQGxtNkJOddMCN4nAT8fS6zhsGPMOJAM0t2hjY+r/yqIrqygeNQTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352508;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=D+q90Xjk/6L8Mh5LmFpu3g0ApFTMlbsP/ER1dq6dR50=;
+	b=P5IZSeEvbdNGj3QNluVPeIHKW8E9hhn3bpKnWxoXPwM1I9jyGhu+SLb8Vnw/AQWbxdfE
+	 a7NwfnnsLErf7cKPVjVHbdtx/1DBAzL7+qZzBw3kOIyBYk/xTJzURsyOg5yH43vwJ8lqj
+	 1AyAJPCSqyKRoZsY3CYdrq89/9l679i5m935zQNIrJn9G3VNBCI1hvoAf5zG53nYwLN+h
+	 iigRaqRU4hAzTJ+L1PwPKU+Ko0oXa3H3nJ03pfrFpIfgY6nXN29W9l+8+suCT9fyGyyo4
+	 suvMAndRUsfdGdpJTKxqdCzmyi+Q1tjBUpJKkeqMTUIAi3B3NuxlFCqUxmUPuE+5E8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=nwl.cc;
-	spf=pass smtp.mailfrom=nwl.cc;
-	dkim=pass header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=BiFHJHQ9;
-	arc=none smtp.remote-ip=151.80.46.58
-Received: from orbyte.nwl.cc (orbyte.nwl.cc [151.80.46.58])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZjiB0tvZ;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658B6606A31D
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658B6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nwl.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nwl.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B534C606A31D;
+	Tue, 15 Dec 2026 16:35:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B534C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=BiFHJHQ9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nwl.cc;
-	s=mail2022; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=g0wIO9BQfxNzGfUE2vrfswSdrpV1dUcih6ZJpkMsmHA=; b=BiFHJHQ9MmtQs8Ljdm3uV/dnIj
-	f+Qu+MW5Dit/0Ky1YXhSLYuN4pJtyEof6Rs9geSoTy+wfjBPP9Tgtsnl1rypqWYkScfE6SWm3FVzC
-	3qbQHhOaUUfQWkuDXMxbsUAph2Wa4lvJurC3y0gxTUXpakx5qrbVmQTRxGqy1NbQBthx6nzCTwtGN
-	W5lGpnGmIrYcJ9HJzNm4kVA6DqJFpB8NwE6dXfmcqA/lRyfmBqgj5m72PmHWybG/JC4r/QO+dTUIl
-	25uvDgB/JUiB7Ev4/+fQ5+CA0MQzaANwdewFQey4mICKdbKnFckWikNNvZx6ho6l2220EtAM7xDbl
-	X3VcsZXg==;
-Authentication-Results: mail.nwl.cc;
-	iprev=pass (localhost) smtp.remote-ip=::1
-Received: from localhost ([::1] helo=tia)
-	by orbyte.nwl.cc with esmtp (Exim 4.100.2)
-	(envelope-from <phil@nwl.cc>)
-	id 1xdVRI-00000001JV3-3PxO;
-	Tue, 15 Dec 2026 17:31:44 +0100
-From: Phil Sutter <phil@nwl.cc>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org
-Subject: [net-next PATCH] vlan: netlink: Reject unsupported NIC changes
-Date: Tue, 15 Dec 2026 17:31:39 +0100
-Message-ID: <20261215163139.3625340-1-phil@nwl.cc>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZjiB0tvZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797352499; bh=tYeuqsPoULi3ST0TrWHorIdEfzqhdopgi+D664mCC4w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZjiB0tvZGeo7Pav8wHOpDshmfXpEWPCVitbQP5gQS4A9Wy2ZIqnWSRItfVc6bcUKX
+	 IJkK2gTRAKYLlsaBFEjPZPugMlFqa9R3GRXqe7ylbdVr6Uh64ufRnTttwv6BKyVh24
+	 d1VXiyKbRk7C+CAWOHfOGhcFLm2Y3oX47qIMPpGLlP/gWm0VfCHw/uUIyfnP7RdUWN
+	 WB7dhq4uUgAs/UNhGRxW/9MrmeEGEjaLXoHgJNc6aoBqjtOpskBA7GH8vr0XL0ZRKW
+	 xtRn3spSDQHrqmmxNTdJhGoJl3mLN+hjLvAA/jYeSdDINm3vbDtZ31Zqysf9mZ/7fQ
+	 +qADECbmne2hw==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 667A144C75EE;
+	Tue, 15 Dec 2026 17:34:57 +0100 (CET)
+Message-ID: <b45886b1-92dd-43ac-a81f-c9256af79863@corp.free.fr>
+Date: Tue, 15 Dec 2026 17:34:56 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,65 +56,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping
+ in NIC flows
+To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261214180145.1290933-1-acassen@corp.free.fr>
+ <20261214180145.1290933-2-acassen@corp.free.fr>
+ <5b2842a6-1f40-406a-9c62-20678d1844df@nvidia.com>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <5b2842a6-1f40-406a-9c62-20678d1844df@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-The driver's changelink RTNL callback simply ignored attributes it
-wasn't interested in, returning 0 even if no other action happened.
+Hi Jianbo,
 
-Return EOPNOTSUPP if unhandled attributes are present and their value
-differs from the old one.
+On 12/15/26 10:37, Jianbo Liu wrote:
+> This rejects a separate "action drop" after queue_mapping, but what if 
+> "drop" is the control action of skbedit itself?
+> 
+>    tc filter add dev eth2 ingress protocol ip flower skip_sw \
+>        ip_proto udp dst_port 2152 \
+>        action skbedit queue_mapping 1 drop skip_sw
+> 
+> tcf_skbedit_offload_act_setup() only passes FLOW_ACTION_RX_QUEUE_MAPPING 
+> to the driver, so mlx5e sees the same action for "drop" and "pipe". Can 
+> we reject unsupported control actions there for RX queue mapping?
 
-Signed-off-by: Phil Sutter <phil@nwl.cc>
----
- net/8021q/vlan_netlink.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-index 8c0c33cff453..5dd5081c88d0 100644
---- a/net/8021q/vlan_netlink.c
-+++ b/net/8021q/vlan_netlink.c
-@@ -101,7 +101,7 @@ static int vlan_validate(struct nlattr *tb[], struct nlattr *data[],
- 	return 0;
- }
- 
--static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
-+static int __vlan_changelink(struct net_device *dev, struct nlattr *tb[],
- 			   struct nlattr *data[],
- 			   struct netlink_ext_ack *extack)
- {
-@@ -135,6 +135,23 @@ static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
- 	return 0;
- }
- 
-+static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
-+			   struct nlattr *data[],
-+			   struct netlink_ext_ack *extack)
-+{
-+	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
-+
-+	if (data[IFLA_VLAN_ID] &&
-+	    nla_get_u16(data[IFLA_VLAN_ID]) != vlan->vlan_id)
-+		return -EOPNOTSUPP;
-+
-+	if (data[IFLA_VLAN_PROTOCOL] &&
-+	    nla_get_be16(data[IFLA_VLAN_PROTOCOL]) != vlan->vlan_proto)
-+		return -EOPNOTSUPP;
-+
-+	return __vlan_changelink(dev, tb, data, extack);
-+}
-+
- static int vlan_newlink(struct net_device *dev,
- 			struct rtnl_newlink_params *params,
- 			struct netlink_ext_ack *extack)
-@@ -188,7 +205,7 @@ static int vlan_newlink(struct net_device *dev,
- 	/* Note: If this initial vlan_changelink() fails, we need
- 	 * to call vlan_dev_free_egress_priority() to free memory.
- 	 */
--	err = vlan_changelink(dev, tb, data, extack);
-+	err = __vlan_changelink(dev, tb, data, extack);
- 
- 	if (!err)
- 		err = register_vlan_dev(dev, extack);
--- 
-2.56.1
+reproduced here too...
 
+will add a new small act_skbedit patch to refuse offload unless the ctrl 
+action is pipe or pass (ice, hns3 & octeontx2 get the same check).
+
+
+
+> Zero is a valid TIR number. If FW assigns it to a direct TIR, we fall 
+> through to the VLAN flow table and ignore the queue mapping.
+> 
+> Can we add MLX5_ATTR_FLAG_RX_QUEUE to attr->flags, set it in 
+> tc_act_parse_rx_queue() and check it here instead of testing rx_tirn?
+
+ack
+
+
+-- Alexandre
