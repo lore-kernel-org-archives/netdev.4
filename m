@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298341;
-	b=VAeNg8hiTwEUxLBvleXUwvWIqlS4kBA+b7205FnVGIWURo28MtbGLRuF6ZXh0DPhca40
-	 1SL1y7UXh6BDaI667tXWIawAcWX9N5w5Y96ww/qJGVobXN27poiWSm8QagpHjYjr0oddg
-	 0UhYlns7JSYTxiRsbKVHWUBKUN7qQgnh3JPvrgIuEIwYE3J4QWeqyk09bVBvYYPTnNiHK
-	 HrnWNntW5NHrEjZiIQAPtvuJHRu/NPkSr5W1FieeqPeD/Lbp9nIIR2s9uGCE+GCp5SK/O
-	 n0ihnUdD5cZJjGwzqQcsebL8sDqJfTIIZ14KuAs/I0XMntkPHLScDNIi55gkDtovGuQ==
+	t=1797298530;
+	b=Z3WhZ2K0cqVHcR/x0PwFjn7dExWS696o+vyb0wqFAOAJ4gcnMBHJ8b4HRCnVs/dAOh34
+	 m1Ju9gqal2mALCfrIYcHN12c37UR46X4p/Oc/0wQ9K7px93EIoumLgH6te+Qj4RvbhpE4
+	 g5VoplVotavkNqHUrHlWm/fWqL2W7kgFhWsGtm/9jeWKgJN1FNDPaD0a92MPn02pnQ/UR
+	 cxvrzkaf62WeQbxgqxRrU5ZWjBeMBCBMq2T/2+BSyZsZgg4aQwGbj8r/v41jOXMW2ViuS
+	 YVZ80zUoODZuIiKir2+rpODb9wSpZqGAyJUgCyCxlf+E138ZdxL6d1QKUjwWd0Irmcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298341;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xQrJ56MSyh6e+kGmQsdi52rcqlDgdWCWdB+o1hzvDcg=;
-	b=NHlsZt0VaaKdNqp/YYholDxuA+m9ZN9/UEKE1/RVdNLslGYL6OnucrI2yy8QYg0Yavqj
-	 ajVE/GpmE8H5x41mdsToEUp5i4LFNiGe3MDQAc+ZBrBAPb/HTJLyad1Ae84jPxNfPbnP+
-	 /uprK+NO7tdvtfIhbOpUZizfi26NRZNTtytRP/h0AwKMqHwhQ61tNayc+j5vwsO04QciD
-	 zOw6GCYP81ZiDgNNKklSRkfgrAUYCkvKMOK9z8gAbEK8IeCrpfbZXrd01xLmUAadmfTLz
-	 lRaUmO9Tng48nfLzXNPLtdGpal+X3s9v86LKQrV9F8ikBBZFytMpeC0JkdASTVBG1bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298530;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
+	b=zfdChtf8s1LzHxATqtm8ZSP2EcYTrtKH3BTd/5Wals0cDaOWIDSunGhjWLkz59rZqg1Z
+	 YZzckkvY1GKKPwFYz7GlaNpzi/0GPTKIXtsXf87Q3PQ5tBmFmLRryPytT36mrrQCxketC
+	 ulzZzau8kA1bQG/eKtb4qgNlhJWztGjWJTA6+2TJPIj5I0UErq/12MsMQt1LmNGwKO35v
+	 blhyJYyvfGnK+/VAmy+am7YSz+iZhmPB+1vSbM2N0ssI05zBtLV0CV+navIrThxQIqVu6
+	 fZWzjmJEpHsesYCkO1CAq22Rbxti4xQDms/ex1g30bz9ebI/XBV986AHICPG12RxrLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLYrGv9i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=no33dPFF;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D92606A31D;
-	Tue, 15 Dec 2026 01:32:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC961606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 01:35:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC961606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLYrGv9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F3A1F00936;
-	Tue, 15 Dec 2026 01:32:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298340;
-	bh=xQrJ56MSyh6e+kGmQsdi52rcqlDgdWCWdB+o1hzvDcg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CLYrGv9i0qq1lOE/iWQvi1KZnl7xOMGn88LdOEinsWYsJfXbC4HU+qmZK1s0XEEca
-	 eX19SAkvSF800icj9bEirzQnx1HP/Tr+EWehjTkUYcv8JqmECBSPxPpvN0RcDE6raG
-	 qA65pJ0xXigM2c4JpxOGSq9uqb10i2c0LSRt9/hHxcfgPa2gzURfzG6cm6IsTuyJTL
-	 DgxhAQgIp61/yjl13KppQ1UXlQBJkeykcyS/llxzhvwg6qrRxqI9U1IhtJxUvia0p4
-	 UboR3+cDBRRSvEgLakPlRHhfePtT/hynhoMUcYDms6NwRGtioU4gZPn8jw4qbJfBxr
-	 Awo+wbfef1mbw==
-Subject: Re: [PATCH net-next v3] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
- mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
- joe@dama.to, acassen@corp.free.fr, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 01:32:19 +0000
-Message-ID: <179729833935.3136.17273923081272219553@kernel.org>
-In-Reply-To: <20261211103028.119482-1-antonio@mandelbit.com>
-References: <20261211103028.119482-1-antonio@mandelbit.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=no33dPFF
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949b0d3232fso43621285a.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 17:35:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797298529; x=1797903329; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
+        b=no33dPFFzI5tSEO5j0yCtAZd5uuSeYXYGvJOk8u7O5pkMhJKYUlPsD80KcmVrbVC16
+         Whqf31lLSp1fKqNWck98t4583aYBfHeNugFTX70hLCCPT0BRN2MQW3ESLI35CslV/eEu
+         FWze5Zqwsku3zXdExsSd+zUU5vAKxIqCNo8j0Mgp6HgzbrMvKeIqxp3CI+9KhQmuNcKy
+         MoLnxRr2X3k1UV9zk5Qv88GkSgA00Sl3cUiSpkWxJuQC1NNrKsccayoHcielv5dIICCq
+         Wn+9pCYwSAtm68RcHgeS/M0YUOEiqBjUD16v8Vc5x/v/2Pd5TlTN2tKEN9VNVRf+mdwW
+         8o+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797298529; x=1797903329;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
+        b=Fq1oGjnWdXue0VdkqcYfx/XBKPwySzIV8cj4mwS4nLs1D5W5u9S6iXhbjUEjNx8kDP
+         rpvnNDa7gNuf4VpC5kceeck1DMqNsnmhIrLyyWQx84BKMKS9UHF4olWcYkB0sIbgTkFH
+         DCVwMMmuXvF4kankpLOE1obXPs8xQ6b85owkFpgFHoS6sv1x8MgjidS+maHFpv8rKpJ3
+         KSmDl86N2S7CVXL3MjuHLmKWp/MrdsfgZHdeB/LOocEZz9iqXosYhpK0nu3OAJZ08C+F
+         0ydh5Pkb5rQKo7ILoOBq6bz7Cyrn8Q9GZwjvHQOMfoYwS3SDr9wZ9dEppoZj35uvCqJx
+         8XtA==
+X-Forwarded-Encrypted: i=1; AL+hErHKwM7KL8zCPv7AHRdGCv+yBD9Jzq1sCbrChOD81CITJQJxMbLJRNllzRJITqndXmLAiQG3NOw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8MPuZ3Mv+0cSzwR3kLoN5tPoQ9OomcBRPw5qf81jlUqO1MfQ9u
+	tDc7vjvWGL1cc8yTJTLF/18uh5zf781YW6WMTFhnA8De7VwCgZuazMPUwXferDqUJnj8D2Qn3Ic
+	NbzGXft4SGw==
+X-Received: from qvbkk24.prod.google.com ([2002:a05:6214:5098:b0:923:e3c9:120f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a018:b0:93c:6534:d04d
+ with SMTP id af79cd13be357-94caea44c8dmr93703985a.35.1797298528329; Mon, 14
+ Dec 2026 17:35:28 -0800 (PST)
+Date: Mon, 14 Dec 2026 20:35:27 -0500
+In-Reply-To: <20261210003539.3106602-3-joe@dama.to>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,164 +77,134 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261210003539.3106602-1-joe@dama.to> <20261210003539.3106602-3-joe@dama.to>
+Message-ID: <willemb.17c680b4cfb57@google.com>
+Subject: Re: [PATCH net-next v2 2/2] selftests: drv-net: netpoll_basic: check
+ traffic still flows after netpoll
+From: Willem de Bruijn <willemb@google.com>
+To: Joe Damato <joe@dama.to>, netdev@vger.kernel.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Shuah Khan <shuah@kernel.org>
+Cc: Breno Leitao <leitao@debian.org>, Matthieu Baerts <matttbe@kernel.org>, 
+	Mohsin Bashir <hmohsin@meta.com>, linux-kselftest@vger.kernel.org, 
+	Joe Damato <joe@dama.to>
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] In mlx5e_mpwrq_linear_prefetch()
-  (drivers/net/ethernet/mellanox/mlx5/core/en_rx.c), net_prefetch(va +…
-- [Low] The commit message lists only gains.
-- [Low] The new helper mlx5e_mpwrq_linear_prefetch() downcasts a
-  netmem_ref in driver code with…
-
---
-
-net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
-
-This adds mlx5e_mpwrq_linear_prefetch(), called from
-mlx5e_skb_from_cqe_mpwrq_linear(). It works on the stride
-MLX5E_RX_PREFETCH_DIST (4) strides ahead in the linear striding RQ path,
-and prefetches that packet's headers, its page and its expected
-skb_shared_info line. The goal is to hide DRAM misses on systems without
-cache injection.
-
-> AMD Ryzen 9 9950X, ConnectX-5 Ex, one RX queue on a dedicated CPU,
-> MTU 1500, mean of 3 runs:
-
-[ ... ]
-
->   XDP_DROP reading the packet,
->     NAPI CPU cycles/packet             409          280   -32%
->   XDP_TX, NAPI CPU cycles/packet       829          554   -33%
-
-[Severity: Low]
-This isn't a bug, but could the commit message also list the known
-trade-offs? Right now they are only in the notes after the --- line, and
-git am drops those notes:
-
-- Dragos measured a 6% / 10% regression on ConnectX-8 for XDP_DROP
-  programs that don't touch the packet.
-- The prefetches are issued before the stride ahead is synced for the CPU.
-  At low rates, when the device hasn't written that stride yet, they are
-  wasted.
-- The first MLX5E_RX_PREFETCH_DIST strides of each WQE get no prefetch.
-- Clang x86 builds see no benefit unless Martin Ankerl's separate
-  prefetch() fix is applied.
-
-Someone bisecting a drop-only XDP regression, or a missing gain on a
-clang-built kernel, won't find any of this in git history. A code comment
-on the prefetch-before-sync ordering might also help.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> index 3f6b11da486b2..1b5118d152185 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> @@ -2099,6 +2099,36 @@ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w
->  	return skb;
->  }
+Joe Damato wrote:
+> netpoll polls NAPI with a budget of 0, and a driver can leave its IRQ
+> masked after such a poll (see commit 73f21c653f93 ("bnxt_en: Fix TX
+> timeout during netpoll.")). Nothing polls the NAPI once netpoll is idle,
+> so the device stops receiving and its TX queue times out.
+> 
+> After the netconsole messages are sent, delete the netconsole target,
+> wait longer than the usual TX watchdog timeout, then check that the
+> device still receives traffic and that no TX queue timed out.
+> 
+> Signed-off-by: Joe Damato <joe@dama.to>
+> ---
+>  .../selftests/drivers/net/netpoll_basic.py    | 46 ++++++++++++++++++-
+>  1 file changed, 44 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
+> index 331cdf46edca..f6bdb5453646 100755
+> --- a/tools/testing/selftests/drivers/net/netpoll_basic.py
+> +++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
+> @@ -12,11 +12,14 @@
+>   sending netpoll messages (via netconsole) to trigger the poll.
 >  
-> +#define MLX5E_RX_PREFETCH_DIST	4
+>   In parallel, bpftrace is used to detect if netpoll_poll_dev() was called. If
+> - so, the test passes, otherwise it will be skipped. This test is very dependent on
+> - the driver and environment, given we are trying to trigger a tricky scenario.
+> + it was not, the test reports XFAIL. If it was, the test checks that the
+> + device still receives traffic and that no TX queue timed out once netpoll is
+> + idle. This test is very dependent on the driver and environment, given we are
+> + trying to trigger a tricky scenario.
+>  """
+>  
+>  import errno
+> +import glob
+>  import logging
+>  import os
+>  import random
+> @@ -31,6 +34,7 @@ from lib.py import (
+>      defer,
+>      ethtool,
+>      GenerateTraffic,
+> +    ip,
+>      ksft_exit,
+>      ksft_pr,
+>      ksft_run,
+> @@ -62,6 +66,10 @@ MAPS: dict[str, int] = {}
+>  BPF_THREAD: Optional[threading.Thread] = None
+>  # Time bpftrace will be running in parallel.
+>  BPFTRACE_TIMEOUT: int = 10
+> +# Longer than the 5 s TX watchdog timeout most drivers use
+> +TX_WATCHDOG_WAIT: int = 6
+> +# Minimum packets received once netpoll is idle
+> +MIN_RX_PKTS: int = 1000
+>  
+>  
+>  def ethtool_get_ringsize(interface_name: str) -> tuple[int, int]:
+> @@ -330,6 +338,37 @@ def do_netpoll_flush(cfg: NetDrvEpEnv, ifname: str, target_name: str) -> None:
+>          time.sleep(0.4)
+>  
+>  
+> +def tx_timeout_count(ifname: str) -> int:
+> +    """Sum the TX timeout counters of all TX queues"""
+> +    count = 0
+> +    for path in glob.glob(f"/sys/class/net/{ifname}/queues/tx-*/tx_timeout"):
+> +        with open(path, "r", encoding="utf-8") as file:
+> +            count += int(file.read())
+> +    return count
 > +
-> +/* A packet that fits the MTU takes one stride of a linear MPWQE, and the
-> + * device fills the strides in order: prefetch the packet
-> + * MLX5E_RX_PREFETCH_DIST strides ahead, and the line its skb_shared_info
-> + * will use if it has the length of the current one, as in a bulk flow.
-> + */
-> +static void mlx5e_mpwrq_linear_prefetch(struct mlx5e_rq *rq,
-> +					struct mlx5e_mpw_info *wi,
-> +					u32 head_offset, u32 page_idx,
-> +					u16 cqe_bcnt)
-> +{
-> +	struct mlx5e_frag_page *frag_page;
-> +	void *va;
 > +
-> +	head_offset += MLX5E_RX_PREFETCH_DIST << rq->mpwqe.log_stride_sz;
-> +	page_idx += head_offset >> rq->mpwqe.page_shift;
-> +	if (page_idx >= rq->mpwqe.pages_per_wqe)
-> +		return;
+> +def rx_packet_count(ifname: str) -> int:
+> +    """Read the RX packet counter of the interface"""
+> +    return ip(f"-s link show dev {ifname}", json=True)[0]["stats64"]["rx"]["packets"]
 > +
-> +	head_offset &= (1 << rq->mpwqe.page_shift) - 1;
-> +	frag_page = &wi->alloc_units.frag_pages[page_idx];
-> +	va = netmem_address(frag_page->netmem) + head_offset;
-> +	prefetch(netmem_to_page(frag_page->netmem));
+> +
+> +def check_traffic_flows(cfg: NetDrvEpEnv, ifname: str, tx_timeouts: int) -> None:
+> +    """
+> +    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
+> +    masked after such a poll stops receiving once netpoll is idle, and its
+> +    TX queue times out.
+> +    """
+> +    time.sleep(TX_WATCHDOG_WAIT)
 
-[Severity: Low]
-This isn't a bug, but does this netmem_to_page() downcast follow the
-netmem_ref kernel-doc in include/net/netmem.h?
+Does this add a multi-second wait on all runs of this test.
 
- * netmem_ref rather than struct page or struct net_iov. Downcasting
- * netmem_ref via netmem_to_page() or netmem_to_net_iov() in callers is
- * not allowed unless a code path strictly requires a specific backing
- * type (e.g., kmap_local_page()). In such cases, add a netmem helper here
+How much does that inflate running time of this test? It could be a high
+price to pay in continuous testing, assuming the majority of NICs handle
+this correctly and any broken device is quickly found and fixed.
 
-The linear MPWQE path already uses netmem_address() on the same netmem, so
-it is page-backed only and the WARN_ON_ONCE() in netmem_to_page() can't
-fire. This would also be the only netmem_to_page() call in en_rx.c.
+> +    start = rx_packet_count(ifname)
+> +    time.sleep(1)
+> +    cfg.wait_hw_stats_settle()
+> +    rx_pkts = rx_packet_count(ifname) - start
+> +    if rx_pkts < MIN_RX_PKTS:
+> +        raise KsftFailEx(f"Received {rx_pkts} packets after netpoll")
+> +    if tx_timeout_count(ifname) != tx_timeouts:
+> +        raise KsftFailEx("TX timeout after netpoll")
+> +
+> +
+>  def configure_network(ifname: str) -> None:
+>      """Configure ring size and queue numbers"""
+>  
+> @@ -364,7 +403,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
+>  
+>      try:
+>          traffic = GenerateTraffic(cfg)
+> +        tx_timeouts = tx_timeout_count(ifname)
+>          do_netpoll_flush_monitored(cfg, ifname, target_name)
+> +        netcons_delete_target(target_name)
+> +        check_traffic_flows(cfg, ifname, tx_timeouts)
+>      finally:
+>          if traffic:
+>              traffic.stop()
+> -- 
+> 2.53.1-Meta
+> 
 
-Would __netmem_to_page() work better here, since netmem.h documents it for
-netmem that is always page-backed? Another option is a small prefetch
-helper in netmem.h.
 
-> +	net_prefetch(va + rq->buff.headroom);
-> +	/* with XDP the packet may not become an skb */
-> +	if (!rcu_access_pointer(rq->xdp_prog))
-> +		prefetchw(va + SKB_DATA_ALIGN(rq->buff.headroom + cqe_bcnt));
-
-[Severity: High]
-Can these prefetches load stale packet data into the cache on platforms
-without coherent DMA?
-
-At this point the device still owns the stride MLX5E_RX_PREFETCH_DIST
-ahead. The device may not have written it yet, and no dma_sync_*_for_cpu()
-has been done for it. The patch notes say such prefetches are wasted. That
-is only true if DMA is coherent or if sync_for_cpu invalidates the range.
-
-On MIPS, arch_sync_dma_for_cpu() invalidates only when
-cpu_needs_post_dma_flush() is true:
-
-arch/mips/mm/dma-noncoherent.c:arch_sync_dma_for_cpu() {
-    ...
-	if (cpu_needs_post_dma_flush())
-		dma_sync_phys(paddr, size, dir, false);
-    ...
-}
-
-On other non-coherent MIPS cores this does nothing. The code assumes the
-CPU never fills lines of a buffer the device owns. On MIPS, prefetch() maps
-to __builtin_prefetch and emits a real pref instruction. MLX5_CORE only
-depends on PCI, so it can be built for these platforms.
-
-The sequence would be:
-
-  mlx5e_skb_from_cqe_mpwrq_linear() for stride N
-    mlx5e_mpwrq_linear_prefetch()
-      net_prefetch() / prefetchw() on stride N+4
-        -> old DRAM contents loaded into the cache
-
-  device DMA-writes the new packet into stride N+4 (cache not updated)
-
-  mlx5e_skb_from_cqe_mpwrq_linear() for stride N+4
-    dma_sync_single_range_for_cpu()   <- no-op on these cores
-    net_prefetch(data), XDP program, eth_type_trans() ...
-      -> read the stale cached header lines
-
-Before this patch, the CPU touched packet memory in this path only after
-that stride's sync_for_cpu. Pre-v6 ARM, where dmac_unmap_area is a no-op,
-looks similar.
-
-Could these data prefetches be skipped when !dev_is_dma_coherent(rq->pdev)?
-Another option is to prefetch only strides whose CQE has already been seen.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211103028.119482-1-antonio%40mandelbit.com
