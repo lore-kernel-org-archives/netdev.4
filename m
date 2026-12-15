@@ -1,61 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301356;
-	b=LH72tmTnjzYzGEY0a1aZTRjvWqsK8A8IA9mYrZhDjZtDvggyb97lXV+sdiiQ/CrvNBRM
-	 gIwtznBf0iGKwayekoU6KAAjA5DH1iluRPsx4fNR8eMUyK+cCdUSrFWvFpfFiveXCF18q
-	 YMFR2HLX1FFLJXm03R5SXOLwlX/DzfhDFaCLKbZYuNZ4SP8CpMomeNWynmXDCSkYDCUBh
-	 QkkxIOlYSz3ozRFfFo+r5wQuqyGPCDxLujgYhiK+VzGX8QPkwRwpngIEAV6iX1isfiLp1
-	 88xs2KpLdGhW4R1JIuv/23KxjQyXc/6KBpu3lS2TB5xC6eO6wjJ+QRAmqusm/c+Y66w==
+	t=1797301415;
+	b=EKPqV8JyyMB7D9aSkP8+wSZ0M+UPhgX1EaCBv/4NlLnX+fXU4/CFNsBPlU6FFvzodywt
+	 WTOPOD/yWn5brXDHjJIclE/kdNEDt/OL424ppkv29G66IGyyNCUO8hg2MUYGgy6OeInFn
+	 4q4oGhxX8X14dXaAukmGvkNJDtZOATl28iu0SAM+vF8Ct4AN1ojvIiB9ze84O8y0KM/UC
+	 +3X6YyI4D+b8011my13U2pJUwJEt38Sd5lzKzkyLCVIv2U21GyYdiS/cbKUxnPAm3ru2d
+	 gTborhZUlU1JKp62K6m5dRFilsKZ2IhaPTdg+nNu3CVnN+T3jRvqZZXUGCQy5TDCqeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301356;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=JFo3Ng2WgyJUnpsoZklTGxK2/J68YhTAqdbX4+PcKAE=;
-	b=jeIMDoJWWhGALLAQHbjtdyLrct7PEaCLhTh9fm8jpfnYvUpBVddkPU3QGoqruWO1NVcq
-	 ye4IJlI6XI64JCMAfMuiHw0xdu+nFxUrD8w512+ZQ1xoowqh48FwtnionG8COMNQA3N4a
-	 se/k+ZZai4UKnaIqnVqez7opDurDVhKLziRK9R3IYjUbfc6kLuGjk2wyOxBtVsfkQvwjn
-	 7n3FP5RQc7t1xSNu+pdSLkZxKHAv17ROiZP6dCAw8+hJAbyIvja0xZd47NY4NpFVkroCZ
-	 5vwMnNfYW+EZl7iML5fvwufIzwfIrRTqIHyCOPHO3w4/JoruI+NtqLBdkSqsMkXireA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=M7qTOV4H+oh6M+dfp3Wla5KlCrMkwJ+OsL0VLyQFAzE=;
+	b=wUndhxHv80dk94MxQrnVYCl8VcPpRmrxj1UoH6BUsCaQKrGM6x205ks8jEuvd3FmvzZn
+	 7PpozDnwDn+ZGN944cp29X/1T1VlfQ6Pe+eADS8/0EO5GaqYK5+LEKSbrAoGpzfs/sxRJ
+	 f+zkIN08fCbdK5VgwlXBmPdNaKtM8dnBhen6h7YGAJ78UlvnlCVfLz0DQ8x3pSaZ4lJst
+	 EabVS/C/f7s1PHy3wzxx8pX57X2Kr6/atqYUYBgu3Qs7091EEvYRxQrH1l/dMCsdRc7j0
+	 DDXu7DhxiM7ZWB7MVZyQeeOH+XtGSRXceOVb1Qx8D20tvNWwvn15k24b1Rguz7uNcDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PdrO1FhY;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPss3u8+;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A50B606A31D;
-	Tue, 15 Dec 2026 02:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A50B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFF0606A31D
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 02:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFF0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PdrO1FhY
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=JFo3Ng2WgyJUnpsoZklTGxK2/J68YhTAqdbX4+PcKAE=; b=PdrO1FhYUj4GlmYv5ToMSv132S
-	4SRCiO0yDfkG+wl3MBYd8i17R7eleQpg44ss6kqCNPDfaHDwvA86t2jTBxx1xuOrxLTWDk5Mjypp9
-	3idsF38KCcpHDQ9fuRFgGi4+GH6ELaEy9qreGFIJ0qV16ZkNbOgBoC9ZolQwn2+6wZK4=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdIBW-005CGG-8j; Tue, 15 Dec 2026 03:22:34 +0100
-Date: Tue, 15 Dec 2026 03:22:34 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: dormancygrace@gmail.com
-Cc: sashiko-reviews@lists.linux.dev, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH RFC net-next v4 1/8] net: phy: add a driver for the
- MT7620 embedded PHYs
-Message-ID: <27949000-4afd-4dd6-8ea2-b15aa857fabd@lunn.ch>
-References: <20261212-mt7620-dsa-rfc-draft-20261208-v4-0-a2e0513944e9@gmail.com>
- <20261212-mt7620-dsa-rfc-draft-20261208-v4-1-a2e0513944e9@gmail.com>
- <sashiko-outbox-267295@kernel.org>
- <CAKb52UThG71yVm8Us3GFn0n8FzxUUhoQPCphEn_H84KNeYivww@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kPss3u8+
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so155380b3a.1
+        for <netdev@vger.kernel.org>; Mon, 14 Dec 2026 18:23:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797301414; x=1797906214; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M7qTOV4H+oh6M+dfp3Wla5KlCrMkwJ+OsL0VLyQFAzE=;
+        b=kPss3u8+Qp7lBJYJBkgzwnXBAKO0vrorsbN3dxOrGDwCU4Fxp23idnRbrn9sCu+ziJ
+         u4EgJPo2i8DpSfvdF9nclfqYywMwnxxqwC7jbr9JDRcKy4GEeaFPMsU/pBRqeXIptLik
+         ioebgOOThaqr39FcMCSVL0kMv1Xb5/TcXCgIHx/J60Nf2BIl68chiy0HFC/dFeaneT7P
+         sQXWIbpsTgKHYEi1s4FwF/BIShy1g38BPQ9NXg2+6VigQkmKlaKv0tfiyKaeDFWkd+Ft
+         /gM5k9cZ7JpfKiQUGpnV2XWYfxglRL73pX8zVVFgeAhsg2aCtHZhLdRLEdCxh8ruZQY4
+         nf7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797301414; x=1797906214;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=M7qTOV4H+oh6M+dfp3Wla5KlCrMkwJ+OsL0VLyQFAzE=;
+        b=CDL/JU9/bfFp3qCNQcieL7EC5aby2uvbh0cE0dIIi3j390EWMlyJEjK10VizF5DO/P
+         YFvI/X/qUMrE8zT3wWI61yNaRRpEM7aSvvMvdhRZmG8ruyg6xcsOlIiDvFwFUSegaOTg
+         ckeGHL0ECRiVrqYbNW5aggL/HbVLEryr3FKbk83ieu20cK23Yd3V2+T4+F3Ii7jwJOQA
+         a9iNCFvGAxgcfd26c7GCL5ykWsna0cNUsfNB5YJOBVGivJSOw+Oq7R8R/LOB2Hl48Qqv
+         zm1NO4NGNSJrQBjCMIUvlJPJJyCV2f5AYJOI3L64tunl+7Eymw0llh5e4PE6PWVuUYVc
+         Q/bw==
+X-Forwarded-Encrypted: i=1; AL+hErHmeHDTn4GtBcp0u+3N/Qz/qXGo+u13uj7RWrEWEye/SUPgWtq7LT+BjeprCUX+tAnt84PzOcs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECp6oxj+j70lkh4MRCerEU0Uyv4zGReoBP94D8ahToMih3OyBf
+	VhYXu9R57Y5EqDpUKQ34Umm0Ko9UUbAhIgBQegYs6JY+9jOWb3LKhz9id1qy5ihYwbM=
+X-Gm-Gg: AZFdTZewLcI6tpHipjMV2OFO92if0rFqaLusjUqsDmvVsv6bx4pqMQccatOKRnVB2ai
+	f5ziONXNbEmDdGB6qbMavgyc4r8zkkKWowptnUHG7DZPdC5EeokmogKstp83OFnsG0S1hV5tXhl
+	ozLP8OYacgh6CgI+f/nNwwIPEDuUFYBXt5QphqZSOEYjkYLG8581QessRu49BCrT8IxjZWJkedG
+	nDaQ+1QPrXDIPMbad+p7jJiAiFWrIe9gNYat8O+Xpmi6B9oue90sOWAMp9ETRYYhsgiP9imgXQK
+	lIPGJAWn2qRQGqiUQvwQrcF7iLQHiUfflpXc00V2szs+6PlbnZgQ2jm1UD7ACmFH7ckPpm8MtbX
+	pqENQ5ys+oTQ402UX6pgEIk3ij2bJXH4Usnu7mPqUr4s9RiCSUfmZAVe6NvI/PwTXkoem3dBdd2
+	PUvs24Ebl1VGPzJqNYoyvGZM7X13T6J7RJ82c4zYb4Hv8mCIkpgPGJ8G545wxHjxdSkg/YsURHr
+	wDWpP2SSa6eBfwl/c3jUYVLa3SFucviDYlGVb4NIdT9aZTHmyvAOKykbD6WMZpXEJs5Oojv1S0S
+	CVUcKtpOMP/En8nrRAPdb+nrNmXVEdnKgiLjpgaWc/LsfsLygSMEJHE=
+X-Received: by 2002:a05:6a00:23c5:b0:8e1:4716:9386 with SMTP id d2e1a72fcca58-8e9eaea3b0bmr6565531b3a.33.1797301414151;
+        Mon, 14 Dec 2026 18:23:34 -0800 (PST)
+Received: from [127.0.0.1] ([219.152.236.32])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm227770b3a.20.2026.12.14.18.23.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 18:23:33 -0800 (PST)
+From: zhuorao yang <alex000young@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Subject:
+ [PATCH net v2] net/sched: cls_u32: balance hnode reference in u32_change
+Date: Tue, 15 Dec 2026 01:58:44 +0000
+Message-ID: <35c80f3904444a06a38170d715c25878@kernelpatch.local>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,25 +99,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAKb52UThG71yVm8Us3GFn0n8FzxUUhoQPCphEn_H84KNeYivww@mail.gmail.com>
 
-On Sun, Dec 13, 2026 at 03:53:56PM -0800, dormancygrace@gmail.com wrote:
-> Hi,
-> 
-> > Can a transient MDIO error in mt7620_ephy_init_shared() permanently
-> > lock out all five MT7620 PHYs?
-> 
-> Yes, for the lifetime of the PHY package. In v4 the once flag is set
-> before programming starts, and subsequent calls return the cached
-> error.
+From e8b3b2cb7b9bc7c3fab6bc112354327d394a9807 Mon Sep 17 00:00:00 2001
+From: zhuorao yang <alex000young@gmail.com>
+Date: Mon, 7 Dec 2026 10:33:49 +0800
+Subject: [PATCH net v2] net/sched: cls_u32: balance hnode reference in u32_change
 
-But you want it to deadlock. Transient MDIO errors don't happen. If
-they do, something is seriously broken. So you want it to be very
-clear something bad has happened. You don't want to silently recovery,
-or hide there is a problem. You want to know about it.
+u32_change() may drop RTNL while loading an action module. A non-root
+hash node can then be removed by a concurrent RTM_DELTFILTER, leaving
+the error cleanup with a stale pointer. Pin non-root hash nodes before
+any path that jumps to erridr, and drop the pin on both success and
+failure. Root hash nodes remain protected by their owning tcf_proto and
+cannot be removed through u32_delete().
 
-The LLM is wrong about this. Consider MDIO error as fatal.
+Fixes: e7614370d6f0 ("net_sched: use idr to allocate u32 filter handles")
+Signed-off-by: zhuorao yang <alex000young@gmail.com>
+---
+Changes in v2:
+- Pin only non-root hnodes; root hnodes remain protected by their
+  owning tcf_proto.
+- Take the reference before every path that can reach erridr, and
+  balance it on both the success and error paths.
+- Link to v1: https://lore.kernel.org/all/20261201075058.64049-1-alex000young@gmail.com/
 
-   Andrew
+ net/sched/cls_u32.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+index 91f4e6458785..666013c983c2 100644
+--- a/net/sched/cls_u32.c
++++ b/net/sched/cls_u32.c
+@@ -898,6 +898,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 	struct nlattr *tb[TCA_U32_MAX + 1];
+ 	u32 htid, userflags = 0;
+ 	size_t sel_size;
++	bool pin_ht = false;
+ 	int err;
+ 
+ 	if (!opt) {
+@@ -1122,6 +1123,14 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 			return u32_kid_extack(err, extack);
+ 	}
+ 
++	/* Non-root hash tables can be removed by RTM_DELTFILTER while
++	 * u32_set_parms() drops RTNL to load an action module.
++	 */
++	if (!ht->is_root) {
++		refcount_inc(&ht->refcnt);
++		pin_ht = true;
++	}
++
+ 	if (tb[TCA_U32_SEL] == NULL) {
+ 		NL_SET_ERR_MSG_MOD(extack, "Selector not specified");
+ 		err = -EINVAL;
+@@ -1216,6 +1225,8 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 		rcu_assign_pointer(*ins, n);
+ 		tp_c->knodes++;
+ 		*arg = n;
++		if (pin_ht)
++			refcount_dec(&ht->refcnt);
+ 		return 0;
+ 	}
+ 
+@@ -1235,6 +1246,8 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 	kfree(n);
+ erridr:
+ 	idr_remove(&ht->handle_idr, handle);
++	if (pin_ht)
++		refcount_dec(&ht->refcnt);
+ 	return err;
+ }
+ 
+-- 
+2.56.0
