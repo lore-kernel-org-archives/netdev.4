@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348137;
-	b=3Lzex2TC3HAMomT87zC3Svw1DlsiHTXE5JZ9QCQYS47D4fRPzacKhMepLQsIFzEvZ4rQ
-	 mM7kV80XGDBMCasMxRZO6Hyag/x4g260t6z7UF/PufafCov2ieE5irM59QIjgozd+2RJE
-	 lyQ7IDJ66gjlXGMHs31ZhvexJMWnW7eDFQM3kH8KR7BCg0EDkBpQqO8tXwBQZ+5jtWq7z
-	 Qi8H+7ihkZJLHCWLC/ozqh/z/ovafbXy1q3NVl1ZXQ8E8ooIkqI4hsKCHAtfw3s1wdK6v
-	 IaxdlKoNgo0uDTnFfuqN5CSsj4KhRPMNDWu2GJqn3nYdAU/ha/y3dgThQFcxZ7BM7Gg==
+	t=1797348354;
+	b=gYsH++b8XXj1h9ys9MFYkVCNBcrURvIkbVPi/lLjM+Ic6n0Jt5j+hFoTBRTnWSuhH5UT
+	 hEABC6a9xguUFXcJAc7TAw/BwaHrJNafCeYWQzKQiIzvwnfs9TQefeGmIqm9OhLfbnPLZ
+	 /9vVi80STMDIt1XUh9lT6Bnwj10DMCT6VJnRvcIeOFp1geNvrkNLy8/ssBZl63uzTODRL
+	 sMajnhQHQCfRo5THS3SY+RhTYvugjRboLt5ARHdFgZGWRgnOs05G8FjIBDJVPRTtXURRb
+	 Q4D5mlO6dSH0fRXM82zSSrgIguQEIWJaYWPJ5ZJnhroJgzgCZXhLb5UTpkDMK0z81rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348354;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CbONrOGNqKvPysE5j+mzxiE+aGoio/O/5dHPjHVB2nE=;
-	b=lpPx+KbQTT1N6+1gtL0aaUPDpczJ69Xz5XXw2GbYcXrb4y0Q7sHVCn+lYlYldJNaicDS
-	 g5tdAsnZccXlMV6a3isAwYeD1csvnr4KlaKUvrQVP4wr4ODBXN3byJ7Z1KF9SlnIsfeti
-	 39zVHqfoA3LESRfeVgsUb/rLpIH6frdji2dFULQmiPzyMVjKg+QJ1p9o6X4XXXZj1qZvG
-	 ay45QHJa6Xdcm5ymPHfcxKkHtS0hcZYS6Q8PnT+FBXkgfaJNe2rVXeAVCf/w2qQEogrM6
-	 OfDbSkUe8aWMe0yCCFDI1kBB57pjK6aGln4a2IXBK438qeFNpuN+wlpyYjTok4OEFIA==
+	bh=xl+hPG03v2wBTz33N8YqnVSEpFjjrnv9mwAP0jIPiKo=;
+	b=LIWg/uh33XEXmWLxxBr+pEROw+HlIM8EEZa0PyfPh7PAAYETZSTy/q6B4/UmQiU4cvbW
+	 cXQZ8x0+iFAXGHDVJCeVLRpdw/t1SWOGiFpH9HT0VkxxxIU0kMnbPtu2rAoERo4GKy11r
+	 4Yqubt2RnXttm41GA5lWGjGRWx/p3qSLCqRVxOzlMmaCqLTDO5DFTwWjLKqB0PGLcouF/
+	 Nwa13Yt8O/sSlv7zXHS7J3tlCzfI/jsTm+8d0fFlKGxRyl7FuVIqo1qf98gReLG5vQnpR
+	 7QMJDOhoz6+qgPstgXtG4onWkIcScPw2tFiRK/lNSeY0QhE9plWj9m+q/HcHHxauExw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaCY2EtD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4JXolMj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DF4606A332;
-	Tue, 15 Dec 2026 15:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A16606A31D;
+	Tue, 15 Dec 2026 15:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaCY2EtD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5231F01D5E;
-	Tue, 15 Dec 2026 15:22:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4JXolMj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280081F01564;
+	Tue, 15 Dec 2026 15:25:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348137;
-	bh=CbONrOGNqKvPysE5j+mzxiE+aGoio/O/5dHPjHVB2nE=;
+	s=k20260515; t=1797348353;
+	bh=xl+hPG03v2wBTz33N8YqnVSEpFjjrnv9mwAP0jIPiKo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VaCY2EtDuBwxxxLommo4XFR0YgX/9cg8p8ACfDRjqXUwiwIL7FWP9xeugEn4n13qm
-	 TYBDka4oYOQYGVKr/NxRgM1xrWSNfzJg2g5bvlM34LRjmHqcPEyNeTlBVuKNxT761o
-	 e6V+1FT7VrJB44L9Bh/olqF5H6I3N1sl+yUFUO0mrTXdo9zVJl7XMJplxsBOTI5iRh
-	 yUUrROWORi9EFu8vsD0eBbFJ4pxYEmWBaP4SZLy2vPLSM8iXTsH66bmONi2e8UFcqI
-	 /279BWkwyJsIN9c1dbgZ8wk61sg1pRDiCk7+tyDUExHzESbLUKX06MAku0Vjtrvwd1
-	 AtPrJJE2Yo1Zg==
-Subject:
- Re: [PATCH net] rionet: initialize per-net state before register_netdev
+	b=W4JXolMjFr+wLztAlk7S/lxc6FstRHdm2F0icxjRC6+k2NUGAsaeBDApi8c+f3C44
+	 6KPZdl29EggZrICN0gLl1gsxCZU6o4Ipb/jxW35Hq503FpioRyaMmyJ7MBiTfpN4yf
+	 H0pVsVHLXpLQm8zIx8Z0+hPkLBnRCA7V017nbkxTAJ3Heafyol/NaLllMliH1IkyEz
+	 Eqbek0/VHkVTyyH6Luv4sQQZ9vZaWYFbTScaJW1x0aVyu86we8hZjfvI6I++ducDaB
+	 OrnCIkFvp3x+1TJ2el5/RdipNH97FUNSOYtZX+gNdXMENCiobCanSP7mdJ4hOIuz39
+	 m4m2b7tXUlP7A==
+Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
 From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- alexandre.bounine@idt.com, akpm@linux-foundation.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 15:22:16 +0000
-Message-ID: <179734813627.3136.2044909817035695854@kernel.org>
-In-Reply-To: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+To: iav@iav.lv
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ shenwei.wang@nxp.com, f.fainelli@gmail.com, kmehltretter@gmail.com,
+ xiaoning.wang@nxp.com, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 15:25:52 +0000
+Message-ID: <179734835269.3136.6403872952382996258@kernel.org>
+In-Reply-To: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
+References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,197 +76,117 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch moves `nets[netid].ndev = ndev;` before
-  rionet_setup_netdev().
-
-Pre-existing issues:
-- [High] rionet_remove_dev() (drivers/net/rionet.c) never checks that
-  nets[netid] was set up before it runs…
-- [High] rionet_start_xmit() takes a 16-bit destid from bytes 4-5 of the
-  packet's destination MAC (RIONET_GET_DESTID).
+- [Medium] The fix does not cover RTL8211F-VD, which uses the same
+  interrupt code.
+- [Medium] The Fixes: tag points at f151c147b3af ("net: stmmac: Enable
+  mac_managed_pm phylink config"), but the patch only works around one…
 
 --
 
-rionet: initialize per-net state before register_netdev
+net: phy: realtek: restore the RTL8211F interrupt enable on resume
 
-This patch moves the initialization of nets[netid].peers, .lock, .nact
-and .ndev in rionet_add_dev() so it runs before rionet_setup_netdev().
-That way rionet_open() can't run against zeroed per-net state after
-register_netdev(). The patch also clears nets[netid].ndev on the setup
-failure path.
+This patch changes rtl8211f_resume() so it writes the saved interrupt
+enable (priv->iner) back to INER on every resume. Before, it did this only
+when the PHY may wake the system. The goal is to recover from a PHY reset
+during sleep when the MAC uses MAC-managed PM (stmmac). In that case
+phylib never calls phy_init_hw() or config_intr() on resume.
 
-> diff --git a/drivers/net/rionet.c b/drivers/net/rionet.c
-> index 64b5d0a8ae4a4..4da4bb69c83de 100644
-> --- a/drivers/net/rionet.c
-> +++ b/drivers/net/rionet.c
-> @@ -579,18 +579,19 @@ static int rionet_add_dev(struct device *dev, struct subsys_interface *sif)
->  			goto out;
->  		}
-
-[Severity: High]
-This isn't a bug introduced by this patch, but rionet_remove_dev() has
-the same problem of using per-net state before it is initialized.
-
-rionet_add_dev() has two earlier exits: the !is_rionet_capable() check
-and the alloc_etherdev() failure just above. Both return before
-INIT_LIST_HEAD() and spin_lock_init(), so nets[netid].peers and
-nets[netid].lock stay all-zero.
-
-The driver core ignores the return value of add_dev.
-bus_remove_device() and subsys_interface_unregister() (from
-rionet_exit() on rmmod) still call remove_dev for every rio_dev:
-
-drivers/base/bus.c:
-	list_for_each_entry(sif, &sp->interfaces, node)
-		if (sif->remove_dev)
-			sif->remove_dev(dev, sif);
-
-Before it uses the per-net state, rionet_remove_dev() only checks
-dev_rionet_capable(rdev):
-
-drivers/net/rionet.c:rionet_remove_dev() {
-	if (!dev_rionet_capable(rdev))
-		return;
-
-	spin_lock_irqsave(&nets[netid].lock, flags);
-	list_for_each_entry(peer, &nets[netid].peers, node) {
-		if (peer->rdev == rdev) {
-	...
-}
-
-With peers.next == NULL, the first entry is peer == NULL. That isn't
-equal to &nets[netid].peers, so peer->rdev is read at address 0x10.
-
-Can this oops on hot-removal or rmmod for a rionet-capable remote
-device on such a net? With CONFIG_DEBUG_SPINLOCK, the zeroed lock would
-also report spinlock bad magic first.
-
-Would it close both this case and the rionet_open() case to initialize
-every nets[i].peers and nets[i].lock once in rionet_init()? Checking
-nets[netid].ndev in rionet_remove_dev() might also work.
-
+> diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+> index a39ad18382f25..b7863b682fcba 100644
+> --- a/drivers/net/phy/realtek/realtek_main.c
+> +++ b/drivers/net/phy/realtek/realtek_main.c
+> @@ -1411,13 +1411,10 @@ static int rtl8211f_resume(struct phy_device *phydev)
+>  	if (ret < 0)
+>  		return ret;
 >  
-> +		INIT_LIST_HEAD(&nets[netid].peers);
-> +		spin_lock_init(&nets[netid].lock);
-> +		nets[netid].nact = 0;
-> +		nets[netid].ndev = ndev;
-> +
->  		rc = rionet_setup_netdev(rdev->net->hport, ndev);
->  		if (rc) {
->  			printk(KERN_ERR "%s: failed to setup netdev (rc=%d)\n",
->  			       DRV_NAME, rc);
->  			free_netdev(ndev);
-> +			nets[netid].ndev = NULL;
+> -	/* If the device was programmed for a PME event, restore the interrupt
+> -	 * enable so phylib can receive link state interrupts.
+> +	/* rtl8211f_suspend() may have left only the PME event enabled, and a
+> +	 * reset of the PHY during sleep clears the register.
+>  	 */
+> -	if (device_may_wakeup(&phydev->mdio.dev))
+> -		ret = phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
+> -
+> -	return ret;
+> +	return phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
 
 [Severity: Medium]
-The nets[netid].ndev = ndev store now happens before
-rionet_setup_netdev(). The pointer is published before
-nets[netid].active is allocated and before register_netdev() runs.
-Could this widen a race with rionet_remove_mport()?
+Does RTL8211F-VD still lose INER the same way?
 
-rionet_remove_mport() treats any non-NULL nets[id].ndev as a live,
-registered device:
+The RTL8211F-VD entry in realtek_drvs[] uses the same interrupt code as
+RTL8211F, but it has the common resume callback:
 
-drivers/net/rionet.c:rionet_remove_mport() {
-	if (nets[id].ndev) {
-		ndev = nets[id].ndev;
-		netif_stop_queue(ndev);
-		unregister_netdev(ndev);
+	PHY_ID_MATCH_EXACT(RTL_8211FVD_PHYID),
+	...
+	.config_intr	= &rtl8211f_config_intr,
+	...
+	.resume		= rtl821x_resume,
 
-		free_pages((unsigned long)nets[id].active, ...);
-		nets[id].active = NULL;
-		free_netdev(ndev);
-		nets[id].ndev = NULL;
-	}
+rtl8211f_config_intr() programs INER and saves it in priv->iner for both
+entries. rtl821x_resume() only calls clk_prepare_enable(),
+genphy_resume() and rtl8211f_config_rgmii_delay(). So the new write in
+rtl8211f_resume() never runs for VD.
+
+The sequence in the commit message is the same for either variant:
+
+- a reset during sleep clears INER
+- mdio_bus_phy_resume() returns early under mac_managed_pm
+- phylink_resume()->phy_start() only calls __phy_resume()
+- phylib does not poll a PHY with a valid IRQ
+
+A stmmac board with an RTL8211F-VD on an interrupt line would then lose
+carrier after hibernation restore, or after a GPIO reset in
+stmmac_mdio_reset().
+
+The note after the --- line mentions this gap. priv->iner is valid for
+both entries. Would moving the write into rtl821x_resume(), next to the
+RGMII delay restore, cover both parts?
+
+[Severity: Medium]
+The commit carries this tag:
+
+  Fixes: f151c147b3af ("net: stmmac: Enable mac_managed_pm phylink config")
+
+Does this patch fix the regression from that commit, or only one register
+in one PHY driver?
+
+stmmac_phylink_setup() sets config->mac_managed_pm = true, so phylib
+skips phy_init_hw():
+
+drivers/net/phy/phy_device.c:mdio_bus_phy_resume() {
+    ...
+	if (phydev->mac_managed_pm)
+		return 0;
+    ...
 }
 
-It runs from rio_unregister_mport()->device_unregister(&port->dev)
-under the rio_mport class mutex. rionet_add_dev() runs under the
-rio_bus subsys mutex, so the two are not serialized.
+On the non-WoL path, stmmac_resume() calls stmmac_mdio_reset(priv->mii).
+When DT provides snps,reset, this toggles the reset GPIO. After that the
+PHY is restarted only through:
 
-rio_net_remove_children() walks device_for_each_child(&net->dev). A
-device being added is only linked into the parent's klist_children
-after bus_probe_device() returns.
+stmmac_resume()->phylink_resume()->phy_start()->__phy_resume()
 
-So the first rio_dev on a net could still be inside rionet_add_dev()
-when rionet_remove_mport() runs. One example is a device added through
-the rio_mport_cdev RIO_DEV_ADD ioctl, which mport_cdev_remove() does
-not drain.
+Neither stmmac nor phylink calls phy_init_hw() or config_intr() on this
+path. mdio_bus_phy_pm_ops is SIMPLE_DEV_PM_OPS, so hibernation restore
+also returns early.
 
-In that window, could rionet_remove_mport() free a net_device that
-rionet_setup_netdev() is still setting up or registering?
+Consider a hibernation power cycle, or any s2idle/deep resume on a board
+with snps,reset. Wouldn't every interrupt-driven PHY behind stmmac come
+back with its interrupt enable cleared and its config_init() state lost?
+That covers:
 
-On this failure path, free_netdev(ndev) runs before nets[netid].ndev is
-cleared. Could rionet_remove_mport() then unregister and free an ndev
-that was already freed? The commit message says "so no dangling
-net_device pointer is left behind", but that only holds once the NULL
-store has run.
+- other PHY drivers
+- RTL8211F-VD
+- the rest of the RTL8211F config_init() state (ALDPS, SSC, CLKOUT, LEDs,
+  disabling autonomous EEE)
 
-The code before this patch had a narrower version of this race. This
-patch makes the window wider and adds the free-then-clear ordering.
+Would a more complete fix re-run phy_init_hw() (config_init plus
+config_intr) at the MAC or phylink layer, either after the MAC resets the
+PHY or on restore?
 
-rionet_open() only depends on nets[netid].lock and nets[netid].peers.
-The if (!nets[netid].ndev) check in rionet_add_dev() is serialized by
-the bus mutex. Would it work to keep the ndev store after a successful
-rionet_setup_netdev()? If not, could nets[netid].ndev at least be
-cleared before free_netdev() is called?
-
->  			goto out;
->  		}
-> -
-> -		INIT_LIST_HEAD(&nets[netid].peers);
-> -		spin_lock_init(&nets[netid].lock);
-> -		nets[netid].nact = 0;
-> -		nets[netid].ndev = ndev;
->  	}
-
-[ ... ]
-
-[Severity: High]
-This isn't a bug introduced by this patch, but rionet_start_xmit()
-seems to index nets[].active without a bounds check:
-
-drivers/net/rionet.c:rionet_start_xmit() {
-	...
-	} else if (RIONET_MAC_MATCH(eth->h_dest)) {
-		destid = RIONET_GET_DESTID(eth->h_dest);
-		if (nets[rnet->mport->id].active[destid])
-			rionet_queue_tx_msg(skb, ndev,
-					nets[rnet->mport->id].active[destid]);
-	...
-}
-
-destid is the 16-bit value from bytes 4-5 of the destination MAC.
-rionet_setup_netdev() sizes active[] as sizeof(void *) *
-RIO_MAX_ROUTE_ENTRIES(mport->sys_size). That is 256 entries when
-sys_size == 0, which is what tsi721 sets.
-
-Can a destination MAC of 00:01:00:01:xx:yy with destid >= 512 read past
-the page that holds active[]?
-
-If the value read is non-NULL, it is used as a struct rio_dev pointer
-in rionet_queue_tx_msg()->rio_add_outb_message()->
-tsi721_add_outb_message(), which dereferences rdev->destid.
-
-The destination MAC can come from the neighbour table. A RapidIO peer
-answering ARP over rionet could set it, and a local CAP_NET_RAW user
-could send such a frame directly.
-
-The multicast branch in the same function already limits its loop to
-RIO_MAX_ROUTE_ENTRIES(rnet->mport->sys_size).
-
-rionet_dbell_event() uses the u16 doorbell sid in the same unchecked
-way:
-
-	} else if (info == RIONET_DOORBELL_LEAVE) {
-		spin_lock(&nets[netid].lock);
-		if (nets[netid].active[sid]) {
-			nets[netid].active[sid] = NULL;
-			nets[netid].nact--;
-		}
-
-Could this turn into an out-of-bounds write if the mport driver reports
-a sid >= 256 on a small system?
+If the per-register approach stays, could the commit message say that the
+regression from the commit in the Fixes: tag can still occur for other
+PHYs and registers?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211145715.1650779-1-yuanfuxie%40stu.pku.edu.cn
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac%40iav.lv
