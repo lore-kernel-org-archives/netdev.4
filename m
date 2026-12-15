@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=171.64.64.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371234;
-	b=Lzy78qDrOAPXq0yFtwys9+D6eUR1OQGU8YAJEgQlFkluo/xPpQNd4Y5iI/CcnfC7TfHt
-	 t63ux4GoAWA/tSnEoBoxkEf9gMII4J6+sntrgVbpiZS8hfCRiQHHmQeJXG73f+uO3WhYi
-	 LGI+FgrPeDSYCjfQ19CWHFUjMugNsTYbpjBvghelmeHAI/WMydt1A/3m8NiWF+w3qVLLb
-	 HuqDiAmx8+F4dmbiVDnbYHuH5ofRT312dJSKgBvplAw+PAj7LwUTr5KqULL9Ms/Uu4I2G
-	 EqIfOqWlw+63JwCjJHAEqroalG8o5y6PKUNgwvlp8pMSiaqb/+3T6OI/sY+tsDbRvnQ==
+	t=1797371236;
+	b=Lc03Xq24n0EMYXfTXnw8/35a9TdBYENK+g+yA6GwNKsqnUP7igssaASAdWzvUtsnHxYa
+	 yb+cEjvmowk7/FnjOdjBZZfXWvX7LZ0wLTYsVJ4/hkXqyOpX1rky8OiZLg2JLtEw2gs5a
+	 /eezkbKp5WdYy/Has+1Ipn2/Z+WZe7y7P9alv6cHKdQUYpj0/yheEdWstAPgWhX8zyUpi
+	 nqditnuD5VhOuxsOyVWBiIdVmWkHZR7/qI2gsxIeIaXgaS2OnH/1N8tt5T1gJp78iGnQ9
+	 p1lM4jauiK8eh1yYYT+rs8dyeHM8KnHtgPsrzZmnfgWJcfSIDCRhUkY/IGPrZyxlkiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371236;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Score:X-Spam-Checker-Version:
 	 X-Scan-Signature;
-	bh=f1eh1NJ7c5uYbLXkD12D3joq5+QbIrYft4D+HNZ5vJ4=;
-	b=bPzX1IKTphKcDoGG124x9v3LjBCuF5EtlZbY7OLtaWft8uPLfgiiFFXYWHFDJ2znuH0s
-	 u/nhKrfpIUTVuPoZ3WvFchhZDtkPOu4uFl6k0kvRkfcVGeg4WqUmpz6n2RzT8qNdonW8A
-	 e3QPdWKEz09gfdBepRbzCnqQF7upOY1/erQt62NQxAmY+IIVZFRsmAJgJAGQbWYpfVkzT
-	 PAYjjwcHJGjrhpcKRglr/Rhcc+8tpe+fGUHAA6aVc0LQLaXhJF0QLHP/d2tN0OBlGM+ga
-	 fHEHeQjj0DoL8DimfaiP8Ss/h9cIE2kuv8SuRSoPrgrWqRI8hKn9wIhYsOVksGoB5aQ==
+	bh=uNaBSVygz8R2ryTE5O7wB6bZMyLifWj3p4I/Gs8cGYM=;
+	b=E5zmhe/bdxI1xdF+pyzM+jw+3Rmua12hitsL3s4whWbd1/esA2ZdojKPtlKKOb0vItlr
+	 ssu6EyHnmkBnENmbYdxhIuIB5JK49CTNQ3ulX70//k5f0+QJTAufsIgQ3jAPFLT41S0X0
+	 llPe4r+jw2ZXYxtpbcQwV123J8kcOd3DM1DT8a3NHCmz93oY/lDcI2SSTvdjgkXsC5WDi
+	 X2SjIQXPneeBjpQ8HVjI0IueZ2jgQiyv6oU8Z0CXiDW+BAiQiRH/gvGLMtXJrFMa0swp9
+	 +TgGrb0GZr+X0/Je3kcHvQ2Ke+5U1YsxnqPQyXXMjpe1QBZ2pHsTl9J9wt0FXiUwhXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cs.stanford.edu;
 	spf=pass smtp.mailfrom=cs.stanford.edu;
-	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=hJKPAPi6;
+	dkim=pass header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=qCOKQ8J4;
 	arc=none smtp.remote-ip=171.64.64.25
 Received: from smtp1.cs.Stanford.EDU (smtp1.cs.stanford.edu [171.64.64.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F83606A688
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 21:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F83606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E36D606A322
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 21:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E36D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.stanford.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=hJKPAPi6
+	dkim=pass (2048-bit key) header.d=cs.stanford.edu header.i=@cs.stanford.edu header.a=rsa-sha256 header.s=cs2308 header.b=qCOKQ8J4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=cs.stanford.edu; s=cs2308; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=f1eh1NJ7c5uYbLXkD12D3joq5+QbIrYft4D+HNZ5vJ4=; t=1797371234; x=1798235234; 
-	b=hJKPAPi6kqHSzwB7N9pyAae3azBHYTLl9uaWfsjU5nEf8qIpSbyMqKb0SLZs1yF62F9AzmYqrpv
-	RiHMV1Me4zdSJxaEfcOWbf/FQ8IFmjzoB0eLv8/peOSyo/DlqTD8WsCHGC4Twy0d5k+CdO3/fgV4t
-	EeKbAgRx44gGXJPtdgOWJaOa/p+VFy+TQx3UyksZfA4aQxkKo//HjMHbudL55PUjYo4B2i3w4zif5
-	WrwdQ+EVyBqsBiQCHVn6x9W4JsVSU0H98aOiJRfL9L6x9p0s8d7VtojopVqCFILdFHCHZgUWFV0NN
-	x8MVbUZ2oN49UvhXv1rQmz7rpAZlOwWwLouw==;
+	bh=uNaBSVygz8R2ryTE5O7wB6bZMyLifWj3p4I/Gs8cGYM=; t=1797371236; x=1798235236; 
+	b=qCOKQ8J4B0HdFLmAR2YpMSr5mWyLozKKLbO4qAKBbalyM3kdgRE1g+/0K2A4s8eifybUS22+Tpb
+	tmhSDE06lDtgLid8Xotfp7T3sqQ+aAf19HvrJDPPMODThjD9RISUK04yLlSquNl3IIvv5NpclxtQM
+	dsTIp7e+NKrKhom0NVX/LqgUyOThCwhmwQc41Ds9UzeKs+u0AB/SyxK0ZUAApA6VkDUp6kyKJLst7
+	evPS69jNUYX7Nm0e1/wp/xXFl9G4afbYeBcn5hfQhIN2TXFBGfvnzdEB62QtxKmE5ssEYsXKxIh64
+	So2mmHgseVCbvXGYh3WiPcqOlBcTVeW0j1Mw==;
 Received: from gnat-2.stanford.edu ([171.64.77.62]:60462 helo=cs.stanford.edu)
 	by smtp1.cs.Stanford.EDU with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.94.2)
 	(envelope-from <ouster@cs.stanford.edu>)
-	id 1xdaMU-0001NT-HO; Tue, 15 Dec 2026 13:47:08 -0800
+	id 1xdaMW-0001NT-3p; Tue, 15 Dec 2026 13:47:10 -0800
 From: John Ousterhout <ouster@cs.stanford.edu>
 To: netdev@vger.kernel.org
 Cc: pabeni@redhat.com,
@@ -61,9 +61,9 @@ Cc: pabeni@redhat.com,
 	linux-doc@vger.kernel.org,
 	corbet@lwn.net,
 	John Ousterhout <ouster@cs.stanford.edu>
-Subject: [PATCH net-next v21 02/15] net: homa: create homa_wire.h
-Date: Tue, 15 Dec 2026 13:46:22 -0800
-Message-ID: <20261215214635.67984-3-ouster@cs.stanford.edu>
+Subject: [PATCH net-next v21 03/15] net: homa: create homa_impl.h
+Date: Tue, 15 Dec 2026 13:46:23 -0800
+Message-ID: <20261215214635.67984-4-ouster@cs.stanford.edu>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215214635.67984-1-ouster@cs.stanford.edu>
 References: <20261215214635.67984-1-ouster@cs.stanford.edu>
@@ -77,10 +77,13 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Score: -99.2
-X-Scan-Signature: 0ca001b2403aca21b3e4d8ed06c4b282
+X-Spam-Score: -96.8
+X-Scan-Signature: b94257fea3c65fd2319e2b5986667e3d
 
-This file defines the on-the-wire packet formats for Homa.
+This header file defines "struct homa", which contains overall information
+about the Homa transport, "struct homa_net", which defines overall Homa
+that is specific to a particular network namesapce, plus various odds and
+ends that are used throughout the Homa implementation.
 
 Signed-off-by: John Ousterhout <ouster@cs.stanford.edu>
 
@@ -88,405 +91,578 @@ Signed-off-by: John Ousterhout <ouster@cs.stanford.edu>
 Changes for v21:
 * Eliminate homa_skb_info struct (wasn't safe W.R.T. packet reallocations).
 
+Changes for v20:
+* Separate routing information (flows and dst_entry's) from the homa_peer
+  struct: there can be multiple routes to a single peer.
+* Don't hold locks while transmitting packets.
+* Make handling of dead RPCs more robust: it's now OK to continue
+  manipulating dead RPCs as if they were still alive, except for code
+  that could potentially make a dead RPC visible again. This eliminates
+  many (fragile) error checks.
+* Refactor outbound message management:
+  * Outbound message data is now buffered in kernel pages that are
+    independent of skbs; skbs are then created "just in time" that
+    share access to those pages.
+  * This eliminates the need for Homa to retain references to skb's
+    after they have been passed to ip*xmit.
+Changes for v19:
+* Add support for ARM64 clock
+
+Changes for v18:
+* Change API for homa_set_doff slightly
+
+Changes for v16:
+* Remove various fields and functions:
+  * net field in struct homa_net
+  * bytes_left, next_sibling, and last_sibling fields in struct homa_skb_info
+  * is_homa_pkt()
+  * homa_from_skb()
+  * homa_net_from_skb()
+  * homa_usecs_to_cycles()
+* Rename homa_net_from_net to homa_net
+* Use consume_skb and kfree_skb_reason instead of kfree_skb
+
+Changes for v12:
+* Use tsc_khz instead of cpu_khz
+* Make is_homa_pkt work properly with IPv6 (it only worked for IPv4)
+
 Changes for v11:
-* Rework the mechanism for waking up RPCs that stalled waiting for
-  buffer pool space
+* Move link_mbps variable from struct homa_pacer back to struct homa.
 
 Changes for v10:
+* Eliminate __context__ definition
 * Replace __u16 with u16, __u8 with u8, etc.
 * Refactor resend mechanism
 
 Changes for v9:
-* Eliminate use of _Static_assert
+* Move information from sync.txt into comments in homa_impl.h
+* Add limits on number of active peer structs
+* Introduce homa_net objects; there is now a single global struct homa
+  shared by all network namespaces, with one homa_net per network namespace
+  with netns-specific information.
+* Introduce homa_clock as an abstraction layer for the fine-grain clock.
 * Various name improvements (e.g. use "alloc" instead of "new" for functions
-  that allocate memory, Replace BOGUS in enum homa_packet_type with MAX_OP)
-* Remove HOMA_IPV6_HEADER_LENGTH and similar defs, use sizeof(ipv6hdr) instead
+  that allocate memory)
+* Eliminate sizeof32 definition
+
+Changes for v8:
+* Pull out pacer-related fields into separate struct homa_pacer in homa_pacer.h
 
 Changes for v7:
-* Rename UNKNOWN packet type to RPC_UNKNOWN
+* Make Homa a per-net subsystem
+* Track tx buffer memory usage
+* Refactor waiting mechanism for incoming packets: simplify wait
+  criteria and use standard Linux mechanisms for waiting
+* Remove "lock_slow" functions, which don't add functionality in this
+  patch series
+* Rename homa_rpc_free to homa_rpc_end
+* Add homa_make_header_avl function
 * Use u64 and __u64 properly
 ---
- net/homa/homa_wire.h | 371 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 371 insertions(+)
- create mode 100644 net/homa/homa_wire.h
+ net/homa/homa_impl.h | 494 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 494 insertions(+)
+ create mode 100644 net/homa/homa_impl.h
 
-diff --git a/net/homa/homa_wire.h b/net/homa/homa_wire.h
+diff --git a/net/homa/homa_impl.h b/net/homa/homa_impl.h
 new file mode 100644
-index 00000000000..39759b6fbf5
+index 00000000000..b1895aef2b0
 --- /dev/null
-+++ b/net/homa/homa_wire.h
-@@ -0,0 +1,371 @@
++++ b/net/homa/homa_impl.h
+@@ -0,0 +1,494 @@
 +/* SPDX-License-Identifier: BSD-2-Clause OR GPL-2.0+ */
 +
-+/* This file defines the on-the-wire format of Homa packets. */
-+
-+#ifndef _HOMA_WIRE_H
-+#define _HOMA_WIRE_H
-+
-+#include <linux/skbuff.h>
-+#include <net/tcp.h>
-+
-+/* Defines the possible types of Homa packets.
-+ *
-+ * See the xxx_header structs below for more information about each type.
++/* This file contains definitions that are shared across the files
++ * that implement Homa for Linux.
 + */
-+enum homa_packet_type {
-+	DATA               = 0x10,
-+	RESEND             = 0x12,
-+	RPC_UNKNOWN        = 0x13,
-+	BUSY               = 0x14,
-+	NEED_ACK           = 0x17,
-+	ACK                = 0x18,
-+	MAX_OP             = 0x18,
-+	/* If you add a new type here, you must also do the following:
-+	 * 1. Change MAX_OP so it is the highest valid opcode
-+	 * 2. Add support for the new opcode in homa_print_packet,
-+	 *    homa_print_packet_short, homa_symbol_for_type, and mock_skb_alloc.
-+	 * 3. Add the header length to header_lengths in homa_plumbing.c.
-+	 * 4. Add length validation for the header in homa_load.
-+	 */
++
++#ifndef _HOMA_IMPL_H
++#define _HOMA_IMPL_H
++
++#include <linux/bug.h>
++
++#include <linux/audit.h>
++#include <linux/icmp.h>
++#include <linux/init.h>
++#include <linux/list.h>
++#include <linux/module.h>
++#include <linux/kernel.h>
++#include <linux/kthread.h>
++#include <linux/completion.h>
++#include <linux/proc_fs.h>
++#include <linux/sched/signal.h>
++#include <linux/skbuff.h>
++#include <linux/socket.h>
++#include <linux/vmalloc.h>
++#include <net/icmp.h>
++#include <net/ip.h>
++#include <net/ip6_fib.h>
++#include <net/netns/generic.h>
++#include <net/protocol.h>
++#include <net/inet_common.h>
++#include <net/gro.h>
++#include <net/rps.h>
++
++#include <linux/homa.h>
++#include "homa_wire.h"
++
++/* Forward declarations. */
++struct homa;
++struct homa_peer;
++struct homa_rpc;
++struct homa_route;
++struct homa_sock;
++struct sockaddr_unsized;
++
++#define __COND_ACQUIRES(lock) __cond_acquires(nonnull, lock)
++
++#define SOCKADDR sockaddr_unsized
++
++/**
++ * union sockaddr_in_union - Holds either an IPv4 or IPv6 address (smaller
++ * and easier to use than sockaddr_storage).
++ */
++union sockaddr_in_union {
++	/** @sa: Used to access as a generic sockaddr. */
++	struct sockaddr sa;
++
++	/** @in4: Used to access as IPv4 socket. */
++	struct sockaddr_in in4;
++
++	/** @in6: Used to access as IPv6 socket.  */
++	struct sockaddr_in6 in6;
 +};
 +
 +/**
-+ * define HOMA_SKB_EXTRA - How many bytes of additional space to allow at the
-+ * beginning of each sk_buff, before the Homa header. This includes room for
-+ * either an IPV4 or IPV6 header, Ethernet header, VLAN header, etc. This is
-+ * a bit of an overestimate, since it also includes space for a TCP header.
++ * struct homa - Stores overall information about the Homa transport, which
++ * is shared across all Homa sockets and all network namespaces.
 + */
-+#define HOMA_SKB_EXTRA MAX_TCP_HEADER
++struct homa {
++	/**
++	 * @next_outgoing_id: Id to use for next outgoing RPC request.
++	 * This is always even: it's used only to generate client-side ids.
++	 * Accessed without locks. Note: RPC ids are unique within a
++	 * single client machine.
++	 */
++	atomic64_t next_outgoing_id;
++
++	/**
++	 * @peertab: Info about all the other hosts we have communicated with;
++	 * includes peers from all network namespaces.
++	 */
++	struct homa_peertab *peertab;
++
++	/**
++	 * @socktab: Information about all open sockets. Dynamically
++	 * allocated; must be kfreed.
++	 */
++	struct homa_socktab *socktab;
++
++	/**
++	 * @tx_pools: One tx_page_pool for each NUMA node on the machine.
++	 */
++	struct homa_tx_pool *tx_pools[MAX_NUMNODES];
++
++	/** @max_numa: Highest NUMA node id in use by any core. */
++	int max_numa;
++
++	/**
++	 * @tx_page_frees_per_sec: Rate at which to return pages from
++	 * homa_tx_page_pools back to Linux. This is the total rate across
++	 * all pools. Set externally via sysctl.
++	 */
++	int tx_page_frees_per_sec;
++
++	/**
++	 * @tx_pages_to_free: Space in which to collect pages that are
++	 * about to be released. Dynamically allocated.
++	 */
++	struct page **tx_pages_to_free;
++
++	/**
++	 * @tx_pages_to_free_slots: Maximum number of pages that can be
++	 * stored in tx_pages_to_free;
++	 */
++	int tx_pages_to_free_slots;
++
++	/**
++	 * @tx_page_free_time: homa_clock() time when the next tx
++	 * page should be freed. Could be in the past.
++	 */
++	u64 tx_page_free_time;
++
++	/**
++	 * @tx_page_pool_min_kb: A floor on the amount of space for Homa to
++	 * retain in a pool, specified in Kbytes. Set externally via
++	 * sysctl.
++	 */
++	int tx_page_pool_min_kb;
++
++	/**
++	 * @link_mbps: The raw bandwidth of the network uplink, in
++	 * units of 1e06 bits per second.  Set externally via sysctl.
++	 */
++	int link_mbps;
++
++	/**
++	 * @resend_ticks: When an RPC's @silent_ticks reaches this value,
++	 * start sending RESEND requests.
++	 */
++	int resend_ticks;
++
++	/**
++	 * @resend_interval: minimum number of homa timer ticks between
++	 * RESENDs for the same RPC.
++	 */
++	int resend_interval;
++
++	/**
++	 * @timeout_ticks: abort an RPC if its silent_ticks reaches this value.
++	 */
++	int timeout_ticks;
++
++	/**
++	 * @request_ack_ticks: How many timer ticks we'll wait for the
++	 * client to ack an RPC before explicitly requesting an ack.
++	 * Set externally via sysctl.
++	 */
++	int request_ack_ticks;
++
++	/**
++	 * @dead_frags_limit: If hsk->dead_frags is less than this number
++	 * for a socket, then Homa reaps RPCs in a way that minimizes impact
++	 * on performance but may permit dead RPCs to accumulate. If
++	 * dead_frags exceeds this value, then Homa switches to a more
++	 * aggressive approach to reaping RPCs. Set externally via sysctl.
++	 */
++	int dead_frags_limit;
++
++	/**
++	 * @max_dead_frags: The largest value of hsk->dead_frags that has
++	 * existed so far for any socket.  Readable via sysctl, and may be
++	 * reset via sysctl to begin recalculating.
++	 */
++	int max_dead_frags;
++
++	/**
++	 * @max_gso_size: Maximum number of bytes that will be included
++	 * in a single output packet that Homa passes to Linux. Can be set
++	 * externally via sysctl to lower the limit already enforced by Linux.
++	 */
++	int max_gso_size;
++
++	/**
++	 * @wmem_max: Limit on the value of sk_sndbuf for any socket. Set
++	 * externally via sysctl.
++	 */
++	int wmem_max;
++
++	/**
++	 * @timer_ticks: number of times that homa_timer has been invoked
++	 * (may wraparound, which is safe).
++	 */
++	u32 timer_ticks;
++
++	/**
++	 * @bpage_lease_usecs: how long a core can own a bpage (microseconds)
++	 * before its ownership can be revoked to reclaim the page.
++	 */
++	int bpage_lease_usecs;
++
++	/**
++	 * @bpage_lease_cycles: same as bpage_lease_usecs except in
++	 * homa_clock() units.
++	 */
++	int bpage_lease_cycles;
++
++	/**
++	 * @next_id: Set via sysctl; causes next_outgoing_id to be set to
++	 * this value; always reads as zero. Typically used while debugging to
++	 * ensure that different nodes use different ranges of ids.
++	 */
++	int next_id;
++
++	/**
++	 * @destroyed: True means that this structure is being destroyed
++	 * so everyone should clean up.
++	 */
++	bool destroyed;
++
++};
 +
 +/**
-+ * define HOMA_ETH_FRAME_OVERHEAD - Additional overhead bytes for each
-+ * Ethernet packet that are not included in the packet header (preamble,
-+ * start frame delimiter, CRC, and inter-packet gap).
++ * struct homa_net - Contains Homa information that is specific to a
++ * particular network namespace.
 + */
-+#define HOMA_ETH_FRAME_OVERHEAD 24
++struct homa_net {
++	/** @homa: Global Homa information. */
++	struct homa *homa;
++
++	/**
++	 * @prev_default_port: The most recent port number assigned from
++	 * the range of default ports.
++	 */
++	u16 prev_default_port;
++
++	/**
++	 * @num_routes: The total number of struct homa_routes that exist
++	 * for this namespace. Modified only under the peertab lock; may be
++	 * read without it (use READ_ONCE).
++	 */
++	int num_routes;
++};
 +
 +/**
-+ * define HOMA_ETH_OVERHEAD - Number of bytes per Ethernet packet for Ethernet
-+ * header, CRC, preamble, and inter-packet gap.
++ * homa_set_doff() - Fills in the doff TCP header field for a packet.
++ * @skb:   Packet whose doff field is to be set.
++ * @size:  Size of the "header" in bytes (must be a multiple of 4). This is
++ *         needed for two reasons. First, for TSO to work it must indicate
++ *         the number of bytes that should be replicated in each segment.
++ *         The bytes after this will be distributed among segments. Second,
++ *         for TCP hijacking to work it must have a valid value (20 is a
++ *         good choice if the packet isn't a TSO frame).
 + */
-+#define HOMA_ETH_OVERHEAD (18 + HOMA_ETH_FRAME_OVERHEAD)
-+
-+/**
-+ * define HOMA_MIN_PKT_LENGTH - Every Homa packet must be padded to at least
-+ * this length to meet Ethernet frame size limitations. This number includes
-+ * Homa headers and data, but not IP or Ethernet headers.
-+ */
-+#define HOMA_MIN_PKT_LENGTH 26
-+
-+/**
-+ * define HOMA_MAX_HEADER - Number of bytes in the largest Homa header.
-+ */
-+#define HOMA_MAX_HEADER 90
-+
-+/**
-+ * define HOMA_MIN_SEG_DATA - Homa will consider a host unreachable if
-+ * there isn't room for at least this many bytes of message data in DATA
-+ * packets for that host (the exact number is somewhat arbitrary; what's
-+ * absolutely essential is that the value must be greater than zero).
-+ */
-+#define HOMA_MIN_SEG_DATA 100
-+
-+/**
-+ * struct homa_common_hdr - Wire format for the first bytes in every Homa
-+ * packet. This must (mostly) match the format of a TCP header to enable
-+ * Homa packets to actually be transmitted as TCP packets (and thereby
-+ * take advantage of TSO and other features).
-+ */
-+struct homa_common_hdr {
-+	/**
-+	 * @sport: Port on source machine from which packet was sent.
-+	 * Must be in the same position as in a TCP header.
-+	 */
-+	__be16 sport;
-+
-+	/**
-+	 * @dport: Port on destination that is to receive packet. Must be
-+	 * in the same position as in a TCP header.
-+	 */
-+	__be16 dport;
-+
-+	/**
-+	 * @sequence: corresponds to the sequence number field in TCP headers;
-+	 * not used by Homa (may be auto-incremented by TSO).
-+	 */
-+	__be32 sequence;
-+
-+	/**
-+	 * @ack: Corresponds to the high-order bits of the acknowledgment
-+	 * field in TCP headers; not used by Homa.
-+	 */
-+	char ack[3];
-+
-+	/**
-+	 * @type: Homa packet type (one of the values of the homa_packet_type
-+	 * enum). Corresponds to the low-order byte of the ack in TCP.
-+	 */
-+	u8 type;
-+
-+	/**
-+	 * @doff: High order 4 bits correspond to the Data Offset field of a
-+	 * TCP header. In DATA packets they hold the number of 4-byte chunks
-+	 * in a homa_data_hdr; used by TSO to determine where the replicated
-+	 * header portion ends. For other packets the offset is always 5
-+	 * (standard TCP header length); other values may cause some NICs
-+	 * (such as Intel E810-C) to drop outgoing data packets when TCP
-+	 * hijacking is enabled. The low-order bits are always 0.
-+	 */
-+	u8 doff;
-+
-+	/** @reserved1: Not used (corresponds to TCP flags). */
-+	u8 reserved1;
-+
-+	/**
-+	 * @window: Corresponds to the window field in TCP headers. Not used
-+	 * by HOMA.
-+	 */
-+	__be16 window;
-+
-+	/**
-+	 * @checksum: occupies the same bytes as the checksum in a TCP
-+	 * header. Set by Homa only during TCP hijacking.
-+	 */
-+	__sum16 checksum;
-+
-+	/** @reserved2: Not used (corresponds to TCP urgent field). */
-+	__be16 reserved2;
-+
-+	/**
-+	 * @sender_id: the identifier of this RPC as used on the sender (i.e.,
-+	 * if the low-order bit is set, then the sender is the server for
-+	 * this RPC).
-+	 */
-+	__be64 sender_id;
-+} __packed;
-+
-+/**
-+ * struct homa_ack - Identifies an RPC that can be safely deleted by its
-+ * server. After sending the response for an RPC, the server must retain its
-+ * state for the RPC until it knows that the client has successfully
-+ * received the entire response. An ack indicates this. Clients will
-+ * piggyback acks on future data packets, but if a client doesn't send
-+ * any data to the server, the server will eventually request an ack
-+ * explicitly with a NEED_ACK packet, in which case the client will
-+ * return an explicit ACK.
-+ */
-+struct homa_ack {
-+	/**
-+	 * @client_id: The client's identifier for the RPC. 0 means this ack
-+	 * is invalid.
-+	 */
-+	__be64 client_id;
-+
-+	/** @server_port: The server-side port for the RPC. */
-+	__be16 server_port;
-+} __packed;
-+
-+/* struct homa_data_hdr - Contains data for part or all of a Homa message.
-+ * An incoming packet consists of a homa_data_hdr followed by message data.
-+ * An outgoing packet can have this simple format as well, or it can be
-+ * structured as a GSO packet with the following format:
-+ *
-+ *    |-----------------------|
-+ *    |                       |
-+ *    |     data_header       |
-+ *    |                       |
-+ *    |---------------------- |
-+ *    |                       |
-+ *    |                       |
-+ *    |     segment data      |
-+ *    |                       |
-+ *    |                       |
-+ *    |-----------------------|
-+ *    |      seg_header       |
-+ *    |-----------------------|
-+ *    |                       |
-+ *    |                       |
-+ *    |     segment data      |
-+ *    |                       |
-+ *    |                       |
-+ *    |-----------------------|
-+ *    |      seg_header       |
-+ *    |-----------------------|
-+ *    |                       |
-+ *    |                       |
-+ *    |     segment data      |
-+ *    |                       |
-+ *    |                       |
-+ *    |-----------------------|
-+ *
-+ * TSO may not adjust @homa_common_hdr.sequence in the segments, so Homa
-+ * sprinkles correct offsets (in homa_seg_hdrs) throughout the segment data;
-+ * TSO/GSO will include a different homa_seg_hdr in each generated packet.
-+ */
-+struct homa_seg_hdr {
-+	/**
-+	 * @offset: Offset within message of the first byte of data in
-+	 * this segment.
-+	 */
-+	__be32 offset;
-+} __packed;
-+
-+struct homa_data_hdr {
-+	struct homa_common_hdr common;
-+
-+	/** @msg_length: Total #bytes in the message. */
-+	__be32 msg_length;
-+
-+	__be32 reserved1;
-+
-+	/** @ack: If the @client_id field of this is nonzero, provides info
-+	 * about an RPC that the recipient can now safely free. Note: in
-+	 * TSO packets this will get duplicated in each of the segments;
-+	 * in order to avoid repeated attempts to ack the same RPC,
-+	 * homa_gro_receive will clear this field in all segments but the
-+	 * first.
-+	 */
-+	struct homa_ack ack;
-+
-+	__be16 reserved2;
-+
-+	/**
-+	 * @retransmit: 1 means this packet was sent in response to a RESEND
-+	 * (it has already been sent previously).
-+	 */
-+	u8 retransmit;
-+
-+	char pad[3];
-+
-+	/** @seg: First of possibly many segments. */
-+	struct homa_seg_hdr seg;
-+} __packed;
-+
-+/**
-+ * homa_data_len() - Returns the total number of bytes in a DATA packet
-+ * after the homa_data_hdr. If the packet is an outgoing GSO packet, this
-+ * will include metadata that is interleaved with the data. For incoming
-+ * packets and non-GSO outgoing packets, this will be the number of bytes
-+ * of message data.
-+ * @skb:   Homa DATA packet.
-+ * Return: see above
-+ */
-+static inline u32 homa_data_len(struct sk_buff *skb)
++static inline void homa_set_doff(struct sk_buff *skb, int size)
 +{
-+	return skb->len - skb_transport_offset(skb) -
-+			sizeof(struct homa_data_hdr);
++	tcp_hdr(skb)->doff = size >> 2;
++}
++
++/** skb_is_ipv6() - Return true if the packet is encapsulated with IPv6,
++ *  false otherwise (presumably it's IPv4).
++ */
++static inline bool skb_is_ipv6(const struct sk_buff *skb)
++{
++	return ipv6_hdr(skb)->version == 6;
 +}
 +
 +/**
-+ * homa_msg_bytes() - Returns the number of bytes of message data in an
-+ * outgoing DATA packet, summed across all of its GSO segments but
-+ * excluding any interleaved metadata.
-+ * @skb:   Outgoing DATA packet (see diagram of packet layout above).
-+ * Return: see above
++ * ipv6_to_ipv4() - Given an IPv6 address produced by ipv4_to_ipv6, return
++ * the original IPv4 address (in network byte order).
++ * @ip6:  IPv6 address; assumed to be a mapped IPv4 address.
++ * Return: IPv4 address stored in @ip6.
 + */
-+static inline int homa_msg_bytes(struct sk_buff *skb)
++static inline __be32 ipv6_to_ipv4(const struct in6_addr ip6)
 +{
-+	int segs = max_t(int, skb_shinfo(skb)->gso_segs, 1);
-+
-+	return (int)homa_data_len(skb) -
-+	       (segs - 1) * (int)sizeof(struct homa_seg_hdr);
++	return ip6.in6_u.u6_addr32[3];
 +}
 +
 +/**
-+ * struct homa_resend_hdr - Wire format for RESEND packets.
-+ *
-+ * A RESEND is sent by the receiver when it believes that message data may
-+ * have been lost in transmission (or if it is concerned that the sender may
-+ * have crashed). The receiver should resend the specified portion of the
-+ * message, even if it already sent it previously.
++ * canonical_ipv6_addr() - Convert a socket address to the "standard"
++ * form used in Homa, which is always an IPv6 address; if the original address
++ * was IPv4, convert it to an IPv4-mapped IPv6 address.
++ * @addr:   Address to canonicalize (if NULL, "any" is returned).
++ * Return: IPv6 address corresponding to @addr.
 + */
-+struct homa_resend_hdr {
-+	/** @common: Fields common to all packet types. */
-+	struct homa_common_hdr common;
-+
-+	/**
-+	 * @offset: Offset within the message of the first byte of data that
-+	 * should be retransmitted.
-+	 */
-+	__be32 offset;
-+
-+	/**
-+	 * @length: Number of bytes of data to retransmit. -1 means no data
-+	 * has been received for the message, so everything sent previously
-+	 * should be retransmitted.
-+	 */
-+	__be32 length;
-+
-+} __packed;
-+
-+/**
-+ * struct homa_rpc_unknown_hdr - Wire format for RPC_UNKNOWN packets.
-+ *
-+ * An RPC_UNKNOWN packet is sent by either server or client when it receives a
-+ * packet for an RPC that is unknown to it. When a client receives an
-+ * RPC_UNKNOWN packet it will typically restart the RPC from the beginning;
-+ * when a server receives an RPC_UNKNOWN packet it will typically discard its
-+ * state for the RPC.
-+ */
-+struct homa_rpc_unknown_hdr {
-+	/** @common: Fields common to all packet types. */
-+	struct homa_common_hdr common;
-+} __packed;
-+
-+/**
-+ * struct homa_busy_hdr - Wire format for BUSY packets.
-+ *
-+ * These packets tell the recipient that the sender is still alive (even if
-+ * it isn't sending data expected by the recipient).
-+ */
-+struct homa_busy_hdr {
-+	/** @common: Fields common to all packet types. */
-+	struct homa_common_hdr common;
-+} __packed;
-+
-+/**
-+ * struct homa_need_ack_hdr - Wire format for NEED_ACK packets.
-+ *
-+ * These packets ask the recipient (a client) to return an ACK message if
-+ * the packet's RPC is no longer active.
-+ */
-+struct homa_need_ack_hdr {
-+	/** @common: Fields common to all packet types. */
-+	struct homa_common_hdr common;
-+} __packed;
-+
-+/**
-+ * struct homa_ack_hdr - Wire format for ACK packets.
-+ *
-+ * These packets are sent from a client to a server to indicate that
-+ * a set of RPCs is no longer active on the client, so the server can
-+ * free any state it may have for them.
-+ */
-+struct homa_ack_hdr {
-+	/** @common: Fields common to all packet types. */
-+	struct homa_common_hdr common;
-+
-+	/** @num_acks: Number of (leading) elements in @acks that are valid. */
-+	__be16 num_acks;
-+
-+#define HOMA_MAX_ACKS_PER_PKT 5
-+	/** @acks: Info about RPCs that are no longer active. */
-+	struct homa_ack acks[HOMA_MAX_ACKS_PER_PKT];
-+} __packed;
-+
-+/**
-+ * homa_local_id(): given an RPC identifier from an input packet (which
-+ * is network-encoded), return the decoded id we should use for that
-+ * RPC on this machine.
-+ * @sender_id:  RPC id from an incoming packet, such as h->common.sender_id
-+ * Return: see above
-+ */
-+static inline u64 homa_local_id(__be64 sender_id)
++static inline struct in6_addr canonical_ipv6_addr(const union sockaddr_in_union
++						  *addr)
 +{
-+	/* If the client bit was set on the sender side, it needs to be
-+	 * removed here, and conversely.
-+	 */
-+	return be64_to_cpu(sender_id) ^ 1;
++	struct in6_addr mapped;
++
++	if (addr) {
++		if (addr->sa.sa_family == AF_INET6)
++			return addr->in6.sin6_addr;
++		ipv6_addr_set_v4mapped(addr->in4.sin_addr.s_addr, &mapped);
++		return mapped;
++	}
++	return in6addr_any;
 +}
 +
-+#endif /* _HOMA_WIRE_H */
++/**
++ * skb_canonical_ipv6_saddr() - Given a packet buffer, return its source
++ * address in the "standard" form used in Homa, which is always an IPv6
++ * address; if the original address was IPv4, convert it to an IPv4-mapped
++ * IPv6 address.
++ * @skb:   The source address will be extracted from this packet buffer.
++ * Return: IPv6 address for @skb's source machine.
++ */
++static inline struct in6_addr skb_canonical_ipv6_saddr(struct sk_buff *skb)
++{
++	struct in6_addr mapped;
++
++	if (skb_is_ipv6(skb))
++		return ipv6_hdr(skb)->saddr;
++	ipv6_addr_set_v4mapped(ip_hdr(skb)->saddr, &mapped);
++	return mapped;
++}
++
++extern unsigned int homa_net_id;
++
++/**
++ * homa_net() - Return the struct homa_net associated with a particular
++ * struct net.
++ * @net:     Get the Homa data for this net namespace.
++ * Return:   see above.
++ */
++static inline struct homa_net *homa_net(struct net *net)
++{
++	return (struct homa_net *)net_generic(net, homa_net_id);
++}
++
++/**
++ * homa_clock() - Return a fine-grain clock value that is monotonic and
++ * consistent across cores.
++ * Return: see above.
++ */
++static inline u64 homa_clock(void)
++{
++	/* This function exists to make it easy to switch time sources
++	 * if/when new or better sources become available.
++	 */
++	return ktime_get_ns();
++}
++
++/**
++ * homa_clock_khz() - Return the frequency of the values returned by
++ * homa_clock, in units of KHz.
++ * Return: see above.
++ */
++static inline u64 homa_clock_khz(void)
++{
++	return 1000000;
++}
++
++/**
++ * homa_ns_to_cycles() - Convert from units of nanoseconds to units of
++ * homa_clock().
++ * @ns:      A time measurement in nanoseconds
++ * Return:   The time in homa_clock() units corresponding to @ns.
++ */
++static inline u64 homa_ns_to_cycles(u64 ns)
++{
++	u64 tmp;
++
++	tmp = ns * homa_clock_khz();
++	do_div(tmp, 1000000);
++	return tmp;
++}
++
++/**
++ * homa_usecs_to_cycles() - Convert from units of microseconds to units of
++ * homa_clock().
++ * @usecs:   A time measurement in microseconds
++ * Return:   The time in homa_clock() units corresponding to @usecs.
++ */
++static inline u64 homa_usecs_to_cycles(u64 usecs)
++{
++	u64 tmp;
++
++	tmp = usecs * homa_clock_khz();
++	do_div(tmp, 1000);
++	return tmp;
++}
++
++/* Homa Locking Strategy:
++ *
++ * (Note: this documentation is referenced in several other places in the
++ * Homa code)
++ *
++ * In the Linux TCP/IP stack the primary locking mechanism is a sleep-lock
++ * per socket. However, per-socket locks aren't adequate for Homa, because
++ * sockets are "larger" in Homa. In TCP, a socket corresponds to a single
++ * connection between two peers; an application can have hundreds or
++ * thousands of sockets open at once, so per-socket locks leave lots of
++ * opportunities for concurrency. With Homa, a single socket can be used for
++ * communicating with any number of peers, so there will typically be just
++ * one socket per thread. As a result, a single Homa socket must support many
++ * concurrent RPCs efficiently, and a per-socket lock would create a bottleneck
++ * (Homa tried this approach initially).
++ *
++ * Thus, the primary locks used in Homa spinlocks at RPC granularity. This
++ * allows operations on different RPCs for the same socket to proceed
++ * concurrently. Homa also has socket locks (which are spinlocks different
++ * from the official socket sleep-locks) but these are used much less
++ * frequently than RPC locks. Each socket has two: hsk->recv_lock protects
++ * the mechanism for handing off incoming messages to waiting threads, and
++ * hsk->main_lock protects everything else.
++ *
++ * Lock Ordering:
++ *
++ * There are several other locks in Homa besides RPC locks, all of which
++ * are spinlocks. When multiple locks are held, they must be acquired in a
++ * consistent order in order to prevent deadlock. Here are the rules for Homa:
++ * 1. Except for RPC locks, socket locks, and the grant lock, all locks
++ *    should be considered "leaf" locks: don't acquire other locks while
++ *    holding them.
++ * 2. The lock order is:
++ *    * Grant lock
++ *    * RPC lock
++ *    * Socket main_lock (hsk->main_lock)
++ *    * Socket recv_lock (hsk->recv_lock)
++ *    * Other lock
++ *
++ * It may seem surprising that RPC locks are acquired *before* socket locks,
++ * but this is essential for high performance. Homa has been designed so that
++ * many common operations (such as processing input packets) can be performed
++ * while holding only an RPC lock; this allows operations on different RPCs
++ * to proceed in parallel. Only a few operations, such as handing off an
++ * incoming message to a waiting thread, require a socket lock. If socket
++ * locks had to be acquired first, any operation that might eventually need
++ * a socket lock would have to acquire it before the RPC lock, which would
++ * severely restrict concurrency.
++ *
++ * Socket Shutdown:
++ *
++ * It is possible for socket shutdown to begin while operations are underway
++ * that hold RPC locks but not a socket lock. For example, a new RPC
++ * creation might be underway when a socket is shut down. The RPC creation
++ * will eventually acquire hsk->main_lock and add the new RPC to those
++ * for the socket; it would be very bad if this were to happen after
++ * homa_sock_shutdown thinks it has deleted all RPCs for the socket.
++ * In general, any operation that acquires a socket lock must check
++ * hsk->shutdown after acquiring the lock and abort if hsk->shutdown is set.
++ *
++ * Spinlock Implications:
++ *
++ * Homa uses spinlocks exclusively; this is needed because locks typically
++ * need to be acquired at atomic level, such as in SoftIRQ code.
++ *
++ * Operations that can block, such as memory allocation and copying data
++ * to/from user space, are not permitted while holding spinlocks (spinlocks
++ * disable interrupts, so the holder must not block. This results in awkward
++ * code in several places to move restricted operations outside locked
++ * regions. Such code typically looks like this:
++ *   - Acquire a reference on an object such as an RPC, in order to prevent
++ *     the object from being deleted.
++ *   - Release the object's lock.
++ *   - Perform the restricted operation.
++ *   - Re-acquire the lock.
++ *   - Release the reference.
++ * It is possible that the object may have been modified by some other party
++ * while it was unlocked, so additional checks may be needed after reacquiring
++ * the lock. As one example, an RPC may have been terminated, in which case
++ * any operation in progress on that RPC should be aborted after reacquiring
++ * the lock.
++ *
++ * Lists of RPCs:
++ *
++ * There are a few places where Homa needs to process all of the RPCs
++ * associated with a socket, such as the timer. Such code must first lock
++ * the socket (to protect access to the link pointers) then lock
++ * individual RPCs on the list. However, this violates the rules for locking
++ * order. It isn't safe to unlock the socket before locking the individual RPCs,
++ * because RPCs could be deleted and their memory recycled between the unlock
++ * of the socket lock and the lock of the RPC; this could result in corruption.
++ * Homa uses two different approaches to handle this situation:
++ * 1. Use ``homa_protect_rpcs`` to prevent RPC reaping for a socket. RPCs can
++ *    still be terminated, but their memory won't go away until
++ *    homa_unprotect_rpcs is invoked. This allows the socket lock to be
++ *    released before acquiring RPC locks; after acquiring each RPC lock,
++ *    the RPC must be checked to see if it has been terminated; if so, skip it.
++ * 2. Use ``spin_trylock_bh`` to acquire the RPC lock while still holding the
++ *    socket lock. If this fails, then release the socket lock and retry
++ *    both the socket lock and the RPC lock. Of course, the state of both
++ *    socket and RPC could change before the locks are finally acquired.
++ *
++ * Locks and Packet Transmission:
++ *
++ * Homa must not hold locks while transmitting packets (e.g. by calling
++ * ip_queue_xmit or ip6_xmit). This is because homa_qdisc could be invoked
++ * during the transmission process, and it may need to acquire locks under
++ * some conditions (such as an RPC lock). Homa_qdisc is invoked with the
++ * qdisc lock held, so invoking ip*xmit with a lock held can result in
++ * AB-BA deadlocks.
++ */
++
++#endif /* _HOMA_IMPL_H */
 -- 
 2.53.0
 
