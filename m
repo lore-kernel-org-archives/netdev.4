@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797363805;
-	b=XHIB8kgY0NddkJiTcam+AqHnJjQabY71gHvRhSMHWi8h8APBLGufBnTczirk+J2PKuoH
-	 KoNO6e+tkzKkjfaKLqJ+fwQoCZj/F3zOn3Fh4P4iA9QCBrznGlzG26MKFWQ6c3GH2ncN2
-	 i1HI6gROiDJdzBC4sAuIbSyj5eXitMQSOACaw2qF0vkNxjGYID7JG2L4Ls1LyjBnPfXGt
-	 TzlVf9N7JjFWfg1tzDsQME3DvtMeO6wW7eTHBKzIdugaOms6QqCyVyjYRgv+gGcbx8VRQ
-	 B3veKsYj6dGaju8HSBKVMkmjWRqC2T/0BrlUQzMXP5vqrYHUb6uwH9MdZYOCdiwi0pQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363805;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797363861;
+	b=OWwO8zz+5d/5l5k+lK9tN05aB3NfUZIBLLkz//MYOIGPCoM45eVBrG+6VxKVOyBG5oUa
+	 gVKMUGOzCJaXpSTwNj8YPm5iBsPb1McJsg8dakV7YTHHS9b7PQidC8G1gggDcu+o8TQVM
+	 wTIDd3MX2yulUJggxlG6Wj57z2GWpMxLjFCSy7m9i0e2d46Nm6g+Y9VZoXTg5i3yIn/us
+	 hx2CGfCPyDV6VO1Nb1h29BT+RhDOOWfdenQH0l1BakS8QyBbObt3Lw+z78vXXkawov3we
+	 mCXejJAO6cKPLmJ5M7DYv/rLaJc5EpjWzAgHykVy0WqyzDcsnOAV/DP/vZqz+HR4Bqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
-	bh=AQxn4CMPt1+sXJeQIFbvqje3d7gsK6QCDPs36OALRqA=;
-	b=HqEVKzTbdwUPRrz9sZ3K8IzsSPnngzT5XGVjStd/F6x8a6hKJeFV0YxaUnKI3Ohi5Nmx
-	 1iUKIhjOH0aprTb1zsngomw/+nr2EfbopgHHjVZe9u0iiGvb7IbGU0DDEbgacI5B8Bb7t
-	 qiErje8J73NAaQoJUrkrTFvMBeedEtkr2nE/hpf2h0u0fMteCOeZs0SaUYOhkGeJ8rJjb
-	 LYaHmiHB0FiXM86v59no1lO3OqvPGbYozXdZtY0f08ojFVyi5PYr3QCU3rFsoIgY1wryZ
-	 nVtMkBjvBJa2sGdPR8S3xSxuF3U+gPKFpgBXVfXvQxoVC3xVPb/tpEqwP04dKLt1jlg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WXFWxYgw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+	b=a72ZTufh55s1SLoHfDS/E9Urk8IomEv5zhdbaEJyyOBOQEA54v6uuWxMiKPochxWRvGw
+	 murZPajPnTcEnD+kDaueb9/RnL3DLbV/ITZbrMGIc/1wWHcDlKeTXddWMzhDHMlxRu/Ud
+	 dm4ekyJPl/Evzv+dKmU3PkxXokEoX7t/SUWMODY+HjV/k/EB5BfXvrQkr/ojNojpaj7Op
+	 V1WE77E7qHnWEnB3vMs8xBtdWteqaksW6DEmeTdBhi9gzcy3gYsgvMfX/RK2HA863HfMX
+	 mJTw7NSQPihuA1vA0NyD+zokql1ShwVfMa3sP59TCk85o3kG/twgs4uQf4FSbFxvb9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dSc9w0kt;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FED0606A31F
-	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FED0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAEB606A329
+	for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:44:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EAEB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WXFWxYgw
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so12680701fa.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:43:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797363803; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nzAw9TaJppDYHz1qPcGUFAR4v2DdOodgGwhCZBJDE45IJkHRf9P+j2Lj1vQqFUkNrX
-         j8zvNWut3p4LQ8wOv53mlzQGjNcLq1WdLbX0T4KdP09nOSl6vLY9D5uS1vU5MZFyvZXN
-         kIX/3wqX9IKUZM4YN42qRJY4fGU8n8cVx0mZ/nBtMG4p3YeW/Bfe6dY9vmeRVal+N8ri
-         DalntL9NuUITqCBtpMDyXYZsXTPkOyft93CEm6yP4iS6UIteqnzs0vF8Jk8i7Lohe842
-         QKZ2nR70HDo2ft6ffmCmQ8yDGeGCbIegMvSCSWXoS96NpMduR1zsMZang3p9FnTjwSEQ
-         mOeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AQxn4CMPt1+sXJeQIFbvqje3d7gsK6QCDPs36OALRqA=;
-        fh=ZPyV7STj78UOeffhMkVruHTo21VVKbofgHDXqV/1QnM=;
-        b=BvhLEC8/jJo+B7FvSTsJvJckdgpP7BdR/kQVVB7Lamf/fIEeYLPci8Mob1n6O2d/Sy
-         vLtTLYiV9+JdBSg5aQxW2azP0/mRg8cziJY6xRwQWO4MEuBiPB72OVy8fCsQAVMjN7A0
-         qtTzi1qvUGXJCzRAMTmgiI34dbgV8cMilSiBqTCQXZdHGen/xIJMARAoYIFTx0hh4aEK
-         +V+PfaQpOgOkbMBRqdN20h6VXZMj9tZZBzlvS/Iu7+iRt4QvQU4q3ui+NBjpisT1s6Op
-         +DVhwDH5pVfwEFA398IoW7duwwf3Kv+bm/OqauV6Huc6FjXBp4z0eCsYgucNb1snNJbp
-         h67g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dSc9w0kt
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so8815145e9.2
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 11:44:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797363803; x=1797968603; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AQxn4CMPt1+sXJeQIFbvqje3d7gsK6QCDPs36OALRqA=;
-        b=WXFWxYgw/gRMEHPjfhgUQALA8HpNJpJRi0atJ8Gg8eveOgJXYatl6Cx/kg1B4thKPN
-         bSNCNpq6XllncOfV7mwe6UjjBeS0MSNBuKDXiRMO6ohypwrQDJ4dKn97xTfYd/yO8A/P
-         CsF/XfdnZ+mz/3zGNstdWZcY2ckEURYAGfbXrBYYIw1KvY/fsUrvUS3QD/IgdD+IFuv4
-         dGK/IZTH5w1gVwRTYyN7t4oT6KmcMB06/+LYg09bLOK/xK4ldlgwoK3Ax1R26Ek5gbnS
-         VNJAFJ2DBr0AuGBlveI2QpgkXfbp2GXGBFGzKvv19Tg700IPYVtZh8NCKiiprdutONnU
-         MSBA==
+        d=chrisdown.name; s=google; t=1797363860; x=1797968660; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+        b=dSc9w0ktzbPunTM6LXoicoc+AItVxd1YHTBhABkf+Zx9soDPYeadNQS0/7a9j4o7cX
+         qwej7jj/Imiub00rm49gQ+QiQJTduXZavrGOTL90NUiG1t09t+8KTNAq7XzUpZPwzHcl
+         YVkqDiMoOmP19bHSJWQvmTtqTu9xz9wGXW0xQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363803; x=1797968603;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AQxn4CMPt1+sXJeQIFbvqje3d7gsK6QCDPs36OALRqA=;
-        b=BDEoEfPWbEjOZNR+6aw3T/3/Mkx9bhYM1xav9IlbzcWP4UmuGWvuDZkWzdqmhUno1U
-         ArKuM47qgmtMB9AOp60CpWDZqKAAb5PW04LGONo8bmLym/w4AFplnfsKt5HYG5mVmC5z
-         zp+9irG9nTBvFqYe/jNNcY+GDWACpJukRDtRfli1eye8l2r/8YIkVbNhoThDOFVjV+yi
-         vAbeS6V2znFpfiRQCJZYhmLXZivkt+At7xz04jSJimUchMKWPXPGWu4ErhcB5UrD+HXu
-         lTkwCKPNIggZ1bFzayAtZf/E9Gj2LDEtgqg5RpAJFmrDJaKgBUUVrBa7gqQg5ht25Tb8
-         AnNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEsxfO+MCB4U6evDTTAo5HMxRV2Ify1HWrO4vk4F6ZUz/J2oCznEa/Icn+LDpoJgItBJMtjNuA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyXwoq0gwNGxZsLU8TEaLp88Uh83QIMApF7K6OruBPFmUl5MqF
-	hl0o9aocSJrie3SQHIQ/98HYbSnl/wE9hQCQPAThCZTrW0cqOcfJ7cRwd8FKvcms9pAYCGVOYkd
-	74kmXLToOQBSAq9vIWbmqtp9xp+FxCCb0N17vWJE=
-X-Gm-Gg: AZFdTZfcPCjTaMC/Lakc27NNdOj7GDiZBcE2AEyl38eKPCvYheEpAGI47raffQ/vTBE
-	oHyzCxyWH+yA5Jl7blAEBQvQieNAikSD3e4bHoHJGU2BO0yEK02ZfVbwZUvrR20JwsU/8fE/nD/
-	iXVK23c4YHA/yk2FnWIxvyiY1GoB1zeo+DLAvONCCLHgfozeD99lwU3cKHQX/h+ljgsyKClj2eg
-	zF2gmuCYhmJjpMpy+tQ+sA4LIMgywNJ6ITwvwNlzie1w1M2b+gJlLbbu3M4t+HLAutc8Qbly/uT
-	YzP32Z6yx6NcLTWbuj95WHhRklmlHRx9KX1HZIBFzJ2/Y3V4r76VDFC9WMV9KHqBwaF+7W0RDDj
-	a86xUHJRmIhqIuUH5J+rDN0K50JVOOXfqAkYBKVRLs6R51UfuFAWNgALK+WxZ5FHzJWorL9Sh7S
-	5a0GrSDkL0BCaIGFAWciS0ltVhv2mj3fW8zKNIfSduacE=
-X-Received: by 2002:a05:6512:4205:b0:5c3:9936:bad1 with SMTP id
- 2adb3069b0e04-5c54bfdae5cmr70826e87.42.1797363802949; Tue, 15 Dec 2026
- 11:43:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797363860; x=1797968660;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+        b=xEIPXuIDXr4fIBM10LcaizITdY0P40QEwefdi51wK22I4XRcPOQBXB7ZoRNxprhMN/
+         pUsXZKUF6cEjwWWl26w48X1FD2SMSZs3//OsblCzdVxnLLg9C6J5IpdXgtxGLkT731fy
+         W2hUs/DTZgGXMS2JWBj8MYw6hfqrhAvJHZTuop0cZnyn44/j7Yf+g3Z5QA3bzespoCFT
+         sWrFUAXIDshwOrH4rvOTAMlXxgnmwxbtKUOkvo/oCB6s5uYiMIg0xzcRlPwdEcyCvTVv
+         8/sawjyBZOuu2h3UFXe4ojVw3EZgtfhJEMv0/zC0+LkXRJAwKAGyuHf+h/1Y3ZHC1VBG
+         dOkw==
+X-Forwarded-Encrypted: i=1; AL+hErFqjVbGEKRU0ZFr9kjekO0xOXEqFt6l5HrD4tX46xhDpiMQHYtjfNPzvHLxokAs2j+GqGpE0+w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5L/ZdeX7YTGrz3rBhBU0A2wAWa4L34CdyFHx7Q0VMYZ/9Y88R
+	/lvAQbHw3k0F2UsRC4zEcIy69adexralD0/W+BNA/PMYHIOtMjW8iW2mAI0SH0MbGSM=
+X-Gm-Gg: AZFdTZdqVhsF41Vy/5fLzJImqXoRrZ6YqpExC9jywlIFY+vRkhG2vo4XkUSyRGr3KNs
+	LBfuM2Tj9zOND0MlB3vUm39AtijB+85+00uZFgqfhXk2bTXuLdW6zLKVrkEABueIlnQ9skTgAdJ
+	AXG+q+Xt89pcvjdFmeiOtoDSNiRl0Wj4jrVdDLvFlpSI9FN/CI/xwPMmPSVAvHSpLQvU50mp40S
+	FiWMzq4Pz568bW79SctKGMWgZAdyn18zGQoqyJ7+Y3VzsS7gyaSAPue2Rvh6GDvrxlpSQws5UkV
+	+n2OERFwOZgt2brUNtUhWq35jYVi/Axs3DTwuWdls6zyd6Ngi0qfGxxYTlh19IeObYnRK4jkFOz
+	FDFa9YjiqhdHNAN16AghGv/xuGJIbT9yRdJP0V8uq71NCFy6OMEXXyyl4N3FTZXR2e9qMDzLKKj
+	8qMMUJmpAqwdxqTWktVDPZbap2toTqI7jE6rjDaTgvLItp7yiNMEiUZio0DiNcfG1ytp1YvI3DZ
+	bOk2yUb6DWydfwtSVHDTKwbmnSagIBQN21WcMBRiUDOZCoguBA2cD4feB4kSroRQwVNVLmaq6IY
+	098UfuAcWXXlSTyEL0EGEmUo63qO8rMXM/GOmpLIquGMbq9wwg32xF+uqySjD1RhgoDhze5ahkG
+	thH74jAvJcisdYCHS241X7Vgvfj+DTz8PGgJEIOGz3MZEfZc8wUmH/j/LheIPuFkiW6R+7qi9WI
+	axK1SZyR/TdW7Gys6MEIhkLghP5O7iLWRSmkK2TBWxoi8wQvX+CcnkP4K/Iv0Ll9F8NZ7LLpbcU
+	HVP8JGsQFkqJ+TKbrxAGngEunbicv+peR1kW2xfH/w=
+X-Received: by 2002:a05:600c:1c29:b0:4bd:906b:7e12 with SMTP id 5b1f17b1804b1-4bd936b1f01mr348675e9.21.1797363859959;
+        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
+Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9287041fsm9735505e9.1.2026.12.15.11.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:44:17 +0000
+Message-ID: <cover.1797363782.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH net-next v3 0/4] netconsole: give the console of each target a
+ unique name
+To: Breno Leitao <leitao@debian.org>,
+    Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <shuah@kernel.org>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Gustavo Luiz Duarte <gustavold@gmail.com>,
+    Simon Horman <horms@kernel.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-kselftest@vger.kernel.org,
+    netdev@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    pmladek@suse.com,
+    john.ogness@linutronix.de,
+    printk@lists.linux.dev,
+    kernel-team@meta.com,
+    Andy Shevchenko <andriy.shevchenko@intel.com>,
+    sashiko-bot@kernel.org
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,98 +115,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215193751.1607768-1-rkolchmeyer@google.com>
-In-Reply-To: <20261215193751.1607768-1-rkolchmeyer@google.com>
-From: Robert Kolchmeyer <rkolchmeyer@google.com>
-Date: Tue, 15 Dec 2026 11:43:10 -0800
-X-Gm-Features: Aa3M54o3jymCmsHZnlceaR3XMnMx1yyjYvzKprvVWOugI_V1fcSWIl3NdLLUJ_U
-Message-ID: <CAJc0_fxND-sPpi-9APAQSTk=RX888-K0DCsYZ=OOWAkzBUozcw@mail.gmail.com>
-Subject: Re: [PATCH 6.12 6.18] idpf: avoid double-free of rx_ptype_lkup on
- vport dealloc
-To: rkolchmeyer@google.com, stable@vger.kernel.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
-	anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com, 
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
-	emil.s.tantilov@intel.com, aleksander.lobakin@intel.com, 
-	Kevin Berry <kpberry@google.com>, Brian Vazquez <brianvv@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Tue, Dec 15, 2026 at 11:37=E2=80=AFAM Robert Kolchmeyer
-<rkolchmeyer@google.com> wrote:
->
-> Commit f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()") added
-> kfree(vport->rx_ptype_lkup) to idpf_vport_rel() to fix a memory leak
-> during reset, but left the earlier kfree(vport->rx_ptype_lkup) in
-> idpf_decfg_netdev() before unregister_netdev().
->
-> Because idpf_decfg_netdev() runs without holding rtnl_lock(), it can
-> race with a concurrent idpf_initiate_soft_reset() holding rtnl_lock():
->
->   CPU A (soft reset, rtnl_lock held)       CPU B (PCI unbind / remove)
->   ----------------------------------       ---------------------------
->   idpf_initiate_soft_reset():
->     memcpy(new_vport, vport, ...)
->       // snapshots vport->rx_ptype_lkup
->     idpf_send_add_queues_msg() // sleeps
->                                            idpf_vport_dealloc():
->                                              idpf_decfg_netdev():
->                                                kfree(vport->rx_ptype_lkup=
-)
->                                                vport->rx_ptype_lkup =3D N=
-ULL
->                                                unregister_netdev() // blo=
-cks on rtnl_lock
->     memcpy(vport, new_vport, ...)
->       // restores stale freed rx_ptype_lkup
->     rtnl_unlock()
->                                              unregister_netdev() returns
->                                              idpf_vport_rel():
->                                                kfree(vport->rx_ptype_lkup=
-) // double-free!
->
-> This causes either an immediate SLUB freelist double-free BUG_ON in
-> idpf_vport_dealloc() or silent kmalloc-4k freelist corruption leading to
-> delayed GPFs in unrelated callers.
->
-> Remove the premature kfree(vport->rx_ptype_lkup) from
-> idpf_decfg_netdev(). idpf_decfg_netdev() is only called from
-> idpf_vport_dealloc(), which unconditionally calls idpf_vport_rel() after
-> unregister_netdev() has serialized and drained all netdev operations.
->
-> Mainline is not affected because commit 822cd0923344 ("idpf: avoid
-> calling get_rx_ptypes for each vport") moved rx_ptype_lkup out of
-> struct idpf_vport to the adapter level and removed both kfree() sites.
->
-> Fixes: f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()")
-> Signed-off-by: Robert Kolchmeyer <rkolchmeyer@google.com>
-> ---
-> Note for stable maintainers:
-> Applies cleanly to both linux-6.12.y and linux-6.18.y. Mainline fixed
-> this incidentally via the larger refactor in 822cd0923344 ("idpf: avoid
-> calling get_rx_ptypes for each vport"), which is not appropriate for
-> stable backporting.
->
->  drivers/net/ethernet/intel/idpf/idpf_lib.c | 3 ---
->  1 file changed, 3 deletions(-)
->
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/eth=
-ernet/intel/idpf/idpf_lib.c
-> index fd41d4bba8e7..ba9fa3c17752 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> @@ -1050,9 +1050,6 @@ static void idpf_decfg_netdev(struct idpf_vport *vp=
-ort)
->         struct idpf_adapter *adapter =3D vport->adapter;
->         u16 idx =3D vport->idx;
->
-> -       kfree(vport->rx_ptype_lkup);
-> -       vport->rx_ptype_lkup =3D NULL;
-> -
->         if (test_and_clear_bit(IDPF_VPORT_REG_NETDEV,
->                                adapter->vport_config[idx]->flags)) {
->                 unregister_netdev(vport->netdev);
-> --
+0d97bae9abbe ("netconsole: register one console per target") calls the
+console of a target netcons_<target name>, but only 15 characters of
+that fit and a target made through configfs always has index 0, so
+targets whose names start with the same seven characters all register
+a console with the same name and index. At the moment that only means
+that /proc/consoles can't tell them apart, but with the per-console
+loglevel series [0] applied on top, the second such target fails to get
+its directory in /sys/class/console, and the replay trigger planned for
+netconsole [1] would go by the same names.
 
-+cc Intel/netdev maintainers and lists - apologies that this got
-dropped from the initial mail.
+Patch 1 leaves the target name out of the console name, as Gustavo
+suggested. Every console is called netcons_ and takes its index from an
+IDA which all targets share, so the consoles are netcons_0, netcons_1
+and so on.
+
+Patch 2 adds a read-only console_name attribute to each target, since
+the console of a target can then no longer be guessed from the name of
+the target, and patch 3 documents it.
+
+Patch 4 adds a selftest which enables two targets and checks that
+/proc/consoles lists the console of each of them once. Breno, this no
+longer keeps the names you chose in 0d97bae9abbe, so please do tell me if
+you'd rather keep the target name in them.
+
+This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
+
+v3:
+
+- Call every console netcons_ and take its index from an IDA shared by
+  all targets, instead of looking for a free index for each console
+  name (Gustavo)
+- Add console_name to configfs and document it (Gustavo)
+- Make the selftest find the console of each target through
+  console_name
+- Exit the selftest with EXIT_STATUS, since shellcheck warns about
+  ksft_pass (Willem)
+
+v2:
+
+- Find the index in a single pass over the targets, and fail mkdir with
+  -ENOSPC once a console name has no index left (Sashiko)
+- Use Link: tags for the references in patch 1 (Andy)
+
+v2: https://lore.kernel.org/r/cover.1796594604.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
+
+[0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+[1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+
+Chris Down (4):
+  netconsole: give the console of each target a unique name
+  netconsole: show the console of a target in configfs
+  docs: netconsole: document console_name
+  selftests: netconsole: check that targets get distinct console names
+
+ Documentation/networking/netconsole.rst       |  8 +++
+ drivers/net/netconsole.c                      | 42 ++++++++++-----
+ .../selftests/drivers/net/netconsole/Makefile |  1 +
+ .../net/netconsole/netcons_console_name.sh    | 54 +++++++++++++++++++
+ 4 files changed, 92 insertions(+), 13 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+
+
+base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
+-- 
+2.56.1
+
