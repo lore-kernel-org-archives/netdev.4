@@ -1,67 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438978;
-	b=W52B2BdDqNY2NGodEvLnGoeFvUIlMYYhbNFsy6xnz3lbVTwcUk8QyzumXAsabrWRFeLt
-	 m+9ijUz+LGHq5ZlrBp9d7G8z1uQGKGO7z/hLjAOKmhiuqQJmjzmo85bFfhrKGbKYT64WC
-	 /paL6zS8jYuvQAILHiKHAMb5M94TzNu2kIUoGA/QcAYnxGqhe3vpNuX3zHZ/i3qYfdakR
-	 XOA6rJRmXZfLLT+WfU48KFaEQfFsgpqsSUB81LzuBnzPg9j9EhUYDC9Mf/Q5nb+KcIvMS
-	 cngNVFxOEfoIVBDrpHnsnng5Ttmxpv5b0cyRJRMAwhBimwZl1CKwnE1QJNTbHH7x84A==
+	t=1797439164;
+	b=ydwg02wmG0iVBFzjIjZdf+7K5M4gwjTPvbQLh+HxLwnHxgstW95gzH/I9c4JR4KOXcR7
+	 5czDf/BN16pn5FVjM4yNhxq7XL04C65ycs9BS5EO/r3tCSG7s+3ECN+55tAqRQW96UILM
+	 Q0LKOrlbM1WMk6tZkkm4fUh2fbMx4eeVIOtV+IUT96SyqoUpKhuQvEPQdRaGJ3HjFZOQq
+	 JDXrw/Dcxj76nw/GO1cjZphnUy40Cwq4y9+Ms7f8d7qIOEZq6mzyqpoKT3mc9MRpGZa4T
+	 M6hGgCS0ToQlrXq5vOHDztejTgTFJRiQKD2hWpHNen6FAGBsYfXe/xf9JG9pfSZooUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438978;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	b=AsLwSnXaqXYaRPcr47YD9YsvddGoMoUsuEAcP5zCrhWqCvhJjXJ6Y1oQ+hll41RkIfOT
-	 m6/0FQu9wwZCWdGv0Lcbix5fZPgcHC+8rfp3GafSmcvBZJadSxtihoqtDwKE3S8M2EuPj
-	 AJy24J/GfoMJmDNE6xq4w4QyoZpBsv0vCBLlJGj6GSbSos0BhBjb1eDhCjuV+kX+PAXKt
-	 n2/eZl8Cy5BnnSvayZMM2J8Gm/hZA+/i/ein64iw5NYRmpOnPBwGCbEH3LC72RIccNDOw
-	 vFgvSI2aIYUhRdwAuMUQ5QdNIl++WD2RhyLacsLg/AbecFexxc5EUYadh24xM8JTT7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=jNn+xo0d7hvu+gshRoBwG+53M7LL1251WvSvupgo8Tg=;
+	b=UqVb6Yxwit4Itzpt/oUwfpYE4AKlVepKdIBt90xaPBclkBuRTG0EeIjvf2NbD1xvDK5n
+	 mLkWu0Q0gOoiEbtHeEqmU1r/WbJHSi3VNGxtyePq+TREko05XcOifumsYueAUJfqAkU4+
+	 cAkABm0Ulot/IzSLyZtxgyhm3UCayIEP0o081V2IgGVBVV9MkhEepamPQHt9qRrNGuSFN
+	 OEitnhSf6sZLgc1ePE2cGBLqKQ3yvzWWlKrmQ2UK5M4v9nHLh2BMcSVFZ4pX3rl7cb2sw
+	 msSObw9q/FHhWtRIj2JQriAkcLN6YAY/OliFG7YfQ71tk6JZ6dSU45S5s0UhlLj1skA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Cg8Rr/LP";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=AFPatZP3;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869AE606A322
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 869AE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824CF606A324
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 824CF606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cg8Rr/LP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797438976;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
-	b=Cg8Rr/LPgoHsdZDkCz73IfqbAHG+PF6B4g/kEXjxQshGrVVhCARdXqD2vG69zndzfscVlF
-	kig/lEO1w/Zo1GmBWC4av0adv1EX32LFhL7xki40TCwI9ZmRCKa/9bDPnYcUfCuLjHF0/j
-	26pUJ5DXTJXCv7W9lF3VsY9Y3xKHKNo=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-362-ndHPNNpTOzGY0Dsx4Vpnyg-1; Wed,
- 16 Dec 2026 16:36:08 +0000
-X-MC-Unique: ndHPNNpTOzGY0Dsx4Vpnyg-1
-X-Mimecast-MFC-AGG-ID: ndHPNNpTOzGY0Dsx4Vpnyg_1797438965
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E4041800546;
-	Wed, 16 Dec 2026 16:36:04 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7F3321800BFA;
-	Wed, 16 Dec 2026 16:35:57 +0000 (UTC)
-Message-ID: <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
-Date: Wed, 16 Dec 2026 17:35:56 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=AFPatZP3
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1384738f8f.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:39:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797439162; x=1798043962; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jNn+xo0d7hvu+gshRoBwG+53M7LL1251WvSvupgo8Tg=;
+        b=AFPatZP3QnbQSNDZEGMtBeIUDx9LNg7Xgd5jnHynR4NHT6JZLpZ/d2j8diVdqGlzMT
+         u7me1G+l4/7GmynJ3ssGw7zuGv34rUVG/Th6YAmRq0Ff8uJYZyDNRkwfAohgIH9HXcRm
+         SW4cCFUyGfffDZhxcmQRN6q/UIPDxfhW2Zy5yfR1luSY3MaJ7zg6hgztM3BtWKDUNTp5
+         ZUQRol02UhdOwIa8VSsqRMDiJ5I6qFbWHKL9UqBkvjjiP+ZYEJyOvXdqldB2shxlOcLi
+         3KaWaoyUwsO0lBnukFYDGQDxrUYfcw51zM130ApWQ/UDVIFxPpvHq7pfHPwIeNfSLNxG
+         t4mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797439162; x=1798043962;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jNn+xo0d7hvu+gshRoBwG+53M7LL1251WvSvupgo8Tg=;
+        b=SLGptJaCEmWKUcNo+ULVQ5XpHxDxmSex7BB9bVsIp9SRQ2phbT8t5sVi6kRhBgz6Mv
+         PPQlOb99icun4a4bcbLQh4rOwHM9qsc8f6s0eXmVjY5GHx3Xb93TbLFLFrxNbQ4qq5R+
+         +xRRNhnbzfzdMt33PoOSSjh+Y9TOI6Np04baF8PFH29+zwORoSe69RbNM7dQ2ABtMb+m
+         HM6wDiJ9hYHXsgpz7Q933HctL0Eha9TYTbELfUtAsrqhBOSVakBdqxLiaeXUr8u7j2Qk
+         iQUC8SElr4AnNLHak9xhYYX2jFJteNUzgo9ip6trk/ktIcu+d+9H4yiCXiV6UEDVpyqh
+         3czQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3ynQyKtBRoblxjgklrSN16imiyrWeJeAhhpahCGPtNq6JgBwafwHiJj1fk+Lv6wU/4Q7my+k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQH4vms+xJywPCy9+Fy7W+9/1gjGtW+glpunHZFT6x1ZOl4Nj6
+	wNkFeePdKKY2GmRej0/rkpkR7yaZ87w1GKB67Pb4unpYOhq2hGllIGQ377vZ4t764w==
+X-Gm-Gg: AZFdTZfSksGFhMRGcsR7pOh4yM8Syn5Vm1WPLHnCfs0rPZ6eXQWgATm/ftbfHqcINJV
+	Ivq9mKnaAK7SeeMOgjcnFtsqEs20RGMB5spwnCOKDgdoEVRPtAUlAVE9eY3Z/3bRK4KOCIHu/rA
+	dOSQKG/ET8iAHC7jVoFswZNHMnBjPAnlUgVMD0+jPzMvHHDBertlU302GO09dZGx9fhWUhWUpiB
+	4yrj4xBoqtBWdJ4A6t8I6hdT9gK3dNP9/3j967ltafea7nYNHfXPxoOJbX7MeF/DUvphbNiSmhE
+	6mbCV4GlOfAjWxlNRg1K+1eQ7uqqCMzUhryX2FmqEhP4H1Hp/D9X5NhRNfWciW8wRSrit2ehqpH
+	exBvLmzQqfwdVT4mcMKCESGgRIHKx9tujKkFRjE/o5VzUu3GLtDhJxn5DH8yrvRpOvT/CsQ6l8M
+	ASX63792RO/gX6HaNen0q3p8fa93oqzLW8gv512tSZ2LSDEHeD4Mnm/joY5kLPk/7UIe4DiA/73
+	6O9tk05ZC5HCWFLccMjiqhS/iwo8O+4rfJeSaK8apjqC8w356B/ydE+JNsbWB+Cggwb83AwwcZC
+	FbP1JcCp8619sUACEw8X2NerKgc0UBdEtg6GmvpQ6FUu0s74IzfHbn4=
+X-Received: by 2002:a5d:5e0d:0:b0:48e:5e20:1371 with SMTP id ffacd0b85a97d-4ea7a7921f5mr4825510f8f.4.1797439161537;
+        Wed, 16 Dec 2026 08:39:21 -0800 (PST)
+Received: from localhost ([188.111.3.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7cesm6586081f8f.24.2026.12.16.08.39.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:39:21 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,161 +87,409 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
- <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
- <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
- <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
- <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 17:39:18 +0100
+Message-Id: <DNMB067MVUWR.XQHRJX8CDZ69@9elements.com>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261215-umac-v3-4-8197af91cffb@9elements.com>
+ <179743125858.3136.2116510029976271090@kernel.org>
+In-Reply-To: <179743125858.3136.2116510029976271090@kernel.org>
 
-On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
->> From: Ivan Vecera <ivecera@redhat.com>
->> Sent: Friday, December 11, 2026 12:32 PM
->>
->> [...]
- >>
->> Fair enough. The zl3073x channels of one type differ only in the index
->> the driver passes to dpll_device_get(), and netlink does not report
->> it. And yes, I meant the mux devices. The series brings the same gap
->> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
->> simply get different clock-ids: a port pin is registered with both, so
->> both must be of its owner.
->>
->> So I would rather close the gap in the core, for all drivers. Two
->> options for discussion:
->>
->> 1. Device index: report the index the driver passes to
->>     dpll_device_get() as a new attribute, and accept it as a key in
->>     device-id-get. It is simple and needs no driver change, but the
->>     number means something else in each driver.
->>
->> 2. Device label: an optional label set by the driver, like the board
->>     label of a pin, reported by device-get and accepted as a key by
->>     device-id-get. ice would name the muxes after their outputs (RCLK0,
->>     RCLK1), zl3073x could read the names from a new property next to
->>     dpll-types. It needs a small addition to the driver API, but the
->>     name tells the user what the device is.
->>
->> Either would be a separate series, as it is not tied to the links.
->> Any preference, or other ideas?
-> 
-> We need input from Vadim and Jiri or others interested in this.
+On Wed Dec 16, 2026 at 3:27 PM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 4 =C2=B7 Low: 3
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The two UMAC instances share hardware through a reset line,
+>   and the driver does not handle what happens after one instance resets=
+=E2=80=A6
+> - [Medium] umac_pcs_link_up() (gxp_umac.c:778-812) writes the forced
+>   speed/duplex bits, clears BMCR_ANENABLE and sets BMCR_RESET in a=E2=80=
+=A6
+> - [Medium] net: hpe: missing memory barriers on lockless TX ring indices
+> - [Medium] net: hpe: raw netif_stop_queue() on full TX ring in
+>   umac_start_xmit()
+> - [Low] The comment on umac_priv::cfg_lock (gxp_umac.c:69-73) says the
+>   lock is "For UMAC_CONFIG_STATUS, UMAC_RING_PTR,=E2=80=A6
+> - [Low] net: hpe: missing direct linux/iopoll.h include in gxp_umac.c
+> - [Low] net: hpe: NC-SI net_device registered with carrier initially on
+>
+> --
+>
+> net: ethernet: add HPE GXP UMAC driver
+>
+> This adds an Ethernet MAC driver for the two UMAC instances in the HPE GX=
+P
+> BMC SoC. One instance serves the dedicated management port through an
+> SGMII PCS and an external PHY, and the other serves NC-SI. The driver use=
+s
+> phylink with a PCS, NAPI with a page_pool backed RX ring, and supports
+> multicast hash filtering and promiscuous mode.
+>
+>> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/=
+hpe/gxp_umac.c
+>> new file mode 100644
+>> index 0000000000000..c9bcdfb9c7a9f
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
+>> @@ -0,0 +1,1407 @@
+>
+> [ ... ]
+>
+>> +struct umac_priv {
+>
+> [ ... ]
+>
+>> +	/* For UMAC_INTERRUPT */
+>> +	spinlock_t lock;
+>> +
+>> +	/*
+>> +	 * For UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc,
+>> +	 * mc_hash, UMAC_MC_ADDR_FILT_{LO,HI}, and the TX recovery sequence.
+>> +	 */
+>> +	struct mutex cfg_lock;
+>
+> [Severity: Low]
+> This doesn't cause a functional problem today, but is this comment
+> accurate? Several paths access these registers and fields without taking
+> cfg_lock:
+>
+> umac_open()
+>   umac_init_hw()
+>     umac_channel_disable()        /* UMAC_CONFIG_STATUS */
+>     writel(0, umac->base + UMAC_RING_PTR);
+>     writel(umac->mc_hash[0], umac->base + UMAC_MC_ADDR_FILT_LO);
+>     writel(umac->mc_hash[1], umac->base + UMAC_MC_ADDR_FILT_HI);
+>   if (!err && umac->link)
+>     umac_set_link()               /* RMW of CONFIG_STATUS and RING_PTR */
+>
+> umac_stop() and the cleanup path in umac_open() also write
+> UMAC_CONFIG_STATUS through umac_channel_disable() without the mutex.
+>
+> Right now this is safe for two reasons. ndo_open, ndo_stop and
+> ndo_set_rx_mode_async are all serialized by rtnl. Also,
+> umac_mac_link_up() and umac_mac_link_down() cannot run before
+> phylink_start() or after phylink_stop().
+>
+> Could the comment state those conditions? A later change that relies on
+> cfg_lock alone, such as calling phylink_start() earlier in umac_open(),
+> would let umac_mac_link_up() race with umac_init_hw() and umac_set_link()
+> on UMAC_CONFIG_STATUS.
+>
+> [ ... ]
+>
+>> +static int umac_drop_tx(struct umac_priv *umac)
+>> +{
+>> +	int ret;
+>> +
+>> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
+>> +
+>> +	/*
+>> +	 * With MAC stopped under load, and rings are re-initialised
+>> +	 * afterwards, the first frame after re-enabling may be lost.
+>> +	 * Thus reset on every path that drops the rings.
+>> +	 */
+>> +	mutex_lock(&umac->reset_lock);
+>> +	ret =3D reset_control_assert(umac->rst);
+>> +	if (!ret) {
+>> +		usleep_range(10000, 20000);
+>> +		ret =3D reset_control_deassert(umac->rst);
+>> +	}
+>> +	mutex_unlock(&umac->reset_lock);
+>
+> [Severity: Medium]
+> Can this reset disturb the PCS used by the other UMAC instance?
 
-Agreed.
+I have checked on the board, w. iperf traffic (on phy link, with forced=20
+100 and 10mbs), repeateadly restarting NC-SI port does not disturb=20
+the traffic. So, no.
 
-> For the idea '1' the user with id passed by a driver would still
-> need a way to determine which is which by looking into the driver
-> code?
-> 
-> AFAIR label is not good way to go here, as this would tend to create
-> multiple labels for the same issue, where userspace would not be
-> deterministic on this.
+>
+> The binding says the reset line "also includes UMAC's MDIO controller".
+> The binding commit says "The PCS sits on the NC-SI UMAC's MDIO bus, which
+> shares that UMAC's reset".
+>
+> In the binding example, the dedicated port's int_pcs0 sits under the NC-S=
+I
+> UMAC's mdio node. umac_setup_phy() binds the dedicated port to it and add=
+s
+> a device link to umac->pcs_phy->bus->parent.
+>
+> umac_drop_tx() runs on every ndo_stop, every failed ndo_open and every TX
+> timeout recovery. On the NC-SI netdev, for example after an "ip link set
+> down" or an NC-SI TX timeout, this path:
+>
+> umac_stop() / umac_tx_timeout_task() / umac_open() error path
+>   umac_drop_tx()
+>     reset_control_assert(umac->rst)
+>
+> resets the MDIO block that hosts the dedicated port's PCS. reset_lock onl=
+y
+> keeps MDIO transactions out of the reset window. Nothing reprograms the
+> PCS afterwards.
+>
+> The dedicated port reports LINK_INBAND_DISABLE and pcs.poll is not set. S=
+o
+> phylink only calls umac_pcs_link_up() again when the external PHY link
+> changes.
+>
+> Suppose the reset also clears the PCS registers. Wouldn't the PCS then go
+> back to its default BMCR, with ANENABLE set and the default speed? Phylin=
+k
+> and the MAC would keep the old resolved speed and duplex, and the
+> dedicated port would stay broken until its PHY link flaps.
+>
+> I couldn't confirm from the tree whether the PCS register state itself is
+> in this reset domain. The commit message also doesn't mention this
+> coupling between the two instances.
+>
+> [ ... ]
+>
+>> +static void umac_pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_=
+mode,
+>> +			     phy_interface_t interface, int speed, int duplex)
+>> +{
+>> +	struct mdio_device *mdio =3D pcs_to_umac(pcs)->pcs_phy;
+>> +	u16 bmcr;
+>> +	int val;
+>
+> [ ... ]
+>
+>> +	if (duplex =3D=3D DUPLEX_FULL)
+>> +		bmcr |=3D BMCR_FULLDPLX;
+>> +
+>> +	if (mdiodev_modify(mdio, MII_BMCR,
+>> +			   BMCR_ANENABLE | BMCR_SPEED1000 | BMCR_SPEED100 |
+>> +				   BMCR_FULLDPLX,
+>> +			   bmcr | BMCR_RESET) < 0)
+>> +		return;
+>> +
+>> +	if (read_poll_timeout(mdiodev_read, val, val < 0 || !(val & BMCR_RESET=
+),
+>> +			      UMAC_SLEEP_US, UMAC_TIMEOUT_US, true, mdio,
+>> +			      MII_BMCR))
+>> +		dev_err(&mdio->dev, "PCS reset timed out\n");
+>> +}
+>
+> [Severity: Low]
+> umac_mdio_op() and umac_wait_idle() call readl_poll_timeout(), and
+> umac_pcs_enable() and umac_pcs_link_up() call read_poll_timeout(). Both
+> macros come from linux/iopoll.h, but the driver never includes it.
+>
+> The driver builds today only because linux/phy.h happens to pull in
+> linux/iopoll.h. Could the driver include linux/iopoll.h directly? That
+> way a later cleanup of the includes in phy.h won't break it.
+>
+> [Severity: Medium]
+> Do the forced speed and duplex bits survive this write? The new speed and
+> duplex, the cleared BMCR_ANENABLE and BMCR_RESET all go out in one MII_BM=
+CR
+> access. IEEE 802.3 clause 22.2.4.1.1 says that setting bit 0.15 returns
+> the control and status registers to their default values.
 
-Fair points, both options have that weakness.
+Yes it survives, already mentioned and answered.
 
-> For the TX clk we use generic dpll type and user needs to find those
-> through the associated pf clock id and the links between pins, so
-> similar to your previous idea. After all, maybe a way to go here?
-> Nevertheless a kind of magic is still there for one pf which would
-> register 2 generic type dpll devices and they would differ in the pin
-> connections, where user needs to find out the purpose based on pin
-> connection.
-> 
-> But if such is already netdev-approved, then not sure if we want to
-> look for a new one.
-I would go that way too. The muxes need no new key, they are found
-through their pins like TXC: the netdev gives its port pin, the port
-pin lists both muxes as parents, and each mux has one output pin,
-RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
-drives. A user tells the zl3073x inputs apart the same way, by their
-labels.
+>
+> On a PCS that follows that strictly, the reset could drop the forced spee=
+d
+> and duplex, plus the MII_ADVERTISE value that umac_pcs_config() wrote
+> earlier. The PCS would then run at its default speed or with autoneg
+> enabled. Meanwhile umac_set_link() sets GIGABIT_MODE or TX_CLK_EN and
+> FULL_DUPLEX on the MAC for the resolved speed. With LINK_INBAND_DISABLE,
+> these forced bits are the only thing that sets the PCS speed.
+>
+> Many PHYs latch the bits written together with the reset, and
+> umac_pcs_enable() relies on the same pattern. Is that confirmed for the
+> GXP PCS? If it isn't, would it be safer to do the reset first and write
+> speed and duplex after it completes?
+>
+> Separately, the poll condition stops on val < 0, and nothing checks val
+> afterwards. umac_pcs_enable() does check this after its own poll:
+>
+> 	if (value < 0)
+> 		return value;
+>
+> Here a failed MDIO read counts as reset complete and nothing is logged.
+> Should that case be reported too?
+Sure, will add the check.
+>
+> [ ... ]
+>
+...
+>> +static netdev_tx_t umac_start_xmit(struct sk_buff *skb, struct net_devi=
+ce *ndev)
+>> +{
+>> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
+>> +	struct umac_priv *umac =3D netdev_priv(ndev);
+>> +	struct device *dev =3D &umac->pdev->dev;
+>> +	struct umac_tx_desc_entry *ptxdesc;
+>> +	unsigned int cur =3D umac->tx_cur;
+>> +	unsigned int idx;
+>> +	dma_addr_t dma;
+>> +
+>> +	if (unlikely(cur - READ_ONCE(umac->tx_done) >=3D
+>> +		     UMAC_MAX_TX_DESC_ENTRIES)) {
+>> +		netif_stop_queue(ndev);
+>> +		netdev_warn_once(ndev, "Tx Ring full when queue awake!\n");
+>> +		return NETDEV_TX_BUSY;
+>> +	}
+>> +
+>> +	if (skb_put_padto(skb, ETH_ZLEN)) {
+>> +		DEV_STATS_INC(ndev, tx_dropped);
+>> +		goto kick;
+>> +	}
+>> +
+>> +	if (unlikely(skb->len > UMAC_MAX_FRAME_SIZE)) {
+>> +		dev_err_ratelimited(dev, "send data %u bytes > %u\n", skb->len,
+>> +				    UMAC_MAX_FRAME_SIZE);
+>> +		DEV_STATS_INC(ndev, tx_dropped);
+>> +		dev_kfree_skb_any(skb);
+>> +		goto kick;
+>> +	}
+>> +
+>> +	dma =3D dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
+>> +	if (unlikely(dma_mapping_error(dev, dma))) {
+>> +		DEV_STATS_INC(ndev, tx_dropped);
+>> +		dev_kfree_skb_any(skb);
+>> +		goto kick;
+>> +	}
+>> +
+>> +	idx =3D cur % UMAC_MAX_TX_DESC_ENTRIES;
+>> +	umac->tx_skb[idx] =3D skb;
+>> +	umac->tx_dma[idx] =3D dma;
+>> +
+>> +	ptxdesc =3D &umac->tx_descs->entrylist[idx];
+>> +	ptxdesc->dmaaddress =3D cpu_to_le32(dma);
+>> +	ptxdesc->count =3D cpu_to_le16(skb->len);
+>> +	ptxdesc->cksumoffset =3D cpu_to_le32(0);
+>> +
+>> +	skb_tx_timestamp(skb);
+>> +	netdev_tx_sent_queue(txq, skb->len);
+>> +
+>> +	dma_wmb();
+>> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
+>> +
+>> +	WRITE_ONCE(umac->tx_cur, cur + 1);
+>
+> [Severity: Medium]
+> When umac_start_xmit() finds the ring full it calls netif_stop_queue()
+> and returns NETDEV_TX_BUSY. It skips the barrier and recheck that
+> netif_txq_try_stop() does. Can that lose the wakeup?
+>
+> The comment in include/net/netdev_queues.h says the lockless helpers
+> do not prevent false wakeups on a full ring, and this branch handles
+> exactly that case. Suppose umac_tx_done() runs on another CPU between
+> the tx_done check and netif_stop_queue(). It reaps every outstanding
+> descriptor and advances tx_done. In netif_txq_completed_wake() it sees
+> the queue still awake, so it doesn't wake it. umac_start_xmit() then
+> stops the queue with nothing in flight.
+>
+> No completion interrupt will arrive to restart the queue. TX stalls
+> until the watchdog calls ndo_tx_timeout after the default 5 seconds,
+> and umac_tx_timeout_task() then resets the whole MAC.
+>
+> Could this branch use netif_txq_try_stop(txq, umac_tx_avail(umac),
+> UMAC_MAX_TX_DESC_ENTRIES / 4) instead? It would then return
+> NETDEV_TX_BUSY only if the queue really stays stopped. Hitting this
+> needs an SMP system, and the in-tree GXP dtsi describes a single CPU.
+> But the rest of the TX path already uses the lockless
+> netif_txq_*() helpers, and this branch is the one place that bypasses
+> them.
 
-Devices with the same module, clock-id and type are not new either:
-zl3073x registers all its channels as PPS when the firmware has no
-dpll-types.
+Already mentioned and answered.
+>
+> [Severity: Medium]
+> Are tx_cur and tx_done ordered strongly enough for the lockless
+> handoff between umac_start_xmit() and umac_tx_done()?
+>
+> In umac_start_xmit(), the dma_wmb() sits before the HW_OWN status
+> store. It orders the descriptor fields against the status for the
+> device, but nothing orders the status store against the WRITE_ONCE()
+> of umac->tx_cur that follows it. In umac_tx_done(), the READ_ONCE() of
+> tx_cur and the READ_ONCE() of the status are not ordered either.
+>
+> So umac_tx_done() on another CPU could see the new tx_cur together with
+> the stale status of the reused slot. That slot still has HW_OWN clear
+> from its previous completion. umac_tx_done() would then call
+> dma_unmap_single() and napi_consume_skb() on an skb that the MAC is
+> about to DMA from.
+>
+> The other direction looks similar. umac_tx_done() reads tx_dma[idx]
+> and stores NULL into tx_skb[idx], then publishes tx_done with a plain
+> WRITE_ONCE(). The smp_mb() reached through netif_txq_completed_wake()
+> only runs after that store. umac_start_xmit() reads tx_done with
+> READ_ONCE() and then overwrites tx_skb[idx], tx_dma[idx] and the
+> descriptor. If the NULL store lands after the new skb pointer, the
+> skb is leaked. The next completion of that slot then dereferences
+> skb->len through a NULL pointer.
+>
+> The only GXP dtsi in the tree describes a single Cortex-A9, so this
+> may not be reachable on current hardware. Still, the driver is written
+> as a lockless SMP ring and builds with CONFIG_SMP=3Dy. Would
+> smp_store_release() and smp_load_acquire() on both tx_cur and tx_done
+> cover this? They compile down to barrier() on !SMP builds.
 
-So I would keep the series as it is and leave a device-id-get key for
-later, when Vadim, Jiri or a user ask for one.
+Already mentioned and answered.
 
-Vadim, Jiri, is finding the muxes through their pins fine with you?
-
-Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
-to 'linked-pin'.
-
-Thanks,
-Ivan
-
+>
+...
+>> +static const struct of_device_id umac_of_matches[] =3D {
+>> +	{ .compatible =3D "hpe,gxp-umac" },
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(of, umac_of_matches);
+>> +
+>> +static struct platform_driver umac_driver =3D {
+>> +	.driver	=3D {
+>> +		.name    =3D DRV_NAME,
+>> +		.of_match_table =3D umac_of_matches,
+>> +	},
+>> +	.probe   =3D umac_probe,
+>> +};
+>> +
+>> +module_platform_driver(umac_driver);
+>> +
+>> +MODULE_AUTHOR("Michal Gorlas <michal.gorlas@9elements.com>");
+>> +MODULE_DESCRIPTION("HPE GXP UMAC driver");
+>> +MODULE_LICENSE("GPL");
+>
+> [Severity: Low]
+> On the NC-SI instance, is the carrier ever turned off before the
+> netdev is registered?
+>
+> alloc_etherdev leaves __LINK_STATE_NOCARRIER clear, so a new netdev
+> starts with carrier on. The dedicated port gets the carrier cleared
+> because phylink_create() calls netif_carrier_off(). With use_ncsi set,
+> umac_setup_phy() returns before phylink_create(), and
+> ncsi_register_dev() doesn't touch the carrier either.
+>
+> So after probe, the NC-SI netdev reports carrier up through
+> ethtool_op_get_link() while it is still administratively down. On the
+> first open, the netif_carrier_on() in umac_open() is then a no-op, and
+> no carrier transition is signalled. After one down/up cycle the state
+> is consistent again, because umac_stop() calls netif_carrier_off().
+>
+> Would it make sense to call netif_carrier_off(ndev) on the NC-SI path
+> before devm_register_netdev()? ftgmac100 reaches that state through
+> the fixed PHY it attaches before register_netdev().
