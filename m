@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437546;
-	b=aMOOmfqPxMDmAH3Rl99R0nlZEMQkQJwCA7x/6g34cNbACSC8JCdXeLJAbIXIkoOXqi2E
-	 YM1Rbf36a4giUx7aEKIBsqrFA3aS8jb6HlsNjIsfuZFqwO1/OFojKId0wqxZlacDUgJKR
-	 Fs87nJazlUCzXv39BAvDzBIi7RHrVA2LVYMF8RTzCisshuvZFMMdILz7oG3aOieOizDlp
-	 3y/cdfKy+2Hekph3xiIo0aJM4evXSSyMy8z8g510jh2SHMnkOywqmDnlIat47wCaWIT0t
-	 p5mE46/UjXdqXRQ1qh3waGw0RO5m6YADd34J+77jkDaFN59uYW0Wlrpw6/biyMYcD/A==
+	t=1797437542;
+	b=We5P0OvjN6R1FklOdvOLsSdYdwvQbxZwJQtIseAg+w8Al2G6yAKGnfjteOZKKNsQ0Y4u
+	 uE/n8SBqvazgUNIkA2rpcWTvyUD+Zsu9V3XdJHT9YG7Xj+KRVBS6ubgwtKcT4CZEgeNwp
+	 L3nj3v/7msKk/6qJOfGfEMqEDAyUbolWRj6u602iNaziEh2pHvdFry9yzgARHKEF8dYd6
+	 GwJYyZVMTZHrOr9r28uN7E+KqtNRTU1aPVpufUrXai6Cs+YASBUdnmhYO0SLfUAcLqfye
+	 H8NH7v0qZGTZCNjU8G1lV6dLF+SbujI1BDITL0Ev8Nce5LYRoBf4O3MZd77Z9eOx6Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437546;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=FzcvtZO9JRUSsu63pyW9aYgcSN6YyVs/49lw0PzjYHQ=;
-	b=FVWbgxLMsv2CQk4Hw65Vp7GquszFNy5mN0yrPgqHFX+j1iSSL9WxO+BkT9Fph2C/bUer
-	 kssUs+W2LKkmnIEh9Qa3+h1bzmyao7Ox0WzHLKnUMwkc3CSLptGgTtwJH1mJ8uA4mtTXu
-	 Or2X0O7VSIo6M/tSMiqXFqejPjaXn1d0vYRKtlpi8aoiVwLZfC3QRY/jXteJ5NJNuNLFp
-	 6tYR+e1SZjr2IGzGduc358HAixidZvUxQgQhyle0tpuE413x/vNfnXlMWVrQ990h6lN9m
-	 herzMsSTF995hZvRoxB5YPaNkL/SVCvFwS6ffOWESBNIX6Rm1axRTPrT9M/N60aQv7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437542;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BkDTvzfGTmB6UA+d781jKAfvownY49KQ4IJAZil/g5g=;
+	b=mawLCGVZ4g1hnnmb3BXqRIo9m9E9dhnxaTNcP0N4/PMkTMf0sAOM1cUAbQpOPC0Fp9KF
+	 gfzOUAwb5dyenil5mATB1iraMbTMeP8UT3DVqw773Os0+0Aa6I5HysWfasT6SyorH6EFc
+	 qGdOi4sb4C0qP9ab6mh1cPOKJwuIN8M1xgkYRHX1QMHfszK+Amy12F1gMjNw6Al011jKQ
+	 83yu2rhaAwp9ZGx/Cxqi7sOiS5698lpuUDBxDLN1eQ3EcnUuKa//vwI7kincX1hN271pM
+	 GCq4aNqV29MhatO8avu2mXiqWnGkpdIj+yr1qRg7HOt1mIycuUR4yrb4NnPtLCUT0fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qGuR21rq;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTsP1t9C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9756606A322;
-	Wed, 16 Dec 2026 16:12:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9756606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53DA606A327;
+	Wed, 16 Dec 2026 16:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qGuR21rq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797437545; x=1828973545;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=FzcvtZO9JRUSsu63pyW9aYgcSN6YyVs/49lw0PzjYHQ=;
-  b=qGuR21rqXm0uCrYRpkKjc3BYdz2Xq6O4dF4VhI8Uq8n8IIG116yghpXe
-   L7dqRwxRgCPBPmSLWhLg10VrOOtIaJ2XD2Fhr4c2HhfSvyAnLwyA6K9ZS
-   cClVoHCbhD/UIw+uiZJame5cPJK7+1erd1GeNuOdltO/MQe4/DyEZbCXS
-   GQh/jSsISS16EuDKiHeQpKuLt0jz8SPbUBPUs1F43Z5lYNlvS+0MJH1fm
-   Wi9uKW9O5xZoa0AR+90J4iXa7Sy9GxRPyz60WO5IeGx42H1GOzgz2+0fE
-   3ayqkntlwp1scFA2luQw5u6RKLpWP6hpFqI147DESP6DP+IE2PdxCCmPj
-   Q==;
-X-CSE-ConnectionGUID: GSMjABgNR360HYeRwmVr/A==
-X-CSE-MsgGUID: pJPg7TrsSSqYctT984W+0w==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37229935"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 16:12:23 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:12338]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
- id 3106ceb8-f36b-4edc-bfef-258d59caa2ad; Wed, 16 Dec 2026 16:12:23 +0000 (UTC)
-X-Farcaster-Flow-ID: 3106ceb8-f36b-4edc-bfef-258d59caa2ad
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 16:12:22 +0000
-Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 16:12:22 +0000
-From: Bjoern Doebel <doebel@amazon.de>
-To: <stable@vger.kernel.org>
-CC: <netdev@vger.kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>,
-	Willem de Bruijn <willemb@google.com>, <gregkh@linuxfoundation.org>, "Sasha
- Levin" <sashal@kernel.org>
-Subject: Re: [PATCH 6.12] net: skbuff: limit folio refcount when splicing from sockets
-Date: Wed, 16 Dec 2026 16:12:09 +0000
-Message-ID: <20261216161214.1253459-1-doebel@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216154731.936918-1-doebel@amazon.de>
-References: <20261216154731.936918-1-doebel@amazon.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTsP1t9C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1F0C1F01569;
+	Wed, 16 Dec 2026 16:12:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437541;
+	bh=BkDTvzfGTmB6UA+d781jKAfvownY49KQ4IJAZil/g5g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aTsP1t9CEYtg7VFXB4ulTWH8rHIS2KTyzaX26u7jLdc61qX9xWItEfR71UbJ3KoJ1
+	 Gje9ooNHybDevr3Cacce+6vmh6wQa/XTbz1Y9btPpSB/G7x6mvKwkQX6LvaiNrM7Fu
+	 tzbwtlGHkTwrCw+hlZVOMeXEuiJpvppZM5WQ9fF+YhciJbIVCDB5S3AzqMKWF57uze
+	 gatkPZLkxvdTmtJGTePStHTQf1H0xVuqZz5NP2+6Xz2mGPfazAKFSdd051nL1qWlFo
+	 rk9frM9Dq2kS9L9UYqIr3tEkAtC39P0vRE68OGwOHkvlmjOdeDOZO8bLWVzqOkkPLr
+	 bRlQi3KXhlBRw==
+Subject:
+ Re: [PATCH net 4/4] selftests/vsock: extend loopback tests with SEQPACKET
+From: netdev-bot+sashiko@kernel.org
+To: mhal@rbox.co
+Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, mst@redhat.com, shuah@kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Wed, 16 Dec 2026 16:12:20 +0000
+Message-ID: <179743754024.3136.13160810089558328524@kernel.org>
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
+References: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,25 +65,146 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-please disregard this backport as well — Sasha's two-patch series
-already covers it for 6.12.y:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-    https://lore.kernel.org/stable/20261208174829.3242454-2-sashal@kernel.org/
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-His series first backports the upstream "net: splice: Drop unused @pipe"
-cleanup (1024f1207161) as a prerequisite, so the actual fix applies
-essentially unchanged from upstream. Mine instead carried the extra pipe
-parameter through the adapted signatures. Both of his patches are queued
-for the next 6.12.y release, so there is nothing left for this version
-to add.
+- [Medium] Race between the two legs of the test.
+- [Low] The commit message ("Test both SOCK_STREAM and _SEQPACKET.") does
+  not say that test_ns_same_local_loopback_ok (vmtest.sh:1140-1142,…
+- [Low] selftests/vsock: hardcoded SOCK_STREAM=1 breaks MIPS ABI in
+  vmtest.sh
 
-Sorry for the noise, and thanks again Sasha.
+--
 
-Bjoern
+selftests/vsock: extend loopback tests with SEQPACKET
+
+This commit extends the two-namespace loopback tests in vmtest.sh. Each case
+now runs once with SOCK_STREAM and once with SOCK_SEQPACKET. A test passes
+only if both legs return the same result and that result matches the
+expected one.
+
+> Test both SOCK_STREAM and _SEQPACKET.
+
+[Severity: Low]
+Should the commit message say that test_ns_same_local_loopback_ok() now
+depends on the earlier patch in this series, "vsock: allow SEQPACKET for
+local-mode same-ns loopback"?
+
+That patch changes vsock_loopback_seqpacket_allow() from:
+
+    return vsock_net_mode_global(vsk);
+
+to:
+
+    return true;
+
+Without that change, the kernel refuses the local0 -> local0 SEQPACKET
+connect. rc1 then comes back as 1 while exp_rc is 0, so a test that passed
+before now fails.
+
+> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+> index c20fe07065d9c..8521a0b6adb02 100755
+> --- a/tools/testing/selftests/vsock/vmtest.sh
+> +++ b/tools/testing/selftests/vsock/vmtest.sh
+> @@ -1102,16 +1102,19 @@ __test_loopback_two_netns_sotype() {
+>  
+>  __test_loopback_two_netns() {
+>  	local -r SOCK_STREAM=1
+> +	local -r SOCK_SEQPACKET=5
+
+[Severity: Low]
+Is SOCK_STREAM=1 right on every architecture this script runs on?
+
+This patch adds SOCK_SEQPACKET=5 next to the SOCK_STREAM=1 that an
+earlier patch in this series introduced. Both values are passed to
+socat as socktype=, and socat hands that number straight to
+socket(), so it has to match the host ABI. SOCK_SEQPACKET is 5
+everywhere. MIPS, however, selects ARCH_HAS_SOCKET_TYPES, and
+arch/mips/include/asm/socket.h defines:
+
+    SOCK_DGRAM  = 1,
+    SOCK_STREAM = 2,
+
+On a MIPS host the STREAM leg therefore creates an AF_VSOCK
+SOCK_DGRAM socket. vsock_create() wires that socket up to
+vsock_dgram_ops, whose .listen is sock_no_listen(). The socat
+listener exits right away, and host_wait_for_listener() then waits
+until its timeout expires.
+
+After that, test_ns_diff_global_to_global_loopback_ok() and
+test_ns_same_local_loopback_ok() get rc0=1 and fail. The three
+loopback _fails tests are worse. There rc0=1 for the wrong reason,
+the SEQPACKET leg also returns 1, and the new
+rc0 == rc1 == exp_rc check reports KSFT_PASS. Namespace isolation
+for SOCK_STREAM was never actually exercised.
+
+Before this series the script did not pass socktype= at all, so
+socat used the host's own stream type, and MIPS worked. Could the
+STREAM leg leave socktype= off and rely on socat's default, or is
+there a reason to keep it explicit? If it has to stay explicit,
+would it be better to look the value up at runtime instead of
+hardcoding it?
+
+[ ... ]
+
+>  	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
+>  	rc0=$?
+> +	__test_loopback_two_netns_sotype "$@" "$SOCK_SEQPACKET"
+> +	rc1=$?
+
+[Severity: Medium]
+Can the SEQPACKET leg race with the teardown of the STREAM listener here?
+
+Both legs use the same ns1 and the same fixed port, set in
+__test_loopback_two_netns_sotype():
+
+    local port=12345
+
+terminate_pids() tears down the STREAM leg's listener. It only sends a
+signal and never waits for the process to exit:
+
+    kill -SIGTERM "${pid}" &>/dev/null || :
+
+On the kernel side, __vsock_find_bound_socket_net() compares cid, port and
+vsock_net_check_mode(), but not sk_type, so STREAM and SEQPACKET share one
+port space. If the old socat still holds its listening socket when the new
+one binds, __vsock_bind_connectible() fails:
+
+    if (__vsock_find_bound_socket_net(&new_addr, net))
+        return -EADDRINUSE;
+
+Nobody sees that error, because the listener's stderr is redirected to
+/dev/null.
+
+wait_for_listener() also matches on the port alone:
+
+    if ss --listening --vsock --numeric | grep -q ":${port} "; then
+
+So it can match the dying STREAM listener and return before the SEQPACKET
+listener exists.
+
+In the three loopback _fails tests (exp_rc=1), the STREAM listener is always
+killed while blocked in accept(). If the race hits there, rc1=1 matches
+exp_rc, and the SEQPACKET leg passes without testing namespace isolation.
+
+In test_ns_diff_global_to_global_loopback_ok() and
+test_ns_same_local_loopback_ok(), the same race gives rc1=1 and a spurious
+failure.
+
+Would it make sense to wait for the listener pid after terminate_pids(), use
+a different port for each socket type, or make the readiness check
+type-aware?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34%40rbox.co
