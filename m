@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797440754;
-	b=ouifvbmWdfBKitmFFFkaQgVlUV92aqZy9jjohOuj4CavHfP1zaJrdl+mjkBk05BOLNbB
-	 hHFIaVGSm4LJf/ju2zoWZXZdoXK+WEZSn17swgdv8FPKG8XZuvWmRm+5smEWWCE9Gp7w5
-	 zXs/AbnE/3pK7FcWjL0XLhhAIk8YXZ+sjUlPPtZ2IHtvX8AsegAnPUsmC7wsV/S3EnU6g
-	 MIAJb/l1FYkoNCFWSxqob94nXiUPI+UMmcTBdaz9huwjtB3DXgXHfRzPxkLtgk9RjDmm8
-	 jcz5vV9Z7NOMJb3ev94OQImSnixurfx+lyQK3I7HqpA+EssASivNxepej8C+s31Ctfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440754;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=X6xvcC60TqizNS4qMFJVMZMqRa5T5NWmpqjONmC6pIg=;
-	b=JG1QK992ukjoIYoZb6PO9juEJOEQY+jegjr/kGZz6ZjdF5Gb5Cfz2x1BRtjIEG1D1uhF
-	 hoJ4DoWWusAVPXMf1R25PD2wXYAQctuMnD6Twcvr8HT6srhaOrRW691qaxDtJpbWWgGqC
-	 Vsj6P/bUKOkHdWjRX8ZoX/jUJNUV210GOMKRU670DkUhSTN4uNhRqhlK8b9D8lbbFZtUs
-	 t2Et6yUKJ12i8age10nLGs0YA4y/D9LSwkP89N1oC3g7XOXuYXbP+Hfi2tGL9gq5y/Hu2
-	 dVHNHwmaVoAym2u8jpAGmnXG6TwKflbtwjj5JYlbdPBzMSBTbx7Mj/GKjLtmQM9Hjxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k309S01d;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797440916;
+	b=hWDT7qTIB4mUAX/bM9RF0S8JB9L75k2ipy8naAo4UdizQYCs9LD3oxTWPqSzWxcfC875
+	 k9Cv0b/vz+RQQNW/OOvveMRijroU70KuKTSred1RsgJi2Uso94+j7GqpKI7CnCtwjPZlR
+	 iidzBZjC4XwN3E2N4ZViOQifXrLWv088Frfz+IW0H9OrhydQ5ISqL6GhY3zLusQ9nvaZu
+	 6sHmAw2oKrqQd9Jf1jSr27hpPClU9336SpTatfxAZWEcGsycKgIdZRgzslOjK3VKWATdv
+	 8W533g/EoWkKksD1s5Jmh1ENxRG5K6ysRODRyigZfnzN0d5glezQJzBcLt4I03hoPiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440916;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=3DEeqB9WfWKvuRfLZjkMvO+N2uKWVRD02cP3jXCM1As=;
+	b=iqmkUVApSv1fWSWUMtwHr/sIBQ/eXFZQUCKSAJJePkgjqZCw+3Oabz2Kw0OAxSreaJdT
+	 hJaNCaNT5pQscqXlKnPJmLhFhWt0Tao/8cS/79ghRVFsI/MMuXLgjAhaIAScnMWNrdsP3
+	 eVtPQqE/dHEmu61afHQCB9wEgspR7/o2Do6dNyy5BivjLE94jbxMKS8d1LZkYU7TpBFeQ
+	 VlRgy+EFV9HmxfH75GMFAl63UpfaBig2ZRONP3GSLfdXNqlmX4EMkCRbx9gGgAlLJLj4J
+	 h08YLf13KO93RsLs0MvuVX0xK7EGO7yeVh5Wwiu/KK5Nn5/Q96b5PbOgayPzxnL6Lng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bf/Lvdr4";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F581606A31D;
-	Wed, 16 Dec 2026 17:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95461606A32D;
+	Wed, 16 Dec 2026 17:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k309S01d
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797440754;
-	b=maPUacqqZ5OJz2amBtf9/jEnggM+qstzu9E/5liTq+qbrr2X49kauWRq6VJN9K9Zh1y1
-	 EsM6hyKgy06xJQLtek22fQb/gAKpf6+/VCExJ1VuumVjXDFWPS87se676efjXNbST16YC
-	 /JGQN4IajTKc374eB/DyuY52QRhM6jMu+4mRmKjdVekkGhDRhLdJM/cO1bSksUm7k8OYU
-	 ShIRKd4H8juJa2gWOOsAA+QYcF0vrgnrfs1LL8G4Y18ens4/Y5SoqK5/sDC0J2kc3vQvM
-	 NF2dIJQI78UqWr22Bl7ofJBcV1dCvDrbdvIZlljXqNJfouXyiNpE9KYr27U5xSiKoHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797440754;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=X6xvcC60TqizNS4qMFJVMZMqRa5T5NWmpqjONmC6pIg=;
-	b=KYgF6l2oe3WC8jAkJov1ZjOijGs6XnSjqU+5zJUM/ZC6MejjiASHe+P9Jvo7DtTQQgSL
-	 yMIEDBPWV7GQmoOzwlENY9mI2g/asyi5wjuZ5SAmXzmNfCT2iEkAid0fQ9ZI1kl2nzgAP
-	 X+0JBxYa/8ZfiyFC2SHhkAgfzx0cwVBx+lfPXEDe5tHTzwP+EiiKPkFAtsZHO9BH3xB58
-	 8UVvq/IMySzIPJtpRkwznMhR2SLnukmfEzacjkJG3LPqERhh+T7kNEKgensX0UGkBakJo
-	 SOyYaZ4C9xulDDHsyn72dY4vLWJ4Ymi8DQXuZF+3y6LPJLDppUQCF1hAUB3Ax8M+fhQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7192E1F01562;
-	Wed, 16 Dec 2026 17:05:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf/Lvdr4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D091F01562;
+	Wed, 16 Dec 2026 17:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440753;
-	bh=X6xvcC60TqizNS4qMFJVMZMqRa5T5NWmpqjONmC6pIg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=k309S01de71Qkvc93QSFdEPP7X6KavjKlfc8TIYqrIabjgyf8judp0DT2qJ5TxMhN
-	 YcAC6KGa8i7CoigiiEUbk0V2TwAtYcuhKycEMdvlxGUVZdOc/ecsvM99z9L84TsTdC
-	 a0NVnohQvGEWe8wrWsZQcMfL7uQ5cH2XFf5jWcnXj3+XDi8GH2YwM+BmUdCgAyT8U0
-	 boz7G0FuEuTXsNqdjlw2z7OvVWz0s3yMOaDY1sgpYXHAa5te1yoDs85IjxzHsoZmwG
-	 GolKOYq8aNjW01qjg6TERsjPkFVWbWGFOz1gxVr7dJyHX3P03yU255dlY7EJp87yjC
-	 3k7BATz6PjnDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C6A9C54825;
-	Wed, 16 Dec 2026 17:05:52 +0000 (UTC)
-From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
-Subject: [PATCH net-next v2 0/2] net: ethernet: mtk_eth_soc: fix the PPE's
- flow accounting setup
-Date: Wed, 16 Dec 2026 12:05:52 -0500
-Message-Id: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+	s=k20260515; t=1797440916;
+	bh=3DEeqB9WfWKvuRfLZjkMvO+N2uKWVRD02cP3jXCM1As=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Bf/Lvdr4nuVvsZyTkxkHczmA6dqZdtq3oTobnP9CS0IrTqryfAXXQKhpwn6snffkz
+	 67+H/NuygJjMmv/3fm4YhIjPEkNJIERY2tnaGmZlPBflCY/Su9FJruscqsnpaaecXj
+	 BkQVEJz3Y/nrdGPbBDBNJWAvvswthlQ6hgV+5h4eVK2/JsMsO8RrwEtDuxBDzPO1hy
+	 ksy/LlqKbGqQ87g3EtiEHvdIFsMIWmkFVdLfve92tqmaH+TVcQVQApn//18gj12DpF
+	 Rcebq3ehfFIn/x5IIPicV0oOgBH+rpV31d24zrGxPyGSsBV8xVekz4KhMsAaLEqmOh
+	 eXK0hgwzUV+NA==
+Subject: Re: [PATCH net v2] sctp: preserve active associations on send errors
+From: netdev-bot+sashiko@kernel.org
+To: ryosuke@ikotaslabs.com
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Date: Wed, 16 Dec 2026 17:08:35 +0000
+Message-ID: <179744091517.3136.928088335280394872@kernel.org>
+In-Reply-To: <20261215163547.1009512-1-ryosuke@ikotaslabs.com>
+References: <20261215163547.1009512-1-ryosuke@ikotaslabs.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,80 +63,225 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQqDMBBFryKz7pQkUpWueo/iQpOJDm0SSVKxi
- Hdv8ABdPh7//R0SRaYE92qHSCsnDr6AulSg58FPhGwKgxKqkUpKdPmFy0LoeEQdPj6zn/Cmu64
- 21NrWNFCmSyTL25l9gqeMnrYMfTEzpxzi9/xb5en/p1eJAsmoUQjbWKvrx+QGfl91cNAfx/EDE
- 1YB08IAAAA=
-X-Change-ID: 20261211-mtk-ppe-mib-counting-5c883de7f7d6
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Daniel Golle <daniel@makrotopia.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Brien Oberstein <coderbri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440752; l=2088;
- i=coderbri@gmail.com; h=from:subject:message-id;
- bh=wqUtqkZN1TvqWFKZbCH4YQGhsN/ddk0RoDUq2iTfWcM=;
- b=Dj2ku4JuuDK33J+cv6uKVnW2irZ8eYdg1KVGIeagtoZuD90FPPLDSDYOMqHjnV8G+ujxOFdCe
- MIO0ykiXp+WAcXTRvTLEqX0K82KIAlQ4ruY9gbrF177dHxpahZEk3sT
-X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
- pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
-X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
- auth_id=1844
-X-Original-From: Brien Oberstein <coderbri@gmail.com>
-Reply-To: coderbri@gmail.com
 
-Two fixes to how mtk_eth_soc sets up the PPE's per-flow counters (MIB),
-both dating from the commit that added them, 3fbe4d8c0e53 ("net:
-ethernet: mtk_eth_soc: ppe: add support for flow accounting").
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Patch 1 turns on the MIB counter cache, which mtk_ppe_start() means to
-enable but leaves off, and turns it off again in mtk_ppe_stop(). On
-MT7986 that takes about 150 ns off each packet the PPE forwards.
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-Patch 2 sets an entry's MIB counting bit before the write that binds the
-entry rather than after it, so no packet forwarded by a newly bound
-entry goes uncounted. That race has not been seen.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Neither has a user-visible effect beyond patch 1's latency, hence
-net-next. Both were found by an AI coding assistant (Claude) comparing
-this driver with MediaTek's SDK driver, and the patches and their
-messages were written with it. Each patch says how it was tested.
+- [High] Regression: sctp_sendmsg() now leaks a newly created association
+  when sctp_primitive_ASSOCIATE() fails with -ENOMEM.
+- [Medium] The fix is incomplete, and the commit that lands does not say
+  so.
+- [Medium] sctp: sctp_sendmsg() frees registered asoc and underflows
+  sk_ack_backlog
+- [Low] The comment above sctp_association_hold() in sctp_sendmsg() says:
+  'Hold it, and free it on error only if sk still owns it.' After this…
 
----
-Changes in v2:
-- Patch 2: set the counting bit in the entry before it is copied into
-  the table, so ib2 is found from the new entry's packet type and not
-  from the type of the slot's previous entry (Sashiko).
-- Patch 1: turn the cache off in mtk_ppe_stop(), waiting for the
-  write-back the hardware runs as it turns off, so no count is left in
-  it across a stop or over a freed table (Sashiko). It is turned off
-  before the PPE is disabled: the write-back finishes only while the PPE
-  is enabled.
-- Patch 1: drop the MT7629 paragraph. This driver sets up no PPE there,
-  so the patch does not reach it (Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com
+--
 
----
-Brien Oberstein (2):
-      net: ethernet: mtk_eth_soc: enable the PPE MIB cache
-      net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
+sctp: preserve active associations on send errors
 
- drivers/net/ethernet/mediatek/mtk_ppe.c | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
----
-base-commit: 1d68037c9a04535d3cd58aec346a2a9bdb680584
-change-id: 20261211-mtk-ppe-mib-counting-5c883de7f7d6
+This patch changes the error path in sctp_sendmsg() for a newly created
+implicit association. It no longer frees the association unless it is
+still owned by the socket, is not dead, and is still in CLOSED. The
+previous -ESRCH exception is removed.
 
-Best regards,
+> diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+> index e97eb78e202f0..57e66edadd69a 100644
+> --- a/net/sctp/socket.c
+> +++ b/net/sctp/socket.c
+> @@ -2093,7 +2093,8 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
+>  	/* Send msg to the asoc */
+>  	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
+>  	if (new) {
+> -		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
+> +		if (err < 0 && asoc->base.sk == sk && !asoc->base.dead &&
+> +		    sctp_state(asoc, CLOSED))
+>  			sctp_association_free(asoc);
+>  		sctp_association_put(asoc);
+
+[Severity: Medium]
+Can this free an association that is already linked on ep->asocs, and
+underflow sk->sk_ack_backlog?
+
+Take a TCP-style socket with ep->intl_enable set. For an implicit
+association, sctp_primitive_ASSOCIATE() runs SCTP_CMD_NEW_ASOC, which
+calls sctp_endpoint_add_asoc(). The socket is still in SCTP_SS_CLOSED
+at that point. The association is linked on ep->asocs, but
+sk_acceptq_added() is not called. sctp_sendmsg_to_asoc() then sleeps in
+sctp_wait_for_connect() with the socket lock dropped.
+
+sender                             other thread
+sctp_sendmsg_new_asoc()
+sctp_primitive_ASSOCIATE()
+  sctp_endpoint_add_asoc()
+    sk_ack_backlog stays 0
+sctp_wait_for_connect()
+  release_sock(sk)
+                                   listen(fd, n)
+                                     sctp_listen_start()
+                                     sk_state = SCTP_SS_LISTENING
+peer ABORT or T1_INIT expiry
+  sctp_cmd_init_failed()
+    state = CLOSED
+  sctp_cmd_delete_tcb()
+    TCP style and LISTENING,
+    returns without freeing
+sk_err set, returns -ESRCH
+
+sctp_inet_listen() only checks sock->state and that sk is CLOSED or
+LISTENING. It does not refuse listen() while ep->asocs is non-empty.
+
+The old err != -ESRCH check skipped the free here. With this patch,
+base.sk == sk, !base.dead and sctp_state(asoc, CLOSED) all hold, so
+sctp_association_free() is called. It finds the association on
+ep->asocs. Because the socket is now TCP style and LISTENING, it does:
+
+	if (sctp_style(sk, TCP) && sctp_sstate(sk, LISTENING))
+		sk_acceptq_removed(sk);
+
+sk_ack_backlog was never incremented for this association, so it wraps
+from 0 to U32_MAX. After that, sk_acceptq_is_full() is always true, and
+sctp_sf_do_5_1D_ce() aborts every later incoming association on this
+listener.
+
+The commit message treats "remains in CLOSED" as meaning the handshake
+never started. That does not hold here, because the association left
+CLOSED and was moved back by sctp_cmd_init_failed().
+
+This needs intl_enable and a listen() racing the connect, so it is
+narrow. It is still new behaviour that comes from dropping the -ESRCH
+exception. Would it make sense to also require
+list_empty(&asoc->asocs)? Then an association that has already gone
+through SCTP_CMD_NEW_ASOC would be left to the normal accept() and
+close() teardown paths.
+
+[Severity: High]
+Can this leak the new association when sctp_primitive_ASSOCIATE() fails
+with -ENOMEM?
+
+sctp_sf_do_prm_asoc() queues the state change before it builds the INIT:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_prm_asoc() {
+    ...
+	sctp_add_cmd_sf(commands, SCTP_CMD_NEW_STATE,
+			SCTP_STATE(SCTP_STATE_COOKIE_WAIT));
+    ...
+	repl = sctp_make_init(asoc, &asoc->base.bind_addr, GFP_ATOMIC, 0);
+	if (!repl)
+		goto nomem;
+    ...
+}
+
+On the nomem path, SCTP_CMD_NEW_ASOC, SCTP_CMD_TIMER_START(T1_INIT) and
+SCTP_CMD_REPLY are never queued.
+
+sctp_side_effects() runs sctp_cmd_interpreter() before it turns
+SCTP_DISPOSITION_NOMEM into -ENOMEM. So asoc->state becomes COOKIE_WAIT,
+but sctp_endpoint_add_asoc() is never called.
+
+sctp_sendmsg_to_asoc() then returns -ENOMEM:
+
+	if (sctp_state(asoc, CLOSED)) {
+		err = sctp_primitive_ASSOCIATE(net, asoc, NULL);
+		if (err)
+			goto err;
+
+Back in sctp_sendmsg(), err < 0, base.sk == sk and !base.dead all hold.
+However, sctp_state(asoc, CLOSED) is now false. So
+sctp_association_free() is skipped and sctp_association_put() only drops
+the extra hold. The old err != -ESRCH check freed the association on
+this path.
+
+That would leave an association with these properties:
+
+  - It is not on ep->asocs, so sctp_close() never finds or frees it.
+  - Its transport is still hashed in the global transport rhashtable.
+  - It still holds the socket and endpoint references taken when it was
+    created. Those keep the socket, the endpoint, the netns reference and
+    the bound port alive.
+
+Later sends to the same daddr would find it through
+sctp_endpoint_lookup_assoc(). Because the state is COOKIE_WAIT,
+sctp_sendmsg_to_asoc() skips ASSOCIATE and sctp_primitive_SEND() queues
+the data. No INIT is in flight and no T1 timer is running, so the
+association never progresses or times out. The queued data stays charged
+to the socket's send buffer.
+
+sctp_make_init() returns NULL when the GFP_ATOMIC allocation fails. It
+also returns NULL when the INIT would exceed SCTP_MAX_CHUNK_LEN, for
+example with a very large bind address list.
+
+The commit message says:
+
+  "Once ASSOCIATE has started the handshake, even a lone send that
+  fails with -EFAULT can now leave the association alive."
+
+This failure path leaves CLOSED without starting the handshake. Should
+the free condition also handle this case?
+
+[Severity: Medium]
+Does this still free a CLOSED association that another sender on the
+same socket is waiting on?
+
+sender A                           sender B
+sctp_sendmsg_new_asoc()
+sctp_wait_for_sndbuf()
+  release_sock(sk)
+                                   sctp_endpoint_lookup_assoc()
+                                     finds asoc via transport hash
+                                   sctp_wait_for_sndbuf()
+                                     release_sock(sk)
+-EAGAIN / -EINTR
+state is still CLOSED
+sctp_association_free()
+                                   if (asoc->base.dead)
+                                       goto do_dead;
+                                   returns -ESRCH
+
+Waiting in sctp_wait_for_sndbuf() does not change the state, so the new
+check passes for A, and B's message is dropped.
+
+Nothing in sctp_association_free() wakes asoc->wait. The association is
+not on ep->asocs either, so sctp_write_space() cannot reach it. B could
+sleep until its own timeout or a signal before it returns -ESRCH. B holds
+its own reference, so this is not a memory safety issue. The old code
+also freed the association in this case.
+
+The commit message describes this race:
+
+  "If the creating send times out, it still frees that association.
+  Holding a reference does not prevent this."
+
+The patch carries Fixes: and Cc: stable tags. The limitation is only
+stated in the v2 notes below the --- line:
+
+  "Two sends waiting for buffer space while the association is
+  still CLOSED remain outside the scope of this fix."
+
+git am drops those notes. Could this limitation be stated in the commit
+message itself?
+
+[Severity: Low]
+This isn't a bug, but the comment above sctp_association_hold() earlier
+in sctp_sendmsg() still says:
+
+			/* sctp_sendmsg_to_asoc() may release the socket lock,
+			 * and the new asoc can be peeled off meanwhile.  Hold
+			 * it, and free it on error only if sk still owns it.
+			 */
+
+With this change, the free also requires !asoc->base.dead and
+sctp_state(asoc, CLOSED). Should the comment be updated to match?
+
+>  	}
+
 -- 
-Brien Oberstein <coderbri@gmail.com>
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215163547.1009512-1-ryosuke%40ikotaslabs.com
