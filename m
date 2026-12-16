@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408835;
-	b=j92uPYVdYeUD73eVzLMCSuUH5wQaPGrz4zmnM0GBFzkbqhPfPZLu9W2Y9ggirnGHtWix
-	 oq3O4G6cZTB5cCqMRD/fvts+Yta5fyIcBIfqOPM97eqenYmRY1qJ3FiF/HSHd+3uyZKpW
-	 MCAgyENhQ2SgLPllx7avOLJLzQCn3UhdyMPfSqIdso9F5B6WWFuQXBvYdectYY1ymeDwe
-	 NpT06kNrZLMpbnYqzViBifgWstQH7PlabqB6Y9g3OnN+gV0TnN4B3LnI9ciCKAoG4ISYt
-	 Bk9XYJOn+vq0QLoI/B412L8Bva1aZiGeGIyK7py8yk9sWTr6gI71PYD4VHXswrZA1/w==
+	t=1797408854;
+	b=xjzCt2RkvCb1B+Q3xEWmqaF9J7EuQmyCosnANx/twQ4cx51pOr1vJLwNWFdlhTj0DdZM
+	 YP2VQf89oT8QOiW+unzdZXTH4IdZ2wg9nOrW7VHIgT9UefWLcgEHtmxW+SMm6PqhH7YP1
+	 O3E0tGuG7tun4/tM7T5ijfh/+LRzQQpyjCsuL4V/tYk2wpqpe/aWWGhMThsXbXC+AvlSt
+	 oX02OEjV6vT2aNYJPfbKEYeQuHBhDJ48FgEC7ppjtEthHWAhZOHFDCTKhqbgn9/mJAHCr
+	 4ksgMn1XSMnsYXROCmrtbpczXYg3d7AI/DVo/LVllqP1yAKAXldwy3ssZlOhQJNl1cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408835;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408854;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zsIWwVkLfxVhMi/KSB3XI6t5/04VLGS7aFa0hO8qUvw=;
-	b=SSYSHYTlMHjt0dEYHOshaAPr3W5oYP25lrrdHtM9nMzSG/NiN6hynQj2uYHU/d5nSTxv
-	 GbP2+tVY9m8AdXpxbWG5ySn7e2F7B74oYLwhZp4aibcR/PA48PWzXKZeaLgaM+FkC5wsb
-	 DvUQUpvPejA/ReayomstbVJd7cCzO8MWxmrtLWey8dDKlnVTXBb/c2HxQxKTrx6qN4lR7
-	 /qgxj4ZY+WC9aI5wBDvyvm7FE5NQyIzGzisnVGWKG4Z/aPoPTJL4ao5rcLP7AvEqE6T9j
-	 a9LJMg15aJq3qB3nZI1phh23SxQ29OEM3pXQFxmGoTQzLVwX5WHO27X/uz1PQzBPLPQ==
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=TJ27mnRxvLFSqvrmCAX/f5ZuZB/qY/GoUCY/gA9el88=;
+	b=J+sa+1HPqrJD56gO4A/df//bp/rkUBsJAVthtjUku6Bhlcnllp8l+Vw6uLz02gwhQquz
+	 kx0bO5K7O1FU3Be77IPQ7+enCNtDVKh885AvX7TInnIzxIPHJGr2cxPtk4Ixe03F27cOt
+	 ID72EPdzC2lpU11/2vnOACQjz8QlzaHBbWGcPu21x+CERO1s20OHFlLGdpQVFfoEgHNGe
+	 LqhhxmaA4vgYvZERBEo4AmyryJFwIywmEzDTLnTWArfEBU8xA0AFwGwN2MD+gA+PA/Kc3
+	 nBmUMwgo1m414j0kG5CiSiy1tOc8WdFP/qTHqzaVOhi+ja9kaOweR2JeAg2HCLp/iWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KXBhWCeP;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I6uHpOUU;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07E8606A336
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D07E8606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA5E606A320
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:14:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA5E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KXBhWCeP
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797408830; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=zsIWwVkLfxVhMi/KSB3XI6t5/04VLGS7aFa0hO8qUvw=;
-	b=KXBhWCePD3vYHKFWv0YppSfXAvr8s3P4kXcz4APpfMGpfr/CgWhJ1Z1fWENsueuFZPkjNb7rbRm6YXI3R4foSZBT/0vZEdqxo4TXYGa8ksAghne4u2fhQO+Q4ahenvlJ2/U/zBEHEIJAFLgmpIQi9wsPrMgH3yQod+ZnSvK8sU0=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R501e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guwen@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XHXXHZT_1797408820;
-Received: from 30.221.131.198(mailfrom:guwen@linux.alibaba.com fp:SMTPD_---0XHXXHZT_1797408820 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 16:13:49 +0800
-Message-ID: <36b00371-f6fd-433c-b829-75c3538ce3a4@linux.alibaba.com>
-Date: Wed, 16 Dec 2026 16:13:40 +0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I6uHpOUU
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0797A1A19CF;
+	Wed, 16 Dec 2026 08:14:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C963260887;
+	Wed, 16 Dec 2026 08:14:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 39E74103C1BC6;
+	Wed, 16 Dec 2026 09:13:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797408848; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=TJ27mnRxvLFSqvrmCAX/f5ZuZB/qY/GoUCY/gA9el88=;
+	b=I6uHpOUULqAFITBT7wx/RRmo+CvaspKPokEWvLZ7EjMjU9IjcD8x0hYgX0qgKN9zXAngRq
+	Y0WCq6RuQIzvHeZfLx49Re8NGCsamNrOdE0N2rxNOx0hw9im61YuBSXyWkoRWgGu8IiCmY
+	FaGbQaQabuPHOjMDmnLTr38iZgGLiXglvi2u74y+4ZrOVgdP/NtI9cxofYREm8ZFXJHOxB
+	/BXK03fd0MSMi72wuWVDFJWmbEMIou/9olFkhyiM0AerFuJFO46S5V1wws+JqTCLMJ0CVt
+	a0hyDQjf/T0VDfGIxDjYAsoulrLMi7NVwoj9DTk4P5TAba2FPm7BgY8ItCk+2w==
+Message-ID: <f5d14265-6f39-4fee-b2dc-29af6575fa70@bootlin.com>
+Date: Wed, 16 Dec 2026 09:13:51 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,65 +63,68 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] vxlan: fix NULL deref when joining a group without a
- socket
-To: Wentao Luo <luowentao077@gmail.com>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Michal Gorlas <michal.gorlas@9elements.com>,
+ Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, Edward Cree <ecree.xilinx@gmail.com>,
- Fernando Fernandez Mancera <fmancera@suse.de>,
- Antonio Quartulli <antonio@openvpn.net>, Jiri Benc <jbenc@redhat.com>
-References: <b397156b-c184-4061-a9d5-52cce5c4f07e@gmail.com>
-From: Wen Gu <guwen@linux.alibaba.com>
-In-Reply-To: <b397156b-c184-4061-a9d5-52cce5c4f07e@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+ Heiner Kallweit <hkallweit1@gmail.com>,
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+ Russell King <linux@armlinux.org.uk>, Tan Siewert
+ <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ Georg Hackel <georg.hackel@9elements.com>
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-4-8197af91cffb@9elements.com>
+ <69183c0a-f326-4f94-ac74-5a91af0f4985@bootlin.com>
+ <e8f0db77-a7ea-4282-8b98-4b8864be90ce@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <e8f0db77-a7ea-4282-8b98-4b8864be90ce@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
 
-On 2026/9/29 20:22, Wentao Luo wrote:
-> vxlan_sock_add() ignores -EAFNOSUPPORT when creating the IPv6 socket
-> of a metadata device, so the device can come up with vn6_sock NULL
-> after ipv6.disable=1. A later IPv6 multicast join still uses that
-> socket. vxlan_igmp_join() dereferences it and oopses.
+On 12/15/26 20:23, Andrew Lunn wrote:
+>>> +	if (!umac->use_ncsi) {
+>>> +		err = phylink_of_phy_connect(umac->phylink,
+>>> +					     umac->pdev->dev.of_node, 0);
+>>> +		if (err)
+>>> +			goto cleanup;
+>>> +		phylink_start(umac->phylink);
+>>> +		return 0;
+>>> +	}
+>>> +
+>>> +	netif_carrier_on(ndev);
+>>
+>> If you use phylink, let phylink handle the carrier state, you
+>> should only call that in the non-phylink state.
 > 
-> This was observed on an external vnifilter device by adding an IPv6
-> group while the device was up:
+> I fell over this as well. But take a second look:
 > 
->    BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
->    Read of size 8 at addr 0000000000000010 by task bridge/729
->    Call trace:
->     show_stack+0x18/0x24 (C)
->     dump_stack_lvl+0x78/0x90
->     print_report+0x468/0x5cc
->     kasan_report+0xa4/0xf0
->     __asan_load8+0x7c/0xd0
->     vxlan_igmp_join+0xb8/0x18c
->     vxlan_vni_update_group+0x2b4/0x390
->     vxlan_process_vni_filter+0xfe0/0x1750
->     vxlan_vnifilter_process+0x218/0x270
->     rtnetlink_rcv_msg+0x1ec/0x514
->     netlink_rcv_skb+0xc0/0x1f0
->     rtnetlink_rcv+0x18/0x24
->     netlink_unicast+0x4b8/0x558
->     netlink_sendmsg+0x2b8/0x584
->     ...
+> !umac->use_ncsi
 > 
-> Return -EAFNOSUPPORT from vxlan_igmp_join() and vxlan_igmp_leave()
-> when the address family has no socket. The same leave path runs while
-> rolling back a failed join.
+> If we are not using NCSI, we are using phylink. And that block ends
+> with a return.
+
+Ah I missed the return statement indeed :(
+
 > 
-> Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
-> Signed-off-by: Wentao Luo <luowentao077@gmail.com>
-> ---
+> So if you hit the netif_carrier_on(), it is NCSI, not phylink.
+> 
+> Thinking about this again, it might be simpler if the NCSI case used a
+> fixed-link. You then would not need to special case it, phylink can
+> handle both and carrier management.
 
-Hi Wentao,
+That would simplify the code quite indeed
 
-We hit the same NULL dereference in vxlan_igmp_join() during interface
-bring-up. Your patch looks like it would fix our case as well.
+Maxime
 
-Are you planning to post a v2 addressing the feedback on the Fixes tag?
+>        Andrew
 
-Thanks,
-Wen Gu
