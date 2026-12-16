@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435953;
-	b=DmU0pTNFB4k8RyAodXvAMYa3HlY+NgjeU4/hmKpsNW6CKvPIuVGqe+tNjspuMkxRotob
-	 XjsD0ntHHsWko+3fRexzoYjA/FlgJcvg3M5t1L60sqhloMRN7xTSRynF006FGcSexFqF4
-	 tsRyPYFGV8jkNNgbpkRfOYjhcTp/JlQm5TWTiYLW37yLWkfpAekXBJcIaZUr1V5IFHrll
-	 X43DPI/rWGGPOhVPV+oxy0k0VZhbHsJuRneUrtxuLRsI979e9fxzweOxPcWMaFyKFvLa7
-	 l8HJLqEwPabS1qLtFr3yUsiL78CcgXJijBluyLg29ifhnum6gbcHpKWg57IVkBcfzvA==
+	t=1797435954;
+	b=P8xAbg1QDY9VY62os4woKtWqtL52nxnWJguDlYzW02OVX3ZXej2F68OKCpXsri5iZGit
+	 NrcftR02ywgc+YKdGdLfz4OU4VEUSAF70qPGe/Cto5oHc57/0x4yN8Mr7Ga87Qg8L8NzW
+	 NhSJwNdBAz3xsl7cGwzrtteJhbAbOEaTr4Y4RwzpG1l82SUJpyDl1NFe4Vrp786j49U0B
+	 oBA/OJusmRNrRAqWpd4EydYSuJDzcywBHJb1Aa2uoqqGUQl1x7a153bIDHlPXiiYvDGnG
+	 uJgdVhPWOZqEgOz2gBHk3UE7h7ERIxUFDWv2geYi6VLcFzbjLICuw6dXL8Fl+trv4/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435954;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HRiaPKsWiIf2URLc7MzlyaBOgsKsFb5taTHlct4VSXs=;
-	b=iG/zqDkXc9+pFjCpmXkgZFdvmjap/871icMpGmmN7758cZrsF8wg8RfE03zV9OsggkMa
-	 L+y3Dh/LiGlxwJQztlOsbGhbuMIdOMgKL/mome/kJnawbyLJ2gs3EAoicmAcdcbgSKz5f
-	 xUhfqEVEHpGN4zZ+WCYKsnfYIbwGIxNFVvjNt2WlBb6C3LDYnLEQZgoj6yEYlO8zDhk+l
-	 L9ZYJqbgp4upJNvZGJ6rtultrq73OBKFYWcDd2+V5lwwxI8FENagqsm4j0JJ8CImSConz
-	 TCf3c/LZ1GYaGewCCZanLO97STFA8un+3XNBbkPNm/yTTT8Yl6CXMiVNdnL/C/8x6eg==
+	bh=pkLad7lY5+b+d+m0860jRIYPNcfAwEiP0Ope3SMHQ/E=;
+	b=spbuF9v3gTK/sZN3hMP221HifvtT4ZqlE5nR2sDLUFnzXb6fafTL8dJNmWR79I9Lzr5j
+	 HkYnOAfbY0MLOD5iXYiKYGwyFiy8LqamCSBi1yTXFGwTuE6eqcWVyhZyvRAJa6C9+/r+y
+	 T+SjUiB9f1Lhwags3ORzKPoepa14wOeleGygLlDQ6ZBEIVcKnBO85rP/6M7v6t97+RQ8Q
+	 RLMagmWQn93itKVCFJoXQN7GRDHooc9TSzU2Sdc2t7AYRx8MnYIHqxsXMQchJv5W6sLMk
+	 l4lNHAiqierodwfnr2488Ci15NCs1J/uAJl4jvVAoB/NKhUDmPMGPIOCbuJ7J2qOvGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8GL4nB6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDGGJf+Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B77606A684
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:45:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C549B606A332
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8GL4nB6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1221F01566;
-	Wed, 16 Dec 2026 15:45:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDGGJf+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208561F01566;
+	Wed, 16 Dec 2026 15:45:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435953;
-	bh=HRiaPKsWiIf2URLc7MzlyaBOgsKsFb5taTHlct4VSXs=;
+	s=k20260515; t=1797435954;
+	bh=pkLad7lY5+b+d+m0860jRIYPNcfAwEiP0Ope3SMHQ/E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=F8GL4nB6VB/tn//1iAJzOu5jx2E5139mb/dbZinh3IMyVHIEPGKB3V3mVVYbSUxuT
-	 OzjUltOR7IqaFoFFzFi1RpnBnapgDBWgr8YBZdgFDM1B5KhA2thyEA+XSMsOGV3SEY
-	 ZtUCbYT7f8cDLyniJC5ST0cKj9AsmENMeH7sIveoIcGFXCjZPtX6YfYH+CXHhklcrb
-	 5/Cf9V/+zb6mAv116l2pi2s9aJE8goUy/MBcnen6VUcxODZNt0s97n9AshluNaVieQ
-	 sWD/Bmr1aos8ewLkBXnQW8DCPasAfYUctPx2S9PqPZc/LA9xkF0VYl9DsH4X9+1Rci
-	 wgF206i0YhnNQ==
-Subject: Re: [PATCH net-next v8 4/6] net: dsa: motorcomm: Derive port
- isolation masks on the fly
+	b=QDGGJf+QK3ETjm/iynfywjKFqjIBcmSWKTYAJ2H/LOq/2D9RgLuZgN0K/lAxeGTls
+	 pkGQsoUS5tC4rm2h/5jdSC34ZhR29oyc25MMQ4PcUrvbexkuGwlDfVaJVrnQC1pvsl
+	 y6vVgu7vz120syNQ9/FgYdMmqIZv5ippGncK5i2INcdY6af+9DcazxZH06aQxLWlSc
+	 S++hHAMlPA99s99OWJcpmdHvfgOejs2ok7X5/fVXK89ORgdRSJVCWKljEZ89X/1B8N
+	 OOOm8x+TSxu6Ll5f3NjuZRU4gf3UDKJe+zAjry+fUTR6CHqZqfluhb20KdKEdvt7iv
+	 7IZzoRMvNWQsw==
+Subject: Re: [PATCH net-next v8 5/6] net: dsa: motorcomm: Reject isolated
+ redirect targets
 From: netdev-bot+sashiko@kernel.org
 To: mmyangfl@gmail.com
 Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Wed, 16 Dec 2026 15:45:52 +0000
-Message-ID: <179743595270.3136.7426640936737229948@kernel.org>
-In-Reply-To: <20261213094446.1963274-5-mmyangfl@gmail.com>
-References: <20261213094446.1963274-5-mmyangfl@gmail.com>
+Date: Wed, 16 Dec 2026 15:45:53 +0000
+Message-ID: <179743595368.3136.5066514256589768219@kernel.org>
+In-Reply-To: <20261213094446.1963274-6-mmyangfl@gmail.com>
+References: <20261213094446.1963274-6-mmyangfl@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,140 +74,134 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] An earlier patch in this series, commit "net: dsa: motorcomm:
-  Treat the whole LAG as a hairpin unit", adds a NULL pointer…
-- [Low] net: dsa: motorcomm: missing port filter in
-  yt921x_isolation_calc_bridge()
+- [High] The REDIR-vs-TRAP decision for a flower redirect rule is made
+  once, in yt921x_acl_rule_ext_parse_flow_action()…
+- [Low] When a skip_sw redirect rule is rejected,
+  yt921x_acl_rule_ext_parse_flow_action()…
 
 --
 
-Here is the report:
+net: dsa: motorcomm: Reject isolated redirect targets
 
-net: dsa: motorcomm: Derive port isolation masks on the fly
+When a flower redirect rule is parsed, this patch checks whether the
+target port is isolated from the ingress port. If so, skip_sw rules are
+rejected. Other rules are marked sw_assisting, and yt921x_acl_commit()
+programs them as TRAP so that software does the redirect.
 
-This commit removes the cached hairpin and isolated flags from struct
-yt921x_port. The isolation masks are now derived from the bridge port
-flags each time they are updated. yt921x_bridge() is replaced by the
-yt921x_isolation_calc_bridge(), yt921x_isolation_calc(),
-yt921x_isolation_commit() and yt921x_isolation_refresh() helpers.
-
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index a8b85005a4309..ccd364f4f883f 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
-> @@ -1335,29 +1335,36 @@ dsa_lag_ports(struct dsa_switch *ds, const struct dsa_lag *lag)
->  /* Make sure to include the CPU port in ports_mask, or your bridge will
->   * not have it.
->   */
-> -static int yt921x_bridge(struct yt921x_priv *priv, u16 ports_mask)
-> +static void
-> +yt921x_isolation_calc_bridge(struct yt921x_priv *priv, u16 ports_mask,
-> +			     u16 *isolation_masks)
->  {
+> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+> index e3f057ed580f5..597a986026d53 100644
+> --- a/drivers/net/dsa/motorcomm/tc.c
+> +++ b/drivers/net/dsa/motorcomm/tc.c
 
 [ ... ]
 
->  	isolated_mask = 0;
-> -	for_each_set_bit(port, &targets_mask, YT921X_PORT_NUM) {
-> -		struct yt921x_port *pp = &priv->ports[port];
-> +	hairpin_mask = 0;
-> +	dsa_switch_for_each_user_port(dp, ds) {
-
-[ ... ]
-
->  	}
+> @@ -1072,6 +1074,21 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+>  				goto fallback;
+>  			}
 >  
-> -	dp = dsa_to_port(ds, port);
-> -
->  	/* Block from non-cpu bridge ports ... */
-> -	for_each_set_bit(port, &targets_mask, YT921X_PORT_NUM) {
-> -		struct yt921x_port *pp = &priv->ports[port];
-> +	dsa_switch_for_each_user_port(dp, ds) {
-> +		int port = dp->index;
->  		u32 lag_mask;
->  
->  		lag_mask = dp->lag ? dsa_lag_ports(ds, dp->lag) : BIT(port);
+> +			/* Port isolation takes after REDIR judgment, but
+> +			 * software delivers such frames.
+> +			 */
+> +			if (yt921x_isolation_calc_port(priv, port) &
+> +			    BIT(to_dp->index)) {
+> +				if (cls->common.skip_sw) {
+> +					if (to_dp->index == port)
+> +						reason = "Redirect to self, which is not hairpinning";
+> +					else
+> +						reason = "Redirect target isolated, or not in the same bridge";
 
 [Severity: Low]
-The second dsa_switch_for_each_user_port() loop in
-yt921x_isolation_calc_bridge() no longer filters on ports_mask. The old
-yt921x_bridge() walked targets_mask in both loops. The first loop here
-still skips ports outside ports_mask. This loop, however, writes
-isolation_masks[port] for every user port on the switch, and calls
-dsa_lag_ports() for each of them.
+Is this message right when the target is a LAG peer of the ingress port?
 
-yt921x_isolation_calc() shares one isolation_masks[] array across all
-the standalone ports and bridges it walks. It can be called with
-ports_maskp == NULL, or with a mask that spans several bridges or a mix
-of standalone and bridged ports. In that case each call to
-yt921x_isolation_calc_bridge() overwrites entries that were already
-computed for standalone ports and for earlier bridges. The new value is
-~ports_mask | lag_mask for the current bridge.
+yt921x_isolation_calc_bridge() isolates a non-hairpin port from every
+member of its LAG:
 
-For those overwritten ports, that would unblock forwarding into the
-current bridge. It would also block forwarding within the port's own
-bridge. Committing such a snapshot would break L2 isolation between
-bridges.
+drivers/net/dsa/motorcomm/chip.c:yt921x_isolation_calc_bridge() {
+    ...
+		/* to itself (or LAG members) when non-hairpin */
+		if (!(hairpin_mask & BIT(port)))
+			ctrl |= lag_mask;
+    ...
+}
 
-As far as I can tell, nothing hits this yet. yt921x_bridge_join() and
-yt921x_bridge_flags() both pass BIT(port), and so does every caller up
-to the end of this series. So yt921x_isolation_calc() breaks out after
-that port's bridge, and only the entries of that bridge are ever
-consumed. But the helper is written to accept multi-port and
-full-switch requests. The commit message also says the point is to get
-an accurate snapshot of the masks.
+Take a bridged LAG of swp1 and swp2 with hairpin off and no BR_ISOLATED.
+A skip_sw redirect from swp1 to swp2 is then rejected with "Redirect
+target isolated, or not in the same bridge". The target is neither
+isolated nor in a different bridge. The actual cause is the hairpin
+restriction, which the self-redirect message describes.
 
-Was dropping the check intentional? If not, could the second loop skip
-ports that are not in ports_mask, the same way the first loop does?
+Could the self-redirect message also be used when to_dp is in the same
+LAG as port?
+
+> +					goto fallback;
+> +				}
+> +				ruleext->r.sw_assisting = true;
+> +			}
+> +
 
 [Severity: High]
-This hunk also drops the dp = dsa_to_port(ds, port) call that the earlier
-patch "net: dsa: motorcomm: Treat the whole LAG as a hairpin unit" added
-to yt921x_bridge(). Should this fix go into that earlier patch instead?
+What happens to installed rules when isolation changes after this check?
 
-In that patch, the lookup runs after the first for_each_set_bit() loop
-has finished, so port is YT921X_PORT_NUM (11) at that point:
+The choice between REDIR and TRAP, and the skip_sw rejection, is made
+only once, at parse time. yt921x_acl_commit() is the only place that
+turns sw_assisting into a TRAP action. Its only callers are
+yt921x_acl_add() and yt921x_acl_del().
 
-	for_each_set_bit(port, &targets_mask, YT921X_PORT_NUM) {
-		...
-	}
+Several paths in chip.c later rewrite YT921X_PORTn_ISOLATION without
+touching the ACL table:
 
-	dp = dsa_to_port(ds, port);
+yt921x_bridge_leave()
+    yt921x_userport_standalone()
+    yt921x_isolate()
+        yt921x_reg_set_bits(priv, YT921X_PORTn_ISOLATION(i), mask);
 
-The driver sets ds->num_ports = YT921X_PORT_NUM, so only indices 0..10
-exist and dsa_to_port() returns NULL. The second loop then dereferences
-that NULL dp for each bridged port:
+yt921x_bridge_join()
+    yt921x_isolation_refresh(priv, BIT(port), true);
 
-		lag_mask = dp->lag ? dsa_lag_ports(ds, dp->lag) : BIT(port);
+yt921x_bridge_flags()   /* BR_HAIRPIN_MODE or BR_ISOLATED */
+    yt921x_isolation_refresh(priv, BIT(port), true);
 
-This path runs on every user port bridge join:
+Here is an example without skip_sw. swp1 and swp2 are in the same
+bridge, and this rule is added:
 
-yt921x_dsa_port_bridge_join()
-  yt921x_bridge_join()
-    yt921x_bridge()
+  tc filter add dev swp1 ingress flower ... \
+      action mirred egress redirect dev swp2
 
-It also runs on every BR_HAIRPIN_MODE or BR_ISOLATED change through
-yt921x_bridge_flags(). dsa_port_bridge_create() sets dp->bridge before
-the notifier runs, so targets_mask always contains the joining port.
+The rule is installed with sw_assisting = false, so FWD_REDIR with
+DPORT(swp2) is programmed. Then "ip link set swp2 nomaster" runs, and
+yt921x_isolate() sets BIT(swp2) in the isolation register of swp1.
 
-Even with a valid dp, the same LAG mask would be applied to every port in
-the loop.
+The ACL entry still says REDIR. Per the commit message, isolation
+applies after the REDIR decision, so matching frames are dropped in
+hardware and never reach the CPU. Doesn't that leave the same bug this
+patch is meant to fix?
 
-So would both "Treat the whole LAG as a hairpin unit" and "Do not block
-hairpins on standalone ports" oops as soon as a yt921x port is added to a
-bridge?
+With skip_sw, the same rule passes the install-time check. If either
+port later leaves the bridge, the rule is still reported as in_hw while
+hardware drops the traffic. That configuration would have been rejected
+at install time.
 
-This commit removes the crash by using the per-iteration dp from
-dsa_switch_for_each_user_port(). However, the commit message only
-describes it as preparation for a following commit, and it has no Fixes:
-tag.
+The reverse case seems affected too. A rule installed as sw_assisting
+(TRAP) while the ports were isolated keeps trapping every matching frame
+after the ports become reachable again. It only gets offloaded once it
+is reinstalled.
 
-The earlier patch carries "Fixes: 0b42aeb46873". A stable backport of
-that patch alone would bring the NULL dereference with it. Bisection
-across the two intermediate commits would also hit the oops.
+The follow-up commit "net: dsa: motorcomm: Reject bridge changes that
+break redirect rules" covers part of this. Its acl_dst_cnts bookkeeping
+is only updated for skip_sw (!sw_assisted) rules. It also only vetoes
+bridge join, enabling BR_ISOLATED and disabling BR_HAIRPIN_MODE.
 
-Could the dsa_to_port() lookup be moved inside the second loop in "Treat
-the whole LAG as a hairpin unit" itself?
+Bridge leave cannot be vetoed, since .port_bridge_leave returns void,
+and nothing handles it. Rules without skip_sw are never tracked, so
+their stale REDIR entries are never recommitted as TRAP.
+
+Would it work better to re-evaluate the affected ACL entries and call
+yt921x_acl_commit() for them whenever the isolation masks change,
+instead of relying on this one check at parse time?
+
+>  			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+>  				     YT921X_ACL_ACTc_FWD_REDIR |
+>  				     YT921X_ACL_ACTc_FWD_REDIR_DPORTn(to_dp->index);
 
 [ ... ]
 
