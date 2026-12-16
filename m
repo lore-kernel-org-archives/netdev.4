@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429943;
-	b=NTBni1PSEkQIS67uGTZ66XBdGoyX4INOLQQfNBg236WOiV5GtwunKEcllXk63ITgIk37
-	 vKTXKTo5FQznEGIqt0h6aG6LeebEJWXqF4mGeF5uNWJj+bhS1fOHG518ISKeVisPLIATw
-	 M64ACpSnUwUCzP81/eYfyH5DB5AvpMb3nURxp9LL8Q+1MsrWwXilTVhrLH+0Gic2kFDW2
-	 BIeerW2zBwOifELut5CBHr/Xjww4DJ8nHbVOnw+w0ZPoLck+aolqvUN8R+VEoBsVTGCQJ
-	 f3r1ZWiaiNpSQGDfL7vIpNK2FRU6dEWXDi6XLEXdvKzxwYdtN56/r6o7zvtEbLTMVQg==
+	t=1797430152;
+	b=z4ETlHwCbjJ/Y5bUFFmyxhTLBLPpnv2x+L63VCKLS0mXsmrVP4RYnJigdl6SDseYKGFq
+	 /JHbnvs8bDmPbfB6ihlxRwnERcRqB+E5T6eAep/DIwUeF17C1i+sfCEc234I5n7W9inYh
+	 UOphR6/enhRUD++uqSQxP6Msu1zTaPPsmfbuAtw25uNAt5o90eRQZ7v9vmwFbyccZDnxv
+	 e+O8WP+Jj2vRoVlUnT32jq4TBhcJ0DE8twWDAbSso24ydfvn1z2/7FzMJNtBGeKr+Onpc
+	 cVvq3friMSXVx2iQAVnS0TcorJM7vPNypun50r/v898JT3WSHLYMhzlEaBF63AyIBng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429943;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7AgJqgQvGVKi9erStaJkjUaCqWB5CHZuWIme6YXQ1G4=;
-	b=TnC9b+xSLo0R0oF3tdqmaRLDeJGrpHXC68coJwP9XwlqfWPacOWJPgJdS/WapPcFMmEp
-	 iH+1YYy1W45gJhPIE4cO1h4vRcNzSGsN+mHwM+7V9xkkqlvF1QKiztJwzwGiDFSvqk9Qx
-	 8v6Pdh9+2o9ZVIOHKotOOQnHCyzuWCviWWvWui01ZQ+z7UU/zB7gVS2cXZAWSp35TjRIT
-	 i+y0jy7egeWmEekwS/Mb4QoV5DTFTkRaHm0k1+L0DTFvnCMBhROgQym0kRm2GJhe3rji2
-	 u05GobQbqzfYVh2EA6A3n3H4I29YYopiXyrAWsmrcQaPwVXjHEhNiWlEfEXGOYJiXaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430152;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=47lxZQSvuoLHnFRh7uk4w0A8FWkoH67QwJbcuNjW0Do=;
+	b=Mirg3DDtt6A5+TmucE1I0BmXyht2pIzUl0oc2mHo9m0PckJlBDN45IPa6+RlZahi5bc6
+	 8RnsIjnWyMZqQuhV5TnRZwA3pahY+3LWD66nGPd0/XJZUXg4Lj/Xp4ff/S8y6Vgiy3e3p
+	 aw7qtYsvMSbrzkVOtCezysyalvoVoXzhAygYSwRBFR7l54vXOS4TwN4VQAI2E0girTnQc
+	 PCXmp8Nff0litgsbSWMLtYEgHkA47wGETilaMXuBPzJUeSxJvUyTpQAb15zn6qQyFyK4a
+	 siVuMtropeRpEdrdShynvjO7Psp0Lx02M8qXDsxr0dplei2i1LYWpYYFLiOBWRRvqqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIHufV4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtaUmhNi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC8460A3803
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B28606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIHufV4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8341F01569
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:05:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtaUmhNi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44AC41F00936;
+	Wed, 16 Dec 2026 14:09:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429943;
-	bh=7AgJqgQvGVKi9erStaJkjUaCqWB5CHZuWIme6YXQ1G4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DWIHufV4cRCAWwGSMRGI1mNVzk/J2bvHcz8RUc7adJeslPnPFKyWPRkVjJQBOEes7
-	 seCYKsdquBoVmq1PEdfYvE697gTR6sfDvBTxsNLDK3y5FOGrCNqkt7YmuFuS8LNJ60
-	 yCwyMnp+lbre9OZIAM/lBp8mbTcwi/I0kDv1y9vnv7GwDy0nYFw6ugWqH2r670rTC7
-	 Hw5OKXAtfx5WcGO0J0N3uXLhXjpULxH3Q9kpfB5HKHoeCBnj0PG9mxxUiVUgMlfF3C
-	 briPq+cCdpOA/EbMBrBQMjXzQBX/aWU6BaPEHPC/DC53XEc7bpAnlcqcNc1bcSMptS
-	 opzLBqobzOQpw==
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4a77761ff8aso1104061fac.2
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:05:43 -0800 (PST)
-X-Gm-Message-State: AB4q+uERa4AltLbXLAg1NutIUpjxEyHzJHoHWJrDyEegypvHztdUTkEg
-	2zaZ1BqpkaD0A1DGagZvTWUJE2M7KKi3zg+A+FV7Atv3NqLfrJ4mBaeNJeFttXIjlBg+ffwwsyd
-	81cVclizfAD4+5PW85IZGGYqWqC5oFn8=
-X-Received: by 2002:a05:6870:1426:b0:4a7:2342:e65f with SMTP id
- 586e51a60fabf-50929a7a652mr1876185fac.61.1797429942718; Wed, 16 Dec 2026
- 06:05:42 -0800 (PST)
+	s=k20260515; t=1797430151;
+	bh=47lxZQSvuoLHnFRh7uk4w0A8FWkoH67QwJbcuNjW0Do=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AtaUmhNiMC1L5wYir9jaJDv4Fx8w1ZDttGkfOCZXf0HiizKqbiQd1aEdx/PnDixwr
+	 MJERznwUHFR08NzyBjh3JlotQ4CufKuqM0WtvqFoY9IToiD8nci91B5VovoONf902E
+	 yyltyFMVtzcUHoq7kHwdO+x96jDV9HQ5mp9SypWM/Q96TeoFTCl7ns+zul/kaI5luc
+	 i7r23h4IckX2nLdF8MslQ5cq+j/HL3UpYaLyvtTG58LJWJz3Xr/lTkJSAsv/L1PSe+
+	 Gxncf8eoqEs2+7DrjNWMyC8iwQBKeNSL6Y5Z7BaMtDLtJTPvghbqxKqRu1iP0gv8uK
+	 9Q1kNBGwNw0Yg==
+Subject: Re: [PATCH net v2] udp: restore the network header before the encap
+ error handlers
+From: netdev-bot+sashiko@kernel.org
+To: malhyuk97@gmail.com
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ davem@davemloft.net, dsahern@kernel.org, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org
+Date: Wed, 16 Dec 2026 14:09:10 +0000
+Message-ID: <179743015082.3136.15571281667981959473@kernel.org>
+In-Reply-To: <20261215132959.950952-1-malhyuk97@gmail.com>
+References: <20261215132959.950952-1-malhyuk97@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,138 +63,166 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216135017.742-1-n0ps1edzz@gmail.com> <20261216135017.742-2-n0ps1edzz@gmail.com>
-In-Reply-To: <20261216135017.742-2-n0ps1edzz@gmail.com>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 15:05:31 +0100
-X-Gmail-Original-Message-ID: <CAL4WiipbUTsKV-NrD9YUg9kD_wnjOnzpt66H-7noO-pyvJuUeQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rmAtxdRI-cHnJhQId8xsDW9MaRVXJELh2XlTXSfDEq3QVeSlKaHZVv5LA
-Message-ID: <CAL4WiipbUTsKV-NrD9YUg9kD_wnjOnzpt66H-7noO-pyvJuUeQ@mail.gmail.com>
-Subject: Re: [PATCH net v3 1/5] net: core: wait for late dst device RCU readers
-To: Zhou Qiuyue <n0ps1edzz@gmail.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, davem@davemloft.net, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Hangbin Liu <hangbin.liu@linux.dev>, ipsec@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Le mer. 16 d=C3=A9c. 2026 =C3=A0 14:50, Zhou Qiuyue <n0ps1edzz@gmail.com> a=
- =C3=A9crit :
->
-> Route flushing replaces each dst device pointer with the blackhole device
-> and drops the old device reference.  Readers which started before that
-> replacement can still be using the old pointer when
-> netdev_wait_allrefs_any() observes the unregistering device's final
-> reference.
->
-> Wait for those readers after the reference count reaches one and before
-> removing the device from the todo list.  Recheck the reference count
-> because a reference can be acquired while the grace period runs.
->
-> This placement addresses the v2 review: the earlier grace period ran befo=
-re
-> the final dst callbacks and therefore could not cover these readers.
->
-> OpenAI Codex analyzed the public v2 feedback and helped prepare this v3
-> revision.  The author directed that their DCO sign-off be added.
->
-> The five-patch series builds in a W=3D1 kernel.  A targeted QEMU test pas=
-sed
-> 100 iterations of IPv4, IPv6, XFRM, and device-unregister churn paths.
->
-> Fixes: ca6854799069 ("ipv4: Batch rt_flush_dev() in netdev_run_todo().")
-> Fixes: f12d2907992d ("ipv6: Batch rt6_uncached_list_flush_dev() in netdev=
-_run_todo().")
-> Link: https://lore-kernel.gnuweeb.org/netdev/179584815675.3135.5910244068=
-046256837@kernel.org/
-> Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
-> ---
->  net/core/dev.c | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index 4697b81..7c40554 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -12064,6 +12064,9 @@ void netdev_run_todo(void)
->                 struct net *net;
->
->                 dev =3D netdev_wait_allrefs_any(&list);
-> +               synchronize_net();
-> +               if (unlikely(netdev_refcnt_read(dev) !=3D 1))
-> +                       continue;
->                 list_del(&dev->todo_list);
->                 net =3D dev_net(dev);
->
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Nope.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-This adds one synchronize_net() per device, and RTNL is not held here,
-so these are not expedited.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Dismantling a netns with thousands of devices would wait for thousands
-of consecutive grace periods. This defeats the purpose of the commits
-you list in the Fixes: tags.
+- [Medium] The fix leaves the IPv6 twin unfixed.
+- [Low] udp: Fixes trailer cites a36e185e8c85 instead of e7cc082455cb
 
-We need one grace period per batch, not per device. Something like
-(untested):
+--
 
-LIST_HEAD(done);
-...
-while (!list_empty(&list)) {
-dev =3D netdev_wait_allrefs_any(&list);
-list_move_tail(&dev->todo_list, &done);
+udp: restore the network header before the encap error handlers
+
+This patch moves the network header restore in __udp4_lib_err_encap() so
+it runs before __udp4_lib_err_encap_no_sk(). The FOU/GUE error handlers
+and the inner protocol err_handlers then see ip_hdr() on the received
+ICMP packet, which matches IPCB(skb)->opt. That closes the stack
+out-of-bounds write in __ip_options_echo() reached through
+gue_err() -> icmp_err() -> ping_err() -> ip_icmp_error().
+
+> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> index a736f0483f22a..c0d6c07f89261 100644
+> --- a/net/ipv4/udp.c
+> +++ b/net/ipv4/udp.c
+> @@ -916,11 +916,20 @@ static struct sock *__udp4_lib_err_encap(struct net *net,
+>  	}
+>  
+>  out:
+> +	/* __udp4_lib_err_encap_no_sk() runs the FOU/GUE error handler, which
+> +	 * dispatches to the inner protocol's err_handler. Those handlers are
+> +	 * otherwise reached from icmp_socket_deliver() with ip_hdr() on the
+> +	 * received ICMP packet, and several of them read it. Only the
+> +	 * encap_err_lookup() callbacks above need the network header on the
+> +	 * quoted packet, so put it back before the dispatch; gue_err() works
+> +	 * off the transport header, restored afterwards.
+> +	 */
+> +	skb_set_network_header(skb, network_offset);
+> +
+>  	if (!sk)
+>  		sk = ERR_PTR(__udp4_lib_err_encap_no_sk(skb, info));
+>  
+>  	skb_set_transport_header(skb, transport_offset);
+> -	skb_set_network_header(skb, network_offset);
+>  
+>  	return sk;
+>  }
+
+[Severity: Low]
+The Fixes: tag points at a36e185e8c85 ("udp: Handle ICMP errors for
+tunnels with same destination port on both endpoints"), but that
+commit does not seem to contain the ordering being fixed here.
+
+In a36e185e8c85, __udp4_lib_err_encap() only moved the network and
+transport headers onto the quoted packet for the encap_err_lookup()
+call. It then restored the network header with
+skb_set_network_header(skb, network_offset) right after
+lookup(sk, skb). Running the lookup on the quoted headers is intended,
+and nothing else ran in between.
+
+The dispatch that runs while the headers still sit on the quoted packet
+came later, in e7cc082455cb ("udp: Support for error handlers of
+tunnels with arbitrary destination port"). That commit added
+__udp4_lib_err_encap_no_sk() and its loop over
+iptun_encaps[]->err_handler. It also placed the call to
+__udp4_lib_err_encap_no_sk(skb, info) ahead of the network header
+restore.
+
+That ordering is what lets gue_err() -> icmp_err() -> ping_err() ->
+ip_icmp_error() see ip_hdr() on the quoted header while IPCB(skb)->opt
+still describes the received ICMP packet.
+
+The Fixes: tag is what stable and anyone bisecting this later will use
+to find the bug-introducing change. Could the trailer be changed to the
+following?
+
+    Fixes: e7cc082455cb ("udp: Support for error handlers of tunnels with arbitrary destination port")
+
+The same commit also added __udp6_lib_err_encap_no_sk() with the same
+ordering. Any IPv6 counterpart of this fix would carry the same tag.
+
+[Severity: Medium]
+Does __udp6_lib_err_encap() in net/ipv6/udp.c need the same change? It
+still points the network header at the quoted IPv6 header and restores
+it only after the encap dispatch:
+
+net/ipv6/udp.c:__udp6_lib_err_encap() {
+    ...
+	/* Network header needs to point to the outer IPv6 header inside ICMP */
+	skb_reset_network_header(skb);
+    ...
+out:
+	if (!sk) {
+		sk = ERR_PTR(__udp6_lib_err_encap_no_sk(skb, opt, type, code,
+							offset, info));
+	}
+
+	skb_set_transport_header(skb, transport_offset);
+	skb_set_network_header(skb, network_offset);
+    ...
 }
 
-/* Wait for dst_dev_rcu() users. */
-if (!list_empty(&done))
-synchronize_net();
+With fou6 loaded and udpv6_encap_needed_key enabled, the IPv6 chain
+looks like this:
 
-cnt =3D 0;
-list_for_each_entry_safe(dev, tmp, &done, todo_list) {
-struct net *net =3D dev_net(dev);
+icmpv6_rcv()->icmpv6_notify()->udpv6_err()->__udp6_lib_err_encap()
+  ->__udp6_lib_err_encap_no_sk()->gue6_err()->icmpv6_err()
+  ->ping_err()->ipv6_icmp_error()
 
-list_del(&dev->todo_list);
+icmpv6_err() reads its header from the quoted UDP header on this path:
 
-/* paranoia */
-BUG_ON(netdev_refcnt_read(dev) !=3D 1);
-...
-}
+	struct icmp6hdr *icmp6 = (struct icmp6hdr *) (skb->data + offset);
+	...
+		if (icmp6->icmp6_type == ICMPV6_ECHO_REQUEST)
+			ping_err(skb, offset, ntohl(info));
 
-About the changelog and tags:
+A quoted UDP source port of 0x8000 therefore reaches ping_err() with the
+echo request type and code 0.
 
-The two Fixes: tags only cover the uncached lists flushes, which used to
-run from the NETDEV_UNREGISTER notifiers, before the synchronize_net()
-in unregister_netdevice_many_notify().
+ping_lookup() then compares sk_v6_rcv_saddr against
+ipv6_hdr(skb)->daddr. Here that is the quoted remote destination, not
+the local address of the received ICMPv6 packet.
 
-dst_dev_put() calls from RCU callbacks (rt_fibinfo_free_cpus(),
-fib6_nh_release_dsts()) are older than that. Please describe the two
-cases separately.
+The clone queued by ipv6_icmp_error() keeps the network header on the
+quoted packet, while IP6CB(skb) still describes the received ICMPv6
+packet. On recvmsg(MSG_ERRQUEUE):
 
-Same remark for patches 2-5: these readers were not in an RCU read-side
-critical section at all, so they were not protected before the batching
-either. The Fixes: tags you had in v2 were closer.
+  - ipv6_recv_error() reports ipv6_hdr(skb)->saddr as the offender. That
+    is the quoted source, which is the local address, not the ICMPv6
+    sender.
 
-Please also:
+  - ip6_datagram_recv_specific_ctl() takes nh = skb_network_header(skb)
+    and applies the ICMPv6 packet's hop-by-hop, dst0, srcrt, dst1 and
+    lastopt data to the quoted header. It also builds
+    IPV6_HOPLIMIT/TCLASS/FLOWINFO/PKTINFO from the quoted header.
 
-- Keep in the changelogs how each issue was found, and the KASAN
-  reports you had in v2, stating clearly which ones needed an added
-  delay to trigger. netdev-bot already asked for this.
+Unlike __ip_options_echo() on IPv4, these consumers are bounded by
+skb_tail_pointer(), for example through ipv6_get_exthdr_len(). So this
+looks like wrong cmsg contents, wrong offender data and wrong ping socket
+matching, not memory corruption.
 
-- Move the "addresses the v2 review" and other revision notes after
-  the --- marker, and do not repeat the same paragraphs in every patch.
+The v2 notes call this fixing the mismatch at the root, and the commit
+message does not mention IPv6. Should __udp6_lib_err_encap() get the same
+reordering, either here or in a companion patch, so a stable backport
+covers both families?
 
-- Use lore.kernel.org for Link: tags.
+On the Fixes: tag, which currently reads:
 
-"100 iterations without a fault" does not tell us much, given that you
-needed an artificial delay to trigger the reports in the first place.
-Please test with the same instrumentation, before and after the series.
+    Fixes: a36e185e8c85 ("udp: Handle ICMP errors for tunnels with same destination port on both endpoints")
 
-Also note that many dst->dev readers in the same paths (ip_setup_cork(),
-__ip_append_data(), raw_send_hdrinc(), ...) still run without RCU
-protection. Please state in the cover letter what the series does not
-cover.
+That commit only ran the encap_err_lookup() callbacks with the quoted
+headers, which is intended. The __udp{4,6}_lib_err_encap_no_sk() dispatch
+between the reset and the restore came from e7cc082455cb ("udp: Support
+for error handlers of tunnels with arbitrary destination port"). Would
+that be a more accurate Fixes: target?
 
-pw-bot: cr
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215132959.950952-1-malhyuk97%40gmail.com
