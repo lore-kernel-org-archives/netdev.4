@@ -1,134 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385407;
-	b=TwA3SmP8znyqmiViN2uAxFSGtnTiDH7697ZeRWfN1KXuV5hLA4u0AEHxa1aEq1qZzNyi
-	 tl8jz+/7qMLV0yr3d/8IA0MhLA7yim1Rj29DLpszlAPy7T+PKWyhSS36alJtxhuF92zul
-	 OnQKYpy/5FbLo4c/Z0xxIA/WCSuR5TrqwGi9lTDkelaElU1sBU/BF4EZ2U6F7j+iLxgRd
-	 ykzJPExww3hZucqhn6Ff8zswleHzYYjMhFdXxTjHw+zZAiSENIDXFZd2qbXhvAPhURVNW
-	 IV2wdimeRfsuyG4Y49qEunmpVI8enW6tvfvqh7QTDsSjjKMN6zNvzJbFBcH53u1roLA==
+	t=1797385772;
+	b=zB+0mI+YStbVl7gQNuVCs/AECmhs2hGrLoOKTzvavkqadazu1FPtU7kypduGEexZJEMH
+	 cHcCF/KCTuKjAxQ8Ipq/DEdfZrFnAo2NLAu6F1+lwB93EwqZkEpYs9ek9nrmcx6s481yX
+	 Tifv5ypaWkxoH32BLHIJSvlvCDpOMoz+oCO+jMfF6FFWG3gVtWuejAc8bM0ZhJ3mRxwdq
+	 EJHCFbQXPcWIulSHKmZ0ltSw6SYbXvMsjioQnGBC3jDgvkfOmI4jIA6uWccwmf53I28JK
+	 daf2vObKK7B+KvQDF4gdbFzZIHw//LZOelMBGtW4jTCpi5yPNmkBf3/tKX+e/UAoYyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385407;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
-	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
-	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
-	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
-	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
-	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=zmg6bs1/+RK37DW9dEAzfJwyWFOKGs71ReOTTHg60/4=;
-	b=zspd2I/C9Kq34J0luAUiHG4md+Ifm3dM1L7YqOLvIyW031nHnT/vUyaDFD/89b0eCNoY
-	 87sKMmu/Cb8+a3JHJxd1dEZFot2+sFzYUDNNbsH+LdsJ3HNRVSDR7OLU9a6IXfZFTZ0iJ
-	 ApG/tfP2P+rqUr8eNnlEGuKOFxyyi48V+ZkjDiVJ5epCFv8jPXOzhM9PpiWx3M6LWrQ0W
-	 wTV3G31Ubvx8h/Jl3mKuyPZJi4C0UyMJrAKCWCcykwalN0R354LonN2V2sAToOcLHENaN
-	 VxYmhqtCtJXTZLLT+WDu/9PF9oBPayP4BLO+p+19bH35KClhnN6FV52+AFkXMcHsHuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385772;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0GnTjfyrlqqNWkSuOh6kkhS88+fIThMOGabsRUD9ULM=;
+	b=Pby9u6+ZJPWS4sWt/Wnz0sfII/wJkteNKzjWZvoi6pmUsNJwXHXTWG03KmVNETz+SoNo
+	 1JWjoPl2+cEYCCref3X4OC9kaXN4Vyfamotai41PD0X7OBW6rtbKRa+bJCOX9OTf+GU5f
+	 Nx6gyebEhu2djOdskBQxleRhBjaoOZ+WnVjJo6frXfSjyJ/0+ygd66DNuAuU91OsB5NS4
+	 3OFffNjaWaE6dLEBhD9Wi2pCm3cYGrwKBy6vQ7+Gq4gAUBPegx91hOziGYMPmjU6XLNcb
+	 tFdnxFNhkXTxgMDwg9rPMj3cbDzwSHxfgNtbs4LgYOMLvLl5IIt9MLTviKs0+7ynviw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=compal.com;
-	spf=pass smtp.mailfrom=compal.com;
-	arc=none smtp.remote-ip=59.120.207.196
-Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j7UpICoK;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A72606A33B;
-	Wed, 16 Dec 2026 01:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A72606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
-X-UUID: 10a76a72f8f211f1b2470fb4f881575f-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.20,REQID:b3dbf8ff-51e8-4e83-a3f0-6bc4a4d30e1a,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:291e20b,CLOUDID:fe1dd9cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
-	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
-	,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 10a76a72f8f211f1b2470fb4f881575f-20261216
-Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef21.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1185287832; Wed, 16 Dec 2026 09:43:17 +0800
-X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.15,REQID:3da1375d-e0fa-471b-b776-fe6865f624f7,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:e276073,CLOUDID:7219db65-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
-	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
-	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
-	RR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
-Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg11.sdbg.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
-	with ESMTP id 122343797; Wed, 16 Dec 2026 09:43:13 +0800
-Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
- SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
- Wed, 16 Dec 2026 09:43:10 +0800
-Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
- SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
- 15.02.2562.058; Wed, 16 Dec 2026 09:43:10 +0800
-From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
-	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
-	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
-	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: Re: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
- interface
-Thread-Topic: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
- interface
-Thread-Index: AQHdjP7O0L7mLAoGwUyljGQZm9ogLQ==
-Date: Wed, 16 Dec 2026 01:43:10 +0000
-Message-ID: <90b01206d7754a3aa45c1978cbb45f8c@compal.com>
-References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
- <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com>,<CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
-In-Reply-To: <CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30384.003
-x-tm-as-result: No-10--6.419900-8.000000
-x-tmase-matchedrid: 13nEecSBt9Euv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
-	7EKzKVWWHe/Upp/4ecSMlGEH2R/hVEpkfzSvjFFV0RneM2u5ms8tGfgFYDdbMBxNrvNTirQw+TG
-	MHNztwxM+zqi/IYM6BGqzvhVH3bO6fL211YNHjw9zoxCmHXb7+q3ApMcnw0rN7UzgzdW7zuMxGT
-	BkKFHFxFkshyj9ICC784mGy1qnm/wB5C7yNiR0FLU8TmAPcrnvqfBR3V0kMFoPm15xyht8lST5U
-	3lJ4T8Kzu6zTBXvx+VaOxpgjiWHdfix+FT6Ulfr72P3/h4gq5LLih9+nHaiyDIUDuYYwjCVGXiU
-	OQjcNbTVZyW458kXlZ303p7+5LI6y08K7sVpJbI=
-x-tm-as-user-approved-sender: No
-x-tm-as-user-blocked-sender: No
-x-tmase-result: 10--6.419900-8.000000
-x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30384.003
-x-tm-snts-smtp: 306D08307BB901B89AFBC0B2EB48062DC457CA6698E41121238DB5B44A21FD542000:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CF1606A33C;
+	Wed, 16 Dec 2026 01:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CF1606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j7UpICoK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797385772; x=1828921772;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=0GnTjfyrlqqNWkSuOh6kkhS88+fIThMOGabsRUD9ULM=;
+  b=j7UpICoKfI0opIwaxVftHqse6if0aY22XuYVTqrrRiaogM/64OgvMfxu
+   uje1D550M8Pa4nZjOypvH2Rslbpn+thm/ePS6znghRcBL3bg3QhJxTjCy
+   6eWPImln/AoRa6y5K5Ukmo3M/h1k2Ng3ZlkcoRFmvbljIF8g+xoK9Qanb
+   hY5mQPPXllxa7GkDHKQcqYQS+/fqwTront8KRPJQOiKBi14FB54fUj3ws
+   1ma+s9JLbsuE6Kl+F7Xxgf33XVLcwZokNtXvy1A/4EJ/0Vc5IsXePQek6
+   GHmBEd/HbbQIu58o1it70QfnjU/Cr5SzW+cZUiSEryRln9tIQPq7wZujS
+   w==;
+X-CSE-ConnectionGUID: qus7IuuCTduaSXyDxEgwiA==
+X-CSE-MsgGUID: ranz587CSByQ+zwh+2F6Vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6350934"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6350934"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:49:31 -0800
+X-CSE-ConnectionGUID: +CbTPZQoRl6URa02xL4plA==
+X-CSE-MsgGUID: E71R1ddsQGKkC2jHj1d6Ww==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17398442"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:49:31 -0800
+Received: from [10.238.144.109] (unknown [10.238.144.109])
+	by linux.intel.com (Postfix) with ESMTP id 4B71620B8CD1;
+	Tue, 15 Dec 2026 17:49:28 -0800 (PST)
+Message-ID: <0089c4a1-225d-4c03-98c2-4075074e0d02@linux.intel.com>
+Date: Wed, 16 Dec 2026 09:49:27 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -138,21 +76,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] bonding: fix use-after-free in
+ slave_kobj_release()
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ jamie.iles@oss.qualcomm.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jiayuan Chen <jiayuan.chen@linux.dev>,
+ Simon Horman <horms@kernel.org>
+References: <20261211003302.3934147-1-baoli.zhang@linux.intel.com>
+ <2026121146-daredevil-snowboard-ce22@gregkh>
+Content-Language: en-US
+From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+In-Reply-To: <2026121146-daredevil-snowboard-ce22@gregkh>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-T24gVHVlLCBEZWMgMTUsIDIwMjYgYXQgODoyMCBQTSBMb2ljIFBvdWxhaW4gPGxvaWMucG91bGFp
-bkBvc3MucXVhbGNvbW0uY29tPiB3cm90ZToNCj4gVG9vayBtZSBzb21lIHRpbWUgdG8gcmV2aWV3
-IHRoaXMsIGFuZCBvdmVyYWxsIGl0IGxvb2tzIGdvb2QuIE9uZSB0aGluZw0KPiBJJ20gbm90IGVu
-dGlyZWx5IHN1cmUgYWJvdXQgaXMgdGhlIG5lZWQgZm9yIHRoZSBpbnRlcm1lZGlhdGUNCj4gY2xk
-bWFfaHdfcmVncyB0YWJsZSB0byBzdG9yZSB0aGUgcmVnaXN0ZXIgb2Zmc2V0cywgYnV0IG1heWJl
-IHlvdQ0KPiBleHBlY3Qgc29tZSBodyB2YXJpYXRpb24gYXQgc29tZSBwb2ludC4NCj4NCj4gUmV2
-aWV3ZWQtYnk6IExvaWMgUG91bGFpbiA8bG9pYy5wb3VsYWluQG9zcy5xdWFsY29tbS5jb20+DQoN
-ClRoYW5rcyBhIGxvdCBmb3IgdGFraW5nIHRoZSB0aW1lIHRvIHJldmlldyB0aGlzLg0KDQpZb3Ug
-YXJlIHJpZ2h0IHRoYXQgdGhlIHRhYmxlIGlzIG5vdCBzdHJpY3RseSBuZWVkZWQgdG9kYXk6IG9u
-bHkgb25lDQpjaGlwIGlzIHN1cHBvcnRlZCwgc28gdGhlcmUgaXMgb25seSBvbmUgc2V0IG9mIG9m
-ZnNldHMuIEl0IGNvbWVzIGZyb20gYW4NCmVhcmxpZXIgZGVzaWduIHRoYXQgd2FzIG1lYW50IHRv
-IGNvdmVyIG1vcmUgdGhhbiBvbmUgY2hpcC4NCg0KSSB3b3VsZCBwcmVmZXIgdG8ga2VlcCBpdCBm
-b3Igbm93LiBJdCBkb2VzIG5vdCBjaGFuZ2UgaG93IHRoZSBkcml2ZXINCmJlaGF2ZXMsIGFuZCBp
-dCBrZWVwcyB0aGUgb2Zmc2V0cyBpbiBvbmUgcGxhY2Ugc2hvdWxkIGEgdmFyaWFudCB3aXRoIGEN
-CmRpZmZlcmVudCBsYXlvdXQgY29tZSB1cC4gQnV0IGlmIHlvdSB3b3VsZCByYXRoZXIgc2VlIGl0
-IHJlbW92ZWQsIHBsZWFzZQ0KbGV0IG1lIGtub3cgYW5kIEkgd2lsbCBkbyB0aGF0IGluIHRoZSBm
-b2xsb3ctdXAgc2VyaWVzLg0KDQpUaGFua3MsDQpKYWNrDQogICAg
+
+On 12/11/2026 6:04 PM, Greg KH wrote:
+> On Fri, Dec 11, 2026 at 08:33:02AM +0800, Baoli Zhang wrote:
+>> slave_kobj_release() dereferences slave->bond to check for 802.3ad mode
+>> before freeing ad_info. The slave kobject's parent is the slave device,
+>> not the bond, so the bond may already be gone when the release runs.
+>>
+>> Normally the last reference is put while the bond is still alive, but
+>> with CONFIG_DEBUG_KOBJECT_RELEASE the release is deferred and the bond
+>> can be freed first:
+>>
+>>    BUG: KASAN: slab-use-after-free in slave_kobj_release+0xe8/0x100 [bonding]
+>>    Read of size 4 at addr ffff888112c99118 by task kworker/9:1/60681
+>>    Workqueue: events kobject_delayed_cleanup
+>>    ...
+>>    Freed by task 60681:
+>>     kvfree+0x31/0x40
+>>     netdev_release+0x8b/0xc0
+>>     device_release+0xdf/0x2a0
+>>     kobject_delayed_cleanup+0x148/0x520
+>>
+>> ad_info is only allocated in 802.3ad mode and is NULL otherwise, since
+>> the slave is allocated with kzalloc(), and the mode cannot be changed
+>> while the bond has slaves. Drop the mode check and free ad_info
+>> unconditionally.
+>>
+>> Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
+>> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+>> Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+>> Reviewed-by: Simon Horman <horms@kernel.org>
+>> ---
+>> v2:
+>>    - Collect Reviewed-by tags from Jiayuan Chen and Simon Horman
+>>    - Cc Greg Kroah-Hartman, who reviewed the commit named in Fixes
+>>    - No code change
+>> v1: https://lore.kernel.org/netdev/20261120130814.2131659-1-baoli.zhang@linux.intel.com/
+>>
+>>   drivers/net/bonding/bond_main.c | 5 ++---
+>>   1 file changed, 2 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+>> index 042d7c75548fa..ef4b024fa8611 100644
+>> --- a/drivers/net/bonding/bond_main.c
+>> +++ b/drivers/net/bonding/bond_main.c
+>> @@ -1732,11 +1732,10 @@ static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
+>>   static void slave_kobj_release(struct kobject *kobj)
+>>   {
+>>   	struct slave *slave = to_slave(kobj);
+>> -	struct bonding *bond = bond_get_bond_by_slave(slave);
+>>   
+>>   	cancel_delayed_work_sync(&slave->notify_work);
+>> -	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+>> -		kfree(SLAVE_AD_INFO(slave));
+>> +	/* ad_info is only allocated in 802.3ad mode, NULL otherwise */
+> I don't understand this comment, why is it needed, and what does it
+> mean?  Who is that going to help in the future?
+
+It was meat to say why the mode check is no longer needed before the 
+kfree().  I will drop it in v3.  Thanks Greg.
+
+> thanks,
+>
+> greg k-h
