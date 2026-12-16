@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442636;
-	b=psamsZBrGjiXwtyLbeKiPJLYubuoyRNNRtBNu30/ga53ymC5PLio5G2F6DgMPu5TliwI
-	 emYOs++FihgZBM/jYx33VCnNkmmhCyRtZN2vxIanq6hclrp4VIPcFYPcyhzfhKSLQ7i2/
-	 CPV4NJhBpMWQ3GihyT1ukWJmZE74yano5DqwNRcBd3t5ztff/ve5wurPRJYecCKsPeBOW
-	 2hTbdwpCaj/musf7lQ2tmv7fND2NU8F8jZIqFLVjsbhliRUDln1ieoX6NJ/gjAQvOxJ7G
-	 v+9R553wDPTbzDSnIJ0Tlgm7kMasm7loDftgrKpvTl6XSrd91G6Vg7dvZXqrB7vNlIQ==
+	t=1797442805;
+	b=RfXP2oKfpgPJql57regbZy5seZhGkzOXbXDJBaz6eGpWOD30+DjBmujcvCdQ+MdfsGp3
+	 hM/fhQh4N0EixvTR7b8U7j8nNxkCnJwtsN1wpgUwyNw40GTkKUMVe8sUQqVx0u40kep4V
+	 i5MRleIwS1p5t4WmRNa6KulAxxpSqwzA+w1VFfS4cni+J2wH+RLGpqwxMZ0UNPUTH8Y5K
+	 FjkrRaqv1nRwKHvVlbVL3Xrup/pVf00c8PCVzRFBcIIY0CLvCfHnVbYA6M8TuiQMRNcd5
+	 NmEsgiT2VJpZ5fL6Lcc45pzXoIkh68+NPiNOITGbf8O+RVfa2CTWgKWPVIPTfPaMJIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442636;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=IJepi6GCRDqJmeT+sVyH8+dx4dGazr9DcYcs9VSyfsQ=;
-	b=ySrjtTaEg7OTva3gZi1HscGfid4WMbNxbUC1x3HLcdAf4NvM3yqOIiwRZ0d7D5FSkDPq
-	 WfzOf5JtX4rkutz6+NuSh6HbNEUrD6xkJdcAcAFrOpZDqSSbxSZ4k/4kF6tCev5VpXje2
-	 KRtH3E2pLLfYfEiPp+snsU99YK8bhC5swWOuN2eFTZgvrgUpZWrt5T7OhpLH7TmDuUtol
-	 akc4sZHet+jgooetWCze4mTrr+k3bqJsQ0C/1PWs4RLmoqSMqLVTzpDcHYDmWUMPPErnB
-	 Ze8g3BHb62rhOQspF5c74jTK+3wPK1KRAAMrS1PhWfDR4mQ2wfiU/x16ml3lhF8bT0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442805;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=1lKjGuOGkIG/j2INB3GWViC7Sjpi0egvh+j691lYr44=;
+	b=h5W8RsddnTwFcJ8A1EWU/6RPAPvDy2/O4vCf//jWx5umPfAU6xL2wOxtlxfuoj1UOtNu
+	 3zzS93/smEZ8JzHuAsW3JcLxZsd4cG/J7wskp1cqXyhebRx8WMkXYGPTxB6t4hRPCwrBK
+	 dtu6vC+rKVJ0u3JfPBrfKea7JEiWKXssBuHL1euvTl/zRAnEAWEegV2+0oq/l4e4CEC2n
+	 ypFl2rcdYEDmQAMLujTxjoMooIUg+FEB1B1x1/mEsrKTuzsyE+97R5Ot3dCvlovSA78Go
+	 j3J9tElzMFD/lhFy4IumhvEK9wd2AR/6NIisemRotvlPscltPzGAVnCf5y5OmoW0Zqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ePF3QCct;
-	arc=none smtp.remote-ip=195.10.208.52
-Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmohJdey;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD97606A31D;
-	Wed, 16 Dec 2026 17:37:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FD97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F7A606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ePF3QCct
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jqLhK0Gt3zLlTn;
-	Wed, 16 Dec 2026 18:37:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797442625;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IJepi6GCRDqJmeT+sVyH8+dx4dGazr9DcYcs9VSyfsQ=;
-	b=ePF3QCctt47c5bIpiLTAXpvlEE/jFe4vlQ2iXjqE/p1EGFdKb36Z3nqJbqBTg5p9lEk7Oh
-	yh+rEiaP7RMBdZSmXvOOA4/uxNqDRU4wTn6FPCP04LrV0TLV66SxKsSk3DQzuE/1LGJobU
-	eAGyfzrRSSwWKDgWzgbY5CvYwikQxQYHdlwkm1oFVs4LTKz9rOPlPvEvkgwcHXwAiiVjjs
-	1fUrC8nU9t2dbSJFwydNuSk50+c5EgZSmvOixCSPJE7josL5j72KVO4KZoPzBBmQV8EHLw
-	6gG85MJwEn6FfvxQa1x++FIaiApBDLg48kzy7RakU23t6DUZoCb+SoMtl+810g==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	coreteam@netfilter.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
-Date: Wed, 16 Dec 2026 18:36:53 +0100
-Message-ID: <20261216173654.894971-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214110255.103097-2-lvjunyu@cmss.chinamobile.com>
-References: <20261214110255.103097-1-lvjunyu@cmss.chinamobile.com> <20261214110255.103097-2-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmohJdey
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FCA51F00936;
+	Wed, 16 Dec 2026 17:40:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797442805;
+	bh=1lKjGuOGkIG/j2INB3GWViC7Sjpi0egvh+j691lYr44=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=GmohJdeyO4sL2CVsUE0jj7LMZz6rzJWEkcckHhPkppgg4uoLtck0CmusklKy30Q2s
+	 ce/wkywbDt6f0PafBX0kFQwmixCpFAHEKexQW6FwAtcg9U5sPAEqDtGgmp5bNWs/bi
+	 JA5Toy3UhRFwCIbml92vyTNv3fvlAfTbuKD+eOc+Xxd6WagaI6x6DkDN4T/C22sCS8
+	 qZCAAiwmRzdxe2C/zokoqzXuoccLcC+aFd/1a9EOhfmM8OMqUAUskX15Py69UrD1Fr
+	 1n1vPictLFsrlZY2pdyApaAHYRm8n9gpLXIbXKMd+XkdWZDl/KpySp1w5C0puULt3J
+	 oeBPIw8nKdfyw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A503808236;
+	Wed, 16 Dec 2026 17:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,98 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqLhK0Gt3zLlTn
+Subject: Re: [PATCH iproute2] ip xfrm: do not send uninitialized stack in
+ deleteall
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179744280436.1815019.76106528781543011.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 17:40:04 +0000
+References: <20261213174448.577546-1-stephen@networkplumber.org>
+In-Reply-To: <20261213174448.577546-1-stephen@networkplumber.org>
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: netdev@vger.kernel.org, dsahern@kernel.org
 
-Hi lvjunyu,
+Hello:
 
-On Mon, 14 Dec 2026 19:02:54 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
-> index 64b9bac228ea..7a766e9ecc67 100644
-> --- a/net/netfilter/nf_nat_proto.c
-> +++ b/net/netfilter/nf_nat_proto.c
-> @@ -54,9 +54,39 @@ __udp_manip_pkt(struct sk_buff *skb,
->  		portptr = &hdr->dest;
->  	}
->  	if (do_csum) {
-> +		/*
-> +		 * If this check field is not the CHECKSUM_PARTIAL offload
-> +		 * target, it holds a complete checksum.  Locally generated
-> +		 * encapsulated packets (non-GSO) reach this state through
-> +		 * the LCO branch of udp_set_csum(): uh->check carries the
-> +		 * complete outer UDP checksum while csum_start points at
-> +		 * the inner transport header.  A UDP header embedded in an
-> +		 * ICMP error sees it too when ip_summed refers to the
-> +		 * outer (ICMP) header.  In this state:
-> +		 *   - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
-> +		 *     takes the pseudo-header branch and applies the address
-> +		 *     delta with the wrong sign (to an uncomplemented seed).
-> +		 *   - inet_proto_csum_replace2(pseudohdr=false) is a no-op:
-> +		 *     neither branch is taken for CHECKSUM_PARTIAL when
-> +		 *     pseudohdr is false.
-> +		 * Temporarily flip ip_summed so both use the csum_replace*()
-> +		 * path that correctly updates the complete checksum.
-> +		 */
+This patch was applied to iproute2/iproute2.git (main)
+by Stephen Hemminger <stephen@networkplumber.org>:
 
-nit: This comment is quite verbose (and, to a certain degree, those in
-2/2 too) and it reads like (and duplicates) the commit message. Given
-that additional context can be easily retrieved from git history, if you
-end up pursuing the current approach, what about something shorter along
-the lines of "LCO skbs carry a complete checksum despite
-CHECKSUM_PARTIAL; temporarily flip it to CHECKSUM_NONE so the helpers
-update the complete checksum"?
+On Sun, 13 Dec 2026 09:44:29 -0800 you wrote:
+> Both deleteall callbacks build each delete request in an uninitialized
+> stack buffer and assign the fields one at a time. nlmsg_pid and the
+> tail padding of xfrm_usersa_id and xfrm_userpolicy_id are never
+> written, so those bytes go on the wire. The kernel ignores them, but
+> an nlmon device in the namespace sees them.
+> 
+> Zero the header and id before filling them in. The padding zeroing in
+> addattr_l() does not cover this: both attributes here are already
+> RTA aligned, so it has nothing to clear.
+> 
+> [...]
 
-> +		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-> +			   !skb_is_gso(skb) &&
-> +			   skb_checksum_start(skb) + skb->csum_offset !=
-> +			   (unsigned char *)&hdr->check;
-> +
-> +		if (lco)
-> +			skb->ip_summed = CHECKSUM_NONE;
-> +
->  		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
->  		inet_proto_csum_replace2(&hdr->check, skb, *portptr, newport,
->  					 false);
-> +
-> +		if (lco)
-> +			skb->ip_summed = CHECKSUM_PARTIAL;
-> +
->  		if (!hdr->check)
->  			hdr->check = CSUM_MANGLED_0;
->  	}
+Here is the summary with links:
+  - [iproute2] ip xfrm: do not send uninitialized stack in deleteall
+    https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/commit/?id=fee3e27e6a9c
 
-As pointed out by Sashiko in one of the earlier reviews, I don't think
-this is the right approach. Temporarily flipping ip_summed feels like a
-hacky workaround that points to a problem in the checksum helpers rather
-than in the netfilter code.
-
-The real issue is that the inet_proto_csum_replace*() functions rely on
-the broken assumption that CHECKSUM_PARTIAL implies *sum is the
-offloaded partial seed, which is not true for LCO (or embedded headers
-in ICMP errors). Addressing this directly in net/core/utils.c would fix
-this class of bugs for all users at once.
-
-For example, a helper like this (untested):
-
-static bool skb_csum_is_partial(const struct sk_buff *skb, const __sum16 *sum)
-{
-	if (skb->ip_summed != CHECKSUM_PARTIAL)
-		return false;
-	if (skb_checksum_start(skb) + skb->csum_offset == (const unsigned char *)sum)
-		return true;
-	return skb_is_gso(skb);
-}
-
-could be used as if (!skb_csum_is_partial(skb, sum)) instead of the
-current if (skb->ip_summed != CHECKSUM_PARTIAL) check, and AFAICT it
-would fix the core issue without changing behavior for any non-LCO /
-non-embedded packets.
-
-Note that checking the offload target before skb_is_gso also has the
-minor benefit of avoiding touching another cacheline (skb_shinfo) in the
-common non-encapsulated case.
-
-Regards,
-
+You are awesome, thank you!
 -- 
-Ralf Lici
-Mandelbit Srl
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
