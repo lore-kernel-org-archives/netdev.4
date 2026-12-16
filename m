@@ -1,76 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392727;
-	b=0XWrO1naSqTq2pXSmP9C3kViU6YeYiEr/ZGa6xAJLbLm8qoOvUgr5ztoB88PZglpP0w1
-	 Sszyx2nS9tTcEOEFiF+jaSrwo5d3qI/58GS4yyewZdLBbXHis/Oyr7D4VGcUAv3kO2ZmU
-	 4ukWzYS/Bd/d7wtj3UOz6t5h7LFPSoaHPoTgFXcWNSZZOVE111EF6a/xxjWT6H1dD8V2I
-	 Fzv42GabqPv81zF+2impx/vBIw5D4Ga/2aRa+BuL2gpNXhcyv5ieQyDMwbcPBSi0P8Ib8
-	 RScg4VOxmXtQ3aoxCl20PfNreOGRFL1wSs8uwsmp/gFkovBZJR9X1LURh0IlEjCTkqw==
+	t=1797393040;
+	b=mcf3E39Z7QbfnEom64g3YEZBU2zxEPBjukYh1n1eFwhA5vKl+/6c4ac/6bH7Ei8vKDe/
+	 lU1gS4mIb93/7AtTemK80SEKlr2tydD8N/HndU57KPFcRpB5sK1Ad76uf26MaFvruWkGe
+	 FuptJvnU4XeZKoYvG+eis1Q9Tu1v8pMXiv0PU1kQmIZQBUb8L8XXvsj67bnxrkOBi9gle
+	 LDk4RA/I04pkD4nlU1FB+Nq3IXtbQmTWw6zlLv2H5famXf60lRLOifEePN6lAIVZEWgV+
+	 8N02zhKmsjwwK6Zi7wUh1n0mvIrBg9aJ4EnQdJN+Y0Yz4yaRogBsvZlSi8ZZhhT/ECg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393040;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RhgAHvCMvLK3ekWZyuBwIJYnmuSY6Nwbqy2+/6wHCoU=;
-	b=uvu1yh59RI3r3Vef2Dp/49Hz93CvyeBUd3eChFfGFbl3ABGIoMV6KbwFp6IGi9h4Qlk3
-	 8LgLBaVzRDUMCDs7vgghMb7YQMEJ7UuKMkjBtn7P6m5QHu9x3zD2QILm3/Xsyv7+Z9ee2
-	 9VuMl1fBnJLAC9QsDpHclsY7GaepqZgC90B4pQY0hSe6YZfMqf/5UExWJj1IonPFonK24
-	 f6Wf5MveDlqDWoRFenuOKFZsWgMta14/gXeFyf6BnuRnxpg4tEXXfbOlO27y2E7ruTdhE
-	 yvgkWeSW/7UGaG4DkzYqL4m1fF5e3FOL0NlOGzMYFfAcNEqmsRMGFepz54MYSGvdlSw==
+	bh=wDknHO5ovNpjyP/yYQF6ROBKK5Jyk6mdPOysQiQDBh4=;
+	b=FkGOkjmG+dXnkbhL7gXDmrnUJeQWOU43ED5I/C26QTB5NdTnZltCosoNaIJ2JUfFYgHr
+	 yBKAcBVKumhb2cWJ3n/9afIbq87MQRN6mJBIWdW3JPc36TMEvSQdnjduoE9/gaookT1aU
+	 C/fUcA8N9q0e18RXt+NYS7xhbpOllgTbMaw3kCd8LlQNd5N7lfKh9bXeTNwBZwqatgHZL
+	 /pwt+zq3lMkkR5MdGSMUsyCh5fNOMfhpENqOU9WnmbZPXuy33aI6XiiWXw6xdejwddb/g
+	 yuEHieFJWdy3fGRYXp25aUUX7CNxihcbETSaFgfMaMDOL/XuT34InMZKL04Ecn4DzHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EcsxvQKv;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF3F606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 03:45:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF3F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="g/IO1J/J";
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 347D4606A31D;
+	Wed, 16 Dec 2026 03:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EcsxvQKv
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923d5f78210so30040566d6.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:45:27 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=g/IO1J/J
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797392726; x=1797997526; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RhgAHvCMvLK3ekWZyuBwIJYnmuSY6Nwbqy2+/6wHCoU=;
-        b=EcsxvQKveecg93NLHqIvm64wvSdQPNjByFUA/Y2npagJAobVmijjVdaXYwStFZXQT1
-         aaDGda1m9PhcRieA+c8sGU0CVXA7lmPSEl7c8cO87VoEjpzWzJ5CDiOLbTU5Sils5+Ql
-         qLsojJjaMsiQEb6Un+HhyJFZknDS6n7i1vz8jy3u2dnTXuTY2U45qOnqBybXw1sP0cqx
-         r6GMOUznThhqSoEkVcTN3/upJTqqrn4PlYPHjDRIsyXFS9Z1kDzKULDnX5XuvaXbSep0
-         CJw4GuFLIcPo3D0bNITgEDHVHj8E4zS9zpnzSQh2BlhVrXe1tqwEXGF2ZuMtx8Tn57bK
-         N8ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392726; x=1797997526;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RhgAHvCMvLK3ekWZyuBwIJYnmuSY6Nwbqy2+/6wHCoU=;
-        b=UWxUhspuFfbH7jUbE7eBdl2LF0qhVkO1u/nA3zASquv0DA7Ax16aYDWbYTV1NxVjjn
-         gIz7Wn3L9UkupvslYY0E06HYSGCm56LoDjjvSOBeW0NN6tk+/Yf/LHNn1wYOopFLpJ9E
-         tPUXT7imkl/ZK7NfPA8ntPzAL8hk1wqfXvrBDd2y8keTcy1D1Pw0goJ+1i2Sm+Yex3pS
-         37kIn7ftoPcpMlzWFNUc4ONTfE7NKB43ZI/Oni5HG3tEfDh6mQfcAPw1NajYDY3Z8ido
-         BGaHWlXmoLvY4guTa6KJO/7+4vhIIMclED4WJwHkzEWuiwr6gAAMdu3Topy2LQf50cXn
-         qb0w==
-X-Forwarded-Encrypted: i=1; AL+hErETDzEShvOwYJ8uunt1BCRhHQqiN6xNodHlLFa6O3pQjACcRd/qqSGAYw9l3XIGUnPMzzl+lyk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOxebH9kkS+/sGia548BeH5aduYgbpYR1Sea4gzhz/lG0hkVNB
-	AsOkX932ba2/jMi9+v37JytfCfJXtUMtpwnxo/AQE4h6qwUkNCJvcqEa3ip6TLrvNo4XFXTL+I6
-	Jj3DifJghoQ==
-X-Received: from qkvv12.prod.google.com ([2002:a05:620a:90c:b0:94c:9372:2a6])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2688:b0:93f:2aa8:c550
- with SMTP id af79cd13be357-94d7fe4f1f9mr146515685a.26.1797392725806; Tue, 15
- Dec 2026 19:45:25 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:45:25 -0500
-In-Reply-To: <20261203-hsr_ptp-v14-0-1511ffd4c362@linutronix.de>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=g/IO1J/JkGRQsVtQuULHoDazpjFwjRRetSbcmi7azVcRtanSoiEWTXRn01gaaoP7qOsYdhwyByT2r
+	 /+yDgfpI1Dhec05z8+8MiQJG2Vt9Wvn2a9XXSX//P9DZ/304RqQZFJVUkYY2vAYvJKmyD0lFMpBaNw
+	 nmAuNZWVs0zyhPdE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b220a8a8ed-adf5b;
+	Wed, 16 Dec 2026 11:50:36 +0800 (CST)
+X-RM-TRANSID:2ee46b220a8a8ed-adf5b
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b220a88e7d-7394e;
+	Wed, 16 Dec 2026 11:50:36 +0800 (CST)
+X-RM-TRANSID:2eea6b220a88e7d-7394e
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Cc: Allison Henderson <achender@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v10] net/rds: check the loopback address directly
+Date: Wed, 16 Dec 2026 11:50:31 +0800
+Message-ID: <20261216035032.1403-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,259 +67,130 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261203-hsr_ptp-v14-0-1511ffd4c362@linutronix.de>
-Message-ID: <willemb.10c33df09847@google.com>
-Subject: Re: [PATCH net-next v14 0/8] hsr: Allow to send packets on specific
- port and pass the timestamp
-From: Willem de Bruijn <willemb@google.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, netdev@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, "(JC), Jayachandran" <j-rameshbabu@ti.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Danish Anwar <danishanwar@ti.com>, Daolin Qiu <d-qiu@ti.com>, 
-	"David S. Miller" <davem@davemloft.net>, Felix Maurer <fmaurer@redhat.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Neelima Muralidharan <neelima@ti.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Praneeth Bajjuri <praneeth@ti.com>, Pratheesh Gangadhar TK <pratheesh@ti.com>, 
-	Richard Cochran <richardcochran@gmail.com>, Simon Horman <horms@kernel.org>, 
-	Vignesh Raghavendra <vigneshr@ti.com>, Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
-	Daniel Machon <daniel.machon@microchip.com>, Eric Dumazet <edumazet@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Sebastian Andrzej Siewior wrote:
-> I am trying to extend linuxptp to support PTP over a HSR network.
->=20
-> This is the kernel side of the changes. In short PTP over HSR sends its
-> packets to a multicast address and every node needs to forward the PTP
-> packet (SYNC and FOLLOW-UP for instance) within the HSR ring.
-> In order to achieve this, the HSR stack must not duplicate and forward
-> the PTP packets as it would do with other packets. The delay caused by
-> the duplication and forwarding adds overhead which in turn makes the
-> timing information within the PTP packet inaccurate.
-> The PTP stack needs to forward the packets so it is aware of the delay
-> and can update the PTP packet (the FOLLOW-UP) accordingly to the delay.
->=20
-> My current approach is to open the slave devices (eth0/ eth1) from
-> userland in order to receive the PTP packets. Sending happens from the
-> hsr0 device. The actual packet has an inline header prepended of type
-> struct hsr_inline_header. The size of the header is equivalent to
-> ethhdr. The header has a type (h_proto) at the same position as ethhdr
-> and expects it to be ETH_P_1588 as this extra meta information is only
-> relevant for PTP packets. It makes no sense to send PTP packets via the
-> HSR interface because it gets duplicated and the timestamp information
-> is lost so this should not break anything. As an additional safe guard
-> there is a magic value at h_source position. The value has '0xaf' at the
-> most significant byte which makes the address a locally administered
-> multicast address.
->=20
-> The header passes two information from userland: On which slave port
-> the packet has to be sent and does the HSR stack need to prepend a
-> header or not.
-> hsr_inline_header::{has_hsr_header =3D 1, req_tx_port =3D HSR_INLINE_HDR_=
-PORT_A]=20
-> will send the packet on port PORT_A and it carries already a HSR tag.
-> hsr_inline_header::{has_hsr_header =3D 0, req_tx_port =3D HSR_INLINE_HDR_=
-PORT_B]=20
-> will send the packet on port PORT_B and add system's HSR tag.
-> The header is skipped so that the remaining stack sees the actual data
-> and can send it as requested.
->=20
-> The PRP packets are sent directly via the SLAVE interface. The standard
-> mandates not add a PRP trailer (PRP, redundancy control trailer) to PTP
-> packets. There is not really a reason to use hsr interface.
->=20
-> HSR hardware offloading is optional. The driver needs to know if the
-> operating mode is HSR or PRP. In PRP mode it needs to check the ether
-> type and for ETH_P_1588 it must not perform any offloading.
-> In HSR mode, for ether-type ETH_P_1588 there must be no offloading. If
-> the ether-type is ETH_P_HSR there must be no offloading if the
-> encapsulated protocol is ETH_P_1588.
-> Driver with offloading support enabled need to be updated to handle
-> these cases correctly. Also their firmware may need to be updated if
-> cut-through forwarding is supported. This is not part of the series.
->=20
-> This has been tested in a pure software environment and in an HW-assisted
-> environment where the HW is able to duplicate and deduplicate packets
-> but does not do it for PTP packets.
-> It has not been tested within an environment where the HW is able to
-> forward the PTP packet and correctly update the timing information.
->=20
-> ---
-> v13=E2=80=A6v14: https://patch.msgid.link/20261130-hsr_ptp-v13-0-59832620=
-8fc5@linutronix.de
-> - Add a delay in hsr_ptp.sh after link set up, so that the asynchronous
->   linkwatch work comes through (sashiko).
-> - Add BUILD_BUG_ON(HSR_PT_SLAVE_x !=3D HSR_INLINE_HDR_PORT_x) as safety
->   guard that none re-orders the enum (sashiko).
-> - Include linux/hsr_ptp.h instead uapi/ (sashiko).
->=20
-> v12=E2=80=A6v13: https://patch.msgid.link/20261125-hsr_ptp-v12-0-9ddd2a73=
-cb90@linutronix.de
-> - In hsr_ptp.sh, the explicit init of ns1-3 (in order to silence SC2154)
->   led to not creating random namespaces at all. This is now reverted and
->   shellcheck is told to ignore SC2154 instead.
->=20
-> v11=E2=80=A6v12: https://patch.msgid.link/20261120-hsr_ptp-v11-0-264c88f4=
-f1d0@linutronix.de
-> - Added tools/include/uapi/linux/hsr_ptp.h to HSR entry in MAINTAINERS
-> - Initialized the ns1-3 variables in hsr_ptp.sh to avoid triggering
->   SC2154. While at it, also dropped `ipv6' which is not used.
-> - Sashiko pointed out that hsr_ptp_parse_header() could accept frames
->   from remote hosts "OVS or nft fwd/dup" forwards this untrusted
->   traffic and it matches the custom header. While I still don't think it
->   is a sane setup, checking for skb->sk does not cost much.
->=20
-> v10=E2=80=A6v11: https://patch.msgid.link/20261104-hsr_ptp-v10-8-2c4a38ad=
-973c@linutronix.de
-> - Moved uapi/linux/hsr_ptp.h to hsr_device where it is used.
-> - Moved inlines header parsing into its own function
->   (hsr_ptp_parse_header())
-> - hsr_ptp_parse_header() now unconditionally does
->   skb_reset_mac_header(). sahshiko keeps complaining about the
->   conditional reset.
->=20
-> v9=E2=80=A6v10: https://patch.msgid.link/20261014-hsr_ptp-v9-0-2d20a2a0f8=
-16@linutronix.de
-> - A few patches got their commit description updated/ corrected as
->   suggested by Daniel Machon.
-> - A few variables (local and uAPI) have been renamed to get alligned:
->   - tx_port -> req_tx_port
->   - hsr_hdr has_header has_foreign_header -> has_hsr_header
->   Suggested by Daniel Machon.
-> - hsr_forward_do() got two comments updated to be more clear what it
->   does. Suggested by Daniel Machon.
-> - sashiko
->   - noticed that skb_cow_head() needs also be adjusted by the size of
->     skb_metadata_len()
->   - hsr_dev_xmit() verifies that __pad0 and __pad1 of the supplied
->     hsr_inline_header is 0.
->   - hsr_dev_xmit() does skb_reset_mac_header() if the MAC header was not
->     yet set.
->   - Earlier sashiko pointed out that #4 does not consider VLAN headers
->     in hsr_handle_frame() while checking for PTP packets. I updated the
->     commit message saying that I don't check/ ignore VLAN because I have
->     no working setup and can't validate that the whole chain is working.
->     Now sashiko pointed out that this is not true (not checking VLAN)
->     because __netif_receive_skb_core() "unpacks" the VLAN header via
->     skb_vlan_untag(). This looks correct so I removed that part from the
->     commit message since it should the right thing here. However it is
->     still not verified.
->   - The selftest has been updated to verify that SRC-MAC and the HSR
->     sequence number is the supplied one if the HSR header was supplied.
->=20
-> v8=E2=80=A6v9: https://patch.msgid.link/20261002-hsr_ptp-v8-0-60dabc07e55=
-4@linutronix.de
-> - Use skb_postpush_data_move() for the data move
-> - A few patches got their description updated so that the bot does
->   hopefully not complain about a few things that are meant to be (such
->   as skipping PRP).
->=20
-> v7=E2=80=A6v8: https://patch.msgid.link/20260928-hsr_ptp-v7-0-d55d304d9a7=
-e@linutronix.de
-> - Use __u8 instead of uint8_t, add header file for in hsr_ptp.h
-> - Add header file to if_hsr.h for struct ethhdr
-> - Remove the inline keyword from hsr_ptp_test.c=20
->=20
-> v6=E2=80=A6v7: https://patch.msgid.link/20260923-hsr_ptp-v6-0-6ea07b3fb8a=
-8@linutronix.de
-> - Change the logic in hsr_create_tagged_frame():
->   - Don't update ->csum_start (the cloning takes care of this)
->   - pskb_may_pull() does not need to include HSR_HLEN (it only copies
->     'movelen')
->   - Set network header to 'movelen' which takes VLAN into account
-> - Drop also PTP packets which were received on HSR_PT_INTERLINK (not
->   just HSR A/B).
-> - Move include HSR header to include/uapi/linux/hsr_ptp.h, so it is also
->   available in userland.
-> - selftests:
->   - Add hsr_ptp.sh alphabetically ordered to the Makefile
->   - Use "$0" in hsr_ptp.sh
->   - Drop unnused arguments in open_socket()
->=20
-> v5=E2=80=A6v6: https://lore.kernel.org/r/20260527-hsr_ptp-v5-0-158a7633ea=
-c0@linutronix.de
-> - hsr_ptp_test: Let it wait up to 100ms for a packet. Otherwise it will
->   complain if the recevied packet is not already in socket.
-> - Use TEST_GEN_PROGS instead TEST_GEN_FILES, the test can not run
->   without additional arguments.
-> - Make the inline header mandatory for sending ETH_P_1588 packets via
->   the HSR device.
-> - Use kfree_skb() instead kfree() for the skb.
-> - Rephrase the commit message saying that skb_clone() shares
->   skb_shared_info and does not copy it.
->=20
-> v4=E2=80=A6v5: https://lore.kernel.org/r/20260508-hsr_ptp-v4-1-aa19aa7c6a=
-71@linutronix.de
-> - Split the patch into smaller pieces
-> - Added a test for the added inline header (which signals the port while
->   sending packets).
-> - Replaced __pskb_copy() with skb_clone() + skb_cow_head() in
->   hsr_create_tagged_frame() to preserve timestamp request.
->=20
-> v3=E2=80=A6v4: https://lore.kernel.org/r/20260429-hsr_ptp-v3-1-afbf8f200f=
-48@linutronix.de
-> - Removed skb extention. The information within HSR is passed via
->   struct hsr_frame_info. Driver with HSR-offloading capabilities need to
->   know the HSR mode (HSR or PRP) and parse the skb to decide what needs
->   to be done (whether to send on both ports and if adding a header is
->   needed).
->=20
-> v2=E2=80=A6v3: https://patch.msgid.link/20260309-hsr_ptp-v2-0-798262aad3a=
-4@linutronix.de
-> - Remove af_packet changes entirely.
-> - Add an internal header to pass additional information for HSR-PTP
->   packets.
-> - Remove PRP, userland will use slave devices directly.
-> - Drop all received PTP packets. Userland needs to use the slave device
->   for RX.
->=20
-> v1=E2=80=A6v2: https://patch.msgid.link/20260204-hsr_ptp-v1-0-b421c69a77d=
-a@linutronix.de
-> - Added PRP support
-> - skb extention is used instead of extending struct skb_shared_info
-> - in af_packet
->   - packet_sendmsg_spkt() is no longer extended
->   - jump labels are used to avoid the overhead if there no socket that
->     is using this HSR extension.
->=20
-> ---
-> Sebastian Andrzej Siewior (8):
->       hsr: Add header_ops::parse_protocol
->       hsr: Use skb_clone() while adding the HSR header
->       hsr: Add a magic header for sending PTP packets
->       hsr: Drop received PTP packets
->       hsr: Use the port and header information in hsr_forward_skb()
->       hsr: Assign a socket for cloned skbs
->       hsr: Move struct hsr_ethhdr to a global header
->       selftests: hsr: Add test for the inline PTP header on HSR
->=20
->  MAINTAINERS                                    |   2 +
->  include/linux/if_hsr.h                         |   6 +
->  include/uapi/linux/hsr_ptp.h                   |  20 +
->  net/hsr/hsr_device.c                           |  86 ++++-
->  net/hsr/hsr_forward.c                          |  86 +++--
->  net/hsr/hsr_forward.h                          |   3 +-
->  net/hsr/hsr_framereg.h                         |   2 +
->  net/hsr/hsr_main.h                             |   5 -
->  net/hsr/hsr_slave.c                            |  34 +-
->  tools/include/uapi/linux/hsr_ptp.h             |  20 +
->  tools/testing/selftests/net/hsr/.gitignore     |   1 +
->  tools/testing/selftests/net/hsr/Makefile       |   5 +
->  tools/testing/selftests/net/hsr/hsr_ptp.sh     | 113 ++++++
->  tools/testing/selftests/net/hsr/hsr_ptp_test.c | 496 +++++++++++++++++++=
-++++++
->  14 files changed, 830 insertions(+), 49 deletions(-)
-> ---
-> base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
-> change-id: 20260204-hsr_ptp-1f6380f1d35f
->=20
-> Best regards,
-> -- =20
-> Sebastian Andrzej Siewior <bigeasy@linutronix.de>
->=20
+__rds_conn_create() decides whether a connection is loopback by calling
+rds_trans_get_preferred() with the destination address.  That runs from
+the rdma_cm handler path, where cma_ib_req_handler() already holds
+handler_mutex, so the check ends up locking the probe id's own
+handler_mutex, a different instance of the lock class that is already
+held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
+as recursive and circular locking, but neither is a real deadlock since
+the probe id is private.
 
-Patch 3/8 introduces 4 new kernel-doc warnings in
-include/uapi/linux/hsr_ptp.h (struct members req_tx_port and
-has_hsr_header are not described in hsr_inline_header), which also blocks
-contest. Please document those fields and repost v16.
+All the decision needs is whether the destination is a local address, so
+check that directly instead of probing every transport: compare against
+the loopback network for IPv4-mapped addresses, inet_addr_type() for
+IPv4 and ipv6_chk_addr() for IPv6.
 
-pw-bot: cr
+This is the same answer rds_tcp_laddr_check() gives, without taking any
+transport lock in the rdma_cm handler context.
+
+Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+Suggested-by: Allison Henderson <achender@kernel.org>
+Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Reviewed-by: Allison Henderson <achender@kernel.org>
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+v10:
+- retarget to net-next as asked: this only silences a false positive
+  lockdep report, so it is not a stable candidate.  Drop Cc: stable and
+  the stable note.
+
+v9:
+- describe the handler mutex accurately (the probe id has its own
+  instance of the same lock class; neither report is a real deadlock).
+- update the helper comment and the loopback check comment.
+- move the helper above the comment that documents __rds_conn_create().
+- use ipv4_is_loopback() instead of casting the address.
+---
+ net/rds/connection.c | 49 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 7 deletions(-)
+
+diff --git a/net/rds/connection.c b/net/rds/connection.c
+index c752a8623..8ecd22cb7 100644
+--- a/net/rds/connection.c
++++ b/net/rds/connection.c
+@@ -35,6 +35,7 @@
+ #include <linux/slab.h>
+ #include <linux/export.h>
+ #include <net/ipv6.h>
++#include <net/route.h>
+ #include <net/inet6_hashtables.h>
+ #include <net/addrconf.h>
+ 
+@@ -161,6 +162,43 @@ static void __rds_conn_path_init(struct rds_connection *conn,
+ 	cp->cp_flags = 0;
+ }
+ 
++/*
++ * Check whether addr is a local address without going through the
++ * transports: this runs from the rdma_cm handler path, where asking a
++ * transport's ->laddr_check() would take the probe id's own
++ * handler_mutex, a different instance of the lock class that is
++ * already held, or take rds_trans_sem under it.
++ */
++static bool rds_conn_addr_is_local(struct net *net,
++				   const struct in6_addr *addr, int dev_if)
++{
++	bool ret = false;
++
++	if (ipv6_addr_v4mapped(addr)) {
++		if (ipv4_is_loopback(addr->s6_addr32[3]))
++			return true;
++		return inet_addr_type(net, addr->s6_addr32[3]) == RTN_LOCAL;
++	}
++
++	if (ipv6_addr_loopback(addr))
++		return true;
++
++#if IS_ENABLED(CONFIG_IPV6)
++	if (ipv6_mod_enabled()) {
++		struct net_device *dev = NULL;
++
++		rcu_read_lock();
++		if (dev_if)
++			dev = dev_get_by_index_rcu(net, dev_if);
++		if (!dev_if || dev)
++			ret = ipv6_chk_addr(net, addr, dev, 0);
++		rcu_read_unlock();
++	}
++#endif
++
++	return ret;
++}
++
+ /*
+  * There is only every one 'conn' for a given pair of addresses in the
+  * system at a time.  They contain messages to be retransmitted and so
+@@ -179,7 +217,6 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ {
+ 	struct rds_connection *conn, *parent = NULL;
+ 	struct hlist_head *head = rds_conn_bucket(laddr, faddr);
+-	struct rds_transport *loop_trans;
+ 	struct rds_conn_path *free_cp = NULL;
+ 	unsigned long flags;
+ 	int ret, i;
+@@ -245,13 +282,11 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ 	}
+ 
+ 	/*
+-	 * This is where a connection becomes loopback.  If *any* RDS sockets
+-	 * can bind to the destination address then we'd rather the messages
+-	 * flow through loopback rather than either transport.
++	 * This is where a connection becomes loopback.  If the destination
++	 * address is local then we'd rather the messages flow through
++	 * loopback rather than either transport.
+ 	 */
+-	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
+-	if (loop_trans) {
+-		rds_trans_put(loop_trans);
++	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
+ 		conn->c_loopback = 1;
+ 		if (trans->t_prefer_loopback) {
+ 			if (likely(is_outgoing)) {
+
+
