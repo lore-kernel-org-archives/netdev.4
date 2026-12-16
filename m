@@ -1,107 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458748;
-	b=IOtt5QKxH0k+Adwq5xUa5WSI6zWfBOXm0jWaQGgR3KMpAZ37lzGKSg9k6Aefdo7zrmFA
-	 1D5OI98PxwNpvxWPC6M53uCvlDRGY+ZIibBHUNzgg/fZ4dEz4bimxzbm9M53XoLFgJh43
-	 KWwYoLdkQJ6wQMJeYI8FJkreFcpQjCDZeqcldVCu3uig2GqTv+fk7QlaN/7O6C5Gnwlq1
-	 Z8FXfYOqr7Zbl90woh0Phdc89dWX0BqQVDXfXhriiHgaXlD8GCUCgfJoRQXBhnfqLTuf5
-	 zxXprfV5xtQI33pcuMWL1LH6OT5NeqnSn02/iAU47SAJTZUuuBqIrZ0AMEcYuLK5+XA==
+	t=1797458809;
+	b=SozoYtx8O77sdimIzMN+1C5UIvMCzyDhf+7S6IJMfpdx4C6PvD6Okg3DwIgeQebRCD5a
+	 MxC/D4AMgcriBCteyM2U+8Y/AFbGUW7UYmuEkvc77o+pllI9WkGa3l/g8d/3ZhNyuiV22
+	 KyoF82LigeexeNJ51d5IEQl9eclI7YbXInz6DuqIImin0GETDmX6W4d4NFxNIyvo7otoE
+	 Avs4hz8+vc7OX+Qv5dJ12Et0KfScFf3Rr2n+bnhBEAh6jEsB9lVkkP21pMFmgWNInT/HT
+	 1U7/glMY64dRpzmuQBV6hT8z1eaPtbRj2zypRoZmFiWN21dc23LdbkFu3U7pqEh0f6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458748;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=75SU3F76+8bq+iSmhr8gBaIvrWdb8he2M2B7kYsla/Q=;
-	b=iLWTOofi8HR83Nq7QeoJaF64uqEFKbV75XjwyH13jB9SumXQ6iZ+tpcxcOxSb9Q8Df2K
-	 yYnqfW8YZIdc7TD43DzceckhEHHAcD67LrlDRb/85uOPV5ZLgSC2Hbamt1TY4lRL1/5xS
-	 XhHAh0pTbhZ8hM5S9hSklbPVkTEvspFBMIZkG8jHfkDFURzKo0xoXKhQnvUo/ojAdYMSW
-	 ZyKEToETmYQI1VtRYTlc6BJ/7R/qOqEBrUFBMIa3cetH3OGl+Rn5OMop0Xuyf1BRAVlBI
-	 Oqyjwk+vm76h3b862LTfTIrdnmE3V7ZbvLK/BgaRad5lbVyPxs5nF7ulkky9Iu9xDQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458809;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=0E//p7gRkV76q7VU2IYf8+Ot5yob4Xm9f+QNIjyisrU=;
+	b=EvCWEkrMf76WiM1KQ4Ca60chzGXvnRJnKPhLDJjH/yShKezu6TFAdIU4Uo9SOZhPpjih
+	 T4pziIQLhEHT+LkzJxfzU01ViK4aiXz4wzP145UjQ0bhOv6ak3Q7k0gvU8v7B1GSBc+C7
+	 MUIFXuX2Fhc5ewwgAI+yM4PgY5N0ku9Zs93NwAjl0amoZQvsy5UGym2HJsE9ACE7e6XPl
+	 15tuwuKwMF4p7q/EQnJ0yCgb1pMo2pQXHnIADOWJqgMSf3uUebbsKrAp0Sf0OdnDObkv8
+	 nYjPXhKS6B/KASyu2OVp/ALl7McpQVXO/+vARQiG1GUR5/1guAwnL2N3z5L3DAAs22A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alDbx1Tn;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HDk9Gw1t;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC93F606A338
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:05:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC93F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F7260A263C;
+	Wed, 16 Dec 2026 22:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F7260A263C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alDbx1Tn
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5578d07096so88474866b.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:05:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797458746; x=1798063546; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=75SU3F76+8bq+iSmhr8gBaIvrWdb8he2M2B7kYsla/Q=;
-        b=alDbx1TnVnCjfAr+3ASNGhX7N1zj/gXukVz6FN8Lbjlpc3r7bmhoOfq6ynbaW7eQ84
-         nDFOASuIyKROcfS8qctZXJNUW/2WuVa2wCKSi+XBeF1E9/dsa9ht501kzV5Cw6IbvS8g
-         0FLu2jHf1P0I9UtaOZkS/M2MMaVATaoepuYbAV14zXMGtHBYbOsn8V988ONYxI0zmEOX
-         unwNRalE566OMGmcGOkffvjNO095WTm9eDW2uew2HEoJ09YAIM0LhqlQSdOQOhmu3huo
-         r/LZEmRXZ00ESSySTEi7ObZHaMDNg2B0urzPJr7l8zTTi09AVgd1YWB5Q6KcI0Wbvspl
-         GI2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797458746; x=1798063546;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=75SU3F76+8bq+iSmhr8gBaIvrWdb8he2M2B7kYsla/Q=;
-        b=24NoC7Nj/W0CvuX2VB5X2wmOe5+voQYcyuvWW8YNoGYKUBkFEtSNWqrCBwGJH4goD4
-         aPW3SYEZwIegjDebmI7G7zTlj03DSXyHO3x4hmpuIk1w4rCZ2k1Axo1m8nGoeYSrg90G
-         Rit1SZ+1EeaoH2ziExcNeMS/HclyZyaIP1WnUkB5QaWV+hB2qeeDR/rdyB6HyVtXSEZj
-         Gm5diLvKx1XRAbrcBoxXKaLpDjZIATO9hgzCmTe94YI+EO7cPhO748YSNfqy5HKfsIBO
-         29fqeR9e8wUpdFWXTktpXZiW2nIjtSNEw5n2cECwjRYYjHK8UT8483uBnQVtPfDUxpo3
-         WaOw==
-X-Gm-Message-State: AB4q+uHpwqvo3x8B0sg2RjD1MkA2dPdpyy+NI06hvEweffR42Ivx+c9y
-	cg0APC07sq+d9BhbKATcyi2yTwzRzLNQWbNh1oAW50twbgkjR1UCAOaP5yndOWHM
-X-Gm-Gg: AZFdTZeOOvqNg345B+uEMWYfqy7Eu5O/K5KcGnOJRwqj8T35Byy1z2FWtQbpBOSesdm
-	dAR7/wsP7VTCGcGk7fFFtXzJbSkkQdDvVN2gJXS1P7Y2vmDyxxj0yIMfBw37h6u/5PKyMu9++86
-	eQ0FLfAVEVmGBHLVCYn7VY/kWX6mgXAaZShNBREJAfOqlgXCrENgHbRLpBMpUVSWxasyWcwlWww
-	0KxPUnnbbYNXpMtay4dZkO8s3c40dMHPpMckGionWOs53U9c2w3NnPjbZugWDL1AiGuum1D6i/y
-	2v89RIUBRZXPmDlLTm/KeySy3Y1eQaooifUQmRTiHZnU3D/varclzTQLKMo8biACX99q+q1LcBq
-	XXq8NmYkmg21L2yjKDe1e6y/k/Z2pFm1Bw1x8qaMFeLryAIxdyzStRMkrsjE0IXqCNtEvk8cD6Z
-	C0K8G+1ido+zV20t/H2M/9q0n9QXkMXDKtA7cgW0ZSLt35BrHUNUYKE5J+Aip/eGCe/AJJwV78Q
-	/KGAD5wKXEqJAKxynNhFaBctDv6XPcWgp6TuH/w2QEYGUWaM4zRff+Rzmtw378h1w1tYVho/02r
-	cXI6hrRFWosdPCP3bQCxdaSB6VBCj64MiZhs2BLorSqK4KSL
-X-Received: by 2002:a17:906:31c1:b0:c56:7f75:dd5d with SMTP id a640c23a62f3a-c56915cdcfamr83622166b.6.1797458745825;
-        Wed, 16 Dec 2026 14:05:45 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c90202cf7bsm1520017a12.10.2026.12.16.14.05.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 14:05:45 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: netdev@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next v3 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-Date: Wed, 16 Dec 2026 23:05:36 +0100
-Message-ID: <20261216220536.320251-5-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216220536.320251-1-wafgo01@gmail.com>
-References: <20261216220536.320251-1-wafgo01@gmail.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HDk9Gw1t
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7Ovo2774666;
+	Wed, 16 Dec 2026 14:06:32 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=0E//p7gRkV76q7VU2IYf8+Ot5yob4Xm9f+QNI
+	jyisrU=; b=HDk9Gw1t3/0eVcdGGe/MAq+AtMIu+LH9kqquqfFSwd0LI89qciYPP
+	74qAvFX7tYSJWzYSfybNykeUk8rpjeetKdDoPjS7UwnB9sQjvIbOIpkuiMhMcbJ0
+	Ha9c7WwzB7FfNcj8obZqK98LwtEMSon1pZSm1K2eTlO1QQHGoVkQ12W+NVQW1ynS
+	niO97Y6oWvY4c7GKbxlbqWb33WmaO+lJaxi4vUW/e7WP7KrHl0WuUrjc6NuCseDH
+	U2PfIAYYWJaYGz65wPQrmgBwdooo8xeW2xXfG1EuQdpjR1JYHQFcQz4uNL2dowLO
+	J5il2zIIxDlBWmYop7le3P4I5nG5EkpFA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkyaut1yy-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 16 Dec 2026 14:06:31 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::2ddd) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
+ 2026 22:06:30 +0000
+Date: Wed, 16 Dec 2026 14:06:30 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
+        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
+        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
+        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
+        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
+        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
+        <willemb@google.com>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
+        <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
+ network namespace
+Message-ID: <ayMLZp06roPqcuc/@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
+ <179745620512.3136.4399623573633333377@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,374 +86,233 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179745620512.3136.4399623573633333377@kernel.org>
+X-Proofpoint-ORIG-GUID: Lw6wH-GMLlctW9OmDtoFUEELyJLqyjGG
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfXze8PQu7k8Ndn
+ AYGvuF1VqGH+4lY8AZKEPk/zRnxyYMmlqqqOFdx1chSUPD6SXd7cauq0rkt6VtXES7nkhANCk7X
+ /5CbDGzmWFL462dBiGOHA2ED4tJezucRDInZscL6GOeF80Kqp4aBteCBit6ulbt7C3+DbCZLSPJ
+ ZDs0QjZiQ3PCqmHVn4H8lVDr/I6ROmL3tqh8nAaIN7Q7j4wOt7GD5UedGIKv1LRwFIbiuzkAz3e
+ 1CR5uDpgSFgP++mgphSGWDa4/hO7Rov+XFnxyDQ2OFzzpETPEtgQbaKJxhbKp5O9+bll/6vBPVY
+ 4wl03dMgLdOov1Bq1IL93Ybhq4qRXxXFQoSLakrx4B5KmSn4YBAWgMyoFg5nnGd5HMETl3/7o/H
+ NGi1VYXZ21ejh8Ox1nnJnjEhETIQjmL/Fyx9YM6IoEj0XO/aro/5ASDkO6xREL4XcsbSDVg694B
+ Ig6JZDJ9o6qfOzxwm4w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX+jZMCWsEPEA3
+ ax1nyIanJPbqGK57X3rSqhwxVEqvdhwy8E3nzqSqkGmGmHzNjuMoArxVNLXdLsZFA5cnXaxsXbs
+ dxOOjJ4Xd8A060Syh4OeA8hPDNT/bvY=
+X-Proofpoint-GUID: Lw6wH-GMLlctW9OmDtoFUEELyJLqyjGG
+X-Authority-Analysis: v=2.4 cv=APblVvzv c=1 sm=1 tr=0 ts=6b230b67 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
+ a=kvHJT23rO91X4ZnSK0kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 
-The IMP port of BCM53134 is a SerDes. Until now it worked only
-because CFE did set it up. After a switch reset it is in default
-mode and no traffic passes.
+On Wed, Dec 16, 2026 at 09:23:25PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 3 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] After this patch, VSOCK_CMD_DEV_NETNS_SET can move the virtio-
+>   vsock device into a local-mode netns.
+> - [Medium] The commit message says sockets cut off by an assign are
+>   stopped from sending because virtio_transport_send_pkt_info() returns…
+> - [Medium] virtio_transport_send_skb()
+>   (net/vmw_vsock/virtio_transport.c:153-155) now picks the vsockmon tap…
+> 
+> --
+> 
+> vsock/virtio: support guest device network namespace
+> 
+> This makes the virtio-vsock device assignable to a network namespace by
+> setting .netns_assign_allow, and lets stream and seqpacket sockets from
+> any netns that can reach the device use it. The rx path re-reads the
+> assigned netns per packet, and the handshake paths now go through
+> vsock_maybe_set_connected(). virtio_transport_send_pkt_info() refuses to
+> send from a netns that can no longer reach the device.
+> 
+> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > index 1ddb6839a8fbe..ba90815362120 100644
+> > --- a/net/vmw_vsock/virtio_transport.c
+> > +++ b/net/vmw_vsock/virtio_transport.c
+> > @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+> >  	if (ret < 0)
+> >  		return ret;
+> >  
+> > -	virtio_transport_deliver_tap_pkt(skb, NULL);
+> > +	rcu_read_lock();
+> > +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
+> > +	rcu_read_unlock();
+> >  	return 0;
+> >  }
+> 
+> [Severity: Medium]
+> 
+> This takes the tap netns for a TX packet from the netns the device is
+> assigned to when the skb is added to the vq. It does not use the netns
+> that produced the skb. Can this deliver one namespace's packets to
+> another namespace's vsockmon taps?
+> 
+> virtio_transport_send_pkt() ignores its net argument and may defer the
+> skb to vsock->send_pkt_queue. Suppose a socket in netns A queues skbs
+> there, for example because the TX vq is full or tx_lock is contended.
+> VSOCK_CMD_DEV_NETNS_SET then moves the device to local-mode netns B, and
+> vsock_g2h_net_assign() does not purge the queue. Later:
+> 
+> virtio_transport_send_pkt_work()
+>   virtio_transport_send_skb()
+>     virtio_transport_deliver_tap_pkt(skb, B)
+>       __vsock_deliver_tap()
+>         if (!vsock_net_check_mode(dev_net(tmp->dev), net))
+>             continue;
+> 
+> B is in local mode, so this matches only B's own vsockmon devices. B's
+> taps then get clones of A's packets, payload included. Before this
+> patch the TX tap call passed NULL, so a local-mode netns never saw this
+> traffic.
+> 
+> Anyone with CAP_NET_ADMIN over B, such as container root in its own user
+> ns, could create a vsockmon device in B ahead of time.
+> 
+> Could the tap netns come from sock_net(skb->sk) when skb->sk is set? Or
+> could the in-flight packets of the reset sockets be purged or filtered
+> on assign?
 
-The SerDes is the same block as on Northstar Plus, but it is reached
-through the port 4 MII page and has only one lane. Use the existing
-b53_serdes PCS for it in the MDIO driver and add the 53134 specific
-setup from the vendor driver: set DETECT2P5_CTRL, put the SerDes in
-fiber mode, force 2.5G and restart the PLL sequencer. Check that the
-PLL locks. If the SerDes already runs at 2.5G, do nothing.
+Yes, will do the fallback (mentioned in other thread).
 
-The CPU port needs phy-mode "2500base-x" and a fixed-link, like the
-vendor driver forces the IMP port up. The SerDes is forced, so there
-is no in-band AN. For in-band mode the PCS still reports the link
-from the SGMII status register, polled by phylink because the MDIO
-host has no link interrupt. No serdes_link_set: a powered down
-SerDes would never report link again.
+pw-bot: cr
 
-Warn if the SerDes can not be set up, e.g. when B53_SERDES is not
-enabled.
+> 
+> [ ... ]
+> 
+> > @@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
+> >  		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
+> >  
+> >  		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
+> > +		.netns_assign_allow       = true,
+> 
+> [Severity: Medium]
+> 
+> With this set, VSOCK_CMD_DEV_NETNS_SET can move the device into a
+> local-mode netns. vsock_g2h_net_assign() then sweeps the connected
+> sockets with vsock_g2h_reset_unreachable_sk(). Is the host peer of those
+> connections ever told they were reset?
+> 
+> The sweep changes only local state:
+> 
+> net/vmw_vsock/af_vsock.c:vsock_g2h_reset_unreachable_sk() {
+>     ...
+> 	sk->sk_state = TCP_CLOSE;
+> 	sk->sk_err = ECONNRESET;
+> 	sk_error_report(sk);
+> }
+> 
+> When the guest application later closes the socket,
+> virtio_transport_release()->virtio_transport_close() returns early for
+> TCP_CLOSE:
+> 
+> 	if (!(sk->sk_state == TCP_ESTABLISHED ||
+> 	      sk->sk_state == TCP_CLOSING))
+> 		return true;
+> 
+> So neither a SHUTDOWN nor a RST goes out. The new check in
+> virtio_transport_send_pkt_info() also returns -ENETUNREACH for anything
+> else the socket tries to send, including virtio_transport_reset().
+> 
+> The host side stays ESTABLISHED. It only finds out if it sends on that
+> tuple, because then virtio_transport_reset_no_sock() replies with a RST.
+> A host application that only reads, such as a server blocked in recv()
+> or poll() waiting for the guest's next request, would wait forever and
+> keep the connection open.
+> 
+> The v3 changelog says the sweep RST was dropped on purpose. Still, the
+> device keeps working after the move, unlike a real unplug. This patch
+> also sends a RST to the host when it aborts a handshake in
+> virtio_transport_recv_listen() and virtio_transport_recv_connecting().
+> 
+> Should the sweep also tell the host about the established connections it
+> drops?
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- drivers/net/dsa/b53/Kconfig      |   4 +-
- drivers/net/dsa/b53/b53_mdio.c   |  27 ++++++
- drivers/net/dsa/b53/b53_serdes.c | 141 +++++++++++++++++++++++++++++--
- drivers/net/dsa/b53/b53_serdes.h |  24 ++++++
- 4 files changed, 189 insertions(+), 7 deletions(-)
+No. Discussed ad nauseam in previous versions.
 
-diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 915008e8eff5..2008aeabade0 100644
---- a/drivers/net/dsa/b53/Kconfig
-+++ b/drivers/net/dsa/b53/Kconfig
-@@ -21,6 +21,7 @@ config B53_SPI_DRIVER
- config B53_MDIO_DRIVER
- 	tristate "B53 MDIO connected switch driver"
- 	depends on B53
-+	depends on B53_SERDES || !B53_SERDES
- 	help
- 	  Select to enable support for registering switches configured through MDIO.
- 
-@@ -46,4 +47,5 @@ config B53_SERDES
- 	depends on B53
- 	default ARCH_BCM_NSP
- 	help
--	  Select to enable support for SerDes on e.g: Northstar Plus SoCs.
-+	  Select to enable support for SerDes on e.g: Northstar Plus SoCs
-+	  and the BCM53134 IMP port.
-diff --git a/drivers/net/dsa/b53/b53_mdio.c b/drivers/net/dsa/b53/b53_mdio.c
-index fc1ce57a80a3..f676306756b4 100644
---- a/drivers/net/dsa/b53/b53_mdio.c
-+++ b/drivers/net/dsa/b53/b53_mdio.c
-@@ -26,6 +26,7 @@
- #include <net/dsa.h>
- 
- #include "b53_priv.h"
-+#include "b53_serdes.h"
- 
- /* MII registers */
- #define REG_MII_PAGE    0x10    /* MII Page register */
-@@ -268,6 +269,16 @@ static int b53_mdio_phy_write16(struct b53_device *dev, int addr, int reg,
- 	return mdiobus_write_nested(bus, addr, reg, value);
- }
- 
-+#if IS_ENABLED(CONFIG_B53_SERDES)
-+static u8 b53_mdio_serdes_map_lane(struct b53_device *dev, int port)
-+{
-+	if (dev->chip_id == BCM53134_DEVICE_ID && port == B53_CPU_PORT)
-+		return 0;
-+
-+	return B53_INVALID_LANE;
-+}
-+#endif
-+
- static const struct b53_io_ops b53_mdio_ops = {
- 	.read8 = b53_mdio_read8,
- 	.read16 = b53_mdio_read16,
-@@ -281,6 +292,10 @@ static const struct b53_io_ops b53_mdio_ops = {
- 	.write64 = b53_mdio_write64,
- 	.phy_read16 = b53_mdio_phy_read16,
- 	.phy_write16 = b53_mdio_phy_write16,
-+#if IS_ENABLED(CONFIG_B53_SERDES)
-+	.phylink_mac_select_pcs = b53_serdes_phylink_mac_select_pcs,
-+	.serdes_map_lane = b53_mdio_serdes_map_lane,
-+#endif
- };
- 
- #define B53_BRCM_OUI_1	0x0143bc00
-@@ -342,6 +357,18 @@ static int b53_mdio_probe(struct mdio_device *mdiodev)
- 
- 	dev_set_drvdata(&mdiodev->dev, dev);
- 
-+	/* The SerDes setup needs to know the chip */
-+	if (b53_switch_detect(dev))
-+		return dev_err_probe(&mdiodev->dev, -EINVAL,
-+				     "failed to detect switch\n");
-+
-+	if (dev->chip_id == BCM53134_DEVICE_ID) {
-+		ret = b53_serdes_init(dev, B53_CPU_PORT);
-+		if (ret)
-+			dev_warn(&mdiodev->dev, "IMP SerDes not set up: %pe\n",
-+				 ERR_PTR(ret));
-+	}
-+
- 	ret = b53_switch_register(dev);
- 	if (ret)
- 		return dev_err_probe(&mdiodev->dev, ret,
-diff --git a/drivers/net/dsa/b53/b53_serdes.c b/drivers/net/dsa/b53/b53_serdes.c
-index 7460122f6abc..bf0394cfaeea 100644
---- a/drivers/net/dsa/b53/b53_serdes.c
-+++ b/drivers/net/dsa/b53/b53_serdes.c
-@@ -7,6 +7,7 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/bitfield.h>
- #include <linux/delay.h>
- #include <linux/kernel.h>
- #include <linux/phy.h>
-@@ -22,19 +23,31 @@ static inline struct b53_pcs *pcs_to_b53_pcs(struct phylink_pcs *pcs)
- 	return container_of(pcs, struct b53_pcs, pcs);
- }
- 
-+static u8 b53_serdes_page(struct b53_device *dev)
-+{
-+	/* The BCM53134 IMP SerDes is reached through the port 4 MII page */
-+	if (dev->chip_id == BCM53134_DEVICE_ID)
-+		return B53_PORT_MII_PAGE(4);
-+
-+	return B53_SERDES_PAGE;
-+}
-+
- static void b53_serdes_write_blk(struct b53_device *dev, u8 offset, u16 block,
- 				 u16 value)
- {
--	b53_write16(dev, B53_SERDES_PAGE, B53_SERDES_BLKADDR, block);
--	b53_write16(dev, B53_SERDES_PAGE, offset, value);
-+	u8 page = b53_serdes_page(dev);
-+
-+	b53_write16(dev, page, B53_SERDES_BLKADDR, block);
-+	b53_write16(dev, page, offset, value);
- }
- 
- static u16 b53_serdes_read_blk(struct b53_device *dev, u8 offset, u16 block)
- {
-+	u8 page = b53_serdes_page(dev);
- 	u16 value;
- 
--	b53_write16(dev, B53_SERDES_PAGE, B53_SERDES_BLKADDR, block);
--	b53_read16(dev, B53_SERDES_PAGE, offset, &value);
-+	b53_write16(dev, page, B53_SERDES_BLKADDR, block);
-+	b53_read16(dev, page, offset, &value);
- 
- 	return value;
- }
-@@ -46,8 +59,10 @@ static void b53_serdes_set_lane(struct b53_device *dev, u8 lane)
- 
- 	WARN_ON(lane > 1);
- 
--	b53_serdes_write_blk(dev, B53_SERDES_LANE,
--			     SERDES_XGXSBLK0_BLOCKADDRESS, lane);
-+	/* The BCM53134 SerDes has only one lane */
-+	if (dev->chip_id != BCM53134_DEVICE_ID)
-+		b53_serdes_write_blk(dev, B53_SERDES_LANE,
-+				     SERDES_XGXSBLK0_BLOCKADDRESS, lane);
- 	dev->serdes_lane = lane;
- }
- 
-@@ -65,6 +80,83 @@ static u16 b53_serdes_read(struct b53_device *dev, u8 lane,
- 	return b53_serdes_read_blk(dev, offset, block);
- }
- 
-+/* Force the BCM53134 IMP SerDes to 2.5G fiber mode, sequence from the
-+ * vendor driver.
-+ */
-+static int b53_serdes_53134_config(struct b53_device *dev, u8 lane,
-+				   phy_interface_t interface)
-+{
-+	unsigned int timeout = 10;
-+	u16 ctrl, sts;
-+	u32 reg;
-+	int ret;
-+
-+	if (interface != PHY_INTERFACE_MODE_2500BASEX)
-+		return -EINVAL;
-+
-+	/* do not restart the PLL when it already runs at 2.5G */
-+	ret = b53_read16(dev, B53_53134_SGMII_PAGE, B53_53134_SGMII_STATUS,
-+			 &sts);
-+	if (ret)
-+		return ret;
-+	ctrl = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_MISC1,
-+			       SERDES_DIGITAL_BLK);
-+	if ((sts & SGMII_STATUS_PLL_LOCK) && (ctrl & MISC1_FORCE_2P5G))
-+		return 0;
-+
-+	ret = b53_read32(dev, B53_53134_SGMII_PAGE, B53_53134_DETECT2P5_CTRL,
-+			 &reg);
-+	if (ret)
-+		return ret;
-+	reg &= ~DETECT2P5_CTRL_VALUE_MASK;
-+	reg |= FIELD_PREP(DETECT2P5_CTRL_VALUE_MASK, 1);
-+	ret = b53_write32(dev, B53_53134_SGMII_PAGE, B53_53134_DETECT2P5_CTRL,
-+			  reg);
-+	if (ret)
-+		return ret;
-+
-+	ctrl = b53_serdes_read(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			       SERDES_XGXSBLK0_BLK);
-+	ctrl &= ~XGXS_CONTROL_START_SEQ;
-+	b53_serdes_write(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			 SERDES_XGXSBLK0_BLK, ctrl);
-+
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL_CONTROL(1),
-+			 SERDES_DIGITAL_BLK,
-+			 FIBER_MODE_1000X | SIGNAL_DETECT_EN |
-+			 INVERT_SIGNAL_DETECT | COMMA_DET_EN);
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL_MISC1,
-+			 SERDES_DIGITAL_BLK,
-+			 MISC1_REFCLK_SEL_50MHZ | MISC1_FORCE_2P5G);
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL5_MISC6,
-+			 SERDES_DIGITAL5_BLK, MISC6_OS2_MODE);
-+	b53_serdes_write(dev, lane, B53_SERDES_MII_REG(MII_BMCR),
-+			 SERDES_MII_BLK, BMCR_FULLDPLX | BMCR_SPEED1000);
-+
-+	ctrl |= XGXS_CONTROL_START_SEQ;
-+	b53_serdes_write(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			 SERDES_XGXSBLK0_BLK, ctrl);
-+
-+	do {
-+		ret = b53_read16(dev, B53_53134_SGMII_PAGE,
-+				 B53_53134_SGMII_STATUS, &sts);
-+		if (ret)
-+			return ret;
-+		if (sts & SGMII_STATUS_PLL_LOCK)
-+			break;
-+		usleep_range(1000, 2000);
-+	} while (--timeout);
-+
-+	if (!timeout) {
-+		dev_err(dev->dev, "IMP SerDes PLL did not lock\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	dev_dbg(dev->dev, "IMP SerDes status 0x%04x\n", sts);
-+
-+	return 0;
-+}
-+
- static int b53_serdes_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 			     phy_interface_t interface,
- 			     const unsigned long *advertising,
-@@ -74,6 +166,9 @@ static int b53_serdes_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	u8 lane = pcs_to_b53_pcs(pcs)->lane;
- 	u16 reg;
- 
-+	if (dev->chip_id == BCM53134_DEVICE_ID)
-+		return b53_serdes_53134_config(dev, lane, interface);
-+
- 	reg = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_CONTROL(1),
- 			      SERDES_DIGITAL_BLK);
- 	if (interface == PHY_INTERFACE_MODE_1000BASEX)
-@@ -99,6 +194,22 @@ static void b53_serdes_an_restart(struct phylink_pcs *pcs)
- 			 SERDES_MII_BLK, reg);
- }
- 
-+static void b53_serdes_53134_get_state(struct b53_device *dev,
-+				       struct phylink_link_state *state)
-+{
-+	u16 sts;
-+
-+	if (b53_read16(dev, B53_53134_SGMII_PAGE, B53_53134_SGMII_STATUS,
-+		       &sts)) {
-+		state->link = false;
-+		return;
-+	}
-+
-+	state->link = !!(sts & SGMII_STATUS_LNK_STAT);
-+	state->speed = sts & SGMII_STATUS_SPD_2P5G ? SPEED_2500 : SPEED_1000;
-+	state->duplex = DUPLEX_FULL;
-+}
-+
- static void b53_serdes_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
- 				 struct phylink_link_state *state)
- {
-@@ -106,6 +217,11 @@ static void b53_serdes_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	u8 lane = pcs_to_b53_pcs(pcs)->lane;
- 	u16 dig, bmsr;
- 
-+	if (dev->chip_id == BCM53134_DEVICE_ID) {
-+		b53_serdes_53134_get_state(dev, state);
-+		return;
-+	}
-+
- 	dig = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_STATUS,
- 			      SERDES_DIGITAL_BLK);
- 	bmsr = b53_serdes_read(dev, lane, B53_SERDES_MII_REG(MII_BMSR),
-@@ -156,7 +272,18 @@ void b53_serdes_link_set(struct b53_device *dev, int port, unsigned int mode,
- }
- EXPORT_SYMBOL(b53_serdes_link_set);
- 
-+static unsigned int b53_serdes_inband_caps(struct phylink_pcs *pcs,
-+					   phy_interface_t interface)
-+{
-+	/* the BCM53134 IMP SerDes is forced to 2.5G, no in-band AN */
-+	if (pcs_to_b53_pcs(pcs)->dev->chip_id == BCM53134_DEVICE_ID)
-+		return LINK_INBAND_DISABLE;
-+
-+	return 0;
-+}
-+
- static const struct phylink_pcs_ops b53_pcs_ops = {
-+	.pcs_inband_caps = b53_serdes_inband_caps,
- 	.pcs_get_state = b53_serdes_get_state,
- 	.pcs_config = b53_serdes_config,
- 	.pcs_an_restart = b53_serdes_an_restart,
-@@ -239,6 +366,8 @@ int b53_serdes_init(struct b53_device *dev, int port)
- 	pcs->dev = dev;
- 	pcs->lane = lane;
- 	pcs->pcs.ops = &b53_pcs_ops;
-+	/* without a link interrupt phylink has to poll */
-+	pcs->pcs.poll = !dev->ops->irq_enable;
- 
- 	return 0;
- }
-diff --git a/drivers/net/dsa/b53/b53_serdes.h b/drivers/net/dsa/b53/b53_serdes.h
-index 3d367c4df4d9..04e856c37b57 100644
---- a/drivers/net/dsa/b53/b53_serdes.h
-+++ b/drivers/net/dsa/b53/b53_serdes.h
-@@ -91,12 +91,36 @@
- #define  RXFIFO_ERR_DET			BIT(14)
- #define  TXFIFO_ERR_DET			BIT(15)
- 
-+/* SERDES_XGXSBLK0_XGXSCONTROL */
-+#define B53_SERDES_XGXS_CONTROL		B53_SERDES_MII_REG(0)
-+#define  XGXS_CONTROL_START_SEQ		BIT(13)
-+
-+/* SERDES_DIGITAL_MISC1 */
-+#define B53_SERDES_DIGITAL_MISC1	B53_SERDES_MII_REG(8)
-+#define  MISC1_FORCE_2P5G		BIT(4)
-+#define  MISC1_REFCLK_SEL_50MHZ		(0x3 << 14)
-+
-+/* SERDES_DIGITAL5_MISC6 */
-+#define B53_SERDES_DIGITAL5_MISC6	B53_SERDES_MII_REG(0xa)
-+#define  MISC6_OS2_MODE			1
-+
- /* Block offsets */
-+#define SERDES_XGXSBLK0_BLK		0x8000
- #define SERDES_DIGITAL_BLK		0x8300
- #define SERDES_ID0			0x8310
-+#define SERDES_DIGITAL5_BLK		0x8340
- #define SERDES_MII_BLK			0xffe0
- #define SERDES_XGXSBLK0_BLOCKADDRESS	0xffd0
- 
-+/* BCM53134 IMP SGMII registers */
-+#define B53_53134_SGMII_PAGE		0xe6
-+#define B53_53134_DETECT2P5_CTRL	0x00
-+#define  DETECT2P5_CTRL_VALUE_MASK	GENMASK(7, 0)
-+#define B53_53134_SGMII_STATUS		0x40
-+#define  SGMII_STATUS_LNK_STAT		BIT(0)
-+#define  SGMII_STATUS_SPD_2P5G		BIT(9)
-+#define  SGMII_STATUS_PLL_LOCK		BIT(11)
-+
- struct phylink_link_state;
- 
- static inline u8 b53_serdes_map_lane(struct b53_device *dev, int port)
--- 
-2.56.1
+> 
+> [ ... ]
+> 
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > index 027fe41c676aa..c8049dd80cbcd 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+> 
+> [ ... ]
+> 
+> > @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+> >  	if (unlikely(!t_ops))
+> >  		return -EFAULT;
+> >  
+> > +	if (!vsock_g2h_reachable_sk(vsk))
+> > +		return -ENETUNREACH;
+> > +
+> 
+> [Severity: Medium]
+> 
+> The commit message says this check stops sockets reset by an assign
+> from sending. Is one lockless check before the send loop enough to keep
+> data from the old netns off the device?
+> 
+> The check runs once, before the per-skb loop that calls
+> t_ops->send_pkt(). Take a sender in global netns A that holds
+> lock_sock:
+> 
+> CPU1 (sender in A)               CPU2 (assign to local netns B)
+> virtio_transport_send_pkt_info()
+>   vsock_g2h_reachable_sk() true
+>                                  vsock_g2h_net_assign()
+>                                    vsock_g2h_net_swap()
+>                                    vsock_for_each_connected_socket(
+>                                      vsock_g2h_reset_unreachable_sk)
+>   do {
+>     virtio_transport_alloc_skb()
+>     t_ops->send_pkt()
+>   } while (rest_len);
+> 
+> The sweep does not take lock_sock, and nothing waits for a grace period
+> between the swap and the sweep. The remaining iterations keep sending.
+> virtio_transport_send_pkt() checks only the_virtio_vsock and the
+> destination CID before it queues the skb.
+> 
+> There is a second case. skbs from A that are already on
+> vsock->send_pkt_queue at assign time (for example, TX vq full) are
+> drained later by virtio_transport_send_pkt_work(), with no reachability
+> filter. The assign path does not call virtio_transport_purge_skbs() or
+> cancel_pkt for the sockets it resets.
+> 
+> The sweep sends no RST, so the host still treats these connections as
+> live and accepts the data. Data from A keeps reaching a device that
+> local-mode netns B now owns.
+> 
+> The unplug path is stricter. virtio_vsock_remove() clears
+> the_virtio_vsock and calls synchronize_rcu() before teardown, and
+> send_pkt() checks the_virtio_vsock for every skb.
+> 
+> Does the assign path need a similar step, along with purging the queued
+> skbs of the sockets it resets?
+> 
+> [ ... ]
 
+No, the skb was enqueued at a time when the socket had device access, so
+this completely fine. Perhaps the commit msg could more carefully
+explain that the reset prevents the socket from enqueuing *more* pkts.
+
+Best,
+Bobby
