@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417702;
-	b=p2wQdq9maQAIL4euFTsj+rOKr7kRMrCBHcYJ3jevJVn1gio3tBvEfsabbKLUYKyV0Q6p
-	 xwAKyEhoqe8JSntBhgmyabF9Te+ibZN+gkfJREF2KDOuYKk09gx7Uw5Mo1/3hffL6/2Ov
-	 Y+zt2nYokdaMeUIbCJ5Ikgv+chfRzDJLQkwkA9Z7h9OXN6PgeAYzQJ0yCfyVFKZV1LSmY
-	 k7By8IUdjbE+uGRjbCkmFLunm+ANM4L7PKnbt17/YGdOcf8qF3m70iHBp3Sr3Y62acFuc
-	 bcxUozEF1ovArCWnWhcpwEDQcX15ehqIvK8o6yulNrA3ylkXlHZxJXacWrRowd1Tf7A==
+	t=1797417713;
+	b=kkevOllujLYuvwAY48tEoidPqlvSUL3vaaNQ8n6dvPH9tpYp+CoyvB6PRJHFe8zjeDyG
+	 e6QQtB5cuWAOQOu3Ryen0uVr0soKHUDDDmbnoJDqhHvYu6hN8yB+CkV/mlE8+0NqIRSnD
+	 peJt51sP9zBOjwXMm23opIL/ybn2QWRdtAIV6HjtCnPYc3FzsPRRiXnullz5YgyL0a5Ta
+	 0I+dYwcgR2MM+SO34j1ddnm5vYCnn5TDtCfZbSNRZL6FUvji8Tc0GtqnYzIRUFqRKeKci
+	 ctHCRclJnb5zsAR/r3hKTlS5t5biMvNpBnDppU+LjudaPOVnN5S7lVqkejxe2CtXi4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417713;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lLz7zb2mYI6wqDNRgrDw4pCWaAOuUkOLWNla5qWiGcM=;
-	b=NxQ3dF7NOaZ8greI94I2xMgvmK13F2e5lz7JgV7HJ8bbiTPxtLJEvcBdbggzY7M8YE4r
-	 l7CN4Wry+wY8DwMr6W+NoOVLrKE6MfTq4ELI8UIpxAqFXVsTT13xkoIWj5bXY0M28APyj
-	 BirxGTmDj7TPqTulXPxwTT0fF6PUBM7+DWfzk4Pn1rQH68DSrCUYYyaCZ+10KhI2gdtxw
-	 bDVbPvfnYhsFHokZzPsZs/MQsckZBpl6LTYFQg0+pGJZxMEXwsnESNXjYN8MdHXu/8AX2
-	 5gXxFeqPYQFr2x7lRsqK/1EB3SERopCcuOnmhARnRjZNHQqPXh6C/QTx3HpnEOn2EbQ==
+	bh=1qXjgtRNMJlJKRnZplwu0MYqoi/BeZ8jumaqJcXJm3E=;
+	b=toTHE79q+ITFpLmmAX6M8LNFStgIMYbu+OkAKEONTcjcMII4d6CtIEZOn1dnWHQrfG7T
+	 Dq2Ef4E63scilBFX0DNhoAtrY9cwW8oVHtQ+Z1jrDMEIgzMn3lSGm1r+WJSXutbNyJYQt
+	 BEZHFGhGISrxbHvI1hbMQOjSayyDJu1FEe7RznvJc34iLCqBaLzdE3+wmANzFGa2dW1yT
+	 osYJOS57nrTJBAbLxBJ5bs3jJ42WtdOZtkXRdi2Yrj+MfHIP9qHjXv9c42yjkYxiNYjnd
+	 n6kDd+zFCkBy0iuXRkl0qE1Pl/FtvcqBUOaaK5gbx3cfVp0lU2EN9cjYAmj7K0F9gvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pCby5Wbf;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Df3QJklw;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB5F606A322
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:41:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB5F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96606606A320
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96606606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pCby5Wbf
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5365f9a04c5so19298691cf.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:41:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Df3QJklw
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921365696d9so13919706d6.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:41:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797417701; x=1798022501; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797417711; x=1798022511; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lLz7zb2mYI6wqDNRgrDw4pCWaAOuUkOLWNla5qWiGcM=;
-        b=pCby5WbfrXUabZnHgXo2G4vBtMWsDOO+6OF6lp+hMq9ILzUeB+2tHx6U3yr4hxcZd2
-         2b3FpErbUCZ9ikry1s8jKOGmw9g32dwocASdi5H4ujPYGB8me6D6y6wkBTcFfDiCpYVd
-         axrCJSFhJlOnZd0KyKPKnvsGb3ckN+zgKBOmSLNFPkCEUiQ1QSy9dvZXrEQdtlBBFePu
-         asJDaf8AtxEvcAZ/7qjv2dyoJpibvsBhmnPfydN6zdCQ8YAjNVIN2/lXPj1D1Yf/+uox
-         pYphpuX9wYPXTwo639lWcTOElpE9CSznoNcIm0fGN351bpTw1h9Vj8MTOU6foiDK8Vn4
-         qiEA==
+        bh=1qXjgtRNMJlJKRnZplwu0MYqoi/BeZ8jumaqJcXJm3E=;
+        b=Df3QJklwASX6eSK0Imw7ShA2445gmTAY8+xHp1G0HH6yMOMfHpm4JfMEr6sdOX+E8z
+         lTAcgBpnn4leA/g7tZwORvEWots4dkygH0LpuZmIJLSEHuSHbIu9/CydtGNwPfwp1TlH
+         fv8JukLe6CA6zBsVO0gSqn78tTN/EC+ELgtrO8NWT2BgzCt6fHHEhxaIGmfNQp2Oi6Bx
+         LoGOkpO22CfBNwHUInbNtO1LFyO1HCSc9+adqDf168IhPWr7y3Dg00LIIOtkKiMAOJMR
+         Wh+RZDGfuiI+yISKbpFZSqf67huXDxOrdHzZeG/BlGdFnn+a7m5hO+pBV4siyqNGdBAj
+         3TgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417701; x=1798022501;
+        d=1e100.net; s=20260707; t=1797417711; x=1798022511;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lLz7zb2mYI6wqDNRgrDw4pCWaAOuUkOLWNla5qWiGcM=;
-        b=L17oBKkO/HNFhDeiSWm3JlQI1wQmnseeHgYIjug7MVmFcQ+kf8YqfcZJwXCr4xEbZg
-         Oa7YBTJVVcKFZw3n8mkAj3SCnrz3QoSELVT3sds4dHJLJA926y0fKQen40+iKu1DmpKT
-         FQFd3RIUJ9ODAlDdGXUJk1bH9X8kh24CO8u8PcLyO4qyhY2PhnRCbBRKTrmRxe7QXbo3
-         mB6hC2IC3YX28pv41NQHxrfIHjh70x2Wwp2+/PEUMyDRcRxLgWEQSstJ/PI2m5CUdWW9
-         +/grifCEzfydDC9xhj0yXeR+xbcgixZjFnaUtgbSjB45wFj3QxfqhQUdOVNdJ8i0P/Bc
-         z15Q==
-X-Gm-Message-State: AB4q+uE1GkZzoAcjj0p0UH8Z082lCaX1e+s5FLZH1X+B5pJtlUBeo82Q
-	WypGMS7apVYVGLbUnfwlv5VGOPbSy/2xmQfpyoBHI4i7ornJvo05Wk1NLcnCIqGW
-X-Gm-Gg: AZFdTZdOVUjI/DdUEl1SasWch7amvOCh8MT+dnpXuoB9JS1dwmugsUGv1CgHKLLocdI
-	I5adwBoX6uNqWrByCDwgkPcWAQ/IaHPPR7K00IEQpcNIFLU9h1zUbBEs9Ws7zelZkIZWq4ZNxk8
-	N63TxG1u2vnedTC3X14uWusIDufY5s87hiK0jo37uwvAG/djvaLnJSXvnnjM5mBAVtFPb+ftdov
-	a68/aU2ZmDtFt9fDn8R3h/Tq0qZuHjPRgHX3Y4r3IqEscoS4lqOfXI2F7FTSeuehPYbtrOm/1DD
-	qIF4QXWGnDTeQEQV5LEvkE3/LAPaF2De/hHoVi1jBvhH+yEc68jvXvTDuHS3VUesfV8xW7UFXAO
-	TT9AaFDkSKEcAutGf56Uz8DZmg6ti8A1QMuf2KlAnKsD1R1a/wO+SIX+E24cTPgn4vZcHJ42dX5
-	qGJUzYkdKXBTQx4DBw3/LeaUXlE2cH1IJcZXFIpIkdTgLUGC+hhrYzeyCsNtso7qyPkwTglAU1f
-	j5B1IEWhsQx/nuYLoHJaquwcM0oKZw31Z99GFqYmuNpm9mMBwORvxCyxebMaGPyMuCfUok+L/DZ
-	+r9DPR26+P4cz9uhaAfE2QWmX1ub+3yL80ViWhYkAW5CzJ/qCmMtv0RGS1T8porkicOBDhbaGMb
-	fIn+MpQ==
-X-Received: by 2002:ac8:5f82:0:b0:55c:a7a8:c648 with SMTP id d75a77b69052e-5603fd22880mr26261051cf.11.1797417701155;
-        Wed, 16 Dec 2026 02:41:41 -0800 (PST)
+        bh=1qXjgtRNMJlJKRnZplwu0MYqoi/BeZ8jumaqJcXJm3E=;
+        b=FX0O5RMMAEojTBJTJg27H1iWzIVXPgvJ4uU5Z3qZxwB5g2OxZ+5lD95cW3R2bk0kz+
+         ax/yi0MW+srj77wJw25Uj2STGPBCzMojTF5L2+d1roS7KrWNPk7xkjFzgEPjOXuoOCxV
+         oLBkAC0eZEQEilzDORIU6aXQl47eQw4Fy2OB06int1n1Yg4iBoB/1kX7U+0gQmL+ARvZ
+         /3DBDk01C7/IXKeyF9QNEngfDKhC5PLqfxf/myhP0mKYMFIV2MOioQkbjA5LR/DLTizS
+         N1PcDBhf4CptKMsFA6GqwHhg33i8G3+19NiFiW/Cn45DXri1hhPOFI3jqcNFomKQk3QC
+         5LxA==
+X-Gm-Message-State: AB4q+uE41bFLvc0/ie2CEk8+8bjfBN+Y0wI5VtoxguRGMduI6zFeuO51
+	Cq0lDb+dIiig+owMYRRXMTWkkcb4DWTK12ltevmQsZMs8EqFzOug3BiAdOutOHcN
+X-Gm-Gg: AZFdTZf96meSGIgBXZQwX87e1XXlJytw/KLVAZHUzqxlCK/roZUbumecFSx2LnCe3/o
+	L/A3/N9EeJ5HzHMG/PJnKk29EPle6jPvM8+VOhG30iwSIo5cQsH0k1i3nXPYrObnA7axWQCEb1b
+	p3R0gUeo3STyhxISUaHXJn5YKexiX+tCsIJmMwN1OSCxsp279/ZcpN8anTP32YZSSCX1+UF67wh
+	L9ji1R8Ye6nGBxs9GSmDsJk9KiKqT7byACdzfGn5Vtl1JpCviONnnJCyz+D24pYjPLFLZ6Mtgfm
+	wlA8j5QMIy3VrZ3xR97cT4dUVQGVxjt3SjKvzLGymzlN3GyDz2I6+u/KJswybxkA57SQpmVi6rg
+	5TcZW/9nIRsY6gYaWYC3Br1Z5+2cufdy2LONRANen+S2+8S5Cl1L6IW8KOXEh1pb+zorPZcBQg0
+	FJSEWu/8ZzKST4lY/eS1eBSvb/OIFpJ1TZ/Zj3f8qdt6BV95S4bHP6Va3oE1gW9IW/X1uYkOUzi
+	2ZaQuLuvFzfQ96gxl2vaorR40N5pOHKh0++4SnbxBKga97mxvHv1WgnLq3QX4h0A9TVa6YCWflI
+	NcdAmDxxuRNfbx//aeYft3MGOOR82r5N6mTUwZ3mEtGcdIpJEI576UM99lyEATXx9MS9ItdrLrP
+	arnhg1A==
+X-Received: by 2002:a05:6214:dc2:b0:924:3f41:e317 with SMTP id 6a1803df08f44-9243f41e401mr6958766d6.20.1797417711213;
+        Wed, 16 Dec 2026 02:41:51 -0800 (PST)
 Received: from houminxi ([61.170.224.199])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm15988926d6.15.2026.12.16.02.41.34
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm15988926d6.15.2026.12.16.02.41.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:41:40 -0800 (PST)
+        Wed, 16 Dec 2026 02:41:50 -0800 (PST)
 From: Minxi Hou <houminxi@gmail.com>
 To: netdev@vger.kernel.org
 Cc: aconole@ovn.org,
@@ -100,9 +100,9 @@ Cc: aconole@ovn.org,
 	tgraf@suug.ch,
 	willemb@google.com,
 	zoltan.kiss@citrix.com
-Subject: [PATCH net v8 2/3] net: openvswitch: do not record user features when the change fails
-Date: Wed, 16 Dec 2026 05:40:12 -0500
-Message-ID: <20261216104013.2701388-3-houminxi@gmail.com>
+Subject: [PATCH net v8 3/3] selftests/net/openvswitch: check that a failed set keeps the features
+Date: Wed, 16 Dec 2026 05:40:13 -0500
+Message-ID: <20261216104013.2701388-4-houminxi@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216104013.2701388-1-houminxi@gmail.com>
 References: <20261216104013.2701388-1-houminxi@gmail.com>
@@ -117,144 +117,321 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ovs_dp_change() records user features before updating per-cpu upcall
-port IDs. An empty per-cpu-pids attribute makes that update fail with
--EINVAL, leaving the features recorded without taking the
-TC_RECIRC_SHARING reference.
+Add a set-dp command and two tests for failed feature sets. The first
+checks that a rejected set leaves features untouched and that an outdated
+OVS_DP_CMD_NEW drops them. The second checks that the recirc bit also
+survives a rejected set, skipping on -EOPNOTSUPP.
 
-Record the features after the fallible update, and use one setter to
-keep the recirc bit and its reference in sync.
+ovs_add_dp() now returns the add-dp status so these tests can report a
+missing datapath.
 
-Reported-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://lore.kernel.org/netdev/998d522f-e61d-420f-9834-6bdcbaab1361@kernel.org/
-Fixes: 35d39fecbc24 ("net/sched: Enable tc skb ext allocation on chain miss only when needed")
-Cc: stable@vger.kernel.org
 Signed-off-by: Minxi Hou <houminxi@gmail.com>
 ---
-v8: Shorten the commit message and the setter and teardown comments
-(Aaron Conole).
+v8: Fold the feature check into ovs_dp_features_expect(), use ovs_fail()
+for diagnostics and explain the ovs_add_dp() return value (Aaron Conole).
 
- net/openvswitch/datapath.c | 49 ++++++++++++++++++++++++++++----------
- net/openvswitch/datapath.h |  4 +++-
- 2 files changed, 39 insertions(+), 14 deletions(-)
+ .../testing/selftests/net/openvswitch/config  |   3 +
+ .../selftests/net/openvswitch/openvswitch.sh  | 157 ++++++++++++++++++
+ .../selftests/net/openvswitch/ovs-dpctl.py    |  67 ++++++++
+ 3 files changed, 227 insertions(+)
 
-diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
-index 960d97c71fc3..944cd31ae273 100644
---- a/net/openvswitch/datapath.c
-+++ b/net/openvswitch/datapath.c
-@@ -1710,6 +1710,33 @@ static struct datapath *lookup_datapath(struct net *net,
- 	return dp ? dp : ERR_PTR(-ENODEV);
+diff --git a/tools/testing/selftests/net/openvswitch/config b/tools/testing/selftests/net/openvswitch/config
+index 15685d242813..38fa1477b7cd 100644
+--- a/tools/testing/selftests/net/openvswitch/config
++++ b/tools/testing/selftests/net/openvswitch/config
+@@ -2,10 +2,13 @@ CONFIG_GENEVE=m
+ CONFIG_INET_DIAG=y
+ CONFIG_IP_SCTP=y
+ CONFIG_IPV6=y
++CONFIG_NET_CLS_ACT=y
+ CONFIG_NETFILTER=y
+ CONFIG_NETFILTER_ADVANCED=y
+ CONFIG_NET_IPGRE=m
+ CONFIG_NET_IPGRE_DEMUX=m
++CONFIG_NET_SCHED=y
++CONFIG_NET_TC_SKB_EXT=y
+ CONFIG_NF_CONNTRACK=m
+ CONFIG_NF_CONNTRACK_OVS=y
+ CONFIG_NF_CT_PROTO_SCTP=y
+diff --git a/tools/testing/selftests/net/openvswitch/openvswitch.sh b/tools/testing/selftests/net/openvswitch/openvswitch.sh
+index 21444657a040..b6dc6747e21c 100755
+--- a/tools/testing/selftests/net/openvswitch/openvswitch.sh
++++ b/tools/testing/selftests/net/openvswitch/openvswitch.sh
+@@ -24,6 +24,8 @@ tests="
+ 	nat_connect_v4				ip4-nat-xon: Basic ipv4 tcp connection via NAT
+ 	nat_related_v4				ip4-nat-related: ICMP related matches work with SNAT
+ 	netlink_checks				ovsnl: validate netlink attrs and settings
++	dp_features				ovsdp: failed set keeps bits
++	dp_features_recirc			ovsdp: recirc bit survives
+ 	upcall_interfaces			ovs: test the upcall interfaces
+ 	tunnel_metadata				ovs: test extraction of tunnel metadata
+ 	drop_reason				drop: test drop reasons are emitted
+@@ -115,11 +117,15 @@ ovs_sbx() {
  }
  
-+/* Called with ovs_mutex.
-+ *
-+ * Keep the %OVS_DP_F_TC_RECIRC_SHARING bit and the tc skb extension
-+ * reference in sync. WRITE_ONCE() because the packet path reads the field
-+ * without the lock, and READ_ONCE() for the same reason.
-+ */
-+static void ovs_dp_set_user_features(struct datapath *dp, u32 features)
-+{
-+	u32 previous = READ_ONCE(dp->user_features);
-+	bool was = previous & OVS_DP_F_TC_RECIRC_SHARING;
-+	bool now = features & OVS_DP_F_TC_RECIRC_SHARING;
+ ovs_add_dp () {
++	local rc
 +
-+	WRITE_ONCE(dp->user_features, features);
-+
-+	if (now && !was)
-+		tc_skb_ext_tc_enable();
-+	else if (!now && was)
-+		tc_skb_ext_tc_disable();
+ 	info "Adding DP/Bridge IF: sbx:$1 dp:$2 {$3, $4, $5}"
+ 	sbxname="$1"
+ 	shift
+ 	ovs_sbx "$sbxname" python3 $ovs_base/ovs-dpctl.py add-dp $*
++	rc=$?
+ 	on_exit "ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py del-dp $1;"
++	return $rc
+ }
+ 
+ ovs_add_if () {
+@@ -1409,6 +1415,157 @@ test_netlink_checks () {
+ 	return 0
+ }
+ 
++ovs_dp_features_set() {
++	python3 "$ovs_base"/ovs-dpctl.py set-dp "$@"
 +}
 +
-+static void ovs_dp_clear_recirc_sharing(struct datapath *dp)
-+{
-+	u32 features = READ_ONCE(dp->user_features);
-+
-+	ovs_dp_set_user_features(dp, features & ~OVS_DP_F_TC_RECIRC_SHARING);
++ovs_fail() {
++	printf '# %s\n' "$*" >&2
++	return 1
 +}
 +
- static void ovs_dp_reset_user_features(struct sk_buff *skb,
- 				       struct genl_info *info)
- {
-@@ -1722,7 +1749,7 @@ static void ovs_dp_reset_user_features(struct sk_buff *skb,
++ovs_dp_features_expect() {
++	local out
++
++	out=$(python3 "$ovs_base"/ovs-dpctl.py show "$1") ||
++		{ ovs_fail "could not read datapath $1"; return 1; }
++	case $out in
++	*"No DP found"*)
++		ovs_fail "the datapath $1 does not exist"
++		return 1
++		;;
++	*"features: 0x"*) ;;
++	*)
++		ovs_fail "the datapath $1 reports no features"
++		return 1
++		;;
++	esac
++	printf '%s\n' "$out" |
++		grep -q "features: 0x$(printf '%X' "$2")$" || {
++		ovs_fail "$3"
++		return 1
++	}
++}
++
++# EOPNOTSUPP is not in the base errno list and its number differs by
++# architecture, so ask python instead of hard-coding one.
++ovs_errno() {
++	local n
++
++	n=$(python3 -c "import errno; print(errno.$1)" 2>/dev/null)
++	if [ -z "$n" ]; then
++		printf '# could not read errno.%s from python\n' "$1" >&2
++		return 1
++	fi
++	printf '%s\n' "$n"
++}
++
++test_dp_features() {
++	local t="test_dp_features"
++	local dp="dpfeat0"
++
++	sbx_add "$t" || return $?
++	ovs_add_dp "$t" "$dp" ||
++	    { ovs_fail "the datapath was not created"; return 1; }
++
++	info "clear the datapath features"
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
++	    { ovs_fail "the datapath features could not be cleared"; return 1; }
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "features were not cleared" || return 1
++
++	info "a set with the dispatch bit and pids is accepted"
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
++	    --per-cpu-pids 1,2 ||
++	    { ovs_fail "the set with dispatch and pids failed"; return 1; }
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
++	    "the accepted set was not applied" || return 1
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
++	    { ovs_fail "the features could not be cleared"; return 1; }
++
++	info "a set with an empty per-cpu-pids is rejected"
++	einval=$(ovs_errno EINVAL) || return 1
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
++	    --per-cpu-pids "" &> /dev/null
++	rc=$?
++	[ "$rc" -eq "$einval" ] || {
++		ovs_fail "the empty per-cpu-pids set failed with $rc"
++		return 1
++	}
++
++	info "the rejected set keeps the features it had"
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the rejected set changed the features" || return 1
++
++	info "an outdated new request drops the features"
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 ||
++	    { ovs_fail "the datapath rejected the dispatch bit"; return 1; }
++	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
++		ovs_fail "the outdated add request did not run"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the outdated new request did not drop the features" || return 1
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 || {
++		ovs_fail "the datapath stopped accepting sets"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
++	    "the reset datapath took no features" || return 1
++
++	return 0
++}
++
++test_dp_features_recirc() {
++	local t="test_dp_features_recirc"
++	local dp="dpfeat1"
++
++	sbx_add "$t" || return $?
++	ovs_add_dp "$t" "$dp" ||
++	    { ovs_fail "the datapath was not created"; return 1; }
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
++	    { ovs_fail "the datapath features could not be cleared"; return 1; }
++
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 &> /dev/null
++	rc=$?
++	if [ "$rc" -ne 0 ]; then
++		eopnotsupp=$(ovs_errno EOPNOTSUPP) || return 1
++		if [ "$rc" -eq "$eopnotsupp" ]; then
++			printf '# no tc skb extension, skipping recirc\n' >&2
++			ovs_exit_sig
++			return "$ksft_skip"
++		fi
++		ovs_fail "the recirc set failed with $rc"
++		return 1
++	fi
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
++	    "the accepted recirc set was not applied" || return 1
++
++	info "the rejected set keeps the recirc bit"
++	einval=$(ovs_errno EINVAL) || return 1
++	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
++	    --per-cpu-pids "" &> /dev/null
++	rc=$?
++	[ "$rc" -eq "$einval" ] || {
++		ovs_fail "the rejected set failed with $rc"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
++	    "the rejected set dropped the recirc bit" || return 1
++
++	info "an outdated new request drops the features"
++	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
++		ovs_fail "the outdated add request did not run"
++		return 1
++	}
++	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
++	    "the outdated new request did not drop the features" || return 1
++
++	return 0
++}
++
+ test_upcall_interfaces() {
+ 	sbx_add "test_upcall_interfaces" || return 1
  
- 	pr_warn("%s: Dropping previously announced user features\n",
- 		ovs_dp_name(dp));
--	dp->user_features = 0;
-+	ovs_dp_set_user_features(dp, 0);
- }
+diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
+index 1615843c225e..338bc1c53553 100644
+--- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
++++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
+@@ -2301,6 +2301,25 @@ class OvsDatapath(GenericNetlinkSocket):
  
- static int ovs_dp_set_upcall_portids(struct datapath *dp,
-@@ -1779,7 +1806,7 @@ u32 ovs_dp_get_upcall_portid(const struct datapath *dp, uint32_t cpu_id)
+         return reply
  
- static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
- {
--	u32 user_features = 0, old_features = dp->user_features;
-+	u32 user_features = 0;
- 	int err;
++    def set(self, dpname, ifindex=0, features=None, per_cpu_pids=None):
++        """ Send OVS_DP_CMD_SET for a datapath. """
++        msg = OvsDatapath.dp_cmd_msg()
++        msg["cmd"] = OVS_DP_CMD_SET
++        msg["version"] = OVS_DATAPATH_VERSION
++        msg["reserved"] = 0
++        msg["dpifindex"] = ifindex
++        msg["attrs"].append(["OVS_DP_ATTR_NAME", dpname])
++        if features is not None:
++            msg["attrs"].append(["OVS_DP_ATTR_USER_FEATURES", features])
++        if per_cpu_pids is not None:
++            msg["attrs"].append(["OVS_DP_ATTR_PER_CPU_PIDS", per_cpu_pids])
++
++        reply = self.nlm_request(
++            msg, msg_type=self.prid, msg_flags=NLM_F_REQUEST | NLM_F_ACK
++        )
++
++        return reply[0]
++
+     def create(
+         self, dpname, shouldUpcall=False, versionStr=None, p=OvsPacket()
+     ):
+@@ -2961,6 +2980,26 @@ def main(argv):
+     deldpcmd = subparsers.add_parser("del-dp")
+     deldpcmd.add_argument("deldp", help="Datapath Name")
  
- 	if (a[OVS_DP_ATTR_USER_FEATURES]) {
-@@ -1807,9 +1834,7 @@ static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
- 			return err;
- 	}
- 
--	dp->user_features = user_features;
--
--	if (dp->user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU &&
-+	if (user_features & OVS_DP_F_DISPATCH_UPCALL_PER_CPU &&
- 	    a[OVS_DP_ATTR_PER_CPU_PIDS]) {
- 		/* Upcall Netlink Port IDs have been updated */
- 		err = ovs_dp_set_upcall_portids(dp,
-@@ -1818,12 +1843,7 @@ static int ovs_dp_change(struct datapath *dp, struct nlattr *a[])
- 			return err;
- 	}
- 
--	if ((dp->user_features & OVS_DP_F_TC_RECIRC_SHARING) &&
--	    !(old_features & OVS_DP_F_TC_RECIRC_SHARING))
--		tc_skb_ext_tc_enable();
--	else if (!(dp->user_features & OVS_DP_F_TC_RECIRC_SHARING) &&
--		 (old_features & OVS_DP_F_TC_RECIRC_SHARING))
--		tc_skb_ext_tc_disable();
-+	ovs_dp_set_user_features(dp, user_features);
- 
- 	return 0;
- }
-@@ -1945,6 +1965,7 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
- err_destroy_portids:
- 	kfree(rcu_dereference_raw(dp->upcall_portids));
- err_unlock_and_destroy_meters:
-+	ovs_dp_clear_recirc_sharing(dp);
- 	ovs_unlock();
- 	ovs_meters_exit(dp);
- err_destroy_ports:
-@@ -1967,8 +1988,10 @@ static void __dp_destroy(struct datapath *dp)
- 	struct flow_table *table = &dp->table;
- 	int i;
- 
--	if (dp->user_features & OVS_DP_F_TC_RECIRC_SHARING)
--		tc_skb_ext_tc_disable();
-+	/* Clear only the recirc bit: the datapath is still on the list with
-+	 * its ports attached, and an upcall can still read other bits.
-+	 */
-+	ovs_dp_clear_recirc_sharing(dp);
- 
- 	for (i = 0; i < DP_VPORT_HASH_BUCKETS; i++) {
- 		struct vport *vport;
-diff --git a/net/openvswitch/datapath.h b/net/openvswitch/datapath.h
-index 7a7afaeceee5..bd48aa5a4529 100644
---- a/net/openvswitch/datapath.h
-+++ b/net/openvswitch/datapath.h
-@@ -76,7 +76,9 @@ struct dp_nlsk_pids {
-  * ovs_mutex and RCU.
-  * @stats_percpu: Per-CPU datapath statistics.
-  * @net: Reference to net namespace.
-- * @user_features: Bitmap of enabled %OVS_DP_F_* features.
-+ * @user_features: Bitmap of enabled %OVS_DP_F_* features. Written only by
-+ * ovs_dp_set_user_features() under ovs_mutex, which keeps relevant feature
-+ * bits in sync. READ_ONCE() locklessly from the packet path.
-  * @max_headroom: The maximum headroom of all vports in this datapath; it will
-  * be used by all the internal vports in this dp.
-  * @meter_tbl: Meter table.
++    setdpcmd = subparsers.add_parser("set-dp")
++    setdpcmd.add_argument("setdp", help="Datapath Name")
++    setdpcmd.add_argument(
++        "-f",
++        "--features",
++        type=lambda x: int(x, 0),
++        default=None,
++        help="Datapath user features, defaults to the current value",
++    )
++    setdpcmd.add_argument(
++        "-p",
++        "--per-cpu-pids",
++        type=str,
++        default=None,
++        help=(
++            "Comma separated upcall pids; an empty string sends an empty "
++            "attribute"
++        ),
++    )
++
+     addifcmd = subparsers.add_parser("add-if")
+     addifcmd.add_argument("dpname", help="Datapath Name")
+     addifcmd.add_argument("addif", help="Interface name for adding")
+@@ -3057,6 +3096,34 @@ def main(argv):
+             ovspk.upcall_handler(ovsflow)
+     elif hasattr(args, "deldp"):
+         ovsdp.destroy(args.deldp)
++    elif hasattr(args, "setdp"):
++        rep = ovsdp.info(args.setdp, 0)
++        if rep is None:
++            print(f"DP '{args.setdp}' not found.")
++            return 1
++        pids = None
++        if args.per_cpu_pids is not None:
++            try:
++                pids = [int(x) for x in args.per_cpu_pids.split(",")
++                        if x != ""]
++            except ValueError:
++                print(f"invalid per-cpu-pids: {args.per_cpu_pids}")
++                return 1
++        features = args.features
++        if features is None:
++            features = rep.get_attr("OVS_DP_ATTR_USER_FEATURES")
++            if features is None:
++                print(f"DP '{args.setdp}' does not report its features")
++                return 1
++        try:
++            ovsdp.set(args.setdp, rep["dpifindex"], features, pids)
++        except NetlinkError as ne:
++            # args is (code, message) for the errors pyroute2 raises; anything
++            # else is still worth printing rather than raising IndexError here.
++            msg = ne.args[1] if len(ne.args) > 1 else str(ne)
++            print(f"set failed: {msg}")
++            return ne.code if ne.code > 0 else 1
++        print(f"DP '{args.setdp}' updated")
+     elif hasattr(args, "addif"):
+         rep = ovsdp.info(args.dpname, 0)
+         if rep is None:
 -- 
 2.56.1
 
