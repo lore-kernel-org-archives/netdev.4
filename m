@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423604;
-	b=QkyAunQLm+ACoIZGgOLJ5YyGC09ZD4J8T2XUs10qrO9+7WJzlIe2taa1TNRMlYrmJlXV
-	 D39NasPHJs7mPg+RVklJYI4tX8luN51bEUW3Gzqy5cawIOd190/yaP2bL2/ufX4Uitbvd
-	 4t/lUM774IlXj2sUpJRPn/0/G29tsrzOGBpJH677cSF0KexfqCHc1WvF6VEmC2/4zyryF
-	 L6nmPlTCalwQey551v0+1rTgYUe03hfWA1tlBM9bR4i0l3eQI4mtmi6NcU9RuAIOl8zok
-	 +7FFUZMO1EQ4YbwHTQijGiuvjaXPsPo0raCMhgQjrc3VrbYJRU1N6c8zNSBWLwD7VCw==
+	t=1797423602;
+	b=1G5LtlLhrccECYClJAiHJ0huWl6yZvaJgpHw+MEzIU8D11T1A9/zfDJRXZuMSCGqOKrh
+	 yumP5B1sAbwL6jRdhBHZ7B7lJ+Y2DJYTGVQWnuWaEMtyuMDhRKXa7svVDiEtnxULPmmlc
+	 +dp8SUaDcIP8LU35vPUn3GcF55OSTLMJowToJMYZc6VBFK7dKGmeZoDD69qJ5+fudlLBo
+	 U4riPtyfE7iYvdNTfUxLlL+5oqq+3/PJVD7WJH9/xVLDFIZiIomsxhRs7IiTE0Dd3YlPH
+	 fnp/M75NDQWjahZWxaFjqq+ZcZipvuhts64qnX4oaVXiulfnQD+nv2pip/blN3Dr5Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423602;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jjkZn/LJiyxIa+bKJjqUet7f1XlPA2WF4d1GkucU7mM=;
-	b=zpXAFy1nM7GEiI6utnxCldcLxGcaenfkyzPz+a66mJgh5SLMm59UK2gdiYfCjtOYipaC
-	 kFPq1oHNeXOrluwvRABBoCKXWf+ymMOdoNQByERBvaw1XtFFZYhjuWeYbhep1Nm8jV1KX
-	 loco9TeN8QMZt0o6iISCEia5vnvP25srizlDuGEqmmJfClVc9+AYfYnngHeyyb3/ZhUC5
-	 BfIE+MrbFKpUyhHMbeZsM0C/WG7AnyvJGCm9IxkLcqOz6WvA7Z5USDkBPqOmQh6MzZfGz
-	 egOy5FxwydAr51qTLLST7hLsoSlKbXlGyt5VmoQqHubrd7VQwiqzsAbseSmcg8Nn13Q==
+	bh=2Kak5SSlrrMTREkDnsWQZBzrJAIBWe+30WhUd4hGU1Y=;
+	b=WcuUx+G10mz7+2beKmBVcy3Pv6hMQIfGrNWe/qWyATR3gaV/wueXkHFIST4md4BTEzZS
+	 OTt3bAM/7qXxG7XAJNtpQLaO8logJ32omeRyS8aAAfhKFmDRhmDx9kYPuUEB4W0p3pE4+
+	 jrG40yJneK/FeF6f8YhK75meNYZGTCxX4d4Yt0qa3eBzNnYGGeQVZZQ7QaxLfZ+lZY7Cc
+	 6CKDaqLZV01zEA5QXr2BxWI5Rxnx6LKmQxedUYC1LxJaz1EjxKuccvDJoUyyxd+wF9Nt6
+	 TLhhaILR+DBu55Zo7e6IikJP5+RhmIsVGGcek0EgvEmCGZSE6pNc7nst8ySlwQCeriA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcBYHxbr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuU4ocyc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DDD606A32D;
-	Wed, 16 Dec 2026 12:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1754606A324
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcBYHxbr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DC91F00936;
-	Wed, 16 Dec 2026 12:20:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuU4ocyc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910991F00936;
+	Wed, 16 Dec 2026 12:20:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423604;
-	bh=jjkZn/LJiyxIa+bKJjqUet7f1XlPA2WF4d1GkucU7mM=;
+	s=k20260515; t=1797423602;
+	bh=2Kak5SSlrrMTREkDnsWQZBzrJAIBWe+30WhUd4hGU1Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HcBYHxbrdWDcwVBU9OiIBYO3EC+HVTHCo4sAws04YG3e5rFQjtDyXkzlXlefXOgss
-	 4khUAckA9hvf3UjDVRT9q1FGzbHkyAVLMYWFRV0mW9YbxgP7NnCMxvTkytaliDp+4h
-	 htbLHh8zpdTbFhJ5YXYZanNI5fpmxkrOCk99h5TmsR2ygvGF118hrUMLMYKxvs14bB
-	 u/eYICQdV60wRlnlzSisnqh2l9G2cCJWXBqvJM1JpnWr0bjzcbUAuD6S3iF8cJq+4T
-	 fewivbvkjG2nkfLmzwq7Jz69vNQRsnQON3bN+XehaTtz3Bhqxamn6fRfFzXRfXgrHl
-	 52YFMr3oX81Ug==
-Subject: Re: [PATCH net v2] xgmac: cancel tx timeout work on stop and suspend
+	b=CuU4ocycumC7UHnM+bkB3WJedZxbYCDbwA7l9YxXgIZWSNZ/BBIIe3StJ9iuULE+P
+	 8BhNzVGybUsJTsmPOmN7BB/tIXJuS/Mu4Qj9eTn/hsUcl63HoSP0k0eenkdVo/Uvd/
+	 +d3fdb8UUsBwcGWLkx6RVbLEThHLACZGMY9a9ve9KOZjzMKRjNIALpXqQIKUY3dZ2B
+	 RTtdg/B8Wg6t/FiYErrlBiTjwCQjvkKKf34cjZ+g5K3iLqHavzPKq/MlzDHIZh23Kw
+	 Mv4ZMX3A2SscyeRBPlJD3l7BXA1o+nIMiuBzK2PHUipbZgMyAcRbMekXMAMxrpYF6t
+	 /rZ8wZ9JqiAOw==
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-socfpga: fix FPGA PTP clock
+ select on Arria 10 and later
 From: netdev-bot+sashiko@kernel.org
-To: haojiang@stu.pku.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, yuanfuxie@stu.pku.edu.cn
-Date: Wed, 16 Dec 2026 12:20:03 +0000
-Message-ID: <179742360312.3136.6064070612953833863@kernel.org>
-In-Reply-To: <20261213141907.3543705-1-haojiang@stu.pku.edu.cn>
-References: <20261213141907.3543705-1-haojiang@stu.pku.edu.cn>
-X-sashiko-severity: High
+To: jjc@jclark.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, dinguyen@kernel.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
+ muhammad.nazim.amirul.nazle.asmade@altera.com, matthew.gerlach@altera.com
+Date: Wed, 16 Dec 2026 12:20:01 +0000
+Message-ID: <179742360103.3136.12560598498853229820@kernel.org>
+In-Reply-To: <20261213131847.1084001-1-jjc@jclark.com>
+References: <20261213131847.1084001-1-jjc@jclark.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 3 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,279 +79,103 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new mask, synchronize_irq() and cancel_work_sync() sequence
-  in xgmac_stop() and xgmac_suspend() does not stop tx_timeout_work from…
-- [Medium] The patch removes the `if (readl(priv->base +
-  XGMAC_DMA_INTR_ENA))` guard and makes napi_disable() in xgmac_stop()…
-- [Medium] In xgmac_suspend(), cancel_work_sync() only covers the
-  interrupt-driven source of tx_timeout_work; the ndo_tx_timeout source…
-- [Medium] net: xgmac: TX queue woken after netif_device_detach() in
-  xgmac_suspend()
+- [Medium] In socfpga_gen10_set_phy_mode()
+  (drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c:470-473), each…
+- [Low] The DT binding
+  (Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml)…
 
 --
 
-xgmac: cancel tx timeout work on stop and suspend
+net: stmmac: dwmac-socfpga: fix FPGA PTP clock select on Arria 10 and later
 
-The patch masks XGMAC_DMA_INTR_ENA, synchronizes with the interrupt
-handler and cancels tx_timeout_work in xgmac_stop() and xgmac_suspend().
-It does this before napi_disable(), and it drops the INTR_ENA based NAPI
-test from xgmac_stop().
+On Arria 10 and later SoCs, altr,f2h_ptp_ref_clk now sets ptp_clk_sel
+(bit 0) of the shared emac_global/tsn_global System Manager register.
+Before, it set bit 8 of the per-EMAC control register. Bit 8 is renamed
+to ptp_ref_sel and is only set for MII/GMII/SGMII, ptp_clk_sel is never
+cleared, and a refused write is reported with dev_err().
 
-In xgmac_remove() it moves unregister_netdev() ahead of free_irq() and
-adds disable_work_sync() for the work item.
+Link: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/57900
 
-> diff --git a/drivers/net/ethernet/calxeda/xgmac.c b/drivers/net/ethernet/calxeda/xgmac.c
-> index a2410fba6be2e..864fb06332de6 100644
-> --- a/drivers/net/ethernet/calxeda/xgmac.c
-> +++ b/drivers/net/ethernet/calxeda/xgmac.c
-> @@ -1046,10 +1046,11 @@ static int xgmac_stop(struct net_device *dev)
->  {
->  	struct xgmac_priv *priv = netdev_priv(dev);
->  
-> -	if (readl(priv->base + XGMAC_DMA_INTR_ENA))
-> -		napi_disable(&priv->napi);
-> -
-
-[Severity: Medium]
-Without this guard, can napi_disable() run twice after a failed MTU
-change?
-
-xgmac_change_mtu() stops and reopens the device:
-
-	xgmac_stop(dev);
-	WRITE_ONCE(dev->mtu, new_mtu);
-	return xgmac_open(dev);
-
-xgmac_open() calls xgmac_hw_init(), which writes 0 to INTR_ENA, and then
-does:
-
-	ret = xgmac_dma_desc_rings_init(dev);
-	if (ret < 0)
-		return ret;
-
-If xgmac_dma_desc_rings_init() fails with -ENOMEM, napi_enable() is
-skipped. netif_set_mtu_ext() only returns the error and does not close the
-device, so the device stays up with NAPI disabled.
-
-The next ndo_stop (ip link set down, or unregister_netdev() from
-xgmac_remove()) then reaches the unconditional napi_disable() below. It
-would loop forever in napi_disable_locked() while holding netdev_lock,
-with rtnl held by the caller.
-
-Before this patch, INTR_ENA read 0 in that state and napi_disable() was
-skipped.
-
-The commit message says "cancel_work_sync() leaves NAPI enabled either
-way". That covers the worker, but does it also cover this
-xgmac_change_mtu() caller?
-
->  	writel(0, priv->base + XGMAC_DMA_INTR_ENA);
-> +	synchronize_irq(dev->irq);
-> +	cancel_work_sync(&priv->tx_timeout_work);
-> +
-> +	napi_disable(&priv->napi);
-
-[Severity: High]
-Can XGMAC_DMA_INTR_ENA be re-armed after the writel(0) above, so that
-tx_timeout_work is queued again after cancel_work_sync()?
-
-There seem to be three writers that can undo the mask before the driver
-stops TX DMA itself.
-
-First, the worker that cancel_work_sync() waits for ends with:
-
-xgmac_tx_timeout_work() {
-    ...
-	napi_enable(&priv->napi);
-
-	/* Enable interrupts */
-	writel(DMA_INTR_DEFAULT_MASK, priv->base + XGMAC_DMA_STATUS);
-	writel(DMA_INTR_DEFAULT_MASK, priv->base + XGMAC_DMA_INTR_ENA);
-}
-
-Second, napi_disable() now runs after the mask. A poll that is in flight,
-or one that completes while napi_disable() waits, re-arms the register
-without checking the return value of napi_complete_done():
-
-xgmac_poll() {
-    ...
-	if (work_done < budget) {
-		napi_complete_done(napi, work_done);
-		__raw_writel(DMA_INTR_DEFAULT_MASK, priv->base + XGMAC_DMA_INTR_ENA);
-	}
-    ...
-}
-
-Before this patch napi_disable() ran ahead of the mask, so this window did
-not exist. This path needs only RX/TX traffic during ifdown or suspend,
-not a TX timeout.
-
-Third, an xgmac_interrupt() that read INTR_ENA before the mask still
-writes to it. synchronize_irq() waits for the handler but does not undo
-the write:
-
-xgmac_interrupt() {
-    ...
-	if (intr_status & (DMA_STATUS_RI | DMA_STATUS_TU | DMA_STATUS_TI)) {
-		__raw_writel(DMA_INTR_ABNORMAL, priv->base + XGMAC_DMA_INTR_ENA);
-		napi_schedule(&priv->napi);
-	}
-    ...
-}
-
-Both DMA_INTR_DEFAULT_MASK and DMA_INTR_ABNORMAL include
-DMA_INTR_ENA_TSE and DMA_INTR_ENA_AIE.
-
-After napi_disable(), xgmac_stop() calls xgmac_mac_disable(). That clears
-DMA_CONTROL_ST, which stops the TX process and sets DMA_STATUS_TPS. The IRQ
-is still requested, since free_irq() now runs after unregister_netdev(), so
-xgmac_interrupt() reaches:
-
-		if (intr_status & DMA_STATUS_TPS) {
-			netdev_err(priv->dev, "transmit process stopped\n");
-			x->tx_process_stopped++;
-			schedule_work(&priv->tx_timeout_work);
-		}
-
-The worker that gets queued again starts with napi_disable() on a NAPI
-that is already disabled. Would it then loop forever in
-napi_disable_locked() while holding netdev_lock?
-
-If so, these paths look affected:
-
-  - After ip link set down, the next xgmac_open() blocks in napi_enable()
-    on netdev_lock with rtnl held.
-
-  - On unbind, xgmac_remove() disables the MAC while interrupts are still
-    live, right before xgmac_stop() runs:
-
-	xgmac_mac_disable(priv->base);
-
-	unregister_netdev(ndev);
-	disable_work_sync(&priv->tx_timeout_work);
-
-    That raises DMA_STATUS_TPS and queues the worker, which makes the
-    first case likely. disable_work_sync() would then wait forever on the
-    stuck worker.
-
-  - In xgmac_suspend(), the ST/SR clear (WoL) or xgmac_mac_disable() after
-    napi_disable() takes the same path. xgmac_resume() then blocks in
-    napi_enable().
-
-The commit message says:
-
-  "once the handler has finished, xgmac_interrupt() cannot queue the work
-  item again"
-
-Is this accurate given the paths above?
-
-Would one of these approaches be needed instead?
-
-  - keep the work disabled across stop and suspend with
-    disable_work_sync() and enable_work()
-
-  - mask and synchronize again after napi_disable() and after the DMA
-    stop
-
->  
->  	netif_tx_disable(dev);
->  
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+> index bd0886058fc11..29092b8ca824b 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
 
 [ ... ]
 
-> @@ -1862,8 +1864,10 @@ static int xgmac_suspend(struct device *dev)
->  		return 0;
+> @@ -464,22 +467,31 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
+>  	reset_control_assert(dwmac->stmmac_ocp_rst);
+>  	reset_control_assert(dwmac->stmmac_rst);
 >  
->  	netif_device_detach(ndev);
-> -	napi_disable(&priv->napi);
->  	writel(0, priv->base + XGMAC_DMA_INTR_ENA);
-> +	synchronize_irq(ndev->irq);
-> +	cancel_work_sync(&priv->tx_timeout_work);
-> +	napi_disable(&priv->napi);
+> +	if (dwmac->f2h_ptp_ref_clk &&
+> +	    regmap_set_bits(sys_mgr_base_addr, SYSMGR_GEN10_EMAC_GLOBAL_REG,
+> +			    SYSMGR_GEN10_EMAC_GLOBAL_PTP_CLK_SEL))
+> +		dev_err(dev, "cannot select the FPGA PTP reference clock\n");
 
 [Severity: Medium]
-Can the TX queue be woken again after netif_device_detach() here?
+ptp_clk_sel switches the PTP reference clock for all three EMACs. What
+happens when only some of the enabled EMACs have altr,f2h_ptp_ref_clk in
+the DT?
 
-netif_device_detach() clears __LINK_STATE_PRESENT and stops the TX
-queues. Nothing in xgmac_suspend() stops them again after the worker
-and NAPI have been drained.
+In socfpga_gen10_set_phy_mode(), the write depends only on this EMAC's
+property, and the bit is never cleared. So an EMAC without the property
+still gets moved to the FPGA clock.
 
-The worker that cancel_work_sync() now waits for wakes the queue
-unconditionally before it returns:
+That EMAC still programs its sub-second increment and addend from its own
+ptp_ref rate. Its PHC would then run at the wrong rate, like the 1/8 rate
+the commit message reports for a 50 MHz FPGA clock with a 400 MHz ptp_ref.
 
-xgmac_tx_timeout_work() {
-    ...
-	netif_tx_unlock(priv->dev);
-	netif_wake_queue(priv->dev);
+Also, only this EMAC is held in reset when the shared bit is changed:
 
-	napi_enable(&priv->napi);
-    ...
-}
+	reset_control_assert(dwmac->stmmac_ocp_rst);
+	reset_control_assert(dwmac->stmmac_rst);
 
-A poll that runs before napi_disable() can do the same from
-xgmac_tx_complete():
+socfpga_dwmac_init()->ops->set_phy_mode() runs for each EMAC at probe and
+again on resume. Probe order depends on deferred and async probe.
 
-	if (unlikely(netif_queue_stopped(priv->dev) &&
-	    (tx_dma_ring_space(priv) > MAX_SKB_FRAGS)))
-		netif_wake_queue(priv->dev);
+Could a sibling EMAC that has already probed, with its timestamp counter
+running, have its reference clock switched with no reset and no
+re-programming?
 
-netif_tx_wake_queue() clears __QUEUE_STATE_DRV_XOFF and reschedules
-the qdisc without checking netif_device_present(). sch_direct_xmit()
-only checks netif_xmit_frozen_or_stopped().
+The rule that "the property belongs on every enabled EMAC" is only in the
+commit message. The binding doesn't state it. The driver doesn't check it
+or warn when EMACs on the same System Manager disagree.
 
-So xgmac_xmit() can be called again while xgmac_suspend() clears
-DMA_CONTROL_ST/SR, disables the MAC or programs PMT powerdown. It can
-also be called after xgmac_suspend() returns. That would DMA map skbs
-and post descriptors to a TX ring whose DMA engine is stopped for the
-whole suspend, with tx_head advanced behind the hardware's back.
+Would it make sense to check this, or at least warn when the instances
+don't match?
 
-With this patch, a running worker is guaranteed to finish after
-netif_device_detach(). napi_disable() also moves behind
-cancel_work_sync(). Both wakeup windows are therefore wider than
-before.
+[Severity: Low]
+The binding in
+Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml describes
+this property as a phandle to the clock:
 
-xgmac_stop() calls netif_tx_disable() after napi_disable(). Should
-xgmac_suspend() do the same once napi_disable() returns, so the queues
-stay stopped until netif_device_attach() in xgmac_resume()?
+  altr,f2h_ptp_ref_clk:
+    $ref: /schemas/types.yaml#/definitions/phandle
+    description:
+      Phandle to Precision Time Protocol reference clock. This clock is
+      common to gmac instances and defaults to osc1.
 
-[Severity: Medium]
-Can ndo_tx_timeout queue tx_timeout_work again after this
-cancel_work_sync() during suspend?
+However, socfpga_dwmac_parse_data() reads it only as a boolean and
+ignores the clock it points to:
 
-dev_watchdog() takes tx_global_lock and checks netif_device_present(). It
-then prints the watchdog message and calls ndo_tx_timeout().
-netif_device_detach() only clears __LINK_STATE_PRESENT and stops the
-queues. It does not take tx_global_lock, and it does not stop the watchdog
-timer synchronously.
+	dwmac->f2h_ptp_ref_clk = of_property_read_bool(np, "altr,f2h_ptp_ref_clk");
 
-With a real TX stall, this interleaving looks possible:
+The phandle versus boolean mismatch, and taking the rate from ptp_ref,
+already exist on Cyclone V. With this patch the property now really
+switches the shared clock on Arria 10, Stratix 10, Agilex 7 and Agilex 5.
 
-CPU1                                CPU0
-dev_watchdog()
-  netif_device_present() is true
-                                    xgmac_suspend()
-                                      netif_device_detach()
-                                      writel(0, ... XGMAC_DMA_INTR_ENA)
-                                      synchronize_irq()
-                                      cancel_work_sync()
-                                      napi_disable()
-  ndo_tx_timeout()
-    xgmac_tx_timeout()
-      schedule_work(&priv->tx_timeout_work)
+That relies on two rules that only the commit message states:
 
-The worker then calls napi_disable() on the disabled NAPI and spins while
-holding netdev_lock. xgmac_resume()->napi_enable() would then block.
+  - the PHC rate still comes from the per-EMAC ptp_ref clock, not from
+    the phandle target
+  - the property must be present on every enabled EMAC
 
-The ndo_stop path is not affected, because __dev_close_many() stops the
-watchdog before it calls ndo_stop. The suspend path has no equivalent
-step.
+A DT that follows the binding text could point the phandle at the FPGA
+clock and leave the SoC dtsi's ptp_ref unchanged. Wouldn't that give a
+PHC running at the wrong rate?
 
-Is the napi_disable() hang that the commit message says is fixed for
-xgmac_suspend() still reachable through this path?
-
->  
->  	if (device_may_wakeup(priv->device)) {
->  		/* Stop TX/RX DMA Only */
+Should the binding be updated to describe how the driver uses this
+property?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213141907.3543705-1-haojiang%40stu.pku.edu.cn
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213131847.1084001-1-jjc%40jclark.com
