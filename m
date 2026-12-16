@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416540;
-	b=qtEbviMTlYQk97VuyjMny3DY4Lwc/C5iGhiYBgnTlHmfNCM9O9CSIcC5Vn311uvskK8C
-	 /r82Wn/nS+aFG+YIzNhBx1Hyf/HAzINpknDm6xsoui3FSx8muThOs43eTagRzS4q9GBbR
-	 kj3GFuRPnSqIxz+cNQJ6v1jHOGiRAScFbNnkpCie/QaQsPE2/mn33hDD1w8bfj34zjtmZ
-	 9oV3eJsloKX3Lf+X9d5S/omfBo6CTdLwdWN0Ebwp19Gkpx9DCQrJDqSIUkE1kgPRDQwr+
-	 ws7DAFsxNxQDdy2vtVnsc7/8o+BxPzd8zSKshaLCW6UZF4SpR8WTbGKDKaBVSvr/zzg==
+	t=1797416542;
+	b=l3mcMOgKtkGlqsi/THpEQEUwab/I24wRJ/QyEv1M5L3YDz1+X38goOeXvf+L0dQ0UcV2
+	 ICEARuqs+MJ40PaQlxqcBbUQl3/3ac3z2gFjbvZf+PgTxwDDaWnCacHZY7pLXfZhdOHSr
+	 8K/5Xys+z2iZE6VMVUTWk3XGbGvEb/7LhHum+NrnGfjEiQAfly31z95k6wok6/DQvgeXM
+	 MC82Uep9ZgQWEcXCszSxAXbMuISK55eP7tgIuMdgXtMdSu7JSH3YkrluTcc4ssRwdCcsP
+	 +5Mn5ejdfwH93hR9HFQx4XT1wr5vFuhwVcjfwwGXovfmXSYLUCm0dfR7A6prZ6DTl/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416542;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=OKSiNpnA0isEdkpbQEuCivsWD/t3HESW+XRrkQ1rh68=;
-	b=z0DsfpqiDrcgCGUcQoGMzX5s/dg4EYxZWr3DC+ixqJ0AFPrZUTC6pUPbar6Ctj7BDIHH
-	 CzjyoOZFL/nBkzSdpr/FI2s3oJwT0bHcCwaxS6YcYHMe8CECdVBHLRyWZxjXOt1/dDIoG
-	 w1hGDsc6MSrfsmtJW9hfra4BHbzseSEeDnJ3XrXvfef6t5pao2ouXBJMuBBFvyuNlUT0o
-	 sVIzAknFYpJB3xAotdKHfalZxjczCd+EwX5yIcgptkUGhKuyj50zYzQF3o7OHxWaY1jml
-	 FICH99LAp8TMZ2vAXlRSMHhazbpoItfq1EtSUKmjMcFxiA0JFujjAdYDPlGuGY9YjtA==
+	bh=ju1bcwv2G3rTXt8rmgYY6KR4Vis8zh/8XPm0B8wZ6vU=;
+	b=gDI1vbe8oU3dixMOGpQ9PEjs6jIQCGcotk+fHZ6bahFncGw+7kEtljYJawBuBeAaeisq
+	 yXWRiGozcrC9SdUL+1WKllDpMDTnATm4ITpmU8nsOeiNWmYVk9D8X2pYJ9buUze6aqy6P
+	 LxBCxLZQEHy8H1icDonLxwHZlzDOzFsVtbomrNXRHr4mHmQVN8pU0zhwToHIJDjO8hU8D
+	 SeohbTH7nR2EQlir1LNGIIr8NBXxzHJ8Wl/7Er9TWQ+GK462ax4WlEm0+5OmywVCeLiNP
+	 f42JDchccKQZn9cwHa9sRR9Q2H4gGtslV/mNvOOrCMKTx2GJGFVf1G9tosauUrXsfrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WLWtkDuS;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Tyz868Dm;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E858F606A32F;
-	Wed, 16 Dec 2026 10:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E858F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED4D606A697;
+	Wed, 16 Dec 2026 10:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED4D606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WLWtkDuS
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Tyz868Dm
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jq92b2rhGzNlfr;
-	Wed, 16 Dec 2026 11:22:15 +0100 (CET)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq92g0qBrzKmwG;
+	Wed, 16 Dec 2026 11:22:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416535;
+	s=MBO0001; t=1797416539;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OKSiNpnA0isEdkpbQEuCivsWD/t3HESW+XRrkQ1rh68=;
-	b=WLWtkDuSRoJHLKRtKwAhDlwLiTgLjgzCDQTRSzhrUQZQ3smKB0o/aMcMdbCNufi/5Qwd1K
-	a0/wSU0yFD/5Y1aOA/GwwDhTR7U5reYigcWJOm4mSrW8uOE5Tvu1VXYwQKrO6W6KiK46Xk
-	XqYI4l+duZDqepVNzxwXANqQFQa/wxVbRx3N4ZW4jBYHTknVJd1fisDVUTxeyo5aU8UHUz
-	cTrADGVm4suI/fMU1/xyEvewMZZl5E40vHJPae2K2EohSKEKlwcyeMKqQyH1mNqoJAk92q
-	+Ws4dVHy+0axhJPNE4KVyis8EacSPbwc5qtnGbfDhhZ5PLdySpTLQ8ygB8znlg==
+	bh=ju1bcwv2G3rTXt8rmgYY6KR4Vis8zh/8XPm0B8wZ6vU=;
+	b=Tyz868DmkcjEBH/GQLzG1bh5t53lqoMIsBlTWAC1aZf24Ra7TG+2O1N6cXJXtl55krFHSn
+	8uQU44Z+CoCRR1erPV+Ny1iqzdnZEo3FgUoBxORINiX9itrbdS4gCuPuDkHuDhLdbTT/J/
+	fuWU0PFxtuACt54Fc8f0pEOOYRji9l5plydTsa3z+XBR9jn10qhOwmHAHdDRcspqdjv/y8
+	fepuYdo5n7uDb3cEKVIa1pxgvPcbUxKzMZ7c9S+X9EnL3rajnlGd7iLroIrg6sK5iw5Xgk
+	YBjsoIHf5VPEVRB41JKGFx2vuulm5SaGD7SExcJ0cW3yZM0Da6CkzeZhWC61PA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,12 +82,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v8 2/6] igb: don't touch rings that don't exist when disabling an XSK pool
-Date: Wed, 16 Dec 2026 11:21:53 +0100
-Message-ID: <20261216102200.2576340-3-antonio@mandelbit.com>
+Subject: Re: [PATCH net v8 3/6] igb: fix RTNL assertions when resuming from runtime suspend
+Date: Wed, 16 Dec 2026 11:21:55 +0100
+Message-ID: <20261216102200.2576340-5-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179726491677.3136.10547350945920181271@kernel.org>
-References: <20261210153450.1913294-3-antonio@mandelbit.com> <179726491677.3136.10547350945920181271@kernel.org>
+In-Reply-To: <179726491883.3136.7682180599729390562@kernel.org>
+References: <20261210153450.1913294-4-antonio@mandelbit.com> <179726491883.3136.7682180599729390562@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,20 +98,24 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq92b2rhGzNlfr
+X-Rspamd-Queue-Id: 4jq92g0qBrzKmwG
 
-> While the device is runtime suspended, num_rx_queues is 0. This path then
-> skips the ring teardown and goes straight to xsk_pool_dma_unmap(). Can a
-> concurrent runtime resume pick up the pool while it is being unmapped?
+> Can the queue count update be lost if __IGB_DOWN is set when this work
+> runs?
 
-In v9 the resume patch comes before this one, which now only handles the
-missing Tx ring with VFs. A backport of it then doesn't add that window.
+Right. In v9 the work item checks whether resuming worked and for
+q_vectors instead of __IGB_DOWN, so the counts are still set during PCI
+error recovery.
 
-> Can this load of rx_ring race with a runtime resume?
+> What state is the device left in if this netif_set_real_num_queues() call
+> fails?
 
-Same answer: closed by the resume patch, which comes first in v9.
+That needs an allocation failure while raising the counts after an
+earlier fallback; I've left it logged.
 
-> This isn't a bug introduced by this patch, but does this gate cover a
-> runtime resume that fails?
+> Does runtime resume still hit an RTNL assertion here?
 
-Handled by the resume patch, which comes first in v9.
+Yes, since dfaf57ef99cf (7.3), which the 6.18 kernel I tested on didn't
+have. In v9 the assertion moves from igb_write_rss_key() to the place
+in igb_set_rxfh() where the key changes; reproduced and checked with the
+RSS key commits backported.
