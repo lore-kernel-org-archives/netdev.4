@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416637;
-	b=JP1tXFA8t0Ad6/YpyVNGdlIJgg/qo/AYEx3rE8A6w14bEPECpX2LEfuxO41CAHCV9dhB
-	 AimGt1AUWa5NAfRuSwbSUp/hAd924W2mO/99uwUnpcJH6ylNCupmnxgniUYbeysmn6Ijk
-	 Lk0nGhan9QtyP/QFVz2rad82gZDpsspIa0VRzDVJbMkWUB3LJs0B4BkAP98D7SksUo4QE
-	 YBe3x9Lx1+nBvV0/Ive/EZMDLHNgRykkXhthL6B6GDD2gJyWrWUR/TmAN2jumenjqpdJn
-	 lgamP3raR7M17NguWw0rp83Fpk/u6LhkZOz2spregxLtfbPWcdbHOm1IhcXcv135DvQ==
+	t=1797416643;
+	b=Fn++x9E1uP+1PAmPyqXISv2ZCZ49YSDFvydmtqAfFY9BdD0Jn0087K19n0Tz+PZ/TpkL
+	 MD0peFmgmGbiU/nKAloq/FwCevuGAWzmmEaVeXk0okDJnePXe7VX1qo/TOUJq7+VyZhHu
+	 5Eor8/xXOb5W5DDv+3ZJon42ySaW2ix3BIymaoOs/pDBtEIveP3N0r2Xf8CRPlMREXzgm
+	 cNlv+x7VyQMXSpArpALwCL6IhQ5cYLL6B+B/u2t2gb4bg+Q7wX9qYGHQhFCyLbYPF7pjD
+	 CMpe10/yE+B2qZBFCPPVbM1QDz67phZJRoxj+piZvgZQ8JRRBULpL7xWaShcfbj6eyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+gwO+jnshJi+jJOx7J2VzTwTu9qxnRXPj0ftFtsHnLc=;
-	b=Afbbe6edoETl1RLJLo0qL8cGHN1NMrB7y4ojhMzn8ILYe1wKZZ8UTviWeNLsNT9nJ6aq
-	 7PY0YfvjHI3qh93JGAkCBNCne0VsA0FONvu2ifBWuPgdFsDtIohAdj1RdPq+nrH29d5ZW
-	 yGiiQKsKMoLk2p+pcd80cnMhBGahIYnIbLk2vdP6GkYicYe0vM5FboZtWWU0hZ4notFUs
-	 1ZTRcUxn8Bi0Ih54S/ZoKRGlkM/MW8w0stXIlsXir7Khz8zSWr+lAKpf+SvuHYBHCizN0
-	 6zcYRDfb6tUo5ijbbhScKL+qOfGCoG9HyGwQuEi2Ua9hAH/Elgjr7Y1jc5aeV5/7t9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416643;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=b06DoAoH4kSk+TYoQSA1iT0qA+cznLICPCgGOc5fYcg=;
+	b=Yiv/LL4IUu8WA9HSAI+sq3DXenc02oORpl4vdfuhUP+CbYuo/tQ4j7YvLnx/aS+y0Rmg
+	 OhCyXhZWghy2tSngIDitjpbJRS/oJWaNaUee1a7+bT3vdKvdroQyMcWUt3OH/1QgzXJib
+	 sTjAHuVU2aHVPIi4AJsrlPgGuvOjXb7Xm+HPYJw4Y7pqvneWE+ocYHjAO6G3G9xy5U2WM
+	 fJ37J4AhHjPIxTwdI3KPO2w3of8uXvmlTpKDJpRoU/3pVk3B+8ElPoxyJOYG13GtcYiue
+	 6yNnhzKuO3kG3a0bOvrPFF+apJ009yRnWjsJeiJFLaEFfaUkpaFEV2RCOUa636yx1hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PhzovO7r;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lgUPav73;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC01606CB23
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:23:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC01606CB23
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3FB60A263F;
+	Wed, 16 Dec 2026 10:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C3FB60A263F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PhzovO7r
-Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so511049a91.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:23:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797416636; x=1798021436; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+gwO+jnshJi+jJOx7J2VzTwTu9qxnRXPj0ftFtsHnLc=;
-        b=PhzovO7rnBW/Gb2SAOycnfK5XiTZ/QD70Hk+dqvJwqiiRm9st/QD+QQ4YB1RTi1LyJ
-         23hy2CIQLLvObUw4wqG0s6lBOoMLa1md9yxXUX+ZuE9QTGxqhxqK/rLQzjE/CILzCwy+
-         VmLg38XizIT3sGB46198IxpproplE6OUBry9zJfY/AahvDiZhuhXEBpqMGKyogJNvA00
-         2CXOhvzmYRGhTXP01b0t9FbPB5RxeuO5WdfCQdzsGU+yFW86aYDXn+4BfHW2lz/EOVwm
-         3dPkwq6uaOQLwABs++vlXSx1OGUQuUQJn7cidApN2lq85pc8tJmsIlQ1/NlRLR74vBHf
-         5sPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416636; x=1798021436;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+gwO+jnshJi+jJOx7J2VzTwTu9qxnRXPj0ftFtsHnLc=;
-        b=YROJLYyNtbVJeJQ2W0odABu6AhVbM4ULk9VBSInpoR3RairTz8w3cfHRRyCaWSWgzl
-         NQvAeey6VZWgUNj13+cSJ8HBtA5gRHUP41n1FlyLXmzu3RQDvoHQ6EUK/6hekr0UdyNj
-         GuFXyq6qECyOHb9kpEov071ffmUH2SqX+XTVU4+Nrqvh7T9ZrapdfeQD3FCRoLl1v72y
-         zOFA6Wk3wH8IOKRKKWF5kEpkfAQQww+3Vf6hayLZywgpYiPyI7+Acu7o8MvsMoXmpCZI
-         6AuvhrmNZEm1EzQ3INkrBo19sSVF3eOLCkhIuZAnCBFzoV6bqIqQBojBVbQH8r6yALSr
-         7wDw==
-X-Forwarded-Encrypted: i=1; AL+hErEf90WWz8x+OVfq2dQxGmwV5saxJkWT0ATLpc3uAJ7eBLZrVI1xsoJ9cjWGkcsgJ0cxzWAcDU8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXy1Au61a225DR2GYytxJXTEYCM7Ezq0cjkFsbs4g5fEoymMsg
-	UFO0gxgyxh3e059kAmsJiCwJ3jNxzEm8745MG63NuLJ4CfhlSliOscQ=
-X-Gm-Gg: AZFdTZea9aroN/Lw1V9GvHVAFidMo9KyWZRgbrp7WHLtztVIzb2yxoZjT2+f54EtllR
-	2Txi3wGLoUPtiEcaxVe2bCGSpjGnNCe62J7tcpZGNORxXzq2Be0q8fvOdESbBw9IBFD9PbEUkM9
-	iEkX9Nl3XjRzQvmlK91wiXsLu0oed/LsvuJae9C1bSFWmJs4hk4QLf88fOKvnBFgRMvTaf92aXm
-	FFhZ/8UKX/bwi9lKYsnE87zzzTkC0flqobhmg7RP5rpAucvTcurb4osPKumDVxEu0s8JZCU2d5R
-	QutjptTY6A1GAZPEyZdKLfpgVA5I1tSea8J2dIriR2qnUnJo3xD5Jx7rmUu03LBe0O9vPjuzyD7
-	NjYN+P1kM+DWTlYtJ6U5+A6J+Wu+6XQ/Qd9zsZOxpCKt1WrtexuGhx/b/ESm2A9fzKTWYgSkZSQ
-	ihioeyYf4xvOgXwYGaKrSUZd8/B424Wn0F7aFK8kZCTVvR0ByYaa2bUfTJI5f6tTWR4iJXeLvoz
-	Kmax2FKr0zQoCPLdRVrGjKmcWR5MqzGHjDe4Yqm5dQbmlMGlkzjr/JRcK1joEQUTy2C1R4Fotrt
-	Fhx2WKiBKwb/T1esTlHa4/whStS1eBs6BzVwAzY13fIF
-X-Received: by 2002:a17:90b:574d:b0:3b8:b407:3d1 with SMTP id 98e67ed59e1d1-3b9460225eamr2484679a91.20.1797416635959;
-        Wed, 16 Dec 2026 02:23:55 -0800 (PST)
-Received: from localhost ([2a09:bac1:36c0:108::1c5:146])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf7cc1fsm2212739a12.21.2026.12.16.02.23.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:23:55 -0800 (PST)
-From: Murali Krishna <muralikrishna2444b@gmail.com>
-To: elder@kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lgUPav73
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq94c061pzKnWC;
+	Wed, 16 Dec 2026 11:24:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797416640;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b06DoAoH4kSk+TYoQSA1iT0qA+cznLICPCgGOc5fYcg=;
+	b=lgUPav73djqeVsB4M6S4OYLM0O9GI86GLHjMofrfgDJqxh0HYvp0G91TgT7dfd9LZEMpgo
+	ZT1BdgN9dGr7LusEuYzh1UMjZgW3417fXzUUv4EjxX7kpmq6B2KhT5cCdEXtqj6sUbYBvs
+	atR2yMW/cA10Q8JH8avSfnMenx65kl8F0WezM4hxktTmZYBfPxFLOL/ccr8blVN/aIIsXD
+	/3KzP1cLst18muaFzKBlk588oRDhpBbizwJPSDN7NzMRtmlHwPWt58xgyht4CACf5Tyc+J
+	EVLrJy2RDv6MvyCyY1W3bw2dYLWKt1W2depD5emvLfXEk++o1ZHP+9sw09ICKA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
 	netdev@vger.kernel.org,
-	Murali Krishna <muralikrishna2444b@gmail.com>
-Subject: [PATCH net v3 4/5] net: ipa: ignore BYE before the modem's node is known
-Date: Wed, 16 Dec 2026 15:50:30 +0530
-Message-ID: <20261216102231.10232-5-muralikrishna2444b@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216102231.10232-1-muralikrishna2444b@gmail.com>
-References: <20261216102231.10232-1-muralikrishna2444b@gmail.com>
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v9 5/6] igb: keep the stack's Rx queues that still have an XSK pool
+Date: Wed, 16 Dec 2026 11:23:43 +0100
+Message-ID: <20261216102346.2580138-6-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
+References: <20261216102346.2580138-1-antonio@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,157 +98,111 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jq94c061pzKnWC
 
-ipa_server_bye() now ignores a BYE for another node only once the
-modem's QMI service has been seen. ipa_qmi_setup() adds the IPA QMI
-server before it sets up the client handle, and nothing in the driver
-orders the modem's INDICATION_REGISTER request after
-ipa_client_new_server(), so the modem can register for the
-INIT_COMPLETE indication first. A BYE for another node in that window
-still clears indication_requested, so ipa_qmi_ready() never sends
-INIT_COMPLETE or calls ipa_modem_start(), and the modem network device
-is not created until the modem restarts.
+When igb lowers its queue counts by itself, after a fallback from MSI-X
+to MSI on resume or when enabling VFs, xsk_get_pool_from_qid() doesn't
+find the pool of a socket bound to a removed queue anymore. Disabling
+it then fails ("Failed to disable zero-copy!") and the pool's DMA
+mappings are never unmapped.
 
-Record the modem's node when it first shows up: always from its QMI
-service in ipa_client_new_server(), and from the INDICATION_REGISTER
-and DRIVER_INIT_COMPLETE handlers while no node is known yet. Any local
-socket can send those requests, so a request from the local node never
-sets it. Compare a BYE against the recorded node, ignore any BYE until
-a node is known, and forget the node when the state is reset.
+ethtool refuses to remove a queue that still has an XSK pool, but igb
+can't refuse a VF enable or a resume fallback. Keep the real Rx queue
+count up to the highest queue that still has a zero-copy XSK pool
+instead, so that the pool can still be disabled, and lower it at the
+next open. Copy mode pools don't need the driver to be disabled. The
+Tx count follows the device: an XSK pool is always bound to both an Rx
+and a Tx queue, and the lookup finds it through the Rx one.
 
-None of the state ipa_server_bye() resets is set for the modem before
-its node is recorded: indication_requested is set in the same locked
-section that records it, modem_sq together with it, and modem_ready only
-by an INIT_DRIVER response with no BYE since it was sent to that
-modem_sq. So a BYE that comes before then has nothing to reset. And once
-the modem has sent a request, its own BYE is handled even if its QMI
-service was never seen, so a modem that registers for the indication and
-goes away early doesn't leave indication_requested set for its next
-boot.
+To disable the pool of a kept queue, whose rings may not exist, it needs
+"igb: resume the device before changing XDP or XSK settings" and "igb:
+don't touch rings that don't exist when disabling an XSK pool".
 
-Alex Elder pointed this case out, and the Sashiko AI review suggested
-recording the node from the requests. This is build-tested only (arm64
-with W=1); I have no IPA hardware.
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket,
+bound to queue 2 when enabling a VF, and to queue 1 across a runtime
+resume forced to use MSI with a single queue (with a test hook): closing
+it warned and leaked before, not anymore.
 
-Fixes: 530f9216a953 ("soc: qcom: ipa: AP/modem communications")
-Suggested-by: Alex Elder <elder@kernel.org>
-Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org # 6.14+
+Reported-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
- drivers/net/ipa/ipa_qmi.c | 36 +++++++++++++++++++++++++++++++++---
- drivers/net/ipa/ipa_qmi.h |  8 +++++++-
- 2 files changed, 40 insertions(+), 4 deletions(-)
+v9: tell zero-copy pools by pool->dev, as igb_xsk_pool() does, rather
+than by pool->umem->zc, and say so in a comment; the message names the
+patches it needs (Sashiko)
+v8: the comment in __igb_open() mentions the kept Rx queues (Sashiko)
+v7: no changes
+v6: only zero-copy pools keep a queue: copy mode pools don't need the
+driver to be disabled (Sashiko); dropped Janis's Reviewed-by
+v5: new patch (Janis)
 
-diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-index 53e8a5e7f1ec..413ba524d3cc 100644
---- a/drivers/net/ipa/ipa_qmi.c
-+++ b/drivers/net/ipa/ipa_qmi.c
-@@ -153,6 +153,26 @@ static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
- 		dev_err(ipa->dev, "error %d starting modem\n", ret);
+ drivers/net/ethernet/intel/igb/igb_main.c | 35 ++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 093bbf4..1e8972f 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -4173,6 +4173,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
+ 	return 0;
  }
  
-+/* Record the modem's QRTR node.  Called with ipa_qmi->mutex held. */
-+static void ipa_qmi_modem_node_set(struct ipa_qmi *ipa_qmi, u32 node)
-+{
-+	ipa_qmi->modem_node = node;
-+	ipa_qmi->modem_node_known = true;
-+}
-+
-+/* A request from @sq may tell us the modem's node before its QMI service
-+ * has been seen.  Any local socket can send us a request too, so take the
-+ * node only from a remote sender, and only while no node is known; the
-+ * modem's QMI service always sets it.  Called with ipa_qmi->mutex held.
++/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
++ * refuse when it lowers its queue counts by itself, so keep the stack's Rx
++ * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
++ * count once it's gone, at the next open.
 + */
-+static void ipa_qmi_modem_node_from_request(struct ipa_qmi *ipa_qmi,
-+					    struct qmi_handle *qmi,
-+					    struct sockaddr_qrtr *sq)
++static int igb_set_real_num_queues(struct igb_adapter *adapter)
 +{
-+	if (!ipa_qmi->modem_node_known && sq->sq_node != qmi->sq.sq_node)
-+		ipa_qmi_modem_node_set(ipa_qmi, sq->sq_node);
++	struct net_device *netdev = adapter->netdev;
++	unsigned int rxq = adapter->num_rx_queues;
++	struct xsk_buff_pool *pool;
++	unsigned int i;
++
++	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
++		pool = xsk_get_pool_from_qid(netdev, i - 1);
++		if (pool && pool->dev) {
++			rxq = i;
++			break;
++		}
++	}
++
++	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
 +}
 +
- /* A QRTR node has gone away; the modem's, if it shut down or crashed. */
- static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
+ static void igb_link_queue_napis(struct igb_adapter *adapter)
  {
-@@ -162,10 +182,16 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
+ 	int i;
+@@ -4196,9 +4219,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
+ 	rtnl_lock();
+ 	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
+ 	    adapter->num_q_vectors) {
+-		if (netif_set_real_num_queues(adapter->netdev,
+-					      adapter->num_tx_queues,
+-					      adapter->num_rx_queues))
++		if (igb_set_real_num_queues(adapter))
+ 			netdev_err(adapter->netdev,
+ 				   "error setting real queue count\n");
+ 		igb_link_queue_napis(adapter);
+@@ -4265,12 +4286,12 @@ static int __igb_open(struct net_device *netdev, bool resuming,
+ 	if (err)
+ 		goto err_req_irq;
  
- 	mutex_lock(&ipa_qmi->mutex);
- 
--	/* We get a BYE when any QRTR node goes away, not just the modem.
--	 * Once we know the modem's address, ignore the others.
-+	/* The server handle is set up before the client handle, so a BYE
-+	 * can arrive before the modem has sent us a request or its QMI
-+	 * service has been seen.  None of the state below has been set for
-+	 * the modem then, so there is nothing to reset.
+-	/* Notify the stack of the actual queue counts. This needs RTNL: on
+-	 * runtime resume igb_rtnl_resume_task() does it.
++	/* Notify the stack of the queue counts, keeping Rx queues that still
++	 * have a zero-copy XSK pool. This needs RTNL: on runtime resume
++	 * igb_rtnl_resume_task() does it.
  	 */
--	if (ipa_qmi->modem_sq.sq_family && node != ipa_qmi->modem_sq.sq_node)
-+	if (!ipa_qmi->modem_node_known)
-+		goto out_unlock;
-+
-+	/* We get a BYE when any QRTR node goes away, not just the modem */
-+	if (node != ipa_qmi->modem_node)
- 		goto out_unlock;
- 
- 	/* The modem client and server go away at the same time */
-@@ -177,6 +203,7 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
- 	ipa_qmi->indication_requested = false;
- 	ipa_qmi->indication_sent = false;
- 	ipa_qmi->modem_gen++;
-+	ipa_qmi->modem_node_known = false;
- 
- out_unlock:
- 	mutex_unlock(&ipa_qmi->mutex);
-@@ -211,6 +238,7 @@ static void ipa_server_indication_register(struct qmi_handle *qmi,
- 				ipa_indication_register_rsp_ei, &rsp);
- 	if (!ret) {
- 		mutex_lock(&ipa_qmi->mutex);
-+		ipa_qmi_modem_node_from_request(ipa_qmi, qmi, sq);
- 		ipa_qmi->indication_requested = true;
- 		ipa_qmi_ready(ipa_qmi);		/* We might be ready now */
- 		mutex_unlock(&ipa_qmi->mutex);
-@@ -242,6 +270,7 @@ static void ipa_server_driver_init_complete(struct qmi_handle *qmi,
- 				ipa_driver_init_complete_rsp_ei, &rsp);
- 	if (!ret) {
- 		mutex_lock(&ipa_qmi->mutex);
-+		ipa_qmi_modem_node_from_request(ipa_qmi, qmi, sq);
- 		ipa_qmi->uc_ready = true;
- 		ipa_qmi_ready(ipa_qmi);		/* We might be ready now */
- 		mutex_unlock(&ipa_qmi->mutex);
-@@ -491,6 +520,7 @@ ipa_client_new_server(struct qmi_handle *qmi, struct qmi_service *svc)
- 	ipa_qmi = container_of(qmi, struct ipa_qmi, client_handle);
- 
- 	mutex_lock(&ipa_qmi->mutex);
-+	ipa_qmi_modem_node_set(ipa_qmi, svc->node);
- 	ipa_qmi->modem_sq.sq_family = AF_QIPCRTR;
- 	ipa_qmi->modem_sq.sq_node = svc->node;
- 	ipa_qmi->modem_sq.sq_port = svc->port;
-diff --git a/drivers/net/ipa/ipa_qmi.h b/drivers/net/ipa/ipa_qmi.h
-index 8016d9344ac1..6d0415953af2 100644
---- a/drivers/net/ipa/ipa_qmi.h
-+++ b/drivers/net/ipa/ipa_qmi.h
-@@ -18,9 +18,11 @@ struct ipa;
-  * struct ipa_qmi - QMI state associated with an IPA
-  * @client_handle:	Used to send an QMI requests to the modem
-  * @server_handle:	Used to handle QMI requests from the modem
-- * @mutex:		Protects @modem_sq and the readiness flags
-+ * @mutex:		Protects the modem's node and address and the readiness flags
-  * @modem_sq:		QMAP socket address for the modem QMI server
-  * @modem_gen:		Counts the modem's BYEs, so a stale INIT_DRIVER response is ignored
-+ * @modem_node:		QRTR node of the modem, once known
-+ * @modem_node_known:	True once the modem's node has been recorded
-  * @init_driver_work:	Work structure used for INIT_DRIVER message handling
-  * @initial_boot:	True if first boot has not yet completed
-  * @uc_ready:		True once DRIVER_INIT_COMPLETE request received
-@@ -40,6 +42,10 @@ struct ipa_qmi {
- 	u32 modem_gen;
- 	struct work_struct init_driver_work;
- 
-+	/* The modem's node, from its QMI service or its requests */
-+	u32 modem_node;
-+	bool modem_node_known;
-+
- 	/* Flags used in negotiating readiness */
- 	bool initial_boot;
- 	bool uc_ready;
+ 	if (rtnl_held) {
+-		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
+-						adapter->num_rx_queues);
++		err = igb_set_real_num_queues(adapter);
+ 		if (err)
+ 			goto err_set_queues;
+ 	}
 -- 
-2.43.0
+2.56.1
 
