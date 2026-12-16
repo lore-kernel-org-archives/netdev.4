@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385215;
-	b=kYatpN4VRakE4VwRA5l2m4oA+/Xx/CXpNQIsRhjpMMA5jhRM6kEgHjCUWeP4lsshHW+N
-	 qsiqlmWj17YW9vzQo73H1pqzGFiSBkwKV6O+GrsiUMFPbQCNbFa39QPMjlCS3OAtlDIx8
-	 s9OwJ3pp3q0ZC/GDLAaqxiw8SUjE/X86wy0kushfe1L4Cwwm+szrIkJ+Q6KNj4JysZ97W
-	 Znr/dFMAXxm91dnrX0k/16GfXbMsH+5rNhcipVqQ/YKvU72cdrKq3agd4olnS7p5AUtmU
-	 +X/jhoNFzD03OPv9kwhyOz0GJhWQmnYctHjNGYZgYsIoxWba+iRSaDA7W7GmiG4ijkw==
+	t=1797385213;
+	b=VbHIssnsugKdcIoqnxKJ921b9yA20BqPRyltjBFMQhw5RT7fYCDdJpA/cw9PUriGoarj
+	 x53D6gHdxPMenKbfIqPs89/Gty2MpiWneW2PUU7VTkacXsYkZsG2hgjvwCr5nsZwqVRgN
+	 M7EzV1mCJ3AbI6fOSDq0CtKLr+bHmKyFUYeeyHMfGTkNb+FlRh1+QmIShlLgcM5uKNUpT
+	 tIZDUOPYMofCP8y4wrJxj0iy3jwmv7gsF7fcsn7FumK5j6UDcQRFFacNZFGhkW+bC+Bnz
+	 jORZvtJOpNKNT9ElbHDW8y1KBs9ujV919CsZtESUdp7hITREDYc+OsgXR96poHyaTcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385213;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=2sE8+UgxV6c3x7HEoHEW1bVNx7jSfUNZsnEDWDW5Pm8=;
-	b=zKsOlw1eMiogvNGuz62wgo7deMTBP8k/NYEUlo96SVvbq8A+d3D+MpoLLRF/gXeE5GBG
-	 dGepdo0tKTSmMVqgoUg1V/iAbz43nDEQ/UvBVu9u9p57Mn0Mqj34tdiPLUyYtPOMc2EWF
-	 f60S11mw1xSkpfgXR9RpoQKki9H/x632L2UnW/O0oHcLxPNJ9CJspVS7EUa9brS81Rt3v
-	 EYhYKo3dBaIqia0MxPK7Ggv2DBtUy09zrTHY3Oi//0AcJykX1osn7jTBpTH6dOMIhzTUj
-	 FXtJO1yse6xq6y1GBURiDqbcy14dSZCCFdt5uEcOvgNiigEuZnWNQNEE0A1mGkBv+7w==
+	bh=2yhorF1D7x49jc6OG7GYlOJoOgGlaGbA39/E0N/Wzng=;
+	b=b83jxn964WcxctDZ/DIQkH/N6cHSGPd50DZZcI3/gsiw2Qfzw/YeBP6mc1ZtN11cCWbC
+	 o+XU5HU2AIDt0hkXJmFhB7h/vyr/J+ESE4KRYhyTKQGiMKsBCyePQBAhILV2y+5i7dxOC
+	 hGfqRDxJrqE0uP68KLbbOIE1t1buCpXm/tsQh9iKVB+aQ1lETEMui9qFenlKOyNhSu+GU
+	 YcuaDA3ucZzOIfYJeWZ7NftC0R/AOj9YNfaSWBgfAim/+ch2JwLuEsPHnCfsEXQhY0I+2
+	 aWr2ywkxLmB6mwsNqMRnGbLqti5c2UIAJtqMCUsdE0ONeo43M+Z5LPxlcJ/9mpuBGVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhb6OMkl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXZ4Zi4f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52721606A32C;
-	Wed, 16 Dec 2026 01:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C244B606A31F;
+	Wed, 16 Dec 2026 01:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhb6OMkl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDEF11F01562;
-	Wed, 16 Dec 2026 01:40:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXZ4Zi4f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617A41F01562;
+	Wed, 16 Dec 2026 01:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385214;
-	bh=2sE8+UgxV6c3x7HEoHEW1bVNx7jSfUNZsnEDWDW5Pm8=;
+	s=k20260515; t=1797385213;
+	bh=2yhorF1D7x49jc6OG7GYlOJoOgGlaGbA39/E0N/Wzng=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=mhb6OMklHFCCfZhe/R3RreTTmICI2blIcaa0JfknmIGIBrJtY61MJ3nvtdAL5JASj
-	 rwX/AFg+PTXZInw/Gr170hWVHVG2Mh5m0A13DaCBUGtzHMUl4EKYVd+ZVxGoDcC6yE
-	 hTDOZhVtQwR+wy0pkAU2SC4qlT8DHvrnn/odhg/nC0wQ3/QCzoSs4+Uyt/kGLHwwOX
-	 RacHO+29zwBBA3RXWzBfhS0qzuyLvI6QrK/Pmf4Ria0k2cEPAFV+7a5S149t9sPLXz
-	 /4Ga0NuRxPk9LElIuzEToXc1X6nuY5wWAK7/xnStv7vL9Dr2FIGjR6U6KH96jQcwdr
-	 WZHMwmg7fpe5g==
+	b=kXZ4Zi4fc5aeVuvdbkj0wwiY5nggfUFXX1kMYGvySfECEIleU3XeKk3ZTkHZ7QK6C
+	 XJ1MZ/lpTOBWYuXk7/2yW2RhB1qW8K9XSyhudril65Yb8s6cfuyDzU9cyFU0fFLUpS
+	 yH/dwvjpx9SeC/RDXT3H+hNiCI4u42VyedciMTgBEbW4RDshVvhNwil+iABCtyWi4C
+	 HEazqz5u8tWKQc8D7TNKzwdKJ8+9VeJX6LioxW+cWNj9S1QP97vXdYrPxX9/eUWQRB
+	 khUEwZCmxqgrzIC8I17pEN850m3UZENjw80EtWcrP86qMXPl1S/1TCr28EGmEAsOYh
+	 YMC5rXu3ptVOA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B89392ED32;
-	Wed, 16 Dec 2026 01:40:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A65392ED32;
+	Wed, 16 Dec 2026 01:40:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/mlx5e: TC,
- reject tunnel keys without a tunnel device
+Subject: Re: [PATCH net-next v2 0/2] net: bcm4908_enet: fix filling the RX
+ ring in
+ open()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179738521339.786282.9139630378519454851.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 01:40:13 +0000
-References: <20261211071934.1730398-1-acassen@corp.free.fr>
-In-Reply-To: <20261211071934.1730398-1-acassen@corp.free.fr>
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, vladbu@nvidia.com, roid@nvidia.com,
- jianbol@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+ <179738521189.786282.10653067446693034763.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 01:40:11 +0000
+References: <20261210205822.701768-1-kudzo51@gmail.com>
+In-Reply-To: <20261210205822.701768-1-kudzo51@gmail.com>
+To: Kordian Chmielewski <kudzo51@gmail.com>
+Cc: netdev@vger.kernel.org, f.fainelli@gmail.com,
+ florian.fainelli@broadcom.com, rafal@milecki.pl,
+ bcm-kernel-feedback-list@broadcom.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 11 Dec 2026 08:19:33 +0100 you wrote:
-> The list of supported keys accepts the tunnel ones but only tunnel devices
-> parse them. On any other device these keys are silently dropped from the
-> match. Following rule is offloaded as a match on all IPv4 traffic:
+On Thu, 10 Dec 2026 21:58:20 +0100 you wrote:
+> Two fixes for open() that the cover letter of the RX buffer series, now
+> in net-next, said would follow [1].
 > 
->   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->       enc_key_id 5 action drop
+> That series went to net-next, so these are sent there as well. Both
+> bugs are old: the first goes back to when the driver was added, the
+> second to its switch to build_skb(). The Sashiko AI review of v2 of my
+> earlier series "net: bcm4908_enet: TX ring and DMA fixes" reported
+> both, and I then checked them against the code. I have not seen either
+> of them happen in practice, and neither bug was reproduced.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net/mlx5e: TC, reject tunnel keys without a tunnel device
-    https://git.kernel.org/netdev/net-next/c/d2039357c18a
+  - [net-next,v2,1/2] net: bcm4908_enet: fail open() when the RX ring cannot be filled
+    https://git.kernel.org/netdev/net-next/c/5d9c4667ff53
+  - [net-next,v2,2/2] net: bcm4908_enet: use netdev_alloc_frag() when open() fills the RX ring
+    https://git.kernel.org/netdev/net-next/c/74bda58cc883
 
 You are awesome, thank you!
 -- 
