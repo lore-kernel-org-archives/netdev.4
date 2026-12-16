@@ -1,90 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459223;
-	b=GcJ7NLuUwbt8EvZTIy82g9k5xGUs0d7zTwvLLrvKU+GECZ4QqyC4I+b9RfvRFz7OzfbU
-	 FIT4iOIV8BIPDU805p5dwMC3NqQyvUDQP3E7wDb8DRDXzBwdNrYG4WXXBYcBE5bw9wvw/
-	 PBY/51CIaqG48RXFCIgnySPERcvYbv5dSzYNXGp+OTW6Gq68qT8J7WhwvOKeQtQ73SpBN
-	 JvVz+jovl0uUBhVkr3NXkzZo1ny6/3dB2qJ+kNtDQy+I/HLhRtG6c0kNdbTKniWyCwCLM
-	 p1nkVpnfJFn990xRQt0bS+/JIiKKpR3/nTvIbz6LzVlfOz4SLu4Qpi+Z18TwjuIrqZA==
+	t=1797459894;
+	b=dfKpAhipinwtVPNk6+1xb0M5VajBaee6lAP2Zq9VP8EswuzJbJICPGeCq4byeyLPhago
+	 3GQdmWiZJJgfYC9kYjH4Ax1o3n+VIzTck3/0RylzMtf2gPR16rHs8AZUo/Z1AdWimHpQ9
+	 w9T6ZuxwzGIe38XJIdm/ayfI3nHCYEeA2KRPGnSp0kwJ9Dcfr9+AlgEOqkB2W+wttOwNv
+	 Mw0A1iNPjnqo11x6oyLXrkvMzsRJLK/NjI5rtif+0co4RGXrmMzikHUoU2nLvWl3ASwAF
+	 YtGzMDXXny9JLwjGoKBnAkPGP1pogLtzrLtcNHQbUveOBCR14gF/dEO7Bezl5BXxrzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459223;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=lq0OCurRqGZW3JIGUZOhldcM1i1WjBmTxJOwFI9SpKA=;
-	b=wLp7e6etodTkMxwDGN7jOq51JyKIvBueuN+bQNVtTyfukxgt3EnkSA1SK3YBMuxrjeHJ
-	 Yi5QathG0eb4zTLy5XfiEvbLgk67W4HLBNJQl5AyJM/mxu8SqwH74gFkyOU+HuGMv/d4O
-	 ARizrGBsOSjOHE8/vdslM4pSbVQpS72r47j4rZ/BugY5D1Hb1DYZF3f2F/TgEM7gXzmw0
-	 z8yTr3d5WlpYB411DltPQwlQHass2LfBv8P5S8u5aIlMIGmaKBINaCNuKJ7jn5Aijbv7U
-	 IdRw3TbfCv9c9mBR5ORIe8GCRqeRFYtRzt3GDUP1cXS9tw4CGApXszWEUutuiNu4ldQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459894;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=fK6uh61rxspnwWfzXmkMALaLMFYuUDOjPl5qgWn40VU=;
+	b=HEGg62PJZkdWJAL49NjRtGZV7W1RFu8sB3TqZ3BHXk43mJBsEXh7syMLhiP7u8fV3Ql9
+	 yzHvXl2TxBY8uMFGgj33OdzEq+Qg7EOcb3RIbI9hYnESH6NjnCYHwrwsGf5NPeCh3uBVY
+	 81SePX1psDcndB/gQLuv8QuZNQajdFECp00iM07kLwRxWkqh9rSRO2Qt0kMgJahPCks64
+	 IAA1ISvlwAxUseGiTovX0Zh2fXjvXbg5UkgofX5KN4PRzSRhfSv8lhTIkwklBq4pt2vbB
+	 xSE+yasfRu1882x9ZdCpJyHEjqHwe5VWrfM4EODs8d3Sm+5ct6ukF0nJzIImLAISQwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KXmsy8CV;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0vAXaVS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83020606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83020606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33794606A31D;
+	Wed, 16 Dec 2026 22:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KXmsy8CV
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so51018b3a.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:13:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797459223; x=1798064023; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lq0OCurRqGZW3JIGUZOhldcM1i1WjBmTxJOwFI9SpKA=;
-        b=KXmsy8CVS3GyTQAaZ2rkS4fRq4o+//tT1Uvyw/Xgt4X/FQWwS+4WHOkuyzYr+s2tvT
-         8dm2KqQVT7yxXDRX3hc8BgeoL2JMkTJvYmyVqGzF0Qn6xzMmKfJhsRC20L5c12CWdBLd
-         CJ0RvYEKal7sr5RMfWz+iXHNFZsXEDLHqyWRKHZw/nzjHBztNAqSVhyL65TalXpprul9
-         yJWi/B3EAVRmw+PQUB0E4EmWJCEQury4MGpKbd+ZMOtSKPxfE76MaBSjo47bq6/Fd1up
-         ZKwe9Gaw66UEGTiiKJHP4cT6iZ8FHAQ48+scxJAMNcX+K3/6UvpQFSb4i+dHXJiIo7QC
-         a6mQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797459223; x=1798064023;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lq0OCurRqGZW3JIGUZOhldcM1i1WjBmTxJOwFI9SpKA=;
-        b=NsJ1dn5Jc918GxxlkHrFK9sCo3bWaxrlbqx83g9x8UwogIqNoHoEZPumrYl5ia5lz0
-         wkENrq8AMo8CvPpljo0Bt40FdlISozR1rUcBqb0kxSU5gLyZ41PFTVvT2Xz6jY6HQDNa
-         jkqMcCfTjr7ATD59cZZt4F4A3HhDOva0qLZYG6fMD3qElSXj2IaKkT9+xWYJP4EBiJ6H
-         qEdznv+/qtbg6ZWlTpjuO6KSgEB5qqq7uRxODXzzjbLHJVii46lfCD7Ywj2uiUvYjEnW
-         Lej3BGaTsf3zeiNFvcsLGeyMsITVueVaUrxheYJnFnzriFkjRSQtNyIX1Ww8dlgKecrM
-         kiaw==
-X-Gm-Message-State: AB4q+uGdDYgg307oalK5U4ZbjwMJ8n2fQimWl0Wa64i0F61OnbqBVbYY
-	fGjWioN3kZL2ExVXURh9xrbYs9M2lz1sM+Y2xm1Uo9NaUxchJXOso6lSZEVyBl3lxTmsqcNllxY
-	mRw9s8nA=
-X-Gm-Gg: AZFdTZeyM67D/6OjbTA7nF7n45lJYAwVWTc0uLl5ID2pUhu2rxkA4mpaCAjHEzbPt6G
-	uKTL1JnnggaGmOUDL9JHqe1j8SrWeui0KybSUGBdwt2rxJifELnWx8vIMulyVgXxUTv8539BMKw
-	YJvDLEHU3m/Tvl7uZaohihebvjbVxUQL2sSvQBHbwEwKtzSHEaGeAcGJxegZ6NvcjWbnpHD+fgs
-	pvXo2+oJ401IxlAMbD5PfJKg1dS8TwCjfBsv34KqZNUaiUopXBfL8mMxDIO7+u66lDH2s5RThAQ
-	7nml/c+aI37XtZRQq5xJ6RkJKI0Jwgw/T4itcU2dr6r+ef4pPeGR1I0RMzgE48uuYY25tTKdtdZ
-	uQYOpqPf34kjEfhmGX8n+LT+E9AaUxZgwWfaUsXgZtgTNiZl2h93jbDJ0M1ItsmLs7jNFUl6eBb
-	XXi/eLMmq1Z2TsVqNz1Hinj6gh0O5y1Rbl41Rf6Ho/ecPYzypoevn6Avh+MmHnaEKMSsI5PK4YH
-	qIcrBc7aILpRk1WwDTkVDTZQ0ygibaEq9HyKbAv0Bg99xAyc8xFB4zSteMDRlhb0T2Ow8kFW0+p
-	CXhAEjE3fJ3WpP3y6nX4mJAmnJvD4I/dQ18gcyayUeo6DqgISThyRWor5CFTlSAk8zjja2GttH/
-	jogP6WsCpq5zX1/ULHLdjp4JC0bbSZW4mAoE=
-X-Received: by 2002:a05:6a00:440c:b0:899:74d0:8a58 with SMTP id d2e1a72fcca58-8f0a37fe4a7mr3382851b3a.55.1797459220010;
-        Wed, 16 Dec 2026 14:13:40 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef797055f3sm6217645b3a.16.2026.12.16.14.13.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 14:13:39 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH 4/5] lib: validate UTF-8 continuation bytes when escaping
-Date: Wed, 16 Dec 2026 14:13:33 -0800
-Message-ID: <20261216221337.942426-1-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0vAXaVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385901F00936;
+	Wed, 16 Dec 2026 22:24:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797459893;
+	bh=fK6uh61rxspnwWfzXmkMALaLMFYuUDOjPl5qgWn40VU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K0vAXaVSBXzsNUs8V11qeHiamt2UdcMpnFd0HDDph51sdnebeo9WUcIB+kK9n2KLI
+	 YIaRADrDAd/k1GmIIzRHBC/n0FCovMvJk/LfvyL23mui22+JnXW7lU8r3oAU0e0tpz
+	 2A4cjVMp1KY1VMkE93y9tEYBmG06JGFmIpBKkSHryuikvnC1BlkxQTDzCnFYIo/lPj
+	 8hIpFxSt6D2IiWCO0R9hWjgZdmYGySdt/PlozKKXCNR/oc4fqxF4MwxCJ8D31grqB4
+	 XMzPVwb9pK72OysgzBneDblPaJPje3nQ2b2RMJ5m0RgxCB6YoNRQ1sa5/t+gCvUnIS
+	 A3jqgImooivSg==
+Subject: Re: [PATCH net] net/x25: keep the call when a signal interrupts a
+ blocking connect()
+From: netdev-bot+sashiko@kernel.org
+To: ms@dev.tdt.de
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-x25@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 22:24:52 +0000
+Message-ID: <179745989273.3136.3617389040108873411@kernel.org>
+In-Reply-To: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
+References: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,61 +63,158 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-esc_ctl() takes the length of a multibyte sequence from the lead byte
-and skips that many bytes without checking them, so any byte hidden
-behind a lead byte is never escaped:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  name of "\xc2\x22" passes the double quote through unchanged
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-ss wraps process names in users:(("name",pid=N)), so an owner can pick
-a name that closes the quote or carries a terminal escape sequence.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Check that the bytes covered by a lead byte are continuations, and fall
-back to esc_all() when they are not.  Also replace the two byte C1
-controls, U+0080 to U+009F, which the single byte test cannot see.
+- [Medium] The commit message understates what the old signal path did.
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- lib/escape.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but x25_sendmsg()
+  and x25_output() still dereference x25->neighbour after retaking the…
 
-diff --git a/lib/escape.c b/lib/escape.c
-index e4646bc5..f04740a7 100644
---- a/lib/escape.c
-+++ b/lib/escape.c
-@@ -78,15 +78,30 @@ static void esc_ctl(unsigned char *str, int len)
- 	for (i = 0; i < len;) {
- 		// even with a proper locale, strings might be corrupt
- 		int n = UTF_tab[*str];
-+		int j;
- 
- 		if (n < 0 || i + n > len) {
- 			esc_all(str);
- 			return;
- 		}
-+		// a lead byte only covers the following bytes if they
-+		// really are continuations, otherwise the sequence is
-+		// corrupt and skipping it would hide the bytes inside
-+		for (j = 1; j < n; j++) {
-+			if ((str[j] & 0xc0) != 0x80) {
-+				esc_all(str);
-+				return;
-+			}
-+		}
- 		// and eliminate those non-printing control characters,
- 		// plus double quote which callers use as a delimiter
- 		if (*str < 0x20 || *str == 0x7f || *str == '"')
- 			*str = '?';
-+		// C1 controls arrive as U+0080..U+009F, two bytes
-+		else if (n == 2 && *str == 0xc2 && str[1] <= 0x9f) {
-+			*str = '?';
-+			str[1] = '?';
-+		}
- 		str += n;
- 		i += n;
- 	}
+--
+
+net/x25: keep the call when a signal interrupts a blocking connect()
+
+When a signal interrupts the wait in
+x25_wait_for_connection_establishment(), x25_connect() now leaves the
+call in progress and returns -ERESTARTSYS. Before, it dropped the
+neighbour and reset x25->state, and the call was lost. This matches
+what is already done for a nonblocking connect().
+
+Link: https://lore.kernel.org/all/20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de/
+
+> - x25_wait_for_connection_establishment() checks for a signal before
+>   it checks for TCP_ESTABLISHED, so the same happens if CALL ACCEPTED
+>   has already been processed. Then the next connect() returns 0, but
+>   x25_sendmsg() fails with -ENETUNREACH. A thread that waits for
+>   memory in x25_sendmsg() or x25_output() at that moment finds
+>   x25->neighbour NULL once it has the socket again, and the fragments
+>   it has queued stay on the write queue until the socket is closed.
+
+[Severity: Medium]
+Does this cover everything that happens to a thread waiting in
+x25_sendmsg() or x25_output()?
+
+Before this patch, the -ERESTARTSYS path in x25_connect() went to
+out_put_neigh and set x25->neighbour = NULL. It set neither sk_err nor
+SEND_SHUTDOWN. It could do this while another thread had dropped the
+socket lock around sock_alloc_send_skb().
+
+x25_sendmsg() checks the pointer only before it drops the lock:
+
+net/x25/af_x25.c:x25_sendmsg() {
+    ...
+	rc = -ENETUNREACH;
+	if (!x25->neighbour)
+		goto out;
+    ...
+	release_sock(sk);
+	skb = sock_alloc_send_skb(sk, size, noblock, &rc);
+	lock_sock(sk);
+    ...
+	if (msg->msg_flags & MSG_OOB) {
+		if (x25->neighbour->extended) {
+    ...
+	} else {
+		if (x25->neighbour->extended) {
+    ...
+}
+
+x25_output() does the same for every non-final fragment:
+
+net/x25/x25_out.c:x25_output() {
+    ...
+			release_sock(sk);
+			skbn = sock_alloc_send_skb(sk, frontlen + max_len,
+						   noblock, &err);
+			lock_sock(sk);
+    ...
+			if (skb->len > 0) {
+				if (x25->neighbour->extended)
+    ...
+}
+
+As far as I can tell, fragments are left on the write queue only when
+the window covers the allocation of the last fragment. In that case
+x25_kick() returns early because x25->state is X25_STATE_0. The header
+build in x25_sendmsg() and every non-final fragment in x25_output()
+would dereference a NULL x25->neighbour instead.
+
+This also seems reachable in the first case the message describes
+(signal before CALL ACCEPTED). A sendto() whose msg_name matches
+dest_addr skips the TCP_ESTABLISHED check in x25_sendmsg(). So a sender
+can be in the allocation window while the call is still in TCP_SYN_SENT.
+
+Since this is tagged for stable, could the commit message say that the
+old signal path could cause a NULL pointer dereference in x25_sendmsg()
+and x25_output()?
+
+> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+> index ddb32d582e4f8..ac629fa34f2d3 100644
+> --- a/net/x25/af_x25.c
+> +++ b/net/x25/af_x25.c
+> @@ -816,6 +816,9 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
+>  		goto out_put_route;
+>  
+>  	rc = x25_wait_for_connection_establishment(sk);
+> +	/* Like a nonblocking connect, a signal leaves the call in progress */
+> +	if (rc == -ERESTARTSYS)
+> +		goto out_put_route;
+>  	if (rc)
+>  		goto out_put_neigh;
+>  
+
+[Severity: High]
+This isn't a bug introduced by this patch, but x25->neighbour can still
+become NULL while x25_sendmsg() or x25_output() has the socket lock
+dropped. This happens through x25_disconnect():
+
+net/x25/x25_subr.c:x25_disconnect() {
+    ...
+	if (x25->neighbour) {
+		read_lock_bh(&x25_list_lock);
+		x25_neigh_put(x25->neighbour);
+		x25->neighbour = NULL;
+		read_unlock_bh(&x25_list_lock);
+	}
+}
+
+While the sender is between release_sock() and lock_sock(),
+x25_disconnect() can be reached from several places:
+
+- RX softirq. x25_receive_data() handles the frame directly when
+  !sock_owned_by_user(sk). A CLEAR REQUEST from the peer then goes
+  x25_process_rx_frame()->x25_state3_machine()->x25_disconnect(). In
+  state 1, the state 1 machine calls it with ECONNREFUSED.
+- Timer. T21 expiry moves the call to X25_STATE_2, then T23 expiry
+  calls x25_disconnect() with ETIMEDOUT from x25_do_timer_expiry().
+- x25_kill_by_neigh(), on link or netdev events.
+
+sock_alloc_send_pskb() checks sock_error() and SEND_SHUTDOWN only at
+the top of its wait loop, before it allocates. A disconnect during the
+GFP_KERNEL allocation, or between its return and lock_sock(), goes
+unnoticed, and a valid skb is returned.
+
+After lock_sock(), x25_sendmsg() reads x25->neighbour->extended before
+any sk_state check. x25_output() does the same for non-final fragments.
+A sendto() whose msg_name matches dest_addr can also hit this window
+while the call is still in TCP_SYN_SENT.
+
+Could a CLEAR REQUEST from the peer, or a T23 timeout, then cause a NULL
+pointer dereference here with the socket lock held?
+
+Would it make sense to check x25->neighbour (or sk_state) again after
+each lock_sock() in these two functions?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-x25-connect-signal-v1-1-60899c6e9117%40dev.tdt.de
