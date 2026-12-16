@@ -1,115 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409357;
-	b=ky0zRYgNt/2DRUc7EQo/frwquVpgCa6a4JQoWXOBrMGyoZiYBixp550ITLtHqgZWTL5W
-	 cNZAXRiXc4GxJhn/VvA0TK6iVX0QuMbDPEKGoZQXG6hC9eejqNsXzh8TAnAGVj5BGNlKu
-	 YhcVoTLX1VabNRbXOOQ+Y7GunvL4VSqz+kod6xgCTDxCPp8ZhiUdgjEC1ZQbXVwVI40bj
-	 tWeXi5Zt6l6qFB6q/7tZ60JI3T8G65YjnRGjWP3rfpRDYYQ9a5mpIHdgbHSBnZ8Zsz8Cb
-	 W5oiojxmSSQEDYKNmmRKq1Oxqb0fxoiY8jtmBU/5CfNNqISPh/rh4tkIkUIkKaJc9PQ==
+	t=1797409442;
+	b=2CQezcwDF0S55Qsn4VeFd/CTdzCTjS3GHiM7PJ5V1K2QY9Q+XvR3Q4Wm8BITDyCZtVbM
+	 PZGcPnbg2Etm6ERbvwBMz9I7zAaDoUnqLSOicx4es0gvNuwcmHRZSAOAhLZZfIBvKNcMR
+	 dcH80vFwI23el/fvfORJ33ozoSZUy0Tpk63GBo5TEdMvl8PTVG97++ZcAhYAlOquErfmz
+	 Cd1tZsaYkHksxb+fsu7Wf2TgeywJTLyA+UpeFLhE/ZJlUpD4j1WmejGYDYZySIYKybItj
+	 FMZI5Nmv3LLQXCBKLEME5jsnKw1CnP4FsEMn9zDuUtGbD1buVjEwBtOEyZytxKvrkug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409357;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fB4X1MApslUjn3msPgoBJ9m3tQKNkPFyCHR00Ma87JQ=;
-	b=2vN3skrykTc4ofLBuDvrTgw2T73i/suRvkaP72+mmcyjQBwjiXkh++8CKT/zExQacdws
-	 8yAztO/iz3fIG0pMEhUjmu3CCe4uEgagRQsp2xUmWaQJmuPC1Zys/I/1MBmjW3/zEOHC0
-	 /1k4bW2Hdrzyp7h96VSI6GYuXxfNARg/wQAlwckvWgnlfQNbDAhKmL0Y1K3J//L+nz95I
-	 nYqJgTwpPbuBQXsxbTCDA6MSWBJMrB5NXu1z8F2BelFoTcQaX3qyKG5a9fHuWsD198aX8
-	 bzI+XW0VRqVSdC6iU0vHwiokzc5Syhnev/sy+vkLdWrTzzT3vHJIZ9sYV8C762QkNvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409442;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FM/YeVzjtcv3c0IuY+uoP175yJ4XGMKvkR7Q40iSqmE=;
+	b=nAmlgxTGcUiXwkrC1P3Xz28iW0phHTQJymkjtkgJRhfTviBuovme5lMLazg6lJ2zIxVa
+	 Ag+K/IAg1p58t8ZVnhWpsiSp/Ss1+qaQwDrd0bg3y8e+Q5/4N1j91sQBqh6tg8B+rT5nQ
+	 tPjE5hCgHgllTClGX14aIb0Wuhdk53b2Vjy5+8NoPbc9jh1M6/MmFfUT1pfbVaPZ/7DBT
+	 PIrDL3GNu6Et9eiZJCHeciF5Pt4TtMloUQlZu7uhDKLyL6XaJnu/e2LMbIZ6O6WumvnF8
+	 RVvDvXwyNr8RaazBtsOiFSnljZllX0LoNGzWDzJEqUrJ2KujQ8HJbIWcfF/8gwESQUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LWao3i8i;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sPZvIc++;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KP1chlXA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 923BF606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 923BF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BACDB606A31F;
+	Wed, 16 Dec 2026 08:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LWao3i8i;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sPZvIc++
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797409355;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fB4X1MApslUjn3msPgoBJ9m3tQKNkPFyCHR00Ma87JQ=;
-	b=LWao3i8i0bQmkmIS58GinpToEKKqZKtrdhRvLA2yZvb32Pk0AvTnNhKOmqNQXDe/ggyOGX
-	vf4HPNDdroiQy6VHvGijTRiVeCFSefNuWnsb72Bn1zMNMnDj9L9sp6J3nq9RBaa7ztDZmZ
-	Vm2SM9stmslQTPXakN3ahzbvjCs85YI=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-31-V0CsM3lfP1SvQoOWQdbNFQ-1; Wed, 16 Dec 2026 08:22:34 +0000
-X-MC-Unique: V0CsM3lfP1SvQoOWQdbNFQ-1
-X-Mimecast-MFC-AGG-ID: V0CsM3lfP1SvQoOWQdbNFQ_1797409353
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4aae099f5baso984940f8f.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 00:22:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797409353; x=1798014153; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fB4X1MApslUjn3msPgoBJ9m3tQKNkPFyCHR00Ma87JQ=;
-        b=sPZvIc++Q3jrszDL3s4N+FaMFNpEC/Rt2deUBvsRkyryO6rR6ilWm5ajZNNZLsheXT
-         6qUCrEM1a+K2Vg23pPrGiS8NuK5RpCqWkDWDwxpnAzgoczEGR2IVUInUrDadUl1yzHff
-         8I2+xbqboLHZErdo6YVcQ0Yuc2ExmjNTLnL9WNnJHmJgf1Fv66yKOlI5NHIV2aPfSnG+
-         ZizxBnV+sgNJ3EPCNSNzLj+1sxcj5eOOiuXeV4eA5o54vnc2kG1jduF+fGsCEcVoxJLa
-         TrKIgeP24jQVgxlJoFwtiWAigu7rECI6E7eKCLb2ccgMkjLJ0MTRRqEVgF55Ut6vYGK9
-         PJ4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409353; x=1798014153;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fB4X1MApslUjn3msPgoBJ9m3tQKNkPFyCHR00Ma87JQ=;
-        b=HEgHQLgh+AviatAd9qACxmrFn8y5aOCuagYYSxPeEk5KC8wqp3AT1o1ZZseDDdjyV7
-         HzQvPUTXq82PraJXLNJhmSXwlxsreILgDJiSBpPh0/Mn9zZlDcJ5nlBV7KTovmiT89nz
-         gTiUX1INs/rgrqnvIUM7B32CVK66KzRzNFRhf1JFWy1ltgd2ZiLgu3uZ3HD/pRp1q36D
-         3HDZ4rklqb5koIX6P2CPMeOSVMUk13wp+7hQODGgBPNQQ240Ls5shSryygqKR5jzaLHT
-         f0IrYj4cYEKWa1puv0jRDtwB9v3EhcmhAaJCKTzV5CeIAF9o5AjjaGl6uz3bS4weH9X2
-         Izfg==
-X-Forwarded-Encrypted: i=1; AL+hErFsOc+EpbcZ/7HfTP0BiPC0SfvSMbpCxvGoEmPkf7BDfqChjrXL8gIrpe0TwUidYm4pGKR3/xU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx+JtkbZ2i80R6vAed41ob5AdDwkApDgrArjR3jUNVX3issS+W
-	x0LIIy+3oohgLYoHv74EgoucqcI7uhJ8yXKeZ4sO7LJivu+KOnuc2L+EnRm8j++SVmVBUXrMz+w
-	tcuF/aO/DWeOFg/K53+oxTi+25RlqIgXSMt9IGSyQBTVe/wzzCjdZeUCkOw==
-X-Gm-Gg: AZFdTZd9WEfcL2PW3Q8RU3nfUX3BZ37CnQBGafkT4ieY4/4bPcSBft84JQvUA8DcIyM
-	zNYs7kGudQG1Cdz0GxQwvaJ+6KduyB7KszEUFZ+GZodErWRHhS6WWuEYAyf7MmPPs0+Exu1WIdl
-	OQyrCo18OjmKgX1syDB9QfRqa58FTol6MNWX4Xnf6StWdcWTE3qrxY82bp6u86O7kddnS9jvJkd
-	FYnDVnTAnjiuBPWsTP08dwTOHwR+DjtRdY13V7f5LM5sFBSKelWGXPN7AV1Z44VAQk5v77hgI1N
-	ZyXcG2dIurOmYZIrA0LLIpSWhUw+/zz/+pK4Q4DG0Bzo3mYLF993GjsKNgCxSl9073dHVKwA+G9
-	dSdmeKAskhoE7PL4MwSU+iz3OT7quRy4wgvAOCwy8wUqjNpS4b5U65Oec5DeV
-X-Received: by 2002:a05:6000:184e:b0:4a4:f208:6a46 with SMTP id ffacd0b85a97d-4ea5ccbf6bamr3197358f8f.13.1797409352925;
-        Wed, 16 Dec 2026 00:22:32 -0800 (PST)
-X-Received: by 2002:a05:6000:184e:b0:4a4:f208:6a46 with SMTP id ffacd0b85a97d-4ea5ccbf6bamr3197321f8f.13.1797409352455;
-        Wed, 16 Dec 2026 00:22:32 -0800 (PST)
-Received: from sgarzare-redhat ([94.32.41.25])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm3766434f8f.48.2026.12.16.00.22.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:22:30 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:22:28 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Michal Luczaj <mhal@rbox.co>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>, virtualization@lists.linux.dev, 
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 3/4] selftests/vsock: simplify loopback tests
-Message-ID: <ayJKO-AKoXdWlqgl@sgarzare-redhat>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-3-c9a98e4aeb34@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KP1chlXA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 915341F00936;
+	Wed, 16 Dec 2026 08:24:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409442;
+	bh=FM/YeVzjtcv3c0IuY+uoP175yJ4XGMKvkR7Q40iSqmE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KP1chlXAd/f2VkRJKoB1YxdPFsPyKsfE650DTu7RZ7spKfr0Jw73V0F2t+YdrIdVW
+	 cScOf3Ec5b0Cvic4rbT+s7KECSF1gF7iYLwDWS0pcyOpIufrZ7caDWYdHhhwHImvE5
+	 WAepK101QCoDIxtIMMlcLNeLEhlrnV0as0U6UAHnERiVbv2Nnu+XQdjm6+5CJcQj0s
+	 gRf0UA6PdOzlieDPReEZSMy094dRkRd7UL+hPIjV9eaul1aPwcR9UtBGMyu9O2/zbl
+	 nanqKc+CvCsgIU/o+xt2UOx4O7GgeFdT93Jy6ieXwFOojMtDnFKCCjEo9UPTmG6bZD
+	 06CzB7wATNUxw==
+Date: Wed, 16 Dec 2026 09:23:55 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+	lorenzo.bianconi@oss.qualcomm.com, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Serge Semin <fancer.lancer@gmail.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Russell King <linux@armlinux.org.uk>, 
+	Suraj Jaiswal <quic_jsuraj@quicinc.com>, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, linux-arm-kernel@lists.infradead.org, 
+	linux-rt-devel@lists.linux.dev, Andrew Lunn <andrew@lunn.ch>, 
+	Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+Subject: Re: [PATCH net v5 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+Message-ID: <ohyalu6463onih6gdhfx66ubeofmntrkk6mffh7dzy2tgslkk4@e7h4eybtohbg>
+References: <20261216-safety_fix-v5-0-29d639b506a1@oss.qualcomm.com>
+ <20261216-safety_fix-v5-1-29d639b506a1@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,18 +68,31 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-3-c9a98e4aeb34@rbox.co>
+In-Reply-To: <20261216-safety_fix-v5-1-29d639b506a1@oss.qualcomm.com>
 
-On Tue, Dec 15, 2026 at 04:58:50PM +0100, Michal Luczaj wrote:
->Let __test_loopback_two_netns() take the expected test result so the
->passing and failing cases can share the logic. Fold in init_namespaces().
->
->Signed-off-by: Michal Luczaj <mhal@rbox.co>
->---
-> tools/testing/selftests/vsock/vmtest.sh | 48 +++++++++------------------------
-> 1 file changed, 13 insertions(+), 35 deletions(-)
+On Wed, Dec 16, 2026 at 02:38:12PM +0800, Hongmei Xu wrote:
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+> 
+> Add a new pre_reset hook to plat_stmmacenet_data, and assign callback
+> in Qualcomm ETHQOS glue driver implementing pre-reset setup (SGMII loopback
+> and function clock enable), and performing the pre-reset check in
+> stmmac_reset() before the actual DMA reset in stmmac core.
+> 
+> Fixes: 3c466d6537b9 ("net: stmmac: qcom-ethqos: enable SGMII loopback during DMA reset on sa8775p-ride-r3")
+> Co-developed-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+> Signed-off-by: Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+> ---
 
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+I've given my R-b under v4[1]. Please carry over the tags even when
+using b4.
 
+Bart
+
+[1] https://lore.kernel.org/all/cd5w2hj662q4u57dvnsih7zgjv4vsbvny76urui5fp7rgyldyn@wss2madr4xrd/
