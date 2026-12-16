@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406542;
-	b=iD0fhuvN8HZ84pGlCbGCFvDotTDJUml44T/0/2D2CXwOKOeIAS+b0j5fmBrYPG16R4S+
-	 YyjkaH39n0Yrf9v38o3rdVk9dt7C78wX2vwC5k6MkSx0DkI/eOLJTPdBuikTF+D8ArWou
-	 hGqCWC5SOBJ2d2PvPkDJtG+ubf4ogaxmn9E7WI1f802p39aF0Cg09kYq0HSLo04rbX37b
-	 tr5Tmb1jMORzANp2G0kdyL2l4fnZ1PEycd4hEfiZ77zUBjMccG5wygQ8Omq0LGttvoOV8
-	 gywWpYwjKBbCnhXMUOEiK4nPVKT0UX/C9jxc4IE6qzutJu7hGJaPzAtA7mb3KKG1erA==
+	t=1797407343;
+	b=JeVrPif8UBvDoqOn2aHPcqnfPb7+sVeF/Mc+w4uqgZxl9loksiHGdrmoXVYfH6UN+jxg
+	 Cl1KhPV+fmb0kpskn8yvvMxOi1tsMODPhda9jF2ivM1GmvaPepKuGp6zLKeQXyVGBtmuy
+	 4CgmnMVttfEG4larGrDKU3dB4yzWnjF4SaJn2ZFBkOkN93ZsjyoB5K3NEBGdDHTE3x7eb
+	 CV0M7bZtGArziLpOWuoV9bpwvPBg1uDrlhaGJfz9aSrCBY6i8lTsxMCOuPyO62qER0lCb
+	 TDtNcjpbne4IhmFrN/7rAMGy1P/neDdvd+IPTDtrGGXYgGvbCQxOBZSWrWHASFZs61w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406542;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
-	b=atN3RjUYkQ3zPUQF9XwOze7mMx3D0EVbKHjEffXzFkovIiM41JxJzgUwsm8WHQTBvzl/
-	 5dFz22HLDTIH9Oge1RzkjQKbBOnMOs3ZFY1nTrfFTDwfUGO7AVmkNacMV8kQMFDXpW0j+
-	 XHv5oQyGi4QqgjrY/v++MHBn82XFf3uzJtYzz9S3EFLmGCeCsSv6q49JBLX+4znHvp+vR
-	 Q7WKh1zmsskaOILS8jmm+H2W2yHNPh8MOquahfLDRWNiaZW0N1Zviu2BYNRRn9jsBJdjW
-	 1N8UYwg2BW+Te+WrdrxD/9UjyCD4vb2sqRhp6StnCZLrgd83xny6aRF8l+H9Pxd9D3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407343;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OV4C4u+TqojJJx8bz/aI9JI/TTgXLFT4/VTxuso7tlU=;
+	b=Cee0KQh9u1CZuQOLtNMPYWroV8M4B+gUxrih8lyaEtb2tEb0aw7zR+5uNEfb+HGt+7yH
+	 /M/alNtOLC69j0k3K2Qucy7VWBkK3hDDWRQ5vkWLeJZWVpUaGBqWk2EqDDd+j3ODiB419
+	 UGbMqTvBJoE9bYTHs8tpbG/x8tR/1SzPbdVC5cqEuMZ5NbCX4BaLjQnYBH8oEGajWhbTQ
+	 IYNaUud7hmEHqJi7pV2FujhyqvnUi3OBS9Sx7VcNx6flltJjNcSIdo4RSK67CIl+iT337
+	 XgpC5GEolxVl3IFzGzbsaig2jxNSLSgqFJweXY9YHV3bf8yJZn1UoXvMDZJfijrLfZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADhmGMyl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDB7606A31D;
-	Wed, 16 Dec 2026 07:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8728606A31F;
+	Wed, 16 Dec 2026 07:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E308E1F01565;
-	Wed, 16 Dec 2026 07:35:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADhmGMyl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192C51F01567;
+	Wed, 16 Dec 2026 07:48:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406541;
-	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mbYtk7h8qIz/pwb9O5Xb8Ss0/js3KoxayHiq9PggpZTu6LahJzz9VZ9xBsYUWuDDK
-	 VXMYPRj6B8h5OQm/xVk7vlKEYmhMZe+5N/OIaMxAuh7Wyp24g8/jMtdIxbF1ebDx3I
-	 ykvVFfIEBIJTRT4EhLCHpAeFeqxBC6FuaaGJwKegn/X9SjeE+8BrUGknSBjCepedfW
-	 p61ATTvKh3AAS4SBPp4DcwWthX0ldJkLwZ3oZDveevEhbRXjK3c+31NyEqG70iNyZJ
-	 sns7U7gbKuMIyoF9f7MLTrphbcHMIQlA8wjbgOPHkPSs1PBrmUwr8uEmVVOwUR91k5
-	 BeMoVPhVw0TSw==
-Subject:
- Re: [PATCH net v3] net: ravb: request the IRQ after driver state is ready
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru, jacob.e.keller@intel.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 07:35:40 +0000
-Message-ID: <179740654045.3136.14302863761240395468@kernel.org>
-In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797407343;
+	bh=OV4C4u+TqojJJx8bz/aI9JI/TTgXLFT4/VTxuso7tlU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ADhmGMylfiR8bPQ/XClFN13UrBDeysX9gmLz7MlP4AKDwHfKAcXgS7hi1FdW5M6b/
+	 grtrb0h49cf+Q303v+5SU/utFbs3M6j4jkmTibXsfewygBHaYpfrqr4rHPiR7P/3J3
+	 n5esXfHrjk9vsDWuJemR8KyUgeIoNkK6x3sjX3N3Tru+T999S0eVXSttZtkGiNx3VW
+	 rEEWd6wDnhMW7M3tO+yy/04GrQt0RGrXjNJf2OiaVzP0BYmGzX5ALfHK1fnutuj73a
+	 Hex6LM06dwAw9L8q1A9qc8iuqa/AtPYkejaHVv9H5tbAFY1qLg/BW/4DfTQRnAtC1t
+	 OCfqSqIOMBD1g==
+Message-ID: <95eaf7ae-ff35-48e5-bb80-2a51b2996438@kernel.org>
+Date: Wed, 16 Dec 2026 08:48:57 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,185 +51,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: defconfig: enable the AX88179 USB Ethernet driver
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Birger Koblitz <mail@birger-koblitz.de>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261215-defconfig-ax88179-v1-1-9c1a2dd16f32@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261215-defconfig-ax88179-v1-1-9c1a2dd16f32@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 15/12/2026 08:50, Dmitry Baryshkov wrote:
+> The driver used to be built because its option was enabled by default. In
+> net-next the option was renamed, and the default was dropped on purpose [1].
+> 
+> Enable it, as the Ethernet adapters of Qualcomm RB1, RB2 and RB3 need it.
+> 
+> [1] https://lore.kernel.org/20261113190535.0e74cbb7@kernel.org/
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-- [Medium] This patch moves ravb_setup_irqs() in ravb_probe()
-  (drivers/net/ethernet/renesas/ravb_main.c:3179) to after…
-- [Low] After this patch, ravb_setup_irqs() (ravb_probe(),
-  drivers/net/ethernet/renesas/ravb_main.c:3179) runs after…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the shared IRQ
-  handler can still run on a freed net_device.
-
---
-
-net: ravb: request the IRQ after driver state is ready
-
-This patch moves ravb_setup_irqs() in ravb_probe() from early in probe to
-just before register_netdev(). At that point the MMIO mapping, spinlock,
-timestamp list, MDIO bus and NAPI instances are already set up. The goal
-is to keep the shared ravb_interrupt() handler from running against
-uninitialized driver state.
-
-Link: https://lore.kernel.org/r/20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn
-
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8b..578df51f2127a 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
->  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
->  	}
->  
-> -	error = ravb_setup_irqs(priv);
-> -	if (error)
-> -		goto out_reset_assert;
-> -
->  	priv->clk = devm_clk_get(&pdev->dev, NULL);
->  	if (IS_ERR(priv->clk)) {
->  		error = PTR_ERR(priv->clk);
-
-[ ... ]
-
-> @@ -3180,6 +3176,10 @@ static int ravb_probe(struct platform_device *pdev)
->  			netif_threaded_enable(ndev);
->  	}
->  
-> +	error = ravb_setup_irqs(priv);
-> +	if (error)
-> +		goto out_napi_del;
-> +
-
-[Severity: Medium]
-Can probe now return -EPROBE_DEFER from here, after child devices have
-already been registered?
-
-By this point ravb_mdio_init() has called of_mdiobus_register(). That
-registers the mii_bus device and the PHY devices under it.
-ravb_setup_irq() then looks up the IRQ and returns any error unchanged:
-
-ravb_setup_irq() {
-    ...
-		irq_num = platform_get_irq_byname(pdev, irq_name);
-    ...
-		irq_num = platform_get_irq(pdev, 0);
-    ...
-	if (irq_num < 0)
-		return irq_num;
-    ...
-}
-
-Both lookups go through platform_get_irq_affinity()->of_irq_get(). That
-returns -EPROBE_DEFER when the interrupt parent's irq domain is not
-registered yet.
-
-Documentation/driver-api/driver-model/driver.rst says -EPROBE_DEFER must
-not be returned once probe() has created child devices, because it can
-cause an infinite loop of probe() calls. The loop works like this:
-
-- A PHY driver binds during of_mdiobus_register().
-- driver_bound() bumps deferred_trigger_count.
-- driver_probe_device() sees the change and re-triggers deferred probe
-  straight away.
-- ravb_probe() registers and unregisters the MDIO bus and PHYs again.
-
-This repeats for as long as the IRQ domain is missing.
-
-Before this patch the lookup ran before any child device existed, so
-deferring did no harm.
-
-Would it work to keep the platform_get_irq*() lookups early, store the IRQ
-numbers, and move only devm_request_irq() to this point?
-
-The commit message also doesn't mention that the deferral point moved past
-child-device registration, and the patch is tagged for stable.
-
-[Severity: Low]
-Does this new error path leak the priv->of_gptp node reference on Gen4?
-
-ravb_setup_irqs() now runs after info->ptp->probe(). On Gen4,
-ravb_gen4_ptp_probe() keeps a reference:
-
-	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
-
-None of the labels from out_napi_del through out_free_netdev call
-of_node_put(priv->of_gptp). Only ravb_remove() does.
-
-Any ravb_setup_irqs() failure therefore leaks one reference. That covers
-platform_get_irq_byname() errors, devm_kasprintf() returning -ENOMEM and
-devm_request_irq() failures. Each -EPROBE_DEFER retry leaks another one.
-
-Before this patch, IRQ setup failures happened before ptp->probe() and
-could not leak it. Other later error paths already have the same leak.
-Adding of_node_put(priv->of_gptp) to the unwind, as ravb_remove() does,
-would cover all of them.
-
->  	/* Network device register */
->  	error = register_netdev(ndev);
->  	if (error)
-
-[Severity: High]
-This is a pre-existing issue, but can ravb_interrupt() still run on a
-freed net_device?
-
-ravb_setup_irq() requests the single IRQ through devres, with
-flags = IRQF_SHARED and dev_id = ndev:
-
-	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
-
-devres only frees this IRQ after probe() returns an error or after
-ravb_remove() returns.
-
-If register_netdev() fails here, the unwind goes out_napi_del -> ... ->
-out_free_netdev. free_netdev(ndev) then runs while the shared handler is
-still installed.
-
-ravb_remove() has the same ordering:
-
-ravb_remove() {
-    ...
-	pm_runtime_disable(&pdev->dev);
-    ...
-	reset_control_assert(priv->rstc);
-	free_netdev(ndev);
-    ...
-}
-
-The IRQ is only freed later, from devres_release_all().
-
-With CONFIG_DEBUG_SHIRQ, __free_irq() calls the handler one more time for
-IRQF_SHARED actions:
-
-	if (action->flags & IRQF_SHARED) {
-		local_irq_save(flags);
-		action->handler(irq, dev_id);
-		local_irq_restore(flags);
-
-So every unbind runs ravb_interrupt() on the freed ndev. The handler reads
-priv->info and priv->pdev and takes spin_lock(&priv->lock).
-
-Its only gate is pm_runtime_get_noresume() plus pm_runtime_active().
-pm_runtime_active() returns true once pm_runtime_disable() has run, so the
-handler goes on to ravb_read(ndev, ISS) on a device held in reset.
-
-Without DEBUG_SHIRQ, the same thing happens if another device on the shared
-line raises an interrupt in that window.
-
-This patch narrows the window but does not close it. Would freeing the IRQ
-explicitly fix this, with devm_free_irq() or request_irq()/free_irq(),
-before netif_napi_del()/free_netdev() on both the probe error path and in
-ravb_remove()?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b160-v2-v3-1-4a2ff2f29804%40stu.pku.edu.cn
+Best regards,
+Krzysztof
