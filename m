@@ -1,71 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452739;
-	b=rgzbYYFiGncAHjXiOPvaJlaDoEEQMIKXcbc9abmfGIz6ZvkcLPVmxYV4tRsrWXuUWsJN
-	 NzoH9po+t8Vw3oa/ZrvgJ9skWdiHM7wLK/JudyFfWOE52dEs+LLJCmSleHO/wbh0Irm1f
-	 V1L48sz+lnbANMwDO2zuAPZCfzNwSblD8ouLZ294dxkZlvnOgPC0/J9rMAWHTqFCDaMeS
-	 an5jHQEVbVkTIYQWqeA8bZPYMimGBnv3CF1u0yW5xUoFYZWNGEudhpBiLLw3SFbWbbD0C
-	 3obqQKJ5ptubt6XKL9fIKWwGDTFUy5+krABm2Ro4NEVLS73mxoczkqrN7Ej7UA70H+A==
+	t=1797453011;
+	b=ZaO0fuXw4CJjmbUHmlSm6rueXxlNsLIweIGb+9KURtX4LwZVyUKaAZbMLfVWHeDcaK5p
+	 ndOpgr0n6d4NXgaguJQq2dtA9rtcOkBCOZ1o3HHzSZtRn95etSq3xEnxVCxVWxlTw2Wk3
+	 Q4kx/evD9zrdm4jx/863zNEOm1TzDRM20ICEBv5GutHYguP6jnPKrePc6HnpZYPhu04LS
+	 1d35nFie3f5f03Awu3hrYPOSa6eWGUVH51RZnSJep2nvqt55WyK2lU82koazAIk0n1rcG
+	 OYEflR4KRwV6chgfBYyT7rCO1BBhLz9U8gg+T0Mw3QDYsKmeUuJIuseKd47E623owRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452739;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LkJO/UFX4yETD9+WAZqNZj2xwrGq2mEa4WATZOohReo=;
-	b=O4+LUu3vWBdGeosAWanbkOQ/pDpeRKx0vFengl1rELL1dTxXhZYKRespfv8kaNGzFqpn
-	 AsHhJT5H/ijC3yjFp+CCzkTcCd+ncKN0GkXK2gJZudkgBAyoRzbpZI4neko023X0am3km
-	 lsMai2lULwscuI16lE8c93RYCEQWNGSmCR99PGHkWYOMJNdh+m3HsBlhVKtaMJN4ZjIAR
-	 0dgjTyoAHXrvGT0WyAMGAMEnaiwea8+NTLM+dBLenCLYbM3wDfBLgzzV5iZvhyFk5r3F1
-	 B+xpxwHv6kzoDUS+xIqsrjHj3Kzf5B8bOa1a7fwZfrfdVvBKrg+ZZ06ud+Fh294njXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453011;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=gRkfvXjbR1WNRQwVB9lchUUojrTxmFWfWuzrss0zhf4=;
+	b=aHDIvWim4SRi27P5XN+FQQ8YIvYEZZKNz1Y2v+vSCDM9UaxFwfvwbx99+BL/6EwBpQtj
+	 Ok79Qojcg2mPoB2V0VkruIl+cO+b5NjcMD7yTEpK18BJFVgpvJvyiotHG2Ux0P9yXe1jE
+	 D0WCp+ny+RUwpHcpKurPuOfuOVLCANR75DHuCWUP8ShLCLYHiLwuvWn8Zt9GyA/3Dh2b3
+	 njpmY2I2tXuuH1xlV3StLCMWvPdeJvpa8HjuNJ6kv18S97IAJPp5hNlly2QkZ0Bs2CvIk
+	 ynJobub2C3j3IxQn64LhSr5BLNMdjMaCllVz6miXLQUfRxWOpTN2sKvC8Ga4dpUiEaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MBCQYhfX;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=0hfoEf2k;
+	arc=none smtp.remote-ip=45.157.188.11
+Received: from smtp-bc0b.mail.infomaniak.ch (smtp-bc0b.mail.infomaniak.ch [45.157.188.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3DC606A33B;
-	Wed, 16 Dec 2026 20:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3DC606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDA2606A686
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDA2606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MBCQYhfX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=LkJO/UFX4yETD9+WAZqNZj2xwrGq2mEa4WATZOohReo=; b=MBCQYhfXPT4wOavC1JygyZfJVL
-	3WAHGvd/hxcP+NeDHs6R8kjQYYfu/WFlC554RteLIXcJSev2NUFFZKyHMAl+3ezSH3YbTg8LOsNoM
-	iu13mV5b5Dg+m55aHKMkeRUU6S8UECh7sFsuxApktlcyNm1eV9JN92GFNTghTUxhE5Ow=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdvZ3-005ZDe-Uh; Wed, 16 Dec 2026 21:25:29 +0100
-Date: Wed, 16 Dec 2026 21:25:29 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Luo Jie <jie.luo@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
-	quic_linchen@quicinc.com
-Subject: Re: [PATCH net-next v2 2/2] net: mdio: Add AHB MDIO driver for
- IPQ5210 SoC
-Message-ID: <73ba8762-f9b2-4289-b598-bdd8b58bc21e@lunn.ch>
-References: <20261215-qcom_ipq5210_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com>
- <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=0hfoEf2k
+Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jqQWy3M01z1Fqm;
+	Wed, 16 Dec 2026 21:30:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797453006;
+	bh=gRkfvXjbR1WNRQwVB9lchUUojrTxmFWfWuzrss0zhf4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=0hfoEf2k+fBooAXL1Tr1Rt87qCB7YWgQJWoWNnwEIUn3oRFCHAnGwcm7ZgppCKw6l
+	 dHoe5Hnp0odQk1kBzPqej2tgr3e309ux0p9T6ESgNS2EB8kWiPvCtkCTtSuZ4cTlfK
+	 Q1iAdBpztM44sfvC9KJMvq89+xRChEO/K8AHtk2g=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jqQWw50rczVqf;
+	Wed, 16 Dec 2026 21:30:04 +0100 (CET)
+Date: Wed, 16 Dec 2026 21:30:00 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Jakub Kicinski <kuba@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>
+Cc: "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH v1 net-next 1/4] selftests: landlock: Replace MSG_OOB
+ with O_ASYNC+F_SETSIG.
+Message-ID: <20261216.uoTo9iaTh6la@digikod.net>
+References: <20261116021845.2533130-1-kuniyu@google.com>
+ <20261116021845.2533130-2-kuniyu@google.com>
+ <20261207.eZafai1quo7i@digikod.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,21 +69,214 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207.eZafai1quo7i@digikod.net>
+X-Infomaniak-Routing: alpha
 
-> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
-> +{
-> +	bus->name = "ipq5210_ahb_mdio";
-> +	bus->read_c45 = ipq5210_ahb_mdio_read_c45;
-> +	bus->write_c45 = ipq5210_ahb_mdio_write_c45;
-> +	bus->parent = dev;
-> +	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
+This patch is still in linux-next and it's conflicting with another one.
+Could you please fix this patch (see my review), either directly in the
+commit or with a new version?
 
-You can set phy_mask here to limit which addresses will get scanned
-for devices.
+Regards,
+ Mickaël
 
-Otherwise this looks good.
-
-	  Andrew
+On Mon, Dec 07, 2026 at 10:14:15PM +0100, Mickaël Salaün wrote:
+> On Mon, Nov 16, 2026 at 02:18:18AM +0000, Kuniyuki Iwashima wrote:
+> > AF_UNIX will drop MSG_OOB support.
+> > 
+> > scoped_signal_test.c uses MSG_OOB in fown.sigurg_socket and
+> > trace_fown.deny_scope_fown to trigger SIGURG and exercise
+> > security_file_send_sigiotask().
+> > 
+> > The same hook can be exercised via send_sigio() with a plain send()
+> > by setting O_ASYNC and F_SETSIG with SIGURG on recv_socket.
+> > 
+> > Let's replace MSG_OOB with O_ASYNC and F_SETSIG so that the tests
+> > do not depend on CONFIG_AF_UNIX_OOB.
+> > 
+> > Note that with O_ASYNC set on recv_socket, closing client_socket
+> > while recv_socket is still open also triggers SIGURG for POLL_HUP
+> > in unix_release_sock(), which would emit an extra
+> > landlock_deny_scope_signal trace event in
+> > trace_fown.deny_scope_fown.  Thus, the child waits for the parent
+> > to close recv_socket via pipe_parent before closing client_socket.
+> > 
+> > Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+> 
+> Looks good to me but please use the "selftests/landlock:" subject
+> prefix.
+> 
+> > ---
+> > Cc: "Mickaël Salaün" <mic@digikod.net>
+> > Cc: "Günther Noack" <gnoack@google.com>
+> > Cc: linux-security-module@vger.kernel.org
+> > ---
+> >  tools/testing/selftests/landlock/config       |  1 -
+> >  .../selftests/landlock/scoped_signal_test.c   | 55 ++++++++-----------
+> >  2 files changed, 22 insertions(+), 34 deletions(-)
+> > 
+> > diff --git a/tools/testing/selftests/landlock/config b/tools/testing/selftests/landlock/config
+> > index 5568d7a4b2d7..fb617c1a4ce3 100644
+> > --- a/tools/testing/selftests/landlock/config
+> > +++ b/tools/testing/selftests/landlock/config
+> > @@ -1,4 +1,3 @@
+> > -CONFIG_AF_UNIX_OOB=y
+> >  CONFIG_AUDIT=y
+> >  CONFIG_CGROUPS=y
+> >  CONFIG_CGROUP_SCHED=y
+> > diff --git a/tools/testing/selftests/landlock/scoped_signal_test.c b/tools/testing/selftests/landlock/scoped_signal_test.c
+> > index 259cdcc8aa5c..c4c365007370 100644
+> > --- a/tools/testing/selftests/landlock/scoped_signal_test.c
+> > +++ b/tools/testing/selftests/landlock/scoped_signal_test.c
+> > @@ -405,24 +405,6 @@ static int setup_signal_handler(int signal)
+> >  	return sigaction(SIGURG, &sa, NULL);
+> >  }
+> >  
+> > -/*
+> > - * MSG_OOB might be disabled in the kernel via the CONFIG_AF_UNIX_OOB
+> > - * switch, so this function can be used for probing for its availability.
+> > - */
+> > -static bool has_af_unix_oob(void)
+> > -{
+> > -	bool available = false;
+> > -	int sp[2];
+> > -
+> > -	if (socketpair(AF_UNIX, SOCK_STREAM, 0, sp) == 0) {
+> > -		available = (send(sp[0], ".", 1, MSG_OOB) == 1);
+> > -		close(sp[0]);
+> > -		close(sp[1]);
+> > -	}
+> > -
+> > -	return available;
+> > -}
+> > -
+> >  /* clang-format off */
+> >  FIXTURE(fown) {};
+> >  /* clang-format on */
+> > @@ -473,8 +455,8 @@ FIXTURE_TEARDOWN(fown)
+> >  }
+> >  
+> >  /*
+> > - * Sending an out of bound message will trigger the SIGURG signal
+> > - * through file_send_sigiotask.
+> > + * Sending a message to a socket with O_ASYNC will trigger
+> > + * the SIGURG signal through file_send_sigiotask.
+> >   */
+> >  TEST_F(fown, sigurg_socket)
+> >  {
+> > @@ -485,9 +467,6 @@ TEST_F(fown, sigurg_socket)
+> >  	int pipe_parent[2], pipe_child[2];
+> >  	pid_t child;
+> >  
+> > -	if (!has_af_unix_oob())
+> > -		SKIP(return, "CONFIG_AF_UNIX_OOB / MSG_OOB not available");
+> > -
+> >  	memset(&server_address, 0, sizeof(server_address));
+> >  	set_unix_address(&server_address, 0);
+> >  
+> > @@ -521,14 +500,14 @@ TEST_F(fown, sigurg_socket)
+> >  		 */
+> >  		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
+> >  		/* May signal itself. */
+> > -		ASSERT_EQ(1, send(client_socket, ".", 1, MSG_OOB));
+> > -		EXPECT_EQ(0, close(client_socket));
+> > +		ASSERT_EQ(1, send(client_socket, ".", 1, 0));
+> >  		ASSERT_EQ(1, write(pipe_child[1], ".", 1));
+> >  		EXPECT_EQ(0, close(pipe_child[1]));
+> >  
+> >  		/* Waits for the message to be received. */
+> >  		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
+> >  		EXPECT_EQ(0, close(pipe_parent[0]));
+> > +		EXPECT_EQ(0, close(client_socket));
+> >  
+> >  		if (variant->sandbox_setown == SANDBOX_BEFORE_SETOWN) {
+> >  			ASSERT_EQ(0, signal_received);
+> > @@ -560,20 +539,22 @@ TEST_F(fown, sigurg_socket)
+> >  		create_scoped_domain(_metadata, LANDLOCK_SCOPE_SIGNAL);
+> >  
+> >  	/*
+> > -	 * Sets the child to receive SIGURG for MSG_OOB.  This uncommon use is
+> > +	 * Sets the child to receive SIGURG.  This uncommon use is
+> >  	 * a valid attack scenario which also simplifies this test.
+> >  	 */
+> >  	ASSERT_EQ(0, fcntl(recv_socket, F_SETOWN, child));
+> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETSIG, SIGURG));
+> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETFL, O_ASYNC));
+> >  
+> >  	if (variant->sandbox_setown == SANDBOX_AFTER_SETOWN)
+> >  		create_scoped_domain(_metadata, LANDLOCK_SCOPE_SIGNAL);
+> >  
+> >  	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
+> >  
+> > -	/* Waits for the child to send MSG_OOB. */
+> > +	/* Waits for the child to send data. */
+> >  	ASSERT_EQ(1, read(pipe_child[0], &buffer_parent, 1));
+> >  	EXPECT_EQ(0, close(pipe_child[0]));
+> > -	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, MSG_OOB));
+> > +	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, 0));
+> >  	EXPECT_EQ(0, close(recv_socket));
+> >  	EXPECT_EQ(0, close(server_socket));
+> >  	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
+> > @@ -1085,11 +1066,15 @@ TEST_F(trace_fown, deny_scope_fown)
+> >  		 */
+> >  		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
+> >  		/* Triggers the asynchronous SIGURG to this file owner. */
+> > -		ASSERT_EQ(1, send(client_socket, ".", 1, MSG_OOB));
+> > -		EXPECT_EQ(0, close(client_socket));
+> > +		ASSERT_EQ(1, send(client_socket, ".", 1, 0));
+> >  		ASSERT_EQ(1, write(pipe_child[1], ".", 1));
+> >  		EXPECT_EQ(0, close(pipe_child[1]));
+> >  
+> > +		/* Waits for the message to be received. */
+> > +		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
+> > +		EXPECT_EQ(0, close(pipe_parent[0]));
+> > +		EXPECT_EQ(0, close(client_socket));
+> > +
+> >  		_exit(0);
+> 
+> Could you use _exit(_metadata->exit_code) here, as in Günther's
+> child-exit cleanup? See
+> https://patch.msgid.link/20261104-selftests-refactor-v2-2-c52f23f7ce33@gmail.com
+> 
+> >  		return;
+> >  	}
+> > @@ -1114,19 +1099,23 @@ TEST_F(trace_fown, deny_scope_fown)
+> >  		create_scoped_domain(_metadata, LANDLOCK_SCOPE_SIGNAL);
+> >  
+> >  	/*
+> > -	 * Sets the child to receive SIGURG for MSG_OOB.  This uncommon use is a
+> > +	 * Sets the child to receive SIGURG.  This uncommon use is a
+> >  	 * valid attack scenario which also simplifies this test.
+> >  	 */
+> >  	ASSERT_EQ(0, fcntl(recv_socket, F_SETOWN, child));
+> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETSIG, SIGURG));
+> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETFL, O_ASYNC));
+> >  
+> >  	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
+> >  
+> > -	/* Waits for the child to send MSG_OOB. */
+> > +	/* Waits for the child to send data. */
+> >  	ASSERT_EQ(1, read(pipe_child[0], &buffer_parent, 1));
+> >  	EXPECT_EQ(0, close(pipe_child[0]));
+> > -	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, MSG_OOB));
+> > +	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, 0));
+> >  	EXPECT_EQ(0, close(recv_socket));
+> >  	EXPECT_EQ(0, close(server_socket));
+> > +	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
+> > +	EXPECT_EQ(0, close(pipe_parent[1]));
+> 
+> Günther's FD cleanup closes pipe_parent[1] earlier.  Git keeps that
+> close without a conflict, but then this final write fails with EBADF.
+> The close in your patch is already in the right place so I'll tweak the
+> patch in my -next tree for that.  See
+> https://patch.msgid.link/20261104-selftests-refactor-v2-15-c52f23f7ce33@gmail.com
+> 
+> >  
+> >  	ASSERT_EQ(child, waitpid(child, &status, 0));
+> >  	ASSERT_TRUE(WIFEXITED(status));
+> > -- 
+> > 2.56.0.611.g1030f0b940-goog
+> > 
+> > 
