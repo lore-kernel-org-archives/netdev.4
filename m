@@ -1,87 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418255;
-	b=l39G7aMgdBxwRRPbjsw7YFK31QCJ9sgN0tTvVH7WbGyZWSMhfnlh50/8/4j10eJaYOPd
-	 Rtbq9AUtLp0bLZZt58odod4eOQNHAgUBZ38M+GneGLco6MSAR1auirmRy29m0x0tgyn7d
-	 bZ7F7ak/lfXqOPRt2kN9HaafqelkNHJekU/2KA1R9HPxR9E4Ln6UoDGRRrZYMVWlFuIa6
-	 FhQ7yL4bocmr2CL9TSODmVTQgJDvNjTVDyVJbmiyM/Btfthbh2vodlW2yUkgvJgdThjAE
-	 d+/Pf5J+dYxpQsq1VMlMSGuxtXDB5GNdfloF4QyUtfdftx/+IQQ/swzYCnHkp+Bw3UA==
+	t=1797418372;
+	b=PJrdM+Bg0/xvLrriu9ZJWyQvtS3V9vTylWLAlfdQJslonXw8EQUjVzrcmxHasLabLOoK
+	 ylz2x+n7TLS0mHP3NRALgVOPI8ld+cdK9o250oMn2oqoBcGrDqOpuxVsz2U23zpQZhIGV
+	 NKa1K6juGtAQqyJdcxWxZFyMaX3PuQP6w8a9tlLWD7cYBPRcuzVtpzntunQEuylIl3egb
+	 FhSvzYrOdkOvYe0XnD9gn2SJEERBiFowzDIKR8a0EQ7u4Fulwv1QJQLkyuIHGQqOmsv3G
+	 X8T+Z3wG/nTHaJc/GJF1Kb4qlGBVkOHbvFKU17jqd1fZ0kCNMiIVE4DMY5u0CN1oS+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418255;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=y9Tya8/Vcuct4BctQHMIwS+ZQXEBJm8MORwnwc1fjqE=;
-	b=wVfC3ffTCHWajwFTjoweHshoLqQNlaq5kiBJAnA2T2pfypz1sQrJ7dk5T8+ToXGeH5nW
-	 FNCFe524R8ov20wFoXbjFEpWR+/Ws6B5NQSXdkXhPmV4C3cbC1uCx3C0TIDPINEf19CoL
-	 YU+q8XXdqnBn8AFha10WC3rw35Y/1eQ5Z186ThsOSV2fUHj8HigCw3QfhW7yOv6Djgrxf
-	 PqdNF7DcBxsDjgL3GcIdm3NrgeFpHylKOg3FqWjHkVaP6/Xi64odArwF1/VEuNTqtJgPx
-	 FxbHM29yEFWLwf2O7cynM+A0JrxQ5b0wB3EmDyJnim5XmRfQLGkFdSAl238KgJBXdZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418372;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=e4OlnpN+2Rk1bsDwSiS2gf6aUwF5wi5RlpRt5XvG2eQ=;
+	b=cWIcDGOCZdDiVXpKn71cqpZlyf0McyDr7ss/nJElZb6gxyNcpsDVA9QdlcQ7q0bNXW9Q
+	 o4l8iraUelJkZ0B1CJg19fAM51zApunOa57+tPNd6VZ9BRjf5U08eduf9PN+5wuYamA5p
+	 6M1qoIKKpb+yOYTPDvSVFA2NwUbIFIQlV4a6t3onFWzD8coCOHXWur28vfJqwDI9StRlR
+	 nV5lpF8yV43w7Lpi2F4ymJWfGj5MUtLibvyoy9FrAI16eskwI3RqUGwSkrk2Z8oojzsO6
+	 fafihdfZ15sOBL6RsChb6YcIwjXcgteHYNT7sdFOebCTOHp+n2eecbnxHOhpjxbkG9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ko7SyyzB;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVTGPxUV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18296606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:50:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18296606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755C4606A31F;
+	Wed, 16 Dec 2026 10:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ko7SyyzB
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id CC843C0728F;
-	Wed, 16 Dec 2026 10:51:10 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B9ED360887;
-	Wed, 16 Dec 2026 10:50:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 50E24103C1EBD;
-	Wed, 16 Dec 2026 11:50:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797418252; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=y9Tya8/Vcuct4BctQHMIwS+ZQXEBJm8MORwnwc1fjqE=;
-	b=ko7SyyzBlAjNFIUbjrfJVozsDP4Pp7ay2Zx9/esbM8qnACLTif194mijJc8sSsEj+dr76L
-	VxfaY86lfmWQ8DwlPv1RlL6qiqOrJ2dhVKXRg3jbb79KMmYlDeeFL0pwvjbljyYW56CqLr
-	Vd214zhrKXwpKuoF2VqnYVY1rTFraUclxPr2zZ0Joi+P2guScb8pNm7L/z2mah9DkpztmE
-	CrmsimZBNP2mbrrd4wRNEN+2pC5/NrUJYQs7zEEToFyUe+eAZE9uVta+mIuMkFVSVuH+ev
-	sTaelGWj9ehUjTGvkyJba276sLlts03hXmE+sK2A0mCngzNHjYgMYvSjcqgq6g==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: theo.lebrun@bootlin.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	davem@davemloft.net,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Madalin Bucur <madalin.bucur@nxp.com>,
-	Marcin Wojtas <marcin.s.wojtas@gmail.com>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	kernel-team@meta.com,
-	Stanislav Fomichev <sdf.kernel@gmail.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	bjorn@kernel.org,
-	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	thomas.petazzoni@bootlin.com,
-	alexis.lothore@bootlin.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 5/5] eth: fbnic: Let phylink manage the carrier state
-Date: Wed, 16 Dec 2026 11:50:14 +0100
-Message-ID: <20261216105015.599270-6-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
-References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVTGPxUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8937C1F00936;
+	Wed, 16 Dec 2026 10:52:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797418372;
+	bh=e4OlnpN+2Rk1bsDwSiS2gf6aUwF5wi5RlpRt5XvG2eQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=IVTGPxUVYUN/A7tFveKB3zrJvbOTabdNFA68xWcKUdM2/3jAoib79cn3KhLBo7DSo
+	 VrKg2qCRQZCD8GVE+gK7c0KSjYE8glBpDdtaFgCsbwLwM1HZAFxkaNNsCEBEA+TcVk
+	 DORIEFd9BK2EH8NeM44k7QUFIRNkLx4NPmXyyufUaV5u9Z82y+yftr7oMcQHsEHPo9
+	 AFKilp6UwKDeOAJ4M5a333S29TuA8tZTe+2aLpZWaRDoVCSV4TWF+5LElWaaSx+j/A
+	 0Js+02YTgEjx60TVXpFv7aTFUvQcEpDOmi0MeeuvQPMlQcIXMjxlFKB2LQHC5F/ibj
+	 tEHI7xHgg+LAw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>, netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org, magnus.karlsson@intel.com, sdf@fomichev.me
+Subject: Re: [ANN] AF_XDP office hours
+In-Reply-To: <8733ts7ol5.fsf@all.your.base.are.belong.to.us>
+References: <aqPxxX9MeGmAqGy6@boxer>
+ <8733ts7ol5.fsf@all.your.base.are.belong.to.us>
+Date: Wed, 16 Dec 2026 11:52:48 +0100
+Message-ID: <878q1pqyyn.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,31 +57,36 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Fbnic sets the carrier off manually right before calling
-phylink_create(), which also does it. Let phylink handle it, this
-shouldn't have a visible effect.
+Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> writes:
 
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
- drivers/net/ethernet/meta/fbnic/fbnic_netdev.c | 2 --
- 1 file changed, 2 deletions(-)
+> Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c b/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-index 9f0d8c070d1c..263e551b3336 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-@@ -833,8 +833,6 @@ struct net_device *fbnic_netdev_alloc(struct fbnic_dev *fbd)
- 	 */
- 	netdev->ethtool->wol_enabled = true;
- 
--	netif_carrier_off(netdev);
--
- 	netif_tx_stop_all_queues(netdev);
- 
- 	if (fbnic_phylink_create(netdev)) {
--- 
-2.56.1
+>> We feel that there are efforts on various sides related to AF_XDP
+>> development so we thought it would be nice to have a mechanism to have
+>> cross-company syncs or discussions.
+>>
+>> Therefore, let us introduce AF_XDP office hours. Plan is to have a meeti=
+ng
+>> every Wednesday 9am pacific time. Similar to what BPF did, we're gonna
+>> have a public spreadsheet where people can put topics for discussions:
+>>
+>> https://docs.google.com/spreadsheets/d/16GL6AbdjDyT81cJ3-qUnYvFxqO-RlhtY=
+TS68bfQQDbw/
+>>
+>> At this point we are planning to meet even though agenda is empty for
+>> given week, this might change in a future.
+>
+> Heads-up; We had to update the meeting link -- the new link is [1]. The
+> document above is updated as well.
+>
+> [1] https://meet.google.com/ibt-mikr-ycu
 
+Hey everyone! Just a quick heads-up that we're taking a holiday break
+from our online meetings. Our next session will be on January 13. Enjoy
+the holidays, and see you in the new year!
+
+
+Bj=C3=B6rn
