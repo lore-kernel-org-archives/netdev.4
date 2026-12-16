@@ -1,131 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441209;
-	b=JOel4S3IC9TIG+CybkwGWXGre/mJXPRie9R3EVoanBAmkcCp4dHam31fp4FOUsg5GJ3P
-	 29r4Dse63dunan6dB+PozR2iQONrrNaPqx4G/gzMBvmp0KSIMepLxlu8/x6xyntkSuqUc
-	 g4uyFbypeGhvk5U6pAEP2B7KFdOqNHu/hNuDV6n/E5IDAW/L9ysDTTJNnIPKhVacZjkLK
-	 Ftihax+H0F9Za20ZrZL1IUYQ/HnMRTMG4Juu2K98X1X6sDuAaOYMhuf1h3jXi4w0haren
-	 PSCRmrA0k3iO4hF7kPCq/jAXJWP9srxgHBny7452bJdQ6ttGGAUGKdi+GqPMMCX5O/Q==
+	t=1797441288;
+	b=f2JzLIXd/FgFnYPoRavm9ypsRwAzuW46njkxqLGh0Rus/78YfZfBnJE9QIKyKXgFg0O8
+	 usR6+RNt2BQTNcrwJATLSI2GHYcv8fjPsxAxb+HADEZf75aT7aXUq4w2V9WDYTSAQQtPo
+	 CugQHdQx+ibgXYGXVAEnW+mCEm9myQIR3MrkUsYW6poe3exfX0omATBmK4IfIwOocHi1u
+	 tMebuivUtANt1icQMUZGYllIP0NqaqaX9FLuaBazBrPFLQpvBrYBsHKaauHkC+/wrUg/O
+	 Z7lITHsJOlyWpM/KaXJzA+igQQI7YpUWw8O60vUFNfxR474e93RUJmxeOybHnYE2VPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441209;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbwVKronvDI=;
-	b=MSK5FFJsaPSGdKNevM3cCcmuW/npIapIXgWtGnkXUBYa1APEn6V2U+WesbRbJBgj237v
-	 aeBMV21wshVcxXUjqlpaPmIKXfJizj2t460i2SO3eF81Aov5MlKGGq+nK7AA6RUxGdSph
-	 nM6aSR+3fic0QEUarftU7G6VsDS0KRdpWr1w4hoMkmIXKJhwdFVR2Hj0YeBJkdMu7mvGm
-	 CJAiy2LfDd+L4g41xgqA0IqAbonseU8YjV3tlUogR5FEIxzy1b3iI3VndOjb2DKY2FQ2V
-	 6rs0fWVTEJFbeT8W85SygU92wIcacEnQ6vw+i5l+bnKmgq+ibN+/qXAEtOz6MVBbjLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441288;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Jy5wsybMPWNJrmniwPlfo8azSRwV87lQ1Yd+E2H3Xb8=;
+	b=S9Jvqx3s06eMqYAV90DuPSuZrcTnYILNXJO7kcSoZx9zpwyZZC+OWujfH7KZM+Kl2EkN
+	 0LZCmhIXyeu+YUxAz2J5zxgtvU8oWpAGGGqyffUezkb69PwolHMNO4FkaUs2Z800hiWXQ
+	 gm2KIRuSljrA1ceXeTcpbdelfgNfVwMkh4nu2ifM6XXVFsy9p5Dx7/5HPBEeyYFu2/Lyr
+	 oKA8P9E0elfgtB76Xo5PFLAb29TWfX/U4KyT3cs2WamEp4SIyI2kQxOo8448Dkp+7NTkr
+	 Smho9GqVW6mk/XdmTKhpEDj8hZIzj8UlFMKaOpUkp1LTFQLssTEVRr1yAtT2xALqrSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=SosBjilp;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CjuQsT4l;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd3etHNx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1C7606A322
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E1C7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74D1606A329;
+	Wed, 16 Dec 2026 17:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=SosBjilp;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CjuQsT4l
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 60DE0EC038C
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:13:28 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 12:13:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1797441207; x=
-	1797527607; bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbwVKronvDI=; b=S
-	osBjilpxU9jtX/OXMhw6lLHnJL/9F9vRU2hQkS+uLrQLMSRP0GEvYIshonCARW/2
-	3C+6QuuhaHn96ojjzStllRj/MxIkLl14NzOwkmFeM+0M+Fchx5W6qXuF2ywo5kfB
-	QYp2w4+yCIg+KX8DGYJ+kp6gLO4GJtILjaQALEDsdNPq81B+LfuPikipRHJZsJ4h
-	TSwyjTt+ewYiiYOr71NEbYTiI+aSAWk1b4lvr/P/eJRObe9FLVHPUR1K/dHwVqXu
-	yltHZitYgWGchfa9AGQuIp7xargrf6pkjqIZ545jkbLlXrGg8EmZoNrtKtZDRmlx
-	RfUCgWcx3/5SQN7Lvhqrw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797441207; x=1797527607; bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbw
-	VKronvDI=; b=CjuQsT4lXOCXHSwKcDfIPqQOQ63nvz1YiVhnCHKJR+rKa9VJiHK
-	fWcUcvgDJiL72A2jabudQ8159eG2d+4YkdScM0QzYHeGVoWKzfbXJ0oCeTyQMjUL
-	6DLDWeG1deoK/vDULp68ORPFtyKYKa53sF6DomzQ8uPNyXVm3Ht/JiDJEkKqWAk6
-	7Dk1bvKJer40LPZUA5NfseCZRpcn1NM7UJv8Dq7lYPflThnzUwMEg5zT7w1cY7Ls
-	1Q3OoyXK22e8OMVDkuazJU6vi1p8Mapd/EoGNbb/Tlaepf5jnPr9sa95dJMtrWLN
-	MjhZRED8qntwyVYlYfGX9+QX4qnwaMGj69w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797441207; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:yZUSfEoIGO55Qu2a6RVYgX1TQk4rRSQymea0wcZ6ziTlVwu
-	/En9iw/FqG2W7caMWBwUEG2q7UuXVKptbYNye59txP4wXvmK/UqJnjaK0AmGItdM
-	uIvaHCamtWq6BQtsj6n+R8rQI32lhsOAs8UJZlPvizmqmymaFtTjzNxG3IynIz7i
-	EwPsHHcywNqyrhTlm0ksxB4OzLvrIGRHd1MAupr6Cwio3uAxajqJu5kNPTVDEyDK
-	S9j3EC/K0pCsWnXI3pcSFFFH1eXEODRMcNoLyEz1mbwWmmU0P+R1hxtv/spS2ifV
-	Rg0//ezFsga6m6HjNM6/Ir16eBwX80dZEWGD/Hg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Lp6lLllR7ERwEnPmF2ij3slU2LaYbO5jSHUVYwd6h30=:WuOgU36hHY1MfxKSP4wJdY8FCyLDz4vcjRFKouLHMMk=;
-X-ME-Sender: <xms:tsYia5OJeEf9BdOdH01hd81W7i-u_0XPG29xQy6gU--WOg430ussBg>
-    <xme:tsYia84jqUPL1juLp47Yu5kRueMMPY6XNvBIYcbDs84TnWTfRKmcZ21_ADJmDglC2
-    ig8LhQse6otdroTeQ4e-48isooB3Zj_927dHye2PaBiQL4-_0Rm7A>
-X-ME-Received: <xmr:tsYia4lYxEn69xA3gLyxRRZduMeahxF13LxXfL0Yn0cGhaWTIxaWIT7fp44>
-X-ME-Proxy-Cause: dmFkZTE9Mn5Gyi+RGnlPGHdXuTeBbGTtbUAtaEcXXSydBRfAo0qDU7m7GYx4gOz9u3D3Ir
-    qKXSu6IYynMG2N4bn/a5cTsxG/8CCY7zvii2MTZrK8IUp3MQR9FYJ6JpV3RPgKlKV1MG6O
-    EbWX3RvezzUZpGZTuCqJ4uSyKjlQRhAq4JHAZJd5dKqSZcieQ66Be6Qhv6pe2mqVwHSruU
-    Eo9V5UlkpxiFzKT8YOvYlJEyK0Qvv6CiQNGpw2F4Z88DNVsVuEcwxVh7GB2t9WmMYZtqew
-    8iERGSXv6I++fdh2zUGP7zMmgfjoB9//FTXaSWmA3tcKLH8mK5zhIFvAy2WM0bFemrqnTg
-    2Yw2r4sGvEkt6a+KBb/cTMlAIBRgDBGBHd8KyF9NjedYCV0/wmX59SXK7bcQ/OyeSc8KmU
-    SxqOfphU+qr2VLqZ02Ku6Ek3oZfq582An3dnC8viMD58yYXUGVDMzUPOf/HKNxTBf54v3J
-    E9+Un7c0AovImMfGA1jU/fNIyEOHw4IogLBTLWzng4Sead0aoYXuZdpFP97O7rvDvZC+ro
-    NdPJGWn4JNxEiYgLHQ8a/1pZEI86v+Xgp1nqhGUWZ9N1Mf6QMJN1pwh+7kc6Pdx0+FwlU1
-    gpkNHKwxAiMfs11jz/iuPAblH46I7HfoXvVykJpbIx2e8ACtdoCLePnnGp/Q
-X-ME-Proxy: <xmx:tsYia0KS8umnnfdPLJ9agb7n5qovHJhIrMQY-Cyvb9ZIjCJWpaOUHw>
-    <xmx:tsYia4Q0fVYj2d9-XEjBX92V9M0Kcbdq8fgD-6XO--nTo34LWgMXGg>
-    <xmx:tsYiaxuzcnv6rCq-MgDl8BC4eu8b14afe_R_Mcc4nCjU_m8i2_WnvQ>
-    <xmx:tsYia78ghuaNJ-wInbSRBB3UFyd5-nuwPLFBgRRd-ZFfU7VsQZyj8g>
-    <xmx:t8Yiayh5qV-1AeuEhn0qNqltxU46-ZdcJeKhtYSbEpnxQRLRVfmQhEbO>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 12:13:26 -0500 (EST)
-Date: Wed, 16 Dec 2026 18:13:24 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy
- removal
-Message-ID: <ayLGtDLTHCuzw-b9@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
- <ayHEtP5eeny1Qrsr@krikkit>
- <20261216082544.161614-1-ralf@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd3etHNx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D85F1F01562;
+	Wed, 16 Dec 2026 17:14:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797441288;
+	bh=Jy5wsybMPWNJrmniwPlfo8azSRwV87lQ1Yd+E2H3Xb8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Dd3etHNxsOpJ9iFpTXqh+O9/JCmqSTh84sKsJe3+jLkv1mv/iwneIjPW1Pm0qYZY1
+	 q0vKjbEBIc62aUh5cLJcTNoG7+a+D+Q305N1rRrFGrfhfNRfOAE2WxzHGAoGajhaUr
+	 +9H1iml7h8sYln4ORO+hMvT61+p9YD9CwQ44f6gal1G6VfedfaVWM3LZaXxQJdAViD
+	 tl39Oi6EVxINhH108HFppjQ7oeiB2G/O17cYB+ogUcWPBtuKo7SlGpqg63BaPLBtbj
+	 X+xINBCcWP7ezczvgbTBdcCmHS8U+edwrfW4GTBkSxYEvkYZ2MAI6lfon23/++9UJx
+	 z2CSDMi/oYQUw==
+Subject: Re: [PATCH net 4/9] mptcp: set SEND_SHUTDOWN on close by an sf error
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
+ dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ mason@kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 17:14:46 +0000
+Message-ID: <179744128693.3136.14689473162064846215@kernel.org>
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-4-39063154cdfb@kernel.org>
+References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-4-39063154cdfb@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -135,80 +64,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216082544.161614-1-ralf@mandelbit.com>
 
-2026-12-16, 09:25:43 +0100, Ralf Lici wrote:
-> On Tue, 15 Dec 2026 23:52:36 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> > It also makes it sound like only UDP would be affected (is that so?).
-> 
-> No, any socket that caches its route is affected, as are users of a
-> dst_cache such as tunnels. The test uses a connected UDP socket simply
-> because it needs no peer.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Alright, I thought so, thanks for confirming. Yeah, using UDP for that
-makes sense.
+Low priority / nit picks for your consideration:
 
-> > [...]
-> > > +sender() {
-> > > +	local fails
-> > > +	local n
-> > > +	local i
-> > > +
-> > > +	exec 3>"/dev/udp/$1/$2" || exit 1
-> > [...]
-> > > +start_sender() {
-> > > +	coproc SENDER {
-> > > +		ip netns exec "$NS" bash -c \
-> > > +			"$(declare -f sender); sender $DST $PORT"
-> > > +	}
-> > > +}
-> > [...]
-> > > +send_datagrams() {
-> > > +	local fails
-> > > +
-> > > +	# Ask the sender for $1 datagrams
-> > > +	echo "$1" >&"${SENDER[1]}" || return 1
-> > > +	# and print how many of its sends failed.
-> > > +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
-> >
-> > That's a lot of obscure bash syntax for a simple test...
-> >
-> > Is that really the "right" way to write this test?
-> 
-> Well, the test needs one socket that stays connected in the namespace
-> while the policy is removed, since a new socket would look up a fresh
-> route. And that socket must send on demand. That is, the test asks for 1
-> datagram first, validates that it went out as plaintext, and then asks
-> for 10 more and validate those too. In bash, a coprocess running in the
-> namespace is the simplest way I found to keep it open and get the result
-> of each send back. If you can identify a simpler way of setting this up,
-> I'd be happy to adapt the test accordingly.
-> 
-> Some other tests use socat to keep the socket open in bg and look at
-> counters but that wouldn't be reliable here because I can't tell socat
-> when to send and when to stop based on the test's steps and reading the
-> counters would then become racy.
+- [Low] The barrier-pairing comments in net/mptcp/protocol.c now disagree
+  with each other and with the code, which makes the ordering this patch…
 
-Split the test into a small C program (one send, sleep 10s while the
-script does what it needs to do, another send) + the shell script?
-It's not great, but still less ugly and more maintainable than the
-current script IMO.
+--
 
-> TBH a better solution exists: a python version using the net selftest
-> library, which opens the socket in the netns directly and avoids coproc
-> and obscure bashisms. The test would probably shrink to half of its size
-> and become much more readable IMHO.
+mptcp: set SEND_SHUTDOWN on close by an sf error
 
-Yeah, I think that's the best solution.
+After a fallback to TCP, or during the MPC connection, a subflow error
+can move the MPTCP socket to TCP_CLOSE. This patch also sets
+SEND_SHUTDOWN in that case, so a thread blocked in send() is woken up
+even if another thread consumed the error first. A new smp_wmb() orders
+the sk_err store before the sk_shutdown and sk_state stores, as
+tcp_done_with_error() does.
 
-> But no other xfrm test is in python
-> so I'd keep bash for v5 unless you prefer the python version.
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 2e74d4adb9234..2507e865e0f5a 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -941,9 +941,13 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
+>  	/* a FIN received before still leads to EOF, as with TCP */
+>  	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
+>  		sock_set_flag(sk, SOCK_DONE);
+> -	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
+> -		mptcp_set_state(sk, ssk_state);
+>  	WRITE_ONCE(sk->sk_err, -err);
+> +	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD)) {
+> +		/* This barrier is coupled with smp_rmb() in mptcp_poll() */
+> +		smp_wmb();
+> +		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | SEND_SHUTDOWN);
+> +		mptcp_set_state(sk, ssk_state);
+> +	}
+>  
+>  	/* This barrier is coupled with smp_rmb() in mptcp_poll() */
+>  	smp_wmb();
 
-Why would it be a problem? I don't think there's any reason against
-having xfrm tests in python. Currently there isn't any because it
-hasn't been necessary for the set of tests that have been committed.
+[Severity: Low]
+This isn't a bug, but the comments on the barrier pairing now disagree
+with each other. The ordering itself looks correct. mptcp_poll() loads
+sk_state and sk_shutdown, then calls smp_rmb(), then reads sk_err. The new
+smp_wmb() pairs with that.
+
+The problem is that __mptcp_subflow_error_report() now has two smp_wmb()
+calls, and both comments say they pair with the smp_rmb() in
+mptcp_poll(). Is only the new one actually paired?
+
+After this patch, every store that mptcp_poll() checks before its smp_rmb()
+happens before the older barrier. That barrier now only orders the
+sk_error_report() wakeup.
+
+The comment on the reader side in mptcp_poll() still says:
+
+	/* This barrier is coupled with smp_wmb() in __mptcp_error_report() */
+	smp_rmb();
+	if (READ_ONCE(sk->sk_err))
+		mask |= EPOLLERR;
+
+However, __mptcp_error_report() has no barrier. It only loops over the
+subflows and calls __mptcp_subflow_error_report().
+
+The notes below the commit message mention the mptcp_poll() wording and
+leave it for net-next. The duplicated pairing claim on the older barrier
+is new, though: it comes from this patch moving the stores ahead of that
+barrier.
+
+Could this use a single barrier, or reword the older comment, and fix the
+mptcp_poll() comment at the same time?
+
+The same mismatch is still there at the end of the series, at "mptcp:
+continue the last mapping after a fallback".
 
 -- 
-Sabrina
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb%40kernel.org
