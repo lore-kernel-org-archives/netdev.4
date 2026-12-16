@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438377;
-	b=0XrSZvATCuQUV42mIUyk6EjmLua1eL5gdcZ6OepMhPNkTzhC9qFaCbkLEDdnFjciEsvc
-	 vthDO+lb5LqttlAP9ljiQIw4aKj8eAD8A+Ts3qCBBmGYkkc+69k/4BmzlXGQ1dvrBmyrR
-	 C7geoY72ybWAeZPiw7JiNatAuGVZomdYHjOckefmcJQ3O9rFM5vli2qXr2u8h+HJcP23+
-	 tRxDabLBwMoFLznzHT93XTkWXJ+n2afy7YpP3SueeqHuiTBs1Jne3VL7BrerOLjEVFbhu
-	 ZgnONWtCu48UJke2UJysF9/QD0Lxmko7dS/GwpjOWsRoPp+ZGSLuUf3ksDRZkHK/OwQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438377;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1vA4Lqbt7W1BcV/Ayh/JUiQgY90szZlW8gZXa19h/LU=;
-	b=FJWMCBUEF6ewvtiRCSSSp2YOBuaWF2Yt1MJRCAK88h2kXvDkBw58gRadLOpgzE+UlYu4
-	 IwfhAJ8HjcvtYoxaRJjxjsXxhuBCGE3bDHGSCgGO7aJ21acliMfw459J2vQa1dZuktBzm
-	 W2CmUTAswKAse/tFL6SfCFLHeZ6X7yYONSKYeMMH9RqBHSJycrIXs/O5Cqe/6kkr/xvEo
-	 iouI8GM+pPEcp8Iv4fCYgOotao4UVf6lBOJbg1yVp7TMdG3sBhDpAyO5UqQAyHJVYT6/v
-	 y/jJtkmx9gwRxlCwuAOo/0kOGJw7FJiFsmMp0JbUHPMXIbt19vUqeVavQzA9wWE0FYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9jSBVoc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797438698;
+	b=YVUBxnGEE/6pCHqH9TTd924nPhEuEqO2/7a/Eru+xrYkUAnXsOTQyChgSLw4hP2W+Fdo
+	 en12Kwhhw62Gv6Am7Cq9G70zLfzllG5u+4VuOB9XEcsXMjSq/sgFJ1xY3m1ervVZB+qR6
+	 3E5InM5VYKsTFEkrUAS20gfxZra1aTJyl2qguFWsQR/MI9miZW/ebf6m6voYG36Bu/mKW
+	 Iw0xdZY2U2XcDDvJyGjjbkVIlHriZrLPg9ul+9BDRtmmuveJjQNUskVmpzKoHPa6de1pS
+	 t6O0gBXoIwPHnyaySXYhBfh6lR8JlMLQgb5hjAo/zLGt8QOCq+OFvv7/flWhUPMYAkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438698;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+DMKE8JkYqpozaMWOmE/6JY5BTjJXYNnOFrxfuW1mzI=;
+	b=jLmg//+QdbPViQaO/IZx1D6ijdMw4d3B/il2Ry+djkWfrgKxTHVL86cvy2Io4aA0+WLc
+	 08ZvjKeCJr9huAyLMxXnxbBiq1FFhKHNlHpgB9qxsVS4R0NB0YuYxWmrdtaTJe5BN2tao
+	 vHJV9YEU9HTlWmWiXpjOyGWFFeb34flSiNwAIGs6yx4pzeVy6Cy46h4UNb2bl2vGL8Zcw
+	 G1eM1sybnHRtEktVtsE1nP/t+IRK4VggYv8PzLp3ZyV2g7bWvpfb2CVi1G9sOytubhRf6
+	 ipVL02KTZjfTW7T/OeCWERUgFseOad1LuAPQFL4Ok7J0UQLZ9vG55VGEpkRXLnM6VOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TnMUa74V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013068.outbound.protection.outlook.com [40.93.201.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF954606A324
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:26:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF3D606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF3D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9jSBVoc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781971F01568
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:26:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438377;
-	bh=1vA4Lqbt7W1BcV/Ayh/JUiQgY90szZlW8gZXa19h/LU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=D9jSBVoch1VGj/M5k+NZFibHnF0VZ5XSSKZ9Cg7D75U81JI7x+eoxbVMi9XjQTQPk
-	 k2x5O0AHeTnr6WKh3c9X+v84dnCd35gbjYZf0QpBVhgTi+xJwVe9pvJe63MA57Rt+l
-	 l4JQQaMl3PQMyS0Ztisx8vOrcwml8lC5VAk2xlRDaYJqWF2ZoMnKsDlrUIv1fiZzp/
-	 ppFiicnkmx44vpknoK29Oz4JnPOYXWTRyfV3wicqUw1lLPtuErdBeWzAz7JqD6MHve
-	 +ahv9jzG8owXUUsqJfqMSdG8NsHcPQNYCpbPgb4PzA+HZqg6EfEaFKyESU/F6bHofG
-	 4AyvJgffosqMA==
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-53ec2cc397aso1232944b6e.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:26:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH5YKzvbnzqt9Yp5EreU5D15M/WMvno4TF8T5JIYKyp1YqITC1zrnyr7i9wZkqx/FHFLoenZUs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDGVdnOyxwxhzzm4ygxsh7uoyrmW6nfWY5IB3i3Q++W9IUEzfN
-	3idz0t9/X3ypHMiIZqJIu63Vwytlw2tW+oo9u7MvHCV1oPlIAElKeMZsgR+nPbXJiJZmCmtRRUi
-	erYK3V7/Mvjc+Twp76uo2uOHZdY4UA2Y=
-X-Received: by 2002:a05:6808:17a3:b0:53b:ccda:fb8e with SMTP id
- 5614622812f47-58242573bfcmr2106612b6e.23.1797438376758; Wed, 16 Dec 2026
- 08:26:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TnMUa74V
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wgmusfsyN1IVg1zpNMOE0K0UnI1Q+PILPkLAWdj6YJbcxKJwSEZNtNZfcPFmpeJAtpMMqu6eUIPmv6UA6U7jVi2ofM/ELid3hwwNrHd+pRUQeurdDHJ72Jz9uFq42ys8MqXbmJcoSoNCM36RV9dWpiAhzymdFy1RIwpVyqB9EzlrKErefIjbNjmmuGR5PwFcgp56zLh1rWEcxPBkuzgfv5Ctkeved/VP3+2Qt0tL4eTjaWf99jbYLJsbppQZ9a6sswE+V87Jd7rXKt6g7cEl6SP4W89cfA21XNvDiNyl8b9H1v5hxzMij293wxZoVZLzITaOu3ud6R8vTVA6o9mfAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+DMKE8JkYqpozaMWOmE/6JY5BTjJXYNnOFrxfuW1mzI=;
+ b=lb3TmeDgvzXRjPall7iv7EHtziY5BIbYprXkt6kdQwCEo1yOAFeOkg2buOhfYDgPO59GTblXAjKf6ImtTiHBDqwtncFGzD69INLPjzQDKKjGkxo54hO+QexFpT5FuKAyBDorzYKmT+vbVwAtqGKjH8prHR7rIuT+GtuNmbLtmhcvsoa/hA2FA8JwnUSr9FANoEc2cWEhE7eAaue6U3f+YHB5bioux+ySsu6yD3tej+/U4GbPtxup3WfMmca8QtJGHE0uA7T0h9AP1zgzEoajV7S2Nug9H3Ak4nPgPpE0Q2Lyt6Qnul5eF1J1zxCFcqWkL7NgZlTrk2/rO5j+VvWSsA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+DMKE8JkYqpozaMWOmE/6JY5BTjJXYNnOFrxfuW1mzI=;
+ b=TnMUa74Vgj+87eix3bcED2510M47UL9QKHJmy2SP6IyC+5rfx3mDYLrNINUrhO2s5aP58U8DGyRVgGfJhKTWdPgaJlP32N5PH4VwKhZ2/9wmVtUhkXWdeFxAnAhJ2LIUuTx6WY7t9dGjcukGhlvDD91mM4tvvzeMCnwEygJ2QwnPvXOzcv2Hlwos39EFyR86v/at6EcptW9/rudm5sOWJORoC923mwsdVUybCqIgkD4YAr2fHLgG7/yZ05lCV2Ok4+mNyyRfSAvBwTe15LpJglpIKgeHXXOm7qUaZE8IVtumFfKy6mrghIDZi9h88fWO19+HrqS7QPFXMJ7/VXA5QQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by IA0PR12MB9045.namprd12.prod.outlook.com (2603:10b6:208:406::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 16:31:24 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 16:31:21 +0000
+Date: Wed, 16 Dec 2026 18:31:12 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>, razor@blackwall.org,
+	kuniyu@google.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [PATCH net v1 1/2] ipv6: fix IPv6 route being linked to an IPv4
+ nexthop
+Message-ID: <20261216163112.GA2149125@shredder>
+References: <20261215074219.196856-1-jiayuan.chen@linux.dev>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215074219.196856-1-jiayuan.chen@linux.dev>
+X-ClientProxiedBy: TL2P290CA0030.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::16) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,360 +102,202 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216130234.222068-1-edumazet@kernel.org> <CADVnQymPja_3AYt7KkOz9=aA_BzjZiA68AuMqxhed4pfiyAR-w@mail.gmail.com>
-In-Reply-To: <CADVnQymPja_3AYt7KkOz9=aA_BzjZiA68AuMqxhed4pfiyAR-w@mail.gmail.com>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 17:26:05 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiir4A6=gL7R5qVgWy8dsm1Le=+_tMVRrLYs9bJ_54eEKjw@mail.gmail.com>
-X-Gm-Features: Aa3M54rpA1A8mxzzUn1w8XltR51VZuqH62Q1Int_uHKehLs0jQ1WjBJb0T2V9mc
-Message-ID: <CAL4Wiir4A6=gL7R5qVgWy8dsm1Le=+_tMVRrLYs9bJ_54eEKjw@mail.gmail.com>
-Subject: Re: [PATCH net] tcp: do not grow skbs past sk_gso_max_size in tcp_write_xmit()
-To: Neal Cardwell <ncardwell@google.com>
-Cc: "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	Manas <manas@hacktron.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA0PR12MB9045:EE_
+X-MS-Office365-Filtering-Correlation-Id: eef01684-0de1-46b7-bbb9-08df5b9204e4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|7416014|366016|10067099003|261022105027099003|261102123227099003|261021121427099003|261028144727099003|261009223027099003|261022075727099003|261021123027099003|261026140227099003|261026121527099003|11063799006|56012099006|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	wixvefahxqx9kpBordI5QCl8NXkzhQBVDXlERi7d58eCDskwdhExgmvrN8v2z/wpCPzTNDHaj3atS0nRdsBhiAuLk7VFHUsnmnUEG5frSomuNQfeMzl2M97DYjenNOulkDL93en2TjQCku2tIlV05I0j+M5aoBiRvOUmcWhk8bSUA/0EIwlovnpqtyyY7bHqw5JPxrMc/Cu0fgUeysZ9bor5csS8pdNsmUkZGvlCxxqJp6zdhY36hwylT8+oZxOR745e6/0x2NH8pwNkE6AWs4HwYGVgRIEtOwAjxeENU0UWtFmXk92c9snDFO+s0OPQDMM2aummCpu+Ca8LNr0AnMcb4R6jpc+9X8X8o0Oc0dplg1kllS1BoRJ+j4+ykFYUlqXnuS8kvF6KZ6lZMI8M+ZkADFHUhW/Yir8LiYlCYdTf5ujRCDFucwz/Ag5TBmDa0uN0ah372+kR5wUugzgB5M1sxbq4aWIiY5XZFpJuXmCiu7P7+SJvs2lf7ugc8xNG/HENscj295wk3tbWSNiru5R+Pm+MV0Vwg58GfCxXPmjPjyy+62ZKSEGNVEpLGu7MrKQL022WnXfpldkGep7WRqljg/Zi8+yuMaF0qRkUa677yXMMzpBKia063qD6NSKr19pGDX+CF72H5fyr9E7qTFZe2x9OUsqWdWlTobbYrQs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(7416014)(366016)(10067099003)(261022105027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261009223027099003)(261022075727099003)(261021123027099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?f9kdLZQQK289hgYsZTCKrM7wAJkUOFqW4aQQljBtnt6GtXgncWsrGp/6HXsb?=
+ =?us-ascii?Q?ftH7w9Qjo7sLtkkWXhfuZrL2VBBeuAnnZhGs1Wy2gl9eOol9M87NJmYQCfWu?=
+ =?us-ascii?Q?+foMlbyjMOAGIDBedajg9WELNqsM5p6hEbYThuYnok27W2KK88t//dm8Kh2F?=
+ =?us-ascii?Q?LoR6r0OkaUv/z891rn2O29GFLj6VeGrmrg7ToYmofb349EG1Pnj9IkZRDirp?=
+ =?us-ascii?Q?nYxZ6pZkXkHvGnuIe10vQgWlGVLLQK8jhn8VKcpgqLFQFh2jAC+TWMasAj9g?=
+ =?us-ascii?Q?0a5oI+MbkG1abPTgREnL5BGpULTRG9TZFu5YCQvO5xw+DVV8R4t1wkKMe0Ys?=
+ =?us-ascii?Q?D8LLaxtCUQM3HPrpLzTtZFQlfl28LW2iCneRSHWrZ7FVWJkR+UVIKFFP8vTb?=
+ =?us-ascii?Q?DS2ydO0zfZzc+NohBGjYUUPFTbZwkih0BFqKfjZprvcA8Qqq8qdxe6AboX1q?=
+ =?us-ascii?Q?jq8szoNeBarY9rYMQ+wabazOl7uJgYFLjj5xzA68+3uE9Yz3LkMwIWH2se5B?=
+ =?us-ascii?Q?MjTiRa/2wonGXTSugXYeplDq6GB0pM/1Z6n8ucUScKSUvzwDfoGCW2yLHSW7?=
+ =?us-ascii?Q?RSaRVJJNvgUmul+UoqSPC+qCIB7xHQ7IxC2m+bU1AtqHJKbZonKocxO2rUwj?=
+ =?us-ascii?Q?ff9Zm9KpCPx5wsCyZVrwBhP/41dkEP00fr+BWKtr4yllDe4d06HHWzbr40XL?=
+ =?us-ascii?Q?tUtuLZd9VbgSJ8sVrYnYDh67/wlZh37EWio1ErNUeX+aZ6xMIBrr0nRmmLxt?=
+ =?us-ascii?Q?M/nMYvp0rBwsmX6Rq4WWSmVDz2DJfcr6EIB8GeMK0/rSPrzRoVaLx3IsDRiu?=
+ =?us-ascii?Q?jrJGj7IhMKpvbf2OW+Y4JaDtljVfHeih5oP9ULBc6g0CyARRMBflYuxYlPGk?=
+ =?us-ascii?Q?b3hi+XvICUdjNavO5Kx55bOzV4dtpykzNPPF7WNNvOacBqbYPcFsFxpYhfUv?=
+ =?us-ascii?Q?dZZ3kA5wDPRVJzqqgOAGcx2TX3L8sknRfALH6cDG4GaX0uDkcsjijpnRA2X4?=
+ =?us-ascii?Q?pgIzXTKWWTAdMKkQd2PSEExMph/Qu8nBac1xDixMo7hSmEIlEBEXczyQ7Rkn?=
+ =?us-ascii?Q?/WJEuuOi+HD2yCSAluzRgeENXVaS+TuiSYUD60KjGu+Usox2U2ZBopdpnC84?=
+ =?us-ascii?Q?WZBwMUiTY7m3Ka8/q1y0irW8lCyvsni1RuRyGW6QCwFJ+/7OIXxA46DBUAII?=
+ =?us-ascii?Q?t7msaxFYd+GI8vkUu4Xx0ZvKN08ohtht/eqUmp4kcI87pzX3FC1iJxj2SaDB?=
+ =?us-ascii?Q?ZBCcUeVbctkftxIyqYkt4vjpvnXG1IW55wQD8lX29qPe4B5GCEEd0WEppQFS?=
+ =?us-ascii?Q?75CUwQCpNJhP92i5w6mEDorCpnzxiWeTBkPcgowcFwJB/c4Ydm7I0pieq/LC?=
+ =?us-ascii?Q?m5n+834T2wx+SmChYwAyZsBOakqtBjbWRFWsbW4q5QeNnJcnCrsssqj1XRed?=
+ =?us-ascii?Q?J9gILtiMw1+mTJzBjGM+v4Qdzc3sxnEoBbqGRXUEh/CEnV+vzaYzoQNVV7p2?=
+ =?us-ascii?Q?0JwQRPbHVkOcID2xBhnr1AlhKojynK40V3SULU0P6wMxHLS0lcsX1QXkO/7z?=
+ =?us-ascii?Q?YQ4hB37ApUjlhtNAnA78K2Jt4xXhs+24+yYGeEPM2sz69WCVU0ThgXDHd87w?=
+ =?us-ascii?Q?x34MV7YgwXjYfDILnNLTwR+heBXwxzKMVIPfGCC8eNCyUfYnlNBYKLRlHTOY?=
+ =?us-ascii?Q?PDccckxJIG2NvhO9nPCEXTj70kD98+OItvhCfRAdifHZnEyX?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eef01684-0de1-46b7-bbb9-08df5b9204e4
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:31:21.8264
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: s3J/E1De7JGxYHDniEycN88N/z6Y4ErJoInnJPpnMWjt/oZW34LBvGfq0yOPmx0JEOGOUAA2OZ28C+J4iiWclQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB9045
 
-Le mer. 16 d=C3=A9c. 2026 =C3=A0 16:42, Neal Cardwell <ncardwell@google.com=
-> a =C3=A9crit :
->
-> On Wed, Dec 16, 2026 at 8:02=E2=80=AFAM Eric Dumazet <edumazet@kernel.org=
-> wrote:
-> >
-> > TCP_SKB_CB(skb)->tcp_gso_segs is a 16bit field. This is fine as long
-> > as skbs in the write queue are not bigger than GSO_MAX_SIZE, which is
-> > 65535 * TCP_MIN_GSO_SIZE: Even if MSS shrinks to its minimal value
-> > after the skb was built, tcp_set_skb_tso_segs() can not compute
-> > more than 65535 segments.
-> >
-> > tcp_sendmsg() honors this through tcp_xmit_size_goal(), and
-> > tcp_skb_shift() has an explicit check.
-> >
-> > However, tcp_write_xmit() can call tcp_grow_skb() to grow the skb
-> > at the head of the write queue up to cwnd_quota * mss_now bytes,
-> > where cwnd_quota is capped by tcp_tso_segs(). The later is only
-> > bounded by sk_gso_max_segs: tcp_tso_autosize() returns at least
-> > sysctl_tcp_min_tso_segs segments, and ca_ops->tso_segs() can return
-> > anything, regardless of sk_gso_max_size.
-> >
-> > With a big MSS (loopback) and tcp_min_tso_segs set to 10, the head skb
-> > can thus grow to 524288 bytes. If MSS is then lowered to 8 bytes
-> > (TCP_REPAIR_OPTIONS setting mss_clamp to 48, timestamps and three
-> > SACK blocks), tcp_set_skb_tso_segs() computes 65536 segments and
-> > stores zero in tcp_gso_segs. The next tcp_write_xmit() then hits
-> > BUG_ON(tcp_skb_pcount(skb) <=3D 1) in tcp_tso_should_defer(). [1]
-> >
-> > All of this can be done from an unprivileged user namespace,
-> > tcp_min_tso_segs being a per netns sysctl.
-> >
-> > Even without the overflow, such skbs exceed the device gso_max_size
-> > (or gso_ipv4_max_size) and have to be segmented in software.
-> >
-> > Cap the size tcp_write_xmit() wants to reach to sk_gso_max_size.
-> > This is only done if more than one segment is wanted, because
-> > sk_gso_max_size is not set for sockets that can not use GSO.
-> >
-> > Also add a DEBUG_NET_WARN_ON_ONCE() in tcp_set_skb_tso_segs()
-> > to catch other offenders.
-> >
-> > The report came with a reproducer, but does not state how the issue
-> > was discovered. I ran the reproducer in a VM (virtme-ng, unmodified
-> > kernel, no error injection): without the tcp_write_xmit() change, it
-> > triggers the new DEBUG_NET_WARN_ON_ONCE() then the BUG below. With
-> > the full patch, the reproducer completes without any splat.
-> > Kernel selftests were not run.
-> >
-> > [1]
-> > kernel BUG at net/ipv4/tcp_output.c:2545!
-> > Oops: invalid opcode: 0000 [#1] SMP NOPTI
-> > CPU: 5 UID: 1000 PID: 880 Comm: poc Tainted: G        W           7.4.0=
--rc6+ #4797 PREEMPTLAZY
-> > RIP: 0010:tcp_write_xmit+0xee2/0x19c0
-> > Call Trace:
-> >  <TASK>
-> >  __tcp_push_pending_frames+0x37/0xd0
-> >  do_tcp_setsockopt+0xd8f/0xee0
-> >  do_sock_setsockopt+0xc2/0x1c0
-> >  __sys_setsockopt+0x8f/0x100
-> >  __x64_sys_setsockopt+0x1f/0x30
-> >  do_syscall_64+0x91/0x550
-> >  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> >  </TASK>
-> >
-> > Fixes: 8ee602c63520 ("tcp: try to send bigger TSO packets")
-> > Reported-by: Manas <manas@hacktron.ai>
-> > Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-> > ---
-> >  net/ipv4/tcp_output.c | 12 +++++++++++-
-> >  1 file changed, 11 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-> > index aebf26a86863b0d3cb33e4d09d3f5491c4046fa2..a69dd5bb8cfd277478232e4=
-8e502ce06d84a7528 100644
-> > --- a/net/ipv4/tcp_output.c
-> > +++ b/net/ipv4/tcp_output.c
-> > @@ -1824,6 +1824,8 @@ static int tcp_set_skb_tso_segs(struct sk_buff *s=
-kb, unsigned int mss_now)
-> >         }
-> >         TCP_SKB_CB(skb)->tcp_gso_size =3D mss_now;
-> >         tso_segs =3D DIV_ROUND_UP(skb->len, mss_now);
-> > +       /* TCP_SKB_CB(skb)->tcp_gso_segs is 16 bits. */
-> > +       DEBUG_NET_WARN_ON_ONCE(tso_segs > U16_MAX);
-> >         tcp_skb_pcount_set(skb, tso_segs);
-> >         return tso_segs;
-> >  }
-> > @@ -3084,7 +3086,15 @@ static bool tcp_write_xmit(struct sock *sk, unsi=
-gned int mss_now, int nonagle,
-> >                                 break;
-> >                 }
-> >                 cwnd_quota =3D min(cwnd_quota, max_segs);
-> > -               missing_bytes =3D cwnd_quota * mss_now - skb->len;
-> > +               limit =3D cwnd_quota * mss_now;
-> > +               /* tcp_min_tso_segs or ca_ops->tso_segs() can ask for m=
-ore
-> > +                * than sk_gso_max_size bytes. Do not build such skbs:
-> > +                * GSO_MAX_SIZE is 65535 * TCP_MIN_GSO_SIZE, so that
-> > +                * tcp_gso_segs (16 bits) can not overflow if MSS shrin=
-ks.
-> > +                */
-> > +               if (cwnd_quota > 1)
-> > +                       limit =3D min(limit, sk->sk_gso_max_size);
-> > +               missing_bytes =3D limit - skb->len;
-> >                 if (missing_bytes > 0)
-> >                         tcp_grow_skb(sk, skb, missing_bytes);
-> >
-> > --
-> > 2.53.0
->
-> Thanks, Eric! I ran this through an LLM and it came back with the
-> following, which sounds plausible, so I will pass it along for
-> discussion:
->
-> ...the local cap drops limit below mss_now on default Linux loopback
-> sockets and produces non-MSS-aligned TSO super-packets with runt tail
-> segments when cwnd_quota * mss_now > sk->sk_gso_max_size. Enforcing
-> the sk->sk_gso_max_size bound inside tcp_tso_segs() instead solves the
-> crash, keeps TSO skbs MSS-aligned, fixes all callers consistently, and
-> adds zero division overhead on the fast path.
->
-> ...
->
-> 1. Capping limit drops below mss_now on stock loopback and small
-> gso_max_size devices
->
-> The patch assumes sk->sk_gso_max_size is only unset or smaller than
-> mss_now on sockets that cannot use GSO (cwnd_quota =3D=3D 1). In practice=
-,
-> GSO-capable sockets routinely have sk->sk_gso_max_size < mss_now,
-> causing the new if (cwnd_quota > 1) branch to shrink limit below a
-> single MSS.
->
-> On default Linux loopback (lo), dev->mtu is 65,536 bytes and both
-> dev->gso_max_size and dev->gso_ipv4_max_size remain at
-> GSO_LEGACY_MAX_SIZE (65,536 bytes). Although gen_lo_setup() calls
-> netif_set_tso_max_size(dev, GSO_MAX_SIZE), that helper raises
-> dev->tso_max_size without increasing dev->gso_max_size or
-> dev->gso_ipv4_max_size.
->
-> When sk_dst_gso_max_size() computes max_size - (MAX_TCP_HEADER + 1),
-> MAX_TCP_HEADER is at least 192 bytes (and 320 bytes on typical distro
-> configs), leaving sk->sk_gso_max_size at 65,215 to 65,343 bytes.
-> Meanwhile, mss_now on loopback is 65,464 to 65,496 bytes, so
-> sk->sk_gso_max_size < mss_now holds by default on every stock loopback
-> TCP connection.
->
-> With default sysctl_tcp_min_tso_segs =3D 2, tcp_tso_autosize() evaluates
-> bytes / mss_now =3D 0 and floors to 2 segments, so cwnd_quota is 2
-> whenever cwnd allows. This creates an inversion: when cwnd_quota =3D=3D 1=
-,
-> limit is mss_now (65,484 bytes), but when cwnd_quota =3D=3D 2, limit drop=
-s
-> to sk->sk_gso_max_size (65,215 bytes).
->
-> The same problem appears even more sharply via netlink. Because
-> ifla_policy in net/core/rtnetlink.c permits IFLA_GSO_MAX_SIZE and
-> IFLA_GSO_IPV4_MAX_SIZE down to MAX_TCP_HEADER + 1, a GSO-capable
-> socket with sk->sk_gso_max_segs =3D=3D 65535 can have sk->sk_gso_max_size
-> =3D=3D 0, making limit =3D 0 and disabling tcp_grow_skb() even for
-> coalescing tiny writes toward 1 MSS. By contrast, tcp_xmit_size_goal()
-> explicitly returns max(size_goal, mss_now) so single-segment
-> coalescing always reaches mss_now.
->
-> 2. Capping to raw sk->sk_gso_max_size produces non-MSS-aligned skbs
-> and runt tail segments
->
-> tcp_xmit_size_goal() always builds full write-queue skbs as exact
-> integer multiples of mss_now (floor(sk->sk_gso_max_size / mss_now) *
-> mss_now). Because sk->sk_gso_max_size subtracts MAX_TCP_HEADER + 1, it
-> is almost never an exact multiple of mss_now.
->
-> Whenever cwnd_quota * mss_now > sk->sk_gso_max_size >=3D mss_now, every
-> full skb in sk_write_queue has skb->len < sk->sk_gso_max_size. With
-> the patch, missing_bytes =3D sk->sk_gso_max_size - skb->len is strictly
-> positive on every full skb, so tcp_grow_skb() pulls the non-MSS
-> remainder out of next_skb.
->
-> Standard Ethernet (1,500-byte MTU, mss_now =3D 1448, sk->sk_gso_max_size
-> =3D 65215): tcp_sendmsg() builds 65,160-byte skbs (45 MSS). If
-> sysctl_tcp_min_tso_segs > 45 or a ca_ops->tso_segs() callback requests
-> more than 45 segments, missing_bytes is 55 bytes, causing
-> tcp_grow_skb() to steal 55 bytes from next_skb on every skb.
-> Loopback with 128 KiB gso_max_size (sk->sk_gso_max_size =3D 130751,
-> mss_now =3D 65484): Even with default sysctl_tcp_min_tso_segs =3D 2, 2 *
-> 65484 > 130751, so tcp_grow_skb() steals 65,267 bytes from the next
-> 65,484-byte skb and leaves a 217-byte runt behind.
-> Wire and GRO impact: Because tcp_mss_split_point() still receives the
-> uncapped cwnd_quota, tso_fragment() does not trim the skb back to an
-> MSS boundary. The sub-MSS tail segment is transmitted on the wire,
-> forcing GRO to flush on the receiver in tcp_gro_receive() and
-> cascading skb_shift() churn across subsequent skbs.
->
-> 3. Moving the cap into tcp_tso_segs() fixes all callers cleanly
->
-> The commit message accurately traces the root cause to tcp_tso_segs()
-> ignoring sk->sk_gso_max_size, yet the patch leaves tcp_tso_segs()
-> unchanged and caps only tcp_grow_skb(). Leaving max_segs uncapped
-> affects three other consumers in net/ipv4/tcp_output.c:
->
-> tcp_tso_should_defer() (line 2554): Checks if (limit >=3D max_segs *
-> tp->mss_cache) goto send_now;. When max_segs * mss_cache >
-> sk->sk_gso_max_size, TCP can unnecessarily defer an already full
-> device-sized TSO skb while waiting for an unachievable window.
-> tcp_mss_split_point() (lines 2364 and 3109): Computes max_len =3D
-> mss_now * cwnd_quota. Pre-existing skbs larger than the current
-> sk->sk_gso_max_size (for example after a route change to a
-> lower-gso_max_size device) are not split to the new device limit and
-> fall back to software GSO in net/core/dev.c.
-> tcp_xmit_retransmit_queue() (lines 3805 and 3824): Calls
-> tcp_tso_segs() specifically to cap retransmitted SACK-coalesced skbs.
-> In addition, if a BPF ca_ops->tso_segs() returns a very large count at
-> 64 KiB MSS (for example 33,000 segments), len =3D cur_mss * segs in
-> __tcp_retransmit_skb() (line 3672) can overflow signed int and bypass
-> fragmentation.
->
-> Capping inside tcp_tso_segs() handles all callers, preserves MSS
-> alignment, and avoids any extra division on the common fast path:
->
-> static u32 tcp_tso_segs(struct sock *sk, unsigned int mss_now)
-> {
->   const struct tcp_congestion_ops *ca_ops =3D inet_csk(sk)->icsk_ca_ops;
->   u32 tso_segs;
->
->   tso_segs =3D ca_ops->tso_segs ?
->     ca_ops->tso_segs(sk, mss_now) :
->     tcp_tso_autosize(sk, mss_now,
->       READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_tso_segs));
->   tso_segs =3D clamp_t(u32, tso_segs, 1, sk->sk_gso_max_segs);
->   if (unlikely(tso_segs > 1 &&
->                (u64)tso_segs * mss_now > sk->sk_gso_max_size))
->     tso_segs =3D max(sk->sk_gso_max_size / mss_now, 1U);
->   return tso_segs;
-> }
->
-> Key properties of this alternative:
->
-> + Zero fast-path division: When tcp_tso_autosize() returns bytes /
-> mss_now, bytes is already capped at sk->sk_gso_max_size, so
-> (u64)tso_segs * mss_now <=3D sk->sk_gso_max_size and the division branch
-> is not taken.
-> + No division-by-zero risk: Even defensively, if mss_now =3D=3D 0,
-> (u64)tso_segs * 0 > sk->sk_gso_max_size is guaranteed false because
-> sk->sk_gso_max_size is unsigned.
-> + Handles non-GSO and sk_gso_max_size < mss_now uniformly: Non-GSO
-> sockets have sk->sk_gso_max_segs =3D=3D 1 (skipping the branch), and
-> sockets with sk->sk_gso_max_size < mss_now (stock loopback or small
-> netlink gso_max_size) cleanly return 1 so tcp_grow_skb() still
-> coalesces up to a full mss_now.
-> + Overflow-safe across mid-loop route changes: Even if
-> tcp_transmit_skb() triggers a route rebuild that lowers
-> sk->sk_gso_max_size inside the tcp_write_xmit() loop, the pre-loop
-> max_segs already satisfies max_segs =3D=3D 1 || max_segs * mss_now <=3D
-> old_sk_gso_max_size < GSO_MAX_SIZE, so tcp_gso_segs still cannot
-> overflow.
->
-> If this approach is adopted, the doc comment above u32
-> (*tso_segs)(struct sock *sk, u32 mss_now) in include/net/tcp.h (line
-> 1414) should also note clamping against sk->sk_gso_max_size. If the
-> fix instead remains localized in tcp_write_xmit(), limit should at
-> minimum be floored at mss_now and quantized down to a multiple of
-> mss_now when capped by sk->sk_gso_max_size.
->
-> 4. Strengthening the defensive assertion in tcp_set_skb_tso_segs()
->
-> The new DEBUG_NET_WARN_ON_ONCE(tso_segs > U16_MAX) check is helpful,
-> but it remains silent when an oversized skb is created at large MSS.
-> For example, a 524,288-byte skb at 65,484-byte MSS yields tso_segs =3D 9
-> and only triggers the warning if MSS later shrinks to 8 bytes.
->
-> Changing the check to DEBUG_NET_WARN_ON_ONCE(skb->len > GSO_MAX_SIZE
-> || tso_segs > U16_MAX) catches any future path that builds an skb past
-> GSO_MAX_SIZE immediately at large MSS, while still catching any
-> hypothetical mss_now < TCP_MIN_GSO_SIZE bug via tso_segs > U16_MAX.
-> GSO_MAX_SIZE is already in scope in net/ipv4/tcp_output.c.
->
-> ...
->
-> Eric, WDYT?
+Thanks for the very clear description!
 
-Thanks Neal, this is a good review.
+On Tue, Dec 15, 2026 at 03:42:14PM +0800, Jiayuan Chen wrote:
+> syzbot reported crashes which are consistent with this race [1] [2].
+> 
+> Since RTM_NEWROUTE does not hold RTNL anymore, a nexthop can be replaced
+> with an IPv4 one after the route checked it and before the route is
+> linked to it:
+> 
+>   CPU0 (RTM_NEWROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
+> 
+>   ip6_route_info_create_nh()
+>     fib6_check_nexthop(nh) // IPv6
+>     rt->nh = nh
+>                                       rtnl_net_lock()
+>                                       replace_nexthop()
+>                                         fib6_check_nh_list()
+>                                           // old->f6i_list is empty
+>                                         replace_nexthop_single()
+>                                           old->nh_info = newi // IPv4
+>                                       rtnl_net_unlock()
+>   fib6_add_rt2node_nh()
+>     spin_lock(&nh->lock)
+>     list_add(&rt->nh_list, &nh->f6i_list)
+>     spin_unlock(&nh->lock)
+> 
+> The routes are linked either to the replaced nexthop or to the groups it
+> is a member of, and each of them has its own nh->lock, so there is no
+> single lock to hold from the f6i_list check to the nh_info update.
+> 
+> Add a no_v6 flag to struct nexthop instead. fib6_check_nh_list() sets it
+> under nh->lock when no IPv6 route is linked and the new nexthop can't be
+> used by IPv6, and fib6_add_rt2node_nh() rejects the route when it is set.
+> 
+> The flag is cleared once replace_nexthop() is done, so
+> fib6_add_rt2node_nh() also checks the nexthop again under nh->lock.
 
-I wrongly assumed sk_gso_max_size was at least one MSS for sockets
-having sk_gso_max_segs > 1.
+This adds more complexity to the nexthop object code for the sole
+benefit of IPv6 (IPv4 and the nexthop code run under RTNL). I would like
+to instead reinstate RTNL for IPv6 RTM_NEWROUTE messages that specify a
+nexthop ID and avoid this complexity. Something like:
 
-sk_dst_gso_max_size() returns max_size - (MAX_TCP_HEADER + 1), so this
-is not true on loopback with default settings (65215 here, for
-an MSS of 65483), or if gso_max_size has been lowered.
+[a]
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -5693,6 +5693,7 @@ static int inet6_rtm_delroute(struct sk_buff *skb, struct nlmsghdr *nlh,
+ static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 			      struct netlink_ext_ack *extack)
+ {
++	struct net *net = sock_net(skb->sk);
+ 	struct fib6_config cfg;
+ 	int err;
+ 
+@@ -5705,8 +5706,15 @@ static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 
+ 	if (cfg.fc_mp)
+ 		return ip6_route_multipath_add(&cfg, extack);
+-	else
++
++	if (!cfg.fc_nh_id)
+ 		return ip6_route_add(&cfg, GFP_KERNEL, extack);
++
++	rtnl_net_lock(net);
++	err = ip6_route_add(&cfg, GFP_KERNEL, extack);
++	rtnl_net_unlock(net);
++
++	return err;
+ }
 
-The points about v1 building skbs that are not MSS aligned are
-also correct.
+Nik, I vaguely remember that you mentioned a problem with nexthop
+objects and IPv6. Is this it?
 
-I will send a V2 moving the limit to tcp_tso_segs():
+> An empty f6i_list does not mean that no IPv6 route is using the nexthop
+> either. A route being deleted is unlinked from f6i_list first, and its
+> nexthop is still read for the notification:
+> 
+>   CPU0 (RTM_DELROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
+> 
+>   spin_lock_bh(&table->tb6_lock)
+>   fib6_del_route()
+>     fib6_purge_rt()
+>       spin_lock(&nh->lock)
+>       list_del_init(&rt->nh_list)
+>       spin_unlock(&nh->lock)
+>                                       rtnl_net_lock()
+>                                       replace_nexthop()
+>                                         fib6_check_nh_list()
+>                                           // old->f6i_list is empty
+>                                         replace_nexthop_single()
+>                                           old->nh_info = newi // IPv4
+>                                       rtnl_net_unlock()
+>     inet6_rt_del_notify()
+>       rt6_fill_node()
+>         rt6_fill_node_nexthop()
+>           nexthop_fib6_nh(nh) // NULL
+>           fib_nexthop_info()  // NULL deref
+>   spin_unlock_bh(&table->tb6_lock)
+> 
+> No new route can be linked once no_v6 is set, so call synchronize_net()
+> after that and before the nexthop is replaced, to wait for the routes
+> which were just unlinked.
 
-static u32 tcp_tso_segs(struct sock *sk, unsigned int mss_now)
-{
-const struct tcp_congestion_ops *ca_ops =3D inet_csk(sk)->icsk_ca_ops;
-u32 tso_segs;
+This problem is actually older than the RTNL removal in IPv6. Apparently
+you can do:
 
-tso_segs =3D ca_ops->tso_segs ?
-ca_ops->tso_segs(sk, mss_now) :
-tcp_tso_autosize(sk, mss_now,
-READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_tso_segs));
-tso_segs =3D clamp_t(u32, tso_segs, 1, sk->sk_gso_max_segs);
+# ip route add 2001:db8:1::/64 nhid 1 expires 10
 
-if (unlikely(tso_segs > 1 &&
-    tso_segs * mss_now > sk->sk_gso_max_size))
-tso_segs =3D max(sk->sk_gso_max_size / mss_now, 1U);
+And the route will be deleted by GC (no RTNL). Not sure if anyone is
+actually doing that ^o^
 
-return tso_segs;
-}
+Anyway, my point is that I agree that we need this synchronize_net()
+(which should rarely fire in production) so that we wait for IPv6 route
+deletion to complete before changing the nexthop from IPv6 to IPv4:
 
-I do not think the (u64) cast is needed: tso_segs is at most
-sk_gso_max_segs (u16) at this point, and MSS also fits in 16 bits.
+[b]
+diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
+--- a/net/ipv4/nexthop.c
++++ b/net/ipv4/nexthop.c
+@@ -2617,6 +2617,10 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
+ 			return err;
+ 	}
+ 
++	if (!fib6_check_nexthop(old, NULL, NULL) &&
++	    fib6_check_nexthop(new, NULL, NULL))
++		synchronize_net();
++
+ 	if (old->is_group)
+ 		err = replace_nexthop_grp(net, old, new, cfg, extack);
+ 	else
 
-One visible change: on loopback with default settings,
-tcp_tso_segs() now returns 1 instead of 2 (tcp_min_tso_segs),
-because 2 * MSS is bigger than sk_gso_max_size.
-Since 8ee602c63520 we were building ~131KB skbs there, above
-gso_ipv4_max_size, so this seems the right thing to do.
-The price is a divide per tcp_tso_segs() call on loopback,
-unless BIG TCP is enabled.
+But the Fixes tag should blame commit 7bf4796dd099 ("nexthops: add
+support for replace") instead.
 
-> 4. Strengthening the defensive assertion in tcp_set_skb_tso_segs()
->
-> Changing the check to DEBUG_NET_WARN_ON_ONCE(skb->len > GSO_MAX_SIZE
-> || tso_segs > U16_MAX) catches any future path that builds an skb past
-> GSO_MAX_SIZE immediately at large MSS
+Assuming Kuniyuki and you agree, I prefer v2 to be two patches ([a],
+then [b]). The second patch in the current set is no longer necessary
+with [a].
 
-Makes sense, I added this in V2 as well.
+Note that we need [a] before [b] because in replace_nexthop() we rely on
+RTNL to prevent new routes from using the nexthop while it changes from
+IPv6 to IPv4.
 
-V2 survives the reproducer, and packetdrill tests results are
-the same with or without the patch.
-
-I have not looked at the __tcp_retransmit_skb() overflow claim
-(len =3D cur_mss * segs), this could be a separate patch if confirmed.
-
-Thanks !
-
-pw-bot: cr
+Once [a] is in net-next we can simplify the code further. For example,
+by removing nh->dead given that IPv6 RTM_NEWROUTE can no longer find a
+nexthop that is being deleted.
