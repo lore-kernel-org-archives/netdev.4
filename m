@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450387;
-	b=2QrGmnZ5jsfUukh8TsWAPm+FDcmk2cb+gMsztIp8KmLiOqNdvlltMa06QV4veR8U0pz9
-	 WyHoviTTkcmCGv8KIOCr6pGRFNW7XWj/jUIcRN/N+cLhU4cTljnnwrLKZJctQl/mtcveQ
-	 PbkAez4IiiQgcfW+w1Sy2X131NueoAMEsCBsKvJHC8SPDhmSu3HzAihO4KUzGh977e5a9
-	 /ZtDWmoPmnmUnikIlP/L54ujaDcfUO/SPr/NyfqarhgVpxTQrBw3SfTvvRskGxJp56n1u
-	 Zf2TreHf08dDTFPuCxJfj4AfVdiuKIhzdmGXbfAsUcDeuwpQnjVTyPTm6f1lVI1U/Bw==
+	t=1797451192;
+	b=TdMiUkXozGI2KfNjihLt2bhwfFloK+4FK18zZv+EN5aHQ8XADmXq2W81gco+YkFLZ99K
+	 yw8ov6T05T6oiBRoR9xokkANftKBfDmzCOhj7QIJDZPCKVOQ3Ew3bO9nnVZhec6Uu5PCB
+	 QhgXfMSxzdiSHyt3LUtiTwi7V1t2UqceVsYzWpco/uFYm15yXPN8OxT9A+l/VljgTy6K+
+	 5Num/4tU6kxT8YYzx8Mi3nnzoLcdmAdM8NNnay78AvUW4SV+yEsaUlG+mqWckXeakI+BL
+	 YEcfXfCQpt/0IJMRvGpBM1TQPMCUQ5Ri6s1jRh67SA5CYOuUEUJlJz2bpF/86aak0XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450387;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WCvtNl2jUDEi1pcqaO9MUk2c/2K9oAP4Ll3cHYDTSwM=;
-	b=kLgWQNJRG9F0wE+1teVcSIdVvB3t5eIRw7VMaZsEpyaISZhcWtPB8bwW9hqZVI+ml4DT
-	 59zmeVOlkcm2jRs0iuEr9GvDhzr5Apt7Ewb83qxniEC03lPJkaR/D2TuaqwXSQ+cqpPn4
-	 irQrckwOzFtoUCT6gxuCfMBzibdgE/rpPjW0qTMmHllBfNtYxVPGwmDzKBUktYaUly9YK
-	 hMwwMNQpueEfvd01w4gJeImUvaKHdZ3yHIJ78U/JR7HKgPYrnxY/znBFxQHJgWD2I6nHf
-	 samgWrOTSpWK48tp3BWqKS4PRl6dUYNTKSFBCzcf62WyeeH0MQoC/W975dJBoMg885A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451192;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vfPRMV5u7LmxZds/W+KZaFpOE8Ah5je0h8fBD8LeWoI=;
+	b=2ISH+se4Ap6lhoyHoR285PfqrAcPXjSot+eKLIHLJreKa81NuyLGiUTZfeR6Yp71ppKU
+	 ZvtGY6v369vNq0N5u9ssH+VgfDUT0rL/4t4+Rg6pFS+ZeZQk8jIGPNU4NnC5vKJnC28DI
+	 Cy7LVRnJOpO0Sb3vzcXX3ZhJZ8sa61BBeT0YmOZlGU6btf5m2Ijlz8GD9nb7I0QjCVpso
+	 obq3MoKOAO0ejMU5hnkZYOp7MGyblmXA2Prp0yMTadANnoYQzIEf3vctJgDWalrZ+wn5e
+	 tC4woIq0R9xffB9H13ioazinoZPGPkGnWa3Nd6O46JZZlfMYc1/Tvvxjb9gORoGYlMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABSWUiL2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtxbR1bA;
+	arc=none smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6205C606A329;
-	Wed, 16 Dec 2026 19:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE89B606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE89B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABSWUiL2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8AC1F00936;
-	Wed, 16 Dec 2026 19:46:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797450387;
-	bh=WCvtNl2jUDEi1pcqaO9MUk2c/2K9oAP4Ll3cHYDTSwM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ABSWUiL2QfnZUHULBhazMY3SvhPvtyClGTsOFZSI3su3mfOhkJYKWTJonUchL13Ax
-	 JqzxEC4Qw7cetFLDvUwvlEauN2j6apy6XbmHpltfBx0Xfb0TPPVnSmtHbNacNiJTEt
-	 TtrSy3klaKfZbP8Ff2Qq2stANh+E5QykloVnqgMfQjZSiEa/V8q/2fWKSRWZ3suONs
-	 jJ7utjCe2L5VJLTcyAQzPYSpjSBhBKNnQgH4mQypI6OgjFtEgVFYwotQUgs928yTN3
-	 1M8izwYGTGx23Foy+icVK2B3b+SG3GF3Eg6LYqipt4gX28ujow5AtjPCGhFzeMxmRj
-	 1c2EkydBhWcrg==
-Subject: Re: [PATCH net v7] tls: charge decrypted records held on rx_list to
- the socket
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
- sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, ncardwell@google.com,
- kuniyu@google.com, vakul.garg@nxp.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, matttbe@kernel.org
-Date: Wed, 16 Dec 2026 19:46:25 +0000
-Message-ID: <179745038584.3136.12556123796969018497@kernel.org>
-In-Reply-To: <20261215-tls-peek-rmem-v7-1-3d3de3e690c7@certik.com>
-References: <20261215-tls-peek-rmem-v7-1-3d3de3e690c7@certik.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YtxbR1bA
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4a85c656c58so1464058fac.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:59:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797451191; x=1798055991; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vfPRMV5u7LmxZds/W+KZaFpOE8Ah5je0h8fBD8LeWoI=;
+        b=YtxbR1bAea3VkfiW35r9QVZ9N8XLczCK65KHx9WGvk7Ptds4Tbboo69hUjp2DJW7Ci
+         VS5brJOvxoYrt8BkrC6ecW1xHx/6BKT6EIE33jI2lrdO1hjBSm43Nzr1qnOL4E0ONcYr
+         QKTNfAFjxggFFgPYcT2sVlOwhZQ+ErpYR0mDI+/a1jgWVgixZ0WDXndiL8k4UfCvLS0G
+         Q2Gb1+9K7epfiBAdcxXAjtMjtuJEmZCVjF+yiO0CLksQ5FOL4mDjjCFhwRfpH9FLNW1J
+         RNo4bQ+ZDyGfxspTQJNdnGIxPD6snRg53mi+izWaFJsYQlT125ULmBmSM1wAjjK9XMdh
+         dLRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797451191; x=1798055991;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vfPRMV5u7LmxZds/W+KZaFpOE8Ah5je0h8fBD8LeWoI=;
+        b=wY2FzJNpSV/RpF0i8d+m/jbfQVK1InFhyTyqkYJlqQVh9rOlv235D6ACxAdDsd+doR
+         C/v7G6rlR6nsrXFSIHI+c44A9JGvWe6VVh7i4IeBrfy/tLv5F9CbACaSX87SbCHdnhwn
+         XAYnUEva9W2oH3ULMaTZSrJuuLClmXsNvvG7i6Lu/rh+RBF/twbIYKi2S1rgyZEZa6R5
+         /I7zsEgByodm505IDIOf4anO8AbaLF169rqV3CqIhMlQx1AVaT5raamkYm+G0/0YAho3
+         RwCtNNV0aBlFGzQSZNuBoE/18bB3FXNNDo9wEI83CRKpsroCjGjrAaMgW+yaqJFeFv8D
+         2WzA==
+X-Forwarded-Encrypted: i=1; AL+hErG/zXbFdVWMcXqyRb4mWLp1EIUk1zybeSoYLexQjRFc3I/vAwRS01pln09ryt3bDc4NNPZdKkA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPZjV86R+8AQhuzO1E+bvbP/QlEtdGgKwviIXSe0VTTnWCqT4n
+	hRIZe5ChQPlW9HeFQTSDRrU7QG3rI3no5in9xxSrKjKcjzsIXpxuCEtV
+X-Gm-Gg: AZFdTZfHA7qJGofagujS0Cxe2VEtlYisyoqoLI/z84AhIyUTlJ15QVohwWL3jRNcpXo
+	lMcTOj+xkDATl5XreignksYNSjjXgvPvlNfgCDHP7ZJINDlS6mOOylUFTlmUwunZn2kLmhPlCXC
+	dP2NW849djqvjVjuZO1Nq/9tQSbIxAmYm0Tly6UDVlELeZhf27pncKtDI5FIbNnNSf/8oHhWs5g
+	NnwNV2gliz3mogyht+2/b2DY2Tlvz1Zm25UnfaEFDaU1XHJw27hVV6BEXu1L6DQpX+QaJjR3wrO
+	WsXLjp0wfzo99Sda7CngRfSy2t+Qz46lKmQxzvghATuPJ9mvIMn0sXukBxdBkE910UOwRTwq+r6
+	TQ2PoGDRTa1fKKgrf05ROPDmuCbn0xhNn3mLE7NOcMvZZqbfl49Tx7JqfWSuLC24y35tpLA9twQ
+	YOT5DYYNjB8Y8rM8NM0a9r6POIRktPFZm2t4TRpJSVwauUmQXCx37jlHxAHVw5jjuLEoR3evHuS
+	aryPTKUKbs3EUkWhWKEStiAlc+Y00b4OmK1gieAfTHCr6tuuueyWJVxEd/q5AE8Rz1flRsB08oZ
+	JYrYlUxeoTX8z3wV/yguLPCQjZxVCvAi4UCZSMiy7REXoEO6aWzSSLds/yXq8KMdKgwS9nfWsMk
+	hYDWIEr2ZyTeSY3VdwL5WplthD+2fsoW0h3Q8bWQ=
+X-Received: by 2002:a05:6871:4b0c:b0:485:d1ab:7936 with SMTP id 586e51a60fabf-508c2e2f4ccmr4140959fac.23.1797451190318;
+        Wed, 16 Dec 2026 11:59:50 -0800 (PST)
+Received: from [10.192.50.184] (mobile-130-126-255-142.near.illinois.edu. [130.126.255.142])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b00782f0sm5798657fac.0.2026.12.16.11.59.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 11:59:48 -0800 (PST)
+Message-ID: <4d564ae5-0428-411b-844f-b42e932f98d2@gmail.com>
+Date: Wed, 16 Dec 2026 13:59:47 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,209 +93,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: mvpp2: cancel stats_work before freeing the port
+ on remove
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+ Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Cc: Marcin Wojtas <marcin.s.wojtas@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org
+References: <20261215-kbug-l2870-v1-1-f77cd00a4b0d@gmail.com>
+ <87h5gd9tzq.fsf@bootlin.com>
+Content-Language: en-US
+From: Zijie Zhao <zzjas98@gmail.com>
+In-Reply-To: <87h5gd9tzq.fsf@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/16/26 8:32 AM, Miquel Raynal wrote:
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> Aren't you treating the symptom rather than the root cause here? The
+> problem comes from the fact that get_stats() arms the worker on an
+> interface that is already down. I believe the stats should be retrieved
+> but not re-arm the thread in this case unless mvpp2_open() has been
+> called.
+>
+Thanks for taking a look. I agree. I will send a v2 that drops the cancel
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+on remove and instead makes mvpp2_ethtool_get_stats() only read the
 
-- [Medium] The patch adds tls_rx_window_stalled() in net/tls/tls_sw.c as
-  a private copy of the zero-window decision in __tcp_select_window()…
-- [Medium] tls: tls_sw_recvmsg() checks window stall before flushing
-  backlog or rcvq
+counters when the interface is down, so stats_work is only armed
 
---
+between mvpp2_open() and mvpp2_stop().
 
-tls: charge decrypted records held on rx_list to the socket
 
-This patch charges decrypted skbs kept on the TLS rx_list to the socket.
-It limits the retained list to sk_rcvbuf, with at most one forced charge,
-and sends a window update when charged records are freed. It also returns
-a short read to blocking readers when TCP's receive window would be zero,
-and adds selftests for splice requeue, window update and blocking peek.
+pw-bot: cr
 
-> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-> index 5f02d03a2d9c2..daa4f9c9c8a5a 100644
-> --- a/net/tls/tls_sw.c
-> +++ b/net/tls/tls_sw.c
-
-[ ... ]
-
-> @@ -1840,6 +1846,107 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
->  	release_sock(sk);
->  }
->  
-
-[ ... ]
-
-> +static bool tls_rx_window_stalled(struct sock *sk,
-> +				  struct tls_sw_context_rx *ctx)
-> +{
-> +	int allowed_space = tcp_full_space(sk);
-> +	int full_space = min_t(int, tcp_sk(sk)->window_clamp,
-> +			       allowed_space);
-> +	int free_space = tcp_space(sk);
-> +	int mss = min(inet_csk(sk)->icsk_ack.rcv_mss, full_space);
-> +
-> +	return !skb_queue_empty(&ctx->rx_list) &&
-> +	       (!tcp_receive_window(tcp_sk(sk)) || full_space <= 0 ||
-> +		(free_space < (full_space >> 1) &&
-> +		 (free_space < (allowed_space >> 4) || free_space < mss)));
-> +}
-
-[Severity: Medium]
-Does tls_rx_window_stalled() match the zero-window decision TCP actually
-makes? It compares the raw tcp_space() value. In both of its branches,
-__tcp_select_window() first rounds free_space down to the window scale and
-only then applies the thresholds:
-
-net/ipv4/tcp_output.c:__tcp_select_window() {
-    ...
-	if (free_space < (full_space >> 1)) {
-		...
-		free_space = round_down(free_space, 1 << tp->rx_opt.rcv_wscale);
-		...
-		if (free_space < (allowed_space >> 4) || free_space < mss)
-			return 0;
-	}
-    ...
-shrink_window_allowed:
-	/* new window should always be an exact multiple of scaling factor */
-	free_space = round_down(free_space, 1 << tp->rx_opt.rcv_wscale);
-
-	if (free_space < (full_space >> 1)) {
-		...
-		if (free_space < (allowed_space >> 4) || free_space < mss ||
-			free_space < (1 << tp->rx_opt.rcv_wscale))
-			return 0;
-	}
-    ...
-}
-
-Say the unrounded free_space is above max(allowed_space >> 4, mss) by less
-than one window scale unit (up to 16 KiB with rcv_wscale 14). TCP then
-selects a zero window, but tls_rx_window_stalled() returns false.
-
-The shrink path also rounds before the full_space >> 1 test. Its extra
-free_space < (1 << rcv_wscale) term has no counterpart here.
-
-In that case the new check in tls_sw_recvmsg() passes and the reader goes
-on to sleep:
-
-	if (decrypted + copied && !tls_strp_msg_ready(ctx) &&
-	    tls_rx_window_stalled(sk, ctx)) {
-		async_retry = async && !is_peek;
-		goto recv_end;
-	}
-
-	err = tls_rx_rec_wait(sk, flags & MSG_DONTWAIT,
-			      released, !!(decrypted + copied));
-
-tls_rx_rec_wait() waits only on tls_strp_msg_ready(ctx) and does not check
-the window again. After TCP advertises the zero window, the reader's own
-charged rx_list memory keeps it closed.
-
-That would let a blocking MSG_PEEK | MSG_WAITALL peek, or an async non-peek
-reader with retained records, sleep until SO_RCVTIMEO. With no timeout set,
-it would sleep until interrupted.
-
-The commit message says the reader returns short "if retained data remains
-and TCP's current or newly selected receive window is zero". Does that hold
-in this gap?
-
-The tls_peek_blocking_window selftest enables tcp_shrink_window. That is
-the branch where this copy differs most from TCP. Could the test result
-depend on where free_space lands?
-
-Would a helper exported from TCP and shared with __tcp_select_window()
-avoid this? It would also stop the two copies from drifting apart later.
-
-[ ... ]
-
-> @@ -1891,10 +2002,17 @@ int tls_sw_recvmsg(struct sock *sk,
->  
->  	zc_capable = !is_kvec && !is_peek && ctx->zc_capable;
->  	decrypted = 0;
-> +recv_again:
->  	while (len && (decrypted + copied < target || tls_strp_msg_ready(ctx))) {
->  		struct tls_decrypt_arg darg;
->  		int to_decrypt, chunk;
->  
-> +		if (decrypted + copied && !tls_strp_msg_ready(ctx) &&
-> +		    tls_rx_window_stalled(sk, ctx)) {
-> +			async_retry = async && !is_peek;
-> +			goto recv_end;
-> +		}
-> +
->  		err = tls_rx_rec_wait(sk, flags & MSG_DONTWAIT,
->  				      released, !!(decrypted + copied));
->  		if (err <= 0)
-
-[Severity: Medium]
-Can these stall checks fire while a complete record is already
-queued on the socket? Both run with !tls_strp_msg_ready(ctx) before
-tls_rx_rec_wait() has had a chance to flush the backlog or parse
-the receive queue:
-
-net/tls/tls_sw.c:tls_rx_rec_wait() {
-	...
-	while (!tls_strp_msg_ready(ctx)) {
-		...
-		if (sk_flush_backlog(sk))
-			released = true;
-		if (!skb_queue_empty(&sk->sk_receive_queue)) {
-			...
-			tls_strp_check_rcv(&ctx->strp, false);
-			if (tls_strp_msg_ready(ctx))
-				break;
-		}
-	...
-}
-
-tls_strp_msg_ready() being false only means the strparser has not
-announced a record yet. It does not mean that no record is
-available locally. And tcp_space() subtracts both sk_backlog.len
-and sk_rmem_alloc. The unparsed ciphertext that would let the
-reader make progress is therefore what pushes
-tls_rx_window_stalled() towards true.
-
-I can see two ways to get here.
-
-When the previous reader calls release_sock(), __release_sock()
-processes sk_backlog while sk_lock.owned is still set. Then
-tls_strp_data_ready() sees sock_owned_by_user_nocheck() and defers
-parsing to tls_strp_wq. If a MSG_PEEK reader takes the lock before
-tls_strp_work() runs, process_rx_list() returns the retained bytes.
-copied is non-zero and msg_ready is still zero, so the loop jumps
-to recv_end without ever looking at sk_receive_queue.
-
-Within a single call, tls_read_flush_backlog() skips
-sk_flush_backlog() while less than 128 KiB has been processed since
-the last flush and tcp_inq() exceeds one maximum sized record. That
-count includes the record being decrypted, so once tls_rx_rec_done()
-consumes it, the next record can be partly on sk_receive_queue with
-the rest still in sk_backlog. msg_ready stays zero, and the check
-after tls_rx_list_add() at put_on_rx_list goes to recv_end.
-
-In both cases a blocking MSG_PEEK | MSG_WAITALL, or MSG_PEEK with
-SO_RCVLOWAT, returns short. ctx->rx_list_rmem is still well below
-sk_rcvbuf, and decryptable records are already on the socket. The
-commit message allows a short peek at the list bound, or before
-sleeping with a zero window, but this reader was not about to sleep.
-Async non-peek readers also set async_retry and go through a drain
-and recv_again cycle that was not needed.
-
-Would it be better to make this decision inside tls_rx_rec_wait(),
-after sk_flush_backlog() and tls_strp_check_rcv() have run and just
-before add_wait_queue()? That helper is shared with splice and
-read_sock, so it would need a flag or a distinct return value. How
-would you prefer to handle that?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-tls-peek-rmem-v7-1-3d3de3e690c7%40certik.com
+Zijie
