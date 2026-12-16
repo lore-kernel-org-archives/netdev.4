@@ -1,111 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417713;
-	b=kkevOllujLYuvwAY48tEoidPqlvSUL3vaaNQ8n6dvPH9tpYp+CoyvB6PRJHFe8zjeDyG
-	 e6QQtB5cuWAOQOu3Ryen0uVr0soKHUDDDmbnoJDqhHvYu6hN8yB+CkV/mlE8+0NqIRSnD
-	 peJt51sP9zBOjwXMm23opIL/ybn2QWRdtAIV6HjtCnPYc3FzsPRRiXnullz5YgyL0a5Ta
-	 0I+dYwcgR2MM+SO34j1ddnm5vYCnn5TDtCfZbSNRZL6FUvji8Tc0GtqnYzIRUFqRKeKci
-	 ctHCRclJnb5zsAR/r3hKTlS5t5biMvNpBnDppU+LjudaPOVnN5S7lVqkejxe2CtXi4g==
+	t=1797417818;
+	b=Q70oAlF7oAHbAXn+yWC21+OSWMfhOvVUf3oRCBzq46RctIIco6NGwk+bixGc/tr/5tA0
+	 Nu5kqa7s9TSmthBABMHMbnGw1o3/YN9zMB+UOqfbijC09B65Ba1jj8clY7hR/LnKmvl4w
+	 ueRqq5zE6Aaly/FqDlECDdFpjMH/kh0i/ok5YXTdZrpW9Ha1/Wzw2gmiHli/a7I+MsjkB
+	 dIN+ybslxaiqH36rvd9t1kvO/36zFEx2bgbQstjiN7x40V/ojKcO9+zIPXbD0Elw/8Ya5
+	 Y/iKA6a/RLQTV1mvOX0rKP6Uxjb9HFA3kE4olg33Tto8jsY/hg8u0aFS/rJzRWrctkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417713;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1qXjgtRNMJlJKRnZplwu0MYqoi/BeZ8jumaqJcXJm3E=;
-	b=toTHE79q+ITFpLmmAX6M8LNFStgIMYbu+OkAKEONTcjcMII4d6CtIEZOn1dnWHQrfG7T
-	 Dq2Ef4E63scilBFX0DNhoAtrY9cwW8oVHtQ+Z1jrDMEIgzMn3lSGm1r+WJSXutbNyJYQt
-	 BEZHFGhGISrxbHvI1hbMQOjSayyDJu1FEe7RznvJc34iLCqBaLzdE3+wmANzFGa2dW1yT
-	 osYJOS57nrTJBAbLxBJ5bs3jJ42WtdOZtkXRdi2Yrj+MfHIP9qHjXv9c42yjkYxiNYjnd
-	 n6kDd+zFCkBy0iuXRkl0qE1Pl/FtvcqBUOaaK5gbx3cfVp0lU2EN9cjYAmj7K0F9gvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417818;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=IpKeo3xZnr3tX2LlO240UAtLIfAMyvbFxyI/+PZp3+Y=;
+	b=SAQG5HDerh7ITXqmBZL5UNvydAkWxBwisCcjmtZVZysILuIHQhc9PMjH2AEdDxbL9ZXJ
+	 43PSoAt3I3MnAmJGI4P8567tAoWVsaxp/dxcxxQ+8KT7xUwxnvj6pPhRNvvVwCKZut/0/
+	 J4u6dFuu40/XHfckArJgMlhLTbAslJ/DglWAC6BN4WagvsK0ontjgQoBzbfdGzM9cYKaR
+	 mMME/LaQLlYiZakNlNCkg0v5CfjlJemYBX77Dz8tk8k6oJC9RcqxVuUnU9fUxWOMvErDi
+	 xpz4SGTGRHRpjRQEAXRiCR2oX5Ylvz1tMyJebDh/3xvSPEw2zlTNM74vU/McQo6bWXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Df3QJklw;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkX4xrz8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96606606A320
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96606606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3057B606A31F;
+	Wed, 16 Dec 2026 10:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Df3QJklw
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921365696d9so13919706d6.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:41:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797417711; x=1798022511; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1qXjgtRNMJlJKRnZplwu0MYqoi/BeZ8jumaqJcXJm3E=;
-        b=Df3QJklwASX6eSK0Imw7ShA2445gmTAY8+xHp1G0HH6yMOMfHpm4JfMEr6sdOX+E8z
-         lTAcgBpnn4leA/g7tZwORvEWots4dkygH0LpuZmIJLSEHuSHbIu9/CydtGNwPfwp1TlH
-         fv8JukLe6CA6zBsVO0gSqn78tTN/EC+ELgtrO8NWT2BgzCt6fHHEhxaIGmfNQp2Oi6Bx
-         LoGOkpO22CfBNwHUInbNtO1LFyO1HCSc9+adqDf168IhPWr7y3Dg00LIIOtkKiMAOJMR
-         Wh+RZDGfuiI+yISKbpFZSqf67huXDxOrdHzZeG/BlGdFnn+a7m5hO+pBV4siyqNGdBAj
-         3TgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417711; x=1798022511;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1qXjgtRNMJlJKRnZplwu0MYqoi/BeZ8jumaqJcXJm3E=;
-        b=FX0O5RMMAEojTBJTJg27H1iWzIVXPgvJ4uU5Z3qZxwB5g2OxZ+5lD95cW3R2bk0kz+
-         ax/yi0MW+srj77wJw25Uj2STGPBCzMojTF5L2+d1roS7KrWNPk7xkjFzgEPjOXuoOCxV
-         oLBkAC0eZEQEilzDORIU6aXQl47eQw4Fy2OB06int1n1Yg4iBoB/1kX7U+0gQmL+ARvZ
-         /3DBDk01C7/IXKeyF9QNEngfDKhC5PLqfxf/myhP0mKYMFIV2MOioQkbjA5LR/DLTizS
-         N1PcDBhf4CptKMsFA6GqwHhg33i8G3+19NiFiW/Cn45DXri1hhPOFI3jqcNFomKQk3QC
-         5LxA==
-X-Gm-Message-State: AB4q+uE41bFLvc0/ie2CEk8+8bjfBN+Y0wI5VtoxguRGMduI6zFeuO51
-	Cq0lDb+dIiig+owMYRRXMTWkkcb4DWTK12ltevmQsZMs8EqFzOug3BiAdOutOHcN
-X-Gm-Gg: AZFdTZf96meSGIgBXZQwX87e1XXlJytw/KLVAZHUzqxlCK/roZUbumecFSx2LnCe3/o
-	L/A3/N9EeJ5HzHMG/PJnKk29EPle6jPvM8+VOhG30iwSIo5cQsH0k1i3nXPYrObnA7axWQCEb1b
-	p3R0gUeo3STyhxISUaHXJn5YKexiX+tCsIJmMwN1OSCxsp279/ZcpN8anTP32YZSSCX1+UF67wh
-	L9ji1R8Ye6nGBxs9GSmDsJk9KiKqT7byACdzfGn5Vtl1JpCviONnnJCyz+D24pYjPLFLZ6Mtgfm
-	wlA8j5QMIy3VrZ3xR97cT4dUVQGVxjt3SjKvzLGymzlN3GyDz2I6+u/KJswybxkA57SQpmVi6rg
-	5TcZW/9nIRsY6gYaWYC3Br1Z5+2cufdy2LONRANen+S2+8S5Cl1L6IW8KOXEh1pb+zorPZcBQg0
-	FJSEWu/8ZzKST4lY/eS1eBSvb/OIFpJ1TZ/Zj3f8qdt6BV95S4bHP6Va3oE1gW9IW/X1uYkOUzi
-	2ZaQuLuvFzfQ96gxl2vaorR40N5pOHKh0++4SnbxBKga97mxvHv1WgnLq3QX4h0A9TVa6YCWflI
-	NcdAmDxxuRNfbx//aeYft3MGOOR82r5N6mTUwZ3mEtGcdIpJEI576UM99lyEATXx9MS9ItdrLrP
-	arnhg1A==
-X-Received: by 2002:a05:6214:dc2:b0:924:3f41:e317 with SMTP id 6a1803df08f44-9243f41e401mr6958766d6.20.1797417711213;
-        Wed, 16 Dec 2026 02:41:51 -0800 (PST)
-Received: from houminxi ([61.170.224.199])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm15988926d6.15.2026.12.16.02.41.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:41:50 -0800 (PST)
-From: Minxi Hou <houminxi@gmail.com>
-To: netdev@vger.kernel.org
-Cc: aconole@ovn.org,
-	davem@davemloft.net,
-	dev@openvswitch.org,
-	echaudron@ovn.org,
-	edumazet@kernel.org,
-	horms@kernel.org,
-	i.maximets@ovn.org,
-	i.maximets@redhat.com,
-	jesse@nicira.com,
-	jhs@mojatatu.com,
-	kuba@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	matttbe@kernel.org,
-	pabeni@redhat.com,
-	paulb@nvidia.com,
-	shuah@kernel.org,
-	stable@vger.kernel.org,
-	tgraf@suug.ch,
-	willemb@google.com,
-	zoltan.kiss@citrix.com
-Subject: [PATCH net v8 3/3] selftests/net/openvswitch: check that a failed set keeps the features
-Date: Wed, 16 Dec 2026 05:40:13 -0500
-Message-ID: <20261216104013.2701388-4-houminxi@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216104013.2701388-1-houminxi@gmail.com>
-References: <20261216104013.2701388-1-houminxi@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkX4xrz8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3BA51F01562;
+	Wed, 16 Dec 2026 10:43:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797417817;
+	bh=IpKeo3xZnr3tX2LlO240UAtLIfAMyvbFxyI/+PZp3+Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jkX4xrz8gOPgkuOICQ6hjoAgknn56DkvgEZoasxmgN95DlgeXgEH+U2lLh1zIZW1v
+	 HfNCMOXBuP0MrXdKZXrmQnptl87eCsY4S9nqFJJ1Vq46KblKqAUZRwXPde7r5uWHJX
+	 uwpSr+06v4jf8wDAluME2HIehfwpoRQmUB/TxH/j33+eUK3jgDmxETo95xXD84hKIS
+	 +tnugDb88Kx5RL4YL1X7skJokgQWG7g0cSCzWDnvElRzNhsMp5Pq06uQA7ePHLDxJw
+	 YMRGw9s0z2zWyhRpLgLQPT69rqzz87FDDZa067pj2OhWOsNK6dNwHgl0xs49LNPvwy
+	 JynFiJrvd/dCQ==
+Subject: Re: [PATCH net-next v16 1/4] net: mana: track when the HWC has been
+ handed to the PF
+From: netdev-bot+sashiko@kernel.org
+To: weh@linux.microsoft.com
+Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
+ davem@davemloft.net, pabeni@redhat.com, edumazet@kernel.org,
+ andrew+netdev@lunn.ch, willemb@google.com, jgg@ziepe.ca, leon@kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ shradhagupta@linux.microsoft.com, horms@kernel.org, ernis@linux.microsoft.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, weh@microsoft.com
+Date: Wed, 16 Dec 2026 10:43:36 +0000
+Message-ID: <179741781623.3136.14799115143441588271@kernel.org>
+In-Reply-To: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.1@linux.microsoft.com>
+References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.1@linux.microsoft.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,323 +67,248 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add a set-dp command and two tests for failed feature sets. The first
-checks that a rejected set leaves features untouched and that an outdated
-OVS_DP_CMD_NEW drops them. The second checks that the recirc bit also
-survives a rejected set, skipping on -EOPNOTSUPP.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-ovs_add_dp() now returns the add-dp status so these tests can report a
-missing datapath.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-Signed-off-by: Minxi Hou <houminxi@gmail.com>
----
-v8: Fold the feature check into ovs_dp_features_expect(), use ovs_fail()
-for diagnostics and explain the ovs_add_dp() return value (Aaron Conole).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
- .../testing/selftests/net/openvswitch/config  |   3 +
- .../selftests/net/openvswitch/openvswitch.sh  | 157 ++++++++++++++++++
- .../selftests/net/openvswitch/ovs-dpctl.py    |  67 ++++++++
- 3 files changed, 227 insertions(+)
+- [Medium] When the SMC ESTABLISH_HWC response poll times out, the patch
+  deliberately leaves hwc->setup_active set.
+- [Medium] The new comment in mana_hwc_destroy_channel() (and the
+  matching sentence in the commit message) says the added…
+- [Low] This patch fixes bugs users can hit but has no Fixes: tag.
 
-diff --git a/tools/testing/selftests/net/openvswitch/config b/tools/testing/selftests/net/openvswitch/config
-index 15685d242813..38fa1477b7cd 100644
---- a/tools/testing/selftests/net/openvswitch/config
-+++ b/tools/testing/selftests/net/openvswitch/config
-@@ -2,10 +2,13 @@ CONFIG_GENEVE=m
- CONFIG_INET_DIAG=y
- CONFIG_IP_SCTP=y
- CONFIG_IPV6=y
-+CONFIG_NET_CLS_ACT=y
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
- CONFIG_NET_IPGRE=m
- CONFIG_NET_IPGRE_DEMUX=m
-+CONFIG_NET_SCHED=y
-+CONFIG_NET_TC_SKB_EXT=y
- CONFIG_NF_CONNTRACK=m
- CONFIG_NF_CONNTRACK_OVS=y
- CONFIG_NF_CT_PROTO_SCTP=y
-diff --git a/tools/testing/selftests/net/openvswitch/openvswitch.sh b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-index 21444657a040..b6dc6747e21c 100755
---- a/tools/testing/selftests/net/openvswitch/openvswitch.sh
-+++ b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-@@ -24,6 +24,8 @@ tests="
- 	nat_connect_v4				ip4-nat-xon: Basic ipv4 tcp connection via NAT
- 	nat_related_v4				ip4-nat-related: ICMP related matches work with SNAT
- 	netlink_checks				ovsnl: validate netlink attrs and settings
-+	dp_features				ovsdp: failed set keeps bits
-+	dp_features_recirc			ovsdp: recirc bit survives
- 	upcall_interfaces			ovs: test the upcall interfaces
- 	tunnel_metadata				ovs: test extraction of tunnel metadata
- 	drop_reason				drop: test drop reasons are emitted
-@@ -115,11 +117,15 @@ ovs_sbx() {
- }
- 
- ovs_add_dp () {
-+	local rc
-+
- 	info "Adding DP/Bridge IF: sbx:$1 dp:$2 {$3, $4, $5}"
- 	sbxname="$1"
- 	shift
- 	ovs_sbx "$sbxname" python3 $ovs_base/ovs-dpctl.py add-dp $*
-+	rc=$?
- 	on_exit "ovs_sbx $sbxname python3 $ovs_base/ovs-dpctl.py del-dp $1;"
-+	return $rc
- }
- 
- ovs_add_if () {
-@@ -1409,6 +1415,157 @@ test_netlink_checks () {
- 	return 0
- }
- 
-+ovs_dp_features_set() {
-+	python3 "$ovs_base"/ovs-dpctl.py set-dp "$@"
-+}
-+
-+ovs_fail() {
-+	printf '# %s\n' "$*" >&2
-+	return 1
-+}
-+
-+ovs_dp_features_expect() {
-+	local out
-+
-+	out=$(python3 "$ovs_base"/ovs-dpctl.py show "$1") ||
-+		{ ovs_fail "could not read datapath $1"; return 1; }
-+	case $out in
-+	*"No DP found"*)
-+		ovs_fail "the datapath $1 does not exist"
-+		return 1
-+		;;
-+	*"features: 0x"*) ;;
-+	*)
-+		ovs_fail "the datapath $1 reports no features"
-+		return 1
-+		;;
-+	esac
-+	printf '%s\n' "$out" |
-+		grep -q "features: 0x$(printf '%X' "$2")$" || {
-+		ovs_fail "$3"
-+		return 1
-+	}
-+}
-+
-+# EOPNOTSUPP is not in the base errno list and its number differs by
-+# architecture, so ask python instead of hard-coding one.
-+ovs_errno() {
-+	local n
-+
-+	n=$(python3 -c "import errno; print(errno.$1)" 2>/dev/null)
-+	if [ -z "$n" ]; then
-+		printf '# could not read errno.%s from python\n' "$1" >&2
-+		return 1
-+	fi
-+	printf '%s\n' "$n"
-+}
-+
-+test_dp_features() {
-+	local t="test_dp_features"
-+	local dp="dpfeat0"
-+
-+	sbx_add "$t" || return $?
-+	ovs_add_dp "$t" "$dp" ||
-+	    { ovs_fail "the datapath was not created"; return 1; }
-+
-+	info "clear the datapath features"
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-+	    { ovs_fail "the datapath features could not be cleared"; return 1; }
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "features were not cleared" || return 1
-+
-+	info "a set with the dispatch bit and pids is accepted"
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-+	    --per-cpu-pids 1,2 ||
-+	    { ovs_fail "the set with dispatch and pids failed"; return 1; }
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
-+	    "the accepted set was not applied" || return 1
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-+	    { ovs_fail "the features could not be cleared"; return 1; }
-+
-+	info "a set with an empty per-cpu-pids is rejected"
-+	einval=$(ovs_errno EINVAL) || return 1
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-+	    --per-cpu-pids "" &> /dev/null
-+	rc=$?
-+	[ "$rc" -eq "$einval" ] || {
-+		ovs_fail "the empty per-cpu-pids set failed with $rc"
-+		return 1
-+	}
-+
-+	info "the rejected set keeps the features it had"
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the rejected set changed the features" || return 1
-+
-+	info "an outdated new request drops the features"
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 ||
-+	    { ovs_fail "the datapath rejected the dispatch bit"; return 1; }
-+	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
-+		ovs_fail "the outdated add request did not run"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the outdated new request did not drop the features" || return 1
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 || {
-+		ovs_fail "the datapath stopped accepting sets"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 8 \
-+	    "the reset datapath took no features" || return 1
-+
-+	return 0
-+}
-+
-+test_dp_features_recirc() {
-+	local t="test_dp_features_recirc"
-+	local dp="dpfeat1"
-+
-+	sbx_add "$t" || return $?
-+	ovs_add_dp "$t" "$dp" ||
-+	    { ovs_fail "the datapath was not created"; return 1; }
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 0 ||
-+	    { ovs_fail "the datapath features could not be cleared"; return 1; }
-+
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 4 &> /dev/null
-+	rc=$?
-+	if [ "$rc" -ne 0 ]; then
-+		eopnotsupp=$(ovs_errno EOPNOTSUPP) || return 1
-+		if [ "$rc" -eq "$eopnotsupp" ]; then
-+			printf '# no tc skb extension, skipping recirc\n' >&2
-+			ovs_exit_sig
-+			return "$ksft_skip"
-+		fi
-+		ovs_fail "the recirc set failed with $rc"
-+		return 1
-+	fi
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
-+	    "the accepted recirc set was not applied" || return 1
-+
-+	info "the rejected set keeps the recirc bit"
-+	einval=$(ovs_errno EINVAL) || return 1
-+	ovs_sbx "$t" ovs_dp_features_set "$dp" --features 8 \
-+	    --per-cpu-pids "" &> /dev/null
-+	rc=$?
-+	[ "$rc" -eq "$einval" ] || {
-+		ovs_fail "the rejected set failed with $rc"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 4 \
-+	    "the rejected set dropped the recirc bit" || return 1
-+
-+	info "an outdated new request drops the features"
-+	ovs_sbx "$t" python3 "$ovs_base"/ovs-dpctl.py add-dp "$dp" -V 1:0 || {
-+		ovs_fail "the outdated add request did not run"
-+		return 1
-+	}
-+	ovs_sbx "$t" ovs_dp_features_expect "$dp" 0 \
-+	    "the outdated new request did not drop the features" || return 1
-+
-+	return 0
-+}
-+
- test_upcall_interfaces() {
- 	sbx_add "test_upcall_interfaces" || return 1
- 
-diff --git a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-index 1615843c225e..338bc1c53553 100644
---- a/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-+++ b/tools/testing/selftests/net/openvswitch/ovs-dpctl.py
-@@ -2301,6 +2301,25 @@ class OvsDatapath(GenericNetlinkSocket):
- 
-         return reply
- 
-+    def set(self, dpname, ifindex=0, features=None, per_cpu_pids=None):
-+        """ Send OVS_DP_CMD_SET for a datapath. """
-+        msg = OvsDatapath.dp_cmd_msg()
-+        msg["cmd"] = OVS_DP_CMD_SET
-+        msg["version"] = OVS_DATAPATH_VERSION
-+        msg["reserved"] = 0
-+        msg["dpifindex"] = ifindex
-+        msg["attrs"].append(["OVS_DP_ATTR_NAME", dpname])
-+        if features is not None:
-+            msg["attrs"].append(["OVS_DP_ATTR_USER_FEATURES", features])
-+        if per_cpu_pids is not None:
-+            msg["attrs"].append(["OVS_DP_ATTR_PER_CPU_PIDS", per_cpu_pids])
-+
-+        reply = self.nlm_request(
-+            msg, msg_type=self.prid, msg_flags=NLM_F_REQUEST | NLM_F_ACK
-+        )
-+
-+        return reply[0]
-+
-     def create(
-         self, dpname, shouldUpcall=False, versionStr=None, p=OvsPacket()
-     ):
-@@ -2961,6 +2980,26 @@ def main(argv):
-     deldpcmd = subparsers.add_parser("del-dp")
-     deldpcmd.add_argument("deldp", help="Datapath Name")
- 
-+    setdpcmd = subparsers.add_parser("set-dp")
-+    setdpcmd.add_argument("setdp", help="Datapath Name")
-+    setdpcmd.add_argument(
-+        "-f",
-+        "--features",
-+        type=lambda x: int(x, 0),
-+        default=None,
-+        help="Datapath user features, defaults to the current value",
-+    )
-+    setdpcmd.add_argument(
-+        "-p",
-+        "--per-cpu-pids",
-+        type=str,
-+        default=None,
-+        help=(
-+            "Comma separated upcall pids; an empty string sends an empty "
-+            "attribute"
-+        ),
-+    )
-+
-     addifcmd = subparsers.add_parser("add-if")
-     addifcmd.add_argument("dpname", help="Datapath Name")
-     addifcmd.add_argument("addif", help="Interface name for adding")
-@@ -3057,6 +3096,34 @@ def main(argv):
-             ovspk.upcall_handler(ovsflow)
-     elif hasattr(args, "deldp"):
-         ovsdp.destroy(args.deldp)
-+    elif hasattr(args, "setdp"):
-+        rep = ovsdp.info(args.setdp, 0)
-+        if rep is None:
-+            print(f"DP '{args.setdp}' not found.")
-+            return 1
-+        pids = None
-+        if args.per_cpu_pids is not None:
-+            try:
-+                pids = [int(x) for x in args.per_cpu_pids.split(",")
-+                        if x != ""]
-+            except ValueError:
-+                print(f"invalid per-cpu-pids: {args.per_cpu_pids}")
-+                return 1
-+        features = args.features
-+        if features is None:
-+            features = rep.get_attr("OVS_DP_ATTR_USER_FEATURES")
-+            if features is None:
-+                print(f"DP '{args.setdp}' does not report its features")
-+                return 1
-+        try:
-+            ovsdp.set(args.setdp, rep["dpifindex"], features, pids)
-+        except NetlinkError as ne:
-+            # args is (code, message) for the errors pyroute2 raises; anything
-+            # else is still worth printing rather than raising IndexError here.
-+            msg = ne.args[1] if len(ne.args) > 1 else str(ne)
-+            print(f"set failed: {msg}")
-+            return ne.code if ne.code > 0 else 1
-+        print(f"DP '{args.setdp}' updated")
-     elif hasattr(args, "addif"):
-         rep = ovsdp.info(args.dpname, 0)
-         if rep is None:
+--
+
+net: mana: track when the HWC has been handed to the PF
+
+This commit adds a hwc->setup_active flag, set by mana_smc_setup_hwc(),
+that records whether the PF may own the HWC. That flag, rather than
+gc->max_num_cqs, now decides whether SMC_MSG_TYPE_DESTROY_HWC is sent. The
+commit also stages the device-reported max_num_cqs and cq_id, publishes
+gc->cq_table with release/acquire ordering, and reorders HWC teardown so
+the EQ is destroyed before the CQ and the other queues.
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+> index fb9f38f65911c..1286e8751d52f 100644
+> --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
+> +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+
+[ ... ]
+
+> @@ -811,31 +834,50 @@ int mana_hwc_create_channel(struct gdma_context *gc)
+>  void mana_hwc_destroy_channel(struct gdma_context *gc)
+>  {
+>  	struct hw_channel_context *hwc = gc->hwc.driver_data;
+> +	struct gdma_queue **cq_table;
+> +	int err;
+>  
+>  	if (!hwc)
+>  		return;
+>  
+> -	/* gc->max_num_cqs is set in mana_hwc_init_event_handler(). If it's
+> -	 * non-zero, the HWC worked and we should tear down the HWC here.
+> -	 */
+> -	if (gc->max_num_cqs > 0) {
+> -		mana_smc_teardown_hwc(&gc->shm_channel, false);
+> -		WRITE_ONCE(gc->max_num_cqs, 0);
+> +	if (hwc->setup_active) {
+> +		err = mana_smc_teardown_hwc(&gc->shm_channel, false);
+> +		hwc->setup_active = false;
+> +		if (err)
+> +			dev_err(hwc->dev, "Failed to tear down HWC: %d\n", err);
+>  	}
+
+[Severity: Low]
+Should this patch carry Fixes: tags?
+
+The max_num_cqs gate replaced here came from commit 62ea8b77ed3b ("net:
+mana: Improve the HWC error handling"). Because of that gate, DESTROY_HWC
+is skipped when the 60 second HWC_INIT EQE wait times out after a
+successful SMC handshake.
+
+The detach plus synchronize_rcu() teardown below, mana_gd_detach_cq(), and
+the child_cq[] throttle reader came from commit 684603842b78 ("net: mana:
+Add support to process throttled EQEs"), which is tagged
+Cc: stable@vger.kernel.org. This patch changes that teardown order. It also
+clears queue->cq.parent in the shared mana_gd_detach_cq() helper, which
+mana_en uses too.
+
+Could this be split into separate patches? This one commit covers:
+
+  - ownership tracking
+  - staging and validation of max_num_cqs/cq_id
+  - acquire/release publication, with NULL table checks in the EQE
+    handlers
+  - teardown reordering
+
+These fixes target different original commits. One Fixes: tag can't
+describe all of them, and they can't be backported or bisected on their
+own.
+
+> -	if (hwc->cq)
+> +	/* Unpublish cq_table and detach the HWC CQ, then wait for an RCU
+> +	 * grace period so all EQ completion and throttle readers drain before
+> +	 * freeing cq_table or HWC queues even if EQ IRQ deregistration exits
+> +	 * early.
+> +	 */
+> +	cq_table = gc->cq_table;
+> +	WRITE_ONCE(gc->cq_table, NULL);
+> +
+> +	if (hwc->cq && hwc->cq->gdma_cq)
+>  		mana_gd_detach_cq(gc, hwc->cq->gdma_cq);
+>  
+> -	synchronize_rcu();
+> +	if (cq_table || (hwc->cq && hwc->cq->gdma_cq))
+> +		synchronize_rcu();
+> +
+> +	WRITE_ONCE(gc->max_num_cqs, 0);
+> +	vfree(cq_table);
+>  
+> -	if (hwc->txq)
+> +	if (hwc->cq) {
+> +		mana_hwc_destroy_cq(gc, hwc->cq);
+> +		hwc->cq = NULL;
+> +	}
+
+[Severity: Medium]
+Does the "even if EQ IRQ deregistration exits early" part of this
+comment hold? mana_gd_deregister_irq() has two early returns that skip
+list_del_rcu():
+
+drivers/net/ethernet/microsoft/mana/gdma_main.c:mana_gd_deregister_irq() {
+    ...
+	msix_index = queue->eq.msix_index;
+	if (WARN_ON(msix_index >= gc->num_msix_usable))
+		return;
+    ...
+	gic = xa_load(&gc->irq_contexts, msix_index);
+	if (WARN_ON(!gic))
+		return;
+    ...
+}
+
+When either return is taken, the HWC EQ stays linked on gic->eq_list, yet
+mana_hwc_destroy_cq()->mana_gd_destroy_queue() frees it anyway.
+
+The synchronize_rcu() added here runs before the EQ is unlinked, and in
+this case the EQ is never unlinked. So the grace period only waits for
+readers that had already started.
+
+Can an MSI-X 0 interrupt that arrives after this grace period, but before
+bus_ops->remove_irqs() frees the IRQ, still reach the freed EQ? It would
+go through mana_gd_intr() and walk eq_list. It would then touch the EQ's
+ring memory, eq.child_cq[], and eq.callback/eq.context. The context is
+the hwc, which is also freed with kfree().
+
+One way to reach the early return is through mana_gd_setup().
+mana_hwc_create_channel() succeeds, then mana_gd_query_max_resources()
+gets resp.max_msix == 0:
+
+drivers/net/ethernet/microsoft/mana/gdma_main.c:mana_gd_query_max_resources() {
+    ...
+		if (gc->num_msix_usable > resp.max_msix)
+			gc->num_msix_usable = resp.max_msix;
+	} else {
+		gc->num_msix_usable = min(resp.max_msix, num_online_cpus() + 1);
+	}
+    ...
+	if (gc->num_msix_usable <= 1)
+		return -ENOSPC;
+    ...
+}
+
+The destroy_hwc error path then calls mana_hwc_destroy_channel() with
+num_msix_usable == 0. The HWC EQ on msix_index 0 therefore takes the
+first WARN_ON() return.
+
+The early return that leaves the EQ linked already existed before this
+patch. However, the new comment here and the commit message both say the
+added RCU wait covers this case. The new comment in mana_hwc_destroy_cq(),
+which says EQ IRQ deregistration drains the handlers, has the same
+problem.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/shm_channel.c b/drivers/net/ethernet/microsoft/mana/shm_channel.c
+> index d21b5db06e509..c8b03c4ac3b2d 100644
+> --- a/drivers/net/ethernet/microsoft/mana/shm_channel.c
+> +++ b/drivers/net/ethernet/microsoft/mana/shm_channel.c
+
+[ ... ]
+
+> @@ -229,6 +239,8 @@ int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
+>  	/* Write 256-message buffer to shared memory (final 32-bit write
+>  	 * triggers HW to set possession bit to PF).
+>  	 */
+> +	if (submitted)
+> +		*submitted = true;
+>  	dword = (u32 *)shm_buf;
+>  	for (i = 0; i < SMC_APERTURE_DWORDS; i++)
+>  		writel(*dword++, sc->base + i * SMC_BASIC_UNIT);
+> @@ -239,8 +251,13 @@ int mana_smc_setup_hwc(struct shm_channel *sc, bool reset_vf, u64 eq_addr,
+>  	 */
+>  	err = mana_smc_read_response(sc, SMC_MSG_TYPE_ESTABLISH_HWC,
+>  				     SMC_MSG_TYPE_ESTABLISH_HWC_VERSION,
+> -				     reset_vf);
+> +				     reset_vf, &rejected);
+>  	if (err) {
+> +		/* Clear ownership only when the PF explicitly rejected setup;
+> +		 * keep it set on timeout or invalid header so teardown runs.
+> +		 */
+> +		if (rejected && submitted)
+> +			*submitted = false;
+>  		dev_err(sc->dev, "Error when setting up HWC: %d\n", err);
+>  		return err;
+>  	}
+
+[Severity: Medium]
+Does teardown actually run in the timeout case?
+
+A timeout from mana_smc_read_response() means bit 31 of the last aperture
+dword stayed set for the whole poll. That poll is 20000 iterations, about
+20-40 seconds. So the PF still owns the SMC aperture.
+
+mana_hwc_destroy_channel() then calls mana_smc_teardown_hwc(), which first
+polls the same possession bit:
+
+drivers/net/ethernet/microsoft/mana/shm_channel.c:mana_smc_teardown_hwc() {
+    ...
+	/* Ensure already has possession of shared memory */
+	err = mana_smc_poll_register(sc->base, false);
+	if (err) {
+		dev_err(sc->dev, "Timeout when tearing down HWC\n");
+		return err;
+	}
+    ...
+}
+
+Unless the PF releases the aperture during that second 20-40 second
+window, this returns -ETIMEDOUT before the DESTROY_HWC header is written.
+
+mana_hwc_destroy_channel() only logs "Failed to tear down HWC". It then
+frees the HWC EQ/CQ/RQ/SQ rings and message buffers through
+mana_hwc_destroy_cq() and mana_hwc_destroy_wq(). Their addresses were
+already handed to the PF in the ESTABLISH request.
+
+The comment in mana_smc_teardown_hwc() says the DESTROY response is
+"required to ensure hardware invalidates MST entries before software
+frees memory".
+
+With a persistent SMC timeout, is the net effect just an extra 20-40
+second stall on the probe/resume failure path? The VF still frees
+buffers that the PF may later DMA into if it processes the delayed
+ESTABLISH_HWC request.
+
+Freeing the buffers after a failed teardown was already the behaviour
+before this patch. The commit message does not mention the added stall.
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.0%40linux.microsoft.com
