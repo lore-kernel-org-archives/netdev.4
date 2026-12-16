@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409556;
-	b=hUXQwuOY6Kfi9bdtyJEvixrpwQWvzly6ii39dqOAy0hflBcWu1wzcOUDduRWMnd/u/4F
-	 gAoApx+eyTiE4K0zf/6X/gXCvRnWLz4zCZDMuHCtvDWO5pzznkXq2bypkMYcOau0yRLWj
-	 C23yEIPvhf9pCqHSELNS8eO791ngxCJHV+ThB7Lne7RYhOVikVp5VX2ADcMk6/fN/y1Bs
-	 UBi4gbhmXd/ODMKTIN+/7MwjSirHwkggoZ+qZmL7kZt8X/qbnvD3hVOUfOsW3Ub9LO2GY
-	 nsvfOos9n7QeyWCAPYPpjpOpEDGlUthflBO7cmJ4X8BGcgFXjLTLcPHMT8G9zj41Bsg==
+	t=1797409816;
+	b=3iHEDRqjKB6sE7TzULObsqprxqY5fcBV/VO9bp0DLUznQR/m42zKZckj3PVbFcQX0AkY
+	 TAuEFBVUED4n+Bc0iN1VEhPum6sQqbxlb1M/89N/bcWCcBe/oyMhjp9YeBOjKRqSG62hQ
+	 6kvDGPO1O0XdcGA9I3gH4eldJQXJ1wvZ6wutKvc2T+KQ5vfT5d9MMdZoXMcoGaVcTzeCE
+	 2KcoqhcC64J2M23tGisfHCINy4JupS7lDyfcR4Jwkwp1k9GHpa4tqzahBbDO1VseYtiPe
+	 CIEetD/GalG/TgUlA8R7n4rcwe8wTyjJzQCH2REhm9gzp84NuIMIJrc9MAQjp3mKDzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409556;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
-	b=QjTIcab460kMJTtyKCFvr/0i3GLElh8uKdbXkKUcND3IZxlFTbUhLhGCnV9051TqPvXd
-	 OLO1rmwY0+ZZ0j+rlbZgCFQPW/haZ5lbWdNzMGMuu86yjuHxB0LOObJ7s6JiJZ4Yj1UBH
-	 6HHS2EjczBQBva0Sp20/8ELDlQ8OZ0Zpfxffq2JIjzPGzloo/J5VLee4VuDBvdhXO++Xg
-	 /A+Ld5+9TH9Rhy4U+Y/1xGFgR2+yz9+32QUkLwvvBhSsmX2sLX8WFbX9JZ3QZ7V61s6q0
-	 6Ko/tELMtU3t7q6AjsuloSNi98wehMLUr/Pc+cHzByaggpdzFCSq/9NjHrs4MizEdSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=z9TUp3m1tyMY8Aq8BMUBAloljgFa/HwyKdpTLddIMMo=;
+	b=uSnKjgrwDAsuKMGSIuhvM7ZRRa7gKiIFnMz8P2x/A8d0HBMoOJoW1EMzGT3jw0SJ73lm
+	 6QODZW1+wzcntSdMBA9dU2iAZ7Pv5qKw238P/5ZZt6WFM1rEtEI3ACB5R3zbw/g8ILzFB
+	 AkCGeKfaaouGLwtMHim1UnLb9XIGwLBlIynIQpZgkHAvP2ZlOqjb8/2iZ9cjh3RRclhfP
+	 J8poUzWj+tgmfAGe5vUVTjjF2gLKoMI7T5syQMIMfz5rdFOGggzoqMBfgkRUV8+6lJmbU
+	 pkEpxI/UmKZnbFOJPl1PqC7wSfwxMVXvoXP30Wicd30k8mzRaDtq+chAIzuiuOqvJwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bm7BUUje;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B7E606A31F;
-	Wed, 16 Dec 2026 08:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B7E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F77E606A320
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:30:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F77E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jq6SH5yc0zNlDh;
-	Wed, 16 Dec 2026 09:25:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797409551;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
-	b=EUgGY8wFVyo9lvZQxIJGSzBqFNesTM14kfGL5HsDI18+D1LoJ6AxNEP2lp2UqbDdLwolIX
-	mP1y2kqnlux9jrbZcbfMgaTWQ2rcSvJqeWN3uXZutY0sxCPHnqgpqMkPq36pBFP+zw7V8T
-	dzBTzRGKIwhA5EbICyT887SW+T1H9jQH2lNL0prUNPDbUIdigO2Xk3EPM2Y2E5rplxEhcW
-	6rvBUYQVxeB5PRkL7e2p43DNzcJ7fPKLHn0JrP6oULVOoZP2QQ4ixREPMNtTebCyYs8aJg
-	Bh3Ha92GTwW0Qpn5K9MaYE7MbrAvY+FFwyng7MaBUOjWdguP1OVXijgF6Esmnw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bm7BUUje
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3875618ad88so207679eec.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 00:30:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797409815; x=1798014615; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z9TUp3m1tyMY8Aq8BMUBAloljgFa/HwyKdpTLddIMMo=;
+        b=bm7BUUjexCgdCds4JjyK05WoucAOWZwq7wS0TuvEDGyAoaZ1Xu/mkieE+rkp0fqYxe
+         sFQ5YU6h41qnhMz8qvtwHpt/0gGvppcpNSlDF0Tfvbueb/hyjm07Q37tsat4XfRO2pv3
+         rpcMkQGTnXK3EpvfCyISXxPn264a7EI+zqyXL1YoODSD6NYL9UfTNrPSHetlvaktIJ+x
+         TJHqM5eAv6nXayusO07YKrJvwfeHdWPm7b+EDul/t3BE91D+cES7aYeQq2yfxy5xuqmF
+         AmNH0CO+zsyVuEZTLytLvD/LooTzXyfiRYzMc7XE0/Ece8/KiXvjxcXUHiO3Un6uNUzO
+         pLEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797409815; x=1798014615;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z9TUp3m1tyMY8Aq8BMUBAloljgFa/HwyKdpTLddIMMo=;
+        b=KmaVxwgSKwiQ7+ahXrUbyeXjmYTHt8iNG32aGXJuHik5VOjyckVS/tSJRHkq1kkTc2
+         jY/WcPbbDfy/4yj9o8nWM7aTCxce65eSx8QZYQmAATdqjINjT/3LwSYiT1A7dK71eeL/
+         M5tVfuaNKXTKxXkSfEuN7Fo/2dZdJaFd6oWA+UARYzmPvD7i03EKgbTo8xgD2x079YKB
+         +HGcfAnDHmjmU4OIxlJ6wK7htUssd1VJPtfK1YCgvIm/cWmzr2M6C2PF/Up3ZRud0aV+
+         9tuoV8Pa128Q6x1IXcsKcOZOKQ+nWqZ6+hyfqvar+2Qbg87g9q7uTv5GbNgjwqWWXrTa
+         qIjw==
+X-Gm-Message-State: AB4q+uGHZJSXCl9ox21Q+hvuY0BhJmf2eO/U4sRHB7ViKkVBih+xcdBW
+	UUuALDf5S7/tYC2RYj6PaSKe1rHwaxraxSbnK3MyEdE40LcmWTj90a9q
+X-Gm-Gg: AZFdTZdodP5O/nY1iZ7EVcXgmliUCSS1Btr/xMX+/rnFiJDO0UKfBDgFSUW76TeCAC9
+	a+UKLM7NttplEj3a/C9ql1rqHFLq7KE50OzoiIRwGdDqMeaPQDOGxzhJB7NDegDjrd7ZhMQoXBX
+	FBZWFP41OlQDeFSAnnNeiUv2s3mCWy1SCS4HfHJ+eXhu8z4hC1NNFclvR5lc8ZZSaeIevTou2Dw
+	05yMYp8E91mEX9Do5jkMZimAGO1pXZkDDr8uZrX6yC6UhRtImIJDnZASZCrfZuqN0okFgKwL5Rb
+	xd5jLFIzZ2iGPV9qwAcm1QOYACQ3qHlXeZZtoUn4ozlfmEw2BpqO8eCUKkEHZ6vBZO5bI/wtg+k
+	buzCePkawvA8ORYR+72CLopIUHtoh4IAEFC+LoIi3dgPkqzRPeYexTAeKJnWDfwKwdxVKDLLLQA
+	veWOiL+qrfbTnasCZ9HkRQG+cpO8OeSnexG4bYyxUj/Ic8IBNjCWnQ3lAShDKCD2EaCXxsFMj1I
+	FDodW2Iguxrxq7V53X0lq/abLqii9JADvk/38qJMFBM9TOQ9dr0VHc6e5Deu7MKSNEiQEfMAEQu
+	wBmIMH0cHHUE84TIzj752LPdHov2RUT0GcW5S7Nax5+XMKJkszLPGx/Jrrqv7SeArXAaJW3RRv9
+	MGXLX/GMzSWRqt+7aRRT34hw2JJq4uv+pCHrTlU4Embc+0YqGdNZU/chYZDVBOhuTHXidc8GX2C
+	MxToQ=
+X-Received: by 2002:a05:7300:ce81:b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-38a545d5395mr2581050eec.2.1797409815453;
+        Wed, 16 Dec 2026 00:30:15 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm12073511eec.8.2026.12.16.00.30.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 00:30:14 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
-Date: Wed, 16 Dec 2026 09:25:43 +0100
-Message-ID: <20261216082544.161614-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayHEtP5eeny1Qrsr@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com> <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com> <ayHEtP5eeny1Qrsr@krikkit>
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Paul Blakey <paulb@mellanox.com>,
+	Yossi Kuperman <yossiku@mellanox.com>
+Subject: [PATCH net] net/sched: act_ct: restore tc_at_ingress after defragmentation
+Date: Wed, 16 Dec 2026 17:29:59 +0900
+Message-ID: <20261216082959.90885-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,89 +104,70 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq6SH5yc0zNlDh
 
-On Tue, 15 Dec 2026 23:52:36 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> 2026-12-09, 11:37:53 +0100, Ralf Lici wrote:
-> > diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
-> > new file mode 100755
-> > index 000000000000..bbd8e67d57ff
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
-> > @@ -0,0 +1,236 @@
-> > +#!/bin/bash
-> > +# SPDX-License-Identifier: GPL-2.0
-> > +#
-> > +# Test that removing an xfrm policy invalidates the routes that sockets
-> > +# cached while it was in place.
-> > +#
-> > +# An allow policy without templates exempts UDP to one port from an ESP
-> > +# policy with a lower priority. A connected UDP socket sends a datagram
-> > +# through the allow policy, caching a plain route, then the allow policy is
-> > +# deleted, deleted by index, expires or is flushed, and the socket sends
-> > +# again. The datagrams sent after the removal must be encrypted, as counted
-> > +# by the SA. For the flush, the output default is block instead of the ESP
-> > +# policy, so these sends must fail.
->
-> nit: Here again (and multiple times in the script), a not-so-helpful
-> comment (a pretty verbose description of what the test does and how it
-> checks for the correct behavior, ie an implementation detail).
+When a fragment that is not the first one completes a datagram,
+inet_frag_reasm_prepare() morphs it into the head of the queue, so the
+skb that act_ct gets back from nf_ct_handle_fragments() carries the
+header fields of the first fragment. tcf_ct_handle_fragments() puts
+the tc control block back after the call, but skb->tc_at_ingress is
+one of those header fields and stays as it was when the first fragment
+was queued.
 
-Ok, will drop most of the comments.
+The first fragment may have been queued by act_ct on the other hook.
+If it was queued at tc ingress and act_ct on the clsact egress hook
+completes the datagram, the skb leaves sch_handle_egress() with
+tc_at_ingress set, although __dev_queue_xmit() cleared it before
+running the hook. A mirred redirect in a filter of the device's root
+qdisc then takes the ingress path: it does not clone the skb, passes
+it to the target device and returns TC_ACT_CONSUMED. The qdisc
+classify functions do not handle that verdict, so the qdisc enqueues
+an skb that has already been transmitted and freed.
 
-> It also makes it sound like only UDP would be affected (is that so?).
+Save the flag before calling nf_ct_handle_fragments() and restore it
+together with the control block.
 
-No, any socket that caches its route is affected, as are users of a
-dst_cache such as tunnels. The test uses a connected UDP socket simply
-because it needs no peer.
+This was found with the help of an AI coding assistant. I reproduced
+the use-after-free on unmodified x86_64 kernels in QEMU with KASAN,
+with a reproducer that I can share privately. With this patch the
+reproducer shows no KASAN report, and the reassembled packet is cloned
+and redirected as it is when both fragments go through the egress
+hook. The existing tc-testing tests in actions/ct.json pass with the
+patch applied.
 
-> [...]
-> > +sender() {
-> > +	local fails
-> > +	local n
-> > +	local i
-> > +
-> > +	exec 3>"/dev/udp/$1/$2" || exit 1
-> [...]
-> > +start_sender() {
-> > +	coproc SENDER {
-> > +		ip netns exec "$NS" bash -c \
-> > +			"$(declare -f sender); sender $DST $PORT"
-> > +	}
-> > +}
-> [...]
-> > +send_datagrams() {
-> > +	local fails
-> > +
-> > +	# Ask the sender for $1 datagrams
-> > +	echo "$1" >&"${SENDER[1]}" || return 1
-> > +	# and print how many of its sends failed.
-> > +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
->
-> That's a lot of obscure bash syntax for a simple test...
->
-> Is that really the "right" way to write this test?
+Fixes: b57dc7c13ea9 ("net/sched: Introduce action ct")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+---
+ net/sched/act_ct.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Well, the test needs one socket that stays connected in the namespace
-while the policy is removed, since a new socket would look up a fresh
-route. And that socket must send on demand. That is, the test asks for 1
-datagram first, validates that it went out as plaintext, and then asks
-for 10 more and validate those too. In bash, a coprocess running in the
-namespace is the simplest way I found to keep it open and get the result
-of each send back. If you can identify a simpler way of setting this up,
-I'd be happy to adapt the test accordingly.
-
-Some other tests use socat to keep the socket open in bg and look at
-counters but that wouldn't be reliable here because I can't tell socat
-when to send and when to stop based on the test's steps and reading the
-counters would then become racy.
-
-TBH a better solution exists: a python version using the net selftest
-library, which opens the socket in the netns directly and avoids coproc
-and obscure bashisms. The test would probably shrink to half of its size
-and become much more readable IMHO. But no other xfrm test is in python
-so I'd keep bash for v5 unless you prefer the python version.
-
+diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
+index 7602733d7f..96df055d80 100644
+--- a/net/sched/act_ct.c
++++ b/net/sched/act_ct.c
+@@ -852,6 +852,7 @@ static int tcf_ct_handle_fragments(struct net *net, struct sk_buff *skb,
+ 	enum ip_conntrack_info ctinfo;
+ 	struct tc_skb_cb cb;
+ 	struct nf_conn *ct;
++	bool at_ingress;
+ 	int err = 0;
+ 	bool frag;
+ 	u8 proto;
+@@ -873,12 +874,14 @@ static int tcf_ct_handle_fragments(struct net *net, struct sk_buff *skb,
+ 		return 0;
+ 
+ 	cb = *tc_skb_cb(skb);
++	at_ingress = skb_at_tc_ingress(skb);
+ 	err = nf_ct_handle_fragments(net, skb, zone, family, &proto, &cb.mru);
+ 	if (err)
+ 		return err;
+ 
+ 	*defrag = true;
+ 	*tc_skb_cb(skb) = cb;
++	skb->tc_at_ingress = at_ingress;
+ 
+ 	return 0;
+ }
 -- 
-Ralf Lici
-Mandelbit Srl
+2.47.3
+
