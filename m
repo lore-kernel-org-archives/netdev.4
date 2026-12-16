@@ -1,98 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797438698;
-	b=YVUBxnGEE/6pCHqH9TTd924nPhEuEqO2/7a/Eru+xrYkUAnXsOTQyChgSLw4hP2W+Fdo
-	 en12Kwhhw62Gv6Am7Cq9G70zLfzllG5u+4VuOB9XEcsXMjSq/sgFJ1xY3m1ervVZB+qR6
-	 3E5InM5VYKsTFEkrUAS20gfxZra1aTJyl2qguFWsQR/MI9miZW/ebf6m6voYG36Bu/mKW
-	 Iw0xdZY2U2XcDDvJyGjjbkVIlHriZrLPg9ul+9BDRtmmuveJjQNUskVmpzKoHPa6de1pS
-	 t6O0gBXoIwPHnyaySXYhBfh6lR8JlMLQgb5hjAo/zLGt8QOCq+OFvv7/flWhUPMYAkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438698;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+DMKE8JkYqpozaMWOmE/6JY5BTjJXYNnOFrxfuW1mzI=;
-	b=jLmg//+QdbPViQaO/IZx1D6ijdMw4d3B/il2Ry+djkWfrgKxTHVL86cvy2Io4aA0+WLc
-	 08ZvjKeCJr9huAyLMxXnxbBiq1FFhKHNlHpgB9qxsVS4R0NB0YuYxWmrdtaTJe5BN2tao
-	 vHJV9YEU9HTlWmWiXpjOyGWFFeb34flSiNwAIGs6yx4pzeVy6Cy46h4UNb2bl2vGL8Zcw
-	 G1eM1sybnHRtEktVtsE1nP/t+IRK4VggYv8PzLp3ZyV2g7bWvpfb2CVi1G9sOytubhRf6
-	 ipVL02KTZjfTW7T/OeCWERUgFseOad1LuAPQFL4Ok7J0UQLZ9vG55VGEpkRXLnM6VOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TnMUa74V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013068.outbound.protection.outlook.com [40.93.201.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797438978;
+	b=W52B2BdDqNY2NGodEvLnGoeFvUIlMYYhbNFsy6xnz3lbVTwcUk8QyzumXAsabrWRFeLt
+	 m+9ijUz+LGHq5ZlrBp9d7G8z1uQGKGO7z/hLjAOKmhiuqQJmjzmo85bFfhrKGbKYT64WC
+	 /paL6zS8jYuvQAILHiKHAMb5M94TzNu2kIUoGA/QcAYnxGqhe3vpNuX3zHZ/i3qYfdakR
+	 XOA6rJRmXZfLLT+WfU48KFaEQfFsgpqsSUB81LzuBnzPg9j9EhUYDC9Mf/Q5nb+KcIvMS
+	 cngNVFxOEfoIVBDrpHnsnng5Ttmxpv5b0cyRJRMAwhBimwZl1CKwnE1QJNTbHH7x84A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438978;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
+	b=AsLwSnXaqXYaRPcr47YD9YsvddGoMoUsuEAcP5zCrhWqCvhJjXJ6Y1oQ+hll41RkIfOT
+	 m6/0FQu9wwZCWdGv0Lcbix5fZPgcHC+8rfp3GafSmcvBZJadSxtihoqtDwKE3S8M2EuPj
+	 AJy24J/GfoMJmDNE6xq4w4QyoZpBsv0vCBLlJGj6GSbSos0BhBjb1eDhCjuV+kX+PAXKt
+	 n2/eZl8Cy5BnnSvayZMM2J8Gm/hZA+/i/ein64iw5NYRmpOnPBwGCbEH3LC72RIccNDOw
+	 vFgvSI2aIYUhRdwAuMUQ5QdNIl++WD2RhyLacsLg/AbecFexxc5EUYadh24xM8JTT7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Cg8Rr/LP";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF3D606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:31:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF3D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869AE606A322
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 869AE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TnMUa74V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wgmusfsyN1IVg1zpNMOE0K0UnI1Q+PILPkLAWdj6YJbcxKJwSEZNtNZfcPFmpeJAtpMMqu6eUIPmv6UA6U7jVi2ofM/ELid3hwwNrHd+pRUQeurdDHJ72Jz9uFq42ys8MqXbmJcoSoNCM36RV9dWpiAhzymdFy1RIwpVyqB9EzlrKErefIjbNjmmuGR5PwFcgp56zLh1rWEcxPBkuzgfv5Ctkeved/VP3+2Qt0tL4eTjaWf99jbYLJsbppQZ9a6sswE+V87Jd7rXKt6g7cEl6SP4W89cfA21XNvDiNyl8b9H1v5hxzMij293wxZoVZLzITaOu3ud6R8vTVA6o9mfAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+DMKE8JkYqpozaMWOmE/6JY5BTjJXYNnOFrxfuW1mzI=;
- b=lb3TmeDgvzXRjPall7iv7EHtziY5BIbYprXkt6kdQwCEo1yOAFeOkg2buOhfYDgPO59GTblXAjKf6ImtTiHBDqwtncFGzD69INLPjzQDKKjGkxo54hO+QexFpT5FuKAyBDorzYKmT+vbVwAtqGKjH8prHR7rIuT+GtuNmbLtmhcvsoa/hA2FA8JwnUSr9FANoEc2cWEhE7eAaue6U3f+YHB5bioux+ySsu6yD3tej+/U4GbPtxup3WfMmca8QtJGHE0uA7T0h9AP1zgzEoajV7S2Nug9H3Ak4nPgPpE0Q2Lyt6Qnul5eF1J1zxCFcqWkL7NgZlTrk2/rO5j+VvWSsA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+DMKE8JkYqpozaMWOmE/6JY5BTjJXYNnOFrxfuW1mzI=;
- b=TnMUa74Vgj+87eix3bcED2510M47UL9QKHJmy2SP6IyC+5rfx3mDYLrNINUrhO2s5aP58U8DGyRVgGfJhKTWdPgaJlP32N5PH4VwKhZ2/9wmVtUhkXWdeFxAnAhJ2LIUuTx6WY7t9dGjcukGhlvDD91mM4tvvzeMCnwEygJ2QwnPvXOzcv2Hlwos39EFyR86v/at6EcptW9/rudm5sOWJORoC923mwsdVUybCqIgkD4YAr2fHLgG7/yZ05lCV2Ok4+mNyyRfSAvBwTe15LpJglpIKgeHXXOm7qUaZE8IVtumFfKy6mrghIDZi9h88fWO19+HrqS7QPFXMJ7/VXA5QQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by IA0PR12MB9045.namprd12.prod.outlook.com (2603:10b6:208:406::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
- 2026 16:31:24 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 16:31:21 +0000
-Date: Wed, 16 Dec 2026 18:31:12 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>, razor@blackwall.org,
-	kuniyu@google.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>
-Subject: Re: [PATCH net v1 1/2] ipv6: fix IPv6 route being linked to an IPv4
- nexthop
-Message-ID: <20261216163112.GA2149125@shredder>
-References: <20261215074219.196856-1-jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215074219.196856-1-jiayuan.chen@linux.dev>
-X-ClientProxiedBy: TL2P290CA0030.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::16) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cg8Rr/LP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797438976;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=V7RyhWH0bQKWA/nBwlhocEglu2njS0cPM+qIlGE4HE0=;
+	b=Cg8Rr/LPgoHsdZDkCz73IfqbAHG+PF6B4g/kEXjxQshGrVVhCARdXqD2vG69zndzfscVlF
+	kig/lEO1w/Zo1GmBWC4av0adv1EX32LFhL7xki40TCwI9ZmRCKa/9bDPnYcUfCuLjHF0/j
+	26pUJ5DXTJXCv7W9lF3VsY9Y3xKHKNo=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-362-ndHPNNpTOzGY0Dsx4Vpnyg-1; Wed,
+ 16 Dec 2026 16:36:08 +0000
+X-MC-Unique: ndHPNNpTOzGY0Dsx4Vpnyg-1
+X-Mimecast-MFC-AGG-ID: ndHPNNpTOzGY0Dsx4Vpnyg_1797438965
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E4041800546;
+	Wed, 16 Dec 2026 16:36:04 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7F3321800BFA;
+	Wed, 16 Dec 2026 16:35:57 +0000 (UTC)
+Message-ID: <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
+Date: Wed, 16 Dec 2026 17:35:56 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,202 +71,160 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA0PR12MB9045:EE_
-X-MS-Office365-Filtering-Correlation-Id: eef01684-0de1-46b7-bbb9-08df5b9204e4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|23010399003|7416014|366016|10067099003|261022105027099003|261102123227099003|261021121427099003|261028144727099003|261009223027099003|261022075727099003|261021123027099003|261026140227099003|261026121527099003|11063799006|56012099006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	wixvefahxqx9kpBordI5QCl8NXkzhQBVDXlERi7d58eCDskwdhExgmvrN8v2z/wpCPzTNDHaj3atS0nRdsBhiAuLk7VFHUsnmnUEG5frSomuNQfeMzl2M97DYjenNOulkDL93en2TjQCku2tIlV05I0j+M5aoBiRvOUmcWhk8bSUA/0EIwlovnpqtyyY7bHqw5JPxrMc/Cu0fgUeysZ9bor5csS8pdNsmUkZGvlCxxqJp6zdhY36hwylT8+oZxOR745e6/0x2NH8pwNkE6AWs4HwYGVgRIEtOwAjxeENU0UWtFmXk92c9snDFO+s0OPQDMM2aummCpu+Ca8LNr0AnMcb4R6jpc+9X8X8o0Oc0dplg1kllS1BoRJ+j4+ykFYUlqXnuS8kvF6KZ6lZMI8M+ZkADFHUhW/Yir8LiYlCYdTf5ujRCDFucwz/Ag5TBmDa0uN0ah372+kR5wUugzgB5M1sxbq4aWIiY5XZFpJuXmCiu7P7+SJvs2lf7ugc8xNG/HENscj295wk3tbWSNiru5R+Pm+MV0Vwg58GfCxXPmjPjyy+62ZKSEGNVEpLGu7MrKQL022WnXfpldkGep7WRqljg/Zi8+yuMaF0qRkUa677yXMMzpBKia063qD6NSKr19pGDX+CF72H5fyr9E7qTFZe2x9OUsqWdWlTobbYrQs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(7416014)(366016)(10067099003)(261022105027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261009223027099003)(261022075727099003)(261021123027099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?f9kdLZQQK289hgYsZTCKrM7wAJkUOFqW4aQQljBtnt6GtXgncWsrGp/6HXsb?=
- =?us-ascii?Q?ftH7w9Qjo7sLtkkWXhfuZrL2VBBeuAnnZhGs1Wy2gl9eOol9M87NJmYQCfWu?=
- =?us-ascii?Q?+foMlbyjMOAGIDBedajg9WELNqsM5p6hEbYThuYnok27W2KK88t//dm8Kh2F?=
- =?us-ascii?Q?LoR6r0OkaUv/z891rn2O29GFLj6VeGrmrg7ToYmofb349EG1Pnj9IkZRDirp?=
- =?us-ascii?Q?nYxZ6pZkXkHvGnuIe10vQgWlGVLLQK8jhn8VKcpgqLFQFh2jAC+TWMasAj9g?=
- =?us-ascii?Q?0a5oI+MbkG1abPTgREnL5BGpULTRG9TZFu5YCQvO5xw+DVV8R4t1wkKMe0Ys?=
- =?us-ascii?Q?D8LLaxtCUQM3HPrpLzTtZFQlfl28LW2iCneRSHWrZ7FVWJkR+UVIKFFP8vTb?=
- =?us-ascii?Q?DS2ydO0zfZzc+NohBGjYUUPFTbZwkih0BFqKfjZprvcA8Qqq8qdxe6AboX1q?=
- =?us-ascii?Q?jq8szoNeBarY9rYMQ+wabazOl7uJgYFLjj5xzA68+3uE9Yz3LkMwIWH2se5B?=
- =?us-ascii?Q?MjTiRa/2wonGXTSugXYeplDq6GB0pM/1Z6n8ucUScKSUvzwDfoGCW2yLHSW7?=
- =?us-ascii?Q?RSaRVJJNvgUmul+UoqSPC+qCIB7xHQ7IxC2m+bU1AtqHJKbZonKocxO2rUwj?=
- =?us-ascii?Q?ff9Zm9KpCPx5wsCyZVrwBhP/41dkEP00fr+BWKtr4yllDe4d06HHWzbr40XL?=
- =?us-ascii?Q?tUtuLZd9VbgSJ8sVrYnYDh67/wlZh37EWio1ErNUeX+aZ6xMIBrr0nRmmLxt?=
- =?us-ascii?Q?M/nMYvp0rBwsmX6Rq4WWSmVDz2DJfcr6EIB8GeMK0/rSPrzRoVaLx3IsDRiu?=
- =?us-ascii?Q?jrJGj7IhMKpvbf2OW+Y4JaDtljVfHeih5oP9ULBc6g0CyARRMBflYuxYlPGk?=
- =?us-ascii?Q?b3hi+XvICUdjNavO5Kx55bOzV4dtpykzNPPF7WNNvOacBqbYPcFsFxpYhfUv?=
- =?us-ascii?Q?dZZ3kA5wDPRVJzqqgOAGcx2TX3L8sknRfALH6cDG4GaX0uDkcsjijpnRA2X4?=
- =?us-ascii?Q?pgIzXTKWWTAdMKkQd2PSEExMph/Qu8nBac1xDixMo7hSmEIlEBEXczyQ7Rkn?=
- =?us-ascii?Q?/WJEuuOi+HD2yCSAluzRgeENXVaS+TuiSYUD60KjGu+Usox2U2ZBopdpnC84?=
- =?us-ascii?Q?WZBwMUiTY7m3Ka8/q1y0irW8lCyvsni1RuRyGW6QCwFJ+/7OIXxA46DBUAII?=
- =?us-ascii?Q?t7msaxFYd+GI8vkUu4Xx0ZvKN08ohtht/eqUmp4kcI87pzX3FC1iJxj2SaDB?=
- =?us-ascii?Q?ZBCcUeVbctkftxIyqYkt4vjpvnXG1IW55wQD8lX29qPe4B5GCEEd0WEppQFS?=
- =?us-ascii?Q?75CUwQCpNJhP92i5w6mEDorCpnzxiWeTBkPcgowcFwJB/c4Ydm7I0pieq/LC?=
- =?us-ascii?Q?m5n+834T2wx+SmChYwAyZsBOakqtBjbWRFWsbW4q5QeNnJcnCrsssqj1XRed?=
- =?us-ascii?Q?J9gILtiMw1+mTJzBjGM+v4Qdzc3sxnEoBbqGRXUEh/CEnV+vzaYzoQNVV7p2?=
- =?us-ascii?Q?0JwQRPbHVkOcID2xBhnr1AlhKojynK40V3SULU0P6wMxHLS0lcsX1QXkO/7z?=
- =?us-ascii?Q?YQ4hB37ApUjlhtNAnA78K2Jt4xXhs+24+yYGeEPM2sz69WCVU0ThgXDHd87w?=
- =?us-ascii?Q?x34MV7YgwXjYfDILnNLTwR+heBXwxzKMVIPfGCC8eNCyUfYnlNBYKLRlHTOY?=
- =?us-ascii?Q?PDccckxJIG2NvhO9nPCEXTj70kD98+OItvhCfRAdifHZnEyX?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eef01684-0de1-46b7-bbb9-08df5b9204e4
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:31:21.8264
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: s3J/E1De7JGxYHDniEycN88N/z6Y4ErJoInnJPpnMWjt/oZW34LBvGfq0yOPmx0JEOGOUAA2OZ28C+J4iiWclQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB9045
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
+ <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+ <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+ <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
+ <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ xsFNBFjnl6EBEAC8nDtfqcBeUo307TelgbpVlt1W+i2MEZwc1adH4AO71WIw9fZvzzi+1SEX
+ Q8dWcC9Rqh+49ErFUIvBN2tfl106O+OEPsl1XOIbsyTzWBPlpLr+ReStaz3sH1r1+GWFH/9h
+ mU8XNnkvtC+URiqkBwkiz0OM5Pk3qnjt8wC5JI8cGvtpOoTnNmHqyg03trxvelbkQrmFCDFP
+ MbIpCYO3xnlQ5UtHg8IekQ6FVE2T1MxPaAbSJLWeoOm2q0aR9Q9vQsoQ7F8UApZI01g2sKPk
+ f/sv3WKdi7MhKZ0+p73l8QdeU89BwUdK0PSMZUkrpW996ENH2yqrB73H+S94o6DTDCXZ4oOM
+ DsFWSjcg6kxA0g10t2CbVejR69Ikbc1yuVkDIHxTNvJiI5Sa/ZJ+QJoC9+LBW5kW7Vp+tG5U
+ VCNddkFSga1/aAvtAzna5eOg0hCwtpeLZSMkZHAqYHoZy913hHPv0uteHoLhE83xIkK0ebZf
+ MbOfWQqCksdr5Atpdn819j06eUZeJ0kbdUFm76c6B2F8qNMNgiNZwCGNX68ANDJ0coCGn3vD
+ wY/iuzxPWKu/CkGso3IEDFTZxbm49xr6PCXgzfjFvSmnAWL0Dq3x5Un8M7Jj6ICBSS5JXL6v
+ H5pduN/dt1HDL0N4UBoRRDz5frI4JuFaJDYwv3QVa0hRqSCQDwARAQABzSBJdmFuIFZlY2Vy
+ YSA8aXZlY2VyYUByZWRoYXQuY29tPsLBjgQTAQgAOBYhBKExHEzYn9we2k1R62ABTK5pUoCZ
+ BQJY55ehAhsDBQsJCAcCBhUICQoLAgQWAgMBAh4BAheAAAoJEGABTK5pUoCZ/G0QALdnWeJg
+ XzgoEN08v+aMD5n4KX6qiE28eORuU+O3QrIKFO/gGqeQZO+zYdtEdDeAG5PFviDxqGHC9CAO
+ NdnK8bfFCySBtZmfuC6VjRG9VYQgsI/gJTRcU2TC/vgNn7zAF4m1KX2xonWSf201V+XF6nCA
+ 8KZKZYaoNWTM2TmxRN4NXe8nd1hz7fXfsLHJ5jncDVv6KI0KlzgYyte/x+8rXSpc+UfwOYh1
+ cXyDVicrd3Kt5Sez6IRTumwKDUDZt7ihq8SIUigRdI5jTOR4z6rBgLlZl/9Zr1L9NqFt4fCC
+ PJL5O3DOJhrO8R5nVhIktU843EjjP5Be9xEe14P0YI3j9W3G4btpIeS7PJkImY5ICiTO7Q7D
+ qcYIhu4sy6EtVB2EyYRWUOypWzd6CBPJvctDLHh4km/qc3urZ2P95dWs+GpODrdP/nsTABs+
+ NOfijIc259+m6WnvPM5glGE0pZBSipvRE2mz7Lj/ziDPsU5/emoB4X8W+XUjHZNAd0eNSobT
+ Vs7Xi/0vePhgpkP403C2S+fgeYb5ApEYU6t9v2/0Q1eODmqyydKnTUezqxvb8CtB1hQNVLQ/
+ k0/gVrK9MpDMquM4iOeVxqRgUV1wd77kqXiWlJlrqC5HEvHIwUw3W32b8VpE+kQaQycTCziP
+ n0Sz5iBZgJsofQmNdx+z6OrA4Y6JzsFNBFjnl6EBEADI8eaL+4JYzc51s2MC+MXpac2sNA0V
+ aFDscBsH1nbZJcTlQ20ky2WV1M+gW0CcG6WFclE1pbX1PofCUWo3n0X7bYOzW+wd78h/zhlT
+ t4/fO2f3+kXAjfSdgQNRACEOY+E43sRl70LFNHLHbmIp6vPepjODd+PlMjEAd1OxwTQYhJ8N
+ GWWoFtsMlps7Kuh7gZQTxYNaLAGzWEM/4XIpmHpaBWiRo/Q76z3YQm+4R4xqClnoHBYMBBbW
+ o5F8sEk51NdQQIDpdeppp73PU9UwnpipWqASnn07XHbaxDsjTqqhS4SsbkhVRE9UjwKZBMu8
+ bDM7iwQUR4oeB3HSlxq8jXKW4IX6L7eQPZzAVqqxdVL4Epiby54CSVg/Xo4rw6Bj+6IbR/Eo
+ +G23YGiwa0GIuTXVrHwRL7gvld1DQHXUZaDTmesUFXQCp+mP3cHMPDGnwjjUmdQvQou0h+HA
+ 8iOwwY71RXsXgdntOpiWdrEiz4yvvKTbtfBGz1+yOZOUOdafONJCWS2v18UNDy10KUuPGdGk
+ MLmk8e7EKIuuftQRUBMhBaRj5JpIYCHsr0Gkrce77IVjdpPYybJKi/tMIKQknPhxQQvuWw/t
+ 1sMOT3KY705/RAPEcdK6OUWTckwhQ7zGcwzjkDtudOwQKKOq74v4aMk0ZqmK6/BQiklJf7N7
+ VWVtOQARAQABwsF2BBgBCAAgFiEEoTEcTNif3B7aTVHrYAFMrmlSgJkFAljnl6ECGwwACgkQ
+ YAFMrmlSgJnCQRAAgTQbmg+dZy4XlzowcXOrLYQxJRJNvmwG0Rwsi9CrWKP5aLFiS6JHhQ8a
+ 7hVagP1VM2nT1a5pdD+d5qa++uhV/8T/1ARLqPPy77gOmDQE9QuQcSin1IKy8aghmkeGz9K0
+ ImbvOAUlbjJYDOULBjohFI75TvKVNQnUewVk+It6eUiBEskTBXu8qwELsYmPPL2gFZNXbQUV
+ o42OlFQ4OIRUGktrcXLeTou2m5lAUHUDf/qow+rABJxQKcaGI2lzV6n734siRYwcg+u4pgZA
+ e7avX7deoIOEo/wrfw3aDPVKl5scNNO1kEyrrGVoM2UDVRHybv4AO9q9IQHlBf/5Lwh1dRLa
+ h7R83+q//isFMrgFqu1gwW5uP6rjkgNSRuRYV4R65iRsawSrX3CjlsyxttJpkP6blA1K76kf
+ v49V0y4QCiy6uGTcJxpq2JA5m9S1wHRrwfGF8kl+N+lF1kFWaebmMPgS/iMGHB/lYeCFPapZ
+ fAwoRK94g9NGxhBWornH401LNmWr7bfX1+Kyu+Vgs4T4EkPgAvEbZzBIVby6rxaTMj4yh0Yq
+ pgtTyJ9i+RxmUz8fVAL77staEWMss8jDjw2uQqzomgnYTPn2rjPL2YmbaEOGnQMnZeQNmlpl
+ fgQWLVA0n71yBxhjUGaWmF9HdAIy4SlFm04+hcrPQJXU1sEnJUI=
+In-Reply-To: <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Thanks for the very clear description!
-
-On Tue, Dec 15, 2026 at 03:42:14PM +0800, Jiayuan Chen wrote:
-> syzbot reported crashes which are consistent with this race [1] [2].
+On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
+>> From: Ivan Vecera <ivecera@redhat.com>
+>> Sent: Friday, December 11, 2026 12:32 PM
+>>
+>> [...]
+ >>
+>> Fair enough. The zl3073x channels of one type differ only in the index
+>> the driver passes to dpll_device_get(), and netlink does not report
+>> it. And yes, I meant the mux devices. The series brings the same gap
+>> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
+>> simply get different clock-ids: a port pin is registered with both, so
+>> both must be of its owner.
+>>
+>> So I would rather close the gap in the core, for all drivers. Two
+>> options for discussion:
+>>
+>> 1. Device index: report the index the driver passes to
+>>     dpll_device_get() as a new attribute, and accept it as a key in
+>>     device-id-get. It is simple and needs no driver change, but the
+>>     number means something else in each driver.
+>>
+>> 2. Device label: an optional label set by the driver, like the board
+>>     label of a pin, reported by device-get and accepted as a key by
+>>     device-id-get. ice would name the muxes after their outputs (RCLK0,
+>>     RCLK1), zl3073x could read the names from a new property next to
+>>     dpll-types. It needs a small addition to the driver API, but the
+>>     name tells the user what the device is.
+>>
+>> Either would be a separate series, as it is not tied to the links.
+>> Any preference, or other ideas?
 > 
-> Since RTM_NEWROUTE does not hold RTNL anymore, a nexthop can be replaced
-> with an IPv4 one after the route checked it and before the route is
-> linked to it:
+> We need input from Vadim and Jiri or others interested in this.
+
+Agreed.
+
+> For the idea '1' the user with id passed by a driver would still
+> need a way to determine which is which by looking into the driver
+> code?
 > 
->   CPU0 (RTM_NEWROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
+> AFAIR label is not good way to go here, as this would tend to create
+> multiple labels for the same issue, where userspace would not be
+> deterministic on this.
+
+Fair points, both options have that weakness.
+
+> For the TX clk we use generic dpll type and user needs to find those
+> through the associated pf clock id and the links between pins, so
+> similar to your previous idea. After all, maybe a way to go here?
+> Nevertheless a kind of magic is still there for one pf which would
+> register 2 generic type dpll devices and they would differ in the pin
+> connections, where user needs to find out the purpose based on pin
+> connection.
 > 
->   ip6_route_info_create_nh()
->     fib6_check_nexthop(nh) // IPv6
->     rt->nh = nh
->                                       rtnl_net_lock()
->                                       replace_nexthop()
->                                         fib6_check_nh_list()
->                                           // old->f6i_list is empty
->                                         replace_nexthop_single()
->                                           old->nh_info = newi // IPv4
->                                       rtnl_net_unlock()
->   fib6_add_rt2node_nh()
->     spin_lock(&nh->lock)
->     list_add(&rt->nh_list, &nh->f6i_list)
->     spin_unlock(&nh->lock)
-> 
-> The routes are linked either to the replaced nexthop or to the groups it
-> is a member of, and each of them has its own nh->lock, so there is no
-> single lock to hold from the f6i_list check to the nh_info update.
-> 
-> Add a no_v6 flag to struct nexthop instead. fib6_check_nh_list() sets it
-> under nh->lock when no IPv6 route is linked and the new nexthop can't be
-> used by IPv6, and fib6_add_rt2node_nh() rejects the route when it is set.
-> 
-> The flag is cleared once replace_nexthop() is done, so
-> fib6_add_rt2node_nh() also checks the nexthop again under nh->lock.
+> But if such is already netdev-approved, then not sure if we want to
+> look for a new one.
+I would go that way too. The muxes need no new key, they are found
+through their pins like TXC: the netdev gives its port pin, the port
+pin lists both muxes as parents, and each mux has one output pin,
+RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
+drives. A user tells the zl3073x inputs apart the same way, by their
+labels.
 
-This adds more complexity to the nexthop object code for the sole
-benefit of IPv6 (IPv4 and the nexthop code run under RTNL). I would like
-to instead reinstate RTNL for IPv6 RTM_NEWROUTE messages that specify a
-nexthop ID and avoid this complexity. Something like:
+Devices with the same module, clock-id and type are not new either:
+zl3073x registers all its channels as PPS when the firmware has no
+dpll-types.
 
-[a]
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -5693,6 +5693,7 @@ static int inet6_rtm_delroute(struct sk_buff *skb, struct nlmsghdr *nlh,
- static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
- 			      struct netlink_ext_ack *extack)
- {
-+	struct net *net = sock_net(skb->sk);
- 	struct fib6_config cfg;
- 	int err;
- 
-@@ -5705,8 +5706,15 @@ static int inet6_rtm_newroute(struct sk_buff *skb, struct nlmsghdr *nlh,
- 
- 	if (cfg.fc_mp)
- 		return ip6_route_multipath_add(&cfg, extack);
--	else
-+
-+	if (!cfg.fc_nh_id)
- 		return ip6_route_add(&cfg, GFP_KERNEL, extack);
-+
-+	rtnl_net_lock(net);
-+	err = ip6_route_add(&cfg, GFP_KERNEL, extack);
-+	rtnl_net_unlock(net);
-+
-+	return err;
- }
+So I would keep the series as it is and leave a device-id-get key for
+later, when Vadim, Jiri or a user ask for one.
 
-Nik, I vaguely remember that you mentioned a problem with nexthop
-objects and IPv6. Is this it?
+Vadim, Jiri, is finding the muxes through their pins fine with you?
 
-> An empty f6i_list does not mean that no IPv6 route is using the nexthop
-> either. A route being deleted is unlinked from f6i_list first, and its
-> nexthop is still read for the notification:
-> 
->   CPU0 (RTM_DELROUTE)                 CPU1 (RTM_NEWNEXTHOP, replace)
-> 
->   spin_lock_bh(&table->tb6_lock)
->   fib6_del_route()
->     fib6_purge_rt()
->       spin_lock(&nh->lock)
->       list_del_init(&rt->nh_list)
->       spin_unlock(&nh->lock)
->                                       rtnl_net_lock()
->                                       replace_nexthop()
->                                         fib6_check_nh_list()
->                                           // old->f6i_list is empty
->                                         replace_nexthop_single()
->                                           old->nh_info = newi // IPv4
->                                       rtnl_net_unlock()
->     inet6_rt_del_notify()
->       rt6_fill_node()
->         rt6_fill_node_nexthop()
->           nexthop_fib6_nh(nh) // NULL
->           fib_nexthop_info()  // NULL deref
->   spin_unlock_bh(&table->tb6_lock)
-> 
-> No new route can be linked once no_v6 is set, so call synchronize_net()
-> after that and before the nexthop is replaced, to wait for the routes
-> which were just unlinked.
+Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
+to 'linked-pin'.
 
-This problem is actually older than the RTNL removal in IPv6. Apparently
-you can do:
+Thanks,
+Ivan
 
-# ip route add 2001:db8:1::/64 nhid 1 expires 10
-
-And the route will be deleted by GC (no RTNL). Not sure if anyone is
-actually doing that ^o^
-
-Anyway, my point is that I agree that we need this synchronize_net()
-(which should rarely fire in production) so that we wait for IPv6 route
-deletion to complete before changing the nexthop from IPv6 to IPv4:
-
-[b]
-diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
---- a/net/ipv4/nexthop.c
-+++ b/net/ipv4/nexthop.c
-@@ -2617,6 +2617,10 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
- 			return err;
- 	}
- 
-+	if (!fib6_check_nexthop(old, NULL, NULL) &&
-+	    fib6_check_nexthop(new, NULL, NULL))
-+		synchronize_net();
-+
- 	if (old->is_group)
- 		err = replace_nexthop_grp(net, old, new, cfg, extack);
- 	else
-
-But the Fixes tag should blame commit 7bf4796dd099 ("nexthops: add
-support for replace") instead.
-
-Assuming Kuniyuki and you agree, I prefer v2 to be two patches ([a],
-then [b]). The second patch in the current set is no longer necessary
-with [a].
-
-Note that we need [a] before [b] because in replace_nexthop() we rely on
-RTNL to prevent new routes from using the nexthop while it changes from
-IPv6 to IPv4.
-
-Once [a] is in net-next we can simplify the code further. For example,
-by removing nh->dead given that IPv6 RTM_NEWROUTE can no longer find a
-nexthop that is being deleted.
