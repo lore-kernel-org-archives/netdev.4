@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440542;
-	b=bZK+i0xiw4YISORLm+oRv14bLcaUCIzH0WSsbCW0Bgs/ejP97GUpDejWtFpJc0tnUdsu
-	 5ZEuPM0XRDzIZaOu2oVZO9eE1dlbbLkNDYubq2CPDhPxVX0ZZOHoaFVEdQ63mdi7srIr+
-	 1GxYxWdX9uTChVmAysx1mnE/MpmJF55syeuJlF0QXeEY24hTYP4mIv6MgjIGj7GRLB1BQ
-	 d8YJ4WXaD5vtspRGFpXpjLBrW3F56yhQtjsW7imtvKmm4kEJ/7BRBR3tHgMH7ML/y6P0i
-	 tMJzSBWowSZSLz6OHcsWDxPVy/VAACzk1oSJbMFETNUYm9KnfWdsmCTL5jkrC4yhPKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440542;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0Hh0ZlROdih8NdT1iAUBTX+A4AEwJobkvUvI69sqY3E=;
-	b=lDCgSaE+t4ObRKJ/DnT51O16PS6j15BuvCYH4AYjI9yFWdmxdBFSCJZL8G063c261J6w
-	 tSRNQhwIk+DWQYcm0jt0VEHsv6yuKnX2246puSQ2gCr7s2/saNjX5NY2Vq7bJsac/KnaF
-	 j5sn2xcIajA60itcuql+fFHV6rQ6b79y+BQh2g1k6GvAhf6OTl6LYtL5raY3V9U5OpSqo
-	 +YUDcfUOj57WIWJrui2UuTkEPxe7kJGpSpyRtOOFr2yBi52p3AV7s/w0zfFPDWFPQjyV2
-	 iNk+ff3TnV02M3QtWL2n6KJfICGEu5HSP0u1q8Kp5L6MQTF9A4G9XB6p5YtTzE6lWQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ei0cf7Gv;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797440755;
+	b=5DEvobGCQKGhdWbptCKDQqm1pKJgGyGuFCe2tiXswGx0wkk36SDiWGuoH58lOUYN0pLH
+	 52NXsElThNzLxl5HdV9UqSvPXBUkcIR/Hm65MpRCuIGRbhk5yqR3WGJ9LgWsfcXIRlrHy
+	 qBVuI4tzcI70LK8lAvxt6pBOlYJL580Pl0wVf7RjcQ65OP9N+COXTHD/9NlZHRjb+FIKN
+	 54/5l+hmh/VYTqo2/ZrlGi1I33gGunIjZdyvEByVOk5yKkD2DaU/5CQpFyLO7WHhCxpg8
+	 LiRPwsnmdCFOv6fBI9UvpxUjcejAJgvhp1fhX7skboukDeaVy50rJgP0J+vNK+2zG3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440755;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FzLwK0FGDBoWIpxU7uUwMnuHbjkrF78IkPzpN6m0BgY=;
+	b=ce0M6ecjpfolYqK1nCkTcTm9Q/ZGulSG9gHHb1jYeydyf7uuE/VmVR40vMlpR/GEX9P3
+	 NFUGC6xK53VG3p6Qeus/pfvm4Rk63dNuOoSRiEDBrr5SCgi89wKko3/y7B2IztfMUG3yS
+	 0ZtKvh24nSKgckU+vNUfJT2kB8CBwRsk6bz8LhVH2eq2cY9SrtMgba1/ImeO7RqlQN88i
+	 GUdQpnX+eJnsON80prmQRSN+C8wOW/6JiLCLk4MpfPg1udTcZlRxDQCJCmC1RGEasxFKG
+	 k49BC1s8Z6shb8OvTui+cZYzcC6c3xQ+csnzVxun2vynhhd57kKevAueVvFnIFfOqSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D96T74BX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65215606A329;
-	Wed, 16 Dec 2026 17:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA06A606A339;
+	Wed, 16 Dec 2026 17:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ei0cf7Gv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3871F0156E;
-	Wed, 16 Dec 2026 17:02:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D96T74BX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797440754;
+	b=ujlPcZA9WzAtkyf1evzaEtBI3D2eNM/4fwV/kmnwY9bKShQU6XgVTra2mFLt+iIFu8vg
+	 ScCCASFKlUp+odnmyBcc5bOouEFEOEPUQUROJVWj9Jg9d57qnLGSB+rJNQBJshWdqMZPL
+	 LRqRsyJymxX5NnG8Zs7joEyD+L6np06CvlvaV4VudS5gjipyyFMkRnwfzBIvUl00W3hQ/
+	 MxnjCcpM/JqyJCsF/pVL+MTDeBH/455ICgXNz1qxdnuGXA6knsuCwIssyzw5oBKHFLzGg
+	 Sg9x+1kNpVzcE4Tqc5zfS4u0b72ik6wx/nI+KCWb7VqkQ2d5LKxmpxkpG55iVQIal4A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797440754;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FzLwK0FGDBoWIpxU7uUwMnuHbjkrF78IkPzpN6m0BgY=;
+	b=l7IkRSPlKbS2xDy5cGbWB3FzUdXd1v39/dP/u6LVPe7vjMYBaTDNmSSu3AO+Kn4arQCz
+	 x2vf20unkoJjUprCl8Lwljf/VPIw8aI/McWD57MuQsKsnWCzezzFTR7TeBL8putVB1t0X
+	 P5QG4ZrhY8YwwtxumnPiwtLtWc4iaVpQN5WnVU+F6QJr4t2DaF67LgyX07zERDPAafur6
+	 5y8rFh4JNaLqqYHunnk4Qa+IXFBfryY9282Uaro7GyFQCFL37Ias3Drwj6YxTRA9/Kv30
+	 MdXKRDCcuMv8ssRGvfTzksmzdPu6gHSCrBbLuqBBV7fbzCfnEyfXOuvFM9GbHtFbf4A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 297FB1F01567;
+	Wed, 16 Dec 2026 17:05:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440542;
-	bh=0Hh0ZlROdih8NdT1iAUBTX+A4AEwJobkvUvI69sqY3E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ei0cf7Gviqqiix+1lNtY1C0R0iORdxmtRyu66bqdneKCCuSbXgskZn665FrNh32nH
-	 3YvjrQ6LDuXNwZTGx9Y/xkDGC8hQxCgST0h7BeM8V1m6RykhTkaW+VS6LiEWpmWkaS
-	 3LO8Qd5YFLL9gXrDPCh1r0MUV9jue+HcpDxncvq6kHAVv+5/RJjf9yZy5/loWFHKjE
-	 7ra2hMOCn05qpp2PbQzMcNYJccXQr73pJ/rCrD20n2nnbXWGfdzS4gKw7K/yw6ZcyO
-	 nT5UI3CrdyKh1rlB0EZ9Lc8W6Buo7o/YG5E7BXr1A9dVaqTrcI6mkquGOLNGjaJmo+
-	 RHzr6hQoTg0JA==
-Subject: Re: [PATCH net-next v2 4/6] net: avoid stack canaries in
- skb_try_coalesce() callers
-From: netdev-bot+sashiko@kernel.org
-To: xuanqiang.luo@linux.dev
-Cc: netdev@vger.kernel.org, horms@kernel.org, david.laight.linux@gmail.com,
- gang.yan@linux.dev, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- john.fastabend@gmail.com, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, matttbe@kernel.org, martineau@kernel.org,
- geliang@kernel.org, dsahern@kernel.org, idosch@nvidia.com, sdf@fomichev.me,
- ncardwell@google.com, kuniyu@google.com, pablo@netfilter.org, fw@strlen.de,
- phil@nwl.cc, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, luoxuanqiang@kylinos.cn
-Date: Wed, 16 Dec 2026 17:02:19 +0000
-Message-ID: <179744053988.3136.7602669155127945268@kernel.org>
-In-Reply-To: <20261214020143.1677305-5-xuanqiang.luo@linux.dev>
-References: <20261214020143.1677305-5-xuanqiang.luo@linux.dev>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797440754;
+	bh=FzLwK0FGDBoWIpxU7uUwMnuHbjkrF78IkPzpN6m0BgY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=D96T74BXV5JlskhjuM2cpHF4wwbV5BTqvUsqXBtZmqL+TcR9L+aWc5kywA9FSZtWM
+	 xLNSCs0brTJ6kPHiAptUqzH5KMXc2sd2LhHpAhySN7U2qw/jaKHjsnY6VY4o1D1H2X
+	 oWi344prBELfKIFyxrcxKB1CTbcYaFhSa5mA/tkyWgyFynUugiyV749iKgsMiAwO0D
+	 RkYyIcfRI2JmAEBKXrLe/LSzMlOhG4CML6LAuyjN1NSFKC4ooq+4We0+JPJQE/Auca
+	 7Os1NGuX9ZtUHzU4yJFas3rxazzKLPcf/M2d2Hfx1SBGQN7AHFhWBK3qOGHaog0vTa
+	 KuB39m8G0fMnA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A9DF454829;
+	Wed, 16 Dec 2026 17:05:53 +0000 (UTC)
+From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 12:05:54 -0500
+Subject: [PATCH net-next v2 2/2] net: ethernet: mtk_eth_soc: set MIB
+ counting before a PPE entry binds
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,108 +83,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-mtk-ppe-mib-counting-v2-2-9c013ce46845@gmail.com>
+References: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+In-Reply-To: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Daniel Golle <daniel@makrotopia.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Brien Oberstein <coderbri@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440752; l=3201;
+ i=coderbri@gmail.com; h=from:subject:message-id;
+ bh=WIVElyzTRQ0RaTx9c4H/xiITxhSLzxYCQCjt7h1ZXWI=;
+ b=SJQVe7bhBBVVoGgnSqqaeMxuJoc8bHPxp9djxljYcAKTJvaTVpZ2YZhOSoZTi5IU/BEJUsyCk
+ 2RWhSLTGZY1CHY39YKeck5n09CPIsRyz5CzTyTNlZHBjhD9a2O/BJdz
+X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
+ pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
+X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
+ auth_id=1844
+X-Original-From: Brien Oberstein <coderbri@gmail.com>
+Reply-To: coderbri@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Brien Oberstein <coderbri@gmail.com>
 
-Low priority / nit picks for your consideration:
+__mtk_foe_entry_commit() writes the entry's body, then ib1, which binds
+it, and only then sets the MIB counting bit in its ib2. If the PPE reads
+the entry between the ib1 and ib2 writes, it forwards the flow's packets
+without counting them, and they are missing from the byte and packet
+counts the driver reports to the flowtable, and from there to conntrack.
+That lasts until the cache clear that ends the commit makes the PPE read
+the entry again, so only a few packets can be missed.
 
-- [Low] The new kernel-doc for __skb_try_coalesce() in net/core/skbuff.c
-  says the function returns its results by value "so that callers do not…
+Set the bit in the entry before it is copied into the table, as
+MediaTek's own SDK driver does, so an entry is counted from the moment
+it binds. The bit goes into the entry rather than the table's copy
+because mtk_foe_entry_ib2() finds ib2 from the packet type in the ib1
+it is given, and until ib1 is written, the table's copy holds the type
+of the slot's previous entry.
 
---
+The order also matters beyond this window. MediaTek's driver does not
+clear the PPE cache after binding a new entry, and a change that brings
+this driver in line with it would leave an entry read mid-commit
+uncounted for as long as the PPE keeps it cached. With the bit written
+first, no such entry exists.
 
-net: avoid stack canaries in skb_try_coalesce() callers
+The issue was found by an AI coding assistant (Claude) comparing this
+driver with MediaTek's SDK driver. It has not been triggered, and no
+reproducer was written: the window is a few stores long.
 
-This commit renames skb_try_coalesce() to __skb_try_coalesce(). The
-renamed function now returns its results by value in a new struct
-skb_coalesce_res, and a negative delta_truesize means failure.
-skb_try_coalesce() becomes an __always_inline wrapper, so the existing
-callers do not change, and the goal is to avoid stack canaries in those
-callers.
+Build-tested on net-next (arm64, W=1, no new warnings). In the
+generated code only __mtk_foe_entry_commit() changes, where the ib2
+store now precedes the copy into the table. Tested on MT7986 with
+OpenWrt's 6.12 kernel, with other fixes to this driver: every freshly
+bound test flow had the counting bit set in its entry's ib2, and its
+packets were counted, before and after a stop and start of the PPEs.
+No kernel selftest covers this hardware. The patch and this
+message were written with Claude.
 
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a14e..7b1f559ddd22f 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -1370,8 +1370,39 @@ void __consume_stateless_skb(struct sk_buff *skb);
->  void  __kfree_skb(struct sk_buff *skb);
->  
->  void kfree_skb_partial(struct sk_buff *skb, bool head_stolen);
-> -bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
-> -		      bool *fragstolen, int *delta_truesize);
-> +
-> +/* Result of __skb_try_coalesce(). */
-> +struct skb_coalesce_res {
-> +	int	delta_truesize;	/* negative if not coalesced */
-> +	bool	fragstolen;
-> +};
+Fixes: 3fbe4d8c0e53 ("net: ethernet: mtk_eth_soc: ppe: add support for flow accounting")
+Signed-off-by: Brien Oberstein <coderbri@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-[ ... ]
-
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 07405863676a9..1161793fd8bc3 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-> @@ -6629,24 +6629,27 @@ void kfree_skb_partial(struct sk_buff *skb, bool head_stolen)
->  EXPORT_SYMBOL(kfree_skb_partial);
->  
->  /**
-> - * skb_try_coalesce - try to merge skb to prior one
-> + * __skb_try_coalesce - try to merge skb to prior one
->   * @to: prior buffer
->   * @from: buffer to add
-> - * @fragstolen: pointer to boolean
-> - * @delta_truesize: how much more was allocated than was requested
-> + *
-> + * Helper for skb_try_coalesce(), returning its results by value so that
-> + * callers do not need a stack canary.
-
-[Severity: Low]
-Does this hold on every architecture? struct skb_coalesce_res is 8 bytes
-(an int, a bool and padding). It only comes back in registers on ABIs
-such as x86_64, arm64 and riscv, and on x86_32, which is built with
--freg-struct-return.
-
-On 32-bit ARM (AAPCS), a composite larger than 4 bytes is returned
-through a memory slot that the caller allocates, and ARM selects
-HAVE_STACKPROTECTOR. With -fstack-protector-strong, GCC also puts a
-canary in any function that calls a function returning an aggregate in
-memory.
-
-With CONFIG_STACKPROTECTOR_STRONG=y on ARM32, would the callers that
-inline skb_try_coalesce() still get a canary? Those callers are
-tcp_try_coalesce(), tcp_add_backlog(), mptcp_try_coalesce() and
-inet_frag_reasm_finish().
-
-The precedent cited in the commit message is commit 7a4cd71fa451 ("net:
-add vlan_get_protocol_offset_inline() helper"). It uses struct
-vlan_type_depth, which is 4 bytes (__be16 type + u16 depth) and fits in
-r0 on ARM32, so that precedent doesn't seem to apply here.
-
-The commit message also says:
-
-    On ABIs that do not return
-    8-byte structures in registers, the compiler uses a hidden stack return
-    slot instead of passing two out-pointers.
-
-This sentence suggests those ABIs lose nothing, while the kernel-doc above
-claims the canary benefit with no condition.
-
-Could the kernel-doc say which ABIs benefit? Alternatively, if ARM32
-should benefit too, could the result be packed into 4 bytes like
-struct vlan_type_depth?
-
-> + *
-> + * Return: &skb_coalesce_res.delta_truesize is negative if @from was not merged.
->   */
-> -bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
-> -		      bool *fragstolen, int *delta_truesize)
-> +struct skb_coalesce_res __skb_try_coalesce(struct sk_buff *to,
-> +					   struct sk_buff *from)
-
-[ ... ]
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index 0601be5a8997..c60aac7fcf03 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -632,19 +632,20 @@ __mtk_foe_entry_commit(struct mtk_ppe *ppe, struct mtk_foe_entry *entry,
+ 					 timestamp);
+ 	}
+ 
+-	hwe = mtk_foe_get_entry(ppe, hash);
+-	memcpy(&hwe->data, &entry->data, eth->soc->foe_entry_size - sizeof(hwe->ib1));
+-	wmb();
+-	hwe->ib1 = entry->ib1;
+-
+ 	if (ppe->accounting) {
+ 		if (mtk_is_netsys_v2_or_greater(eth))
+ 			val = MTK_FOE_IB2_MIB_CNT_V2;
+ 		else
+ 			val = MTK_FOE_IB2_MIB_CNT;
+-		*mtk_foe_entry_ib2(eth, hwe) |= val;
++		*mtk_foe_entry_ib2(eth, entry) |= val;
+ 	}
+ 
++	hwe = mtk_foe_get_entry(ppe, hash);
++	memcpy(&hwe->data, &entry->data, eth->soc->foe_entry_size - sizeof(hwe->ib1));
++	/* the rest of the entry must be visible before ib1 binds it */
++	wmb();
++	hwe->ib1 = entry->ib1;
++
+ 	dma_wmb();
+ 
+ 	mtk_ppe_cache_clear(ppe);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214020143.1677305-1-xuanqiang.luo%40linux.dev
+2.53.0
+
+
