@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418389;
-	b=WgAd7NSkk6Kf6uuSelLJEVFv9YqvAwBhz9nAuoF8omYhZDPwXCpaFlTElDMTWgxaoBWi
-	 TdVECWnpNHjfFCdnF/Tl7XQ4015l3DBbreaKQjxHhRbuPab2bGT9p0IU6shLBUSAVfmjW
-	 cEOUmYZYe9MfExMxEcftcnwEKMrGv199j6UuZq7N2apy4XqRJdkVt6Jw0kqxmrwlcAtvw
-	 wy1gXBfia4gfnGQFvWPs2U6u3/cyOngbbDJMkRDIrOIp8nJawyS0oeUSaKdrqu0tl1A1z
-	 mCIA43fzUkznFg9IDOwLbMIFq8PUq35WRvk1iOsmnfBkH5BvhkHSygRL2zoecW/WXjA==
+	t=1797418391;
+	b=bXRK+KCz2pgcf/X/3k7YjAgZ4Zlo/D9zcl5LyxHnKuKQY+TCO3wotNd0qXwdxpZvtq+S
+	 rprHzf6CFac1WLGWW9RkRaLG6sj2B9ej/a3c3PuXGI79shNwLSutUQGdFi12LpP+IwZhf
+	 D0hlm9uz+gpT12gEj8FkzVjp1tmOaro05+7FHdks2VpgQJ71pGTfwBsqH/2v7l1e0YOGQ
+	 ABeGrHCiVH0OnY3UTB2offdIjziIuCAgslOzK0zn26gHaph4u0LTFkYS3h0xbe/BJLErw
+	 a9+1L3oZxCZl3LkI7qgUCyf88QSTi3+jY2L4ZkPGAhTASJ4P3rf7PZZq2cq+nqRkg7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418391;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6hGmL6G+KATFt3cLhqFY3pOf7DaKm0LbuAF6sTMVMGc=;
-	b=GhyJLRJGoAEMAgJOXwZvGATxQMKIpAEkVTFkjNXVyT9ERJvgLiliGfoWthh1qoap+Ofi
-	 wzCd6KrY8ekA/HXybG+IDm8uvtQIHia7P2cIe04mW7BGDTOhHQX8DXm+x8SQojbi2fjJS
-	 +Lpm88pWOlbxNibhvccYj2A4kSu6tO1g3oeESvxXJPNKlAhgW+JPVqi+EpTZ1EPeTv9Lg
-	 w2S1LCGrP4S9XNYliKpo/FLyWMf9BfBPJArVHXuN8oY0GYultYIUsb7jS/j9hj7KwAmgr
-	 ADdj6P4oZhTR9kzr4EuUCYybMfxyOjJ66R4q+PCL6oqtu/B06Rl/bKy2w+ASqqD9I7w==
+	bh=zZciAWNvJSFwKTVY33KNqjoYWLxjMJd8HYiRG89mzbs=;
+	b=XRcIUVU6DV1ES1sL3+DxaHYbIqsrzpLnq1PsSSQEJIVmruvq6BFCeaFIE3/p0kn1R4tB
+	 fkEX19d4VSj2uPC+9aArtYRUM3IK/dzNZP0Zf2MO0dV4MhtA14fK6MJ0FuKja0WA2doT7
+	 KuldBUDnZjqNASO8Al03Dizx8F0GEB+HCtPQgiPSmqc/HvClORQU1zf6Hw0snPYpoi1eB
+	 arl93ImrPlfDQ7O3yGRqb9Oc0kKBLYGZT1lKufIcQwPcp/hAANhB51Y+t3f1hjemOgjlH
+	 zlNd1YsKJLRxTp0l6kG+thhPpECfWDmWn8zNieaL+JbL5NBtTYwm2DW5nMvZpooQZZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P84475wc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I27GBpVl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A388606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:53:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DA8606A32E
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P84475wc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750AE1F00936;
-	Wed, 16 Dec 2026 10:53:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I27GBpVl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD351F00936;
+	Wed, 16 Dec 2026 10:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418389;
-	bh=6hGmL6G+KATFt3cLhqFY3pOf7DaKm0LbuAF6sTMVMGc=;
+	s=k20260515; t=1797418390;
+	bh=zZciAWNvJSFwKTVY33KNqjoYWLxjMJd8HYiRG89mzbs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P84475wcgOR0LxVI8Ruy0OPuHkhzyB6RiKWGf9OeiDEIkLuP+uhKms0PD8gsMwHH7
-	 +uOmZ8CyBhN7eEJs+EQ5l0Ss2h0iluyjKZ7fc3DDCTLeAH7bivWxt62JNOx8E/IAgq
-	 SSvDhyJWtxz76uMjea+LEUvmUlgikfzvPclIa3v6UguXkUgnaTakjracOELRx5DUNJ
-	 mfs4Hvn+gVLJjMJA1tWmkW2W+2U/+ZAKIt6GwEuLhOpYV7qSS8Jgyoa7+pFpTkkqxk
-	 oyn/LXOUkle6eNxrimztRY493ac9eXpx0aqm29boPCfG50xvbIX7d4yyRb62WEom0D
-	 VKwKSNy+Fn0ZA==
-Subject: Re: [PATCH net-next v2 2/8] net/sched: unbind class filters only
- after a successful delete
+	b=I27GBpVlqEFy5RNW36I4pVIN//acP0GVdZz+n0a/9mpZdjXgZymwhoMlLUmnPDuyD
+	 xBObcoUvskRkkUrT3FMvXw7eR+fc0sRFw1Nu+TdaeRqxw+1S7G27S8BamjC7CqdFRs
+	 buQlXQsDwkzbGq6pIVCfQZ/5hDQORADRjTW9VEhkSMStYt2Mb5oUrXbTmi/xtPMTW6
+	 nSVefKVGiwaiss24o3ZevEGZdtFAAm9gfSTpJKI2Mi3wdJaJqfZDAdPjeIzUmncjMR
+	 zsJluojp84PzYJUo8FQx/D32GGbt/z4o7+3LfMvTDN44pqnVV85vZgAyV/yna1kpSb
+	 uJFSOs1zCoXrw==
+Subject: Re: [PATCH net-next v2 4/8] net/sched: sch_fq: validate a change
+ before committing it
 From: netdev-bot+sashiko@kernel.org
 To: jhs@mojatatu.com
 Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jiri@resnulli.us,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org, vladimir.oltean@nxp.com,
  fejes@inf.elte.hu, shawnq1@163.com, victor@mojatatu.com
-Date: Wed, 16 Dec 2026 10:53:08 +0000
-Message-ID: <179741838800.3136.546754685130672700@kernel.org>
-In-Reply-To: <SER-FAOP.v2.r0.20261215052557-2@mojatatu.com>
-References: <SER-FAOP.v2.r0.20261215052557-2@mojatatu.com>
-X-sashiko-severity: Medium
+Date: Wed, 16 Dec 2026 10:53:09 +0000
+Message-ID: <179741838940.3136.10487746632641846287@kernel.org>
+In-Reply-To: <SER-FAOP.v2.r0.20261215052557-4@mojatatu.com>
+References: <SER-FAOP.v2.r0.20261215052557-4@mojatatu.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,136 +65,97 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The permanent commit message contradicts the v2 code and
-  leaves out a user-visible change.
-- [Low] In net/sched/sch_api.c:tclass_del_notify(), 'return *deleted ?
+- [Low] The patch rewrites the TCA_FQ_BUCKETS_LOG and TCA_FQ_RATE_ENABLE
+  range checks in fq_change() (net/sched/sch_fq.c) as early-return tests.
 
 --
 
-net/sched: unbind class filters only after a successful delete
+net/sched: sch_fq: validate a change before committing it
 
-This patch changes __tc_ctl_tclass() so that tc_bind_tclass() runs the
-reverse-binding walk only after the class has actually been deleted. To
-report that, it adds a bool *deleted out-parameter to tclass_del_notify().
-Once the delete succeeds, tclass_del_notify() now returns 0 even if the
-notification send fails.
+This patch reworks fq_change() so that it validates every attribute
+first, then resizes the flow table, and only then commits the new values
+under the tree lock. Before this change, a request with valid limits and
+an invalid bucket-log value returned -EINVAL after the limits had already
+been stored.
 
-Link: https://lore.kernel.org/netdev/20261022144827.67604-1-shawnq1@163.com/
+Link: https://lore.kernel.org/netdev/20261022144802.65536-1-shawnq1@163.com/
 
-> diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-> index ed2679d351076..356c2bd56e0dd 100644
-> --- a/net/sched/sch_api.c
-> +++ b/net/sched/sch_api.c
+> diff --git a/net/sched/sch_fq.c b/net/sched/sch_fq.c
+> index a282812c192ee..f30d56e7455a9 100644
+> --- a/net/sched/sch_fq.c
+> +++ b/net/sched/sch_fq.c
 
 [ ... ]
 
-> @@ -2165,10 +2167,12 @@ static int tclass_del_notify(struct net *net,
->  		kfree_skb(skb);
+> @@ -1122,41 +1124,75 @@ static int fq_change(struct Qdisc *sch, struct nlattr *opt,
+>  	if (err < 0)
 >  		return err;
+>  
+> -	sch_tree_lock(sch);
+> -
+>  	fq_log = q->fq_trees_log;
+>  
+> +	/* Validate every attribute before committing any of them. */
+>  	if (tb[TCA_FQ_BUCKETS_LOG]) {
+>  		u32 nval = nla_get_u32(tb[TCA_FQ_BUCKETS_LOG]);
+>  
+> -		if (nval >= 1 && nval <= ilog2(256*1024))
+> -			fq_log = nval;
+> -		else
+> -			err = -EINVAL;
+> +		if (nval < 1 || nval > ilog2(256 * 1024)) {
+> +			NL_SET_ERR_MSG_MOD(extack, "BUCKETS_LOG outside [1..ilog2(256K)]");
+> +			return -EINVAL;
+> +		}
+> +		fq_log = nval;
 >  	}
-> +	*deleted = true;
->  
->  	err = rtnetlink_maybe_send(skb, net, portid, RTNLGRP_TC,
->  				   n->nlmsg_flags & NLM_F_ECHO);
-> -	return err;
-> +	/* The delete is done; the notification is best-effort. */
-> +	return *deleted ? 0 : err;
-
-[Severity: Medium]
-The commit message says:
-
-  tclass_del_notify() can also fail while sending the notification after
-  a successful delete, so its return value alone does not answer the
-  question.
-
-Does that still match the code? After cops->delete() succeeds, *deleted is
-true, so this return always evaluates to 0. The error from
-rtnetlink_maybe_send() is discarded.
-
-Before this patch the requester saw that error.
-rtnetlink_send()->nlmsg_notify() can return the nlmsg_unicast() error when
-NLM_F_ECHO is set:
-
-net/netlink/af_netlink.c:nlmsg_notify() {
-    ...
-	if (report) {
-		int err2;
-
-		err2 = nlmsg_unicast(sk, skb, portid);
-		if (!err)
-			err = err2;
-	}
-    ...
-}
-
-It can also return a multicast error when a NETLINK_BROADCAST_ERROR
-listener overruns.
-
-With this patch, if the echo or notification send fails, the RTM_DELTCLASS
-request still gets a success ACK. No message is echoed and there is no
-extack warning.
-
-This change is visible to userspace, but it is only explained in the
-v1 -> v2 note below the "---" line, which git am drops.
-
-Could the commit message describe the new best-effort notification
-behaviour, and drop the sentence about the return value? The patch has a
-Fixes: tag, so stable would also pick up this error reporting change
-together with the unbind fix.
-
->  }
->  
->  #ifdef CONFIG_NET_CLS
-> @@ -2347,11 +2351,16 @@ static int __tc_ctl_tclass(struct sk_buff *skb, struct nlmsghdr *n,
->  			if (n->nlmsg_flags & NLM_F_EXCL)
->  				goto out;
->  			break;
-> -		case RTM_DELTCLASS:
-> -			err = tclass_del_notify(net, cops, skb, n, q, cl, extack);
-> -			/* Unbind the class with flilters with 0 */
-> -			tc_bind_tclass(q, portid, clid, 0);
-> +		case RTM_DELTCLASS: {
-> +			bool deleted;
+> +	if (tb[TCA_FQ_RATE_ENABLE]) {
+> +		u32 enable = nla_get_u32(tb[TCA_FQ_RATE_ENABLE]);
 > +
-> +			err = tclass_del_notify(net, cops, skb, n, q, cl,
-> +						extack, &deleted);
-> +			/* Unbind the filters only once the class is gone */
-> +			if (deleted)
-> +				tc_bind_tclass(q, portid, clid, 0);
+> +		if (enable > 1) {
+> +			NL_SET_ERR_MSG_MOD(extack, "RATE_ENABLE must be 0 or 1");
+> +			return -EINVAL;
+> +		}
+> +	}
 
 [Severity: Low]
-This isn't a bug, but is the out-parameter still needed in v2?
+This isn't a bug, but could the two new extack messages in fq_change()
+identify the attribute that was rejected? Right now they are plain text
+only. Neither uses NL_SET_BAD_ATTR() or NL_SET_ERR_MSG_ATTR(), so the ack
+does not tell userspace which attribute failed.
 
-In tclass_del_notify(), the "return *deleted ? 0 : err;" line runs only
-right after "*deleted = true;". So it always returns 0, and the err from
-rtnetlink_maybe_send() is never used.
+Something like this would cost nothing:
 
-Every early return in tclass_del_notify() leaves *deleted false and returns
-a non-zero value. That makes deleted equivalent to a zero return value.
+	NL_SET_ERR_MSG_ATTR(extack, tb[TCA_FQ_BUCKETS_LOG], "...");
 
-Could the bool *deleted parameter, the ternary and the braced case block
-be replaced with something like this?
+The range checks themselves are still open coded, and that part
+predates this patch. fq_policy declares both attributes as unbounded
+u32:
 
-	err = tclass_del_notify(net, cops, skb, n, q, cl, extack);
-	if (!err)
-		tc_bind_tclass(q, portid, clid, 0);
+	[TCA_FQ_RATE_ENABLE]		= { .type = NLA_U32 },
+	[TCA_FQ_BUCKETS_LOG]		= { .type = NLA_U32 },
 
->  			goto out;
-> +		}
->  		case RTM_GETTCLASS:
->  			err = tclass_get_notify(net, skb, n, q, cl, extack);
->  			goto out;
+Documentation/netlink/specs/tc.yaml also lists rate-enable and
+buckets-log in fq-attrs as plain u32 with no checks. So the declared
+contract is [0..U32_MAX], while fq_change() enforces [1..18] for
+buckets-log and [0..1] for rate-enable.
+
+Moving these limits into fq_policy with NLA_POLICY_RANGE() or
+NLA_POLICY_MAX() would change the errno from -EINVAL to -ERANGE. It
+would also keep the policy error message from reaching userspace,
+because fq_change() passes a NULL extack to
+nla_parse_nested_deprecated(). Keeping the open-coded checks in a
+Fixes: tagged patch seems reasonable.
+
+Would it still be worth attaching the attribute to the new messages?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v2.r0.20261215052557%40mojatatu.com
