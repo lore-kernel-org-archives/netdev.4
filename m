@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459952;
-	b=sXTi/0iHFXSBeLPFNEM3WiwqIcHhyrPy/6yhSM49rEN2IUvINJtEy7tKD03ug218pNp1
-	 olWYBPS2Z5hyz8NqHAMqaEIxQNphf00Yu71+2y9kpKfe3M9CjcZ40cZLlNAN/C+NsXC3y
-	 LJXl03g5bdFw0XySOGdvCOrb56UTsOjNTWlkAQBXKmbmzccH6VSwLLC2ytR1EMANW3gI5
-	 5pSN8RnCtR670BKP2hPNl9+VfEDQoKqy+JKyDSLn363j1XMrw21lDJT5aBTQ8McrizWsO
-	 yhT251tn6Ql0C4zwwINLDmw8YU5P08jXNVsBL5Jzqo/7exqY/Kf7OEPavCnZd2nTlHw==
+	t=1797460079;
+	b=usSfD5HyWToCpgkgnpXP3kwdECzbL0Vem8/UBw0EllYZ6E4TWMJzw6xAH6Q6NbZt2Md+
+	 J5+UJ/xq7slmuAeF7oZ5z1AW+K3ec8vnkEq5h3vttCAV1jSjKytStcDz3NMrvnfGy7/lz
+	 S280TWX6jkqw0Ka7u2nl/G43dirtNXUkFO6JgTwWlcq1+8CG9eKu8WLe1vjOKcy5MfnU7
+	 Fq6Y07r8heJTStvcQK18E9vsGUpy0l0uAsNynTsfzMX36xbZcv5WxWrjFlhwy4Cf//HJA
+	 kNhNm9CVo8REz4L+WHOocmymZKgNKQj1ixunGo0zNszs3r8MyNXyV1f3ys/8MdbuRNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459952;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	b=wxyiJzfguXwXO4LTT70c9yimRoR+hjKvoqpXAy8vHyY/Nu0Wp2mEW9b7UucuLgx6KTwv
-	 f+8sn6r6BNVKxxMLo9K9xpKsu4b85TLgST4DlY2Oj4SizcrdVvrVc8imc6zDV+ILL4bgs
-	 mHSoDIX3hj6VEiqbdxJ9E29BosYuujaoXqni4CFaLNdFeGZ/+v5KvqCN0zWer2kd+QCQu
-	 0/+/5xlOjQxtzbNf9n5cVrOSTjZF6eji+Of2JiESf6PpUoievBQV3kCXs01VkiWjxMJaS
-	 95NRx4F1SL5XixxPzle2WOFMd5TeLQ0cooqBGpjzdqBUiSqa8aOF6ayWvQiYgfi4zPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460079;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=JuA753NmQEyYFjGcLc0dLiUje3XpoKlmM1hCYOlcekA=;
+	b=uY+PE7/wH2tCh+0q4ID276u4BqlWgk6hxSxImJugHxR1W8iDP7b4i9XH9Z5g245IwdU3
+	 PCGvogmPe7fiMO5JTHXLjzds+JrWXTbj8EgLJKGcUEpWNHuRzzqpZ6/LlZYKwo3jViZXg
+	 vW/8QS2f3dFvyvjz6QmT59Lh3JU6UopkXVO7J/oJEkU98cqsR+DNrvJuf8VRKAwrgnwOD
+	 YaVVMqNpEXdlb1CxzEqCkTpPQ5UM6Mk2+7UqyG61XVAQ7vZq7pg1NnUdEkH/8FIpU5Tox
+	 Z4UH20M3/HOJ/uiogMpGSfMkAmwFAJiwd+OZdCZOwSRi7p0T3czCi+Su0E5tEK7SHtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTKTY1HA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E0C606A32A
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B18606A320;
+	Wed, 16 Dec 2026 22:27:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npEhjdDL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84171F01570
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:25:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTKTY1HA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FE51F00936;
+	Wed, 16 Dec 2026 22:27:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459951;
-	bh=RjyyCEXlD79xUdc/vCZZM7nOxcXXPE/U8OULsn8GfEE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=npEhjdDL3Sl/vBsR22lhSASvKE6biLzMoc3jRwyMcnOnvzLrOEr4F0xPMcbWq1koD
-	 caFYpAMgMXyZuqtfyuopB94uVF7pzk5cpoQzNjCSIspHw2F4P1erNhdkY5gjKGvG9e
-	 5ivSj0Dl7oKYmApeJJmHnaqq7w3XOQJ59+VX5ouYrch7wsx1lsTbPnDPEJnb4sA4Fn
-	 zY13yjl9BsvYUznFt74j8ODlT39VNYLtvRpvcoFwgkCAuYzxO0ldnyYve/kzxBV+GR
-	 4JSTYN1juiogOxA8++Eh3AODCMISVzvm8GVC+FJXuHhy8XMIde8QiC1S1EN0teVLhq
-	 FApG1xUb/MkxA==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b471f641e1so1708881fa.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:25:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFs/IZ06vJXt8CI3JAFeamz8x4mNRuZ2mZ91e2CrchY0NFsPSouIRg88ovzWFdsuMEoTcrG2IY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4OMRkWlobXtfjwuzWErl5Ah/rvgKZ9piRNdPwETt43uuqoEYr
-	EDpaO4OknRNFxdS+VlJeVVoBWGcQ4gHDi+XSi+dN6fOaV0Q6b878yVDU6qfVdaPP0nviFLKY7He
-	3ljArBF7MlRrm+EL1cTsB/ujV3XTrGPrXLiKFzbbH
-X-Received: by 2002:a05:6512:110c:b0:5c3:3ec5:8ee3 with SMTP id
- 2adb3069b0e04-5c55ae8ecaamr2557e87.37.1797459950309; Wed, 16 Dec 2026
- 14:25:50 -0800 (PST)
+	s=k20260515; t=1797460079;
+	bh=JuA753NmQEyYFjGcLc0dLiUje3XpoKlmM1hCYOlcekA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RTKTY1HAjqIcXmD+U9zVmhnJm9vXpNdYcLPAw2YGFaz02MWocaJ9KLy73eTnAFS5c
+	 5qnrU1D6bsTPeVgrla5g99Uwlp/SSVHDr5QuAsVPsBhauXpCuKzzGRT3ph0u62q+Tp
+	 TnqgfnULtB6GY3augkBHC1cPH6H66SpZXEcdZ2MGY8ewP0vq5pYfB8QYU6Sebx0ZaQ
+	 fnT01UPuXQOo769KjCo/q+Ete3MSVxWk6deg16WD5ZqRBLnw+Gn5hEY3T7cXftrOwz
+	 lRuHPHrMN7/vGqoxKZg6wq/UWeH95cN5aXfeCnHm9m2Fcdy/C9nxGCds+dzjXZY7Nj
+	 YQ7kgwWepf3PQ==
+Subject: Re: [PATCH net] mac802154: disable beacon and scan work synchronously
+ during teardown
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: alex.aring@gmail.com, stefan@datenfreihafen.org, miquel.raynal@bootlin.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 22:27:58 +0000
+Message-ID: <179746007822.3136.12897444930104839765@kernel.org>
+In-Reply-To: <20261214091700.500-1-luob87709@gmail.com>
+References: <20261214091700.500-1-luob87709@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,110 +64,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io> <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
- <1797454996.4f95cbce3746e521@bacik.io>
-In-Reply-To: <1797454996.4f95cbce3746e521@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 14:25:38 -0800
-X-Gmail-Original-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-X-Gm-Features: Aa3M54q8_CAz7oI2GbTaECX2GWbboLLaJpZ6M_wAkbivgXSxjvLfUIuTodJUa9o
-Message-ID: <CALCETrXEJdQLaQyiQR5+OejbfB2StSH9dzFg8ioXfOat2e2NEw@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-To: Josef Bacik <josef@bacik.io>
-Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 2:07=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
-> > Doesn't the fact that execve doesn't change it (and setuid doesn't
-> > change it, etc) seem like a further indication that this design is
-> > problematic?
->
-> You're right about execve().  The new program didn't open the file, it
-> inherited it, just like a child does.  It already gets a new process keyr=
-ing
-> there, so in v3 it'll get a new cookie too.
->
-> setuid() should keep it.  That's still the same program, and it did open =
-the
-> file.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-I don't get it.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Scenario A:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-fd =3D open(whatever);
-if (fork() =3D=3D 0) {
-  //  hey, I'm the child
-  seal;  <- not allowed
+- [Medium] The patch adds a mac802154_is_beaconing() check before
+  mac802154_beacon_worker() re-queues itself.
+
+--
+
+mac802154: disable beacon and scan work synchronously during teardown
+
+This patch changes ieee802154_unregister_hw() to call
+disable_delayed_work_sync() on both scan_work and beacon_work. This stops
+either delayed work from staying armed after struct ieee802154_local is
+freed. It also makes mac802154_beacon_worker() check
+mac802154_is_beaconing() before it re-queues itself.
+
+[ ... ]
+
+> diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
+> index b590cfb70dac3..63825abd19c44 100644
+> --- a/net/mac802154/scan.c
+> +++ b/net/mac802154/scan.c
+> @@ -434,8 +434,9 @@ void mac802154_beacon_worker(struct work_struct *work)
+>  	/* Wait an arbitrary amount of time in case we cannot use the device */
+>  	if (local->suspended || !ieee802154_sdata_running(sdata)) {
+>  		rcu_read_unlock();
+> -		queue_delayed_work(local->mac_wq, &local->beacon_work,
+> -				   msecs_to_jiffies(1000));
+> +		if (mac802154_is_beaconing(local))
+> +			queue_delayed_work(local->mac_wq, &local->beacon_work,
+> +					   msecs_to_jiffies(1000));
+>  		netdev_put(sdata->dev, &dev_tracker);
+>  		return;
+>  	}
+> @@ -451,7 +452,8 @@ void mac802154_beacon_worker(struct work_struct *work)
+>  		dev_err(&sdata->dev->dev,
+>  			"Beacon could not be transmitted (%d)\n", ret);
+>  
+> -	if (interval < IEEE802154_ACTIVE_SCAN_DURATION)
+> +	if (interval < IEEE802154_ACTIVE_SCAN_DURATION &&
+> +	    mac802154_is_beaconing(local))
+>  		queue_delayed_work(local->mac_wq, &local->beacon_work,
+>  				   local->beacon_interval);
+
+[Severity: Medium]
+The commit message says this check was added "so stopping beacons does not
+schedule an extra delayed tick". Does it fully close that window?
+
+The test_bit() takes no lock. It also runs after mac802154_transmit_beacon()
+has already dropped RTNL. The stop side still does a non-sync cancel:
+
+mac802154_stop_beacons_locked() {
+    ...
+	clear_bit(IEEE802154_IS_BEACONING, &local->ongoing);
+	cancel_delayed_work(&local->beacon_work);
+    ...
 }
 
-Okay, I guess if I open it, I'd better be the one to seal it.
+While the worker is running, nothing is pending, so this cancel does
+nothing. Suppose the worker has already seen mac802154_is_beaconing() return
+true when a concurrent nl802154 stop runs. It will then call
+queue_delayed_work() after the stop has returned.
 
-Scenario B:
+The suspended / !ieee802154_sdata_running() branch in the first hunk has the
+same check-then-queue gap.
 
-fd =3D open(whatever);
-if (fork() > 0) {
-  //  hey, I'm the parent
-  seal;  <- allowed!
-}
+Stopping and then restarting beaconing seems to open a wider window. The
+worker reads interval from the old request under RCU. It then blocks in
+rtnl_lock() inside mac802154_transmit_beacon() while
+mac802154_send_beacons_locked() runs:
 
-Okay, maybe, but surely the right thing to do is to seal the file
-right after opening it.
+mac802154_beacon_worker()
+    interval = beacon_req->interval;    /* old request */
+    mac802154_transmit_beacon()
+        rtnl_lock()                     /* blocks */
 
-Scenario C:
+mac802154_send_beacons_locked()        /* holds RTNL */
+    mac802154_stop_beacons_locked()
+        clear_bit(IEEE802154_IS_BEACONING, ...)
+    rcu_assign_pointer(local->beacon_req, request);
+    set_bit(IEEE802154_IS_BEACONING, &local->ongoing);
 
-fd =3D open(whatever);
-int pid =3D fork();
-if (pid > 0) {
-  setuid(10);  // drop privileges (and check return value!)
+When the worker resumes, mac802154_is_beaconing() is true again. The stale
+interval from the old request then decides whether to re-queue. The bit only
+says that some beaconing is active. It does not say that the worker's own
+request is still the current one.
 
-  // I'm the now-unprivileged parent!
-  seal;  <-- allowed!
-} else if (pid =3D=3D 0) {
-  // I'm the privileged child.
-  // use the fd.
-}
+If the new request only answers beacon requests,
+mac802154_send_beacons_locked() returns without queueing anything:
 
-To me, this makes no sense at all.  You could check the whole cred,
-but I think this is getting a bit silly.
+	if (request->interval == IEEE802154_ACTIVE_SCAN_DURATION)
+		return 0;
 
-I still think that there are two models that actually make sense:
+The stale tick still fires after the old local->beacon_interval. Would that
+send an unsolicited beacon under the new request?
 
-1. If you want a restricted OFD, use a new syscall/API to create a
-restricted OFD.  This completely sidesteps all possible issues where
-we need to understand what happens if you seal an OFD that someone
-else is using.
+Now suppose a stale tick is already pending when a periodic request starts.
+The call queue_delayed_work(local->mac_wq, &local->beacon_work, 0) in
+mac802154_send_beacons_locked() returns false. The new request's first
+beacon is then delayed by up to one old beacon_interval.
 
-2. Only allow sealing an OFD if it has no other users.
+The teardown problem itself looks fixed by disable_delayed_work_sync(). This
+comment is only about the runtime stop/restart path.
 
-The issues in #1 are actually real, IMO.  If I seal metadata, then
-read the metadata, then I would like to be able to rely on the
-metadata not subsequently changing via the OFD.  But if we allow
-seal-after-create, then I don't think this actually holds, as the
-fchmod caller might check the seal, sleep, and then update metadata.
+Before re-queueing, would it help to check under RTNL that
+rtnl_dereference(local->beacon_req) is still the request the worker started
+with?
 
+>  	netdev_put(sdata->dev, &dev_tracker);
 
-There's a reason that my brain dump does not permit actually mutating
-an *existing* capability into a more restrictive capability.
-
---Andy
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214091700.500-1-luob87709%40gmail.com
