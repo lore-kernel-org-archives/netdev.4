@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436251;
-	b=mSPb4THDymmP2w7QGnHZZxh445r9qEZ0tVfSg/+ZLeIuWKmRsUbJNOcxPdb9Xe98Tq0Y
-	 dbLNXf7GiKhtZN1KDgQkbIhtx0GI+FvBSv0+YF9MqHNJWgJTu96ozM+EPRxDNWGBLPugR
-	 BSUEOa1UaIISJtF/wresukDSWMtwHJEQL60aeSCivKp+okksS/3/VNodsnZjEezKQ8cEa
-	 guG26foXKVZkrZU5a5HRys+kaYP8v4j7hQp1prCQQ4p9WvTIxwmQCl7TUZ9oYEpmqDmwU
-	 Ml2feJSGh/JmApv+S+cdw2zwvpgr4VLp97x76+7gHxdvLc3J95LhSEM7I9SnsbfgLDg==
+	t=1797436437;
+	b=n5p1y9J9tOghf5y/xYqApKrbJg+wlEnP0MxnY5QValzn49j3Fp7DJae55C66WFVlptlb
+	 3CsOpUDBIrszAwtsPrBh+QmrcVDWvezmJWmTvaJdaIiFHr73WNPNilUcH3obsS9+fwnw1
+	 TcgbipGbZbI1euShXZh7BoHeoFr5LRDuf3ROSnizIpIbNvHb7QF46V6M6kofRTOPHlcz6
+	 Ub3YnDfeljJ8dEXoqk+tEQsu4MPCDTMX/z4gY5Hm2gtF/nONYHOtd7kFAC5h3LBzfMgx0
+	 zZQh3n4H840WgQPUSkz8ps4yAmQgk6ul43EU2zqr+FyEiXmUhXyD4UZPY75gXgxYMLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436251;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=e+Mf6TR9aKwn0E+8GY+HB1zMAQSHcDRyTro9v9r/uyQ=;
-	b=2B8odOR8jFn4XBT3WHjt5YoHZruntTDrZt0TFePTnYXHUBQsANLJ2SE4zPI6/2gs7dlY
-	 aFlR9uA98xVMfDNC9jJOC1+uPpnSxK2iq7MwmCWI8siIbYyOefgGTgvHMsPvj1oVH6Jf8
-	 wbhASTa83uJxLTdZXufqwETvjrqzt7Va+jKDCKJ4yrr6FGJm1q93MJ6/3R6aS0X2v/HhY
-	 K5Q7m7ms905sHxif70Cp+O4SxKvlQ+qrPGgACpwRuGwZkoCXU9DpGJVAtEqBo4v890EwX
-	 678CX8YKSaEBhiXt7JZ1HhAUu4pDHsY5ahLdAjOLV+eM5jAt6bCNEjknvgOnRbgjtzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436437;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/BCtQi6C3PUnRcLyeUQJzllu+pDrDilBqMywZbE6y4A=;
+	b=DjXXwERdEgMlK5qcHIVGpr+W1Li4ZLxgKS9nnuYWMzOeF1dC3oDluJ6oobeoMfPb6G3A
+	 6gV2Iei2UFBi1qn9+uo9ZW+1NdLbHaBGEBfoA8WMhZ6x8KGliNbS0fLtezQRqYjHMeuCR
+	 iJkwlt35a7YBCPz4qceCZy7MHBKbot2tFZK1nsoMJlC06Ve43wVdIiIlmhqpT0xfubS9i
+	 KYJS0YT6DEogujEMCeNFSntJxvnH6BLDloNm8C5SxxpcaWB0ARA37iXGb2yyC7Tatu8Bc
+	 h+Owxaz8NSDPHDOs9oapKvhcXyN7tX24FFWJyuSm9Yayfk3r8Ej3pMvSX2yxUBCZ3eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gs57ASfi;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAgnHZXL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2943606A6BA
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:50:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2943606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B876F606A320;
+	Wed, 16 Dec 2026 15:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gs57ASfi
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6087C4E419E2;
-	Wed, 16 Dec 2026 15:50:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2AF1260887;
-	Wed, 16 Dec 2026 15:50:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 78A4C103C1F7F;
-	Wed, 16 Dec 2026 16:50:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797436244; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=e+Mf6TR9aKwn0E+8GY+HB1zMAQSHcDRyTro9v9r/uyQ=;
-	b=gs57ASfi8zor7qiN2+rJUQ1JQ/tnOpX16mNNWLrm8+OPcaH7O4xUN4MaoOB38eG9Kj+8DY
-	1H2oHL1HKo3iQ1/YyR+xLbNt0l9UWvHSyJuGTkZ19DBpE/Irhuj3jIhPPzCdSKt6HkChB7
-	x8a1XMNDhDdORrIcQacspwOcXo0uBWf03SEEvlRpdgsaAyZdgtHnrURjGm/J+Tg1pbmvIb
-	FlaNm3Yrv6CvPegN+VLA3Lo+1kj2eYCDnXjZ/JA/q+9y4enw0/krocZ7/LPausmcYKhdrO
-	qsQ5ZVxTKhFr9N6l+uQgH6PCyTnn/6nG+Z94m44iHusOHKF8kAFKi9ZcothkCQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: Alexander Aring <alex.aring@gmail.com>,  Stefan Schmidt
- <stefan@datenfreihafen.org>,  Kaixuan Li <kaixuan.li@ntu.edu.sg>,  "David
- S. Miller" <davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>,
-  Jakub Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>,
-  Willem de Bruijn <willemb@google.com>,  Simon Horman <horms@kernel.org>,
-  linux-wpan@vger.kernel.org,  netdev@vger.kernel.org,
-  linux-kernel@vger.kernel.org,
-  syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com,
-  syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH net] ieee802154: read the socket state under the socket
- lock in dgram_sendmsg()
-In-Reply-To: <20261216064849.1146964-1-zhangjiayi1014@gmail.com> (Jiayi
-	Zhang's message of "Wed, 16 Dec 2026 06:48:49 +0000")
-References: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 16:50:37 +0100
-Message-ID: <87y09p6x82.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAgnHZXL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623C91F00936;
+	Wed, 16 Dec 2026 15:53:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436437;
+	bh=/BCtQi6C3PUnRcLyeUQJzllu+pDrDilBqMywZbE6y4A=;
+	h=From:To:Cc:Subject:Date;
+	b=SAgnHZXLyeYZXp7YVN3a18oabDSVa0AgqHxilDFKb+efhEBBm3VWCzkQqm49fCzlk
+	 fixqqaHDS1LoTtSJuJ3vWnxEdujROcYgP4c0UX04gkErVF0nPfM0HIqlyP18AMrbOA
+	 DvZLKUoFQum79w3xbimeW59CLfHQJCHqgIr8Ich7oi/2uAQ5GfwbjlDx7QZ72XK+te
+	 VYTCKgNIVlmacx3QkIFKZl64U/nZBzeocGoCuZ7MIYq81VgAzUv6rS9MhyWHrS3/Ah
+	 rrKUBHzpTJFjyAIft6U/GYRG1uEGr87sFcMKqfn9EurGQiTKOFBVBklbcNM1u8eyF7
+	 EoMAgCLRQ46CA==
+From: Sasha Levin <sashal@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH] nfc: hci: report driver failures to the NFC core from a work item
+Date: Wed, 16 Dec 2026 10:53:55 -0500
+Message-ID: <20261216155355.896552-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,48 +62,121 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 at 06:48:49 GMT, Jiayi Zhang <zhangjiayi1014@gmail.com> wrote:
+An HCI NFC device can hang for good when the chip or its link reports a
+failure while the device is in use. nfc_hci_failure() calls
+nfc_driver_failure() with msg_tx_mutex held, and nfc_driver_failure()
+ends in nfc_targets_found(), which takes the nfc device lock. The NFC
+core holds that device lock across its operations (dev up, start and
+stop poll, data exchange and the rest), and those take msg_tx_mutex to
+queue HCI messages in nfc_hci_hcp_message_tx(). The two paths take the
+locks in opposite order.
 
-> dgram_bind(), dgram_connect(), dgram_disconnect() and
-> dgram_setsockopt() change the state of a datagram socket under
-> lock_sock(), but dgram_sendmsg() reads it without the lock. KCSAN
-> reports the race with dgram_bind():
->
->   BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
->
->   read-write to 0xffff888100371bd8 of 2 bytes by task 18081 on cpu 1:
->    dgram_bind+0x50/0x2d0 net/ieee802154/socket.c:503
->   ...
->   read to 0xffff888100371bd8 of 2 bytes by task 18073 on cpu 0:
->    dgram_sendmsg+0x3ae/0x780 net/ieee802154/socket.c:678
->   ...
->   value changed: 0x0007 -> 0x0006
->
-> dgram_bind() clears bound, changes src_addr and then sets bound again.
-> This affects a dgram_sendmsg() running at the same time in two ways:
->
->  - If it reads bound while bound is cleared, it sends the frame through
->    the first IEEE 802.15.4 device instead of the bound one.
->  - It reads bound and src_addr twice, once to look up the device and
->    once to build the frame header. A bind between the two reads sends
->    the frame on the old device with the new source address.
->
-> READ_ONCE() is not enough here: bound and the flags are bitfields, and
-> src_addr is a structure that has to match bound. Take the socket lock
-> in dgram_sendmsg() while it copies the socket state into local
-> variables, and release it before the device lookup and the skb
-> allocation.
->
-> Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
-> Reported-by: syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=ea5147c96f50d27d3f96
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+The failure side runs from msg_rx_work when an event from the chip
+fails: an unknown event, a TARGET_DISCOVERED event with a bad status,
+or a target discovery that fails, for example because the tag left the
+field. If another task holds the device lock at that moment and is
+about to send an HCI command, both tasks block. That task can be a
+netlink request, the core's periodic presence check of an active
+target, or the transmit work of an NFC raw socket. A command queued
+under the device lock but not yet sent also never goes out, because
+msg_tx_work then waits on msg_tx_mutex, so the caller waits forever in
+nfc_hci_execute_cmd().
 
-That's a lot of churn, but I don't have a better altenative to propose.
+On SHDLC links (pn544, microread and st21nfca over I2C) the failure
+also comes from llc_shdlc_sm_work() with the SHDLC state_mutex held,
+on an I2C read or write error or on an allocation failure while
+reassembling a received message. nfc_dev_up() and nfc_dev_down() hold
+the device lock and take state_mutex through nfc_llc_start() and
+nfc_llc_stop(), and nfc_dev_up() waits for that same work to bring the
+link up, so dropping msg_tx_mutex alone is not enough there. lockdep
+does not see any of this because device locks are not validated.
 
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+nfc_targets_found() documents that it must not be called from a context
+that blocks other NFC operations. Keep deciding under msg_tx_mutex
+whether a command is pending, and when none is, hand the notification
+to a work item that calls nfc_driver_failure() without any HCI or LLC
+lock held. Skip it once the device is shutting down, and cancel the
+work in nfc_hci_unregister_device() before the nfc device is
+unregistered.
+
+Found with slockdep.
+
+Fixes: 9eb334ac1709 ("NFC: nfc_driver_failure() implementation")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ include/net/nfc/hci.h |  3 +++
+ net/nfc/hci/core.c    | 22 ++++++++++++++++------
+ 2 files changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/include/net/nfc/hci.h b/include/net/nfc/hci.h
+index 86ed63e5d5334..76fa52bd67b3b 100644
+--- a/include/net/nfc/hci.h
++++ b/include/net/nfc/hci.h
+@@ -118,6 +118,9 @@ struct nfc_hci_dev {
+ 
+ 	struct sk_buff_head msg_rx_queue;
+ 
++	struct work_struct failure_work;
++	int failure_err;
++
+ 	const struct nfc_hci_ops *ops;
+ 
+ 	struct nfc_llc *llc;
+diff --git a/net/nfc/hci/core.c b/net/nfc/hci/core.c
+index ba6f0310ffd7c..b1c22fa39b1e2 100644
+--- a/net/nfc/hci/core.c
++++ b/net/nfc/hci/core.c
+@@ -831,18 +831,25 @@ static int hci_se_io(struct nfc_dev *nfc_dev, u32 se_idx,
+ 	return 0;
+ }
+ 
++static void nfc_hci_failure_work(struct work_struct *work)
++{
++	struct nfc_hci_dev *hdev = container_of(work, struct nfc_hci_dev,
++						failure_work);
++
++	nfc_driver_failure(hdev->ndev, READ_ONCE(hdev->failure_err));
++}
++
+ static void nfc_hci_failure(struct nfc_hci_dev *hdev, int err)
+ {
+ 	mutex_lock(&hdev->msg_tx_mutex);
+ 
+-	if (hdev->cmd_pending_msg == NULL) {
+-		nfc_driver_failure(hdev->ndev, err);
+-		goto exit;
++	if (hdev->cmd_pending_msg) {
++		__nfc_hci_cmd_completion(hdev, err, NULL);
++	} else if (!hdev->shutting_down) {
++		WRITE_ONCE(hdev->failure_err, err);
++		schedule_work(&hdev->failure_work);
+ 	}
+ 
+-	__nfc_hci_cmd_completion(hdev, err, NULL);
+-
+-exit:
+ 	mutex_unlock(&hdev->msg_tx_mutex);
+ }
+ 
+@@ -1033,6 +1040,8 @@ int nfc_hci_register_device(struct nfc_hci_dev *hdev)
+ 
+ 	skb_queue_head_init(&hdev->msg_rx_queue);
+ 
++	INIT_WORK(&hdev->failure_work, nfc_hci_failure_work);
++
+ 	return nfc_register_device(hdev->ndev);
+ }
+ EXPORT_SYMBOL(nfc_hci_register_device);
+@@ -1060,6 +1069,7 @@ void nfc_hci_unregister_device(struct nfc_hci_dev *hdev)
+ 	cancel_work_sync(&hdev->msg_tx_work);
+ 
+ 	cancel_work_sync(&hdev->msg_rx_work);
++	cancel_work_sync(&hdev->failure_work);
+ 
+ 	nfc_unregister_device(hdev->ndev);
+ 
+-- 
+2.53.0
+
