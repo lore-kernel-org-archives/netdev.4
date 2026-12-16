@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427990;
-	b=U7hVit4JUzEhnvDgAIAym9PSd1GS7Gp9CW2j2aq7n9h6AMc/1ig2w3amqI01rGEzTQ3k
-	 MsB41wY5ImdpSrzm+AwTrCY9IdsNKEzR/rh8ryB3JYs1znA4lesiH3Wh8fNDRuDMfBVNr
-	 1p7YPCyuXVlyrsuKv/QQjS6LaMt6QxwdiLP9EIe62xcVbVq7ZzScc6sjNa6Bg+LvfTLIK
-	 5P14MaCmP1zG5yPpGxYHyXMJO5QSQ42wNLShlOLREjQSg5mitDeQtQp7uNsu36wFbbuEH
-	 FtYGsqGr2ob8MNnaZYFu1E4dlrsf/1MBhC7n4vLvYzUScNjqrEFkOH9OO//sP17UfXg==
+	t=1797427992;
+	b=3dXS8dugRaqEG9fnrfiZ2ETSEkplpl799BtCZ43H9TohGCCe7J2cRaAkSp+KKz993kyb
+	 y6qgss4bIqOLRTNLyCW9FyVTD8HllQaCbyywMCbODL/dEvnb7hhbP0arC7RF1uHAlRX6F
+	 I4A7Qld9VPFZxf7fnftIc3cz50px/40gFZcQhaZdYr00EpmFEzzEXrKZAT+tht6M80sxr
+	 WV4mr1W33XmpGpU/bHcqC9aNMYbzLeq91VbwVVy2mUi9cI4y+VVMC8Q7viXvmTdJfEuFK
+	 VsYwZDO17F8Gfl3PnZM34s694XBhu9C60mlevBx66pYmpMta+0MRb54pW0MmWkNBGKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZZcj5PhGdHEX45S+2NtMpCp/MYoC3jLWzt9p8PZOGg4=;
-	b=kKbC9251wJyJVI21G/3M7YUGBfhq5u9eX54wbQ87s+XwsPu29YOtjmW1KfQpLafhkz9W
-	 SmRvxD7sU0oz/dciaTU2pZ6JiLauWVU4Qp4V79DIMA8RRKeiV/XsPybxqz7vFbhkecRY+
-	 TpLBQxWi5UfS9D1csnWWF6kSb8vaAkHFbuykBkydhMt70esJdr23T85Llxhubl74WoUPY
-	 oYV0asihl1IxIngQZkX1+c6ebqzlxoek2rIBq31L9RCXEQNYOJv7K+mM3iTkuE3aBdD32
-	 WMpGEptHpu8YKKac8Bybp7PL2o7C+iJxpyuh4GfCHDk2JKJzkHXR28D2Bn0udT8YeHA==
+	bh=HlOz0DTAqB2ALUK2+x2SGkJXu1DQuFWgATULNJiREUI=;
+	b=OYTqCZKECtpTBIUA2bUjYuArw6m7M8+0sp9/r6oiaOUZVY13FqQEKevbeh4/rMP586HC
+	 zbYau1u+quawR8CYeL2RkPVB46CHwYqnzQEKY+Y67ZgShIkdnPmWcNvvTVIYd3eoqago6
+	 9ncNMFHCLphKMOnlIrCFAv1jUt3ot/OTNMdqGTnolZNyxb8cnhBSGPnKcGsbYX+wfKPs7
+	 XlEovVbXVwHu42mVy/SXh9/qPDUQb1JgQt8Qih9YxiVkSHLBUG1XbWLEqdte7GTrb1U3q
+	 S+TSH3YeAd0vXa9aTmorRf3AXRX+NPH/rpkQTP/1Hkw6dDa/Aur6CCQYKHqTPIBZAvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=k3l1oXK0;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=i10RUiVS;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07827606A334
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07827606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE0A606A32C
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:33:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE0A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=k3l1oXK0
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949dcf80821so175621685a.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:33:09 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=i10RUiVS
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55fc7e8596fso22031811cf.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:33:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797427989; x=1798032789; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1797427991; x=1798032791; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZZcj5PhGdHEX45S+2NtMpCp/MYoC3jLWzt9p8PZOGg4=;
-        b=k3l1oXK0xHJ4D3Kxm0bhbWM8hrWjNH8OwHAhaxzBl8Q3p4az3Jb8nW3bdkzGJD+ID9
-         0AKHwtycHAFOAmaAs2jMaPRZfZfC3zgjLvSc769IMW2rbYjB2TbUBKSZnk2fp+lwRGtg
-         KTHjmxIs+Ed1mFMVjY3/977EKsUCzv5Pqxo9g=
+        bh=HlOz0DTAqB2ALUK2+x2SGkJXu1DQuFWgATULNJiREUI=;
+        b=i10RUiVSpog1JrBgk9HZPFHzkmv/4ofjJCi/8lwCKSXTJfW9/wy4VAlLV9Vp/uRChL
+         N93xd5nP4p8JXSYNI7fzRNCktjL/ufGneN62pwtMb47R8SqeDgiH63BDcI3XOYPmJAy0
+         VuWV5xhCKtUvmr9jlJu3QZucEObZEaBYd1QAI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797427989; x=1798032789;
+        d=1e100.net; s=20260707; t=1797427991; x=1798032791;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZZcj5PhGdHEX45S+2NtMpCp/MYoC3jLWzt9p8PZOGg4=;
-        b=2vP/78qu1DiH/4vew1DiY0xyBBkMIoM37yfkUi1h/tI6aYGP1sV20uPpMwfCvONcqq
-         mUJH84G/FP+N5u+HfvUSmdqAFfE0lLYcPAoBGgykyk8INdQ2kFSDqgcGn5rEe5x+nGka
-         dF7SCyTRewyvgekbnZnIVVJhQQ9OthdlwtbkEuq7K4s4ePfOFAQoDpu2hQu+jVDiuvvI
-         gL4QY9+ec/QhmMLea+7emEw4yfEYXfgs0gCGjEP/S1LQge2S6DmDHitFzkNohm5A6xaV
-         /5ovHeSfBGAm9SYzYOI4RlGxcGf5/4hTw91QBVb4QHFty1A/S3a5zzH22HgNs6RVrqXW
-         Wbsw==
-X-Gm-Message-State: AB4q+uFmwoIKqlrPZQmNZg2XosDdslh/DPdzmlJBOz4RuLbgT+IXClFt
-	sMCGzD/sZTEO4VdmOMTibVBJep3yHjcCRRtSg+df5b+xI2tAdlaHm6tY/LZkHZoEjliFgInmDbe
-	r/yMG8A==
-X-Gm-Gg: AZFdTZcYqqOJOXIPO24mEti3FMUP4Ats0/hPNyJ+lopkbDVOtJJhmBnAq1RK8IgePrt
-	tvS6nrT37YLEriXPVFEiMIAluZkJATRaT+rcFDnvAECihO9rWlFpdmixyhYW+0sPT3gVE+8qK9T
-	JVxOcL5YNWZhE1mu7cHt+KH8sGK6KVyZignvojQoDLtd09R464CperuQgHusDyazIzfFdjBQZ5L
-	vxwm+fCM+e0bJiB8kYgKwSvIzNVnIBL7esINblYLRuRnB5cYR5n+Kk2Zi5GvCJLaeRKWj18HW8D
-	F4HhtYPgec1i61edtwhSIV5segUYkKbAPA5GWgYwXZ4wmK/2pVUGfLfBsh2QQFwbSdZl3YR3Nku
-	W+DCrPO7eTnJwuTEoz/2SWy2y48Xzq/EHPkXoAIPuIBhqqWA2InVW8VDopCKf8WSyBMuHqDf+rw
-	lg+S9Bx3Nh0NCiISD8QC4BM6h10aZ+u+cRUnOV0D/ndi0+RX0YeYDNPYcYmLy3cFitkbSI6ucdL
-	afHIrJ5r1FVS7eb7jE8/yKy2flhnAoN2FCdTkecFlUqvnHskmnxD4L2MfH6Jm5GDmFY5wPSsaLj
-	c7gtf+YcPKG7THQO3XnAhhMisiU5SsUz+iaAver8kkfm1XIeIZ/jWbItgfoPCYgm0m8t2X3DHFY
-	1TXztcs9KyEcZsY7zgfIzV3jq/6mP0df7HltJsJELx/V1o13F7carJ3eP0IoIMT5fkqUY1uD7ox
-	wAot6wQfoCpC6LZsVBvybH
-X-Received: by 2002:a05:620a:a993:20b0:949:6027:7580 with SMTP id af79cd13be357-94d812c9b6cmr237228785a.83.1797427988931;
-        Wed, 16 Dec 2026 05:33:08 -0800 (PST)
+        bh=HlOz0DTAqB2ALUK2+x2SGkJXu1DQuFWgATULNJiREUI=;
+        b=kS2XzeSXqJeRdt55kwzTow4E9sLlP63CdD19y1fGNp+zjqFBGTXriMP08ChuP7Ic8R
+         nsNukiMXOeMtVRFEX3oRmA6hVcq4K31A/u7msxhjdhX7YU7OX2uS+3YEsCwQvarvhuok
+         0uLya7HZ5ddQBvGBkXkGiE7mXYOOJ6e4eSY0LHI81dHn0PScVfrBKmMip+5/weXXKZXf
+         GiwNs/V56OgIKhY1sAlHm9kIwCxZOCbw2vXMr952QrOB/Qb05IEP5bVxq+FDdqxlGRom
+         nYJTtM3QjtPxfqoZi/Eu8Ttkzhgjp2NQK1oDnEMqk0ztbQDQp7ScDBHiIkZHbNWmS6xp
+         riuw==
+X-Gm-Message-State: AB4q+uHq7hmN5tIaDNPbQ+IMwjA/0lJLfEqSVFYkqtOsvyK6AqHx2tlr
+	y9H0HHLqDzSYCf4ZIScrx7YFt6q0gNOTCwTF4jfLvC5bg+4ji/2b7NARlEQjGtx/ZwrYQwENKtQ
+	oa7h24w==
+X-Gm-Gg: AZFdTZcjS5rPViqSOekiXWUhxIq32QqdiLiyVO+2RBjDkO5kKzomfbZDfQF9uJDIumf
+	XLpITVuwL+KjMZmQZ4tKbYTfJ1wj3sF0JHPUK54rOCvstvqUdr45wIxVsUX6AoIOvGHBlkp3Dx4
+	Sxfdo4cVoG5GknrCPxProIkWPrH4ed65Qf9ai+S3Gpn3piCgvt1VfjFjCAmyuz2rP1u11GQsT+l
+	ZS2xpsmW4tXwhYCi69ah0mWtj7W6GLImQs4ymDL81yrw7ZstJez5AVBhlalbrFoyBpYPX2np4Q6
+	0u8LD1EJItYRaLIV6f+XrjFj+cCQoXYY4j3MEwcD9B+uSR9ReYpQJ0ICuNZ2XKiAzytYORZiysN
+	S0+kGBukAjwzj3iqTSPzGKLfpW5M6oh6+sqn0DsBTi/bgSA90asEf5zwm3PVA+aHtm8vR7vfsVV
+	mzKdYU0P5CmcmBPz0rRePpCFRb3f76xkyqX/vWV06xG0s1NzRRfDsGysT0vpdu4P7c1fraz5SWK
+	5q+jcQG4UUsZ11IfvjWMQiM5UXcg5b4ScgmFVw35tFON6vL73fdJ5ts2fzL6idnwc1AXqJAKig5
+	0HidR3kCCwjb0kPCp+GeStVTOq6kiyaRxPl/40BM0Z+0adhRc9nTy0PuNsa+BvU3WaqAYBnnFfO
+	9uxQIBUtL/8afrfVIxGAeJ9S2see2NUpTyGgdVtb62CCEmYV96zj/CrkJgGYfiOF0GFcyqaCvv2
+	6GuuINbAELjjM+VH05Kb2R
+X-Received: by 2002:a05:620a:6910:b0:94d:ae2d:8a49 with SMTP id af79cd13be357-94dae2d8ba3mr278310785a.39.1797427990642;
+        Wed, 16 Dec 2026 05:33:10 -0800 (PST)
 Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ab75e19sm180980985a.4.2026.12.16.05.33.08
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ab75e19sm180980985a.4.2026.12.16.05.33.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:33:08 -0800 (PST)
+        Wed, 16 Dec 2026 05:33:09 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -89,9 +89,9 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	horms@kernel.org,
 	shawnq1@163.com,
 	victor@mojatatu.com
-Subject: [PATCH net-next v3 2/8] net/sched: unbind class filters only after a successful delete
-Date: Wed, 16 Dec 2026 08:31:50 -0500
-Message-ID: <SER-FAOP.v3.r0.20261216075206-2@mojatatu.com>
+Subject: [PATCH net-next v3 3/8] net/sched: cls_fw: publish the head only after the filter is added
+Date: Wed, 16 Dec 2026 08:31:51 -0500
+Message-ID: <SER-FAOP.v3.r0.20261216075206-3@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
 References: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
@@ -110,74 +110,121 @@ Reported by shaos <shawnq1@163.com> with a reproducer, which was verified
 in our test environment.
 
 The issue:
-__tc_ctl_tclass() runs the reverse-binding walk after tclass_del_notify()
-without checking whether the class was deleted. When the delete fails
-because a filter still references the class, the binding is cleared
-anyway: the filter keeps its configuration but no longer pins the class,
-and an identical delete retry then succeeds.
+fw_change() allocates the fw_head and publishes it through tp->root
+before the new filter is built and validated. When the add then fails
+(tcf_exts_validate, or an ingress device that cannot be resolved), the
+head stays live. Its existence alone switches fw_classify() from the
+legacy skb->mark classification to the hash lookup, so every optionless
+fw filter on the same tcf_proto stops classifying traffic. If the request
+carried a mask, the mask stays as well and later default-mask adds are
+rejected.
 
 The Fix:
-Run the reverse-binding walk only when tclass_del_notify() succeeds.
-Once the class is deleted the notification send is best-effort, so a
-failed notification does not turn the completed delete into an error.
+Build and validate the filter against the local head, link it, and
+publish the head only once the add succeeded. Pass the head to
+fw_set_parms() so it no longer reads the not-yet-published tp->root.
 
 Conditions to recreate the bug:
-Add an HTB qdisc, a class 1:1 under it, and a basic filter attached to
-that class's own filter block (parent 1:1) with classid 1:1; a filter
-attached at the qdisc root is not reached by the reverse-binding walk,
-which only visits class blocks. The first RTM_DELTCLASS of the class
-fails with -EBUSY and the class and filter stay. Repeat the identical
-delete: it now succeeds and removes the class that the filter still
-referenced when the first request failed. Needs CAP_NET_ADMIN in the
+Create an optionless legacy fw filter under a prio qdisc and send marked
+traffic that it classifies, then add a new-style fw filter whose only
+attribute is a nonexistent ingress device. The add fails with -ENODEV and
+the same traffic is no longer classified. When the failed request also
+carries a non-default mask, a later default-mask add is rejected with
+-EINVAL and repeating the stray mask succeeds. Needs CAP_NET_ADMIN in the
 qdisc's network namespace; unshare -Urn is enough.
 
-Fixes: 07d79fc7d94e ("net_sched: add reverse binding for tc class")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reported-by: shaos <shawnq1@163.com>
-Link: https://lore.kernel.org/netdev/20261022144827.67604-1-shawnq1@163.com/
+Link: https://lore.kernel.org/netdev/20261022144749.64372-1-shawnq1@163.com/
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
-v2 -> v3:
-  - Run the reverse-binding walk on a successful tclass_del_notify()
-    return instead of a separate deleted out-parameter (now equivalent),
-    and describe the best-effort notification in the commit message.
-  - Considered comments from Sashiko on the v2 posting:
-    https://sashiko.dev/#/patchset/SER-FAOP.v2.r0.20261215052557-2%40mojatatu.com
-    https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v2.r0.20261215052557-2%40mojatatu.com
- net/sched/sch_api.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ net/sched/cls_fw.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/net/sched/sch_api.c b/net/sched/sch_api.c
-index f36c41224bcc..19628566ee03 100644
---- a/net/sched/sch_api.c
-+++ b/net/sched/sch_api.c
-@@ -2161,9 +2161,11 @@ static int tclass_del_notify(struct net *net,
- 		return err;
+diff --git a/net/sched/cls_fw.c b/net/sched/cls_fw.c
+index 3ca0598560c4..5d9192d87d4d 100644
+--- a/net/sched/cls_fw.c
++++ b/net/sched/cls_fw.c
+@@ -203,12 +203,11 @@ static const struct nla_policy fw_policy[TCA_FW_MAX + 1] = {
+ };
+ 
+ static int fw_set_parms(struct net *net, struct tcf_proto *tp,
+-			struct fw_filter *f, struct nlattr **tb,
+-			struct nlattr **tca, unsigned long base,
+-			bool new_filter, u32 flags,
++			struct fw_head *head, struct fw_filter *f,
++			struct nlattr **tb, struct nlattr **tca,
++			unsigned long base, bool new_filter, u32 flags,
+ 			struct netlink_ext_ack *extack)
+ {
+-	struct fw_head *head = rtnl_dereference(tp->root);
+ 	u32 mask;
+ 	int err;
+ 
+@@ -249,9 +248,10 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
+ 		     u32 flags, struct netlink_ext_ack *extack)
+ {
+ 	struct fw_head *head = rtnl_dereference(tp->root);
+-	struct fw_filter *f = *arg;
+ 	struct nlattr *opt = tca[TCA_OPTIONS];
+ 	struct nlattr *tb[TCA_FW_MAX + 1];
++	struct fw_filter *f = *arg;
++	bool new_head = false;
+ 	int err;
+ 
+ 	if (!opt) {
+@@ -294,7 +294,7 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
+ 			return err;
+ 		}
+ 
+-		err = fw_set_parms(net, tp, fnew, tb, tca, base, false,
++		err = fw_set_parms(net, tp, head, fnew, tb, tca, base, false,
+ 				   flags, extack);
+ 		if (err < 0) {
+ 			tcf_exts_destroy(&fnew->exts);
+@@ -330,13 +330,15 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
+ 		if (!head)
+ 			return -ENOBUFS;
+ 		head->mask = mask;
+-
+-		rcu_assign_pointer(tp->root, head);
++		new_head = true;
  	}
  
--	err = rtnetlink_maybe_send(skb, net, portid, RTNLGRP_TC,
--				   n->nlmsg_flags & NLM_F_ECHO);
--	return err;
-+	rtnetlink_maybe_send(skb, net, portid, RTNLGRP_TC,
-+			     n->nlmsg_flags & NLM_F_ECHO);
-+
-+	/* The delete is done; the notification is best-effort. */
-+	return 0;
- }
+ 	f = kzalloc_obj(struct fw_filter, GFP_KERNEL_ACCOUNT);
+-	if (f == NULL)
++	if (!f) {
++		if (new_head)
++			kfree(head);
+ 		return -ENOBUFS;
++	}
  
- #ifdef CONFIG_NET_CLS
-@@ -2344,8 +2346,9 @@ static int __tc_ctl_tclass(struct sk_buff *skb, struct nlmsghdr *n,
- 			break;
- 		case RTM_DELTCLASS:
- 			err = tclass_del_notify(net, cops, skb, n, q, cl, extack);
--			/* Unbind the class with flilters with 0 */
--			tc_bind_tclass(q, portid, clid, 0);
-+			/* Unbind the filters only once the class is gone */
-+			if (!err)
-+				tc_bind_tclass(q, portid, clid, 0);
- 			goto out;
- 		case RTM_GETTCLASS:
- 			err = tclass_get_notify(net, skb, n, q, cl, extack);
+ 	err = tcf_exts_init(&f->exts, net, TCA_FW_ACT, TCA_FW_POLICE);
+ 	if (err < 0)
+@@ -344,17 +346,21 @@ static int fw_change(struct net *net, struct sk_buff *in_skb,
+ 	f->id = handle;
+ 	f->tp = tp;
+ 
+-	err = fw_set_parms(net, tp, f, tb, tca, base, true, flags, extack);
++	err = fw_set_parms(net, tp, head, f, tb, tca, base, true, flags, extack);
+ 	if (err < 0)
+ 		goto errout;
+ 
+ 	RCU_INIT_POINTER(f->next, head->ht[fw_hash(handle)]);
+ 	rcu_assign_pointer(head->ht[fw_hash(handle)], f);
++	if (new_head)
++		rcu_assign_pointer(tp->root, head);
+ 
+ 	*arg = f;
+ 	return 0;
+ 
+ errout:
++	if (new_head)
++		kfree(head);
+ 	tcf_exts_destroy(&f->exts);
+ 	kfree(f);
+ 	return err;
 -- 
 2.43.0
 
