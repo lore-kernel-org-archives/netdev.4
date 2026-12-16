@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447473;
-	b=oUXlFX2CK8gKlLwB71HIn6ZwtP8z1P46F/VCJkbYnZdeXi9K2yjbkH9fw4liVFjRwjOz
-	 7vDWRM46tv3dbNWBtovxHmeBKrZFBKjk4R5yzIG/5IH8nKXfCOK2+lnFKuiOz3/1yynLY
-	 WM8q7prqV3yltbsnAArCIammPWEGy5vLjW/3F7i2dXvBB2Ok/m54LtL84kDcFY41dN9Es
-	 WTzrpE80DrHK8+tiuZWlwh3qL4z1J2U8CV5f/UJxFP17unRm5z9K63hV+UygjKc+OM4pJ
-	 HV3MC0I2rLOIcIPSyHxpt9mjEubQviXFEDCoHvWupe5EeYc26VALtrELi/SRDKr1fPQ==
+	t=1797447664;
+	b=o+pr9EKeiZCxg0ie3ePSQ7Gq7BnpfI+x3GDVi11hNUeLZ9bkUmc8hkdsa2CzOWtrCfNp
+	 XxzPmxZ1mn1iulmJGfDRzOSQuYXS/GXRHWUNrqtYB1oY1QiUiiEEW5CophCYO8C/vf/Pc
+	 ERFupocNyDIRvXZT+zm6NNdYifgweS2rNhz6xM0NgFrl36s1e2yy7/v9d3/6eX2D3UnGS
+	 piRakCY+L9YHipEeLwFP1NIuZ2rovLmbxILMIIWFIFOMHlJZkzXTklw9/dXsovhZGvmK1
+	 lcLPEBkssBmWw1M4HFajd22qkdJ437WCHEqu7tX1CIkl0uj/6UVr7axXzhkYFABkWZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447664;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vih+m2cjjCh1dBOYZU4SHL6qJGudBi0Lrj5Ht/1MqYg=;
-	b=HMZPbi0cYDzWUZcxfbpC/ldH6K3+h3IMqexX6kjL2C5ZtyfMM10ETyWzVvFt6HYLalMq
-	 LJ8aVDpG2Coql0QnwbaRIKDa2BDf79suTs1US7QR0UjanrDg6ukkFbIWWXCIf49KExKBm
-	 NnIODwTOVPk4cVzpXRg2JwPw2KpEYNne/fhXEsJTeJ+WVSMxpz7za0RhVpRgQsUWogZA2
-	 aEew1GoK/RY2Yc9SK+cNtDhnZ0G4IzLXkU6oLxc8YuA0Trzi1BPSE3VT7b7IX7dLXQr0Q
-	 e/blncmB05QM6QT+1MBfEVtCwctueHoUcRIUFtQOU7uSV3zvJ1ZvVMJwTdU3B4xL+9Q==
+	bh=zq7BZQYmfjo2bfh6C559Fy6iUh7TbOQkDYh52QJWp9A=;
+	b=oSpz1G/w1Pm00PZotbKvgc0g77wx6iX319AQ28DeZphAy/0luhF1Bzwv9DRHQCWiaZDo
+	 qEoXozqK79j4SzqV2eqiJf+vUtxCeDMT7gZnzQ9MFmtuofBXHs/i4XP6Q23y1neQ2+oNo
+	 Zz1sYgBXuGg8ERTz3h+lY+8rpoa64N/Lo6EN1O+Co+UKM6jwuZ6HzfAFBxofNgXYEsljK
+	 Y1hYn7S/+g7hlylGr5azldfkQqPF0PU8Xc1cpJ78TYjZZqt8WyVaogIRUPmDH0MxNFplq
+	 bYFgV0FmWk0OpQMsCtWBMQyaOL1sTduIMaV+02cD5dBRCTpb/mhAVBByfw8tMxEPwZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTvOpreL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNIr+8lw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574CE606A327;
-	Wed, 16 Dec 2026 18:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2737F606A332;
+	Wed, 16 Dec 2026 19:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTvOpreL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32D7B1F00936;
-	Wed, 16 Dec 2026 18:57:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNIr+8lw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EE641F00936;
+	Wed, 16 Dec 2026 19:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447472;
-	bh=vih+m2cjjCh1dBOYZU4SHL6qJGudBi0Lrj5Ht/1MqYg=;
+	s=k20260515; t=1797447663;
+	bh=zq7BZQYmfjo2bfh6C559Fy6iUh7TbOQkDYh52QJWp9A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GTvOpreLjl/7qPJj5yoogXE87lYb/C1wFpwN13JmCWUk43r2kCgBAeQb1zpm13iYb
-	 UXO1I7xal24Sa4dYncPpEy+9IOSQThftcuaCKpXNIA1JxfQPI+0uccSW1DOIBtAxef
-	 cKVpWvSB704PKzOABuHyvbfBJzazFvExDbSTSgDytdtO98ZN+kyGPTlmJ3wHLy0VnG
-	 j8jolUqAi7UuoPC6Hr4BfVW12nOjj/AfvvatUX/0D7FHDKxNFQqHXBLjl7hvwXxG2u
-	 AHUAKK4sctYwBbJdzR/V7NNowADlvENcu0wADrRao4Xkgn/RqfiWRDh+Yyzbf1S55C
-	 lvsS2QI7OUwWw==
-Subject: Re: [PATCH net-next 4/4] net/mlx5: SD, allocate vport metadata on
- E-switch enable
+	b=YNIr+8lwSml3h0cDM0BC8Yg9J9jhB2kbbRngAuMT04tl/0SbK1Ul1Aao3TMk+VjBH
+	 VbbG8QY3KGVEf0O0y/4deKz1wjohQkpWGRTQNmf73ZCSpruH+mk1aZdDBaAliWxGPy
+	 z8qYj4FTnBL99fgaEoBvjxV7zI9UvnVyjGinopjUcsDCD3UIa+l1A7/h1a6jWBa0Hb
+	 klJZwAe9DPM4UIsx1cmAaNKgxovwVNrGKjwltmIuUMukdTG2qIkmCx/3G1iP+YYbsa
+	 YD75A5sShqewDbHo+ohSN1ht5RP5JKpQyFezP+Mkxj8cunS73Md7wnBNzFWWaFDc5s
+	 rXPQwO1yOfm4w==
+Subject: Re: [PATCH net-next v12 3/4] net/sched: pie: correct tc_pie_xstats
+ field documentation
 From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@nvidia.com,
- shayd@nvidia.com
-Date: Wed, 16 Dec 2026 18:57:51 +0000
-Message-ID: <179744747178.3136.4315804722635297978@kernel.org>
-In-Reply-To: <20261214185738.523873-5-tariqt@nvidia.com>
-References: <20261214185738.523873-5-tariqt@nvidia.com>
+To: hemendranaik@gmail.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us,
+ jhs@mojatatu.com, shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net,
+ toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ vishy0777@gmail.com, tahiliani@nitk.edu.in
+Date: Wed, 16 Dec 2026 19:01:02 +0000
+Message-ID: <179744766216.3136.10505175391331998859@kernel.org>
+In-Reply-To: <20261215185434.389210-4-hemendranaik@gmail.com>
+References: <20261215185434.389210-4-hemendranaik@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,89 +73,66 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message describes a bug that users can hit: if the SD
-  primary moves to switchdev while the secondary is still in legacy, the…
+- [Low] At this commit, the patch fixes the tc_pie_xstats field comments
+  in include/uapi/linux/pkt_sched.h, but…
 
 --
 
-net/mlx5: SD, allocate vport metadata on E-switch enable
+net/sched: pie: correct tc_pie_xstats field documentation
 
-This patch removes the deferral of SD vport metadata init to SD shared
-FDB activation. SD devices now allocate their metadata in
-esw_offloads_enable() like any other device. This fixes dropped traffic
-when the SD primary moves to switchdev while the secondary is still in
-legacy mode.
+This commit updates the comments for struct tc_pie_xstats in the uAPI
+header to match the values pie_dump_stats() exports. The delay field is
+now documented in microseconds and avg_dq_rate in bytes/second.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-> index 22a8ddb644265..fc9b03a08ee01 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-
-[ ... ]
-
-> @@ -4288,14 +4221,9 @@ int esw_offloads_enable(struct mlx5_eswitch *esw)
->  	if (err)
->  		goto err_roce;
->  
-> -	/* SD devices defer metadata init until SD is ready and
-> -	 * mlx5_sd_pf_num_get() can return the correct pf_num.
-> -	 */
-> -	if (!mlx5_get_sd(esw->dev)) {
-> -		err = esw_offloads_metadata_init(esw);
-> -		if (err)
-> -			goto err_metadata;
-> -	}
-> +	err = esw_offloads_metadata_init(esw);
-> +	if (err)
-> +		goto err_metadata;
+> diff --git a/include/uapi/linux/pkt_sched.h b/include/uapi/linux/pkt_sched.h
+> index 257c78013e124..1705f8ed7eb20 100644
+> --- a/include/uapi/linux/pkt_sched.h
+> +++ b/include/uapi/linux/pkt_sched.h
+> @@ -920,9 +920,9 @@ enum {
+>
+>  struct tc_pie_xstats {
+>  	__u64 prob;			/* current probability */
+> -	__u32 delay;			/* current delay in ms */
+> +	__u32 delay;			/* current delay in microseconds */
+>  	__u32 avg_dq_rate;		/* current average dq_rate in
+> -					 * bits/pie_time
+> +					 * bytes/second
+>  					 */
 
 [Severity: Low]
-The commit message describes a bug that users can hit: the send-to-vport
-rule is programmed with metadata 0 and traffic is dropped. There is no
-Fixes: tag, though.
+The new units look correct. pie_dump_stats() reports
+PSCHED_TICKS2NS(qdelay) / NSEC_PER_USEC for delay, and
+avg_dq_rate * PSCHED_TICKS_PER_SEC >> PIE_SCALE for avg_dq_rate.
 
-This patch removes three things that came from the same earlier commit:
+At this commit, though, the tc-pie-xstats struct in
+Documentation/netlink/specs/tc.yaml still documents the old units:
 
-- the mlx5_get_sd() guard in esw_offloads_enable()
-- mlx5_esw_offloads_init_deferred_metadata()
-- the deferred call in mlx5_sd_activate_shared_fdb()
+        name: delay
+        type: u32
+        doc: Current delay in ms
+      -
+        name: avg-dq-rate
+        type: u32
+        doc: Current average dq rate in bits/pie-time
 
-They were all added by:
+So after this patch, the header and the YAML spec give different units
+for the same uAPI fields.
 
-e3a02f3ecb13 ("net/mlx5: SD, defer vport metadata init until SD is ready")
+A later patch in this series, "Documentation/netlink/specs: tc: describe
+fq_pie per-flow class stats", changes these to "Current delay in
+microseconds" and "Current average dq rate in bytes/second". The
+mismatch is therefore only present at this intermediate commit.
 
-So this patch effectively reverts that commit. Should it carry:
+Would it make sense to update tc.yaml in this patch as well, so both
+copies change together? The commit message currently says:
 
-Fixes: e3a02f3ecb13 ("net/mlx5: SD, defer vport metadata init until SD is ready")
+    Touch include/uapi/linux/pkt_sched.h only
 
-The commit message also says:
+Alternatively, the commit message could mention that the spec update
+comes later in the series.
 
-    pf_num is now valid from SD registration, which mlx5_load() does
-    before the E-switch can move to switchdev.
-
-That relies on two earlier patches in this series, which the commit
-message does not name:
-
-- "net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()"
-- "net/mlx5: SD, derive pf_num from the SD devcom index"
-
-Without those patches, mlx5_sd_pf_num_get() asserts the devcom lock and
-returns -ENODEV while the SD devcom is not ready:
-
-	mlx5_devcom_comp_assert_locked(sd->devcom);
-	if (!mlx5_devcom_comp_is_ready(sd->devcom))
-		return -ENODEV;
-
-mlx5_esw_match_metadata_alloc() then returns 0:
-
-	pf_num = mlx5_sd_pf_num_get(esw->dev);
-	if (pf_num < 0 || pf_num > max_pf_num)
-		return 0;
-
-Suppose a stable tree that has e3a02f3ecb13 picks up only this patch. Would
-SD devices then get metadata 0 from esw_offloads_enable()? Could the
-commit message note the dependency, or could the prerequisite patches be
-tagged for stable too?
+>  	__u32 dq_rate_estimating;	/* is avg_dq_rate being calculated? */
+>  	__u32 packets_in;		/* total number of packets enqueued */
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214185738.523873-1-tariqt%40nvidia.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215185434.389210-1-hemendranaik%40gmail.com
