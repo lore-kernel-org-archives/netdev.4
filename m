@@ -1,86 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445865;
-	b=F0Xn4+aay7SUPel85be/mb2s/bLkuv5CGFKOXb9ceNlSzjGx0HhlDZ+eEdnU0w1jIRTy
-	 PxjjKbO+laPZ+WjlBu4gsdPcdgmc7fOdNksZC2M9jJes1ovTDLBGLT9YjmtlSZY0rcHpl
-	 FupXHCU8yU/DQAb63pRrfnpvOEqvlTaHm7jV1evQivpYmneyiGKTNvAC765ORbcSbRN1I
-	 YIP8xtWhgrigsbYmxPWUOtCyYGLKbsiSbVpWxhmkHlzMJKNEk2hLelIQFpuMVN5/sN6Eh
-	 kwjscdO04ihf0KIgOysNZ1oBr/ueaEuGJIpUFpFq554/Nyq1+ezWrFRegffbnex/D8w==
+	t=1797446721;
+	b=t/QMLWtwUWTelCbrT6CvpVuM2TEERAWBSsxKPesRsiKz6pdGXrQK4wSMbxJN8jiSM/hV
+	 gTeDobA3M1nj3xbJA1zss2t/T+UQ34aRb/IAFDQuI18Rfeg7LqIZGj5dD74ilwvrHAbgZ
+	 z3juUHdpWl+8rdUcnEzmwp/4zmTIPSOICVSmjYYr9oIzMF9aZCM2E3VbGCJ3mYetIuQZH
+	 NH5yaF9lJkVsq3AEybtV8lS5IE/+03b+8ZYYgnY5+aI5Y6j2Q0zQs8hPkdoAF2HNY5njX
+	 pQgaTjZw9p0xDZ8ekpSF4METZP6pvtiXJBQINdEolzZX9HUbR9ynMMRhrZkdMKBmtag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445865;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
-	b=sYNShzBm0CTiqXFx/LTAab92zuvW0gdLkMMnUPNawi2+ncl+E/dRAAb6cQypljh+JomR
-	 /UfiGH9r8V4nO1xyP653MmVGVlz41Zeb3PdRv0uQp217TAu4xZMRMgNQjpkCfXeA62pZw
-	 ymrn6mdP4gL+sYfJXWEozQ8747g7Uwa7K9JjdbAkCHE01WJcDLjXQEpn6u52rv9VXK9Nl
-	 64FpdgaFs7y46h5CzbrP8/NZgn4WVu4v57URxYM6axv+cWmiyHSovleAe7G2ZjoDf8Kym
-	 SpY3KqnYxjQ4kwLZs015DMnovv6gsS/LxwX462Frlg/pHnxtkIKpc7Ei9dxp98vbmZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446721;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YX4b32AjoZn0OvXQlKu8rRoACnohNU9QiNTpBbeYNnQ=;
+	b=1Tz73okFba20w1uoFIVtV3ihKqK/H0sr9fiqUd6ATIBhwmxAYU2qWTKcGpRpy4U2qFJ1
+	 f96DnaHnNzIGo67HmFx506COsVcUEv/y76iE16yVfSNb55KS1l9psn0syyWa8y9J2W7Sw
+	 Q5H3ghIfXi79Y/1pGL/45kjvPkm9MdLGuKGy76rDpVJc9ycXN1mc1WjF0cjt96xZS9ZYu
+	 GhtamQr9hU6MBUbAPPdD2C2ZQnNBDg53sxeKB2uBCsDGXqqmJORuvtEEqdTGi1Tkw6LvN
+	 iqCbcvSLlQ4reNw7fhC1PTVHMAQgNmLFIrloqwjZU6egCErH4ZNmJLZ+U0SpASSaTPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiVJNl+Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6E15606A33B;
-	Wed, 16 Dec 2026 18:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50A9606A31D;
+	Wed, 16 Dec 2026 18:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f15cgY7+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ADA0A1F00936;
-	Wed, 16 Dec 2026 18:31:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiVJNl+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6B21F00936;
+	Wed, 16 Dec 2026 18:45:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445865;
-	bh=bi8fw5mIkx00XcuXpPnGLQ6jlWgAytYUdyfvaWXsc4U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f15cgY7+YrCAGwvS9V2vNNnuNPNip29+bjpSfbAQMkjoFsdg7l3vg/ob1KsTmzIhF
-	 r4rv8R1ziwVDGU95PREhqyc1Bry6j47Pa46qUbviaNdZ25XwKTFFR7FX47i8oJT3Ft
-	 PuUbEKPVkGY60ltVboS+5RZRbm37wi5kCzOWW4YIuXw6KBVreEXBbqXCjae58xTKlo
-	 8amUcHKo7J52bXt+n8kA6xz0gJPa2aURHBgaj/fkgdN8ZyK+HntIcxaf8mdeKGq2KS
-	 KRWhhKOJUBbt0JolDfi8EV/Yx7jq7Oieu2fNqylv/oNwbw6IJ6OpwcvXcjyGAeBY8l
-	 QaFXX03ZRHVRg==
-Date: Wed, 16 Dec 2026 20:31:01 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ayLY5T6-leJFjD6x@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
- <ax3ZG8D_fQjmP_ui@kernel.org>
- <ax8M1BdQYIepnxeh@kernel.org>
+	s=k20260515; t=1797446721;
+	bh=YX4b32AjoZn0OvXQlKu8rRoACnohNU9QiNTpBbeYNnQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MiVJNl+Qh1A+2EY/QZcX5zQQIF4PNtwpTn6iFkSZ5HfQVtiW9o4+KteUDTa9S39v9
+	 orWcLrBW1KRBFYlaw47w7psds4quHgexJYjo713R7t3svLPDQrYAGPUJRVKLXkMArc
+	 y++pN4r699uITF2Yn5Qhw+SybQTRVYEt71XkoNjTkNLis/ja8o2OlQgtvxT1r3/zk6
+	 YPGNOKUTTOmCy2DCyEEnpDGEjLpalfIwl1XBrSWNOdX7x3ceOuTrzMpAEiVwPjuwWD
+	 taNspmvvuo8G/AhcV/mPWVBBFPee0RAJx0CXORxnLtmArx4JwH5Owe7n8f34qQJM2E
+	 IjoJmYrRE2riw==
+Subject:
+ Re: [PATCH net-next v4 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+From: netdev-bot+sashiko@kernel.org
+To: wafgo01@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, hjf3108@gmail.com, william.zhang@broadcom.com,
+ anand.gore@broadcom.com, kursad.oney@broadcom.com, rafal@milecki.pl,
+ linux@armlinux.org.uk, bcm-kernel-feedback-list@broadcom.com,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 18:45:19 +0000
+Message-ID: <179744671951.3136.14138641871457980357@kernel.org>
+In-Reply-To: <20261213104515.2030408-2-wafgo01@gmail.com>
+References: <20261213104515.2030408-2-wafgo01@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,54 +68,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax8M1BdQYIepnxeh@kernel.org>
 
-On Sun, Dec 13, 2026 at 11:23:32PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> > > When an LKM unregisters a key type, the garbage collector makes multiple
-> > > passes over the serial tree for collecting live keys of that type, changes
-> > > their type to key_type_dead and destroy the payloads.
-> > > 
-> > > Let  keys and keyring restrictions pin the module that provides their key
-> > > type until the garbage collector releases them. This removes the need for
-> > > key_type_dead and its multi-pass teardown. The user-visible change is that
-> > > rmmod fails while keys or restrictions still pin to the module.
-> > > 
-> > > Subsystems caching their keys need to release them before module unload.
-> > > For keys that can outlive their users, move the key type into a disjoint
-> > > LKM so that the keys do not pin the client module. Reviews of the
-> > > individual subsystem changes would be particularly helpful.
-> > 
-> > I went through Sashiko issues and they are mostly. I'll update this
-> > probably couple of weeks from now.
-> > 
-> > No need for separate review better to fix those issues first. It's
-> > important this is now rebased and they are visible (and totally
-> > fixable).
-> 
-> I got the issues fixed I think. Surpsingly much had happened since last
-> rebase and this caused many mishaps but there were also mistakes of my
-> very own. I think I'll send an update after I have cross-checked the
-> issues one more time.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Please ignore this version. I got all the post-rebase issues covered.
+Low priority / nit picks for your consideration:
 
-As part of TPMKey policy series I've developed an errata-driven test
-suite for trusted keys. I think I go through this series and cherry-pick
-the most relevant reviewer- and Sashiko-reported issues and use the same
-test suite validate that the issues have been addressed.
+- [Low] The new binding
+  Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml…
 
-This will greatly reduce the risk of this being an unsafe landing once
-the patches reach the upstream.
+--
 
-I see this a bit more risky change than assoc_array drop and have been
-thinking how to have some "QA guarantees", and this what I've ended up
-with.
+dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
 
-The suite already in the TPMKey series includes also LKM life-cycle
-related tests, which I would add more for this series.
+This adds a new binding for the SYSTEMPORT Ethernet controller in the
+BCM47622 SoC, which is also used in BCM6755. The block uses the same UniMAC
+as brcm,systemport, but its DMA engine is different, so the binding is
+separate from brcm,systemport.
 
-Br, Jarkko
+> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> new file mode 100644
+> index 0000000000000..e42f324454502
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+
+[ ... ]
+
+> +description:
+> +  SYSTEMPORT Ethernet controller in the BCM47622 SoC. BCM6755 is a
+> +  variant of BCM47622 with the same block and uses the same compatible.
+> +  Not compatible with brcm,systemport, the DMA engine is different.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
+
+[Severity: Low]
+Should BCM6755 get its own SoC-specific compatible with a fallback to
+brcm,bcm47622-systemport, rather than using the BCM47622 string directly?
+
+Documentation/devicetree/bindings/writing-bindings.rst says:
+
+  - DO use a SoC-specific compatible for all SoC devices, followed by a
+    fallback if appropriate. SoC-specific compatibles are also preferred for
+    the fallbacks.
+
+Because compatible is a single const, the schema rejects this form:
+
+  compatible = "brcm,bcm6755-systemport", "brcm,bcm47622-systemport";
+
+That means a valid BCM6755 DTB can only carry the BCM47622 string. The
+driver's of_match table also lists only "brcm,bcm47622-systemport", so it
+cannot tell the two SoCs apart.
+
+If a BCM6755-only erratum or integration difference turns up later, there
+would be no compatible to attach a quirk to in DTBs that have already
+shipped.
+
+The description itself calls BCM6755 a variant. The top-level family
+binding, arm/bcm/brcm,bcmbca.yaml, already uses the fallback pattern for
+variants: brcm,bcm4906 and brcm,bcm49408 each fall back to brcm,bcm4908.
+
+Could something like this work instead?
+
+  compatible:
+    oneOf:
+      - const: brcm,bcm47622-systemport
+      - items:
+          - const: brcm,bcm6755-systemport
+          - const: brcm,bcm47622-systemport
+
+No BCM6755 DT is in the tree yet, so this could be added now without an ABI
+change. If the two parts really are the same die and the exception is
+intended, could the commit message say so?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213104515.2030408-1-wafgo01%40gmail.com
