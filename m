@@ -1,62 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457198;
-	b=VEml9/chsjt9BKxFwlnLPZNJMnJABDVFKtg5RMhAHNgP6Zz02jxQVhNd/8SOsWS5Qqac
-	 9F1/meshRTmxRNI2sviLtVu1mNfVMKQQi1ShWwZGOtmDgTpLCW+x1L80meUoIUwQGxBpf
-	 BGqjNx/IVlPakUoO91PreGr45p5rdyXXghuqQif/hoN1JSROUjjVUYGtcPg8b/+e4ydSE
-	 p32nHTBm4X8awPoLSAemaN24kD4xPZLzgqeLvqqtyoVT3SjWEpX/jhPUBvyThpZtnDKtG
-	 ZQynP6uIxJTUH3HxVFyVoVyjhv2FLSVsuSgNlVqNKxYDNZzO1qXcHEPluoTiohiNdsg==
+	t=1797457206;
+	b=TPPJnfrir7f6QZXgxDDiS4nxQrDRakRUJzPE8ctz11/zTgQAhW+jHMx3p2t3M2BCNSC8
+	 qNhkR3sC7wDeMg+fefU49HUKs1J5bm7aSMQt6YUeXus5MRwEPJqm514+aEFlVC5i9q3Om
+	 oRXwCZ00cXIOM8al26jOL1TBwEEel+SKIeCzqFQEEA7tn7ZuT/s8+lIlStHzEvXrLXgQ9
+	 nKZC+ClGLF/dOpxbau9JnMnFjM+Gs8sATXXH8H1d9f7Qk6XrEKH/3xnJ9ZygQrIWHxay3
+	 K7sVFQw7D9gEh7mZN4dYZ/gwJ8E7PmBFu+AuCKUEFwShll5reLj98Qi93D0zvKyKoIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457198;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=2+o7l3y6+pOsSLlwATpXqiTFRjs5+DbTu4tFWMGzgo8=;
-	b=rleIn/ec9KIUfiEP5dgnxS4+7mvy2BZ2Bz8Ee7fE3GxqgifIe3YdCw4rV3QpoeBoy7zb
-	 HPkaCICXDko0SDr5BatPssuMPn1r7RvCTSIoYxODaOtjeK/yLgShU7DBcF5LyZLcPCG3F
-	 LR/FQvYQcno9r83rI6KkiMURE+9vp6pZ4OH3qBNmybs+1s+3Tn7sHsYdZCm1FBxVF345i
-	 CI22ED0/LatvDFqvfpFa76jnbJjgLr4XhseXRcCNw0BvFmD/Q25dn5QtzOR22bRwqCBRp
-	 dhTJ43gaX0oTRKsnnaJL0qRcihPiuolVeMSaeuDGSYjFALOUcoVH/EkH25KnBaV4LAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457206;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nA8uW1Zyc2EWHaWGxPWzMBn2vc/ytRYF3EeX4Gr6aM0=;
+	b=LQxCj5m009m9kLsvauPWhFiEQTAcU/ykstQMoGJMqWOVGbgx1wpZyWz0FAhM1M+7i9nZ
+	 Seun98u/cR8ZfrdMqrA+msgPErc7SdtI11aMFTNrUhcaoM+2Z0xUnIHQejQIWW6XIhaWH
+	 q21WGv0ah2bwHTlt9CRhw/x9dAehGFKMxiVIJtFH/xmI55g6eh8rXTU405bqdVtnIqGlm
+	 e/2enWggTybCUNlLJwVgT2IP0Faj/EFot/In0w1doDLJsmufCskxaaYECGWBb3W0P4btn
+	 CDGR9MtYRV/J7UmCkDvz4P6C6+9oW+ET2ULU5XokPIMr1YGO4lQugqP1runTw1PweVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KFpdh0KU;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E35FC606A33B;
-	Wed, 16 Dec 2026 21:39:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E35FC606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsdT9wcU;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38DE606A681
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 21:40:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38DE606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KFpdh0KU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jsdT9wcU
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c525b413cceso23221766b.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:40:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=2+o7l
-	3y6+pOsSLlwATpXqiTFRjs5+DbTu4tFWMGzgo8=; b=KFpdh0KU2XP1OaQSXJg8E
-	XgDhkUfLIUn07swjU1pxJM1GGW1yog1nHlxT6Y+jlcE/pudiJNCaP75k5Y86qhan
-	OrPKRs37Co6JL5qk+uBwbOFt5fHdRdXBVx99XyRuqZKkLvsuoMHDsDPOINm+xVqC
-	H9mLAQBfjfwNlFjUS0Ir9A=
-Received: from jbt.. (unknown [59.66.223.33])
-	by web4 (Coremail) with SMTP id ywQGZQC3cgALBSNrpZHOAg--.18938S2;
-	Thu, 17 Dec 2026 05:39:33 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net-next] net/sched: etf: update parent backlog on expired drops
-Date: Thu, 17 Dec 2026 05:39:20 +0800
-Message-ID: <20261216213921.569679-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+        d=gmail.com; s=20260707; t=1797457204; x=1798062004; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nA8uW1Zyc2EWHaWGxPWzMBn2vc/ytRYF3EeX4Gr6aM0=;
+        b=jsdT9wcUNQH47AeLCdIY0tokKdXT81kfsT6kCU7vPkB7t1//gQ2kX+dEkXh2w40blO
+         L0Vqd1Ks0UdFZzlgKJQDLJM+Nl/MCbP1FBIp2vquifkHdUvdohJsJYa6xdqMMlkDI+07
+         9CD7muo9QCVJE2KRXEdMfjZ/BojEV0f0COVsDSQieEQeMxsCFTYJfCTZNhUD94JWlfM9
+         Y7uswIBAqT7nPP5PUKnNw3Pym68Z/Jhj/Bkk9Y/j6TXRpbHmTq6PXG4VqslfIvnmdsVz
+         W3J42+XOhcLXGn7Pna59t1+zJ8aD+/96QZ2CDUDShCrqxRFQJA/2vrxsub8da+MNaKJJ
+         g+jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457204; x=1798062004;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nA8uW1Zyc2EWHaWGxPWzMBn2vc/ytRYF3EeX4Gr6aM0=;
+        b=bt+5QTt2IHwtQT1RR9eox7Fpt63qCDx/3eEAEAfZA5snaIIyXKF9rk8OzbtCzPY8rM
+         txmIl+bSSUgi/ggxPnfaOBTCDfAQuFWjLvFQhlZUXSClMH9GbdMqnceqZ6b7U7EeC8f3
+         m+kBQZ4oFhKXN68RmBjxy45FhWWUPxnNdEnVITb261ucMZpYPidLHAeXshPniZMHW2VZ
+         eAqq3iiFdsRSB7rvU0FIwA4cNreoF683CHnyyRe6Sizvf0EZfy/YaOz7Al+C75tDhtHE
+         Ydqs+qxn3skR0fABrqn95vcfigVrNZy8ZRCX8Ez10zCHJ467QbDL+GlzVdZoDDkAQFR4
+         ZusQ==
+X-Gm-Message-State: AB4q+uEk8VZUvQi2Sgqk1NqZbvMzNMo2xSDf5ghrcf+GcCjXo1BeMO1m
+	oxhVZyHqVP7s1x37+63BOmxQo2cxQ5x5ovcOhy/8E6j5XpqBnixXYz5J+8KIKauc
+X-Gm-Gg: AZFdTZcNG5lrToj11jioT9Zk/x6SJ/Ig4sx01G60XOB89SFz9fMQABv4+PVNe7DtdPF
+	ItthnA2SKsxbUUSREXb2oFIJHL+7v2YfY0y55xyJtFWZx6gYK+S77onK43BP2MO5rr6QWfMQFaI
+	yLCEbuPeB3Fnj67NImmO4QfV0Iruk0oFmYdGcCOExJwWBSoPtEJkWakwO9l2MBKdhpSq7uqrBU4
+	0V3sVWIcOAJSKYboHhzUT84wv/9LOIM/K1DwUPVFtT+SEUwVi8ctstXqj1nq8ACQie1MZN5mY9O
+	Sr4ngmRMrH9AYOdAn7BKW5DTuJFUHnxx1WKVVw8X2RfBB1fQbWBEuCbpJa9Qmb/LXLJiHZqgDI9
+	smjXEf0asb2sLp06/O0yBlBqpPUk6RU8ZTj4o7ro2SJrxAh/Elzxr40pDtNbdnKk2V7kqudD9hB
+	5gVl1vdCQ1acPzTpE79N//JaOOPH+V4y86X6fiYCFJjXUyEpeNR7HftQydp4cAdpA1HUyNfqGla
+	7imkDrsNvGEE+qO+dhKjSMTGaCRomEfI2NttbUsaOi29NAWKwr0pQe0AtYGMpkn9QSio35UldBY
+	q3xHAntv2QJA78QW/hrEcAutTpDJtJtRpw5aa6RwbRQD9HpOSAPZMfkCyPs1fdobSmxx
+X-Received: by 2002:a17:907:86a5:b0:c56:6eb3:e06b with SMTP id a640c23a62f3a-c569fba06f9mr2241166b.13.1797457204283;
+        Wed, 16 Dec 2026 13:40:04 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb4d93sm113915566b.48.2026.12.16.13.40.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:40:03 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: netdev@vger.kernel.org
+Cc: sashiko-reviews@lists.linux.dev,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	bcm-kernel-feedback-list@broadcom.com
+Subject: Re: [PATCH net-next v4 2/2] net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+Date: Wed, 16 Dec 2026 22:40:03 +0100
+Message-ID: <20261216214003.273100-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179744672143.3136.16042228815257545875@kernel.org>
+References: <20261213104515.2030408-1-wafgo01@gmail.com> <20261213104515.2030408-3-wafgo01@gmail.com> <179744672143.3136.16042228815257545875@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,82 +99,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQC3cgALBSNrpZHOAg--.18938S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kr4kJFWfGr1xAw4UXF1UJrb_yoW5JF1fpF
-	ZYga17Gr4v9r1xJ34FyF18GFya9w47Xa43ury8KanYyFnIqFyFqFy0gFWayry5uFn5Ww4a
-	yF4qq3y7Wr40kaDanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQ014x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAaw2AFwI0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
-	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx
-	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwAC
-	jI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI
-	0_Jw0_GFylc2xSY4AK67AK6F4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
-	Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67
-	AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8I
-	cVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI
-	8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v2
-	6r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU1BMNUUUUU
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgYDDGsiRc78kAAAsl
 
-When etf_dequeue_timesortedlist() drops expired packets via
-timesortedlist_drop(), it updates sch->q.qlen, sch->qstats.backlog, and
-sch->qstats.drops locally but does not call qdisc_tree_reduce_backlog().
-When etf is not root and lacks TCQ_F_NOPARENT (e.g. nested under cbs or
-prio, including mqprio -> cbs -> etf), ancestor qlen, backlog, and drop
-counters fall out of sync with etf (for example preventing
-cbs_enqueue_soft() from resetting positive credits when the queue
-becomes empty).
+Thanks for the review. Fixed in v5 unless noted below (same points as
+the sashiko-bot review of 2026-12-14):
 
-Snapshot sch->q.qlen and sch->qstats.backlog before the drop loop and
-call qdisc_tree_reduce_backlog() after kfree_skb_list(to_free), matching
-other qdiscs that batch drops on dequeue (such as sch_codel and
-sch_fq_codel).
+- [High] .shutdown: added, it closes the netdev, so the DMA is stopped.
+  Tested with reboot while the interfaces are up.
+- [Medium] open leaks the new rings: the DMA is stopped now before the
+  rings are allocated.
+- [Medium] leaked TX skbs pin the sockets: skb_orphan() them before the
+  rings are leaked.
+- [Medium] RDMA_PKTBUF_SIZE: on this SoC the register reads as 0 and
+  ignores writes (checked with devmem), so I can not program it, and
+  the "reset value" comment was wrong. The bound is UMAC_MAX_FRAME_LEN,
+  which follows the MTU, and max_mtu keeps RSB, pad and frame inside
+  the 2048 byte buffer. Frames that hit the limit are truncated by
+  UniMAC, not split.
+- [Medium] IP header at 2 mod 4: RBUF_4B_ALGN is bit 2 here (the RSB
+  mode field is only bits 1:0). Enabled, the RX path skips the 2 byte
+  pad. Tested with TCP/ICMP.
+- [Medium] relaxed read-backs: now readl().
+- [Low] EEE/PM bits: no longer set.
+- [Low] RXCHK_SKIP_FCS: no longer set, UniMAC strips the FCS.
 
-Found by a formal verification tool under development, reproduced from
-userspace on an unmodified kernel with tc (cbs -> etf) and SO_TXTIME
-without error injection, and tested with a KUnit + KASAN reproducer.
-
-Fixes: 25db26a91364 ("net/sched: Introduce the ETF Qdisc")
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
----
-Targeting net-next without Cc: stable as direct root, mqprio, and taprio
-setups hit TC_H_ROOT or TCQ_F_NOPARENT on etf and this dates back to
-v4.19. Also checked against "[PATCH net-next v18 0/4] net/sched: cap the
-accounted backlog before it can wrap" (no hunk overlap in sch_etf.c).
-
-AI tools assisted with the local KUnit test and polishing the commit
-message; I reviewed the scheduler code, the fix, and the test results.
-
- net/sched/sch_etf.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/net/sched/sch_etf.c b/net/sched/sch_etf.c
-index aaafcf640b..338baa6493 100644
---- a/net/sched/sch_etf.c
-+++ b/net/sched/sch_etf.c
-@@ -201,7 +201,9 @@ static int etf_enqueue_timesortedlist(struct sk_buff *nskb, struct Qdisc *sch,
- static void timesortedlist_drop(struct Qdisc *sch, struct sk_buff *skb,
- 				ktime_t now)
- {
-+	unsigned int prev_backlog = sch->qstats.backlog;
- 	struct etf_sched_data *q = qdisc_priv(sch);
-+	unsigned int prev_qlen = sch->q.qlen;
- 	struct sk_buff *to_free = NULL;
- 	struct sk_buff *tmp = NULL;
- 
-@@ -227,6 +229,8 @@ static void timesortedlist_drop(struct Qdisc *sch, struct sk_buff *skb,
- 	}
- 
- 	kfree_skb_list(to_free);
-+	qdisc_tree_reduce_backlog(sch, prev_qlen - sch->q.qlen,
-+				  prev_backlog - sch->qstats.backlog);
- }
- 
- static void timesortedlist_remove(struct Qdisc *sch, struct sk_buff *skb)
--- 
-2.43.0
-
+pw-bot: cr
