@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429235;
-	b=yaaUI0UtjKZPq2uAhV8V7hZPRxO2mtA8OjF1LSdRHjWGXNt/8GUAgfvojHfdWCLOHA8A
-	 Z53mGNdBZpphM9C18KEL8vWgATr+edkx4Z7svp+rCMxyyIK27AI7Z5RjFIAxzLreKYDqX
-	 qAtj7GvR0hEaY7xGdlp+7+YUz+TlSSdIXeF6ml1fQJBzgmGFZZOmkoYx60oDPG5UY/BH+
-	 Yk0+PZd1C6Tl3p4nIlFm8mzoh3EAVTPA1RAbdcXDVFYP5FxKk3CGgjlAMdA9LgvP0n1fJ
-	 rv7ATCvZInmFo+20xyPFzIU5OkqVnyoVMJH7hC1WMDa77iygYSrT6UQvkPBqLuRFjiQ==
+	t=1797429322;
+	b=y3IOR9MlNVyHdSxWxxXrRr9sots46K/iPw8tqCSU6xCJZ+dclmlbZz45wzNss7PW5z3I
+	 vVgcrzT2trplHg3vfMtfLnSgp1n01TDzbCH5664T0OxS3nmY2BLnnzq+a7mPVNsUJR+aA
+	 wUn4r7Tol0jOXyA3mdz7VnfStWqvolXQ2hwlBTu+imfXtWJQMIxjlBvf6/0DG+HgR2zZa
+	 58rn7whDXoENbs7VyNkAo6Guq3RqVMzZ3j9gzN9Bbdz0pTGXS5QOEmWWCBZrN6gAoS5WM
+	 R/2lmzG0jw163a9MJFIGuJCUFXPbh4J+oTpwb4M3U89Hvw0Uf2H6APV0sU53E7uLZEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429235;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-	b=pUa7xYCBgml4AOBRdhNQoDJZHLGIuS1zXTz+Ugu68eAw4f4gk64BaTIOV+nFVJO9A9vE
-	 FVfstnKJhvwpTM3k/lYZbOtSdp/rZYtFdeEJnHzm5ooRvvTl3fRMakcUYHATQdaXjDOEz
-	 wQ/KElJwzxpeCfNk01NkJbaoqowgN2nx5qpUWqUwxtShKXff3zUsyek3YVTijFFYvh5E3
-	 gb60N0/qI+sn2/lac1RXrmbHFJ3LuvHc7BvgQBc9Wz4U/2GkrZWPn+cRiSD+sRFeF+5OK
-	 +wpyVcKjKE1IDInKvNjQxoX10+IPhv2Cs33pc3p7lD9iajK9zSCXDCiq69vsPSZAXRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429322;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tNnjSQPVdVMME1g3dxWgOiKpkiL8D1w9cnQE4wBKElQ=;
+	b=UBsSPxBTiAGU2zA06gp33nx0tMzOFiPjs/J4ZGjuWuOFbjISny9hwFYNTZFIQkE9VLAK
+	 SMYNNxtZPSIIOAKxZhymqNrOf/m6y5NHIQ87UYyFraLK6eBDXFrWRbfi8lYQY3KqOU2Ga
+	 ham78D/oWLZnG6+x2GmSj6kpJQ7ukqPpUKsJhEI9jiQxIL1yoQo1KUx054q0Tm2Rn/YEf
+	 KJ0nlrp0E/ByPIydvXEKawYO6Cc5pq/lzdkm+ai2FxhhI2RBJItF4Jq5KJtufyIziHfbO
+	 HfGRVSKjx9moJ0EemOVG0Js7D42X8f5Q26yJMj+jYdIA4dUMYC8rJybV+KQ74Tm4mTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=i+4IBebN;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/1aeS51";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70595606A324
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70595606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2743C606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=i+4IBebN
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a2761c69fbso3604078c88.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:53:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797429233; x=1798034033; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-        b=i+4IBebNuF9mC9pylOxst42YWG/ohYjcTIaTsKL4zdLVIvJSyOw/TZ2kpgyJ/HjJqe
-         8QcbFMkOIfcglIKM7fz3eeDLBVc5eWan3JJYhuT7XFIGvxxxM0s/BHqJIz/2ux2y4EU4
-         sxTi/3fpq4sZBxBguUKdr/QqyqUscaKdi5UxCFhPsSSxmc732mrC4fHUmQHAzEcApp2q
-         EbaNZ8EB9nuVs1kt5BfHN2dwO5SIk+mYkvkfqfcjIVMOPgmkySnhoIAFJ4ZmhsYkHvNE
-         SQQUw3U587dmW7A9WCH5fKLyD9N/AqzDPWA3t9WHXBAOcl0R/3H3v7e3phVhI2ak7z92
-         3KaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429233; x=1798034033;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u09Cx8Ragox0s0J4xLB9JXvxduwgh4Rt0CdhxBELYpI=;
-        b=L49tUmZ6YluANMTFGc8wGh3PIGrLYe0JxxAgaxvXBLxUIvcfoOvgErKNfyKXjcV57+
-         ytNzyKiDqj2ONHdWoBJUFCEkGQjtGrjKd7dqigDPK9UxKvEUhR/ope8UJtnY8PCDjttv
-         sHZkRPhjwokrVWB1ol+1zyG2yfW4JztFb2F9QCpIXupBJsaIoyhIJmnYN2POqPmYagj0
-         EKQ9C+N0HNsJgxxhOrD5ivWuXXUun1cg2O7xfFN+CN7kXXXP2XlMUF1FDG8sMxe0LM8j
-         xWTyBwXK1G7a7f9jWOZj+MDI9/7ucBTVj9FFyd5KzjVZZZn3elnhDCs8Ql8zKgbm0hFn
-         M3Zg==
-X-Forwarded-Encrypted: i=1; AL+hErEzQDKFicrUcb0rE6a5uWt9OgEwu800h68m0xv7zJNsQ1QLRPuljWN+Rhh7VE2NFP8kIQzqB8A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOXBAoiA47Jhl3s8N2H5yw+fEETBvLfYMfBixaTm7A8b9XWg4p
-	L3JoW5gzLfh287kVyznQVYZ8IAjVCowTRo8Ae6mH0CrVYpt/5JwEJwSk4Jat7sRxTH8=
-X-Gm-Gg: AZFdTZfyXquKI1YniayQUQ9GNVrGJ57HwSwuSopPGhoQJum6cPpbghdGNDd3YxmBuk0
-	TGn/jB8vvApl9KMYCthZ8tmSTMAbhBJWfDniBcgJQsHQh1wpKh3Sx03as6HRa1A7txx+6aS28A9
-	e3UxVatsCjyD70FQ+8sNoyWUqywTysJI/X2ZYh8Gn0f17434U9edibgFIdzZGWcTqOAHMCZPFjB
-	IgF3/BMuhq8yDQKGysykSWuBaez/4huaoY9hKc2jhYemn4EnBZjKOl7AEMVWeQtOZ45ZzlI/KFD
-	JE1BSTSPm8GhOHBV+MLgXIe2td+wTMh7W1LV95Y/O5cna5wqF0liNJ8Q9Td9OlfY7hKLU+tnpzT
-	xkvTGaf/0q1djRxWzovlTspKGHeRkJwlZUYo5s7z7tMODO9hw0GqPIzm6X946ZYBCFBNS/Sw+XW
-	cLYsT8Lhzj/ZwVhkMsTg4aGIQiTu0S/LkN7qhCMwz4P73+R4VPa0h0TriIzd6Viv7p2n2Qw7SGU
-	Kt9FtZAU6DaRHnxzT+CXQ//oF2eJbmDzd+BwRvXZFmzdZVK4Q7uvLmoCdbkB6LJhR5nN2dnt7Dm
-	2e3p6JIpzpKlhQy7iQ/1nlz2eDEClgq5rkNeoYCme33CCHNVYxQM1phFS0teDEk6Lf5jszY6uO8
-	55HIY4Aj5Uk1dYmLTV/CgP9oOF26ur5U+kufcWe+AJX4abMdj2vSELKicmJyxSvOEk+IM3A==
-X-Received: by 2002:a05:701a:cc55:20b0:167:d73a:e994 with SMTP id a92af1059eb24-1b859cca970mr2933793c88.24.1797429233401;
-        Wed, 16 Dec 2026 05:53:53 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm11214073c88.7.2026.12.16.05.53.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 05:53:52 -0800 (PST)
-Message-ID: <f3de0730-41b5-4d61-9143-e99f032ba392@kernel.dk>
-Date: Wed, 16 Dec 2026 06:53:51 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/1aeS51
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82BBB1F00936;
+	Wed, 16 Dec 2026 13:55:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429321;
+	bh=tNnjSQPVdVMME1g3dxWgOiKpkiL8D1w9cnQE4wBKElQ=;
+	h=From:To:Cc:Subject:Date;
+	b=N/1aeS51R2TxEZDfADAfwP9R21RQL+5WYH3H4cza9YZF4gT9jGhU//kUXvUd+LVts
+	 pkvTGLS4BzsRYsNcNKcrFTlvJgWnUj37WmTe80r1KegTrMvNTBaQ3urghB9BHrDUji
+	 BCBXpuI68dyM6rH9dyROztV89d5tTAOmA9pmNsVq0tjFmXVTrONW4kRrPslOv5YqpK
+	 Ud4Sg3LIJ2JaJk0sl1s3EBBv1gWHgRvxvkY9VDLXgsUPC1cgePjTIEu01qx9XEv2c8
+	 P8bl29/28sL3urzYlCQg5ODj8VjWjWYpaJ2+IbQyAutLwmXTgzoMOyqe+VZtK+9n1T
+	 rGsdqyQZZCLyA==
+From: Eric Dumazet <edumazet@kernel.org>
+To: "David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Manas <manas@hacktron.ai>
+Subject: [PATCH net] tcp: do not WARN on MSG_PEEK with a huge SO_PEEK_OFF value
+Date: Wed, 16 Dec 2026 14:55:17 +0100
+Message-ID: <20261216135517.262000-1-edumazet@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,47 +63,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-To: Christoph Hellwig <hch@infradead.org>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>,
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- Donald Hunter <donald.hunter@gmail.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
- <179666322281.13885.3137418719651229732.b4-ty@b4>
- <axgM71ja7qe_czQG@linbit.com>
- <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
- <ayKN1cY6Dqw2z1Vm@infradead.org>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <ayKN1cY6Dqw2z1Vm@infradead.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 6:10 AM, Christoph Hellwig wrote:
-> On Tue, Dec 08, 2026 at 07:06:48AM -0700, Jens Axboe wrote:
->> Either way is fine, I'd probably prefer follow-up patches for issues in
->> the committed series, and then when you do v6 at some point we can
->> replace the series wholesale with you having folded in the fixes.
-> 
-> Eventual wholesale patches would be very useful to get a new full Sashiko
-> review.  Right now it has so many complaints that looks valid that it's
-> hard to track.
+sk_set_peek_off() accepts any int, and tcp_recvmsg_locked() computes
 
-Right, but we get wholesale patches start of every cycle when the new
-and updated batch goes in. Mid-cycle, follow-up patches are easier to
-deal with for me, and easier on the mailing list too rather than get a
-new big dump of patches.
+	peek_seq = tp->copied_seq + peek_offset;
 
+When the skb at the head of the receive queue has been partially
+consumed, tp->copied_seq is after TCP_SKB_CB(skb)->seq. With
+sk_peek_off set to INT_MAX, peek_seq can then be 2^31 or more
+ahead of TCP_SKB_CB(skb)->seq, and before(*seq, TCP_SKB_CB(skb)->seq)
+is true. An unprivileged user can thus trigger the
+"TCP recvmsg seq # bug" WARN() [1]:
+
+	send(c, "AB", 2, 0);
+	recv(s, buf, 1, 0);
+	off = 0x7fffffff;
+	setsockopt(s, SOL_SOCKET, SO_PEEK_OFF, &off, sizeof(off));
+	recv(s, buf, 1, MSG_PEEK | MSG_DONTWAIT);
+
+There is no other consequence, the loop is exited and recvmsg()
+returns -EAGAIN, but this is a problem for panic_on_warn=1 hosts.
+
+Such a peek offset is beyond anything the receive queue can hold.
+Only WARN for the !MSG_PEEK case, and keep leaving the loop, so that
+the peek behaves like any other peek past the available data.
+
+The report came with a reproducer, but does not state how the issue
+was discovered. I ran the reproducer in a VM (virtme-ng, unmodified
+kernel, no error injection): it triggers the WARN below. With the
+patch, the reproducer completes without any splat, and recv() still
+returns -EAGAIN. tools/testing/selftests/net/sk_so_peek_off passes
+with the patch, other kernel selftests were not run.
+
+[1]
+TCP recvmsg seq # bug: copied 928B3BB5, seq 128B3BB5, rcvnxt 128B3BB7, fl 42
+WARNING: net/ipv4/tcp.c:2743 at tcp_recvmsg_locked+0x17f/0xab0, CPU#4: K-032/885
+CPU: 4 UID: 1000 PID: 885 Comm: K-032 Tainted: G            E       7.4.0-rc6+ #4798 PREEMPTLAZY
+RIP: 0010:tcp_recvmsg_locked+0x18a/0xab0
+Call Trace:
+ <TASK>
+ tcp_recvmsg+0x70/0x1d0
+ sock_recvmsg+0x97/0xa0
+ __sys_recvfrom+0x103/0x190
+ __x64_sys_recvfrom+0x24/0x30
+ do_syscall_64+0x91/0x550
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ </TASK>
+
+Fixes: 05ea491641d3 ("tcp: add support for SO_PEEK_OFF socket option")
+Reported-by: Manas <manas@hacktron.ai>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+---
+ net/ipv4/tcp.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d2ef90c397636b0ccc93aa1db0ff987..d1a564884c7287e2ad8562223f853b810347ea41 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -2738,13 +2738,16 @@ static int tcp_recvmsg_locked(struct sock *sk, struct msghdr *msg, size_t len,
+ 		skb_queue_walk(&sk->sk_receive_queue, skb) {
+ 			last = skb;
+ 			/* Now that we have two receive queues this
+-			 * shouldn't happen.
++			 * shouldn't happen, unless MSG_PEEK is used
++			 * with a huge sk_peek_off.
+ 			 */
+-			if (WARN(before(*seq, TCP_SKB_CB(skb)->seq),
+-				 "TCP recvmsg seq # bug: copied %X, seq %X, rcvnxt %X, fl %X\n",
+-				 *seq, TCP_SKB_CB(skb)->seq, tp->rcv_nxt,
+-				 flags))
++			if (before(*seq, TCP_SKB_CB(skb)->seq)) {
++				WARN(!(flags & MSG_PEEK),
++				     "TCP recvmsg seq # bug: copied %X, seq %X, rcvnxt %X, fl %X\n",
++				     *seq, TCP_SKB_CB(skb)->seq, tp->rcv_nxt,
++				     flags);
+ 				break;
++			}
+ 
+ 			offset = *seq - TCP_SKB_CB(skb)->seq;
+ 			if (unlikely(TCP_SKB_CB(skb)->tcp_flags & TCPHDR_SYN)) {
 -- 
-Jens Axboe
+2.53.0
+
