@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797414000;
-	b=5XhDrrWcF/GrMKZGcv0zsizZ+FpJKTRPpKka3iRj9IxGrM75KPXJtNCf2itXju5puR/B
-	 oyvoUNPm992m70WXsrjCoMmxEJyeR3KUYUIF412YO5zvBPFojTUQz1dDjQmrx3TmFQPXq
-	 3t85ASRl67P9ut+Ao6l0IUjmcuvFfrpOrzzZUtDEBpGS6T9YhdPoc7poHPxFQTGxtmuyj
-	 JMbMgVu3UMKHT23LXwl3xGfsgdB3TfCWerylNSK279PY73A1IPokZR6k2I7AX6CsKkrhA
-	 /i/U0RhtblyWwPdBGbpHW4SU45sSZctnXz35Me8MuFdfgVX5we7UDKIx8aLH/loBsdw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797414056;
+	b=HJHfnA7ZXHPhzGU0SpZPtXV45tz46JFRT2/sspb+iBJK5wABE0AbRyYaLN5rTBfvi779
+	 3B6DbbU31i0cDOjTtqgEswUL3iGBWOefD+lQY1ynNCyGrMu3ixB8k9g53wOjVIvnDZPD9
+	 rB1raj6bwOE+hGUdhcO5yxIha2d0kew/Z1b/ejpHsizOhwB90rwd2q9syHt6acZM6rboP
+	 8tXJ8nLEfcM7Qb81KGn2NprTRejgvteOlTS6yKt6rknL9CDt4kG+RB5AbRu0wtscnevUG
+	 cawfpTvUXk5gC3SSn3MWub35RxCq0+H0H7FI68fByovFuwjjVy7Xt3PbIstkiginjxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
-	b=4X2+1DJoNU8QONhhdx30uRQQLNcJHRXHQFVFUcMzaz0rJ20DjJGONkamUdoyRoNNjeTn
-	 kwUiMgiVrMg+YX7pIJjjWyZ0No48F1XZ4xjSK+Dazcl7s3xTb/iME9yhjr52L0fO5LSBi
-	 4H3CTwz6pgVaLs94CfqO8tlqJlrMWZLZX0iglXuNCghcLAYMGERrzkpf2hjnC5Y40UUdC
-	 E8F3eRwtBs6SAZqpSOsM8nmT0UszE/YsDKZfQN62nXJ8Jlh1hgOAf7BgFTQJpFhwPKt8g
-	 89RrzH5yallT4/zFLuu/XzT+P9laKOhNkjWVOIlzTc25YVqLCia8arc/Wm9CMZ9iYJw==
+	bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+	b=aOmRdJxNbZvFydzyxIpsuqZJ8Wxmi64o3++8SpZKxAesZ8SaytyVRlFQlhogn6/heebf
+	 54yqaguvJ3erqeoPPiMFkNBa+5wRs9UmefHEPSf51/BuwLeoSHyL1Tge3atA4yyKED+Su
+	 VCLkp9LNN5pNWYiiORSqG6Kc5nWf5QRpzuHwdGS0hOX+NDQRkuL4XAH5hvhI3bosd/ZHO
+	 ITzTvaXS5HoC1tsezTQcwX8sfwryxBHW0HjwsKztWLLxtS2tngOQXM1VyO6vsds9lybb0
+	 eTcW5344TivyYh4c6q/IyIs/5W500N/Q031Jkcxw2i7YEL9Okk1yq7NNJMdZMznjWxw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XCptZzSt;
-	arc=fail smtp.remote-ip=209.85.214.178
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWRJ5mOr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
 Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407AB606A322
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407AB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C01606A322
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:40:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C01606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XCptZzSt
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so47035ad.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:40:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797414000; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWRJ5mOr
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f048bc09d7so41805ad.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:40:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797414055; cv=none;
         d=google.com; s=arc-20260327;
-        b=duofzPC55vf/6lKszSOfRoEmROE7bN61KNkdliEzk/XM8SGHwFIZRSf6qS3qAPfCOR
-         LMF30httTUu1iWxtZh2G8TQKEJidtZ9lXgLveJADiwGPcCnTdXbsq6X5ppc3LIb+9S2T
-         iw2AQslSJ8OCk5VyRYVrr+GpJg2Z5oiX+cEQE0/CAI0BAk2mbVWJ8hH0GPNwT/9BdPj/
-         kC0Yi83nsNSZGq/hw6NvHbR7hW9l9tMs64UUtWquhPF9/mwBTUECpAvvXp9JhXz/G2o+
-         dwc8rD4ZvO+ShaL6A2hzgWHoQ2/P1/k8bhXIDkBKm6FzSxs/oPCeKdQDDx3Y2OWVtYwe
-         Px8w==
+        b=WHvd9VEJQS42xw7m5K2E9WTiIkRmujmCKtyCNQAAuX0Sy4ykBbbaPXlArc3T5mM3ym
+         SwgLzsto6NWNu0eVN3nmR47rkYI51J4ITij0eUq+Uu3vgiHYcBzQwqNyq/BGf/reYzu8
+         gFB1GqiF22WmXbFKMl/blStc11X8LcEUR2ExicS4dEGAKCrLS+pDEiqIr7LQXN4i1j48
+         WFgOdpA/ipRRKwlGD+/Xzf+gDRftQmhqtwnNzn83ymdn6auLbRw60oT1lfpChaW/d2C/
+         9nchHGAeAal+5/TWsVA71GBat1kTalK+cP3BoJ+4AaRVZbwtCYXIp5te6fv48Q/SH0hU
+         PN4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
-        fh=nMKUiSPLUh/6dgPwKVVsmQy/hVn4QRe1oPwgGiQPv/Y=;
-        b=PInFALjJqmFl93qzZZnNXQD53AjLqjcR+Gn/np7wakQ3AEQj2njhPHKcMhldQAsZoz
-         ZIevcxoeU/KwVg1CvcmDBsmAUtsMRre+iXlrsk1kNcr5p2fWPBui3Um0MzERjUs1Sxs/
-         GrZhnIUg3XkvpRcGFB8iwTxe46qvXgav4sz34EVtW3ENZhO/q2JlBH0ML5z1npjj2Udb
-         +BHAteYAR47kAgeR4t7ImXG9kuTIPepbCkLHhUuOFcWEUZAA/ydqE4E3rd9+UBjNtKab
-         lIPY3tkpT6P7QKxFiRpx1EeqK+Y8L5N8BIn2NwcJ6friIR1OFEakptouixHiXIPjuddY
-         OhSA==;
+        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+        fh=yQ+RaFL6gpmA1ea81nJbqMsStqt7MNpEZIYCbqFz0jA=;
+        b=Tvvt6aSRMCHFcWsO5iV6YD/r36he2eRDDyDloel/t5mnMqKeJMgcJ9TRJHAvT+1eY8
+         6CAucTcLyZ64mwlYNFcqHJpthVS42mI1qZzaqJc6m94NlZaGGfFrWhtV0MTksQJOIame
+         hn5LYWTE74bdkCjcxicrjiMo2XVTZ+JqjNLQ+liOjOTxI+vRqw/pyMmKaleGvub8RJ+8
+         8d+MqaoR3tmWAXfoEc12kwaCJ8mAD2EOg1yueo31iQ5+dS7HPr/zj+aAxwVmbBKpHYBo
+         j+G/uTGFY6WwLL0e68fKbVWrfnxdx8uR67Aru4C0abDbyjWJ7fX9E1AQg3ZJOghGd0UQ
+         WNRQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797414000; x=1798018800; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797414055; x=1798018855; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
-        b=XCptZzStC1xMPYf0LCP0+juDOfOpjRyc+09+aV8tHbJIMFYuT4GQN08F5MhvBz0tql
-         ElK5g0j5xocPNwanKOc81+EGPN3DoKCkarpjFJdmIFvv7RXg4Grh7rkf5A54PMCH8/PO
-         S2VWpLzjFoYzREsj88O0qIhCE9cUKQg71ux7mTlcwqACaPv6y5izPl+U6cI6U0YH16Gd
-         Qo42YmVWkLyAd/G0lh2RIUPTGJ0nq/Bdis8NfiCyNS0DwjxOgHGS+NQlIC8dhFaZyQZf
-         5Vh2kJKlipbSzhuNQ7z9OVRU87DfVPD3dFfm48su84ObFSYvYi8/OU+ZzH9f2B+oikui
-         Si9g==
+        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+        b=oWRJ5mOrMydC7AEtvy0mLKx5tr6enqwgiclvAV17O0bAQ3hcAnWRXvbE127Lf7XlpS
+         fIU6g3w2PhjG6PkBtdc0/L6k8j7NiH6fw7nAUx8W+sDcPV5sXxzdSH684GpbLAjUbQgN
+         oSIcycAewGz/KQPRjud5aE8igDvsj91+NwjLRmQVthNNLx2MIHcZTuRVQPb/4Holku7n
+         V7HEOtafZlds6hwWtVxVSB4+W613p1sBXl4j11/RMd3TB9IgTTdfmM5tsNJFzH52UE/4
+         3TkzAqAcWS4S5uH7xJWhfJcpfp8sXTYWAqks34eFKR8Jv16TV9f2jydSz5bvAcEsGV/J
+         +xYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414000; x=1798018800;
+        d=1e100.net; s=20260707; t=1797414055; x=1798018855;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
-        b=z73NNjIR/n92yASEnzyQA915arfqV5hAyr7wGVWylzK9T8UJz2XhUisUqZoX4SmQUr
-         YM6sq1wgXhvjSBDxYFOQENTxlovD/gXq9zwu/sbyegv7IBXIokx9SCRuQiqqLsMzLg4l
-         J0VKNqCPyruFIUR9Uv377A0RLZIAAlrVljM97UJ9wBNZZc0gyYh9LHiHPCbTTuYYUsfY
-         iOaSp/Cy9MxeV71hmsV712gquXzfKsQ9fT+oWqVe4vmaF2E4xarqCkOXWy/WPrj8UMWa
-         wVnREbvg+rN9azHumWZJ6oSTWeqgnH5AZpA64+HjfL+1N6nuNIz2MoWH/RrE144XYAhZ
-         lzlw==
-X-Forwarded-Encrypted: i=1; AL+hErH9MZW77UQtyFOgWg2jg+cgVMOn57v2mEEjZjwRJmZrP0OGSO1KBVYChcWXGKylmGKA8ywspOY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTF541xmD/dp9RPWQLtqQYGLpW68uQq8Q7kr8On9dxE2J8KvO1
-	scO/+sO3OZDYHUuNFid/WXHnW8PkOCVCO+ai46wdgyXhrQgqQzs0sZoPR9y3HX123xnBc0paCST
-	oO+0/VDX0L5As4MxeuGLl6K9cihKxCUSnc9ZCyj/N
-X-Gm-Gg: AZFdTZfhFAMCwxcZCrTyqLyDQZbe18OVpyYvEci+81Cl6Vs0rFCoSehZZuz5GFu0Nox
-	jgPcvCu4qWs+5alRp9ja9Gnat73iHGJGhP+exbynpzItU7H38BWdsK6yDNTuf+KficvhE8HNVlM
-	TT7G9pO7+zfGWALkJ7ShHPctUEx04xdo0PGbukTHVl7ObOnZnII7mvLgS2EclWiECcGMAzXOJ6x
-	b9jALXm7cYqR+M2WvCwlWnNa9TmkU+anW9zIN3OG5FYEQz75UnBz4r4uD8RL596zmozMxsfJQ3M
-	rAZicxo/XDpaX9i3LlPGk5BR7m1m0Fq8a7ayFJgN4bqmu/ldWmBfa42kxT8u31s033DS27DLKNx
-	VnNDrs7mPGqtSL0fKDPmi/PTkBhdirpi8Fjb+VmmKkkUm6+AypNJduwJ0emSUcDBVqYd5fb4C3+
-	myQNBkdMdMmOKivH4a
-X-Received: by 2002:a17:902:c942:b0:2f1:b893:6697 with SMTP id
- d9443c01a7336-2f5206a11e5mr2232895ad.22.1797413999036; Wed, 16 Dec 2026
- 01:39:59 -0800 (PST)
+        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
+        b=AqF9ln2TqsT785QFv5CLqxjsc5z4oon4fPIjyDH4ROGA7OnttAPX28nMEKqwLxXai5
+         aZ25fwffq0jVbHiasSL/sgykvgRjEntDCxTBdnXVi+P28+9ifGyMto4CJQTPBdsw9CwG
+         ylBrkzrop6pbKWXOrrWLa03MxlMv5Qk/kWrNy669WW1qgxNBjiYoLZ0Cpahn8i17R9qa
+         ZJnFTZHlK3eFjTr4ekrvZXBE7fxzIjzF1ld6SNgHpTl+gqh28Hr534kzwAhNDlbNCqMg
+         giV5dsmL4keuiqypEpgEGWYukLwwmC2v1IFhSka/yuzwyhutn84FplhqKQtN+Wg8jvwh
+         WMXg==
+X-Forwarded-Encrypted: i=1; AL+hErGXqqMo9e3C1NNF1VbqvXTnxwCEJdL3WrEYVXJEwnKtWV9l5Mmpu4epOJ3cyRgz2PElDC1Rd1E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPBODyiVQ415115533bSDDtDXUfJila+XUpkb2L+Ct2UBEsSWK
+	hWapbUo5xbpozRTcw4bIm9NormIxfHcNWCBsk+6uFQbrd3hJgrPEzrSPzVJXGMA4hWJBQCA2YiG
+	mEmDRXU1Yg29kbFP2Nh7P+69+imLwDqZwrPgJd2+w
+X-Gm-Gg: AZFdTZdkTTfyJa3zWjp3eOqaDDOfLp5pYfv3tcLi9Ceau/wHrpG2ha7rEhg0BJMyFgT
+	GjmlkOcHMvqu+5RBicoyRHlcefQ+66yEf8AtRae5qp5lk6rX1G1MnFu0GDD2Jl0zV1fMrV01VDl
+	V1re1zrVfhv/ZkLOSU2usb65j9cpZkmHFRpXSQ79WGKk0IFHr8P5k5hL1UzzoixTPSTM32N6BNd
+	cmFgssmvOZQlscCVVL6pWpW2LoiyZAPN4UoQVK3x+N6oHkg7GloV6TPCjhruofbJVmjdrl/lV7f
+	JZfZQ68jghRAnVNLqt5+/V3XGkP4xOa4TUzyISefwAVcpYX970gioaPtRzUTyb9grskc6I4Tsmu
+	gYzTRr8C7HrAhELP+Fz2BHKt/f2ia93SKgh6ezehfnULt94tqEPPMN7P7lqTfQIqZqtg0s9HM1l
+	OZxM5f/GwwjFaLsNPg
+X-Received: by 2002:a17:903:3c66:b0:2f1:b89c:159f with SMTP id
+ d9443c01a7336-2f5207c69a2mr2101775ad.36.1797414054483; Wed, 16 Dec 2026
+ 01:40:54 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,14 +104,14 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-8-stani@google.com>
- <DMXRYOOJPIXS.1DIGZP64RMRLW@gmail.com>
-In-Reply-To: <DMXRYOOJPIXS.1DIGZP64RMRLW@gmail.com>
+References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-9-stani@google.com>
+ <DMXSBWB0425F.1NVVQK5JZ4IIW@gmail.com>
+In-Reply-To: <DMXSBWB0425F.1NVVQK5JZ4IIW@gmail.com>
 From: Stan Iliev <stani@google.com>
-Date: Wed, 16 Dec 2026 04:39:47 -0500
-X-Gm-Features: Aa3M54qlSj07sMOSVBR45rLizYNO1WAgu8ooARcXO0YPIzL-EOu0jfDRXrGF7tE
-Message-ID: <CAMGmCKcrgigM83HpKFm2E=EO0V2Z5Ae2W-Sz-Q3Ok_wX-CYq7w@mail.gmail.com>
-Subject: Re: [PATCH iwl-next 07/15] idpf: psp: add support for fips compliance status
+Date: Wed, 16 Dec 2026 04:40:42 -0500
+X-Gm-Features: Aa3M54qY6-cektZw0Qbigs2wwjTeg9GXM2YNv39IWrWePd2hUxFbJ2HOtUjM0XM
+Message-ID: <CAMGmCKfngRCoE8bYyNWtUH51NSO_Q1nr6X6DFbWVj72XaefpzA@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 08/15] idpf: psp: add support for psp rx key allocation
 To: Daniel Zahka <daniel.zahka@gmail.com>
 Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -126,42 +126,14 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Tue Nov 17, 2026 at 3:40 PM EST, Daniel Zahka wrote:
-> You should think about exposing this with a netlink uapi instead of
-> making userspace parse it from dmesg. Maybe PSP dev-get.
+On Tue Nov 17, 2026 at 3:57 PM EST, Daniel Zahka wrote:
+>> + if (!(spi & PSP_SPI_KEY_ID)) {
+>> + net_warn_ratelimited("%s: invalid SPI %#x\n", __func__, spi);
+>> + err = -EIO;
 >
-> I would also suggest moving this to a series after the PSP
-> implementation. It doesn't make sense to have the PSP driver API
-> implemented over the span of two separate series when stuff like this is
-> in between.
+> nit: seems a bit defensive not to trust the fw to provide a valid SPI.
+> No issues with keeping it around though.
 
-Agreed on both. The patch is dropped from v2. I'll send it in a series
-after the PSP support, reworked to report the status over netlink.
+Agreed, I'll drop it in v2.
 
-For the uapi I have PSP dev-get in mind too. The device returns the
-CMVP certificate numbers of the modules which implement the crypto
-offload (none if it isn't validated), and the list doesn't change while
-the PSP device is registered. So a nested attribute of the dev
-attribute set, filled from struct psp_dev_caps:
-
-  -
-    name: fips-certs
-    type: nest
-    nested-attributes: fips-certs
-  ...
-  -
-    name: fips-certs
-    attributes:
-      -
-        name: cmvp-cert
-        type: u32
-        multi-attr: true
-
-absent for the devices which don't report their validation, an empty
-nest for a device which reports that it isn't validated. It would show
-up in dev-get and in the dev-add/dev-change notifications, without a
-new op. Does that look reasonable, or would you prefer a plain boolean,
-or a separate op?
-
-Thanks,
 Stan
