@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416630;
-	b=3V+eJ/jVdvp5wouu+xplXFVTiX8VdRmL+JeHYgWE7lw/rAU7dTPArzG+XVMQCEIPo5k9
-	 SonJ8p9IgTbjrW6HraT0eXdyy7ybGSE5msUKqU09D1ejjPtiQuiqd7gxhJMaY6lHERqKh
-	 zwfMQoGJOs4s2bYPt/R8y1AQzWudgKlL+ItxZw4qCP12TNCkOYXx//msEFWdz8pE/JYT7
-	 VBuOsD6VSyf7M4uUSz+JHGRJ0oWW2Wm5TrByQ9K0MIWS8wwmVRDiQIs8kkfVHoqeEDcm0
-	 US9dbCrvTN9Sw5C8y3j4QE6mZqIvDswnlcz9GaXgPr+a59NFtem0H7IRY/NSnaFblCg==
+	t=1797416625;
+	b=Sh7l+nez/N4Pepj0DGrbi6ct4Z+BsDEU/A4iglNe/o5RMxOKRk0KXzDyeuH8j14RRBRF
+	 lQ4LQl7I8f8D1SsBQGMF4aykpB2NrAhmaGiY1YzI3Xm7GRSI125H3J8gDiVgE/Q+WVgET
+	 up7GLlVoNnCSXRAVQBgAJmfDbQya4sGIIWRewlhLIxveSvmGGyDnaGzfOiOSbcWrXSGXw
+	 kIz8eEc0mjt2bI3Nzgm1NWmVon1bRJdWyZxcglPtalmxn/YjvGxWgqIVdYYGZgpEf3vg+
+	 AbBtGpP2fuhoCxiLxZB+vlffMW4/dp6dr1TOfdP/87DThFa0NBQahMXNObMkpqZfz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416625;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+lGDgEBIcNbwCZc4DshLmQn6g3qKwcon/+uSDYGs7QM=;
-	b=lf2/zRkT25h+4pWOdW8Do9QAUKxyb7TsCVCjleHKhzIFRWpYKCgLBwGl9NdNHU7r7E9m
-	 P62UaahJ3aMeB5cSDg6AvZLdSLBP/NvYGPxAubTT737tP/rvsiwnrHiaWigdCOerMQl9z
-	 jHqhSavSzgTqUy+Xzdn7JXzCe3Vbtf9TCpATRjwQv7yTiAj44SBH57JePfJ0JafafiAjw
-	 tRSkKjv1h1QXRYGd9y8kEvjQCzTmeBzySlDJ1lPiiLJA+HRUbcExiEnnkKlNiotvdvUbI
-	 /eeLr38tW+mQAblxEi05QuGiK630EPlp2EwtTONU4kXZhR2qFRzmt7eUxtBo8kh0gWw==
+	bh=fXKI9BfCUDO2ccvpMv03sY/anIe1CIu+NxmprH01hyI=;
+	b=gALbJ7pLdtOMesaBlyctkuEhFtm1OCZFgBC56kT67VuCbMiGQ6E9vlseuAA6ZZXyaerx
+	 GTF+5Z5glgNO+SC+HFTyTeGuJjRVG1YoUUXRb+/hYbr+0sB6BfPC+FVCBOk9QkrJEC2h9
+	 /Z+ft9zFGYoPbFQax58rs2ogyNxI12Nf9bI087H0jYa09mwkYP7FmQ5wjdnYXkWE1MAGq
+	 I188Wf/wcTOCiVlgVg9j7kj5OeFbucE+x+8C+D5FUdXVOZ3+1+iOromE4f9VZhq3mjpVl
+	 1AL+YftkzvXJLUrrIL2uQX9k5BN5LI8E4EhYLLvm8j0IBZiI3cG9XWwKxJw6/8xffbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AncmwJkI;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PezXPTmW;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEDD606D6C8
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEEDD606D6C8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA5460A3814
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA5460A3814
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AncmwJkI
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-560471cf7afso3931cf.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:23:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PezXPTmW
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-560292e4c75so34961331cf.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:23:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797416629; x=1798021429; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797416624; x=1798021424; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+lGDgEBIcNbwCZc4DshLmQn6g3qKwcon/+uSDYGs7QM=;
-        b=AncmwJkI/TDqaad5qJOqE4nrdeUfIShXSUTgMD5h8mBG1n15yhei7ENWu8G+AkmBvp
-         SQB2xFVgo/019jaqnRtd7UAyurwfbbkeb9F1bwBxizCfBoYcwPUqaJEtM2Eqx3Ziwlbs
-         tFAsmkTVNb7lvph/0QpvGulDQ/0v0jTpHORYaLrNp8ZILY1Qrpu4rrHPEPRDCC5o/CAV
-         3YbIUPH19NogFd9pTWjsF4I2J1nZtu8G1fE84HQpWfUXb8XqB2qwxZGAyUF3m+98kZ7X
-         mJlMp6mUBhWvYI8zRH4Ph1ng8nCrWjXdp0IzZWsMtE3KBrPa5/kByYVHQar96PftZfrP
-         A9Ig==
+        bh=fXKI9BfCUDO2ccvpMv03sY/anIe1CIu+NxmprH01hyI=;
+        b=PezXPTmWiDChaygJXz/VCLwKWyetscVgwZUnr8F+avvGEj+NwVo/BDGeOSr04eCsyo
+         Iz7zktYXgnINDTS1eFAmoHgTDN9N2CDAwQDRPDPfw8s6dKsIi7boEHAl2WaLHGNRFy4v
+         5KXBKsIr/OHJSvT4uR5PMtpPCjRcaMjIiFr378ZhqWNW/A2sIB7aSQwoLd2XkDLzQ4Ks
+         z6qmsPyib1V14Br5c6W1cVhWziDfbaE5eZPo5vFJVsvYVD0BESPZipNv19P59f8nwYkI
+         DQseskPIZIAcaMBe2HqaK4SEvilRBmZ5pMMfNXNYLCkFTHX2P2fhvTPE+2C/V/iNqRCG
+         mq8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416629; x=1798021429;
+        d=1e100.net; s=20260707; t=1797416624; x=1798021424;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+lGDgEBIcNbwCZc4DshLmQn6g3qKwcon/+uSDYGs7QM=;
-        b=Q7tRTY3otxPzb3zcCRQh1z6nHtfSJp9U8D21PNJm0wCKoJFuVGG4i14V0WaoNlFkrp
-         mcLqTNgNZuacFfX0x7AI87P08/dO/LhHl/IMLvqOxk8iwuGOKjmreEsOs8Uqob6xlX3J
-         P/OI0T7uKKQ79h2GMarS2TroAJkLVFS6jDocGGmHmle9rGHNygfW4whfk2k+HKD5ukgp
-         fvyuO18c4HivySAHHQq5kZ1mBZbGT2p1n78W0lMqMFiw1wbpR23OCYa4tgjIyp4HLLrX
-         fsNakZeqCuKZ4aWhs0m4mcQrsZYY47jbVIiDbI8rCUxTReDA72PcuBRIEC2FPOAhXmiv
-         SCKA==
-X-Gm-Message-State: AB4q+uE8ydvk2DyHyUC1cb8mYVU5UbnmAnG2DCKuSIA4M3hM+mup/UmM
-	KFEel7oQWDutiFgqQtu6sxVZsaoRDUoUXqgYnv2gYVvYssc3bnwsTIO5D//jVQqifOz7HgZCZW1
-	2MQ==
-X-Received: from qtuu9-n1.prod.google.com ([2002:a05:622a:aa49:10b0:535:30f8:65ca])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:350:b0:55d:b673:cbbb
- with SMTP id d75a77b69052e-5603ff78524mr29421821cf.54.1797416628613; Wed, 16
- Dec 2026 02:23:48 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:30 +0000
+        bh=fXKI9BfCUDO2ccvpMv03sY/anIe1CIu+NxmprH01hyI=;
+        b=2dGmO8SYZ70LHZr6afBsDS/7c51sdaB4dXAqyG/rO01Px5LBvPV0tvqFiyqtsXvJqo
+         HQWTbqiGnwOQ8isFLGl5HBFyj1QX7P0BFQyA5DXP7rFW5p6Kk/9Bsy7vql9Z/nmPQn0n
+         p1FZ+Za+/Fp5no5hX1Wboa84VvW1jFn0YSz5AVn0UhqqG+NYidcDjt4uh0FhqEq3HKYk
+         +B0AcIGHKsBz76KdnqmDc89FdwdF4tvO7H0YaUY+xAZZiDBGE4aIuEXScXvMTyRVc5Fv
+         zzznqCU/W/GvGBXgO0AlDidc1AsGPM5Jcvu8jZfyBRaqXYgUcpZ8yXGkhvPWcLzoA6iG
+         /38Q==
+X-Gm-Message-State: AB4q+uEzi202347xFrYyu3nWO8VC0jMzUNmZ75kpHEkvUO0xwFsDATPE
+	3dLKrP73Ar6EB8gfTLETfcyp9WTpQH41HGNkH49lItgZNnyjRW7sdhM3Y3YjyqVi3kHDRXE4EWG
+	JfA==
+X-Received: from qtyy18-n2.prod.google.com ([2002:a05:622a:22d2:20b0:55e:ee16:f439])
+ (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:6542:0:b0:560:2144:8d6f
+ with SMTP id d75a77b69052e-5603de0bee6mr38520641cf.62.1797416624227; Wed, 16
+ Dec 2026 02:23:44 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:23:24 +0000
 In-Reply-To: <20261216102331.1525250-1-stani@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -79,8 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216102331.1525250-1-stani@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-14-stani@google.com>
-Subject: [PATCH iwl-next v2 13/14] idpf: psp: add support for psp tx key insertion
+Message-ID: <20261216102331.1525250-8-stani@google.com>
+Subject: [PATCH iwl-next v2 07/14] idpf: psp: add support for psp rx key allocation
 From: Stan Iliev <stani@google.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -95,436 +95,407 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add support for inserting TX keys into the SADB:
-- Introduce struct virtchnl2_insert_psp_key and
-  struct virtchnl2_psp_insert_keys_request.
-- Add the insert queue, a list of the TX keys to insert with their SPI
-  and key.
-- Implement idpf_send_insert_psp_keys(), called from the PSP work,
-  which inserts up to IDPF_PSP_INSERT_KEYS_MAX (101) queued TX keys
-  with one asynchronous request. A request that couldn't be sent puts
-  its keys back in the queue, they are sent again after a delay.
-- Implement its response callback idpf_psp_insert_keys_cb(): the CP
-  inserts the keys in request order and stops at the first failure,
-  the keys without a valid SA index in the reply are failed. The
-  callback queues the work again for the next request, so the work
-  doesn't wait for the insertion reply. The deletion request stays
-  synchronous: the next pass of the work waits for its reply. The
-  callback stops the insert request timer under insert_lock, so that it
-  can't stop the timer of the next request.
-- The keys are wiped once the request completed, the request buffer is
-  freed with kfree_sensitive() by idpf_send_mb_msg_kfree().
+Add support for allocating PSP RX keys on demand:
+- Introduce VIRTCHNL2_OP_PSP_ALLOCATE_KEYS (560),
+  enum virtchnl2_psp_allocate_response_flags,
+  struct virtchnl2_psp_allocate_keys_request/_response and
+  struct virtchnl2_allocate_psp_key_v0/_v1.
+- Implement idpf_send_allocate_psp_key(), which allocates one V0 RX
+  key with a synchronous request, validates the reply (key type,
+  keys_size_bytes and length) and wipes the key from the mailbox
+  buffer. The key, its SPI and the generation of its master key are
+  returned in struct idpf_psp_rx_key.
+- Implement the rx_spi_alloc PSP device op. It gets the adapter from
+  the netdev of the PSP device.
+- Keep a copy of the vport ID in adapter->psp.vport_id: the PSP requests
+  are sent without vport_ctrl_lock, while a soft reset rewrites the
+  vport and a hard reset frees it.
+- Wipe the RX keys of late replies, which libie passes to
+  idpf_recv_event_msg() after the request timed out.
 
 Signed-off-by: Stan Iliev <stani@google.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_psp.c    |  16 ++
- .../net/ethernet/intel/idpf/idpf_psp_def.h    |  12 +-
- .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 194 ++++++++++++++++++
- .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |   1 +
- .../intel/idpf/idpf_psp_virtchnl_def.h        |   4 +
- include/linux/net/intel/virtchnl2.h           |  35 ++++
- 6 files changed, 261 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/idpf/idpf_lib.c    |  3 +
+ drivers/net/ethernet/intel/idpf/idpf_psp.c    | 43 ++++++++++
+ drivers/net/ethernet/intel/idpf/idpf_psp.h    |  6 ++
+ .../net/ethernet/intel/idpf/idpf_psp_def.h    | 20 +++++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 82 +++++++++++++++++++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  2 +
+ .../net/ethernet/intel/idpf/idpf_virtchnl.c   |  3 +
+ include/linux/net/intel/virtchnl2.h           | 78 ++++++++++++++++++
+ 8 files changed, 237 insertions(+)
 
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+index 4491ab610c56..bb6bb1b0e666 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+@@ -1145,6 +1145,9 @@ static struct idpf_vport *idpf_vport_alloc(struct idpf_adapter *adapter,
+ 	/* fill vport slot in the adapter struct */
+ 	adapter->vports[idx] = vport;
+ 	adapter->vport_ids[idx] = idpf_get_vport_id(vport);
++	/* Copy for the PSP requests, which are sent without vport_ctrl_lock */
++	if (IS_ENABLED(CONFIG_INET_PSP) && !idx)
++		WRITE_ONCE(adapter->psp.vport_id, adapter->vport_ids[idx]);
+ 
+ 	adapter->num_alloc_vports++;
+ 	/* prepare adapter->next_vport for next use */
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-index 26527b27678c..bee8577845d6 100644
+index 1164698a7060..50ef5c037a38 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-@@ -51,6 +51,9 @@ void idpf_cancel_psp_work(struct idpf_adapter *adapter)
-  *
-  * Send at most one request of each kind. The work is queued again when there
-  * is more to do, or after a delay when a request couldn't be sent.
-+ *
-+ * Only the insertion request is asynchronous. The deletion request is
-+ * synchronous: the next pass of the work waits for its reply.
-  */
- static void idpf_psp_work(struct work_struct *work)
- {
-@@ -65,6 +68,7 @@ static void idpf_psp_work(struct work_struct *work)
- 	    test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
+@@ -100,6 +100,9 @@ void idpf_psp_init(struct idpf_adapter *adapter)
  		return;
- 
-+	idpf_send_insert_psp_keys(adapter);
- 	if (idpf_send_delete_psp_keys(adapter))
- 		idpf_queue_psp_work(adapter);
- }
-@@ -201,6 +205,7 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 		INIT_DELAYED_WORK(&psp->work, idpf_psp_work);
- 		spin_lock_init(&psp->insert_lock);
- 		timer_setup(&psp->insert_timer, idpf_psp_insert_timeout, 0);
-+		INIT_LIST_HEAD(&psp->ins_list);
- 		psp->initialized = true;
  	}
  
-@@ -270,6 +275,8 @@ void idpf_psp_quiesce(struct idpf_adapter *adapter)
- 	spin_lock_bh(&psp->insert_lock);
- 	req = psp->insert_req;
- 	psp->insert_req = NULL;
-+	list_splice_init(&psp->ins_list, &keys);
-+	WRITE_ONCE(psp->ins_queued, 0);
- 	spin_unlock_bh(&psp->insert_lock);
- 
- 	if (req) {
-@@ -280,6 +287,12 @@ void idpf_psp_quiesce(struct idpf_adapter *adapter)
- 		kfree(req);
- 	}
- 
-+	list_for_each_entry_safe(key, tmp, &keys, ins_node) {
-+		list_del_init(&key->ins_node);
-+		idpf_psp_tx_key_failed(adapter, key);
-+		idpf_psp_tx_key_put(key);
-+	}
++	/* The counters cover the time since the core init */
++	atomic_set(&psp->keys_allocated, 0);
 +
- 	/* The mailbox task can still queue deletions, e.g. of late insertions */
- 	spin_lock_bh(&psp->del_lock);
- 	psp->del_stopped = true;
-@@ -327,6 +340,7 @@ struct idpf_psp_tx_key *idpf_psp_tx_key_alloc(void)
- 	key->idx = IDPF_PSP_IDX_IN_PROG;
- 	key->hw_idx = IDPF_PSP_IDX_NONE;
- 	INIT_LIST_HEAD(&key->del_node);
-+	INIT_LIST_HEAD(&key->ins_node);
- 
- 	return key;
+ 	WRITE_ONCE(psp->enabled, true);
  }
-@@ -340,6 +354,8 @@ static void idpf_psp_tx_key_free(struct kref *ref)
- 	struct idpf_psp_tx_key *key = container_of(ref, struct idpf_psp_tx_key,
- 						   ref);
  
-+	/* In case the key was never copied into an insert request */
-+	memzero_explicit(key->key, sizeof(key->key));
- 	/* The TX path may still read the SA index of the key */
- 	kfree_rcu(key, rcu);
- }
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-index 1af08092e8f8..e503f3cd6cfe 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-@@ -39,6 +39,9 @@
-  * @idx: SA index the TX path uses, or IDPF_PSP_IDX_IN_PROG,
-  *	 IDPF_PSP_IDX_ERROR or IDPF_PSP_IDX_DELETED. Read without @lock.
-  * @hw_idx: SA index of the key in the SADB, IDPF_PSP_IDX_NONE if it has none
-+ * @spi: SPI of the key
-+ * @key: the key, wiped once copied into the insert request
-+ * @ins_node: entry in the insert queue, see idpf_psp_queue_insert()
-  * @del_node: entry in the delete queue, see idpf_psp_queue_delete()
-  * @del_single: delete @hw_idx in a request of its own, after a request that
-  *		failed
-@@ -49,6 +52,9 @@ struct idpf_psp_tx_key {
- 	spinlock_t lock;		/* protects the SA indexes and tx_queue */
- 	u32 idx;
- 	u32 hw_idx;
-+	__be32 spi;
-+	u8 key[VIRTCHNL2_PSP_KEY_SIZE_V0];
-+	struct list_head ins_node;
- 	struct list_head del_node;
- 	bool del_single;
- 	struct rcu_head rcu;
-@@ -115,10 +121,12 @@ struct idpf_psp_rx_key {
-  *		 core init
-  * @wq: workqueue of @work
-  * @work: sends the insertion and deletion requests
-- * @insert_lock: protects @insert_req
-+ * @insert_lock: protects @insert_req, @ins_list and @ins_queued
-  * @insert_req: the VIRTCHNL2_OP_PSP_INSERT_KEYS request in flight, if any
-  * @insert_timer: makes the mailbox task time out a lost insert request,
-  *		  see idpf_psp_insert_timeout()
-+ * @ins_list: TX keys queued for insertion
-+ * @ins_queued: number of keys in @ins_list
-  * @keys_allocated: RX keys allocated
-  * @keys_inserted: TX keys inserted into the SADB
-  * @insert_errors: TX keys whose insertion failed
-@@ -160,6 +168,8 @@ struct idpf_adapter_psp {
- 	spinlock_t insert_lock;		/* protects the insertions */
- 	struct idpf_psp_insert_req *insert_req;
- 	struct timer_list insert_timer;
-+	struct list_head ins_list;
-+	u32 ins_queued;
- 	atomic_t keys_allocated;
- 	atomic_t keys_inserted;
- 	atomic_t insert_errors;
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-index d0b2727e4153..846d5047cbfc 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-@@ -555,6 +555,83 @@ bool idpf_send_delete_psp_keys(struct idpf_adapter *adapter)
- 	return false;
+@@ -122,9 +125,49 @@ static int idpf_psp_set_config(struct psp_dev *psd, struct psp_dev_config *conf,
+ 	return 0;
  }
  
 +/**
-+ * idpf_psp_insert_keys_cb - VIRTCHNL2_OP_PSP_INSERT_KEYS response callback
-+ * @ctx: struct idpf_psp_insert_req of the request
-+ * @buff: reply, NULL if the request timed out
-+ * @status: 0 on success, -EFAULT if the CP failed the request, -ETIMEDOUT if
-+ *	    the request timed out
++ * idpf_psp_rx_spi_alloc - Allocate a PSP RX SPI and key
++ * @psd: PSP device
++ * @version: PSP version
++ * @key: filled with the allocated SPI and key
++ * @extack: netlink extended ack for error reporting
 + *
-+ * libie calls the response callback once per request that was sent, except on
-+ * shutdown, see idpf_psp_quiesce(). It is called from the mailbox task with the
-+ * transaction locked, it must not sleep. The CP inserts the keys in request
-+ * order and stops at the first failure: the keys without an SA index in the
-+ * reply failed.
-+ */
-+static void idpf_psp_insert_keys_cb(void *ctx, struct kvec *buff, int status)
-+{
-+	const struct virtchnl2_psp_insert_keys_response *resp = NULL;
-+	struct idpf_psp_insert_req *req = ctx;
-+	struct idpf_adapter *adapter = req->adapter;
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+	u32 i, num_sa_indexes = 0;
-+
-+	if (!status) {
-+		size_t reply_sz = buff && buff->iov_base ? buff->iov_len : 0;
-+
-+		if (reply_sz >= sizeof(*resp)) {
-+			resp = buff->iov_base;
-+			num_sa_indexes = min3(le32_to_cpu(resp->num_sa_indexes),
-+					      (u32)((reply_sz - sizeof(*resp)) /
-+						    sizeof(resp->sa_indexes[0])),
-+					      req->num_keys);
-+		} else {
-+			net_warn_ratelimited("%s: short reply %zu\n", __func__,
-+					     reply_sz);
-+		}
-+	} else {
-+		net_warn_ratelimited("%s: request %s\n", __func__,
-+				     status == -ETIMEDOUT ? "timed out" :
-+							    "failed");
-+	}
-+
-+	spin_lock_bh(&psp->insert_lock);
-+	if (psp->insert_req == req) {
-+		/* Under insert_lock: the PSP work arms the timer for the next
-+		 * request once insert_req is clear
-+		 */
-+		timer_delete(&psp->insert_timer);
-+		psp->insert_req = NULL;
-+	}
-+	spin_unlock_bh(&psp->insert_lock);
-+
-+	for (i = 0; i < req->num_keys; i++) {
-+		struct idpf_psp_tx_key *key = req->keys[i];
-+		u32 saidx = IDPF_PSP_IDX_NONE;
-+
-+		if (i < num_sa_indexes)
-+			saidx = le32_to_cpu(resp->sa_indexes[i]);
-+
-+		if (idpf_psp_saidx_ok(adapter, saidx)) {
-+			idpf_psp_tx_key_inserted(adapter, key, saidx);
-+		} else {
-+			if (i < num_sa_indexes)
-+				net_warn_ratelimited("%s: invalid SA index %u\n",
-+						     __func__, saidx);
-+			idpf_psp_tx_key_failed(adapter, key);
-+		}
-+
-+		/* The key was copied into the request */
-+		memzero_explicit(key->key, sizeof(key->key));
-+		idpf_psp_tx_key_put(key);
-+	}
-+
-+	kfree(req);
-+
-+	/* Send the next request */
-+	idpf_queue_psp_work(adapter);
-+}
-+
- /**
-  * idpf_psp_insert_late - Delete the SA indexes of a late insertion reply
-  * @adapter: Driver specific private structure
-@@ -596,6 +673,123 @@ static void idpf_psp_insert_late(struct idpf_adapter *adapter,
- 	}
- }
- 
-+/**
-+ * idpf_psp_insert_requeue - Queue the TX keys of an unsent request again
-+ * @adapter: Driver specific private structure
-+ * @req: insert request that couldn't be sent
++ * Allocate one RX key with a synchronous VIRTCHNL2_OP_PSP_ALLOCATE_KEYS
++ * request.
 + *
-+ * The keys are sent again after a delay, see idpf_retry_psp_work().
++ * Return: 0 on success, negative error code on failure.
 + */
-+static void idpf_psp_insert_requeue(struct idpf_adapter *adapter,
-+				    struct idpf_psp_insert_req *req)
++static int idpf_psp_rx_spi_alloc(struct psp_dev *psd, u32 version,
++				 struct psp_key_parsed *key,
++				 struct netlink_ext_ack *extack)
 +{
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+	u32 i;
-+
-+	spin_lock_bh(&psp->insert_lock);
-+	if (psp->insert_req == req)
-+		psp->insert_req = NULL;
-+	/* In request order, at the head of the queue */
-+	for (i = req->num_keys; i; i--)
-+		list_add(&req->keys[i - 1]->ins_node, &psp->ins_list);
-+	WRITE_ONCE(psp->ins_queued, psp->ins_queued + req->num_keys);
-+	spin_unlock_bh(&psp->insert_lock);
-+
-+	kfree(req);
-+	idpf_retry_psp_work(adapter);
-+}
-+
-+/**
-+ * idpf_send_insert_psp_keys - Insert queued TX keys into the SADB
-+ * @adapter: Driver specific private structure
-+ *
-+ * Send one asynchronous VIRTCHNL2_OP_PSP_INSERT_KEYS request for the TX keys
-+ * queued by idpf_psp_queue_insert(), at most as many as fit in one message.
-+ * At most one request is in flight: the response callback queues the PSP work
-+ * again, see idpf_psp_insert_keys_cb(). Called from the PSP work.
-+ */
-+void idpf_send_insert_psp_keys(struct idpf_adapter *adapter)
-+{
-+	struct libie_ctlq_xn_send_params xn_params = {
-+		.chnl_opcode	= VIRTCHNL2_OP_PSP_INSERT_KEYS,
-+		.timeout_ms	= IDPF_VC_XN_PSP_RESPONSE_TIMEOUT_MSEC,
-+		.resp_cb	= idpf_psp_insert_keys_cb,
-+	};
-+	struct virtchnl2_psp_insert_keys_request *key_req;
-+	struct idpf_adapter_psp *psp = &adapter->psp;
-+	struct idpf_psp_insert_req *req;
-+	u32 i, num_keys;
-+	size_t buf_size;
++	struct idpf_adapter *adapter = idpf_netdev_to_adapter(psd->main_netdev);
++	struct idpf_psp_rx_key rx_key;
 +	int err;
 +
-+	BUILD_BUG_ON(struct_size_t(struct virtchnl2_psp_insert_keys_request,
-+				   keys, IDPF_PSP_INSERT_KEYS_MAX) >
-+		     LIBIE_CTLQ_MAX_BUF_LEN);
-+
-+	spin_lock_bh(&psp->insert_lock);
-+	num_keys = psp->insert_req ? 0 :
-+		   min_t(u32, psp->ins_queued, IDPF_PSP_INSERT_KEYS_MAX);
-+	spin_unlock_bh(&psp->insert_lock);
-+	if (!num_keys)
-+		return;
-+
-+	req = kzalloc(struct_size(req, keys, num_keys), GFP_KERNEL);
-+	if (!req) {
-+		idpf_retry_psp_work(adapter);
-+		return;
++	/* Only version 0 keys are allocated, see idpf_psp_register() */
++	if (psp_key_size(version) != sizeof(rx_key.key)) {
++		NL_SET_ERR_MSG_MOD(extack, "Unsupported PSP version");
++		return -EOPNOTSUPP;
 +	}
 +
-+	req->adapter = adapter;
-+
-+	/* Keys may have been deleted meanwhile */
-+	spin_lock_bh(&psp->insert_lock);
-+	req->num_keys = min(num_keys, psp->ins_queued);
-+	for (i = 0; i < req->num_keys; i++) {
-+		req->keys[i] = list_first_entry(&psp->ins_list,
-+						struct idpf_psp_tx_key,
-+						ins_node);
-+		list_del_init(&req->keys[i]->ins_node);
-+	}
-+	WRITE_ONCE(psp->ins_queued, psp->ins_queued - req->num_keys);
-+	if (req->num_keys)
-+		psp->insert_req = req;
-+	spin_unlock_bh(&psp->insert_lock);
-+
-+	if (!req->num_keys) {
-+		kfree(req);
-+		return;
-+	}
-+
-+	buf_size = struct_size(key_req, keys, req->num_keys);
-+	key_req = kzalloc(buf_size, GFP_KERNEL);
-+	if (!key_req) {
-+		idpf_psp_insert_requeue(adapter, req);
-+		return;
-+	}
-+
-+	key_req->vport_id = cpu_to_le32(READ_ONCE(psp->vport_id));
-+	key_req->num_keys = cpu_to_le32(req->num_keys);
-+	/* key_req->domain stays zeroed: VIRTCHNL2_PSP_DOMAIN_NONE */
-+	for (i = 0; i < req->num_keys; i++) {
-+		key_req->keys[i].spi = cpu_to_le32(be32_to_cpu(req->keys[i]->spi));
-+		key_req->keys[i].key_type = VIRTCHNL2_PSP_KEY_TYPE_V0;
-+		memcpy(key_req->keys[i].v0_key, req->keys[i]->key,
-+		       VIRTCHNL2_PSP_KEY_SIZE_V0);
-+	}
-+
-+	/* The request can complete as soon as it is sent */
-+	xn_params.send_ctx = req;
-+	idpf_psp_insert_timer_arm(adapter, xn_params.timeout_ms);
-+	err = idpf_send_mb_msg_kfree(adapter, &xn_params, key_req, buf_size);
++	err = idpf_send_allocate_psp_key(adapter, &rx_key);
 +	if (err) {
-+		/* libie only calls the response callback of sent requests */
-+		timer_delete(&psp->insert_timer);
-+		net_warn_ratelimited("%s: request not sent: %d\n", __func__,
-+				     err);
-+		idpf_psp_insert_requeue(adapter, req);
++		NL_SET_ERR_MSG_MOD(extack, "Failed to allocate RX SPI and key");
++		return err;
 +	}
++
++	key->spi = rx_key.spi;
++	memcpy(key->key, rx_key.key, sizeof(rx_key.key));
++	memzero_explicit(&rx_key, sizeof(rx_key));
++
++	return 0;
 +}
 +
+ /* PSP device operations, see idpf_psp_register() */
+ static struct psp_dev_ops idpf_psp_ops = {
+ 	.set_config	= idpf_psp_set_config,
++	.rx_spi_alloc	= idpf_psp_rx_spi_alloc,
+ };
+ 
  /**
-  * idpf_psp_recv_late_reply - Handle a late reply to a PSP request
-  * @adapter: Driver specific private structure
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.h b/drivers/net/ethernet/intel/idpf/idpf_psp.h
+index 042f608ff483..4b51a7acf875 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp.h
+@@ -10,6 +10,8 @@
+ void idpf_psp_init(struct idpf_adapter *adapter);
+ void idpf_psp_register(struct idpf_adapter *adapter);
+ void idpf_psp_unregister(struct idpf_adapter *adapter);
++void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
++			      const struct libie_ctlq_msg *ctlq_msg);
+ 
+ #else /* !CONFIG_INET_PSP */
+ 
+@@ -17,6 +19,10 @@ static inline void idpf_psp_init(struct idpf_adapter *adapter) { }
+ static inline void idpf_psp_register(struct idpf_adapter *adapter) { }
+ static inline void idpf_psp_unregister(struct idpf_adapter *adapter) { }
+ 
++static inline void
++idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
++			 const struct libie_ctlq_msg *ctlq_msg) { }
++
+ #endif /* CONFIG_INET_PSP */
+ 
+ #endif /* !_IDPF_PSP_H_ */
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+index 0829d0bbd92b..5de8119959d3 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+@@ -3,6 +3,7 @@
+ #ifndef _IDPF_PSP_DEF_H_
+ #define _IDPF_PSP_DEF_H_
+ 
++#include <linux/net/intel/virtchnl2.h>
+ #include <net/psp.h>
+ 
+ /* SA index widths supported by the driver, negotiated per adapter with
+@@ -11,6 +12,18 @@
+ #define IDPF_PSP_SAIDX_WIDTH_21		21
+ #define IDPF_PSP_SAIDX_WIDTH_26		26
+ 
++/**
++ * struct idpf_psp_rx_key - PSP RX key allocated by the CP
++ * @spi: SPI of the key
++ * @generation: generation of the master key of the CP that derives the key
++ * @key: the key
++ */
++struct idpf_psp_rx_key {
++	__be32 spi;
++	u32 generation;
++	u8 key[VIRTCHNL2_PSP_KEY_SIZE_V0];
++};
++
+ /**
+  * struct idpf_adapter_psp - PSP offload state of an adapter
+  * @enabled: PSP was negotiated with the CP in the last core init, see
+@@ -19,6 +32,11 @@
+  * @saidx_width: SA index width granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
+  * @psp_caps: PSP capabilities granted by VIRTCHNL2_OP_PSP_GET_CAPS, see
+  *	      enum virtchnl2_psp_caps
++ * @vport_id: ID of adapter->vports[0] for the PSP requests. A copy, as the
++ *	      requests are sent without vport_ctrl_lock, while a soft reset
++ *	      rewrites the vport and a hard reset frees it. Set in
++ *	      idpf_vport_alloc().
++ * @keys_allocated: RX keys allocated
+  * @psp_dev: the PSP device, see idpf_psp_register()
+  * @caps: capabilities of @psp_dev
+  */
+@@ -27,6 +45,8 @@ struct idpf_adapter_psp {
+ 	u32 sadb_entries;
+ 	u8 saidx_width;
+ 	u32 psp_caps;
++	u32 vport_id;
++	atomic_t keys_allocated;
+ 	struct psp_dev *psp_dev;
+ 	struct psp_dev_caps caps;
+ };
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+index ba114324d818..84f2bb7491d8 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+@@ -135,3 +135,85 @@ int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
+ 	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
+ 	return err;
+ }
++
++/**
++ * idpf_send_allocate_psp_key - Allocate a PSP RX key
++ * @adapter: Driver specific private structure
++ * @key: filled with the allocated SPI and key and their master key generation
++ *
++ * Allocate one RX key with a synchronous VIRTCHNL2_OP_PSP_ALLOCATE_KEYS
++ * request. The caller must be allowed to sleep.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int idpf_send_allocate_psp_key(struct idpf_adapter *adapter,
++			       struct idpf_psp_rx_key *key)
++{
++	struct libie_ctlq_xn_send_params xn_params = {
++		.chnl_opcode	= VIRTCHNL2_OP_PSP_ALLOCATE_KEYS,
++		.timeout_ms	= IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC,
++	};
++	const struct virtchnl2_psp_allocate_keys_response *vc_reply;
++	struct virtchnl2_psp_allocate_keys_request key_req = { };
++	const struct virtchnl2_allocate_psp_key_v0 *v0_key;
++	size_t reply_sz;
++	int err;
++
++	BUILD_BUG_ON(sizeof(key->key) != sizeof(v0_key->v0_key));
++
++	key_req.vport_id = cpu_to_le32(READ_ONCE(adapter->psp.vport_id));
++	key_req.num_keys = cpu_to_le32(1);
++	key_req.key_type = VIRTCHNL2_PSP_KEY_TYPE_V0;
++	/* key_req.domain stays zeroed: VIRTCHNL2_PSP_DOMAIN_NONE */
++
++	err = idpf_send_mb_msg_stack(adapter, &xn_params, &key_req);
++	if (err)
++		return err;
++
++	reply_sz = xn_params.recv_mem.iov_len;
++	vc_reply = xn_params.recv_mem.iov_base;
++	if (reply_sz < sizeof(*vc_reply) + sizeof(*v0_key) ||
++	    vc_reply->key_type != VIRTCHNL2_PSP_KEY_TYPE_V0 ||
++	    le32_to_cpu(vc_reply->keys_size_bytes) != sizeof(*v0_key)) {
++		net_warn_ratelimited("%s: invalid reply of %zu bytes\n",
++				     __func__, reply_sz);
++		err = -EIO;
++		goto release_rx;
++	}
++
++	v0_key = (const struct virtchnl2_allocate_psp_key_v0 *)vc_reply->keys;
++	key->spi = cpu_to_be32(le32_to_cpu(v0_key->spi));
++	key->generation = le32_to_cpu(vc_reply->master_key_generation);
++	memcpy(key->key, v0_key->v0_key, sizeof(key->key));
++	atomic_inc(&adapter->psp.keys_allocated);
++
++release_rx:
++	/* Don't leave the RX key in the recycled mailbox buffer */
++	if (reply_sz)
++		memzero_explicit(xn_params.recv_mem.iov_base, reply_sz);
++	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
++	return err;
++}
++
++/**
++ * idpf_psp_recv_late_reply - Handle a late reply to a PSP request
++ * @adapter: Driver specific private structure
++ * @ctlq_msg: reply, its receive buffer is released by the caller
++ *
++ * libie passes the replies to requests that timed out to idpf_recv_event_msg().
++ * The RX key of an allocation reply is wiped.
++ */
++void idpf_psp_recv_late_reply(struct idpf_adapter *adapter,
++			      const struct libie_ctlq_msg *ctlq_msg)
++{
++	const struct kvec *buff = &ctlq_msg->recv_mem;
++
++	switch (ctlq_msg->chnl_opcode) {
++	case VIRTCHNL2_OP_PSP_ALLOCATE_KEYS:
++		if (buff->iov_base)
++			memzero_explicit(buff->iov_base, buff->iov_len);
++		break;
++	default:
++		break;
++	}
++}
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
-index c8b243fed34a..cab0c6a6c02c 100644
+index b1c64575b417..36c8d48ca8e5 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
-@@ -17,5 +17,6 @@ int idpf_psp_rotation_request(struct idpf_adapter *adapter, u32 *cp_gen);
- int idpf_send_get_psp_stats(struct idpf_adapter *adapter,
- 			    struct virtchnl2_psp_global_stats_response *stats);
- bool idpf_send_delete_psp_keys(struct idpf_adapter *adapter);
-+void idpf_send_insert_psp_keys(struct idpf_adapter *adapter);
+@@ -11,5 +11,7 @@ int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
+ 			      struct virtchnl2_crypto_get_caps *caps);
+ int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
+ 			   struct virtchnl2_psp_get_caps *caps);
++int idpf_send_allocate_psp_key(struct idpf_adapter *adapter,
++			       struct idpf_psp_rx_key *key);
  
  #endif /* !_IDPF_PSP_VIRTCHNL_H_ */
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-index 69a61fa421e0..76b00946119b 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def.h
-@@ -12,6 +12,10 @@
- /* PSP key insertion and deletion requests must fit in one mailbox buffer,
-  * which limits the number of TX keys and SA indexes per request.
-  */
-+#define IDPF_PSP_INSERT_KEYS_MAX					\
-+	((LIBIE_CTLQ_MAX_BUF_LEN -					\
-+	  sizeof(struct virtchnl2_psp_insert_keys_request)) /		\
-+	 sizeof(struct virtchnl2_insert_psp_key))
- #define IDPF_PSP_DELETE_KEYS_MAX					\
- 	((LIBIE_CTLQ_MAX_BUF_LEN -					\
- 	  sizeof(struct virtchnl2_psp_delete_keys_request)) /		\
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+index 68ca83c4bb43..155ef14357dd 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -91,6 +91,9 @@ void idpf_recv_event_msg(struct libie_ctlq_ctx *ctx,
+ 
+ 	adapter = container_of(ctx, struct idpf_adapter, ctlq_ctx);
+ 	if (ctlq_msg->chnl_opcode != VIRTCHNL2_OP_EVENT) {
++		/* Late reply to a PSP request that timed out */
++		idpf_psp_recv_late_reply(adapter, ctlq_msg);
++
+ 		dev_dbg(&adapter->pdev->dev,
+ 			"Unhandled message with opcode %u from CP\n",
+ 			ctlq_msg->chnl_opcode);
 diff --git a/include/linux/net/intel/virtchnl2.h b/include/linux/net/intel/virtchnl2.h
-index a0a6c840b273..223792853db4 100644
+index 98f6795ae534..ace4cfe2b28f 100644
 --- a/include/linux/net/intel/virtchnl2.h
 +++ b/include/linux/net/intel/virtchnl2.h
-@@ -1990,6 +1990,41 @@ struct virtchnl2_psp_allocate_keys_response {
+@@ -85,6 +85,7 @@ enum virtchnl2_op {
+ 	VIRTCHNL2_OP_GET_FLOW_RULE			= 552,
+ 	VIRTCHNL2_OP_DEL_FLOW_RULE			= 553,
+ 	/* Crypto/PSP opcodes */
++	VIRTCHNL2_OP_PSP_ALLOCATE_KEYS			= 560,
+ 	VIRTCHNL2_OP_CRYPTO_GET_CAPS			= 564,
+ 	VIRTCHNL2_OP_PSP_GET_CAPS			= 565,
  };
- VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_allocate_keys_response);
+@@ -1889,6 +1890,15 @@ enum virtchnl2_psp_domain_type {
+ 	/* 0x8000 to 0xFFFF are reserved */
+ };
  
-+/**
-+ * struct virtchnl2_insert_psp_key - PSP TX key entry to insert into SADB
-+ * @spi: Security parameter index
-+ * @key_type: See enum virtchnl2_psp_key_type
-+ * @pad: Reserved/padding
-+ * @v0_key: 128-bit key for V0
-+ * @v1_key: 256-bit key for V1
++/* VIRTCHNL2_PSP_ALLOC_KEY_EXHAUSTED: the keys derived from the current master
++ * key are exhausted and a master key rotation will be performed
++ * automatically. Only set on partial success, i.e. if fewer keys than
++ * requested, but at least one, were allocated.
 + */
-+struct virtchnl2_insert_psp_key {
-+	__le32 spi;
-+	u8 key_type;
-+	u8 pad[3];
-+	union {
-+		u8 v0_key[VIRTCHNL2_PSP_KEY_SIZE_V0];
-+		u8 v1_key[VIRTCHNL2_PSP_KEY_SIZE_V1];
-+	};
++enum virtchnl2_psp_allocate_response_flags {
++	VIRTCHNL2_PSP_ALLOC_KEY_EXHAUSTED		= BIT(0),
 +};
-+VIRTCHNL2_CHECK_STRUCT_LEN(40, virtchnl2_insert_psp_key);
-+
-+/**
-+ * struct virtchnl2_psp_insert_keys_request - Insert PSP TX keys request
-+ * @vport_id: Virtual port ID
-+ * @num_keys: Number of keys to insert
-+ * @domain: Key domain, must be zero-filled if VIRTCHNL2_CAP_PSP_DOMAIN was
-+ *	    not granted
-+ * @keys: Flexible array of keys to insert
-+ */
-+struct virtchnl2_psp_insert_keys_request {
-+	__le32 vport_id;
-+	__le32 num_keys;
-+	struct virtchnl2_psp_key_domain domain;
-+	struct virtchnl2_insert_psp_key keys[] __counted_by_le(num_keys);
-+};
-+VIRTCHNL2_CHECK_STRUCT_LEN(24, virtchnl2_psp_insert_keys_request);
 +
  /**
-  * struct virtchnl2_psp_insert_keys_response - Insert PSP TX keys response
-  * @vport_id: Virtual port ID
+  * struct virtchnl2_psp_key_domain - PSP key domain
+  * @type: See enum virtchnl2_psp_domain_type
+@@ -1907,4 +1917,72 @@ struct virtchnl2_psp_key_domain {
+ };
+ VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_key_domain);
+ 
++/**
++ * struct virtchnl2_psp_allocate_keys_request - Allocate PSP RX keys request
++ * @vport_id: Virtual port ID
++ * @num_keys: Number of keys requested, 0 only reads the active master key
++ *	      generation
++ * @key_type: See enum virtchnl2_psp_key_type
++ * @pad: Reserved/padding
++ * @domain: Key domain, must be zero-filled if VIRTCHNL2_CAP_PSP_DOMAIN was
++ *	    not granted
++ */
++struct virtchnl2_psp_allocate_keys_request {
++	__le32 vport_id;
++	__le32 num_keys;
++	u8 key_type;
++	u8 pad[7];
++	struct virtchnl2_psp_key_domain domain;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(32, virtchnl2_psp_allocate_keys_request);
++
++/**
++ * struct virtchnl2_allocate_psp_key_v0 - Allocated PSP V0 key entry
++ * @spi: Security parameter index
++ * @pad: Reserved/padding
++ * @v0_key: 128-bit key
++ */
++struct virtchnl2_allocate_psp_key_v0 {
++	__le32 spi;
++	u8 pad[4];
++	u8 v0_key[VIRTCHNL2_PSP_KEY_SIZE_V0];
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(24, virtchnl2_allocate_psp_key_v0);
++
++/**
++ * struct virtchnl2_allocate_psp_key_v1 - Allocated PSP V1 key entry
++ * @spi: Security parameter index
++ * @pad: Reserved/padding
++ * @v1_key: 256-bit key
++ */
++struct virtchnl2_allocate_psp_key_v1 {
++	__le32 spi;
++	u8 pad[4];
++	u8 v1_key[VIRTCHNL2_PSP_KEY_SIZE_V1];
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(40, virtchnl2_allocate_psp_key_v1);
++
++/**
++ * struct virtchnl2_psp_allocate_keys_response - Allocate PSP RX keys response
++ * @vport_id: Virtual port ID
++ * @key_type: See enum virtchnl2_psp_key_type
++ * @allocate_response_flags: See enum virtchnl2_psp_allocate_response_flags
++ * @pad1: Reserved/padding
++ * @master_key_generation: Master key generation, increased by 1 every time
++ *			   the set of active master keys changes
++ * @keys_size_bytes: Total size of keys payload in bytes
++ * @keys: Flexible array of struct virtchnl2_allocate_psp_key_v0 or
++ *	  struct virtchnl2_allocate_psp_key_v1 entries
++ */
++struct virtchnl2_psp_allocate_keys_response {
++	__le32 vport_id;
++	u8 key_type;
++	u8 allocate_response_flags;
++	u8 pad1[2];
++	__le32 master_key_generation;
++	__le32 keys_size_bytes;
++	u8 keys[] __counted_by_le(keys_size_bytes);
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_allocate_keys_response);
++
+ #endif /* _VIRTCHNL_2_H_ */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
