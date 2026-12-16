@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797430611;
-	b=qxAdik3Nx30PDzRCvnP23R34xcdgynGC2Nqkz8RnhIii4sLDXgBu/znrKpd1vsIsNL1m
-	 yzCqy/OD0XaziA6l4DRtl3oUJqzOb7szn7u78uB/huQLWXrtCqUTLnFYhPszcnSFBK/Ch
-	 JxC/zOlyZhKLOTagS8z/RJuisCw0hdrWh7jlh/KNGNrlwnaCY7Hpn5n86DkzIVtlG7LCr
-	 ZpLqDf1lxXB0GJm1+XxVKqWMGbc9FzKdpkQbQJ+F9Oi66K2m+b2B9Mty4DJGcDgcOBkFj
-	 o9rJJ66GnxVmV+fvavdb8MzKDTm9wOX+EWPRAg3JHy9oXLRjjZCssRrZoAn85idHQJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430611;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
-	b=iKm1o9s5iy6H6I4NJczngB2vXhjb36uABW+ComjiCdfnzff6FJoGN1wZXZaCIvIPq0L9
-	 8ll1yEqh2FrEWhWprzJih7LWFqhydTcsBjWUFPIc4Uxq2b5Hw1VVTnGz5B25Obgg7F0hB
-	 fKfBYkNxfTCYpotnJvxG0y13Y1rZkiKV3NQlVb9FkAMdtLTrrC2iQPSlvpjNe+/GXIB2l
-	 fUvqlCJR3AmlxNdK1Y+ZMDwTlBY+Ce/n8SgPgPnPx0DU9Ka4qjXHStQdqpuZxPNbGrvfG
-	 fRCdUKnWfSOwoROc3Vo688K7Ocl5l1iONtJM80Y0YL8rvscBU8Yw2EYQL1pL6L2A/hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyRwpG72;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797430650;
+	b=nqBk5WCefVsuCBWYgh7TXIPNZvKQGbIUFdvcZo6JUtEtuJhiYhpFrMbjUg2o/qPmTb9F
+	 8fryidY0FSdhpXG3JS++DQumf9oKsIBm13nllktguKVANNNYjqLAR+mIQrT3/IzsbY+2M
+	 YRq6OWO03Vs/DR1nlTgJuFoaTx2i2mIu3K1RGPQ9RrCLlLr1sNcZvD23DDYagWbhx9V9L
+	 U93Cq7pL7GtwIhS2W1KKQDmqIIyxNi2TJ3LNzWg94XToIvUQNwwYee+Sj9Yb7cflXVoWt
+	 NhWC9Ec2j7aPzAzx4jHQs37s2+8HCe7R/JCTh1jfl9XjWyNc+rolrkgG+ZVGaOWPo4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430650;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wprBSJx0gndlms8CCwEhoK5TFzOr1SuCCPxAMaZo2RU=;
+	b=mTvhiBvmlTg3deifjbXyQ/dIarhrRCIhcYPFNZnbFMW0u4jchQI6EtDQhl3ljTBMCLxL
+	 9imIJ+rnFM4dhaPYEKxS2Rbv1n83WFG8uJXbg+pjnH5FAgHRoQJ/s3chdt5QxoZSloxUu
+	 OfZ4OfRa9gAFOLtxID3jR1pjNx/iJAut9XWx9kUiEVPJRcVwhIlYvqc9p7E8VrGDlk6jH
+	 6Jdyyov1qtGfFNLHwCcKt9D1gWBRkHIVbYOrQxK5JA+mAoEIMakpdqvNXEFSlfkI2XF24
+	 z0brc1ycDp9hA/x0apvhYj4DZonL7JNUMXK7A+JyhOtIAxQsRldXMadCd1zgHgccgSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3Rhn1Pq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A59606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A59606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFA5606A31D;
+	Wed, 16 Dec 2026 14:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyRwpG72
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c7627eda34so2334467a12.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:16:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797430609; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YDnKEYzU+zV3KJ/x3o7FjTfl+8r0nNiRNy/op1zzWKo7Ej/A9F5xa/FaloMP6gJ3Ei
-         phinuE0bSeV2YTWeqCIrioPXdwGxqO3/JH+bW6oyP5QanDhAQ95lraF7+W5exZrZTiWS
-         FaOodyjw/GdDHXNwdXJOGG6dR6TKJqRpfpOssN7IZbxejIMTunJY39ihOzqiBMD0Km2G
-         StwCwzmD4r+GJrjK6+Az9AXPr6YuS1Vxzm5c8ymTBZ9XVSBGEdb2/6L/2WdlBV3+Zonm
-         pliiWthtc5k2PSsGAsFaWz6ErBUhj0ssPzxzH3JK9SZMfQWxo9bQPWoUJXq3pi46v45u
-         +Mug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
-        fh=G0LHXlBQctoEnyTNW2giGtr9i8Z8/343hKQXVSjM3w0=;
-        b=ekaPFmd9Lmnl5gG4J50ifBn7McMGxN7gcmWbsz0/+FrdkTlOMpgp480OZUTYAyvxFH
-         gNJ0wg7XO/Hbxh0xsXgpjYGYjWYSb0aGZuzHedTJ5dADHix7JrqrVNNdHw3zObVxbzrh
-         TsS8/3lUrZDNAuoPSwJNeEqIaTt6D2kRkyLDMY6LJ286jh/GaPPpDSgXFtwlk5xbbeG1
-         WC8rrBoMHs5Dn9OsR0ghP0zEE6SE/MC0vhdFmwDtWL/pPgi2meoucSh9Xulh5ZS0j/xJ
-         8f/VVloda5Dz0IZIBm33XW6QlKyJgn5QuMxMTGGS2cs8tJc2wJvjfbbyTupWs2cxGxDQ
-         Cvzg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797430609; x=1798035409; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
-        b=cyRwpG72GkSs30wGDadCoYoORE5TLxLI2XvgWE9WXRkAziXKpXIO7bVRJaMHKJ0sTu
-         H7PdTLJAwtr4cJbdUp6e+dzXhubqS/LASrptN4YQYxZXzgpofEFf/+YG9ZnM2Y2rgu5Q
-         Z/ZYVU2FwexvXv3xOTqye3wqZ8k13JVJq0qwdQONhCTSya9O7XY2lTuvTq5OegACi8Af
-         6EHCadcLua/p57/BRh6aovxAzze0R7SA96Y3ywlH+r1ig+bwn/Cn5BdNpoeXAAli1p4g
-         M4qVrvkHDkerkr44ofylWYI1ZXiOPuillqeazR1NiQvzaqV+IcToQMcHyTwZnaEBfW14
-         5ojg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430609; x=1798035409;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
-        b=qwEuaq3DedYlmqDgUZjXbob/puudbAbNpWgeRWDw3yqND9hBKOkJ/Bnt1xQUQ0uQDI
-         rzs4qFLJhCIxo+kpXMNE0L1U6eeaDt16mvfvZvt1xSgSzshxIROc79XpfEjpVtzFn4zv
-         SR0XCU90IqWwFvdbSFRXQY9Fsd8oJcp6HvqDIgsjB604++OutdSPbhlBKNKT9OIpxq8a
-         9l+OwTIv3f9XVn4Vt586dWc973wNyLsiMyU8bJx35C+RAwmNme+DPCXGxYPvdejJtHy7
-         RcHw2t7HhP0LO6Q44VN6yxRluqO/kTwsOdkC1lN95gdTIrp8Cxvc3yshDGnN0cb0euu7
-         lPWg==
-X-Forwarded-Encrypted: i=1; AL+hErEwroy8FqQDhG7q5nSSgflGHL0gMa3JYTx5AyulwJ+nLO7YIssuyB5A86iCvlEIPOCPRZxgvEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvwYjTekr0KrnVmQECQRSBwnn+2j3/K5GoY+VD5r+F/J7xH8o4
-	2Tau9YvwyWK8rNrnQi4mef2DPnmua6OaZM7E9iAfSAcoGVkneAFZmpGhbmahstBHfqfNE/EUGq9
-	4v2Nleuh9pw8EoGCQC2Y6CZkalbP8014=
-X-Gm-Gg: AZFdTZd0T9bnwYIIAtDqD5aJn5Msq5ul04Pftt6CQfZDCMtOKfx0hE7locOenjT6Pv8
-	xJ9cdYYKFRaljMhosM9rsBHzrnAZqdjJiVx3kD5NodaBgLbaoL454/g6QC5NELCH7OndUGWG1pB
-	FL+rR4egl7mf719YDEcCU4r10fCEx5Eq2H6+SA9w14kdneQz+pi64ulzh08J2yu3b+GUhU/tw+b
-	ky0PiVs9/itjk9v0BbknGuponk8sSSLSAJfxsm8zhMtY+CPw8YsXw4UaObpjcMjHxrErkjENeFm
-	jp+qIoTZckXVM1RybDCwO2DOMXNRlMYBdi76tc+kggGZvr34Xal0xDCAGvrYiHNjbwbbC/AMXIf
-	YJyDalnIN3qW7V//F+fWipbXolQDUDjJLF48xGSk2oc7z+QnsooxfRhtBGns=
-X-Received: by 2002:a05:6402:2b91:b0:6b4:2960:d38e with SMTP id
- 4fb4d7f45d1cf-6c933ccc5d3mr2127352a12.26.1797430608895; Wed, 16 Dec 2026
- 06:16:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3Rhn1Pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8441F01565;
+	Wed, 16 Dec 2026 14:17:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430650;
+	bh=wprBSJx0gndlms8CCwEhoK5TFzOr1SuCCPxAMaZo2RU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k3Rhn1PqUQO/7181s2tn+MdQO8WMarLsGgM2XXDAJkLgLdWdyKRa5Ae4CGH9eJP/K
+	 ek0ngI8rWKSwg5TUjwDVvjCKEefcZUbj7ELhLRk/7No7Fcyc7yxjJF66KNihRES0HO
+	 +phwoIg0YtVFTtGdvMDPBvTvWvSji5FifdInVo3oNQJihkZu0Trh502lFP38tjNCbF
+	 5oilV+XtcmptelzIZ9uylj8YwPv6HWQNpJKH1mmF4RBbLr/gCQb+e8AJQMwmN5pkCF
+	 iiYMRrhOo1LDmP45hIIH8J4AtYQb7UT5Q5oF71rxiOeYBmBlDLYcR4TEcAU1WydeGQ
+	 OTUReBAP3uZ9A==
+Date: Wed, 16 Dec 2026 16:17:25 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
+ claims
+Message-ID: <20261216141725.GK32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
+ <axZnukR7a9XCpXm5@hovoldconsulting.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,53 +103,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213065447.56333-1-juanagusnicco@gmail.com> <179742583280.3136.8660376677476921165@kernel.org>
-In-Reply-To: <179742583280.3136.8660376677476921165@kernel.org>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Wed, 16 Dec 2026 09:16:37 -0500
-X-Gm-Features: Aa3M54o1WAsjybntcenKfdct1MSgQympfVfG5Sxw3SmrzV-_xsw7KL2hm1gmKnw
-Message-ID: <CACQ4AcgMYuQgcSKyAZAfi+TgBQjNruYL--PjmAUdUWFyG_VRUw@mail.gmail.com>
-Subject: Re: [PATCH net] tcp: fix IPv4/IPv6 type confusion on receive
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, willemb@google.com, ncardwell@google.com, 
-	kuniyu@google.com, dsahern@kernel.org, idosch@nvidia.com, 
-	martineau@kernel.org, dtatulea@nvidia.com, zhilinz@nebusec.ai, 
-	alice.kernel@fastmail.im, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axZnukR7a9XCpXm5@hovoldconsulting.com>
 
-Sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 0 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The patch leaves an IPv6 receive path that can still reach
->  v4-mapped TCP sockets: the ICMPv6 error handler.
-> - [High] The IPv4-to-native-IPv6 direction of the same receive type
->  confusion is not closed.
+On Mon, Dec 07, 2026 at 09:00:58AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > A successful CDC-ACM control probe can claim its data interface before
+> > registration. If data registration fails, cleanup can race with module
+> > unload when no tty is open:
+> > 
+> > Thread A (cleanup)                            Thread B (unload)
+> > 
+> > usb_driver_release_refused_claim(data)
+> 
+> This function is not added until later in this series so this
+> commit message does not make much sense as it stands.
 
-Both are real, pre-existing, and not changed by this patch. As the
-notes say, this patch and the ICMPv4 one fix the paths with remote
-memory safety impact on default configuration. These two have none:
+Sure, let's simplify it a little bit.
 
-- tcp_v6_err(): on a default configuration the worst outcome is a
-  connection sending 0.0.0.0 -> 0.0.0.0. Memory corruption needs a
-  nexthop-object IPv6 route.
-- IPv4 to native IPv6: the segments must come from 127.0.0.6, which is
-  dropped off-box by default, so this is local only.
-
-Both are among the similar bugs the notes mention; I will send fixes
-for them separately.
-
-The ICMPv4 patch mentioned in the notes is now at v3:
-https://lore.kernel.org/all/20261216080634.11985-1-juanagusnicco@gmail.com/
+Thanks
