@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391159;
-	b=RuU++T7Ln/smqBMTv6dyQ4m5DuI7dZbE1yNBU4b7aoIzJJsfnJwz7XNsnRfjc2X7AcYI
-	 H0cw4IvRBkUExfpBAzZQgcz19B0tiYwpIN/t5/LjmC1rBJvsN/GGxfcwcSI0cWaFjLTvv
-	 k0+yRY9k2eY5pkFzt85uhcZRw3kzj0s6uXArAqWOEjHSj0FLxNAiurJBlITc5S88GZiSa
-	 r36cgHVH8moi6FGe/pYmvdXU7JJ3uFk0wBE0zUlXUOl1q3W+oXuXxy6oTt2uEdTCsAk8l
-	 +h1xkeXTh441mI2baLmJ/mJlXaFGKXLuWYqC9d7LZWh6NQQOQm9aaBrDSpX7tyB4kIw==
+	t=1797391185;
+	b=MEEuj1YgzI76S5LQHSBaIR6i/1BO7Kso2WAlAHP+ONISiGQOvGFEJE+3bnOICc9BfsVz
+	 wbMdiZjsl5q+hIbKyq9LRzCoRlyAa8hY4jaNWohrabagHnkxNLdCx4YrzkqjcD0WoXpXd
+	 51Xpb/Q7n9Z+ljNkXgg300e2pCs/ugaOkoWPt8W33HyBm5rc9V5WP9wA1a/PiIe09druU
+	 f4hz3W6VTEjv4jkg4VIrxb5Vwi8KH/hu/y8TnBTEKry1+Zx5Oblf2DEvr44xg01ijsqy8
+	 B+fuFki6Qn5dJMFrIDzcwq3rQBTid3CC2czyWoBg6Xvknxv+j/V0AQDxZLV8SPlWEHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391159;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yDVwkvt9r2G24ax6XuH49G8t34+9gVS5G3deOIxSA/c=;
-	b=BR86NmeTy15HkMro1kYMHOT9KbUuf4T7B4v72TjkxTuMgjQ0E3j6ffS1s6DX77Idupzu
-	 FI/xVIs726CXP8o0Uje+qbbRI54SpEtpK6oDVhb3QkX/q5XTOMV/9wJy9kWWXV4Gu+d7/
-	 QdGBotDhQbrCwBilYV+IM2wYofoZpv8QMLAmX3Yrb/5r4Qog/E5LZJowvllo4Uqa4PMQ5
-	 dd5deEOQL/msyhRe3HNN+Wsk3zgtGfbn26hioYdY1JzX0EpsTz6txDN23yT6KGOMQ/q3E
-	 8fJ9UC9nCsHIVcI3TRRJyoIT1J4o9V+buIpDgMSByuknQ2K0IVZRxhA59HePjzbfmvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=aB8OOcl5gxxdGtdykKfCbVCbeZKSUoc+4xVqG6nM8yc=;
+	b=pOlhjUUJWtfVct3w8Apospr/+vztfG1saWoJDmyLNVBQNSdyz3ARqa7qSiclH0jxM7+d
+	 Ns6wHOXFRnRt95jjD/AnsOqW1MMdo76Hd984CKj6x6xAliI0uUEY3wEPXqyS49l3/A6ua
+	 BKFTssR8HH923ScpwJznkrxhU7fZUkdu9dhdV+OOdFGKuJG+valabvVOxVWCix4tD8fDw
+	 j28Bdt4G4yGwd5bsdCzGxuqVZMcbBrJa4YZFhkYiZIB4yrK5AdOBGaM+S8q/scvXmiYXz
+	 LjHL2N24xM1RNhnNw8zsuLx83hjZYv+HNrbh8rZoGdc2q3xPHepoi/FO4yW0W2P3X4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nQY7i5T/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bW4MYN05;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D48606A322
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 03:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE733606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 03:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE733606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQY7i5T/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EAFB1F01562;
-	Wed, 16 Dec 2026 03:19:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391159;
-	bh=yDVwkvt9r2G24ax6XuH49G8t34+9gVS5G3deOIxSA/c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nQY7i5T/GaHkn0wvDcNNu44/Vk3bVsYeHX9RrGvv8o763sL6N5jkIHTPZ0B4JWbLJ
-	 tGxdYX4qAPWnM4stzTO0W+s63/UCJ20gAz23TN7hVLCOHx/26qB3Jo/0nF4+BPvCHz
-	 2qiMP/45rNJ+qEvLS7GVkaKY4SC4oLJAa6oxdBj4FNXf2VcLt5KGvr82KRCdwIBEl7
-	 4wm7WyLPJtj/OkBToyn89xti5fUd3JG1/Vnygc+jZHdLWJ8H5Sruweg1v9Q93tHRZu
-	 x0BzkxkrpTE//kXt3X0if5JaHi4qm6Q5ewLoKxGihSaMgR/tNWLBCS3aS1T2cB1RMJ
-	 gMJdDAxasq10Q==
-Subject: Re: [PATCH net-next v9 2/2] net: dsa: motorcomm: Add limited ACL flow
- statistics support
-From: netdev-bot+sashiko@kernel.org
-To: mmyangfl@gmail.com
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Wed, 16 Dec 2026 03:19:18 +0000
-Message-ID: <179739115802.3136.2942494607460384266@kernel.org>
-In-Reply-To: <20261212231742.1908001-3-mmyangfl@gmail.com>
-References: <20261212231742.1908001-3-mmyangfl@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bW4MYN05
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-947a607ec40so166927085a.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:19:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797391184; x=1797995984; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aB8OOcl5gxxdGtdykKfCbVCbeZKSUoc+4xVqG6nM8yc=;
+        b=bW4MYN05iNqYls8usI96bg85qPBv5TkyQ1pabScOH79fPUoZc+O5qQDaK2/aHKLXgs
+         RCbYtR+7dhHQHrOB8447z1SzsnYfdFfqdx8xJUkGsg55+LxEYScckI47r3Mll0toTPbv
+         CDFNiRBaD6/zQijl+eixDMgIJo9rORwAeqz+COk5FBGQwZhXv7Fesj5nFfC6VvAJJRIS
+         lcl8j+uMOoJDx9z9x2S/aTrtXgrbcaJ2Deu5GUduApb959FH+nYfC7IMeW2fUMUfr+Ld
+         dZBuolq8vKv70J4dIiKg93AdhuhSklXaEtaibCMLSYViXNztuMHca6NuFsAbKcTObdix
+         RU+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797391184; x=1797995984;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aB8OOcl5gxxdGtdykKfCbVCbeZKSUoc+4xVqG6nM8yc=;
+        b=YkHV1pH2VYFQP28SLQNMmSE0w95DDIndQe8+xLF3KFRNpWtTr2+mGwlGJf7RAQrCKV
+         3DBCFJvTV6PzU6DhzWriWXXSiUNVKem1uQsPcnxqYYNavhulY1Sc+YonD6B7hg8nl+o7
+         sj53JWV28MgBRO5o3HXheoC+mHWv+awiLVWdJG/wf8VD/q53X4t1EcfL+ZWuBsuKjm87
+         KO2jOiH2ddbr2z5Q2dWkkHBGjGHmJha1Cpsl/RDQLXKSQ045Z3theHl6sHAZSf+CTpWV
+         6lIQw+/gKKNNrQo+jRk4O/Fo9XoRFKsmgFyXjRfKuz3nB8z6A4hPqLq0dYfgSVtSXnfy
+         4tew==
+X-Gm-Message-State: AB4q+uFy7x3wf3k4VXi7BYWfU5kOXZ1K6np2TsnLx84BHa/3uKDx1GYd
+	ffrB+iupCNVwlr56QRQOSt3J//gqPxdLXsu2FXKAOwQ8APpScUs/awxrGo8m6UCxzMNF5H5q7wY
+	S0VHkx5XvuA==
+X-Received: from qkbg7.prod.google.com ([2002:a05:620a:a347:b0:94b:d007:5eb8])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1995:b0:949:7893:397d
+ with SMTP id af79cd13be357-94d7fb64673mr142556085a.23.1797391183462; Tue, 15
+ Dec 2026 19:19:43 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:19:42 -0500
+In-Reply-To: <20261209090759.1214-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,256 +76,53 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261209090759.1214-1-chenaibing@cmss.chinamobile.com>
+Message-ID: <willemb.373cf8fe91856@google.com>
+Subject: Re: [PATCH net v9] net/rds: check the loopback address directly
+From: Willem de Bruijn <willemb@google.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>, 
+	Allison Henderson <achender@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Aibing Chen wrote:
+> __rds_conn_create() decides whether a connection is loopback by calling
+> rds_trans_get_preferred() with the destination address.  That runs from
+> the rdma_cm handler path, where cma_ib_req_handler() already holds
+> handler_mutex, so the check ends up locking the probe id's own
+> handler_mutex, a different instance of the lock class that is already
+> held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
+> as recursive and circular locking, but neither is a real deadlock since
+> the probe id is private.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says the hardware counter 'only counts the
-  frames forwarded by the rule', and the DROP case has the comment '/*…
-- [Low] The patch makes two changes to existing meter and rule
-  bookkeeping that have nothing to do with flow statistics, and the…
-- [Low] The new field comment in struct yt921x_acl_rule_ext says `/* HW
-  stats were requested */` for stat_required.
-- [Low] yt921x_acl_del() returns the rule's FLOWSTAT counter to
-  priv->flowstats_map even when yt921x_acl_commit() fails, because the…
-- [Low] When yt921x_acl_add() allocates a counter, it resets it by
-  writing zeros to FLOWSTATn_STAT with yt921x_reg64_write().
-
---
-
-net: dsa: motorcomm: Add limited ACL flow statistics support
-
-This patch implements .cls_flower_stats() for the yt921x switch using its
-64 hardware flow counters. A counter is assigned to skip_sw flower rules
-when feasible. Skip_sw rules whose requested stats cannot be satisfied
-are rejected, and non-skip_sw rules never get a counter.
-
-> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-> index d3c24679d86a5..86d3cef4a862e 100644
-> --- a/drivers/net/dsa/motorcomm/tc.c
-> +++ b/drivers/net/dsa/motorcomm/tc.c
-
-[ ... ]
-
-> @@ -1040,6 +1045,45 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
->  	unsigned int i;
->  	int res;
->  
-> +	ruleext->stat_applicable = false;
-> +	ruleext->stat_required = false;
-> +	if (!flow_action_has_entries(flow_action)) {
-> +	} else if (cls->common.skip_sw) {
-> +		u8 hw_stats;
-> +
-> +		if (!flow_action_mixed_hw_stats_check(flow_action, extack))
-> +			return -EOPNOTSUPP;
-> +
-> +		hw_stats = flow_action_first_entry_get(flow_action)->hw_stats;
-> +		if (hw_stats & FLOW_ACTION_HW_STATS_DISABLED) {
-> +		} else if (hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) {
-> +			ruleext->stat_applicable = true;
-> +			ruleext->stat_required = hw_stats !=
-> +						 FLOW_ACTION_HW_STATS_ANY;
-
-[Severity: Low]
-The new field in struct yt921x_acl_rule_ext is documented as:
-
-	/* HW stats were requested */
-	bool stat_required:1;
-
-Here, though, the tc default (FLOW_ACTION_HW_STATS_ANY, which has no
-DISABLED bit) is treated as not requested. Does the field really mean
-that a specific HW stats type was explicitly requested?
-
-This matters when no counter can be assigned. Take a skip_sw rule with
-the default hw_stats that has a drop or police action, or that is added
-after all 64 counters are in use. It gets past the final check in this
-function and also past the exhaustion check in yt921x_acl_add():
-
-	} else if (ruleext->stat_required && !ruleext->r.sw_assisted) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "No free flow counter for the requested HW stats");
-
-The rule is accepted with no counter and no extack message. Later,
-yt921x_acl_stat() returns -EOPNOTSUPP for it.
-
-Should the comment be updated, or should these rules at least get a
-warning?
-
-> +		} else {
-> +			NL_SET_ERR_MSG_MOD(extack,
-> +					   "Unsupported action HW stats type");
-> +			return -EOPNOTSUPP;
-> +		}
-
-[ ... ]
-
-> @@ -1059,6 +1103,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
->  			terminal = true;
->  			break;
->  		case FLOW_ACTION_DROP:
-> +			/* FLOWSTAT counts only forwarded frames */
-> +			ruleext->stat_applicable = false;
-> +
->  			action[2] |= YT921X_ACL_ACTc_FWD_EN |
->  				     YT921X_ACL_ACTc_FWD_REDIR;
->  			terminal = true;
-
-[ ... ]
-
-> @@ -1143,6 +1193,13 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
->  			break;
->  	}
->  
-> +	if (!ruleext->stat_applicable && ruleext->stat_required &&
-> +	    cls->common.skip_sw) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "HW stats not available for rules that may drop frames");
-> +		return -EOPNOTSUPP;
-> +	}
-
-[Severity: Medium]
-The commit message says "a hardware counter only counts the frames
-forwarded by the rule", and the DROP case comment says the same thing.
-Only the rule's own FLOW_ACTION_DROP and FLOW_ACTION_POLICE actions clear
-stat_applicable, though.
-
-A skip_sw rule with hw_stats immediate and an accept, redirect, trap or
-priority-only action still gets a counter. yt921x_acl_stat() then reports
-that counter to tc as FLOW_ACTION_HW_STATS_IMMEDIATE.
-
-Frames matching such a rule can still be dropped later in the switch.
-This driver sets up one such drop point itself, the per-port ingress
-meter in yt921x_dsa_port_policer_add():
-
-	res = yt921x_meter_config(priv, port + YT921X_METER_NUM, &marker);
-	...
-	ctrl = YT921X_PORT_METER_ID(port) | YT921X_PORT_METER_EN;
-
-Other drop points are VLAN filtering, STP state, port isolation, and an
-egress link that is down.
-
-If the counter really counts only forwarded frames, would tc silently
-under-report these rules? That seems to go against "reject skip_sw rules
-whose stats configuration cannot be satisfied" in the commit message.
-
-If the counter counts at the ACL stage instead, do the comment and the
-commit message overstate the limitation?
-
-[ ... ]
-
-> @@ -1422,9 +1511,14 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
->  	}
->  
->  	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
-> -		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
-> -				    aclrule->action[0]),
-> -			  priv->meters_map);
-> +		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
-> +				      aclrule->action[0]),
-> +			    priv->meters_map);
-
-[Severity: Low]
-This isn't a bug, but this meters_map change has nothing to do with flow
-stats, and the commit message does not mention it.
-
-All meters_map users run under priv->reg_lock, so the non-atomic op is
-safe. However, yt921x_acl_add() still releases nothing and allocates with
-the atomic set_bit(meterid, priv->meters_map), so the set and clear sites
-no longer match.
-
-The same applies to tc.h, where the existing sw_assisted member of struct
-yt921x_acl_rule becomes a 1-bit bitfield.
-
-Could these changes be split out, or at least mentioned in the commit
-message?
-
-> +	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN &&
-> +	    !yt921x_acl_find(priv, type, tag, 0, NULL))
-> +		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
-> +				      aclrule->action[0]),
-> +			    priv->flowstats_map);
-
-[Severity: Low]
-Earlier in yt921x_acl_del(), a failure from yt921x_acl_commit() is only
-saved in ret:
-
-	ret = yt921x_acl_commit(priv, entid, aclrule->mask);
-	/* the kernel never rolls back on failure */
-
-yt921x_acl_commit() is a series of register writes. If one of them fails
-partway, can the old hardware entry stay live with FLOWSTAT_EN and
-FLOWSTAT_ID(n) still set in its action word?
-
-The counter goes back to flowstats_map regardless. A later skip_sw rule
-can then get counter n from find_first_zero_bit() in yt921x_acl_add() and
-reprogram and zero it, while the stale entry keeps counting into it.
-
-Would the new rule's tc stats then include traffic from a different
-rule?
-
-[ ... ]
-
-> @@ -1476,6 +1571,48 @@ yt921x_acl_add(struct yt921x_priv *priv,
->  		}
->  	}
->  
-> +	aclrule = yt921x_acl_find(priv, ruleext->r.type, ruleext->r.tag, 0,
-> +				  NULL);
-
-[ ... ]
-
-> +	} else {
-> +		statid = find_first_zero_bit(priv->flowstats_map,
-> +					     YT921X_FLOWSTAT_NUM);
-> +		if (statid < YT921X_FLOWSTAT_NUM) {
-> +			u32 zeros[2] = {};
-> +
-> +			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
-> +			       YT921X_FLOWSTAT_CTRL_EN;
-> +			if (ruleext->r.stat_pkt_mode)
-> +				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
-> +			res = yt921x_reg_write(priv,
-> +					       YT921X_FLOWSTATn_CTRL(statid),
-> +					       ctrl);
-> +			if (res)
-> +				return res;
-> +
-> +			res = yt921x_reg64_write(priv,
-> +						 YT921X_FLOWSTATn_STAT(statid),
-> +						 zeros);
-> +			if (res)
-> +				return res;
-> +			priv->flowstats_last[statid] = 0;
-
-[Severity: Low]
-Is FLOWSTATn_STAT known to be writable? yt921x_reg64_write() is just two
-separate 32-bit writes through yt921x_regs_write(). Nothing else in the
-driver writes to a hardware statistics register. The MIB counters and the
-other counters are only read with yt921x_counter_read() and tracked by
-deltas.
-
-If the hardware ignores this write, the first yt921x_acl_stat() call on a
-reused counter would compute
-
-	diff = stat - priv->flowstats_last[statid];
-
-against a baseline of 0. Would that report the previous owner's whole
-accumulated count as one burst on the new rule?
-
-Setting flowstats_last[statid] from yt921x_counter_read() at allocation
-time would work whether or not the register is writable.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212231742.1908001-1-mmyangfl%40gmail.com
+Since this is a false positive lockdep warning only and given the stable
+backport warning below the --- this is more suitable for net-next esp.
+this late in the cycle. Applying it there.
+ 
+> All the decision needs is whether the destination is a local address, so
+> check that directly instead of probing every transport: compare against
+> the loopback network for IPv4-mapped addresses, inet_addr_type() for
+> IPv4 and ipv6_chk_addr() for IPv6.
+> 
+> This is the same answer rds_tcp_laddr_check() gives, without taking any
+> transport lock in the rdma_cm handler context.
+> 
+> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
+> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Allison Henderson <achender@kernel.org>
+> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+> ---
+> v9:
+> - describe the handler mutex accurately (the probe id has its own
+>   instance of the same lock class; neither report is a real deadlock).
+> - update the helper comment and the loopback check comment.
+> - move the helper above the comment that documents __rds_conn_create().
+> - use ipv4_is_loopback() instead of casting the address.
+> ---
+> Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
+> can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
