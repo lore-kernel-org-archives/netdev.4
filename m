@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416545;
-	b=gV7JYL07d9Xubs6O5NqHBfKULuIF56Jz9NdH8KJAmkGbteDVf3r8Ln5ILNgVoi0ISOT/
-	 2L94bLbRatPPz6IrqsEUY7fbL1iDA67L0QaTz3ak79qTQZqm+B5ji117UhgPMIoJluX5P
-	 lVOdhicu2PZbmmPxNWXewl20yJpQHHZjKkhp3Onar0YT74acijrDqfdM392UNIfgYldyB
-	 kay39LgCYbDRnrMmlm1eDEe2ljnAplUHxIMuUKZwB4U1Rk2PbyVgdShlOog6G0U8X+rcx
-	 l5efFaRDqatBKyP2jjn+NdNCUv5QvCmMeVES3ZQi6626PWnDQjKDIUiACOa2v+7U/Ow==
+	t=1797416555;
+	b=RW3eLkmzyZZ9VK98XrGO0ebO3rt1MUyb6aTOy7CamxiZuyvMNZSgAkpGqxW+FbYZDI5d
+	 ZEyiMDv0t0aauOtFcL1l46deHxNV8J+XvcX0qWAQ/m+dfyoPqBiCo+AuDbCBrhaZPhLhE
+	 6bmCTLQrhCjZP7ZzGo0uPTMtFm0OpzSsxQMnWeR+qneVb3d4FWSKBuY2BUSMPEi1zybi5
+	 LBcGzx17Wqr+6Y8ziqdYq9h9H8EaOLA0txFTye878LB83SXMC8F/1PEqvoPNp6s2VvZz5
+	 R1Y+tV0Zld0zydn1M4CIukul6LEIIrvXTEXwFFScCMjGXxOn4DVVdNFyxsFcnfuxnGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416555;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=TOBc851KouRXP+5CNXXZPHrfAzKSoBqXffA7GFK1aDY=;
-	b=miq85EdiqXaBFZ5bKMdIyzqsf7JIueo22OJQ9mQVp0biIA77hglKKW+yKB5cgoUuSy/H
-	 D1f+repArZiV2NAqhhAKVg19gCLBVgk2VbCVLmR9KpyNVfuvydYrqpmbeMTTEsD9ZgxXX
-	 vOira/Sh26P7o/gX6yQs3767QPIK/SCMkkyKGDOE5X72MGleZYgVre4R3coGN80QX2cgW
-	 d7elldKcy5JUjaCyyvqHYnB1zqLqCMrRsEUWQdlVY3bEkDDX2fpSAMlDxu8ue+dZjHBHN
-	 SsWoeroHlxiB7Y88F3S/MSZ2fWYlAFdwlt8vPf9cVR/kixQdLT2VcjchHvj37Fg/Xuw==
+	bh=2A11OCpoH5yl0VM8T7ZXjcAwu+mHi4WilHbriDQuvG0=;
+	b=03JrQKndD2dTy3Wu7YRSdtyBbPLiM1/2ILxbCk79fLHCBBYGucGGhYqJEf5bX7QwVDs8
+	 2K/dIxSLZjWZUb25QYPIq2HVMpFtGdrQxRlQrki1gIFUyeSclH/26avOz6DiiVm9rv1Qy
+	 H5N7y0sfZbOM+Xz8DYAHfr0IwwUR2hMOVIc4XstZBQU9DFi1dE5juLLTcmMuMLOq91IRr
+	 9D/UoJybEqza5y4iJ6N8PBml9BEkjCrd1GsSf/WXUVVE1oxlhW3z6DAlrwduRdVtcik8g
+	 79h3qByZuzH7fwcjk7MTeMOFprm8AychyI0YU0WEeuhNdi0z17n8NH0QIt9dDgFHXqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Dx+lqvxw;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=hvh+khpz;
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD17606A68A;
-	Wed, 16 Dec 2026 10:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD17606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71893606A31F;
+	Wed, 16 Dec 2026 10:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71893606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Dx+lqvxw
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=hvh+khpz
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq92j5H6RzKn31;
-	Wed, 16 Dec 2026 11:22:21 +0100 (CET)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jq92n1d59zFqSg;
+	Wed, 16 Dec 2026 11:22:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416541;
+	s=MBO0001; t=1797416545;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TOBc851KouRXP+5CNXXZPHrfAzKSoBqXffA7GFK1aDY=;
-	b=Dx+lqvxwaIj84bXofeujnetcTTpxE50VdEu+inJd58gWBqcAcqLaT/hnQjUOMEc0QPDYR6
-	9p7rMJ05RnkH1mshDO+UQQMjZgCxeB3aPFGwKNXZfUP/CV1h8txX0FwRk7Sqa7ksJl+Yk+
-	8+ZvEIaBEgTIZdhChO8FDszNxNa6/Z/j8ubrn8tbkJNlKYTz8sAJWlhVdw/EM6QTyJPVkE
-	rT2fduY9X4//UC9UkIb2C8f1W0ppDzFYaRwwOFK+Wa1/SPoSYGYnEq14O3492MBxvcKLSd
-	evQd25FfvNywbhekM9t1vk7x02OSMYmzO3Mc1gkqrW5dweON2YTrf67wN3mUPg==
+	bh=2A11OCpoH5yl0VM8T7ZXjcAwu+mHi4WilHbriDQuvG0=;
+	b=hvh+khpzST1ByzP6qQqReIJ3dIkLhIHw028x+ThjDLzgUinxGA5SafcqouQ1TBh7nGcURg
+	9UfX27h9rml401Trbekv82+1rE79l2PC57LtZnECnOXKJQ5HDsxB5WBbNuI0bovVbOgxQ1
+	oh0jOTxfS9dLKIbItPw5KGNNXOXED5roeHusKERpoPlo1xjBM+feXtrlZiWSTJZ/6nV2b3
+	2c92bjTZiGkpTPXTkUrtCLgZAIvu5tzb8WBgCP5P9Au6JMOEwY0fz5IBG88Fy+Ssu7+boG
+	zD6ffp4CJryGVwhyYoj9JoOvLzKf3D8MNNZNyavwxHCzCk+Bespq/yh2wefxeg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,12 +82,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v8 4/6] igb: keep the stack's Rx queues that still have an XSK pool
-Date: Wed, 16 Dec 2026 11:21:56 +0100
-Message-ID: <20261216102200.2576340-6-antonio@mandelbit.com>
+Subject: Re: [PATCH net v8 5/6] igb: resume the device before changing XDP or XSK settings
+Date: Wed, 16 Dec 2026 11:21:58 +0100
+Message-ID: <20261216102200.2576340-8-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179726492077.3136.16885153671533017453@kernel.org>
-References: <20261210153450.1913294-5-antonio@mandelbit.com> <179726492077.3136.16885153671533017453@kernel.org>
+In-Reply-To: <179726492279.3136.16286847411072227958@kernel.org>
+References: <20261210153450.1913294-6-antonio@mandelbit.com> <179726492279.3136.16286847411072227958@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,23 +98,24 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq92j5H6RzKn31
+X-Rspamd-Queue-Id: 4jq92n1d59zFqSg
 
-> This isn't a bug, but igb_set_real_num_queues() tells zero-copy pools
-> apart from copy-mode ones by reading pool->umem->zc. struct xdp_umem is
-> defined in include/net/xdp_sock.h with the AF_XDP internals. As far as
-> I can see, no other driver under drivers/net/ dereferences umem->zc
-> directly.
+> Does "opened it twice" describe the whole pre-patch impact? This patch is
+> Cc: stable, and the actual consequences look worse than that.
 
-Changed to pool->dev in v9.
+The v9 message describes it.
 
-> This isn't a bug in the series as posted, but should the commit message
-> name its prerequisite?
+> This isn't a bug introduced by this patch, but what happens when the
+> igb_open() at the end of igb_xdp_setup() fails?
 
-The v9 message names the patches it needs.
+Pre-existing and not specific to resume; it will be fixed separately.
 
-> This isn't a bug, but this comment says Rx queues that still have any
-> XSK pool are kept. igb_set_real_num_queues() only keeps a queue when the
-> pool is zero-copy:
+> This is a pre-existing issue, but the commit message says PCI error
+> recovery isn't changed, and the desc-based checks can't tell that state
+> apart from a live device. Can the same napi_disable() hang still happen
+> during recovery?
 
-Fixed in v9.
+Right, PCI error recovery is pre-existing and left as it was; it will be
+fixed separately with the other XSK queue issues.
+
+pw-bot: cr
