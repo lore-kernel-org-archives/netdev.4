@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453596;
-	b=xIfmiD2VIx+DCLRcr2xe4k+A3AwMLPG0fgF9mW9TS+f+rqaSKRU1EDuu+uSnG65Fdfy7
-	 tmGyiO+PjVU1uo7TIiaenhPRF8i8xi4fCWPN0zPPx9cmrFBerWySc4J39XiFtEt3c53QG
-	 S9QAl/AhJeeZDwjw/8pHzaxHWpP9TUkXD+0vKMhh5fnVLHVR0s5zDMBviAYZddOT/1mcI
-	 l11vpdB7fNP9P1dIHO/PeBYyCbUFvSoGMmSJHHsep409hZOgmEBZiuBiYfNbvnq+ea0zw
-	 Cc40SSsn5WOTzTVdulImM7l66qiiWJEaD9YWkDrtqEggff9+0sXQm8c1Piq5Gf9nFkw==
+	t=1797453601;
+	b=hmGwQmjCTxMRi3njIIaIpmdFK5qa4vGjbGlbgsHm6yugto6tO+iCF0Ef7z9ig6D9hW45
+	 MUCFApOZQ9uRt+IaLd5C+/4GQXxzzySDs0WJXQmb84DfmIBsp+cIe9mp4xNrCKGDxQKmS
+	 2b0mkBwbTRYQmIyhnPvq9IBk5+xS8PyPzypCpX0GWyw7v72szWBrNEHHLAo4XRjN1zHCf
+	 j2EQUk5gyStAhOBBKU1Ybm0oNORsfB0Yh+PvRL2QsDlIstlHdcM0/f9QOh+tpFqL+ONkK
+	 ReosDwFnWcyzNgVOeEA1pljkXTuhU9ub5IQjIlNI2YFkP5febuI8gM/uJDnELtwgARQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453601;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=mPZ43Kt7q+SiTWAFHTaYElDlkbMuZV3emTCRAn4YhMU=;
-	b=ED9dpqJQqJauBQCd7HwtGI7q8lbm8941qXSsLSyr1zYUiiLjbws+JMTbNJMt8ieok/Iv
-	 sXYH6EPLAjCAq5yQkz2FVAX32MIcx8fMwjOYkLq02SDTWX90aMc4Y5WpY5cYX2NN2hT+A
-	 WMSzyB0/KAO+Fr9VnNtCig5ogrCR7w4/XKziEWkmQ6OJMFGpfEstWTqxJgPfS2VzMaFwM
-	 X67JKdGhqBQgu2GNKyTy51f2cOT3vXCVTzhvw7K53RRUrpmZjxJlW08SZzhIFBXO1ApK+
-	 3VtY1MAp/dTEddvkVjrlPwMVgScxszOfDcOC+x8eRY0nYmntPbssXyvbmop5B2R8tkg==
+	bh=4tVOJLRLCU1RMfOHiEqz8f92328Wc2unMdxwTQQFdYU=;
+	b=fpOX1DFm54E+ywEZ7cG7KCzGV9aQ01G234G/Cb70iOqk8Vz5AxuziC2kPSFJjAAf4E9I
+	 0MqF4X+kwafRWfCSiXaiEDSw0hcn91+NJ8JVnGuEFht74JCZRTF3YobKiUzLEfUQ13Dqu
+	 sKPPwmnJlRnLHVFfSuQGfFCi/300FvTWFm5Y05zUtoIITyWoHFr86NoXzu+Z6ZHlunKxL
+	 kl3oaYT5elkPGj+na3lXRYAdHT1oDcCtNq8F3d78K9vO7JvxQ0zFljmwvy9XWipHKCKqi
+	 Zr2OKxuaG3ZVyyvD7emaD523Iduq9deEDXwm32EX2ywyQVxfr4Om6qzVAUXsK1i2nSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7tdrYdf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxdLSh6t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A82C606A696;
-	Wed, 16 Dec 2026 20:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2C2606A6BB;
+	Wed, 16 Dec 2026 20:40:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7tdrYdf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B03C1F00936;
-	Wed, 16 Dec 2026 20:39:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxdLSh6t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B1B1F00936;
+	Wed, 16 Dec 2026 20:40:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453596;
-	bh=mPZ43Kt7q+SiTWAFHTaYElDlkbMuZV3emTCRAn4YhMU=;
+	s=k20260515; t=1797453601;
+	bh=4tVOJLRLCU1RMfOHiEqz8f92328Wc2unMdxwTQQFdYU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=O7tdrYdfn6OmsU7HmnTQWK82fRjBHS0NxVjmeFkaVQsDhbUTvu0gIVvZc+HkZgLtn
-	 lGqR8FLy3mKHknTB0dZbSwtouiFDfdK7oDsaPqnrqnvTX/gz7lxVUhYcAtAHUbc0ZP
-	 c/9vDf3fDiONzPi67eBb4aH+6NQN5hBi0aoAi/4afS6JudwrrTfV7hSGjMVpaJpCGW
-	 KgPCWQ19Hc/28RrV1SbDyw3aTXy4jG0JwcY62J2h/6GPBCGbAU75926JSFx65fGAjB
-	 fOQXasHXJVo1OIgSO9VceA/kX2ENQVBw+9AfktXhg6wSiAqvsK/ZRuTUo4C5YY3zmQ
-	 qE6Hz62ivQ0RA==
-Subject: Re: [PATCH net v2 3/3] vsock/test: add test for SOCK_STREAM queues
- over INT_MAX
+	b=dxdLSh6toLvsU0+6xkEM/dhnETqC2/yod7Ktyt9G+laCyJKLDRG4d3SipkTITvg/d
+	 K319psvP0ssi9nJc5henSik3D87RJCxsy+P/OonsUCPb/PbzIwJdp9mPZYUz37mXeW
+	 gewhgWoa/HsN/g5p0tXAQwr6eloR2vbKQv8OTqbYanPCKczVRWCTcd2xseWBRwT/a6
+	 O0ZorGAmec4oRwC/i66XGUKjRcDnBDwCj1oXXvwgl9tMxllvyssZ73GS1JH9KCs0EA
+	 +VvMRK6bT6yvHdzg7FRxEBL72Wa5IEY7vGxI9ZDIuftBD7LHnNq9Nrd/aJV5l3aKI6
+	 CtvTxWdX68aRQ==
+Subject: Re: [PATCH net-next v3 3/4] docs: netconsole: document console_name
 From: netdev-bot+sashiko@kernel.org
-To: ryosuke@ikotaslabs.com
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
+To: chris@chrisdown.name
+Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
- arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com
-Date: Wed, 16 Dec 2026 20:39:55 +0000
-Message-ID: <179745359507.3136.5255135093953582399@kernel.org>
-In-Reply-To: <20261215201143.1215653-4-ryosuke@ikotaslabs.com>
-References: <20261215201143.1215653-4-ryosuke@ikotaslabs.com>
-X-sashiko-severity: Medium
+ corbet@lwn.net, shuah@kernel.org, skhan@linuxfoundation.org,
+ gustavold@gmail.com, horms@kernel.org, rdunlap@infradead.org,
+ linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com,
+ john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com,
+ andriy.shevchenko@intel.com, sashiko-bot@kernel.org
+Date: Wed, 16 Dec 2026 20:39:59 +0000
+Message-ID: <179745359975.3136.9548544499472160023@kernel.org>
+In-Reply-To: <9b72dfbf3f2482e0040b8a126ac51c8c0a522bab.1797363782.git.chris@chrisdown.name>
+References: <9b72dfbf3f2482e0040b8a126ac51c8c0a522bab.1797363782.git.chris@chrisdown.name>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,185 +68,121 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The PROGRESS keepalive only runs inside the inner send loop of
-  `test_stream_large_queue_client()`…
-- [Medium] The new case is registered in vsock_test's default list
-  (vsock_test.c:2916-2919), and the commit message calls it a "default…
-- [Low] The patch changes the shared vsock test harness, but the commit
-  message never says so.
+- [Low] In Documentation/networking/netconsole.rst (lines 152-154), the
+  new paragraph says flatly: "The index has nothing to do with the name…
+- [Low] The new doc text (Documentation/networking/netconsole.rst line
+  152) says "Each enabled target registers a console of its own, which…
 
 --
 
-vsock/test: add test for SOCK_STREAM queues over INT_MAX
+docs: netconsole: document console_name
 
-This adds a vsock_test case that queues INT_MAX + 2 bytes on a client-local
-AF_VSOCK SOCK_STREAM loopback connection. It checks MSG_PEEK and SIOCINQ
-saturation around the INT_MAX boundary. It also adds a combined run()
-callback to struct test_case, plus PROGRESS keepalives from the client to
-the server.
+This adds console_name to the table of netconsole target parameters. It
+also adds a paragraph saying that each enabled target registers a console
+called netcons_<index>, and that console_name is how to find which console
+belongs to a target.
 
-> diff --git a/tools/testing/vsock/util.c b/tools/testing/vsock/util.c
-> index 299a4e8ecb634..2065c405ba875 100644
-> --- a/tools/testing/vsock/util.c
-> +++ b/tools/testing/vsock/util.c
-> @@ -529,6 +529,11 @@ void run_tests(const struct test_case *test_cases,
->  		control_cmpln(line, "NEXT", true);
->  		free(line);
->  
-> +		if (test_cases[i].run) {
-> +			printf("%s\n", test_cases[i].run(opts) ? "ok" : "skipped");
-> +			continue;
-> +		}
-> +
+> diff --git a/Documentation/networking/netconsole.rst b/Documentation/networking/netconsole.rst
+> index 82b5d169d200a..efb1ed6eff407 100644
+> --- a/Documentation/networking/netconsole.rst
+> +++ b/Documentation/networking/netconsole.rst
+
+[ ... ]
+
+> @@ -148,6 +149,13 @@ address from the egress interface when the target is enabled. Writing any
+>  value to it, including 0.0.0.0, uses that value verbatim and disables the
+>  automatic selection.
+>
+> +Each enabled target registers a console of its own, which /proc/consoles
 
 [Severity: Low]
-This isn't a bug, but the commit message only describes the new test case.
-This hunk, and the new run member in struct test_case in util.h, change the
-shared harness. vsock_test, vsock_diag_test and vsock_uring_test all use it.
+This sentence ties the console to the target being enabled. Is that the
+whole story?
 
-The change adds a third dispatch mode. When .run is set, run_client and
-run_server are bypassed.
+When an interface event stops a target, netconsole_netdev_event() changes
+its state but does not unregister the console:
 
-It also lets a test print "skipped" after the NEXT barrier has passed.
-Until now, "skipped" was only decided at the NEXT/SKIP barrier, through
-.skip or a peer SKIP. Existing tests that skip at run time (for example
-"Test skipped, SIOCINQ not supported") still print "ok".
-
-Could the commit message describe this harness change, or could the change
-go in its own patch?
-
-[ ... ]
-
-> diff --git a/tools/testing/vsock/vsock_test_large_queue.c b/tools/testing/vsock/vsock_test_large_queue.c
-> new file mode 100644
-> index 0000000000000..7226c82494dbd
-> --- /dev/null
-> +++ b/tools/testing/vsock/vsock_test_large_queue.c
-> @@ -0,0 +1,398 @@
-
-[ ... ]
-
-> +/* A single batch can take longer than the control socket timeout. */
-> +static void report_progress(time_t *last)
-> +{
-> +	struct timespec now;
-> +
-> +	if (clock_gettime(CLOCK_MONOTONIC, &now)) {
-> +		perror("clock_gettime");
-> +		exit(EXIT_FAILURE);
-> +	}
-> +	if (now.tv_sec - *last >= TIMEOUT / 3) {
-> +		control_writeln("PROGRESS");
-> +		*last = now.tv_sec;
-> +	}
-> +}
-
-[ ... ]
-
-> +	while (sent < before) {
-> +		unsigned int goal = sent + min(before - sent, QUEUE_BATCH);
-> +
-> +		if (sent && !memory_available(QUEUE_MEMORY_MIN - sent))
-> +			goto close_sockets;
-> +		while (sent < goal) {
-> +			size_t n = min_t(size_t, goal - sent, sizeof(buf));
-> +
-> +			send_buf(tx, buf, n, 0, n);
-> +			sent += n;
-> +			report_progress(&last);
-> +		}
-> +		/* Limit outstanding work on the sender. The last checkpoint
-> +		 * also verifies the exact count just below the boundary.
-> +		 */
-> +		if (!vsock_ioctl_int(rx, SIOCINQ, goal))
-> +			exit(EXIT_FAILURE);
-
-[Severity: Medium]
-Can the server's control_readln() time out while the client waits here?
-
-report_progress() is only called from the inner send loop, and it sends at
-most one PROGRESS every TIMEOUT / 3 seconds. vsock_ioctl_int() then
-busy-polls SIOCINQ under its own timeout and never writes to the control
-socket:
-
-tools/testing/vsock/util.c:vsock_ioctl_int() {
+drivers/net/netconsole.c:netconsole_netdev_event() {
     ...
-	timeout_begin(TIMEOUT);
-	do {
-		ret = ioctl(fd, op, &actual);
-		...
-		timeout_check(name);
-	} while (actual != expected);
+			case NETDEV_RELEASE:
+			case NETDEV_JOIN:
+				...
+				nt->state = STATE_DISABLED;
+				list_move(&nt->list, &target_cleanup_list);
+				stopped = true;
+				break;
+			case NETDEV_UNREGISTER:
+				nt->state = STATE_DEACTIVATED;
+				list_move(&nt->list, &target_cleanup_list);
+				stopped = true;
     ...
 }
 
-Loopback delivery is asynchronous. vsock_loopback_send_pkt() only queues
-the skb and calls queue_work(), so the backlog from a 32 MiB batch drains
-while the client sits in this wait. The busy-polling ioctl also competes
-with the loopback worker for lock_sock(rx) and for the CPU.
+enabled_store() even has a comment saying the console is kept on purpose:
 
-On the server side, each control_readln() arms timeout_begin(TIMEOUT) and
-exits the process when it expires. Suppose the last PROGRESS went out about
-3 seconds before the batch finished, and the drain then takes more than
-about 7 seconds. Would the server then abort the whole vsock_test run,
-while the client is still within its own timeout?
+	/* Interface events stop a target but keep its console */
+	if (!current_enabled)
+		netconsole_unregister_console(nt);
 
-The tail has the same gap. send_buf(), shutdown(),
-vsock_wait_remote_close(rx), the recv/SIOCINQ checks and the close() calls
-all run before DONE is written, with no PROGRESS in between.
+enabled_show() returns state == STATE_ENABLED, so in this case the enabled
+attribute reads 0. Meanwhile netcons_<index> stays in /proc/consoles until
+the next write to enabled, a resume, or removal of the target.
 
-The commit message says "A single 32 MiB batch can take longer than the
-control socket timeout". That looks like the case the keepalive was meant
-to cover.
+Should the documentation mention that a target stopped by an interface
+event can still have its console registered?
 
-Should PROGRESS also be sent during the SIOCINQ checkpoint and the tail
-phase?
+> +lists as `netcons_<index>`. The index has nothing to do with the name of the
+> +target, so read console_name to find the console of a target::
+
+[Severity: Low]
+Is this accurate for targets created from the netconsole= boot parameter?
+
+The earlier patch in this series that gives each target a unique console
+name says:
+
+  "The targets from netconsole= are created first, so cmdline<N> still
+  has index N."
+
+The code appears to guarantee this. alloc_and_init() takes the lowest free
+ID:
+
+	index = ida_alloc_max(&console_index_ida, SHRT_MAX, GFP_KERNEL);
+
+When alloc_param_target() fails, its fail path gives that ID back:
+
+fail:
+	ida_free(&console_index_ida, nt->console.index);
+	kfree(nt);
+
+In init_netconsole(), count only goes up when a target succeeds:
+
+			list_add(&nt->list, &target_list);
+			spin_unlock_irqrestore(&target_list_lock, flags);
+			count++;
+
+This loop also runs before dynamic_netconsole_init() registers configfs.
+That means cmdline0 gets netcons_0, cmdline1 gets netcons_1, and so on.
+
+This mapping is also the only way to know the console name without
+CONFIG_NETCONSOLE_DYNAMIC or a mounted configfs. For example, someone may
+need to name the console on the kernel command line before userspace
+starts.
+
+Could the paragraph document the cmdline<N> to netcons_N mapping instead
+of saying the index has nothing to do with the target name?
+
+> +
+> + cat console_name
+> + netcons_1
+> +
 
 [ ... ]
 
-> +bool test_stream_large_queue(const struct test_opts *opts)
-> +{
-> +	if (opts->mode == TEST_MODE_CLIENT) {
-> +		if (opts->peer_cid != VMADDR_CID_LOCAL) {
-> +			control_writeln("SKIP");
-> +			return false;
-> +		}
-
-[Severity: Medium]
-Does this check make the new case skip in every documented configuration?
-
-The commit message calls this a "default vsock_test case", and it is
-registered in the default test_cases[] list in vsock_test.c. However,
-tools/testing/vsock/README only documents --peer-cid=2 and --peer-cid=3.
-The host/guest runs in tools/testing/selftests/vsock/vmtest.sh use
-${VSOCK_CID} or 2. All of these would hit this SKIP.
-
-The test body never uses the peer CID. Both endpoints are local
-VMADDR_CID_LOCAL sockets, and loopback_listener() already skips on
-EAFNOSUPPORT, EPROTONOSUPPORT and EADDRNOTAVAIL.
-
-The only in-tree path that uses peer CID 1 is test_vm_loopback() in
-vmtest.sh. It runs inside a vng VM, and vmtest.sh does not set a memory
-size for that VM. memory_available(QUEUE_MEMORY_MIN) would likely fail the
-3 GiB check there too.
-
-A skip prints "skipped" and does not fail the suite. In the standard runs,
-coverage for "vsock: avoid narrowing the receive queue length to int" and
-"vsock: clamp SIOCINQ count to INT_MAX" would then be silently missing.
-
-Is the peer_cid check needed, given that loopback_listener() already checks
-whether loopback is available?
-
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215201143.1215653-1-ryosuke%40ikotaslabs.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797363782.git.chris%40chrisdown.name
