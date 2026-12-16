@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410764;
-	b=EmRA5lun9pn1yiy+UOG8R8yGQyOSeoPcLdHlHiwcP5XSCh3E5fiJMr17HrIZc5giAQT3
-	 da35qq3QY6liDCavfpsDD5yNAwNzIRVQYLO4UsV9tGeQLsH+EpvEnMS0HahJZ2xJSZwNU
-	 ys2DmLjgMWLK2Ejwet8rMMJ3bLoMjGBq7YU5M9vYr2XvR8VUce98ZK8hArHzCwW3LfR8e
-	 Gqa7EpQrbYy3qOuZZ1HYTAloUMhBDqpVmQvTiwWX+DIZyt2E3pGkzYXdgjS08bCCIfhYl
-	 qTLYwu57snMtLiyBaD8FCaZM6fZlXDGTsrbUHuK7mu5QnMWSdXQByjh5o5Zz99eCYmQ==
+	t=1797411278;
+	b=qPNSwLgY1Foq4YUdH0L5E2My+A+l7SZwmPQjgVjatQWWSxsN73g7gLvo2y98LGrAfORX
+	 nE/UwKvl2DUi17JeDr2HJdOIC+7WPfFENgDsEI6SAhfo8YnxE5VKN46NTAqoENAPlZ7zA
+	 nOF5lImtyJg+GWAMaaYZVxnjF5pxlDzuTl8nvbg1a3O+eny1E6zK1oZJJ8hacbZypRWL9
+	 I38+cKwY5MLHslBS6d5SjWneN6CHV8nL4X9G3PYle+6etyxwj7w4rfSrjeqguHOiqCuRr
+	 TfLTZ0KEaQ7O3NK6AkLEqPI1g0ceybJOfxsLJrNH+ti4TAk3yuC52YMhPB+S3AeYbNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410764;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=6GqOQ3IL5ZW97plqay5y+6EdZvZ1m7/WsPxbU3CUy2U=;
-	b=1idqVu8UT5hIUN5steZx9Bvom7s18K3tbA27YCC1FDcRX6DVcFw1uDAbHHEI2Gs90/WA
-	 4lV9GMRrFcBb9lwPe9rstHgQr04s4WeXS03Tpi+5HOehuqnbcIPpFymCt90uK/qe4jujk
-	 jO7nf73dgBW6zGV9D3+drfDZ1uch3ZJ8GWrZ8wlOZIvXcvig8YYMhn6VYRAZd8lGYRGp4
-	 dNG8rQFtfhltv6kZbcbrWzvGKMl5U4+bxp2EauBtiHt2Ayz+dp2BgeYdg7Gn13D8UpgMW
-	 OIXDVaQnIsL4mCf9PULNBvXD2EK9opABMmNm5LJ0MoGCUyxDYEvkIL3wHJa09VHlrOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411278;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dSESMu+eeylKFcT/VsGqdFVi71/BKnQf4JtKIga44Fk=;
+	b=hAn3TuiOnfXifOyCytYGeSqQlVn8Us07IRCHvLvSIDFZUs672lbG1Rz6JhTtwjlTPVu6
+	 nwWZNmUw/N4Kxh5YVc0Ph0GXNDKngrFGh93YEYELWwkW8Bq7oqXBZJT3yJFogTxjd8Gd0
+	 u4jDskpopp9A29AuRHGhSZN+5BtlDjO0YXfgVshbLaWqGHYTdkBpKYuufDEp8kU/BLs/X
+	 q7QGdLSBwaX0Wby43/3K7cmn6xZP3nFDKRZMex8s0R38+nB3de6V8tkGbi8/F9Cdo2Syn
+	 kPd/rsS1mzbB8Ndqr7r6wYVFurWzeyhZkeXdDuhKVuJrJzswugfriZZhVYpjTvsbxMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W6WLjpGl;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfK32JyX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51379606A31F;
-	Wed, 16 Dec 2026 08:46:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51379606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA34B606A321;
+	Wed, 16 Dec 2026 08:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W6WLjpGl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=6GqOQ3IL5ZW97plqay5y+6EdZvZ1m7/WsPxbU3CUy2U=;
-	b=W6WLjpGlsdNWY7ZVLNuIFYJ8d/0pt6FZbVG7musNoy5bOO0PgqKRRqsiYQ0GhK
-	3GOlVtSQhHo637b4AX4McapIUh/4wovquTM0GrgudSz+BU5haoaJr0nDg8VnTmyu
-	5paApDA0yohBqosY3/IhFvv7FhGmtPZZZ8fN52qCcip6I=
-From: Yi Lu <cod2643377464@163.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: David Howells <dhowells@redhat.com>,
- Marc Dionne <marc.dionne@auristor.com>, Yi Lu <amatri@whu.edu.cn>,
- Jing Chen <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,
- Ruichao Liang <ruichao.liang@ntu.edu.sg>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, linux-afs@lists.infradead.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rxrpc: Wake socket waiters when requeuing a contended
- call in recvmsg()
-Date: Wed, 16 Dec 2026 16:45:08 +0800
-Message-ID: <179741070829.44916.476154424438934822@163.com>
-In-Reply-To: <179739606146.3294.7358593032700349416@kernel.org>
-References: <20261216043618.1511-1-cod2643377464@163.com>
- <179739606146.3294.7358593032700349416@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfK32JyX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E228D1F01565;
+	Wed, 16 Dec 2026 08:54:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797411278;
+	bh=dSESMu+eeylKFcT/VsGqdFVi71/BKnQf4JtKIga44Fk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FfK32JyXV4QvON55eFSfqcLTNA99fKDzNTKtHPsphuKKhOrSVOk4lKiRSlFqtIVOm
+	 NTfuOCe+AysYmta0EyoSX4fg9B8HpR8fMLNMykPtyMkcUL7PkbwL2anM0qfvzYyTHO
+	 UzXK22ZSHhVXscGVvN3iAt93POK+FBcgBjzDS9aylu1AjP0f+PFZjUvAohHal+Gtw/
+	 RA+68/klToY+XZL8XTZVqg+x1hxvAq2RxHva8eQJ1yoLu4oB8IG1ziXo/CERbgXHVA
+	 7pnLb8yRhk1qO4QlgtIRuI4HKKK6pQgSnL/iuKyLXDaz/U53ISTOAbQl5qbaOsPkxY
+	 7B38r7bhqg/4A==
+Message-ID: <c279e912-37f3-48a3-b727-7cd880897c33@kernel.org>
+Date: Wed, 16 Dec 2026 09:54:30 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,58 +51,155 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3vx+STyJrA334QA--.60763S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr1kCFyxKFWkZw45WFyfWFg_yoW8tFyxpa
-	y5WFW5Jw1kJF1rAFs2yF12gF1fXw1fWay5AFn5W3sayw47GFn8uF4xKayqg3Wjyrn7CF10
-	vw4vqw4qvw4UZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UTBTOUUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0hRcSmsiT5SWVQAA3B
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2 0/2] veth: fix lost NAPI wakeup with threaded NAPI
+Content-Language: fr
+To: hawk@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, john.fastabend@gmail.com, sdf@fomichev.me,
+ bpf@vger.kernel.org, mkroemeke@cloudflare.com, matt@readmodwrite.com,
+ kernel-team@cloudflare.com, simon.schippers@tu-dortmund.de,
+ willemb@google.com, toshiaki.makita1@gmail.com,
+ Florent Carli <fcarli@gmail.com>
+References: <20261209135831.191149-1-hawk@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209135831.191149-1-hawk@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 04:41:01 +0000, netdev-bot+sinfo@kernel.org wrote:
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+Hi Jesper,
 
-Hi,
+(+cc Florent)
 
-- How it was discovered:
-  Found during academic research for a paper on Linux kernel concurrency
-  bugs, using our static concurrency analysis tool followed by manual
-  code inspection of rxrpc_recvmsg(), rxrpc_poll(), and
-  rxrpc_notify_socket().
+On 09/12/2026 14:58, hawk@kernel.org wrote:
+> From: Jesper Dangaard Brouer <hawk@kernel.org>
+> 
+> On ARM64 servers (Ampere Altra Max) with threaded NAPI, veth TX queues
+> can stall permanently. The peer rq has rx_notify_masked set while its
+> NAPI is idle. Producers then skip scheduling NAPI, and nothing drains
+> the ptr_ring. With a qdisc, the TXQ stays stopped, because of commit
+> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to
+> reduce TX drops"). Without a qdisc, veth silently drops all packets for
+> that queue.
 
-- Whether it was triggered and symptoms:
-  It was not hit in production, and we reproduced it dynamically at
-  runtime in a QEMU/KVM test VM (x86_64, CONFIG_AF_RXRPC=y,
-  CONFIG_USERFAULTFD=y) with a user-space AF_RXRPC loopback reproducer:
+(...)
 
-  1. Two reader threads block in recvmsg() on an empty AF_RXRPC server
-     socket (sleeping in FIFO order via prepare_to_wait_exclusive()),
-     while an active call on that socket is in
-     RXRPC_CALL_SERVER_SEND_REPLY.
-  2. A sender thread calls sendmsg(..., MSG_MORE) on that call using a
-     userfaultfd-registered page, pausing in copy_from_iter_full() with
-     call->user_mutex held and lock_sock() released.
-  3. The client sends RXRPC_ABORT for the call. rxrpc_notify_socket()
-     queues the call onto rx->recvmsg_q and wakes only Reader 1.
-  4. Reader 1 dequeues the call, blocks on
-     mutex_lock_interruptible(&call->user_mutex), and upon receiving
-     SIGUSR1 jumps to error_requeue_call, putting the call back onto
-     rx->recvmsg_q without calling sk_data_ready() and returning -EINTR.
-  5. After the userfaultfd fault is resolved and the sender releases
-     call->user_mutex, Reader 2 remains stuck sleeping in recvmsg()
-     until SO_RCVTIMEO expires (no kernel crash/dmesg splat; user-space
-     waiter hang due to the missed wakeup), even though a non-blocking
-     recvmsg(MSG_DONTWAIT) immediately finds the completed call queued
-     on rx->recvmsg_q.
+> Patch 2 has a context-only conflict with net-next commit 5c959d1a51fd
+> ("veth: wake the peer txq in the middle of the NAPI poll"), which
+> changes a comment next to the re-arm hunk. git am -3 resolves it.
 
-  With this patch applied on the same VM, Reader 2 wakes up immediately
-  once call->user_mutex is released and consumes the requeued call.
+It looks like there was another conflict with a more recent commit:
+ff60ff141a3c ("veth: disable preemption between the NAPI mark and its
+wake-up"). I resolved it this way:
 
-Best regards,
-Yi Lu
+================================== 8< ==================================
+diff --cc drivers/net/veth.c
+index 601019ea1e82,add764c9127d..000000000000
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@@ -308,18 -316,8 +321,15 @@@ static void __veth_xdp_flush(struct vet
+  {
+  	/* Write ptr_ring before reading rx_notify_masked */
+  	smp_mb();
+ +	/* Once napi_schedule_prep() has marked the NAPI, the other producers
+ +	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
+ +	 * preemptible: with threaded NAPI, a preemption here would hold the
+ +	 * wake-up back for all of them.
+ +	 */
+ +	preempt_disable_nested();
+- 	if (!READ_ONCE(rq->rx_notify_masked) &&
+- 	    napi_schedule_prep(&rq->xdp_napi)) {
+- 		WRITE_ONCE(rq->rx_notify_masked, true);
+- 		__napi_schedule(&rq->xdp_napi);
+- 	}
++ 	if (!READ_ONCE(rq->rx_notify_masked))
++ 		veth_napi_schedule(rq);
+ +	preempt_enable_nested();
+  }
+  
+  static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+================================== 8< ==================================
+
+Is it correct? So keeping preempt_{dis,en}able_nested() where they have
+been added.
+
+
+(and the following one was auto-resolved)
+
+================================== 8< ==================================
+@@@ -1038,21 -1009,13 +1048,17 @@@ static int veth_poll(struct napi_struc
+  	if (done < budget && napi_complete_done(napi, done)) {
+  		/* Write rx_notify_masked before reading ptr_ring */
+  		smp_store_mb(rq->rx_notify_masked, false);
+- 		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
+- 			if (napi_schedule_prep(&rq->xdp_napi)) {
+- 				WRITE_ONCE(rq->rx_notify_masked, true);
+- 				__napi_schedule(&rq->xdp_napi);
+- 			}
+- 		}
++ 		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
++ 			veth_napi_schedule(rq);
+  	}
+  
+ -	/* Release backpressure per NAPI poll */
+ +	/* Release backpressure before NAPI may go idle, and after every poll
+ +	 * that veth_xdp_rcv() cannot wake in the middle of
+ +	 */
+  	smp_rmb(); /* Paired with netif_tx_stop_queue set_bit */
+ -	if (peer_txq && netif_tx_queue_stopped(peer_txq)) {
+ +	if (peer_txq && netif_tx_queue_stopped(peer_txq) &&
+ +	    (budget <= PTR_RING_BATCH || done < budget ||
+ +	     __ptr_ring_empty(&rq->xdp_ring))) {
+  		txq_trans_cond_update(peer_txq);
+  		netif_tx_wake_queue(peer_txq);
+  	}
+================================== 8< ==================================
+
+Cheers,
+Matt
 
