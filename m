@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797403050;
-	b=oDxRLlfues3X0ikgYfMg+zBNyS6uDyQmb9OXbV+AHWaib0f2/BO5QM3E7HuKif3/uk7q
-	 Wjz3cAXqDsqVEbplXWuyCLjGt1De/CrFcJ/A8Rr2G0BOcgKPRfdHfg/AerIViDODyblYK
-	 IkuHUJV5ABJLhhr1jPvNqinVd8oYsmCrhsl4O+cGgz9CwKtsKgHh7mwvjrQgG8abV7R5i
-	 0oS/aeUGbaijiH1VIBoQfk+R8ZJIvmKsxMhp4Hf7Su8Zi8oFtKO9vAcXES9bg5WYUUcLF
-	 lAxu9Kh84OOauliZWuUsDuT4/jiQVlfxWf2PeAJAU1DUJq6tY1stxHkuj7Z/C5Hsw/Q==
+	b=5o7wKFn2B0SMnkQCXLzdmtSRjxJaIbMLmeDrc+btOX5GhQkyEW2ErEPH0X1tLkswZ+5/
+	 W87uCNs06UxAqawUK+qDwJ6qyf9n8TzPNDk7Zkpdyyb9JtxlFaWxHw2lGPFtDDz+mO5hW
+	 J5E4j01fI7HsP35MQCdH8+x58QNqC5XJeo9Egp4fh5cz3EdA+Da4bqCFiD0ZJSJ+zspXh
+	 06l5kP6pLbVvKX12g7/aQP9qW3fjixb7xa+ot2cq/Cv3VtcgBflTnMtAyONaBWp9pDlK4
+	 iMoubfbsrw1hdGz1hobGXbiDLupRITdyyT8xVycxRw5Xe1Z/wc8eZ+etyQy8bpVNZhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797403050;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
-	b=tBeo9EkzeP218eRjRrAg8uC5Gnq5d+1S3L9xllejnFkHRdYEQyk8qRUuDTQw+fqr4cYo
-	 MOG4de63jWNj60nTU3L20MM+2ABrGqOKbhjcTZlzDSuf6ipWZtCNtR14rBDrEZrg3oVNU
-	 agoDN3Ry7dVIOTHfI36FnxckdZPOmI2JgNg7o+jEGb8B9a8OlcszCq/CCpX3PGie8k8F8
-	 75vkyVOBoWBDQ1tPtBBcfWKZku5S0PoJYkWWnyswM8KIyg3jdrWeUrCh4JdhokM3Dy6mf
-	 rEvT7mkQY5LJMG625z0E+X1Dx+Fn+EIyIax7YAj097SSapSoI79OdYn00rYxHa22qNQ==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=l8IU/S0zLGm4y1M7ZMoxUkmAArvYeQNQjAyUoSxf5tM=;
+	b=SQ7zGlkP9kkXJqJTQN1bPUZ7fRQ4ol0MAt+WJmgT6j8naZYrYzyHWWX0e9kGBBtzGIgy
+	 yqJDuMAqFbIiCzdY7E9awEK2xAk4IafSiwQkerzueSadlTsNP0AseaicS6MSw3E7FwUH8
+	 0d+rrDbPVpUAWlHvKDIgYyUN68TMKYXRN7B9pEjkVyUBed6/pjIIC9WBmMr8NopWpA0BQ
+	 jdtgRhkjKd0O75y1d5vzZdN8p53K9RsVG34MzL76i4MF4CX2uVOAfrGQ7c8KhmtljAEui
+	 kQSxMMnrlTSKoMnn37vEijAe5+dJKNMTldV9XK3Etj1iGtEYv6Yf+qb7UAyAWxRZkfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2rJ+FL4;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPTT61Fl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8349606A327
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8349606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485CB606A326
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2rJ+FL4
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1009415f8f.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:37:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797403048; x=1798007848; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
-        b=d2rJ+FL4dFGm9aVSamCdCtGvfPrBz9fbvJ5QRouDRKtpN8AQDkXqrVQasJWMZfLf5H
-         aRL+KnYHaO8fte3YNimfUiPLx2LoltpcbG66XqAG5K2uA+LNoMyU4aUposihINkZggmc
-         nOqpzUcRux7M7oiVXOIJDmtKnvZ2+zkdBl0NVxIYstSakARQpaGlZXvL7d6xYkcTarlZ
-         29GIfvUeJXBJiMT8fr28TBRP4sYAYoqJduAAU0vtancO0uutssGy7im/ZFZsIFw/sSiB
-         DordAOafLMBXGECIWL6nxcScX1duyLXEKeBBOFeo6S1R215qyjjZSDmaJVNARO68AJgp
-         tWGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797403048; x=1798007848;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
-        b=GdaRxpMsvd3w+rntegjg61nDmxdrM/rFSrZfKEJBUNs9EB2XADx5RijitYjqBZ4bvn
-         7H1+YY6n7GbRV+dRR2VTLJWgJyR87CxIC9S0NfUfns3UOHV7V7/ikzfdUHqI7rxvThW/
-         b6SlJWo/IYpkDzqMG2rkIU3QNCFmDurDBbc1vD2sjuNUEHIAzEIkSUs3D6zNHvOtJoY/
-         CGOSf4Jmib6+TYoL2wj1x6tM9lT1/tO8Jf1ctqpx6lfL6F0+XJxiPhp+9T1P66JsAkgt
-         3SY/ViUA/HNoBIgCykXSNtwuRWAFS3nezCzqZl3qdw/Yntn29NUBWn2ZleXLuE2LtaIa
-         D8lQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhTznC+L+4wNqGdmJimEjFHLZHOWyKRWPFVIRmFJB+nc2YPVmg1Zg8PwXY5n7NU3X9cCJw0w4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiS6fJnEP1QH4NuOTKxAEYsk+EsgHT2pJ3bBs5iwl6/W4kK8ne
-	7TnpjQN8luEUcsyI53HZ8Rfj0p5KmDeTB+LQ/hdhB3+YXY19BdImA4Jr
-X-Gm-Gg: AZFdTZcbzgiUSe6h44+QZm20bvGsTDHgwJm8mzGyJW2JVCTxkJTL2AL33KyMAEsiTDq
-	ewe2dlMu8c2zS7SI91wol9xTenQiQ3EPHd05X/JYE7SI6GDRdGphoQkMwkdVdWMUesvep5cG0ok
-	ugYp3Pw5gDdWGwY+84niEj+CcoZYb9mmLJ9s5W5D2eNlI2SA0bBRRBMrwG9jQAhC8hQ7Rn1H3Jw
-	ZeJim4FF1F2yUaAuJd+UtMFB2g6KD2ZBwmLPKveSAEY4mMjF5wK8xoA8crnd+80MQL8M19GsYpt
-	GiSTB3paxzj+TVgrm0jTdzZ+XSiC2vlVjOCdZwQ6oxBGD8RzenA2d5ssQPoJ/ejaiNgUMdEMkST
-	AlZ6B22rjhh4DHaOCCfznom564Sd/lFteU+OKxe33zPGuocpQPSrVrKmV9ipDD8E566d/9B24+g
-	8xE6NaNjl96xNeaIrxwMz9jX8er6ensq5gNZONbbbwcj9SqOck1n103cyEq2oTfRLHfyQYMaBTX
-	45ddUW71sgvA7kn8n5Wsgoef66eFC0vbbxA5qdxVwskoWZwp9FdduKmM20nteezv4vSXXzo5V1b
-	/2GBcb3oGgfCd/XqW6LsZacWajgS4g8/55tOHgn03IkARPMgF7fBO0+tq3uaV425oxP7gUCHFTl
-	uHL02JgUWCmuklg9r8lFl9MSNLw4RbPHn9jK3Lymzok3+UTu9nAlJwhE=
-X-Received: by 2002:a05:600c:a47:b0:4bc:13e7:f9f with SMTP id 5b1f17b1804b1-4bd936cc78bmr22603215e9.23.1797403048164;
-        Tue, 15 Dec 2026 22:37:28 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm135870945e9.8.2026.12.15.22.37.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:37:26 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v2 0/2] net: airoha: npu: add OPP table
-Date: Wed, 16 Dec 2026 07:37:10 +0100
-Message-ID: <20261216063717.1771359-1-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPTT61Fl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7924C1F01566;
+	Wed, 16 Dec 2026 06:37:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797403050;
+	bh=l8IU/S0zLGm4y1M7ZMoxUkmAArvYeQNQjAyUoSxf5tM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JPTT61Flsl137lAvBTIat0cGJB/RvJlr58r3FoLKvvniwVjfvAiDLgyL0+1Is6TYU
+	 +8+JFoHhs2AZxPaCpM6QHymiKA3KWhOex7/Mg6MfyneIP6FZ8UUl7YpUxO3ytNs9dP
+	 9uTB6KnXO9UGtIl4hjrT7WGIIbtHUAGBnI+ri6l9dW5HP1Bshd3XGUKntKGOq5A35j
+	 /b1qMxwKOM+k3465F/CeoGJJqsK0w/q5AzN/00AcKij/7mQSj3uGtbLe75m8yn8joX
+	 zHDpa4B58Tl/lk+0zFHGDWoYRFJWpghyq4gRtxMFisJlfUsnJY/LjpxQ8TGb89jlnX
+	 fhF9NF2BzWQ0A==
+Subject: Re: [PATCH net-next v11 11/14] net: ethernet: cortina: Validate RX
+ fragment lengths
+From: netdev-bot+sashiko@kernel.org
+To: linusw@kernel.org
+Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
+ netdev@vger.kernel.org
+Date: Wed, 16 Dec 2026 06:37:28 +0000
+Message-ID: <179740304899.3136.4624917675056574023@kernel.org>
+In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-11-ecc01681f695@kernel.org>
+References: <20261213-gemini-ethernet-fixes-3-v11-11-ecc01681f695@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,27 +64,139 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The NPU can scale to different operating state from idle to normal to
-turbo. Attach a passive devfreq that will scale the NPU frequency with the
-CPU with the use of OPP table and opp-required properties.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Changes v2:
-- Out of RFC
-- Add documentation patch
-- Make clk optional
-- Drop redundant dev_set_priv
+Low priority / nit picks for your consideration:
 
-Christian Marangi (2):
-  dt-bindings: net: airoha: npu: add clock and OPP property
-  net: airoha: npu: attach passive devfreq scaling
+- [Low] The patch adds a validation fix for hardware-supplied RX
+  descriptor lengths in gmac_rx()…
+- [Low] [Baseline: false positive] The concern says the new post-SOF drop
+  paths in gmac_rx() double-count a frame.
 
- .../bindings/net/airoha,en7581-npu.yaml       |  5 ++
- drivers/net/ethernet/airoha/airoha_npu.c      | 60 ++++++++++++++++++-
- include/linux/soc/airoha/airoha_offload.h     |  3 +
- 3 files changed, 67 insertions(+), 1 deletion(-)
+Pre-existing issues:
+- [Low] [Baseline: discarded, pre-existing low] In union gmac_rxdesc_0
+  (drivers/net/ethernet/cortina/gemini.h), the comment for `status` says…
+
+--
+
+net: ethernet: cortina: Validate RX fragment lengths
+
+This patch checks the RX descriptor lengths in gmac_rx() before they are
+used to fill skb fragments. Short initial fragments, underflowing final
+lengths and ranges that run past the DMA fragment or the page are now
+rejected. Zero-length non-final descriptors are dropped, and an empty EOF
+descriptor completes a frame that is already assembled.
+
+> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+> index 7693fd219ae3d..42f1355f2cbc8 100644
+> --- a/drivers/net/ethernet/cortina/gemini.c
+> +++ b/drivers/net/ethernet/cortina/gemini.c
+
+[ ... ]
+
+> @@ -1874,6 +1875,9 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+>  			if (!skb)
+>  				goto err_drop;
+>  
+> +			if (frag_len < NET_IP_ALIGN)
+> +				goto err_drop;
+> +
+
+[Severity: Low]
+This isn't a bug, but I want to check that the double counting is
+intended. gmac_skb_if_good_frame() has already counted the frame at SOF:
+
+gmac_skb_if_good_frame() {
+    ...
+update_exit:
+	port->stats.rx_bytes += frame_len;
+	port->stats.rx_packets++;
+    ...
+}
+
+So when this new check, or the new EOF frame_len checks below, jumps to
+err_drop, the same frame is also counted in port->stats.rx_dropped.
+
+Also, a short frame_len is counted as rx_length_errors at SOF, but at EOF
+it is counted as rx_dropped.
+
+As far as I can tell this matches include/uapi/linux/if_link.h. There,
+rx_packets includes packets the driver later dropped. The commit message
+also says "Account descriptor inconsistencies as drops rather than wire
+length errors". Can you confirm both counts are intended?
+
+>  			page_offs += NET_IP_ALIGN;
+>  			frag_len -= NET_IP_ALIGN;
+>  			frag_nr = 0;
+> @@ -1882,15 +1886,33 @@ static unsigned int gmac_rx(struct net_device *netdev, unsigned int budget,
+>  			goto err_drop;
+>  		}
+>  
+> -		if (word3.bits32 & EOF_BIT)
+> +		if (word3.bits32 & EOF_BIT) {
+> +			if (frame_len < ETH_ZLEN ||
+> +			    frame_len < skb->len)
+> +				goto err_drop;
+>  			frag_len = frame_len - skb->len;
+> +		}
+
+[ ... ]
+
+>  		/* append page frag to skb */
+>  		if (frag_nr == MAX_SKB_FRAGS)
+>  			goto err_drop;
+> -
+> -		if (frag_len == 0 && net_ratelimit())
+> -			netdev_err(netdev, "Received fragment with len = 0\n");
+> +		if (frag_len > freeq_frag_len -
+> +			       (page_offs & (freeq_frag_len - 1)) ||
+> +		    frag_len > PAGE_SIZE - page_offs)
+> +			goto err_drop;
+
+[Severity: Low]
+The unchecked frame_len - skb->len and the missing fragment bounds check
+have been there since the driver was added. Should this patch carry a
+Fixes: tag pointing at the commit that added the driver?
+
+These hunks also rely on geth_freeq_claim() returning page_offs and on the
+freeq_frag_order handling from earlier in the series. Would a note on
+which earlier patches a backport needs help stable maintainers?
+
+It would also help to say whether the series targets net or net-next. No
+patch in the series has a Fixes: tag, and several give no backport
+guidance.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/cortina/gemini.h b/drivers/net/ethernet/cortina/gemini.h
+> index d359c633c5de3..43006fe44c9f4 100644
+> --- a/drivers/net/ethernet/cortina/gemini.h
+> +++ b/drivers/net/ethernet/cortina/gemini.h
+> @@ -519,7 +519,7 @@ struct gmac_txdesc {
+>  union gmac_rxdesc_0 {
+>  	unsigned int bits32;
+>  	struct bit_8060 {
+> -		/* bit 15:0 number of descriptors used for the current frame */
+> +		/* bit 15:0 transfer buffer size for this descriptor */
+>  		unsigned int buffer_size:16;
+>  		/* bit 21:16 number of descriptors used for the current frame */
+>  		unsigned int desc_count:6;
+
+[Severity: Low]
+This is a pre-existing issue that this patch did not introduce. Since this
+patch already fixes a comment in this union, could the status comment just
+below be fixed too?
+
+		/* bit 24:22 Status of rx frame */
+		unsigned int status:4;
+
+buffer_size uses bits 15:0 and desc_count uses bits 21:16, so the 4-bit
+status field covers bits 25:22, not 24:22. That agrees with chksum_status
+starting at bit 26, which matches GMAC_RXDESC_0_T_chksum_status(x) being
+BIT(x + 26).
 
 -- 
-2.55.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695%40kernel.org
