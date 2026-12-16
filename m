@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441291;
-	b=ZYOpL315P5HdlG+P+i2b7ZlFIRHy2OwktMavgO+O9RIPh4uM9oLt4EQlQ0B49NhI11nW
-	 ZzKPRP4w3lRqjkqKuH69Y1tNclUEubCRag1WzPs61rnSM3pQqTbRjWoZYehRwdSQtM7d/
-	 VrbR+IgVvlgy8AEnWR1S/a6giFiGPwwdV+ZhaJeC2KO/1AqmSSU69X/sPppAcULw5qFEs
-	 bGEK384WFmmyWYGK7H46BlMyRSHkOC0BQAT3XNdR3EvMQZhpWE2AN3IieItipbD1muhd3
-	 n6vbcJTSEwyIdr1HGsgxUa8S6tF6AuGJolHAl4PER/2yv1oLAAo0qTPi7qUzxnwuEDQ==
+	t=1797441476;
+	b=U5CB2Z5sz7ycJhl0M92GoYnVM6YukKWrGq53CvbS/FiW6Fr2EACaTruoJ7jUCXG1VeVE
+	 SPG8miPRVuSyI95nmOFiMYufQmXTpiEfE0FUuHJLLXxM46xGluO5Ialu7tgZug9GRSaEH
+	 ZdBEWpjJsAXH5vWVpO7SA8NOOxnTr6eKbOP0n3D1UX86qTLdSARLbSBP06JDwen/c3SZM
+	 zudWEuRieS9Mp/RVqZVIP6rzKxz/3hzqYwRoxdtw2B536ieIlnD55z1She+wz/nsxqcJI
+	 mxULyBdUQ0Wjtf5zzr80iCAUJotF1UqOOozUeJKCzdG+XaPP8ZMkmQLw6OwflUI4ksw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441476;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=b73Gyj26PiKKao5zO/JQSmZ0nygmAkzumAjr0mjGxo4=;
-	b=oTKLUF58msVCA+YdV9vrLphgN5YrGhdvbRYzMV1Q6/UFAh+yi5WuR9pFnENAm2DnRAqB
-	 a4+LyGJxx5/lPkUeAVKCWE0qH9ZRsksX9yRVTm9BYIrzO8QUmA+oDVr+pTp+ke3DexFD8
-	 fAVzYmHF34rkXA8Zn8N0EG2oZnujsAL1YSQtEMOWaJKWhByhy+YTbNkCir/k2ZnRFKyfV
-	 +GxvVxqT756VwLdAfRXK4Grb3lIVNgRnqeRsIJL+jseMUg3s/klrbyRARD3V7trcoaAX9
-	 n6SyS7tilOzPYcXpyH4+xFrbnnybadsgOC6q0XdFkH1NPbxSnj7UlUfLKVUDG5+NFpg==
+	bh=WJvgUpwR9HG/xzr+OeFzB8Xs25OB0MWJtvYgy4wGUWE=;
+	b=i8a7KWwBs3OejCZTrhGO3JRd938/7EcXFGI4+E0SwCeTYGzZIdOnOUcoyCKVJgoudplT
+	 tNriUc74UEbkXrUmvxpMuQoEtvBmhFpv7hakVnlsP3mm56Xho9Esrk4DJyota8FHlNdy/
+	 GAz7qNkv36o/szCBwahfz3/jwWsxS1LS/+KLKR8U4D3pZO+9ljoVTi7+Mh5usQ8c1bxPR
+	 bWTXgWQHEuC15NaB008EhN/Ix3ecH6pOMZuoUNxM2vh48OWlSTSTTHLkt4ey98OBFVbBk
+	 dB6fNueJlIu2+KozjeKn6WFus5ETjeCAjoyYtQlGr9v7RVYkU9ZeOkSsRJpU13Bl5bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWuNwrLp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fradZLfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B905606A31D;
-	Wed, 16 Dec 2026 17:14:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55523606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWuNwrLp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 817D81F00936;
-	Wed, 16 Dec 2026 17:14:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fradZLfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DFC1F00936;
+	Wed, 16 Dec 2026 17:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441291;
-	bh=b73Gyj26PiKKao5zO/JQSmZ0nygmAkzumAjr0mjGxo4=;
+	s=k20260515; t=1797441476;
+	bh=WJvgUpwR9HG/xzr+OeFzB8Xs25OB0MWJtvYgy4wGUWE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NWuNwrLpuJwAwrYR1sn3PE20S5Qc/7wOpIc4HaTev3GVwRrh7YN80GrCAxVdbRlMf
-	 HHA9tX6TibhJ3vHaoEBE2KqMk068Qe9FcFDdruAMhUR1UNPe3xrS5feHBX+2SZEtT6
-	 TVTBy9rHsykdd7Jw1Z93pq7cd3s9s9KTVQ4r1WYYCD/hGzYNEPY06Pi6O2XR8kXBnf
-	 2BER78REDwamusLjBEZhZ22Cl7Q1oSfamY2jR9Nb0KTCSNcuXXHWawYVv41e9FJTJ0
-	 gF1FJ6yiXsAKVqanchPu8iVTHjUni3rLyThbJFAS3unHOtKSkRYAr6foMWC4hEHrKw
-	 /+L9+pBW9XLmw==
-Subject: Re: [PATCH net 9/9] mptcp: continue the last mapping after a fallback
+	b=fradZLfPac2OLZcpPRSrSBIBJ35AGhg9KbXloaEY9EcqS7mM4v2/4iMxbCBcMPMCu
+	 ibxuD0dhlXdK1MvStocRPFxO6sRswxq89KzrnPCusGeChY862mZ6nth9fSC+5m2jg/
+	 ZHwQQrLflxfXEqUle/WllJqiV/IMoojSMv/3taqsMA8BGY7g9/w8XWyj54zgRiboT7
+	 JIMVciYzmFSNVTRVT9gBDz0tnpZw0WS/GQWj4Am63aFqbS+nBwo1Sqq7rJaECYaVya
+	 E0zoQgfqvUMYzEUpIi+j8/OrqL3Io7xMXQ6xuukQoHx6tirYBPYgBp0GzYxhQnJr/z
+	 uPX/avPQwAi2Q==
+Subject: Re: [net-next PATCH] vlan: netlink: Reject unsupported NIC changes
 From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
- dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
- mason@kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 17:14:50 +0000
-Message-ID: <179744129009.3136.8002242400937033710@kernel.org>
-In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-9-39063154cdfb@kernel.org>
-References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-9-39063154cdfb@kernel.org>
+To: phil@nwl.cc
+Cc: pabeni@redhat.com, netdev@vger.kernel.org, kuba@kernel.org
+Date: Wed, 16 Dec 2026 17:17:55 +0000
+Message-ID: <179744147551.3136.1868329544837513375@kernel.org>
+In-Reply-To: <20261215163139.3625340-1-phil@nwl.cc>
+References: <20261215163139.3625340-1-phil@nwl.cc>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +61,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,135 +72,128 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] After this patch, if only the receiver falls back, data the
-  peer resends at the MPTCP level is delivered to the application again…
+- [Medium] The fix is incomplete, or the commit message claims more than
+  it does.
+- [Low] The two new -EOPNOTSUPP returns in vlan_changelink()
+  (net/8021q/vlan_netlink.c lines 144-150) set no extended ACK…
+- [Low] Stale comment in vlan_newlink() (net/8021q/vlan_netlink.c lines
+  205-207).
 
 --
 
-mptcp: continue the last mapping after a fallback
+vlan: netlink: Reject unsupported NIC changes
 
-This patch adds dsn_base and dsn_end to the subflow context to track the
-peer's last DSS mapping. After a fallback, the dummy mapping then continues
-from that mapping instead of from iasn. It also makes mptcp_try_fallback()
-fail while the peer's last mapping ends below dsn_end, so the subflow is
-reset.
+This patch splits the VLAN changelink callback into __vlan_changelink(),
+which keeps the old behaviour, and a new vlan_changelink() wrapper. The
+wrapper returns -EOPNOTSUPP when IFLA_VLAN_ID or IFLA_VLAN_PROTOCOL is
+present and differs from the stored value. vlan_newlink() now calls
+__vlan_changelink() directly.
 
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index 550aed4f2c590..a3136c9965dca 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
-
-[ ... ]
-
-> @@ -1350,6 +1353,10 @@ static inline bool mptcp_try_fallback(struct sock *ssk, int fb_mib)
->  
->  	msk = mptcp_sk(sk);
->  
-> +	/* the peer might still be resending old data */
-> +	if (subflow->map_old && !__mptcp_check_fallback(msk))
-> +		return false;
-> +
->  	/* queued old data would be sent without mapping after a fallback */
->  	if (subflow->old_data_pending && !__mptcp_check_fallback(msk))
->  		return false;
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 712e23d2d7a52..85695fe00cc38 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
+> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+> index 8c0c33cff4539..5dd5081c88d04 100644
+> --- a/net/8021q/vlan_netlink.c
+> +++ b/net/8021q/vlan_netlink.c
 
 [ ... ]
 
-> @@ -1439,6 +1441,17 @@ static bool mptcp_subflow_fail(struct mptcp_sock *msk, struct sock *ssk)
->  	return true;
+> @@ -135,6 +135,23 @@ static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+>  	return 0;
 >  }
 >  
-> +/* Fallback: dummy maps go on from the last valid one, unless it is old */
-> +static void subflow_update_dsn_base(struct mptcp_subflow_context *subflow)
+> +static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
+> +			   struct nlattr *data[],
+> +			   struct netlink_ext_ack *extack)
 > +{
-> +	u32 end = subflow->map_seq + subflow->map_data_len;
+> +	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
 > +
-> +	subflow->dsn_base = subflow->map_seq - subflow->map_subflow_seq + 1;
-> +	subflow->map_old = before(end, subflow->dsn_end);
-> +	if (!subflow->map_old)
-> +		subflow->dsn_end = end;
+> +	if (data[IFLA_VLAN_ID] &&
+> +	    nla_get_u16(data[IFLA_VLAN_ID]) != vlan->vlan_id)
+> +		return -EOPNOTSUPP;
+
+[Severity: Low]
+Could this return, and the IFLA_VLAN_PROTOCOL one below, also set extack?
+For example:
+
+    NL_SET_ERR_MSG_ATTR(extack, data[IFLA_VLAN_ID], "Cannot change VLAN id");
+
+rtnl_changelink() already returns -EOPNOTSUPP in other cases, such as
+NLM_F_REPLACE, a mismatched rtnl_link_ops, or a missing changelink
+callback. With a bare errno, userspace can't tell those cases apart from
+this new one.
+
+The other rejections of these attributes in this file set a message, in
+vlan_validate() ("Invalid VLAN id", "Invalid VLAN protocol") and in
+vlan_newlink(). vxlan_nl2conf() handles the same situation like this:
+
+    if (changelink && (vni != conf->vni)) {
+        NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_VXLAN_ID], "Cannot change VNI");
+        return -EOPNOTSUPP;
+    }
+
+> +
+> +	if (data[IFLA_VLAN_PROTOCOL] &&
+> +	    nla_get_be16(data[IFLA_VLAN_PROTOCOL]) != vlan->vlan_proto)
+> +		return -EOPNOTSUPP;
+> +
+> +	return __vlan_changelink(dev, tb, data, extack);
 > +}
-> +
-
-[ ... ]
-
-> @@ -1533,9 +1549,8 @@ static bool subflow_check_data_avail(struct sock *ssk)
->  	subflow->map_data_len = skb->len;
->  	subflow->map_subflow_seq = TCP_SKB_CB(skb)->seq - subflow->ssn_offset;
->  	subflow->map_seq = __mptcp_expand_seq(subflow->map_seq,
-> -					      subflow->iasn +
-> -					      TCP_SKB_CB(skb)->seq -
-> -					      subflow->ssn_offset - 1);
-> +					      subflow->dsn_base +
-> +					      subflow->map_subflow_seq - 1);
 
 [Severity: Medium]
+Is the IFLA_LINK case meant to be covered as well? The commit message
+says the callback "simply ignored attributes it wasn't interested in" and
+that it now returns EOPNOTSUPP "if unhandled attributes are present and
+their value differs from the old one". However, only data[IFLA_VLAN_ID]
+and data[IFLA_VLAN_PROTOCOL] are compared here.
 
-If only the receiver falls back, can this deliver resent data to the
-application a second time, as new in-order data?
+vlan_newlink() requires tb[IFLA_LINK] and resolves it into
+vlan->real_dev:
 
-Once the msk has fallen back, get_mapping_status() returns before it looks
-at the skb's DSS mapping:
+    if (!tb[IFLA_LINK]) {
+        NL_SET_ERR_MSG_MOD(extack, "link not specified");
+        return -EINVAL;
+    }
 
-net/mptcp/subflow.c:get_mapping_status() {
-    ...
-	if (mptcp_check_fallback(ssk))
-		return MAPPING_DUMMY;
-    ...
-}
+    real_dev = __dev_get_by_index(link_net, nla_get_u32(tb[IFLA_LINK]));
 
-dsn_base now follows the peer's last mapping, so the dummy DSN computed
-here is exactly msk->ack_seq. The peer is still using MPTCP. If it resends
-old data at a new SSN after this point, that data lands at ack_seq and
-__mptcp_move_skb() takes it in order. That would put a duplicated chunk in
-the stream and shift every later byte.
+On an existing device, nothing in rtnetlink consumes IFLA_LINK, and
+do_setlink() never reads it. Consider a request like this:
 
-The new map_old check in mptcp_try_fallback() does not seem to cover two
-cases:
+    ip link set dev vlan0 link eth1 type vlan ...
 
-- The old data arrives after the fallback. map_old is only updated in
-  subflow_update_dsn_base() when a DSS mapping is received, so it is never
-  re-evaluated.
+It would go through
+rtnl_changelink()->vlan_changelink()->__vlan_changelink(), return 0, and
+leave the lower device unchanged. IFLA_LINK_NETNSID seems to have the
+same gap.
 
-- The old data is itself the first segment whose DSS was stripped. map_old
-  then still describes the previous mapping, which was new data. It is 0,
-  so the fallback goes through.
+That looks like the same silent no-op the commit message describes. When
+IFLA_INFO_DATA is absent, rtnl_changelink() never calls ops->changelink()
+at all. macvlan, ipvlan and macsec also ignore tb[IFLA_LINK] after
+newlink. So a complete fix might belong in the rtnetlink core.
 
-For example: a probe at SSN 1001 / DSN iasn + 999, then new data, then an
-MPTCP-level reinjection whose DSS is stripped. Before this patch, the dummy
-DSN came out one byte too high, so the data went to the out-of-order queue
-and the reader stalled. With this patch, it is placed at ack_seq and
-delivered as a duplicate.
+If the check stays in the driver, should the wrapper also reject a
+tb[IFLA_LINK] that differs from vlan->real_dev->ifindex? Alternatively,
+should the subject and body be narrowed to the VLAN ID and protocol?
 
-The commit message mentions this remaining case and relies on the sender
-reset added by 2bf5f1f400fa. That check in mptcp_sendmsg_frag() is:
+> +
+>  static int vlan_newlink(struct net_device *dev,
+>  			struct rtnl_newlink_params *params,
+>  			struct netlink_ext_ack *extack)
+> @@ -188,7 +205,7 @@ static int vlan_newlink(struct net_device *dev,
+>  	/* Note: If this initial vlan_changelink() fails, we need
+>  	 * to call vlan_dev_free_egress_priority() to free memory.
+>  	 */
+> -	err = vlan_changelink(dev, tb, data, extack);
+> +	err = __vlan_changelink(dev, tb, data, extack);
 
-	if (unlikely(before64(data_seq, msk->snd_nxt) &&
-		     !test_bit(MPTCP_JOINED, &msk->flags) &&
-		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
+[Severity: Low]
+This isn't a bug, but the comment above still says vlan_changelink(),
+while the call is now __vlan_changelink(). After this patch those are
+different functions. Should the comment be updated to name
+__vlan_changelink()?
 
-It only fires for resends decided after the receiver has started acking
-without MPTCP options.
-
-Would a reinjection already queued while the receiver was still sending DSS
-acks get past this check? If so, even between two Linux hosts one chunk
-could be duplicated before the reset. Older Linux senders and other
-implementations might never reset at all.
-
-A smaller point on the trailers: the commit message relies on 2bf5f1f400fa
-for the Linux-to-Linux behavior, but the Cc: stable line has no
-prerequisite note. 2bf5f1f400fa is already upstream and carries Cc: stable.
-Its Fixes target, 119d51e225fe, is older than 2834f8edd74d, so stable trees
-taking this patch should normally have it already. Would it still be worth
-noting the dependency next to Cc: stable?
-
->  	WRITE_ONCE(subflow->data_avail, true);
->  	return true;
->  }
+>  
+>  	if (!err)
+>  		err = register_vlan_dev(dev, extack);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215163139.3625340-1-phil%40nwl.cc
