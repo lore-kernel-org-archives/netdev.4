@@ -1,99 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797442235;
-	b=aBfEYJFAFgLynhiVundkRoAMoNFG4UQqkgWCrFKjzWMEClMVY9Ntk47AfgOLiDHdM6pt
-	 YPFAgfuJYFi43PW/9fZlV/gJeQyMwXS5jqDM2vaPWBJ+RKzt85EOwtEnmLT79xB9PyJ50
-	 9aaKPWqP9cXHOaPt93UWe1fn9l9M4y6V8D6yHhx5gYjr/g4UhPqWuOk/TQXY7XdMQOOlu
-	 LQL8BbzGLGbeYb/WV+W/dgbVFNKbjSn8tGgEFe5MjgOSs1Gbbge4OQ9Z8CX40qfl5hJuD
-	 G5wIrqlNrMhvgXD0Xz7nueC23ICqov1EZUCH8UT1e+GKxgkQR2cXE5t26ofybwPwGbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442235;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797442238;
+	b=gkcsT+Y/zUb5RHUV6SSXuVGTdBJOQBNvAzTMKWlTkA9SM5DGWI6nIfwdk0qU0EP29h3p
+	 Hwfi5sT2JAcOp+r2X0xzRV0sQ2QrF22YzBLDNdJAvUEmVpDkIpFeLjyJ55jN5bxmxjlyP
+	 Rx7mT2ATQx+ho6A8fZUKosl014b1yweLBG6izCOgDbXo0P699dxHM0oXpXwX9pott2pVT
+	 uo5siv2v+1h6aPY8RbWMw5wLRkTP48IiRPmhlJ4nOJkwB5T/LPs0jVCLwTtETFhvpa5SU
+	 6pRz7+OrNW7yhUndQNTpIzE8tuxvIL4WyVaVsYMof8uUJHROyCsBHVkwwk/T/VH8f3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-	b=NnSdTJPnTAUO8KFfGaxZ6SWKU0xzsPPNPhMphVBThMo+hpGP0tuDN87zVNFROps1iB3Z
-	 SxIDpxr6tk9nuf7epmK/uflzkL+OB9T0qjXrvLRBUHHgPd2DKBj3eWcpr2a3V4TvUggGY
-	 dBAFKNGaKXxeAhM6QRyujlX6pPV4QBoi0DbYhT+MjRYLXAMOhLMvVIXpzYW3k0CbfHo6R
-	 buuu+kTeranfBn4hhnbAaLUNC8A9ixwDw5awiGVEVks2OCg7E6Z8Zsuh4lr2APT96UjTk
-	 7aobyFqh+1b3HrGTODbRwbQwF2Aw1Z1ZRgvFPlC7eX3wU4F1GVyAAm9UX0xOtFiLRJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
+	b=j8H1Tu9a4yHydJRoA44T8qK/UrNRBi8S3fNsz3Sj5CAD9+7mXWJBF+ER4PcLPQMVbu1D
+	 PTlrhLsWd0F2+LhuxWsrlMX/GHd1hgYbXDJLWfEW23ZhXHGeU929FdDED6P9HnrEpKZ1u
+	 0E9PvuKqLmjk04P+WVUE+IWtlHim1NihN1xDXssm9kFLE4A3aQBtzC5vkFNCKIQu27ZU0
+	 zSdNg75NPf9JA1Axhg1CGXrUN30iZxYg3E9iuUhp7Yc6fwOUh8WVDF6H8VYUN0gglxceS
+	 hO7QJelV5NEgxshtKlxEly3AkJdo578xg/Ehy1jGgP4Su9oVG7XEaa/MnKLLyzVnxYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HO3XaeOR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUve0kmG;
+	arc=none smtp.remote-ip=74.125.224.139
+Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876F3606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876F3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EC3606A326
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:30:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EC3606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HO3XaeOR
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b7c4178744so9036287b3.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:30:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797442234; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hAsd+kQjKVM8eYX2mMoBYGKz/RdVALncgxd/ufVHXfK3c26DtaAQemm7Ta8T4y5W66
-         JGgniDe2+kw9CGEWtKl1JPKh2hvFvnHIeBDSUCQaM2z/1mN2iRyZSYT19EhWsG/sh/Mi
-         akezAB4j3xYkgzvPhEhM93NhpGHo/5AAANmBaBTJYhQsY8XdxBKD8+og2IwNaNus0baE
-         Sw5YR5OVYSfKZ83PSctd5rF5EdfI5Fprg9Clr2QAD/xoaWYvRMcUQmT9LNCRqW+tk7aU
-         ZyxeIrWaeQhF9LkBmgL2PXWgAhlkWmKZSh7Ja5IyN0LnEFjS5Zl3F4GxaqARgd+SVEr9
-         hFOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-        fh=KgP4bR+7c6LIWesTkj2SiDvMpmx7LTaeuA18mjfX4Qs=;
-        b=G/kgJxnO9YAheJqgRQ12W1SLsMAK24jHnQoHs1539httI6X4NhkEB2jvfftRYhgEfc
-         08JmUSw/jWsU6nHoSxGka5sKdyvgW2XS1ijgul1U3Q1dYVcEVY2VXBVG6U9QZnNgp/kV
-         XR7fLc4NM9edIlJP19SYnoMTTch1ds0viRGba4XXkjzUe3Nb6/LMVGNcUYq7pmVONZ5/
-         5r3tbpVZ67SPs0m+h2/Hrgr5iQ4T+B4O/aC7A5D7uI/i1XFtWCFqAIOf9tQ9i9unhviO
-         dM+KB0wC6lx3YrbvD8SRoTMVQlCQWk2i7O1wGVpdpgdzAs6FXKRr8VHTOgph5gXNuw4d
-         u5SQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUve0kmG
+Received: by mail-yx2-f11.google.com with SMTP id 00721157ae682-8b35e6f613dso5223567b3.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:30:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442234; x=1798047034; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797442237; x=1798047037; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-        b=HO3XaeORy+kdMTW+b8II5k/P1kV0OvBlbs/ufBYNWkHcyCFvf9jRgt6wfrn3Hh6Tl8
-         py5NtBgcgyvRby2IqtQIfMJjh2AJGvIQpLhye2TB/Noc2aqDd3DfOdDLhX1LPtwF5JgA
-         Zvp32mPC/7107IqwOXJeQEMoX5vez9t0zpFXYyXFi2GlJX8Vy47yRYaamamzmsbfMIPr
-         h/7jWg2hblefvUceVAZxE3Qz1+3v7cxISECrwEwI7bFsBZdqFzXrZnMyuPvoKeNNVfZK
-         pC5x4P1AV8hXzjf//X7EeTj11GYmKNmANDch1nRtBu3928g1E0kijiF8v27nJRyqt/VX
-         84yg==
+        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
+        b=DUve0kmGhpdhmQfwMx19Wc+xsbBoXnyEw6+OXbnDQRlHfBTRIyGe+5RP0tiTp2HVAe
+         1YNDnmGUJzFRhU92dt9oPkUeJDCAkcaJ+RUVQE0LI682xL/PRLYaLpBjvztxG/jvIZqr
+         Pn8tISheFqNI/H8+BXM67hiLjcvM4baOesAUFW8CDs3G9oUOnnJnq4Q2y6TICiuVGeVx
+         c7dMX3WN03AMoU3HGP8p8ku93Y2NxHK9BMk7B4KyL8Ll5PGUUtZ1LacUQtwVQ0uJnmsR
+         GrI2Xz5XVe8MBTIJuRCbxenGUAJk4h7df/E8edMNyh4VSLVp1HxfrL82eqvnCmdrd7Go
+         m7zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442234; x=1798047034;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+bqB8Xze3bndpScpE1+nZODYAECsxAEXgjA7eU7T2Io=;
-        b=waUUeCfZPcG3ud7IVF56U3vFEh83lozySMrv+AyBofMrxQPlmgAXP1zyJLT22MasDj
-         DCrZqo0oDTJEUlqJBKr7xqz5XZV7KC5RxagOlCGvXdJY1NsR6baCggB7E1liGw1v83Ml
-         78SK6wvLCPsGoJOP/ixxioP8SO0I9ZaPinDOCUJm4+mnvfjFf2BeUUBCaoKaeZ78Y/Wt
-         aEnedGfkyHfdgCGOwXro5aqEg5VSYh1SpPNOiHuuzcHvK7FT0WUFURR4COLiSGKprqqG
-         y9tFQr0UJ6tziScEmWJC8c2QBOiHPcgjoB/fvoVEew60AMsbQEwdlML2GTsZC0Pkcqiy
-         K/ug==
-X-Forwarded-Encrypted: i=1; AL+hErHYF15DW6FBewJMEdubiKtT5nRVRYzfDg0zKmjIt05TGn3jiIF9oaTYscxKdOq4C9YYBn7+UsM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfz1a5VM0+fzDAqh9PfuWAzFXqpIN2vMJkUPdxLBdXd8ec26Pb
-	F4kHv94M0u4UjqyW2Ucft1eQHi9P+IwtwvEB8lmqECoSHxe1pkxvTO7gWuTq+K0MJde84HDZ1/F
-	HgLVasDx2CBzR+sWMS1mcmZqq8pdPCc0=
-X-Gm-Gg: AZFdTZfhB6I98tIN+r3rflX4WRs9EmHY1iRFbJONN1qDc8kUyLoSgLUre6SBa0oY07b
-	aJz/IJl5jyR6Zl70wiCD2+v8s/17Xw+5Tn7Xa3AS9DAk1DvVvM4u4R/IToYrVugLWgB9UZuejyN
-	ElLVrnqhq0/emBGHrxNSFeAi4C7OAjXN9lHpzehnQpUT5ITs3ljW4zLodNkg8iuD7MZLzu8nJg4
-	Eu/Qo5X1so5pCHxmBMTh4LsUOPj+ShtpfBJS5zXPooWIPMnv+fQEs0poxSbVJ+TjsWm+xwob40i
-	16evA9h08iG4+HrOof3VjzH1gdq+QSQIxbc9v8+cY1F4zyw5/B1b0BkJlpH7oZzOw+nNJHalsqZ
-	79M8NiCr3IP8wnBoqTT8u8fRrN+El7V0rPvVxrrQcseYrzhqxP78+Q7dzxVQ=
-X-Received: by 2002:a05:690e:1348:b0:67d:ba77:6efa with SMTP id
- 956f58d0204a3-680a5a7cfd2mr1059555d50.59.1797442234222; Wed, 16 Dec 2026
- 09:30:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797442237; x=1798047037;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
+        b=cLC/G/NXVVV27sUcICG9/CAKSDgJ8VFPzkGVoTkDOirKBOt+oEiEGFgG6+yw2IIlhs
+         yqP4PuHTKkBx8ZknGEfUbCy7TBpF5WlKVYUO6sn9BHZZANg3eA0nN1LNuI6UqnKNcZYB
+         UzbBISNgb30rWZzCX/LDW16p4q+74smZMH3gdxs6Nr+5cAUtK9tUX1TiXD3x1RtU/Shl
+         L7e4+CjHTa1hUPYvHMSLdTdMTltnuiGRzNDU1PpW5b0UI6nNoUzKJfq5f+C/vC/YH2Ef
+         h5wh4vdgH4laJXktuf2Okzhs+k8KA1aZ6lKdfJrpOt44TTv/e5G36b9wuoeBTRR9i2cB
+         ihHA==
+X-Forwarded-Encrypted: i=1; AL+hErHEa2S6A/rohjjBFETypD8S9pC3277I04B0vpzplClcARvmVib1SvpIeNmOTzVwfbgk0hq+xcs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbf9EPz9ERMZxybsbOcuSAxm4X1naIgluDEjf+s1Vz5ZF1QA5c
+	vKp0xr45P1OMfA7MSUGbkwhCUml6dYuUMlmIiA9P3i1iCiLZKjvieWzN
+X-Gm-Gg: AZFdTZee+z86HPthQQuyZThSNjAdfG/k2wef8QVZt5VFA4LirdkaMDLQZ9owLGGv1B0
+	Y/UUvjmv8PN8EiNudnJ165xYsiCYAjaDVX14CJjLgVgJ74f1Z/Iv+lqa0DomtBGeXq8dQR4Yn+t
+	Rl+YJHXYgmBOndpoWIzCBltyr0j+Z3iaUnI4xz20/vePj4W9TOSDyD8vqR+ZUXdfMhMoDyCugJg
+	MviQNCXmX+6Si5mfznXwrGW+UBS2uHalMthwlKVdibDCoVPXj2Isu5LO8RptEuiL4OzH0YuDR6g
+	aMoCgLgHQ+MwEvhmFghmHdpI90aaFHsdzINlXHTqtmvxA8HBZyMO7Anc1PaMeWRt7xwlrmPYka5
+	tOhHefXLlos+oozeVGVsVfOsrpYeOJ4sfEcgkwavzqfiIM8kyRFdKNbJzP8KwcitMoTVFP5blu+
+	rtLMwbgFDDU9WNmGIzKktjAu2B2DKAboGDacqKqNsbOPY+kNXZDmhnRmmzTtn4RtZAnXHrdZWgP
+	ghE7kka7DMPaIK4IiW7jBJjXS3St30q/NXK04cDfxwiLmdCyRHgveAUpfEK7O16YRBaTMckhdoK
+	4nRS5aHiC5xSAKsaT9ISNZt47XFnvz40L3rgy62Ds/CdIbDfGd1Ezw1oxw==
+X-Received: by 2002:a05:690c:34c9:b0:8b5:f473:aca4 with SMTP id 00721157ae682-8b7bf2b8ca8mr13946077b3.61.1797442236693;
+        Wed, 16 Dec 2026 09:30:36 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a84834e8sm27092097b3.40.2026.12.16.09.30.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 09:30:35 -0800 (PST)
+Message-ID: <f37570a4-b336-4150-8688-a4e21ba058aa@gmail.com>
+Date: Wed, 16 Dec 2026 12:30:34 -0500
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,37 +92,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-mtk-ppe-mib-counting-v1-2-ed2b00f6ffc3@gmail.com> <179740248428.3136.3156921193530140172@kernel.org>
-In-Reply-To: <179740248428.3136.3156921193530140172@kernel.org>
-From: coderbri coderbri <coderbri@gmail.com>
-Date: Wed, 16 Dec 2026 12:30:21 -0500
-X-Gm-Features: Aa3M54pi_n_HEArMslXWjuQp8V9KIA_WN5OPNnGmZnSwCZhqeZiZSRBRenTyDkY
-Message-ID: <CAMpyy8qYQtWjNthRKW0j+OqxT-r-nQkOBy1ZVou=J=mMfKZbdg@mail.gmail.com>
-Subject: Re: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: set MIB counting
- before a PPE entry binds
-To: netdev-bot+sashiko@kernel.org
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
-	daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
+ kernel TLS consumers
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, Chuck Lever <cel@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Willem de Bruijn <willemb@google.com>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Hannes Reinecke <hare@kernel.org>,
+ =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
+ Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
+ drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
+ <ayLDQy1TI9W8IYS3@krikkit>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <ayLDQy1TI9W8IYS3@krikkit>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> With this reordering, which ib1 does mtk_foe_entry_ib2() look at when it
-> picks the ib2 word?
 
-[...]
 
-> Would it work to set MIB_CNT in entry's ib2 before the memcpy()?
+On 12/16/26 11:58, Sabrina Dubroca wrote:
+> I'd really like to see something where ktls only calls the rx_record
+> op from tls_check_pending_rekey() (which would either abort, ignore,
+> or fully handle the RX rekey), and the tx_record op from
+> sendmsg_locked if the threshold has been reached (and that would also
+> fully handle the rekey, send a KeyUpdate and install the new key
+> together).
 
-Yes. With ib1 written after the bit, mtk_foe_entry_ib2() reads the
-slot's previous ib1, and a type that puts ib2 elsewhere sends the bit
-into another word. v2 sets the bit in the entry before the memcpy(), so
-its offset comes from the new entry's type. That is also how MediaTek's
-SDK driver stages it. Tested on MT7986: every freshly bound test flow
-had the bit set in its ib2 and was counted.
+Thanks, this is better. I have a prototype that works this way. The
+changes in tls_sw.c go from 268 lines to 93. It passes the TLS
+selftests and my NVMe/TCP tests. v3 will use this design.
 
-v2:
-https://lore.kernel.org/r/20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com
+What stays in kTLS:
 
-pw-bot: cr
+- the threshold check and the two calls
+- dropping a consumed record in recvmsg, splice_read and read_sock
+- a helper that sends the KeyUpdate record, waits for the encryption,
+  and installs the key
+
+> > net/handshake is built in,
+>
+> But... why?
+
+It is a bool in Kconfig, and I took that as fixed. It does not matter
+any more: kTLS passes two function pointers to the ops, one for the
+helper above and one to install the RX key.
+
+> Since you hook into tls_sw_sendmsg via _locked, tls_device_sendmsg
+> will also need to get that type of modification.
+
+Yes. For now, the handler is only accepted on sockets with software
+crypto in both directions. v3 will say so in the cover letter.
+
+> Uh? There's one tls_tx_maybe_update_key() per iteration of
+> tls_sw_sendmsg_locked()'s loop.
+
+You are right. I meant no indirect call per record. v3 will fix the
+text.
+
+Martin
