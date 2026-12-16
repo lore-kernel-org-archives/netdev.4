@@ -1,111 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458829;
-	b=q0HYjtMl+R7KbLfwXYiErl7FkpuBMuDTWRKwNQGhBuwrO5juL9/E0CmNkGiFRTFc/nty
-	 Bw1v3e+iEH38bDFI7NpAA7tL/BkopL72FzEhkX4unT8fI/79SpZ4A42fI/rrAOHFkNJAa
-	 fISM1zeQ5ppyfO3uIGkc4+Ciyhn4Ymu9xLtHC9sd169QpXCHEwxTzaIInzO/aloRF9DPH
-	 w/rmj3WXZFJZuNWdGYG6NYFg8je2XrbzvZtsWF6b9Rq0cR3Tu0TAptbifGYssIO4a0ax8
-	 z8znQoMI/I8YQ5F6FMo+So3oRE9uvM2ai0Wa6sz5rnp1zB+OiIEhESV7fyuNNk8ZmYQ==
+	t=1797458860;
+	b=LYKPSftLhwIv4bfkPSoiVmo4IOEXcXtJVgu9A0xfDJSe7QD7F7E6x3J8hTRZGj3Nvkhk
+	 XZbx+xFSv6aOLKxWjz+LixQf1rsaLbJz6tFztly0O3pfaOpbEJUfKzuBsfJMuRg83lJ3z
+	 ehQ3ECgSI88kHeA2OAlLhnc026N/MlOifBMDbGpdRURZ2RC5exK3KHHLZxC78rg1zTVrL
+	 dMSZTmur/61D/j+z8t/RkuFTdWm0I2W/SbGKfN7xd9hlVCEx1KbxoNZyx9h3GBLZHW88J
+	 roLDVRMR5K7qw3yNzdNfNnA03PUO6ecBBCEpBUu6xIKXRRbolRcY04a6DfBJvUSF1rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458829;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=aStpeYV4xtOFDb/GqGrRckEvumfu6zITwe3wsHODOzg=;
-	b=T4xU+okqoTU3GfEN3ElQVDlEfsWiPLky/q5FynX0Gq6p6e4TYSp6Tl/8hJAtPFXsWvso
-	 MAoq0oXzBH0BloLDkz+UxVDDkKNvF46+UGFKPmfPIv8jhQ56128PEr5/o0OyMN0hjAwCj
-	 AGznMx+F0yGS8F6+LW/PQZO4++v1SJzqnf6oTxvuP5RLQHC0f27GNXvz7lQZOTXyPkPx6
-	 ZBLeIYkXIfH+vyYU9M7I0khElplXJdFOitPBxxhsFIciZTaH4Qz84jH39AukN9i7awJUk
-	 gEVr+C9dkog6UUjZVB/4q3xD5s04FcFFE5cEj6CnE8cAahXLdeYL7WercUKnm0I8IaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=FqWtsMGWiWaacVw6cM8qUaBrKaTkWC1XfWk3WhvOHCE=;
+	b=uI/KDCKOhmQoezPmzkKlkC+3JTwGTAjyNTTPKC/EgVAY5WAY9QKGbPllsJnfLij7WLMl
+	 j4MTGA6e/vzz4zx6jhvrzl8Q4qegDqG7IAR8CJ5lw9fUewsSqMod08iHCTsm+lyKEZr9S
+	 JfkO5hwA6WfZqYpmic/wFMINOSsscQ4t7Y3xnCIsiJLtu6ialn5HVwybP1VOk96X3nxdY
+	 BhF1luFzFLwOmWmmnun053s9KsHLfLoFYGTqKKjPgGL/NKgDjrfc0IoAqJ4P4nzGsEuqM
+	 vKT/diFKByAFMZP7afMy04M63snIOX0qEzC17i73E0plvIl0WiXQc62wQe1L+++tA1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="mWzk8Q/o";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wVrvn5vS;
-	arc=none smtp.remote-ip=103.168.172.142
-Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dkeImWqm;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E058606A69A
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E058606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B706606A329
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:07:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B706606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=mWzk8Q/o;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wVrvn5vS
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 0AC4A138030D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:07:04 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 17:07:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797458822;
-	 x=1797462422; bh=aStpeYV4xtOFDb/GqGrRckEvumfu6zITwe3wsHODOzg=; b=
-	mWzk8Q/oR9dNM/T2Iu0dvdNd6auO06BlHCYh0UGlY3zPgMiPFUwLWG085DNix3bX
-	hSuPbPOQC7l0vY+RGlFPU7cujkX5izS4ZrY8r72lBzOLYb2dVAJKMTFJdIDV4ZlB
-	FwROgjJkZrm3PDlGEPUVEEJ/RqNGK9OwsoyJkUb3xb/CDZnAJiKKONYaIjcE2Ua0
-	TR0+3bwdRMTquuUZwfUUUk9fQRFkNddVhqFrxS6HGAUClbxM6/if66CZDvSuum0S
-	ef0mnoWEfcHqEKQLbppdf8MmVTpr3F8gG5WRUxAQtp/mzoN2te8VyQT7HEjnqa9t
-	a0fiTOcuhccCxWbazU74CA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797458822; x=
-	1797462422; bh=aStpeYV4xtOFDb/GqGrRckEvumfu6zITwe3wsHODOzg=; b=w
-	Vrvn5vS/p3Ne+r9wFBY2BWqywTDN+nobtgjoz1hy8yZrtWdkc+5K8Y5YGhxx8QSb
-	eQNwNb5wjuDvLYlDwK2exlQLSaeFBSET6/ZAkvKYvFcPJP//NxwYJ4kCzjw3FnhJ
-	MfkYlzl+NBJ05XkriWo1vwLANj7+UUUSrdygG0MBkKnTba+poloewqCfOQ2/95fO
-	wMEgnBQV64XwlcsBb4BGjAJVGRWHdGSNhdIZ+afpNhi2ShMPhSSf/1V062S/ySAa
-	qAtnlrDI5HCNNcvgpw/rfIQrLohcbgr77kLwoeDBQTtRlPeMXM68TWcuu/OHjSLf
-	9kn+E/WNvqxTwaddCz7zw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797458822; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:XSiovdlz4qrRG9eMli2anWzXD0shPqFXJHClz4s64iuW4qF
-	tiJ1sSUAstUa18jHCs+6r2EV0kQ+czjFg1g39KreMzEwPK1Ei/f8qAv/fuY24bth
-	Xi5k3L8Ynx/7QfJ1kjGStvQ7hoCv/7feuSniARzPeN3JBgBsZYpxqH0wAC6fTTDQ
-	6fsBX2Jz19aVnFQIeVF0nnnqzWOwTEo+5Fea9tiV8+nbCeG6LKq9b/7LVLRbdNjw
-	0pzWz/En+jNmQCmAddgITpp+Pz7fz9HTQIt88P0i0aWOTipHJBJJCG/ToDKWDwKo
-	trtZPkW3Jrx+9Sq3uS7OPX+rQDzWSC/e9r6XCBg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:j/PGjGj4JP6AKe9VsxYw4NyGZnEGxOxSW/auGrk+h0k=:qczib2RKh5LAwDofr4y6NYbcFSaFPK8GUKTo/iNKG+Y=;
-X-ME-Sender: <xms:hQsja6ulX-sxYNpmhslj-tsHHJajbUOvY6iM1l4Qvi-4fKEF5P6G6g>
-    <xme:hQsja6T_wwUTH09tAoQhlzsl1hCSX6bgUMbF-Efc9zsdZvYby4D_bW7ykzxZhNQ_k
-    17VIZY5Xp2_72RAq0xUjfWy8AGCrab6TDIswJrjHelf686uCxtTDSQ>
-X-ME-Proxy-Cause: dmFkZTEsM9ls3IU4FLdN7jX8iLuH82HcBaj73raMNALWGiCfbsBTpkOcEZGpWSxS6W37mS
-    7l6ZP2FIk/dREWMGoVbQIup0rahAHYXCSxW+qhSDTCXpLOtXP38Gp6olwxrk4gWOGo/19h
-    yOUFLsNUL5aVcfnjY6pb4Fx3qHUshzYXnZNiwwg7SiI6uLeCz11lfUpt5HBYpIpoMrL2b9
-    d0WeIL5z6bGwWmo8xroF00+WNP6BQ1SwdOZIfN6M5/6VlXn/l/0V2FPcKjnMzAmIsZqy8O
-    sKoZVGisrrIX++xDZC7SJNX3bjjlOAsUiXyTGesRrKhv7g1heyWWViI15YheP6NN0z0epN
-    UasQ4JEpOZN7m2hqfJqvM699ie/n2DS6Uh6QfwinUOzMzgzjMhUPovY617MpFa7vkUNtQy
-    4pudHo8PBJoKfOMsZCqogsJH7a7yDgsEIbFJqVIaOLt7FD/9qFX0I3VnvEfc0rBhjumYzz
-    UfzopAVud0J+tFy6sOEypMaAPgx59WyJQKsGl3aW2VuTWHr5UeUVSYGw4CHUVXm9lX13Z3
-    Gdrjxk2/8xCF3p6QpeczNECmU7NmxGSMPgPpDjfj3F3fgeVY8Gd7Ixcoh2oouY0CMJeBOy
-    BisXZt6Wp84cy4dJUkbANk6g2nMWR3f/0DFrU1riCQBOXUnztIjKO7/+kQYg
-X-ME-Proxy: <xmx:hQsja57sk-dWnxMNwtg18_IZkTz9ahwAwPdscldaLPsAf-tQoVNybA>
-    <xmx:hQsjayTSeMSyeOyfMyDrPgwiRsj0CGTWeALupQf3QbbFlQoQ_OXtxQ>
-    <xmx:hQsja53XHlIqPQomtgYkK49VcytI8In6BhRyiPNwRP5OCAt5r9aEkQ>
-    <xmx:hQsja54jAAtV-IuuTO0dhhAoUOU8e7lI6UcX8jJf46KYWRt83c_s-w>
-    <xmx:hgsjazU3uff1s2RwUPNof5eujG0M0gVyIiYgm7jIWYvFMgbQywLH4RZC>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 80368B6006F; Wed, 16 Dec 2026 17:07:01 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dkeImWqm
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f53e3f1f92so684855ad.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:07:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797458859; x=1798063659; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FqWtsMGWiWaacVw6cM8qUaBrKaTkWC1XfWk3WhvOHCE=;
+        b=dkeImWqm2qoYkl4G0gvw5Eu+x3pXkXhpgpYQw4LFWu8+Mo7ggvswvmnA1Ov5XlHuJU
+         S07/0UT6GfIiBzcPnvBMYEkh1FhfNhj8AW1YJG2RqTtXDLGuXxqQEkoPafFNJZynaGVZ
+         hSIj5RqsSV4WQgfk7nu9pEWixpt/iKTSQvGHETZubeopaB7Fn3o1+BGYsquxTbd3tinF
+         R7XCQIDr30MLihtidphSq0GG3kaM8c3WXfvhHQitxZ7A0ZciKekAeZx4GkewdR/U8/C3
+         z/oD/vZIrIGDIJ37tGEz5EvQcmluPvT3LPsdPTEDUy8isQVrGgX/RJRDloPkc78/xxp/
+         J8aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797458859; x=1798063659;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FqWtsMGWiWaacVw6cM8qUaBrKaTkWC1XfWk3WhvOHCE=;
+        b=IXmTMmLrc+ihQMA1UI1NgdNTvq7cgzNbs2mZpEX9/RN9fZA1QIU+u5eL2iYNW7tQ4a
+         ffCGjYVXBHLi51cNZMg60dX8x3cdxV9oFlTz+v6gnNhxwoCDJWJhvUhGDQoS/aeDLCNM
+         13EzvXAuUJSsEaEY/pf7WjOvvocwPi6aWrSiK+b8hI1ZusTocrXIBn+ORGZmanaiTj6A
+         RwoxP2wkD1A2E369MPPMAdGODRcU9VWY1+QyTa5RHdYbTgmmD8VN0a2wiLrXm+nxHUGX
+         lb5QlDo/q/ghfFYxt57cRt8lFl0vfmSDhLi0lS3xDUsCKSVyHQ/Wfsjj5oqYYKHB2+GP
+         Qp2A==
+X-Gm-Message-State: AB4q+uHGVTGV2X1dT4lq5VXI/QjNTLBZypveGHeuHXqGSG69A8Vnf0u4
+	WQ2ZUi5S9eRypnoCjgaw+0dZ0da5P7LiHSOGTdbW9kgZuJU3kQEoETrymyMcmw==
+X-Gm-Gg: AZFdTZdYPyqIdF8gTBYxNXY2pDhYYXH0Ep1FIXvIoUNAclzc5EFdA59vaJBSqR4Q6oM
+	1O+vHR2F+bGLjjzsuAn3hhjtUBZcNk2T/bBIeGesaURXUFPjQweQ6nBYBpZcWGI0p6LN/fRHsXq
+	c0eilpFr2Rp4sh6iAB7WphYruDWwcBIjaCbWxOrKIFdB2B0MYqePcCyXDYbWe//jynnmLbz30Ab
+	M2bYupX+aNc2ugajqArKKqjDtaOQ1idNfZIOouubf2ABrxgZAern0SzL5kykHuIg87nHJ3n1lZs
+	hopMiSN7CJsOLk4sUCRA/8rZ4n2J05rTnF+YLIepn9ro89FRVWPNFsYQ2AvICosu3eMQBJDwl4k
+	jzir0AGH+0afNWHgnA0oy7l71r65mYah2SKrO6XpcB1ui4T5PVXgRcU178sO+ecxgkWnZvu1Ubx
+	03V242XkUis5a9waRu2fzqurch+d1fXU3j81G0drkY0w2U5qNNsqx3OOHohUmfuxqoPKi8IpAbP
+	JoVin6bZnwI83Gxfj+6a16sphfWOlJqDp41DstejjyqmloLu439yU53wnC0IpZ0xgJdIDizjRft
+	tiyx5yBOdnQxP6TFZXIK62T7+jfPJDNvE6+xTjUlkX4+R9l2yYYZ12sI+un/Xgduit3HXv0SRs7
+	e6w==
+X-Received: by 2002:a17:902:fc4c:b0:2f0:d976:651d with SMTP id d9443c01a7336-2f51ff5c3d0mr36652435ad.14.1797458859249;
+        Wed, 16 Dec 2026 14:07:39 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56039sm54851405ad.27.2026.12.16.14.07.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 14:07:38 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Jian Shen <shenjian15@huawei.com>,
+	Jijie Shao <shaojijie@huawei.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Zhangfei Gao <zhangfei.gao@linaro.org>
+Subject: [PATCH net v3] net: hix5hd2_gmac: fix memory corruption across interface reopen
+Date: Thu, 17 Dec 2026 06:07:27 +0800
+Message-ID: <20261216220729.3247246-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,54 +101,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AaL02cyoLW3g
-Date: Wed, 16 Dec 2026 17:06:41 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Andy Lutomirski" <luto@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797454996.4f95cbce3746e521@bacik.io>
-In-Reply-To: 
- <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
- <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
- <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 12:32:30PM -0800, Andy Lutomirski wrote:
-> Doesn't the fact that execve doesn't change it (and setuid doesn't
-> change it, etc) seem like a further indication that this design is
-> problematic?
+The block does not releases fetched descriptors with
+hix5hd2_port_disable() while hix5hd2_net_close() releases those ring
+buffers. On Hi3716cv200 the descriptors consumed at the next open
+carried the previous session's stamps and the received frames came up as
+slab garbage, indicating possible memory corruption.
 
-You're right about execve().  The new program didn't open the file, it
-inherited it, just like a child does.  It already gets a new process keyring
-there, so in v3 it'll get a new cookie too.
+The sibling hisi_femac had the same defect, and was fixed by
+commit d54b21d82430 ("net: hisilicon: hisi_femac: Stop the receiver
+before releasing the RX ring"). Apply a similar approach and reset the
+MAC at open. Drain the buffers before freeing to avoid possible
+use-after-free. Reconfigure the states that is cleared with the reset.
 
-setuid() should keep it.  That's still the same program, and it did open the
-file.
+Fixes: 57c5bc9ad7d7 ("net: hisilicon: add hix5hd2 mac driver")
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+---
+v3:
+ - tell a full ring apart from an empty one
+v2: https://lore.kernel.org/r/20261213104355.1979878-1-mmyangfl@gmail.com
+ - read BQ_WR_ADDR instead
+ - hold the mdio lock with the reset call
+ - reconfigure the phy after reset
+v1: https://lore.kernel.org/r/20261211230158.1551784-1-mmyangfl@gmail.com
+ drivers/net/ethernet/hisilicon/hix5hd2_gmac.c | 60 ++++++++++++++++---
+ 1 file changed, 51 insertions(+), 9 deletions(-)
 
-Thanks,
+diff --git a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+index 12a5657653f8..b023c49812f5 100644
+--- a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
++++ b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+@@ -283,6 +283,44 @@ static inline void hix5hd2_mac_interface_reset(struct hix5hd2_priv *priv)
+ 	reset_control_deassert(priv->mac_ifc_rst);
+ }
+ 
++static void hix5hd2_mac_core_reset(struct hix5hd2_priv *priv)
++{
++	if (!priv->mac_core_rst)
++		return;
++
++	reset_control_assert(priv->mac_core_rst);
++	reset_control_deassert(priv->mac_core_rst);
++}
++
++/* Ensure no pending DMA transactions before resetting, otherwise the
++ * interconnect bus will immediately take the whole system down.
++ */
++static void hix5hd2_wait_tx_drain(struct hix5hd2_priv *priv)
++{
++	unsigned long end = jiffies + msecs_to_jiffies(100);
++	u32 done, posted;
++
++	posted = readl_relaxed(priv->base + TX_BQ_WR_ADDR);
++	done = readl_relaxed(priv->base + TX_RQ_WR_ADDR);
++	/* done == posted also matches a full ring; consult the software table
++	 * to tell it apart from a fully drained one.
++	 */
++	while ((done != posted || priv->tx_skb[dma_cnt(done)]) &&
++	       time_before(jiffies, end)) {
++		usleep_range(50, 100);
++		done = readl_relaxed(priv->base + TX_RQ_WR_ADDR);
++	}
++
++	if (done != posted || priv->tx_skb[dma_cnt(done)])
++		dev_err(priv->dev, "TX drain timeout, done=%#x posted=%#x\n",
++			done, posted);
++
++	/* Despite the function comment, there's nothing we can do on the drain
++	 * timeout before interface down, resulting either memory corruption or
++	 * a system hang - let it be.
++	 */
++}
++
+ static void hix5hd2_config_port(struct net_device *dev, u32 speed, u32 duplex)
+ {
+ 	struct hix5hd2_priv *priv = netdev_priv(dev);
+@@ -843,6 +881,12 @@ static int hix5hd2_net_open(struct net_device *dev)
+ 		return ret;
+ 	}
+ 
++	mutex_lock(&priv->bus->mdio_lock);
++	hix5hd2_mac_core_reset(priv);
++	mutex_unlock(&priv->bus->mdio_lock);
++
++	priv->speed = SPEED_UNKNOWN;
++	priv->duplex = DUPLEX_UNKNOWN;
+ 	phy = of_phy_connect(dev, priv->phy_node,
+ 			     &hix5hd2_adjust_link, 0, priv->phy_mode);
+ 	if (!phy) {
+@@ -853,6 +897,7 @@ static int hix5hd2_net_open(struct net_device *dev)
+ 
+ 	phy_start(phy);
+ 	hix5hd2_hw_init(priv);
++	hix5hd2_hw_set_mac_addr(dev);
+ 	hix5hd2_rx_refill(priv);
+ 
+ 	netdev_reset_queue(dev);
+@@ -869,10 +914,16 @@ static int hix5hd2_net_close(struct net_device *dev)
+ {
+ 	struct hix5hd2_priv *priv = netdev_priv(dev);
+ 
++	hix5hd2_wait_tx_drain(priv);
+ 	hix5hd2_port_disable(priv);
+ 	hix5hd2_irq_disable(priv);
+ 	napi_disable(&priv->napi);
+ 	netif_stop_queue(dev);
++
++	/* Wait RX drained. There's no observable registers, so wait a short
++	 * period of time, as what the vendor does.
++	 */
++	msleep(30);
+ 	hix5hd2_free_dma_desc_rings(priv);
+ 
+ 	if (dev->phydev) {
+@@ -1053,15 +1104,6 @@ static void hix5hd2_destroy_sg_desc_queue(struct hix5hd2_priv *priv)
+ 	}
+ }
+ 
+-static inline void hix5hd2_mac_core_reset(struct hix5hd2_priv *priv)
+-{
+-	if (!priv->mac_core_rst)
+-		return;
+-
+-	reset_control_assert(priv->mac_core_rst);
+-	reset_control_deassert(priv->mac_core_rst);
+-}
+-
+ static void hix5hd2_sleep_us(u32 time_us)
+ {
+ 	u32 time_ms;
+-- 
+2.53.0
 
-Josef
