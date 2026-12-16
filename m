@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402458;
-	b=4u1i32KWfGXNI2ES5RNyEa5/DH30oK9KuCAPPeOjlTcJ5Wo4qEzjbwMptO0PppNBmhrN
-	 nLjhO3grdxJS8nsOU3gHEpVjUarzay0YHN+DCy458KwBT/y87b93VLAbiT4jAsW8eh3QE
-	 OB3YSwjROlYn0EMydrYyUdZkaWv2YDaHnWWcFiDJRcvbiwTPZzWU+EeWyPbqpxfhEY+15
-	 a/b4cdbstTkdZyK22eZ1NRsgENZJSixgnGRX5Ia/NoG62ClPaWVOI8+FPa2swBbh3YQG6
-	 zXDwQLo19acEcfFmMmmOziYuY87F4nD3yEIreAYxtFJeZB+390fttKGqWV37tDqiXhg==
+	t=1797402484;
+	b=kvU0qdMk7MuYyGKskmwv5Oao7LBsmCr3tAFYz3rxRxYlfFG3x3EuWlujO3iO72mkOitZ
+	 PsDLoXOK216eS7Xb/mPehhbKp9mnRGc9Km644c/CUD/V9KopfHhtwKIhSKTEcnbQ64nEM
+	 idkTDeFqQHRsqHEbsjYRN/68oRrhbzrdUqtAhnY0iYs2oFmr4ABM8taAyqUkJPuqIdQcy
+	 KpmjsqXbycVGfgbxLxcI9zUQ95UkZ01EEB30kTYK83L38vQurM9PH9HVD3FeH1LBxFfvz
+	 xXfnEb7ma0HYWniAjUqddEVvMy33DicjIMlf8EJ8Q3YryknGOicCC0Nb64Hy04ljHfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402458;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Hhd0hQSIDX5WK7n3zaM8U9IVNSjjRhcQwmtbejDhnII=;
-	b=Q72b0VezGdRg/Hl1roMkDoC4lmo9P4TEEKgXuCPG8nVr85sX+2VzqJJFB9JheaKXX3ao
-	 2Nmwa0EM9uB1N537Pvj7LFtT0kxqsWsXJmgdlaWI1MTxUoHoIgS8ejuMXCYBH8Z6NpbrA
-	 GMnILlCHB1nbjKVY+NRSnRmwhQNZiOLAHONOL/olsg0bUUYKodEe9UfUxI0y8MAkXzFti
-	 Qm6w3uxejzoT0MsCauxlL4yeECjzuX8O8UpQiyDkNsShyzhx7CjFC40B09cVMxTUKoN9/
-	 y29iR541jophsQLb2LkBZsS/slTi5CZuY+cEMO3vI/mgSa4VrMvG/xesEHpCFj8gSJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402484;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=11K6CkvsuMxXUnk3RKNXPJ7JUZSnt6t+UCEwEdM5+78=;
+	b=eKik2bF/Ep2amfCOZeIP3TbuDpT9BIMsx1pSQG1dAwcwWsD2TJ/YZotdtNULpdvdgysl
+	 JfMivtD40aKueQOADkvt0/fFxG58fEXvllXa+kKpCsIquYN3IYatDFyHnuBIHcJxm88kO
+	 Tr+PcGUzXCHkvlt3rMqOiP+pWQhRCZWICXRcT73u1tAdrThgxiWghTFylXbuVqh3gqVUx
+	 s8+F2E3P58fcWC8OzZS4TFavY8wJU5lsx0r46pyrFCXkScahp6FlkJRsVzMcoSc0cS48X
+	 5WuJEUDDqMfmxbDUP8AuQdukrop+v/0wPPp5LPXSL2JOeEy8X4/1FlIZn6yDfKTxaGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9460C606A31F;
-	Wed, 16 Dec 2026 06:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9460C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Hhd0hQSIDX
-	5WK7n3zaM8U9IVNSjjRhcQwmtbejDhnII=; b=08lIJow1jn1VpIaSnxDO+XB5Lc
-	ni/UyQYPAaCMvAZ2bDA6wTDytX/G0ykdL+BbQZAJL03w3/+hLw8JrZvkhkJhoE+F
-	y65pB2veYs5LC1wawRK8pd2rwOBF/WQiA83sjpr1xvRlANFh2cDL2AND/vPw+mur
-	RsyfFo4HozHfcevcE=
-Received: from localhost.localdomain (unknown [113.200.174.23])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmDZQvLyJrE1hXAA--.1992S3;
-	Wed, 16 Dec 2026 14:27:15 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Elad Nachman <eladv6@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] net: marvell: prestera: Destroy the hardware FIB table only once
-Date: Wed, 16 Dec 2026 14:25:50 +0800
-Message-Id: <20261216062550.2959-2-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U45yxyRh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAF1606A68A;
+	Wed, 16 Dec 2026 06:28:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U45yxyRh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8711F00936;
+	Wed, 16 Dec 2026 06:28:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797402484;
+	bh=11K6CkvsuMxXUnk3RKNXPJ7JUZSnt6t+UCEwEdM5+78=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=U45yxyRhWkVniB20HL1NcDwUNhdzXnWQ4aXBoUdEcVLq9i79i2cKbRj5XV+ys5Php
+	 sZKvTLMtWoB+3h9EjWUkKclcVyn6eVMdFgOEpNGS3e5bGor2N6Fb/VFvbF/JvjXR8A
+	 AE+orNPFKrhAS4dZZqWf+tLmeyGabM1wQ8axDsyk9EWFUYAZHWygsWmxAfCAgoSO3+
+	 4Hq6+HPFNAyagdLUDD+r329wJYNR5u8vaFa11W+AmiVH5XBcdUOs4WLO1valKlLzq4
+	 4IgeVZxVuMISdBOswR1aDJ1TXATctLrjAFtllw/OvQBVQbwW2SRqii03gSFoWaaMkJ
+	 Eyt61vrlrcYTw==
+Subject:
+ Re: [PATCH net-next 1/2] net: ethernet: mtk_eth_soc: enable the PPE MIB cache
+From: netdev-bot+sashiko@kernel.org
+To: coderbri@gmail.com
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ daniel@makrotopia.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Date: Wed, 16 Dec 2026 06:28:02 +0000
+Message-ID: <179740248271.3136.3932309798674942786@kernel.org>
+In-Reply-To: <20261211-mtk-ppe-mib-counting-v1-1-ed2b00f6ffc3@gmail.com>
+References: <20261211-mtk-ppe-mib-counting-v1-1-ed2b00f6ffc3@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,59 +65,129 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkDmDZQvLyJrE1hXAA--.1992S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7CryxXr1rtFWxZr4fAr4xZwb_yoW8CrW8pa
-	y0kFyakr1Utry8CaykJ3yxZFyFga1YqryUKwsYkw4Sv3WUJrZrCFyUZFyxuF9xJry8Zr1j
-	qF42kw1Durs3Xw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHY14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
-	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
-	C7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW8
-	AwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r
-	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij
-	64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr
-	0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
-	0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0pRMKZtUUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUJCWshVOB8oQAAsk
 
-Code review of prestera_router_hw_fini() showed that it calls
-rhashtable_free_and_destroy() on fib_ht and then rhashtable_destroy()
-on the same table. The latter calls the former again and accesses
-bucket storage that has already been freed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Remove the redundant rhashtable_destroy() call. Keep the first call
-so prestera_fib_node_destroy_ht_cb() still releases each FIB node.
-The nexthop group and neighbour tables have separate lifetimes.
-AI assisted with review and drafting. Compile-tested on x86_64 only.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Link: https://lore.kernel.org/r/178952253180.22033.10137454952622538480@kernel.org
-Fixes: 1e7313e83ef7 ("net: marvell: prestera: Add cleanup of allocated fib_nodes")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/net/ethernet/marvell/prestera/prestera_router_hw.c | 1 -
- 1 file changed, 1 deletion(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
-index ccf6cf98920f2f5fbe93aae3b28e0c81610be37d..63d34468abe49760f7b587acc466523f088c5ce9 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
-+++ b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
-@@ -102,7 +102,6 @@ void prestera_router_hw_fini(struct prestera_switch *sw)
- 				    prestera_fib_node_destroy_ht_cb, sw);
- 	WARN_ON(!list_empty(&sw->router->vr_list));
- 	WARN_ON(!list_empty(&sw->router->rif_entry_list));
--	rhashtable_destroy(&sw->router->fib_ht);
- 	rhashtable_destroy(&sw->router->nexthop_group_ht);
- 	rhashtable_destroy(&sw->router->nh_neigh_ht);
- }
+- [Medium] Starting with this patch, mtk_ppe_start() really turns on the
+  PPE MIB counter cache (MTK_PPE_MIB_CACHE_CTL_EN) on MT7622, MT7629,…
+- [Low] net: mtk_eth_soc: commit message misstates MT7629 flow accounting
+
+--
+
+net: ethernet: mtk_eth_soc: enable the PPE MIB cache
+
+This fixes mtk_ppe_start() so it sets MTK_PPE_MIB_CACHE_CTL_EN in
+MIB_CACHE_CTL. Before, it wrote MTK_PPE_MIB_CFG_RD_CLR under the enable
+mask, so the PPE MIB counter cache was never actually turned on. The
+commit message says this cuts per-packet forwarding latency by about
+150 ns on MT7986.
+
+> diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+> index 244522cb93d19..962d8ab2b216c 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_ppe.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+> @@ -1098,7 +1098,7 @@ void mtk_ppe_start(struct mtk_ppe *ppe)
+>  		ppe_m32(ppe, MTK_PPE_MIB_CFG, MTK_PPE_MIB_CFG_RD_CLR,
+>  			MTK_PPE_MIB_CFG_RD_CLR);
+>  		ppe_m32(ppe, MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CACHE_CTL_EN,
+> -			MTK_PPE_MIB_CFG_RD_CLR);
+> +			MTK_PPE_MIB_CACHE_CTL_EN);
+
+[Severity: Low]
+This one is about the commit message, not the code. The message says
+MT7629 is a SoC "where this driver counts flows and MediaTek's does
+not, so on MT7629 this enables a cache the vendor driver has not been
+seen to use". Is that accurate?
+
+mt7629_data in mtk_eth_soc.c sets .has_accounting = true, but it
+leaves .offload_version and .ppe_num at 0. In mtk_probe(), the
+mtk_ppe_init() loop only runs when eth->soc->offload_version is set,
+and it iterates up to eth->soc->ppe_num. So eth->ppe[] stays NULL on
+MT7629.
+
+mtk_ppe_start() then returns on the !ppe check before it reaches the
+MIB setup. Separately, mtk_eth_setup_tc_block() returns -EOPNOTSUPP
+because offload_version is 0.
+
+As far as I can tell, this driver does not offload or count flows on
+MT7629 at all. The has_accounting flag has no effect there, and this
+patch never touches MTK_PPE_MIB_CACHE_CTL on that SoC.
+
+Could the MT7629 paragraph be dropped or reworded? As written, it
+suggests this patch turns on an untested cache there. Stable and
+backport reviewers are likely to give that sentence weight when they
+judge the risk of the fix.
+
+[Severity: Medium]
+With this change the MIB cache really runs on MT7622, MT7629, MT7981,
+MT7986 and MT7988. Should there also be a matching flush and disable
+somewhere?
+
+The FOE cache gets cleared before it is enabled, and it is cleared and
+disabled again on stop:
+
+drivers/net/ethernet/mediatek/mtk_ppe.c:mtk_ppe_cache_enable() {
+	mtk_ppe_cache_clear(ppe);
+
+	ppe_m32(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_EN,
+		enable * MTK_PPE_CACHE_CTL_EN);
+}
+
+mtk_ppe_stop() calls mtk_ppe_cache_enable(ppe, false), but it never
+writes MTK_PPE_MIB_CACHE_CTL, MTK_PPE_MIB_CFG or MTK_PPE_MIB_TB_BASE.
+MTK_PPE_MIB_CACHE_CTL_FLUSH is defined in mtk_ppe_regs.h, but nothing in
+drivers/net/ethernet/mediatek/ uses it. The read-modify-write above is the
+only access to MIB_CACHE_CTL in the driver.
+
+On a stop/start cycle, this read-modify-write runs again without a flush
+first. It also writes back bit 1, which the commit message says the
+hardware sets while the cache runs.
+
+On unbind, the sequence is:
+
+mtk_remove()
+  mtk_stop()
+    mtk_ppe_stop()
+  mtk_hw_deinit()
+devres frees the MIB table allocated in mtk_ppe_init():
+
+	mib = dmam_alloc_coherent(ppe->dev, MTK_PPE_ENTRIES * sizeof(*mib),
+				  &ppe->mib_phys, GFP_KERNEL);
+
+At that point MIB_CFG_EN is still set, the write-back cache is still on,
+and MIB_TB_BASE still points at the freed buffer.
+
+Could the PPE write dirty MIB cache lines back after that, for example
+when the clocks come back or around the PPE reset on re-probe? If it can,
+the write would land in freed DMA memory.
+
+This depends on undocumented hardware behavior. A few things argue
+against it: mtk_ppe_stop() clears MTK_PPE_GLO_CFG_EN, mtk_hw_deinit()
+gates the clocks before the free, and mtk_hw_init() resets the PPEs on
+re-probe. The commit message only covers toggling bit 0 at run time.
+Stop/start, unbind and reset with the cache on do not appear to have
+been tested.
+
+Would it make sense to flush with MTK_PPE_MIB_CACHE_CTL_FLUSH and clear
+MTK_PPE_MIB_CACHE_CTL_EN in mtk_ppe_stop(), the same way the FOE cache is
+handled? At least, the cache could be flushed or cleared before it is
+re-enabled in mtk_ppe_start().
+
+The later commit in this series, "net: ethernet: mtk_eth_soc: set MIB
+counting before a PPE entry binds", only reorders the ib1 write in
+__mtk_foe_entry_commit() and does not change this path.
+
+>  	}
+>  }
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3%40gmail.com
