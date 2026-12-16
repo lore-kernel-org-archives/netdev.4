@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1797414000;
-	b=uoKThHh4QoTYf2Vm9SOe2s9i+0K2VA7yAVSByMBZUv1KwKofuarJImF5QuFKfXFgVb7e
-	 u84pFsGbGwnksvrVWelq2GhLy11wQjc2A4E/76HeqaOvvGn4emeW96sfE/098w05QxZra
-	 yQSjWsGDjX2WZ0b6bsrHNpdsEtRWPXn2vM255DcI0bdx12VYrniWJcElIABVLwQNIDevq
-	 gTu/oz6THgKXweMQ/eb3QW9ku765Rz0U6ud6o4hJidyD4rmVabikjcRd9nQK9Z55MCwWk
-	 lO0K/qHSh5FARjCRd/2rB7r0KAL18lxPCravMLSYCWu9biXZTnF7KZ1ggDiiHGFn+yQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=5XhDrrWcF/GrMKZGcv0zsizZ+FpJKTRPpKka3iRj9IxGrM75KPXJtNCf2itXju5puR/B
+	 oyvoUNPm992m70WXsrjCoMmxEJyeR3KUYUIF412YO5zvBPFojTUQz1dDjQmrx3TmFQPXq
+	 3t85ASRl67P9ut+Ao6l0IUjmcuvFfrpOrzzZUtDEBpGS6T9YhdPoc7poHPxFQTGxtmuyj
+	 JMbMgVu3UMKHT23LXwl3xGfsgdB3TfCWerylNSK279PY73A1IPokZR6k2I7AX6CsKkrhA
+	 /i/U0RhtblyWwPdBGbpHW4SU45sSZctnXz35Me8MuFdfgVX5we7UDKIx8aLH/loBsdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797414000;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=eTOdCnzSI8y7v9deDNKUsy5DERRQ+iep0OzQASI4m4E=;
-	b=gTKuTYsX8q94wehL62oeH79kkl2VnEBGsngYE8m3yw89YcYf4HClrDMUTaqiJPIJrYUk
-	 rqp7NSsV1Ft5XsfECKAdwY0rIMiahbc5RSGrUTX8Wi+FJfGambPlXrGvLl4yuhHw4wbDF
-	 +7x1YrWg5Go/+rC+RqHAPz5EejDbN3IEhtZp9eaQwxN2z9bs43YNp/rUgwnpb/Pae/N3J
-	 /q9vWWMsT0JGvCv5+NdjQ6Qx1BNSSFQJNKJtq+/SzMni31gDp4UHUA2oqi6+5fJZSDLfH
-	 XFiZ3ZFvLF2nyyei79SUsxQMBeCzUX+rZaBHysMLaKSlGliJXZJzU3RXO5V0f1tEEeQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=net-swift.com;
-	spf=pass smtp.mailfrom=net-swift.com;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
+	b=4X2+1DJoNU8QONhhdx30uRQQLNcJHRXHQFVFUcMzaz0rJ20DjJGONkamUdoyRoNNjeTn
+	 kwUiMgiVrMg+YX7pIJjjWyZ0No48F1XZ4xjSK+Dazcl7s3xTb/iME9yhjr52L0fO5LSBi
+	 4H3CTwz6pgVaLs94CfqO8tlqJlrMWZLZX0iglXuNCghcLAYMGERrzkpf2hjnC5Y40UUdC
+	 E8F3eRwtBs6SAZqpSOsM8nmT0UszE/YsDKZfQN62nXJ8Jlh1hgOAf7BgFTQJpFhwPKt8g
+	 89RrzH5yallT4/zFLuu/XzT+P9laKOhNkjWVOIlzTc25YVqLCia8arc/Wm9CMZ9iYJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XCptZzSt;
+	arc=fail smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6D3606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C6D3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
-X-QQ-mid: zesmtpgz7t1797413937t63919ecc
-X-QQ-Originating-IP: I6yQLxc1UMCVN5Wl07plsKR1KzjVQnurwtbVGEeGzU8=
-Received: from smtpclient.apple ( [60.186.22.221])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 16 Dec 2026 17:38:54 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 7206759393530978788
-EX-QQ-RecipientCnt: 11
-Content-Type: text/plain;
-	charset=utf-8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407AB606A322
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:40:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407AB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XCptZzSt
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so47035ad.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:40:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797414000; cv=none;
+        d=google.com; s=arc-20260327;
+        b=duofzPC55vf/6lKszSOfRoEmROE7bN61KNkdliEzk/XM8SGHwFIZRSf6qS3qAPfCOR
+         LMF30httTUu1iWxtZh2G8TQKEJidtZ9lXgLveJADiwGPcCnTdXbsq6X5ppc3LIb+9S2T
+         iw2AQslSJ8OCk5VyRYVrr+GpJg2Z5oiX+cEQE0/CAI0BAk2mbVWJ8hH0GPNwT/9BdPj/
+         kC0Yi83nsNSZGq/hw6NvHbR7hW9l9tMs64UUtWquhPF9/mwBTUECpAvvXp9JhXz/G2o+
+         dwc8rD4ZvO+ShaL6A2hzgWHoQ2/P1/k8bhXIDkBKm6FzSxs/oPCeKdQDDx3Y2OWVtYwe
+         Px8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
+        fh=nMKUiSPLUh/6dgPwKVVsmQy/hVn4QRe1oPwgGiQPv/Y=;
+        b=PInFALjJqmFl93qzZZnNXQD53AjLqjcR+Gn/np7wakQ3AEQj2njhPHKcMhldQAsZoz
+         ZIevcxoeU/KwVg1CvcmDBsmAUtsMRre+iXlrsk1kNcr5p2fWPBui3Um0MzERjUs1Sxs/
+         GrZhnIUg3XkvpRcGFB8iwTxe46qvXgav4sz34EVtW3ENZhO/q2JlBH0ML5z1npjj2Udb
+         +BHAteYAR47kAgeR4t7ImXG9kuTIPepbCkLHhUuOFcWEUZAA/ydqE4E3rd9+UBjNtKab
+         lIPY3tkpT6P7QKxFiRpx1EeqK+Y8L5N8BIn2NwcJ6friIR1OFEakptouixHiXIPjuddY
+         OhSA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797414000; x=1798018800; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
+        b=XCptZzStC1xMPYf0LCP0+juDOfOpjRyc+09+aV8tHbJIMFYuT4GQN08F5MhvBz0tql
+         ElK5g0j5xocPNwanKOc81+EGPN3DoKCkarpjFJdmIFvv7RXg4Grh7rkf5A54PMCH8/PO
+         S2VWpLzjFoYzREsj88O0qIhCE9cUKQg71ux7mTlcwqACaPv6y5izPl+U6cI6U0YH16Gd
+         Qo42YmVWkLyAd/G0lh2RIUPTGJ0nq/Bdis8NfiCyNS0DwjxOgHGS+NQlIC8dhFaZyQZf
+         5Vh2kJKlipbSzhuNQ7z9OVRU87DfVPD3dFfm48su84ObFSYvYi8/OU+ZzH9f2B+oikui
+         Si9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414000; x=1798018800;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=w1kpiNepSDfZZnufttmsC3go3yRSFDIA/WHikzj0PPI=;
+        b=z73NNjIR/n92yASEnzyQA915arfqV5hAyr7wGVWylzK9T8UJz2XhUisUqZoX4SmQUr
+         YM6sq1wgXhvjSBDxYFOQENTxlovD/gXq9zwu/sbyegv7IBXIokx9SCRuQiqqLsMzLg4l
+         J0VKNqCPyruFIUR9Uv377A0RLZIAAlrVljM97UJ9wBNZZc0gyYh9LHiHPCbTTuYYUsfY
+         iOaSp/Cy9MxeV71hmsV712gquXzfKsQ9fT+oWqVe4vmaF2E4xarqCkOXWy/WPrj8UMWa
+         wVnREbvg+rN9azHumWZJ6oSTWeqgnH5AZpA64+HjfL+1N6nuNIz2MoWH/RrE144XYAhZ
+         lzlw==
+X-Forwarded-Encrypted: i=1; AL+hErH9MZW77UQtyFOgWg2jg+cgVMOn57v2mEEjZjwRJmZrP0OGSO1KBVYChcWXGKylmGKA8ywspOY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTF541xmD/dp9RPWQLtqQYGLpW68uQq8Q7kr8On9dxE2J8KvO1
+	scO/+sO3OZDYHUuNFid/WXHnW8PkOCVCO+ai46wdgyXhrQgqQzs0sZoPR9y3HX123xnBc0paCST
+	oO+0/VDX0L5As4MxeuGLl6K9cihKxCUSnc9ZCyj/N
+X-Gm-Gg: AZFdTZfhFAMCwxcZCrTyqLyDQZbe18OVpyYvEci+81Cl6Vs0rFCoSehZZuz5GFu0Nox
+	jgPcvCu4qWs+5alRp9ja9Gnat73iHGJGhP+exbynpzItU7H38BWdsK6yDNTuf+KficvhE8HNVlM
+	TT7G9pO7+zfGWALkJ7ShHPctUEx04xdo0PGbukTHVl7ObOnZnII7mvLgS2EclWiECcGMAzXOJ6x
+	b9jALXm7cYqR+M2WvCwlWnNa9TmkU+anW9zIN3OG5FYEQz75UnBz4r4uD8RL596zmozMxsfJQ3M
+	rAZicxo/XDpaX9i3LlPGk5BR7m1m0Fq8a7ayFJgN4bqmu/ldWmBfa42kxT8u31s033DS27DLKNx
+	VnNDrs7mPGqtSL0fKDPmi/PTkBhdirpi8Fjb+VmmKkkUm6+AypNJduwJ0emSUcDBVqYd5fb4C3+
+	myQNBkdMdMmOKivH4a
+X-Received: by 2002:a17:902:c942:b0:2f1:b893:6697 with SMTP id
+ d9443c01a7336-2f5206a11e5mr2232895ad.22.1797413999036; Wed, 16 Dec 2026
+ 01:39:59 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -50,366 +103,65 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH net-next v3 1/3] net: libwx: preserve queue stats across
- reconfiguration
-From: "mengyuanlou@net-swift.com" <mengyuanlou@net-swift.com>
-In-Reply-To: <179732526299.3136.11960039212298395613@kernel.org>
-Date: Wed, 16 Dec 2026 17:38:43 +0800
-Cc: netdev@vger.kernel.org,
- jiawenwu@trustnetic.com,
- andrew+netdev@lunn.ch,
- davem@davemloft.net,
- edumazet@kernel.org,
- kuba@kernel.org,
- pabeni@redhat.com,
- horms@kernel.org,
- duanqiangwen@net-swift.com,
- linglingzhang@net-swift.com
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <8BB178EF-C52F-432B-B80A-CA79306F7EA0@net-swift.com>
-References: <20261211081129.31638-2-mengyuanlou@net-swift.com>
- <179732526299.3136.11960039212298395613@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: OdagxnCWHD+yI75NEQndLCYqLtkpOy8xAvWWLgZEiJuK7aUCmmijLS2L
-	/k6oQ+nxWO5iuosDNP7Nd2nCu1aCH7dAhT9pDrGZRCqTctmmdPmxE/ZlgFUNuACPO9MF6Gj
-	QKfJjhfO0KPgrrJpH3CgVUclOHUW59wmquHohnSFYpGt52XZ9CjxvI0wP+QZUaCmYfRFZa2
-	G59MW7VjzkKKgOgAY82mCJROSm0cTgE3QskfPcbohZAg/iv8jzxsEUsKkSnQzHppUvcNEvZ
-	d/mw0+K415DGfldD/atU+tbhX3KxKIGD5Rg5Uqtg15k+/bkGWKkZ/spxQY08D5yC8tQlouq
-	g2Gp2KNPINgH+f2FHvqjQb9lroS7+jC0iF2PPa7xnIT7vqm02eeTIkL5YndjAt+mY7pSf4A
-	CFX754Qxdr0liKKAZJC0iLtSyOa4cKvEUtCOOcL9W3XX/VZTH4ai9zkcQMr6HrxYT2W+6c2
-	OP+CIcshKi4GykSEwUwSjtcwuWRGRHTwm4bNZV8xBTY9CXfeTCCCZd9Ab261AQsF20LPE+Y
-	oDUt1JryLaxz+K9J4gWgnFubTNFz1j2DSNjn2vHAvKe30zoO+3JzGmEEijJ4p150QxzcI5v
-	oqHRqzEXXz45npxheQ7XSibdOsTU0bCobseJCO6LiTorHZkUR5QY/ogh8SpaXu78uoh7JOE
-	EHoxk+E4aLOR3kU5Go0n836vRySt0jcZ5LAOvcb7Wdkoeg0pGOqDhfqQ4aYDl8I9SKHGby5
-	T+mepAXW1XlefDcELZL06HGk0O99RsnaEfS/UO/P+cKzwF1s7khRijlReIv7D1HEcbcoa9o
-	ZuLwmAUwxOfHdrNq6M6BwUopBHzHvAxq53iX3jg/Ny9lsLL0Ystn3ZQuUIFAaGP+Ui9HoPf
-	9mdgBbZw1m6mW99MrD97MGw4j0ZIQjcXqkekYALn2A55f05X+i649s7k68VhQZfpmlyCevX
-	F4p6XzA3C66NDm4oIXUEPhcSpu9E3CrdcMvKCfcYz1o3xYzGwsQ3yfzBZmOWelfXOI+mR0W
-	kLT+WlLA81v8vaCtYITlz8J9MAq13m5SKoAhIGEWCjdS79kP/PB3Zl9BQ4rkLww7+9kUjrr
-	w==
-X-QQ-XMRINFO: Mp0Kj//9VHAxS7Teg/lnRm0TQMpGWRlA2Q==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-8-stani@google.com>
+ <DMXRYOOJPIXS.1DIGZP64RMRLW@gmail.com>
+In-Reply-To: <DMXRYOOJPIXS.1DIGZP64RMRLW@gmail.com>
+From: Stan Iliev <stani@google.com>
+Date: Wed, 16 Dec 2026 04:39:47 -0500
+X-Gm-Features: Aa3M54qlSj07sMOSVBR45rLizYNO1WAgu8ooARcXO0YPIzL-EOu0jfDRXrGF7tE
+Message-ID: <CAMGmCKcrgigM83HpKFm2E=EO0V2Z5Ae2W-Sz-Q3Ok_wX-CYq7w@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 07/15] idpf: psp: add support for fips compliance status
+To: Daniel Zahka <daniel.zahka@gmail.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	David Decotigny <decot@google.com>, Madhu Chittim <madhu.chittim@intel.com>, 
+	Emil Tantilov <emil.s.tantilov@intel.com>, Sridhar Samudrala <sridhar.samudrala@intel.com>, 
+	Brian Vazquez <brianvv@google.com>, Li Li <boolli@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Tue Nov 17, 2026 at 3:40 PM EST, Daniel Zahka wrote:
+> You should think about exposing this with a netlink uapi instead of
+> making userspace parse it from dmesg. Maybe PSP dev-get.
+>
+> I would also suggest moving this to a series after the PSP
+> implementation. It doesn't make sense to have the PSP driver API
+> implemented over the span of two separate series when stuff like this is
+> in between.
 
+Agreed on both. The patch is dropped from v2. I'll send it in a series
+after the PSP support, reworked to report the status over netlink.
 
-> 2026=E5=B9=B412=E6=9C=8815=E6=97=A5 =
-17:01=EF=BC=8Cnetdev-bot+sashiko@kernel.org =E5=86=99=E9=81=93=EF=BC=9A
->=20
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let =
-patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your =
-reply
-> (one such reply per series is enough).
->=20
-> - [Medium] The commit says it fixes 32-bit torn reads of the error
->  counters ("rx_stats and tx_stats ... summed by wx_update_stats() =
-with=E2=80=A6
-> - [Medium] net: libwx: torn 64-bit stats from struct copy in
->  wx_ring_get_rx/tx_stats()
-> - [Low] The commit message leaves out the Fixes: tag on purpose.
->=20
-> --
->=20
-> net: libwx: preserve queue stats across reconfiguration
->=20
-> When queue vectors are freed, this commit keeps the per-ring packet, =
-byte
-> and error counters in new qstats_base_* accumulators. The aggregate
-> statistics therefore survive ethtool -L, resets and resume. It also
-> initializes the per-ring u64_stats seqcounts, now split into =
-napi_syncp
-> and xmit_syncp, moves the ring error counters under them, and adds a =
-tx
-> stop counter.
->=20
->> No Fixes: tag is added on purpose: the initialization cannot be
->> separated from the per-queue readers this series adds, so the lockdep
->> and torn-read fixes are not queued for stable.
->=20
-> [Severity: Low]
-> Is this reason accurate?
->=20
-> At the baseline, nothing in drivers/net/ethernet/wangxun/ calls
-> u64_stats_init() on wx_ring::syncp. The rings come zeroed from
-> kzalloc_flex() in wx_alloc_q_vector().
->=20
-> The readers in wx_get_ethtool_stats() and wx_get_stats64() already =
-call
-> u64_stats_fetch_begin() on that syncp.
->=20
-> It looks like the lockdep problem could be fixed on its own by calling
-> u64_stats_init(&ring->syncp) in wx_alloc_q_vector(). That fix would =
-not
-> need the napi_syncp/xmit_syncp split, the qstats_base_* accumulators, =
-the
-> stop counter or the per-queue readers added later in the series.
->=20
-> The seqcount has been uninitialized since it was added:
->=20
->  3c47e8ae113a ("net: libwx: Support to receive packets in NAPI")
->=20
-> Could the initialization be split out and sent to net with a Fixes: =
-tag
-> for 3c47e8ae113a? Stable kernels that carry that commit would then get =
-the
-> fix too.
->=20
+For the uapi I have PSP dev-get in mind too. The device returns the
+CMVP certificate numbers of the modules which implement the crypto
+offload (none if it isn't validated), and the list doesn't change while
+the PSP device is registered. So a nested attribute of the dev
+attribute set, filled from struct psp_dev_caps:
 
-I prefer not to split it out. And I will change the commit.
+  -
+    name: fips-certs
+    type: nest
+    nested-attributes: fips-certs
+  ...
+  -
+    name: fips-certs
+    attributes:
+      -
+        name: cmvp-cert
+        type: u32
+        multi-attr: true
 
+absent for the devices which don't report their validation, an empty
+nest for a device which reports that it isn't validated. It would show
+up in dev-get and in the dev-add/dev-change notifications, without a
+new op. Does that look reasonable, or would you prefer a plain boolean,
+or a separate op?
 
-
->> diff --git a/drivers/net/ethernet/wangxun/libwx/wx_hw.c =
-b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
->> index 8385d2ee56c93..ee2a6ad8b801a 100644
->> --- a/drivers/net/ethernet/wangxun/libwx/wx_hw.c
->> +++ b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
->> @@ -2920,13 +2920,13 @@ void wx_update_stats(struct wx *wx)
->=20
-> [ ... ]
->=20
->> u32 i;
->>=20
->> - if (test_bit(WX_STATE_DOWN, wx->state) ||
->> -    test_bit(WX_STATE_RESETTING, wx->state))
->> - return;
->> -
->> spin_lock(&wx->hw_stats_lock);
->> + update_hw_stats =3D !test_bit(WX_STATE_DOWN, wx->state) &&
->> +  !test_bit(WX_STATE_RESETTING, wx->state);
->=20
-> [ ... ]
->=20
->> @@ -2934,48 +2934,55 @@ void wx_update_stats(struct wx *wx)
->=20
-> [ ... ]
->=20
->> + wx->non_eop_descs =3D
->> + wx->qstats_base_rx_stats.non_eop_descs + non_eop_descs;
->> + wx->alloc_rx_buff_failed =3D
->> + wx->qstats_base_rx_stats.alloc_rx_buff_failed +
->> + alloc_rx_buff_failed;
->> + wx->hw_csum_rx_error =3D
->> + wx->qstats_base_rx_stats.csum_err + hw_csum_rx_error;
->> + wx->hw_csum_rx_good =3D
->> + wx->qstats_base_rx_stats.csum_unnecessary_cnt + hw_csum_rx_good;
->> +
->> + /* The ring counters are folded into this value when they are =
-freed,
->> + * so keep it current even while RSC is turned off and no ring can
->> + * add to it.
->> + */
->> + wx->rsc_count =3D wx->qstats_base_rx_stats.rsc_count + rsc_count;
->> + wx->rsc_flush =3D wx->qstats_base_rx_stats.rsc_flush + rsc_flush;
->=20
-> [ ... ]
->=20
->> rcu_read_unlock();
->> - wx->restart_queue =3D restart_queue;
->> - wx->tx_busy =3D tx_busy;
->> + wx->restart_queue =3D wx->qstats_base_tx_stats.wake + =
-restart_queue;
->> + wx->tx_busy =3D wx->qstats_base_tx_stats.tx_busy + tx_busy;
->=20
-> [Severity: Medium]
-> The commit message says a 32-bit reader could see torn error counters, =
-and
-> that these counters are now protected. Does that protection reach the
-> values that ethtool -S actually returns?
->=20
-> These aggregates are written under hw_stats_lock here. However,
-> wx_get_ethtool_stats() reads them after wx_update_stats() has dropped =
-the
-> lock, with plain loads and no seqcount:
->=20
-> drivers/net/ethernet/wangxun/libwx/wx_ethtool.c:wx_get_ethtool_stats() =
-{
-> wx_update_stats(wx);
->=20
-> for (i =3D 0; i < WX_GLOBAL_STATS_LEN; i++) {
-> p =3D (char *)wx + wx_gstrings_stats[i].stat_offset;
-> data[i] =3D (wx_gstrings_stats[i].sizeof_stat =3D=3D
->   sizeof(u64)) ? *(u64 *)p : *(u32 *)p;
-> }
-> ...
-> if (test_bit(WX_FLAG_RSC_CAPABLE, wx->flags)) {
-> for (k =3D 0; k < WX_RSC_STATS_LEN; k++) {
-> p =3D (char *)wx + wx_gstrings_rsc_stats[k].stat_offset;
-> data[i++] =3D *(u64 *)p;
-> }
-> }
-> ...
-> }
->=20
-> Other wx_update_stats() callers can rewrite these fields at the same
-> time: wx->tx_busy, wx->non_eop_descs, wx->restart_queue,
-> wx->hw_csum_rx_good, wx->hw_csum_rx_error, wx->alloc_rx_buff_failed,
-> wx->rsc_count and wx->rsc_flush. Examples are ngbe_service_task() and
-> txgbe_service_task() from the workqueue, and wx_get_stats64() from
-> ndo_get_stats64.
->=20
-> On 32-bit, each of these u64 stores is done as two 32-bit stores. If =
-one
-> of these counters carries into its high word during a concurrent =
-update,
-> can ethtool -S still return a torn value?
->=20
-> The unlocked read in wx_get_ethtool_stats() was already there before =
-this
-> patch. With the early return removed, though, the stores now also =
-happen
-> while the device is DOWN or RESETTING. The commit message names =
-exactly
-> that state as where ethtool -S shows the retained values.
->=20
-> The new hw_stats_lock comment in wx_type.h also says "Readers hold it
-> while they pair the live rings with the retained values", but this =
-reader
-> does not take the lock.
-
-Makes sense, thanks. I'll take hw_stats_lock in this reader too the
-overhead is small, and it keeps the locking consistent with the comment.
-
->=20
-> [ ... ]
->=20
->> diff --git a/drivers/net/ethernet/wangxun/libwx/wx_type.h =
-b/drivers/net/ethernet/wangxun/libwx/wx_type.h
->> --- a/drivers/net/ethernet/wangxun/libwx/wx_type.h
->> +++ b/drivers/net/ethernet/wangxun/libwx/wx_type.h
->> @@ -1114,13 +1128,65 @@ struct wx_ring {
->> };
->>=20
->> struct wx_queue_stats stats;
->> - struct u64_stats_sync syncp;
->> + /* Guards the counters updated from NAPI: stats and rx_stats on an =
-RX
->> + * ring, stats and tx_stats.restart_queue_napi on a TX ring.
->> + */
->> + struct u64_stats_sync napi_syncp;
->> + /* Guards the counters updated from the xmit path on a TX ring:
->> + * tx_stats.restart_queue, tx_stats.stop_queue and tx_stats.tx_busy.
->> + * Keep it separate from napi_syncp so that the two producers never
->> + * hold the same seqcount odd at the same time.
->> + */
->> + struct u64_stats_sync xmit_syncp;
->> union {
->> struct wx_tx_queue_stats tx_stats;
->> struct wx_rx_queue_stats rx_stats;
->> };
->> } ____cacheline_internodealigned_in_smp;
->>=20
->> +struct wx_rx_ring_stats {
->> + struct wx_queue_stats queue;
->> + struct wx_rx_queue_stats rx;
->> +};
->> +
->> +struct wx_tx_ring_stats {
->> + struct wx_queue_stats queue;
->> + struct wx_tx_retained_stats tx;
->> +};
->> +
->> +static inline void wx_ring_get_rx_stats(struct wx_ring *ring,
->> + struct wx_rx_ring_stats *stats)
->> +{
->> + unsigned int start;
->> +
->> + do {
->> + start =3D u64_stats_fetch_begin(&ring->napi_syncp);
->> + stats->queue =3D ring->stats;
->> + stats->rx =3D ring->rx_stats;
->> + } while (u64_stats_fetch_retry(&ring->napi_syncp, start));
->> +}
->> +
->> +static inline void wx_ring_get_tx_stats(struct wx_ring *ring,
->> + struct wx_tx_ring_stats *stats)
->> +{
->> + u64 restart_queue_napi;
->> + unsigned int start;
->> +
->> + do {
->> + start =3D u64_stats_fetch_begin(&ring->napi_syncp);
->> + stats->queue =3D ring->stats;
->> + restart_queue_napi =3D ring->tx_stats.restart_queue_napi;
->> + } while (u64_stats_fetch_retry(&ring->napi_syncp, start));
->> +
->> + do {
->> + start =3D u64_stats_fetch_begin(&ring->xmit_syncp);
->> + stats->tx.stop =3D ring->tx_stats.stop_queue;
->> + stats->tx.wake =3D ring->tx_stats.restart_queue +
->> + restart_queue_napi;
->> + stats->tx.tx_busy =3D ring->tx_stats.tx_busy;
->> + } while (u64_stats_fetch_retry(&ring->xmit_syncp, start));
->> +}
->> +
->> struct wx_q_vector {
->> struct wx *wx;
->> int cpu;        /* CPU for DCA */
->=20
-> [Severity: Medium]
-> On 64-bit kernels u64_stats_fetch_begin() and u64_stats_fetch_retry()
-> compile to nothing. This loop then relies on every u64 in the snapshot
-> being read with a single load. Do the struct assignments here
-> guarantee that?
->=20
-> ring->stats, ring->rx_stats and ring->tx_stats are plain u64 fields in
-> struct wx_queue_stats, struct wx_rx_queue_stats and struct
-> wx_tx_queue_stats. Their writers are wx_clean_rx_irq(),
-> wx_clean_tx_irq(), wx_maybe_stop_tx() and wx_xmit_frame_ring(). They
-> update the fields with ordinary +=3D and ++ while another CPU can be
-> running this reader.
->=20
-> The old readers loaded ring->stats.packets and ring->stats.bytes one
-> field at a time. Here, stats->queue =3D ring->stats and stats->rx =3D
-> ring->rx_stats copy 16 and 48 bytes as a block. The compiler is free
-> to lower such a copy to memcpy(). On x86-64 that can end up as rep
-> movsb, which gives no single-copy atomicity per u64.
->=20
-> A counter that is updated in the middle of the copy could then be
-> returned with a mix of old and new bytes. That torn value would reach
-> wx_get_stats64(), wx_update_stats() and wx_get_ethtool_stats(), and
-> any later caller of these helpers. The plain accesses are also data
-> races that KCSAN will report.
->=20
-> wx_ring_get_tx_stats() has the same issue. It copies stats->queue =3D
-> ring->stats as a block, and it reads ring->tx_stats.stop_queue,
-> restart_queue, restart_queue_napi and tx_busy without any marking.
->=20
-> Would it make sense to convert the ring counters to u64_stats_t and
-> use u64_stats_add(), u64_stats_inc() and u64_stats_read(), or
-> u64_stats_copy() for the block copy? Or, at least, to read each field
-> with READ_ONCE() instead of assigning whole structs?
-
-
-Agreed, that is a much cleaner and safer approach. For the next
-version, I will convert the ring counters to u64_stats_t and use
-u64_stats_add(), u64_stats_inc(), u64_stats_read(), and
-u64_stats_copy() instead of plain struct assignments and unmarked
-reads.=20
-
-
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211081129.31638-1=
--mengyuanlou%40net-swift.com
-
-
-pw-bot: cr
-
-
-
-
->=20
-
+Thanks,
+Stan
