@@ -1,75 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461533;
-	b=Cr29putmk0p3Y3eEO2dZo3GfVxhZnYEp7CGrsqMwCQNEoVwF5VajhExYSDXuAv0khDpr
-	 hNBk04FPcBGF+F8G2/zXxSjQ8PF0XP56LBo1Ts/YC+/s8hDzD/1aQIyIV6PB56MGcZZ+4
-	 sK3VYwO6rzDDS0jTb86tNoJLL6Gx9yzYlFVRiGT8NiFgYQIeEkeaAJAoMKCAKCpwmCxZu
-	 8ukYAbKQRHeqCGeL4tdT+65MseDGD26aeXpdv4XEA7Qo4NWCvxfxmhapB+0kcLIbSWCw3
-	 WNIR/Pnmi9Ol7nd5D5w+UJ8SjK6dsKKA7ThGRt/hkpUbKbFkcsJVPe3df9MFjqFK7nQ==
+	t=1797461748;
+	b=zRKfQV+RfRYRafC2zy8Jaa9b0ZNElCZ4ng8/d0QdTzav75xfy2NI0AdCIhoZD132pPuW
+	 iMmcKkjlUmLOP4oOOe6w0pu2eyj8RwxOz3essFo+Ue9h5So4VEgbUeWtiAJxvgQyR+En3
+	 VDELaAKu5zhPR6YanhV/jzyVaZk4DLQ+rE3m58joks+lV9MuOS5dwNOSuNn674tSu8DS5
+	 XCjaL3U/woUmfFK9ZIdqz0qzlJFyc05ywtChsbx9uSoTE3TmXM6J0aORF3CL7O1MuE94A
+	 imSAnxf2/98RYH+sUweFEOXsg142gB6nx5yTTIO5tqTqXTo2Ubk5kWzENRH3ZIhVf1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IcWWfm2Ajo7BVhtLwSBUdaR7Ag6yDNftpNdTUqZCsmg=;
-	b=qpKoCdl885hNLAl9yjNPWT8GKOr07BrXSbvonSXxMuTITztSjYX80LrFzscMEksbdKlv
-	 /FSiTdZqoL6S3ghgAwoYr4azJkvTnxJTKsIyr9vW9sS8zg7y/NWuhyxViRRQ2KmlcF2On
-	 QXROFTWnEmTaiqut3mY2SdB6GsjdqBoHuG8wvyJXD5zEHOdFMe6qYHqrZST7ppqD+I+io
-	 d0Ywn1SbbwwpDtKtCPLGEgDIBF4UlzMpy1EdE812WK3hO/Md6n+7InNjc12Q+yY3PgKBb
-	 sFHArrMsjw0SkJaZPmvcNp0Ql9vLQlw9apumqp4cC1TCcTGyrTw3/rMIu3BqHZZQaTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461748;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=G4QUMPThriTFxtbEV1NxUjIiayPl5VXC8FTWnHD91rY=;
+	b=X23nv7ZpV+9zK+f3W6faaEqgdTf2qAqkvEl7s+66bfKG97g0aDyoYnQ7JI2Yd2OHGTnE
+	 etdDWo7MEXaYk1lrJOO1yisD/JIv/SFVQ5h4meS4JCWfdBvXE+mFOpTeKNa8hz0kLSbIe
+	 uu/8mGbQ+aaasGDPz+R/TI1Xbjzo7kmO3rB18JzhnBZcBMwREq/xn3IYoYqxZjM+WQT9L
+	 iKWH4JVyHcHKPmC2fEchWj0pH7c4RSLNXpWYJEDvl0AbI14WhoH6Lnqft0gDUEcIxIH8o
+	 bQhg4OBp8SVfxDHz6Di9gjBGoDiqDXNARI1nvFvv8/doYpNJ+EYD22WzQTgREm7xYhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p6MsgCH+;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1+1xmiN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606F6606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606F6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 922A0606A31D;
+	Wed, 16 Dec 2026 22:55:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p6MsgCH+
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923f6e829e3so433656d6.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:52:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797461532; x=1798066332; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IcWWfm2Ajo7BVhtLwSBUdaR7Ag6yDNftpNdTUqZCsmg=;
-        b=p6MsgCH+eRfJLSGM2bPhHaAbPuKh0OAk/4O4bLQD//OuRu3LoM4lkv04MxQaxLKflF
-         XVcXFdafmt7U/lX7YKN5dJh8PSCxlx3S5OAGMUk/zpmIFsOm/GXrm4PvqCUFWWjPOrs+
-         90wDTrCGIG/PJF7S+aMEY3lejd8opmVytAYu/HJ3kI2LgKnO53d59vba1QWbOnIRxY7J
-         +F7fUhHGTtIC6MbaSr9HwQY0Wt6DvbWp2e27N4UhKQlaYYAace1CVMWaDZcCHQ6hd1iw
-         EckwRsqVAqSGY/wT8ldntvCxg0KL6eynhFf9nUXnej/eoP4ZhL7OKcPgbqppIzwe2E0L
-         lPtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797461532; x=1798066332;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IcWWfm2Ajo7BVhtLwSBUdaR7Ag6yDNftpNdTUqZCsmg=;
-        b=P/0VmHbuFSjAG+V1lMTUBGytdsSMJr0VmuK6lBVfAkNzFozyVH3vAPjEtMaKR181od
-         WYdWnBru2kOcgXwj6uLrcJ7RDiP8hDbzkRrnE9exxnI6BEP02wY4fnxKQe7iZjANgS/T
-         +kxGN8NE3E0a75KybxyQF/3bPdVEwQXpxz+xXsdOdmndoo1bQt24y2WTWhadWQbeLAqc
-         ngjdB5FxAE41eWao9gRV6Xxh8A0Jo2DqWHsKtSSzD8w524KQSavpWd4nj+409JxBvKF+
-         Oc9Jpn8CfO85yNJd1LB4GMtyI0pO23Xr7WiA1hgXkjREL1ImmXgpPkCuCyV/50Dn3UmB
-         J9Jw==
-X-Gm-Message-State: AB4q+uF/9zzj5rIvww/UhwLxC7dj32soPmR8X/XdIlLXALIW/eGp8N9c
-	tLfuSYEHyN9VsBl1jv+dJ4digynhxKx5pmdiwgBjp73lzS9a3Gf2+eyPue0V5DT7D6lUkcCIwi3
-	u70tidaZfIw==
-X-Received: from qvuk1.prod.google.com ([2002:ad4:4501:0:b0:924:3c2f:5cab])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5f4f:0:b0:921:d9d3:8136
- with SMTP id 6a1803df08f44-92451ec7222mr7170346d6.44.1797461531898; Wed, 16
- Dec 2026 14:52:11 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:52:10 -0500
-In-Reply-To: <00de570b-a087-4a6a-b2c0-140f2096b586@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1+1xmiN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8DE1F00936;
+	Wed, 16 Dec 2026 22:55:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797461748;
+	bh=G4QUMPThriTFxtbEV1NxUjIiayPl5VXC8FTWnHD91rY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=B1+1xmiNTJQrH+tpiZpXY5lrIoEjAgoiVHGHh3QKXTOw4hc+rWD1vWcCDp3q0kfaz
+	 oIZxMnGF0BSVOlZl7Ceb2rDfO3ku/RmY3ESgnG4+irmm0WnyYkXhsG7zTTdAYbez3f
+	 0RzbESLWEK/cUVkpy0Qe7SWnbbe+KCyg9GvILCKbDP+mnbg1wVXWNq7gussk4nvQua
+	 WzTCH1cNfWTmKEQoBkvKi94if/j+w7asgXyxjhPKSUvM+2HSHqJsP2q3ZyFt0qZf80
+	 aIGzDhbpiMycWH/+N+oremk1U1f+lOdqFjXd9fNF6QvUm9cNV9AYuzU0f8UA73qQ2F
+	 +ncUHn5VOgmHw==
+Subject: Re: [PATCH net-next 2/4] net/mlx5e: TC, match IPsec decrypted packets
+ in postdecrypt_chain
+From: netdev-bot+sashiko@kernel.org
+To: acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, cratiu@nvidia.com, jianbol@nvidia.com,
+ borisp@nvidia.com, sd@queasysnail.net, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-doc@vger.kernel.org
+Date: Wed, 16 Dec 2026 22:55:46 +0000
+Message-ID: <179746174627.3136.18381422082264046112@kernel.org>
+In-Reply-To: <20261214195423.1399212-3-acassen@corp.free.fr>
+References: <20261214195423.1399212-3-acassen@corp.free.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,95 +66,183 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207120849.1074905-1-poros@redhat.com> <willemb.22ba7af449c65@google.com>
- <20261215095452.3030986-5-poros@redhat.com> <willemb.29c24fa1ebc7f@google.com>
- <00de570b-a087-4a6a-b2c0-140f2096b586@redhat.com>
-Message-ID: <willemb.3702547b7573@google.com>
-Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
-From: Willem de Bruijn <willemb@google.com>
-To: Ivan Vecera <ivecera@redhat.com>, Willem de Bruijn <willemb@google.com>, Petr Oros <poros@redhat.com>
-Cc: netdev@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Jani Nikula <jani.nikula@intel.com>, 
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 
-Ivan Vecera wrote:
-> On 12/16/26 02:32, Willem de Bruijn wrote:
-> > Petr Oros wrote:
-> >> On Mon, 14 Dec 2026 19:55:52 -0500, Willem de Bruijn wrote:
-> >>> Please address or rebut Sashiko's unanswered findings, in
-> >>> particular the High-severity built-in device collision in
-> >>> dpll_device_get() (patch 1/14), the THIS_MODULE dpll_priv type confus=
-ion
-> >>> (patch 7/14), and the configfs cleanup races in patches 2/14 and 13/1=
-4.
-> >>
-> >> They are answered now, each in reply to its review mail.
-> >>
-> >> The findings on patches 1 and 7 are one, two built-in drivers with the
-> >> same clock id share a dpll_device. I ran it and it does happen. It
-> >> comes from the key of the DPLL core though, and a clock id set by
-> >> userspace is in the tree already, zl3073x has a devlink parameter for
-> >> it. It needs root writing the clock id of another device on purpose. I
-> >> would leave the series as it is.
-> >=20
-> > The only concern with this is that until now this requires two hardware
-> > devices, while this series opens it up to pure software. And with that
-> > no doubt to syzkaller reports.
-> >=20
-> > LLM analysis:
-> >    Because dpllsim lets userspace pick any clock_id in configfs with ze=
-ro
-> >    hardware=E2=80=94and Petr's follow-up adds a second built-in-capable=
- driver
-> >    (netdevsim DPLL) that also takes userspace clock_ids=E2=80=94any bui=
-lt-in kernel
-> >    (monolithic builds, allyesconfig, syzbot) can hit this collision
-> >    trivially. Fixing dpll_core to match owners by KBUILD_MODNAME (which=
- is
-> >    always distinct even when =3Dy, e.g. "dpllsim" vs "zl3073x" vs "ice"=
-)
-> >    eliminates the bug across all DPLL drivers; adding depends on m to
-> >    DPLLSIM avoids it for dpllsim alone in one line.
-> >  =20
-> >    A 1-line change matching other in-tree test/stub drivers (I2C_STUB,
-> >    SPI_LOOPBACK_TEST, TEST_ASYNC_DRIVER_PROBE)
-> >=20
-> > I'm not opposed to a small follow-up to avoid a full respin just for th=
-is.
-> > WDYT?
-> >=20
-> >> The two in the selftests are windows I keep. On patch 2 the order the
-> >> review suggests has a window of its own, in which a signal leaves a
-> >> device of the run behind, I tried both orders. On patch 13 the removal
-> >> by name is there for a killed worker, which cannot report what it
-> >> created.
-> >>
-> >>> Has this series received feedback from DPLL maintainers yet?
-> >>
-> >> Yes. Jiri Pirko asked on v1 why configfs and not debugfs, and gave an
-> >> Acked-by for the set on v2 [1]. Ivan Vecera reviewed v2, v3 and v5, an=
-d
-> >> over those versions every patch got his Reviewed-by. I dropped the tag=
-s
-> >> again from each patch that the AI review rounds changed afterwards, so
-> >> v7 carries only his Reviewed-by on patches 5, 7 and 9. Vadim and
-> >> Arkadiusz have not commented so far.
-> >=20
-> > DPLL maintainers: since we're not at v7, a re-review would be
-> > valuable.
->=20
-> Will do it... although I'm only official reviewer (not maintainer).
->=20
-> Ivan
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Thanks Ivan!=20
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] This patch lets mlx5e_tc_postdecrypt_attr_init()
+  (drivers/net/ethernet/mellanox/mlx5/core/en_tc.c) tag any NIC-mode…
+- [Medium] net/mlx5e: mlx5e_add_offloaded_nic_rule() creates tc->t for
+  postdecrypt
+
+--
+
+net/mlx5e: TC, match IPsec decrypted packets in postdecrypt_chain
+
+This patch offloads NIC mode ingress flower filters into a separate chains
+instance when their chain index equals the postdecrypt_chain devlink
+parameter. In hardware, IPsec decrypted packets enter that instance
+directly. These filters cannot use goto or connection tracking, the IPsec
+marker is kept in the flow_tag, and the offload happens whether or not
+skip_sw is set.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 06aaf15a6f910..395702bb751f3 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+
+[ ... ]
+
+> +static int mlx5e_tc_postdecrypt_attr_init(struct mlx5e_priv *priv,
+> +					  struct flow_cls_offload *f,
+> +					  struct mlx5_flow_attr *attr)
+> +{
+> +	struct mlx5e_tc_table *tc = mlx5e_fs_get_tc(priv->fs);
+> +
+> +	if (!is_postdecrypt_chain_filter(priv, f))
+> +		return 0;
+> +
+> +	if (!tc->postdecrypt.chains) {
+> +		NL_SET_ERR_MSG_MOD(f->common.extack,
+> +				   "postdecrypt_chain is not available");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	/* IPsec RX rules write the CT zone and state register */
+> +	if (flow_rule_match_key(flow_cls_offload_flow_rule(f),
+> +				FLOW_DISSECTOR_KEY_CT)) {
+> +		NL_SET_ERR_MSG_MOD(f->common.extack,
+> +				   "ct matching is not supported in postdecrypt_chain");
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	/* postdecrypt_chain is chain 0 of its own chains instance */
+> +	attr->flags |= MLX5_ATTR_FLAG_POSTDECRYPT;
+> +	attr->chain = 0;
+> +	return 0;
+> +}
+
+[Severity: Medium]
+If a filter on postdecrypt_chain does not have skip_sw, can it give
+different results in hardware and in software?
+
+This code tags every filter whose chain_index equals postdecrypt_chain,
+whether or not skip_sw is set. In hardware, every decrypted packet enters
+this chain without a goto, through
+ipsec_rx_decrypted_pkt_def_dest()->mlx5e_tc_postdecrypt_get_ft(). In
+software, chain N is only reached through a goto.
+
+For example, take a filter like this with no skip_sw:
+
+  tc filter add ... chain N ... action drop
+
+It drops all decrypted traffic in hardware, but the software datapath
+never evaluates it.
+
+In software, the only way to get the same behaviour is a goto chain N in
+chain 0. validate_goto_chain() now refuses to offload that goto:
+
+	if ((attr->flags & MLX5_ATTR_FLAG_POSTDECRYPT) ||
+	    mlx5e_tc_is_postdecrypt_chain(tc, dest_chain)) {
+		...
+		return -EOPNOTSUPP;
+	}
+
+The goto therefore exists only in software. The driver also does not
+restore the chain for these packets. mlx5e_add_offloaded_nic_rule() now
+forces the IPsec marker into the flow_tag, and mlx5e_cqe_regb_chain()
+returns false when that marker is present:
+
+	if (flow_tag != MLX5E_ACCEL_FLOW_TAG_PROTO_NONE ||
+	    (reg_b >> (MLX5E_TC_TABLE_CHAIN_TAG_BITS + ESW_ZONE_ID_BITS)))
+		return false;
+
+With that setup, each decrypted packet would go through these steps:
+
+  1. The chain N filter runs in hardware.
+  2. The packet goes on to the TTC table.
+  3. Software TC starts again at chain 0 and takes the goto.
+  4. The chain N filter runs a second time.
+
+Wouldn't that apply counters and actions that are not idempotent, such
+as pedit ttl dec or header rewrites, twice?
+
+The commit message says "This does not depend on skip_sw". mlx5.rst only
+notes that reachability differs.
+
+Should offload into postdecrypt_chain require skip_sw? If not, could the
+documentation explain how filters that are in both hardware and software
+behave?
+
+The later patches in the series do not appear to change this.
+
+[ ... ]
+
+> @@ -1400,7 +1459,7 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
+>  	mutex_unlock(&tc->t_lock);
+>  
+>  	if (attr->chain || attr->prio)
+> -		ft = mlx5_chains_get_table(nic_chains,
+> +		ft = mlx5_chains_get_table(attr_chains,
+>  					   attr->chain, attr->prio,
+>  					   MLX5E_TC_FT_LEVEL);
+>  	else
+
+[Severity: Medium]
+Does a postdecrypt_chain rule need tc->t at all?
+
+When MLX5_ATTR_FLAG_POSTDECRYPT is set, the rule goes into
+tc->postdecrypt.chains. Its root table, tc->postdecrypt.t, already
+exists from init. Even so, the block just above still creates tc->t
+with mlx5_chains_get_table(nic_chains, 0, 1, MLX5E_TC_FT_LEVEL) if it
+does not exist yet. Nothing in the postdecrypt path appears to use
+tc->t, but a failure to create it still makes the postdecrypt_chain
+offload fail.
+
+The table also stays around. mlx5e_tc_del_nic_flow() releases tc->t
+only when mlx5e_tc_num_filters(priv, MLX5_TC_FLAG(NIC_OFFLOAD))
+reaches zero. That count comes from tc->ht, which also holds the
+postdecrypt_chain filters.
+
+An empty tc->t is not free in the datapath. tc->chains sits at
+MLX5E_TC_PRIO, in front of the VLAN/L2/TTC tables, and it has a
+chains_mapping. Creating chain 0 therefore allocates a non-zero chain
+mapping ID. mlx5_chains_add_miss_rule() then attaches
+chain->miss_modify_hdr, which writes that ID into reg_b and forwards
+to tc->miss_t.
+
+With only postdecrypt_chain filters installed, every RX packet on the
+interface would then:
+
+  1. Miss the empty tc->t and run the modify header action.
+  2. Pass through tc->miss_t before reaching the VLAN table.
+  3. Arrive with a non-zero chain ID in cqe->ft_metadata.
+
+For plain non-IPsec traffic the flow_tag is
+MLX5E_ACCEL_FLOW_TAG_PROTO_NONE. As a result, mlx5e_cqe_regb_chain()
+returns true in both mlx5e_handle_rx_cqe() and
+mlx5e_handle_rx_cqe_mpwrq(). Each packet then goes through
+mlx5e_tc_update_skb_nic() and a mapping_find() lookup in NAPI, only
+to find chain 0 and do nothing.
+
+With IPsec packet offload, the later patch in the series does not
+seem to allow regular pre-decrypt NIC filters alongside these. That
+would make this cost apply to every setup that uses the feature.
+Neither later patch changes this code.
+
+Could the tc->t creation be skipped for postdecrypt rules? And could
+the release check in mlx5e_tc_del_nic_flow() leave them out of the
+count? Or is there a reason the pre-decrypt root table is needed
+here?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214195423.1399212-1-acassen%40corp.free.fr
