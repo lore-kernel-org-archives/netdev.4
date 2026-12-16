@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422655;
-	b=ybEKvvYabTIp1J6eZxgPjPiiBfPguwbYNNbYG68bgjnps+OqZ8Ur8Evfu32ogJZ/OND2
-	 ix6sQDRDPGMNx6OZT3hgfaCoJWvBeTZYLLRPLTWk6E9POS//Dlc9b4IYJSQ3upAuOeyQf
-	 kDFiyMWn8GfgHps08NqGq5Qz4xH4JOC7pm9SU50vvkNiEP6zFAhWmebSomaFKfCwTSglZ
-	 cd3FI+/jfckFQPSG76jXBwXe6jagxW6k6qAKXHapo6r17+fqFNYNIjVYNxR0/gGdg4PHH
-	 qkMOBNQeOAmfU+BxN63+g37Etu+1o5VPWIFVgpQLNXoY5JEU35fdw8r0XYWyQpxMvxw==
+	t=1797422658;
+	b=lIaSs8dcZfeSJYP4GmahNT4RC1BnCvfOUlijekXJTe45oHIg2p0UU9oQ6Lah0CEKm/Qe
+	 4XkySOXg87S+6o/b9iC235ZP6H/ZuafCasBLnnw8VKXhxJ1d8cNs1BYEXw99pAINf0PLz
+	 ZY9tiTFW6lem9eWzrX5yWvJGL1fgcbFsSPh/pm+uFG7Lo7+ME25EnfN+t0oAMq4CYR8Bi
+	 xxLeEcla27t2uacDEiQWl+1FBmXu1NL1TZ4A6PYSOzaXd9bngulFx3TEZmhezvb/0lJM9
+	 n6698Q0zrbi7X11MPa8FvodvN4ED1ml/4TVfo1If9FDwfjzKcbDHBEMYiia4b3JqYCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422658;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=w4vAaLHo3YtcMwfWgtFcn8/W/sU5bZMnJxWyX3WqDCE=;
-	b=oR1U35Q5WUIQz8auokkwePnyxF7WtwDtroAZpKqrqYMl0819wxyahAkmpiFzU8r9JRxY
-	 +aJ4wnwelxijIwlbVSXI3ZuXxBinDwHyBjNE9VNFkXEv0RMXHDw/vq6L0MQh/20ahqooT
-	 nI+Tfn2yVwkXLy/29rk4PtJ6MvmihMXN3nh+47hmewKzxd8kpEsDVvHtaFech9rtnZuui
-	 p/F7e1JxEwQrm8uG8Q0O2EMj4Ay+R7cMnUWCvptlZzwJr6jsIMvxjn9ladTvFaFcUK80E
-	 wYSHq6xxYXhHFNuZeAOwxyTnNmsHAs0nVx06hhuaVjn3TnEsM6CGRzSbqXPyISjrgcg==
+	bh=uyrWjoCf+cvREiaMbs2DDSFWX2wBMuqALWq1oMsAgEU=;
+	b=SLVog26oypMBkq07cZ9TvDag5gLSSM5i7BG8Z2z92lB6K2DBuwzdiMK+oOhYm/7bmzbr
+	 lgo8gZ6Z/C9LpHqm0OgVv+QkuV55o7TLSpB24mjrzkIMRqGtcUDER0lB6x75CfF7BI/K0
+	 fY2XLTRvP6cAtv/IPU08PW8PDNq6S4YfboyW5rgeQDjRWysX4RX4YLt9ElJA0AtnXjYC+
+	 WTkYunpE6KT2wJMq3PUIo/1p0zKnPfoV6PutkBNw3uieyPILB8JzmksUvRgMEpPhYsPAq
+	 aOI/TlBluTOpUd7thXthtX6KtoAyu7liKoFV1Dx6O50QAsU1a5OI+2vnx3UbNgklBKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsuRht4t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kljBaUo7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE37606A31D;
-	Wed, 16 Dec 2026 12:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCAE606A332
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsuRht4t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4D61F01566;
-	Wed, 16 Dec 2026 12:04:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kljBaUo7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413ED1F00936;
+	Wed, 16 Dec 2026 12:04:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422655;
-	bh=w4vAaLHo3YtcMwfWgtFcn8/W/sU5bZMnJxWyX3WqDCE=;
+	s=k20260515; t=1797422658;
+	bh=uyrWjoCf+cvREiaMbs2DDSFWX2wBMuqALWq1oMsAgEU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lsuRht4t5j5czkpTRyfVIz6UoPdyWDgesZV+FzX5AfeTkC1nBytdKRovTFPX+QOp6
-	 Ivq11AwlP4yjHWGlC72NeLlFZ+fS5tMYE/WDx5uFjymRreNHzfNW+EbRb1vry8ySZS
-	 P6HWUQN9jJwZBalJaDIxFODO6e+/Rm8BNvtpyyCBabJgbtubmha2kQFQ8blA+bjxOw
-	 XT819twzZgNrCPXUcWZ9VW3hvQrXW7ywcVAP3zXAE7kyCcd1TGO+3cFCeKZt9vGNLi
-	 O/I61BvO+8TYgmKR4NSKc1Fol1KdCUFENGeZY7u4TsSQBvXe/kGrKm7P4v6o3aDoyO
-	 19NdeWSMZVYvw==
+	b=kljBaUo7ARJRbqQca8TpNVqorXwHLE63cicvZh3YjiKM0ZqXyqFU+vGWqsLdsO+Zg
+	 8Ja1/R/V7qgoF5GvxSU90KLJEkp+D99cOXPtB82KkbMiUxGEu6GzONAQgA+Za8MKlp
+	 QSCfio8+c6n4aqKvSXTZlFInONLh+c0Avc9xocm/ardM4v2D0S6LWCNQAUAFgNkmSi
+	 laMIgCENt48i4qZf4WMjKtQAvOdB8gc7MsuLa9KpKddzkvhIzgUzMuw9VQF2wx7oO5
+	 SUGuJ34X/Y21J4tKZemzzUhNE3CXHXpPY0YbH5fQSVp2Qw0uuhqaMZUnbAfzNwJ6tQ
+	 DWj5gFhgb0yUA==
 From: Eric Dumazet <edumazet@kernel.org>
 To: "David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -48,12 +48,10 @@ To: "David S . Miller" <davem@davemloft.net>,
 	Neal Cardwell <ncardwell@google.com>
 Cc: Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	stable@vger.kernel.org,
-	Manas <manas@hacktron.ai>
-Subject: [PATCH net 1/2] tcp: do not let tcp_data_queue_ofo() drive sk_forward_alloc negative
-Date: Wed, 16 Dec 2026 13:04:03 +0100
-Message-ID: <20261216120404.199298-2-edumazet@kernel.org>
+	Eric Dumazet <edumazet@kernel.org>
+Subject: [PATCH net 2/2] selftests: net: packetdrill: check sk_forward_alloc after ooo replace
+Date: Wed, 16 Dec 2026 13:04:04 +0100
+Message-ID: <20261216120404.199298-3-edumazet@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216120404.199298-1-edumazet@kernel.org>
 References: <20261216120404.199298-1-edumazet@kernel.org>
@@ -68,69 +66,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tcp_data_queue_ofo() reserves memory for the incoming skb with
-tcp_try_rmem_schedule(), but only charges it with skb_set_owner_r()
-at the end of the function.
+Add a packetdrill test for the issue fixed in the previous patch
+("tcp: do not let tcp_data_queue_ofo() drive sk_forward_alloc negative").
 
-In between, skbs from the out of order queue that are covered by
-the new skb are freed. Since sk_mem_uncharge() reclaims eagerly,
-sock_rfree() can give back to the protocol the pages that were
-reserved for the new skb, leaving less than one page
-in sk->sk_forward_alloc.
+A small skb is placed in the out of order queue, then a bigger skb
+covering it is received. This is done twice, to exercise both places
+where tcp_data_queue_ofo() frees covered skbs: the replacement of an skb
+with the same starting sequence, and the removal of following skbs.
 
-Charging the new skb then makes sk->sk_forward_alloc negative.
+SK_MEMINFO_FWD_ALLOC is checked after each step, and again after
+the holes are filled and all data has been read.
 
-A negative sk_forward_alloc then confuses tcp_wmem_schedule(), which
-can return a negative length to tcp_sendmsg_locked(), triggering
-a WARN_ON_ONCE(bytes > INT_MAX) in check_copy_size():
+The test passes on a kernel with the fix, and fails without it:
 
-WARNING: ./include/linux/ucopysize.h:57 at tcp_sendmsg_locked+0x1150/0x13a0
-Call Trace:
- <TASK>
- tcp_sendmsg+0x2f/0x50
- __sys_sendto+0x20f/0x230
- __x64_sys_sendto+0x24/0x30
- do_syscall_64+0x91/0x550
- entry_SYSCALL_64_after_hwframe+0x76/0x7e
+tcp_ooo_replace_fwd_alloc.pkt:32: error in Python code
+    assert 0 <= SK_MEMINFO_FWD_ALLOC < 2**31, SK_MEMINFO_FWD_ALLOC
+AssertionError: 4294946560
 
-Call sk_forced_mem_schedule() before charging the skb, as done
-in tcp_collapse() in commit 031c403d13e5 ("tcp: do not let
-tcp_collapse() drive sk_forward_alloc negative").
-
-The report does not state how the issue was discovered. It came with
-a C reproducer using socket filters to drop selected segments, so that
-a retransmit replaces a smaller skb in the out of order queue while
-the host is close to the tcp_mem limit. Running it in a virtme-ng
-guest, on an unmodified kernel and without error injection, showed
-sk_forward_alloc at -17235 in SO_MEMINFO, followed by the warning above.
-
-With this patch, three runs of the same reproducer showed a positive
-sk_forward_alloc and no warning.
-
-Fixes: 4890b686f408 ("net: keep sk->sk_forward_alloc as small as possible")
-Cc: stable@vger.kernel.org
-Reported-by: Manas <manas@hacktron.ai>
 Signed-off-by: Eric Dumazet <edumazet@kernel.org>
 ---
- net/ipv4/tcp_input.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../packetdrill/tcp_ooo_replace_fwd_alloc.pkt | 53 +++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_ooo_replace_fwd_alloc.pkt
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 61f42203dd296eebc8aa9b4bf404af228633647a..d3536018b4670492aa969dfed297b4e2e345a31c 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -5587,6 +5587,11 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
- 		if (tcp_is_sack(tp))
- 			tcp_grow_window(sk, skb, false);
- 		skb_condense(skb);
-+		/* Covered skbs were freed after our reservation, and
-+		 * sk_mem_reclaim() might have consumed it.
-+		 * Make sure sk->sk_forward_alloc can not become negative.
-+		 */
-+		sk_forced_mem_schedule(sk, skb->truesize);
- 		skb_set_owner_r(skb, sk);
- 	}
- 	/* Net growth: coalescing can charge nothing, and covered skbs
+diff --git a/tools/testing/selftests/net/packetdrill/tcp_ooo_replace_fwd_alloc.pkt b/tools/testing/selftests/net/packetdrill/tcp_ooo_replace_fwd_alloc.pkt
+new file mode 100644
+index 0000000000000000000000000000000000000000..343195de411797c8a9a491f482df789363c54cdd
+--- /dev/null
++++ b/tools/testing/selftests/net/packetdrill/tcp_ooo_replace_fwd_alloc.pkt
+@@ -0,0 +1,53 @@
++// SPDX-License-Identifier: GPL-2.0
++// Test that sk_forward_alloc does not become negative when an incoming
++// skb replaces smaller skbs in the out of order queue.
++//
++// tcp_data_queue_ofo() schedules memory for the new skb, then frees
++// the skbs it covers, then charges the new skb. Freeing the covered skbs
++// can reclaim the memory that was scheduled for the new skb.
++
++--mss=1000
++
++`./defaults.sh`
++
++   +0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
++   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
++   +0 bind(3, ..., ...) = 0
++   +0 listen(3, 1) = 0
++
++   +0 < S 0:0(0) win 65535 <mss 1000,nop,nop,sackOK,nop,wscale 7>
++   +0 > S. 0:0(0) ack 1 <...>
++  +.1 < . 1:1(0) ack 1 win 257
++
++   +0 accept(3, ..., ...) = 4
++
++// Small out of order skb.
++   +0 < . 2001:2101(100) ack 1 win 257
++   +0 > . 1:1(0) ack 1 <nop,nop,sack 2001:2101>
++
++// Bigger skb with the same starting sequence: it replaces the small one.
++   +0 < . 2001:22001(20000) ack 1 win 257
++   +0 > . 1:1(0) ack 1 <nop,nop,sack 2001:2101 2001:22001>
++
++   +0 %{ assert 0 <= SK_MEMINFO_FWD_ALLOC < 2**31, SK_MEMINFO_FWD_ALLOC }%
++
++// Another small out of order skb.
++   +0 < . 31001:31101(100) ack 1 win 257
++   +0 > . 1:1(0) ack 1 <nop,nop,sack 31001:31101 2001:22001>
++
++// Bigger skb with a lower starting sequence: the small one is covered
++// and removed.
++   +0 < . 30001:50001(20000) ack 1 win 257
++   +0 > . 1:1(0) ack 1 <nop,nop,sack 31001:31101 30001:50001 2001:22001>
++
++   +0 %{ assert 0 <= SK_MEMINFO_FWD_ALLOC < 2**31, SK_MEMINFO_FWD_ALLOC }%
++
++// Fill the holes, everything must be delivered.
++   +0 < . 1:2001(2000) ack 1 win 257
++   +0 > . 1:1(0) ack 22001 <nop,nop,sack 30001:50001>
++   +0 < . 22001:30001(8000) ack 1 win 257
++   +0 > . 1:1(0) ack 50001
++
++   +0 read(4, ..., 100000) = 50000
++
++   +0 %{ assert 0 <= SK_MEMINFO_FWD_ALLOC < 2**31, SK_MEMINFO_FWD_ALLOC }%
 -- 
 2.53.0
 
