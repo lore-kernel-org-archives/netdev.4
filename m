@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446725;
-	b=s3rPZvsjyTQq1L+IRPXKBo/2iQJRaT+M90gVbcEX5z7lwc8I00WXkDvur7hUzgL+/OZD
-	 RnF8KApKSyTGK4mBBIvN8IZlyifEPKJqzJ3OxUyw4EQV5EBDpR8F5CJY3pxX0pA9IDkfw
-	 7qNZhfOD+6TTSvCbiY+jARXCzWFuXUjvhZuQtTZh8dRApACOhUJb8HUL1aCI//cflBHnR
-	 LKr2SgaBZ38deQWVMgtBScYGtHbf9i/E6atY19V4B0lZqaJurJLov1ACQ2SO6507awUJd
-	 GhMCO0ePVRrCL3NXneoTL+rbmciHETxtZ8cYLSKxUjt7zL/ptTgi5pdQuVmL22G+mqw==
+	t=1797447087;
+	b=qZwmBH1FFfDQdC2p6hdQyEbz+zV+NtZNQ9HyxNlESuPOdMQ+atoOGFqXF8AoeruncEmH
+	 PecjM+hUR9u0lAaqMp8GQXYFjO6XjIOdOj4yo3AQlmUIvR+CSDpIBRc0EDCrQi6r5XbIz
+	 0Q8vOuQnK1Fn9ZSyWUSxcgpOL8yfK0Pms8SHwTa/BRE1QKCV4VaicjSeBSa+WggtbKXby
+	 XegzuVNAw2NDQmqmv2ckQE7l8qZBg02Txs55pJdU5qy6sZYYzW7HL74aSQP0NZsEmEmgB
+	 x3loACyolozg6jcx8kz2HOmVih9EojuzKtF3/kvetEfdGfvO90t1VkVTfjMXsyUOkKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446725;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gH3tHqgBDI080yTNhJCEcxZArioz1jLQuE5UuGa+4tY=;
-	b=pduWM3mltiYBMAfvpUK1aNu8d2s6lHTOIz0kmVOxh529AlYE7K9r08PIRuc+gL+XMBBC
-	 tERhD9WCtbtANSGFivU77Nx7qh+1wQCXr2GQonKEjBLNtrY6GeenZKtP8kOyXB1VJvIXJ
-	 5QMMOGgKsWySiGuI7JtqZ9D4t4XE5s5cghc8f1M4mNob6+2g/ywsOP8Mty8turLa0PWCj
-	 xeSGFptMAWCDR16VqzNxaGxmGmO4ugEBW+xQkLJ7TYsunKtG9gEI+mIq/UF+DEFExKHfi
-	 bz0EY/0xwmAMDQhyfrdVcHLREwN/KVaehs9OmmldubqTEA+gm4zYUS3vgriMQesbOXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447087;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=unyJ++dbcOzBZ544wsntBz5kuHuNO9aUnvLquLFw1u4=;
+	b=ZTJ+l/jJIYqL5DdDq5CA8qeo4EVYL2UDahUQC1GlfrEO4yn64MZxXAP7uTb2fshSQVpm
+	 o6aN597xIsDb8iSWuwAUw/iPRbaqpOR/4vKFbfiExvJ+d6K3l4IxUmtAhYrp3Uld/2VRz
+	 D+3zzDp3ZjBbTxR0L3ntfk+ZAoGZHx2kaeyCUL8HM67h7lPzaOLBidDsnOPUVy8iiaUY6
+	 e6WGqvAazaLU3gGd9CStp5cEIBnXXWRzk9sEPmmN/Jie997EKuIHLM1ReNr9LchvvA/7i
+	 vmMbrA0spr2Nb4VXDXLWLx68G8AXMM/XE24M2OwENiwAJjgy9qVuaBIy+4QZORL87YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="igmGi/b/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=qKM9FP+s;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCC606A334;
-	Wed, 16 Dec 2026 18:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA7F606A320;
+	Wed, 16 Dec 2026 18:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA7F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igmGi/b/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499A51F01570;
-	Wed, 16 Dec 2026 18:45:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797446724;
-	bh=gH3tHqgBDI080yTNhJCEcxZArioz1jLQuE5UuGa+4tY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=igmGi/b/C81ur6USPQrqlb/RxW1eBUN3nvBLsvkKbNCiF1XVXxvJ1dxR+ujGElFMy
-	 bhYK6hqVQSy6HBTj3LezNa3mrDfjfTSxth5Dcnx3k5WwGcDEqfAY+DBwT215qclBpR
-	 JyFTW8kUlFyVgjIvLHOu+kRtLozGtgxx5bQ829/D4xSmriXlWrwuavJrIHz3mCxidQ
-	 Q81FhLAoxAcSuP7T2onK4ZUe+O1C5GJQIPctp2WKqIVlF+Td9XMIMOXMHbLzXhMWBl
-	 GrVxhIq5+FmboNGQxQByN6E0pzyNCEsoqqSgeKLce0BJjRzfOJGdh66l4JGmAn0NIv
-	 +ENGcEwPX7cjA==
-Subject:
- Re: [PATCH net-next] net: stop exposing device base address to userspace
-From: netdev-bot+sashiko@kernel.org
-To: zcliangcn@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 18:45:23 +0000
-Message-ID: <179744672380.3136.2417575681620277201@kernel.org>
-In-Reply-To: <20261213224242.1492582-1-zcliangcn@gmail.com>
-References: <20261213224242.1492582-1-zcliangcn@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=qKM9FP+s
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=unyJ++dbcOzBZ544wsntBz5kuHuNO9aUnvLquLFw1u4=; b=qKM9FP+sjYlQqYQMwq99TeEndh
+	J6c+HWUEhD7NsriVFvoNFvUlku5NOFFO3sYXsxhyLJuVmd2Bdv7Z79adIBZeQR2ZJnsLCpu7Af+FX
+	gWGugJlhHatDQQ9rcDjE7HUZCWjq72c0oYaYfEkCZU6Sb3gTKpmyW/YG2Ak1Ejq3d4wg=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdu5n-005YOI-Cc; Wed, 16 Dec 2026 19:51:11 +0100
+Date: Wed, 16 Dec 2026 19:51:11 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
+	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
+ for RTL9607C tag variant
+Message-ID: <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
+ <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+ <18f875f55868396d0849392ec30c5b47@disroot.org>
+ <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
+ <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,85 +81,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 06:21:10PM +0000, Rustam Adilov wrote:
+> On 2026-12-15 23:07, Andrew Lunn wrote:
+> >> Oh yes... i found about this soon after from sashiko review. Clearly i
+> >> shouldn't have blindly trusted myself to spot all build issues without
+> >> compile testing it first. I spent some time yesterday trying to make
+> >> backporting this patch series work on OpenWrt so i can actually build
+> >> instead going back and forth with local files like it was originally.
+> > 
+> > Ideally, you should be testing net-next. 
+> 
+> The upstream kernel doesn't support rtl9607c platform (yet) if that is an
+> acceptable answer. And also i have only ever compiled kernel from the OpenWrt
+> environment and no nothing about compiling kernel by itself if that is what
+> you mean.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Compiling the kernel on its own it not very difficult. It is a skill
+worth learning.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Newer kernels generally work with older user space. So what i normally
+do is build the net-next kernel, with all the needed modules
+builtin. I use uboot to tftpboot the kernel, and use the existing root
+filesystem in the flash. Maybe not everything will work, but if all
+you are interested in is testing the switch, do you care if the wifi
+does not work?
 
-- [High] The fix is incomplete: kernel pointers still leak through
-  mem_start/mem_end.
-
---
-
-net: stop exposing device base address to userspace
-
-This patch stops reporting net_device::base_addr to userspace through
-IFLA_MAP in RTM_GETLINK replies and through SIOCGIFMAP. Some drivers store
-a kernel virtual address in that field. The UAPI layouts and the other map
-fields are left unchanged.
-
-> diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-> index c32612840ad3e..9ce85498763f6 100644
-> --- a/net/core/rtnetlink.c
-> +++ b/net/core/rtnetlink.c
-> @@ -1764,10 +1764,10 @@ static int rtnl_fill_link_ifmap(struct sk_buff *skb,
->  {
->  	struct rtnl_link_ifmap map;
->  
-> +	/* Do not expose base_addr because drivers may store a kernel pointer. */
->  	memset(&map, 0, sizeof(map));
->  	map.mem_start = READ_ONCE(dev->mem_start);
->  	map.mem_end   = READ_ONCE(dev->mem_end);
-
-[Severity: High]
-Does the same kind of kernel pointer leak remain through mem_start and
-mem_end?
-
-The commit message gives the reason as "the generic code cannot
-distinguish an I/O address from a kernel pointer". That also applies to
-dev->mem_start and dev->mem_end. Both are still copied unchanged into the
-__u64 fields of IFLA_MAP here, and into the ifmap in dev_getifmap(). The
-native SIOCGIFMAP path returns the full unsigned long. The compat path
-returns the low 32 bits.
-
-Some in-tree drivers store kernel virtual addresses in these fields. For
-example, pcidev_init() in drivers/net/ethernet/micrel/ksz884x.c does:
-
-	hw->io = ioremap(reg_base, reg_len);
-	...
-		dev->mem_start = (unsigned long) hw->io;
-		dev->mem_end = dev->mem_start + reg_len - 1;
-
-and drivers/net/ethernet/8390/pcnet_cs.c does:
-
-    dev->mem_start = (u_long)ei_status.mem;
-
-Other drivers do something similar. sun3_82586.c stores a
-dvma_malloc_align() address. a2065.c and ariadne.c store ZTWO_VADDR()
-addresses, and 82596.c stores a __get_free_pages() address.
-
-Neither rtnl_fill_ifinfo()->rtnl_fill_link_ifmap() nor
-dev_ioctl()->dev_getifmap() checks capabilities. An unprivileged user
-could run "ip -d link" or call ioctl(SIOCGIFMAP) on one of these devices
-and still read a full kernel ioremap or linear-map address. For ksz884x
-that is a 64-bit address, which is wider than the 16-bit base_addr value
-SIOCGIFMAP returned before.
-
-Should mem_start and mem_end be handled the same way as base_addr? The
-alternative would be to fix the affected drivers so they stop storing
-kernel pointers in these fields.
-
-> -	map.base_addr = READ_ONCE(dev->base_addr);
->  	map.irq       = READ_ONCE(dev->irq);
->  	map.dma       = READ_ONCE(dev->dma);
->  	map.port      = READ_ONCE(dev->if_port);
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213224242.1492582-1-zcliangcn%40gmail.com
+	Andrew
