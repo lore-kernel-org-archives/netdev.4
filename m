@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436207;
-	b=DrKfcbYScZNMq8EX9xKyfzKTE8buMpP9HYMvtmHsELsUtoMBWhvcBCY2IcVO//YOvWwL
-	 nQkWvDY412b7SNxGPERyXiB7pvpbp7FhptQWxE/214JEsfrssSH6cr9jvMPZrgRIYiXTo
-	 mwSvyD7XqJZrdVmKM80bSnKez89nZyjyNU88b/xZ1yCIZNuravBl5vQSUk17rEhGFQrcx
-	 6Frp7mWlpQ0c17q0a4QHFy5vcVJtDwWBdR2cAaI3eDKGHYGbTJz5hXsOct/QKmoJ6Xm2N
-	 qG19/t10EelEfI1dxWPVO9YvRJZxy4H7cyrKfuMy+e3kZo+zw8geuFKsn+t0HfXfNmg==
+	t=1797436251;
+	b=mSPb4THDymmP2w7QGnHZZxh445r9qEZ0tVfSg/+ZLeIuWKmRsUbJNOcxPdb9Xe98Tq0Y
+	 dbLNXf7GiKhtZN1KDgQkbIhtx0GI+FvBSv0+YF9MqHNJWgJTu96ozM+EPRxDNWGBLPugR
+	 BSUEOa1UaIISJtF/wresukDSWMtwHJEQL60aeSCivKp+okksS/3/VNodsnZjEezKQ8cEa
+	 guG26foXKVZkrZU5a5HRys+kaYP8v4j7hQp1prCQQ4p9WvTIxwmQCl7TUZ9oYEpmqDmwU
+	 Ml2feJSGh/JmApv+S+cdw2zwvpgr4VLp97x76+7gHxdvLc3J95LhSEM7I9SnsbfgLDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436207;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7p9R3tbk0ZiThUJx83VfmJdTeag3Y/7ZbTokO7MiMBs=;
-	b=YUw4KRBuwGzMgjdtVzMSGGYM3RxWiIjoAh8ZLtR/SPtbTyHKRIKVF94gLiAmQTw4TlZc
-	 mFA7w4oEOvL7nlxmX3xIPdY1zK+K7MvhL623aytLQXtEaZ3tVeHZ8XN61Fp6KV8LzjmAR
-	 R9hr7tJZGvSOs2uLi0LLWHbGREWrc/7zr0eUsTJDQh/qproAZ/ARXGd+uBoDX2bRMcuqG
-	 z/0Hs7oKs0vLoBmIaDdtLAtuBQNi89r6Bt3v4Z4fA1lBrEkhMwIJYIVIbZw52WiWk2xRk
-	 VM7K2ONlc2xcWJYpIeXuPD6Isp7t0dfBkkm/Moq1iXG1vLQ8dBYcegDuDkzqJ7cb/pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436251;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=e+Mf6TR9aKwn0E+8GY+HB1zMAQSHcDRyTro9v9r/uyQ=;
+	b=2B8odOR8jFn4XBT3WHjt5YoHZruntTDrZt0TFePTnYXHUBQsANLJ2SE4zPI6/2gs7dlY
+	 aFlR9uA98xVMfDNC9jJOC1+uPpnSxK2iq7MwmCWI8siIbYyOefgGTgvHMsPvj1oVH6Jf8
+	 wbhASTa83uJxLTdZXufqwETvjrqzt7Va+jKDCKJ4yrr6FGJm1q93MJ6/3R6aS0X2v/HhY
+	 K5Q7m7ms905sHxif70Cp+O4SxKvlQ+qrPGgACpwRuGwZkoCXU9DpGJVAtEqBo4v890EwX
+	 678CX8YKSaEBhiXt7JZ1HhAUu4pDHsY5ahLdAjOLV+eM5jAt6bCNEjknvgOnRbgjtzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWiAAhc+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gs57ASfi;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D777A606A329
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2943606A6BA
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:50:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2943606A6BA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWiAAhc+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C661F00936;
-	Wed, 16 Dec 2026 15:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436207;
-	bh=7p9R3tbk0ZiThUJx83VfmJdTeag3Y/7ZbTokO7MiMBs=;
-	h=From:To:Cc:Subject:Date;
-	b=GWiAAhc+lF/8iTXUcXr4f3xbEmIC06IBIcqigu/rV6uM+j/TP7IWq5T8xMBdCXy05
-	 NZntQPi72pp3aSw3KUTSd/7uQ5cRo3yUOdEctwQGG1XaBDqo3J5FexXIv+nU1PVETj
-	 nt+DfPTekRVBRwqgk6ksREN3rJJi8Vkjh6B1EpNAvGgxDHFTvlrs5XOkW4rmhoh0nf
-	 LHVygX1OAo/YJlgL3+WTpeFjwxGPgOI/gENASkX5e5pvVl97kjwp+EWcOpYrcJtwsS
-	 cHwyNjLKuG9hESNoVvzyppbOqMLBtCLwicO5OK5oG2YYbmwmlrzAOo0SMyEJLLmlHc
-	 Ya7rn63xYNi5A==
-From: Eric Dumazet <edumazet@kernel.org>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Manas <manas@hacktron.ai>
-Subject: [PATCH net] tcp: restore IPv6 operations when reconnecting a reused dual-stack socket
-Date: Wed, 16 Dec 2026 16:50:02 +0100
-Message-ID: <20261216155002.361760-1-edumazet@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gs57ASfi
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6087C4E419E2;
+	Wed, 16 Dec 2026 15:50:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2AF1260887;
+	Wed, 16 Dec 2026 15:50:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 78A4C103C1F7F;
+	Wed, 16 Dec 2026 16:50:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797436244; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=e+Mf6TR9aKwn0E+8GY+HB1zMAQSHcDRyTro9v9r/uyQ=;
+	b=gs57ASfi8zor7qiN2+rJUQ1JQ/tnOpX16mNNWLrm8+OPcaH7O4xUN4MaoOB38eG9Kj+8DY
+	1H2oHL1HKo3iQ1/YyR+xLbNt0l9UWvHSyJuGTkZ19DBpE/Irhuj3jIhPPzCdSKt6HkChB7
+	x8a1XMNDhDdORrIcQacspwOcXo0uBWf03SEEvlRpdgsaAyZdgtHnrURjGm/J+Tg1pbmvIb
+	FlaNm3Yrv6CvPegN+VLA3Lo+1kj2eYCDnXjZ/JA/q+9y4enw0/krocZ7/LPausmcYKhdrO
+	qsQ5ZVxTKhFr9N6l+uQgH6PCyTnn/6nG+Z94m44iHusOHKF8kAFKi9ZcothkCQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Alexander Aring <alex.aring@gmail.com>,  Stefan Schmidt
+ <stefan@datenfreihafen.org>,  Kaixuan Li <kaixuan.li@ntu.edu.sg>,  "David
+ S. Miller" <davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>,
+  Jakub Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>,
+  Willem de Bruijn <willemb@google.com>,  Simon Horman <horms@kernel.org>,
+  linux-wpan@vger.kernel.org,  netdev@vger.kernel.org,
+  linux-kernel@vger.kernel.org,
+  syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com,
+  syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH net] ieee802154: read the socket state under the socket
+ lock in dgram_sendmsg()
+In-Reply-To: <20261216064849.1146964-1-zhangjiayi1014@gmail.com> (Jiayi
+	Zhang's message of "Wed, 16 Dec 2026 06:48:49 +0000")
+References: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 16:50:37 +0100
+Message-ID: <87y09p6x82.fsf@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,89 +77,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-When a dual-stack AF_INET6 socket connects to an IPv4-mapped address,
-tcp_v6_connect() switches it to the mapped operations:
+On 16/12/2026 at 06:48:49 GMT, Jiayi Zhang <zhangjiayi1014@gmail.com> wrote:
 
-	WRITE_ONCE(icsk->icsk_af_ops, &ipv6_mapped);
-	sk->sk_backlog_rcv = tcp_v4_do_rcv;
-	tp->af_specific = &tcp_sock_ipv6_mapped_specific;
+> dgram_bind(), dgram_connect(), dgram_disconnect() and
+> dgram_setsockopt() change the state of a datagram socket under
+> lock_sock(), but dgram_sendmsg() reads it without the lock. KCSAN
+> reports the race with dgram_bind():
+>
+>   BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
+>
+>   read-write to 0xffff888100371bd8 of 2 bytes by task 18081 on cpu 1:
+>    dgram_bind+0x50/0x2d0 net/ieee802154/socket.c:503
+>   ...
+>   read to 0xffff888100371bd8 of 2 bytes by task 18073 on cpu 0:
+>    dgram_sendmsg+0x3ae/0x780 net/ieee802154/socket.c:678
+>   ...
+>   value changed: 0x0007 -> 0x0006
+>
+> dgram_bind() clears bound, changes src_addr and then sets bound again.
+> This affects a dgram_sendmsg() running at the same time in two ways:
+>
+>  - If it reads bound while bound is cleared, it sends the frame through
+>    the first IEEE 802.15.4 device instead of the bound one.
+>  - It reads bound and src_addr twice, once to look up the device and
+>    once to build the frame header. A bind between the two reads sends
+>    the frame on the old device with the new source address.
+>
+> READ_ONCE() is not enough here: bound and the flags are bitfields, and
+> src_addr is a structure that has to match bound. Take the socket lock
+> in dgram_sendmsg() while it copies the socket state into local
+> variables, and release it before the device lookup and the skb
+> allocation.
+>
+> Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
+> Reported-by: syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=ea5147c96f50d27d3f96
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 
-These are only reverted on the tcp_v4_connect() error path. Neither
-tcp_disconnect() nor a later connect() to a native IPv6 address restores
-them. A socket that did a mapped connect, was disconnected with
-AF_UNSPEC and then reconnected to a native IPv6 destination therefore
-keeps the AF_INET receive path while carrying IPv6 packets.
+That's a lot of churn, but I don't have a better altenative to propose.
 
-Incoming IPv6 segments are then processed by tcp_v4_do_rcv() and, for a
-segment that triggers a reset, tcp_v4_send_reset(). __ip_options_echo()
-reads the IPv6 header bytes as IPv4 options and copies an
-attacker-controlled length into the reply option buffer on the stack:
-
-  BUG: KASAN: stack-out-of-bounds in __ip_options_echo+0xc35/0x13d0
-  Write of size 47 ...
-   __ip_options_echo+0xc35/0x13d0
-   ip_send_unicast_reply+0x192/0x1420
-   tcp_v4_send_reset+0x131e/0x2a20
-   tcp_v4_do_rcv+0x57f/0x1140
-   __release_sock+0x27c/0x360
-   release_sock+0x18a/0x230
-   do_tcp_setsockopt+0xbfd/0x2d80
-
-(the backlog is drained under the socket lock taken by a concurrent
-setsockopt(), hence the release_sock() path).
-
-Restore the native IPv6 operations on the non-mapped path of
-tcp_v6_connect(), symmetrically with the mapped branch, so a reused
-socket is always put back into a consistent state.
-
-The reproducer performs a mapped connect, an AF_UNSPEC disconnect and a
-native ::1 reconnect, then injects crafted IPv6 segments carrying a
-384-byte destination options header from a raw socket. With the fix the
-KASAN report is gone; the reused socket now processes the IPv6 segments
-through tcp_v6_do_rcv() as expected.
-
-The analysis, the fix and the KASAN verification (generic+inline+stack,
-unpatched vs patched A/B on the same reproducer) were done with the help
-of an AI coding assistant (Claude). The report included a reproducer but
-did not state how the issue was discovered.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Manas <manas@hacktron.ai>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
----
- net/ipv6/tcp_ipv6.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 4ffb91952f6cde1110c06d7cd0c28985d66421a0..3d6bf5768d1afbd033893535e96d62f8e09ed379 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -258,6 +258,23 @@ static int tcp_v6_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
- 		return err;
- 	}
- 
-+	/* A socket that was connected to an IPv4-mapped address and then
-+	 * disconnected keeps the mapped (AF_INET) operations: tcp_disconnect()
-+	 * does not restore them, and the mapped block above only reverts them
-+	 * on the tcp_v4_connect() error path.  Reconnecting to a native IPv6
-+	 * address must therefore restore the IPv6 operations, otherwise an
-+	 * IPv6 skb is processed by tcp_v4_do_rcv() / tcp_v4_send_reset(),
-+	 * confusing IPv6 header bytes for IPv4 options.
-+	 * Paired with READ_ONCE() in tcp_(get|set)sockopt().
-+	 */
-+	WRITE_ONCE(icsk->icsk_af_ops, &ipv6_specific);
-+	if (sk_is_mptcp(sk))
-+		mptcpv6_handle_mapped(sk, false);
-+	sk->sk_backlog_rcv = tcp_v6_do_rcv;
-+#if defined(CONFIG_TCP_MD5SIG) || defined(CONFIG_TCP_AO)
-+	tp->af_specific = &tcp_sock_ipv6_specific;
-+#endif
-+
- 	if (!ipv6_addr_any(&sk->sk_v6_rcv_saddr))
- 		saddr = &sk->sk_v6_rcv_saddr;
- 
--- 
-2.53.0
-
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
