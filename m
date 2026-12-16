@@ -1,94 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447389;
-	b=k3TWGIQTwjIps7QfVDR0ocsnFFZYY4JTvd9mmJJvlMXJm/G8TuflCSHBrf0AGLQmxQHq
-	 As6H7rClOUo4smO8Mz20VfwSjkKfeyHw5857DtuikR573A6sNCh/WTEuh5EooDN7u2Fj0
-	 C5jkO1bIfn9to/6s8Ta2iad7zw3/drcDcF2mwNCTn6vdvPR13wdIJ++BtSg7U/jpwu8LM
-	 5owPj/KwwATm+GF4HTtmcGsPCIPhAZv+86a8qza2PH4yFlyzlZbwqrA/Kp+EAdhF5oL0u
-	 tTMa/Ps2DxwoTkbhmjON8kOoIMbqDIEuKkHHk4m+wXFevifaU7hnRu+35SsAJe6GfZg==
+	t=1797447472;
+	b=twnn0x/LOxdObS629epgtzuduQrTv0je4TgIr8ZeGgIlgP3ZoCBTab0cUVPH86HZLUBj
+	 9yiejGwbQMcDGllfK9/Hcwo6DobxI52nTmsYfjp8HdkEXDLZEHAK5BRwYq6VR+Q7DztEm
+	 wc/lszsvPHl40x50bXgGKjP3ccwOEoLw1f6fiLvB0R1af0IsDmUS1QkeIKB+QHRwLxAaa
+	 9Tlil4sezRwk3u045g0qRHKJ/HKsZ35KGz+LoEp1McPppH42BcbNmo4GhKfIzorGifmac
+	 vzXMy3kNb2P7FW/bW/GcsQLeu0IR8R4I9bFaqbTCoh8v3+UtT0aau7wRzHdQq5GWGxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gMWIHWQKAwv1LkqPyqmmsPw8x3PV+GuUvRqa0zske9w=;
-	b=bXafQG2/ogZ1oByIuj51PGLfkEwuo5GBkF2F4s1iFEInexOsPIF6/Y5G3zfUzupnOGRg
-	 KWldKBPo8KFBRXkP+onV3o81lPs8D9Y9iDpe5Sld4Gqpi0axRe2YZGX1igiYdNg5Sq1mL
-	 bi1qKfsISKY4uD/nJY//ixmUuQ2uAdrTGBTJWJBSpl+JH9wGE3q46CWuNc4nrdH7VxSq/
-	 R7kZGYIs6aY+LR3szFVBUcCA4uYLhhsQ8WqVOzCRFbsIkUfe6TaePhShvppxAh/BMFU68
-	 ftBPyM0i/FPwnjb6dLiApSPsjFDINkuOQ6uZ+/XndqMF/lskN18aKmJqJkbfRuqtjqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447472;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rNhy5iMdneivwv0yQ5e24HqASl8z3UPyYsyGIWnExkU=;
+	b=kl6vw8El3KxQPAVmiYJ3KIh3IHa8cyjR+cPb+NMfVbeWiUrquAJ+PvLyu0GF6il2Mamy
+	 bv30Y9yn+qS0wAsFwWVz+1iAKct0VDQxNY7Cw3qkg2s4Q0zVEFRDmwfMzCv0PrFiZvV3t
+	 b2j1TYzRCesMKEk1rcuNd6FF+0QCFMk3JPHTcKIMUWGP9b874MN9rJ766zklp2YraD9O4
+	 uT0+zvhhFXi3VuTme9ZZmpzgiPBAOGC7+q36pak4nFrQWYUD/7tNli/LWVownN41+oBJx
+	 u1vu8MfwrR1uu06W1Wk7rmpkEpx4Yl1G5fCdtshvhciwl0Xia8+4x8PXo3oawkKxh5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=J4TVLxXI;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eID/uJeo";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9E4606A334
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:56:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC9E4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DDF606A324;
+	Wed, 16 Dec 2026 18:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=J4TVLxXI
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f06ff94acfso14628465ad.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:56:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797447388; x=1798052188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gMWIHWQKAwv1LkqPyqmmsPw8x3PV+GuUvRqa0zske9w=;
-        b=J4TVLxXIfnlyJPDJs3F5RPtcSm9q0DXAREQlkx/QwvEBt7sc5N96g3s47DzOtVPcYJ
-         /wIr3tu9gL/wR+sISbPe1YZkITNERuLABSrPbKvw6MmI0jUqXHSeV4w69KUOjpntGJ5Y
-         TwS4UoDwTQuWjB0QPQkCppj2LawJrZEdS0nGWLcLqt2DP4pxJd1Gr5CUgSWoSiCfL/aG
-         akvP8rlqX79dgMvdxqiBFCw7DfRgu5TD6c2MiU0mEjHz9AHwpOAYxrGj1pJtzXOJokIx
-         WYjHt5N4g6yR35pg7rrYcfrs1KIsMxJi2oX+kQ7JNsMklvpDXDKfJwYSP8IRoIxprbVA
-         +zOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797447388; x=1798052188;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=gMWIHWQKAwv1LkqPyqmmsPw8x3PV+GuUvRqa0zske9w=;
-        b=rNmEQSDdQ692uwn/tHc2zLnTVRS0xQJ0YIaWCKFkKTB1wIGIr8aTuEE5CO6i0feLw+
-         1Ix6+jLxf+lnfENvkxW/EyH/bw8+V8H40ttzw+PEIcgOFkvhFe432Wm5opax7IpP/hb6
-         OjdMcPpu6MgsjV/zg2Hqw1S6JpmmMr8UcdoSskxdR45f/8iYqbHqunFM8515pmdhsZdc
-         mfYgeJcAtRc517goaQM8Qmgu+G+znYIDZtCgKN/Hgtbvkl4QaUcLK7j9x5NJglet3em0
-         jrNLJQJsZCyZgQHfV64Mz3cGwBr9ZsJ9tWMabulSFx44oljTziNCFqZw/uoaUeSyQuFd
-         o/qw==
-X-Forwarded-Encrypted: i=1; AL+hErGXPgoNRqGrE6icBwMLIEC07VTxdICj6oHNrIEYGzH21iVpX12Mwej9n9zoZ3MDsOMEJldcbRM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsxi0fb27cdH7MoZNxKq6Nqat08Vuvo/ORq6FB3XrO36GYDsNR
-	v+Y59BJhZ8EKDze9gKWlPaF9MaD8G/70Qy4YxP8Ql+ZZvQUUZx1NnEn6EP0REkBxobg=
-X-Gm-Gg: AZFdTZfK+nCvY5m8xGuAZVOBDDhLQldYYB54YhSG612cJzV0Yv6WQkBXhgz6Op3qcCe
-	IwPKhLG11TKItJYaRTaP/Xmj8faSxOFbS/Og9zt6QIpRls/rRuMMvldoDL7VuuzW6DWSTEYANOk
-	CHj9uG+T7e4y1PzHDAE5DwdEgTCP/w9WYzD61iUI3Cq1eEzAAB9L8hZbSmzdf8AishRavGqK7cF
-	qfWkuJohL5voyyovOLsaeJoBx9x7ivO3uJMIXPqXVUPS2Jje3BUL86vD48aMthprsulIVkQXcO3
-	A9j+N6GlW+xNjrHqhw1nYDzoSA32V5hCUsPw92DLbpNDXtirbiEg8n4YCMh+hCinKUSV8EEgEUY
-	swvmyla6nhu0tltuW/+In7O+CeMnyZoB4h7NwMynQgyEbabnBpd/FC73xezbsYOWZzjjgTuVddk
-	ZQLmG2IudUaXMcO9Xtr+/0RZY52b+jWTQ8xFdN0upj7QGyZ5toPEdsHikqfoGAHDhUIkBnj+/6Q
-	9R7jlXdTjYvhw7yXCmyfRZ0m7lHvsHpRxlVsBv0+b2sSQahfBNlWoXROJw8Sc429aPciP6EtCOv
-	95E74eVz/n13R6LxHXNgCfpZhnBu529p4KQaR842LNCgGOl/7axVEXRyjR6yIJ6XXQlqj0EMeJZ
-	aNwvf5asn1VHxxA==
-X-Received: by 2002:a17:903:1b0f:b0:2ef:e9df:2432 with SMTP id d9443c01a7336-2f51f26006bmr32649285ad.68.1797447388418;
-        Wed, 16 Dec 2026 10:56:28 -0800 (PST)
-Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm53914515ad.39.2026.12.16.10.56.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:56:28 -0800 (PST)
-From: Graeme Smecher <gsmecher@t0.technology>
-To: gsmecher@t0.technology,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf 3/9] i40e: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-Date: Wed, 16 Dec 2026 10:56:16 -0800
-Message-ID: <20261216185622.5655-4-gsmecher@t0.technology>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216185622.5655-1-gsmecher@t0.technology>
-References: <20261216185622.5655-1-gsmecher@t0.technology>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eID/uJeo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3C311F01565;
+	Wed, 16 Dec 2026 18:57:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447471;
+	bh=rNhy5iMdneivwv0yQ5e24HqASl8z3UPyYsyGIWnExkU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=eID/uJeoDlyFu3UNAVPQuHshyDMDeR9ZivN1swFqXfmL70+2/ELr1KpiHuFMQkMs6
+	 EyKsNGIUU39J5b48353CEVyRczZP+dnuyeAbf1DyPv6RKpCncBg+f2KUq6wzkJAhgR
+	 heg2bU3kB1tcfFHpFUuAWeLWm6KgTwdR+i8xJOx5qxdAz0yPEhwEvEt0y+iCj2Q9N9
+	 TbnPEVDCJeL7OVHxAlGaTORyjUb3uHdyZOqVZMHkxXKQ4kGyaEZncceWYaNozFdV63
+	 TRJqm+CjUABDuW95q/moOGm4WQTlIurOWLfvO1suMb5v2Mh4Vwejlz45Np0AEk8+lE
+	 VoSMvQw09zr2w==
+Subject:
+ Re: [PATCH net-next 3/4] net/mlx5: SD, derive pf_num from the SD devcom index
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@nvidia.com,
+ shayd@nvidia.com
+Date: Wed, 16 Dec 2026 18:57:50 +0000
+Message-ID: <179744747043.3136.17636752443841345696@kernel.org>
+In-Reply-To: <20261214185738.523873-4-tariqt@nvidia.com>
+References: <20261214185738.523873-4-tariqt@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,142 +65,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-An XDP frame with frags uses one descriptor per buffer, but only the
-first has tx_bi->xdpf set. The cleanup for rings with an AF_XDP socket
-treats the others as AF_XDP descriptors: it reports bogus completions to
-userspace and never unmaps the frags.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Clean all of a frame's descriptors together.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Compile-tested only.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: fe63ec97e394 ("i40e: add xdp frags support to ndo_xdp_xmit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
----
- drivers/net/ethernet/intel/i40e/i40e_xsk.c | 71 +++++++++++++---------
- 1 file changed, 42 insertions(+), 29 deletions(-)
+- [Medium] Strides are still mixed after the patch.
+- [Low] The commit fixes a real bug, but it has no Fixes: tag.
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-index 5f5f33b2a097..8e38b124d625 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
-@@ -622,19 +622,38 @@ static bool i40e_xmit_zc(struct i40e_ring *xdp_ring, unsigned int budget)
- }
- 
- /**
-- * i40e_clean_xdp_tx_buffer - Frees and unmaps an XDP Tx entry
-+ * i40e_clean_xdp_tx_frame - Frees and unmaps an XDP frame
-  * @tx_ring: XDP Tx ring
-- * @tx_bi: Tx buffer info to clean
-+ * @ntc: index of the first descriptor of the frame
-+ *
-+ * Returns the number of descriptors used by the frame.
-  **/
--static void i40e_clean_xdp_tx_buffer(struct i40e_ring *tx_ring,
--				     struct i40e_tx_buffer *tx_bi)
-+static u32 i40e_clean_xdp_tx_frame(struct i40e_ring *tx_ring, u32 ntc)
- {
--	xdp_return_frame(tx_bi->xdpf);
-+	struct i40e_tx_buffer *tx_bi = &tx_ring->tx_bi[ntc];
-+	struct xdp_frame *xdpf = tx_bi->xdpf;
-+	u32 i, nr_descs = 1;
-+
-+	if (unlikely(xdp_frame_has_frags(xdpf)))
-+		nr_descs += xdp_get_shared_info_from_frame(xdpf)->nr_frags;
-+
-+	tx_bi->xdpf = NULL;
-+
-+	for (i = 0; i < nr_descs; i++) {
-+		tx_bi = &tx_ring->tx_bi[ntc];
-+		dma_unmap_single(tx_ring->dev,
-+				 dma_unmap_addr(tx_bi, dma),
-+				 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
-+		dma_unmap_len_set(tx_bi, len, 0);
-+
-+		if (++ntc >= tx_ring->count)
-+			ntc = 0;
-+	}
-+
-+	xdp_return_frame(xdpf);
- 	tx_ring->xdp_tx_active--;
--	dma_unmap_single(tx_ring->dev,
--			 dma_unmap_addr(tx_bi, dma),
--			 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
--	dma_unmap_len_set(tx_bi, len, 0);
-+
-+	return nr_descs;
- }
- 
- /**
-@@ -647,9 +666,8 @@ static void i40e_clean_xdp_tx_buffer(struct i40e_ring *tx_ring,
- bool i40e_clean_xdp_tx_irq(struct i40e_vsi *vsi, struct i40e_ring *tx_ring)
- {
- 	struct xsk_buff_pool *bp = tx_ring->xsk_pool;
--	u32 i, completed_frames, xsk_frames = 0;
-+	u32 i, nr_descs, completed_frames, xsk_frames = 0;
- 	u32 head_idx = i40e_get_head(tx_ring);
--	struct i40e_tx_buffer *tx_bi;
- 	unsigned int ntc;
- 
- 	if (head_idx < tx_ring->next_to_clean)
-@@ -666,18 +684,17 @@ bool i40e_clean_xdp_tx_irq(struct i40e_vsi *vsi, struct i40e_ring *tx_ring)
- 
- 	ntc = tx_ring->next_to_clean;
- 
--	for (i = 0; i < completed_frames; i++) {
--		tx_bi = &tx_ring->tx_bi[ntc];
--
--		if (tx_bi->xdpf) {
--			i40e_clean_xdp_tx_buffer(tx_ring, tx_bi);
--			tx_bi->xdpf = NULL;
-+	for (i = 0; i < completed_frames; i += nr_descs) {
-+		if (tx_ring->tx_bi[ntc].xdpf) {
-+			nr_descs = i40e_clean_xdp_tx_frame(tx_ring, ntc);
- 		} else {
-+			nr_descs = 1;
- 			xsk_frames++;
- 		}
- 
--		if (++ntc >= tx_ring->count)
--			ntc = 0;
-+		ntc += nr_descs;
-+		if (ntc >= tx_ring->count)
-+			ntc -= tx_ring->count;
- 	}
- 
- skip:
-@@ -764,22 +781,18 @@ void i40e_xsk_clean_tx_ring(struct i40e_ring *tx_ring)
- {
- 	u16 ntc = tx_ring->next_to_clean, ntu = tx_ring->next_to_use;
- 	struct xsk_buff_pool *bp = tx_ring->xsk_pool;
--	struct i40e_tx_buffer *tx_bi;
- 	u32 xsk_frames = 0;
- 
- 	while (ntc != ntu) {
--		tx_bi = &tx_ring->tx_bi[ntc];
--
--		if (tx_bi->xdpf)
--			i40e_clean_xdp_tx_buffer(tx_ring, tx_bi);
--		else
-+		if (tx_ring->tx_bi[ntc].xdpf) {
-+			ntc += i40e_clean_xdp_tx_frame(tx_ring, ntc);
-+		} else {
-+			ntc++;
- 			xsk_frames++;
-+		}
- 
--		tx_bi->xdpf = NULL;
--
--		ntc++;
- 		if (ntc >= tx_ring->count)
--			ntc = 0;
-+			ntc -= tx_ring->count;
- 	}
- 
- 	if (xsk_frames)
+--
+
+net/mlx5: SD, derive pf_num from the SD devcom index
+
+With this commit, devcom gives each component member the lowest free IDA
+index when it registers. mlx5_sd_pf_num_get() uses that index as the SD
+group position, so it no longer needs the SD devcom lock or a ready group.
+SD members also move to a fixed MLX5_SD_MAX_GROUP_SZ stride, and PFs that
+firmware reports as an SD group of size 1 (sd_single) get the same stride.
+
+> The strides also mix. Non-SD devices use dev_index as is. On BlueField-4
+> Socket-Direct with HIDE_SECOND_PORT, port 1 has a two-PF SD group and
+> port 2 a single PF. The SD secondary gets pf_num 0 * 2 + 1 = 1, and so
+> does the single PF. Once MPESW shares one FDB, vports of both devices
+> get identical metadata.
+
+[Severity: Low]
+
+This fixes duplicate vport metadata in a shared FDB, but the patch has no
+Fixes: tag. Should it have one?
+
+The mixed stride in mlx5_sd_pf_num_get() came from:
+
+a1bfe9f1da83 ("net/mlx5: SD, expend vport metadata for SD secondary devices")
+
+The colliding PFs first shared one MPESW FDB after:
+
+de464720489c ("net/mlx5: LAG, add MPESW over SD LAG support")
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+> index 37e2a05fac23c..76424cb767d1c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/sd.c
+> @@ -95,21 +95,16 @@ int mlx5_sd_pf_num_get(struct mlx5_core_dev *dev)
+>  {
+>  	struct mlx5_sd *sd = mlx5_get_sd(dev);
+>  	int pf_num = mlx5_get_dev_index(dev);
+> -	struct mlx5_core_dev *pos;
+> -	int i;
+> +	int idx;
+>  
+>  	if (!sd)
+> -		return pf_num;
+> +		return dev->sd_single ? pf_num * MLX5_SD_MAX_GROUP_SZ : pf_num;
+>  
+> -	mlx5_devcom_comp_assert_locked(sd->devcom);
+> -	if (!mlx5_devcom_comp_is_ready(sd->devcom))
+> -		return -ENODEV;
+> -
+> -	mlx5_sd_for_each_dev(i, mlx5_sd_get_primary(dev), pos)
+> -		if (pos == dev)
+> -			break;
+> +	idx = mlx5_devcom_comp_get_index(sd->devcom);
+> +	if (idx < 0 || idx >= sd->group_size)
+> +		return -EINVAL;
+>  
+> -	return pf_num * sd->group_size + i;
+> +	return pf_num * MLX5_SD_MAX_GROUP_SZ + idx;
+
+[Severity: Medium]
+
+Are the strides still mixed after this change? The MLX5_SD_MAX_GROUP_SZ
+stride is used only for SD members and for PFs with dev->sd_single set.
+Every other PF still gets plain mlx5_get_dev_index().
+
+sd_init() sets sd_single only after the PF and eth checks, and only when
+group_size is explicitly 1:
+
+    dev->sd_single = sd_group && group_size == 1;
+
+So sd_single stays false in several cases:
+
+  - sd_init() returns early because eth is disabled
+  - sd_group == 0
+  - group_size == U8_MAX and the mpir cap is missing
+  - mlx5_query_sd() returns !sdm
+  - mlx5_sd_caps_supported() fails
+
+mlx5_load() calls mlx5_lag_add_mdev() whether or not mlx5_sd_init() set
+up SD. Such a PF can therefore still be in the same ldev as SD-strided PFs
+and share an MPESW FDB with them.
+
+Can two collisions still happen in that setup?
+
+The first one is the case from the commit message. A plain PF with
+dev_index 1 gets pf_num 1, the same as the SD secondary on dev_index 0
+(0 * 2 + 1).
+
+The second one is new with this patch. An sd_single PF with dev_index k
+now gets 2k. A plain PF with dev_index 2k also gets 2k, for example with
+native_port_num 3 or through the PCI_FUNC() fallback in
+mlx5_get_dev_index(). These two did not collide before.
+
+mlx5_esw_match_metadata_alloc() puts pf_num in the upper bits of the vport
+metadata:
+
+    id = (pf_num << ESW_VPORT_BITS) | id;
+
+Once mlx5_lag_enable_mpesw()->mlx5_mpesw_metadata_set() shares one FDB,
+the vports of both PFs would get identical source metadata.
+
+The code doesn't show whether firmware ever reports such a mixed setup
+within one ASIC. Could one stride be used for every PF that can share an
+FDB with an SD-strided PF, instead of special-casing sd_single?
+
+>  }
+>  
+>  struct mlx5_core_dev *
+
+[ ... ]
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214185738.523873-1-tariqt%40nvidia.com
