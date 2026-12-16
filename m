@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393040;
-	b=mcf3E39Z7QbfnEom64g3YEZBU2zxEPBjukYh1n1eFwhA5vKl+/6c4ac/6bH7Ei8vKDe/
-	 lU1gS4mIb93/7AtTemK80SEKlr2tydD8N/HndU57KPFcRpB5sK1Ad76uf26MaFvruWkGe
-	 FuptJvnU4XeZKoYvG+eis1Q9Tu1v8pMXiv0PU1kQmIZQBUb8L8XXvsj67bnxrkOBi9gle
-	 LDk4RA/I04pkD4nlU1FB+Nq3IXtbQmTWw6zlLv2H5famXf60lRLOifEePN6lAIVZEWgV+
-	 8N02zhKmsjwwK6Zi7wUh1n0mvIrBg9aJ4EnQdJN+Y0Yz4yaRogBsvZlSi8ZZhhT/ECg==
+	t=1797393396;
+	b=B07/Nz33WE1jg/SDKepwlIGaLcCrj+P/k7ICJOIChYq4EAJEESmTImmIaanUfRyPrmzg
+	 4wMHRYPhyqZTrb/fxFN00lIeV3gxlt3zs+tu7hSWRBNfs8PuebSE9x46ZNDhPgWcYEmKV
+	 NNvWI5DKj1ZOlBy5V2qaF0S3QoXqhiEl2+1wG30+ukdLbNdNyZLEPo8SKDqOiKJvgj1oT
+	 DqoVCPvHSpDM/1P2AAwiYRVNL53RWjHk8ZNlszhHDD/mDb6btm5gDgwRlr224KuHvo8HS
+	 xPUuP0DtceM4k13LThYZPyyM3fL5ct2Dcd5o3QmSVeT6fvnckK6sd9nVt08hVge87lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393040;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wDknHO5ovNpjyP/yYQF6ROBKK5Jyk6mdPOysQiQDBh4=;
-	b=FkGOkjmG+dXnkbhL7gXDmrnUJeQWOU43ED5I/C26QTB5NdTnZltCosoNaIJ2JUfFYgHr
-	 yBKAcBVKumhb2cWJ3n/9afIbq87MQRN6mJBIWdW3JPc36TMEvSQdnjduoE9/gaookT1aU
-	 C/fUcA8N9q0e18RXt+NYS7xhbpOllgTbMaw3kCd8LlQNd5N7lfKh9bXeTNwBZwqatgHZL
-	 /pwt+zq3lMkkR5MdGSMUsyCh5fNOMfhpENqOU9WnmbZPXuy33aI6XiiWXw6xdejwddb/g
-	 yuEHieFJWdy3fGRYXp25aUUX7CNxihcbETSaFgfMaMDOL/XuT34InMZKL04Ecn4DzHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393396;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Akx3TRSGPCKHFDo/eE0VFg6I8lCAwgMM804ZWyovsJo=;
+	b=u3tl+huTcucSQWFzK9R9CBrLsnLBTyqGydbPlvQjT8sZ3uQ2rH25PklaMoeOawSDSmrq
+	 vwNeLKSieTW9xUV56elCKub6AN+kzmmXnK1yacUk8Z3QWL62UtshE+t4c1UELbsP+eoRX
+	 qq7m3g9fZkFjsaE9GQXPZ9W9qLr7rmtFMnULEdVB7lyEPLCvc6lLQOmJxiubNdIAPKt8k
+	 e22TugKdGxohwys8m5ZPOQeWS736dJ4N1HzRWf+M4GL4nJKXLAiyPZT3sJq+4gKcy7FPA
+	 3whtAP/1+JcRwPFzYYj5t9HWH1MzsoYs4P+9W278iNFo75KVQeR5nMK7xGnQjSdmx9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="g/IO1J/J";
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 347D4606A31D;
-	Wed, 16 Dec 2026 03:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxQ0rwn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E7D606A31F
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 03:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=g/IO1J/J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=g/IO1J/JkGRQsVtQuULHoDazpjFwjRRetSbcmi7azVcRtanSoiEWTXRn01gaaoP7qOsYdhwyByT2r
-	 /+yDgfpI1Dhec05z8+8MiQJG2Vt9Wvn2a9XXSX//P9DZ/304RqQZFJVUkYY2vAYvJKmyD0lFMpBaNw
-	 nmAuNZWVs0zyhPdE=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b220a8a8ed-adf5b;
-	Wed, 16 Dec 2026 11:50:36 +0800 (CST)
-X-RM-TRANSID:2ee46b220a8a8ed-adf5b
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b220a88e7d-7394e;
-	Wed, 16 Dec 2026 11:50:36 +0800 (CST)
-X-RM-TRANSID:2eea6b220a88e7d-7394e
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Cc: Allison Henderson <achender@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v10] net/rds: check the loopback address directly
-Date: Wed, 16 Dec 2026 11:50:31 +0800
-Message-ID: <20261216035032.1403-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIxQ0rwn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF2D1F00936;
+	Wed, 16 Dec 2026 03:56:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797393396;
+	bh=Akx3TRSGPCKHFDo/eE0VFg6I8lCAwgMM804ZWyovsJo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RIxQ0rwnQZXcorkJ856hRYAV1GaHQ50HOYiz05uqn2dK2mo/xl7BMFsZO8mUtXs46
+	 xT0BaPpQVIVL4yqwokEtnoXIN/sHFfNVrwphefEtp7SQOyPZF9RQR4Ht6JwgKeiAAx
+	 VGSIGXCDTDAQ//KdCZ+pasPSihByM3zjmZ7gmWPU4NzokTwDZlNnKmDh4fotyhl8Eo
+	 GOj4f9miFy1ROeNB3jB+WhzQB4GHKQ7qKHAn4NAb6BRXcJ8tndfGySneNNXzd5QvRN
+	 NACE8tIv5zlvjLosFX7M/IXQ2ws5QMGG4d33eTa+JFEmtlL+P81F6yp2bJVLFNpbSI
+	 9DZrR9It19T+A==
+Subject:
+ Re: [PATCH net] tipc: bind decrypted per-node packets to sender identity
+From: netdev-bot+sashiko@kernel.org
+To: Jeremy.Jean@oss.cyber.gouv.fr
+Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netdev@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, stable@kernel.org
+Date: Wed, 16 Dec 2026 03:56:34 +0000
+Message-ID: <179739339494.3136.15435908547414462447@kernel.org>
+In-Reply-To: <20261213135409.3851810-2-Jeremy.Jean@oss.cyber.gouv.fr>
+References: <20261213135409.3851810-2-Jeremy.Jean@oss.cyber.gouv.fr>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,129 +64,230 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__rds_conn_create() decides whether a connection is loopback by calling
-rds_trans_get_preferred() with the destination address.  That runs from
-the rdma_cm handler path, where cma_ib_req_handler() already holds
-handler_mutex, so the check ends up locking the probe id's own
-handler_mutex, a different instance of the lock class that is already
-held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
-as recursive and circular locking, but neither is a real deadlock since
-the probe id is private.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-All the decision needs is whether the destination is a local address, so
-check that directly instead of probing every transport: compare against
-the loopback network for IPv4-mapped addresses, inet_addr_type() for
-IPv4 and ipv6_chk_addr() for IPv6.
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-This is the same answer rds_tcp_laddr_check() gives, without taking any
-transport lock in the rdma_cm handler context.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
-Suggested-by: Allison Henderson <achender@kernel.org>
-Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
-Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-Reviewed-by: Allison Henderson <achender@kernel.org>
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
-v10:
-- retarget to net-next as asked: this only silences a false positive
-  lockdep report, so it is not a stable candidate.  Drop Cc: stable and
-  the stable note.
+- [High] The new sender-binding check in tipc_crypto_rcv_complete()
+  (net/tipc/crypto.c:1976) only runs when `aead->mode == PER_NODE_KEY`.
+- [Medium] The patch adds a check to tipc_data_input()
+  (net/tipc/link.c:1250-1255) that reads TIPC_SKB_CB(skb)->decrypted…
+- [Medium] For PER_NODE_KEY LINK_CONFIG (discovery) packets, the new
+  check in tipc_crypto_rcv_complete() (net/tipc/crypto.c:1977-1983) only…
+- [Low] On transmit, tipc_ehdr_build() (net/tipc/crypto.c:1077-1088) sets
+  ehdr->user = LINK_CONFIG and fills ehdr->id exactly when the inner…
 
-v9:
-- describe the handler mutex accurately (the probe id has its own
-  instance of the same lock class; neither report is a real deadlock).
-- update the helper comment and the loopback check comment.
-- move the helper above the comment that documents __rds_conn_create().
-- use ipv4_is_loopback() instead of casting the address.
----
- net/rds/connection.c | 49 +++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 7 deletions(-)
+--
 
-diff --git a/net/rds/connection.c b/net/rds/connection.c
-index c752a8623..8ecd22cb7 100644
---- a/net/rds/connection.c
-+++ b/net/rds/connection.c
-@@ -35,6 +35,7 @@
- #include <linux/slab.h>
- #include <linux/export.h>
- #include <net/ipv6.h>
-+#include <net/route.h>
- #include <net/inet6_hashtables.h>
- #include <net/addrconf.h>
- 
-@@ -161,6 +162,43 @@ static void __rds_conn_path_init(struct rds_connection *conn,
- 	cp->cp_flags = 0;
- }
- 
-+/*
-+ * Check whether addr is a local address without going through the
-+ * transports: this runs from the rdma_cm handler path, where asking a
-+ * transport's ->laddr_check() would take the probe id's own
-+ * handler_mutex, a different instance of the lock class that is
-+ * already held, or take rds_trans_sem under it.
-+ */
-+static bool rds_conn_addr_is_local(struct net *net,
-+				   const struct in6_addr *addr, int dev_if)
-+{
-+	bool ret = false;
-+
-+	if (ipv6_addr_v4mapped(addr)) {
-+		if (ipv4_is_loopback(addr->s6_addr32[3]))
-+			return true;
-+		return inet_addr_type(net, addr->s6_addr32[3]) == RTN_LOCAL;
-+	}
-+
-+	if (ipv6_addr_loopback(addr))
-+		return true;
-+
-+#if IS_ENABLED(CONFIG_IPV6)
-+	if (ipv6_mod_enabled()) {
-+		struct net_device *dev = NULL;
-+
-+		rcu_read_lock();
-+		if (dev_if)
-+			dev = dev_get_by_index_rcu(net, dev_if);
-+		if (!dev_if || dev)
-+			ret = ipv6_chk_addr(net, addr, dev, 0);
-+		rcu_read_unlock();
-+	}
-+#endif
-+
-+	return ret;
-+}
-+
- /*
-  * There is only every one 'conn' for a given pair of addresses in the
-  * system at a time.  They contain messages to be retransmitted and so
-@@ -179,7 +217,6 @@ static struct rds_connection *__rds_conn_create(struct net *net,
- {
- 	struct rds_connection *conn, *parent = NULL;
- 	struct hlist_head *head = rds_conn_bucket(laddr, faddr);
--	struct rds_transport *loop_trans;
- 	struct rds_conn_path *free_cp = NULL;
- 	unsigned long flags;
- 	int ret, i;
-@@ -245,13 +282,11 @@ static struct rds_connection *__rds_conn_create(struct net *net,
- 	}
- 
- 	/*
--	 * This is where a connection becomes loopback.  If *any* RDS sockets
--	 * can bind to the destination address then we'd rather the messages
--	 * flow through loopback rather than either transport.
-+	 * This is where a connection becomes loopback.  If the destination
-+	 * address is local then we'd rather the messages flow through
-+	 * loopback rather than either transport.
- 	 */
--	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
--	if (loop_trans) {
--		rds_trans_put(loop_trans);
-+	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
- 		conn->c_loopback = 1;
- 		if (trans->t_prefer_loopback) {
- 			if (likely(is_outgoing)) {
+tipc: bind decrypted per-node packets to sender identity
 
+The commit adds a check to tipc_crypto_rcv_complete(). For PER_NODE_KEY
+traffic, it compares the authenticated outer encryption header identity
+(ehdr->addr, or ehdr->id for LINK_CONFIG) with the inner TIPC header
+after decryption. It also adds a check to tipc_data_input() that drops
+decrypted messages whose prevnode does not match the link peer, which
+covers reassembled fragments.
 
+> diff --git a/net/tipc/crypto.c b/net/tipc/crypto.c
+> index ef08524ce2ca4..6d8099d770115 100644
+> --- a/net/tipc/crypto.c
+> +++ b/net/tipc/crypto.c
+
+[ ... ]
+
+> @@ -1968,6 +1970,22 @@ static void tipc_crypto_rcv_complete(struct net *net, struct tipc_aead *aead,
+>  		goto free_skb;
+>  	}
+>  
+> +	/* A per-node key authenticates one sender, not arbitrary node headers. */
+> +	ehdr = (struct tipc_ehdr *)skb_network_header(*skb);
+> +	hdr = buf_msg(*skb);
+> +	if (aead->mode == PER_NODE_KEY) {
+
+[Severity: High]
+Can a peer skip this check by picking a mode other than PER_NODE_KEY for
+its own session key?
+
+tipc_crypto_key_rcv() takes the mode of a received session key directly
+from the peer's KEY_DISTR message:
+
+net/tipc/crypto.c:tipc_crypto_key_rcv() {
+    ...
+	rx->key_gen = key_gen;
+	rx->skey_mode = msg_key_mode(hdr);
+	rx->skey = skey;
+    ...
+}
+
+Nothing validates it on the way through tipc_crypto_work_rx() ->
+tipc_crypto_key_init(rx, rx->skey, rx->skey_mode, false) ->
+tipc_aead_init(), which just stores tmp->mode = mode.
+
+Here is one possible sequence:
+
+1. Peer C sends a valid KEY_DISTR with prevnode == ehdr->addr == C, so it
+   passes both new checks. It sets msg_key_mode to CLUSTER_KEY, or to any
+   other 4-bit value.
+
+2. C uses that key to encrypt a packet with ehdr->addr = C and inner
+   prevnode = A.
+
+3. tipc_rcv() picks rx(C) from ehdr->addr and decryption succeeds. Since
+   aead->mode != PER_NODE_KEY, the comparison here is skipped and
+   decrypted = 1 is set.
+
+4. tipc_rcv() then picks the node from the inner header:
+
+	/* Locate neighboring node that sent packet */
+	n = tipc_node_find(net, msg_prevnode(hdr));
+
+   The new tipc_data_input() check therefore compares prevnode with A's
+   own link address, and it always passes.
+
+5. A MSG_CRYPTO/KEY_DISTR then reaches tipc_crypto_msg_rcv(), which does:
+
+	rx = tipc_node_crypto_rx_by_addr(net, msg_prevnode(hdr));
+
+   This installs an RX key chosen by C for node A.
+
+Isn't this the same impersonation the commit message describes?
+
+One option is to apply the ehdr->addr vs msg_prevnode() check to every
+RX context key. tipc_ehdr_build() always sets ehdr->addr from the
+sender's own address for non LINK_CONFIG traffic. Another option is to
+reject or force the mode of received session keys in
+tipc_crypto_key_rcv().
+
+> +		if (ehdr->user == LINK_CONFIG) {
+> +			if (msg_user(hdr) != LINK_CONFIG ||
+> +			    msg_data_sz(hdr) < NODE_ID_LEN ||
+> +			    skb_copy_bits(*skb, msg_hdr_sz(hdr), peer_id,
+> +					  NODE_ID_LEN) ||
+> +			    memcmp(ehdr->id, peer_id, NODE_ID_LEN))
+> +				goto free_skb;
+
+[Severity: Medium]
+This ties the payload node id to ehdr->id, but is the inner
+msg_prevnode() checked anywhere for LINK_CONFIG?
+
+tipc_disc_rcv() takes the peer address from prevnode:
+
+net/tipc/discover.c:tipc_disc_rcv() {
+    ...
+	u32 src = msg_prevnode(hdr);
+    ...
+	if (caps & TIPC_NODE_ID128)
+		memcpy(peer_id, msg_node_id(hdr), NODE_ID_LEN);
+	else
+		sprintf(peer_id, "%x", src);
+    ...
+	tipc_node_check_dest(net, src, peer_id, b, caps, signature, pnet_hash,
+			     &maddr, &respond, &dupl_addr);
+    ...
+}
+
+tipc_node_create() then looks up the node by address before id:
+
+	n = tipc_node_find(net, addr) ?:
+		tipc_node_find_by_id(net, peer_id);
+
+So peer X, using only its own per-node key, can send a discovery message
+with ehdr->id == payload id == X and an inner prevnode equal to Y's
+address. This check passes. The receiver then updates node Y's record and
+overwrites its capabilities, peer hash mix and signature with X's values.
+
+If Y's link on that bearer is not up, tipc_node_check_dest() takes this
+branch:
+
+	} else if (!sign_match && !addr_match && !link_up) {
+		...
+		n->signature = signature;
+		accept_addr = true;
+
+It then copies X's media address into Y's link entry and resets the link.
+
+Should the LINK_CONFIG case also check that msg_prevnode() belongs to the
+authenticated sender?
+
+> +		} else if (ntohl(ehdr->addr) != msg_prevnode(hdr)) {
+
+[Severity: Low]
+The code above enforces one direction: if ehdr->user == LINK_CONFIG, the
+inner message must be LINK_CONFIG. Is the reverse direction enforced?
+tipc_ehdr_build() sets ehdr->user = LINK_CONFIG and fills ehdr->id only
+when the inner user is LINK_CONFIG.
+
+A packet with ehdr->user != LINK_CONFIG that carries an inner LINK_CONFIG
+gets only this ehdr->addr vs msg_prevnode() comparison. tipc_rcv()
+dispatches on the inner header:
+
+	if (unlikely(msg_non_seq(hdr))) {
+		if (unlikely(usr == LINK_CONFIG))
+			return tipc_disc_rcv(net, skb, b);
+
+As a result, tipc_disc_rcv() copies peer_id from the unchecked payload
+when caps include TIPC_NODE_ID128.
+
+Because prevnode is bound to ehdr->addr, this only affects the sender's
+own records: the link name built in tipc_link_create(), and the id
+comparison in tipc_node_try_addr().
+
+Would rejecting an inner LINK_CONFIG unless ehdr->user == LINK_CONFIG
+match the TX side invariant?
+
+> +			goto free_skb;
+> +		}
+> +	}
+
+[ ... ]
+
+> diff --git a/net/tipc/link.c b/net/tipc/link.c
+> index ce6739d6cbba6..2c76dea6d6f15 100644
+> --- a/net/tipc/link.c
+> +++ b/net/tipc/link.c
+> @@ -1247,6 +1247,13 @@ static bool tipc_data_input(struct tipc_link *l, struct sk_buff *skb,
+>  	struct sk_buff_head *mc_inputq = l->bc_rcvlink->inputq;
+>  	struct tipc_msg *hdr = buf_msg(skb);
+>  
+> +	if (unlikely(TIPC_SKB_CB(skb)->decrypted &&
+> +		     msg_prevnode(hdr) != l->addr)) {
+
+[Severity: Medium]
+Does this build with CONFIG_TIPC_CRYPTO=n? In struct tipc_skb_cb, the
+decrypted bit is declared only under the ifdef:
+
+net/tipc/msg.h:
+		struct {
+			u8 validated:1;
+#ifdef CONFIG_TIPC_CRYPTO
+			u8 encrypted:1;
+			u8 decrypted:1;
+    ...
+#endif
+
+TIPC_CRYPTO is a separate optional bool. With CONFIG_TIPC=y or m and
+CONFIG_TIPC_CRYPTO=n, this looks like it fails with "struct tipc_skb_cb
+has no member named 'decrypted'".
+
+The other users of ->decrypted are guarded: the MSG_CRYPTO case later in
+this function and the check in tipc_rcv() both sit inside #ifdef
+CONFIG_TIPC_CRYPTO. The patch is also tagged Cc: stable, so the build
+break would reach the stable trees.
+
+> +		pr_warn_ratelimited("Dropping encrypted message with invalid source\n");
+> +		kfree_skb(skb);
+> +		return true;
+> +	}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213135409.3851810-2-Jeremy.Jean%40oss.cyber.gouv.fr
