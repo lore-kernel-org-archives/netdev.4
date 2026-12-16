@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427997;
-	b=LENPgNWvpOUTIxPYxkw/SvV0D4kpT4ZcJ90tj278Oh/M3OEczsg4/x4W6Bd2vFzC20Nm
-	 5MXKGdeKymZRi2mXLR4Sp2sdAlHWMkcYfAY65LNPf0hYz0nSjFVsT2MMyXgkYu0aI86mV
-	 lgP9NUDnZvTx+5oFajLQWQUuF7XPiJQaEzNat91kgm02tScColIiwJYpjDGpmhdDV5EnI
-	 IFSZMCBqIwKM8dYqHpLWmVVQiiPcxJxUso8MLtbvizxcvzvr/+lXim4Y2PBj40XxtClgd
-	 Ur+oaHQwE/8RT1i+2Ip4HBU7Eh5xn7oPkKbCthuBOUINYS3iiPUn+5VeimQeE69ohvg==
+	t=1797427998;
+	b=WtqVlXMAxOrX7LoFtjDyno/EGDplAUZb+NymRmOePQHJem2jqdnh9JlO/KnLnWUGMQdi
+	 j8S8c7sG2bHWaR8jMO/NbGS0P++J+QFxEMmURze0s0Jbx2WcovIdaTUO8OTfiOP5ft35O
+	 9WgDwCyLwPKlLGQQJnvfvV74K3gARoymPMIHuIoYgrhvoP7FMIzpR9y6PfDI7aH/Ogqqr
+	 lD4itPJXU7G5ES1TIWakf3JedzprACciPjjGRnkf4V4X9OgrVZtE7nMMzoJsxTIy6h0Ke
+	 FWoUiGfumvrdY+zpHsSF1BKpCWIUQW0+OoibPeMYyqOfIozXBUpuWossakFbkF0bL5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427998;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jVzLPjTXL4DtHom9pTpk65zkWx7YaSosSZIraaxAGSY=;
-	b=xWFIVrIolUWIIvLeUiZDLwlF4LNZ21ifHwlITklK7gmPaD9Dt1XerOws0QZKte4C/GHx
-	 1Og8tjzl6k6WHNowmvgKhCLN0YShkhIgEz1YDYP53kfJ5srqUqXI+hn+B5LAITZZ7I+m/
-	 FCpcjWS/bYolVVO4eFv83xbXIUSDO6bf2yk2mYEZN/0bQaAxDEzwCr6JvkZBlGNC9Zwwd
-	 uO0FT5uAlMKdy9pjdeWYavD/AWm7LT4BrvfehS/z+Q4RSU7km0BhZT1OGgT9YazQ1c6Is
-	 n+vKGOqVL0Xi85ZwlPPd+SNqfRg9Ig5ep97WkdRnioGn34f0XXWbW8blXCMy3N3MfyA==
+	bh=x5lH84FbXNbjYdUvGVr/IUvWsHPPa1zpdFt4GVMIVX8=;
+	b=nhoWcR23U//26mm1lTKPPw1RjQ0yWAxydOx+RGxfnYb2N3BIhnMVsiVm3AmzRXfIAHRa
+	 1EugawGmd0mygkhYG2Ur2BjReI2mHGOWQVu/AcmZQA+ty8HV59kRbbYkwWBpQVdzn+grt
+	 JPVj/sTVnigNLmU+tjOA0JhFYfRYMvlReltP25ceC6wgh6T9FNeBE64lN8L+WrumnAv/x
+	 cYTab6v62PFYomBc+g+hznoKmLqbvfIzfvvEy+HrDAn2a6eWcyv3sojtlQlO0pf2k7w3M
+	 CfansgibzXx2Sz3ZWNXTG+4Dq7KXZXwUB1Rrh+Env21qCQ3X8PCFKxpgVer4aWYfxmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=wLg9vvWp;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=M6Tc1k0L;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8BB606A327
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8BB606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D57606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:33:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D57606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=wLg9vvWp
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94b067cc4bdso252125385a.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:33:16 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=M6Tc1k0L
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-93f2049ea7aso132517085a.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:33:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797427996; x=1798032796; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1797427997; x=1798032797; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jVzLPjTXL4DtHom9pTpk65zkWx7YaSosSZIraaxAGSY=;
-        b=wLg9vvWpB8LCy7VGHctWZDK3m2locN+cbyAA+RFIEee1i2EpI1fUVAZvKH2xhDQKAX
-         +UsvggEIidVTa9VEk0gMsSeqX7ORmwXE1xiNo9JhRbgv927Op3VPxprBwoBo17Fv/r4Y
-         EprjXlCTS+V3H6pwFN8AzkWaSUhxprpqQR++k=
+        bh=x5lH84FbXNbjYdUvGVr/IUvWsHPPa1zpdFt4GVMIVX8=;
+        b=M6Tc1k0Lk4SDOCRtvZ1GXij0+a4yTndYyK6qWzA4jp52c4DcwrX6iogitqVNiSrxDJ
+         x6iisLhrp2knD7lqttfZM/7bOqNuSqzEvr5R+z4Q764BCabpsQAduCgQ+7f8iQdGoYvD
+         pHxArtU+NKRYSD/E3iPvWnlRFnTkZk2ZE+j2o=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797427996; x=1798032796;
+        d=1e100.net; s=20260707; t=1797427997; x=1798032797;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jVzLPjTXL4DtHom9pTpk65zkWx7YaSosSZIraaxAGSY=;
-        b=f2OvOev+uVVLVMVkrmI8UNzW1Ektid0QUnHYc3lzrw+JLGEHy68NMpFl2OArHZu+MA
-         YRCsSLK7uqlbZIvgtIee64+EOBPMX+PVE3sM5bgOjaPPE+unFDV34YEG0sm9DYla4N44
-         hEZPJJp2h3zsT6PwUPLKEzz7Xxf+1JMy4YZ/gnAu4sWfPjWl/m5d9973M46wdYoYMANm
-         OpaoxVcR7D12QSDJBoJW2hSEdV0pkkHY+rV3pINUlJKpJzu6KMdqbpVhWxBBzn31KOy+
-         F8O2cM5IaDQVwo+CqkgeIAAqIHj46IlDc9UkDSA5245ugKz4GDa3MpFoWCyeGLU6iFMd
-         A+Uw==
-X-Gm-Message-State: AB4q+uEw42b//wvSfgMuAD4dNoe1U+9XnLn4yDiOediSaZF5pD1q9t4M
-	zWCWLwamwJIyeUVBDdtLgVmXXGorq7DGmjyf6Za702zVcBYKzA8jz+EfLhIfelRc1jJBFbXrw/w
-	SwTezuQ==
-X-Gm-Gg: AZFdTZfFMBUXIgnjUyRbyXhyG3LOmHxlXZ33UN5n5t+ABcJ02y3gcOpJjPrapwpFmKC
-	uSkWo0da09moTeWADsyM5nja9Z7tce8iTP6dRhkgN9szym9nEgd6J4XQMCojeM69gzCuFNnW27y
-	BsYrs3qRcr+II+PmH4+Y/yTtjveIv9X5URD59C7P74qxu09J8fuFudq1PN6eBwnZ9k0iltNtcj3
-	HSkg02XY2a9yLwUj9TMB0gFV4tUGMMDXdFCnTLCgKrlickoRIwUyIQGcB5PrZBLtaGmfF6QvmhO
-	82OSSKD39EZ5yU8qudLKGdBH6i6ut5w/E+TTF47WDYokkMp9R7Ko5rDORgqmyU9rUVA3HVDbWlS
-	LYyGd3PoymcILy0jKTAdkDyqHqHsJUWh5WijVH4yRhvdHuaBCOCoeqVP3IszaEqg178HFyh3QbT
-	E7oiJYpV7AH7TRbEKjSigfBvfmmfle6LCvGJRIh9U6N0QTHrkR7AV1HdKM9Xps4m1bu4zg0DcYf
-	0B7BummhbWyrYnwSqCSh7jmVbAoU/ax0ijjk20FGOQkIWUlcAK7pnWWQKwPqSkbJxjcEqFx8DBK
-	Z31Z6UvamKfS36iwKUQOHA/1xH0lYGHkMuV6B8PgAyVHQkbmjIjpYlZMyV3JzjBol3Gb5be0ZHV
-	3tpjeNR7q4h29EcxHiehpwUOb5V3XkP5N91SmV6Lg6omrzwOamEodN7iEfsU+pluMJl+tllpe3V
-	dwAOSel7T1TkxXNa7oD1Dqsg==
-X-Received: by 2002:a05:620a:a29b:20b0:949:57b4:387a with SMTP id af79cd13be357-94d466b9572mr340098185a.36.1797427995934;
-        Wed, 16 Dec 2026 05:33:15 -0800 (PST)
+        bh=x5lH84FbXNbjYdUvGVr/IUvWsHPPa1zpdFt4GVMIVX8=;
+        b=cdtY0B2QyRj0Tg+SqL6cKTAtHVTFJzOg8uO1xNyPSwUF8IDvwS4C4kNCBo44dCwm39
+         H5yQwOZL/+5GUaur+gPE0exlSHzgJy0Yv2geCwxlL7c+WIAxumSE6qgvh20sHEvEbGkv
+         KHxcpaWa8MlsOP7yQDwoY3ooA+W/d12nufN3i4CaIjMoI0J5RK4dHJqHCsZuuFZrYMx2
+         aLPBT2ZlPsavZLS9GCWHAhqZJZI1MOoYRYky4PpJzPGDOeMqieqkq0GWry9aIRpaH1GX
+         5zu0wxWFKXvtfz+GfaBDjG6wFyZtq9zU9ZatIZbV032iywKgILWGCQ+wiTqVcCv9+/vG
+         oRKg==
+X-Gm-Message-State: AB4q+uGlGveILdbnPDytw/eD3U+xr073RUJboRIzlH3KOxIxogP05nYO
+	/qlByuY876ebOBDCJiF788gDRJOcLpOaUUg/PZEutP8nmiwTwdpQkhI3W8B5xnbB/DaVzKWSQZl
+	eMXcZYA==
+X-Gm-Gg: AZFdTZc9U7g8eszz+m/ly+Aoql+kn+HH5f5Dg9Qgj5sRnoI429NBSnAYlkfQSs6KNM8
+	+Ji6awEd33hnnfH+ginnLEYmcgKsqLtc/0NBFS9Y/RhIYDSXzfBfxH2tM4F+IgXZOliUIMdHoLR
+	AxIlpjhTqnX4Tj1+mJ5IGksaMfnkESzwwu329CMlgydLp9w58tYE163OxS6WZDxlSVP/BBMWEmP
+	triiWxJVrR9+NcMYv31flSXSwv9bzzeLUgzZ9YpjkdMQ6vU12LqvMsBpQUkyIhn7MdwTrwumr/7
+	jcEaRjwfCLqvq7NSUjlu+O+Z7Qs+7nEZHYcsGbZnDLxpi63j+MHgngII/VRqsrTys3Zhc70XlUm
+	Lg5Yg6Ps2fX5/SYkg+h8L3RVt1vHJfwzh8BJ3ZM9witxUqUQN2TecKpH7lsi645i+H8l8FR+Tel
+	oYAhxnwa5ek41LT1LUf1gS43mOF88S6Mm/HzT/N/eF3sJ44LCGerQGF1KqTUX28y53NB+9vg4V9
+	y3ihxBjwhdjVQ/nik+0RE+ke+x4M3jCgmN8QtEqCbwDS4Ydz9W7bPzHS6NsM17qHRCZrD5yUJkJ
+	se+Jhb9Jli3tJShLwjXnmIGalXVwzoOnSskEB8aolFwf/NJzNXTC1eUAxMwad/qD9REvGcTmPUR
+	e2SLcI5RUi9b7lp366Qu5hfW93E6C76rdlaWwq95Cy3kiKcv8syCKhykR9hwkOzyOWb9HwOb1TS
+	K+TR+BpbDfP+Iht5c2FpEm
+X-Received: by 2002:a05:620a:2681:b0:949:bba7:5708 with SMTP id af79cd13be357-94d8071d6c6mr356564185a.56.1797427997118;
+        Wed, 16 Dec 2026 05:33:17 -0800 (PST)
 Received: from tg.tail33bf8.ts.net ([174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ab75e19sm180980985a.4.2026.12.16.05.33.14
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ab75e19sm180980985a.4.2026.12.16.05.33.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:33:15 -0800 (PST)
+        Wed, 16 Dec 2026 05:33:16 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Victor Nogueira <victor@mojatatu.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	=?UTF-8?q?G=C3=A1bor=20Fejes?= <fejes@inf.elte.hu>,
-	shaos <shawnq1@163.com>,
-	Victor Nogueira <victor@mojatatu.com>
-Subject: [PATCH net-next v3 7/8] net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
-Date: Wed, 16 Dec 2026 08:31:55 -0500
-Message-ID: <SER-FAOP.v3.r0.20261216075206-7@mojatatu.com>
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH net-next v3 8/8] selftests: tc-testing: cover failed changes that must not commit
+Date: Wed, 16 Dec 2026 08:31:56 -0500
+Message-ID: <SER-FAOP.v3.r0.20261216075206-8@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
 References: <SER-FAOP.v3.r0.20261216075206@mojatatu.com>
@@ -109,270 +103,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reported by shaos <shawnq1@163.com> with a reproducer, which was verified
-in our test environment.
+Add cases for the fq, fq-pie, htb, fw and taprio change paths. Each sends
+a request that the kernel must reject and asserts that the live state is
+unchanged: an out-of-range bucket log, an immutable flow count, a class
+delete that is still referenced by a filter, a failed fw add that must
+not install its mask, and a rejected per-TC max-sdu that the next
+schedule must not inherit. They fail on an unpatched kernel and pass with
+the series' fixes.
 
-The issue:
-taprio_parse_tc_entries() writes the parsed per-TC max-sdu and fp values
-back to the qdisc before taprio_change() has finished validating the
-request. On software taprio, a change that asks for a preemptible TC is
-rejected with -EOPNOTSUPP after the fp was stored, so every later change
-that does not explicitly reset that TC to express is rejected the same
-way. A max-sdu that arrives with a request that fails later (schedule,
-clock-id, offload or start-time validation) is stored too, and the next
-successful schedule that omits the TC entry silently applies it.
-
-The Fix:
-Have the parse helper fill caller-owned arrays and pass them to the
-schedule computation and to the offload enable, so the new schedule is
-built without touching the live qdisc. Reject the txtime-delay attribute
-before the offload programs the device, and store the per-TC values at the
-commit point, after the start time has been validated. No check that can
-reject a full-offload change is left between the offload and the commit,
-so a failed change leaves the qdisc and the device with the same values.
+The remaining members need a raw netlink request rather than a tc
+command (a malformed size table and a gred vq count that iproute2
+rejects), so they are covered by the series' reproducers.
 
 Conditions to recreate the bug:
-On software taprio, send a change whose TC entry asks for max-sdu 100
-together with an empty schedule. The request fails with -EINVAL, but the
-next valid schedule that omits the TC entry limits that queue to 100
-bytes and drops larger frames. The fp half shows up as a change asking
-for a preemptible TC: it is rejected with -EOPNOTSUPP, and every later
-change that does not reset that TC to express is rejected too. Needs
-CAP_NET_ADMIN in the qdisc's network namespace; unshare -Urn is enough.
+Run the new cases against an unpatched kernel: 9c28 and 244e report the
+limit changed after the rejected request, 08bb reports the retry
+succeeding, the fw case reports the mask installed, and the taprio case
+reports the next schedule inheriting the max-sdu of the rejected change.
+The fq, fq_pie, htb and fw cases need CAP_NET_ADMIN in a network namespace
+(unshare -Urn is enough). The taprio case needs root in the initial user
+namespace and CONFIG_NETDEVSIM=y to create its netdevsim device. No traffic
+is required.
 
-Fixes: a54fc09e4cba ("net/sched: taprio: allow user input of per-tc max SDU")
-Fixes: a721c3e54b80 ("net/sched: taprio: allow per-TC user input of FP adminStatus")
-Reported-by: shaos <shawnq1@163.com>
-Link: https://lore.kernel.org/netdev/20261022144820.66976-1-shawnq1@163.com/
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v1.r1.20261210035509-7%40mojatatu.com
+Link: https://sashiko.dev/#/patchset/SER-FAOP.v2.r0.20261215052557-8%40mojatatu.com
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v2.r0.20261215052557-8%40mojatatu.com
 Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
 ---
- net/sched/sch_taprio.c | 93 ++++++++++++++++++++++++------------------
- 1 file changed, 53 insertions(+), 40 deletions(-)
+v2 -> v3:
+- 85b3: wait for the taprio admin schedule to be promoted before the
+  dump, with the case depending on jq for the wait script, so the verify
+  cannot race the hrtimer and falsely pass on an unpatched kernel
+  (Sashiko review of the v2 posting).
+- document that the taprio case needs root in the initial user namespace
+  and CONFIG_NETDEVSIM=y to create its netdevsim device (Sashiko review
+  of the v2 posting).
+- Considered comments from Sashiko on the v2 posting:
+  https://sashiko.dev/#/patchset/SER-FAOP.v2.r0.20261215052557-8%40mojatatu.com
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v2.r0.20261215052557-8%40mojatatu.com
 
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 5a1dca9d5e9d..0bb9edb21a7c 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -292,12 +292,13 @@ static int duration_to_length(struct taprio_sched *q, u64 duration)
- }
- 
- /* Sets sched->max_sdu[] and sched->max_frm_len[] to the minimum between the
-- * q->max_sdu[] requested by the user and the max_sdu dynamically determined by
-+ * maximum SDU requested by the user and the max_sdu dynamically determined by
-  * the maximum open gate durations at the given link speed.
-  */
- static void taprio_update_queue_max_sdu(struct taprio_sched *q,
- 					struct sched_gate_list *sched,
--					struct qdisc_size_table *stab)
-+					struct qdisc_size_table *stab,
-+					const u32 *user_max_sdu)
- {
- 	struct net_device *dev = qdisc_dev(q->root);
- 	int num_tc = netdev_get_num_tc(dev);
-@@ -307,7 +308,7 @@ static void taprio_update_queue_max_sdu(struct taprio_sched *q,
- 	int tc;
- 
- 	for (tc = 0; tc < num_tc; tc++) {
--		max_sdu_from_user = q->max_sdu[tc] ?: U32_MAX;
-+		max_sdu_from_user = user_max_sdu[tc] ?: U32_MAX;
- 
- 		/* TC gate never closes => keep the queueMaxSDU
- 		 * selected by the user
-@@ -1509,11 +1510,11 @@ static int taprio_dev_notifier(struct notifier_block *nb, unsigned long event,
- 		rcu_read_lock();
- 		oper = rcu_dereference(q->oper_sched);
- 		if (oper)
--			taprio_update_queue_max_sdu(q, oper, stab);
-+			taprio_update_queue_max_sdu(q, oper, stab, q->max_sdu);
- 
- 		admin = rcu_dereference(q->admin_sched);
- 		if (admin)
--			taprio_update_queue_max_sdu(q, admin, stab);
-+			taprio_update_queue_max_sdu(q, admin, stab, q->max_sdu);
- 		rcu_read_unlock();
- 
- 		break;
-@@ -1676,6 +1677,7 @@ static void taprio_cleanup_broken_mqprio(struct taprio_sched *q)
- static int taprio_enable_offload(struct net_device *dev,
- 				 struct taprio_sched *q,
- 				 struct sched_gate_list *sched,
-+				 const u32 *max_sdu, u32 *fp,
- 				 struct netlink_ext_ack *extack)
- {
- 	const struct net_device_ops *ops = dev->netdev_ops;
-@@ -1694,7 +1696,7 @@ static int taprio_enable_offload(struct net_device *dev,
- 
- 	if (!caps.supports_queue_max_sdu) {
- 		for (tc = 0; tc < TC_MAX_QUEUE; tc++) {
--			if (q->max_sdu[tc]) {
-+			if (max_sdu[tc]) {
- 				NL_SET_ERR_MSG_MOD(extack,
- 						   "Device does not handle queueMaxSDU");
- 				return -EOPNOTSUPP;
-@@ -1713,10 +1715,10 @@ static int taprio_enable_offload(struct net_device *dev,
- 	mqprio_qopt_reconstruct(dev, &offload->mqprio.qopt);
- 	offload->mqprio.extack = extack;
- 	taprio_sched_to_offload(dev, sched, offload, &caps);
--	mqprio_fp_to_offload(q->fp, &offload->mqprio);
-+	mqprio_fp_to_offload(fp, &offload->mqprio);
- 
- 	for (tc = 0; tc < TC_MAX_QUEUE; tc++)
--		offload->max_sdu[tc] = q->max_sdu[tc];
-+		offload->max_sdu[tc] = max_sdu[tc];
- 
- 	err = ops->ndo_setup_tc(dev, TC_SETUP_QDISC_TAPRIO, offload);
- 	if (err < 0) {
-@@ -1906,24 +1908,17 @@ static int taprio_parse_tc_entry(struct Qdisc *sch,
- }
- 
- static int taprio_parse_tc_entries(struct Qdisc *sch,
--				   struct nlattr *opt,
-+				   struct nlattr *opt, u32 *max_sdu, u32 *fp,
- 				   struct netlink_ext_ack *extack)
- {
- 	struct taprio_sched *q = qdisc_priv(sch);
- 	struct net_device *dev = qdisc_dev(sch);
--	u32 max_sdu[TC_QOPT_MAX_QUEUE];
- 	bool have_preemption = false;
- 	unsigned long seen_tcs = 0;
--	u32 fp[TC_QOPT_MAX_QUEUE];
- 	struct nlattr *n;
- 	int tc, rem;
- 	int err = 0;
- 
--	for (tc = 0; tc < TC_QOPT_MAX_QUEUE; tc++) {
--		max_sdu[tc] = q->max_sdu[tc];
--		fp[tc] = q->fp[tc];
--	}
--
- 	nla_for_each_nested_type(n, TCA_TAPRIO_ATTR_TC_ENTRY, opt, rem) {
- 		err = taprio_parse_tc_entry(sch, n, max_sdu, fp, &seen_tcs,
- 					    extack);
-@@ -1931,12 +1926,9 @@ static int taprio_parse_tc_entries(struct Qdisc *sch,
- 			return err;
- 	}
- 
--	for (tc = 0; tc < TC_QOPT_MAX_QUEUE; tc++) {
--		WRITE_ONCE(q->max_sdu[tc], max_sdu[tc]);
--		WRITE_ONCE(q->fp[tc], fp[tc]);
-+	for (tc = 0; tc < TC_QOPT_MAX_QUEUE; tc++)
- 		if (fp[tc] != TC_FP_EXPRESS)
- 			have_preemption = true;
--	}
- 
- 	if (have_preemption) {
- 		if (!FULL_OFFLOAD_IS_ENABLED(q->flags)) {
-@@ -1952,7 +1944,7 @@ static int taprio_parse_tc_entries(struct Qdisc *sch,
- 		}
- 	}
- 
--	return err;
-+	return 0;
- }
- 
- static int taprio_mqprio_cmp(const struct net_device *dev,
-@@ -1983,6 +1975,7 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
- 			 struct netlink_ext_ack *extack)
- {
- 	struct qdisc_size_table *stab = rtnl_dereference(sch->stab);
-+	u32 max_sdu[TC_QOPT_MAX_QUEUE], fp[TC_QOPT_MAX_QUEUE];
- 	struct nlattr *tb[TCA_TAPRIO_ATTR_MAX + 1] = { };
- 	struct sched_gate_list *oper, *admin, *new_admin;
- 	struct taprio_sched *q = qdisc_priv(sch);
-@@ -2033,7 +2026,12 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
- 	if (err < 0)
- 		return err;
- 
--	err = taprio_parse_tc_entries(sch, opt, extack);
-+	for (i = 0; i < TC_QOPT_MAX_QUEUE; i++) {
-+		max_sdu[i] = q->max_sdu[i];
-+		fp[i] = q->fp[i];
-+	}
+ .../tc-testing/tc-tests/filters/fw.json       | 23 ++++++++++++++++++
+ .../tc-testing/tc-tests/qdiscs/fq.json        | 15 ++++++++++++
+ .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 15 ++++++++++++
+ .../tc-testing/tc-tests/qdiscs/htb.json       | 18 ++++++++++++++
+ .../tc-testing/tc-tests/qdiscs/taprio.json    | 24 +++++++++++++++++++
+ 5 files changed, 95 insertions(+)
+
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
+index a9b071e1354b..f96ae95f9d72 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
+@@ -1392,5 +1392,28 @@
+         "teardown": [
+             "$TC qdisc del dev $DEV1 parent root drr"
+         ]
++    },
++    {
++        "id": "a1f7",
++        "name": "Failed fw add with a mask must not install the mask",
++        "category": [
++            "filter",
++            "fw"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 handle 1: root prio",
++            "$TC filter add dev $DEV1 parent 1: protocol ip prio 1 fw"
++        ],
++        "cmdUnderTest": "sh -c '$TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 5/0xff fw indev nonexist0; $TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 6 fw classid 1:2'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 parent 1:",
++        "matchPattern": "handle 0x6 classid 1:2",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 handle 1: root"
++        ]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+index 24faf4e12dfa..b2497dcf018a 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+@@ -399,5 +399,20 @@
+         "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 1p",
+         "matchCount": "1",
+         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
++    },
++    {
++        "id": "9c28",
++        "name": "Change FQ with an invalid bucket log keeps the limits unchanged",
++        "category": ["qdisc", "fq"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root fq limit 10000 flow_limit 100"
++        ],
++        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq limit 5555 flow_limit 6666 buckets 1",
++        "expExitCode": "2",
++        "verifyCmd": "$TC qdisc show dev $DUMMY",
++        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p flow_limit 100p",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+index 229fe1bf4a90..dcecaaa22e5d 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+@@ -40,5 +40,20 @@
+         "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 1p",
+         "matchCount": "1",
+         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
++    },
++    {
++        "id": "244e",
++        "name": "Change FQ-PIE with an immutable flow count keeps the limit unchanged",
++        "category": ["qdisc", "fq_pie"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root fq_pie limit 10240 flows 1024"
++        ],
++        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq_pie limit 123 flows 1",
++        "expExitCode": "2",
++        "verifyCmd": "$TC qdisc show dev $DUMMY",
++        "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 10240p",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
+index cab745f9a83c..aadbb1a00add 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
+@@ -257,5 +257,23 @@
+         "matchCount": "0",
+         "teardown": [
+         ]
++    },
 +
-+	err = taprio_parse_tc_entries(sch, opt, max_sdu, fp, extack);
- 	if (err)
- 		return err;
- 
-@@ -2088,10 +2086,37 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
- 	if (err < 0)
- 		goto free_sched;
- 
--	taprio_update_queue_max_sdu(q, new_admin, stab);
-+	taprio_update_queue_max_sdu(q, new_admin, stab, max_sdu);
-+
-+	/* The offload below programs the device; reject an attribute that this
-+	 * mode cannot apply before it runs, so a failed change never leaves the
-+	 * device and the qdisc in different states.
-+	 */
-+	if (tb[TCA_TAPRIO_ATTR_TXTIME_DELAY] &&
-+	    !TXTIME_ASSIST_IS_ENABLED(q->flags)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "txtime-delay can only be set when txtime-assist mode is enabled");
-+		err = -EINVAL;
-+		goto free_sched;
-+	}
-+
-+	/* Compute and validate the start time against the pending schedule and
-+	 * the qdisc before the offload below programs the device, so no check
-+	 * that can reject a change is left between the offload and the commit.
-+	 */
-+	err = taprio_get_start_time(sch, new_admin, &start);
-+	if (err < 0) {
-+		NL_SET_ERR_MSG(extack, "Internal error: failed get start time");
-+		goto free_sched;
-+	}
-+
-+	err = taprio_validate_start_time(q, new_admin, start, extack);
-+	if (err)
-+		goto free_sched;
- 
- 	if (FULL_OFFLOAD_IS_ENABLED(q->flags))
--		err = taprio_enable_offload(dev, q, new_admin, extack);
-+		err = taprio_enable_offload(dev, q, new_admin, max_sdu, fp,
-+					    extack);
- 	else
- 		err = taprio_disable_offload(dev, q, extack);
- 	if (err)
-@@ -2100,16 +2125,9 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
- 	/* Protects against enqueue()/dequeue() */
- 	spin_lock_bh(qdisc_lock(sch));
- 
--	if (tb[TCA_TAPRIO_ATTR_TXTIME_DELAY]) {
--		if (!TXTIME_ASSIST_IS_ENABLED(q->flags)) {
--			NL_SET_ERR_MSG_MOD(extack, "txtime-delay can only be set when txtime-assist mode is enabled");
--			err = -EINVAL;
--			goto unlock;
--		}
--
-+	if (tb[TCA_TAPRIO_ATTR_TXTIME_DELAY])
- 		WRITE_ONCE(q->txtime_delay,
- 			   nla_get_u32(tb[TCA_TAPRIO_ATTR_TXTIME_DELAY]));
--	}
- 
- 	if (!TXTIME_ASSIST_IS_ENABLED(q->flags) &&
- 	    !FULL_OFFLOAD_IS_ENABLED(q->flags) &&
-@@ -2117,16 +2135,11 @@ static int taprio_change(struct Qdisc *sch, struct nlattr *opt,
- 		hrtimer_setup(&q->advance_timer, advance_sched, q->clockid, HRTIMER_MODE_ABS);
- 	}
- 
--	err = taprio_get_start_time(sch, new_admin, &start);
--	if (err < 0) {
--		NL_SET_ERR_MSG(extack, "Internal error: failed get start time");
--		goto unlock;
-+	for (i = 0; i < TC_QOPT_MAX_QUEUE; i++) {
-+		WRITE_ONCE(q->max_sdu[i], max_sdu[i]);
-+		WRITE_ONCE(q->fp[i], fp[i]);
- 	}
- 
--	err = taprio_validate_start_time(q, new_admin, start, extack);
--	if (err)
--		goto unlock;
--
- 	setup_txtime(q, new_admin, start);
- 
- 	if (TXTIME_ASSIST_IS_ENABLED(q->flags)) {
++    {
++        "id": "08bb",
++        "name": "Failed deletion of a class referenced by a class-block filter keeps the class",
++        "category": ["qdisc", "htb"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root htb",
++            "$TC class add dev $DUMMY parent 1: classid 1:1 htb rate 1mbit",
++            "$TC filter add dev $DUMMY parent 1:1 protocol ip basic classid 1:1"
++        ],
++        "cmdUnderTest": "sh -c '$TC class del dev $DUMMY classid 1:1; $TC class del dev $DUMMY classid 1:1'",
++        "expExitCode": "2",
++        "verifyCmd": "$TC class show dev $DUMMY",
++        "matchPattern": "class htb 1:1",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
+index cd19d05925e4..10e31ba789f0 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
+@@ -328,5 +328,29 @@
+             "$TC qdisc del dev $ETH root",
+             "echo \"1\" > /sys/bus/netdevsim/del_device"
+         ]
++    },
++    {
++        "id": "85b3",
++        "name": "Change taprio with an empty schedule and max-sdu keeps max-sdu unchanged",
++        "category": [
++            "qdisc",
++            "taprio"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "dependsOn": "echo '' | jq",
++        "setup": [
++            "echo \"1 1 8\" > /sys/bus/netdevsim/new_device",
++            "$TC qdisc add dev $ETH root handle 1: taprio num_tc 3 map 2 2 1 0 2 2 2 2 2 2 2 2 2 2 2 2 queues 1@0 1@1 1@2 base-time 1000000000 sched-entry S 01 300000 clockid CLOCK_TAI"
++        ],
++        "cmdUnderTest": "$TC qdisc change dev $ETH root handle 1: taprio max-sdu 0 111 0",
++        "expExitCode": "2",
++        "verifyCmd": "bash -c \"$TC qdisc change dev $ETH root handle 1: taprio sched-entry S 01 300000 clockid CLOCK_TAI && ./scripts/taprio_wait_for_admin.sh $TC $ETH && $TC qdisc show dev $ETH\"",
++        "matchPattern": "tc 3 map 2 2 1 0 2 2 2 2 2 2 2 2 2 2 2 2.*max-sdu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nfp E E E E E E E E E E E E E E E E",
++        "matchCount": "1",
++        "teardown": [
++            "echo \"1\" > /sys/bus/netdevsim/del_device"
++        ]
+     }
+ ]
 -- 
 2.43.0
 
