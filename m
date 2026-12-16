@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797457995;
-	b=WHh0dCYX8MUM9TWis+ZTh7uvW5GaVEZLx0/uk8dTk8FwttgUKDykZ6e6/t+DZdaVhPRZ
-	 yaFPmRgVBI8GYEcIhIwlCiL15yIk/ObCwnHfGggqNmSO0tS7LIA5Tm2Jf9uS9QYwl6jzc
-	 7bb1usen7ieg/VGAlxBtcaeeVgZVwwHVhEMCuaU4o2DQKpHx+Jot/UOluNfnXPicJ8ppP
-	 y6Nk5SOdpLoxt1w0ovW3uNPfWTDDjiLSjdezIlr8AT6DcnWR/yOGlq14+lsOlmL/5JvBD
-	 89CoVJ+jqIoFNwUTBGKajmZkLAuN2lDrDsvwy4/M5pjIad8RKXM2eEjDP7CTgw1S8qQ==
+	t=1797458529;
+	b=i+znW3Q94zd3rcE7BA5XxpJP/mjcygwQm8IuqSL0I1JiRsrt5BnrRu7DRPjSYqWDh/Cn
+	 spwsbE3vXE4z9Ro4RWX3mDgHOP7Q5O5G4UeetK6xlrE6D6q92dxpl6uJReQ/cfSTjefFs
+	 uT8n8T43SjOezuFB9AXPymNrD+ax8dGBP5WVg7of9Kj0NnuiuEY3Dw1JMUyPIYuA27Wsn
+	 nRTgNdlQGy1MAIc5KfsOWGJNbCvWMqCNxXEDF3omlnztS1I5cGvBd8271hKjU4LNFtjy9
+	 +yT99WOB5QnnUK3852p/dTH2LesRaYcI2thZ2pO+axRbMG3Q/DBVGfF8UCm+goAlzTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Mjxrpsg8PMkpfAaTCcfEdecnbP1qh7zWgPo8pUxz6cc=;
-	b=wZjqjEMl+gzkxNIHFvApS0mVkno6ur2kRtBElgVAZ0f0LpsX9A30OGNp9MV4XB+OWtJM
-	 8WRh2nW/8Rknvf+llg0hFsimjiHUcAj1GqXa2YzxcDEeN/cJVfMWePb3RKyZlri0ql2ax
-	 06RYUZdmQlYz+Ai2p5HHsUsrqZDgCjUO9jtvLgwz3J0jEBKrHitgqJToQY2qTMttvIbJZ
-	 6VWdWN+XCeisPrBZqzdo7kb4UcF7Um74vyTrr0kVX1KpF7+5+eQr2H+ytxNFeGLI8HKtR
-	 XWXxhHQT8ZB8Ywjk4qjdQXMK8lzTWS2/yxcVXtDn8hy4TD54hXqFzBIlSiyojYchjuQ==
+	bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
+	b=KG0wzX8IIdyvcAKaPAkaP+8LdAnvGaAxnYp0YrsH9/203BgigBIZ5FYCMi0WoA40df0C
+	 ihghAmkmSZuA6w/EJ9NyT5JucXfLdhXNMlsHeQjslby874M7aTaIvRKGz0pWWeKj2zkOd
+	 bgHUSxfNvhJ6G6Vlm3rn3pcSPcAvCRMlI6yVgDdpOwo8i9aU+i/4ibSKbpSAPKMrwDdKn
+	 al/JWv8UmPdeNi6lM4Z16mLSxvFJnZAB/cHtl87HZepWz3FHjlWhHOzPpjQLPQhpv8Wdj
+	 i9YIm4+wzne5Ts16ls1oxAUNBr/SvSYOfjCz0JKSFD1XdKs0YcoCXGoKC/Qshf9JCEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=everpuredata.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=I73eAuMY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=zUI+nSH2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.180
+Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7240F606A337
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 21:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7240F606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F371B606A320
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F371B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=I73eAuMY
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a1861ba29dso375162241.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:53:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797457991; cv=none;
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=zUI+nSH2
+Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f0207f83a3so343538e0c.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:02:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797458527; cv=none;
         d=google.com; s=arc-20260327;
-        b=K0REAUsiw0fpf8oipkzLxTHel5UhNSwM2OcINkrylBrDJO8atNUAg9xDQvjfjR1HKv
-         Fn5xkRpRI7QrA5NlGSnaqtwrrBSVQtHmZAhGAsSHL9DzX95d3AoR2d0/5jkYT24XT6mx
-         0zp5x7yyuJpHE5n66iqUm/9HawK3+jBUJsAAQIvzCDtpClGSp8xH4nIKafdtQ+zLhbRy
-         RGPWJh4qGbSXF5VS27YAlN9MOIBmhb4v2JKN9ntjXmWW9GnJn+31rC5uBvkBER62we34
-         ahU2WnBF0eioqc16fYFn0htGIHj4sL0fwp1dQyj9QpnohLVjHIstpMuRAbqKKOuS/R2f
-         qGHg==
+        b=sym8beD+NDTKxwmf36A5vItNF1yWMYHkaLSi63DRmoV2QR8rWJcsVJI7GXjfuOGWXJ
+         PF29PqUGgP6VTKvTsRW9t3I5kn1PwKx3msZImwicwq5RFJV6Xl/clfJimKL0P3VinObF
+         QMnnuGX0PQvDlbpZw3k3mr2fWqlPSn+MDLKLBIsvxzArVU9IBc4hBTkvRGnUxu+MohDj
+         apv4IAz2Szt8eN6lFoZvMIS7/s10JUEPLrhS0CG4z7U6GwlRFlGiQlCs7jvmTXWwpQHC
+         sf4zr3+SrTWJyilX3g5wxSjmUt/xBs+GQ7Zw84eEoT/BicC3X8deH7G1sOEuxzINOcsw
+         A0bQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Mjxrpsg8PMkpfAaTCcfEdecnbP1qh7zWgPo8pUxz6cc=;
+        bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
         fh=OK+zpul97wxrN9QQxxZzTlR4YkfetZP7Od8GWe1ujDY=;
-        b=P8iYlLhDewygv5GEuRlDok7AdEOaa5ODD6Bbh73r2pAXMQ+/mn2YpTzJ6uzPOy6ivE
-         VBfsie8jdbvakwD8leHNLG0+VBp7VjeRrFcOyHhcTi45IR/OmImtvd7JlQnAIge0gsbZ
-         h6DddpwLXYbntY1RK3wpQsXOsP1fkL1oub4YLI0AadcPPVfxKpRNxH+uF8lD9Slu85u6
-         D3P32MOrCjrXSuKW5KiMpkUuswR7baizNazu1ML7pYObwOIq+YYH5ug57iZPs02wSNp5
-         U4mFV6YC+0fzxa6WlPiY0xfLblKf1i+7g0BhB9y59yV5NrhZ0hdM6FjKOwfYOhx5E7L6
-         hAhQ==;
+        b=hadd4UOIo7ZzrFmGk6FHxuA2Jnf1bxws+xBGc+0dVrbjpYxBSYamCusbKkmzD0rXnp
+         V5uzGSp3cS0Y9qeBFsJgoq+0zdy5o+MdSl4vdXDei1XZQbRe2U4x1jqZ/xx1gqdHmBaT
+         1glvZoGu4NhDPm7+sR2xyIPTmihhvBwyYOl0FLMpBrfhFhSssFtDeaYVcgCC21zeHf5p
+         zxhxHQ37DHiAkUCjF7flA9UyEzSgnf+gjoNilqqJX/WY4cfAP805dNPPNJuhGqp0Tz4j
+         A9twawasBazWQZyMhEy6llaN9PzzaRDQ+yATtxBK6SB4Etrhtbu2vwaM6cRMd45ktNAa
+         j6Eg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797457991; x=1798062791; darn=vger.kernel.org;
+        d=everpuredata.com; s=google; t=1797458527; x=1798063327; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Mjxrpsg8PMkpfAaTCcfEdecnbP1qh7zWgPo8pUxz6cc=;
-        b=I73eAuMY572FZFsD84rg13lS9Vr1MWTI1vlm+lwnS25rUlPYAueYfx5pU94EvXxpTN
-         FK1lEyyiRihQsUu/GdeveBd/0IGnjSpXzwsj+7jio/IK/ucpL+94WnLoTZ/huF5nWgi6
-         8ieDwZxgxj+3LExXfV7S4Go1Ix4FX44EfQVSvmcU9HMpABQ2QdRVEJkE8A/1ykU/ej1l
-         0SgzLBiqZ640a7pgCfgyYFsanEMwzls0Rwpu10YgyLh9g7mv/uijIPHdCg8f49Y/cryX
-         zemxppeBT3RmzFDMiFcsssaLWkKv0AxjDh7BvdzT8/AuvNGIlZymM6B/qYZhXcyfQbS2
-         2AnA==
+        bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
+        b=zUI+nSH2bYxikKZzxIE4KxbXDKuDwO65Zm5V3m+UNq+/e+cWcM4rk/9aOF+ZHgfcy/
+         KSN9MW2AQcJqpvlfXJs8u/BeX9M8Z6O37iNYTazj8O9XHCUVJ638pVs+UxPKcs1jeAa2
+         hl30WKhqvv+qbd1oUJGU849eUTS709yQf2yq9YxFGT6XP/bnXemKlay4UelUTwljF1Ht
+         YIUnaZ//JJM16Fe16dV7MAOttCLwoxJsk6zXOVUZ+TtOKy+q+6DscHcAiw5c4Ixvypje
+         +CuRC9m/7+58N84v6q7oWsKAM1hKGx5XH0z6YHttDc5W5hfKL2h5Ctu6mYfLIdk/FkmH
+         Gz7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457991; x=1798062791;
+        d=1e100.net; s=20260707; t=1797458527; x=1798063327;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Mjxrpsg8PMkpfAaTCcfEdecnbP1qh7zWgPo8pUxz6cc=;
-        b=SkmjkIYpALXdXC7RvTDXEA+aGGjLDBTbprF7HZ3ezNd9ftAZbu2fD992kC5zlvc7Ub
-         uY1CbEOjbcQv3k5ZjVgqff82vjfaoN7nhShYR9Zmu7uI/lFK+spLOqS4P+E8RUSFq3Wg
-         pOIcQh31HBseoBMZGhv1Cr9f9NUoQ07fF+y1EoCAgQW6xD+HlAeQm7pt+i6YKo1p6Qlc
-         rZX7xHN3e2n23gzK+5CAGcz78H/wvbEN14gVC1nDgprGffMZa2ppkKwSUaQHWGtdUYkr
-         2K+rYA+gSGmtweb63a+M30/OvpANjZfbL5KIpX7bXAOiMIgtlP5LLnFHa7pQ/R7nQTjV
-         T+tA==
-X-Gm-Message-State: AB4q+uHgTrpB3tbpb0QsXQMvxklzbC/qpg7kI4qvlt6QlDcGAsvX2Fej
-	aCQLKH4qdgHiFBOmADdPi8l6FJhS8rvu1XaF6Z8N6h5Ilf/Sb6xuieA0+AYC4ryBhF+QhS1PwKs
-	H8OuDKVJyBuom2inW0vind0Ct4ddIZAV4qL62aOQVmA==
-X-Gm-Gg: AZFdTZdvurWrMKqyRcFIY8nDRkbgbSq7va9AOVWOrui7o6yWUVylNAowZf+fmuiQIay
-	4KIHXrwUxBUextipBKhRfx4XLyW2VFBPx7m8RMyxVy6xGssiDGSRoTykpgfWfOnIsYTwwC9FuHV
-	KVdIVhJ3OmU9O3PijVgjyiK0rHwQi547ldHSPCacxtpabSrbLc+RNalc5rUaKg5JkIvOM9fLr0l
-	sjmVMnvaj1CuoNB8Ul8DRE4LTdrUZVOcp/JJ0HS7bZTH5e0yoiWLReqvQ6aRbN2ytI2dYcuTkoj
-	tu8B+UDF2JvKN3r77ekUUYso0HtmuVZAk81aunQj60xbh/dDgr7KzMLhEWWgR3fLEgWb7l2JTXE
-	ZEFGHT6zkMRN05U4iIJg/LUw3QpUEA8Aeqe+Jrmzc0KcMMT9N39SKwCMGerL9SujmElYygW9Qw1
-	3Znj4n9mWlRX47mn5a1AbI1Fn5+tdDGtWfwNNCJ4a0t1QytK3dS+yIao5q9U8q1IYaIce8y7Beg
-	bxMNIIrvTOXkj6Bq6BMFtOKI2Focatu2qvmS3nr7nXARIV6BvgsI0BHeFJtdXM6VGI=
-X-Received: by 2002:a05:6102:3f45:b0:7db:7ff1:e2ec with SMTP id
- ada2fe7eead31-7dd5fbd8ac5mr595615137.34.1797457991221; Wed, 16 Dec 2026
- 13:53:11 -0800 (PST)
+        bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
+        b=JuxY7m5V/LD/bNpuFylcZtduJLic3gLz1XFiFqvJLOJDKAoMmyfjTLbYen/zkspK9k
+         t+ELKWGxLa8OVKMD6a6r5FltGdfj6QlScrk2g98QLJ4L1AtnfceShXGVFahwZWs2pGwJ
+         ebPsDQ78Ot6YbUAr2UxnzwJ//40YYfuwQd8h3LALUoNEYgo9cuVVcUIWwgfLaYs/Oic0
+         iarYWAGfmEjCeHxhyywcfwTCQHMeMcYvxbdOpYD2wSP6jE+zq77FLAKCZ4cyHYxtabh+
+         Pobv8XIU0mgJmfw83sC2vKbV2L60kEnmhKVgZ22UotRLksI9B/eLwqV1zssLHSTm2512
+         +ZDQ==
+X-Gm-Message-State: AB4q+uH0M6eKkFOzKHtLozSQCPN5f/Qsl/kb1iMeUMDyjbVSNrlWagL6
+	d3oJTy4H0/YyBAK0NH0WKb7k70RvIhybenU9O/lgsorBouT+RfoEAQOgpYUcLonxm9UPWm1RZmc
+	Q0ugaMBry09fGqZyltwGUbM1CaDuYbSQ+hh+LM9nO7g==
+X-Gm-Gg: AZFdTZcBwFyQpj71+ZuoCWYYK0QXvWGX5Talk+rEh+vRsS0GZAmxOdzegvZtGWA7AcR
+	ncobblBUd+Gx5kDG5OdCkuXQbwxqYkGiqz3Hy4ZY67Tkjo5ZEOtslRpGS2vh6RouV0Fg9zbhSQM
+	2cmay9gi+VJu0ANeLAaJtOgapORh2G6Oj3oNHtqGp1BtisxQpT0TFJJC7vsWwZWvv6qmOS3S7RJ
+	bFbu3jxuN6s6gC9FCRFK19kJlpS9dARKONLCCXijCGekfnanZE11LGzWo7ADsoxRTecuLYXkZzM
+	5IDs9A0zk1JByieFct3CsY3P4nDs71H4Iq5x4852PU+OQzLscEsNgKbH62cEzgw4BoAEkSoJ6yr
+	Wj8slfyhkwJzTHdYP3XN4rZJWX+xTfFpwsTMc11PlCMlAUoc9bjK7T8Ty+Tgfkt36A/Op7VjABW
+	uNMkurigP3r+n4NeOVDC0n4P0CeEC9OHWBRsijti91+AwFmL5PR08gNiDgOiE5Ciat60uOn9pkd
+	Ok8ZC8JNd8BJ3wpSdo9ESpWfpxoKTk/kR5Kbl9CH/ZXTg==
+X-Received: by 2002:a05:6122:7cc:b0:5f0:4596:8a50 with SMTP id
+ 71dfb90a1353d-5f1b8242322mr583357e0c.5.1797458526775; Wed, 16 Dec 2026
+ 14:02:06 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,14 +105,14 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210184843.1791918-4-rjethwani@purestorage.com> <179727713389.3136.7102682377466809800@kernel.org>
-In-Reply-To: <179727713389.3136.7102682377466809800@kernel.org>
+References: <20261210184843.1791918-3-rjethwani@purestorage.com> <179727713228.3136.12331926405787023867@kernel.org>
+In-Reply-To: <179727713228.3136.12331926405787023867@kernel.org>
 From: Rishikesh Jethwani <rjethwani@everpuredata.com>
-Date: Wed, 16 Dec 2026 13:52:59 -0800
-X-Gm-Features: Aa3M54q7ter9a-P7Ao5h6FEJ_Z6Q_yu80KPg44opxpI7PfsqtFa9isaveP3V_XY
-Message-ID: <CAKaoeS2icTVikEutA+1dj8XMYf46Fvriw4h3hjOCwcijaAHgHg@mail.gmail.com>
-Subject: Re: [PATCH net v5 3/8] tls: device: don't let the NIC encrypt
- fallback output again
+Date: Wed, 16 Dec 2026 14:01:55 -0800
+X-Gm-Features: Aa3M54on826mwtZ2Ix1PpcBWTk4UBXMnIhOSN-L-wrwaMmqlDC7wWOod1_XG8B4
+Message-ID: <CAKaoeS2=crMdu-7=1=8Wigw-wzkH5XfeL4LWZD5+nD=LumsNyA@mail.gmail.com>
+Subject: Re: [PATCH net v5 2/8] tls: device: keep tls_sw_fallback() from
+ encrypting its own output
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net, 
 	john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
@@ -134,223 +134,131 @@ se
 >
 > Low priority / nit picks for your consideration:
 >
-> - [Low] Since this patch, tls_is_skb_tx_device_offloaded() in
->   include/net/tls.h returns true only when skb_is_decrypted(skb) is set.
-> - [Low] Bonding and cxgb4 used to steer all packets of an offloaded
->   socket the same way.
+> - [Low] The commit message of "tls: device: keep tls_sw_fallback() from
+>   encrypting its own output" gives two different prerequisite lists.
+> - [Low] The patch adds an early return to tls_sw_fallback() with the
+>   comment "Pre-offload data and fallback ciphertext need no encryption".
 >
 > --
 >
-> tls: device: don't let the NIC encrypt fallback output again
+> tls: device: keep tls_sw_fallback() from encrypting its own output
 >
-> This commit adds a skb_is_decrypted() check to
-> tls_is_skb_tx_device_offloaded(). With it, drivers no longer apply TLS
-> offload to software fallback output or to pre-offload data on an
-> offloaded socket. The tls-offload documentation and the comment in
-> tls_set_device_offload() are updated to match.
+> With this patch, tls_sw_fallback() returns skbs that do not have
+> skb->decrypted set without touching them. complete_skb() now clears
+> nskb->decrypted on the fallback output. The goal is to stop the bond and
+> its slave from both running software fallback on the same skb after the
+> TLS device goes down.
 >
-> > diff --git a/Documentation/networking/tls-offload.rst b/Documentation/n=
-etworking/tls-offload.rst
-> > index cf0e599c06a12..1c4becb6d3ea3 100644
-> > --- a/Documentation/networking/tls-offload.rst
-> > +++ b/Documentation/networking/tls-offload.rst
-> > @@ -138,6 +138,10 @@ through the driver and which belong to the offload=
-ed socket will be after
-> >  the expected sequence number and will have kernel record information.
-> >  In particular, already encrypted data may have been queued to the sock=
-et
-> >  before installing the connection state in the kernel.
-> > +Such segments do not have ``skb->decrypted`` set, and
-> > +``tls_is_skb_tx_device_offloaded()`` returns false for them, as it doe=
-s for
-> > +the output of the software fallback. Drivers must not apply TLS offloa=
-d to
-> > +them.
->
-> [Severity: Low]
->
-> tls_is_skb_tx_device_offloaded() now requires skb_is_decrypted(). Can the
-> driver branches that were written for these non-decrypted segments still
-> be reached?
->
-> In mlx5, mlx5e_accel_tx_begin() calls mlx5e_ktls_handle_tx_skb() only whe=
-n
-> the helper returns true. The SKIP_NO_DATA case there does:
->
-> drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_tx.c:mlx5e_ktls_han=
-dle_tx_skb() {
->     ...
->                 case MLX5E_KTLS_SYNC_SKIP_NO_DATA:
->                         stats->tls_skip_no_sync_data++;
->                         if (likely(!skb->decrypted))
->                                 goto out;
->                         WARN_ON_ONCE(1);
->                         goto err_out;
->     ...
-> }
->
-> The likely() path now looks dead. Any skb that still hits SKIP_NO_DATA
-> would take the WARN_ON_ONCE() and be dropped.
->
-> chcr_ktls_xmit() is reached through the same helper from the cxgb4 sge.c
-> path. Its start marker branch was written to send pre-offload bytes as
-> plaintext:
->
-> drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c:chcr_ktls_=
-xmit() {
->     ...
->                 if (unlikely(tls_record_is_start_marker(record))) {
->                         atomic64_inc(&port_stats->ktls_tx_skip_no_sync_da=
-ta);
->     ...
-> }
->
-> A decrypted skb should always start at or after the offload start
-> sequence, so this branch also appears to be dead now.
-
-Agreed, both are dead now. The start marker is a zero-length record
-ending at the offload start sequence. A marked skb can't start before
-it: only offloaded sends set the mark, "tcp: don't add TLS offload data
-to an unmarked skb" keeps them out of unmarked skbs, and TCP split,
-collapse and shift preserve or compare the mark.
-
-So mlx5's SKIP_NO_DATA can only be reached by a marked skb that breaks
-that invariant. That skb would hold plaintext, so the WARN plus drop is
-the right outcome there.
-
-I'd rather not touch mlx5 or chcr in a stable fix. I'll remove the dead
-branches in a net-next follow-up, along with the start-marker bypass in
-tls_sw_fallback().
-
-> The statistics section of tls-offload.rst still describes the counter
-> like this:
->
->  * ``tx_tls_skip_no_sync_data`` - number of TX packets which were part of
->    a TLS stream and arrived out-of-order, but skipped the HW offload rout=
-ine
->    and went to the regular transmit flow as they were retransmissions of =
-the
->    connection handshake.
->
-> The mlx5 counters.rst description of tx[i]_tls_skip_no_sync_data is
-> similar. These packets no longer reach the driver. Won't the counter then
-> stay at 0 for exactly the case it documents?
-
-Yes. v6 states this in the commit message, and the net-next follow-up
-will update tls-offload.rst and the mlx5 counters.rst entry.
-
-> Should the statistics documentation and these mlx5 and chcr branches be
-> updated to match the new contract described in this hunk?
+> > Backport "tcp: don't add TLS offload data to an unmarked skb" and
+> > commit 7a4b2f431908 ("net: don't fragment decrypted skbs") first. Both
+> > are needed to keep offload plaintext marked.
 >
 > [ ... ]
 >
-> > diff --git a/include/net/tls.h b/include/net/tls.h
-> > index 0b001b8ab1c3b..9998b55820919 100644
-> > --- a/include/net/tls.h
-> > +++ b/include/net/tls.h
-> > @@ -365,7 +365,8 @@ static inline bool tls_is_skb_tx_device_offloaded(c=
-onst struct sk_buff *skb)
+> > Cc: <stable@vger.kernel.org> # 5.10.x: 7a4b2f431908: net: don't fragmen=
+t decrypted skbs
+> > Cc: <stable@vger.kernel.org> # 5.10.x: fc6d80eb5044: tcp: prevent colla=
+psing skbs across boundary in rtx queue
+>
+> [Severity: Low]
+>
+> Should the body also mention fc6d80eb5044? The body and the trailers give
+> different prerequisite lists. The body names the in-series tcp patch and
+> 7a4b2f431908 and says "Both are needed". The Cc: stable trailers list
+> 7a4b2f431908 and fc6d80eb5044.
+
+Yes. Without fc6d80eb5044 a retransmit collapse can merge post-switch
+records into an earlier unmarked skb, and the new early return would
+send them in the clear. v6 lists all three in the body:
+
+  Backport "tcp: don't add TLS offload data to an unmarked skb",
+  commit 7a4b2f431908 ("net: don't fragment decrypted skbs") and commit
+  fc6d80eb5044 ("tcp: prevent collapsing skbs across boundary in rtx
+  queue") first. All three are needed to keep offload plaintext marked.
+
+fc6d80eb5044 is already in 5.10.y, 5.15.y and 6.1.y, but the body
+should still match the trailers.
+
+> Without fc6d80eb5044, tcp_retrans_try_collapse() or tcp_shift_skb_data()
+> can merge an skb queued after the TLS_TX switch into an earlier unmarked
+> skb in the rtx queue. The message of that commit says "The merged skb
+> keeps decrypted =3D 0 from the earlier skb".
+>
+> Before this patch, fill_sg_in() failed on such an skb because sync_size
+> is negative against the start marker, and the skb was dropped. With the
+> new early return in tls_sw_fallback():
+>
+>         if (!skb_is_decrypted(skb))
+>                 return skb;
+>
+> the merged skb would go out without encryption, and the TLS record
+> plaintext would be on the wire.
+>
+> Mainline already has all three prerequisites, so this only affects
+> backports. Could a backporter who reads only the "Both are needed" list
+> in the body ship that plaintext leak?
+>
+> > diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallbac=
+k.c
+> > index b547027cc879f..80732be9a6ba9 100644
+> > --- a/net/tls/tls_device_fallback.c
+> > +++ b/net/tls/tls_device_fallback.c
+>
+> [ ... ]
+>
+> > @@ -371,6 +373,10 @@ static struct sk_buff *tls_sw_fallback(struct sock=
+ *sk, struct sk_buff *skb)
+> >       s32 sync_size =3D 0;
+> >       u64 rcd_sn;
 > >
-> >       return sk && sk_fullsock(sk) &&
-> >              (smp_load_acquire(&sk->sk_validate_xmit_skb) =3D=3D
-> > -            &tls_validate_xmit_skb);
-> > +            &tls_validate_xmit_skb) &&
-> > +            skb_is_decrypted(skb);
+> > +     /* Pre-offload data and fallback ciphertext need no encryption. *=
+/
+> > +     if (!skb_is_decrypted(skb))
+> > +             return skb;
+> > +
 >
 > [Severity: Low]
 >
-> Bonding and cxgb4 use this helper to pick a slave or a queue. Now that th=
-e
-> check is per skb instead of per socket, can one TCP connection be split
-> across two links or two queue classes?
->
-> In __bond_start_xmit():
->
->         if (tls_is_skb_tx_device_offloaded(skb))
->                 return bond_tls_device_xmit(bond, skb, dev);
->
-> Only decrypted skbs now go to the tls_netdev that __bond_sk_get_lower_dev=
-()
-> chose at offload time. That choice is bond_sk_hash_l34(sk) % count over t=
-he
-> usable_slaves array as it was then.
->
-> Other segments from the same socket fall through to bond_3ad_xor_xmit().
-> That includes pure ACKs, FIN-only segments, pre-offload retransmits and
-> fallback output. bond_3ad_xor_xmit() rehashes with bond_xmit_hash(skb) ov=
-er
-> the current usable_slaves array.
->
-> In steady state both hashes pick the same slave. The array can change
-> after offload while tls_netdev is still enslaved, for example when anothe=
-r
-> slave gains or loses carrier, or a new slave is added. Could TLS record
-> data then keep leaving on tls_netdev while the ACKs and FIN leave on a
-> different link?
->
-> With TC-MQPRIO configured, cxgb_select_queue() does:
->
->                 if (xfrm_offload(skb) || is_ptp_enabled(skb, dev) ||
->                     skb->encapsulation ||
->                     tls_is_skb_tx_device_offloaded(skb) ||
->                     (proto !=3D IPPROTO_TCP && proto !=3D IPPROTO_UDP))
->                         txq =3D txq % pi->nqsets;
->
-> Only decrypted skbs are now forced into the regular queues. Suppose
-> netdev_pick_tx() returned a queue >=3D nqsets. The non-decrypted segments=
- of
-> the flow would then go t4_start_xmit()->cxgb4_ethofld_xmit() into the
-> rate-limited ETHOFLD queues, while the TLS data uses the normal queues.
->
-> Documentation/networking/tls-offload.rst says "pure ACK packets should no=
-t
-> be reordered with respect to data segments". The commit message says thes=
-e
-> packets "take the normal TX path", but it doesn't mention that the flow
-> can be split.
->
-> Would it make sense to keep a socket-level check for the bond and cxgb4
-> selection paths? The lower driver xmit checks, such as
-> mlx5e_accel_tx_begin() and the ktls tx_handler check in cxgb4 sge.c, woul=
-d
-> still require skb->decrypted. The double encryption fix would therefore
-> stay in place.
+> This isn't a bug, but is the older bypass branch later in
+> tls_sw_fallback() still needed?
 
-I looked at this, but a socket-level check in bonding breaks the case
-this series fixes. tls_validate_xmit_skb() passes skbs unchanged on a
-bond master and runs the software fallback on any other device.
+No, it is unreachable now, for the reasons you give. v4 of this series
+had a patch that removed it, together with the start marker special
+case in fill_sg_in() that only keeps sync_size for it. I dropped that
+patch from the net series because it changes no behaviour and makes
+the stable backport bigger. I'll send it to net-next once this lands,
+and it removes the stale comment too.
 
-Take a socket offloaded through bond0 and rerouted to a VLAN or macvlan
-over bond1. The fallback encrypts at the upper device, and its output
-keeps skb->sk. With a socket-level check, bond1 then sends it to
-bond_tls_device_xmit(). tls_netdev isn't a slave of bond1, so the skb is
-dropped, along with the ACKs and pre-offload retransmits. With the
-per-skb check, that output follows bond1's normal transmit hash.
-
-On the split you describe: offload over a bond requires 802.3ad or XOR
-with layer3+4. __bond_sk_get_lower_dev() and the normal transmit hash
-both use the layer3+4 hash over usable_slaves, so they agree until the
-slave set changes. After that, unmarked segments rehash like any other
-TCP flow. The packets affected are ACKs, FINs, pre-offload retransmits
-and fallback ciphertext. None of them needs the device's crypto state,
-and the drivers' TLS paths skip zero-payload skbs.
-
-So the cost is reordering on another link after a slave change. TCP
-tolerates that, and a socket-level check would drop those packets
-instead. The "Out of order" text in tls-offload.rst is about NIC crypto
-processing reordering packets, not about bond slave choice.
-
-For cxgb4, marked skbs are still kept below nqsets, which is all
-chcr_ktls_xmit() needs. With mqprio, unmarked segments of the socket
-are now shaped like any other TCP flow in their class. A socket-level
-check would be safe there, but I've kept one rule for every caller.
-
-v6 adds the slave-rehash note to the commit message.
-
-I also added the backport prerequisites to the commit message. This
-patch only works together with the two earlier patches in the series.
-
-> [ ... ]
+> net/tls/tls_device_fallback.c:tls_sw_fallback() {
+>     ...
+>         if (fill_sg_in(sg_in, skb, ctx, &rcd_sn, &sync_size, &resync_sgs)=
+) {
+>                 /* bypass packets before kernel TLS socket option was set=
+ */
+>                 if (sync_size < 0 && payload_len <=3D -sync_size)
+>                         nskb =3D skb_get(skb);
+>                 goto put_sg;
+>         }
+>     ...
+> }
+>
+> After the new early return, only skbs with decrypted=3D1 can get there. O=
+n
+> a TLS socket, only tcp_sendmsg_locked() sets decrypted=3D1, for
+> MSG_SENDPAGE_DECRYPTED. By then tls_set_device_offload() has already
+> placed the start marker at write_seq.
+>
+> tcp_skb_can_collapse() and the check in tcp_sendmsg_locked() refuse to
+> mix marked and unmarked data. PSP and the TLS ULP rule each other out via
+> sk_has_decrypt_user(). So a marked skb never seems to lie entirely before
+> the start marker.
+>
+> Both comments now say they handle pre-offload data. If the old branch
+> were ever reached, it would return an skb that still has decrypted set to
+> 1. That contradicts the rule this patch adds in complete_skb(), which
+> clears nskb->decrypted on fallback output.
+>
+> Could that branch be removed, or its comment updated?
 >
 > --
 > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
