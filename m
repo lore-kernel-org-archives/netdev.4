@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415174;
-	b=heSyEsGidALNWZ2eoAKaUaOLnj8WITfqZMPesPZA36ZfVLVJi3N7PmiiGSecNXxb02Z4
-	 eHH1Wfv/qYsXtouityyHV/Nd5+W46jp4147qr29kjNm4kay3rhTLeX0DhFzOrpVd+Phkh
-	 hnxOzu2GZozDhUcs5XIGB6YGeo0VXEGugfrzLYqp3mJXM2MZHFCG0iUyAGgDpFCCLK/ut
-	 tHp/35Rpdp1q+DAOJX1ofcnAGF+CCxxAodX7sX81laUxO7ZPMGhmJc6GrSeDWmjrUXqo+
-	 ChciCDJNctn5UAAJdzWUpzTeMkN/Ncdv8xY6aQWfLbbhKrFEKGSmvbdlB0GPLqjKbQQ==
+	t=1797415398;
+	b=3rHkaCtRXrZx6YwwLfR7HCOXJ/FvY91Af+JPB+318QZeO20IoVrPfPOETRpLsP8iDHpt
+	 JOITBwsn2fsT7beOBoemLG25qQJcsfSZKdpKE7FhmFeVNogNestj+pj2uYpzjJYw45DMq
+	 sbnT9jtAmWZJASbUM+aM0HLJ4VzUATKrpKhKl97W8ppZdrz57xOXEsLIqw6J8pk10c+CU
+	 CiQ7345L9oGlVtNuw6xnsraP/TY1DZId9pGkTZYXZxXGPXh8euOgKbDFkXPtuJfvB7uSS
+	 ZsrU0o6Q+dn+LyYmp8LmcBF9PT/pcpU7BzFiTk5Y/EtZPfRNpV61mgGrGYDBU5Tj6AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415174;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/69TkAV1xb5oEtv7zO7yoEwURLwJwixW8Us9IeF7pvA=;
-	b=q9AZy6Ln2OCDboP56GJp6Kd3a4tF0yLi4ZazBt3mOtAb4fEp7tdp6rBhTYhLp6jjAwhF
-	 xFIJk4MgLOUN+PuqPBQaHvI5UHZc1phIejauw2QDRi3Mk5PBTB3YVahTVrs01TIHc424s
-	 sK5oeZqZjxj2WVj2pEKp/aBsINEaDVgQwJw0DEKxPlKveK0xz6v1GUR3qbVxRE+NYmsK5
-	 fPbE2EVbBsXFJPYW442pJL5UN0Aw0wuutpCvHDegVMt43fMKkd1LOiFLeTfhcXovN6Ac7
-	 4zobisoF9LQWrT7bt4qAhcL34lQSIbMtLEM4cVKEjhIepTc1J/5G6uiicBc9k9sVbTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415398;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=grjnw5puPE7l6wtsnF5LhOYtUkCM8JT1M9xJZAAwKu8=;
+	b=jw4TkvFRAJW5X1sJ3sdP3V+Cqs1DfFZpuWO+dLMlovziovT6liFUpKNt1+BtCh2+yg+N
+	 7NyYJh9D7uCcyiOz3UM64e6sFfwHUo5HLmGyDMAQ9g+ex9I3oGZKMgdnek+ndesQxx2vu
+	 aC947NmdXfL57exZarsogUXGEHsKcqX6pOvr+89jesO9/j3h6CYlwhMppEvWfN44pniFA
+	 BcfGe27oiNrUZgVr5KjZSG/l2Julm4O1+5Gu32sZNHrEVsRZJkKBYW3Q9VQm+m0RFC8Xp
+	 qDGX8s87zwsc5AoBorlufDgKieHyhLYCLdU/5IOKa4Zdq4s4U7IuWF13hyGsWpCEp5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbEl9PxK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FD/pJvVW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63844606A320
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:59:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7EB9606A336
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbEl9PxK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11251F00936;
-	Wed, 16 Dec 2026 09:59:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FD/pJvVW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5F531F00936;
+	Wed, 16 Dec 2026 10:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415174;
-	bh=/69TkAV1xb5oEtv7zO7yoEwURLwJwixW8Us9IeF7pvA=;
-	h=From:To:Cc:Subject:Date;
-	b=HbEl9PxKp4Moy5lT5FV6Imq7d7WbokEtYvz2qAR9Oa1g3kz2yUaskHnCuwhFjiYm0
-	 T/VoyZzRLIJ38bDqJq2iFPTfAPKtJA7EHB4uMm3G2aRvp2K3SnYxe8tv85n64DDi5B
-	 UlY6A3cpuPzcNhJT8n6f8QLn5yJylZNdBaED1+UZn7PyIpYj/4QKOD7kJYLrakA4Ds
-	 p5VQpIaM8IjZKBl/X6GVEP3/Dg9N9Jw5EWPFFmmFvdL5xj7ls+PKZOuzyFP3TCosWF
-	 oYDIpoVMEZqroaRPGgkjZ/yW50Gr5g6HEEZGFpMr+1bOk7g5uyHC+Qncos1+4SKeQU
-	 Z83Xl9dvPGSpg==
-From: Eric Dumazet <edumazet@kernel.org>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Manas <manas@hacktron.ai>
-Subject: [PATCH net] tcp: limit tcp_min_snd_mss to 65495
-Date: Wed, 16 Dec 2026 10:59:29 +0100
-Message-ID: <20261216095929.98273-1-edumazet@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797415398;
+	bh=grjnw5puPE7l6wtsnF5LhOYtUkCM8JT1M9xJZAAwKu8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FD/pJvVWL8KCxeuhDRqRc6aaW8vZf0KCOAQjMChex5pgb2rV6HqOAjSwBNqMsXmse
+	 X2xkSSQtPz7eUoRViBuWZ6fn5E8r1tWUNzFydsxkkDRykxGdYWSVTiLih4wnp90ixo
+	 exhdyT5z/52OZ5e3Xg+e3eRsCPcWikRzTsD/Ch/fRszvtYh97AV2E7TTdmSxwpzqTr
+	 76ftNqzK/S8KegZJlWpVIt+7mON+fHKeSeylwMxRZ23F8O55DrQCkwY9N2NqQv19Hq
+	 cOqU0xjtWYAyctVQJ9oQ7QxrHsmuy0Ld2safL+uFPjuzzlT6awSIFepp+LH0A/0I/P
+	 exdXatZw9cWvA==
+Subject: Re: [PATCH net-next v3 05/10] net: microchip: vcap: make vcap
+ actionset decoding type_id aware
+From: netdev-bot+sashiko@kernel.org
+To: jensemil.schulzostergaard@microchip.com
+Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
+ UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horatiu.vultur@microchip.com, linux-arm-kernel@lists.infradead.org,
+ netdev@vger.kernel.org
+Date: Wed, 16 Dec 2026 10:03:17 +0000
+Message-ID: <179741539735.3136.8460345782309087330@kernel.org>
+In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-5-5f6325333bea@microchip.com>
+References: <20261215-sparx5-l3-fib-tracking-v3-5-5f6325333bea@microchip.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,103 +65,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-tcp_min_snd_mss can be set up to 65535. __tcp_mtu_to_mss() uses it as
-a floor for the MSS, regardless of the path MTU.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-When TCP timestamps are disabled, a value of 65535 gives an MSS of
-65535, and TSO packets are sent with gso_size == GSO_BY_FRAGS (0xFFFF),
-a value reserved for SCTP. skb_segment() then expects a frag_list that
-a TCP skb does not have, and dereferences a NULL list_skb:
+Low priority / nit picks for your consideration:
 
-BUG: kernel NULL pointer dereference, address: 0000000000000070
-Oops: Oops: 0000 [#1] SMP NOPTI
-Call Trace:
- <TASK>
- tcp_gso_segment (net/ipv4/tcp_offload.c:185)
- inet_gso_segment (net/ipv4/af_inet.c:1414)
- skb_mac_gso_segment (net/core/gso.c:53)
- __skb_gso_segment (net/core/gso.c:129)
- validate_xmit_skb (net/core/dev.c:4241)
- __dev_queue_xmit (net/core/dev.c:5090)
- ip_finish_output2 (./include/linux/netdevice.h:3485 ./include/net/neighbour.h:538 ./include/net/neighbour.h:552 net/ipv4/ip_output.c:236)
- ip_output (./include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
- __ip_queue_xmit (net/ipv4/ip_output.c:533)
- __tcp_transmit_skb (net/ipv4/tcp_output.c:1772 (discriminator 5))
- tcp_write_xmit (net/ipv4/tcp_output.c:1790 net/ipv4/tcp_output.c:3131)
- __tcp_push_pending_frames (net/ipv4/tcp_output.c:3314 (discriminator 1))
- tcp_rcv_established (./include/net/tcp.h:2412 (discriminator 1) net/ipv4/tcp_input.c:6208 (discriminator 1) net/ipv4/tcp_input.c:6795 (discriminator 1))
- tcp_v4_do_rcv (net/ipv4/tcp_ipv4.c:1867)
- __release_sock (./include/net/sock.h:1194 (discriminator 5) net/core/sock.c:3349 (discriminator 5))
- release_sock (net/core/sock.c:3946)
- tcp_sendmsg (net/ipv4/tcp.c:1468)
- __sys_sendto (net/socket.c:798 (discriminator 9) net/socket.c:816 (discriminator 9) net/socket.c:2281 (discriminator 9))
- __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284 net/socket.c:2284)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
- </TASK>
+- [Low] The patch adds a type_id check to
+  vcap_verify_actionstream_actionset() in…
 
-The sysctl is per netns, so this can be triggered from an unprivileged
-user namespace.
+--
 
-Values between 65496 and 65534 do not hit GSO_BY_FRAGS, but make TCP
-build IPv4 segments that do not fit in the 16bit tot_len field.
+net: microchip: vcap: make vcap actionset decoding type_id aware
 
-Limit the sysctl to IP_MAX_MTU - sizeof(struct iphdr) -
-sizeof(struct tcphdr) = 65495, the largest MSS an IPv4 packet can
-carry. tcp_mtu_probe_floor shares the same upper bound and is limited
-the same way.
+This commit adds a type_id check to vcap_verify_actionstream_actionset(),
+so that reading a rule back can tell apart actionsets that have the same
+subword length but different type_id values. The TYPE field is decoded
+from the action stream at the offset from the actionset model and compared
+with the type_id of the actionset.
 
-The issue was reported privately by Manas, with a reproducer. It was
-reproduced on an unmodified kernel, in a virtme-ng guest:
+> diff --git a/drivers/net/ethernet/microchip/vcap/vcap_api.c b/drivers/net/ethernet/microchip/vcap/vcap_api.c
+> index 0df468d1223b5..a72d787ae3c88 100644
+> --- a/drivers/net/ethernet/microchip/vcap/vcap_api.c
+> +++ b/drivers/net/ethernet/microchip/vcap/vcap_api.c
 
-  unshare -n sh -c '
-    ip link set lo up
-    sysctl -wq net.ipv4.tcp_timestamps=0
-    sysctl -wq net.ipv4.tcp_min_snd_mss=65535
-    <send 131070 bytes over a TCP connection on 127.0.0.1>'
+[ ... ]
 
-With this patch, the reproducer fails to set the sysctl (-EINVAL for
-65535, 65534 and 65496), 65495 is accepted, 131070 bytes are sent and
-received over loopback, and the crash is gone.
+> @@ -1358,8 +1359,12 @@ vcap_verify_actionstream_actionset(struct vcap_control *vctrl,
+>  	if (!fields)
+>  		return false;
+>  
+> -	/* Later this will be expanded with a check of the type id */
+> -	return true;
+> +	typefld = &fields[VCAP_AF_TYPE];
+> +	vcap_iter_init(&iter, vctrl->vcaps[vt].act_width, tgt,
+> +		       typefld->offset);
+> +	vcap_decode_field(actionstream, &iter, typefld->width, &value);
+> +
+> +	return value == info->type_id;
+>  }
 
-Fixes: 5f3e2bf008c2 ("tcp: add tcp_min_snd_mss sysctl")
-Reported-by: Manas <manas@hacktron.ai>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
----
- Documentation/networking/ip-sysctl.rst | 2 ++
- net/ipv4/sysctl_net_ipv4.c             | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+[Severity: Low]
+This isn't a bug, but does any KUnit test reach this new decode and
+compare code?
 
-diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index 0c48c29fbeeb70977f8cb1b52cef1b55e8994a02..8bd1ee7fa3e506cc620af2e0646fe75a2e9a6140 100644
---- a/Documentation/networking/ip-sysctl.rst
-+++ b/Documentation/networking/ip-sysctl.rst
-@@ -425,6 +425,8 @@ tcp_min_snd_mss - INTEGER
- 	If this ADVMSS option is smaller than tcp_min_snd_mss,
- 	it is silently capped to tcp_min_snd_mss.
- 
-+	Possible values: 48 - 65495
-+
- 	Default : 48 (at least 8 bytes of payload per segment)
- 
- tcp_congestion_control - STRING
-diff --git a/net/ipv4/sysctl_net_ipv4.c b/net/ipv4/sysctl_net_ipv4.c
-index bf193e7ec51684a78387d30c959b5ad235c6865d..d3123d93bea192963c15f9ce76f6769c6343a53e 100644
---- a/net/ipv4/sysctl_net_ipv4.c
-+++ b/net/ipv4/sysctl_net_ipv4.c
-@@ -28,7 +28,9 @@ static int tcp_adv_win_scale_max = 31;
- static int tcp_app_win_max = 31;
- static int tcp_tso_rtt_log_max = 31;
- static int tcp_min_snd_mss_min = TCP_MIN_SND_MSS;
--static int tcp_min_snd_mss_max = 65535;
-+/* Largest MSS fitting in an IPv4 packet, and below GSO_BY_FRAGS. */
-+static int tcp_min_snd_mss_max = IP_MAX_MTU - sizeof(struct iphdr) -
-+				 sizeof(struct tcphdr);
- static int tcp_rto_max_max = TCP_RTO_MAX_SEC * MSEC_PER_SEC;
- static int ip_privileged_port_min;
- static int ip_privileged_port_max = 65535;
+As far as I can see, every KUnit path that reads a rule back uses an
+actionset with type_id -1. Those calls return early here, before the new
+code runs:
+
+	/* a type_id of value -1 means that there is no type field */
+	if (info->type_id == (u8)-1)
+		return true;
+
+The paths I found:
+
+  vcap_api_rule_id_test() in vcap_api_kunit.c is the only caller of
+  vcap_get_rule(). It creates its rule with test_vcap_xn_rule_creator()
+  using size 12. That maps to VCAP_AFS_FULL, and FULL has
+  .type_id = -1 in vcap_model_kunit.c.
+
+  vcap_api_show_admin_test() in vcap_api_debugfs_kunit.c goes through
+  vcap_show_admin()->vcap_decode_rule() on an IS2 VCAP_AFS_BASE_TYPE
+  rule. BASE_TYPE also has type_id -1.
+
+  vcap_enable_lookups(..., false) in vcap_api_kunit.c ends up in
+  vcap_disable_rule()->vcap_decode_actionset(), also on an IS2 BASE_TYPE
+  rule.
+
+The KUnit IS0 model already defines VCAP_AFS_CLASSIFICATION (type_id 1,
+2 subwords) and VCAP_AFS_CLASS_REDUCED (type_id 1, 1 subword).
+test_vcap_xn_rule_creator() already writes rules with them for sizes 2,
+3 and 6, but no test reads those rules back.
+
+That means a wrong offset, a wrong width or a bad comparison here would
+still pass every KUnit test. The commit message says the check also
+applies to IS0 CLASSIFICATION and CLASS_REDUCED on sparx5 and lan969x,
+and to IS1 S1 on lan966x. A regression in those actionsets would only
+show up on real hardware.
+
+None of the later patches in the series seem to touch
+vcap_api_kunit.c, vcap_api_debugfs_kunit.c or vcap_model_kunit.c.
+
+Could a test be added that reads back a CLASS_REDUCED or CLASSIFICATION
+rule with vcap_get_rule()?
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea%40microchip.com
