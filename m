@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418242;
-	b=O6DRxioyMKOIda+8/JP7iWU0mlm2bTsMewYXcD+tkHgIgycUxLOnYUW+44ULoymBeRXS
-	 +zZFO6jJ0mZdM26UQwIb7RaK0kD5DAmlSNfffl0zd11GDxKXFtulru/ppkYFQp/FWEGyD
-	 wQ7kxYmVMA78hGsb4dfZKRtW5dXkC/5bT6FQVpHSv1FT4620En3eYvMAtuiABCh2Wy3+y
-	 5fpToRi9gOUVgeULRax8naxPpS5ctzNMSuHDI9acmlrqvJ9PRWl3bLeipYAWGJUa8ZRQu
-	 uVlmwhftvF3kkcjClQV/x999M1geMje7gBpLwARWGDseCC1sqydJTm+eZNyQPtsNLsQ==
+	t=1797418247;
+	b=mkH+nxXHbC7QmjvbeCNkutrYTJrs5X4XbXjNUX0KZRPHa5lttJ2/baSed2I3o/Ff9Lqe
+	 MIWpEszpM44JG0wh4pl/jI4OvLFnNxuTwKI9FtBmzzSRWMWv13Q135UO9LfQ2exepBYoG
+	 PZQb3x2SN9ESGVksPCoTxBFLubqoq4AV5XdooduEh9sPSTYhcx0rtVplBEC1IN6FyBwCZ
+	 bRup/PMSVKYmCbh5r3ua9upv+r2DJqW+PvOkU9dPDHgNh8cQUl/1O0hDxyI1VQaHj6OIQ
+	 HFLXIU40xYl3ApMGHYv6dmQXv4qyfLEfhEMERVhtAXx1xN13kG+fXSpa6Yw/F7O0ZxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418247;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=KHfPq/VkjuMP5QDq5cEse9VoHL3231XJd2tAx/I1pmc=;
-	b=4cmjVx/hYHUxw1cjt9HZ6Hv0RV05s//XpyVu3Ov11aZqWDGDxSgbNagyHzsvHb1OgS6k
-	 hpsLRhHLg7ZW/bsA8uXYSGD+NNtvEtY8TeCfMgRIpk1trFljaL0VefB4tsxR4W12XpeO4
-	 qDU5BfIFn/HHP103Kf8M+yOiTTtpOA21WB0m/K5S6wizPdkgjwPV958+EA9oRXtC7HhCp
-	 +UUpg95Ii9MgYz+ENTgohD8tpgVPsB0uqyM5pDCGwbCszy8HvmGIz8WohQvR6F0A6BDy0
-	 t+jSWqZSjXjP9Sp8XfcMd4tCL6kPLLvj6pyp8TUdkqyEl+KTT6I3PQp+LqEEtv4nPWA==
+	bh=LEEvUCkRswEqzYNwjkvPfuTvn7Sfkz/W10rSsDOGPxM=;
+	b=hg4TNwqft9sfv18s586KLzd/9qj1I3UnF1XsDJx1TMaw2LrJ9MkMFWe5O5T5h5I7ajME
+	 hgz1CXDGJGG3FLIvkKpIYU1i4Xg0E9hOmZxsMGIxRga/gxHT0/9QjG6zrDd0seviB1I6q
+	 bVBFh2HipqnnMYHEf/cpC73UgWgyj+nqf8eBN5EFiM/VlHkfwrKooftVRulFeZ3x0jb+q
+	 +TkR18j2I9v8jC9pSDLrh4VU+/oLGcjgWHV3S+AWp7gdzjShCoYyasW0HqjXxQn+Rees5
+	 dpyEE8bu//lPxPunj563KRohan/qOKlYhK7+Uc+cXjF8wJkf+WHXv0iYycfz3/vrLZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TECjVnfq;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0ZEledZs;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80316606A324
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80316606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24786606A322;
+	Wed, 16 Dec 2026 10:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24786606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TECjVnfq
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0ZEledZs
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 40DC71A1ADD;
-	Wed, 16 Dec 2026 10:50:40 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C2367C0728F;
+	Wed, 16 Dec 2026 10:51:01 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 15D8260887;
-	Wed, 16 Dec 2026 10:50:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C04F5103C1EBD;
-	Wed, 16 Dec 2026 11:50:33 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AF2C260887;
+	Wed, 16 Dec 2026 10:50:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ADF28103C1EE3;
+	Wed, 16 Dec 2026 11:50:38 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797418238; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1797418242; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=KHfPq/VkjuMP5QDq5cEse9VoHL3231XJd2tAx/I1pmc=;
-	b=TECjVnfqqDOrLqK0G31vt5g/Yw6JqOl9GkSCbORKvB7M5JMs6pKA8QXBmnZeTPNYhph4N9
-	DZMpDXcmWaY3++6ZNOAFONpSaqnLcz262SRKS8PtjP/O0md7TDFtWObUlIDQ/y9krNHiKG
-	DP/C1Eu5AHWCtNSRf+6B1BQLSfTOtMq02ImvOb8IkDNqGyslrL2RXisjF74AsaP/T6ZyVA
-	vLQJZUUnmULUdI6dTfYlYEZPin0El/4RsRQIZ02rSVBIHDFUbLNNSlqHUcAX5vJO1h+5s1
-	f0zS8yVQmFWsP/UFR+Uqgy9pqZFmBXK4waJkC3Ip5Wrr//lo8S2tyyKmoL67KQ==
+	bh=LEEvUCkRswEqzYNwjkvPfuTvn7Sfkz/W10rSsDOGPxM=;
+	b=0ZEledZsynt6uqafLmfz9SU7IXp9ME1lFfBHsYh1p+aonmbt+gqKYQ566+dWgFVcWJWBxL
+	i2Kj2QiZCO80JsYH6LEgG/uRFJHGxO78QIjXR/0sqcIgZM6Azu7Y4ppUjgbCJV7bFHg7n4
+	pHzDhmD1bRnEiL74CdnjnXmZn8DGrzsDYU5wYKMrA0KehxDWf+jDxaDzI9VDCM4dQ1nshR
+	BvVjG2+oLlPgAsSb/1hax5tRnh7D+tyIEvZHgeL2MbfpX7JaXmfarZQZIDCY/qLZBlLVal
+	sSYsY5H5Imzlxn1qGwSXMa1NorXCqrPD98I7DCS1rzof4cJYkfLdEOik+jP7DQ==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: theo.lebrun@bootlin.com,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -76,9 +76,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	alexis.lothore@bootlin.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 2/5] net: macb: Let phylink manage the carrier state
-Date: Wed, 16 Dec 2026 11:50:11 +0100
-Message-ID: <20261216105015.599270-3-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 3/5] net: dpaa: Let phylink manage the carrier state
+Date: Wed, 16 Dec 2026 11:50:12 +0100
+Message-ID: <20261216105015.599270-4-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
 References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
@@ -94,41 +94,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Macb uses phylink, and therefore shouldn't manually handle the carrier
-state.
+DPAA uses phylink, which sets the carrier off in phylink_create().
 
-This should have no effect, as in these 2 cases, phylink would have
-already set the carrier off.
+There's no need to set it off again afterwards. The comment is also
+outdated, as it still mentions phylib for the link management.
 
-The remaining carrier state handling in macb needs to be handled
-separately, as it needs further rework.
+Let's remove the call to netif_carrier_off(), this should have no
+visible effect.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- drivers/net/ethernet/cadence/macb_main.c | 3 ---
+ drivers/net/ethernet/freescale/dpaa/dpaa_eth.c | 3 ---
  1 file changed, 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index 9f6111661b40..36d82f858d8d 100644
---- a/drivers/net/ethernet/cadence/macb_main.c
-+++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -3647,7 +3647,6 @@ static int macb_close(struct net_device *netdev)
+diff --git a/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c b/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
+index 9da505271bde..7846a6485d99 100644
+--- a/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
++++ b/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
+@@ -282,9 +282,6 @@ static int dpaa_netdev_init(struct net_device *net_dev,
+ 		return err;
+ 	}
  
- 	spin_lock_irqsave(&bp->lock, flags);
- 	macb_reset_hw(bp);
--	netif_carrier_off(netdev);
- 	spin_unlock_irqrestore(&bp->lock, flags);
- 
- 	macb_free(bp->ctx);
-@@ -6454,8 +6453,6 @@ static int macb_probe(struct platform_device *pdev)
- 	if (err)
- 		goto err_out_phy_exit;
- 
--	netif_carrier_off(netdev);
+-	/* start without the RUNNING flag, phylib controls it later */
+-	netif_carrier_off(net_dev);
 -
- 	err = macb_alloc_tieoff(bp);
- 	if (err)
- 		goto err_out_unregister_mdio;
+ 	err = register_netdev(net_dev);
+ 	if (err < 0) {
+ 		dev_err(dev, "register_netdev() = %d\n", err);
 -- 
 2.56.1
 
