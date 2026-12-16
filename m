@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416622;
-	b=KI6XTvI1KrhAP1TZA3KhwfS1SNcwaUTJZVBob+jOyEJLMQ4OtIrx36ivYr2w6OUUKaOo
-	 IGJ+EBEMDdw2DKgtvQnseNXTLFb/Co163cckshp8f4rg+6x/hQatIeqYyctudwnaGed7O
-	 bzR1hZr4IQxZl6SgTMMOsyj+jjUszG+8/bhmIGddYoHD1BaQg9HlRkH69kwlXyjFOCDqn
-	 XvSOTclbng1BSYFP+XQ+PC1CeLfWe0+sf8rVLP4kylNCAeT4b79FnF2dFErLZED2D34MO
-	 3qWdBDeCh0ZpnJKpava+/iT5vssbrbYTf5haJWM0GBhsjUF0u73TQKTthS2ubu7veew==
+	t=1797416627;
+	b=wQULV0yWmPsdfRJ/1+CSLnR40Yoov0TXXDPY8xo47OcG6Ysf0d0bRVsEFPJk27xB6d/x
+	 BKcEJjw37JoxPNNWkUiSnxGni/CSIGTuOllYPZmVQ9SepicAU1dYEw22pfkTRgJR+eMnR
+	 s6rzre4uvDde9ggdm1gKA2aZ6PDcuNqqLiLwb0+C2VCP2Luo7qTCT5lbQo+G0zTIz7JSa
+	 +5IFjlfgl+l1nGvVcIsNESfjZe7+Dg6s8O+pa14MzOvfTMsfg/+IB9NGBDB/n4Ths+LJP
+	 M9ok2Az7l85hQkdQm8c5k7cBSNDUmfuFny+AARg9KCukEMJdiJjlmtlAFL5Hpt21aYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=w9lzr5hNEn0jZGEgub2WBEXVIq3J7kueaI0b8/lcg+A=;
-	b=HhpK0xRrV9+2uevp7Qyvt1iWwaIwemeK+Bw/ULA2arxNap3WafJh92l6RIj8fu+QUR0Y
-	 oqIYtFlYraN1OfYvFFDPpAaziGZFbQ6bna3yzZ0DDA8VN3MhEQATQL8O/Y85KHy7HtSnO
-	 MNTgXl6JbvI7yUKlbKmodZHylJBwDm8Fse6bC3hPo/1foXqh5BUE7qAkeD+aA20IMpf8Y
-	 xl/B/YBTlMCN9amKbejLBfJbFwXhH6oLLXvDy+vUDkHHYGNXgRfeJ25sl02+SKDQOvR2D
-	 Ay6Qxg4odlx12XI99oQiZIDalAkIm2FNNzQlALSjey37RRfi8x8kcjAafxcWZ7W+hSw==
+	bh=sFhhjYxOpUx8LzYC6AXYBnXP0XeUVC0ZlpEq3JUzhxk=;
+	b=cDj5VnPDgmXGiANoEwx4HLkjhA9rs2RWBva10kpdmB+bm06INJLyKgL431DDgqpzZ+CG
+	 Ui358b2ujtvedHxFhRK5RVrGnIc/fAGzEVMTb+CJxgdhS8300B+DOjmtc5aZ8d5TC6j/6
+	 Nfj8VUAzOVCCYbvRip5pxh8JPbn7tIhZyQrO0baT5DHWHaWpLArN2MdkWnHnV3Sl8UMN4
+	 q03YsilqbBsRdP4Xm2uxRGnpiUJL9Qm2lLuYHKoe3get4YP4jZCMShvcT32ZBhYDeCsv8
+	 skxXkCtlMPwH3MGE9HTukLCXClHGY8EyiHbupC37UCI93woWCp8p6HiPqLZw7qEnIjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ZG1jz/RB";
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=paQMrpxU;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5903606A33D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5903606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BBE60A5BC9
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5BBE60A5BC9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZG1jz/RB
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9211d51dd37so40771226d6.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:23:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=paQMrpxU
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b075c37d7so400453985a.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:23:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797416621; x=1798021421; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797416626; x=1798021426; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w9lzr5hNEn0jZGEgub2WBEXVIq3J7kueaI0b8/lcg+A=;
-        b=ZG1jz/RBusGXu7v2tVruse0g82EPLB6H7KFLtZ3Fc0qQ0krwTsi9YvZXBgiCNYlvRe
-         iWpmJ1iNK/UzbrqHFAHxzPApwEokF+Qzvg3LrSctTFNq9OrnQrUpmjnsEvAJrn5E8fYA
-         V8Z/FHX0zffR9cANc0RCk8Z99bF76AOwFw+nUkWb1ylaO3EHmJ6lIRJ6lxHD1W/JMjbo
-         CzpCEQBymBPaltmcfslLI/+r4yjjvS0ZBE/OHc6AF/ShuI6MnervHoKcuQe+Ces1xnSM
-         ckdVyLG/lBj3ENfNDAN6GFXOLK21LlxW59PSXJt84FILtKfHcn2Dhnhd0gIjhOb3MJb4
-         AkLw==
+        bh=sFhhjYxOpUx8LzYC6AXYBnXP0XeUVC0ZlpEq3JUzhxk=;
+        b=paQMrpxUhlrr8PIJ1e41eJ1JYc0cBEhcl0cP+Ho5kDHoZDHJ8AqrEWXN/0R84iChXd
+         mWny6yfnpT3nJ4++IqpmtXrxDpNsp+y/8ZPfnwW2eZIyRQ36Ilrbbar8Nwq0YPdChD8+
+         XhLxBfxYaSzSDmuzTvOPg54n8/hDtmrnNfrnJCzuzxDDrP2CWyEx2DonmufDLUJxDEAm
+         2jaTbb4hBEslFv2HpvoNlxNpnZVgmsOEQ/L6wpK6HVKXixAX65+BvW2coxnL4FUwwGzZ
+         y8xtph1MT6yUKtnRH5vxTYYyBRwa6P6mT18X5AIfle1PgdcqYRybxGJFMvZgP5+a7Re7
+         KzOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416621; x=1798021421;
+        d=1e100.net; s=20260707; t=1797416626; x=1798021426;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w9lzr5hNEn0jZGEgub2WBEXVIq3J7kueaI0b8/lcg+A=;
-        b=zoBLgC4iqh7u/TTgbLoNda14Q+5nk7AE2tf18OZ85PiemOwlO3lcMQSmgjk6CFfSZg
-         b9EZGblpeUUcDYB1HJeoYxSLSiF176XMG7G+Re2gJBMIzob6kLUChQzQ5ZZ6BRC4Lneh
-         ijqeje6E7IPSoD4jpT8dCHir7Q3RtlzukltQDQPImnwZxQwqWhKO+xSg/Q1W8o3x6k3S
-         hKDldu1jVbxqrg5NGPD1bGtKWvjq6MIQR2bSZNW4c5YNBVzQK7IpWgSQywpxeByoRN/c
-         mRUATIwoAPiJMnTOd5+wt+XuVCNmfwEsvA7LURNSQ3DnHltZFYx/TyqxTPDQbOnVaZJ8
-         6/4w==
-X-Gm-Message-State: AB4q+uFCcQtU5VVEECabvTPRZIo0WEVYkYuLArBEoE8xfOT0FlZyHufM
-	JVO8kBDbN0rq7JWon8mB/AA+FoAp2Ibi5e1VdFUYUYvA3SSPbNWpvJ+pHY9ZDAZLpafE3Z8j7r0
-	13g==
-X-Received: from qvblr10.prod.google.com ([2002:a05:6214:5bca:b0:921:2874:e15d])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5782:b0:924:39bb:3887
- with SMTP id 6a1803df08f44-92439bb3c68mr22198876d6.27.1797416620458; Wed, 16
- Dec 2026 02:23:40 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:19 +0000
+        bh=sFhhjYxOpUx8LzYC6AXYBnXP0XeUVC0ZlpEq3JUzhxk=;
+        b=K8FCK85qJ1xiDkiu52WkZ1TeLb3dcc9yOLc2V7P3YKazzxzqLguLZU2aev6CdklKkz
+         OofjfJF2DVoMmkTsyUR+zovrZ1FuBVYNQToX+juuPVj2/vvGMVjVPtZH8oCzYzcht0I9
+         xUZn0RAM2xw4L8nWy7pV1TqR0zIjW11NCi1n/Kj1fbnIjeztkrUMEdZnBV1VQYdKLFvA
+         yFbfhvc+Vr2J/oLXPNJQhyRveN9WksR/29wrqgZDV98xBVpn1nlSXG4pzIeu9/wu78Yr
+         sjYY0lZASoyeyLkugEeGQ7UMomb+KROrVTUrYhJ5BVBKT9CohorKSfPdMazs1V2kPS8h
+         pzBQ==
+X-Gm-Message-State: AB4q+uFa2Z4NptQQvJrRecHny/NJ99OSCNjXojuoocrQ/Q2mFf6me7ak
+	3D6uEaN9Vk/S+KCWMOhkfsB6h3L0ID90Tqalgjv0b+WoWDLECgIZJGwIF1JACrvK8Bl3hJcdby5
+	9MQ==
+X-Received: from qkoy22.prod.google.com ([2002:a05:620a:25d6:b0:94d:4212:406a])
+ (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:450e:b0:94c:9cc1:df3f
+ with SMTP id af79cd13be357-94d7f978b11mr312722985a.25.1797416625765; Wed, 16
+ Dec 2026 02:23:45 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:23:26 +0000
 In-Reply-To: <20261216102331.1525250-1-stani@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -79,8 +79,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216102331.1525250-1-stani@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-3-stani@google.com>
-Subject: [PATCH iwl-next v2 02/14] idpf: wipe mailbox send buffers on release
+Message-ID: <20261216102331.1525250-10-stani@google.com>
+Subject: [PATCH iwl-next v2 09/14] idpf: psp: add support for psp statistics
 From: Stan Iliev <stani@google.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -95,56 +95,311 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-The mailbox messages are freed with kfree() once they were sent, or when
-they couldn't be sent. Some messages hold secrets, e.g. the PSP TX keys
-inserted into the SADB of the device. Free all of them with
-kfree_sensitive() instead: the mailbox isn't a fast path.
+Add support for the PSP device statistics:
+- Introduce VIRTCHNL2_OP_GET_PSP_STATS (566),
+  enum virtchnl2_psp_stats_type,
+  struct virtchnl2_psp_stats_request,
+  struct virtchnl2_psp_global_stats_response,
+  struct virtchnl2_psp_common_stats and
+  struct virtchnl2_psp_addon_stats.
+- Implement idpf_send_get_psp_stats(): only the requested stat groups
+  present in the reply are reported as supported.
+- Implement the get_stats PSP device op. The last statistics read are
+  kept in adapter->psp.stats and reported when they can't be read,
+  e.g. during a reset. They are cleared when PSP is negotiated again:
+  the next PSP device doesn't report the ones of the previous one. The
+  two stat groups are supported independently of each other. The CP
+  only reports device-wide counters: they cover the PSP packets of the
+  whole device, not only the ones of this function.
 
 Signed-off-by: Stan Iliev <stani@google.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf_psp.c    | 58 ++++++++++++++
+ .../net/ethernet/intel/idpf/idpf_psp_def.h    | 14 ++++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 52 +++++++++++++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  2 +
+ include/linux/net/intel/virtchnl2.h           | 75 +++++++++++++++++++
+ 5 files changed, 201 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index dac1d9fc4ab1..f11751d7b063 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -129,7 +129,7 @@ void idpf_recv_event_msg(struct libie_ctlq_ctx *ctx,
-  */
- static void idpf_mb_clean(struct libie_ctlq_info *asq, bool deinit)
- {
--	libie_ctlq_xn_send_clean(asq, kfree, deinit);
-+	libie_ctlq_xn_send_clean(asq, kfree_sensitive, deinit);
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
+index 94d508ba51f6..c82dd9d5b000 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
+@@ -106,6 +106,9 @@ void idpf_psp_init(struct idpf_adapter *adapter)
+ 	psp->generation = 0;
+ 	psp->cp_gen_valid = false;
+ 
++	/* Nor does it report the last statistics of the previous one */
++	memset(&psp->stats, 0, sizeof(psp->stats));
++
+ 	/* The counters cover the time since the core init */
+ 	atomic_set(&psp->keys_allocated, 0);
+ 
+@@ -292,11 +295,66 @@ static int idpf_psp_key_rotate(struct psp_dev *psd,
+ 	return 0;
  }
  
- #if IS_ENABLED(CONFIG_PTP_1588_CLOCK)
-@@ -218,7 +218,7 @@ int idpf_send_mb_msg(struct idpf_adapter *adapter,
++/**
++ * idpf_psp_get_stats - Get the PSP device statistics
++ * @psd: PSP device
++ * @stats: statistics to fill in
++ *
++ * Read the PSP statistics with VIRTCHNL2_OP_GET_PSP_STATS. The
++ * last statistics read are reported if they can't be read, e.g. during reset.
++ * The CP only reports device-wide counters: they cover the PSP packets of the
++ * whole device, not only the ones of this function.
++ */
++static void idpf_psp_get_stats(struct psp_dev *psd, struct psp_dev_stats *stats)
++{
++	struct idpf_adapter *adapter = idpf_netdev_to_adapter(psd->main_netdev);
++	struct idpf_psp_dev_stats *cur = &adapter->psp.stats;
++	struct virtchnl2_psp_global_stats_response resp;
++	u32 supported;
++
++	if (!idpf_send_get_psp_stats(adapter, &resp)) {
++		supported = le32_to_cpu(resp.supported_stats);
++
++		if (supported & VIRTCHNL2_PSP_STAT_COMMON) {
++			const struct virtchnl2_psp_common_stats *cs =
++				&resp.common_stats;
++
++			cur->rx_packets = le64_to_cpu(cs->rx_decrypted_packets);
++			cur->rx_bytes = le64_to_cpu(cs->rx_decrypted_bytes);
++			cur->rx_auth_fail = le32_to_cpu(cs->rx_auth_failures);
++			/* PSP spec: rx_error counts length/framing errors,
++			 * rx_bad miscellaneous errors.
++			 */
++			cur->rx_error = le32_to_cpu(cs->rx_bad_packets);
++			cur->rx_bad = le32_to_cpu(cs->rx_misc_errors);
++			cur->tx_packets = le64_to_cpu(cs->tx_encrypted_packets);
++			cur->tx_bytes = le64_to_cpu(cs->tx_encrypted_bytes);
++			cur->tx_error = (u64)le32_to_cpu(cs->tx_misc_errors) +
++					le32_to_cpu(cs->tx_bad_packets);
++		}
++
++		/* The stat groups are supported independently */
++		if (supported & VIRTCHNL2_PSP_STAT_ADDON)
++			cur->tx_inv_sa =
++				le32_to_cpu(resp.addon_stats.tx_inv_sa_packets);
++	}
++
++	stats->rx_packets = cur->rx_packets;
++	stats->rx_bytes = cur->rx_bytes;
++	stats->rx_auth_fail = cur->rx_auth_fail;
++	stats->rx_error = cur->rx_error;
++	stats->rx_bad = cur->rx_bad;
++	stats->tx_packets = cur->tx_packets;
++	stats->tx_bytes = cur->tx_bytes;
++	stats->tx_error = cur->tx_error + cur->tx_inv_sa;
++}
++
+ /* PSP device operations, see idpf_psp_register() */
+ static struct psp_dev_ops idpf_psp_ops = {
+ 	.set_config	= idpf_psp_set_config,
+ 	.rx_spi_alloc	= idpf_psp_rx_spi_alloc,
+ 	.key_rotate	= idpf_psp_key_rotate,
++	.get_stats	= idpf_psp_get_stats,
+ };
  
- 	if (err) {
- 		if (!libie_cp_can_send_onstack(send_buf_size))
--			kfree(send_buf);
-+			kfree_sensitive(send_buf);
- 
- 		return err;
- 	}
-@@ -230,7 +230,7 @@ int idpf_send_mb_msg(struct idpf_adapter *adapter,
- 	xn_params->send_buf.iov_len = send_buf_size;
- 	xn_params->xnm = adapter->xnm;
- 	xn_params->ctlq = xn_params->ctlq ? xn_params->ctlq : adapter->asq;
--	xn_params->rel_tx_buf = kfree;
-+	xn_params->rel_tx_buf = kfree_sensitive;
- 	xn_params->timeout_ms = min_t(u64, xn_params->timeout_ms, timeout_ms);
- 
- 	idpf_mb_clean(xn_params->ctlq, false);
-@@ -264,7 +264,7 @@ int idpf_send_mb_msg_kfree(struct idpf_adapter *adapter,
- 	int err = idpf_send_mb_msg(adapter, xn_params, send_buf, send_buf_size);
- 
- 	if (libie_cp_can_send_onstack(send_buf_size))
--		kfree(send_buf);
-+		kfree_sensitive(send_buf);
- 
- 	return err;
+ /**
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+index f6618b564faa..492622ae142a 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
+@@ -42,6 +42,9 @@ struct idpf_psp_rx_key {
+  *	    idpf_psp_gen_sync()
+  * @cp_gen_valid: @cp_gen is set. The three are protected by the PSP device
+  *		  lock.
++ * @stats: last PSP device statistics read with
++ *	   VIRTCHNL2_OP_GET_PSP_STATS, protected by the PSP device
++ *	   lock, see idpf_psp_get_stats()
+  * @keys_allocated: RX keys allocated
+  * @psp_dev: the PSP device, see idpf_psp_register()
+  * @caps: capabilities of @psp_dev
+@@ -55,6 +58,17 @@ struct idpf_adapter_psp {
+ 	u8 generation;
+ 	u32 cp_gen;
+ 	bool cp_gen_valid;
++	struct idpf_psp_dev_stats {
++		u64 rx_packets;
++		u64 rx_bytes;
++		u64 rx_auth_fail;
++		u64 rx_error;
++		u64 rx_bad;
++		u64 tx_packets;
++		u64 tx_bytes;
++		u64 tx_error;
++		u64 tx_inv_sa;
++	} stats;
+ 	atomic_t keys_allocated;
+ 	struct psp_dev *psp_dev;
+ 	struct psp_dev_caps caps;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+index 7be110ded7c9..cf4f6ee65fab 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
+@@ -287,6 +287,58 @@ void idpf_psp_rotation_event(struct idpf_adapter *adapter,
+ 			     gen);
  }
+ 
++/**
++ * idpf_send_get_psp_stats - Send VIRTCHNL2_OP_GET_PSP_STATS
++ * @adapter: Driver specific private structure
++ * @stats: Output buffer for virtchnl2_psp_global_stats_response
++ *
++ * Request the common and add-on PSP statistics. Only the stat groups set in
++ * @stats->supported_stats are valid: a group is only reported as supported if
++ * it was requested and is present in the reply, which may leave out trailing
++ * groups that are not supported.
++ *
++ * Return: 0 on success, negative on failure.
++ */
++int idpf_send_get_psp_stats(struct idpf_adapter *adapter,
++			    struct virtchnl2_psp_global_stats_response *stats)
++{
++	struct libie_ctlq_xn_send_params xn_params = {
++		.chnl_opcode	= VIRTCHNL2_OP_GET_PSP_STATS,
++		.timeout_ms	= IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC,
++	};
++	const u32 requested = VIRTCHNL2_PSP_STAT_COMMON | VIRTCHNL2_PSP_STAT_ADDON;
++	struct virtchnl2_psp_stats_request req = {
++		.requested_stats = cpu_to_le32(requested),
++	};
++	size_t reply_sz;
++	u32 supported;
++	int err;
++
++	err = idpf_send_mb_msg_stack(adapter, &xn_params, &req);
++	if (err)
++		return err;
++
++	reply_sz = xn_params.recv_mem.iov_len;
++	if (reply_sz < offsetof(typeof(*stats), common_stats)) {
++		err = -EIO;
++		goto release_rx;
++	}
++
++	memset(stats, 0, sizeof(*stats));
++	memcpy(stats, xn_params.recv_mem.iov_base, min(reply_sz, sizeof(*stats)));
++
++	supported = le32_to_cpu(stats->supported_stats) & requested;
++	if (reply_sz < offsetofend(typeof(*stats), common_stats))
++		supported &= ~VIRTCHNL2_PSP_STAT_COMMON;
++	if (reply_sz < offsetofend(typeof(*stats), addon_stats))
++		supported &= ~VIRTCHNL2_PSP_STAT_ADDON;
++	stats->supported_stats = cpu_to_le32(supported);
++
++release_rx:
++	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
++	return err;
++}
++
+ /**
+  * idpf_psp_recv_late_reply - Handle a late reply to a PSP request
+  * @adapter: Driver specific private structure
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+index c8a92baf85d0..6e7df5c797f2 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
++++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+@@ -14,5 +14,7 @@ int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
+ int idpf_send_allocate_psp_key(struct idpf_adapter *adapter,
+ 			       struct idpf_psp_rx_key *key);
+ int idpf_psp_rotation_request(struct idpf_adapter *adapter, u32 *cp_gen);
++int idpf_send_get_psp_stats(struct idpf_adapter *adapter,
++			    struct virtchnl2_psp_global_stats_response *stats);
+ 
+ #endif /* !_IDPF_PSP_VIRTCHNL_H_ */
+diff --git a/include/linux/net/intel/virtchnl2.h b/include/linux/net/intel/virtchnl2.h
+index 9edaa9dfb3fa..d0094d58b329 100644
+--- a/include/linux/net/intel/virtchnl2.h
++++ b/include/linux/net/intel/virtchnl2.h
+@@ -89,6 +89,7 @@ enum virtchnl2_op {
+ 	VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST		= 563,
+ 	VIRTCHNL2_OP_CRYPTO_GET_CAPS			= 564,
+ 	VIRTCHNL2_OP_PSP_GET_CAPS			= 565,
++	VIRTCHNL2_OP_GET_PSP_STATS			= 566,
+ };
+ 
+ /**
+@@ -2038,4 +2039,78 @@ struct virtchnl2_psp_rotation_event {
+ };
+ VIRTCHNL2_CHECK_STRUCT_LEN(32, virtchnl2_psp_rotation_event);
+ 
++enum virtchnl2_psp_stats_type {
++	VIRTCHNL2_PSP_STAT_COMMON	= BIT(0),
++	VIRTCHNL2_PSP_STAT_ADDON	= BIT(1),
++};
++
++/**
++ * struct virtchnl2_psp_stats_request - PSP global stats request
++ * @requested_stats: Bitmask of requested stats (enum virtchnl2_psp_stats_type)
++ * @pad: Reserved/padding
++ *
++ * Stat groups that are not requested are not supported in the response.
++ */
++struct virtchnl2_psp_stats_request {
++	__le32 requested_stats;
++	u8 pad[4];
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(8, virtchnl2_psp_stats_request);
++
++/**
++ * struct virtchnl2_psp_common_stats - PSP common stats
++ * @rx_decrypted_packets: Number of RX decrypted packets
++ * @rx_decrypted_bytes: Number of RX decrypted bytes
++ * @rx_auth_failures: Number of RX auth failures
++ * @rx_misc_errors: Number of RX misc errors
++ * @rx_bad_packets: Number of RX bad packets
++ * @pad1: Reserved/padding
++ * @tx_encrypted_packets: Number of TX encrypted packets
++ * @tx_encrypted_bytes: Number of TX encrypted bytes
++ * @tx_misc_errors: Number of TX misc errors
++ * @tx_bad_packets: Number of TX bad packets
++ */
++struct virtchnl2_psp_common_stats {
++	__le64 rx_decrypted_packets;
++	__le64 rx_decrypted_bytes;
++	__le32 rx_auth_failures;
++	__le32 rx_misc_errors;
++	__le32 rx_bad_packets;
++	u8 pad1[4];
++	__le64 tx_encrypted_packets;
++	__le64 tx_encrypted_bytes;
++	__le32 tx_misc_errors;
++	__le32 tx_bad_packets;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(56, virtchnl2_psp_common_stats);
++
++/**
++ * struct virtchnl2_psp_addon_stats - PSP global addon stats
++ * @tx_inv_sa_packets: Number of TX invalid SA packets
++ * @pad: Reserved/padding
++ */
++struct virtchnl2_psp_addon_stats {
++	__le32 tx_inv_sa_packets;
++	u8 pad[4];
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(8, virtchnl2_psp_addon_stats);
++
++/**
++ * struct virtchnl2_psp_global_stats_response - PSP global stats response
++ * @supported_stats: Bitmask of supported stats returned
++ * @pad1: Reserved/padding
++ * @common_stats: Common stats structure
++ * @addon_stats: Addon stats structure
++ *
++ * An unsupported stat group followed by a supported one is zero-filled,
++ * trailing unsupported stat groups may be left out of the response.
++ */
++struct virtchnl2_psp_global_stats_response {
++	__le32 supported_stats;
++	u8 pad1[4];
++	struct virtchnl2_psp_common_stats common_stats;
++	struct virtchnl2_psp_addon_stats addon_stats;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(72, virtchnl2_psp_global_stats_response);
++
+ #endif /* _VIRTCHNL_2_H_ */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
