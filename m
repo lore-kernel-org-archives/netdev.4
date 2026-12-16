@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425780;
-	b=DcMCFiR+7EV/5fc68rjR8rZSjZTcRuvVyAfOkNlxKbeBQ9qedZ5u6bLZmGmjCTgr2HB9
-	 MxY3sel/D4APPA/VKUmT3rpwAWWoIxOZLK8SWJVKrHemb4urrkcDK+TL2AMPrAlrvfe9V
-	 jJ7HAi4Gi9k0QsqsrtucfFZROqnDl7V2MLJJgQrKyicbTJbRtJrer9RXQ0AqLpV8KWM4J
-	 TdleS+KOPl31RV4qq/M6R8m2b9x1Db2unTnLgB3OA+/Ce1TjkTHQ4IPzF/VMWFs9gHq1z
-	 nOkcNDBwwb3qkmN46aB7Jat5QNALYkieLuZ+0GIcACybnl4uJBzcBWV+nW/etC8Flkg==
+	t=1797425834;
+	b=41UxE7O6atnB9Z9ZJjmbKuWKxqCcBuT/0LsnszHsZ5ssIPVlU1ebjrQFn7XtUo+aAG2f
+	 9WCoplzS+mAWmzAo5nNCN83kFZ67hm1TJ9KbudAcHfhvEgyCqHEP08h4dWheg5/XsOUTe
+	 Xzwq76zUcV3ylSwAJKhO8gV/+w8Mq33oU9rwzYNruhmGSEVvMzdArFzVJ8sdOX25DluYD
+	 xvtp5ZPKXMcnqKXZlMP9iz8znoG0k1SSXpICjzIUojDWfF3rV0cfYZH06k50s/aCcH68y
+	 ZdqCRLFKFtBYfLytiUTdki8ZkrS/WL4bTBJ2G2camrj1hG0LP9GB5BaLXhPh5chWyJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=w4jf0EtzpVFoEqz0GfIDO9GZEWVVpHMeWNpZ8ggEBkQ=;
-	b=FykBerd6VTNprpaMXjhnEtOtX0Nffgx6d9AAuS8GXFfv3y+0YpUYzOW1d2Wnf+qOx6f3
-	 8L7PhOyxcMm65q3OVtdltlo9f0yhqxyCFBVor2aRDxtjhNpncqeS8FWTHstrwFR88Z0RS
-	 zbMlcNYzWJNlPTJa1vffpGl9g3fP10/FTjM19kNk7muA+I0Ni4x1+lc+0hxuhp+nBm1OG
-	 +QtsblSV8fHLaNfWI1a0TS8KEhkCOBiWBM0js7JDhwnYT4KwOAxoc884+9qXNKH7n+VeO
-	 ccSlZghireLQPW2EW0qVJlU6WKnCEBdB8aXGxKsyhFmNO/+HeeD0aEDWfngUYnZn1oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425834;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CiZz/66DMuv5LHEzG4ntomhS5Uu2FkhLW4Vxt3Iq+Ro=;
+	b=dHsTvjgqDtA35oVDgPdktgOJvIEVgqYG/sY9nmaUkgI2k+KCf/Np2pi/HyA7RE1KItIm
+	 Xa3oESFWwwY46B0JIeOq+G1rmqcZI+6WvzYLHcXiaqf5vggEEB39y7NsHCQS5Q7NjaMeo
+	 teFFSv7FEX2OsK1X5+7Sz2LCmX8H3rOJXormfOt/UZPtbPMXQzbUt2gHcsRRrULY1KHPF
+	 lgLvEpfLYModfV6Uvzev2dgNQNGo/vUFT06LkpyMsW4YaFP27NzNR8IoC7jD5uwa1/Grs
+	 Vd4ji+iuDnk1z4P5o7aoxmRe7EIHMBwgDVvXfPAZKBJj4T2qnSmlLxyE19pPYAtHWzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04OrAGaJ;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHF98hQ3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B3D606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20B3D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D03606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04OrAGaJ
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1606921f8f.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 04:56:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797425778; x=1798030578; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w4jf0EtzpVFoEqz0GfIDO9GZEWVVpHMeWNpZ8ggEBkQ=;
-        b=04OrAGaJZ4So+527/aWR/TC5jRT7KYK6/2+PtcJzft2UKqSen/d8c6s4dKPetdqYn9
-         gXurRE5c4dwidvUhdpApgbuBSvb8HDIXD5MRA7Jhq/wCQIXOWXe/j7P0YN8CGwn0pTkb
-         X8pn6V4I8Hs7ddwMP4ziVLJvcaxMDAi1u89NK3FfaSxJoxMxhgOglXaQdeNXg75ceNXl
-         rUGJA7r5V25C5TBFe8uZBbIaGAar0VmajRNRRptGR2XjCpLj0VrNEWmWY+TIvaLNn99O
-         avKGT5r2fP3x1wSWaWYdhLc7+AfpxArMwal5EGcbv1sHntNBWLUAl6jA8xQnk09b5UZl
-         OVOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797425778; x=1798030578;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=w4jf0EtzpVFoEqz0GfIDO9GZEWVVpHMeWNpZ8ggEBkQ=;
-        b=UPsS60n4WSIy1NdXyzLcIRpCDKcjimA9+acS4iNxnt08ffzoDKXbKW6DcQIcJU2LA9
-         Yo2JvBOYUqRCOKiEqv66j9pJj/OdBRGjIiJftTDChbYAjekLrMExPtMUTqftIolkDF/7
-         Hznj6RmozBfV0lekgzvsY7fgSu+Fqo+VUxQerf69WWA2cQxy2PfohI8u65vg0n3944PD
-         eLlNnaFe2YWPE0edegYViVHIYeeLqufM2Wl/ysGyRTPJSPtSITVfw7L9fQJZRzli5n5Y
-         32ynRKo665VX8fnZdLaWBrAxP963yYpkA1X1g3KACpFl7tYty5XRj8MN4HZ2QZVqwtoi
-         QATA==
-X-Gm-Message-State: AB4q+uHyBJKwOUMX+z2oS1R/96TNQeuMh50vAnACrgTmLyvBLp0C+1MW
-	p1fvz8ag8sqyVvCmf4HwZfTtSVcF7QfvetH78cYVLRCxYqbF1GUNIeHx
-X-Gm-Gg: AZFdTZf9CkkfWQiLk3uIbi2hXlSwIbMu9iSJuHCk7DnxqqAib98w/yJK8kVZhzQW5bS
-	AvhPIDNl3KRwrXZe9HK+pKgI5247+SdSmDP6XfpVtpfvUp7mXwirgbANwqZwxBZv6Pjdn045Gjy
-	wL7k3ReeDTlbKq0WMoTJA/V2o9h9dyX4czPGkjRvBVn5c1h+4DCwQd05i9K0HNkFwu1joJKFAep
-	MXabReZ/BN6OXkeI2iIzN0EF0J79sMvKOXMGdO9/GaOgadb8If2zUEYGUJA9xoRHZeNbFIwRujF
-	FkWNzbWvdMHPdZy2ALOHT67+WYKGwuQ0KZwNZdgfAv8WLt1BiSrsbHrI3NtJ+bgW0XbrmMQIoE6
-	k4HGOq+HvamEuYRbY9svLx2jttXsOdAcPnVhPw5Ab/WkcsHELg57HMS7rq+rXn61GO2dhY1OZ7s
-	yTMpGE6+tKWM6q3qVm0hV680fKK6YDvk15swNZfs14L/I9GS9+WNaY/35GLLzpqzjFjzJ3WW1ve
-	kEjoKTR54DHTm3dXi+t6zx/24kIf2JgueKuFNoqCc4r/GQHKTy2iOEBmISCtbfz71ysevp1KodB
-	Nmb3bXG2jNOF/F3pUvIWKKSTJ0Uwbc44Fuj+VI7ujQ+fM8Nvju5109OFWjYEmnneB3zkqKu507F
-	J9Cz4Rl5D7IGX/4cYDJtuUCVNYajShdYWh6U=
-X-Received: by 2002:a05:6000:268a:b0:4a6:c5f4:cdf7 with SMTP id ffacd0b85a97d-4ea7ad5ec45mr4110093f8f.5.1797425778370;
-        Wed, 16 Dec 2026 04:56:18 -0800 (PST)
-Received: from linux.home (83.8.136.88.ipv4.supernova.orange.pl. [83.8.136.88])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm1206338f8f.3.2026.12.16.04.56.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:56:18 -0800 (PST)
-From: =?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>
-Cc: netdev@vger.kernel.org,
-	Rosen Penev <rosenp@gmail.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
-Subject: [PATCH net-next V6] net: dsa: b53: prefer CPU port 8 when available
-Date: Wed, 16 Dec 2026 13:56:15 +0100
-Message-ID: <20261216125615.11734-1-zajec5@gmail.com>
-X-Mailer: git-send-email 2.51.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHF98hQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B051F00936;
+	Wed, 16 Dec 2026 12:57:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797425834;
+	bh=CiZz/66DMuv5LHEzG4ntomhS5Uu2FkhLW4Vxt3Iq+Ro=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bHF98hQ3UWbGtiojZAU5YdIuaIzcP5EINDz4iN/TsTzJS4PMPHH06ohs3r8tIJTkW
+	 uWcoEcrMzDaJMLueE4UTUn9hcj4cHjwgnfXN00UH9+WCifHVm1R4/FSsyuGoN/vviM
+	 jB1WT65L1fAGlPqYcSqhnfHJjFU3LvRR7HPxS9rhHxezy8pxSQrtDFcvdNZE99bm+9
+	 z8Y1Ht4ncOkIJLKnBbMxAeYhlxaqcPpJdVzYoQOxiZGVXrVpNuEPsXVhyr4Tmdk4ut
+	 EIThutLCkAyL0rpxfrwdwIrR9cSyw0AceO09hiqvP0JAOx3Gc2+QwU1bdkTJtOtuuj
+	 0/j+CFzFvT2CA==
+Subject: Re: [PATCH net] tcp: fix IPv4/IPv6 type confusion on receive
+From: netdev-bot+sashiko@kernel.org
+To: juanagusnicco@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, ncardwell@google.com,
+ kuniyu@google.com, dsahern@kernel.org, idosch@nvidia.com,
+ martineau@kernel.org, dtatulea@nvidia.com, zhilinz@nebusec.ai,
+ alice.kernel@fastmail.im, netdev@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:57:12 +0000
+Message-ID: <179742583280.3136.8660376677476921165@kernel.org>
+In-Reply-To: <20261213065447.56333-1-juanagusnicco@gmail.com>
+References: <20261213065447.56333-1-juanagusnicco@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,77 +64,209 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-From: Rafał Miłecki <rafal@milecki.pl>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Port 8 allows using all switch features as in opposite to port 5 (& 7).
+Critical: 0 · High: 2 · Medium: 0 · Low: 0
 
-This change may affect devices with multiple Ethernet interfaces &
-multiple CPU ports enabled (like some Northstars). In general, network
-setup refers to non-CPU switch ports (e.g. "wan", "lan1", "lan2").
-Setup may need adjusting if it refers CPU-connected Ethernet interface
-directly (e.g. switching from eth1 to eth0 may be needed).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Rafał Miłecki <rafal@milecki.pl>
----
-Note: I don't use / test dual IMP setup. It's not in a scope of this
-patch. It's just mentioned in a comment to help understanding a design.
+- [High] The patch leaves an IPv6 receive path that can still reach
+  v4-mapped TCP sockets: the ICMPv6 error handler.
+- [High] The IPv4-to-native-IPv6 direction of the same receive type
+  confusion is not closed.
 
-V6: Update commit body message & code comment
-V5: Prefer port 8 for all devices except BCM5325/5365 (not just Northstar)
-V4: Add check for NULL pointer
+--
 
- drivers/net/dsa/b53/b53_common.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+tcp: fix IPv4/IPv6 type confusion on receive
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c..671eceebc0af 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -758,6 +758,33 @@ void b53_disable_port(struct dsa_switch *ds, int port)
- }
- EXPORT_SYMBOL(b53_disable_port);
- 
-+static struct dsa_port *b53_preferred_default_local_cpu_port(struct dsa_switch *ds)
-+{
-+	struct b53_device *dev = ds->priv;
-+	struct dsa_port *cpu_dp;
-+
-+	/* BCM5325/5365 only have CPU port 5 (port 8 is an alias) */
-+	if (is5325(dev) || is5365(dev))
-+		return NULL;
-+
-+	/*
-+	 * Most devices have 2 CPU ports: 5 (IMP1) and 8 (IMP0). Northstar has
-+	 * also CPU port 7. Those ports can be connected to separate Ethernet
-+	 * controllers. This design allows e.g. dual IMP setups where WAN
-+	 * traffic goes to port 5 and LAN traffic goes to port 8.
-+	 *
-+	 * Port 8 (IMP0) is the fully featured CPU port. Prefer it if available.
-+	 *
-+	 * Other ports (5, 7) support Broadcom header but don't support features
-+	 * that rely on trapping to CPU (e.g. EAP, STP).
-+	 */
-+	cpu_dp = dsa_to_port(ds, B53_CPU_PORT);
-+	if (cpu_dp && dsa_port_is_cpu(cpu_dp))
-+		return cpu_dp;
-+
-+	return NULL;
-+}
-+
- void b53_brcm_hdr_setup(struct dsa_switch *ds, int port)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -2903,6 +2930,7 @@ static const struct dsa_switch_ops b53_switch_ops = {
- 	.port_setup		= b53_setup_port,
- 	.port_enable		= b53_enable_port,
- 	.port_disable		= b53_disable_port,
-+	.preferred_default_local_cpu_port = b53_preferred_default_local_cpu_port,
- 	.support_eee		= b53_support_eee,
- 	.set_mac_eee		= b53_set_mac_eee,
- 	.set_ageing_time	= b53_set_ageing_time,
+The patch changes TCP early demux on both IPv4 and IPv6. A cached
+sk_rx_dst is now attached only when its family matches the packet. It
+also drops TCP segments with a v4-mapped source address in
+tcp_v6_rcv(), so IPv6 packets can no longer reach v4-mapped sockets
+through an ehash collision.
+
+> diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
+> index c74886b1f4453..ab92dcfe4a301 100644
+> --- a/net/ipv4/ip_input.c
+> +++ b/net/ipv4/ip_input.c
+> @@ -354,8 +354,13 @@ static int tcp_v4_early_demux(struct sk_buff *skb)
+>  		if (sk_fullsock(sk)) {
+>  			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
+>  
+> -			if (dst)
+> +			/* IPv6 sockets carry LOOPBACK4_IPV6 as their IPv4
+> +			 * addresses, so one can be found here with an IPv6 dst.
+> +			 */
+> +			if (dst && dst->ops->family == AF_INET)
+>  				dst = dst_check(dst, 0);
+> +			else
+> +				dst = NULL;
+>  			if (dst &&
+>  			    sk->sk_rx_dst_ifindex == skb->skb_iif)
+>  				skb_dst_set_noref(skb, dst);
+
+[Severity: High]
+
+The new comment says the IPv4 established lookup can return a native
+IPv6 socket. This hunk stops early demux from attaching that socket's
+IPv6 dst. Is the IPv4 segment still delivered to the IPv6 socket after
+that?
+
+tcp_v6_init_req() gives native IPv6 requests LOOPBACK4_IPV6 as their
+IPv4 addresses, and passive children inherit them:
+
+    ireq->ir_rmt_addr = LOOPBACK4_IPV6;
+    ireq->ir_loc_addr = LOOPBACK4_IPV6;
+
+inet_match() in include/net/inet_hashtables.h does not check the family:
+
+    if (!net_eq(sock_net(sk), net) ||
+        READ_ONCE(sk->sk_portpair) != ports ||
+        sk->sk_addrpair != cookie)
+            return false;
+
+Take an IPv4 segment 127.0.0.6:X -> 127.0.0.6:Y whose inet_ehashfn()
+value equals the IPv6 sk_hash. tcp_v4_rcv()->__inet_lookup_skb() can
+match it to the native IPv6 socket or request. The IPv4 side has no
+equivalent of the new tcp_v6_rcv() check.
+
+For an established socket:
+
+tcp_v4_rcv()
+  tcp_v4_do_rcv()
+    tcp_rcv_established()
+      inet6_sk_rx_dst_set()
+        sk->sk_rx_dst_cookie = rt6_get_cookie(dst_rt6_info(dst));
+
+Here dst is the IPv4 skb's rtable.
+
+For a NEW_SYN_RECV request:
+
+tcp_v4_rcv()
+  tcp_check_req()
+    tcp_v6_syn_recv_sock()
+      if (skb->protocol == htons(ETH_P_IP))
+        tcp_v4_syn_recv_sock()
+          inet_opt = rcu_dereference(ireq->ireq_opt);
+
+In the inet_request_sock union, ireq_opt aliases the IPv6 request's
+ipv6_opt, which is non-NULL with CALIPSO.
+
+The resulting AF_INET6 child has a native sk_v6_daddr but uses the
+ipv6_mapped af_ops and sk_backlog_rcv = tcp_v4_do_rcv. Native IPv6
+segments to it pass the new tcp_v6_rcv() check. When backlogged, they
+are processed by tcp_v4_do_rcv().
+
+That mirrors the v6 direction described in the commit message:
+
+    "a backlogged segment is processed by tcp_v4_do_rcv(), and an ACK
+    completing an IPv4 request takes the IPv6 branch of
+    tcp_v6_syn_recv_sock()."
+
+127.0.0.0/8 is always local, and loopback_xmit() keeps the output dst.
+So a user with CAP_NET_RAW in their own user and network namespace can
+inject such segments on lo. Using the key leak the commit message
+describes, that user can also compute a colliding tuple offline.
+
+The notes say the tcp_v4_err() ICMPv4 case is handled separately. Is
+there anything that stops tcp_v4_rcv() from delivering IPv4 segments to
+native IPv6 sockets? Without that, the local user namespace reach looks
+open in this direction.
+
+[ ... ]
+
+> diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+> index 4ffb91952f6cd..2f13d4f0f511c 100644
+> --- a/net/ipv6/tcp_ipv6.c
+> +++ b/net/ipv6/tcp_ipv6.c
+> @@ -1777,6 +1777,12 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(struct sk_buff *skb)
+>  	th = (const struct tcphdr *)skb->data;
+>  	hdr = ipv6_hdr(skb);
+>  
+> +	if (unlikely(ipv6_addr_v4mapped(&hdr->saddr))) {
+> +		__IP6_INC_STATS(net, NULL, IPSTATS_MIB_INHDRERRORS);
+> +		drop_reason = SKB_DROP_REASON_IP_INHDR;
+> +		goto discard_it;
+> +	}
+> +
+
+[Severity: High]
+
+This check covers incoming segments. Can ICMPv6 errors still reach
+v4-mapped sockets through tcp_v6_err()?
+
+tcp_v6_err() does the same established lookup on the inner header
+quoted in the ICMPv6 payload, and it has no v4-mapped check:
+
+    sk = __inet6_lookup_established(net, &hdr->daddr, th->dest,
+                                    &hdr->saddr, ntohs(th->source),
+                                    inet6_iif(skb), inet6_sdif(skb));
+
+A v4-mapped socket is hashed with inet_ehashfn(). inet6_match() only
+checks sk_family == AF_INET6 and compares the ::ffff: addresses. So the
+same 32-bit sk_hash collision lets a quoted ::ffff:L -> ::ffff:R tuple
+find the socket. icmpv6_notify() and ndisc_redirect_rcv() do not filter
+v4-mapped inner addresses either.
+
+Assume an in-window seq. ICMPV6_PKT_TOOBIG with mtu >= IPV6_MIN_MTU, on
+a socket not owned by the user, calls tcp_v6_mtu_reduced() directly
+rather than through icsk_af_ops. So tcp_v4_mtu_reduced() is skipped:
+
+tcp_v6_err()
+  tcp_v6_mtu_reduced()
+    inet6_csk_update_pmtu()
+      inet6_csk_route_socket()
+        memset(fl6, 0, sizeof(*fl6));
+        ...
+        ip6_dst_store(sk, dst, false, false);
+
+inet6_csk_route_socket() rewrites inet->cork.fl as a flowi6. The flowi4
+saddr and daddr share words with flowi6.daddr, so both end up as 0.
+
+If no IPv6 route covers ::ffff:R, the rtable stays in sk_dst_cache.
+__ip_queue_xmit() then reuses the clobbered fl4 in ip_copy_addrs(iph,
+fl4). Would the mapped connection then send 0.0.0.0 -> 0.0.0.0
+segments?
+
+If an IPv6 route covers it (for example ::/0), an rt6_info gets stored
+in the mapped socket's sk_dst_cache. ip6_dst_check() ignores the cookie
+for nexthop object routes:
+
+    if (rt->sernum)
+        return rt6_is_valid(rt) ? dst : NULL;
+
+So __ip_queue_xmit()->__sk_dst_check(sk, 0) keeps the dst, and
+dst_rtable() treats the rt6_info as an rtable. Isn't this the same
+cross-family confusion the patch fixes in tcp_v4_early_demux()?
+
+The NDISC_REDIRECT case is similar. ipv4_dst_check() ignores the
+cookie, so __sk_dst_check(sk, np->dst_cookie) returns the mapped
+socket's IPv4 rtable. Then this runs ip_do_redirect() on the IPv6 NDISC
+skb:
+
+    dst->ops->redirect(dst, sk, skb);
+
+ip_do_redirect() parses skb->data, which is the quoted IPv6 header, as
+an iphdr. It takes old_gw from the outer IPv6 header and the gateway
+from the NDISC message, and the sender controls all of these.
+
+PKT_TOOBIG does not need a link-local source, so this path can be
+reached from off-link.
+
+The commit message says "no IPv6 connection can have such a peer", but
+this patch enforces that only in tcp_v6_rcv(). The notes cover the
+ICMPv4 path but not the ICMPv6 one. Should tcp_v6_err(), or the lookup
+itself, also reject v4-mapped inner addresses?
+
+>  lookup:
+>  	sk = __inet6_lookup_skb(skb, __tcp_hdrlen(th),
+>  				th->source, th->dest, inet6_iif(skb), sdif,
+
 -- 
-2.51.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213065447.56333-1-juanagusnicco%40gmail.com
