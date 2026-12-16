@@ -1,83 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436689;
-	b=b1231cS4xSdlZ4fp/se65K1/B90hnKdk/xZ+JhzzZkMotnr+3oLjB4sF3ijbQIonkt2j
-	 05s5obxwgpMI4vrGXdC6ArYTcRnaTqkQsKqDl0XfLKONeDEp4a1Z325qD8x/NYVxP2C8s
-	 R0OCPMUoPRjhuZaH0ABvrmbXD0NaVdtuoTKKIiwpC5jyIxk+cIeS4uR3LEmlSv86tQ+fB
-	 mHgHD3lsJAJsfMdam5uKvGgWRi0I52ZFgi/a6Yk9GJTtaDANqmHFZ9D1l3RDMYTYtfvB+
-	 jNobKt13RGzzh7aMJkfFqcUQHRzaC6ZSzGpmMxq8+Y5aLld3MgF5MvMz6ZUmY5PSo/g==
+	t=1797436701;
+	b=uCkz83dGf3Ud3YAHBD7XLIFbdLy/ZaoWLJxlFZMwuNGLLsopmtBniJqFpcX38PCB2U34
+	 ElBx3rB4LlUxegnwN/f+7fjFjo7iUUsc1BMvzPMPcGpBy3Rn+u1hi7sNFKBdbXPIDLAbP
+	 f5msCr3b9mIHiZaeDHhipjhZ3dA0yWJ0bEs6pIlqwE2Q3Vqf7zpNl//qKJMPbofTZrqeF
+	 89zGgNGQxO5K/zfRc9JHEYmXTSaS1LA17MDNh+dGnq5wh1Jkgdhukn+RD1zzd2zbgyye8
+	 1E4vEN1sWSaJe82tru4xSeNcDWf6ONNd/HITWWA0HdJ0SsuEZyvttV6HQnZBwQl64Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436701;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TWM84VZQHXSRpirfvYoTLsAu/gDKxAN1W1Lkz6n+sT4=;
-	b=sZ3zAuqBu6Pg4Es7k/jQcB4nUXMTEraIsgzvoAl8jn3DyyynqX39ks4l37hfRMD0nG9x
-	 /IIlaBPhGh354DnW1C083rUx5dL3y2hauidla4tMnmkmUXNsvj3A/R/kQzUcK7UjWxrqy
-	 yFvjrVTjboefoOBtPLxVG5m2JMutfUoyZBhuFd+/EXKfFlFEpy6tmK8W/nLBqblIWB1kZ
-	 08beg/2SgtJi7KzxJHdcr7dba8c/f8SzlPW/xxF6sTD47TZj2WX7d1XqJW5cMrG8onAIU
-	 YtjDssTIm8k0WF7ITzvNi/l8gbHXX/8V8QMXPsglQbW2zlRxeXeX+x8zlSk8ePV/ExA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ulzTVyKp9/XonCp6fVZWiePm7ktZWrxoQbTVhssuc8k=;
+	b=lsXT72egGbtB/lStmi98C7sU6cyb97GlNGTNHZp4V62x0p0XyOApHgGndEkrCvjlLfTN
+	 6FLly90Jw+06VFd5Uo20S+a3sHk0Dv6DPWY8G+sE/XxR7JLPyfXfQzifjtbkODIDUhNyx
+	 OaFy1UQonUGCaOt8+1iZoiUgmakSoL2KR65wNhB/L/xOYnZYHZxe7o/2dcW1fcYbnAEJQ
+	 3RuOsQ6HD62SZtYBm0rzgTN0rkEvEol5yKZp+ImjRRTbEISJXQ9OfEzll9k5qDIQuKylu
+	 U6YbEgPpEgrM1J2H0gk0ocg0e8dp2S8SryrnTs5jQxtV4+nwpkYQcODE2fWSvRabqqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t7S/1hO2";
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf9tMZ40;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E7F606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83E7F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE10606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:58:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE10606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t7S/1hO2
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so996001b3a.2
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:58:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pf9tMZ40
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38431138772so2819362eec.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:58:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436689; x=1798041489; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TWM84VZQHXSRpirfvYoTLsAu/gDKxAN1W1Lkz6n+sT4=;
-        b=t7S/1hO2vbCHSRcTbvaFHFh/MI8Y7PouflSWhffAS7K+8HKeCLLN4nXx0Gw45HrMs6
-         WHunwbG63g878BRzDrT5RdoRo1D99dSjfj6AZnN2lH7iPL+rD5Qz2I4oCeHk0XTFXH93
-         E7iM9UYAmrcZJCYusNGllS2EJ49ngSKU623rGPcLVQkBQ+VJi28wb753MRABW8KNOicU
-         cYCFTUVEDfJVPDQNGfF4u/9EtIs9BI0iUlzDWqKYhxNjxmw3qs96LJILaOJOsjFzNZ3Z
-         iow+YieQeC89M5sVMbnb/NNhEVXnNG2j2jDbZ5an0jUVqjNQPp0TPvmpZ8its232aqKI
-         g6Kw==
+        d=gmail.com; s=20260707; t=1797436700; x=1798041500; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ulzTVyKp9/XonCp6fVZWiePm7ktZWrxoQbTVhssuc8k=;
+        b=Pf9tMZ40FRU1jOe2tvuI8MPP+7XwoBP390Bm7l+na+MDxLhKEkgtq+cFTdlNlw8idR
+         mo2YaZnp4536Gu69CBVKWg3RUbjV5Gq8Gi3UvoXyKPOlVbumOoijxwFv4soiQClCQQQL
+         T2V4o+MZOG+TebKzaIxBwXLJwEIPxiLyemondgq0/MaYWTR1zDbWF4h421XTPzpbPNSw
+         ZYlCdRCNllnBmmluryYVBAqnGnTklAXpSei4U16k8HjGqs8f6bRSIZC9/nKiBEKwuFAK
+         B1KzKtKdZM8Y3kLO6h3k31uYD1Odu2Xjvuc355+PiG8KSxAUJFogU1UO/TUZZNgzpYit
+         ykWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436689; x=1798041489;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TWM84VZQHXSRpirfvYoTLsAu/gDKxAN1W1Lkz6n+sT4=;
-        b=EzF/KzWZFDC1ug44dJosJEsL/WS5wT9ew2/QpkzxrxdlOTqg4k+H4VopATSNMu5gUW
-         YouvyKMvb6Txmmk9Ah9bgdiDieBTsLs2cOCKtJIrnYDAFA+XujVaUUAUNG0+txms1iTS
-         QZJge6qf7yp00ZYydIimaoV9I29DSCVC49Yoytnh0qaj/L/D2q8S9vQ2lcgHnjSpsVUu
-         JdHHUkhIROwKe4yVS2ekzqJ2SE47OKLAbO+kpmny3h88+OmOoIxNVexfunxtkb1uaFn2
-         6gyqUWgNif3cjykXZ8n024J2jLpKS3ewHlBnafImaIR3jYxWIJoHL7qMNyu0twQWA/6U
-         Ww/A==
-X-Gm-Message-State: AB4q+uHtMjclbWkRsPcl4U7oOrpk2a3SdSwXWkzPJH1JXeV29+xJJqH2
-	OeTEdnm/mbFaU5N4nEnlztceHL6d2XyBdQDZ+Lmz9GP75Xl0hv1E0V9oeiT4
-X-Gm-Gg: AZFdTZcWEzNONDLqb+qZNw4g5DSAs4RIxkBefsDKO1RYaSGGucqDAEJ30EoC59edXoc
-	3lzabLT+eiZaDx1BQBoVXWgc9Ek3/wDjIEI1g0vJPdbmzyh19ND/vKKTMsls6xg+mT/lxmn5ar0
-	vxbVZq+FgLNm1+8BgkGpsHp3j2urkznsr9lJ505RKZv0kffayW293VrA1eYeHCthQapJeCaQs7H
-	dw0aGdOFy2mVIeUw3ahN1ETqrJHxBWvIEXeVwmXd4m+5S1DVlyPMnMtv53k8K+5VVR8LvUv4oIi
-	MEl8CzM2MRv/A16gB1j/lpocY7Xk0H6DdcnViI/hdHv/Zuj86edXJbYlC2o9C1tr55plxMwR8DC
-	QrWr2ECcgcMQSr692nug13hqnQ6mW8iZfmj2SjZUQJu0EBclbPiT3C1U5dVRhgTQKk2f/0VwkhP
-	K4cMg/4rrg6cetdK9wnYQAT5vxwkidjkfOXlBYeinNJbHxEHQYyt+bL4+ojpL7to603InmzTyHi
-	RVWGbtZ7FUwib9vIHtIHMdmonVnDRJ7srHJbftAHZC2E8TqdMXw1RPIZdCROq91/5wvpwJoS8k2
-	vHK8McdidLO2UBLm4GwBeJiwFnpIleaog8yPl6rTRNrkItsorQ50Rsa0VipteS3neg5xnNQDBwo
-	gxNMoC/9cyeHw
-X-Received: by 2002:a17:90b:1643:b0:3b9:4813:a6ef with SMTP id 98e67ed59e1d1-3b94c737355mr2345047a91.6.1797436688677;
-        Wed, 16 Dec 2026 07:58:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797436700; x=1798041500;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ulzTVyKp9/XonCp6fVZWiePm7ktZWrxoQbTVhssuc8k=;
+        b=a321CPTzEQDzOB/jQhBKf03s3DaQF72gnIIRwGRgLzbahlFk0vo8dEXUdVgegRuEv/
+         9/rH/YX++46lIlQGzcDY8v8DQNhTJeEKXf5WmsF2bW/S7D1QO5d2JM+s2bhDrOB4mLMw
+         EVUsPn7Mw0gSjDx4dS+rjORjDSRFLuD1DH/aYC7RxzbrPWHq8g/QG/Qj9UOvnsvx9PYW
+         7nboIPCEmipdjH8dwAy7n76ibIwjT2veGPcDQkhH06JHCoQTtSKBT35DappwjSdViVsR
+         KNGzsc/lvAiOMrL+WFbLH8PCEOjeb9R5m12hU52C2A4a4nmMiSjbpUT68o16f1x1/nLH
+         atBg==
+X-Gm-Message-State: AB4q+uG+QMIQyBvty9XkOHOU0r9Sd12uZkZdsspWFHQc2w6sg1s6JzDL
+	p9oOxN6DLaCgd3KVqT6xsszmj/CLjxmxTRtWqzRtiyY8jnX7V5/WG6WUgINN
+X-Gm-Gg: AZFdTZepOG+U/ss70BvJUrrbm4fovWIWbE2siaiiVfY1vj6MIoz7HWHeMKQ4GG7q8ts
+	UC1UlFwjI/YbXBvaZWPjGC4q5k1kuYCrH5tPBtAOpXgmuzpWQ8oFGGcxmkqkXR5Lq1QqinTw2sG
+	31G0C/Pf9/H5wE+ifpiFj7BluafRmvr1FS4UZnGEWgOxvd3RXRf+BZsyd/c7XAG+zHC4jh81oZD
+	tUGLhkL9XqHUSVb27JFHmh18qU8z6pt0slxazQ8pZC3OeE8CdbqeI/gw3pLK3fQQ9xNPzE5D08D
+	H2iiZYP6SYnI0Zrqx9XI5woXoD3baTBoP/UhhBWFBuWQhrP0/m02gCy4nvcrZxDE9rtXNn0jWiR
+	K8dp6GNsEC2LoPXK+AgFD4RSm4MqlWyQ6f4VrCuIGToLgmdz9tXtI5EzVL6InWScksdcYHcTu1d
+	QMU1y96o5km0y++k5Mek8TepuFKkQcR6wfYJo2TA256MhWfQHdL7lzmxcmjA2T/Rc5pefqjuGIa
+	vjaSzYHtfDjo35IvVys5o9ptb01SWUCsYuvHWzQBp2GncnWYVQABLZK2P5DDIO6QrUSeEofRVeo
+	R+kowsbB4P4yvvB025/XfSdyRpZkfW+kQB5P4xb0EiEUmgOToyBIFzXzv0ZRFo4XmImDAX2NDS4
+	xJINT1X3HRJjCrOhls+MEF5v2noe+47CmYQ==
+X-Received: by 2002:a05:7300:8c2b:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a53f8efbbmr4633651eec.6.1797436699807;
+        Wed, 16 Dec 2026 07:58:19 -0800 (PST)
 Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aee8acdsm2841281a91.2.2026.12.16.07.58.05
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm11066196c88.12.2026.12.16.07.58.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:58:07 -0800 (PST)
+        Wed, 16 Dec 2026 07:58:18 -0800 (PST)
 From: "Jonghyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
 To: netdev@vger.kernel.org
 Cc: willemdebruijn.kernel@gmail.com,
@@ -87,12 +85,10 @@ Cc: willemdebruijn.kernel@gmail.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	horms@kernel.org
-Subject: Re: [PATCH net v2] udp: restore the network header before the encap error handlers
-Date: Thu, 17 Dec 2026 00:58:01 +0900
-Message-ID: <20261216155801.2796693-1-malhyuk97@gmail.com>
+Subject: [PATCH net v4 0/2] udp: restore the network header before the encap error handlers
+Date: Thu, 17 Dec 2026 00:58:10 +0900
+Message-ID: <20261216155812.2796911-1-malhyuk97@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215132959.950952-1-malhyuk97@gmail.com>
-References: <20261215132959.950952-1-malhyuk97@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,19 +102,45 @@ Content-Transfer-Encoding: 8bit
 
 From: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 
-Both right, thanks.
+__udp4_lib_err_encap() and __udp6_lib_err_encap() reset the network
+header onto the IPv4/IPv6 header quoted in the ICMP payload so the
+encap_err_lookup() callbacks can match the tunnel, and only restore it
+after __udp{4,6}_lib_err_encap_no_sk() has run the FOU/GUE error
+handler. While the header sits on the quoted packet the inner protocol
+err_handlers run with ip_hdr()/ipv6_hdr() pointing at it, out of step
+with IPCB(skb)->opt / IP6CB(skb).
 
-The Fixes tag was wrong. a36e185e8c85 only ran the encap_err_lookup()
-callbacks on the quoted headers, which is intended and had nothing
-running in between. The dispatch between the reset and the restore came
-from e7cc082455cb, which added __udp{4,6}_lib_err_encap_no_sk(), so v4
-points there.
+On IPv4 this is a stack out-of-bounds write: through
+gue_err() -> icmp_err() -> ping_err() -> ip_icmp_error() a clone is
+queued on the ping socket error queue, and on recvmsg(MSG_ERRQUEUE)
+IP_RETOPTS feeds the ICMP packet's option offsets into
+__ip_options_echo() against the quoted header, copying an
+attacker-controlled option length into the 40-byte optbuf in
+ip_cmsg_recv_offset().
 
-And __udp6_lib_err_encap() has the same ordering. The IPv6 error-queue
-consumers are bounded by skb_tail_pointer(), so it is wrong cmsg data,
-offender and ping match rather than an out-of-bounds write, but it is
-the same mismatch, so v4 adds it as a second patch.
+Patch 1 restores the network header before the dispatch on IPv4. Patch 2
+does the same on IPv6, where the error-queue consumers are bounded by
+skb_tail_pointer(), so the effect is wrong cmsg data, offender address
+and ping socket matching rather than memory corruption (noted on review).
 
-v4 to follow.
+Both share the same origin, so the Fixes tag is corrected to
+e7cc082455cb, which added __udp{4,6}_lib_err_encap_no_sk() and placed the
+dispatch ahead of the network header restore.
 
-pw-bot: cr
+v4:
+ - Correct the Fixes tag to e7cc082455cb ("udp: Support for error
+   handlers of tunnels with arbitrary destination port"); the previous
+   a36e185e8c85 only ran the lookup on the quoted headers.
+ - Add the IPv6 counterpart as patch 2 (review).
+v3: https://lore.kernel.org/netdev/20261215153733.1103405-1-malhyuk97@gmail.com/
+
+JongHyuk Kim(MalHyuk) (2):
+  udp: restore the network header before the encap error handlers
+  udpv6: restore the network header before the encap error handlers
+
+ net/ipv4/udp.c | 11 ++++++++--
+ net/ipv6/udp.c | 11 ++++++++--
+ 2 files changed, 20 insertions(+), 4 deletions(-)
+
+-- 
+2.43.0
