@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387571;
-	b=JGDdZg6YcgQmG8PFZUmDWnUo+eK1jJrbd1yjXBXHbSniwjZxmuow8VjBzh7wdUf0Elgy
-	 PL9aPz6JDnZ99vnEkH8FBgrHECXWiRySQcYVbe9DW5woJHtfW72mSNiVnuhuXh7mruaLR
-	 Q2vZe2X7xiwY/YGE7+5HFunXsjLPS7CJDX84xEAsclA9cIqUhBclOqsSYcbXmMQkVzdfg
-	 xnV1zcqLQLtlrQz2viDoAfj4Y2MDo5mqAQBmS/mevfiwzNJMZrlJyFXctpFS/LzS0R+lN
-	 pCbWm5xQZAI8bAtqjqnso+DR68YAh1plRK4UbPrdYfy357FXrBWDyciwjA1cReEy9KQ==
+	t=1797387926;
+	b=Jvmxr613Bft5nbVVzPgS0JDTqMZfW3xnfx50QZlOLLc8d1hQmZFCJBhgMB+i+rpSa/tl
+	 nJYhM9O0q8/W/Px4/SPYQbuZ7Ar667ik7EDiSC1i9iGLVEwqly/2zzt0xdkggeNPV5v0j
+	 BcJSONFnmc+HGq3WMvuxeloKnI/3VyaE+jlff4rMx4qIwTrQgvgpjQTVClu7jaeOoCsO/
+	 ZjzuAuiv7OJpUgoT8Yhbul274RGmubxYjpm6V/rNs1wYGTdbex5l1tM2gMjRh0BhcTt2F
+	 fVmNW2ArqyU2oN3kuRl1aVnLW67+G3hUKDBBoi/dSXjgt2tRdC0U+2/0CxXu29aG/2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W7ahYQ3qIvJ1iiJ3AYQ9K+vLgrisy9/YqICteslMzsA=;
-	b=BMm2lkEkx+bXV9Tr98f+bGZhDLmbLcQ3kCSigHv1rCTU/txU2RaTl3WDYAeMLzPKTyeO
-	 GsuGcYP9gMHTLN7KNzqmqNX/3ELVOafcnCkon7rpmO+GDmCvQlTakIzUuXVlSLs1URRQw
-	 Ud91Krprj8JDcy+/ZMpJbCoKUaJ0Wqp9zKK2m9QLIYTRDfMRr2XFW4luspzEAI9Ldg6pu
-	 k3X0Ag/6sfwGbPdGTgmgV96ECOdNzdcv96QrBahXWti4peRsSnwf52jG60EpMQDIcGKdU
-	 HLY8D749FGJLlbKwqr4n5DshWCgXbhVEV8nZj0qqXUH1qPiwQ6NIvY+TScUw2PvgOlg==
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=EchNxxXO/a22uKFWkk73r8VmIvDBfrA36HdcorV3UPE=;
+	b=hnjxLGilr4ANgwQ0l71o7xBXsf8gbw034xRL+SHxEcxhMbwu41V7XBHLAOqC0PAVWlPb
+	 OYCAzP6J0ASTbklZ2CRwJA45NBDaaRON3nG8DR+5KcykuAygYyS0JgkkyK/4m5MO/lJE5
+	 EIzL+itZiZO452piO5+/JdEnOAUM3Qj4w2oKUhPC6W9X1HnILfqYwNDfA9tAV8HxFr5tf
+	 gpIoLFcrvGYzSwWmqr76SHV86Y8lR1f6whJ0wMjOaBAEDldkOCUteKgHfD34F4EB1X6I6
+	 8fiasEfyiqHxwe5kb4MwKAQZ8PbCX64fFkO6PQUbUivI9Pcokbd7HaJOtDm5Rdfltlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hOU6XiBx;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GoUsFDtu;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7143E606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7143E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFD3606A33A
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFFD3606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hOU6XiBx
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94cfa3e3572so141920485a.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:19:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GoUsFDtu
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f33438950so326603685a.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:25:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797387570; x=1797992370; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=W7ahYQ3qIvJ1iiJ3AYQ9K+vLgrisy9/YqICteslMzsA=;
-        b=hOU6XiBxzq7SmlFQNHNgawyLJOojqY7H0eebHJ9CLopAcbj+RqQazLFVV3HBYWFsyN
-         tRDk4bfe+ClWgIekZN7AX8zOsh1864EI/Mz8wIuV6nlpotJqQYFJmn1YkccA4CnoPFjf
-         9VDJQpay3cD1ZV83AwX64mPbUn6Gnu18qsRSx3l/4AgJbyE89OhRUXznus6LjBGeA/3z
-         SCfmA6Dif4exEVZu9mOyLdY4uqMUg0yfDenWdmSJVtPm15Uap9Wk9IoIq2i+rMNrMOjH
-         9jEsMixvKtpRXqMeWVyLbAMoNoVjirQ1+RUv2iWEOJUgsGoHSxHcJM1qqHcoAHQmb3wQ
-         goXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797387570; x=1797992370;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797387925; x=1797992725; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=W7ahYQ3qIvJ1iiJ3AYQ9K+vLgrisy9/YqICteslMzsA=;
-        b=1dT6Hv/X0rnTzHicUuzTKDlbp/RsbOPIcOb+UKfL0Wx4vpRq6+HhFfj2UMZB5C2Pmp
-         95gG4ITbw9kmny8tqewL6ztQsjXBS18reNV606zlmWlIKpzwJQgRdeHt0jvRvqr1cotN
-         Ls3Dacx8FCYFkTIGdvfVaoRWaMn8C83dSMSgiOC3/7FVXnkTcoypKQh6Q0p5CEur4yzb
-         4O1+2IpBbqXY357N4AGMj+kzCbaAfo87b8KOhYoxlQLfrgrUI17TUxYxSqZgDy+qmj5D
-         NS1CMsIVlvRmQTxlbtdqrtphUNM/GojA+PBUsbV1EL3kg/j6SH9UiRfxSD9qiHNRKPFQ
-         ql3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHD8pqyDa0rtwVYr+AatgUb2kzZOV9Q7wiClTR53i0VKniBrdgymWPztHfKFDCGNrn8uUhIAo0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmesiuzhvaV4ICT6PuF0ZeNg75Fl18I9T3h+NaTmiC8Vgipn9G
-	kDvvqesVMv2LN+Ul6VEIDCMiXySbjqY2CacgG/39AsI9A7m60zeXrN3qiBGaqNARt3/18WLjhge
-	BAhmYy1QZAA==
-X-Received: from qkha13.prod.google.com ([2002:a05:620a:66d:b0:94c:91cf:5de6])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2a05:b0:94a:7d11:f1d
- with SMTP id af79cd13be357-94d7f97745dmr118136585a.29.1797387570027; Tue, 15
- Dec 2026 18:19:30 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:19:29 -0500
-In-Reply-To: <CAKxU2N8x7Tn8XNoghDGWjwk2XZ5E9UOpV=sN3FMeZYvG1a7dqg@mail.gmail.com>
+        bh=EchNxxXO/a22uKFWkk73r8VmIvDBfrA36HdcorV3UPE=;
+        b=GoUsFDtuDyS16hJNHoIaxYlA3XxxTgDEpcN+XkS3tFwAcZgKaQsMf3U8d2NVf3k8x6
+         0Mz0lTwLZDbZ2vvL+IK605+ESYPwPUSIwZ/rsS7Xxdb9YL3bYbYuB8YYOJTbPNa5Z2SH
+         AbaSgz+2WFSvEbFwf96QWEqeCAXDE3L8oC3WP55CoaQ7hOgs8RH5uVRLXOmE70fT5udv
+         sMFzJr/sTq84TriC9RaMz76oyYTb7LHOzRAaKrYWqByBfIe3OkieJfOYV6mgwasaEVnZ
+         fxIjhBaTTF2znKCtPqtmhsi28XO0VmIi0fa5VHaM4NNMi++qztBRsp+u+Gc7Rqh0cSTo
+         8nfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797387925; x=1797992725;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EchNxxXO/a22uKFWkk73r8VmIvDBfrA36HdcorV3UPE=;
+        b=a3+vGzkmhzop31N/J33foE0wxs06Rg63u/gfovIaDFJU7+N7SF/0groTvKp3ya3HLJ
+         SM5Cz/w1o6Uj8KZJg8BmwTowCmxT59In5fRmbNhdH0OhKedKBymdxNvzCltJtL3dJTA0
+         GIeHSPmVlMw9XBmKGpP/9epecqlgO5bNSpIfMPDqv/AzcOgN/QBkLHUo2UbYIUJ00V4E
+         6W2gktTK2yj7Op3x8cVob/k2KfwFabriWJi+ZOhL45VXxARC9s7w7iWPRlyb6EiX8/wO
+         cwzd28P+ec1Eit3PRI3RYJ0MJlmc2mBydBGWV6/+rnMpp8TvnR1Au8jS0Doe9WsBisx3
+         cwTg==
+X-Forwarded-Encrypted: i=1; AL+hErE/7EnDUy+ypkIClRptQFjI+tR0LoowqVU6ktozKam38n1xWqaQxYR7yK04HNfvE1cUsekgagE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUiUCWRhzVVUQvUQFDZXGx4Vya9GW8Q//L0SASO+AJV3sNYSLr
+	L3brMkbwPnygOFfeINVDewDNwjOd/AkWbeuXAGGiL0ybmqNOY0pn8PNFzpq15RGVn0I8PU3kpHh
+	s5HKQRRnEAw==
+X-Received: from qkbbp37.prod.google.com ([2002:a05:620a:45a5:b0:93f:6448:7e42])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:408e:b0:94b:880:1cb3
+ with SMTP id af79cd13be357-94d80910037mr117789685a.46.1797387924463; Tue, 15
+ Dec 2026 18:25:24 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:25:23 -0500
+In-Reply-To: <CA+_ehUyZHciabO9sSccPAw0Bo1PqBgKH5Wskbi-K2szPsbS0YA@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,326 +78,195 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261208225422.120694-1-rosenp@gmail.com> <179711679394.3136.2649760394069043582@kernel.org>
- <CAKxU2N8x7Tn8XNoghDGWjwk2XZ5E9UOpV=sN3FMeZYvG1a7dqg@mail.gmail.com>
-Message-ID: <willemb.1d249a6e694f4@google.com>
-Subject: Re: [PATCH net v8] net: bgmac: fix RX frame length check
+References: <20261207013537.329845-1-ansuelsmth@gmail.com> <willemb.16d57a3650fc6@google.com>
+ <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com> <willemb.35888e0882403@google.com>
+ <CA+_ehUyZHciabO9sSccPAw0Bo1PqBgKH5Wskbi-K2szPsbS0YA@mail.gmail.com>
+Message-ID: <willemb.32cb336ca2b9b@google.com>
+Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
 From: Willem de Bruijn <willemb@google.com>
-To: Rosen Penev <rosenp@gmail.com>, netdev-bot+sashiko@kernel.org, 
-	florian.fainelli@broadcom.com
-Cc: rafal@milecki.pl, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, nbd@openwrt.org, 
-	florian.fainelli@broadcom.com, horms@kernel.org, 
-	bcm-kernel-feedback-list@broadcom.com, zajec5@gmail.com, 
-	netdev@vger.kernel.org
+To: "Christian Marangi (Ansuel)" <ansuelsmth@gmail.com>, Willem de Bruijn <willemb@google.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
 
-Rosen Penev wrote:
-> On Sat, Dec 12, 2026 at 3:06=E2=80=AFPM <netdev-bot+sashiko@kernel.org> w=
-rote:
+Christian Marangi (Ansuel) wrote:
+> Il giorno mer 16 dic 2026 alle ore 01:36 Willem de Bruijn
+> <willemb@google.com> ha scritto:
 > >
-> > Thank you for your contribution! Sashiko AI review found 4 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 2
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [Medium] In bgmac_dma_rx_read()
-> >   (drivers/net/ethernet/broadcom/bgmac.c), a completed RX slot whose=E2=
-=80=A6
-> > - [Medium] Two paths in bgmac_dma_rx_read() drop a slot on its own
-> >   without setting ring->rx_skip.
-> > - [Low] The subject "net: bgmac: fix RX frame length check" and the thr=
-ee
-> >   Fixes: tags describe a length-check fix.
-> > - [Low] When bgmac_dma_rx_read() gives up on a slot with a poisoned
-> >   header (done > BGMAC_RX_MAX_DESCS, lines 511-515), it hands the same=
-=E2=80=A6
-> >
-> > --
-> >
-> > net: bgmac: fix RX frame length check
-> >
-> > The commit reworks the bgmac RX path. It now rejects RX lengths outside
-> > ETH_HLEN + ETH_FCS_LEN .. BGMAC_RX_MAX_FRAME_SIZE, parses the error and
-> > descriptor count flags in the RX header, and skips the continuation buf=
-fers
-> > of multi-descriptor frames. It also waits, with a NAPI repoll window, f=
-or RX
-> > headers that still hold the poison, maps RX buffers DMA_BIDIRECTIONAL,
-> > programs UMAC_MAX_FRAME_LEN to 1536, lowers max_mtu to 1514 and removes
-> > bgmac_change_mtu().
-> >
-> > > diff --git a/drivers/net/ethernet/broadcom/bgmac.c b/drivers/net/ethe=
-rnet/broadcom/bgmac.c
-> > > index 9ef7307edd41e..840e15c361156 100644
-> > > --- a/drivers/net/ethernet/broadcom/bgmac.c
-> > > +++ b/drivers/net/ethernet/broadcom/bgmac.c
-> >
-> > [ ... ]
-> >
-> > > @@ -427,78 +458,154 @@ static int bgmac_dma_rx_read(struct bgmac *bgm=
-ac, struct bgmac_dma_ring *ring,
-> >
-> > [ ... ]
-> >
-> > > +             hdr =3D bgmac_dma_rx_read_header(dma_dev, slot);
-> > > +             if (hdr =3D=3D BGMAC_RX_POISON) {
-> > > +                     u32 done =3D (end_slot + BGMAC_RX_RING_SLOTS - =
-ring->start) %
-> > > +                                BGMAC_RX_RING_SLOTS;
-> > > +
-> >
-> > [ ... ]
-> >
-> > > +                     /* The header is written when the frame ends, a=
-fter
-> > > +                      * the slot of a frame spanning several descrip=
-tors is
-> > > +                      * completed, and the end of the frame raises a=
-nother
-> > > +                      * RX interrupt. Some chips also complete a slo=
-t before
-> > > +                      * its header is written, bgmac_poll() keeps po=
-lling
-> > > +                      * for a while for those. Wait, unless more slo=
-ts have
-> > > +                      * been completed than one frame can use. Keep =
-the
-> > > +                      * buffer mapped either way, the header may sti=
-ll be
-> > > +                      * written.
-> > > +                      */
-> > > +                     if (done <=3D BGMAC_RX_MAX_DESCS) {
-> > > +                             if (!ring->rx_hdr_wait) {
-> > > +                                     ring->rx_hdr_wait =3D true;
-> > > +                                     ring->rx_hdr_wait_end =3D
-> > > +                                             ktime_add_us(ktime_get(=
-),
-> > > +                                                          BGMAC_RX_H=
-DR_WAIT_US);
-> > > +                             }
-> > >                               break;
-> > >                       }
-> >
-> > [Severity: Medium]
-> > If the engine completes a slot and never writes its header, how long do=
- the
-> > frames behind it stay in the ring?
-> >
-> > This break leaves ring->start on the poisoned slot. The slot is only gi=
-ven up
-> > once done exceeds BGMAC_RX_MAX_DESCS, which works out to
-> > 1 + DIV_ROUND_UP(U16_MAX - 1536, 1566) =3D 42.
-> >
-> > The repoll window in bgmac_poll() is armed only once per stuck slot, be=
-cause
-> > rx_hdr_wait is cleared only at the next: label:
-> >
-> >         if (bgmac->rx_ring[0].rx_hdr_wait &&
-> >             ktime_before(ktime_get(), bgmac->rx_ring[0].rx_hdr_wait_end=
-))
-> >                 return weight;
-> >
-> > After those 100 us, later polls on the same slot fall through to
-> > napi_complete_done() and wait for the next RX interrupt. Each such inte=
-rrupt
-> > only raises done by one.
-> >
-> > That means frames already completed behind the slot are held until more=
- than
-> > 42 slots have completed. On a quiet link (ARP, a TCP handshake and its
-> > retransmits, keepalives), could that take a very long time, or never ha=
-ppen?
-> > The old code dropped such a slot and parsed the next one straight away.
-> >
-> > The commit message says:
-> >
-> >     If the header of a slot is never written, the frames behind it wait=
- for
-> >     the next RX interrupt, where the driver used to drop the slot and p=
-arse
-> >     the next one.
-> >
-> > Is that accurate? The frames actually wait for about 42 slot completion=
-s.
-> >
-> > The threshold is also sized for a 16 bit (64 KiB) length, while
-> > UMAC_MAX_FRAME_LEN is now programmed to 1536.
-> >
-> > [ ... ]
-> >
-> > > +                     if (net_ratelimit())
-> > > +                             netdev_err(net_dev, "Found poisoned pac=
-ket at slot %d, DMA issue!\n",
-> > > +                                        ring->start);
-> > > +                     net_dev->stats.rx_errors++;
-> > > +                     goto next;
-> > > +             }
-> >
-> > [Severity: Low]
-> > On this give-up path, the same buffer goes back to the engine through
-> > bgmac_dma_rx_setup_desc() at the next: label. The comment above says th=
-e
-> > header may still be written.
-> >
-> > The late header write for the old frame could land after the descriptor=
- has
-> > been re-posted. The poison in the buffer would then be replaced by a st=
-ale
-> > len/flags word that looks valid.
-> >
-> > When the slot is used again, the engine may complete it before writing =
-the
-> > new header. That is the late-header case the 100 us repoll is meant for=
-.
-> > Could bgmac_dma_rx_read() then take the stale length and flags as those=
- of
-> > the new frame, and pass up truncated data or stale trailing bytes?
-> >
-> > On BCM47xx, cpu_needs_post_dma_flush() is false, so
-> > dma_sync_single_for_cpu() in bgmac_dma_rx_read_header() does nothing he=
-re and
-> > nothing else would catch this. Re-poisoning at give-up time would not h=
-elp
-> > either, since the late write comes afterwards.
-> >
-> > [ ... ]
-> >
-> > > +             /* After the RX ring has run full, the engine completes=
- a slot
-> > > +              * with only the length written, 0 or a bogus value, an=
-d the
-> > > +              * flags left unwritten. Drop that slot alone.
-> > > +              */
-> > > +             if (!len || flags =3D=3D upper_16_bits(BGMAC_RX_POISON)=
-) {
-> > > +                     net_dev->stats.rx_over_errors++;
-> > > +                     goto drop;
-> > > +             }
-> > > +
-> > > +             /* Do not parse the rest of the frame as frames */
-> > > +             ring->rx_skip =3D bgmac_rx_cont_descs(len, flags);
-> >
-> > [Severity: Medium]
-> > What happens if this slot is the first descriptor of a frame longer tha=
-n 1536
-> > bytes?
-> >
-> > The goto drop comes before ring->rx_skip is computed, so rx_skip stays =
-0. The
-> > next continuation buffer would then be parsed as a new frame, with its =
-RX
-> > header taken from bytes the sender controls.
-> >
-> > The commit message says the BCM4716 engine can write only the length ha=
-lf of
-> > the header. If so, the single 32 bit READ_ONCE() in
-> > bgmac_dma_rx_read_header() does not guarantee an untorn header. A
-> > multi-descriptor frame whose header is read after len is written, but w=
-hile
-> > flags still hold 0xbeef, would take this path.
-> >
-> > The give-up path for a poisoned header above (done > BGMAC_RX_MAX_DESCS=
-) also
-> > goes to next: without setting rx_skip. That path assumes no frame uses =
-more
-> > than 42 descriptors, a limit based only on the 16 bit length. CMD_RX_ER=
-R_DISC
-> > is cleared, so oversized frames do reach the host.
-> >
-> > In both cases, a forged continuation header with flags of 0 and a lengt=
-h
-> > between 18 and 1536 passes all of the new checks. The frame is then syn=
-ced
-> > with:
-> >
-> >                 dma_sync_single_for_cpu(dma_dev, dma_addr,
-> >                                         BGMAC_RX_FRAME_OFFSET + len,
-> >                                         BGMAC_RX_DMA_DIR);
-> >
-> > The part of the buffer the engine never wrote is then passed up through
-> > napi_gro_receive(). For a buffer recycled in place that is an earlier f=
-rame,
-> > for a fresh buffer it is unzeroed netdev_alloc_frag() memory.
-> >
-> > Could this leak stale memory to the network, for example when a router
-> > forwards the frame?
-> >
-> > [ ... ]
-> >
-> > > @@ -1263,14 +1381,6 @@ static int bgmac_set_mac_address(struct net_de=
-vice *net_dev, void *addr)
-> > >       return 0;
-> > >  }
+> > Christian Marangi wrote:
+> > > On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
+> > > > Christian Marangi wrote:
+> > > > > This small series adds calibration support for Airoha AN7581 and
+> > > > > AN7583 integrated PHYs.
+> > > > >
+> > > > > The calibration logic is quite big so I decided to split
+> > > > > the driver from the mediatek one to keep things organized.
+> > > > >
+> > > > > Minor change were needed and just additional symbol to use what
+> > > > > is common between mediatek and airoha PHYs.
+> > > > >
+> > > > > I followed the naming pattern of mtk by calling the new source
+> > > > > airoha-ge-soc and related config.
+> > > > >
+> > > > > The calibration use lots of static table and software calibration
+> > > > > at runtime instead of using efuse to calibrate.
+> > > > >
+> > > > > There is one pecularity where some register and calibration needs
+> > > > > to be done on port0 first and then with the related port.
+> > > > >
+> > > > > This is O.K. as port0 presence is mandatory for the functionality
+> > > > > of the integrated switch and it's assumed to be always present
+> > > > > on the MDIO bus.
+> > > > >
+> > > > > MAINTAINERS is updated to reflect the changed code.
+> > > > >
+> > > > > (this was tested from a long time and also verified by Airoha for
+> > > > > correct order of calibration)
+> > > > >
+> > > > > Changes v7:
+> > > > > - Readd missing patch for __mtk_tr_write
+> > > > > - Better handle EEE
+> > > > > - Better handle master-slave config
+> > > > > - Better handle locking on trasformer selection
+> > > > >
+> > > > > Changes v6:
+> > > > > - Fix deadlock with phy_package
+> > > > > - Lock the bus when using the MMD package OPs
+> > > > > - Better clear and handle cross PHY register
+> > > > > - Fix non negative offset in calib table
+> > > > > - Add imply for Airoha SoC DSA driver
+> > > > > - Fix wrong documentation description for function
+> > > > >
+> > > > > Changes v5:
+> > > > > - Add review tag
+> > > > > - Add additional helper for phy package
+> > > > > - Use __phy_package helper instead of phydev_p0
+> > > > > - Better use lock and unlock for phy package
+> > > > > - Configure base address for the phy package
+> > > > >
+> > > > > Changes v4:
+> > > > > - Fix typo in Kconfig
+> > > > > - Prevent out-of-bounds for zcal_ctrl
+> > > > > - Protect concurrent rext_sw_calib_done
+> > > > > - Validate port 0 presence for calibration
+> > > > > - Correctly set shared local variable
+> > > > > - Use phy_package_init_once for shared tables
+> > > > > - Better handle early exit restore
+> > > > > - Better handle phy_select_page
+> > > > >
+> > > > > Changes v3:
+> > > > > - Address comments from sashiko bot
+> > > > > - Apply review and suggested changes from Airoha
+> > > > > - Rebase on top of net-next
+> > > > >
+> > > > > Changes v2:
+> > > > > - Split header register patch from cal_cycle part
+> > > > > - Fix missing EXPORT_SYMBOL_GPL
+> > > > >
+> > > > > Christian Marangi (7):
+> > > > >   net: phy: mediatek: export __mtk_tr_write
+> > > > >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
+> > > > >     header
+> > > > >   net: phy: add additional helper for PHY package
+> > > > >   net: phy: mediatek: split Airoha code to dedicated source
+> > > > >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+> > > > >   net: phy: mediatek: add calibration logic for AN7581
+> > > > >   net: phy: mediatek: add calibration logic for AN7583
+> > > > >
+> > > > >  MAINTAINERS                              |    9 +
+> > > > >  drivers/net/dsa/Kconfig                  |    1 +
+> > > > >  drivers/net/phy/mediatek/Kconfig         |   23 +-
+> > > > >  drivers/net/phy/mediatek/Makefile        |    1 +
+> > > > >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
+> > > > >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+> > > > >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+> > > > >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
+> > > > >  drivers/net/phy/mediatek/mtk.h           |   16 +
+> > > > >  drivers/net/phy/phy_package.c            |   59 +
+> > > > >  drivers/net/phy/phylib.h                 |   78 +
+> > > > >  11 files changed, 2686 insertions(+), 531 deletions(-)
+> > > > >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+> > > > >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> > > > >
+> > > > > --
+> > > > > 2.55.0
+> > > > >
+> > > >
+> > > > Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
+> > > > drivers/net/phy/phy_package.c (missing return value descriptions), which
+> > > > failed the kdoc and contest gate checks, and repost as v8.
+> > > >
 > > >
-> > > -static int bgmac_change_mtu(struct net_device *net_dev, int mtu)
-> > > -{
-> > > -     struct bgmac *bgmac =3D netdev_priv(net_dev);
-> > > -
-> > > -     bgmac_umac_write(bgmac, UMAC_MAX_FRAME_LEN, 32 + mtu);
-> > > -     return 0;
-> > > -}
-> > > -
-> >
-> > [ ... ]
-> >
-> > > @@ -1559,8 +1668,7 @@ int bgmac_enet_probe(struct bgmac *bgmac)
-> > >       net_dev->hw_features =3D net_dev->features;
-> > >       net_dev->vlan_features =3D net_dev->features;
+> > > Ok but it's getting quite annoying to post revision... sashiko signal a
+> > > single medium problem... fix it and they magically become 14... and on
+> > > other series you post patch, they are ok... then after 5 days magically
+> > > "cross-review" and you have even more problems and you also have those
+> > > review embargoed (for not a specific reason since the embargo is to prevent
+> > > user from spamming net mailing list and wait for the 24h wait time, so you
+> > > have to wait even more days to check what the bot imagined as an issue...)
 > > >
-> > > -     /* Omit FCS from max MTU size */
-> > > -     net_dev->max_mtu =3D BGMAC_RX_MAX_FRAME_SIZE - ETH_FCS_LEN;
-> > > +     net_dev->max_mtu =3D BGMAC_RX_MAX_MTU;
+> > > This is personally not working out at all.
 > >
-> > [Severity: Low]
-> > This isn't a bug, but the subject "net: bgmac: fix RX frame length chec=
-k" and
-> > the three Fixes: tags describe a length check fix. Through those tags, =
-the
-> > patch also brings several independent changes into stable trees:
+> > Sashiko is a bit non-deterministic in this way.
 > >
-> >   - RX buffers are mapped DMA_BIDIRECTIONAL on all platforms
-> >   - BGMAC_RX_BUF_OFFSET is rounded up to 4 bytes
-> >   - the RX header is read first, with NAPI repolling for up to 100 us
-> >   - RX flag parsing drops CRC, oversize and FIFO overflow frames
-> >   - UMAC_MAX_FRAME_LEN goes from 1550 to 1536
-> >   - max_mtu goes from 1532 to 1514, and ndo_change_mtu is removed
+> > The cross review is the important one and cross review generally weeds
+> > out false positives.
 > >
-> > The MTU change is visible to users. __netif_set_mtu() returns the resul=
-t of
-> > ndo_change_mtu() without writing dev->mtu. So "ip link set mtu" with a =
-value
-> > from 1515 to 1532 used to succeed as a no-op, and now fails with -EINVA=
-L.
-> > Values up to 1514 now really change dev->mtu.
+> > It's not perfect and sorry if you're hitting a particularly bad cycle.
+> > Haven't checked that. When that happens speak up. In the end a human
+> > reviews and can overrule Sashiko.
 > >
-> > The commit message also says "no frame spanning several descriptors was
-> > sent", yet the remote crash fix depends on the new rx_skip logic. BCM53=
-01x,
-> > NSP and Northstar 2 were not tested.
-> >
-> > Could a minimal length check and rx_skip fix be split out for stable, w=
-ith
-> > the DMA direction, NAPI polling and MTU changes sent separately?
-> Nah. That was the initial approach and this thing still complained.
-> I'm done here.
->=20
-> Florian: feel free to ignore this.
+> 
+> Yes it's a bit confusing since i normally checked with sahiko but netdev use
+> the different link https://netdev-ai.bots.linux.dev/sashiko/#/
+> 
+> One pattern that I see is that "the speak up" part most of the time
+> doesn't work.
+> And I totally understand that with the influx of patch, it's almost
+> impossible to
+> catch up and the bar is at least that the patch have the green icon on the
+> review bot.
+> 
+> You can also understand that, because of this, developer are taking the habit
+> of fixing stuff reported by bot to reach the green flag even if the issue won't
+> ever happen. And this loop increase patch, reviewers have to catch up and
+> things keeps growing...
+> 
+> Honestly speaking given the situation, the embargo thing is causing more
+> problems than what it was intended to fix.
+> 
+> If I got the idea of the 24h embargo initially, it was to prevent user
+> from spamming
+> patches if they weren't aware of the 24h wait on netdev.
+> 
+> This was correct at the start of sashiko (but even there it didn't
+> make much sense)
+> but now with the cross review, the embargo gets enforced even with patch that
+> were sent 3-4-5 days before. Just because it takes time for the
+> cross-review to run.
+> 
+> My take is that similar to other subsystem, I would just lift the embargo and
+> selectively ""instruct"" anyone that spam patches...
+> 
+> The bot already have some check with patch with fixes tag that doesn't correctly
+> describe the problem. Can't we use these automated message with user that
+> spam email.
+> 
+> Removing the embargo would at least reduce the development time in the 24h
+> time frame.
+> 
+> The developer will still fix the patch as soon as the embargo end and
+> most of the time
+> the patch will be sent with a new revision in a matter of hours.
 
-Apologies that you ended up battling the bot on your own. Fair to be
-frustrated and good to raise. These situations are rare, but evidently
-do happen.
+Ok, let me take a look at this.
 
-The one Medium issue would be worth fixing, but occurrence is rare
-enough that we can leave too.
-
-Florian, opinion on taking this as is?
+There are multiple angles to this. The cross-review especially is
+expensive and I don't think we can be a public debug service.
