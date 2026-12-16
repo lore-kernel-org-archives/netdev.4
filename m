@@ -1,81 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436063;
-	b=i/m0gi4xX1Ep5EO/qBUkuhYheLpHC3chhw39mos4lBFINUkrMOrjpcTQfLca5DwhPpJi
-	 w+Bwn2iJgrRp0sjBpAaEXgDi4HMeb7en535B1PUPOHT/OBT7rPU/HyfAiH/A8KgysLHrj
-	 Z12HJ24p3Ta43mskOWnPbOmKBUCZZRAcSccRTNm2kUGq2kpt1UuX7Arr1Ye5b/mu8bwVR
-	 AK7gZwdVw/OJHK/cJKoQQnnkkeEd6lEF/9wZ2xiM9Mmk2Pl2CyjOinc1VXr/xFCGklLwi
-	 nPnMZXcKlL+ql2tOk8XX33jisW6wznOPbcMjjKVZPIzLriIXmBEX7S0zeqoQjBFOoXw==
+	t=1797436196;
+	b=ODtvpKVnSeMLxegmmG4srfwjC7cb4c7zRYieqLwSyi/lS3WSrs69zJ+ZRWicY4cRem14
+	 PJuCaT1dX8F4BURwrhwsIJSE8pEqOI+tOpK5KXCupfvonjqyDlGpXMfImqFI7k6kdbdqg
+	 s2GQ6vtB+04ubvfxI/aqLnCODplwl1gv98W2kFxKTA66NT4X8NglBuOTAL2Xquv5ZbbzP
+	 HhyHmQoqGwOhx8W/syLUL02piv63Rtys+j4qrm9ECX6fdJJcsU/pM65wf2f2wHd7JKSNe
+	 PjZeX8qSZQQXuTUWhl+k6TdW3dR5KLvyXouryzwxjOq8pPsrOTzl4rSJweb4PR6VsMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436063;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=RoqsyC9bskjY9igfLkQeTGxb8lGqp4OSrNJTvg96UgE=;
-	b=RYZPHSZOkyRhp4FZ+6pm5t+o6n6HXzCXTofpcS+9wfLQlseBrc5AxDzqXw5OqvZIEflk
-	 9Drs+Mg9lbEYLXHAihUrw05dofdLjuqu0TRQ3L+DiCv5lB4vt4bkRMEF4GPjNmKQJcSbi
-	 L5TC0IhZC6hPcu0IyXta9bEKTIQYa/ugMT8ZafOZYgt1oT7izWOAloak+v2eUOfa/9fQf
-	 bPuBie4U10RbYijx00ATuMCK07VK8y8S3msQRfUjS8kvUo+qHOjNKLgy6cF+oVy7Hwt3N
-	 QlbgL3B6Btfnw9J3GTU6gF/laZXUmwbcPv+65sqAuJ90ULap+vJT9jmOjV7qxQPxcCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436196;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hcpgQjroYUGad1OBVc8bHPPsB3F9c1+30vICULtPH2E=;
+	b=df1ajIrT+Iy8blGPDstGy8A0408lDoSVZYfCeqUPF6cC4ARsUVqZcdTdGV5PR2SA1xUr
+	 5OVZk2edRkB/R8MkXGVMYvv6cuUCZM1qvrlHfgWE9+4MrMMNwJytCytFRbj95KTOIoPiT
+	 f2YLE9yy+Y1GgMdLgGULbBTADXpuw1JG7k5Fdmo1kuGBtpsmA3Ip7c1xbhvrYxJsBwh8R
+	 g2/X+g/nBSmvwLET8l3zQmOeIc66JvlaQ/2OypgHOtXLzcCR4SzzUUFgJyCABjoaTfgGq
+	 2kTv/HYTH2B5o7XXH+uLqJJVwRu/FDhSIBWV57WG0/04zGg1g9z7QpdL3Wdm37o9QpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nIHZose2;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STcOkNCk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F4B606A31D;
-	Wed, 16 Dec 2026 15:47:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F4B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A414606A324;
+	Wed, 16 Dec 2026 15:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nIHZose2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797436062; x=1828972062;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=RoqsyC9bskjY9igfLkQeTGxb8lGqp4OSrNJTvg96UgE=;
-  b=nIHZose2Cr2jKA+qBPUkE/cEFUz63gE1Q2sh95UV6uG+9vOMlrfGar0Z
-   pLQC2XDQLboHYpJ5ZS8WkuCCdM4fLJC2ovmpioZsWVCzlEQN7hVYf4MrF
-   bTgnJ1psU8yZC1RppSQvv11zp3kWchWV7AGUwjf4lu+Fku/i1kemke7bZ
-   mUBReXYGf9A+TAGEZaROMXZhZgNVpIEqKIAFJQoPgYUmxNqiNdb+wEI8u
-   tz6pUKROQbtfKJ9RLCVv3B1zMRLPoZy/6pkC9cHk6Y5xfa1vxaFZP+CWH
-   o/nK0h6DfYkOwYRDdt7cT/fwCWeLINtcBrZNySqIof/ZY8gg1aUwCv+OR
-   w==;
-X-CSE-ConnectionGUID: ULZAXa/DRq6At/XWKFw9BA==
-X-CSE-MsgGUID: xxV7+C5DThuWXjzVsiXCfg==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37077051"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:47:40 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:9794]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 6fa7818f-e3e8-458c-9f57-c6e849940aa4; Wed, 16 Dec 2026 15:47:40 +0000 (UTC)
-X-Farcaster-Flow-ID: 6fa7818f-e3e8-458c-9f57-c6e849940aa4
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 15:47:39 +0000
-Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 15:47:38 +0000
-From: Bjoern Doebel <doebel@amazon.de>
-To: <stable@vger.kernel.org>
-CC: "David Hildenbrand (Arm)" <david@kernel.org>, <netdev@vger.kernel.org>,
-	Willem de Bruijn <willemb@google.com>, <gregkh@linuxfoundation.org>, "Bjoern
- Doebel" <doebel@amazon.de>
-Subject: [PATCH 6.12 3/3] net: skbuff: limit folio refcount when splicing from sockets
-Date: Wed, 16 Dec 2026 15:47:29 +0000
-Message-ID: <20261216154731.936918-1-doebel@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <2026120755-uniquely-gauging-a0ef@gregkh>
-References: <2026120755-uniquely-gauging-a0ef@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STcOkNCk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E5B1F01562;
+	Wed, 16 Dec 2026 15:49:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436196;
+	bh=hcpgQjroYUGad1OBVc8bHPPsB3F9c1+30vICULtPH2E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=STcOkNCk9b0Lqz4YgaeYT7e0rFVzd55ViNX8sVswCqQ3SkD3HPkGjCfu9ytedAicp
+	 bBDcI7dc1c0BQ2BT30bbJeWuZPPkBwP60PKSTZ/xsd1sMH176KO+eCai/gSimx5tMR
+	 imQzWuuQrWp/+mn+N5wF3jZGOsKtS/+SOpmZlHMWAz3T/KSadIwpTWrIfb8Tl7vCww
+	 QBYOhz/Xqfq+0RvRQF5rNGDR4Or/z+dQBJ+su/m8emo3WRdWpu8DnTswqNSO9AW5lx
+	 zrrALcnvUiZEIt7rUzf8gkVOiLlmnqMCMQCPGckhdNAFvgvDY4pkiSTbC4snhYK3wN
+	 rlCvG8kSvL2QQ==
+From: Simon Horman <horms@kernel.org>
+To: yuanfuxie@stu.pku.edu.cn
+Cc: Simon Horman <horms@kernel.org>,
+	shenjian15@huawei.com,
+	shaojijie@huawei.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	yangshuaisong@h-partners.com,
+	kees+treewide@kernel.org,
+	chenhao418@huawei.com,
+	tanhuazhong@huawei.com,
+	linyunsheng@huawei.com,
+	lipeng321@huawei.com
+Subject: Re: [PATCH net] net: hns3: shut down timer and work in hclge_state_uninit
+Date: Wed, 16 Dec 2026 15:49:32 +0000
+Message-ID: <20261216154932.1002112-1-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,176 +72,195 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-
-commit ee511454c59ba upstream.
-
-Various networking features support splicing data from sockets into
-pipes (TCP, AF_UNIX, KCM, kTLS), whereby spd_fill_page() takes an
-additional page reference for each fragment, while the skb keeps its own
-reference until it was fully consumed. This allows for exceeding folio
-refcount limits.
-
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
-
-Let's use try_get_page() in spd_fill_page() and stop splicing with
--EFAULT if that fails. To propagate the error, add an "err" output
-parameter to spd_fill_page(), __splice_segment() and __skb_splice_bits().
-
-If we could not splice anything, return the error from skb_splice_bits():
-returning 0 would make the callers (TCP, AF_UNIX, KCM, kTLS) report EOF,
-although data is still queued. The callers already handle errors.
-
-Use -EFAULT, consistent with splice_folio_into_pipe().
-
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-4-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ Backport to 6.12: only adjusted for context — the helper functions here
-  still take an extra pipe parameter that upstream has since dropped, so
-  the new error parameter is passed alongside it. ]
-Signed-off-by: Bjoern Doebel <doebel@amazon.de>
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn?part=1
 ---
- net/core/skbuff.c | 38 +++++++++++++++++++++++---------------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+net: hns3: shut down timer and work in hclge_state_uninit
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index a81a2f66f6fbe..7bf493fc57d87 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -3129,13 +3129,14 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
- }
- 
- /*
-- * Fill page/offset/length into spd, if it can hold more pages.
-+ * Fill page/offset/length into spd, if it can hold more pages and we can
-+ * take a page reference.
-  */
- static bool spd_fill_page(struct splice_pipe_desc *spd,
- 			  struct pipe_inode_info *pipe, struct page *page,
- 			  unsigned int *len, unsigned int offset,
- 			  bool linear,
--			  struct sock *sk)
-+			  struct sock *sk, int *err)
- {
- 	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
- 		return true;
-@@ -3149,7 +3150,10 @@ static bool spd_fill_page(struct splice_pipe_desc *spd,
- 		spd->partial[spd->nr_pages - 1].len += *len;
- 		return false;
- 	}
--	get_page(page);
-+	if (!try_get_page(page)) {
-+		*err = -EFAULT;
-+		return true;
-+	}
- 	spd->pages[spd->nr_pages] = page;
- 	spd->partial[spd->nr_pages].len = *len;
- 	spd->partial[spd->nr_pages].offset = offset;
-@@ -3163,7 +3167,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 			     unsigned int *len,
- 			     struct splice_pipe_desc *spd, bool linear,
- 			     struct sock *sk,
--			     struct pipe_inode_info *pipe)
-+			     struct pipe_inode_info *pipe, int *err)
- {
- 	if (!*len)
- 		return true;
-@@ -3183,7 +3187,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 		unsigned int flen = min(*len, plen);
- 
- 		if (spd_fill_page(spd, pipe, page, &flen, poff,
--				  linear, sk))
-+				  linear, sk, err))
- 			return true;
- 		poff += flen;
- 		plen -= flen;
-@@ -3195,11 +3199,12 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 
- /*
-  * Map linear and fragment data from the skb to spd. It reports true if the
-- * pipe is full or if we already spliced the requested length.
-+ * pipe is full, if we already spliced the requested length, or on error.
-  */
- static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			      unsigned int *offset, unsigned int *len,
--			      struct splice_pipe_desc *spd, struct sock *sk)
-+			      struct splice_pipe_desc *spd, struct sock *sk,
-+			      int *err)
- {
- 	int seg;
- 	struct sk_buff *iter;
-@@ -3214,7 +3219,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			     skb_headlen(skb),
- 			     offset, len, spd,
- 			     skb_head_is_locked(skb),
--			     sk, pipe))
-+			     sk, pipe, err))
- 		return true;
- 
- 	/*
-@@ -3231,7 +3236,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 
- 		if (__splice_segment(skb_frag_page(f),
- 				     skb_frag_off(f), skb_frag_size(f),
--				     offset, len, spd, false, sk, pipe))
-+				     offset, len, spd, false, sk, pipe, err))
- 			return true;
- 	}
- 
-@@ -3241,10 +3246,10 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			continue;
- 		}
- 		/* __skb_splice_bits() only fails if the output has no room
--		 * left, so no point in going over the frag_list for the error
--		 * case.
-+		 * left or on error, so no point in going over the frag_list
-+		 * for the error case.
- 		 */
--		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk))
-+		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk, err))
- 			return true;
- 	}
- 
-@@ -3253,7 +3258,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 
- /*
-  * Map data from the skb to a pipe. Should handle both the linear part,
-- * the fragments, and the frag list.
-+ * the fragments, and the frag list. Returns the number of bytes spliced,
-+ * or an error if splicing failed.
-  */
- int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
- 		    struct pipe_inode_info *pipe, unsigned int tlen,
-@@ -3268,12 +3274,14 @@ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
- 		.ops = &nosteal_pipe_buf_ops,
- 		.spd_release = sock_spd_release,
- 	};
--	int ret = 0;
-+	int ret = 0, err = 0;
- 
--	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk);
-+	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk, &err);
- 
- 	if (spd.nr_pages)
- 		ret = splice_to_pipe(pipe, &spd);
-+	else if (err)
-+		ret = err;
- 
- 	return ret;
- }
--- 
-2.50.1
+This commit changes hclge_state_uninit() to use timer_shutdown_sync() and
+disable_delayed_work_sync() instead of timer_delete_sync() and
+cancel_delayed_work_sync(). The goal is to stop an in-flight misc IRQ, or
+hclge_reset_event(), from re-arming reset_timer or re-queuing service_task
+after they have been drained during removal.
 
+> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> index 67327ae6cd3cd..64ed14297f055 100644
+> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+> @@ -9220,9 +9220,9 @@ static void hclge_state_uninit(struct hclge_dev *hdev)
+>  	set_bit(HCLGE_STATE_REMOVING, &hdev->state);
+>  
+>  	if (hdev->reset_timer.function)
+> -		timer_delete_sync(&hdev->reset_timer);
+> +		timer_shutdown_sync(&hdev->reset_timer);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the commit message says
+"probe failure paths do not go through it". Can the probe failure path in
+hclge_init_ae_dev() leave hdev->reset_timer pending?
+
+If hw_err_reset_req is set because hardware errors already exist at init,
+the timer is armed for HCLGE_RESET_INTERVAL (10*HZ). That happens before
+the last step that can fail:
+
+hclge_init_ae_dev() {
+	...
+	if (ae_dev->hw_err_reset_req) {
+		...
+		hclge_set_def_reset_request(ae_dev, reset_level);
+		mod_timer(&hdev->reset_timer, jiffies + HCLGE_RESET_INTERVAL);
+	}
+	...
+	ret = hclge_devlink_init(hdev);
+	if (ret)
+		goto err_ptp_uninit;
+	...
+}
+
+hclge_devlink_init() can return -ENOMEM if devlink_alloc() fails. None of
+the unwind labels from err_ptp_uninit down to out stop the timer, and
+hclge_state_uninit() is never reached.
+
+hnae3_register_ae_dev() and hns3_probe() then return the error, and devres
+frees the devm-allocated hdev. About 10 seconds later the timer fires:
+
+hclge_reset_timer() {
+	struct hclge_dev *hdev = timer_container_of(hdev, t, reset_timer);
+
+	if (!hdev->default_reset_request)
+		return;
+	...
+	hclge_reset_event(hdev->pdev, NULL);
+}
+
+Would this read default_reset_request from freed memory and then call
+hclge_reset_event() on freed state? If hclge is unloaded first, the
+callback pointer would also refer to unloaded module text.
+
+Should the unwind path after timer_setup() also call
+timer_shutdown_sync(&hdev->reset_timer)?
+
+>  	if (hdev->service_task.work.func)
+> -		cancel_delayed_work_sync(&hdev->service_task);
+> +		disable_delayed_work_sync(&hdev->service_task);
+>  }
+
+[Severity: Low]
+The Fixes: tag points at 7be1b9f3e99f ("net: hns3: make hclge_service
+use delayed workqueue"). Does that commit actually introduce the race
+described here?
+
+As far as I can tell, 7be1b9f3e99f only converted the periodic
+service_timer and service_task into a delayed_work. At that point,
+hclge_reset_task_schedule() still queued the separate
+hdev->rst_service_task work_struct, not hdev->service_task. That
+commit also did not touch hdev->reset_timer, or the ordering of the
+misc vector teardown in hclge_uninit_ae_dev(). This change would not
+fix anything on top of that tree, because the requeue path it closes
+does not exist there yet.
+
+The pieces this patch deals with seem to come from other commits:
+
+  - The uninit ordering, where the work is cancelled before the misc
+    vector is disabled, goes back to 466b0c00391b ("net: hns3: Add
+    support for misc interrupt").
+  - hdev->reset_timer was added by 65e41e7e6838 ("net: hns3: add
+    error handler for hclge_reset()").
+  - rst_service_task and mbx_service_task were folded into
+    service_task by 1c6dfe6fc6f7 ("net: hns3: remove mailbox and
+    reset work in hclge_main"). That is the point where
+    hclge_misc_irq_handle() -> hclge_reset_task_schedule() starts
+    re-queuing the delayed work that is being disabled here.
+
+This is aimed at net and stable, and the backport tooling uses the
+Fixes: tag to decide which trees need it. Could you recheck the
+history and pick the right commit? That would be 466b0c00391b for the
+ordering problem in general, or 1c6dfe6fc6f7 if you want to scope it
+to the unified service_task path. Should the reset_timer half also
+reference 65e41e7e6838?
+
+[Severity: High]
+This is a pre-existing issue, but is the VF version of this remove-time
+race worse than the commit message suggests? The commit message says:
+
+  The VF driver has the same pattern, with hclgevf_state_uninit() still
+  using cancel_delayed_work_sync(); this patch does not change the VF
+  driver.
+
+In hns3vf/hclgevf_main.c, hdev->reset_timer does not seem to be stopped
+anywhere:
+
+hclgevf_state_uninit() {
+	set_bit(HCLGEVF_STATE_DOWN, &hdev->state);
+	set_bit(HCLGEVF_STATE_REMOVING, &hdev->state);
+
+	if (hdev->service_task.work.func)
+		cancel_delayed_work_sync(&hdev->service_task);
+
+	mutex_destroy(&hdev->mbx_resp.mbx_mutex);
+}
+
+In hclgevf_uninit_hdev(), the misc IRQ stays live until after the
+HCLGE_MBX_VF_UNINIT message has been sent:
+
+	hclgevf_state_uninit(hdev);
+	...
+	if (test_bit(HCLGEVF_STATE_IRQ_INITED, &hdev->state)) {
+		hclgevf_misc_irq_uninit(hdev);
+		hclgevf_uninit_msi(hdev);
+	}
+
+	hclge_comm_cmd_uninit(hdev->ae_dev, &hdev->hw.hw);
+	hclgevf_devlink_uninit(hdev);
+	hclgevf_pci_uninit(hdev);
+
+A HCLGEVF_VECTOR0_EVENT_RST interrupt in that window arms the timer
+without checking HCLGEVF_STATE_REMOVING:
+
+hclgevf_misc_irq_handle() {
+	...
+	case HCLGEVF_VECTOR0_EVENT_RST:
+		mod_timer(&hdev->reset_timer,
+			  jiffies + msecs_to_jiffies(HCLGEVF_RESET_DELAY));
+	...
+}
+
+The same applies if the timer was armed just before remove started.
+
+Later, hclgevf_pci_uninit() unmaps hw.hw.io_base and devres frees hdev.
+After that, the callback can still run:
+
+hclgevf_reset_timer() {
+	...
+	hclgevf_clear_event_cause(hdev, HCLGEVF_VECTOR0_EVENT_RST);
+	hclgevf_reset_task_schedule(hdev);
+}
+
+Could this write HCLGE_COMM_VECTOR0_CMDQ_SRC_REG through the unmapped
+io_base or through freed hdev memory? The timer_list is embedded in hdev,
+so it could also stay linked in the timer wheel after the free.
+
+Separately, hclgevf_reset_task_schedule() and hclgevf_mbx_task_schedule()
+have the same unlocked check followed by mod_delayed_work() that this patch
+fixes on the PF side:
+
+	if (!test_bit(HCLGEVF_STATE_REMOVING, &hdev->state) &&
+	    test_bit(HCLGEVF_STATE_SERVICE_INITED, &hdev->state) &&
+	    !test_and_set_bit(HCLGEVF_STATE_RST_SERVICE_SCHED,
+			      &hdev->state))
+		mod_delayed_work(hclgevf_wq, &hdev->service_task, 0);
+
+This means service_task could be re-queued after cancel_delayed_work_sync()
+has returned. It would then run with mbx_mutex destroyed or hdev freed.
+
+Would it make sense to use timer_shutdown_sync(&hdev->reset_timer) and
+disable_delayed_work_sync(&hdev->service_task) in hclgevf_state_uninit()
+too? If the VF driver stays out of this patch, could the commit message say
+that the VF never stops reset_timer at all, not only that it still uses
+cancel_delayed_work_sync()?
+
+>  
+>  static void hclge_reset_prepare_general(struct hnae3_ae_dev *ae_dev,
