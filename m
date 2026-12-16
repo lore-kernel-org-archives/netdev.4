@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382527;
-	b=G6JOUBZbqVK/YNWI+fBhUObFniFa/GTd4TUFqtQxRN9YcfnZtLYWy1xG9BlDhSKcy1SE
-	 ZykhBcS+ydxa73SJnuUtnx5GMB4tutgCs0zTTIEDYKKbby5ehiv1vEnsMUmjQGU5ow9xB
-	 3WDQKqh3oDzvzwqilJpanI347ceNXyjHu9CCqYL42zxXxuiu83lswDffyX+G9UGbx7aug
-	 7VHvXtZWwRTTz5hBMvZAHEb5H5/6bcm3p27w3cYdS1/hOoeVoV2mepyyOySeqCwPdXLEE
-	 uxZ9S30j607AyXZurIyLJNrs9BUbS0aT1wy0F0aQJ3HEfoSqFcsYjtTOZkKGRcOnV5Q==
+	t=1797383146;
+	b=p8zTc3af4HVy9DXR53NXkBoOL7Cx3yVYLDFBZYNB942UYPRhkhhhmtMwSUJajx9hk/kx
+	 kZD5tJLYYHc8ccz6G7X4sZZSV0DgD2w0HU+qfUQNTPT7vp53RfX36oYYKrnrCa5YfQZzh
+	 3YpI/VWBIB7PJNpWduyeaoOun6DZKkjkf34/zDRcwb8Ff7cPQlQiT+oZ1OmEZYL+l+KmG
+	 VKlowyhVl8KJe8UlUmKp2NwHp3A4Qq5L3d+hy96BEltb6CnjwOPWzVAcA/qr+ofHOvz1f
+	 dc4GZ6tLTFNEdvd1Ncoh4vn+jdZ5NzmATz6/UXUCwt2jMaXTYtAxibx2Tgm56dhSW7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382527;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xDPyux/2/X7vbWumXVeHlZg4bCnF3Pd8wK7UfKeKgnw=;
-	b=sUBHCauYGCwjBLCveeDSYop5KgqHgmo03BFE7u9Vj62FzhopeLk11hoOgu+CQyvPONyO
-	 qPBiE6bZy90gXuxSmjaHV/p7uihwAJ1swZIAiPAaFmI+oaVvqW16WTvAvTNXt9csgJKD8
-	 3031aA//NVR9TOH5uwjgKZ3Il2EiQIs9t9304HkHv12zfMIXz1G0E3Eqb8Ycd+eAlVAPe
-	 /U9SXqswoW/XHGWhD3I6dR7SQWNzJCvYuoLFRlRGGM8wLny3Cm6J4sw5Ljpn8sExyQVep
-	 ZnbdeziIewHZka38aLoo+btWrNlw871wmnFFFS2csB/YPbC4oFyQTr+/fVa9DzjYtWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383146;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=T0+y2n2lkqDBfksfaDUhQ8gT4dSR7pTp6PL+YD4eees=;
+	b=wICfW2fOPrm0t1Pxnz+2QdQFTRSNxT+P55yn+ufYVI0Ofek0zz0jyEqOdp6YceSp2uoF
+	 SUCD3Kq6Wb9Ub9QzSuHMzN+9ayJPxcWDS+H/qMeqq6DBNVUCF5If4/9zRYqhXh0S4sEQ9
+	 9Fy2O4jm3UGScYx0qu7tNpvywspqhRzon1Vj/e5tO3tF1vGZ7iqdhVFLCA9pc/azQRv5O
+	 47xduCHNYymMZlCowv+nQfpha93QB8O99W9XoRS6bSItYKsK7BNbTq0o3vjwAcQI1HphU
+	 Li4MYx04/rO4OKZtfe73U/uzFkEI9+D8/V+CkOMPEEWO5wAV5Q8CyxdHLFbRJwp9vog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaUX2ldc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s0EaCTbx;
+	arc=none smtp.remote-ip=95.215.58.117
+Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1B7606A32D;
-	Wed, 16 Dec 2026 00:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270EA606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270EA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaUX2ldc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274E31F01565;
-	Wed, 16 Dec 2026 00:55:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382526;
-	bh=xDPyux/2/X7vbWumXVeHlZg4bCnF3Pd8wK7UfKeKgnw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PaUX2ldc/jXFEm+W6Jz7pxnpRu0Jl2oOHorcR9HRYts9Ppismia6dzBQ5Y3FjNPH/
-	 hlsxzW5jxXyhfxsQw7xeRdXN6gBaO2uF1eP4BsHKmzlFDgE7CJfRnqaf+dv9RCsA2X
-	 ZmKtIS2z6WZCqNulXfN0vkwtOVpHbqgj4EBoJ1HYTzXsgYVzFXIZh2jIMSDeto7Mzg
-	 My0W8rQCwFoWkD4AqmBVp1ptkFkRyVL36Ly2Y4um32fIaM53RU9mq2IQy5DXCusHfN
-	 XzL7Zxz/UzhZ3lBk3U0m6n9TFFzCBf0uTHE7Y+KRueEqMF4pkP1Jx7wsWToeF9Nz/0
-	 9blXsJ6LpwMhA==
-Subject: Re: [PATCH net-next v3 2/2] net: dsa: tag_8021q: clear the context
- when dsa_tag_8021q_register() fails
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: andrew@lunn.ch, olteanv@gmail.com, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, paweldembicki@gmail.com,
- joey@tinyisr.com, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 00:55:25 +0000
-Message-ID: <179738252567.3136.3589087708153735449@kernel.org>
-In-Reply-To: <20261212155523.2509590-3-julius@bairaktaris.de>
-References: <20261212155523.2509590-3-julius@bairaktaris.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s0EaCTbx
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=auAwAVtKW0SVPbUt5YgM1xeoxYoQkPmds338hP927xE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797383142; v=1; x=1797987942;
+ b=s0EaCTbxY6oZmB7nnb2R0FF64PV/Hb21nGffsqO9qRHBwb9on4wiUP6g5E7dZGo8dgnr0woO
+ Wi4u8RSNZF0z3lvnuQsgxdQ3bmvbrrPacId1ZQAeyvvWSnQ0xaUvVETakSqOGNO7ksT3fSWYH42
+ 1Sun4yxAvejGVZ2ehh6GG/RE=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 48115cd350c3572a;
+	Wed, 16 Dec 2026 01:05:42 +0000
+X-Mizu-Trace-ID: 48115cd350c3572a
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 09:05:15 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: lucien.xin@gmail.com, netdev@vger.kernel.org, quic@lists.linux.dev,
+	davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+	pabeni@redhat.com, horms@kernel.org, metze@samba.org,
+	mbuhl@openbsd.org, tfanelli@redhat.com, hepengtao@xiaomi.com,
+	dreibh@simula.no, jamie.bainbridge@gmail.com,
+	omermetekaya0@gmail.com, me@ys.lc, shardul.b@mpiricsoftware.com,
+	hirochachacha@gmail.com, cristian.calin@simplekube.ro,
+	marc.blanchet@viagenie.ca, geliang@kernel.org,
+	linux-cifs@vger.kernel.org, pc@manguebit.org, linkinjeon@kernel.org,
+	tom@talpey.com, henrique.carvalho@suse.com,
+	kernel-tls-handshake@lists.linux.dev, cel@kernel.org,
+	jlayton@kernel.org, steved@redhat.com, hare@suse.de,
+	aahringo@redhat.com, dhowells@redhat.com, matttbe@kernel.org,
+	mail@johnericson.me, xiyou.wangcong@gmail.com,
+	alibuda@linux.alibaba.com, jbaron@akamai.com,
+	illiliti@protonmail.com, sd@queasysnail.net,
+	marcelo.leitner@gmail.com, daniel@haxx.se,
+	andrew.gospodarek@broadcom.com, mef@scarletmail.rutgers.edu,
+	paul@jakma.org, kuniyu@google.com
+Subject: Re: [PATCH net-next 15/15] Documentation: describe QUIC protocol
+ interface in quic.rst
+Message-ID: <ayHjy5dVUO-ItdSp@fedora>
+References: <312ad17a31ab5c9fdf19d160106993e821c4ae95.1797120240.git.lucien.xin@gmail.com>
+ <179734712845.3136.13108138318830202379@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,73 +83,189 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179734712845.3136.13108138318830202379@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Tue, Dec 15, 2026 at 03:05:28PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
+> 
+> Low priority / nit picks for your consideration:
+> 
+> - [Low] docs: quic.rst falsely claims tls_*_hello_x509() block until
+>   completion
+> - [Low] docs: quic.rst references nonexistent kernel_set/getsockopt()
+>   APIs
+> - [Low] docs: quic.rst omits sock_alloc_file() required before
+>   tls_*_hello_x509()
+> 
+> --
+> 
+> > diff --git a/Documentation/networking/quic.rst b/Documentation/networking/quic.rst
+> > --- /dev/null
+> > +++ b/Documentation/networking/quic.rst
+> > @@ -0,0 +1,194 @@
+...
+> > +Handshake Architecture
+> > +----------------------
+> > +
+> > +::
+> > +
+> > +  ┌──────┐  ┌──────┐
+> > +  │ APP1 │  │ APP2 │ ...
+> > +  └──────┘  └──────┘
+> > +  ┌──────────────────────────────────────────┐
+> > +  │     {quic_client/server_handshake()}     │<─────────────┐
+> > +  └──────────────────────────────────────────┘       ┌─────────────┐
+> > +   {send/recvmsg()}      {set/getsockopt()}          │    tlshd    │
+> > +   [CMSG handshake_info] [SOCKOPT_CRYPTO_SECRET]     └─────────────┘
+> > +                         [SOCKOPT_TRANSPORT_PARAM_EXT]    │   ^
+> > +                │ ^                  │ ^                  │   │
+> > +  Userspace     │ │                  │ │                  │   │
+> > +  ──────────────│─│──────────────────│─│──────────────────│───│───────
+> > +  Kernel        │ │                  │ │                  │   │
+> > +                v │                  v │                  v   │
+> > +  ┌──────────────────┬───────────────────────┐       ┌─────────────┐
+> > +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐   │ handshake   │
+> > +  │                  ├───────────────────────┤   │   │netlink APIs │
+> > +  │ common, family,  │ outqueue  |  inqueue  │   │   └─────────────┘
+> > +  │                  ├───────────────────────┤   │      │       │
+> > +  │ stream, connid,  │         frame         │   │   ┌─────┐ ┌─────┐
+> > +  │                  ├───────────────────────┤   │   │     │ │     │
+> > +  │ path, pnspace,   │         packet        │   │───│ SMB │ │ NFS │...
+> > +  │                  ├───────────────────────┤   │   │     │ │     │
+> > +  │ cong, crypto     │       UDP tunnels     │   │   └─────┘ └─────┘
+> > +  └──────────────────┴───────────────────────┘   └──────┴───────┘
+> > +
+> > +User Data Architecture
+> > +----------------------
+> > +
+> > +::
+> > +
+> > +  ┌──────┐  ┌──────┐
+> > +  │ APP1 │  │ APP2 │ ...
+> > +  └──────┘  └──────┘
+> > +   {send/recvmsg()}   {set/getsockopt()}              {recvmsg()}
+> > +   [CMSG stream_info] [SOCKOPT_KEY_UPDATE]            [EVENT conn update]
+> > +                      [SOCKOPT_CONNECTION_MIGRATION]  [EVENT stream update]
+> > +                      [SOCKOPT_STREAM_OPEN/RESET/STOP]
+> > +                │ ^               │ ^                     ^
+> > +  Userspace     │ │               │ │                     │
+> > +  ──────────────│─│───────────────│─│─────────────────────│───────────
+> > +  Kernel        │ │               │ │                     │
+> > +                v │               v │  ┌──────────────────┘
+> > +  ┌──────────────────┬───────────────────────┐
+> > +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐{kernel_send/recvmsg()}
+> > +  │                  ├───────────────────────┤   │{kernel_set/getsockopt()}
+> 
+> [Severity: Low]
+> There is no kernel_setsockopt() or kernel_getsockopt() in the tree
+> any more; they were removed years ago. Listing them next to
+> kernel_sendmsg() and kernel_recvmsg() will send kernel users looking
+> for an API that doesn't exist.
+> 
+> As far as I can see, in-kernel users are expected to use
+> quic_do_setsockopt() and quic_do_getsockopt() for QUIC options.
+> They are declared in include/linux/quic.h and exported from
+> net/quic/socket.c.
+> 
+> Should the diagram name those instead? Or is there some other path
+> kernel consumers are meant to use for things like key update and
+> connection migration?
 
-Low priority / nit picks for your consideration:
+Maybe remove the "_" and change it to kernel set/getsockopt().
 
-- [Low] The commit "net: dsa: tag_8021q: clear the context when
-  dsa_tag_8021q_register() fails" fixes a use-after-free but has no…
+> > +
+> > +Please note that quic_client_handshake() and quic_server_handshake()
+> > +functions are currently sourced from libquic [3]_. These functions are
+> > +responsible for receiving and processing the raw TLS handshake messages
+> > +until the completion of the handshake process.
+> > +
+> > +For utilization by kernel consumers, it is essential to have tlshd
+> > +service [2]_ installed and running in userspace. This service receives
+> > +and manages kernel handshake requests for kernel sockets. In the kernel,
+> > +the APIs closely resemble those used in userspace:
 
---
+Not sure if "The high level APIs ..." could stop Sashiko's complain.
 
-net: dsa: tag_8021q: clear the context when dsa_tag_8021q_register() fails
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
 
-When one port fails, this patch makes dsa_tag_8021q_setup() tear down the
-ports it had already set up. On error, dsa_tag_8021q_register() now frees
-any entries left in ctx->vlans and clears ds->tag_8021q_ctx before it frees
-the context. This fixes a use-after-free: before the fix, a later tag_8021q
-VLAN notification could walk the freed ctx->vlans list.
 
-> dsa_tag_8021q_register() points ds->tag_8021q_ctx at the new context
-> before it sets the ports up, and on a failure frees the context but
-> leaves the pointer. dsa_switch_tag_8021q_vlan_add() and
-> dsa_switch_tag_8021q_vlan_del() read a non-NULL ds->tag_8021q_ctx as
-> "this switch uses tag_8021q", so a later tag_8021q VLAN notification
-> walks the freed ctx->vlans and can add an entry to it.
-
-[ ... ]
-
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
-[Severity: Low]
-Should this patch have a Fixes: tag?
-
-The v3 notes say the Fixes tags were dropped when the patch moved from net
-to net-next. Documentation/process/maintainer-netdev.rst says a fix needs
-a Fixes: tag regardless of the tree.
-
-The dangling ds->tag_8021q_ctx seems to come from commit e095493091e8
-("net: dsa: tag_8021q: avoid leaking ctx on dsa_tag_8021q_register() error
-path"). That commit added kfree(ctx) to the err_free path but did not clear
-the pointer:
-
-err_free:
-	kfree(ctx);
-	return err;
-
-Before that commit the ctx was leaked, but the pointer still pointed at
-valid memory.
-
-This can happen at runtime, not only at probe:
-
-felix_change_tag_protocol()
-  felix_tag_8021q_setup()
-    dsa_tag_8021q_register()
-
-So kernels that have e095493091e8 (from about v6.2) appear to carry this
-use-after-free. Without the tag, stable and backport tooling will not pick
-the fix up.
-
-Would something like this be appropriate?
-
-Fixes: e095493091e8 ("net: dsa: tag_8021q: avoid leaking ctx on dsa_tag_8021q_register() error path")
-
-The rollback of already set up ports in dsa_tag_8021q_setup() may also
-need its own Fixes: tag, pointing at the commit that added the per-port
-setup loop.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212155523.2509590-1-julius%40bairaktaris.de
+> > +
+> > +::
+> > +
+> > +    Client                             Server
+> > +  ────────────────────────────────────────────────────────────────────────
+> > +  __sock_create(IPPROTO_QUIC, &sock)  __sock_create(IPPROTO_QUIC, &sock)
+> > +  kernel_bind(sock)                   kernel_bind(sock)
+> > +                                      kernel_listen(sock)
+> > +  kernel_connect(sock)
+> > +  tls_client_hello_x509(args:{sock})
+> > +                                      kernel_accept(sock, &newsock)
+> > +                                      tls_server_hello_x509(args:{newsock})
+> > +
+> > +  kernel_sendmsg(sock)                kernel_recvmsg(newsock)
+> > +  sock_release(sock)                  sock_release(newsock)
+> > +                                      sock_release(sock)
+> > +
+> > +Please be aware that tls_client_hello_x509() and tls_server_hello_x509()
+> > +are APIs from net/handshake/. They are used to dispatch the handshake
+> > +request to the userspace tlshd service and subsequently block until the
+> > +handshake process is completed.
+> > +
+> > +The QUIC module is currently labeled as "EXPERIMENTAL".
+> > +
+> > +.. [1] https://datatracker.ietf.org/doc/html/draft-lxin-quic-socket-apis
+> > +.. [2] https://github.com/oracle/ktls-utils
+> > +.. [3] https://github.com/lxin/quic
+> 
+> [Severity: Low]
+> The kernel sequence here can't work as written. Both
+> tls_client_hello_x509() and tls_server_hello_x509() end up in
+> handshake_req_submit(), which returns -EINVAL when sock->file is
+> NULL.
+> 
+> Neither __sock_create() nor kernel_accept() attaches a file.
+> kernel_accept() allocates newsock with sock_create_lite(), so it has
+> no file either. A consumer following this diagram gets -EINVAL from
+> both hello calls. tls-handshake.rst already says the consumer has to
+> call sock_alloc_file() before submitting the handshake.
+> 
+> That also changes teardown. Once sock_alloc_file() has bound a file
+> to the socket, __sock_release() only clears sock->file and the
+> socket lifetime belongs to the file. The release should then be
+> fput() on the file rather than a bare sock_release().
+> 
+> Could you add the sock_alloc_file() step before the two hello calls
+> and update the matching release lines? The listening socket never
+> goes through net/handshake, so presumably sock_release() is still
+> right for that one.
+> 
+> [Severity: Low]
+> This sentence doesn't match how net/handshake works. Both
+> tls_client_hello_x509() and tls_server_hello_x509() build a
+> handshake_req and return handshake_req_submit() directly.
+> handshake_req_submit() queues the request, sends the netlink
+> notification to tlshd and returns 0 right away.
+> 
+> A 0 return only means the request was enqueued. Completion is
+> reported later through the ta_done callback in tls_handshake_args.
+> The kernel-doc in net/handshake/tlshd.c and
+> Documentation/networking/tls-handshake.rst both describe it that way.
+> 
+> I understand the call sequence diagram above is meant to be high
+> level, but this prose explicitly says the calls block. A kernel
+> consumer reading it could go straight to kernel_sendmsg() or
+> kernel_recvmsg() once the call returns, before tlshd has finished
+> the handshake and installed any keys.
+> 
+> Could this say instead that the call dispatches the request? It
+> should also say the caller has to wait for ->ta_done, for example
+> on a completion as the existing in-tree consumers do, before doing
+> any I/O on the socket.
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797120240.git.lucien.xin%40gmail.com
