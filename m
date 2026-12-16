@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797406095;
-	b=VpCHV30aawe2PXBlhWVGUok2v93AUqPh51RZ3Jq4OaRA2EVoS7HjMowxKPpb6ECyUu9A
-	 PYPboeEGBKDoLvPPf4cEaFVfL318F8AcGK4UGgcSRXqm6GyD4E3K28OvlSHJ6KJRwjIyA
-	 XgEkZwUOySE2YCvfn7x2KAzrMTxBWCp0Jyw3C16DGNUuQEllr+ElBSZEoXo7+xdMXX2fx
-	 enb6KhvhTmDev+YWw4aw6qMVbAQVwTrVGNOUre1rIYqV3epuLN7KdWfTHOeGEUxvcqAV/
-	 kkpgaFoms5kgqoz9G8N3oQ7WbmB8rXimXaR5O3xju2q9vjheAQ81fSOLDmT68iU/3+Q==
+	b=N7lXoDiTw8RLtbJFcAIPNX8cIGcBN3lKu1LpDf0JJAiaEZpMrvxTlo1Qj39oB/H3K4JD
+	 Wg1ZulRXYBnd93vMBfZIMMpbfi95gyn5J3lqABjajSU5UtAchfzN+Nkp6quBfOEvPPmew
+	 iBscmNYWfWKQhDd+5aEnym0ax9s9J259ZoEvFWC5630TM47RWIN8cBhuiOZIpntHCxanh
+	 tnBCPOsP3RZfhc9saNnhYSA5vlVEDnyZXlpKPXHhs72ZE6kOmmUCEOd78wl22PXFVcFe6
+	 BQQfh+Cg9Gj/z062Dv99LX2YbNfEcFG0XNwyQI79dZbyOud9KQHaIZc3/fVJqV+BSWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797406095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=AEzlQQG3Uq6ksQtIS91+16QEOJpzjlLJ/YOuAm3do2Q=;
-	b=NvdO2qDSCX/xPp8NN4IsBzPadpVpmrIefucTkKNc0JkzJ/EDtWYk0RMWcRjW7wbofBGu
-	 zZ34smbpz+Y9/lxxVPcxy5WGvVBm8L7vhWpUU08pSFBrUjibJS5NXVq24G0uj9NGAsZHD
-	 E+TiT5ylkai8cKkgvgVqp72PP6vC02w6NOlxN8OFRPTNM8Xp1aHp4FsiCzXlOJjVVXpAb
-	 G4uT4IF2z99I05+RfuiExMN6qpp5c6WDeWNbiQ2wbsHZH6wG+miTgzhxWNIJY9xYoKsiG
-	 Qr0Qos8HZ4Fd7opiwQsosZNsJD/9SmK+1J8PLnxS4aG38/xa5WB9FexMtZR1JCNmFjg==
+	bh=Sn+f2Qp21flLhpSCGKvKqBrXcvC6e/cUF0ntrRD39RI=;
+	b=1NlAcFVtSNALNrPVWDcbm+/nne+1IgIjknO6tOCvSj6aDTqhOg9h7Ni3x7K0zmq9ZnO8
+	 xb4myDybxZXd3pOSeuAFfhuFEtDaNM3LE07XDwvu7XOJbiSL08h4mnpjOYGDXLKpbAEk5
+	 yhkmmRYO8dI/50fZhdZcha3YakfTRGM6Oa9/BzH7AtpMqjXRMCgZVWbz/7M/ANwtWhDlN
+	 N/aMvsC3xsk7Y1Js1Ip5ARTqYBW5XsY1BaTysm17pF8u1B75cK5QrljxelBDW8DGdtxSR
+	 cUIwdv1GtdFvVcL+YXzTFXcSsQZ6oz34oQijkX+CCFgjkR5tCXJgIFwuE5n1gyYZSTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NW4+qOXD;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LdYuexWT;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B30C606A33B
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B30C606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6378606A334
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6378606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NW4+qOXD
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd652c0385bso1230920a12.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 23:28:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LdYuexWT
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce3ca4adf02so749472a12.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 23:28:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797406093; x=1798010893; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797406094; x=1798010894; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AEzlQQG3Uq6ksQtIS91+16QEOJpzjlLJ/YOuAm3do2Q=;
-        b=NW4+qOXD2yWpz5D3rjsh1iUhraiwmkRf4eYbuumZNiaYivpTLAT6FAGuPkuijnCcCs
-         yW58APeOw1ZO0NqxqbuETKE5arjpkgYLsA31mtj1D6vx404Ju/cC6eHaC4owMu3u+Tud
-         VVB8PMGCtxOahgKSlaEV1jGbdykKHB5WJysvbUjKfEzPqRMMvygOe8soxe65DH6HHuy9
-         JTxVd3PmMPQTcHSaXcGMyvMpCGHBm/8c2I+piHaijZcA8roOyu9mUelGOC+4hrcg/SkM
-         PLX/fVnWaa5/FyBBm8tZa4t4l6CDDBJECDC3TpwZsu3YIfa9PDaDY8RyH/bN2fEDRyOH
-         TbWA==
+        bh=Sn+f2Qp21flLhpSCGKvKqBrXcvC6e/cUF0ntrRD39RI=;
+        b=LdYuexWT/l9LUXB17kWajzdx7uQJGR8/RtD8wfba1BxwHQFTI8txGzLWk5XKXMwH00
+         kAwotbU8Tq6xU/IpSkxmqcoWMNTcWHZfJDf+ghBBDq/CFZhzCzA7AnzcQIrlO1V7AbZa
+         LroUzdIahKM8phYeAHbO//5GtcY1ozjgKX9+X0Pl7eaoO6Q31vRFsc66smcMOaEwaB1V
+         JVFZN/4BNIgIVwFX0iN0kUP939RNoCiISJjQ+Abryn6od1MBnp6s5JDdvyDYxElwDCWs
+         dEbGhczA4ClgU41eFgYVc14PtP3Gm6d8oXmnMc2wDYMQhgCGGGRsb2MlOHDe3UFwCKML
+         dpvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797406093; x=1798010893;
+        d=1e100.net; s=20260707; t=1797406094; x=1798010894;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AEzlQQG3Uq6ksQtIS91+16QEOJpzjlLJ/YOuAm3do2Q=;
-        b=ylun1/pCqOelcHb7YR0mjlrZ0ZQ6I2pfYRihBIqxMWIBwsnukSEFRcmy6suJk3WydA
-         AlWpdMxfCvYS3c7DGVvEChUjf3H1FEZW/JCQR9iGAKh0uOnDLucn4fnbLtXW9W/0Kz29
-         hNlBaIavnyF0Y8WKjr/fAK311rhBvLthD5jO0V8s9YUj4f64RHxHLCfU/8ntoiNa+d8x
-         qIs2iaUeOQzUZsnfI3lEWzYUMFf1Sh9Ef5ecaEfT+o2Nj9OBmzKSmWIdsv0X8CUWQ6Ba
-         BBh6GeFX+DD7B3In+lald7Cs98hwYrhUWk2r5ytiudjgTzf8f2ZOzGMeGbd17djwOSOK
-         V93g==
-X-Forwarded-Encrypted: i=1; AL+hErEkIoeEySruEwREdo2FXsruKhIKU5DDspGZlCEzAprjKf/nH6WOHk5FPP8JeZzbKPDZEPN4HEc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4bGnxJbTM71LBbzI/ZYxH1/R1ZudNxnDgekVFs6RFw9aBvB5i
-	lHwkpEkCZHtnDcbYV5/T/HFPsM7iki+Riekvv5Yk0vqc7StXEjeZnWmXoiayv33rAiGTdUESCjZ
-	KrJhMdQ==
-X-Received: from pgji32-n2.prod.google.com ([2002:a05:6a02:86e0:20b0:ce1:4f55:3dfd])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6372:45b0:b0:3f8:885e:cba1
- with SMTP id adf61e73a8af0-4285f2baf15mr1388874637.21.1797406092692; Tue, 15
- Dec 2026 23:28:12 -0800 (PST)
-Date: Wed, 16 Dec 2026 16:27:10 +0900
+        bh=Sn+f2Qp21flLhpSCGKvKqBrXcvC6e/cUF0ntrRD39RI=;
+        b=zxejXGTKWxLofOxB/mcus+8GMCrJ/+ifa1H/2KK9Ql1xxRElKxWp9tnYY9KyQRb8O4
+         K4TSpxKKRNgeE4JOjfkSh2rQ6IwJV47CCaZRbCa7dVsMXEDbzJTySZA/98LD8sWAE5UD
+         a4Nk3WVcXtR07DLV2D3rfcew9z8BAI5loh0Sh4pNig8RBpivGV7Fntin86BQdjeUHKy8
+         8t3v5SYapFWZzQgsFb/rrPoI4WuD4BuA8GK8UhuLgHg35/0QZE1IH6r4mWTNQSJLpe48
+         SM8Ez65hpSfHK5bJlcbE2OHgipRSvhgAaUQzIiVwxeuTvrUD7P3f6xEeMGxxi2AVO0tz
+         usWg==
+X-Forwarded-Encrypted: i=1; AL+hErHHOGS/0WGkgZpbqt3kwPSxVxU2om5ZWwA+JYavK3I9qjUezwaCuaVgUV8T0V7NwGL3Qgu94DA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqYulYu9C+ADu3u1Unn+s0EvXzjOKPGtJ7kZ/u4MO21QwYs54C
+	+0znDg7SF165AUc81xt+1neIUDEYwmD5Pa+4PQak7jTDqBAhHFnbbg8k6lnpsjJdGC2uTb4xbYB
+	f8XrnYA==
+X-Received: from pggo23.prod.google.com ([2002:a05:6a02:8297:b0:ce1:27d8:d554])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:a120:b0:3e4:b798:4b2
+ with SMTP id adf61e73a8af0-4282db2fcedmr1797006637.6.1797406094120; Tue, 15
+ Dec 2026 23:28:14 -0800 (PST)
+Date: Wed, 16 Dec 2026 16:27:12 +0900
 In-Reply-To: <20261216072809.1914227-1-kuniyu@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216072809.1914227-1-kuniyu@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216072809.1914227-3-kuniyu@google.com>
-Subject: [PATCH v1 net-next 2/6] tcp: Forbid SO_REUSEPORT after bind() or with
- reuseport group.
+Message-ID: <20261216072809.1914227-5-kuniyu@google.com>
+Subject: [PATCH v1 net-next 4/6] tcp: Define priority for reuseport attributes.
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
 	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -92,61 +91,164 @@ Cc: Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>,
 	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-SO_REUSEPORT can be toggled at any time even after bind() or
-listen(), which causes various inconsistencies in TCP:
+inet_lhash2_lookup() / inet6_lhash2_lookup() calls compute_score()
+to calculate scores for listeners in lhash2 to choose the best one.
 
-  1. After bind(), inet_csk_get_port() caches sk->sk_reuseport
-     in tb->fastreuseport and tb2->fastreuseport, and
-     inet_bind_conflict() reads sk->sk_reuseport without lock_sock().
+However, compute_score() does not define clear priority for each
+attribute.
 
-     Flipping SO_REUSEPORT after bind() leaves the cache stale and
-     races with concurrent bind() conflict checks.
+For example, the score is incremented when address family matches
+or sk->sk_incoming_cpu matches.
 
-  2. After listen() or attaching a reuseport group, sk->sk_reuseport
-     and sk->sk_reuseport_cb can diverge.
+The next patch will sort listeners in lhash2 by score in the
+descending order.
 
-     While inet_hash() and inet6?_lookup_reuseport() check
-     sk->sk_reuseport, inet_unhash() checks sk->sk_reuseport_cb.
-
-In addition, the following patches will sort reuseport listeners
-in lhash2 using sk->sk_reuseport_cb whenever sk->sk_reuseport is
-set, which relies on the two staying in sync.
-
-Let's forbid flipping SO_REUSEPORT for TCP when sk->sk_num or
-sk->sk_reuseport_cb is non-zero.
-
-In the following case, a socket can have sk->sk_reuseport_cb
-even when it is not in bhash2:
-
- * setsockopt(SO_REUSEPORT) -> bind() with port == 0 -> listen()
-   -> shutdown() with net.ipv4.tcp_mirate_req=1
-
- * setsockopt(SO_ATTACH_REUSEPORT_EBPF or _CBPF) before bind()
-
-Note that UDP/SCTP/SMC have the same problem and will need
-similar fixes.
+Let's define the clear priority for each attribute.
 
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 ---
-not intended for stable fix since this is uAPI change.
----
- net/core/sock.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/net/sock_reuseport.h |  6 ++++++
+ net/ipv4/inet_hashtables.c   | 41 ++++++++++++++++++++++++------------
+ net/ipv6/inet6_hashtables.c  | 37 ++++++++++++++++++++------------
+ 3 files changed, 57 insertions(+), 27 deletions(-)
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 3dbb240db536..1d5dfdb911a2 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -1299,6 +1299,9 @@ int sk_setsockopt(struct sock *sk, int level, int optname,
- 	case SO_REUSEPORT:
- 		if (valbool && !sk_is_inet(sk))
- 			ret = -EOPNOTSUPP;
-+		else if (sk_is_tcp(sk) && valbool ^ sk->sk_reuseport &&
-+			 (sk->sk_num || rcu_access_pointer(sk->sk_reuseport_cb)))
-+			ret = -EBUSY;
- 		else
- 			sk->sk_reuseport = valbool;
- 		break;
+diff --git a/include/net/sock_reuseport.h b/include/net/sock_reuseport.h
+index 6e4faf3ee76f..5fe60bb1c47a 100644
+--- a/include/net/sock_reuseport.h
++++ b/include/net/sock_reuseport.h
+@@ -29,6 +29,12 @@ struct sock_reuseport {
+ 	struct sock		*socks[] __counted_by(max_socks);
+ };
+ 
++enum reuseport_score {
++	REUSEPORT_SCORE_CPU		= BIT(1), /* sk_incoming_cpu is best-effort. */
++	REUSEPORT_SCORE_IPV4		= BIT(2),
++	REUSEPORT_SCORE_IFINDEX		= BIT(3),
++};
++
+ extern int reuseport_alloc(struct sock *sk, bool bind_inany);
+ extern int reuseport_add_sock(struct sock *sk, struct sock *sk2,
+ 			      bool bind_inany);
+diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+index 59507d78b42f..95b577224c6e 100644
+--- a/net/ipv4/inet_hashtables.c
++++ b/net/ipv4/inet_hashtables.c
+@@ -353,22 +353,35 @@ static inline int compute_score(struct sock *sk, const struct net *net,
+ 				const unsigned short hnum, const __be32 daddr,
+ 				const int dif, const int sdif)
+ {
+-	int score = -1;
++	int ifindex, score;
+ 
+-	if (net_eq(sock_net(sk), net) && READ_ONCE(sk->sk_num) == hnum &&
+-			!ipv6_only_sock(sk)) {
+-		if (sk->sk_rcv_saddr != daddr)
+-			return -1;
++	if (!net_eq(sock_net(sk), net))
++		return -1;
+ 
+-		if (!inet_sk_bound_dev_eq(net, sk->sk_bound_dev_if, dif, sdif))
+-			return -1;
+-		score =  sk->sk_bound_dev_if ? 2 : 1;
++	if (READ_ONCE(sk->sk_num) != hnum)
++		return -1;
++
++	if (ipv6_only_sock(sk))
++		return -1;
++
++	if (sk->sk_rcv_saddr != daddr)
++		return -1;
++
++	ifindex = READ_ONCE(sk->sk_bound_dev_if);
++	if (!inet_sk_bound_dev_eq(net, ifindex, dif, sdif))
++		return -1;
++
++	score = 0;
++
++	if (ifindex)
++		score |= REUSEPORT_SCORE_IFINDEX;
++
++	if (sk->sk_family == AF_INET)
++		score |= REUSEPORT_SCORE_IPV4;
++
++	if (READ_ONCE(sk->sk_incoming_cpu) == raw_smp_processor_id())
++		score |= REUSEPORT_SCORE_CPU;
+ 
+-		if (sk->sk_family == PF_INET)
+-			score++;
+-		if (READ_ONCE(sk->sk_incoming_cpu) == raw_smp_processor_id())
+-			score++;
+-	}
+ 	return score;
+ }
+ 
+@@ -422,7 +435,7 @@ static struct sock *inet_lhash2_lookup(const struct net *net,
+ {
+ 	struct sock *sk, *result = NULL;
+ 	struct hlist_nulls_node *node;
+-	int score, hiscore = 0;
++	int score, hiscore = -1;
+ 
+ 	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
+ 		score = compute_score(sk, net, hnum, daddr, dif, sdif);
+diff --git a/net/ipv6/inet6_hashtables.c b/net/ipv6/inet6_hashtables.c
+index 1eea584d80df..a6311a2e7379 100644
+--- a/net/ipv6/inet6_hashtables.c
++++ b/net/ipv6/inet6_hashtables.c
+@@ -130,21 +130,32 @@ static inline int compute_score(struct sock *sk, const struct net *net,
+ 				const struct in6_addr *daddr,
+ 				const int dif, const int sdif)
+ {
+-	int score = -1;
++	int ifindex, score;
+ 
+-	if (net_eq(sock_net(sk), net) &&
+-	    READ_ONCE(inet_sk(sk)->inet_num) == hnum &&
+-	    sk->sk_family == PF_INET6) {
+-		if (!ipv6_addr_equal(&sk->sk_v6_rcv_saddr, daddr))
+-			return -1;
++	if (!net_eq(sock_net(sk), net))
++		return -1;
+ 
+-		if (!inet_sk_bound_dev_eq(net, sk->sk_bound_dev_if, dif, sdif))
+-			return -1;
++	if (READ_ONCE(sk->sk_num) != hnum)
++		return -1;
++
++	if (sk->sk_family != PF_INET6)
++		return -1;
++
++	if (!ipv6_addr_equal(&sk->sk_v6_rcv_saddr, daddr))
++		return -1;
++
++	ifindex = READ_ONCE(sk->sk_bound_dev_if);
++	if (!inet_sk_bound_dev_eq(net, ifindex, dif, sdif))
++		return -1;
++
++	score = 0;
++
++	if (ifindex)
++		score |= REUSEPORT_SCORE_IFINDEX;
++
++	if (READ_ONCE(sk->sk_incoming_cpu) == raw_smp_processor_id())
++		score |= REUSEPORT_SCORE_CPU;
+ 
+-		score =  sk->sk_bound_dev_if ? 2 : 1;
+-		if (READ_ONCE(sk->sk_incoming_cpu) == raw_smp_processor_id())
+-			score++;
+-	}
+ 	return score;
+ }
+ 
+@@ -193,7 +204,7 @@ static struct sock *inet6_lhash2_lookup(const struct net *net,
+ {
+ 	struct sock *sk, *result = NULL;
+ 	struct hlist_nulls_node *node;
+-	int score, hiscore = 0;
++	int score, hiscore = -1;
+ 
+ 	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
+ 		score = compute_score(sk, net, hnum, daddr, dif, sdif);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
