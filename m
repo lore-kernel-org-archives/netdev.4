@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447470;
-	b=MCjPUzRQLjHhUI4DYRVZoy00GjVzM2AVdh4mjWwJlQLl9iQvmuxCd0MtpxIyeosRhTWo
-	 nvRdSN3NLpozMSx9KPANv3OccyEsd5NiteE9SqNcmulL9Fsbq1vFZ7XiDZZLvVs7VM38n
-	 oQ5HY7+2V4y9ApwjK/Y9eqb1ZkyMNb3pl97XD4nSi2sP0+WB2f+YvRiypNKb8KATcL9FO
-	 +HgOc756YfgucTQ633hz4cG5riSuevLst4Rq1IueJy3BfK9OW1NblI9Mdteg+P+NiYrGU
-	 oeVy5BGhYOqcURwSJtZa50tPfG9+QarIiogIia+35Emc7RSYFbgF4985GObIZOQcYcA==
+	t=1797447473;
+	b=oUXlFX2CK8gKlLwB71HIn6ZwtP8z1P46F/VCJkbYnZdeXi9K2yjbkH9fw4liVFjRwjOz
+	 7vDWRM46tv3dbNWBtovxHmeBKrZFBKjk4R5yzIG/5IH8nKXfCOK2+lnFKuiOz3/1yynLY
+	 WM8q7prqV3yltbsnAArCIammPWEGy5vLjW/3F7i2dXvBB2Ok/m54LtL84kDcFY41dN9Es
+	 WTzrpE80DrHK8+tiuZWlwh3qL4z1J2U8CV5f/UJxFP17unRm5z9K63hV+UygjKc+OM4pJ
+	 HV3MC0I2rLOIcIPSyHxpt9mjEubQviXFEDCoHvWupe5EeYc26VALtrELi/SRDKr1fPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447473;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FCM7CvVzJZGxBc3w/lBA563MUXpQJQManJBb93MmWCw=;
-	b=RB3s2QoxlFrW0F50V8BvPGPhd3O8Qn1fZy77bMI6mxwdPPobaOhf+vbZhob1JDsS9PQO
-	 HxE+m6xgPUv/kA5gvBpR4Fpm+LJUsLzx1EyVCP7pRbvTp2XUwY0jvTMws+OmVIEBwN/k3
-	 DrLVRZTtH918S7eAf3IV1UOaGdBJjvvwCDvlTcr9CeDzqAM74TfA+IdWnX59z/G72svTa
-	 wChPI0I7G87nBtzjn/4Cc/eCSjCWDh0fGWHCwjYHqjwMOKXL7W0MHLOKjiKBvHb60oFX1
-	 QLFxCyASAt/efC/3ieSUy5qNnyeC1ltDKdcU+p1Mlry6nQbUcKVCQNOInbk3ZtqqzVg==
+	bh=vih+m2cjjCh1dBOYZU4SHL6qJGudBi0Lrj5Ht/1MqYg=;
+	b=HMZPbi0cYDzWUZcxfbpC/ldH6K3+h3IMqexX6kjL2C5ZtyfMM10ETyWzVvFt6HYLalMq
+	 LJ8aVDpG2Coql0QnwbaRIKDa2BDf79suTs1US7QR0UjanrDg6ukkFbIWWXCIf49KExKBm
+	 NnIODwTOVPk4cVzpXRg2JwPw2KpEYNne/fhXEsJTeJ+WVSMxpz7za0RhVpRgQsUWogZA2
+	 aEew1GoK/RY2Yc9SK+cNtDhnZ0G4IzLXkU6oLxc8YuA0Trzi1BPSE3VT7b7IX7dLXQr0Q
+	 e/blncmB05QM6QT+1MBfEVtCwctueHoUcRIUFtQOU7uSV3zvJ1ZvVMJwTdU3B4xL+9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox4oFD+r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTvOpreL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A27606A333;
-	Wed, 16 Dec 2026 18:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574CE606A327;
+	Wed, 16 Dec 2026 18:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ox4oFD+r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6487D1F00936;
-	Wed, 16 Dec 2026 18:57:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTvOpreL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32D7B1F00936;
+	Wed, 16 Dec 2026 18:57:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447470;
-	bh=FCM7CvVzJZGxBc3w/lBA563MUXpQJQManJBb93MmWCw=;
+	s=k20260515; t=1797447472;
+	bh=vih+m2cjjCh1dBOYZU4SHL6qJGudBi0Lrj5Ht/1MqYg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ox4oFD+r25arJXp7sB6p+BK9YJMwmMRSZuoFTfVGr7LbvxLaO93wXzk5K1pvAXxC6
-	 UvVDaC2gjNmbypPpV67LrFvPVKz5fUxf8jIskpvOM1xDfyWOJWz+XZUcwDCNStMLyW
-	 uFC4ILlDBmcdd8ZYR5m1gh0OLwDJdLlScx7aqx57Td1IKSiXYW8kykQTt7oThzRMSq
-	 3QzKKdcRmODH8RixQB4GbkglM5qM8UAk7Zm6//5yV9EGzgt+AtCsqU51W9oU3N9QyZ
-	 FB+ihBxYvitbiwXiTBGORzMybXnbkjt5uvjPRel6UxK7WWVJCie2dc6fPWXAYxAUAi
-	 bwgGnTl83R2Yw==
-Subject: Re: [PATCH net-next 2/4] net/mlx5: SD, set up the group from
- mlx5_load()/mlx5_unload()
+	b=GTvOpreLjl/7qPJj5yoogXE87lYb/C1wFpwN13JmCWUk43r2kCgBAeQb1zpm13iYb
+	 UXO1I7xal24Sa4dYncPpEy+9IOSQThftcuaCKpXNIA1JxfQPI+0uccSW1DOIBtAxef
+	 cKVpWvSB704PKzOABuHyvbfBJzazFvExDbSTSgDytdtO98ZN+kyGPTlmJ3wHLy0VnG
+	 j8jolUqAi7UuoPC6Hr4BfVW12nOjj/AfvvatUX/0D7FHDKxNFQqHXBLjl7hvwXxG2u
+	 AHUAKK4sctYwBbJdzR/V7NNowADlvENcu0wADrRao4Xkgn/RqfiWRDh+Yyzbf1S55C
+	 lvsS2QI7OUwWw==
+Subject: Re: [PATCH net-next 4/4] net/mlx5: SD, allocate vport metadata on
+ E-switch enable
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -49,11 +49,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  willemb@google.com, agoldberger@nvidia.com, gal@nvidia.com, leon@kernel.org,
  linux-rdma@vger.kernel.org, mbloch@nvidia.com, saeedm@nvidia.com,
  shayd@nvidia.com
-Date: Wed, 16 Dec 2026 18:57:48 +0000
-Message-ID: <179744746892.3136.16289035603757198573@kernel.org>
-In-Reply-To: <20261214185738.523873-3-tariqt@nvidia.com>
-References: <20261214185738.523873-3-tariqt@nvidia.com>
-X-sashiko-severity: High
+Date: Wed, 16 Dec 2026 18:57:51 +0000
+Message-ID: <179744747178.3136.4315804722635297978@kernel.org>
+In-Reply-To: <20261214185738.523873-5-tariqt@nvidia.com>
+References: <20261214185738.523873-5-tariqt@nvidia.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,217 +66,95 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Moving mlx5_sd_init()/mlx5_sd_cleanup() into
-  mlx5_load()/mlx5_unload() drops the serialization that the LAG MPESW…
-- [Medium] In mlx5_load()
-  (drivers/net/ethernet/mellanox/mlx5/core/main.c:1335-1339), any…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  keeps the same assumption in mlx5e_remove(): a NULL actual_adev is…
+- [Low] The commit message describes a bug that users can hit: if the SD
+  primary moves to switchdev while the secondary is still in legacy, the…
 
 --
 
-net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()
+net/mlx5: SD, allocate vport metadata on E-switch enable
 
-This patch moves SD group setup and teardown out of the mlx5e
-probe/resume/suspend/remove callbacks and into mlx5_load()/mlx5_unload().
-The group now follows the core device lifetime, and mlx5e only tracks its
-own eth binding. An SD init error now fails mlx5_load() instead of only the
-eth auxiliary device probe.
+This patch removes the deferral of SD vport metadata init to SD shared
+FDB activation. SD devices now allocate their metadata in
+esw_offloads_enable() like any other device. This fixes dropped traffic
+when the SD primary moves to switchdev while the secondary is still in
+legacy mode.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 213f15d285327..9cb108abffeba 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+> index 22a8ddb644265..fc9b03a08ee01 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
 
 [ ... ]
 
-> @@ -7151,7 +7143,6 @@ static void mlx5e_remove(struct auxiliary_device *adev)
->  		_mlx5e_remove(actual_adev);
+> @@ -4288,14 +4221,9 @@ int esw_offloads_enable(struct mlx5_eswitch *esw)
+>  	if (err)
+>  		goto err_roce;
 >  
->  	mlx5_sd_eth_unbind(mdev);
-> -	mlx5_sd_cleanup(mdev);
->  	if (actual_adev)
->  		mlx5_sd_put_adev(actual_adev, adev);
->  }
+> -	/* SD devices defer metadata init until SD is ready and
+> -	 * mlx5_sd_pf_num_get() can return the correct pf_num.
+> -	 */
+> -	if (!mlx5_get_sd(esw->dev)) {
+> -		err = esw_offloads_metadata_init(esw);
+> -		if (err)
+> -			goto err_metadata;
+> -	}
+> +	err = esw_offloads_metadata_init(esw);
+> +	if (err)
+> +		goto err_metadata;
 
-[Severity: High]
-This isn't a bug introduced by this patch, but mlx5e_remove() still treats
-a NULL return from mlx5_sd_get_adev() as "nothing to tear down". Can this
-leak the primary's registered netdev?
+[Severity: Low]
+The commit message describes a bug that users can hit: the send-to-vport
+rule is programmed with metadata 0 and traffic is dropped. There is no
+Fixes: tag, though.
 
-Take a combined group with primary P and secondary S. S goes through PCI PM
-suspend, which is the only caller that passes suspend=true:
+This patch removes three things that came from the same earlier commit:
 
-mlx5_suspend(S)
-  mlx5_unload_one(S, true)
-    mlx5_detach_device(S)
-      mlx5e_suspend(S adev)
-        mlx5_sd_get_adev() redirects to P's adev
-        _mlx5e_suspend(P adev, false)
-          mlx5e_detach_netdev(priv)   <- P's netdev stays registered
-    mlx5_unload(S)
-      mlx5_sd_cleanup(S)              <- SD devcom marked not ready
+- the mlx5_get_sd() guard in esw_offloads_enable()
+- mlx5_esw_offloads_init_deferred_metadata()
+- the deferred call in mlx5_sd_activate_shared_fdb()
 
-Suppose S's resume in mlx5_load_one() then fails. With this patch, that
-failure can also come from mlx5_sd_init(). The group stays not ready, and a
-later removal of P goes:
+They were all added by:
 
-mlx5_uninit_one(P)
-  mlx5_unregister_device(P)
-    mlx5e_remove(P adev)
-      mlx5_sd_get_adev(P)
-        mlx5_sd_eth_ready(P)
-          mlx5_sd_get_primary(P) returns NULL
-        returns NULL
+e3a02f3ecb13 ("net/mlx5: SD, defer vport metadata init until SD is ready")
 
-In that case _mlx5e_remove() is skipped. For P, unregister_netdev(),
-profile->cleanup(), mlx5e_destroy_netdev(), mlx5e_devlink_port_unregister()
-and mlx5e_destroy_devlink() never run.
+So this patch effectively reverts that commit. Should it carry:
 
-Would P's netdev then stay registered after P's mlx5_core_dev is freed?
-After rmmod, its netdev_ops would also point into unloaded module text.
+Fixes: e3a02f3ecb13 ("net/mlx5: SD, defer vport metadata init until SD is ready")
 
-Before this patch, mlx5e_suspend() called mlx5_sd_cleanup() itself, and
-mlx5e_remove() had the same NULL handling.
+The commit message also says:
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-> index 6e9c4fb2f85d9..cc334dba4d6dc 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+    pf_num is now valid from SD registration, which mlx5_load() does
+    before the E-switch can move to switchdev.
 
-[ ... ]
+That relies on two earlier patches in this series, which the commit
+message does not name:
 
-> @@ -1331,6 +1332,12 @@ static int mlx5_load(struct mlx5_core_dev *dev)
->  		goto err_sriov;
->  	}
->  
-> +	err = mlx5_sd_init(dev);
-> +	if (err) {
-> +		mlx5_core_err(dev, "SD init failed %d\n", err);
-> +		goto err_sd;
-> +	}
-> +
+- "net/mlx5: SD, set up the group from mlx5_load()/mlx5_unload()"
+- "net/mlx5: SD, derive pf_num from the SD devcom index"
 
-[Severity: Medium]
-The commit message says:
+Without those patches, mlx5_sd_pf_num_get() asserts the devcom lock and
+returns -ENODEV while the SD devcom is not ready:
 
-    SD init fails only on a FW command or a memory allocation error, which
-    the other mlx5_load() steps treat as fatal as well.
+	mlx5_devcom_comp_assert_locked(sd->devcom);
+	if (!mlx5_devcom_comp_is_ready(sd->devcom))
+		return -ENODEV;
 
-Is that accurate? Some of the failure sources here don't fit that
-description.
+mlx5_esw_match_metadata_alloc() then returns 0:
 
-mlx5_init_once() treats a devcom registration failure as non-fatal:
+	pf_num = mlx5_sd_pf_num_get(esw->dev);
+	if (pf_num < 0 || pf_num > max_pf_num)
+		return 0;
 
-    dev->priv.devc = mlx5_devcom_register_device(dev);
-    if (!dev->priv.devc)
-        mlx5_core_warn(dev, "failed to register devcom device\n");
-
-With devc left NULL, sd_register() returns:
-
-    if (!devcom)
-        return -EINVAL;
-
-On an SD-capable PF, wouldn't a single tolerated allocation failure at init
-then make every later mlx5_load() fail?
-
-mlx5_sd_init() also sends FW commands to peer functions:
-
-- When the loading PF is the last to register, it calls
-  sd_cmd_set_primary(primary, ...) and sd_cmd_set_secondary(pos, ...) on
-  other PFs.
-- During sd_register(), the devcom handlers sd_handle_fw_silent_check() and
-  sd_handle_primary_set() call mlx5_fs_cmd_query_l2table_silent() on peers.
-- sd_cmd_set_primary() returns -EOPNOTSUPP if the primary has no egress
-  namespace.
-
-Suppose a peer is in internal error state and has not been unloaded yet.
-Could mlx5_internal_err_ret_value() return -ENOLINK for the peer's command
-and fail mlx5_load() on a healthy PF? A FW fatal error is usually seen by
-all PFs of the NIC, and each one recovers independently.
-
-This error path runs at probe and also in devlink reload, FW reset and
-health recovery through mlx5_load_one_devl_locked(). There, a load failure
-leaves the device in internal error state and takes down RDMA, the SFs and
-the other auxiliary devices. Before this patch, in the suspend=false paths,
-only the eth aux bind failed, because add_adev() doesn't propagate probe
-errors.
-
-Several other mlx5_load() steps are not fatal on FW or allocation errors:
-mlx5_fw_tracer_init(), mlx5_rsc_dump_init(), mlx5_sf_dev_table_create()
-and mlx5_lag_add_mdev(). The comment above sd_lag_init() also describes SD
-LAG integration as optional.
-
-Should an SD init failure be non-fatal for mlx5_load()? If not, could the
-commit message describe these cases?
-
-[ ... ]
-
-> @@ -1379,6 +1388,7 @@ static void mlx5_unload(struct mlx5_core_dev *dev)
->  	mlx5_devlink_traps_unregister(priv_to_devlink(dev));
->  	mlx5_vhca_event_stop(dev);
->  	mlx5_sf_dev_table_destroy(dev);
-> +	mlx5_sd_cleanup(dev);
->  	mlx5_sriov_detach(dev);
->  	mlx5_lag_remove_mdev(dev);
->  	mlx5_ec_cleanup(dev);
-
-[Severity: High]
-Does moving mlx5_sd_init()/mlx5_sd_cleanup() here drop the serialization
-the LAG MPESW code relied on?
-
-Before this patch, the core-driven calls came from mlx5e
-probe/resume/suspend/remove. Those run inside mlx5_register_device(),
-mlx5_attach_device(), mlx5_detach_device() and mlx5_unregister_device(),
-and all four hold dev->priv.hca_devcom_comp. mlx5_mpesw_work() takes that
-same component:
-
-    mlx5_devcom_comp_lock(devcom);
-    mlx5_mpesw_sd_devcoms_lock(ldev);
-    mutex_lock(&ldev->lock);
-
-mlx5_mpesw_sd_devcoms_lock() and mlx5_mpesw_sd_devcoms_unlock() walk the
-ldev port fns without ldev->lock. Each loop calls mlx5_sd_get_devcom()
-again:
-
-    mlx5_ldev_for_each(i, 0, ldev) {
-        sd_devcom = mlx5_sd_get_devcom(mlx5_lag_fn(ldev, i)->dev);
-        if (sd_devcom)
-            mlx5_devcom_comp_lock(sd_devcom);
-    }
-
-With this patch, mlx5_load() calls mlx5_lag_add_mdev() before
-mlx5_sd_init(), and mlx5_unload() calls mlx5_sd_cleanup() before
-mlx5_lag_remove_mdev(). Neither path holds hca_devcom_comp.
-
-During setup, the lock loop can see PF_A's sd as NULL, and PF_A's
-mlx5_sd_init() can then set sd->devcom. Would the unlock loop then release
-a devcom rwsem the worker never took? It could even be one PF_A holds
-inside sd_register().
-
-During teardown, the worker can read PF_A's sd->devcom just before PF_A's
-mlx5_sd_cleanup() frees it in sd_unregister()/sd_cleanup(). Could the
-worker's lock call then touch freed memory? And if the unlock loop sees sd
-as NULL, would the SD group rwsem stay held and hang the other members?
-
-This looks reachable from the devlink esw_multiport param or an eswitch
-mode change on PF_B. Either one runs mlx5_devlink_esw_multiport_set() ->
-mlx5_lag_mpesw_enable()/disable() -> mpesw work. That can race with a
-devlink reload, PCI probe/remove or health recovery of PF_A, which hold a
-different devlink lock.
+Suppose a stable tree that has e3a02f3ecb13 picks up only this patch. Would
+SD devices then get metadata 0 from esw_offloads_enable()? Could the
+commit message note the dependency, or could the prerequisite patches be
+tagged for stable too?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214185738.523873-1-tariqt%40nvidia.com
