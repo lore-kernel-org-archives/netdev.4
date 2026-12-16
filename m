@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428512;
-	b=lYuYXCED+IAOGNHX3xeD5kEOSEtU0FUve1LXifG9ZPqzj+PQMX+ZLCaG2dlf3BGriRcb
-	 bypJi5tDOfUgeorBfAi8fAZX3wbHVtS1GGsuKkMASAcBa7dMBAf9qa19O8qs7nMjXweOR
-	 I0St6AcOuJLSjPw8qNlzmXgQji0A6NEpMWuFUvULME6K12fUXdItwV/qKI4CextFVdN7j
-	 19VzEbPRM+hXC/NB50r5I2jvel3KFl4tN1kvC8du8o5sm2NYHftbdvqAx2RsKWbo/nxP4
-	 rlnXhyhFmlqt6048GaHvU9IkMicxHJQzQ6ORKr6ysx2I3YYSwNZJjIZd25AXWwOyzWQ==
+	t=1797428569;
+	b=srOEANtQd15PI1yqh3djJkOAosKGLJqeLTbIiIE9xv2xgCkiEeiPDLgJUs4Rb6OzCag3
+	 5ypwCwMnjo42cjg458tzCxabyAU5In1NuMEm86OPmaElROj3YXud3exSgCnGcA3ZxamAg
+	 GBNNfhs3zUsQVG3JvTK6StIZ3Ek/dYYu0XTtTittvGli2lnnwMhTYaoysgHgvURnpAkI/
+	 /7dj6OBFWQ8GLvRGZionoUHlWAbvCR0gUA8tX95okxlDCMHrIWOkwQdiGomjp72+ytOrb
+	 KzQJCFy4ND0IR2GpYBL184+dq82wUb6KqLROjM0VIvLCTy0ght3SGVZYAaT2Gf5ox1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428512;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
-	b=I3gMYJDfRiF0jp7C0nebfoUvFJf2qgD475p8eseU635ffSVDT/DEgHQuwJPZ8AnvHlYT
-	 GccHdzJh/wNxEPH0hovy8J8lwbwa89i3QNU1j5R10X/A8jpzue/wz6WDN8ot9XtHpfWvg
-	 EcnjrF6PsadP7J5nOmMliTbQn5zYppBOZscqEJkX5VbB2D+QgocwTzaKqsQXBB9kRjTE0
-	 LLt6Nh0ZQbpp1JoBgqb+eYn54bSDhP9mHvTkKq+63TOYAgsZai8Lc0524KQ45NILVez0/
-	 vHJcB+sOUiUs+LtpBiWDPhMHyzayoBaKSj0IUpz4bgefA2Z0EGyj/Pamw+nqWXpUIlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428569;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mmiXCe11bwUmtc98cNaOKb2axK/4HVaZ0Vu/H/3LfU0=;
+	b=t2eS2q5OW4mCOgy4Pg6liUXZvVoW1oTtCFzj/GQugTZnT2Klo94a64Jef1+g6xiVOVDv
+	 cmXJRRfW3iZPV4Ho/edO/id+7ASRNjBL8qB+Ue3U7vYw7yxvJeKWGbfUypwD6yYrSv8jG
+	 iTI8YTbqbFIiqM6+V/tJ0IsuH75YFExm3faDAJhl2HfoO0cvasPMLKePX2JiuiahsUUpe
+	 v31JUdwdtOwzctJGPzjNQZhbpxoXGNeaSwTzoBYLv/6i+K3fS/ZcI7BFdPTdYNoXGTrLu
+	 LKFougUIf6ANuxMHcWAlP5tbNqjoF92s+nmeoLgIacn18H8t7HXx5ms+Stg6WTtZ5og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=br5L74w0;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AE1606A31D;
-	Wed, 16 Dec 2026 13:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AE1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450C4606A320;
+	Wed, 16 Dec 2026 13:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450C4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0053D4E419DF;
-	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C619660887;
-	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 88ABC103C1127;
-	Wed, 16 Dec 2026 14:41:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797428504; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
-	b=RRijiPBt/zuM6cnr0SpxbcrfSJO9k/SxNxG1YWFjzccQ/KM1lH9qy7sDN7kCXaH3gPzB+2
-	vzxUWYvrxK7ihrkJVlhuciHdjy+wwjST4vBU9mL4jwwa+vRhMkcp9z5oeoV2seL/7gyjiu
-	c/vkkNm6MPo3uJwgz/im1w0ATJTndlw/XqpSrHXxadnIXSFhdKfhkSXegQKlpOeoFBTMrp
-	RCSSx3qN+9WKZx6HuP5xlAQZhedHb6DYo31GXu0hnlOy+fUyt3AOsMEPAiNhiG/+ajWBdq
-	65TDnsyGHs6sOWhmB7YhSTo5j6dybdICL2bhwrcI7Tq9quJSMpcUYtq2oEPSKA==
-Message-ID: <489c27e5-727a-4954-9224-908063c0dd35@bootlin.com>
-Date: Wed, 16 Dec 2026 14:41:38 +0100
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=br5L74w0
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id CA52E6000094;
+	Wed, 16 Dec 2026 14:42:41 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id y2cTK123jDAs; Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
+	by inva130.nxp.com (Postfix) with ESMTP id 7595D6000096;
+	Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 7595D6000096
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797428560;
+	bh=mmiXCe11bwUmtc98cNaOKb2axK/4HVaZ0Vu/H/3LfU0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=br5L74w0+qrFNrK2zRGG+zeykMO66TI1Gc1r4P4gZN86qAnwcMVT5XosQPY1kJsX/
+	 Ef+EOAb+YFwSksaJAyR1Dl26+3CtLKqa3hsIpSwIEXQ17mkzyoLIg8I+DpNrcWsWtV
+	 ODDGVrr5x2yicweVX4IXW+o68dWFnoQvchQsutftncrt8UhimmGZmR0I0/yNUwUfmH
+	 xL1Pc1Xi4unoVUjq54Psbz6TzXh2zAKkbw3LnxULMb1MtmJQANO0fOfHFoRvBYWy5B
+	 2USp0cxu6fJxgTvyMuePA8FxEEVSe8qxX/EWfw20GA7qHU1s73E1EWx9FBEZkaI8c3
+	 bF6I8NhxlzSZw==
+Received: from lsv051416.swis.nl-cdc01.nxp.com (lsv051416.swis.nl-cdc01.nxp.com [10.168.48.122])
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id 2F40E20351;
+	Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+Date: Wed, 16 Dec 2026 14:42:40 +0100
+From: Jan Petrous <jan.petrous@oss.nxp.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>,
+	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bogdan Hamciuc <bogdan.hamciuc@nxp.com>,
+	Ionut Vicovan <ionut.vicovan@nxp.com>, Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Chester Lin <chester62515@gmail.com>,
+	Matthias Brugger <mbrugger@suse.com>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
+	netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-pci@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH RFC v4 03/15] dt-bindings: PCI: nxp,s32g-pcie: One PHY
+ per lane
+Message-ID: <ayKVUNsYY9ER+U5+@lsv051416.swis.nl-cdc01.nxp.com>
+References: <20261125-s32g_serdes-v4-0-3bfe0589be8d@oss.nxp.com>
+ <20261125-s32g_serdes-v4-3-3bfe0589be8d@oss.nxp.com>
+ <awcKsk6KvpnNTbaj@SMW015318>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,81 +109,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
- avoid integer overflow
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
- maxime.chevallier@bootlin.com,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org, Netdev Sashiko <netdev-bot+sashiko@kernel.org>
-References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
- <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
- <20261216132833.54ac9775@pumpkin>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261216132833.54ac9775@pumpkin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awcKsk6KvpnNTbaj@SMW015318>
 
+Hi Frank,
 
-
-On 12/16/26 14:28, David Laight wrote:
-> On Tue, 15 Dec 2026 10:49:57 +0100
-> "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com> wrote:
+On Wed, Nov 25, 2026 at 10:20:02AM -0600, Frank Li wrote:
+> On Wed, Nov 25, 2026 at 10:33:45AM +0100, Jan Petrous via B4 Relay wrote:
+> > From: "Jan Petrous (OSS)" <jan.petrous@oss.nxp.com>
+> >
+> > The SerDes binding describes a link with one phys entry per lane,
+> > <lane PHY_TYPE_PCIE 0 0>. Allow up to two entries on the root port, and
+> > make the example reference lane 0 that way.
+> >
+> > Signed-off-by: Jan Petrous (OSS) <jan.petrous@oss.nxp.com>
+> > ---
+> >  Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml | 6 ++++--
+> >  1 file changed, 4 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml b/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > index 66a050028278..b90d169f57ed 100644
+> > --- a/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > +++ b/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > @@ -57,7 +57,9 @@ properties:
+> >          maxItems: 1
+> >
+> >        phys:
+> > -        maxItems: 1
+> > +        minItems: 1
+> > +        maxItems: 2
+> > +        description: One entry per SerDes lane of the link.
 > 
->> The calculation of uA in pse_pi_get/set_current_limit() can overflow an
->> int if the power is at its maximum of 99900 mW and the voltage is below
->> 46.5 mV. As the PoE standard specifies the operating voltage to be
->> between 44 V and 57 V, this overflow is highly theoretical. Let's still
->> fix it in the code to avoid such an issue.
->>
->> Reported-by: Netdev Sashiko <netdev-bot+sashiko@kernel.org>
->> Link: https://lore.kernel.org/all/179686506770.3148.2838849342671972061@kernel.org/
->> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
->> ---
->>
->> Changes in v3:
->> - New patch
->> ---
->>   drivers/net/pse-pd/pse_core.c | 14 ++++++++++++++
->>   include/linux/pse-pd/pse.h    |  2 ++
->>   2 files changed, 16 insertions(+)
->>
->> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
->> index ae31175921a07..515a0e0026cb9 100644
->> --- a/drivers/net/pse-pd/pse_core.c
->> +++ b/drivers/net/pse-pd/pse_core.c
->> @@ -785,6 +785,11 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
->>   	}
->>   	if (ret < 0)
->>   		goto out;
->> +	if (ret < MIN_PI_UV) {
->> +		dev_err(pcdev->dev, "Voltage too low\n");
->> +		ret = -ERANGE;
->> +		goto out;
->> +	}
+> Needn't such description, that's native means for phys.
 > 
-> There is a check for 0 a bit higher up.
-> Why not merge them?
-> And put both the read value and the limit into the error message.
-> 
-> If the read voltage is a measured voltage then I'd also allow values
-> that are 'a bit low'.
-> It isn't entirely helpful to say 'error' when resistive losses have
-> reduced the voltage to 43V.
-Yes I know this wasn't the best idea. I will remove this patch and 
-saturate the result of pse_mW_to_uA() to INT_MAX directly instead.
+Ok, I will drop the description in v5 and keep minItems/maxItems.
 
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Thanks,
+Jan
 
