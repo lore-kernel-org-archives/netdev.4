@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431605;
-	b=J2vgFq21NqXVR/6PtuVkFNsOdanpER3A6S8QmWlBh5gwvIHVHxIJv6cnNKZ/pxMnj52O
-	 gTzuZpjFIMkcqRnFhTT9w4Mw2+dbyrjvGbTm5pwRlJbsqxgFUQbUlRwKbaf6e2IjjoCC1
-	 wELWeVeeNwRA8WbMw63UQx0Uq6f7BUbMzG1syqQlNOtR9HUFP7dulJsB0mnkRkhE+tXZX
-	 jO74NHaCaxJTp3f0J1+xGQdCrK9Lcy2hBEHKp95XkCibF96Sdx0qQlm4aFWIVvnFbOdvC
-	 SKY4eSDYH7rO2fTRZBnrnSD8xPjD76W3FR8QwXitw5jEyyQ6QY9XQP/F8+gVpwUrhig==
+	t=1797431808;
+	b=4BJQRMkRoIIRLcAuKMS5ZubZCvTRHhMUvgoqpGfJjBaZyM00uQX7MAUWSV244PeubtGe
+	 jXp23/WhCt0TJQhrcN7MtCyEwLnmkP5XxT0FP/kjYkqAdcEQzqnZ1/u/IRUE9j3qsltAQ
+	 ucj1UdyAsDBdum9KN+sxOY7EQyigzZhjxK+4W0PzV2NR2j4Xm0gFGC8gFL0xu1FESv5XW
+	 TvGEBIytTIIeWl8RZtxqteNaF514xdM9uOeRR1+gSdWiztbJjaWfD7o+dFYfODoUx602K
+	 rbN8OL/EECOxkx++zF7IPgXVPp6lgMDsRQazuN4nZhPzP4KodpM7hoP9SU0myHtZxTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431605;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hJqqTlR7DUf2R29u2D2/7KyF+7tmciyKHKW2xCappGk=;
-	b=z6+Pj5yTlX/IPr63NqhUktNz0CS+3Pnay8btW0AfPMUA3KC7DyLX0yXMo14NZ+jlRETe
-	 WD/iqJJb5td0+nuMVxhUTvnBVXub0ZYOYLJrVV88wDaYbZbtLC6aZMmxfn5C6berwcNdl
-	 9KRj3rFblTZhq/LDYKmLbUtYzYs0kes1V83xPcS1U/f6bTURdb13J5c0Kgl0GRxLTdJCC
-	 b43PeEjA+a44n7RfL9exW7Z7Se0wZYEY0qTcXytMiQEARCfimFqZ56BigBBk8T3RuYxP1
-	 RHwBXroxINhyOgLW+CJC348f/Dsjbs6g64eXy0nZOWxXUEBNzsnHBR7DB8e25cQr+pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431808;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=V4SNfgBdZwzA9lgLZhvdoWPJESLHf1qKwHenhFD40vc=;
+	b=FrQ5P1OQajjkoOJU4Ixo6jlklhGJjE4ZAbkG0cY5z4XNVUyafKSyrRHFze7j/E8ja+BF
+	 ZxliGEuuidHkltZVZmE2JEB09995M3l1FMl19ZiM8S48//+Xe3zrBiPy/fWnmyzo4F2zY
+	 bt84Vapy10GUvgYVEDzPcjVobIWxerF5C8S52Yj37FghOcGH28QjldxFAHbmM1qWjW0KQ
+	 zQyu+M95rTBnwtUtJRguKnSdgEZIXdRkIITDXXCYobQRFR+yDGK7Mr9moMN7MYMU2YK2U
+	 A1sw6TWs6jyOvcAjxY5dirTFvO62Qx+Zr79SscGXr6DgdLJWUWFmw58ifiE/TRcGWQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1CNNcli;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=GbaLNX1U;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C641C606A320;
-	Wed, 16 Dec 2026 14:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A3F606A31D;
+	Wed, 16 Dec 2026 14:36:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40A3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1CNNcli
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E0C1F01567;
-	Wed, 16 Dec 2026 14:33:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431605;
-	bh=hJqqTlR7DUf2R29u2D2/7KyF+7tmciyKHKW2xCappGk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N1CNNclin9tSReHeESp/23/KzLe46IMq8CJ8MwYm8yisla/3pFXdcgn6xzUiKgVBP
-	 BXNFHFUVqiz9zmMx9PNB1uUhDkbimtSD2DgawYgoKoNMzRNRTpf1Q1zmEfmXc8Uk1W
-	 1c2IRPUua6d9C9taGte+u1fsx/pqwFWjjB5rmrUgX/ij4C8dtRAaIykRYzeKn3GwJd
-	 vgPbqwFuwgErlr3Bo9QeYhyp1La3nZrbAaI4G/UpvkQd3fgsYOPE9OiXCQItMsBDdV
-	 H3uhmxubWBEATq8YSRYK4SrT7a/R7SPnKoEPW641BAiBsUzA4dNzT20lWq0yrkJqK8
-	 IjPOrJHetSx9A==
-Date: Wed, 16 Dec 2026 14:33:20 +0000
-From: Simon Horman <horms@kernel.org>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, Ho Jie Feng <hjf3108@gmail.com>
-Subject: Re: [PATCH net v2 0/3] net: ethernet: mtk_eth_soc: fix PDMA transmit
- DMA bookkeeping
-Message-ID: <20261216143320.GG192805@horms.kernel.org>
-References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=GbaLNX1U
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id D442182EFC;
+	Wed, 16 Dec 2026 15:36:44 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LddQ9fo9F4y0; Wed, 16 Dec 2026 15:36:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797431804; bh=pgFAIojiTwKZiJ8IzOPkhrEHNcefRrQIyaGPF9R+buo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=GbaLNX1UtsapIR9rJ3EaxXYtQQofqlVmR6vj7Y2etSJmbtzc2eam1I276Xce9rfjq
+	 AwtzFSBzJF2jz7NuI4/w3ftObRQ9FlsCsJojGfbEkicslThTW5ap9x0mu8jU2HibDF
+	 bo436xWsnba6spi+WrcT+AyKVwROHE6IrMkPcsopWYzSdt1p8ARBNOsGHlQSpT5/Rd
+	 Eu6+iOVr8iqIdX5DO0Y4IJS0Mtzx1Rh2un4/2hBDUrgQMrWYKayzGSd4x9o9zY+W2+
+	 UPAIG+A3MDj0BeyP8sTDtFbAcip24WJnk08T4tGgjgU7zWUnbn3/5ETyiUSjyyit14
+	 gwswcgerBRZuQ==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,38 +58,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+Date: Wed, 16 Dec 2026 14:36:43 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>, =?UTF-8?Q?Alvin_?=
+ =?UTF-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, Andrew Lunn
+ <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
+ interface for drivers
+In-Reply-To: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-3-adilov@disroot.org>
+ <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+Message-ID: <db2a003998b317a5cf13a330cd13899f@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 03:31:29PM +0000, Gleb Pesin wrote:
-> PDMA packs two buffers in one TX descriptor and completes descriptors
-> one at a time. Keep the skb until its last descriptor completes, match
-> each unmap with its original mapping and clear the saved lengths on
-> completion. The mapping-error unwind in the first patch is shared with
-> QDMA.
+On 2026-12-16 08:19, Linus Walleij wrote:
+> Hi Rustam,
 > 
-> The third patch resets the software TX completion index when allocating
-> a PDMA ring. This lets the poll loop reclaim buffers from slot zero
-> after the interface is reopened.
+> thanks for your patch!
 > 
-> These issues were found by code inspection while developing the MT7620
-> port. The driver object builds on little-endian MIPS and arm64 with W=1
-> and KCFLAGS=-Werror. A host test using the driver's PDMA setup and poll
-> code with mocked hardware reproduced the stale cursor and verified the
-> reset. Hardware testing of this standalone series is pending.
+> On Sun, Dec 13, 2026 at 6:48 PM Rustam Adilov <adilov@disroot.org> wrote:
 > 
-> OpenAI Codex assisted with analysis, preparation and validation.
+>> Add a new interface driver for MMIO connected realtek switches.
+>> That is platform driver just like realtek-smi but uses the syscon
+>> to get its regmap.
+>>
+>> Signed-off-by: Rustam Adilov <adilov@disroot.org>
 > 
-> ---
-> Changes in v2:
-> - Shorten the slot-zero DMA unmap calls in patch 1 to fit 80 columns.
-> - Add Ho Jie Feng's Reviewed-by to patches 1 and 2.
-> - Include my original PDMA completion-index reset as patch 3. Ho Jie
->   Feng carried it in RT3883 v1 and offered to drop it from his v2.
-> - Link to v1: https://patch.msgid.link/20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com
+> It's really a syscon connection in Linux terms.
+> 
+> The fact that the syscon is actually MMIO-mapped is an
+> implementation detail so keep it out of these files.
 
-For the series:
+Oh i see. I was under the assumption that since syscon is MMIO-mapped
+under the hood, the mmio would be more correct and also kind of matching
+with mt7530-mmio. Though really syscon is there just for convenient regmap
+initialization and we could just as well use the regmap_config rc (with
+some modifications obviously). But i am fine with renaming.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+>>  drivers/net/dsa/realtek/realtek-mmio.c | 84 ++++++++++++++++++++++++++
+>>  drivers/net/dsa/realtek/realtek-mmio.h | 29 +++++++++
+> 
+> Rename these to realtek-syscon.*
+>
+>> +config NET_DSA_REALTEK_MMIO
+> 
+> NET_DSA_REALTEK_SYSCON
+> 
+>> +       bool "Realtek MMIO interface support"
+>> +       depends on MFD_SYSCON
+>> +       help
+>> +         Select to enable support for registering switches connected
+>> +         through MMIO.
+> 
+> through a syscon.
+> 
+>> +realtek_dsa-$(CONFIG_NET_DSA_REALTEK_MMIO)     += realtek-mmio.o
+> 
+> Dito.
+> 
+>> +#include "realtek.h"
+>> +#include "realtek-mmio.h"
+> 
+> Dito.
+> 
+>> +/**
+>> + * realtek_mmio_probe() - Probe a platform device for an MMIO-connected switch
+>> + * @pdev: platform_device to probe on.
+>> + *
+>> + * This function should be used as the .probe in a platform_driver. After
+>> + * calling the common probe function for both interfaces, it calls a common
+>> + * function to register the DSA switch.
+>> + *
+>> + * Context: Can sleep. Takes and releases priv->map_lock.
+>> + * Return: Returns 0 on success, a negative error on failure.
+>> + */
+>> +int realtek_mmio_probe(struct platform_device *pdev)
+> 
+> realtek_syscon_probe() etc.
 
+Acked to all these.
+
+> Also look into Sashiko's ramblings.
+
+Yup. Already looked a them and fixed a few things. Some need a reply that
+it is not the case and some i still can't understand like dt-bindings
+which i may need some help with.
+
+> Other than that it looks fine!
+> 
+> Yours,
+> Linus Walleij
+
+Best,
+Rustam
