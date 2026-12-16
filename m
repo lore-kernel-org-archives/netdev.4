@@ -1,82 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457449;
-	b=U1Oi1V/oBVA5dP5c5aqV12xj0vrPe018oeUd7L7dWi+npmLIW9ysRxVLX5OpENXoecOP
-	 ReP9cWgW0y73DOh09i62MciMjW5i87KFTZ6z5gW/vs9O4sBzIyCErVHfFQLfkEEslwRLH
-	 D03NwQ2NSpewG8wzP1YvyH2J//4zh6k/hZYqbiPquI28JbiSIN+sw+SA4Xf+dVNaywAFi
-	 ByDwQ5x01xB1tjnvLGIjT1Anxk5Cify1WbPcG9o2nFFaPfJlFRWaFkchuQQssMZbVlEzt
-	 e9x4dUw3vZwRmq4WyFTrB/o+dmM6XqU8MxN7CYGLn9UtsxQOEkH03S0L5Uy8BGBWRlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457449;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Originating-IP:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=h3fcdb5g32/PbMIcHEvnXrMbXNxWHE6YFdjLDySKzNk=;
-	b=VrJXU35AMh/w13mOMRJ8OfjZt1ifQKf0xr9FMycZqVsroNa1uMdUTKopNZDh77C0buXV
-	 5crwjT4NNyH/FD9cWUwUWVcYJQWNa0xtgDCsGj3lATCrETGfbgR1cB1VVZ5Sh3M1hGZiB
-	 wufPEgxPPBibMrJqROkwNcbnl5yTPspkq0I5HYQalVr573KZ6FHSDGpLRuromA9KVXdsS
-	 xaurehj2xpANmq3E8s8nsiASDjegJhjmhaXCWgFhqgf8DUums9WQNBN3dq2krrTWtRIgv
-	 XOHekImZ+IYmD2g1nxcRZ8JzwnAa0RM7ntDGNUH8Ul3s3y+n5SFQ2jYQF/TThXawM2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Lyt50SFK;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797457518;
+	b=O++cqUMNjHF1DbrYMi/GLL1y2raNsstY+TQeHUZ/lvQObDd3R+pj+4rLJ1I/t56Om3zN
+	 e0Qae19QLZskZFrXIog+VxfSUoB6EvfrgA+XzDofJIqo34vkVmMmRt7WxxHYc8XrsbNMk
+	 R94lxmTmSAJFGKtU+jzVZMeGIIL07ku7uhYIZRMZYHy1odBiGa4HH5Yq44K1m4FmUo1OO
+	 jQ/1WKEoYUcoRRuZpznxOlFq3d43MtbuF0+UygnrNLkLSziqAfWCzSkRGF3WZ9UvtaH47
+	 5YBmdkYZFEGyNr4uGJHctKqZuCMP+oq7o5JwKBWWldoyTrKsKelZkOfTFqAX7aZ0K8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457518;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Di3HzeZMOs8cW23QIQgIwZxCHmxUcssj3f/WjfACYI=;
+	b=r3BnfHI6w0Is21H4/pVpoTA9mh/kCpnYj+heKQsPYpK11zxjZVB1KLbbkYtYrQZP/rY3
+	 VLszUKYRO1d2XMHEMzY9M2XeoPZ+PrAl8Jq6YE5sODqQHQ3dxIZt6Rt6UDYxPV0tapipj
+	 QXr63diQ2CbAJ4ycuNL4d+5gr8ILyM7fIPaqWdKb8IxUd/GZt0OL847XlqAtVeasss4c/
+	 hJ5c+ykrX6K8CcFKcuN/gSIDxFdQvL5fMUnBO0p51YJnm9q+6PeI40FJ15TmOm8ulWRTv
+	 5ecGIcFXcuH3SM6vloRFUbD7ugO4FzWfVywrX5hS/Abihv/4XRyNB6IuJzByiMXMu7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZysSMMZd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFF7606A326;
+	Wed, 16 Dec 2026 21:45:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZysSMMZd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797457518;
+	b=ZQvgyuIJAPt2fTygcMAI68DImUGZUYUq2w4jUWL7O3AI9pkN8gZbQxqzZyROD2jWJVSd
+	 cB2h+MUG+if3YMgQ11uBqTdPGEeesX2256O9udNDnCfX0WspMaKU1h5eOWtwO4vZaCSxq
+	 7wnY/LAAtYyhMVllSRsdmUodCt+ljfE2zapVnygH2IOyBZYwT9uZnnRD18gIinPEOfst1
+	 Eqj3LHWW0iQT/vRyg3f+5DVp+N28rlHkaIkmpCRWcjTbMfzJvzMr61D1dplIv1judMTvR
+	 9bMhrmgIEuXnGnTKnmTwyi7arjaSTQLbrZh6wfNGYJb+ektg/EbI3/CVU6NFeB9LNgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797457518;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Di3HzeZMOs8cW23QIQgIwZxCHmxUcssj3f/WjfACYI=;
+	b=e13vSL4XfMTtwURHH8XdWn1Qe+dDhxwQIQy7pVXz5n2Y2maMUvkp569FThdBaUHYBmtq
+	 ZP874YnzH3zJ1KyOPQILNgIkXdb0qTlpu62kcENZ69/qxNZ7+MUYhcLdA72npRJriTcfU
+	 n55HkB1HSsu3j0atTxY0FZ2Eai3trY66sxZUhM9CWARHAYC94OJ0TXrHzV3Dig14FBtI2
+	 pyzdyKtoAlWLDWBKrSPVTGn1bPUvxUN9dEAHnYrbao7HitEIsSv7+QqNzO4o40d8s4rfH
+	 Z/4aG6mVFNfc2MZlb4s/WIxlR/CceD8hGFhF0w36pLeecMc3ZSPO28+zeymSvbOA8VQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BA5606A68D;
-	Wed, 16 Dec 2026 21:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BA5606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Lyt50SFK
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7Sdj1427963;
-	Wed, 16 Dec 2026 13:43:41 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=h3fcdb5g32/PbMIcHEvnXrMbXNxWHE6YFdjLD
-	ySKzNk=; b=Lyt50SFKJTlsXMuZkSr5eidcK5V7nloKjiVxYNrpNpRm6BnnJGi//
-	ro6+TygNm4tLVXwYFS3Ht7UcJXYTZgyEYj+dmel69CFENUk0QFKzy5im5UIccdBY
-	93aEp4nWwMMiik5UxFeLtMLJ/LZNizncw+sp0lV/Iy474k/xghkRH9bTVRCIA0Gm
-	I64ls0lkQEDultMJMKTGuyqRoQJJw2vulW1O26ysPS+9FIKKE++9B/m07j63cQkf
-	PuAZnMdiuRHQRCCmtaWxNxKruLCPMDEtANx6SJ/zKERd8qZXjdzW/1IIJnn8zLO9
-	tesPwdoTIyM/FujRPmiBP5JNs2Li9e9PA==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jka9ftdbq-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 16 Dec 2026 13:43:40 -0800 (PST)
-Received: from localhost (2620:10d:c0a9:76::dac1) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
- 2026 21:43:39 +0000
-Date: Wed, 16 Dec 2026 13:43:39 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
-        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
-        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
-        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
-        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
-        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
-        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
-        <willemb@google.com>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
-        <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <ayMGCzWaZ35ZHiA3@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
- <179745620302.3136.16837259850928421689@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id BAFE81F00936;
+	Wed, 16 Dec 2026 21:45:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797457518;
+	bh=9Di3HzeZMOs8cW23QIQgIwZxCHmxUcssj3f/WjfACYI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZysSMMZdJg7DE0M7pfJhLHayns2GyTdw4h18564cGSSA5MfllGrLHidKJWMKRoGQD
+	 jhPpgesfXF6KFY8xXBke7G2MDBxjxusT7eT5Pb85cmkmwLBFZ7Hi2EmSPORmhjIZp3
+	 AeFx1k4JMjg1YQbL5g1mIK2XOaiyT6Dyhin7QQXERaf+DpGeihiSSBeTvIMWXZqY7E
+	 dNXVgKWIjDcjhWdVuH5K+m95JF3nCwAGg7rOXaWCXofREC5sBe3Wa2w8bpviEgez/9
+	 Bb1JHqiR+8oZJ3C5uCN9cLngc1LBYCAYXh4aB1ek3+ewsUpAwT1I1ChycBqMU2zi4a
+	 nXTwGB5WtWfVw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1619F54938;
+	Wed, 16 Dec 2026 21:45:17 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Thu, 17 Dec 2026 05:45:11 +0800
+Subject: [PATCH iwl-net] ixgbe: don't check FWSM.FW_VAL on X520-T2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,343 +82,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179745620302.3136.16837259850928421689@kernel.org>
-X-Proofpoint-ORIG-GUID: Bc0EPURvjBe4lGaSWslcRtEMfr-cmuEt
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NiBTYWx0ZWRfX7+hHT6n+qSxC
- Vw/U2boSbRSiY3y3IA2AD7K2/mgPeq71hfwOZRZTRpAKYaq6Ew9eih4iElDgP8CHyreG0+ISvO+
- sAvv4t906cbtd1JUE0WeLrancy58q38=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NiBTYWx0ZWRfX03hkmZgcoijO
- RVCD57peNcZyCJN3BiLY7AfJuuVsb/ka6+uFbu/XOevSa162oAgaWezYxq6JG7tJIwhvbxz4wIY
- gbQ5L5tdrHcIk4B7cRXRbmMZ5TRzLSbWe9CjuKFweWRXm5a34UH4OOHBDD9K09DX1h91MgflNMD
- MpJuOTvBAHdj6qfozFoE2dXHsDoAma0480kzDZ6ZbwWDkN4lYZhntWPIvvShGgh6kk/hPz26maM
- 2ibDC9TyahqkaxHpQDNta9kvLb+7ElnJAKREagaFm3OX4gGtrQ8ptUWvJJXnXDEme1jioZPJL/q
- 3DqxxrX2jKqXMYs+lkZ8pDFf7L2FR2A5xOSCV6Naj3aJBFjP1KWlw/8ftGMkEVSTxz/DCUxHvp8
- qhVtrw8bWK9yztXGNj939n1m199jrJga1SzFp0g+/+9aioNIhx9jEHOckRdLn2Pkc0TKEcJ+QN4
- IJtJoIi0v6lNs7RDhFA==
-X-Authority-Analysis: v=2.4 cv=XvNvqlF9 c=1 sm=1 tr=0 ts=6b23060c cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=9R54UkLUAAAA:8
- a=VabnemYjAAAA:8 a=VwQbUJbxAAAA:8 a=ubk0NpIsidG_aNJGrIwA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=YTcpBFlVQWkNscrzJ_Dz:22 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: Bc0EPURvjBe4lGaSWslcRtEMfr-cmuEt
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-ixgbe-fwsm-v1-1-b73c4a5096c9@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAGYGI2sC/x3MQQ5AMBBA0avIrE2iowhXEQt0yiSUtIJE3F1j+
+ Rb/PxDYCwdokgc8nxJkcxEqTWCcezcxiokGyqhUpCocNMo9DYz2CivWRhvqiyyvK4LY7J6t3P+
+ vBbkWdHxA974fFpmNx2gAAAA=
+X-Change-ID: 20261217-b4-ixgbe-fwsm-9d4d2a503972
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Jacob Keller <jacob.e.keller@intel.com>, 
+ Alexander Lobakin <aleksander.lobakin@intel.com>, 
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Sebastian Basierski <sebastianx.basierski@intel.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org, 
+ Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797457516; l=2102;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=n/pkV9TPQEp7rSGdEl2oAewwvcYjwxje7e6iaaqcJsA=;
+ b=H3HPIJrivQMekCAYqykI4Za4bOUV7/SjpkJV+qyGzpgQcDiWAsp8GuToDQVx+FZWpu3E6auPz
+ ASgIy3yt/Z9A61FYV4uSgVI+WqtTRCPF6wjCREAPvJC4iA9sQctVtDb
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 09:23:23PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 � High: 0 � Medium: 1 � Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] vsock: vsock_g2h_reset_unreachable_sk() TCP_CLOSE races with
->   vsock_connect()
-> 
-> --
-> 
-> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> > --- a/net/vmw_vsock/af_vsock.c
-> > +++ b/net/vmw_vsock/af_vsock.c
-> > @@ -742,7 +837,240 @@ bool vsock_find_cid(unsigned int cid)
-> >  
-> >  	return false;
-> >  }
-> > -EXPORT_SYMBOL_GPL(vsock_find_cid);
-> > +EXPORT_SYMBOL_GPL(__vsock_find_cid);
-> > +
-> > +static bool vsock_find_cid(struct net *net, unsigned int cid)
-> > +{
-> > +	bool found;
-> > +
-> > +	mutex_lock(&vsock_register_mutex);
-> > +	found = __vsock_find_cid(net, cid);
-> > +	mutex_unlock(&vsock_register_mutex);
-> > +
-> > +	return found;
-> > +}
-> > +
-> > +/* Return the namespace the g2h device is assigned to, with a reference held.
-> > + *
-> > + * The assignment itself holds a reference, so the namespace cannot be going
-> > + * away here and this never fails.
-> > + */
-> > +struct net *vsock_g2h_net_get(netns_tracker *tracker)
-> > +{
-> > +	struct net *net;
-> > +
-> > +	rcu_read_lock();
-> > +	net = rcu_dereference(vsock_g2h_net);
-> > +	get_net_track(net, tracker, GFP_ATOMIC);
-> > +	rcu_read_unlock();
-> > +
-> > +	return net;
-> > +}
-> > +EXPORT_SYMBOL_GPL(vsock_g2h_net_get);
-> > +
-> > +/* True if @net is still the namespace the device is assigned to. Cheap enough
-> > + * to call per packet on the RX path.
-> > + */
-> > +bool vsock_g2h_net_eq(const struct net *net)
-> > +{
-> > +	return rcu_access_pointer(vsock_g2h_net) == net;
-> > +}
-> > +EXPORT_SYMBOL_GPL(vsock_g2h_net_eq);
-> > +
-> > +bool vsock_g2h_net_reachable(struct net *net)
-> > +{
-> > +	bool reachable;
-> > +
-> > +	rcu_read_lock();
-> > +	reachable = vsock_net_check_mode(net, rcu_dereference(vsock_g2h_net));
-> > +	rcu_read_unlock();
-> > +
-> > +	return reachable;
-> > +}
-> > +EXPORT_SYMBOL_GPL(vsock_g2h_net_reachable);
-> > +
-> > +static bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
-> > +{
-> > +	if (!vsock_net_assignable(vsk->transport))
-> > +		return true;
-> > +
-> > +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
-> > +}
-> > +
-> > +/* Move @vsk to TCP_ESTABLISHED and into the connected table, unless the device
-> > + * has moved to a namespace @vsk cannot reach. Returns false without doing
-> > + * either in that case.
-> > + *
-> > + * The reset sweep walks the same table under the same lock, so an assign
-> > + * cannot land between the check and the insert: either the sweep finds @vsk
-> > + * and resets it, or @vsk is never added.
-> > + */
-> > +bool vsock_maybe_set_connected(struct vsock_sock *vsk)
-> > +{
-> > +	struct list_head *list;
-> > +	bool reachable;
-> > +
-> > +	list = vsock_connected_sockets(&vsk->remote_addr, &vsk->local_addr);
-> > +
-> > +	spin_lock_bh(&vsock_table_lock);
-> > +	reachable = vsock_g2h_reachable_sk(vsk);
-> > +	if (reachable) {
-> > +		sk_vsock(vsk)->sk_state = TCP_ESTABLISHED;
-> > +		__vsock_insert_connected(list, vsk);
-> > +	}
-> > +	spin_unlock_bh(&vsock_table_lock);
-> > +
-> > +	return reachable;
-> > +}
-> > +EXPORT_SYMBOL_GPL(vsock_maybe_set_connected);
-> > +
-> > +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
-> > + * device does (see virtio_vsock_reset_sock()).
-> > + */
-> > +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
-> > +{
-> > +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
-> > +		return;
-> > +
-> > +	sk->sk_state = TCP_CLOSE;
-> > +	sk->sk_err = ECONNRESET;
-> > +	sk_error_report(sk);
-> > +}
-> > +
-> > +/* Point the g2h device at @net, taking the reference that keeps @net alive,
-> > + * and return the namespace it leaves behind.
-> > + */
-> > +static struct net *vsock_g2h_net_swap(struct net *net, netns_tracker *old)
-> > +{
-> > +	lockdep_assert_held(&vsock_register_mutex);
-> > +
-> > +	*old = vsock_g2h_net_tracker;
-> > +	get_net_track(net, &vsock_g2h_net_tracker, GFP_KERNEL);
-> > +
-> > +	return rcu_replace_pointer(vsock_g2h_net, net,
-> > +				   lockdep_is_held(&vsock_register_mutex));
-> > +}
-> > +
-> > +/* Drop the namespace the device just left, once the readers that may still
-> > + * see it in vsock_g2h_net_get() are gone. Runs without the mutex held.
-> > + */
-> > +static void vsock_g2h_net_release(struct net *old, netns_tracker *tracker)
-> > +{
-> > +	synchronize_rcu();
-> > +	put_net_track(old, tracker);
-> > +}
-> > +
-> > +/* Report @g2h as an nsid relative to the caller. With @hide_unreachable, a
-> > + * caller that cannot reach @g2h is told NETNSA_NSID_NOT_ASSIGNED instead.
-> > + */
-> > +static int vsock_nl_dev_netns_fill(struct sk_buff *msg, struct genl_info *info,
-> > +				   struct net *g2h, bool hide_unreachable)
-> > +{
-> > +	struct net *net = genl_info_net(info);
-> > +	bool equal;
-> > +	void *hdr;
-> > +	s32 id;
-> > +
-> > +	lockdep_assert_held(&vsock_register_mutex);
-> > +
-> > +	equal = net_eq(net, g2h);
-> > +	if (!equal) {
-> > +		if (hide_unreachable && vsock_net_assignable(transport_g2h) &&
-> > +		    !vsock_net_check_mode(net, g2h))
-> > +			id = NETNSA_NSID_NOT_ASSIGNED;
-> > +		else
-> > +			id = peernet2id_alloc(net, g2h, GFP_KERNEL);
-> > +	}
-> > +
-> > +	hdr = genlmsg_iput(msg, info);
-> > +	if (!hdr)
-> > +		return -EMSGSIZE;
-> > +
-> > +	if (!equal && nla_put_s32(msg, VSOCK_A_NETNS_ID, id)) {
-> > +		genlmsg_cancel(msg, hdr);
-> > +		return -EMSGSIZE;
-> > +	}
-> > +
-> > +	genlmsg_end(msg, hdr);
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +/* Move the g2h device to @net, which keeps @net alive until the device leaves
-> > + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
-> > + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
-> > + * the device's CID.
-> > + */
-> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> > +				struct genl_info *info)
-> > +{
-> > +	struct netlink_ext_ack *extack = info->extack;
-> > +	netns_tracker old_tracker;
-> > +	struct net *old;
-> > +	int ret;
-> > +
-> > +	mutex_lock(&vsock_register_mutex);
-> > +
-> > +	ret = -ENODEV;
-> > +	if (!transport_g2h) {
-> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EOPNOTSUPP;
-> > +	if (!vsock_net_assignable(transport_g2h)) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded guest-to-host transport does not support namespace assignment");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded host-to-guest transport cannot check the device's CID");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EADDRINUSE;
-> > +	if (transport_h2g &&
-> > +	    transport_h2g->has_remote_cid(net,
-> > +					  transport_g2h->get_local_cid())) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "a guest in the target namespace already uses the device's CID");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	/* The caller picked @net, so tell it where the device went even if it
-> > +	 * cannot reach it there.
-> > +	 */
-> > +	ret = vsock_nl_dev_netns_fill(msg, info, net, false);
-> > +	if (ret)
-> > +		goto unlock;
-> > +
-> > +	ret = genlmsg_reply(msg, info);
-> > +	msg = NULL;
-> > +	if (ret)
-> > +		goto unlock;
-> > +
-> > +	old = vsock_g2h_net_swap(net, &old_tracker);
-> > +
-> > +	/* See vsock_maybe_set_connected() comment about synchronizing with
-> > +	 * connecting sockets.
-> > +	 */
-> > +	vsock_for_each_connected_socket(transport_g2h,
-> > +					vsock_g2h_reset_unreachable_sk);
-> > +
-> > +	mutex_unlock(&vsock_register_mutex);
-> > +
-> > +	vsock_g2h_net_release(old, &old_tracker);
-> > +
-> > +	return 0;
-> > +
-> > +unlock:
-> > +	mutex_unlock(&vsock_register_mutex);
-> > +	nlmsg_free(msg);
-> > +
-> > +	return ret;
-> > +}
-> >  
-> >  static struct sock *vsock_dequeue_accept(struct sock *listener)
-> >  {
-> 
-> [Severity: Medium]
-> Can this race with a connect() that is just completing?
-> 
-> virtio_transport_recv_connecting() calls vsock_maybe_set_connected(),
-> which moves the socket to TCP_ESTABLISHED and links it into
-> vsock_connected_table. It then sets sock->state to SS_CONNECTED and
-> wakes the sleeper in vsock_connect(). Suppose an assign runs before
-> vsock_connect() looks at sk_state again. Then
-> vsock_g2h_reset_unreachable_sk() overwrites sk_state with TCP_CLOSE and
-> sets sk_err. It does this without lock_sock(), so it can also land
-> after vsock_connect() has retaken the lock.
-> 
-> vsock_connect() then fails its TCP_ESTABLISHED/TCP_CLOSING check. It
-> leaves through sock_error() (or the signal/timeout branch) and sets
-> sock->state back to SS_UNCONNECTED. The socket is still linked in
-> vsock_connected_table and still has vsk->transport set, so userspace can
-> connect() it again:
-> 
-> - with the same G2H transport, vsock_assign_transport() returns early
->   without calling ->release(). remote_addr is rewritten while the
->   socket is hashed, and __vsock_insert_connected() does a second
->   list_add() of vsk->connected_table. That corrupts the table and leaks
->   the sock_hold() reference.
-> 
-> - with a different transport, ->release() and ->destruct() free
->   vsk->trans while TX skbs queued after the connection was established
->   are still in flight. virtio_transport_consume_skb_sent() then
->   dereferences the freed or NULL vsk->trans.
-> 
-> The signal/timeout branch also calls vsock_transport_cancel_pkt(). That
-> may now purge OP_RW data rather than the OP_REQUEST it expects. The
-> SS_UNCONNECTED state also lets listen() run on a socket that is still in
-> the connected table.
-> 
-> This needs CAP_NET_ADMIN in init_user_ns and a narrow window, but the
-> end result is list corruption or a use-after-free. The changelog says
-> vsock_connect_close() was split into its own patch to stop exactly this
-> sock->state reset, but I can't find it in this series or the base tree.
-> Is it meant to be a prerequisite? If not, should vsock_connect() treat a
-> socket that already reached SS_CONNECTED as established, instead of
-> handling the ECONNRESET as a failed connect?
-> 
-> -- 
-> Sashiko AI review � https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-vsock-guest-ns-v9-0-6b4dce2b822a%40meta.com
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Yes, a2966c7be52f ("vsock: only undo SS_CONNECTING when connect()
-fails") in net and net-next.
+The X520-T2 (device ID 0x151c) has no manageability firmware. FWSM
+reads 0x00000000, so ixgbe_check_fw_error() warns from the service task
+about every two seconds per port:
 
-Best,
-Bobby
+  ixgbe 0000:03:00.0: Warning firmware error detected FWSM: 0x00000000
+
+Skip the FW_VAL check for this device ID, as already done for E610.
+
+Tested on X520-T2 E10G42BT, PBA E95990-004, subsystem 8086:a02c.
+
+Fixes: 59dd45d550c5 ("ixgbe: firmware recovery mode")
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=207555
+Cc: stable@vger.kernel.org
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+---
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+index b9496f0bee1312499f28c2f3c24fcff9a1e66e0d..d4c8cbde2257242ec75aee431666e7038d9deccc 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+@@ -8610,15 +8610,21 @@ static int ixgbe_check_fw_api_mismatch(struct ixgbe_adapter *adapter)
+ static bool ixgbe_check_fw_error(struct ixgbe_adapter *adapter)
+ {
+ 	struct ixgbe_hw *hw = &adapter->hw;
++	bool check_fw_val;
+ 	u32 fwsm;
+ 	int err;
+ 
+ 	/* read fwsm.ext_err_ind register and log errors */
+ 	fwsm = IXGBE_READ_REG(hw, IXGBE_FWSM(hw));
+ 
+-	/* skip if E610's FW is reloading, warning in that case may be misleading */
++	/* E610 FW clears FW_VAL while it reloads. The X520-T2 has no
++	 * manageability firmware to set FW_VAL.
++	 */
++	check_fw_val = hw->mac.type != ixgbe_mac_e610 &&
++		       hw->device_id != IXGBE_DEV_ID_82599_T3_LOM;
++
+ 	if (fwsm & IXGBE_FWSM_EXT_ERR_IND_MASK ||
+-	    (!(fwsm & IXGBE_FWSM_FW_VAL_BIT) && !(hw->mac.type == ixgbe_mac_e610)))
++	    (check_fw_val && !(fwsm & IXGBE_FWSM_FW_VAL_BIT)))
+ 		e_dev_warn("Warning firmware error detected FWSM: 0x%08X\n",
+ 			   fwsm);
+ 
+
+---
+base-commit: f998ab28f0c6bbb102422bdec090ed008ddc5103
+change-id: 20261217-b4-ixgbe-fwsm-9d4d2a503972
+
+Best regards,
+-- 
+Han Gao <gaohan@iscas.ac.cn>
+
+
