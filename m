@@ -1,92 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420955;
-	b=O/VS/E0pUq3K/enV7QBvv4CVyE65DsHtpeFTv9avhDKY+rMr5kzs/uruyTR2DsFpyNIs
-	 VUZoVSewT+1aVKDApvigenaRN7he+WzvGg4HwzPt+u31NnAgwI3l7rBrOK22QqH07eu/Y
-	 h3P6VL4LHEeCoe7infmlKD23eXqGsPhByntsrRisrLUcF7a312ziJKYjGhZCjATUARtzD
-	 c2lXeHAd7rqC7TWfEQhacL8XwGJhrMnjy9oBy8qmPkb68vUJIdgn2uLTXGOKXEnHWF/Rl
-	 WZbS+aezX/C019v4gIxgIXT0kJpRsl2Untm/LYth4ymK6algqXL93uBTp3Wj2YhLvog==
+	t=1797421340;
+	b=3kB4SAQMpEh2/8v8K/pZtwxd7IPbrpc+9GRyyUlr9xRkPAeERshImomNawaTufdwzUFH
+	 D8FqgX0/YLUW+S3JMeMiOFWfBFvJJD92LAskpBHnnW4lShfvnH67sTqpfkKL0MuyCP2RH
+	 tbqD9ccbjvxuEypkNP+zLyhySxoLF4WD5KUVhL5xATLIL3VZUFOChnbT2svyVL2ldgqWa
+	 AtZX4uWTj8ff5bhFLrukLAvcMxNXy6KBYCsOzPp5Nup2PrtfbKnZRCIaMfOoaWbrixULU
+	 jSOjX/F4l1Bl/5S4CWyJqvaPDXcnACaXQwVZVamSmGX+jXy9EFlQsA4cMp8I9Fr8eEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420955;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
-	b=SuWp/4LcF88q1UT41KF0LSeuugWNecZJ4Qt58bf+nhPy3SJMQtLirNoifbD/uqG+QqIU
-	 ToLejLFujDoq9nbqrfEykKCESAYy2i+LzbutwmgIwslGwYlW665D0Xc1mccIJDF7R9Ymu
-	 uaIqoB5hyMQgVD6EldnLs2d/L+mTqMytDzKbLaUhGYP55FkBboM2St0LFM2cQk8s3/t2v
-	 1z6JrlyX7gO/d2fCecES/crXlMxo6or5OileWY8FXdCa8b8+hWrahA+IcyPUGgUR17lY+
-	 MxcZOcAyorZZHXq9suAi9C2CS3eIOafXoYxk3VN27FvNY/f2R+ES0ZWBktIVv8FC+uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421340;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8d0iySNtVfYFEQN1Ty+T1K2E3kVzoADoLdj1zma7Ves=;
+	b=TdtR9RzMHZ8GQxZ8KYoIrtl6FHwKfWKQutoPfVLsB0c5yaTZTpJuHpvNZd95CHgb2UNX
+	 oWod+RChYlTa6jcVb0nwYelkT3dEgzAuBUvepjBgXYB1ya1Zo7DHlWoyihprih5jl+Yu6
+	 Ak+prT4975gpR+/eScbqRGfrZTDekIp/FMlxRgXWmzwDLcdMCMZzLKrTAa5OP/HK+cGzn
+	 Gn+J05oTeYvMR1LkApGocnBh4nVVVqNcwqGmU70Qnm07SA1x6b3wdnhFO1EhL6/6WemkG
+	 5y0RNQ5SCHl3ReXT1l05zUuQKnkcHD3SmNt7aoTPs//sGQ4bOB056sTrJajW4A7KWsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J42k2biS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7B8606A31D;
-	Wed, 16 Dec 2026 11:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C33606A326;
+	Wed, 16 Dec 2026 11:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797420956; x=1828956956;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
-  b=T+4WXj3eKTCmZ6nBBHd6HcX7kXsE0ZPH1jvuQGoMzIEtFQq1zwUEHU8k
-   LLnr448epaeZy3n4RfFxfTZGn3FTV88ilM5wwW8TsXgouolKcX2ZBKUpn
-   BnVrq/YGIVMY7Y0lCGpl3MAfGtdaMqD3mj4HNKAj/lq0WnGxIMoMJFfLk
-   Y61cF2+QlerbOc6bvYwLcVtawQkTl4wiF7U7EjdkiE56vdBoQPj7OGoSN
-   QeUL3kVZ+QeXS+Kl8hVFQ2sLFeN1yfbvQy8mM9C7a7hM9Zi3dPJJJYB27
-   lNHgr/zstMaOtgt5yfe0VoF+gBcFLRWrilAISVTnZ2iqB2G9gWsOPXozH
-   w==;
-X-CSE-ConnectionGUID: /hUxd5cIQ2+LUf6m2A57fQ==
-X-CSE-MsgGUID: WGqS3jwGSjaLvmPqFlGC7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6526792"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6526792"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:55 -0800
-X-CSE-ConnectionGUID: yuWwBR48SXeSQNdl7w40OQ==
-X-CSE-MsgGUID: AFEz1r9pRF2iafi7mSUFjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17816702"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:49 -0800
-Date: Wed, 16 Dec 2026 13:35:46 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J42k2biS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B731F01562;
+	Wed, 16 Dec 2026 11:42:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797421339;
+	bh=8d0iySNtVfYFEQN1Ty+T1K2E3kVzoADoLdj1zma7Ves=;
+	h=From:To:Cc:Subject:Date;
+	b=J42k2biSs1GzXxrExCOvcPnfdsKpUDG/13g11pkmg5INSsKjVF4tJFQmBWys8kRTB
+	 JjvAGpiZTdQ9mbLiLeCYVd+Gekpy9KhGHJoa+2Az7O4d2/Hzuef8GZhf0HgD6UDw13
+	 q1TXafrzprPOcPXmEtBHabqGXMYm4IBrPhU0RNiKJ5mMNUA+NB0ABfrthxEzXZhzPj
+	 Yk3CXneSZ6NzYIXNRZ07pK3jWD8TtNHYhnbbyPclB0G/bx8/7OvibwHFC714PQ/8rD
+	 7rO6Tw2A0ElQe5x8LPxw+WPPlCuKHl+KDJa88DzG3Gjtkvx5/pis79yWMt61t7GH5D
+	 fcsG7UW1JLAYA==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
- target a unique name
-Message-ID: <ayJ3kk6knKngb8NR@ashevche-desk.local>
-References: <cover.1797363782.git.chris@chrisdown.name>
- <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
- <ayHftEEAiiK_Qp8q@ashevche-desk.local>
- <ayJKpBwWfTEwUjnf@chrisdown.name>
- <ayJXFtReS0gBtPGd@ashevche-desk.local>
- <ayJbtNe3XTUDfMOz@chrisdown.name>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH net] net/mlx5e: Keep rx_page_size when reopening channels
+Date: Wed, 16 Dec 2026 12:42:09 +0100
+Message-ID: <20261216114211.1482684-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,33 +68,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayJbtNe3XTUDfMOz@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 09:36:52AM +0000, Chris Down wrote:
-> Andy Shevchenko writes:
-> >So, everything that depends on it from user space will be broken.
-> 
-> Hmm? The renaming in general comes from 0d97bae9abbe ("netconsole: register
-> one console per target") and not from this series. Or are you referring to
-> something else?
+A memory provider can ask an RX queue for pages larger than 4 KiB, as
+io_uring zero-copy receive does with rx_buf_len. A queue restart
+passes that size to the driver, but a full channel reopen opened every
+channel with the default page size. The provider then refused the
+order-0 page pool, and the reopen failed.
 
-So, this series renames it again, right?
+With a 16 KiB zcrx queue bound on ConnectX-7, every MTU, ring size and
+channel count change failed with EINVAL. After a link down, the device
+did not come up again until the zcrx instance was closed. TX timeout
+and channel health recovery reopen channels the same way.
 
-> The commit message for that series already says that console=netcon0 no
-> longer refers to netconsole and shows the new /proc/consoles output.
+Open channels with an unreadable memory provider using their queue
+configuration, as a queue restart does. Other channels keep the
+default page size.
 
-But does it clearly say that it's a deliberate ABI breakage with expectation
-that nobody relies on it so far? Sorry, the thread is gone from my mailbox
-I need to retrieve it to read again.
+Fixes: df5135fced85 ("net/mlx5e: SHAMPO, Allow high order pages in zerocopy mode")
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+---
+Reproduced on ConnectX-7 with an io_uring zcrx queue of rx_buf_len
+16K. Without this patch, MTU, ring and channel changes failed with
+EINVAL, and link up after a down failed while the queue was bound.
+With it, they applied with 16K pages and the link came back up. A 4K
+queue behaves the same with and without it.
 
-> Or did I miss your point?
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 30f1eaba06a1..8b762d7043c1 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -2981,12 +2981,19 @@ int mlx5e_open_channels(struct mlx5e_priv *priv,
+ 		goto err_out;
+ 
+ 	for (i = 0; i < chs->num; i++) {
++		struct netdev_queue_config qcfg, *q = NULL;
+ 		struct xsk_buff_pool *xsk_pool = NULL;
+ 
+ 		if (chs->params.xdp_prog)
+ 			xsk_pool = mlx5e_xsk_get_pool(&chs->params, chs->params.xsk, i);
+ 
+-		err = mlx5e_open_channel(priv, i, &chs->params, NULL,
++		/* A memory provider may ask for larger pages */
++		if (netif_rxq_has_unreadable_mp(priv->netdev, i)) {
++			netdev_queue_config(priv->netdev, i, &qcfg);
++			q = &qcfg;
++		}
++
++		err = mlx5e_open_channel(priv, i, &chs->params, q,
+ 					 xsk_pool, &chs->c[i]);
+ 		if (err)
+ 			goto err_close_channels;
+
+base-commit: a219d9ce3b857f5ee15fd9c410213d24e78a56e4
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
