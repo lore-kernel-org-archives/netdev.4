@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797444214;
-	b=tjAliUAnchEA3b/dD9YlvbyMYHuX7TLA/IbXSVm/BRwRmDeJ7ArKvNFwxNWTMUrj7orC
-	 GWtYHo4wz1+VLE+K0FDvhNz1gU2bqA/mhkGxAYfNe+NwGrY8DlaeVfj4lSf734kYEmKGw
-	 U2+9yiz2zt41/Q18AFPoPtNheWDXS+I/Uwf6C5CQL2xLeYyq5xJoqKh3QeI1SEoTGtUZp
-	 X0gp+nLjrEsnxCpSgSbwdEPfPVnpEvSYtJusPvQ9c1DmovpHtJlwMv5Kw0b0C3/sW03Tp
-	 dKJUY7xCaHynWnvuHwqVcLie3Hw4OpQoYDbEQhitOd+mH0N7qPBN7rzlqDTCRspnlnw==
+	t=1797444218;
+	b=BcIaESvqMp4HBSul19MnZKjpMhyh+RAMJ0XgnS58eIZtOLLxQW8822j0ABTSo8e56So6
+	 JbL9SpZc2A9DzpyiQCKoCf+j0GmNKAjz0D72OG6e8c7kURP1Kdo6mwSveuZelOYkRmv8A
+	 mFyvdWfXFMA3Hal7leLCNKnxTfhPCsjwAuVOR/wtaAw0jBQ+MRk1h4hwuOxwJekO0Qg1l
+	 e7BuWMApOAZ9Zah8MStKq0s4bnmOagZnE56KTipmZ31QAYy2F6Qsl+f2uDC70e3BSuICh
+	 oPQh0KmXsGSZ/9KYouUgcdgtIHBqjhLxZtQUk0MkgENXkiS9LU7fNY3QbSmVz+hb6Vg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444218;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+lqkvsptNAsmFpGtYAdrOoSm4FQbFmznUqUV/049Skc=;
-	b=XLvZNGfBvvmgWyjjuDDvW6e50+4xEvv/Cie8+0M5/cwVe5O6dO1hJ00Km5PGrmacSgR9
-	 nGaoitsEEbYUahu5egToJgMOCBDJBlJS9+gUIJuX9n2vWv9bRFwl7PHs5rwIqasD1HFRY
-	 b2X0hf/AfU04GdIRhM+Cdw3MI+GGXK90uPX7OiLgesdSWrTnPjGIW8U2BUA0Rvou6CX0c
-	 r03ZOI69N3Bxw9zKWEKpuzag+nkaSNZoBNPOxV6FgQPW7qzftWDSu1bN9/EG8/Lkeb3TB
-	 PN0slMm+mdK4I9JITeyLXfwK2D4FHH2FO500y/kV2nw4YU5ws9GSckXdc/mva7Hjwhg==
+	bh=sAiS3bWe1ktsI7a4OFQGMxNIykAUXatCQWTejKvagjw=;
+	b=WTCbBWxckwEgnmlRZY/KzNlCqZlSvXPP9bujtglKwCFbZvSlXskknojyf7G3xfjmVnrF
+	 Mbp8yJtD5BzRE6AElv0xR9SsYUW8HZs4I1pQ1xMYR24jSQ5iW8UT+vsr0YqOedFIIZ+8M
+	 KTl9Indsq5FI8l2AbnqpIqtU1V4KmL6X8tbD3oOrtNB7zfIZYSi8btTTtOUdBs3+qgvwL
+	 2g3PwTboIb+8dZqf3ttcpuyKZkA0lgm3zIV49Dd/bkzBlrb2CnyU2nA/qXY7iWu6XdkgL
+	 CquAxHQTbI2pAgvkXYOoEFrca3F0aaJFn7g/Qb/SnOq6me2FFUW6BIxT2DkqDQduaFg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=29nfnYkb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.9
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011009.outbound.protection.outlook.com [52.101.57.9])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GLYzAo4Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.12
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011012.outbound.protection.outlook.com [40.93.194.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1871606A6AA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50677606A33F;
 	Wed, 16 Dec 2026 18:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1871606A6AA
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50677606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=29nfnYkb
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GLYzAo4Z
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ftE7lvAVmej65LviCIHDaBYqsGFBFq2vpHUYd41h36nPxX7NID9vSw/E787dHVZkuTUtX5TEEASEuMQQQyXVahZTW+69nZekRgevxzsf/6eJpYTkloYetW2Y0K++1lVV0uPQqEGboq/pjHKkiInZdfVYOM+lMQgR/ogeMDa9Bv8LR5vSZx8KHy4HB/uFdau0mip7lSf4kW1zfTN9RKQG9XUXp6UtlZZeMChbrmFl7dtIfGQ4B09JFIEFuejPVzdfYERNQ7IgOmRR3Ed8f4enZp3w5AJ4ZQKacYq5FZdUiA3aL+KIleDqyzEUwnvwg8t3wEpkb1Ps0mF9rXbd2cFkZw==
+ b=KqWNdtZbMVnXus0r8oQmXWoKaUhEZ6OfMLOAgTYloJhDv88wDwUbCjgKbZghIHEcwDP2xNfiJrhnotGW3hHrmVBDtQ6+s43BozP+MdTpPIj9eRaf0sE3DDaSx527qPYdmMwbYAybSwak1FrMtTOp6401nhEt7tFP+oGBjcbSe08Fu7UJ6ukPoKLLcc37Z59oYtdqsKpEPC8bVmD2OPML8VZQ5d3M2OXxq7bfGZDHMnkbtZ27xKZQuORKBvGwDfgqopx7lkeA90V6nB7vX7rCuKFmkCdlEjP2UJjmT6whgQ3BFu0QQKVEMyv8XNwAJ4r9qStW9qOe7j2OTeZtADiUzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+lqkvsptNAsmFpGtYAdrOoSm4FQbFmznUqUV/049Skc=;
- b=AiqGL9YLhYIGnR6URFiq6GmzijPDM25r9G4OoH4l9VcTS6pdUgBgoXj58YYOKxjhSPdPPtZVwPRdwEnMawGctdMBE4W9lqRMLsxh6tmcrlBDrz8YtiVy+xyKSgh9vzaeHIPIS6AmK/pDly4NL6UalBGqjqDpAz+2hKK4uT3NF25dYlEdNoSIz/2e+BocPK7P/dt2dMo342oZE+Gy/19InUwvDOuYiXD4jgJjPOXArh9LD9zxWjZ+S38c3itw11rligIgaekM0fMsrl6CxueUTbdwQj+7LgiooQnKnA7w5ipYNiMIQ8uhYpXD7VaXKLpTVd8ZXkQ6jHwvcOkpSLCTQw==
+ bh=sAiS3bWe1ktsI7a4OFQGMxNIykAUXatCQWTejKvagjw=;
+ b=iqmFMTUTE9NIr0TIqmqOZAJZA9iyAg+Yk/oiuDFjymd6LPMvWrWEs93Kuzw8LvItzapkNML28/4FqWjjEqg7kbsAbHTeN6LkOqubxjQhpVzOepbqyOgcynm3RpV6f9uws2dII0gTIJDmMwTxRoh762OpdUofDdKgd6A0uuJb6ON1/BEdFVpVSLDRBV/6oVObmYnmmsFbG1ZVpxP+dJXponpmFxPtzTvX/rlqywFv5DnWd6OALw3aJFzuQ3toRciJckkqmYkArSed9yK8MJy99SO/aXvBF+Lw/vLtQ+cshZgrHXOrN8l/P8snnm1kYEdfNo2qnzLJ7qPNTRCGcuagGw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+lqkvsptNAsmFpGtYAdrOoSm4FQbFmznUqUV/049Skc=;
- b=29nfnYkb5xPf5C+2QNco2twMXy4doGToDthX2APxh1oAid/oaczK36F/vuBKxJYaXG4NxIEkh2fCWTJJEBGUh39H7gd9TCl9eXmar2x36zLc7bG1h3GbRF44cib/kFhJjE7mjljRdJ/lY6n7LO5RxIBYqZ6SQ4Am3wegg1ac8LA=
-Received: from DS7PR03CA0182.namprd03.prod.outlook.com (2603:10b6:5:3b6::7) by
- IA1PR12MB6483.namprd12.prod.outlook.com (2603:10b6:208:3a8::14) with
+ bh=sAiS3bWe1ktsI7a4OFQGMxNIykAUXatCQWTejKvagjw=;
+ b=GLYzAo4ZZ1j9GDUBxsEo0VHg+OhV8OvE8oVNC156rTRufVoPwrxxAZKf5n4XuDhqTlFA5MUxSWYz+NtGi2TCKddti5SEYiGhBNsyQHFgz9Z7iooeBgU65UtNTieREB3vjAVFMFGkE3kPhWOLCGKyDMhd1iodpeypfgkmKzJupGk=
+Received: from BY3PR05CA0047.namprd05.prod.outlook.com (2603:10b6:a03:39b::22)
+ by DS0PR12MB8456.namprd12.prod.outlook.com (2603:10b6:8:161::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 18:03:28 +0000
-Received: from CY4PEPF000392DD.namprd03.prod.outlook.com
- (2603:10b6:5:3b6:cafe::1a) by DS7PR03CA0182.outlook.office365.com
- (2603:10b6:5:3b6::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 18:03:28 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 18:03:27 +0000
+Received: from CY4PEPF000392D9.namprd03.prod.outlook.com
+ (2603:10b6:a03:39b:cafe::6d) by BY3PR05CA0047.outlook.office365.com
+ (2603:10b6:a03:39b::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Wed, 16
+ Dec 2026 18:03:27 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,24 +80,24 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- CY4PEPF000392DD.mail.protection.outlook.com (10.167.247.123) with Microsoft
+ CY4PEPF000392D9.mail.protection.outlook.com (10.167.247.119) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:03:28 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:03:27 +0000
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 12:02:36 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 12:02:35 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
+ (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 10:01:51 -0800
+ 2026 10:02:31 -0800
 Received: from xhdsneeli40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 12:01:46 -0600
+ Transport; Wed, 16 Dec 2026 12:02:26 -0600
 From: Srinivas Neeli <srinivas.neeli@amd.com>
-Date: Wed, 16 Dec 2026 23:31:01 +0530
-Subject: [PATCH net-next v5 4/8] net: xilinx: tsn: parse endpoint DMA
- channel configuration
+Date: Wed, 16 Dec 2026 23:31:05 +0530
+Subject: [PATCH net-next v5 8/8] net: xilinx: tsn: deliver endpoint RX
+ frames to DSA user ports
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,7 +109,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261216-patches_v2_external-v5-4-94be9c41fec7@amd.com>
+Message-ID: <20261216-patches_v2_external-v5-8-94be9c41fec7@amd.com>
 References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
 In-Reply-To: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
 To: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>, Andrew Lunn
@@ -128,341 +128,176 @@ CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
 X-Mailer: b4 0.16.0
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392DD:EE_|IA1PR12MB6483:EE_
-X-MS-Office365-Filtering-Correlation-Id: 453e9eaf-f4f2-449e-3eb9-08df5b9ee30c
+X-MS-TrafficTypeDiagnostic: CY4PEPF000392D9:EE_|DS0PR12MB8456:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3a6ba43f-7dc8-4669-5e72-08df5b9ee27b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|376014|7416014|36860700016|56012099006|11063799006|5023799004|921020|18002099003|22082099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|56012099006|11063799006|3023799007|261009223027099003|921020|18002099003|22082099003|261022075727099003|261102123227099003|261021121427099003|261026140227099003|261028144727099003|261026121527099003|261021123027099003|261022105027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	3UTitj8qH2pED94nf3ZGJri17FvL8JOFxXzmVts+nmgT0jfwXwC/0dsGS8ACB1MmhF2rTZdr+lqJB5znsO90JhbCXDdiVlSi6KOhklKyrhs1Xl/6muJQuFPiUIRZkOdVB5BKva62eZTkV/HeguKJ4/CbMhX8GrkJvHjs7LAF7MtN40WRLbtXMYbD6rZvjKNWdVzAjN4yawUxJAiOcFg68C6sD6jWCkv3gEJYMUptTqAufKSSketxogUQtZFjK9fev30yaDbNxKhJxbQHp7vW4AEZguKduhBq93n5vofzFzRcmrKcnZWbpYaBgD9kfOwysF8LXEVh/J0gf8mEqJpawOy4Fwm0O5Fx4V73DA408yhUNZVoPXtWhTKk2DRKkGG3B2fHg3o8gItrhYUQLriYhhVp6j1u+Aqd2be9rULBMNi8A7BrOEBCx6BCFvKYi4lsJFKXpmrg0Pb6OD09pbAzKluCXiBRXtLBAV/YiZxpQgLNVjQiZlAWITUO2nLC6BSen7y7tTpiLJ0wcWcYg9kNlRHV5YiHkYRaMVgCENit57leqQ6bs3BCWNgFry1UADKPQlLFZiKK0kAJKLWmeLMMyQM1LyKb+L79kHFcJ/A0wkGRsxG8IFyP9nJL+WCb5ILT6wO7LZ4huW4a9+FRA2FjrnGDteUD8aE+RNGgJ0/uq2Uyo2G6P7BM45lv2enPfWA0XE9I2MzvEURCvyT0ajG/G+/a0JD6hKYa+K8YCIFnKp4MjDadtMFkfMd4mtXsiOKz
+	EcHA5UOnQFfhBHYW5yp+ULfi9Bc5K/cKH4GLSCa4e7wbJt18EQ8x1JTLQRdgjBEPKaWYRfWoOiASxyjxtWqkRquDgZYhsyPE0D632q3cm+GcKWgM8LmwVSDSaCniV7sybL3eopgQrGMEd+1s+LASLdPjQiEkhc0EhDruaI6QEH1KKdtwkSSSueJdKAPUXJHYUS/bWB1paPQlgEgx94YtRvjwW88AtS/XVemi5QhQh7U0ok8SFmzB+y9mMyzDkFW1Shlxkm13QXqJVeLRRjPTmoZQWGHRAATKXxpZUCZojAowUaB9YTx4sIKYiD6vJyErfLSKOJqHA0y8qcLGuBSgbQBnWJ/nmfq6Jo6HPMtOtWQyBjYXB6b+d/H1wVWeX72rhRkpve6LLL01bfrxz6gA46cYav8OyNUjmLKfd+uqbswKFZvMkcFKeWWpuEuQX0JhBOy/VGnsgGv3YeNw3/k6qf8cZQcJwB2V5P7rYxUkQZMEwJ2Cv64Eyfhp1Ef8LGLtIjndU628XPFA1bcMr6GksdUaXo2Ijb8t/lKvjYIdJPUjv/gBVvzRteSjxiIvYnDrSgg9/ZIjDITXsOqH5rV4Jo1OPO8hz2l8cG4yOg5B5oqgh9Q4eWXPtEXv7ZmJWVUepzvZ7Nq4Wx/5Fa7Q0F1KcjWaRpzh0eW7Xa3OGNHRmN90nIzVhapPglkgy0Doxpgw7ry8eFgkkxeNRya3O6CsjI48vfvl1xOIEs5H5W15c8x9khGdM5DSky4FKJriXqny
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(376014)(7416014)(36860700016)(56012099006)(11063799006)(5023799004)(921020)(18002099003)(22082099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(56012099006)(11063799006)(3023799007)(261009223027099003)(921020)(18002099003)(22082099003)(261022075727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021123027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	IilcSQk18dib4I4vpiRenyQ1CK35XqkC9yo76pHtNtwc97Hfo/McsSo03fSInF7NiLsYQw2YEDj+pzuaMyyfEh01fYpoSh2fUplxCatHuCHXH9exMNG1NzqhVDdDt2npWodQ2kFVbT1C+2uT/EhfB0Yyy9d9oW6MpaNDa1jPxz7f9pK6y/sj/mT5kStPY6WL0+2JbTt7sfKEonyc7yr3I5F4EuHhO2zUEFWPkTr7MDZGDo75IXG49WLM/MLnPhG0703ckF6JSuVdU6n2Av0ll81amWBPwItviLJlXdVXrm8izrUPXpzLLxviR0ObkyWcT1Ctfoy0THbc2lO/1GDHXNMm7F1daFHs/vIttr9pt58hR9pAcUnKEMcRCvLaN6Rn9I0jDadHrwNHOO7YG0v7zpyAMnoMmIvqM05z5VNTJdvZObu37QY2ubWH8Nk8FjFF
+	BKDwAdWnbNPMwaeMkQPXewKRgRDADyp3+2K+NTS/ziJyMvf8h8jBXyqtqBeAUqIiThX3kNf8EhS146dYjyyQciBE0f2VVe/4HIZzwce+BQ/BI+3fNQHnBw/DyXgNzZRzWtxCqv6+p3Zn4Q+YKzZfrlOMDtmoykhKHOn+zz2pHJna5XyXzf8eJd23ZphSwSWsn0rLqcp74vBKJgNr5lcrM+R9D0dBDbzkDFsRMfrv0kn6inML3HLV2FRpYNQurdt4Va5tLVwLhnuFUshuhxi7cqYt4UBU7s1Bp7O6JgfM6HKmeOIYLIIzbGoOdf3As+9k021HDqui1Cpi1qV+0c70R9di/pMtOE8dqy03HTLMPGLVmSboIHIin5zdZMRVgj0s+PkYqkyKcycaeSpq5Z14rZlOK1ljKed60J76CbMWZIoWkfc+2cWMbW9kiTR+akXE
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:03:28.1185
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:03:27.1947
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 453e9eaf-f4f2-449e-3eb9-08df5b9ee30c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a6ba43f-7dc8-4669-5e72-08df5b9ee27b
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392DD.namprd03.prod.outlook.com
+	CY4PEPF000392D9.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6483
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8456
 
-The endpoint has one MCDMA channel per TX queue and per RX queue, and
-the device tree lists them in "dma-names". The transmit path needs to
-know which channel backs each logical TX queue.
+From: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
 
-Count the TX and RX channels in "dma-names" and allocate the conduit
-netdev with that many hardware queues. Parse the "tx-queues-config"
-child node to map each logical TX queue to its channel.
+The endpoint MAC is the DSA conduit for the three-port TSN switch. DSA
+selects an RX frame's user port from the port metadata on the skb, so a
+frame from either MAC needs that metadata to reach its swpN netdev.
 
-The device tree describes one "queueN" child per TX channel under
-"tx-queues-config". Each child names its channel with
-"xlnx,dma-channel-num", given as the N of the tx_chanN entry in
-"dma-names". Every logical TX queue must be described exactly once and
-name a distinct channel that "dma-names" lists, and the TX channel count
-must equal "xlnx,num-priorities" on the parent IP node. Probe fails with
-dev_err_probe() when any of that does not hold.
+Allocate a METADATA_HW_PORT_MUX entry per MAC port at probe and attach it
+to each RX frame by its TUSER port_id (1 for MAC1, 2 for MAC2), guarded by
+netdev_uses_dsa() so it runs only while a switch is bound as the conduit.
 
-Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+The RX callback runs in softirq and hands the frame to __netif_rx(), which
+queues it on the backlog, so the attached dst must be a counted reference
+(dst_hold() + skb_dst_set()) to survive the handoff.
+
 Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+Co-developed-by: Srinivas Neeli <srinivas.neeli@amd.com>
 Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
-
 ---
-Changes in v4:
-- Use alloc_etherdev_mqs() so the standard eth%d name is registered with
-  NET_NAME_ENUM while preserving the TX and RX queue counts.
-- Reject xlnx,num-priorities outside the 2..8 range the binding allows.
-  A value of 1 used to probe with a single TX queue.
-
-Changes in v3:
-- State the device tree requirements in the commit body. One "queueN"
-  child per TX channel naming its channel with "xlnx,dma-channel-num",
-  every TX queue described exactly once, and the TX channel count equal
-  to "xlnx,num-priorities". They were only in the v2 changelog before.
-- Correct the kernel-doc for tx_dma_chan_map. It holds the N of a tx_chanN
-  entry in "dma-names", not a hardware channel number.
-- Name the counting helper ep_count_dma_channels() and its probe results
-  num_tx_dma_channels and num_rx_dma_channels. Both count MCDMA channels
-  listed in "dma-names", which "queues" did not convey.
-- Call the RX map rx_dma_chan_map, matching tx_dma_chan_map. Both hold the
-  N of a chanN entry in "dma-names", so one concept now has one name.
-- Keep the RX map in a probe local rather than copying it into the private
-  struct. Nothing outside probe reads it.
-
-Changes in v2:
-- Check xlnx,dma-channel-num against the channels that dma-names actually
-  lists, using a presence bitmask. Reject duplicates and out-of-range channels,
-  and index the channel arrays by logical queue.
-- Require one queue node per tx_chan and num-priorities equal to the TX channel
-  count. This also gives xlnx,num-priorities a consumer.
-- Cap TX and RX at 8 to match the binding.
-- Error out on an unknown dma-names entry instead of skipping it.
-- Drop the unreachable TX and RX count guards. The in-loop index and duplicate
-  checks already bound the count, so the channel arrays cannot be over-indexed.
----
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c | 203 +++++++++++++++++++++++-
- 1 file changed, 202 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c | 55 ++++++++++++++++++++++++-
+ 1 file changed, 54 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-index b6458bb0ba0f..9458db38255d 100644
+index 65d52fce1ff2..ce326460d866 100644
 --- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
 +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-@@ -5,9 +5,11 @@
-  * Copyright (C) 2026 Advanced Micro Devices, Inc.
-  */
+@@ -28,6 +28,8 @@
+ #include <linux/timer.h>
+ #include <linux/types.h>
  
-+#include <linux/bitops.h>
- #include <linux/etherdevice.h>
- #include <linux/ethtool.h>
- #include <linux/if_ether.h>
-+#include <linux/if_vlan.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/netdevice.h>
-@@ -21,14 +23,31 @@
++#include <net/dsa.h>
++#include <net/dst_metadata.h>
+ #include <net/netdev_queues.h>
  
- #define DRIVER_NAME			"xilinx_tsn_ep"
+ #include "xilinx_tsn.h"
+@@ -58,6 +60,9 @@
+ #define TSN_TUSER_PORT_MAC1		0x1
+ #define TSN_TUSER_PORT_MAC2		0x2
  
-+#define TSN_DMA_CH_INVALID		0xFFU
-+#define TSN_MIN_PRIORITIES		2
-+#define TSN_MAX_TX_QUEUE		8
-+#define TSN_MAX_RX_QUEUE		8
-+
-+#define TSN_MAX_VLAN_FRAME_SIZE		(ETH_DATA_LEN + VLAN_ETH_HLEN + \
-+					 ETH_FCS_LEN)
++/* Sized to index port_md[] by TUSER port_id (1 or 2, slot 0 unused) */
++#define XLNX_TSN_EP_PORT_MD_SLOTS	(TSN_TUSER_PORT_MAC2 + 1)
 +
  /**
-  * struct xlnx_tsn_ep - EP MAC private data, embedded in net_device priv area
-  * @ndev: the conduit netdev
-  * @dev: backing device
-+ * @num_tx_queues: number of TX DMA channels (one per priority)
-+ * @num_rx_queues: number of RX DMA channels
-+ * @tx_dma_chan_map: TX queue to tx_chanN map, or TSN_DMA_CH_INVALID when
-+ *	the queue has no channel
-+ * @max_frm_size: maximum frame size accepted on RX
+  * struct skbuf_dma_descriptor - skb container for each in-flight DMA descriptor
+  * @sgl: scatter-gather list backing the DMA mapping
+@@ -118,6 +123,8 @@ struct xlnx_tsn_ep_dma_chan {
+  * @closing: set in ndo_stop so ndo_start_xmit drops new frames, the RX
+  *	completion callback stops re-arming and the TX completion callback
+  *	stops waking a stopped queue
++ * @port_md: per-TUSER-port METADATA_HW_PORT_MUX entries attached on RX,
++ *	indexed by port_id (1 for MAC1, 2 for MAC2)
   */
  struct xlnx_tsn_ep {
  	struct net_device *ndev;
- 	struct device *dev;
-+	u32 num_tx_queues;
-+	u32 num_rx_queues;
-+	u32 tx_dma_chan_map[TSN_MAX_TX_QUEUE];
-+	u32 max_frm_size;
+@@ -134,6 +141,8 @@ struct xlnx_tsn_ep {
+ 	struct xlnx_tsn_ep_dma_chan **rx_chans;
+ 
+ 	bool closing;
++
++	struct metadata_dst *port_md[XLNX_TSN_EP_PORT_MD_SLOTS];
  };
  
- static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
-@@ -69,15 +88,180 @@ static const struct ethtool_ops ep_ethtool_ops = {
- 	.get_drvinfo	= ep_get_drvinfo,
- };
+ static inline struct skbuf_dma_descriptor *
+@@ -305,6 +314,10 @@ static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result)
+ 	}
  
-+/*
-+ * Parse the "tx-queues-config" child of the EP node. The logical queue
-+ * index is taken from the "queue<N>" node name, so the mapping does not
-+ * depend on the order the child nodes appear in the device tree.
-+ */
-+static int ep_parse_tx_queue_config(struct xlnx_tsn_ep *ep,
-+				    struct device_node *txcfg_np, u16 tx_present)
-+{
-+	DECLARE_BITMAP(queue_seen, TSN_MAX_TX_QUEUE) = {};
-+	DECLARE_BITMAP(chan_seen, TSN_MAX_TX_QUEUE) = {};
-+	unsigned int count = 0;
-+	int ret;
-+
-+	for_each_child_of_node_scoped(txcfg_np, qnode) {
-+		u32 chan, queue;
-+
-+		if (!str_has_prefix(qnode->name, "queue") ||
-+		    kstrtou32(qnode->name + strlen("queue"), 10, &queue) ||
-+		    queue >= ep->num_tx_queues)
-+			return dev_err_probe(ep->dev, -EINVAL,
-+					     "tx-config: invalid queue node %pOFn (have %u queues)\n",
-+					     qnode, ep->num_tx_queues);
-+
-+		if (test_and_set_bit(queue, queue_seen))
-+			return dev_err_probe(ep->dev, -EINVAL,
-+					     "tx-config: queue %u described twice\n",
-+					     queue);
-+
-+		ret = of_property_read_u32(qnode, "xlnx,dma-channel-num", &chan);
-+		if (ret)
-+			return dev_err_probe(ep->dev, ret,
-+					     "tx-config: queue %u missing xlnx,dma-channel-num\n",
-+					     queue);
-+
-+		if (chan >= TSN_MAX_TX_QUEUE || !(tx_present & BIT(chan)))
-+			return dev_err_probe(ep->dev, -EINVAL,
-+					     "tx-config: queue %u maps to channel %u not present in dma-names\n",
-+					     queue, chan);
-+
-+		if (test_and_set_bit(chan, chan_seen))
-+			return dev_err_probe(ep->dev, -EINVAL,
-+					     "tx-config: channel %u already assigned to another queue\n",
-+					     chan);
-+
-+		ep->tx_dma_chan_map[queue] = chan;
-+		count++;
+ 	skb_put(skb, rx_len);
++	if (netdev_uses_dsa(ndev)) {
++		dst_hold(&ep->port_md[port_id]->dst);
++		skb_dst_set(skb, &ep->port_md[port_id]->dst);
 +	}
+ 	skb->dev = ndev;
+ 	skb->protocol = eth_type_trans(skb, ndev);
+ 	skb_checksum_none_assert(skb);
+@@ -913,6 +926,37 @@ static int ep_count_dma_channels(struct device *dev, u32 *out_tx, u32 *out_rx,
+ 	return 0;
+ }
+ 
++static void ep_free_port_md(struct xlnx_tsn_ep *ep)
++{
++	int i;
 +
-+	if (count != ep->num_tx_queues)
-+		return dev_err_probe(ep->dev, -EINVAL,
-+				     "tx-config: described %u queues but expected %u\n",
-+				     count, ep->num_tx_queues);
-+
-+	return 0;
++	for (i = 0; i < XLNX_TSN_EP_PORT_MD_SLOTS; i++) {
++		if (ep->port_md[i]) {
++			dst_release(&ep->port_md[i]->dst);
++			ep->port_md[i] = NULL;
++		}
++	}
 +}
 +
-+static int ep_count_dma_channels(struct device *dev, u32 *out_tx, u32 *out_rx,
-+				 u16 *tx_present, u32 *rx_dma_chan_map)
++static int ep_alloc_port_md(struct xlnx_tsn_ep *ep)
 +{
-+	u32 tx = 0, rx = 0;
-+	u16 rx_present = 0;
-+	int n, i, ret;
++	int i;
 +
-+	n = of_property_count_strings(dev->of_node, "dma-names");
-+	if (n < 0)
-+		return dev_err_probe(dev, n, "failed to read dma-names\n");
++	for (i = TSN_TUSER_PORT_MAC1; i <= TSN_TUSER_PORT_MAC2; i++) {
++		struct metadata_dst *md;
 +
-+	for (i = 0; i < n; i++) {
-+		const char *name;
-+		size_t plen;
-+		u32 idx;
-+
-+		ret = of_property_read_string_index(dev->of_node, "dma-names",
-+						    i, &name);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "failed to read dma-names[%d]\n", i);
-+
-+		plen = str_has_prefix(name, "tx_chan");
-+		if (plen) {
-+			if (kstrtou32(name + plen, 10, &idx) ||
-+			    idx >= TSN_MAX_TX_QUEUE)
-+				return dev_err_probe(dev, -EINVAL,
-+						     "invalid TX channel name %s\n",
-+						     name);
-+
-+			if (*tx_present & BIT(idx))
-+				return dev_err_probe(dev, -EINVAL,
-+						     "duplicate TX channel %s\n",
-+						     name);
-+
-+			*tx_present |= BIT(idx);
-+			tx++;
-+			continue;
++		md = metadata_dst_alloc(0, METADATA_HW_PORT_MUX, GFP_KERNEL);
++		if (!md) {
++			ep_free_port_md(ep);
++			return -ENOMEM;
 +		}
-+
-+		plen = str_has_prefix(name, "rx_chan");
-+		if (plen) {
-+			if (kstrtou32(name + plen, 10, &idx) ||
-+			    idx >= TSN_MAX_RX_QUEUE)
-+				return dev_err_probe(dev, -EINVAL,
-+						     "invalid RX channel name %s\n",
-+						     name);
-+
-+			if (rx_present & BIT(idx))
-+				return dev_err_probe(dev, -EINVAL,
-+						     "duplicate RX channel %s\n",
-+						     name);
-+
-+			rx_present |= BIT(idx);
-+			rx_dma_chan_map[rx] = idx;
-+			rx++;
-+			continue;
-+		}
-+
-+		return dev_err_probe(dev, -EINVAL,
-+				     "unrecognised dma-names entry %s\n", name);
++		md->u.port_info.port_id = i;
++		ep->port_md[i] = md;
 +	}
-+
-+	if (!tx)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "no TX channels in dma-names\n");
-+
-+	if (!rx)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "no RX channels in dma-names\n");
-+
-+	*out_tx = tx;
-+	*out_rx = rx;
 +
 +	return 0;
 +}
 +
  static int xlnx_tsn_ep_probe(struct platform_device *pdev)
  {
-+	u32 num_tx_dma_channels, num_rx_dma_channels, num_prio;
-+	u32 rx_dma_chan_map[TSN_MAX_RX_QUEUE];
- 	struct device *dev = &pdev->dev;
-+	struct device_node *txcfg_np;
-+	struct device_node *ip_np;
- 	struct net_device *ndev;
- 	struct xlnx_tsn_ep *ep;
- 	u8 mac_addr[ETH_ALEN];
-+	u16 tx_present = 0;
- 	int ret;
-+	int i;
-+
-+	ret = ep_count_dma_channels(dev, &num_tx_dma_channels,
-+				    &num_rx_dma_channels, &tx_present,
-+				    rx_dma_chan_map);
-+	if (ret)
-+		return ret;
-+
-+	ip_np = of_get_parent(dev->of_node);
-+	if (!ip_np)
-+		return dev_err_probe(dev, -EINVAL, "missing parent IP node\n");
-+
-+	ret = of_property_read_u32(ip_np, "xlnx,num-priorities", &num_prio);
-+	of_node_put(ip_np);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "missing xlnx,num-priorities\n");
-+
-+	if (num_prio < TSN_MIN_PRIORITIES || num_prio > TSN_MAX_TX_QUEUE)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "invalid xlnx,num-priorities %u\n",
-+				     num_prio);
+ 	u32 num_tx_dma_channels, num_rx_dma_channels, num_prio;
+@@ -1002,16 +1046,24 @@ static int xlnx_tsn_ep_probe(struct platform_device *pdev)
+ 			 ndev->dev_addr);
+ 	}
  
--	ndev = alloc_etherdev(sizeof(*ep));
-+	if (num_tx_dma_channels != num_prio)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "TX channel count %u must equal num-priorities %u\n",
-+				     num_tx_dma_channels, num_prio);
-+
-+	ndev = alloc_etherdev_mqs(sizeof(*ep), num_tx_dma_channels,
-+				  num_rx_dma_channels);
- 	if (!ndev)
- 		return -ENOMEM;
- 
-@@ -89,6 +273,23 @@ static int xlnx_tsn_ep_probe(struct platform_device *pdev)
- 	ep = netdev_priv(ndev);
- 	ep->ndev = ndev;
- 	ep->dev = dev;
-+	ep->num_tx_queues = num_tx_dma_channels;
-+	ep->num_rx_queues = num_rx_dma_channels;
-+	ep->max_frm_size = TSN_MAX_VLAN_FRAME_SIZE;
-+
-+	for (i = 0; i < TSN_MAX_TX_QUEUE; i++)
-+		ep->tx_dma_chan_map[i] = TSN_DMA_CH_INVALID;
-+
-+	txcfg_np = of_get_child_by_name(dev->of_node, "tx-queues-config");
-+	if (!txcfg_np) {
-+		ret = dev_err_probe(dev, -EINVAL,
-+				    "missing tx-queues-config node\n");
-+		goto err_free_ndev;
++	ret = ep_alloc_port_md(ep);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to allocate per-port metadata\n");
++		goto err_release_chans;
 +	}
-+	ret = ep_parse_tx_queue_config(ep, txcfg_np, tx_present);
-+	of_node_put(txcfg_np);
-+	if (ret)
-+		goto err_free_ndev;
++
+ 	platform_set_drvdata(pdev, ep);
  
- 	ret = of_get_mac_address(dev->of_node, mac_addr);
- 	if (ret == -EPROBE_DEFER) {
+ 	ret = register_netdev(ndev);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "failed to register net device\n");
+-		goto err_release_chans;
++		goto err_free_md;
+ 	}
+ 
+ 	return 0;
+ 
++err_free_md:
++	ep_free_port_md(ep);
+ err_release_chans:
+ 	ep_release_dma_chans(ep);
+ err_free_ndev:
+@@ -1027,6 +1079,7 @@ static void xlnx_tsn_ep_remove(struct platform_device *pdev)
+ 		return;
+ 
+ 	unregister_netdev(ep->ndev);
++	ep_free_port_md(ep);
+ 	ep_release_dma_chans(ep);
+ 	free_netdev(ep->ndev);
+ }
 
 -- 
 2.43.0
