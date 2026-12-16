@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401538;
-	b=U3JsSylg8j1iBHNyB+AR/J7IJo0+teqxPq5tdRPqPWQntSRazzRThSmAGUCveCYYZuy3
-	 PwLHXi0PvNdKCNXkBpkSRCLOCVb3li5ugX2uwhciYTqBr7Q2sRGhnJji4coQ9tHQPzmk0
-	 Aa1OXCx+v43Q5aRgTswPGLEEN+z9WLIkS2zQgy6TRzAOuDqxTDgBMmMiDQJxcqO34lkso
-	 ZhMVgun+aeNT+JeIpDDH5stNWbQMy2+v3Kdw0yC5Bv2mcRFbxGrbAdQmsZn/Q46+mxz89
-	 NyeWSsaL+RQ71vOuKWyfSCtI7MrrY5v2rA+4xD+ycNZdFD3kzK7WBRaQNzt82sLeinw==
+	t=1797401863;
+	b=lyMVEjR7FSs/Nu2hUptSi4WeGTbStLpwaqoiCSoeAuBs10zooNHQZaq2kJOxOrzk1VtN
+	 daz4UclCksJeKld0bGRGURJ1RmR6mQoAZVN/xObjv0BGUgx2NoLV6PaUoMzCspRWVcZiO
+	 NJgjgxpzdF1cQhJcUQO+t8sw4+yUU3Q3rhUx1qMPNOrnT3+d/gTZmY82DXsrayh8op+1v
+	 71/KZ5roK0RAMV3ANy+TvzQCy5CcMKvDPhuIFpIVYtRTi8KpPe4bhWAo5xeyxNBcEDnvZ
+	 Ik0d9VGrAeUKBBGnnUDTFMfj8/6t4l9WbGnyxYu/HF4BLaNveD1e8JrbhkcFvJXLrGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401863;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5MyvewBEZAYACY6XA2XiKswIApH+BAOgTe8j1UQNZ00=;
-	b=a2loQSsHa3vHcAEg2s7X5ZBCBxdPg/7CK8io8X11izSZPv3Tgz5DivE+TX4ZimYoRdl0
-	 gzEXvDVtlMrtyD1pWMzT4HaVcU7iTO49eyT4tjva2Kdh2stWliI/mIFcQG1llQpM91+fs
-	 J1+2nQP+4hdhCzRVPZDx5IND8fPq6qfLLcm8SY1sE4nA80BPt0Z9aiSR4EacjVjrqcb+J
-	 a64rYnXSRw3mX0jhNVlXi6xUUYxSeyedS8cpQ70hogS6+fv1qYv5UmrCVmeu0NGlmwYr1
-	 c7mOelNBgqb/8H5jBuxmZ6KiDhUFs5xJypl3rLDTEeynx6RnaFvDSyYbvCzpIra6j3w==
+	bh=EGyKFwIlrAXas17xocKLwhXqe8e5tb60IkjErlFgHnc=;
+	b=YbyZcAck7IPNY4x4KHZXlan2kvIlHtP0WWlAoKOAjNCTIiHY3Pn00RFPUkFCBuTl9MaQ
+	 5cYHUQn5YDRZKuHy2fUoPRaSD+Z+uxoeEj4RAv6SmGWYrZzjTpEfkDUoGR5MUWOw86rap
+	 gMYabPY31Oi+dTlUWMESyHp7FMpNyrTi3RIcz5P9dk26MoetTexbvtr17jFtGP/k85wgH
+	 cwl65S3vpw/rEW2sdmvlGTh6VIBgZSPSo5JIMTQhG493Wyq4Zc4EWXc6/1nMu4gN1s2rx
+	 dQoA3psOQM6p1bYexz5ZTIiVdNBY41sL2+X6FwMRNvcdV0v6yTaTHqCEF8Jl0daYNOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TOq1Q2RW;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iyPsGcef;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B374660A2620
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B374660A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834A9606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834A9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TOq1Q2RW
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so733621b3a.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:12:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iyPsGcef
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1463405a91.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:17:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401537; x=1798006337; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5MyvewBEZAYACY6XA2XiKswIApH+BAOgTe8j1UQNZ00=;
-        b=TOq1Q2RWxQIR9gDdfNi/0DhcIfFN8DKDNPT4pB7Ag0crh938mfKCG9T5W1gUngO68F
-         aCU8N4wO7XRxuvXKj0+fuXeUd5QeQBfJttf9pHARf4NJU9RsEvyq+tvmtbClz/cedkvl
-         b+hC81mLfITwnKQAtOSqjwZY4WV7F/N2u/QQG2HC47XHdysPma7nKmEKFd29Yj4F+jfc
-         hFEaXMzxnisorkcLA3WWURE7u/iB+m3zn7Mr3vDbFfBicMpvilxxtTod/sTy9TjCLdIb
-         DTTChzUbrPsv6Qw7smH8kg+txgOUw1LcG6/0pXrkGOMNh4VRDJvLO6eGCXhFQ/6ZPGQA
-         8jVw==
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401863; x=1798006663; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EGyKFwIlrAXas17xocKLwhXqe8e5tb60IkjErlFgHnc=;
+        b=iyPsGcefzY2oLOhDglXykXV03EdXKA8kJJdIsMLX2ktvQu0+kOqMJZtinbAGowX+Ry
+         Ip+zeFcRB6EH5DQOfGXCjayh6PDni3b/AOZNQIXToRCSU/nfLX70X22ZmFQKvStCjmEL
+         4ZBAznS6L8zH5QHQCDuVjjbhqMlL1ZdB9Q/2fsNWAyxJAA5FSyErQfy2xk7BuXFOHxc2
+         KUFb0KMxpRtpprV6P/HTsqreUNVvMIif0ZcREUgo9yDaI7IQ7hPX8g15MZaG6GzJX4dO
+         H33fbkJuEmZBEVRLnomz1EXshcX19om2eT4LLquaq5PURd9ehFTjlIvTb5sGOhMoPdQ9
+         5ISQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401537; x=1798006337;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5MyvewBEZAYACY6XA2XiKswIApH+BAOgTe8j1UQNZ00=;
-        b=SOWl9c4q+HEX3WdmDr5UWc+uFkBFE4EPfmvry22kDnVoh6jeUDCChEQ8vsGwGm6msR
-         LhSJC/W7RviKzXXCIxLYE2dQ4wJW4c/mSYLHjuvsutGaRpn7T6ywebM9KeiS1sPnmnci
-         hNX/5Yl1HY1ZlNUoZ5AyDqFCUEjObcgmGIahu4/hkk16OcSlJieIK+FVkxKX1KZ96UPt
-         x3uaCUjlt2ZpT9vsPJgMUaSHhuPX6vw7kx8PgSUHIG4DrZEPr4L6XVHvlSXCIoiNLaxZ
-         QbZVmdPZp+r7ulzxjiQLH9bLnpIySzHcQNBS0XXy7dd3GZL5sIB+wcDuX5U9NhHZunwQ
-         dahw==
-X-Gm-Message-State: AB4q+uH7sq7w+JqlSsUeL6XsRAcnQgOkUyzwoXj48dHHicZFm/EKTHYh
-	NDjuSkArnpsjD80Y0sEnou+5kLgYbrk7uAulIPBTpEagHF3Yg/X+GXSwTkzKzmg5FfrKTv2ebbl
-	/oD+0Na8=
-X-Gm-Gg: AZFdTZdK8HPndqv9JKlU2OkRh9H47BUHn1wwOsjklSD2aMLbbeSJAVIjZq3m0L1t0M9
-	i5QBNoSvToykY968hIvUl7pREG/46d68AVjSJi1duPELgdOq4+4N7oY3xYtBUoafk1EJ2y82yn2
-	rF1Mn929moQSmb9EZ4MjdPJvAjp0g0ptCA0rO/UQcRWwuaPsP1aBbKsgbNNjiZHqjOAT5C87LdB
-	4cIFs26D8Hj41L46I1LCfX9dJbm/pEatMXfVjZToZuQcrJWPI0jcT3GTTVPHXZ9hjDtMFD5+5So
-	tJ5gE+eA74r8E87c+CXJinzejCIvCa3Hi/uiWSUNQaaHpoPLR2Y2I3iLUkRGtQbMu0v0rN+FnUO
-	M9XFpc8kS59mh9XDM/IJuozioNpfLNI4kSAU7HXIVW4kC/KFkPRhdfLOg77IzAg5OYOUBm91//n
-	isHbEjsHj0EhvyiXMsRd2hthVX7XWNWbn2CDevPQ4wobqPhCUVPhnwPSwN9ZX66LmzTHXNl0JN8
-	RUDjNxSc1QCKKl9l7DnG1qvCaySyqbx47oHxBih8kOEb9zFRvp6J2dSZhSHD1PNXPp74PJkfOtM
-	ldQO7dZfCq0THFy4gM1/tB5AhlK1ShfAeO3jyIKW9w2mUs1slkcsLETkJMhu7xrSv+/mwSHWU7T
-	jX1PhSYQ7FQwRTQ==
-X-Received: by 2002:a05:6a00:2ea1:b0:8e3:d19b:c857 with SMTP id d2e1a72fcca58-8f08e079ebdmr1229366b3a.58.1797401537005;
-        Tue, 15 Dec 2026 22:12:17 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm3950754b3a.25.2026.12.15.22.12.16
+        d=1e100.net; s=20260707; t=1797401863; x=1798006663;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EGyKFwIlrAXas17xocKLwhXqe8e5tb60IkjErlFgHnc=;
+        b=dRAbjzvRdLQTcixZ4VTnCttB+/89XkOv8qBxxFaFRXMdsi8NKFM0ivk7XHvN9qcuJC
+         7HojX/1Z2M1rK533IZlZLZGOBTcHmQekQjyoFcWY1OsomRqzHnn/viYmaBIFa6QnzaEk
+         d8PIAxIehk+0j2mZiFCo+zn208S7Pdb66i1BO9qFWM+o2gXOn6xDF+KJ6xz4h++SjIxC
+         tz1xrQlGOE823/hbbqXy7DlAOYg3TTA9ZK6tHsV5IDod0f9RfF+HJWg0PP+PmAd4JSg6
+         8noCwcf54kENRTApywfsdIhKonGiMUL4/t3QWIQp8dzZuCC+RCVWOYADydv0rrVgD4Hi
+         zqmw==
+X-Gm-Message-State: AB4q+uGZhuo9hEEZPvbLMQXJkQu4HdoJZD9RL4GLK20Nh48sd8c7FKNj
+	mpG6CHnlDv1nz2oDBXccVb7RWpKaZtt6f3YwyyQQhxLd2v9DiFQwmVA8rPt7yyLRicCVWs1l7sa
+	yWXr/yoc=
+X-Gm-Gg: AZFdTZfwp/5OHULWBA2BeRSGCQTcElhTRnBIWgO9IF3J3dwQ4+ZyahGl65NaUBXGnaw
+	FmSKe75IiPwATAYD2j9SY0F86yJ0dOwsJv17dGD8Hp5cvggDXXWKebkdmA/v71j/0qXFxOUGuzw
+	Oiv5zoHA82FQEgHBuiNtDdJW2ji5ACsO8J5lOUBYc9bTOFi5e945WJdI7jX2zT3gdtew4ksAHsJ
+	V+DZRw0pCahWf61HGT58JiSfg/2K58NXaOqpdPO8pNGOQnFIfffRx0ZiOdfH98dE0g+pJYEcWDS
+	FWwBznhjklNNsipFf7XUI0lK95dHvu72K7itEOmbX9Z9y12vcChh/3FHYe9D2E3yundqQOVEkqD
+	C9Ag8fr5Q2GnVdpuVNPCUiFpOPSe/yHzVO7Z9P6qPFFHoitac2VgXlXhgJg7eG51MU00dtcPKwf
+	4H2Sz2aGT2MWWzWS5soyYEJDWDi91RXV0lGbvy/PCs+SpEr989Oo9T2lFAglAMjfC8x2wTfwu1U
+	YuBju/DbDI6vqX08/2q7oGcNXpTDmGdWFijpFRlTv32yhF2SPiklXa7uqcw2LFHqfTMqY6ZKauC
+	AvBE3mUrsWy2knx44F0AhiXPvcKcRzJd6xhap38jInie8StN9SD2dImk4ELsSvOTS7f1XdD+bl5
+	InCV7feCeQglzIZEo
+X-Received: by 2002:a17:90b:5347:b0:3b5:7d1d:8842 with SMTP id 98e67ed59e1d1-3b94c9f9a0dmr975308a91.40.1797401862796;
+        Tue, 15 Dec 2026 22:17:42 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm7901272a91.13.2026.12.15.22.17.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:12:16 -0800 (PST)
+        Tue, 15 Dec 2026 22:17:42 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:17:39 -0800
 From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 17/17] rdma: validate numeric arguments
-Date: Tue, 15 Dec 2026 22:04:30 -0800
-Message-ID: <20261216061203.430016-18-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216061203.430016-1-stephen@networkplumber.org>
-References: <20261216061203.430016-1-stephen@networkplumber.org>
+To: z.szczesny@ziggi.pl
+Cc: netdev@vger.kernel.org
+Subject: Re: [RFC] net: centralized network port allocation and ownership
+ management
+Message-ID: <20261215221739.6a1eeb66@phoenix.local>
+In-Reply-To: <3a984d65fa64265a7122d3f0bc683fd8@ziggi.pl>
+References: <3a984d65fa64265a7122d3f0bc683fd8@ziggi.pl>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,84 +98,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-get_port_from_argv() only checks the first character is a digit before
-calling atoi(), so "mlx5_1/1x" gives port 1 and "mlx5_1/99999999999"
-gives 1215752191.  add_filter() runs strtol() to set is_doit but keeps
-only the flag, so rd_doit_index() parses the string again with atoi();
-the two disagree on "-1", on values past UINT32_MAX and on "".
+On Tue, 15 Dec 2026 18:46:01 +0100
+z.szczesny@ziggi.pl wrote:
 
-Use get_u32() for both and keep the converted filter value.
+> Hello,
+> 
+> I would like to propose an architectural extension to the Linux 
+> networking subsystem: a centralized Network Port Manager (NPM).
+> 
+> The motivation is a relatively simple observation: Linux already manages 
+> network port allocation internally, but it does not provide a unified 
+> mechanism for managing port ownership, application-level allocation 
+> policies, and authorization.
+> 
+> Applications can independently request specific ports or rely on 
+> automatic ephemeral port allocation. The kernel prevents allocation 
+> conflicts, but administrators have no single authoritative interface for 
+> managing these allocations, identifying their owners, and controlling 
+> which applications are allowed to use them.
+> 
+> I believe this could be addressed by extending the existing kernel 
+> allocation infrastructure rather than introducing a separate networking 
+> stack.
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- rdma/rdma.h  |  7 ++++---
- rdma/utils.c | 11 +++++------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+I understand kind of what you want but the problem is way more complex
+than your proposal and you can do most of it already.
 
-diff --git a/rdma/rdma.h b/rdma/rdma.h
-index fda0a45c..f9d6c91b 100644
---- a/rdma/rdma.h
-+++ b/rdma/rdma.h
-@@ -41,10 +41,11 @@ struct filter_entry {
- 	char *key;
- 	char *value;
- 	/*
--	 * This field means that we can try to issue .doit callback
--	 * on value above. This value can be converted to integer
--	 * with simple atoi(). Otherwise "is_doit" will be false.
-+	 * When the filter accepts a .doit callback and "value" is a single
-+	 * number, it is converted once here and "is_doit" is set. Anything
-+	 * else, a list or a non-numeric value, leaves "is_doit" false.
- 	 */
-+	uint32_t numeric_value;
- 	uint8_t is_doit:1;
- };
- 
-diff --git a/rdma/utils.c b/rdma/utils.c
-index a85e8422..9b3c6e8b 100644
---- a/rdma/utils.c
-+++ b/rdma/utils.c
-@@ -92,7 +92,8 @@ static int get_port_from_argv(struct rd *rd, uint32_t *port,
- 
- 		if (isdigit(*slash)) {
- 			*is_dump_all = false;
--			*port = atoi(slash);
-+			if (get_u32(port, slash, 10))
-+				return -EINVAL;
- 		}
- 		if (!*port && strlen(slash))
- 			return -EINVAL;
-@@ -138,7 +139,6 @@ static int add_filter(struct rd *rd, char *key, char *value,
- 	struct filter_entry *fe;
- 	bool key_found = false;
- 	int idx = 0;
--	char *endp;
- 	int ret;
- 
- 	fe = calloc(1, sizeof(*fe));
-@@ -181,9 +181,8 @@ static int add_filter(struct rd *rd, char *key, char *value,
- 		goto err_alloc;
- 	}
- 
--	errno = 0;
--	strtol(fe->value, &endp, 10);
--	if (valid_filters[idx].is_doit && !errno && *endp == '\0')
-+	if (valid_filters[idx].is_doit &&
-+	    !get_u32(&fe->numeric_value, fe->value, 10))
- 		fe->is_doit = true;
- 
- 	for (idx = 0; idx < strlen(fe->value); idx++)
-@@ -206,7 +205,7 @@ bool rd_doit_index(struct rd *rd, uint32_t *idx)
- 
- 	list_for_each_entry(fe, &rd->filter_list, list) {
- 		if (fe->is_doit) {
--			*idx = atoi(fe->value);
-+			*idx = fe->numeric_value;
- 			return true;
- 		}
- 	}
--- 
-2.53.0
+The AI response was:
 
+This is a list of features without a problem statement. What concrete
+policy are you unable to express today? Almost everything here already
+exists.
+
+Bind/connect policy per application:
+  cgroup BPF bind4/bind6/connect4/connect6/post_bind hooks.
+  systemd SocketBindAllow=/SocketBindDeny= is built on these.
+
+Mandatory enforcement:
+  LSM socket_bind/socket_connect hooks, SELinux port labels
+  (name_bind, name_connect), Landlock TCP bind/connect rules, BPF LSM.
+
+Registry:
+  The bind hash tables are the registry. inet_diag dumps them with
+  uid, cgroup id and socket cookie; ss -p adds the process.
+
+Reservations:
+  ip_local_reserved_ports, ip_unprivileged_port_start,
+  CAP_NET_BIND_SERVICE, socket activation.
+
+You list most of these in section 6 and then say they are not unified,
+without naming anything they cannot do.
+
+The model also has problems:
+
+ - A socket does not have an owning process. File descriptors are
+   inherited across fork and passed over SCM_RIGHTS, so the process
+   identity recorded at allocation is stale immediately. The kernel
+   has no concept of "application" beyond uid, cgroup and LSM label.
+
+ - Ephemeral ports are not exclusive resources. Uniqueness on connect
+   is the 4-tuple; one local port legitimately carries many
+   connections. A per-allocation record with timestamp and status
+   duplicates struct sock and puts new work in the connect hot path.
+
+ - Port conflicts between applications are already solved by network
+   namespaces.
+
+ - Ports are also chosen without a socket bind: NAT port selection in
+   conntrack, kernel sockets (vxlan, wireguard, NFS). And TCP plus UDP
+   is not all of it: SCTP, MPTCP subflows, raw and packet sockets.
+
+A new in-kernel policy engine with a netlink daemon is not going to be
+accepted when the same policy can be done with BPF. If what is missing
+is a single admin tool that presents and configures all of this, that
+is a userspace project and needs no kernel changes.
+
+If there is a specific allocation path that the existing hooks do not
+see, send a patch for that hook.
