@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383161;
-	b=2NH5Jn1pQShgGeoKRLBOH5CFVVaSS4lQZ8IzE1Zbg0dsOOqzdH8AAqbo5ADgAzeizv1g
-	 w8vRo4+l+ZkvTgAZ9wKJKsrPoDY4b/eFMj4W9M9JefaO2fdLOW0Pwmjf7WWCh5u30y9aA
-	 DWSrmh2OcY7mQlMv7BYu4On0swpuEThUCwSZj7xaPwjaV7E02lyowKKwwPATR3agD1bVp
-	 Oll6VOznD2STax2Znk8IEuANyaCaNKC3jyQAu772FazvVuJdw0tylpX5O+WyG0PHQR9G9
-	 K3hmgqVwinVdYhp4jhRLJDqO7TB1diY20i1fU4Lgqy8HKJtMmBSjpQ+UZ67olt+sS3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383161;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797383408;
+	b=vZfq9/sv9+ogxXYUe5JWchUK8Waji60i2LqZxyduEhRJsaMVqG/V36tmsU0iQq5LuvV2
+	 pzJHmIBQvHw5AqtnLGG317nFahQHSY89MooY2Tts+49NM5FWyMFFvvgE6Qq4rfSYTEcac
+	 UPC9+TPl6nTitEP7q4oBsC3Ve1O0kN7csk3Uwl5DctnN9O+v2cuP4zyX0s2JPs2fBuxBC
+	 ZAZJf1PQIklMdlDVlGFMyBCVBvW+wpuEvTQDAgJm/ZwkgpJY90ADRr0eEXpGVhbLFNYgA
+	 wXvo/ZdtF5dmv7UmyYK/kvLaMsr6ubYIVpzuw/96C8VPhXZJOZFTiXzKi/EWqgIFsRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383408;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=20F1z1gS5NPK52wv2giWoMsepuQuGv1naQWUj4eRRBU=;
-	b=hfFhRIEnQHJ9YKrN2N0CoJffUYkz3rs3Pgrzfi2y5PgY3dNv3/nYQpzt6q+swSQqT5IF
-	 o2WJVGuTn/EHSUTJpHTUxPM08EpVYV+0jvJCSUqGmkA9Ol/QWfGiaIj8yxLM5TAce9IU5
-	 Zlu0VwpISurre3h+GD0rOblNvzZ+6zUbqkKRVjgzO+GcPWVeapWvn+DFiY15LtpnCWbT9
-	 Z8m9rlbShnvNGWw3guCz/p2OFmwO4x9Y6ykGX0O2D7k1OQhi1pYNmhPz3zPtaNQ5p6Tup
-	 3VdfttB0PiGfWlhim0zrUaQWzRZOF206TCw2Fb9h8gqBaF5i3nDRqJcvBIBLry+uSFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFvt94Rc;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=o4LeY7giWKb1B3hpJWmWF5sKQdpMQCkrdTV0bbMVBWE=;
+	b=0abkVlXVWJKPkvuO+ckfY8abnF50HtITz11rnVakcFammfCjWfcZ4QEB7q1U3XiWbmnl
+	 JhwbvW+YtfvJ6TGFNpnmzD75K5jxOL15YhyRqHfVHUQXq28AT8rcCahEKDCxYkew6gdlC
+	 PoCryAnqPW/DfAXXIJrjY3utEyusKPBinxm8aPGajKEc6BnPuTLWcS7b4mCXtzfkqKlIe
+	 eqIuDLQv4jjaB/3Z5m3nUarjyBdV0FcvWVT78Is7gRK1s+bxndf0WZK8CsDuay4ztBDXC
+	 10EwyZxMNxr9rWC6rMnNhOe3aZ6XAl7LVLvztp0W9TKh2PlXk1HUPCqnZVlIO+WkNXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xasMcF4P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F6E606A331
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F6E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D28A606A69C
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D28A606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFvt94Rc
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b03c45677so286536585a.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:06:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xasMcF4P
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-923e8083cc7so11326056d6.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:09:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797383396; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MoSHVfiYwB5h7+QUUetcvkUx2VP67rdNCkn2Atbx0hT/+1Q9C37ZkRKZ5xzJlXDLLW
+         Rvu4EVjD3CLJKSy7GWwLxqVC8gSwQhF1rCJgw4ZtQl7FR7enNstfwBc+51jj2CwWfsjz
+         CgnsXSHChs5va+lCX9vuld5ZJH76TMPoktCx/sPvlQWzckxJFxGRa/Md9hpoxdUdVScr
+         qCmuJxJ+sRDXFLI6tGaW2ctrK2zql2QaRY04Et2CPFIVfKubip+wqxkPvjYUD8p8DlXB
+         h0kUpcyngAzj5pW3S+SHFbdi6OpDIhS6deaBdqMf7PCR7Omdek0l5xB/245/U5yaT34D
+         Twzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=o4LeY7giWKb1B3hpJWmWF5sKQdpMQCkrdTV0bbMVBWE=;
+        fh=sTwI0K+QReZr8W0tFYtT22ctqgQC2Hno+HIHSul78C4=;
+        b=O9cfnw2or2ZyRVWI6E4/ehgFZSQG+wGGkSfqdALMzD0rqDnKNrBckBD1Ge5yvzOGjR
+         VC9aP2yFqCQUZQNoNyi/4PTxiLBJ8psbcRASW8AdHJ1CjC2JgtM95rZ+uSueWYCBeLZm
+         g3nCeUbkqS6/JxFeilgg5jEW58xjWPPekVjn+pb/5p057KYnUZzV3cSldqRqGav6HNJ7
+         KHrb3c+YeTTigsVBVVB3JnoyGaL3iteOG1d24r1VCmNfc0PJYdKVL/7W28b/7nS9aLyV
+         yXMRKKOt02qTXHooEKpziTbr13aUjEDuLKVanaxor4AHY3Tdz4BSop8FXy/lk0gbVGuH
+         YcZQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797383159; x=1797987959; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797383396; x=1797988196; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=20F1z1gS5NPK52wv2giWoMsepuQuGv1naQWUj4eRRBU=;
-        b=VFvt94RcPlgrox1G5crgFFpGS3cRxTPWuOplJ9WaS2WokI75mCjp2Y3GB3ArQ/P+fT
-         3SxSfKLnGLefz2bR1njZQym/E0NDWQTt+esioji8YtS8f9q+Pis7IExkK/ulqm7m78nG
-         dvo7lnXJo5tk8b+faHQV6UChgA8oXiTlxKtnITXpE7jY8bgdKDFM5SNOs37fI10DjApu
-         CKFP2DrDVxS0g1AONMu3WI/Gpfbj8H5UjHZaN6Ko7Ukune6Ahi6c1Sv/Mz7hE0jPJGNf
-         XK4BYvhkYR8vqn9p8rRJ6xhtE5nBeaENqeCRTGBJ/MrwiAmRAyAfPqftyBS2GsaVzCFw
-         iG3g==
+        bh=o4LeY7giWKb1B3hpJWmWF5sKQdpMQCkrdTV0bbMVBWE=;
+        b=xasMcF4PzkdTO3Bu9T0a2sZuNcp3tctiCKDiXiaPkptpmMTm93IaZU9qfsWDSaD3E/
+         txZxNwXCOOWUeYIFtD0vh3Li5V1fmA0hKlZXIRhGksAaa2SxO1u1++ZV5HoQimP/iGea
+         SxPc+3B8JZq3rqIOjGb74qCyxEl//ZyXKjT+K/tyadolxGRVW+cRhh63+/CkpLifyNnq
+         2Jbm/VH4VRgowGVllIUoPbWen9gyBHnnHXBiAOWZ8yZGA9EBSySQq6Fe/Dmv/10Q+GlE
+         s9iaE+XAYmSeVRiVzDgCZTPSTLpM5536v/OE81ZLWEc5twjFt/vEWDOxxb8lwKIhkQah
+         Lwfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797383159; x=1797987959;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=20F1z1gS5NPK52wv2giWoMsepuQuGv1naQWUj4eRRBU=;
-        b=DAW7gwp0XJNE5moRbmdqiWzDvLDGOq/kUxjqhiAOXZ5jgFTtc3uaeU5NOyM9zu13IT
-         hZnLuzicN/dRa/vd6Tlv8u1Bo0dNNOQoFH+MsZKFZLSBPcwe3NZA3hHMZctWckYCDlOc
-         eFxN7Jkcr/P2qZujQaCkWg1Kgvn46zistQWlXQ9tpYxvAQfxgk0Frv+SIpJLkGH2X1Y9
-         ztpfFI4XUrvxJrgYxowVTZ6r0Cnh+42WQJRtyjIePSpW1tkLErqpyMtcF9GxkkvzA+gP
-         h6uPJmNjtBQkmxX6J2eG2eDNkhdixGgx0xHZFFz0lw1+wDzNA9KpqIr/DO7ARO18Xxba
-         an/g==
-X-Forwarded-Encrypted: i=1; AL+hErEJiElYAUHYyXLeE7n1IKqD6KePVRJ2U0RzIgyFmKpKacTdxa2nn2CqwShBLf8o4LFAh+pGCXw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqbbywyGDM/eLhGQqhdEYa81idSDvp1QA2pcjrCNftgvezEKoX
-	yDuhiKbctG4U1w7eT8zOJJZLGgF+2XxOEYhOWbPAezULVODcoKE1xj7ZCFT0up557yz7KCCTnji
-	43Onhvu2lAQ==
-X-Received: from qvar24-n2.prod.google.com ([2002:a0c:f158:0:20b0:924:1d57:fffe])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a7c4:20b0:949:7069:3fab
- with SMTP id af79cd13be357-94d810dddfemr53112885a.83.1797383159417; Tue, 15
- Dec 2026 17:05:59 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:05:58 -0500
-In-Reply-To: <20261210-sched-ematch-v2b-v2-1-af06986984dd@certik.com>
+        d=1e100.net; s=20260707; t=1797383396; x=1797988196;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=o4LeY7giWKb1B3hpJWmWF5sKQdpMQCkrdTV0bbMVBWE=;
+        b=DRBM2V5BpyRnmjC2fIqZ6rb6XTLzO2le/iMTqePCE4U42LzACT8XuqPFcvygyJ7c+p
+         s7JOuW4UOnelQokqYwyVBK07mCTLaqj10j65Gjuf7SzBiKxVzE6NWCyEsIuYx9Fw1UQd
+         d+iqfd5PaTTasHtK+gnkOQAvAQlddgmMr8Qc5GsR0Ej0nq9gLWgAdYLEXKC3k6Ecjbdq
+         aHBBsrQxSS2IThUC+NhHLTE9apORl0yTi/8LlE5x3MDQOrfMK4iV4piJqkSeuZAT18V+
+         +xJ4RWVR8FAvtY8ZJe48nSVej24dWIwQ0K++AS/19yJ8LB6LJy1DP+3pKOVCsq9D0B/o
+         zEAg==
+X-Forwarded-Encrypted: i=1; AL+hErG86kMh86n3jKtvg+UHJexKYsmp1CuHNyme4/kMUiRH0SmR3uJi5XKvlrwJCmNVD0KNAIWp7ZY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5zOIhkq4GtQpI7XMSk4hJsp4IzOzujeOOy6WUvCN4BIoAB4ls
+	c/WMby3wYYXy8XcvlInIwJvMofDkZWieVC3b6xvvERiyQxMuQ3em9CSIGF+BSpysVup6c/StbJf
+	cOAoyKRBsag7QVEaNj6HCYFt18SkGZ2Q=
+X-Gm-Gg: AZFdTZfOcuvtk4uFut01dmCfwDd/+3pTX2uzXoTmDIOaeEwsrzk5+rQG5xZlDI4nfgV
+	mEaQ5pprmDMwCcmxdmrAzyIOnw9A90gSSeJWgcJQjaU4wgPZIl16wM1ekw3ymTVLzQucYLNeoJd
+	LFPgdmHBjjlt4jN0NF45aRnQktvmGshllZ7VJ2E9s9G6qkOaxEfduG1zaUqZCDn630o9jWzj6l/
+	eJhNjwA++cI0/uBVRjVQAZdortFHNknoIS1uU8goW4Or807LxECIZfvPd5gXt8Xt3/VmZclM2FC
+	z+OIubrWgxmD1JwQ8XDDxCLS9KfoWwWisW2/dCAFL6DWB3UX1P96jUr6ipHUB1Sd08+UiiR1NhA
+	5/F8hTD45xyoDXdFwROnuSPLEB2UzI3c17iqNRoHyjtHYKqwe9/GqgRgFN0zgv4SRGUAcD4FVip
+	HS5bxhfy5xJ5iD
+X-Received: by 2002:a05:6214:4508:b0:923:dc33:3ed8 with SMTP id
+ 6a1803df08f44-92435852f01mr18567716d6.14.1797383396197; Tue, 15 Dec 2026
+ 17:09:56 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,283 +103,232 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210-sched-ematch-v2b-v2-1-af06986984dd@certik.com>
-Message-ID: <willemb.340f3511bb19e@google.com>
-Subject: Re: [PATCH net v2] net/sched: bound ematch container evaluation
-From: Willem de Bruijn <willemb@google.com>
-To: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>, netdev@vger.kernel.org
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
-	horms@kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <20261207013537.329845-1-ansuelsmth@gmail.com> <willemb.16d57a3650fc6@google.com>
+ <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com> <willemb.35888e0882403@google.com>
+In-Reply-To: <willemb.35888e0882403@google.com>
+From: "Christian Marangi (Ansuel)" <ansuelsmth@gmail.com>
+Date: Wed, 16 Dec 2026 02:09:44 +0100
+X-Gm-Features: Aa3M54octp1X_ytXrmdu7E5P5OrhO4DMk3CBV-Nlv5qdis0AXn7dTlUnpOm95hE
+Message-ID: <CA+_ehUyZHciabO9sSccPAw0Bo1PqBgKH5Wskbi-K2szPsbS0YA@mail.gmail.com>
+Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
+To: Willem de Bruijn <willemb@google.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
+	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Dickson Wu via B4 Relay wrote:
-> From: Dickson Wu <dickson.wu@certik.com>
-> 
-> Several AND containers can point to the same later match sequence.
-> The ematch walker bounds nesting depth, but it visits that shared
-> sequence again after each container. A small filter tree can
-> therefore take exponential work to classify one packet.
-> 
-> An unprivileged user in a user and network namespace can create such
-> a tree through rtnetlink, and every packet that reaches the filter
-> then keeps its CPU busy in classification. A per-packet visit budget
-> can instead make an accepted shared tree silently return no match.
-> 
-> Container references point only forward. Compute a conservative
-> worst-case visit count in a reverse pass during tree validation and
-> reject trees above the larger of 4096 visits or twice the tree size
-> plus the ematch stack limit. Report the rejection through extack.
-> Also reject trees whose nesting exceeds the configured stack depth,
-> and return no match if a runtime stack overflow still occurs.
-> 
-> A reproducer is available on request.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-> ---
-> Changes in v2:
-> - Replace the per-packet budget with a configuration-time visit bound,
->   addressing Sashiko's valid shared-tree case.
-> - Propagate extack to report rejected trees at configuration time.
-> - Reject excess nesting and return no match on runtime stack overflow,
->   addressing Sashiko's pre-existing Low finding.
-> - v1: https://lore.kernel.org/r/20261205-sched-ematch-v1-1-24c0efb35d6d@certik.com
-> 
-> Tested: W=1 x86_64 and i386 builds of ematch.o, cls_basic.o,
-> cls_cgroup.o and cls_flow.o completed without warnings on base and
-> v2. Strict checkpatch passed. In KVM, the original 94-node tree
-> stalled classification on base; v2 rejected it with EINVAL and an
-> evaluation-limit extack. A valid shared tree installed and matched a
-> packet on both kernels (rcnt=1, rhit=1). Normal-depth trees installed
-> on both; excess depth and a smaller over-limit tree were rejected with
-> extack on v2. Matched basic, cgroup and flow tdc: 144/144 passed on
-> each kernel. All non-stalled guest runs shut down in KVM.
-> 
-> This was found and the fix prepared with AI coding tools (OpenAI Codex
-> agents, with review by Claude). I went over the analysis, the review
-> and the patch before signing off.
-> 
->  include/net/pkt_cls.h  |  5 +++--
->  net/sched/cls_basic.c  |  3 ++-
->  net/sched/cls_cgroup.c |  3 ++-
->  net/sched/cls_flow.c   |  3 ++-
->  net/sched/ematch.c     | 60 ++++++++++++++++++++++++++++++++++++++++++++++++--
->  5 files changed, 67 insertions(+), 7 deletions(-)
-> 
-> diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
-> index 9382405b2ba..80031911b01 100644
-> --- a/include/net/pkt_cls.h
-> +++ b/include/net/pkt_cls.h
-> @@ -494,7 +494,7 @@ struct tcf_ematch_ops {
->  int tcf_em_register(struct tcf_ematch_ops *);
->  void tcf_em_unregister(struct tcf_ematch_ops *);
->  int tcf_em_tree_validate(struct tcf_proto *, struct nlattr *,
-> -			 struct tcf_ematch_tree *);
-> +			 struct tcf_ematch_tree *, struct netlink_ext_ack *);
->  void tcf_em_tree_destroy(struct tcf_ematch_tree *);
->  int tcf_em_tree_dump(struct sk_buff *, struct tcf_ematch_tree *, int);
->  int __tcf_em_tree_match(struct sk_buff *, struct tcf_ematch_tree *,
-> @@ -531,7 +531,8 @@ static inline int tcf_em_tree_match(struct sk_buff *skb,
->  struct tcf_ematch_tree {
->  };
->  
-> -#define tcf_em_tree_validate(tp, tb, t) ((void)(t), 0)
-> +#define tcf_em_tree_validate(tp, tb, t, extack) \
-> +	((void)(tp), (void)(tb), (void)(t), (void)(extack), 0)
->  #define tcf_em_tree_destroy(t) do { (void)(t); } while(0)
->  #define tcf_em_tree_dump(skb, t, tlv) (0)
->  #define tcf_em_tree_match(skb, t, info) ((void)(info), 1)
-> diff --git a/net/sched/cls_basic.c b/net/sched/cls_basic.c
-> index ba859110faa..f9965a3c6f7 100644
-> --- a/net/sched/cls_basic.c
-> +++ b/net/sched/cls_basic.c
-> @@ -156,7 +156,8 @@ static int basic_set_parms(struct net *net, struct tcf_proto *tp,
->  	if (err < 0)
->  		return err;
->  
-> -	err = tcf_em_tree_validate(tp, tb[TCA_BASIC_EMATCHES], &f->ematches);
-> +	err = tcf_em_tree_validate(tp, tb[TCA_BASIC_EMATCHES], &f->ematches,
-> +				   extack);
->  	if (err < 0)
->  		return err;
->  
-> diff --git a/net/sched/cls_cgroup.c b/net/sched/cls_cgroup.c
-> index 28701d3916b..d536fa9899f 100644
-> --- a/net/sched/cls_cgroup.c
-> +++ b/net/sched/cls_cgroup.c
-> @@ -115,7 +115,8 @@ static int cls_cgroup_change(struct net *net, struct sk_buff *in_skb,
->  	if (err < 0)
->  		goto errout;
->  
-> -	err = tcf_em_tree_validate(tp, tb[TCA_CGROUP_EMATCHES], &new->ematches);
-> +	err = tcf_em_tree_validate(tp, tb[TCA_CGROUP_EMATCHES], &new->ematches,
-> +				   extack);
->  	if (err < 0)
->  		goto errout;
->  
-> diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-> index 2ef44970663..3ef1241f2e8 100644
-> --- a/net/sched/cls_flow.c
-> +++ b/net/sched/cls_flow.c
-> @@ -442,7 +442,8 @@ static int flow_change(struct net *net, struct sk_buff *in_skb,
->  	if (!fnew)
->  		return -ENOBUFS;
->  
-> -	err = tcf_em_tree_validate(tp, tb[TCA_FLOW_EMATCHES], &fnew->ematches);
-> +	err = tcf_em_tree_validate(tp, tb[TCA_FLOW_EMATCHES], &fnew->ematches,
-> +				   extack);
->  	if (err < 0)
->  		goto err1;
->  
-> diff --git a/net/sched/ematch.c b/net/sched/ematch.c
-> index a8e06cf053c..29e2395627d 100644
-> --- a/net/sched/ematch.c
-> +++ b/net/sched/ematch.c
-> @@ -286,6 +286,56 @@ static const struct nla_policy em_policy[TCA_EMATCH_TREE_MAX + 1] = {
->  	[TCA_EMATCH_TREE_LIST]	= { .type = NLA_NESTED },
->  };
->  
-> +struct ematch_cost {
-> +	u32 visits;
-> +	u32 depth;
-> +};
-> +
-> +static int tcf_em_tree_check_cost(struct tcf_ematch_tree *tree,
-> +				  struct netlink_ext_ack *extack)
-> +{
-> +	unsigned int limit = max(4096U, 2U * tree->hdr.nmatches +
-> +						CONFIG_NET_EMATCH_STACK);
-> +	struct ematch_cost *cost;
-> +	int idx, err = 0;
-> +
-> +	if (!tree->hdr.nmatches)
-> +		return 0;
-> +
-> +	cost = kcalloc(tree->hdr.nmatches, sizeof(*cost), GFP_KERNEL);
-> +	if (!cost)
-> +		return -ENOMEM;
-> +
+Il giorno mer 16 dic 2026 alle ore 01:36 Willem de Bruijn
+<willemb@google.com> ha scritto:
+>
+> Christian Marangi wrote:
+> > On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
+> > > Christian Marangi wrote:
+> > > > This small series adds calibration support for Airoha AN7581 and
+> > > > AN7583 integrated PHYs.
+> > > >
+> > > > The calibration logic is quite big so I decided to split
+> > > > the driver from the mediatek one to keep things organized.
+> > > >
+> > > > Minor change were needed and just additional symbol to use what
+> > > > is common between mediatek and airoha PHYs.
+> > > >
+> > > > I followed the naming pattern of mtk by calling the new source
+> > > > airoha-ge-soc and related config.
+> > > >
+> > > > The calibration use lots of static table and software calibration
+> > > > at runtime instead of using efuse to calibrate.
+> > > >
+> > > > There is one pecularity where some register and calibration needs
+> > > > to be done on port0 first and then with the related port.
+> > > >
+> > > > This is O.K. as port0 presence is mandatory for the functionality
+> > > > of the integrated switch and it's assumed to be always present
+> > > > on the MDIO bus.
+> > > >
+> > > > MAINTAINERS is updated to reflect the changed code.
+> > > >
+> > > > (this was tested from a long time and also verified by Airoha for
+> > > > correct order of calibration)
+> > > >
+> > > > Changes v7:
+> > > > - Readd missing patch for __mtk_tr_write
+> > > > - Better handle EEE
+> > > > - Better handle master-slave config
+> > > > - Better handle locking on trasformer selection
+> > > >
+> > > > Changes v6:
+> > > > - Fix deadlock with phy_package
+> > > > - Lock the bus when using the MMD package OPs
+> > > > - Better clear and handle cross PHY register
+> > > > - Fix non negative offset in calib table
+> > > > - Add imply for Airoha SoC DSA driver
+> > > > - Fix wrong documentation description for function
+> > > >
+> > > > Changes v5:
+> > > > - Add review tag
+> > > > - Add additional helper for phy package
+> > > > - Use __phy_package helper instead of phydev_p0
+> > > > - Better use lock and unlock for phy package
+> > > > - Configure base address for the phy package
+> > > >
+> > > > Changes v4:
+> > > > - Fix typo in Kconfig
+> > > > - Prevent out-of-bounds for zcal_ctrl
+> > > > - Protect concurrent rext_sw_calib_done
+> > > > - Validate port 0 presence for calibration
+> > > > - Correctly set shared local variable
+> > > > - Use phy_package_init_once for shared tables
+> > > > - Better handle early exit restore
+> > > > - Better handle phy_select_page
+> > > >
+> > > > Changes v3:
+> > > > - Address comments from sashiko bot
+> > > > - Apply review and suggested changes from Airoha
+> > > > - Rebase on top of net-next
+> > > >
+> > > > Changes v2:
+> > > > - Split header register patch from cal_cycle part
+> > > > - Fix missing EXPORT_SYMBOL_GPL
+> > > >
+> > > > Christian Marangi (7):
+> > > >   net: phy: mediatek: export __mtk_tr_write
+> > > >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
+> > > >     header
+> > > >   net: phy: add additional helper for PHY package
+> > > >   net: phy: mediatek: split Airoha code to dedicated source
+> > > >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+> > > >   net: phy: mediatek: add calibration logic for AN7581
+> > > >   net: phy: mediatek: add calibration logic for AN7583
+> > > >
+> > > >  MAINTAINERS                              |    9 +
+> > > >  drivers/net/dsa/Kconfig                  |    1 +
+> > > >  drivers/net/phy/mediatek/Kconfig         |   23 +-
+> > > >  drivers/net/phy/mediatek/Makefile        |    1 +
+> > > >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
+> > > >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+> > > >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+> > > >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
+> > > >  drivers/net/phy/mediatek/mtk.h           |   16 +
+> > > >  drivers/net/phy/phy_package.c            |   59 +
+> > > >  drivers/net/phy/phylib.h                 |   78 +
+> > > >  11 files changed, 2686 insertions(+), 531 deletions(-)
+> > > >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+> > > >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> > > >
+> > > > --
+> > > > 2.55.0
+> > > >
+> > >
+> > > Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
+> > > drivers/net/phy/phy_package.c (missing return value descriptions), which
+> > > failed the kdoc and contest gate checks, and repost as v8.
+> > >
+> >
+> > Ok but it's getting quite annoying to post revision... sashiko signal a
+> > single medium problem... fix it and they magically become 14... and on
+> > other series you post patch, they are ok... then after 5 days magically
+> > "cross-review" and you have even more problems and you also have those
+> > review embargoed (for not a specific reason since the embargo is to prevent
+> > user from spamming net mailing list and wait for the 24h wait time, so you
+> > have to wait even more days to check what the bot imagined as an issue...)
+> >
+> > This is personally not working out at all.
+>
+> Sashiko is a bit non-deterministic in this way.
+>
+> The cross review is the important one and cross review generally weeds
+> out false positives.
+>
+> It's not perfect and sorry if you're hitting a particularly bad cycle.
+> Haven't checked that. When that happens speak up. In the end a human
+> reviews and can overrule Sashiko.
+>
 
-Thanks for v2. But this became quite complex. A bit more than needed.
+Yes it's a bit confusing since i normally checked with sahiko but netdev use
+the different link https://netdev-ai.bots.linux.dev/sashiko/#/
 
-    The kcalloc() array and struct ematch_cost are unnecessary. Because
-    tcf_em_validate() already guarantees strictly forward container jumps
-    (idx < em->data < nmatches), walking the tree directly without
-    short-circuiting on a local u16 stack[CONFIG_NET_EMATCH_STACK] enforces
-    the exact same visit and nesting bounds with no dynamic allocation, no
-    -ENOMEM path, and at most `limit` loop iterations (even on exponential
-    DAGs).
+One pattern that I see is that "the speak up" part most of the time
+doesn't work.
+And I totally understand that with the influx of patch, it's almost
+impossible to
+catch up and the bar is at least that the patch have the green icon on the
+review bot.
 
-    Something like (totally untested draft):
+You can also understand that, because of this, developer are taking the habit
+of fixing stuff reported by bot to reach the green flag even if the issue won't
+ever happen. And this loop increase patch, reviewers have to catch up and
+things keeps growing...
 
-        while (idx < tree->hdr.nmatches) {
-            struct tcf_ematch *em;
+Honestly speaking given the situation, the embargo thing is causing more
+problems than what it was intended to fix.
 
-            if (++visits > limit) {
-                NL_SET_ERR_MSG_MOD(extack,
-                           "Ematch tree exceeds evaluation limit");
-                return -EINVAL;
-            }
+If I got the idea of the 24h embargo initially, it was to prevent user
+from spamming
+patches if they weren't aware of the 24h wait on netdev.
 
-            em = tcf_em_get_match(tree, idx);
-            if (tcf_em_is_container(em)) {
-                if (stackp >= CONFIG_NET_EMATCH_STACK) {
-                    NL_SET_ERR_MSG_MOD(extack,
-                               "Ematch tree exceeds nesting limit");
-                    return -EINVAL;
-                }
-                stack[stackp++] = idx;
-                idx = em->data;
-                continue;
-            }
+This was correct at the start of sashiko (but even there it didn't
+make much sense)
+but now with the cross review, the embargo gets enforced even with patch that
+were sent 3-4-5 days before. Just because it takes time for the
+cross-review to run.
 
-            while (tcf_em_last_match(em) || idx + 1 >= tree->hdr.nmatches) {
-                if (!stackp)
-                    return 0;
-                idx = stack[--stackp];
-                em = tcf_em_get_match(tree, idx);
-            }
-            idx++;
-        }
+My take is that similar to other subsystem, I would just lift the embargo and
+selectively ""instruct"" anyone that spam patches...
 
-Can you respin to avoid the dynamic alloc?
+The bot already have some check with patch with fixes tag that doesn't correctly
+describe the problem. Can't we use these automated message with user that
+spam email.
 
+Removing the embargo would at least reduce the development time in the 24h
+time frame.
 
+The developer will still fix the patch as soon as the embargo end and
+most of the time
+the patch will be sent with a new revision in a matter of hours.
 
-> +	for (idx = tree->hdr.nmatches - 1; idx >= 0; idx--) {
-> +		struct tcf_ematch *em = tcf_em_get_match(tree, idx);
-> +		u32 visits = 1;
-> +		u32 depth = 0;
-> +
-> +		if (tcf_em_is_container(em)) {
-> +			struct ematch_cost *child = &cost[em->data];
-> +
-> +			visits += child->visits;
-> +			depth = child->depth + 1;
-> +		}
-> +		if (!tcf_em_last_match(em) && idx + 1 < tree->hdr.nmatches) {
-> +			visits += cost[idx + 1].visits;
-> +			depth = max(depth, cost[idx + 1].depth);
-> +		}
-> +		cost[idx].visits = min(visits, limit + 1);
-> +		cost[idx].depth = min_t(u32, depth, CONFIG_NET_EMATCH_STACK + 1);
-> +	}
-> +
-> +	if (cost[0].visits > limit) {
-> +		NL_SET_ERR_MSG_MOD(extack, "Ematch tree exceeds evaluation limit");
-> +		err = -EINVAL;
-> +	} else if (cost[0].depth > CONFIG_NET_EMATCH_STACK) {
-> +		NL_SET_ERR_MSG_MOD(extack, "Ematch tree exceeds nesting limit");
-> +		err = -EINVAL;
-> +	}
-> +	kfree(cost);
-> +	return err;
-> +}
-> +
->  /**
->   * tcf_em_tree_validate - validate ematch config TLV and build ematch tree
->   *
-> @@ -293,6 +343,7 @@ static const struct nla_policy em_policy[TCA_EMATCH_TREE_MAX + 1] = {
->   * @nla: ematch tree configuration TLV
->   * @tree: destination ematch tree variable to store the resulting
->   *        ematch tree.
-> + * @extack: netlink extended ACK for reporting errors
->   *
->   * This function validates the given configuration TLV @nla and builds an
->   * ematch tree in @tree. The resulting tree must later be copied into
-> @@ -303,7 +354,8 @@ static const struct nla_policy em_policy[TCA_EMATCH_TREE_MAX + 1] = {
->   * Returns a negative error code if the configuration TLV contains errors.
->   */
->  int tcf_em_tree_validate(struct tcf_proto *tp, struct nlattr *nla,
-> -			 struct tcf_ematch_tree *tree)
-> +			 struct tcf_ematch_tree *tree,
-> +			 struct netlink_ext_ack *extack)
->  {
->  	int idx, list_len, matches_len, err;
->  	struct nlattr *tb[TCA_EMATCH_TREE_MAX + 1];
-> @@ -378,6 +430,10 @@ int tcf_em_tree_validate(struct tcf_proto *tp, struct nlattr *nla,
->  		goto errout_abort;
->  	}
->  
-> +	err = tcf_em_tree_check_cost(tree, extack);
-> +	if (err)
-> +		goto errout_abort;
-> +
->  	err = 0;
->  errout:
->  	return err;
-> @@ -548,6 +604,6 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
->  
->  stack_overflow:
->  	net_warn_ratelimited("tc ematch: local stack overflow, increase NET_EMATCH_STACK\n");
-> -	return -1;
-> +	return 0;
->  }
->  EXPORT_SYMBOL(__tcf_em_tree_match);
-> -- 
-> 2.43.0
-> 
+Or at least remove any embargo for cross-review.
 
+> > > Also, you have 22 outstanding patches on net-next, above the limit of 15.
+> > >
+> >
+> > I'm greatly confused on this now. Considering the patch gets flagged as
+> > changes requested when sashiko found the minimal error, I'm not sure where
+> > the 22 outstanding patch are. To my count it's really 3 pending (actually 0
+> > due to cross-review) on net and they are some fix to phylink.
+> >
+> > Also "above the limit of 15. Did something change and now the 15 patch
+> > limit transitioned to "from each series" to "globally for each email?"
+> >
+> > Last time I checked the rule it was 15 patch max for series...
+> > Would really appreciate if you can clarify this to me...
+>
+> 15 patch per series and 15 patches per tree.
+>
+> https://docs.kernel.org/process/maintainer-netdev.html#limit-patches-outstanding-on-mailing-list
+>
+> Against net-next you also have the 15 patch series
+> "net: pcs: Introduce support for fwnode PCS"
+>
+> https://patchwork.kernel.org/project/netdevbpf/list/?submitter=172773
+>
 
+This was introduced this year and I wasn't aware... Sorry for any mess.
+But my comment on this is that it sounds problematic to me for single
+developer. In case where a major feature is added, and no review are
+done due to the complexity of it, it would effectively stall any other minor
+development of it. Seems very limiting, not talking about the fact that
+it really limit community developer... A company can totally bypass this
+rule by just pushing the patch from a different employee.
+
+My personal take but last year changes to netdev development system
+really seems like they are favoring company more and more and completely
+destroying community submission. Eventually developer gives up and
+only company gets stuff merged as they are paid and they have unlimited
+money to leverage AI to autofix stuff. Very very sad situation...
