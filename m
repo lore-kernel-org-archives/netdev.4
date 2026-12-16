@@ -1,90 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459041;
-	b=uDk2MJ5bgkkuTlPS3wcml83WSIhVMq2swBlrdaoNL9nX007CPQ4Ys7Q2eFYEjqDX7pnW
-	 j9oxVPXVcb6af/X0AVpT2yPHXvYDtmrodilLdsCl1vpo+w9H4w2JmcMBb37FlhmD8drKY
-	 qETvKsZuAUoPQ1CkQd/NpSw5wLgkvaWuaDvhwXpWZsCggK1tkX3DQgnkQi8WlhOBoFy3l
-	 9jV3UfRkc2eRj4ya51BWuQEq3k2J/hikz4Wj8tK5z6dd7Dn6emAnj2e22owvMGUqB5a3S
-	 f4jCJPFsmCCS/D+re3jBG1zaAV4NMMAXUIF1ew1almMlxID4MWyWXML5lYgaVEdaBTg==
+	t=1797459157;
+	b=P5QdTPcDza+3aEfbHvmIi3bDEXnMOKywzz99EM5vDZa+WksLSVn6dAT4OHihJ/eUukDW
+	 qOwjUv2sU+I4lUl357L+f6qy6PHXm4/nLOgwDak9nLKQAzB0kEY9Q0Y8FbEnO23j3urXb
+	 ZdjEEBZCFH9Aczq+0wkGJH8LOEznygYh4WhW8AP94ExLTK9NXISCRidsV+1smfLksN5c9
+	 DWlJlpdzF3fhsNEJoemCnYlxVno0vlPm0CJp5uZp78pcjncqbWnu6y4LZh6r/ooKpSGW3
+	 cJAZGlwuFQ5Ew1V6AAhvGeZqHJmQ6O2bGZx4ZeVGgcFo+Qmf1kBkMrMlQRwjoo1LGqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459041;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NtMKb+ahhhq3aG3iUDVYypKPsoBRsW+Th5kPpjFyxOQ=;
-	b=KbLeHqb6e8Ods7JusE0P7T+7aqrGZrsaEtUReT8FvOHs9jLW8i8cgl+qYqHikhcNISUL
-	 /8OUyyaT4kOlpxcW4Vhs7Gf62oZbP/Sfwp4lYCeFNabAz8i2poMix4Piy+CPEjZUhHIGB
-	 b0byVpUUPyknC1QJWFWW66xsgRE3ay5j2BKvNBoNOUwb4I5YmFLfJscYb9rm+6YylVG+y
-	 9hM0+ZWxw63tESLsqlu4I9dsaTP4awPNOSw07C7DpnTKaxK/Y3P7gICkYeAc0Vepil9WQ
-	 XnmfiVOXoqHO7MZCi3tnoG32R/ZfOZrgDAxHOBfvETrFkwIo8Q0a+tWkYIuXDfbJPvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459157;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+cdkgO7srGyPJpqOHPo+nuOBEkMaxf2kh6FjZeUfB1A=;
+	b=CyiYr6F4ZmTQoqy9aiH4jHj7ugbquGOSISTbH4GoC4xzM7xXgu+BR5O7OL3IN3Os9J13
+	 LJXWQX2WDG2wbAUhvA3AngmHYdOXR3kN94FOK4P1dvKajzSIYr1ntapyde39BgKUSfJ41
+	 1BimDw+r3oibOgl+0d5Q29KKyu+WbYBhKzIUGE9OENmoHzNx8CdsKU+Z0Y33K30ESWtSQ
+	 lY/S9q0eJSRbsPUNxMWz7BKXDqZEJK3bcDToZEQSnKr/NHKe3YY7OcgamekB85YsCqIE6
+	 TIHWy65pj0IusOuwtEvCpvuKRRWZwlUXjiT8R/uQHI5YxJyXQpNzqO0Mi11FKjTOe/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KPHo2gOA;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtcWjhR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A516C606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A516C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B7A606A322;
+	Wed, 16 Dec 2026 22:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KPHo2gOA
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso57409a12.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:10:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797459040; x=1798063840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NtMKb+ahhhq3aG3iUDVYypKPsoBRsW+Th5kPpjFyxOQ=;
-        b=KPHo2gOAkoblgh8Btb3BuN5O8EzyY89hsknK3cjy60sLGtZPYWA8PY841wRV/uw0au
-         LAgQn1AaAcK2JaoaEK5+I8ksTuDq0gqZZW+cA9vtntuICaTxH/MS/obTG5Qgz8fXie3Q
-         /YP1OEA/kRDlHPutAg+GmmjlC2VDy17ze82Q/mjRPhfKJWsWbRSnPDfCf8N8cj5oUlk2
-         lKuDzxY2k0M+dUHOk8T7Dw6j7o8nrOSbmQ2FVNFBWWUP+kw1Doa0cMiPf6a4COWNrJuh
-         TYpJAepxi7DTvY/jZPlruq/YzOWfePwL6Twoop2TPinbVsZ1M7gVYBUov8Bxy3UEM0ha
-         Jstw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797459040; x=1798063840;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NtMKb+ahhhq3aG3iUDVYypKPsoBRsW+Th5kPpjFyxOQ=;
-        b=MSyQ4zjlTXgd54AWy5phkaBKYPSPvNqhTCPqIQTTYD2nhPAFGwkrQYJf8QlaatvFO5
-         FbHE1Qm5r6CCHiM8zjA8+67koGdeUUZjK/tTI4tXAh2DH8Yu0yJDLQNKVozXbg6GQG4Q
-         IMlzchs9e0VblsCo9Guj4LvWRZRN45IEvVDI8+/6t9NzZHfv09Wpt5VoN69Z6JJnHX9G
-         nft6In9FCfn3EFxKk5gOgzUup1v+qH5UKj5yrAMZ+6BhRwmQGNvJDTZrJPPtIpgZi0UN
-         QjYLPa09/B2b3DHNh0tcY0Rxim8DRh7fYAEuRNZwcWGmxYUq6KoVu9R101WeCukPOvHv
-         jORw==
-X-Gm-Message-State: AB4q+uG9NNRgB7m2lNpSgX0nvN970g+/A9EGZ2csLZ87ZSrTOeA+o5Da
-	FfdwQRnWN1oZ0ZbrlHZM7nKMm7GgwmCvVvlhK+8ym55AuitXRXsrIv7ZfmeEZ4qEAZSVKE44Xgr
-	Twgtc
-X-Gm-Gg: AZFdTZdOgdeJP3WnMTZ2QwAPiC2DlBSEhOthpW1GIe8UJCI/ehUFIEnLY/8GFgTcX7y
-	0E04/xgSPqVwytVx2ysJqdzFW/v5HzWb5+aXLCqmvS+G3PfhxaHUWfmobpUCcjOUd6o6s6KEI8k
-	5KGHAKr2ZurPWAOOPz3fDTKINCCzkM9DuCwW3DPlZwr3GbGWSVWqbBV0mAf8jJHOLIwoMOfwsLI
-	v8FWFLV9ys46w6UGy7EpEbMI45/cuMYs6zHoVSDK7183cHe0++h4ALug7aT8xVHWGJs46b3q4ie
-	98R/pgl0WG2IHfEDsQf0FewbyjxnTmGnDlWq4BapIXrpzmKo9zqefFTYJyGKaBneGiZ2GLKcWiX
-	XGZzXGTPGQnjXhbfF93tX7zewmbcbAK3Nic8NJ2CMkO8ndU2NPTDg/2i0ipWEmNPAtU8F93ldAz
-	ZWGOwzcgh3LvAWZ3u1wXXnNURQ7EF/sM1ufsVOcYQXPMxGgQHaGbu49a0Pec6AOCOrMizfSfvOd
-	sJ+If5CcV6RcMXEULXe1/kpDYbiNDaVaLOm6fbhU0pnMdc43ujokIxYK0Q2saKYj3ZzdUvblIH+
-	xgfhfG7Rcqx2owNa+D2tDcD39yr0tqMLTNrYkL6/N+iWy1pvGYKkpu3hbLsCw8N153+n1tlB9rO
-	snVgnSPMYZiOI0w==
-X-Received: by 2002:a17:90a:2cc7:b0:3b9:58d1:660 with SMTP id 98e67ed59e1d1-3b958d10c78mr1663454a91.37.1797459039562;
-        Wed, 16 Dec 2026 14:10:39 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm12193769a91.3.2026.12.16.14.10.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 14:10:39 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2] ss: don't report error if SCTP or MPTCP not loaded
-Date: Wed, 16 Dec 2026 14:10:36 -0800
-Message-ID: <20261216221037.932274-1-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCtcWjhR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7BD01F01562;
+	Wed, 16 Dec 2026 22:12:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797459157;
+	bh=+cdkgO7srGyPJpqOHPo+nuOBEkMaxf2kh6FjZeUfB1A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TCtcWjhR2UQhwmzbxz1mru3qADUGEpbsRckKBIOFf12HsX9diRoCaXiZTJ6fcKNeJ
+	 nXuktAYFHVmPJGqeQOuzuMwwwWujzflAlHg6AiR31MlQYVtm+ud/Y8e5GPVbodP59A
+	 qfHiuBeuaOrkH11YUPdL9dayIofP71DaLikr2Zf/6eTPAg34rwesV3HmQjGawQyDMJ
+	 W+2qrbHapWUWCIYh4VIR+my2GCOqWMuOAJWGCoaBXIVR9QgWaaNz5vCzuAV9qcdiAU
+	 vdyKhsi5bksn5VVWxufc/Qh4uY2IxqkZiuL/2v2pUx8xSkMUF2+3WQ78sAq1nG5nAk
+	 C0OhLdgf4bJvQ==
+Subject: Re: [PATCH net-next v4] ip_tunnel: handle a tunnel MTU below
+ IPV6_MIN_MTU like sit
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
+Date: Wed, 16 Dec 2026 22:12:36 +0000
+Message-ID: <179745915629.3136.11038766464975953021@kernel.org>
+In-Reply-To: <20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d@jamessawyer.co.uk>
+References: <20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d@jamessawyer.co.uk>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,41 +63,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Revert 6e635576 ("ss: report a failed SCTP or MPTCP dump").
-Often sctp or mptcp modules are not loaded, and the
-ss command should not print error if that hapens.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- misc/ss.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-diff --git a/misc/ss.c b/misc/ss.c
-index f4160f59..7c47d377 100644
---- a/misc/ss.c
-+++ b/misc/ss.c
-@@ -4105,8 +4105,7 @@ static int mptcp_show(struct filter *f)
- 	if (!filter_af_get(f, AF_INET) && !filter_af_get(f, AF_INET6))
- 		return 0;
- 
--	if (inet_show_netlink(f, NULL, IPPROTO_MPTCP))
--		return sock_diag_error("MPTCP");
-+	inet_show_netlink(f, NULL, IPPROTO_MPTCP);
- 	return 0;
- }
- 
-@@ -4115,8 +4114,7 @@ static int sctp_show(struct filter *f)
- 	if (!filter_af_get(f, AF_INET) && !filter_af_get(f, AF_INET6))
- 		return 0;
- 
--	if (inet_show_netlink(f, NULL, IPPROTO_SCTP))
--		return sock_diag_error("SCTP");
-+	inet_show_netlink(f, NULL, IPPROTO_SCTP);
- 	return 0;
- }
- 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message says that raising the tunnel MTU to
+  IPV6_MIN_MTU makes "the existing paths behave as in sit".
+
+--
+
+ip_tunnel: handle a tunnel MTU below IPV6_MIN_MTU like sit
+
+This patch changes tnl_update_pmtu() for IPv6 payloads on tunnels that
+are not collect-md. When the underlay route MTU is not locked and leaves
+less than IPV6_MIN_MTU, the computed MTU is raised to 1280 and the outer
+DF is cleared, as sit does in ipip6_tunnel_xmit(). To allow this,
+tnl_update_pmtu() now takes df by reference.
+
+> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
+> index c73a53df07dce..4f0aafac6a802 100644
+> --- a/net/ipv4/ip_tunnel.c
+> +++ b/net/ipv4/ip_tunnel.c
+
+[ ... ]
+
+> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
+>  	pkt_size = skb->len - tunnel_hlen;
+>  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+>  
+> -	if (df) {
+> +	if (*df) {
+>  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
+>  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
+> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
+> +		    mtu < IPV6_MIN_MTU && !ip_mtu_locked(&rt->dst)) {
+> +			mtu = IPV6_MIN_MTU;
+> +			*df = 0;
+> +		}
+
+[Severity: Medium]
+The commit message says raising the MTU here makes "the existing paths
+behave as in sit". Does that hold for the rt6 metric update further down
+in tnl_update_pmtu()?
+
+Before this patch, an underlay PMTU of 552 to 1303 (plain GRE) left mtu
+below IPV6_MIN_MTU, so this branch never ran:
+
+net/ipv4/ip_tunnel.c:tnl_update_pmtu() {
+    ...
+	if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
+		   mtu >= IPV6_MIN_MTU) {
+		if ((daddr && !ipv4_is_multicast(daddr)) ||
+		    rt6->rt6i_dst.plen == 128) {
+			rt6->rt6i_flags |= RTF_MODIFIED;
+			dst_metric_set(skb_dst(skb), RTAX_MTU, mtu);
+		}
+	}
+    ...
+}
+
+Now mtu is set to 1280. skb_dst_update_pmtu_no_confirm() creates an
+RTF_CACHE exception that expires, but skb_dst(skb) does not change. So
+dst_mtu(skb_dst(skb)) is still the tunnel device MTU, for example 1476.
+
+On a point-to-point tunnel, or for a /128 route, will this now write
+RTAX_MTU=1280 onto the per-cpu copy of the fib6 route?
+
+That write never calls rt6_update_expires(). The clamp would therefore
+outlive the IPv4 PMTU exception, and "ip -6 route flush cache" would not
+remove it.
+
+When the underlay PMTU recovers, mtu goes back above the stored 1280.
+The mtu < dst_mtu(...) test is then false, so nothing raises the metric
+again. Without the patch, traffic in this range returned to the full MTU
+once the IPv4 exception expired.
+
+sit stores only the expiring exception:
+
+net/ipv6/sit.c:ipip6_tunnel_xmit() {
+    ...
+		if (mtu < IPV6_MIN_MTU) {
+			mtu = IPV6_MIN_MTU;
+			df = 0;
+		}
+
+		if (parms->iph.daddr)
+			skb_dst_update_pmtu_no_confirm(skb, mtu);
+    ...
+}
+
+The notes below the --- line mention this metric write and a planned
+follow-up to remove it. Those notes will not end up in git history,
+though.
+
+The new code also differs from sit in a second way. sit applies the
+clamp without checking for a lock. Here, routes where
+ip_mtu_locked(&rt->dst) is true are skipped. That looks reasonable,
+because iptunnel_xmit() already clears DF for locked routes:
+
+net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
+    ...
+	iph->frag_off	=	ip_mtu_locked(&rt->dst) ? 0 : df;
+    ...
+}
+
+However, the commit body only hints at this ("values below 552 are
+stored locked").
+
+Could the commit message describe both differences from sit? Or could
+the metric write be handled in this patch, so the 1280 clamp on the
+inner route does not persist?
+
+>  	} else {
+>  		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
+>  	}
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-ip-tunnel-ipv6-min-mtu-df-v4-1-14f3ebe7c45d%40jamessawyer.co.uk
