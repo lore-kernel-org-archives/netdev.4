@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451293;
-	b=m+phtf3Cp5FoPUB6dWHHo1D2TqkRHzPRSxVth7TKX4p26n+oicCcPuGNibPkXfeeNEX2
-	 iYcOrod8OugJb6LV++33JaJDz8xDrNjtp3+F8/4iDKwdh12ZvRKL+PvtyJsSaRtK7Tjw1
-	 GZQFNa3yjxDEO5Of8n/qZaZOkrvMJtBTwZ3sGd83feoywwCsSxTEkY+JcfHZUcn2aNPfp
-	 iyTMD5R5n/eqQnEKdHkzsjrMdSWskqdPFbwxHg01GjDXcNxBDjhFdkWpGjnvZCW46b7oJ
-	 5O8cGOA/YDcR4TT+YYNB1ChN7ToUAcQ97ab+8KKpeaDCC2wo4A76hXUiS8pKymu3s2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451293;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DHADYShYt0DSQjTgWFf9dIWeQw8wDlVAK6IaotBisR4=;
-	b=Y8JJW1uL54qDoIRFnjY6wAlBx6lf/dRq3AN/YVNkmyw2trsI8mM+4fk8Ctc0fsE85jHI
-	 f/bR65RV8PWUX2kNjMOBKllgf9UdUmB/WR4rOVIDag3y0jMUUF5FQly096ImaLnAe8oQc
-	 XNRTPxPK4bMrh5mxaTiM25Nxfpw8hfuIyYwW712uOisI04YBgX9RcL2zHIcmyQheHxgqH
-	 F0KOaIFmvWmZUnBp6fN8cIhPYrwJr/UbHbT0SACpHS6vuX53oxxSDIabdwfklkeS0Nvkc
-	 I7/yqYZc0erkx2p8ywDrAOjqJUegiq6Ea80VHwymHfupRMUtyxEORQkJrD6cobuVc8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHllmk2r;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797451412;
+	b=w78Qby4FXUB7X9XQGph0bVvzDgOrpkOYiw/KV5AaZUTX9CwjPa3AQzQ1PgwWOnNNXN0j
+	 Lzr5eZtWV2uutksdzUPLZy04hdWCKJ9rY6xsd/wzCE2KsUse+xK4j48aZL3AlW2WXfvwk
+	 mX7IEL1e8s/2aAF4nvuUHQXCUQWG0PqWXL0hD/af9+wbyKpY9/kyQ4E6pgXA5odGKPiQE
+	 uyCG7j+e+cB5bUkzFcLYiKvaMBTixIKJdLknhdOkDTDjReYdMrV1q7Lqza+JYFmrFOA0y
+	 ftOAdGs68/xZbdHqAhVAo8p/CSmX4tvk1/soG2vp5feD42gunpE030lU1u8VkMyEEKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451412;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I+EdSLOc0+Ghzyo66l7WkGTEIjwZUPiLYbtGrTIOAVs=;
+	b=L3u5xgAmIMOd/UVR5epKy5PmfwnljQq9r4jKyIUqTYQiI8APg0GlT+BR0DPDLZMYLjsR
+	 QPGs820eJZ/+yJimjoe9BKrHSuJNCMeTWpz2e+FUZ3j4pcfG+YrNf6gTSxiXemEM9G2Cp
+	 qCJ8hGSAFwBI/4F82xqwnHGRJfQ1Q06YT8IjBIPmb8JN8dhpaFvBSPDbxXdel9UHOyq60
+	 33mFYMoBAWJwWsPno/Xd4hkMOfSa0w9yBw0B2yBOK1lgAhuUeuW8S2Lv/M6A7PFY9YeQc
+	 kSaT9p6hIYUxvpjJAJ4asOdUr+JCEQ5F8XP25LEknoK5IBw09RRIvp4UJgbm34GAeYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4KB5INx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030C2606A68C
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1567460A3838
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHllmk2r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68BDC1F01562;
-	Wed, 16 Dec 2026 20:01:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4KB5INx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797451411;
+	b=WIE+JGfqljuJ4tXnU3X7M+gvnrje5ymHDHon5YCk7W7z7KcAA4/WhG1pOtDg21YtsHjt
+	 CzO8F02Ng69SGERRwj5qHZy8288B6/u0FKpXNAwlG69NfEq1G0fmEI5ao51lR59/64vjM
+	 9+T2I7rpbSPzUUwbO1A4/PwvTWO3zzuip3CeHk0ABULeOsmnFAoEllDd7EmBON8W/Z/3X
+	 1VFe7bTsFUU9yUZczxNick0dze2OFFw74eb8kjzvO4SntHIHhFcNip+JpO8EMShq1TrBA
+	 W4kv3dK19MNT64Sxq01GOoKmGUO+KxJtSB7hQw87gWNIY1X/saduT5UhVrpT0xQzOWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797451411;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I+EdSLOc0+Ghzyo66l7WkGTEIjwZUPiLYbtGrTIOAVs=;
+	b=voOmSae6XrK1scYpqog0fW7Y4vd+4dNwlYgA1aMIAHGTxZs4MEAjMGlNFv5Q+vsgIHx2
+	 mK0bYx9G/RWJyvNODBm7QBung66D+w/WV0UpDQFXJDI/q1SGbWUztP8j7g/Scjq9wNaZH
+	 2R6+knbTO+xahSfBSCV7TCAK04Iq69KTNYE72bu1/b2VNyAFZtVJcDuItHkiquR4cuwP4
+	 xcG/BdIoJG8Qvv6mlF3si1TGccpEN+O5L2AnZBy7gCyXDfUIpaELAxlh9M3Uv2hB/RmSH
+	 445Ko3dGOueC/rgY15cc7h7xWQIlqs3nNTUBU6xZW/o7L9NreTWyGTbbYvapuozFIQA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 97FD21F0157E;
+	Wed, 16 Dec 2026 20:03:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451292;
-	bh=DHADYShYt0DSQjTgWFf9dIWeQw8wDlVAK6IaotBisR4=;
-	h=From:To:Cc:Subject:Date;
-	b=bHllmk2rI0RGIi2MGVLKBTCEM76b69pJk/aWn7W9aD7MpT3nPG99GrCNDlJ3zbOOC
-	 00170ccC5uw+RWdBgvNWSw7IbGdGsDnIr0aJmmvv0YA+93jqd1hFzKP/oH2C5by77Y
-	 uPGIvtad9GwjsX5kCt7sqm8BVESbahc4ryMAloaBTIEyWn3tnnKFy6a8D+GWfs19vl
-	 PiIfKrUwn3+JhEb6rFjzJ79py+nzyXcSR6WSlPCBc/H2yBZ+YKjTQHFP5PHOCoWh9e
-	 7DQ9/nHIgpiC8uRJGi3Fh8FXU7gV2QplD4o0uCUOyLQMFeoSRVTI8RPQ9aErLkY3KS
-	 UBnYHw9nrJf8Q==
-From: Eric Dumazet <edumazet@kernel.org>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Manas <manas@hacktron.ai>
-Subject: [PATCH v2 net] tcp: make tcp_tso_segs() honor sk_gso_max_size
-Date: Wed, 16 Dec 2026 21:01:28 +0100
-Message-ID: <20261216200128.604488-1-edumazet@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797451411;
+	bh=I+EdSLOc0+Ghzyo66l7WkGTEIjwZUPiLYbtGrTIOAVs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=W4KB5INxSl6MZ3qem67KfUrHECax2L+C49+t67JoLdOo0E0Cu/1r+s8UyHBw4eMpz
+	 DRmC15ZAMiKgpAVU5rnN/RotP8fnw2/RvSZ7Xx3eUCKu46Z6nA34uq2OoDtQuSLNPq
+	 kpCUbUy/V0ItM5B52XhhxJSs5MGPe85m3dDTDVhSxDHc0Ek75XjTNu0bCDOlqAjpjE
+	 l5VqAt6l3gMHldaKTc8tyoIpABzdMN3utHyV+GVIKHaG1wy7EEoJa8iHu7XPP/MSHH
+	 B5wl/4G+UETOpPCK+czQjgC0X8YxG45zgk4UiBnwliVeRUIjjPbtIvPAtMsXx+nPOb
+	 WmF3BxC2Aya+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 241D954897;
+	Wed, 16 Dec 2026 20:03:30 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 14:03:30 -0600
+Subject: [PATCH net v2] net: mvpp2: don't arm stats_work from ethtool
+ get_stats on a down port
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,140 +83,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-kbug-l2870-v2-1-6b497121cb77@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAJHuImsC/22NzQ6CMBCEX4Xs2Zr+qBBPvofhULoLrAI1LRAN4
+ d0tePU4k2++WSBSYIpwzRYINHNkP6SgDxm41g4NCcaUQUt9UVqdxbOaGtHpIpfCGSRUpkBjEdL
+ gFajm9y67w0AjlL8yTtWD3LhpNqzlOPrw2S9ntcP/7LMSStR57lBKe6ok3precnd0vodyXdcv2
+ 56XO7sAAAA=
+X-Change-ID: 20261215-kbug-l2870-c3ded138d3ad
+To: Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, netdev@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797451410; l=2461;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=cD25ngOxA+o+BCDNBtWXTcmPkCrG7TkZxk24v+cswUk=;
+ b=QqcmBdgTjlOMChl5dbp6jieouIa2TWLnfw4NA7NXAa+YgBSSzaQlT6TrL/w7AxHYl6wFqnWgy
+ 4uhOO/Nil5dA/H8byQMK2/STSYpPIG0b5XKbGICftccGUm908/0obqs
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-TCP_SKB_CB(skb)->tcp_gso_segs is a 16bit field. This is fine as long
-as skbs in the write queue are not bigger than GSO_MAX_SIZE, which is
-65535 * TCP_MIN_GSO_SIZE: Even if MSS shrinks to its minimal value
-after the skb was built, tcp_set_skb_tso_segs() can not compute
-more than 65535 segments.
+From: Zijie Zhao <zzjas98@gmail.com>
 
-tcp_sendmsg() honors this through tcp_xmit_size_goal(), and
-tcp_skb_shift() has an explicit check.
+mvpp2_ethtool_get_stats() goes through mvpp2_gather_hw_statistics(),
+which re-arms the self-rearming stats_work, even when the interface is
+down. Only mvpp2_stop() cancels the work, so it keeps polling the
+counters every second, and removing the device frees the port with the
+work still pending, leading to a use-after-free.
 
-However, tcp_write_xmit() can call tcp_grow_skb() to grow the skb
-at the head of the write queue up to cwnd_quota * mss_now bytes,
-where cwnd_quota is capped by tcp_tso_segs(). The later is only
-bounded by sk_gso_max_segs: tcp_tso_autosize() returns at least
-sysctl_tcp_min_tso_segs segments, and ca_ops->tso_segs() can return
-anything, regardless of sk_gso_max_size.
+Only re-arm the work when the interface is running; otherwise just
+read the counters under gather_stats_lock.
 
-With a big MSS (loopback) and tcp_min_tso_segs set to 10, the head skb
-can thus grow to 524288 bytes. If MSS is then lowered to 8 bytes
-(TCP_REPAIR_OPTIONS setting mss_clamp to 48, timestamps and three
-SACK blocks), tcp_set_skb_tso_segs() computes 65536 segments and
-stores zero in tcp_gso_segs. The next tcp_write_xmit() then hits
-BUG_ON(tcp_skb_pcount(skb) <= 1) in tcp_tso_should_defer(). [1]
+Found by a static analysis tool.
 
-All of this can be done from an unprivileged user namespace,
-tcp_min_tso_segs being a per netns sysctl.
-
-Even without the overflow, such skbs exceed the device gso_max_size
-(or gso_ipv4_max_size) and have to be segmented in software.
-
-Fix this in tcp_tso_segs(): lower its result so that
-tso_segs * mss_now does not exceed sk_gso_max_size, with a floor
-of one segment. All users of tcp_tso_segs() get the same limit
-(tcp_grow_skb(), tcp_mss_split_point(), tcp_tso_should_defer(),
-tcp_xmit_retransmit_queue()), and skbs stay MSS aligned.
-
-No divide is added in the fast path: when tcp_tso_autosize() returns
-bytes / mss_now, bytes was already capped by sk_gso_max_size.
-
-Note that sk_gso_max_size is smaller than MSS on loopback with default
-settings (65536 - MAX_TCP_HEADER - 1, for a 64KB MTU). tcp_tso_segs()
-now returns 1 there, instead of tcp_min_tso_segs (2): We no longer
-build two-MSS skbs exceeding gso_ipv4_max_size.
-
-Also add a DEBUG_NET_WARN_ON_ONCE() in tcp_set_skb_tso_segs()
-to catch other offenders.
-
-The report came with a reproducer, but does not state how the issue
-was discovered. I ran the reproducer in a VM (virtme-ng, unmodified
-kernel, no error injection): without the tcp_tso_segs() change, it
-triggers the new DEBUG_NET_WARN_ON_ONCE() then the BUG below. With
-the full patch, the reproducer completes without any splat.
-
-[1]
-kernel BUG at net/ipv4/tcp_output.c:2545!
-Oops: invalid opcode: 0000 [#1] SMP NOPTI
-CPU: 5 UID: 1000 PID: 880 Comm: poc Tainted: G        W           7.4.0-rc6+ #4797 PREEMPTLAZY
-RIP: 0010:tcp_write_xmit+0xee2/0x19c0
-Call Trace:
- <TASK>
- __tcp_push_pending_frames+0x37/0xd0
- do_tcp_setsockopt+0xd8f/0xee0
- do_sock_setsockopt+0xc2/0x1c0
- __sys_setsockopt+0x8f/0x100
- __x64_sys_setsockopt+0x1f/0x30
- do_syscall_64+0x91/0x550
- entry_SYSCALL_64_after_hwframe+0x76/0x7e
- </TASK>
-
-Fixes: 8ee602c63520 ("tcp: try to send bigger TSO packets")
-Reported-by: Manas <manas@hacktron.ai>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Fixes: e5c500eb298a ("net: mvpp2: fix GOP statistics loop start and stop conditions")
+Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 ---
-v2: Move the limit from tcp_write_xmit() to tcp_tso_segs() (Neal).
-    v1 could cap the tcp_grow_skb() target below one MSS (loopback),
-    and build skbs that were not MSS aligned.
-    Warn if skb->len exceeds GSO_MAX_SIZE in tcp_set_skb_tso_segs().
-    Changed the title, updated the tso_segs() comment in tcp.h.
-v1: https://lore.kernel.org/netdev/20261216130234.222068-1-edumazet@kernel.org/
----
- include/net/tcp.h     |  4 +++-
- net/ipv4/tcp_output.c | 16 +++++++++++++++-
- 2 files changed, 18 insertions(+), 2 deletions(-)
+Changes in v2:
+- Fix the root cause in mvpp2_ethtool_get_stats() instead of cancelling the work on remove (Miquel Raynal)
+- v1: https://lore.kernel.org/all/20261215-kbug-l2870-v1-1-f77cd00a4b0d@gmail.com/
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index c5348b358290f10d3e081af175e355de5b16f652..d08e3092651017f327236f3bc6bba397e761e6fe 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -1412,7 +1412,9 @@ struct tcp_congestion_ops {
- 	 *
- 	 * If provided, this callback supplies the TSO segment target count
- 	 * instead of using tcp_tso_autosize(). The returned value is
--	 * subsequently clamped to [1, sk->sk_gso_max_segs] by the caller.
-+	 * subsequently clamped to [1, sk->sk_gso_max_segs] by the caller,
-+	 * then lowered if needed so that tso_segs * mss_now does not exceed
-+	 * sk->sk_gso_max_size.
- 	 *
- 	 * For the kernel callback path, mss_now originates from
- 	 * tcp_current_mss() and should never be zero.
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index aebf26a86863b0d3cb33e4d09d3f5491c4046fa2..f65637f6be5662518676491990ba580441fcd3c2 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -1824,6 +1824,8 @@ static int tcp_set_skb_tso_segs(struct sk_buff *skb, unsigned int mss_now)
- 	}
- 	TCP_SKB_CB(skb)->tcp_gso_size = mss_now;
- 	tso_segs = DIV_ROUND_UP(skb->len, mss_now);
-+	/* TCP_SKB_CB(skb)->tcp_gso_segs is 16 bits. */
-+	DEBUG_NET_WARN_ON_ONCE(skb->len > GSO_MAX_SIZE || tso_segs > U16_MAX);
- 	tcp_skb_pcount_set(skb, tso_segs);
- 	return tso_segs;
- }
-@@ -2347,7 +2349,19 @@ static u32 tcp_tso_segs(struct sock *sk, unsigned int mss_now)
- 			ca_ops->tso_segs(sk, mss_now) :
- 			tcp_tso_autosize(sk, mss_now,
- 					 READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_tso_segs));
--	return clamp_t(u32, tso_segs, 1, sk->sk_gso_max_segs);
-+	tso_segs = clamp_t(u32, tso_segs, 1, sk->sk_gso_max_segs);
-+
-+	/* tcp_min_tso_segs or ca_ops->tso_segs() can ask for more than
-+	 * sk_gso_max_size bytes. Do not let callers build such skbs:
-+	 * GSO_MAX_SIZE is 65535 * TCP_MIN_GSO_SIZE, so that tcp_gso_segs
-+	 * (16 bits) can not overflow if MSS shrinks later.
-+	 * Note: tso_segs * mss_now can not overflow, both fit in 16 bits.
-+	 */
-+	if (unlikely(tso_segs > 1 &&
-+		     tso_segs * mss_now > sk->sk_gso_max_size))
-+		tso_segs = max(sk->sk_gso_max_size / mss_now, 1U);
-+
-+	return tso_segs;
- }
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/net/ethernet/marvell/mvpp2/mvpp2_main.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
+index 35adcee9aa24..c1cc9cc886ce 100644
+--- a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
++++ b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
+@@ -2142,8 +2142,16 @@ static void mvpp2_ethtool_get_stats(struct net_device *dev,
  
- /* Returns the portion of skb which can be sent right away */
--- 
-2.53.0
+ 	/* Update statistics for the given port, then take the lock to avoid
+ 	 * concurrent accesses on the ethtool_stats structure during its copy.
++	 * Only re-arm the statistics work while the port is up: nothing
++	 * cancels it once the port is down.
+ 	 */
+-	mvpp2_gather_hw_statistics(&port->stats_work.work);
++	if (netif_running(dev)) {
++		mvpp2_gather_hw_statistics(&port->stats_work.work);
++	} else {
++		mutex_lock(&port->gather_stats_lock);
++		mvpp2_read_stats(port);
++		mutex_unlock(&port->gather_stats_lock);
++	}
+ 
+ 	mutex_lock(&port->gather_stats_lock);
+ 	memcpy(data, port->ethtool_stats,
+
+---
+base-commit: a6beb9999c18f98613e49465ff52132969d5f5e1
+change-id: 20261215-kbug-l2870-c3ded138d3ad
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
 
