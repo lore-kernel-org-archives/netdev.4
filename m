@@ -1,116 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409084;
-	b=QF/oG5F+mFozC4huFdeRPpO19ENl70yLcdsHCmXg8v0UJQf8B84nbWmz4AkRjlhv3fkA
-	 QavN7pRQ0tUQ9pGK8NW03jmAfzz7zfRAL07dtgwLPlsilXqKQDJC06uDS9AVnfztyfyCz
-	 rh2o6nSQAx8hY30FNGWvxGfIb3YmLdZb4J+LqJPWUju/itTgS/f+OKHlBxbIx1p3JBa7b
-	 FeXMGiEpmpkstwzs+qymwFNEKgQDkuR5WSBfXNTCGmTuPL8ZcBrWvGlJiet+6hLs/xIUD
-	 T5akJh0vSgjPT1vfAS2ltyzt2FeUT6PgKDLbmKloLK5na6ahKwMabiXAVsPvnLdxeMA==
+	t=1797409114;
+	b=BVCXQGdKtP4+jCaqQCXrO+plW1TrzgzBEEpBdsbiUKvuW3kQ2A+V7k7/ZcM6t7KQWtLl
+	 qLqxpB/Cv/vm9UNR7gP/HtZ1i9Uj1f9/mt5I/798Fhh6i+vLKRg4qnp4xUpH66pRmo9JP
+	 0YN0X0lGYaqHBjob3u8bitnqvYLW4sKqkXrdTW4mb3MsMBQqF+G8kxNZVfuTp9s/UV2ps
+	 KI+VMqIMuMiHOza/qcKQ/RVYHGh1pKTVnXJFELPCnD2inAvTgBRW8oMxfTilEO5G+Luqz
+	 nogzq3ie9+HTmRTKGUu3aKGyFbg0T392TMTS8IfvEmYKWI2lb5CWNDT1xwXueRV47qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409084;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZJ+MxBw4yP0wkb+dNHr/lCCRYxpc2Ey1rcDsuOi79rI=;
-	b=1E40xhpBHoKje4/Lzp279UVwR5KdVT0dzWP4RVfV+byVfGxovFI3u2zIDWONYT4nU+IZ
-	 70DEQakE//ZhpWtuFPsdToCje/JkoT/HwmyYh9vulIKU2DsKuB6Ziadbj7HkF3DxM7lcK
-	 Ry8twUnonjMWDzQWfz9YxnPkVWZfjIpEylBB6siGS0XhZmnjR9+s3DaTDdO3tCCpm9kO1
-	 E+YLOFGVbzNFxwh4Y177D4+vOQbriP/jgDZhGjCEkZ9Kr34w703wBXsvkJOz/wFZe74f0
-	 MfB4r0OV2s5KFjfrVMMGCYmjP+xpG86s/Vo4PWR8ujL6aCFXwtNGJyBPncat/vgZ/Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409114;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4wtPS7AS1CAUxfFz9c1sQKBp04QynGwiauuDtcG/j2M=;
+	b=3Jq6eQF90vNorYHavJWY6UFhQn5rkNKCKSx8Y79vnMk6RYdltE5l5l4UQ5PskBVsuKuz
+	 QmtByhMroOD7miNKvpneyP6AFTEsyxdeCPTtXN3cvlC/zGCFljBzJEdQrbuJYgz1Gfnyq
+	 hfZXBCfOjsXHLVcwvXQv3D3NuYcVWhlI6hwmA7xVqcAp7zUpmN+eYAlKd2C14kyrDYGPw
+	 Co8lcZD4fIJexO2U1IOLPiiC99Re1yor4v0b61EVeeGTFLnXlZqSh2ong3ZrDP0EkR3Ua
+	 /ynxvbyZLlTrTC6EjC5RhF/hiYnkbXrMSUFjisP5NJ6ba12kfhyeFPGS/YRwoXsPzjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V3vPVRwu;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="b+/omGtw";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AJ9Q0c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A6B606A320
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71A6B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C43606A326;
+	Wed, 16 Dec 2026 08:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V3vPVRwu;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=b+/omGtw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797409082;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZJ+MxBw4yP0wkb+dNHr/lCCRYxpc2Ey1rcDsuOi79rI=;
-	b=V3vPVRwu0sOI+mWIG/kpLLr/3BQJsjFL6cQchAr6vtbAm9mt1LC/Uh3bWsUocoCKqDQ1TI
-	6DWNrvdjWO5m52qpmZzw3UMAM3ukOM8h/E0oiLyjNFxvu09yU2PXw6x/5xR4QD1TdwDBQK
-	2g20HBmtlrw+aOWysPR9umj9bHj3cXM=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-2-ZQOmbUkjPTmlif5ykTn3mg-1; Wed, 16 Dec 2026 08:18:00 +0000
-X-MC-Unique: ZQOmbUkjPTmlif5ykTn3mg-1
-X-Mimecast-MFC-AGG-ID: ZQOmbUkjPTmlif5ykTn3mg_1797409080
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc070a980bso9449085e9.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 00:18:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797409079; x=1798013879; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZJ+MxBw4yP0wkb+dNHr/lCCRYxpc2Ey1rcDsuOi79rI=;
-        b=b+/omGtw477Xxn2ELM/Gm8sCJx8cp2XPEA1o/70YEtSVsquX8cVr/Na3yJw8T592EN
-         1YDjP5kKt6HzYzZFJNNrQsFT8YBBSiInrrtIlDqO+9Kmb+wejbA2oPqwvJp+kuzhHvQs
-         WJuLvW64y68pFNPbU201Q2zKDdhGLYiGwUq4LpiwOHRJMChj/wMoS/EGuNLoyIipsrB8
-         5CHd5S1qvWFIKs9KRR6hxRPxRtzdNOZSILnp4gkjK+Yxa2IdS99iXSGBaJ4BNHpavtSY
-         Vpn9A/YwXBsP0wH6s0n8zCAwQyDJSsZNtwYUv9yF0cZj/iBj+XNUD5md+wzrExSOhVIx
-         uUtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409079; x=1798013879;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZJ+MxBw4yP0wkb+dNHr/lCCRYxpc2Ey1rcDsuOi79rI=;
-        b=T/Bmopf0Kk2bU9o6niP2U5BW+gLeFi+q90wbn8pc/iKBn16SJ4GIsihi/uKvgUEEZ9
-         ynSj5LQIYf/fmEC5J4XpBiLUrrXBaq8XA3tGRM5T8Omieo+e9phPJOE9rDL8k5Hy/43U
-         KetBOsOKTNzr8X+eNuqHTbgAtWPsqVf/XpYNMJrhrHnxqdSTKMwMRXuYxbeE4UOkFdiS
-         KC3g0xU0uwe0fCLfvTxgY4M9/aoRGPxPo/5rVu8nK0s5m2V+lnzkfZHGe8Akiq8PUpGr
-         9GdD6SdfAWis0oyh/ajTJikmqOSCZaBusg15q5lB9Hir7tzv1W8HcMdZ0rT+kC+Ltp0Y
-         Yqlg==
-X-Forwarded-Encrypted: i=1; AL+hErEDoTx1ef1zbFWXGqnOFEpGQ3nZbm4TQc8PrT+zwEnFnJ9KU1qHN+sRxq0OXS3sh5Sg2UZQoH8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIPPb50AShYgerEa8Tqp73679jUifl9F4kxJPIWMmLSZmh5HgD
-	v0CuqUXaODkOGEUNJ8DFsaTDNxIFbuBinf2IlAH+gokSm/2bL1J6G1mgWlf0ttXjqIul5/LySQ8
-	FVfjdCRXxQsnlviywg6Vh9vbW1oIhTylfhd5oTmNid7LRj91ruz6yI0BjsA==
-X-Gm-Gg: AZFdTZcQT3BxainBkZ0JXLH+o+K/YSlFmed0Kp3qR4jiFRJPS3tTDK3Nexjv2HXvndY
-	AaHGabmXxLza/r5CRBYEjz0yZKnaxjAKUBd0DpR7LsnrONR4RmjAT66LiZF8/frxpgEUTV7PVsQ
-	Yq+nGlfMBWtsayHnGA3SdL8uL3pbm8Tja5fzjIp+P0xTX/y0U3+8tXRaI0IVTVDtUnlIZfXLFrD
-	MTqtFeSmQCaBKNSeY4Q6b2W1T6ejQ+VoD/MXMTLcuwLGW/RW9u5TYPQd+uxzgnpV7EnhlK6rrI1
-	VPnnRFFaBmqg5wzNQj9HH1Dj/mrKYani1HNJvXseTwiYFEnxstMUujNCNS1Nw9HYFqhZOPRfoyW
-	qUAIu7vSiXRUd+YXH8VcrVs38Ohkgtq/LnA31SvFwClzygOWbARkltgj1HTuVqg==
-X-Received: by 2002:a05:600c:6610:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bd92bf739dmr33467455e9.0.1797409079420;
-        Wed, 16 Dec 2026 00:17:59 -0800 (PST)
-X-Received: by 2002:a05:600c:6610:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bd92bf739dmr33466905e9.0.1797409078956;
-        Wed, 16 Dec 2026 00:17:58 -0800 (PST)
-Received: from sgarzare-redhat ([94.32.41.25])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm118813935e9.14.2026.12.16.00.17.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:17:58 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:17:52 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Michal Luczaj <mhal@rbox.co>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>, virtualization@lists.linux.dev, 
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 1/4] vsock: allow SEQPACKET for local-mode same-ns
- loopback
-Message-ID: <ayJJIhfmyZRtZVfc@sgarzare-redhat>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AJ9Q0c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0BDE1F00936;
+	Wed, 16 Dec 2026 08:18:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409113;
+	bh=4wtPS7AS1CAUxfFz9c1sQKBp04QynGwiauuDtcG/j2M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Q5AJ9Q0cHNGyfIOiNqR49/neUM2dvNoEpBHNZgvqzJ7Ugn1gNiHbzZi3wKtdYRrim
+	 VdqJcJqjha2TQLuUej1v0nM3v/GGJnU7chVU7sDpy7gCenNverI5gTEqyqDwNphLkz
+	 1lHyk2ejOKDEca8gPOQyooPNroMsOOYFG/KvRpCTVAa8apZE7G4iMXJ0QpzK9kpqJ4
+	 +FVQwqjCGcClYKndHQ88BzIFaEWCW86Sl7r4SMnGbbbkZwmLsWAg6ai3GiMPjK3sz0
+	 rQSq8O80rdNJVP3LAuBUj7D5wZYE+LS6YizuLZN6dPFZ+tzor8ryDXZYtbfA+mASFE
+	 E7u3kNG7mFd8A==
+Subject: Re: [PATCH net-next v2 2/3] net: bridge: switchdev: replay the whole
+ MDB of a port
+From: netdev-bot+sashiko@kernel.org
+To: admin@wizle.tech
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, razor@blackwall.org,
+ idosch@nvidia.com, andrew@lunn.ch, olteanv@gmail.com, willemb@google.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org
+Date: Wed, 16 Dec 2026 08:18:32 +0000
+Message-ID: <179740911236.3136.11930631334141995537@kernel.org>
+In-Reply-To: <20261211-mdb-pair-v2-2-fff1f724b311@wizle.tech>
+References: <20261211-mdb-pair-v2-2-fff1f724b311@wizle.tech>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -120,22 +66,174 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
 
-On Tue, Dec 15, 2026 at 04:58:48PM +0100, Michal Luczaj wrote:
->Since virtio transports ns support was added, SEQPACKET socks (unlike
->STREAM ones) have only been allowed in global mode; local-mode same-ns case
->was broken. Flip the enable switch for SEQPACKET. The actual ns-to-ns
->validity is checked in vsock_net_check_mode().
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch makes the MDB deletion replay best effort only for
+  errors returned by the notifier.
+- [Medium] net: bridge: br_switchdev_mdb_replay() writes lan966x HW MDB
+  with MC off
+- [Low] The commit fixes a user-visible MDB replay bug that has existed
+  for a long time, but it has no Fixes: tag.
+
+--
+
+net: bridge: switchdev: replay the whole MDB of a port
+
+This commit removes the early return in br_switchdev_mdb_replay() that
+skipped the MDB replay while multicast snooping is disabled. It also makes
+the deletion replay keep going past entries whose notifier call fails, since
+there is nothing to roll back on a deletion.
+
+> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+> index 908f11c98a36b..b9f653173a023 100644
+> --- a/net/bridge/br_switchdev.c
+> +++ b/net/bridge/br_switchdev.c
+> @@ -715,9 +715,6 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>  
+>  	br = netdev_priv(br_dev);
+>  
+> -	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+> -		return 0;
+> -
+
+[Severity: Medium]
+With this check gone, the adding replay now delivers
+SWITCHDEV_PORT_OBJ_ADD for the permanent port groups and host joins
+that stay in br->mdb_list while snooping is disabled. Before this
+patch no MDB addition could reach a switchdev driver in that state.
+br_mdb_config_init() rejects netlink additions, br_multicast_rcv()
+returns early, and this function returned 0.
+
+Does every driver cope with MDB additions while snooping is off?
+lan966x does not seem to.
+
+When snooping is disabled, lan966x_port_mc_set(port, false) calls
+lan966x_mdb_clear_entries(). That removes the MDB entries from the
+switch-wide MAC table. It keeps lan966x->mdb_entries, so that
+lan966x_mdb_restore_entries() can bring them back later.
+
+lan966x_mdb_ip_add() and lan966x_mdb_l2_add() do not look at
+port->mcast_ena. They always program the entry with
+lan966x_mac_ip_learn() or lan966x_mac_learn().
+
+For a plain br_add_if() this is only transient.
+br_multicast_add_port() queues SWITCHDEV_ATTR_ID_BRIDGE_MC_DISABLED,
+and lan966x then clears the table again.
+
+The LAG case is different. Suppose a lan966x port joins a LAG that is
+already a port of a bridge with snooping disabled.
+lan966x_lag_port_join() calls switchdev_bridge_port_offload(), and the
+replay adds the entries. Nothing follows to clear them:
+
+- The LAG is already a bridge port, so br_multicast_add_port() does
+  not run and no MC_DISABLED attribute is sent.
+- lan966x_lag_port_join() never calls lan966x_port_mc_set().
+
+The hardware then forwards matching multicast only to the MDB port
+mask instead of flooding it to all ports. Meanwhile the bridge
+believes snooping is off.
+
+mlxsw, prestera and mlx5 check the multicast state in their add paths,
+so this looks specific to lan966x. The rest of the series does not
+touch lan966x.
+
+Should lan966x be taught to skip programming the MAC table while
+mcast_ena is false as part of this series? The other option is to keep
+the addition replay gated on BROPT_MULTICAST_ENABLED, but that would
+bring back the missed additions the commit message describes.
+
+[Severity: Low]
+This isn't a bug, but should this have a Fixes: tag?
+
+The check removed here was added by commit 4f2673b3a2b6 ("net: bridge: add
+helper to replay port and host-joined mdb entries"). Commit 9776457c784f
+later moved it into br_switchdev.c.
+
+When snooping is disabled, __br_multicast_disable_port_ctx() leaves
+permanent groups in place:
+
+    if (!(pg->flags & MDB_PG_FLAGS_PERMANENT) && ...)
+            br_multicast_find_del_pg(pmctx->port->br, pg);
+
+Host joins also stay until br_multicast_group_expired() removes them. So
+the behavior described in the commit message has been present since that
+commit.
+
+Without a tag such as:
+
+Fixes: 4f2673b3a2b6 ("net: bridge: add helper to replay port and host-joined mdb entries")
+
+stable and backport tooling will not pick this fix up.
+
+>  	if (adding)
+>  		action = SWITCHDEV_PORT_OBJ_ADD;
+>  	else
+> @@ -767,7 +764,8 @@ br_switchdev_mdb_replay(struct net_device *br_dev, struct net_device *dev,
+>  		err = br_switchdev_mdb_replay_one(nb, dev,
+>  						  SWITCHDEV_OBJ_PORT_MDB(obj),
+>  						  action, ctx, extack);
+> -		if (err == -EOPNOTSUPP)
+> +		/* A deletion has nothing to roll back, so go on with the others */
+> +		if (err == -EOPNOTSUPP || !adding)
+>  			err = 0;
+>  		if (err)
+>  			goto out_free_mdb;
+
+[Severity: Medium]
+The || !adding check only covers errors from the delivery loop. What
+happens when the queueing phase fails during a deletion replay?
+
+br_switchdev_mdb_queue_one() allocates each entry under
+br->multicast_lock:
+
+    pmdb = kmemdup(&mdb, sizeof(mdb), GFP_ATOMIC);
+    if (!pmdb)
+            return -ENOMEM;
+
+On failure, br_switchdev_mdb_replay() does this for both host-joined
+entries and port groups:
+
+    if (err) {
+            spin_unlock_bh(&br->multicast_lock);
+            goto out_free_mdb;
+    }
+
+That jump skips the br_switchdev_mdb_replay_one() loop entirely. Every
+entry that was already queued is then freed without sending
+SWITCHDEV_PORT_OBJ_DEL.
+
+nbp_switchdev_unsync_objs() ignores the return value:
+
+    br_switchdev_mdb_replay(br_dev, dev, ctx, false, blocking_nb, NULL);
+
+The unoffload then continues, so nothing retries or reports the failure.
+
+In that case, would the leaving port's driver keep every MDB entry it was
+given? That is the symptom the commit message says it removes:
+
+  "a port that leaves keeps entries that its driver was given."
+
+The later commit "net: dsa: count the MDB entries of user ports" adds
+dsa_port_bridge_mdb_flush(). That only walks the user port's own dp->mdbs.
+It does not cover HOST_MDB entries refcounted on the CPU/DSA ports, or
+non-DSA switchdev drivers.
+
+For deletions, could the scan stop on allocation failure but still deliver
+the entries that were already queued? Another option is to avoid the
+per-entry atomic allocation on the deletion path.
+
+>  	}
 >
->Fixes: a69686327e42 ("vsock: add netns support to virtio transports")
->Suggested-by: Bobby Eshleman <bobbyeshleman@meta.com>
->Signed-off-by: Michal Luczaj <mhal@rbox.co>
->---
-> net/vmw_vsock/vsock_loopback.c | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-mdb-pair-v2-0-fff1f724b311%40wizle.tech
