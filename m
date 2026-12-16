@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399826;
-	b=EpKE9laMcZigRkc1f6VP8hg7YkziP0DPzWIcA4XwInAeRVg8yxusEbbtlDzbeLSuUEio
-	 z9GqKjl2urkE1SL9lI9HhndENKBo3Qna0cM9zXW5ZNKXTUopQlhWGfnEESzA0d7bv2IOI
-	 E31po+KWxboxHdJa5AkTY1QdblFWE5C/k5y6NPXjqpiAWnYuAz4xKtL68YTllHk1rNPBP
-	 fBXIgt92tEj0tUVd5bKuZ2EzoAwuEBbxfiV16Q57TxL8yCuWdnOJfZgf2WEVTWySJZiMb
-	 DrkzmhlPqx8o5SWByAwK4XRicqQd12OtmU3+3eAv5cBIL+AeVsKPpjvzsgvaVnE9w5A==
+	t=1797399827;
+	b=GxUm+g78+wH7YnP0X2OTXyL/c9gGbXaFwJxkvGqpM6rpvQJNiE1FxQkHMhaVRjS6+eV/
+	 /AdhHqFeA5FBj/v0UO3b3L0VilaSXChIAyzwL9CGpAHuntIp4AO478n5xz3rSR3F5LHvt
+	 dcCkDiCMoFZLHckf5XIXsoJk0ifi5FKUP+4lH7QCaBCoVa6bsJnFTE2u9hv6akcI6F/oK
+	 lEUzdnYdsnZj2H7PntBDSW+Fa/J1Zy5fpb7vozzPpIkKSWhgv4HRzEO3/13Zz6isYirCl
+	 86r7gDeUi7MBieNESY4P9slm//taH9Pqi/2+PHkIMAbTJrXBdPCzzuTrdu2/8coMLMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ZX9/67tTs6SF3I9qbrdrhnrIci+/0qvrHP0dIVEkvbs=;
-	b=iRARbY/cM0S2ai9QecbcdzxdovOBRuJ9k7yejjbO/PBfhetL4//ChfZE1pFLbtoqOdTG
-	 YiVEidl2JsVCXfyceAhyO2dEAPhivxEEpezZfGtwK/IPTYvOARQI8eqMQpTQFllPxLJdX
-	 Ze9VRaXtscj+Q2BYOEo0GuAdFW1qpRyewtXrqRy4odOB3VoX/ac7FkTTb8rxEttd8G2kD
-	 7XmvMVHxHqGd5rvqP6RiWcTBlVe3QlI+KLzGaak7YeCSHxIAkNT3dTBMM9uEIiZ4FWaeO
-	 Sm78drlTpJibQ7LYckOF/Lwovz5ujpAPqX3s/3dDZGnf8DwIjvKZMX2UF4HwqQxGwkw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=5+0qD5+SIpinBRlz53c2jvcBif0uGwGQxq8mGkR1/8A=;
+	b=IZcU7im4e852WXNCQFTWHD1bU92wP89mIWMfhd+v7huE1GakRaoWfswMgqJ5VB46/jku
+	 YDWYqj7mzyqHZ1H+3j3BjrQXD5yl7lgSUWKyxGUPd4qgDVi5obLR7cmuo9vIYfkxXIYaP
+	 hi8Z7STJ21mXtxtW2M7aJHAe2BVWPP3a2UREVgIhdah6rwcceTzi05zHHZ2aTpN/Occ5d
+	 03T+UGFIWv9x3byLrTbPRCjU7hzA83SdVZ7monu8yXYdeJRVccM7NAnJ7WTHLa1c/DXFO
+	 ez2OX6qV+CJTRMGPftQqmdL2rGFvsIgj/KejKlvQ+6kw5SDljAgDXGuxh7dGi3IIx+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=obYkOqC+;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="XM/Gx4XC";
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83C0606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:43:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83C0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15FB606A336
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15FB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=obYkOqC+
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so1491595a91.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 21:43:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XM/Gx4XC
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso1564754a12.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 21:43:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797399825; x=1798004625; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZX9/67tTs6SF3I9qbrdrhnrIci+/0qvrHP0dIVEkvbs=;
-        b=obYkOqC+wBwTzYZPd3lf7SvbAWPU3ttw9zTNoPcHb1nwasCPWMjKWTaVe5obEV973r
-         D+OGrjYELj0u8ez303WApmdqwY8+ZK00dXZ4z/mCVDsVCI2eav4ATEHbtHRIyn49pdPm
-         pNSIt3Rl+ij9XAmt2Y7lHhzLZooaRisWdaA0C/PPnSnNl2smhggb3sBBmxH4sBFvTKXF
-         TbAjnKW7Sb6MCKsiZiUv1oLZ+l65nHZVcTwj7MxKKJTz0V5s4BGM2Bh0yYFgHiEq/2Jd
-         caVNZ2r/C6bm39CtvC7h83XVD6z+QddL9vIsyCL38lPQcoU6oNF8hJyMWCYaZM22Uzva
-         EJDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399825; x=1798004625;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797399826; x=1798004626; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZX9/67tTs6SF3I9qbrdrhnrIci+/0qvrHP0dIVEkvbs=;
-        b=yZfO4sNA+FtrksJ8bxk+QSvXpWdWyuAx/Lb0O8+Q00tFN3oqsPDjxQqs37X32TgLdc
-         OMrprm3OoKbUMJkXstO0nAzEcRGEBQwKHTMJ7eeg/saNGkKYD5CtSHXkN7PuJQhn6l0I
-         QDhgwFzKK+jOFctsFunt+MTYC/8jWj+qOMi9rfw1osVZgFGxcnoLf7gHlIojSiQ7IQ87
-         eYT0PxwoBZAUijxV974DBxYTj0zcpmVYUF2aumngWImD3+8xwwpF+b6g9XyIWM57wLSq
-         qwYF+GT/Fdi5iAJbsr0cBkViAGF3UI6gj0tyqA7C/9LbET+4JM3BxMV1VO380EQDBjpx
-         hLIg==
-X-Forwarded-Encrypted: i=1; AL+hErHn8ro1eXf53ftG8+vMVhUBKS8r2ga3N7qyIvNbVtcmHItIUQFnxMOmu+wywFfOHUEfPc8N5O0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFr2fCB1Tzd4lYM9xOd+4SPXU3i5dpw5JjN4ORwik9rbvxJJQY8
-	lWCEA8DWWKdf3PwntPsD4+uPmr+33Qptp0kDifd/JnUdWXZzK3GkPZyvYWu+Yco0OuN02a9kbWp
-	OH9uJxQ==
-X-Received: from pjut18.prod.google.com ([2002:a17:90a:d512:b0:3b3:87bf:2187])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4483:b0:3b8:6fa6:99af
- with SMTP id 98e67ed59e1d1-3b94c97348amr828911a91.45.1797399824710; Tue, 15
- Dec 2026 21:43:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:43:26 +0900
+        bh=5+0qD5+SIpinBRlz53c2jvcBif0uGwGQxq8mGkR1/8A=;
+        b=XM/Gx4XCGnj977w8RBYULankf4hBp+JQKnLsHljy7r2ItSmQTb4s//LRUSRZDHaHMA
+         8w8Mz31wTlzbzyxwYUgsdVeCknWoHhGXt36ixA2+Mjm5TPoDze/jd+5dM8JXXe76P79L
+         ySickNLFBp3cEFKutgw/eZVqrDKu+59Gvt6ob4szpks7N3nrkWr9A99rG8QVIGLCG3/+
+         ti1KcdCWSVsQGMf63H18ToiaeSNtv2lzwT03XhaxKsbJe/VYsiBmh3Zy5wxRWHpcoR8g
+         VFZQM4lCuIrfOFkruKba6M970Knmyfk5ghJPUZ3LfYH1qa2q448XwEI/JL2A07eqE1Kn
+         rj9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797399826; x=1798004626;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5+0qD5+SIpinBRlz53c2jvcBif0uGwGQxq8mGkR1/8A=;
+        b=G5lT8abO+51vq3IP/u6XxlLLPOPecJ0GAifDzsnqnp9tFlveNHYOlgilbRiyq9gfeQ
+         eO4OJu1KtSJXP/TIv88OwMMe2HYdlxvysw0qV0ylT6VuLr8Fdj/iLNKP8gK2HOO1redC
+         nsuRzbSAQ677BuDoFalbTVTp1lUHHk+Ep87PtMkPvfHUIrXUDEXCK0QwauCrHmdMkLIE
+         uVNhIWLvgDXRBYfNdwMZcEJKgB/O87QTSNm8uPI6eyPlVuuzwEKAFjJi2VPYf/1PHh1I
+         muVl9mYP6EnLaK+2NgIbTHlRAaItCygZCly/CaM0QJuBjyudK3PanipmnPtIt1GL/cZS
+         ZXVw==
+X-Forwarded-Encrypted: i=1; AL+hErHjlfdclY9oL7+0A+N6U0N/qdnzcgJXRKIz15Ichop8/rmMF3hk4eLY/QEqtjRXkrKdYXUBeMs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGD7npYNH1XZEO3g0RpfSZH2sEjBkTOEqAhdblZkysP5V2+4GTe
+	n9gAzz7iqg6PR1qdwNhV7dqYIp7NhUiB/DBiSTsBFnCosSqChsJQXzpFDYp2XI7mrALnJs2/Hc8
+	eZqHkCQ==
+X-Received: from pgam10.prod.google.com ([2002:a05:6a02:2b4a:b0:cda:d173:c131])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:4308:b0:425:fb91:cbf7
+ with SMTP id adf61e73a8af0-428304f02a5mr1897549637.20.1797399826132; Tue, 15
+ Dec 2026 21:43:46 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:43:28 +0900
+In-Reply-To: <20261216054342.1697307-1-kuniyu@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261216054342.1697307-1-kuniyu@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216054342.1697307-1-kuniyu@google.com>
-Subject: [PATCH v1 bpf 0/3] bpf: tcp: Don't skip parsing 3WHS ACK of Passive TFO.
+Message-ID: <20261216054342.1697307-3-kuniyu@google.com>
+Subject: [PATCH v1 bpf 2/3] bpf: tcp: Don't skip bpf_tcp_ops_parse_hdr() for
+ 3WHS ACK of Passive TFO.
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
@@ -91,30 +96,45 @@ Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
 	netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Both bpf_tcp_ops and SOCK_OPS skip parsing skb to TCP_SYN_RECV.
+bpf_tcp_ops_parse_hdr() followed bpf_skops_parse_hdr() and skips
+some sk->sk_state.
 
-However, this misses 3WHS ACK for Passive TFO sk.
+Thus similarly, bpf_tcp_ops_parse_hdr() is not invoked for 3WHS
+ACK of Passive TFO.
 
-We hit this issue as missing data, which should have been parsed
-in ACK.
+Let's not skip it if tp->fastopen_rsk is not NULL.
 
-This series fixes that and adds a test for bpf_tcp_ops.
+Fixes: 3bb54768fe3e ("bpf: tcp: Support parse/len/write header option hooks in bpf_tcp_ops")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+---
+ net/ipv4/tcp_input.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-I specified bpf.git as the target but it can be applied to net.git
-cleanly.
-
-
-Kuniyuki Iwashima (3):
-  bpf: tcp: Don't skip bpf_skops_parse_hdr() for 3WHS ACK of Passive
-    TFO.
-  bpf: tcp: Don't skip bpf_tcp_ops_parse_hdr() for 3WHS ACK of Passive
-    TFO.
-  selftest: bpf: Parse 3WHS ACK for Passive TFO.
-
- net/ipv4/tcp_input.c                          | 10 +-
- .../bpf/prog_tests/bpf_tcp_ops_hdr.c          | 92 ++++++++++++++++++-
- 2 files changed, 99 insertions(+), 3 deletions(-)
-
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 1c6dfd73d9ec..1041f6bbee2d 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -224,15 +224,18 @@ static void bpf_tcp_ops_parse_hdr(struct sock *sk, struct sk_buff *skb)
+ 	if (!cgroup_bpf_enabled(CGROUP_TCP_SOCK_OPS))
+ 		return;
+ 
++	tp = tcp_sk(sk);
++
+ 	switch (sk->sk_state) {
+ 	case TCP_SYN_RECV:
++		if (rcu_access_pointer(tp->fastopen_rsk))
++			break;
++		fallthrough;
+ 	case TCP_SYN_SENT:
+ 	case TCP_LISTEN:
+ 		return;
+ 	}
+ 
+-	tp = tcp_sk(sk);
+-
+ 	if ((tp->rx_opt.saw_unknown &&
+ 	     BPF_TCP_OPS_TEST_FLAG(tp, PARSE_HDR_OPT_UNKNOWN)) ||
+ 	    BPF_TCP_OPS_TEST_FLAG(tp, PARSE_HDR_OPT_ALL))
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
