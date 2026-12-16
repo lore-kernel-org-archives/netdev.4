@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412194;
-	b=Dspjdgg2/q/g2hh9gEFI+DZfd2b+9sjwFtxrmnuUVdc5rSh+zyondUlhyRJJdGs/m4QL
-	 T9RxZdZsiO3xGVMsjPH7xkD0XcrYVfTTXZk8FMAcmwEGMuLJFCMDJvox8ZEspdOfizgVP
-	 V7hB3sUztIxZfWT1MjIcDnu0z5nZykIIeT1P2pl9IlvPltqOnGvIJUaaPsEHKaBd9OnjN
-	 ZCM452lzehCj1FMo33U3EXJDIhD1nCQN3ByCowwRSJzcPqsUvxQ+Y/fH9xHyejV8gRt6X
-	 ffv7yBEoGecgdlw6Ln41l+TggZhbgOes1WwoecSWA0FSs6QTugSDc62npptX9ZUdSWg==
+	t=1797412638;
+	b=KZ8ippxxdNMk/JE1I05jBbblcubJh3BcWIHZnqDwF/qgiYs+HFniRzGg/arDGAGQGozy
+	 cnDy51MBblT6fCMqIiyVf1VCtwuVK7KmJBolEavvmPluEprX0RQy/CEDRburpF6sPlZOa
+	 dW+6Yy/uMaLxZKGfOo5pA+JelM6ICQnQK6II7S/BC13F6a9pVXGVUOjvJrfFaEV3+N22v
+	 iP3qkhglfiQUm9rKb6cmlvmDOC1datBaiej/4JycIHsnbCKJeKUuadXCrArpWlqnJfkzV
+	 DKG5j+p8BDapyiJQlY68OF7IjbHGnznXC9LZzNFFlmSc2QdETrR2bLwCyi3cCbw2BtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412194;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Rs6oNwZxrMaRlqL2kcMgeVfATlCOX58II0On7YCHc9Y=;
-	b=wAeDISaW2Id1w6emyTz96L/G0hV1CCbiuaU/FuHhsMBAEzeXfw6ZwNRcK/OEtTiSSBcK
-	 xPSukghG9fe9e1WKbxtfrJrdccxOJ4kuyk92vFAF++71z4d8KIInFTZ9RPzUvWC47YYwl
-	 fyLkTwFuwzDi1R2o0qLaMDWu6QF788x9c9fOzIDSxDkvQ67dyyow26g4xgARB1C4K/MK6
-	 EXPyrWK4vZdRRpIFDPdaJMYnfMp4p3+aBWrvwvlp9x03MlgAWSeuCJy0SSmrUfYIRrPP6
-	 jITAvJ77fhA4zNzmhLQuMXCb6DpX8rRpebgnm3nIRflmre+jGB9iq2BwKJZ8v5+TF7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412638;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=RLKt8HBGIwlcjSv0E+OigZrYVMjWovGRgPN5GLy5kaA=;
+	b=4O2QY9ngC5FO9Sp3LBOgXCeUyefMzzBssGM3oYk9WrJCE9L1LnCPh64YSLeJvNBSdW6X
+	 fbmgFW7zoLHsrdE6L5Rmxg1OhhdgtD3Ou+IN3q4nMVzu0lYan6Oe0g35EkGvSADK8x4La
+	 N240IKsiBSa+jtLwZSk1FY6k9OdKVien6DlmsWV/p5zF7N0ZMjRVhFhwQtuQVsnSj5x2z
+	 DbnJTnA2HqIFpBrf9Y4jHB+wYfz+M+NC0KWX26f+H1ReUN1gN8i6FQ6e16IxV9YjweAmK
+	 xij0dqp1w8kjW99OV4msSbnyIdpY/BJTAyfBRZiLdzmu6us6K16cRIerITnDBJyOQgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZUK0D1JZ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zhEggQoK;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bFzDWGjF;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2061606A691
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2061606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8D9606A326;
+	Wed, 16 Dec 2026 09:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8D9606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZUK0D1JZ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zhEggQoK
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797412192;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Rs6oNwZxrMaRlqL2kcMgeVfATlCOX58II0On7YCHc9Y=;
-	b=ZUK0D1JZwMYuNuo+4IGlU6sJkAFb/Q9BMAy063g7+5rAX7kc8ZI98xXeL/EU0v59lYNPcw
-	TNphQz7cnI1LwJmEW1WG49CuHgoZxux+iVwSea2IC0Sb9O7ntHnxUKqMM3UrG+ujAGX6xh
-	Ck+AjzRmA8itd+vFJcoodRi3W6R4uBqBsvpsroNj9QwTfWgDRsMdD+FI7D7GcwdZcNPeTN
-	GCXntkAnWuKYRUYcwY1gMzVPmdBNlSO+pMmAw3YfRLTJHUNc3Dg6xU4JK4mnhJqfyS1tRI
-	LSvax5KcCDwXN4sF4eyFoT+OzyV653p1YGD70Mb0L2v1mS+VLhuRjT6i3EXCyA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797412192;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Rs6oNwZxrMaRlqL2kcMgeVfATlCOX58II0On7YCHc9Y=;
-	b=zhEggQoKmEANfzAqVK4TUhuVlNXykIseAw1NfsEBQouJ5xG1z1cIb3CF3qnm74hyTz7tw1
-	mbCYmxCWx2TWE9CA==
-To: netdev@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"(JC), Jayachandran" <j-rameshbabu@ti.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Danish Anwar <danishanwar@ti.com>,
-	Daolin Qiu <d-qiu@ti.com>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bFzDWGjF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797412639; x=1828948639;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=RLKt8HBGIwlcjSv0E+OigZrYVMjWovGRgPN5GLy5kaA=;
+  b=bFzDWGjFgrNVeoBvvAguKB2w6DObPXQohDuipRgDQjKBZujfvYKsnEpX
+   KzYndNKpVso8g57HnQvEtanBdzF9LCPAaV+9oVTs1ZgJTMBqaE3+lmEJx
+   0RK1VOcFEr9is6LcAm0QGQyxrYti5QI2qJW8WKvHWL8Gg75Htoc/D8eYw
+   x9jgYhDJz3EsE+WMiJT1gtIKVp6p4uXNDRHP5OMQd0RU6KtlI85cpP834
+   jCwxqk/HqJ2Mjjp0NIPYxlPBjJEdbCVXXMi81onCJphAAZLHcIdqlHTc2
+   /wUxVMQRKMHyNVmJ5Mnl2xv16LyrCLzWw3BTJMPQgAJyGaIR7FAIf3uaU
+   Q==;
+X-CSE-ConnectionGUID: tFwDa80wRiGEmQaFcLeg3g==
+X-CSE-MsgGUID: gefedjelQT2tMlxwmDdF3g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6495602"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6495602"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:17:18 -0800
+X-CSE-ConnectionGUID: mQ80a2aOR86WccqTkmI3wA==
+X-CSE-MsgGUID: fMmPrnPcTdy8AJLpOAidAA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19278631"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:17:13 -0800
+Date: Wed, 16 Dec 2026 11:17:10 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
-	Felix Maurer <fmaurer@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Neelima Muralidharan <neelima@ti.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Praneeth Bajjuri <praneeth@ti.com>,
-	Pratheesh Gangadhar TK <pratheesh@ti.com>,
-	Richard Cochran <richardcochran@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
 	Simon Horman <horms@kernel.org>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Eric Dumazet <edumazet@kernel.org>
-Subject: [PATCH net-next v16 8/8] selftests: hsr: Add test for the inline PTP header on HSR
-Date: Wed, 16 Dec 2026 10:09:17 +0100
-Message-ID: <20261216-hsr_ptp-v16-8-4e49015e0e14@linutronix.de>
-In-Reply-To: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
-References: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
+ target a unique name
+Message-ID: <ayJXFtReS0gBtPGd@ashevche-desk.local>
+References: <cover.1797363782.git.chris@chrisdown.name>
+ <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+ <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+ <ayJKpBwWfTEwUjnf@chrisdown.name>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,767 +94,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJKpBwWfTEwUjnf@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-This test verifies the inline header which is used by HSR stack with the
-ether type ETH_P_1588.
-The HSR stack needs to recognize this header, strip it and send the
-requested packet only on the requested port.
+On Wed, Dec 16, 2026 at 08:24:04AM +0000, Chris Down wrote:
+> Andy Shevchenko writes:
+> >> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
+> >> -	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
+> >> -		 name);
+> >
+> >Is this a potential ABI breakage?
+> 
+> Not really, since netcons_<name> only came in with 0d97bae9abbe
+> ("netconsole: register one console per target"), which is in net-next and
+> hasn't been in a release yet. In every release so far the console has been
+> netcon0 (or netcon_ext0 for extended targets), and 0d97bae9abbe already
+> changed that. So as long as this lands in the same release as 0d97bae9abbe,
+> users go straight from netcon0 to netcons_<index>.
 
-This test needs a HSR device and the two slave devices passed. It will
-will send a sample PTP packet with this inline header, requesting one of
-the ports combining with and without the HSR header. A total of four
-packets is sent.
-The test checks both ports devices for packets and complains if the
-packet was not observed on the expected port and/ or observed on the
-other port. The received content of the data is compared against the
-send data sample. If the HSR header was supplied it verifies the
-sequence number and the SRC-MAC of the received header if it matches.
+So, everything that depends on it from user space will be broken.
 
-Suggested-by: Felix Maurer <fmaurer@redhat.com>
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- MAINTAINERS                                    |   1 +
- tools/include/uapi/linux/hsr_ptp.h             |  36 ++
- tools/testing/selftests/net/hsr/.gitignore     |   1 +
- tools/testing/selftests/net/hsr/Makefile       |   5 +
- tools/testing/selftests/net/hsr/hsr_ptp.sh     | 113 ++++++
- tools/testing/selftests/net/hsr/hsr_ptp_test.c | 496 +++++++++++++++++++++=
-++++
- 6 files changed, 652 insertions(+)
+> There's also not much that could depend on the name.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2c0d21cf67ecf..f7198884d3b02 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12300,6 +12300,7 @@ L:	netdev@vger.kernel.org
- S:	Orphan
- F:	include/uapi/linux/hsr_ptp.h
- F:	net/hsr/
-+F:	tools/include/uapi/linux/hsr_ptp.h
- F:	tools/testing/selftests/net/hsr/
-=20
- HT16K33 LED CONTROLLER DRIVER
-diff --git a/tools/include/uapi/linux/hsr_ptp.h b/tools/include/uapi/linux/=
-hsr_ptp.h
-new file mode 100644
-index 0000000000000..ed167d9299711
---- /dev/null
-+++ b/tools/include/uapi/linux/hsr_ptp.h
-@@ -0,0 +1,36 @@
-+/* SPDX-License-Identifier: GPL-2.0+ WITH Linux-syscall-note */
-+#ifndef __UAPI_HSR_PTP_H
-+#define __UAPI_HSR_PTP_H
-+
-+#include <linux/types.h>
-+
-+#define HSR_INLINE_HDR  0xaf485352
-+#define HSR_INLINE_HDR_PORT_A	1
-+#define HSR_INLINE_HDR_PORT_B	2
-+
-+/**
-+ * struct hsr_inline_header - An inline header to pass HSR options
-+ * @req_tx_port: The port on which the packet should be sent. Must be
-+ *		HSR_INLINE_HDR_PORT_A or HSR_INLINE_HDR_PORT_B
-+ * @has_hsr_header: True if the packet already contains a HSR header. In
-+ *		this case the stack will not prepend the header of the system.
-+ *		Otherwise false.
-+ * @__pad0: Must be zero initialized as part of the data structure.
-+ * @magic: Fix, has to be htonl(HSR_INLINE_HDR)
-+ * @__pad1: Must be zero initialized as part of the data structure.
-+ * @eth_type: Fix, has to be htons(ETH_P_1588)
-+ *
-+ * This header prepended before a PTP packet selecting the HSR port on whi=
-ch the
-+ * packet should be sent and if it already contains a HSR header or if the
-+ * system must prepend one.
-+ */
-+struct hsr_inline_header {
-+	__u8 req_tx_port;
-+	__u8 has_hsr_header;
-+	__be32 __pad0;
-+	__be32 magic;
-+	__be16 __pad1;
-+	__be16 eth_type;
-+} __attribute__ ((packed));
-+
-+#endif
-diff --git a/tools/testing/selftests/net/hsr/.gitignore b/tools/testing/sel=
-ftests/net/hsr/.gitignore
-new file mode 100644
-index 0000000000000..849eecb84c974
---- /dev/null
-+++ b/tools/testing/selftests/net/hsr/.gitignore
-@@ -0,0 +1 @@
-+hsr_ptp_test
-diff --git a/tools/testing/selftests/net/hsr/Makefile b/tools/testing/selft=
-ests/net/hsr/Makefile
-index 2150e487ac7d7..512ccf61b6652 100644
---- a/tools/testing/selftests/net/hsr/Makefile
-+++ b/tools/testing/selftests/net/hsr/Makefile
-@@ -2,9 +2,12 @@
-=20
- top_srcdir =3D ../../../../..
-=20
-+CFLAGS +=3D -Wall -Wl,--no-as-needed -O2 -g $(TOOLS_INCLUDES)
-+
- TEST_PROGS :=3D \
- 	hsr_ping.sh \
- 	hsr_prp_redbox.sh \
-+	hsr_ptp.sh \
- 	hsr_redbox.sh \
- 	link_faults.sh \
- 	prp_ping.sh \
-@@ -12,4 +15,6 @@ TEST_PROGS :=3D \
-=20
- TEST_FILES +=3D hsr_common.sh
-=20
-+TEST_GEN_FILES :=3D hsr_ptp_test
-+
- include ../../lib.mk
-diff --git a/tools/testing/selftests/net/hsr/hsr_ptp.sh b/tools/testing/sel=
-ftests/net/hsr/hsr_ptp.sh
-new file mode 100755
-index 0000000000000..11866f1725f6a
---- /dev/null
-+++ b/tools/testing/selftests/net/hsr/hsr_ptp.sh
-@@ -0,0 +1,113 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+source ./hsr_common.sh
-+
-+optstring=3D"h"
-+usage() {
-+	echo "Usage: $0"
-+}
-+
-+while getopts "$optstring" option;do
-+	case "$option" in
-+	"h")
-+		usage "$0"
-+		exit 0
-+		;;
-+	"?")
-+		usage "$0"
-+		exit 1
-+		;;
-+esac
-+done
-+
-+# shellcheck disable=3DSC2154
-+# ns1=E2=80=A6ns3 are set via setup_ns which is not recognized.
-+
-+setup_hsr_interfaces()
-+{
-+	local HSRv=3D"$1"
-+
-+	echo "INFO: Preparing interfaces for HSRv${HSRv}."
-+# Three HSR nodes. Each node has one link to each of its neighbour, two li=
-nks in total.
-+
-+#    ns1eth1 ----- ns2eth1
-+#      hsr1         hsr2
-+#    ns1eth2       ns2eth2
-+#       |            |
-+#    ns3eth1      ns3eth2
-+#           \    /
-+#            hsr3
-+#
-+	# Interfaces
-+	ip link add ns1eth1 netns "$ns1" type veth peer name ns2eth1 netns "$ns2"
-+	ip link add ns1eth2 netns "$ns1" type veth peer name ns3eth1 netns "$ns3"
-+	ip link add ns3eth2 netns "$ns3" type veth peer name ns2eth2 netns "$ns2"
-+
-+	# HSRv0/1
-+	ip -net "$ns1" link add name hsr1 type hsr slave1 ns1eth1 \
-+		slave2 ns1eth2 supervision 45 version "$HSRv" proto 0
-+	ip -net "$ns2" link add name hsr2 type hsr slave1 ns2eth1 \
-+		slave2 ns2eth2 supervision 45 version "$HSRv" proto 0
-+	ip -net "$ns3" link add name hsr3 type hsr slave1 ns3eth1 \
-+		slave2 ns3eth2 supervision 45 version "$HSRv" proto 0
-+
-+	# IP for HSR
-+	ip -net "$ns1" addr add 100.64.0.1/24 dev hsr1
-+	ip -net "$ns1" addr add dead:beef:0::1/64 dev hsr1 nodad
-+	ip -net "$ns2" addr add 100.64.0.2/24 dev hsr2
-+	ip -net "$ns2" addr add dead:beef:0::2/64 dev hsr2 nodad
-+	ip -net "$ns3" addr add 100.64.0.3/24 dev hsr3
-+	ip -net "$ns3" addr add dead:beef:0::3/64 dev hsr3 nodad
-+
-+	ip -net "$ns1" link set address 00:11:22:00:01:01 dev ns1eth1
-+	ip -net "$ns1" link set address 00:11:22:00:01:02 dev ns1eth2
-+
-+	ip -net "$ns2" link set address 00:11:22:00:02:01 dev ns2eth1
-+	ip -net "$ns2" link set address 00:11:22:00:02:02 dev ns2eth2
-+
-+	ip -net "$ns3" link set address 00:11:22:00:03:01 dev ns3eth1
-+	ip -net "$ns3" link set address 00:11:22:00:03:02 dev ns3eth2
-+
-+	# All Links up
-+	ip -net "$ns1" link set ns1eth1 up
-+	ip -net "$ns1" link set ns1eth2 up
-+	ip -net "$ns1" link set hsr1 up
-+
-+	ip -net "$ns2" link set ns2eth1 up
-+	ip -net "$ns2" link set ns2eth2 up
-+	ip -net "$ns2" link set hsr2 up
-+
-+	ip -net "$ns3" link set ns3eth1 up
-+	ip -net "$ns3" link set ns3eth2 up
-+	ip -net "$ns3" link set hsr3 up
-+
-+	# A safety delay to ensure the link is up
-+	sleep 1
-+}
-+
-+run_ptp_hdr_tests()
-+{
-+	echo "INFO: Running PTP-header tests."
-+
-+	ip netns exec "$ns1" ./hsr_ptp_test -H hsr1 -A ns1eth1 -B ns1eth2
-+	ret=3D$?
-+	stop_if_error "PTP header test failed (ns1)."
-+
-+	ip netns exec "$ns2" ./hsr_ptp_test -H hsr2 -A ns2eth1 -B ns2eth2
-+	ret=3D$?
-+	stop_if_error "PTP header test failed (ns2)."
-+
-+	ip netns exec "$ns3" ./hsr_ptp_test -H hsr3 -A ns3eth1 -B ns3eth2
-+	ret=3D$?
-+	stop_if_error "PTP header test failed (ns3)."
-+}
-+
-+check_prerequisites
-+trap cleanup_all_ns EXIT
-+
-+setup_ns ns1 ns2 ns3
-+setup_hsr_interfaces 1
-+run_ptp_hdr_tests
-+
-+exit $ret
-diff --git a/tools/testing/selftests/net/hsr/hsr_ptp_test.c b/tools/testing=
-/selftests/net/hsr/hsr_ptp_test.c
-new file mode 100644
-index 0000000000000..64a75d766a338
---- /dev/null
-+++ b/tools/testing/selftests/net/hsr/hsr_ptp_test.c
-@@ -0,0 +1,496 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Simple test to verify the usage of the inline header used for HSR with
-+ * ether type ETH_P_1588.
-+ * The inline header has to be stripped, the sent packet must only appear =
-on the
-+ * specified port and the interface needs to accept a foreign HSR header a=
-nd
-+ * prepend its own header.
-+ *
-+ * Socket handling inspired by raw.c from linuxptp.
-+ *
-+ */
-+#include <poll.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include <linux/types.h>
-+#include <linux/hsr_ptp.h>
-+#include <linux/if_ether.h>
-+#include <net/if.h>
-+#include <netinet/in.h>
-+#include <netpacket/packet.h>
-+#include <sys/ioctl.h>
-+
-+#define MSEC_TO_NSEC(_x)	(_x * 1000000)
-+#define USEC_PER_SEC		1000000
-+#define NSEC_PER_SEC		1000000000
-+
-+#ifndef __packed
-+#define __packed __attribute__((packed))
-+#endif
-+
-+#define MAC_LEN  6
-+typedef uint8_t eth_addr[MAC_LEN];
-+
-+struct eth_hdr {
-+	eth_addr dst;
-+	eth_addr src;
-+	uint16_t type;
-+} __packed;
-+
-+struct hsr_hdr {
-+	eth_addr dst;
-+	eth_addr src;
-+	uint16_t type;
-+	uint16_t pathid_and_LSDU_size;
-+	uint16_t sequence_nr;
-+	uint16_t encap_type;
-+} __packed;
-+
-+struct hsr_meta_header {
-+	struct hsr_inline_header hsr_opt;
-+	union {
-+		struct hsr_hdr hsr_hdr;
-+		struct eth_hdr eth_hdr;
-+	};
-+} __packed;
-+
-+static uint8_t ptp_packet[] =3D {
-+	0x00, 0x12, 0x00, 0x2c, 0x00, 0x00, 0x02, 0x00,  0x00, 0x00, 0x00, 0x00, =
-0x00, 0x00, 0x00, 0x00,
-+	0x00, 0x00, 0x00, 0x00, 0x88, 0x88, 0x88, 0x88,  0x88, 0x88, 0x88, 0x88, =
-0x00, 0x01, 0x00, 0x01,
-+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  0x00, 0x00, 0x00, 0x00, =
-0x00, 0x00,
-+};
-+
-+static uint8_t p2p_dst_mac[MAC_LEN] =3D {
-+	0x01, 0x80, 0xc2, 0x00, 0x00, 0x0e
-+};
-+
-+static uint8_t slave_mac_addr[MAC_LEN];
-+static int32_t fd_slaveA =3D -1;
-+static int32_t fd_slaveB =3D -1;
-+static int32_t fd_hsr =3D -1;
-+static uint16_t hsr_seq =3D 37;
-+
-+static void tsnorm(struct timespec *ts)
-+{
-+	while (ts->tv_nsec >=3D NSEC_PER_SEC) {
-+		ts->tv_nsec -=3D NSEC_PER_SEC;
-+		ts->tv_sec++;
-+	}
-+}
-+
-+static int64_t calcdiff(struct timespec t1, struct timespec t2)
-+{
-+	int64_t diff =3D USEC_PER_SEC * (long long)((int) t1.tv_sec - (int) t2.tv=
-_sec);
-+
-+	diff +=3D ((int) t1.tv_nsec - (int) t2.tv_nsec) / 1000;
-+	return diff;
-+}
-+
-+static int tsgreater(struct timespec *a, struct timespec *b)
-+{
-+	return ((a->tv_sec > b->tv_sec) ||
-+		(a->tv_sec =3D=3D b->tv_sec && a->tv_nsec > b->tv_nsec));
-+}
-+
-+static int sk_interface_index(int fd, const char *name)
-+{
-+	struct ifreq ifreq;
-+	int32_t err;
-+
-+	memset(&ifreq, 0, sizeof(ifreq));
-+	strncpy(ifreq.ifr_name, name, sizeof(ifreq.ifr_name) - 1);
-+	err =3D ioctl(fd, SIOCGIFINDEX, &ifreq);
-+	if (err < 0) {
-+		printf("ioctl SIOCGIFINDEX failed: %m\n");
-+		return err;
-+	}
-+	return ifreq.ifr_ifindex;
-+}
-+
-+static int open_socket(const char *name)
-+{
-+	struct sockaddr_ll addr;
-+	int32_t fd, index;
-+
-+	fd =3D socket(AF_PACKET, SOCK_RAW, 0);
-+	if (fd < 0) {
-+		printf("socket failed: %m\n");
-+		goto err;
-+	}
-+	index =3D sk_interface_index(fd, name);
-+	if (index < 0)
-+		goto err;
-+
-+	memset(&addr, 0, sizeof(addr));
-+	addr.sll_ifindex =3D index;
-+	addr.sll_family =3D AF_PACKET;
-+	addr.sll_protocol =3D htons(ETH_P_ALL);
-+	if (bind(fd, (struct sockaddr *) &addr, sizeof(addr))) {
-+		printf("bind failed: %m\n");
-+		goto err;
-+	}
-+	if (setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE, name, strlen(name))) {
-+		printf("setsockopt SO_BINDTODEVICE failed: %m\n");
-+		goto err;
-+	}
-+
-+	return fd;
-+err:
-+	if (fd >=3D 0)
-+		close(fd);
-+	return -1;
-+}
-+
-+static int sk_interface_macaddr(const char *name)
-+{
-+	struct ifreq ifreq;
-+	int32_t err, fd;
-+
-+	memset(&ifreq, 0, sizeof(ifreq));
-+	strncpy(ifreq.ifr_name, name, sizeof(ifreq.ifr_name) - 1);
-+
-+	fd =3D socket(PF_INET, SOCK_DGRAM, IPPROTO_UDP);
-+	if (fd < 0) {
-+		printf("socket failed: %m\n");
-+		return -1;
-+	}
-+
-+	err =3D ioctl(fd, SIOCGIFHWADDR, &ifreq);
-+	if (err < 0) {
-+		printf("ioctl SIOCGIFHWADDR failed: %m\n");
-+		close(fd);
-+		return -1;
-+	}
-+
-+	close(fd);
-+
-+	memcpy(slave_mac_addr, &ifreq.ifr_hwaddr.sa_data, MAC_LEN);
-+	return 0;
-+}
-+
-+static int raw_open(const char *hsr_dev, const char *slaveA_dev, const cha=
-r *slaveB_dev)
-+{
-+
-+	if (sk_interface_macaddr(slaveA_dev))
-+		goto err;
-+
-+	fd_slaveA =3D open_socket(slaveA_dev);
-+	if (fd_slaveA < 0)
-+		goto err;
-+
-+	fd_slaveB =3D open_socket(slaveB_dev);
-+	if (fd_slaveB < 0)
-+		goto err;
-+
-+	fd_hsr =3D open_socket(hsr_dev);
-+	if (fd_hsr < 0)
-+		goto err;
-+
-+	return 0;
-+
-+err:
-+	if (fd_slaveA >=3D 0)
-+		close(fd_slaveA);
-+	if (fd_slaveB >=3D 0)
-+		close(fd_slaveB);
-+	if (fd_hsr >=3D 0)
-+		close(fd_hsr);
-+
-+	return -1;
-+}
-+
-+static int sk_receive(int fd, void *buf, int buflen)
-+{
-+	struct iovec iov =3D { buf, buflen };
-+	uint8_t control[256];
-+	int32_t cnt =3D 0;
-+	struct msghdr msg;
-+
-+	memset(control, 0, sizeof(control));
-+	memset(&msg, 0, sizeof(msg));
-+
-+	msg.msg_iov =3D &iov;
-+	msg.msg_iovlen =3D 1;
-+	msg.msg_control =3D control;
-+	msg.msg_controllen =3D sizeof(control);
-+
-+	cnt =3D recvmsg(fd, &msg, MSG_DONTWAIT);
-+	if (cnt < 0)
-+		return 0;
-+	return cnt;
-+}
-+
-+static int raw_recv(int fd, bool fwd_hsr, void *sample, int sample_len)
-+{
-+	struct timespec now, end;
-+	struct hsr_hdr *hsr_hdr;
-+	uint8_t buf[1500];
-+	int32_t cnt;
-+
-+	/* The packet is expected to arrive within 100ms. HSR will send hello
-+	 * packets so there an end time and poll() will wait until this point.
-+	 */
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	end =3D now;
-+	end.tv_nsec +=3D MSEC_TO_NSEC(100);
-+	tsnorm(&end);
-+again:
-+
-+	cnt =3D sk_receive(fd, buf, sizeof(buf));
-+	if (cnt =3D=3D 0) {
-+		int64_t sleep_time;
-+		struct pollfd pfd;
-+		int ret;
-+
-+		clock_gettime(CLOCK_MONOTONIC, &now);
-+		if (tsgreater(&now, &end))
-+			return 0;
-+
-+		sleep_time =3D calcdiff(end, now) / 1000;
-+		if (sleep_time <=3D 0)
-+			return 0;
-+
-+		pfd.fd =3D fd;
-+		pfd.events =3D POLLIN;
-+		ret =3D poll(&pfd, 1, sleep_time);
-+		if (ret <=3D 0)
-+			return ret;
-+		goto again;
-+	}
-+
-+	if (cnt < sizeof(struct hsr_hdr))
-+		goto again;
-+
-+	hsr_hdr =3D (void *)buf;
-+	/* Embedded magic packet passed? */
-+	if (hsr_hdr->type =3D=3D htons(ETH_P_1588)) {
-+		struct hsr_inline_header *hsr_opt =3D (void *)buf;
-+
-+		if (hsr_opt->magic =3D=3D htonl(HSR_INLINE_HDR)) {
-+			printf("Error: Found HSR_INLINE_HDR\n");
-+			return -1;
-+		}
-+	}
-+	/* Assuming it is *our* network and nobody but the test here sends
-+	 * packets to p2p_dst_mac. Therefore any received packet needs to be
-+	 * ours and every mismatch is considered as error.
-+	 */
-+	if (memcmp(hsr_hdr->dst, p2p_dst_mac, MAC_LEN))
-+		goto again;
-+
-+	if (hsr_hdr->type !=3D htons(ETH_P_HSR)) {
-+		printf("Error: Unexpected ether type: 0x%x\n", ntohs(hsr_hdr->type));
-+		return -1;
-+	}
-+
-+	if (hsr_hdr->encap_type !=3D htons(ETH_P_1588)) {
-+		printf("Error: Unexpected encapsulated type: 0x%x\n",
-+		       ntohs(hsr_hdr->encap_type));
-+		return -1;
-+	}
-+
-+	if (fwd_hsr) {
-+		if (hsr_hdr->sequence_nr !=3D htons(hsr_seq - 1)) {
-+			printf("Error: Packet has wrong seq nr, %d vs %d.\n",
-+			       ntohs(hsr_hdr->sequence_nr), hsr_seq - 1);
-+			return -1;
-+		}
-+		/* Undo the SRC MAC change in pkt_send() */
-+		hsr_hdr->src[3] ^=3D 0x21;
-+		if (memcmp(hsr_hdr->src, slave_mac_addr, MAC_LEN)) {
-+			printf("Error: Packet has wrong SRC-MAC\n");
-+			return -1;
-+		}
-+	}
-+
-+	if (cnt < sizeof(struct hsr_hdr) + sample_len) {
-+		printf("Error: Packet %d is too small for data check\n", cnt);
-+		return -1;
-+	}
-+
-+	if (!memcmp(&buf[sizeof(struct hsr_hdr)], sample, sample_len))
-+		return 1;
-+
-+	printf("Error: Packet did not match the sample\n");
-+	return -1;
-+}
-+
-+static int recv_verify(int port, bool fwd_hsr, void *sample, int sample_le=
-n)
-+{
-+	int32_t error =3D 0;
-+	int32_t ret;
-+
-+	ret =3D raw_recv(fd_slaveA, fwd_hsr, sample, sample_len);
-+	if (ret < 0)
-+		return ret;
-+	if (port =3D=3D HSR_INLINE_HDR_PORT_A && ret =3D=3D 0) {
-+		printf("Error: Missing packet on portA\n");
-+		error =3D 1;
-+	}
-+	if (port =3D=3D HSR_INLINE_HDR_PORT_B && ret =3D=3D 1) {
-+		printf("Error: Not expecting packet on portA\n");
-+		error =3D 1;
-+	}
-+
-+	ret =3D raw_recv(fd_slaveB, fwd_hsr, sample, sample_len);
-+	if (ret < 0)
-+		return ret;
-+	if (port =3D=3D HSR_INLINE_HDR_PORT_B && ret =3D=3D 0) {
-+		printf("Error: Missing packet on portB\n");
-+		error =3D 1;
-+	}
-+	if (port =3D=3D HSR_INLINE_HDR_PORT_A && ret =3D=3D 1) {
-+		printf("Error: Not expecting packet on portB\n");
-+		error =3D 1;
-+	}
-+	return error;
-+}
-+
-+static int32_t pkt_send(int port, bool hsr_hdr, void *data, int data_len)
-+{
-+	struct hsr_meta_header *hdr;
-+	uint8_t packet[200];
-+	ssize_t cnt;
-+	size_t len;
-+
-+	memset(packet, 0, sizeof(packet));
-+
-+	len =3D sizeof(struct hsr_inline_header);
-+	hdr =3D (struct hsr_meta_header *)packet;
-+	memset(&hdr->hsr_opt, 0, sizeof(hdr->hsr_opt));
-+	hdr->hsr_opt.magic =3D htonl(HSR_INLINE_HDR);
-+	hdr->hsr_opt.eth_type =3D htons(ETH_P_1588);
-+	if (port !=3D HSR_INLINE_HDR_PORT_A && port !=3D HSR_INLINE_HDR_PORT_B) {
-+		printf("Wrong port requested\n");
-+		return -1;
-+	}
-+	hdr->hsr_opt.req_tx_port =3D port;
-+
-+	if (hsr_hdr) {
-+		uint16_t pathid_size;
-+
-+		len +=3D sizeof(struct hsr_hdr);
-+		memcpy(&packet[len], data, data_len);
-+
-+		hdr->hsr_opt.has_hsr_header =3D 1;
-+
-+		memcpy(&hdr->hsr_hdr.dst, p2p_dst_mac, MAC_LEN);
-+		memcpy(&hdr->hsr_hdr.src, slave_mac_addr, MAC_LEN);
-+		/* Flip a bit in SRC MAC addr so it does not look like hosts */
-+		hdr->hsr_hdr.src[3] ^=3D 0x21;
-+
-+		hdr->hsr_hdr.type =3D htons(ETH_P_HSR);
-+		hdr->hsr_hdr.sequence_nr =3D htons(hsr_seq++);
-+		hdr->hsr_hdr.encap_type =3D htons(ETH_P_1588);
-+
-+		/* The resulting packet must be alteast 66 bytes */
-+		if (data_len + sizeof(struct hsr_hdr) < 66)
-+			data_len =3D 66 - sizeof(struct hsr_hdr);
-+
-+		pathid_size =3D data_len + sizeof(struct hsr_hdr) - sizeof(struct eth_hd=
-r);
-+		pathid_size |=3D (port - 1) << 12;
-+
-+		hdr->hsr_hdr.pathid_and_LSDU_size =3D htons(pathid_size);
-+	} else {
-+		len +=3D sizeof(struct eth_hdr);
-+		hdr->hsr_opt.has_hsr_header =3D 0;
-+
-+		memcpy(&hdr->eth_hdr.dst, p2p_dst_mac, MAC_LEN);
-+		memcpy(&hdr->eth_hdr.src, slave_mac_addr, MAC_LEN);
-+		hdr->eth_hdr.type =3D htons(ETH_P_1588);
-+
-+		memcpy(&packet[len], data, data_len);
-+	}
-+
-+	cnt =3D send(fd_hsr, packet, len + data_len, 0);
-+	if (cnt < 1)
-+		return -1;
-+
-+	return cnt;
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	char *slaveA =3D NULL, *slaveB =3D NULL, *hsr_dev =3D NULL;
-+	char *msg_mode;
-+	int opt;
-+
-+	while ((opt =3D getopt(argc, argv, "A:B:H:")) !=3D -1) {
-+		switch (opt) {
-+		case 'A':
-+			slaveA =3D strdup(optarg);
-+			break;
-+
-+		case 'B':
-+			slaveB =3D strdup(optarg);
-+			break;
-+
-+		case 'H':
-+			hsr_dev =3D strdup(optarg);
-+			break;
-+		default: /* '?' */
-+			fprintf(stderr, "Usage: %s -A slaveA -B slaveB -H hsr_device\n",
-+				argv[0]);
-+			exit(EXIT_FAILURE);
-+		}
-+	}
-+
-+	if (!slaveA || !slaveB || !hsr_dev) {
-+		fprintf(stderr, "Missing network devices\n");
-+		exit(EXIT_FAILURE);
-+	}
-+
-+	if (raw_open(hsr_dev, slaveA, slaveB) < 0)
-+		return EXIT_FAILURE;
-+
-+	msg_mode =3D "PortA, no-hsr-header";
-+	if (pkt_send(HSR_INLINE_HDR_PORT_A, false, ptp_packet, sizeof(ptp_packet)=
-) < 0) {
-+		printf("Sending failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+	if (recv_verify(HSR_INLINE_HDR_PORT_A, false, ptp_packet, sizeof(ptp_pack=
-et))) {
-+		printf("Verify failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+
-+	ptp_packet[16 + 4]++;
-+	msg_mode =3D "PortB, no-hsr-header";
-+	if (pkt_send(HSR_INLINE_HDR_PORT_B, false, ptp_packet, sizeof(ptp_packet)=
-) < 0) {
-+		printf("Sending failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+	if (recv_verify(HSR_INLINE_HDR_PORT_B, false, ptp_packet, sizeof(ptp_pack=
-et))) {
-+		printf("Verify failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+
-+	ptp_packet[16 + 4]++;
-+	msg_mode =3D "PortA, hsr-header";
-+	if (pkt_send(HSR_INLINE_HDR_PORT_A, true, ptp_packet, sizeof(ptp_packet))=
- < 0) {
-+		printf("Sending failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+	if (recv_verify(HSR_INLINE_HDR_PORT_A, true, ptp_packet, sizeof(ptp_packe=
-t))) {
-+		printf("Verify failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+
-+	ptp_packet[16 + 4]++;
-+	msg_mode =3D "PortB, hsr-header";
-+	if (pkt_send(HSR_INLINE_HDR_PORT_B, true, ptp_packet, sizeof(ptp_packet))=
- < 0) {
-+		printf("Sending failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+	if (recv_verify(HSR_INLINE_HDR_PORT_B, true, ptp_packet, sizeof(ptp_packe=
-t))) {
-+		printf("Verify failed: %s\n", msg_mode);
-+		return EXIT_FAILURE;
-+	}
-+
-+	return EXIT_SUCCESS;
-+}
+While I agree on this, strictly speaking any change in /proc and/or /sys is
+ABI breakage (or extension which has to be prepared in userspace). So from
+user's point of view it might break some custom scripts. I have no objection
+against the change, but at bare minimum the cover letter should describe
+potential issues with it being applied.
 
---=20
-2.55.0
+> netconsole's consoles
+> are enabled without any console= matching logic and they have no tty behind
+> them, so this only really shows up in:
+> 
+> 1. /proc/consoles
+> 2. the "console [...] enabled" message
+> 3. the name of the printer thread
+> 
+> The first thing to use it as a key would be /sys/class/console from my
+> per-console loglevel series (which (unfortunately!) isn't merged), so now
+> is the time rather than later.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
