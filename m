@@ -1,94 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401863;
-	b=lyMVEjR7FSs/Nu2hUptSi4WeGTbStLpwaqoiCSoeAuBs10zooNHQZaq2kJOxOrzk1VtN
-	 daz4UclCksJeKld0bGRGURJ1RmR6mQoAZVN/xObjv0BGUgx2NoLV6PaUoMzCspRWVcZiO
-	 NJgjgxpzdF1cQhJcUQO+t8sw4+yUU3Q3rhUx1qMPNOrnT3+d/gTZmY82DXsrayh8op+1v
-	 71/KZ5roK0RAMV3ANy+TvzQCy5CcMKvDPhuIFpIVYtRTi8KpPe4bhWAo5xeyxNBcEDnvZ
-	 Ik0d9VGrAeUKBBGnnUDTFMfj8/6t4l9WbGnyxYu/HF4BLaNveD1e8JrbhkcFvJXLrGw==
+	t=1797402098;
+	b=lk7zOmZe3BB1Xc2PVRacAo6o87Cw5QIQk8YY/LmKwPLc1uabHOU3rj57XSC8iq0MRTGq
+	 dxTAyyoKldtc7vMY52X2yGI+Z+xefrTRHkukqUWO2AO678dTl8E3Az9fPggoqK2RPVCTN
+	 QkQy0gJZrHWaJNx2LT7jz0GuGHpeODN1tY41JhpecA8LQoX4X3t4fXpzVV5ECn/Z0UYi+
+	 nxXrIrVJEsIIbR4MzAS3Quyl/qRhTnwqyQ5gN7l97zgjFL9FN3FQPudXpk/6OK+ZY5Ufb
+	 JtG2UUywgmyEVsdK2C/Zr51H/pQHdPk+eGEfYs0UPtcIPdaNQKyV4U+qVQXGbOlGjTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EGyKFwIlrAXas17xocKLwhXqe8e5tb60IkjErlFgHnc=;
-	b=YbyZcAck7IPNY4x4KHZXlan2kvIlHtP0WWlAoKOAjNCTIiHY3Pn00RFPUkFCBuTl9MaQ
-	 5cYHUQn5YDRZKuHy2fUoPRaSD+Z+uxoeEj4RAv6SmGWYrZzjTpEfkDUoGR5MUWOw86rap
-	 gMYabPY31Oi+dTlUWMESyHp7FMpNyrTi3RIcz5P9dk26MoetTexbvtr17jFtGP/k85wgH
-	 cwl65S3vpw/rEW2sdmvlGTh6VIBgZSPSo5JIMTQhG493Wyq4Zc4EWXc6/1nMu4gN1s2rx
-	 dQoA3psOQM6p1bYexz5ZTIiVdNBY41sL2+X6FwMRNvcdV0v6yTaTHqCEF8Jl0daYNOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402098;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=h5YGrUi2BZQoJAdIO53k42QfLQisuXge7h/B0qDXShw=;
+	b=5ovpR7gM6QCIFocPwHsmXUeT0b7WHDMVeuuRIT5aAbfFfWprGMzwHnP7f7UwOsaT9lB1
+	 qxuNdwSOmtlqQjOeOR92DTwuzW3rziD5pLRMkd/P8SxqcEfa3dmWxdsXplP6X+chZsinc
+	 tKD5qKcT+N29aatijBFUq3v9bjl4WS/8Ah4zzb+ejqys+WA4TNB1JjhUZEAsW/flqPgc9
+	 7tDufsGsmwR/7aq7H6DgKoU3UAH0qwAaCa7z6vER7glaF2YbAiQKYcqrDVdDhzie6qhyQ
+	 4f4+r5oRmqfsXYlfpWH3OUM00pEHRwNHuZz8ZoU8JHKv1D9kkAy+0FubEyP/FoR+Lew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iyPsGcef;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqeK6AfF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834A9606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB686606A31D;
+	Wed, 16 Dec 2026 06:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iyPsGcef
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1463405a91.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:17:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401863; x=1798006663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EGyKFwIlrAXas17xocKLwhXqe8e5tb60IkjErlFgHnc=;
-        b=iyPsGcefzY2oLOhDglXykXV03EdXKA8kJJdIsMLX2ktvQu0+kOqMJZtinbAGowX+Ry
-         Ip+zeFcRB6EH5DQOfGXCjayh6PDni3b/AOZNQIXToRCSU/nfLX70X22ZmFQKvStCjmEL
-         4ZBAznS6L8zH5QHQCDuVjjbhqMlL1ZdB9Q/2fsNWAyxJAA5FSyErQfy2xk7BuXFOHxc2
-         KUFb0KMxpRtpprV6P/HTsqreUNVvMIif0ZcREUgo9yDaI7IQ7hPX8g15MZaG6GzJX4dO
-         H33fbkJuEmZBEVRLnomz1EXshcX19om2eT4LLquaq5PURd9ehFTjlIvTb5sGOhMoPdQ9
-         5ISQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401863; x=1798006663;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EGyKFwIlrAXas17xocKLwhXqe8e5tb60IkjErlFgHnc=;
-        b=dRAbjzvRdLQTcixZ4VTnCttB+/89XkOv8qBxxFaFRXMdsi8NKFM0ivk7XHvN9qcuJC
-         7HojX/1Z2M1rK533IZlZLZGOBTcHmQekQjyoFcWY1OsomRqzHnn/viYmaBIFa6QnzaEk
-         d8PIAxIehk+0j2mZiFCo+zn208S7Pdb66i1BO9qFWM+o2gXOn6xDF+KJ6xz4h++SjIxC
-         tz1xrQlGOE823/hbbqXy7DlAOYg3TTA9ZK6tHsV5IDod0f9RfF+HJWg0PP+PmAd4JSg6
-         8noCwcf54kENRTApywfsdIhKonGiMUL4/t3QWIQp8dzZuCC+RCVWOYADydv0rrVgD4Hi
-         zqmw==
-X-Gm-Message-State: AB4q+uGZhuo9hEEZPvbLMQXJkQu4HdoJZD9RL4GLK20Nh48sd8c7FKNj
-	mpG6CHnlDv1nz2oDBXccVb7RWpKaZtt6f3YwyyQQhxLd2v9DiFQwmVA8rPt7yyLRicCVWs1l7sa
-	yWXr/yoc=
-X-Gm-Gg: AZFdTZfwp/5OHULWBA2BeRSGCQTcElhTRnBIWgO9IF3J3dwQ4+ZyahGl65NaUBXGnaw
-	FmSKe75IiPwATAYD2j9SY0F86yJ0dOwsJv17dGD8Hp5cvggDXXWKebkdmA/v71j/0qXFxOUGuzw
-	Oiv5zoHA82FQEgHBuiNtDdJW2ji5ACsO8J5lOUBYc9bTOFi5e945WJdI7jX2zT3gdtew4ksAHsJ
-	V+DZRw0pCahWf61HGT58JiSfg/2K58NXaOqpdPO8pNGOQnFIfffRx0ZiOdfH98dE0g+pJYEcWDS
-	FWwBznhjklNNsipFf7XUI0lK95dHvu72K7itEOmbX9Z9y12vcChh/3FHYe9D2E3yundqQOVEkqD
-	C9Ag8fr5Q2GnVdpuVNPCUiFpOPSe/yHzVO7Z9P6qPFFHoitac2VgXlXhgJg7eG51MU00dtcPKwf
-	4H2Sz2aGT2MWWzWS5soyYEJDWDi91RXV0lGbvy/PCs+SpEr989Oo9T2lFAglAMjfC8x2wTfwu1U
-	YuBju/DbDI6vqX08/2q7oGcNXpTDmGdWFijpFRlTv32yhF2SPiklXa7uqcw2LFHqfTMqY6ZKauC
-	AvBE3mUrsWy2knx44F0AhiXPvcKcRzJd6xhap38jInie8StN9SD2dImk4ELsSvOTS7f1XdD+bl5
-	InCV7feCeQglzIZEo
-X-Received: by 2002:a17:90b:5347:b0:3b5:7d1d:8842 with SMTP id 98e67ed59e1d1-3b94c9f9a0dmr975308a91.40.1797401862796;
-        Tue, 15 Dec 2026 22:17:42 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm7901272a91.13.2026.12.15.22.17.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:17:42 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:17:39 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: z.szczesny@ziggi.pl
-Cc: netdev@vger.kernel.org
-Subject: Re: [RFC] net: centralized network port allocation and ownership
- management
-Message-ID: <20261215221739.6a1eeb66@phoenix.local>
-In-Reply-To: <3a984d65fa64265a7122d3f0bc683fd8@ziggi.pl>
-References: <3a984d65fa64265a7122d3f0bc683fd8@ziggi.pl>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqeK6AfF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13D991F01562;
+	Wed, 16 Dec 2026 06:21:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797402098;
+	bh=h5YGrUi2BZQoJAdIO53k42QfLQisuXge7h/B0qDXShw=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=kqeK6AfF2uN7R1V3QjTtRr2RSHu95nUt3Ro9/2OPyRVV1RoseulIzW+Wm+sfQwxHY
+	 iEYij4euuoIx3NumVGY6r0IeF+uCB/3Cf4X4VMNiGCkcn2yhfkwmK2ylNmRSquBREG
+	 HAHKeWmSdTx6MOaq8z+GQ2rO2wEoPM8uQI/gVFL4r2c1U2A57Pn1vSBKdathRNzeUC
+	 CB+VkGsRYCXTdJ8Sb9tEihcczHFsmG4wU3KAq43HKBJr9Yh6Icm1bDSi6/H3xolp24
+	 qjdcy+AyiaK7sEZ3rM32G4kKUhVZMGjecGR4qBNjs0tBRENkSndnR+mG4uHegXZwIf
+	 yFo65e3+Zs5Qw==
+Content-Type: multipart/mixed; boundary="===============4685393467154227912=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,83 +49,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Message-Id: <3b275892e0e16971a2c103aba3cafc96243f7e5b3d3314c4d2c7d5caaa5e459b@mail.kernel.org>
+In-Reply-To: <20261216054342.1697307-4-kuniyu@google.com>
+References: <20261216054342.1697307-4-kuniyu@google.com>
+Subject: Re: [PATCH v1 bpf 3/3] selftest: bpf: Parse 3WHS ACK for Passive TFO.
+From: bot+bpf-ci@kernel.org
+To: kuniyu@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
+Cc: edumazet@kernel.org,ncardwell@google.com,davem@davemloft.net,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,martin.lau@linux.dev,ameryhung@gmail.com,horms@kernel.org,kuniyu@google.com,kuni1840@gmail.com,bpf@vger.kernel.org,netdev@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 16 Dec 2026 06:21:35 +0000 (UTC)
+
+--===============4685393467154227912==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 18:46:01 +0100
-z.szczesny@ziggi.pl wrote:
+> selftest: bpf: Parse 3WHS ACK for Passive TFO.
 
-> Hello,
-> 
-> I would like to propose an architectural extension to the Linux 
-> networking subsystem: a centralized Network Port Manager (NPM).
-> 
-> The motivation is a relatively simple observation: Linux already manages 
-> network port allocation internally, but it does not provide a unified 
-> mechanism for managing port ownership, application-level allocation 
-> policies, and authorization.
-> 
-> Applications can independently request specific ports or rely on 
-> automatic ephemeral port allocation. The kernel prevents allocation 
-> conflicts, but administrators have no single authoritative interface for 
-> managing these allocations, identifying their owners, and controlling 
-> which applications are allowed to use them.
-> 
-> I believe this could be addressed by extending the existing kernel 
-> allocation infrastructure rather than introducing a separate networking 
-> stack.
+TL;DR: Test issue: wait_for_estab() polls only ~100 ms, but the client's
+delayed ACK may take up to 200 ms, so the new hdr_opt_tfo subtest may fail or
+be flaky.
 
-I understand kind of what you want but the problem is way more complex
-than your proposal and you can do most of it already.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+> --- a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
 
-The AI response was:
+[ ... ]
 
-This is a list of features without a problem statement. What concrete
-policy are you unable to express today? Almost everything here already
-exists.
+> +static int wait_for_estab(int fd)
+> +{
+> +	struct tcp_info info;
+> +	socklen_t len;
+> +	int i;
+> +
+> +	for (i = 0; i < 100; i++) {
+> +		len = sizeof(info);
+> +		if (getsockopt(fd, SOL_TCP, TCP_INFO, &info, &len))
+> +			return -1;
+> +		if (info.tcpi_state == TCP_ESTABLISHED)
+> +			return 0;
+> +		usleep(1000);
+> +	}
+> +
+> +	return -1;
+> +}
 
-Bind/connect policy per application:
-  cgroup BPF bind4/bind6/connect4/connect6/post_bind hooks.
-  systemd SocketBindAllow=/SocketBindDeny= is built on these.
+Can this loop time out before the 3WHS ACK arrives?  It waits only about
+100 ms (100 x usleep(1000)) for the passive TFO child to reach
+TCP_ESTABLISHED.
 
-Mandatory enforcement:
-  LSM socket_bind/socket_connect hooks, SELinux port labels
-  (name_bind, name_connect), Landlock TCP bind/connect rules, BPF LSM.
+fastopen_connect() does a blocking sendto(MSG_FASTOPEN), and settimeo()
+gives it a non-zero SO_SNDTIMEO.  So tcp_sendmsg_fastopen() ends up in
+inet_wait_for_connect() with sk_write_pending incremented:
 
-Registry:
-  The bind hash tables are the registry. inet_diag dumps them with
-  uid, cgroup id and socket cookie; ss -p adds the process.
+    sk->sk_write_pending += writebias;
+    while ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV)) {
+        release_sock(sk);
 
-Reservations:
-  ip_local_reserved_ports, ip_unprivileged_port_start,
-  CAP_NET_BIND_SERVICE, socket activation.
+The SYN-ACK is processed from that release_sock(), and
+tcp_rcv_synsent_state_process() sees sk_write_pending:
 
-You list most of these in section 6 and then say they are not unified,
-without naming anything they cannot do.
+    if (sk->sk_write_pending || ...) {
+        inet_csk_schedule_ack(sk);
+        tcp_enter_quickack_mode(sk, TCP_MAX_QUICKACKS);
+        tcp_reset_xmit_timer(sk, ICSK_TIME_DACK, TCP_DELACK_MAX, false);
+        goto consume;
+    }
 
-The model also has problems:
+All of "TFO" went out in the SYN, so the client has no data to carry the
+ACK.  The ACK is therefore held until the delayed-ACK timer fires,
+TCP_DELACK_MAX (HZ/5, 200 ms) after the SYN-ACK.
 
- - A socket does not have an owning process. File descriptors are
-   inherited across fork and passed over SCM_RIGHTS, so the process
-   identity recorded at allocation is stale immediately. The kernel
-   has no concept of "application" beyond uid, cgroup and LSM label.
+accept(), recv() and memcmp() take microseconds, so wait_for_estab() gives
+up after roughly 100 ms, before the ACK arrives and before the parse_hdr
+hook can run.  Would the subtest fail most of the time, or be flaky, even
+on a kernel with the preceding fixes?
 
- - Ephemeral ports are not exclusive resources. Uniqueness on connect
-   is the 4-tuple; one local port legitimately carries many
-   connections. A per-allocation record with timestamp and status
-   duplicates struct sock and puts new work in the connect hot path.
+The existing fastopen_estab() test in tcp_hdr_options.c doesn't hit this
+because it calls shutdown(), whose FIN carries the ACK.
 
- - Port conflicts between applications are already solved by network
-   namespaces.
+Could the test poll for well over 200 ms (for example 1-3 s), or use
+MSG_DONTWAIT or a non-blocking client socket so that tcp_send_ack() runs
+immediately?
 
- - Ports are also chosen without a socket bind: NAT port selection in
-   conntrack, kernel sockets (vxlan, wireguard, NFS). And TCP plus UDP
-   is not all of it: SCTP, MPTCP subflows, raw and packet sockets.
+[ ... ]
 
-A new in-kernel policy engine with a netlink daemon is not going to be
-accepted when the same policy can be done with BPF. If what is missing
-is a single admin tool that presents and configures all of this, that
-is a userspace project and needs no kernel changes.
 
-If there is a specific allocation path that the existing hooks do not
-see, send a patch for that hook.
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49730057614
+--===============4685393467154227912==--
