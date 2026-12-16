@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429761;
-	b=BLaOWl5AzaaQETatNoUj55xmlSJ9nHTJguS3bCPR8GWwDxT98YMOlpnKAcLB4LZZpyWA
-	 ldaNzylXkRa6ghjvM7t41s36v2TqovSG5+SFGKVonaL83lLtpV6SPlxICZQaihlq9WjQ8
-	 Y85mDsQRarMlP3LaTq8pDD9wF1NeWTB23KAr4HvsXBv6nPNnJGzowJ43svp2TUeBEgTDX
-	 1P9ohM14CjfADCprs7VNG/WxdJP8hcpcrIFleXyCembhjlz26uV18SBzk5DMpL0QmrTfQ
-	 7QxXug5HZRKDWM8QDcQV4BGPSkVXu4/ctrZCN7oPcnSF9A+m5ka7U+8uHKh2UBZp5Cw==
+	t=1797429820;
+	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
+	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
+	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
+	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
+	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429761;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=bn3DctEW+TP1gEzn7xZvCNdDi/ampEkHCsFrsSvLUQs=;
-	b=EbU7iVWIYWOSB9mS0Zm/wbxs2flKVE51IHAHV1+Mb7caum8fYGhZ+nVIGI4xxKCaZzWY
-	 sW/ieYuSU6E4GLH6WgmqwMpSPUqZSm7ve602RuHZ0VxjylTe4cZ6ZHXjS4hgHhpbYa7sc
-	 MN5QdbmLhHUpeE3zFb3ybAthrfil8Rnqo8GRFAy2XiGufqGDUtpERbW6B3H4++KdVdprc
-	 ja/c9Zfub05G2Sob63IMbgthKCqldt9CBZCtP0Hsod/zAm44V9TNooh0AHWtFSfTW7qgj
-	 zvI0uB2wzII6dnUAA3yldsjGQqbSv3eZ3EAAEJScormNuS/cdijcydDkj0zjS6qgIDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
+	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
+	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
+	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
+	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hzuJ4g7O;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E8F606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E8F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
+	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hzuJ4g7O
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 54FB8C0728F;
-	Wed, 16 Dec 2026 14:02:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 36E8860887;
-	Wed, 16 Dec 2026 14:02:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 47113103C11F1;
-	Wed, 16 Dec 2026 15:02:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429754; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=bn3DctEW+TP1gEzn7xZvCNdDi/ampEkHCsFrsSvLUQs=;
-	b=hzuJ4g7OYgouSc6BFJRfJuiDeNmIvwhOsXAQtuk/uNTJF+6GKxGbCPCS8eF6J70sexxCsX
-	Nj01uSL4o3miPPuHy4KYl1UPMcCQPIbJJt0kQ/y/cRzuU6hZ8kRsl73ETGOLPKjf3HtqBN
-	Yn3Ums/LkmHAopmbFvfOil8yne0YfHLe+AIRphWqxAnieB4OGeuG3wQNh2XkhsxFEOMKYm
-	DbBnFo6nPF6zkk7mId17vquhK5i+4qTu41gqpEAnPBLUiAGvdMmOTcaJL4iDgTu0NBSxLz
-	6m6efPlAbGQeDjbV34dCJrhlpZOVh4B1MfZiQsw5PsNqa1glt6/+t2LXrWr+pQ==
-Message-ID: <d4e1c803-8c45-4577-916b-da8673f189d2@bootlin.com>
-Date: Wed, 16 Dec 2026 15:02:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
+	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429820;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
+	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
+	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
+	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
+	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
+	 YHjAXUPPNiZig==
+Date: Wed, 16 Dec 2026 16:03:35 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <20261216140335.GJ32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+ <axZqQY8bMV_-exyY@hovoldconsulting.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,129 +103,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 2/2] net: stmmac: align BUF_SIZE_8KiB to 16 bytes
- within 13-bit descriptor field
-To: Chen-Yu Tsai <wens@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Arun Iyengar <aiyengar1990@gmail.com>,
- David Laight <david.laight.linux@gmail.com>,
- James Hilliard <james.hilliard1@gmail.com>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-References: <20261213112607.477267-1-wens@kernel.org>
- <20261213112607.477267-3-wens@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261213112607.477267-3-wens@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
 
-Hi,
+On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > The USB-serial core allocates each USB driver on behalf of its serial
+> > module, which deregisters and frees it during module exit. Registering
+> > through usb_register() instead identifies the USB-serial core as its
+> > owner, so a module reference does not retain the driver's allocation.
+> 
+> The change itself is fine (and restores the original intent) but there's
+> no mention of this patch in the change log and not clear from this
+> commit message why you want to fix it now (e.g. as nothing takes a
+> module reference until later in this series).
 
-On 12/13/26 12:26, Chen-Yu Tsai wrote:
-> Commit 8137b6ef0ce4 ("net: stmmac: Fix RX packet size > 8191") changed
-> BUF_SIZE_8KiB from 8192 to 8188 so it fits in the 13-bit enhanced RX
-> descriptor RBS1/RBS2 field (ERDES1_BUFFER1_SIZE_MASK) and is a multiple
-> of 4 bytes.
-> 
-> However, DesignWare MAC DMA engines require RX buffer sizes to be a
-> multiple of the DMA bus width (4, 8, or 16 bytes for 32-, 64-, or
-> 128-bit buses) [1]; otherwise hardware behavior is undefined. Because
-> BUF_SIZE_8KiB is used as the RX buffer size across DMA descriptors and
-> registers, 8188 (0x1ffc) is only 4-byte aligned and violates the
-> alignment requirement on 64- and 128-bit buses. In addition, in
-> enhanced ring-mode 16 KiB RX (where des3 = des2 + BUF_SIZE_8KiB and
-> RBS1 = RBS2 = BUF_SIZE_8KiB), 2 * 8188 = 16376 exceeded BUF_SIZE_16KiB
-> (16368) and pp_params.max_len by 8 bytes.
-> 
-> Align BUF_SIZE_8KiB to 8176 (8192 - 16), matching the 16-byte alignment
-> of BUF_SIZE_16KiB (16368) and BUF_SIZE_2KiB (2032), and keeping dual-
-> buffer ring-mode RX (2 * 8176 = 16352) within BUF_SIZE_16KiB.
-> 
-> Also cap dma_buf_sz to BUF_SIZE_8KiB in stmmac_setup_dma_desc() for
-> enhanced descriptors in chain mode, where des3 holds the next-descriptor
-> pointer and hardware can only write up to BUF_SIZE_8KiB bytes into
-> buffer 1. Otherwise, lowering BUF_SIZE_8KiB shifts the stmmac_set_bfsize()
-> 8 KiB/16 KiB threshold down to MTU 8151..8162 and allocates 16 KiB
-> buffers that chain-mode descriptors cannot use. Note that until
-> multi-descriptor RX is supported for enhanced descriptors, frames of
-> 8177..8188 bytes in enhanced chain mode (on 32-bit DMA where 8188 was
-> previously valid) span two descriptors and are dropped by
-> enh_desc_get_rx_status().
-> 
-> This issue was found while auditing the other BUF_SIZE_* definitions
-> against the DWMAC DMA bus-width alignment requirement. This patch and
-> commit message were drafted with Antigravity (AI coding assistant)
-> under the author's direction and review, compile-tested with W=1 C=1
-> on arm and arm64, and hardware-tested on DWMAC4/5 cores on Allwinner
-> T527 and Rockchip RK3566/RK3568 (enhanced descriptors were
-> compile-tested only).
-> 
-> [1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
->     section 33.6.8 "Rx DMA configuration" (RDES1 RBS1/RBS2);
->     Intel Arria 10 Hard Processor System Technical Reference Manual
->     (683711, 2023.07.23), section 18.5.3.2.2, Table 192 (RDES1):
->     https://docs.altera.com/r/docs/683711/22.3/intel-arria-10-hard-processor-system-technical-reference-manual/mac
-> 
-> Fixes: 8137b6ef0ce4 ("net: stmmac: Fix RX packet size > 8191")
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+The series is structured as follows: it begins with fixes needed to ensure the
+remaining patches are error-free. This is why they are grouped together.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-
-Maxime
-
-> ---
-> Changes since v1:
-> - Cap dma_buf_sz to BUF_SIZE_8KiB for enhanced descriptors in chain mode
->   in stmmac_setup_dma_desc() (addresses Sashiko finding for MTU 8151..8162)
-> - Document the dual-buffer 16 KiB ring-mode fit (2 * 8176 <= 16368) and
->   the 8177..8188 B chain-mode drop trade-off
-> - Dropped Maxime's Reviewed-by due to code changes in v2
-> - Testing on DWMAC4/5 SoCs (Allwinner T527, Rockchip RK3566/RK3568);
->   moved detailed test notes to footer
 > 
-> Testing details:
-> - Allwinner T527 (Orange Pi 4A, dwmac-sun55i / DWMAC4/5): verified
->   DMA_CH0_RX_CONTROL = 0x00083FE1 (RBSZ = 8176) at MTU 6000.
-> - Rockchip RK3566 (Quartz64 Model B) and RK3568 (ROCK 3A, DWMAC4/5):
->   verified RBSZ = 8176 at MTU 6000.
-> ---
->  drivers/net/ethernet/stmicro/stmmac/common.h      | 2 +-
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 7 +++++++
->  2 files changed, 8 insertions(+), 1 deletion(-)
+> Note that this will also affect the async_probe module parameter which
+> will now control both the USB driver and the USB serial driver.
 > 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-> index 947eac0170aa..fe47760058d7 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -533,7 +533,7 @@ struct dma_features {
->  
->  /* RX Buffer size must be multiple of 4/8/16 bytes */
->  #define BUF_SIZE_16KiB 16368
-> -#define BUF_SIZE_8KiB 8188
-> +#define BUF_SIZE_8KiB 8176
->  #define BUF_SIZE_4KiB 4096
->  #define BUF_SIZE_2KiB 2032
->  
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 428f8759b048..d30b3871fe14 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -4201,6 +4201,13 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv, unsigned int mtu)
->  
->  		if (bfsize < BUF_SIZE_16KiB)
->  			bfsize = stmmac_set_bfsize(len);
-> +
-> +		/* Enhanced descriptors in chain mode only use buffer1,
-> +		 * which is capped at BUF_SIZE_8KiB.
-> +		 */
-> +		if (!dwmac_is_xmac(priv->plat->core_type) &&
-> +		    priv->descriptor_mode == STMMAC_CHAIN_MODE)
-> +			bfsize = min(bfsize, BUF_SIZE_8KiB);
->  	}
->  
->  	dma_conf->dma_buf_sz = bfsize;
+> Also it seems most of the findings in this series are LLM-assisted but I
+> couldn't find any mention of how you used LLMs or links to Sashiko
+> reports etc.
 
+sashiko.dev, which runs gemini AI, is full of these reports.
+v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
+v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
+v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
+v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
+
+In addition, I used local version of sashiko with two models: sol and opus-1m.
+
+> 
+> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > Keep the module name separate from the USB driver name so built-in drivers
+> > also link to the correct module.
+> > 
+> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >  drivers/usb/serial/usb-serial.c | 4 +++-
+> >  include/linux/usb/serial.h      | 4 +++-
+> >  2 files changed, 6 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> > index 4a19621f08ba..ccbd0875339a 100644
+> > --- a/drivers/usb/serial/usb-serial.c
+> > +++ b/drivers/usb/serial/usb-serial.c
+> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+> >   * @owner: owning module
+> >   * @name: name of the usb_driver for this set of @serial_drivers
+> > + * @mod_name: name of the module containing the serial drivers
+> >   * @id_table: list of all devices this @serial_drivers set binds to
+> >   *
+> >   * Registers all the drivers in the @serial_drivers array, and dynamically
+> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   */
+> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+> >  				  struct module *owner, const char *name,
+> > +				  const char *mod_name,
+> 
+> Please keep owner and mod_name together here.
+
+No problem.
+
+Thanks
+
+> 
+> >  				  const struct usb_device_id *id_table)
+> >  {
+> >  	int rc;
+> 
+> Johan
