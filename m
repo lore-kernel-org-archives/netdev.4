@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401528;
-	b=3JbnBaXdXaXPG3pzKNDjFEYAhTdDpbvlX259C3fRhLBPuTAIM5yWjZ0ZazQxIFqMdATm
-	 l9LdqdNKaxG9xtZwmwDQ/GDcPFMLykbgP2YwHNxNDFfdM/9Hu/JGEFb7naPBo6twHCDmy
-	 jPP082h3lSM/Pj1Rvsb77D7dHMx0WARHMc4c4Y6yCku3Bf2yEKtLY5cZFn9mruNBaHhis
-	 ug/PMnqwCyFyTK9pH/+DXzkb1o6RpH7+T8/oMQssTctN7Mf9TJd5kGNuKBt6uGwkxOV3p
-	 mGAncID0RJ8+eapmcj3TNS19dy2DtpobjTW8WTpqq08bOr3HG6s0F9aDK5XdKsttg2w==
+	t=1797401529;
+	b=Oz+qXAXboXsMvNjEz3feE9zyaCPi0DqBNITxg4Yn28txIjht61LQVlh2FFtw+up6zNpN
+	 5Y/vajMP0Y2VfTa77N1xaEm+MPVOsgi6tofmHB1ydJ6B47DIwytA2/7mc7585QIbi62BZ
+	 OTwYysiLU8iHOPtyUmR+EgiGsB3FoR+U31RRfzFNEYJ45/aEkUMJnb6MrOHT8uAkljGT9
+	 SBff9eV4hKqtZ8RdnFQF4CvOsFojIyGzSJLsAm5+vdEAJTmILnA9nXVWhEeyzpjNJZwPc
+	 lngePBKYwRJtV/9GfEVAEnNDQ/fXEzLvsvuXYeqzDiHXGGmQt6BdC9cwJoACxiPHeug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7ZXb2rtpL2LAn5HeJQWRRPtFd2Mjo/CqUShUK8/u1uc=;
-	b=CYSmtqrFc0KWgL7kxJOsOxCi2m4lroEA5g4EiELBIYOE9L9Fk0ZvzL7xye/++G9GpdSq
-	 rNt91QuPzR/5tdA+Mo4tNGEUa5p4ErW8F3lbu4kEadYEB8XqskiOxSbz3hz0pOk78LLcO
-	 xNndQLukS3eNNl6zUcXzVTboL+baEOE5xcisDY7kkh6m94b4SWsqy8DXyrHuhtvHMK+wz
-	 lGC0YZhL3dSWtY9ginYHEH6Xdc/3GPKLMwMJBQnsAnAOKeybzAXgFtcC+zIAce/RXKSGm
-	 qR3lpCIh4fks8Ua8ICjU9WkXw5obXumjw0d2+0EQ1jTs74T3gkmwldRQV8j/+SMEIfA==
+	bh=qdyAeFdbaDuROk8o1OisHoEM7SBchwTxDffrkS8xPzM=;
+	b=OcAM/+iLYIughc3BwDnLLwAdODSM/BRiFch5eFy6/P9axcPZPqfC78aqW0zuE4Cn7+gL
+	 eGO443l7CFYg9CCJDyzBJ21G4FmWvcGWRqS+jkYjafX8hfMjGmvFZ7n+gof4IAPXm+UDL
+	 /gCUsfXucbD97TjfjEmtulU6B0i7RFGHK8LFBhQCJKkWaqH6wVLHI2p+iocu97PFA7LVP
+	 dxgIk3587Fxmo0AT/SANRspjgzQ8Fa43m8M+oaxBoFgi9/OXCwEARg9uo8Btd3+0u2zZg
+	 pQvF53N1L8MV5GqmdYFkDgx7pE9mM1RBMm56kQyjPDmSoQf4MYR/ZBUndICWPjQYFIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=igJ+lWFI;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PbgUKBfI;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C7F606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:12:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C7F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D64606A329
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D64606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=igJ+lWFI
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b2382bf051so853879b3a.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:12:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PbgUKBfI
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b2382bf051so853882b3a.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:12:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401527; x=1798006327; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401528; x=1798006328; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7ZXb2rtpL2LAn5HeJQWRRPtFd2Mjo/CqUShUK8/u1uc=;
-        b=igJ+lWFIrh26hxA77Z+yIQRjqOvyTyv2dQqXFMQJZus6xAGjG1oulbkM0kkh8O/hxx
-         oMvxDzanE2EsNgZoaAaON3J3JGJzmcxpL4kYC9cLVpDiIG5//yzqfst/44xHejNAJ6rG
-         OAIkmCFVIqxV44W6aZPTW7KkhAIIMd0T8Qsm98fT8DW30rg5I0qgsK42LU3kzdgSiI3Z
-         wn535LozBA6wBAHxtGXe4SrDVyhma0k4ST55/REh15lP2EEHucQYY+hxcOctPGtiKegv
-         UH0jI7RA2acNrUmML3Q93weMzWagRnr7uh4gsZshyqjHHeZjn5mhoi/pxJld5Rl7PuJM
-         meCQ==
+        bh=qdyAeFdbaDuROk8o1OisHoEM7SBchwTxDffrkS8xPzM=;
+        b=PbgUKBfIfLA0HGh6/sPyeV5IwJ7A5ghAjYVxXA1qz7H4WqF7Guxkkta8zdqWb3W1AX
+         gs9efz1ecblhn30RtC53lionYplmUQc88TuLMM3VI3cxhB9QVRYUbeKP+NNjIEhCELYn
+         r0qGwKZabRr3PFko8yU4hYZ3RL1SfNrEyJz2clS7jAwZNlghBM2bFrI6JXakf7HIDyNY
+         t415Oy4GwuBl1tla8RSeKvYhxenob2LjIOdLqaGYS8QPE4n75jd4Lab6kBLGt9ZTCetR
+         LZ21gkaFxwpDSRRcYWPtpERduVdQkKza449vMwctNJo0REId6YDEGrIH6EjHO+Xt1DU8
+         oTSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401527; x=1798006327;
+        d=1e100.net; s=20260707; t=1797401528; x=1798006328;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7ZXb2rtpL2LAn5HeJQWRRPtFd2Mjo/CqUShUK8/u1uc=;
-        b=WeNwX4OhC0p4rYXD/LDmzKYmtHOQdH4YO1qeR0AanYUbD8rcCcdboHPHSj0Dx4CvVV
-         L9RuPKqtS9t1P53rF9mIc6e+CMRVknBjmOBmuh0IXzIf8gc40O8TBtDNfAoLPk1SGF81
-         adQrmpPIRAPL0mesRXRM8NWh4kOTJRie5vmS9EKf5ftvUvwI/ZfhDb/d45hyQFVYJ6Wo
-         Zpd0fBZKlbhr0i3Efcietfq5FEBcaLf8UH7lG4Q3H6fgknU/r1lVWlCyW4vuXrEVeTJA
-         CPnsqh4VvnSiR7y2+K1aRed3i8maO23im7AyHg1cAzzX3yqGzlpxiBIOHN5/zEOFXqjJ
-         yTnA==
-X-Gm-Message-State: AB4q+uGHuwWpWlxwTMSjFkWKFXxMXL6gaI/3nCVis5EKjbn/btafRBgZ
-	UEwa8mQMpp9Eg8x8E2ejVnEYj/sf9BRcEdK8kv4EGn7YOEoVqy3DNff34unRNKZfr/4v8NONTC1
-	ue61zPrA=
-X-Gm-Gg: AZFdTZc7OzJ8kJUZbdw3NF51YuUn0Z/sNcH2cg42qUaDFJb/tI2Lr74+4gzS0pslM9Y
-	ef+dHoeGVr0jbCDWBO+jWNVFT0dLhgRtQ4kcX3yb4tvP8idaynqftW4iV0jpPHe9I37CJ34YwvT
-	1DGIakooDkDYdY7pa6MME1n/5qe3g513r30xDQ0avueM6vYjQEiEtWQclmexXbNp8wGYMkzaq9z
-	xXMa0ffzXA6EjmifbdZlM0uGRyyiDCnvEzGjdos4aL3T9ftUanq4rKp+gqAjYsV6P408gNnw8Gl
-	DKkrqwfihZfvTslDM4lHzNNe+uJpj3N4SzCbcaeHEvt3a5v8BInAtFbMvMBc/1HksSsTpMgVyX/
-	PqiUp6IHaxcIPgugpcIVZFa4UdobjgCPbQlyXd2FklTWgepWRnmhy2Q4Pjr0Ekc+A28if5xtdRV
-	rr+MoudfGmWHcR8BzrY3KwdLunkr9LH3jXaOB9/pgXuNu3Kfz7xk4vHo0avPQIiSY/LHuaWhttg
-	At8U0TNImfpPVMJemM3x4v32aWMVWBwtSz8k0izXHZn3xWF5Vt/RcMU8TGx7Vzm6Qt2lXU+8Em/
-	9off/WaIHOtz2JEPNjsoxna+X4GIe4PEKfGC5EBlct1k1drBkK4xW+dq8JZIZa0e78j88N7Oxv8
-	rcXjt/9h2uiZJFg==
-X-Received: by 2002:a05:6a00:e0a:b0:857:72f8:dc91 with SMTP id d2e1a72fcca58-8f0a20af041mr1035506b3a.18.1797401527357;
-        Tue, 15 Dec 2026 22:12:07 -0800 (PST)
+        bh=qdyAeFdbaDuROk8o1OisHoEM7SBchwTxDffrkS8xPzM=;
+        b=pmbhVR0FhcDE3jZxC37kYf7zaeU/JYK5XT5QXvXBzSxEaDolunnhL9jM19Ogc70jnW
+         QfiNZ/suqy4mNFDnRRX04GaTAWedXZGh/jH6QBXSLpPFX5q2CCHk5LOnB4+3bHtGCejv
+         gICLkdx8wZU2j4/qbfXcdqtIYdTTvHkVndOOwvLpOUr3/QB/8cJ+p6gtRrtqvwwDXc1D
+         2BRLUaHcM9nIPVlLEOlk6b1gbmquLJbK8zCBsg3R18JFx8wAROvnZWkiSdjTU8n3mKlU
+         QJB+9bOyR+CIV+SD7JlB7DFDP7fJh39TTXfQyzgRChQzEs3leXpPGbRc6E++lOek+Iua
+         KUSQ==
+X-Gm-Message-State: AB4q+uGK8b7V2cEsPzWi4wlBhde3VIzbcbBKrqi/ODNVpZ8kIbi1AzNv
+	fHyBytZrhKs+CWRQPW3izulMbD9tO3DAOYE13arVD7fgEeWw6A0Ev/qyvAlLfdGPU3wlTdxyBIY
+	QepMEzHA=
+X-Gm-Gg: AZFdTZc2d0kA8UTJJbjbPAJkssNf2hSZ/rsB+p3LUPtaKvLYmbj6xmeAHmyNZG+wNS4
+	tBIUoAl3Q78Lb/fmnaab9K9JCqomY00jjrVIYZ9gA1lRb4STt2hFYOkHJlAlh/0J4mkSAYogDou
+	eWmaBFHgRU9ps6qBvytBIm+OLOJpJWeKodcSn/x7rvO/4WT2DPlA23b2DBlocUq3GuZKL5mhFW1
+	B9RwBhSJlEapK5KBThXb3GxDqEKTwb9IOS+Uquf2mVNFV95fML4xNsMk6k7fsINXjtBeq/Jw92q
+	QEAH50TZNs0SJwTCdb5mtYHdWI/ov3+qAt8r9O+NFhONqCs/Z3c7w9dGkuZfTwxMwKVCqr6ASI9
+	foYSVFWR99ixdGtNXmaPvNyv4HTto5m5FF3b8rkVr/MLqKn8mf0gPgeZhKgOYDtDop9vWxqx+4Y
+	RPSX86lEPa8B2HtJsmtbCF+GpZV6lzq5F0dinYfRN4rPCCY9qI72xSUshlBTp2hElX1fcQHrMJd
+	U+g5+d+3TYUykjceHkXJnb/C4w/W/H27ov2d3FqGwVU1VmzGHkhpuux0wTpE57ZeLZl9U/F4dZZ
+	LOws6ydXIFUlBfuSn5286hwwGkBJHAA7KYlkr/b9CONFixgf4ny1plIsrm9wqoIGiafSCFWYBDD
+	iC8phu1b+MAALKg==
+X-Received: by 2002:a05:6a00:2e85:b0:8a0:76ea:36a2 with SMTP id d2e1a72fcca58-8f0a3708154mr1016794b3a.54.1797401528054;
+        Tue, 15 Dec 2026 22:12:08 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm3950754b3a.25.2026.12.15.22.12.06
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm3950754b3a.25.2026.12.15.22.12.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 15 Dec 2026 22:12:07 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 03/17] bridge: fdb: validate VLAN ID arguments
-Date: Tue, 15 Dec 2026 22:04:16 -0800
-Message-ID: <20261216061203.430016-4-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 04/17] bridge: mdb: validate VLAN ID arguments
+Date: Tue, 15 Dec 2026 22:04:17 -0800
+Message-ID: <20261216061203.430016-5-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216061203.430016-1-stephen@networkplumber.org>
 References: <20261216061203.430016-1-stephen@networkplumber.org>
@@ -100,109 +100,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-atoi() took "vlan 12x" as VLAN 12 and wrapped "vlan 99999".  The vid
-locals are short with -1 meaning unset, so an out of range value could
-also go negative and make the later "vid >= 0" test drop the attribute.
+atoi() took "vid 7x" as VLAN 7 and wrapped out of range values.
 
-Use get_vlan_id().  The range test in fdb_flush() is now unreachable.
+Use get_vlan_id().  The vid locals are only assigned to the __u16
+br_mdb_entry.vid, so make the type match.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- bridge/fdb.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ bridge/mdb.c | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/bridge/fdb.c b/bridge/fdb.c
-index b6019c5d..a4615ed5 100644
---- a/bridge/fdb.c
-+++ b/bridge/fdb.c
-@@ -354,6 +354,7 @@ static int fdb_show(int argc, char **argv)
+diff --git a/bridge/mdb.c b/bridge/mdb.c
+index ccaf41da..faeb4c63 100644
+--- a/bridge/mdb.c
++++ b/bridge/mdb.c
+@@ -444,6 +444,7 @@ int print_mdb_mon(struct nlmsghdr *n, void *arg)
+ static int mdb_show(int argc, char **argv)
  {
  	char *filter_dev = NULL;
- 	char *br = NULL;
 +	__u16 vid;
- 	int rc;
  
  	while (argc > 0) {
-@@ -367,7 +368,9 @@ static int fdb_show(int argc, char **argv)
+ 		if (strcmp(*argv, "dev") == 0) {
+@@ -455,7 +456,9 @@ static int mdb_show(int argc, char **argv)
  			NEXT_ARG();
  			if (filter_vlan)
- 				duparg("vlan", *argv);
+ 				duparg("vid", *argv);
 -			filter_vlan = atoi(*argv);
 +			if (get_vlan_id(&vid, *argv))
 +				invarg("invalid VLAN ID", *argv);
 +			filter_vlan = vid;
- 		} else if (strcmp(*argv, "state") == 0) {
- 			unsigned int state;
+ 		}
+ 		argc--; argv++;
+ 	}
+@@ -706,7 +709,7 @@ static int mdb_modify(int cmd, int flags, int argc, char **argv)
+ 	char *src_list = NULL, *proto = NULL, *dst = NULL;
+ 	struct br_mdb_entry entry = {};
+ 	bool set_attrs = false;
+-	short vid = 0;
++	__u16 vid = 0;
  
-@@ -473,6 +476,7 @@ static int fdb_modify(int cmd, int flags, int argc, char **argv)
- 	unsigned long vni = ~0;
- 	unsigned long src_vni = ~0;
- 	unsigned int via = 0;
-+	__u16 vlan_id;
- 	char *endptr;
- 	short vid = -1;
- 	__u32 nhid = 0;
-@@ -540,7 +544,9 @@ static int fdb_modify(int cmd, int flags, int argc, char **argv)
- 			if (vid >= 0)
- 				duparg2("vlan", *argv);
+ 	while (argc > 0) {
+ 		if (strcmp(*argv, "dev") == 0) {
+@@ -725,7 +728,8 @@ static int mdb_modify(int cmd, int flags, int argc, char **argv)
+ 			;/* nothing */
+ 		} else if (strcmp(*argv, "vid") == 0) {
  			NEXT_ARG();
 -			vid = atoi(*argv);
-+			if (get_vlan_id(&vlan_id, *argv))
++			if (get_vlan_id(&vid, *argv))
 +				invarg("invalid VLAN ID", *argv);
-+			vid = vlan_id;
- 		} else if (matches(*argv, "use") == 0) {
- 			req.ndm.ndm_flags |= NTF_USE;
- 		} else if (matches(*argv, "extern_learn") == 0) {
-@@ -645,6 +651,7 @@ static int fdb_get(int argc, char **argv)
- 	int br_ifindex = 0;
- 	char *addr = NULL;
- 	short vlan = -1;
-+	__u16 vlan_id;
- 	char *endptr;
- 	int ret;
- 
-@@ -672,7 +679,9 @@ static int fdb_get(int argc, char **argv)
- 			if (vlan >= 0)
- 				duparg2("vlan", *argv);
+ 		} else if (strcmp(*argv, "src") == 0) {
  			NEXT_ARG();
--			vlan = atoi(*argv);
-+			if (get_vlan_id(&vlan_id, *argv))
-+				invarg("invalid VLAN ID", *argv);
-+			vlan = vlan_id;
- 		} else if (matches(*argv, "dynamic") == 0) {
- 			filter_dynamic = 1;
- 		} else {
-@@ -768,6 +777,7 @@ static int fdb_flush(int argc, char **argv)
- 	inet_prefix dst;
- 	int dst_ok = 0;
- 	short vid = -1;
-+	__u16 vlan_id;
- 	__u32 nhid = 0;
- 	char *endptr;
+ 			src = *argv;
+@@ -868,7 +872,7 @@ static int mdb_get(int argc, char **argv)
+ 	struct br_mdb_entry entry = {};
+ 	struct nlmsghdr *answer;
+ 	bool get_attrs = false;
+-	short vid = 0;
++	__u16 vid = 0;
+ 	int ret = 0;
  
-@@ -836,7 +846,9 @@ static int fdb_flush(int argc, char **argv)
- 			if (vid >= 0)
- 				duparg2("vlan", *argv);
+ 	while (argc > 0) {
+@@ -880,7 +884,8 @@ static int mdb_get(int argc, char **argv)
+ 			grp = *argv;
+ 		} else if (strcmp(*argv, "vid") == 0) {
  			NEXT_ARG();
 -			vid = atoi(*argv);
-+			if (get_vlan_id(&vlan_id, *argv))
++			if (get_vlan_id(&vid, *argv))
 +				invarg("invalid VLAN ID", *argv);
-+			vid = vlan_id;
+ 		} else if (strcmp(*argv, "src") == 0) {
+ 			NEXT_ARG();
+ 			src = *argv;
+@@ -963,7 +968,7 @@ static int mdb_flush(int argc, char **argv)
+ 	struct br_mdb_entry entry = {};
+ 	unsigned short state_mask = 0;
+ 	bool set_attrs = false;
+-	short vid = 0;
++	__u16 vid = 0;
+ 
+ 	while (argc > 0) {
+ 		if (strcmp(*argv, "dev") == 0) {
+@@ -974,7 +979,8 @@ static int mdb_flush(int argc, char **argv)
+ 			p = *argv;
+ 		} else if (strcmp(*argv, "vid") == 0) {
+ 			NEXT_ARG();
+-			vid = atoi(*argv);
++			if (get_vlan_id(&vid, *argv))
++				invarg("invalid VLAN ID", *argv);
  		} else if (strcmp(*argv, "src_vni") == 0) {
  			NEXT_ARG();
- 			src_vni = strtoul(*argv, &endptr, 0);
-@@ -902,11 +914,6 @@ static int fdb_flush(int argc, char **argv)
- 		}
- 	}
- 
--	if (vid >= 4096) {
--		fprintf(stderr, "Invalid VLAN ID \"%hu\"\n", vid);
--		return -1;
--	}
--
- 	/* if self and master were not specified assume self */
- 	if (!(ndm_flags & (NTF_SELF | NTF_MASTER)))
- 		ndm_flags |= NTF_SELF;
+ 			src_vni = *argv;
 -- 
 2.53.0
 
