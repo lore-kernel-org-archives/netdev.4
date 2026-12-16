@@ -1,81 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434192;
-	b=OnLFrJlpUbTttMELoff3tfsgnDbnaBKbz7V+yQSt+oNreqxP9OEalsmjjKEhSh18dQnS
-	 tQt/dEckglk6W0QUXFpwOEa67fFqOc2a1eY7k/18bsK/ZO0xLIrHouCNnYrDxzaCf1TFh
-	 HReZ3C0pZSctuvy8FUhwnmcaur+7quz4R93jAJWiJRqiwF5M7of1/Qqb3lMFUZo89wo72
-	 ltFVw9Y2DFWLHazsTDXb/EtoSgDXWAFJzyo1X6cHCtGvFSVIl8vzzzWNmGWSCvF7Txy8u
-	 xXW2U2VBTluzoC6MyQFUf4B1l+fBJumy1yk5x1dtiCRw8ckMFFNpO8yhP/ih5RgiyiQ==
+	t=1797434220;
+	b=oLNN9IwsPziKOwiWUVRiBPrjPgDQVWPcim0kxk6aky+oJUaIq9D0MgPMmAeDv+zlyR/6
+	 mgdAn3GAKnAaMBWCdOrjdL2M5NKYBaENtnDzI9uXGlaAsYdGQg6lAKJaRQVU/HRz39qJ7
+	 phZUiuwSNuRj6vFnwvpfrBPWrUEyQu3K8RWE09vMpGyS8f+TZToPguKxQNYes1CJ8LdI0
+	 0ha3O9/ZftEQCN6h04jDTI38ucaau8EAiA4n5FCiAtYcgIJ2vurTrFxCGtBv6BBKIIzSz
+	 3foebsafPCQFgr2xxMHE9soZXwc5T6jh1FK+LI6SE4/jMO63q9mShsgyRWCQmR01Zjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434192;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=UKp7w0dPUi+T03UmOUJb4sROnSrl83XUnUE6Kl4rZDY=;
-	b=M4pSLTBKdnUd8IuWnrUEBjJlUzM+4NVClfY9cV4hWq9hxdtlLTypVI86D47wHBgVTlqP
-	 jUQAZE2MIH3aahBXdURYDosR5ljF+v7qx3SmAThKLZnj9UZEe22CfWuNtQc+qF2/nKwk3
-	 AH9qh5DaLhhVrFr1HNmcOYLqADx/yAskTAGX9W/nMnLZekFSZlCobBXiGqwEMEEa0zVFi
-	 tOeCfD2tmCx9yt88i9kBrXLjL/gaub6F+babvWap36uWrAqmTYzoHW4LhMH7zMdePPj+n
-	 zUtMMb5/nx1ymjd22GeHkWUMLXUFuWc+VSTpz4CcXz7DShEEgfquX6jM05NwTFWomhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434220;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hi5JWq1rP1hfON1/PkDfy7nomi7LOHcVSp/hmoOht+E=;
+	b=IlSviDIDUy5Fc103itbaaWps+/X4S85cILR04H4tOKljbLg1DkF9II46SVvGceo0M9XH
+	 qhgUrMzpj3RFekR12c68HOCV99KlZ9Vfs5UCEbBlxk96b8EC0ouvQRgqFrqsKiYaCW+9S
+	 Y9t7H9kiz2b8KWENoC5JpCSxmgU4cUKjVOTBCTZl1t22uCAYWBPw3hO+7mmoGnBgyZ0/F
+	 nL3exa1ckNniigSxNzsG2JIHsrxvjJ23Wuzn4qjqdHlBLPoiispwMOTRR8NUBIs9aqa26
+	 8mS4JIdYh5VX91V3+lf4vWLTYcvDvM5HBu+L85r8KrjudmR/CC8HT+fagvxtW5yiZtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=tm1jGSi9;
-	arc=none smtp.remote-ip=35.162.73.231
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ARqg98uj;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F053606A31D;
-	Wed, 16 Dec 2026 15:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F053606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECB1606A320
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:16:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECB1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=tm1jGSi9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797434192; x=1828970192;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UKp7w0dPUi+T03UmOUJb4sROnSrl83XUnUE6Kl4rZDY=;
-  b=tm1jGSi9EMnNWMcMtgJaQuMd3Hx91VkT9wnk9Ppmm2W26kmDpWhEvZDA
-   s0vs/s1P5d3rNLI2R0RkO46DKabp5LHjRmoXoBENf0QuKZ+Q5Q6Dra75K
-   m+v+O6dF2cuttjlsQtuxvHrvEMmSuBbCH5VpeyyTK3pqlq/wDuul9Gpy/
-   3RWYotZWo2nWYpWEmg+NPX3wUQ+WYiSJBoqYrLK1TTl3/FTSwBz4osXx1
-   qdpHRv5BOjuemOOmnWdlLKqE+7OT197HEKFhmDNrzFnuKj4VX1isuUFXe
-   DlIwIb+YuYj8zb1VDkr8NjcjlJ8ytiIwyaMs4R0Z8ns5DYYpfPykHV5vm
-   Q==;
-X-CSE-ConnectionGUID: 8Hg/XefJQwyrKiD5hNUSCQ==
-X-CSE-MsgGUID: kGh1AcN2Ttyb5FN3OTK0CA==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37000014"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:16:29 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:31571]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
- id 4b026ab1-6c31-4107-80f7-6c6a81e89ba5; Wed, 16 Dec 2026 15:16:28 +0000 (UTC)
-X-Farcaster-Flow-ID: 4b026ab1-6c31-4107-80f7-6c6a81e89ba5
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 15:16:28 +0000
-Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 15:16:27 +0000
-From: Bjoern Doebel <doebel@amazon.de>
-To: <stable@vger.kernel.org>
-CC: "David Hildenbrand (Arm)" <david@kernel.org>, <netdev@vger.kernel.org>,
-	Willem de Bruijn <willemb@google.com>, <gregkh@linuxfoundation.org>, "Pedro
- Falcato" <pfalcato@suse.de>, Bjoern Doebel <doebel@amazon.de>
-Subject: [PATCH 7.3] net: skbuff: limit folio refcount when rearranging skb frags
-Date: Wed, 16 Dec 2026 15:16:16 +0000
-Message-ID: <20261216151620.811621-1-doebel@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <2026120736-unlinked-sulfur-7276@gregkh>
-References: <2026120736-unlinked-sulfur-7276@gregkh>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ARqg98uj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=hi5JWq1rP1hfON1/PkDfy7nomi7LOHcVSp/hmoOht+E=; b=ARqg98uj1306015AJ2ffrn3jMr
+	f2okkGI8YZNSMa7DmlESEIRWAqCJ+QZQbS993kRV/omUu1Y60O6pi08qjpwNOfQzMcvGKV7WP7A7v
+	+7U0SIVBCYXUy3u9fTe6Ii7gw2rRcHJqPnoX8jNN42EJfZMbtkloWF71QT5XhyMM4Tfw=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdqkJ-005W5Z-Ij; Wed, 16 Dec 2026 16:16:47 +0100
+Date: Wed, 16 Dec 2026 16:16:47 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Simon Horman <horms@kernel.org>
+Cc: Andy Moreton <andy.moreton@amd.com>, Alex Austin <alex.austin@amd.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-net-drivers@amd.com
+Subject: Re: [PATCH net-next 0/2] sfc: drop siena support and remove falcon
+ driver
+Message-ID: <7fbfe01c-d534-4b95-bd3e-f02b072a6213@lunn.ch>
+References: <20261209-drop-falcon-siena-v1-0-a3b0aeaa04e0@amd.com>
+ <20261216142404.GF192805@horms.kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,168 +67,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216142404.GF192805@horms.kernel.org>
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+On Wed, Dec 16, 2026 at 02:24:04PM +0000, Simon Horman wrote:
+> On Wed, Dec 09, 2026 at 11:05:04AM +0000, Andy Moreton wrote:
+> > Vendor support for SFN4000 series adapters ended in 2014, and for
+> > SFN5000/SFN6000 series adapters in 2021.
+> > 
+> > We do not have these boards in our lab, and do not build or test
+> > these drivers. Drop support for them.
+> > 
+> > The second patch removes the sfc/falcon driver. It appears that
+> > there are few or no users.
+> > 
+> > Signed-off-by: Andy Moreton <andy.moreton@amd.com>
+> > ---
+> > Andy Moreton (2):
+> >       MAINTAINERS: drop support for sfc/falcon and sfc/siena
+> >       sfc: delete sfc/falcon driver
+> 
+> Always sad to see old hardware get to this point.
+> But time marches on. And the maintenance burden is non-trivial.
 
-commit c4c0e59c6b75b620af0bbfd09417c4b314cf658f upstream.
+These devices do seem to be available on ebay. It is a cheap way to
+add a 10G port to a computer, cheaper than a new card. So i would not
+be too surprised if they are still used in the secondary market.
 
-Various networking features take additional references to frag pages
-that are still referenced elsewhere when rearranging skb frags, for
-example software GSO segmentation, TCP receive coalescing of clones, SACK
-shifting and MTU probing. This is an effective way for multiplying folio
-references held by an skb, allowing for exceeding folio refcount limits.
+Can we just mark the driver as Orphaned?
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
-
-Let's use skb_frag_try_ref() and skb_frags_try_ref() in skb_segment(),
-skb_try_coalesce(), skb_shift() and tcp_clone_payload(). All of these can
-already fail, and their callers handle that.
-
-skb_split() can still add one reference when splitting a frag. But each
-split also allocates a new skb that is charged to the socket, reaching
-the refcount limit that way would require a lot of socket memory, and the
-references go away once the data was acked, so it's not that relevant in
-practice. Making skb_split() fail is more involved, so let's leave it alone
-for now.
-
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-2-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ Backport to 7.3: adjusted to this older code base. In skb_shift(), the
-  reference is taken before the frag is copied to the target (upstream
-  takes it after), so the check sits before the copy. In skb_try_coalesce(),
-  frags backed by page_pool are still reference-counted through a separate
-  helper here, so the new limit check only covers regular pages and the
-  page_pool path is left as is — the same approach the already-queued
-  patches of this series take. ]
-Signed-off-by: Bjoern Doebel <doebel@amazon.de>
----
- net/core/skbuff.c     | 42 ++++++++++++++++++++++++++++++------------
- net/ipv4/tcp_output.c |  8 +++++---
- 2 files changed, 35 insertions(+), 15 deletions(-)
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 8c5d9cb0b1827..8aea541338452 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4321,7 +4321,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
-  * the length of the skb, from skb to tgt. Returns number bytes shifted.
-  * It's up to caller to free skb if everything was shifted.
-  *
-- * If @tgt runs out of frags, the whole operation is aborted.
-+ * If @tgt runs out of frags, or we cannot take an additional frag reference,
-+ * the whole operation is aborted.
-  *
-  * Skb cannot include anything else but paged data while tgt is allowed
-  * to have non-paged data as well.
-@@ -4400,7 +4401,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
- 			to++;
- 
- 		} else {
--			__skb_frag_ref(fragfrom);
-+			/* Nothing has been committed yet. */
-+			if (!skb_frag_try_ref(skb, from))
-+				return 0;
- 			skb_frag_page_copy(fragto, fragfrom);
- 			skb_frag_off_copy(fragto, fragfrom);
- 			skb_frag_size_set(fragto, todo);
-@@ -5105,7 +5108,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 			}
- 
- 			*nskb_frag = (i < 0) ? skb_head_frag_to_page_desc(frag_skb) : *frag;
--			__skb_frag_ref(nskb_frag);
-+			if (!skb_frag_try_ref(nskb, skb_shinfo(nskb)->nr_frags)) {
-+				err = -ENOMEM;
-+				goto err;
-+			}
- 			size = skb_frag_size(nskb_frag);
- 
- 			if (pos < offset) {
-@@ -6244,6 +6250,7 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- {
- 	struct skb_shared_info *to_shinfo, *from_shinfo;
- 	int i, delta, len = from->len;
-+	bool cloned;
- 
- 	*fragstolen = false;
- 
-@@ -6305,6 +6312,25 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 
- 	WARN_ON_ONCE(delta < len);
- 
-+	/*
-+	 * A clone keeps referencing its frags, so we need our own references.
-+	 * Nothing was added to @to yet: we only steal the head of @from above
-+	 * if it is not locked, and the head of a clone is always locked.
-+	 */
-+	cloned = skb_cloned(from);
-+	if (cloned) {
-+		if (skb_pp_frag_ref(from)) {
-+			for (i = 0; i < from_shinfo->nr_frags; i++) {
-+				if (!skb_frag_try_ref(from, i)) {
-+					/* Drop the references acquired so far. */
-+					while (i--)
-+						skb_frag_unref(from, i);
-+					return false;
-+				}
-+			}
-+		}
-+	}
-+
- 	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
- 	       from_shinfo->frags,
- 	       from_shinfo->nr_frags * sizeof(skb_frag_t));
-@@ -6312,17 +6338,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 	if (from_shinfo->nr_frags)
- 		to_shinfo->flags |= from_shinfo->flags & SKBFL_SHARED_FRAG;
- 
--	if (!skb_cloned(from))
-+	if (!cloned)
- 		from_shinfo->nr_frags = 0;
- 
--	/* if the skb is not cloned this does nothing
--	 * since we set nr_frags to 0.
--	 */
--	if (skb_pp_frag_ref(from)) {
--		for (i = 0; i < from_shinfo->nr_frags; i++)
--			__skb_frag_ref(&from_shinfo->frags[i]);
--	}
--
- 	to->truesize += delta;
- 	to->len += len;
- 	to->data_len += len;
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 9f47b6644ed4d..9464ee2b06eda 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -2646,10 +2646,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
- 	}
- commit:
- 	WARN_ON_ONCE(len != probe_size);
--	for (i = 0; i < nr_frags; i++)
--		skb_frag_ref(to, i);
--
- 	skb_shinfo(to)->nr_frags = nr_frags;
-+	if (!skb_frags_try_ref(to)) {
-+		skb_shinfo(to)->nr_frags = 0;
-+		return -ENOMEM;
-+	}
-+
- 	to->truesize += probe_size;
- 	to->len += probe_size;
- 	to->data_len += probe_size;
--- 
-2.50.1
-
+    Andrew
