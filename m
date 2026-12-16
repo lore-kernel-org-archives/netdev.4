@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450261;
-	b=h+G/Ot1zmF9qI8Yt/KdE3dNDZGA6kfrzEmTDVap3svOjDlMHzoPExjikRicfkH0SEtXS
-	 1Wv2G85stLUOvLL7i9hA0JEDJjqGrRWBaCEyU87C3suRAOz2udTdBr//yMQxh2jzVPJVb
-	 434FB4lCDnRTnNLzQmkbU+d5h7CFahfjBSRoUfzfpmfkNGfc3tGH1JTVJ+VUr9okugVql
-	 xd8I4gzCUyCzzUTq5/wsVDdkJnRpSUNItDJOiyHI28TvaYGctTbFkIh7v6w9bJ8zF4Cki
-	 jbMDPg/FoZvLZtJtvExDdBdBgj1TkGKZ2pzvCXPpzJYcPRpw7eYJBnz07bjpnJ0PUAA==
+	t=1797450264;
+	b=gTYSGLE1SC3fXrq/FGBczi1jIjtyw32Z7Q6Sbo/QK7cwi8EcuNZVjzFYw9mJT8S3jD5N
+	 gNj3pWSzevHym36pVt0af2ty7V3MXydv+V8b9EodFGqxWIBL+70K7wv4m4+z12oHgAoq7
+	 RAdbNcTHUQ4DGUpQaGNfPRHCMXXWTIQy1sE3G0XzyrjXGNCJVqzG2GQ4VOyGqPRHBYgr0
+	 e2D2kmjWhvWxw0+bgJ+etb3o6sy/AQTGDXl8Nt8gZOJuHUNjKOqAN/k04ii4I8MaawfNM
+	 0TTiz6Rsat/EYrsVumxbQVYk//0vtIGiL0rTpjaoj6s0ekCDM5Onc+agweThCMCIUEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+V5pnDi9UzervqBbuK4NrO9pmjgsX20q1Lf/5+gjFZ8=;
-	b=4vn89M2iwfDMDjvLAjFSz6B8g8hVbTLVL+IZG1lrzODqeQlGgJ5/8HsWC4y3kXOQGv2Q
-	 65bBRmlzDf8misHLsIvAnVOfCaB7utadn5/lWP9F86mPX++N+5De+QizRD/FsA0DHbHl5
-	 KLUYLutQsqOCs3SPCkfc88Ysw1EdIu1pZ6+D7Lz0TgK70moDgU6oYDLW7hd5tJBOm7S9W
-	 DMCqqMd2dvBHBUC6jbE2j6pzdRExKY0Fhh0ebgCiAqeo2I/bFpuSsC5VHwqaC6bQXuoEW
-	 uhUtitDLKOYGJ35v4jSl4mv2t1pbQRnRTHHLh0luFv4tM0zM1CQ0Eioje3JkbYjA5Lw==
+	bh=ikVscFzcZOt+0XiU31pMExyAm+XOFelvsRZhxlQqWWk=;
+	b=H/eKdThTC+ZoJMxIRQtzk5jeMae8WscH7Vza3xnTzRXJElNcBGHrYyKnMC4J/8dazVRG
+	 TK70B3AvzwXN/8VIl+0NjbqjZjXmFLcY0EI5U9n2B3Gqnh8PpV7n2isU8pLEqUAqHMiLr
+	 jkpi8meSW+jJqrOHoU8ri0v6QfBB5ItJrmve8jm3ZCc/wxF/4qFgeu0INL4hlPNkJxFQl
+	 QwLYJxqbxeWV1+vW7+XyuaTWdDLZgitN9CUnjrLsBRkjm5Nx1SoWzEPdmqSGACku/kf67
+	 //nogw19ibhbhYlOSggZk3gkNW4/vwfXpl9/O19Eoo113VMmqcFwWhZBLb/UF6G5PJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzNPH9H0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGCfOG+a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B45F606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F205606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzNPH9H0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0B711F00936;
-	Wed, 16 Dec 2026 19:44:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGCfOG+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB921F00936;
+	Wed, 16 Dec 2026 19:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797450261;
-	bh=+V5pnDi9UzervqBbuK4NrO9pmjgsX20q1Lf/5+gjFZ8=;
+	s=k20260515; t=1797450264;
+	bh=ikVscFzcZOt+0XiU31pMExyAm+XOFelvsRZhxlQqWWk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fzNPH9H0YT7k9Udx5ETQcJdXjbuMaWOYpy58zZ/73O+DyRN5OaZq93frhwFN7sxFC
-	 sQKRluW5cYmwL+hV7krq4VAj7VV1NB3+GbkoDiaG1RtGpWTQKGSCOhqEVx1Bt8SBiN
-	 fZdscECX3tDO+lYbTnfSO3yLuJ8nmsToq8ZZcs59/iHQRSsxGV/0sKg7WGfC+4kWPo
-	 hmzZ6O2vJ1Blhx/+BUKWFjuaw5w/jX7BcsRUWhRC/+Eblz7pJSNoV4ogyKF/4e0aJf
-	 g9Rv/5ta9dpDEi38Kdh90cs++UKNuMDnkuL7iW/U1qb9bQjd2ypLBiC4apBTzXv86D
-	 7IapiYw58LFNA==
+	b=EGCfOG+axxfTuIP/vpswboWpEfnGhznuyE4I2igPPC2qnOydTU/ld2JIPvXphfE5z
+	 pmlBB1Tpz08o88yK7Q4ctC5OOjnyzZ/fDT5+uj/gpAMnNK39peJsTJIpKVBjb+fSf4
+	 6iRViWWsWQpL6Dk7tNRyJhnADK/iF1Zz8mfjqHV36Dfne8xT48FIiUwOANdyWmfASG
+	 lSiAM2le8PKC/4CkFzxD0MOTWCI3+mdg2J7RO1PtF9HNyZeeRS+fNjqgomMPAhwTRS
+	 ICDWvSECWmxfOxmmhKJoFsVYsH5r9bdtmbDLStV1YT5U222UU8avzxFH/h6PBuOok+
+	 +LxL61qgPLUGQ==
 From: Eric Dumazet <edumazet@kernel.org>
 To: "David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -49,11 +49,10 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
 	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Manas <manas@hacktron.ai>
-Subject: [PATCH net 1/2] nexthop: fix race between nexthop replace and IPv6 route add
-Date: Wed, 16 Dec 2026 20:44:11 +0100
-Message-ID: <20261216194412.603152-2-edumazet@kernel.org>
+	Eric Dumazet <edumazet@kernel.org>
+Subject: [PATCH net 2/2] ipv6: fix nexthop race in ip6_route_info_create_nh() prefsrc check
+Date: Wed, 16 Dec 2026 20:44:12 +0100
+Message-ID: <20261216194412.603152-3-edumazet@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216194412.603152-1-edumazet@kernel.org>
 References: <20261216194412.603152-1-edumazet@kernel.org>
@@ -68,224 +67,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since IPv6 route additions no longer hold RTNL, an IPv6 route can be
-linked to a nexthop that is concurrently replaced by an IPv4 one:
+ip6_route_info_create_nh() gets the fib6_nh of the route nexthop
+under rcu_read_lock(), then uses it after rcu_read_unlock() to
+validate RTA_PREFSRC.
 
-CPU0 (RTM_NEWROUTE, RCU only)        CPU1 (RTM_NEWNEXTHOP replace, RTNL)
-ip6_route_info_create_nh()
-  fib6_check_nexthop() : AF_INET6, ok
-                                     replace_nexthop()
-                                       fib6_check_nh_list()
-                                         old->f6i_list is empty, ok
-                                       replace_nexthop_single()
-                                         old->nh_info = IPv4 nh_info
-fib6_add()
-  fib6_add_rt2node_nh()
-    only checks nh->dead, links route
+Since IPv6 route additions no longer hold RTNL, the nexthop can be
+replaced concurrently:
 
-The same race exists when a nexthop group is replaced, or when a
-group member is replaced.
+- If it is replaced by an IPv4 nexthop between fib6_check_nexthop()
+  and nexthop_fib6_nh(), the latter returns NULL, which is then
+  dereferenced.
 
-nexthop_fib6_nh() then returns NULL, which is dereferenced by
-rt6_fill_node_nexthop() as soon as the route is notified:
+- Once the replace completes, the old nh_info is attached to the
+  temporary nexthop, which is released, and freed after an RCU grace
+  period, while fib6_nh->fib_nh_dev can still be read.
 
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-RIP: 0010:fib_nexthop_info+0x8c/0x8e0
-Call Trace:
- rt6_fill_node+0x1a6d/0x2650
- __inet6_rt_notify+0x127/0x290
- fib6_add_rt2node+0x1e1c/0x3ad0
- fib6_add+0x5cb/0x1d40
- ip6_route_add+0xd5/0x1a0
- inet6_rtm_newroute+0xf5/0x100
- rtnetlink_rcv_msg+0x7d1/0xc10
- netlink_rcv_skb+0x13f/0x3d0
- netlink_unicast+0x642/0x9e0
- netlink_sendmsg+0x7d3/0xf00
- __sys_sendto+0x39f/0x400
+Look up the fib6_nh and call ipv6_chk_addr() under rcu_read_lock(),
+and handle a NULL fib6_nh. A route using a nexthop that became
+unsuitable for IPv6 is then rejected, either here or by
+fib6_add_rt2node_nh().
 
-Holding nh->lock for the whole replace is not possible, as nexthop
-notifiers can sleep.
-
-Instead, fib6_check_nh_list() now runs under nh->lock, and if no IPv6
-route uses the nexthop and the new one is not suitable for IPv6, it
-sets a new nh->v6_blocked flag, on the replaced nexthop and on the
-groups using it. replace_nexthop() clears these flags on exit, after
-the new definition has been published.
-
-fib6_add_rt2node_nh() refuses to link a route to a blocked nexthop,
-and checks again the nexthop with fib6_check_nexthop() under nh->lock.
-
-The issue was reported with a reproducer; the report does not state
-how it was discovered. The reproducer runs as an unprivileged user in
-a new user and network namespace: one thread adds an IPv6 route using
-nexthop id 42 while another thread replaces nexthop 42 with an IPv4
-nexthop. No kernel modification is needed, the crash happens within
-a few iterations on a 4 vCPU KASAN guest.
-
-With this patch, the reproducer completes 30000 iterations without
-issue on KASAN and PROVE_LOCKING/PROVE_RCU kernels, and all tests of
-tools/testing/selftests/net/fib_nexthops.sh pass, including the
-torture tests.
+Found by an AI coding assistant, by code inspection while fixing the
+race reported in the previous patch. Not reproduced: the reproducer for
+that issue does not use RTA_PREFSRC. Tested with all tests of
+tools/testing/selftests/net/fib_nexthops.sh, including the torture
+tests, on KASAN and PROVE_LOCKING/PROVE_RCU kernels.
 
 Fixes: 169fd62799e8 ("ipv6: Get rid of RTNL for SIOCADDRT and RTM_NEWROUTE.")
-Reported-by: Manas <manas@hacktron.ai>
 Cc: Kuniyuki Iwashima <kuniyu@google.com>
 Cc: David Ahern <dsahern@kernel.org>
 Cc: Ido Schimmel <idosch@nvidia.com>
 Signed-off-by: Eric Dumazet <edumazet@kernel.org>
 ---
- include/net/nexthop.h |  3 ++-
- net/ipv4/nexthop.c    | 43 +++++++++++++++++++++++++++++++++----------
- net/ipv6/ip6_fib.c    | 24 ++++++++++++++++++++----
- 3 files changed, 55 insertions(+), 15 deletions(-)
+ net/ipv6/route.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/include/net/nexthop.h b/include/net/nexthop.h
-index f86c115074d7ab991fe3f57b2963252eaa8841d1..9fd989e9538bc7ae3ab1e81b0b92abb7dbef3c52 100644
---- a/include/net/nexthop.h
-+++ b/include/net/nexthop.h
-@@ -155,7 +155,8 @@ struct nexthop {
- 	u8			nh_flags;
- 	bool			is_group;
- 	bool			dead;
--	spinlock_t		lock;       /* protect dead and f6i_list */
-+	bool			v6_blocked; /* being replaced, unfit for IPv6 */
-+	spinlock_t		lock;       /* protect dead, v6_blocked, f6i_list */
- 
- 	refcount_t		refcnt;
- 	struct rcu_head		rcu;
-diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
-index 42e55b5a755ee5aa3559462858f84fdbaa6a9a3a..3297231dafe2c6103ab4b4e7afd7d8faf7aa0952 100644
---- a/net/ipv4/nexthop.c
-+++ b/net/ipv4/nexthop.c
-@@ -1603,24 +1603,38 @@ EXPORT_SYMBOL_GPL(fib6_check_nexthop);
- static int fib6_check_nh_list(struct nexthop *old, struct nexthop *new,
- 			      struct netlink_ext_ack *extack)
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 824f73ef452533334299d73cb63b8bc384a48842..9e51424224a5a84ae35f0eef0925ece3d9bb320f 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -3882,7 +3882,6 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
+ 				    struct netlink_ext_ack *extack)
  {
-+	bool v6_ok = !fib6_check_nexthop(new, NULL, NULL);
- 	struct fib6_info *f6i;
- 	int err = 0;
+ 	struct net *net = cfg->fc_nlinfo.nl_net;
+-	struct fib6_nh *fib6_nh;
+ 	int err;
  
--	if (list_empty(&old->f6i_list))
--		return 0;
--
- 	spin_lock_bh(&old->lock);
-+	if (list_empty(&old->f6i_list)) {
-+		/* IPv6 routes are added without RTNL. If @new can not
-+		 * be used by IPv6, prevent fib6_add() from linking a
-+		 * route to @old until replace_nexthop() completes.
-+		 */
-+		old->v6_blocked = !v6_ok;
-+		goto unlock;
-+	}
-+
- 	list_for_each_entry(f6i, &old->f6i_list, nh_list) {
- 		err = check_src_addr(&f6i->fib6_src.addr, extack);
- 		if (err)
- 			break;
- 	}
-+	if (!err && !v6_ok)
-+		err = fib6_check_nexthop(new, NULL, extack);
-+unlock:
- 	spin_unlock_bh(&old->lock);
- 
--	if (err)
--		return err;
-+	return err;
-+}
- 
--	return fib6_check_nexthop(new, NULL, extack);
-+static void fib6_unblock_nh(struct nexthop *nh)
-+{
-+	spin_lock_bh(&nh->lock);
-+	nh->v6_blocked = false;
-+	spin_unlock_bh(&nh->lock);
- }
- 
- static int nexthop_check_scope(struct nh_info *nhi, u8 scope,
-@@ -2590,7 +2604,7 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
- 
- 	err = fib6_check_nh_list(old, new, extack);
- 	if (err)
--		return err;
-+		goto out;
- 
- 	if (!new->is_group) {
- 		struct nh_info *nhi = rtnl_dereference(new->nh_info);
-@@ -2605,16 +2619,17 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
- 		if (new_is_reject &&
- 		    nexthop_num_path(nhge->nh_parent) > 1) {
- 			NL_SET_ERR_MSG(extack, "Blackhole nexthop can not be a member of a group with more than one path");
--			return -EINVAL;
-+			err = -EINVAL;
-+			goto out;
+ 	if (cfg->fc_nh_id) {
+@@ -3908,7 +3907,6 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
  		}
  
- 		err = fib_check_nh_list(nhge->nh_parent, new, extack);
+ 		rt->nh = nh;
+-		fib6_nh = nexthop_fib6_nh(rt->nh);
+ 
+ 		rcu_read_unlock();
+ 	} else {
+@@ -3918,8 +3916,6 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
  		if (err)
--			return err;
-+			goto out;
+ 			goto out_release;
  
- 		err = fib6_check_nh_list(nhge->nh_parent, new, extack);
- 		if (err)
--			return err;
-+			goto out;
+-		fib6_nh = rt->fib6_nh;
+-
+ 		/* We cannot add true routes via loopback here, they would
+ 		 * result in kernel looping; promote them to reject routes
+ 		 */
+@@ -3930,9 +3926,20 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
  	}
  
- 	if (old->is_group)
-@@ -2629,6 +2644,14 @@ static int replace_nexthop(struct net *net, struct nexthop *old,
- 		nexthop_put(new);
- 	}
- 
-+out:
-+	/* Unblock after the swap, so that fib6_add() sees the new
-+	 * nexthop definition once it can link routes again.
-+	 */
-+	fib6_unblock_nh(old);
-+	list_for_each_entry(nhge, &old->grp_list, nh_list)
-+		fib6_unblock_nh(nhge->nh_parent);
+ 	if (!ipv6_addr_any(&cfg->fc_prefsrc)) {
+-		struct net_device *dev = fib6_nh->fib_nh_dev;
++		struct fib6_nh *fib6_nh;
++		bool ok;
 +
- 	return err;
- }
++		/* Without RTNL, the nexthop can be replaced at any time:
++		 * nexthop_fib6_nh() may return NULL, and the old nh_info
++		 * is freed after an RCU grace period.
++		 */
++		rcu_read_lock();
++		fib6_nh = rt->nh ? nexthop_fib6_nh(rt->nh) : rt->fib6_nh;
++		ok = fib6_nh &&
++		     ipv6_chk_addr(net, &cfg->fc_prefsrc, fib6_nh->fib_nh_dev, 0);
++		rcu_read_unlock();
  
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 79490c86bb9f90aae2f896660c079aea4d7e013c..220c750c51f0e717a851937ed8743a9c59554750 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -1403,12 +1403,28 @@ static int fib6_add_rt2node_nh(struct fib6_node *fn, struct fib6_info *rt,
- 	if (rt->nh->dead) {
- 		NL_SET_ERR_MSG(extack, "Nexthop has been deleted");
- 		err = -EINVAL;
--	} else {
--		err = fib6_add_rt2node(fn, rt, info, extack, purge_list);
--		if (!err)
--			list_add(&rt->nh_list, &rt->nh->f6i_list);
-+		goto unlock;
- 	}
- 
-+	if (rt->nh->v6_blocked) {
-+		NL_SET_ERR_MSG(extack, "Nexthop is being replaced by one IPv6 routes can not use");
-+		err = -EINVAL;
-+		goto unlock;
-+	}
-+
-+	/* The nexthop may have been replaced since
-+	 * ip6_route_info_create_nh() checked it.
-+	 */
-+	rcu_read_lock();
-+	err = fib6_check_nexthop(rt->nh, NULL, extack);
-+	rcu_read_unlock();
-+	if (err)
-+		goto unlock;
-+
-+	err = fib6_add_rt2node(fn, rt, info, extack, purge_list);
-+	if (!err)
-+		list_add(&rt->nh_list, &rt->nh->f6i_list);
-+unlock:
- 	spin_unlock(&rt->nh->lock);
- 
- 	return err;
+-		if (!ipv6_chk_addr(net, &cfg->fc_prefsrc, dev, 0)) {
++		if (!ok) {
+ 			NL_SET_ERR_MSG(extack, "Invalid source address");
+ 			err = -EINVAL;
+ 			goto out_release;
 -- 
 2.53.0
 
