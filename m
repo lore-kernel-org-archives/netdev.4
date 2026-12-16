@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384781;
-	b=ff0GDKMxucX4+GoElr/2BLimVxDYv8ecVcGBPcbVxWiyGKhOwLdacbwt9VPFvJiCm/xl
-	 qxgatfbYa6xpNQsze4feb4drZIpW5cURQLtZDvoWK+sktSPWSPzKzJBDb+/hMWUaet8eN
-	 ekQkO+ZMMa39A9Fh8Pb0gkLrnAQBdDp7/KHODMAHASHEg0lRTLug9yDZ2FR5EX4KYdniz
-	 NIgdtigZ4RHEMzPlnzrDLGfkMKNdvuULojEbbl43MATTqqcyzdw37m0RH56cjXznPCtiq
-	 BzAybH5T4AWR++cL6mx75vOCy8c74vzH5LTn9fq6uxTVjmjVvl1Nt6XEPcsakxrT57A==
+	t=1797385204;
+	b=39LZnn6keiyTeVpN6lQESzw8eoOt+gnEeNWyOfFJEqxz+uCLAzedNcGMgHX1Jubeq2OZ
+	 5k2f5+sQnnFDg+Ctbx4+n8HFSC2Rxnoc+xcHdwBsEe8TC3S8izdV0h84xgJAgP3Bg1O+N
+	 QzekpIUXboi3wzmBrxT5YGSlhpYDyqlgEn9NaQgCa45/QtledDvKGnczazGklEFquv0Sg
+	 haqfMaawR+nN2Ft2o3cqpVhtewTv6mivdJYhJnsgpZxv9hYH3Sqscc/0kL05KBRresaZL
+	 gWuwYT4S4+uX3BetfjbhAlnmrqgL9xEeCTICBLHwwmBQnMZ0ZkXgLbttZJio9oN9DmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385204;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MmgKJglN/b5SMUqJwTAwKRR49GSzaEJAJfQBXKxTYa4=;
-	b=3E1s0BjZQBDW8bFSLG1a0eYloHUrIQd/QR2uh4zm41GBCgZoeN2fIGi0bj2Q2MFfZxgL
-	 +ZJGAHdzJ8pdkz6f5se+gE+6b/fHskw/HLTAWZ+JirXlFRUyCzBfD7+vL5u8EL5rlYNpT
-	 DsL3qADyofQ7MQLSqMb4SsZQEoM6js3LHPFGNe8dAbJRbL8/gk39hRN5RYXxMaj06yEoK
-	 9OzIzWXxnv4Ut0OgNWWhfzWLkQ9FFtI0kLc0inhhv7LfzPn2jHJ/iKakLRZBzDu92mW1l
-	 uP3ptrX0YMBOCBjJBs6Kawd8PRrEJ0epDMsuU/U33AURCvr7D87PU78O9m2/UIs9lrA==
+	bh=s76WDNmN6BYT9GEmwsH3CLVA+rXU782YAjshetvNYmo=;
+	b=zleR1Qq/s8TzzVBYhQsp3AzO7ha/3cTcFBkW3wIHfeXMo7Yh4zkjWk76eNp0s3fTAOYd
+	 6eppXlKjc9irPwuSDvfdt/KlSWFSuxypSYkuodS8U989aUl5JED/8KSlaxIY6X/WmcDiE
+	 j1xXdsxy2UitTQFwzOjr/PB8BM6c7K6rypB7+Cbgmboyjxdk2y6SPMWgrre9x8qGSpQiw
+	 hDoDjGevXJ0XP9gXdxzddvCh1poUnDoqcm/ZttOQyebam76MusInpMuX742vMLdG8dCdo
+	 B7mB0FDDWywYUEglb7I5qEDvJPLKUI+mXUD03/9YudzNNrR/4zTwDMseie4TY/1ePwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="dTArA/lP";
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fBvTaToo;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC007606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC007606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF54606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:40:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBF54606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dTArA/lP
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9211d51dd37so32194726d6.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:33:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fBvTaToo
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94c92342b0dso233647085a.2
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:40:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797384780; x=1797989580; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797385202; x=1797990002; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=MmgKJglN/b5SMUqJwTAwKRR49GSzaEJAJfQBXKxTYa4=;
-        b=dTArA/lPqU83Bje+Fv+HciQ4kUBWSZQBN51JR15INJtwoaGRMOzMFdd5k2KlwA0fWA
-         CLR2MzuQiX8NRlhEMCoHIBP++5qx2TRPNUmQRMcsHp4Tc5oXiw3BZzNNt5fTfbLwSRmd
-         DWvXzNCTSBqqUca8n96BD+OuSlx8nPA4QWDMEFtD2aUr55+q3tMsnjoPgx+xyqb1wV2p
-         27WmIwqdQ44ry8mJ52Vc7PjItmrIxNAEBAB0Ye0ZE6hgw4i9e5HYsLcT05B1geCna9pk
-         V+LNF28zyQDtnuiCTZPAw/yXWBqwRaLZaGmXO+HNvWmRHH+oWYpminXhOqsz36M9Nzvz
-         wKkg==
+        bh=s76WDNmN6BYT9GEmwsH3CLVA+rXU782YAjshetvNYmo=;
+        b=fBvTaTooS2Dru2F/cy+cxytoOOrGfuzaKdqSuOwhXa/IuPi3QrRwRPBzrc06Joo5Ez
+         RwapPLZYFEHdwQcdkaWkf39ZsQR1OkSaLIMjbKYAWwXNr/3vkIgBxWwzO1RV3IILyO8k
+         Jwm6JEKVuvi5caSpFAq7ByeTymvh6a3IzI7qnDYR5ELIE0rm3bn3Nm1j9hCj4QZvuEMC
+         Ztiq3i/M5bH0ErHlMeayJ6iIT7NgqqM771aUevIj0SpxvAvPk7YrtUo3F4A9KTmzqU4u
+         y4CcY2Y1APOOxoGWHrN/iH1/6mzMBlgB9wlRrbadSyMz7PW6J+7gWxlIJvUjt4v4FDgh
+         Nguw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797384780; x=1797989580;
+        d=1e100.net; s=20260707; t=1797385202; x=1797990002;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MmgKJglN/b5SMUqJwTAwKRR49GSzaEJAJfQBXKxTYa4=;
-        b=d0scRiXmOSNGX+c0dTMmSUit0HyioCJNYx+mgrOHFwcSSD5atBpTCHvRr4uBl3tkbi
-         vGa5uzq89kV4TkZLhuJ9AAXUvEUZa69b5djvInWNlq56pU7+H6KnKIE2bTrwoVCwIVGv
-         fgtg0rlUy0QG/0fXjv3/trGjFxk4TUDnKOLbpHDE0v3mZOzdXiu4qla3EvI60TufQERf
-         88TU5TpY2qUkeKfDsXTAOEWnDkNU3qK9OQu2RPGT9ISam5HBl0sLYN1/KgIfp2+lukE3
-         pg11Scj8ItmDuFbSV5BNqOH9Hmj3SIjfkEf5CGEsg5qhMYZX2ibqqagpIzxGHuUqPd50
-         OeDg==
-X-Forwarded-Encrypted: i=1; AL+hErFRijekpa2dm71vE3rF56WkGvUdBC/ecp7NE8GLVHd3thZCPpnnnOO7EP3/8YTtv5BDNslJgG4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHx/I2ySGATf8Cb0RFnuu0y3+vRaxBHk7PDJOjFln69dZhm5l62
-	hlAEYuV6wDrUFSI1iQldkedxtSQwoj984d1U9b++SOWWvI0ctp/3qVnOj9WFZrLMr88LfEXHGsu
-	KFNxCENbf1A==
-X-Received: from qvbgw1.prod.google.com ([2002:a05:6214:f01:b0:921:3237:5413])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:402:b0:923:b12d:5b93
- with SMTP id 6a1803df08f44-924368af928mr19102866d6.53.1797384779544; Tue, 15
- Dec 2026 17:32:59 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:32:58 -0500
-In-Reply-To: <20261215095452.3030986-5-poros@redhat.com>
+        bh=s76WDNmN6BYT9GEmwsH3CLVA+rXU782YAjshetvNYmo=;
+        b=JaOoobfdDhnFADe/OYWj4J70DFj9MM/QicwZL0rA420wJrHhnhKFrDO97dlee0PoIL
+         oUsCd1LIJqLlo6VRskq6WjEvJLenZjutferqDIMYLB37SqgHXDbQcV2qwGaMdfXCq3mN
+         o8qebCPb+REZkxYcQ5sVz8unfmqJKpyATiADOi7BdFym2btzsUuUJQ6PkFxfqDS5opt7
+         SYRA2dL05bD46lxtukd5f6+AfoaDDY4bGjERWQIOZlFTXEyJs8UIv6/v398S93allLXn
+         V+CaSow9rpJLRFRNsem0axA9orG/FnsgwxxlRTITwMpe6i9sLn7jni88lTlqus47JL1W
+         q1QA==
+X-Forwarded-Encrypted: i=1; AL+hErGqC/3DJk+dNkBmMyX+Y8sYBjcf3dePxpdyXogVYZD/lHcPrSRcHUtLZwX69zV/NDisSB44snQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWx2KsgypzAztFNUs4jfWN9y7K3rD3LpwdKPGRHaiKQq0Ilg/u
+	nCHcaqU/1UlsBP5uvRISgYkYauA3gsjLuUWvrHr4HLE+2v9Hr/G4MoMpOv5GIhVa+ShP61WqukD
+	9rN2Htq90GA==
+X-Received: from qknse16-n2.prod.google.com ([2002:a05:620a:8710:20b0:947:82e7:f23b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4725:b0:94c:92aa:f9c6
+ with SMTP id af79cd13be357-94d8071cf88mr105934285a.52.1797385202460; Tue, 15
+ Dec 2026 17:40:02 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:40:01 -0500
+In-Reply-To: <179694851211.3148.9563199201360939111@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,77 +80,225 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261207120849.1074905-1-poros@redhat.com> <willemb.22ba7af449c65@google.com>
- <20261215095452.3030986-5-poros@redhat.com>
-Message-ID: <willemb.29c24fa1ebc7f@google.com>
-Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
+References: <AF615ABC-67A9-4961-AE7D-53EA4BC02465@stu.pku.edu.cn> <179694851211.3148.9563199201360939111@kernel.org>
+Message-ID: <willemb.300b286be523a@google.com>
+Subject: Re: [PATCH net] net: wan: pc300too: request irq after the ports are
+ set up
 From: Willem de Bruijn <willemb@google.com>
-To: Petr Oros <poros@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Jani Nikula <jani.nikula@intel.com>, Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Ivan Vecera <ivecera@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
+To: netdev-bot+sashiko@kernel.org, yuanfuxie@stu.pku.edu.cn
+Cc: khc@pm.waw.pl, netdev@vger.kernel.org, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Petr Oros wrote:
-> On Mon, 14 Dec 2026 19:55:52 -0500, Willem de Bruijn wrote:
-> > Please address or rebut Sashiko's unanswered findings, in
-> > particular the High-severity built-in device collision in
-> > dpll_device_get() (patch 1/14), the THIS_MODULE dpll_priv type confusio=
-n
-> > (patch 7/14), and the configfs cleanup races in patches 2/14 and 13/14.
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 >=20
-> They are answered now, each in reply to its review mail.
+> Critical: 0 =C2=B7 High: 1 (2) =C2=B7 Medium: 0 =C2=B7 Low: 0
 >=20
-> The findings on patches 1 and 7 are one, two built-in drivers with the
-> same clock id share a dpll_device. I ran it and it does happen. It
-> comes from the key of the DPLL core though, and a clock id set by
-> userspace is in the tree already, zl3073x has a devlink parameter for
-> it. It needs root writing the clock id of another device on purpose. I
-> would leave the series as it is.
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [High] The new register_hdlc_device() failure path in
+>   pc300_pci_init_one() (drivers/net/wan/pc300too.c:458-463) brings back=
+=E2=80=A6
+>=20
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but
+>   drivers/net/wan/pci200syn.c has the same probe-ordering NULL=E2=80=A6
+> - [High] This problem wasn't introduced by this patch, but card_t
+>   declares the IRQ as 'u8 irq;' (drivers/net/wan/pc300too.c:99).
+>=20
+> --
+>=20
+> net: wan: pc300too: request irq after the ports are set up
+>=20
+> This patch moves request_irq() in pc300_pci_init_one() after the port
+> setup loop, so sca_intr() cannot run while port->card is still NULL.
+> register_hdlc_device() moves into a second loop after request_irq().
+> The failure paths clear port->card for unregistered ports before calling
+> pc300_pci_remove_one().
+>=20
+> > diff --git a/drivers/net/wan/pc300too.c b/drivers/net/wan/pc300too.c
+> > index a91564e53caa6..131be703807f7 100644
+> > --- a/drivers/net/wan/pc300too.c
+> > +++ b/drivers/net/wan/pc300too.c
+>=20
+> [ ... ]
+>=20
+> > @@ -448,9 +440,25 @@ static int pc300_pci_init_one(struct pci_dev *pdev=
+,
+> >  			port->iface =3D IF_IFACE_V35;
+> > =20
+> >  		sca_init_port(port);
+> > +	}
+> > +
+> > +	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pc300", card)) {
+> > +		pr_warn("could not allocate IRQ%d\n", pdev->irq);
+> > +		for (i =3D 0; i < card->n_ports; i++)
+> > +			card->ports[i].card =3D NULL;
+> > +		pc300_pci_remove_one(pdev);
+> > +		return -EBUSY;
+> > +	}
+> > +	card->irq =3D pdev->irq;
+>=20
+> [Severity: High]
+> This is a pre-existing issue, but card_t declares the irq field as u8:
+>=20
+> typedef struct card_s {
+> 	...
+> 	u8 irq;			/* interrupt request level */
+> 	...
+> } card_t;
+>=20
+> request_irq() registers the handler on the full unsigned int pdev->irq.
+> card->irq keeps only the low 8 bits.
+>=20
+> pc300_pci_remove_one() uses that truncated value both as the "irq was
+> requested" flag and as the free_irq() argument:
+>=20
+> 	if (card->irq)
+> 		free_irq(card->irq, card);
+>=20
+> If pdev->irq is a multiple of 256, free_irq() is skipped. For other
+> values above 255, free_irq() gets the wrong irq number. It warns, and
+> the real action stays installed. Irq numbers of 256 or more are common
+> with irq domains on arm64, or on x86 servers with many IOAPICs.
+>=20
+> In both cases pc300_pci_remove_one() then iounmaps scabase and calls
+> kfree() on card.
+>=20
+> Can this leave sca_intr() registered with a freed dev_id (and, after
+> rmmod, pointing at freed module text)? The next interrupt on the shared
+> line would then run on freed memory.
+>=20
+> The new register_hdlc_device() failure path relies on
+> pc300_pci_remove_one() releasing the irq through card->irq, so it
+> inherits this.
+>=20
+> Also, dev->irq now takes pdev->irq directly. The netdev therefore
+> reports a different irq number from the one the driver frees.
+>=20
+> pci200syn.c has the same u8 irq field in its card_t.
+>=20
+> > +
+> > +	for (i =3D 0; i < card->n_ports; i++) {
+> > +		port_t *port =3D &card->ports[i];
+> > +		struct net_device *dev =3D port->netdev;
+> > +
+> >  		if (register_hdlc_device(dev)) {
+> >  			pr_err("unable to register hdlc device\n");
+> > -			port->card =3D NULL;
+> > +			for (int j =3D i; j < card->n_ports; j++)
+> > +				card->ports[j].card =3D NULL;
+> >  			pc300_pci_remove_one(pdev);
+> >  			return -ENOBUFS;
+> >  		}
+>=20
+> [Severity: High]
+> Does this failure path bring back the NULL dereference that the patch is
+> fixing?
 
-The only concern with this is that until now this requires two hardware
-devices, while this series opens it up to pure software. And with that
-no doubt to syzkaller reports.
+Please address or rebut the unanswered High-severity Sashiko finding in
+v2: the new register_hdlc_device() failure path clears
+card->ports[j].card before the shared IRQ is freed, reintroducing the
+NULL dereference. If this is untested on hardware, please also target
+net-next without Cc: stable.
 
-LLM analysis:
-  Because dpllsim lets userspace pick any clock_id in configfs with zero
-  hardware=E2=80=94and Petr's follow-up adds a second built-in-capable driv=
-er
-  (netdevsim DPLL) that also takes userspace clock_ids=E2=80=94any built-in=
- kernel
-  (monolithic builds, allyesconfig, syzbot) can hit this collision
-  trivially. Fixing dpll_core to match owners by KBUILD_MODNAME (which is
-  always distinct even when =3Dy, e.g. "dpllsim" vs "zl3073x" vs "ice")
-  eliminates the bug across all DPLL drivers; adding depends on m to
-  DPLLSIM avoids it for dpllsim alone in one line.
+pw-bot: cr
 =20
-  A 1-line change matching other in-tree test/stub drivers (I2C_STUB,
-  SPI_LOOPBACK_TEST, TEST_ASYNC_DRIVER_PROBE)
-
-I'm not opposed to a small follow-up to avoid a full respin just for this.
-WDYT?
-
-> The two in the selftests are windows I keep. On patch 2 the order the
-> review suggests has a window of its own, in which a signal leaves a
-> device of the run behind, I tried both orders. On patch 13 the removal
-> by name is there for a killed worker, which cannot report what it
-> created.
+> By this point request_irq() has succeeded and card->irq is set, so
+> sca_intr() is live on the shared line.
 >=20
-> > Has this series received feedback from DPLL maintainers yet?
+> The loop clears card->ports[j].card for the failed port and every later
+> port. Then pc300_pci_remove_one() does:
 >=20
-> Yes. Jiri Pirko asked on v1 why configfs and not debugfs, and gave an
-> Acked-by for the set on v2 [1]. Ivan Vecera reviewed v2, v3 and v5, and
-> over those versions every patch got his Reviewed-by. I dropped the tags
-> again from each patch that the AI review rounds changed afterwards, so
-> v7 carries only his Reviewed-by on patches 5, 7 and 9. Vadim and
-> Arkadiusz have not commented so far.
+> 	for (i =3D 0; i < 2; i++)
+> 		if (card->ports[i].card)
+> 			unregister_hdlc_device(card->ports[i].netdev);
+>=20
+> 	if (card->irq)
+> 		free_irq(card->irq, card);
+>=20
+> When i =3D=3D 1, unregister_hdlc_device() on port 0 can sleep before
+> free_irq() runs.
+>=20
+> pc300too's get_port() only checks n_ports:
+>=20
+> #define get_port(card, port)	     ((port) < (card)->n_ports ? \
+> 					 (&(card)->ports[port]) : (NULL))
+>=20
+> So sca_intr() still gets a non-NULL port whose ->card is NULL. If ISR0
+> has bits set for that port, the handler goes through:
+>=20
+> sca_intr()
+>   disable_intr(port)
+>     sca_inl(IER0, port->card)
+>=20
+> That loads card->scabase through a NULL pointer in hardirq context.
+>=20
+> sca_init_port() has already enabled RX DMA and DIR_EOME on both channels
+> by then. The port that failed to register can therefore have ISR0 status
+> pending.
+>=20
+> With CONFIG_DEBUG_SHIRQ, __free_irq() also calls the handler once more
+> for IRQF_SHARED, after ports[j].card has already been cleared. That
+> makes this deterministic.
+>=20
+> Would it be safer to call free_irq(card->irq, card) and set card->irq to
+> 0 before clearing ->card? Another option is to track registration in a
+> separate field instead of the pointer the handler dereferences.
+>=20
+> [Severity: High]
+> This isn't a bug introduced by this patch, but drivers/net/wan/pci200syn.=
+c
+> includes the same hd64572.c. It appears to have the same probe-ordering
+> problem.
+>=20
+> pci200_pci_init_one() requests the irq before sca_init(), and before the
+> port loop sets port->card:
+>=20
+> 	/* Allocate IRQ */
+> 	if (request_irq(pdev->irq, sca_intr, IRQF_SHARED, "pci200syn", card)) {
+> 	...
+> 	card->irq =3D pdev->irq;
+>=20
+> 	sca_init(card, 0);
+>=20
+> 	for (i =3D 0; i < 2; i++) {
+> 		...
+> 		port->card =3D card;
+> 		sca_init_port(port);
+> 		if (register_hdlc_device(dev)) {
+> 			pr_err("unable to register hdlc device\n");
+> 			port->card =3D NULL;
+> 			pci200_pci_remove_one(pdev);
+> 			return -ENOBUFS;
+> 		}
+>=20
+> card comes from kzalloc_obj(), and pci200syn's get_port() does no
+> checking at all:
+>=20
+> #define get_port(card, port)	     (&(card)->ports[port])
+>=20
+> Can sca_intr()->disable_intr() dereference a NULL port->card there in
+> the same way? This could happen in the window after request_irq(). It
+> could also happen in the register_hdlc_device() failure path, which
+> likewise unregisters before free_irq().
+>=20
+> The commit message mentions a static analysis of probe() ordering, but
+> it does not cover this second user of sca_intr(). Should pci200syn get
+> the same fix?
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/AF615ABC-67A9-4961-AE7D-53EA4BC02465%40stu.pku.edu.cn
 
-DPLL maintainers: since we're not at v7, a re-review would be
-valuable.
+
