@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403044;
-	b=U+QtjU3V4d6Nm/f/vWjMoYNHdxwWWk1M9sZL0oWnzRmLHa9LYQGAmItxYlmDWDjRkRqC
-	 jB/g6EAaYpTzt/q1klwX0Zmd5WbJBYhGNnYE6TpOjwPaw7LmvB/vSE863uTplSd6cZeEi
-	 kXBjvwWZbGQhSxx+QYPksfeULlvVE0Un9mewbPDQ7ZcOfRjmUQEJqQhVTeqtiQwL7KVhR
-	 LHIUB3u07OUJXJ+Q5Ur7dKIJNPmErq7fadqktg7Vs27UF1Y0+NJKbz/P9c0HSLE1dAbKs
-	 D9wM9MYQdQF8ill1yJ74YOkG3NFXBIPj+o7/CnjvN4MVFTOUpj8dec4HvdUVi13GciQ==
+	t=1797403045;
+	b=u4Bnv4/OpM+q46WK14gedJ6DkbHS2LFWvkGvz8JFIlaINOBQXxGEpiFYgOe6/MEtToi8
+	 DrDtNm45uQqaTvIa9JIQO3mRu+cwKLP+hgU66BQYZj9hsq9ifFdgKh6KN22avPcXn3/Wi
+	 b5sWQJxiX16vqdllZl+WmfwZIvDIItY3N6lt47yw4OiM3EcQb7aFgBeKSD10EPX8OFU84
+	 niD3AXElZSJDH5iYoaTwaLm7Aw3tx7RQTD7dixAS24MT4mgCc63KI1HTB4NnoUHAF0Qx4
+	 Urt5mStTMt3JqaJ2ClBzIeA9/WdUrkcSUYSHnDIrRer6RTLXOdX2e/FiBsH/NH3glgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403045;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=odZc4CiulcWUKNqzyMik7nMM+Xu61NAvLjbTiwqCjyY=;
-	b=K5kyaLxlfpzKp2vX5FtrUjayQGTyQEHnqwqZYKy3K2O2o4jNzYPjo+yrg5JFdfW5jSuV
-	 RDtJBHXF5YsnJPcTBBfrrEqXBY0G26DLvekOUScQFQ0PMET+kiP4+tkrLToHmtVBwrit6
-	 AHWCtjfl+rTOyfqnkjcFSp3no84OtjgLB+PfgI/rCrbCMnUmu+3tEh5lHZUtQES+b8Tws
-	 j95gOkCH9b3ULuSRwJTXPl09GJ0gPehLQvOfq/eUB/jf7BTyGj+pQJDyiCVY91DN4XUh2
-	 EFJQVdQw/ljASctIwWQuFjna63JQGPw2psdS+VZHFdnB3PxtnC/oH/JLmJtKd7JqrUQ==
+	bh=xqc/Dmvxo2n93x1q+hVPgWCPXDyWNd0HlVEZoJ1LNJE=;
+	b=FnH2xD1YA4RqDKCmvYpPdwThHTgJEGz2mEQ5KyaW+kw8JaSPoxyVnsBT/XHwi+xPq6Su
+	 NxqQSoG9Ub8jz1CT8dRt9JJUNgqDt2nDoBupPROysTwPt4Z7+eCNSCKIi09AJUeprtbpf
+	 QJUX1CDW5JI9kllMjZPuzBZTaf7s2aiAVVlLFkTh0MGQ6e+Jk0/gKHCn7IqKDLB0k7fZ5
+	 g2qZern+QSpH8OOJ/lMsyNsQeEUMfhCccRj/F/zijKTOLx6go65X+KjPevdDze+XtnLy0
+	 BXnaJZP7UZG4otL5DTvNj7La9UEaVCpF121Swcw0FUEYIj7G79/MKDnjnMfckedFuWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xd3f7J0t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J38XKUV8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B958606A324
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281B3606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xd3f7J0t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF261F01562;
-	Wed, 16 Dec 2026 06:37:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J38XKUV8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1621F00936;
+	Wed, 16 Dec 2026 06:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797403043;
-	bh=odZc4CiulcWUKNqzyMik7nMM+Xu61NAvLjbTiwqCjyY=;
+	s=k20260515; t=1797403044;
+	bh=xqc/Dmvxo2n93x1q+hVPgWCPXDyWNd0HlVEZoJ1LNJE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Xd3f7J0tAGPDpQBjQsFJTENis8rgwnl4ze4dmpH8qw0mVBHnCxFsuWoapOCGf1gqI
-	 /wCgkXtBbrB9IenadS79g0lD4UhMt0OVVGLFrDYcW5rt4Mrm4DgT+T4yXAqz9CjaUl
-	 sUIn/JyLlrl6c3HJK+6qfnlEVLvmoymD4X57EV/z72e4OMyRHzFlzCtXdfhzJHhjmV
-	 GL6Sc9SBu/BfzgI3gzup5NA/KGujUSs/3cDFP6KdaKhEnHpZY+pzEZv/s8eOd834pC
-	 dRNPnJBEJvvWRtUwg6zI04Edfn1zoFEV+XE6MsyMVcYM6jnV2+CqSTfBBu3F9FP2vY
-	 GmbaDjuCuVsNg==
-Subject: Re: [PATCH net-next v11 04/14] net: ethernet: cortina: Normalize free
- queue pointers on rebuild
+	b=J38XKUV8O5xXTXTF46autQqAm3GlKO8s3f+ku395hrUpcPOmzrNA6vANugZbnPxPD
+	 ox4rhMwpAa6/T+ETsnKz0aUHPwG9VUe7fUErmwWNjioO4OCLwp8gSkG1Y1AYsDQrkl
+	 l3sVXsJKu2YbfEidBomWcxp6FKTHnl7F9RU4bMLBVo/pdQXMAnmBf4GPXWmaQfMtOT
+	 OzEQAscg5SNqlFSkqUpeL9S/3OXl7EFqeDz6a/Vl6mYi8O8hqB7Co5r2/ZGxHlSLZF
+	 0RvnfTKUdHjIrJJRY096AWtRxFeQpu8NmQGRjmKhZIUEsqTelU4FSfSAD2V379Oz/m
+	 D9Z0WIEfkevZw==
+Subject: Re: [PATCH net-next v11 05/14] net: ethernet: cortina: Correct free
+ queue DMA mappings
 From: netdev-bot+sashiko@kernel.org
 To: linusw@kernel.org
 Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
  netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 06:37:22 +0000
-Message-ID: <179740304259.3136.15870181368383777718@kernel.org>
-In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-4-ecc01681f695@kernel.org>
-References: <20261213-gemini-ethernet-fixes-3-v11-4-ecc01681f695@kernel.org>
+Date: Wed, 16 Dec 2026 06:37:23 +0000
+Message-ID: <179740304384.3136.8669671877941106947@kernel.org>
+In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-5-ecc01681f695@kernel.org>
+References: <20261213-gemini-ethernet-fixes-3-v11-5-ecc01681f695@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,60 +71,51 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit fixes a real out-of-bounds index but has no Fixes: tag
-  and no Cc: stable.
+- [Low] The commit message of "net: ethernet: cortina: Correct free queue
+  DMA mappings" has no Fixes: tag and no Cc: stable, even though it…
 
 --
 
-net: ethernet: cortina: Normalize free queue pointers on rebuild
+net: ethernet: cortina: Correct free queue DMA mappings
 
-This patch masks the software free queue page index to the active queue
-order in geth_fill_freeq(). It also keeps the rebuilt free queue ring large
-enough to contain the retained hardware read pointer. Before the ring is
-filled, the software write pointer is initialized from that read pointer.
+This patch keeps the page DMA base for the free queue separate from the
+fragment iterator. It also drops the invalid unmap on replacement, uses
+the saved base and PAGE_SIZE when unwinding and tearing down, and replaces
+gmac_get_queue_page() with a locked lookup, geth_freeq_lookup(). That
+lookup derives fragment offsets from the saved DMA base, and mappings that
+do not fit in 32 bits are now rejected.
 
-> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index 895a1adb5d802..27fd7bceff8a1 100644
-> --- a/drivers/net/ethernet/cortina/gemini.c
-> +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -920,6 +920,7 @@ static unsigned int geth_fill_freeq(struct gemini_ethernet *geth, bool refill)
->  
->  	rw.bits32 = readl(geth->base + GLOBAL_SWFQ_RWPTR_REG);
->  	pn = (refill ? rw.bits.wptr : rw.bits.rptr) >> fpp_order;
-> +	pn &= m_pn;
+> The locked linear scan is temporary: the following "Index free queue
+> fragments with XArray" patch removes it. Backport this change together
+> with that patch, "Preserve in-flight free queue pages" and "Recycle
+> claimed free queue pages", which complete the mapping lifetime and DMA
+> synchronization fixes.
+>
+> Signed-off-by: Linus Walleij <linusw@kernel.org>
 
 [Severity: Low]
-Should this patch carry a Fixes: tag, and possibly Cc: stable?
+Should this have a Fixes: tag and a Cc: stable?
 
-The unmasked index being fixed here comes from the original driver commit.
-git blame on the parent commit attributes this line to 4d5ae32f5e1e ("net:
-ethernet: Add a driver for Gemini gigabit ethernet"):
+The message asks for a backport together with three follow-up patches.
+The only trailer is Signed-off-by, though, and none of the later patches
+in the series has a Fixes: tag either. Without those tags the stable
+tooling will not pick up this fix or its companions.
 
-	pn = (refill ? rw.bits.wptr : rw.bits.rptr) >> fpp_order;
+The code being fixed in geth_freeq_alloc_map_page() comes from the commit
+that added the driver. That includes saving the advanced iterator as
+gpage->mapping, and re-reading the descriptor on replacement:
 
-After ethtool -G rx shrinks the shared free queue, this path can index
-geth->freeq_pages[] past the new page table:
+    mapping = geth->freeq_ring[pn << fpp_order].word2.buf_adr;
+    dma_unmap_single(geth->dev, mapping, frag_len, DMA_FROM_DEVICE);
+    ...
+    gpage->mapping = mapping;
 
-geth_setup_freeq()->geth_fill_freeq(geth, false)
+git blame points to:
 
-The commit message talks about backporting explicitly. It says the later
-patches "Preserve in-flight free queue pages" and "Separate RX buffer
-capacity from free queue size" are "required companions when backporting
-this series".
+Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
 
-Without Fixes: tags pointing at 4d5ae32f5e1e, could stable tooling pick
-this patch alone? That would bring in the intermediate limitations the
-message describes, namely the odd retained rptr page lifetime issue and the
-roughly 64 MiB RX page requirement, without the companion patches that
-address them.
-
-Would it make sense to add Fixes: tags to this patch and its companions?
-
->  	epn = (rw.bits.rptr >> fpp_order) - 1;
->  	epn &= m_pn;
->  
-
-[ ... ]
+Would it make sense to add this tag here, plus matching tags on the
+companion patches the message says must be backported with it?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695%40kernel.org
