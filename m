@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383146;
-	b=p8zTc3af4HVy9DXR53NXkBoOL7Cx3yVYLDFBZYNB942UYPRhkhhhmtMwSUJajx9hk/kx
-	 kZD5tJLYYHc8ccz6G7X4sZZSV0DgD2w0HU+qfUQNTPT7vp53RfX36oYYKrnrCa5YfQZzh
-	 3YpI/VWBIB7PJNpWduyeaoOun6DZKkjkf34/zDRcwb8Ff7cPQlQiT+oZ1OmEZYL+l+KmG
-	 VKlowyhVl8KJe8UlUmKp2NwHp3A4Qq5L3d+hy96BEltb6CnjwOPWzVAcA/qr+ofHOvz1f
-	 dc4GZ6tLTFNEdvd1Ncoh4vn+jdZ5NzmATz6/UXUCwt2jMaXTYtAxibx2Tgm56dhSW7Q==
+	t=1797383161;
+	b=2NH5Jn1pQShgGeoKRLBOH5CFVVaSS4lQZ8IzE1Zbg0dsOOqzdH8AAqbo5ADgAzeizv1g
+	 w8vRo4+l+ZkvTgAZ9wKJKsrPoDY4b/eFMj4W9M9JefaO2fdLOW0Pwmjf7WWCh5u30y9aA
+	 DWSrmh2OcY7mQlMv7BYu4On0swpuEThUCwSZj7xaPwjaV7E02lyowKKwwPATR3agD1bVp
+	 Oll6VOznD2STax2Znk8IEuANyaCaNKC3jyQAu772FazvVuJdw0tylpX5O+WyG0PHQR9G9
+	 K3hmgqVwinVdYhp4jhRLJDqO7TB1diY20i1fU4Lgqy8HKJtMmBSjpQ+UZ67olt+sS3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383146;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=T0+y2n2lkqDBfksfaDUhQ8gT4dSR7pTp6PL+YD4eees=;
-	b=wICfW2fOPrm0t1Pxnz+2QdQFTRSNxT+P55yn+ufYVI0Ofek0zz0jyEqOdp6YceSp2uoF
-	 SUCD3Kq6Wb9Ub9QzSuHMzN+9ayJPxcWDS+H/qMeqq6DBNVUCF5If4/9zRYqhXh0S4sEQ9
-	 9Fy2O4jm3UGScYx0qu7tNpvywspqhRzon1Vj/e5tO3tF1vGZ7iqdhVFLCA9pc/azQRv5O
-	 47xduCHNYymMZlCowv+nQfpha93QB8O99W9XoRS6bSItYKsK7BNbTq0o3vjwAcQI1HphU
-	 Li4MYx04/rO4OKZtfe73U/uzFkEI9+D8/V+CkOMPEEWO5wAV5Q8CyxdHLFbRJwp9vog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=20F1z1gS5NPK52wv2giWoMsepuQuGv1naQWUj4eRRBU=;
+	b=hfFhRIEnQHJ9YKrN2N0CoJffUYkz3rs3Pgrzfi2y5PgY3dNv3/nYQpzt6q+swSQqT5IF
+	 o2WJVGuTn/EHSUTJpHTUxPM08EpVYV+0jvJCSUqGmkA9Ol/QWfGiaIj8yxLM5TAce9IU5
+	 Zlu0VwpISurre3h+GD0rOblNvzZ+6zUbqkKRVjgzO+GcPWVeapWvn+DFiY15LtpnCWbT9
+	 Z8m9rlbShnvNGWw3guCz/p2OFmwO4x9Y6ykGX0O2D7k1OQhi1pYNmhPz3zPtaNQ5p6Tup
+	 3VdfttB0PiGfWlhim0zrUaQWzRZOF206TCw2Fb9h8gqBaF5i3nDRqJcvBIBLry+uSFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s0EaCTbx;
-	arc=none smtp.remote-ip=95.215.58.117
-Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFvt94Rc;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270EA606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F6E606A331
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:06:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F6E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s0EaCTbx
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=auAwAVtKW0SVPbUt5YgM1xeoxYoQkPmds338hP927xE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797383142; v=1; x=1797987942;
- b=s0EaCTbxY6oZmB7nnb2R0FF64PV/Hb21nGffsqO9qRHBwb9on4wiUP6g5E7dZGo8dgnr0woO
- Wi4u8RSNZF0z3lvnuQsgxdQ3bmvbrrPacId1ZQAeyvvWSnQ0xaUvVETakSqOGNO7ksT3fSWYH42
- 1Sun4yxAvejGVZ2ehh6GG/RE=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 48115cd350c3572a;
-	Wed, 16 Dec 2026 01:05:42 +0000
-X-Mizu-Trace-ID: 48115cd350c3572a
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 16 Dec 2026 09:05:15 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: netdev-bot+sashiko@kernel.org
-Cc: lucien.xin@gmail.com, netdev@vger.kernel.org, quic@lists.linux.dev,
-	davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, metze@samba.org,
-	mbuhl@openbsd.org, tfanelli@redhat.com, hepengtao@xiaomi.com,
-	dreibh@simula.no, jamie.bainbridge@gmail.com,
-	omermetekaya0@gmail.com, me@ys.lc, shardul.b@mpiricsoftware.com,
-	hirochachacha@gmail.com, cristian.calin@simplekube.ro,
-	marc.blanchet@viagenie.ca, geliang@kernel.org,
-	linux-cifs@vger.kernel.org, pc@manguebit.org, linkinjeon@kernel.org,
-	tom@talpey.com, henrique.carvalho@suse.com,
-	kernel-tls-handshake@lists.linux.dev, cel@kernel.org,
-	jlayton@kernel.org, steved@redhat.com, hare@suse.de,
-	aahringo@redhat.com, dhowells@redhat.com, matttbe@kernel.org,
-	mail@johnericson.me, xiyou.wangcong@gmail.com,
-	alibuda@linux.alibaba.com, jbaron@akamai.com,
-	illiliti@protonmail.com, sd@queasysnail.net,
-	marcelo.leitner@gmail.com, daniel@haxx.se,
-	andrew.gospodarek@broadcom.com, mef@scarletmail.rutgers.edu,
-	paul@jakma.org, kuniyu@google.com
-Subject: Re: [PATCH net-next 15/15] Documentation: describe QUIC protocol
- interface in quic.rst
-Message-ID: <ayHjy5dVUO-ItdSp@fedora>
-References: <312ad17a31ab5c9fdf19d160106993e821c4ae95.1797120240.git.lucien.xin@gmail.com>
- <179734712845.3136.13108138318830202379@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFvt94Rc
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b03c45677so286536585a.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:06:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797383159; x=1797987959; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=20F1z1gS5NPK52wv2giWoMsepuQuGv1naQWUj4eRRBU=;
+        b=VFvt94RcPlgrox1G5crgFFpGS3cRxTPWuOplJ9WaS2WokI75mCjp2Y3GB3ArQ/P+fT
+         3SxSfKLnGLefz2bR1njZQym/E0NDWQTt+esioji8YtS8f9q+Pis7IExkK/ulqm7m78nG
+         dvo7lnXJo5tk8b+faHQV6UChgA8oXiTlxKtnITXpE7jY8bgdKDFM5SNOs37fI10DjApu
+         CKFP2DrDVxS0g1AONMu3WI/Gpfbj8H5UjHZaN6Ko7Ukune6Ahi6c1Sv/Mz7hE0jPJGNf
+         XK4BYvhkYR8vqn9p8rRJ6xhtE5nBeaENqeCRTGBJ/MrwiAmRAyAfPqftyBS2GsaVzCFw
+         iG3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797383159; x=1797987959;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=20F1z1gS5NPK52wv2giWoMsepuQuGv1naQWUj4eRRBU=;
+        b=DAW7gwp0XJNE5moRbmdqiWzDvLDGOq/kUxjqhiAOXZ5jgFTtc3uaeU5NOyM9zu13IT
+         hZnLuzicN/dRa/vd6Tlv8u1Bo0dNNOQoFH+MsZKFZLSBPcwe3NZA3hHMZctWckYCDlOc
+         eFxN7Jkcr/P2qZujQaCkWg1Kgvn46zistQWlXQ9tpYxvAQfxgk0Frv+SIpJLkGH2X1Y9
+         ztpfFI4XUrvxJrgYxowVTZ6r0Cnh+42WQJRtyjIePSpW1tkLErqpyMtcF9GxkkvzA+gP
+         h6uPJmNjtBQkmxX6J2eG2eDNkhdixGgx0xHZFFz0lw1+wDzNA9KpqIr/DO7ARO18Xxba
+         an/g==
+X-Forwarded-Encrypted: i=1; AL+hErEJiElYAUHYyXLeE7n1IKqD6KePVRJ2U0RzIgyFmKpKacTdxa2nn2CqwShBLf8o4LFAh+pGCXw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqbbywyGDM/eLhGQqhdEYa81idSDvp1QA2pcjrCNftgvezEKoX
+	yDuhiKbctG4U1w7eT8zOJJZLGgF+2XxOEYhOWbPAezULVODcoKE1xj7ZCFT0up557yz7KCCTnji
+	43Onhvu2lAQ==
+X-Received: from qvar24-n2.prod.google.com ([2002:a0c:f158:0:20b0:924:1d57:fffe])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a7c4:20b0:949:7069:3fab
+ with SMTP id af79cd13be357-94d810dddfemr53112885a.83.1797383159417; Tue, 15
+ Dec 2026 17:05:59 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:05:58 -0500
+In-Reply-To: <20261210-sched-ematch-v2b-v2-1-af06986984dd@certik.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,190 +77,283 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179734712845.3136.13108138318830202379@kernel.org>
+Mime-Version: 1.0
+References: <20261210-sched-ematch-v2b-v2-1-af06986984dd@certik.com>
+Message-ID: <willemb.340f3511bb19e@google.com>
+Subject: Re: [PATCH net v2] net/sched: bound ematch container evaluation
+From: Willem de Bruijn <willemb@google.com>
+To: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>, netdev@vger.kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 15, 2026 at 03:05:28PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in case
-> you want to address the nit picks below when you respin.
+Dickson Wu via B4 Relay wrote:
+> From: Dickson Wu <dickson.wu@certik.com>
 > 
-> Low priority / nit picks for your consideration:
+> Several AND containers can point to the same later match sequence.
+> The ematch walker bounds nesting depth, but it visits that shared
+> sequence again after each container. A small filter tree can
+> therefore take exponential work to classify one packet.
 > 
-> - [Low] docs: quic.rst falsely claims tls_*_hello_x509() block until
->   completion
-> - [Low] docs: quic.rst references nonexistent kernel_set/getsockopt()
->   APIs
-> - [Low] docs: quic.rst omits sock_alloc_file() required before
->   tls_*_hello_x509()
+> An unprivileged user in a user and network namespace can create such
+> a tree through rtnetlink, and every packet that reaches the filter
+> then keeps its CPU busy in classification. A per-packet visit budget
+> can instead make an accepted shared tree silently return no match.
 > 
-> --
+> Container references point only forward. Compute a conservative
+> worst-case visit count in a reverse pass during tree validation and
+> reject trees above the larger of 4096 visits or twice the tree size
+> plus the ematch stack limit. Report the rejection through extack.
+> Also reject trees whose nesting exceeds the configured stack depth,
+> and return no match if a runtime stack overflow still occurs.
 > 
-> > diff --git a/Documentation/networking/quic.rst b/Documentation/networking/quic.rst
-> > --- /dev/null
-> > +++ b/Documentation/networking/quic.rst
-> > @@ -0,0 +1,194 @@
-...
-> > +Handshake Architecture
-> > +----------------------
-> > +
-> > +::
-> > +
-> > +  ┌──────┐  ┌──────┐
-> > +  │ APP1 │  │ APP2 │ ...
-> > +  └──────┘  └──────┘
-> > +  ┌──────────────────────────────────────────┐
-> > +  │     {quic_client/server_handshake()}     │<─────────────┐
-> > +  └──────────────────────────────────────────┘       ┌─────────────┐
-> > +   {send/recvmsg()}      {set/getsockopt()}          │    tlshd    │
-> > +   [CMSG handshake_info] [SOCKOPT_CRYPTO_SECRET]     └─────────────┘
-> > +                         [SOCKOPT_TRANSPORT_PARAM_EXT]    │   ^
-> > +                │ ^                  │ ^                  │   │
-> > +  Userspace     │ │                  │ │                  │   │
-> > +  ──────────────│─│──────────────────│─│──────────────────│───│───────
-> > +  Kernel        │ │                  │ │                  │   │
-> > +                v │                  v │                  v   │
-> > +  ┌──────────────────┬───────────────────────┐       ┌─────────────┐
-> > +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐   │ handshake   │
-> > +  │                  ├───────────────────────┤   │   │netlink APIs │
-> > +  │ common, family,  │ outqueue  |  inqueue  │   │   └─────────────┘
-> > +  │                  ├───────────────────────┤   │      │       │
-> > +  │ stream, connid,  │         frame         │   │   ┌─────┐ ┌─────┐
-> > +  │                  ├───────────────────────┤   │   │     │ │     │
-> > +  │ path, pnspace,   │         packet        │   │───│ SMB │ │ NFS │...
-> > +  │                  ├───────────────────────┤   │   │     │ │     │
-> > +  │ cong, crypto     │       UDP tunnels     │   │   └─────┘ └─────┘
-> > +  └──────────────────┴───────────────────────┘   └──────┴───────┘
-> > +
-> > +User Data Architecture
-> > +----------------------
-> > +
-> > +::
-> > +
-> > +  ┌──────┐  ┌──────┐
-> > +  │ APP1 │  │ APP2 │ ...
-> > +  └──────┘  └──────┘
-> > +   {send/recvmsg()}   {set/getsockopt()}              {recvmsg()}
-> > +   [CMSG stream_info] [SOCKOPT_KEY_UPDATE]            [EVENT conn update]
-> > +                      [SOCKOPT_CONNECTION_MIGRATION]  [EVENT stream update]
-> > +                      [SOCKOPT_STREAM_OPEN/RESET/STOP]
-> > +                │ ^               │ ^                     ^
-> > +  Userspace     │ │               │ │                     │
-> > +  ──────────────│─│───────────────│─│─────────────────────│───────────
-> > +  Kernel        │ │               │ │                     │
-> > +                v │               v │  ┌──────────────────┘
-> > +  ┌──────────────────┬───────────────────────┐
-> > +  │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐{kernel_send/recvmsg()}
-> > +  │                  ├───────────────────────┤   │{kernel_set/getsockopt()}
+> A reproducer is available on request.
 > 
-> [Severity: Low]
-> There is no kernel_setsockopt() or kernel_getsockopt() in the tree
-> any more; they were removed years ago. Listing them next to
-> kernel_sendmsg() and kernel_recvmsg() will send kernel users looking
-> for an API that doesn't exist.
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+> ---
+> Changes in v2:
+> - Replace the per-packet budget with a configuration-time visit bound,
+>   addressing Sashiko's valid shared-tree case.
+> - Propagate extack to report rejected trees at configuration time.
+> - Reject excess nesting and return no match on runtime stack overflow,
+>   addressing Sashiko's pre-existing Low finding.
+> - v1: https://lore.kernel.org/r/20261205-sched-ematch-v1-1-24c0efb35d6d@certik.com
 > 
-> As far as I can see, in-kernel users are expected to use
-> quic_do_setsockopt() and quic_do_getsockopt() for QUIC options.
-> They are declared in include/linux/quic.h and exported from
-> net/quic/socket.c.
+> Tested: W=1 x86_64 and i386 builds of ematch.o, cls_basic.o,
+> cls_cgroup.o and cls_flow.o completed without warnings on base and
+> v2. Strict checkpatch passed. In KVM, the original 94-node tree
+> stalled classification on base; v2 rejected it with EINVAL and an
+> evaluation-limit extack. A valid shared tree installed and matched a
+> packet on both kernels (rcnt=1, rhit=1). Normal-depth trees installed
+> on both; excess depth and a smaller over-limit tree were rejected with
+> extack on v2. Matched basic, cgroup and flow tdc: 144/144 passed on
+> each kernel. All non-stalled guest runs shut down in KVM.
 > 
-> Should the diagram name those instead? Or is there some other path
-> kernel consumers are meant to use for things like key update and
-> connection migration?
+> This was found and the fix prepared with AI coding tools (OpenAI Codex
+> agents, with review by Claude). I went over the analysis, the review
+> and the patch before signing off.
+> 
+>  include/net/pkt_cls.h  |  5 +++--
+>  net/sched/cls_basic.c  |  3 ++-
+>  net/sched/cls_cgroup.c |  3 ++-
+>  net/sched/cls_flow.c   |  3 ++-
+>  net/sched/ematch.c     | 60 ++++++++++++++++++++++++++++++++++++++++++++++++--
+>  5 files changed, 67 insertions(+), 7 deletions(-)
+> 
+> diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
+> index 9382405b2ba..80031911b01 100644
+> --- a/include/net/pkt_cls.h
+> +++ b/include/net/pkt_cls.h
+> @@ -494,7 +494,7 @@ struct tcf_ematch_ops {
+>  int tcf_em_register(struct tcf_ematch_ops *);
+>  void tcf_em_unregister(struct tcf_ematch_ops *);
+>  int tcf_em_tree_validate(struct tcf_proto *, struct nlattr *,
+> -			 struct tcf_ematch_tree *);
+> +			 struct tcf_ematch_tree *, struct netlink_ext_ack *);
+>  void tcf_em_tree_destroy(struct tcf_ematch_tree *);
+>  int tcf_em_tree_dump(struct sk_buff *, struct tcf_ematch_tree *, int);
+>  int __tcf_em_tree_match(struct sk_buff *, struct tcf_ematch_tree *,
+> @@ -531,7 +531,8 @@ static inline int tcf_em_tree_match(struct sk_buff *skb,
+>  struct tcf_ematch_tree {
+>  };
+>  
+> -#define tcf_em_tree_validate(tp, tb, t) ((void)(t), 0)
+> +#define tcf_em_tree_validate(tp, tb, t, extack) \
+> +	((void)(tp), (void)(tb), (void)(t), (void)(extack), 0)
+>  #define tcf_em_tree_destroy(t) do { (void)(t); } while(0)
+>  #define tcf_em_tree_dump(skb, t, tlv) (0)
+>  #define tcf_em_tree_match(skb, t, info) ((void)(info), 1)
+> diff --git a/net/sched/cls_basic.c b/net/sched/cls_basic.c
+> index ba859110faa..f9965a3c6f7 100644
+> --- a/net/sched/cls_basic.c
+> +++ b/net/sched/cls_basic.c
+> @@ -156,7 +156,8 @@ static int basic_set_parms(struct net *net, struct tcf_proto *tp,
+>  	if (err < 0)
+>  		return err;
+>  
+> -	err = tcf_em_tree_validate(tp, tb[TCA_BASIC_EMATCHES], &f->ematches);
+> +	err = tcf_em_tree_validate(tp, tb[TCA_BASIC_EMATCHES], &f->ematches,
+> +				   extack);
+>  	if (err < 0)
+>  		return err;
+>  
+> diff --git a/net/sched/cls_cgroup.c b/net/sched/cls_cgroup.c
+> index 28701d3916b..d536fa9899f 100644
+> --- a/net/sched/cls_cgroup.c
+> +++ b/net/sched/cls_cgroup.c
+> @@ -115,7 +115,8 @@ static int cls_cgroup_change(struct net *net, struct sk_buff *in_skb,
+>  	if (err < 0)
+>  		goto errout;
+>  
+> -	err = tcf_em_tree_validate(tp, tb[TCA_CGROUP_EMATCHES], &new->ematches);
+> +	err = tcf_em_tree_validate(tp, tb[TCA_CGROUP_EMATCHES], &new->ematches,
+> +				   extack);
+>  	if (err < 0)
+>  		goto errout;
+>  
+> diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
+> index 2ef44970663..3ef1241f2e8 100644
+> --- a/net/sched/cls_flow.c
+> +++ b/net/sched/cls_flow.c
+> @@ -442,7 +442,8 @@ static int flow_change(struct net *net, struct sk_buff *in_skb,
+>  	if (!fnew)
+>  		return -ENOBUFS;
+>  
+> -	err = tcf_em_tree_validate(tp, tb[TCA_FLOW_EMATCHES], &fnew->ematches);
+> +	err = tcf_em_tree_validate(tp, tb[TCA_FLOW_EMATCHES], &fnew->ematches,
+> +				   extack);
+>  	if (err < 0)
+>  		goto err1;
+>  
+> diff --git a/net/sched/ematch.c b/net/sched/ematch.c
+> index a8e06cf053c..29e2395627d 100644
+> --- a/net/sched/ematch.c
+> +++ b/net/sched/ematch.c
+> @@ -286,6 +286,56 @@ static const struct nla_policy em_policy[TCA_EMATCH_TREE_MAX + 1] = {
+>  	[TCA_EMATCH_TREE_LIST]	= { .type = NLA_NESTED },
+>  };
+>  
+> +struct ematch_cost {
+> +	u32 visits;
+> +	u32 depth;
+> +};
+> +
+> +static int tcf_em_tree_check_cost(struct tcf_ematch_tree *tree,
+> +				  struct netlink_ext_ack *extack)
+> +{
+> +	unsigned int limit = max(4096U, 2U * tree->hdr.nmatches +
+> +						CONFIG_NET_EMATCH_STACK);
+> +	struct ematch_cost *cost;
+> +	int idx, err = 0;
+> +
+> +	if (!tree->hdr.nmatches)
+> +		return 0;
+> +
+> +	cost = kcalloc(tree->hdr.nmatches, sizeof(*cost), GFP_KERNEL);
+> +	if (!cost)
+> +		return -ENOMEM;
+> +
 
-Maybe remove the "_" and change it to kernel set/getsockopt().
+Thanks for v2. But this became quite complex. A bit more than needed.
 
-> > +
-> > +Please note that quic_client_handshake() and quic_server_handshake()
-> > +functions are currently sourced from libquic [3]_. These functions are
-> > +responsible for receiving and processing the raw TLS handshake messages
-> > +until the completion of the handshake process.
-> > +
-> > +For utilization by kernel consumers, it is essential to have tlshd
-> > +service [2]_ installed and running in userspace. This service receives
-> > +and manages kernel handshake requests for kernel sockets. In the kernel,
-> > +the APIs closely resemble those used in userspace:
+    The kcalloc() array and struct ematch_cost are unnecessary. Because
+    tcf_em_validate() already guarantees strictly forward container jumps
+    (idx < em->data < nmatches), walking the tree directly without
+    short-circuiting on a local u16 stack[CONFIG_NET_EMATCH_STACK] enforces
+    the exact same visit and nesting bounds with no dynamic allocation, no
+    -ENOMEM path, and at most `limit` loop iterations (even on exponential
+    DAGs).
 
-Not sure if "The high level APIs ..." could stop Sashiko's complain.
+    Something like (totally untested draft):
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+        while (idx < tree->hdr.nmatches) {
+            struct tcf_ematch *em;
+
+            if (++visits > limit) {
+                NL_SET_ERR_MSG_MOD(extack,
+                           "Ematch tree exceeds evaluation limit");
+                return -EINVAL;
+            }
+
+            em = tcf_em_get_match(tree, idx);
+            if (tcf_em_is_container(em)) {
+                if (stackp >= CONFIG_NET_EMATCH_STACK) {
+                    NL_SET_ERR_MSG_MOD(extack,
+                               "Ematch tree exceeds nesting limit");
+                    return -EINVAL;
+                }
+                stack[stackp++] = idx;
+                idx = em->data;
+                continue;
+            }
+
+            while (tcf_em_last_match(em) || idx + 1 >= tree->hdr.nmatches) {
+                if (!stackp)
+                    return 0;
+                idx = stack[--stackp];
+                em = tcf_em_get_match(tree, idx);
+            }
+            idx++;
+        }
+
+Can you respin to avoid the dynamic alloc?
 
 
-> > +
-> > +::
-> > +
-> > +    Client                             Server
-> > +  ────────────────────────────────────────────────────────────────────────
-> > +  __sock_create(IPPROTO_QUIC, &sock)  __sock_create(IPPROTO_QUIC, &sock)
-> > +  kernel_bind(sock)                   kernel_bind(sock)
-> > +                                      kernel_listen(sock)
-> > +  kernel_connect(sock)
-> > +  tls_client_hello_x509(args:{sock})
-> > +                                      kernel_accept(sock, &newsock)
-> > +                                      tls_server_hello_x509(args:{newsock})
-> > +
-> > +  kernel_sendmsg(sock)                kernel_recvmsg(newsock)
-> > +  sock_release(sock)                  sock_release(newsock)
-> > +                                      sock_release(sock)
-> > +
-> > +Please be aware that tls_client_hello_x509() and tls_server_hello_x509()
-> > +are APIs from net/handshake/. They are used to dispatch the handshake
-> > +request to the userspace tlshd service and subsequently block until the
-> > +handshake process is completed.
-> > +
-> > +The QUIC module is currently labeled as "EXPERIMENTAL".
-> > +
-> > +.. [1] https://datatracker.ietf.org/doc/html/draft-lxin-quic-socket-apis
-> > +.. [2] https://github.com/oracle/ktls-utils
-> > +.. [3] https://github.com/lxin/quic
-> 
-> [Severity: Low]
-> The kernel sequence here can't work as written. Both
-> tls_client_hello_x509() and tls_server_hello_x509() end up in
-> handshake_req_submit(), which returns -EINVAL when sock->file is
-> NULL.
-> 
-> Neither __sock_create() nor kernel_accept() attaches a file.
-> kernel_accept() allocates newsock with sock_create_lite(), so it has
-> no file either. A consumer following this diagram gets -EINVAL from
-> both hello calls. tls-handshake.rst already says the consumer has to
-> call sock_alloc_file() before submitting the handshake.
-> 
-> That also changes teardown. Once sock_alloc_file() has bound a file
-> to the socket, __sock_release() only clears sock->file and the
-> socket lifetime belongs to the file. The release should then be
-> fput() on the file rather than a bare sock_release().
-> 
-> Could you add the sock_alloc_file() step before the two hello calls
-> and update the matching release lines? The listening socket never
-> goes through net/handshake, so presumably sock_release() is still
-> right for that one.
-> 
-> [Severity: Low]
-> This sentence doesn't match how net/handshake works. Both
-> tls_client_hello_x509() and tls_server_hello_x509() build a
-> handshake_req and return handshake_req_submit() directly.
-> handshake_req_submit() queues the request, sends the netlink
-> notification to tlshd and returns 0 right away.
-> 
-> A 0 return only means the request was enqueued. Completion is
-> reported later through the ta_done callback in tls_handshake_args.
-> The kernel-doc in net/handshake/tlshd.c and
-> Documentation/networking/tls-handshake.rst both describe it that way.
-> 
-> I understand the call sequence diagram above is meant to be high
-> level, but this prose explicitly says the calls block. A kernel
-> consumer reading it could go straight to kernel_sendmsg() or
-> kernel_recvmsg() once the call returns, before tlshd has finished
-> the handshake and installed any keys.
-> 
-> Could this say instead that the call dispatches the request? It
-> should also say the caller has to wait for ->ta_done, for example
-> on a completion as the existing in-tree consumers do, before doing
-> any I/O on the socket.
-> 
+
+> +	for (idx = tree->hdr.nmatches - 1; idx >= 0; idx--) {
+> +		struct tcf_ematch *em = tcf_em_get_match(tree, idx);
+> +		u32 visits = 1;
+> +		u32 depth = 0;
+> +
+> +		if (tcf_em_is_container(em)) {
+> +			struct ematch_cost *child = &cost[em->data];
+> +
+> +			visits += child->visits;
+> +			depth = child->depth + 1;
+> +		}
+> +		if (!tcf_em_last_match(em) && idx + 1 < tree->hdr.nmatches) {
+> +			visits += cost[idx + 1].visits;
+> +			depth = max(depth, cost[idx + 1].depth);
+> +		}
+> +		cost[idx].visits = min(visits, limit + 1);
+> +		cost[idx].depth = min_t(u32, depth, CONFIG_NET_EMATCH_STACK + 1);
+> +	}
+> +
+> +	if (cost[0].visits > limit) {
+> +		NL_SET_ERR_MSG_MOD(extack, "Ematch tree exceeds evaluation limit");
+> +		err = -EINVAL;
+> +	} else if (cost[0].depth > CONFIG_NET_EMATCH_STACK) {
+> +		NL_SET_ERR_MSG_MOD(extack, "Ematch tree exceeds nesting limit");
+> +		err = -EINVAL;
+> +	}
+> +	kfree(cost);
+> +	return err;
+> +}
+> +
+>  /**
+>   * tcf_em_tree_validate - validate ematch config TLV and build ematch tree
+>   *
+> @@ -293,6 +343,7 @@ static const struct nla_policy em_policy[TCA_EMATCH_TREE_MAX + 1] = {
+>   * @nla: ematch tree configuration TLV
+>   * @tree: destination ematch tree variable to store the resulting
+>   *        ematch tree.
+> + * @extack: netlink extended ACK for reporting errors
+>   *
+>   * This function validates the given configuration TLV @nla and builds an
+>   * ematch tree in @tree. The resulting tree must later be copied into
+> @@ -303,7 +354,8 @@ static const struct nla_policy em_policy[TCA_EMATCH_TREE_MAX + 1] = {
+>   * Returns a negative error code if the configuration TLV contains errors.
+>   */
+>  int tcf_em_tree_validate(struct tcf_proto *tp, struct nlattr *nla,
+> -			 struct tcf_ematch_tree *tree)
+> +			 struct tcf_ematch_tree *tree,
+> +			 struct netlink_ext_ack *extack)
+>  {
+>  	int idx, list_len, matches_len, err;
+>  	struct nlattr *tb[TCA_EMATCH_TREE_MAX + 1];
+> @@ -378,6 +430,10 @@ int tcf_em_tree_validate(struct tcf_proto *tp, struct nlattr *nla,
+>  		goto errout_abort;
+>  	}
+>  
+> +	err = tcf_em_tree_check_cost(tree, extack);
+> +	if (err)
+> +		goto errout_abort;
+> +
+>  	err = 0;
+>  errout:
+>  	return err;
+> @@ -548,6 +604,6 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
+>  
+>  stack_overflow:
+>  	net_warn_ratelimited("tc ematch: local stack overflow, increase NET_EMATCH_STACK\n");
+> -	return -1;
+> +	return 0;
+>  }
+>  EXPORT_SYMBOL(__tcf_em_tree_match);
 > -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797120240.git.lucien.xin%40gmail.com
+> 2.43.0
+> 
+
+
