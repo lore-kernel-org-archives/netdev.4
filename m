@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436196;
-	b=ODtvpKVnSeMLxegmmG4srfwjC7cb4c7zRYieqLwSyi/lS3WSrs69zJ+ZRWicY4cRem14
-	 PJuCaT1dX8F4BURwrhwsIJSE8pEqOI+tOpK5KXCupfvonjqyDlGpXMfImqFI7k6kdbdqg
-	 s2GQ6vtB+04ubvfxI/aqLnCODplwl1gv98W2kFxKTA66NT4X8NglBuOTAL2Xquv5ZbbzP
-	 HhyHmQoqGwOhx8W/syLUL02piv63Rtys+j4qrm9ECX6fdJJcsU/pM65wf2f2wHd7JKSNe
-	 PjZeX8qSZQQXuTUWhl+k6TdW3dR5KLvyXouryzwxjOq8pPsrOTzl4rSJweb4PR6VsMw==
+	t=1797436207;
+	b=DrKfcbYScZNMq8EX9xKyfzKTE8buMpP9HYMvtmHsELsUtoMBWhvcBCY2IcVO//YOvWwL
+	 nQkWvDY412b7SNxGPERyXiB7pvpbp7FhptQWxE/214JEsfrssSH6cr9jvMPZrgRIYiXTo
+	 mwSvyD7XqJZrdVmKM80bSnKez89nZyjyNU88b/xZ1yCIZNuravBl5vQSUk17rEhGFQrcx
+	 6Frp7mWlpQ0c17q0a4QHFy5vcVJtDwWBdR2cAaI3eDKGHYGbTJz5hXsOct/QKmoJ6Xm2N
+	 qG19/t10EelEfI1dxWPVO9YvRJZxy4H7cyrKfuMy+e3kZo+zw8geuFKsn+t0HfXfNmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436207;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hcpgQjroYUGad1OBVc8bHPPsB3F9c1+30vICULtPH2E=;
-	b=df1ajIrT+Iy8blGPDstGy8A0408lDoSVZYfCeqUPF6cC4ARsUVqZcdTdGV5PR2SA1xUr
-	 5OVZk2edRkB/R8MkXGVMYvv6cuUCZM1qvrlHfgWE9+4MrMMNwJytCytFRbj95KTOIoPiT
-	 f2YLE9yy+Y1GgMdLgGULbBTADXpuw1JG7k5Fdmo1kuGBtpsmA3Ip7c1xbhvrYxJsBwh8R
-	 g2/X+g/nBSmvwLET8l3zQmOeIc66JvlaQ/2OypgHOtXLzcCR4SzzUUFgJyCABjoaTfgGq
-	 2kTv/HYTH2B5o7XXH+uLqJJVwRu/FDhSIBWV57WG0/04zGg1g9z7QpdL3Wdm37o9QpA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7p9R3tbk0ZiThUJx83VfmJdTeag3Y/7ZbTokO7MiMBs=;
+	b=YUw4KRBuwGzMgjdtVzMSGGYM3RxWiIjoAh8ZLtR/SPtbTyHKRIKVF94gLiAmQTw4TlZc
+	 mFA7w4oEOvL7nlxmX3xIPdY1zK+K7MvhL623aytLQXtEaZ3tVeHZ8XN61Fp6KV8LzjmAR
+	 R9hr7tJZGvSOs2uLi0LLWHbGREWrc/7zr0eUsTJDQh/qproAZ/ARXGd+uBoDX2bRMcuqG
+	 z/0Hs7oKs0vLoBmIaDdtLAtuBQNi89r6Bt3v4Z4fA1lBrEkhMwIJYIVIbZw52WiWk2xRk
+	 VM7K2ONlc2xcWJYpIeXuPD6Isp7t0dfBkkm/Moq1iXG1vLQ8dBYcegDuDkzqJ7cb/pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STcOkNCk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWiAAhc+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A414606A324;
-	Wed, 16 Dec 2026 15:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D777A606A329
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STcOkNCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E5B1F01562;
-	Wed, 16 Dec 2026 15:49:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWiAAhc+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C661F00936;
+	Wed, 16 Dec 2026 15:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436196;
-	bh=hcpgQjroYUGad1OBVc8bHPPsB3F9c1+30vICULtPH2E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=STcOkNCk9b0Lqz4YgaeYT7e0rFVzd55ViNX8sVswCqQ3SkD3HPkGjCfu9ytedAicp
-	 bBDcI7dc1c0BQ2BT30bbJeWuZPPkBwP60PKSTZ/xsd1sMH176KO+eCai/gSimx5tMR
-	 imQzWuuQrWp/+mn+N5wF3jZGOsKtS/+SOpmZlHMWAz3T/KSadIwpTWrIfb8Tl7vCww
-	 QBYOhz/Xqfq+0RvRQF5rNGDR4Or/z+dQBJ+su/m8emo3WRdWpu8DnTswqNSO9AW5lx
-	 zrrALcnvUiZEIt7rUzf8gkVOiLlmnqMCMQCPGckhdNAFvgvDY4pkiSTbC4snhYK3wN
-	 rlCvG8kSvL2QQ==
-From: Simon Horman <horms@kernel.org>
-To: yuanfuxie@stu.pku.edu.cn
+	s=k20260515; t=1797436207;
+	bh=7p9R3tbk0ZiThUJx83VfmJdTeag3Y/7ZbTokO7MiMBs=;
+	h=From:To:Cc:Subject:Date;
+	b=GWiAAhc+lF/8iTXUcXr4f3xbEmIC06IBIcqigu/rV6uM+j/TP7IWq5T8xMBdCXy05
+	 NZntQPi72pp3aSw3KUTSd/7uQ5cRo3yUOdEctwQGG1XaBDqo3J5FexXIv+nU1PVETj
+	 nt+DfPTekRVBRwqgk6ksREN3rJJi8Vkjh6B1EpNAvGgxDHFTvlrs5XOkW4rmhoh0nf
+	 LHVygX1OAo/YJlgL3+WTpeFjwxGPgOI/gENASkX5e5pvVl97kjwp+EWcOpYrcJtwsS
+	 cHwyNjLKuG9hESNoVvzyppbOqMLBtCLwicO5OK5oG2YYbmwmlrzAOo0SMyEJLLmlHc
+	 Ya7rn63xYNi5A==
+From: Eric Dumazet <edumazet@kernel.org>
+To: "David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>
 Cc: Simon Horman <horms@kernel.org>,
-	shenjian15@huawei.com,
-	shaojijie@huawei.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	yangshuaisong@h-partners.com,
-	kees+treewide@kernel.org,
-	chenhao418@huawei.com,
-	tanhuazhong@huawei.com,
-	linyunsheng@huawei.com,
-	lipeng321@huawei.com
-Subject: Re: [PATCH net] net: hns3: shut down timer and work in hclge_state_uninit
-Date: Wed, 16 Dec 2026 15:49:32 +0000
-Message-ID: <20261216154932.1002112-1-horms@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+	Eric Dumazet <edumazet@kernel.org>,
+	Manas <manas@hacktron.ai>
+Subject: [PATCH net] tcp: restore IPv6 operations when reconnecting a reused dual-stack socket
+Date: Wed, 16 Dec 2026 16:50:02 +0100
+Message-ID: <20261216155002.361760-1-edumazet@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,193 +65,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn?part=1
+When a dual-stack AF_INET6 socket connects to an IPv4-mapped address,
+tcp_v6_connect() switches it to the mapped operations:
+
+	WRITE_ONCE(icsk->icsk_af_ops, &ipv6_mapped);
+	sk->sk_backlog_rcv = tcp_v4_do_rcv;
+	tp->af_specific = &tcp_sock_ipv6_mapped_specific;
+
+These are only reverted on the tcp_v4_connect() error path. Neither
+tcp_disconnect() nor a later connect() to a native IPv6 address restores
+them. A socket that did a mapped connect, was disconnected with
+AF_UNSPEC and then reconnected to a native IPv6 destination therefore
+keeps the AF_INET receive path while carrying IPv6 packets.
+
+Incoming IPv6 segments are then processed by tcp_v4_do_rcv() and, for a
+segment that triggers a reset, tcp_v4_send_reset(). __ip_options_echo()
+reads the IPv6 header bytes as IPv4 options and copies an
+attacker-controlled length into the reply option buffer on the stack:
+
+  BUG: KASAN: stack-out-of-bounds in __ip_options_echo+0xc35/0x13d0
+  Write of size 47 ...
+   __ip_options_echo+0xc35/0x13d0
+   ip_send_unicast_reply+0x192/0x1420
+   tcp_v4_send_reset+0x131e/0x2a20
+   tcp_v4_do_rcv+0x57f/0x1140
+   __release_sock+0x27c/0x360
+   release_sock+0x18a/0x230
+   do_tcp_setsockopt+0xbfd/0x2d80
+
+(the backlog is drained under the socket lock taken by a concurrent
+setsockopt(), hence the release_sock() path).
+
+Restore the native IPv6 operations on the non-mapped path of
+tcp_v6_connect(), symmetrically with the mapped branch, so a reused
+socket is always put back into a consistent state.
+
+The reproducer performs a mapped connect, an AF_UNSPEC disconnect and a
+native ::1 reconnect, then injects crafted IPv6 segments carrying a
+384-byte destination options header from a raw socket. With the fix the
+KASAN report is gone; the reused socket now processes the IPv6 segments
+through tcp_v6_do_rcv() as expected.
+
+The analysis, the fix and the KASAN verification (generic+inline+stack,
+unpatched vs patched A/B on the same reproducer) were done with the help
+of an AI coding assistant (Claude). The report included a reproducer but
+did not state how the issue was discovered.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Manas <manas@hacktron.ai>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
 ---
-net: hns3: shut down timer and work in hclge_state_uninit
+ net/ipv6/tcp_ipv6.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-This commit changes hclge_state_uninit() to use timer_shutdown_sync() and
-disable_delayed_work_sync() instead of timer_delete_sync() and
-cancel_delayed_work_sync(). The goal is to stop an in-flight misc IRQ, or
-hclge_reset_event(), from re-arming reset_timer or re-queuing service_task
-after they have been drained during removal.
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 4ffb91952f6cde1110c06d7cd0c28985d66421a0..3d6bf5768d1afbd033893535e96d62f8e09ed379 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -258,6 +258,23 @@ static int tcp_v6_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
+ 		return err;
+ 	}
+ 
++	/* A socket that was connected to an IPv4-mapped address and then
++	 * disconnected keeps the mapped (AF_INET) operations: tcp_disconnect()
++	 * does not restore them, and the mapped block above only reverts them
++	 * on the tcp_v4_connect() error path.  Reconnecting to a native IPv6
++	 * address must therefore restore the IPv6 operations, otherwise an
++	 * IPv6 skb is processed by tcp_v4_do_rcv() / tcp_v4_send_reset(),
++	 * confusing IPv6 header bytes for IPv4 options.
++	 * Paired with READ_ONCE() in tcp_(get|set)sockopt().
++	 */
++	WRITE_ONCE(icsk->icsk_af_ops, &ipv6_specific);
++	if (sk_is_mptcp(sk))
++		mptcpv6_handle_mapped(sk, false);
++	sk->sk_backlog_rcv = tcp_v6_do_rcv;
++#if defined(CONFIG_TCP_MD5SIG) || defined(CONFIG_TCP_AO)
++	tp->af_specific = &tcp_sock_ipv6_specific;
++#endif
++
+ 	if (!ipv6_addr_any(&sk->sk_v6_rcv_saddr))
+ 		saddr = &sk->sk_v6_rcv_saddr;
+ 
+-- 
+2.53.0
 
-> diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> index 67327ae6cd3cd..64ed14297f055 100644
-> --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-> @@ -9220,9 +9220,9 @@ static void hclge_state_uninit(struct hclge_dev *hdev)
->  	set_bit(HCLGE_STATE_REMOVING, &hdev->state);
->  
->  	if (hdev->reset_timer.function)
-> -		timer_delete_sync(&hdev->reset_timer);
-> +		timer_shutdown_sync(&hdev->reset_timer);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the commit message says
-"probe failure paths do not go through it". Can the probe failure path in
-hclge_init_ae_dev() leave hdev->reset_timer pending?
-
-If hw_err_reset_req is set because hardware errors already exist at init,
-the timer is armed for HCLGE_RESET_INTERVAL (10*HZ). That happens before
-the last step that can fail:
-
-hclge_init_ae_dev() {
-	...
-	if (ae_dev->hw_err_reset_req) {
-		...
-		hclge_set_def_reset_request(ae_dev, reset_level);
-		mod_timer(&hdev->reset_timer, jiffies + HCLGE_RESET_INTERVAL);
-	}
-	...
-	ret = hclge_devlink_init(hdev);
-	if (ret)
-		goto err_ptp_uninit;
-	...
-}
-
-hclge_devlink_init() can return -ENOMEM if devlink_alloc() fails. None of
-the unwind labels from err_ptp_uninit down to out stop the timer, and
-hclge_state_uninit() is never reached.
-
-hnae3_register_ae_dev() and hns3_probe() then return the error, and devres
-frees the devm-allocated hdev. About 10 seconds later the timer fires:
-
-hclge_reset_timer() {
-	struct hclge_dev *hdev = timer_container_of(hdev, t, reset_timer);
-
-	if (!hdev->default_reset_request)
-		return;
-	...
-	hclge_reset_event(hdev->pdev, NULL);
-}
-
-Would this read default_reset_request from freed memory and then call
-hclge_reset_event() on freed state? If hclge is unloaded first, the
-callback pointer would also refer to unloaded module text.
-
-Should the unwind path after timer_setup() also call
-timer_shutdown_sync(&hdev->reset_timer)?
-
->  	if (hdev->service_task.work.func)
-> -		cancel_delayed_work_sync(&hdev->service_task);
-> +		disable_delayed_work_sync(&hdev->service_task);
->  }
-
-[Severity: Low]
-The Fixes: tag points at 7be1b9f3e99f ("net: hns3: make hclge_service
-use delayed workqueue"). Does that commit actually introduce the race
-described here?
-
-As far as I can tell, 7be1b9f3e99f only converted the periodic
-service_timer and service_task into a delayed_work. At that point,
-hclge_reset_task_schedule() still queued the separate
-hdev->rst_service_task work_struct, not hdev->service_task. That
-commit also did not touch hdev->reset_timer, or the ordering of the
-misc vector teardown in hclge_uninit_ae_dev(). This change would not
-fix anything on top of that tree, because the requeue path it closes
-does not exist there yet.
-
-The pieces this patch deals with seem to come from other commits:
-
-  - The uninit ordering, where the work is cancelled before the misc
-    vector is disabled, goes back to 466b0c00391b ("net: hns3: Add
-    support for misc interrupt").
-  - hdev->reset_timer was added by 65e41e7e6838 ("net: hns3: add
-    error handler for hclge_reset()").
-  - rst_service_task and mbx_service_task were folded into
-    service_task by 1c6dfe6fc6f7 ("net: hns3: remove mailbox and
-    reset work in hclge_main"). That is the point where
-    hclge_misc_irq_handle() -> hclge_reset_task_schedule() starts
-    re-queuing the delayed work that is being disabled here.
-
-This is aimed at net and stable, and the backport tooling uses the
-Fixes: tag to decide which trees need it. Could you recheck the
-history and pick the right commit? That would be 466b0c00391b for the
-ordering problem in general, or 1c6dfe6fc6f7 if you want to scope it
-to the unified service_task path. Should the reset_timer half also
-reference 65e41e7e6838?
-
-[Severity: High]
-This is a pre-existing issue, but is the VF version of this remove-time
-race worse than the commit message suggests? The commit message says:
-
-  The VF driver has the same pattern, with hclgevf_state_uninit() still
-  using cancel_delayed_work_sync(); this patch does not change the VF
-  driver.
-
-In hns3vf/hclgevf_main.c, hdev->reset_timer does not seem to be stopped
-anywhere:
-
-hclgevf_state_uninit() {
-	set_bit(HCLGEVF_STATE_DOWN, &hdev->state);
-	set_bit(HCLGEVF_STATE_REMOVING, &hdev->state);
-
-	if (hdev->service_task.work.func)
-		cancel_delayed_work_sync(&hdev->service_task);
-
-	mutex_destroy(&hdev->mbx_resp.mbx_mutex);
-}
-
-In hclgevf_uninit_hdev(), the misc IRQ stays live until after the
-HCLGE_MBX_VF_UNINIT message has been sent:
-
-	hclgevf_state_uninit(hdev);
-	...
-	if (test_bit(HCLGEVF_STATE_IRQ_INITED, &hdev->state)) {
-		hclgevf_misc_irq_uninit(hdev);
-		hclgevf_uninit_msi(hdev);
-	}
-
-	hclge_comm_cmd_uninit(hdev->ae_dev, &hdev->hw.hw);
-	hclgevf_devlink_uninit(hdev);
-	hclgevf_pci_uninit(hdev);
-
-A HCLGEVF_VECTOR0_EVENT_RST interrupt in that window arms the timer
-without checking HCLGEVF_STATE_REMOVING:
-
-hclgevf_misc_irq_handle() {
-	...
-	case HCLGEVF_VECTOR0_EVENT_RST:
-		mod_timer(&hdev->reset_timer,
-			  jiffies + msecs_to_jiffies(HCLGEVF_RESET_DELAY));
-	...
-}
-
-The same applies if the timer was armed just before remove started.
-
-Later, hclgevf_pci_uninit() unmaps hw.hw.io_base and devres frees hdev.
-After that, the callback can still run:
-
-hclgevf_reset_timer() {
-	...
-	hclgevf_clear_event_cause(hdev, HCLGEVF_VECTOR0_EVENT_RST);
-	hclgevf_reset_task_schedule(hdev);
-}
-
-Could this write HCLGE_COMM_VECTOR0_CMDQ_SRC_REG through the unmapped
-io_base or through freed hdev memory? The timer_list is embedded in hdev,
-so it could also stay linked in the timer wheel after the free.
-
-Separately, hclgevf_reset_task_schedule() and hclgevf_mbx_task_schedule()
-have the same unlocked check followed by mod_delayed_work() that this patch
-fixes on the PF side:
-
-	if (!test_bit(HCLGEVF_STATE_REMOVING, &hdev->state) &&
-	    test_bit(HCLGEVF_STATE_SERVICE_INITED, &hdev->state) &&
-	    !test_and_set_bit(HCLGEVF_STATE_RST_SERVICE_SCHED,
-			      &hdev->state))
-		mod_delayed_work(hclgevf_wq, &hdev->service_task, 0);
-
-This means service_task could be re-queued after cancel_delayed_work_sync()
-has returned. It would then run with mbx_mutex destroyed or hdev freed.
-
-Would it make sense to use timer_shutdown_sync(&hdev->reset_timer) and
-disable_delayed_work_sync(&hdev->service_task) in hclgevf_state_uninit()
-too? If the VF driver stays out of this patch, could the commit message say
-that the VF never stops reset_timer at all, not only that it still uses
-cancel_delayed_work_sync()?
-
->  
->  static void hclge_reset_prepare_general(struct hnae3_ae_dev *ae_dev,
