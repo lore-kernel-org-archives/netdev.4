@@ -1,61 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415403;
-	b=TIWuoO8RNLV/VK3oCT6JnupffOz2JwvVuAcMhMxeIvR+ZM80wyTBbsvl3r4JFkyNZBod
-	 R3dIVsPV0JoeFwcaTexq/2W99HOK9bDUA5GQR0O8PUVrdo2nMxH9iNoeHfnfanOe6ygS+
-	 uaZ4+B/Hi+QgHHV6QAuhwkamF+XzVCbkuL/1sOF+7qbU1gnVkT43ZZdTX3sGHP93OAvaz
-	 Enks230f/v96/jwYMvArJk71lVLvXX5ukYlLzCbomFFpn+0zbqBI3mtjgxsOwFeh1Zp3k
-	 Mlmwq12xzyZtS67aTPOOg9pLBQS1knm90/nasByDXboDOMSul+grD+8kdhMIstDGgjg==
+	t=1797415550;
+	b=ASET0w9NbRhRZ8QDvZcqtVhpByHw2EQZuk8o0MSNgv1pbz22E8ONG1yBtrxNb7/5KrcK
+	 whc3HzrcoQuwYe8rXNMIznD67wKF0kPF6P9algCuoaVTmQT0bOncDJyGj/s+RDtc++TE4
+	 Dw6HZz+UR3X4r2kbAupOUrQXrgrVslmygOfLl5L+pr+DalLMY5XOWRXo70KtMeLnDslVc
+	 ZcBNzxsC9OMXCNjVbLVE0V8SXdd8RV5+YFlZ+ZUNo5zyliiMV4w+htUDOLKOoRn1cUusq
+	 ogotBqiepwYl3i3xO4hvpXu6fzZzJ5wt5xwSokEhnYTG3D5hod5j79+EtbPvRt0/5vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415403;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=2XZQLdEuRSs9cIbQ5G9b1ajx/T+h7kHpiOV5T29C64I=;
-	b=bq3EhaDy8+Hba1dBODq2W0gFqIR+QWGM9FnZe6w42Fr+v34VlPFjdUiAsv0nVuMkWGW/
-	 HjBdKjVq36qqQSEdxPPNNKZMA5peRCKe+ofppWcZTlsy702ELI22g8/rf31TZXy1Bzx3s
-	 nknmJM1lZgxefmVx8USjXY+MiDDD3o1qQw2j2rycMkhcngek+1/vxA4hTfZUgiyvR3cjN
-	 x80/RAHhSrJrca7wRcEnUxhcP3Cn9tLRfmPOKyO5UdP3dUvgShnUKADIELlB3LzkPE2J+
-	 eLV7vWWe5iTKjdp/ssP/ou999/4Jw7rvA4Ds44kUAn7z1aSwJ9J8CCDRw7NsC2zFs2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415550;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=8jscNWX+lyozvh/yVMTvA0HgiOVCokO10NemJs26HG4=;
+	b=wJgWN7d1xuIVopSxT2uEcqX5lSqciKlyfCAIW+bVJLFACr5+34CsDc0KwFRI9UV7khrk
+	 GFRr78QXUCK2Sfg3wS/7pPR69seQAYHnfdzWY9SrToZ4bWjjCN7uQP9q+IZRlBbBkYvSh
+	 z3LcnvrYGnvseStQDNdB/0W5qg261yNwFlYn/pK27yoQcws1Gzgwhx/qijYLZfMgobq+6
+	 GJa1+56VdDoL5cDQsvlbohlWCMpMIqKiiuqBDolgmzFWU7m0kXzpOcgNPUBV4ZZWvSopS
+	 m4etPNyO7mCuskvQ45D+YIodA7yBGyWiVVNWacnicMsbBLMO9wfYj/CgOG3mn2pqE4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMBaTh7D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FM+TCXjW;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19371606A327
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627D0606A32E
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 627D0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMBaTh7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067D61F00936;
-	Wed, 16 Dec 2026 10:03:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415402;
-	bh=2XZQLdEuRSs9cIbQ5G9b1ajx/T+h7kHpiOV5T29C64I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IMBaTh7DEat/gCTOJTUS6F9TBv6xsq1kmAN6xwVV2XFFz+QoUj8k3bLRSkwNsA8/e
-	 Wg+CR4UtOTIN1ob7Cg8+7vEah36VJh6IwESdr3XGh2+cxpQSyWSF/e8msjj7Jxh75i
-	 xVAq+En1KYO9ItLUmL9bvPAxhhQaPXqWzz6UFXLYmtTMJi5Q/triphmkDiwQI0xgRk
-	 GEr/xsVmPcKmVU2fFIUDCFWqfMD+ceznJuqmve0vOKavGknZoPfhK6nXWg5UCuIkYN
-	 UKk4lZ0MOSI6ToxsEFsQSATe1FgWG/Ls+VlhLck77nPPUDQ35/jjAEiZFSeA9ZkIdn
-	 gS+rcpTOpe6ow==
-Subject: Re: [PATCH net-next v3 10/10] net: sparx5: report the offload state
- of trapped routes
-From: netdev-bot+sashiko@kernel.org
-To: jensemil.schulzostergaard@microchip.com
-Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
- UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horatiu.vultur@microchip.com, linux-arm-kernel@lists.infradead.org,
- netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 10:03:21 +0000
-Message-ID: <179741540156.3136.3889594020301639830@kernel.org>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-10-5f6325333bea@microchip.com>
-References: <20261215-sparx5-l3-fib-tracking-v3-10-5f6325333bea@microchip.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FM+TCXjW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797415548;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8jscNWX+lyozvh/yVMTvA0HgiOVCokO10NemJs26HG4=;
+	b=FM+TCXjWyG1LkitX9rXQ145YtYNhEQvF7n3gVC7MpJ7Qgn+bJXMJU990YGBrbigxQHigkl
+	/GY8ZR8+yt7NbjUt94chPm2caT00SfB8wUH8Cm+Qms1Z6c4HFg2OTqAtFGWATryVu1PDWA
+	JntRYKioohoFIO258cw/30YdmRzAiEE=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-616-YCYNQ5fGNiGG3w4wXVoyYQ-1; Wed,
+ 16 Dec 2026 10:05:44 +0000
+X-MC-Unique: YCYNQ5fGNiGG3w4wXVoyYQ-1
+X-Mimecast-MFC-AGG-ID: YCYNQ5fGNiGG3w4wXVoyYQ_1797415542
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 54BD019560A2;
+	Wed, 16 Dec 2026 10:05:42 +0000 (UTC)
+Received: from jbenc-thinkpadp1gen4i.rmtcz.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 116923000707;
+	Wed, 16 Dec 2026 10:05:38 +0000 (UTC)
+Date: Wed, 16 Dec 2026 11:05:36 +0100
+From: Jiri Benc <jbenc@redhat.com>
+To: Wentao Luo <luowentao077@gmail.com>
+Cc: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Kuniyuki Iwashima
+ <kuniyu@google.com>, Edward Cree <ecree.xilinx@gmail.com>, Antonio
+ Quartulli <antonio@openvpn.net>, Wen Gu <guwen@linux.alibaba.com>
+Subject: Re: [PATCH net] vxlan: fix NULL deref when joining a group without
+ a socket
+Message-ID: <20261216110536.787b796a@jbenc-thinkpadp1gen4i.rmtcz.csb>
+In-Reply-To: <570e250d-cc98-4b43-94f3-50e6c112789c@gmail.com>
+References: <b397156b-c184-4061-a9d5-52cce5c4f07e@gmail.com>
+	<b3682f3b-f895-4843-815f-7f8a09530ba3@suse.de>
+	<20260930080353.0ccae75b@griffin>
+	<ebcfbfae-7bac-459c-ac2c-2a5ce2a39aa1@suse.de>
+	<570e250d-cc98-4b43-94f3-50e6c112789c@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,89 +87,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Wed, 16 Dec 2026 17:44:02 +0900, Wentao Luo wrote:
+> At d074bf960044, "external group ff05::1" was already accepted without
+> vnifilter: before it, vxlan_sock_add() failed with -EAFNOSUPPORT; with
+> it, vxlan_sock_add() returned 0 (vn6_sock == NULL) and vxlan_open()
+> immediately called vxlan_igmp_join() and crashed.
 
-Low priority / nit picks for your consideration:
+Ah, okay. Please keep something like this in the commit message.
 
-- [Low] In drivers/net/ethernet/microchip/sparx5/sparx5_router.c, the new
-  field `struct sparx5_rr_fib_entry::offload_fail` is never true for an…
+> v1 was misleading by only showing the vnifilter splat, and f9c4bb0b245c
+> would miss older stable trees. Unless Jiri objects, I will keep
+> Fixes: d074bf960044 and rewrite v2's commit message around vxlan_open().
 
---
+No objections.
 
-net: sparx5: report the offload state of trapped routes
+Thanks!
 
-This commit sets the route hardware flags for each FIB entry the sparx5
-router tracks. A route with an installed rule is reported as trap. A route
-the driver failed to hold is reported as offload_failed, and the flags are
-cleared before the driver drops its reference to a route.
+ Jiri
 
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> index e204e8a0f2554..63fd68758a722 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-> @@ -127,6 +127,7 @@ struct sparx5_rr_fib_entry {
->  	struct list_head fib_node; /* Router member, all fib entries */
->  	struct sparx5_rr_hw_route hw_route;
->  	struct sparx5_rr_fib_info fi;
-> +	bool offload_fail;
->  };
-
-[ ... ]
-
-> +static void
-> +sparx5_rr_fib_entry_offload_mark(struct sparx5_rr_fib_entry *fib_entry)
-> +{
-> +	/* Every rule the driver programs traps to the CPU. */
-> +	sparx5_rr_fib_info_offload_mark(&fib_entry->fi, false,
-> +					fib_entry->hw_route.vrule_id_valid &&
-> +					!fib_entry->offload_fail,
-> +					fib_entry->offload_fail);
-> +}
-
-[Severity: Low]
-This isn't a bug, but can fib_entry->offload_fail ever be true when this
-helper runs?
-
-Only two places set it to true, and both destroy the entry right away.
-The first is in sparx5_rr_fib_replace():
-
-	fib_entry->offload_fail = !!err;
-	if (err)
-		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-
-The second is in sparx5_rr_fib6_append():
-
-		fib_entry->offload_fail = true;
-		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-
-In all other cases it keeps the zero value from kzalloc_obj() in
-sparx5_rr_fib_entry_create(). So every live entry passed to
-sparx5_rr_fib_entry_offload_mark() has offload_fail == false. That means
-the !fib_entry->offload_fail term is always true, and the offload_failed
-argument is always false.
-
-The same is true of the new assignment in sparx5_rr_fib_flush():
-
-		/* Nothing offloads the tracked routes now, clear the flags. */
-		fib_entry->offload_fail = false;
-		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-
-Every entry on fib_list already has offload_fail == false, so this line
-does nothing. The comment suggests it resets a lasting failure state, but
-no such state can exist. The flags are actually cleared by the
-sparx5_rr_fib_info_offload_mark() call inside
-sparx5_rr_fib_entry_destroy().
-
-The field's only real job is to act as a hidden argument from the two
-error paths into sparx5_rr_fib_entry_destroy(). Would an explicit
-offload_failed parameter to sparx5_rr_fib_entry_destroy() be clearer?
-That would remove the struct field, the always-true condition and the
-no-op assignment in the flush loop.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea%40microchip.com
