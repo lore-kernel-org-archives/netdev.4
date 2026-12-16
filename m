@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404310;
-	b=nnpjRz/wAtJW391oMiCeAnJHkZ2Xrwclh63NNCT+LnL/Mn0A+OMhsUXrSzglM/GSkDQp
-	 ydvIF9UwASHW9vh5zO7XP4yKcldzsLkGJhE4FHhoLxZgKx4Ot2zcJKqg2Cvx6A6sTnA6j
-	 es/MkxnR1CisoOiUxtZXJIfwRRDFGCFqXloUR8k66sOsZzhQT+FMaI3R6lrwXE3XmxztU
-	 zklTl9FrVq0cvKL1sWB3pjYPXlIKJA0TLOk3WkhhmNCBI7arEhHM4FREMMsShECIYCfPa
-	 X9cj2dRjGQkXAgPsnv8H1x8z1OHrjsuUScAYhAXd8LQMwMsvjXW6wDVEW3HxaqVFlqA==
+	t=1797404313;
+	b=Kmg14BkiedS0VOQMrU09SeQ/Kncrz1DtVmvePsPKXnKcJkcD4RiL77PlQyCi6+df13Ty
+	 vKmaQL/DzDdssN6lnptJ5aoA+ZnUsSVAhbeQknaObWZ/SyyqcyX/+vjoYgERKFuQP8sJv
+	 XCns9vpBeZhHti14GRKsPF1W9lfiSSmaw3WNxQXc6CRVMAH0h8nVMzi0rrUw+Dl8ffqPn
+	 9up5kutqloHf2YwbbClZN1TCw0/4dNmz57Ig9S3Cp8QpmPODXYNBogZWAi96A/yTD6Zmj
+	 Vvq6mpEqxCn9H/qseZZ4AaGYJL0FLTBJpgeWgbiwpfWgm9EXNkcmo/FHe0JL0TSMgWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404313;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MyBLBGHONiN06l4Fp4IoYwQYv/hXboAZ0s1oha6VRrw=;
-	b=BamQIxniFwGxTOUMMhqbtg16Ddbq63eyQp1dUbKKB5Q4gBjU9X2JAb9EhYBa5hqkYKv2
-	 gr/SJs3z1PaIwBXdFy5HHYTCkPdbeA25mK3/pIPlMGsA1Z2lp5GjhvXz8LXaEmj9eAgOH
-	 CWNWszF+/JLRPCtPJbtrDwDOglAzHdAuFPVl3tbiG1QOkugPh+5F0pzQOBfTUkJNcv3Jk
-	 SwKY1zVyZr6zsZgIBAEYJRaifa8tpb+rtfV0Pyp62H0XtQyCcTgnMsZyCtDzwwrqkY+XF
-	 zD+gy4nym6sOstL/TWFXcPwq0+DMyIDNx/byk8M3YobZbWIYm+kcGdHqD/nCBkYjpVA==
+	bh=dCZoGaGfsDUMeUwmvNQFdfVN3pkr1/AA/E+xBH4xdME=;
+	b=xV8hEcVb6VWRAS5hhGhIwhunlwss6K/KFfnYyOrDbsJQwXUrIPzqoFg4alN1PcC7Cx8l
+	 9v49M2N3L3S4BqWn1wN8KUofs9mkAi7YBauTd0IARXTXz/hq1fT0c2KiL7bOUaRjmNoxq
+	 sfRhd2PNmfKmuCcJ9hE9508dqfAcgGnahWRAWLR9k1DQvgcUScHUzpDQQ6o+nEBt1X/i7
+	 V4S1h4Y7qmB+AXAH9+NVNNTo/CwcZnl/7NUzxvTC03luidoqzXO/yuGaaPsecebcqhhJt
+	 eaTW+a2DdV5TIigirMGil1sAulloFHAdZrs0u15P7RRQqw5LjXrMphAcv8xfkJNOEMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LfPg2gF8;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igaImyPL;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D578F606A684
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D578F606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C92606A33D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:58:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C92606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LfPg2gF8
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so13951935e9.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:58:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igaImyPL
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so3858155e9.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:58:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797404308; x=1798009108; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797404311; x=1798009111; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=MyBLBGHONiN06l4Fp4IoYwQYv/hXboAZ0s1oha6VRrw=;
-        b=LfPg2gF8AB/fEeZ6XnvtDvGL/i3PmMnx/AWz9n9m1sFhP8Ablbpq+rzDXyq53dszlJ
-         dvN/Rjcuuey0zV+bJCw4s22VzrJzeDp+R9xe0rAtN2R6FOGNgA9kk8gWxsjC+yxSGOhp
-         3X19b28zKhH0rdej/cg4tdg7fsMi/yZhvNXQ3zAfIzmX9avcBo/yM9ea4424UTYzyQ7/
-         kkTQ9d4ck+YZAIjM56L9LFOajHeNJG2XhSA1ghDKub2dEfJJEwB84kHh+jT2ohtmxQG/
-         1+/q4j64hleN+BZCKguIXQ517RMJXWSpMc2H5ByBCX1cwbBR7Vxmbl9tLkDysmQ3dubl
-         Jwjg==
+        bh=dCZoGaGfsDUMeUwmvNQFdfVN3pkr1/AA/E+xBH4xdME=;
+        b=igaImyPLzRtijkSpyy7+flH4+bnZFe3yHbFMQEq6Ebd4tEZQNIFoMpTe+S9YSAD/P3
+         VM9Lar8+/L1q3AeCGdF9kgdKgfw6UGtRwKkcjpBt3/po41Jo9jRqAM8AeOKiDyXGm0PX
+         xj+0lB5Okf0I4Qpm94JTl5QeJV+NhPlHrIsTXzQ3KeUookD0vulYMBAV8scWNLkdiM50
+         FakRrTkrsNucbMs9gwnbTEP6jZNWuz5n6bk8yjeqHj4IUM8HEBag7Uv/Vhf9G1Gv/8Mu
+         6mT5cFSn7HZF4aQpfANop1WEYhqJxa5ikuM/CRWZS4+w995dj1Ugq/spw6D5t2FfLKp1
+         yl1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797404308; x=1798009108;
+        d=1e100.net; s=20260707; t=1797404311; x=1798009111;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=MyBLBGHONiN06l4Fp4IoYwQYv/hXboAZ0s1oha6VRrw=;
-        b=GuGZjAklBF1U55Dy4OCP2ziAyIUwu/V2sxwwrSehe/wstHxk5RuRHFJg9XefO32Hj3
-         hxkzyB2sWWFrC6qQv0W1dnGhqWfa5dHdJUCOjj8Pb4oY/o9LCo9ifru0BuFSunQNjDAA
-         6HvCcJSfcQZ5J5Momh0UKsFRXvaZnC1+AaOg4/hNrJzOj7Q+VdrDXSUez1on1cG+/7K8
-         j9L2JpCp41LzQqejEGlzHGTpPCtdEtk4aXjpuKzavRldatOp+ebV+52D+o/j4EpqoEzD
-         5aSRa4D7/qMc03eZ2wlw8SlkfQPxNsTDc2TXUdYs+n/LVuTSvKeVePW8PRex0RYvSKyn
-         KHbg==
-X-Forwarded-Encrypted: i=1; AL+hErGtUGmLo7vKZn4LPnWbCRczCF6f4LfPouZDexT53gWy/6VpraCgbyjK3U7awdJ8ccR3SXvEbnM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYfmFGA77ZRPeEhTSxs62B++lNC+mrUNSv8drkAhaTFQhK9P3D
-	cBs1zk95AgIOGST3UE0Nynrh6fyNboJxd40kkNuSkaAMCANNXTfIgrsD
-X-Gm-Gg: AZFdTZe8rppjvJoYvcsNGZv7fsiz6cInT1c/3r2WzFlqtn0+erRhP0lGH4aqr9jv/q2
-	XjeLqs0XGbKDqHcJzozfzL3OlnT97GjcKYYg4L5OcewMSVTMdcff5Ptg+Zmy2xZ7NPKteg++scI
-	Xvnmd5llgCrm4oMOBc4Vd7OhXcMw5pMxEsfCKDBQEw/OZOqPElTNDlBDsd+bD/vD4G+KcB1sgw6
-	tLPzx6ACYxKIEftXYGYUKLXT9pfU7pzetRBa/00qU3UChJaRtArwt5lfNqXmMv/lalkRxTXWu4U
-	IunmQgM1EBex1VazL7NyNRqX6UT7uC8uqjCR+kkOTBOupHpR3Yc4jTEV5z8D+gxHZ2ulkI1vthM
-	+9n5TJjL3Jc5p462wVnqQyXVoGu0TV6MLsS+S3smNLBn/WH9iRhYXgMPm08hAwz8EKfNPLywx5x
-	Jt5bcOF8bomOz/P6UbTIeDiaKFVd4mwoDwGfhfGZQBeCJRJMONLMPYKNMFRhmY+Yqer7iISDk3Q
-	VcJ4RhRwMZVeAmcs5w1NS6phZ0j5drhXxUexP8wZKkfGRuqEWC94684ewXiXyCPQ2aLLCgnyHx3
-	Iq2BFnsWM5wDOikAOR04PuSpvjsY2gJHW075R8yP8WPI2HgmjpqcbUngZTpIq3Uqx6CWidUVzud
-	nHdPFUyp/hyDl5ejFuW9QPmRLHxI0RXWOpg6Nxji3NvpoURdue6PWvl0=
-X-Received: by 2002:a05:600c:5250:b0:4bc:3509:a3b8 with SMTP id 5b1f17b1804b1-4bd936bde90mr22997005e9.22.1797404308209;
-        Tue, 15 Dec 2026 22:58:28 -0800 (PST)
+        bh=dCZoGaGfsDUMeUwmvNQFdfVN3pkr1/AA/E+xBH4xdME=;
+        b=HwqtcmRSEo58DitBKSuIqX+acDaEvQNnZaqGBMa4LWQfKyOXbN13w73X103c6nDX+B
+         tpCf24e3LBL2Gd7lAv4Xq5XOx0c865oWHknHlUFmOLSQv1ihPCDjk8nXn3qGz+U84jJc
+         qUWVehhlnNKjq6PHjjht3+48YtMLrU1lmMR01Rtux8KXGX+V6s29wrQ9p5FboM6Dk7x7
+         /GXKeDq0hyWpgpMTK+MY0JOCRheogiXRX1vQG+oJMwgZG41xWeDzV+8GEY4Pcos9IRQD
+         xKMKzsFASYR86e54PxpaBqjNbsUIuXOxFnMYW6mam8lhvLS27GlcoX38mkaKJPtux4+c
+         UNzA==
+X-Forwarded-Encrypted: i=1; AL+hErF+Su9eF5f/ypfvPG+r2SFrWL/lshBMF0ka6Cc/1ClTjgPPBdshlji765rb5UFXAXuo/r8RK9M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4ei7xqPdlx0f3U5j2blI30ymTZY1GM7HNlJb8udgmi9zMM9KT
+	fgeima8lUEngu/Q7NzAMDhOgZBhd+9i72sdaR0JWYE4N326cladmThtq
+X-Gm-Gg: AZFdTZdeDiVpq1n5h7kY3nQkb9nw/+W/dciwnC+pun2VkbPB2i3ynZcxWcbyJigwuWj
+	kQGVI/BB4F82VH8SKPILsW4t+Z/Edh+ScH5oeAeYrBnEHc3hZweFM5YOTsXaAZe89YZUISNzOnG
+	NjkXe6OLNiVc+gtEf5NmwacHCsYpMNoYEo/aTcxHLCUn4M2Yr5wvZdEW0daHY6ydlUqZnwQXGin
+	dqXd5/tFsxcjuQ6lTlg2mvogzu+JXKj2ZPU91R3QH37YlmmuhC6QQpjCRO3eb9GCnu5Xs8b+F2H
+	rtNs/bOaqvCm9Mac3/JSVBj1dVWiAM0AHy/uWTsw9kMPWmbdJHXLwdIbFINN7S6TXia18Rlyxju
+	k0+ZmWkgIC1mDl03VZC6SjlSlOdzBkgG6YX4BqTFoPREJSMhTc3PFD2zPF/k3QYxgscq93+zeut
+	uk/1fPu0KQaN7nnKgGaucnzTQuh72yZCoB8SZbZ+AQcvEf53yqlc2cnEqX0wmPGppuTiLFl3DUJ
+	ghXWT3viHBXz1/kxW+TA+vZu2+hUa87f741aOkiFyoH+KZNChKoFOxkB+vAZreUslrZ7aDRJBWO
+	0YMj2sWJsaLgIWoq5DcoI3fPxFGAMzfOHaWtsZMHEWnNk3ylj4VZVl4gcx1QOENwlMTCSXl8oTf
+	M2Cy78e8OvxFzh+5jrzUHoMbTVQ43AAVVlX3EuYBSj4mD9Wm5BDw/X/s=
+X-Received: by 2002:a05:600c:4e14:b0:4bd:83a7:2ff4 with SMTP id 5b1f17b1804b1-4bd92cfd228mr29550515e9.11.1797404310588;
+        Tue, 15 Dec 2026 22:58:30 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm177643475e9.15.2026.12.15.22.58.26
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm177643475e9.15.2026.12.15.22.58.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:58:27 -0800 (PST)
+        Tue, 15 Dec 2026 22:58:29 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -100,9 +100,9 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v8 3/7] net: phy: add additional helper for PHY package
-Date: Wed, 16 Dec 2026 07:58:07 +0100
-Message-ID: <20261216065812.1788737-4-ansuelsmth@gmail.com>
+Subject: [PATCH net-next v8 4/7] net: phy: mediatek: split Airoha code to dedicated source
+Date: Wed, 16 Dec 2026 07:58:08 +0100
+Message-ID: <20261216065812.1788737-5-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261216065812.1788737-1-ansuelsmth@gmail.com>
 References: <20261216065812.1788737-1-ansuelsmth@gmail.com>
@@ -117,204 +117,574 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add additional MMD helper for modify/set/clear and poll register in
-addition of read and write. These additional helper follow the same exact
-implementation of the normal PHY helper.
+In preparation for Airoha PHYs software calibration support, split the
+Airoha code to dedicated source following Mediatek naming pattern of
+"ge-soc".
 
-Also add a helper to derive the offset of the passed phydev in the PHY
-package from the PHY package base address.
+This is to tidy things up and not overload the mediatek driver of specific
+Airoha code and ship a bigger PHY kernel module with dead code.
 
-These additional helper limit complex code in the PHY driver that requires
-additional operation on the PHY package like specific PHY calibration that
-needs to operate on a specific PHY address of the package.
+Move the shared LEDs function to mtk-phy-lib to permit the split instead of
+duplicating the code.
 
+Also add myself as MAINTAINER of the now new airoha-ge-soc driver.
+
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/net/phy/phy_package.c | 61 ++++++++++++++++++++++++++
- drivers/net/phy/phylib.h      | 82 +++++++++++++++++++++++++++++++++++
- 2 files changed, 143 insertions(+)
+ MAINTAINERS                              |   8 ++
+ drivers/net/phy/mediatek/Kconfig         |  23 ++-
+ drivers/net/phy/mediatek/Makefile        |   1 +
+ drivers/net/phy/mediatek/airoha-ge-soc.c | 128 +++++++++++++++++
+ drivers/net/phy/mediatek/mtk-ge-soc.c    | 174 -----------------------
+ drivers/net/phy/mediatek/mtk-ge-soc.h    |   6 +-
+ drivers/net/phy/mediatek/mtk-phy-lib.c   |  72 ++++++++++
+ drivers/net/phy/mediatek/mtk.h           |  12 ++
+ 8 files changed, 240 insertions(+), 184 deletions(-)
+ create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
 
-diff --git a/drivers/net/phy/phy_package.c b/drivers/net/phy/phy_package.c
-index 735806c5bea8..d97e636ee85f 100644
---- a/drivers/net/phy/phy_package.c
-+++ b/drivers/net/phy/phy_package.c
-@@ -75,6 +75,21 @@ void phy_package_unlock(struct phy_device *phydev)
- }
- EXPORT_SYMBOL_GPL(phy_package_unlock);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2dea008b887f..f09e0bb72e2c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -781,6 +781,14 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/airoha,en7581-eth.yaml
+ F:	drivers/net/ethernet/airoha/
  
-+/**
-+ * phy_package_offset - get the PHY offset relative to PHY package base addr
-+ * @phydev: PHY device that has joined the package
-+ *
-+ * Return: PHY offset relative to the PHY package base address.
-+ */
-+u8 phy_package_offset(struct phy_device *phydev)
-+{
-+	struct phy_package_shared *shared = phydev->shared;
-+	u8 base_addr = shared->base_addr;
++AIROHA ETHERNET PHY DRIVER
++M:	Christian Marangi <ansuelsmth@gmail.com>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++L:	linux-mediatek@lists.infradead.org (moderated for non-subscribers)
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	drivers/net/phy/mediatek/airoha-ge-soc.c
 +
-+	return phydev->mdio.addr - base_addr;
+ AIROHA PCIE PHY DRIVER
+ M:	Lorenzo Bianconi <lorenzo@kernel.org>
+ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+diff --git a/drivers/net/phy/mediatek/Kconfig b/drivers/net/phy/mediatek/Kconfig
+index 3b9cf82c0cb2..381a2790ddce 100644
+--- a/drivers/net/phy/mediatek/Kconfig
++++ b/drivers/net/phy/mediatek/Kconfig
+@@ -1,4 +1,18 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++config AIROHA_GE_SOC_PHY
++	tristate "Airoha SoC Gigabit Ethernet PHYs"
++	depends on ARM64 || ECONET || COMPILE_TEST
++	depends on ARCH_AIROHA || ECONET || COMPILE_TEST
++	select MTK_NET_PHYLIB
++	select PHY_PACKAGE
++	help
++	  Supports Airoha SoC built-in Gigabit Ethernet PHYs.
++
++	  Include support for built-in Ethernet PHYs which are present in
++	  the AN7581 and AN7583 SoCs and of the EcoNet EN7528 SoC.
++	  These AN7581 and AN7583 SoC PHYs will dynamically calibrate during
++	  startup.
++
+ config MEDIATEK_2P5GE_PHY
+ 	tristate "MediaTek 2.5Gb Ethernet PHYs"
+ 	depends on (ARM64 && ARCH_MEDIATEK) || COMPILE_TEST
+@@ -32,9 +46,8 @@ config MEDIATEK_FE_SOC_PHY
+ 
+ config MEDIATEK_GE_SOC_PHY
+ 	tristate "MediaTek SoC Gigabit Ethernet PHYs"
+-	depends on ARM64 || ECONET || COMPILE_TEST
+-	depends on ARCH_AIROHA || (ARCH_MEDIATEK && NVMEM_MTK_EFUSE) || \
+-		   ECONET || COMPILE_TEST
++	depends on ARM64 || COMPILE_TEST
++	depends on (ARCH_MEDIATEK && NVMEM_MTK_EFUSE) || COMPILE_TEST
+ 	select MTK_NET_PHYLIB
+ 	select PHY_PACKAGE
+ 	help
+@@ -45,9 +58,5 @@ config MEDIATEK_GE_SOC_PHY
+ 	  present in the SoCs efuse and will dynamically calibrate VCM
+ 	  (common-mode voltage) during startup.
+ 
+-	  Also include support for the built-in Gigabit Ethernet PHYs of
+-	  the Airoha AN7581 and AN7583 SoCs and of the EcoNet EN7528 SoC,
+-	  which need no efuse calibration data.
+-
+ config MTK_NET_PHYLIB
+ 	tristate
+diff --git a/drivers/net/phy/mediatek/Makefile b/drivers/net/phy/mediatek/Makefile
+index 6f9cacf7f906..5594057f51d0 100644
+--- a/drivers/net/phy/mediatek/Makefile
++++ b/drivers/net/phy/mediatek/Makefile
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0
++obj-$(CONFIG_AIROHA_GE_SOC_PHY)		+= airoha-ge-soc.o
+ obj-$(CONFIG_MEDIATEK_2P5GE_PHY)	+= mtk-2p5ge.o
+ obj-$(CONFIG_MEDIATEK_FE_SOC_PHY)	+= mtk-fe-soc.o
+ obj-$(CONFIG_MEDIATEK_GE_PHY)		+= mtk-ge.o
+diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
+new file mode 100644
+index 000000000000..21bc9de8352a
+--- /dev/null
++++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: GPL-2.0+
++#include <linux/pinctrl/consumer.h>
++#include <linux/phy.h>
++
++#include "mtk.h"
++#include "mtk-ge-soc.h"
++
++#define AIROHA_PHY_MAX_LEDS			2
++
++static int an7581_phy_probe(struct phy_device *phydev)
++{
++	struct mtk_socphy_priv *priv;
++	struct pinctrl *pinctrl;
++
++	/* Toggle pinctrl to enable PHY LED */
++	pinctrl = devm_pinctrl_get_select(&phydev->mdio.dev, "gbe-led");
++	if (IS_ERR(pinctrl))
++		dev_err(&phydev->mdio.bus->dev,
++			"Failed to setup PHY LED pinctrl\n");
++
++	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
++	if (!priv)
++		return -ENOMEM;
++
++	phydev->priv = priv;
++
++	return 0;
 +}
-+EXPORT_SYMBOL_GPL(phy_package_offset);
 +
- static int phy_package_address(struct phy_device *phydev,
- 			       unsigned int addr_offset)
- {
-@@ -179,6 +194,52 @@ int __phy_package_write_mmd(struct phy_device *phydev,
- }
- EXPORT_SYMBOL(__phy_package_write_mmd);
- 
-+/**
-+ * __phy_package_modify_mmd - modify MMD reg relative to PHY package base addr
-+ * @phydev: The phy_device struct
-+ * @addr_offset: The offset to be added to PHY package base_addr
-+ * @devad: The MMD to write to
-+ * @regnum: The register on the MMD to write
-+ * @mask: bit mask of bits to clear
-+ * @set: new value of bits set in mask to write to @regnum
-+ *
-+ * Convenience helper for modifying a register of an MMD on a given PHY
-+ * using the PHY package base address. The base address is added to
-+ * the addr_offset value.
-+ *
-+ * Same calling rules as for __phy_modify_mmd();
-+ *
-+ * NOTE: It's assumed that the entire PHY package is either C22 or C45.
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int __phy_package_modify_mmd(struct phy_device *phydev,
-+			     unsigned int addr_offset, int devad,
-+			     u32 regnum, u16 mask, u16 set)
++static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
++				       unsigned long modes)
 +{
-+	int addr = phy_package_address(phydev, addr_offset);
-+	int new, ret;
++	u16 val = 0;
++	u32 mode;
 +
-+	if (addr < 0)
-+		return addr;
-+
-+	if (regnum > (u16)~0 || devad > 32)
++	if (index >= AIROHA_PHY_MAX_LEDS)
 +		return -EINVAL;
 +
-+	ret = __phy_package_read_mmd(phydev, addr_offset, devad, regnum);
-+	if (ret < 0)
-+		return ret;
++	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
++		switch (mode) {
++		case PHY_LED_ACTIVE_LOW:
++			val = MTK_PHY_LED_ON_POLARITY;
++			break;
++		case PHY_LED_ACTIVE_HIGH:
++			break;
++		default:
++			return -EINVAL;
++		}
++	}
 +
-+	new = (ret & ~mask) | set;
-+	if (new == ret)
-+		return 0;
-+
-+	ret = __phy_package_write_mmd(phydev, addr_offset, devad, regnum, new);
-+
-+	return ret < 0 ? ret : 0;
++	return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
++			      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
++			      MTK_PHY_LED_ON_POLARITY, val);
 +}
-+EXPORT_SYMBOL(__phy_package_modify_mmd);
 +
- static bool __phy_package_set_once(struct phy_device *phydev, unsigned int b)
- {
- 	struct phy_package_shared *shared = phydev->shared;
-diff --git a/drivers/net/phy/phylib.h b/drivers/net/phy/phylib.h
-index c6e26ac6b28f..73c28183003f 100644
---- a/drivers/net/phy/phylib.h
-+++ b/drivers/net/phy/phylib.h
-@@ -12,8 +12,10 @@ struct mii_bus;
++static int an7583_phy_config_init(struct phy_device *phydev)
++{
++	/* BMCR_PDOWN is enabled by default */
++	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
++}
++
++static int en7528_phy_config_init(struct phy_device *phydev)
++{
++	/* The LED controller of the EN7528 powers up with its external
++	 * control disabled, leaving the LED pins dark regardless of what is
++	 * programmed into the LED control registers. Hand the pins over to
++	 * the LED control registers the same way the air_en8811h driver
++	 * does; the mode field of this register is already set out of reset.
++	 */
++	return phy_set_bits_mmd(phydev, MDIO_MMD_VEND2, MTK_PHY_LED_BCR,
++				MTK_PHY_LED_BCR_CLK_EN |
++				MTK_PHY_LED_BCR_EXT_CTRL);
++}
++
++static struct phy_driver mtk_socphy_driver[] = {
++	{
++		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_EN7528),
++		.name		= "EcoNet EN7528 PHY",
++		.config_init	= en7528_phy_config_init,
++		.probe		= an7581_phy_probe,
++		.led_blink_set	= mt798x_phy_led_blink_set,
++		.led_brightness_set = mt798x_phy_led_brightness_set,
++		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
++		.led_hw_control_set = mt798x_phy_led_hw_control_set,
++		.led_hw_control_get = mt798x_phy_led_hw_control_get,
++		.led_polarity_set = an7581_phy_led_polarity_set,
++	},
++	{
++		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7581),
++		.name		= "Airoha AN7581 PHY",
++		.config_intr	= genphy_no_config_intr,
++		.handle_interrupt = genphy_handle_interrupt_no_ack,
++		.probe		= an7581_phy_probe,
++		.led_blink_set	= mt798x_phy_led_blink_set,
++		.led_brightness_set = mt798x_phy_led_brightness_set,
++		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
++		.led_hw_control_set = mt798x_phy_led_hw_control_set,
++		.led_hw_control_get = mt798x_phy_led_hw_control_get,
++		.led_polarity_set = an7581_phy_led_polarity_set,
++	},
++	{
++		PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7583),
++		.name		= "Airoha AN7583 PHY",
++		.config_init	= an7583_phy_config_init,
++		.probe		= an7581_phy_probe,
++		.led_blink_set	= mt798x_phy_led_blink_set,
++		.led_brightness_set = mt798x_phy_led_brightness_set,
++		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
++		.led_hw_control_set = mt798x_phy_led_hw_control_set,
++		.led_hw_control_get = mt798x_phy_led_hw_control_get,
++		.led_polarity_set = an7581_phy_led_polarity_set,
++	},
++};
++
++module_phy_driver(mtk_socphy_driver);
++
++static const struct mdio_device_id __maybe_unused airoha_socphy_tbl[] = {
++	{ PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_EN7528) },
++	{ PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7581) },
++	{ PHY_ID_MATCH_EXACT(AIROHA_GPHY_ID_AN7583) },
++	{ }
++};
++
++MODULE_DESCRIPTION("Airoha SoC Gigabit Ethernet PHY driver");
++MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
++MODULE_LICENSE("GPL");
++
++MODULE_DEVICE_TABLE(mdio, airoha_socphy_tbl);
+diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
+index 072edc5c4ddb..47a431873e06 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.c
++++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
+@@ -13,8 +13,6 @@
+ #include "mtk.h"
+ #include "mtk-ge-soc.h"
  
- struct device_node *phy_package_get_node(struct phy_device *phydev);
- void *phy_package_get_priv(struct phy_device *phydev);
-+
- void phy_package_lock(struct phy_device *phydev);
- void phy_package_unlock(struct phy_device *phydev);
-+u8 phy_package_offset(struct phy_device *phydev);
- int __phy_package_read(struct phy_device *phydev, unsigned int addr_offset,
- 		       u32 regnum);
- int __phy_package_write(struct phy_device *phydev, unsigned int addr_offset,
-@@ -24,6 +26,86 @@ int __phy_package_read_mmd(struct phy_device *phydev,
- int __phy_package_write_mmd(struct phy_device *phydev,
- 			    unsigned int addr_offset, int devad,
- 			    u32 regnum, u16 val);
-+int __phy_package_modify_mmd(struct phy_device *phydev,
-+			     unsigned int addr_offset, int devad,
-+			     u32 regnum, u16 mask, u16 set);
-+
-+/**
-+ * __phy_package_set_bits_mmd - Convenience function for setting bits in a register
-+ * on MMD relative to PHY package base addr
-+ * @phydev: the phy_device struct
-+ * @addr_offset: the offset to be added to PHY package base_addr
-+ * @devad: the MMD containing register to modify
-+ * @regnum: register number to modify
-+ * @val: bits to set
-+ *
-+ * Same calling rules as for __phy_package_modify_mmd();
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+static inline int __phy_package_set_bits_mmd(struct phy_device *phydev,
-+					     unsigned int addr_offset, int devad,
-+					     u32 regnum, u16 val)
+-#define MTK_PHY_MAX_LEDS			2
+-
+ /* These macro privides efuse parsing for internal phy. */
+ #define EFS_DA_TX_I2MPB_A(x)			(((x) >> 0) & GENMASK(5, 0))
+ #define EFS_DA_TX_I2MPB_B(x)			(((x) >> 6) & GENMASK(5, 0))
+@@ -877,73 +875,6 @@ static int mt798x_phy_config_init(struct phy_device *phydev)
+ 	return mt798x_phy_calibration(phydev);
+ }
+ 
+-static int mt798x_phy_led_blink_set(struct phy_device *phydev, u8 index,
+-				    unsigned long *delay_on,
+-				    unsigned long *delay_off)
+-{
+-	bool blinking = false;
+-	int err;
+-
+-	err = mtk_phy_led_num_dly_cfg(index, delay_on, delay_off, &blinking);
+-	if (err < 0)
+-		return err;
+-
+-	err = mtk_phy_hw_led_blink_set(phydev, index, blinking);
+-	if (err)
+-		return err;
+-
+-	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
+-				     false);
+-}
+-
+-static int mt798x_phy_led_brightness_set(struct phy_device *phydev,
+-					 u8 index, enum led_brightness value)
+-{
+-	int err;
+-
+-	err = mtk_phy_hw_led_blink_set(phydev, index, false);
+-	if (err)
+-		return err;
+-
+-	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
+-				     (value != LED_OFF));
+-}
+-
+-static const unsigned long supported_triggers =
+-	BIT(TRIGGER_NETDEV_FULL_DUPLEX) |
+-	BIT(TRIGGER_NETDEV_HALF_DUPLEX) |
+-	BIT(TRIGGER_NETDEV_LINK)        |
+-	BIT(TRIGGER_NETDEV_LINK_10)     |
+-	BIT(TRIGGER_NETDEV_LINK_100)    |
+-	BIT(TRIGGER_NETDEV_LINK_1000)   |
+-	BIT(TRIGGER_NETDEV_RX)          |
+-	BIT(TRIGGER_NETDEV_TX);
+-
+-static int mt798x_phy_led_hw_is_supported(struct phy_device *phydev, u8 index,
+-					  unsigned long rules)
+-{
+-	return mtk_phy_led_hw_is_supported(phydev, index, rules,
+-					   supported_triggers);
+-}
+-
+-static int mt798x_phy_led_hw_control_get(struct phy_device *phydev, u8 index,
+-					 unsigned long *rules)
+-{
+-	return mtk_phy_led_hw_ctrl_get(phydev, index, rules,
+-				       MTK_GPHY_LED_ON_SET,
+-				       MTK_GPHY_LED_RX_BLINK_SET,
+-				       MTK_GPHY_LED_TX_BLINK_SET);
+-};
+-
+-static int mt798x_phy_led_hw_control_set(struct phy_device *phydev, u8 index,
+-					 unsigned long rules)
+-{
+-	return mtk_phy_led_hw_ctrl_set(phydev, index, rules,
+-				       MTK_GPHY_LED_ON_SET,
+-				       MTK_GPHY_LED_RX_BLINK_SET,
+-				       MTK_GPHY_LED_TX_BLINK_SET);
+-};
+-
+ static bool mt7988_phy_led_get_polarity(struct phy_device *phydev, int led_num)
+ {
+ 	struct mtk_socphy_shared *priv = phy_package_get_priv(phydev);
+@@ -1079,71 +1010,6 @@ static int mt7981_phy_probe(struct phy_device *phydev)
+ 	return mt798x_phy_calibration(phydev);
+ }
+ 
+-static int an7581_phy_probe(struct phy_device *phydev)
+-{
+-	struct mtk_socphy_priv *priv;
+-	struct pinctrl *pinctrl;
+-
+-	/* Toggle pinctrl to enable PHY LED */
+-	pinctrl = devm_pinctrl_get_select(&phydev->mdio.dev, "gbe-led");
+-	if (IS_ERR(pinctrl))
+-		dev_err(&phydev->mdio.bus->dev,
+-			"Failed to setup PHY LED pinctrl\n");
+-
+-	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
+-	if (!priv)
+-		return -ENOMEM;
+-
+-	phydev->priv = priv;
+-
+-	return 0;
+-}
+-
+-static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
+-				       unsigned long modes)
+-{
+-	u16 val = 0;
+-	u32 mode;
+-
+-	if (index >= MTK_PHY_MAX_LEDS)
+-		return -EINVAL;
+-
+-	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
+-		switch (mode) {
+-		case PHY_LED_ACTIVE_LOW:
+-			val = MTK_PHY_LED_ON_POLARITY;
+-			break;
+-		case PHY_LED_ACTIVE_HIGH:
+-			break;
+-		default:
+-			return -EINVAL;
+-		}
+-	}
+-
+-	return phy_modify_mmd(phydev, MDIO_MMD_VEND2, index ?
+-			      MTK_PHY_LED1_ON_CTRL : MTK_PHY_LED0_ON_CTRL,
+-			      MTK_PHY_LED_ON_POLARITY, val);
+-}
+-
+-static int an7583_phy_config_init(struct phy_device *phydev)
+-{
+-	/* BMCR_PDOWN is enabled by default */
+-	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
+-}
+-
+-static int en7528_phy_config_init(struct phy_device *phydev)
+-{
+-	/* The LED controller of the EN7528 powers up with its external
+-	 * control disabled, leaving the LED pins dark regardless of what is
+-	 * programmed into the LED control registers. Hand the pins over to
+-	 * the LED control registers the same way the air_en8811h driver
+-	 * does; the mode field of this register is already set out of reset.
+-	 */
+-	return phy_set_bits_mmd(phydev, MDIO_MMD_VEND2, MTK_PHY_LED_BCR,
+-				MTK_PHY_LED_BCR_CLK_EN |
+-				MTK_PHY_LED_BCR_EXT_CTRL);
+-}
+-
+ static struct phy_driver mtk_socphy_driver[] = {
+ 	{
+ 		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_MT7981),
+@@ -1179,43 +1045,6 @@ static struct phy_driver mtk_socphy_driver[] = {
+ 		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+ 		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+ 	},
+-	{
+-		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528),
+-		.name		= "EcoNet EN7528 PHY",
+-		.config_init	= en7528_phy_config_init,
+-		.probe		= an7581_phy_probe,
+-		.led_blink_set	= mt798x_phy_led_blink_set,
+-		.led_brightness_set = mt798x_phy_led_brightness_set,
+-		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
+-		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+-		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+-		.led_polarity_set = an7581_phy_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581),
+-		.name		= "Airoha AN7581 PHY",
+-		.config_intr	= genphy_no_config_intr,
+-		.handle_interrupt = genphy_handle_interrupt_no_ack,
+-		.probe		= an7581_phy_probe,
+-		.led_blink_set	= mt798x_phy_led_blink_set,
+-		.led_brightness_set = mt798x_phy_led_brightness_set,
+-		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
+-		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+-		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+-		.led_polarity_set = an7581_phy_led_polarity_set,
+-	},
+-	{
+-		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7583),
+-		.name		= "Airoha AN7583 PHY",
+-		.config_init	= an7583_phy_config_init,
+-		.probe		= an7581_phy_probe,
+-		.led_blink_set	= mt798x_phy_led_blink_set,
+-		.led_brightness_set = mt798x_phy_led_brightness_set,
+-		.led_hw_is_supported = mt798x_phy_led_hw_is_supported,
+-		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+-		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+-		.led_polarity_set = an7581_phy_led_polarity_set,
+-	},
+ };
+ 
+ module_phy_driver(mtk_socphy_driver);
+@@ -1223,9 +1052,6 @@ module_phy_driver(mtk_socphy_driver);
+ static const struct mdio_device_id __maybe_unused mtk_socphy_tbl[] = {
+ 	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_MT7981) },
+ 	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_MT7988) },
+-	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_EN7528) },
+-	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581) },
+-	{ PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7583) },
+ 	{ }
+ };
+ 
+diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.h b/drivers/net/phy/mediatek/mtk-ge-soc.h
+index 008efd148a2c..bcc4d0a435ef 100644
+--- a/drivers/net/phy/mediatek/mtk-ge-soc.h
++++ b/drivers/net/phy/mediatek/mtk-ge-soc.h
+@@ -7,9 +7,9 @@
+ 
+ #define MTK_GPHY_ID_MT7981			0x03a29461
+ #define MTK_GPHY_ID_MT7988			0x03a29481
+-#define MTK_GPHY_ID_EN7528			0x03a29491
+-#define MTK_GPHY_ID_AN7581			0x03a294c1
+-#define MTK_GPHY_ID_AN7583			0xc0ff0420
++#define AIROHA_GPHY_ID_EN7528			0x03a29491
++#define AIROHA_GPHY_ID_AN7581			0x03a294c1
++#define AIROHA_GPHY_ID_AN7583			0xc0ff0420
+ 
+ #define MTK_EXT_PAGE_ACCESS			0x1f
+ #define MTK_PHY_PAGE_STANDARD			0x0000
+diff --git a/drivers/net/phy/mediatek/mtk-phy-lib.c b/drivers/net/phy/mediatek/mtk-phy-lib.c
+index 3e4fb899a85b..dc4abd95d73f 100644
+--- a/drivers/net/phy/mediatek/mtk-phy-lib.c
++++ b/drivers/net/phy/mediatek/mtk-phy-lib.c
+@@ -339,6 +339,78 @@ void mtk_phy_leds_state_init(struct phy_device *phydev)
+ }
+ EXPORT_SYMBOL_GPL(mtk_phy_leds_state_init);
+ 
++int mt798x_phy_led_blink_set(struct phy_device *phydev, u8 index,
++			     unsigned long *delay_on,
++			     unsigned long *delay_off)
 +{
-+	return __phy_package_modify_mmd(phydev, addr_offset, devad, regnum, 0, val);
-+}
++	bool blinking = false;
++	int err;
 +
-+/**
-+ * __phy_package_clear_bits_mmd - Convenience function for clearing bits in a register
-+ * on MMD relative to PHY package base addr
-+ * @phydev: the phy_device struct
-+ * @addr_offset: the offset to be added to PHY package base_addr
-+ * @devad: the MMD containing register to modify
-+ * @regnum: register number to modify
-+ * @val: bits to clear
-+ *
-+ * Same calling rules as for __phy_package_modify_mmd();
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+static inline int __phy_package_clear_bits_mmd(struct phy_device *phydev,
-+					       unsigned int addr_offset, int devad,
-+					       u32 regnum, u16 val)
++	err = mtk_phy_led_num_dly_cfg(index, delay_on, delay_off, &blinking);
++	if (err < 0)
++		return err;
++
++	err = mtk_phy_hw_led_blink_set(phydev, index, blinking);
++	if (err)
++		return err;
++
++	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
++				     false);
++}
++EXPORT_SYMBOL_GPL(mt798x_phy_led_blink_set);
++
++int mt798x_phy_led_brightness_set(struct phy_device *phydev,
++				  u8 index, enum led_brightness value)
 +{
-+	return __phy_package_modify_mmd(phydev, addr_offset, devad, regnum, val, 0);
++	int err;
++
++	err = mtk_phy_hw_led_blink_set(phydev, index, false);
++	if (err)
++		return err;
++
++	return mtk_phy_hw_led_on_set(phydev, index, MTK_GPHY_LED_ON_MASK,
++				     (value != LED_OFF));
 +}
++EXPORT_SYMBOL_GPL(mt798x_phy_led_brightness_set);
 +
-+/**
-+ * __phy_package_read_mmd_poll_timeout - Periodically poll a PHY register relative
-+ *                                       to PHY package until a condition is met
-+ *                                       or a timeout occurs
-+ *
-+ * @phydev: The phy_device struct
-+ * @addr_offset: The offset to be added to PHY package base_addr
-+ * @devaddr: The MMD to read from
-+ * @regnum: The register on the MMD to read
-+ * @val: Variable to read the register into
-+ * @cond: Break condition (usually involving @val)
-+ * @sleep_us: Maximum time to sleep between reads in us (0 tight-loops). Please
-+ *            read usleep_range() function description for details and
-+ *            limitations.
-+ * @timeout_us: Timeout in us, 0 means never timeout
-+ * @sleep_before_read: if it is true, sleep @sleep_us before read.
-+ *
-+ * Returns: 0 on success and -ETIMEDOUT upon a timeout. In either
-+ * case, the last read value at @args is stored in @val. Must not
-+ * be called from atomic context if sleep_us or timeout_us are used.
-+ */
-+#define __phy_package_read_mmd_poll_timeout(phydev, addr_offset, devaddr, regnum, val, \
-+					    cond, sleep_us, timeout_us, sleep_before_read) \
-+({ \
-+	int __ret, __val; \
-+	__ret = read_poll_timeout(__val = __phy_package_read_mmd, val, \
-+				  __val < 0 || (cond), \
-+				  sleep_us, timeout_us, sleep_before_read, \
-+				  phydev, addr_offset, devaddr, regnum); \
-+	if (__val < 0) \
-+		__ret = __val; \
-+	if (__ret) \
-+		phydev_err(phydev, "%s failed: %d\n", __func__, __ret); \
-+	__ret; \
-+})
++static const unsigned long supported_triggers =
++	BIT(TRIGGER_NETDEV_FULL_DUPLEX) |
++	BIT(TRIGGER_NETDEV_HALF_DUPLEX) |
++	BIT(TRIGGER_NETDEV_LINK)        |
++	BIT(TRIGGER_NETDEV_LINK_10)     |
++	BIT(TRIGGER_NETDEV_LINK_100)    |
++	BIT(TRIGGER_NETDEV_LINK_1000)   |
++	BIT(TRIGGER_NETDEV_RX)          |
++	BIT(TRIGGER_NETDEV_TX);
 +
- bool phy_package_init_once(struct phy_device *phydev);
- bool phy_package_probe_once(struct phy_device *phydev);
- int phy_package_join(struct phy_device *phydev, int base_addr, size_t priv_size);
++int mt798x_phy_led_hw_is_supported(struct phy_device *phydev, u8 index,
++				   unsigned long rules)
++{
++	return mtk_phy_led_hw_is_supported(phydev, index, rules,
++					   supported_triggers);
++}
++EXPORT_SYMBOL_GPL(mt798x_phy_led_hw_is_supported);
++
++int mt798x_phy_led_hw_control_get(struct phy_device *phydev, u8 index,
++				  unsigned long *rules)
++{
++	return mtk_phy_led_hw_ctrl_get(phydev, index, rules,
++				       MTK_GPHY_LED_ON_SET,
++				       MTK_GPHY_LED_RX_BLINK_SET,
++				       MTK_GPHY_LED_TX_BLINK_SET);
++};
++EXPORT_SYMBOL_GPL(mt798x_phy_led_hw_control_get);
++
++int mt798x_phy_led_hw_control_set(struct phy_device *phydev, u8 index,
++				  unsigned long rules)
++{
++	return mtk_phy_led_hw_ctrl_set(phydev, index, rules,
++				       MTK_GPHY_LED_ON_SET,
++				       MTK_GPHY_LED_RX_BLINK_SET,
++				       MTK_GPHY_LED_TX_BLINK_SET);
++};
++EXPORT_SYMBOL_GPL(mt798x_phy_led_hw_control_set);
++
+ MODULE_DESCRIPTION("MediaTek Ethernet PHY driver common");
+ MODULE_AUTHOR("Sky Huang <SkyLake.Huang@mediatek.com>");
+ MODULE_AUTHOR("Daniel Golle <daniel@makrotopia.org>");
+diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
+index 3565e39b96a8..bc46646a95fd 100644
+--- a/drivers/net/phy/mediatek/mtk.h
++++ b/drivers/net/phy/mediatek/mtk.h
+@@ -103,4 +103,16 @@ int mtk_phy_hw_led_blink_set(struct phy_device *phydev, u8 index,
+ 			     bool blinking);
+ void mtk_phy_leds_state_init(struct phy_device *phydev);
+ 
++int mt798x_phy_led_blink_set(struct phy_device *phydev, u8 index,
++			     unsigned long *delay_on,
++			     unsigned long *delay_off);
++int mt798x_phy_led_brightness_set(struct phy_device *phydev,
++				  u8 index, enum led_brightness value);
++int mt798x_phy_led_hw_is_supported(struct phy_device *phydev, u8 index,
++				   unsigned long rules);
++int mt798x_phy_led_hw_control_get(struct phy_device *phydev, u8 index,
++				  unsigned long *rules);
++int mt798x_phy_led_hw_control_set(struct phy_device *phydev, u8 index,
++				  unsigned long rules);
++
+ #endif /* _MTK_EPHY_H_ */
 -- 
 2.55.0
 
