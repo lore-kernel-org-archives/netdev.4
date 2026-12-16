@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435101;
-	b=1PLHDzMmPvPsVl7KazfMV81Z6WWu4PXr+NlyGCmfq5MgC9BO5pjDjONy9zVI+ZqwGxZR
-	 BRC5PuNIviObfoK93p3yt6UYvpTJNLvcr6trrwvTli7DPudVG+6nirBUBo/TWevIj2N0o
-	 ISqkg96+D8OLpl1fvid6HVXN1U6S/5bCw6SWHY3bhZlX8p6fx4AEnwXiyMoBQroX+k5Vq
-	 xo6GWjY1VonTTJiGs8QQO5L0J2FzfMu4SD8ZAb+UAzVTrVScpkh1fBZ1nIdwF8yTsek1j
-	 ArYbIUMNjKZ24v1gR7vg42zPxuHWKB66cso0Vk3NuH1jiu1ZuLlmgxpaO3PIrtmqPcg==
+	t=1797435195;
+	b=S8hnOO3NSqWl8WEMMvDZsv55fSc8QEKHSShO9HnTdZBLOn2cmYzU4wvF/R/ch2DoMCfA
+	 YmM6Cd3lQs6EhcwsB8VUA2Vygd6gENLDWNqMLfqT/NhvUTAtFtTfNKzBe2pcI1NPgfYGm
+	 drUvR39mfEBn6phdeVCL+IRKhUiQPmuH364Dn0ow/WxwaoywrTFVhYRWe1Ed0CKzlCiWU
+	 P2ywAPId5YocALnLIq2F8Gr4PuCvlwML9KhNTarCxYJbd1oMplHKs8Ez/m8RslpkZ0ox/
+	 hGOoI1gGFFWMT7W5El7QiOtAJDpylzz+DIeZcI0o/2XF572BZBZfVUT3PQwnYhSEPjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435101;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=g3OGgRzBDx2lf2d4A9AAM/sEmUTGiYNqMrDpHh3/MVs=;
-	b=lFgH/srXq7oHO9In8hP3SbBUPpZLpjHEin0TSzEHR8r8iB9haE4OOu5s2QMUb6FDNlRK
-	 IhIr+BI3hT8ZOkEAw38gRwqBp4gTuU2uMj835aFW72d4Xm2vJ38+a6Ect2lPgzr2cTjgR
-	 aeoE864izZ7APrgT+6bRc/Fg7H3ntUUwx6UAV7bNoIY8eA9gEm4yK2qD3Ug7djTvAvAya
-	 6pO8MUVMaU0ufhPcttlfSLrdDOWlKcgUYZBz3X6Quvf5rVmEfvXMppnB/xD5hTGXi6rHW
-	 mgMXEjCWhk0YwnH7Sa9EImLMA5CR9EO4wOFjFSzE5OCBBixyK1K9plA+Y7wPiTv0QgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435195;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=N0Q68X58X/EBhmsaIPWfUHQvkvXZxZf97tNf8IGlYLg=;
+	b=ZQjDG1Wd5UQSuJga16aKVkFipaCxR+IxEdCy0IebTjdHrMtYLVLDHEOsZct0tY9F1G8k
+	 0uGgmEoXm6o6pkPIJu7g/eJHqfIxEUZR4CWIR9MxxrBHStbDHFtPPc6NLA1o132L/yjtR
+	 u2kAwEheMn33yaugFnPz5jCwHkxJD4J7r5M8wUpC8AY+PnL2/4ETUfirlj+VYW+YW7GR6
+	 +rmkseapGI0aZZEmpMo555RGCVtjH4fFW9dgawVBhByNHGjSC3yl8wlOY7a8of9mnTM7W
+	 V65+p9BIHgF2FZ4sXnfpVCXsuO9OvckvDvRRFJ7cOVZoAjYDMNsHc1igSvhCbky6Exw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0cA2dIeR;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YncyIglE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B6A606A33A
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B6A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC48606A31D;
+	Wed, 16 Dec 2026 15:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0cA2dIeR
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8b06f6feso1096095e9.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:31:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435099; x=1798039899; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=g3OGgRzBDx2lf2d4A9AAM/sEmUTGiYNqMrDpHh3/MVs=;
-        b=0cA2dIeRj6ULRFqTRZxTmdwjK/32iXqrCY8KbsTVfkvREDJAK7W0omabS0ZBWI4tVs
-         /RnCsOb2A+1Nb3x7c//IE9K/n/stkZErwlmvM7CMK3TNOq093lwkuW4+xuGax8j3kz6B
-         5v6PPJc4WP1VgTzTuR/hTg4E7ZCB6QJri5HuAFIgH3Z0qWYEnt9AWmNKt3qe05MQ3ZYG
-         YgzCIfAIJPySNtnOeW3mK3ht+GorGyWbdadqlyP7j+mwC0mCovuZUo3WTbdYIKZFStxA
-         390gNc9jCgRbvRaWP4P5ksg/zlKuYcHy2hsgOADSlJjdzKTHoK/jwIkBJwKMVQA1Z7Ef
-         dK0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435099; x=1798039899;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g3OGgRzBDx2lf2d4A9AAM/sEmUTGiYNqMrDpHh3/MVs=;
-        b=hIxwYhIm5HwRh9b/d5n4dHv8Atism19X9i0mDDep7VpWfaOI64bqVArpRSLzlf9VGz
-         8ccWXQwQUz3BriwUlpoFGqVi00B45VHqzmQVKlsPT07Jnv9p2JphAX14pTb4WgJpyWVO
-         CNABGypQiqJxO86MgbHKDF/hrJ4JA0h4hq281cNBf5kloXxU0Tpow7ERfKooHFm29y5D
-         zcDIUB/8dvAek4NMX5lpOPm29cEcbTM8wI08/cYKLLW/c/msz1TEWgaq3aa0brwJtgyl
-         Kw37IOBU/qIRjg5q2mznqSDX25P5Txcici+q30q3X+yAQzGda+SKgYimOgamMkHIdAWl
-         P4bA==
-X-Gm-Message-State: AB4q+uGDa/FwDvlfk+5dKD/yZ4wJqMZUmY05ZblkXUv5MwvBe6dPzzAo
-	Cn1VoASL5wxHiiULJmPXYSX3QIO8hT0cVdum5TGpx94rHYI7WPQwMBslyXguBMOIfyI=
-X-Gm-Gg: AZFdTZc+hfAJl1XRVcQT1Iug2XVUgjBXHQ2RNKq9qFs+OZX5G7PWOv3pYdeyVSZpf7D
-	JgdBX+rJMhSGZ8UFJEC6YX9Ng5+Me2AcBkzQAEi86aVXbk1+2AESlVSVZ4c4XcGJhSyF1j5hZ5X
-	/aS73ITrakFZyRpN2oXaHioLg/UjEvzY6ITJgKqmEqpwx/x3gvCrz6cmjj1hy/4C41RLCaMua97
-	6DOeTxdR6hOP4yXIPpY6OHGek7IyiJftrWAdnejCdVeGy86+3QrYQtW6/uQNwct0R2gqTULlKS5
-	ppaDR15/Vl3QIXDgwD/lCtUCfFLutIz7lf+bRzwwLyHTRMhjObFXPlwsyxZJEWsycaE1az2Pj4c
-	BUUB5T53rc0qYEjxbd+sCPVMpt5+2n0twqKcD/YmRdklUEht4vtwRpaVmj9azY7dfMc/vz1ph68
-	hb/TFwjlx6i+VFmudQjEWGdBoxktaEcqcSl6fuyaPqwUX/D+oumGVBYtf5iFHjK1F+DWn+k1cuz
-	MG8m5zmb8k4uYJPnY06xVXYthmUt1AVHytUsOKEINtUwUTZb6SKfwf4pC+j+50BHQPNS2XRGPby
-	ZywDKq09Hl8IS4M44DT3elWgfftRkj3sYmAHXFaxgiJLZbhEKJGtHR4DVHAbls7xwNdFGr/VtUU
-	6rjCWtH5bB0NEN11eLwADK51Z
-X-Received: by 2002:a05:600c:4f0e:b0:4bd:857f:c20e with SMTP id 5b1f17b1804b1-4bd92cffd46mr55020535e9.2.1797435099249;
-        Wed, 16 Dec 2026 07:31:39 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:21ce:a87c:f7a1:3d77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm48385365e9.4.2026.12.16.07.31.38
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:31:39 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: david@ixit.cz,
-	oe-linux-nfc@lists.linux.dev,
-	kuba@kernel.org,
-	krzk@kernel.org,
-	johan@kernel.org,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH net v3 2/2] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
-Date: Wed, 16 Dec 2026 18:31:26 +0300
-Message-ID: <20261216153126.53277-3-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261216153126.53277-1-ahmetbilalyazicioglu@gmail.com>
-References: <20261216153126.53277-1-ahmetbilalyazicioglu@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YncyIglE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E6F1F01567;
+	Wed, 16 Dec 2026 15:33:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797435195;
+	bh=N0Q68X58X/EBhmsaIPWfUHQvkvXZxZf97tNf8IGlYLg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YncyIglEePQ244PVHywKHSdChCwQ2Ad9ebu55tZsOYhxHZTGO6EBD1M+jubTyliLg
+	 rhiDRR4TJqkR1tvcRkr0HA0Qb8zcKKtQeGQDucA+17fcZdCeZ2RSVw0so3olmvERol
+	 qxS6dGh23C8IkY/ichXjmZrs1zFuWEDy9wU+R85IVm+4bU4AzMz/9u1sObli/K/1An
+	 ckw2cqI9WBQlbXxuQNzxmqJq2mn9k8RSlMjS5HSOe+xk6TX3+kQ5s47raFpGKJ/zoX
+	 MLRXfua9bu2hm987m0yNBaEp+9KzBYi/VISBldB+CYm19n+WcOBcX6PqY6o1LR6F6t
+	 ODW6S59TWrtMA==
+Subject: Re: [PATCH net] net: annotate data-races around dev->flags
+From: netdev-bot+sashiko@kernel.org
+To: manbing3@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org, jgg@ziepe.ca,
+ leon@kernel.org, matanb@mellanox.com, dledford@redhat.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
+Date: Wed, 16 Dec 2026 15:33:14 +0000
+Message-ID: <179743519427.3136.2634335705668958258@kernel.org>
+In-Reply-To: <20261215152734.1478335-1-manbing3@gmail.com>
+References: <20261215152734.1478335-1-manbing3@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,57 +65,249 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Both nfcmrvl_bulk_complete() and nfcmrvl_resume() check
-NFCMRVL_NCI_RUNNING in drv_data->flags instead of priv->flags.
-Since bit 1 in drv_data->flags is NFCMRVL_USB_BULK_RUNNING,
-these checks currently test the bulk URB state rather than
-the NCI device state.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Check NFCMRVL_NCI_RUNNING in drv_data->priv->flags, similar to
-how btusb checks HCI_RUNNING in hdev->flags. The previous patch
-initializes drv_data->priv before submitting any bulk URBs,
-and probe sets it before usb_set_intfdata().
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-If bulk URB submission fails during resume, RX remains stopped
-until the device is reopened. This is a separate issue that
-also exists in btusb and is not addressed by this patch.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Sashiko pointed out the incorrect flags checks while reviewing
-one of my earlier nfcmrvl patches.
+- [High] The fix is incomplete on the reader side.
+- [Medium] The commit message says it converts 'the remaining plain
+  stores in netif_set_up() and __dev_change_flags()'.
+- [Low] net: commit message misstates dev->flags locking and cites
+  __dev_set_allmulti()
 
-Compile-tested with W=1 and sparse. No hardware testing was done.
+--
 
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
----
- drivers/nfc/nfcmrvl/usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+net: annotate data-races around dev->flags
 
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index 42e878df0c1d..f847c9943fd9 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
- 	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
- 		urb, urb->status, urb->actual_length);
- 
--	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-+	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
- 		return;
- 
- 	if (!urb->status) {
-@@ -408,7 +408,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
- 	if (--drv_data->suspend_count)
- 		return 0;
- 
--	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-+	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
- 		goto done;
- 
- 	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
+This patch changes the plain stores to dev->flags in netif_set_up() and
+__dev_change_flags() to WRITE_ONCE(), and adds READ_ONCE() to
+netif_is_bond_master(). It addresses a KCSAN report where the RoCE GID
+workqueue reads dev->flags under rcu_read_lock() only, while __dev_open()
+updates it under RTNL.
+
+Closes: https://syzkaller.appspot.com/bug?extid=d74535df2e7569594384
+
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 6c0c38d8884a4..1847dbf3a7871 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -5626,7 +5626,8 @@ static inline bool netif_is_macvlan_port(const struct net_device *dev)
+>  
+>  static inline bool netif_is_bond_master(const struct net_device *dev)
+>  {
+> -	return dev->flags & IFF_MASTER && dev->priv_flags & IFF_BONDING;
+> +	return READ_ONCE(dev->flags) & IFF_MASTER &&
+> +	       dev->priv_flags & IFF_BONDING;
+>  }
+>  
+>  static inline bool netif_is_bond_slave(const struct net_device *dev)
+
+[Severity: High]
+Should netif_is_bond_slave() get the same READ_ONCE()? It still does a
+plain load of the same word:
+
+static inline bool netif_is_bond_slave(const struct net_device *dev)
+{
+	return dev->flags & IFF_SLAVE && dev->priv_flags & IFF_BONDING;
+}
+
+The RoCE GID work handler from the syzbot trace calls it without RTNL. On
+NETDEV_UP, NETDEV_REGISTER or NETDEV_CHANGEADDR, netdevice_event() queues
+work that uses is_ndev_for_default_gid_filter() as the filter:
+
+netdevice_event_work_handler()
+  ib_enum_all_roce_netdevs()
+    ib_enum_roce_netdev()
+      is_ndev_for_default_gid_filter()
+        netif_is_bond_slave(rdma_ndev)
+
+drivers/infiniband/core/roce_gid_mgmt.c:is_ndev_for_default_gid_filter() {
+    ...
+	res = ((cookie_ndev == rdma_ndev && !netif_is_bond_slave(rdma_ndev)) ||
+	       (netif_is_bond_master(cookie_ndev) &&
+		rdma_is_upper_dev_rcu(rdma_ndev, cookie_ndev)));
+    ...
+}
+
+The filter runs under rcu_read_lock() only, and because of the
+short-circuit, rdma_ndev is the device that raised the event. If that
+device is brought up or down again, or has its flags changed while the
+work runs, __dev_change_flags() and netif_set_up() write the same 4-byte
+word on another CPU.
+
+Could KCSAN still report this pair, for example as "data-race in
+__dev_open / is_ndev_for_default_gid_filter"?
+
+There is also a plain read of IFF_UP under rcu_read_lock() in
+cma_ib_id_from_event() in drivers/infiniband/core/cma.c:
+
+	rcu_read_lock();
+	if (*net_dev) {
+		...
+		if (((*net_dev)->flags & IFF_UP) == 0) {
+			id_priv = ERR_PTR(-EHOSTUNREACH);
+			goto err;
+		}
+
+That is the bit netif_set_up() now writes with WRITE_ONCE(). Should this
+read be annotated as part of this change too?
+
+[ ... ]
+
+> diff --git a/net/core/dev.h b/net/core/dev.h
+> index 4e9e8cd156977..25f84922d3796 100644
+> --- a/net/core/dev.h
+> +++ b/net/core/dev.h
+> @@ -200,9 +200,9 @@ void unregister_netdevice_many_notify(struct list_head *head,
+>  static inline void netif_set_up(struct net_device *dev, bool value)
+>  {
+>  	if (value)
+> -		dev->flags |= IFF_UP;
+> +		WRITE_ONCE(dev->flags, dev->flags | IFF_UP);
+>  	else
+> -		dev->flags &= ~IFF_UP;
+> +		WRITE_ONCE(dev->flags, dev->flags & ~IFF_UP);
+
+[Severity: Medium]
+The commit message says:
+
+    Do the same for the remaining plain stores in netif_set_up() and
+    __dev_change_flags(), and use READ_ONCE() in netif_is_bond_master().
+
+That is true within net/core. The bonding driver, though, still updates
+dev->flags at runtime under RTNL with plain read-modify-writes:
+
+drivers/net/bonding/bond_main.c:bond_master_upper_dev_link() {
+    ...
+	slave->dev->flags |= IFF_SLAVE;
+    ...
+}
+
+drivers/net/bonding/bond_main.c:bond_upper_dev_unlink() {
+    ...
+	slave->dev->flags &= ~IFF_SLAVE;
+}
+
+drivers/net/bonding/bond_main.c:bond_setup_by_slave() {
+    ...
+		bond_dev->flags &= ~(IFF_BROADCAST | IFF_MULTICAST);
+		bond_dev->flags |= (IFF_POINTOPOINT | IFF_NOARP);
+    ...
+}
+
+drivers/net/bonding/bond_main.c:bond_ether_setup() {
+    ...
+	ether_setup(bond_dev);
+	bond_dev->flags |= IFF_MASTER | flags;
+    ...
+}
+
+Here ether_setup() first does a plain overwrite:
+
+	dev->flags		= IFF_BROADCAST|IFF_MULTICAST;
+
+Can these writers still race with the RoCE readers? In bond_enslave(),
+dev_open(slave_dev) emits NETDEV_UP, which queues the roce_gid_mgmt work
+with slave_dev as the cookie:
+
+bond_enslave()
+  dev_open(slave_dev)
+    -> NETDEV_UP queues work (is_eth_port_of_netdev_filter,
+       is_ndev_for_default_gid_filter)
+  ...
+  bond_master_upper_dev_link()
+    slave->dev->flags |= IFF_SLAVE;
+
+The queued work runs on gid_cache_wq without RTNL. It reads the same
+slave_dev->flags word through netif_is_bond_master() (now READ_ONCE) and
+netif_is_bond_slave() (plain).
+
+KCSAN does not treat compound writes as atomic, even with
+CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC. The original report already shows
+a read-write access coming from the |= in netif_set_up().
+
+Should the bonding writers also be converted to WRITE_ONCE()? If not,
+could the commit message say that only the net/core stores are covered?
+
+Separately, this isn't something introduced by this patch, but
+bond_ether_setup() briefly clears IFF_MASTER on a live bond between
+ether_setup() and the |=. The READ_ONCE() in netif_is_bond_master() does
+not stop a lockless reader from seeing that intermediate state.
+
+[ ... ]
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -9826,11 +9826,12 @@ int __dev_change_flags(struct net_device *dev, unsigned int flags,
+>  	 *	Set the flags on our device.
+>  	 */
+>  
+> -	dev->flags = (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
+> -			       IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
+> -			       IFF_AUTOMEDIA)) |
+> -		     (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
+> -				    IFF_ALLMULTI));
+> +	WRITE_ONCE(dev->flags,
+> +		   (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
+> +			     IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
+> +			     IFF_AUTOMEDIA)) |
+> +		   (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
+> +				  IFF_ALLMULTI)));
+>  
+>  	/*
+>  	 *	Load in the correct multicast list now the flags have changed.
+
+[Severity: Low]
+A few statements in the commit message don't match the current tree.
+This patch is about documenting who may touch dev->flags without a
+lock, so it would be good to get them right.
+
+The log says:
+
+    All writers of dev->flags are serialized by RTNL, but some readers
+    do not hold it.
+
+That does not seem to hold for ops-locked devices. When
+netdev_need_ops_lock(dev) is true, netdev_work_proc() in
+net/core/netdev_work.c takes netdev_lock_ops_compat(dev), which only
+acquires dev->lock. It then calls netdev_work_run(), which reaches
+__dev_set_promiscuity() through netif_rx_mode_run(). That path reads
+and writes dev->flags without RTNL held.
+
+This is also why __dev_change_flags() and netif_set_allmulti() assert
+netdev_assert_locked_ops_compat() rather than ASSERT_RTNL(). The
+writers are serialized by the instance lock: RTNL for devices without
+the ops lock, dev->lock for the others. It is not RTNL in general.
+Could the message describe the locking in terms of
+netdev_lock_ops_compat() instead? Otherwise someone auditing the
+remaining unannotated accesses may assume that holding RTNL is enough
+to exclude every writer.
+
+The log also says:
+
+    __dev_set_promiscuity() and __dev_set_allmulti() already update
+    dev->flags with WRITE_ONCE().
+
+There is no __dev_set_allmulti() in the tree any more. The existing
+WRITE_ONCE() is in netif_set_allmulti() in net/core/dev.c.
+
+Finally, "the remaining plain stores in netif_set_up() and
+__dev_change_flags()" overstates what is covered. As mentioned above,
+the bonding driver still does plain read-modify-writes of dev->flags
+on registered devices, in bond_master_upper_dev_link(),
+bond_upper_dev_unlink(), bond_setup_by_slave() and
+bond_ether_setup(). If those are intentionally left for a follow-up,
+could the message say that only the net/core stores are converted
+here?
+
 -- 
-2.56.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215152734.1478335-1-manbing3%40gmail.com
