@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453163;
-	b=Staw8ojkSmmhfMyz4ODUMEplB+3d7Ky8mOd8DKjd3J/rZoCcsBJ1TCPYHHcQaZrytzc1
-	 VxvtlrJO1RSy9ocetyfNi3k0qTO4GBOq6c1oR9G4wX3GCj8DbE23A2F+lOzncv4LdQWaU
-	 u77uyTnF8ZsgBJ9fSLD0qKAjr0OlXU6+axaOnczXuMGciKTG9oUwQzp18k1zfhKhaK31i
-	 tayCy+/llus9PHYI7hRUTTC57eBMbfEwR36xqlUjAz4riJCsaly/CZ8vb1FyRL34xQEHv
-	 hpb7mGdSHluBPE/Moe7FmmFL19lh19gH1QBPe//XourZcfl+MHOMI5/OLIZV4GJJtIg==
+	t=1797453201;
+	b=uCeRBbmkU77m+A5g5hGAVxTPqSd4randkhu2YQnQuBJ4fcF3kxXXxr5J+/fHhQpN632s
+	 xH2N0bZbJqg6KYzGwh37Dp4hqQYfQmWMPSDoT/3VpbkS43BbG8Lmf4rtAT4Y1XSDHJPnQ
+	 9OlwMVfL8ebeDUJ1YVtESDJBBmKHiCgu9a8as4/Rw3xUU3i/Z3J6NLU4vwzhM+CBdaNVo
+	 oTxHw05YEgBvm4U6Ql0vP85usIesB8brYS443cNsuSluRpkvKYGpqGZEMcqz9LluoZR2O
+	 J+xTJJjK1Um4kIHzWN0U5eWd0VWIQMpbtySOHxV4cbHfWt0xAHVQNAcnvi2i5q/JC9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453163;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
-	b=egwmNlt7Y2uhGAtw21lJhlTLHdo0aDNT5Mf4jVAtGDrPetuSFK+sJqBIgvcLFRgGqj9Y
-	 7Eubca7BIJaRyBlk7ajvuEIbHnGVY+Y7L3jVnImZuyI6ObRcN8h/V1ue6EdhW6cIUwjGL
-	 p1HTCDyY1uNiOrEeBUgMXkGz7awfXghk0mJH1LLWdjqpneFCgaFmWrWNwSkKcjj6Jhv+J
-	 VM0AcKbybpcCfyXSwKR1B6ZvIf/JT8H4XawbLUYb5V8jfRwvOHa3dMUfA5U8KpF+L8no/
-	 ItsQUH+tCS7Pk2IdZgGsfdysd6M1M7U3qoeFaAwSS0rFa0vsWzO6nGXz9j8kKn/9/UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453201;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=btZHkg3082FbM3pz3ojNrOuNbSlOp5iMRkHUEapKOyE=;
+	b=WXE6ueD1j6e1NaRf7OFCjiLGiykeQTEXaswKryeu9Lw+FU/xIUL4bRl8adBkgtjJfijC
+	 8VKPhsu+M3hwY4knar5aB+yZrUCC26l+0ZPnKXPRhy81txir0v2KzUgI9PmWVw4uz7+IO
+	 bGzgXyhhY0BeuoF3oMMWELMy8PjZIHx/Xz4Pd+D2VMaTLgRAv30AeO83tTh1KjJpKpZuf
+	 e3JNVpVveOCa0oNDhq7AUCHa6FZFPp6BLw0/URwk872KcDWsr3GQNExCLg4OldGSIdvzh
+	 +R2FNjuwQiOyATEMpwrw6s4McoL81OB8SXLzyZCoAOKpU5ALodec8kvH6wCkc6fvXgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DipN+LlO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0AA606A6A5
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D9260A2605
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A9E71F0157A
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DipN+LlO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18B11F01567
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:33:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453163;
-	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
+	s=k20260515; t=1797453200;
+	bh=btZHkg3082FbM3pz3ojNrOuNbSlOp5iMRkHUEapKOyE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FxzdV4kwHuya491fc9U28cSIZWobYppfkOvJjT2jIoWkmGUIZTZ5r9I3rdsHdcSNR
-	 5dMn4vh5KRjgFjLaHH8XHLHu65VEf+3X+sKaPFXTaZQeklRlfx7Lhitg7x34xAAmAF
-	 eL8KNuweIpq8TEbsIwvj0rLnO3jS08Um8CqCnEru0wWilFQldKXanl5X85dg/DAcnC
-	 jsRSoFSHhybzM/6uw4LjtLPpysZqzHIV406dTTqRRIhbFgT5OKWsk1SGzPrY5tjeZ/
-	 j17NtBzye1L6djpw6f8Enna72lRqQDqjB5m7DQ9iseoE8PkD4rjHUBcDRBfyXta0mN
-	 MoZySDRiO+urw==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b03815c0f9so677441fa.2
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:32:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEGtzoGQTXUe56qgibhVLy6O/5o0xautuyJLJT/RqRscLlMwWXjmVCZvlm9YP7eWZrF/OWXhjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwtK3Z27Kxjx8kWFbo8/XrYkTBdDKSztJqZCpe0Q+DUuz1po3G
-	FdOmdTC1TSp7f7vOzchQFhNklJiGMOJbbH6JhL3+3zBAc4dOY48SVdaKwm7d4PxN50wltIjxNwv
-	w68dyZqvA8f8Gih2boVyRysamaWQZOuGHbNbuvSa2
-X-Received: by 2002:a05:6512:3ca9:b0:5c3:994a:404f with SMTP id
- 2adb3069b0e04-5c54bfdb85emr1333981e87.46.1797453161464; Wed, 16 Dec 2026
- 12:32:41 -0800 (PST)
+	b=DipN+LlOYxYExpt+lHpZs7JCXA2FTLl0no4l3AF+809BNCsotQIg7LTDMZpHs9/Fr
+	 Mx7ny4r/UeCV9bEA4p5rhVLdUXP0826+veYm9+joo0qkGjRbhDbi92K1QgTx1HskEv
+	 ySAsETBHm3XU/5thMGteYz5XmkmbDyGWqOZW7dwGNheg/U1AxDv4uP8/4jvj3cV8ed
+	 rEjQiAxU+paM9D74QuAxowm5yjpJeiG8QKuXCc4L6GdW3F84ySbIbAPP7kUE287HzJ
+	 OOG4/aWvcKVkgnfcKMQ4ObpZZHAft7a8IFVX2uP7XepWAqGlGYVsA53wwWeutto8jS
+	 k4lVa9t8xrquA==
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-48ed0b68895so4399fac.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:33:20 -0800 (PST)
+X-Gm-Message-State: AB4q+uG50e6wWtfQYg/N/wC45WYmXculfTq0C2vLmtIWtTJRsbapJMic
+	vIdjE3wwxP/+GvheDTMJKMjzVYqH7cNfQh8wu1evPfyxKQ6hVfZePXzmREPQOWDVumHBFWeAbSD
+	sgOv9G7xcKKZWSxeYvirOqkM+rCcRyZ4=
+X-Received: by 2002:a05:6870:c295:b0:4c8:7ea6:df38 with SMTP id
+ 586e51a60fabf-508c2e34ceamr4341251fac.29.1797453200230; Wed, 16 Dec 2026
+ 12:33:20 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,47 +58,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io> <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 12:32:30 -0800
-X-Gmail-Original-Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-X-Gm-Features: Aa3M54pUPwfOcU-SVvyjqDFQ3B9ugD-fyifVBLIu4DuXvMrRregMKgE6M5wmQQs
-Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+References: <20261216201304.3185090-1-mmyangfl@gmail.com> <20261216201304.3185090-2-mmyangfl@gmail.com>
+In-Reply-To: <20261216201304.3185090-2-mmyangfl@gmail.com>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Wed, 16 Dec 2026 21:33:09 +0100
+X-Gmail-Original-Message-ID: <CAL4WiioKT-UONyxQ_656JQnUvwYOhBpu6BuBhz__Vf625z80KQ@mail.gmail.com>
+X-Gm-Features: Aa3M54q_cbnOtQx755rG-PKNBgg11tyMXJE_ws26FK1jt9r6OcwwImmHkeGfrX8
+Message-ID: <CAL4WiioKT-UONyxQ_656JQnUvwYOhBpu6BuBhz__Vf625z80KQ@mail.gmail.com>
+Subject: Re: [PATCH net v2 1/2] bng_en: Linearize TX SKB if the fragments
+ exceed the max
+To: David Yang <mmyangfl@gmail.com>
+Cc: netdev@vger.kernel.org, Vikas Gupta <vikas.gupta@broadcom.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Jian Shen <shenjian15@huawei.com>, 
+	Jijie Shao <shaojijie@huawei.com>, Rahul Gupta <rahul-rg.gupta@broadcom.com>, 
+	Bhargava Marreddy <bhargava.marreddy@broadcom.com>, 
+	Ajit Kumar Khaparde <ajit.khaparde@broadcom.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
+	Jason Xing <kerneljasonxing@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote=
-:
+Le mer. 16 d=C3=A9c. 2026 =C3=A0 21:13, David Yang <mmyangfl@gmail.com> a =
+=C3=A9crit :
 >
-> F_OFD_ADD_SEALS needs to know if it was the current process that opened a
-> file.  f_cred has the credentials that it was opened with, but they don't
-> say which process they're from.
+> ndo_features_check is not called for every skb that reaches
+> ndo_start_xmit, and skbs produced by software GSO segmentation are not
+> checked again. An skb with more than TX_MAX_FRAGS fragments gets its BD
+> count silently truncated modulo 32, so the chip consumes fewer
+> descriptors than the driver recorded and the completion accounting
+> diverges.
 >
-> struct cred already has the keyring of the process, so add a cookie to it
-> too.  fork() sets a new one, and threads, execve() and everything that
-> changes the credentials keep it.
+> Mirror commit b91e82129400 ("bnxt_en: Linearize TX SKB if the fragments
+> exceed the max"): If skb_shinfo(skb)->nr_frags exceeds what the chip can
+> support, linearize the SKB and warn once to let the user know. Drop the
+> SG check in ndo_features_check() as xmit will take care of it.
+
+Why ?
+
+Check in ndo_features_check() will avoid a big kmalloc() and use GSO instea=
+d.
+
+Big kmalloc() can fail under memory pressure.
 
 
-Doesn't the fact that execve doesn't change it (and setuid doesn't
-change it, etc) seem like a further indication that this design is
-problematic?
+>
+> Fixes: bd5ad9c052c8 ("bng_en: Add TX support")
+> Signed-off-by: David Yang <mmyangfl@gmail.com>
+> ---
+>  drivers/net/ethernet/broadcom/bnge/bnge_txrx.c | 13 +++++++++----
+>  1 file changed, 9 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c b/drivers/net=
+/ethernet/broadcom/bnge/bnge_txrx.c
+> index 472b02cc43b3..a97039b5507d 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
+> @@ -1479,6 +1479,15 @@ netdev_tx_t bnge_start_xmit(struct sk_buff *skb, s=
+truct net_device *dev)
+>         txr =3D &bn->tx_ring[bn->tx_ring_map[i]];
+>         prod =3D txr->tx_prod;
+>
+> +#if (MAX_SKB_FRAGS > TX_MAX_FRAGS)
+> +       if (skb_shinfo(skb)->nr_frags > TX_MAX_FRAGS) {
+> +               netdev_warn_once(dev, "SKB has too many (%d) fragments, m=
+ax supported is %d.  SKB will be linearized.\n",
+> +                                skb_shinfo(skb)->nr_frags, TX_MAX_FRAGS)=
+;
+> +               if (skb_linearize(skb))
+> +                       goto tx_free;
+> +       }
+> +#endif
+> +
+>         free_size =3D bnge_tx_avail(bn, txr);
+>         if (unlikely(free_size < skb_shinfo(skb)->nr_frags + 2)) {
+>                 /* We must have raced with NAPI cleanup */
+> @@ -1651,10 +1660,6 @@ netdev_features_t bnge_features_check(struct sk_bu=
+ff *skb,
+>         u32 len;
+>
+>         features =3D vlan_features_check(skb, features);
+> -#if (MAX_SKB_FRAGS > TX_MAX_FRAGS)
+> -       if (skb_shinfo(skb)->nr_frags > TX_MAX_FRAGS)
+> -               features &=3D ~NETIF_F_SG;
+> -#endif
+
+Please keep this part.
+
+pw-bot: cr
+
+>
+>         if (skb_is_gso(skb))
+>                 len =3D bnge_get_gso_hdr_len(skb) + skb_shinfo(skb)->gso_=
+size;
+> --
+> 2.53.0
+>
