@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453011;
-	b=ZaO0fuXw4CJjmbUHmlSm6rueXxlNsLIweIGb+9KURtX4LwZVyUKaAZbMLfVWHeDcaK5p
-	 ndOpgr0n6d4NXgaguJQq2dtA9rtcOkBCOZ1o3HHzSZtRn95etSq3xEnxVCxVWxlTw2Wk3
-	 Q4kx/evD9zrdm4jx/863zNEOm1TzDRM20ICEBv5GutHYguP6jnPKrePc6HnpZYPhu04LS
-	 1d35nFie3f5f03Awu3hrYPOSa6eWGUVH51RZnSJep2nvqt55WyK2lU82koazAIk0n1rcG
-	 OYEflR4KRwV6chgfBYyT7rCO1BBhLz9U8gg+T0Mw3QDYsKmeUuJIuseKd47E623owRQ==
+	t=1797453082;
+	b=QPr0s3RUh4pfBnknETXlh8i/0miL/uygrUI1od6frEj2d+TIdKddjAWRZhOfeiX/Q4es
+	 eAIInkOq74W0SxfF6sS1mefHWc5oL1zp5xZIV5X/Yvwkvj+VhayWJXB/Wd67uJycm3lKn
+	 DuQKgXm00Nld0R6LT6u0Knpgm9zclMCaIfgbaTy0OeoEfGw6idwzwdPBUAjhLH5dDKUpS
+	 iULPUn5h9sjsemRmRoUYebukvTufY1WWVHisrS5RD9YzMoMpUjKnl8TtYUQSNKXu92ME+
+	 V8fY9gjfuIoMWFHO5PAO013WLrThcZZBI2WRlPEyZg8dm5PHiSx/yyMzlG1lbpVduSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453011;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=gRkfvXjbR1WNRQwVB9lchUUojrTxmFWfWuzrss0zhf4=;
-	b=aHDIvWim4SRi27P5XN+FQQ8YIvYEZZKNz1Y2v+vSCDM9UaxFwfvwbx99+BL/6EwBpQtj
-	 Ok79Qojcg2mPoB2V0VkruIl+cO+b5NjcMD7yTEpK18BJFVgpvJvyiotHG2Ux0P9yXe1jE
-	 D0WCp+ny+RUwpHcpKurPuOfuOVLCANR75DHuCWUP8ShLCLYHiLwuvWn8Zt9GyA/3Dh2b3
-	 njpmY2I2tXuuH1xlV3StLCMWvPdeJvpa8HjuNJ6kv18S97IAJPp5hNlly2QkZ0Bs2CvIk
-	 ynJobub2C3j3IxQn64LhSr5BLNMdjMaCllVz6miXLQUfRxWOpTN2sKvC8Ga4dpUiEaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453082;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NG/OdPed+Ebj3V6LTSV/e+ATGa6cEPcPPiyHgNdvVHc=;
+	b=IxEuy8kaS21N8Zfwkd4rlZFKO+nOmapXE5BnBMqN0lbmxtXYDFexYsTpIDZEfyWa7qpd
+	 4rs3S7Famkkqp0IB4BCIiycAl99bxgLwnhbQUKFFr64X1wvyMMDc/xT31ILS04Ht2RNTA
+	 QvYenwvXQ+4HMVDKIJfFjHWLhZ6GVgj//nBvZUmhDRGawNsz8xyYKVf/VH0IZQiuRP9sp
+	 5XMaBrQLf9wI4/yvK+aM6KOpz7hgP6K2w3FqXiHeygf7TObRGcR217rZKMqUnzkDux/0i
+	 Zv7LPQ7xY4v3zJsArtZHb8h8liQ7E0wxVxrOE6mbG/dcaJ4gbNZGxFZidV5qQ5kpaZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=0hfoEf2k;
-	arc=none smtp.remote-ip=45.157.188.11
-Received: from smtp-bc0b.mail.infomaniak.ch (smtp-bc0b.mail.infomaniak.ch [45.157.188.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5YrBAdC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDA2606A686
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDA2606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF373606A69E
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=0hfoEf2k
-Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jqQWy3M01z1Fqm;
-	Wed, 16 Dec 2026 21:30:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797453006;
-	bh=gRkfvXjbR1WNRQwVB9lchUUojrTxmFWfWuzrss0zhf4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=0hfoEf2k+fBooAXL1Tr1Rt87qCB7YWgQJWoWNnwEIUn3oRFCHAnGwcm7ZgppCKw6l
-	 dHoe5Hnp0odQk1kBzPqej2tgr3e309ux0p9T6ESgNS2EB8kWiPvCtkCTtSuZ4cTlfK
-	 Q1iAdBpztM44sfvC9KJMvq89+xRChEO/K8AHtk2g=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jqQWw50rczVqf;
-	Wed, 16 Dec 2026 21:30:04 +0100 (CET)
-Date: Wed, 16 Dec 2026 21:30:00 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Jakub Kicinski <kuba@kernel.org>, 
-	Kuniyuki Iwashima <kuniyu@google.com>
-Cc: "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH v1 net-next 1/4] selftests: landlock: Replace MSG_OOB
- with O_ASYNC+F_SETSIG.
-Message-ID: <20261216.uoTo9iaTh6la@digikod.net>
-References: <20261116021845.2533130-1-kuniyu@google.com>
- <20261116021845.2533130-2-kuniyu@google.com>
- <20261207.eZafai1quo7i@digikod.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5YrBAdC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA9381F0156A
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:31:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797453082;
+	bh=NG/OdPed+Ebj3V6LTSV/e+ATGa6cEPcPPiyHgNdvVHc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=X5YrBAdCU9FVm+9oTavNFBDDp3Unl81cTNYmI5am/Gcuhp41xVq7h2+xBfCIH0Oqa
+	 FnQbazNzw1T+dmCheTdFuBS0bOB+OiF/ZnmwupK8UgbTPXopRaichUEJUse9BIKpLm
+	 Cztj051K/CmKib18yK4YxtmDcGt7K7dIIXgNWmLTtAXJdRGAMQrA8SH/WgbrMCz0MF
+	 U+Lq5qpRHoLqb62hdJIWZes2qi00PLlP3R/6fMgIrdJYOTHWB1y/1DYRE/z+4SWth/
+	 aRO11ZQkKFQ28HLqUj4lvdY+aT1FOUh5WQMAvyseUKdTAntrbrx+HdTd7Is4FxkV29
+	 C0PJmk2hQSzvg==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b2069b8551so624891fa.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:31:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEgAeCxHEBFKMyE2kfGOhabS9t0p324rfBQFH0Fj6jH9bwaUP9eCYJ47r/dsMw/elFIT5QRHzM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFT2IhfN/iqePd5m/TqNEbgFWO9R1arBIlbwbH+QR/vWj3YiQS2
+	8VsRsJkQQA8/j7gg2fGcZ2JxIytEsr4c3meSvgYyI3YuWFwt7TAcT4RhQ3azwMl1e01Wc0zI8tS
+	ImVwqe/cX+knw1VF7D5BDVtwphAg8sktlsT842dnI
+X-Received: by 2002:a05:6512:a8e:b0:5c3:a7d4:392 with SMTP id
+ 2adb3069b0e04-5c54bff6da3mr1177699e87.51.1797453080886; Wed, 16 Dec 2026
+ 12:31:20 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,214 +59,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207.eZafai1quo7i@digikod.net>
-X-Infomaniak-Routing: alpha
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Wed, 16 Dec 2026 12:31:08 -0800
+X-Gmail-Original-Message-ID: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
+X-Gm-Features: Aa3M54r9gfFGmUKrAPdBxfxisZGvneWi8PGWb6pMUR26PnO3XeX8-fzJJb8TRuo
+Message-ID: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
+	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
+	netdev@vger.kernel.org, io-uring@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This patch is still in linux-next and it's conflicting with another one.
-Could you please fix this patch (see my review), either directly in the
-commit or with a new version?
+On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote=
+:
+>
+> v1: https://lore.kernel.org/all/20261214-b4-ofd-seals-v1-0-568b92b95aa7@b=
+acik.io/
+>
+> v1->v2:
+> - Added F_OFD_ADD_SEALS and F_OFD_GET_SEALS instead of using F_ADD_SEALS,=
+ as
+>   Jeff suggested.
+> - Kept F_OFD_SEAL_ALL, but in a patch of its own, and F_OFD_GET_SEALS doe=
+sn't
+>   return it anymore.  Jeff and G=C3=BCnther would rather not have it, but=
+ a container
+>   manager that passes files to something it doesn't trust should get new =
+seals
+>   without having to be updated.
 
-Regards,
- Mickaël
+And if someone adds F_OFD_SEAL_READ?  I don't see how this can work
+well in practice without causing obnoxious breakage.
 
-On Mon, Dec 07, 2026 at 10:14:15PM +0100, Mickaël Salaün wrote:
-> On Mon, Nov 16, 2026 at 02:18:18AM +0000, Kuniyuki Iwashima wrote:
-> > AF_UNIX will drop MSG_OOB support.
-> > 
-> > scoped_signal_test.c uses MSG_OOB in fown.sigurg_socket and
-> > trace_fown.deny_scope_fown to trigger SIGURG and exercise
-> > security_file_send_sigiotask().
-> > 
-> > The same hook can be exercised via send_sigio() with a plain send()
-> > by setting O_ASYNC and F_SETSIG with SIGURG on recv_socket.
-> > 
-> > Let's replace MSG_OOB with O_ASYNC and F_SETSIG so that the tests
-> > do not depend on CONFIG_AF_UNIX_OOB.
-> > 
-> > Note that with O_ASYNC set on recv_socket, closing client_socket
-> > while recv_socket is still open also triggers SIGURG for POLL_HUP
-> > in unix_release_sock(), which would emit an extra
-> > landlock_deny_scope_signal trace event in
-> > trace_fown.deny_scope_fown.  Thus, the child waits for the parent
-> > to close recv_socket via pipe_parent before closing client_socket.
-> > 
-> > Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-> 
-> Looks good to me but please use the "selftests/landlock:" subject
-> prefix.
-> 
-> > ---
-> > Cc: "Mickaël Salaün" <mic@digikod.net>
-> > Cc: "Günther Noack" <gnoack@google.com>
-> > Cc: linux-security-module@vger.kernel.org
-> > ---
-> >  tools/testing/selftests/landlock/config       |  1 -
-> >  .../selftests/landlock/scoped_signal_test.c   | 55 ++++++++-----------
-> >  2 files changed, 22 insertions(+), 34 deletions(-)
-> > 
-> > diff --git a/tools/testing/selftests/landlock/config b/tools/testing/selftests/landlock/config
-> > index 5568d7a4b2d7..fb617c1a4ce3 100644
-> > --- a/tools/testing/selftests/landlock/config
-> > +++ b/tools/testing/selftests/landlock/config
-> > @@ -1,4 +1,3 @@
-> > -CONFIG_AF_UNIX_OOB=y
-> >  CONFIG_AUDIT=y
-> >  CONFIG_CGROUPS=y
-> >  CONFIG_CGROUP_SCHED=y
-> > diff --git a/tools/testing/selftests/landlock/scoped_signal_test.c b/tools/testing/selftests/landlock/scoped_signal_test.c
-> > index 259cdcc8aa5c..c4c365007370 100644
-> > --- a/tools/testing/selftests/landlock/scoped_signal_test.c
-> > +++ b/tools/testing/selftests/landlock/scoped_signal_test.c
-> > @@ -405,24 +405,6 @@ static int setup_signal_handler(int signal)
-> >  	return sigaction(SIGURG, &sa, NULL);
-> >  }
-> >  
-> > -/*
-> > - * MSG_OOB might be disabled in the kernel via the CONFIG_AF_UNIX_OOB
-> > - * switch, so this function can be used for probing for its availability.
-> > - */
-> > -static bool has_af_unix_oob(void)
-> > -{
-> > -	bool available = false;
-> > -	int sp[2];
-> > -
-> > -	if (socketpair(AF_UNIX, SOCK_STREAM, 0, sp) == 0) {
-> > -		available = (send(sp[0], ".", 1, MSG_OOB) == 1);
-> > -		close(sp[0]);
-> > -		close(sp[1]);
-> > -	}
-> > -
-> > -	return available;
-> > -}
-> > -
-> >  /* clang-format off */
-> >  FIXTURE(fown) {};
-> >  /* clang-format on */
-> > @@ -473,8 +455,8 @@ FIXTURE_TEARDOWN(fown)
-> >  }
-> >  
-> >  /*
-> > - * Sending an out of bound message will trigger the SIGURG signal
-> > - * through file_send_sigiotask.
-> > + * Sending a message to a socket with O_ASYNC will trigger
-> > + * the SIGURG signal through file_send_sigiotask.
-> >   */
-> >  TEST_F(fown, sigurg_socket)
-> >  {
-> > @@ -485,9 +467,6 @@ TEST_F(fown, sigurg_socket)
-> >  	int pipe_parent[2], pipe_child[2];
-> >  	pid_t child;
-> >  
-> > -	if (!has_af_unix_oob())
-> > -		SKIP(return, "CONFIG_AF_UNIX_OOB / MSG_OOB not available");
-> > -
-> >  	memset(&server_address, 0, sizeof(server_address));
-> >  	set_unix_address(&server_address, 0);
-> >  
-> > @@ -521,14 +500,14 @@ TEST_F(fown, sigurg_socket)
-> >  		 */
-> >  		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
-> >  		/* May signal itself. */
-> > -		ASSERT_EQ(1, send(client_socket, ".", 1, MSG_OOB));
-> > -		EXPECT_EQ(0, close(client_socket));
-> > +		ASSERT_EQ(1, send(client_socket, ".", 1, 0));
-> >  		ASSERT_EQ(1, write(pipe_child[1], ".", 1));
-> >  		EXPECT_EQ(0, close(pipe_child[1]));
-> >  
-> >  		/* Waits for the message to be received. */
-> >  		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
-> >  		EXPECT_EQ(0, close(pipe_parent[0]));
-> > +		EXPECT_EQ(0, close(client_socket));
-> >  
-> >  		if (variant->sandbox_setown == SANDBOX_BEFORE_SETOWN) {
-> >  			ASSERT_EQ(0, signal_received);
-> > @@ -560,20 +539,22 @@ TEST_F(fown, sigurg_socket)
-> >  		create_scoped_domain(_metadata, LANDLOCK_SCOPE_SIGNAL);
-> >  
-> >  	/*
-> > -	 * Sets the child to receive SIGURG for MSG_OOB.  This uncommon use is
-> > +	 * Sets the child to receive SIGURG.  This uncommon use is
-> >  	 * a valid attack scenario which also simplifies this test.
-> >  	 */
-> >  	ASSERT_EQ(0, fcntl(recv_socket, F_SETOWN, child));
-> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETSIG, SIGURG));
-> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETFL, O_ASYNC));
-> >  
-> >  	if (variant->sandbox_setown == SANDBOX_AFTER_SETOWN)
-> >  		create_scoped_domain(_metadata, LANDLOCK_SCOPE_SIGNAL);
-> >  
-> >  	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
-> >  
-> > -	/* Waits for the child to send MSG_OOB. */
-> > +	/* Waits for the child to send data. */
-> >  	ASSERT_EQ(1, read(pipe_child[0], &buffer_parent, 1));
-> >  	EXPECT_EQ(0, close(pipe_child[0]));
-> > -	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, MSG_OOB));
-> > +	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, 0));
-> >  	EXPECT_EQ(0, close(recv_socket));
-> >  	EXPECT_EQ(0, close(server_socket));
-> >  	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
-> > @@ -1085,11 +1066,15 @@ TEST_F(trace_fown, deny_scope_fown)
-> >  		 */
-> >  		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
-> >  		/* Triggers the asynchronous SIGURG to this file owner. */
-> > -		ASSERT_EQ(1, send(client_socket, ".", 1, MSG_OOB));
-> > -		EXPECT_EQ(0, close(client_socket));
-> > +		ASSERT_EQ(1, send(client_socket, ".", 1, 0));
-> >  		ASSERT_EQ(1, write(pipe_child[1], ".", 1));
-> >  		EXPECT_EQ(0, close(pipe_child[1]));
-> >  
-> > +		/* Waits for the message to be received. */
-> > +		ASSERT_EQ(1, read(pipe_parent[0], &buffer_child, 1));
-> > +		EXPECT_EQ(0, close(pipe_parent[0]));
-> > +		EXPECT_EQ(0, close(client_socket));
-> > +
-> >  		_exit(0);
-> 
-> Could you use _exit(_metadata->exit_code) here, as in Günther's
-> child-exit cleanup? See
-> https://patch.msgid.link/20261104-selftests-refactor-v2-2-c52f23f7ce33@gmail.com
-> 
-> >  		return;
-> >  	}
-> > @@ -1114,19 +1099,23 @@ TEST_F(trace_fown, deny_scope_fown)
-> >  		create_scoped_domain(_metadata, LANDLOCK_SCOPE_SIGNAL);
-> >  
-> >  	/*
-> > -	 * Sets the child to receive SIGURG for MSG_OOB.  This uncommon use is a
-> > +	 * Sets the child to receive SIGURG.  This uncommon use is a
-> >  	 * valid attack scenario which also simplifies this test.
-> >  	 */
-> >  	ASSERT_EQ(0, fcntl(recv_socket, F_SETOWN, child));
-> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETSIG, SIGURG));
-> > +	ASSERT_EQ(0, fcntl(recv_socket, F_SETFL, O_ASYNC));
-> >  
-> >  	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
-> >  
-> > -	/* Waits for the child to send MSG_OOB. */
-> > +	/* Waits for the child to send data. */
-> >  	ASSERT_EQ(1, read(pipe_child[0], &buffer_parent, 1));
-> >  	EXPECT_EQ(0, close(pipe_child[0]));
-> > -	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, MSG_OOB));
-> > +	ASSERT_EQ(1, recv(recv_socket, &buffer_parent, 1, 0));
-> >  	EXPECT_EQ(0, close(recv_socket));
-> >  	EXPECT_EQ(0, close(server_socket));
-> > +	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
-> > +	EXPECT_EQ(0, close(pipe_parent[1]));
-> 
-> Günther's FD cleanup closes pipe_parent[1] earlier.  Git keeps that
-> close without a conflict, but then this final write fails with EBADF.
-> The close in your patch is already in the right place so I'll tweak the
-> patch in my -next tree for that.  See
-> https://patch.msgid.link/20261104-selftests-refactor-v2-15-c52f23f7ce33@gmail.com
-> 
-> >  
-> >  	ASSERT_EQ(child, waitpid(child, &status, 0));
-> >  	ASSERT_TRUE(WIFEXITED(status));
-> > -- 
-> > 2.56.0.611.g1030f0b940-goog
-> > 
-> > 
+> - Only the process that opened a file can seal it now, instead of everybo=
+dy
+>   with the same uid.  Otherwise a child could use it against its parent
+>   (G=C3=BCnther).
+
+I continue to think that this is problematic.  And I still kind of
+think the best solution is to make sealing be an open/reopen-time
+operation instead of something that one does to an existing OFD.
+
+A middle ground might be to only allow sealing an OFD if the refcount is 1.
+
+--Andy
