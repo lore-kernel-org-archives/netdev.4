@@ -1,74 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381405;
-	b=jZjcBKyUd9zqMme6nCCA4N8EQ5imuCrzRQbL77sXoiznNImcDwbalahgVcy35QWmAgDV
-	 2DT+D75z0pnA2bRMItX704C69nguN8g6kpA+yo5CFqH7p9TYCdedEfouG2oBJ4mXz4CY2
-	 p2Jl9iXuWVtcpHItRc8vSBhL9yx78kVM9wUpXURqgaC3Xpu0BfuAp0UFTGDpfI8NFlfrE
-	 9RKW63BYWbZvutkY5R6VmdBmnFQjcaN5LKren1SNL6e2O+noCjGPwuA3RzdSoyoOeAbrE
-	 6ea2i5Ut+75Is4TVl2zkj4OTWExps+eu8kVLT6VMqjxEI2WCmozHWOSYt5deOrBYJsA==
+	t=1797381925;
+	b=YTKPFafBknPKEeSnkjD84PFuPdYYoKz9ccDf8B0TN1kXrpA2QvGL/rZVUg3Z/TqUy2zx
+	 OEDmQt1bPmJQrsQXsIIr5+dGaISpH//5MCPTivjJjLO88Z7hIis9xILUvjqax7HR9oIKa
+	 jsDvZS/TeEMRxbkINsnjb7YHRzdHIYA4g/fFkVK/FMwi7OZW0lR47D7TnJHxSPkLGy/Ih
+	 F9AuuX1gWb7rcqtXsRUkt/LvatN+LnpKCwp+yuXNK1nJLUfwZaZCazAtXhChjjUdP/sGZ
+	 2swdLEhIn3HzVbeJxnJqZc2FDkKDEkLcal5wQ7ZIaokR4MuBymrapTgtGpLSagY1b9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
-	b=Oazw1s+y5ZD5EemyrDAeukQqn1bJ41qeEx8JyT1XJV0vF5IPESFfhJUhvwf/fF+FCZCx
-	 TD7poyTyWMr+WBhuPx/8M1QE3y8LYNreEyTrxszteXONgIuPSqJIjJNNzY8teeJfwZr/Q
-	 sIwVLgeJu4xsCBu/z7uHQzLG4WbbNjUgeyYXohF9xiWUxwYKK0ODSfeNVA6nnm+s/h7w6
-	 14AOJm/QOsqmW9yPzBhQFKIsaV4CyX+s2XLCJMaSr5vlWb/AM9O1MEpsC4moWikPxoPrh
-	 0LO3Mer0aljUu5LnZ3Z+4zS9/S0Wos9X9WELZzFOrTpIwL7GrOcmf58rPNxUXHJCJAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381925;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=shW42s37l+Rp67OjsnqGJU4WelFL/PWbc022FQuiptg=;
+	b=QeOUBMuHFdivIoYxvK7boS6cmpQDBi9f9V5SvqzCofIaYeu0BbXDbS9gkBcSghwHVh4t
+	 4a4wgVwUhj07al9sPhSWNo1wD5e4s+wKQCqufUrZibnj/je4pZnNoDNvyHKU29ujGuATd
+	 fF529KLYfwk2hlm1837DBVdEsg/wHS7l2Gj5tWuyp+hNYn01/20SXPcuDdyFf/DDfF4vH
+	 oVQ4haNz6tAOVCDl2KXGgK/g4uI2uA1r1eAbJ+eirkRVURHcCKFQCJdppjmkDrPkBNriE
+	 yopFEuMndOyq0ByQj/c2KgVsJqpe0zSwYP7fWNvgKt1g82A/1mwDQD9B4mLH8cdE0ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="YXfR/xT4";
-	arc=none smtp.remote-ip=209.85.128.197
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7G9YTTY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC610606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 00:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC610606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0DDC606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 00:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YXfR/xT4
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4d9d2e261so20990277b3.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 16:36:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797381404; x=1797986204; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
-        b=YXfR/xT4dNVoufGw9xoy+Chit59IEFlzNLfhWuHYMCqIvVrwc98lxYY7HEZHg1jvSp
-         Rh7oG408/EeDzrHHgkI/7ha1tW0Y0qNmQpIWrE4LLI/ffAd9fCviR14OtX3pd7vARlDK
-         I8qWYRMf2mYmeZzbNQr7GK31LCyBtjVdFiyXOlWr4pTLVESAdViVcKaEj9cNeQ7/eiqR
-         oWtbNhWhbkn+osFrWnvV6kHTFIN6ObeDqPFhLn8sAX7GobwH4QSfCzA4eF8zgKTn+fnK
-         fT9CQ9xm0Md0CHarFdQIsJ0NimmJhZVNOTccylsRAS4lQ/1EeTkTR6/4W+jM1EiorzbR
-         QylQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797381404; x=1797986204;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R6cmpAqiTER0uYZYIamltvveHP72dF4Sdal8z+biGZE=;
-        b=ZyqbNS80MGh5A20aFzobvyYwjbQriVAysBhpBOs/QNmdBTX2LbaOr7M28wvqWvowCE
-         TfyxturaggCirM7wiAo+pkUxj1p4YUbRiQiN8ZPvbkbZxdLXUygRvGoMek0gDrREKvDK
-         HCW623zAvZHsljrYhZQslisCDcG/uqcq06RKcYH1sVtmVRICucx8MYK8CjrOwP0N15qi
-         V6U9psQypK1mzYn2BcgeVpbknT649N8EYHpC/0x8pbxSw/0cRSaq4EVcErFP1sAJPmBC
-         dqAqI+A6VGo5iKLFZJbu1rKpkOnm0nglcVBMI6j6MB210n7A2PMrozl+d54SLZ4njPrQ
-         +9xQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEgJInAfwsPZMz6NvxwpIDqvaVxB+S/h51FzcS89j8m5iMYl5LxTxGeBcHT/prKW3WF4mFo48=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhi3JU4pgbpl9ot4NRcpD2ZJsSB1BSRKT2n75LCaB/0cUjBeqf
-	wGbhQf0phMTKFRpqDkBocHzzxBnnSOLj4II9LzMsDyC5qoh81VxDVE3AACTsqGQ44oyRGMnP6IZ
-	qRIlpLmJqdg==
-X-Received: from ywg25-n2.prod.google.com ([2002:a05:690c:a0d9:20b0:8b4:f811:cf45])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690c:e184:20b0:8b5:5b0b:9061
- with SMTP id 00721157ae682-8b7bf2b6a24mr776467b3.98.1797381403612; Tue, 15
- Dec 2026 16:36:43 -0800 (PST)
-Date: Tue, 15 Dec 2026 19:36:42 -0500
-In-Reply-To: <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7G9YTTY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC95E1F01562;
+	Wed, 16 Dec 2026 00:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797381925;
+	bh=shW42s37l+Rp67OjsnqGJU4WelFL/PWbc022FQuiptg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=M7G9YTTYdWRmYxEFmeQnxBnoLcY19I1fOOWYu5mHIyPvMX5nKSrolzncFRrqhwYsU
+	 dEvGlD3mzRtjSV9wPmmP9W6b7tf45lCWGarPbofLHQcUfh2rXgzKTZ5U95rOhLVzlX
+	 TAByvECS+c1rPlZCItjzuFPJKqg8raoFQfDgtpA4FXeCoiO3rm+EdVlLtmgv7j4Efw
+	 NKHw06PhVMn4GvEGtlraCgWigV2kkWINRJflYKe/WwtNwepuQpfn/0xYwq+lwSIXxW
+	 BMkvWSA1r2r1vZIiehXLO23LU+8neUr7xFHxGTwBrrzUIHq8ewiy2G8RvY56zotguh
+	 USN8TBmd8G98w==
+Subject: Re: [PATCH net v2] net: hix5hd2_gmac: fix memory corruption across
+ interface reopen
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, shenjian15@huawei.com, shaojijie@huawei.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, p.zabel@pengutronix.de,
+ zhangfei.gao@linaro.org
+Date: Wed, 16 Dec 2026 00:45:24 +0000
+Message-ID: <179738192445.3136.15345729410730498780@kernel.org>
+In-Reply-To: <20261213104355.1979878-1-mmyangfl@gmail.com>
+References: <20261213104355.1979878-1-mmyangfl@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,167 +63,263 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207013537.329845-1-ansuelsmth@gmail.com> <willemb.16d57a3650fc6@google.com>
- <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
-Message-ID: <willemb.35888e0882403@google.com>
-Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for AN7581/3
-From: Willem de Bruijn <willemb@google.com>
-To: Christian Marangi <ansuelsmth@gmail.com>, Willem de Bruijn <willemb@google.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Daniel Golle <daniel@makrotopia.org>, Qingfang Deng <dqfext@gmail.com>, 
-	SkyLake Huang <SkyLake.Huang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
-	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Christian Marangi wrote:
-> On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
-> > Christian Marangi wrote:
-> > > This small series adds calibration support for Airoha AN7581 and
-> > > AN7583 integrated PHYs.
-> > > 
-> > > The calibration logic is quite big so I decided to split
-> > > the driver from the mediatek one to keep things organized.
-> > > 
-> > > Minor change were needed and just additional symbol to use what
-> > > is common between mediatek and airoha PHYs.
-> > > 
-> > > I followed the naming pattern of mtk by calling the new source
-> > > airoha-ge-soc and related config.
-> > > 
-> > > The calibration use lots of static table and software calibration
-> > > at runtime instead of using efuse to calibrate.
-> > > 
-> > > There is one pecularity where some register and calibration needs
-> > > to be done on port0 first and then with the related port.
-> > > 
-> > > This is O.K. as port0 presence is mandatory for the functionality
-> > > of the integrated switch and it's assumed to be always present
-> > > on the MDIO bus.
-> > > 
-> > > MAINTAINERS is updated to reflect the changed code.
-> > > 
-> > > (this was tested from a long time and also verified by Airoha for
-> > > correct order of calibration)
-> > > 
-> > > Changes v7:
-> > > - Readd missing patch for __mtk_tr_write
-> > > - Better handle EEE
-> > > - Better handle master-slave config
-> > > - Better handle locking on trasformer selection
-> > > 
-> > > Changes v6:
-> > > - Fix deadlock with phy_package
-> > > - Lock the bus when using the MMD package OPs
-> > > - Better clear and handle cross PHY register
-> > > - Fix non negative offset in calib table
-> > > - Add imply for Airoha SoC DSA driver
-> > > - Fix wrong documentation description for function
-> > > 
-> > > Changes v5:
-> > > - Add review tag
-> > > - Add additional helper for phy package
-> > > - Use __phy_package helper instead of phydev_p0
-> > > - Better use lock and unlock for phy package
-> > > - Configure base address for the phy package
-> > > 
-> > > Changes v4:
-> > > - Fix typo in Kconfig
-> > > - Prevent out-of-bounds for zcal_ctrl
-> > > - Protect concurrent rext_sw_calib_done
-> > > - Validate port 0 presence for calibration
-> > > - Correctly set shared local variable
-> > > - Use phy_package_init_once for shared tables
-> > > - Better handle early exit restore
-> > > - Better handle phy_select_page
-> > > 
-> > > Changes v3:
-> > > - Address comments from sashiko bot
-> > > - Apply review and suggested changes from Airoha
-> > > - Rebase on top of net-next
-> > > 
-> > > Changes v2:
-> > > - Split header register patch from cal_cycle part
-> > > - Fix missing EXPORT_SYMBOL_GPL
-> > > 
-> > > Christian Marangi (7):
-> > >   net: phy: mediatek: export __mtk_tr_write
-> > >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
-> > >     header
-> > >   net: phy: add additional helper for PHY package
-> > >   net: phy: mediatek: split Airoha code to dedicated source
-> > >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
-> > >   net: phy: mediatek: add calibration logic for AN7581
-> > >   net: phy: mediatek: add calibration logic for AN7583
-> > > 
-> > >  MAINTAINERS                              |    9 +
-> > >  drivers/net/dsa/Kconfig                  |    1 +
-> > >  drivers/net/phy/mediatek/Kconfig         |   23 +-
-> > >  drivers/net/phy/mediatek/Makefile        |    1 +
-> > >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
-> > >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
-> > >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
-> > >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
-> > >  drivers/net/phy/mediatek/mtk.h           |   16 +
-> > >  drivers/net/phy/phy_package.c            |   59 +
-> > >  drivers/net/phy/phylib.h                 |   78 +
-> > >  11 files changed, 2686 insertions(+), 531 deletions(-)
-> > >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
-> > >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
-> > > 
-> > > -- 
-> > > 2.55.0
-> > > 
-> > 
-> > Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
-> > drivers/net/phy/phy_package.c (missing return value descriptions), which
-> > failed the kdoc and contest gate checks, and repost as v8.
-> >
-> 
-> Ok but it's getting quite annoying to post revision... sashiko signal a
-> single medium problem... fix it and they magically become 14... and on
-> other series you post patch, they are ok... then after 5 days magically
-> "cross-review" and you have even more problems and you also have those
-> review embargoed (for not a specific reason since the embargo is to prevent
-> user from spamming net mailing list and wait for the 24h wait time, so you
-> have to wait even more days to check what the bot imagined as an issue...)
-> 
-> This is personally not working out at all.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Sashiko is a bit non-deterministic in this way.
+Critical: 0 · High: 2 · Medium: 1 (1) · Low: 1
 
-The cross review is the important one and cross review generally weeds
-out false positives.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-It's not perfect and sorry if you're hitting a particularly bad cycle.
-Haven't checked that. When that happens speak up. In the end a human
-reviews and can overrule Sashiko.
+- [High] hix5hd2_wait_tx_drain()
+  (drivers/net/ethernet/hisilicon/hix5hd2_gmac.c:298-318) returns void.
+- [High] net: hix5hd2_gmac: full TX ring aliases empty in
+  hix5hd2_wait_tx_drain()
+- [Medium] The commit message says the patch will "Mirror the approach"
+  of commit d54b21d82430 ("net: hisilicon: hisi_femac: Stop the receiver…
+- [Low] The concern: the fix depends on the optional 'mac_core' reset.
 
-> > Also, you have 22 outstanding patches on net-next, above the limit of 15.
-> > 
-> 
-> I'm greatly confused on this now. Considering the patch gets flagged as
-> changes requested when sashiko found the minimal error, I'm not sure where
-> the 22 outstanding patch are. To my count it's really 3 pending (actually 0
-> due to cross-review) on net and they are some fix to phylink.
-> 
-> Also "above the limit of 15. Did something change and now the 15 patch
-> limit transitioned to "from each series" to "globally for each email?"
-> 
-> Last time I checked the rule it was 15 patch max for series...
-> Would really appreciate if you can clarify this to me...
+Pre-existing issues:
+- [Medium] hix5hd2_free_dma_desc_rings() (lines 848-858) unmaps every
+  outstanding TX skb with dma_unmap_single(addr, skb->len,…
 
-15 patch per series and 15 patches per tree.
+--
 
-https://docs.kernel.org/process/maintainer-netdev.html#limit-patches-outstanding-on-mailing-list
+net: hix5hd2_gmac: fix memory corruption across interface reopen
 
-Against net-next you also have the 15 patch series
-"net: pcs: Introduce support for fwnode PCS"
+This patch makes hix5hd2_net_open() reset the MAC core and then restore
+the speed/duplex state and the MAC address. In hix5hd2_net_close() it
+waits for TX to drain and then sleeps for 30ms before freeing the
+rings. The commit message says it mirrors the hisi_femac fix
+d54b21d82430.
 
-https://patchwork.kernel.org/project/netdevbpf/list/?submitter=172773
+> diff --git a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> index 12a5657653f85..0048d444a12a5 100644
+> --- a/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> +++ b/drivers/net/ethernet/hisilicon/hix5hd2_gmac.c
+> @@ -283,6 +283,40 @@ static inline void hix5hd2_mac_interface_reset(struct hix5hd2_priv *priv)
+>  	reset_control_deassert(priv->mac_ifc_rst);
+>  }
+>  
+> +static void hix5hd2_mac_core_reset(struct hix5hd2_priv *priv)
+> +{
+> +	if (!priv->mac_core_rst)
+> +		return;
 
+[Severity: Low]
+Does this reset run on every platform the fix is meant for?
+hix5hd2_dev_probe() treats mac_core as optional:
+
+	priv->mac_core_rst = devm_reset_control_get(dev, "mac_core");
+	if (IS_ERR(priv->mac_core_rst))
+		priv->mac_core_rst = NULL;
+
+If the DT has no mac_core reset, hix5hd2_mac_core_reset() silently
+does nothing, and the stale fetched descriptors would survive a
+reopen.
+
+The in-tree gmac0/gmac1 nodes in hisi-x5hd2.dtsi have no resets
+property. However, clk_ether_prepare() in
+drivers/clk/hisilicon/clk-hix5hd2.c already pulses the same CRG reset
+bits on each clk_prepare_enable() in hix5hd2_net_open(). So this looks
+limited to out-of-tree DTs.
+
+Would it be worth warning when mac_core_rst is NULL?
+
+> +
+> +	reset_control_assert(priv->mac_core_rst);
+> +	reset_control_deassert(priv->mac_core_rst);
+> +}
+> +
+> +/* Ensure no pending DMA transactions before resetting, otherwise the
+> + * interconnect bus will immediately take the whole system down.
+> + */
+> +static void hix5hd2_wait_tx_drain(struct hix5hd2_priv *priv)
+> +{
+> +	unsigned long end = jiffies + msecs_to_jiffies(100);
+> +	u32 done, posted;
+> +
+> +	posted = readl_relaxed(priv->base + TX_BQ_WR_ADDR);
+> +	done = readl_relaxed(priv->base + TX_RQ_WR_ADDR);
+> +	while (done != posted && time_before(jiffies, end)) {
+> +		usleep_range(50, 100);
+> +		done = readl_relaxed(priv->base + TX_RQ_WR_ADDR);
+> +	}
+> +
+> +	if (done != posted)
+> +		dev_err(priv->dev, "TX drain timeout, done=%#x posted=%#x\n",
+> +			done, posted);
+> +
+> +	/* Despite the function comment, there's nothing we can do on the drain
+> +	 * timeout before interface down, resulting either memory corruption or
+> +	 * a system hang - let it be.
+> +	 */
+> +}
+
+[Severity: High]
+Can a completely full TX ring look empty here?
+
+hix5hd2_net_xmit() does not keep a spare slot the way
+hix5hd2_rx_refill() does with CIRC_SPACE(). It only stops the queue
+when the slot at the write pointer is still occupied:
+
+	pos = dma_cnt(readl_relaxed(priv->base + TX_BQ_WR_ADDR));
+	if (unlikely(priv->tx_skb[pos])) {
+		...
+		netif_stop_queue(dev);
+		return NETDEV_TX_BUSY;
+	}
+
+So all TX_DESC_NUM slots can be posted. After the last one,
+TX_BQ_WR_ADDR wraps back to the same value as TX_RQ_WR_ADDR if the
+hardware has not completed anything since. In that state done ==
+posted on the first read. hix5hd2_wait_tx_drain() then returns at
+once, without the dev_err(), while up to 1024 descriptors are still
+owned by the DMA engine.
+
+hix5hd2_net_close() then calls hix5hd2_free_dma_desc_rings(), which
+unmaps and frees all of those skbs. The next hix5hd2_net_open() then
+asserts mac_core_rst with that TX DMA still pending. According to the
+comment above this function, that takes the whole system down.
+
+This looks most likely in exactly the case the drain is meant to
+handle. A TX stall fills the ring and stops the queue, dev_watchdog()
+fires, and hix5hd2_tx_timeout_task() calls dev_close() and then
+dev_open(). A stalled ring is a full ring, so the drain check is
+skipped precisely when it matters.
+
+Could the drain distinguish full from empty? One option is to also
+look at priv->tx_skb[dma_cnt(posted)], since NAPI and interrupts are
+still enabled at that point and reclaim can run. Another is to use
+TX_BQ_VLDDESC_CNT, if it really reports the number of outstanding
+descriptors. Alternatively, should hix5hd2_net_xmit() reserve one
+slot so the two pointers can never alias?
+
+[Severity: High]
+What happens when the drain times out? hix5hd2_wait_tx_drain()
+returns void, so hix5hd2_net_close() continues either way:
+
+hix5hd2_net_close()
+    hix5hd2_wait_tx_drain()        <- times out, only dev_err()
+    hix5hd2_port_disable()
+    ...
+    msleep(30)
+    hix5hd2_free_dma_desc_rings()
+        dma_unmap_single(..., DMA_TO_DEVICE)
+        dev_kfree_skb_any(skb)
+
+That frees TX buffers the DMA engine has not handed back. That is the
+use-after-free the commit message says the drain avoids.
+
+The next hix5hd2_net_open() then asserts mac_core_rst unconditionally,
+and nothing records that the drain failed. The comment above this
+function says a reset with pending DMA "will immediately take the
+whole system down".
+
+The TX watchdog recovery path seems likely to hit this sequence:
+
+dev_watchdog()
+  hix5hd2_net_timeout()
+    schedule_work()
+      hix5hd2_tx_timeout_task()
+        dev_close() -> hix5hd2_net_close()  (drain times out, rings freed)
+        dev_open()  -> hix5hd2_net_open()   (hix5hd2_mac_core_reset())
+
+If TX has really stalled, TX_RQ_WR_ADDR never catches up with
+TX_BQ_WR_ADDR. The drain would then time out just before the reset.
+
+On hi3798cv200, mac_core comes from the reset controller, and open did
+not assert the core reset before this patch. That makes this sequence
+new there.
+
+Could the drain failure be recorded, so that the reset is skipped (or
+the buffers are leaked) instead?
+
+> +
+>  static void hix5hd2_config_port(struct net_device *dev, u32 speed, u32 duplex)
+>  {
+>  	struct hix5hd2_priv *priv = netdev_priv(dev);
+
+[ ... ]
+
+> @@ -869,10 +910,16 @@ static int hix5hd2_net_close(struct net_device *dev)
+>  {
+>  	struct hix5hd2_priv *priv = netdev_priv(dev);
+>  
+> +	hix5hd2_wait_tx_drain(priv);
+>  	hix5hd2_port_disable(priv);
+>  	hix5hd2_irq_disable(priv);
+>  	napi_disable(&priv->napi);
+>  	netif_stop_queue(dev);
+> +
+> +	/* Wait RX drained. There's no observable registers, so wait a short
+> +	 * period of time, as what the vendor does.
+> +	 */
+> +	msleep(30);
+>  	hix5hd2_free_dma_desc_rings(priv);
+
+[Severity: Medium]
+The commit message says:
+
+    The sibling hisi_femac had the same defect, and was fixed by
+    commit d54b21d82430 ("net: hisilicon: hisi_femac: Stop the receiver
+    before releasing the RX ring"). Mirror the approach there and reset the
+    MAC at open.
+
+Is that accurate? d54b21d82430 added hisi_femac_port_reset() to
+hisi_femac_net_close(), just before hisi_femac_free_skb_rings(). After
+that, the receiver no longer holds the buffer addresses when they are
+freed. hisi_femac_net_open() already reset the port before that commit.
+
+Here, hix5hd2_net_close() still frees every RX/TX skb without a reset.
+The only new reset runs at the next hix5hd2_net_open().
+
+The commit message also says hix5hd2_port_disable() does not release
+the fetched descriptors. So from this point until the next open, the
+hardware still holds RX descriptors that point at freed skbs.
+
+While the interface is down, only three things stop those descriptors
+from being used: the cleared PORT_EN/DESC_WR_RD_ENA bits, the
+msleep(30), and clk_disable_unprepare().
+
+Could the commit message explain why the femac reset-before-free
+ordering was not followed (presumably because of the pending-DMA
+hang)? It could also say that safety while the interface is down now
+relies on port disable and clock gating rather than a reset.
+
+[Severity: Medium]
+This is a pre-existing issue, not one introduced by this patch. The
+TX loop in hix5hd2_free_dma_desc_rings() looks wrong for SG skbs:
+
+		desc = priv->tx_rq.desc + i;
+		addr = le32_to_cpu(desc->buff_addr);
+		dma_unmap_single(priv->dev, addr, skb->len, DMA_TO_DEVICE);
+
+With HAS_CAP_TSO and nr_frags != 0, hix5hd2_net_xmit() sets the
+descriptor address to the coherent sg_desc entry:
+
+		addr = priv->tx_ring.phys_addr + pos * sizeof(struct sg_desc);
+
+As a result, the linear and fragment mappings made in
+hix5hd2_fill_sg_desc() are never unmapped. A bogus address is also
+passed to dma_unmap_single(). hix5hd2_xmit_reclaim() handles this case
+through hix5hd2_clean_sg_desc().
+
+For entries the hardware never completed, tx_rq.desc[i] is written by
+the hardware and may be stale. So the unmap address can be wrong for
+linear skbs as well.
+
+Should the teardown path reuse the reclaim unmap logic?
+
+>  
+>  	if (dev->phydev) {
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213104355.1979878-1-mmyangfl%40gmail.com
