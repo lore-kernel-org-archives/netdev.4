@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422859;
-	b=2+RBeVOrEQI70qS3L3TQaU6eIIuYIEFijMdfS47gZZalGMY/ALgQoWe+t0dq1+zWWMq0
-	 MkVfZhZEhJRp+z8PNE/NvoYuYWV4Zt87CTIfq7GcT/PXjfB6BHnE9TXOrrIksbdxY8XC2
-	 JeiDpKMsC+UqJOlmdMi0VtHfpJN5SYe+t2FIDsOiX006uJwxQcZ5JrNgNrwV/j1XI4ig5
-	 /zYdtnnB8+8pYKLXCoGJzCMMNqhtmqWbwzMOsIaV90wGcTdkOu9jm6lkK64+Rr4XTmFAC
-	 Hql///l62lobZDcOmqIf53mnNiN4O3ehuwleTpZNphNG2r4iSn3fdrB7yQmFHRbzqIA==
+	t=1797422864;
+	b=eJ7GqCh2yPTH7hjc23EuitWHOsLmkrOFahPg7e/NVSnwp6NkJvUlJxO1w/gZwDjOLsz/
+	 gZfSjglIRwi500j0K6LMyEPw0/GOxOIUuXM+4DwHUaIR90g2j+0QdbBWYSzYEnczZRPCl
+	 KFhRB+90x8ufzWKe6ojQ7XWIBrVrFgys+mfqtvBWlo0E3TSPJerwW3pQi62Zvqd9c1/0M
+	 DloPlPD6C3rmbk29CJk0jXg14dAbRITyCAWphP3R0WncPnRI4TTV2KuxOSlCwPhlZG3vt
+	 LXuAa3fxNZu3UYA/sXgz7lI5oZJIGg2SFrFkAToOsgkJdUA9KKh93iEqQT+Vacvq9jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422864;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BE6aAShQYiK+c0s8vs1Kg2yU6w3u+GO1WI8ncCkP8nk=;
-	b=L0qv/tHvO3Nr30olM6tSTazpeADTu188rQUwCsmeezbkoEog3EfX6NP9R5SkjWIBpI+o
-	 zlwL7ihdeHi3Nul2mKLqR50jyXM4fvnoMVCYHPLBIev2FNMyRsJP3rCda9qy8+cHq6VXe
-	 /Mmqa7QiSRet1QSE7z6sX8nqOxbgkZKwxy8vw3l0cHtL2QJwsCQTj1XvILWGMvna0I6Q/
-	 1UY3hI5orybv3qydJrLZBgGIde+Ph0K99WiLkCf69vN9WGX7oHIfSP9BDp0JYqkfTjyPI
-	 j0FZDt3Z2uKp9WoI5G0GTCQMsWK5aKT8KJOHz/j0LBM2INZevfOK3f3xdcRQINWWFJg==
+	bh=jsC86EtSCzGVJjOd2TLDvlSx5wbbasWXWXA+9JQVzyo=;
+	b=OTmuVamxl7qdcKkChcFRtWYit5CoubmWHnB+55iEt7NsGW2uWGD7pk9CdbrqWBRom0i6
+	 W0iAJ5j4gB+QgQmcsDb0NEhQ9vfgXA01+sycnABsWODDz3YUcv81XV+x8Uc9kMBWwtWYU
+	 bMTtSAHJeJml8EBp7d5Tyj9i7sCJwf8RSlggRsRWs24vfoL075gpe7oWy0FQknh0ClC1I
+	 EqyjeawYU0UooTfAMLXaDi5jN0pGIi7bPlu2FsBIYtIVYuqIniktamihqiy2BHhaHjDyH
+	 F+T1Z3nPscDvkSpfHDDmB9lA9SmhR75xXzs6xqVCKhU8qsY+i6joAQn0AZoh2DFZ3dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKE4g4mb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cj6z/ssx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3607606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 12:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F0D606A31D;
+	Wed, 16 Dec 2026 12:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKE4g4mb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8271F00936;
-	Wed, 16 Dec 2026 12:07:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj6z/ssx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560F11F00936;
+	Wed, 16 Dec 2026 12:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422859;
-	bh=BE6aAShQYiK+c0s8vs1Kg2yU6w3u+GO1WI8ncCkP8nk=;
+	s=k20260515; t=1797422863;
+	bh=jsC86EtSCzGVJjOd2TLDvlSx5wbbasWXWXA+9JQVzyo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UKE4g4mbwt6bFoT/6r1hEbyO6JdC60cJwMcgbL87pQKMolZAC+uKIB1vbIV666usp
-	 FrxFK/aUrPe2PYwgCeFamI5Sip7HKSgttqHkZweU8h2KzlJ5K3UHEbVqq+zpNlizkV
-	 ZdaMqifZt6fWndCU8AnmMMOjOWS7bIHfgm47ofi9zT15FIpezKx09Mlyzz/MVzFFOJ
-	 V+YYWhVMemULxMKUiWi1NESLlVLEpQARTq++9V/RpLtgbTMy/so0ATkAco/tEUrtj9
-	 ANvfE5+stSRq+gdCdjIarJTUPYN0XvrxFFMXUs7fi1yIaEMsDSFs0hyOi1vy0g++97
-	 keo2xZhnhkqLg==
-Subject:
- Re: [PATCH net] net: dsa: qca8k: do not keep a stale PVID as port default VID
+	b=cj6z/ssxrQAdwGabMwLneo2Iq3zNGUtHa87S664uW0zknHbpZPZ1Wc//NhHORCB/Y
+	 cXL3LhVswObN38wDst+kuKRhohfsMo6iotjLkNXOEVVI1aEscUEz3hNspI+WvheJ2k
+	 NPBk2jM7FjWFomT69/We4EjwSb+tL1BNJr/06f1C8pN2u+5OndH9gbgz7q++T8LoBd
+	 S5ye4j2GCPPAvY3Na2+yW75VKvTEr6J4EZEZAiC849K/MihKxmommS42jbKKQ+NZF6
+	 tBo3nnr6BAf4wY2KsZ+PTWhm8ViblgP9BB9LZt6JqCx6sKEv9twinkmLryVUkofhUo
+	 6ZIceyPOt5P6w==
+Subject: Re: [PATCH net-next v12 2/5] net: phy: fix three paths that unbalance
+ a postponed PHY interrupt line
 From: netdev-bot+sashiko@kernel.org
-To: anhnh.4work@gmail.com
-Cc: ansuelsmth@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+To: iav@iav.lv
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- f.fainelli@gmail.com, noodles@earth.li, netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:07:38 +0000
-Message-ID: <179742285833.3136.2028456935353499752@kernel.org>
-In-Reply-To: <20261213-kbug-l1965-v1-1-7fe3b3884257@gmail.com>
-References: <20261213-kbug-l1965-v1-1-7fe3b3884257@gmail.com>
+ tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
+ lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
+ niklas.soderlund@ragnatech.se, paul@pbarker.dev,
+ florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
+ shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:07:41 +0000
+Message-ID: <179742286187.3136.7583929638086666568@kernel.org>
+In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-2-8fef3c4163a2@iav.lv>
+References: <20261214-b4-phylib-mac-pm-irq-v3-v12-2-8fef3c4163a2@iav.lv>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +70,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,193 +81,169 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] A non-PVID add of the current PVID VID now clears the PVID in
-  qca8k_port_vlan_add() (drivers/net/dsa/qca/qca8k-common.c), and…
-- [Medium] net: dsa: qca8k: stale port_pvid on error in
-  qca8k_port_vlan_del()
-- [Low] Speculative: the patch uses default VID 0 to mean "no PVID" and
-  relies on the commit-message claim that "VID 0 is never in the VLAN…
+- [Medium] The new once-only guard in phy_interrupt()
+  (drivers/net/phy/phy.c), `if (!phydev->irq_rerun) { ...…
+- [Medium] The patch tracks a shared IRQ line's disable depth with per-
+  phydev state: phydev->irq_rerun, guarded by the per-phydev…
 
 --
 
-net: dsa: qca8k: do not keep a stale PVID as port default VID
+net: phy: fix three paths that unbalance a postponed PHY interrupt line
 
-This patch tracks the PVID of each port in priv->port_pvid[]. The PVID is
-programmed into the default VID registers only while VLAN filtering is
-enabled. When a port has no PVID, default VID 0 is used, and
-QCA8K_PORT_VID_DEF is kept when filtering is off.
+With this patch, only the first postponed phy_interrupt() run disables the
+IRQ line, and the line it disabled is recorded. irq_rerun is cleared in
+phy_request_interrupt() and phy_free_interrupt() when the line has no
+users. Otherwise the recorded line is enabled in a new
+mdio_bus_phy_resume_irq() helper, which also covers PHYs that fell back to
+polling, and a new irq_pm_lock serializes these updates.
 
-> diff --git a/drivers/net/dsa/qca/qca8k-common.c b/drivers/net/dsa/qca/qca8k-common.c
-> index ab978cc8367f7..f567b246c4497 100644
-> --- a/drivers/net/dsa/qca/qca8k-common.c
-> +++ b/drivers/net/dsa/qca/qca8k-common.c
+> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+> index 4c415766f7ba7..85d1b7e10d512 100644
+> --- a/drivers/net/phy/phy.c
+> +++ b/drivers/net/phy/phy.c
 
 [ ... ]
 
-> @@ -1014,19 +1064,13 @@ int qca8k_port_vlan_add(struct dsa_switch *ds, int port,
->  		return ret;
+> @@ -1437,8 +1437,12 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+>  				pm_wakeup_dev_event(parent, 0, true);
+>  		}
+>  
+> -		phydev->irq_rerun = true;
+> -		disable_irq_nosync(irq);
+> +		/* Disable the line only once: an edge can rerun the thread. */
+> +		if (!phydev->irq_rerun) {
+> +			phydev->irq_rerun_line = irq;
+> +			phydev->irq_rerun = true;
+> +			disable_irq_nosync(irq);
+> +		}
+>  		return IRQ_HANDLED;
 >  	}
->  
-> -	if (pvid) {
-> -		ret = qca8k_rmw(priv, QCA8K_EGRESS_VLAN(port),
-> -				QCA8K_EGREES_VLAN_PORT_MASK(port),
-> -				QCA8K_EGREES_VLAN_PORT(port, vlan->vid));
-> -		if (ret)
-> -			return ret;
-> +	if (pvid)
-> +		return qca8k_port_set_pvid(ds, port, vlan->vid);
->  
-> -		ret = qca8k_write(priv, QCA8K_REG_PORT_VLAN_CTRL0(port),
-> -				  QCA8K_PORT_VLAN_CVID(vlan->vid) |
-> -				  QCA8K_PORT_VLAN_SVID(vlan->vid));
-> -	}
-> +	if (vlan->vid && priv->port_pvid[port] == vlan->vid)
-> +		return qca8k_port_set_pvid(ds, port, 0);
 
 [Severity: Medium]
-Can this clear the PVID on adds that are not bridge PVID flag removals?
+Can this guard leave a level-triggered shared line unmasked while the PHY
+is still postponing?
 
-Any add of the current PVID VID without BRIDGE_VLAN_INFO_PVID is treated
-here as "PVID removed", and vlan->changed is not checked. 8021q uppers
-also come through this path. dsa_user_vlan_rx_add_vid() always sends:
+The guard assumes that irq_rerun == true always means this phydev's
+disable still holds the line masked. On an IRQF_SHARED line that may not
+be true. phy_free_interrupt() and phy_request_interrupt() clear irq_rerun
+only when the line has no action at that moment:
 
-net/dsa/user.c:dsa_user_vlan_rx_add_vid() {
-    ...
-		/* This API only allows programming tagged, non-PVID VIDs */
-		.flags = 0,
-    ...
-}
+    if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
+        phydev->irq_rerun = false;
 
-and changed is false.
+Suppose another user still holds the line when this PHY frees it, and
+that user then frees and requests the line again. The !shared branch of
+__setup_irq() calls irq_startup(), which restarts the line at depth 0.
+When this PHY requests the line again it sees the other action, so
+irq_rerun stays true while the line is enabled.
 
-dsa_user_check_8021q_upper() and dsa_port_can_apply_vlan_filtering()
-reject an 8021q VID only when br_vlan_get_info() finds it on the bridge
-master. A VID that is configured only on the bridge port is therefore
-allowed. For example, on a VLAN aware bridge:
+A stale enable_irq() from another phydev in mdio_bus_phy_resume_irq() can
+also undo this phydev's disable (see the comment further down).
 
-  bridge vlan add dev lan1 vid 100 pvid untagged
-  ip link add link lan1 name lan1.100 type vlan id 100
+>From then on, while irq_suspended is set, every run of phy_interrupt()
+skips disable_irq_nosync(). It returns IRQ_HANDLED without reading or
+acking the PHY status. PHY INT pins are normally level-triggered and stay
+latched until the status is read. The IRQF_ONESHOT unmask in
+irq_finalize_oneshot() would then fire the line again immediately.
 
-The second command follows this path:
+Because the action returns IRQ_HANDLED, note_interrupt() would not flag
+the line as spurious. The irq thread would loop until
+mdio_bus_phy_resume_irq() runs, and that call then hits the "Unbalanced
+enable" WARN.
 
-vlan_vid_add()
-  dsa_user_vlan_rx_add_vid()
-    dsa_port_vlan_add()
-      dsa_port_do_vlan_add()
-        qca8k_port_vlan_add()   /* flags = 0 */
+The later patch in this series postpones from prepare to complete for
+MAC-managed PM. After it, two MACs whose PHYs share a line could reach
+this through phy_disconnect() and phy_connect() in their suspend and
+resume callbacks. Examples are cpsw, and ravb with Wake-on-LAN off. A
+simpler trigger is a co-user that does not postpone and frees and
+requests its IRQ across suspend/resume.
 
-Because port_pvid[lan1] == 100, qca8k_port_set_pvid(ds, port, 0) writes
-default VID 0 into PORT_VLAN_CTRL0 and EGRESS_VLAN. The bridge still
-reports 100 as the PVID of lan1.
+Before this patch, every postponed run disabled the line again. The
+commit message mentions enables that can still be unbalanced, but not a
+handler that stops masking the line. Could the guard recheck the line
+state, or could every postponed run keep disabling the line while the
+number of disables is tracked?
 
-In SECURE mode, would untagged ingress on lan1 then stop being classified
-into VLAN 100?
+[ ... ]
 
-The same thing seems to happen if the upper already exists when
-vlan_filtering is turned on. dsa_port_vlan_filtering() first calls
-qca8k_port_vlan_filtering(), which programs port_pvid. After that,
-dsa_user_manage_vlan_filtering(true) replays the 8021q VIDs through
-dsa_user_restore_vlan()->dsa_user_vlan_rx_add_vid(), and that resets
-the PVID to 0 straight away.
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index df9ec9a2dc31e..c95de8053409e 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
 
-Real bridge PVID flag removals come through nbp_vlan_add()->
-br_switchdev_port_vlan_add() with changed set to true. Could vlan->changed
-be used here to tell these two cases apart?
+[ ... ]
 
-Before this patch, this configuration already had wrong egress tagging,
-but ingress into the PVID still worked.
-
->  
-> -	return ret;
-> +	return 0;
->  }
->  
->  int qca8k_port_vlan_del(struct dsa_switch *ds, int port,
-> @@ -1036,8 +1080,13 @@ int qca8k_port_vlan_del(struct dsa_switch *ds, int port,
->  	int ret;
->  
->  	ret = qca8k_vlan_del(priv, port, vlan->vid);
-
-[Severity: Low]
-This may be speculative. Does the delete path keep to the commit
-message's statement that "VID 0 is never in the VLAN table"?
-
-qca8k_vlan_add() skips VID 0:
-
-drivers/net/dsa/qca/qca8k-common.c:qca8k_vlan_add() {
-    ...
-	if (vid == 0)
-		return 0;
-    ...
-}
-
-qca8k_vlan_del() has no matching check, and VID 0 deletes do reach it.
-On NETDEV_DOWN, 8021q's vlan_vid0_del() calls
-vlan_vid_del(dev, ETH_P_8021Q, 0). Also, dsa_user_manage_vlan_filtering(false)
-runs dsa_user_clear_vlan() over a vid_list that includes VID 0. Both
-paths end up here:
-
-dsa_user_vlan_rx_kill_vid()
-  dsa_port_vlan_del()
-    qca8k_port_vlan_del()
-      qca8k_vlan_del(priv, port, 0)
-
-qca8k_vlan_del() then does a VTU READ for VID 0 and marks this port as
-NOT. Unless every port reads as NOT, it writes VTU_FUNC0 back and issues
-a VTU LOAD for VID 0.
-
-If the hardware leaves VALID and stale membership in VTU_FUNC0 after a
-READ miss, could this install a valid VID 0 entry? In SECURE mode, a port
-whose default VID is now 0 would then accept untagged frames into VID 0.
-
-This depends on how the VTU behaves on a READ miss. qca8k_vlan_add() uses
-the same READ-modify-LOAD sequence for new VIDs, so it may be fine on real
-hardware.
-
-Would adding the same "if (vid == 0) return 0;" early return to
-qca8k_vlan_del() make the code enforce this, rather than rely on how the
-hardware behaves?
-
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(priv->dev, "Failed to delete VLAN from port %d (%d)", port, ret);
-> +		return ret;
-> +	}
+> +/* Rerun interrupts which were postponed by phy_interrupt()
+> + * because they occurred during the system sleep transition.
+> + */
+> +static void mdio_bus_phy_resume_irq(struct phy_device *phydev)
+> +{
+> +	WRITE_ONCE(phydev->irq_suspended, false);
 > +
-> +	if (vlan->vid && priv->port_pvid[port] == vlan->vid)
-> +		ret = qca8k_port_set_pvid(ds, port, 0);
->  
->  	return ret;
->  }
+> +	mutex_lock(&phydev->irq_pm_lock);
+> +	if (phy_interrupt_is_valid(phydev))
+> +		synchronize_irq(phydev->irq);
+> +	/* The PHY may have fallen back to polling since it disabled the line */
+> +	if (phydev->irq_rerun) {
+> +		phydev->irq_rerun = false;
+> +		enable_irq(phydev->irq_rerun_line);
 
 [Severity: Medium]
-Can a failure here leave priv->port_pvid[port] wrong for good?
+Can this enable_irq() run on a stale irq_rerun?
 
-If qca8k_port_set_default_vid() fails, qca8k_port_set_pvid() returns
-before it updates priv->port_pvid[port]. The deleted VID then stays
-recorded as the PVID of this port.
+irq_rerun is per-phydev state, protected by the per-phydev irq_pm_lock.
+Other users of the same IRQF_SHARED line request and free it without
+taking that lock, and that includes other PHYs with their own
+irq_pm_lock. So the irq_has_action() snapshot taken in
+phy_free_interrupt() and phy_request_interrupt() can go stale.
 
-By this point qca8k_vlan_del() has already removed the port from the
-VTU entry, or purged the entry. On the bridge side, __vlan_del() only
-emits a br_warn() when __vlan_vid_del() fails, and frees the VLAN
-anyway. So port_vlan_del() will not be called again for this VID.
-qca8k_port_bridge_leave() does not reset port_pvid[] either.
+Take two PHYs, A and B, on one shared line. They are attached to two MACs
+with mac_managed_pm that close the netdev in suspend:
 
-The next time qca8k_port_set_vlan_filtering() enables filtering on
-this port, it reads the stale port_pvid[port] and writes the deleted
-VID back into EGRESS_VLAN and PORT_VLAN_CTRL0. That can happen after
-toggling vlan_filtering, or after joining another VLAN aware bridge
-without a PVID.
+  1. A postponed interrupt arrives after prepare. Both PHYs disable the
+     line and set irq_rerun.
 
-There is also a partial update case. If the EGRESS_VLAN rmw succeeds
-and the PORT_VLAN_CTRL0 write then fails, the two default VID
-registers are left disagreeing (0 in one, the deleted VID in the
-other).
+  2. Suspend runs in reverse dpm order. phy_free_interrupt(A) sees B's
+     action, so A's irq_rerun stays true. phy_free_interrupt(B) clears
+     B's irq_rerun, and the line is shut down.
 
-The VLAN is gone from both the bridge and the VTU whatever happens
-here. Would it be better to clear port_pvid[port] in the delete path
-even when the register write fails? Later filtering changes would then
-at least program a consistent value.
+  3. Resume runs in forward order. phy_request_interrupt(B) restarts the
+     line at depth 0. phy_request_interrupt(A) then sees B's action and
+     keeps A's irq_rerun.
+
+  4. mdio_bus_phy_resume_irq(A) calls enable_irq() at depth 0.
+
+That reaches this in __enable_irq():
+
+	case 0:
+ err_out:
+		WARN(1, KERN_WARNING "Unbalanced enable for IRQ %d\n",
+		     irq_desc_get_irq(desc));
+
+B may have disabled the line again for its own postponed interrupt in
+the meantime. In that case A's enable undoes B's disable while B is still
+postponing, which leads to the storm described above for phy_interrupt().
+
+The commit message says:
+
+    Races with another user requesting or freeing a shared line can still
+    leave the enable unbalanced.
+
+The sequence above does not need a tight race. The normal PM core
+ordering produces it, and it is the phy_free_interrupt()-before-resume
+imbalance that the commit says it fixes.
+
+Could the commit message describe this case? Alternatively, could the
+enable depend on the current state of the line rather than on the
+per-phydev flag?
+
+> +		if (phydev->irq == phydev->irq_rerun_line)
+> +			irq_wake_thread(phydev->irq, phydev);
+> +	}
+> +	mutex_unlock(&phydev->irq_pm_lock);
+> +}
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-kbug-l1965-v1-1-7fe3b3884257%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2%40iav.lv
