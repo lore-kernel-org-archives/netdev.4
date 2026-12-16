@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419200;
-	b=HtWkstKye+TmstY+L7A4O5ZnLHlHI2lvfL5iLOmv9vL2mlixrur7iZ7DJi6liWtD1li3
-	 2uWU7EiLcCl0NgHx0MtnRvZiRegRfHBlp7IPeDtiC6o3AG7f3j+dHgDLpnaTONRD/ialE
-	 gQQGXU7OIDYlLxngi8czT0YIDvw6uxNdVjlRPdVw4frTvX697g8yr4pyWNSMMoJB+lpZY
-	 LG5Fu6LypzknZLj5yH0aT3xAL6itloqkDHd5CWQ53YpIh3Hnqv3SI7PriHORQMCno1wlD
-	 zQNbG4AZYJXAG1Uc+ddA2drIjp2GYWUB3t3XopiRvJwaWxHnrWVY+ROLAv9RfvZ+Rzg==
+	t=1797419256;
+	b=IX8+O0cjQc8LvKALnZjYMzdbnCTL1vn+g0I8PI0zYIxH+bYpH3nLw4tF2aQdosE573qb
+	 /li05rYIdG8WL6p/3GuTUHTckgnj3JvOvWCHJzg6xVHzjbaicIy51u95N+Y6YRJeXjf6P
+	 uk3l8xpdM8kV9fZDgZ8e6k0eCRQm6lEJvnevJOkJlFfJAed1g3uHlNn6nVwoJINBfU9VH
+	 cUft311BkImGBHWRSyINF4DNWJ8CquvZ9d4zjqd1kEM32Zb38vOnJeXS7LbMjhH3iXSkx
+	 dcaRsnn/eX08Z+4CZUlM+C4no8YwaRhQNN4+CXjWX9HnzUuFYZcol3GCcmmhTHXNgQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419256;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=V9Kh9EHWLNt69G1+COJpqlZZibgpm2LidXCy9AZ6sq4=;
-	b=1LJ4sK+j5mRHro2tJnkwJ2ObHtLZ4l7g3JWzLKz+cBn2UsmpW7LHvA17CjgGraOiskmM
-	 MI9ubVk3zPs0pPP+zD/f2K58kwdXXboXYiAeLx+0y7ymc9O8/sTPHxG3Afp9lE4tsgx0I
-	 opiutKsjEbOFqJCeuNgLmqcI0M5LA664KTdNWw6v3wdn5n1yd3IRWlV77TuhM15ttt61X
-	 wIgBCKC0lLR3Q9UUDVZNUt5/BuhNzF/OiMundf/voa/tjiPLuVS5hDTA/+crwZBTwE9pN
-	 5MePMS61J6l5kalGMuxSkFUeST7OsUdyPS5uyfz7sHQE6a/wF67oq+gsX0iDB1byS+Q==
+	bh=V92x921ykxLp1/dW1EU/fpuPTEZ/qkUY9U2nw9zi6Y4=;
+	b=vlAD1WH4rOlGzfsYOoQLdYPFLAyxgwRsqlD3YEocIm+0bMG2imqeGRYCD++1N3sSaOek
+	 zrp6cDgxk+CbJPk8/YWZWveGbbtF+7VNavP/x2NavGNc7MKRtxSJSSwdSq+q+VhL0T+No
+	 A2A4XAizLPUscMnuirQjg8M5GA5U+3q65DZVFV88TVYX2AW0eHP4mxuP1vYJ0p9NHYKcA
+	 KbKF73YYX/LSOkEFfAJFBW4W0EY/+x0VTI3wajfcmOOGbzaXsL19LVDT34WTe0JJ4zxJ3
+	 Ox5tpg7rv0ydDjPY7yBMKFh+73NbiLfGSizwfASKZwNtnKovS8390xm6IdSjricgaKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="gIYeOX/U";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZG+Re2w;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9086F606A31F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9086F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD21606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD21606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gIYeOX/U
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eZG+Re2w
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797419198;
+	s=mimecast20190719; t=1797419255;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=V9Kh9EHWLNt69G1+COJpqlZZibgpm2LidXCy9AZ6sq4=;
-	b=gIYeOX/ULzv7+k2lfTVz0zYddphriP1xdC8XaL6ejgF6g1M5lrskPpfLpgq2FD0olGCP+D
-	6UF6s0WDM9FoyoWqJT3MwGeRD2/0lDEaY+HY1i4xoHeIRfnsTnk3qsTGThBmpInhzn6HTV
-	sm/mEf79iii8MZV2C5AVSFWJc2qg/TA=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=V92x921ykxLp1/dW1EU/fpuPTEZ/qkUY9U2nw9zi6Y4=;
+	b=eZG+Re2w1TLwofxoPPWlXhrExyoBzd0IagvvonJV8vjdELgOEEctg8tjWQ37VZbj/tXAO2
+	yeOMfgo0ESDDuH3wjfbU8oGkkWRbp0hXLRqnROo29NwkkzdeyGn/fqLLtDsJGPfbUIgtt4
+	8sh74OUYlkUdnuNj0zLuBH+7objjh6s=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-509-oSCX8tjbObicFW_4fBEW9A-1; Wed,
- 16 Dec 2026 11:06:34 +0000
-X-MC-Unique: oSCX8tjbObicFW_4fBEW9A-1
-X-Mimecast-MFC-AGG-ID: oSCX8tjbObicFW_4fBEW9A_1797419192
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-128--UZFrMnEN0CE9r_4iXeDvg-1; Wed,
+ 16 Dec 2026 11:07:30 +0000
+X-MC-Unique: -UZFrMnEN0CE9r_4iXeDvg-1
+X-Mimecast-MFC-AGG-ID: -UZFrMnEN0CE9r_4iXeDvg_1797419248
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4342B1800355;
-	Wed, 16 Dec 2026 11:06:31 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1F46E19560A2;
+	Wed, 16 Dec 2026 11:07:28 +0000 (UTC)
 Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4BE57180034C;
-	Wed, 16 Dec 2026 11:06:25 +0000 (UTC)
-Message-ID: <7a7a1c18-d44f-4dc4-9fec-274d79471aca@redhat.com>
-Date: Wed, 16 Dec 2026 12:06:24 +0100
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 07BDF421;
+	Wed, 16 Dec 2026 11:07:23 +0000 (UTC)
+Message-ID: <3a12176b-8580-45bf-bb5b-6f0c79ebb9b8@redhat.com>
+Date: Wed, 16 Dec 2026 12:07:22 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,8 +72,8 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 04/14] selftests: dpll: add pin enumeration
- and property tests
+Subject: Re: [PATCH net-next v7 01/14] dpll: dpllsim: Add simulated DPLL
+ device driver
 To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
 Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
@@ -85,7 +85,7 @@ Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
 References: <20261207120849.1074905-1-poros@redhat.com>
- <20261207120849.1074905-5-poros@redhat.com>
+ <20261207120849.1074905-2-poros@redhat.com>
 Content-Language: en-US
 From: Ivan Vecera <ivecera@redhat.com>
 Autocrypt: addr=ivecera@redhat.com; keydata=
@@ -131,109 +131,107 @@ Autocrypt: addr=ivecera@redhat.com; keydata=
  fAwoRK94g9NGxhBWornH401LNmWr7bfX1+Kyu+Vgs4T4EkPgAvEbZzBIVby6rxaTMj4yh0Yq
  pgtTyJ9i+RxmUz8fVAL77staEWMss8jDjw2uQqzomgnYTPn2rjPL2YmbaEOGnQMnZeQNmlpl
  fgQWLVA0n71yBxhjUGaWmF9HdAIy4SlFm04+hcrPQJXU1sEnJUI=
-In-Reply-To: <20261207120849.1074905-5-poros@redhat.com>
+In-Reply-To: <20261207120849.1074905-2-poros@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
 On 12/7/26 13:08, Petr Oros wrote:
-> Extend the library with pin queries. Pins of a device are collected from
-> the full pin dump with jq, since the device filter of "pin show" is
-> spelled differently before and after iproute2 7.1, and the fields that
-> live in the parent-device nest are read through a helper that selects
-> the nest of the device under test. The helpers that work on the full
-> dump normalize its shape the same way the id-based ones do, so that a
-> tool printing a flat object instead of the dump wrapper works with all
-> of them. Like the device queries, every pin query runs the tool first
-> and jq on what it printed, so that a query which fails returns an error
-> instead of the empty output a missing attribute produces too. The
-> prerequisite check now also requires a tool that knows "pin show", so
-> that a tool too old for the pin queries is a skip up front rather than a
-> failed query in every test. The dpllsim helpers gain dpllsim_add_pin,
-> which creates a pin directory and writes its type, frequency and
-> direction, and the standard device grows a GNSS input, an external input
-> and an external output.
+> Add dpllsim, a driver providing simulated DPLL devices for testing the
+> DPLL subsystem and its userspace tooling without real hardware, in the
+> same spirit as netdevsim for network devices. The DPLL core identifies
+> a device by clock ID, index and module only, so the driver needs no bus
+> and no struct device at all.
 > 
-> The helpers that print a list of pin ids are read through
-> dpll_pin_ids_read, which keeps their status where a process
-> substitution or a pipeline would drop it, so that a pin dump that fails
-> is reported as a failure rather than as a device without pins.
+> Instances are created and configured at runtime through configfs,
+> following the gpio-sim precedent for objects that userspace creates on
+> demand. Creating a directory under /sys/kernel/config/dpllsim/ allocates
+> an instance, its clock_id attribute selects the clock ID, writing 1 to
+> live registers the DPLL device with the core and writing 0 unregisters
+> it again. Removing the directory tears a live instance down implicitly.
+> Keeping registration separate from creation lets a test register and
+> unregister the same device repeatedly, which is where the core bugs the
+> driver is meant to catch tend to live, and it allows the structural
+> attributes to be refused with EBUSY while the device is visible to
+> userspace.
 > 
-> dpll_basic.sh checks that the enumeration yields a numeric id for every
-> pin of the device, the ids are taken from the dump as they are and jq
-> prints null for a pin without one, that every pin has an id and a type
-> and carries the direction in the parent-device nest, and that an input
-> pin reports a valid state. The property test does not go on to query
-> pins by an id that is not one, and reports a pin it cannot query at all
-> as one failure rather than as one per attribute. The frequency is not
-> required, a pin without a frequency callback does not report one. The
-> device the script created has the standard pins, so an empty pin list or
-> a missing input pin on it means a failed query or broken tooling rather
-> than a pinless device. The library gains dpll_log_test_skip_or_fail for
-> such conditions, which fails on the device the script created, recorded
-> in DPLL_CREATED_DEVICE next to DPLL_DEV_ID, and skips on a device the
-> user provided. The stress script creates its devices with a random set
-> of pins of every type and both directions, MUX pins always as inputs,
-> and the deploy cycle test adds the standard pin set through the helper
-> the standard device uses.
+> Reading live reports whether the live transition of the device
+> succeeded, it turns 1 only once the whole transition completed and 0
+> again as the first step of the teardown, the DPLL core has the device
+> registered a moment longer on either side. The configuration is frozen
+> earlier, from the moment the transition obtains the device handle, so
+> that a configuration write racing with the transition is refused rather
+> than lost. The clock ID cannot race yet, its store takes the mutex of
+> the transition, the pin attributes of the following patches can.
+> 
+> The device registers as a PPS type DPLL with the two mandatory callbacks
+> only. mode_get reports automatic mode and lock_status_get reports
+> unlocked with no error. Pins come with the following patches and the
+> simulation of lock acquisition with a later series.
+> 
+> Document the configfs layout under Documentation/driver-api and add a
+> MAINTAINERS entry.
 > 
 > Signed-off-by: Petr Oros <poros@redhat.com>
 > ---
 > v7:
-> - no change of its own, the hunk of dpllsim_delete_device follows the
->    shape that function has since patch 2
+> - no changes
 > 
 > v6:
-> - narrow the comment above dpll_log_test_skip_or_fail to the pins,
->    attributes and capabilities the tests look at
-> - dpll_pin_get_frequency is groundwork, the frequency test of patch 10
->    is its first caller
-> - drop the Reviewed-by and the Acked-by, the comments changed since
->    they were given
+> - say in the comments on the registered flag and on dpllsim_dev_live()
+>    that they cover the completed live transition, the DPLL core has the
+>    device registered a moment longer on either side of it
+> - say in the documentation that the structural attributes are refused
+>    from the start of a live transition, and that the clock id is checked
+>    against the other instances only
+> - drop the Reviewed-by and the Acked-by, the comments and the
+>    documentation changed since they were given
 > 
 > v5:
-> - say in the comment and in the changelog that a failed query returns
->    an error, it is not the status of the tool
-> - correct what both say about the device filter of pin show, it is
->    spelled device up to iproute2 7.0 and parent-device from 7.1 on
-> - add dpllsim_add_standard_pins, the standard device and the deploy
->    cycle test carried a copy of the layout each
-> - say in the comment on the pin queries that the getters of the
->    parent-device nest take the device id first
-> - say in the comment on the pin state check that a pin registered on
->    another pin is not among the pins found, it has no parent-device nest
-> - track a stress device whose pins cannot be added and that cannot be
->    removed, see patch 2
-> - loop over the further pins of a stress device without seq
-> - name in the comments the check of dpll_cmd_pin_get_one() that gives a
->    pin registered on another pin parent-pin nests and no parent-device
->    nest, although dpll_pin_on_pin_register() adds it to the devices of
->    its parent
+> - drop "arbitrary pin topologies" from the Kconfig help, the pins come
+>    with the following patches and are a flat list
+> - document the errors of a live write with a zero or an already used
+>    clock ID
+> - say in the changelog that the early freeze matters for the pin
+>    attributes of the following patches, the clock ID cannot race
+> - say in a comment why deploy takes the lock by hand, its unwind uses
+>    goto
+> - say on the prototypes of deploy and undeploy that the callers hold
+>    the subsystem mutex
+> - keep MODULE_LICENSE("GPL") next to the GPL-2.0-only SPDX tags,
+>    include/linux/module.h says that "GPL" states GPL v2 and not whether
+>    only or later, checkpatch prefers it to "GPL v2", zl3073x does the
+>    same
+> - keep the lock status error of the unlocked device at NONE and say so
+>    in a comment, the uAPI documents NONE as no error and netlink reports
+>    it as lock-status-error none, as mlx5 does when nothing failed
 > 
 > v4:
-> - read the pin lists through dpll_pin_ids_read, which keeps the status
->    of the dump, so that a failed dump is a failure and not a device
->    without pins
-> - correct the comment on pins without a parent-device nest
+> - drop the claim that configfs implies no stable ABI from the
+>    changelog, no code change
 > 
-> v3:
-> - follow the move of the selftests to
->    tools/testing/selftests/drivers/dpll
-> 
-> v2:
-> - quote the ksft_skip and ret expansions (netdev CI shellcheck)
-> 
-> v6: https://lore.kernel.org/all/20261202153223.2725780-5-poros@redhat.com/
-> v5: https://lore.kernel.org/all/20261125090522.3777494-5-poros@redhat.com/
-> v4: https://lore.kernel.org/all/20261112130359.840795-5-poros@redhat.com/
-> v3: https://lore.kernel.org/all/20261109093523.931201-5-poros@redhat.com/
-> v2: https://lore.kernel.org/all/20261105151852.1844305-5-poros@redhat.com/
-> v1: https://lore.kernel.org/all/20261103093910.596225-5-poros@redhat.com/
+> v6: https://lore.kernel.org/all/20261202153223.2725780-2-poros@redhat.com/
+> v5: https://lore.kernel.org/all/20261125090522.3777494-2-poros@redhat.com/
+> v4: https://lore.kernel.org/all/20261112130359.840795-2-poros@redhat.com/
+> v3: https://lore.kernel.org/all/20261109093523.931201-2-poros@redhat.com/
 > ---
->   .../selftests/drivers/dpll/dpll_basic.sh      | 169 +++++++++++++-
->   .../selftests/drivers/dpll/dpll_lib.sh        | 212 +++++++++++++++++-
->   .../selftests/drivers/dpll/dpll_stress.sh     |  48 +++-
->   3 files changed, 402 insertions(+), 27 deletions(-)
+>   Documentation/driver-api/dpllsim.rst |  47 ++++++
+>   Documentation/driver-api/index.rst   |   1 +
+>   MAINTAINERS                          |   7 +
+>   drivers/dpll/Kconfig                 |   1 +
+>   drivers/dpll/Makefile                |   1 +
+>   drivers/dpll/dpllsim/Kconfig         |  16 ++
+>   drivers/dpll/dpllsim/Makefile        |   4 +
+>   drivers/dpll/dpllsim/core.c          | 222 +++++++++++++++++++++++++++
+>   drivers/dpll/dpllsim/dpll.c          |  89 +++++++++++
+>   drivers/dpll/dpllsim/dpllsim.h       |  61 ++++++++
+>   10 files changed, 449 insertions(+)
+>   create mode 100644 Documentation/driver-api/dpllsim.rst
+>   create mode 100644 drivers/dpll/dpllsim/Kconfig
+>   create mode 100644 drivers/dpll/dpllsim/Makefile
+>   create mode 100644 drivers/dpll/dpllsim/core.c
+>   create mode 100644 drivers/dpll/dpllsim/dpll.c
+>   create mode 100644 drivers/dpll/dpllsim/dpllsim.h
 > 
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 
