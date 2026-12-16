@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389299;
-	b=cbkXhEexHtluWNeRJQEQojWp8fOQyv4NU6kBx9GBRVOvN7tvtZWY6DBoOnR+lH18akzL
-	 3oNuuqqLrPX63pnzXLOaV+u8/EcO3cXhDBcMs9u39bdV+x39h3VihEfUcWHze/lOPWoO/
-	 568QieJ6tEX7YBVjPqLm6Jgn05AZC+wtv/3U7UCH34X1VH3J7dIQWd0QpbsMka9zKGfpt
-	 c6dnDxxanJ0343GQE4ezPVIGq+X6Li0wlFF2fxVD/3jfAOU/vh1yLbwK0v1spvwxngZm6
-	 iyQimsK/4Ot3fRQ0/o2KrnCNKviGYSS7pW3WDsskuP25d1wePf4zquIDK3tVYbUTqJQ==
+	t=1797389406;
+	b=U2l6qLpXDHZMCQ8cWAaYa4uS4zKG7KqLenfBbwH4l5fBQlrhgzKlLQX/NlRoUUk4BEUo
+	 tGud5yUvKRtxQfWLLWBlidAG0Q4Q4NsuyGwSHe/m2XdJ890DTQ0x+lqgfxS56COFcKoLw
+	 IhXR/u8vDyRKOHcprEOpM4rwgUznBelYF2on3QCgA+9nEY96woa/NLrev5E2jPe4+ydbB
+	 a9a6nHYJJHuVqZYvvkG7TubvRF6viYfU9lmc4Roh6JpOf9oduWtNihW9aOFcQXeip/VxY
+	 suCPdWsVDv27DZXOhZIgqklXIAfDyxELPvZPL3hnpr3K1AzP3jnNLbYlm0HBIyw9pQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MHgWMWAhfGO/gb8BG78tSfUxc/hacZEOSytRIS1i6b8=;
-	b=h8sxZp8li0QzqwdfZj7PkRo1jwpyskbJrCMegbR/ROpe0WRzz/65tTnn0GjawbTsIWk1
-	 BhJWoDrdcbLo0e9+Us1iT6Hcz6aVJ73avIJyz0HXvzoI7CnOR7v1dfz4mzN+eH/xVWxA3
-	 xm2Z4zzhqLue9u77M106HEsqzIgQc+NiOxGtYfyJKYmgJVgzYPtOVjhBpKz/Vmdrr84aH
-	 FMNRNcNGmUUnmsDtdPaklQCzh+8EaMZegk6ypov/jBVe2AS4X6XOKhAZiRhKVd3MtOMi8
-	 BSSSZJYMzT8guoWdA5bOoVG+ABR0flAUFQiwAiSmjeHlH4OQECr/1vVKUZBqbwVimKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=6g68b/+415O4KelTD/OIZtcZOsIZCsZqXqcAQzpo3+I=;
+	b=Zr8rJzHa+iFf+oPAAwpIDH4/s9JBW8uHhA8zQPhdtsFtpCUCsmOMSaQha0d7XeXtomM+
+	 mxw1ByZCYemX6pIDlN/icrDir2hyKhtUOz6SmZwiL0Wcvih0yPLJ1zfflHHRp8mlSFk0B
+	 fwmb+3VoHR2PjPtGIDBkKQFaeBblbJ8bP+qE4b2/UKhbR5SkOlUxEyWNSWN8sLuyMtK0X
+	 9xN+xHyhWbeJbL/xx27xKsQFUgfurKlD3yuIQ8zxbLps5nzaQbWLCRocm+udRavuLRjXl
+	 RHacwEfsjr/503OgKuoBC9uYQdHiw7zCOWD1F/DY5cfql0BMfZrSk6VnG6nTbsDQWsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qOn5AwPU;
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pibki9L4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C37606A326
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 02:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C37606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877B4606A31D;
+	Wed, 16 Dec 2026 02:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qOn5AwPU
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-536778a8137so27042041cf.2
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 18:48:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797389297; x=1797994097; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MHgWMWAhfGO/gb8BG78tSfUxc/hacZEOSytRIS1i6b8=;
-        b=qOn5AwPU0WTQgeBCBUCCNv6zfAtUV+dUT1Aej4raCHpb9k9Z4DDlkt87+10SD9vJBP
-         Q/Z7Phv8mIMYXDPqhsV/+fmQxJJBdEXERTp/5UyV2ymgSJJVjtFU+EP1ld1iin4JxPfA
-         cg9nZRWc4Xut9uSGZi65YziiaHWrsaIn4ctK5GSMX1WZ9op/dmEK0z2r7/jO1Wq0mj30
-         L6Ggjq9/5prrzWeLUhUR9Lz60aXkcZF9w3l1TaGH7KR4lkt7VpDJIZ+rEYtNfiMQ+nTs
-         lfqTt1axxXNsk0a/hu8JIVxyjY/UfUbrhqHpC0UK26f+QAaiiegYclDG0mTddXRwi7Y+
-         R7yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797389297; x=1797994097;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MHgWMWAhfGO/gb8BG78tSfUxc/hacZEOSytRIS1i6b8=;
-        b=2ivgH+ywBV+/W0jq/sNHC9ieaeL+NR8hAJVyl/jVaDFjrwf6CAtGjXk5awebrK9XUV
-         rkkqxPa9VakDkYef8jD4+2k690pAq0vxsMqEyE9kWv2o7Urx9ExvteROw3oGEQsgEwfd
-         XD9D7OrL349JYf8DDhwHXXqyyGDKVPgsiB7GdzzbLT/e5OQ9cQZmtsq1wnYed/wPtp9T
-         T0Dt35LyHUqbjq7FTO6ECY1xMuxazfvNpWpDziPVpQAxp571C8RxFJMqtaqc4EwhnDS4
-         e6RBdoXCw513jI2/NCtOB8o/sMGJ1WyJQKxW639femwBT02txwpIUFfCpQ46TLmSMSl0
-         80rA==
-X-Gm-Message-State: AB4q+uGPl7CrBKRUukZCVm1IPuXjAz3g5Oxg0FHZ3T0ZTn0PhTK7Mko+
-	6pD3qLCK4p31XHSX/ZHaBuoHZpfAwY1RjQq/e636HA+OEoLYIuzvNudH0J/7eEDVLIpf2jDa7wa
-	HvE1RKgSDzg==
-X-Received: from qtbl23-n1.prod.google.com ([2002:a05:622b:97:10b0:55a:2bce:723])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5d88:0:b0:55f:62f7:6260
- with SMTP id d75a77b69052e-5603ffb7c74mr12206171cf.66.1797389297398; Tue, 15
- Dec 2026 18:48:17 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:48:16 -0500
-In-Reply-To: <20261210234743.71506-1-kerneljasonxing@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pibki9L4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F2B1F01562;
+	Wed, 16 Dec 2026 02:50:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797389406;
+	bh=6g68b/+415O4KelTD/OIZtcZOsIZCsZqXqcAQzpo3+I=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Pibki9L4gDkgjw1Uh2aN+yLcVvAR+32z0oxsXWPcajx3ztNta682VMKxNHfJZjmar
+	 9ajSFgcyNfzaZyLt6fDcqNIXAmExlrXdaXRA+W2cE60OqRBkoPGCltWo6qa01MfbBo
+	 eSldVfWy0MJmE15DhFjvDCdClXwJBR7K0aHbR/QyCtIabTGrxoZFLM6EuY/UBjMI4/
+	 Jwbz05oC/ClWTgw7Ui/Z+wmjZWDQmK5ldPXXlPKS+IwuMyJP/S292bkmq4PQM/vLke
+	 Shg0klZxdYCIau1drYPwaK6mRgbUdVBAWtWuvKNcJgBe+Mn6L0r/JaA5UODLTLL03n
+	 DY8Q33i5tvdVw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB35392ED3E;
+	Wed, 16 Dec 2026 02:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,118 +52,46 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210234743.71506-1-kerneljasonxing@gmail.com>
-Message-ID: <willemb.30e07402be92c@google.com>
-Subject: Re: [PATCH net-next v2 0/8] xsk: reorganize struct xsk_buff_pool
-From: Willem de Bruijn <willemb@google.com>
-To: Jason Xing <kerneljasonxing@gmail.com>, willemb@google.com, 
-	magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me, 
-	bjorn@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	Jason Xing <kerneljasonxing@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3] ptp: ocp: add support for the ADVA TimeCard
+ X2
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179738940490.815513.7088126338313821603.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 02:50:04 +0000
+References: <20261210145804.58126-1-maimon.sagi@gmail.com>
+In-Reply-To: <20261210145804.58126-1-maimon.sagi@gmail.com>
+To: Sagi Maimon <maimon.sagi@gmail.com>
+Cc: netdev@vger.kernel.org, vadim.fedorenko@linux.dev,
+ richardcochran@gmail.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Jason Xing wrote:
-> struct xsk_buff_pool is shared by the application thread calling
-> sendmsg()/recvmsg() and the NAPI thread doing the Tx completion and Rx
-> processing, but its members are laid out in the order they were added.
-> As a result, read-mostly geometry fields that every packet needs sit
-> on the same cache line as fields that the other CPU writes.
->=20
-> The worst case is cq_prod_lock. In copy mode the skb destructor on the
-> NAPI CPU takes it for every completed packet, while the sending CPU
-> reads unaligned, tx_sw_csum, tx_metadata_len and addrs from the same
-> 64 bytes in xp_raw_get_data() and __xsk_generic_xmit().
->=20
-> perf c2c on net-next shows this line as the hottest shared line of
-> the whole xdpsock txonly -S run:
->=20
->   cache line            : xsk_buff_pool bytes 256-319
->   local HITM            : 2476 (15.9% of all local HITM)
->   loads (sending CPU)   : +0x27 unaligned     69.2%
->                           +0x28 tx_sw_csum    28.0%
->                           +0x24 tx_metadata_len, +0x25 cached_need_wakeup=
-,
->                           +0x30 addrs, +0x08 chunk_size   <3%
->   stores (NAPI CPU)     : +0x38 cq_prod_lock, _raw_spin_lock_irqsave 99.9=
-9%
->=20
-> With the application thread on the other NUMA node the same line shows
-> 1394 remote HITM at roughly 380 cycles each.
->=20
-> After the series the pool no longer appears in the perf c2c HITM table
-> in either mode: the cq_prod_lock line is only touched by the NAPI CPU
-> and the read-mostly lines are only read.
->=20
-> This series is derived from the previous work[1] that was discovered
-> when implementing batch xmit. The whole idea was originally from tcp[2]
-> which is beneficial for different workloads.
->=20
-> [1]: https://lore.kernel.org/all/20260415082654.21026-13-kerneljasonxing@=
-gmail.com/
-> [2]: commit d5fed5addb2b ("tcp: reorganize tcp_sock fast path variables")
->=20
-> Benchmark
-> ---------
->=20
->   Host      : 2 x Xeon Gold 6330 (Ice Lake), 2 NUMA nodes
->   NIC       : ConnectX-6 (mlx5), 100G, rx/tx ring 4096, queue 0
->   Workload  : xdpsock -i $IF -t {-S|-z} -s 64 -q 0, 5 s per round,
->               10 rounds, mean pps over the 10 rounds
->=20
->   copy mode (-S), application on cpu2 (remote NUMA node 0)
->     before : 1189320 pps
->     after  : 1265621 pps
->     delta  : +6.4%
->=20
->   copy mode (-S), application on cpu30 (same NUMA node as NAPI)
->     before : 2263538 pps
->     after  : 2289144 pps
->     delta  : +1.1%
->=20
->   zero-copy (-z), application on cpu2 (remote NUMA node 0)
->     before : 16.82 M pps
->     after  : 17.50 M pps
->     delta  : +4.0%
->=20
->   zero-copy (-z), application on cpu30 (same NUMA node as NAPI)
->     before : 19.99 M pps
->     after  : 20.38 M pps
->     delta  : +2.0%
->=20
-> ---
-> V2
-> Link: https://lore.kernel.org/all/20261209090933.58563-1-kerneljasonxing@=
-gmail.com/
-> 1. correct the minor description in patch 2
-> 2. add acked-by tag from Magnus and reviewed-by tag from Bj=C3=B6rn
->=20
-> Jason Xing (8):
->   xsk: drop unused control buffer fill helpers
->   xsk: group control path only members of xsk_buff_pool together
->   xsk: group the read-mostly members shared by Tx and Rx in
->     xsk_buff_pool
->   xsk: group the Tx read-mostly members of xsk_buff_pool
->   xsk: group the Rx read-mostly members of xsk_buff_pool
->   xsk: group the members of xsk_buff_pool written by the zero-copy NAPI
->     threads
->   xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
->   xsk: group the Rx read-write members of xsk_buff_pool
->=20
->  include/net/xdp_sock_drv.h  | 17 ---------
->  include/net/xsk_buff_pool.h | 70 +++++++++++++++++++++++--------------
->  net/xdp/xsk.c               | 50 ++++++++++++++++++++++++++
->  net/xdp/xsk_buff_pool.c     | 12 -------
->  4 files changed, 94 insertions(+), 55 deletions(-)
->=20
-> --=20
-> 2.43.7
->=20
+Hello:
 
-This now conflicts with pending/net changes in net/xdp/xsk_buff_pool.c
-and does not apply cleanly. Please rebase onto current net-next as v3.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-pw-bot: cr
+On Thu, 10 Dec 2026 16:58:04 +0200 you wrote:
+> The ADVA TimeCard X2 (PCI ID ad5a:0420) keeps the PPS timestamper, the
+> I2C controller with the board EEPROMs and the TAP CPLD of the X1, and
+> adds an NMEA serial port.  It has no signal generators or frequency
+> counters, its firmware rather than the host keeps the clock's time of
+> day on GNSS, its FPGA image is not updated from the host, and its two
+> SMA connectors are internal to the card, out of the user's reach.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net-next,v3] ptp: ocp: add support for the ADVA TimeCard X2
+    https://git.kernel.org/netdev/net-next/c/f38f7c969e9a
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
