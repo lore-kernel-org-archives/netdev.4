@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392415;
-	b=u9hk/4m2+pZXpKIviz6NdVkHm/dhPqyJfzGqFigujcita7nIoYeoWtjZRSq2FKtmkLDB
-	 mgRtXN9EGeUuNojcjUdVklxyQv9RNXb903N+3xPG4Ie5n4aXBRDiyB7g6tfXv42MKQNQn
-	 rFJTtCogEzsvYKYy+WoUJWMABuQpswRaA8JFBCaKVuIRkmteirUDeI3cZ7/h+OHt3TpFn
-	 T2yP4cpphwm/0N/OswFvhB3LCY/rxhHAeeZAqL7WYxSv3A21ikhVZLilieUDhbQE9u4Sl
-	 qCHIeh7txW2ZNtyjN3iJrUlrCsJ5+0M+59TwKFdZXOc0vkWUb+2gudFGu5NE3JQ+cyA==
+	t=1797392408;
+	b=YDpnaDiezcAsoHt0g/E01sECRyNYv2/igWK5n2V0KZS1zufZTFh2bWx5b+b0gVEwdL9Q
+	 oTcv3Kl2B1kWH9kE3DaamZ57gLavevBInjYy+XwthMfPVsFNU5xR17V52raTsUWwclHrK
+	 ebxXNKmchzuOmeGFljNICNF7r/hPRMqCmi49WKguEbCptQwjpoSbk9FdLW2nK/SOqW5r/
+	 c7Ai89a5bxRE67Dpx1iRwg3VO81WU4UMRoKEGKkqt3e+t1QRgnu5kqe8JW2uV/Ov3BnTd
+	 rwvA4dqD5kbYJKRYESDf6Z5ItmTfFzJaQs9f/mb/GRjM0slYP63rr7AL7zgqxIBkEog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392408;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=2TpQwTCLGX0ZerZOju+otBn4Ndwr6hy2qdpmSfxVfFg=;
-	b=o4WX186Kq2ksiqdnEQcqXj6hIg6nWT+cs6FYzZ0mpLsP9yT3M4RaoMhueSMBkTV0f+q/
-	 hBQy7CGrEY5attfdJf0OEbVr8q3v26R5SYHE/NQmPqCKmjlo/oApcHrpbbhPf3zt7+Ekm
-	 jyuaJGgFe7px+/I6HeOccKZaH6cJU+SmAmPXAChoAEPrURLb2q2j1PvdxNMC8P5Fdn/Sq
-	 vcMF0XsVo+blyfuv7R08nLv3aTjIqLzl2BndAgXYBR37OKB7NVAmli5Ef+l9/3drmPFcx
-	 1lzOed5LLCUqzOBzt8j6at5+igPqKuqRyeOSGCbuH1zsbhWQR3t07D9Ab1Gx3Z5o+XQ==
+	bh=E2LHLdUYfN2sNZICO8VEgXDAj67bfM/+buczTY84t1E=;
+	b=RiuDHCGvR47Vzu6Ies6EC3AdBjgRhuNcPjs4P7RrmJOj86flEZTpDsGMgq5q063tZztM
+	 tdtQgOUSSU5KKTSTqeBgUwePFWTa30Bz3WoW72yzpXXZGIdUZhQ0B6MQARS3tam3vtF4g
+	 cYz8gSnY6T76snmwqiT1EyD7zu4R5WqYhCpmEnx8PxFnSqDqpZZ6I1Uhtv2L6qI+99VDU
+	 0d4lSExn+f1Ol5GRcIRe3b56efkPgqTEcKbfoIUJG4pX2QG6ksv6j7sR8PgPW69JCu2LG
+	 VB98M56tXEHo72Uxc8uI9QMGB3i4BvsytIIXfa5bJOsZlA8wwTHm+DGCR6FeQyKfk7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daYO4ryn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3vZo4wW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3889F606A326;
-	Wed, 16 Dec 2026 03:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A0C606A31F;
+	Wed, 16 Dec 2026 03:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=daYO4ryn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DC11F01566;
-	Wed, 16 Dec 2026 03:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3vZo4wW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F1F41F00936;
+	Wed, 16 Dec 2026 03:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392415;
-	bh=2TpQwTCLGX0ZerZOju+otBn4Ndwr6hy2qdpmSfxVfFg=;
+	s=k20260515; t=1797392407;
+	bh=E2LHLdUYfN2sNZICO8VEgXDAj67bfM/+buczTY84t1E=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=daYO4ryn3Pxxo0jUm4fXwMSvsNt2sIihDakOvdTSCHy9eb2Tj6zQDWDjuvbmFhWJM
-	 dL4I+y8uYXdbGniNvcxIMGAu5Tyrup7TpO592lTGR3Yglhx1TxIhDMElWCT5EfD5hp
-	 mgQTNiPJO0mU+jtuVWylu/6eQvib8j4535yY7TsH9gf1YcoAP91h7OufVKBkiHrBl7
-	 g8AIsGX0HvI69EEVgjZA1mm95FTlGIfZ56Qv5jxLYOJ2ZBbQCt51rNy1Snn54NU8zN
-	 16Fxf7lOqLuopZCSMtemZZNg0FGRytotbrLzIH37uCxq/UCB+TUu3brcX5UVp+fqZj
-	 mb7NCiZe2/VTA==
+	b=X3vZo4wW4gr3C4eDiti1Vi1uZA4PbHl61nJmjf/HLq5pVX/6y37LOmoDRDzOrCxuW
+	 ynr/KQ9oXkb9B5V+ERcoDojat1pARqPawm3Rnea+GnGOM2xvg3t2bibc4u1x7t6xS4
+	 FPqd+nxrrPnTtDFAH/kSLHimNhrlVO/hu3kefWkXUqnAk0vi2XqAVsUq2zex8FVJ2y
+	 ob9GoK/5h70Nw+aDQdTW6yI6j7LjxHhjerpitwelYNuKw7pJv4/PT036ibuW44bfHz
+	 o8U+YHIuDD7YWJHvNgjxkxvR6HZBDRAu4FP9BBS4veG2JmRW94jifJ32Ca3WEx6+tu
+	 i5m/OYbSx6p3A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 07F3A392ED48;
-	Wed, 16 Dec 2026 03:40:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AF2392ED48;
+	Wed, 16 Dec 2026 03:40:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,47 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: SHAMPO,
- Reset gso_size of packets the flow dissector rejects
+Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
+ the
+ CN9K refill
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179739241365.837537.10914414204044514978.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 03:40:13 +0000
-References: <20261213092125.3923433-1-tariqt@nvidia.com>
-In-Reply-To: <20261213092125.3923433-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, benishay@nvidia.com, dtatulea@nvidia.com, gal@nvidia.com,
- khalidm@nvidia.com, leon@kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, saeedm@nvidia.com
+ <179739240640.837537.8245267616902527392.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 03:40:06 +0000
+References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
+In-Reply-To: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
+To: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
+Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
+ sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, sumang@marvell.com, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 13 Dec 2026 11:21:25 +0200 you wrote:
-> With HW GRO on, the RX handler sets gso_size on the skb of every new
-> session. Since commit 083dbb54c480 ("net/mlx5e: SHAMPO, Disable
-> gso_size for non GRO packets"), mlx5e_shampo_flush_skb() clears it
-> again for sessions that end with a single packet.
-> 
-> mlx5e_shampo_complete_rx_cqe() has a second path that passes the first
-> packet of a session up: when skb_flow_dissect_flow_keys() fails on it.
-> This happens for every ethertype the flow dissector does not know, such
-> as LLDP or PPPoE discovery, and for malformed IP headers. That path
-> calls napi_gro_receive() directly, so the skb keeps a non-zero gso_size
-> with a zero gso_type. When such a packet is forwarded, for example by a
-> bridge, validate_xmit_skb() tries to segment it, skb_mac_gso_segment()
-> fails with -EPROTONOSUPPORT and the packet is dropped. This is the
-> problem that the commit above fixed on the flush path.
+On Thu, 10 Dec 2026 16:55:01 +0100 you wrote:
+> otx2_refill_pool_ptrs() pushes every buffer into the aura as
+> bufptr + OTX2_HEAD_ROOM, but for an xsk pool bufptr is the aligned chunk
+> address returned by otx2_xsk_pool_alloc_buf(), which is also xdp->data.
+> The zero-copy receive path ignores cqe->sg.seg_addr and uses xdp->data as
+> the start of the packet, so on CN9K every packet received after the first
+> refill is read 128 bytes before the address the hardware wrote to: the
+> program sees stale UMEM content at the front of the packet and data_end
+> cuts off the tail.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net/mlx5e: SHAMPO, Reset gso_size of packets the flow dissector rejects
-    https://git.kernel.org/netdev/net-next/c/801d3ed9be8a
+  - [net] octeontx2-pf: Do not add headroom to XSK buffers in the CN9K refill
+    https://git.kernel.org/netdev/net-next/c/9ad0d7456447
 
 You are awesome, thank you!
 -- 
