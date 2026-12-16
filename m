@@ -1,62 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447282;
-	b=QZB0n8/bVAeYP1rUmWMlrbRer0oPf583rHDab+HQkK/lO1n5Vp2vFVhsX7coczNzTrjs
-	 WFDMg8UOTZxlrmQYiYEBugKdVsXNRIK/HrSzTWyPhtU6HLMOp3QyTUVCMHobyHy86QZA5
-	 BlRKbJenJxk9O9fKzCsHyQySCz/97thj/lDvpvZoBtFWJlbWQnnX36qL7wDvnKDf8Ys/Z
-	 X/DMM8d/dn3NvaYn9m4vXoXQToTgXUdjGNFppKdsRQyTFScWwbcY7xO+GuoFpYaxO5/4P
-	 AbHOgMlnwEo8bg6OT6I7hjVwR8y/OCvXrw6Hacdh3ANTCjEMl6w48OEOdXgzyp85daA==
+	t=1797447388;
+	b=QqrEkONEB40D04NKewfa8aOLgfoglpuQ8ljHhK/CZXNpiNJ9b3DdytSvQ9/UuXXrVNCl
+	 eev6ETFTux4k+3jo1FR4eVJxUDAKo0MWBV3FSSz6R6Sy7TMiBJ7W3a8a4XCyhhhczYd2T
+	 xGqCUiDzr/KVNwW7wktFC/u/QFXcyzcbQOLSp0dFPN1QYlrW+uGihsN+Y8aADsNipH1YV
+	 tZV3B+4/KMnQ387Dv1dVvnixXsoDgeOoFbb+xnEtPgYZPqg+bKv7QCv8oMvMT2S+HnMD+
+	 kYL1pnX6bzEZ6PfzkMLb24MgaaOrZkudKZnNnGjYTphFL1Q0oBjKVvkjkt/Sr4SDdKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447282;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9E2xflsE/EkYBTw+4oFABFCOFSkbLq3iHHT1Xae0sUY=;
-	b=thM4Xhbxu1fA8A/F1jU51V8tEIQwKBqKQz1QOexPbNY5ZW6zeyX7cF4eTM0oKrKui78z
-	 UvZ3e8aXzA5IZdYTnbiH4uQHKlTuHKo0VE+cGDGsjEgAf6uSXw2PES1UO8oFe5xHqOoav
-	 Bl0RYz5XtXOxquyZc9HX0aJ8mCTeU1+juhcIbqO75aQSMLD7CbrT+3SAyZCI7PoZqvCQm
-	 xff/j+BJ6Wc4paTFIleyCpDvf6OyQDnX9DkS9jC8JYaThPBBR0Fkw3wKuH/y7P1hhJ3Mx
-	 yos8scuqPElFuxPUgZTR2biB8GU41HfMVZNMLIl0K0Izydr/HVZid5OqlgsnJlj4roA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=i071VLTyGVur6Dyj8TAR6QkZr81wS/ZNj15Wg24ESpg=;
+	b=zWoY1HNS1xaClZwRqga+O0KfRYBOzLHIrnz9ZhJh7xmgbAGDSaySf79wKs8g+PoneAEL
+	 18IdV0GdzDYFYPyURgYfMpLv98hOiThhXrDZpEF1JPfJIs0nvDfxEcUFg0p2cmzbbnG+k
+	 iJ3zqxddWOeIpZCRDv3XLseTRLuAcBM+hhTVoSNsfx8Rr20llvRamRoruZMiR+SJzirxD
+	 cOQnTrtXL4BhEBdDkIK7SgE+ePW8XPvkp7b97LLXkcQHqTug+PRA+H1Fe3vJmBbUTu3e2
+	 o5oxLJEhzq7gcpc94axgBR2tW+LBCVDSlYcb7Fxe/7itCy69f5TUyDkJsk9IlxeZbSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh5zw3us;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=t0.technology;
+	spf=pass smtp.mailfrom=t0.technology;
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=GCoYeIHH;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19AF0606A327;
-	Wed, 16 Dec 2026 18:54:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8DE606A322
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8DE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh5zw3us
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA6B31F00936;
-	Wed, 16 Dec 2026 18:54:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447282;
-	bh=9E2xflsE/EkYBTw+4oFABFCOFSkbLq3iHHT1Xae0sUY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Jh5zw3uskOY1poZ7HNL3piSqO7y27imTmcC+eNRqplLbu4zLiHmUUgjn9eXZnH04i
-	 jbl8XU73F+ESEUm1BQCN4pIlEziYy6kdAlTntCCulfl7dFvHXFv67xM7BPi6lwRPVs
-	 V0abHPLUG0menk7QS9NtkmBAVIsbBBf9Xd79Qy8kfMfFFVstvxb25a4gtQzUx5/ltn
-	 EknY5BMXYAU3H7InGVjZJXRQVnLMSLhlnr74WyuSypg35vBhaLwm3RR7vM7UsXCYoV
-	 CSGrRZ13A55aJxzfS+WeoYEscVoLPSC1U3vWHjjA8xXMemswoiK+CiSOSpsl9JYxJ/
-	 uWBDwXvATUasQ==
-Subject:
- Re: [PATCH net-next v16 2/3] net: cortina: Add CS7542 CPU network datapath
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
- ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 18:54:40 +0000
-Message-ID: <179744728053.3136.5983795390339355853@kernel.org>
-In-Reply-To: <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
-References: <20261213-b4-cs7542-ethernet-v16-2-0cf059deb94b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=GCoYeIHH
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04bea9a93so20757225ad.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:56:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=t0.technology; s=google; t=1797447387; x=1798052187; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=i071VLTyGVur6Dyj8TAR6QkZr81wS/ZNj15Wg24ESpg=;
+        b=GCoYeIHH1eybhmBF3BiWiw5ZEsWE71hMnQZ6w/T1sUojfV6y+oNu6rXscKd23Gbfdt
+         tLHELlwLt6NA7t+z2urFGnaHp/YWqjN41ry8SV+nuKRGafBYfJNn293Df9XBsLW98Ens
+         pfz6lTIc6YVu7rXXvLEHzzKizjeQ8ZxL8HGsyEL/h9ggQ9L2L5sgheX6QQmo6u8+oYgw
+         Y+o8e7eda0hEwKiriN9HtpZ1rWv7cHxAVWORdukG7C2co5BLfyi1TbXjnJzIHuaheUIg
+         5IJd7RmcIWCM0ZxksTWQnSzwsNHbtqoY4DklJxeboRKpfALE+DyjeOltXsXSBlj9MnoV
+         svlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447387; x=1798052187;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=i071VLTyGVur6Dyj8TAR6QkZr81wS/ZNj15Wg24ESpg=;
+        b=b/f9Vz7peRWETN0HVjXq9RLVvuaC5R1+3HCpgR+QUvrMVEb1zHVNWMWHYKHwYyTbyt
+         nU1SuD1Lz9mtipLmquM+UKisyjTYj3SqmK8KYnjjtFHpivSJ8ruSo31VzqP2EOk2PQh5
+         sSzW80dz1UVNPu3HUfYCivG/WZsHnu3dAx/z6Vm0aOUR43p3SQbFpHI3/90JHXYDMd0o
+         b64s/Hz7sjDj9rJyODS9bve3qlswVhQhxG5+4lAM/t5SUkNFEUKa0eL5Sk2LCHh4AimV
+         G3gjR51wnyr43wyPUWzo8UDl8gMuffdoLlAJEbMg4m2CMQXh9dCJ4XXHp/elBZ4Ginvs
+         1K2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGQye4krdxQ9RFUafwcIMuuUlwTkZv88u16G5pVSAc8xa2RwCS39+gL275NMKZheLEnff5zHl8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1m+O90aDP1dYmOILtl7uDqfICDyc/EohMpuzn9AV8Xh3ufl2m
+	jIWoUcEWDg9g+sgFdZOp0sDxYAoFcE9QtltjFnNl4bqIB2YNeWqr0yelkKZllHSAFE8=
+X-Gm-Gg: AZFdTZcNtZ7N3OwDRCBv+Gr53gJF5+NT4bNoB8fx82gBCMZ5kt9RB9Fs4JI6DnRaVMV
+	L/jSxVriu+B9NFv6n7+yk8S3uTljKD7+Q7CnA8s4uMqm3raaPWai95I/FZLKrCJufbganjP0w6p
+	3D5qjYQydznO5TL9ATvwMQSEp5YccdxZ8tFfd0tDeg3iWcaG09jNqeZAuEDJnvW0cYbqND+uZSo
+	G/Z0eewm//J/ARM3jib99muQgufGYkiBZ2Ca3aCKsCxU1cXuagTSdGlWcPZAXtmhC7rYnuBGKwd
+	/Dyjk+xszLPs5nAR4Wmpwo61I0CzPhs3o6BNPUDzVp11PunG7LdeHsqks1RHwVCiq/btxR+8EuV
+	HinAJAsTzOBjTWP68ExEehMHIaEqzk/gVhqpMHxg5ZWy7KBSFkZOkmxoZrfUonApMwu1yK7NfGB
+	omJDXkk4dE7/UZsKsK2CGzszh+uPohmFJvNF9kP4dJXOE5K8FgY/5UZaNCkQlKHktH9P3ixDvSI
+	ctlBbJHPsXhYe8Am/v2EZpy9rXajMue3be3NDN/MlfXahA96BABr1cXKSUlWXvvvq+yMJwB6rDB
+	FXEyDEr8AxVUFn2Q1Y2utfJ7qWCqVIHx6p5ZbX6sA6UC7QxX/z08LhDDgt9vRJQlf69wHXXUh1D
+	MScPpcQ35PWz6OiRc7fvGU+0oFAYrhAiP3WE=
+X-Received: by 2002:a17:902:ebc5:b0:2e9:660a:7944 with SMTP id d9443c01a7336-2f5212c7474mr36471305ad.58.1797447387523;
+        Wed, 16 Dec 2026 10:56:27 -0800 (PST)
+Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm53914515ad.39.2026.12.16.10.56.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 10:56:27 -0800 (PST)
+From: Graeme Smecher <gsmecher@t0.technology>
+To: gsmecher@t0.technology,
+	bpf@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH bpf 1/9] xdp: free the frame copy when redirecting an XSK zero-copy buff fails
+Date: Wed, 16 Dec 2026 10:56:14 -0800
+Message-ID: <20261216185622.5655-2-gsmecher@t0.technology>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261216185622.5655-1-gsmecher@t0.technology>
+References: <20261216185622.5655-1-gsmecher@t0.technology>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,429 +98,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 10 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 8 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The CS7542_ETHERNET Kconfig entry says `depends on
-  ARCH_CORTINA_ACCESS || COMPILE_TEST`, but `config ARCH_CORTINA_ACCESS`…
-- [Medium] The driver depends on a "CS7542 global reset controller" that
-  supplies seven exclusive resets (ni, fe, tm, sch, qm, dma, xram).
-- [Medium] cs_ne_probe_port() advertises all four RGMII variants through
-  phy_interface_set_rgmii(), and the binding allows rgmii, rgmii-id,…
-- [Medium] cs_ne_drain() calls reset_control_status() for the NI, DMA and
-  QM resets and returns any negative value as a hard error.
-- [Medium] In cs_ne_rx_poll(), any descriptor the parser rejects sets
-  port->rx_fault permanently.
-- [Medium] The commit message says "A descriptor can be visible before
-  the DMA writes reach DDR." The only guard against reading too early is…
-- [Medium] cs_ne_start_xmit() pads in software only to CS_NE_TX_MIN_LEN
-  (24 bytes), and only on the linearized path (`if (total <…
-- [Medium] net: cortina: DMA_FROM_DEVICE discards __GFP_ZERO in
-  cs_ne_rx_refill()
-- [Low] cs_ne_check_reserved_memory() accepts only a reserved region
-  whose base is exactly 0x1c000000 and whose size is exactly SZ_64M.
-- [Low] When cs_ne_drain() or cs_ne_assert_resets() fails during
-  teardown, cs_ne_hw_cleanup() sets ne->dma_pinned and returns.
-
---
-
-net: cortina: Add CS7542 CPU network datapath
-
-This adds a driver for the Cortina CS7542 network engine. It has three
-GMACs driven through phylink, per-port RX NAPI that copies from
-queue-manager DMA pools, and a shared coherent TX ring. It also sets up
-the FE, scheduler and traffic manager blocks so that traffic reaches the
-CPU by ingress port.
-
-> diff --git a/drivers/net/ethernet/cortina/Kconfig b/drivers/net/ethernet/cortina/Kconfig
-> index aaf9e294b70b9..b933adf608ad2 100644
-> --- a/drivers/net/ethernet/cortina/Kconfig
-> +++ b/drivers/net/ethernet/cortina/Kconfig
-> @@ -20,4 +20,18 @@ config GEMINI_ETHERNET
->  	help
->  	  This driver supports StorLink SL351x (Gemini) dual Gigabit Ethernet.
->  
-> +config CS7542_ETHERNET
-> +	tristate "Cortina CS7542 network engine"
-> +	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
-
-[Severity: Medium]
-Is ARCH_CORTINA_ACCESS defined anywhere? A tree-wide grep for
-ARCH_CORTINA finds only this depends line, so Kconfig treats the symbol
-as n.
-
-That leaves COMPILE_TEST as the only way to enable CS7542_ETHERNET. On a
-real CS7542 configuration the driver can't be selected without it.
-
-The commit message says "Allow compiler coverage on other architectures
-via COMPILE_TEST", which suggests native builds work without it. Should
-this depend on an existing platform symbol, or should the series add
-ARCH_CORTINA_ACCESS?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/cortina/cs752x_ne.c b/drivers/net/ethernet/cortina/cs752x_ne.c
-> new file mode 100644
-> index 0000000000000..9f2331ee21eb9
-> --- /dev/null
-> +++ b/drivers/net/ethernet/cortina/cs752x_ne.c
-> @@ -0,0 +1,2225 @@
-
-[ ... ]
-
-> +static int cs_ne_check_reserved_memory(struct cs_ne *ne)
-> +{
-
-[ ... ]
-
-> +	/* Only the 512 MiB DDR layout is currently verified on CS7542. */
-> +	if (!rmem || !no_map || rmem->base != 0x1c000000 || rmem->size != SZ_64M)
-> +		return dev_err_probe(ne->dev, -EINVAL, "unsupported QM DDR reservation\n");
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should the binding document this fixed base and size?
-
-In cortina,cs7542-ethernet.yaml, memory-region has only maxItems: 1 and
-a description. cs_ne_check_reserved_memory() rejects anything except a
-no-map region at exactly 0x1c000000 with size SZ_64M. A DT that passes
-dt_binding_check can therefore still fail probe with -EINVAL.
-
-[ ... ]
-
-> +static int cs_ne_rx_poll(struct napi_struct *napi, int budget)
-> +{
-
-[ ... ]
-
-> +	while (!fault && !READ_ONCE(port->rx_fault) && rd != wr && done < budget) {
-> +		/* The producer can advance before DMA reaches DDR. Wait once
-> +		 * for the whole snapshot. Later arrivals get their own deadline.
-> +		 */
-> +		if (!port->rx_batch_due) {
-> +			port->rx_batch_end = wr;
-> +			port->rx_batch_due = ktime_add_us(ktime_get(), CS_NE_RX_SETTLE_US);
-> +		}
-> +		if (ktime_before(ktime_get(), port->rx_batch_due)) {
-> +			retry_at = port->rx_batch_due;
-> +			break;
-> +		}
-
-[Severity: Medium]
-Is the 16us CS_NE_RX_SETTLE_US deadline a guaranteed hardware bound?
-The commit message says "A descriptor can be visible before the DMA
-writes reach DDR". This timer is the only thing that orders the producer
-pointer against the buffer contents.
-
-Once the deadline passes, cs_ne_rx_packet() copies the data through
-cs_ne_rx_buf_cpu() and skb_put_data()/memcpy().
-dma_sync_single_range_for_cpu() only handles caches, so the copy gets
-whatever is in DDR at that moment.
-
-Only the first mapping in cs_ne_rx_refill() uses __GFP_ZERO. Recycled
-buffers are not cleared, so cs_ne_rx_recycle() returns them to the QM
-still holding the previous packet's bytes.
-
-If a DMA write lands after 16us, for example under AXI or QM contention,
-could the new skb be built partly from an earlier packet's payload from
-the same pool? That packet could have been meant for another socket or
-netns.
-
-[ ... ]
-
-> +		port->rx_owned_polls = 0;
-> +		next = FIELD_GET(XR_NEXT_LINK, w1);
-> +		if (!cs_ne_rx_in_ring(port, next) || next == rd) {
-> +			fault = true;
-> +			break;
-> +		}
-> +		if (cs_ne_rx_distance(port, rd, next) > cs_ne_rx_distance(port, rd, wr)) {
-> +			fault = true;
-> +			break;
-> +		}
-> +		units = (next > rd ? next : port->rx_end) - rd;
-> +		if (!cs_ne_rx_packet(port, desc, w1, units * 8, &recycled)) {
-> +			fault = true;
-> +			break;
-> +		}
-
-[ ... ]
-
-> +	if (fault && !READ_ONCE(port->rx_fault)) {
-> +		WRITE_ONCE(port->rx_fault, true);
-> +		DEV_STATS_INC(port->ndev, rx_fifo_errors);
-> +		netdev_err(port->ndev, "RX stopped at rd=%#x wr=%#x next=%#x; rebind required\n",
-> +			   rd, wr, next);
-> +	}
-
-[Severity: Medium]
-Can one unexpected descriptor permanently disable RX on this port?
-
-Every rejection from cs_ne_rx_packet() latches rx_fault. That covers
-HDRE_CPU_HEADER_HI being clear, nbufs > CS_NE_RX_MAX_BUFS, desc_len too
-short for the buffer list, and a failed cs_ne_rx_claim().
-
-After that, cs_ne_rx_irq(), cs_ne_rx_retry_timer() and cs_ne_rx_rearm()
-never schedule NAPI again. cs_ne_open() returns -EIO while rx_fault is
-set. Recovery needs an engine rebind, which unregisters all three
-netdevs.
-
-On wrap, units is cut short at rx_end:
-
-    units = (next > rd ? next : port->rx_end) - rd;
-
-If the hardware lets descriptor contents wrap past rx_end, a descriptor
-near the end of the ring would fail this check in cs_ne_rx_packet():
-
-	if (nbufs > CS_NE_RX_MAX_BUFS ||
-	    desc_len < CS_NE_RX_BUF_ADDR + nbufs * sizeof(u32))
-		return false;
-
-The commit message documents this as intended ("An invalid descriptor
-stops that RX ring until rebind resets the engine"). Ring position and
-frame contents depend on remote traffic, though.
-
-Would it be safer to drop and recycle a malformed frame when its buffer
-list can still be trusted, instead of stopping the ring?
-
-[ ... ]
-
-> +static void cs_ne_tx_desc(__le32 *desc, int port_id, dma_addr_t dma,
-> +			  u32 len, u32 total, bool sof, bool eof)
-> +{
-> +	u32 word0, word3;
-> +
-> +	word3 = TX_LSO_SEGMENT_EN | CS_NE_MAX_PKT_LEN;
-> +	if (eof && total < CS_NE_MIN_PKT_LEN)
-> +		word3 |= TX_LSO_IP_LENFIX_EN;
-
-[ ... ]
-
-> +static netdev_tx_t cs_ne_start_xmit(struct sk_buff *skb, struct net_device *ndev)
-> +{
-
-[ ... ]
-
-> +	total = skb->len;
-> +	if (skb_is_nonlinear(skb) && !skb_has_frag_list(skb) &&
-> +	    skb_shinfo(skb)->nr_frags <= CS_NE_TX_MAX_FRAGS &&
-> +	    skb_headlen(skb) >= ETH_HLEN && total >= CS_NE_TX_MIN_LEN) {
-> +		nfrags = skb_shinfo(skb)->nr_frags;
-> +		head_len = skb_headlen(skb);
-> +	} else {
-> +		if (skb_linearize(skb))
-> +			goto drop;
-> +		if (total < CS_NE_TX_MIN_LEN) {
-> +			if (skb_padto(skb, CS_NE_TX_MIN_LEN))
-> +				goto account_drop;
-> +			total = CS_NE_TX_MIN_LEN;
-> +		}
-> +		head_len = total;
-> +	}
-
-[Severity: Medium]
-Do the zeroes from __GFP_ZERO actually reach DDR before the engine
-owns the page? The commit message says "Zero RX pages before their
-first mapping". On a non-coherent ARMv7 system, though, the zeroes
-written by alloc_page() are still sitting in dirty write-back cache
-lines at this point.
-
-dma_map_page() with DMA_FROM_DEVICE goes through
-arch_sync_dma_for_device(). On arm that calls v7_dma_map_area() and
-then outer_inv_range(), and for DMA_FROM_DEVICE v7_dma_map_area()
-branches to v7_dma_inv_range(). This buffer is a whole page, so both
-ends are cache-line aligned and no line gets cleaned first. The dirty
-zero lines are simply invalidated, and DDR keeps whatever the previous
-owner of the page left there.
-
-As far as I can see the CS7542 binding has no dma-coherent property,
-so this is the path the driver takes on the target SoC.
-
-It matters in the same case the CS_NE_RX_SETTLE_US delay tries to
-cover. Suppose the engine writes fewer bytes than HDRE_PKT_SIZE
-reports, or a write has not landed when cs_ne_rx_poll() decides to
-copy. dma_sync_single_range_for_cpu() and cs_ne_rx_copy() would then
-read stale page contents rather than zeroes. On the first use of a
-buffer that is whatever kernel or user data was in the page before
-it was freed.
-
-If the zeroing is meant to be a guarantee, could the RX buffers be
-mapped DMA_BIDIRECTIONAL, so that the map cleans the zeroed lines to
-memory? If so, cs_ne_rx_buf_cpu(), cs_ne_rx_recycle() and
-cs_ne_rx_cleanup() would need to use the same direction. If the
-driver does not actually rely on the zeroing, should that sentence
-come out of the commit message?
-
-[Severity: Medium]
-What happens to frames shorter than ETH_ZLEN here?
-
-Software pads only to CS_NE_TX_MIN_LEN (24 bytes), and nonlinear skbs of
-24 bytes or more are not padded at all. An ARP (42 bytes) or a small UDP
-datagram therefore reaches the LSO DMA with its real length.
-
-The only handling of short frames is TX_LSO_IP_LENFIX_EN in
-cs_ne_tx_desc(), and nothing explicitly enables MAC auto-padding.
-
-If the hardware doesn't pad, will the link partner drop these runts? If
-it pads from stale FIFO or buffer contents, could data from earlier
-frames leak onto the wire?
-
-Would padding to ETH_ZLEN in software with eth_skb_pad() or
-skb_put_padto() remove the dependency on how the hardware behaves?
-
-[ ... ]
-
-> +static void cs_ne_port_hw_init(struct cs_ne_port *port)
-> +{
-> +	struct cs_ne *ne = port->ne;
-> +	int p = port->id;
-> +
-> +	ni_rmw(ne, NI_ETH_INT_CONFIG1,
-> +	       NI_INT_CFG_GE_MASK(p) | NI_PHY_MODE_GE(p) | NI_RMII_CLKSRC_GE(p) |
-> +	       NI_TX_USE_GEFIFO_GE(p) | NI_INV_CLK_OUT_GE(p),
-> +	       NI_INT_CFG_GE(p, NI_INT_CFG_RGMII_1000) | NI_TX_USE_GEFIFO_GE(p));
-
-[ ... ]
-
-> +static void cs_ne_mac_config(struct phylink_config *config, unsigned int mode,
-> +			     const struct phylink_link_state *state)
-> +{
-> +}
-
-[Severity: Medium]
-How does the MAC handle the rgmii-id, rgmii-rxid and rgmii-txid modes?
-cs_ne_probe_port() advertises all four RGMII variants via
-phy_interface_set_rgmii(), but nothing reads port->interface after
-probe.
-
-cs_ne_port_hw_init() writes the same NI_ETH_INT_CONFIG1 value for every
-mode. cs_ne_mac_config() is empty. cs_ne_mac_link_up() sets only speed,
-duplex and NI_TX_INTF_LP_TIME_GE.
-
-With a PHY attached, phylib applies the delays. On a fixed-link port
-nothing does. The binding example uses exactly that setup:
-phy-mode = "rgmii-id", the comment "The PCB adds no RGMII clock delays",
-and a 1000/full fixed-link.
-
-Should the MAC program internal delays for these modes, or reject them,
-so that a fixed-link port doesn't quietly run at 1000 Mb/s with no clock
-skew?
-
-[ ... ]
-
-> +static int cs_ne_drain(struct cs_ne *ne)
-> +{
-> +	int ni, dma, qm, i, ret;
-> +	u32 head, val;
-> +
-> +	ni = reset_control_status(ne->resets[CS_NE_RST_NI].rstc);
-> +	if (ni < 0)
-> +		return ni;
-
-[Severity: Medium]
-What happens if the reset provider doesn't implement the .status op? In
-that case reset_control_status() returns -ENOTSUPP:
-
-drivers/reset/core.c:reset_control_status() {
-    ...
-	if (rcdev->ops->status)
-		return rcdev->ops->status(rcdev, rstc->id);
-
-	return -ENOTSUPP;
-}
-
-cs_ne_probe() calls cs_ne_drain() before it asserts any reset, so every
-probe would fail with "drain network engine".
-
-Could there be a fallback, such as asserting the resets without querying
-their status? If .status is a hard requirement for the CS7542 reset
-controller, could that be documented? The commit message, the Kconfig
-help and the binding don't mention it.
-
-[ ... ]
-
-> +/* Retain the device and mappings if the engine could not be stopped. */
-> +static void cs_ne_context_release(void *data)
-> +{
-> +	struct cs_ne *ne = data;
-> +
-> +	if (ne->dma_pinned) {
-> +		get_device(ne->dev);
-> +		dev_err(ne->dev, "DMA shutdown failed, retaining allocations until reboot\n");
-> +		return;
-> +	}
-> +	kfree(ne);
-> +}
-
-[ ... ]
-
-> +	if (ne->hw_active) {
-> +		ret = cs_ne_drain(ne);
-> +		if (ret) {
-> +			ne->dma_pinned = true;
-> +			dev_err(ne->dev, "failed to drain network engine: %d\n", ret);
-> +			return;
-> +		}
-> +	}
-
-[Severity: Low]
-Does the get_device() in cs_ne_context_release() keep the DMA context
-alive? It pins the struct device, but device_unbind_cleanup() still runs
-after devres:
-
-drivers/base/dd.c:device_unbind_cleanup() {
-    ...
-	devres_release_all(dev);
-	arch_teardown_dma_ops(dev);
-	kfree(dev->dma_range_map);
-    ...
-}
-
-On IOMMU-backed platforms (on ARM32, arch_teardown_dma_ops() tears down
-the IOMMU mapping), this would remove translations the engine may still
-be writing through. The MMIO mappings and the exclusive reset handles
-are released as well.
-
-That doesn't quite match the commit message's "A failed drain or reset
-retains live mappings until reboot".
-
-The skbs left in txq->bufs[] on this path are also never freed. Could
-they keep sk_wmem_alloc charged forever, so that their sockets and
-network namespaces are never released?
-
-[ ... ]
-
-> +	for (i = 0; i < CS_NE_NUM_RESETS; i++)
-> +		ne->resets[i].id = cs_ne_reset_names[i];
-> +	ret = devm_reset_control_bulk_get_exclusive(dev, CS_NE_NUM_RESETS, ne->resets);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "exclusive engine resets\n");
-
-[Severity: Medium]
-Where does the provider for these seven exclusive resets come from?
-There is no CS7542 or CS752x driver under drivers/reset/, so this call
-would defer forever or fail on every probe.
-
-The binding example in cortina,cs7542-ethernet.yaml includes
-<dt-bindings/reset/cortina,cs7542-reset.h> and uses CS7542_RESET_*
-constants. Only include/dt-bindings/reset/cortina,gemini-reset.h exists.
-Won't dt_binding_check fail on the example?
-
-The commit message only says "The driver needs the CS7542 global reset
-controller". If that controller is in a separate series, could the
-commit message name it as a prerequisite?
-
-[ ... ]
-
+Content-Transfer-Encoding: 8bit
+
+xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
+and releases the original. If the redirect then fails, e.g. because the
+packet exceeds the target's MTU, nothing frees the copy: the driver only
+knows about the original buff.
+
+Free it in xdp_do_redirect().
+
+Tested on ice (E810) and mlx5 (ConnectX-5) by redirecting to a veth that
+does not support ndo_xdp_xmit: each packet leaked a page before, and
+none do now.
+
+Fixes: e624d4ed4aa8 ("xdp: Extend xdp_redirect_map with broadcast support")
+Fixes: d53ad5d8b218 ("xdp: Move conversion to xdp_frame out of map functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+---
+ net/core/filter.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 4e1e1b71049c..ffcf41283d46 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -4784,12 +4784,25 @@ int xdp_do_redirect(struct net_device *dev, struct xdp_buff *xdp,
+ {
+ 	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
+ 	enum bpf_map_type map_type = ri->map_type;
++	struct xdp_frame *xdpf;
++	bool zc;
++	int err;
+ 
+ 	if (map_type == BPF_MAP_TYPE_XSKMAP)
+ 		return __xdp_do_redirect_xsk(ri, dev, xdp, xdp_prog);
+ 
+-	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
+-				       xdp_prog);
++	zc = xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL;
++	xdpf = xdp_convert_buff_to_frame(xdp);
++	err = __xdp_do_redirect_frame(ri, dev, xdpf, xdp_prog);
++
++	/* A frame converted from an XSK buff is a copy in a page of its own,
++	 * and the XSK buff has already been released, so the caller cannot
++	 * free it on error.
++	 */
++	if (unlikely(err) && zc && xdpf)
++		xdp_return_frame(xdpf);
++
++	return err;
+ }
+ EXPORT_SYMBOL_GPL(xdp_do_redirect);
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b%40gmail.com
+2.47.3
+
