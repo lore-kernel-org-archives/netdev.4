@@ -1,77 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447087;
-	b=qZwmBH1FFfDQdC2p6hdQyEbz+zV+NtZNQ9HyxNlESuPOdMQ+atoOGFqXF8AoeruncEmH
-	 PecjM+hUR9u0lAaqMp8GQXYFjO6XjIOdOj4yo3AQlmUIvR+CSDpIBRc0EDCrQi6r5XbIz
-	 0Q8vOuQnK1Fn9ZSyWUSxcgpOL8yfK0Pms8SHwTa/BRE1QKCV4VaicjSeBSa+WggtbKXby
-	 XegzuVNAw2NDQmqmv2ckQE7l8qZBg02Txs55pJdU5qy6sZYYzW7HL74aSQP0NZsEmEmgB
-	 x3loACyolozg6jcx8kz2HOmVih9EojuzKtF3/kvetEfdGfvO90t1VkVTfjMXsyUOkKg==
+	t=1797447125;
+	b=cMJYkUA4AuuHvq8dZ+Tc7EejpIJjhbinqO55Hg+Suv1RHGNVyLLmSgmm9dWBX0QzfPgm
+	 QhXPLo26aGOPzGpyX8EDQfnSLdSadaTPy/g05vr1ztWT18WeRfeWugruZcnl51/OsAQy+
+	 8A2kbUMUdGRgficRc6KdGbYbpCloNQc5ZeWVtSnJ8bJpLLMZUaQv3Cx4UojB7TaMT41nz
+	 3DudYhus/vpHZYFcfJD+2UgMylSwd4YX3ny7WZAf3Xvf20EemymrUtacxfhEsEKVcxvxv
+	 5Em4uiNSEWpozQ2CD6uUYdJOc9nzTOvHByWdAlqnydnTl1qBaLWEbGGh7LpLW7na6+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447087;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=unyJ++dbcOzBZ544wsntBz5kuHuNO9aUnvLquLFw1u4=;
-	b=ZTJ+l/jJIYqL5DdDq5CA8qeo4EVYL2UDahUQC1GlfrEO4yn64MZxXAP7uTb2fshSQVpm
-	 o6aN597xIsDb8iSWuwAUw/iPRbaqpOR/4vKFbfiExvJ+d6K3l4IxUmtAhYrp3Uld/2VRz
-	 D+3zzDp3ZjBbTxR0L3ntfk+ZAoGZHx2kaeyCUL8HM67h7lPzaOLBidDsnOPUVy8iiaUY6
-	 e6WGqvAazaLU3gGd9CStp5cEIBnXXWRzk9sEPmmN/Jie997EKuIHLM1ReNr9LchvvA/7i
-	 vmMbrA0spr2Nb4VXDXLWLx68G8AXMM/XE24M2OwENiwAJjgy9qVuaBIy+4QZORL87YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KF3SoPpYyruRXLGYF81rYIu3PS+buKJfULVroo12+iE=;
+	b=LFTGgkJ36isLFcsMQWPVDKx8Kad5E6q5hXYx4e4GJqk71T+iiUczfqI6F03ghQxqFmAP
+	 e9Nf7ThJ1708q+56APx2mdoYfmLBtAnkyD/KyPeXU5ixebrbRMeYHwEV2SxjA+p0vpCpV
+	 JsMMfqb5Duj/HC0hWK2rAgsRiac8Dd0Pup2CJXSPTfex5yolbfk/VGiDJx3jKe+5/Qfwi
+	 s598lKtYwSHSgyu1kYnvZ0Qs+LQMtbUnZXGOu4H4LRibp1t3JO0WfZSlGv/iMse5NH5MX
+	 jyCJTTRzx8Ln0yYrHn4lnRMT0kXbnQfinRzBWIoe4vnej0LvhZYYgAyW2H01l0qusBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=qKM9FP+s;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKZlCxBj;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA7F606A320;
-	Wed, 16 Dec 2026 18:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA7F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC056606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC056606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=qKM9FP+s
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=unyJ++dbcOzBZ544wsntBz5kuHuNO9aUnvLquLFw1u4=; b=qKM9FP+sjYlQqYQMwq99TeEndh
-	J6c+HWUEhD7NsriVFvoNFvUlku5NOFFO3sYXsxhyLJuVmd2Bdv7Z79adIBZeQR2ZJnsLCpu7Af+FX
-	gWGugJlhHatDQQ9rcDjE7HUZCWjq72c0oYaYfEkCZU6Sb3gTKpmyW/YG2Ak1Ejq3d4wg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdu5n-005YOI-Cc; Wed, 16 Dec 2026 19:51:11 +0100
-Date: Wed, 16 Dec 2026 19:51:11 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rustam Adilov <adilov@disroot.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKZlCxBj
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso78522a91.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:52:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797447124; x=1798051924; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KF3SoPpYyruRXLGYF81rYIu3PS+buKJfULVroo12+iE=;
+        b=PKZlCxBj7fik6SBBKvduO7WbUmmOnNFZHriw1BQOURC5SBq7D/RUAvz2xtw+ZuZi8X
+         f48eOjSVew1rxUtF4J4I+e3Y4QxeF3HdexNV5Byo4S4hpnZ1YlRVNSlLr4sUIbDdei7F
+         3iQQW+poO4zLIh+He4Cz30jJRUo4B/UzJn/KTb0RUaG5fgLVn3q68K4shkZtJo3Wl/ks
+         rTQUNB0KEKhAdn3oS55hGdWWRvdRuVr0ZhWDMvSttCnNd7b8jJPNGMlDoidiRkRvl5fh
+         T9MqNveDJ5mNQld/EUrh5bCy20YsJ22oMIqgawEC9/AyhqsN1/LA5dNyeZHUYOlqzeWQ
+         3S2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447124; x=1798051924;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KF3SoPpYyruRXLGYF81rYIu3PS+buKJfULVroo12+iE=;
+        b=PMXVPe3dq0+7hGSYfFbQmjB4O38T06HXTm0cupNR7F8e5HzvzUx5596ehp08J6OH6e
+         J3n7cGVIZgH91Zqul5ucPl2fiQMuSF+ay/NcG3ALa9M1SWM6pOkN7Vw4P0jf/UsMm167
+         F8EnfZrqoyL2k6lBJ7qIpAOO8gk+R00JNYPAMBn2TWwrTQfLCpmF2enhcvhBOYERFPx8
+         kG7bXdRl684eoh9D2okTWwEZG+oljJiXMnkQUwaVDkzbPcncISViT9hANnxa+HCJhKBT
+         fJn6Nk8CMOQxFh9DS5NZeJ3sIivgLHxJlAZWcFxNMoZMLKnSOeNiNNYJag1hfhZ39LaT
+         ZtQA==
+X-Forwarded-Encrypted: i=1; AL+hErEV+lTC9IwIXEq7y9xEvsHoEWYcThIQBDvMpDlguhvtqDpwHI33A2eioDb/mXhaIECjnsf2+4A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNKu4PJpniDbR3L4zSIoR7k3ISwVgo9ukfJV2uSXGEY7sByZRi
+	kiNrTqulJaMyR2qNJfsnDLDP/b/JcXLwWN11fZIncRHxWQ9mXxJ5dZLe
+X-Gm-Gg: AZFdTZdGyOZuzO3Qb+3Fm3LtmS2Sn9kawK1qJFAbJcbBEOLKLQCOvkdiaY4VhgNIk1U
+	vMxoAQxXjMUhjIZkpSGK7pWKt/gknfEA+ZwwmMpL8oCC3Ba92woQY8voB4QvjF8/8cBLrpof31u
+	mDYpEuwJL3H+skqPtOgX9AiaJM/G4BskG4VXY0OUWuEqjKaEZjJ1BJEXOod6g5mLpWuVc7KWudV
+	wdctHhzm2D7CBF2yA8DBhefl83/QND/9Wka2yS/5WCWFS/69FdlopXKIPLKVfk1KLaUTaz0aKXh
+	B0kf5qRbvjWhsBKTwv8LU6IdxvougWd8PV2Hdd7RDPDD5LzUcsO3cn8aJ44m4DtvRpm+t7LUaz5
+	gEcVC056NJiJAWkxFFmB09FJL4vNue1AffDBaCKHJLP6jcXNr6x26yjKtOmqpfMeVAUsZPgkcCp
+	7RQx2MVg7vqwr6B/hq++FraBFIFOyJt+Cd6fNx0Of/05BHH5eLsfIlnSHCsWE3p4VeryQcUN2Aa
+	uU+7GDdEYbHGXgyMw72JgNgIEHzk7JeCZ8oFFqMX2JTluXTDGHloj4zvMSowwklqI5FtGZWqeWh
+	3/t4SeWaJC7/PZgApxt/F7EtZj/UhH7Ym31U/2TWC0MV8NMfeQpJvLUht/yLrJnxNq+/O1Q95R/
+	sIThFmJm5bxyJt8N539YNIg0K
+X-Received: by 2002:a17:90b:4c43:b0:3b9:3017:2b59 with SMTP id 98e67ed59e1d1-3b94c9e5f54mr2935592a91.59.1797447123677;
+        Wed, 16 Dec 2026 10:52:03 -0800 (PST)
+Received: from localhost ([2.27.148.107])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b2f9sm3651637a12.23.2026.12.16.10.52.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 10:52:03 -0800 (PST)
+From: Han Gao <rabenda.cn@gmail.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Han Gao <rabenda.cn@gmail.com>,
+	gaohan@iscas.ac.cn,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Yao Zi <me@ziyao.cc>,
+	Thomas Gleixner <tglx@kernel.org>,
+	devicetree@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
- for RTL9607C tag variant
-Message-ID: <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
- <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
- <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	sophgo@lists.linux.dev,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Chao Wei <chao.wei@sophgo.com>,
+	linux-kernel@vger.kernel.org,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Chen Wang <chen.wang@linux.dev>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH 01/12] dt-bindings: soc: sophgo: Add the dual-socket SG2042 and the Pisces board
+Date: Thu, 17 Dec 2026 02:51:55 +0800
+Message-ID: <20261216185157.339088-1-rabenda.cn@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261216-skimmer-blanching-56ef0d77319d@spud>
+References: 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,33 +126,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 06:21:10PM +0000, Rustam Adilov wrote:
-> On 2026-12-15 23:07, Andrew Lunn wrote:
-> >> Oh yes... i found about this soon after from sashiko review. Clearly i
-> >> shouldn't have blindly trusted myself to spot all build issues without
-> >> compile testing it first. I spent some time yesterday trying to make
-> >> backporting this patch series work on OpenWrt so i can actually build
-> >> instead going back and forth with local files like it was originally.
+On Wed, 16 Dec 2026 18:16:55 +0000 Conor Dooley <conor@kernel.org> wrote:
+
+> On Wed, Dec 16, 2026 at 08:45:34PM +0800, Han Gao via B4 Relay wrote:
+> > From: Han Gao <gaohan@iscas.ac.cn>
 > > 
-> > Ideally, you should be testing net-next. 
+> > Add sophgo,sg2042-dual for systems with two SG2042 sockets. Pisces is
+> > a dual-socket SG2042 board from Sophgo.
+> > 
+> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > ---
+> >  Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml | 6 ++++++
+> >  1 file changed, 6 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml b/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml
+> > index 99194d8721efd9753506137812eb51f2aaffc3dd..9c6bc4b1d2f366222fedeeec4fcc367fa1e017d8 100644
+> > --- a/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml
+> > +++ b/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml
+> > @@ -50,6 +50,12 @@ properties:
+> >                - sophgo,sg2042-evb-v1
+> >                - sophgo,sg2042-evb-v2
+> >            - const: sophgo,sg2042
+> > +      - description: Boards with two SG2042 sockets
+> > +        items:
+> > +          - enum:
+> > +              - sophgo,sg2042-pisces
 > 
-> The upstream kernel doesn't support rtl9607c platform (yet) if that is an
-> acceptable answer. And also i have only ever compiled kernel from the OpenWrt
-> environment and no nothing about compiling kernel by itself if that is what
-> you mean.
+> > +          - const: sophgo,sg2042-dual
+> 
+> Does this actually serve a purpose? What will ever consume it?
 
-Compiling the kernel on its own it not very difficult. It is a skill
-worth learning.
+opensbi needs to consume this node.
+In dual sockets, the time is not synchronized, so opensbi must handle mtime.
 
-Newer kernels generally work with older user space. So what i normally
-do is build the net-next kernel, with all the needed modules
-builtin. I use uboot to tftpboot the kernel, and use the existing root
-filesystem in the flash. Maybe not everything will work, but if all
-you are interested in is testing the switch, do you care if the wifi
-does not work?
+> 
+> > +          - const: sophgo,sg2042
+> >        - items:
+> >            - enum:
+> >                - sophgo,srd3-10
+> > 
+> > -- 
+> > 2.47.3
+> > 
+> > 
+> 
 
-	Andrew
+Sent using hkml (https://github.com/sjp38/hackermail)
