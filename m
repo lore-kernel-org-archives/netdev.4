@@ -1,69 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391658;
-	b=prvxIQpG1iyLSKN0JGP75HbwYPD/FpXxtPdTSxWLvC7db/9sYtMQBPS52cJu4RDaBEq5
-	 gcvVhZGj5l0HW0uC416ZWR0Tvj7p3Rf9qbEJl7bGhP3Xh/HsMGrnacyTQ4QTP0b6S84am
-	 EI0O84kS4nMQmal9rEDbR7yuBhJcjP3S/zcTCSZew3eDj7sNbYLfU7/6jTfoB0YHgzh2C
-	 C4yotYnKBc/w+CpIz2yO6AWrvukOF9C8yQDpHBxs799XLE9BGcNbYwPO0G5BaFLlui/s4
-	 vrLdDv7bzzoYHZygngAq6Qa//jhfP9SHQJHPmR7PRsg5tVRMFoWer9a3eftJ25tN29g==
+	t=1797391693;
+	b=47HjkGP/U8UQg3JnIlJTfIdO5RfTOM/TVVAn/lD8gaUA3f9JSodRKVIeNarrI9bFwn0C
+	 1zoaCckgwX+DtJE0MAp8Sz2f64kZdfixd79BmZvieyw0zf0jHBhtQrOEnYkhoyEyRXW3k
+	 HuxNpgILEcA6x5rwr1BkpNP+MwlkAkwQBWd2TDKZWykH0SV4Jyb4YntNI24xh5ZbDILa5
+	 4miBZlRMNSkF/LmJP/JFSb8xQPkUsEEsEr2A7Vsqedimmzsk0l58QBRCR5Au0lDfUKkY+
+	 df4w+/kedxBfPPzL5T9BqkfHtyvnL/CBS5JFaNqbuUxWoQw83MOO/K4f2o1B3uRhAYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391658;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=akfo9g41h8hLR2bwuetBA+jHgJRJJXtz3wc2dYXTA4w=;
-	b=1lBpqPV9S+Uo6QQi8RLhBx+BUEoLnUrgdItNxJpIigN8pK/+bbiNgp/wQdV7nH9Udj6U
-	 34SeXctbsR9qljKVnHFJhcBZC21LU6OqVMaGUHgWsxoGm7/OpOxOMac1QdKwr5eVUM+bX
-	 OgjWCNdBpAU/5slEHDRd/3fuZKfuzcuhqFYBXxoJhu8rCsv7JWDGD2ZkCY5uY/VV3N5Yh
-	 vgr2PtWz9qMIRzEwfLw5SK9kxcq/avO94b9OfZQ8wRamjJA3Dv5/hwpXUieXdJPEZpV2l
-	 PpJzPfYx64sr+kaTAnIwfQJ9J8gGLz/lyUo0ZSCBqjLW5snWLBroO5NlWr74c0gPFmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391693;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FBb56JSYCXfbnI03jo25W7dcYheaF7xJ5i/KmtxNL58=;
+	b=cB6kIRLRWtyOhT2YBYXghZYgAq+ix/VM+uXv0T45VVCkCnRknzmrrtk7oi7KSCSqtv7v
+	 AX3xqwep7EK2Qcw4ndCustLoBnXJ17AZmTntlQ0Sd+kGu47dgPKEigB8dFb1mlJ7eoQE7
+	 fBbLgYI11NZYA02GgCCNua2M1Yp3O97K+EOyaGGHZrG9jKuvA/rV+IoOa52020J92Q1g2
+	 4d/1Ndlp/wSM6/ukls3XH0lC7pZbyIsv6vw0jX/fs00kXWHa3jvEvjJDis7NuoWJ/ek9k
+	 fkXckoPhgEHUYHqoKh7526cl1cmTPXyidqHG5q18JjlDi3wCXMYsLquGKnXKKe1BAgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=mkIo8nqf;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VU5uaro1;
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81216606A324;
-	Wed, 16 Dec 2026 03:27:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81216606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397D2606A31F
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 03:28:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 397D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=mkIo8nqf
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=akfo9g41h8hLR2bwuetBA+jHgJRJJXtz3wc2dYXTA4w=;
-	b=mkIo8nqfa5gH+RtFJEGYXhAVoT1Gy2vR3vis2h+fzWLbSJBwtt46cmToVF8J6aiyqJ2o8P3QB
-	k+vgIciQT1oEYt0hCI6Em+y95t+2BmNHE0KKTr8/21vSu8grP3a6osNsbFLrBgg9zf5FwF3gdVx
-	Mj3KPJQ5pAF+lUXaAGdZvjY=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jpzpK17c8zKm6K;
-	Wed, 16 Dec 2026 11:26:01 +0800 (CST)
-Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id BB3E540586;
-	Wed, 16 Dec 2026 11:27:34 +0800 (CST)
-Received: from localhost.huawei.com (10.90.31.46) by
- kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 11:27:34 +0800
-From: Jijie Shao <shaojijie@huawei.com>
-To: <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <andrew+netdev@lunn.ch>
-CC: <shenjian15@huawei.com>, <liuyonglong@huawei.com>,
-	<chenhao418@huawei.com>, <yangshuaisong@h-partners.com>,
-	<ningwei15@huawei.com>, <fengzheng6@huawei.com>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <shaojijie@huawei.com>
-Subject: [PATCH net-next 3/3] net: hibmcge: add RX recovery via RX_DROP interrupt
-Date: Wed, 16 Dec 2026 11:26:54 +0800
-Message-ID: <20261216032654.2892229-4-shaojijie@huawei.com>
-X-Mailer: git-send-email 2.33.0
-In-Reply-To: <20261216032654.2892229-1-shaojijie@huawei.com>
-References: <20261216032654.2892229-1-shaojijie@huawei.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VU5uaro1
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53661e036a2so24577671cf.1
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 19:28:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797391692; x=1797996492; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FBb56JSYCXfbnI03jo25W7dcYheaF7xJ5i/KmtxNL58=;
+        b=VU5uaro1Cpc8ROsEzx2tdPxvCxyrZLoVQEfDqsF9hcCZxK8MO3Q+Z12chKLpfD9Jdc
+         Hk6ozESqYnbsyFI8wmUQZvridVUyed/1i6pQQV8cq8MRX8aGD5hbxRRk1lm1RThZv1G7
+         YGW8wixw6LiE319BGspgqYgnxmmLAuNH16KyjVOzSYPE4Qx3WsbRDSeCpBfmRythMSFw
+         yIHZWoGJOueW1jpOE6jny6nleT/+C9uGbk+iev6sZqvUXk7XLFRdNjOzJ6Zum9gxNh6F
+         yWmx8o+XgNLllID9dVzzANyYZH4l7aBKOwbKD7UFbT+84zBLsacyy49DOxO8D2u9BASf
+         4ufw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797391692; x=1797996492;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FBb56JSYCXfbnI03jo25W7dcYheaF7xJ5i/KmtxNL58=;
+        b=Hlszz1VWa5olwGRL/2fP/ypb4Oshr5okm70cZoyo4CqIWw7s1Ftewp8M5cFoFYFH1v
+         PBNUudMpkj0X9a73e8I2SQ6Y4YnUhPAVlvM5k38MZBo3PMFsrC4T2rPl172CCrOak1bb
+         9TFIy2+/Mgx/3eYik0PUbx/7w4ezqmwdgzYASuPNEt+Fb7zt+gX2Xvc+QDPx7vsK/eo7
+         qtXNvrz3eU5o4j3iu3ZI3dIuQb0WK8G+qaI+lvOUhAd8O0Rwtkx56jpMQwwXptWFO9oW
+         LnEu2NwPX49KW/83hnuEd5CrKAPmsTrkD9BWqm/v2Udjc7YPlwUpYJVy7gMsc58DlG/s
+         OHsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHphS2ojNb3Oodsiq0Ts9CKxJ0n6iuDg/9iVksIMlJhzXDlaOnghr+0YvAO02ftyeXnaZv2q0E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzZ9cRT4JhN02bgLTSFfwpdL/MnFA8SYPqBLaA6fjowDIQJ2r9
+	hIU1zA2hJj8GYUZq/VPBUxyFkRg75uQAe8rE9IWwOcbzsqTvnLWQSjZVwmPf0TsIYbF1U+NYOSs
+	stG3v0SzQlQ==
+X-Received: from qtboe3-n2.prod.google.com ([2002:a05:622a:6f03:20b0:560:21f6:f168])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:e41a:b0:55d:3350:d262
+ with SMTP id d75a77b69052e-5603de09b8bmr21938721cf.52.1797391691976; Tue, 15
+ Dec 2026 19:28:11 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:28:11 -0500
+In-Reply-To: <20261210151734.429482-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,54 +77,31 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo500018.china.huawei.com (7.202.195.199)
+Mime-Version: 1.0
+References: <20261210151734.429482-1-liguangshuo@mail.sdu.edu.cn>
+Message-ID: <willemb.1410cd35bcf8@google.com>
+Subject: Re: [PATCH net] net: octeontx2-af: Fix potential NULL access during
+ reporter cleanup
+From: Willem de Bruijn <willemb@google.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, sgoutham@marvell.com
+Cc: rkannoth@marvell.com, gakula@marvell.com, sbhatta@marvell.com, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, jerinj@marvell.com, 
+	george.cherian@marvell.com, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Sustained page allocation failures can exhaust the RX ring and
-hardware FIFO.  Once the FIFO is empty, hardware drops incoming
-packets without producing a completion descriptor, so no normal RX
-interrupt fires and NAPI is never rescheduled -- the driver has no
-opportunity to retry the allocation.
+Guangshuo Li wrote:
+> Reporter setup can fail before allocating either reporter container.
+> The shared error path still destroys both containers and dereferences
+> their RAS reporter pointers.
+> 
+> Check each container before accessing its reporter fields.
+> 
+> Fixes: f1168d1e207c ("octeontx2-af: Add devlink health reporters for NPA")
+> Fixes: 5ed66306eab6 ("octeontx2-af: Add devlink health reporters for NIX")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-Handle the RX_DROP interrupt by scheduling NAPI as a recovery
-mechanism, so the driver can refill buffers even when the FIFO is
-already exhausted.
-
-Signed-off-by: Jijie Shao <shaojijie@huawei.com>
----
- drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
-index 2d67c7557b72..351e2660d453 100644
---- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
-+++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_irq.c
-@@ -35,6 +35,13 @@ static void hbg_irq_handle_rx_buf_val(struct hbg_priv *priv,
- 	hbg_hw_irq_enable(priv, irq_info->mask, true);
- }
- 
-+static void hbg_irq_handle_rx_drop(struct hbg_priv *priv,
-+				   const struct hbg_irq_info *irq_info)
-+{
-+	hbg_irq_handle_rx(priv, irq_info);
-+	hbg_hw_irq_enable(priv, irq_info->mask, true);
-+}
-+
- #define HBG_IRQ_I(name, handle) \
- 	{#name, HBG_INT_MSK_##name##_B, false, false, false, handle}
- #define HBG_ERR_IRQ_I(name, need_print, need_reset) \
-@@ -56,7 +63,7 @@ static const struct hbg_irq_info hbg_irqs[] = {
- 	HBG_ERR_IRQ_I(REL_BUF_ERR, true, false),
- 	HBG_ERR_IRQ_I(TXCFG_AVL, false, false),
- 	HBG_ERR_IRQ_I(TX_DROP, false, false),
--	HBG_ERR_IRQ_I(RX_DROP, false, false),
-+	HBG_IRQ_I(RX_DROP, hbg_irq_handle_rx_drop),
- 	HBG_ERR_IRQ_I(RX_AHB_ERR, true, false),
- 	HBG_ERR_IRQ_I(MAC_FIFO_ERR, true, true),
- 	HBG_ERR_IRQ_I(RBREQ_ERR, true, true),
--- 
-2.33.0
-
+Both NULL checks are already fixed in net-next by commit 6c31585fe795
+("octeontx2-af: Fix partial NPA health reporter cleanup"), which also
+handles the partial NPA reporter leaks, so this patch is not needed.
