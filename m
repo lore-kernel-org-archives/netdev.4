@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404886;
-	b=MdnaKn0BkeYW5U9T614a4UqyDdTLQXrqhNcSl0RFhFOOTkdudE59L13gA+7oC5HXHsM8
-	 1+fEWnAHfmiEF5QNrOHa6iqGTWD4jY4Z7Xo6foOzvT7Gsq5Q0WUDq9vlINk9OeMBaQ6f8
-	 gnMfoSskM0b42GVB43Xf/asBvxN+4PLWbL706rSEx+Ql8kG2jrM8udaymQq3GqN4loHBN
-	 FW7JsmPMpDL1FL3HISEe9MtlTI8aOT6nVrHsj8hddCNSILl0KCJGxXNkMaPBCEQ2qh4UG
-	 lsUVf9MyJC8og4Xb034LyuxJS+tEJFYeCWFaiid3zIjaKk/nnC5QdfTNQQX1vVnu0TA==
+	t=1797405657;
+	b=4uejiuH1mB1ZgyaiFQ/ftkLgxcSiRBfv8F2XsSofe+4T8NElPSkTnFtdocVP3P0ffVVW
+	 c0pP+BflUpZ3okpo3HOWsGrU24SRI4qs2aKnN0Pibu+GV9B19UBA6u74xjsXQegT0gO2v
+	 LJlj1J3NhF+5URBV31Ta0Ac2hZTmZXXaUEdAp38f5ZZbX9yXEzrVMwoGkvBiDi9js0ItZ
+	 RlkbbyMmPeA9EojLQqPCNsvqMzEqcJI8XTh4saW0Nc5bDwteyqqEy4L878+jDki7dgtUT
+	 JxONjKSAFiX8kp0ACAxo5pvI2O7ynjen21HPVsW6kZUrEs4L5bo+pur+/A37O02wrKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404886;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0Yo1D7P4llzBMyjm2E9nyOmelA9TnDxsFpEvjM0ax9o=;
-	b=0FEpGiuSEdTS/c/KXezrvi69OJwUtgPagw4MEa897YajETKHECgheRsUTkt16FkixP2Z
-	 FKG1ReHXIarxNzw06dJHXIQ6hjIYaW1p/bQ2qwDfej6a3ZJCkJ11P/20QlFvF2gVsQJ+8
-	 mOhBVGdOxfF02Jlw6UCYorpR400GH7+I0FGfuTQICP66hrF+Uk6d49mfm2S4dYF6GY71v
-	 xY/ccmT2uKdvoZfhLL90pMLiBkoDAwQBttjZmygPEAkBenwQM8BANV2Cyn1tpEOC+20jB
-	 elIwOohGEznvpLs2GsOo6mmB/OOMFgbXb83AD5rHijojX/FfPwDeLuMjKpOLG35NwBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405657;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iwj+cH+QrdkA/KZ+e95AUzw/DZDJlSwxgaE7lLlZh+0=;
+	b=BzLwVF3nJrAFZxkuYTJjtCHvLn3Eg81alnY6lzJunPWE88pVb8vRuEU/f7eg0UWfBU22
+	 0smBB9qWO9uk0MwOHS5W6aOw/DHj3jBK5D6LaV46gKDpP/O0e8oris4ZqaA/GvbbIBdja
+	 cYd7y5SX9g0Ukju4EPeiPAiHNSgk/6Y9quJXIpJpHQVS56uOtEcAvE+5scy1mSO5szXyo
+	 Z1YW/DoG+d5ocBY2x7i1+yDhEqWcmK/HOcjTlS7bxPv9JDBEU/DReE3a7tEhCaM4zXg8A
+	 muuI7BpgDsjrcD7j6+EgIJBKVyPL6MvG90LfF3+HxdgoSbnTRkJnfdfU+62sH+2GRVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrXor0PN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BKBaam/j";
+	arc=none smtp.remote-ip=91.218.175.171
+Received: from mta0.migadu.com (out-171.mta0.migadu.com [91.218.175.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB25606A31D;
-	Wed, 16 Dec 2026 07:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8FD606A31D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F8FD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrXor0PN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9E61F00936;
-	Wed, 16 Dec 2026 07:08:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797404886;
-	bh=0Yo1D7P4llzBMyjm2E9nyOmelA9TnDxsFpEvjM0ax9o=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SrXor0PNS3XAy2kWuBAP7iTJdaMYgwa29o/egqgmhnGU2pznbMQuFddnjsXj4kMdR
-	 hwpY1Qjf+zPPMrMgeXToNbAilmiHFRkuaPkLPARsAW7j07FPQUKP8/RFxJjq4BGOwy
-	 KAeNRV4NLLJ3fkUbVaVwCPwDecYACU09vV+5WcimD+M63WCSoC7gIQGPNELZytnMSz
-	 TiXaUArUuYB+XnYEsTqT0txYVm77c7k36v+IA1H6ejoESnS3EjrigQlU0kZgg8/dPN
-	 /jeZxscjVCZqjGEAlUcdQxQHzID5E3jFMeUPBXb35Aplk1WeTtFe66C2sd7cMzlypy
-	 tGQEZYYUIpHNQ==
-Subject: Re: [PATCH net v5] tls: charge decrypted records held on rx_list to
- the socket
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
- sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, ncardwell@google.com,
- kuniyu@google.com, vakul.garg@nxp.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, security@kernel.org
-Date: Wed, 16 Dec 2026 07:08:04 +0000
-Message-ID: <179740488493.3136.15145237081433557499@kernel.org>
-In-Reply-To: <20261211-tls-rxlist-rmem-v5-1-eae844a31dff@certik.com>
-References: <20261211-tls-rxlist-rmem-v5-1-eae844a31dff@certik.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BKBaam/j
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sKw5r+7tcPwZyndkmr99JuTB7gMk9DE2L/4GW1WnzwM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797405653; v=1; x=1798010453;
+ b=BKBaam/j02kAPDJK/5I89sCOTEb0QIpLzViqDbWTyjyXFio4Uf8NmRQGkcjpoSi97B/GObFr
+ XHEhvHZPFRa/Kq0vOZyadVyO9rTvYNDMuppDiyr/LN5ES+Pvz9ZgRwZ/kht6xIc9hyLSYgY4JSu
+ WsWd5DElnH9TzMSfUAYU4Tv0=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 744811001c1cfbeb;
+	Wed, 16 Dec 2026 07:20:53 +0000
+X-Mizu-Trace-ID: 744811001c1cfbeb
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 15:20:30 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Qing Ming <a0yami@mailbox.org>
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	willemb@google.com, horms@kernel.org, alex.aring@gmail.com,
+	netdev@vger.kernel.org, benquike@gmail.com
+Subject: Re: [PATCH net v2 1/2] ipv6: rpl: preserve the header chain across
+ the in-place SRH rebase
+Message-ID: <ayI7vpGxVrx3cFli@fedora>
+References: <20261215134005.64036-1-a0yami@mailbox.org>
+ <20261215134005.64036-2-a0yami@mailbox.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,382 +67,119 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215134005.64036-2-a0yami@mailbox.org>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 4 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] tls: blocking tls_sw_recvmsg() deadlocks in zero-window band
-  below sk_rcvbuf
-- [Medium] The commit message says the reader will "Stop and drain when
-  charged rx_list memory reaches sk_rcvbuf".
-- [Medium] Once ctx->rx_list_forced is set, the MSG_PEEK gate in
-  tls_sw_recvmsg() (net/tls/tls_sw.c:1979-2004) refuses to decrypt more…
-- [Medium] tls: marked-peek reservation in tls_sw_recvmsg() reclaimed
-  before charge
-- [Medium] tls: forced-peek reserve uses non-copy anchor truesize equal
-  to tcp_inq()
-- [Low] The INT_MAX guard on sk_rmem_alloc is a non-atomic check-then-
-  add.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the async
-  zero-copy non-peek receive path pins unaccounted memory without bound.
-
---
-
-tls: charge decrypted records held on rx_list to the socket
-
-This patch charges decrypted cleartext skbs kept on the TLS rx_list to the
-socket's receive memory. If the normal reservation fails, one record is
-force-charged and later MSG_PEEK decryption stops while the forced marker
-is set. It also charges records requeued by splice and read_sock, sends a
-TCP window update when charged rx_list memory is freed, and exports
-sk_forced_mem_schedule() and __tcp_cleanup_rbuf() for modular TLS.
-
-> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-> index 5f02d03a2d9c2..14de1af13ed65 100644
-> --- a/net/tls/tls_sw.c
-> +++ b/net/tls/tls_sw.c
-
-[ ... ]
-
-> @@ -1840,6 +1844,69 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
->  	release_sock(sk);
->  }
+On Tue, Dec 15, 2026 at 09:40:04PM +0800, Qing Ming wrote:
+> ipv6_rpl_srh_rcv() copies only the IPv6 header and the compressed
+> RPL header when it reinjects a packet.  Any preceding hop-by-hop or
+> destination-options headers disappear, but IP6CB offsets still refer
+> to the old layout.  With a sufficiently long hop-by-hop header,
+> ip6_protocol_deliver_rcu() reads skb_network_header(skb)[nhoff]
+> outside the skb head.
+> 
+> Send hop-by-hop + destopt + RPL SRH with segments_left=2 and
+> a local destination on a VRF device.  This bypasses the IFF_LOOPBACK
+> re-walk.  KASAN reports (decoded with scripts/decode_stacktrace.sh):
+> 
+>   [   57.048780] BUG: KASAN: slab-out-of-bounds in ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:423)
+>   [   57.052844] Read of size 1 at addr ffff88800489dc08 by task send_rpl_kasan/201
+>   [   57.055982] CPU: 0 UID: 0 PID: 201 Comm: send_rpl_kasan Not tainted 7.4.0-rc6-00042-g3caa9b7e43fc #1 PREEMPT(full)
+>   [   57.057502] Call Trace:
+>   [   57.057510]  <TASK>
+>   [   57.057598]  ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:423)
+>   [   57.057628]  ip6_input_finish (net/ipv6/ip6_input.c:538)
+>   [   57.057640]  ip6_input (net/ipv6/ip6_input.c:549)
+>   [   57.057652]  dst_input (./include/net/dst.h:471)
+>   [   57.057717]  ipv6_rthdr_rcv (net/ipv6/exthdrs.c:615 net/ipv6/exthdrs.c:696)
+>   [   57.057826]  ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+>   [   57.057877]  ip6_input_finish (net/ipv6/ip6_input.c:538)
+>   [   57.057888]  ip6_input (net/ipv6/ip6_input.c:549)
+>   [   57.057958]  ipv6_rcv (net/ipv6/ip6_input.c:351)
+>   [   57.058105]  </TASK>
+> 
+> The doubled ip6_input frames are the reinjection: the outer walk runs
+> the RPL rebase and dst_input() brings the packet back in.  The read
+> lands 8 bytes past the 1024-byte skb head (kmalloc-1k).
+> 
+> Copy the complete IPv6 and extension-header chain before the RPL
+> header, using skb_network_header_len(skb) for both the copy and the
+> header offsets.  IP6CB then continues to describe the packet, and
+> reinjection can process the remaining RPL segments.
+> 
+> On the 1/2-only kernel, the 20-packet test produced no KASAN report
+> and entered ipv6_rthdr_rcv() 60 times.  UDP received no packets:
+> Udp6InCsumErrors rose by 20 because the pre-existing MAC header overlap
+> remains.  Patch 2 fixes that separate defect.
+> 
+> This was found by AI-assisted source code inspection (Claude), during
+> a targeted audit of the IPv6 RPL SRH receive path.
+> 
+> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+> Suggested-by: Ido Schimmel <idosch@nvidia.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qing Ming <a0yami@mailbox.org>
+> ---
+>  net/ipv6/exthdrs.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c0..ca0b0148dfad 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -484,7 +484,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  	struct inet6_skb_parm *opt = IP6CB(skb);
+>  	struct net *net = dev_net(skb->dev);
+>  	struct ipv6hdr *oldhdr;
+> -	unsigned int chdr_len;
+> +	unsigned int chdr_len, nhlen;
+>  	struct in6_addr addr;
+>  	unsigned char *buf;
+>  	int accept_rpl_seg;
+> @@ -580,10 +580,11 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
 >  
-> +static bool tls_rx_list_charge(struct sock *sk, struct tls_sw_context_rx *ctx,
-> +			       struct sk_buff *skb, bool retain)
-> +{
-> +	unsigned int rmem, rcvbuf, size;
-> +	bool failed, overflow;
-> +
-> +	if (skb->sk)
-> +		return false;
-> +
-> +	rmem = atomic_read(&sk->sk_rmem_alloc);
-> +	rcvbuf = READ_ONCE(sk->sk_rcvbuf);
-> +	size = skb->truesize;
-> +	overflow = size > INT_MAX || rmem > INT_MAX - size;
-> +	failed = overflow || rmem >= rcvbuf || size > rcvbuf - rmem ||
-> +		 !sk_rmem_schedule(sk, skb, size);
-> +	if (failed) {
-> +		if (retain) {
-> +			ctx->rx_list_forced = 1;
-> +			if (overflow)
-> +				return true;
-> +			sk_forced_mem_schedule(sk, size);
-> +		} else {
-> +			return true;
-> +		}
-> +	}
-> +	skb_set_owner_r(skb, sk);
-> +	return failed;
-> +}
-
-[Severity: Low]
-Does the INT_MAX guard here hold when other code writes sk_rmem_alloc at
-the same time? The overflow and rcvbuf checks use an atomic_read()
-snapshot. The add happens later, in skb_set_owner_r().
-
-lock_sock() does not keep out every writer. sock_queue_err_skb(), which
-TX timestamps use from driver or qdisc completion context, checks and adds
-without the socket lock:
-
-net/core/skbuff.c:sock_queue_err_skb() {
-	if (atomic_read(&sk->sk_rmem_alloc) + skb->truesize >=
-	    (unsigned int)READ_ONCE(sk->sk_rcvbuf))
-		return -ENOMEM;
-    ...
-	atomic_add(skb->truesize, &sk->sk_rmem_alloc);
-    ...
-}
-
-Take SO_RCVBUFFORCE with sk_rcvbuf = 2147483646. Say the reader sees
-rmem = rcvbuf - size, so its checks pass. An error-queue skb with a
-truesize smaller than size can then pass its own check and be added
-before skb_set_owner_r() runs. The final value is above INT_MAX and the
-signed counter wraps negative.
-
-The marked-peek reservation in tls_sw_recvmsg() uses the same snapshot
-pattern. The commit message says "the socket counter never wraps from
-this charge path". Is that accurate when this race is possible?
-
-[ ... ]
-
-> @@ -1904,6 +1976,33 @@ int tls_sw_recvmsg(struct sock *sk,
+>  	ipv6_rpl_srh_compress(chdr, ohdr, &addr, n);
 >  
->  		rxm = strp_msg(tls_strp_msg(ctx));
->  		tlm = tls_msg(tls_strp_msg(ctx));
-> +		if (is_peek && ctx->rx_list_forced) {
-> +			struct sk_buff *head = skb_peek(&ctx->rx_list);
-> +			struct sk_buff *tail = skb_peek_tail(&ctx->rx_list);
-> +			unsigned int reserve, rmem;
-> +
+> +	nhlen = skb_network_header_len(skb);
+>  	skb_pull(skb, ((hdr->hdrlen + 1) << 3));
+>  	skb_postpull_rcsum(skb, skb_network_header(skb),
+>  			   -skb_network_offset(skb));
+> -	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
+> +	chdr_len = nhlen + ((chdr->hdrlen + 1) << 3);
+>  	if (unlikely(skb_cow(skb, chdr_len + skb->mac_len))) {
+>  		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
+>  				IPSTATS_MIB_OUTDISCARDS);
+> @@ -597,15 +598,14 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  	skb_push(skb, chdr_len);
+>  	skb_reset_network_header(skb);
+>  	skb_mac_header_rebuild(skb);
+> -	skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+> +	skb_set_transport_header(skb, nhlen);
+>  
+> -	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
+> +	memmove(ipv6_hdr(skb), oldhdr, nhlen);
+>  	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
+>  
+>  	ipv6_hdr(skb)->daddr = addr;
+>  	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
+> -	skb_postpush_rcsum(skb, ipv6_hdr(skb),
+> -			   sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3));
+> +	skb_postpush_rcsum(skb, ipv6_hdr(skb), chdr_len);
+>  
+>  	kfree(buf);
+>  
+> @@ -635,7 +635,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  			csum_replace(&skb->csum, (__force __wsum)old,
+>  				     (__force __wsum)*hlim_word);
+>  
+> -		skb_pull(skb, sizeof(struct ipv6hdr));
+> +		skb_pull(skb, nhlen);
+>  		goto looped_back;
+>  	}
+>  
+> -- 
+> 2.34.1
+> 
 
-[ ... ]
-
-> +			reserve = max_t(unsigned int,
-> +					tls_strp_msg(ctx)->truesize,
-> +					SKB_TRUESIZE(0) + PAGE_SIZE +
-> +					PAGE_ALIGN(rxm->full_len));
-> +			rmem = atomic_read(&sk->sk_rmem_alloc);
-> +
-> +			if (rmem >= (unsigned int)READ_ONCE(sk->sk_rcvbuf) ||
-> +			    reserve > INT_MAX || rmem > INT_MAX - reserve ||
-> +			    !__sk_rmem_schedule(sk, reserve, false))
-> +				goto recv_end;
-> +		}
-
-[Severity: Medium]
-Is tls_strp_msg(ctx)->truesize the right size for this reservation in
-the default non-copy strparser mode?
-
-In that mode the anchor does not describe one record.
-tls_strp_read_sock() passes tcp_inq() to
-tls_strp_load_anchor_with_queue(). That sets strp->anchor->truesize to
-offset + len, which covers the whole unread TCP receive queue.
-tls_strp_msg_load() only reloads the anchor with stm.full_len when
-force_refresh is true. tls_read_flush_backlog() returns false for
-records inside a 128 KiB flush window while tcp_inq() is larger than
-the maximum record. On those iterations released stays false, so the
-anchor keeps the truesize based on tcp_inq().
-
-On a marked peek that decrypts two or more queued records, reserve can
-therefore be the size of the entire receive queue, potentially
-megabytes. That value feeds both the INT_MAX test and
-__sk_rmem_schedule().
-
-On a SO_RCVBUFFORCE socket near INT_MAX, or under a tight memcg or
-tcp_mem limit, the peek can stop short for a record that would have
-fit. When the schedule succeeds, sk_forward_alloc, the memcg charge
-and tcp_memory_allocated all grow by that amount for every record.
-Most of it is then reclaimed again. The inflated charge can also push
-the protocol into memory pressure.
-
-In non-copy mode the anchor is not what ends up on rx_list. The record
-queued there is a separately allocated cleartext skb. Should the anchor
-truesize only be considered when ctx->strp.copy_mode is set, where
-tls_strp_msg_detach() hands the anchor itself to the caller? In
-non-copy mode, is SKB_TRUESIZE(0) + PAGE_SIZE +
-PAGE_ALIGN(rxm->full_len) alone the intended estimate?
-
-[Severity: Medium]
-Is the reservation made here still in place when the record is
-charged?
-
-__sk_rmem_schedule() only raises sk_forward_alloc. Before
-tls_rx_list_add() runs, tls_rx_rec_done() calls
-tls_strp_msg_consume(), which ends in tcp_read_done() freeing the
-encrypted TCP skbs. Each sock_rfree() goes through sk_mem_uncharge()
-and sk_mem_reclaim(). With sk_reserved_mem at 0, that hands back all
-but a partial page of sk_forward_alloc to the memcg and to
-tcp_memory_allocated. tls_read_flush_backlog() can also use the
-forward allocation for incoming segments. Most of the pages reserved
-here are gone before the cleartext skb needs them.
-
-In the synchronous MSG_PEEK path, skb_copy_datagram_msg() runs in the
-same window. Faulting in an untouched user buffer can take the
-headroom that was just released. So can any other task in the same
-memcg.
-
-tls_rx_list_charge() then runs with sk_forward_alloc below a page. The
-gate here only rejects rmem >= sk_rcvbuf. It does not compare reserve
-with sk_rcvbuf - rmem. The new skb's truesize may not fit in the
-remaining rcvbuf, or sk_rmem_schedule() may now fail. Either way the
-record is force-charged again by sk_forced_mem_schedule(). That charges
-the memcg with __GFP_NOFAIL and adds to tcp_memory_allocated past
-tcp_mem[2].
-
-rx_list_forced can be set while rmem is still below sk_rcvbuf. This
-happens after an earlier memcg or tcp_mem failure, after a non-peek
-read drained part of rx_list, or after sk_rcvbuf grew slightly. Each
-marked peek can then force one more record until rmem crosses
-sk_rcvbuf. The per-socket overshoot stays bounded. Still, this is not
-the "only one record can be force-charged" behaviour the commit
-message describes, and it can take a memcg past memory.max.
-
-Would it help to reject the peek when reserve exceeds
-sk_rcvbuf - rmem, and to make sure the reservation survives until the
-charge, for example by charging darg.skb before tls_rx_rec_done()? I
-am not sure which ordering is cleanest here.
-
-[Severity: Medium]
-Can a reader that only uses MSG_PEEK get stuck here on data that has
-already arrived?
-
-rmem is the whole sk_rmem_alloc, which also counts the still-encrypted
-skbs on sk_receive_queue. tls_rx_rec_done()->tcp_read_done() frees those
-TCP skbs when a record is decrypted. So decrypting a queued record only
-changes the total by about the cleartext truesize minus the encrypted
-truesize. This gate still checks the total before decryption.
-
-Once rx_list_forced is set, a peek-only reader frees nothing. rx_list
-drains only on a non-peek read. The TCP queue drains only when TLS
-decrypts, and this gate now prevents that.
-
-tcp_read_done() is never reached, so tcp_rcv_space_adjust() never grows
-sk_rcvbuf and the receive window stays closed. Every later peek returns the
-same short count. If only part of a record is queued, a blocking
-MSG_PEEK | MSG_WAITALL can sleep in tls_rx_rec_wait() for a record the
-peer cannot send.
-
-The marker is also easy to set. tls_rx_list_charge() compares the same
-total against sk_rcvbuf, and each cleartext skb is charged its full
-truesize (at least SKB_TRUESIZE(0) + PAGE_SIZE). A peer that sends small
-TLS records can therefore leave very little data peekable. The testing
-notes show "A 2048-record peek stopped at 46 bytes" with a 256 KiB rcvbuf.
-
-The commit message says:
-
-    Later peeks retry the reservation, so they can progress once memory
-    becomes available or the receive buffer grows
-
-With a peek-only reader and a fixed rcvbuf, what would cause either of
-these? Before this patch all queued data could be peeked, as it can on
-plain TCP.
-
-[ ... ]
-
-> @@ -1967,7 +2066,16 @@ int tls_sw_recvmsg(struct sock *sk,
->  put_on_rx_list:
->  				decrypted += chunk;
->  				len -= chunk;
-> -				__skb_queue_tail(&ctx->rx_list, skb);
-> +				if (tls_rx_list_add(sk, ctx, skb, false,
-> +						    !async || is_peek)) {
-> +					async_retry = async && !is_peek;
-> +					goto recv_end;
-> +				}
-> +				if (atomic_read(&sk->sk_rmem_alloc) >=
-> +				    READ_ONCE(sk->sk_rcvbuf)) {
-> +					async_retry = async && !is_peek;
-> +					goto recv_end;
-> +				}
-
-[Severity: High]
-Does this stop condition fire early enough to avoid the wait it is
-meant to prevent?
-
-It only drains or stops once sk_rmem_alloc reaches sk_rcvbuf, and
-tls_rx_list_charge() admits records up to that same limit. TCP closes
-the receive window before that point. __tcp_select_window() works from
-tcp_space(), which subtracts sk_rmem_alloc from sk_rcvbuf. It returns
-0 when:
-
-	if (free_space < (allowed_space >> 4) || free_space < mss)
-		return 0;
-
-Take sk_rcvbuf = 262144 with the default 50% scaling ratio, so
-allowed_space >> 4 is 8192. Say charged rx_list records bring
-sk_rmem_alloc to 249600. Both the admission test and this check pass,
-but free_space is 6272 and the advertised window is zero. A large
-rcv_mss on loopback or jumbo-frame links widens that band.
-
-The loop then continues without draining rx_list. With
-decrypted + copied < target and no complete record ready, the next
-iteration sleeps in tls_rx_rec_wait(). The peer cannot send the rest
-of the record while the window is zero. The rx_list memory that keeps
-the window closed is only released by this same reader.
-
-This affects two cases:
-
-- async non-peek reads that land on rx_list (kvec callers such as
-  kernel_recvmsg(), or records larger than the remaining len) with
-  MSG_WAITALL or SO_RCVLOWAT
-- a blocking MSG_PEEK | MSG_WAITALL, even with synchronous crypto
-
-The reader keeps ctx->reader_present set while it sleeps. Other
-readers on the socket queue behind it until a signal or SO_RCVTIMEO
-ends the wait.
-
-Should the stop test ask whether TCP can still open the window for the
-next record, for example tcp_space() against the pending record size,
-rather than compare against sk_rcvbuf itself? Or should the reader
-return or drain whenever rx_list holds charged memory and it is about
-to block in tls_rx_rec_wait()?
-
-[Severity: Medium]
-The commit message says:
-
-    Stop and drain when charged rx_list memory reaches sk_rcvbuf, so a
-    blocking reader does not wait for a record that cannot arrive.
-
-Does this check actually measure rx_list memory? TCP charges every skb on
-sk_receive_queue to sk_rmem_alloc through skb_set_owner_r(). In non-copy
-strparser mode those encrypted skbs stay queued until they are decrypted.
-The admission test in tls_rx_list_charge() uses the same total:
-
-	failed = overflow || rmem >= rcvbuf || size > rcvbuf - rmem ||
-		 !sk_rmem_schedule(sk, skb, size);
-
-During bulk receive with a slow reader, TCP can keep sk_rmem_alloc close
-to sk_rcvbuf. Either check can then fail after a single rx_list record,
-however small rx_list is.
-
-Async non-peek reads that don't use zero-copy include kvec readers and
-records larger than the remaining len. For these, each failure sets
-async_retry, waits for all in-flight decrypts, drains rx_list and starts
-again at recv_again:
-
-	if (async_retry && err >= 0 && len &&
-	    decrypted + copied < target &&
-	    skb_queue_empty(&ctx->rx_list)) {
-		...
-		goto recv_again;
-	}
-
-Wouldn't this cut the async batch down to about one record exactly when
-the connection is busy?
-
-The synchronous MSG_PEEK path goes through the same post-add check. A peek
-can therefore stop after one record whenever the encrypted backlog holds
-rmem at or above sk_rcvbuf. The testing notes say the async path was only
-reviewed from code.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Still,
-the new stop only covers records that go onto rx_list. Can the async
-zero-copy path still pin an unbounded amount of unaccounted memory?
-
-Consider a TLS 1.2 async AEAD (ctx->async_capable set) and a non-kvec,
-non-peek read where to_decrypt <= len, so darg.zc is true. For each
-record, tls_decrypt_sg() does:
-
-	if (unlikely(darg->async)) {
-		err = tls_strp_msg_hold(&ctx->strp, &ctx->async_hold);
-
-tls_strp_msg_hold() clones the TCP skbs behind the record, or queues the
-copy-mode anchor, with no owner, so nothing is charged for them. Then
-tls_rx_rec_done()->tcp_read_done() frees the originals. sk_rmem_alloc
-drops and TCP reopens the window, while the clones keep the pages alive.
-
-Zero-copy records never reach put_on_rx_list, so the new rmem check above
-(inside the if (!darg.zc) block) never applies to them. The loop keeps
-running while len > 0. async_hold is purged only in
-tls_decrypt_async_wait():
-
-	__skb_queue_purge(&ctx->async_hold);
-
-That runs at recv_end, or on -EBUSY when the crypto backlog is full.
-
-Could one recvmsg() with a large len (up to MAX_RW_COUNT) pin roughly that
-much encrypted data outside socket, tcp_mem and memcg accounting? The
-iovecs can alias a small user buffer, so the reader's own memcg charge
-stays small.
-
-Repeated over several sockets, this would cause the same cross-cgroup
-global OOM that the commit message describes, through async_hold instead
-of rx_list.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-tls-rxlist-rmem-v5-1-eae844a31dff%40certik.com
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
