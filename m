@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403049;
-	b=l/+MWuoj8Xr/Pig9l5By6OOW7EMD19SrrBvZellmeH4ujoyxV+r7FAXFn6EpLeWA9LcR
-	 nEP/V6X2+8e/nppZU3w4z4aQdvdBfWkRE5cBFw0364HgVEbe85SbNfMXHf2kLzoVxU0Pf
-	 mm+YJKJeHjanfTD16uzwmRqaz5bMl+KfJ8uMJrLu/Ox/d5sYheS7VZm9RistonN60qnx8
-	 ldT6hWLpD2rnSByQxpLoPxB/wBcKkjT7xW2JoUMUCCla3xiQG5voIux2V6x4Rjs0s7cOC
-	 J7kg68SnzK8w8n+wGpGjsFbOs1r4kaCQ5lrbQ/z7d2w991U0xC+ymvegGfTlxiBZfMQ==
+	t=1797403050;
+	b=oDxRLlfues3X0ikgYfMg+zBNyS6uDyQmb9OXbV+AHWaib0f2/BO5QM3E7HuKif3/uk7q
+	 Wjz3cAXqDsqVEbplXWuyCLjGt1De/CrFcJ/A8Rr2G0BOcgKPRfdHfg/AerIViDODyblYK
+	 IkuHUJV5ABJLhhr1jPvNqinVd8oYsmCrhsl4O+cGgz9CwKtsKgHh7mwvjrQgG8abV7R5i
+	 0oS/aeUGbaijiH1VIBoQfk+R8ZJIvmKsxMhp4Hf7Su8Zi8oFtKO9vAcXES9bg5WYUUcLF
+	 lAxu9Kh84OOauliZWuUsDuT4/jiQVlfxWf2PeAJAU1DUJq6tY1stxHkuj7Z/C5Hsw/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403049;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3IzY0OP3WsX7mPT1Oh7kVjy+YKbzW9TXYxvFiYFUWoQ=;
-	b=HV7jnSIxkGeYEh1fdx5RWReOCsCzguZvaOVfVILcMxtgorrT03gu4b+gnmzgMLFJee75
-	 +EtnvdibPVy+8Af8+6/0aPhpxj3BoyGn7+fmqyPYQoG0bdgtbPI3y8bD9RCdkcOHprFY0
-	 URNLawNGcx6aVawslpHCBEnUF/rbuKylwf1uDHuzFgVYRY5RE9vh3zWzkrbTuVWmp4FCi
-	 QqrlUB0BTaBRrMe3lYiNVKJNrfeuVyN7CCC+5C2clB+4W+R2oRVxIuSPdCFkFABhGuz+5
-	 FdQU1rH6w+R3O+sTZ5iwXUHfHbFnvYFtvayJrwSaZYKrbYL5z4aWzE+RPwjVRmqhrGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403050;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
+	b=tBeo9EkzeP218eRjRrAg8uC5Gnq5d+1S3L9xllejnFkHRdYEQyk8qRUuDTQw+fqr4cYo
+	 MOG4de63jWNj60nTU3L20MM+2ABrGqOKbhjcTZlzDSuf6ipWZtCNtR14rBDrEZrg3oVNU
+	 agoDN3Ry7dVIOTHfI36FnxckdZPOmI2JgNg7o+jEGb8B9a8OlcszCq/CCpX3PGie8k8F8
+	 75vkyVOBoWBDQ1tPtBBcfWKZku5S0PoJYkWWnyswM8KIyg3jdrWeUrCh4JdhokM3Dy6mf
+	 rEvT7mkQY5LJMG625z0E+X1Dx+Fn+EIyIax7YAj097SSapSoI79OdYn00rYxHa22qNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bnK/LFLS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2rJ+FL4;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD61606A32E
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8349606A327
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8349606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bnK/LFLS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BEB61F01565;
-	Wed, 16 Dec 2026 06:37:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797403048;
-	bh=3IzY0OP3WsX7mPT1Oh7kVjy+YKbzW9TXYxvFiYFUWoQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bnK/LFLSgyy9Pd36GdEA89xnQUGG59vzv/4dXtPYM1I10EP88xKpqiO6ozMgO5suB
-	 vkgZSQPrWNU8zTcA/STYlkyx+fMC95r7IoHhMdU71Jmk/GXl6Gzfy/moDDqCPWZ2eN
-	 L2IU9vXEBfAtIlgv+VowuwDO1WX+9ZYDmHwp+QJEP3vqvM38Xv2uO1xu/M1fZ0X57n
-	 CcHL7UqrjVFhVz2PYz0DcRhKYiCvJYuwkLHsdygOj+f6fKiN/PodExbtp8ocITcUdn
-	 GhUCPT7gUHKcSH88emfNvVuODYslgERYhhODRvUTJs5h3yVMcktYUoZYMj7FpX9ehA
-	 xJIZU3DJSS4kg==
-Subject: Re: [PATCH net-next v11 09/14] net: ethernet: cortina: Recycle
- claimed free queue pages
-From: netdev-bot+sashiko@kernel.org
-To: linusw@kernel.org
-Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
- netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 06:37:27 +0000
-Message-ID: <179740304769.3136.8810075831105163948@kernel.org>
-In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-9-ecc01681f695@kernel.org>
-References: <20261213-gemini-ethernet-fixes-3-v11-9-ecc01681f695@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2rJ+FL4
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1009415f8f.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:37:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797403048; x=1798007848; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
+        b=d2rJ+FL4dFGm9aVSamCdCtGvfPrBz9fbvJ5QRouDRKtpN8AQDkXqrVQasJWMZfLf5H
+         aRL+KnYHaO8fte3YNimfUiPLx2LoltpcbG66XqAG5K2uA+LNoMyU4aUposihINkZggmc
+         nOqpzUcRux7M7oiVXOIJDmtKnvZ2+zkdBl0NVxIYstSakARQpaGlZXvL7d6xYkcTarlZ
+         29GIfvUeJXBJiMT8fr28TBRP4sYAYoqJduAAU0vtancO0uutssGy7im/ZFZsIFw/sSiB
+         DordAOafLMBXGECIWL6nxcScX1duyLXEKeBBOFeo6S1R215qyjjZSDmaJVNARO68AJgp
+         tWGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797403048; x=1798007848;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=H4mXCR/5lpHEPHZuCvvDeGU6ZMJZqYzldukf976XeKw=;
+        b=GdaRxpMsvd3w+rntegjg61nDmxdrM/rFSrZfKEJBUNs9EB2XADx5RijitYjqBZ4bvn
+         7H1+YY6n7GbRV+dRR2VTLJWgJyR87CxIC9S0NfUfns3UOHV7V7/ikzfdUHqI7rxvThW/
+         b6SlJWo/IYpkDzqMG2rkIU3QNCFmDurDBbc1vD2sjuNUEHIAzEIkSUs3D6zNHvOtJoY/
+         CGOSf4Jmib6+TYoL2wj1x6tM9lT1/tO8Jf1ctqpx6lfL6F0+XJxiPhp+9T1P66JsAkgt
+         3SY/ViUA/HNoBIgCykXSNtwuRWAFS3nezCzqZl3qdw/Yntn29NUBWn2ZleXLuE2LtaIa
+         D8lQ==
+X-Forwarded-Encrypted: i=1; AL+hErGhTznC+L+4wNqGdmJimEjFHLZHOWyKRWPFVIRmFJB+nc2YPVmg1Zg8PwXY5n7NU3X9cCJw0w4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiS6fJnEP1QH4NuOTKxAEYsk+EsgHT2pJ3bBs5iwl6/W4kK8ne
+	7TnpjQN8luEUcsyI53HZ8Rfj0p5KmDeTB+LQ/hdhB3+YXY19BdImA4Jr
+X-Gm-Gg: AZFdTZcbzgiUSe6h44+QZm20bvGsTDHgwJm8mzGyJW2JVCTxkJTL2AL33KyMAEsiTDq
+	ewe2dlMu8c2zS7SI91wol9xTenQiQ3EPHd05X/JYE7SI6GDRdGphoQkMwkdVdWMUesvep5cG0ok
+	ugYp3Pw5gDdWGwY+84niEj+CcoZYb9mmLJ9s5W5D2eNlI2SA0bBRRBMrwG9jQAhC8hQ7Rn1H3Jw
+	ZeJim4FF1F2yUaAuJd+UtMFB2g6KD2ZBwmLPKveSAEY4mMjF5wK8xoA8crnd+80MQL8M19GsYpt
+	GiSTB3paxzj+TVgrm0jTdzZ+XSiC2vlVjOCdZwQ6oxBGD8RzenA2d5ssQPoJ/ejaiNgUMdEMkST
+	AlZ6B22rjhh4DHaOCCfznom564Sd/lFteU+OKxe33zPGuocpQPSrVrKmV9ipDD8E566d/9B24+g
+	8xE6NaNjl96xNeaIrxwMz9jX8er6ensq5gNZONbbbwcj9SqOck1n103cyEq2oTfRLHfyQYMaBTX
+	45ddUW71sgvA7kn8n5Wsgoef66eFC0vbbxA5qdxVwskoWZwp9FdduKmM20nteezv4vSXXzo5V1b
+	/2GBcb3oGgfCd/XqW6LsZacWajgS4g8/55tOHgn03IkARPMgF7fBO0+tq3uaV425oxP7gUCHFTl
+	uHL02JgUWCmuklg9r8lFl9MSNLw4RbPHn9jK3Lymzok3+UTu9nAlJwhE=
+X-Received: by 2002:a05:600c:a47:b0:4bc:13e7:f9f with SMTP id 5b1f17b1804b1-4bd936cc78bmr22603215e9.23.1797403048164;
+        Tue, 15 Dec 2026 22:37:28 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm135870945e9.8.2026.12.15.22.37.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:37:26 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH net-next v2 0/2] net: airoha: npu: add OPP table
+Date: Wed, 16 Dec 2026 07:37:10 +0100
+Message-ID: <20261216063717.1771359-1-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,90 +107,27 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+The NPU can scale to different operating state from idle to normal to
+turbo. Attach a passive devfreq that will scale the NPU frequency with the
+CPU with the use of OPP table and opp-required properties.
 
-Low priority / nit picks for your consideration:
+Changes v2:
+- Out of RFC
+- Add documentation patch
+- Make clk optional
+- Drop redundant dev_set_priv
 
-- [Low] The commit message for "Recycle claimed free queue pages" gives
-  only a performance reason for the patch, and no numbers.
+Christian Marangi (2):
+  dt-bindings: net: airoha: npu: add clock and OPP property
+  net: airoha: npu: attach passive devfreq scaling
 
---
-
-net: ethernet: cortina: Recycle claimed free queue pages
-
-After all fragments of a free queue page have been claimed, this patch
-keeps the page's base reference and streaming DMA mapping. It tracks
-those slots in a new recycle bitmap. During refill, a retained page whose
-refcount is back to one, and which is not pfmemalloc, is synced for the
-device and posted again; any other retained page is unmapped and
-released, and geth_fill_freeq() gains -EAGAIN retry paths for this.
-
-> The preceding "Preserve in-flight free queue pages" fix releases each
-> mapping after its last descriptor is claimed. Refilling therefore
-> allocates and maps a fresh page at line rate even after the network stack
-> has released all references to an old page.
-
-[Severity: Low]
-The only reason given for this patch is avoiding page allocation and
-mapping at line rate. No measurements are included. Is this patch meant to
-be a fix or an optimization?
-
-Two earlier patches in the series tell backporters to take it. "Correct
-free queue DMA mappings" says:
-
-    Backport this change together
-    with that patch, "Preserve in-flight free queue pages" and "Recycle
-    claimed free queue pages", which complete the mapping lifetime and DMA
-    synchronization fixes.
-
-"Preserve in-flight free queue pages" says:
-
-    The following "Recycle claimed free queue pages" patch restores
-    recycling independently of queue position. Backport both changes
-    together with their prerequisites, ...
-
-After "Preserve in-flight free queue pages", the page lifetime already
-seems to be complete. geth_freeq_claim() unmaps the page and drops the
-base reference when the last fragment is claimed:
-
-	if (!--gpage->fragments) {
-		slot = gpage - geth->freeq_pages;
-		dma_unmap_single_attrs(geth->dev, page_mapping, PAGE_SIZE,
-				       DMA_FROM_DEVICE,
-				       DMA_ATTR_SKIP_CPU_SYNC);
-		gpage->page = NULL;
-		gpage->mapping = 0;
-		__clear_bit(slot, geth->freeq_page_bitmap);
-		put_page(page);
-	}
-
-The only DMA sync this patch adds is in geth_freeq_post_page() on the
-recycle path:
-
-	if (recycle)
-		dma_sync_single_for_device(geth->dev, page_mapping, PAGE_SIZE,
-					   DMA_FROM_DEVICE);
-
-That call is only needed because this patch now keeps the streaming
-mapping alive after the CPU has claimed the fragments. Does it complete any
-earlier DMA synchronization fix, as the "Correct free queue DMA mappings"
-message suggests?
-
-As a result, the second bitmap, freeq_recycle_pending, the shared cursor
-and the -EAGAIN retry paths in geth_fill_freeq() would go to stable as
-part of a fix, with no defect stated.
-
-One possible reason for stable is that the old driver reused pages by
-queue position, so not recycling could be a performance regression. Could
-this commit message say what goes wrong in stable without this patch, and
-include some numbers?
-
-Or could the backport notes in "Correct free queue DMA mappings" and
-"Preserve in-flight free queue pages" be changed so this patch is not
-listed as completing the lifetime and DMA sync fixes?
+ .../bindings/net/airoha,en7581-npu.yaml       |  5 ++
+ drivers/net/ethernet/airoha/airoha_npu.c      | 60 ++++++++++++++++++-
+ include/linux/soc/airoha/airoha_offload.h     |  3 +
+ 3 files changed, 67 insertions(+), 1 deletion(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695%40kernel.org
+2.55.0
+
