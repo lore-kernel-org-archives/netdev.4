@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428231;
-	b=hLanHnqXOulj6Pl73mv4W3As+wPv0NuZka1PN353Z2/QZW2mOn7ijDlmWwHpkX9Qiz9/
-	 aoH/fiW07AQdZkbwlNUIIkgWYQR19MtGaYwf7o2sgCp4enGl3hIIb1KB3AI1cJ93LOSF3
-	 RneopxOAxAfshQrSH/4OFqSc2Z6QToG9mFrc0L0r7gzswrNLXZJ06e4lbt4F5Sc3wpMo0
-	 pnwVqLStfBBolJ5rghw/Lqvm+9rXDnEdbGYbBkSQfbOAiFSAkrZ1iiqkSsdwRiqULxAWA
-	 yHQNzEUyjWSNZ0B1/PryJfYXy5l+fBnRoGsLAKH73CufswGhywOEvKdMuvOup5F1vew==
+	t=1797428485;
+	b=FmRdIn0rBxW4ufc3k7F2ra7Wxp/BCtxnhyM9vTPzYTvPcrE7bkYiX6Nrf5FA9eDsFV/v
+	 9q3cs5ZRZddy8phojzalrpdGRjBr9M3cCwmnbsRfIvfS54k/8nbhrZc73zln+hyWe5GzW
+	 z8X4lbtDRqV1IfRxqbAwX3iDR1o5CGdv7sq13RC+JPtmeQbo4Ys5/sSIBAUfE+yPfxoST
+	 tLDvZqIQsACMG6VEm/WwJIYJCjPz3YfVmo/G0aUFbxVzXP3VoPgwFPxXsqng766ATJurT
+	 lOUcjKzBUi1VwJd7X6hhDstL8b6V5AlJkkj4tjJlu3YdhARzElFEIvlQmxlMmNJgeOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428231;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YW2iPZmr1sM3NdggGlTw5FKWQ8f1tT37Y6iqkFchWHQ=;
-	b=GncndcYunltQsKk0gvHG/QVKWc5sVfIMpENmorLJwXlZHwjR1lwKWc0BgRq5XIlLqwkC
-	 yCTxLwHvKjGeyLG+lQVem+ZdFBKQ7cjswOSLc16icgITq8tcCkYtA/F7TBBmGalUBHWzm
-	 KJgDDZz/9SdFN0b7jWhIuByaL0es4yRXXSZ8nZUW2dUyHOsIwdDsYPNKJ4HXwEpwG5HAw
-	 JuX8wUeXARedtEZdyut4XjJGFHqzaN3aqufK2uX+S5W0GgkSQkBvGGNmS6UxDpHlYwof5
-	 HuL0m2l7UltZbmld8Yumlqf453gIkljs6vBLC0Qpn5uyrenSedD5EzYbMRu4fFJPMSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428485;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:Mime-Version:
+	 Content-Transfer-Encoding:X-Lms-Return-Path:Subject:Date:X-Mailer:
+	 From:X-Original-From:Content-Type;
+	bh=FA7vVk1B+kFjhSL11dksDRSP9uqw+bu+6q0DIvMU1Ds=;
+	b=xWcZiyMxe/ItsV82nShhWg8ojiYsczU5XoVkwEFcHAG2N5nNoCRORX737qWeTKLxOUmQ
+	 GIdRKzY3Gk48/9ljxnkSB0V4AXnEBbEuOy5L8Vz+OlKi77FUuniE4FKUEstKcKuIS1fVI
+	 yAn1VcC8n6Md1XBFHDezwSsYO1ZYTFyBPrJJJt0N2XTrIaq7t0az5TZtgS2qNX+4uNO7/
+	 Y8jmItuqADAKhSBL4WE4PnGAFhQjPG23sM2RfDeyFSuQphb4iNpuz1oWgjilkC06ctsex
+	 lkVHqp2I5Q2Mfnhh0bN1Ean0jhEv1qKibAaKLlKhnqWbdNkhyQYdEOdKD/FDr7Jdlrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=RnCfyj9t;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LA1cZFO+;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326E5606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:37:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C756606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C756606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=RnCfyj9t
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=YW2iPZmr1sM3NdggGlTw5FKWQ8f1tT37Y6iqkFchWHQ=; b=RnCfyj9tq27oL3U0ngwoyjwr4N
-	5mVh2zYW5Ml6e0Th/Tr6mNk+yyGokeFFnkDfeFtxSgg4UGkLm9J7ADcOf9u787lTqiYv9roBPManQ
-	C72vp+Cizifl4/YyK8c4CPsBBtqCdqOLwHHkjYVy3lFDYg0Xjo/ZUQrxWufAavzpBk0U=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdpBs-005UvZ-Cx; Wed, 16 Dec 2026 14:37:08 +0100
-Date: Wed, 16 Dec 2026 14:37:08 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Uphold Justice <justiceupholdyqm@gmail.com>
-Cc: Luke Howard <lukeh@padl.com>, netdev@vger.kernel.org
-Subject: Re: mv88e6xxx: ATU devlink region snapshot can write past its table
- (code-level, no hardware test)
-Message-ID: <3e1c7cea-10a1-4018-b6e4-7e96ed04999a@lunn.ch>
-References: <CA+TLk-61DEen-uLmZv4em9-AGUsBpvf80cuQw8ani6pxcCmvrg@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LA1cZFO+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797428479; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=FA7vVk1B+kFjhSL11dksDRSP9uqw+bu+6q0DIvMU1Ds=;
+ b=LA1cZFO+3AxOrbEK7uLUY8wFeleSw7iAyLIxXU2OLR30Yqv5QGZsbf4iD4FeP0rcU7mGlt
+ vm4C/s3gCM8jr70YUOpesEPJhqtCr0qPpmfQjIHR08dfizQwCUlVRawOaYHLT20sFx69VN
+ JVF067A+MKDA4lijqFpKmjfYCkUbzBvaJSmIQql1jpyxATkk0n6Zq0/ZyaraE3TtBXHCDr
+ Q3a34bvYBpbV1gmZMgKrDfLFYxFAvJZLixJrQ8M0RjMwUMiXazfP/6wQxeOSykxm8yF3Oi
+ BcDrtu2SJ7aM5txGm4FWVMmSoNSULk5KaykbQCf9Q6pDwrZbdc7JNKbHTaAs9Q==
+To: <netdev@vger.kernel.org>
+Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
+	"Willem de Bruijn" <willemb@google.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Message-Id: <20261216134050.9165-1-zhaogongyi@bytedance.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,19 +63,90 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+TLk-61DEen-uLmZv4em9-AGUsBpvf80cuQw8ani6pxcCmvrg@mail.gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b2294fe+228101+vger.kernel.org+zhaogongyi@bytedance.com>
+Subject: [PATCH net v3] net: reject oversized heads in alloc_skb_with_frags()
+Date: Wed, 16 Dec 2026 21:40:50 +0800
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
 
-> Andrew: understood that a report without a patch tends to be ignored.
-> If Luke's patch is still queued, I am happy to test or refresh it
-> against current net-next at the code level; I do not have the
-> hardware for a runtime test.
+alloc_skb_with_frags() checks the page-fragment capacity but does not
+bound the size of the linear head. An oversized head can reach
+kmalloc_reserve(), whose pfmemalloc retry does not set __GFP_NOWARN.
+This can trigger an allocator warning and panic with panic_on_warn.
+The original TUN warning was found with syzkaller:
 
-Lukes patch is no longer being considered for merging. We only look at
-patches for maybe a week.
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
+  Call Trace:
+   kmalloc_reserve
+   __alloc_skb
+   alloc_skb_with_frags
+   sock_alloc_send_pskb
+   tun_get_user
+   tun_chr_write_iter
 
-Please work with Luke to repost the patch.
+Callers can request oversized heads by moving payload beyond the
+page-fragment capacity into the linear part. Fully linear requests
+also need this check, including those from older AF_PACKET code.
 
-       Andrew
+Reject header_len above SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE) with
+-EMSGSIZE before calling alloc_skb(). This accounts for the aligned
+skb_shared_info and avoids overflow when checking an unsigned long
+header_len. The common check covers tun, tap, AF_PACKET and the other
+alloc_skb_with_frags() callers while preserving valid paged allocations.
+
+Fixes: 2e4e44107176 ("net: add alloc_skb_with_frags() helper")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Link: https://lore.kernel.org/all/willemb.2a642f9c61714@google.com/
+Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+---
+Changes in v3:
+- Replace the three caller-specific v2 patches with one check in
+  alloc_skb_with_frags(), as suggested by Willem de Bruijn.
+- Use SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE) as an overflow-safe head limit.
+- Use the introducing helper commit for Fixes, covering older LTS trees.
+- Rebase onto net commit a219d9ce3b85.
+
+Validation:
+- x86_64, GCC 12.2, allyesconfig/allmodconfig, W=1: full build summaries
+  report exit 0 with CONFIG_WERROR=n. With CONFIG_WERROR=y, full builds
+  fail on warnings outside this patch; targeted rebuilds of skbuff.o,
+  tun.o, tap.o and af_packet.o pass without diagnostics.
+- x86_64 QEMU/KVM: non-OOM oversized TUN writes change from ENOBUFS to
+  EMSGSIZE. OOM summaries report baseline WARNING/panic and patched
+  exit 137 (OOM kill).
+- TUN/TAP normal, large and GSO inputs pass write-acceptance and driver
+  receive-accounting checks on both kernels.
+- ARM64/ARM32 (LLVM=1): skbuff.o compiles without diagnostics.
+- Selftests: run_afpackettests PASS; tap FAIL (0/3 passed); tun not run
+  (binary unavailable). The specific causes remain unverified.
+
+v2: https://lore.kernel.org/netdev/20261208064041.21819-1-zhaogongyi@bytedance.com/
+v1: https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
+
+ net/core/skbuff.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8ac7ad1378a1227699fa26c3c204b4dad251c2d9..76ab0444a7097402fe6f15037b8161069389fd94 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6964,6 +6964,9 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
+ 	int nr_frags = 0;
+ 
+ 	*errcode = -EMSGSIZE;
++	if (unlikely(header_len > SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE)))
++		return NULL;
++
+ 	if (unlikely(data_len > MAX_SKB_FRAGS * (PAGE_SIZE << order)))
+ 		return NULL;
+ 
+
+base-commit: a219d9ce3b857f5ee15fd9c410213d24e78a56e4
+-- 
+2.39.5 (Apple Git-154)
