@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442238;
-	b=gkcsT+Y/zUb5RHUV6SSXuVGTdBJOQBNvAzTMKWlTkA9SM5DGWI6nIfwdk0qU0EP29h3p
-	 Hwfi5sT2JAcOp+r2X0xzRV0sQ2QrF22YzBLDNdJAvUEmVpDkIpFeLjyJ55jN5bxmxjlyP
-	 Rx7mT2ATQx+ho6A8fZUKosl014b1yweLBG6izCOgDbXo0P699dxHM0oXpXwX9pott2pVT
-	 uo5siv2v+1h6aPY8RbWMw5wLRkTP48IiRPmhlJ4nOJkwB5T/LPs0jVCLwTtETFhvpa5SU
-	 6pRz7+OrNW7yhUndQNTpIzE8tuxvIL4WyVaVsYMof8uUJHROyCsBHVkwwk/T/VH8f3A==
+	t=1797442425;
+	b=q1CvYNJQruT+RapBuOy8pSEvlvUC8kYgne9RNLS5YLcTxYIN3ZQFeLIZl3+Uzhw99usT
+	 Jm+g+4SsXf7k3rOSQbmhFsHCs0PoWA4TSVOQ1dahfvuSdYtsRtv4G84/NL/UdftyUigbU
+	 aHVgDwu/3jrJcxbJSzp3ops30ZbNDNlgLRwUQ68g8twIn0zrg3H4GV2MNE3q/R3iF1QeJ
+	 e0s//I6wWN9PZYG8cokfqWQ7Az5Q/xn2weBFRtvDvtOB9bFhSoU4uEAh54MfdGNUbBTII
+	 NRKcwQj+tPQL1kRhOUphtsRx2pSEiKFWObGdGlouhMC4VOviIAw2VG/6oQTgT2YA8EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442425;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
-	b=j8H1Tu9a4yHydJRoA44T8qK/UrNRBi8S3fNsz3Sj5CAD9+7mXWJBF+ER4PcLPQMVbu1D
-	 PTlrhLsWd0F2+LhuxWsrlMX/GHd1hgYbXDJLWfEW23ZhXHGeU929FdDED6P9HnrEpKZ1u
-	 0E9PvuKqLmjk04P+WVUE+IWtlHim1NihN1xDXssm9kFLE4A3aQBtzC5vkFNCKIQu27ZU0
-	 zSdNg75NPf9JA1Axhg1CGXrUN30iZxYg3E9iuUhp7Yc6fwOUh8WVDF6H8VYUN0gglxceS
-	 hO7QJelV5NEgxshtKlxEly3AkJdo578xg/Ehy1jGgP4Su9oVG7XEaa/MnKLLyzVnxYw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yW6VVr+CTXV+a/xonsS0NzfVFhYgGywYD5e0Epl1Kl8=;
+	b=ZxpeKqWX/QH6Cg8d9K31UKN7VWc2zKl4tgZGvrlRNa+P4NWyomACeCMpkCwu1xFVtnyJ
+	 bsKldbOLUVq629elFcP1eWwx82BD+oW4OL4pta4SwNPviOtMd2x9ffrVF1dPWMQ8KT30Y
+	 44rYihvhw6j9j0ka1hcZp3ZN/4gD5SklU89dSDx/qZS25vOzflUP8daECODFNQ+KEBMrH
+	 akJI0aV+XfQjQD3liWmivfCz8FOEwXZT92vW0lIJUTXa5NWvnRWKZhlDtCVIRXBC+yfH9
+	 vOm+muGn2fiaxHt5GR2dQ7b4+huWeUrO79LVer1UN0oAp+FdhbwD3dHNtecZEeUwujw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUve0kmG;
-	arc=none smtp.remote-ip=74.125.224.139
-Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Nyeb1/Ym";
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EC3606A326
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EC3606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254A5606A326
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 17:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 254A5606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUve0kmG
-Received: by mail-yx2-f11.google.com with SMTP id 00721157ae682-8b35e6f613dso5223567b3.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:30:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nyeb1/Ym
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f53ee71e36so100185ad.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442237; x=1798047037; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
-        b=DUve0kmGhpdhmQfwMx19Wc+xsbBoXnyEw6+OXbnDQRlHfBTRIyGe+5RP0tiTp2HVAe
-         1YNDnmGUJzFRhU92dt9oPkUeJDCAkcaJ+RUVQE0LI682xL/PRLYaLpBjvztxG/jvIZqr
-         Pn8tISheFqNI/H8+BXM67hiLjcvM4baOesAUFW8CDs3G9oUOnnJnq4Q2y6TICiuVGeVx
-         c7dMX3WN03AMoU3HGP8p8ku93Y2NxHK9BMk7B4KyL8Ll5PGUUtZ1LacUQtwVQ0uJnmsR
-         GrI2Xz5XVe8MBTIJuRCbxenGUAJk4h7df/E8edMNyh4VSLVp1HxfrL82eqvnCmdrd7Go
-         m7zg==
+        d=gmail.com; s=20260707; t=1797442424; x=1798047224; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yW6VVr+CTXV+a/xonsS0NzfVFhYgGywYD5e0Epl1Kl8=;
+        b=Nyeb1/YmFmDHuRgC3r3egMtPIRxFgoxdIWe9nKhEnJJMP74xJbosMrDpvT5m/9wZpk
+         RYNW5w+DBnxtXjF+YOZEZQPVPbIZDSS5DZUuAOnf0Z5mBqQsQt4tdxUvmU8qQEoDQFVr
+         dIVWBs72xHq6waFt1k6Q2U1pT6kqbqTnxHtTDjuTbaqHxjWVd+AbYGubay6cTtzxM6V7
+         fa0jh74NWchsgVSBlF5RrBNyPGJMAUpRr6GNpWzPRC9MS0/YgZChRQ+jU6ZzhaTulS6j
+         gGZ2uHAQme4HDcgWRzfENlMyIEGMy4hGAevR0zKlUlwsghOSjo/ZXr9vyhZ0fZn9ZqcR
+         oUqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442237; x=1798047037;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797442424; x=1798047224;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
-        b=cLC/G/NXVVV27sUcICG9/CAKSDgJ8VFPzkGVoTkDOirKBOt+oEiEGFgG6+yw2IIlhs
-         yqP4PuHTKkBx8ZknGEfUbCy7TBpF5WlKVYUO6sn9BHZZANg3eA0nN1LNuI6UqnKNcZYB
-         UzbBISNgb30rWZzCX/LDW16p4q+74smZMH3gdxs6Nr+5cAUtK9tUX1TiXD3x1RtU/Shl
-         L7e4+CjHTa1hUPYvHMSLdTdMTltnuiGRzNDU1PpW5b0UI6nNoUzKJfq5f+C/vC/YH2Ef
-         h5wh4vdgH4laJXktuf2Okzhs+k8KA1aZ6lKdfJrpOt44TTv/e5G36b9wuoeBTRR9i2cB
-         ihHA==
-X-Forwarded-Encrypted: i=1; AL+hErHEa2S6A/rohjjBFETypD8S9pC3277I04B0vpzplClcARvmVib1SvpIeNmOTzVwfbgk0hq+xcs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbf9EPz9ERMZxybsbOcuSAxm4X1naIgluDEjf+s1Vz5ZF1QA5c
-	vKp0xr45P1OMfA7MSUGbkwhCUml6dYuUMlmIiA9P3i1iCiLZKjvieWzN
-X-Gm-Gg: AZFdTZee+z86HPthQQuyZThSNjAdfG/k2wef8QVZt5VFA4LirdkaMDLQZ9owLGGv1B0
-	Y/UUvjmv8PN8EiNudnJ165xYsiCYAjaDVX14CJjLgVgJ74f1Z/Iv+lqa0DomtBGeXq8dQR4Yn+t
-	Rl+YJHXYgmBOndpoWIzCBltyr0j+Z3iaUnI4xz20/vePj4W9TOSDyD8vqR+ZUXdfMhMoDyCugJg
-	MviQNCXmX+6Si5mfznXwrGW+UBS2uHalMthwlKVdibDCoVPXj2Isu5LO8RptEuiL4OzH0YuDR6g
-	aMoCgLgHQ+MwEvhmFghmHdpI90aaFHsdzINlXHTqtmvxA8HBZyMO7Anc1PaMeWRt7xwlrmPYka5
-	tOhHefXLlos+oozeVGVsVfOsrpYeOJ4sfEcgkwavzqfiIM8kyRFdKNbJzP8KwcitMoTVFP5blu+
-	rtLMwbgFDDU9WNmGIzKktjAu2B2DKAboGDacqKqNsbOPY+kNXZDmhnRmmzTtn4RtZAnXHrdZWgP
-	ghE7kka7DMPaIK4IiW7jBJjXS3St30q/NXK04cDfxwiLmdCyRHgveAUpfEK7O16YRBaTMckhdoK
-	4nRS5aHiC5xSAKsaT9ISNZt47XFnvz40L3rgy62Ds/CdIbDfGd1Ezw1oxw==
-X-Received: by 2002:a05:690c:34c9:b0:8b5:f473:aca4 with SMTP id 00721157ae682-8b7bf2b8ca8mr13946077b3.61.1797442236693;
-        Wed, 16 Dec 2026 09:30:36 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a84834e8sm27092097b3.40.2026.12.16.09.30.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 09:30:35 -0800 (PST)
-Message-ID: <f37570a4-b336-4150-8688-a4e21ba058aa@gmail.com>
-Date: Wed, 16 Dec 2026 12:30:34 -0500
+        bh=yW6VVr+CTXV+a/xonsS0NzfVFhYgGywYD5e0Epl1Kl8=;
+        b=d8h//rL84qQyELP2oy/PeU8Uk3w2LXT4CmVeG28yfOBmWfSk9SUibliteGdc9WowB0
+         k2kty133qppGTwgO7RvO4YN8efXAzMxAGvlziQhMmLrcnHHWi1ZaLMR2bsmi3IoDi1Hq
+         0ikGPzgwLPJXBVjt1jDHuCpFoUGl5KhO8hYhoqhvQZhZgD9BvWG040Vh/FztN+sAO5I+
+         6NTz2FDo7EoC9GquaYBvdtpjKlTykxTP7bZlax+q7ghkDkSW7m2cS3BxStIuifu9ErbF
+         Tajvtoyl7G68TB4+ZL/Uh3xOdYyFz/8r6e03LLEYSE8++1wT8HbE1uQaCnPzwD4zp3RX
+         wrkw==
+X-Gm-Message-State: AB4q+uEct8/QP9PwA3j4/So7i262UgLc8Yl09sqobFV+/1HmznAjyLQJ
+	590g010dRBdp+q1c6UUJnO5Sqp0XBvqtK1Ez/ejRO8FJIhGCjSBgtAH9P/BZYA==
+X-Gm-Gg: AZFdTZdiHNOs/0N/EnczdKZ5E0NfbLARhqCY/vhfW2zROXCRaf9nS5Eobhsn4wI20of
+	pLU0koepH3ZT0mOJ2MffGm3x/HYtdQlJiQOyMEzEgcA8DqK4+KjzG6pW2NwO1IYlajnl0qto4R2
+	ZdDO42LyhSe3Tbsvi5ONxJAFYvVDOudtmWbyhkta7OewSZevJegLOi56wvO4dh/nYZb/r5Sea4P
+	xJYT4d1DLJG0jdgJKdNLsFib0G+SGtLdF7lrlrZNRw/GvYVRPxyd6qJjFkbK5fQsccbK+E+u+1s
+	litTmBJV73FHbPU1qnRqkv+e8/+nLSC2cnmOfu3UDeUK+oxcaJfq4tVctyiJaTLwP97vcbV63+A
+	5WERdzgYZLpZ1ai+VbueHfGIXryjvd0pzJsIESMOba1UBhy5KlsF76O623PfqhxRn9oE0/N7avU
+	Jz+izODeOc6BcRIOEqKTy7eebQs+bvv6oPPRTFh9bwFBOlloIHmBDgDb2yzLwjk2GsARtRoATPZ
+	doBb+7wbCMBYkrbOb7KdJNxfWyFsIhcLZGvbRKgbG1cJsu1xKxnIMRrYpng7HC3Nv824G/0tizV
+	PTGmpLj9MLrSKxwuOf13eADfEW1mWZDk4L6iHWJgJe6VUz0tH4LsDDGDV0zmIwLcxNPBCbjks+8
+	63g==
+X-Received: by 2002:a17:902:d50a:b0:2f1:70a4:7ce with SMTP id d9443c01a7336-2f52132bee8mr28162725ad.48.1797442424214;
+        Wed, 16 Dec 2026 09:33:44 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d11sm52497025ad.33.2026.12.16.09.33.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:33:43 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net-next v2] docs: net: fix claim about ndo_features_check
+Date: Thu, 17 Dec 2026 01:33:09 +0800
+Message-ID: <20261216173313.3128589-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,72 +102,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
- kernel TLS consumers
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, Chuck Lever <cel@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Hannes Reinecke <hare@kernel.org>,
- =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
- Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
-References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
- <ayLDQy1TI9W8IYS3@krikkit>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <ayLDQy1TI9W8IYS3@krikkit>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+ndo_features_check is not called for every skb that reaches
+ndo_start_xmit: pktgen in start_xmit mode and teql call it directly,
+netpoll calls ndo_features_check but ignores its result except for VLAN
+tag insertion, and skbs produced by software GSO segmentation are not
+checked again.
 
+The statement "called for each skb" read as if ndo_start_xmit is
+guaranteed to receive a checked skb. Fix the statement.
 
-On 12/16/26 11:58, Sabrina Dubroca wrote:
-> I'd really like to see something where ktls only calls the rx_record
-> op from tls_check_pending_rekey() (which would either abort, ignore,
-> or fully handle the RX rekey), and the tx_record op from
-> sendmsg_locked if the threshold has been reached (and that would also
-> fully handle the rekey, send a KeyUpdate and install the new key
-> together).
+Fixes: f7d7d7e2a53c ("docs: net: refresh netdev feature guidance")
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+---
+v2:
+ - fix the statement by only claiming "xmit needs check"
+v1: https://lore.kernel.org/r/20261210204719.1097647-1-mmyangfl@gmail.com
+ Documentation/networking/netdev-features.rst | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Thanks, this is better. I have a prototype that works this way. The
-changes in tls_sw.c go from 268 lines to 93. It passes the TLS
-selftests and my NVMe/TCP tests. v3 will use this design.
+diff --git a/Documentation/networking/netdev-features.rst b/Documentation/networking/netdev-features.rst
+index f9e1f3921f53..39d20158b691 100644
+--- a/Documentation/networking/netdev-features.rst
++++ b/Documentation/networking/netdev-features.rst
+@@ -83,11 +83,17 @@ bit in ``ethtool_ops::op_needs_rtnl``. The ethtool core then keeps
+ rtnl_lock held across those SET callbacks so the contract above still
+ holds.
+ 
+-ndo_features_check is called for each skb before that skb is passed to
+-ndo_start_xmit. Driver may perform any non-trivial checks (e.g. exact
++ndo_features_check is called in the core transmit path before the skb is
++passed to ndo_start_xmit. Driver may perform any non-trivial checks (e.g. exact
+ header geometry / length) and withdraw features like HW_CSUM or TSO,
+ requesting the networking stack to fall back to the software implementation.
+ 
++ndo_start_xmit must enforce hardware limits itself: not every skb that
++reaches it has passed ndo_features_check, and skbs produced by software
++GSO segmentation are not checked again. Driver must handle any skb that
++reaches ndo_start_xmit, either by falling back to software processing
++or by dropping it safely.
++
+ Part III: Implementation hints
+ ==============================
+ 
+-- 
+2.53.0
 
-What stays in kTLS:
-
-- the threshold check and the two calls
-- dropping a consumed record in recvmsg, splice_read and read_sock
-- a helper that sends the KeyUpdate record, waits for the encryption,
-  and installs the key
-
-> > net/handshake is built in,
->
-> But... why?
-
-It is a bool in Kconfig, and I took that as fixed. It does not matter
-any more: kTLS passes two function pointers to the ops, one for the
-helper above and one to install the RX key.
-
-> Since you hook into tls_sw_sendmsg via _locked, tls_device_sendmsg
-> will also need to get that type of modification.
-
-Yes. For now, the handler is only accepted on sockets with software
-crypto in both directions. v3 will say so in the cover letter.
-
-> Uh? There's one tls_tx_maybe_update_key() per iteration of
-> tls_sw_sendmsg_locked()'s loop.
-
-You are right. I meant no indirect call per record. v3 will fix the
-text.
-
-Martin
