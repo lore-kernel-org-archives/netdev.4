@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.22
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.69
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797448265;
-	b=m3ItyVBlFvpI9IUKLK2pXKX1G1TJpyuiMRf+Vsk6LF/TfFn+XAKdClOtkdzE8cVhv1/Y
-	 Tjg5+chnadYpgPZGyyg4GKfoKq/ee0IAqE09oFG7WZymNs0JTsx1R7hfFrS0hfijjqeWx
-	 Fk88ktfEsCNelWKJhypbBvVRZuiNIcOv+vv/8UMOyd3r99Fv+79Nccq5+HJ1DY2xqNzyi
-	 aID3t/m5XGIE85MYsZvTUoh4AV7Ki1VPgFGVtF4YWySi0dQCIm3AodpGVegfsdqmhb9FF
-	 f3h4J5pBKc0b5xLnjaLcGENuHaI31ziMyC1JuiGDvTZdkh6dH2lvr3hsX0N7LuYRl4Q==
+	t=1797448268;
+	b=YCcWxs7+mQRmw0MzRCYHJHWCSLnXap4RN+ZJPSac4vmNA1DqkqWu2BRrHbM76fAPaK4V
+	 PpN0NjsS7AhfrI+jkPeF/e2nQ74XgSRW8boSNIL+c6bUmQjckSe2t4nAOcZzArdDk/56T
+	 FzmENix7/raznwt5olyy+gAw+fHaNtosF+rd24joypOBw1PmfR9Y7Zn57Hdm42+BwpdsN
+	 Qr/oCHU39/6B735Swp62fgQLVr04r2oFTMdtKwr4RtPHgoMHLs5sq0qr6mMew1x9oHLIE
+	 rRybp0+xGpnhjCJmTANsuWEEvcBe4+CYhaM/CNqnFZcDgQlkxCWcwW8DjxGvFospwuA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448268;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=87o39f4Kt2HqgH0NBQZYyug0oUq2F0ZRM/01fPFmOzA=;
-	b=VoaUriCZapOydP72VmqdQsAhPaHEnD6bsLnXVNFoyTOEPXnkCXAKlGnZtvKTp3aPXYCm
-	 QpVsW7AIJyrKaOdEHfMxO1kVFfXjlDwdHXXrKeiVQ8tvQveMUYSmpxDwZkPK3qV1d/HYj
-	 SBKoZp74y7SI1p6nwDUTHwGkm+d69/q7YX3JV6zN3JH/Uqpg2K9iymJMLR3k+x5HXDb9f
-	 dfUS/jXmdTtaKZmkxEDVIGCCLfOqq/n0L5Iwgjv86+JulRO5cK10NJe9Gl3qrHKlK8bg3
-	 y3e0eeJxffpeK7GPHGhnDB+xcfU5mUqPV493DK7GpvIz7fZygNda+FxzKWyh5zl7y+Q==
+	bh=hx3swfEJro1EloxsYjAcXIwiJz4KJNvRcdQc96hoUhI=;
+	b=x//m1VrODn3F1ZdHPbqeX7AtG2GeO34fWyXh6PIjCEcNbdxTTONnvnQuWNTwGNA7mb2b
+	 DgDSSircZohehnSqecHDX8mnUabL4WQQv4j9TvgYejMbRGbUo5V/J3XAkEXpWXZbgt47H
+	 vOsjhxUxbXaw8srvVHpHtIKnlvdMxOT2x79eSuWrGMh3CzSUyyVrp/MF39gV2D9i8G4aE
+	 xJhhxEq5Y21ozFy7vEW0xY9+LjU6ylAUWk9PnTVQ2UvMX81YeL8o/SbEdjLsBaLX0d1o/
+	 /qYhZJNaZFuSFxQKGJeX1+6KXkaSKV274DE2fBc0AO8Ho8fsJrHztVDeYm7tMT6XaAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RpGCNDxA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.22
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011022.outbound.protection.outlook.com [40.107.208.22])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rjfVUS0K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.69
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012069.outbound.protection.outlook.com [52.101.43.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581E1606A680;
-	Wed, 16 Dec 2026 19:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 581E1606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2B9606A329;
+	Wed, 16 Dec 2026 19:11:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A2B9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RpGCNDxA
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rjfVUS0K
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aigNDx64Opq+mNuChV7LIEO/H7Hujb54eITXQOUuL8kkp++Ud0wwkk+gwpB592cgf5PG4KI2Br984gh911cXQU5zQSZysdNdzoe1IPvHO+hbZ1ptbLr/EQ9K7COxwxEFSINH8AX0HbHylc4X/UL8Z22rrTL6kWsnXSaVJMFjuDI0SVMkrkwUpJS4jocQ1aNuzagu1kDcuzDbNHcQUWw13qiw7MJEf/ssh/zafwVak5npzxrdwgqlJSmrFzCv/ar8AQxK5eBXvax/Np3rNrs7ncLfMgNYzM+Tr3JhJB2t3bjbkUgQ8uoQkqK1F4wsvND+onHcQ1AGFVzc3UnuSZC4gw==
+ b=Izj/P41WvYuJZNy56w3UFGI3KykTIe+cWvlnETwZYrLwrrjXFNUrt24LMv3PYAewx7CeQ7DpW6zFfhfaqrEM0bbueSt8SiuVzAKrbUpu6m4aTOeuijo+QCyVs8kXZMS3fU7ifjG1u4W3r2YHKslZnKY56RhUOsy0I2Nc8RN9vceFD5AiCqZE9lw81wWVaWszvhc2DwJwafYrRHxP9Pnr9fvG3dm2z65pYiq8hEyONdEEJbJ+dMLLp9R4FlvNoVffZIiNS1Tk0OKVzvO+hu5PwFA2ckZeJCJ+WRLvU4TDzGVs2+AhniwfqaIFX9nE9QvzDrom0BW/1bZFoi0RaPizVw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=87o39f4Kt2HqgH0NBQZYyug0oUq2F0ZRM/01fPFmOzA=;
- b=RsDIDoXABl/vRIVrZQhA4HbPGpG9TRJZYe0r18fuFCCo+YqEthgsC87gNoEbqX/ME9JprZtqoCjjUnZVsh53FdfEawei59ofcTwrpDtKKGPS6yiwp1+7yKoLY9R6ubzw8iV6lPwso8VLWWHYkKKDpcALmBaMF1mgGIumh4zOeCkmp3emuLjmvg/jklwBm6LoZkP5TwumWpsqwLmyNl96AmbIfQTdO3P7On7xvQFQJeQiLQNPRc3A5wx8yX9F/J9OrmPc8jyHRR8DE5ID6C3W1i3Hd/U614VwD3Eprqv+9s9K+vJTUpNHBS8uqCaeWocb9WthMzPyAUuw83+zHmMgGQ==
+ bh=hx3swfEJro1EloxsYjAcXIwiJz4KJNvRcdQc96hoUhI=;
+ b=G13m1GnRBUK6ZLNPIXw/vYjlRvGgmVzEpI59doAVpRuBblTyakSdKLk4V6qkBxMMVDFVyyQ52ZT41cJtExo2nmB5EMAB4CADh9HopTTf8uuXMZI4+bim9vsVbb9fv0b7e80LwVtcZ1LucxeHvITZkVpIG+BXTZsSQcQ3LdIrLnOR9qR3d9FxtG+GWZaptWyZpA7sFvyZBU/aytI39HpVsGZKqr34lLApQf+cWiG48mfPzGBHYCh59wikLsTh7mgZD7fDHpss/eF2FUFiq+nyIDcty65uT9nv0/9LX/T+Bs3aV/ywcvWbz1ogJvf9jmEvQiYzK6IEyrEdP0BKYNOHOA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=87o39f4Kt2HqgH0NBQZYyug0oUq2F0ZRM/01fPFmOzA=;
- b=RpGCNDxAncbdqSCSFTShjnhOtpq0/4KbAiuzLk2MoSM038O2YdYiAU267P19WG9PbMRwKe0API3arO7k3xz9DAKfF0zUcPVp7iK+Q5QYVOIMkL3ssPYgHIjMOZUSB0ZcgLFw3iYCxTxPQwoz1O2HFqupsUAHLiV3orbo+eXdF3swzteXWYWs/UfQui7AQZiQylbEFeqZ36/w2Vj3jMhmWp9Xep4agx39Mf5Ns5fxaLi+qBb4ZG7OHGRBSSHD9A6s+pjqdx1qe2bn3iCOoflIOsfSxy72pCbPJ4LWUL8BMkFy9dOUa/Waps/emK2Ew7I7x3KOeE9VTGvEi07+y1BwDg==
+ bh=hx3swfEJro1EloxsYjAcXIwiJz4KJNvRcdQc96hoUhI=;
+ b=rjfVUS0KNK+5hyXPKsdRdziHID10bIOH/MjvnhidK9+AgAV7m7/ic9gvWert2vG6lIVPUszNg+EE2e0yNsGu2z+8J6TkYA/Xd7rD9jAxU8YDbfqvcF8R6I8Bnkq0CFzofkMoOyp8Byx1myHGlnXaj5zkSLbh8ae7xEEpoD5dN4iRSYeq+4riOQZwExTgheLAatNWvWKRyu5rY5SUaXOxh1kGqP0GSkXPlqYcFF9QSv4ZXGZacG5xB7tTqNk6uloezOkI9tCbp4S/wDgtfFwJmzhWm0Mowj4/7c8PSJj3ePwVRarfwjZwsiJ24EWHI7lrG83gDBncsUKG5c7Io/gwPw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
  by CH1PR12MB9576.namprd12.prod.outlook.com (2603:10b6:610:2ad::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 19:10:59 +0000
+ 2026 19:11:03 +0000
 Received: from PH7PR12MB5974.namprd12.prod.outlook.com
  ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
  ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 19:10:58 +0000
+ 19:11:02 +0000
 From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 To: netdev@vger.kernel.org
 Cc: sam@mendozajonas.com,
@@ -85,17 +85,18 @@ Cc: sam@mendozajonas.com,
 	gshan@redhat.com,
 	Joel Stanley <joel@jms.id.au>,
 	michael.bommarito@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH net v2 1/2] net/ncsi: validate table sizes in Get Parameters responses
-Date: Wed, 16 Dec 2026 20:10:47 +0100
-Message-ID: <20261216191048.1672042-2-aambrozewicz@nvidia.com>
+	stable@vger.kernel.org,
+	Sashiko <netdev-bot+sashiko@kernel.org>
+Subject: [PATCH net v2 2/2] net/ncsi: bound filter indices by the bitmap width
+Date: Wed, 16 Dec 2026 20:10:48 +0100
+Message-ID: <20261216191048.1672042-3-aambrozewicz@nvidia.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216191048.1672042-1-aambrozewicz@nvidia.com>
 References: <20261216191048.1672042-1-aambrozewicz@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TL2P290CA0027.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::11) To PH7PR12MB5974.namprd12.prod.outlook.com
+X-ClientProxiedBy: TL2P290CA0001.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::19) To PH7PR12MB5974.namprd12.prod.outlook.com
  (2603:10b6:510:1d9::19)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -108,220 +109,159 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CH1PR12MB9576:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ee1b55f-15d4-4dce-9217-08df5ba8513c
+X-MS-Office365-Filtering-Correlation-Id: 3825b821-7f4b-4206-ebed-08df5ba853ad
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|5023799004|56012099006|11063799006|261009223027099003|6133799003|3023799007|4133799003|18002099003|22082099003|261028144727099003|261021130227099003|261022113327099003|261026130827099003|261026121527099003|261026135527099003|261026140227099003|261022075727099003|261021123027099003|261102123227099003|261022105027099003|261021135927099003|261022115727099003|261021121427099003|10067099003|261021133027099003;
+	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|56012099006|11063799006|6133799003|3023799007|18002099003|22082099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261021123027099003|261102123227099003|261022105027099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	C7Txqkxj419ZmQyr/sWBYYgCa1rlqbOGHQO3DBrQCNxx+jD6Ns6j09MlT33EXXPVjHAq9JHEiolcyY7YUrKd4Og/kyJ0HDMISp9Eon6wzCvv1hwq4sBKAgdusKt9FImUoFQ6NN+sa1OSJdoCwVVBWTjB/b7CThMk749YeQExhNTixMAga3tFp+0StXJvRBCYWIhE/iT+8hsU1cxlWVREHE3j/kHAki7aZQj//uHFKXbz4djDBdlaUqd4PtB5QpE2Lhof5fGia/8/vKNrSxhQR+/QXFpLE6DRFgQo5g1OCwqJnfZN0wyTtvEvzjjO2BGznwhedT0h36GdgmHz+u+AL/pg17oiU9SlQATQH5bq0/am+6Q4n84+dhdZIn6pDHLolO3slBsEgtAe9DBm2Am0SmpMhFU8rLu0zfnd9Hhpf2mR4Nv4meXq4msOzgHLFlDJjMaUIzLLexaUrebQfihtu21ZbskuFhCL9JYxedpbzIpjJR+d8lVH0ikfIzBpM8pGRSVaZ8cKbKIeEJg+gJDgaLViMmWBu4M0FRGTp3k4ftOy/Tui2PlWvKyl36UXcLbukvZj3FCrGkdpTixAtNECdZI49dqQgsqO8ePxfXQhNSjIFAEmvgeX3foaDVFZK3ipe5tljqQFpKxJqAXRA6V5IspDzAm8Ms+Z5l1rSfYGqc8=
+	XYDSaylE7JfAY+zj6cc0pvZyiB4M30Aav9WuDx/jDnhQDm9v4tgevIzcmE0+j9nRXF4iH8dh17npUSjAmcvListt9JHPteb4CN0F0b3Ur1WogH8AFQFRv6XorLOW6/39t4OQhpUrxuKDCEEh+nSsN8EIi1a0z4cG+3z/jrc6Nh1c5Y8SOpjUVHSexoHno/2ZXxHIAc+Kiti+kxieCIZoOPCdSuL7VqhOl6Dq0stWU3bwS7txjXyjv71brKQRQeHCsYoqriOGKh9+PpbTQC6hQJAp9nB0GFJ8EwguLYYRh3eIgyot4wu1kaT4cTAVC5lcByJ0L52cM/wtbEGPTY9GyU55SXj89tweDRfkG4srB3L2Dvk1becYLVWGBgeH4UxktxNooyzcLbCr7iPObPbcjoZBEO+CrTc7ze5y1Hc5UtQjtEbGVA5XJjrWnPtuQazFY1gsiMffg+NKApxJcHXMSo5F2ctuC+GyjGXnsNeOSC8H8cKzCKbJhgQOIhcoMhlb4YTBaLyKT4qE6CuMDY4CDN4ut3uCb9ff/Qz3JFaM3DXYUxGP1kEMweUG3X1WkYP9N04X4j8llb6jwO+mM0/SYWFHNjvm3sAmtVDeih7bgRvL7ykLYCFVgAZahC3gJN9OcqU2EM4BYf1ymeeeEmzGdskjxYqGmCPyx8ErPeiT6vw=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(5023799004)(56012099006)(11063799006)(261009223027099003)(6133799003)(3023799007)(4133799003)(18002099003)(22082099003)(261028144727099003)(261021130227099003)(261022113327099003)(261026130827099003)(261026121527099003)(261026135527099003)(261026140227099003)(261022075727099003)(261021123027099003)(261102123227099003)(261022105027099003)(261021135927099003)(261022115727099003)(261021121427099003)(10067099003)(261021133027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(6133799003)(3023799007)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021123027099003)(261102123227099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?zg+4mY0nsDs5rPEklY+Ae7EHvXPF75wHFUq3eDVeOk3oslc5bslIoMHxgrn0?=
- =?us-ascii?Q?P7RXyWeXeJVEJLnqI+YrLNwc0kMjrqIQfaASjFRSub+eEU5nEZRr37vKtCgs?=
- =?us-ascii?Q?kYiyP+9ixc5q9kh7ZdXvouVu1c5SIV8y/H3lkWpI01IPH42TURK4vx3wwsmU?=
- =?us-ascii?Q?AA/v1qNP7sJDdcru5UYDWp5rFVsJtsvYPe2Ualw9NxQpKTe4TNHZhKPRlPHm?=
- =?us-ascii?Q?TuaWLN6ssiUy/G2ew9vAW78/j6RS1Y1UwYlQVQuLILca1Px5UoBzyVxf+ZRC?=
- =?us-ascii?Q?MAwIAvWqTcVn0MwNrKuXgM17YOoz4Y5WLt7IAxgKaxG0tvct4jDfJ49gXWNp?=
- =?us-ascii?Q?IkOftUPp8R4l+lfVemVriVIixgLPDaRSond8Z9GTrKpd8BiM3QG+cb+HFGeA?=
- =?us-ascii?Q?ZcCHIMLIDoPkMM29KkcJNOmpsZYlU++TcV8XQ6PNS8cniD+oNliiD/A3s7w8?=
- =?us-ascii?Q?QUOxcZ/IdW/N1ZSi+kzndQ6Rqa/fPwygaAHzK3Eq1+Z/I8dQTjs3wg17AdLq?=
- =?us-ascii?Q?M7z15s+X6h1AY2StagFNTY58UY9RS47DZkViru+HBNCG5IVfzFWPEXLPW3nS?=
- =?us-ascii?Q?/F8sqzNiJPkllniNh8HP2GME156JQhfZI5aR5NZvBmUAgUtw6Ubwi+BKSWMi?=
- =?us-ascii?Q?kwI8x6VSKmQN1DATSNVu7t4dyoX1VbJzHplFDcdRyBYJVT0XOETMOaLhaTgW?=
- =?us-ascii?Q?GiauMmgPgcC6UesB6aXswiWNGAZlbHHW/S2fiuzciZ1vROYNrGt7j5UrCIoq?=
- =?us-ascii?Q?Zci//hW3Yup2eLZ1F0wm7xumOxTspZHJbxUtmmkNSOoc8nx1UaMyMl/Xph3A?=
- =?us-ascii?Q?tsWM6VJK064FcDfIdgqBrM6GA+aFRJg5vCsyE2sGkzcDUyx43sMF6Xf3x37H?=
- =?us-ascii?Q?eBg6iQ4TGEkYQF3o1M1kJNE5fmTje2zIX55z7GPUAMXmDUpcaeUBOyDzz/7O?=
- =?us-ascii?Q?DfhoxEvAwvXxBc2u1luZufl6iHdEZrR8cA/UZvhO7o582G2bKHQISmIsNWZ1?=
- =?us-ascii?Q?SzE8ZJy6myP2JQjlB/QYxLrsE+rp8rPQ70Y7IUgPzBVFL4PfcABq5oIQEtG1?=
- =?us-ascii?Q?s3csMIo+93Ww0m8qGUVE2b7KsV2DR+XV/lByZC5t4mLwIuYf8kIaYzkXDjNm?=
- =?us-ascii?Q?PZQZwse/ezc+ge5vWWcmCyWTyTWzuBHdlklq2JZMpXLHggN7BR1sQFgI7kt7?=
- =?us-ascii?Q?p1QcDPGaxEgQN3GT6EBzgE1+bhsQBPhNkuJzJcpdnB4W6Ls3LBeTeyE7hstw?=
- =?us-ascii?Q?Nbs4Ge1xek24AqNoUy8+86hv9DBfxYBfJCGR4hFrVumuMhWkA/QUS9i1M/pF?=
- =?us-ascii?Q?bY0CGYIlxQIhhxXAQj21pwBFmx9+ZGx3SYcNnEhwuilkrwoy47DdiB4YE5RR?=
- =?us-ascii?Q?g2pBVvWp1CGEDnJLq/d5qrUaTecqX2FeG5dHpKiEzwsMqkLcJ8n3NkGPS+RH?=
- =?us-ascii?Q?v8zM28AnxUPTEyVNCAyt6hCFbcX77yXDeXOUi0+vy5vc5eEJgsQJyJBBETox?=
- =?us-ascii?Q?VZeg9lE3GC/B2SvQ5sGVGH1bkmvAy5bVPRRHacg7QZ0YXCbY7nlEPj/8xy7u?=
- =?us-ascii?Q?gI9RRPwymxFq8ViBus+oknxsApLOCGYnrHVpxNJOlDq5+FSd5e3KU88bkmZD?=
- =?us-ascii?Q?Kn7LV8tcxLS2svXD6nPHGnDKeNIQExL6OF61AOoHVtcMo/rcVv8Gr1k0kx5W?=
- =?us-ascii?Q?bSNaWowxevljMI4BNCVtYmrBcPgGchG3Ri6RbEocHKoxLzaoB7VrC+0Q8Xvv?=
- =?us-ascii?Q?cWhShr5GLQ=3D=3D?=
+	=?us-ascii?Q?Ttuh3E1lnZzpLF/L/Mz0faiEm2+roefwA7KvN6vQs79QZb6lG70nvpoo//ME?=
+ =?us-ascii?Q?sW5YcbD8v46xVoiUXZnxENo1npdZr+3iFtkTLo2lTLDRWXM2Q45b5HN4P4M9?=
+ =?us-ascii?Q?UuMzI7zoyrgMmGuKRH15DEkEy7sJf2PIgH8GYGSjBtobuWKeA5ibFb7ck7zF?=
+ =?us-ascii?Q?X/sOWDtnuWLQ8XoWmxs3HjGj3Xt7ylAtABZWZjHn8oy/QsTxXD7Eo3dgQHLI?=
+ =?us-ascii?Q?V0t6VFC9i2esHtkuBN4FdQOeQTM2T4V0xcCO+XXMoLiBQBSI9a4i9XSIxQMy?=
+ =?us-ascii?Q?yT1DtcuIKdzk58I8ZT86dKGq4J7cfj2B9AKrAnfZr3jAq/UEiC7WUZkXpE3O?=
+ =?us-ascii?Q?CujqTBc6wBekM+vHC/yNiqqqqvM37mlTZdPeKL4Gr/LlBloAR++EfcK0G3Lx?=
+ =?us-ascii?Q?oZaNBqqjqGBwichGX1J6pcKuK6YUyXhtWuJ1EqFd3YH7TXKK5+WHR4kg0O/h?=
+ =?us-ascii?Q?A4hIr7pT4kUoxRQ4ePgkffqiCEYd6ByG8LS9Y74JCBH2IO+CMm5MbuKVHA9X?=
+ =?us-ascii?Q?5GmeCvbKzzwv8MD2NRZ6PHUflhWvqBRwzd8DKI+fNhTGTUjnFtNS8tz7MGW7?=
+ =?us-ascii?Q?zRudygAivHZMV2NflhgmvgzNz11UxDv0bYGhHwULxJLU0wI5OrFI+vm7CMfZ?=
+ =?us-ascii?Q?YW3d0FgudXyiQq1Qiw7bAQwpE34y+E3KjCSiLVi5P4q5+WzxnEJHAYYxttuS?=
+ =?us-ascii?Q?7Jvvy8Y30gbAX5L5oryikfiIUINEzjPB/LCzz8dv1S1pxmc0Hg8OEkyFP6lw?=
+ =?us-ascii?Q?lX8vbzrGstD6O9rY4Ajq4+sKrpQg85dNzeXGEHbBDs8snUCBWKbBZG5Ydj7S?=
+ =?us-ascii?Q?Uvyn8kcc+3lECW5ma033KT6fOlpWk8N8RIpc+gQS/v796YJC/edfpn5I1ov7?=
+ =?us-ascii?Q?3iTCEySFCWuALutdkgeIrRZBPdPCwg/MKg6VLYzJPOnoTqupb6l+D9tWMxfo?=
+ =?us-ascii?Q?63pGx8298KQknuP/2X4DUT7J3jfOfKVxIsXmvCmJhdbj3x9WMmHYPxHeqmhJ?=
+ =?us-ascii?Q?Q8Oir3Wa9En9+k19l4bEr811uyIeGKI+IpwNv6VKOjkqqh/CgfQhzuhArL2g?=
+ =?us-ascii?Q?EGX5i0i38CopV4wZSEPLf4RhZGTqtpYKouF2l7x5R343UILG1ca8IoHKzWAY?=
+ =?us-ascii?Q?h1jtKC1U4PTY+Puu5h6IlPhRFK05ia5HfJFDmrNg3hcxQ7Qc6Pa+JOjp4FKd?=
+ =?us-ascii?Q?uv6+VmLG1CjL4jbh7bs71QZuIfjHcb2DgMpL8xDtdjW1QJK4Qf0BqHQpZjCl?=
+ =?us-ascii?Q?TtpGw3VOahpVxu8yBI3XJpIK2oAZw4CSaXrPqQYQj5wE4IMQGhA5XuZe01zL?=
+ =?us-ascii?Q?E76zmp7TMIDelxT+RawGEgXiO8sksxHbzAcOihDJRZjIszX8aMmMSDKZFiTk?=
+ =?us-ascii?Q?DyNhiK2o81cQy/yODSIdJ0geB/SVA+h9PHNoyRhJgQCbypWNldYop2OtR/LV?=
+ =?us-ascii?Q?GibOPSGBJmtDI+21gqGGgoOHb66/A0xDm0PPTwUiLYbyAv7k+MbslbPHVX9/?=
+ =?us-ascii?Q?jMkxsGI17QTmYaFkaIEX9fXn7gCtSrkf221hxR+CYMmINprf7dDH7EnUiLtf?=
+ =?us-ascii?Q?TPRqukNQ82uJ1l21+o6QcnJp7+wOdaH0BrrQogR6WYHsQxynAzrnFZoS3iEI?=
+ =?us-ascii?Q?l+SfzA/1eQof/E1JdpIJhesM89wPB+Qdb0Fnhq2Rt1jiLLdARxHgNStTBKR7?=
+ =?us-ascii?Q?1JOr21Ke8+YzztwVaK0Hj7gHpS0aU4qgXCUIS8cgfWf6v1fsp0/c99h9NfTX?=
+ =?us-ascii?Q?eetlMmHKRg=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ee1b55f-15d4-4dce-9217-08df5ba8513c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3825b821-7f4b-4206-ebed-08df5ba853ad
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:10:58.6866
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:11:02.7902
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: td4VUzuAf7Mi9AFzKTyea30pbCVu/H5GVhVPk2w+dWDAFTdtskpIbQMDz8f2OUJUdT6o2/17Q0ZUOCebpYuhLg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: yqQL27Rdzy9ajh7laUdnXIr3AEOhHOzx/kPaD4Qby3LblAFT5mJBSO/H+EP9gDl7PYpCqQCvCIu05HiUfrRpFQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9576
 
-ncsi_rsp_handler_gp() copies as many MAC and VLAN entries as a Get
-Parameters response claims, unchecked, into tables sized from Get
-Capabilities, and one bit per entry into a u64 bitmap. The handler
-reads a short response past its end, larger counts write past the
-tables, and 64 or more overflow the bitmap into the table pointer
-after it.
-Responses match requests by instance ID only, so any controller can
-reach it.
+Get Capabilities stores the controller's VLAN and MAC filter counts, up to
+255 each, but each table is tracked in one u64 bitmap followed by the
+table pointer. clear_one_vid(), set_one_vid() and the Set VLAN Filter and
+Set MAC Address responses index the bitmap up to those counts, so past
+bit 63 they flip pointer bits and store through the result. As responses
+match requests by instance ID only, a Set MAC Address response to any
+command takes its index from that command.
 
-Pull the response and, before changing any state, reject it unless it
-holds the fixed part and both tables, Get Capabilities has allocated
-the channel's tables, and the counts fit those and the enable flags
-(DSP0222 v1.2.1 Tables 95 and 96). Unlike Aamir Ahmed's reviewed but
-never reposted v2 [1], cap the counts at the flag widths. As the pull
-may free the old head, ncsi_rcv_rsp() logs the handler's type, not the
-header's.
+Use at most 64 VLAN filters, with a warning, and reject a Set MAC Address
+response for an index past the bitmap. DSP0222 allows at most 15 VLAN and
+8 MAC filters, so compliant controllers are not affected. This needs
+the previous patch, which rejects a Get Parameters VLAN count larger
+than the table.
 
-Found by Claude Code, an AI coding agent, reading the code.
+Reproduced with Claude Code in QEMU, without kernel changes, against an
+emulated controller reporting 255 VLAN filters: the first configuration
+oopses, and completes with this patch. net/ncsi has no selftests.
 
-Unposted KUnit tests added to ncsi-rsp.c trigger a KASAN
-slab-out-of-bounds write without this patch and pass with it.
-net/ncsi has no selftests.
-
-Fixes: 138635cc27c9 ("net/ncsi: NCSI response packet handler")
 Fixes: 062b3e1b6d4f ("net/ncsi: Refactor MAC, VLAN filters")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/AS8P251MB0001747FE185395C4303F511C8BD2@AS8P251MB0001.EURP251.PROD.OUTLOOK.COM [1]
+Cc: stable@vger.kernel.org # needs adjustments for <= 7.3
+Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/r/179717027905.3136.17962750747770288452@kernel.org
 Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 ---
-Prepared with Claude Code, which found the bug, wrote the patch, this
-message and the KUnit tests, and ran the testing below. I reviewed the
+Prepared with Claude Code, which wrote the patch, this message, the
+emulated controller and the tests below and ran them. I reviewed the
 patch and this message.
 
-Testing: the KUnit tests are not posted; to reach the static handler
-they are #included at the end of ncsi-rsp.c. Under ARCH=um with KASAN,
-one suite feeds the handler 17 crafted responses and two more send two
-each through ncsi_rcv_rsp(), as replies to a driver request and to a
-netlink one whose reply cannot be delivered. Each runs once as is and
-once with fail_skb_realloc so that every pull moves the skb head.
-Without this patch 9 cases fail, two of them through ncsi_rcv_rsp(),
-and the 11th handler case crashes the kernel, so the last 6 never run
-(a MAC count above the table size is a slab-out-of-bounds write; counts
-of 255 crash). With it all 21 pass in both runs, and each of 16 mutants
-(a check removed or its bound moved, the reload of rsp or either log
-change undone) makes a case fail, KASAN report or the kernel crash.
+Not posted: KUnit tests under ARCH=um with KASAN feed Get Capabilities
+15, 64, 65 and 255 VLAN filters, and Set VLAN Filter and Set MAC Address
+responses for index 64 and 65. Without this patch 65 and 255 are kept
+and index 65 moves the table pointer by one; KASAN stays silent, as the
+store still lands inside the table. With this patch they pass, but
+without patch 1 Get Parameters for 65 VLAN filters after Get
+Capabilities 65 writes past the table (KASAN); with both it is
+rejected. In QEMU (romulus-bmc) the unpatched kernel sends Set VLAN
+Filter selectors up to 89 before the oops; patched, it clears 64
+filters after one warning. 15 and 64 run as without it.
 
-Not covered here: the checksum read in ncsi_validate_rsp_pkt(), which
-runs before any handler, and unsharing the skb before the pull. Yuxiao
-Zhang's pending series does both and makes the same log change in
-ncsi_rcv_rsp(); after it, that hunk here needs a three-way apply:
-https://lore.kernel.org/r/20261202033609.1934503-1-yuxiaozhang@google.com
-
-Earlier patches for this handler, none merged:
+The same two bounds were in an unmerged series by Michael Bommarito:
 https://lore.kernel.org/r/20260422160342.1975093-3-michael.bommarito@gmail.com
-https://lore.kernel.org/r/CAANnmVBJ7NCV-SJrFtT9FO3VnaCK3xG5UzNud4xxoicxpY5qCw@mail.gmail.com
 
- net/ncsi/ncsi-rsp.c | 46 ++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 39 insertions(+), 7 deletions(-)
+Stable trees need patch 1 first, and the Get Capabilities hunk redone
+by hand: before v7.4-rc2 the table is allocated with kcalloc()
+(0af298e62e5c), and before v7.4-rc6 the Channel Count clamp
+(c37dc36c4bfb) is not there.
+
+ net/ncsi/ncsi-rsp.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-index 84cc8ac0ca2f..3187513d62e1 100644
+index 3187513d62e1..3e410ba6864a 100644
 --- a/net/ncsi/ncsi-rsp.c
 +++ b/net/ncsi/ncsi-rsp.c
-@@ -844,11 +844,16 @@ static int ncsi_rsp_handler_gc(struct ncsi_request *nr)
- 	return 0;
- }
+@@ -474,7 +474,8 @@ static int ncsi_rsp_handler_sma(struct ncsi_request *nr)
+ 	bitmap = &ncf->bitmap;
  
-+/* Get Parameters response payload up to the MAC address table */
-+#define NCSI_RSP_GP_FIXED_LEN	(offsetof(struct ncsi_rsp_gp_pkt, mac) - \
-+				 sizeof(struct ncsi_pkt_hdr))
-+
- static int ncsi_rsp_handler_gp(struct ncsi_request *nr)
- {
- 	struct ncsi_channel_vlan_filter *ncvf;
- 	struct ncsi_channel_mac_filter *ncmf;
+ 	if (cmd->index == 0 ||
+-	    cmd->index > ncf->n_uc + ncf->n_mc + ncf->n_mixed)
++	    cmd->index > ncf->n_uc + ncf->n_mc + ncf->n_mixed ||
++	    cmd->index > BITS_PER_TYPE(ncf->bitmap))
+ 		return -ERANGE;
+ 
+ 	index = (cmd->index - 1) * ETH_ALEN;
+@@ -790,6 +791,7 @@ static int ncsi_rsp_handler_gc(struct ncsi_request *nr)
  	struct ncsi_dev_priv *ndp = nr->ndp;
-+	unsigned int len, mac_cnt, vlan_cnt;
- 	struct ncsi_rsp_gp_pkt *rsp;
  	struct ncsi_channel *nc;
- 	unsigned short enable;
-@@ -864,6 +869,35 @@ static int ncsi_rsp_handler_gp(struct ncsi_request *nr)
- 	if (!nc)
- 		return -ENODEV;
+ 	struct ncsi_package *np;
++	unsigned int vlan_cnt;
+ 	size_t size;
  
-+	/* Check the fixed part before reading the table sizes, then that the
-+	 * tables fit the packet, their enable flags (DSP0222 1.2.1 Tables 95
-+	 * and 96) and the tables sized from Get Capabilities.
-+	 */
-+	len = ntohs(rsp->rsp.common.length);
-+	if (len < NCSI_RSP_GP_FIXED_LEN ||
-+	    !pskb_may_pull(nr->rsp, sizeof(struct ncsi_pkt_hdr) + len))
-+		return -EINVAL;
-+
-+	/* The pull may have moved the data */
-+	rsp = (struct ncsi_rsp_gp_pkt *)skb_network_header(nr->rsp);
-+	mac_cnt = rsp->mac_cnt;
+ 	/* Find the channel */
+@@ -820,15 +822,25 @@ static int ncsi_rsp_handler_gc(struct ncsi_request *nr)
+ 	nc->mac_filter.n_mc = rsp->mc_cnt;
+ 	nc->mac_filter.n_mixed = rsp->mixed_cnt;
+ 
++	/* One u64 bitmap tracks the VLAN filters; DSP0222 allows 15 */
 +	vlan_cnt = rsp->vlan_cnt;
-+	ncmf = &nc->mac_filter;
-+	ncvf = &nc->vlan_filter;
-+	/* No tables: Get Capabilities has not run, or failed to allocate */
-+	if (!ncmf->addrs || !ncvf->vids)
-+		return -EINVAL;
++	if (vlan_cnt > BITS_PER_TYPE(nc->vlan_filter.bitmap)) {
++		netdev_warn(ndp->ndev.dev,
++			    "NCSI: Channel %u reports %u VLAN filters, using %zu\n",
++			    nc->id, vlan_cnt,
++			    BITS_PER_TYPE(nc->vlan_filter.bitmap));
++		vlan_cnt = BITS_PER_TYPE(nc->vlan_filter.bitmap);
++	}
 +
-+	if (mac_cnt > BITS_PER_TYPE(rsp->mac_enable) ||
-+	    mac_cnt > ncmf->n_uc + ncmf->n_mc + ncmf->n_mixed ||
-+	    vlan_cnt > BITS_PER_TYPE(rsp->vlan_enable) ||
-+	    vlan_cnt > ncvf->n_vids)
-+		return -ERANGE;
-+
-+	if (len < NCSI_RSP_GP_FIXED_LEN + mac_cnt * ETH_ALEN +
-+		  vlan_cnt * sizeof(__be16))
-+		return -EINVAL;
-+
- 	/* Modes with explicit enabled indications */
- 	if (ntohl(rsp->valid_modes) & 0x1) {	/* BC filter mode */
- 		nc->modes[NCSI_MODE_BC].enable = 1;
-@@ -887,12 +921,11 @@ static int ncsi_rsp_handler_gp(struct ncsi_request *nr)
- 	nc->modes[NCSI_MODE_AEN].data[0] = ntohl(rsp->aen_mode);
- 
- 	/* MAC addresses filter table */
--	pdata = (unsigned char *)rsp + 48;
-+	pdata = (unsigned char *)rsp + offsetof(struct ncsi_rsp_gp_pkt, mac);
- 	enable = rsp->mac_enable;
--	ncmf = &nc->mac_filter;
- 	spin_lock_irqsave(&nc->lock, flags);
- 	bitmap = &ncmf->bitmap;
--	for (i = 0; i < rsp->mac_cnt; i++, pdata += 6) {
-+	for (i = 0; i < mac_cnt; i++, pdata += 6) {
- 		assign_bit(i, bitmap, enable & (0x1 << i));
- 
- 		memcpy(&ncmf->addrs[i * ETH_ALEN], pdata, ETH_ALEN);
-@@ -901,10 +934,9 @@ static int ncsi_rsp_handler_gp(struct ncsi_request *nr)
- 
- 	/* VLAN filter table */
- 	enable = ntohs(rsp->vlan_enable);
--	ncvf = &nc->vlan_filter;
- 	bitmap = &ncvf->bitmap;
- 	spin_lock_irqsave(&nc->lock, flags);
--	for (i = 0; i < rsp->vlan_cnt; i++, pdata += 2) {
-+	for (i = 0; i < vlan_cnt; i++, pdata += 2) {
- 		assign_bit(i, bitmap, enable & (0x1 << i));
- 
- 		ncvf->vids[i] = ntohs(*(__be16 *)pdata);
-@@ -1253,7 +1285,7 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
- 	if (ret)
- 		netdev_err(ndp->ndev.dev,
- 			   "NCSI: Handler for packet type 0x%x returned %d\n",
--			   hdr->type, ret);
-+			   nrh->type, ret);
- 
- out_netlink:
- 	if (nr->flags == NCSI_REQ_FLAG_NETLINK_DRIVEN) {
-@@ -1261,7 +1293,7 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
- 		if (ret) {
- 			netdev_err(ndp->ndev.dev,
- 				   "NCSI: Netlink handler for packet type 0x%x returned %d\n",
--				   hdr->type, ret);
-+				   nrh->type, ret);
- 		}
- 	}
- 
+ 	nc->vlan_filter.vids = kzalloc_objs(*nc->vlan_filter.vids,
+-					    rsp->vlan_cnt, GFP_ATOMIC);
++					    vlan_cnt, GFP_ATOMIC);
+ 	if (!nc->vlan_filter.vids)
+ 		return -ENOMEM;
+ 	/* Set VLAN filters active so they are cleared in the first
+ 	 * configuration state
+ 	 */
+ 	nc->vlan_filter.bitmap = U64_MAX;
+-	nc->vlan_filter.n_vids = rsp->vlan_cnt;
++	nc->vlan_filter.n_vids = vlan_cnt;
+ 	/* Channel Count bounds the per-channel walks in ncsi-manage.c, and
+ 	 * the channel ID is only 5 bits wide with 0x1f reserved. A controller
+ 	 * that answered on this channel has at least one channel, so keep
 -- 
 2.43.0
 
