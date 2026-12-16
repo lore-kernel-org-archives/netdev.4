@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428976;
-	b=NeEy9mDvqnYI3p1j9wNQjX3zz0Vo36ZLwudzaldUczuRf9zQkDTDjV0lcnroeX4M/4lW
-	 QfgmIPCzt24IoXALlV2NRbEYPwpN8lUaLjKmH549tgvLFDCdalgaJ5cNI6H5y/AmkM5w/
-	 ncIftHEZX5Md32tNnpqr7xZYUXwHcyL/iWUbK39/5P+7mjkbBNACQ1sd4ZXTpwBipMVmQ
-	 9Vdw7TU3+3/sJHiKvWUTYO0WFPRLEuvOoZG9DK+vDOKKhNQ6bBHbO+95ta9nBkInN2AwX
-	 O89qiP1HcVQ4/q6L23jGDpNFHgTn8BVsoyWX6YqJJoSaujtPu5cbb9MYwSn0ByaR+9w==
+	t=1797429025;
+	b=PV+JKadmE5ZYYf5Mc6wTz17nwQQYPRY/Slp+14H9mDfI5kkJPeVYMO1kqSRXUPgkD6g4
+	 qGvHduLP1P+W2ET+RjhRbLYiVbyaSlvzn8INy70GBanG2yANc3oH4vdi43Roki4qIpzPD
+	 j5zMjdg83HInRrsEEZvxlK6zJyjKgowUx3g9ClyiUmSkKTbzrHywZUYeh5bXjIQjIpv5l
+	 O9/askwTctM9+cW04K2Wc9MUC2TFa2ywILebGE6eZtJZ3sZptrbtv9rRcqd8k2/iygwtT
+	 myXnJ1mIFHrLS7xijprx1E6L9Gye1oShatseS0V0gAld9PNX9Z4oZCUZ2nDtJkVn81Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428976;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Y7xmR1ZC5xR4hVIBvpK0ytaOuQvrAOoF90RyUr3+NZ0=;
-	b=uHSg1qAApIWQY0D9VIj1o+Ip+6aRAffH4yvHiJBmzf5zKG4WOxhpNb+TYxATbRBNmTAz
-	 k9owW20zVtTkM4iED49AX2CaVf8iqDkTbdgBKzPFO/9Wa3WXHnHcAc0NpcAfuxJI0Ry+t
-	 M3/ye2aZMLI/1sgGfMey1ZU9m7nBBsaTLezo09WzeIzNFb9NQDHS+GXV12v6Tot5Y47Nm
-	 iJECcQ+2C7VY+IFA6IJkJ8SxP0iHK9ipwvJlevZEiahti8mLvohafvsLXIfPaBCTxED8D
-	 +tGgHO3vxSOQOpONyYa5VLCGyyjK8OJ5OTzFh79krG7l5/a9zKBK6uIP3TBXTBuUOPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=byAQlsupzlBLEzx6E5+PZpo67y83KE0yDTfS6e11GWI=;
+	b=nQ1G9Ew5JVbbeIzWOEeqh/ulED5+/KbCkgIJRbceAHEzYO+ZQuLtSGIZdwSap631DPuG
+	 OYM8MfRjJbgduA1ThR6csKCMKPqjV/Y+iUnslAGxozOtxDniMECauWNKMdkwNxuR2c0IB
+	 Th1KsD+00krlRuW+oCj1yImYUDZhG/gjz/uvjxHP+Tl5Z8MHwi7ENNDlklc3zxJ2ieshg
+	 p02YTn2bEqaf/OEkeRxQ+DmCU2VxHucVAhg5nDaukq1o6Q5h9xKhNnBhi0Aem/b7Ipf39
+	 0pmwBeWdmqkI4B3EilW/DWHGE4OsnPV2nZdXSqyCjmRW/2XSo1LjvihOcFlk6F/HdUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/1QLyeD";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8VWbSKS;
+	arc=none smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA386606A31D;
-	Wed, 16 Dec 2026 13:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA93606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA93606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/1QLyeD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 616281F01562;
-	Wed, 16 Dec 2026 13:49:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797428976;
-	bh=Y7xmR1ZC5xR4hVIBvpK0ytaOuQvrAOoF90RyUr3+NZ0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=S/1QLyeD5BzI2mQZ2dHaYIfrSazmK3JQaRjRN3XY/aKgd7Jqzeg3IjvzKZ+pbwZ/3
-	 4pV/M9RI5pR9hknWZHISwDuMq4idnHI6/JQoUyBIWa65lnkFIzQf1w/QuLfkFSeM9O
-	 x0EQoSz7TYEt720m15OPNWvu6AmYg3IyCqczQUGsuhLlo/fXRJXXcBBH7sd4RxSZG/
-	 XYD4+RLIJTcjelj2i9i4gEE41ZezCG9652ROauY7ODSZi1ZW7afGwKbHXArnoQXW4F
-	 RC2AuegNjvFh9ytvQlL+lsapeRoywGVN5ryxLT2+99gY3oP6Y+LXcPJ7u/oGkR/UL+
-	 +rFZIpQ6Ii7aQ==
-Message-ID: <b15d5047-53d1-4e5a-826e-5ff01e2124c4@kernel.org>
-Date: Wed, 16 Dec 2026 14:49:30 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8VWbSKS
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso818538eec.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 05:50:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797429024; x=1798033824; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=byAQlsupzlBLEzx6E5+PZpo67y83KE0yDTfS6e11GWI=;
+        b=p8VWbSKSlOHcJbEgBCZpA+0hUN3EZ6t/Hr4xlG44TloCEvYaVoJxSStfObi7UVrsFj
+         jv87tye03yjbTgNR0sqFDZvEqyFfsFma+xxtw0MUvb1XCdezuLCkSSiU3+WPKq+/FJ/l
+         MN5a4BNZOtHiYg35EOt8UfY21bts987csYnwsWmRV+O0FfmfDkL4e9alNrw7ZOkAwKQ4
+         fcYn2pAp0aFzytvZnbaIe6RXsEfx4btVybaA/DEhqh6nJqCFrH1WvYgD48GYuWd9QlmH
+         9w2jJwIA+pTyZXtP5ktC5UoZzkW4yF8tIw6bXKycOvkgpcga69y+YazP+0vQpZmACYH3
+         H/lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429024; x=1798033824;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=byAQlsupzlBLEzx6E5+PZpo67y83KE0yDTfS6e11GWI=;
+        b=xqkY8GgcqRACpRRuMAr/BMyyukVPtP+rDCZMqXwfHxMnv13CGVuroDq16COQ1vC3uV
+         Kc4jMlNvODOWDQOpV5HuuqCATNhT9HUr/+zVwSCTRrYxdj+8fhNa2hn6XgBdYBuJPuDi
+         N3IQpdzMGdNnzNeCttOEfi25A6xSQiR2g7yqPBc6Q9mvBQJubrb5Eaej/bjHwMjEOQ1N
+         KhfsoW+5LU2D6v1VknZQUCj4zrHk12xbUFpsmwY3NimMu/HouoCnxLa9VaBJ3SnopH1c
+         T0MKEvnxZ7JhEgz1MUCo0CwcKuHqe3psq/Se5i05FI1xGK9oGdBDLiLmmb0KwSip0UO2
+         XM9Q==
+X-Gm-Message-State: AB4q+uHGXnqUdg2+G9S9Meiw+Q1eRZyeHqCtke+yH3C55upxTEfwdYpJ
+	+b4wA1wco/oA4iIADz/Y9Mqc+AY8FmBAn2VvMi8ReQfgRYOAqbfq+nViwyhx+s6wIdc=
+X-Gm-Gg: AZFdTZeOnhkAK2z38xziBlO1Q8CD013QT1NjSF3Q4/uJ0oqI80WiwRaDhYvX55x+poR
+	gu4a7cQFbsEa9rMB5GVjS6EEMlXou85G86kfT8Q8WzsyrwwR9SG1Ln8CzzRtlm50gmf9BXOQjXu
+	ZaMNjJ4qjkDNJbe5pLoAd7FkYOFg/5e0kN5bdac3xt/z7SMAazjuQOhHU0JPVZkSmyRJMtGigkZ
+	KfV6peXA0pUfLzB45ThoWa//R4DAO2jMZLK2E1gT4QoiF5L2EvI3iDeF6bu3Ix1nM9vZ4JOntBs
+	cnYf/HmlJYIUrd/G2acfzl4jnfmRvhw7Vmz5lY1qx7s22gPNmOf6xQ1ebONJDJ8f+ReFGTZe6kF
+	xCdU1lS9GbiFEqhNhrvJtXI5sBU/oHSio1A83UO/FQeMBKHOJTluQqNjiH2bYrowCMfmMI0rN2l
+	r101fJnA7vKapKcHZEnHM0G7r2oYCRytVLq4PQdlesa/lNOcS0aFw2MFmKxApho8zB+zW98mXDV
+	3EOiVdt0fQvO8/+19jcjxl2nUn48cc/J7q0HRXWp0AZ4QoT2UCm1qU7H4cmmsNtYqSTdEXl+Xwj
+	r2tg9mwDKwsYflSJnRDRuieNWFOGC8mcciHIDQFm/xEdITFoQsDOLYE=
+X-Received: by 2002:a05:7301:5f85:b0:386:b089:3520 with SMTP id 5a478bee46e88-38a546493b9mr3848480eec.19.1797429023968;
+        Wed, 16 Dec 2026 05:50:23 -0800 (PST)
+Received: from DESKTOP-6D59KGG ([2605:52c0:2:6740:be24:11ff:fed5:81ea])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm11785499eec.24.2026.12.16.05.50.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:50:23 -0800 (PST)
+From: Zhou Qiuyue <n0ps1edzz@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	ipsec@lists.linux.dev
+Subject: [PATCH net v3 0/5] net: close dst device lifetime gaps during unregister
+Date: Wed, 16 Dec 2026 21:50:12 +0800
+Message-ID: <20261216135017.742-1-n0ps1edzz@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,92 +103,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: linux-next: manual merge of the net-next tree with the net tree
-Content-Language: fr
-To: Mark Brown <broonie@kernel.org>
-Cc: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Networking <netdev@vger.kernel.org>,
- Florent Carli <fcarli@gmail.com>, Jesper Dangaard Brouer <hawk@kernel.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- Willem de Bruijn <willemb@google.com>
-References: <ayKJfLSI5LHUIodS@sirena.org.uk>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <ayKJfLSI5LHUIodS@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Mark,
+Route flushing replaces dst device pointers and releases the old net_device,
+but several readers can retain the old pointer until after the device's final
+reference is observed. v2 placed the grace period too early, before those late
+callbacks and readers were guaranteed to finish.
 
-On 16/12/2026 13:52, Mark Brown wrote:
+Move the grace period to immediately after netdev_wait_allrefs_any() observes
+the final reference, recheck the count, and make the identified IPv4, IPv6,
+and XFRM accessors participate in that grace period with RCU read-side
+critical sections.
 
-> Today's linux-next merge of the net-next tree got a conflict in:
-> 
->   drivers/net/veth.c
-> 
-> between commit:
-> 
->   d8dc2869c0cbd ("veth: order rx_notify_masked store in the veth_poll() re-arm path")
-> 
-> from the net tree and commit:
-> 
->   ff60ff141a3cb ("veth: disable preemption between the NAPI mark and its wake-up")
-> 
-> from the net-next tree.  This one is a bit tricky, it'd be good to
-> double check and needs highlighting to Linus if it's not resolved before
-> sending to him.
-Thank you for having resolved that one. I agree that it is a bit tricky.
-I resolved it differently on my side (Netdev CI + MPTCP), but not sure
-it was better:
+Changes in v3:
+ - move synchronize_net() after the final-reference wait
+ - recheck the device refcount after the grace period
+ - include the XFRM reader in the same series
+ - leave the incomplete IPv4 output-interface patch out of the series
+ - rebase on d74658b96e25068f71203c4be3d2c2c827f8b10c
 
- https://lore.kernel.org/c279e912-37f3-48a3-b727-7cd880897c33@kernel.org
+The five patches apply sequentially to the recorded base, pass strict
+checkpatch with no warnings or errors, and build in a W=1 kernel. A targeted
+QEMU test passed 100 iterations of the IPv4, IPv6, XFRM, and device-unregister
+churn paths without a kernel fault signature. This is an AI-assisted revision.
+The author directed that their DCO sign-off be added. Submission recipients
+were refreshed against current MAINTAINERS data and the prior public threads.
 
-Better to wait for a reply from the authors I suppose.
+Zhou Qiuyue (5):
+  net: core: wait for late dst device RCU readers
+  ipv4: route: protect confirm_neigh device access
+  ipv6: route: protect confirm_neigh device access
+  ipv6: route: protect neighbour lookup device access
+  xfrm: use RCU when reading the original dst device
 
-Cheers,
-Matt
+ net/core/dev.c         |  3 +++
+ net/ipv4/route.c       | 12 +++++++++---
+ net/ipv6/route.c       | 21 +++++++++++++++------
+ net/xfrm/xfrm_policy.c | 11 +++++++++--
+ 4 files changed, 36 insertions(+), 11 deletions(-)
+
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+-- 
+2.56.1.windows.1
+
