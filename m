@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405657;
-	b=4uejiuH1mB1ZgyaiFQ/ftkLgxcSiRBfv8F2XsSofe+4T8NElPSkTnFtdocVP3P0ffVVW
-	 c0pP+BflUpZ3okpo3HOWsGrU24SRI4qs2aKnN0Pibu+GV9B19UBA6u74xjsXQegT0gO2v
-	 LJlj1J3NhF+5URBV31Ta0Ac2hZTmZXXaUEdAp38f5ZZbX9yXEzrVMwoGkvBiDi9js0ItZ
-	 RlkbbyMmPeA9EojLQqPCNsvqMzEqcJI8XTh4saW0Nc5bDwteyqqEy4L878+jDki7dgtUT
-	 JxONjKSAFiX8kp0ACAxo5pvI2O7ynjen21HPVsW6kZUrEs4L5bo+pur+/A37O02wrKQ==
+	t=1797405723;
+	b=LzDn90YaBGBYALFMP430rRx0Ulgj3wXA+SxtzoiLPkp3urmBibiWDljWzXqnDTICPzmA
+	 KcvCUyVD81tfQOggb/bN65B+ChMC1NTSW+bUhqPL4ZhdaIgGGqLdBG4TBv7/BZ3bY8E9m
+	 lltl5QzyVpkDvL/RWmjjeiY+G34dDocRrkclhG5hRA2XbrCVLol82MB+Xc6+QFLSm/2XE
+	 OQChQ8Ma5aTpV6qrPptF+iYvGnYcQsd0J3cwN6IJhEQ5XXTwULnMjVgbBJJax3+kpuoJA
+	 8W1Kt8XTLww94zTSzZsZH5Eg8WgXHcwe/OEAf5b38R+NRR0Fh1Be3Q0t9jwzBAMfP2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405657;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iwj+cH+QrdkA/KZ+e95AUzw/DZDJlSwxgaE7lLlZh+0=;
-	b=BzLwVF3nJrAFZxkuYTJjtCHvLn3Eg81alnY6lzJunPWE88pVb8vRuEU/f7eg0UWfBU22
-	 0smBB9qWO9uk0MwOHS5W6aOw/DHj3jBK5D6LaV46gKDpP/O0e8oris4ZqaA/GvbbIBdja
-	 cYd7y5SX9g0Ukju4EPeiPAiHNSgk/6Y9quJXIpJpHQVS56uOtEcAvE+5scy1mSO5szXyo
-	 Z1YW/DoG+d5ocBY2x7i1+yDhEqWcmK/HOcjTlS7bxPv9JDBEU/DReE3a7tEhCaM4zXg8A
-	 muuI7BpgDsjrcD7j6+EgIJBKVyPL6MvG90LfF3+HxdgoSbnTRkJnfdfU+62sH+2GRVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405723;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=5CjpslmXJG1Jqze/38byI0rWNC6CKBBprRETgk8FeaQ=;
+	b=UpdpWuBucHJyqnLy7m6oTVQ+iKIPXrFglkdsMEQpfzoHa2FjHNLo/hTt90t6NluUP0t3
+	 qiJMWfxwvkCsZM1QBaithjn/mrhhJ25aMZ83dTSF+1NrJSy/8R/NfEJV8HD0eO5hNldvu
+	 /7wGLpD7xBPKskSjQRcR96TKEkqaxhJP5oyURa01oAUqcJ2wREM8ZawnqkOqtN6bAkuPJ
+	 xScAH/GIfIRPAy3ZW96xDLOzQ2c7AF3f7nv1FwmVxuk8vSpR6HM1KGqCt2w1pYYWzU1sC
+	 ZRCK4qk3M4k/ghnHZVoCW9HZlZeixrSKuYlvByGw2jfwN84z9oFcnrcPz98ITkFKzqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BKBaam/j";
-	arc=none smtp.remote-ip=91.218.175.171
-Received: from mta0.migadu.com (out-171.mta0.migadu.com [91.218.175.171])
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8FD606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F8FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BKBaam/j
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sKw5r+7tcPwZyndkmr99JuTB7gMk9DE2L/4GW1WnzwM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797405653; v=1; x=1798010453;
- b=BKBaam/j02kAPDJK/5I89sCOTEb0QIpLzViqDbWTyjyXFio4Uf8NmRQGkcjpoSi97B/GObFr
- XHEhvHZPFRa/Kq0vOZyadVyO9rTvYNDMuppDiyr/LN5ES+Pvz9ZgRwZ/kht6xIc9hyLSYgY4JSu
- WsWd5DElnH9TzMSfUAYU4Tv0=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 744811001c1cfbeb;
-	Wed, 16 Dec 2026 07:20:53 +0000
-X-Mizu-Trace-ID: 744811001c1cfbeb
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 16 Dec 2026 15:20:30 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Qing Ming <a0yami@mailbox.org>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, alex.aring@gmail.com,
-	netdev@vger.kernel.org, benquike@gmail.com
-Subject: Re: [PATCH net v2 1/2] ipv6: rpl: preserve the header chain across
- the in-place SRH rebase
-Message-ID: <ayI7vpGxVrx3cFli@fedora>
-References: <20261215134005.64036-1-a0yami@mailbox.org>
- <20261215134005.64036-2-a0yami@mailbox.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57E6606A31F
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 07:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D57E6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5604077255bso3336971cf.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 23:22:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797405722; x=1798010522;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=5CjpslmXJG1Jqze/38byI0rWNC6CKBBprRETgk8FeaQ=;
+        b=R9wTQUJHQBYLGnUqah00n00QK+C9JXlQDRF23fjkG+HVzh/TThka2K+bn8zOh14weh
+         PRtyXzgCAEOVP7d0FKX8cLBF7hWQynTDEqTH8n5rSV2ikN9kBJZYY7GUEDwH7HOUj44U
+         BmZRwTGJfHMxHCRAQ2scBIF05lWc7uBf8kWeXNYpEBSVYNolihMzYlUiLm9IE75wG3hR
+         CNkNoShdYvG7oGiwuARltJTQZ1OzbTD4h5E+fFsXOGWGYxMMWzxyhZMjhC6Ar/s8Q065
+         xZ/GFFovQYorL5hStcyeQ8pPY1dw3A70yJG2kz8F8DoGVmgx5mvxmvvgaCoEwskoNjya
+         bPxg==
+X-Forwarded-Encrypted: i=1; AL+hErFPZF/u7/1ivHfJAIfq4jfIxRjGYlTlHty/Xzp5162/MFWLxZXhcK2MSI+UQu4VBkHWQpasXE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEK8D9jSSf2HO/4xCRkadKxxYiwUd0wks5pgUp5FGWSk8rPrY1I
+	9E9zMo4nvJJcp+sHDnt8UkBB+oBKRSPrPXKt5VPfcD5JyFevuEmSKIvKSMDMUwR9
+X-Gm-Gg: AZFdTZf/JEJgSI2Y+1Ikdv6KqzwJtcaNyaYzshG6L4Rs/PXA+zgZDRXFR6vuXC01DW7
+	lGBoJJGWTmnMjNiHl5yTAQhIdO6M8NzdC2IUwNk/xWNifFQVKFR7OJGcGUTlTXrol+/IfsqNnvR
+	x9yHFwgwxIdp7t5FjBjI6+v+3U36/zQR9qiWZHEt33akuhxzVfZZHOlBXiSF3H+rE1ft/6FG9+r
+	mCXtwQ+W6B8Yh9dWbHpavGccoB9FV4/mKFtsrPeTp7Fer46VbSxbVkQKrSpZovVHqzkB6mdlPIQ
+	8WqCJhEo1+TRIbUl/beObBr+uS3ZWAfxrMRUTobiCZfsOWQg94YdDe3+CBe5hfD8abwMtZwhtVq
+	FtvJFav4stOfgKEn7kX4azWdckoTJVo7brPDzpjEXfwqFGkGyBj9dE32nJd4FG9Kulwxq0Y2My7
+	sfZ4uj9Xg5vMIM67UKACapSoADNunQoaD/kr/K/v0Lnh88mRUmTgAB3ApizqQIJ4sKFSNVPeZ5G
+	954L9QrXpc4yyUDzBpz+XDOnMOu4PxbNyu1UP1uvmqpN4HGSidrwQn68c06Tv4ZRrJI+DEfOia3
+	8HxDLFcaw3lQN3iTD0bxefT2cdB7zMCT+3CW8tiH5XgU9SsBsJ6Pd+vyryNwSNeZBNlAVUBogQR
+	Cji8OlLOke+tbdNPjdmoPoupT73tlUn1osqcvLJBRPVO4QYaR6mBBpUnCpt797QbUcni6kzC+wz
+	22D6FmupoUQsfwvAiiFDwfyV5nx+Jn4HrCPvLMm9hFpPGgLc0PUowl
+X-Received: by 2002:ac8:59d2:0:b0:55c:d707:5994 with SMTP id d75a77b69052e-5603ffe67b7mr21518521cf.32.1797405721450;
+        Tue, 15 Dec 2026 23:22:01 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09dd98sm13394381cf.10.2026.12.15.23.22.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 23:22:01 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Wed, 16 Dec 2026 02:21:58 -0500
+Subject: [PATCH net-next v5] net: dsa: b53: mirror CPU-bound frames to port
+ 5 when port 8 is unused
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,119 +78,255 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215134005.64036-2-a0yami@mailbox.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NTU7DMBAF4KtUXmPkGcc2YcU9EAv/jKmBJpXtW
+ kVV7o6bLigKy6eZ970LK5QTFfa8u7BMLZU0Tz2ohx3zezu9E0+hZ4YCNYAYuVOSu2M48UPKec4
+ 8yKi1N9bEgKy3jpliOq/iK5uo8onOlb3dLuXkPsjXK3j93adS5/y9jjdYG7cdgM1OAw48jlEij
+ QFVcC+Vvqz9fAzUVr7hPaC3AHbAy9E6MygjRdwA8g6QYgvIDsjwhF6QUAa2wPALIPwDDB1QRAJ
+ Ro3Eg/gDLsvwAvWShUo4BAAA=
+X-Change-ID: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
+To: Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Florian Fainelli <f.fainelli@gmail.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-On Tue, Dec 15, 2026 at 09:40:04PM +0800, Qing Ming wrote:
-> ipv6_rpl_srh_rcv() copies only the IPv6 header and the compressed
-> RPL header when it reinjects a packet.  Any preceding hop-by-hop or
-> destination-options headers disappear, but IP6CB offsets still refer
-> to the old layout.  With a sufficiently long hop-by-hop header,
-> ip6_protocol_deliver_rcu() reads skb_network_header(skb)[nhoff]
-> outside the skb head.
-> 
-> Send hop-by-hop + destopt + RPL SRH with segments_left=2 and
-> a local destination on a VRF device.  This bypasses the IFF_LOOPBACK
-> re-walk.  KASAN reports (decoded with scripts/decode_stacktrace.sh):
-> 
->   [   57.048780] BUG: KASAN: slab-out-of-bounds in ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:423)
->   [   57.052844] Read of size 1 at addr ffff88800489dc08 by task send_rpl_kasan/201
->   [   57.055982] CPU: 0 UID: 0 PID: 201 Comm: send_rpl_kasan Not tainted 7.4.0-rc6-00042-g3caa9b7e43fc #1 PREEMPT(full)
->   [   57.057502] Call Trace:
->   [   57.057510]  <TASK>
->   [   57.057598]  ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:423)
->   [   57.057628]  ip6_input_finish (net/ipv6/ip6_input.c:538)
->   [   57.057640]  ip6_input (net/ipv6/ip6_input.c:549)
->   [   57.057652]  dst_input (./include/net/dst.h:471)
->   [   57.057717]  ipv6_rthdr_rcv (net/ipv6/exthdrs.c:615 net/ipv6/exthdrs.c:696)
->   [   57.057826]  ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
->   [   57.057877]  ip6_input_finish (net/ipv6/ip6_input.c:538)
->   [   57.057888]  ip6_input (net/ipv6/ip6_input.c:549)
->   [   57.057958]  ipv6_rcv (net/ipv6/ip6_input.c:351)
->   [   57.058105]  </TASK>
-> 
-> The doubled ip6_input frames are the reinjection: the outer walk runs
-> the RPL rebase and dst_input() brings the packet back in.  The read
-> lands 8 bytes past the 1024-byte skb head (kmalloc-1k).
-> 
-> Copy the complete IPv6 and extension-header chain before the RPL
-> header, using skb_network_header_len(skb) for both the copy and the
-> header offsets.  IP6CB then continues to describe the packet, and
-> reinjection can process the remaining RPL segments.
-> 
-> On the 1/2-only kernel, the 20-packet test produced no KASAN report
-> and entered ipv6_rthdr_rcv() 60 times.  UDP received no packets:
-> Udp6InCsumErrors rose by 20 because the pre-existing MAC header overlap
-> remains.  Patch 2 fixes that separate defect.
-> 
-> This was found by AI-assisted source code inspection (Claude), during
-> a targeted audit of the IPv6 RPL SRH receive path.
-> 
-> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
-> Suggested-by: Ido Schimmel <idosch@nvidia.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Qing Ming <a0yami@mailbox.org>
-> ---
->  net/ipv6/exthdrs.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c0..ca0b0148dfad 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -484,7 +484,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	struct inet6_skb_parm *opt = IP6CB(skb);
->  	struct net *net = dev_net(skb->dev);
->  	struct ipv6hdr *oldhdr;
-> -	unsigned int chdr_len;
-> +	unsigned int chdr_len, nhlen;
->  	struct in6_addr addr;
->  	unsigned char *buf;
->  	int accept_rpl_seg;
-> @@ -580,10 +580,11 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  
->  	ipv6_rpl_srh_compress(chdr, ohdr, &addr, n);
->  
-> +	nhlen = skb_network_header_len(skb);
->  	skb_pull(skb, ((hdr->hdrlen + 1) << 3));
->  	skb_postpull_rcsum(skb, skb_network_header(skb),
->  			   -skb_network_offset(skb));
-> -	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
-> +	chdr_len = nhlen + ((chdr->hdrlen + 1) << 3);
->  	if (unlikely(skb_cow(skb, chdr_len + skb->mac_len))) {
->  		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
->  				IPSTATS_MIB_OUTDISCARDS);
-> @@ -597,15 +598,14 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	skb_push(skb, chdr_len);
->  	skb_reset_network_header(skb);
->  	skb_mac_header_rebuild(skb);
-> -	skb_set_transport_header(skb, sizeof(struct ipv6hdr));
-> +	skb_set_transport_header(skb, nhlen);
->  
-> -	memmove(ipv6_hdr(skb), oldhdr, sizeof(struct ipv6hdr));
-> +	memmove(ipv6_hdr(skb), oldhdr, nhlen);
->  	memcpy(skb_transport_header(skb), chdr, (chdr->hdrlen + 1) << 3);
->  
->  	ipv6_hdr(skb)->daddr = addr;
->  	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
-> -	skb_postpush_rcsum(skb, ipv6_hdr(skb),
-> -			   sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3));
-> +	skb_postpush_rcsum(skb, ipv6_hdr(skb), chdr_len);
->  
->  	kfree(buf);
->  
-> @@ -635,7 +635,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  			csum_replace(&skb->csum, (__force __wsum)old,
->  				     (__force __wsum)*hlim_word);
->  
-> -		skb_pull(skb, sizeof(struct ipv6hdr));
-> +		skb_pull(skb, nhlen);
->  		goto looped_back;
->  	}
->  
-> -- 
-> 2.34.1
-> 
+With port 5 as the CPU port and Broadcom tags, b53_brcm_hdr_setup() puts
+the switch in dual-IMP mode, in which frames for the CPU from the user
+ports still go to port 8: BPDUs, the IGMP/MLD copies
+b53_enable_mcast_snooping() enables, and most traffic of standalone
+ports. On an external switch whose port 8 is not connected these are
+lost, so STP never sees its peers and a loop between two user ports
+takes the host off the network.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Mirror them to port 5: everything that leaves port 8, and frames to the
+bridge group address as they enter a user port, which the port 8 mirror
+does not deliver from a bridged port. Port 8 transmits with its link
+forced up at 1000 Mbps, in the disabled STP state and without flood
+receive, so that only frames for the CPU leave it, and its receiver
+stays disabled. The switch has one mirror, so tc mirror offload is
+refused. Frames to 01:80:c2:00:00:02, 03 and 0d still do not reach the
+CPU from a bridged port.
+
+This relies on nothing being wired to port 8 when the device tree leaves
+it out, as port 8 now transmits the frames for the CPU, and on port 8
+transmitting with nothing attached. In MII mode its transmit clock comes
+from the other side, so an unconnected port 8 can't send; in RGMII, and
+in GMII at 1000 Mbps, the switch drives it. The mirror is set up only on
+the 531x5 switches: in a switch inside a SoC, port 8 is wired to a SoC
+MAC, and the 539x, which has the same mode, is untested. Per their data
+sheets, the BCM53115 and BCM53125 straps default to GMII, port 8 of the
+BCM53134 is RGMII only, and the BCM53128 has no second IMP port. Port 8
+of the BCM53101 defaults to MII, so it is left out. A BCM53115 or
+BCM53125 board that straps port 8 to MII or RvMII and leaves it out of
+the device tree is not handled, as no documented register reports the
+straps.
+
+Observed on a BCM53125 board in real use, with both user ports cabled
+into the same LAN. Tested there with a host sending test frames into a
+user port: bridged, BPDUs, broadcast and flooded multicast reached the
+CPU once each and forwarding kept working; standalone, all but EAPOL to
+01:80:c2:00:00:03 did, once each. The IGMP/MLD copies were not tested,
+as the test kernel lacks b53_enable_mcast_snooping(), and from a bridged
+port they may not reach the CPU either: port 8 is in no bridge VLAN. No
+selftests were run.
+
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+Tested on a BCM53125 with this patch and Florian's mirror fixes on a
+7.3-based kernel, which only lacks b53_enable_mcast_snooping().
+
+Florian, Jonas: the BCM53101 data sheet documents a Strap Pin Status
+register at page 01h, 0x70, and b53 used to read that offset on the
+BCM53115, though the BCM53115 and BCM53125 data sheets list it as
+reserved. If they report IMP_MODE there, a follow-up can skip the
+mirror when port 8 is strapped to MII.
+---
+Changes in v5:
+- Fix the comment above b53_setup_cpu_mirror(): from a bridged port the
+  port 8 mirror doesn't deliver BPDUs, hence the ingress mirror (Sashiko)
+- Say that nothing may be wired to port 8 when the DT leaves it out, as
+  it now transmits, and that IGMP/MLD copies from a bridged port may not
+  reach the CPU, as port 8 is in no bridge VLAN (Sashiko)
+- Drop the Fixes: tags, as this takes the switch's only mirror and
+  shouldn't go to stable (Sashiko)
+- Comment and message changes only, so Florian's Reviewed-by is kept
+- Link to v4: https://patch.msgid.link/20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev
+
+Changes in v4:
+- Exclude the BCM53101, whose port 8 defaults to MII; the message says
+  from the data sheets why port 8 transmits unattached on the other
+  531x5 switches unless strapped to MII or RvMII (Sashiko)
+- Keep port 8's receiver disabled, so a MAC wired to it but left out
+  of the DT can't send into the switch (Sashiko)
+- Retested on the BCM53125 board: bridged, frames to the bridge group
+  address, broadcast and flooded multicast reach the CPU once each and
+  02 and 03 don't; standalone, all test frames but EAPOL do; tc mirror
+  offload is refused. Frames to 0d did not get past the sender's LAN
+  this time
+- Link to v3: https://patch.msgid.link/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev
+
+Changes in v3:
+- Only on 531x5: on 5301x and 58xx, port 8 is wired to a SoC MAC even
+  when disabled in DT (Sashiko); 539x, untested, is left out
+- Add Fixes: 4227ea91e265, where the standalone traffic loss comes from
+  (Sashiko)
+- Rebased onto net-next with Florian's mirror fixes: the setup checks
+  every register write and fails b53_setup() on error, and selects the
+  destination before enabling the sources, as b53_mirror_add() does
+- Retested on the BCM53125 board on top of those fixes: frames to the
+  bridge group address reach the CPU once each, bridged and standalone,
+  and standalone all test frames but EAPOL do; tc mirroring is refused
+- Link to v2: https://patch.msgid.link/20261116-b53-bpdu-mirror-v2-1-c39ab745730f@telaak.dev
+
+Changes in v2:
+- Also mirror what the switch sends to port 8 to port 5 (Jonas's egress
+  mirror), with port 8 enabled, its link forced and in the disabled STP
+  state, on all dual-IMP chips
+- tc mirroring refused with -EOPNOTSUPP (not run on hardware: no clsact
+  in the test image)
+- Check that port 8 exists and is unused; add Fixes:
+- A CFP redirect to port 8, where the chip has a CFP, is left for a
+  follow-up
+- Link to v1: https://patch.msgid.link/20261111-b53-bpdu-mirror-v1-1-f9f32e9d25db@telaak.dev
+---
+ drivers/net/dsa/b53/b53_common.c | 77 ++++++++++++++++++++++++++++++++++++++++
+ drivers/net/dsa/b53/b53_priv.h   |  1 +
+ 2 files changed, 78 insertions(+)
+
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index ee2d27732c0c8..a8ea832e446df 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -745,6 +745,10 @@ void b53_disable_port(struct dsa_switch *ds, int port)
+ 	struct b53_device *dev = ds->priv;
+ 	u8 reg;
+ 
++	/* Port 8 carries frames for the CPU to the mirror */
++	if (port == B53_CPU_PORT && dev->cpu_mirror)
++		return;
++
+ 	/* Disable Tx/Rx for the port */
+ 	b53_read8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(port), &reg);
+ 	reg |= PORT_CTRL_RX_DISABLE | PORT_CTRL_TX_DISABLE;
+@@ -1326,6 +1330,69 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+ }
+ EXPORT_SYMBOL(b53_setup_devlink_resources);
+ 
++/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
++ * mode and still traps frames for the CPU from the user ports to port 8.
++ * Mirror what leaves port 8 to port 5, which needs Tx enabled and its link
++ * forced up for that, so b53_disable_port() leaves it alone. From a bridged
++ * port that does not deliver BPDUs, so frames to the bridge group address
++ * are also mirrored as they enter a user port. This takes the switch's only
++ * mirror.
++ */
++static int b53_setup_cpu_mirror(struct dsa_switch *ds)
++{
++	struct b53_device *dev = ds->priv;
++	int ret;
++
++	dev->cpu_mirror = false;
++	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested.
++	 * Port 8 of the BCM53101 defaults to MII, so it can't send unattached.
++	 */
++	if (!is531x5(dev) || dev->chip_id == BCM53101_DEVICE_ID ||
++	    dev->tag_protocol == DSA_TAG_PROTO_NONE ||
++	    ds->num_ports <= B53_CPU_PORT ||
++	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
++	    !dsa_is_unused_port(ds, B53_CPU_PORT))
++		return 0;
++
++	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
++	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
++			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
++	if (ret)
++		return ret;
++
++	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
++			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
++			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
++	if (ret)
++		return ret;
++
++	/* Select the destination before enabling the sources */
++	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL,
++			  MIRROR_EN | B53_CPU_PORT_25);
++	if (ret)
++		return ret;
++
++	ret = b53_write48(dev, B53_MGMT_PAGE, B53_IG_MIR_MAC,
++			  ether_addr_to_u64(eth_stp_addr));
++	if (ret)
++		return ret;
++
++	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL,
++			  (MIRROR_DA << MIRROR_FILTER_SHIFT) |
++			  (dsa_user_ports(ds) & MIRROR_MASK));
++	if (ret)
++		return ret;
++
++	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL,
++			  BIT(B53_CPU_PORT));
++	if (ret)
++		return ret;
++
++	dev->cpu_mirror = true;
++
++	return 0;
++}
++
+ static int b53_setup(struct dsa_switch *ds)
+ {
+ 	struct b53_device *dev = ds->priv;
+@@ -1391,6 +1458,10 @@ static int b53_setup(struct dsa_switch *ds)
+ 			b53_disable_port(ds, port);
+ 	}
+ 
++	ret = b53_setup_cpu_mirror(ds);
++	if (ret)
++		return ret;
++
+ 	ret = b53_enable_mcast_snooping(dev);
+ 	if (ret)
+ 		return ret;
+@@ -2688,6 +2759,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
+ 	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
+ 	int ret;
+ 
++	if (dev->cpu_mirror) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "The mirror carries CPU traffic to port 5");
++		return -EOPNOTSUPP;
++	}
++
+ 	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
+ 	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
+ 
+diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
+index df00a5ae46c9d..82128f52b063c 100644
+--- a/drivers/net/dsa/b53/b53_priv.h
++++ b/drivers/net/dsa/b53/b53_priv.h
+@@ -173,6 +173,7 @@ struct b53_device {
+ 	/* run time configuration */
+ 	bool enable_jumbo;
+ 	unsigned int mirror_port;
++	bool cpu_mirror;
+ 
+ 	unsigned int num_vlans;
+ 	struct b53_vlan *vlans;
+
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
+
