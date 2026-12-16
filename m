@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797411795;
-	b=S+ZBg88MK0Ey6qM8k3/JoxNh5amIXhjEsNl4JXQOBGPEXIPSCaYu2iMo9CVn6ghkAJK0
-	 qGleLbFrt/ooULZGo2jW9GPK7UsaUH4lyf6iZbGNudTsbc1U+Y+9+Wx26+SZtFoZOoA1l
-	 OK49EX+UoQqBdShX+xMgFs7yJno55nuapdNbyvelWS74cv8cwL7xsQ5KAx97FxSzthEK4
-	 p3V6gMJvH2quhmnpE0md++YqIL/cSkPoSJ0WkJU1gNlDXImarh5cgq9Run1lmjiJbbVMg
-	 rkxq2vHonoaqkAnbBfbR6wwm+oXlt8rWCG6OeT+H3fQYWvesB1d8RCOfe7Cwg4nQdCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411795;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lXC/bDKgvZAq8xaE8sidEO6SzUhZpkifQG9ccrdjriU=;
-	b=cNf6uW6+uhfQX75DHt6NEl2BHk46sniXO46WMt3c9BeU+CaJZSyhK+Y6tUxvWOL9xtmp
-	 FlaFGcVhkFy5vm7Gf4bF0/l9szQTsDrt1e/qN0dY0CDstiCl0aqdKIkeU2/07GsrKc+Mz
-	 ocmfiiA/u7EpV60RAygMJs/rIL7F1PrSG4rAWFJWApqE6BOsz8c6K6g6BO8T0ADSmV3A4
-	 WQ2NeZAlS+nmwKdJwjZ9E+pUOkBbiYLqGc/ulEmbfhqw/Eid66Ue8rxEBCmM/tZQw3p3/
-	 lGYsdWNjKxea8kcx06PAztxatkD3THvI3H9IpkrVMtKMkMp56Un8CtLcZM9V4TgDuvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORm+52En;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C237606A6A2;
-	Wed, 16 Dec 2026 09:03:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORm+52En
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797411794;
-	b=zOzrjKVNoIA338ADHnWwrJbA40jT+O0Z0b01HTxaRVsnfuRmiEG2EonDWA/h+L6pFhya
-	 OHDNPwkYYg/XCWftLeJy+0cEu3hyJNqHM8N7NbIIuvJ9VqWPTmEPQLXnihkqaCj9NWXXv
-	 CqVtr1OBoDTwBUAhuS0VGPHBl3wz1p7GLaUxyfVbYpQzGNrBIQoKHyanJAsRKswZ73hqo
-	 ZsITprhwEev91LKEXvoSGHvVnu7+Ss1KhkAGuGbXzI4Bztfw4zlybATZEPYaVjc48xL9p
-	 lI41Cul4eXWHcnq5i9Ug7AQ98h/rSixSYgIuseLRqj+OGeV69TdmiJ9s6ClPGznTkHQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797411794;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lXC/bDKgvZAq8xaE8sidEO6SzUhZpkifQG9ccrdjriU=;
-	b=a6VN/WKh0T7HuWXmbNrWIZn4OZMCQE1nswe1lNpyv6tVFMyJRFmYhvFN8u2miSyH5+2X
-	 H0XbWw4v5kAlGgMtSytHYpCXuUOuONGxTkmx+PcKZMAhZnmrqVOunpDXDWOmrDSEmHUGP
-	 BiQ4/LPtShD/sw7rLUZgDUz9qLf6kekYHO89cVjub0nYcylHNylydo0P+tsCrHE3/Wlut
-	 Rlu/fvld6y7zWCDOR/ktFgaWUbLAsrxzsdQn2REp4Jump4c7X3Mrq4ee31ZhiwITeVv1O
-	 x0TJW14ZenPsX6z+vP/LWyyDancW6KHFgYfYOmlRxWz6fmwVqcy2mQgWm7pFpGNt2YQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797412124;
+	b=eQR6c7ijMC+APT7k4cMPY1eIRD8lZ8Mm/hSrl61sl8cvYe1iAzOHmYbYo+GosJvdbVw1
+	 KZEpWmuidLR37WAKpf9MCdkOxRnvDPRrrUcZEOWqC/eqFowAnvxNujBBGKfPUMPrpU02D
+	 6qbPUhSCzuRoMFZHl/2nA/lYjYPsVmfUwPFWvvEhMn+TWU24QHRH1nEITfqZSMdqsgeN5
+	 9rflju8ww/S99qJz3gtrLd6GOpdnlKV1qe2zJf6lH8oxbyDwG6ifJxYwHXShNjuG3yKOZ
+	 pGPLLfEF0saBfNJbxlhjMmDp/V3/GMggbx1CifbHh/KPntEV2Hi5s6M1B50nt7wR5Tw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412124;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=swfUjHwbXlEKutQldg5trp9YAswX1GCzlzf2q3IJ3nU=;
+	b=HVEyfm+4Wex2wpFH2SVFtvc5nG1CBiWaTAb3or60VEnRCb+YRLvm1OR455A8U8kdWlw5
+	 alyRCImFH1vSUEisTnRcDeDGprnaWKmdo7MvLzQ+b6Bg+En8/sNXiwtG7ww/gogbiNWeO
+	 zqtWhRcFPYztUZpT/UUA9UMob89jEInfZM8vJRO04w/sUxh8DdP5K2UH6XO1FLYqXcCdp
+	 tSkZ4kCdRTmVXUKgWCV1uwFOjzwhzZE9rMS3Ez0cZe9BiNaMlLLtxdghMO0sZwoJ2lohZ
+	 3qwnyVon6MmsScR9zmqNenaMfBx82LCCE7gmvuxtx0yFC1ZSceYBd3O/PwOY48nfXkw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pE14bi15;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CE1C61F01567;
-	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411794;
-	bh=lXC/bDKgvZAq8xaE8sidEO6SzUhZpkifQG9ccrdjriU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ORm+52EnMGutgNuJJUvetGCucArQVdKh9VPM275j+Q43xteQTUCGob33DM5UbFLxn
-	 lFwRju5OC/0TuCKqdWe798N7B9Srg83ndRO2hggAL/q6P9qe40GhhL2kae0/U2Vs5t
-	 sk6LGBcThhbOdx+4dwCcscrzRZdfNlfQiJqMGcKbaVGg51TUSxKyBdn08e8pFjjKti
-	 eagcH58lxMxHY6EWvwYqRxSEOCy+znAkWyOWaPB3tclxWwIZWdrOACmPSEPlfQpHCt
-	 a5Pb4WJeDMk2jtDcrCsG6BVWs5Fr16SJ+zROWNYKWu0cXFwQD/uSTlR9gLSd8BfBBt
-	 1xDVUGW8bYW1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 605BA545D7;
-	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
-From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 10:03:09 +0100
-Subject: [PATCH net-next v7 4/4] wifi: ath12k: Connect to the QMI server
- belonging to the device owned by this driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D284606A31F;
+	Wed, 16 Dec 2026 09:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D284606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pE14bi15
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 62C724E419DF;
+	Wed, 16 Dec 2026 09:08:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 354C960887;
+	Wed, 16 Dec 2026 09:08:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A37DB103C1E8C;
+	Wed, 16 Dec 2026 10:08:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797412119; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=swfUjHwbXlEKutQldg5trp9YAswX1GCzlzf2q3IJ3nU=;
+	b=pE14bi15vM3Nx5gpSJkXCpfmg/iv64GyWbW9py6+9Q2LLSeYgWLAqLjXkSwhTFC2ar8YgE
+	OjnaR4oVEVfT4q9HKrjTV9iTMa3782seIvl+87NuwtGUW+xafnlyj60fMWVKdqDfXgPfzG
+	o0m4E5rutotIxCGSXdNLyXedc+zL9DpHyb9BnV77QW3zEiHk/FzSr/Nzp4d/raR+q2IFVg
+	h1q3PmvztAnvqXWak7hvE/c4GLlkHES4ut2BHQVCsYFZrha6s1tb3mBTyhAg80tzT/ICGq
+	YX8pF4n6IpuHBFQ8ScjM70bHVz5lqfJfxdYqPJ2yZCKRCrYmxKj6Za5y4oOY0w==
+From: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Breno Leitao <leitao@debian.org>,
+	matttbe@kernel.org
+Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>,
+	thomas.petazzoni@bootlin.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH RESEND net v2] selftests: drv-net: pause: ensure the link partner sees the link when probed
+Date: Wed, 16 Dec 2026 10:08:27 +0100
+Message-ID: <20261216090829.584729-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,168 +81,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-qrtr-multi-ep-v7-4-b7634376bfe6@oss.qualcomm.com>
-References: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
-In-Reply-To: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- Jeff Johnson <jjohnson@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
- Eric Dumazet <edumazet@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
- ath11k@lists.infradead.org, ath12k@lists.infradead.org, 
- Bjorn Andersson <andersson@kernel.org>, 
- Chris Lew <christopher.lew@oss.qualcomm.com>, 
- Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, 
- Raj Kumar Bhagat <raj.bhagat@oss.qualcomm.com>, 
- Juha-Matti Tilli <juha-matti.tilli@iki.fi>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Daizhuang Bai <daizhuang.bai@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4724;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=mhErcsLQdS5uRROGeaSOA51h7VNX0VQpNNW/OtbOflM=;
- b=owGbwMvMwMUYOl/w2b+J574ynlZLYshWCj6neMvTceGrpY9DX74xSW87f1CVJ47pSpenoO7n0
- H3/tL51djIaszAwcjHIiimypC911mr0OH1jSYT6dJhBrEwgUxi4OAVgItdt2f/Z7p79xPmnYrTS
- RkfJ1WsbX96d+L6uySuNR+KCMtcX+VnKDw+mCTrfPG/nUHDbsv2zgESQ+/IPngnRgh+TrFt6Ko4
- dElPlstvSWpRbt+5Tg5h+15J/+1LXX83//vas6cNVO8pVGdtvNPdomGfanhOc4cjnGev9zzf/rt
- W519uWWJi0uduXf9V67aoypdjBhXuRwvnS7Ufqc3NszWzf9zEzpPhoXerp+BdfuvNTzdqe9Osub
- +rnxmu869Mr+X7Gq35V+O0r1421zmvzhyrcrTTeHMvDcF/N9eTZC+wOMbpsP/fOSjIPdgvUumbf
- L5h69PSelK36ygkH9xj+vDElpZAp6YQRp9IL1tuVdq+EAA==
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for
- manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
-X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reply-To: manivannan.sadhasivam@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+When probing for the kselftest remote in the Pause test, we try to
+detect if it is directly connected to the DUT, or if it's reached
+through switches.
 
-When two identical ath12k PCIe devices are connected to the same host, both
-advertise the WLFW service with the same service and instance id. The QMI
-lookup reports both servers to each device, so a device may connect to the
-firmware running on the other device.
+For that, we trigger a renegotiation on the DUT, and check if the link
+flaps on the remote end. The current implementation may hit a race
+condition if the link flap happens so fast that we don't see it when
+checking on the remote.
 
-But now, QRTR provides each MHI endpoint a unique node id which is
-different from the node id announced by the device. So use the same id to
-pick the correct server. Add a get_qrtr_node_id() HIF callback that returns
-the node id derived from the MHI controller index and zero for transports
-that do not assign one. In the new_server callback, reject any service
-whose node id does not match. A node id of zero disables the check, so
-transports that do not assign one keep their current behavior.
+Let's rework the logic by measuring the number of link state changes on
+the remote, then triggering the renegotiation, then re-checking on the
+remote if the link change counter has changed, or changes within the
+timeout window.
 
-Tested-on: 2x WCN7850 hw2.0 WLAN.IOE_HMT.1.1-00018-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1
-Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
+While at it, do a small refactor to store the "get the link change
+counter" command into at dedicated variable that we re-use afterwards.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Tested-by: Juha-Matti Tilli <juha-matti.tilli@iki.fi>
-Tested-by: Daizhuang Bai <daizhuang.bai@oss.qualcomm.com>
-Acked-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+This has been found while running the stmmac kernel selftest suite
+between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
+renegotiation happened too fast to reliably see it on the intel card
+side.
+
+Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
+Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
 ---
- drivers/net/wireless/ath/ath12k/hif.h |  9 +++++++++
- drivers/net/wireless/ath/ath12k/pci.c |  9 +++++++++
- drivers/net/wireless/ath/ath12k/qmi.c | 12 ++++++++++++
- 3 files changed, 30 insertions(+)
+Sorry for the resend, it seems this one has been lost in the
+flood, it's required to get the pause tests to pass and for
+the EEE series too.
 
-diff --git a/drivers/net/wireless/ath/ath12k/hif.h b/drivers/net/wireless/ath/ath12k/hif.h
-index aecdb0c5f285..c2cfe9a75493 100644
---- a/drivers/net/wireless/ath/ath12k/hif.h
-+++ b/drivers/net/wireless/ath/ath12k/hif.h
-@@ -31,6 +31,7 @@ struct ath12k_hif_ops {
- 	void (*ce_irq_disable)(struct ath12k_base *ab);
- 	void (*get_ce_msi_idx)(struct ath12k_base *ab, u32 ce_id, u32 *msi_idx);
- 	void (*coredump_download)(struct ath12k_base *ab);
-+	unsigned int (*get_qrtr_node_id)(struct ath12k_base *ab);
- };
- 
- static inline int ath12k_hif_map_service_to_pipe(struct ath12k_base *ab, u16 service_id,
-@@ -153,4 +154,12 @@ static inline void ath12k_hif_coredump_download(struct ath12k_base *ab)
- 	if (ab->hif.ops->coredump_download)
- 		ab->hif.ops->coredump_download(ab);
- }
-+
-+static inline unsigned int ath12k_hif_get_qrtr_node_id(struct ath12k_base *ab)
-+{
-+	if (!ab->hif.ops->get_qrtr_node_id)
-+		return 0;
-+
-+	return ab->hif.ops->get_qrtr_node_id(ab);
-+}
- #endif /* ATH12K_HIF_H */
-diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
-index 12bbb75570f1..e56f2f9d721e 100644
---- a/drivers/net/wireless/ath/ath12k/pci.c
-+++ b/drivers/net/wireless/ath/ath12k/pci.c
-@@ -10,6 +10,7 @@
- #include <linux/pci.h>
- #include <linux/time.h>
- #include <linux/vmalloc.h>
-+#include <net/qrtr.h>
- 
- #include "pci.h"
- #include "core.h"
-@@ -1493,6 +1494,13 @@ void ath12k_pci_power_down(struct ath12k_base *ab, bool is_suspend)
- 	ath12k_pci_sw_reset(ab_pci->ab, false);
- }
- 
-+static unsigned int ath12k_pci_get_qrtr_node_id(struct ath12k_base *ab)
-+{
-+	struct ath12k_pci *ab_pci = ath12k_pci_priv(ab);
-+
-+	return qrtr_host_node_id(ab_pci->mhi_ctrl->index);
-+}
-+
- static const struct ath12k_hif_ops ath12k_pci_hif_ops = {
- 	.start = ath12k_pci_start,
- 	.stop = ath12k_pci_stop,
-@@ -1513,6 +1521,7 @@ static const struct ath12k_hif_ops ath12k_pci_hif_ops = {
- #ifdef CONFIG_ATH12K_COREDUMP
- 	.coredump_download = ath12k_pci_coredump_download,
- #endif
-+	.get_qrtr_node_id = ath12k_pci_get_qrtr_node_id,
- };
- 
- static enum ath12k_device_family
-diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
-index 817bd820623d..86ec7f2431e2 100644
---- a/drivers/net/wireless/ath/ath12k/qmi.c
-+++ b/drivers/net/wireless/ath/ath12k/qmi.c
-@@ -9,6 +9,7 @@
- #include "qmi.h"
- #include "core.h"
- #include "debug.h"
-+#include "hif.h"
- #include <linux/of.h>
- #include <linux/firmware.h>
- #include <linux/of_address.h>
-@@ -3992,8 +3993,19 @@ static int ath12k_qmi_ops_new_server(struct qmi_handle *qmi_hdl,
- 	struct ath12k_qmi *qmi = container_of(qmi_hdl, struct ath12k_qmi, handle);
- 	struct ath12k_base *ab = qmi->ab;
- 	struct sockaddr_qrtr *sq = &qmi->sq;
-+	unsigned int node_id;
- 	int ret;
- 
-+	/*
-+	 * Identical devices advertise the same QMI services, so connect only
-+	 * to the QMI server on this device's node. A node id of 0 means the
-+	 * transport has not assigned a unique node id, so accept the server
-+	 * unfiltered.
-+	 */
-+	node_id = ath12k_hif_get_qrtr_node_id(ab);
-+	if (node_id && service->node != node_id)
-+		return -EINVAL;
-+
- 	sq->sq_family = AF_QIPCRTR;
- 	sq->sq_node = service->node;
- 	sq->sq_port = service->port;
+ tools/testing/selftests/drivers/net/hw/pause.py | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
+diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
+index a18d3d7f2653..4f7b1652ba10 100755
+--- a/tools/testing/selftests/drivers/net/hw/pause.py
++++ b/tools/testing/selftests/drivers/net/hw/pause.py
+@@ -8,6 +8,7 @@ Driver-related behavior tests for Pause-based Flow Control.
+ import errno
+ import json
+ import os
++import time
+ 
+ from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
+ from lib.py import NetDrvEpEnv
+@@ -99,8 +100,8 @@ def controllable_lp(cfg):
+     if controllable is not None:
+         return controllable
+ 
+-    before = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
+-                     host=cfg.remote).stdout)
++    carrier_changes_cmd = f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes"
++    before = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
+ 
+     ret, _ = ethtool_ret(f"-r {cfg.ifname}", is_get=False)
+     if ret != 0:
+@@ -108,8 +109,14 @@ def controllable_lp(cfg):
+ 
+     wait_for_aneg(cfg, link_drop=True)
+ 
+-    cfg.lp_controllable = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
+-                                  host=cfg.remote).stdout) > before
++    link_changed = False
++    end = time.monotonic() + 5
++    while not link_changed and time.monotonic() < end:
++        time.sleep(0.1)
++        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
++        link_changed = after > before
++
++    cfg.lp_controllable = link_changed
+     return cfg.lp_controllable
+ 
+ def require_controllable_lp(cfg):
 -- 
-2.43.0
-
+2.56.1
 
