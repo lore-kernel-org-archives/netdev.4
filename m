@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797412193;
-	b=PlmtvzevLzDWLl5/WYsjAjCtd5qs7UTJ3+SXfyBxTdjvhFxXDwVAuIQ8GucilXVRWsrH
-	 yC4QsrJXQLP79VNfZPAMZFyA8TEL598rDoqtiDSMwDjGDI5iEzP8nc3ZKVPlLDLeqZaS/
-	 8q8J1v8ujBEtsBVyz/Xylf8wvFq5zEX8aEj9flWnHck19lsezV4ztS1EovSxRLSZP+TK5
-	 L47E3a2pHUnyNJUI9b3W759s+u8J360EWaVOjdoLsWluqCWkBL/uwONAuTLXEEkDtkiSM
-	 3t8juArzamgcOOHi8JeXzAOQVhFTi5EcnPhUGzLP4B4bnTsA5ZQcJF2cnwxg2TXQAGg==
+	b=FMBjvFPZsK9McooTgBF+zAT2VXCRkanmxBmZemewSof2CtH0TSRWMkcLZqdVwHNEwrDL
+	 um8YkY5tZD/X+btx91MaW1Re5pYqCPmEnyAvCHxSMY/1MoIbwZBXmLFtlOUr8DG1RPnui
+	 vI7TAGmQiwxrtLwUSBwDWN+NkbpRLl5eyNG9vUpkrzlVZoxa27y2bIATnQy44m+jXKB+0
+	 CWfkfCwe/N9FP3Ks/dfM4fL4AGGk7YAJ4NRJ/B6Sw1cyP0Ome8Lp5uya9lkxadPLG+wvH
+	 WNhlgsnywfNGUWzT2vQXp7PNghkiinfxjhhndh3EBNpwz11b6kU3z/cGMSMRY5ZwjUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797412193;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=G7i0V517kHkT+BWpRJX7YFUkWeqV+sFZzInjlhRw3Xo=;
-	b=DUh2SUSUwt+/Xqx1vWI5Vjib85MZ4YakXLSjuvGmmDjbTtgBD2Y5jufI//vYIH+6SX9C
-	 E7LCXuGYdLPX0aqjlLH7AHSwwPjee4P1Zq+CofXpSam5rA5ilqWyR4CzvAAoSlK53inMF
-	 OkGLOl1EGinh5GyldDcd4OI44peRP6GfkKG0RkAZMhRpYEn+ATdWwI6ZG/xJVZ2okVf3Q
-	 G73e3UWRPp7LLlwvJRrpkEgDHDcS8GkcRDux/J8qcXyANcg3SJUoqEOCAlCIxa4SXllfw
-	 F65ewzf/uXfuKg5BKxTOTdVHZZTnNfnijTTy9bhMxJkwqRk3oxVptshLjzACuNSpVTA==
+	bh=I+G+ZDFPb4FfbpdCyFfeOwCDzp3rlKHbt4LCLi1AOSE=;
+	b=mb1pz3YtqnuftDJR9ikJvRAr4hj4OFJ6sVAcDQ+GpH5D/7ZFg6DrLf5LvhTwr6sL4oGH
+	 WvRjIk4qWyUWb4wfUW81eru4u+b9Ydhqtus75dUe/w3ByOx2twfeOC2rcBca+C685j9rs
+	 e35uHPqKH0uoBog3IiFtXha2Rwb8jGmo5n3IKiyUKkyvFrUaOueA78QVqyp4/GAJpXDGg
+	 t4SL31ApfDKFr/V1hR9vhZsqK0S5E+gO9wsRf2BmFh0MCh4XZVY5Tc1sMBCGQ/Q9Sn4vS
+	 BuQIifvYPSTh9HGJccwArW6403AYtjX0Sa2jmxcP/GsYP6WDDX0py0EmgXse7g7Q3gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LzVIm2Df;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Lnwuhb8p;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Amkzt2JR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MX+pyMks;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0545B606A333
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0545B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9DF606A33D
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9DF606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LzVIm2Df;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Lnwuhb8p
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Amkzt2JR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=MX+pyMks
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797412190;
+	s=2020; t=1797412191;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=G7i0V517kHkT+BWpRJX7YFUkWeqV+sFZzInjlhRw3Xo=;
-	b=LzVIm2DftYww0kOzS5kcNI1NhJ6dcPimtj9fm19P13Kq8A5zmFsp2ao2r1tnLoTROSJcbC
-	FHFp3QOC69TDy2J8Uju9wjdv72HnzwBfnnFpuGMP0IYpBWSZcwZlGiIflxBQMAH+VQcQkK
-	PhQDanDCJ9zpetT2SSxUFb7V2tLZ8Hh2UJfEZ66HVDyXDMge+ASwhoQNNZ8S9B0EkCYQa7
-	+XfF/EX/PIMBtFtxz8y8t5dsPUSou9Ipyer3FOKE9maQaZox9S08U4VQucZI5AdXzw1ZtG
-	aGO5vYYYr/PGIGd7MGL581L3wgEaZkwfkh5g5ePHtms1ZDowybBpN/wLfYNxPA==
+	bh=I+G+ZDFPb4FfbpdCyFfeOwCDzp3rlKHbt4LCLi1AOSE=;
+	b=Amkzt2JR5/r3QIJxhn87jgKeuxFWEEhOIXQOmW5CxRWl8DmiUKhWvLGcqUSHBSIBtSdtjS
+	7GJbD2W13QJ/6Jc97FLMmUjSrF6cIn2YBaoOzBLSsj+TRGU8VKln7nVr5gTXZXsPdmlS0D
+	deRNPlsJvBzWiDcF5sqFzZ5Ky7RpckC9GCBh13N93pZ6vtv5kmLzJoeUPBENxFH2RNPM8r
+	S/f3lE+r195KsUFpBZkcgqysaaQ8e7aP9DlqHONURk1pcagfmNYlpHK6AAXWyvILP6HA4e
+	c5i80nXYSM8G05wE9uyqsIhJ4/YfmTxG3X/+QHiX76bRdNyySeXHAWMKEfy0gg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797412190;
+	s=2020e; t=1797412191;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=G7i0V517kHkT+BWpRJX7YFUkWeqV+sFZzInjlhRw3Xo=;
-	b=Lnwuhb8pPeekGaJ2vTKX69J2yT5Hj30YGtvBXg0F+/gkkVLrVTOnnJGw7VBwmzaKXc4iwE
-	wlcsAavedVfM92Dg==
+	bh=I+G+ZDFPb4FfbpdCyFfeOwCDzp3rlKHbt4LCLi1AOSE=;
+	b=MX+pyMksyC4I5dcwHsSMyMm2EQVtp507x9UkiefYn44fdnLoACdxoPp36e6AXCTwvj739n
+	zXoJ3VF8NRRYZGDQ==
 To: netdev@vger.kernel.org
 Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	"(JC), Jayachandran" <j-rameshbabu@ti.com>,
@@ -76,9 +76,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
 	Daniel Machon <daniel.machon@microchip.com>,
 	Eric Dumazet <edumazet@kernel.org>
-Subject: [PATCH net-next v16 6/8] hsr: Assign a socket for cloned skbs
-Date: Wed, 16 Dec 2026 10:09:15 +0100
-Message-ID: <20261216-hsr_ptp-v16-6-4e49015e0e14@linutronix.de>
+Subject: [PATCH net-next v16 7/8] hsr: Move struct hsr_ethhdr to a global header
+Date: Wed, 16 Dec 2026 10:09:16 +0100
+Message-ID: <20261216-hsr_ptp-v16-7-4e49015e0e14@linutronix.de>
 In-Reply-To: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
 References: <20261216-hsr_ptp-v16-0-4e49015e0e14@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
@@ -93,68 +93,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-The cloned skb does not have the socket recorded of the original skb
-because skb_clone() clears sk_buff::sk. The original skb is never
-submitted but freed in hsr_forward_skb(). skb_tstamp_tx() will only
-submit timestamp information to the sender if the socket is recorded and
-the TS flags are available.
+In the offloading case the network driver needs to inspect the HSR
+header to find out if the encapsulated type is a PTP packet where it
+needs to suppress offloading of the packet.
 
-As of the recent changes everything is available except the socket and
-the requested timestamp gets lost.
-
-This does not consider PRP part of the stack. The specification says
-that PTP-PRP packets do not have the RCT therefore these packets can be
-sent directly from userland skipping the stack.
-
-Assign the socket of the original skb to the clone so the timestamp is
-forwarded to the user. Clear any timestamping request for the cloned skb
-if there is no socker assigned.
+Move the header so it can be included by the driver.
 
 Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- net/hsr/hsr_forward.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ include/linux/if_hsr.h | 6 ++++++
+ net/hsr/hsr_main.h     | 5 -----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-index 1d1d75ed8cd06..719d2657df942 100644
---- a/net/hsr/hsr_forward.c
-+++ b/net/hsr/hsr_forward.c
-@@ -12,6 +12,7 @@
- #include <linux/skbuff.h>
- #include <linux/etherdevice.h>
- #include <linux/if_vlan.h>
-+#include <net/sock.h>
- #include "hsr_main.h"
- #include "hsr_framereg.h"
+diff --git a/include/linux/if_hsr.h b/include/linux/if_hsr.h
+index f4cf2dd36d193..d0773a60c4fd0 100644
+--- a/include/linux/if_hsr.h
++++ b/include/linux/if_hsr.h
+@@ -3,6 +3,7 @@
+ #define _LINUX_IF_HSR_H_
 =20
-@@ -347,6 +348,11 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_fra=
-me_info *frame,
- 	if (!skb)
- 		return NULL;
+ #include <linux/types.h>
++#include <linux/if_ether.h>
 =20
-+	if (frame->req_tx_port !=3D HSR_PT_NONE && frame->skb_std->sk)
-+		skb_set_owner_w(skb, frame->skb_std->sk);
-+	else
-+		skb_shinfo(skb)->tx_flags &=3D ~SKBTX_ANY_TSTAMP;
+ struct net_device;
+=20
+@@ -38,6 +39,11 @@ struct hsr_tag {
+=20
+ #define HSR_HLEN	6
+=20
++struct hsr_ethhdr {
++	struct ethhdr	ethhdr;
++	struct hsr_tag	hsr_tag;
++} __packed;
 +
- 	if (port->dev->features & NETIF_F_HW_HSR_TAG_INS)
- 		return skb;
+ #if IS_ENABLED(CONFIG_HSR)
+ extern bool is_hsr_master(struct net_device *dev);
+ extern int hsr_get_version(struct net_device *dev, enum hsr_version *ver);
+diff --git a/net/hsr/hsr_main.h b/net/hsr/hsr_main.h
+index 53e95bae0ee27..36eb82774000c 100644
+--- a/net/hsr/hsr_main.h
++++ b/net/hsr/hsr_main.h
+@@ -72,11 +72,6 @@ static inline void set_hsr_tag_LSDU_size(struct hsr_tag =
+*ht, u16 LSDU_size)
+ 				       0xF000) | (LSDU_size & 0x0FFF));
+ }
 =20
-@@ -582,6 +588,12 @@ static void hsr_forward_do(struct hsr_frame_info *fram=
-e)
- 		 */
- 		if (frame->has_hsr_header && frame->skb_std) {
- 			skb =3D skb_clone(frame->skb_std, GFP_ATOMIC);
-+			if (skb) {
-+				if (frame->skb_std->sk)
-+					skb_set_owner_w(skb, frame->skb_std->sk);
-+				else
-+					skb_shinfo(skb)->tx_flags &=3D ~SKBTX_ANY_TSTAMP;
-+			}
- 			goto inject_into_stack;
- 		}
-=20
+-struct hsr_ethhdr {
+-	struct ethhdr	ethhdr;
+-	struct hsr_tag	hsr_tag;
+-} __packed;
+-
+ struct hsr_vlan_ethhdr {
+ 	struct vlan_ethhdr vlanhdr;
+ 	struct hsr_tag	hsr_tag;
 
 --=20
 2.55.0
