@@ -1,68 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390527;
-	b=rNXp7go59+sOU273Z334TkciC6GXOdMeDdYyWoTeSEyCh87FBOmHoUruYrlw41GKlskf
-	 o4av3LedxEO9IQABts2SayZvEWQ88p//s5x8A4nsh1Hh6ATzNPflngF2AhCqtRlBttumk
-	 yu0NNpk33M+NbJbXV7/GYbcM9lCBxmACaXI+DyaDIwVQzA6mY8WOHBPRcT3m2Fe2RK/KL
-	 1aVXCCUettHGVzPjPeb/upBbxBP2ch7IDJkrbQDWPrgWyFJvss7Rwm/A6b7EEaNUB8sVb
-	 I1BE1y681tRNbkS5zjtDnmb8k/1x2CowalPTy0dQCGttA5/T4wQ5WtvIEMXtmPzSGyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390527;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+pIlRUTmGZU9cQcWzIzksld7TNIijhViCDYiABeORks=;
-	b=E+hWHwvxJTfyAgK/0QT4AJrbG+fWM1aRZqriuU5Et0yIH1Wkc3irYyhO210nmv7UsQMk
-	 PJ3WpLXPA2fPYqsJ7NPAdTQoaayX1FHHzBvmwcb22HNJV5ZbhMqw7gfeIBcCOY27O0yaw
-	 wxLxYrvL4RzLHH04KApOo1eMhHPi8yzNvefsFHQTwCAofbllSTq4tkHRUEDHOLHsWRmvs
-	 ts4z0sYLpVdJ88sP/sPK9BEjud7mhLvJDnGu7X45WT7NzEjwlptQ/IrBSAAS75Yx38Cwu
-	 J8Ogge3UBHsrXsEsb6bcUi/M25+qhtC+NWkUe5ftygBlbIBVCjNwsX+IDdmHf1XqGzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qXooo7EK;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45B5B606A690
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 03:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45B5B606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797390644;
+	b=iVABXxJsQGdlgmkP/0k/wPzmAr9ggwN++0+FMCnvSFcoeZee37/XGP1VM7lXV5Il+ugq
+	 2+llb9k5mDEQn8zvM87A+q1WPpBKALoDciTIrd0Qs+V/jKhQrdkJEiw6vud8rg+oV4gQ2
+	 9BbYqAxWOl7a2Ka3io4wuq8StGbedVtzbfQTPXqp5Dd7pWn78adwPma7qu4xZv5A8OZNM
+	 LRa7tHkBV/O+J1H3miGEIeyMakaOe1JWrkq9nD54F8bJuxe7PZRsM4iyKF2Np0hQwkweg
+	 VdXIK9xv40GWj9ur7+gs3KciNStQrJCp69Vo5UFZmzIzUX1CtVpdvNomsNyEIGPT7dA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390644;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=F+pjKXlioJfRURXHObZp6SaqMp8praW6h43IwqRFvQA=;
+	b=0bmlfVeLed0ZjRqHqJZdIJywgjWKYv/LffQi5j22dSM2a1jIvzpj+R7Wazz8zA3Ssb5K
+	 8IaurUd0kG4gCAP44lGMerM4LR6KTneWOEGzHZ7Dr3aeBPn1n3WlhX5tjnaRyOmicxapT
+	 KeOyccvfeg6ngyH0vNMYDJChCfY3oHBI/JpftyMRweeCUPZZlC3LSJIywb299MHbsbGqg
+	 8+GEyfWI5RDBLYT9HoErFk1oaycswGy3IkKqw3Lh20S6BSZwHO3vlZnQl7Ocs/i1cStXZ
+	 En4pBVt8jFt2LksAfSPE1VGXS/GtyaceWSBZzqfyV+FXTID1rsH3ac1OjKI2zr6aU4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEuiy31o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E2F606A33A;
+	Wed, 16 Dec 2026 03:10:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qXooo7EK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=qXooo7EKRnVOk2x8+CeYhesN6e5+vsu3yc5gs/UeX/HrIg8SDtwHoDfll5GAmjHa/unlP+O0s/IJN
-	 uNq5CYcYuK6kYiSQBIKPIla5RdO+xHaXVnc1X3nQfR7mW13LNxUibWmLrvVO8hKonx7zH9aWe6eX8s
-	 xstUCZvkd9OBKbMM=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b2200b6d15-ad55e;
-	Wed, 16 Dec 2026 11:08:38 +0800 (CST)
-X-RM-TRANSID:2ee86b2200b6d15-ad55e
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[223.112.32.189])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b2200b5892-76dbc;
-	Wed, 16 Dec 2026 11:08:38 +0800 (CST)
-X-RM-TRANSID:2ee96b2200b5892-76dbc
-From: guohongyu <guohongyu@cmss.chinamobile.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org,
-	xuanzhuo@linux.alibaba.com,
-	guwen@linux.alibaba.com,
-	lulie@linux.alibaba.com,
-	13057616121@163.com
-Subject: Re: [PATCH v3] eea: do not credit TX completions without a matching descriptor
-Date: Wed, 16 Dec 2026 11:01:16 +0800
-Message-ID: <20261216030116.36715-1-guohongyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179738885587.3294.16809683903541693398@kernel.org>
-References: <20261216022918.36188-1-guohongyu@cmss.chinamobile.com> <179738885587.3294.16809683903541693398@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEuiy31o
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797390643;
+	b=ok+BQNyS9EfDmke84Y8xuacpLTOpz96mE2QkkKpPAPxhwC1JM/uZa0j9TvSI/+31AcHl
+	 taaTjuSfAlxADn8pkRJrk9AXwD8bw0AD7Zla23+lkeaxhUnEqtd9C9XEH3pn8Jh7FVESp
+	 qb0lwoxlBqqM6Dj8A87qKwMw07apjMoMdm24F3pwyKZLJpxN/h7kz/tfkUShhrqi0lmVL
+	 2c03TkpeSWL/tw7yLzyZGnisfz0cVbfjq5LNP08vb77T5HsmibSIJsg8t6jfSfY9qqBRL
+	 WT48IzWZp/XNmhZ/nTMaCKojf9eMoXd7DvqTF1G37BjZB2NavKCfPq5zPc9zN8lGYfg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797390643;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=F+pjKXlioJfRURXHObZp6SaqMp8praW6h43IwqRFvQA=;
+	b=l6h/TgZZA4PhDXcUaH+yi4up07syYysKXfapeitM5DGYKTBLOKQl6cNgAdU0thCoDF6D
+	 JHLppqh9YNS0J/5n7MTQVes37PA3Kfro8n1px3f3/MfDJPJH6mPBghv9vIP290AD358KR
+	 +Y48dV+1sD5w+8kB51tPKOfPx8n6r1O9lrjX90LPfhuniGriPk4X45+X6Pb7JkA/IE97R
+	 uga8bFfZEwYeV9dqYLH2cHTYVXT+YsWTVeOPsfcTb2H877YxTAusgOSv+mb3eKJctT0yn
+	 a7VRvSPx1z2l9bULgTTqJceKLaWmZecEO6lHrYVWVsDBgcufwWge1iY2f+hvs7jU4yQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A0211F01568;
+	Wed, 16 Dec 2026 03:10:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797390643;
+	bh=F+pjKXlioJfRURXHObZp6SaqMp8praW6h43IwqRFvQA=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=OEuiy31oQB92XK/K1QcvetlRglNAJ7IGHR5S5dTaF+EyS29yqZTWZE2yBg+qkRMKd
+	 f7qgUHmF3ftPA1SSJDHcs4RV12eVI/ZabEhaKlNqFgQ1K3FjDS2+1f4gwyFCxblIew
+	 gx37UxuXgH952dpwuHSv92p46Sz2E3IVJ9qxM2H+MBIuVF4hNrUC+Dq8agIr/ZlzF/
+	 qtPp3Xza0jzrDBifR/S3gmNEAmqdqN3w30n9rUG79kRxg5dCMBwfJRWbR6IJfz0hbQ
+	 0BcKacf+iR42RKtC173zGW8AVyQsv6ct3NTsV7qSMrETD3q5rG+c0q0H9QHe2bhRUz
+	 EYUg9cyLrP/nA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9DF6B54484;
+	Wed, 16 Dec 2026 03:10:42 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: David Heidelberg <david@ixit.cz>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net v5 0/2] nfc: rawsock: fix teardown races and
+ destruct-time deactivation deadlock
+Date: Wed, 16 Dec 2026 11:10:39 +0800
+Message-ID: <20261216031039.478-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,38 +92,70 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390639; l=2383;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=FUSuN+VtZqIdvcCr0LhS7fgC2fomUA0uJsHHQvU04uw=;
+ b=7lDMqrMRZhDWF8dn71oABVU9A/0S68xpyinydytk208ncX20dMlOx2Mnx+o8Kg5fTbyMB1VK9
+ UBCMIyIBShEC/CSfueVYFZMC+rQbjriJBWfoxieSrLArD0quRHoG4ks
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Hi,
+This 2-patch series fixes socket teardown races and a 30-second
+ndev->rx_wq self-deadlock in net/nfc/rawsock.c:
 
-Answers to the questions:
+1. Patch 1 serializes SEND_SHUTDOWN updates/checks, write-queue purging,
+   and tx_work scheduling under sk->sk_write_queue.lock, ensures
+   sk->sk_err is written before purging, and reports sock_error(sk)
+   (falling back to -EPIPE) when rawsock_sendmsg() observes SEND_SHUTDOWN.
+2. Patch 2 removes synchronous nfc_deactivate_target() from
+   rawsock_destruct() (which deadlocks when called from ndev->rx_wq) and
+   tracks tx_in_flight under sk_write_queue.lock so close() deactivates
+   synchronously when idle or defers deactivation to a dedicated unbound
+   rawsock_wq work item once the in-flight data exchange completes,
+   preventing any race with driver completion handlers (e.g. pn533
+   resp_q).
 
-The issue was found by manual code inspection of the eea driver
-(commit aef5055e9764, new in v7.2). I was auditing the TX completion
-path against the RX path and noticed the asymmetry: eea_rx_desc_to_ctx()
-verifies the meta state (ctx->meta->in_use) before accepting a
-completion, while eea_clean_tx() acks every completion it reads,
-including one whose id maps to no in-flight descriptor.
+Changes in v5:
+- Address review feedback from Simon Horman on Patch 1:
+  - Report sock_error(sk) ? : -EPIPE in rawsock_sendmsg() when
+    SEND_SHUTDOWN is observed so pending NFC driver errors are not masked
+    by -EPIPE.
+  - Clarify in the commit message that the locked __skb_dequeue() and
+    NULL check in rawsock_tx_work() are defensive hardening.
+- Patch 2: no code changes from v4.
 
-The issue was not triggered at runtime. It needs a device to emit a
-TX completion that maps to no in-flight descriptor, which I have no
-way to produce. The impact statement in the commit message follows
-from reading the code: the phantom credit grows num_free past the
-free descriptors, the queue never stops, the free-meta list runs
-dry, and __eea_tx_desc_fill() dereferences the NULL returned by
-eea_tx_meta_get().
+Changes in v4:
+- Resend with 8bit transfer encoding; v3 was mangled by quoted-printable
+  encoding ('==' turned into '=') causing NIPA apply failure. No code
+  changes from v3.
+- Discovery & testing note: found by static audit of teardown locking;
+  Patch 2 reproduced the 30s ndev->rx_wq deadlock live on unmodified
+  v7.4-rc4 in QEMU KVM (/dev/virtual_nci), and Patch 1/2 were verified
+  with 600 deactivation cycles, 35 boundary checks, and nci_dev 8/8.
 
-The change was not tested on real hardware. I have no EEA adapter.
-The code compiles and there is no behavior change on the happy path
-where every completion maps to an in-flight descriptor. Testing on
-real EEA hardware would be appreciated.
+Changes in v3:
+- Address all Sashiko AI review comments: defer deactivation until after
+  in-flight driver completion finishes (Critical), set sk->sk_err via
+  WRITE_ONCE() prior to write-queue purge (Medium), fix race 2 commit
+  description and Fixes tag to 23b7869c0fd0 (Low), and normalize
+  From:/Signed-off-by: author metadata (Low).
 
-These answers are the same as for v1 and v2, where the same
-questions were asked
-(<20261204071314.345908-1-guohongyu@cmss.chinamobile.com>,
-<20261207085158.366882-1-guohongyu@cmss.chinamobile.com>).
+Bin Luo (2):
+  nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
+  nfc: rawsock: avoid synchronous target deactivation in
+    rawsock_destruct()
 
-Best regards,
-Hongyu Guo
+ net/nfc/nfc.h     |   3 ++
+ net/nfc/rawsock.c | 115 ++++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 95 insertions(+), 23 deletions(-)
+
+-- 
+2.43.0
+
 
 
