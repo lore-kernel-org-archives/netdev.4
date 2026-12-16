@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447662;
-	b=efq+w/WM6999PfEow2zid9KEms9F2qrPPdVOUZK3pNMnDoQihDgjLBkGUkm/1rKhiDwB
-	 JZ6+BB6AdrFErtyd2udFiAIJOl94ykMxvLNJn0N9zfR7aps7FV++JSDskBfIv2W7mxxl/
-	 uxSTJ9LF+jsid0XKWlbSoUwwjuY9J3U5tcr1A5E9HE3QNZm0y+LZ0jtANnKja7Utsckby
-	 SboDB5Tm4/Wbr/iMpxX+jaRKr3sgZcm2OhcXxpW1Fj474DNg8B1DQd9/L46wZfRf4nk36
-	 EviqTAzEpY4mWIzTuwyoakAmI6KShTzGYTLO6f2w1NZww1btaMvZ2zGjEKil9ZXVVBg==
+	t=1797447665;
+	b=oXAfEpp6+D1QtwnLexGDRUSeUuRBJcgIC3ve+hx0KEHesNb7ovsnAYnrrIeHG5h2x2rJ
+	 8iCzU/XvYznid6DVkbt9ezx6SSB9ktra4h1Rhpn7ONNhvwBpn0tIR1HYScvkaYvU8Ryx3
+	 6BxAfGaHZMwGr/Wj1ekb5vVJmrWQvLeA+7uj+3eUr74SCEBtjF1pI2q0FNWBTJRaWpyXP
+	 ZuKXbtiSJFnekS2mdskdAUAXRauDcbpYeaoU7VfpgPPRAItZytn/0fm1SSFQeIH1z2p7N
+	 0ALnfynUosm5P90IwFsVCJqH1rdWeFZy5//ThZK/t76yCLgLsYi7GOcYvaPNOGVlpIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447665;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ykK+xUfRl7j3HkUV9EPkrYSHA0qfnr2Xt+tgUxFcU0k=;
-	b=tE2tpkKuZLKPZNy48cWZB1+kv0nNKsgQYnllOwYoUKbsCnFHkwMl/Ef9vPhdd221LPwd
-	 T0+NtWzGMct7RIXYzynkY6mxZwCCnRsMqUWrbcRQXZYjelQW+g7SlI7sRtf2UtuKl4eLH
-	 cRiC5TjPcTIgydL3ecY4vL9gPEprgWt75MHzNhGiwmXmzQNhB/wA8Hwy1uu/s6f6DFUD6
-	 kwoDvlEKCguruPOqkomWjHzITkWw+7Ie70dV/1J9y1bSXclQhwiT7yOuu0d+e5/Fu04Pp
-	 YVbTE+a41l64CqiXQtKdv7rSKIf2gSO2s9JlsmNHjTnc6qS/tvap3UJi5+xAToPCipw==
+	bh=6T+ulZmsAP+gbdbOf+8K7iM5ylb/bE8KIm2oD2G6XtY=;
+	b=CYiV4P7YB8VfNsk9VsStmrWoEXa4xLZ4kmkMH7MZEJ/s9EGbJRedz6P+fw8s3Lkv7gUG
+	 8v8z3NHilx3kaGB81EhS6JkzwA4avXpAcsTrkWPJMYZ6eClaMAP+Z3LkMechFgZyFZN/s
+	 0SR64fahbVA/QtXdriJTrclcjufMz7uSFdlnDWXl/5To1F8KAm5bNxuzei9mm458yNDiD
+	 DldWH1lJ4wK9TkLX4yjnzxFg1wrGQ23IdmrS/OJc6VJIZbFyF0Bdmsl4/TWPGdxkLnsfd
+	 f/3pfqB6eB3c3YEceYyC45lfPIkDjOpm1hcjOHxTXlBc2RbzOVwXzUERjMapmgl/dsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/uC9j8E";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+qCVVgB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56155606A32E;
-	Wed, 16 Dec 2026 19:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA16606A33C;
+	Wed, 16 Dec 2026 19:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/uC9j8E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F311F01562;
-	Wed, 16 Dec 2026 19:01:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+qCVVgB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558891F0156A;
+	Wed, 16 Dec 2026 19:01:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447662;
-	bh=ykK+xUfRl7j3HkUV9EPkrYSHA0qfnr2Xt+tgUxFcU0k=;
+	s=k20260515; t=1797447665;
+	bh=6T+ulZmsAP+gbdbOf+8K7iM5ylb/bE8KIm2oD2G6XtY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f/uC9j8ErocnLJYVMho/ZKdYtnFCY6btEFillIOW56W2ErzHIGiSu9EsgEzdSsnnE
-	 9CG6mgsZE/RQDbEDS5FTxcYJtgMQYzOKO7cwnMDpAnP1iZrdKKe8n6kGEIF19z6rJI
-	 0XfXV1/kYxIQb0H6J1Xq6JN4EiaaUWy7eynJyezn0JpPymHqfTzEFi82yhM7oUiH3c
-	 7NAlwYoOkNAEx1FkAprvTuAXY50BG6Y988mtd/aOwvDqNZR9AjOSCSBl+wKEqaHmsA
-	 JthXGJVfKAGUkcMg3Zlu4nHl3Ikm+StdTeiTz0sWoyuPWRtb9n/a/iDFjdVnbzs+G3
-	 nRxJcGuwsq2Pw==
-Subject: Re: [PATCH net-next v12 2/4] selftests: tc-testing: add fq_pie
- per-flow class stats test
+	b=W+qCVVgBrkwwlfDZEHIK5LzqxB3E9kKZ8V2enq155vwodrOYtz0PKxXIq5PLw64mE
+	 M9iEXm0Oqj8/PQxbVUxN8Ourdpfm9mdPtDkQE9xYxM8VwyJlai7W5UFgpFJSbJ+grs
+	 2GHnNXPkvTKnl6r3qpsRYDOww3MiTxFNay8M5YVKFUzyU8x2uJHVoM3TrC3ORd/Frf
+	 25/j0xTZua6bngJn8Y+54emHpmAlzd+IcvMtZBVDzV/ODpPDHbY16u18vl/c+SlPEG
+	 oMYKtlEhNweZIkkoKAlt6EIwVf2mX3sIrr/cGJISwn0D4nrT6LJt+REMJLL1+2yx05
+	 Z1oSCdfcIm6Qg==
+Subject: Re: [PATCH net-next v12 4/4] Documentation/netlink/specs: tc:
+ describe fq_pie per-flow class stats
 From: netdev-bot+sashiko@kernel.org
 To: hemendranaik@gmail.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  vishy0777@gmail.com, tahiliani@nitk.edu.in
-Date: Wed, 16 Dec 2026 19:01:00 +0000
-Message-ID: <179744766041.3136.15998218441928855786@kernel.org>
-In-Reply-To: <20261215185434.389210-3-hemendranaik@gmail.com>
-References: <20261215185434.389210-3-hemendranaik@gmail.com>
+Date: Wed, 16 Dec 2026 19:01:03 +0000
+Message-ID: <179744766390.3136.16227427143697269834@kernel.org>
+In-Reply-To: <20261215185434.389210-5-hemendranaik@gmail.com>
+References: <20261215185434.389210-5-hemendranaik@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,86 +78,152 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Test 83c0 in tools/testing/selftests/tc-testing/tc-
-  tests/qdiscs/fq_pie.json does more than the commit message says, and…
+- [Medium] This patch adds two members to the end of the fixed-header
+  struct `tc-fq-pie-xstats` in Documentation/netlink/specs/tc.yaml:…
+- [Low] The doc string for the new `tc-fq-pie-cl-stats` member `avg-dq-
+  rate` (tc.yaml lines 915-918) reads 'Current average dq_rate in…
+- [Low] The series adds an anonymous uAPI enum `{
+  TCA_FQ_PIE_XSTATS_QDISC, TCA_FQ_PIE_XSTATS_CLASS }`…
 
 --
 
-selftests: tc-testing: add fq_pie per-flow class stats test
+Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
 
-This commit adds tc-testing case 83c0. The test builds a TBF + fq_pie
-hierarchy on $DUMMY, sends ping traffic through it, and checks the output of
-tc -s class show. The per-flow counters are printed by a companion iproute2
-change, which is not part of this series.
+This adds a tc-fq-pie-cl-stats struct to the tc netlink spec. It extends
+the tc-fq-pie-xstats fixed header with a type discriminator and a nested
+class-stats member. It also corrects the units documented for the
+tc-pie-xstats delay and avg-dq-rate members.
 
-> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> index 229fe1bf4a906..15b2667285eb4 100644
-> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> @@ -40,5 +40,32 @@
-
-[ ... ]
-
-> +    {
-> +        "id": "83c0",
-> +        "name": "FQ-PIE class stats accessible via tc class show",
-> +        "category": [
-> +            "qdisc",
-> +            "fq_pie"
-> +        ],
-> +        "plugins": {
-> +            "requires": "nsPlugin"
-> +        },
+> diff --git a/Documentation/netlink/specs/tc.yaml b/Documentation/netlink/specs/tc.yaml
+> index b6ccc645b0e33..1f25222750dde 100644
+> --- a/Documentation/netlink/specs/tc.yaml
+> +++ b/Documentation/netlink/specs/tc.yaml
+> @@ -894,6 +894,32 @@ definitions:
 
 [ ... ]
 
-> +        "cmdUnderTest": "$TC -s class show dev $DUMMY",
-> +        "expExitCode": "0",
-> +        "verifyCmd": "$TC -s class show dev $DUMMY",
-> +        "matchPattern": "class fq_pie 2:[0-9]+ .*prob .*delay .*deficit",
-> +        "matchCount": "1",
+> +      -
+> +        name: avg-dq-rate
+> +        type: u32
+> +        doc: Current average dq_rate in bytes/second,saturated at
+> +              U32_MAX (class dumps only)
+
+[Severity: Low]
+This isn't a bug, but there's a missing space after the comma in
+"bytes/second,saturated".
+
+Should this doc also say that the value is only filled in when
+dq-rate-estimating is non-zero? fq_pie_dump_class_stats() zeroes xstats
+and sets avg_dq_rate only inside the estimator check:
+
+net/sched/sch_fq_pie.c:fq_pie_dump_class_stats() {
+    ...
+		if (xstats.class_stats.dq_rate_estimating) {
+			xstats.class_stats.avg_dq_rate =
+				min_t(u64,
+				      ((u64)READ_ONCE(flow->vars.avg_dq_rate) *
+				       PSCHED_TICKS_PER_SEC) >> PIE_SCALE,
+    ...
+}
+
+So a reported 0 can mean either that the estimator is off or that the rate
+really is zero.
+
+Separately, the commit message says:
+
+  "Add the tc-fq-pie-cl-stats header for fq_pie per flow (class) stats"
+
+tc-fq-pie-cl-stats is a struct nested inside tc-fq-pie-xstats, not a
+header. The commit message also leaves out that the docs for all nine
+existing tc-fq-pie-xstats members now end in "(qdisc dumps only)". Those
+annotations look correct. Could the commit message mention them?
+
+[ ... ]
+
+>    -
+>      name: tc-fq-pie-xstats
+>      type: struct
+> @@ -901,39 +927,48 @@ definitions:
+
+[ ... ]
+
+>        -
+>          name: memory-usage
+>          type: u32
+> -        doc: Total memory across all queues
+> +        doc: Total memory across all queues (qdisc dumps only)
+> +      -
+> +        name: type
+> +        type: u32
+> +        doc: TCA_FQ_PIE_XSTATS_QDISC (0) or TCA_FQ_PIE_XSTATS_CLASS (1)
+
+[Severity: Low]
+Could this member point to an enum definition instead of only naming the
+C identifiers in the doc text? The series adds an anonymous uapi enum in
+include/uapi/linux/pkt_sched.h:
+
+enum {
+	TCA_FQ_PIE_XSTATS_QDISC,
+	TCA_FQ_PIE_XSTATS_CLASS,
+};
+
+netlink-raw allows enum: on struct members, and tc.yaml already uses enum
+definitions for dualpi2.
+
+Without that binding, _decode_struct() never calls _decode_enum() for this
+member, so YNL prints a raw 0 or 1 instead of a name. The meaning of the
+values also depends on the C header, which goes against keeping specs
+self-contained.
+
+The type member of tc-fq-codel-xstats has the same gap.
+
+> +      -
+> +        name: class-stats
+> +        type: binary
+> +        struct: tc-fq-pie-cl-stats
+> +        doc: Class statistics of a particular flow (invoked via tc class show)
 
 [Severity: Medium]
+With type and class-stats added, the declared size of tc-fq-pie-xstats
+grows from 36 to 64 bytes. Can this break YNL decoding of fq_pie qdiscs
+on kernels that still send the 36-byte struct?
 
-The commit message says the test checks that tc -s class show "reports an
-fq_pie class". This pattern also requires the prob, delay and deficit labels.
-Is that intended?
+tc-fq-pie-xstats is the fixed-header for the fq_pie format of
+tca-stats-app-msg. The Python decoder reads the whole declared struct
+without checking the payload length:
 
-Only the companion iproute2 change "tc: fq_pie: add support for printing
-per-flow PIE statistics" prints those labels.
+tools/net/ynl/pyynl/lib/ynl.py:_decode_sub_msg() {
+    ...
+        if msg_format.fixed_header:
+            decoded.update(self._decode_struct(attr.raw, msg_format.fixed_header))
+    ...
+}
 
-An older tc still decodes the class xstats from fq_pie_dump_class_stats() with
-the legacy fq_pie_print_xstats(). The kernel change "net/sched: sch_fq_pie:
-add per-flow statistics via class ops" notes that older tc reads only the
-first 36 bytes. Those bytes are zero for class dumps, so tc prints an
-all-zero qdisc-style block that has none of the labels.
+tools/net/ynl/pyynl/lib/ynl.py:_decode_struct() {
+    ...
+                format_ = NlAttr.get_format(m.type, m.byte_order)
+                [ value ] = format_.unpack_from(data, offset)
+    ...
+}
 
-On that setup, re.findall() returns zero matches. run_one_test() in tdc.py
-then reports a failure instead of a skip:
+Kernels from before "net/sched: sch_fq_pie: add per-flow statistics via
+class ops" send 36 bytes. With this spec, unpack_from() raises
+struct.error when it reads type at offset 36.
 
-    if len(match_index) != int(tidx["matchCount"]):
-        res.set_result(ResultState.fail)
+Nothing catches that exception around the _decode_sub_msg() call. A
+getqdisc dump or do request therefore aborts as soon as it reaches an
+fq_pie qdisc.
 
-As a result, any tdc run on a kernel with this series and an iproute2 without
-the companion change would report 83c0 as a regression.
+The reverse case works: the old spec on a new kernel ignores the extra
+bytes.
 
-Could this test add a dependsOn probe? Other tests that need newer iproute2
-output already do this, such as actions/mirred.json and
-actions/tunnel_key.json:
+The in-tree tc-fq-qd-stats already behaves this way on older kernels.
+However, neither this commit message nor the kernel-side commit mentions
+the limitation for YNL users. The kernel-side commit does discuss old and
+new iproute2.
 
-    "dependsOn": "$TC actions add action mirred help 2>&1 | grep -q blockid",
-
-The other option is to reduce the pattern to the class line, which is what
-the commit message describes.
-
-In either case, could the commit message state the iproute2 dependency?
-
-> +        "teardown": [
-> +            "$TC qdisc del dev $DUMMY handle 1: root",
-> +            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-> +        ]
->      }
->  ]
+Would a length-tolerant fixed-header decode in ynl.py make sense here? If
+not, could the limitation at least be documented?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215185434.389210-1-hemendranaik%40gmail.com
