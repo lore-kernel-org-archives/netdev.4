@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434129;
-	b=kQdZJojKSePjbpJP7K4sXUN2yrsQUUnviB470IqKp7xmb48hjjbgKIZ3PN8/nmDC2idv
-	 Wk4yWpldvcSzHZNV51sxpcBMqbALXMfrD5OmkgTMqasMAE14sX+qCmTnW5VgEnmMlqC+l
-	 PzNjzV6rCQAZ5U95dx9BoKMKs4Q4nBhWzXyGAtgXGyzZPmBZswCVZbx/2CoKAlJHD0xyv
-	 fVl5qIBRFYQvLNk48CZ7iYO+oSdq2Pw3sDtqc89GL5C5HH07z3v29Ly8HgqflKVq63Vw1
-	 9KipMshAM6bPYYa69k79fDwfgnU8IUL4+u1KdMNfm2KmrYXaRWTp9fHutS7nrvFBfWQ==
+	t=1797434158;
+	b=b0B/8bpm1Fouy9IqFs6eNqUgMEak2UcW34533YTc2L89R11YqlPK8MsIYVGogyMH1wN2
+	 Ry7VfFUcezUq9Sw8Xuo1AO4FB3HPm5jk6QgL8SQYXc9a5IHtWAYEJEflHLBX/M51slqaT
+	 k6SISBit99SdAYdel4iIcX9+GjiKXrq3awHGlcM2aHqOnaDfuLJy6nH1NuLDpxNYBQKgC
+	 ryHBzNRFJryt6VLNlSBz8abIEnaT3LqtL+hfl+9Mg0dTUIFF5rEua9RS6uMFH2pOiaDDv
+	 DX/ZdUUZ3HU6/ceTAz5Yp/zmGG7kxix6rVC4xiZzSjW/7sTv58iWnnGG9pbcKvcpH+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434158;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=C7DlXr410j4NWoyfn/+HGYLGvRbfHRlZdQn4bliWigk=;
-	b=5Gt2lXGpjb4LYgmUTPgsH5ND6K4lAH5NqK969oGUCy0UpwvNiw+3LWNIaAE3ATXS6b85
-	 bwOIVMhpMucdDyFV8IJV1+HRbvi1q9stAkvrRoTzb8Qusdf6QK1oCHfNHXTE5zUjSNx4N
-	 5Q5+bl1WEDO1OkkyYNJy3Iwgb3CZBMyZyQsRwt3OMMmiuQ9XWXr/wqbCvfiiRhSFi8ygo
-	 94uvMZhBIk/L5Taem99e0UOldsH02qwgNyJmOsX7TmbRnFQftdHc6sg/upujwbgoRk8DG
-	 EsLj1RuYB6xISY6XzHueBp43zOhquFMIKpg/Yrp7x/5VxDf6Beq/IlkDZqF/cJDs7iQ==
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=BhKkKWVExEVTNJemlh7Wt9SQGmL9r2GLCQAkRPMdt0s=;
+	b=OMiGyh+bG+PX6Yk62VuYaEYwC4bkN90Tgc8v+qmcmd0iAPV1lwQwvrXM+jnaYXSl6j4F
+	 ra6/SCda3rjzRqeYUS2MITG+nW1iNuwB3OsCFr16bXNMsSHjys9aZ3u7Bb+oUIQkk/9fu
+	 Uz+G9NoFFps5nqbFcrS/xhbg1dfcI4dt8zuyaaGBo7ubeerERHHjaIPSph8CKtiBp14Zp
+	 QQ6rSoPSptUT4clQnqEc4CaYs4RHY6f7pQnUTSkyj1sxjc0JGcQf+OUgbWMTGZtoe7ohF
+	 tvppW1UN9E3go+GmE3MsXYCTMnHyIHpTWchSlYWz80Fi5DOLiBC5J1wdFe+VjIbFyBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C0dYrfn9;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b="YRP3Rw/U";
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70403606A31D;
-	Wed, 16 Dec 2026 15:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70403606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67A6606A327;
+	Wed, 16 Dec 2026 15:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B67A6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C0dYrfn9
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=YRP3Rw/U
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797434129; x=1828970129;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=C7DlXr410j4NWoyfn/+HGYLGvRbfHRlZdQn4bliWigk=;
-  b=C0dYrfn9O7StZeWO/oq56PCzTuA2Ziqy9VxxUz/tY3XnkZ55o5bfV3cN
-   OfRjqOZ252on1kIHud6j1ViZrGzJ5rbGfUVAxeWhuuMel3S53eMjv6eRw
-   9CT9du/siWM8QW+PS8VK/dugNMQhbSKoP+C9H7s+ReakfBON2GOP0rAy8
-   CVrBRZ8SylvtwHJ65y0/9AslsZRBC7+hPXheRk/lEq8fAFioWXGVLbEaC
-   GytldDbRvPPuYFwVgGFPqI3qo5OOaG3PczadBbz9aoMYP/cvyIYONe/0H
-   LewocS29NCmLP5VqdlifR+ZeIhkPJ9b8OawGxRR7iuBVd8aj8OlUrcA1Z
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797434157; x=1828970157;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=BhKkKWVExEVTNJemlh7Wt9SQGmL9r2GLCQAkRPMdt0s=;
+  b=YRP3Rw/Uo7ireIBIUEZ1o1ai4Yam5DGTvpYHWZGbdXS+LU09WrYexgWM
+   IH0+gBS00KihTxPfm6TjMOzm+nS5lWBYCxhqk55Vr0u0labfcIIdKtdFR
+   uQtEbPPSDDPO0OuMDToMcQ8IqxdZ9wj3VaQTcurC9wcJrbMh+bXMIMrrs
+   hDbNPDljuvCvlwprtOoJBGZ5hMm54xKflN+x6O/xYkeYdIi0KrK9MlvYf
+   +fHrCaABuSLdqpfnt+KKPmXqeZL0I5Sa4wBw0joOlVKt0IL78M1ch4YMG
+   3vKjfTZO1Loa6/mHj+P8oHMAzC2QNSKUoo11olaqHLGDOdcFpIxF6ntaR
    g==;
-X-CSE-ConnectionGUID: NZFVtYhGRl6Ob+IkwtJQNA==
-X-CSE-MsgGUID: TzrKGhyZR0+EBpG2WD5UjA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6528159"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6528159"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 07:15:28 -0800
-X-CSE-ConnectionGUID: R2ADQuXvRb6cOrKI9PBBLg==
-X-CSE-MsgGUID: pnuYnHHVS92yTek8oy2CGA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17602725"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 16 Dec 2026 07:15:22 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdqit-00000000LMp-0YUQ;
-	Wed, 16 Dec 2026 15:15:19 +0000
-Date: Wed, 16 Dec 2026 23:14:38 +0800
-From: kernel test robot <lkp@intel.com>
-To: John Ousterhout <ouster@cs.stanford.edu>, netdev@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, pabeni@redhat.com,
-	edumazet@google.com, horms@kernel.org, kuba@kernel.org,
-	skhan@linuxfoundation.org, bagasdotme@gmail.com,
-	linux-doc@vger.kernel.org, corbet@lwn.net,
-	John Ousterhout <ouster@cs.stanford.edu>
-Subject: Re: [PATCH net-next v21 15/15] net: homa: create Makefile and Kconfig
-Message-ID: <20261216230126.9amvz78Y-lkp@intel.com>
-References: <20261215214635.67984-16-ouster@cs.stanford.edu>
+X-CSE-ConnectionGUID: DwI0EBxwQb6pH2ZlyjeW7A==
+X-CSE-MsgGUID: DQP8CuDTSeyFwBMr/6B1ZQ==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37121569"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:15:54 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:4192]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id 5cbf9e51-41fa-40ca-9982-8186cb6f2837; Wed, 16 Dec 2026 15:15:54 +0000 (UTC)
+X-Farcaster-Flow-ID: 5cbf9e51-41fa-40ca-9982-8186cb6f2837
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.217) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 15:15:54 +0000
+Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 15:15:53 +0000
+From: Bjoern Doebel <doebel@amazon.de>
+To: <stable@vger.kernel.org>
+CC: "David Hildenbrand (Arm)" <david@kernel.org>, <netdev@vger.kernel.org>,
+	Willem de Bruijn <willemb@google.com>, <gregkh@linuxfoundation.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, Bjoern Doebel <doebel@amazon.de>
+Subject: [PATCH 6.18] net: skbuff: limit folio refcount when rearranging skb frags
+Date: Wed, 16 Dec 2026 15:15:38 +0000
+Message-ID: <20261216151539.809418-1-doebel@amazon.de>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <2026120737-dentist-unplanned-d72c@gregkh>
+References: <2026120737-dentist-unplanned-d72c@gregkh>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,163 +85,168 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215214635.67984-16-ouster@cs.stanford.edu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi John,
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-kernel test robot noticed the following build warnings:
+commit c4c0e59c6b75b620af0bbfd09417c4b314cf658f upstream.
 
-[auto build test WARNING on net-next/main]
+Various networking features take additional references to frag pages
+that are still referenced elsewhere when rearranging skb frags, for
+example software GSO segmentation, TCP receive coalescing of clones, SACK
+shifting and MTU probing. This is an effective way for multiplying folio
+references held by an skb, allowing for exceeding folio refcount limits.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/John-Ousterhout/net-homa-define-user-visible-API-for-Homa/20261215-134621
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261215214635.67984-16-ouster%40cs.stanford.edu
-patch subject: [PATCH net-next v21 15/15] net: homa: create Makefile and Kconfig
-config: riscv-allyesconfig (https://download.01.org/0day-ci/archive/20261216/20261216230126.9amvz78Y-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216230126.9amvz78Y-lkp@intel.com/reproduce)
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216230126.9amvz78Y-lkp@intel.com/
+Let's use skb_frag_try_ref() and skb_frags_try_ref() in skb_segment(),
+skb_try_coalesce(), skb_shift() and tcp_clone_payload(). All of these can
+already fail, and their callers handle that.
 
-All warnings (new ones prefixed by >>):
+skb_split() can still add one reference when splitting a frag. But each
+split also allocates a new skb that is charged to the socket, reaching
+the refcount limit that way would require a lot of socket memory, and the
+references go away once the data was acked, so it's not that relevant in
+practice. Making skb_split() fail is more involved, so let's leave it alone
+for now.
 
->> net/homa/homa_sock.c:259:3: warning: variable 'abort_count' is uninitialized when used here [-Wuninitialized]
-     259 |                 abort_count--;
-         |                 ^~~~~~~~~~~
-   net/homa/homa_sock.c:182:17: note: initialize the variable 'abort_count' to silence this warning
-     182 |         int abort_count;
-         |                        ^
-         |                         = 0
-   1 warning generated.
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Acked-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-2-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ Backport to 6.18: adjusted to this older code base. In skb_shift(), the
+  reference is taken before the frag is copied to the target (upstream
+  takes it after), so the check sits before the copy. In skb_try_coalesce(),
+  frags backed by page_pool are still reference-counted through a separate
+  helper here, so the new limit check only covers regular pages and the
+  page_pool path is left as is — the same approach the already-queued
+  patches of this series take. ]
+Signed-off-by: Bjoern Doebel <doebel@amazon.de>
+---
+ net/core/skbuff.c     | 42 ++++++++++++++++++++++++++++++------------
+ net/ipv4/tcp_output.c |  8 +++++---
+ 2 files changed, 35 insertions(+), 15 deletions(-)
 
-
-vim +/abort_count +259 net/homa/homa_sock.c
-
-d670615b2bded02 John Ousterhout 2026-12-15  166  
-d670615b2bded02 John Ousterhout 2026-12-15  167  /**
-d670615b2bded02 John Ousterhout 2026-12-15  168   * homa_sock_init() - Constructor for homa_sock objects. This function
-d670615b2bded02 John Ousterhout 2026-12-15  169   * handles Homa-specific initialization.
-d670615b2bded02 John Ousterhout 2026-12-15  170   * @hsk:    Object to initialize. The Homa-specific parts must have been
-d670615b2bded02 John Ousterhout 2026-12-15  171   *          initialized to zeroes by the caller.
-d670615b2bded02 John Ousterhout 2026-12-15  172   *
-d670615b2bded02 John Ousterhout 2026-12-15  173   * Return:  0 for success, otherwise a negative errno.
-d670615b2bded02 John Ousterhout 2026-12-15  174   */
-d670615b2bded02 John Ousterhout 2026-12-15  175  int homa_sock_init(struct homa_sock *hsk)
-d670615b2bded02 John Ousterhout 2026-12-15  176  {
-d670615b2bded02 John Ousterhout 2026-12-15  177  	struct homa_pool *buffer_pool;
-d670615b2bded02 John Ousterhout 2026-12-15  178  	struct homa_socktab *socktab;
-d670615b2bded02 John Ousterhout 2026-12-15  179  	struct homa_sock *other;
-d670615b2bded02 John Ousterhout 2026-12-15  180  	struct homa_net *hnet;
-d670615b2bded02 John Ousterhout 2026-12-15  181  	struct homa *homa;
-d670615b2bded02 John Ousterhout 2026-12-15  182  	int abort_count;
-d670615b2bded02 John Ousterhout 2026-12-15  183  	int result = 0;
-d670615b2bded02 John Ousterhout 2026-12-15  184  	u16 port;
-d670615b2bded02 John Ousterhout 2026-12-15  185  	int i;
-d670615b2bded02 John Ousterhout 2026-12-15  186  
-d670615b2bded02 John Ousterhout 2026-12-15  187  	hnet = (struct homa_net *)net_generic(sock_net(&hsk->sock),
-d670615b2bded02 John Ousterhout 2026-12-15  188  					      homa_net_id);
-d670615b2bded02 John Ousterhout 2026-12-15  189  	homa = hnet->homa;
-d670615b2bded02 John Ousterhout 2026-12-15  190  	socktab = homa->socktab;
-d670615b2bded02 John Ousterhout 2026-12-15  191  
-d670615b2bded02 John Ousterhout 2026-12-15  192  	/* Do things requiring memory allocation before locking the socket,
-d670615b2bded02 John Ousterhout 2026-12-15  193  	 * so that GFP_ATOMIC is not needed.
-d670615b2bded02 John Ousterhout 2026-12-15  194  	 */
-d670615b2bded02 John Ousterhout 2026-12-15  195  	buffer_pool = homa_pool_alloc(hsk);
-d670615b2bded02 John Ousterhout 2026-12-15  196  	if (IS_ERR(buffer_pool))
-d670615b2bded02 John Ousterhout 2026-12-15  197  		return PTR_ERR(buffer_pool);
-d670615b2bded02 John Ousterhout 2026-12-15  198  
-d670615b2bded02 John Ousterhout 2026-12-15  199  	/* Initialize the fields private to Homa. We can initialize
-d670615b2bded02 John Ousterhout 2026-12-15  200  	 * everything except the port and hash table links without acquiring
-d670615b2bded02 John Ousterhout 2026-12-15  201  	 * the socket table lock.
-d670615b2bded02 John Ousterhout 2026-12-15  202  	 */
-d670615b2bded02 John Ousterhout 2026-12-15  203  	hsk->homa = homa;
-d670615b2bded02 John Ousterhout 2026-12-15  204  	hsk->hnet = hnet;
-d670615b2bded02 John Ousterhout 2026-12-15  205  	hsk->buffer_pool = buffer_pool;
-d670615b2bded02 John Ousterhout 2026-12-15  206  
-d670615b2bded02 John Ousterhout 2026-12-15  207  	hsk->is_server = false;
-d670615b2bded02 John Ousterhout 2026-12-15  208  	hsk->shutdown = false;
-d670615b2bded02 John Ousterhout 2026-12-15  209  	hsk->ip_header_length = (hsk->inet.sk.sk_family == AF_INET) ?
-d670615b2bded02 John Ousterhout 2026-12-15  210  				sizeof(struct iphdr) : sizeof(struct ipv6hdr);
-d670615b2bded02 John Ousterhout 2026-12-15  211  	homa_sock_set_msg(hsk, "no error");
-d670615b2bded02 John Ousterhout 2026-12-15  212  	spin_lock_init(&hsk->main_lock);
-d670615b2bded02 John Ousterhout 2026-12-15  213  	atomic_set(&hsk->protect_count, 0);
-d670615b2bded02 John Ousterhout 2026-12-15  214  	INIT_LIST_HEAD(&hsk->active_rpcs);
-d670615b2bded02 John Ousterhout 2026-12-15  215  	INIT_LIST_HEAD(&hsk->dead_rpcs);
-d670615b2bded02 John Ousterhout 2026-12-15  216  	spin_lock_init(&hsk->recv_lock);
-d670615b2bded02 John Ousterhout 2026-12-15  217  	INIT_LIST_HEAD(&hsk->ready_rpcs);
-d670615b2bded02 John Ousterhout 2026-12-15  218  	INIT_LIST_HEAD(&hsk->interests);
-d670615b2bded02 John Ousterhout 2026-12-15  219  	for (i = 0; i < HOMA_CLIENT_RPC_BUCKETS; i++) {
-d670615b2bded02 John Ousterhout 2026-12-15  220  		struct homa_rpc_bucket *bucket = &hsk->client_rpc_buckets[i];
-d670615b2bded02 John Ousterhout 2026-12-15  221  
-d670615b2bded02 John Ousterhout 2026-12-15  222  		spin_lock_init(&bucket->lock);
-d670615b2bded02 John Ousterhout 2026-12-15  223  		bucket->id = i;
-d670615b2bded02 John Ousterhout 2026-12-15  224  		INIT_HLIST_HEAD(&bucket->rpcs);
-d670615b2bded02 John Ousterhout 2026-12-15  225  	}
-d670615b2bded02 John Ousterhout 2026-12-15  226  	for (i = 0; i < HOMA_SERVER_RPC_BUCKETS; i++) {
-d670615b2bded02 John Ousterhout 2026-12-15  227  		struct homa_rpc_bucket *bucket = &hsk->server_rpc_buckets[i];
-d670615b2bded02 John Ousterhout 2026-12-15  228  
-d670615b2bded02 John Ousterhout 2026-12-15  229  		spin_lock_init(&bucket->lock);
-d670615b2bded02 John Ousterhout 2026-12-15  230  		bucket->id = i + 1000000;
-d670615b2bded02 John Ousterhout 2026-12-15  231  		INIT_HLIST_HEAD(&bucket->rpcs);
-d670615b2bded02 John Ousterhout 2026-12-15  232  	}
-d670615b2bded02 John Ousterhout 2026-12-15  233  
-d670615b2bded02 John Ousterhout 2026-12-15  234  	/* Initialize fields outside the Homa part. */
-d670615b2bded02 John Ousterhout 2026-12-15  235  	hsk->sock.sk_sndbuf = homa->wmem_max;
-d670615b2bded02 John Ousterhout 2026-12-15  236  	sock_set_flag(&hsk->inet.sk, SOCK_RCU_FREE);
-d670615b2bded02 John Ousterhout 2026-12-15  237  	hsk->sock.sk_write_space = homa_sock_write_space;
-d670615b2bded02 John Ousterhout 2026-12-15  238  
-d670615b2bded02 John Ousterhout 2026-12-15  239  	/* This is needed to prevent blocking when allocating memory in
-d670615b2bded02 John Ousterhout 2026-12-15  240  	 * functions like ip_route_output_flow, which could be invoked
-d670615b2bded02 John Ousterhout 2026-12-15  241  	 * while atomic.
-d670615b2bded02 John Ousterhout 2026-12-15  242  	 */
-d670615b2bded02 John Ousterhout 2026-12-15  243  	hsk->sock.sk_allocation = GFP_ATOMIC;
-d670615b2bded02 John Ousterhout 2026-12-15  244  
-d670615b2bded02 John Ousterhout 2026-12-15  245  	/* Pick a default port. Must keep the socktab locked from now
-d670615b2bded02 John Ousterhout 2026-12-15  246  	 * until the new socket is added to the socktab, to ensure that
-d670615b2bded02 John Ousterhout 2026-12-15  247  	 * no other socket chooses the same port.
-d670615b2bded02 John Ousterhout 2026-12-15  248  	 */
-d670615b2bded02 John Ousterhout 2026-12-15  249  	spin_lock_bh(&socktab->write_lock);
-d670615b2bded02 John Ousterhout 2026-12-15  250  	port = hnet->prev_default_port;
-d670615b2bded02 John Ousterhout 2026-12-15  251  	while (1) {
-d670615b2bded02 John Ousterhout 2026-12-15  252  		port++;
-d670615b2bded02 John Ousterhout 2026-12-15  253  		if (port < HOMA_MIN_DEFAULT_PORT)
-d670615b2bded02 John Ousterhout 2026-12-15  254  			port = HOMA_MIN_DEFAULT_PORT;
-d670615b2bded02 John Ousterhout 2026-12-15  255  		other = homa_sock_find(hnet, port);
-d670615b2bded02 John Ousterhout 2026-12-15  256  		if (!other)
-d670615b2bded02 John Ousterhout 2026-12-15  257  			break;
-d670615b2bded02 John Ousterhout 2026-12-15  258  		sock_put(&other->sock);
-d670615b2bded02 John Ousterhout 2026-12-15 @259  		abort_count--;
-d670615b2bded02 John Ousterhout 2026-12-15  260  		if (abort_count <= 0) {
-d670615b2bded02 John Ousterhout 2026-12-15  261  			spin_unlock_bh(&socktab->write_lock);
-d670615b2bded02 John Ousterhout 2026-12-15  262  			result = -EADDRNOTAVAIL;
-d670615b2bded02 John Ousterhout 2026-12-15  263  			goto error;
-d670615b2bded02 John Ousterhout 2026-12-15  264  		}
-d670615b2bded02 John Ousterhout 2026-12-15  265  		spin_unlock_bh(&socktab->write_lock);
-d670615b2bded02 John Ousterhout 2026-12-15  266  		cond_resched();
-d670615b2bded02 John Ousterhout 2026-12-15  267  		spin_lock_bh(&socktab->write_lock);
-d670615b2bded02 John Ousterhout 2026-12-15  268  	}
-d670615b2bded02 John Ousterhout 2026-12-15  269  	result = homa_sock_link(hsk, port);
-d670615b2bded02 John Ousterhout 2026-12-15  270  	hnet->prev_default_port = port;
-d670615b2bded02 John Ousterhout 2026-12-15  271  	spin_unlock_bh(&socktab->write_lock);
-d670615b2bded02 John Ousterhout 2026-12-15  272  	if (result == 0) {
-d670615b2bded02 John Ousterhout 2026-12-15  273  		hsk->saved_destruct = hsk->sock.sk_destruct;
-d670615b2bded02 John Ousterhout 2026-12-15  274  		hsk->sock.sk_destruct = homa_sock_destruct;
-d670615b2bded02 John Ousterhout 2026-12-15  275  		return result;
-d670615b2bded02 John Ousterhout 2026-12-15  276  	}
-d670615b2bded02 John Ousterhout 2026-12-15  277  
-d670615b2bded02 John Ousterhout 2026-12-15  278  error:
-d670615b2bded02 John Ousterhout 2026-12-15  279  	hsk->shutdown = true;
-d670615b2bded02 John Ousterhout 2026-12-15  280  	hsk->homa = NULL;
-d670615b2bded02 John Ousterhout 2026-12-15  281  	homa_pool_free(buffer_pool);
-d670615b2bded02 John Ousterhout 2026-12-15  282  	return result;
-d670615b2bded02 John Ousterhout 2026-12-15  283  }
-d670615b2bded02 John Ousterhout 2026-12-15  284  
-
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 6b9b11f8d067a..e6284c7727346 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -4259,7 +4259,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
+  * the length of the skb, from skb to tgt. Returns number bytes shifted.
+  * It's up to caller to free skb if everything was shifted.
+  *
+- * If @tgt runs out of frags, the whole operation is aborted.
++ * If @tgt runs out of frags, or we cannot take an additional frag reference,
++ * the whole operation is aborted.
+  *
+  * Skb cannot include anything else but paged data while tgt is allowed
+  * to have non-paged data as well.
+@@ -4338,7 +4339,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+ 			to++;
+ 
+ 		} else {
+-			__skb_frag_ref(fragfrom);
++			/* Nothing has been committed yet. */
++			if (!skb_frag_try_ref(skb, from))
++				return 0;
+ 			skb_frag_page_copy(fragto, fragfrom);
+ 			skb_frag_off_copy(fragto, fragfrom);
+ 			skb_frag_size_set(fragto, todo);
+@@ -5042,7 +5045,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
+ 			}
+ 
+ 			*nskb_frag = (i < 0) ? skb_head_frag_to_page_desc(frag_skb) : *frag;
+-			__skb_frag_ref(nskb_frag);
++			if (!skb_frag_try_ref(nskb, skb_shinfo(nskb)->nr_frags)) {
++				err = -ENOMEM;
++				goto err;
++			}
+ 			size = skb_frag_size(nskb_frag);
+ 
+ 			if (pos < offset) {
+@@ -6178,6 +6184,7 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+ {
+ 	struct skb_shared_info *to_shinfo, *from_shinfo;
+ 	int i, delta, len = from->len;
++	bool cloned;
+ 
+ 	*fragstolen = false;
+ 
+@@ -6239,6 +6246,25 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+ 
+ 	WARN_ON_ONCE(delta < len);
+ 
++	/*
++	 * A clone keeps referencing its frags, so we need our own references.
++	 * Nothing was added to @to yet: we only steal the head of @from above
++	 * if it is not locked, and the head of a clone is always locked.
++	 */
++	cloned = skb_cloned(from);
++	if (cloned) {
++		if (skb_pp_frag_ref(from)) {
++			for (i = 0; i < from_shinfo->nr_frags; i++) {
++				if (!skb_frag_try_ref(from, i)) {
++					/* Drop the references acquired so far. */
++					while (i--)
++						skb_frag_unref(from, i);
++					return false;
++				}
++			}
++		}
++	}
++
+ 	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
+ 	       from_shinfo->frags,
+ 	       from_shinfo->nr_frags * sizeof(skb_frag_t));
+@@ -6246,17 +6272,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+ 	if (from_shinfo->nr_frags)
+ 		to_shinfo->flags |= from_shinfo->flags & SKBFL_SHARED_FRAG;
+ 
+-	if (!skb_cloned(from))
++	if (!cloned)
+ 		from_shinfo->nr_frags = 0;
+ 
+-	/* if the skb is not cloned this does nothing
+-	 * since we set nr_frags to 0.
+-	 */
+-	if (skb_pp_frag_ref(from)) {
+-		for (i = 0; i < from_shinfo->nr_frags; i++)
+-			__skb_frag_ref(&from_shinfo->frags[i]);
+-	}
+-
+ 	to->truesize += delta;
+ 	to->len += len;
+ 	to->data_len += len;
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index b39ab081e3a66..c0feef6bac295 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -2565,10 +2565,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
+ 	}
+ commit:
+ 	WARN_ON_ONCE(len != probe_size);
+-	for (i = 0; i < nr_frags; i++)
+-		skb_frag_ref(to, i);
+-
+ 	skb_shinfo(to)->nr_frags = nr_frags;
++	if (!skb_frags_try_ref(to)) {
++		skb_shinfo(to)->nr_frags = 0;
++		return -ENOMEM;
++	}
++
+ 	to->truesize += probe_size;
+ 	to->len += probe_size;
+ 	to->data_len += probe_size;
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.50.1
+
