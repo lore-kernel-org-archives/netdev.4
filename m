@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401210;
-	b=KNVy1nvxiilbI8vQIobVFoHTLhrfK0elHpJ2YUewFzHN94UjJSNZ3xDVaZxEsqoxUqxo
-	 kuaziwlFYsl8IkwZs2dlwbWCMqMDaKuKH9WRZ187f72jBmrWbXhT5ucz9CpndNpsWacFR
-	 nzYp8lfa1vUWYhQmxpPv6QQnFnUe+y0xYvIjJFz3BehgpXFxL2s3+1KyKr8WpntWKeqDx
-	 bVW+Ci9Xcu9Vhb8qCENtsXyQpwsa5cNWjs6YbeEx9rgKZJlB+WQRXSjPsa9B2DX5xRKo1
-	 ZUynWdNvDwa2g2NQ8YlTsVg9+IcxZYVtjV2eGgmkcjHtdPCjfPxOXnuOtQWged4YINA==
+	t=1797401526;
+	b=hgQvgY3HxA3v0wCHOIdezF7yMNmpCpM+NxYlImQgyOxUZHsFGDzN/yvSXvRuvU/WfVcU
+	 9L4iM+6OF+UV72hjy9SCVoPQZZw6dDpxyV2hCWtVyuRdL7FWEDQ/GmMv0SHWj1Id0nW38
+	 I4R5baw81IpjsS3XX7lEGWk4zJU5qKcRg954gOCGI8DWNDiWXVcPwXAJlEVWnd4rqa4/l
+	 wg6eWYIyXbo4KtTBebGvzL/g5Aqc2z4kiJrUsWClIKH9ips3fAqbbIq8rIHGeKdV7rLgd
+	 WJsY9tz5YeoAux9H4aWpIZaYpMUexf2NFRWVYjp7DqCU2dCjT6zoMFdluCiwOEr8mEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401210;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0gBF1fpNqPN5FbJyH7/wYUoDoVPfAMfbHj1ErMxZ3qU=;
-	b=tnIYdaVhIs7DhCl5iOYNGcnVhfTZYIk1hA/L+furhXqe10dJQKazXAF9JzuSzilXflFN
-	 Qmfy4vyLfHaRPK0Xu4M/aJRBzXDfiA9wmlrSiQJDp3wyxXDiaut/lhvhs+LUU5N20DK9o
-	 cCgGSkCZqaHsvP/0J1jg8D9y9MaIg/C+dcpc/cU3tFyRjNMtblE9lyWgUxIJiCdkA5Llt
-	 TLclWwVdyhh+gsurahkqBZOV/kNpq3/ku0Ze2WLW5epxJnXPA9Chn6v41Lzhxb+Vsek0d
-	 Tc9i42VeXUSEnL9y642AU4Lu93pLxHZDOTok0GplHC36JA55sNn3+lEYedWITM6kw8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/RwmfxDuRDOZ/YtJGHzOz8SHTyuJ0bHv+N6U1tb4e1c=;
+	b=5pGROCcdX/308KnKcAp8tWrQ3iUHd/6c7osOPFIXdA4HFjF9YaTJ57StufIrr7a7H4VW
+	 /ciSeGIjtGkNSDfYf1iQlUoYubFjf2VlJ1+fsGx9Q7wok3Cm32R5tCfSVWGiehxRNpHhQ
+	 WHAKeTnRBtAqHDXz6bf5OMyDfA1ODyF/VOLq+ll+T1zek9NWmF+x8NQo2D4vRcWmmW56G
+	 zjXH4WH3evRJ3ONqZlp4qi11o5PYngpSFBNo8I+ueO6CZ1Gr6Kg+CyP5HZHgZ543RAfcP
+	 QimZdqRc2hED2IHUev8b7epHWeUOgp5iw5y679J5Qj3GFqG4gGMxNzDBbtKNz9dmclA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PWCOOPMd;
-	arc=none smtp.remote-ip=91.218.175.37
-Received: from mta0.migadu.com (out-37.mta0.migadu.com [91.218.175.37])
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hUZ6ODL1;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9809606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9809606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218EF606A31F
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:12:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218EF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PWCOOPMd
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vFgMCw48k/81YwKmKFHC2C5cjbcPRGktd3tFSP6yNFM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797401206; v=1; x=1798006006;
- b=PWCOOPMdVQl8OJBRxKgf0uWEKisWg7dArgFnnR9J5Bzx3wowKYOUHcwW+6NBA+1A4+O8za7+
- 7WrzpfzwSTWl5rD+CiBAcyUdO0aJ8GxWLX+UznmJkzHuZLc/VlcBeE2WJER/qeAViEaivguzvzN
- u6wdxoqwJzoadhXiwRIYBWAE=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id f19dac69067533d2;
-	Wed, 16 Dec 2026 06:06:46 +0000
-X-Mizu-Trace-ID: f19dac69067533d2
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 16 Dec 2026 14:06:36 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Phil Sutter <phil@nwl.cc>
-Cc: Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-Subject: Re: [net-next PATCH] vlan: netlink: Reject unsupported NIC changes
-Message-ID: <ayIqbJKBo746Op4s@fedora>
-References: <20261215163139.3625340-1-phil@nwl.cc>
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hUZ6ODL1
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so502998a12.0
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:12:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401525; x=1798006325; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/RwmfxDuRDOZ/YtJGHzOz8SHTyuJ0bHv+N6U1tb4e1c=;
+        b=hUZ6ODL13RZzlD6Y6ibuWe319szUdPFXjrIafYWZh2VEd8HtocXJQ0f9kLvPMbs0aI
+         /KIDfSCT7CAlM4vxoY8vwifhxoy1KrDolQB+/8hMia6T0BKxKHcrv21xuJScRmAAGzws
+         UEKx4xmnF0ALseE+JLRmFZSmfktvl6e97uLUeWMHrLPBz/OjCsHSon/bSc09zXgAE48h
+         5AyRnfAOw/TE7Y4PNs3Zmao4sjJ3YNnOHOTjXR+3Ly+nhlTHbtE5yd7MwnjDckVsVNe8
+         EuEPAhvFJ0fBB+bl/JEXJEiHNS84cCeSakNvvXNQprp7VCR6U9ukXaU94K5ObWBjS4g0
+         s71A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797401525; x=1798006325;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/RwmfxDuRDOZ/YtJGHzOz8SHTyuJ0bHv+N6U1tb4e1c=;
+        b=OAldX8rsC/7NMn22pNUcvI0/ra2igi5uVseu7ujSqJCntTKLdYWDg0Lmfq3J1w9ZFV
+         1oHu3kYz8y9sTr7NYvH/3+4WfDAfNE0IxH5AMUYb7sfrfUcgBcVqQx66wx6TVaJ59+Ii
+         E/Bug26efwFV9X+yIDzUksXIWHf0iNlw/uvR+46LIKRAf91+GFs5lcFqnmIY8rBRvW7f
+         SvnfGZJtoQaUnXU2u+NvNxmxEp3f4qWbaosuBm85prO7YCAMXwgTRQQ3HCfaz+ceu6Od
+         sPUh7dwIgmTCkAKrp4heZpkpEzbIyTcXUN4qGVTuIS9qB5sz5BqinLP8irxhFudIK/Kn
+         YxtQ==
+X-Gm-Message-State: AB4q+uGYe+ZjmPlBXntyKIiKEMhYqSJkyG40u+CxP/YIgcJ5+zwSymI7
+	nK7GF7vqL0beqY8vylwBYy5ZywDblGU5UBn2fjGSPEWp4JoXxHBTYMRgcRjcQv3gPKTPftNxOe1
+	uVuMBSpc=
+X-Gm-Gg: AZFdTZelvf04ctQK3OHn9DMgjAGdTEQfZd37RTrJ3wkuoYQ0e48JaNEsz7Iv83KWyT6
+	GZnegzskIaoWl+1ts2NJn+nJoXW030Xc4Tdjt2tJahkhkqr5jSwkuZxKJL1py+JBtZY5XBoVLG6
+	vRXmvhsAQ7uEbpcCYeJmRJDmmOZMmEs9SSN7WY7vNvNazbhkpcDwPAgpNbI4YH5IBk/4nFhISim
+	u9e3A8nfCfQZipYQUc4GbySDw8aXmqakF3jKDuRyeA3ofxGn8ySICM8s6uKQdBlp3cCtFo857IT
+	7WIF6OPeBZEdph+6U48mFPZMClG4eiveEUUe9RMoW/AIYu+sISY0ZGrhb4DKDNR7pfEacsD0gET
+	3fRM9o9+Bal+dwHezusxHIeCLGqnnNE8hdmXSFG5vEXbdeZyl3+kXaVhuKnkre8koWz7S69wT4P
+	Tw9ZZgCT/FRRNoT+9vENMvRo9ZWHySb3O6goT7WSmW/vU5stEdpT26SM3Q9HrrjfSDYp7e00mQl
+	9DiwLxFvLtLvKDy81iXvQqz1Qa0hMv5mDCHYSD0lxtBU5Q1qYNn1bACdL/upVax1s0KoFUPCzWz
+	j1QCWUQdoFWucYIvj9Cyj9KA3uaa7dNs0dBFpQJ7zlcdb2wW/vZeOipzIGmVUSAgDzelOh5y69y
+	sDRFZzmLA6xormmQ=
+X-Received: by 2002:a05:6a20:c914:b0:428:2012:4c2 with SMTP id adf61e73a8af0-428317cd9f8mr1689378637.76.1797401525329;
+        Tue, 15 Dec 2026 22:12:05 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm3950754b3a.25.2026.12.15.22.12.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:12:04 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 00/17] replace atoi() with validating parsers
+Date: Tue, 15 Dec 2026 22:04:13 -0800
+Message-ID: <20261216061203.430016-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,57 +94,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215163139.3625340-1-phil@nwl.cc>
+Content-Transfer-Encoding: 8bit
 
-Hi Phil,
-On Tue, Dec 15, 2026 at 05:31:39PM +0100, Phil Sutter wrote:
-> The driver's changelink RTNL callback simply ignored attributes it
-> wasn't interested in, returning 0 even if no other action happened.
-> 
-> Return EOPNOTSUPP if unhandled attributes are present and their value
-> differs from the old one.
-> 
-> Signed-off-by: Phil Sutter <phil@nwl.cc>
-> ---
->  net/8021q/vlan_netlink.c | 21 +++++++++++++++++++--
->  1 file changed, 19 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-> index 8c0c33cff453..5dd5081c88d0 100644
-> --- a/net/8021q/vlan_netlink.c
-> +++ b/net/8021q/vlan_netlink.c
-> @@ -101,7 +101,7 @@ static int vlan_validate(struct nlattr *tb[], struct nlattr *data[],
->  	return 0;
->  }
->  
-> -static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
-> +static int __vlan_changelink(struct net_device *dev, struct nlattr *tb[],
->  			   struct nlattr *data[],
->  			   struct netlink_ext_ack *extack)
->  {
-> @@ -135,6 +135,23 @@ static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
->  	return 0;
->  }
->  
-> +static int vlan_changelink(struct net_device *dev, struct nlattr *tb[],
-> +			   struct nlattr *data[],
-> +			   struct netlink_ext_ack *extack)
-> +{
-> +	struct vlan_dev_priv *vlan = vlan_dev_priv(dev);
-> +
-> +	if (data[IFLA_VLAN_ID] &&
-> +	    nla_get_u16(data[IFLA_VLAN_ID]) != vlan->vlan_id)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (data[IFLA_VLAN_PROTOCOL] &&
-> +	    nla_get_be16(data[IFLA_VLAN_PROTOCOL]) != vlan->vlan_proto)
-> +		return -EOPNOTSUPP;
+Lots of places in iproute commands use atoi() as a quick short cut
+to convert string to a numeric value. But atoi() has no error handling
+and it stops at first non-numeric character. This leads to user
+errors like:
 
-Maybe -EINVAL for invalid vlan id and proto?
+ $ bridge fdb show vlan 12x
+is interpreted as 12 and worse bare "x" is interpreted as 0.
 
-The extack also could be updated.
+This series adds helper for vlan's and then converts all the
+tools to use existing callers in bridge, tipc, ip, rdma and the
+misc stat tools to the get_*() helpers, one patch per command.
 
-Thanks
-Hangbin
+The first patch is deals with duplicate code that prevented
+use of the helpers in rtacct. It had its own conflicting
+version of generic_proc_open.
+
+Two notes.  The helpers are called with base 0 as elsewhere in the tree,
+so "010" now reads as octal 8 rather than 10 and "0x10" is accepted
+where atoi() gave 0; rdma keeps base 10, having never taken anything
+else.  Several converted variables are signed with a negative value
+meaning "not set", where an out of range argument could wrap negative
+and make the later "value >= 0" test skip the attribute rather than
+report an error.
+
+A few atoi() calls left behind are deliberate:
+ - ip/ipmacsec.c parses a buffer it just printed from a __u8
+ - ss/output.c and lib/utils.c read the COLUMNS and HZ environment variables
+   and already discard a zero.
+
+Stephen Hemminger (17):
+  rtacct: use the common generic_proc_open
+  utils: add get_vlan_id helper
+  bridge: fdb: validate VLAN ID arguments
+  bridge: mdb: validate VLAN ID arguments
+  bridge: vlan: validate VLAN ID arguments
+  bridge: link: validate numeric arguments
+  bridge: vni: validate VNI arguments
+  tipc: bearer: validate numeric arguments
+  tipc: link: validate numeric arguments
+  tipc: media: validate numeric arguments
+  tipc: node: validate numeric arguments
+  tipc: peer: validate address argument
+  ip: validate numeric arguments
+  ifstat: validate scan interval and time constant
+  nstat: validate scan interval and time constant
+  rtacct: validate scan interval and time constant
+  rdma: validate numeric arguments
+
+ bridge/fdb.c    |  25 ++++++----
+ bridge/link.c   |  13 +++--
+ bridge/mdb.c    |  20 +++++---
+ bridge/vlan.c   | 125 +++++++++++++++++++++---------------------------
+ bridge/vni.c    |  36 ++++++++++----
+ include/utils.h |   1 +
+ ip/ip.c         |   4 +-
+ ip/iplink.c     |   3 +-
+ lib/utils.c     |  14 ++++++
+ misc/ifstat.c   |  16 ++++---
+ misc/nstat.c    |  18 +++++--
+ misc/rtacct.c   |  50 +++++++++----------
+ rdma/rdma.h     |   7 +--
+ rdma/utils.c    |  11 ++---
+ tipc/bearer.c   |  27 +++++++++--
+ tipc/link.c     |  31 +++++++++---
+ tipc/media.c    |  10 +++-
+ tipc/node.c     |  19 ++++++--
+ tipc/peer.c     |  13 +++--
+ 19 files changed, 274 insertions(+), 169 deletions(-)
+
+-- 
+2.53.0
+
