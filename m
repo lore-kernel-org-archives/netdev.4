@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393610;
-	b=IXg6KiV9WzzLZoQo7wKoaRYX3KXxyo7W8CDqhLLrJstClPELsOQNr3OMdKTqOj2Pa7tx
-	 O90moPwDQHs0PC0XSx1qJI4Ew9aKTL+qLYjude1Dr9UcAS2cph8f5BHz6iSOQa80iEuOg
-	 uhGwg1hEGjZbDh977bnS6XKpV5P4PhgCW1Df1BgxxBrHdfCW/E1OmQsO7zRXw2B+9UKwW
-	 /u/cCQOKXbhjZthXKWlxFrtochgr/sjxtW3NQ1skMTa/yXusKvy+pHXSvXbmNSrATmfVu
-	 +RKgXV4UZa5u/hDuxxpwwok3DSQ3W6sYKBoacU8OXZ0L3X4RsP5sFK26A9DJmTMwDww==
+	t=1797393611;
+	b=X9fKZ29jR+9xZbt7/b3l8aV/a1tX4scTc3Mj8xISXx5RlXLwIk0UuWvmrDKUHykzYFYR
+	 ZM04Gb729WEEFe5FXCWC6sUKB+Sczr7OjRa74WK7OwZEYCNT20f26y5kkf94OVEnD2At0
+	 gHq3LeEYAlmLOSB9rf02uKq+O5WviSV7ZT1FIqwKxZw7ZEItb/87meyvtwUdAkeNZf4El
+	 9fZkwgMAp8PNN5QRYXHd5AI4Rcv9agomlbVPcBdRLcbF/gOiTPIOZPXvotJ8J9DpRfqBR
+	 vs9gX7DC4ODsRacthql80vpw7CChH8mTvRsjg+NkFyMtiklkXihMouBz90zvt3nNJGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393611;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=6zmg8wHRt0lRfPIXitco810wDf9lC7x2k00odhB5ymk=;
-	b=3mN3pQ9L5PqvT/ZJk9Gneyf4Egf91mTaBwpVpyXOj2szAdoVyCcZWmwtZDHZMBz8Q/Q/
-	 6e1kpBHKDT7Fz60ZbOrvIaXvvpma0GA/o6OXve8PNxI/TJzkvJ+PROK+1nB1QYvKjtTbT
-	 vVcNHqJ9CzOGowCwlBHiEE/2bLZHgwoC6PzRcN2PFSNOR5+PwKJcvUgS/nvr7H2jc4+u9
-	 8gNtxUJKjXmJAIHbRf/wpnPZmRB57GuIDDGQC1Dp9xOIwMhvS81WGkoF55ZmWJfNeXbGu
-	 YnVbfDGZmDMHjkMsw/TR9vPCGGKT4GXWb/woKOq6W28j3IBZU8tQn4Aidg0/jjv6yCw==
+	bh=9PsjlFdUXQIoZTbgB1ZfYXNWUjR3mNGX/vQ3s215W48=;
+	b=l6TnCTbPeO3Qv/wv+J90jf9eEroMv56GzPpBNhu77K6P3qd2V5Z50WtBkppw9g0/6kSs
+	 0pnSu9Ms58jkUArSkUQe0ZdeFPdoYK3vzl1uYPcbaOJSETLyVPGMlIrfkWxsiEmCsEEUE
+	 NjHpgAsWYdGlR0Re7XmOfZ193poFGwrZwk8GXml67d3+jFLXkmmJVaoFvxVt0m3OEHjnA
+	 99x58uDyvOB9Y8ixUgsUqULb6gZFe7z0SGL8i4uMPk5oalhDr7VMNoiuTzRwtKIP7F3lI
+	 5y9KhRPwYfD29JIq13ofzPpkO0/6uujOISGnGz5XbBjtCcK/v3K6r/2F4Ho6mHrIN4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH+dQpMa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Rp/boHdF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DF5606A32F;
-	Wed, 16 Dec 2026 04:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87224606A327;
+	Wed, 16 Dec 2026 04:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH+dQpMa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEA41F00936;
-	Wed, 16 Dec 2026 04:00:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp/boHdF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625881F01566;
+	Wed, 16 Dec 2026 04:00:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797393609;
-	bh=6zmg8wHRt0lRfPIXitco810wDf9lC7x2k00odhB5ymk=;
+	s=k20260515; t=1797393611;
+	bh=9PsjlFdUXQIoZTbgB1ZfYXNWUjR3mNGX/vQ3s215W48=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gH+dQpMajxXd7DXw4tQLsPyddzAkLXh/Ni52LPz5AZs1Hlw78VjWLsgyhAqxHWnFr
-	 PU3I2QRgDFG3yrlCxnx8/lTt5jfWal4oSGevROJi4EiDR9Hav/lQVnE+wWORB5EZo0
-	 m6L0HSF3wnj5HrJSb0077vJZixsHC7t5BntRoj2w6ztFYbRLrR7lOSItmjyliIkems
-	 6Sa4bvRDKzyTTl4Um3Fbxb+Fh+PvnF6+kZOfTIc4x8Rqyy86I2890KZuG0NqXOCDcw
-	 eSPZ6kxBw0jhJ1dWn0ogddPEEtBdbBqGzux4o/3m98AAnJN4S4su52bppWWDkqG3d4
-	 kQohZ9EfIFHzA==
+	b=Rp/boHdFQRuyd3XcUQmtKI+yakTzvEzXiPG+00SXC7x9jshMLv7hUSbORyUw4Yn8e
+	 5CqgaMw/16Por7b+U6B4rdbVLqY7lRgrqlf3AiDYiKnvdmi1ANtKM98V1EM0OT4TsK
+	 lKfBiDQC/4bzczMiqICF4AkgaUa7dbpjPA1fWixgyOi/SkYPC5COPFcgTv+chIfwZ9
+	 FQenJhhpKA96uOItVymTM4G/MirDsqvm0BD/9NUZXn8W5CbVD9T6EXGGZ3zjpUEYjm
+	 wwRWpueesH4TlZ/gZ9jJmlSs0srbHHOVcLqYnWK7ubh9RKdIgzZtqyrAGANZnW6ftj
+	 dNM7vva6wORDw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3AE4392ED48;
-	Wed, 16 Dec 2026 04:00:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A37392ED48;
+	Wed, 16 Dec 2026 04:00:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] tun: reject iterators that are not user backed in
- NAPI
- frags mode
+Subject: Re: [PATCH net] net/sched: taprio: fix race between taprio_change()
+ and
+ advance_sched()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179739360839.846116.13291834463775488334.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 04:00:08 +0000
-References: <20261209164314.12382-1-janislacis06@gmail.com>
-In-Reply-To: <20261209164314.12382-1-janislacis06@gmail.com>
-To: Janis Edvarts Lacis <janislacis06@gmail.com>
-Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- jasowangio@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, maheshb@google.com,
- peterpenkov96@gmail.com, stable@vger.kernel.org
+ <179739360989.846116.6393640053153460892.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 04:00:09 +0000
+References: <20261211120117.1091586-1-krystianmkaniewski@gmail.com>
+In-Reply-To: <20261211120117.1091586-1-krystianmkaniewski@gmail.com>
+To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  9 Dec 2026 18:43:14 +0200 you wrote:
-> The fragment allocation loop in tun_napi_alloc_frags() assumes that
-> the underlying iterator is of type ITER_IOVEC. However, an io_uring
-> fixed-buffer write to /dev/net/tun uses an ITER_BVEC iterator, causing
-> the loop to interpret bio_vec entries as iovec entries.
-> 
-> This can result in an SKB where the sum of the fragment sizes does
-> not match skb->data_len. Consumers relying on skb_frag_size() may
-> access uninitialized fragment data, potentially leading to kernel
-> memory disclosure. The length mismatch was reproduced using an io_uring
-> fixed-buffer write to a TAP device, see the reproducer code below.
+On Fri, 11 Dec 2026 13:01:17 +0100 you wrote:
+> advance_sched() picks the next entry under q->current_entry_lock, but
+> writes the new expiry with hrtimer_set_expires() only after it has
+> dropped the lock. taprio_change() calls taprio_start_sched() under the
+> same lock, so on another CPU it can run before the callback takes the
+> lock or after the callback drops it, until the expiry is written.
+> taprio_start_sched() then reads the expiry that has just fired and
+> queues the timer with it, in the past.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] tun: reject iterators that are not user backed in NAPI frags mode
-    https://git.kernel.org/netdev/net/c/892a4baa8285
+  - [net] net/sched: taprio: fix race between taprio_change() and advance_sched()
+    https://git.kernel.org/netdev/net/c/1bb44bc0dbf2
 
 You are awesome, thank you!
 -- 
