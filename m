@@ -1,117 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385357;
-	b=E1qMT/QgaWKfOC7kMViMoaqsAyALYT+Rz6WzkA4bS8NqUt/XR6ZyTaIJke3P6yERneHz
-	 ezmfcin51zkl5mb3wvR17rdeYm3K4SE7xVFqjJRtYCBE+s9W18O+2MgQ1CrmL8zwZmrSK
-	 ngIGwZp0iePigbbbWe7+1EuFGCfEQ/qPPf+kZN9w5h5m8lXMVhlloWIu43+yp0tqmeHDH
-	 6+YZdP59mw2cxrr/hq3x5zN44Z0x3YjxW1fcujJHL00jzfKH+wWF07UVyfS1gufT2p5zN
-	 buC1OYyDiOMN/1VcKf4HL9WpwDw4TCVbz8BoPbelts4D4d/lVlbz4ryk6oRB4y8DZug==
+	t=1797385407;
+	b=TwA3SmP8znyqmiViN2uAxFSGtnTiDH7697ZeRWfN1KXuV5hLA4u0AEHxa1aEq1qZzNyi
+	 tl8jz+/7qMLV0yr3d/8IA0MhLA7yim1Rj29DLpszlAPy7T+PKWyhSS36alJtxhuF92zul
+	 OnQKYpy/5FbLo4c/Z0xxIA/WCSuR5TrqwGi9lTDkelaElU1sBU/BF4EZ2U6F7j+iLxgRd
+	 ykzJPExww3hZucqhn6Ff8zswleHzYYjMhFdXxTjHw+zZAiSENIDXFZd2qbXhvAPhURVNW
+	 IV2wdimeRfsuyG4Y49qEunmpVI8enW6tvfvqh7QTDsSjjKMN6zNvzJbFBcH53u1roLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385357;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=zVH3IecPjuLV+3npsf37oeynh/+xTyAgRIErlQcdMrc=;
-	b=fQNwvfFL9Xg/5A6bx4v1UnYL20t/SBXlU0Dw9Hz5AU7XJJi5ZG7sPJIqxOfKJtUn5oPs
-	 Upp/0ZbNXSDJ/JDlTGj2e24s1hMnXo0r/jySd+PfaSWMcERxe3wtwjP1e2al8XDOf3Hjx
-	 sJ+XCf0TtRCnPY2gOQYTUJOj2Ce6YJopSiB8hYX6y7utgVFaufn4W22hL5eYKOaFy6/q8
-	 zwf85V0Zka7IbEqxFwSLBOaopN5GiygMrncn6jh37Vw9COQxdpE6/AHCAcbUECn8B8vvQ
-	 jJ7aYDw8oF2Li+caqnLqW8XEAChcxhzkXuT65wdQbRuXZJwSPPtFGYAtj9ocqTpVlEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385407;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=zmg6bs1/+RK37DW9dEAzfJwyWFOKGs71ReOTTHg60/4=;
+	b=zspd2I/C9Kq34J0luAUiHG4md+Ifm3dM1L7YqOLvIyW031nHnT/vUyaDFD/89b0eCNoY
+	 87sKMmu/Cb8+a3JHJxd1dEZFot2+sFzYUDNNbsH+LdsJ3HNRVSDR7OLU9a6IXfZFTZ0iJ
+	 ApG/tfP2P+rqUr8eNnlEGuKOFxyyi48V+ZkjDiVJ5epCFv8jPXOzhM9PpiWx3M6LWrQ0W
+	 wTV3G31Ubvx8h/Jl3mKuyPZJi4C0UyMJrAKCWCcykwalN0R354LonN2V2sAToOcLHENaN
+	 VxYmhqtCtJXTZLLT+WDu/9PF9oBPayP4BLO+p+19bH35KClhnN6FV52+AFkXMcHsHuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=abF8Zskw;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D55606A690
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D55606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=abF8Zskw
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387609bc451so1694601eec.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 17:42:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797385356; x=1797990156; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zVH3IecPjuLV+3npsf37oeynh/+xTyAgRIErlQcdMrc=;
-        b=abF8ZskwKlLOsf3ROfULO/80Dq9piT0HEKgyADyNoWaD3xNv58wa+Ez04GElkleWdZ
-         a7oD25uAGta9nS5S4hOXPDJy67vvTFYIhrBZs31y5WxLMKWOktIyiz7yObLBUxr7eSHK
-         czuJR+SurI0G+YPDr5F7NkYkEmx14yck15BFfbiEdJEJ2bF/ieJH6ukfLLnya3+NQ+z+
-         dvr90DlwNZhKXekMV4KhOBjamLMZ4m/WsFgpYDM2hU+GOQ4ovdiHCt7IQmNavgL7XYtc
-         2bc3kJn33zN7qY5rZyC2EkbNh2Wau4ylTYhRNwnWM4+I/s1j1a1VwPSvqXWENBu6kWbq
-         4tVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385356; x=1797990156;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zVH3IecPjuLV+3npsf37oeynh/+xTyAgRIErlQcdMrc=;
-        b=EvuVu4hu+3gIPwjXOgPNZ5/8BpXQ+S9QZ0xMb6T39fUY96/8cKJda5XT4R4fii+rS/
-         NCsucX4k3xaXhozk4ZVHWV2NgzWQXc32PfS3itxVSCO+h3D5j+zLBquLaqptpxYlVKUe
-         FJG7EEZ4UbZQ6BVJ0TtyQZjDKB6x6ulwyeObRc6k92xPc85ZkI6X53ZNoML9XcsCB925
-         aVhgCz9WwpW6DacyRbuqni8H6UKvSspMfR5EDFNTu/qv10fLepoJfFeo6YaduuEPCsAL
-         p2X0GcnsKiCfIXRXeffRORmDHMNyC3llBiHO2K85MD2o4+Q33qluvci3xY4TwZkWi70X
-         yWtA==
-X-Forwarded-Encrypted: i=1; AL+hErGQBb+zsL389iUhexORommfinbqEjeh1LyntMswcWWrIvUx3zhoU5YLwUe+8DPZT+VFHjlabfo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXd9U3e3jPxcy5JvPavysFiZuIvPzItJ7LqdXUS5bXagZg1uav
-	aPNEQDxEhhf9UD+42FUjTvo2H/EkohmTC69AR69NqMKRns4YUpZVQLXv
-X-Gm-Gg: AZFdTZeF83uU1iZSrfkvDVXkWYf1/52pJwyPJ1WMT2/hhXvSWXk7989VfkGbdyRpHkT
-	uyRolpWrCpM+by2knag9ktoapW4DvGosrMo0sg/3ne/++FjVIUVWKic3YX7e77z451CB3NaFpag
-	RggJFrpjKGm91pJRZAORPVLzy26Pe5BbYpAX6yGn1VR+5fz/fq3kXklMXJEFPMimLOXofoU22ec
-	Y9+gEVImjYC4OqerdoP3KX5S3TgFcm8w4Stna17PeGCSHhGpKIXh6FdZrwf/uPO6+r4HeeojZX6
-	H1n99Z/AfwL1DoGPqrxUgPPFtwLjeieP3wNfodKa4cq0dMA9ox539cJDU1ziYRj6Y3b8j5mXo+s
-	hnvjBoJlKkQPBrfIiQ1ZQIpjUZ70LapVulO5JRk9a5Mcfh7aD2XE0j5LoVJJt1lpB266GiAZzlQ
-	IJOOb7fzmtG8aL9CbOcqS159uXs0rpfbVofPdBiZbXDY1JnGa0MJ/TwaWaZK9rP/9aIAQoFLOSo
-	+rf0H34WCCtNHh5wV1w8FHSB7LwoqsGLQW9yPG9T1SqApU9Nil6BhkCypOjCNqg/T2xUgYI
-X-Received: by 2002:a05:7301:2926:b0:387:632e:ab64 with SMTP id 5a478bee46e88-38a57b33065mr664023eec.13.1797385355960;
-        Tue, 15 Dec 2026 17:42:35 -0800 (PST)
-Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1343sm8092231eec.3.2026.12.15.17.42.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:42:35 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:42:35 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>,
- Jiri Benc <jbenc@redhat.com>, Edward Cree <ecree@solarflare.com>,
- Edward Cree <ecree.xilinx@gmail.com>, Jesse Gross <jesse@kernel.org>,
- Julius Bairaktaris <julius@bairaktaris.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- David Lebrun <david.lebrun@uclouvain.be>,
- Alexander Aring <alex.aring@gmail.com>, Nick Hudson <nhudson@akamai.com>,
- Max Tottenham <mtottenh@akamai.com>, Anna Glasgall <aglasgal@akamai.com>,
- Mathieu Xhonneux <m.xhonneux@gmail.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Subject: Re: [PATCH net v3 1/5] skbuff: add skb_clear_encap()
-In-Reply-To: <ayCalWkagOazLLe9@fedora>
-References: <cover.1797260836.git.kyuwoncho18@gmail.com> =?utf-8?q?=3Cff5d1c?=
- =?utf-8?q?5c2cde5e1296dbdf2afeb02c4bc127b284=2E1797260836=2Egit=2Ekyuwoncho?=
- =?utf-8?q?18=40gmail=2Ecom=3E?= <ayCalWkagOazLLe9@fedora>
-Message-ID: <179733516190.107746.2120870598509392856@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A72606A33B;
+	Wed, 16 Dec 2026 01:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A72606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: 10a76a72f8f211f1b2470fb4f881575f-20261216
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:b3dbf8ff-51e8-4e83-a3f0-6bc4a4d30e1a,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:fe1dd9cc-f14d-4915-b97a-72e083d17f88,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 10a76a72f8f211f1b2470fb4f881575f-20261216
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef21.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1185287832; Wed, 16 Dec 2026 09:43:17 +0800
+X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:3da1375d-e0fa-471b-b776-fe6865f624f7,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:7219db65-4590-48ff-b272-d50ba242e6dc,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
+	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 122343797; Wed, 16 Dec 2026 09:43:13 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
+ Wed, 16 Dec 2026 09:43:10 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Wed, 16 Dec 2026 09:43:10 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Topic: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Index: AQHdjP7O0L7mLAoGwUyljGQZm9ogLQ==
+Date: Wed, 16 Dec 2026 01:43:10 +0000
+Message-ID: <90b01206d7754a3aa45c1978cbb45f8c@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com>,<CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
+In-Reply-To: <CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30384.003
+x-tm-as-result: No-10--6.419900-8.000000
+x-tmase-matchedrid: 13nEecSBt9Euv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
+	7EKzKVWWHe/Upp/4ecSMlGEH2R/hVEpkfzSvjFFV0RneM2u5ms8tGfgFYDdbMBxNrvNTirQw+TG
+	MHNztwxM+zqi/IYM6BGqzvhVH3bO6fL211YNHjw9zoxCmHXb7+q3ApMcnw0rN7UzgzdW7zuMxGT
+	BkKFHFxFkshyj9ICC784mGy1qnm/wB5C7yNiR0FLU8TmAPcrnvqfBR3V0kMFoPm15xyht8lST5U
+	3lJ4T8Kzu6zTBXvx+VaOxpgjiWHdfix+FT6Ulfr72P3/h4gq5LLih9+nHaiyDIUDuYYwjCVGXiU
+	OQjcNbTVZyW458kXlZ303p7+5LI6y08K7sVpJbI=
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--6.419900-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30384.003
+x-tm-snts-smtp: 306D08307BB901B89AFBC0B2EB48062DC457CA6698E41121238DB5B44A21FD542000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -122,47 +139,20 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Hangbin,
-
-On Tue, Dec 15, 2026 at 09:40:37AM +0800, Hangbin Liu wrote:
-> > +static inline void skb_clear_encap(struct sk_buff *skb)
-> > +{
-> > +	skb->encapsulation = 0;
-> > +	skb->encap_hdr_csum = 0;
-> > +	skb->inner_protocol = 0;
-> > +	skb->inner_protocol_type = ENCAP_TYPE_ETHER;
->
-> The name is skb_clear_encap, but we also set the inner_protocol_type to
-> ENCAP_TYPE_ETHER blindly. Is there any possibility that the
-> inner_protocol_type is ENCAP_TYPE_IPPROTO?
-
-Yes, it can be ENCAP_TYPE_IPPROTO on entry. ipip, sit and ip6_tunnel
-(FOU/GUE included) set it with skb_set_inner_ipproto() on transmit, as
-do ipvs tunnel mode and the flowtable tunnel path. Such a packet can
-cross a veth into another netns and be decapsulated there;
-skb_scrub_packet() leaves these fields alone, so iptunnel_pull_offloads(),
-the SRH decap or bpf_skb_adjust_room() sees ENCAP_TYPE_IPPROTO. Today
-those paths clear only skb->encapsulation and leave the type and
-inner_ipproto behind.
-
-Resetting the type is intended. ENCAP_TYPE_ETHER is 0, so after the
-helper both the type and the union are zero: the state of a freshly
-allocated skb (skbuff_clear()), and what skb_set_inner_protocol(skb, 0)
-would give. ENCAP_TYPE_IPPROTO next to a zeroed union would describe an
-inner_ipproto that is no longer there.
-
-Nothing after the decap relies on the old type. Every path that marks
-the skb encapsulated again writes the type with the value:
-skb_set_inner_protocol()/skb_set_inner_ipproto() on transmit,
-inet_gro_complete()/ipv6_gro_complete() in GRO, and in this series the
-Geneve GRO hint path (patch 2/5), whose hint geneve only builds for
-ENCAP_TYPE_ETHER. skb_mpls_push() checks only the union, which is now
-zero, and then calls skb_set_inner_protocol(). The readers of the type
-(skb_udp_tunnel_segment(), xfrm_get_inner_ipproto(), the drivers'
-features_check) look at it only with skb->encapsulation set or with
-SKB_GSO_UDP_TUNNEL, which the decap paths strip.
-
-So I would keep the helper as is. If it helps, I can say in the commit
-message that the type goes back to its zero value.
-
-Kyuwon
+T24gVHVlLCBEZWMgMTUsIDIwMjYgYXQgODoyMCBQTSBMb2ljIFBvdWxhaW4gPGxvaWMucG91bGFp
+bkBvc3MucXVhbGNvbW0uY29tPiB3cm90ZToNCj4gVG9vayBtZSBzb21lIHRpbWUgdG8gcmV2aWV3
+IHRoaXMsIGFuZCBvdmVyYWxsIGl0IGxvb2tzIGdvb2QuIE9uZSB0aGluZw0KPiBJJ20gbm90IGVu
+dGlyZWx5IHN1cmUgYWJvdXQgaXMgdGhlIG5lZWQgZm9yIHRoZSBpbnRlcm1lZGlhdGUNCj4gY2xk
+bWFfaHdfcmVncyB0YWJsZSB0byBzdG9yZSB0aGUgcmVnaXN0ZXIgb2Zmc2V0cywgYnV0IG1heWJl
+IHlvdQ0KPiBleHBlY3Qgc29tZSBodyB2YXJpYXRpb24gYXQgc29tZSBwb2ludC4NCj4NCj4gUmV2
+aWV3ZWQtYnk6IExvaWMgUG91bGFpbiA8bG9pYy5wb3VsYWluQG9zcy5xdWFsY29tbS5jb20+DQoN
+ClRoYW5rcyBhIGxvdCBmb3IgdGFraW5nIHRoZSB0aW1lIHRvIHJldmlldyB0aGlzLg0KDQpZb3Ug
+YXJlIHJpZ2h0IHRoYXQgdGhlIHRhYmxlIGlzIG5vdCBzdHJpY3RseSBuZWVkZWQgdG9kYXk6IG9u
+bHkgb25lDQpjaGlwIGlzIHN1cHBvcnRlZCwgc28gdGhlcmUgaXMgb25seSBvbmUgc2V0IG9mIG9m
+ZnNldHMuIEl0IGNvbWVzIGZyb20gYW4NCmVhcmxpZXIgZGVzaWduIHRoYXQgd2FzIG1lYW50IHRv
+IGNvdmVyIG1vcmUgdGhhbiBvbmUgY2hpcC4NCg0KSSB3b3VsZCBwcmVmZXIgdG8ga2VlcCBpdCBm
+b3Igbm93LiBJdCBkb2VzIG5vdCBjaGFuZ2UgaG93IHRoZSBkcml2ZXINCmJlaGF2ZXMsIGFuZCBp
+dCBrZWVwcyB0aGUgb2Zmc2V0cyBpbiBvbmUgcGxhY2Ugc2hvdWxkIGEgdmFyaWFudCB3aXRoIGEN
+CmRpZmZlcmVudCBsYXlvdXQgY29tZSB1cC4gQnV0IGlmIHlvdSB3b3VsZCByYXRoZXIgc2VlIGl0
+IHJlbW92ZWQsIHBsZWFzZQ0KbGV0IG1lIGtub3cgYW5kIEkgd2lsbCBkbyB0aGF0IGluIHRoZSBm
+b2xsb3ctdXAgc2VyaWVzLg0KDQpUaGFua3MsDQpKYWNrDQogICAg
