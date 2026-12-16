@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435955;
-	b=Uhgfh8qxDDhI/Pd0Nk5pqeAzkdhvBATR5mBFGPUin1FJwj761//BL+AexXvt9zz4cd/n
-	 Bd2cwpCiiukTmZlZ5PFqBP5QgvdhM+5qXiL5qixnfRsLyyPFHgyhRZLoioov1+pSHBiyl
-	 VCeZIwLs2010UNIdfRM9Nrspo2bYItPdge8wDeSafg09jBTRrNcK3XWDCB3l4K3/nzdPf
-	 i3kY2BNN+aj9W1UpItzoIABVaqoeX4QjzXNzKfAEY2fO5xkAa/b4wsHObTeWXujI0+MD+
-	 5d/xDL0ONza08eV2v+MYdsHPWjG2SziUIstaOWAJ5qAItQQl8OWtqc/xfGj5GROSMug==
+	t=1797435958;
+	b=rxn7oEkkYQX0WgXYZMx5FCuhPDaITHjZ1WG16SPTQLYELOFmhWgTzKvJAoJS+87DNw/g
+	 qlyJbvUFz5hg5bTMFLU2AkkyleyVlkuDc1PePoopi02yFLR7iHA9wUjfRBo7f9b7KfJHU
+	 L8L56CD/QjFUIubKHPOB6IelfWq3tpFRzjyj1Djn9NHTCkgtwvlMtrI5IwQ9MvFpwdg2n
+	 9lIUuRVFMlvFY84tGtI2v8Z0hXtpXH4v/pYxRuDpUZOWrfqhbeqa9vwNbjpwAsgwApqW6
+	 aAnL6hdnIudL/wEHp9nCm46zZLJmlVB0n9za/gwdNPPCTyHtR1Ue5sCgxct3ZCytIDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435958;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=kkbcDFTDbu4Tcl+dfHLjU6D5N5W+9sv9Uz6oN1eQHEM=;
-	b=16GrrfdCcoNtAnVgO+l2qFLfoubmvh6nWD2gWCfIS2ARvFkHsTMKolRcTwO2jPK8Ebi6
-	 gfO82pZRfbbEakH4o1SRQ5pWWVFIn6FMQsyj7q/bnklGY0YmjEvbbcHwTa9XW6O+gfSth
-	 FVUF/lYvo4ZtXmvaTJYuaNV7YW232r2zkmft9r9Q5C6i3/rVmoDV+wr6N7aMRZqD6BZi1
-	 GlpgT7+sUOL8N4NqGvq/ITrpUquBc19PQSQ5ljSs4y8oWycFvqauUM0ZmSe1vG9v5TTG6
-	 FfM0pOTcCUjSg6VyksKgXU3orfZV3/FA4dK2qqXPwBkixnQBddOygiMqxSq59JfkYSw==
+	bh=XEpDINbb/DMzJHklw3JBz2IR7kjcjRbY1w7/f3jVmAc=;
+	b=TBwSEWzjWy/Yx5Jq6BK4twY+xgxhzQZWO7O9yVWSOGVqlcNXCTIr8VvNFxe0Ipv/M6xL
+	 ZIc28c6xg7MiSwFL8ipdgSBBT5bRdCU0X3PllbcdgTOZFS8kgc3O8pj2bLGpxsrAE3FKl
+	 QpgKpGq8zrEecyUiFE7ZLQIu+8rj4tvv2WyMRWbM1kllimaMNSlQB/ve7GM01kyzUL0j8
+	 ga8Gwyio8CygGw6wQQhIDXU7CX1G7h9PNhErGGg6YAt/6Msb9QIyfrR6DY2OQlAwGvjk7
+	 oe2wPJ0gVU9Hm7SIqinjS5kvM4iE0M/akelqlm7RK/VuX/S6ZEmfaph/D9rDMMDRrlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIRos1tX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEkQy9KQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19B5606A33D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A73F606A327;
+	Wed, 16 Dec 2026 15:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIRos1tX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A6F1F01568;
-	Wed, 16 Dec 2026 15:45:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEkQy9KQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38A1A1F01565;
+	Wed, 16 Dec 2026 15:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435955;
-	bh=kkbcDFTDbu4Tcl+dfHLjU6D5N5W+9sv9Uz6oN1eQHEM=;
+	s=k20260515; t=1797435957;
+	bh=XEpDINbb/DMzJHklw3JBz2IR7kjcjRbY1w7/f3jVmAc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cIRos1tXfF+mdetBGoWp80IV4muCZhwebXOV8l++S1TOEa8JfXE5k+VniFUCnW3YI
-	 kRfFgtJIh7/Vr4gzeovOCFjBxBMgImtXlNdEg7wtIkX7r30jfhQeqWAi4UvhsdG8su
-	 +lN1T9Tag9yvHIVclzAwwYJyqxbOpA42Jp2EmWu+Ba4S0p0bPZD3NRnjk+ILucZjwj
-	 RWtnOGBjj51+qsm5kT+saYkipQCKdLtdfRoBqFm/aStnuUolf0BKzOwBmZ4739n77A
-	 Co8FBbPvFZnilwytGtTBrYpPlIrAuWUbJ12MmQmejIel4jfhHMb+t+u/JkiQrYKF44
-	 4NP2EpEN4cYZg==
-Subject: Re: [PATCH net-next v8 6/6] net: dsa: motorcomm: Reject bridge
- changes that break redirect rules
+	b=IEkQy9KQw5YqOXyTfTrStlMe5b0NJLAEQXN5z5K/wMW+gLLaUWFS5qpM07jTBstrp
+	 9Wf6sSkJcHbBzb75liuAWZoFMPAAUtjMVRNKJ2Ar4ZvrZuD6ld/hOSnv+yvrSlt8Ij
+	 oBZ+u1z4gcS4eyne3mEpMAy8b1rFkOVWyJZM0m4lRPq6nYJOBaLqJhdMVD1pFbE6cK
+	 zOlKcyUAccLB2EcZgbedjy43SZlbatWfowr/q1+npGJYtKqbObaIk/I6SSIsSMF7WJ
+	 eNYybeOcMUKp63qvAjsYht3Q3J+X+Bmvf0wuoyxoht3NLln4BijrcE3AqdyfwdBfol
+	 Y/XY1tjouzErg==
+Subject: Re: [PATCH net RESEND 2/3] net/mlx5e: IPoIB, compare real rx queues
+ when creating a PKEY child
 From: netdev-bot+sashiko@kernel.org
-To: mmyangfl@gmail.com
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Wed, 16 Dec 2026 15:45:54 +0000
-Message-ID: <179743595474.3136.12781269903824708601@kernel.org>
-In-Reply-To: <20261213094446.1963274-7-mmyangfl@gmail.com>
-References: <20261213094446.1963274-7-mmyangfl@gmail.com>
+To: eaujames@ddn.com
+Cc: tariqt@nvidia.com, saeedm@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
+ mbloch@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ feliu@nvidia.com, davem@davemloft.net, guillaume.courrier@cea.fr,
+ jean-francois.lassignardie@bull.com, kuba@kernel.org
+Date: Wed, 16 Dec 2026 15:45:56 +0000
+Message-ID: <179743595677.3136.5567375763989414108@kernel.org>
+In-Reply-To: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
+References: <50727c88c992dd1879d2e421b6084977915d44eb.1797345886.git.eaujames@ddn.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 3 · Medium: 0 · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,212 +76,147 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new acl_dst_cnts bookkeeping leaves out every redirect rule
-  installed without skip_sw (`sw_assisted == true`), including rules…
-- [High] yt921x_dsa_port_pre_bridge_flags() lets BR_ISOLATED be set on a
-  port that has a skip_sw self-redirect (hairpin) rule, and that rule…
-- [High] Leaving a bridge rewrites the isolation registers with no check
-  of acl_dst_cnts and no reprogramming of the affected ACL redirect…
+- [High] net/mlx5e: default netlink IPoIB PKEY child creation fails with
+  -EINVAL
+- [Low] The code change in mlx5i_pkey_dev_init() (ipoib_vlan.c) is
+  correct: it now compares dev->real_num_rx_queues with…
 
 --
 
-net: dsa: motorcomm: Reject bridge changes that break redirect rules
+net/mlx5e: IPoIB, compare real rx queues when creating a PKEY child
 
-This patch adds per-port acl_dst_cnts bookkeeping for hardware redirect
-ACL rules. It uses the counters in yt921x_dsa_port_pre_bridge_flags() and
-yt921x_dsa_port_bridge_join() to reject bridge flag changes and bridge
-joins that would let port isolation block an existing redirect rule.
+This commit changes the check in mlx5i_pkey_dev_init(). The child's
+real_num_rx_queues is now compared against the parent's real_num_rx_queues,
+in place of the child's num_rx_queues. The goal is to reject PKEY children
+that open fewer channels than the parent has rx queues.
 
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index cbfdf57fd7680..43714b7a2c683 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
-> @@ -1544,9 +1544,65 @@ yt921x_dsa_port_pre_bridge_flags(struct dsa_switch *ds, int port,
+> mlx5i_pkey_dev_init() checks this against the child's num_rx_queues,
+> which is only the number of queues allocated for the netdev. The
+> channels the child opens are capped by max_nch, and mlx5e_calc_max_nch()
+> also bounds max_nch by the TX queue count, so the child can open fewer
+> channels than num_rx_queues. The check then passes, and the parent's
+> rq->ix overflows the child's channel_stats[].
 
-[ ... ]
+[Severity: Low]
 
-> +	if ((flags.mask & BR_ISOLATED) && (flags.val & BR_ISOLATED)) {
-> +		struct dsa_port *other_dp;
-> +
-> +		dsa_switch_for_each_user_port(other_dp, ds) {
-> +			struct net_device *other_brport;
-> +			int i = other_dp->index;
-> +
-> +			if (i == port || !(ports_mask & BIT(i)))
-> +				continue;
+The code change looks right. Does the commit message describe the trigger
+and the failure accurately, though?
 
-[Severity: High]
-Because this skips i == port, can a skip_sw self-redirect (hairpin) rule
-get blocked without any error?
+The TX queue bound in mlx5e_calc_max_nch() gives the same result for the
+parent and the child. Both netdevs get their queue geometry from
+mlx5_rdma_rn_get_params(). Both profiles use max_tc = MLX5I_MAX_NUM_TC, and
+neither one sets max_nch_limit. So both end up with the same max_nch:
 
-yt921x_isolation_calc_bridge() puts every isolated port into isolated_mask
-and then does this:
+drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_calc_max_nch() {
+    ...
+	tmp = netdev->num_tx_queues;
+	if (mlx5_qos_is_supported(mdev))
+		tmp -= mlx5e_qos_max_leaf_nodes(mdev);
+	if (MLX5_CAP_GEN(mdev, ts_cqe_to_dest_cqn))
+		tmp -= profile->max_tc;
+	tmp = tmp / profile->max_tc;
+	max_nch = min_t(unsigned int, max_nch, tmp);
+    ...
+}
 
-		/* to isolated ports when isolated */
-		if (isolated_mask & BIT(port))
-			ctrl |= isolated_mask;
+The mismatch seems to come from the default set in
+mlx5e_build_nic_params() instead:
 
-So an isolated port always has its own bit set, whatever the hairpin
-setting is.
+	params->num_channels = min_t(unsigned int, MLX5E_MAX_NUM_CHANNELS / 2,
+				     priv->max_nch);
 
-Take this sequence:
+By default the child opens at most 128 channels. The parent can be raised
+past that with ethtool -L, through mlx5i_set_channels(), up to max_nch. The
+mismatch only shows up when max_nch is larger than 128.
 
-  - swpP is bridged with hairpin on
-  - tc filter add dev swpP ingress flower skip_sw action mirred egress
-    redirect dev swpP
-    (this passes the reachability check in
-    yt921x_acl_rule_ext_parse_flow_action(), and port P's
-    acl_dst_cnts[P] becomes 1)
-  - bridge link set dev swpP isolated on
+About "overflows the child's channel_stats[]": mlx5e_priv_init() sizes the
+pointer array by max_nch. That value is the same for parent and child, so
+the parent's rq->ix stays within the array:
 
-The hairpin branch doesn't run, and this loop skips the port itself, so
-the change is accepted. yt921x_bridge_flags()->yt921x_isolation_refresh()
-then writes a mask with BIT(P) set. The skip_sw redirect has no software
-fallback, so the matched traffic is lost.
+	priv->channel_stats =
+		kcalloc_node(nch, sizeof(*priv->channel_stats), GFP_KERNEL, node);
 
-A LAG member's own entries seem to be missed in the same way.
+The entries themselves are allocated lazily by mlx5e_channel_stats_alloc(),
+and only for the channels the child actually opens. Wouldn't the failure
+then be a NULL pointer dereference in mlx5i_complete_rx_cqe(), rather than
+an out-of-bounds access?
 
-Should the BR_ISOLATED branch also reject when pp->acl_dst_cnts[port], or
-the LAG members' own entries, is non-zero?
+	stats = &priv->channel_stats[rq->ix]->rq;
 
-> +			if (!pp->acl_dst_cnts[i] &&
-> +			    !priv->ports[i].acl_dst_cnts[port])
-> +				continue;
+The message also doesn't mention that the old check could never fire. The
+child's num_rx_queues is mlx5e_get_max_num_channels(mdev), and that is
+never below the parent's real_num_rx_queues. The check added by
+31c70bfe58ef was effectively dead code.
 
-[ ... ]
+A later patch in this series, "net/mlx5e: IPoIB, open PKEY child with
+max_nch channels", does describe the case of more than 128 channels. This
+patch carries its own Fixes: tag, though, and may be backported on its own.
 
-> @@ -1594,13 +1650,36 @@ yt921x_dsa_port_bridge_join(struct dsa_switch *ds, int port,
-
-[ ... ]
-
-> +	isolation_mask = yt921x_isolation_calc_port(priv, port);
-> +	for_each_set_bit(o, &lag_mask, YT921X_PORT_NUM) {
-> +		for (unsigned int i = 0; i < YT921X_PORT_NUM; i++) {
-> +			if (!priv->ports[o].acl_dst_cnts[i] ||
-> +			    !(isolation_mask & BIT(i)))
-> +				continue;
-> +
-> +			NL_SET_ERR_MSG_MOD(extack,
-> +					   "Cannot join the bridge while there are redirect rules");
-> +			res = -EINVAL;
-> +			goto end;
-> +		}
-> +	}
-> +
->  	res = yt921x_bridge_join(priv, port);
-> +
-> +end:
->  	mutex_unlock(&priv->reg_lock);
->  
->  	return res;
-
-[Severity: High]
-What happens to existing redirect rules when a port leaves the bridge?
-
-yt921x_dsa_port_bridge_leave()->yt921x_bridge_leave() rewrites the
-isolation registers without checking acl_dst_cnts:
-
-yt921x_userport_standalone():
-	ctrl = ~(dsa_cpu_ports(ds) | BIT(port));
-	res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
-
-yt921x_isolate():
-		res = yt921x_reg_set_bits(priv, YT921X_PORTn_ISOLATION(i),
-					  mask);
-
-The first write blocks P from every former peer. The second blocks every
-peer from P.
-
-So with swpA and swpP in the same bridge:
-
-  tc filter add dev swpA ingress flower skip_sw action mirred egress
-      redirect dev swpP
-  ip link set swpP nomaster
-
-The ACL entry still redirects to DPORTn(P), but A's isolation register now
-has BIT(P) set, so the hardware drops the matched traffic. The same thing
-happens when P leaves a bridged LAG through
-dsa_port_lag_leave()->dsa_port_bridge_leave().
-
-This path can't be vetoed: .port_bridge_leave returns void, and
-__netdev_upper_dev_unlink() ignores the NETDEV_PRECHANGEUPPER notifier
-result.
-
-Can rejecting changes alone prevent the state the commit message
-describes, where port isolation blocks a redirect? Or do the affected
-entries need to be re-committed or invalidated whenever isolation changes?
-
-> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-> index 597a986026d53..b4c531ea96641 100644
-> --- a/drivers/net/dsa/motorcomm/tc.c
-> +++ b/drivers/net/dsa/motorcomm/tc.c
+Could the message describe the ethtool -L trigger and the NULL dereference,
+instead of the TX queue limit and an array overflow?
 
 [ ... ]
 
-> @@ -1560,9 +1571,18 @@ yt921x_acl_add(struct yt921x_priv *priv,
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
+> @@ -172,10 +172,10 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
+>  		return -EINVAL;
 >  	}
 >  
->  	/* Bookkeeping */
-> -	m = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, ruleext->r.entries[0].key[1]);
-> -	for_each_set_bit(o, &m, YT921X_PORT_NUM)
-> -		priv->ports[o].acl_cnt++;
-> +	dsts = FIELD_GET(YT921X_ACL_ACTc_FWD_REDIR_DPORTS_M,
-> +			 aclrule->action[2]);
-> +	for_each_set_bit(o, &srcs, YT921X_PORT_NUM) {
-> +		struct yt921x_port *pp = &priv->ports[o];
-> +		unsigned int i;
-> +
-> +		pp->acl_cnt++;
-> +
-> +		if (!aclrule->sw_assisted)
-> +			for_each_set_bit(i, &dsts, YT921X_PORT_NUM)
-> +				pp->acl_dst_cnts[i]++;
-> +	}
+> -	if (dev->num_rx_queues < parent_dev->real_num_rx_queues) {
+> +	if (dev->real_num_rx_queues < parent_dev->real_num_rx_queues) {
+>  		mlx5_core_warn(priv->mdev,
+>  			       "failed to create child device with rx queues [%d] less than parent's [%d]\n",
+> -			       dev->num_rx_queues,
+> +			       dev->real_num_rx_queues,
+>  			       parent_dev->real_num_rx_queues);
+>  		mlx5i_parent_put(dev);
+>  		return -EINVAL;
 
 [Severity: High]
-Should this check use sw_assisting rather than sw_assisted?
+Does this break the default netlink path for creating a PKEY child?
 
-yt921x_acl_rule_ext_parse_flow_action() sets sw_assisting only when the
-target is already isolated at parse time:
+Take a plain "ip link add link ib0 name ib0.8001 type ipoib pkey
+0x8001". rtnl_create_link() sizes the new netdev through
+ipoib_link_ops. Both get_num_tx_queues and get_num_rx_queues point at
+ipoib_get_max_num_queues():
 
-			if (yt921x_isolation_calc_port(priv, port) &
-			    BIT(to_dp->index)) {
-				if (cls->common.skip_sw) {
-				...
-				}
-				ruleext->r.sw_assisting = true;
-			}
+	return min_t(unsigned int, num_possible_cpus(), 128);
 
-A default tc flower redirect (no skip_sw) to a reachable port therefore has
-sw_assisted set and sw_assisting clear. yt921x_acl_commit() then writes the
-action unchanged:
+The child therefore gets N rx queues and only N tx queues. The parent
+is allocated through mlx5_rdma_rn_get_params() and gets
+nch * MLX5_MAX_NUM_TC tx queues.
 
-	if (!aclrule || !aclrule->sw_assisting) {
-		res = yt921x_reg96_write(priv, YT921X_ACLn_ACT(entid),
-					 aclrule ? aclrule->action : zeros);
+mlx5e_priv_init() then runs mlx5e_calc_max_nch() for the child. That
+function takes the tx bound from netdev->num_tx_queues. It subtracts
+mlx5e_qos_max_leaf_nodes() when mlx5_qos_is_supported() is true, and
+it subtracts profile->max_tc when ts_cqe_to_dest_cqn is set.
 
-That is a real FWD_REDIR to DPORTn(target) in hardware. Those frames never
-reach the CPU, so the software filter doesn't see them either.
+Unlike mlx5e_get_max_num_txqs(), it does not check
+mlx5e_profile_feature_cap() for QOS_HTB or PTP_TX. mlx5i_pkey_nic_profile
+sets neither feature, so the deductions apply anyway. The parent has
+enough spare tx queues to absorb them. The child has none.
 
-This function and yt921x_acl_del() don't count these rules in
-acl_dst_cnts. As a result, yt921x_dsa_port_pre_bridge_flags() accepts both
-bridge commands in this sequence:
+On an HCA with ts_cqe_to_dest_cqn, the child's max_nch drops to N - 1,
+or lower when QoS is supported and the leaf count is below N.
+mlx5e_attach_netdev() then sets the child's real_num_rx_queues to
+N - 1.
 
-  tc filter add dev swpA ingress flower action mirred egress redirect
-      dev swpB
-  bridge link set dev swpA isolated on
-  bridge link set dev swpB isolated on
+With all CPUs online and enough MSI-X vectors, the parent's
+real_num_rx_queues is N. The old check compared the child's
+num_rx_queues, which is N, so it passed. The new check compares N - 1
+against N and returns -EINVAL.
 
-yt921x_bridge_flags()->yt921x_isolation_refresh() then blocks B in A's
-mask. Nothing re-commits the entry as TRAP, because yt921x_acl_commit() is
-only called from yt921x_acl_add() and yt921x_acl_del().
+The default ip link add then fails on such hardware. So does an
+explicit request with equal numrxqueues and numtxqueues. Patch 3/3
+sets num_channels to priv->max_nch, which is still N - 1, so the
+series does not recover from this.
 
-Would the matched traffic then be dropped without any error? Turning
-hairpin off and joining a bridge look like they have the same gap.
-
-Could the counters track every entry whose hardware action really
-redirects (sw_assisting clear and DPORTS non-zero)? Alternatively, could
-sw_assisted entries be re-committed as TRAP when isolation changes?
+Should mlx5e_calc_max_nch() gate those deductions on the profile
+feature caps, as mlx5e_get_max_num_txqs() does, before this check is
+tightened? Or should the IPoIB netlink path give the child more tx
+queues?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213094446.1963274-1-mmyangfl%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797345886.git.eaujames%40ddn.com
