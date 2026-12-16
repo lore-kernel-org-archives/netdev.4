@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379332;
-	b=Wtb5dCnFMkQ2I6f2sRnNrKSMEiS4nmE3Kts0DOpf9C26tAuu9km0N9Oijy8jr5Sf2AAh
-	 1vjvTxgEeDhhOHRve/oSXJy1ppD4P3kfpR1phslRlidzntgMSWK9gxNHoGxbYpT1pYpzn
-	 DsRSXb+qvlT0XubXVkWu4H5LhKCnxHsilgDfjcNIqQ/OweoDp/Nqcq+hbDhffwpfvhYrH
-	 Cl0KEvT+tCqpbmVQJgpzBVJyIwZPH/Q7Uk2AF88hwyq1Ndg5l4CpHnoBc46AH1R6ABpIU
-	 LkMAz9b59MirexSILVDQqxb7RQbn8wk52dn0YRBSXSN7yyFC+ucxj0/1feZEcyxLsVQ==
+	t=1797380443;
+	b=zAy1dGsEo3yh2Nn/jhWdW5ifxi1sjj3QJBVAlnEFtKlb0YIk8AtkL3p+fCfX/ctolUbk
+	 YaGQHaABg+Y9RkecXbNEgedj26Ljwg159XXyKvJA/MMx5GEZW2vBCxcX/moQ2tzqs7Now
+	 tZfg5rlvchTWNivpX95n1T5vfrvxZKGoDEz0P5e5C7dXjLIGniYx1jLQQ4gfcEBM9yEDu
+	 SJzUFAr77gZ0ijsOdXtxbhj3muUhaWZvTmZellMMpv0Y1Otf+wKvCMmoGjP8Q4lzgAeEJ
+	 30TldZX8gT2nC0GgHFr7epapUs8A3S1yYTHaWRlyBc0uZd2B/sYItPg538tGh/iJzzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380443;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=k8LdJhZT5PXR8lA/Gt/4hKyk3n3Kg7NOuzuFph8u3QE=;
-	b=c2RGFFNkXM0kAbdbJIS+Ntw5Yo0QFeP6FyPHGWFJVrUrSKstb2p0WBnLqSx2Wb322Pa/
-	 tcJKAZ4cZe149Rpsev5StJrEzqPOpNSjAldiKicQh8rAEBh7D67pErt9SFiLdYw/lyQc+
-	 lkZ/1cHIvYujOC0Aomwg/tDR0spM9Ab+i0J/nRUKCYebddTuB2wHa86XwMYz93vn+lGZN
-	 zYXFBcPZAzXBjM455kgvP3BIrKSbHii+d2AfO3CaTKJoYE2VbfyuxwpKqmvHgKIaE13AB
-	 iixlnHZZ9uhP9TjTuWTjxfJoQf9kOZlPr0hw3IPJz+H0dG1rwuKu1y/5spw5rtViA7A==
+	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
+	b=C07WibOiTY8SDbIAyzV1VKWP52GGw0gUu1wV3ZAAVkdknthfF1etdCCJZNcujlQ0ObRO
+	 iwDCz2QXYnxhoFRtwwVl7UBJt30gFs2c7YNvUJkZmu4fLvr1iqH7IHErWNzCMqL/KGfb2
+	 rv9NeT6MIEcMq//C9IxOynl9QAhwCAl1Avvet8N5WLB9Ftonk8cLeEwxWh7HoOKmOQKN4
+	 w41sUmYLK2pKQrMyog0pODOFPXWkl6riboOMRTYTHqAQXDeDVxg5uQhIKtJcZWWnLC0wz
+	 UI9cDxhqLLMWBQEQJ5+b3SEexrW0i9F0d05JR34+HkUp8fGd+g+d15bGldHUUMyIqag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kx0eYm/j";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E1F606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 00:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D16D606A31D;
+	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kx0eYm/j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C81971F00936;
-	Wed, 16 Dec 2026 00:02:11 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216B21F00936;
+	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379332;
-	bh=k8LdJhZT5PXR8lA/Gt/4hKyk3n3Kg7NOuzuFph8u3QE=;
+	s=k20260515; t=1797380442;
+	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kx0eYm/jz1aYQXQIR5aH36s3wNmGElHPQ/VhX7yen48G3BJKAohvArXZ5VD/4TwZX
-	 AL1g0FlR5qx9DgoXpQ7B8oPt95WwRo3SnDViTLbYEzAbe66vbESifxQF8zLfjIuXrC
-	 dQEYZx0GU7MsYy4MilDunELBkIjoq1T63/61tEo6WtndgzKjkyt2TNz6qv6OXBQPCT
-	 mvny5orO2baLzzkW3Bo8SRq9vCZmdTfFYdkorlJMCshuEkr9f5GRpgNmia1oH6JYpN
-	 NOVqzseT+BB6CZOirSQNkoveLEV6PgIPXU4cuMeDGWn8F7N6WMPrxotwlsm5kFrieh
-	 jF63am2Fexm2w==
-Subject: Re: [PATCH net v3] net: phylink: make PCS phylink instance access RCU
- protected
+	b=NllqqYE47Iynhu7ExmeWC0uYaR+yfMdlMZMqsF9+3Y1bcYWdNXOjwEj979LScLUVw
+	 QLdXzPcyTxFfxQ4NKOYD6VRSx70I7XegrG2m4N3cbEveWgd5XUymW77kgscxbFilBf
+	 /v4deqNiRXvm+zJ3WsSqsQh2/BIljIFk+aVkoZbg+iNvB4Y389cr8HxBTb4bo4oeI5
+	 R0+g9edaxV5uTViyOF3zK73qqnebnm2j+v5cwyZfVGenu9CiHPSyJyq1UxR+33psrk
+	 +KWgxlj9t8cB+UPmYiRqJKbdehPywJ7GUe7gYW/XdF0zpTuvUBU8TqT7PhqoOtTISJ
+	 SKid5TG9acXzg==
+Subject: Re: [PATCH net] sctp: auth: discard packet after delayed AUTH failure
 From: netdev-bot+sashiko@kernel.org
-To: ansuelsmth@gmail.com
-Cc: linux@armlinux.org.uk, andrew@lunn.ch, hkallweit1@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- rmk+kernel@armlinux.org.uk, netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 00:02:11 +0000
-Message-ID: <179737933133.3136.15969858299759150661@kernel.org>
-In-Reply-To: <20261212160139.1338441-1-ansuelsmth@gmail.com>
-References: <20261212160139.1338441-1-ansuelsmth@gmail.com>
+To: Jeremy.Jean@oss.cyber.gouv.fr
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 00:20:41 +0000
+Message-ID: <179738044167.3136.17815725644617485927@kernel.org>
+In-Reply-To: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
+References: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,140 +75,180 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new RCU scheme assumes each PCS has a single owner, but
-  nothing checks that.
-- [Low] The comment above cond_synchronize_rcu() in phylink_destroy()
-  (drivers/net/phy/phylink.c) says the wait covers readers that got this…
+- [Medium] The fix leaves collision case 'C' unprotected.
+- [Medium] sctp: sctp_auth_chunk_verify() checks ep->auth_enable instead
+  of auth_capable
+- [Low] The first hunk switches the AUTH-capability test in
+  sctp_auth_chunk_verify() from net->sctp.auth_enable to…
+- [Low] After this patch, sctp_auth_chunk_verify()
+  (net/sctp/sm_statefuns.c:640) no longer reads its `struct net *net`…
 
 --
 
-net: phylink: make PCS phylink instance access RCU protected
+sctp: auth: discard packet after delayed AUTH failure
 
-This patch makes pcs->phylink an RCU-protected pointer, and
-phylink_pcs_change() now reads it under rcu_read_lock(). The association
-is cleared in phylink_stop() and phylink_destroy(), and restored in
-phylink_start(). phylink_destroy() waits on a polled grace period cookie
-before calling kfree(pl).
+With this patch, the duplicate COOKIE ECHO handlers for actions A, B and
+D call sctp_sf_pdiscard() when the delayed AUTH check fails, so the rest
+of the packet is dropped. sctp_auth_chunk_verify() now checks
+asoc->ep->auth_enable instead of net->sctp.auth_enable.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index e885da1c28311..a0e6367b2b993 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-
-[ ... ]
-
-> @@ -1240,6 +1244,20 @@ static void phylink_pcs_neg_mode(struct phylink *pl, struct phylink_pcs *pcs,
->  	pl->act_link_an_mode = mode;
->  }
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205de0aa69..1d992be397550 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -653,7 +653,7 @@ static bool sctp_auth_chunk_verify(struct net *net, struct sctp_chunk *chunk,
+>  	 */
 >  
-> +static void phylink_pcs_clear_phylink(struct phylink *pl,
-> +				      struct phylink_pcs *pcs)
-> +{
-> +	if (!pcs)
-> +		return;
-> +
-> +	/* Ignore just detached PCS */
-> +	if (!rcu_access_pointer(pcs->phylink))
-> +		return;
-> +
-> +	rcu_assign_pointer(pcs->phylink, NULL);
-> +	pl->pcs_rcu_state = start_poll_synchronize_rcu();
-> +}
+>  	/* Make sure that we and the peer are AUTH capable */
+> -	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
+> +	if (!asoc->ep->auth_enable || !asoc->peer.auth_capable)
+>  		return false;
 
 [Severity: Medium]
+Can asoc->ep->auth_enable disagree with what was negotiated for an
+association that already exists?
 
-Can this helper clear a pcs->phylink that belongs to a different phylink
-instance? It never checks that pcs->phylink == pl, and it stores the grace
-period cookie only in the caller's pl.
+asoc->peer.auth_capable is only set in sctp_process_ext_param() when
+asoc->ep->auth_enable was set while the INIT or INIT ACK was processed.
+sctp_process_init() clears it again if the peer did not send RANDOM and
+HMAC-ALGO. So the endpoint test does not seem to add anything over the
+auth_capable test. There are, however, at least two ways for the
+endpoint bit to change after the association is up.
 
-The publish side has no check either. phylink_start() does this:
+On accept() and peeloff, sctp_clone_sock() gets a fresh endpoint from
+sctp_endpoint_new(), and sctp_endpoint_init() takes auth_enable from
+net->sctp.auth_enable. As far as I can see, neither sctp_clone_sock()
+nor sctp_sock_migrate() copies oldsp->ep->auth_enable. Then
+sctp_assoc_migrate() points asoc->ep at the new endpoint. A socket that
+enabled AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0 ends up
+with peer.auth_capable set but asoc->ep->auth_enable clear.
 
-    if (pl->pcs)
-        rcu_assign_pointer(pl->pcs->phylink, pl);
+On a one-to-many socket, setsockopt(SCTP_AUTH_SUPPORTED) with
+SCTP_FUTURE_ASSOC and a value of 0 clears ep->auth_enable in
+sctp_setsockopt_auth_supported(). Associations that already negotiated
+AUTH keep using it.
 
-and phylink_major_config() always publishes pl on the newly selected PCS.
+In both cases, a correctly authenticated duplicate COOKIE ECHO handled
+by sctp_sf_do_dupcook_d() fails sctp_auth_chunk_verify(), because that
+path checks the existing asoc. With the new sctp_sf_pdiscard() call,
+any DATA or control chunks bundled after it are dropped as well. The
+second case worked before this patch, because net->sctp.auth_enable
+stayed at 1.
 
-Nothing prevents more than one phylink instance from selecting the same
-phylink_pcs. For example, mtk_mac_select_pcs() returns eth->sgmii_pcs[0]
-for every MAC when MTK_SHARED_SGMII is set.
-
-Take a shared PCS P whose driver calls phylink_pcs_change(), and a reader
-that gets preempted inside its read-side section (PREEMPT_RCU or threaded
-IRQs). Is this sequence possible?
-
-CPU0                                  CPU1
-phylink_start(A)
-  P->phylink = A
-                                      phylink_pcs_change(P)
-                                        rcu_read_lock()
-                                        pl = rcu_dereference(P->phylink)
-                                        /* pl == A, then preempted */
-phylink_start(B)
-  P->phylink = B
-  /* no cookie recorded for A */
-phylink_stop(B)
-  P->phylink = NULL
-  B->pcs_rcu_state updated
-phylink_stop(A)
-  P->phylink already NULL, returns
-phylink_destroy(A)
-  clear returns early
-  cond_synchronize_rcu(A->pcs_rcu_state)
-  /* completed value from phylink_create() */
-  kfree(A)
-                                        phylink_link_changed(A, ...)
-                                        /* use-after-free */
-
-Without that check, phylink_stop(A) or phylink_destroy(A) can also clear
-B's live association. B would then stop getting PCS link change
-notifications.
-
-There may be no in-tree trigger today. The in-tree callers of
-phylink_pcs_change() (mv88e6xxx, mvneta, mvpp2, prestera, stmmac, txgbe,
-fbnic) all appear to use one PCS per port. The MTK shared SGMII case uses
-pcs-mtk-lynxi, which sets pcs.poll and never calls phylink_pcs_change().
-The API still allows the sequence above, though.
-
-Would it make sense to clear or overwrite pcs->phylink only when it equals
-pl? The instance whose published pointer gets replaced would also need a
-cookie recorded.
-
-[ ... ]
-
-> @@ -2137,7 +2155,16 @@ void phylink_destroy(struct phylink *pl)
->  	if (pl->link_gpio)
->  		gpiod_put(pl->link_gpio);
->  
-> -	cancel_work_sync(&pl->resolve);
-> +	disable_work_sync(&pl->resolve);
-> +
-> +	phylink_pcs_clear_phylink(pl, pl->pcs);
-> +
-> +	/*
-> +	 * Wait for readers that may have obtained this phylink through
-> +	 * a PCS while phylink_major_config() was clearing the association.
-> +	 */
-> +	cond_synchronize_rcu(pl->pcs_rcu_state);
+sctp_sf_eat_auth() only checks asoc->peer.auth_capable for ordinary
+AUTH chunks. Would it be enough to do the same here and drop the
+auth_enable test, rather than switching it to the endpoint bit?
 
 [Severity: Low]
+The commit message says "Use the endpoint AUTH setting for the delayed
+check". However, sctp_auth_chunk_verify() is also called from the
+first-time COOKIE ECHO path:
 
-This isn't a bug, but is this comment accurate? Every
-phylink_pcs_clear_phylink() call sets pl->pcs_rcu_state. That helper is
-called from phylink_major_config(), phylink_stop() and phylink_destroy().
+net/sctp/sm_statefuns.c:sctp_sf_do_5_1D_ce() {
+    ...
+	if (!sctp_auth_chunk_verify(net, chunk, new_asoc)) {
+		sctp_association_free(new_asoc);
+		return sctp_sf_pdiscard(net, ep, asoc, type, arg, commands);
+	}
+    ...
+}
 
-On a normal teardown, phylink_stop() has already cleared pcs->phylink. The
-clear in phylink_destroy() then returns early, so the cookie waited on here
-comes from phylink_stop(). The commit message relies on exactly that case.
+Before this patch, this check always failed for a socket that turned on
+AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0, or whose sysctl
+was cleared later. The packet was then dropped. Now the HMAC is actually
+verified, both in the initial handshake and for duplicate cookies.
 
-Could the comment mention all the places that set the cookie, especially
-phylink_stop()?
+The change itself looks correct. Could the commit message explain why it
+is needed? Is the reason that, without it, the new whole-packet discard
+would drop legitimate restart or collision packets in that setup?
 
-> +
->  	kfree(pl);
->  }
->  EXPORT_SYMBOL_GPL(phylink_destroy);
+Since this is going to stable, could the message also say that
+sctp_sf_do_5_1D_ce() behaves differently now?
+
+[Severity: Low]
+This isn't a bug, but after this change sctp_auth_chunk_verify() no
+longer uses its net argument. Its four callers still pass it:
+sctp_sf_do_5_1D_ce(), sctp_sf_do_dupcook_a(), sctp_sf_do_dupcook_b() and
+sctp_sf_do_dupcook_d().
+
+Could the parameter be dropped, maybe in a follow-up cleanup so that the
+stable fix stays small?
 
 [ ... ]
 
+> @@ -2130,7 +2134,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_d(
+>  	 */
+>  
+>  	if (!sctp_auth_chunk_verify(net, chunk, asoc))
+> -		return SCTP_DISPOSITION_DISCARD;
+> +		return sctp_sf_pdiscard(net, ep, asoc,
+> +					SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECHO),
+> +					chunk, commands);
+
+[Severity: Medium]
+With A, B and D fixed, does collision case C still leave the packet
+marked as authenticated?
+
+When AUTH is followed by COOKIE ECHO, sctp_assoc_bh_rcv() sets
+chunk->auth before the HMAC is checked:
+
+net/sctp/associola.c:sctp_assoc_bh_rcv() {
+    ...
+			if (next_hdr->type == SCTP_CID_COOKIE_ECHO) {
+				chunk->auth_chunk = skb_clone(chunk->skb,
+							      GFP_ATOMIC);
+				...
+				chunk->auth = 1;
+				continue;
+			}
+    ...
+}
+
+sctp_inq_pop() clears chunk->auth only when a new packet starts. The flag
+therefore stays set for the rest of the packet unless pdiscard is set.
+
+sctp_sf_do_dupcook_c() never calls sctp_auth_chunk_verify() and never
+queues SCTP_CMD_DISCARD_PACKET:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_dupcook_c() {
+	/* The cookie should be silently discarded.
+	 * The endpoint SHOULD NOT change states and should leave
+	 * any timers running.
+	 */
+	return SCTP_DISPOSITION_DISCARD;
+}
+
+Deleting the temporary new_asoc at the end of sctp_sf_do_5_2_4_dupcook()
+doesn't set pdiscard either. At that point the interpreter's asoc is
+new_asoc, not chunk->asoc:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
+    ...
+		case SCTP_CMD_DELETE_TCB:
+			...
+			if (event_type == SCTP_EVENT_T_CHUNK &&
+			    chunk->asoc == asoc)
+				chunk->pdiscard = 1;
+    ...
+}
+
+So chunks bundled after a case C COOKIE ECHO would get past this check
+in sctp_assoc_bh_rcv() without a verified HMAC:
+
+		if (sctp_auth_recv_cid(subtype.chunk, asoc) && !chunk->auth)
+			continue;
+
+sctp_unpack_cookie() requires the packet vtag to match the cookie's
+my_vtag, and case C requires that value to differ from asoc->c.my_vtag.
+Because of this, the per-chunk sctp_vtag_verify() checks in the handlers
+for protected chunks seem to drop these chunks today.
+
+That vtag check would be the only protection left, though, and the
+commit message says this kind of hole is closed.
+
+Could the delayed check be done once in sctp_sf_do_5_2_4_dupcook()
+before the switch on action? Alternatively, sctp_sf_do_dupcook_c() could
+call sctp_sf_pdiscard() when chunk->auth_chunk is set.
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212160139.1338441-1-ansuelsmth%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213141916.3880967-2-Jeremy.Jean%40oss.cyber.gouv.fr
