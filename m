@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404304;
-	b=nzqV2+BCZomble4DlUt8olhu+6sgD1/mQyOLtF25obOCHRUiwonIZWjiTq0ujaakxNwg
-	 srMvtdtG/06Zw0vUNHkDg13nN6m2PAKlPTnvpaQZoDgUm7huAR6wKCtpxNmN0763tOTg0
-	 IQtsqcJtiMtNJuAdb64MtiVH1UkN94Cb4gREh3GKPxdlDXcL6fG+fAxldwlQqgoOMdi5h
-	 /YB8jCsydEKnhA8XBRXq96g2aRTD6yeAqiy7RYA5RKeuou8FUKgKKNvALPNbmUq8C4zxU
-	 i1KUmtmizgcKm41WE0nji7NHV9CQh/t2I1XKDmzTM4QPENyvJxu1D7MUgh5rSjG1aig==
+	t=1797404306;
+	b=hjadauV2zs45lQzNRF7IrgQewrkq6WlqAuekGVH8qzhhmiYmHyQQicRlIYedc3pRzuRo
+	 OrM5IjLPIEdAykUAFBUux5WTE7LPsqEa6lB3Dbu5bXHIZgx3KUPEhEwJyjYvzo4F2HN8B
+	 6EUmN7QFWXzHSe9o3JSTMg77BzZ7jGVYDxVry8gCOxQP718FgB4U4T/jIAYwBXBWTAKGT
+	 pxXTXOgpbRWB2/HPunW2Uv2o9VwcAgSfYiR6hZqR4tMq8CLuBnKlWiLvKP52EZimpFUJR
+	 I5t0B9YcvLXa7ACtmvB2TcxKdL+JrVJFJOYTVIZ2gOUV1vFoRvliv/tOHucbLlikljA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=G2l07aYuk6Y5Cu/b2GnlsPXoJ5kSUCArTc9VicNz6qk=;
-	b=QWEqxYfTZmkLePq++dBP3B9fERpS1aYiyJlqWQtP8CevfrZWab/AgyFd/zK0/WbxB8WF
-	 csNYEnwgA987Ezz5jCl352CWR2o8UUAm2GAGC2TpPTAhddkvNmeGDUPDDhqsUIOhKBsf3
-	 Zy7kmVWPkvGCLOIZeIhu9ZxERjpCYJPH3qBMh7Sx5HJtyAMPt4sRKVJrm/R7/xkTctlTi
-	 27jtY96N5RywT0PPs/be/MnLm+x7eaS/M4CAeydF0QEOw2WfmuLPBALhzUuSSonJ3Rqws
-	 gUxbf6HfQHx8esHFHQZwk7VGbH6u3MxnhObaTpyJIo0JnRQmyvt5GyWNjuO9xTCz5/Q==
+	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kHN/2mSyJLVzMG4IiCrQSn1f2cnCCP3IrwJXrvsgJlc=;
+	b=e+eyyzQMOUHLYQUoTpEl9N+xepa4ZrEE2Sj0LeGAf4WnVgtfisKJeIKJoq2HfbS6LQxa
+	 0EVxZ3/57dvT4oyZ4NOajtx8RY9KnEYm49MOGI+lVuOiXiz5BqmEgRQxka+qbQYdLI0tk
+	 gbxCgamdwe86N1w4lu9H0TKn1MZb2ywvMedfvDeIMNyMWznCsJ6UezaaTbWx4VXK8rMg8
+	 GAUmm4QOJYTlRQrEZztt3R+TjuUohk7jJMpUwlC5tPXwBC+K/uOvE3ZRVNjm6I4bKs6UU
+	 6UZth2NzBuQEB5m0oQ599nSh3lMTjXVpKzpePkv3mMZc3pex4coJin4Y/lRahaPyPmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jkBAgrYY;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z95eeQek;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80BA606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B80BA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF058606A33B
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF058606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jkBAgrYY
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so13068835e9.1
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:58:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z95eeQek
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so8988985e9.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:58:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797404302; x=1798009102; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G2l07aYuk6Y5Cu/b2GnlsPXoJ5kSUCArTc9VicNz6qk=;
-        b=jkBAgrYYJ91lqWoGh5Q65ehmE4OseSshHfbyN640QZ5M36N/IDI3fm1cccelz5ncNC
-         H/kSxCUel1B0PHf5jG4gzKku2XJS3IeW24g4NMUf1BxShTpX47ELVXyFNPiIukTBDrCt
-         Gizq+VBkQs4Ae4tJP7Cu70NyWEDVw95RSKDWSJ9tflIBwcRUhFXELS/gQgBRIB29DK4c
-         1YPtudo/cFe5naNKOU1ny9WRsiZMAAk9mqqy7ZKXIaq72Y3hI3XYXsB0eFMlCzdNvvBI
-         UhBjSJ9+oq2f4X658yWK1zlQuAnON2jMOeeW/tMtx+idz22G5PXQuMNcUabUdaEVsQtY
-         Ulrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797404302; x=1798009102;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1797404304; x=1798009104; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=G2l07aYuk6Y5Cu/b2GnlsPXoJ5kSUCArTc9VicNz6qk=;
-        b=QSlbgWjOPSq8rjgWDdmQM051fhSv5vS1pHw5VPrzdqk/ZLN6VMqG80cwssBjIqezzz
-         v/PqT5F/b74+ieR14s14X2UV5qTnb8VqnNLm3ZFlHZzVW56jCRiOkanKegyaHD6VIqPX
-         5L1Jz/5UjgrsXk+DQGc2lWH9aLeGKcqsv/JEnWD5TTHsAC+4leOxdmfPyVz0azzqwb5m
-         NncT+jZ3FzXjMnfqyKUOUv44FifACvqdPuNjg+RCegjx8cpOf+P/YCmUlx4cCzQApDBv
-         HTJpeuBORV6WTTiDm9R62jhx5AjyYg1qFgZOB1cASodiG+uv0ZaK+gd2fGfY49bjZSVI
-         16tQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2uU+JZZC6ra5RTbqiLLjL6eLVDevXHZruMxb69K8w2saNURctzTYPzGg4uI0IF79pZOLUCdU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQw9OzxiUjqsH96AKRixusLYlEZ7dj4n471xF+UN2DD1QdvHXL
-	oJhDGcJl92WeRO29hdbA9fktjomE0bWWF71WoFcmXQBzZXXlvH0/8Ufj
-X-Gm-Gg: AZFdTZfDtICeHRhVZVUh4THBD7NPINBNlXDVNYkG81fqnu1DfEOMBdgrzfiQP9Uafn4
-	IM96ImxzzZTmhKirYD5mrRHquqzOo6o1CLi9eZSTMNyfbbO50PDNoEl+hfAU+iN6crmCDb/tucX
-	x9ZvqnSDQbRj5qI/0j4X83QWXRi04UWMy+ednZguOUnAVS6+WoI2h0KI6MW1O3hJrr4vcR6N6p+
-	KLr6Ae+3X5keI8Nd63EvGeRmsWJHIMfIfCVSnHMN+2iDsbB128grPAfnEeeAjsxwARm+Agte687
-	3y6xzEdz2WErdV8NgOLJPnAflYf7iQ8AsP1/tfppA645EqxkVQGk8C5Qce1UA9typWqV8YybuIu
-	LcyJYqO/PEOZ2wRIJZWcwTEQiSMSp3c5c2ckBytdI6wnQ/dOu/9imFrx/Aayf7uQitvdaGdZ81v
-	5aqYlhtPv/3YuTxr+741VeSiH5ku1c3IjvM+IM3eOaW+5cROH1qjWywhFlb/ofQj5thmBx3Gn9d
-	U+RoEQMPYah3y1/yLJCkE9YzevFMGul4pET2Hq/KuJuhKPuFh1nhjcfU6nH5cbxZip5Ofj8dvxN
-	waAkil0/YsXVLhEtx4+YVAl+IfY5PvhCom7F8/vc+1jNFHF4NWyORb+flc/gtdFGlBdQCHysGk+
-	y/5p7SwRnAnkZtpnwP3MH73XOOhIsTjqgHv2qz8YwoDdn9ZAH34N3PFk=
-X-Received: by 2002:a05:600c:3f08:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bd936d7fb8mr23353085e9.35.1797404302073;
-        Tue, 15 Dec 2026 22:58:22 -0800 (PST)
+        bh=kHN/2mSyJLVzMG4IiCrQSn1f2cnCCP3IrwJXrvsgJlc=;
+        b=z95eeQekCBJ+x+aJgmvJiYMiE26M0ee5SZTw7r4bcYxXbgKnc/LD8027E3PFKii6OI
+         8EDqqScwr1t41GFWW4xb2+UveppTiHp/tKVceI6SHRefsVRuxDukdh0JgS5Mwn0v26c3
+         GylfxfQj5jo5+iGHfWNKiG5Q4LlQ2VlL7+ePmKgjNphi/abQj2lRZd3mN6MVq8dtZkRY
+         d2piZB9+mLfCKSBhqaaO+ivVRHE3Ffn0v3jkkNv7vSiUQ1kHPjlzs6H31sWl7ZabNc2D
+         xP/jeoI1xpFv1RxHPuzD1/XI3R3Fw6JACJx9QrDTqEMAV5L+MZuieWyZ8CG0+woWPigO
+         vnXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797404304; x=1798009104;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=kHN/2mSyJLVzMG4IiCrQSn1f2cnCCP3IrwJXrvsgJlc=;
+        b=18NRiXS9PBfabJhDT1xBWEBBbrqesQn1nY0SHsuWpwMUN2cwrMlbAC8INIuNptB+Qf
+         I+e3zhSV4uTtssZ3Ohfwun6du/nms3nRAUnX82zdDd6hH5kW5nyAztRLHCogNZCgDV24
+         ovoZ05I0rZfeRr/gT2vZsSYAysHwC6cPZJf+xHaLzE+NvA4c3iBlpeYiKadH4Ku9ulzx
+         1Jl1hZKrZICEHHZoi+8SgZFl9ROxAdzZzl1ePrJuIMsXNEE6hajWVUIxKHVbd55oW7Q0
+         QsdREXH16XTfi+UbSlqT1UOvgzzt8p9uSRC3oHvxGeUXThulr6KS/Zf5KF/giQBCNggE
+         SuLg==
+X-Forwarded-Encrypted: i=1; AL+hErGmuF2nInaG5+RUBYA5dSthOly3pxAeWpEmA1xVS1a7cJZuHd8OdjY64R05lkRSaH5kMBwXx/k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETmm1BMu79nSN3dUst0OCee0xcj87PWeIhdRavPOumGhN0j7/l
+	zvOr9ExvxT1q6ze5gZRwzjn0xBdqJVW3Jc6FxUBMY61rHKPPDdWpgSUj
+X-Gm-Gg: AZFdTZcYJuaPo0vfaM4SLaUmbzNRdx42mgCR8FJJZr6QPb3dDx/3ryPGl3sgAnT4Dy/
+	X2AM7LjP7ky8cod08oUl5khM3oX0gTl/B375I9MZqFdnv4XOyU7GiM/g2AKDvl4SuNmRVbuX5E9
+	LKgZHopxrayWobYYrcSWSCsxER3DC+57VIalezQ8KdDvnyInKCMq42Lz9VDkoi1HaSt81/Qz47A
+	xUcs+okvwinK438Tee8MOFarm8coUcZPAF8Z144II7LpPEGltWFmWLrtxfFNAoasWevopYrcO8I
+	bdJnWTBvrb2g0vymMpNk9gnxNZmiKVA3b+JUSTts+/9zoxAk6b6Q6nlJVVtzthlCUpw2DJdfRB8
+	IAKeV7KXOLFrUEkiYMn3LwnTB7sP4NO/MypdLEPTKT+csg30I6Z89mC8LzVpDGwUF1YHyftblVi
+	rAwxQLtD5nxgGsD64hMzpw8C18zgr/lbbLuPmbV6lc+5EYo6hiDNQKKWgMM9colBuObMp94ECda
+	91ZJ0OyA7iNE/goOXjSSEd+zX3eVAjOEPyURwQ2nmahumtcQsKN9CSy+myW1UUQy5/aKGimuGNJ
+	iSqwXNQfWNUI+srVNSgPoyE/ZL73rtpws46/ccw9Pey5gh/johzM2MB/mLhuZlfA34ihj6YVSCH
+	q/nzY5/NjsDJxvENhFxeBGSBIjxC8B+PSazbFD/T63zaJb9wFAWrnees=
+X-Received: by 2002:a05:600c:198f:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bd92d0a3camr30061735e9.15.1797404304088;
+        Tue, 15 Dec 2026 22:58:24 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm177643475e9.15.2026.12.15.22.58.20
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm177643475e9.15.2026.12.15.22.58.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:58:21 -0800 (PST)
+        Tue, 15 Dec 2026 22:58:23 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -99,10 +100,12 @@ To: Andrew Lunn <andrew@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v8 0/7] net: phy: mediatek: calibration for AN7581/3
-Date: Wed, 16 Dec 2026 07:58:04 +0100
-Message-ID: <20261216065812.1788737-1-ansuelsmth@gmail.com>
+Subject: [PATCH net-next v8 1/7] net: phy: mediatek: export __mtk_tr_write
+Date: Wed, 16 Dec 2026 07:58:05 +0100
+Message-ID: <20261216065812.1788737-2-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261216065812.1788737-1-ansuelsmth@gmail.com>
+References: <20261216065812.1788737-1-ansuelsmth@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,103 +117,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This small series adds calibration support for Airoha AN7581 and
-AN7583 integrated PHYs.
+Export __mtk_tr_write to directly write to debug register.
 
-The calibration logic is quite big so I decided to split
-the driver from the mediatek one to keep things organized.
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+---
+ drivers/net/phy/mediatek/mtk-phy-lib.c | 5 +++--
+ drivers/net/phy/mediatek/mtk.h         | 2 ++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Minor change were needed and just additional symbol to use what
-is common between mediatek and airoha PHYs.
-
-I followed the naming pattern of mtk by calling the new source
-airoha-ge-soc and related config.
-
-The calibration use lots of static table and software calibration
-at runtime instead of using efuse to calibrate.
-
-There is one pecularity where some register and calibration needs
-to be done on port0 first and then with the related port.
-
-This is O.K. as port0 presence is mandatory for the functionality
-of the integrated switch and it's assumed to be always present
-on the MDIO bus.
-
-MAINTAINERS is updated to reflect the changed code.
-
-(this was tested from a long time and also verified by Airoha for
-correct order of calibration)
-
-Changes v8:
-- Fix kdoc warning
-- Make the calib table const
-- Reduce too long lines
-
-Changes v7:
-- Readd missing patch for __mtk_tr_write
-- Better handle EEE
-- Better handle master-slave config
-- Better handle locking on trasformer selection
-
-Changes v6:
-- Fix deadlock with phy_package
-- Lock the bus when using the MMD package OPs
-- Better clear and handle cross PHY register
-- Fix non negative offset in calib table
-- Add imply for Airoha SoC DSA driver
-- Fix wrong documentation description for function
-
-Changes v5:
-- Add review tag
-- Add additional helper for phy package
-- Use __phy_package helper instead of phydev_p0
-- Better use lock and unlock for phy package
-- Configure base address for the phy package
-
-Changes v4:
-- Fix typo in Kconfig
-- Prevent out-of-bounds for zcal_ctrl
-- Protect concurrent rext_sw_calib_done
-- Validate port 0 presence for calibration
-- Correctly set shared local variable
-- Use phy_package_init_once for shared tables
-- Better handle early exit restore
-- Better handle phy_select_page
-
-Changes v3:
-- Address comments from sashiko bot
-- Apply review and suggested changes from Airoha
-- Rebase on top of net-next
-
-Changes v2:
-- Split header register patch from cal_cycle part
-- Fix missing EXPORT_SYMBOL_GPL
-
-Christian Marangi (7):
-  net: phy: mediatek: export __mtk_tr_write
-  net: phy: mediatek: move MTK GE SoC registers define to dedicated
-    header
-  net: phy: add additional helper for PHY package
-  net: phy: mediatek: split Airoha code to dedicated source
-  net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
-  net: phy: mediatek: add calibration logic for AN7581
-  net: phy: mediatek: add calibration logic for AN7583
-
- MAINTAINERS                              |    9 +
- drivers/net/dsa/Kconfig                  |    1 +
- drivers/net/phy/mediatek/Kconfig         |   23 +-
- drivers/net/phy/mediatek/Makefile        |    1 +
- drivers/net/phy/mediatek/airoha-ge-soc.c | 2065 ++++++++++++++++++++++
- drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
- drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
- drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
- drivers/net/phy/mediatek/mtk.h           |   16 +
- drivers/net/phy/phy_package.c            |   61 +
- drivers/net/phy/phylib.h                 |   82 +
- 11 files changed, 2701 insertions(+), 531 deletions(-)
- create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
- create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
-
+diff --git a/drivers/net/phy/mediatek/mtk-phy-lib.c b/drivers/net/phy/mediatek/mtk-phy-lib.c
+index 4c4eca870bde..3e4fb899a85b 100644
+--- a/drivers/net/phy/mediatek/mtk-phy-lib.c
++++ b/drivers/net/phy/mediatek/mtk-phy-lib.c
+@@ -36,8 +36,8 @@ static void __mtk_tr_read(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
+ 		*tr_high, *tr_low);
+ }
+ 
+-static void __mtk_tr_write(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
+-			   u8 data_addr, u32 tr_data)
++void __mtk_tr_write(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
++		    u8 data_addr, u32 tr_data)
+ {
+ 	__phy_write(phydev, 0x11, tr_data & 0xffff);
+ 	__phy_write(phydev, 0x12, tr_data >> 16);
+@@ -45,6 +45,7 @@ static void __mtk_tr_write(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
+ 		tr_data >> 16, tr_data & 0xffff);
+ 	__mtk_tr_access(phydev, false, ch_addr, node_addr, data_addr);
+ }
++EXPORT_SYMBOL_GPL(__mtk_tr_write);
+ 
+ void __mtk_tr_modify(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
+ 		     u8 data_addr, u32 mask, u32 set)
+diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
+index 79e09727b81b..3565e39b96a8 100644
+--- a/drivers/net/phy/mediatek/mtk.h
++++ b/drivers/net/phy/mediatek/mtk.h
+@@ -72,6 +72,8 @@ struct mtk_socphy_priv {
+ 	unsigned long		led_state;
+ };
+ 
++void __mtk_tr_write(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
++		    u8 data_addr, u32 tr_data);
+ void __mtk_tr_modify(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
+ 		     u8 data_addr, u32 mask, u32 set);
+ void mtk_tr_modify(struct phy_device *phydev, u8 ch_addr, u8 node_addr,
 -- 
 2.55.0
 
