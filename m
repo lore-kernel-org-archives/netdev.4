@@ -1,103 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403742;
-	b=kkTFq8PY8Sh/60O+bD2MezTKP1qCg0U9YEBhE1JHMq7KbhGT+GzN0xwKozkEhwmH+aZx
-	 bAFEwhCi7nTn+/fHXms3t4U4PdwseWzxcIZpGU76Q7te3T1u7qpzYP8+bjzMS7mIyINPV
-	 OfWqHgJZ5JV/5c/O4W1lDj/36T9EBLL4+UhWvMc0xVLKvDlTsnJ7afgkcDeKh0+wGj7LX
-	 Z03+Yw7qeEVChHNI/w2NvpwEQC+xRwCjPWVBzpkK7qMXYGDDz/1iFxTlSCczLp0MK18fS
-	 L+eC+uvxgCltyqz6p93y9ksi8D1knenW7EydAWwAXh1DwS/Xc/dnxPRMPr1UrmvDSgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403742;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
-	b=D8LyYuA6optcjNSimLUjdQwm66JBWmJh001yAdEm9ijEwksr+aF6tlx13iF9vwWgpNdw
-	 3c8a5PNa4MaVM7n3E/bzrt/3cVCjY+jis21AhiMZXO6+3HdVczWhm543lQnCMz/b4dfx4
-	 Y41qIejYwaHuwxJquhw8a5LsRTNxooxMgZUZ6FOLbCOaVEg+U1E6/N+5JO9zR+8S9q4pP
-	 iMWoF0u9QUJhnbvDZQTmz6U609dhKDNitTboy8atBpPcLKBKBMG4cs/CNd8UZVElHVxGR
-	 glv2f5Fpcsmg4XmnEWcCUR4eMT1V1l28LYDsf8TIQvUOieXAb1o0+Yv5Xy9FrQXtuNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1t+iJCI;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797404043;
+	b=vzArXTQxAVCuUG9KcT/F1boOL8RPthVpxMzIr4GnMwrUmNNVS5NDnfnHsMB7bUojZCQJ
+	 CBElZin7vTtRXaqhSufmgG/JJW3faEKjiz4sVMVqjfSOjS/CkRXnsMbc9JCWWnaZbUoK/
+	 SS6vEVgMHNsQNAOuslXY/7OpuBX3Ox5CmeEGrYJtzNGu+nKul7dD5hvfP4UUVSeDqYMSZ
+	 kcSrOxz07wYzzHEbTTqQSYxBrHwAHTNVy3L6/G8FFpqfCis13vUHtE1fDbtto6Yk5iQzU
+	 crOY24rv61vhzoHf5FUyEEvPfkljMg96QwZnII4dv1Agd1Kidp2MUfzAAGxN6pE/SfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404043;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZuMvqMzT22MS2G8LPUhHGoJoRe23Nn9yVG03YM9WIxw=;
+	b=kZBjncmhq15m1QO02d7CU/KL1sMqdBOynU/NNax/VR86mtXqafzksCJO1QAKlEGyB2xY
+	 pNh0urJtZHSCn/C0rFpLYPX5pzHmn7qfz4wKQyJw3zm4yWm701MqOT8jBWhC3RYdjRaXT
+	 YOTB3vvho2ktZpmn4lpdUaLTXv5/a2ITQzOmqM7VPdTfefJisAcLXRASnfn8RbJTs7jgp
+	 M7jku5Jl85qoKoQrxudGzzotK525EF/k1iZRATiqU7m1UmTrG6k0gxNucNOHe5HDVYXB/
+	 JYWC9lR+ExM/mMYTdy62H2PL31pRcBSkNToN/I+bmiOG1WlfwtWFPumNsFjdZhsYvwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ATmu0lDG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.36
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011036.outbound.protection.outlook.com [52.101.65.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0D5606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:49:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0D5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF21606A31D;
+	Wed, 16 Dec 2026 06:54:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF21606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1t+iJCI
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38752b8f3c5so759535eec.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:49:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797403741; x=1798008541; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
-        b=m1t+iJCIFn7lMRtkofB1WsUM1o5j7+FZCxfuTwt5EkU9IfLoHO5R2vCYgofSX/p6RZ
-         F1CTRJGedSMChR5mPrP9PL4aFnc87xTwcsodbHb6uzub6hTXg6PbN/ADT7aTcDKaMJXf
-         yegpQWO8G3bm/jvdLdDvHHFr7SpCO3uPrU5U4NyNdyFluGxGhTmwr7vb7ueWBhunMlHn
-         7IRBcv1OYCgwWr7azop85P9SKzx/DEK1poePk23UbCfaHnof4aydE+s/BTweCyrLOIML
-         W5tsU1PojWvdV9eqsAqyT1t4WW+2fZiZ7PrOkGsT0NzhBPxll3rdO6+67Ytj6/kHNga3
-         KP7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797403741; x=1798008541;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iCF1ws+ybXWIMRHI+2QxzrU17OLuNfphogzN+kCQvdw=;
-        b=cnHIew5ksjSwEM+HLxenyViHos3pJsgk3UQ7ktd0a9YKKs1Ow5A6TxRT5OIPUCDBds
-         spzUBo/Mgihm4Qb3lZw5fRGwz0jRbTM5HHjPUZwzdz6JFKUjKkFbPmm+hQIQj/6N6Tll
-         /neUCXEdNbOFYdR8EHeXGzt8NJ08M4I4oJpu8seczTUuVcfCr5zecvhcA0z8DW5RVRFW
-         ymvPZoF5M9D7kzwlU2Hw9C4c+NCsL4fC3q2jEhaP3Sx1YTjunGh+/almLxY8d058NL6d
-         J75FSD+O9ICAHGkTODJqu+RpkPfNszne2YQhWx+J2R/pUAJFa6mxkA5PZzIZ+E1Dfk7k
-         /5tA==
-X-Forwarded-Encrypted: i=1; AL+hErE/Iqca2/SrkPxX3mJBdWgcMD3jpUcrjxug3j+I7002wE8IYDVTTToBUpCEt3EvWHX0HAp5zpA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5b/WR6H7agNI//0T1bafSkOBaTIRlTbFqK8nT/TEIDdtGEdb7
-	xM+W2lpk65yjjRVJc/VBywUJNp48LGCJdW9TC9rvL/9GFsMWuzV7qxkI
-X-Gm-Gg: AZFdTZfMjZkKYb4xgiK4cl3/uQxp3ZT/0bUTjVhwVfw+6CQV7HtwONW3dqOt0EI3V/n
-	ftIJKXd1FWhzfX3hMYpWVg/CbZN0Uzy2EPXxZd0n8397aWfPbnhDYZX8HTDpdVmAfWRfKyIihHf
-	tD0HVk41k5z19l55RGG7g5FxhgD4ule5zitMTtDJswvJZIw1EUJCGC5Q8svrHlHDzLLB8DZ6bHn
-	DjRYxpSRESXb/sv4MfaSI5jkskDbG7oswoo7FTZhKcJ0AaTVao2FGfTrahDePiXowdArfpJt2T9
-	GpbtYP30CTG2MUoWlIfgJDkOwB6gpnzruH6x4HppqCl8GhZ/2Y3OBt22ti2Xv60R1aSxJgNiYih
-	0i57Yuh44kMTdmgP/j2KX3GvAeQN7r8Yyc1Oiwiy2srld2qfoUz3IV3BFiUsYuqxQALF1WK6ZxA
-	n9D+yDG8E2j8+6XR20nzNHdHijcstwcazwZt6pVSIxJOM+scnwkDcISy6egb52PP2q4UikHdejn
-	IIb4ytV8jOHXi2kROH6HZOjeJOhL/WXx8IXgxWFKV4sB5NIyP05VM3ZgkH6FZRF40AhINJrfOhk
-	cywFJWCdyOU1006IeThZn5fI2acjZOYGj1srVsR2ol3QfUqlMF58/S2nSDtU0znTpQIcBNc8xKQ
-	YVw==
-X-Received: by 2002:a05:7300:e42f:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38a5769b4aamr1652602eec.19.1797403740834;
-        Tue, 15 Dec 2026 22:49:00 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm4918874eec.19.2026.12.15.22.48.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:49:00 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Alexander Aring <alex.aring@gmail.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH net] ieee802154: read the socket state under the socket lock in dgram_sendmsg()
-Date: Wed, 16 Dec 2026 06:48:49 +0000
-Message-ID: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ATmu0lDG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=A7/UIusG4WBHXQFiWM5Z8xQVlHxedtHVh/1f9sUThUDiGnf7Nw5G3lrDibfwbRZ50dehOZRJvYWoFNGqAstO9tPy8hO6pVDvZv0d+ak+jc7Nh7L2X6V2v4ZyUP3FkDeyFZMv5suzCmJDRXfRzbd7WhwITbVnezZvuufIR3vuLO5yMus+CyeK1OXA1QR/Omdtem48ywqDs/4ELbSeieeqlstN09uM50Rq6KrM+aaIuW1dC9jTznm0KoelxvTm1D2OP4Hl8/7jKr2epfkyLV3Nowm/t8tyFDT8Lex91jYw35jLpbdGM5k+QFvlvdPSSCVuXWdIZYFYZ9+nhPY6JCZ8Yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZuMvqMzT22MS2G8LPUhHGoJoRe23Nn9yVG03YM9WIxw=;
+ b=dgMDoKT8lyXlGi6qokW37W+8yfX3eMY8HGEv2z/nWtGmQ6duoLZ6QvZanRVKraCqrFnyQqiprhmBaRTUsoHl/hmFzFYPQXlVTbiXb67BqMUVc6VdHrzQDTTrA3xXBneMw13oqxAHeX+4veT0pnqZAIba5vlqoHiVF4QWfoslvJyxesI+usllua9OqKr1wQOHyKi28O74uK7lvBd77op1y3SMQZUu0Dmso3XyeQNbXv1XbnJ7rXt/B6VjwJl82wtjpd/peLAtA4ezS6yhT6xpCzSgDnlqSBvMjMO1soHdSgjKUZR89u3RyMFquz9sZCdjGoYsaAQ5Qms1MD5aQYqZQg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZuMvqMzT22MS2G8LPUhHGoJoRe23Nn9yVG03YM9WIxw=;
+ b=ATmu0lDGehcwQW0c4Xv7bT3iV9fyNxN9G8g0j76yKJs/rW3VIWvv0J8TGfGpvDoCGzAWR4j4YXiWV8UoITB3iOe4djiazWC0iNrcigdD1ItLXDH5PFaMH6wcUURYMO6kjB9U9PMdt1i5MDQvkdvyqsQ6VEhyBQ4LVildJeegmbiuV3pApp1IKLpfZMca+abtZ0skwqdhhNPMHRBrQQ1Omp9jttB56dep0HqHF/6aa7qoBVeZv3QWQ36HKr98QmjEBJn57i7ftAG/JfgEg9d5s/7Gv2jH9vIp1gf/JlDzN4FzxeiDHNz3urodqEK+DTS/FX4JKRlHsGnK9cb1sfZLAQ==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by AM5PR04MB197544.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 06:54:00 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 06:54:00 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: Yaohan Li <shunsheng1218@gmail.com>
+CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li
+	<frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran
+	<richardcochran@gmail.com>
+Subject: RE: [PATCH net v4 1/3] net: fec: ptp: replace ptp_clk_mutex with
+ tmreg_lock
+Thread-Topic: [PATCH net v4 1/3] net: fec: ptp: replace ptp_clk_mutex with
+ tmreg_lock
+Thread-Index: AQHdjFE/mJ6A825Sh0Sfol/WLUQlKrdfO4qA
+Date: Wed, 16 Dec 2026 06:54:00 +0000
+Message-ID:
+ <AS4PR04MB9338A53C88295E24F200CF4F885E2@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261215050030.1809001-1-shunsheng1218@gmail.com>
+ <20261215050030.1809001-2-shunsheng1218@gmail.com>
+In-Reply-To: <20261215050030.1809001-2-shunsheng1218@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AM5PR04MB197544:EE_
+x-ms-publictraffictype: Email
+client-request-id: 318f988c-0dbd-4609-8e88-62651438ea8d
+request-id: 081c909f-89a3-4f16-904b-08df5b415d29
+x-ms-office365-filtering-correlation-id: 081c909f-89a3-4f16-904b-08df5b415d29
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|23010399003|1800799024|366016|19092799006|376014|18002099003|22082099003|38070700021|10067099003|261021123027099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261009223027099003|4143699003|11063799006|56012099006;
+x-microsoft-antispam-message-info:
+ 4IpyNL1caUemcOUJJAQ80Hxv6KnTsga14XXCkfEZPa1DoqQKy6PXyrr4J/H1R6t+pf5zH6qPFGkElE0b8f5F1fTR6+hs/FqAYlDD86Rcltf4jmkU48wuuY5YMkwPCc9JxOS5bSg6QnyWEO0FeExDnq/HcHxuwO8zPCR4lBeYvLnIA1sa2pmffCnEgLEh7LPk2BSZSGcnZDWWC715zKsashQiuSYjK+SVG6VWv8wvnHVnJwruJQWYo7RotS0lRRMAkjGdKhxElrshOkG6hmbyP8RBGufVbtYIE3Tp8E3w1dt/cL94MnaaiMmzMy6d9NLjteg3fpiqmNmPVScYg9ua1vkKSN/gWtKMeJN/DRRZT8zxwz8Mhao8SPeATzVTxU6rrJwWiuLTJgePo0RHPJgZvzK0aWcHRwBVcCilRNhRCarkD/mrXwxyH1tI5tfdqlRvdPJKjKTvv+w95FFlNUfmNZCB2HYE9EZyOyC0FGMKb2Hj4wqbo7o8cZoiGp3DDC5SZIqFPt5q6VBTfuTwts/uY5WMye3VtIhIQ/PQecPViPYd1l3WyamEvd2r83KizHVOceVrerfkulC3RXrh7g+iJP+IKJvhTg0d/0AoLRs/YpOlHh939T6AMc5ihjiLDDIIcf+tGXh+tgExNfwlAnRYPpC35p/6Ifjk7FRQU1CTMNWnm9w+Y/yVGzoYkrHNkJUQQ1C1KoZBCq6FwGT5Snepy5Y20vHl66wqNGv6Zl3wST0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(1800799024)(366016)(19092799006)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261021123027099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?RZM5qAv97KDskH/CTpHGtrjV//qEG4pJVIWlhBTIt9W2+UXXyA4EMk5WsoYm?=
+ =?us-ascii?Q?CRvjgRlZWctHpkI3khjpTNVDw6LJuLq6mpHRb4U8aHFlPM/uzRSDluKpFHH9?=
+ =?us-ascii?Q?RgIeZL1vBRwTQB/QXIWWzt6NrrDITjVw+qBdKWQboZ5P98CLqTOuYDZzfGTC?=
+ =?us-ascii?Q?LgabHbXpFATOEAdL5JVLOYc6p30rUzZd9IVqz7/b69H+u4XlMjYhhRtNm609?=
+ =?us-ascii?Q?A1cFoAq4OitShC15WPdq13DG7iSkd4XsFsS3v4zELvSOKBrkX/mQ/RWmpSwK?=
+ =?us-ascii?Q?MduqYytRJdCMCdFKa4cmab4vS+CX8LwhaiXwT/IZjO0ADaYM36cnKx0e4NXY?=
+ =?us-ascii?Q?XQT8iSbw13pyizjkIGHYG7iNJOPgxdk6g0+NIDY9qur1vY3TGgRnG25+lx76?=
+ =?us-ascii?Q?aAum4G57M6C/s2I3zjX7SzfQ1I31O9d7rajHUc/zOvMXeiiHUnycfFbZLkW4?=
+ =?us-ascii?Q?S9jeRdsrORnqo5KLUVD8GS080EqhoMKKrKO1fUwCfpyVjXp3aGgbvCKvC1aP?=
+ =?us-ascii?Q?HWrkiOgRq8nv8ZykCeC2LOXMcTpCXRc4mdLIA1jTu2rb3PmFq+eFvUPwt6Ri?=
+ =?us-ascii?Q?Ej8TBCkM/l7iBTP7SLotpmE0Tc42M1xi6Z1R27oj7Rrq5PrwcT5+bhPlHzJA?=
+ =?us-ascii?Q?AWOZcYCRzk8WTx0dr645aXmAAMrLMkNjVYsH58ZKGXzf/jarW9+iSAR+3QBL?=
+ =?us-ascii?Q?jzGc2FRaV4bpFN39XNotC4GCLsaP2eOPMc8Y0Kvf16EgLBXMKTnnN4dwz93h?=
+ =?us-ascii?Q?yFBjN0TzoW+nrNiS1g+1GzPpjdi1/s+MYHgQQMtOjpRwICHmqQsaNPJ2gOBg?=
+ =?us-ascii?Q?3cQa58q90xA0FUJ2bBRHfyItXFn9K+VvRxXBhBDnnXEnvWRhohjXxh2k7Pj8?=
+ =?us-ascii?Q?TcJRNPxt/kUD975MxMicQuNtwy136yV2bUy1UPvYEQO+cC3vG7I0IoQsx1vW?=
+ =?us-ascii?Q?t8C+UgNY9Lp42T9PCEq8TNqHPzk1E+sEezyVXAAX4BVYzFDM5YjGn+8oWm22?=
+ =?us-ascii?Q?Eb9OK7LDBPUcp3dRTAB0+jABdl79xbaS4Xq7ycTVsBsG65/oSyj/taOxoD8V?=
+ =?us-ascii?Q?OIKz0hdstb4ggK8kfl0757erUKR90t8Bec3gEGvJ1u9/NTkwmvvs1epj2mxC?=
+ =?us-ascii?Q?rzhhJ/Bu9FsLzhygwGkCoczeFAaaIkxEfPP4Pwo5R0qjeYO/e/Xpz142Invh?=
+ =?us-ascii?Q?nCvUORv1x+DhlcSWgKJ+0/wlhgOBZOh/i/YJ9cQxMU67QxOMwrAxvdxF+Zsf?=
+ =?us-ascii?Q?qR2wguqKXe4ppTJEf2y5zGvdlGg7d8dVlT+qEkv+oLra0y2SQNKMdc7P9ct9?=
+ =?us-ascii?Q?BG4ZeorQUUaK2lJlDbXG15DXW/wBHRx2dCuwhHpvnfv7GlDTzjs+UMghLdpG?=
+ =?us-ascii?Q?eWuaDMYRFazUsgTqLOGixYZGNjaB898qzWj3cRDgOTQRzY5QiEXIwjDB25KN?=
+ =?us-ascii?Q?UR5uB+0/YBJFrjQzzXOsK+i/JWIfVRwZKEuokQuv2iMliBINnxSxwFJUg6MD?=
+ =?us-ascii?Q?GM0ujhH3YmezkOqZB33/FPCZ+AUw1n86EXr+ODAp4YKsvghxWUXLet9k7yon?=
+ =?us-ascii?Q?HQA4/dLgwCu/Yal8AWKbtqRrIZ9X4Vg4nVD+7U0tWyl07kAJZfWcYG9Yxeff?=
+ =?us-ascii?Q?JJiUKEPFOWq0bV8hCHXLXw8IyAEpxCL49OqjilvyySJptuPnkwUz+jAMtPHt?=
+ =?us-ascii?Q?fxMVcOuafQRWJghMO02+TGG94SRWiCbyn+Auvp26O8ovo/D+?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,139 +151,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 081c909f-89a3-4f16-904b-08df5b415d29
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 06:54:00.3642
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 2EJuZ3A2M7jgO4ryLGYPsWHrgkA2VgzyaIwW3CCd6QfiL3wVCqJsMJE7g6jZ1korl/9emwZWj/LDcmuopi09Xg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM5PR04MB197544
 
-dgram_bind(), dgram_connect(), dgram_disconnect() and
-dgram_setsockopt() change the state of a datagram socket under
-lock_sock(), but dgram_sendmsg() reads it without the lock. KCSAN
-reports the race with dgram_bind():
+> Remove fep->ptp_clk_mutex and protect fep->ptp_clk_on with
+> fep->tmreg_lock instead, initializing fep->tmreg_lock in fec_probe()
+> before fec_enet_clk_enable() runs.
+>=20
+> Keep clk_prepare_enable(fep->clk_ptp) and
+> clk_disable_unprepare(fep->clk_ptp) outside fep->tmreg_lock so sleeping
+> clock calls are never made in atomic context: set ptp_clk_on only after a=
+ll
+> clocks in fec_enet_clk_enable(ndev, true) succeed, and clear it before di=
+sabling
+> clk_ptp and the other clocks in fec_enet_clk_enable(ndev, false).  Clock
+> enable/disable calls are already serialized by single-threaded fec_probe(=
+) and
+> the RTNL lock in open/close and suspend/resume.
+>=20
+> Tag this conversion for stable backporting as the prerequisite for the fo=
+llowing
+> atomic PTP clock-gating fix.
+>=20
+> Suggested-by: Wei Fang <wei.fang@nxp.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+> ---
+> v4:
+> - Add Cc: stable@vger.kernel.org so stable trees pick up this
+>   prerequisite before patch 2/3 (no Fixes: tag).
+>  drivers/net/ethernet/freescale/fec.h      |  1 -
+>  drivers/net/ethernet/freescale/fec_main.c | 32 +++++++++----------
+> drivers/net/ethernet/freescale/fec_ptp.c  | 38 ++++++++---------------
+>  3 files changed, 28 insertions(+), 43 deletions(-)
 
-  BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
+Thanks.
 
-  read-write to 0xffff888100371bd8 of 2 bytes by task 18081 on cpu 1:
-   dgram_bind+0x50/0x2d0 net/ieee802154/socket.c:503
-  ...
-  read to 0xffff888100371bd8 of 2 bytes by task 18073 on cpu 0:
-   dgram_sendmsg+0x3ae/0x780 net/ieee802154/socket.c:678
-  ...
-  value changed: 0x0007 -> 0x0006
-
-dgram_bind() clears bound, changes src_addr and then sets bound again.
-This affects a dgram_sendmsg() running at the same time in two ways:
-
- - If it reads bound while bound is cleared, it sends the frame through
-   the first IEEE 802.15.4 device instead of the bound one.
- - It reads bound and src_addr twice, once to look up the device and
-   once to build the frame header. A bind between the two reads sends
-   the frame on the old device with the new source address.
-
-READ_ONCE() is not enough here: bound and the flags are bitfields, and
-src_addr is a structure that has to match bound. Take the socket lock
-in dgram_sendmsg() while it copies the socket state into local
-variables, and release it before the device lookup and the skb
-allocation.
-
-Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
-Reported-by: syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ea5147c96f50d27d3f96
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
----
-The syzbot report is still in moderation and has no reproducer. Tested
-in QEMU with the KCSAN config from the report and a small program: one
-datagram socket is bound in turn to the extended addresses of the two
-mac802154_hwsim radios, while two other threads send on it. Only races
-between dgram_bind() and dgram_sendmsg() were reported.
-  without this patch: 1360 reports of this race in 300 s
-  with this patch:    none in 300 s (39 million binds, 8 million sends)
-
-The receive path, ieee802154_match_sock(), also reads bound and
-src_addr without the socket lock. This patch does not change it.
-
-AI tools assisted with the analysis, the code and the changelog.
-
- net/ieee802154/socket.c |   37 +++++++++++++++++++++++++------------
- 1 file changed, 25 insertions(+), 12 deletions(-)
-
-diff --git a/net/ieee802154/socket.c b/net/ieee802154/socket.c
-index 362457d..c5c1c7a 100644
---- a/net/ieee802154/socket.c
-+++ b/net/ieee802154/socket.c
-@@ -615,8 +615,10 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 	struct sk_buff *skb;
- 	struct ieee802154_mac_cb *cb;
- 	struct dgram_sock *ro = dgram_sk(sk);
--	struct ieee802154_addr dst_addr;
-+	struct ieee802154_addr dst_addr, src_addr;
- 	DECLARE_SOCKADDR(struct sockaddr_ieee802154*, daddr, msg->msg_name);
-+	bool connected, bound, want_ack, secen, secen_override, seclevel_override;
-+	u8 seclevel;
- 	int hlen, tlen;
- 	int err;
- 
-@@ -625,8 +627,20 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 		return -EOPNOTSUPP;
- 	}
- 
-+	lock_sock(sk);
-+	connected = ro->connected;
-+	dst_addr = ro->dst_addr;
-+	bound = ro->bound;
-+	src_addr = ro->src_addr;
-+	want_ack = ro->want_ack;
-+	secen = ro->secen;
-+	secen_override = ro->secen_override;
-+	seclevel = ro->seclevel;
-+	seclevel_override = ro->seclevel_override;
-+	release_sock(sk);
-+
- 	if (msg->msg_name) {
--		if (ro->connected)
-+		if (connected)
- 			return -EISCONN;
- 		if (msg->msg_namelen < IEEE802154_MIN_NAMELEN)
- 			return -EINVAL;
-@@ -635,15 +649,14 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 			return err;
- 		ieee802154_addr_from_sa(&dst_addr, &daddr->addr);
- 	} else {
--		if (!ro->connected)
-+		if (!connected)
- 			return -EDESTADDRREQ;
--		dst_addr = ro->dst_addr;
- 	}
- 
--	if (!ro->bound)
-+	if (!bound)
- 		dev = dev_getfirstbyhwtype(sock_net(sk), ARPHRD_IEEE802154);
- 	else
--		dev = ieee802154_get_dev(sock_net(sk), &ro->src_addr);
-+		dev = ieee802154_get_dev(sock_net(sk), &src_addr);
- 
- 	if (!dev) {
- 		pr_debug("no dev\n");
-@@ -673,14 +686,14 @@ static int dgram_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 
- 	cb = mac_cb_init(skb);
- 	cb->type = IEEE802154_FC_TYPE_DATA;
--	cb->ackreq = ro->want_ack;
--	cb->secen = ro->secen;
--	cb->secen_override = ro->secen_override;
--	cb->seclevel = ro->seclevel;
--	cb->seclevel_override = ro->seclevel_override;
-+	cb->ackreq = want_ack;
-+	cb->secen = secen;
-+	cb->secen_override = secen_override;
-+	cb->seclevel = seclevel;
-+	cb->seclevel_override = seclevel_override;
- 
- 	err = wpan_dev_hard_header(skb, dev, &dst_addr,
--				   ro->bound ? &ro->src_addr : NULL, size);
-+				   bound ? &src_addr : NULL, size);
- 	if (err < 0)
- 		goto out_skb;
- 
--- 
-2.53.0
-
+Reviewed-by: Wei Fang <wei.fang@nxp.com>
