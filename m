@@ -1,87 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456758;
-	b=Y3qOUCcvvZ0cekbfDIMZ490Yb1vP72tyW+J7E9BAYSIJAfAq99kQ+2X1O3GHhEdJAoz1
-	 SVLeNUOVhnEAsJ+1tT5zN8kJjStH7ue7qU3A5VcKr8hy6TctnOP8jSjeZjEpcnEMB9wI6
-	 lRmHk9s35c+Ed4cjpFY+VhNruSA+nyh8y2TOJ8Lcn3JMp9ozgZpW2P01F4DMBJAvfMKSW
-	 AzDR5WKfK3pdElruqQFtkN+tkofSCuD4X/vLDPdZQ7SsVn17ptApibh3S0JTcCOXx9pfy
-	 9Kh3yQZ3CRbloc/w3grFA28YCnoxFVvN8P3h8lSBc4S2rnC2H19aMU4468psVJNG6JQ==
+	t=1797456920;
+	b=nBW6d6ps5Y1srHLUhs7tv43v/VhNHlPI7IafI6LUSCIt6OgmZSvNjyYnW+SVyofdJvMG
+	 mO+7QefnvFcKyFb4prYS8xc1C+T3LxYk6LxGPB54MVymdgD62Kf2ahNuYn/YIjxwaXyIn
+	 UZbotlmy4uxgjTYNUdSmk6EoaAGvQTyjvzmq50G8iGLXWcqnfJJP+Qauxjie5zvHXX7JN
+	 U//Cr+i7SApfBTfSZuxz4qUk7NzxY5KD64wYIFiE1oU4sYrLds3AzS7y55oe4pmi1FO5s
+	 EU44VArd0TTWAbJ9ONsu0ZHcWd2j5KEyRr39kta4AugI7lsJTNL0JGqjOSMMhIe0nOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456758;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hziUgKmYr7ofkKuZpzCwS2U4BiW7e2Owwjno/X+MhDY=;
-	b=4M/sV2LGR79Om7t09vHgMND3UEjzJur0VqbRaRjH+oRvV6Tajz55tT5+IDimljm+fmQp
-	 4rnuZV4aliFyATrxYMgWkFXM4QIIIYgNcPObpOPVtUs6ss4cE7iYYVSFZenZ8o/uqhyCt
-	 VEe553rCzacnT0BxEKo0nMxfesu7J3P+BiauKt8JSSDiqTZWEsA3cHQtbfmBAT5fWLC5W
-	 YEQQ7G/rtAZaMnasFJAXt/eJjXsrk1GnZl6C0RazMjCcStzrJIrcvAIoJ9DFcmsYSXeau
-	 2sOFjLeSUREA9yflqGbst+b4jiijSjH4aFPsOdeYtqMM9Arr26J3UVPI7K5rsuNG1Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456920;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Wvq7GRVmohLFAiVZoFDDJaRkmqR+/nWwrL0XDQJy95U=;
+	b=1aY0mwzmlBAGiSKCWg7tdHlhVDPDpuiIhKhDS+qqgbhrszQ+A1HJhVqj2NwN+CeLSvxt
+	 5TNKBsKUSuhp9cR1pUrNLxLdA6Xof8rAZU0yq1G5wzDFsti3a/8rJ9ylHNqqz1sOAoSUS
+	 0yJ+MQCLnLHY7d9N7eagksctU/0MCzxbloOQ/4qoJwCoO0bJb06p6wQriINlxZUEXZ+lL
+	 n4KlSSLOYAwaOznJZAj5m8DlkHMaOh7rAv1hOpcsLtIP+yK3Ix3mSHkZlQRqyVos7eUlE
+	 0gi/a6Tz0RZhI+8MYHbpH706rtJ2bz0LRbHBqM1wWtqllkLgCg43bxVnkKQYBxHXmVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UADjU2jx;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXfPpR2y;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4C2606A33A;
-	Wed, 16 Dec 2026 21:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4C2606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0C3606A336
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 21:35:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0C3606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UADjU2jx
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKUgvL484699;
-	Wed, 16 Dec 2026 21:32:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=hziUgKmYr7ofkKuZpzCwS2U4BiW7e2Owwjno/X+Mh
-	DY=; b=UADjU2jxdaSji3kny4Tg56WVcrHcdUbhIvtS4+dEF1r8ZSEgdwQNw3LGu
-	wzjsE/3bkF/V4djqszHmzLddIMFD239RMuTaGiAt9a9riAbLpUry9DaYWjThAycP
-	esEWunC3rqzTumT/t0a9B+U/cK/jOuL5jQvP0RsbCMXm34td3Auuxw8bMYv/DqL5
-	fOvnPgJyfLoSZxLw8Yix0fzLtZFtejMOkFCEVtu/zwFEEqtYbNJmpt98wUDagMdZ
-	fCkmSUEtfukiNW05uQclAkYBvwW1GjgbTwp7ibZ3wJ7zCf4Biho6C3zoexiyBmzi
-	HAssPidZjdP8SnArLuLJcFoV8mxWA==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwfx8k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 21:32:28 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK8SJx3466565;
-	Wed, 16 Dec 2026 21:32:28 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcbcm2x-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 21:32:28 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGLWQit27394678
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 21:32:26 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3DA9158056;
-	Wed, 16 Dec 2026 21:32:26 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 927DA5803F;
-	Wed, 16 Dec 2026 21:32:25 +0000 (GMT)
-Received: from WIN-DU0DFC9G5VV.ibm.com (unknown [9.61.255.40])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 21:32:25 +0000 (GMT)
-From: Konstantin Shkolnyy <kshk@linux.ibm.com>
-To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com
-Cc: davem@davemloft.net, kvm@vger.kernel.org, virtualization@lists.linux.dev,
-        netdev@vger.kernel.org, michael.christie@oracle.com,
-        mjrosato@linux.ibm.com, Konstantin Shkolnyy <kshk@linux.ibm.com>
-Subject: [PATCH] vhost: properly report invalid HVA in dirty page logging
-Date: Wed, 16 Dec 2026 15:32:07 -0600
-Message-Id: <20261216213207.455768-1-kshk@linux.ibm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EXfPpR2y
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b877050391so7159a91.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:35:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797456917; x=1798061717; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Wvq7GRVmohLFAiVZoFDDJaRkmqR+/nWwrL0XDQJy95U=;
+        b=EXfPpR2yZvFhh+KbCkukk7zCWmeyyDPR0uxUpsJB80a/V+ifk6Cpo1XYP2PV0Ec6im
+         7D01amGdr+/FSHtX3vDZIMc8BZhddlE3DL3qqWir0sH9Mgol145e1PEmaxWajegtBdVc
+         A8Y3bmF1qtZWC/0w8Kp4N3GdIpagC7xJOB84/mwuzp7FALfXRX/V4RjVQFupkuW1nve9
+         4SYjIcy0d6fIu5c+Jd45e+12qyYhme/ZdaVpH3YiEh9i9eQNupjN0xchkRXL07U9/41/
+         s58w1hcgH5R4QKpt8EG7SfovKH1z2PZUi++ol0Qmm6UQ7DuHxW2yGu+ejkhc+luYr4oI
+         OOpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797456917; x=1798061717;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Wvq7GRVmohLFAiVZoFDDJaRkmqR+/nWwrL0XDQJy95U=;
+        b=BruiyENuMYuoDErDnc6aX7tDPQlxUM8nKJdThnmW7ctMvGj5LntumQ+Im0vezddIW8
+         BY4IkXWe78qDucU4V6Pnk+m/V4dAACkYg4+mErLZWXZ2FPl+jt1uhVNezr4pnUrqtvhR
+         F3/U2V1ItIWrdI+jG+6o6h5pfEFqJkEeVKzuCuA3gOCnG6oVcrkgO1PZRkyFVnrX6U5F
+         bgeysDieOYNeiOgMP/K/5iFrlAtDZeHhwCATNc4cpq5nYO7EEuuTxAogO5/BCvW+gkZ0
+         HAYBo9Qpf1w3aX/+/l3N19SW7HcV94tTPPn3Bp1cQtm5gN7WllotqDUTFP+M8vUZji7y
+         iiAw==
+X-Gm-Message-State: AB4q+uHHN7Bfdh/09AdiKKTedfld9//p+ryDrOtxgGay6w6B+R3lpGIO
+	PLrmDyTEzAZAd1Ytn+DGrg7s8qaoyDkHI3HBYp6j9lXSDHEjOia4xrwBsSQVkg==
+X-Gm-Gg: AZFdTZeIjrUNGcbmMAWlW/349VQDp5hQTie0v7RNjPWvmTH8pt8emA9pruWSHB+LR7x
+	hGYfDAPHSH3ZbkPXYhfaAvDwoBGiBN6H/5r2Kx5fjtYvpZYxvkaL1bBNKJgUU9u3t+fifdc6Wli
+	/ObRm7m6V/3uiaNVquGrq8KHLX+WxbfZtyeFktuphn2p2tdMwrW0yHjPcPxMwFszv+jEX/C/p4H
+	E6gc2bP3t3Rca06DSRDTBOPmmy8wl8Recf8Relzr8HadIHl2i1CqYDMTuf+A5ox2EdtpxWYcxmB
+	ywwO+zonYGh8X3m4Hr9u11TiiBvu517aDnHcYH23O3PWudiHLOfmmciVHpdNzRSYPaD4hoDQjSG
+	7rJ+DJJPLf4fTFtESHWiTZQOseFk5BOGjgm3ez9zEXexJ67cZTfOix6dhZ+Jo63ezMQKHHWn98X
+	00TG3I2a9968uoda2qaWhvcqr179Q/LcOaAOOcowpT5yJARDbUmVX+LiYh9byCliKOddaSYBtnb
+	UG2VHo4aZE1Fww90beB4stL/RJ2kphn0jT/XZSP1Jg2ztzp1QiX/dZTK9qH83h8hb7Z+l++4nBN
+	Btu1btvlD6uNFIUU9EaJ/s+x+yph2FhpPxFExJYTIns9gO6Hz+kEIFmdvuRzh/9sv8/28GxtGyG
+	2JA==
+X-Received: by 2002:a17:90b:2245:b0:3b8:dac9:d328 with SMTP id 98e67ed59e1d1-3b95e5fdd2bmr925257a91.53.1797456916718;
+        Wed, 16 Dec 2026 13:35:16 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af6bbsm6276299b3a.38.2026.12.16.13.35.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:35:16 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net-next v10 0/2] net: dsa: motorcomm: Add limited ACL flow statistics support
+Date: Thu, 17 Dec 2026 05:35:00 +0800
+Message-ID: <20261216213505.3217962-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,63 +99,47 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b23036d cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=f26akCCmlVjCa7RHGwoA:9
-X-Proofpoint-ORIG-GUID: iHzNLfhYgR8ko01oJipPmVYhK0YdyCzn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfXzhkdcPWthkcc
- iUiGra19vM8Te78ZIGqY+MhPK4mzpR8c8KrEy1IUTnrlVfdxGuCOFjjArsGN0HxJMdVXfKQJqAH
- 3GamprOUpFjKtYq5Gc+7ierI8osM1lI=
-X-Proofpoint-GUID: bUpion5XdjIjDyiAK2RlNv9MnDDuJv8Y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX+i7k/QW2IIIH
- FMMqkhXXNjeoDLBXPrdo1faPg0eIbPxVlscxnRh8hDtM5oaK3Goi1ntfcJy1jZhi6HkmIsHlp4A
- le+6qzhzQ7HUptaFgY+doKOGddXV1a+wrEtWgfkxSgk5PwJqiTGoAg7Cv9C8WRZeMrhRa13T43l
- +Jv0vFDoVPOaolHJza4MWtQxeGP11H+unedQfd8iv1zEdENZT02zabC9R6uKqIBCswlW1AXeXRN
- MWR7XMcgB9xM0LMoSurcdy7pAEmcUgLG4JMboKGDG4g1NG4dMaxmT9KrOFdUnheWWpmDb+kJb+p
- vZxiO0s4kJhcjEbuolbEvTwt5wqVjtEJlB0/DQaerj2vamZj/ZCxDNhW8+8aXC+vZKxrE0bhC8a
- M6m5k78FZGzBO8P5SVa5kfWLpCm8QVdVMoky/8dHXPzDSEAu4IQvFCkhtonT4e5ltogyenNNVDF
- tKulCIMGFtLuhIY4HbA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1011
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160085
 
-The inner loop intends to check if a HVA falls into known memory regions
-and return -EFAULT if the check fails. However, once one HVA has checked
-out successfully, failed checks on subsequent HVAs fail to return -EFAULT
-and instead silently ignore the HVA and proceed to the next one.
+This series uses the yt921x hardware flow counters to implement
+.cls_flower_stats(). A counter in packet mode is assigned to skip_sw rules
+that cannot drop frames. skip_sw rules whose stats request cannot be met
+are rejected, and non-skip_sw rules never get a counter.
 
-Clear the "success" flag at the start of each iteration.
+v10:
+ - set FLOW_ACTION_HW_STATS_DISABLED when no counter
+v9: https://lore.kernel.org/r/20261212231742.1908001-1-mmyangfl@gmail.com
+ - fix use-after-free in yt921x_acl_del()
+v8: https://lore.kernel.org/r/20261211202402.1381466-1-mmyangfl@gmail.com
+ - reuse counter for shared TC blocks
+v7: https://lore.kernel.org/r/20261208190947.629582-1-mmyangfl@gmail.com
+ - do not assign counter for non-skip_sw rules at all
+ - rewording
+v6: https://lore.kernel.org/r/20261205053825.3798821-1-mmyangfl@gmail.com
+ - fix extack message for double counting case
+v5: https://lore.kernel.org/r/20261203175220.3567678-1-mmyangfl@gmail.com
+ - warn unsatisfiable stats for non-skip_sw rules via extack
+ - emit warnings only after every fallible step
+v4: https://lore.kernel.org/r/20261202140644.3402265-1-mmyangfl@gmail.com
+ - do not accept DELAYED stats and do not assign counter when DISABLED
+v3: https://lore.kernel.org/r/20261130164502.1863422-1-mmyangfl@gmail.com
+ - reword commit message
+ - fix configuration checks
+v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
+ - do not assign counter for police rules
+ - reject explicit delay request
+ - update lastused only when the counter changes
+v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
 
-Fixes: cc5e71075947 ("vhost: log dirty page correctly")
-Signed-off-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
----
- drivers/vhost/vhost.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+David Yang (2):
+  net: dsa: motorcomm: Refactor yt921x_acl_find
+  net: dsa: motorcomm: Add limited ACL flow statistics support
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 241a2e2a6e24..5f8c5df01218 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -2589,9 +2589,10 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
- 	struct vhost_iotlb_map *u;
- 	u64 start, end, l, min;
- 	int r;
--	bool hit = false;
- 
- 	while (len) {
-+		bool hit = false;
-+
- 		min = len;
- 		/* More than one GPAs can be mapped into a single HVA. So
- 		 * iterate all possible umems here to be safe.
+ drivers/net/dsa/motorcomm/chip.c |   1 +
+ drivers/net/dsa/motorcomm/chip.h |   4 +
+ drivers/net/dsa/motorcomm/tc.c   | 215 +++++++++++++++++++++++++++++--
+ drivers/net/dsa/motorcomm/tc.h   |  19 ++-
+ 4 files changed, 224 insertions(+), 15 deletions(-)
+
 -- 
-2.34.1
+2.53.0
 
