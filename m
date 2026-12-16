@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401530;
-	b=VBAEp+/3KzpDKRCb0QUl0nJdzdDRebNhFvlM9Qd+TNLvEQ3h76V4ojoWcKOTlUMjuubN
-	 oJ/mMp3/tqpypz8hfnkaGPcg19NG+viXHg6uE3aHUeXePqe9cIFV0+keVD7u4ahtvnPHa
-	 aUKBC0mfqpcLXetP/Yj4mebJ827+jHQU8kC3c/VVtYjBeYBr2Cad2rhs5q0suKH44uz3M
-	 1EbOUrFJq1zMUeJ9kNvyuasGYNUejwVrXSlhJjR8GB0nLTbqwYlrKyRnjPgc/+4h0B6tw
-	 uC+MRsAuvEo2mh8Asv3oDACnuB7Fn+M6ez/SEOzIYmHRqyfSUnRzgK2JZ0x2c4xVtgA==
+	t=1797401531;
+	b=lcuLrOY+Ij1oYfjctxmv0cppUMek/p/y4M5s0RTIfHpU6SI8BSJ0uh21fMQIKm5Xm95c
+	 dZFF6/8RshhkoRkw3iPe1zIem1pu/kSWQOEiFzCivBo5uSmXjBYqPrKqJqHKQyha3sfmX
+	 xbJvQEnJAquryiiwoYgB4VGzSlu0YKz33u2BXtG9j8ZAK0YoIYDDtIX+Cc0HdhyilqjMJ
+	 Ms0zEchqmK0L01nQEEJz/RU9aSen9fdqc5j0W0bOof6dZWGxQ97FLajyWMEV2vl6J2ezu
+	 0rw2I5awDuiL3L24RmHcH27snmQhUfLVBJHMmSrOqM5igY5y4TyLF6XL/Y+cddLByIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CtEz4xk9okqv6dhdaO9ClIh8Bnlb4QuSJS8RiHX0Y64=;
-	b=JW/v60+OfJ0cDgVzZJreVYBoBIHLpn3+klPpwE7EfzWP1I/Dd6Bv5aqgik9Q0f+pWvE1
-	 wdgNZnKkLb0jZMb/+POkZZTic4ZM84Myxygqmg7iFhXxrlem3uHmmQifYRVpiP+D/WqxP
-	 PfdPWGc6y9Wlo7QUNqBMobuLyK0sBekiXIius9QkHSFZduD4izE64dB2Og3HE+Yun+cXS
-	 d7fRJOPFH/ZSaKybfmK7y/WV1zO5pN3BCqfnBX4hQJO/vvil4RpIv3M8vMJo5QUpdxMOL
-	 g3GuIZ1LW36Cjl+IQ5wbDgbZ/C2UnvARwc68tsjGSxX7dSfk3O8VWUsjcg/X57VRsAg==
+	bh=QBvxaQhHQFuB9zKzkI/xUBOjdUmileMQZTQQICEl70s=;
+	b=BNT/XnO+fLku457DrR23J8IqI/QFWammaAIIgl6TKxcLwhvis/LQ9ZZHwhVL9xAebfzp
+	 yizc6vyBMCqQ4TYi7VgEqej0eBSx7RVRHYZEcS0v05wrU1mEymSs63AD+7FBaRCy7yHlT
+	 zs+f0W3WXst/yN7W7yBMK9zO3tUuH3viC2enfnXe8DplYVfXFXugS69UvRKjr73XwDxUF
+	 NiucBIaUKMgirDtVeaH5XZoV7Kx4DPzUR8XqiWRshPrD7+hnQWXL+rnyzBV9Dvf+S+1oG
+	 y+hvO0RsT6EZCcgfGjtODrw5iRdNpU4p+i/WBuI0fOeFnS3nbdpHdxZyI1apEr2iZ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mYwRgCjc;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fmu9eNlz;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21102606A68F
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:12:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21102606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5CA606A331
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5CA606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mYwRgCjc
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso740919b3a.3
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:12:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fmu9eNlz
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8d1aec63541so708208b3a.3
+        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:12:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401529; x=1798006329; darn=vger.kernel.org;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401530; x=1798006330; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CtEz4xk9okqv6dhdaO9ClIh8Bnlb4QuSJS8RiHX0Y64=;
-        b=mYwRgCjcg6z0vW38GUsZtkGojW1yxx2bw0tLSeqC3dqtd0PHO2EmC4vdt4R+NJ6EWV
-         A6gYTpdlysReIGfXyKIK0YQHhsGamdywEumB9AB8Z1vyAh5AJnS3MnjNbGvr/4Tg+z1t
-         DPIgITM+F0V1tjQ//afVq/YF7i4d6fzYf0cb/h69BiPWdoXi6Can2BSGMP8ys9i8Koty
-         Om2axBw/m1IAtGCSW/mpi41YUK1xGUoq0XBMD1BDjOrjrYy7QJ/1TeBvfRH+5QjF86pM
-         EZNIwhn7GFriV+3WyCm/Ic3J05W3cAMzPvKOJuPmqqWdGx2lOgGrGWL7ib4AzsCoLb2p
-         8GiQ==
+        bh=QBvxaQhHQFuB9zKzkI/xUBOjdUmileMQZTQQICEl70s=;
+        b=fmu9eNlzPPoz6dgjj3mHhChwtoJfxWHkAqiwJbYt0WptnKNI8htaQd2Wly7SGMiA9t
+         /4UfW1xDgecoT8NrLQAng1vdYWnNj55VzYLpr/0uE3lxKgXfyv1PLUAqCMSHhg84ZqdC
+         TGY9hKMo2Mapj92+VYltBMjI2h7mxGN2l15+tC7A8Uhe2YsVtYx9n4in/DjlMcC+V2LQ
+         mOvM32hy/MGDYo1RdetADWW5MQfpbNsIyGeLXNy2uKuwHjFe7jooi3Jhop7j5rlE9dip
+         ng02qdtU7nkKoqFBTrmgx573lmNCIz5yuhjqcV/Dtkf4PntCdrorHyyPBlFJmD99Lkao
+         a2qQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401529; x=1798006329;
+        d=1e100.net; s=20260707; t=1797401530; x=1798006330;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CtEz4xk9okqv6dhdaO9ClIh8Bnlb4QuSJS8RiHX0Y64=;
-        b=Lj7bTcU5nHS0K4PM0FhMdw8vOiX2I4ojgVu3tSv09Q2n04VLqIVk1gwduQQlP9118A
-         qf13pFjUkoqUxqIwXTjat3BQ3DC6jQLZRyhJ8mYZSy3e5in0oz4QbJehEN8rE5n/v7PO
-         ZGxiaDb+E9if9c3hSkVNTQdO4n+aHbvW4FzlmdTVV5DvYVfUPWeUtvKEPLn+Q45wZgEo
-         wD3WCVdgzkoYp7EZrIKnBCtS2rDNh64+eKE5epr3yMBcL6riikkecc2+WHCAp+/6iZ6x
-         M3wxcOiasJyAEqyv9eQL540VbBkjZ5cFko6Qfa0aqPw/mU0FxtQ9qo/WdkN97475ofHd
-         3p+g==
-X-Gm-Message-State: AB4q+uHany9pa8QChQNH3rb8q0OyE8ith3QZjVN1FXtHJgy75wAmzGey
-	6dJatiUNYFthpjCRebLD8bDwx3BCN2BrHdUywywv4lFm85SOPyUeK9AUHxSoUdOSXTvYr4dTk3F
-	gZt5Tnyw=
-X-Gm-Gg: AZFdTZd6hXgkkrPLlkHv781VOJ91GoAimNB84NKf5N9waEnohAb9/+ojRqwaJlqeZ/v
-	2tpTL1rwHKVZULbtQBIzHUMWPJ5JvtzHdY+MGRnHfxzBCi6dT5yyW21UvvMofUze4EcZPS5qZWs
-	jRwK/Flm4UjPnRENWJy0Rg30U5z2wJUNlCtw4wpPX+WLabBIVGCcywL0+yf0f02ZPDZto+rMrz0
-	uLY+hj2V3VJ+pdLg3AgxIHUvy/DnS1flGnu+9Vqme2yH7nLkg1/8LppHK6oN12RhgORAjjY485J
-	GiaAvsps2YuDRYtqalIN2MOFo0Vh32jivHZCmLy5Cejy3vx1jBLty3zKRNYHczl3qMe4Hin4SCj
-	p4X4D33s8ptv0k4yWoiBzYHLdLT6v2CM9YckaCpnjKxEpoYLNwoN7Z5/p7KzXzvxxZtl3OxuqP+
-	MjtUnC38Nb/Lxx/QR3JJ1RKcDmKTxRwOLCJz68+TyOBm9/XVDBW4TpbB1YFQjgVny+nSwN+ywgj
-	wPGTZuhTsRDc1GURrHiTYrUJSc8Euq0bLeJSUNiRuOaLvsynZ7dCGE0y/Rwg1+wjoISbwPZj8yM
-	JaLOj2NBbPnSXpwKDqjydBXoWU6UZ0J34puQ3LNDqsfk0G3LsVUrJ4H8Q34ezNMmN+NubqwRuAH
-	oJ9lM9kGzu11T9EnNzCqQ5FmgGRszSejmuYY=
-X-Received: by 2002:a05:6a00:17a5:b0:8ef:1a72:f737 with SMTP id d2e1a72fcca58-8f08dc91a42mr1064723b3a.54.1797401529457;
-        Tue, 15 Dec 2026 22:12:09 -0800 (PST)
+        bh=QBvxaQhHQFuB9zKzkI/xUBOjdUmileMQZTQQICEl70s=;
+        b=DneOMlk27IAYp8oioKJUGbMz1ZVD9zorUGdjDltN41DOMhI28EjwOrzvpp6AfrI5W3
+         vaI5OcELAXLkD+gbPH6k/bhmLIBUHlXGsYGhjgFBDcI7bhbHklkpR/hjyJSC6+6naLFj
+         alHY981XnkR059uchy/+KyX6EGybVxvIR0lnU7TmJ/AOPFbh3OXZvCsbJ9svayynJpZf
+         8VkEMP5Z+CDDMhnSePYNCXaKbaZ/oZaPqNANojv8b2KpG0kyJO9933Il27ldLcpFc5ZO
+         MybeEMrvuaAGDkrao0eeZdmZDdqadNDECW307BHjHu3arMG8DYghTjTbhvEX3dmDBPZU
+         +Jqg==
+X-Gm-Message-State: AB4q+uEfJnFHx/xYVgNJ45plebIXrd5P6MK8GUAQQYouY52fvmpXXNJF
+	SuamFUWsnd/d/156zbHmSKaKQcKqhHKYkGkp8ETrVg3mazczf7+cKxk3+vKMEJtsUuLG4Patjx9
+	6cpinIEU=
+X-Gm-Gg: AZFdTZcIRMrg2lWJYAko7SWs+L14uBYCAs0ufdT6F2qpNcxFcPji6O17Hj8JWJa2g8a
+	diWyAc9WkzvmyaFjOiDYYGAQ+hNbSUwbHjBgF5bX6JJVZJKpzSx1RgdNA7K0WPjnZCOPwzAGVNj
+	EFGcS2uVhutW2LYRrUjDQZ1glzQc7AP8+lnACZLQO5PSpwUavHOvWSfUJheo7qv+TgwNcgk95pf
+	/jtddZSAbyykIyMKvu9ZffLxYguBSHfjm22/reX0witEsaLb0YuLvCSf1eOaw1BjFKS5NQW1yUc
+	qE5dPLji9T4F4YO5zhxZlv19yJGPKifrdXueEjPSErxMzLxWxlaepXLNn+vyfFh/NQZT9kTcQYX
+	Cpzwlh+FCAPEq9Cwi3Fbq8OegN+G2UrpVktg4ictx+IeFhVIeWFVWCDU77u2a8QP33+CLfIXbZF
+	tHXXue6G9fAe59yySwTxkALXmnqCDjnLS3gahiZ14VaopdVKfOz+pDztt37wAgQfpUXlu2SQWmo
+	KtVWKIVVUmr8hJuEYyuz5dlvTw+s4kpqiP6murIGWOYUa1oKa6CJVDUe4S2C5uGRMKCFr0zkXM0
+	pYYj/C+Uy2u1kvbHerqb21qX/gXPW79TVpMsP+UCPrtl0j1tc5zRxqsgvRQ5eXBosmnQ6Do6d8t
+	qdA+cgt/rOyleOQ==
+X-Received: by 2002:a05:6a00:400e:b0:8e2:a5ee:b3b5 with SMTP id d2e1a72fcca58-8f0a2b665ebmr1087253b3a.15.1797401530137;
+        Tue, 15 Dec 2026 22:12:10 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm3950754b3a.25.2026.12.15.22.12.08
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm3950754b3a.25.2026.12.15.22.12.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 15 Dec 2026 22:12:09 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 06/17] bridge: link: validate numeric arguments
-Date: Tue, 15 Dec 2026 22:04:19 -0800
-Message-ID: <20261216061203.430016-7-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 07/17] bridge: vni: validate VNI arguments
+Date: Tue, 15 Dec 2026 22:04:20 -0800
+Message-ID: <20261216061203.430016-8-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216061203.430016-1-stephen@networkplumber.org>
 References: <20261216061203.430016-1-stephen@networkplumber.org>
@@ -100,57 +100,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-atoi() took "cost 10x" as cost 10.  mcast_router and priority are
-signed with a negative value meaning unset, so an out of range
-argument could wrap negative and skip the attribute.
+atoi() took "vni 100x" as VNI 100 and let values past the documented
+0-16777215 range through to be truncated by the 24 bit attribute.
 
-Use the get_*() helpers and refuse what does not fit.
+Use get_u32() and refuse out of range VNIs and non-increasing ranges.
+parse_vni_filter() can now fail, so check it.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- bridge/link.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ bridge/vni.c | 36 +++++++++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/bridge/link.c b/bridge/link.c
-index 370d7de4..ff68a9fd 100644
---- a/bridge/link.c
-+++ b/bridge/link.c
-@@ -369,6 +369,8 @@ static int brlink_modify(int argc, char **argv)
- 	__s8 state = -1;
- 	__s16 mode = -1;
- 	__u16 flags = 0;
-+	__u16 val16;
-+	__u8 val8;
- 	struct rtattr *nest;
- 	int ret;
+diff --git a/bridge/vni.c b/bridge/vni.c
+index aeb62224..c4b9d586 100644
+--- a/bridge/vni.c
++++ b/bridge/vni.c
+@@ -40,6 +40,18 @@ static void usage(void)
+ 	exit(-1);
+ }
  
-@@ -413,7 +415,9 @@ static int brlink_modify(int argc, char **argv)
- 				return ret;
- 		} else if (strcmp(*argv, "mcast_router") == 0) {
- 			NEXT_ARG();
--			mcast_router = atoi(*argv);
-+			if (get_u8(&val8, *argv, 0) || val8 > 0x7f)
-+				invarg("invalid mcast_router", *argv);
-+			mcast_router = val8;
- 		} else if (strcmp(*argv, "mcast_flood") == 0) {
- 			NEXT_ARG();
- 			mcast_flood = parse_on_off("mcast_flood", *argv, &ret);
-@@ -435,10 +439,13 @@ static int brlink_modify(int argc, char **argv)
- 				invarg("invalid mcast_max_groups", *argv);
- 		} else if (strcmp(*argv, "cost") == 0) {
- 			NEXT_ARG();
--			cost = atoi(*argv);
-+			if (get_u32(&cost, *argv, 0))
-+				invarg("invalid cost", *argv);
- 		} else if (strcmp(*argv, "priority") == 0) {
- 			NEXT_ARG();
--			priority = atoi(*argv);
-+			if (get_u16(&val16, *argv, 0) || val16 > 0x7fff)
-+				invarg("invalid priority", *argv);
-+			priority = val16;
- 		} else if (strcmp(*argv, "state") == 0) {
- 			NEXT_ARG();
- 			char *endptr;
++/* VNIs are 24 bits wide */
++static int get_vni(__u32 *val, const char *arg)
++{
++	__u32 vni;
++
++	if (get_u32(&vni, arg, 0) || vni >> 24)
++		return -1;
++
++	*val = vni;
++	return 0;
++}
++
+ static int parse_vni_filter(const char *argv, struct nlmsghdr *n, int reqsize,
+ 			    inet_prefix *group)
+ {
+@@ -55,15 +67,20 @@ static int parse_vni_filter(const char *argv, struct nlmsghdr *n, int reqsize,
+ 
+ 	while (vni != NULL) {
+ 		__u32 vni_start = 0, vni_end = 0;
++		char *orig = strdupa(vni);	/* split in place below */
+ 
+ 		v = strchr(vni, '-');
+-		if (v) {
+-			*v = '\0';
+-			v++;
+-			vni_start = atoi(vni);
+-			vni_end = atoi(v);
+-		} else {
+-			vni_start = atoi(vni);
++		if (v)
++			*v++ = '\0';
++
++		if (get_vni(&vni_start, vni)) {
++			fprintf(stderr, "Invalid VNI \"%s\"\n", orig);
++			return -1;
++		}
++
++		if (v && (get_vni(&vni_end, v) || vni_start >= vni_end)) {
++			fprintf(stderr, "Invalid VNI range \"%s\"\n", orig);
++			return -1;
+ 		}
+ 		nlvlist_e = addattr_nest(n, reqsize, VXLAN_VNIFILTER_ENTRY |
+ 					 NLA_F_NESTED);
+@@ -131,8 +148,9 @@ static int vni_modify(int cmd, int argc, char **argv)
+ 		return -1;
+ 	}
+ 
+-	parse_vni_filter(vni, &req.n, sizeof(req),
+-			 (daddr_present ? &daddr : NULL));
++	if (parse_vni_filter(vni, &req.n, sizeof(req),
++			     (daddr_present ? &daddr : NULL)))
++		return -1;
+ 
+ 	req.tmsg.ifindex = ll_name_to_index(d);
+ 	if (req.tmsg.ifindex == 0) {
 -- 
 2.53.0
 
