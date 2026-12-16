@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392411;
-	b=tVWJy01gs64OOLfOBPDtbOMVvE+mKFS1Z3crI972xATnF4lW2UKEeZUv5TGuTFfygZUV
-	 Pe3s7dPFL76zGL7AEzNd0sMv75bcQEPj6uZ3qo0AnjJ9r3Elg3av+zmCpWtOJnVLEvhjv
-	 ElGlWjWqEfCIjmJbQLvlOKjYFgkoU21qUSjT2GsIJQMiRzFUsC/M4Vloe3NK8MOmH3lWq
-	 AKceOaJPCcWEAjV5XH7eP8jTaKNESkr3Dmkv8v3f2NY323Dod9d1DAkO6y/Om7+Vg2i1g
-	 w1w6A5PZL0o/7wBtV+JJ4svLZrK6NR0UIwDvfIp5XhYYsuSFCzulViyMzHx9IxeC/tQ==
+	t=1797392412;
+	b=vrVhkkytssMKNwIgji3eFOVByl2PH4ONuAt0X71pAXSg/kWbhRxi0nsx/XxzlfZvQ9jL
+	 St4FpCLqVZfWzwdJHF1Q/VfPibeaz3y9iZ/nfVuHt+6qktghkrPRwyKYGdeg5vUzkOV3H
+	 SxOR3qKcG/E6Sve0iZ7OhlCLvykJicK5RRkfwEf6O0vN5axazBj+uPohs7eFRJuZZ64vw
+	 3sOxBZB2rNH3zO9uu1WADWKrX0pzbr+Pzkbhko/npj2PEopjAbJdkZc2YRQLKYxsdJeAU
+	 ijslxgj4NX5gC4+QiVSNWbwaTeDXB7NoY6kpUfI2mjLsHmJRmkzDGeTcKl/e3e4029Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392412;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=4IR0MDmOpnStK8hjyHQq2FRSMtiPZhZqs7+cj55M0yM=;
-	b=RGdEC6JX4cmCTlLDPePf2HXll9/zywJDD/kuW08jQGqpQ4o8xlj25EA5yy4k335EwpSM
-	 XiI8ap0y7A5GimSZ5yeWxXwyQiBOuzT2PqEgRDqji7rI0pMfMC0gDaX89JkSOrbpmQcSH
-	 yT1rrBfUbHEbyXUYkgbOsznvAeDgortjy2Syt64wxAiXTRMXVsXQFMXfQYZV/FGjQD8j0
-	 hzmuddQdGxMxZ6I8ym3hArHHxKpPgYEFHTHNO+PrHzk7UZr8vlAFHgl0g4lBThAOYRRXr
-	 DyAlbkrsM6gURpm+PDxIfk9ETCo6CwYWhYQK8oFxb3byaOj5/CUeExlGuLUX29DxdKQ==
+	bh=+MkY4iWjI8HKsxolyiZJwq7fqqGF+/AJL8UxGsn6w04=;
+	b=F4r3Pr9mBjb3fYWc7lNglikEwMjKcVx+F7tM1y6Jqw1HJSI9oIdgVILKOfQlSTVzgLAO
+	 MfoB5DO7df4cOzmVlY+bg4/7vR9Np2wPF+RRvTuTh4ql0yffm8qzQzeAnNCw5hql8i0ln
+	 S6Ty4alNhK7Izak8nf5gmCHMJOGsnYMF06z/NlHCNAMZU97em0M2w12q35iDR3hV6B2Ng
+	 yq2/sSTE939Tvg9fm81XS03d0ZPXJHu/V/gTkh3Sog6lW36AVd5zn0OWJrMBPB1wPShda
+	 lUcXsI/BYH9eLLqPQ0OxKjJ5DHFmsLgNLI67kiDXsbZqpPxEEAwDdEIhbu3mCWs7Ttw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0i1KLfW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhcbxiE0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B54606A336;
-	Wed, 16 Dec 2026 03:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1AF606A681;
+	Wed, 16 Dec 2026 03:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0i1KLfW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A17311F01566;
-	Wed, 16 Dec 2026 03:40:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhcbxiE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2720B1F0156B;
+	Wed, 16 Dec 2026 03:40:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392410;
-	bh=4IR0MDmOpnStK8hjyHQq2FRSMtiPZhZqs7+cj55M0yM=;
+	s=k20260515; t=1797392412;
+	bh=+MkY4iWjI8HKsxolyiZJwq7fqqGF+/AJL8UxGsn6w04=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=k0i1KLfWrchLOkY7EwYq835jbsi+wMyAXFvWsl+ge1gEUiiZDD9FdOvDoxp27VI9u
-	 lVvLm9b6CPAJ9WaZeEIulG6b+Kt8tjwafnZODxcaFD2pPTiVZ7UIeLDwGbmDrrnXzT
-	 Tys6eomnP8KePuGVgw/W6teaSYX2OeCbra3j214KT06lMjEjjVNKuv6nAHKAOsicUP
-	 t4akp1Nbj9eohLYgD/O/z7sepyT4XwyiyCHPs5rOM5RAbweAsnSY3NfdWcWCXWqyPf
-	 0t5ps0eo5Ngni9garggBWSLdpbPRVb4m7Pblho9S3HysI2firL8lw50nzCnRnDou0p
-	 8Nq2vbtGI05uQ==
+	b=KhcbxiE0Ap9GH6lp7aAhH0oRhlwOxeekeZrLR95OBBAZYtAmwhjn3kqH1hg/8AH9d
+	 LAkHridbcSFRSFL54JGnenK9UylAxgb2d9XDtp+EW9ABiQ0YDxVmKC9vjp/9lu2urr
+	 jYIlEDQAqoGho/E+3ponXOkI6+gpUmSrlbgmdhkSEadrpbiCgil0OHLHBZd8u4ZbDN
+	 P8pOxCNnc5vJUbCYiOQOOZEFEAn8IOwN5zBqtdKsGyc1aez2ZHv6sH9rR+bWiplNz2
+	 +lCruaKt6Y+40p/9Qwq/TnPpjiyyZ1fVvRrjhD2QFHDv/48CrDUAJiZSH678VUSUw+
+	 xqiuY46ZwliHw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AC7392ED48;
-	Wed, 16 Dec 2026 03:40:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA5E392ED48;
+	Wed, 16 Dec 2026 03:40:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,36 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 0/2] sit: use gro_cells on receive
+Subject: Re: [PATCH net-next] netkit: Add software tx timestamping
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179739240914.837537.10111274161514595614.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 03:40:09 +0000
-References: <20261210074300.10401-1-yanhaishuang@cmss.chinamobile.com>
-In-Reply-To: <20261210074300.10401-1-yanhaishuang@cmss.chinamobile.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- shuah@kernel.org, alice.kernel@fastmail.im, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179739241072.837537.15294807844496140478.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 03:40:10 +0000
+References: <20261212085133.146378-1-jiayuan.chen@linux.dev>
+In-Reply-To: <20261212085133.146378-1-jiayuan.chen@linux.dev>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, willemb@google.com, daniel@iogearbox.net,
+ razor@blackwall.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  9 Dec 2026 23:42:58 -0800 you wrote:
-> sit does not use gro_cells on receive, unlike ipip, gre and ip6_tunnel,
-> so it passes up only MTU-sized packets when the underlay did no GRO.
-> 
-> Patch 1 makes it use them. Patch 2 drops the sit exception this allows
-> in big_tcp_tunnels.sh; that case fails without patch 1.
-> 
-> This work was done with the help of an AI coding assistant.
+On Sat, 12 Dec 2026 16:51:32 +0800 you wrote:
+> veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
+> a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
+> SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
+> no other driver xmit is on that path. Same for the SND callback of BPF
+> tx timestamping. Traffic redirected to a NIC still gets one from the
+> NIC driver, since skb->sk survives the redirect.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,1/2] sit: use gro_cells on receive
-    https://git.kernel.org/netdev/net-next/c/11f1fc8d0018
-  - [net-next,2/2] selftests: net: big_tcp_tunnels: run sit with checksum offload off
-    https://git.kernel.org/netdev/net-next/c/970f1447f645
+  - [net-next] netkit: Add software tx timestamping
+    https://git.kernel.org/netdev/net-next/c/a8cc5f546c9d
 
 You are awesome, thank you!
 -- 
