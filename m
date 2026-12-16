@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452488;
-	b=kHj2/ppNGsM7jdA01KeYxk2m4HpdRKUYNU+x4WVcB3NykKExb64dswR0xnmC5Yg1Saj4
-	 976PchqFRZp6WjOa+sXcPAhIGSzMSLDYI4z9u9duxzFVPUrUmSb7jyOaya6EVFbFCSI2S
-	 HmtBORMfrQXz5UaefofP3I9vK+hwh2gVNYWY8GBlldS0TrHQts3+rftDA/3G2OnvLTKgz
-	 GiUJf3uDoJwYuJtved7y2tlbbHET8je+hbBfHYtHlgxCgYtNGDRe11BT916TJWsHCje8e
-	 msE1AkaHFdq0aVO9XBu/yrUjrUlUMZGXfy/ICvAtEcZeAVQmS5y6c450j6YVe79Quuw==
+	t=1797452484;
+	b=wnHHorUJ+uP7Y6G8XLh19Uw/lpR0al69IoNPQYl2PIhLWk5Nmqvcl0gHfubQq9lMSRk6
+	 exRMymVHYqQ52dB1v9ow+sreQ23NBt3tA7mGRnrnrNTr2SW3C4vjsl96s/xCw7dAnvS4+
+	 hgh0emCUy6KLA44e9PlnyroYJK+On5vpnAFHF0bkaSkdrpMosXf4K1+xQivA2WoGzLl8C
+	 IyvoZs93fGmXr6H9JLt+FEu2LBSMbVtpKD7SA4VFBAUNUfyTqG4VkycJTkdOAA4y3AU9C
+	 4t1+aCpNUTRxOARrpKXjBXHUYR/lh7mht5rJ+FmODbjvQ6vk9woWcn9YhMKKof3x0UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452488;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=AWtTLMgk6DEYZEkcG6YBwwyE9kR3lsAC54lw74akK8c=;
-	b=eiEi0AwbY0nXdQPhD8qFx3ejLv0l7kZ4H+aRr/1+nZL5m0Q4Z80tqDqoRVf9Vtn+p0Pv
-	 42tvjAFb5MYahhOg9Kxe1K7PhYp93gspVvZj5T9ns8XnVfM2qE2p3rOIF/f3UKufstikz
-	 W+5WVDJntds0US7EHCz7/ZbapeBf3TN/CYZ+Ok0T1rAIrDUxNwkXIVIcYkZezdHk6ZWwd
-	 YWX0QdP1rFJPNs9rWR0Iu1oEewCMQ5kxet/C2aiCFjQIaVTc1bWVkRpU3PXNopDXr8hwC
-	 it2CvUwn6TcT7uT9PvWJIj3u4uraehPm83M7ZGSzYGXa8BYCfYEWYMLnzZhO6vRAu3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452484;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yaFxR2kNSTK/OMmPJPdvhbjSQnmuNlK+GB6MTV0GQpk=;
+	b=XcYwBmjmfxk+b9rWRBrWDOqIlVQcWH12fbZTyUzEFYdBxYRd3u8fCUmzq0Ec15V0Yz+5
+	 4GtpoIPuX+i2OZh2Cg+UG+pmKWfIkjq+riUyTZwvJnJILGrvVCEm68nYGoxTDUOIEtg+d
+	 LTj5SGRICS00Gij4YxdtI31nibx9MX4kO7pIvPETIp/LxuoBnewWk17348BiRhkfsc+kB
+	 HewnX0G6bkWghJA/vQekQMajuFQSLNBq99HmRbONrC8v+FIOhGnA1RqfTzSBEEB1UIDRs
+	 SVZv9JNfJyjvpCwQ9tjtWw/VMhzV5pF03WhhqFy0f8ewSuPVSCwBARJjN+aRQtQkRjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BF3PWelL;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZRGy2WJp;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zmzdr27C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98AB9606B551
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 20:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98AB9606B551
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C7460A2617;
+	Wed, 16 Dec 2026 20:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=BF3PWelL;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ZRGy2WJp
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailflow.stl.internal (Postfix) with ESMTP id 2A1A9130078A
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:21:26 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 15:21:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452480;
-	 x=1797456080; bh=AWtTLMgk6DEYZEkcG6YBwwyE9kR3lsAC54lw74akK8c=; b=
-	BF3PWelL3yMzbkTxpk7toWRep0d+n3c3KXFneeJSSM2y4aZGsGd7kBIPrO8UntmT
-	yLu4qWWxJ5uyeZUR/WaV87iLh2nrV/p/r5jbmYuu5A5gheZ2m33FdKF+VvjRsM1d
-	Deh5ZLd9+98z4Cmb3n2tQPqX4wYeUrFcwVrBA1J7BP5SQcQAv40QJYhnNacgVA+6
-	+o4BUFKuVKvpLdw/TxIwRiRrLwDyC8FLvQmR5Xcr7qXRVYSeZipD1RPwkOoE9oRa
-	rpK5n1S3DLq1Wv+t6apXCunKfN7a3Ss6c+TRfc27bDjGfhGYf+tdyYmcBxsbHaF3
-	bX1tJ0fg8wnZRCTJMTQnLw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452480; x=
-	1797456080; bh=AWtTLMgk6DEYZEkcG6YBwwyE9kR3lsAC54lw74akK8c=; b=Z
-	RGy2WJpIl5+yfmEJWyM4ohj7GGU/Jw3aAb/vHqrUIDugfR+Oma6xtIzIcMgoFm0+
-	7mWeLDGJZcwgQXSMSvgiQLfvMH9cMNDvg8Rb2dslypfOvchJYqH9OvLVS4k/nzVD
-	mrds5hF8wCFOhUBSpaaF/4MVymosreWnFRKM6FpPtZeHCbZ4wr0GIphTOoMDfJ6c
-	01UBZ4wg1HcFFdIfO312lavfltk2M7AD/XW/L75rS26vULDu3lbtXttj3QANq8o2
-	bF1nGtc2knmIaCFNvWKQl/Q0CQwuhQDP1+X+X5KIxCxy1/NDlhtsd0AraZia3vB/
-	1494y68ib7pc8vz2a5XDQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452480; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Oz8kk1JIk/XLBjv3+N0AC/RPL+5oFBcpGMiov6awF7jJniD
-	LJ9NE5NA4Mp7Jk+LQ4jdggceXiEy3RwJu9qv20TvvH4zhS/ypuyO1qY5xO2IMMmi
-	OUNAVbDTAFl5X/qy37fL50qBOJHnFF+oE8Cksn3VH60X2Jv5N1xeO+ytv55PJ/LA
-	wmSbrzFcs+jP3pJrwY6Rvn71H8tEo2TPpjd+D5OiTGkRI3Ag6R55gPgeMc8BoH/q
-	64+K68N9mo9L+ncHn5RtEZXtRRg+7aC+VawaMu5okzEnhpBhmy7IGDnlOP7WfsRn
-	HxwIMIwZ2ZeRyrLUmuyp5yR676aEyDKcwaEwQyg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:WDdoOEteYMLWbKYYxCVd0SQZSfXU6x3RjAvj+CHxdFY=:LjE9l664CH/ua9XrOhbtjpaRlS1lIkjSF4DeD9HTzUI=;
-X-ME-Sender: <xms:v_IiawVK6TjLMg_JCRcOm8Ea2BsRLaVgX1XA4rz0qjRx04onhv_l_A>
-    <xme:v_Iia_IPW9R_WG9Bo8oLWVUpQ4N4nBz-3p5CRY1GLnBnH_my5tSLxyq8DlUvz7esO
-    2pFIyswgf3E6hYQ5ywjvcuUH_psNYfidEzulSATj1sfbWPDQfV8G0dY>
-X-ME-Proxy-Cause: dmFkZTEPXjJBnWLZZeFYHLKYNRCyJ6kXWnZ7ZJqJ9sVo+WUVj+o/QyAZHyOFugVGKxfUSQ
-    1NmW/68Rgyv5xwUNT3Wmo+JxWkosPmeGiF0sIXYMu3YZ/MOZr9/OouNhFF+eBSCksgLYru
-    Xv4lUblRpyJuRdHXjmNIc3LMUrOUC+lo5l4+L8hSNpp7KQOwVkLBtYKrHVd4vMgRh1hsLY
-    Cix4SXPCOWP3EAPvJu1sHT2rfxvumzGLLqgW9ZcyMEo6vZBrWQHJlzRdu1IN5tsr+3Qb7/
-    i6KpPvl8kc2EMGIirhEtbCV4rZRM2YaZ/ANni37mROoNVmdehBE+rYFiuV7p7LsPCXJ/mQ
-    sGHaYonQmKWybr3A3gDr/Kx/YZfjQQrl531Nrse4P4bYtuF4i54vKqDBWuNzdqz4eeoWik
-    shlTNHMG6Wc/qob7/mzxQ/j16X1nm0X7mxcUMhjKkBAfvy8r3lgdPYnloVzEeqQ5KP/bQb
-    x8TKal7XKNLc++mRe/R6Aiyqxxci82crUdjvQKTdFbjSW22C8hk7ki1GJpjHigsSRz5L1Y
-    Dlpo20r2VpcRslmXaUX35kAQwkTwCraIP6IMeJVDV3h7LfTqyaLu8uYSvNcqLk0MGLGXEI
-    Kh1jeQYCcbJEIDLAlQEHeUgbnirDziWL9uiDl7RFyeIGMJZ3kc3wMjsRm68Q
-X-ME-Proxy: <xmx:v_Iia5fl-3FB1fYK6z1v39KWNV8ITVPH4Ai0_jcGWZOA5HJhh57VMg>
-    <xmx:v_Iia0agakUq7psDuAc0kxrilnEfCMgLNIQJP-hHpkTk0OGkC8iADw>
-    <xmx:v_Iia7Fv8GN8Pmyj_UHceHnd2IY5RnuaUaWqpMPq4q-75e5DXtk1og>
-    <xmx:v_IiaykyIMF9oEkzqMBob-kt2NQP7ed4AdFYoAKiiOYL73Z6ALFZ0g>
-    <xmx:wPIia7_mjvvDL3pfAARAU3aFbObCPmXkW4oktfDVLEAmpzXRT0HQC5De>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A980EB6006E; Wed, 16 Dec 2026 15:21:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zmzdr27C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5E041F01577;
+	Wed, 16 Dec 2026 20:21:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797452484;
+	bh=yaFxR2kNSTK/OMmPJPdvhbjSQnmuNlK+GB6MTV0GQpk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Zmzdr27C419BhoKJmZinv97uEIQq/px6NV1nl1pVGEob6VY+Axafo4TbCzJNeSzgF
+	 deynKE5bwPIO+CpVqH7FRuBP4M9mC+vsWca403LedypwNGRNr6IiC9Z2GjnYRnQtE9
+	 z0gEL9eifpxqKy7RirGvgvVKJbXAveweq6NvVA4ng07kLBzXq2VtP0MLTB3RtWgHmy
+	 m4lQnEphP7F3yd9+YoquthDIq4ngrAEXdL+tpNnJ6U4ZOGd0G5JUJkQO0VpU1dKhen
+	 MwKByMPKphtEdIqFLXXk/aPNzclv255laGN8Lbhs7XY3byTcRVeMsj2ta/Ohq6car0
+	 mrPsQbJVzo7TA==
+Subject: Re: [PATCH] net/mlx5e: Hash aRFS-steered packets like RSS
+From: netdev-bot+sashiko@kernel.org
+To: mkhalfella@purestorage.com
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, leon@kernel.org, mbloch@nvidia.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Wed, 16 Dec 2026 20:21:23 +0000
+Message-ID: <179745248317.3136.496094221873462193@kernel.org>
+In-Reply-To: <20261215195256.4123856-1-mkhalfella@purestorage.com>
+References: <20261215195256.4123856-1-mkhalfella@purestorage.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,332 +62,241 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ag91wvT7BWfZ
-Date: Wed, 16 Dec 2026 15:20:59 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
- "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
- "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- "Andy Lutomirski" <luto@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261216-b4-ofd-seals-v2-12-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-Subject: [PATCH RFC v2 12/15] Documentation: describe the seals of open files
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Add a document about how to add seals, who can do that, and what each of
-them covers and doesn't cover.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- Documentation/userspace-api/index.rst     |   1 +
- Documentation/userspace-api/ofd-seals.rst | 267 ++++++++++++++++++++++
- 2 files changed, 268 insertions(+)
- create mode 100644 Documentation/userspace-api/ofd-seals.rst
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
-index a68b1bea57a85..2905861025606 100644
---- a/Documentation/userspace-api/index.rst
-+++ b/Documentation/userspace-api/index.rst
-@@ -21,6 +21,7 @@ System calls
-    ebpf/index
-    ioctl/index
-    mseal
-+   ofd-seals
-    rseq
- 
- Security-related interfaces
-diff --git a/Documentation/userspace-api/ofd-seals.rst b/Documentation/userspace-api/ofd-seals.rst
-new file mode 100644
-index 0000000000000..c3204b6d882fa
---- /dev/null
-+++ b/Documentation/userspace-api/ofd-seals.rst
-@@ -0,0 +1,267 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=================================
-+Seals on an open file description
-+=================================
-+
-+A seal takes one kind of control over an open file away from everybody who
-+holds it, and still lets them use the file.  Seals are for handing a file to
-+somebody who should use it, but not change it: a log file for a program that
-+must not open it again for reading, a device for a helper that must not
-+reconfigure it, a listening socket for a worker that must not bind it elsewhere,
-+or a directory that a worker must not leave.
-+
-+Seals are on the open file description, which is what ``open()``, ``socket()``
-+or ``accept()`` create, and what ``dup()``, ``fork()`` and ``SCM_RIGHTS`` share.
-+So a seal binds every holder of the open file, including the one who added it.
-+To keep control over a file, open it twice, and only seal the one that you hand
-+over.
-+
-+Seals are never removed.
-+
-+.. contents:: :local:
-+
-+Interface
-+=========
-+
-+``fcntl(fd, F_OFD_ADD_SEALS, seals)``
-+  adds ``seals``, which are ``F_OFD_SEAL_*`` values, to the open file.
-+
-+  ``EINVAL``
-+    The kernel does not have one of the seals, or not for this kind of file.
-+  ``EPERM``
-+    The caller may not seal the file.
-+
-+``fcntl(fd, F_OFD_GET_SEALS)``
-+  returns the seals of the open file.  Every holder may do that.
-+
-+Both also work for ``O_PATH`` descriptors.
-+
-+``F_ADD_SEALS`` and ``F_GET_SEALS`` are for the seals of a memfd, such as
-+``F_SEAL_WRITE``, which are on the inode and have nothing to do with these.
-+
-+Who may add seals
-+-----------------
-+
-+A seal binds every holder, so not every holder may add one.  It takes one of
-+these:
-+
-+- being the process that opened the file
-+- ``CAP_SYS_ADMIN`` in the user namespace that the file was opened in
-+
-+So a process cannot seal a file that it inherited or received.  It can open the
-+file again and seal that, except for a socket.
-+
-+Seal a file before you hand it over.  A call that has already started when a
-+seal is added may still succeed.
-+
-+Which seals a file takes
-+------------------------
-+
-+======================  =========  ======  ==========
-+Seal                    Directory  Socket  Other file
-+======================  =========  ======  ==========
-+``F_OFD_SEAL_REOPEN``   \          yes     yes
-+``F_OFD_SEAL_FLAGS``    yes        yes     yes
-+``F_OFD_SEAL_IOCTL``    yes        yes     yes
-+``F_OFD_SEAL_ADDR``     \          yes
-+``F_OFD_SEAL_SOCKOPT``  \          yes
-+``F_OFD_SEAL_META``     \          yes     yes
-+``F_OFD_SEAL_BENEATH``  yes
-+======================  =========  ======  ==========
-+
-+Every seal also adds ``F_OFD_SEAL_REOPEN``, or ``F_OFD_SEAL_BENEATH`` for a
-+directory.  Otherwise the file could be opened again without the seal.  A later
-+kernel may prevent that in another way, so if a read-only file has to stay
-+read-only, add ``F_OFD_SEAL_REOPEN`` yourself.
-+
-+``F_OFD_SEAL_ALL`` adds every seal that the running kernel has for this kind of
-+file.  Use it if you do not trust whoever gets the file, because it also adds the
-+seals that a later kernel has.  Something that works today can fail there, so if
-+that matters more, list the seals that you need.  ``F_OFD_GET_SEALS`` returns the
-+seals that were added, but not ``F_OFD_SEAL_ALL``.
-+
-+Seals
-+=====
-+
-+A call that a seal forbids fails with ``EPERM``, no matter who makes it.  The
-+exception is a lookup or rename that would leave a directory with
-+``F_OFD_SEAL_BENEATH``, which fails with ``EXDEV``.
-+
-+F_OFD_SEAL_REOPEN
-+-----------------
-+
-+The open file cannot be opened again.  Without this, whoever has a descriptor
-+can open the file through ``/proc/self/fd``, and only the permissions of the
-+inode decide how.  For example, that makes the read end of a pipe a write end.
-+
-+The seal forbids:
-+
-+- using ``/proc/pid/fd/N`` as a path, such as for ``open()``, ``truncate()`` or
-+  ``chmod()``, and with ``O_PATH``, too
-+- using the descriptor with an empty path, such as for ``openat()`` with
-+  ``O_EMPTYPATH``, or for ``execveat()`` or ``linkat()`` with ``AT_EMPTY_PATH``
-+- ``move_mount()`` of the descriptor, which would give the file another name
-+- ``PR_SET_MM_EXE_FILE``, because ``/proc/pid/exe`` opens the file again
-+- ``FUSE_DEV_IOC_CLONE`` of the descriptor
-+
-+``stat()``, ``readlink()`` and ``access()`` with ``F_OK`` still work, and so
-+does opening the file by its name.
-+
-+The seal does not cover:
-+
-+- ``/proc/pid/map_files``, which needs ``CAP_CHECKPOINT_RESTORE``
-+- ``/dev/tty``, if the file is the controlling terminal
-+- ``open_by_handle_at()`` with a handle that somebody already has, and
-+  ``XFS_IOC_OPEN_BY_HANDLE``, which needs ``F_OFD_SEAL_IOCTL``
-+- ``BPF_OBJ_PIN``, DRM leases, and what fanotify and FUSE passthrough open for a
-+  task with ``CAP_SYS_ADMIN``
-+
-+Programs that open ``/dev/stdout`` or ``/dev/stderr`` fail if it is sealed.
-+
-+F_OFD_SEAL_FLAGS
-+----------------
-+
-+The file status flags except for ``O_NONBLOCK``, the owner and the signal of the
-+open file do not change.
-+
-+The seal forbids:
-+
-+- ``F_SETFL``, if it would change ``O_APPEND``, ``O_ASYNC``, ``O_DIRECT`` or
-+  ``O_NOATIME``
-+- ``F_SETOWN``, ``F_SETOWN_EX`` and ``F_SETSIG``, and the ioctls ``FIOASYNC``,
-+  ``FIOSETOWN`` and ``SIOCSPGRP``
-+- taking a lease, a delegation or a dnotify watch, which can change the owner
-+  and ``O_ASYNC``
-+- giving a pipe to autofs, which turns on ``O_DIRECT``
-+
-+Giving up a lease that was taken before still works, and resets the owner, the
-+signal and ``O_ASYNC``.
-+
-+F_OFD_SEAL_IOCTL
-+----------------
-+
-+Only these ioctls still work:
-+
-+- ``FIOCLEX``, ``FIONCLEX`` and ``FIONBIO``
-+- ``FIOQSIZE``, ``FIGETBSZ`` and ``FS_IOC_FIEMAP``
-+- ``FIONREAD`` for a regular file, a pipe, a socket or a terminal
-+- ``TCGETS``, ``TCGETS2`` and ``TIOCGWINSZ`` for a terminal, which ``isatty()``
-+  needs, and which fail with ``ENOTTY`` for other files
-+
-+All others fail, including those that a later kernel adds.  So does
-+``IORING_OP_URING_CMD``, except for a socket, where it stands for socket calls.
-+
-+There is no way to allow single ioctls.  For example, a shell needs its terminal
-+without this seal.
-+
-+F_OFD_SEAL_ADDR
-+---------------
-+
-+A socket stays bound, connected and listening where it is.  Add this seal when
-+the socket is set up.
-+
-+The seal forbids:
-+
-+- ``bind()``, ``listen()`` and ``connect()``, also with ``AF_UNSPEC``
-+- sending to an address, so a datagram socket has to be connected
-+- ``shutdown()`` of a listening socket
-+
-+The sockets that ``accept()`` returns have the seal, too.
-+
-+The seal does not cover:
-+
-+- the route and the source address, which need ``F_OFD_SEAL_SOCKOPT``
-+- SCTP, and the groups of TIPC and netlink, which need ``F_OFD_SEAL_SOCKOPT``
-+- protocols that use ioctls for this, which need ``F_OFD_SEAL_IOCTL``
-+- the addresses in what raw and packet sockets send
-+
-+F_OFD_SEAL_SOCKOPT
-+------------------
-+
-+The options of a socket do not change.
-+
-+The seal forbids:
-+
-+- ``setsockopt()``, except for ``SO_DEVMEM_DONTNEED``
-+- ``getsockopt()`` with ``SOL_SCTP``, which can also connect a socket or split
-+  one off
-+- sending control data other than ``SCM_RIGHTS`` and ``SCM_CREDENTIALS``, so
-+  ``AF_ALG`` and the TLS record types of kTLS do not work
-+- ``MSG_DONTROUTE``
-+- changing the owner of the socket, which routing rules can depend on
-+
-+The sockets that ``accept()`` returns do not have the seal, because whoever
-+accepts a connection has to set it up.
-+
-+The seal does not cover KCM, PSP and the sockmaps of BPF, which take a socket by
-+its descriptor.
-+
-+F_OFD_SEAL_META
-+---------------
-+
-+The metadata of the inode cannot be changed through the open file.
-+
-+The seal forbids:
-+
-+- ``fchmod()``, ``fchown()``, ``futimens()``, ``fsetxattr()`` and
-+  ``fremovexattr()``
-+- ``file_setattr()`` and the ioctls ``FS_IOC_SETFLAGS`` and
-+  ``FS_IOC_FSSETXATTR``
-+- ``F_SETPIPE_SZ``, ``F_SET_RW_HINT``, ``FS_IOC_WRITE_STREAM_SET`` and
-+  ``F_ADD_SEALS``
-+- taking a lease or a delegation
-+
-+The mode that the file was opened with still decides about the rest, so whoever
-+may write to the file may also truncate it.
-+
-+The seal does not cover other ioctls that change the inode, such as
-+``FS_IOC_ENABLE_VERITY``, which need ``F_OFD_SEAL_IOCTL``.
-+
-+F_OFD_SEAL_BENEATH
-+------------------
-+
-+Lookups that start at the directory stay beneath it, as with ``RESOLVE_BENEATH``
-+of ``openat2()``, and fail with ``EXDEV`` otherwise.  This goes for all calls
-+that take a directory descriptor, such as ``openat()``, ``unlinkat()`` or
-+``statx()``.
-+
-+If a rename or a mount races with ``..``, they do not fail with ``EAGAIN``,
-+unless the caller passed ``RESOLVE_BENEATH`` or ``RESOLVE_IN_ROOT`` itself.
-+
-+A directory that is opened through this one gets all of its seals, and lookups
-+that start there stay beneath *that* directory.
-+
-+The seal forbids these, because nothing would keep the lookups that come after
-+them beneath the directory:
-+
-+- ``fchdir()`` and ``fchroot()``
-+- ``open_tree()`` and ``move_mount()``, with the directory or with a lookup that
-+  starts there
-+- ``open_by_handle_at()`` with the directory as the mount
-+- making the directory an overlayfs layer with ``FSCONFIG_SET_FD``
-+- following ``/proc/pid/fd/N`` to the directory, which fails with ``EXDEV``
-+- moving a directory into or out of it, which fails with ``EXDEV``
-+
-+It also forbids ``mount_setattr()``, with the directory or with a lookup that
-+starts there.  So a detached mount that is read-only stays so for whoever gets
-+it.
-+
-+``execveat()`` of a script fails with ``ENOENT``, because the interpreter could
-+not open ``/dev/fd/N/script``.
-+
-+The seal does not cover:
-+
-+- absolute paths, the working directory, and other open files that the task has,
-+  even of the same directory
-+- ``open_by_handle_at()`` with any other file of the filesystem as the mount
-+- ``XFS_IOC_OPEN_BY_HANDLE``, which needs ``F_OFD_SEAL_IOCTL``
-+- what fanotify opens for a task with ``CAP_SYS_ADMIN``
-+
-+What no seal covers
-+===================
-+
-+- the file offset and locks
-+- system calls for special kinds of files, such as ``epoll_ctl()``,
-+  ``timerfd_settime()``, ``bpf()``, ``pidfd_send_signal()`` and ``setns()``
-+- what a netlink socket asks of the kernel
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] When CONFIG_MLX5_EN_ARFS is enabled, mlx5e_init_nic_rx() sets
+  MLX5E_RX_RES_FEATURE_ARFS from the Kconfig option alone.
+- [Low] mlx5e_get_pf_num_tirs() now adds MLX5E_RX_RES_NUM_ARFS_TT (4)
+  TIRs per channel to the PF reservation whenever CONFIG_MLX5_EN_ARFS is…
+- [Low] mlx5e_rx_res_rss_set_rxfh() and
+  mlx5e_rx_res_rss_set_hash_fields() call…
+- [Low] The commit message describes a long-standing, user-visible
+  defect: aRFS rules for steered mlx5e flows are repeatedly expired and…
+
+--
+
+net/mlx5e: Hash aRFS-steered packets like RSS
+
+This commit adds aRFS TIRs, one per channel and per aRFS traffic type.
+Each one points to the channel's direct RQT but hashes like the default
+RSS context. aRFS rules now point at these TIRs, so steered packets keep
+the same skb->hash they had on the RSS path. The new TIRs follow changes
+to the RSS key, hash function, symmetric setting and hash fields, and to
+LRO, and they are counted in mlx5e_get_pf_num_tirs().
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> index 8520394705448..efba2d1bf53ec 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
+
+[ ... ]
+
+> @@ -261,8 +328,15 @@ int mlx5e_rx_res_rss_set_rxfh(struct mlx5e_rx_res *res, u32 rss_idx,
+>  	if (!rss)
+>  		return -ENOENT;
+>  
+> -	return mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> -				  res->rss_rqns, vhca_ids, res->rss_nch);
+> +	err = mlx5e_rss_set_rxfh(rss, indir, key, hfunc, symmetric,
+> +				 res->rss_rqns, vhca_ids, res->rss_nch);
+> +	if (err || rss_idx != 0 || !(key || hfunc || symmetric))
+> +		return err;
+> +
+> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+> +	for (tt = 0; tt < MLX5E_RX_RES_NUM_ARFS_TT; tt++)
+> +		mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+> +	return 0;
+>  }
+
+[ ... ]
+
+> @@ -292,7 +367,13 @@ int mlx5e_rx_res_rss_set_hash_fields(struct mlx5e_rx_res *res, u32 rss_idx,
+>  	if (!rss)
+>  		return -ENOENT;
+>  
+> -	return mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
+> +	err = mlx5e_rss_set_hash_fields(rss, tt, rx_hash_fields);
+> +	if (err || rss_idx != 0)
+> +		return err;
+> +
+> +	/* aRFS TIRs hash like rss[0]; keep them in sync. */
+> +	mlx5e_rx_res_arfs_tirs_update_hash(res, tt);
+> +	return 0;
+>  }
+
+[Severity: Low]
+Should the return value of mlx5e_rx_res_arfs_tirs_update_hash() be passed
+back to the caller here and in mlx5e_rx_res_rss_set_rxfh() above?
+
+Both callers ignore it and return 0. As a result, ethtool -X and ethtool
+-N rx-flow-hash report success even when the aRFS TIRs were not updated.
+
+mlx5e_rx_res_arfs_tirs_update_hash() can fail in two ways. The first is
+a builder allocation failure:
+
+    builder = mlx5e_tir_builder_alloc(true);
+    if (!builder)
+        return -ENOMEM;
+
+This returns without a warning, and no aRFS TIR is updated.
+
+The second is an mlx5e_tir_modify() failure on one channel. The loop
+keeps going, so some channels end up with the new key, hfunc, symmetric
+setting or fields, and others keep the old ones.
+
+In mlx5e_rx_res_rss_set_hash_fields(), mlx5e_rss_set_hash_fields() has
+already committed rss->rx_hash_fields[tt] and the indirect (and inner)
+TIRs. Nothing rolls those back if the aRFS update fails.
+
+Would the affected channels then hash differently from the RSS TIRs? That
+would bring back the skb->hash mismatch and the rule add/expire churn this
+patch is meant to fix.
+
+The existing mlx5e_rss_set_rxfh() also ignores the return value of
+mlx5e_rss_update_tirs(), so this matches the local convention. The new
+comment, however, says the TIRs are kept in sync.
+
+[ ... ]
+
+> @@ -516,12 +666,18 @@ mlx5e_rx_res_create(struct mlx5_core_dev *mdev, enum mlx5e_rx_res_features featu
+>  	if (err)
+>  		goto err_rss_destroy;
+>  
+> -	err = mlx5e_rx_res_ptp_init(res);
+> +	err = mlx5e_rx_res_arfs_tirs_init(res);
+>  	if (err)
+>  		goto err_channels_destroy;
+
+[Severity: Medium]
+Should a failure to create these optional aRFS TIRs make
+mlx5e_rx_res_create() fail?
+
+mlx5e_init_nic_rx() sets MLX5E_RX_RES_FEATURE_ARFS based only on the
+Kconfig option:
+
+    if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
+        features |= MLX5E_RX_RES_FEATURE_ARFS;
+
+So mlx5e_rx_res_arfs_tirs_init() creates 4 * max_nch extra TIRs up front,
+which is up to 1024 with MLX5E_MAX_NUM_CHANNELS = 256. This happens
+whether or not the device can do aRFS.
+
+mlx5e_build_nic_netdev() only adds NETIF_F_NTUPLE to hw_features when
+flow_modify_en, modify_root, identified_miss_table_mode and
+flow_table_modify are all supported. NTUPLE is also off by default, and
+it is removed from hw_features again if aRFS table creation fails.
+
+In addition, mlx5e_get_max_num_channels() does not limit the NIC
+profile's max_nch by log_max_tir.
+
+Suppose one of these CREATE_TIR commands fails, for example because a VF
+or SF hits its TIR limit, or because of a firmware error:
+
+mlx5e_init_nic_rx()
+  mlx5e_rx_res_create()
+    mlx5e_rx_res_arfs_tirs_init()
+      mlx5e_tir_init() fails
+    goto err_channels_destroy
+
+The NIC netdev then fails to come up, where it loaded fine before this
+patch.
+
+mlx5e_rx_res_get_tirn_arfs() already falls back to the direct TIR when
+the feature bit is clear. Could init clear MLX5E_RX_RES_FEATURE_ARFS and
+continue instead? Alternatively, could the feature be set only when the
+flow table caps allow NTUPLE?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
+> index 6baffc76de3a0..f66419411a57d 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
+
+[ ... ]
+
+> @@ -588,7 +600,9 @@ static struct mlx5_flow_handle *arfs_add_rule(struct mlx5e_priv *priv,
+>  		       16);
+>  	}
+>  	dest.type = MLX5_FLOW_DESTINATION_TYPE_TIR;
+> -	dest.tir_num = mlx5e_rx_res_get_tirn_direct(priv->rx_res, arfs_rule->rxq);
+> +	tt = arfs_get_tt(arfs_table - arfs->arfs_tables);
+> +	dest.tir_num = mlx5e_rx_res_get_tirn_arfs(priv->rx_res,
+> +						  arfs_rule->rxq, tt);
+
+[Severity: Low]
+This isn't a bug, but the commit message describes a long-standing,
+user-visible defect: aRFS rules point at the direct TIR, which hashes
+with INVERTED_XOR8 and no hash fields. The patch has no Fixes: tag.
+
+Is this meant for net or net-next? If it is a fix, should it carry a
+Fixes: tag for the commit that first pointed aRFS rules at the direct
+TIR?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> index 30f1eaba06a11..0d06c2ab9fd7c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+
+[ ... ]
+
+> @@ -6375,11 +6377,17 @@ mlx5e_calc_max_nch(struct mlx5_core_dev *mdev, struct net_device *netdev,
+>  
+>  int mlx5e_get_pf_num_tirs(struct mlx5_core_dev *mdev)
+>  {
+> -	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering)
+> -	 * and 1 set of direct TIRS
+> +	int nch = mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
+> +	int tirs_per_ch = 1;
+> +
+> +	/* Indirect TIRS: 2 sets of TTCs (inner + outer steering).
+> +	 * Per channel: 1 direct TIR and, with aRFS, 1 aRFS TIR per aRFS
+> +	 * traffic type.
+>  	 */
+> -	return 2 * MLX5E_NUM_INDIR_TIRS
+> -		+ mlx5e_profile_max_num_channels(mdev, &mlx5e_nic_profile);
+> +	if (IS_ENABLED(CONFIG_MLX5_EN_ARFS))
+> +		tirs_per_ch += MLX5E_RX_RES_NUM_ARFS_TT;
+> +
+> +	return 2 * MLX5E_NUM_INDIR_TIRS + tirs_per_ch * nch;
+>  }
+
+[Severity: Low]
+Does this reserve aRFS TIRs in the only mode where this budget is read,
+even though none are created there?
+
+The only user of mlx5e_get_pf_num_tirs() is mlx5e_rep_max_nch_limit():
+
+    return (max_tir_num - mlx5e_get_pf_num_tirs(mdev)
+        - (num_vports * REP_NUM_INDIR_TIRS)) / num_vports;
+
+That function only runs when representors exist, which means switchdev
+mode.
+
+In switchdev mode the PF runs the uplink rep profile.
+mlx5e_init_ul_rep_rx()->mlx5e_init_rep_rx() creates the rx_res with
+features set to 0:
+
+    priv->rx_res = mlx5e_rx_res_create(priv->mdev, 0, priv->max_nch,
+
+So MLX5E_RX_RES_FEATURE_ARFS is never set, and no aRFS TIRs are created.
+NTUPLE is also disabled in switchdev mode.
+
+The budget therefore reserves up to 4 * nch TIRs that never exist. When
+the TIR budget is the limiting factor, each representor's channel limit
+drops by roughly 4 * nch / num_vports.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215195256.4123856-1-mkhalfella%40purestorage.com
