@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797447391;
-	b=CmTN+YUUabNwuuFHzITPTR2qWYu8M+OSsbGcSf7qNyOReessX3Qd+F586KTZMlLw9WKH
-	 LlBJTxjmeDVkmbBS2sdmakTQCUWjU/ngswIIQvQCAo3OxKr78V2S8eFtvWFm1sj05dqX8
-	 RYps/xtMybvi9MXkcrIem0Jejtl82IQfPsRN3rUrZxy0AovM0si+Zqqr1dD1AxkQNeTRD
-	 U8O88UHXNP0h4OtOjQfKAQTph3aqP/vp0uIP1FXZLDT8teBh/2kSwJeHE75lSC+V6PlpZ
-	 xXhabJzKa58drEKeheN86bjGRBBvPoR8fRRidf89A12qNWmXN0XCewVQCySBVEOIhjA==
+	b=JH0qTQJGIPVJEXDWYtNKlzCF4GABzBz0Kv8j9RR9kV61OlHaD96PPu0eCwwd4Aea7iVc
+	 B4jqyeHNl/yn9IeOzBHeyMfV97PK97fdrJrTxPe+BMXZJvm6syhr22nfT0bthkuMIWbcG
+	 mqgLDlrnYoCyYxotBDEbRgUJPERVzk5mRSc8xZLfTu0rRDtiQIzmhmRBPfBXKZHqv7EDc
+	 N2M2y8dz6BQFny4R7ZLSG6sLGWhfGbNNAJPX2n32szNTYX0Z9+RAsW9ko8KC7siPPvrqx
+	 +MWzaRmWvTOssKG7ScWoJaefNdRUDWgxeaC4M4B6cDFGHDtXg9/myILonP1gLUaAWEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797447391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+j5g/HXB4KfZUplskat4PK5PhICPpX24o9LkPqSM1VU=;
-	b=pPPzDdURSPRixmsWWgIf6xuJRcssEkOelEqTr5iZ0i2CoC8TyjK/5EzYEKvZToGpCtmX
-	 E4nCMNSun9szwyPzcQZ2zC4Rs71igqr7jjlLtu0aIsLX+QLOkqe8hzb5QKTldCQnWDyu5
-	 9zz9N5i+aBXXe4XGPcKWTIvf5lnkt31mTBs30CRwa7ZX2kP49Skb/kMis3EfhVWRqCVjV
-	 RZ7keiBekXyQHgGCbh+TF3Sfmoo/VNRdE4ZsVSebJerCRHb6xr6n8H7wpCizlEAcRGBVq
-	 TIuff0O9SWA12Wh+OLMHWzEbgjDpGF/VsHlYI4XLC2FQZXG/p/B9HO3IjdlDu27YzCw==
+	bh=6mffhUChzA8Mch3XYHT1eUNNiuwhbH4BLkw56jJr8y0=;
+	b=YTPE54B7OlbK0+sWGvZo4EArNCT2+y+K6LJ/WL7Bqy3RBS9rwFi3c7SsTTMxD/nYR485
+	 iUYzHobObZAfEAGX4SDbZ7tsNGmJ0F+gfj7GQjflLXNh1TezuQP/37xCihIt9i0kVY++d
+	 zFuMQsvpWvJ7aYlamHKl8LR0DCX5zGkDtDs3sStuV8mxMrQexStSPEkdbWt9MtVOJIH/A
+	 JT17iDk18K2yG+NISpDfWXtsEZm8EYirRLAZ1PPqgPAdt5K7qYbGIXZYLYHxKaygNnzlp
+	 nL2JFVpQ48jCsqHJgdtWrCc/eEOCY6oNQ+NoB4QpDC73h5XALzkyJiLW6IpkRUSCtcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=t0.technology;
 	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=NxNmyJ+2;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Wn3XT76p;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE991606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE991606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC09606A6AE
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC09606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=NxNmyJ+2
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f052ae3c86so13096875ad.1
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:56:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Wn3XT76p
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f47a86637fso13648935ad.1
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:56:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797447390; x=1798052190; darn=vger.kernel.org;
+        d=t0.technology; s=google; t=1797447391; x=1798052191; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=+j5g/HXB4KfZUplskat4PK5PhICPpX24o9LkPqSM1VU=;
-        b=NxNmyJ+2LUGqLUPixVc1ZbbeMMYLT7Y6jTyvfA5WBZDihOZRYrxGzcsiq5X7fXLUsY
-         4X/kff1+D3Fkj1qhQbvcfJREPAcUd8iHMPjxuoIWbieIFuKBJSZFch0UO1tfvSZn/Tap
-         Fikm21xHTZQDh9KZiQ5a4Pv8my4JRbUZig+R57DY6XUc0JPdWNmc8FJakkymaJ81mp2e
-         BTVqq3Snqnt9fxCyF+ZOun6pVR6enng+4gcMAOA95WpnyG5dbDmbKlk3DBIpP/bn/SQQ
-         wrsEgDP3JrFk4EQnrs4lyFyOlX9h4iC0MzEMhNoOBtTxvLZ8OkU7nS5fWGo4LAKNGL7k
-         wXtQ==
+        bh=6mffhUChzA8Mch3XYHT1eUNNiuwhbH4BLkw56jJr8y0=;
+        b=Wn3XT76pRW62Td21rtbZysily+TG6vUthHxIq/z8UP+b0ZQ6S0pdrzPd7Ca7Jv+7v4
+         +ZKOlrklfU25aTN2M0QFKGYLLePVa68NbPhm8Hadzi9pJsrJhQ7ZuwWk98V9917kNXTB
+         a1Mt2MzM0p4WGMLLvFDOaHNG9pYyiTZmAC5Ke1rd3xpEUrwgbwEhRwuQXLGDTFoIrO7K
+         9zOSlQMzpYzpSWwPlxZElG8B6N/krJWlGnXTMOas++5/nTK2/WqxcluM5akoXca2iKEI
+         SxNpCn1VFKCUKKKl9wXwJfo6LWBajcr8zX2IvDln4N4Wkh/6nVU6JCmhDUIRePMplqA/
+         ZLQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797447390; x=1798052190;
+        d=1e100.net; s=20260707; t=1797447391; x=1798052191;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=+j5g/HXB4KfZUplskat4PK5PhICPpX24o9LkPqSM1VU=;
-        b=v/YzwUXPNSmAsl6zrJmWj4npQfgVjROls/kPWeAr7Ptar39BbxxI519Wup5Mzhs37r
-         x7fcHwBPGhtotITb4n29iAJJPUdPZSuvrWwLWXYGUx6bKaAMtMS3AE2tngyBFB74u5sb
-         PcKX048pKCROuyeGkOyjmBcCtT4c+n7EzIx9RCs7xnXiPZQquOIc1JAS1oE89jFYxrKg
-         GjbfhRSRX/+FghYXT/ERHE2ye/NffYD4uFpzhZRKS/wg18StBUq7w38mqIW0ULMHyylP
-         yQtPTOUEzD8kaylV5uJBoP/h4YMyfXWQguo78DbZG5QYXvOap1MX5KaagnfCKr+bL2qE
-         q/6A==
-X-Forwarded-Encrypted: i=1; AL+hErH/q3u4REp3Xz29K+rvi04MsqgMOFOPw9CQC56B10+j6uZDd7MxYm4xTzMIUuzONIDG28xgYqQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFIXYYvH1HsjYS6dpad3BP851nj0KFWMfg6Rv6hETcdFjgiXHA
-	MSzMpU08k8mp1nl2nm/7JIDjyC1LogAWqEYExXP8qfNkeiS0FYPJhaXFelTdS3NDmDM=
-X-Gm-Gg: AZFdTZc6fVcQL6Kuz+BGCNtkm1SsVmAv/tS6fLFrWD8+mE1N7yHrjjf1Pxdm6pJPDYr
-	JIkPefB5wfAU4dZzpkMSq7v1bQGJxw80hJSzlXq9nY0GNpOWLU/zbz66Hg2aFEmh6INMxXuJg60
-	mpJfbyuM5zfTLPVAeSW+CVW/1qdi/YsF6DEK7WTNsS/2ECSMrlpXLctZYxDEoXIfWzKTg8x5gD+
-	Vy4ROhq6DqkwAixgw7jPTLq6BTqC0lLzMrTqYNE8VXNwHjO0NBwQjBieoFH/PUOnfskQfaUKnAN
-	O0BtxklqqCW+08stWz9SqPhyGkyA75hd1nGd4uP1OQNlHJTe4wxPEiFni0RLuExlQ9p88znzp8b
-	MOVIOUmCfBKEf8cFExaHcxJ2Hro3s+zjPlXJIvVhT+djvIRDJzMaHzPs63g/Lq0dKg+hyeo8DH0
-	UFf2j1+f+HJ2Gdbbs/5v5CPjcX7gecFpqGsvxWVe4MEdDO6i6//nN9J+IqkvizY9sHgGmvF5Hdj
-	YVfKanzV+3z84Uy9X64eSfCY7cFA4FQxM+LiNBpOsgMPyz8n8/4cGaEMAU3UMhm8LEqulOl3snK
-	RU+MYtYgMYSSjB+WYq1ww3IILDICnWw+xW41YWYcZuhU+7fq7Xmt2Yu61riyo30b+OWEPnyD6WI
-	oYvdMG4r2ACBSbQ==
-X-Received: by 2002:a17:903:228a:b0:2f5:1af0:36f5 with SMTP id d9443c01a7336-2f52121eabemr33606985ad.15.1797447390055;
+        bh=6mffhUChzA8Mch3XYHT1eUNNiuwhbH4BLkw56jJr8y0=;
+        b=CwUSEp7D6T6ccqE8rK+rCGyAiBjOclv6Rs/mYEPLeM+hPqVgL1rTOZGkHZJ1tqpTAS
+         PsWyItpGvK9mtSvNaEuS0Exg5jzB7LOIhpovr6KYVMcaBJ2mf/g3QEpemLCUek0+prMi
+         aP/H2JPa5XbjrC1cjnQCC26ZJgxemwAH+59PXNNIi4uhbuSB6etyD04q1NGwkmrPycmw
+         z/h5FfjHqDzWuXruRKFmykckHxI+P6cUnEeSQKnE8ILoV7Hd920nzAszar8zB2VECWwZ
+         LE9VNolUPHlUNROIwLh3O4f496nRqRk89S3fZ59OE2FwjbMbDO8cu/EEVNvV8qkw7Xbi
+         6yGQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKpFSUdODxxNh7FQ7r0UZuA1v2gYGzyD/kiGX7HczuaZ/nDaINkPB4nD3sKCHSTnmIwBKbYqQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlOeye2bsZ9XCyQJwiDW2pLW37NW525VHGv5C9EY5OfoVltuln
+	HkU0605TMUhHRXhyoWkB5dkrp9P8NBqRo1Jy4zFESLkq/uSp4ccavzNuzasOSzFZyqc=
+X-Gm-Gg: AZFdTZdSpkMAZXE1P3SZZFCJQwt1y+CX0aDxWL89QbyS+B3GurEqlWf6OiD5THCzZ87
+	AJKQ5gmnUp2B2dkrfG9mZ+iN6Qjav1+L6Kzpkf4tdMeya96gr4M51GTzVtMw0i7kfS92T+ZRGU8
+	UiLorq+waO6/8+CDrJCFmPS7V2+E9IumIa3CFw3f4Sw0srlmLgnMEFVP9Yl68BBKzcr9TEAQtu+
+	KmobnRFKOetu7SoaEyVe4dlNrpuEF2jVgucO5LhNNvbLTPagLai5/cOdnhfSNiC0FH/OTl5LKqL
+	JjF8pJd7n6btghEpkiYVYXonUfVeosYmVYr2tSEYW1y35xwlYczl5Hx0mtwhEmh3GtJILP/ktKb
+	LBA4Wg2gwVJ+WIrLtUkcvpPFTJOmmF3hA8spY4u+IiZ2YiILnkC/VTJZuPgp0H0mIis6+QvWSyE
+	xKGF1SktdZ8sglGtURkoPXfnGAI/cTrma25M3C/O2JW9MZlXlfN11NF0bnYukZjZi97W/2KvTpb
+	OcF5xxA6pEkzHul7n2FJsIOGKFdYEcThDKjlhSrQcCIn0OvE/14r4c5Reiju8oyUO85gp3NXXbP
+	rJuW1iA8suCtx2XcXBIn5ajlKDdoehDPdmPkI6bp7FM4kQ6JI8tZx+y4CrAb1k1iF2z6EKTV0s2
+	JNd02qAwsfsmwfg==
+X-Received: by 2002:a17:902:d4c1:b0:2e4:adb3:c776 with SMTP id d9443c01a7336-2f51f42a25dmr38784695ad.24.1797447390701;
         Wed, 16 Dec 2026 10:56:30 -0800 (PST)
 Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm53914515ad.39.2026.12.16.10.56.29
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm53914515ad.39.2026.12.16.10.56.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:56:29 -0800 (PST)
+        Wed, 16 Dec 2026 10:56:30 -0800 (PST)
 From: Graeme Smecher <gsmecher@t0.technology>
 To: gsmecher@t0.technology,
 	bpf@vger.kernel.org,
 	netdev@vger.kernel.org
-Subject: [PATCH bpf 6/9] igc: free the frame copy when XSK zero-copy XDP_TX fails
-Date: Wed, 16 Dec 2026 10:56:19 -0800
-Message-ID: <20261216185622.5655-7-gsmecher@t0.technology>
+Subject: [PATCH bpf 7/9] gve: free the frame copy when XSK zero-copy XDP_TX fails
+Date: Wed, 16 Dec 2026 10:56:20 -0800
+Message-ID: <20261216185622.5655-8-gsmecher@t0.technology>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216185622.5655-1-gsmecher@t0.technology>
 References: <20261216185622.5655-1-gsmecher@t0.technology>
@@ -101,40 +101,31 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
-and releases the original. If igc_xdp_init_tx_descriptor() then fails,
-the copy is leaked. Free it.
+and releases the original. If gve_xdp_xmit_one_dqo() then fails, the
+copy is leaked. Free it.
 
 Compile-tested only.
 
-Fixes: fc9df2a0b520 ("igc: Enable RX via AF_XDP zero-copy")
+Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path for AF_XDP zero-copy")
 Cc: stable@vger.kernel.org
 Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
 ---
- drivers/net/ethernet/intel/igc/igc_main.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index 1fb5f3cbe93c..2afcf31af695 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -2487,6 +2487,7 @@ struct igc_ring *igc_get_tx_ring(struct igc_adapter *adapter, int cpu)
+diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+index b4dbfb1ba39b..a2dce3f01e2a 100644
+--- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+@@ -669,6 +669,10 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
+ 	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+ 	spin_unlock(&tx->dqo_tx.xdp_lock);
  
- static int igc_xdp_xmit_back(struct igc_adapter *adapter, struct xdp_buff *xdp)
- {
-+	bool zc = xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL;
- 	struct xdp_frame *xdpf = xdp_convert_buff_to_frame(xdp);
- 	int cpu = smp_processor_id();
- 	struct netdev_queue *nq;
-@@ -2504,6 +2505,11 @@ static int igc_xdp_xmit_back(struct igc_adapter *adapter, struct xdp_buff *xdp)
- 	txq_trans_cond_update(nq);
- 	res = igc_xdp_init_tx_descriptor(ring, xdpf);
- 	__netif_tx_unlock(nq);
-+
 +	/* With zero-copy, xdpf is a copy and the XSK buff is already released */
-+	if (unlikely(res) && zc)
++	if (unlikely(err) && rx->xsk_pool)
 +		xdp_return_frame(xdpf);
 +
- 	return res;
+ 	return err;
  }
  
 -- 
