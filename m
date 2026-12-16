@@ -1,59 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421924;
-	b=SKtT0JbzeU/2YQkqf/8jWxAlbFTzLcnsmRczO9/ctIS2mv+uFyne6VUDr6fJurajjvaU
-	 VumqiSvTIlojHpNH2V5OZSDldz8NnG0LXBnXqcHkhDLUZxSc+a5nOyk/owMPFcUsAbdyE
-	 Fh+/CidoXDCd/Oih6lFq4B4+llNkxTPFBiaWuBZ9DGQUDLgfsia8QtQuLAijJHdXr6wFW
-	 7p551fdBeZkCiUOGIWqMk3o8B0QKzqI4bHTxOLoqHNSwrD8YkVlXr/GVF1mnes7YM4Vuv
-	 9zFB17Xs4gjHWZNZZ6CVbAf0TPy85dDVmDiEMEGCmbP388BNghJQ6pU55DBqFvFZqdA==
+	t=1797421969;
+	b=DzVUaMElKWopt222baU2UkkvBmQRNj3CBdVUtyetklHBZ3ILpYvA932qAaZjdMdtzXTO
+	 PJCMxDzs4zWb9b1CWIHHmAvNCfpLWUVABkOuMbROJ+22oJaL9pSVDFVdUc+8haT58Z0sZ
+	 mLD3uSVV+9Gwwn2onW+9NLxC4dcRvkcN11OnR4KwviI1eCqA+50IWZU9FY7pFPzmoJf95
+	 zTQFmX7/BNp0uaKZtPbneTYX6RkqvRA+/91Ou59hqAssOHmGfFMFuuQ0y30SvrcZ8Hj4+
+	 cl31NoU3JIO46FdKkzJ+eVRVlFAW8oy6grou6V5vHYjYkzMnV185R7H2vHIFTpy1tdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421924;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XX1E7CvQXmC4WlHI2kvigSYV22QNAotGYlyuI0Vc9TA=;
-	b=BgXJ432R0+rajbvlGuLn42O7UV4/PLoCAJnK1hw1c7RoWZLvkc8rlMmI4+SojvbLFXBA
-	 eX1EcsNVPcn9ESbQ5KzMsp/4dhxqjlMikU1ZyiVTWnV77APiiLXB4dM+KuRo9vZey+K58
-	 i3W6iLVqKZ/++VZXsJ/jKPcs8F2CCvX3EbUs3Tlh0smnzZ9CX4VCBweVDZpmSdfflq8uC
-	 rRcxNDidPxYzpPtsyGL4v5mmhXodzcbsjb8+Jk1McOLdyOnNH10xs9eu3mPCurEiW4P/u
-	 znXpd6qJ4qQ3r4R3mROdBzXCpMF2FxewLs06fGla6QLPrZhCxsecrmcdJkcQ19Nf+5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421969;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=iaKYoBOC+onYjjRnz7Rrx9I1ElDWaUiZTcISb5L6dDU=;
+	b=HdOrHV99axsb8sHj5QVnGdgc2GT7zrhuQDxp8bxGoiQJkqDjYX2hH/bo/R/yZYZNYdX4
+	 jm+kN8tI28YnjccmqWvC+WpBV+CvG6CAwr3kjNPPLD+NVGgC+4zcVgLfTCjxYDxlXY9f8
+	 C8nVEA9ttEX8VbhkXGl+rCFE/t5fHSe8NmHc9ZpS7yo9Ylj2CjMpYk0oD5AkXL+ReByWi
+	 yIAo08zA8EUcbsswv/233WAC5kO3E6Csf4DQ8seuGOE5HMrUsU98G6obpoUy6xG40bZx3
+	 ZVmUpb1Vv6zM9EyXLQ9NPQVWOi9g5kZdZMV9YsDEWeMjeA0CR6JALYLF2Zrk63sMJNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH6X+KCw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I+TKAmKF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g7I36opH;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A9A606A31D;
-	Wed, 16 Dec 2026 11:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C57606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C57606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH6X+KCw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6DA71F00936;
-	Wed, 16 Dec 2026 11:52:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421924;
-	bh=XX1E7CvQXmC4WlHI2kvigSYV22QNAotGYlyuI0Vc9TA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SH6X+KCwc8+tgmxQPFZR2f2rSNYph6Z5kiPMKZLwKwEcqMFSGQqWbbEjYvvZlumFd
-	 Ez1Za4JIdNTNdBCcnP7wc13s4Gc6csn+17R3kIeQr8fnhhq7HE3bRb2WoaJ0d9knJa
-	 AH+9W40rglyTJjYzLOkI1NwqeAztGtpAUaoKxFuzk/s+5NysWLaPWBKTku0DKT8a5Y
-	 RrTcJt3wT9bu/pOhSLxj+UHjbFvvNR+8yLw5AbKVT48jR6DQnRHCZqUmXWdYguPm7t
-	 QZqzfEPZAJagI5QTPAUrNIsiUAhiJLYxYY+50S3kgJ3tr49ZgWpelIBFMecYdkGEB6
-	 lPFMxLvQ7lS2g==
-Subject: Re: [PATCH] net: pse-pd: do not re-enable the PI being disabled
-From: netdev-bot+sashiko@kernel.org
-To: daniel@makrotopia.org
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, chad@monroe.io,
- john@phrozen.org
-Date: Wed, 16 Dec 2026 11:52:03 +0000
-Message-ID: <179742192325.3136.16516908261951189350@kernel.org>
-In-Reply-To: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
-References: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I+TKAmKF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g7I36opH
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbDkA088768
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:52:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	iaKYoBOC+onYjjRnz7Rrx9I1ElDWaUiZTcISb5L6dDU=; b=I+TKAmKFyGBLSqz+
+	PCeZ2Hyk/ovYVyCXo3G9+5F3ngcgeJMoFcUvzZP+3IzSX3XnMNnjhesmEB7Yv+nA
+	quXY6K3buWJ9ex+/xZOyCjFa53FwFOF+jco8wqHv2YW8jS/Mg61CTQzj+aoIhCB1
+	V6UKmj/45hfa05aXcN+pWvzkyjVnLxgvuHk43/on8xc9oUzS4g57ViSeT7gIizc5
+	A/kGHuIIQAPIj82Ym46ozTOyNsHlTxs17GA9WSbvLNgTui0y57dXu5badKlEnxbB
+	R+3AVF0qHqgJUuHQrnUVR7UsN195FlgA3V4+QF33tUK07s/iyamBSZILcRPSd49A
+	N5cDyA==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs2g3q-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:52:48 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-56033a7dc23so2310181cf.3
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 03:52:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797421967; x=1798026767; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iaKYoBOC+onYjjRnz7Rrx9I1ElDWaUiZTcISb5L6dDU=;
+        b=g7I36opHX/d1GQZLvW/Danjs0dC0wnlyKcGsDaEg6UuIbSYCfzzIKczohrzIyvueO5
+         BYJ+f8SCnVnlJGD9I2u6nuxuuYbXQ8ueg5zhbn2hp7/s3Ut94XDC+488Jz4QMCmkSiNH
+         gXQYaatPyB80IfAU3bk0AcVvjaXk1WB+1V9OlxnqobfVD4eXGoCYsdAjUq7H0oVDdbX8
+         Q7FYuPs082Yx5x3OOFvAtAUqNuIbC1q52EFabzbstPIzo+a3e5GdwZhdPT3y1mhKSR3o
+         xRcE/QEjEZ8hTD2Wh2XUSxoKoryyGPxiA+QEFlSSCQJeLheyIAhlmVbAiZu3DrFNAblb
+         /PTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797421967; x=1798026767;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iaKYoBOC+onYjjRnz7Rrx9I1ElDWaUiZTcISb5L6dDU=;
+        b=IWyaAn6TtW3cd+lx1B7XaJu57jDT4yitRNZd8LTh1fGHmdvXSdN/4PMIPkAdxfEuv9
+         KhgZF5/+zXpRFXNlk+gZeGFSNrrktSA6CoYnU5FN515X3rIAMnspQnwwdJU8UhNNiHqV
+         rhKS2MJh+PcPlOMvynoZVCYKmjy+tM+BhAmTlfa4CAMepkDXu6axr320/8Uu1y8OLF1Z
+         xj7WAncGokwniEPBHnaMwCfkxzDtDVJTGGrrw7gGln6T2sSrXHRLyH2mSJm0cg6rwrEZ
+         TRh2epQGhUNF9NrDNTQHWnQ0QRHtnf71FB+nH4G5SBmx0n74Tf+2ioCQzYJhSqfTlHgK
+         /olg==
+X-Forwarded-Encrypted: i=1; AL+hErFirf3BWMEBfvJt+jRuOYiugJJkMXQw7YF5OKNpgRiQnBvOzP9y+qejCeVID/12nR9GEZclfwM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3RDJHRRlsO4O1dKiGoyuQexsR0uXWUXjO5SdhB40wcrJDpoY1
+	a+WsGzjz27JbtyKuinTMP5ciGNtrVGoafwXu6hIB0WqF4sMPKkM2EgmXjuKGa1uc1Up+VDJ2x08
+	ydD0KqiXm8VgxfcGlGemsOlvFfMGkxV/HAhRawNFKMeyMWI7qbmqUaGXvcKk=
+X-Gm-Gg: AZFdTZf0NLeXDNZFADJQONnYiCcvKMV0iusG+EutANNrkLiMFP9jhL0eBOnnW4Dbfzc
+	SPlCEDVMDPFRL+eglEXqqVqolDIYnC/K7+bXRnbbCKFdG0GIVV045V3cUXh4BeBXle3MX1WG/9U
+	sPuUaAfgay9eINLU3dk5m4SfjJK1/dga2Zl4hILNZkT8YrP9XwUfMCgtladu3pzil6qk+c3Zuc5
+	4lB0fBrlkCk9mYZKZPGi7DUD2+dVskWPfpO3ebwz9Og6FI31A8e3iHyMz+eLHyzSFSlrcWvKc1W
+	IBAwBtd3ufIXST6U930LdICZ6dSxO0H1UCn+cajMmy7EtDzvyxW1crdhPXrABCwl0+xRKP9djSU
+	D1CNQw33NmlEzu2Eti3XFR9mbKXE0Pq5jr5c3kWdJ4b8m3ItahD6KGEVnRh/eXT81azCZmsGzOS
+	7fZ9VHxQ==
+X-Received: by 2002:a05:622a:4d8a:b0:55f:142a:f097 with SMTP id d75a77b69052e-5603dd0d5efmr56652011cf.2.1797421967396;
+        Wed, 16 Dec 2026 03:52:47 -0800 (PST)
+X-Received: by 2002:a05:622a:4d8a:b0:55f:142a:f097 with SMTP id d75a77b69052e-5603dd0d5efmr56651431cf.2.1797421966772;
+        Wed, 16 Dec 2026 03:52:46 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805651f22sm1801650a12.8.2026.12.16.03.52.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:52:45 -0800 (PST)
+Message-ID: <a813a0f9-080b-44f7-b9c6-7d4b5474db76@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:52:42 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,224 +116,97 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] arm64: dts: qcom: add Monaco Draco AC SoM
+To: Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+        Khalid Faisal Ansari <khalid.ansari@oss.qualcomm.com>,
+        Dipa Mantre <dipa.mantre@oss.qualcomm.com>,
+        Sravani Tella <tella@hu-tella-hyd.qualcomm.com>,
+        Monish Chunara <monish.chunara@oss.qualcomm.com>,
+        Ajinkya Inchure <ainchure@qti.qualcomm.com>,
+        Kishor Buchi <kbuchi@qti.qualcomm.com>
+References: <20261126-monaco-draco-v3-0-0b603afa1328@oss.qualcomm.com>
+ <20261126-monaco-draco-v3-2-0b603afa1328@oss.qualcomm.com>
+ <48b1e361-abb5-467a-a9d9-1bd70d923c3d@oss.qualcomm.com>
+ <3e69ddec-b96f-4c3d-b299-c92bfc1bb645@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <3e69ddec-b96f-4c3d-b299-c92bfc1bb645@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b227b90 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=OAvgZSiY35_3xJJdquQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: HDBNTHGHn44ekhnD6sH_PKJI5s3iIfke
+X-Proofpoint-GUID: HDBNTHGHn44ekhnD6sH_PKJI5s3iIfke
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NyBTYWx0ZWRfX4wuoMKzT1tMl
+ iOVDCksmPYau3CwUfWKJt0aV75yVPek5gLdupyOkOS0FuBAZ5HJEdXLtk4FxMRv9LxNZljtR1R3
+ LG2FXiLYKJk0vWaWMIIysN3s5gEhCBI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NyBTYWx0ZWRfX0wyWI59zaSMd
+ yYpEcDDeiX7IjXb1FJDwZhUtJ/FvJ+T/YktDPOxmpjUssYV0x/76byH0HJoADMadrF8OJFHjfCx
+ CeBKrR/jKdcAC8nXxyUoF1WtEKQf1VBnPGbqLD/jwBh9lnrK8RU5GaqueUxlB3LB5At0pQ8wF6H
+ DC5dukTSoPQFDc6MVpJ5UhAtqnGbLjlsZSuah2PMSI4L39bR+kokFcv+FpfhHiYqu1yr1kOhxmV
+ k6O2Vsau2KuE4CXDqy+9VwVu2BTT5Fa3LXQTBTn3uP/GJpe/2rGnfBdFkeD1a1yha4R5E8j/SAd
+ J+F+ssu3hAn6AKDZzoPQKjH+G5aGMZ8UhXva8JFP1qxC3MjC+qLwLyfjI2AylAG75eF4KGq4+h1
+ jMo0M+XHKrxpRe2rEkPr57e4xIS0b1Z0Lmg6M/NxlxlwyNqcl0656ej2YS0QWcN1vje0qKH1abi
+ s73cDGfYugYAmXJ5/Gg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160047
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/10/26 7:53 AM, Faruque Ansari wrote:
+> Hi Konrad,
+> 
+> On 03-12-2026 05:55 pm, Konrad Dybcio wrote:
+>> On 11/26/26 11:34 AM, Faruque Ansari wrote:
+>>> Introduce the device tree for the QCS8300-based Monaco Draco AC
+>>> SoM. The Monaco Draco AC SoM is a compact compute module integrating
+>>> the QCS8300 SoC, two PMM8654AU PMICs, eMMC, UFS storage, an Adreno
+>>> 623 GPU, USB and UART interfaces, designed to mount on carrier
+>>> boards.
+>>>
+>>> The initial SoM device tree includes basic support for:
+>>>
+>>>   - RPMH regulators for two PMM8654AU PMICs
+>>>   - QUP firmware paths (qupv3_id_0/1)
+>>>   - Remoteproc instances (ADSP, CDSP, GPDSP) with firmware paths
+>>>   - Console UART (uart7, serial0) and secondary UART (uart6, serial2)
+>>>   - eMMC storage
+>>>   - UFS storage
+>>>   - USB1 in peripheral mode with HS PHY and QMP SuperSpeed PHY, and USB2
+>>>     with HS PHY
+>>
+>> Why does the SoM DTSI limit the mode to peripheral? And what happened
+>> to USB0?
+> 
+> Thanks for the review.
+> 
+> There's no usb_0 on this SoC. QCS8300 instantiates only two DWC3
+> controllers — usb_1 (usb@a600000, SuperSpeed-capable) and usb_2
+> (usb@a400000, high-speed only) — both defined in the SoC dtsi
+> (monaco.dtsi), with the numbering starting at 1 as on the existing
+> qcs8300 SoC DTSI. "USB1 and USB2" therefore covers both
+> controllers the SoC exposes, nothing was dropped.
 
-Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
+Got it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+What about the other question?
 
-- [High] The single-PI skip in _pse_pi_disable() does not protect PIs
-  that are shed one after another in one budget sweep.
-- [High] The skip argument only applies at one level of
-  pse_pw_d_retry_power_delivery(), but the retry can call itself again…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the retry
-  inside _pse_pi_disable() can enter power delivery a second time for…
-
---
-
-net: pse-pd: do not re-enable the PI being disabled
-
-Under software power control, _pse_pi_disable() retries power delivery
-in the PI's power domain right after turning the PI off. This patch
-passes the PI being disabled to pse_pw_d_retry_power_delivery() and
-skips it, so that an admin disable or a disconnection does not power
-the PI on again.
-
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index a5e6d7b26b9fd..ae2fdb86d7f4e 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-
-[ ... ]
-
-> @@ -359,7 +361,7 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
->  		int prio_max = pcdev->nr_lines;
->  		struct netlink_ext_ack extack;
->  
-> -		if (pcdev->pi[i].pw_d != pw_d)
-> +		if (pcdev->pi[i].pw_d != pw_d || &pcdev->pi[i] == skip)
->  			continue;
-
-[Severity: High]
-The skip only applies to this one invocation of the retry. Can a nested
-retry still power on the PI that is being disabled?
-
-pse_pi_disable(A)
-  _pse_pi_disable(A)
-    pse_pw_d_retry_power_delivery(skip=A)
-      _pse_pi_delivery_power_sw_pw_ctrl(B)
-        pse_pi_allocate_pw_budget_static_prio(B)
-          pse_disable_pi_prio()
-            pse_disable_pi_pol(C)
-              _pse_pi_disable(C)
-                pse_pw_d_retry_power_delivery(skip=C)
-
-The nested retry does not skip A. A->admin_state_enabled is still 1,
-because pse_pi_disable() clears it only after _pse_pi_disable() returns:
-
-	ret = _pse_pi_disable(pcdev, id);
-	if (!ret)
-		pi->admin_state_enabled = 0;
-
-A still has isr_pd_detected set and is off in hardware. As a result,
-pse_pi_is_admin_enable_pending(A) returns true and A is powered again.
-
-Here is an example with a 30W budget:
-
-  A: prio 0, 15W, on
-  B: prio 1, needs 25W, pending
-  C: prio 2, 10W, on
-
-1. Admin-disabling A frees 15W.
-2. B's 25W request fails, so C is shed.
-3. The nested retry enables A (15W).
-4. B still fails, and the outer retry turns C back on.
-5. pse_pi_disable() sets A->admin_state_enabled = 0, but A is still
-   delivering power and still holds 15W of budget.
-
-The disconnection path in pse_set_config_isr() looks the same.
-isr_pd_detected is cleared only after _pse_pi_disable() returns:
-
-		ret = _pse_pi_disable(pcdev, id);
-		pcdev->pi[id].isr_pd_detected = false;
-
-so a port with no PD attached can end up powered.
-
->  
->  		if (!pse_pi_is_admin_enable_pending(pcdev, i))
-
-[ ... ]
-
-> @@ -470,7 +472,8 @@ static int _pse_pi_disable(struct pse_controller_dev *pcdev, int id)
->  	pse_pi_deallocate_pw_budget(&pcdev->pi[id]);
->  
->  	if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[id].pw_d))
-> -		pse_pw_d_retry_power_delivery(pcdev, pcdev->pi[id].pw_d);
-> +		pse_pw_d_retry_power_delivery(pcdev, pcdev->pi[id].pw_d,
-> +					      &pcdev->pi[id]);
-
-[Severity: High]
-Does skipping only the current PI cover the budget shedding path?
-pse_disable_pi_prio() disables every hardware-enabled PI of a given
-priority in a loop:
-
-	for (i = 0; i < pcdev->nr_lines; i++) {
-		...
-		ret = pse_disable_pi_pol(pcdev, i);
-		...
-	}
-
-Each pse_disable_pi_pol(X)->_pse_pi_disable(X) runs the retry with
-skip=X. PIs shed earlier in the same sweep are still admin_state_enabled,
-still have isr_pd_detected set, and are off in hardware. The retry powers
-them back on and uses up the budget that was just freed for the
-requester.
-
-Here is an example with the static strategy and a 30W budget:
-
-  b: index 0, prio 2, 15W, on
-  a: index 1, prio 2, 15W, on
-  c: prio 0, needs 30W
-
-1. b is shed, and its retry changes nothing.
-2. a is shed, and its retry (skip=a) turns b back on.
-3. c's next regulator_request_power_budget() fails, so c gets -ERANGE.
-
-The result is that the highest-priority port stays off while a
-lowest-priority port is powered.
-
-The ISR classification path has a further problem.
-pse_set_config_isr() sets isr_pd_detected before calling
-_pse_pi_delivery_power_sw_pw_ctrl(c). This means c is also pending in
-each of these retries and is re-entered recursively. With the same
-setup:
-
-1. Shedding a re-enables b.
-2. c recurses and sheds b, which re-enables a.
-3. The cycle repeats.
-
-If the driver's pi_get_admin_state reports enable and disable right
-away, can this recursion keep going until the kernel stack overflows?
-
-prio_max in pse_pw_d_retry_power_delivery() does not limit this. It is
-declared inside the loop body, so it is reset on every iteration.
-
-The commit message says:
-
-  A later retry is stopped by a different check from the newly added one:
-  the PI's admin_state_enabled flag, which is cleared under the same lock
-  before any later retry can run. Hence the skip argument only has to
-  cover the time inside _pse_pi_disable() before that flag is cleared.
-
-On the shedding path no flag is ever cleared. The "later retry" can also
-be the next _pse_pi_disable() in the same sweep.
-
-Would it work better to skip the retry in _pse_pi_disable() on the
-shedding path? The callers could then retry after they have updated
-admin_state_enabled or isr_pd_detected.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Can
-this retry start power delivery a second time for the PI whose budget
-request caused the shedding?
-
-pse_set_config_isr()
-  isr_pd_detected = true
-  _pse_pi_delivery_power_sw_pw_ctrl(A)
-    pse_pi_allocate_pw_budget_static_prio(A)
-      pse_disable_pi_prio()
-        pse_disable_pi_pol(B)
-          _pse_pi_disable(B)
-            pse_pw_d_retry_power_delivery(skip=B)
-              _pse_pi_delivery_power_sw_pw_ctrl(A)
-
-A is admin enabled, has a PD detected and is off in hardware. The nested
-call therefore requests pw_req, sets pi->pw_allocated_mW = pw_req and
-enables A.
-
-Control then returns to the outer loop in
-pse_pi_allocate_pw_budget_static_prio():
-
-	while (regulator_request_power_budget(pi->pw_d->supply, pw_req) == -ERANGE) {
-		...
-	}
-
-	pi->pw_allocated_mW = pw_req;
-
-This loop requests the budget again without checking whether A was
-already enabled. If the request succeeds, pw_allocated_mW is overwritten.
-pse_pi_deallocate_pw_budget() frees only one pw_req, so is pw_req lost
-from the regulator's pw_requested_mW for good?
-
-Here is an example with a 45mW budget:
-
-  B: prio 1, 30mW
-  D: prio 0, 15mW
-  A: prio 0, requests 15mW
-
-1. B is shed.
-2. The nested request succeeds (30mW used).
-3. The outer request also succeeds (45mW used).
-
-Powered ports only use 30mW, so 15mW stays lost until the driver is
-reloaded.
-
-If the second request fails instead, the outer loop sheds more PIs than
-needed. It then returns -ERANGE even though A is already powered.
-
->  
->  	return 0;
->  }
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel%40makrotopia.org
+Konrad
