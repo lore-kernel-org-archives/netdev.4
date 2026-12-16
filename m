@@ -1,60 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418392;
-	b=K4M8FOI/16eCtei85MkIPZz6tIyOuAWIQpfe9OJOf3xOHEzc/8lLB9Qi0/RvVo2fxxZv
-	 BMQefv5e8VqkOLKMdqcfhCvbfeIOKTLVE4VAMZ4ws8/07yygrFbKMhzYhA1L1mfVNbiWN
-	 kaWyJXCOiSJCl906zMK+nAWV/jhzc0Tyo6ARBzn2o7BEoeRzgRTLZc4RVVZXrHeRg+q8g
-	 4DYAA297kHuRNDlASrpJP82zV6pWk0MkdQpnXYHJeqfDuUzeoF9KWnKalgV+8jkSWWh7O
-	 xbzQWkgLPv6EUM97MGTDj7Mxp/xB4RYTkc7tGjmvKyCVEGU5em/l80sLst1wnHVv9Bw==
+	t=1797418464;
+	b=yZ+rLmYrJeJSQ96Xz/Rh2qoz/7uOJtMsi9QBuICAECky8zk+1HAoH/MwkHyGIhDsEhQJ
+	 Z9bjpvY9EpuhHKZzIKnw7CZFgjDjyqsYM7mgT6ZAbKnmNYeQQTTGtsB7jUEqa4tF0xOvg
+	 tf87gWRbfRuN1eUHp5ORjdlx9SKvcsdXyCbp9BawDnkRe/YNwmhmHvYJsFUzPWDjkenUM
+	 WexMQTIe/+/Z/P90gItZkAOX/fSfUKUtkDpN/0lzKBPNenaVHwhZ2xs0UKjsxOeQqF3Rq
+	 54NHScHFB83WjKOOTQ4E/oc5NeE5upUjclKl7j9JIlRSdT+NjsuNRae8taz/yy3wZFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418392;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=efRCJ/ySpiZuQQI72h/9BKSYa3dhSlzlYO0RqfVl0Y4=;
-	b=H8AcEgdbjhCUipswE0NIdHI34CvDpdRc0zpND/n+yONF577fVDu0NE7WV7tqlJUK4XY0
-	 aF9eY+DCzuPKCz+s5pohZDiLooQa9BUHSQxaBnDpAI6EIupP5+XYzibAkaKgAd5ZYeYCt
-	 g7Igxg46diCeNraVg7Aj3NIOuEReaQ6NP+UHOjSncKZn5Wpj0PEVtATIqTLLCbZ5tRdT0
-	 +YEq44oisVlZO3amfAPxbq7YpTrh/wZvrBGifUpEQRScYbgktpcDjuWbKgoFVtOqBrGhI
-	 goakix2tWbrxvgDwbBMZtavBvm6j4Mn6h8qQhq+LZyDyHn6gnSTCR3kgRXiju/A25xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418464;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=4SacRyL+ELsbfXiOXS4khiYYdAq9GGPygttD+b0mU3k=;
+	b=kYNUPdzvuJxkCGaKkJBw1W5h4tIMmU+R9GGIn5IFkiLn5Bl5pyjrMBKpbS0NLuKfhwt5
+	 Ai1ZDYRFSGrEh12swymbobexMkQ8hTAWrbPfN2Jb5BKLWLqsKTVAwVepYvGzuYFUxlPAc
+	 ssJCH0ZnHCP4DYazGQAblCOQ1IzbXcxRTorG5Bi1/agN5YwRzk/+ZIrT1MpDPW9Rf0L4H
+	 A31BuSu6PwIWbR1t/dGPy8cetKiIxKv5swEXPVEWtm/o1O3/jXC/Ff/zYRKTLSM/My4pm
+	 +16qvB7mqRJ2FGe/zIydOKHXRzyGdXiWIgnk7yYaLGik+jFh4uzbjqP1P7CWvJax8pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMQQaYia;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xqfz2zVa;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBA5606A33C
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AEA606A329
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 10:54:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78AEA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMQQaYia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4101F00936;
-	Wed, 16 Dec 2026 10:53:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418392;
-	bh=efRCJ/ySpiZuQQI72h/9BKSYa3dhSlzlYO0RqfVl0Y4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hMQQaYiaajWnJK4hR4vJMgON1scmM9dhhz6iUAZzRBOKPfve4TtWBn/Vfdw+LOW+9
-	 c65MZNOiy5yM30uSHOsj9nYnI2//n9DI4W4lz6uErtB5/4Nml//B5pf2fgP5+34M50
-	 pFZolhAFcyZa6W8ffGR7UOqNSDrcAnfyhXMdlEftvQUExSXP82eUKY1kws1JlJfFDS
-	 6vxdKepYXQ98uviu0YZUhs7+7rkxD198hucvN3GDgz6dCM/13sUgkSju0JslnuhkTc
-	 XKIeHobJY/DE0rBPP1AweFiumYAQpxiao/ObjSMrmr0LDAVjDJsCIPGJx+elMactl5
-	 vm5CIeUdcV2VA==
-Subject: Re: [PATCH net-next v2 8/8] selftests: tc-testing: cover failed
- changes that must not commit
-From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jiri@resnulli.us,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, vladimir.oltean@nxp.com,
- fejes@inf.elte.hu, shawnq1@163.com, victor@mojatatu.com
-Date: Wed, 16 Dec 2026 10:53:10 +0000
-Message-ID: <179741839089.3136.11295270890567064863@kernel.org>
-In-Reply-To: <SER-FAOP.v2.r0.20261215052557-8@mojatatu.com>
-References: <SER-FAOP.v2.r0.20261215052557-8@mojatatu.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xqfz2zVa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797418461;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=4SacRyL+ELsbfXiOXS4khiYYdAq9GGPygttD+b0mU3k=;
+	b=Xqfz2zVaXsQ2LmV0LwIfKVMs+0FI/2IfTqWWYcgjK10WT8TOLd+X0Z/TGCZ5IJE+Oaoyke
+	RXOXgldUBLHWOH7Gtpxp/8OCkTl2n2sPRnvjkr+UFuONVZV0HIH+FYsvdBzpslSxOUiljk
+	Zq1g0oaUyoDCtIR7e3r6CoeRx2v9Up8=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-632-gsKiq7EhOtWtfdNk_EJo2g-1; Wed,
+ 16 Dec 2026 10:54:08 +0000
+X-MC-Unique: gsKiq7EhOtWtfdNk_EJo2g-1
+X-Mimecast-MFC-AGG-ID: gsKiq7EhOtWtfdNk_EJo2g_1797418439
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1DED01800351;
+	Wed, 16 Dec 2026 10:53:59 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B400E1800447;
+	Wed, 16 Dec 2026 10:53:53 +0000 (UTC)
+Message-ID: <00de570b-a087-4a6a-b2c0-140f2096b586@redhat.com>
+Date: Wed, 16 Dec 2026 11:53:52 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,119 +71,129 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device
+ driver
+To: Willem de Bruijn <willemb@google.com>, Petr Oros <poros@redhat.com>
+Cc: netdev@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Jani Nikula <jani.nikula@intel.com>,
+ Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+ Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+ Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261207120849.1074905-1-poros@redhat.com>
+ <willemb.22ba7af449c65@google.com>
+ <20261215095452.3030986-5-poros@redhat.com>
+ <willemb.29c24fa1ebc7f@google.com>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ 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
+In-Reply-To: <willemb.29c24fa1ebc7f@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/16/26 02:32, Willem de Bruijn wrote:
+> Petr Oros wrote:
+>> On Mon, 14 Dec 2026 19:55:52 -0500, Willem de Bruijn wrote:
+>>> Please address or rebut Sashiko's unanswered findings, in
+>>> particular the High-severity built-in device collision in
+>>> dpll_device_get() (patch 1/14), the THIS_MODULE dpll_priv type confusion
+>>> (patch 7/14), and the configfs cleanup races in patches 2/14 and 13/14.
+>>
+>> They are answered now, each in reply to its review mail.
+>>
+>> The findings on patches 1 and 7 are one, two built-in drivers with the
+>> same clock id share a dpll_device. I ran it and it does happen. It
+>> comes from the key of the DPLL core though, and a clock id set by
+>> userspace is in the tree already, zl3073x has a devlink parameter for
+>> it. It needs root writing the clock id of another device on purpose. I
+>> would leave the series as it is.
+> 
+> The only concern with this is that until now this requires two hardware
+> devices, while this series opens it up to pure software. And with that
+> no doubt to syzkaller reports.
+> 
+> LLM analysis:
+>    Because dpllsim lets userspace pick any clock_id in configfs with zero
+>    hardware—and Petr's follow-up adds a second built-in-capable driver
+>    (netdevsim DPLL) that also takes userspace clock_ids—any built-in kernel
+>    (monolithic builds, allyesconfig, syzbot) can hit this collision
+>    trivially. Fixing dpll_core to match owners by KBUILD_MODNAME (which is
+>    always distinct even when =y, e.g. "dpllsim" vs "zl3073x" vs "ice")
+>    eliminates the bug across all DPLL drivers; adding depends on m to
+>    DPLLSIM avoids it for dpllsim alone in one line.
+>   
+>    A 1-line change matching other in-tree test/stub drivers (I2C_STUB,
+>    SPI_LOOPBACK_TEST, TEST_ASYNC_DRIVER_PROBE)
+> 
+> I'm not opposed to a small follow-up to avoid a full respin just for this.
+> WDYT?
+> 
+>> The two in the selftests are windows I keep. On patch 2 the order the
+>> review suggests has a window of its own, in which a signal leaves a
+>> device of the run behind, I tried both orders. On patch 13 the removal
+>> by name is there for a killed worker, which cannot report what it
+>> created.
+>>
+>>> Has this series received feedback from DPLL maintainers yet?
+>>
+>> Yes. Jiri Pirko asked on v1 why configfs and not debugfs, and gave an
+>> Acked-by for the set on v2 [1]. Ivan Vecera reviewed v2, v3 and v5, and
+>> over those versions every patch got his Reviewed-by. I dropped the tags
+>> again from each patch that the AI review rounds changed afterwards, so
+>> v7 carries only his Reviewed-by on patches 5, 7 and 9. Vadim and
+>> Arkadiusz have not commented so far.
+> 
+> DPLL maintainers: since we're not at v7, a re-review would be
+> valuable.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Will do it... although I'm only official reviewer (not maintainer).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Ivan
 
-- [Medium] Test 85b3 in tools/testing/selftests/tc-testing/tc-
-  tests/qdiscs/taprio.json can pass on an unpatched kernel, depending on…
-- [Low] The commit message says 'Each case needs CAP_NET_ADMIN in a
-  network namespace (unshare -Urn is enough)'.
-
---
-
-selftests: tc-testing: cover failed changes that must not commit
-
-This adds tdc cases for the fq, fq_pie, htb, fw and taprio change paths.
-Each case sends a request the kernel must reject, then checks that the live
-state was not changed by the failed request.
-
-Link: https://sashiko.dev/#/patchset/SER-FAOP.v1.r1.20261210035509-8@mojatatu.com
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v1.r1.20261210035509-8@mojatatu.com
-
-> Each case needs CAP_NET_ADMIN in a network namespace (unshare -Urn is
-> enough); no traffic is required.
-
-[Severity: Low]
-Does this hold for the new taprio case 85b3?
-
-Its setup writes to /sys/bus/netdevsim/new_device and its teardown writes
-to /sys/bus/netdevsim/del_device. drivers/net/netdevsim/bus.c declares
-these with:
-
-    static BUS_ATTR_WO(new_device);
-
-That makes them write-only files owned by root in the initial namespace.
-Root inside an unprivileged user namespace created with unshare -Urn cannot
-write them. So 85b3 would fail in setup instead of reproducing the bug. The
-case also needs CONFIG_NETDEVSIM.
-
-The other four cases only use the nsPlugin-provided $DEV1 and $DUMMY
-devices, and the claim seems to hold for them.
-
-Could the message mention the netdevsim requirement for the taprio case?
-
-> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
-> index cd19d05925e40..a30e158802c7b 100644
-> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
-> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/taprio.json
-> @@ -328,5 +328,28 @@
-
-[ ... ]
-
-> +        "setup": [
-> +            "echo \"1 1 8\" > /sys/bus/netdevsim/new_device",
-> +            "$TC qdisc add dev $ETH root handle 1: taprio num_tc 3 map 2 2 1 0 2 2 2 2 2 2 2 2 2 2 2 2 queues 1@0 1@1 1@2 base-time 1000000000 sched-entry S 01 300000 clockid CLOCK_TAI"
-> +        ],
-> +        "cmdUnderTest": "$TC qdisc change dev $ETH root handle 1: taprio max-sdu 0 111 0",
-> +        "expExitCode": "2",
-> +        "verifyCmd": "sh -c '$TC qdisc change dev $ETH root handle 1: taprio sched-entry S 01 300000 clockid CLOCK_TAI && $TC qdisc show dev $ETH'",
-> +        "matchPattern": "tc 3 map 2 2 1 0 2 2 2 2 2 2 2 2 2 2 2 2.*max-sdu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nfp E E E E E E E E E E E E E E E E",
-
-[Severity: Medium]
-Can this case pass on an unpatched kernel, depending on timing?
-
-On a running software taprio, taprio_change() only publishes the new
-schedule as the admin schedule and arms the hrtimer:
-
-    admin = rcu_replace_pointer(q->admin_sched, new_admin, lockdep_rtnl_is_held());
-
-The admin schedule becomes oper later, from advance_sched():
-
-    if (should_change_schedules(admin, oper, end_time)) {
-        switch_schedules(q, &admin, &oper);
-
-taprio_dump() emits the per-TC entries only from the oper schedule:
-
-    if (oper && taprio_dump_tc_entries(skb, q, oper))
-
-and taprio_dump_tc_entries() prints sched->max_sdu[tc], which belongs to
-that schedule.
-
-On an unpatched kernel, the rejected "max-sdu 0 111 0" change leaves
-q->max_sdu[1] set to 111. The change in verifyCmd then builds a new admin
-schedule with max_sdu[1] set to 111. If tc qdisc show runs before the
-hrtimer switches schedules, the dump still shows the old oper schedule's
-all-zero max-sdu, and matchPattern matches. The test would then pass, and
-the claim in the commit message that the cases "fail on an unpatched
-kernel" would only hold some of the time.
-
-Tests 39b4 and e8a1 in the same file call
-./scripts/taprio_wait_for_admin.sh before verifying. That script carries
-this comment:
-
-    # The taprio architecture changes the admin schedule from a hrtimer and not
-    # from process context, so we need to wait in order to make sure that any
-    # schedule change actually took place.
-
-Should verifyCmd run ./scripts/taprio_wait_for_admin.sh $TC $ETH between
-the change and the show? Since that script uses jq, the case would also
-need "dependsOn": "echo '' | jq", as 39b4 and e8a1 have.
-
-> +        "matchCount": "1",
-> +        "teardown": [
-> +            "echo \"1\" > /sys/bus/netdevsim/del_device"
-> +        ]
->      }
->  ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-FAOP.v2.r0.20261215052557%40mojatatu.com
