@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797391658;
-	b=fA+MhkL/FNki97+Qj9C/osYdxS8gqK8gm7mh0glPP+rtEhVzo+sTjHm1H+n6KoYtYtjM
-	 KZveg6F/Kz/HAk9qr0USs8FDbSrYTImnJcMYZ/uZRH5UogVznrrck5BIxcDm1lbRuo+oF
-	 kbrIwtzthbIvR6EG5D2HchWGI34FSH2qdqc1VI9EPGPEqsLJ6LSU9KYvbHfgaQcPVdZSs
-	 nLPslXCwkvVgG19WoyYz4YN7DAudhvtXM48WSKN8pEFCCo19/LLajh1d9a681VJSp/T3O
-	 R6VMBUTHNtyHnq4+nllkA6z/V9hyEBtdXO6knRlcGJSBO+vhbLx16C4iYAhJf2WqhQA==
+	b=aC7m1qY0891lp+b7aA0r1R99Qx32mR1AF/Md/8GHV9x4LUyP8qtc4XiOEinvK561UXrK
+	 XzmkXHIv5Gm8NmqNpfr0EXXels1M+3Kcj/4JFO8+034eDUA8cgzl9dH3JtEPHdhAE50Lf
+	 bcA3ArePuQPIfitJIWzdyiHRYQCachL65qnAFID+hpSTYNRloSMdfSggBMWA5GhzdciHA
+	 Y4E+BzHB8T989hoSDPJaVzTE3CD5ZZsYzU04Z1A0YtzcP45RjFUnVJFq0JyWiKOKJ4vAM
+	 Bk5fJxEx4GVQOOq/s+Oq0mSF0KC0sV4frFVxzQLDLvHImBpGdo3bO2YBq3uUyMGHksA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797391658;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=x43h0W5q7lBurgRIfOmL9T2IGIMMSXii085vN04n+T4=;
-	b=r8Mzd46M68j6GfRAVB6nd3LskpRY8US6ZkMEMI2YglIyES/yACZ4keVbVzIOr+P+aAWV
-	 CxUvn6gBCTew5VpGti+2xp8iKMAnS+wWdpUxdnbCSu35+BUsDi654vq69YXjUcIjDdjee
-	 iFjvT7AbrSWEgeFd2AR1l2xtksSFE+XbRP7BsCpgrmWhNuuelx6B9nQI/OFxZOqzTbKJo
-	 9YX5mM7WRPASlr3vsHzcG8BJLLCwhIbLCc2uhT5ikgEYDikgpqii6/ky8aCMNtMlVhSX3
-	 bILXUp89YiCF88jAqUxHg02SjfeDWKaLqUwpgAVQFJjYgUHuks6UylBji8z0E9V/vnA==
+	bh=9vHX6cgeLV3qK2JYeticM59eNIXLM10E2Tv8p5sj7oM=;
+	b=Cvns3j9WqAJldPtLaGRnn3XlE4AYYnYhKBWbpRs5eADuBUcC7y+r/CBI85hKJZtU7a0c
+	 saUG67fSR2Cmliwz9hTTNldNG4qcT4eNw4y0S0rxUVYy1tThCBfFd8DZIPOawAy/h0s4K
+	 kyq3/ysVKdwwg0hvwmhoRHborxXaSN+90BXVrOs2PnTbVGq3ttGPWALQdQxJGD7RmgHu9
+	 L5t7hqVCnhPXlD3MJiqp7iD+75jo1iC9zfGB8h2hASjyICWSrP9RXPHS3ht203ZTf74+L
+	 ZKRySmB717EdXnBgF1g36aq2Vhc4DQusChnjk1gjZDl0MaUU78/A2yXC82HatQvCK1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nWJQRL18;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AvmAx34y;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A350F606A321;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B09606A322;
 	Wed, 16 Dec 2026 03:27:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A350F606A321
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B09606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nWJQRL18
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AvmAx34y
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=x43h0W5q7lBurgRIfOmL9T2IGIMMSXii085vN04n+T4=;
-	b=nWJQRL18tKAgJ9ITc5iAp+DMg5v3AAAh/jMqvRfO3bXcyV0wg392Nb6qLf1jK1FVnCqYVpN2I
-	lYRmfjKW0PhlZBOh05ycgavf0kNupx4gnapgt1Udp0vGqEfdJaj8RthdfjQsSXiX7Jidcdei2M9
-	ZZXfzDH8l0xSNEMQSAAfEkc=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jpzpC0n7MzmV89;
-	Wed, 16 Dec 2026 11:25:55 +0800 (CST)
+	bh=9vHX6cgeLV3qK2JYeticM59eNIXLM10E2Tv8p5sj7oM=;
+	b=AvmAx34y1/s5fn4YkyRBfN/1SD5WNHNySh5CLwx6bvsCEf8NHpX6nVLf8Nr0PGA341Vbma8ct
+	oH+v3ogA4xxUAC6Qz+lHfGUt7vkQj0DorSuYcB2MqYLyY9cNwMQig/0D2vYdQWUX5qeDZvvYmaD
+	SB94Y+BzvARdYVlqOXSq70s=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jpzp95vK1znTVs;
+	Wed, 16 Dec 2026 11:25:53 +0800 (CST)
 Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3B65640586;
-	Wed, 16 Dec 2026 11:27:34 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id B26A04056C;
+	Wed, 16 Dec 2026 11:27:33 +0800 (CST)
 Received: from localhost.huawei.com (10.90.31.46) by
  kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
@@ -58,9 +58,9 @@ CC: <shenjian15@huawei.com>, <liuyonglong@huawei.com>,
 	<chenhao418@huawei.com>, <yangshuaisong@h-partners.com>,
 	<ningwei15@huawei.com>, <fengzheng6@huawei.com>, <netdev@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <shaojijie@huawei.com>
-Subject: [PATCH net-next 2/3] net: hibmcge: use coherent TX pool to avoid swiotlb bounce
-Date: Wed, 16 Dec 2026 11:26:53 +0800
-Message-ID: <20261216032654.2892229-3-shaojijie@huawei.com>
+Subject: [PATCH net-next 1/3] net: hibmcge: enable HW CRC stripping and add rx-fcs support
+Date: Wed, 16 Dec 2026 11:26:52 +0800
+Message-ID: <20261216032654.2892229-2-shaojijie@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261216032654.2892229-1-shaojijie@huawei.com>
 References: <20261216032654.2892229-1-shaojijie@huawei.com>
@@ -78,255 +78,124 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemo500018.china.huawei.com (7.202.195.199)
 
-The hibmcge NIC is a 32-bit DMA device, so TX dma_map_single consumes
-a swiotlb bounce buffer for every packet.  Under high traffic the
-bounce pool exhausts and TX stalls permanently.
+The driver did not enable HW CRC stripping, so the 4-byte FCS
+remained in received packets.  Enable stripping by default and
+advertise NETIF_F_RXFCS so users can opt in to keeping the FCS via
+ethtool:
 
-Add a pre-mapped coherent TX buffer pool (one entry per TX ring,
-sized for the maximum frame length) and memcpy each frame into it
-instead of calling dma_map_single, avoiding swiotlb consumption for
-bounced frames.  Expose the bounce count as tx_bounce_cnt via
-ethtool -S.
+  ethtool -K eth0 rx-fcs on    # keep FCS (disable stripping)
+  ethtool -K eth0 rx-fcs off   # strip FCS (default)
 
-Frames are bounced only when skb->len is within the standard ethtool
-tx_copybreak threshold: 0 disables bouncing, and the default (maximum
-frame length) bounces every frame.  Because the pool is sized for the
-maximum frame length, tx_copybreak can be changed while the interface
-is running.
-
-If the pool cannot be allocated, fall back to dma_map_single and warn,
-so the interface still works.
+Toggle the strip register through ndo_set_features and restore it
+after an error reset.
 
 Signed-off-by: Jijie Shao <shaojijie@huawei.com>
 ---
- .../ethernet/hisilicon/hibmcge/hbg_common.h   |  5 ++
- .../ethernet/hisilicon/hibmcge/hbg_ethtool.c  | 36 +++++++++
- .../net/ethernet/hisilicon/hibmcge/hbg_main.c |  1 +
- .../net/ethernet/hisilicon/hibmcge/hbg_txrx.c | 73 +++++++++++++++++--
- 4 files changed, 110 insertions(+), 5 deletions(-)
+ .../net/ethernet/hisilicon/hibmcge/hbg_err.c    |  1 +
+ drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c |  9 +++++++--
+ drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.h |  1 +
+ .../net/ethernet/hisilicon/hibmcge/hbg_main.c   | 17 ++++++++++++++++-
+ 4 files changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_common.h b/drivers/net/ethernet/hisilicon/hibmcge/hbg_common.h
-index 9ca04909774d..acb2e17c62fc 100644
---- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_common.h
-+++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_common.h
-@@ -55,6 +55,9 @@ struct hbg_buffer {
- 	struct sk_buff *skb;
- 	dma_addr_t skb_dma;
- 	u32 skb_len;
-+	void *tx_bounce_buf;
-+	dma_addr_t tx_bounce_buf_dma;
-+	bool tx_bounced;
- 
- 	struct page *page;
- 	void *page_addr;
-@@ -265,6 +268,7 @@ struct hbg_stats {
- 
- 	u64 tx_timeout_cnt;
- 	u64 tx_dma_err_cnt;
-+	u64 tx_bounce_cnt;
- 
- 	u64 np_link_fail_cnt;
- 	u64 reset_fail_cnt;
-@@ -286,6 +290,7 @@ struct hbg_priv {
- 	struct hbg_stats stats;
- 	unsigned long last_update_stats_time;
- 	struct delayed_work service_task;
-+	u32 tx_copybreak;
- };
- 
- void hbg_err_reset_task_schedule(struct hbg_priv *priv);
-diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
-index 1d62ff913737..fc2e99a21dbf 100644
---- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
-+++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_ethtool.c
-@@ -83,6 +83,7 @@ static const struct hbg_ethtool_stats hbg_ethtool_stats_info[] = {
- 	HBG_STATS_REG_I(tx_excessive_length_drop_cnt,
- 			HBG_REG_TX_EXCESSIVE_LENGTH_DROP_ADDR),
- 	HBG_STATS_I(tx_dma_err_cnt),
-+	HBG_STATS_I(tx_bounce_cnt),
- 	HBG_STATS_I(tx_timeout_cnt),
- 	HBG_STATS_I(reset_fail_cnt),
- };
-@@ -475,6 +476,38 @@ hbg_ethtool_get_rmon_stats(struct net_device *netdev,
- 	*ranges = hbg_rmon_ranges;
+diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+index 7234618e8e81..9c0871552765 100644
+--- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
++++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
+@@ -35,6 +35,7 @@ static void hbg_restore_user_def_settings(struct hbg_priv *priv)
+ 	hbg_hw_set_pause_enable(priv, pause_param->tx_pause,
+ 				pause_param->rx_pause);
+ 	hbg_hw_set_rx_pause_mac_addr(priv, rx_pause_addr);
++	hbg_hw_set_crc_strip(priv, !(priv->netdev->features & NETIF_F_RXFCS));
  }
  
-+static int hbg_ethtool_get_tunable(struct net_device *dev,
-+				   const struct ethtool_tunable *tunable,
-+				   void *data)
-+{
-+	struct hbg_priv *priv = netdev_priv(dev);
-+
-+	if (tunable->id != ETHTOOL_TX_COPYBREAK)
-+		return -EOPNOTSUPP;
-+
-+	*(u32 *)data = priv->tx_copybreak;
-+	return 0;
-+}
-+
-+static int hbg_ethtool_set_tunable(struct net_device *dev,
-+				   const struct ethtool_tunable *tunable,
-+				   const void *data)
-+{
-+	struct hbg_priv *priv = netdev_priv(dev);
-+
-+	if (tunable->id != ETHTOOL_TX_COPYBREAK)
-+		return -EOPNOTSUPP;
-+
-+	if (*(u32 *)data > priv->dev_specs.max_frame_len) {
-+		netdev_err(dev, "tx copybreak %u exceeds max %u\n",
-+			   *(u32 *)data, priv->dev_specs.max_frame_len);
-+		return -EINVAL;
-+	}
-+
-+	priv->tx_copybreak = *(u32 *)data;
-+	return 0;
-+}
-+
- static const struct ethtool_ops hbg_ethtool_ops = {
- 	.get_link		= ethtool_op_get_link,
- 	.get_link_ksettings	= phy_ethtool_get_link_ksettings,
-@@ -492,6 +525,9 @@ static const struct ethtool_ops hbg_ethtool_ops = {
- 	.get_eth_mac_stats	= hbg_ethtool_get_eth_mac_stats,
- 	.get_eth_ctrl_stats	= hbg_ethtool_get_eth_ctrl_stats,
- 	.get_rmon_stats		= hbg_ethtool_get_rmon_stats,
-+	.get_tunable		= hbg_ethtool_get_tunable,
-+	.set_tunable		= hbg_ethtool_set_tunable,
-+
- };
+ int hbg_rebuild(struct hbg_priv *priv)
+diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
+index 54ed1c17bc2d..4ec0c3189f17 100644
+--- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
++++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.c
+@@ -175,6 +175,12 @@ static void hbg_hw_set_mac_max_frame_len(struct hbg_priv *priv,
+ 			    HBG_REG_MAX_FRAME_LEN_M, max_frame_size);
+ }
  
- void hbg_ethtool_set_ops(struct net_device *netdev)
++void hbg_hw_set_crc_strip(struct hbg_priv *priv, bool enable)
++{
++	hbg_reg_write_field(priv, HBG_REG_CF_CRC_STRIP_ADDR,
++			    HBG_REG_CF_CRC_STRIP_B, !!enable);
++}
++
+ void hbg_hw_set_mtu(struct hbg_priv *priv, u16 mtu)
+ {
+ 	/* burst_len BIT(29) set to 1 can improve the TX performance.
+@@ -368,8 +374,7 @@ static void hbg_hw_init_rx_control(struct hbg_priv *priv)
+ 			    HBG_STATUS_ENABLE);
+ 	hbg_reg_write_field(priv, HBG_REG_RX_BUF_SIZE_ADDR,
+ 			    HBG_REG_RX_BUF_SIZE_M, priv->dev_specs.rx_buf_size);
+-	hbg_reg_write_field(priv, HBG_REG_CF_CRC_STRIP_ADDR,
+-			    HBG_REG_CF_CRC_STRIP_B, HBG_STATUS_DISABLE);
++	hbg_hw_set_crc_strip(priv, HBG_STATUS_ENABLE);
+ }
+ 
+ int hbg_hw_init(struct hbg_priv *priv)
+diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.h b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.h
+index a4a049b5121d..4f94ac3e505c 100644
+--- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.h
++++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_hw.h
+@@ -59,5 +59,6 @@ void hbg_hw_set_mac_filter_enable(struct hbg_priv *priv, u32 enable);
+ void hbg_hw_set_pause_enable(struct hbg_priv *priv, u32 tx_en, u32 rx_en);
+ void hbg_hw_get_pause_enable(struct hbg_priv *priv, u32 *tx_en, u32 *rx_en);
+ void hbg_hw_set_rx_pause_mac_addr(struct hbg_priv *priv, u64 mac_addr);
++void hbg_hw_set_crc_strip(struct hbg_priv *priv, bool enable);
+ 
+ #endif
 diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
-index 536f74f0dd84..09289d29cfc4 100644
+index 4c8bd32166b4..536f74f0dd84 100644
 --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
 +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_main.c
-@@ -376,6 +376,7 @@ static void hbg_init_user_def(struct hbg_priv *priv)
- 	pause_param->autoneg = priv->mac.pause_autoneg;
- 	hbg_hw_get_pause_enable(priv, &pause_param->tx_pause,
- 				&pause_param->rx_pause);
-+	priv->tx_copybreak = priv->dev_specs.max_frame_len;
- }
+@@ -19,6 +19,8 @@
+ #define HBG_SUPPORT_FEATURES (NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM | \
+ 			     NETIF_F_RXCSUM)
  
- static int hbg_init(struct hbg_priv *priv)
-diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c b/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
-index 2ea025fd964f..f6204cec684d 100644
---- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
-+++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_txrx.c
-@@ -70,6 +70,12 @@ static void hbg_dma_unmap(struct hbg_buffer *buffer)
- 	buffer->skb_dma = 0;
- }
- 
-+static bool hbg_tx_use_bounce(struct hbg_priv *priv,
-+			      struct hbg_buffer *buffer, u32 len)
-+{
-+	return buffer->tx_bounce_buf && len <= priv->tx_copybreak;
-+}
++#define HBG_HW_FEATURES (HBG_SUPPORT_FEATURES | NETIF_F_RXFCS)
 +
- static void hbg_buffer_free_page(struct hbg_buffer *buffer)
+ static void hbg_all_irq_enable(struct hbg_priv *priv, bool enabled)
  {
- 	struct hbg_ring *ring = buffer->ring;
-@@ -154,10 +160,17 @@ netdev_tx_t hbg_net_start_xmit(struct sk_buff *skb, struct net_device *netdev)
- 	buffer = &ring->queue[ntu];
- 	buffer->skb = skb;
- 	buffer->skb_len = skb->len;
--	if (unlikely(hbg_dma_map(buffer))) {
--		buffer->skb = NULL;
--		dev_kfree_skb_any(skb);
--		return NETDEV_TX_OK;
-+	buffer->tx_bounced = hbg_tx_use_bounce(priv, buffer, skb->len);
-+	if (buffer->tx_bounced) {
-+		memcpy(buffer->tx_bounce_buf, skb->data, skb->len);
-+		buffer->skb_dma = buffer->tx_bounce_buf_dma;
-+		priv->stats.tx_bounce_cnt++;
-+	} else {
-+		if (unlikely(hbg_dma_map(buffer))) {
-+			buffer->skb = NULL;
-+			dev_kfree_skb_any(skb);
-+			return NETDEV_TX_OK;
-+		}
- 	}
- 
- 	buffer->state = HBG_TX_STATE_START;
-@@ -184,7 +197,8 @@ static void hbg_buffer_free_skb(struct hbg_buffer *buffer)
- static void hbg_buffer_free(struct hbg_buffer *buffer)
- {
- 	if (buffer->skb) {
--		hbg_dma_unmap(buffer);
-+		if (!buffer->tx_bounced)
-+			hbg_dma_unmap(buffer);
- 		return hbg_buffer_free_skb(buffer);
- 	}
- 
-@@ -571,6 +585,49 @@ static int hbg_ring_page_pool_init(struct hbg_priv *priv, struct hbg_ring *ring)
- 	return ret;
+ 	const struct hbg_irq_info *info;
+@@ -235,6 +237,18 @@ static void hbg_net_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+ 	netdev_info(netdev, "%s", buf);
  }
  
-+static int hbg_ring_tx_bounce_init(struct hbg_priv *priv, struct hbg_ring *ring)
++static int hbg_net_set_features(struct net_device *netdev,
++				netdev_features_t features)
 +{
-+	dma_addr_t tx_buffer_dma;
-+	void *tx_buffer;
-+	u32 size;
-+	u32 i;
++	netdev_features_t changed = features ^ netdev->features;
++	struct hbg_priv *priv = netdev_priv(netdev);
 +
-+	size = SKB_DATA_ALIGN(hbg_spec_max_frame_len(priv, HBG_DIR_TX));
-+	tx_buffer = dma_alloc_coherent(&priv->pdev->dev,
-+				       ring->len * size,
-+				       &tx_buffer_dma, GFP_KERNEL);
-+	if (!tx_buffer)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < ring->len; i++) {
-+		ring->queue[i].tx_bounce_buf = tx_buffer + i * size;
-+		ring->queue[i].tx_bounce_buf_dma = tx_buffer_dma + i * size;
-+	}
++	if (changed & NETIF_F_RXFCS)
++		hbg_hw_set_crc_strip(priv, !(features & NETIF_F_RXFCS));
 +
 +	return 0;
 +}
 +
-+static void hbg_ring_tx_bounce_uninit(struct hbg_priv *priv,
-+				      struct hbg_ring *ring)
-+{
-+	u32 size;
-+	u32 i;
-+
-+	if (!ring->queue->tx_bounce_buf)
-+		return;
-+
-+	size = SKB_DATA_ALIGN(hbg_spec_max_frame_len(priv, HBG_DIR_TX));
-+	dma_free_coherent(&priv->pdev->dev,
-+			  ring->len * size,
-+			  ring->queue->tx_bounce_buf,
-+			  ring->queue->tx_bounce_buf_dma);
-+
-+	for (i = 0; i < ring->len; i++) {
-+		ring->queue[i].tx_bounce_buf = NULL;
-+		ring->queue[i].tx_bounce_buf_dma = 0;
-+	}
-+}
-+
- static void hbg_ring_uninit(struct hbg_ring *ring)
+ static void hbg_net_get_stats(struct net_device *netdev,
+ 			      struct rtnl_link_stats64 *stats)
  {
- 	struct hbg_buffer *buffer;
-@@ -590,6 +647,9 @@ static void hbg_ring_uninit(struct hbg_ring *ring)
- 	}
+@@ -278,6 +292,7 @@ static const struct net_device_ops hbg_netdev_ops = {
+ 	.ndo_tx_timeout		= hbg_net_tx_timeout,
+ 	.ndo_set_rx_mode	= hbg_net_set_rx_mode,
+ 	.ndo_get_stats64	= hbg_net_get_stats,
++	.ndo_set_features	= hbg_net_set_features,
+ 	.ndo_eth_ioctl		= phy_do_ioctl_running,
+ };
  
- 	hbg_ring_page_pool_destroy(ring);
-+	if (ring->dir == HBG_DIR_TX)
-+		hbg_ring_tx_bounce_uninit(ring->priv, ring);
-+
- 	dma_free_coherent(&ring->priv->pdev->dev,
- 			  ring->len * sizeof(*ring->queue),
- 			  ring->queue, ring->queue_dma);
-@@ -641,6 +701,9 @@ static int hbg_ring_init(struct hbg_priv *priv, struct hbg_ring *ring,
+@@ -455,7 +470,7 @@ static int hbg_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  
- 	if (dir == HBG_DIR_TX) {
- 		netif_napi_add_tx(priv->netdev, &ring->napi, napi_poll);
-+		if (hbg_ring_tx_bounce_init(priv, ring))
-+			dev_warn(&priv->pdev->dev,
-+				 "failed to init tx bounce buffer, using dma_map\n");
- 	} else {
- 		netif_napi_add(priv->netdev, &ring->napi, napi_poll);
+ 	/* set default features */
+ 	netdev->features |= HBG_SUPPORT_FEATURES;
+-	netdev->hw_features |= HBG_SUPPORT_FEATURES;
++	netdev->hw_features |= HBG_HW_FEATURES;
+ 	netdev->priv_flags |= IFF_UNICAST_FLT;
  
+ 	netdev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
 -- 
 2.33.0
 
