@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430152;
-	b=z4ETlHwCbjJ/Y5bUFFmyxhTLBLPpnv2x+L63VCKLS0mXsmrVP4RYnJigdl6SDseYKGFq
-	 /JHbnvs8bDmPbfB6ihlxRwnERcRqB+E5T6eAep/DIwUeF17C1i+sfCEc234I5n7W9inYh
-	 UOphR6/enhRUD++uqSQxP6Msu1zTaPPsmfbuAtw25uNAt5o90eRQZ7v9vmwFbyccZDnxv
-	 e+O8WP+Jj2vRoVlUnT32jq4TBhcJ0DE8twWDAbSso24ydfvn1z2/7FzMJNtBGeKr+Onpc
-	 cVvq3friMSXVx2iQAVnS0TcorJM7vPNypun50r/v898JT3WSHLYMhzlEaBF63AyIBng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430152;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=47lxZQSvuoLHnFRh7uk4w0A8FWkoH67QwJbcuNjW0Do=;
-	b=Mirg3DDtt6A5+TmucE1I0BmXyht2pIzUl0oc2mHo9m0PckJlBDN45IPa6+RlZahi5bc6
-	 8RnsIjnWyMZqQuhV5TnRZwA3pahY+3LWD66nGPd0/XJZUXg4Lj/Xp4ff/S8y6Vgiy3e3p
-	 aw7qtYsvMSbrzkVOtCezysyalvoVoXzhAygYSwRBFR7l54vXOS4TwN4VQAI2E0girTnQc
-	 PCXmp8Nff0litgsbSWMLtYEgHkA47wGETilaMXuBPzJUeSxJvUyTpQAb15zn6qQyFyK4a
-	 siVuMtropeRpEdrdShynvjO7Psp0Lx02M8qXDsxr0dplei2i1LYWpYYFLiOBWRRvqqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtaUmhNi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797430611;
+	b=qxAdik3Nx30PDzRCvnP23R34xcdgynGC2Nqkz8RnhIii4sLDXgBu/znrKpd1vsIsNL1m
+	 yzCqy/OD0XaziA6l4DRtl3oUJqzOb7szn7u78uB/huQLWXrtCqUTLnFYhPszcnSFBK/Ch
+	 JxC/zOlyZhKLOTagS8z/RJuisCw0hdrWh7jlh/KNGNrlwnaCY7Hpn5n86DkzIVtlG7LCr
+	 ZpLqDf1lxXB0GJm1+XxVKqWMGbc9FzKdpkQbQJ+F9Oi66K2m+b2B9Mty4DJGcDgcOBkFj
+	 o9rJJ66GnxVmV+fvavdb8MzKDTm9wOX+EWPRAg3JHy9oXLRjjZCssRrZoAn85idHQJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430611;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
+	b=iKm1o9s5iy6H6I4NJczngB2vXhjb36uABW+ComjiCdfnzff6FJoGN1wZXZaCIvIPq0L9
+	 8ll1yEqh2FrEWhWprzJih7LWFqhydTcsBjWUFPIc4Uxq2b5Hw1VVTnGz5B25Obgg7F0hB
+	 fKfBYkNxfTCYpotnJvxG0y13Y1rZkiKV3NQlVb9FkAMdtLTrrC2iQPSlvpjNe+/GXIB2l
+	 fUvqlCJR3AmlxNdK1Y+ZMDwTlBY+Ce/n8SgPgPnPx0DU9Ka4qjXHStQdqpuZxPNbGrvfG
+	 fRCdUKnWfSOwoROc3Vo688K7Ocl5l1iONtJM80Y0YL8rvscBU8Yw2EYQL1pL6L2A/hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyRwpG72;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B28606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A59606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A59606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtaUmhNi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44AC41F00936;
-	Wed, 16 Dec 2026 14:09:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430151;
-	bh=47lxZQSvuoLHnFRh7uk4w0A8FWkoH67QwJbcuNjW0Do=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AtaUmhNiMC1L5wYir9jaJDv4Fx8w1ZDttGkfOCZXf0HiizKqbiQd1aEdx/PnDixwr
-	 MJERznwUHFR08NzyBjh3JlotQ4CufKuqM0WtvqFoY9IToiD8nci91B5VovoONf902E
-	 yyltyFMVtzcUHoq7kHwdO+x96jDV9HQ5mp9SypWM/Q96TeoFTCl7ns+zul/kaI5luc
-	 i7r23h4IckX2nLdF8MslQ5cq+j/HL3UpYaLyvtTG58LJWJz3Xr/lTkJSAsv/L1PSe+
-	 Gxncf8eoqEs2+7DrjNWMyC8iwQBKeNSL6Y5Z7BaMtDLtJTPvghbqxKqRu1iP0gv8uK
-	 9Q1kNBGwNw0Yg==
-Subject: Re: [PATCH net v2] udp: restore the network header before the encap
- error handlers
-From: netdev-bot+sashiko@kernel.org
-To: malhyuk97@gmail.com
-Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- davem@davemloft.net, dsahern@kernel.org, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org
-Date: Wed, 16 Dec 2026 14:09:10 +0000
-Message-ID: <179743015082.3136.15571281667981959473@kernel.org>
-In-Reply-To: <20261215132959.950952-1-malhyuk97@gmail.com>
-References: <20261215132959.950952-1-malhyuk97@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyRwpG72
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c7627eda34so2334467a12.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:16:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797430609; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YDnKEYzU+zV3KJ/x3o7FjTfl+8r0nNiRNy/op1zzWKo7Ej/A9F5xa/FaloMP6gJ3Ei
+         phinuE0bSeV2YTWeqCIrioPXdwGxqO3/JH+bW6oyP5QanDhAQ95lraF7+W5exZrZTiWS
+         FaOodyjw/GdDHXNwdXJOGG6dR6TKJqRpfpOssN7IZbxejIMTunJY39ihOzqiBMD0Km2G
+         StwCwzmD4r+GJrjK6+Az9AXPr6YuS1Vxzm5c8ymTBZ9XVSBGEdb2/6L/2WdlBV3+Zonm
+         pliiWthtc5k2PSsGAsFaWz6ErBUhj0ssPzxzH3JK9SZMfQWxo9bQPWoUJXq3pi46v45u
+         +Mug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
+        fh=G0LHXlBQctoEnyTNW2giGtr9i8Z8/343hKQXVSjM3w0=;
+        b=ekaPFmd9Lmnl5gG4J50ifBn7McMGxN7gcmWbsz0/+FrdkTlOMpgp480OZUTYAyvxFH
+         gNJ0wg7XO/Hbxh0xsXgpjYGYjWYSb0aGZuzHedTJ5dADHix7JrqrVNNdHw3zObVxbzrh
+         TsS8/3lUrZDNAuoPSwJNeEqIaTt6D2kRkyLDMY6LJ286jh/GaPPpDSgXFtwlk5xbbeG1
+         WC8rrBoMHs5Dn9OsR0ghP0zEE6SE/MC0vhdFmwDtWL/pPgi2meoucSh9Xulh5ZS0j/xJ
+         8f/VVloda5Dz0IZIBm33XW6QlKyJgn5QuMxMTGGS2cs8tJc2wJvjfbbyTupWs2cxGxDQ
+         Cvzg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797430609; x=1798035409; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
+        b=cyRwpG72GkSs30wGDadCoYoORE5TLxLI2XvgWE9WXRkAziXKpXIO7bVRJaMHKJ0sTu
+         H7PdTLJAwtr4cJbdUp6e+dzXhubqS/LASrptN4YQYxZXzgpofEFf/+YG9ZnM2Y2rgu5Q
+         Z/ZYVU2FwexvXv3xOTqye3wqZ8k13JVJq0qwdQONhCTSya9O7XY2lTuvTq5OegACi8Af
+         6EHCadcLua/p57/BRh6aovxAzze0R7SA96Y3ywlH+r1ig+bwn/Cn5BdNpoeXAAli1p4g
+         M4qVrvkHDkerkr44ofylWYI1ZXiOPuillqeazR1NiQvzaqV+IcToQMcHyTwZnaEBfW14
+         5ojg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430609; x=1798035409;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9+WzaSVptMUp6URAYvP0Xzb84N0v/TFIvdMVWqEsxls=;
+        b=qwEuaq3DedYlmqDgUZjXbob/puudbAbNpWgeRWDw3yqND9hBKOkJ/Bnt1xQUQ0uQDI
+         rzs4qFLJhCIxo+kpXMNE0L1U6eeaDt16mvfvZvt1xSgSzshxIROc79XpfEjpVtzFn4zv
+         SR0XCU90IqWwFvdbSFRXQY9Fsd8oJcp6HvqDIgsjB604++OutdSPbhlBKNKT9OIpxq8a
+         9l+OwTIv3f9XVn4Vt586dWc973wNyLsiMyU8bJx35C+RAwmNme+DPCXGxYPvdejJtHy7
+         RcHw2t7HhP0LO6Q44VN6yxRluqO/kTwsOdkC1lN95gdTIrp8Cxvc3yshDGnN0cb0euu7
+         lPWg==
+X-Forwarded-Encrypted: i=1; AL+hErEwroy8FqQDhG7q5nSSgflGHL0gMa3JYTx5AyulwJ+nLO7YIssuyB5A86iCvlEIPOCPRZxgvEQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvwYjTekr0KrnVmQECQRSBwnn+2j3/K5GoY+VD5r+F/J7xH8o4
+	2Tau9YvwyWK8rNrnQi4mef2DPnmua6OaZM7E9iAfSAcoGVkneAFZmpGhbmahstBHfqfNE/EUGq9
+	4v2Nleuh9pw8EoGCQC2Y6CZkalbP8014=
+X-Gm-Gg: AZFdTZd0T9bnwYIIAtDqD5aJn5Msq5ul04Pftt6CQfZDCMtOKfx0hE7locOenjT6Pv8
+	xJ9cdYYKFRaljMhosM9rsBHzrnAZqdjJiVx3kD5NodaBgLbaoL454/g6QC5NELCH7OndUGWG1pB
+	FL+rR4egl7mf719YDEcCU4r10fCEx5Eq2H6+SA9w14kdneQz+pi64ulzh08J2yu3b+GUhU/tw+b
+	ky0PiVs9/itjk9v0BbknGuponk8sSSLSAJfxsm8zhMtY+CPw8YsXw4UaObpjcMjHxrErkjENeFm
+	jp+qIoTZckXVM1RybDCwO2DOMXNRlMYBdi76tc+kggGZvr34Xal0xDCAGvrYiHNjbwbbC/AMXIf
+	YJyDalnIN3qW7V//F+fWipbXolQDUDjJLF48xGSk2oc7z+QnsooxfRhtBGns=
+X-Received: by 2002:a05:6402:2b91:b0:6b4:2960:d38e with SMTP id
+ 4fb4d7f45d1cf-6c933ccc5d3mr2127352a12.26.1797430608895; Wed, 16 Dec 2026
+ 06:16:48 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,166 +104,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213065447.56333-1-juanagusnicco@gmail.com> <179742583280.3136.8660376677476921165@kernel.org>
+In-Reply-To: <179742583280.3136.8660376677476921165@kernel.org>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Date: Wed, 16 Dec 2026 09:16:37 -0500
+X-Gm-Features: Aa3M54o1WAsjybntcenKfdct1MSgQympfVfG5Sxw3SmrzV-_xsw7KL2hm1gmKnw
+Message-ID: <CACQ4AcgMYuQgcSKyAZAfi+TgBQjNruYL--PjmAUdUWFyG_VRUw@mail.gmail.com>
+Subject: Re: [PATCH net] tcp: fix IPv4/IPv6 type confusion on receive
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, willemb@google.com, ncardwell@google.com, 
+	kuniyu@google.com, dsahern@kernel.org, idosch@nvidia.com, 
+	martineau@kernel.org, dtatulea@nvidia.com, zhilinz@nebusec.ai, 
+	alice.kernel@fastmail.im, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The patch leaves an IPv6 receive path that can still reach
+>  v4-mapped TCP sockets: the ICMPv6 error handler.
+> - [High] The IPv4-to-native-IPv6 direction of the same receive type
+>  confusion is not closed.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Both are real, pre-existing, and not changed by this patch. As the
+notes say, this patch and the ICMPv4 one fix the paths with remote
+memory safety impact on default configuration. These two have none:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- tcp_v6_err(): on a default configuration the worst outcome is a
+  connection sending 0.0.0.0 -> 0.0.0.0. Memory corruption needs a
+  nexthop-object IPv6 route.
+- IPv4 to native IPv6: the segments must come from 127.0.0.6, which is
+  dropped off-box by default, so this is local only.
 
-- [Medium] The fix leaves the IPv6 twin unfixed.
-- [Low] udp: Fixes trailer cites a36e185e8c85 instead of e7cc082455cb
+Both are among the similar bugs the notes mention; I will send fixes
+for them separately.
 
---
-
-udp: restore the network header before the encap error handlers
-
-This patch moves the network header restore in __udp4_lib_err_encap() so
-it runs before __udp4_lib_err_encap_no_sk(). The FOU/GUE error handlers
-and the inner protocol err_handlers then see ip_hdr() on the received
-ICMP packet, which matches IPCB(skb)->opt. That closes the stack
-out-of-bounds write in __ip_options_echo() reached through
-gue_err() -> icmp_err() -> ping_err() -> ip_icmp_error().
-
-> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-> index a736f0483f22a..c0d6c07f89261 100644
-> --- a/net/ipv4/udp.c
-> +++ b/net/ipv4/udp.c
-> @@ -916,11 +916,20 @@ static struct sock *__udp4_lib_err_encap(struct net *net,
->  	}
->  
->  out:
-> +	/* __udp4_lib_err_encap_no_sk() runs the FOU/GUE error handler, which
-> +	 * dispatches to the inner protocol's err_handler. Those handlers are
-> +	 * otherwise reached from icmp_socket_deliver() with ip_hdr() on the
-> +	 * received ICMP packet, and several of them read it. Only the
-> +	 * encap_err_lookup() callbacks above need the network header on the
-> +	 * quoted packet, so put it back before the dispatch; gue_err() works
-> +	 * off the transport header, restored afterwards.
-> +	 */
-> +	skb_set_network_header(skb, network_offset);
-> +
->  	if (!sk)
->  		sk = ERR_PTR(__udp4_lib_err_encap_no_sk(skb, info));
->  
->  	skb_set_transport_header(skb, transport_offset);
-> -	skb_set_network_header(skb, network_offset);
->  
->  	return sk;
->  }
-
-[Severity: Low]
-The Fixes: tag points at a36e185e8c85 ("udp: Handle ICMP errors for
-tunnels with same destination port on both endpoints"), but that
-commit does not seem to contain the ordering being fixed here.
-
-In a36e185e8c85, __udp4_lib_err_encap() only moved the network and
-transport headers onto the quoted packet for the encap_err_lookup()
-call. It then restored the network header with
-skb_set_network_header(skb, network_offset) right after
-lookup(sk, skb). Running the lookup on the quoted headers is intended,
-and nothing else ran in between.
-
-The dispatch that runs while the headers still sit on the quoted packet
-came later, in e7cc082455cb ("udp: Support for error handlers of
-tunnels with arbitrary destination port"). That commit added
-__udp4_lib_err_encap_no_sk() and its loop over
-iptun_encaps[]->err_handler. It also placed the call to
-__udp4_lib_err_encap_no_sk(skb, info) ahead of the network header
-restore.
-
-That ordering is what lets gue_err() -> icmp_err() -> ping_err() ->
-ip_icmp_error() see ip_hdr() on the quoted header while IPCB(skb)->opt
-still describes the received ICMP packet.
-
-The Fixes: tag is what stable and anyone bisecting this later will use
-to find the bug-introducing change. Could the trailer be changed to the
-following?
-
-    Fixes: e7cc082455cb ("udp: Support for error handlers of tunnels with arbitrary destination port")
-
-The same commit also added __udp6_lib_err_encap_no_sk() with the same
-ordering. Any IPv6 counterpart of this fix would carry the same tag.
-
-[Severity: Medium]
-Does __udp6_lib_err_encap() in net/ipv6/udp.c need the same change? It
-still points the network header at the quoted IPv6 header and restores
-it only after the encap dispatch:
-
-net/ipv6/udp.c:__udp6_lib_err_encap() {
-    ...
-	/* Network header needs to point to the outer IPv6 header inside ICMP */
-	skb_reset_network_header(skb);
-    ...
-out:
-	if (!sk) {
-		sk = ERR_PTR(__udp6_lib_err_encap_no_sk(skb, opt, type, code,
-							offset, info));
-	}
-
-	skb_set_transport_header(skb, transport_offset);
-	skb_set_network_header(skb, network_offset);
-    ...
-}
-
-With fou6 loaded and udpv6_encap_needed_key enabled, the IPv6 chain
-looks like this:
-
-icmpv6_rcv()->icmpv6_notify()->udpv6_err()->__udp6_lib_err_encap()
-  ->__udp6_lib_err_encap_no_sk()->gue6_err()->icmpv6_err()
-  ->ping_err()->ipv6_icmp_error()
-
-icmpv6_err() reads its header from the quoted UDP header on this path:
-
-	struct icmp6hdr *icmp6 = (struct icmp6hdr *) (skb->data + offset);
-	...
-		if (icmp6->icmp6_type == ICMPV6_ECHO_REQUEST)
-			ping_err(skb, offset, ntohl(info));
-
-A quoted UDP source port of 0x8000 therefore reaches ping_err() with the
-echo request type and code 0.
-
-ping_lookup() then compares sk_v6_rcv_saddr against
-ipv6_hdr(skb)->daddr. Here that is the quoted remote destination, not
-the local address of the received ICMPv6 packet.
-
-The clone queued by ipv6_icmp_error() keeps the network header on the
-quoted packet, while IP6CB(skb) still describes the received ICMPv6
-packet. On recvmsg(MSG_ERRQUEUE):
-
-  - ipv6_recv_error() reports ipv6_hdr(skb)->saddr as the offender. That
-    is the quoted source, which is the local address, not the ICMPv6
-    sender.
-
-  - ip6_datagram_recv_specific_ctl() takes nh = skb_network_header(skb)
-    and applies the ICMPv6 packet's hop-by-hop, dst0, srcrt, dst1 and
-    lastopt data to the quoted header. It also builds
-    IPV6_HOPLIMIT/TCLASS/FLOWINFO/PKTINFO from the quoted header.
-
-Unlike __ip_options_echo() on IPv4, these consumers are bounded by
-skb_tail_pointer(), for example through ipv6_get_exthdr_len(). So this
-looks like wrong cmsg contents, wrong offender data and wrong ping socket
-matching, not memory corruption.
-
-The v2 notes call this fixing the mismatch at the root, and the commit
-message does not mention IPv6. Should __udp6_lib_err_encap() get the same
-reordering, either here or in a companion patch, so a stable backport
-covers both families?
-
-On the Fixes: tag, which currently reads:
-
-    Fixes: a36e185e8c85 ("udp: Handle ICMP errors for tunnels with same destination port on both endpoints")
-
-That commit only ran the encap_err_lookup() callbacks with the quoted
-headers, which is intended. The __udp{4,6}_lib_err_encap_no_sk() dispatch
-between the reset and the restore came from e7cc082455cb ("udp: Support
-for error handlers of tunnels with arbitrary destination port"). Would
-that be a more accurate Fixes: target?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215132959.950952-1-malhyuk97%40gmail.com
+The ICMPv4 patch mentioned in the notes is now at v3:
+https://lore.kernel.org/all/20261216080634.11985-1-juanagusnicco@gmail.com/
