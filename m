@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435764;
-	b=0OnVxQaLLRK1dvk4Qj7X2+RJ1ZuDJ62LYjUUy+7TRVzqKAp5MO4FAP/IQpin3ZLKuT2q
-	 pEeXjwB47L8v/cGMC2OdCcnd0sBFoUuzyAnEV/vBM/2s1Y2gZD20O9t2znCtp4786tKZr
-	 B/RmNIN9y5jAj59RKjHCWzZmtVuCmskOj5/2ob8cddBRqVygWuy9EBJPXLfae/q0bWZmt
-	 pgz3EebNdYZ84MHfQTOMD0bLFmEujw9rchWFhQ3/gzD1EXUWdsCbLTJddP3TNEj86OTr6
-	 vyJKdooQj5Ou+N/TUDTcQVeyjcJDaAWBgh4AOxPDRs44whcTCjYemiRAVQR95GG0yJQ==
+	t=1797435766;
+	b=LvxpiC+A4vVIbIWZ5k5Sdk9MMAd8n4/6W2H7CtHyG2QWBEtvgiLiqGF9Df8UNrtwBGdF
+	 6xs7XcmIIEk68byrVdhQqk/PQsIy03yhAmXXxDT+kXJLRwmPS+U+Zn626sY6EPkqqc7Dn
+	 ZAa7HwVAjWy819rX0RdrXxwmTupR1AJLc9+lu+4/8xGmWZzVClm1iMtoPvwqEaDPAEFZk
+	 LHEguzzBtRj6aXcEty9CFZSoOALyfZ35N//Cpeeu9SJCpbuIMNs2p2ghrwx832eLGeMBq
+	 QiIdFfcrxHYma65L/eTlC9Ncy8N3YSSnXCr5jjlFR0XhwfwsXWI9BNxUI/GJDwS+ezA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435766;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jAlmjqs1aohIkXNoLqaOwmindfgXuXAzY35XzBM7cQM=;
-	b=bzfaUl+fez7TS5eqemkzReKCMQg+0iiLhk8uhdkIfmidFIBNaVQjW9+LPZR+rFLEYurr
-	 Tw4+v76fknH/pvQbnYQCre8+SSWnsU/FBIi7VQxb8s2QhDblY4F4udcKR3aiXKfWx8YhO
-	 HCoxybV48TNZXv6cdc2X1Z5EyTE/HRpljkmQP7J5Pdmy6cOdN9YnsnKPVAIKgPJ0pMG/H
-	 MEpr4bC/IN8EZadbW/eiO8KcXtUHRaqNaEf4u5YfzAkdJV2+gx6vcVc2pfZu11potE7zj
-	 wv6DiSQc6ibLnz3VdqGIgCtxN7XYisEwmmGgquwQZha8Esh2IHXavO0C/MmP8QR7neg==
+	bh=SL7xwgUTVadQAc0h7YcuS3hDSWyOOUhW6Dr7ISqwKPo=;
+	b=lec5IbantbpR9N6jlrOvzonrIskUQJy4EYt6emwWuaVYaEjOOL1UcWBWeW6C/2SZ2xkp
+	 KLOqrLfaHgQ1CuLmvXuH9/Qg63d7DbrWvvXHoz5hhD8WZ8DQ4zlgcJmtTao7pKwaWjluy
+	 CS2TGIseL57XZ75yRoRKJsYL9eJfWmCf0lHeWACSwKsku5z+S1fUGm1pNVBfrwGMXC3K4
+	 UBZdchgFgu6qsRoVbnC+0Yeoxitu4SyT2wX7MKAeiFrID6AKNoEG0bEPM8894oyF5pvOr
+	 44VnaAb9eJTRTqgFE4X5pBnb8ihaYtkRkFagH8E9EUSGpkRsuazH0u7KxEI7wL53gjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Rxw/XuE7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1jsWnnH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9003606A320
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:42:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E07606A324
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rxw/XuE7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED45C1F01565;
-	Wed, 16 Dec 2026 15:42:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1jsWnnH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC96A1F01566;
+	Wed, 16 Dec 2026 15:42:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435764;
-	bh=jAlmjqs1aohIkXNoLqaOwmindfgXuXAzY35XzBM7cQM=;
+	s=k20260515; t=1797435766;
+	bh=SL7xwgUTVadQAc0h7YcuS3hDSWyOOUhW6Dr7ISqwKPo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Rxw/XuE7iFv/eSOZAoYHqO/hFf/4ULj4Es3q+ZUg/wBXnrY48wHrDeUjTCccoGBpo
-	 vOVnR8If9ulXLYBwqALRsARAjcjSbrzPc8y79rozNQDhFPkFrSQulWQVbOqj2/mrBh
-	 zvsd1LpzjMXOfL0MyDkFkg82KOe1XaJPJBiZTtxHdXyRTDug4tIAEz3gCUDF8S5WHg
-	 1SeAX9xZDp8fa7JBjj3f+gLUVMEcx4x9n3X3e8yUiq20EPKLiO737RaUVgopX2apmR
-	 cqNOiWjxs0GQTPfxrQYtXUqPPirb6n3K7FDuW+ls8XeIi0RjtOo5Bh5l/w/Hil+Adm
-	 +R13d3FxcCIgg==
-Subject: Re: [PATCH net RESEND 4/4] rxrpc: Fix release of the ID of a client
- conn displaced from its bundle
+	b=S1jsWnnHgL8P9T7j5w+b5Elz4TaOPg7f2qnUjpp6E583dcOYly8cdXy5WX8nQ+t6v
+	 e2aa5lMtUmAY+iGgrIHVitGnP0+EIQhvBCTD29Mxo1EFBFYS7vkixISiz3gJZ/MvEW
+	 0aGsjGHDBs5BsRPcvfxUxTurGJvSrKtOCU/YmBcgP6cjvDFV331yvyYjrBTB7No4kY
+	 0i61ESgcSQS0o6rutIUApMbeFvMJkqXHq/bWC94hDDOHtnU58SSjbZsBAp7mggWNpJ
+	 7O1Ywwkdt3UZYSOvdOSI4bzef3jxddk4r4Sn5Zk08BKQ2g0lUkgKfFFFClYh9LtQSw
+	 BvWeEo5bzX40Q==
+Subject: Re: [PATCH net v3] udp: restore the network header before the encap
+ error handlers
 From: netdev-bot+sashiko@kernel.org
-To: ihopenre@gmail.com
-Cc: dhowells@redhat.com, marc.dionne@auristor.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, netdev@vger.kernel.org, linux-afs@lists.infradead.org
-Date: Wed, 16 Dec 2026 15:42:43 +0000
-Message-ID: <179743576352.3136.17457550061079970157@kernel.org>
-In-Reply-To: <20261212174130.138-5-ihopenre@gmail.com>
-References: <20261212174130.138-5-ihopenre@gmail.com>
+To: malhyuk97@gmail.com
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ davem@davemloft.net, dsahern@kernel.org, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org
+Date: Wed, 16 Dec 2026 15:42:45 +0000
+Message-ID: <179743576524.3136.7472501926889989615@kernel.org>
+In-Reply-To: <20261215153733.1103405-1-malhyuk97@gmail.com>
+References: <20261215153733.1103405-1-malhyuk97@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,160 +75,143 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] After this patch, a displaced client connection's ID is
-  removed from local->conn_ids twice, and the second removal is not…
-
-Pre-existing issues:
-- [High] When a connection is displaced from its bundle, its
-  bundle->active count is never given back, so non-exclusive bundles…
-- [High] A displaced conn that still has active calls frees channel bits
-  that now belong to its replacement.
+- [Medium] The fix stops at IPv4.
+- [Low] udp: incorrect Fixes tag citing a36e185e8c85 instead of
+  e7cc082455cb
 
 --
 
-rxrpc: Fix release of the ID of a client conn displaced from its bundle
+udp: restore the network header before the encap error handlers
 
-This commit makes rxrpc_unbundle_conn() release the connection ID of a
-client connection that rxrpc_add_conn_to_bundle() displaced from its
-bundle slot. Before this, the ID was only released when the last ref on
-the connection was put. That could happen after rxrpc_destroy_local(),
-which triggers the leaked client conn BUG in
-rxrpc_purge_client_connections().
+The patch moves the network header restore in __udp4_lib_err_encap() so
+it happens before __udp4_lib_err_encap_no_sk() runs the FOU/GUE error
+handlers. Those handlers, and any clone queued on a ping socket error
+queue, then see ip_hdr() and IPCB(skb)->opt for the received ICMP packet
+again. This closes a stack out-of-bounds write in __ip_options_echo()
+reached through gue_err() -> icmp_err() -> ping_err() -> ip_icmp_error().
 
-> diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
-> index 48519f0de1853..afdc148058ece 100644
-> --- a/net/rxrpc/conn_client.c
-> +++ b/net/rxrpc/conn_client.c
-> @@ -692,6 +692,13 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
->  		rxrpc_put_client_connection_id(bundle->local, conn);
->  		rxrpc_deactivate_bundle(bundle);
->  		rxrpc_put_connection(conn, rxrpc_conn_put_unbundle);
-> +	} else {
-> +		/* The conn was displaced from the bundle by
-> +		 * rxrpc_add_conn_to_bundle(), but still has its ID.  Release
-> +		 * that now rather than when the last ref is put as a dead call
-> +		 * may hold a ref beyond the destruction of the local endpoint.
-> +		 */
-> +		rxrpc_put_client_connection_id(bundle->local, conn);
-
-[Severity: Medium]
-Does this end up removing the displaced conn's ID from local->conn_ids
-twice?
-
-The new comment says the ID is released now rather than when the last ref
-is put. The last-put path still releases it, though:
-
-rxrpc_put_connection()
-  rxrpc_clean_up_connection()
-    rxrpc_kill_client_conn()
-      rxrpc_put_client_connection_id(local, conn);
-
-rxrpc_put_client_connection_id() removes by index only. It does not check
-who owns the entry:
-
-	idr_remove(&local->conn_ids, conn->proto.cid >> RXRPC_CIDSHIFT);
-
-The commit message says a completed call can hold the conn ref for an
-unbounded time. Suppose idr_alloc_cyclic() in
-rxrpc_alloc_client_connection() gives the same index to a new connection
-during that time. Would the later idr_remove() from
-rxrpc_kill_client_conn() then unmap that new, live connection?
-
-If so, rxrpc_find_client_connection_rcu() would miss the new conn's
-incoming packets. The index would also look free while the new conn still
-uses that CID, so a third conn could be given the same CID.
-
-The in-slot branch above already releases the ID twice in the same way.
-This patch adds a second case for displaced conns. Hitting it needs the
-cyclic allocator to wrap (about 2^30 allocations) while the old call is
-still held.
-
-Could the release be made idempotent? For example, a flag on the conn
-could record that the ID is gone, or the entry could be removed only if
-idr_find() still returns this conn.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but is the displaced conn's
-share of bundle->active ever dropped?
-
-Each conn placed in a slot calls rxrpc_activate_bundle() in
-rxrpc_add_conn_to_bundle(). When that function displaces old, it clears
-the slot and puts the slot ref, but it does not call
-rxrpc_deactivate_bundle():
-
-	old = bundle->conns[slot];
-	if (old) {
-		bundle->conns[slot] = NULL;
-		bundle->conn_ids[slot] = 0;
-		trace_rxrpc_client(old, -1, rxrpc_client_replace);
-		rxrpc_put_connection(old, rxrpc_conn_put_noreuse);
-	}
-	...
-	rxrpc_activate_bundle(bundle);
-
-The in-slot branch of rxrpc_unbundle_conn() does deactivate. The new else
-branch is the displaced conn's final unbundle, and it only releases the
-ID. rxrpc_destroy_call() drops only the per-call activation. The
-activation also leaks if rxrpc_alloc_client_connection() fails after old
-was displaced.
-
-If that's right, bundle->active can never reach zero. The
-atomic_dec_and_lock() in rxrpc_deactivate_bundle() then never succeeds:
-
-	if (atomic_dec_and_lock(&bundle->active, &local->client_bundles_lock)) {
-		if (!bundle->exclusive) {
-			_debug("erase bundle");
-			rb_erase(&bundle->local_node, &local->client_bundles);
-			need_put = true;
-
-Would this leak the non-exclusive bundle along with its key ref and peer
-ref? The peer holds a ref on the rxrpc_local, so the local would leak
-too, and "Leaked peer" errors would show up at netns exit.
-
-The aborted-conn case in the commit message seems to hit this even with
-the patch applied. Should the else branch also call
-rxrpc_deactivate_bundle(), or should rxrpc_add_conn_to_bundle() do it when
-it displaces old?
-
-[Severity: High]
-This is also a pre-existing issue and was not introduced by this patch.
-Since the patch adds handling for displaced conns, though: can a displaced
-conn that still has active calls free channel bits that now belong to its
-replacement?
-
-rxrpc_add_conn_to_bundle() displaces bundle->conns[slot] without checking
-whether old still has active channels. It gives the new conn the same
-bundle_shift and sets those bits in bundle->avail_chans. The displaced
-conn keeps its bundle_shift.
-
-Later, one of the displaced conn's calls disconnects. may_reuse is false
-because RXRPC_CONN_DONT_REUSE is set, so rxrpc_disconnect_client_call()
-runs:
-
-	chan->call = NULL;
-	set_bit(conn->bundle_shift + channel, &conn->bundle->avail_chans);
-	conn->act_chans	&= ~(1 << channel);
-
-If the replacement conn's channel at that index is busy, its bit is now
-wrongly marked free. rxrpc_activate_channels() then resolves
-conn = bundle->conns[slot], which is the replacement. Next,
-rxrpc_activate_one_channel() overwrites chan->call and chan->call_id
-without checking whether the channel is in use.
-
-Would that silently take over the running call? The server would see a
-higher callNumber on that CID and treat the old call as finished. The old
-call's in-flight packets would go through chan->call to the new call. When
-the old call disconnects, it would hit WARN_ON(chan->call != call).
-
-This looks reachable in two ways. A remote server can abort the conn, or
-the ID-distance check in rxrpc_may_reuse_conn() can fail once enough newer
-conns exist. Creating AF_RXRPC sockets needs no capability.
-
-Should rxrpc_disconnect_client_call() skip the set_bit() when
-bundle->conns[conn->bundle_shift / RXRPC_MAXCALLS] is no longer this conn?
-
+> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> index a736f0483f22a..c0d6c07f89261 100644
+> --- a/net/ipv4/udp.c
+> +++ b/net/ipv4/udp.c
+> @@ -916,11 +916,20 @@ static struct sock *__udp4_lib_err_encap(struct net *net,
 >  	}
+>  
+>  out:
+> +	/* __udp4_lib_err_encap_no_sk() runs the FOU/GUE error handler, which
+> +	 * dispatches to the inner protocol's err_handler. Those handlers are
+> +	 * otherwise reached from icmp_socket_deliver() with ip_hdr() on the
+> +	 * received ICMP packet, and several of them read it. Only the
+> +	 * encap_err_lookup() callbacks above need the network header on the
+> +	 * quoted packet, so put it back before the dispatch; gue_err() works
+> +	 * off the transport header, restored afterwards.
+> +	 */
+> +	skb_set_network_header(skb, network_offset);
+> +
+>  	if (!sk)
+>  		sk = ERR_PTR(__udp4_lib_err_encap_no_sk(skb, info));
+>  
+>  	skb_set_transport_header(skb, transport_offset);
+> -	skb_set_network_header(skb, network_offset);
+>  
+>  	return sk;
 >  }
 
+[Severity: Low]
+The Fixes tag looks like it points at the wrong commit.
+a36e185e8c85 ("udp: Handle ICMP errors for tunnels with same
+destination port on both endpoints") added __udp4_lib_err_encap(), but
+at that point the function only moved the network and transport headers
+to the quoted packet for the up->encap_err_lookup() callback. It then
+put both back before returning. Nothing else ran with the network
+header on the quoted IPv4 header.
+
+The dispatch to the FOU/GUE error handlers came later, in
+e7cc082455cb ("udp: Support for error handlers of tunnels with
+arbitrary destination port"). That commit added
+__udp4_lib_err_encap_no_sk() and placed its call ahead of
+skb_set_network_header(skb, network_offset). That is the ordering this
+patch changes. Before it, there is no path from __udp4_lib_err_encap()
+into gue_err() -> icmp_err() -> ping_err() -> ip_icmp_error(), so the
+stale IPCB(skb)->opt never reaches the error queue.
+
+This is going to net and will be picked up for stable, so the tag
+decides which trees get the backport. Should the tag cite e7cc082455cb
+("udp: Support for error handlers of tunnels with arbitrary
+destination port") instead? As far as I can tell, the same commit also
+added __udp6_lib_err_encap_no_sk(). It would then be the right
+reference for the IPv6 side too, if that is fixed as well.
+
+[Severity: Medium]
+Should the IPv6 side get the same change? The subject line doesn't name
+a family, and the Fixes commit a36e185e8c85 added the same ordering to
+__udp6_lib_err_encap() in net/ipv6/udp.c. That function still runs the
+GUE6 error handlers with the network header on the quoted IPv6 header,
+and only restores it afterwards:
+
+net/ipv6/udp.c:__udp6_lib_err_encap() {
+    ...
+	/* Network header needs to point to the outer IPv6 header inside ICMP */
+	skb_reset_network_header(skb);
+    ...
+out:
+	if (!sk) {
+		sk = ERR_PTR(__udp6_lib_err_encap_no_sk(skb, opt, type, code,
+							offset, info));
+	}
+
+	skb_set_transport_header(skb, transport_offset);
+	skb_set_network_header(skb, network_offset);
+    ...
+}
+
+The IPv6 chain looks like this:
+
+__udp6_lib_err_encap_no_sk()
+  gue6_err()
+    gue6_err_proto_handler()
+      icmpv6_err()
+        ping_err()
+          ipv6_icmp_error()
+
+icmpv6_err() takes the ping_err() path when the byte it reads as the type
+is ICMPV6_ECHO_REQUEST. On this path that byte is the high byte of the
+quoted UDP source port, so the sender controls it. ipv6_icmp_error() then
+clones the skb. The clone keeps the IP6CB of the received ICMPv6 packet,
+but its network header points at the quoted header.
+
+That leads to a few wrong results on IPv6:
+
+ping_lookup() compares sk_v6_rcv_saddr with ipv6_hdr(skb)->daddr. Here
+that is the quoted packet's destination, so ping6 sockets bound to a
+specific address would miss the error:
+
+			if (!ipv6_addr_any(&sk->sk_v6_rcv_saddr) &&
+			    !ipv6_addr_equal(&sk->sk_v6_rcv_saddr,
+					     &ipv6_hdr(skb)->daddr))
+				continue;
+
+ipv6_recv_error() would report our own address as the offender, rather
+than the ICMPv6 sender:
+
+			sin->sin6_addr = ipv6_hdr(skb)->saddr;
+
+ip6_datagram_recv_specific_ctl() would build the hop limit, tclass,
+flowinfo, pktinfo and origdstaddr cmsgs from the quoted header. It would
+also apply the received packet's IP6CB extension header offsets to that
+header:
+
+	struct inet6_skb_parm *opt = IP6CB(skb);
+	unsigned char *nh = skb_network_header(skb);
+
+The IPv6 consumers bound their extension header copies with
+ipv6_get_exthdr_len() and skb_tail_pointer() checks. So this looks like
+wrong error queue data and missed socket matches, not the stack overflow
+seen on IPv4.
+
+Would moving skb_set_network_header(skb, network_offset) above the
+__udp6_lib_err_encap_no_sk() call in __udp6_lib_err_encap() also be
+needed?
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212174130.138-1-ihopenre%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215153733.1103405-1-malhyuk97%40gmail.com
