@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445481;
-	b=fA41duTYpGNpbUT0gr+Zp3SUnJIxoWCOXEaKjvB9UL0CBJnR79YvPA7E3ty18k50l/bQ
-	 FmwkAc8Ne6i7L8rjniG+rzDROLT93lqlrvMbeszDS2JS1OZvOKMQOtIwbhT+ahsgJi+l5
-	 q8rsawNZqOT1Oge5AcEuA4DLgis/dvsqfx1PSUsOv/Jj2TFPSSlTGLpK/1O+JuFxHH1PL
-	 S2bhrOJIVbmI97enqVLD7FiF9mmMAhIAlZSPAj0PhL9Gz0N8RgvFbeGDl5zgQV2ShTL4g
-	 3Fhjeal2NMCxahYSuD4v117QExv1ReCWeaz4E0YsxYW7b2Jn/3VYWuuEjSY/rvhjTNQ==
+	t=1797445484;
+	b=NWl9swERHFDCaRqQ9t9zT6dGidOc4KU6YsiiomrCCDWDCxGzri5vbFw90rJYzGFu36Bh
+	 hm4neXc3DGgvnroBULo6N1wAE+tE3rrA9FzELz8+NDwkfYxKzNQw1Y4cu2WCUcZJAIm3k
+	 SXNmicP5vj7wir7MDrOTcAUHoI2uNrdcfVNANofAEwja1Fof0uPvLWcqWQnV61nQH8Zr8
+	 kjKojvV80XKZdVxF6ucMkMdy8C3HsMUO6GIOjQd9FtHyH7M2t0sD+ak930FENpBm5GOMh
+	 bQod21uxhrkL3Yq8ljJ4b459sEDf+ouUgiBhj+YlQqbXDVss+eT/eXqrHhSchlsze7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NsDhjOQhglcXCZdh4MhRbSGgbAb7EQVg3f64z2CsFeg=;
-	b=2EaDpDb+WQFc9uTg1+n+CoAksPwtg/y/ToWJlVXukM8ZgwvrOZ/H6dJJgtNaWt0vP3L1
-	 HOHSkVi1Kfcow0kUWFPsMQzYItXSUz/wfMkEHOa1Z495C+a83XZpuQZqR22c94vgcOz9m
-	 d+sRzyYligFHPlhVRzLUYQeTj3i4ZiYrmeKUbszNBzHJ8H071OapMPSkallYXseQTuge/
-	 69BB4E4LWLRbS5pYPongyh7r/yNz1hRIXZGM5rX2Gepa8VgYKL5GkW5GH5l2s4XqbcHmH
-	 CC92S9DVagKpTG/uImfPiHw3hl52gYv8TU5OiOd2yKXn5E7xJ2IPVgtR5FHAmwd6wfw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tdeUsxuhxJRMWD3gXlgJ/pdy4RFRSQrRAzuCueJhaoo=;
+	b=ORoUP19VbTCexMkDcsw98bv9J77UzgQ+MrlhCwIc0nL9U0eJeat5MBjHKyZKhoLQqv5j
+	 j+oenQqLc638wNEPRjmY46bViDOYgGuZzZ7I6pP3kTzEhI4uV1TZ51cn+J8m/d2L6zvON
+	 VlCSGsMSQDS/DRHvJJdWtRXGZouIHhax3h2HEnnB7CRoUuF4KlcbfiaOknBjnxZbGM9Cx
+	 o/GbmXJqH437IwNK6IzGquEvaHV5tD6qP/k2gdjkLSoV5aMiVTkJ/+18P1F6MA9/jX8WW
+	 hUjvywF8yrD+fFVwtTw+WNNlEOwEajFnhzhLwX75HR8Fbo1Rtc3EhB7XIoEKi5bJEHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClxRlPjJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHghZj9h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FC1606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 18:24:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F2F606A324;
+	Wed, 16 Dec 2026 18:24:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClxRlPjJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ECF41F00936;
-	Wed, 16 Dec 2026 18:24:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHghZj9h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2631F01565;
+	Wed, 16 Dec 2026 18:24:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445481;
-	bh=NsDhjOQhglcXCZdh4MhRbSGgbAb7EQVg3f64z2CsFeg=;
-	h=From:To:Cc:Subject:Date;
-	b=ClxRlPjJ6DzXW7tK/R3EPINm/2BcK42k6ulihr50X8K20j5WPh09LlZggcsaKHf35
-	 X0OTSrQpk/ksyqAVBQkdxnMBFeSxFUnRqzflw8ArS+hmIDuhVPe2LaTb93URen3I+4
-	 TQ7y2ZAGeRzqh2iHcQqNdWrDjLAtVP//+XC/TiiWOoqQU6U9fdcQEIceY/26LC9dod
-	 PB/Ka5SaTEpm+E1m+HCPTgNGze8QK8igJnroyLSAlEPtf3qsn4WJqUEYuHG7KJPiE0
-	 kPGjR/TOSyEIvFlPII69oDuqQrdH4YlZcB12giPzS9VGm4Yh8kakddjepJWlGtfZuB
-	 NQuUWby+Kewmg==
+	s=k20260515; t=1797445484;
+	bh=tdeUsxuhxJRMWD3gXlgJ/pdy4RFRSQrRAzuCueJhaoo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EHghZj9hEneJs086WAoEHvixYawURV7a5LcOOqkOQh80nIO8PWJ+tkUQClL14ETtm
+	 KY0mtt0LVJs8HXlbnRssjJDoLxECZGPdXsmB5NdVSE4fM6aR85pVg5z37g0hSJLLi3
+	 0OKGgvjxM0woo+FtF3ho3LGdfYKxvRMjO0eEX/h7JldXIT2tR40B7musDSuwhXI572
+	 DBNSmYEZPp5tPylkkWc4QTVYqr7/+tfDKEzV2zuVPw6QC04n/RznpELLQXI1tnnKef
+	 Aw1nZobu+X2nRjoFjwOdBJ2yCZ3gaRf61KIwODEKl27JGwqAbn4W3ejFa3aIH2RKk8
+	 SClqsQoRjZzjA==
 From: Eric Dumazet <edumazet@kernel.org>
 To: "David S . Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -48,11 +48,15 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Ido Schimmel <idosch@nvidia.com>,
 	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>
-Subject: [PATCH net 0/2] ipv4: do not let RTM_GETROUTE replies carry a stale skb->dev
-Date: Wed, 16 Dec 2026 19:24:34 +0100
-Message-ID: <20261216182437.466120-1-edumazet@kernel.org>
+	Eric Dumazet <edumazet@kernel.org>,
+	Manas <manas@hacktron.ai>,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/2] ipv4: do not leak RCU protected skb->dev in inet_rtm_getroute()
+Date: Wed, 16 Dec 2026 19:24:35 +0100
+Message-ID: <20261216182437.466120-2-edumazet@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216182437.466120-1-edumazet@kernel.org>
+References: <20261216182437.466120-1-edumazet@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,33 +68,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RTM_GETROUTE requests with RTA_IIF store the input device in skb->dev,
-without holding a reference on it. Two paths then hand an skb still
-carrying this pointer to rtnl_unicast() after the RCU section has
-ended. netlink_unicast() runs the socket filter of the receiver, which
-can dereference skb->dev (SKF_AD_IFINDEX, SKF_AD_HATYPE,
-__sk_buff->ifindex) after the device has been freed.
+When RTA_IIF is provided, inet_rtm_getroute() looks up the input device
+with dev_get_by_index_rcu() and stores it in skb->dev without taking a
+reference, so that ip_route_input_rcu() can use it. The same skb is
+then recycled to carry the netlink reply, and is passed to
+rtnl_unicast() after rcu_read_unlock(), with skb->dev still set.
 
-Patch 1 fixes the reply sent by inet_rtm_getroute(), as reported by
-Manas.
+netlink_unicast() runs the socket filter of the receiver, and filters
+can dereference skb->dev (SKF_AD_IFINDEX and SKF_AD_HATYPE for classic
+BPF, __sk_buff->ifindex for eBPF). If the device is unregistered and
+freed after rcu_read_unlock(), the filter reads freed memory:
 
-Patch 2 fixes the copy of the request that ipmr_get_route() queues on
-an unresolved MFC entry, for up to ten seconds. This one was found by
-an AI coding assistant during code review while looking at the first
-report, and was not triggered.
+  BUG: KASAN: slab-use-after-free in 0xffffffffc0000668
+  Read of size 4
+  ? sk_filter_trim_cap+0x41a/0xb80
+  ? netlink_unicast+0x2a1/0x870
+  ? inet_rtm_getroute+0x1866/0x2290
+  The buggy address is located 224 bytes inside of [...]
 
-The two patches are independent.
+This was safe when RTNL was held for the whole request, including the
+rtnl_unicast() call.
 
-Eric Dumazet (2):
-  ipv4: do not leak RCU protected skb->dev in inet_rtm_getroute()
-  ipmr: do not keep skb->dev in queued netlink route queries
+ip_route_input_rcu() can also attach a not refcounted dst to the skb
+(skb_dst_set_noref()), which similarly must not outlive the RCU
+section. No reader of this dst was found after rcu_read_unlock(), but
+there is no reason to keep it around.
 
- net/ipv4/ipmr.c  | 8 +++++++-
+Clear skb->dev and drop the dst once the reply has been built, before
+leaving the RCU section. This has to be done after rt_fill_info(),
+because ipmr_get_route() still needs skb->dev.
+
+IPv6 is not affected, inet6_rtm_getroute() allocates a separate skb for
+the reply and does not set skb->dev.
+
+The issue was reported by Manas; the report does not state how it was
+discovered. The reporter triggered the KASAN splat above on v7.4-rc7
+with an unmodified kernel, using a bridge device in a private netns and
+a socket filter on the netlink socket; the race window had to be forced
+from GDB, using hardware breakpoints and vCPU stops to delay the
+requesting task while the bridge was deleted. I do not have the
+reproducer. The fix was prepared with the help of an AI coding
+assistant; it was not tested against the reproducer.
+
+The ipmr and fib selftests (forwarding/ipmr,
+forwarding/router_multicast.sh, fib_tests.sh, fib_rule_tests.sh,
+fib-onlink-tests.sh, fib_nexthops.sh, fib_nexthop_multiprefix.sh and
+fib_nexthop_nongw.sh) pass on a KASAN kernel with this patch applied,
+with no new warnings; they do not exercise the device removal needed to
+hit this bug.
+
+Fixes: 394f51abb3d0 ("ipv4: route: set ipv4 RTM_GETROUTE to not use rtnl")
+Reported-by: Manas <manas@hacktron.ai>
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+---
  net/ipv4/route.c | 6 ++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ 1 file changed, 6 insertions(+)
 
-
-base-commit: f998ab28f0c6bbb102422bdec090ed008ddc5103
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index cd69242afab07eb228bacbfdb661a807cdc9b34c..fdd14460bb18cad470c4f33366847d88371c64a0 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -3495,6 +3495,12 @@ static int inet_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh,
+ 	if (err < 0)
+ 		goto errout_rcu;
+ 
++	/* skb->dev and a possibly not refcounted dst are only
++	 * protected by RCU, do not let them escape to netlink.
++	 */
++	skb->dev = NULL;
++	skb_dst_drop(skb);
++
+ 	rcu_read_unlock();
+ 
+ 	err = rtnl_unicast(skb, net, NETLINK_CB(in_skb).portid);
 -- 
 2.53.0
 
