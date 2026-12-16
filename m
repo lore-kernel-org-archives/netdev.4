@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403042;
-	b=olXm0X7wp/ycWGTzYKUea8l4YEHRQOFLJCipNCYa+/m+IUhKRnyiacI55sjpy2/2GJoE
-	 oSCjnDp2h+71/iI75fzOva2qK34anu2fiUjGpjn6Tz6l9OizjtHtkkr23ik+1w92ugsAF
-	 FIb8UIJVe9JfmO52Ar7bOsTdeY20cAcKMl0VsvdSTGBv3tkLS+9aSWdmri3c/usXGk2yW
-	 hRSfVTtHT/TgjvPPleGIKhYuiZnu0enzTZ5nxkrjli7PMZnUXJlR2jQW3swfpeYQpDy9m
-	 F16oKvdrsi1Qx9FortfQuP4P1IhNJ0sWTHDU8HoVaUv1qwNkrbrtQo8oPznuEZU7x1g==
+	t=1797403044;
+	b=U+QtjU3V4d6Nm/f/vWjMoYNHdxwWWk1M9sZL0oWnzRmLHa9LYQGAmItxYlmDWDjRkRqC
+	 jB/g6EAaYpTzt/q1klwX0Zmd5WbJBYhGNnYE6TpOjwPaw7LmvB/vSE863uTplSd6cZeEi
+	 kXBjvwWZbGQhSxx+QYPksfeULlvVE0Un9mewbPDQ7ZcOfRjmUQEJqQhVTeqtiQwL7KVhR
+	 LHIUB3u07OUJXJ+Q5Ur7dKIJNPmErq7fadqktg7Vs27UF1Y0+NJKbz/P9c0HSLE1dAbKs
+	 D9wM9MYQdQF8ill1yJ74YOkG3NFXBIPj+o7/CnjvN4MVFTOUpj8dec4HvdUVi13GciQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403044;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nEFvm211McGxpO+8emm9g3Z+AtpjKd5Umes3Jp8BYQ4=;
-	b=Rvdx8zl9wlknsvHlHYpuiNzvpENz3UEOelQn335HUfTvSu1BK2PuSvchG+c+BLaxY+eb
-	 onLi3ukBGu8f3wg/TwlGiU6dLGPtxRN2E6ZG5b6NmarsVxOzeTi2qXzYbWypbXBTI3rI4
-	 +AiO53QT6vl+x3bqEoFHyrZ7nYtTDVEq3G11rugcsK8fE9yBwJqRVAukyUkiL4PVxeSNA
-	 euOiARORqESjAEZW2ZmUOQW93R+LjYsDO6j8c8mIVUtG4SiBuZG6wkD3zoUFcRIbnr/74
-	 avB5ouox1tkxVK8M1qPU8ZdGDomepIkDL3O3dWy2qFGsy1ZEw6YDHSVSgdVac4K2Odg==
+	bh=odZc4CiulcWUKNqzyMik7nMM+Xu61NAvLjbTiwqCjyY=;
+	b=K5kyaLxlfpzKp2vX5FtrUjayQGTyQEHnqwqZYKy3K2O2o4jNzYPjo+yrg5JFdfW5jSuV
+	 RDtJBHXF5YsnJPcTBBfrrEqXBY0G26DLvekOUScQFQ0PMET+kiP4+tkrLToHmtVBwrit6
+	 AHWCtjfl+rTOyfqnkjcFSp3no84OtjgLB+PfgI/rCrbCMnUmu+3tEh5lHZUtQES+b8Tws
+	 j95gOkCH9b3ULuSRwJTXPl09GJ0gPehLQvOfq/eUB/jf7BTyGj+pQJDyiCVY91DN4XUh2
+	 EFJQVdQw/ljASctIwWQuFjna63JQGPw2psdS+VZHFdnB3PxtnC/oH/JLmJtKd7JqrUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZFrqhdJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xd3f7J0t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D8B606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B958606A324
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:37:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZFrqhdJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59DC1F01566;
-	Wed, 16 Dec 2026 06:37:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xd3f7J0t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF261F01562;
+	Wed, 16 Dec 2026 06:37:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797403042;
-	bh=nEFvm211McGxpO+8emm9g3Z+AtpjKd5Umes3Jp8BYQ4=;
+	s=k20260515; t=1797403043;
+	bh=odZc4CiulcWUKNqzyMik7nMM+Xu61NAvLjbTiwqCjyY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XZFrqhdJYpnU0M9pCzxw5fsDJzKIY5U29ce8Ri9/jc07osleELRWDD2bKZMafi+C3
-	 utpG3202nreu9Jq5BHrBgHNh/UCPK0D9q9iozeuj8vpRXHBAxihQH6et84LZwruDW0
-	 wiglZq7ntxpcncapW0hvoS6tkKYtbETVEqcQ3furTGbQ2+SidUtofM6I8PNZKj4Ax4
-	 B11VKHBxKcIXlQY0TWCUf9MlhuItCGRtXkpisCRIHAfzM9sIu6MA9oU2oKDu7ACIye
-	 rzw8Wc5fCwfCB/Smg9Y+dajWLRIn+9NR0Bgd+NtIX7N9hguukIdwyJkzMy/wIux6VV
-	 0IdNCy7MkeuYw==
-Subject: Re: [PATCH net-next v11 03/14] net: ethernet: cortina: Drain free
- queue IRQ before resize
+	b=Xd3f7J0tAGPDpQBjQsFJTENis8rgwnl4ze4dmpH8qw0mVBHnCxFsuWoapOCGf1gqI
+	 /wCgkXtBbrB9IenadS79g0lD4UhMt0OVVGLFrDYcW5rt4Mrm4DgT+T4yXAqz9CjaUl
+	 sUIn/JyLlrl6c3HJK+6qfnlEVLvmoymD4X57EV/z72e4OMyRHzFlzCtXdfhzJHhjmV
+	 GL6Sc9SBu/BfzgI3gzup5NA/KGujUSs/3cDFP6KdaKhEnHpZY+pzEZv/s8eOd834pC
+	 dRNPnJBEJvvWRtUwg6zI04Edfn1zoFEV+XE6MsyMVcYM6jnV2+CqSTfBBu3F9FP2vY
+	 GmbaDjuCuVsNg==
+Subject: Re: [PATCH net-next v11 04/14] net: ethernet: cortina: Normalize free
+ queue pointers on rebuild
 From: netdev-bot+sashiko@kernel.org
 To: linusw@kernel.org
 Cc: ulli.kroll@googlemail.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  mirq-linux@rere.qmqm.pl, mhun512@gmail.com, edumazet@kernel.org,
  netdev@vger.kernel.org
-Date: Wed, 16 Dec 2026 06:37:21 +0000
-Message-ID: <179740304134.3136.3281132836958699777@kernel.org>
-In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-3-ecc01681f695@kernel.org>
-References: <20261213-gemini-ethernet-fixes-3-v11-3-ecc01681f695@kernel.org>
+Date: Wed, 16 Dec 2026 06:37:22 +0000
+Message-ID: <179740304259.3136.15870181368383777718@kernel.org>
+In-Reply-To: <20261213-gemini-ethernet-fixes-3-v11-4-ecc01681f695@kernel.org>
+References: <20261213-gemini-ethernet-fixes-3-v11-4-ecc01681f695@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,97 +71,60 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message of "net: ethernet: cortina: Drain free queue
-  IRQ before resize" has no Fixes: tag and no stable Cc, although the…
-- [Low] net: ethernet: cortina: unused threaded IRQ registered for port 0
+- [Low] The commit fixes a real out-of-bounds index but has no Fixes: tag
+  and no Cc: stable.
 
 --
 
-net: ethernet: cortina: Drain free queue IRQ before resize
+net: ethernet: cortina: Normalize free queue pointers on rebuild
 
-This patch makes geth_resize_freeq() call disable_irq() on the port 1
-Linux IRQ for the whole resize. That drains any threaded handler that is
-already running before the free queue ring and page metadata are freed
-and rebuilt. Port 0 now ignores the shared source, and the
-SWFQ_EMPTY_INT_BIT source is only re-enabled after a successful setup.
-
-> After the drain, mask the device source and rebuild the queue. If setup
-> succeeds, re-enable the source before the Linux IRQ. On failure, keep the
-> source masked, clear freed queue state and restore the Linux IRQ so a later
-> open retries setup safely.
->
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
-
-[Severity: Low]
-Should this commit carry a Fixes: tag, and possibly a stable Cc?
-
-Before this patch, geth_resize_freeq() only cleared SWFQ_EMPTY_INT_BIT
-in GLOBAL_INTERRUPT_ENABLE_4_REG under irq_lock. It then called
-geth_cleanup_freeq(), which does kfree(geth->freeq_pages) and
-dma_free_coherent() on geth->freeq_ring.
-
-Nothing waited for a gemini_port_irq_thread() that had already been
-woken. That thread can run geth_fill_freeq(geth, true), touch
-freeq_pages and write descriptors into freeq_ring, and then set
-SWFQ_EMPTY_INT_BIT again:
-
-gmac_set_ringparam() or gmac_open()
-  geth_resize_freeq()
-    geth_cleanup_freeq()  <- frees freeq_pages / freeq_ring
-
-gemini_port_irq_thread()
-  geth_fill_freeq(geth, true)  <- uses the freed ring and pages
-  writel(irqmask, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
-
-The mask-only sequence in geth_resize_freeq() and the refill in
-gemini_port_irq_thread() both appear to come from the commit that added
-the driver. Other patches in this series also say they are meant to be
-backported together.
-
-Would something like this help stable tooling find the affected trees?
-
-Fixes: 4d5ae32f5e1e ("net: ethernet: Add a driver for Gemini gigabit ethernet")
-
-[ ... ]
+This patch masks the software free queue page index to the active queue
+order in geth_fill_freeq(). It also keeps the rebuilt free queue ring large
+enough to contain the retained hardware read pointer. Before the ring is
+filled, the software write pointer is initialized from that read pointer.
 
 > diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+> index 895a1adb5d802..27fd7bceff8a1 100644
 > --- a/drivers/net/ethernet/cortina/gemini.c
 > +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -2406,6 +2414,9 @@ static irqreturn_t gemini_port_irq(int irq, void *data)
->  	irqreturn_t ret = IRQ_NONE;
->  	u32 val, en;
+> @@ -920,6 +920,7 @@ static unsigned int geth_fill_freeq(struct gemini_ethernet *geth, bool refill)
 >  
-> +	if (!port->id)
-> +		return IRQ_NONE;
-> +
->  	geth = port->geth;
->  	spin_lock(&geth->irq_lock);
->  
->
+>  	rw.bits32 = readl(geth->base + GLOBAL_SWFQ_RWPTR_REG);
+>  	pn = (refill ? rw.bits.wptr : rw.bits.rptr) >> fpp_order;
+> +	pn &= m_pn;
 
 [Severity: Low]
-With this early return, the handler registered for port 0 can no
-longer claim anything or wake gemini_port_irq_thread().
-gemini_ethernet_init() routes SWFQ_EMPTY_INT_BIT only to port 1
-through GLOBAL_INTERRUPT_SELECT_4_REG. The resize path now only calls
-disable_irq() and enable_irq() on geth->port1->irq.
+Should this patch carry a Fixes: tag, and possibly Cc: stable?
 
-However, gemini_ethernet_port_probe() still calls
-devm_request_threaded_irq() with gemini_port_irq and
-gemini_port_irq_thread for both ports. On port 0 this leaves three
-things behind:
+The unmasked index being fixed here comes from the original driver commit.
+git blame on the parent commit attributes this line to 4d5ae32f5e1e ("net:
+ethernet: Add a driver for Gemini gigabit ethernet"):
 
-- an irqaction whose primary handler always returns IRQ_NONE
-- an ethernet0 IRQ thread that can never be woken but still costs a
-  kernel stack on these small-memory boards
-- the port 0 line unmasked at the interrupt controller even while eth0
-  is down
+	pn = (refill ? rw.bits.wptr : rw.bits.rptr) >> fpp_order;
 
-Every port 0 TX/RX interrupt also passes through this no-op handler.
+After ethtool -G rx shrinks the shared free queue, this path can index
+geth->freeq_pages[] past the new page table:
 
-Would it be simpler to request this threaded IRQ only when port->id is
-1 in gemini_ethernet_port_probe(), and drop the runtime check here?
-Or is there a reason port 0 still needs the shared handler registered?
+geth_setup_freeq()->geth_fill_freeq(geth, false)
+
+The commit message talks about backporting explicitly. It says the later
+patches "Preserve in-flight free queue pages" and "Separate RX buffer
+capacity from free queue size" are "required companions when backporting
+this series".
+
+Without Fixes: tags pointing at 4d5ae32f5e1e, could stable tooling pick
+this patch alone? That would bring in the intermediate limitations the
+message describes, namely the odd retained rptr page lifetime issue and the
+roughly 64 MiB RX page requirement, without the companion patches that
+address them.
+
+Would it make sense to add Fixes: tags to this patch and its companions?
+
+>  	epn = (rw.bits.rptr >> fpp_order) - 1;
+>  	epn &= m_pn;
+>  
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-gemini-ethernet-fixes-3-v11-0-ecc01681f695%40kernel.org
