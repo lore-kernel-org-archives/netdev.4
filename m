@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461806;
-	b=5FAZcO3fC2QM0f0FayExq8eyyTSvVUr7bXKyPpWhh8g/umyv88WYki3l0yZ85OmbOSKV
-	 QqI6K5OcQ6sLAzVyDulIaZpj4YlO5FhCgWGcdKCmDpXlSvjTaMwGjCeo9jMbM62q9SXF6
-	 Ks2xGjLS1Ne/fTf7+iLEEJKvyWVmdtVI/E5azPSB7hBTlrNQJrMHrV2+fjMNxMk+hTaFd
-	 bYFlXe0MK9YPrLwdComHr14VNAF42hoVhK4OYpH2l6c1lZZ2ZPUcciU+y9IsWmtQtP45x
-	 V6Yj7s2ADVC8cbmD6dToRZkLtaJm2rxJisXSrrfc5M9JSbKaROd19sbdkbDoLPD8TJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461806;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797462496;
+	b=2B0Ot+kj8ZgiQ9KU8HNGp86sEcDZ8URjmZVnRmAJS+U0rxMzUyXWMlwfTsLHVwU+7BdI
+	 B12PvbswgYH4LqPOGyzPs6eU7qPgrfoS1ChGqgF4O526xHNREeWpnlbRyPABoDBsOCvBi
+	 uXZhs3wT+yiePdUh2hVNGxQPziZf1E+OHkBD08rJqf4Mnb5l1AleVLmOmn7G1uSFtTL7G
+	 oih7BTatYzAjAEyTV+qQlq4g7s7XV7DaO58p/GYA41AnjEHZrh5rVasfcnpqqTEMo+q1O
+	 E/GcAUrc58vcLxt3Z3UV/LPciQuW5THW3Aje9n8sCHt/cwxbC0UvxwDJd84dz+XareA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462496;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6LMlGogWVTknKi/MdOXandd1Lo3cUjUuAmue/6cTwlQ=;
-	b=FWM7KT0Yj3PEes2VRwaoO1hgmBzO35TpD90Dk0eUhC9ODdfS3N4DzHs0LARKo/mT0KSU
-	 iI6VN5fxs1NV8OASdMZhEBOaOC4Kk3hspTwgkz64TpAozHiKVRNnipi7MS+cCgUej5TFu
-	 YLZMfXCUpWeaPu2JXSgt/vni7YqM+6h+fOM9WIky7dWajEM9DWRBcToVWK4dgy02iUVEk
-	 zml9LrtOMCOLtpuJW35fpS0KNJzjmvGQszCYTO+YQjPRuIaGZBHkLfTj3gCfu9aFQ2vPE
-	 4j+wGASwuVYtTzijQKuSXHjr3c15PSGoGkdyUBKhP5SUnchrMyM2s6v3r105Qda9hvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mM8QnJcK;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+	b=DivLgUsXVT4J32uORRSIozNIoGZUcqdB2Tn7mKlc0OHoUbO5AcHPZA7gfw7ppO5wleGD
+	 eTKnHhbGycPgEBnM/z2cWDkFYHM553tD1ZsV9XIrG5BL3MPrjlC1d/YHfr/EFHdBb5rtd
+	 Sotodp1CtjFiXnToHVgZp+vNNOkQHnWwHs8hZ2EEzsfFNEns3LdTFVWcjZLsgO3RS+nFO
+	 NuE23cp7ybUbWN7vR/IgM1+maxmVfjtjUh+9Z2uWdq8OTO9Ox3BIK/HnFIh7/hu2NzaGU
+	 CO8PvalC8WX9dhDtFUctYdXQ3eJPrDE5z1X/4VyjuFMJ0yqRBorEQdrVqKQxPxbODFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Tm2U4yGa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0FCD606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 22:56:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0FCD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585FC606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 23:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 585FC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mM8QnJcK
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9496ff065bcso25417385a.3
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 14:56:45 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Tm2U4yGa
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so56164b3a.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:08:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797462495; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z/2J5E1VJzButm8GEU3Ph9jqfjmEiihLuxohQP59beIJGmMXThSGSlppYeqeK2bbQl
+         E8Gm37+g6QfCxCDooVX2c2tAunauad9MzvK8M97Z1BrxefwrbYG3l3NVoRFKf8J/hcX+
+         oVUIFHoLnZ+z/KLrSasuyKXYm6v80OYIW2CppN8lP0Dd5aWQRGk0Ymvfsh48NcM6gqCO
+         sE3JBi4qYW1kj/lHCe90ROMcOhXE6zrD1Ji42V32wIoHiq71t74rl6kYbypjTb4dM05f
+         7hs6iU4KWRQYki0DaMfbMa2Gphhq2GItK6lyFALfGuh5t1EZO41BAucvSCb0PHf1IgaA
+         UkXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+        fh=sjCyc/IMHn9iwc48uUHtp+KD7zkPJguZjgstGbrG6BQ=;
+        b=SybLWxlhB29Nae4dFeaPtnVlrGvlALXIQ6CrtdRp4TFfBCNIfuulx8yHlQykujZhY9
+         Dafy6+VKAIx4g6NBf/H0g6eXKlOq3IoOLVVqhC0b4N8lwv0GBodkCpFBukB/iUJGgTy5
+         I36n2Exx5bAjxUQNuNWv0aNu6+R+v4vTkBbl7EmQ9gguA2fCpn2m/yUStrSQmH/gYuj6
+         vmDL1fv0F/5YKO9Chcrhitls2kOFAw68LQMggG2EDayaFwXR7loCTQH0yOqj1AC7QYoa
+         LOhFEPT5ycGXIsCv5juOV9S5eRisDAKf9q/hstISOWbs3HRxOT3EBLBbBFXHP9rRQIcf
+         lNZA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797461805; x=1798066605; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6LMlGogWVTknKi/MdOXandd1Lo3cUjUuAmue/6cTwlQ=;
-        b=mM8QnJcKa+bGncwTdw4wV7WIvhiC6IC4sms0KjxEgBT/grGPWKru9LXpHuowO3C9xl
-         J8PFUpfkLG2H/L6Uohszn0ce9jmakDNgJmkAp7/DKSp9hOg7Mh4IpridpJVpL33OrSNv
-         9njcZqEzmYu3HaLmz9XfTCFABzyQGjg0ElAbl1CZZoPlW9hg5r9S6MLjDaQewwhvtAP+
-         TPONKROVnUvkI85rmYQcHRlAH/JwVSHmWbXGB6w4UrU5yrWr7kv5qSSA5vtCC+wcC0Ef
-         g9/4nM/RYp0j7s+AgO2Vm6IujGXl70W1lLD7AW8YfOxZc2mWXRXG+mGmJJCA6YIpJZ7G
-         1TAA==
+        d=mojatatu.com; s=google; t=1797462495; x=1798067295; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+        b=Tm2U4yGaSXul6SvoNsiE6hKaL0Xh0B0nz1LqIWUjR9dh2ReiTBJGLCE6pVt/upEA7m
+         gSD2eb1vFn5h6QnC68UHBtNqIDu51bAEiWK/r/gSiybYxT46T/64ezMFD6MpFcJY+lkw
+         mTBNtiXiZBC6c3NiJ0ewm5rN/SdEJuXqBAkRU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797461805; x=1798066605;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6LMlGogWVTknKi/MdOXandd1Lo3cUjUuAmue/6cTwlQ=;
-        b=klfG1acuzJBs2sZCdHZGQqj/RHrkkZg4ZqgzrzUvMVSa/wAeLgpVF/1EXxN4aLq/oH
-         giO/7UEu/6RKP3RyGy94Px2BHjGfb25EovrZeCMneG33PBkXriaZkGGrIJIgsdhZ1Amm
-         L4owgfHIVRwzvfHISBr2oAAoxkdN8rUD1dWUrcQQ1VF4w21EOo6FL9C/mhRtZLu0crNR
-         xA0QakrR7PF/4P4jJV/ZQ5WYsASiXJrurwyKGX0R8E/vMdEbyEBTtrjyGzkzSQs3HfKS
-         vI2bu2NQBIx9DPoafm1nrOpeGOVRXm8QrHe+NhBD5ZCZqPK7dgvmnagdJuRnIODPEqJw
-         2aBw==
-X-Gm-Message-State: AB4q+uFQbfzHCRE4mg7Gx1Cp5Ed1djJ8nADGt3BiQpeILlpnDWOlB5H8
-	rNK37CBYVuB263EPQjCnRcR4v8cbvc0EwznBoPCXbPhf87aOfaMoKjoYETnpHRVB1hNqi0yhoUj
-	mPu9Mq9rosg==
-X-Received: from qvmz8.prod.google.com ([2002:a0c:e608:0:b0:921:f066:62e1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:400c:b0:93e:c12c:f121
- with SMTP id af79cd13be357-94d48e6a8d6mr746935785a.77.1797461804427; Wed, 16
- Dec 2026 14:56:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:56:43 -0500
-In-Reply-To: <20261216113212.GA1917794@shredder>
+        d=1e100.net; s=20260707; t=1797462495; x=1798067295;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+        b=NwFPUsM2k8m6a7G9nwgEUD1V7izy9qsPzykGagzs92+l1AzR4iew18aF+tSCWTMsl5
+         PIHBapkrcEf58O07e8da5oG2PHVOgXILyk7byhDeSj97fivhIVze9hhDCxx3cpVwWOzE
+         kNC6KG5Z/MQtZPlhbGhumu6SBM57rex5Pm4IgvJTiy+xU8LAuFx2uWNg3svxa2i9Uv9l
+         f/SCFp1w+Z4noDY384udfm8Y1QyrgagD9Dk43jE9lKcjbBUDuc9mSx3KDvxDoldCbqAI
+         UFYlr4EvHjiGrldGnp7I0LO6Kzz7neFoAzsROfsEsCoyqn+TAQjdRVtSTYJoKSUt6fiQ
+         L2Ww==
+X-Gm-Message-State: AB4q+uEAXoIc5rfgwcmmZq8xihro1VKbfXkm92dp97TjNeBkrYAkBjSO
+	MZQTUzIQsGwB0lNE04msM2+Jg1hIaFc8zZtc7XCgmAF9Fgd2YCt21sz/Lar/OWrRcpjUF5rULeX
+	AcJBSw0STioPAaJQh4Mob99YvrJSV+1jpNhej+sTR
+X-Gm-Gg: AZFdTZdcSMn1MLIvCHUSwTSZ6GqCK/0ugHtv4qkWtwmyy2FQUncGl8DFVmOve+5bZyH
+	EoN8mKbF9XcbjJw6vuYOzrjlMcFav8sa99Og1gGlhBfXkM7njt1iOyVHaxWdL1gO8ixu8dgOKiR
+	UafFeA6NpLHiHKe5wuzDvNpUW+itkyNihNi1YUyVa/0joTLYd9dohtJO1XLDeYPZVAOfgLJR0u9
+	UFPmMNq2dpDWaTPc8vxBfZR3LIyEUih3MsYA+K6OOhWpfO9VnM4MPpBW8PFSXquYMZmpYjntzdx
+	eyrzc9Wqj8gqOYVgVO8dASQHoJ8/DprD5aPHl+tuuKSZQA1qAAW09dpEZrm1lmG2XG65pdwLFLj
+	CH0p/NMwqVKkmEB3Gja3nIFWMl3/PLB0+JN4pZk/10mXVYIMwID/DWzSVPiGm/OIIT1r0MJl3tq
+	wjV+geZQwSo2/deoXwPGZ6mqQuJqwzaGB102NT+3bdrTZ0S9gzQZpyS+XRfqwJMTw0LPooBd5lp
+	cHcDXlaamZD6K0b1WCTX6E1Pm9rB3Rg2xt2tIGVZz0v822fKA==
+X-Received: by 2002:a05:6a00:6ca5:b0:8e0:d02a:bba6 with SMTP id
+ d2e1a72fcca58-8f08cb1bf2amr3230729b3a.41.1797462495504; Wed, 16 Dec 2026
+ 15:08:15 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,161 +101,124 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261213142444.4623-1-fmancera@suse.de> <20261216113212.GA1917794@shredder>
-Message-ID: <willemb.332bb7b19078e@google.com>
-Subject: Re: [PATCH net-next v5 00/16] Allow compiling an IPv6-only kernel
- network stack
-From: Willem de Bruijn <willemb@google.com>
-To: Ido Schimmel <idosch@nvidia.com>, Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com> <179746008358.3136.6539067553102843364@kernel.org>
+In-Reply-To: <179746008358.3136.6539067553102843364@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Wed, 16 Dec 2026 18:08:01 -0500
+X-Gm-Features: Aa3M54p17jdcQJaXBNAOHMvRh6z_tksjWkLT0JqT1uGq0xQqFiLZQFjH-_d5r3A
+Message-ID: <CAM0EoM=990_6jf=C7_w-TUxoz1LU4gb1nMtAgjL9Cu3BXyrRdQ@mail.gmail.com>
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the per-CPU lock
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, 
+	rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org, 
+	victor@mojatatu.com, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Ido Schimmel wrote:
-> On Sun, Dec 13, 2026 at 03:24:05PM +0100, Fernando Fernandez Mancera wrote:
-> > The primary goal of this patch series is to enable the compilation of an
-> > IPv6-only kernel by decoupling the core networking infrastructure from
-> > the IPv4 protocol.
-> > 
-> > Historically, IPv4 has been intertwined with the generic socket and
-> > transport layers. By untangling these dependencies, this series allows
-> > systems to be built with CONFIG_IPV4 disabled. This configuration
-> > targets strict IPv6-only deployments, constrained environments, and
-> > specialized appliances where removing the IPv4 subsystem reduces the
-> > network attack surface. To provide some numbers, 0.3% (32) of the
-> > released CVEs since 2025 were strictly related to IPv4 code. While the
-> > number is low, it is good for users to be able to disable it if they do
-> > not depend on it.
-> 
-> These numbers are not very impressive considering the fact that CVEs are
-> assigned very loosely ("the CVE assignment team is overly cautious and
-> assign CVE numbers to any bugfix that they identify" [1]).
-> 
-> There are also runtime mechanisms that users can use to reduce the
-> attack surface. For example, dropping ARP/IPv4 packets with XDP/TC/NFT,
-> preventing the creation of IPv4 sockets using
-> BPF_CGROUP_INET_SOCK_CREATE, disabling user namespaces, etc.
-> 
-> Were these options considered?
-> 
-> One could argue that with TC/NFT (but not XDP) the IPv4 GRO code is
-> still exposed, but AFAICT CONFIG_IPV4=n doesn't disable it.
-> 
-> If anything, I think this series is going to weaken the security /
-> stability of most systems due to failed automatic backports. See [2] for
-> an example of a patch that wasn't even automatically backported to 7.3.y
-> because of a trivial conflict.
-> 
-> [1] https://docs.kernel.org/process/cve.html#process
-> [2] https://lore.kernel.org/stable/20261109200127-failed-7.3-7308ef8b4a67@kernel.org/
-> 
-> > To achieve this, subsystems with hard dependencies on IPv4 were modified
-> > to use conditional compilation guards. When CONFIG_IPV4 is disabled, the
-> > affected packet manipulation routines and routing hooks evaluate to
-> > stubs returning standard error codes. The INDIRECT_CALL_INET macros
-> > within the transport layer were adapted to safely bypass IPv4 function
-> > pointers without penalizing the dual-stack fast paths. In addition,
-> > there has been several code splits for UDP, RAW, ICMP or Ping isolating
-> > the IPv4 specific code.
-> > 
-> > Every Kconfig symbol that gained a new depends on IPV4 was audited
-> > against the code it guards, distinguishing genuine hard link-time
-> > dependencies from options that were only conservatively gated.  Where a
-> > symbol never depended on CONFIG_INET before, depends on IPV4 || !INET is
-> > used instead of a bare dependency, so pre-existing CONFIG_INET=n
-> > configurations remain buildable as before.
-> > 
-> > Finally, CONFIG_IPV4 is exposed in Kconfig as an explicit boolean,
-> > defaulting to 'y' to preserve existing configurations.
-> > 
-> > The bloat-o-meter diff and size output for x86_64 with dualstack and
-> > IPv6 disabled:
-> 
-> s/IPv6/IPv4/ ?
-> 
-> >    text	   data	    bss	    dec	    hex	filename
-> > 31608053	8913174	1145484	41666711	27bc897	vmlinux.dual
-> > 28809691	8183494	1101724	38094909	245483d	vmlinux.ipv6
-> > add/remove: 53/19751 grow/shrink: 65/601 up/down: 740100/-3490467 (-2750367)
-> 
-> Please provide the output of:
-> 
-> $ scripts/diffconfig ipv6.config dual.config | grep ' y'
-> 
-> A fair comparison should only enable in the dual-stack kernel options
-> that cannot be disabled today. Otherwise, savings that are not the
-> result of this series are attributed to it.
-> 
-> With:
-> 
->  IPV4 n -> y
-> +CIPSO y
-> +NET_SELFTESTS y
-> 
-> I see:
-> 
-> $ size vmlinux.dual vmlinux.ipv6
->    text	   data	    bss	    dec	    hex	filename
-> 29297648	8280542	1101868	38680058	24e35fa	vmlinux.dual
-> 28972134	8236478	1098092	38306704	2488390	vmlinux.ipv6
-> 
-> A reduction of less than 1% in size.
-> 
-> And:
-> 
-> $ scripts/bloat-o-meter vmlinux.dual vmlinux.ipv6 | head -1
-> add/remove: 5/1436 grow/shrink: 30/177 up/down: 50858/-373899 (-323041)
-> 
-> > Performance testing:
-> > 
-> > Basic TCP performance validation was conducted using iperf3 on an AMD
-> > Ryzen 9 9950X between two bridged virtual machines. These benchmarks
-> > verify that there are no obvious performance regressions.
-> > 
-> > Kernel / Configuration            Traffic Type    Offloads ON     Offloads OFF
-> > ==============================================================================
-> > net-next (Dual-Stack Baseline)     IPv4            20.8 Gbps       7.22 Gbps
-> > net-next (Dual-Stack Baseline)     IPv6            20.4 Gbps       7.55 Gbps
-> > net-next (IPv4-Only Baseline)      IPv4            20.9 Gbps       7.86 Gbps
-> > Patched (Dual-Stack)               IPv4            21.8 Gbps       7.77 Gbps
-> > Patched (Dual-Stack)               IPv6            21.7 Gbps       7.35 Gbps
-> > Patched (IPv4-Only)                IPv4            20.9 Gbps       7.91 Gbps
-> > Patched (IPv6-Only)                IPv6            21.1 Gbps       8.06 Gbps
-> > 
-> > Follow-up for this series:
-> > 
-> > Future work decoupled from this initial series includes expanding
-> > Kconfig adaptations across remaining kernel subsystems to support an
-> > IPv6-only environment. This includes patches for network bonding modes
-> > that assume dual-stack availability and analyze Netfilter nftables
-> > expressions and connection tracking to ensure pure IPv6 operations are
-> > fully independent.
-> 
-> CONFIG_IPV4=n doesn't seem to be very usable with this series. No
-> firewall / XFRM / NFS / MPTCP / multicast snooping, etc. IOW, even with:
-> 
-> 104 files changed, 6824 insertions(+), 6331 deletions(-)
-> 
-> more code movement is expected.
-> 
-> > The main structural cost of this series is the code movement from
-> > splitting IPv4-specific logic into new files, which will make git blame
-> > and bisection across the affected files more cumbersome than a purely
-> > additive change. Where possible, IPv4-only branches were expressed as
-> > runtime IS_ENABLED() checks relying on dead-code elimination rather than
-> > ifdef blocks, to keep the preprocessor-guard footprint as small as
-> > possible.
-> 
-> Not only. As I mentioned above, this series will most likely increase
-> the number of failed automatic backports, which will reduce the
-> stability / security of existing systems.
-> 
-> Is this series motivated by an actual production use case that cannot be
-> addressed otherwise? So far, neither the security nor the size argument
-> seems to justify the churn. TBH, it looks like the goal came first and
-> the motivation later.
+On Wed, Dec 16, 2026 at 5:28=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The patch's Fixes: tag is too narrow for one of the three bugs
+>   its own commit message lists.
 
-Thanks for asking these questions, Ido. I've had similar concerns.
+I disagree. The older tree (pre-20d677d389e7) carry per-CPU slot, but
+not the lock regression (RT deadlock, recursive-lockdep  lock splat,
+bh_lock/root_lock inversion do not exist there).
+So i dont see how two Fixes tag help backporting at all.. to backport
+to the older tree would require a much different patch.
 
-This is a significant amount of churn and needs a matching utility.
+
+cheers,
+jamal
+
+
+> --
+>
+> net/sched: sch_frag: keep the fragment state off the per-CPU lock
+>
+> This patch drops the per-CPU sch_frag_data scratch and its nested-BH
+> local_lock. The fragment state now lives in an on-stack sch_frag_state
+> that embeds the fake dst, and sch_frag_xmit() gets it back from
+> skb_dst() with container_of(). Re-entry through dev_queue_xmit() then no
+> longer recurses on the lock or overwrites shared state.
+>
+> Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang=
+@tencent.com/
+> Link: https://lore.kernel.org/netdev/179724002276.3136.131362760413530522=
+47@kernel.org/
+>
+> > - on non-RT the nested call overwrites the shared state, so the outer
+> >   fragment loop resumes with the inner call's dst, cb and L2 header.
+>
+> [ ... ]
+>
+> > The fake dst has always been per call; only the bookkeeping attached to=
+ it
+> > was per CPU.  The scratch and the re-entry path came with the fragment
+> > support, so they predate the anchor; the nested-BH locking change turns=
+ the
+> > re-entry into the recursive-lock report and the RT deadlock, and is whe=
+re
+> > the root_lock inversion enters.
+>
+> [ ... ]
+>
+> > Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_dat=
+a_storage")
+>
+> [ ... ]
+>
+> > Cc: stable@vger.kernel.org
+>
+> [Severity: Medium]
+> Should there be a second Fixes: tag for the non-RT overwrite listed as
+> the third issue above?
+>
+> The per-CPU struct sch_frag_data and the this_cpu_ptr(&sch_frag_data_stor=
+age)
+> scratch in sch_frag_prepare_frag() and sch_frag_xmit() come from
+> c129412f74e9 ("net/sched: sch_frag: add generic packet fragment
+> support."). So does the data->xmit() re-entry path.
+>
+> 20d677d389e7 only added the local_lock_t bh_lock, the
+> local_lock_nested_bh() calls in sch_fragment() and the
+> lockdep_assert_held() in sch_frag_xmit(). Its message also says it does
+> not change behaviour for !PREEMPT_RT.
+>
+> The commit message here already says the scratch and the re-entry path
+> predate the anchor. Because stable selection works from Fixes:, trees
+> that have sch_frag but not 20d677d389e7 (for example 5.15, 6.1, 6.6 and
+> 6.12) may not be flagged.
+>
+> Those trees would keep the case where a nested call through
+> tcf_mirred_forward()->sch_frag_xmit_hook()->sch_fragment() overwrites the
+> outer loop's saved dst, cb, l2_data and xmit.
+>
+> Could this add:
+>
+> Fixes: c129412f74e9 ("net/sched: sch_frag: add generic packet fragment su=
+pport.")
+>
+> or else explain why the older trees do not need the non-RT part of the
+> fix?
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/QDISC-R0QC.v3.r0.20261214121019-1%40mojatatu.com
