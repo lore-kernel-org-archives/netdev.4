@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797437166;
-	b=zNy7DWRQjzvYdAeJ+RcKLb4CYMuk5f61R60d8Kryf/lsDi5gYoQaHNuT45q6FveBqCkG
-	 x01hSo46bG+ZL92cFrPgEed4lluxrk6t+tMd7PH8Tejr02uApmucDPkXo6a9VUfV8TxE0
-	 3DQiAsjvR91ChCFuy2RSB37K8/L30ZfsAfrjPiamRIe3B9N7PyeupxgX0i9yn8GwpR/QV
-	 I9QccC5fGGinSQxDLEDUpSbogDubMDli+n09jr/AgNzLscK2g1n3hFg86HY8xg3pK4OCg
-	 7rNi9CaxoAT58YAnw9GRA/HJvBmjj3kYjVOjCuS1dakLWq46Yotmnp9f62RQHrEDfpw==
+	t=1797437197;
+	b=g3TzUg4v/VJQukLGAcy9RzOpJDX2RZoAs0MzlzqE8srt5lLBtmR67xGHyLGc8d02buOh
+	 T64iom1W2ArnmPoxs/1OoTrMAoyKiJwJXghzqwviWDHiH8xQofIT2INmE9ltnX84QFXbj
+	 BxsbM5gvZ5GKjywcKFA1h5OZGIGMd2Tyuliz6tERljaDyHfFmzjKEf14WxAcrpbQBvgwR
+	 rbKos5ZRsPeiEocUnyyXpykNA/8X5mJzYg7msqeo3xiH37Plh4YjuQpmloy1spTffjFQQ
+	 LPtKYliAHddh9/9+ov7bz9Tqr2TklJ2BtzUn4WPv+7u2kRkk4rDAZaj8sOdC0+2PuxA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437197;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
@@ -26,104 +26,105 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sAocjYrzFAJONp+ZuM9Dmnk99z60baa3PY28K2Sm5HU=;
-	b=mnEkwGDcBq5qkfILpCxfQ0KebScDaB58JCb6NYwI+Fd8kPx/oC6WANZ43BBVRN97Vn0y
-	 UeBmSOinDBLH//NMFXZcAjJfioA9Iz/O784xVeZliPRNmSRnvk/w+1t3JRAd1MjzjNG5J
-	 yxjJBR84NHVrzcA/x5u1BDS8ICv4ptBPJkqwuNQFWVRbjiKvGU67mN+Lr5VUZ7Z4yMXMc
-	 1VbifRqV11aVcWnQ6AZU44P8le4arfWCS1TzD4n1o+3DXXH/5orYA1xVmOiwv+gs0ozad
-	 KKP3X0TA6CNq6Htp3CyoytjPMGCM1kXTXkUOFEDbwe2oiGvQQS+perzxlOSqMynhm0Q==
+	bh=YmX/DTJOb/Qi/ImtgRbgLYm7d+TbUijm1zh7ZKKJ2W4=;
+	b=pFyPemG7S13iQkhrKL6RKv5wS8Ju6At6gE6HOywkGzn0dsjylF95C8bAP4WSwEy+KBwp
+	 jus/WOMerdhBFpozYMs5qH1gOZP8Yv5N20Rb0ui3UEr/quXKPUi3GTxfZwXMrYDr1U4do
+	 QzAdv3L45VKolSezmOtOyMqWci9XNNQE6ZvoEzPGZ3WZtZSbB3qc2cbZXGBJgDdwdmGFo
+	 JvAY0QxdvtToH8uotnI/M8532lzif/3N9hwhrUi5QZJJvBtjHgVJW/avTjjmpmvSWGYow
+	 h0vhtpbMS1x/qe9pPfBi1+0SuNux/HoJiFqJkDNPiM7NjL0yk7ph0851a7aEVT5B5dg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=VKhrNsYC;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=NomhCay7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=edDoVEFU;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=FvleN4Sp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB0F606A324;
-	Wed, 16 Dec 2026 16:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BB0F606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB9F606A326;
+	Wed, 16 Dec 2026 16:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB9F606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=VKhrNsYC;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=NomhCay7
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BGFoYca2723661;
-	Wed, 16 Dec 2026 10:04:33 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=edDoVEFU;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=FvleN4Sp
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFoVJO3917913;
+	Wed, 16 Dec 2026 10:05:21 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=sAocjYrzFAJON
-	p+ZuM9Dmnk99z60baa3PY28K2Sm5HU=; b=VKhrNsYCyuMfZsKD6oRHGd/8KN7It
-	7g+gHWY8LLnTMssLTL5jU6frm4S9s/BCG2IjUlmOBI1sfrE93d1NgUF0gDQlcZpM
-	3UUZ/Xb2SQIiOFIrefoTok9BUReAGF+7K+AHrb0i8u+hlkKychV/sKjRlIocHMzr
-	VFSAgsp1n9c1zl5LD7oCWts1hHD4jxF0XhPcZmh9Q8lzzsElUcmpZHmy8+GSdxPM
-	lmWGVUV+a8m4x2vLz3dtF3JlW/DAlzuQaza14gp4hOOTJO15aTrufOqD/MXHDybE
-	8sbcIUE8JHVwAxFfl+8lS/DjVd1absTyct+jxDxUNyIJAcjwb3SHFLPPQ==
-Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11012007.outbound.protection.outlook.com [52.101.43.7])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jkgq3cm5s-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=YmX/DTJOb/Qi/ImtgRbgLYm7d+TbUijm1zh7ZKKJ2
+	W4=; b=edDoVEFUcfBHFTbny+6+wjplQe/5Y+2l5DH668JVdxOAByVARCzTkpZMv
+	7cfig/6iIgQtlZLtYVMzgdrRUtlgtByxKCSODZMrAHhVL5+VcPzSJQ1CF8OkcZTx
+	VmteTDGsqNXjDnZPKTE2H85K2BsJ7s13izmj69sl8bcEhbAXzuh/pHP/abp1MUMN
+	2Pwg7UG7524r1yBZiiNH3BwO7mmYosFLYUqWCQbbFVU9SzuhbAVA5tdI41l4Unt4
+	NwPUglsRtMCKoX6tpnhMsd2RaSsXheb++nL1m7F0j04XzCCXvQoxIzLZaWTyQbr5
+	Zz3aG6jJvKazZmZw+SyRbjsoBwO4Q==
+Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010005.outbound.protection.outlook.com [52.101.201.5])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jkqwpj5vy-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:04:33 -0600 (CST)
+	Wed, 16 Dec 2026 10:05:21 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=d/9PJN/s2Itt2qt1n6CcbGadCw/nrMe46AHdUqx+a8at/1THnOZs//G7/zPTe5x4t2RzO+32iQeOoiFrj8Sk7zlosIVXmI+7Pz3mL7epaqhRrDyVS4HUzfDx9Q/azH/HGCvaYoa3vRkKnD+V0jNo4Ks/P1skqxXY4tICQnm9GIlm/WlbHutynZjaGCLXfaX0+0MqHx+dvUjmweTvYHM29Ixfj2/nWvnSs8t2DzejPI7A0TPpb6w0dXqhiM+s4vTYXvD8JwCFylDIBmT0k+/mYUnH9XqSmDXF/UTkY5QNmjyrwtaCZ5nS9BnaPxvdralLz9cugHpW5EH8hgU3MDyxiQ==
+ b=oglQuYa4GDrxYW2uwiqyNnvzUvHrAUG16s3+ucVjdigHdk7HZdbICVywhQlOhIMXkdMF1No4tk/ymyW1McKboQ+sTGZQf2WRrnESnZNoyRgZP2odI001rrrjNmm2vvW3nhu5PqusNIxxA7Gj5s2MKPJ1hfPWpwah7/F9fv+67qPXb87vr0hMbaCtxzfTz9Xw36RKd3Df0ktwPM/2gL1Q1R5CUUdQfGdivJmt4MsBbfSHIHCYRQnoY+EO+R/E/2NfyMoAaJo+u/9sjzjkUTj5SsdNVtONbjULDX5HxPaKhs8MiBWy9Kfayn5LAhm5g/DWOkfJ110AGm657/Iblix3Qw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sAocjYrzFAJONp+ZuM9Dmnk99z60baa3PY28K2Sm5HU=;
- b=aCf/NoR6uFnSNcB3aASqYSuzU+LVXjXT/i8VnMYbQb9e9bw4bCTe5kDE7lmmHREgQ6wLEHi/A190210rkdOTUQeBJEfyYnHfnpOMCq1CimVizkPkYG8deHqcjO1CLk9H6561aNjfzaVCSMVY4iZ93PquZjDx3vwcjyn3D0ppf8CxJ6ULNRoItafew4HqXv5iESekU+O36x4ea2hPqbCSBB0UH5e140zz30lnu5j7T42DE6E0FSBNwRQIZujBpKetPgnftiVIypZZtrbbu9dQoYc5NLo8K2s0EaFSrSx6ECW+5tir4k532xuXx/vqffTKS3cIhOhCAB5bP9s2z3BrOw==
+ bh=YmX/DTJOb/Qi/ImtgRbgLYm7d+TbUijm1zh7ZKKJ2W4=;
+ b=cDejwIDF2ezfkljDYHO/nuzilEAkQ68yQ3WnrbZuhGkMzUMxcYOaX7hniexmxpGGLvvNFJQ9LTuC9Mdodve7nix9tDnQkVkkPoQugievlIdSwMBEvnETc+TPfeR9fO8eq45SeGlTDeU5IkU/276f3L3xWcT2clPiwszH0B0WmKyS4MnxNthEsC7bVPg0iFTIhgaFxeFxR6GGTHsvyKknCJdKAyHONqPRXcdT4ds0yFBwzEhcjSjX6lM/EOrctNzcE3QjkMmtJvztlDXPg2m5+RBZW/NVyGLTshzTyY1fgwn7pyR5xsXcrgLqijdcVgUpTlhYNZ/z8eykGBtKTxwdIg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=nvidia.com smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.21.194) smtp.rcpttodomain=nvidia.com smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sAocjYrzFAJONp+ZuM9Dmnk99z60baa3PY28K2Sm5HU=;
- b=NomhCay7Pi/l8sKER9o7nBr3XNsjvQFXf7447V/rY71DVnrYqzvgaW0Gs1ddWaAG+ZsTh0zcQUd1hy9nBv1UVFhvtFFEPKLlWZaE31m6vpETmxmZITJ93To6OAtHvAM9d7J8EKG1VmFRkkb1Kjxd133mlziNliz2U1+vxjamM+Q=
-Received: from CH5PR05CA0009.namprd05.prod.outlook.com (2603:10b6:610:1f0::15)
- by CO1PR10MB4563.namprd10.prod.outlook.com (2603:10b6:303:92::6) with
+ bh=YmX/DTJOb/Qi/ImtgRbgLYm7d+TbUijm1zh7ZKKJ2W4=;
+ b=FvleN4SpdbVMUfrAeLiUEqN6TQD1rEXgGLOIg68BxX250iNRwikDfHgryUUL9nkTIbVgkooq79sk9vEm+pDCfGys3e5vDe/WUrhfOtbVYcblpLYYh7q9ubdJxiXC2IhbfsfVWHWqmO0ZsLwDO+Sqv70fwp/k7af8mStMwouk66M=
+Received: from YT4P288CA0040.CANP288.PROD.OUTLOOK.COM (2603:10b6:b01:d3::21)
+ by SA1PR10MB7633.namprd10.prod.outlook.com (2603:10b6:806:375::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 16:04:31 +0000
-Received: from DS2PEPF0000710A.namprd05.prod.outlook.com
- (2603:10b6:610:1f0:cafe::9e) by CH5PR05CA0009.outlook.office365.com
- (2603:10b6:610:1f0::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Wed, 16
- Dec 2026 16:04:31 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 16:05:09 +0000
+Received: from MN7PEPF0000014A.namprd04.prod.outlook.com
+ (2603:10b6:b01:d3:cafe::4a) by YT4P288CA0040.outlook.office365.com
+ (2603:10b6:b01:d3::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 16:05:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- DS2PEPF0000710A.mail.protection.outlook.com (10.167.23.73) with Microsoft
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ MN7PEPF0000014A.mail.protection.outlook.com (10.167.254.36) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:04:30 +0000
-Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:05:05 +0000
+Received: from DFLE201.ent.ti.com (10.64.6.59) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 10:03:48 -0600
-Received: from DLEE202.ent.ti.com (157.170.170.77) by DLEE203.ent.ti.com
- (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 10:03:52 -0600
+Received: from DFLE205.ent.ti.com (10.64.6.63) by DFLE201.ent.ti.com
+ (10.64.6.59) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 16 Dec
- 2026 10:03:48 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE202.ent.ti.com
- (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 10:03:52 -0600
+Received: from fllvem-mr08.itg.ti.com (10.64.41.88) by DFLE205.ent.ti.com
+ (10.64.6.63) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 16 Dec 2026 10:03:48 -0600
+ Transport; Wed, 16 Dec 2026 10:03:52 -0600
 Received: from fllv0122.itg.ti.com (fllv0122.itg.ti.com [10.247.120.72])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BGG3mGs3865278;
-	Wed, 16 Dec 2026 10:03:48 -0600
+	by fllvem-mr08.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BGG3qc51610505;
+	Wed, 16 Dec 2026 10:03:52 -0600
 Received: from localhost (meghana.dhcp.ti.com [172.24.231.93] (may be forged))
-	by fllv0122.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6BGG3lnK010509;
-	Wed, 16 Dec 2026 10:03:47 -0600
+	by fllv0122.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6BGG3oFM010519;
+	Wed, 16 Dec 2026 10:03:51 -0600
 From: Meghana Malladi <m-malladi@ti.com>
 To: <icheng@nvidia.com>, <marco.crivellari@suse.com>,
         <kees+treewide@kernel.org>, <laixiangwu@cmss.chinamobile.com>,
@@ -137,10 +138,12 @@ CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, <srk@ti.com>,
         Vignesh Raghavendra
 	<vigneshr@ti.com>
-Subject: [PATCH net-next v11 0/3] Add Frame Preemption MAC Merge support for ICSSG
-Date: Wed, 16 Dec 2026 21:33:39 +0530
-Message-ID: <20261216160344.166468-1-m-malladi@ti.com>
+Subject: [PATCH net-next v11 1/3] net: ti: icssg-prueth: Migrate from phylib to phylink
+Date: Wed, 16 Dec 2026 21:33:40 +0530
+Message-ID: <20261216160344.166468-2-m-malladi@ti.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216160344.166468-1-m-malladi@ti.com>
+References: <20261216160344.166468-1-m-malladi@ti.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -154,118 +157,489 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF0000710A:EE_|CO1PR10MB4563:EE_
-X-MS-Office365-Filtering-Correlation-Id: 780e07a5-5272-45ec-0fb2-08df5b8e44ee
+X-MS-TrafficTypeDiagnostic: MN7PEPF0000014A:EE_|SA1PR10MB7633:EE_
+X-MS-Office365-Filtering-Correlation-Id: b06736dc-c7f1-4871-25d5-08df5b8e59c9
 X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|7416014|82310400026|36860700016|1800799024|56012099006|6133799003|921020|18002099003|261021121427099003|261021123027099003|261102123227099003|261022105027099003|261009223027099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|376014|7416014|23010399003|1800799024|5023799004|921020|56012099006|22082099003|18002099003|6133799003|10067099003|261022075727099003|261026140227099003|261009223027099003|261021123027099003|261028144727099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info:
-	TuhDHallewWQr6ntFK2xJhh5ZzkbXgHyhZ6Au1st/5M6SbJvP36VVmbGq+2iVgu8Z8zyRAvNNOfHGYIZGG3CloYlTm43UpshMm+5Bv/6P6qT3qJknNnBhxhAcm03FEFnIZKByLAknCihJv2piqoRUZO25pU0GIXwwgh4D5IXQPNLexXH4EoYet1AG5VI0ZNqD5q5x093tTmno5Uu6CPe6OekfzL08N0wRmA3hhNlK1VazTVLMevjr8Z67I4EDrzrWaLTLnv6Y5LxHiv6e6Ek4K57K0Cp616ZwpliF/0axFD4afWlqAwfbhsqg90pQrigLhT+uUNzKn22maBHGwFDDxgbEDwifcIwucmrkN36ICSDU2SA617uiw3cc+/N8XH6BfivyAy/NvsHlQMNfnQykApztg0YWzTwVQHPhPF5cIb4iV5PjNtrfaJvziPpScaWVuaMeVynrtpaBeT6xT78Hmdm0vYZ5E82631rS0yFUDfhim524m4+ADZ4aag/idza/gSyAPP+NhKrLDSqpCsptVUN5uTSOcflTqefqtGZIJdokqSJ5bnX2VPrHfRhl4Rs9DtGrhRfCvRMUSU26buPAHmqngqxeRmfkTI0Ic10ZEXL2QyGZVq1UAviS77ZsTpGi1NBWGq+TpX9iY1YHItZ1sd4hFArmej2ED7RfzjN7i/CQBwLz5FtP7OQH5WAbUbFJZjM18BbI794LOIVKwQMBQ==
+	0s59ga5nB5Dql4ztJSAy1eTrLeouLR4tNhRkYSmpbwdOKDVP3sxbqFSrqQzto4V8m+ctqYOxjB9wVWUyr07wT5Ujc8SjtA6Th0oWauKv11PgS9N34wCAW6gvODmegoiLxMK92uwIPFd4IqpgmZOjunddIp16JcP7REPqMkY/YzrSHqTI7HZ+6ADnVCg6mBzaM6yhRcsiHahbp8NtFwtSfRu7/7J5a7TDZEgES2SALmXOE1A6Pu+lfFFZUtDbZ06rdEMYEgeCW/8bgr5L7OYtljA7L8D4Zgd2Pas7gT5YCk0xy32USkSW2n/1PkGI7tBWmXEhhxLv37lVK8VV5Zc2JIFfTszhb9dY2E4BFz+WK0HevH65IdhiwKbNAvzr3qNyxFzHH+fJDRC6y0rfQkSVfHl68ZsjU59fk35wTMYSNx759BE/INY+ccFj2WjQ1Uyn5k7iEK74LgTgIyfoHvgVS5sMj/zrWdg2MN7x8pXXCT94nRdVrn2ZnQfnm9cg9HNCyBoM6VMq3UfWgnC/467ykOT5s4Ybbv2mAU8MnEe+1K7yhfM4pNS+am2XEAFCExsijQXV1EU8pSzXjNRSFWv3WyN9u7M/i6gknr6uJAFhkbrSyvxs4OGSmEoHYEhLegnPFLZqBSNpPqjP1bqecOvYHz5YGwC/dOmiApKbXjVYExQXke3TYEbgaC1vXcDj55DeegpmA2rt1/iewJNZ/gYB9bIb3QhCxFa/LX4Ec7BVuYSbtX3ay8EcBfGC6mQhHGXk
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(7416014)(82310400026)(36860700016)(1800799024)(56012099006)(6133799003)(921020)(18002099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(376014)(7416014)(23010399003)(1800799024)(5023799004)(921020)(56012099006)(22082099003)(18002099003)(6133799003)(10067099003)(261022075727099003)(261026140227099003)(261009223027099003)(261021123027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	I5fLZ2Pg5gCJNWpacYYgP0ycscuWnpX51GCmJ/vtDDjr564wDtf/UQC2J5KxyI9bbVJ/TSIPkekN05tSjbbqiH1yUOujSOpzHRw8/O0YMgnHBbyYEn/EJARYEL50jP826pn2c6x32Q+lJYCn4gvfc5NMCJHe23iahY5MR1Z7+xB90ysXDe0wDhEr32Z6E8LCy8DK+voP5KXgKRoabJL9DC/YQpDyG2gEqPLl50KoG6pLMWrJbUuYtdOCFRePny1uzcsyBfeZNaZQ7HYRAybejbomwg93RtR/YngiZ0DxknO+mbcnOxDpFcjPwEIuJuH+ypotD11h0ZO4thH6zTQG5+ttYJWWlHxOp+gLU6vTJR2keO2eLw6vDGx8Gv59PzpeO3K7oWyVI4/jly8bQ1KywQZi+lTTl04XCf9qZP/QIANk9sk8gu0G3UzYBKn/xCI4
+	S1n+7jYCojJj4207XBwDiKtMyFFgUd4+KEipOpt7+NyQKd74bIdoADIbSH77aNSCx6lj0xDAf1DMWMxn3OwVElkItLilTmwsUm/g5h/dO6Jmu2S8jf/e8w1ZgfrXe4zO6NG7ryocfT+FEkhkyyv87OwX/rNrS99zZpEdPqzOM5hiq/0rEYtmVrIQxj5HiPQw4b9Z6jqm5HpVc2gNvotO7DmIliD8wIIhdaXk0aFc9Gi5gd7TggmS6u7cv2vQHWoC9pRhmH+CkX1RRB6cUTlgA+taDN8SSODXiz0DPyPkOXJfwRKJoI7906z85gj95EHUr712wt2OKZBrBGAbsuc4DCo/TXOikFaJjgSw+fRS/HEcgBsuc0Vdw0ye3gPn5QM5DIOBIi4dUxf1L/QXCWYEZOQyWj3BQP8iTwZvL3j7TLeavvL9geX85vgL02aIGGBz
 X-Exchange-RoutingPolicyChecked:
-	PVj3/itDDGrieHE1Z8PY3Su8slOCS/kkpOtD/3OCFVCnJV47GecuU4makY3fyHmQo+psVYpqD8Vla54CtHHItiyMiDRh93a00tfizkviEVXTw0xWL1MFvE2kBK1U7yJ4oj5e0E0ztZYcMB8xpo8WN2Vsn6G2QbpqXNe+D+CND+zdengEKF2o/WWXMiw5HMqDMJA5Ybdt18IuUuvn5opUMrHkultRo7gwLfVBBs8pri+cOhRKLU52chgygaPo7WH5ue68a9gsLQ4GiY2DL9KBs7x31/ubAAgDUki4BIqON6az1UfR76xbyEvO/m4zrZlQvoytxKBFPvs0h3ceugTLkA==
+	k71e9T6ak7h6vlHm/oRlrAhM7owrXrn8HBVQ7AIzhFb1XF8XM4cY07gE0G5E+2zWLSOnhIk8hkXf0aKYh7Tq1OryD64N0tiKAG0bIKCJjTHhg06I06ySgYVsTYnV1s4fS9yR5COhYLVZ7b2OvX82XzuNcy8qgvls/WOKXeHBq4mA903KyCzEWslq4cMQbtwH0t3hgqawc2lNM8RnfdcobzHKlOFX7UV9F/WMhWP7JwuPo5wng61zHrsIHEeQCHWPU/oUjsvfhkCj93ZEu9iuhTUZgdTtrI1bTkqIr7oyiGJUFZG2n3c4JdpkrO9pZorfzN/eV91dfBwMhUm9JZM/5w==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:04:30.8803
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:05:05.8471
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 780e07a5-5272-45ec-0fb2-08df5b8e44ee
+X-MS-Exchange-CrossTenant-Network-Message-Id: b06736dc-c7f1-4871-25d5-08df5b8e59c9
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF0000710A.namprd05.prod.outlook.com
+	MN7PEPF0000014A.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR10MB4563
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfXybwl1fkVKJs3
- b6XUnHkvRe8JLW1ccc6qqwejt1x0RuZaMYDXog0nwqei/V5yQPTUGeXGtRLfjABwaSrnBTkdT88
- nxtJu28MABRo3gouZzpdYG4zF2o4MP6RCd9/uPXfUC9C/QZqklPpT+wBLDGSWJ8IWdUeAXMuQvK
- 8rL5k3UOXhzrD/YQckkWJ60pqc1pu6TDQwZh8hInifdXr/dz5MK5zMSzYACC8rdkJ5IUrjMkQ9m
- ir40OzZvEndBvBAq61E0qG6oQqMQsbSDWptkV+u+pqacfss0N40gXyRJwc/FsXw9heI3nElroOj
- jHmxoB/KdcFHXTqg106/TWVdxLq4oAzP/d4KPn3btqfoG3o2Q3bApLD74PEfDzJqGY8E7xzE4pN
- c4m3ph4o1WTIM4I6aABNVtfw0GdGj+cMW5y1SzrA/jjQRms7Ayvx9OJsus6o610aq97SgC2IGTP
- P3wTi7a6AFqEJrTMziw==
-X-Proofpoint-ORIG-GUID: eN1bVkKubXZTMJWArLIebp5ni7MW06tB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX+shIeThEQPzA
- j/P3IfcMQetsTrtghHVrHi9+GCsrt/lZB4oL+gMw78eBvj6qqeVgzMsYvfXJjPmd1dOd0DAP3jA
- b0zcQZzuoRVv1tvBw1jBiT4EkPY+2Nk=
-X-Authority-Analysis: v=2.4 cv=eLaGH3p1 c=1 sm=1 tr=0 ts=6b22b691 cx=c_pps
- a=Qv0FdJiMAyQkWbHkl99ofg==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=taLDd7a_hP9WKsMzeGRc:22 a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8
- a=9nC8oKGwbi5CdhWvbosA:9
-X-Proofpoint-GUID: eN1bVkKubXZTMJWArLIebp5ni7MW06tB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR10MB7633
+X-Proofpoint-GUID: HGP6O1IIYpsTq3A8JMUsXso4MRsX_ufV
+X-Authority-Analysis: v=2.4 cv=aKtlOr9m c=1 sm=1 tr=0 ts=6b22b6c1 cx=c_pps
+ a=q0do3moUNMjvKVsQ3EtoVg==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22
+ a=sozttTNsAAAA:8 a=jtHc9rbMPBbl7Y0iaHUA:9
+X-Proofpoint-ORIG-GUID: HGP6O1IIYpsTq3A8JMUsXso4MRsX_ufV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfXwEHfYCIsCGzT
+ x0j5YXLojDNjwbSDMnaR7sypGg1GiA51muvHZ5ImcV3lA6mzfxAqSXiWSYbigJC9l0UwlQUJ8/c
+ nte9N7dLV8uY+ydZk7HhqdK6dKifqZJdKMz9srAiTzm94p4IxVLpi6sWC79/yf8Q2ap5JTuM9Xw
+ ivwu85MXGmlx4UK/ZRxFNc588h4JXc+rIAMp9CljjDm5Yi2iaVLJaKfK1Na+3iv9B94kiXXehBd
+ w7O69cfaNaEfoica9/DcGfn4GDRRPZcWqH4fUeHXS0koPygmyvKdFK9eX2p38LA80JjTITruqTX
+ hbafMAida7rQvn/K/16oy4TR0FdRCXhdO1Gi6rVfGsRfV4cWNKLNmWI9VMBXXVL1PUpxxWyK8aO
+ YnVBt3d5euUT080zO5oWFwrRDi1y4pARti9UwtgriZYYVsNa1bP6VYdZ5l5bMDNBmXDw6d3Cibz
+ XM1GK85a+sX/p+1Vjvw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX8E0hzGba2Nmw
+ 3js2MimW/o0Tw294rIIdN5gdeEJZhRTITbm4z5KodmakGxaUEZPxD6Vr3Nhk47nxGkYfwFdIu4Y
+ wDGLXVyfpeHEdFB84y4530t3qSk33iY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 suspectscore=0 clxscore=1011
- impostorscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0 adultscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ malwarescore=0 clxscore=1015 phishscore=0 spamscore=0 suspectscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160063
+ definitions=main-2612160064
 
-This series adds IEEE 802.3br Frame Preemption (FPE) / MAC Merge support                                                                                                               
-to the ICSSG Ethernet driver, including firmware configuration, ethtool
-get/set_mm and get_mm_stats ops, and MQPRIO preemptible traffic class                                                                                                                  
-offload.
+The phylib adjust_link callback is invoked under phydev->lock. FPE adds
+a synchronous firmware-driven verify handshake (up to 384 ms) on link-up,
+which would block pyddev->lock for that duration. This also forced
+pyddev->lock to be taken in ndo_setup_tc and emac_set_mm to preserve lock
+ordering, introducing a NULL-pointer hazard at teardown and an ordering
+violation in the firmware restart path.
 
-v11 adds a preparatory phylink migration patch (patch 1) and
-addresses all v10 review comments from the sashiko automated review.
-                                                                                                                                                                                         
-Changes in v11:                        
-- New patch 1: migrate SR2 from phylib to phylink. This removes                                                                                                                      
-  phydev->lock from all FPE code paths, which was the root cause of                                                                                                                  
-  the NULL-pointer hazard in ndo_setup_tc/set_mm teardown, the lock                                                                                                                  
-  ordering violation in the firmware restart path, and the concern                                                                                                                   
-  about holding phydev->lock during the 384 ms verify handshake.                                                                                                                     
-- [Patch 2] Fix fpe_active not cleared before firmware restart;                                                                                                                      
-  rebooted firmware now correctly receives PREMPT_TX_ENABLE.                                                                                                                         
-- [Patch 2] Eliminate spurious PREMPT_TX_DISABLE on every link-up for                                                                                                                
-  non-FPE users.                                                                                                                                                                     
-- [Patch 2] Initialize fpe_lock in SR1 driver via icssg_qos_init/exit.                                                                                                               
-- [Patch 3] Guard against re-arming when FPE already active to prevent                                                                                                               
-  verify timeout tearing down working FPE.                                                                                                                                           
-- [Patch 3] Clear PRE_EMPTION_ACTIVE_TX before non-verify enable arm                                                                                                                 
-  to prevent false-positive activation from a stale register.                                                                                                                        
-- [Patch 3] Fix verify_status: timeout reports FAILED; link-down with                                                                                                                
-  verify configured reports INITIAL; status reset to VERIFYING at arm.                                                                                                               
-- [Patch 3] Fix emac_get_rmon_stats() to return early for PMAC src                                                                                                                   
-  (ICSSG has eMAC-only MIIG counters).                                                                                                                                               
-- [Patch 3] Remove phydev->lock from emac_set_mm().                                                                                                                                  
-- [Patch 3] Various style/hygiene fixes flagged by checkpatch.
+An asynchronous delayed_work approach was explored in earlier revisions
+but rejected: cancellation on link-down, restart ordering, and preventing
+stale results from a prior link session each require careful
+synchronization. The synchronous design is simpler and correct once
+pyddev->lock is out of the picture.
 
-v10: https://lore.kernel.org/all/20261202191238.2221903-1-m-malladi@ti.com/#t
+Phylink resolves this: mac_link_up runs under phylink->state_mutex, not
+pyddev->lock, so the verify handshake does not block PHY management.
 
-Meghana Malladi (3):
-  net: ti: icssg-prueth: Migrate from phylib to phylink
-  net: ti: icssg-prueth: Add Frame Preemption MAC Merge support
-  net: ti: icssg-prueth: Add ethtool ops for Frame Preemption MAC Merge
+Changes: replace emac_adjust_link()/emac_phy_connect() with phylink
+mac_link_up/mac_link_down/mac_config ops and emac_phylink_init().
+mac_capabilities replaces phy_remove_link_mode()/phy_set_max_speed().
+prueth_emac_common_start() replaces the WRITE_ONCE+adjust_link trick
+with direct speed/RGMII reconfiguration using values stored by the
+previous mac_link_up(). Select PHYLINK instead of PHYLIB in Kconfig.
 
- drivers/net/ethernet/ti/Kconfig               |   2 +-
- drivers/net/ethernet/ti/Makefile              |   3 +-
- drivers/net/ethernet/ti/icssg/icssg_config.c  |   2 +
- drivers/net/ethernet/ti/icssg/icssg_config.h  |   9 -
- drivers/net/ethernet/ti/icssg/icssg_ethtool.c | 147 ++++++-
- drivers/net/ethernet/ti/icssg/icssg_prueth.c  | 277 ++++++++------
- drivers/net/ethernet/ti/icssg/icssg_prueth.h  |  17 +-
- .../net/ethernet/ti/icssg/icssg_prueth_sr1.c  |   4 +
- drivers/net/ethernet/ti/icssg/icssg_qos.c     | 360 ++++++++++++++++++
- drivers/net/ethernet/ti/icssg/icssg_qos.h     |  70 ++++
- drivers/net/ethernet/ti/icssg/icssg_stats.c   |  16 +
- drivers/net/ethernet/ti/icssg/icssg_stats.h   |  86 +++--
- .../net/ethernet/ti/icssg/icssg_switch_map.h  |   9 +-
- 13 files changed, 831 insertions(+), 171 deletions(-)
- create mode 100644 drivers/net/ethernet/ti/icssg/icssg_qos.c
- create mode 100644 drivers/net/ethernet/ti/icssg/icssg_qos.h
+Co-developed-by: MD Danish Anwar <danishanwar@ti.com>
+Signed-off-by: MD Danish Anwar <danishanwar@ti.com>
+Signed-off-by: Meghana Malladi <m-malladi@ti.com>
+---
 
+Changelog from v10 (v11-v10):
+- New patch; not present in v10.
 
-base-commit: e88a6476165f448f65b13e6a849fe1ff71779c40
+ drivers/net/ethernet/ti/Kconfig              |   2 +-
+ drivers/net/ethernet/ti/icssg/icssg_prueth.c | 240 ++++++++++---------
+ drivers/net/ethernet/ti/icssg/icssg_prueth.h |   3 +
+ 3 files changed, 129 insertions(+), 116 deletions(-)
+
+diff --git a/drivers/net/ethernet/ti/Kconfig b/drivers/net/ethernet/ti/Kconfig
+index c60b04921c62c..6e5b9e37226e7 100644
+--- a/drivers/net/ethernet/ti/Kconfig
++++ b/drivers/net/ethernet/ti/Kconfig
+@@ -185,7 +185,7 @@ config TLAN
+ 
+ config TI_ICSSG_PRUETH
+ 	tristate "TI Gigabit PRU Ethernet driver"
+-	select PHYLIB
++	select PHYLINK
+ 	select TI_ICSS_IEP
+ 	select TI_K3_CPPI_DESC_POOL
+ 	depends on PRU_REMOTEPROC
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth.c b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
+index 9bb67e185a3ea..3786eb8c9e417 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_prueth.c
++++ b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
+@@ -25,6 +25,7 @@
+ #include <linux/of_net.h>
+ #include <linux/platform_device.h>
+ #include <linux/phy.h>
++#include <linux/phylink.h>
+ #include <linux/property.h>
+ #include <linux/remoteproc/pruss.h>
+ #include <linux/regmap.h>
+@@ -53,7 +54,6 @@
+ /* CTRLMMR_ICSSG_RGMII_CTRL register bits */
+ #define ICSSG_CTRL_RGMII_ID_MODE                BIT(24)
+ 
+-static void emac_adjust_link(struct net_device *ndev);
+ 
+ static int emac_get_tx_ts(struct prueth_emac *emac,
+ 			  struct emac_tx_ts_response *rsp)
+@@ -272,6 +272,8 @@ static int prueth_emac_common_start(struct prueth *prueth)
+ 		icssg_init_emac_mode(prueth);
+ 
+ 	for (slice = 0; slice < PRUETH_NUM_MACS; slice++) {
++		unsigned long flags;
++
+ 		emac = prueth->emac[slice];
+ 		if (!emac)
+ 			continue;
+@@ -279,17 +281,22 @@ static int prueth_emac_common_start(struct prueth *prueth)
+ 		if (ret)
+ 			goto disable_class;
+ 
+-		/* Reset link state to force reconfiguration in
+-		 * emac_adjust_link(). Without this, if the link was already up
+-		 * before restart, emac_adjust_link() won't detect any state
+-		 * change and will skip critical configuration like writing
+-		 * speed to firmware.
++		/* icssg_config() resets PORT_LINK_SPEED_OFFSET and sets
++		 * emac->speed to SPEED_1000 by default. If the link was
++		 * already up before restart, re-apply the actual negotiated
++		 * speed and RGMII config so the rebooted firmware starts with
++		 * correct settings. mac_link_up() will have stored the
++		 * negotiated values in emac->speed / emac->duplex.
+ 		 */
+-		emac->link = 0;
+-
+-		mutex_lock(&emac->ndev->phydev->lock);
+-		emac_adjust_link(emac->ndev);
+-		mutex_unlock(&emac->ndev->phydev->lock);
++		if (READ_ONCE(emac->link)) {
++			if (emac->duplex == DUPLEX_HALF)
++				icssg_config_half_duplex(emac);
++			icssg_update_rgmii_cfg(prueth->miig_rt, emac);
++			spin_lock_irqsave(&emac->lock, flags);
++			icssg_config_ipg(emac);
++			spin_unlock_irqrestore(&emac->lock, flags);
++			icssg_config_set_speed(emac);
++		}
+ 	}
+ 
+ 	ret = prueth_emac_start(prueth);
+@@ -336,71 +343,105 @@ static int prueth_emac_common_stop(struct prueth *prueth)
+ 	return 0;
+ }
+ 
+-/* called back by PHY layer if there is change in link state of hw port*/
+-static void emac_adjust_link(struct net_device *ndev)
++static void emac_mac_config(struct phylink_config *config, unsigned int mode,
++			    const struct phylink_link_state *state)
+ {
+-	struct prueth_emac *emac = netdev_priv(ndev);
+-	struct phy_device *phydev = ndev->phydev;
+-	struct prueth *prueth = emac->prueth;
+-	bool new_state = false;
+-	unsigned long flags;
++	/* nothing needed for RGMII/MII interface mode changes */
++}
+ 
+-	if (phydev->link) {
+-		/* check the mode of operation - full/half duplex */
+-		if (phydev->duplex != emac->duplex) {
+-			new_state = true;
+-			emac->duplex = phydev->duplex;
+-		}
+-		if (phydev->speed != emac->speed) {
+-			new_state = true;
+-			emac->speed = phydev->speed;
+-		}
+-		if (!emac->link) {
+-			new_state = true;
+-			emac->link = 1;
+-		}
+-	} else if (emac->link) {
+-		new_state = true;
+-		emac->link = 0;
++static void emac_mac_link_down(struct phylink_config *config, unsigned int mode,
++			       phy_interface_t interface)
++{
++	struct prueth_emac *emac = container_of(config, struct prueth_emac,
++						phylink_config);
+ 
+-		/* f/w should support 100 & 1000 */
+-		emac->speed = SPEED_1000;
++	WRITE_ONCE(emac->link, 0);
++	/* f/w should support 100 & 1000 */
++	emac->speed = SPEED_1000;
++	/* half duplex may not be supported by f/w */
++	emac->duplex = DUPLEX_FULL;
+ 
+-		/* half duplex may not be supported by f/w */
+-		emac->duplex = DUPLEX_FULL;
+-	}
++	icssg_set_port_state(emac, ICSSG_EMAC_PORT_DISABLE);
+ 
+-	if (new_state) {
+-		phy_print_status(phydev);
++	netif_tx_stop_all_queues(emac->ndev);
++	prueth_cleanup_tx_ts(emac);
++}
+ 
+-		/* update RGMII and MII configuration based on PHY negotiated
+-		 * values
+-		 */
+-		if (emac->link) {
+-			if (emac->duplex == DUPLEX_HALF)
+-				icssg_config_half_duplex(emac);
+-			/* Set the RGMII cfg for gig en and full duplex */
+-			icssg_update_rgmii_cfg(prueth->miig_rt, emac);
++static void emac_mac_link_up(struct phylink_config *config,
++			     struct phy_device *phy, unsigned int mode,
++			     phy_interface_t interface, int speed, int duplex,
++			     bool tx_pause, bool rx_pause)
++{
++	struct prueth_emac *emac = container_of(config, struct prueth_emac,
++						phylink_config);
++	struct prueth *prueth = emac->prueth;
++	unsigned long flags;
+ 
+-			/* update the Tx IPG based on 100M/1G speed */
+-			spin_lock_irqsave(&emac->lock, flags);
+-			icssg_config_ipg(emac);
+-			spin_unlock_irqrestore(&emac->lock, flags);
+-			icssg_config_set_speed(emac);
+-			icssg_set_port_state(emac, ICSSG_EMAC_PORT_FORWARD);
++	emac->speed = speed;
++	emac->duplex = duplex;
++	WRITE_ONCE(emac->link, 1);
++
++	if (emac->duplex == DUPLEX_HALF)
++		icssg_config_half_duplex(emac);
++	/* Set the RGMII cfg for gig en and full duplex */
++	icssg_update_rgmii_cfg(prueth->miig_rt, emac);
++	/* update the Tx IPG based on 100M/1G speed */
++	spin_lock_irqsave(&emac->lock, flags);
++	icssg_config_ipg(emac);
++	spin_unlock_irqrestore(&emac->lock, flags);
++	icssg_config_set_speed(emac);
++	icssg_set_port_state(emac, ICSSG_EMAC_PORT_FORWARD);
++
++	netif_tx_wake_all_queues(emac->ndev);
++}
+ 
+-		} else {
+-			icssg_set_port_state(emac, ICSSG_EMAC_PORT_DISABLE);
+-		}
+-	}
++static const struct phylink_mac_ops emac_phylink_mac_ops = {
++	.mac_config	= emac_mac_config,
++	.mac_link_down	= emac_mac_link_down,
++	.mac_link_up	= emac_mac_link_up,
++};
+ 
+-	if (emac->link) {
+-		/* reactivate the transmit queue */
+-		netif_tx_wake_all_queues(ndev);
+-	} else {
+-		netif_tx_stop_all_queues(ndev);
+-		prueth_cleanup_tx_ts(emac);
++static int emac_phylink_init(struct prueth_emac *emac)
++{
++	struct device_node *np = emac->ndev->dev.of_node;
++	struct prueth *prueth = emac->prueth;
++	struct phylink_config *config;
++	struct phylink *phylink;
++
++	config = &emac->phylink_config;
++	config->dev = &emac->ndev->dev;
++	config->type = PHYLINK_NETDEV;
++	config->mac_managed_pm = true;
++	config->mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE |
++				   MAC_10FD | MAC_100FD | MAC_1000FD;
++	if (emac->half_duplex)
++		config->mac_capabilities |= MAC_10HD | MAC_100HD;
++
++	switch (emac->phy_if) {
++	case PHY_INTERFACE_MODE_MII:
++		__set_bit(PHY_INTERFACE_MODE_MII,
++			  config->supported_interfaces);
++		config->mac_capabilities &= ~(MAC_1000FD | MAC_1000HD);
++		break;
++	case PHY_INTERFACE_MODE_RGMII:
++	case PHY_INTERFACE_MODE_RGMII_ID:
++	case PHY_INTERFACE_MODE_RGMII_RXID:
++	case PHY_INTERFACE_MODE_RGMII_TXID:
++		phy_interface_set_rgmii(config->supported_interfaces);
++		break;
++	default:
++		dev_err(prueth->dev, "unsupported phy-mode %s\n",
++			phy_modes(emac->phy_if));
++		return -EOPNOTSUPP;
+ 	}
++
++	phylink = phylink_create(config, of_fwnode_handle(np),
++				 emac->phy_if, &emac_phylink_mac_ops);
++	if (IS_ERR(phylink))
++		return PTR_ERR(phylink);
++
++	emac->phylink = phylink;
++	return 0;
+ }
+ 
+ static enum hrtimer_restart emac_rx_timer_callback(struct hrtimer *timer)
+@@ -417,37 +458,6 @@ static enum hrtimer_restart emac_rx_timer_callback(struct hrtimer *timer)
+ 	return HRTIMER_NORESTART;
+ }
+ 
+-static int emac_phy_connect(struct prueth_emac *emac)
+-{
+-	struct prueth *prueth = emac->prueth;
+-	struct net_device *ndev = emac->ndev;
+-	/* connect PHY */
+-	ndev->phydev = of_phy_connect(emac->ndev, emac->phy_node,
+-				      &emac_adjust_link, 0,
+-				      emac->phy_if);
+-	if (!ndev->phydev) {
+-		dev_err(prueth->dev, "couldn't connect to phy %s\n",
+-			emac->phy_node->full_name);
+-		return -ENODEV;
+-	}
+-
+-	if (!emac->half_duplex) {
+-		dev_dbg(prueth->dev, "half duplex mode is not supported\n");
+-		phy_remove_link_mode(ndev->phydev, ETHTOOL_LINK_MODE_10baseT_Half_BIT);
+-		phy_remove_link_mode(ndev->phydev, ETHTOOL_LINK_MODE_100baseT_Half_BIT);
+-	}
+-
+-	/* remove unsupported modes */
+-	phy_remove_link_mode(ndev->phydev, ETHTOOL_LINK_MODE_1000baseT_Half_BIT);
+-	phy_remove_link_mode(ndev->phydev, ETHTOOL_LINK_MODE_Pause_BIT);
+-	phy_remove_link_mode(ndev->phydev, ETHTOOL_LINK_MODE_Asym_Pause_BIT);
+-
+-	if (emac->phy_if == PHY_INTERFACE_MODE_MII)
+-		phy_set_max_speed(ndev->phydev, SPEED_100);
+-
+-	return 0;
+-}
+-
+ static u64 prueth_iep_gettime(void *clockops_data, struct ptp_system_timestamp *sts)
+ {
+ 	u32 hi_rollover_count, hi_rollover_count_r;
+@@ -1095,8 +1105,13 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	if (ret)
+ 		goto destroy_rxq;
+ 
+-	/* start PHY */
+-	phy_start(ndev->phydev);
++	ret = phylink_of_phy_connect(emac->phylink, emac->ndev->dev.of_node, 0);
++	if (ret) {
++		netdev_err(ndev, "failed to connect PHY: %d\n", ret);
++		goto destroy_txq;
++	}
++
++	phylink_start(emac->phylink);
+ 
+ 	prueth->emacs_initialized++;
+ 
+@@ -1104,6 +1119,8 @@ static int emac_ndo_open(struct net_device *ndev)
+ 
+ 	return 0;
+ 
++destroy_txq:
++	prueth_destroy_txq(emac);
+ destroy_rxq:
+ 	prueth_destroy_rxq(emac);
+ free_tx_ts_irq:
+@@ -1139,9 +1156,8 @@ static int emac_ndo_stop(struct net_device *ndev)
+ 	/* inform the upper layers. */
+ 	netif_tx_stop_all_queues(ndev);
+ 
+-	/* block packets from wire */
+-	if (ndev->phydev)
+-		phy_stop(ndev->phydev);
++	phylink_stop(emac->phylink);
++	phylink_disconnect_phy(emac->phylink);
+ 
+ 	if (emac->prueth->is_hsr_offload_mode)
+ 		__dev_mc_unsync(ndev, icssg_prueth_hsr_del_mcast);
+@@ -2414,13 +2430,12 @@ static int prueth_probe(struct platform_device *pdev)
+ 
+ 		prueth->registered_netdevs[PRUETH_MAC0] = prueth->emac[PRUETH_MAC0]->ndev;
+ 
+-		ret = emac_phy_connect(prueth->emac[PRUETH_MAC0]);
++		ret = emac_phylink_init(prueth->emac[PRUETH_MAC0]);
+ 		if (ret) {
+ 			dev_err(dev,
+-				"can't connect to MII0 PHY, error -%d", ret);
++				"can't init phylink for MII0, error %d", ret);
+ 			goto netdev_unregister;
+ 		}
+-		phy_attached_info(prueth->emac[PRUETH_MAC0]->ndev->phydev);
+ 	}
+ 
+ 	if (eth1_node) {
+@@ -2431,13 +2446,12 @@ static int prueth_probe(struct platform_device *pdev)
+ 		}
+ 
+ 		prueth->registered_netdevs[PRUETH_MAC1] = prueth->emac[PRUETH_MAC1]->ndev;
+-		ret = emac_phy_connect(prueth->emac[PRUETH_MAC1]);
++		ret = emac_phylink_init(prueth->emac[PRUETH_MAC1]);
+ 		if (ret) {
+ 			dev_err(dev,
+-				"can't connect to MII1 PHY, error %d", ret);
++				"can't init phylink for MII1, error %d", ret);
+ 			goto netdev_unregister;
+ 		}
+-		phy_attached_info(prueth->emac[PRUETH_MAC1]->ndev->phydev);
+ 	}
+ 
+ 	if (prueth->is_switchmode_supported) {
+@@ -2461,12 +2475,10 @@ static int prueth_probe(struct platform_device *pdev)
+ 	for (i = 0; i < PRUETH_NUM_MACS; i++) {
+ 		if (!prueth->registered_netdevs[i])
+ 			continue;
+-		if (prueth->emac[i]->ndev->phydev) {
+-			phy_disconnect(prueth->emac[i]->ndev->phydev);
+-			prueth->emac[i]->ndev->phydev = NULL;
+-		}
+ 		unregister_netdev(prueth->registered_netdevs[i]);
+ 		disable_work_sync(&prueth->emac[i]->rx_mode_work);
++		if (prueth->emac[i]->phylink)
++			phylink_destroy(prueth->emac[i]->phylink);
+ 	}
+ 
+ netdev_exit:
+@@ -2522,11 +2534,9 @@ static void prueth_remove(struct platform_device *pdev)
+ 	for (i = 0; i < PRUETH_NUM_MACS; i++) {
+ 		if (!prueth->registered_netdevs[i])
+ 			continue;
+-		phy_stop(prueth->emac[i]->ndev->phydev);
+-		phy_disconnect(prueth->emac[i]->ndev->phydev);
+-		prueth->emac[i]->ndev->phydev = NULL;
+ 		unregister_netdev(prueth->registered_netdevs[i]);
+ 		disable_work_sync(&prueth->emac[i]->rx_mode_work);
++		phylink_destroy(prueth->emac[i]->phylink);
+ 	}
+ 
+ 	for (i = 0; i < PRUETH_NUM_MACS; i++) {
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth.h b/drivers/net/ethernet/ti/icssg/icssg_prueth.h
+index df93d15c5b786..cc786f3691337 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_prueth.h
++++ b/drivers/net/ethernet/ti/icssg/icssg_prueth.h
+@@ -26,6 +26,7 @@
+ #include <linux/of_net.h>
+ #include <linux/of_platform.h>
+ #include <linux/phy.h>
++#include <linux/phylink.h>
+ #include <linux/remoteproc/pruss.h>
+ #include <linux/pruss_driver.h>
+ #include <linux/ptp_clock_kernel.h>
+@@ -203,6 +204,8 @@ struct prueth_emac {
+ 	const char *phy_id;
+ 	struct device_node *phy_node;
+ 	phy_interface_t phy_if;
++	struct phylink *phylink;
++	struct phylink_config phylink_config;
+ 	enum prueth_port port_id;
+ 	struct icss_iep *iep;
+ 	unsigned int rx_ts_enabled : 1;
 -- 
 2.43.0
 
