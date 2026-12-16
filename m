@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428485;
-	b=FmRdIn0rBxW4ufc3k7F2ra7Wxp/BCtxnhyM9vTPzYTvPcrE7bkYiX6Nrf5FA9eDsFV/v
-	 9q3cs5ZRZddy8phojzalrpdGRjBr9M3cCwmnbsRfIvfS54k/8nbhrZc73zln+hyWe5GzW
-	 z8X4lbtDRqV1IfRxqbAwX3iDR1o5CGdv7sq13RC+JPtmeQbo4Ys5/sSIBAUfE+yPfxoST
-	 tLDvZqIQsACMG6VEm/WwJIYJCjPz3YfVmo/G0aUFbxVzXP3VoPgwFPxXsqng766ATJurT
-	 lOUcjKzBUi1VwJd7X6hhDstL8b6V5AlJkkj4tjJlu3YdhARzElFEIvlQmxlMmNJgeOQ==
+	t=1797428512;
+	b=lYuYXCED+IAOGNHX3xeD5kEOSEtU0FUve1LXifG9ZPqzj+PQMX+ZLCaG2dlf3BGriRcb
+	 bypJi5tDOfUgeorBfAi8fAZX3wbHVtS1GGsuKkMASAcBa7dMBAf9qa19O8qs7nMjXweOR
+	 I0St6AcOuJLSjPw8qNlzmXgQji0A6NEpMWuFUvULME6K12fUXdItwV/qKI4CextFVdN7j
+	 19VzEbPRM+hXC/NB50r5I2jvel3KFl4tN1kvC8du8o5sm2NYHftbdvqAx2RsKWbo/nxP4
+	 rlnXhyhFmlqt6048GaHvU9IkMicxHJQzQ6ORKr6ysx2I3YYSwNZJjIZd25AXWwOyzWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428485;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:Mime-Version:
-	 Content-Transfer-Encoding:X-Lms-Return-Path:Subject:Date:X-Mailer:
-	 From:X-Original-From:Content-Type;
-	bh=FA7vVk1B+kFjhSL11dksDRSP9uqw+bu+6q0DIvMU1Ds=;
-	b=xWcZiyMxe/ItsV82nShhWg8ojiYsczU5XoVkwEFcHAG2N5nNoCRORX737qWeTKLxOUmQ
-	 GIdRKzY3Gk48/9ljxnkSB0V4AXnEBbEuOy5L8Vz+OlKi77FUuniE4FKUEstKcKuIS1fVI
-	 yAn1VcC8n6Md1XBFHDezwSsYO1ZYTFyBPrJJJt0N2XTrIaq7t0az5TZtgS2qNX+4uNO7/
-	 Y8jmItuqADAKhSBL4WE4PnGAFhQjPG23sM2RfDeyFSuQphb4iNpuz1oWgjilkC06ctsex
-	 lkVHqp2I5Q2Mfnhh0bN1Ean0jhEv1qKibAaKLlKhnqWbdNkhyQYdEOdKD/FDr7Jdlrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428512;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
+	b=I3gMYJDfRiF0jp7C0nebfoUvFJf2qgD475p8eseU635ffSVDT/DEgHQuwJPZ8AnvHlYT
+	 GccHdzJh/wNxEPH0hovy8J8lwbwa89i3QNU1j5R10X/A8jpzue/wz6WDN8ot9XtHpfWvg
+	 EcnjrF6PsadP7J5nOmMliTbQn5zYppBOZscqEJkX5VbB2D+QgocwTzaKqsQXBB9kRjTE0
+	 LLt6Nh0ZQbpp1JoBgqb+eYn54bSDhP9mHvTkKq+63TOYAgsZai8Lc0524KQ45NILVez0/
+	 vHJcB+sOUiUs+LtpBiWDPhMHyzayoBaKSj0IUpz4bgefA2Z0EGyj/Pamw+nqWXpUIlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LA1cZFO+;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C756606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 13:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C756606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AE1606A31D;
+	Wed, 16 Dec 2026 13:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AE1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LA1cZFO+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797428479; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=FA7vVk1B+kFjhSL11dksDRSP9uqw+bu+6q0DIvMU1Ds=;
- b=LA1cZFO+3AxOrbEK7uLUY8wFeleSw7iAyLIxXU2OLR30Yqv5QGZsbf4iD4FeP0rcU7mGlt
- vm4C/s3gCM8jr70YUOpesEPJhqtCr0qPpmfQjIHR08dfizQwCUlVRawOaYHLT20sFx69VN
- JVF067A+MKDA4lijqFpKmjfYCkUbzBvaJSmIQql1jpyxATkk0n6Zq0/ZyaraE3TtBXHCDr
- Q3a34bvYBpbV1gmZMgKrDfLFYxFAvJZLixJrQ8M0RjMwUMiXazfP/6wQxeOSykxm8yF3Oi
- BcDrtu2SJ7aM5txGm4FWVMmSoNSULk5KaykbQCf9Q6pDwrZbdc7JNKbHTaAs9Q==
-To: <netdev@vger.kernel.org>
-Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
-	"Willem de Bruijn" <willemb@google.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, 
-	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, 
-	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
-	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Message-Id: <20261216134050.9165-1-zhaogongyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0053D4E419DF;
+	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C619660887;
+	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 88ABC103C1127;
+	Wed, 16 Dec 2026 14:41:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797428504; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
+	b=RRijiPBt/zuM6cnr0SpxbcrfSJO9k/SxNxG1YWFjzccQ/KM1lH9qy7sDN7kCXaH3gPzB+2
+	vzxUWYvrxK7ihrkJVlhuciHdjy+wwjST4vBU9mL4jwwa+vRhMkcp9z5oeoV2seL/7gyjiu
+	c/vkkNm6MPo3uJwgz/im1w0ATJTndlw/XqpSrHXxadnIXSFhdKfhkSXegQKlpOeoFBTMrp
+	RCSSx3qN+9WKZx6HuP5xlAQZhedHb6DYo31GXu0hnlOy+fUyt3AOsMEPAiNhiG/+ajWBdq
+	65TDnsyGHs6sOWhmB7YhSTo5j6dybdICL2bhwrcI7Tq9quJSMpcUYtq2oEPSKA==
+Message-ID: <489c27e5-727a-4954-9224-908063c0dd35@bootlin.com>
+Date: Wed, 16 Dec 2026 14:41:38 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,90 +61,82 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-Lms-Return-Path: <lba+26b2294fe+228101+vger.kernel.org+zhaogongyi@bytedance.com>
-Subject: [PATCH net v3] net: reject oversized heads in alloc_skb_with_frags()
-Date: Wed, 16 Dec 2026 21:40:50 +0800
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
+ avoid integer overflow
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
+ maxime.chevallier@bootlin.com,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
+ devicetree@vger.kernel.org, Netdev Sashiko <netdev-bot+sashiko@kernel.org>
+References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
+ <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
+ <20261216132833.54ac9775@pumpkin>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261216132833.54ac9775@pumpkin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-alloc_skb_with_frags() checks the page-fragment capacity but does not
-bound the size of the linear head. An oversized head can reach
-kmalloc_reserve(), whose pfmemalloc retry does not set __GFP_NOWARN.
-This can trigger an allocator warning and panic with panic_on_warn.
-The original TUN warning was found with syzkaller:
 
-  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
-  Call Trace:
-   kmalloc_reserve
-   __alloc_skb
-   alloc_skb_with_frags
-   sock_alloc_send_pskb
-   tun_get_user
-   tun_chr_write_iter
 
-Callers can request oversized heads by moving payload beyond the
-page-fragment capacity into the linear part. Fully linear requests
-also need this check, including those from older AF_PACKET code.
+On 12/16/26 14:28, David Laight wrote:
+> On Tue, 15 Dec 2026 10:49:57 +0100
+> "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com> wrote:
+> 
+>> The calculation of uA in pse_pi_get/set_current_limit() can overflow an
+>> int if the power is at its maximum of 99900 mW and the voltage is below
+>> 46.5 mV. As the PoE standard specifies the operating voltage to be
+>> between 44 V and 57 V, this overflow is highly theoretical. Let's still
+>> fix it in the code to avoid such an issue.
+>>
+>> Reported-by: Netdev Sashiko <netdev-bot+sashiko@kernel.org>
+>> Link: https://lore.kernel.org/all/179686506770.3148.2838849342671972061@kernel.org/
+>> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+>> ---
+>>
+>> Changes in v3:
+>> - New patch
+>> ---
+>>   drivers/net/pse-pd/pse_core.c | 14 ++++++++++++++
+>>   include/linux/pse-pd/pse.h    |  2 ++
+>>   2 files changed, 16 insertions(+)
+>>
+>> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+>> index ae31175921a07..515a0e0026cb9 100644
+>> --- a/drivers/net/pse-pd/pse_core.c
+>> +++ b/drivers/net/pse-pd/pse_core.c
+>> @@ -785,6 +785,11 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
+>>   	}
+>>   	if (ret < 0)
+>>   		goto out;
+>> +	if (ret < MIN_PI_UV) {
+>> +		dev_err(pcdev->dev, "Voltage too low\n");
+>> +		ret = -ERANGE;
+>> +		goto out;
+>> +	}
+> 
+> There is a check for 0 a bit higher up.
+> Why not merge them?
+> And put both the read value and the limit into the error message.
+> 
+> If the read voltage is a measured voltage then I'd also allow values
+> that are 'a bit low'.
+> It isn't entirely helpful to say 'error' when resistive losses have
+> reduced the voltage to 43V.
+Yes I know this wasn't the best idea. I will remove this patch and 
+saturate the result of pse_mW_to_uA() to INT_MAX directly instead.
 
-Reject header_len above SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE) with
--EMSGSIZE before calling alloc_skb(). This accounts for the aligned
-skb_shared_info and avoids overflow when checking an unsigned long
-header_len. The common check covers tun, tap, AF_PACKET and the other
-alloc_skb_with_frags() callers while preserving valid paged allocations.
-
-Fixes: 2e4e44107176 ("net: add alloc_skb_with_frags() helper")
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Link: https://lore.kernel.org/all/willemb.2a642f9c61714@google.com/
-Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
-Changes in v3:
-- Replace the three caller-specific v2 patches with one check in
-  alloc_skb_with_frags(), as suggested by Willem de Bruijn.
-- Use SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE) as an overflow-safe head limit.
-- Use the introducing helper commit for Fixes, covering older LTS trees.
-- Rebase onto net commit a219d9ce3b85.
-
-Validation:
-- x86_64, GCC 12.2, allyesconfig/allmodconfig, W=1: full build summaries
-  report exit 0 with CONFIG_WERROR=n. With CONFIG_WERROR=y, full builds
-  fail on warnings outside this patch; targeted rebuilds of skbuff.o,
-  tun.o, tap.o and af_packet.o pass without diagnostics.
-- x86_64 QEMU/KVM: non-OOM oversized TUN writes change from ENOBUFS to
-  EMSGSIZE. OOM summaries report baseline WARNING/panic and patched
-  exit 137 (OOM kill).
-- TUN/TAP normal, large and GSO inputs pass write-acceptance and driver
-  receive-accounting checks on both kernels.
-- ARM64/ARM32 (LLVM=1): skbuff.o compiles without diagnostics.
-- Selftests: run_afpackettests PASS; tap FAIL (0/3 passed); tun not run
-  (binary unavailable). The specific causes remain unverified.
-
-v2: https://lore.kernel.org/netdev/20261208064041.21819-1-zhaogongyi@bytedance.com/
-v1: https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
-
- net/core/skbuff.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 8ac7ad1378a1227699fa26c3c204b4dad251c2d9..76ab0444a7097402fe6f15037b8161069389fd94 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6964,6 +6964,9 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
- 	int nr_frags = 0;
- 
- 	*errcode = -EMSGSIZE;
-+	if (unlikely(header_len > SKB_WITH_OVERHEAD(KMALLOC_MAX_SIZE)))
-+		return NULL;
-+
- 	if (unlikely(data_len > MAX_SKB_FRAGS * (PAGE_SIZE << order)))
- 		return NULL;
- 
-
-base-commit: a219d9ce3b857f5ee15fd9c410213d24e78a56e4
 -- 
-2.39.5 (Apple Git-154)
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
