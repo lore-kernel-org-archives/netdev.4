@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450264;
-	b=gTYSGLE1SC3fXrq/FGBczi1jIjtyw32Z7Q6Sbo/QK7cwi8EcuNZVjzFYw9mJT8S3jD5N
-	 gNj3pWSzevHym36pVt0af2ty7V3MXydv+V8b9EodFGqxWIBL+70K7wv4m4+z12oHgAoq7
-	 RAdbNcTHUQ4DGUpQaGNfPRHCMXXWTIQy1sE3G0XzyrjXGNCJVqzG2GQ4VOyGqPRHBYgr0
-	 e2D2kmjWhvWxw0+bgJ+etb3o6sy/AQTGDXl8Nt8gZOJuHUNjKOqAN/k04ii4I8MaawfNM
-	 0TTiz6Rsat/EYrsVumxbQVYk//0vtIGiL0rTpjaoj6s0ekCDM5Onc+agweThCMCIUEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450264;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ikVscFzcZOt+0XiU31pMExyAm+XOFelvsRZhxlQqWWk=;
-	b=H/eKdThTC+ZoJMxIRQtzk5jeMae8WscH7Vza3xnTzRXJElNcBGHrYyKnMC4J/8dazVRG
-	 TK70B3AvzwXN/8VIl+0NjbqjZjXmFLcY0EI5U9n2B3Gqnh8PpV7n2isU8pLEqUAqHMiLr
-	 jkpi8meSW+jJqrOHoU8ri0v6QfBB5ItJrmve8jm3ZCc/wxF/4qFgeu0INL4hlPNkJxFQl
-	 QwLYJxqbxeWV1+vW7+XyuaTWdDLZgitN9CUnjrLsBRkjm5Nx1SoWzEPdmqSGACku/kf67
-	 //nogw19ibhbhYlOSggZk3gkNW4/vwfXpl9/O19Eoo113VMmqcFwWhZBLb/UF6G5PJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGCfOG+a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797450314;
+	b=rdoXwdsn7Hn+Nt8+QrBbxn0YpCL+raRxDSAyIpl/Tu9jgudqOpzTE2nYGqTdpLETheSc
+	 iV2cxeZf++kVj39jZw2cTKJrthyswyzTRly7/32ZiTPDoqx4nu4oGdE2ca0A8GiM/UUXY
+	 wl2zXEcdheUHN0iVVywH/vuDpaGq/heKof+jpZvgtucDz6DWC5OByImSE7JQYWEn+6nev
+	 2AQnfy/SHglk+eOLYVsyn/mlX8ipmdeaiOKiyxZTtGyV1/kV31pZIO2uGXD+EYmwBD3ZX
+	 Z5m7GhutZHIARGm+/3lYJgrpIlxh26WpOC85jm3Ma4AkuHfqv+7UrdpFggJJA4VuTEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450314;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=;
+	b=DizKN4Ime38M1R+58X8xyotM1UhVEnYKjVRr7RLsCLEPIVdnmSBEnvcUqh0IKWpGJnsC
+	 siIn7/7mjaVH+b+6/hHUlblbmgnT3rVxcaU62kB5+zIfL2egcX40Nv+LtCbONJN4hvEU6
+	 xaYogZnDDPNeG0KrWasHj/1Tmymqeu2bl3M3oDz1ydgWMKLyga8s2r17JbWxmEp21lhAL
+	 D3vpDHOH1GcyF5/YKCiBjRPbqnXviMjwFLKVcoqU4FRlnJ+/mlb8MwjNfdogW7vQIlNAC
+	 k4FooJjUOEU0UBSI2Sx0TRX5ATssn9YZim3gwHpua7mDEFK1/VyqnnOn5zqYIoadO3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F205606A31D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 19:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A6B606A320;
+	Wed, 16 Dec 2026 19:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A6B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGCfOG+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB921F00936;
-	Wed, 16 Dec 2026 19:44:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797450264;
-	bh=ikVscFzcZOt+0XiU31pMExyAm+XOFelvsRZhxlQqWWk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EGCfOG+axxfTuIP/vpswboWpEfnGhznuyE4I2igPPC2qnOydTU/ld2JIPvXphfE5z
-	 pmlBB1Tpz08o88yK7Q4ctC5OOjnyzZ/fDT5+uj/gpAMnNK39peJsTJIpKVBjb+fSf4
-	 6iRViWWsWQpL6Dk7tNRyJhnADK/iF1Zz8mfjqHV36Dfne8xT48FIiUwOANdyWmfASG
-	 lSiAM2le8PKC/4CkFzxD0MOTWCI3+mdg2J7RO1PtF9HNyZeeRS+fNjqgomMPAhwTRS
-	 ICDWvSECWmxfOxmmhKJoFsVYsH5r9bdtmbDLStV1YT5U222UU8avzxFH/h6PBuOok+
-	 +LxL61qgPLUGQ==
-From: Eric Dumazet <edumazet@kernel.org>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>
-Subject: [PATCH net 2/2] ipv6: fix nexthop race in ip6_route_info_create_nh() prefsrc check
-Date: Wed, 16 Dec 2026 20:44:12 +0100
-Message-ID: <20261216194412.603152-3-edumazet@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216194412.603152-1-edumazet@kernel.org>
-References: <20261216194412.603152-1-edumazet@kernel.org>
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH
+ARC-Seal: i=1; a=rsa-sha256; t=1797450263; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=HJHEUij/2Dus+qlAsx7+ROkiJHFxeA8bk+bX+Ef6IWkPqJKHgG+JG63uIlPphut4ZFf9Q25OSmQnE7Qm/ZeMsP4TlrGMQ1velDDFULXNdSC32Zip+U268I6xD9P56Xf0MFMS4isoJlm8Gy1NNKRy7Zslep3xV9zuXtraWnkJKEc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797450263; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; 
+	b=IyJLcR5kUZMS+V7CS9SirOLu8p8x2TLHYidfZrz+mz3TK3T+BuTNWcL0prmJxU2YZ/ADGB00wGBO5yxdiS8YPJwdpuSp39U5tHN5a3pk9FeFOHvE4A+9KLt7GIeXzCJzUiiRRB8Qg8/Pj0kyPNTVZQZyl7e9jpiXiqh09QiTzwQ=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=JtuehkgH6vXTGjlsaLfdzriP5hC1jbL4r7OADUKoVpnE+3tL1gV2xs08ILGkwUAdBH9dmnDas9dYSWQnMNWjOWQc+h2sfdkBbdGfTrFkb8Ja4rqkPQOTqo7XlQfXNQxCiuNnxOBNG321zbImxOmqIHoUkxZn23U18nD0YpaYzRo=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797450261950825.8685722420456;
+	Wed, 16 Dec 2026 20:44:21 +0100 (CET)
+Date: Wed, 16 Dec 2026 21:44:19 +0200
+From: Igor Velkov <iav@iav.lv>
+To: iav@iav.lv
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, Lukas Wunner <lukas@wunner.de>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang <wei.fang@nxp.com>, =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>, Florian Fainelli <florian.fainelli@broadcom.com>, Doug Berger <opendmb@gmail.com>, Thangaraj Samynathan <Thangaraj.S@microchip.com>, Shenwei Wang <shenwei.wang@nxp.com>, Haoning Cheng <Haoning.CHENG@cn.bosch.com>, Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during sleep with MAC-managed PM
+Message-ID: <20261216-214128-re-72cbf9ae@iav.lv>
+In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
+References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,95 +64,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ip6_route_info_create_nh() gets the fib6_nh of the route nexthop
-under rcu_read_lock(), then uses it after rcu_read_unlock() to
-validate RTA_PREFSRC.
+On Mon, Dec 14, 2026 at 21:06 +0000, Igor Velkov via B4 Relay wrote:
+> Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
+> results in longer series:
+> - Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
+>   resumed; with it, a magic packet woke the board 2 of 2, and under a
+>   flood of magic packets a postponed packet aborted the suspend 5 of 5,
+>   2 of them after the interface went down and up.
 
-Since IPv6 route additions no longer hold RTNL, the nexthop can be
-replaced concurrently:
+This misstates the test setup. The kernel carried downstream patches:
+the Helios64 PHY interrupt in DT, and one that keeps the Rockchip GMAC
+powered with Wake-on-LAN enabled, so the Helios64 WoL results were
+taken with MDIO alive. Please drop v12; v13 will correct the texts and
+rerun the tests without that patch.
 
-- If it is replaced by an IPv4 nexthop between fib6_check_nexthop()
-  and nexthop_fib6_nh(), the latter returns NULL, which is then
-  dereferenced.
+> Not covered: closing or opening the interface while the MDIO bus is
+> powered down; races with other users requesting or freeing a shared
+> line;
 
-- Once the replace completes, the old nh_info is attached to the
-  temporary nexthop, which is released, and freed after an RCU grace
-  period, while fib6_nh->fib_nh_dev can still be read.
+v13 will also describe the shared-line case Sashiko raised on patches 2
+and 5 as PM ordering, not a race.
 
-Look up the fib6_nh and call ipv6_chk_addr() under rcu_read_lock(),
-and handle a NULL fib6_nh. A route using a nexthop that became
-unsuitable for IPv6 is then rejected, either here or by
-fib6_add_rt2node_nh().
-
-Found by an AI coding assistant, by code inspection while fixing the
-race reported in the previous patch. Not reproduced: the reproducer for
-that issue does not use RTA_PREFSRC. Tested with all tests of
-tools/testing/selftests/net/fib_nexthops.sh, including the torture
-tests, on KASAN and PROVE_LOCKING/PROVE_RCU kernels.
-
-Fixes: 169fd62799e8 ("ipv6: Get rid of RTNL for SIOCADDRT and RTM_NEWROUTE.")
-Cc: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: David Ahern <dsahern@kernel.org>
-Cc: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
----
- net/ipv6/route.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 824f73ef452533334299d73cb63b8bc384a48842..9e51424224a5a84ae35f0eef0925ece3d9bb320f 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -3882,7 +3882,6 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
- 				    struct netlink_ext_ack *extack)
- {
- 	struct net *net = cfg->fc_nlinfo.nl_net;
--	struct fib6_nh *fib6_nh;
- 	int err;
- 
- 	if (cfg->fc_nh_id) {
-@@ -3908,7 +3907,6 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
- 		}
- 
- 		rt->nh = nh;
--		fib6_nh = nexthop_fib6_nh(rt->nh);
- 
- 		rcu_read_unlock();
- 	} else {
-@@ -3918,8 +3916,6 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
- 		if (err)
- 			goto out_release;
- 
--		fib6_nh = rt->fib6_nh;
--
- 		/* We cannot add true routes via loopback here, they would
- 		 * result in kernel looping; promote them to reject routes
- 		 */
-@@ -3930,9 +3926,20 @@ static int ip6_route_info_create_nh(struct fib6_info *rt,
- 	}
- 
- 	if (!ipv6_addr_any(&cfg->fc_prefsrc)) {
--		struct net_device *dev = fib6_nh->fib_nh_dev;
-+		struct fib6_nh *fib6_nh;
-+		bool ok;
-+
-+		/* Without RTNL, the nexthop can be replaced at any time:
-+		 * nexthop_fib6_nh() may return NULL, and the old nh_info
-+		 * is freed after an RCU grace period.
-+		 */
-+		rcu_read_lock();
-+		fib6_nh = rt->nh ? nexthop_fib6_nh(rt->nh) : rt->fib6_nh;
-+		ok = fib6_nh &&
-+		     ipv6_chk_addr(net, &cfg->fc_prefsrc, fib6_nh->fib_nh_dev, 0);
-+		rcu_read_unlock();
- 
--		if (!ipv6_chk_addr(net, &cfg->fc_prefsrc, dev, 0)) {
-+		if (!ok) {
- 			NL_SET_ERR_MSG(extack, "Invalid source address");
- 			err = -EINVAL;
- 			goto out_release;
--- 
-2.53.0
-
+pw-bot: cr
