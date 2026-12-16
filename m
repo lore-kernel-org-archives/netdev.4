@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409112;
-	b=32GEquJP78+ajNBIvR26IC+WAMNfM7zGN0UZipITcL4aLqnf4/aVDaiYjrmkxn2gGs43
-	 Ov26mBpztW8sJpHvZvjbGNcClnRDwTo/d3gtjVLiqRUCskiNFZG2vJOqipTASREaR+P9q
-	 DDer+78OB2ToEgtffsOaN4XrNja0OUTvlib5iW5ocXnWTV4RQjcCf8Re+Hz15boKURGU3
-	 iOy1QxhrZjXpKuX+fHfBIbsSE17aBq7YK/6s74/kGFzz1PozyU9hwjSjD0Zd970/xjMNt
-	 co6h3ct236W4t6WldgS1Jm1ma0jbIqIhKqhPGMs4bWbLqajP8hqe6QzbF1IlxCPEIpg==
+	t=1797409157;
+	b=w0QWFHsvXxupBigJYw6NjQZDOfi73B/wsPBcIS1rZbFVTSbOJvqAfQMLtklDPEvTZ7q0
+	 +S9/PvmAbuWalXGHndyvayIANV8QTox9w1pL/h/07Drw3OAvUIns//SP2WZzv813tGJkU
+	 hsylxoI7DaZWIGWBZZlrZvHoj3yuz7+MYVBLB83lvJvLMeb0UAY3zSRmkwd+bZSu1+suN
+	 P3ILHbLO9FcJ8uud3v98+GzmYBw8eSrcR5v9p72efrGoIEDe0nyRu/qao9SQ07XIWAHmG
+	 3HcT61EhCOU7kJLGGf0TkHZsZPn70Q3ZrpeFMwUuibnf0np5c2tVFHg2jjSraRYNJXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409112;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YiAT8l0CaVtIdzORzIejUoV8AZX9vrsfY1MEpSrV6/c=;
-	b=t3n6zJlvHgPrrqffGCtsckGPUqPjIKfQhg7XMvs/mPwTcWjmG4QDYsoGE5DbFk3ljUb8
-	 HE3CZRSR1ePCw4Bw4JuXi6jT48rYkRC1/x3H4WMFvvexV/t1tytQsmDQVGefzujM/Drlt
-	 0CUWkaQxHj505zn4pNJk7qxCtM+LR3m8h3jeaCOb7+ThEFojMMM2+G8Gaf/cy2Kohq/1z
-	 9vIEja8FB4jhg54nhxGf1o9nowBHzXOuxkNW8jGFW/PnSJ5MuPPohy3R8ZWTn4nEEaeQn
-	 E2yikC3Aa9JVZo8XFKGsAJyuQ7Mb1Uf0rrnvvzI8hQsBvGpZtyMxYwjgSJ7TGzCg5xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409157;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lv1r2DdLzZSEy64DdiY3AwbwkTDWmSQbWd/b+cdEm2A=;
+	b=SCADprCEU/UGAc9JeDYETxWu/G0NgJJPk/5Byw2KUt68RohO+w59pDBrQhVDnruJeUh4
+	 wyjjxgSJVNM8Woiue207gEqdpiS2Foz8C4DXA0zt5mVktkxGtrAr1QCl8cg0hiySGBK0o
+	 TD/Ea77s/hz2L4ewdKyK8COCL7x6ZEOpW6VfvXXe4OD0oOaXgH2fRZd3wizIjw0Gv4ULL
+	 XL0ug7n0XGzyBR+zGUeNqfO9vqBQPcCMfHI27yQ6Pmh2/OkYGS0qEtwS9HdXscCpr4nEZ
+	 IKAUPhIuktDXbZWUlcLIkUmrqsrfbAOERTDZa2XFSbkxpcCMhcwU47fmzgIIdS6Ys6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqH79nWT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUxHjjym;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2931606A31F;
-	Wed, 16 Dec 2026 08:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503EA606A686
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqH79nWT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239371F00936;
-	Wed, 16 Dec 2026 08:18:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUxHjjym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76BD1F0157F
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 08:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409112;
-	bh=YiAT8l0CaVtIdzORzIejUoV8AZX9vrsfY1MEpSrV6/c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZqH79nWTDggTVydUHAB6xVkPdgo5SuQHftaOkrpCvokDGm/l5zRvCXRASL4E4vj9j
-	 8zEPecuUGL2LLjHCoMUHWieY1NRw1uaKX6gWPDA3tLFvIXaMW57Sd04tmNIQsDrGIM
-	 JUuJB5plIkyq+zpWaUd1KSW/ZbXUCwzuhsXmWJcjGCvqs2bow1/IqZFkWu1gbst5An
-	 5dQKlyDUmHX1f7WG6WMzqrM9gEmt/c60TW6044+7U9UK6cyLH72HDMjlChfX3iPgn7
-	 Y2loIDMpxbh4oy3ADMrSq9CkULhJtqNC1zGXZvOHzjFpAsj9hccMeEOOPllXz/kcwZ
-	 7ET58AlFBV0/Q==
-Subject: Re: [PATCH net-next v2 1/3] net: bridge: mdb: notify switchdev only
- when a group is joined or left
-From: netdev-bot+sashiko@kernel.org
-To: admin@wizle.tech
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, razor@blackwall.org,
- idosch@nvidia.com, andrew@lunn.ch, olteanv@gmail.com, willemb@google.com,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- jensemil.schulzostergaard@microchip.com, bridge@lists.linux.dev,
- linux-doc@vger.kernel.org
-Date: Wed, 16 Dec 2026 08:18:30 +0000
-Message-ID: <179740911063.3136.2634593883013992242@kernel.org>
-In-Reply-To: <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
-References: <20261211-mdb-pair-v2-1-fff1f724b311@wizle.tech>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797409156;
+	bh=lv1r2DdLzZSEy64DdiY3AwbwkTDWmSQbWd/b+cdEm2A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CUxHjjymM//q609hHZvJcpwtV3W/7/9AL6up7aZcxfUbh+yEjYf/ByQhHbD2wQ0Nr
+	 qypn92kP4GyAUC5pr85XhHwRpsWSM6WGZavemuxdxr3x+oxYHp1J3rzAjWTSOaXqrf
+	 SM8VJtzw79YwSk+stPY6GwACSxfi9fX8u2oFVMItU7g9V9FyCg1lvk/+aAopv5JHAT
+	 Rjb/Klf3+lzaATyKcR2YMLhVyv3r66EtGk+qkCPby99pD3CWjA5TU0M3ePcKGfLnop
+	 Wbsk/Q5zTGzUavd8VoGO/vsJSgVR/zRr6AMj1QwaB9OVlzlMaIKbRwLD9vLzGk2yKC
+	 yz2bpYB1/WGZA==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so1296198e87.2
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 00:19:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFN2EOJaYJlVUfKBAoIc6t34XIdI0yZH1JZ7PxljU++UaeO/OWK6gZ6w/+gcfXM8hV5HaeOTWg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFE1fUux1L+z9hEb+Dkowxkcqrcg52iTtLxPfsmTjBCsAaDaev
+	59sKWE13SvMbbvQdIYXj+bKrDU2N4zI3C8eJoE6j/dZTF3gATbHOBAz/BSDdgqcvdvWnUvHgn4b
+	SJSQUoGBhCAgMjoGHWIsIMVVbnqgbgjg=
+X-Received: by 2002:a05:6512:3e16:b0:5c5:93e:ec9e with SMTP id
+ 2adb3069b0e04-5c54dd3e1f7mr429419e87.63.1797409155523; Wed, 16 Dec 2026
+ 00:19:15 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,191 +59,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213174812.54542-1-adilov@disroot.org> <20261213174812.54542-3-adilov@disroot.org>
+In-Reply-To: <20261213174812.54542-3-adilov@disroot.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 09:19:02 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+X-Gm-Features: Aa3M54qig7zBqXWNYT4Dsj_zB0fLPSdYaW0LB-PoXMSp7ccMQt3TviOEI5ceU1g
+Message-ID: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
+ interface for drivers
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi Rustam,
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+thanks for your patch!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Sun, Dec 13, 2026 at 6:48=E2=80=AFPM Rustam Adilov <adilov@disroot.org> =
+wrote:
 
-- [High] The series claims that switchdev's MDB additions and deletions
-  now pair up.
-- [Medium] After this patch a port group's switchdev addition is sent
-  exactly once, when the group is created, and nothing ever re-sends it.
-- [Low] The patch fixes a real, user-visible bug but has no Fixes: tag
-  and no Cc: stable.
+> Add a new interface driver for MMIO connected realtek switches.
+> That is platform driver just like realtek-smi but uses the syscon
+> to get its regmap.
+>
+> Signed-off-by: Rustam Adilov <adilov@disroot.org>
 
---
+It's really a syscon connection in Linux terms.
 
-net: bridge: mdb: notify switchdev only when a group is joined or left
+The fact that the syscon is actually MMIO-mapped is an
+implementation detail so keep it out of these files.
 
-This patch stops sending switchdev MDB additions when an existing port
-group or host join changes. Those changes are a replace, IGMPv3/MLDv2
-source or filter mode changes, the group timer switching to INCLUDE, and
-block/unblock. They now go to user space only, through the renamed
-br_mdb_change_notify(), and a netlink replace keeps the offload flags the
-port group already had.
+>  drivers/net/dsa/realtek/realtek-mmio.c | 84 ++++++++++++++++++++++++++
+>  drivers/net/dsa/realtek/realtek-mmio.h | 29 +++++++++
 
-Link: https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+Rename these to realtek-syscon.*
 
-> DSA counts the MDB entries of CPU and DSA ports, and an entry added
-> more often than deleted stays there for good.
+> +config NET_DSA_REALTEK_MMIO
 
-[Severity: Low]
-This describes a leak that the network can trigger. An IGMPv3 report that
-changes the source list takes this path before the patch:
+NET_DSA_REALTEK_SYSCON
 
-br_ip4_multicast_igmp3_report()
-  br_mdb_notify(RTM_NEWMDB)
-    br_switchdev_mdb_notify()
-      switchdev_port_obj_add()
-        dsa_port_do_mdb_add()
-          refcount_inc(&a->refcount)
+> +       bool "Realtek MMIO interface support"
+> +       depends on MFD_SYSCON
+> +       help
+> +         Select to enable support for registering switches connected
+> +         through MMIO.
 
-Should the patch carry Fixes: tags, and maybe Cc: stable, so backporters
-know which kernels are affected? Possible targets are the commits that
-added the IGMPv3/MLDv2 change notifications, the MDB replace support and
-the DSA MDB refcounting.
+through a syscon.
 
-> diff --git a/net/bridge/br_mdb.c b/net/bridge/br_mdb.c
-> index be65976c2f32f..783551842abec 100644
-> --- a/net/bridge/br_mdb.c
-> +++ b/net/bridge/br_mdb.c
-> @@ -555,9 +555,13 @@ void br_mdb_notify(struct net_device *dev,
->  	__br_mdb_notify(dev, mp, pg, type, true);
->  }
->  
-> -void br_mdb_flag_change_notify(struct net_device *dev,
-> -			       struct net_bridge_mdb_entry *mp,
-> -			       struct net_bridge_port_group *pg)
-> +/* Switchdev learns only that the host or a port joins or leaves a group, so
-> + * that its additions and deletions pair up: its MDB object has the MAC address
-> + * and the VID only. Other changes of an entry go to user space alone.
+> +realtek_dsa-$(CONFIG_NET_DSA_REALTEK_MMIO)     +=3D realtek-mmio.o
+
+Dito.
+
+> +#include "realtek.h"
+> +#include "realtek-mmio.h"
+
+Dito.
+
+> +/**
+> + * realtek_mmio_probe() - Probe a platform device for an MMIO-connected =
+switch
+> + * @pdev: platform_device to probe on.
+> + *
+> + * This function should be used as the .probe in a platform_driver. Afte=
+r
+> + * calling the common probe function for both interfaces, it calls a com=
+mon
+> + * function to register the DSA switch.
+> + *
+> + * Context: Can sleep. Takes and releases priv->map_lock.
+> + * Return: Returns 0 on success, a negative error on failure.
 > + */
+> +int realtek_mmio_probe(struct platform_device *pdev)
 
-[Severity: High]
-Do additions and deletions really pair up once (S, G) entries are host
-joined?
+realtek_syscon_probe() etc.
 
-br_multicast_sg_host_state() and br_multicast_star_g_host_state() copy the
-(*, G) host join into (S, G) entries without telling switchdev:
+Also look into Sashiko's ramblings.
 
-net/bridge/br_multicast.c:br_multicast_sg_host_state() {
-    ...
-	sg_mp->host_joined = true;
-}
+Other than that it looks fine!
 
-net/bridge/br_multicast.c:br_multicast_star_g_host_state() {
-    ...
-			sg_mp->host_joined = star_mp->host_joined;
-    ...
-}
-
-Other paths still treat that flag as a host join that switchdev knows
-about. br_switchdev_mdb_replay() queues a HOST_MDB add or delete for every
-entry with host_joined set, (S, G) entries included:
-
-	hlist_for_each_entry(mp, &br->mdb_list, mdb_node) {
-		...
-		if (mp->host_joined) {
-			err = br_switchdev_mdb_queue_one(&mdb_list, dev, action,
-							 SWITCHDEV_OBJ_ID_HOST_MDB,
-							 mp, br_dev);
-
-__br_mdb_del() also sends a HOST_MDB deletion for an (S, G) host entry.
-br_mdb_del() has no check like the "Groups with sources cannot be manually
-host joined" check in br_mdb_add():
-
-	if (entry->ifindex == mp->br->dev->ifindex && mp->host_joined) {
-		br_multicast_host_leave(mp, false);
-		err = 0;
-		br_mdb_notify(br->dev, mp, NULL, RTM_DELMDB);
-
-br_switchdev_mdb_populate() maps (S, G) and (*, G) to the same (MAC, VID).
-DSA refcounts that key on the CPU port for host MDB entries.
-
-Take IGMPv3 with DSA user ports P1 and P2:
-
-  bridge host joins (*, G)       -> CPU port refcount 2 (P1, P2)
-  INCLUDE{S} report for G on P1  -> (S, G) host_joined set silently
-  P2 leaves the bridge           -> replay deletes HOST_MDB for both
-                                    (*, G) and (S, G), refcount 0
-
-The host is still joined, but the CPU port has been removed from MAC(G).
-
-The reverse order gives the opposite problem. A port joins and the replay
-adds the (S, G) host entry. Then a (*, G) host leave clears the (S, G)
-flag silently. The CPU port entry is now added more often than deleted
-and stays forever.
-
-Isn't that the same leak this patch sets out to remove? The mechanism
-predates the patch. However, this comment and the "net: dsa: count the MDB
-entries of user ports" commit in the series both say that the additions
-and deletions pair up.
-
-[ ... ]
-
-> @@ -736,6 +740,14 @@ __br_mdb_choose_context(struct net_bridge *br,
->  	return brmctx;
->  }
->  
-> +/* Switchdev is not told of a replace, so the result of its offload stands */
-> +static void br_mdb_replace_pg_flags(struct net_bridge_port_group *pg,
-> +				    unsigned char flags)
-> +{
-> +	pg->flags = flags | (pg->flags & (MDB_PG_FLAGS_OFFLOAD |
-> +					  MDB_PG_FLAGS_OFFLOAD_FAILED));
-> +}
-> +
-
-[Severity: Medium]
-With this change a port group's switchdev addition goes out only once,
-when the group is created. What happens if that one addition is dropped?
-
-The RTM_NEWMDB case in br_switchdev_mdb_notify() gives up silently when a
-GFP_ATOMIC allocation fails:
-
-	case RTM_NEWMDB:
-		complete_info = kmalloc_obj(*complete_info, GFP_ATOMIC);
-		if (!complete_info)
-			break;
-		...
-		if (switchdev_port_obj_add(pg->key.port->dev, &mdb.obj, NULL))
-			kfree(complete_info);
-
-switchdev_port_obj_add() can also return -ENOMEM if
-switchdev_deferred_enqueue() cannot allocate its dfitem. Either way
-br_switchdev_mdb_complete() never runs. pg->flags then gets neither
-MDB_PG_FLAGS_OFFLOAD nor MDB_PG_FLAGS_OFFLOAD_FAILED.
-
-Before this patch, several later events re-sent the addition through
-br_mdb_notify(RTM_NEWMDB):
-
-  - IGMPv3/MLDv2 changes
-  - block/unblock
-  - the group timer switching to INCLUDE
-  - a netlink replace
-
-They now use br_mdb_change_notify(), and br_mdb_replace_pg_flags() keeps
-the empty offload bits. As a result the group is never offloaded while it
-exists, and user space sees neither flag.
-
-br_multicast_del_pg() still sends RTM_DELMDB unconditionally. CPU and DSA
-ports are refcounted, and so are user ports after "net: dsa: count the
-MDB entries of user ports". Could that unpaired deletion drop a reference
-that belongs to another group with the same (MAC, VID)? That would remove
-a hardware entry the other group still needs.
-
-The host join path looks similar. br_switchdev_host_mdb_one() ignores the
-return value of switchdev_port_obj_add(), but host leave always sends
-RTM_DELMDB.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-mdb-pair-v2-0-fff1f724b311%40wizle.tech
+Yours,
+Linus Walleij
