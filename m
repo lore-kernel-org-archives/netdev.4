@@ -1,189 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797419662;
-	b=bO2a3bywsKOAsjT3d4o1sOIKfHxJlgIacTS0ZryTF9eck3zzPN4O4GsOgSS/nnW05wn9
-	 GDWPzW0Txuo9lkW41cQQMYHk8zaeYS/TNDbPVoUPu9F0MhV5jBqmYest8T158n+MF1xx2
-	 mZRs7jTzLLPyh5C+tdX2WJcWK0T0qAYXWeC15bkrICpChgx1u44hDDm5j+jPmRt1aeWWo
-	 sbYgqHDpF4zxy/sCvxVwwCY8h1EuRxtyfu7NVkgTZpRho8rZPlOc+0GFkLGgdo+8iwqcO
-	 wEVvdLRhn9HkLi+vPJQ/vwdskopdZ0uGr+gNMeEHGseG/EwMUmwuVzck6v3u1uPu0wg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419662;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=z5C/RCiPuCz7DGPE5zjdxUWFcCvxGZvK5xZwwVMolYU=;
-	b=Uv/libTavJKyAuqiVVKcBKYtf8MwaxebSwn2iG9HOeebQqcBrzjiCNAc9WD2LkXsrRwO
-	 Eplk0UVQ6jpFQrHtCGDrw+TIsuZbNANutQrezyomQfZ5az74k0Wk7/tn69BbjUu16kIT1
-	 tMIkWRXGEK+nwKyhPQwhKkMNSvgXf92r7TrlcW+xoOmKBvomaBuoY/nPS2/Zp01Hj4CIh
-	 zfh4xfnQBOEvg7weK1dToBd/CwvSFby4cU4gpI5AQLsiEIHuT11XiN4zJyUKty3750f9B
-	 j19DMZEauUQO3z4ZZNlnLMojgA4VQi+4TwAfuoNoM4N125b/tJ70kfXFrVqH2InmOrg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TIZChyy7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797419799;
+	b=lY0EFVyEi+/C5BIz14wDioT0CtBlcEGL013EOSCpEt9SXWY+GpKagNBo3R6dx2QM0q1A
+	 HY3Z0ekqhcbc/q8qTUkL0o9EKz7IC8R292rp03/BYV/5Zvyahg9lTtByWX03HWN2ksM75
+	 bel7loHPehFzPpPoD3bS3lEPGex2jFd2r4Fn4zzFhqOPgdmoMLwGUotYVKNTQufjnXur0
+	 d7g/5d1qirtq5VfUCH9oZp8mWUyXQU1dG2og0LP6yfl+P0fCWxYuzz5dRxfX0qKEGiHys
+	 aNJlRL4q5PTb/dyqiDxUgghctlOEEuEFuOZAV9rkT9192gT1iAKCCNkgYCrtRpERuAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419799;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=HzSXzBQCqczt4mbncc5wBbFK5tCO8Ry49VzGEVICnrI=;
+	b=GpU96H7DXrGEKufNa1Cxr/P/egnJHgmVZc2uiCdwcf9f6JbWpBC2GQrV7sSfjkc69ZYx
+	 jM+E3eahiGgRoKljgxvNBBX0lO9VhZbR1w9VIZ9ZJ8tVFXmR2F2GdPD+0JKQuoAuSCZ4y
+	 yaFZk8L1UWUIfEWY572fnzFtI2vQuuzU+ieT1/v/A/VA8VNRmEMTqz+aZGcMnGd+kL6lC
+	 HZAbeVp9bq3hQWB/UO4/umHYoiq7R45YMPG2+Ue1jMpmlu4y1LdVhPmfllNngyOu2BLRx
+	 S5ynlnU2X0xJlLDZIqGWDEbzI3rsNqWQ8DjIUpwhH4PTgNhXMKDtFsH4NJDnf75eMVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CtSQSi2G;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC0D2606A31D;
-	Wed, 16 Dec 2026 11:14:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC0D2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D57D606A6AB
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 11:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D57D606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TIZChyy7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797419662; x=1828955662;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=z5C/RCiPuCz7DGPE5zjdxUWFcCvxGZvK5xZwwVMolYU=;
-  b=TIZChyy7BLrDqpC+ezYgImFBlhn4WuUCFKu1BRzXVdiPBBM2z1btpTma
-   FpufLyGRnvQlK2Kw5mSR0fmy1IbG5So0+DUSJmZVqzXoCO7DJXGQ1kabE
-   qutvliXDt5vd5ChfBgHlysNuc0hGaDp6gTOGAYntgFjplrTcTeRzPSvLw
-   QBXkdzRPF7Ai+RFcQIx5puiIb8H9Cb2WYCjIcpuCVFCAPNZAp/eaR3ArD
-   pgsis+sESCDVb8hAqNDSMXAtwBGDET7AYHg4uzM5GLpevR6E7EkqMoSf6
-   rlZNM45qb+SI/tpDL2ncASZr6s8AH8iU4t/YoBtfKQsuu2FiRb74u35p+
-   g==;
-X-CSE-ConnectionGUID: lKLWjPRCQZemZHrD2nmtDQ==
-X-CSE-MsgGUID: UuZBN+dcQ4mFW5i3o4F+/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6503491"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6503491"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:14:21 -0800
-X-CSE-ConnectionGUID: iLOFMzoBQkSh+Un9Y6da8w==
-X-CSE-MsgGUID: iEP1CFhPTu+7W2wRHISV3A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17812977"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:14:20 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 03:14:19 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 03:14:19 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.40)
- by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 03:14:13 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PrbTTPy4Im60y6Wp3eeS+oT0wjD+oEz/vMvh3qyBcT1hiTAxm1E5bl9pesM0uS3JHqPzGrf5K4+aK0CEeGuH4PJv9H2abhPKowtn5BxBj1wEvISNE+zkevtGIRbf2gdEDrotkAYFiSgkxv50zuQWmbbffanMzSx5igGHYBCjpWnQ0467nqk6Mq62lsxlGFwGak6W0kG1mlkIY8OCXsBMEFxzqGsgUYLk9syIiQJiqJDfFXKez6lV9vys3Ku7OUdugVz8yTv/VSgRYm3KHj84ppNfTwqu06zC2cDBCEPGZBERUZ625lLSJKnBVApJPkLzd5D7XW9fbpGfeVLVbG7QTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z5C/RCiPuCz7DGPE5zjdxUWFcCvxGZvK5xZwwVMolYU=;
- b=TWgjfnBdQsSL3mZchiuhoM3sXskJX4ifqY5enzBAui0f2TrNhXHwYIqgAgk8gZFTjVrXge+6z14RKX1kJ9gZftrhdAtpp0mRm+O9ynG7yGUKojy+AzYgsF9dzi+AqNYLMhZaJwTn6p2Y7W9v+ez9Ypp55ToFvi+b4eS4y7Py15H0WM0Om13fkD8YXISWKAnw8QFYwS5jO4m2OJOgEUaqIk0OYKVhGO7Z9KcINnBQ+bSigPdmHkTzWASowHktF+duGzPeXcQcHY13pyPlhdPkSddr5959bRrWaXjBcUiXWZjnXNezQs0+dvtPiS0BlYX4qLTHsU4tP9RqHEr5gWGueQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from PH0PR11MB5902.namprd11.prod.outlook.com (2603:10b6:510:14d::19)
- by PH7PR11MB5793.namprd11.prod.outlook.com (2603:10b6:510:13a::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Wed, 16 Dec
- 2026 11:14:09 +0000
-Received: from PH0PR11MB5902.namprd11.prod.outlook.com
- ([fe80::f95a:602a:34d3:5d37]) by PH0PR11MB5902.namprd11.prod.outlook.com
- ([fe80::f95a:602a:34d3:5d37%5]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
- 11:14:09 +0000
-From: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>
-To: Antonio Quartulli <antonio@mandelbit.com>,
-	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-CC: "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Janis Edvarts
- Lacis" <janislacis06@gmail.com>, Alexei Starovoitov <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev
-	<sdf@fomichev.me>, Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, "Kurt
- Kanzenbach" <kurt@linutronix.de>, "Fijalkowski, Maciej"
-	<maciej.fijalkowski@intel.com>, Heiner Kallweit <hkallweit1@gmail.com>, "Joe
- Damato" <joe@dama.to>, "Rafael J. Wysocki" <rafael@kernel.org>, Sven Auhagen
-	<sven.auhagen@voleatech.de>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-pm@vger.kernel.org"
-	<linux-pm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH net v9 6/6] igb: only allow runtime PM if the device can
- wake up
-Thread-Topic: [PATCH net v9 6/6] igb: only allow runtime PM if the device can
- wake up
-Thread-Index: AQHdjUfwENSAd28nNEOOxogYc69hV7dfgPsg
-Date: Wed, 16 Dec 2026 11:14:08 +0000
-Message-ID: <PH0PR11MB5902B4E2F36C75837F8F4064F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
-References: <20261216102346.2580138-1-antonio@mandelbit.com>
- <20261216102346.2580138-7-antonio@mandelbit.com>
-In-Reply-To: <20261216102346.2580138-7-antonio@mandelbit.com>
-Accept-Language: pl-PL, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0PR11MB5902:EE_|PH7PR11MB5793:EE_
-x-ms-office365-filtering-correlation-id: 2c80d13c-089e-4399-b770-08df5b65b4c7
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|23010399003|376014|1800799024|366016|4143699003|56012099006|11063799006|38070700021|22082099003|18002099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info: ZIuQdbY2GdT6oZYQxm9R58QlyLg5MWLjjymezC4qyuqA+LoTa5tBhMoag3q+8c4AS+MSttY/pnhUnbZdSWl8niLExSVGcXHtiKWCw/A5WxVMrbhl0Vv5kla9QS6pGuRjOQpRXMcfTAtg0y2MZIBRW+Hg+pPwCtsXNN3Jy/4hS5Mi+0UIYJcGYRwyeFZpoeZ0M/dymTQiH7xt3o41nnADjaQ3T+crrTS03c92UpMrz1CzMGc41Qp3O7cLqX42MBbrpU5DUIW29xkGJLCs0YVPcYOz2WvKa2Hmoq7ONM7QfrLagwz2SSB364Sq+PcvvYsUvQOZTm6gr/E6ofzuOdZHL/qxmVlZTkM/OyP8PjO0zvLqVnQu2cr4hNdsOgT4ehTRdnQwsuehBw6VMfeCuyZkzlhQgKEJE8a70I3AnrzyKL2W+OQaULbaPwelvrH22yDPRIBhT7bPYrNHXgFEdTnBc81x7kNcy0PiGyEwwaFUOQfdT4ehcc1J39oJebs7e5YzVs5g/AhbEZ9DXtc3Rapx0Ht2Y6nzxls3rFUDM1ZleBrV5qWcd2MPENWI3mKRimpYQwU82H3GYKlVGrKKIxDlEkxX7DxENL5DU1f6M/nwqTFKwbdWyGii70GhLahtjt9qSd0rylyTcbn0HStYRLti+tacDymmwc0tUukBNMwhLCI=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB5902.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(1800799024)(366016)(4143699003)(56012099006)(11063799006)(38070700021)(22082099003)(18002099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?Z5o/5pdU1R8mBpH7hDLGW5Bk9bQdO5u/i/jRG77dhh1EiJ3RTocvguDvUNn6?=
- =?us-ascii?Q?gKJ3UxynxyOhq1MY9RRnFrtYnANQ0CCPcelWrwGnFx5JVpuXn0DVKXFbNqeW?=
- =?us-ascii?Q?WlEQYeEdEqDNHKi2qx/IBop6Xxguw9B0S4WEi3U9yEStUpYmMjxkQriecNFu?=
- =?us-ascii?Q?wClaWs+i0V3j7O7XcivE9CwpmS9c2Y5O7cyXWIsYouAdJKD4dG/ywuUb+E7J?=
- =?us-ascii?Q?TOgkFXPnD0Z6Fjh1eVxbB7Xy156o9kiRtChNAzqLSEZ70Q6zHqFZOCG4qpht?=
- =?us-ascii?Q?n5wiftbhF9PPwpKk8MqPzkZDwLLDVq03KK5zX0dPi28sMrGuR1rZ2ftk+wt5?=
- =?us-ascii?Q?bt3K19x18xxuTaMqr3dqf/BnfYPOX39yO9pRCo3bXanI4t16CfKhhN49VsnY?=
- =?us-ascii?Q?ktdNeeU8ytvk4cGIRDISEy4/pCLN8Ag3Y85P53PKZrDKhC6iscE/lEbx9KVw?=
- =?us-ascii?Q?GoaaTQCyzFQ+/LOFVvJRyWDUD5EN8bsP3w1uereyKaC+yTm2WPfkZxAHoUcz?=
- =?us-ascii?Q?yTaz9VopQSyYHotrfS0xkGiv5WKD2A4UjImLF7FqbV2J+qIar6RgYAO29wBz?=
- =?us-ascii?Q?i7LZ5Jnd2bt0CGAJi6M8ssBjvu+epMckAhnYwqjDzM84BaFh6hGfB+SqsJ3Z?=
- =?us-ascii?Q?IaibzvJ2agGz16bVn5j7HtltYsxXi8HhjRyvptqvE5ewroOjprif55NNKf3r?=
- =?us-ascii?Q?+qmRRFlNpiDCeYTi7I0NZihyUAOUJKCKfPsXxwsUXOR/uWiWYePlG96N9Q+x?=
- =?us-ascii?Q?Ei3wcfoTPX8IYj1450k0Dj1uerxxFu7t9W9f+sZHvG2W7o6wVXvhrbSOCbAe?=
- =?us-ascii?Q?uUy5lJCwAl/963+Q2xGXni96OohEcHLULhXfq2N8brh1AyZ5TNYf3jXsmWAs?=
- =?us-ascii?Q?vD958pq7cnlUoZy7whls8kaYDow4CrUE1BWi2SBkIJW//QcDe2aCUC4f4Oup?=
- =?us-ascii?Q?Ahi097Bm2bVZcQL4I9xOPv5+VeUHnPJFKVjrUpLkj52zFFaAySmhGBT8kHFe?=
- =?us-ascii?Q?YTve+mV2ere0q4+yuwwmzHgnHSeOwYHlUpdwUDOVqNFHHKKDDhTZ3l5/SvFk?=
- =?us-ascii?Q?7PxJDO3BzAm2aD1b6ujzzhCorr/6Lw5wkCdPBzR43aDZ3vM2nCrgqB2jC3Yt?=
- =?us-ascii?Q?Bhhhd1tv8US8NtytKz6bx0HPRuY/erwyrWfEc3alH/xVd0DjoeKTSOgD3QFZ?=
- =?us-ascii?Q?3sxUXoS41jnLPVkZ1t3eFmEa4ddoa2FwhK+akfXveLQyuOketC76G2Y0MaIT?=
- =?us-ascii?Q?dVw4+OgZjxcbzbzNit/8wGjV998x9AkffsrPeLWafQNA9DKbcq+3tHLXTUAR?=
- =?us-ascii?Q?8tHBDq/DmhWtTmxMU6pBf7cgd0sO+yvcnfL6iL3ofvMvIWS29I4g8v9bNPks?=
- =?us-ascii?Q?DdgJAYo/ef6Pxz7eIFu7/FWbRtrY01EmC3NH0Vi5HvD2CMQQrM9VyAe+tvUI?=
- =?us-ascii?Q?VwumLnLv/Fa/BI4s7HAK7UXrKVJV/TXpkiOwjBxn5o4+xhUhJZHVIR0si7AO?=
- =?us-ascii?Q?0jmRkJTafT0Cq/m4lfNU5qeVB1mDZLGPVxqv0BXcB29W+omECyHV4lcCzkcM?=
- =?us-ascii?Q?gpLs5bxYtHcggyrSZtpUQ9cw47hoSmqFg2lHeYaZHgUn1W1gHO7P0GWMDMC7?=
- =?us-ascii?Q?GjQCEy5HH2tv3o6qjevR00eI+5/9nLPkjkJEtctNlD7asDw7CQLob7hK1ocy?=
- =?us-ascii?Q?VLj//ZK2AQ49+FxJ7z64KRnY/o+fGmqI0s/7ytQWJrV4lI3QTU78X/xSuX9t?=
- =?us-ascii?Q?yD9wxnqVkg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CtSQSi2G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797419797;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=HzSXzBQCqczt4mbncc5wBbFK5tCO8Ry49VzGEVICnrI=;
+	b=CtSQSi2GZwB1LtpgzXU1D4t978MGdoqL/kFZZRiIrqPu9MFhdqE/QBxVgGUhFxfhojuGpt
+	0BgyNZXzsfhwFb/H6wylO+9JPMoSeZyRG/NPZ9jKloDxUm+vRif/YlXgznogcPTA0TWeqj
+	fZFXTlgZBiSHc7WIpZtY5fITITvWqmI=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-443-3T3rnOV4P8u7rLFP2AF7TQ-1; Wed,
+ 16 Dec 2026 11:16:31 +0000
+X-MC-Unique: 3T3rnOV4P8u7rLFP2AF7TQ-1
+X-Mimecast-MFC-AGG-ID: 3T3rnOV4P8u7rLFP2AF7TQ_1797419789
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E794118003FD;
+	Wed, 16 Dec 2026 11:16:28 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 84F801956086;
+	Wed, 16 Dec 2026 11:16:24 +0000 (UTC)
+Message-ID: <13d516fc-e7b5-4082-90d6-0bcbef9d5e88@redhat.com>
+Date: Wed, 16 Dec 2026 12:16:23 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -193,57 +71,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Yh3hbHjbXwF+3IYUGFlGxde05B5ldZtdLpyBmkz6Bzv1E8ocmgKXAnbkTLVuI14DF98eKHhQ5OKkEXccnaGIr85/JNA8IGZTwJN3XDnuIU6GHjpv6rtvdkx2Q+JttTKaE8E/mFLGg0YdhkFxtECNxSZoP9xT4I94ULy+FyUkyFR5iQUfo9z6zA48QW15LkSWEXBPK42BHlmdX14soDGz2d6nhsY81+IXW/4a8tuvBrd7YU2dz0/DJNiTv79SI1zan3UXLm4J8XQ4VaOMHJ78P1KChQDTEBXSRd3lTVAFFY8U+GyCv45PNbcippYQlN9dEXmgvkVxtGaJvQHcC7iNTw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB5902.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2c80d13c-089e-4399-b770-08df5b65b4c7
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 11:14:08.9103
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 38KGcZ/4aqWHOVyThBSQWm+ofjrqqruEPyzA9bduIWXvtzDhL0O9argvgXGjDnhPHzQWVV/Yw3ZSj6L+LWdV5GrOoJ5kon5vzIs/mwLLjCg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB5793
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 11/14] dpll: dpllsim: Add support to adjust
+ phase
+To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Jani Nikula <jani.nikula@intel.com>,
+ Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+ Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+ Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261207120849.1074905-1-poros@redhat.com>
+ <20261207120849.1074905-12-poros@redhat.com>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ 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
+In-Reply-To: <20261207120849.1074905-12-poros@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-From: Antonio Quartulli <antonio@mandelbit.com>=20
-Sent: Wednesday, December 16, 2026 11:24 AM
+On 12/7/26 13:08, Petr Oros wrote:
+> Add support to get and set the phase adjustment of input and output
+> pins. The pins advertise a granularity of 100 ps and a symmetric range
+> whose ends are the largest multiples of the granularity that fit a
+> 32-bit signed value, so that the advertised ends themselves are
+> settable, the core validates the requested value against both and the
+> driver stores it. The adjustment is reset to zero every time the device
+> goes live, so that repeated deploy cycles start from a known state. It
+> becomes the baseline of the simulated phase offset measurements once
+> those exist. The documentation of the simulator describes the range, the
+> granularity and the reset, and says that a pin state set over netlink is
+> not kept across a live transition either.
+> 
+> Signed-off-by: Petr Oros <poros@redhat.com>
+> ---
+> v7:
+> - no changes
+> 
+> v6:
+> - drop the Reviewed-by and the Acked-by, the documentation and the
+>    comments changed since they were given
+> 
+> v5:
+> - describe the phase adjust range, its granularity and its reset in
+>    the documentation, and that a pin state set over netlink is not
+>    kept across a live transition either
+> - give the phase adjust its own comment in the pin structure, it
+>    starts from 0 and has no configured value
+> - split the documentation sentence on values set over netlink, only an
+>    input pin takes a state and neither the state nor a phase adjust has
+>    a configfs attribute
+> 
+> v6: https://lore.kernel.org/all/20261202153223.2725780-12-poros@redhat.com/
+> v5: https://lore.kernel.org/all/20261125090522.3777494-12-poros@redhat.com/
+> v4: https://lore.kernel.org/all/20261112130359.840795-12-poros@redhat.com/
+> v3: https://lore.kernel.org/all/20261109093523.931201-12-poros@redhat.com/
+> v2: https://lore.kernel.org/all/20261105151852.1844305-12-poros@redhat.com/
+> v1: https://lore.kernel.org/all/20261103093910.596225-12-poros@redhat.com/
+> ---
+>   Documentation/driver-api/dpllsim.rst | 13 ++++++---
+>   drivers/dpll/dpllsim/dpll.c          | 40 ++++++++++++++++++++++++++++
+>   drivers/dpll/dpllsim/dpllsim.h       |  2 ++
+>   3 files changed, 51 insertions(+), 4 deletions(-)
 
->igb lets the device be runtime suspended even if it can't signal a
->wake-up from D3. Such a device doesn't notice the link coming back, so
->the port stays down until it is resumed from user space.
->
->Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
->that can't wake up no longer runtime suspend, even with power/control
->set to auto. Checking it when scheduling the suspend, rather than at
->probe and remove as e1000e and r8169 do, keeps the runtime PM usage
->count balanced if the result changes while the driver is bound. Check
->it again when suspending, as it can change after the suspend was
->scheduled, e.g. through d3cold_allowed.
->
->Tested with the 82576 emulated by QEMU.
->
->Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
->Cc: stable@vger.kernel.org
->Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=3D13562
->Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
->---
->v9: check pci_dev_run_wake() again when suspending, as it can change
->meanwhile (Sashiko); comments; dropped Janis's Reviewed-by, as the patch
->changed
->v8: no changes
->v7: mention the wake-up condition in two comments (Sashiko)
->v6: no changes
->v5: check pci_dev_run_wake() when scheduling the suspend rather than
->at probe and remove, which keeps the usage count balanced (Sashiko)
->v4: no changes
->v3: no changes
->v2: no code changes; mention the tested hardware
->
->Note: igc has the same issue: igc_probe() also allows runtime PM
->regardless of pci_dev_run_wake().
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 
-Hi Antonio
-thanks for the patch
-
-Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
