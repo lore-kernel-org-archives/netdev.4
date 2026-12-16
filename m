@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465262;
-	b=BIyBxq++PYE0UCc8pv9UZdAWP67MHIwADG79Rz1lK3qVK/wCgjnKfq0e1WyG70AVqBrI
-	 V4WYPDNCAtbGztDtMrzVyfInl4DYAHbXPOGwTjyOvOrvh9i+SxuwM3mBk8MTYagZVwys4
-	 wFOegvXJsNqnuDvdNHZgiK3hWj+ytZeEMotX52H/QSGZaAVVwzepCBpEWnyINMy40yKHB
-	 zqDTbi+Zp9svJ2NmDYcrbXJphe9eKy8KA2Jvo9ERTWocgkFCE51HOBb4lEwPAQ9JFZ4Lw
-	 7rexmOQYpSyeWr4zeUJ4apHfQBCkB3WHeKgBW18nUbv2dyMI42ia1fhG+H1L6XO8wMg==
+	t=1797465312;
+	b=GXfYhYJXFrb3BoJho3vesX0cXVyJ6bYwhzwwP3a1xmFnCW6Rs2zW6KbW5WoIPU9kp3o0
+	 OjcadNteHkF/UZnCbThDbbaaJvsdEL88xnrMZn8OLmC4aAG1g3eSd44+v0RWmvVohGTWT
+	 5/IxDUikP7tIcVMwp7OAaVQC6ZtdDQDFrgkbFosIoaAortzJmvLprbOQ1wYALPVC5h/Kf
+	 N9bb0r5Zg5TDNKfaHiP7x3bp227N2uxDyvr3ArFEkG3Nfu3UPBdu9twG2MlB1WQELkfnm
+	 mNAg0uo0ZCuKW41AjsIMMDgbulc7xnZ5n8bXe8H5CNHdmCgD1CUxDs8N4nm2fiMN07w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465262;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=mUfd9+N+Qk4rLbfeEh4CRqAlrDT3oYb9HYu9HbFFWwY=;
-	b=w1QGqXD0JHPuTea5vvvxqIXdwu79p/93kL8caZKpgYNESLwXbG4kKpkRjJgAwmZTxNjY
-	 WjJZjXHoV8VHuhqkNIn6z8/k3IDucV+w+Crr6EdFUOidApw+Xj8qACqVpZMqveIk0jSuN
-	 xxi8dmlNLknvnUDBkuN/r+7GpULgb4/VoICxXdL/ZWImz734XXd5bbSx3PKrjhw1ukNzS
-	 VUmS1L51o6VE567yFUiOswedsPKlP+cWXxoMvLxzvS2l2Y17KkSH/youoS6CU6dvAFs2c
-	 Vbg6VRvGeWWCATv7gXsN4NiGECjKvetLRVJvy2UXaMWQjbbMD4DenemI6QlX+C8Vg5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465312;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=in+ybClQxCNfe6GGCou8XndhaDR8bT5o3FqeCrJ8zRg=;
+	b=2Bvf4zH8b/vOaOQ3SUsX/4Iy5PNtlVaxkUcXIvJ8ORLhmE6cpTEIhf7alvENPubWN+kO
+	 PYUam73bBvETomvfnJ+ck/peM4dqMsKQjIiTKRxW7gFoFh+Evl9Y0mEaRtt6wwyp1RrX/
+	 GjMM8ROmCChgMC4IT3QORcYPokLSpyTT6gUxcJxD5RJGcBh8JHaO8dmm4qyzMMvdaA7py
+	 IX3/bzDAC3w3xKElW6p7GU6JCdnGQ3+aBXTmagOgEpZgGWGz+L2F0tAO3iYXmwsXqcuAv
+	 3ZJJeLgLANH/zxh68d5SyHIdJ/KoZreAsURc7kaeEkAvw44tVCbntUSe126/WJdxGFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p82xZzjY;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXZd0Frz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12D8606A321
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 23:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12D8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D45606A31D;
+	Wed, 16 Dec 2026 23:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p82xZzjY
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-536778a8137so3968571cf.2
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 15:54:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797465261; x=1798070061; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mUfd9+N+Qk4rLbfeEh4CRqAlrDT3oYb9HYu9HbFFWwY=;
-        b=p82xZzjYRAj6tKQRLml/VVgsolioExiA+oo0pZNlwMsepO5nncLlXENDZ+fmB1LDrI
-         kpN446LYNaoKcvyidJ/2AY281F3wDss9b+Hz/c25dgYrnr1y8S4DkILuwrS48AXufVrt
-         eq+hsOJr618mPppAhLdT0Te9HJgYcyQTDuL1CFI8/HtgT2BLEJtHM3xVIjX3h/Zb/A4x
-         zZeEq4vUMOIZ3SLqo4+/Nbsr9/I9INMcDcdQlpeaTmpbOZ3W+0S558cBiPX3IKeAZ1M5
-         rluVFfpqu2zmcPFI8s/xS73dwM3jQgsplC/9OdaIXNMQi45ruJJF/JoW4u0St72N8AXK
-         0vYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797465261; x=1798070061;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mUfd9+N+Qk4rLbfeEh4CRqAlrDT3oYb9HYu9HbFFWwY=;
-        b=Fgiv+c5rtCu24iuFIm0nHGufQ7XdKcJZ3nKwhMWtvsdLzkmcc3QueRw2Q6xu4EPc5/
-         3fEJh5HgZjUn978tKZY2RpfOYZJ2igPMhfY+w0HQDH/xcIBqlbWcXmGQgnMFRHlz2u+h
-         DAwuqP+EKZSFe/MyXcJDOAwS1dHrbMUYA1o9bom2CaaXB2czPRJ+il5RU72Hy9Cy7Qbr
-         syO7aJrPnG4oh1cD9sWOXtYLv++QbDzNmLIgEXRKB+L2lzyVnY3wNji5coYGcAtkw0Nq
-         NZgcKvaH/ZDENMJDC9e94IMiT1EQSvWKz4bW53J089lWGKJiaimVAEWCDp5JwlVatQOr
-         ow0w==
-X-Forwarded-Encrypted: i=1; AL+hErFWyPQw1WOI4GTtUDtP7Dy/IGlF+gtmu+3T4ago1Dsm1QMXqrP92yIWd7wgKvc+GAajvpxx9G0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9cnotRbRQcgb3vCp4i+rgh/vggp1gzH6vBkHKEx993UTLx8d6
-	lcSvq0Cqiu+5hGvU8jok84b2GMfDxoDXBrmKrp566CfrihBWacQXdytmWDSfNDOoPlS7/HlRROh
-	4bDpQ22u8Hw==
-X-Received: from qtbr22-n2.prod.google.com ([2002:a05:622a:e456:20b0:55e:ac48:19b1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:e9ce:20b0:560:2009:6b1d
- with SMTP id d75a77b69052e-5603ffb4bd4mr49819211cf.62.1797465260451; Wed, 16
- Dec 2026 15:54:20 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:54:19 -0500
-In-Reply-To: <20261216075109.3546801-1-poros@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXZd0Frz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75BE1F00936;
+	Wed, 16 Dec 2026 23:55:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797465312;
+	bh=in+ybClQxCNfe6GGCou8XndhaDR8bT5o3FqeCrJ8zRg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=UXZd0Frz9/16zxCRjtFWAIqhVXgSd4yPeZ2xPVLpBR6eFqhPvZ9XUfs0r8xxb1UJG
+	 GJ/FxrPpQvbNDPPMswwoHiF1Ou2ci/IuuCtHwtAFGcDPrsTnJf3MN2Fn3xhip54mll
+	 A2LF2zuUzRWxqzF/qZc+gx8H+QOaM8uF1p3RQ26QRzQZ3lxHtpedY9zWxgp+NfnjLW
+	 4+a1yJhh3DOzrymno7br0ayF0UHZohyT/N0J7Z3RMrKNV1rfkes8XdRH4mh+BPxBq+
+	 dwjU3o5FTnqMc8y48rP7X36nJPr8pKAThWNTMF9Z3goXTdr0NfTOGLj678Hts76kIr
+	 UzVTBWWaVDN6w==
+Date: Wed, 16 Dec 2026 15:55:11 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "illusion.wang" <illusion.wang@nebula-matrix.com>
+Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
+ sam.chen@nebula-matrix.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ pabeni@redhat.com, edumazet@google.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org (open list)
+Subject: Re: [PATCH v35 net-next 2/8] net/nebula-matrix: add common resource
+ implementation
+Message-ID: <20261216155511.38ca962e@kernel.org>
+In-Reply-To: <20261119113530.32107-3-illusion.wang@nebula-matrix.com>
+References: <20261119113530.32107-1-illusion.wang@nebula-matrix.com>
+	<20261119113530.32107-3-illusion.wang@nebula-matrix.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,43 +61,13 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207120849.1074905-1-poros@redhat.com> <willemb.22ba7af449c65@google.com>
- <20261215095452.3030986-5-poros@redhat.com> <willemb.29c24fa1ebc7f@google.com>
- <20261216075109.3546801-1-poros@redhat.com>
-Message-ID: <willemb.2d67bfc82993b@google.com>
-Subject: Re: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
-From: Willem de Bruijn <willemb@google.com>
-To: Petr Oros <poros@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Jani Nikula <jani.nikula@intel.com>, Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Ivan Vecera <ivecera@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Petr Oros wrote:
-> On Tue, 15 Dec 2026 20:32:58 -0500, Willem de Bruijn wrote:
-> > The only concern with this is that until now this requires two hardware
-> > devices, while this series opens it up to pure software. And with that
-> > no doubt to syzkaller reports.
-> 
-> Agreed, that is the part that changes. With this series alone it still
-> takes one hardware device. Two dpllsim instances cannot share a clock
-> id, the second live write fails with EEXIST, and every other DPLL
-> driver in the tree needs its hardware. It turns into pure software with
-> the netdevsim support of the follow-up series, which is the combination
-> I ran.
-> 
-> > I'm not opposed to a small follow-up to avoid a full respin just for this.
-> > WDYT?
-> 
-> A follow-up works for me, thank you. I will send the "depends on m"
-> line for dpllsim as soon as the series is in, so that it is there
-> before the netdevsim patches.
+On Thu, 19 Nov 2026 19:35:15 +0800 illusion.wang wrote:
+>  struct nbl_hw_ops {
+> +	/**
 
-Sounds great.
+Please stop adding to the abstraction layers. You have one
+implementation of these ops, just call the functions directly.
