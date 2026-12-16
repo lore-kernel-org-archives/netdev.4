@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797414056;
-	b=HJHfnA7ZXHPhzGU0SpZPtXV45tz46JFRT2/sspb+iBJK5wABE0AbRyYaLN5rTBfvi779
-	 3B6DbbU31i0cDOjTtqgEswUL3iGBWOefD+lQY1ynNCyGrMu3ixB8k9g53wOjVIvnDZPD9
-	 rB1raj6bwOE+hGUdhcO5yxIha2d0kew/Z1b/ejpHsizOhwB90rwd2q9syHt6acZM6rboP
-	 8tXJ8nLEfcM7Qb81KGn2NprTRejgvteOlTS6yKt6rknL9CDt4kG+RB5AbRu0wtscnevUG
-	 cawfpTvUXk5gC3SSn3MWub35RxCq0+H0H7FI68fByovFuwjjVy7Xt3PbIstkiginjxg==
+	t=1797414164;
+	b=5anJ/Eyb3glkf/dXiwh+UTPCx2oOdbI672qWMh9WTP0VQt2axzRF5MVyhQ0VsFZGXwpN
+	 soy8794m+kFyaef5YMtipnYwtnFxyVArFFV3kLE7WI2hMbykwlna4pXOqvfo/tLWqU9dN
+	 2FOHYee71FtAmbHzN6QoybCfWxYP9PjidYabKy80+CS876MhL33VL8uoPkWLfyyULdSvE
+	 Mhnn2AcaMw9KuRryBvS+cFEluD45af4Wz6FBbSsYvmHIaSuQZIpdjOhLnXV5xztUYfpcv
+	 tK3tncaVyn7xoqMYX0UcV/0hLLMueVe23wBkXlaZrrUznOeIQaOHJa1FG8XDLC2knJA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
-	b=aOmRdJxNbZvFydzyxIpsuqZJ8Wxmi64o3++8SpZKxAesZ8SaytyVRlFQlhogn6/heebf
-	 54yqaguvJ3erqeoPPiMFkNBa+5wRs9UmefHEPSf51/BuwLeoSHyL1Tge3atA4yyKED+Su
-	 VCLkp9LNN5pNWYiiORSqG6Kc5nWf5QRpzuHwdGS0hOX+NDQRkuL4XAH5hvhI3bosd/ZHO
-	 ITzTvaXS5HoC1tsezTQcwX8sfwryxBHW0HjwsKztWLLxtS2tngOQXM1VyO6vsds9lybb0
-	 eTcW5344TivyYh4c6q/IyIs/5W500N/Q031Jkcxw2i7YEL9Okk1yq7NNJMdZMznjWxw==
+	bh=5sCrB4zWLDFknSGxDPMBn5tQQjKvjosBQVAIXF2Hr4E=;
+	b=Ttto24tBrLefj92WF+MfOxe1z5nd9bhV3do9jGsn1cNRJI0IB2TGdjCv7kwwdis0yn87
+	 VVg2LQLpnX13OGIz4Sfh1Neu3LJ9wDj9SctXjBXCj5G2ad+r4Ys2LB8PM9PjxVAqstLVP
+	 GUXuGaqyfnRokqKClJGeFrCaoiAFYbwDy4GMrjdZQGyFHdnYjHyk4HOxK3YwsAqPRBDq6
+	 2O93i9RiegjuQWuJ9hKa7kfDepo52rHUQGfij+7AK7wchYGPLAsdJsH8y7opTL1hZoTL1
+	 uQq1DuVYwnVcmM2YsOJDMohYMidOI5gyqliG2O1xx8818YaHVXou7z+W+d/3u2kjDKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWRJ5mOr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPk1cXg8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C01606A322
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:40:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0C01606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FE3606A321
+	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 09:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88FE3606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWRJ5mOr
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f048bc09d7so41805ad.0
-        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:40:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797414055; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GPk1cXg8
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f146d5607aso50275ad.0
+        for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 01:42:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797414164; cv=none;
         d=google.com; s=arc-20260327;
-        b=WHvd9VEJQS42xw7m5K2E9WTiIkRmujmCKtyCNQAAuX0Sy4ykBbbaPXlArc3T5mM3ym
-         SwgLzsto6NWNu0eVN3nmR47rkYI51J4ITij0eUq+Uu3vgiHYcBzQwqNyq/BGf/reYzu8
-         gFB1GqiF22WmXbFKMl/blStc11X8LcEUR2ExicS4dEGAKCrLS+pDEiqIr7LQXN4i1j48
-         WFgOdpA/ipRRKwlGD+/Xzf+gDRftQmhqtwnNzn83ymdn6auLbRw60oT1lfpChaW/d2C/
-         9nchHGAeAal+5/TWsVA71GBat1kTalK+cP3BoJ+4AaRVZbwtCYXIp5te6fv48Q/SH0hU
-         PN4w==
+        b=T9Uf80Q2WR4EJBqUNcMBMD5SldDo+meW3tOE1Jo2lIpbI8BPTEiw/wCBL6ijUXs6z6
+         YDaz4lL8W8pThe43e5vjJQ6g+lL1uQK4Kpop8oCFXh2BkGzYZvQLGMKXEFFjApESdoQx
+         nPaAZOynZfxEVyqu4X0wKsXHmQ2UqrMv5kKZsDKua9Ugod2CPJOoYcXY+qMbl4R9SbZb
+         X2eKVTXSrQ72PlXKk9hI5rRYHcvt6eLKdZVqbB6qs94yde38OWZwP9Re6OQ5GN7cS7yI
+         jkZTQV+rOz0C/HJn0DPzZ9vPjs5EwqLyhmRwLIbjf4qXi3TBIbrsuy0HioY8emBzxiYX
+         VTXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
-        fh=yQ+RaFL6gpmA1ea81nJbqMsStqt7MNpEZIYCbqFz0jA=;
-        b=Tvvt6aSRMCHFcWsO5iV6YD/r36he2eRDDyDloel/t5mnMqKeJMgcJ9TRJHAvT+1eY8
-         6CAucTcLyZ64mwlYNFcqHJpthVS42mI1qZzaqJc6m94NlZaGGfFrWhtV0MTksQJOIame
-         hn5LYWTE74bdkCjcxicrjiMo2XVTZ+JqjNLQ+liOjOTxI+vRqw/pyMmKaleGvub8RJ+8
-         8d+MqaoR3tmWAXfoEc12kwaCJ8mAD2EOg1yueo31iQ5+dS7HPr/zj+aAxwVmbBKpHYBo
-         j+G/uTGFY6WwLL0e68fKbVWrfnxdx8uR67Aru4C0abDbyjWJ7fX9E1AQg3ZJOghGd0UQ
-         WNRQ==;
+        bh=5sCrB4zWLDFknSGxDPMBn5tQQjKvjosBQVAIXF2Hr4E=;
+        fh=TArQ8+pBvWUOrhiE4VcsgXFg8rRmJ3xGlyj6pNzbZUM=;
+        b=Izy3/ej6/F+AKZA3LbxSH7QfPMJp21TcqOVRfRfpwareaO/V0s3zj0Mx2tZ3Gk3tIH
+         Fs+jxRBbhpCuDisrg8qledFYv46dheqi5ROl+KTmF6U+nFq1uixw1DoLFxiJ/R7zvX8T
+         SHLBtb9xWu/wr2dKucX+i46LBrKUQgc10Eq3OxYjXc046ZKWXedWajvy73kYWLDNnndB
+         IncuUDloPEa7JYj8LEyWTC6ENfYt11QQpWDaJES8tv8MU7njAnavfZu9pqei7XirUr7A
+         PnsymeRwIbjgX/xsiMzLZm8v8wWypOopOJdDnsEbH1eBgkO/Qyo7TDagVM/55pJ0gtmz
+         qmKA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797414055; x=1798018855; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797414164; x=1798018964; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
-        b=oWRJ5mOrMydC7AEtvy0mLKx5tr6enqwgiclvAV17O0bAQ3hcAnWRXvbE127Lf7XlpS
-         fIU6g3w2PhjG6PkBtdc0/L6k8j7NiH6fw7nAUx8W+sDcPV5sXxzdSH684GpbLAjUbQgN
-         oSIcycAewGz/KQPRjud5aE8igDvsj91+NwjLRmQVthNNLx2MIHcZTuRVQPb/4Holku7n
-         V7HEOtafZlds6hwWtVxVSB4+W613p1sBXl4j11/RMd3TB9IgTTdfmM5tsNJFzH52UE/4
-         3TkzAqAcWS4S5uH7xJWhfJcpfp8sXTYWAqks34eFKR8Jv16TV9f2jydSz5bvAcEsGV/J
-         +xYg==
+        bh=5sCrB4zWLDFknSGxDPMBn5tQQjKvjosBQVAIXF2Hr4E=;
+        b=GPk1cXg8BhwJYD0siUDGTW55R+A0Mu3gmWbVbe2G2lvO7Lx6CFJ6XjJbNsEgpovVJu
+         a5Y2aopWoahrl09WNP/RG5fYucEoz9YzkyC5St6JH2LEBdhS8N1dyPDNdH2L5Shu68el
+         dR4gnlltV8SEjBupW6IYaVC6BCA76RAlZBk/b8EIS8LsgV9bNhNiHirTTcnN4p8gkmXv
+         UcV5SLyI0/r9Lvkbpdahamg1lu++IFjMP2dYgqRxPX1YjCdMOL7sux+8745PoB/ZM6JQ
+         qQUhm9B8mqkJvBocy89egnwaLgFdb4JZlzb1NuNrfD460r64HS51rDCdDYXCryYjc+RY
+         LrXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414055; x=1798018855;
+        d=1e100.net; s=20260707; t=1797414164; x=1798018964;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=XvhGyZysGfPr8OAFCThRe9Kca5wxcCBM5ykYOfHfoww=;
-        b=AqF9ln2TqsT785QFv5CLqxjsc5z4oon4fPIjyDH4ROGA7OnttAPX28nMEKqwLxXai5
-         aZ25fwffq0jVbHiasSL/sgykvgRjEntDCxTBdnXVi+P28+9ifGyMto4CJQTPBdsw9CwG
-         ylBrkzrop6pbKWXOrrWLa03MxlMv5Qk/kWrNy669WW1qgxNBjiYoLZ0Cpahn8i17R9qa
-         ZJnFTZHlK3eFjTr4ekrvZXBE7fxzIjzF1ld6SNgHpTl+gqh28Hr534kzwAhNDlbNCqMg
-         giV5dsmL4keuiqypEpgEGWYukLwwmC2v1IFhSka/yuzwyhutn84FplhqKQtN+Wg8jvwh
-         WMXg==
-X-Forwarded-Encrypted: i=1; AL+hErGXqqMo9e3C1NNF1VbqvXTnxwCEJdL3WrEYVXJEwnKtWV9l5Mmpu4epOJ3cyRgz2PElDC1Rd1E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPBODyiVQ415115533bSDDtDXUfJila+XUpkb2L+Ct2UBEsSWK
-	hWapbUo5xbpozRTcw4bIm9NormIxfHcNWCBsk+6uFQbrd3hJgrPEzrSPzVJXGMA4hWJBQCA2YiG
-	mEmDRXU1Yg29kbFP2Nh7P+69+imLwDqZwrPgJd2+w
-X-Gm-Gg: AZFdTZdkTTfyJa3zWjp3eOqaDDOfLp5pYfv3tcLi9Ceau/wHrpG2ha7rEhg0BJMyFgT
-	GjmlkOcHMvqu+5RBicoyRHlcefQ+66yEf8AtRae5qp5lk6rX1G1MnFu0GDD2Jl0zV1fMrV01VDl
-	V1re1zrVfhv/ZkLOSU2usb65j9cpZkmHFRpXSQ79WGKk0IFHr8P5k5hL1UzzoixTPSTM32N6BNd
-	cmFgssmvOZQlscCVVL6pWpW2LoiyZAPN4UoQVK3x+N6oHkg7GloV6TPCjhruofbJVmjdrl/lV7f
-	JZfZQ68jghRAnVNLqt5+/V3XGkP4xOa4TUzyISefwAVcpYX970gioaPtRzUTyb9grskc6I4Tsmu
-	gYzTRr8C7HrAhELP+Fz2BHKt/f2ia93SKgh6ezehfnULt94tqEPPMN7P7lqTfQIqZqtg0s9HM1l
-	OZxM5f/GwwjFaLsNPg
-X-Received: by 2002:a17:903:3c66:b0:2f1:b89c:159f with SMTP id
- d9443c01a7336-2f5207c69a2mr2101775ad.36.1797414054483; Wed, 16 Dec 2026
- 01:40:54 -0800 (PST)
+        bh=5sCrB4zWLDFknSGxDPMBn5tQQjKvjosBQVAIXF2Hr4E=;
+        b=1USq2T0eGkYYBarmlpi5iuVlnCqh8PAnZKtsUJQBLJIjW5bRtxBLkXm23pmrRKmxs6
+         Ym0qwBVWWx2bSdCjpyQodXWZQz9dVv3NETOe/7M+ELkDltr/rCyKojvLqOwacZWMTkFl
+         /33fdcX36CpJ+37GlX3Pn64ZBf9Q9RPhxsuIj73r8KXa7bmhd7Y33svL7n4frfrMx33i
+         u3PJCjb31y0DZ+BP6M3u/LDs9PUIkwpubzuQSvdBYHSM5BPXzL/RiIBnp+mcMHqCD8Tl
+         kKG8Ws1VQ9g9v+98uznwOFNp250C2jbQltilnwiwMmwmzxncDSMMzCd1bE76CSaXpgpk
+         TWhw==
+X-Forwarded-Encrypted: i=1; AL+hErGtbSzZoFebF9BiT3kxu1R2gPFVsTYrI7OKwS4j/mj0UKhA7rNJEpKvuBBrltOST2d3E2//+W4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDXbTxUVTZYy3qfZoIbSVhCYpCLCjgrF7zB2LE+uSN5Dafzvw3
+	IgDO/bocRX2TFP3beR9//ZqeUI3BK6E71mUZxTj/O95k1r6/dcRnPVzyl9jlyjEGGr/CgTPgBPL
+	d4VmsjqJE5B1w46yMdjXX14oGVz+0nsQdMC0SID5t
+X-Gm-Gg: AZFdTZfxGYI1JX+a9MnIaXjZfpPCTHAXxK+3HeR4f4F2ULTm4F/WrWPeHKG+FqhiHoT
+	u4OPSJ7wvVgwRvP+yLila9/UGbelbsD7PMXH/gsDGsTTAd1sQDz5H2qDblbYMrZfTX1obZy0tJ5
+	8C/uplhsTU7cescQE5sSZo27FDsG51QW5tJnv6OJymxZaamgIY9QfFmGgu2vxYjQbt/ETaYsPte
+	8A+vH+iJQQ1yd8MIsr4ISSovbegnYeAFsDK/TabF2ue0dlLPQ+bRySY6mgPiYFgi5sn+uJeOGCc
+	dL6doUPnG+hdsCaXQn82ja0UUjG0Hk4JNXQBbhOv/ridXynwMmvIj1cq7jCkLZfI4hciUuYZZ8B
+	mOdvru791gWSBWutW7tGfp7a6EYuXrTUr8AP7IEA9SH649ZYhdZpE42jA7WsyR13Hk2xnATbNOe
+	teB/jckLbR/T8O5UUM4w==
+X-Received: by 2002:a17:903:3b8d:b0:2f1:b826:1fab with SMTP id
+ d9443c01a7336-2f52068fccfmr2004985ad.20.1797414163395; Wed, 16 Dec 2026
+ 01:42:43 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,14 +104,14 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-9-stani@google.com>
- <DMXSBWB0425F.1NVVQK5JZ4IIW@gmail.com>
-In-Reply-To: <DMXSBWB0425F.1NVVQK5JZ4IIW@gmail.com>
+References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-10-stani@google.com>
+ <DMXTZHJA6OGI.3RFGSK5SE9RUF@gmail.com>
+In-Reply-To: <DMXTZHJA6OGI.3RFGSK5SE9RUF@gmail.com>
 From: Stan Iliev <stani@google.com>
-Date: Wed, 16 Dec 2026 04:40:42 -0500
-X-Gm-Features: Aa3M54qY6-cektZw0Qbigs2wwjTeg9GXM2YNv39IWrWePd2hUxFbJ2HOtUjM0XM
-Message-ID: <CAMGmCKfngRCoE8bYyNWtUH51NSO_Q1nr6X6DFbWVj72XaefpzA@mail.gmail.com>
-Subject: Re: [PATCH iwl-next 08/15] idpf: psp: add support for psp rx key allocation
+Date: Wed, 16 Dec 2026 04:42:31 -0500
+X-Gm-Features: Aa3M54qPEv6ZtbHmVtFcsgIzcI4JMPk3n0zo8xNnusTvU5Kb2sB2A4Fzw1YLNUg
+Message-ID: <CAMGmCKfqeobmRBDcZQnpm3pTn-YmU=8BEkf-46sVYO+ThmD3VQ@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 09/15] idpf: psp: add support for psp key rotation
 To: Daniel Zahka <daniel.zahka@gmail.com>
 Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -126,14 +126,42 @@ Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Tue Nov 17, 2026 at 3:57 PM EST, Daniel Zahka wrote:
->> + if (!(spi & PSP_SPI_KEY_ID)) {
->> + net_warn_ratelimited("%s: invalid SPI %#x\n", __func__, spi);
->> + err = -EIO;
+On Tue Nov 17, 2026 at 5:15 PM EST, Daniel Zahka wrote:
+>> + rx_gen->cp_gen = cp_gen;
+>> + WRITE_ONCE(rx_gen->gen, psd->generation);
 >
-> nit: seems a bit defensive not to trust the fw to provide a valid SPI.
-> No issues with keeping it around though.
+> WRITE_ONCE isn't paired here. I'm guessing the Rx code in series 2 will
+> copy rx_gen->gen into the psp skb extension, but that would likely not
+> be correct. The generation field in the extension should be copied from
+> Rx completion metadata. If such a descriptor field doesn't exist, then
+> the key_rotate() implementation might as well pin psd->generation = 0
+> like mlx5 does.
 
-Agreed, I'll drop it in v2.
+I would rather not pin the generation though, because of how this device
+rotates. The RX completion has no field for the device key, but the
+packet has: the key phase bit of the SPI selects which of the two active
+master keys decrypted it (the phase bit alternates on every rotation),
+and the control plane returns the generation of the master key with
+every RX key. So the driver tracks the PSP generation per key phase,
+separating the two live device keys instead of stamping a single device
+wide "current" value (unlike a completion descriptor field, a packet
+still in the RX ring across two rotations when its phase is reused gets
+the new phase generation, which fails closed for the old association).
 
+What it buys over 0: on this device the control plane owns the master
+keys. It rotates them on its own (the driver gets an event on the
+mailbox task, which can't take psd->lock because the lock is held across
+synchronous mailbox requests), and a function may not even be allowed to
+request a rotation. The PSP core doesn't see these rotations, so with
+generation 0 an association of a discarded device key keeps matching
+packets of a new SPI with the same value. In v2 the driver advances its
+7 bit PSP generation by 1 whenever the control plane's master key
+generation advances (in both key_rotate() and rx_spi_alloc();
+key_rotate() restores the driver's copy first so a failed rotation
+doesn't advance it). For core-initiated rotations old associations stop
+matching immediately; for CP-initiated ones they stop matching on the
+first rx_spi_alloc() under the new device key, even on the -EAGAIN
+attempt before a new key is handed out.
+
+Thanks,
 Stan
