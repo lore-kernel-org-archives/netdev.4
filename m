@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393640;
-	b=PfLAbeMt9TFgdGh9EYsK25Gnk/fTLxIzbuk582Hza7tEU7t+/1hUcjpUacVk9dUNBEcj
-	 +cf21rxKaP3FN1vKmlTC0yWh99RQ2o0kB54A6wwa/cdccFAocyLPUmuLLlxQc1LPWPUYw
-	 8Ivl81LnPSWDomEpECjR4hrvm5x+v+ZKpLTUAqrq0yapCQva8sZWAh/LWZZjiYYJQljWH
-	 DDWQKV6Y+nQ+9u+KWLX1s46HAL9stk1IajshLv2mSbjjtzR4+sfGn/QzED623zXl0gdhA
-	 F+4NgiarybW5QG21Ge8cQ+cOVa3AhzK8c9F0nWFIVIi9b49zvoFiTmuuQM7cVEcSGDQ==
+	t=1797393747;
+	b=h8XwoMgD2LUWLb/mo5HajSewPDT6MMtpCFYQRncD/wN9RTSR7PVtVaEM1DKG4aWhZ/nV
+	 wcHttSVrt+gUrW78RsLiFV2k+YHvcoVo/oevXgDfgaghemEsiQIkS02nmX4VNsZCiEQIB
+	 rv8H71tLHSZCvRfBtafs9fDrz1tlOkEHrNFGX9zDyJikDzP/HAl2POoS1P52z6/3D7pyD
+	 7luyn4uFkjf23VPeeu+Q1bwz1nUr1CZq9ga0wSpkG+QOj8ILT6FkqauYb68ztuaoR/RnV
+	 6igOyzLC7cpIG3s97Xs/7Ms5+LqpkLxdNm1P4+VQKsTYyvoXGqeuxWkf8Zoe6jDtHTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393640;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=;
-	b=ycQQKzsDYf73iAJEu68zZijgSvax6P4SXT8DBY9wEhQevFbC22dGdOUqvndSafxIU5kb
-	 QzsqLCAdcld/FU174XbkoK64tXM3PmYjpTpXlA721hdchweVHcSwUZv1WJXtCg+I8eEQi
-	 OnG1vUlNoFw9K72K9aIXbT2ncwhzO9tST+sm72o3zYhENGIspo1qUb443IAmyOu7Zp0cV
-	 MEsFIL8mJ6O/A5UUHbbkDIlz0tBmKmHbIKmQtPJWyPEfkAw8wAd9ZY0KUnWGn2uqzKy98
-	 6yUdd9Gm62RTiQ7TdTUjzDTFhLwUn1XGoF1haQebEkbgToN5ZHOEiB0dhnPiY2ZMJkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393747;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6DwVIjJnOu6nZN18qMTUPAaB6qLWPbf5q4zzTDn4yr8=;
+	b=von4CefO0f/mWPJBiKnErlsM9B/dYG5gXGKctrettF27mR/lMFdqwkk+X5j+fqJJeDYa
+	 x+Y3whzBz3EVOF4n1IibynXp/kpIjiJ+eTw+MWFqaoNNXqdGYUZCxqVIM54kjbbil9G4/
+	 8Ynda5T98fQw+niLJrjA+yIT3AsvJJJENrGFPwB+1BgAMRU4S6vkrRj7+3b1J9bMoJ4aR
+	 bPN0S5j/HThFjDsu3Wn0hakF7Dfzf+1ncreyDmUf/ZZIE04oUX9VeVJhzlaQXzKHGq1U3
+	 PIHuszhvUhMyEAcENzT8yY8J8rKumeBwY1PYhrXJlEiPRXUitz3PAt7DKa7d6Nh/xgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUt8xRdp;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=P9mq00qA;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937D9606A324;
-	Wed, 16 Dec 2026 04:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937D9606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC29606A31F;
+	Wed, 16 Dec 2026 04:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC29606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FUt8xRdp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797393640; x=1828929640;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QmwJ45rWtU20HvP22oW72BMexf6BLID9uThnVZwJLA4=;
-  b=FUt8xRdpNl1CU1YKwAYu68Zytfrnwr+wWvnW9eEwS9i5uKbXgPz/cdXO
-   CblWZFVhcKkcU/nQn0fj53Ig20q0n8mH6/QR1hCKnQUCZnlV0RQrhihPD
-   1cohHB/ddYgshPHVmq93eCOHh7DWGvglMpGE2tHkH5BkPrreOnBdEksfD
-   wZw2Wf14omzahQFES34UZ9GVDO+syIEO0UE7/hA5PTOMhh5NEHYSU90bt
-   MW6iwoU/zc5RkFzCz+D7ee0/PA2CUULDoA/MBJcA8IpJcqkqUHFFdsRwv
-   cC915iRRrNDk5FaO/iewcAVZUlIDA0wcGTinDRAklPpdB6alYjPk3x+l5
-   A==;
-X-CSE-ConnectionGUID: HsmJVlU3RyOAxXhbmSw9HQ==
-X-CSE-MsgGUID: jbPAwu+VQW2slh77AUMDzg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440255"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6440255"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:00:39 -0800
-X-CSE-ConnectionGUID: w///ToH2Qj+uqHKHKEW0Iw==
-X-CSE-MsgGUID: mCIu1bQkTyy3E7lwNxxsoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="18857358"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 15 Dec 2026 20:00:34 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdgBr-00000000KKZ-0vdG;
-	Wed, 16 Dec 2026 04:00:31 +0000
-Date: Wed, 16 Dec 2026 12:00:08 +0800
-From: kernel test robot <lkp@intel.com>
-To: Daniel Thompson <daniel@riscstar.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Daniel Thompson <daniel@riscstar.com>,
-	Alex Elder <elder@kernel.org>
-Subject: Re: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl
- support
-Message-ID: <20261216115406.e2V4n6VI-lkp@intel.com>
-References: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=P9mq00qA
+X-UUID: 7d69c1cef90511f1a7aecdb2598be72c-20261216
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=6DwVIjJnOu6nZN18qMTUPAaB6qLWPbf5q4zzTDn4yr8=;
+	b=P9mq00qAajGxYYVc60MG/sVShzE4DkEmVOUnxAOLurDsgWcls5AdurTQ+7+JfxLK19OAL0Ha9laMTNWucetJybZtd7SbdOAryZxNbYxcViSJ7kdjDhqvdJTVknD88r1916u6Vr8JSX+t/2UvcF67BJkQ9TqIwfLVfbvGn0fKy4Q=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:12133dcd-f0ab-4e2e-beba-7b790e96064b,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:3b94bb98-2f49-4fd2-a5fd-a7c6ed5fb12e,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 7d69c1cef90511f1a7aecdb2598be72c-20261216
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+	(envelope-from <qian.hu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1522272870; Wed, 16 Dec 2026 12:02:19 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 12:02:18 +0800
+Received: from gcnsap22.gcn.mediatek.inc (10.17.81.23) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 12:02:17 +0800
+From: Qian Hu <qian.hu@mediatek.com>
+To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>
+CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<srv_heupstream@mediatek.com>, <chuanbing.xiang@mediatek.com>
+Subject: [PATCH net] ipv4: protect skb->dev access in ip_mc_output()
+Date: Wed, 16 Dec 2026 12:01:58 +0800
+Message-ID: <179739371847.2042252.6746823699297904987@mediatek.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,112 +81,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65@riscstar.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: base64
 
-Hi Daniel,
+SW4gaXBfbWNfb3V0cHV0KCksIHNrYi0+ZGV2IGlzIGFzc2lnbmVkIGRpcmVjdGx5IGZyb20gcnQt
+PmRzdC5kZXYgd2l0aG91dA0KaG9sZGluZyBhbiBSQ1UgcmVhZCBsb2NrLiBEdXJpbmcgY29uY3Vy
+cmVudCBkZXZpY2UgdW5yZWdpc3RyYXRpb24sIHRoZQ0Kcm91dGUncyBkZXZpY2UgcG9pbnRlciBj
+YW4gYmUgcmVwbGFjZWQgd2l0aCBibGFja2hvbGVfbmV0ZGV2IGFuZCBpdHMNCnJlZmVyZW5jZSB0
+byB0aGUgb2xkIG5ldF9kZXZpY2UgZHJvcHBlZCB3aGlsZSBpcF9tY19vdXRwdXQoKSBpcyBzdGls
+bA0KdXNpbmcgc2tiLT5kZXYuDQoNCkluIHRoZSBtdWx0aWNhc3QgYW5kIGJyb2FkY2FzdCBsb29w
+YmFjayBwYXRocywgaXBfbWNfZmluaXNoX291dHB1dCgpDQpyZXBsYWNlcyB0aGUgY2xvbmVkIHNr
+YidzIGRzdCB3aXRoIGEgbG9vcGJhY2sgcm91dGUgd2hpbGUga2VlcGluZyB0aGUNCm9yaWdpbmFs
+IHNrYi0+ZGV2LCBhbmQgcGFzc2VzIHRoZSBza2IgdG8gZGV2X2xvb3BiYWNrX3htaXQoKSAtPiBu
+ZXRpZl9yeCgpLg0KV2l0aCBSUFMgZW5hYmxlZCwgZ2V0X3Jwc19jcHUoKSB0aGVuIGFjY2Vzc2Vz
+IGRldi0+X3J4IG9uIHRoZSBzdGFsZSBvcg0KZnJlZWQgbmV0X2RldmljZSwgbGVhZGluZyB0byBh
+IGtlcm5lbCBwYW5pYy4NCg0KVGhlIGZvbGxvd2luZyBOVUxMIHBvaW50ZXIgZGVyZWZlcmVuY2Ug
+YXQgb2Zmc2V0IDB4NDggd2FzIG9ic2VydmVkIG9uIGENCjYuMSBrZXJuZWwgZHVyaW5nIGNvbmN1
+cnJlbnQgVURQIGJyb2FkY2FzdCB0cmFuc21pc3Npb24gYW5kIEFQIGludGVyZmFjZQ0KdW5yZWdp
+c3RyYXRpb246DQoNCiAgQ2FsbCB0cmFjZToNCiAgIGdldF9ycHNfY3B1KzB4NDgvMHgyNDQNCiAg
+IG5ldGlmX3J4X2ludGVybmFsKzB4MTNjLzB4MTc0DQogICBuZXRpZl9yeCsweDRjLzB4MTRjDQog
+ICBkZXZfbG9vcGJhY2tfeG1pdCsweDExMC8weDEyOA0KICAgaXBfbWNfZmluaXNoX291dHB1dCsw
+eDgwLzB4MTM4DQogICBpcF9tY19vdXRwdXQrMHgxNzAvMHgzMDgNCiAgIGlwX3NlbmRfc2tiKzB4
+NjgvMHgxMDANCiAgIHVkcF9zZW5kX3NrYisweDFjNC8weDM4NA0KICAgdWRwX3NlbmRtc2crMHg3
+YzAvMHg4YTgNCiAgIHVkcHY2X3NlbmRtc2crMHgxZTgvMHhiNzQNCiAgIGluZXQ2X3NlbmRtc2cr
+MHg1Yy8weDdjDQogICBfX3N5c19zZW5kdG8rMHgxNzgvMHgxZTgNCiAgIF9fYXJtNjRfc3lzX3Nl
+bmR0bysweDI4LzB4M2MNCg0KVXNlIHNrYl9kc3RfZGV2X3JjdSgpIHVuZGVyIGFuIFJDVSByZWFk
+IGxvY2sgY292ZXJpbmcgdGhlIHN5bmNocm9ub3VzDQpsb29wYmFjayBhbmQgb3V0cHV0IHBhdGhz
+IChpbmNsdWRpbmcgdGhlIHR0bCA9PSAwIGVhcmx5IHJldHVybiksIG1hdGNoaW5nDQp0aGUgcmVh
+ZC1zaWRlIHByb3RlY3Rpb24gYWRkZWQgdG8gaXBfb3V0cHV0KCkgaW4gY29tbWl0IDFkYmYxZDU5
+MGQxMA0KKCJuZXQ6IEFkZCBsb2NraW5nIHRvIHByb3RlY3Qgc2tiLT5kZXYgYWNjZXNzIGluIGlw
+X291dHB1dCIpLCBhbmQgYWxyZWFkeQ0KcHJlc2VudCBmb3IgSVB2NiBtdWx0aWNhc3QgbG9vcGJh
+Y2sgdmlhIGlwNl9vdXRwdXQoKS4NCg0KU2lnbmVkLW9mZi1ieTogUWlhbiBIdSA8cWlhbi5odUBt
+ZWRpYXRlay5jb20+DQotLS0NCiBuZXQvaXB2NC9pcF9vdXRwdXQuYyB8IDE5ICsrKysrKysrKysr
+Ky0tLS0tLS0NCiAxIGZpbGUgY2hhbmdlZCwgMTIgaW5zZXJ0aW9ucygrKSwgNyBkZWxldGlvbnMo
+LSkNCg0KZGlmZiAtLWdpdCBhL25ldC9pcHY0L2lwX291dHB1dC5jIGIvbmV0L2lwdjQvaXBfb3V0
+cHV0LmMNCmluZGV4IDk0YTQwZTdlZC4uNWM2MGMxYjQ5IDEwMDY0NA0KLS0tIGEvbmV0L2lwdjQv
+aXBfb3V0cHV0LmMNCisrKyBiL25ldC9pcHY0L2lwX291dHB1dC5jDQpAQCAtMzY3LDEyICszNjcs
+MTMgQEAgc3RhdGljIGludCBpcF9tY19maW5pc2hfb3V0cHV0KHN0cnVjdCBuZXQgKm5ldCwgc3Ry
+dWN0IHNvY2sgKnNrLA0KIGludCBpcF9tY19vdXRwdXQoc3RydWN0IG5ldCAqbmV0LCBzdHJ1Y3Qg
+c29jayAqc2ssIHN0cnVjdCBza19idWZmICpza2IpDQogew0KIAlzdHJ1Y3QgcnRhYmxlICpydCA9
+IHNrYl9ydGFibGUoc2tiKTsNCi0Jc3RydWN0IG5ldF9kZXZpY2UgKmRldiA9IHJ0LT5kc3QuZGV2
+Ow0KKwlpbnQgcmV0Ow0KIA0KIAkvKg0KIAkgKglJZiB0aGUgaW5kaWNhdGVkIGludGVyZmFjZSBp
+cyB1cCBhbmQgcnVubmluZywgc2VuZCB0aGUgcGFja2V0Lg0KIAkgKi8NCi0Jc2tiLT5kZXYgPSBk
+ZXY7DQorCXJjdV9yZWFkX2xvY2soKTsNCisJc2tiLT5kZXYgPSBza2JfZHN0X2Rldl9yY3Uoc2ti
+KTsNCiAJc2tiLT5wcm90b2NvbCA9IGh0b25zKEVUSF9QX0lQKTsNCiANCiAJLyoNCkBAIC00MDYs
+NyArNDA3LDggQEAgaW50IGlwX21jX291dHB1dChzdHJ1Y3QgbmV0ICpuZXQsIHN0cnVjdCBzb2Nr
+ICpzaywgc3RydWN0IHNrX2J1ZmYgKnNrYikNCiANCiAJCWlmIChpcF9oZHIoc2tiKS0+dHRsID09
+IDApIHsNCiAJCQlrZnJlZV9za2Ioc2tiKTsNCi0JCQlyZXR1cm4gMDsNCisJCQlyZXQgPSAwOw0K
+KwkJCWdvdG8gb3V0X3VubG9jazsNCiAJCX0NCiAJfQ0KIA0KQEAgLTQxOCwxMCArNDIwLDEzIEBA
+IGludCBpcF9tY19vdXRwdXQoc3RydWN0IG5ldCAqbmV0LCBzdHJ1Y3Qgc29jayAqc2ssIHN0cnVj
+dCBza19idWZmICpza2IpDQogCQkJCWlwX21jX2ZpbmlzaF9vdXRwdXQpOw0KIAl9DQogDQotCXJl
+dHVybiBORl9IT09LX0NPTkQoTkZQUk9UT19JUFY0LCBORl9JTkVUX1BPU1RfUk9VVElORywNCi0J
+CQkgICAgbmV0LCBzaywgc2tiLCBOVUxMLCBza2ItPmRldiwNCi0JCQkgICAgaXBfZmluaXNoX291
+dHB1dCwNCi0JCQkgICAgIShJUENCKHNrYiktPmZsYWdzICYgSVBTS0JfUkVST1VURUQpKTsNCisJ
+cmV0ID0gTkZfSE9PS19DT05EKE5GUFJPVE9fSVBWNCwgTkZfSU5FVF9QT1NUX1JPVVRJTkcsDQor
+CQkJICAgbmV0LCBzaywgc2tiLCBOVUxMLCBza2ItPmRldiwNCisJCQkgICBpcF9maW5pc2hfb3V0
+cHV0LA0KKwkJCSAgICEoSVBDQihza2IpLT5mbGFncyAmIElQU0tCX1JFUk9VVEVEKSk7DQorb3V0
+X3VubG9jazoNCisJcmN1X3JlYWRfdW5sb2NrKCk7DQorCXJldHVybiByZXQ7DQogfQ0KIA0KIGlu
+dCBpcF9vdXRwdXQoc3RydWN0IG5ldCAqbmV0LCBzdHJ1Y3Qgc29jayAqc2ssIHN0cnVjdCBza19i
+dWZmICpza2IpDQoNCmJhc2UtY29tbWl0OiA0ZjVmY2YyOGVmNDBkMWRhMGU2ZDdmZDgzMzQ1MDBh
+MWQ5NmI5MTY1
 
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on 32f501970f1d0449b2f30e037de77afc8adc0689]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Daniel-Thompson/net-stmmac-reset-priority-when-a-VLAN-flow-is-deleted/20261209-121806
-base:   32f501970f1d0449b2f30e037de77afc8adc0689
-patch link:    https://lore.kernel.org/r/20261209-stmmac-xgmac3-dcbnl-v1-4-f3b1ba984b65%40riscstar.com
-patch subject: [PATCH net-next 4/8] net: stmmac: add strict priority dcbnl support
-config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216115406.e2V4n6VI-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216115406.e2V4n6VI-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c: In function 'stmmac_ieee_setets':
->> drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c:96:22: warning: variable 'old_real_num_tx_queues' set but not used [-Wunused-but-set-variable]
-      96 |         unsigned int old_real_num_tx_queues;
-         |                      ^~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/old_real_num_tx_queues +96 drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c
-
-    92	
-    93	static int stmmac_ieee_setets(struct net_device *ndev, struct ieee_ets *ets)
-    94	{
-    95		struct stmmac_priv *priv = netdev_priv(ndev);
-  > 96		unsigned int old_real_num_tx_queues;
-    97		struct ieee_ets old_settings;
-    98		int old_num_tc;
-    99		int num_tc;
-   100		int err;
-   101		int i;
-   102	
-   103		/* Refuse setets if there is an active qdisc */
-   104		if (priv->xmit_qdisc.enabled || (priv->est && priv->est->enable))
-   105			return -EBUSY;
-   106	
-   107		/* Refuse setets if the platform data included AVB queues (there is
-   108		 * no logic in this function to support peaceful co-existence)
-   109		 */
-   110		for (i = 0; i < priv->plat->tx_queues_to_use; i++)
-   111			if (priv->plat->tx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
-   112				return -EOPNOTSUPP;
-   113		for (i = 0; i < priv->plat->rx_queues_to_use; i++)
-   114			if (priv->plat->rx_queues_cfg[i].mode_to_use != MTL_QUEUE_DCB)
-   115				return -EOPNOTSUPP;
-   116	
-   117		/* Every priority must map to a traffic class */
-   118		if (!stmmac_dcb_ets_configured(ets->prio_tc))
-   119			return -EINVAL;
-   120	
-   121		num_tc = stmmac_dcb_num_tc(ets->prio_tc);
-   122	
-   123		if (num_tc > min(priv->plat->tx_queues_to_use,
-   124				 priv->plat->rx_queues_to_use))
-   125			return -EINVAL;
-   126	
-   127		/* For now, only strict prioritization is supported */
-   128		for (i = 0; i < num_tc; i++)
-   129			if (ets->tc_tsa[i] != IEEE_8021QAZ_TSA_STRICT)
-   130				return -EOPNOTSUPP;
-   131	
-   132		/* Save the previous configuration for the unwind */
-   133		old_settings = priv->dcbnl_settings;
-   134		old_num_tc = netdev_get_num_tc(ndev);
-   135		old_real_num_tx_queues = ndev->real_num_tx_queues;
-   136	
-   137		priv->dcbnl_settings = *ets;
-   138	
-   139		err = netdev_set_num_tc(ndev, num_tc);
-   140		if (err)
-   141			goto err_unwind;
-   142	
-   143		stmmac_dcb_update_netdev(priv);
-   144	
-   145		err = netif_set_real_num_tx_queues(ndev,
-   146						   priv->plat->tx_queues_to_use);
-   147		if (err)
-   148			goto err_unwind;
-   149	
-   150		stmmac_mac_reinit_tx_queues_prio(priv);
-   151		stmmac_mac_config_rx_queues_prio(priv, -1);
-   152		stmmac_fpe_map_preemption_class(priv, ndev, NULL, 0);
-   153	
-   154		return 0;
-   155	
-   156	err_unwind:
-   157		priv->dcbnl_settings = old_settings;
-   158		netdev_set_num_tc(ndev, old_num_tc);
-   159		stmmac_dcb_update_netdev(priv);
-   160	
-   161		return err;
-   162	}
-   163	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
