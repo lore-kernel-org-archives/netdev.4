@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395315;
-	b=ySHlsY/ZsgFSxNq/Ykrh2jbY8Jf4FFs5SaNYmA/MZvyJTZ6IfOabwOuv8CZA+QCF//Hh
-	 ZoL2sM8PEZRnGJr6sPKJcSz0Z6TUzCc60MP2S1uoWs8cNzcykOtztgtOUBDK1ORsoH6d1
-	 vjvuLMeCt2JXni76Is2IDznWdiiHGnIfpW6oex38ltR88LX66Er7xf2TR3BM42uSrHi8B
-	 B6qtGQF5Y6OnM6kWrYSsG3pOw7d8EtRBh2HXmx1+ZvXUW/eWR1AWrAgEMr9cHIAqqMnIp
-	 9z8NJxgvuTOeVtgwZy7P8bxsxeN42TAaB54iTHdJnqUM4HTBKly4gAcqBWmNDesdXEQ==
+	t=1797395833;
+	b=DdxLaYeAapmmZ4CYWnAGX11hW3zszZucW3fKubCrpceIolLcP2UQ5s/Dmnu0iFlFcz3r
+	 deIQX9VpJAJptyUGJsLsndCbvcR3STve6wPu9NDlFG5GhtvXQ0RFnlnafm7uGexjIpJFl
+	 YqppE2yzGOoZHHhFqGBJElLqyZ09Gy8lDlfdRQ9ek7/wi5ujGNRrhIO3P2sfSqWef8V1u
+	 he2wwUaynkoKEroEAh56U9NXJEe6fa9nbUcYIzXzjnZDD77TNkoXdEmmFWG58RPrpY6N6
+	 PM2Mgl/YIy4gCym4L/M5Pi3lLhWkozVb+h3SuLOOLKX6rQBdNoh3ZosjJvKZRXp1kzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395315;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
-	b=jAe3/xcfTMJyl2oI7es1JzXcrTtTq2+mAapxe7KCUxLbLBimXcSqlTjjfl1TLRtKebcm
-	 Cc0HX1h5etTe72Ln+oBsaNzb+Q+Xoqveo5e3VUBdXf95JLqrg4KVWC4ESQj3KWHuclTc8
-	 9ceyODKZR544+00dWneLGt7beBN9gdNd/nPGpvuEAv+p718MT/1GDhvfZsjWBFSIg4xvN
-	 zIXTJyw+3/PduepC/ZZkyrreh5oc5Um0YQJbojH31qNCVmOq2mlxzBqAdUGmxAl3H117B
-	 9NGroDNTsg7f2bHkdPXJeIuqHaVTX68S0pr0tDaZLcPir49Qx4bxJ6l8tmv7jN9RCsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395833;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fJdP5fz009Tp/VKl+bLQMHt2gnJQ3Q4H683Jv2asRMg=;
+	b=DYxXexF6+HS55FG8o+ab1qloi4Fajl26hiKF9By9weMhdMgXL/wXqWq1yjkfg0xF4XGK
+	 MPSmFIOe+wFFnq4ev2OeFCZDmXnrLW1hi9wf2KVnhH4ygxEIn2Gwoz4/fCrWs4N/UB/Rb
+	 5RWjL5VRvPNFRqOOmC1qUElEVF0qXqS1A2KrHcNKcLU8+/XLPKm3ApxHNENsV0jyJTe6A
+	 nwGjsurID5aYrOwDDtdG88ZzA1z42Y8OCwUNRas/89sJEjysnbCQu2WaY9ueKM0Q/tfls
+	 do3dSjre/UVo2UjOTiu0KZDBzS2zpzgotU72VMDAEFpkQ9EX1Gh1yu0zibD8lWof2nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TwcINoIu;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC6D606A327
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0DF606A31D;
+	Wed, 16 Dec 2026 04:37:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A0DF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625D81F0156D
-	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797395315;
-	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ax7JTVRX3jzfiM8+s8WqiuofRP2zTqRttT5dLVAPNhL3752XAIy8ib05SYppxg08o
-	 drV/oBBOLnBhQrkMZia4RnqPJxMuJ54Ar62sLGKU4Qfw0q6zE5RtrH5BwF3O3rPnwc
-	 BtJkr8jV8TdawnS6az5yc8yxtpPlGDqRhoewuxsGf560FlIxC3mkuUuNZLf9f+GFA6
-	 G0h2cnW4+JPILKh2hRj5+1s8rn1D8Kb8A7z0WxFZjvs8QZWb31LxE8gR/m5MCHpERI
-	 B81t+FXfVhzY8Jaoyst2TYOdzA4tggXjB2BoVRPhfDUFkLypapZMr7JK6plouREyhb
-	 K4AFZtR9JNigA==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so15115631fa.0
-        for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 20:28:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF3Jgqyj87blIOZ7zafrWmik+LtDOHMGW/6h+O2IzbLOhX7BTVMPSo3TH6YY7V/aVCdVQ7rVGU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmEIiriCgz9eUWFkfQiSBQQBtvMADdgv6HJ1HyK9wZP4qrUbxV
-	9TjAJCRSDhBn5Ao6Rs8BJk1UfYOLrZz9YAYWxabb1XzrUT51XxmQbtFIJRAMxU+NMpnDazHb9v0
-	H1InK/ITCveyWEfQbsglgMGe1Px1AYss708Z2S6bW
-X-Received: by 2002:a2e:b888:0:b0:3a9:7f37:9bbc with SMTP id
- 38308e7fff4ca-3ba09750040mr1856281fa.11.1797395313773; Tue, 15 Dec 2026
- 20:28:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TwcINoIu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=fJ
+	dP5fz009Tp/VKl+bLQMHt2gnJQ3Q4H683Jv2asRMg=; b=TwcINoIuDxMljsrxUa
+	W5jV4LGW8jINS5FoRufBWMUG8MGX11wtv/7SYCKilSNQdXpK1udWvqSWlYHrB2p+
+	Q8OzbUtBaf/RWuMijpwYeGsfXkh0emzWNvq4zJKXvWhrpAU6QtBE3cRi4OWFj568
+	cfU/XPOzYfcY7AJl9vbu3VOsw=
+Received: from DESKTOP-8BCJEBG (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3_4dAFSJruMNlPQ--.48984S2;
+	Wed, 16 Dec 2026 12:36:17 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-afs@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rxrpc: Wake socket waiters when requeuing a contended call in recvmsg()
+Date: Wed, 16 Dec 2026 12:36:17 +0800
+Message-ID: <20261216043618.1511-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,125 +70,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 15 Dec 2026 20:28:22 -0800
-X-Gmail-Original-Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
-X-Gm-Features: Aa3M54psWdrdMYKRVkWyGX7OVHgVnBWTYRwoUdWapufuyfbcmtDtpZ2mgGjfWjM
-Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_4dAFSJruMNlPQ--.48984S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1rXry5AF45Gw1fXrWDArb_yoW5WFW7pF
+	45GrsxJ3y8Zw1Syrs3XFW8XF1UZrsrW3y7Jr1rW3Z3Ar409FsYqFyrKa13ZF1FkwsrAr1U
+	XF4q93yjyr45Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jFq2NUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8wG4pmsiFUHZvQAA3V
 
-On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
-:
->
-> Hello,
->
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is=
- a
-> handle, use it, but don't change what it is".
->
-> I want this for cells [1], which get their files from whoever creates the=
-m,
-> but I think it's useful for everybody who passes fds to something that th=
-ey
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file=
-,
-> and nobody can remove it:
+From: Yi Lu <amatri@whu.edu.cn>
 
-Contemplating more concretely:
+In rxrpc_recvmsg(), a non-MSG_PEEK reader first dequeues the front call
+from rx->recvmsg_q under rx->recvmsg_lock and then attempts to acquire
+call->user_mutex. If call->user_mutex is contended (for instance by a
+concurrent sendmsg()) and MSG_DONTWAIT is set or
+mutex_lock_interruptible() is interrupted by a signal, execution jumps to
+error_requeue_call and re-inserts the call onto rx->recvmsg_q without
+notifying socket waiters.
 
->
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
+This can lose wakeups in two ways:
 
-I'm wondering whether this one should be implicit.  If an OFD has
-seals at all, then don't you kind of have to set this to avoid
-bypassing them all?  Maybe the rule should be that the kernel will not
-allow reopening a sealed OFD until such time as someone adds support
-to the kernel to propagate the seals to the reopened OFD.  (Or just do
-that as part of this patchset.)
+1. While the call is temporarily off rx->recvmsg_q before
+   error_requeue_call re-adds it, a concurrent rxrpc_poll() or another
+   rxrpc_recvmsg() thread checking list_empty(&rx->recvmsg_q) after
+   prepare_to_wait_exclusive() (neither of which holds lock_sock()) can
+   observe an empty queue and go to sleep.
+2. rxrpc_recvmsg() sleeps via prepare_to_wait_exclusive(), so the
+   original sk_data_ready() notification only woke one waiter. If that
+   waiter aborts on mutex_lock_interruptible() and requeues the call
+   silently, any remaining exclusive waiter stays asleep even though
+   unread data remains queued on rx->recvmsg_q.
 
-Otherwise we may end up in the awkward state where programs want to
-seal REOPEN but only on kernels that aren't smart enough to not need
-it.
+Invoke sk_data_ready() after releasing the socket lock whenever
+error_requeue_call puts a dequeued call back onto rx->recvmsg_q, matching
+rxrpc_notify_socket().
 
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
+Fixes: 540b1c48c37a ("rxrpc: Fix deadlock between call creation and sendmsg/recvmsg")
+Fixes: 2c28769a51de ("rxrpc: Fix recvmsg() unconditional requeue")
+Cc: stable@vger.kernel.org
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ net/rxrpc/recvmsg.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-On the one hand, this is kind of critical to making read-only stick.
-On the other hand, I think it's somewhat gross to express no-writes by
-setting the readonly flag and then sealing flags.  I have mixed
-opinions here.
+diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
+index 0c960f1..51ee036 100644
+--- a/net/rxrpc/recvmsg.c
++++ b/net/rxrpc/recvmsg.c
+@@ -413,6 +413,7 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+ 	struct list_head *l;
+ 	unsigned int call_debug_id = 0;
+ 	size_t copied = 0;
++	bool requeued = false;
+ 	long timeo;
+ 	int ret;
+ 
+@@ -596,6 +597,7 @@ error_requeue_call:
+ 			list_add(&call->recvmsg_link, &rx->recvmsg_q);
+ 			rxrpc_see_call(call, rxrpc_call_see_recvmsg_requeue);
+ 			spin_unlock_irq(&rx->recvmsg_lock);
++			requeued = true;
+ 		} else if (list_is_first(&call->recvmsg_link, &rx->recvmsg_q)) {
+ 			spin_unlock_irq(&rx->recvmsg_lock);
+ 			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_first);
+@@ -610,6 +612,8 @@ error_requeue_call:
+ 	}
+ error_no_call:
+ 	release_sock(&rx->sk);
++	if (requeued && !sock_flag(&rx->sk, SOCK_DEAD))
++		rx->sk.sk_data_ready(&rx->sk);
+ error_trace:
+ 	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_return, ret);
+ 	return ret;
+-- 
+2.55.0.windows.2
 
->     F_OFD_SEAL_META      changing its inode, like with fchmod()
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
-
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
-
-This is kind of cool.  I guess you could use it to give something a
-socket that is bound to a particular address / interface without
-allowing the holder to change those settings.
-
->     F_OFD_SEAL_SEAL      adding more seals
-
-Can you give an example of what this one is for?
-
->
-> I'd like to know what you think about the whole idea, and also about:
->
-> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
-s
->   that for signed error codes, but it's never returned.  F_GET_SEALS has =
-no
->   argument, so adding 0 seals is how you read them.  I can also add new
->   fcntl commands instead.
-
-I think these OFD seals are sufficiently different from memfd (inode)
-seals that it doesn't make sense to try to combine them at all.
-
->
-> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
->   uses this may break there.  Without it, you'd have to change all progra=
-ms
->   for each new seal.
-
-Can you give an example of how one could usefully use this?
-
->
-> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
-IN
->   in that user's namespace.
-
-You're getting into the space of fine-grained capabilities, and I
-don't think that using f_cred really works well here.  Users of this
-thing are going to want to have more and less privileged tasks that
-have identical cred.
-
-My brain dump completely solves this problem by making the act of
-*opening* an OFD set the restrictions.  I admit that it doesn't cover
-the socket case.
-
-
-I'll keep contemplating.
