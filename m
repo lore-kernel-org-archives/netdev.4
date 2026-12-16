@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401536;
-	b=qJl3lD9HmL8PJ2FxcMtQz4MCdFIX+MDOUU28JvJ9Ak30+J0/apibDYIombrdea2hZE6i
-	 IgkUQNovGx5hNWh4AcB1vSfifZqRAgMiRaKRElG/aQRliBEs/FoR8787wuEQS5efR3uN5
-	 mSA+r8uq7c8w/S/MbVk97GVM5fsVvNFFF2i9+819rupY6btL32/dM73JcTyk03elHfC+R
-	 DZyhD9e54WL9TFPLDzvyH5x6AJDwrXVS+NXnF/I5PGzPwZ3My6D7BGgxTLk2UPO6d1viR
-	 AhuFu4mBp+R+FhfrUQEm4iw8JZ7a9UgHH8skeGRCE2SH0sxtm0iZKwKWtuogA2/JIWg==
+	t=1797401537;
+	b=C8stwY2t378vBjF3vT888ty7uOcZnYi/+Dbm+F9RSCUBjcdViSQV/jSEeR5cNC75ncA7
+	 WK5zl/ZVbO5X+ZdIYJr7W9pm3s3c2QJsbDMCj2yjHjZE/6nSUMcetDK35hftXOIpOIK0C
+	 6R2rjzpnOoWoSti5nvyL64pMunakjFstrkbcuFBJiBZSrVf85hKUSRkio3Tl53Mbq/rpN
+	 QIMdrZAhBMiF12J09uvYjN0S3ISZdwEeTjaZ9AVULcJ9E/PjSsqHNaIYeGenovMHYzNBL
+	 B24wkefM8sKTK/MfBTtqEu6PlnkbzBU3nv/VwhU5CezceZpQhDcmydLw5VKddatMOpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401537;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pIUgrwWYpR87LbHjBH0kHV8ccMHdJMNKmK4StsAE1uo=;
-	b=Jyv34Viswb+LsKoi9M7/nb/ygUNkHjNq1FRpgb2gkag5VNXz5Q8ij+FVE8w81Kz8hAIA
-	 2Ss4LEDQEejEzYM5/30P5d511p337wbMZYDumbnduHnKBP8ND8kyfwECocIp6NI9ZKZmf
-	 JNmBcXiC2EM34s7Hk9xN9ipiB8oHqX4zxrr76Zof66ycc8XlQMq0d207cd/WHDzZD3dTY
-	 TTxPBsV1ynroAAbyeVwBDJ4+xf0wkvCNf3AG4pawazzsctTFcuJk7fVPm5+sUlB3TbHHO
-	 LkuefU8B1Vfo9NPhXV05gqZLLZ+E6UHZ22RahSyBTCVsXbNbMnbrfvtme1g1/XRntMw==
+	bh=rXE6D9YzP4jMridi3hPr/nT9ZxDSymBL9ojCalDBq4Q=;
+	b=Sqq1iV119uL0Kf7d+VJmt7Tu8plR/umw5VEVq5i6Obd+u/cv0dTu7eehnISvNUMy3o41
+	 HRVsoCU+JV4yBkNVR93Mx2SoF4EnGKIDSN5sNdMGeIDFpR7IuRcWkHsTk/DcruavCJ0RR
+	 5D5MQkrlLtEFXZyrzxtTU5yxuayP40Qe2l9IvzQufgmDU2V6PYWBc1QWWpNfa3TbQeb/c
+	 1K05AcJdHOHK8z5pqRFlVWe3/PGy6jkwrB5QLk71lk2pTUnL6OAnbvu5BsdYHmlF8Fuei
+	 id8OxdYa6iuAHHyta1Y7leOtJ0avAmbaSWuR7xcprhgn8DehHLRDUSWcRYOJGIu1kfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NJQTGYEd;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=B8c2ueYE;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD3760A2610
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1279C60A2619
 	for <netdev@vger.kernel.org>; Wed, 16 Dec 2026 06:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD3760A2610
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1279C60A2619
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NJQTGYEd
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e9316550d7so809112b3a.2
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=B8c2ueYE
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so1121649b3a.0
         for <netdev@vger.kernel.org>; Tue, 15 Dec 2026 22:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1797401536; x=1798006336; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pIUgrwWYpR87LbHjBH0kHV8ccMHdJMNKmK4StsAE1uo=;
-        b=NJQTGYEdQDIgZeDYEBuAzRAILrcjmsT1XsfC3ngLvu1dbJ08p645cgRTg391kOko6a
-         HTtCFSVvQAtqWA9zFDb7hJkHQTcY3UvNWuQCnoDh2tQXDyO6X0Am9URyBNqq0mS1YEt2
-         Oli7kB/4iAgvewNngnYm2NKHM8NS3UCKCrsFuQ/CRaPbIMAyV2i9Qpa+wmLsweItpzps
-         5/p0arJ4VLXrdPeR45i9V/Ub3RmrDXf/xTqCoQt2ZCjDKxM7dO5l0dafqzRZRuwksmBF
-         XrC/62Yn8LOXuzy3Z0lxU0Iyfkj/1t8dAhsVgD6TvKLbwm7I6zw3vIXYhhrr6DeZONfk
-         WQeg==
+        bh=rXE6D9YzP4jMridi3hPr/nT9ZxDSymBL9ojCalDBq4Q=;
+        b=B8c2ueYEb616UsAPlIZ4pOivvwnzVvBhl2qmRorzT2kMWkxM+//qQN4guI1TLtHZ50
+         n5a1dPsHHX1ePAE4M884ysfK2J3ALjdeqZOKornqNNShBccjRj6kuKnQVCzKXvzOADsx
+         0038VS+N9TLrHujMNnRJ2gt6ad3IV8tUVbtFTndDHEggBBas4YPhTW3ZKxf+AKcnzSdJ
+         FaEDE2k50Zrp9ndqpUQEH8MXSN3qbazs52zWxyPmliOgHLT+hWKaAn+d9lfwnMbXpxj5
+         GUF6zy7FhYbYnmHKTua2kD8TRk2mSex/2kXlFxjRyvgMo8wToce6eeCr0FZNFWrraAvz
+         QYkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797401536; x=1798006336;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pIUgrwWYpR87LbHjBH0kHV8ccMHdJMNKmK4StsAE1uo=;
-        b=KgkMozOPRRxsErQFNjO8CNHQf4i00XoRGDobe+itY1oLd2eLjekzLD1IPe60ae1xC6
-         e6tSh9Y/0IpCrhN4IY2+aIHMuZ80Ec3QuVpYIxg7fyO0rouBIODTYZbhdWpxdx8ra2VE
-         iBvthok05SFHwxqWRDFfbMhPgXho0bJGKZ4+wUPWDmyOjbSI3gueatGzZuB+ZQp4qnqa
-         +UOudmZM5DKmYOA6OoX5hV3uuCcfFn1YHzLp8nFaycIEbeTuUzN8KgrXV8gkK2SO5rLQ
-         4FNHvPIWMFVCSgj16d26Bb6E3UqPRDHOQVamrBUaV6O03/mbR83uF/Tw1PvDXfd2jE/V
-         2+fw==
-X-Gm-Message-State: AB4q+uEYS9x99TJkH+3Sov2Rel+ynmnEhx5VQDMFzn0jYHFBg3u4VWnk
-	QIBsgWGXY7/cVtu95Rvhwzzrd0MVygpP23TkhaFfpD4paOBYkhCy1tySe2tViKk7TPHFcuhQU+O
-	Lf+9JuV8=
-X-Gm-Gg: AZFdTZe6xHqEZOx1AFAB4TC+L9UmcwYiRRI+jl/vOJl5XD4KG52AoLmZjQEYVztRwgU
-	kT/UuxZJ/wbdq5POzkjfGZSOsFNBDb0DSr8dOfpj0t1NExc6NrnGSGkUu/MPR0sOiGxqzrzrBFY
-	uNviGI4ta/FOTBhXgmLi/1F3Xups3u0SCyBUTZLPBF4NM9kLtC7Ryiz3iZ8AToydfPC29hhwX87
-	cBFO1ysw/9NST9FOAsdEzzWMU6zDeOwq9Pya71UNgDnh7jyicqxtFr3uToIjn0C1ZdDms6pT2q3
-	WgoZ6n4bV97bmJSW5V53vKLHpryKyCoviGtR5cFOT/NVeli0fuQZPFgUSXy1I3eRzKXL7eZA1l4
-	cg4MrLFBwFGqe+oHBfOPeAa8RTdVHCQLoV4+13z4qCqCvNsHP8NVzWf/VX1B1U2jRYU1XJ7zv5O
-	14ZCYOVMtwCbwmDU6UUTFhbamq3Ofxnl4hExFn+qMTVzHi38ITDjWyQQ4dlqZLgWJTU8maOWi7e
-	56F3QIIyhXQtaAXCLBInA7pHShqGm7/tXdZnjpKQHWQwt2z46JL+nfnXhqSm4he/pCv/6pN323z
-	VJWVduOuSCZDpxwks5f0TcyEpMgHcUm+SVP3gzQmVC3Vi9VX65Wor7bXT5Fhs7Ym/XPS+7ONZVk
-	WfZ2V77GHuDuMZg==
-X-Received: by 2002:aa7:88c2:0:b0:8c0:7517:b9de with SMTP id d2e1a72fcca58-8f0a1fb5896mr1134736b3a.32.1797401535676;
-        Tue, 15 Dec 2026 22:12:15 -0800 (PST)
+        bh=rXE6D9YzP4jMridi3hPr/nT9ZxDSymBL9ojCalDBq4Q=;
+        b=dm7rVdEMMTkZpG+aKY6J503LWEbT4eUS189Em00z9Ainn3LbsrR83CYKGW/BGaD5Y3
+         uJ1i67gWF3czyzolZMY+RGqMO1xA1hk3heiNIkMQU9MAgzEMZrp4B1ot99yeCItaKkqM
+         bUZohg0GWcSZUoWSBI+nfoQ4nvQ1HKl6uzX+D5NfRJA2sHZu04/3qcRIk+xCkrLVE7qx
+         cOsQo6w0YPXcMD19KcQLVh1mqChwvWDWnMazLnbY2wBmkIIb3GFOfRSf8ta76mK+AcsA
+         rAtG8VUjMvCj8s9FWuDcU0yJi/2LcamN8vmH7NBcPexbM4zqxhjZCCfH1AABnpuK3AYR
+         XPMg==
+X-Gm-Message-State: AB4q+uE/4oEFT2lP9PNAlFDGhD80JAlRmt4iqshnvTLd4I/8RkG/EA+2
+	/fuyjEPlFXTStLFdbpfYilJ7xNRlGns71gStf5bAxXKMjvFdg8/oHFs3PTCuca3dClmhgfMP0FK
+	kLGNXY9I=
+X-Gm-Gg: AZFdTZdQsZyasxkIrMEoopewcDYPCF6r76FLYwg8RfrXOBkbDL2EICKHY2wzGBqLIji
+	TlDpDsEW518q8Yc60uKQlFH6jngSRGviwbL7m0/fAf7Qi4zHUB6DXEqWw4Mu+5cnop7BCHIwtkO
+	VdL1zyv1Uz2FulLzXXGfOKljjAHlvb9rfVTme75b1jVzKG3tG0ljLR9RozEC4fcCajb+JS4n+LZ
+	ly/IhGr4C0cVVzdZ1h/baNGxGrIxZ7wx/ZhvVg5yQeKCUgFMdbMx8wVkENHv8p5q/HgchzDWJC0
+	IlfDkDgYVVF+nWJBWB39qDK7vZQ8kfFhSKi0nIA8H3cg3IrQ9OU/QTy7FYPGVolrVjBI3MP714E
+	amBJEJBCO8OBzlDOsFY8taH5ecxQb/Rl79D2vD7J/kPwkFvIOl1SPFbhvTsgV70Y7sxC/xK1aJo
+	jJTLyrr1YE6cshHKlv2JDjVH6cgdm6IbC792qDK/HQjeHQOuldadI9A/2ngXh9fRf8oPLUvv7Ja
+	e5s49lx8Yh2XHiAk8ToZdu/Oa4kHEclex1eeKzLSlnPf3viu51C6Jx242+x7N6pPjEIkGV4HTLO
+	G4agySfl/qKR8KP2VqCuVv+sjfZhy1aU3/X4XGVdud5s10t0ehIBvw1yChVldno+hVq+HBYrrKA
+	qVCf2X8vmUfLHKw==
+X-Received: by 2002:a05:6a00:3cd5:b0:89e:9084:b02c with SMTP id d2e1a72fcca58-8f0a44b2896mr1141077b3a.48.1797401536368;
+        Tue, 15 Dec 2026 22:12:16 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
         by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm3950754b3a.25.2026.12.15.22.12.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:12:15 -0800 (PST)
+        Tue, 15 Dec 2026 22:12:16 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 15/17] nstat: validate scan interval and time constant
-Date: Tue, 15 Dec 2026 22:04:28 -0800
-Message-ID: <20261216061203.430016-16-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 16/17] rtacct: validate scan interval and time constant
+Date: Tue, 15 Dec 2026 22:04:29 -0800
+Message-ID: <20261216061203.430016-17-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216061203.430016-1-stephen@networkplumber.org>
 References: <20261216061203.430016-1-stephen@networkplumber.org>
@@ -110,13 +110,13 @@ and is now refused.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- misc/nstat.c | 18 +++++++++++++-----
+ misc/rtacct.c | 18 +++++++++++++-----
  1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/misc/nstat.c b/misc/nstat.c
-index 4a9f3326..02a6cf04 100644
---- a/misc/nstat.c
-+++ b/misc/nstat.c
+diff --git a/misc/rtacct.c b/misc/rtacct.c
+index c1d738b5..f85e10f9 100644
+--- a/misc/rtacct.c
++++ b/misc/rtacct.c
 @@ -11,6 +11,7 @@
  #include <fcntl.h>
  #include <string.h>
@@ -124,8 +124,8 @@ index 4a9f3326..02a6cf04 100644
 +#include <limits.h>
  #include <time.h>
  #include <sys/time.h>
- #include <fnmatch.h>
-@@ -590,14 +591,22 @@ int main(int argc, char *argv[])
+ #include <sys/file.h>
+@@ -439,14 +440,22 @@ int main(int argc, char *argv[])
  			no_output = 1;
  			break;
  		case 'd':
@@ -133,7 +133,7 @@ index 4a9f3326..02a6cf04 100644
 +			if (get_integer(&scan_interval, optarg, 0) ||
 +			    scan_interval <= 0 ||
 +			    scan_interval > INT_MAX / 1000) {
-+				fprintf(stderr, "nstat: invalid scan interval\n");
++				fprintf(stderr, "rtacct: invalid scan interval\n");
 +				exit(-1);
 +			}
 +			scan_interval *= 1000;
@@ -144,14 +144,14 @@ index 4a9f3326..02a6cf04 100644
 +			if (get_integer(&time_constant, optarg, 0) ||
 +			    time_constant <= 0 ||
 +			    time_constant > INT_MAX / 1000) {
- 				fprintf(stderr, "nstat: invalid time constant divisor\n");
+ 				fprintf(stderr, "rtacct: invalid time constant divisor\n");
  				exit(-1);
  			}
 +			time_constant *= 1000;
  			break;
- 		case 'j':
- 			json_output = 1;
-@@ -625,8 +634,7 @@ int main(int argc, char *argv[])
+ 		case 'v':
+ 		case 'V':
+@@ -491,8 +500,7 @@ int main(int argc, char *argv[])
  
  	if (scan_interval > 0) {
  		if (time_constant == 0)
@@ -160,7 +160,7 @@ index 4a9f3326..02a6cf04 100644
 +			time_constant = 60 * 1000;
  		W = 1 - 1/exp(log(10)*(double)scan_interval/time_constant);
  		if ((fd = socket(AF_UNIX, SOCK_STREAM, 0)) < 0) {
- 			perror("nstat: socket");
+ 			perror("rtacct: socket");
 -- 
 2.53.0
 
