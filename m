@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433818;
-	b=QoScbDMtfPosA5D8eRGOxdXBIDQJf1wZ4GbxVInf8YLoqJKad7sGEWO3GxF2yO5qOxoy
-	 e0j/G0qV40JQYeI5hlQ53unm6ytunwK+DvFRi8YlI6i0QQ99Povddv84yq8SrYkfNL2Iw
-	 eulvPYrAMiBzAnj5gNRorWYTaDiv9StjHd2wfyhBfFsmd4xWjcYs1F7KgEBVnS44SMt0N
-	 EsCChwGbphGs8vv4aa6Z+RTuonu5HJ70/C3MLdhRgU2c3fgvEXMIvLtCAWpNbPYVm9A54
-	 TH72K6VhHkIb+G5Y22rtUud6h1Gf9Ib62PlqTLgu/9W2NF7PBYmKQwL3zPFrb4C/0yA==
+	t=1797433897;
+	b=ff2faQzkbzdoTk8jZVSWe5N4lAsmxzpNGeWxKaLSEm5KmAEei/A+o71+ECL4eCLT67GT
+	 SbaQnZBMSODc4x/24DiPbZnUbKlD8YzKuyynDUvbfPR6PrjZPqkf4OB5YIHrrc1PjCZ15
+	 ko7NLt+XOh1tRqj5hGXyeMllP3ao2tshKyefR5OFn6XnklR2hjIsYM/qgVRccdC1eHuGf
+	 QBl/7Lt7GvxdLAZcSQz2vbCvrQCI102qrYNCqdPq1gEtQ8EutIHj9t1wqwXNUNSWKpsC5
+	 jk4RfCzBJdjyZlC1/LNyGdy+lH3YdbZ8LZCIc5tIVAdT8R2yo+N58sS28c261CjcuOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433818;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=6k+W2ZWKXSjKtZVShU2sGUCao38oGW0WdFVzuR2GMZE=;
-	b=1RuIuNXyF1hAEz1OnkZOafUN5df0FEcN/EHMJyC5EsMBT+/l4LJd1c3tLRIZGG0oo6ci
-	 Ab3BzihKCtBQSGYPCWm8LjKLNiBDuD542lzQ2BrpLCyDLtMyB6/o53xShmhikgypF1s8M
-	 ZeVHtO/gL90Xvej96QakceB/8ttG6ErENy50Kf2GI3FmN//fUjphMujN13ncskYsra2cX
-	 kYUUWfz1Wh7be1qsLbg42nerwaLoYmekYUlfGsuWefp3zK7xpRXAqb2pU7wbg0n5Om29S
-	 hBDEQGoiqDLI0p3bzwDp+iQ3iNkvQALYXNVQJ38XooYAvjYoBR/5e4FY4gRIi8Ruk1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433897;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=wgRwB1K0u0rDXB67nI6wey/9BNjbUzkOm+vaVwM6j0nxE63A3riHx5/ErWhEcdNSmaaX
+	 lm3SWr++qAdyuKTM4dyz9h88xZl6D4GsSeom2S4We0vKKroQnFUTt23kLVVVUTBGAzo4s
+	 Ad2j8r32aQh0UvR2dCAcJqBDaqtcR81TB7Ps6gmqf0P00n7krU4SQZwwHPX6sLMeu0LJL
+	 hQcvQKmVlfB9qC/o/Yi6oFVAlwCjENi4Mx2WN19DW3i09VjBhJqL/Lpt0YqrUS939IC5W
+	 +konTtOTLTP+PHoYH5g3T2odE40BZISvWks6eVjSdnwvK1TJidOLb2wJckgq6oH78qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kubik.pl;
-	spf=pass smtp.mailfrom=kubik.pl;
-	arc=none smtp.remote-ip=213.239.133.36
-Received: from mail-e681.seohost-mail.eu (mail-e681.seohost-mail.eu [213.239.133.36])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6245606A322;
-	Wed, 16 Dec 2026 15:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6245606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
-	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xdqdq-00000002IZ9-3dBA;
-	Wed, 16 Dec 2026 16:10:06 +0100
-From: Piotr Kubik <piotr@kubik.pl>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1E5606A31D;
+	Wed, 16 Dec 2026 15:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B45904E419E4;
+	Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 674BD60887;
+	Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E42C103C1EFA;
+	Wed, 16 Dec 2026 16:11:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797433890; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=Bmjwt+Ht8cO7F8IZSJ0J8zR19CmPqKgtcdNQ4AjZHp2gFNlPcZ9rxmIsTOxhqKY2b6+V9Z
+	zlVg9pzB+OhE3aiNfih8htf77HSPMFiYJQmFdfvglu4XjB0Ssy7oAPPE+wiy5j6RMcOFMZ
+	xD75iQqF2BiLkoWdvtfxV+582ULO1IyOO3oisHf5txsCxJZVsR0U+8s+0puKQEf0zcSGuO
+	qUu5Bj8ossdyWnS2bKzb/OQbD316IA0zoPqChb3pvlAPNBJWZ/RhBROwE56bU2CEhjHHiA
+	7uUy4/smlgFjz6WC7AFFOuKa1yB7r63H4AbRnUVnqkhVGw36cAVTcBcI3RKlEQ==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>,
 	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Simon Horman <horms@kernel.org>,
 	Russell King <linux@armlinux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Frank Wunderlich <frank-w@public-files.de>,
-	=?UTF-8?q?Ar=C4=B1n=C3=A7=20=C3=9CNAL?= <arinc.unal@arinc9.com>,
-	John Crispin <john@phrozen.org>,
-	Michael Lee <igvtee@gmail.com>,
-	Stefan Roese <sr@denx.de>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tony Ambardar <tony.ambardar@gmail.com>,
+	bjorn@kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	matttbe@kernel.org
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	paul@crapouillou.net,
+	thomas.petazzoni@bootlin.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
 	bpf@vger.kernel.org,
-	Piotr Kubik <piotr@kubik.pl>
-Subject: Re: [PATCH net 2/3] net: ethernet: mtk_eth_soc: track DMA ownership per MAC
-Date: Wed, 16 Dec 2026 16:08:53 +0100
-Message-ID: <20261216150853.3120865-1-piotr@kubik.pl>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
-References: <20261215-mtk-eth-resource-fixes-v1-0-e5e84e87f940@gmail.com> <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
+	linux-mips@vger.kernel.org
+Subject: [PATCH net-next] selftests: net: Add missing system defines for mips to bpf.mk
+Date: Wed, 16 Dec 2026 16:11:01 +0100
+Message-ID: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,49 +85,54 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: piotr@kubik.pl
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 15 Dec 2026 00:12:32 +0000, Gleb Pesin wrote:
-> MAC keeps its reference and NAPI until its own close. I did not
-> test the failure on multi-MAC hardware or run kernel selftests.
+Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
+fails, as get_sys_includes is missing some MIPS definitions and fails
+with:
 
-I tested patches 1/3 and 2/3 on an MT7988 board with two running
-GMACs: one with a fixed 10GBASE-R link to an external switch, and one
-USXGMII port with an Aquantia PHY and no link partner. The kernel is a
-vendor 6.18.60 tree with the two patches backported. Its mtk_open()
-and mtk_stop() differ from net (an RSS block and early returns for an
-Ethernet mux), so this is not a test of net itself.
+ In file included from nk_forward.bpf.c:5:
+ In file included from usr/include/linux/ipv6.h:9:
+ usr/include/asm/byteorder.h:17:3: error: "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+    17 | # error "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+       |   ^
+ In file included from nk_forward.bpf.c:5:
+ usr/include/linux/ipv6.h:126:2: error:  "Please fix <asm/byteorder.h>"
+   126 | #error  "Please fix <asm/byteorder.h>"
+       |  ^
+ 2 errors generated.
 
-A test-only change makes one step of the reopen in mtk_pending_work()
-fail once, and a local debugfs trigger starts the reset:
+This is the same issue that's been addressed for the bpf selftests in
+commit c7ad90736763 ("selftests/bpf: Add missing system defines for mips")
 
-- mtk_open() of the second GMAC returns -ENODEV in place of the PHY
-  connect. Without the patches, the next transmit on the first GMAC
-  oopses in the TX path (pc in mtk_tx_map_set_txd(), a vendor helper
-  called from mtk_start_xmit()) and the kernel panics. With the
-  patches, the first GMAC keeps passing traffic, the second one is
-  closed, and "ip link set <dev> up" opens it again and attaches its
-  PHY.
+Re-use the exact same logic as in the above commit.
 
-- mtk_start_dma() returns -ENOMEM. Without the patches, the kernel
-  prints "refcount_t: underflow; use-after-free." and then
-  "refcount_t: saturated; leaking memory.", and the next ifup of the
-  first GMAC panics in the same place. With the patches, no warning
-  appears, and the GMAC passes traffic again after the ifup.
+This was found when trying to get the net kselftests running on an
+Ingenic X1000 platform for the stmmac runner of the Netdev CI.
 
-The code of patch 1/3 runs only on NETSYS v1, so this board does not
-exercise it. Not tested: the XDP path, mtk_remove(), NETSYS v1 and v2
-SoCs, and a real allocation or PHY failure.
+The bpf-related network kselftest never built properly for MIPS before,
+at least the ones that require the IP headers, so this patch doesn't carry
+a fixes tag.
 
-An AI code review agent found the same fault in November, while it
-reviewed a local change to the frame-engine reset. The fault was then
-reproduced on the same kind of board with the same fault injection,
-and I had a local patch with the same approach, so I dropped it in
-favour of this series.
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ tools/testing/selftests/net/bpf.mk | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-The test of this series was done with Claude Code (Claude Opus 5.5)
-under my direction: it ported patches 1/3 and 2/3 to the vendor tree,
-built and flashed the images, ran both cases with and without the
-patches.
+diff --git a/tools/testing/selftests/net/bpf.mk b/tools/testing/selftests/net/bpf.mk
+index e0e10cf44af3..1f0248e2812d 100644
+--- a/tools/testing/selftests/net/bpf.mk
++++ b/tools/testing/selftests/net/bpf.mk
+@@ -27,7 +27,8 @@ $(MAKE_DIRS):
+ define get_sys_includes
+ $(shell $(1) $(2) -v -E - </dev/null 2>&1 \
+ 	| sed -n '/<...> search starts here:/,/End of search list./{ s| \(/.*\)|-idirafter \1|p }') \
+-$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}')
++$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}') \
++$(shell $(1) $(2) -dM -E - </dev/null | grep -E 'MIPS(EL|EB)|_MIPS_SZ(PTR|LONG) |_MIPS_SIM |_ABI(O32|N32|64) ' | awk '{printf("-D%s=%s ", $$2, $$3)}')
+ endef
+ 
+ ifneq ($(CROSS_COMPILE),)
+-- 
+2.56.1
 
-Tested-by: Piotr Kubik <piotr@kubik.pl>
